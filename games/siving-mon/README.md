@@ -90,6 +90,26 @@ har lært angrepet og har det blant de fire aktive. Det læres på RAPIDO («Ang
 De ti nøklene er `seile, etsing, motorsag, moment, lys, induksjon, sprenge, konstruksjon, gravitasjon, overstyring`.
 Gruvene (`needsLight`) krever Lys. Pakkens merke `gym_nabla` er vår gym7 (Nabla), og pakkens `gym7` er vår gym8 (Abakus).
 
+## Tillegg (V6, V7, Kreativt)
+
+```
+python3 -I tools/import_v6.py /sti/til/v6                 # holdegjenstander, skins, shiny, prestasjoner, lyd (WAV → MP3)
+python3 -I tools/import_v7.py /sti/til/v7 /sti/til/creative # følgesvenner, vennskap, Dex-tekster, byhendelser
+```
+
+- `js/extras.js` (V6): holdegjenstander via `RULES.HOOKS` (krokpunkter som `import_pack.py` legger inn i pakkens regler),
+  lyd (`Sound`), garderobe/skins, shiny (1/4096), skjult evne (2 %), skjulte prestasjoner og TISK-runden rundt Tyholttårnet.
+- `js/companions.js` (V7 + Kreativt): vennskap 0–255 (+0–10 % på STAB-angrep, 0 i rangerte kamper), følgesvenn på kartet,
+  Dex-tekster og byhendelser. Ikke med ennå: sideoppdrag, ekstra trenere, minispill, vær fra MET, spesielle utviklinger,
+  dekor og de 26 ekstra prestasjonene.
+
+## Flerspiller (`js/net.js`)
+
+Lobby (ping hvert 10. s), direkte kamper, Elo, byttetilbud (til alle eller én spiller), leaderboard, profiler,
+turneringer og kamp mot lagrede lag. Direkte kamper er lockstep: serveren lagrer bare valgene og deler et frø; begge
+klientene simulerer likt (`seededRng`, alle regelkall i rekkefølgen spiller 1 → spiller 2). Valg vises ikke før begge
+har valgt. Begge melder resultatet; er de uenige, teller kampen ikke. Etter 90 s uten svar kan man kreve seier.
+
 ## Sprites
 
 `img/bosser/` (de åtte fagmesterne og Eksamen) og `img/trenere/` er beskåret og nedskalert fra spritepakken

@@ -21,7 +21,7 @@ const UI = {
       box.innerHTML = '';
       const p = document.createElement('div'); p.className = 'dlg-text'; p.textContent = text;
       const more = document.createElement('span'); more.className = 'dlg-more'; more.textContent = '▼';
-      box.append(p, more); box.hidden = false;
+      box.append(p, more); box.hidden = false; box.classList.remove('status');
       const done = () => { box.hidden = true; box.onclick = null; this.active = null; resolve(); };
       box.onclick = done;
       this.active = { onKey: k => { if (k === 'ok' || k === 'back') done(); } };
@@ -43,7 +43,7 @@ const UI = {
         b.onmouseenter = () => { sel = i; paint(); };
         grid.append(b); return b;
       });
-      box.append(grid); box.hidden = false;
+      box.append(grid); box.hidden = false; box.classList.remove('status');
       const paint = () => btns.forEach((b, i) => b.classList.toggle('sel', i === sel));
       const finish = i => { box.hidden = true; this.active = null; resolve(i); };
       // Start på første valg som kan velges (f.eks. når et angrep er tomt for PP)
@@ -64,17 +64,64 @@ const UI = {
   },
 
   // Større panel (lag, leaderboard, bytte, innlogging). build(div, close) fyller innholdet.
+  // Piltastene flytter fokus mellom knappene i panelet (nærmeste i den retningen), Enter trykker.
   panel(title, build) {
     return new Promise(resolve => {
       const wrap = document.getElementById('panel');
-      wrap.innerHTML = `<div class="panel-head"><h2></h2><button class="close">✕</button></div><div class="panel-body"></div>`;
+      wrap.innerHTML = `<div class="panel-head"><h2></h2><button class="close" aria-label="Lukk">✕</button></div><div class="panel-body"></div>`;
       wrap.querySelector('h2').textContent = title;
-      const close = v => { wrap.hidden = true; this.active = null; resolve(v); };
+      let done = false;
+      const close = v => { if (done) return; done = true; wrap.hidden = true; wrap.classList.remove('in'); this.active = null; resolve(v); };
       wrap.querySelector('.close').onclick = () => close(null);
       wrap.hidden = false;
-      this.active = { onKey: k => { if (k === 'back') close(null); }, panel: true };
-      build(wrap.querySelector('.panel-body'), close);
+      wrap.classList.remove('in'); void wrap.offsetWidth; wrap.classList.add('in');
+      const body = wrap.querySelector('.panel-body');
+      this.active = { panel: true, onKey: k => {
+        if (k === 'back') return close(null);
+        if (document.activeElement && document.activeElement.matches('input, textarea, select')) return;
+        const btns = [...body.querySelectorAll('button:not([disabled])')].filter(b => b.offsetParent);
+        if (!btns.length) return;
+        const cur = btns.includes(document.activeElement) ? document.activeElement : null;
+        if (k === 'ok') { if (cur) cur.click(); else btns[0].focus(); return; }
+        if (!cur) return btns[0].focus();
+        const r = cur.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const dir = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[k];
+        if (!dir) return;
+        let best = null, bestD = Infinity;
+        for (const b of btns) {
+          if (b === cur) continue;
+          const q = b.getBoundingClientRect(), dx = q.left + q.width / 2 - cx, dy = q.top + q.height / 2 - cy;
+          const along = dx * dir[0] + dy * dir[1], across = Math.abs(dx * dir[1] + dy * dir[0]);
+          if (along <= 2) continue;
+          const d = along + across * 2;
+          if (d < bestD) { bestD = d; best = b; }
+        }
+        if (best) { best.focus(); best.scrollIntoView({ block: 'nearest' }); }
+      } };
+      build(body, close);
     });
+  },
+
+  // Ikke-blokkerende statusboks (f.eks. «Venter på motstanderen...») med valgfrie knapper.
+  status(text, buttons = []) {
+    const box = this.el(), handlers = {}, keys = new Set();
+    box.innerHTML = '';
+    box.classList.add('status');
+    const p = document.createElement('div'); p.className = 'dlg-text'; p.innerHTML = '<span class="spinner"></span>';
+    const label = document.createElement('span'); label.textContent = text; p.append(label);
+    const row = document.createElement('div'); row.className = 'dlg-opts row-opts';
+    box.append(p, row); box.hidden = false;
+    const prev = this.active;
+    this.active = { onKey: () => {} };
+    const api = {
+      set: t => { label.textContent = t; },
+      has: k => keys.has(k),
+      add: (lbl, key) => { keys.add(key); const b = document.createElement('button'); b.textContent = lbl; b.onclick = e => { e.stopPropagation(); (handlers[key] || (() => {}))(); b.disabled = true; }; row.append(b); },
+      on: (key, fn) => { handlers[key] = fn; },
+      close: () => { if (!box.classList.contains('status')) return; box.classList.remove('status'); box.hidden = true; if (this.active && this.active !== prev) this.active = null; },
+    };
+    buttons.forEach(([l, k]) => api.add(l, k));
+    return api;
   },
 };
 

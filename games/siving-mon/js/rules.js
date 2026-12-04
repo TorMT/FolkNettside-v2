@@ -1,6 +1,8 @@
 // GENERERT av tools/import_pack.py fra pakkens runtime/balance.mjs og runtime/field.mjs (V4-kampregler, V3-feltregler).
 // Eneste kilde til skade, status, PP, rekkefølge, angrepsvalg og feltlåser. Ikke rediger for hånd.
+// HOOKS er tomme kroker (ingen effekt) som js/held-items.js fyller med V6-holdegjenstandene.
 const RULES = (() => {
+const HOOKS={damageFactor:()=>1,defenseFactor:()=>1,directHit:(a,d,m,r)=>r.amount,accuracy:(a,m)=>m.acc,orderBonus:()=>0,speedFactor:()=>1,blocksConfusion:()=>false,endTurn:()=>0};
 // V4 reference battle rules; integrate as the single source of damage and status resolution.
 const stageFactor=n=>n>=0?(2+n)/2:2/(2-n);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -15,12 +17,12 @@ function stats(s,L,individual){const [hp,atk,def,spd]=s.base,[sa,sd]=s.baseSpeci
 function createCombatant(s,level,moves,abilities={},individual){const base=stats(s,level,individual);return {species:s.id,type:s.type,types:typesOf(s),traits:individualTraits(individual),level,base,hp:base.hp,stages:Object.fromEntries(stageKeys.map(k=>[k,0])),pp:Object.fromEntries(moves.map(m=>[m.id,m.pp])),ability:s.ability,abilityKind:abilities[s.ability]?.kind,status:null,confusion:0,guard:false,guardChain:0,acted:false,flinch:false};}
 const aKind=(a,k)=>a.abilityKind===k;
 function effective(a,k){let v=a.base[k]*stageFactor(a.stages[k]||0);if(k==='spd'){if(a.status==='paralysis')v*=.75;if(aKind(a,'fullSpeed')&&a.hp===a.base.hp)v*=1.1;}if(k==='atk'&&a.status==='burn')v*=.75;return v;}
-function damage(att,def,m,chart,rng=Math.random){const mult=m.id==='__struggle'?1:typeEffectiveness(m.type,def,chart),stab=m.id==='__struggle'?1:stabMultiplier(m.type,att),crit=rng()<(m.critRate??.0625);const special=m.category==='special';let attack=effective(att,special?'spatk':'atk'),defense=effective(def,special?'spdef':'def');let ability=1;if(aKind(att,'lowHp')&&att.hp<=att.base.hp/3&&typesOf(att).includes(m.type))ability*=1.2;if(aKind(def,special?'specialGuard':'physicalGuard'))ability*=.85;const base=((2*att.level/5+2)*m.power*attack/defense)/50+2;return {mult,stab,crit,amount:m.power&&mult?Math.max(1,Math.floor(base*stab*mult*(crit?1.5:1)*(.85+.15*rng())*ability)):0};}
-function turnOrder(a,am,b,bm,rng=Math.random){const p=(am.priority||0)-(bm.priority||0);if(p)return p>0?[0,1]:[1,0];const d=effective(a,'spd')-effective(b,'spd');return d?d>0?[0,1]:[1,0]:rng()<.5?[0,1]:[1,0]}
+function damage(att,def,m,chart,rng=Math.random){const mult=m.id==='__struggle'?1:typeEffectiveness(m.type,def,chart),stab=m.id==='__struggle'?1:stabMultiplier(m.type,att),crit=rng()<(m.critRate??.0625);const special=m.category==='special';let attack=effective(att,special?'spatk':'atk'),defense=effective(def,special?'spdef':'def')*HOOKS.defenseFactor(def,m);let ability=1;if(aKind(att,'lowHp')&&att.hp<=att.base.hp/3&&typesOf(att).includes(m.type))ability*=1.2;if(aKind(def,special?'specialGuard':'physicalGuard'))ability*=.85;const base=((2*att.level/5+2)*m.power*attack/defense)/50+2;return {mult,stab,crit,amount:m.power&&mult?Math.max(1,Math.floor(base*stab*mult*(crit?1.5:1)*(.85+.15*rng())*ability*HOOKS.damageFactor(att,def,m,mult))):0};}
+function turnOrder(a,am,b,bm,rng=Math.random){const p=(am.priority||0)-(bm.priority||0);if(p)return p>0?[0,1]:[1,0];const k=HOOKS.orderBonus(a)-HOOKS.orderBonus(b);if(k)return k>0?[0,1]:[1,0];const d=effective(a,'spd')*HOOKS.speedFactor(a)-effective(b,'spd')*HOOKS.speedFactor(b);return d?d>0?[0,1]:[1,0]:rng()<.5?[0,1]:[1,0]}
 const changeStage=(a,k,v)=>{const old=a.stages[k];a.stages[k]=clamp(old+v,-3,3);return a.stages[k]-old};
 const heal=(a,v)=>{const h=Math.min(a.base.hp-a.hp,Math.max(0,Math.floor(v)));a.hp+=h;return h};
 const hurt=(a,v)=>{const d=Math.min(a.hp,Math.max(0,Math.floor(v)));a.hp-=d;return d};
-function status(a,s){const immune={poison:'immunePoison',paralysis:'immuneParalysis',frost:'immuneFrost',confusion:'immuneConfusion'};if(immune[s]&&a.abilityKind===immune[s])return false;if(s==='confusion'){if(a.confusion)return false;a.confusion=3;return true;}if(a.status)return false;a.status=s;a.statusTurns=s==='frost'?2:0;return true;}
+function status(a,s){const immune={poison:'immunePoison',paralysis:'immuneParalysis',frost:'immuneFrost',confusion:'immuneConfusion'};if(immune[s]&&a.abilityKind===immune[s])return false;if(s==='confusion'){if(a.confusion||HOOKS.blocksConfusion(a))return false;a.confusion=3;return true;}if(a.status)return false;a.status=s;a.statusTurns=s==='frost'?2:0;return true;}
 const STRUGGLE={id:'__struggle',name:'Siste innsats',type:'VANLIG',power:45,acc:100,category:'physical',priority:0,effect:{kind:'recoil',value:.25,chance:1}};
 function executeMove(att,def,move,chart,rng=Math.random){
  if(att.hp<=0||def.hp<=0)return {skipped:true};if(att.acted)return {skipped:true};
@@ -33,12 +35,12 @@ function executeMove(att,def,move,chart,rng=Math.random){
  if(move.id&&move.id!==STRUGGLE.id)att.pp[move.id]--;
  const e=move.effect,kind=e?.kind;
  if(kind!=='guard')att.guardChain=0;
- if(rng()*100>=move.acc)return {miss:true};
+ if(rng()*100>=HOOKS.accuracy(att,move))return {miss:true};
  if(kind==='guard'){const success=att.guardChain===0||rng()<Math.pow(1/3,att.guardChain);att.guardChain++;att.guard=success;return {guard:success};}
  if(move.target!=='self'&&def.guard)return {blocked:true};
  if(move.heal)return {healed:heal(att,att.base.hp*move.heal)};
  let event={damage:0,mult:1,stab:1,crit:false,hits:[]};
- if(move.power){const count=kind==='multi'?2:1;for(let i=0;i<count&&def.hp>0;i++){const r=damage(att,def,{...move,power:move.power/count},chart,rng);const actual=hurt(def,r.amount);event.damage+=actual;event.hits.push(actual);event.mult=r.mult;event.stab=r.stab;event.crit||=r.crit;}}
+ if(move.power){const count=kind==='multi'?2:1;for(let i=0;i<count&&def.hp>0;i++){const r=damage(att,def,{...move,power:move.power/count},chart,rng);const actual=hurt(def,HOOKS.directHit(att,def,move,r));event.damage+=actual;event.hits.push(actual);event.mult=r.mult;event.stab=r.stab;event.crit||=r.crit;}}
  if(move.power&&event.mult===0)return {...event,immune:true};
  if(!e||rng()>=e.chance)return event;
  if(kind==='drain')event.healed=heal(att,event.damage*e.value);
@@ -50,7 +52,7 @@ function executeMove(att,def,move,chart,rng=Math.random){
  return event;
 }
 function beginTurn(...mons){for(const a of mons){a.guard=false;a.acted=false;a.flinch=false;}}
-function endTurn(...mons){return mons.map(a=>{if(a.hp<=0)return {};const residual=['poison','burn'].includes(a.status)?hurt(a,Math.max(1,a.base.hp/(a.status==='poison'?8:16))):0;const regenerated=a.hp>0&&aKind(a,'regen')?heal(a,Math.max(1,a.base.hp/32)):0;return {residual,regenerated};});}
+function endTurn(...mons){return mons.map(a=>{if(a.hp<=0)return {};const residual=['poison','burn'].includes(a.status)?hurt(a,Math.max(1,a.base.hp/(a.status==='poison'?8:16))):0;const regenerated=a.hp>0&&aKind(a,'regen')?heal(a,Math.max(1,a.base.hp/32)):0;const item=a.hp>0?HOOKS.endTurn(a):0;return {residual,regenerated,item};});}
 function resetOnSwitch(a){a.stages=Object.fromEntries(stageKeys.map(k=>[k,0]));a.guard=false;a.guardChain=0;a.confusion=0;a.flinch=false;a.acted=false;}
 const learnedMoves=(s,level,moves)=>[...new Set(s.learn.filter(([l,id])=>l<=level&&moves[id]).map(([,id])=>id))];
 function replaceMove(mon,s,moves,slot,newId,{inBattle=false}={}){if(inBattle)throw Error('Angrep kan ikke endres midt i kamp');if(!Number.isInteger(slot)||slot<0||slot>=4||mon.moves.length!==4)throw Error('Ugyldig slot');if(!learnedMoves(s,mon.level,moves).includes(newId)||mon.moves.includes(newId))throw Error('Ulovlig eller duplisert angrep');const old=mon.moves[slot];mon.moves[slot]=newId;return {old,newId};}
@@ -110,5 +112,5 @@ function retreatToSafeWaypoint(save,waypoints,{inBattle=false}={}){
  return {map:w.map,x:w.x,y:w.y,waypoint:id};
 }
 
-return { stageFactor, STAT_KEYS, typesOf, typeEffectiveness, stabMultiplier, individualTraits, stats, createCombatant, damage, turnOrder, STRUGGLE, executeMove, beginTurn, endTurn, resetOnSwitch, learnedMoves, replaceMove, chooseMoves, aiPickMove, advanceLevel, hasFlag, fieldKnown, knownMoves, teachField, equipKnown, checkGate, retreatToSafeWaypoint };
+return { HOOKS, stageFactor, STAT_KEYS, typesOf, typeEffectiveness, stabMultiplier, individualTraits, stats, createCombatant, damage, turnOrder, STRUGGLE, executeMove, beginTurn, endTurn, resetOnSwitch, learnedMoves, replaceMove, chooseMoves, aiPickMove, advanceLevel, hasFlag, fieldKnown, knownMoves, teachField, equipKnown, checkGate, retreatToSafeWaypoint };
 })();

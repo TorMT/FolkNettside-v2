@@ -92,6 +92,43 @@ function db(): PDO {
         win INTEGER NOT NULL,
         created INTEGER NOT NULL,
         PRIMARY KEY (tour_id, user_id, opponent))');
+    // Flerspiller: hvem er pålogget, direkte kamper (lockstep: klientene simulerer, serveren videreformidler valg) og Elo.
+    $pdo->exec('CREATE TABLE IF NOT EXISTS presence (
+        user_id INTEGER PRIMARY KEY,
+        seen INTEGER NOT NULL,
+        status TEXT NOT NULL DEFAULT \'idle\',
+        skin TEXT,
+        place TEXT)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS duels (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        p1 INTEGER NOT NULL,
+        p2 INTEGER NOT NULL,
+        status TEXT NOT NULL DEFAULT \'pending\',  -- pending | active | done | declined | cancelled | disputed | abandoned
+        fair INTEGER NOT NULL DEFAULT 0,
+        seed INTEGER,
+        team1 TEXT,
+        team2 TEXT,
+        r1 TEXT,
+        r2 TEXT,
+        winner INTEGER,
+        last1 INTEGER,
+        last2 INTEGER,
+        created INTEGER NOT NULL,
+        updated INTEGER NOT NULL)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS duel_moves (
+        duel_id INTEGER NOT NULL,
+        step INTEGER NOT NULL,
+        user_id INTEGER NOT NULL,
+        act TEXT NOT NULL,
+        created INTEGER NOT NULL,
+        PRIMARY KEY (duel_id, step, user_id))');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS ratings (
+        user_id INTEGER PRIMARY KEY,
+        elo REAL NOT NULL DEFAULT 1000,
+        wins INTEGER NOT NULL DEFAULT 0,
+        losses INTEGER NOT NULL DEFAULT 0,
+        draws INTEGER NOT NULL DEFAULT 0)');
+    try { $pdo->exec('ALTER TABLE trades ADD COLUMN target INTEGER'); } catch (PDOException $e) { /* finnes allerede */ }
     return $pdo;
 }
 
@@ -147,7 +184,7 @@ function give_mon(array &$save, array $mon): void {
     $save['dex']['seen']   = array_values(array_unique(array_merge($save['dex']['seen'] ?? [], [$id])));
 }
 function mon_summary(array $m): array {
-    return ['species' => $m['species'], 'name' => $m['nick'] ?? null, 'level' => $m['level'], 'ot' => $m['ot'] ?? null];
+    return ['species' => $m['species'], 'name' => $m['nick'] ?? null, 'level' => $m['level'], 'ot' => $m['ot'] ?? null, 'shiny' => !empty($m['shiny'])];
 }
 
 // ---------- Leaderboard og profil (lagringsformat v2) ----------
@@ -183,6 +220,76 @@ function in_tour(int $tid, int $uid): bool {
     $q = db()->prepare('SELECT 1 FROM tour_players WHERE tour_id = ? AND user_id = ?');
     $q->execute([$tid, $uid]);
     return (bool)$q->fetch();
+}
+
+// ---------- Flerspiller ----------
+const ONLINE_SECONDS = 40;     // regnes som pålogget så lenge klienten har pinget nylig
+const CHALLENGE_SECONDS = 90;  // en utfordring utløper hvis den ikke besvares
+const CLAIM_SECONDS = 90;      // motstanderen har vært borte så lenge → du kan kreve seier
+const ABANDON_SECONDS = 600;   // ingen av dem har gjort noe på ti minutter → kampen er forlatt
+const SKIN_RE = '/^[a-z_]{1,24}$/';
+
+// Laget slik det ligger i serverens lagring. Klienten regner ut stats selv fra art, level og uid.
+function team_of(array $save): array {
+    $rules = $save['rules'] ?? null;
+    return array_map(fn($m) => [
+        'species' => $m['species'], 'level' => $m['level'], 'moves' => $m['moves'] ?? [], 'nick' => $m['nick'] ?? null,
+        'uid' => is_string($m['uid'] ?? null) ? mb_substr($m['uid'], 0, 40) : null, 'fieldLearned' => str_list($m['fieldLearned'] ?? [], 10),
+        'heldItem' => is_string($m['heldItem'] ?? null) && preg_match(SKIN_RE, $m['heldItem']) ? $m['heldItem'] : null,
+        'shiny' => !empty($m['shiny']), 'hiddenAbility' => !empty($m['hiddenAbility']), 'rules' => $rules,
+        'friendship' => is_int($m['friendship'] ?? null) ? max(0, min(255, $m['friendship'])) : 50,
+    ], array_slice($save['party'] ?? [], 0, 6));
+}
+function rating(int $uid): array {
+    $q = db()->prepare('SELECT elo, wins, losses, draws FROM ratings WHERE user_id = ?');
+    $q->execute([$uid]);
+    return $q->fetch() ?: ['elo' => 1000.0, 'wins' => 0, 'losses' => 0, 'draws' => 0];
+}
+function put_rating(int $uid, array $r): void {
+    db()->prepare('INSERT INTO ratings (user_id, elo, wins, losses, draws) VALUES (?, ?, ?, ?, ?)
+        ON CONFLICT(user_id) DO UPDATE SET elo = excluded.elo, wins = excluded.wins, losses = excluded.losses, draws = excluded.draws')
+        ->execute([$uid, $r['elo'], $r['wins'], $r['losses'], $r['draws']]);
+}
+// Avslutter en kamp. $score1 = 1 (spiller 1 vant), 0 (tapte) eller 0.5 (uavgjort). Elo med K = 32.
+function finish_duel(array $d, float $score1, string $status = 'done'): void {
+    $a = rating((int)$d['p1']); $b = rating((int)$d['p2']);
+    $exp = 1 / (1 + pow(10, ($b['elo'] - $a['elo']) / 400));
+    $a['elo'] = round($a['elo'] + 32 * ($score1 - $exp), 1);
+    $b['elo'] = round($b['elo'] + 32 * ((1 - $score1) - (1 - $exp)), 1);
+    if ($score1 === 1.0) { $a['wins']++; $b['losses']++; } elseif ($score1 === 0.0) { $a['losses']++; $b['wins']++; } else { $a['draws']++; $b['draws']++; }
+    put_rating((int)$d['p1'], $a); put_rating((int)$d['p2'], $b);
+    $winner = $score1 === 1.0 ? $d['p1'] : ($score1 === 0.0 ? $d['p2'] : null);
+    db()->prepare('UPDATE duels SET status = ?, winner = ?, updated = ? WHERE id = ?')->execute([$status, $winner, time(), $d['id']]);
+}
+function duel_for(int $id, int $uid): array {
+    $q = db()->prepare('SELECT * FROM duels WHERE id = ?');
+    $q->execute([$id]);
+    $d = $q->fetch() ?: fail('Fant ikke kampen', 404);
+    if ((int)$d['p1'] !== $uid && (int)$d['p2'] !== $uid) fail('Du er ikke med i denne kampen', 403);
+    // Ingen av dem har gjort noe på lenge: kampen er forlatt (teller ikke).
+    if ($d['status'] === 'active' && time() - max((int)$d['last1'], (int)$d['last2']) > ABANDON_SECONDS) {
+        db()->prepare("UPDATE duels SET status = 'abandoned', updated = ? WHERE id = ?")->execute([time(), $d['id']]);
+        $d['status'] = 'abandoned';
+    }
+    return $d;
+}
+function name_of(int $uid): string {
+    $q = db()->prepare('SELECT username FROM users WHERE id = ?');
+    $q->execute([$uid]);
+    return (string)$q->fetchColumn();
+}
+function active_duel_of(int $uid): ?array {
+    $q = db()->prepare("SELECT * FROM duels WHERE status = 'active' AND (p1 = ? OR p2 = ?) AND MAX(last1, last2) > ? ORDER BY id DESC LIMIT 1");
+    $q->execute([$uid, $uid, time() - ABANDON_SECONDS]);
+    return $q->fetch() ?: null;
+}
+// Gyldig handling i en kamp: {t: move|switch|replace|wait|forfeit, i: 0–5}
+function clean_act($raw): array {
+    $a = json_decode((string)$raw, true);
+    if (!is_array($a) || !in_array($a['t'] ?? '', ['move', 'switch', 'replace', 'wait', 'forfeit'], true)) fail('Ugyldig handling');
+    $i = $a['i'] ?? 0;
+    if (!is_int($i) || $i < -1 || $i > 5) fail('Ugyldig handling');
+    return ['t' => $a['t'], 'i' => $i];
 }
 
 
@@ -243,7 +350,8 @@ case 'save': {
 }
 
 case 'leaderboard': {
-    $rows = db()->query('SELECT u.id, u.username, s.data FROM saves s JOIN users u ON u.id = s.user_id')->fetchAll();
+    $rows = db()->query('SELECT u.id, u.username, s.data, r.elo, r.wins AS dw, r.losses AS dl, p.seen, p.skin
+        FROM saves s JOIN users u ON u.id = s.user_id LEFT JOIN ratings r ON r.user_id = u.id LEFT JOIN presence p ON p.user_id = u.id')->fetchAll();
     $list = [];
     foreach ($rows as $r) {
         $s = json_decode($r['data'], true);
@@ -251,6 +359,10 @@ case 'leaderboard': {
         $f = is_array($s['flags'] ?? null) ? $s['flags'] : [];
         $caught = int_list($s['dex']['caught'] ?? []);
         $grade = $s['sluppenGrade'] ?? null;
+        $party = is_array($s['party'] ?? null) ? $s['party'] : [];
+        $box = is_array($s['box'] ?? null) ? $s['box'] : [];
+        $top = null;
+        foreach (array_merge($party, $box) as $m) if (is_array($m) && is_int($m['level'] ?? null) && (!$top || $m['level'] > $top['level'])) $top = $m;
         $list[] = [
             'username' => $r['username'],
             'xp'       => (int)($s['xp'] ?? 0),
@@ -263,7 +375,16 @@ case 'leaderboard': {
             'sluppen'  => is_string($grade) && preg_match('/^[A-E]$/', $grade) ? $grade : null,
             'rank'     => rank_title($s),
             'league'   => !empty($f['league_cleared']),
-            'hasTeam'  => count($s['party'] ?? []) > 0,
+            'hasTeam'  => count($party) > 0,
+            'topLevel' => $top ? (int)$top['level'] : 0,
+            'topMon'   => $top ? mon_summary($top) : null,
+            'teamLevel'=> array_sum(array_map(fn($m) => is_int($m['level'] ?? null) ? $m['level'] : 0, array_slice($party, 0, 6))),
+            'elo'      => $r['elo'] !== null ? (int)round((float)$r['elo']) : 1000,
+            'duelW'    => (int)($r['dw'] ?? 0),
+            'duelL'    => (int)($r['dl'] ?? 0),
+            'achievements' => is_array($s['achievements'] ?? null) ? count($s['achievements']) : 0,
+            'skin'     => is_string($r['skin']) && preg_match(SKIN_RE, $r['skin']) ? $r['skin'] : null,
+            'online'   => $r['seen'] !== null && time() - (int)$r['seen'] <= ONLINE_SECONDS,
         ];
     }
     usort($list, fn($a, $b) => $b['xp'] <=> $a['xp']);
@@ -358,23 +479,23 @@ case 'team': {
     $s = db()->prepare('SELECT s.data FROM saves s JOIN users u ON u.id = s.user_id WHERE u.username = ?');
     $s->execute([(string)param('user', '')]);
     $r = $s->fetch() ?: fail('Fant ikke spilleren', 404);
-    $save = json_decode($r['data'], true);
     // uid trengs for individuelle stats (+2/−2); stats regnes ut av klienten fra art, level og uid, aldri fra lagrede tall.
-    $rules = $save['rules'] ?? null;
-    $team = array_map(fn($m) => ['species' => $m['species'], 'level' => $m['level'], 'moves' => $m['moves'] ?? [], 'nick' => $m['nick'] ?? null,
-        'uid' => is_string($m['uid'] ?? null) ? mb_substr($m['uid'], 0, 40) : null, 'fieldLearned' => str_list($m['fieldLearned'] ?? [], 10), 'rules' => $rules],
-        array_slice($save['party'] ?? [], 0, 6));
-    out(['team' => $team]);
+    out(['team' => team_of(json_decode($r['data'], true))]);
 }
 
 case 'trades': {
     $u = auth();
-    $q = db()->query("SELECT t.*, a.username AS from_name, b.username AS to_name
-        FROM trades t JOIN users a ON a.id = t.from_user LEFT JOIN users b ON b.id = t.to_user
-        ORDER BY t.id DESC LIMIT 100")->fetchAll();
+    // Åpne tilbud til alle, tilbud til deg og dine egne. Ferdige bytter vises for alle.
+    $q = db()->prepare("SELECT t.*, a.username AS from_name, b.username AS to_name, c.username AS target_name
+        FROM trades t JOIN users a ON a.id = t.from_user LEFT JOIN users b ON b.id = t.to_user LEFT JOIN users c ON c.id = t.target
+        WHERE t.status <> 'open' OR t.target IS NULL OR t.target = ? OR t.from_user = ?
+        ORDER BY t.id DESC LIMIT 100");
+    $q->execute([$u['id'], $u['id']]);
+    $q = $q->fetchAll();
     $list = array_map(fn($t) => [
         'id' => (int)$t['id'], 'status' => $t['status'], 'want' => $t['want'],
         'from' => $t['from_name'], 'to' => $t['to_name'], 'mine' => (int)$t['from_user'] === (int)$u['id'],
+        'target' => $t['target_name'], 'forMe' => (int)($t['target'] ?? 0) === (int)$u['id'],
         'offer' => mon_summary(json_decode($t['offer_mon'], true)),
         'reply' => $t['reply_mon'] ? mon_summary(json_decode($t['reply_mon'], true)) : null,
         'created' => (int)$t['created'],
@@ -391,8 +512,11 @@ case 'trade_create': {
     $save = $cur['save'];
     $mon = take_mon($save, (string)param('mon', '')) ?? fail('Fant ikke monsteret');
     if (count($save['party']) === 0) fail('Du kan ikke bytte bort ditt siste monster på laget');
-    db()->prepare('INSERT INTO trades (from_user, offer_mon, want, created) VALUES (?, ?, ?, ?)')
-        ->execute([$u['id'], json_encode($mon, JSON_UNESCAPED_UNICODE), mb_substr((string)param('want', ''), 0, 120), time()]);
+    $to = trim((string)param('to', ''));
+    $target = $to !== '' ? user_id_by_name($to) : null;
+    if ($target === (int)$u['id']) fail('Du kan ikke bytte med deg selv');
+    db()->prepare('INSERT INTO trades (from_user, offer_mon, want, created, target) VALUES (?, ?, ?, ?, ?)')
+        ->execute([$u['id'], json_encode($mon, JSON_UNESCAPED_UNICODE), mb_substr((string)param('want', ''), 0, 120), time(), $target]);
     $rev = write_save($u['id'], $save);
     db()->exec('COMMIT');
     out(['save' => $save, 'rev' => $rev]);
@@ -406,12 +530,14 @@ case 'trade_accept': {
     $s->execute([(int)param('id')]);
     $t = $s->fetch() ?: fail('Tilbudet finnes ikke lenger');
     if ((int)$t['from_user'] === (int)$u['id']) fail('Du kan ikke godta ditt eget tilbud');
+    if ($t['target'] !== null && (int)$t['target'] !== (int)$u['id']) fail('Tilbudet er til en annen spiller', 403);
     $cur = load_save($u['id']) ?? fail('Lagre spillet først');
     if ((int)param('rev', -1) !== $cur['rev']) { db()->exec('ROLLBACK'); out(['error' => 'Lagre/last inn på nytt først', 'conflict' => true], 409); }
     $mine = $cur['save'];
     $reply = take_mon($mine, (string)param('mon', '')) ?? fail('Fant ikke monsteret ditt');
     $offer = json_decode($t['offer_mon'], true);
     $offer['traded'] = true; $reply['traded'] = true;
+    $offer['friendship'] = 50; $reply['friendship'] = 50;   // ny eier: vennskapet starter på nytt (V7)
     give_mon($mine, $offer);
     $theirs = load_save((int)$t['from_user'])['save'];
     give_mon($theirs, $reply);
@@ -435,6 +561,184 @@ case 'trade_cancel': {
     db()->prepare("UPDATE trades SET status = 'cancelled', closed = ? WHERE id = ?")->execute([time(), $t['id']]);
     db()->exec('COMMIT');
     out(['save' => $save, 'rev' => $rev]);
+}
+
+case 'ping': {
+    // Klienten pinger hvert ~10. sekund når du er logget inn. Svaret er alt lobbyen trenger.
+    $u = auth();
+    $me = (int)$u['id'];
+    $status = in_array(param('status'), ['idle', 'battle', 'duel'], true) ? param('status') : 'idle';
+    $skin = preg_match(SKIN_RE, (string)param('skin', '')) ? (string)param('skin') : null;
+    $place = mb_substr(preg_replace('/[^\p{L}0-9 \-]/u', '', (string)param('place', '')), 0, 30);
+    db()->prepare('INSERT INTO presence (user_id, seen, status, skin, place) VALUES (?, ?, ?, ?, ?)
+        ON CONFLICT(user_id) DO UPDATE SET seen = excluded.seen, status = excluded.status, skin = excluded.skin, place = excluded.place')
+        ->execute([$me, time(), $status, $skin, $place]);
+    $q = db()->prepare('SELECT u.username, p.status, p.skin, p.place, s.data, r.elo FROM presence p JOIN users u ON u.id = p.user_id
+        LEFT JOIN saves s ON s.user_id = u.id LEFT JOIN ratings r ON r.user_id = u.id WHERE p.seen >= ? AND p.user_id <> ? ORDER BY u.username');
+    $q->execute([time() - ONLINE_SECONDS, $me]);
+    $online = [];
+    foreach ($q->fetchAll() as $r) {
+        $s = json_decode((string)$r['data'], true) ?: [];
+        $levels = array_map(fn($m) => (int)($m['level'] ?? 0), array_merge($s['party'] ?? [], $s['box'] ?? []));
+        $online[] = ['username' => $r['username'], 'status' => $r['status'], 'skin' => $r['skin'], 'place' => $r['place'],
+            'rank' => rank_title($s), 'topLevel' => $levels ? max($levels) : 0, 'elo' => $r['elo'] !== null ? (int)round((float)$r['elo']) : 1000,
+            'hasTeam' => count($s['party'] ?? []) > 0, 'lead' => isset($s['party'][0]) ? mon_summary($s['party'][0]) : null];
+    }
+    $in = db()->prepare("SELECT d.id, d.fair, u.username AS from_name FROM duels d JOIN users u ON u.id = d.p1 WHERE d.p2 = ? AND d.status = 'pending' AND d.created >= ?");
+    $in->execute([$me, time() - CHALLENGE_SECONDS]);
+    $outq = db()->prepare("SELECT d.id, d.status, u.username AS to_name FROM duels d JOIN users u ON u.id = d.p2 WHERE d.p1 = ? AND d.status IN ('pending', 'active', 'declined') AND d.updated >= ? ORDER BY d.id DESC LIMIT 1");
+    $outq->execute([$me, time() - CHALLENGE_SECONDS]);
+    $active = active_duel_of($me);
+    $tr = db()->prepare("SELECT COUNT(*) FROM trades WHERE status = 'open' AND target = ?");
+    $tr->execute([$me]);
+    $mine = rating($me);
+    out(['online' => $online, 'challenges' => $in->fetchAll(), 'outgoing' => $outq->fetch() ?: null,
+        'active' => $active ? (int)$active['id'] : null, 'tradesForMe' => (int)$tr->fetchColumn(),
+        'rating' => ['elo' => (int)round((float)$mine['elo']), 'wins' => (int)$mine['wins'], 'losses' => (int)$mine['losses'], 'draws' => (int)$mine['draws']]]);
+}
+
+case 'duel_challenge': {
+    $u = auth();
+    $me = (int)$u['id'];
+    $to = user_id_by_name((string)param('user', ''));
+    if ($to === $me) fail('Du kan ikke utfordre deg selv');
+    $p = db()->prepare('SELECT seen FROM presence WHERE user_id = ?');
+    $p->execute([$to]);
+    if (time() - (int)$p->fetchColumn() > ONLINE_SECONDS) fail('Spilleren er ikke pålogget');
+    if (active_duel_of($me)) fail('Du er allerede i en kamp');
+    if (active_duel_of($to)) fail('Spilleren er opptatt i en annen kamp');
+    $mine = load_save($me) ?? fail('Lagre spillet først');
+    if (!count($mine['save']['party'] ?? [])) fail('Du har ingen på laget');
+    db()->prepare("UPDATE duels SET status = 'cancelled', updated = ? WHERE p1 = ? AND status = 'pending'")->execute([time(), $me]);
+    db()->prepare('INSERT INTO duels (p1, p2, fair, team1, created, updated) VALUES (?, ?, ?, ?, ?, ?)')
+        ->execute([$me, $to, param('fair') ? 1 : 0, json_encode(team_of($mine['save']), JSON_UNESCAPED_UNICODE), time(), time()]);
+    out(['id' => (int)db()->lastInsertId()]);
+}
+
+case 'duel_cancel': {
+    $u = auth();
+    db()->prepare("UPDATE duels SET status = 'cancelled', updated = ? WHERE id = ? AND p1 = ? AND status = 'pending'")->execute([time(), (int)param('id'), $u['id']]);
+    out(['ok' => true]);
+}
+
+case 'duel_respond': {
+    $u = auth();
+    $me = (int)$u['id'];
+    db()->exec('BEGIN IMMEDIATE');
+    $d = duel_for((int)param('id'), $me);
+    if ((int)$d['p2'] !== $me || $d['status'] !== 'pending' || time() - (int)$d['created'] > CHALLENGE_SECONDS) { db()->exec('ROLLBACK'); fail('Utfordringen er ikke lenger gyldig'); }
+    if (!param('accept')) {
+        db()->prepare("UPDATE duels SET status = 'declined', updated = ? WHERE id = ?")->execute([time(), $d['id']]);
+        db()->exec('COMMIT');
+        out(['ok' => true]);
+    }
+    if (active_duel_of($me)) { db()->exec('ROLLBACK'); fail('Du er allerede i en kamp'); }
+    $mine = load_save($me);
+    if (!$mine || !count($mine['save']['party'] ?? [])) { db()->exec('ROLLBACK'); fail('Lagre spillet først'); }
+    db()->prepare("UPDATE duels SET status = 'active', team2 = ?, seed = ?, last1 = ?, last2 = ?, updated = ? WHERE id = ?")
+        ->execute([json_encode(team_of($mine['save']), JSON_UNESCAPED_UNICODE), random_int(1, 2147483646), time(), time(), time(), $d['id']]);
+    db()->exec('COMMIT');
+    out(['id' => (int)$d['id']]);
+}
+
+case 'duel_state': {
+    // Valg vises først når begge har valgt i samme steg, så ingen kan se motstanderens valg på forhånd.
+    $u = auth();
+    $me = (int)$u['id'];
+    $d = duel_for((int)param('id'), $me);
+    $n = (int)$d['p1'] === $me ? 1 : 2;
+    if ($d['status'] === 'active') db()->prepare("UPDATE duels SET last$n = ? WHERE id = ?")->execute([time(), $d['id']]);
+    $q = db()->prepare('SELECT step, user_id, act FROM duel_moves WHERE duel_id = ? AND step >= ? ORDER BY step');
+    $q->execute([$d['id'], max(0, (int)param('from', 0))]);
+    $by = [];
+    foreach ($q->fetchAll() as $r) $by[(int)$r['step']][(int)$r['user_id'] === (int)$d['p1'] ? 1 : 2] = json_decode($r['act'], true);
+    $steps = [];
+    foreach ($by as $step => $acts) if (isset($acts[1], $acts[2])) $steps[] = ['step' => $step, 'a1' => $acts[1], 'a2' => $acts[2]];
+    $opp = $n === 1 ? 'last2' : 'last1';
+    out(['id' => (int)$d['id'], 'status' => $d['status'], 'me' => $n, 'p1' => name_of((int)$d['p1']), 'p2' => name_of((int)$d['p2']),
+        'fair' => (bool)$d['fair'], 'seed' => $d['status'] === 'pending' ? null : (int)$d['seed'],
+        'team1' => json_decode((string)$d['team1'], true), 'team2' => json_decode((string)$d['team2'], true),
+        'steps' => $steps, 'winner' => $d['winner'] !== null ? ((int)$d['winner'] === (int)$d['p1'] ? 1 : 2) : null,
+        'oppIdle' => $d['status'] === 'active' ? time() - (int)$d[$opp] : 0]);
+}
+
+case 'duel_move': {
+    $u = auth();
+    $me = (int)$u['id'];
+    db()->exec('BEGIN IMMEDIATE');
+    $d = duel_for((int)param('id'), $me);
+    if ($d['status'] !== 'active') { db()->exec('ROLLBACK'); fail('Kampen er over'); }
+    $n = (int)$d['p1'] === $me ? 1 : 2;
+    $step = (int)param('step', -1);
+    // Neste steg er etter det siste steget begge har valgt i.
+    $q = db()->prepare('SELECT step FROM duel_moves WHERE duel_id = ? GROUP BY step HAVING COUNT(*) = 2 ORDER BY step DESC LIMIT 1');
+    $q->execute([$d['id']]);
+    $last = $q->fetchColumn();
+    $expect = $last === false ? 0 : (int)$last + 1;
+    if ($step !== $expect) { db()->exec('ROLLBACK'); fail("Feil steg (venter $expect)", 409); }
+    $act = clean_act(param('act'));
+    try {
+        db()->prepare('INSERT INTO duel_moves (duel_id, step, user_id, act, created) VALUES (?, ?, ?, ?, ?)')
+            ->execute([$d['id'], $step, $me, json_encode($act), time()]);
+    } catch (PDOException $e) { db()->exec('ROLLBACK'); fail('Du har allerede valgt i dette steget', 409); }
+    db()->prepare("UPDATE duels SET last$n = ?, updated = ? WHERE id = ?")->execute([time(), time(), $d['id']]);
+    if ($act['t'] === 'forfeit') finish_duel($d, $n === 1 ? 0.0 : 1.0);
+    db()->exec('COMMIT');
+    out(['ok' => true]);
+}
+
+case 'duel_result': {
+    // Begge klientene melder hva de så. Stemmer det, telles kampen. Ellers merkes den som omstridt (teller ikke).
+    $u = auth();
+    $me = (int)$u['id'];
+    db()->exec('BEGIN IMMEDIATE');
+    $d = duel_for((int)param('id'), $me);
+    if ($d['status'] !== 'active') { db()->exec('COMMIT'); out(['status' => $d['status']]); }
+    $n = (int)$d['p1'] === $me ? 1 : 2;
+    $res = in_array(param('result'), ['win', 'lose', 'draw'], true) ? param('result') : fail('Ugyldig resultat');
+    // Oversett til spiller 1 sitt perspektiv
+    $as1 = $n === 1 ? $res : ($res === 'win' ? 'lose' : ($res === 'lose' ? 'win' : 'draw'));
+    db()->prepare("UPDATE duels SET r$n = ?, last$n = ?, updated = ? WHERE id = ?")->execute([$as1, time(), time(), $d['id']]);
+    $other = $n === 1 ? $d['r2'] : $d['r1'];
+    $status = 'active';
+    if ($other !== null) {
+        if ($other === $as1) { finish_duel($d, $as1 === 'win' ? 1.0 : ($as1 === 'lose' ? 0.0 : 0.5)); $status = 'done'; }
+        else { db()->prepare("UPDATE duels SET status = 'disputed', updated = ? WHERE id = ?")->execute([time(), $d['id']]); $status = 'disputed'; }
+    }
+    db()->exec('COMMIT');
+    out(['status' => $status]);
+}
+
+case 'duel_forfeit': {
+    $u = auth();
+    $me = (int)$u['id'];
+    db()->exec('BEGIN IMMEDIATE');
+    $d = duel_for((int)param('id'), $me);
+    if ($d['status'] === 'active') finish_duel($d, (int)$d['p1'] === $me ? 0.0 : 1.0);
+    db()->exec('COMMIT');
+    out(['ok' => true]);
+}
+
+case 'duel_claim': {
+    $u = auth();
+    $me = (int)$u['id'];
+    db()->exec('BEGIN IMMEDIATE');
+    $d = duel_for((int)param('id'), $me);
+    if ($d['status'] !== 'active') { db()->exec('ROLLBACK'); fail('Kampen er over'); }
+    $n = (int)$d['p1'] === $me ? 1 : 2;
+    if (time() - (int)$d[$n === 1 ? 'last2' : 'last1'] < CLAIM_SECONDS) { db()->exec('ROLLBACK'); fail('Motstanderen er fortsatt med'); }
+    finish_duel($d, $n === 1 ? 1.0 : 0.0);
+    db()->exec('COMMIT');
+    out(['ok' => true]);
+}
+
+case 'duels_recent': {
+    $u = auth();
+    $q = db()->prepare("SELECT d.id, d.status, d.winner, d.fair, d.updated, a.username AS p1, b.username AS p2, d.p1 AS p1id
+        FROM duels d JOIN users a ON a.id = d.p1 JOIN users b ON b.id = d.p2 WHERE d.status IN ('done', 'disputed') ORDER BY d.updated DESC LIMIT 20");
+    $q->execute();
+    out(['duels' => array_map(fn($r) => ['p1' => $r['p1'], 'p2' => $r['p2'], 'status' => $r['status'], 'fair' => (bool)$r['fair'],
+        'winner' => $r['winner'] === null ? null : ((int)$r['winner'] === (int)$r['p1id'] ? $r['p1'] : $r['p2']), 'at' => (int)$r['updated']], $q->fetchAll())]);
 }
 
 default:
