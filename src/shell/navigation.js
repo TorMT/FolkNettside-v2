@@ -3,6 +3,7 @@ export const PRIMARY_NAV=[
   {id:"portfolio",label:"Projects",route:"/portfolio"},
   {id:"engineering",label:"Engineering",route:"/engineering"},
   {id:"diverse",label:"Diverse",route:"/diverse"},
+  {id:"spill",label:"Spill",route:"/spill"},
   {id:"about",label:"About",route:"/about"},
   {id:"cv",label:"CV",route:"/cv"},
   {id:"contact",label:"Contact",route:"/contact"}
@@ -65,6 +66,7 @@ export function renderTopShell(active,{coursesLabel="Courses",account={},folkAcc
   </header>
   <nav class="mobile-nav" aria-label="Primary">${mobile}</nav>
   <nav class="mobile-more-menu" id="mobile-more-menu" aria-label="Additional navigation" hidden>
+    <button type="button" data-go="/spill">Spill</button>
     <button type="button" data-go="/about">About</button>
     <button type="button" data-go="/cv">CV</button>
     <button type="button" data-go="/contact">Contact</button>
