@@ -194,3 +194,13 @@ test("STA plate is an active project with page, 3D viewers, taco data and stress
  const detail=renderProjectDetail(project);
  assert.match(detail,/href="\.\/assets\/demos\/sta-plate\/index\.html"/);
 });
+
+test("door hinge plate project has checked-in photos and STL download",()=>{
+ const project=projects.find(p=>p.slug==="festeplate-dor");
+ assert.ok(project,"hinge plate project card must exist");
+ for(const file of ["festeplate-stl.zip","img/montert.jpg","img/sprukket.jpg","img/printing.jpg"])
+   assert.ok(existsSync(new URL(`../assets/demos/festeplate/${file}`,import.meta.url)),"missing: "+file);
+ for(const g of project.gallery) assert.ok(projectImageURL(g.src),"gallery image rejected: "+g.src);
+ const detail=renderProjectDetail(project);
+ assert.match(detail,/href="\.\/assets\/demos\/festeplate\/festeplate-stl\.zip" download/);
+});
