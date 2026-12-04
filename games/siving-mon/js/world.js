@@ -240,7 +240,7 @@ function drawWorld(ctx, m, player) {
   persons.push({ y: player.y, draw: () => {
     if (under === '~' && !blit(ctx, 'assets/tiles/boat.png', 0, 0, 32, 32, ppx - 8, ppy - 4, 48, 48)) { ctx.fillStyle = '#92400e'; ctx.beginPath(); ctx.ellipse(ppx + 16, ppy + 26, 15, 6, 0, 0, 7); ctx.fill(); }
     if (under === 'p') { ctx.fillStyle = 'rgba(236,72,153,0.5)'; ctx.beginPath(); ctx.ellipse(ppx + 16, ppy + 28, 14, 5, 0, 0, 7); ctx.fill(); }
-    drawPerson(ctx, ppx, ppy, player.color || '#0f766e', player.dir, true, 'spiller_01', !!player.moving, t);
+    drawPerson(ctx, ppx, ppy, player.color || '#0f766e', player.dir, true, (typeof SKINS !== 'undefined' && player.skinId && SKINS[player.skinId]?.sprite) || 'spiller_01', !!player.moving, t);
   } });
   persons.sort((a, b) => a.y - b.y).forEach(p => p.draw());
   // etiketter
@@ -303,6 +303,13 @@ function drawObject(ctx, m, o, px, py, ms, t) {
 // Person: gangfigur fra pakken (4 retninger × 3 bilder, gangsekvens 0-1-0-2) med reserve-tegning.
 const WALK_DIRS = ['down', 'left', 'right', 'up'], WALK_SEQ = [0, 1, 0, 2];
 function drawPerson(ctx, px, py, color, dir, isPlayer, sheet, moving, t) {
+  if (sheet && sheet.startsWith('assets/')) {
+    // V6-skin: 3 kolonner (gange, midtrammen er stillestående) × 4 retninger, 24×32
+    const row = Math.max(0, WALK_DIRS.indexOf(dir)), f = moving ? [0, 1, 2, 1][Math.floor((t || 0) * 1000 / 125) % 4] : 1;
+    ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(px + 16, py + 29, 11, 4, 0, 0, 7); ctx.fill();
+    if (blit(ctx, sheet, f * 24, row * 32, 24, 32, px + 16 - 12 * PX, py + 31 - 30 * PX, 24 * PX, 32 * PX)) return;
+    sheet = 'spiller_01';
+  }
   if (sheet) {
     const row = Math.max(0, WALK_DIRS.indexOf(dir)), f = moving ? WALK_SEQ[Math.floor((t || 0) * 1000 / 125) % 4] : 0;
     ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(px + 16, py + 29, 11, 4, 0, 0, 7); ctx.fill();

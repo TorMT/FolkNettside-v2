@@ -21,6 +21,8 @@ const game = {
       rival: { name: 'Rivalen', starter: null }, starter: null, stats: { wins: 0, losses: 0, pvpWins: 0, catches: 0 },
       playtime: 0, leagueTime: null, sluppenGrade: null, visited: [], created: Date.now(),
       rules: RULES_VERSION, manuals: [],
+      // V6: holdegjenstander (egen beholdning), skjulte prestasjoner, klær
+      held: {}, achievements: {}, unlockedSkins: ['standard'], skinId: 'standard',
     };
   },
   normalize(save) {
@@ -30,7 +32,11 @@ const game = {
     save.dex.seen ||= []; save.dex.caught ||= [];
     // PHP kan gjøre tomme objekter om til tomme lister; lister mister tekstnøkler i JSON, så gjør dem til objekter igjen.
     const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
-    for (const k of ['flags', 'maps', 'bag', 'stats', 'rival']) save[k] = obj(save[k]);
+    for (const k of ['flags', 'maps', 'bag', 'stats', 'rival', 'held', 'achievements']) save[k] = obj(save[k]);
+    if (Array.isArray(save.skins)) save.unlockedSkins = [...new Set([...save.unlockedSkins, ...save.skins])]; // referansefeltet i V6
+    save.unlockedSkins = save.unlockedSkins.filter(k => SKINS[k]);
+    if (!SKINS[save.skinId]) save.skinId = 'standard';
+    for (const k of Object.keys(save.held)) if (!HELD[k] || !(save.held[k] > 0)) delete save.held[k];
     for (const id of Object.keys(save.maps)) {
       const ms = save.maps[id] = obj(save.maps[id]);
       for (const k of ['sw', 'slots', 'crates', 'seq', 'cleared']) ms[k] = obj(ms[k]);
@@ -132,9 +138,10 @@ function migrateMon(m, fromRules) {
   return m;
 }
 
-function toast(text) {
-  const t = document.createElement('div'); t.className = 'toast'; t.textContent = text;
+function toast(text, kind = '') {
+  const t = document.createElement('div'); t.className = 'toast ' + kind; t.textContent = text;
   document.getElementById('toasts').append(t);
+  setTimeout(() => t.classList.add('out'), 3600);
   setTimeout(() => t.remove(), 4000);
 }
 
@@ -236,23 +243,32 @@ async function startMenu() {
   game.busy = true;
   const local = game.loadLocal();
   const hasOld = (() => { try { return !!localStorage.getItem(OLD_KEY); } catch (e) { return false; } })();
+  Sound.music('samfundet');
   const choice = await UI.panel('Siving-Mon', (body, close) => {
     const online = Api.enabled();
+    body.closest('#panel').classList.add('start');
+    const starters = STARTERS.map(n => `<canvas width="72" height="72" data-sp="${ID[n]}"></canvas>`).join('');
     body.innerHTML = `
-      <p class="lead">Fra nybarslet Mannhullitt på Tyholt til Sivilingeniørmester på Gløshaugen – og deretter den virkelige prøven på Sluppen.</p>
-      ${online ? (Api.token ? `<p>Innlogget som <b>${esc(game.username)}</b>. <button class="link" data-a="logout">Logg ut</button></p>` : `
-        <form class="login">
-          <input name="u" placeholder="Brukernavn" autocomplete="username" required>
-          <input name="p" type="password" placeholder="Passord" autocomplete="current-password" required>
-          <div class="row"><button type="submit">Logg inn</button><button type="button" data-a="register">Ny bruker</button></div>
-          <p class="err" hidden></p>
-        </form>`) : '<p class="muted">Nettfunksjonene er ikke slått på, så spillet lagres bare i denne nettleseren.</p>'}
-      <div class="row">
-        <button class="big" data-a="play">${local?.save ? 'Fortsett' : 'Nytt spill'}${online && !Api.token ? ' (uten konto)' : ''}</button>
-        ${local?.save ? '<button data-a="new">Nytt spill</button>' : ''}
+      <div class="hero"><div class="logo">Siving<span>-</span>Mon</div><div class="starters">${starters}</div>
+        <p class="lead">Fra nybarslet Mannhullitt på Tyholt til Sivilingeniørmester på Gløshaugen – og deretter den virkelige prøven på Sluppen.</p></div>
+      <div class="start-grid">
+        <div class="start-actions">
+          <button class="big xl" data-a="play">${local?.save ? '▶ Fortsett' : '▶ Nytt spill'}${online && !Api.token ? ' <small>(uten konto)</small>' : ''}</button>
+          ${local?.save ? '<button data-a="new">Nytt spill</button>' : ''}
+          ${local?.save ? `<small class="muted">${esc(local.save.name || '')} · ${(local.save.medals || []).length} medaljer · ${(local.save.party || []).length} på laget</small>` : ''}
+        </div>
+        <div class="start-online">${online ? (Api.token ? `<p>🌐 Innlogget som <b>${esc(game.username)}</b><br><small class="muted">Skylagring, lobby, direkte kamper, bytte og leaderboard er på.</small><br><button class="link" data-a="logout">Logg ut</button></p>` : `
+          <form class="login">
+            <b>Spill med vennene dine</b>
+            <input name="u" placeholder="Brukernavn" autocomplete="username" required>
+            <input name="p" type="password" placeholder="Passord" autocomplete="current-password" required>
+            <div class="row"><button type="submit" class="big">Logg inn</button><button type="button" data-a="register">Ny bruker</button></div>
+            <p class="err" hidden></p>
+          </form>`) : '<p class="muted">Nettfunksjonene er ikke slått på, så spillet lagres bare i denne nettleseren.</p>'}</div>
       </div>
       ${hasOld ? '<p class="muted small">Spillet er bygget om (versjon 2). En gammel lagring fra versjon 1 er tatt vare på i nettleseren, men kan ikke spilles videre.</p>' : ''}
-      <p class="muted small">Styring: piltaster/WASD for å gå, Enter/Space for å snakke og velge, Esc for å avbryte, M for meny.</p>`;
+      <p class="muted small keys"><kbd>←↑↓→</kbd>/<kbd>WASD</kbd> gå · <kbd>Enter</kbd> snakk/velg · <kbd>Esc</kbd> tilbake · <kbd>M</kbd> meny</p>`;
+    paintMonCanvases(body);
     const err = body.querySelector('.err');
     const auth = async action => {
       const f = body.querySelector('form');
@@ -270,10 +286,11 @@ async function startMenu() {
     body.querySelector('[data-a=play]').onclick = () => close('play');
     body.querySelector('[data-a=new]')?.addEventListener('click', () => { if (confirm('Starte et helt nytt spill? Lokal lagring i denne nettleseren blir overskrevet.')) close('new'); });
   });
+  document.getElementById('panel').classList.remove('start');
   if (choice === 'restart' || choice === null) return startMenu();
   await loadGame(choice);
 }
-function logout() { Api.token = null; game.username = null; localStorage.removeItem(SESSION_KEY); }
+function logout() { Api.token = null; game.username = null; localStorage.removeItem(SESSION_KEY); Net.stop(); }
 
 async function loadGame(choice) {
   const local = game.loadLocal();
@@ -303,6 +320,9 @@ async function loadGame(choice) {
     syncWorldState(); game.saveLocal();
     if (Api.token) game.syncServer().catch(e => toast(e.message));
   }
+  Net.start();
+  Sound.area();
+  checkAchievements();
 }
 
 // ---------- Input ----------
@@ -342,7 +362,7 @@ function loop(now) {
       game.lastStep = now;
       step([...game.held].pop());
     }
-    drawWorld(wctx, curMap(), { x: game.save.x, y: game.save.y, dir: game.save.dir, color: game.save.color, moving: now - game.lastStep < STEP_MS + 40 && game.held.size > 0 });
+    drawWorld(wctx, curMap(), { x: game.save.x, y: game.save.y, dir: game.save.dir, color: game.save.color, skinId: game.save.skinId, moving: now - game.lastStep < STEP_MS + 40 && game.held.size > 0 });
   } else { wctx.fillStyle = '#0c4a6e'; wctx.fillRect(0, 0, canvas.width, canvas.height); }
   requestAnimationFrame(loop);
 }
@@ -367,7 +387,9 @@ async function step(dir) {
     else if (TILES[ch] && TILES[ch].field && !o) { game.held.clear(); await withBusy(() => useField(TILES[ch].field, nx, ny)); }
     return;
   }
+  const from = [s.x, s.y];
   s.x = nx; s.y = ny;
+  if (s.skinId === 'tisk' || s.tiskProgress) tiskStep(from, [nx, ny]);
   const o = objAt(m, nx, ny);
   if (o && o.type === 'warp') { game.held.clear(); await withBusy(() => doWarp(o)); return; }
   if (o && o.type === 'portal') { game.held.clear(); await withBusy(() => usePortal(m, o)); return; }
@@ -377,7 +399,7 @@ async function step(dir) {
     await withBusy(() => runEvent(o.id, o)); game.autosave(); return;
   }
   const reg = regionAt(m, nx, ny);
-  if (reg !== game.lastRegion) { const first = game.lastRegion === undefined; game.lastRegion = reg; if (!first) { await maybeRandomEvent(reg); if (UI.active) return; } }
+  if (reg !== game.lastRegion) { const first = game.lastRegion === undefined; game.lastRegion = reg; Sound.area(); if (!first) { await maybeRandomEvent(reg); if (UI.active) return; } }
   const seen = spottedBy(m, nx, ny);
   if (seen) {
     game.held.clear();
@@ -405,9 +427,12 @@ async function doWarp(o) {
 async function warpTo(map, x, y, dir) {
   const s = game.save;
   s.map = map; s.x = x; s.y = y; s.dir = dir || s.dir;
+  resetTisk();
   const m = getMap(map);
+  Sound.sfx('door');
   if (!s.visited.includes(m.region)) s.visited.push(m.region);
   syncWorldState();
+  Sound.area();
   if (m.onEnter) await runEvent(m.onEnter);
   game.autosave();
 }
@@ -504,7 +529,7 @@ function rollEncounter(table) {
 async function wildEncounter(table) {
   if (!alive(game.save.party).length) return;
   const { species, level } = rollEncounter(table);
-  const r = await runBattle({ team: [createMon(species, level)], wild: true });
+  const r = await runBattle({ team: [rollIndividual(createMon(species, level))], wild: true });
   if (r === 'win') game.gainPlayerXp(Math.ceil(level / 3));
   if (r === 'lose') await blackout();
   game.autosave();
@@ -563,7 +588,13 @@ const G = {
       await UI.say(`Du fikk ${ITEMS[f.manualId].name}! ${f.info}`);
       await UI.say(`Lær den til en ${f.types.map(t => TYPES[t].name).join('/')}-art som kan bruke den (Lag → Angrep). Angrepet må være blant de fire aktive for å virke ute i verden.`);
     }
-    toast(`Rang: ${rankTitle(s)}`);
+    if (gym === 'gym1' && !s.flags.got_kok) {
+      s.flags.got_kok = true; giveHeld('kok');
+      await UI.say('En medstudent sender deg en fil etter øvingen: «Her er KOK-en. Du har den klar før alle andre.»');
+      await UI.say(`Du fikk ${HELD.kok.name}! ${HELD.kok.description} (Gi den til et monster under Lag → Gjenstand.)`);
+    }
+    Sound.sfx('badge');
+    toast(`Rang: ${rankTitle(s)}`, 'gold');
     game.autosave();
   },
   // Trenerkamp. Returnerer 'win' eller 'lose'. Belønning gis bare første gang.
@@ -585,7 +616,8 @@ const G = {
       if (!extra.quiet) await sayLines(d.win || tr.after, who);
       if (first) {
         const top = Math.max(...team.map(m => m.level));
-        const money = tr.money ?? top * (tr.medal ? 80 : tr.boss ? 60 : 30);
+        const budget = s.party.some(m => m.heldItem === 'studentbudsjett');
+        const money = Math.floor((tr.money ?? top * (tr.medal ? 80 : tr.boss ? 60 : 30)) * (budget ? HELD.studentbudsjett.value : 1));
         s.money += money; game.gainPlayerXp(top * (tr.medal || tr.boss ? 4 : 2));
         const gifts = Object.entries(tr.reward || {});
         for (const [k, n] of gifts) G.give(k, n);
@@ -669,16 +701,25 @@ function shopPanel(shopId) {
   return UI.panel('Sit-kiosk', body => {
     const render = () => {
       const s = game.save, stock = SHOPS[shopId] || BASE_STOCK;
-      body.innerHTML = `<p class="muted">Sit-medarbeider: «${esc(SIT_LINES.hei)}»</p><p>Du har <b>${s.money} kr</b>. ${s.money < 100 ? esc(SIT_LINES.forLite) : ''}</p>` + stock.map(k => {
+      const heldStock = Object.values(HELD).filter(h => h.price > 0);
+      const row = (name, icon, info, price, have, attrs, locked) => `<div class="item shop"><div class="shop-name">${icon}<div><b>${esc(name)}</b> <span class="price">${price} kr</span><br><small class="muted">${info} · du har ${have}</small></div></div>
+          <div class="row"><button ${attrs} data-n="1" ${locked || s.money < price ? 'disabled' : ''}>Kjøp 1</button>${attrs.includes('held') ? '' : `<button ${attrs} data-n="5" ${locked || s.money < price * 5 ? 'disabled' : ''}>Kjøp 5</button>`}</div></div>`;
+      body.innerHTML = `<p class="muted">Sit-medarbeider: «${esc(SIT_LINES.hei)}»</p><p class="wallet">💰 <b>${s.money} kr</b> ${s.money < 100 ? `<small class="muted">${esc(SIT_LINES.forLite)}</small>` : ''}</p>
+        <h3>Varer</h3>` + stock.map(k => {
         const it = ITEMS[k], locked = s.medals.length < (it.unlock || 0);
-        return `<div class="item"><div><b>${esc(it.name)}</b> – ${it.price} kr<br><small class="muted">${locked ? `Selges fra ${it.unlock} medaljer` : esc(it.info)} · du har ${s.bag[k] || 0}</small></div>
-          <div class="row"><button data-buy="${k}" data-n="1" ${locked || s.money < it.price ? 'disabled' : ''}>Kjøp 1</button>
-          <button data-buy="${k}" data-n="5" ${locked || s.money < it.price * 5 ? 'disabled' : ''}>Kjøp 5</button></div></div>`;
-      }).join('');
+        return row(it.name, '', locked ? `Selges fra ${it.unlock} medaljer` : esc(it.info), it.price, s.bag[k] || 0, `data-buy="${k}"`, locked);
+      }).join('') + '<h3>Holdegjenstander <small class="muted">ett per monster</small></h3>' +
+        (s.medals.length ? heldStock.map(h => row(h.name, heldIcon(h.id, 32), esc(h.description), h.price, s.held[h.id] || 0, `data-held="${h.id}"`, false)).join('')
+          : '<p class="muted">Selges etter første medalje.</p>');
       body.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
         const k = b.dataset.buy, n = +b.dataset.n, cost = ITEMS[k].price * n;
         if (s.money < cost) return;
-        s.money -= cost; G.give(k, n); game.autosave(); render();
+        s.money -= cost; G.give(k, n); Sound.sfx('confirm'); game.autosave(); render();
+      });
+      body.querySelectorAll('[data-held]').forEach(b => b.onclick = () => {
+        const h = HELD[b.dataset.held];
+        if (s.money < h.price) return;
+        s.money -= h.price; giveHeld(h.id); Sound.sfx('confirm'); game.autosave(); render();
       });
     };
     render();
@@ -689,17 +730,32 @@ function shopPanel(shopId) {
 async function openMenu() {
   if (game.busy || !game.save) return;
   game.busy = true;
+  Sound.sfx('menu');
   try {
-    const items = ['Lag', 'Siving-dex', 'Sekk', 'Studentbevis', 'Buss', 'Leaderboard', 'Lagre', 'Hovedmeny'];
-    const i = await UI.choose(null, items.map((t, j) => ({ html: t, disabled: (j === 5 && !Api.token) || (j === 4 && !game.save.flags.bus) })), { columns: 2 });
-    if (i === 0) await partyPanel();
-    else if (i === 1) await dexPanel();
-    else if (i === 2) await bagPanel();
-    else if (i === 3) await profilePanel();
-    else if (i === 4) await busPanel();
-    else if (i === 5) await leaderboardPanel();
-    else if (i === 6) await saveNow();
-    else if (i === 7) { await saveNow(true); game.save = null; return startMenu(); }
+    const s = game.save, online = !!Api.token;
+    const nAch = Object.keys(s.achievements).filter(k => ACHIEVEMENTS[k]).length;
+    const tiles = [
+      ['party', '🐟', 'Lag', `${s.party.length}/6`],
+      ['dex', '📖', 'Siving-dex', `${s.dex.caught.length}/${Object.keys(SPECIES).length}`],
+      ['bag', '🎒', 'Sekk', `${s.money} kr`],
+      ['card', '🪪', 'Studentbevis', `${s.medals.length}/8 medaljer`],
+      ['net', '🌐', 'Flerspiller', online ? `<span data-online-count>${Net.state ? Net.state.online.length : ''}</span> pålogget` : 'Krever innlogging', !online],
+      ['wardrobe', '👕', 'Garderobe', SKINS[s.skinId]?.name || ''],
+      ['ach', '🏆', 'Prestasjoner', `${nAch}/${Object.keys(ACHIEVEMENTS).length}`],
+      ['bus', '🚌', 'Buss', s.flags.bus ? 'Reis raskt' : 'Ikke låst opp', !s.flags.bus],
+      ['sound', Sound.cfg.muted ? '🔇' : '🔊', 'Lyd', Sound.cfg.muted ? 'Av' : 'På'],
+      ['save', '💾', 'Lagre', online ? 'Server + lokalt' : 'I nettleseren'],
+      ['home', '🏠', 'Hovedmeny', ''],
+    ];
+    const pick = await UI.panel('Meny', (body, close) => {
+      body.innerHTML = `<div class="menu-head">${'<canvas class="skin-ico" width="36" height="48" data-skin="' + esc(s.skinId) + '"></canvas>'}<div><b>${esc(s.name)}</b><br><small class="muted">${esc(rankTitle(s))} · studentnivå ${studentLevel(s.xp)}</small></div></div>
+        <div class="tiles menu">` + tiles.map(([k, ico, t, sub, off]) => `<button class="tile" data-k="${k}" ${off ? 'disabled' : ''}><span>${ico}</span><b>${t}${k === 'net' ? ' <span class="badge" data-net-badge hidden></span>' : ''}</b><small>${sub}</small></button>`).join('') + '</div>';
+      paintSkins(body); Net.badge();
+      body.querySelectorAll('[data-k]').forEach(b => b.onclick = () => close(b.dataset.k));
+    });
+    const run = { party: partyPanel, dex: dexPanel, bag: bagPanel, card: profilePanel, net: () => multiplayerHub(), wardrobe: wardrobePanel, ach: achievementsPanel, bus: busPanel, sound: soundPanel, save: () => saveNow() };
+    if (pick === 'home') { await saveNow(true); Net.stop(); game.save = null; Sound.music('samfundet'); return startMenu(); }
+    if (run[pick]) await run[pick]();
   } finally { if (game.save) game.busy = false; }
 }
 async function saveNow(quiet) {
@@ -713,27 +769,41 @@ async function saveNow(quiet) {
 function typeBadges(types) { return types.map(t => `<span class="type" style="background:${TYPES[t].color}">${TYPES[t].name}</span>`).join(' '); }
 const STAT_SHORT = { hp: 'HP', atk: 'Ang', def: 'Fors', spatk: 'SpA', spdef: 'SpF', spd: 'Fart' };
 function monCard(m, extra = '') {
-  const st = monStats(m), tr = RULES.individualTraits(m), ab = ABILITIES[SPECIES[m.species].ability];
+  const st = monStats(m), tr = RULES.individualTraits(m), abId = abilityOf(m), ab = ABILITIES[abId];
   const mark = k => (tr.boost === k ? '<b class="up">+</b>' : tr.penalty === k ? '<b class="down">−</b>' : '');
-  return `<div class="mon"><canvas width="64" height="64" data-sp="${m.species}"></canvas><div class="mon-info">
-    <b>${esc(monName(m))}</b> ${typeBadges(monTypes(m))} Lv ${m.level}${m.status ? ` <span class="type" style="background:${STATUS[m.status].color}">${STATUS[m.status].short}</span>` : ''}
-    <div class="hp"><i style="width:${Math.max(0, m.hp / st.hp * 100)}%"></i></div>
+  const pct = Math.max(0, m.hp / st.hp * 100);
+  return `<div class="mon"><canvas width="64" height="64" data-sp="${m.species}" ${m.shiny ? 'data-shiny="1"' : ''}></canvas><div class="mon-info">
+    <b>${esc(monName(m))}</b>${m.shiny ? ' <span title="Shiny">✨</span>' : ''} ${typeBadges(monTypes(m))} <span class="lv">Lv ${m.level}</span>${m.status ? ` <span class="type" style="background:${STATUS[m.status].color}">${STATUS[m.status].short}</span>` : ''}
+    ${m.heldItem ? `<span class="held" title="${esc(HELD[m.heldItem]?.description || '')}">${heldIcon(m.heldItem, 16)} ${esc(heldName(m.heldItem))}</span>` : ''}
+    <div class="hp ${pct <= 20 ? 'low' : pct <= 50 ? 'mid' : ''}"><i style="width:${pct}%"></i></div>
     <small>${m.hp}/${st.hp} HP${mark('hp')} · ${['atk', 'def', 'spatk', 'spdef', 'spd'].map(k => `${STAT_SHORT[k]} ${st[k]}${mark(k)}`).join(' · ')}${m.ot && m.ot !== game.save.name ? ' · fra ' + esc(m.ot) : ''}</small>
-    ${ab ? `<small title="${esc(ab.description)}">Evne: ${esc(ab.name)} – ${esc(ab.description)}</small>` : ''}
+    ${ab ? `<small title="${esc(ab.description)}">Evne: ${esc(ab.name)}${m.hiddenAbility ? ' (skjult)' : ''} – ${esc(ab.description)}</small>` : ''}
     <small>${m.moves.map(id => `${esc(MOVES[id].name)} <span class="muted">${m.pp?.[id] ?? MOVES[id].pp}/${MOVES[id].pp}</span>`).join(' · ')}</small></div>${extra}</div>`;
 }
-function paintMonCanvases(root) { root.querySelectorAll('canvas[data-sp]').forEach(c => drawMon(c.getContext('2d'), Number(c.dataset.sp), 32, 30, 22)); }
+// Tegner monstre i små lerreter (data-sp = art, data-shiny = shiny-sprite). Tegner på nytt når bildet er lastet.
+function paintMonCanvases(root) {
+  root.querySelectorAll('canvas[data-sp]').forEach(c => {
+    const id = Number(c.dataset.sp), ctx = c.getContext('2d'), w = c.width;
+    const src = c.dataset.shiny ? shinySrc(id, false) : SPECIES[id]?.sprite;
+    const draw = () => { ctx.clearRect(0, 0, w, c.height); ctx.imageSmoothingEnabled = false; if (c.dataset.shiny && img.complete && img.naturalWidth) ctx.drawImage(img, 0, 0, w, c.height); else drawMon(ctx, id, w / 2, c.height / 2 - 2, w * 0.34); };
+    const img = src ? (drawMon.cache[src] ||= Object.assign(new Image(), { src })) : null;
+    draw();
+    if (img && !(img.complete && img.naturalWidth)) img.addEventListener('load', draw, { once: true });
+  });
+}
 
 function partyPanel() {
   return UI.panel('Laget ditt', body => {
     const render = () => {
       const p = game.save.party;
       body.innerHTML = p.map((m, i) => monCard(m, `<div class="mon-actions">
-        ${i > 0 ? `<button data-up="${i}">↑ Først</button>` : ''}
+        ${i > 0 ? `<button data-up="${i}" title="Sett først">↑ Først</button>` : '<small class="muted">Leder</small>'}
         <button data-moves="${i}">Angrep</button>
+        <button data-held="${i}">Gjenstand</button>
         <button data-nick="${i}">Kallenavn</button></div>`)).join('');
       paintMonCanvases(body);
       body.querySelectorAll('[data-moves]').forEach(b => b.onclick = async () => { await movesPanel(p[+b.dataset.moves]); render(); });
+      body.querySelectorAll('[data-held]').forEach(b => b.onclick = async () => { await equipHeldPanel(p[+b.dataset.held]); render(); });
       body.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { const [m] = p.splice(+b.dataset.up, 1); p.unshift(m); game.autosave(); render(); });
       body.querySelectorAll('[data-nick]').forEach(b => b.onclick = () => {
         const m = p[+b.dataset.nick], n = prompt('Kallenavn (tomt = artsnavn)', m.nick || '');
@@ -796,7 +866,8 @@ function bagPanel() {
         if (!list.length) return '';
         return `<h3>${title}</h3>` + list.map(([k, it]) => `<div class="item"><div><b>${esc(it.name)}</b> × ${s.bag[k]}<br><small class="muted">${esc(it.info)}</small></div>
           ${['heal', 'cure', 'revive', 'levelup', 'pp', 'manual'].includes(it.kind) ? `<button data-use="${k}">Bruk</button>` : ''}</div>`).join('');
-      }).join('') || '<p class="muted">Sekken er tom.</p>';
+      }).join('') + (Object.keys(s.held).length ? '<h3>Holdegjenstander</h3>' + Object.entries(s.held).map(([k, n]) => `<div class="item"><div class="shop-name">${heldIcon(k, 28)}<div><b>${esc(heldName(k))}</b> × ${n}<br><small class="muted">${esc(HELD[k].description)}</small></div></div></div>`).join('')
+        + '<p class="muted small">Gi en holdegjenstand til et monster under Lag → Gjenstand.</p>' : '') || '<p class="muted">Sekken er tom.</p>';
       body.querySelectorAll('[data-use]').forEach(b => b.onclick = async () => { await useItemOutside(b.dataset.use); render(); });
     };
     render();
@@ -806,8 +877,12 @@ async function pickTarget(text, filter) {
   const list = game.save.party.filter(filter);
   if (!list.length) return null;
   if (list.length === 1) return list[0];
-  const lines = list.map((m, i) => `${i + 1}: ${monName(m)} (lv ${m.level}, ${m.hp}/${maxHp(m)} HP)`).join('\n');
-  return list[parseInt(prompt(`${text}\n${lines}`, '1'), 10) - 1] || null;
+  const uid = await UI.panel(text, (body, close) => {
+    body.innerHTML = list.map(m => monCard(m, `<div class="mon-actions"><button class="big" data-pick="${m.uid}">Velg</button></div>`)).join('');
+    paintMonCanvases(body);
+    body.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => close(b.dataset.pick));
+  });
+  return list.find(m => m.uid === uid) || null;
 }
 async function useItemOutside(key) {
   const it = ITEMS[key], s = game.save;
@@ -871,161 +946,6 @@ function busPanel() {
       stops.map(([r, b]) => `<p><button data-stop="${r}">${esc(b.name)}</button></p>`).join('');
     body.querySelectorAll('[data-stop]').forEach(b => b.onclick = async () => { const st = BUS_STOPS[b.dataset.stop], a = getMap(st.map).anchors[st.at]; close(); await warpTo(st.map, a.x, a.y, 'down'); });
   });
-}
-
-// ---------- Nettfunksjoner (leaderboard her; bytte, PvP og turneringer i Samfundet) ----------
-const LB_TABS = [
-  ['xp', 'Beste student', 'Spiller-XP'], ['seen', 'Forsker', 'Arter oppdaget'], ['caught', 'Samler', 'Arter fanget'],
-  ['pvp', 'Kampmester', 'PvP-seire'], ['medals', 'Sivilingeniør', 'Medaljer'], ['legends', 'Legendejeger', 'Legendariske'],
-  ['time', 'Speedrunner', 'Tid til liga'], ['sluppen', 'Sluppen', 'Eksamenskarakter'],
-];
-async function leaderboardPanel() {
-  await UI.panel('Leaderboard', async body => {
-    body.innerHTML = '<p class="muted">Laster...</p>';
-    let players;
-    try { ({ players } = await Api.call('leaderboard')); } catch (e) { body.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
-    const show = key => {
-      const [, title, unit] = LB_TABS.find(t => t[0] === key);
-      const val = p => key === 'time' ? p.time : key === 'sluppen' ? p.sluppen : p[key];
-      const list = players.filter(p => val(p) != null && val(p) !== 0).sort((a, b) => key === 'time' ? val(a) - val(b) : key === 'sluppen' ? String(val(a)).localeCompare(String(val(b))) : val(b) - val(a));
-      body.querySelector('.lbt').innerHTML = `<h3>${title} <small class="muted">${unit}</small></h3><table class="lb"><tbody>` +
-        (list.map((p, i) => `<tr class="${p.username === game.username ? 'me' : ''}"><td>${i + 1}</td><td>${p.league ? '🎓 ' : ''}${esc(p.username)}</td><td>${key === 'time' ? fmtTime(val(p)) : esc(val(p))}</td><td><small class="muted">${esc(p.rank)}</small></td></tr>`).join('') || '<tr><td>Ingen ennå.</td></tr>') + '</tbody></table>';
-      body.querySelectorAll('[data-lb]').forEach(b => b.classList.toggle('sel', b.dataset.lb === key));
-    };
-    body.innerHTML = '<div class="tabs">' + LB_TABS.map(([k, t]) => `<button data-lb="${k}">${t}</button>`).join('') + '</div><div class="lbt"></div>';
-    body.querySelectorAll('[data-lb]').forEach(b => b.onclick = () => show(b.dataset.lb));
-    show('xp');
-  });
-}
-function pickMonPanel(title) {
-  return UI.panel(title, (body, close) => {
-    const all = [...game.save.party.map(m => ['lag', m]), ...game.save.box.map(m => ['boks', m])];
-    body.innerHTML = all.map(([w, m]) => monCard(m, `<div class="mon-actions"><small>${w}</small><button data-pick="${m.uid}">Velg</button></div>`)).join('') || '<p class="muted">Ingen å velge.</p>';
-    paintMonCanvases(body);
-    body.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => close(b.dataset.pick));
-  });
-}
-async function tradePanel() {
-  await saveNow(true);
-  while (true) {
-    const action = await UI.panel('Byttetorget i Samfundet', async (body, close) => {
-      body.innerHTML = '<p class="muted">Laster...</p>';
-      let trades;
-      try { ({ trades } = await Api.call('trades')); } catch (e) { body.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
-      const open = trades.filter(t => t.status === 'open'), done = trades.filter(t => t.status === 'done').slice(0, 10);
-      const tl = o => { const sp = SPECIES[o.species]; return sp ? `<b>${esc(o.name || sp.name)}</b> lv ${o.level} ${typeBadges(sp.types)}` : 'ukjent'; };
-      body.innerHTML = `<p><button class="big" data-new>+ Legg ut et tilbud</button></p>
-        <h3>Åpne tilbud</h3>${open.length ? open.map(t => `<div class="trade">${tl(t.offer)} <span class="muted">fra ${esc(t.from)}</span>
-          ${t.want ? `<div><small>Ønsker: ${esc(t.want)}</small></div>` : ''}
-          <div>${t.mine ? `<button data-cancel="${t.id}">Trekk tilbake</button>` : `<button data-accept="${t.id}">Bytt med en av mine</button>`}</div></div>`).join('') : '<p class="muted">Ingen åpne tilbud.</p>'}
-        <h3>Siste bytter</h3>${done.length ? done.map(t => `<div class="trade small">${esc(t.from)} ga ${tl(t.offer)} ↔ ${esc(t.to)} ga ${tl(t.reply)}</div>`).join('') : '<p class="muted">Ingen ennå.</p>'}`;
-      body.querySelector('[data-new]').onclick = () => close({ a: 'new' });
-      body.querySelectorAll('[data-accept]').forEach(b => b.onclick = () => close({ a: 'accept', id: +b.dataset.accept }));
-      body.querySelectorAll('[data-cancel]').forEach(b => b.onclick = () => close({ a: 'cancel', id: +b.dataset.cancel }));
-    });
-    if (!action) return;
-    try {
-      let r = null;
-      if (action.a === 'new') {
-        const pick = await pickMonPanel('Hvilken vil du tilby?'); if (!pick) continue;
-        const want = prompt('Hva ønsker du deg tilbake? (valgfritt)', ''); if (want === null) continue;
-        r = await Api.call('trade_create', { mon: pick, want, rev: game.rev }); toast('Tilbudet er lagt ut!');
-      } else if (action.a === 'accept') {
-        const pick = await pickMonPanel('Hvilken gir du i bytte?'); if (!pick) continue;
-        r = await Api.call('trade_accept', { id: action.id, mon: pick, rev: game.rev }); toast('Byttet er gjennomført!');
-      } else if (action.a === 'cancel') { r = await Api.call('trade_cancel', { id: action.id }); toast('Tilbudet er trukket tilbake.'); }
-      if (r) game.adoptServerSave(r.save, r.rev);
-    } catch (e) {
-      if (e.conflict) { await game.syncServer().catch(() => {}); toast('Lagringen ble oppdatert – prøv igjen.'); } else toast(e.message);
-    }
-  }
-}
-async function fightSavedTeam(user, onResult) {
-  let team;
-  try { ({ team } = await Api.call('team', { user })); } catch (e) { return UI.say(e.message); }
-  // Laget bygges på nytt fra art, level, UID og angrep (stats regnes alltid ut lokalt, aldri fra tall i lagringen).
-  const enemy = team.map(m => migrateMon({ ...m, hp: 1, pp: {}, status: null }, m.rules ?? RULES_VERSION)).filter(Boolean).map(m => { healMon(m); return m; });
-  if (!enemy.length) return UI.say('Laget kunne ikke lastes.');
-  const backup = game.save.party.map(m => ({ hp: m.hp, status: m.status }));
-  const r = await runBattle({ team: enemy, pvp: user, trainerName: user });
-  game.save.party.forEach((m, i) => { if (backup[i]) { m.hp = backup[i].hp; m.status = backup[i].status; } }); // trening – ingen tap
-  if (r === 'win') { game.save.stats.pvpWins++; await UI.say(`Du slo ${user}! (+1 PvP-seier)`); } else await UI.say(`${user} vant denne gangen.`);
-  if (onResult) await onResult(r === 'win');
-  game.autosave();
-}
-async function pvpPanel() {
-  const target = await UI.panel('PvP-arenaen', async (body, close) => {
-    body.innerHTML = '<p class="muted">Laster...</p>';
-    try {
-      const { players } = await Api.call('leaderboard');
-      const others = players.filter(p => p.username !== game.username && p.hasTeam);
-      body.innerHTML = '<p class="muted">Kjemp mot vennenes lagrede lag. Laget deres styres av datamaskinen, og ingen mister noe.</p>' +
-        (others.map(p => `<p><button data-u="${esc(p.username)}">${esc(p.username)}</button> <small>${p.medals} medaljer · ${esc(p.rank)}</small></p>`).join('') || '<p>Ingen andre spillere med lag ennå.</p>');
-      body.querySelectorAll('[data-u]').forEach(b => b.onclick = () => close(b.dataset.u));
-    } catch (e) { body.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
-  });
-  if (target) await fightSavedTeam(target);
-}
-async function profileComparePanel() {
-  const target = await UI.panel('Venneliste og profiler', async (body, close) => {
-    body.innerHTML = '<p class="muted">Laster...</p>';
-    try {
-      const { players } = await Api.call('leaderboard');
-      body.innerHTML = players.filter(p => p.username !== game.username).map(p => `<p><button data-u="${esc(p.username)}">${esc(p.username)}</button> <small>${esc(p.rank)}</small></p>`).join('') || '<p>Ingen andre spillere ennå.</p>';
-      body.querySelectorAll('[data-u]').forEach(b => b.onclick = () => close(b.dataset.u));
-    } catch (e) { body.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
-  });
-  if (!target) return;
-  await UI.panel(`Profil: ${target}`, async body => {
-    try {
-      const p = await Api.call('profile', { user: target });
-      const mine = new Set(game.save.dex.caught), theirs = new Set(p.caught);
-      const onlyThem = [...theirs].filter(id => !mine.has(id) && SPECIES[id]).map(id => SPECIES[id].name);
-      const onlyMe = [...mine].filter(id => !theirs.has(id)).map(id => SPECIES[id].name);
-      body.innerHTML = `<div class="card"><b>${esc(target)}</b> – ${esc(p.rank)}<br>${String(p.studiepoeng).replace('.', ',')} studiepoeng · ${p.medals.length} medaljer · ${p.caught.length} fanget</div>
-        <h3>Medaljer</h3><p>${p.medals.map(g => esc(TRAINERS[g]?.medal || g)).join(', ') || '–'}</p>
-        <h3>CV</h3><p>${p.cv.map(esc).join('<br>') || '–'}</p>
-        <h3>Bare ${esc(target)} har fanget</h3><p>${onlyThem.map(esc).join(', ') || '–'}</p>
-        <h3>Bare du har fanget</h3><p>${onlyMe.map(esc).join(', ') || '–'}</p>`;
-    } catch (e) { body.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
-  });
-}
-async function tournamentPanel() {
-  while (true) {
-    const act = await UI.panel('Turneringer i Samfundet', async (body, close) => {
-      body.innerHTML = '<p class="muted">Laster...</p>';
-      let tours;
-      try { ({ tours } = await Api.call('tour_mine')); } catch (e) { body.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
-      body.innerHTML = `<p class="muted">Private turneringer: alle møter alle sine lagrede lag. Del koden med vennene dine.</p>
-        <div class="row"><button class="big" data-create>Ny turnering</button><button data-join>Bli med (kode)</button></div>` +
-        (tours.length ? tours.map(t => `<p><button data-open="${esc(t.code)}">${esc(t.name)}</button> <small class="muted">kode ${esc(t.code)}</small></p>`).join('') : '<p class="muted">Du er ikke med i noen turneringer.</p>');
-      body.querySelector('[data-create]').onclick = () => close({ a: 'create' });
-      body.querySelector('[data-join]').onclick = () => close({ a: 'join' });
-      body.querySelectorAll('[data-open]').forEach(b => b.onclick = () => close({ a: 'open', code: b.dataset.open }));
-    });
-    if (!act) return;
-    try {
-      if (act.a === 'create') { const name = prompt('Navn på turneringen', 'Kollokviecupen'); if (name) { const r = await Api.call('tour_create', { name }); toast(`Turnering opprettet. Kode: ${r.code}`); } }
-      else if (act.a === 'join') { const code = prompt('Turneringskode'); if (code) { await Api.call('tour_join', { code: code.trim().toUpperCase() }); toast('Du er med!'); } }
-      else if (act.a === 'open') await tournamentView(act.code);
-    } catch (e) { toast(e.message); }
-  }
-}
-async function tournamentView(code) {
-  while (true) {
-    const fight = await UI.panel('Turnering', async (body, close) => {
-      const t = await Api.call('tour_get', { code });
-      const me = game.username;
-      const played = new Set(t.results.filter(r => r.player === me).map(r => r.opponent));
-      const table = t.players.map(p => ({ p, w: t.results.filter(r => r.player === p && r.win).length, l: t.results.filter(r => r.player === p && !r.win).length })).sort((a, b) => b.w - a.w);
-      body.innerHTML = `<h3>${esc(t.name)} <small class="muted">kode ${esc(code)}</small></h3>
-        <table class="lb"><tbody>${table.map((r, i) => `<tr class="${r.p === me ? 'me' : ''}"><td>${i + 1}</td><td>${esc(r.p)}</td><td>${r.w} seire</td><td>${r.l} tap</td></tr>`).join('')}</tbody></table>
-        <h3>Dine kamper</h3>` + (t.players.filter(p => p !== me).map(p => `<p>${esc(p)} ${played.has(p) ? '<small class="muted">spilt</small>' : `<button data-f="${esc(p)}">Kjemp</button>`}</p>`).join('') || '<p class="muted">Venter på flere deltakere.</p>');
-      body.querySelectorAll('[data-f]').forEach(b => b.onclick = () => close(b.dataset.f));
-    });
-    if (!fight) return;
-    await fightSavedTeam(fight, win => Api.call('tour_report', { code, opponent: fight, win: win ? 1 : 0 }).catch(e => toast(e.message)));
-  }
 }
 
 boot();

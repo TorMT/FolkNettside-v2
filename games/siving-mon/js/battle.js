@@ -56,6 +56,7 @@ function moveLabel(id, mon) {
 
 async function gainXp(mon, amount, say) {
   if (mon.level >= 100) return;
+  if (mon.heldItem === 'krykkeliste') amount = Math.floor(amount * HELD.krykkeliste.value);
   mon.xp += amount;
   await say(`${monName(mon)} fikk ${amount} XP.`);
   while (mon.level < 100 && mon.xp >= xpForLevel(mon.level + 1)) {
@@ -63,6 +64,7 @@ async function gainXp(mon, amount, say) {
     mon.level++;
     const after = monStats(mon);
     if (mon.hp > 0) mon.hp = Math.min(after.hp, mon.hp + after.hp - before.hp);
+    Sound.sfx('levelup');
     await say(`${monName(mon)} gikk opp til level ${mon.level}!`);
     for (const [lv, id] of SPECIES[mon.species].learn) if (lv === mon.level) await offerMove(mon, id, say);
   }
@@ -99,16 +101,26 @@ async function animateEvolution(from, to) {
   if (!ANIM || !cv || prefersReducedMotion()) return;
   const wasHidden = overlay.hidden; overlay.hidden = false;
   const ctx = cv.getContext('2d');
+  const before = Sound.track; Sound.music('evolution');
+  setTimeout(() => { if (before) Sound.music(before); }, 2600);
   await SivingAnimationV5.animate(2200, t => { ctx.fillStyle = '#0b1320'; ctx.fillRect(0, 0, cv.width, cv.height); ANIM.evolve(ctx, from, to, t, { x: 320, y: 250, scale: 2.4 }); });
   overlay.hidden = wasHidden;
 }
 function prefersReducedMotion() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
 
 // ---------- Kamp ----------
-// opts: { team, trainer (id), trainerName, wild, pvp (navn), noCatch, tutorial, fiveMinutes, legendary, noFlee, introText, onSendOut(mon, say), bg }
+// opts: { team, trainer (id), trainerName, wild, pvp (navn), noCatch, tutorial, fiveMinutes, legendary, noFlee, introText, onSendOut(mon, say), bg,
+//         party (eget lag i stedet for game.save.party), live ({ me, rng, exchange(act) }) for direkte kamp mot en annen spiller }
 // Returnerer 'win' | 'lose' | 'run' | 'caught' | 'draw'
+//
+// Direkte kamp (lockstep): begge klientene kjører samme simulering med samme frø (seed). Hvert steg sender begge et valg
+// via serveren, og først når begge har valgt, løses steget likt på begge sider. All tilfeldighet går gjennom opts.live.rng,
+// og pakkens regler kalles alltid i rekkefølgen spiller 1 → spiller 2, så begge klientene trekker de samme tallene.
 async function runBattle(opts) {
-  const party = game.save.party;
+  const party = opts.party || game.save.party;
+  const live = opts.live || null;
+  const rng = live ? live.rng : Math.random;
+  const info = { faints: 0, kokWin: false };
   const enemy = opts.team;
   for (const m of [...party, ...enemy]) ensurePP(m);
   const foeName = opts.trainerName || (opts.trainer && TRAINERS[opts.trainer] && TRAINERS[opts.trainer].name) || opts.pvp;
@@ -123,9 +135,17 @@ async function runBattle(opts) {
     const c = RULES.createCombatant(SPECIES[mon.species], mon.level, mon.moves.map(moveObj), ABILITIES, mon);
     c.hp = Math.max(0, Math.min(c.base.hp, mon.hp)); c.status = mon.status || null; c.statusTurns = mon.status === 'frost' ? 2 : 0;
     for (const id of mon.moves) c.pp[id] = mon.pp[id] ?? MOVES[id].pp;
+    c.heldItem = mon.heldItem || null;
+    const ab = abilityOf(mon);
+    if (ab !== c.ability) { c.ability = ab; c.abilityKind = ABILITIES[ab]?.kind; }
     return { mon, c };
   };
-  const sync = S => { if (!S) return; S.mon.hp = S.c.hp; S.mon.status = S.c.status; for (const id of S.mon.moves) if (id in S.c.pp) S.mon.pp[id] = S.c.pp[id]; };
+  const sync = S => {
+    if (!S) return;
+    S.mon.hp = S.c.hp; S.mon.status = S.c.status;
+    for (const id of S.mon.moves) if (id in S.c.pp) S.mon.pp[id] = S.c.pp[id];
+    if (!opts.pvp && S.mon.heldItem && !S.c.heldItem) S.mon.heldItem = null; // forbrukt
+  };
   let P = side(alive(party)[0]), E = side(enemy[0]);
   participants = new Set([P.mon]);
 
@@ -137,6 +157,19 @@ async function runBattle(opts) {
   }
   function drawMonAt(S, pos, sideName, clip, t, hidden) {
     if (hidden || !S || S.c.hp <= 0 && clip !== 'faint') return;
+    if (S.mon.shiny) {
+      // Shiny har bare stillbilder (64×64): tegnes med en liten gyngebevegelse og glitter.
+      const back = sideName === 'back', i = img(shinySrc(S.mon.species, back));
+      if (i.complete && i.naturalWidth) {
+        const sc = pos.s * 1.1, bob = Math.sin(t / 300) * 2, fade = clip === 'faint' ? Math.max(0, 1 - t / 600) : 1;
+        const dy = clip === 'hit' ? Math.sin(t / 30) * 3 : 0, dx = clip === 'attack' ? Math.sin(Math.min(1, t / 300) * Math.PI) * (back ? 14 : -14) : 0;
+        ctx.save(); ctx.globalAlpha = fade; ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(i, pos.x - 32 * sc + dx, pos.y - 62 * sc + bob + dy, 64 * sc, 64 * sc);
+        if (clip === 'enter' || Math.floor(t / 900) % 4 === 0) { ctx.fillStyle = '#fde68a'; for (let k = 0; k < 4; k++) { const a = t / 200 + k * 1.6; ctx.fillRect(pos.x + Math.cos(a) * 40 * pos.s / 2, pos.y - 50 * pos.s / 2 + Math.sin(a) * 30, 4, 4); } }
+        ctx.restore();
+        return;
+      }
+    }
     if (!ANIM || !ANIM.monster(ctx, String(S.mon.species), sideName, pos.x, pos.y, clip, t, pos.s)) drawMon(ctx, S.mon.species, pos.x, pos.y - 50, 50, sideName === 'back');
   }
   function hpBar(x, y, S, showNum) {
@@ -229,8 +262,13 @@ async function runBattle(opts) {
     if (ev.flinch) await say(`${target} nøler!`);
   }
   async function act(attS, defS, move) {
-    const ev = RULES.executeMove(attS.c, defS.c, move, TYPE_CHART);
+    const ev = RULES.executeMove(attS.c, defS.c, move, TYPE_CHART, rng);
+    if (ev.damage) Sound.sfx(ev.crit ? 'critical' : 'hit');
     await narrate(attS, defS, move, ev);
+    for (const S of [defS, attS]) if (S.c.itemUsed) {
+      const used = S.c.itemUsed; S.c.itemUsed = null;
+      await say(used === 'studentflaks' ? `${monName(S.mon)} holdt ut takket være ${HELD.studentflaks.name}!` : `${HELD[used].name} tok av for treffet! Den er brukt opp.`);
+    }
     sync(P); sync(E);
   }
   const enemyMove = () => RULES.aiPickMove(E.c, P.c, E.mon.moves, MOVES, TYPE_CHART);
@@ -244,9 +282,10 @@ async function runBattle(opts) {
       await UI.say(`${monName(party[i])} er allerede ute!`);
     }
   }
-  async function sendOut(mon) { sync(P); P = side(mon); participants.add(mon); view.hideP = false; await clip('p', 'enter', 500); }
+  async function sendOut(mon) { sync(P); P = side(mon); participants.add(mon); view.hideP = false; Sound.cry(mon.species); await clip('p', 'enter', 500); }
 
   async function handlePlayerFaint() {
+    info.faints++;
     await clip('p', 'faint', 600);
     await say(`${monName(P.mon)} besvimte!`);
     participants.delete(P.mon);
@@ -275,6 +314,7 @@ async function runBattle(opts) {
     participants = new Set([P.mon]);
     game.markSeen(E.mon.species);
     await say(`${foeName} sender ut ${monName(E.mon)}!`);
+    Sound.cry(E.mon.species);
     await clip('e', 'enter', 500);
     if (opts.onSendOut) await opts.onSendOut(E.mon, say);
     return true;
@@ -283,10 +323,13 @@ async function runBattle(opts) {
   // ---- Start ----
   overlay.hidden = false;
   raf = requestAnimationFrame(loop);
+  const areaTrack = Sound.track;
+  Sound.music(opts.wild && !opts.legendary ? 'wild_battle' : 'boss');
   try {
-    game.markSeen(E.mon.species);
+    if (!opts.pvp) game.markSeen(E.mon.species);
+    Sound.cry(E.mon.species);
     view.hideP = true;
-    if (opts.wild) { await clip('e', 'enter', 500); await say(opts.legendary ? `${monName(E.mon)} viser seg!` : `En vill ${monName(E.mon)} dukket opp!`); }
+    if (opts.wild) { await clip('e', 'enter', 500); await say(opts.legendary ? `${monName(E.mon)} viser seg!` : `En vill ${monName(E.mon)} dukket opp!`); if (E.mon.shiny) await say('Den glitrer! Et avvik i målingene...'); }
     else if (opts.introText !== false) {
       view.hideE = true;
       await say(opts.trainer || opts.trainerName ? `${foeName} utfordrer deg til kamp!` : `${foeName} utfordrer deg til kamp! (laget styres av datamaskinen)`);
@@ -295,9 +338,10 @@ async function runBattle(opts) {
       if (opts.onSendOut) await opts.onSendOut(E.mon, say);
     }
     UI.portrait(null);
-    view.hideP = false; await clip('p', 'enter', 400);
+    view.hideP = false; Sound.cry(P.mon.species); await clip('p', 'enter', 400);
     await say(`Kom igjen, ${monName(P.mon)}!`);
 
+    if (live) result = await liveLoop();
     while (!result) {
       RULES.beginTurn(P.c, E.c);
       const a = await UI.choose(`Hva skal ${monName(P.mon)} gjøre?`, ['Angrip', 'Lag', 'Sekk', 'Flykt'], { cancel: false, columns: 2 });
@@ -322,6 +366,7 @@ async function runBattle(opts) {
         await say(`Kom igjen, ${monName(P.mon)}!`);
         if (E.c.hp > 0 && P.c.hp > 0) await act(E, P, enemyMove());
       } else if (a === 2) {
+        if (opts.pvp) { await say('Sekken kan ikke brukes i PvP.'); continue; }
         const r = await useItemInBattle();
         if (r === 'cancel') continue;
         if (r === 'caught') { result = 'caught'; break; }
@@ -347,6 +392,7 @@ async function runBattle(opts) {
       for (const [S, r, isP] of [[P, res[0], true], [E, res[1], false]]) {
         if (r.residual) await say(`${isP ? '' : wildPrefix()}${monName(S.mon)} tar ${r.residual} skade av å være ${STATUS[S.c.status].name}.`);
         if (r.regenerated) await say(`${isP ? '' : wildPrefix()}${monName(S.mon)} henter seg inn (${ABILITIES[S.c.ability]?.name || 'evne'}).`);
+        if (r.item) await say(`${isP ? '' : wildPrefix()}${monName(S.mon)} drikker fra ${HELD.kaffetermos.name} (+${r.item} HP).`);
       }
       // «Fem minutter igjen» (Eksamen): siste monster under halv HP får +1 angrep, spesialangrep og fart (maks +3).
       if (opts.fiveMinutes && !fiveMinDone && E.c.hp > 0 && !enemy.some(m => m !== E.mon && m.hp > 0) && E.c.hp < E.c.base.hp / 2) {
@@ -361,13 +407,101 @@ async function runBattle(opts) {
       if (P.c.hp <= 0 && !(await handlePlayerFaint())) result = 'lose';
     }
     sync(P); sync(E);
+    if (result === 'win') { Sound.sfx('badge'); info.kokWin = P?.mon.heldItem === 'kok' || P?.c.heldItem === 'kok'; }
+    if (result === 'run') Sound.sfx('escape');
     // Midlertidige effekter forsvinner etter kamp; primærstatus består (RAPIDO fjerner den).
-    if (result === 'win' || result === 'caught') for (const m of party) await checkEvolution(m, say);
+    if (!opts.pvp && (result === 'win' || result === 'caught')) for (const m of party) await checkEvolution(m, say);
+    if (!opts.pvp) achievementsAfterBattle(opts, result, info);
   } finally {
     cancelAnimationFrame(raf);
     overlay.hidden = true;
+    if (areaTrack) Sound.music(areaTrack); else Sound.area();
   }
   return result;
+
+  // ---- Direkte kamp mot en annen spiller (lockstep) ----
+  // Handlinger: {t:'move', i: angrepsplass | -1 = Siste innsats}, {t:'switch', i}, {t:'replace', i}, {t:'wait'}, {t:'forfeit'}
+  async function liveLoop() {
+    const iAmP1 = live.me === 1;
+    // Kanonisk rekkefølge: [spiller 1, spiller 2]
+    const canon = () => (iAmP1 ? [P, E] : [E, P]);
+    const exchange = async act => { const r = await live.exchange(act); return iAmP1 ? [r.a1, r.a2] : [r.a2, r.a1]; }; // [mitt, deres]
+    const moveOf = (S, a) => (a.i >= 0 && S.mon.moves[a.i] && (S.c.pp[S.mon.moves[a.i]] ?? 0) > 0 ? MOVES[S.mon.moves[a.i]] : RULES.STRUGGLE);
+    const validSwitch = (team, cur, i) => Number.isInteger(i) && team[i] && team[i].hp > 0 && team[i] !== cur;
+    async function enemySwitch(i, forced) {
+      if (!forced) await say(`${foeName} kaller ${monName(E.mon)} tilbake!`);
+      sync(E); E = side(enemy[i]); view.hideE = false;
+      await say(`${foeName} sender ut ${monName(E.mon)}!`);
+      Sound.cry(E.mon.species);
+      await clip('e', 'enter', 500);
+    }
+    while (true) {
+      RULES.beginTurn(...canon().map(S => S.c));
+      // 1. Mitt valg
+      let choice = null;
+      while (!choice) {
+        const a = await UI.choose(`Hva skal ${monName(P.mon)} gjøre?`, ['Angrip', 'Bytt', { html: 'Sekk <small>(ikke i PvP)</small>', disabled: true }, 'Gi opp'], { cancel: false, columns: 2 });
+        if (a === 0) {
+          const usable = P.mon.moves.filter(id => (P.c.pp[id] ?? 0) > 0);
+          if (!usable.length) { await say(`${monName(P.mon)} har ikke mer PP og bruker ${RULES.STRUGGLE.name}!`); choice = { t: 'move', i: -1 }; break; }
+          const mi = await UI.choose('Velg angrep', P.mon.moves.map(id => {
+            const m = MOVES[id], eff = RULES.typeEffectiveness(m.type, SPECIES[E.mon.species], TYPE_CHART);
+            const tip = m.power && eff !== 1 ? ` · ${eff === 0 ? 'ingen effekt' : eff > 1 ? 'effektivt ×' + eff : 'svakt ×' + eff}` : '';
+            return { html: moveLabel(id, { pp: P.c.pp }) + (tip ? `<small> ${tip}</small>` : ''), disabled: (P.c.pp[id] ?? 0) <= 0 };
+          }), { columns: 2 });
+          if (mi >= 0) choice = { t: 'move', i: mi };
+        } else if (a === 1) {
+          const i = await pickPartyMember('Bytt til hvem?', true);
+          if (i >= 0) choice = { t: 'switch', i };
+        } else if (a === 3) {
+          if (await UI.choose('Gi opp kampen? Det teller som tap.', ['Fortsett kampen', 'Gi opp'], { columns: 2 }) === 1) choice = { t: 'forfeit', i: 0 };
+        }
+      }
+      const [mine, theirs] = await exchange(choice);
+      if (mine.t === 'forfeit') { await say('Du ga opp kampen.'); return 'lose'; }
+      if (theirs.t === 'forfeit') { await say(`${foeName} ga opp!`); return 'win'; }
+
+      // 2. Bytter først (spiller 1, så spiller 2), deretter angrep i rekkefølge fra reglene
+      for (const k of [0, 1]) {
+        const isMe = (k === 0) === iAmP1, a = isMe ? mine : theirs;
+        if (a.t !== 'switch') continue;
+        if (isMe && validSwitch(party, P.mon, a.i)) { await say(`${monName(P.mon)}, kom tilbake!`); await sendOut(party[a.i]); await say(`Kom igjen, ${monName(P.mon)}!`); }
+        if (!isMe && validSwitch(enemy, E.mon, a.i)) await enemySwitch(a.i, false);
+      }
+      const [A, B] = canon(), [aA, aB] = iAmP1 ? [mine, theirs] : [theirs, mine];
+      const mA = aA.t === 'move' ? moveOf(A, aA) : null, mB = aB.t === 'move' ? moveOf(B, aB) : null;
+      const order = mA && mB ? RULES.turnOrder(A.c, mA, B.c, mB, rng) : mA ? [0] : mB ? [1] : [];
+      for (const k of order) {
+        if (A.c.hp <= 0 || B.c.hp <= 0) break;
+        if (k === 0) await act(A, B, mA); else await act(B, A, mB);
+      }
+      // 3. Slutten av turen
+      const res = RULES.endTurn(A.c, B.c);
+      sync(P); sync(E);
+      for (const [S, r] of [[A, res[0]], [B, res[1]]]) {
+        const who = (S === E ? 'Motstanderens ' : '') + monName(S.mon);
+        if (r.residual) await say(`${who} tar ${r.residual} skade av å være ${STATUS[S.c.status].name}.`);
+        if (r.regenerated) await say(`${who} henter seg inn (${ABILITIES[S.c.ability]?.name || 'evne'}).`);
+        if (r.item) await say(`${who} drikker fra ${HELD.kaffetermos.name} (+${r.item} HP).`);
+      }
+      if (++turns >= 120) { await say('Tidsfristen er ute. Kampen endte uavgjort.'); return 'draw'; }
+      // 4. Besvimte monstre byttes ut. Begge sender et valg (eller «vent»), så stegene holder takten.
+      const pDown = P.c.hp <= 0, eDown = E.c.hp <= 0;
+      if (eDown) { await clip('e', 'faint', 600); view.hideE = true; await say(`Motstanderens ${monName(E.mon)} besvimte!`); }
+      if (pDown) { info.faints++; await clip('p', 'faint', 600); await say(`${monName(P.mon)} besvimte!`); }
+      const pLeft = alive(party).length > 0, eLeft = enemy.some(m => m.hp > 0);
+      if (!pLeft && !eLeft) { await say('Begge lagene er slått ut. Uavgjort!'); return 'draw'; }
+      if (!eLeft) return 'win';
+      if (!pLeft) return 'lose';
+      if (pDown || eDown) {
+        let mineR = { t: 'wait', i: 0 };
+        if (pDown) mineR = { t: 'replace', i: await pickPartyMember('Hvem skal ut?', false) };
+        const [m2, t2] = await exchange(mineR);
+        if (pDown) { await sendOut(party[m2.i]); await say(`Kom igjen, ${monName(P.mon)}!`); }
+        if (eDown) await enemySwitch(validSwitch(enemy, E.mon, t2.i) ? t2.i : enemy.findIndex(m => m.hp > 0), true);
+      }
+    }
+  }
 
   // Sekk i kamp
   async function useItemInBattle() {
@@ -385,6 +519,7 @@ async function runBattle(opts) {
       let mult = it.mult || 1;
       if (it.bonusTypes && monTypes(E.mon).some(t => it.bonusTypes.includes(t))) mult *= it.bonus;
       if (E.c.status) mult *= 1.5;
+      if (P.mon.heldItem === 'fadderband') mult *= HELD.fadderband.value;
       const chance = it.guaranteed ? 1 : Math.min(1, sp.catchRate * mult * (1 - 0.75 * E.c.hp / E.c.base.hp) + 0.03);
       const caught = it.guaranteed || [0, 1, 2].every(() => Math.random() <= Math.pow(chance, 1 / 3));
       if (ANIM && !reduced) {
@@ -405,6 +540,8 @@ async function runBattle(opts) {
         if (m.status === 'confusion') m.status = null;
         game.addMon(m);
         game.gainPlayerXp(m.level);
+        Sound.sfx('capture');
+        if (m.shiny) unlockAchievement('shiny');
         return 'caught';
       }
       await say('Kapselen åpnet seg. Monsteret brøt seg fri.');
@@ -412,7 +549,7 @@ async function runBattle(opts) {
     }
     if (it.kind === 'heal') {
       if (P.c.hp >= P.c.base.hp) { await say(`${monName(P.mon)} har allerede full HP.`); return 'cancel'; }
-      bag[key]--;
+      bag[key]--; Sound.sfx('heal');
       const h = Math.min(it.hp, P.c.base.hp - P.c.hp); P.c.hp += h; sync(P);
       await say(`${monName(P.mon)} fikk ${it.name.toLowerCase()} og fikk tilbake ${h} HP.`);
       return 'used';

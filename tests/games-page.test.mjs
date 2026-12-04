@@ -174,3 +174,44 @@ test("Siving-Mon sprites: every mapped trainer exists and every image file is pr
     assert.ok(readFileSync(url).length<60_000,`${f} er for stor`);
   }
 });
+
+test("Siving-Mon V6: hold items hook into the pack rules (KOK, damage, survival, regen) and all V6 assets exist",async()=>{
+  const {run,ctx}=await loadGame([...GAME_FILES,"data/v6.js"]);
+  Object.assign(ctx,{addEventListener(){},document:{addEventListener(){},hidden:false},localStorage:{getItem:()=>null,setItem(){}}});
+  const vm=await import("node:vm");
+  vm.runInContext(readFileSync(new URL("../games/siving-mon/js/extras.js",import.meta.url),"utf8"),ctx,{filename:"extras.js"});
+  const r=JSON.parse(run(`(()=>{
+    const mk=(name,lv,item)=>{const c=RULES.createCombatant(SPECIES[ID[name]],lv,[MOVES.sprut],ABILITIES,{uid:'t'+name});c.heldItem=item;return c;};
+    const slow=mk('Bølgis',5,'kok'), fast=mk('Glimmanet',60,null), tackle={...MOVES.sprut,priority:0}, quick={...MOVES.sprut,priority:1};
+    const kokFirst=RULES.turnOrder(slow,tackle,fast,tackle,()=>0.9)[0]===0, prioBeatsKok=RULES.turnOrder(slow,tackle,fast,quick,()=>0.9)[0]===1;
+    const a=mk('Bølgis',40,null), b=mk('Propello',40,null), k=mk('Bølgis',40,'kok');
+    const plain=RULES.damage(a,b,MOVES.sprut,TYPE_CHART,()=>0.5).amount, withKok=RULES.damage(k,b,MOVES.sprut,TYPE_CHART,()=>0.5).amount;
+    const tank=mk('Propello',5,'studentflaks'), big=mk('Glimmanet',90,null);
+    const ev=RULES.executeMove(big,tank,{...MOVES.sprut,acc:100,power:250},TYPE_CHART,()=>0.99);
+    const regen=mk('Bølgis',30,'kaffetermos'); regen.hp=10; const heal=RULES.endTurn(regen)[0].item;
+    const files=[...Object.values(HELD_ITEMS).map(h=>h.icon),...Object.values(SKINS).map(s=>s.sprite),...Object.values(AUDIO).flatMap(o=>Object.values(o)),
+      ...Object.keys(SPECIES).flatMap(id=>['assets/v6/shiny/front/'+id+'.png','assets/v6/shiny/back/'+id+'.png'])];
+    return JSON.stringify({kokFirst,prioBeatsKok,plain,withKok,survived:tank.hp,consumed:tank.heldItem,heal,files,hidden:Object.values(HIDDEN_ABILITIES).every(k=>ABILITIES[k]),
+      ach:Object.keys(ACHIEVEMENTS).length,skins:Object.keys(SKINS).length,noClash:Object.keys(HELD_ITEMS).filter(k=>k in ITEMS)});
+  })()`));
+  assert.ok(r.kokFirst,"KOK goes first within the same priority");
+  assert.ok(r.prioBeatsKok,"a higher-priority move still beats KOK");
+  assert.ok(r.withKok<r.plain&&r.withKok>=Math.floor(r.plain*0.92)-1,`KOK lowers damage by 8 % (${r.plain} → ${r.withKok})`);
+  assert.equal(r.survived,1); assert.equal(r.consumed,null);
+  assert.ok(r.heal>=1);
+  assert.ok(r.hidden); assert.equal(r.ach,17); assert.equal(r.skins,22);
+  for(const f of r.files)assert.ok(existsSync(new URL(`../games/siving-mon/${f}`,import.meta.url)),`missing ${f}`);
+});
+
+test("Siving-Mon direct battles: the shared seed gives both players the same random sequence",async()=>{
+  const {run,ctx}=await loadGame([...GAME_FILES,"data/v6.js"]);
+  Object.assign(ctx,{addEventListener(){},document:{addEventListener(){},hidden:false,querySelector:()=>null,querySelectorAll:()=>[]},localStorage:{getItem:()=>null,setItem(){}}});
+  const vm=await import("node:vm");
+  for(const f of ["extras.js","net.js"])vm.runInContext(readFileSync(new URL(`../games/siving-mon/js/${f}`,import.meta.url),"utf8"),ctx,{filename:f});
+  const r=JSON.parse(run(`(()=>{const a=seededRng(123456),b=seededRng(123456),c=seededRng(7);const A=[],B=[],C=[];for(let i=0;i<50;i++){A.push(a());B.push(b());C.push(c());}
+    return JSON.stringify({same:A.every((v,i)=>v===B[i]),differs:A.some((v,i)=>v!==C[i]),range:A.every(v=>v>=0&&v<1)});})()`));
+  assert.ok(r.same); assert.ok(r.differs); assert.ok(r.range);
+  const php=readFileSync(new URL("../server/ntnu-v2-api/sivingmon.php",import.meta.url),"utf8");
+  for(const a of ["ping","duel_challenge","duel_respond","duel_state","duel_move","duel_result","duel_claim","duel_forfeit","duels_recent"])assert.match(php,new RegExp(`case '${a}'`));
+  assert.match(php,/Valg vises først når begge har valgt/);
+});
