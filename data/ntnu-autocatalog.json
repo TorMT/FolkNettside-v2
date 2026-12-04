@@ -10123,6 +10123,51 @@
           "description": "Originalfiler på NTNU",
           "resources": [
             {
+              "folders": [
+                "GearboxDiagnosis"
+              ],
+              "kind": "MD",
+              "label": "AI DECLARATION",
+              "modified": 0,
+              "name": "AI_DECLARATION.md",
+              "path": "/semestre/5/marin-machinery-design-and-condition-monitoring/filer/GearboxDiagnosis/AI_DECLARATION.md",
+              "relativePath": "filer/GearboxDiagnosis/AI_DECLARATION.md",
+              "section": "filer",
+              "size": 0,
+              "source": "ntnu",
+              "url": "https://tormt.folk.ntnu.no/semestre/5/marin-machinery-design-and-condition-monitoring/filer/GearboxDiagnosis/AI_DECLARATION.md"
+            },
+            {
+              "folders": [
+                "GearboxDiagnosis"
+              ],
+              "kind": "PDF",
+              "label": "TMR4330 ProjectII presentasjon TorMarkusTonnessen",
+              "modified": 0,
+              "name": "TMR4330_ProjectII_presentasjon_TorMarkusTonnessen.pdf",
+              "path": "/semestre/5/marin-machinery-design-and-condition-monitoring/filer/GearboxDiagnosis/TMR4330_ProjectII_presentasjon_TorMarkusTonnessen.pdf",
+              "relativePath": "filer/GearboxDiagnosis/TMR4330_ProjectII_presentasjon_TorMarkusTonnessen.pdf",
+              "section": "filer",
+              "size": 0,
+              "source": "ntnu",
+              "url": "https://tormt.folk.ntnu.no/semestre/5/marin-machinery-design-and-condition-monitoring/filer/GearboxDiagnosis/TMR4330_ProjectII_presentasjon_TorMarkusTonnessen.pdf"
+            },
+            {
+              "folders": [
+                "GearboxDiagnosis"
+              ],
+              "kind": "ZIP",
+              "label": "TMR4330 ProjectII TorMarkusTonnessen",
+              "modified": 0,
+              "name": "TMR4330_ProjectII_TorMarkusTonnessen.zip",
+              "path": "/semestre/5/marin-machinery-design-and-condition-monitoring/filer/GearboxDiagnosis/TMR4330_ProjectII_TorMarkusTonnessen.zip",
+              "relativePath": "filer/GearboxDiagnosis/TMR4330_ProjectII_TorMarkusTonnessen.zip",
+              "section": "filer",
+              "size": 0,
+              "source": "ntnu",
+              "url": "https://tormt.folk.ntnu.no/semestre/5/marin-machinery-design-and-condition-monitoring/filer/GearboxDiagnosis/TMR4330_ProjectII_TorMarkusTonnessen.zip"
+            },
+            {
               "folders": [],
               "kind": "PDF",
               "label": "Lecture2",
