@@ -87,3 +87,6 @@ button { font: inherit; cursor: pointer; }
 .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #1d3a4d; }
 .item .row { margin: 0; flex-wrap: nowrap; }
 .panel-body h3 .type { margin-right: 6px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.tabs button { padding: 5px 10px; font-size: 13px; }
+.tabs button.sel { background: #0ea5e9; color: #04131d; border-color: #0ea5e9; }

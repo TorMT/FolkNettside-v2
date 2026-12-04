@@ -1,94 +1,91 @@
-// Siving-Mon – hovedmotor: spill-løkke, bevegelse, hendelser, menyer, lagring og nettfunksjoner.
+// Siving-Mon – hovedmotor: lagring, løkke, bevegelse, objekter, hendelses-API, menyer og nettfunksjoner.
+// Innhold (kart, trenere, dialog, oppdrag) ligger i js/data/.
 
-const LOCAL_KEY = 'sivingmon-save-v1';
+const LOCAL_KEY = 'sivingmon-save-v2';
+const OLD_KEY = 'sivingmon-save-v1';
 const SESSION_KEY = 'sivingmon-session-v1';
-const STEP_MS = 150;          // tid per rute når man går
-const ENCOUNTER_RATE = 0.12;  // sjanse for vill kamp per steg i tang
+const SAVE_VERSION = 2;
+const STEP_MS = 140;
+const ENCOUNTER_RATE = 0.1;
 
 const game = {
-  save: null, rev: 0, username: null,
-  busy: false,            // true når en dialog/kamp kjører (stopper bevegelse)
-  held: new Set(), lastStep: 0,
-  syncTimer: null,
+  save: null, rev: 0, username: null, busy: false, held: new Set(), lastStep: 0, syncTimer: null, lastTick: 0,
 
-  get badges() { return this.save ? this.save.badges.length : 0; },
-
-  // ---------- Lagring ----------
   newSave(name) {
     return {
-      v: 1, name, pos: { ...SPAWN, dir: 'down' }, respawn: { ...SPAWN },
-      party: [], box: [], dex: { seen: [], caught: [] }, bag: { ...START_BAG },
-      badges: [], beaten: [], champion: false, money: START_MONEY, sp: 0, cleared: [],
-      stats: { wins: 0, losses: 0, pvpWins: 0 }, created: Date.now(),
+      v: SAVE_VERSION, name, color: '#0f766e',
+      map: 'hybel', x: 3, y: 3, dir: 'down', respawn: { map: 'hybel', x: 3, y: 3 },
+      party: [], box: [], dex: { seen: [], caught: [] }, bag: {}, money: 0,
+      flags: {}, maps: {}, beaten: [], medals: [], studiepoeng: 0, xp: 0, cv: [], hallOfFame: [],
+      rival: { name: 'Rivalen', starter: null }, starter: null, stats: { wins: 0, losses: 0, pvpWins: 0, catches: 0 },
+      playtime: 0, leagueTime: null, sluppenGrade: null, visited: [], created: Date.now(),
     };
   },
-  // Sørger for at alle felt finnes (eldre lagringer, eller {} som ble [] på serveren)
   normalize(save) {
     const d = this.newSave(save.name || 'Student');
     for (const k of Object.keys(d)) if (save[k] === undefined || (Array.isArray(save[k]) && !Array.isArray(d[k]))) save[k] = d[k];
     save.dex.seen ||= []; save.dex.caught ||= [];
+    // PHP kan gjøre tomme objekter om til tomme lister; lister mister tekstnøkler i JSON, så gjør dem til objekter igjen.
+    const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+    for (const k of ['flags', 'maps', 'bag', 'stats', 'rival']) save[k] = obj(save[k]);
+    for (const id of Object.keys(save.maps)) {
+      const ms = save.maps[id] = obj(save.maps[id]);
+      for (const k of ['sw', 'slots', 'crates', 'seq', 'cleared']) ms[k] = obj(ms[k]);
+    }
     return save;
   },
-  saveLocal() {
-    try { localStorage.setItem(LOCAL_KEY, JSON.stringify({ save: this.save, rev: this.rev, user: this.username })); } catch (e) { /* privat modus */ }
-  },
-  loadLocal() {
-    try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || 'null'); } catch (e) { return null; }
-  },
-  // Lagrer lokalt med en gang, og til serveren litt etterpå (samler opp flere endringer).
+  saveLocal() { try { localStorage.setItem(LOCAL_KEY, JSON.stringify({ save: this.save, rev: this.rev, user: this.username })); } catch (e) { /* privat modus */ } },
+  loadLocal() { try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || 'null'); } catch (e) { return null; } },
   autosave() {
+    if (!this.save) return;
     this.saveLocal();
     if (!Api.token) return;
     clearTimeout(this.syncTimer);
     this.syncTimer = setTimeout(() => this.syncServer().catch(e => toast(e.message)), 2500);
   },
   async syncServer() {
-    if (!Api.token) return;
+    if (!Api.token || !this.save) return;
     clearTimeout(this.syncTimer);
     try {
       const r = await Api.call('save', { save: this.save, rev: this.rev });
       this.rev = r.rev; this.saveLocal();
     } catch (e) {
       if (!e.conflict) throw e;
-      // Serveren har en nyere versjon (typisk fordi noen godtok et byttetilbud fra deg). Slå sammen.
+      // Serveren har en nyere versjon (typisk et gjennomført bytte). Slå sammen: union av monstre og dex.
       const server = await Api.call('load');
       const received = this.mergeFromServer(server.save);
       this.rev = server.rev;
       const r = await Api.call('save', { save: this.save, rev: this.rev });
       this.rev = r.rev; this.saveLocal();
-      for (const m of received) toast(`Du mottok ${monName(m)} (nv ${m.level}) via bytte!`);
+      for (const m of received) toast(`Du mottok ${monName(m)} (lv ${m.level}) via bytte!`);
     }
   },
-  // Union av monstre (lokal versjon vinner ved likt uid), union av dex. Alt annet beholdes lokalt.
-  // Trygt fordi serveren bare fjerner monstre i handlinger klienten selv starter (og da får ny save tilbake).
   mergeFromServer(server) {
-    if (!server) return [];
+    if (!server || server.v !== SAVE_VERSION) return [];
     const local = new Set([...this.save.party, ...this.save.box].map(m => m.uid));
-    const received = [...server.party, ...server.box].filter(m => !local.has(m.uid));
+    const received = [...(server.party || []), ...(server.box || [])].filter(m => !local.has(m.uid) && SPECIES[m.species]);
     for (const m of received) this.addMon(m, true);
     for (const k of ['seen', 'caught']) this.save.dex[k] = [...new Set([...this.save.dex[k], ...(server.dex?.[k] || [])])];
     return received;
   },
-  // Etter en byttehandling sender serveren hele den nye lagringen. Behold posisjonen vår.
   adoptServerSave(save, rev) {
-    const pos = this.save.pos, respawn = this.save.respawn;
-    this.save = this.normalize(save); this.save.pos = pos; this.save.respawn = respawn; this.rev = rev;
-    this.saveLocal();
+    const keep = { map: this.save.map, x: this.save.x, y: this.save.y, dir: this.save.dir, respawn: this.save.respawn };
+    this.save = Object.assign(this.normalize(save), keep); this.rev = rev; this.saveLocal(); syncWorldState();
   },
-
   addMon(mon, silent) {
-    if (this.save.party.length < 6) this.save.party.push(mon); else { this.save.box.push(mon); if (!silent) toast(`${monName(mon)} ble sendt til boksen på Marinteknisk senter.`); }
-    this.markSeen(mon.species);
-    if (!this.save.dex.caught.includes(mon.species)) this.save.dex.caught.push(mon.species);
-  },
-  // Studiepoeng gir spillernivå
-  gainSp(n) {
-    const before = playerLevel(this.save.sp);
-    this.save.sp = (this.save.sp || 0) + Math.max(1, Math.round(n));
-    const after = playerLevel(this.save.sp);
-    if (after > before) toast(`Du er nå på studienivå ${after}!`);
+    if (this.save.party.length < 6) this.save.party.push(mon);
+    else { this.save.box.push(mon); if (!silent) toast(`${monName(mon)} ble sendt til lagringsboksen.`); }
+    this.markCaught(mon.species);
+    this.save.stats.catches++;
   },
   markSeen(id) { if (this.save && !this.save.dex.seen.includes(id)) this.save.dex.seen.push(id); },
+  markCaught(id) { this.markSeen(id); if (!this.save.dex.caught.includes(id)) this.save.dex.caught.push(id); },
+  gainPlayerXp(n) {
+    const before = studentLevel(this.save.xp);
+    this.save.xp += Math.max(1, Math.round(n));
+    const after = studentLevel(this.save.xp);
+    if (after > before) toast(`Studentnivå ${after}!`);
+  },
 };
 
 function toast(text) {
@@ -97,10 +94,89 @@ function toast(text) {
   setTimeout(() => t.remove(), 4000);
 }
 
-// ---------- Oppstart og innlogging ----------
+// ---------- Dialog (all tekst ligger i js/data/dialogue.js) ----------
+// En replikk er enten 'tekst' eller ['Taler', 'tekst']. En liste som inneholder noe annet enn replikker, er en liste med varianter.
+function fmt(text, vars = {}) {
+  const s = game.save || {};
+  const starter = s.starter && SPECIES[s.starter] ? SPECIES[s.starter].name : (s.party?.[0] ? monName(s.party[0]) : 'starteren din');
+  const v = Object.assign({
+    player: s.name || 'Student', rival: s.rival?.name || 'Rivalen', starter,
+    badges: (s.medals || []).length, credits: String(s.studiepoeng || 0).replace('.', ','),
+  }, vars);
+  return String(text).replace(/\{(\w+)\}/g, (m, k) => (v[k] ?? m));
+}
+const isLine = x => typeof x === 'string' || (Array.isArray(x) && x.length === 2 && typeof x[0] === 'string' && typeof x[1] === 'string');
+function pickVariant(list) {
+  if (!list) return null;
+  if (!Array.isArray(list)) return [list];
+  if (list.every(isLine)) return list;
+  const v = list[Math.floor(Math.random() * list.length)];
+  return isLine(v) ? [v] : v;
+}
+// speaker: navnet som brukes for linjer uten egen taler (trenerdialog). null = systemtekst.
+async function sayLines(list, speaker = null, vars = {}) {
+  for (const l of pickVariant(list) || []) {
+    if (typeof l === 'string') await UI.say(fmt(speaker ? `${speaker}: «${l}»` : l, vars));
+    else await UI.say(fmt(`${l[0]}: «${l[1]}»`, vars));
+  }
+}
+const dlgOf = id => D[(TRAINERS[id] && TRAINERS[id].dlg) || id] || {};
+const trainerDisplayName = tr => (tr.name === '@rival' ? game.save.rival.name : tr.name);
+async function trainerRepeat(id) {
+  const tr = TRAINERS[id], d = dlgOf(id);
+  const list = (game.save.flags.league_cleared && d.postgame) || d.repeat || tr.after || d.win;
+  await sayLines(list, trainerDisplayName(tr));
+}
+
+// ---------- Tilfeldige småhendelser (8 %, maks én per femte områdeskifte, ingen gjentakelser før alle er brukt) ----------
+function regionAt(m, x, y) {
+  if (m.id !== OW) return m.region;
+  const r = OW_REGIONS.find(([, rx, ry, w, h]) => x >= rx && x < rx + w && y >= ry && y < ry + h);
+  return r ? r[0] : null;
+}
+async function maybeRandomEvent(region) {
+  const s = game.save, f = s.flags;
+  if (!region || !f.starter_chosen || !alive(s.party).length) return;
+  if ((f.evt_cooldown || 0) > 0) { f.evt_cooldown--; return; }
+  if (Math.random() >= 0.08) return;
+  const seen = Array.isArray(f.evt_seen) ? f.evt_seen : [];
+  let pool = RANDOM_EVENTS.filter(e => e.regions.includes(region) && (!e.requires || f[e.requires]));
+  if (!pool.length) return;
+  let fresh = pool.filter(e => !seen.includes(e.id));
+  if (!fresh.length) { f.evt_seen = seen.filter(id => !pool.some(e => e.id === id)); fresh = pool; }
+  const e = fresh[Math.floor(Math.random() * fresh.length)];
+  f.evt_seen = [...(Array.isArray(f.evt_seen) ? f.evt_seen : []), e.id];
+  f.evt_cooldown = 4;
+  game.held.clear();
+  await withBusy(async () => {
+    await sayLines(e.lines);
+    if (e.battle && await UI.choose('Ta en frivillig debattkamp?', ['Ja', 'Nei, gå videre']) === 0) {
+      const lvl = Math.max(5, Math.round(Math.max(...s.party.map(m => m.level)) * 0.85));
+      const r = await G.battleTeam('Protesterende Dragvolling', [['Protestkråke', lvl], ['Skyggefilosof', lvl]], { noBlackout: true });
+      await UI.say(r === 'win' ? 'Protesterende Dragvolling: «Greit, vi tar resten på torsdag.»' : 'Protesterende Dragvolling: «Vi er enige om å være uenige.» Laget ditt trenger en tur innom RAPIDO.');
+    }
+  });
+  game.autosave();
+}
+
+// ---------- Verdenstilstand ----------
+function fieldUser(id) {
+  const f = FIELD_MOVES[id];
+  if (!game.save.medals.includes(f.medal)) return null;
+  return game.save.party.find(m => monTypes(m).some(t => f.types.includes(t))) || null;
+}
+function syncWorldState() {
+  if (!game.save) return;
+  WORLD_STATE.flags = game.save.flags;
+  WORLD_STATE.maps = game.save.maps;
+  WORLD_STATE.beaten = new Set(game.save.beaten);
+  WORLD_STATE.abilities = new Set(Object.keys(FIELD_MOVES).filter(fieldUser));
+}
+function curMap() { return getMap(game.save.map); }
+
+// ---------- Oppstart ----------
 async function boot() {
   await loadApiConfig();
-  buildWorld();
   bindInput();
   requestAnimationFrame(loop);
   const sess = (() => { try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (e) { return null; } })();
@@ -111,21 +187,23 @@ async function boot() {
 async function startMenu() {
   game.busy = true;
   const local = game.loadLocal();
-  await UI.panel('Siving-Mon', (body, close) => {
+  const hasOld = (() => { try { return !!localStorage.getItem(OLD_KEY); } catch (e) { return false; } })();
+  const choice = await UI.panel('Siving-Mon', (body, close) => {
     const online = Api.enabled();
     body.innerHTML = `
-      <p class="lead">Et studentspill om NTNUs linjeforeninger. Start som manhulitt i Mannhullet, klar prøvene i åtte linjeforeninger, overlev Dragvoll og Stripa, og ta vitnemålet fra Rektor på Gløshaugen.</p>
+      <p class="lead">Fra nybarslet Mannhullitt på Tyholt til Sivilingeniørmester på Gløshaugen – og deretter den virkelige prøven på Sluppen.</p>
       ${online ? (Api.token ? `<p>Innlogget som <b>${esc(game.username)}</b>. <button class="link" data-a="logout">Logg ut</button></p>` : `
         <form class="login">
           <input name="u" placeholder="Brukernavn" autocomplete="username" required>
           <input name="p" type="password" placeholder="Passord" autocomplete="current-password" required>
-          <div class="row"><button type="submit" data-a="login">Logg inn</button><button type="button" data-a="register">Ny bruker</button></div>
+          <div class="row"><button type="submit">Logg inn</button><button type="button" data-a="register">Ny bruker</button></div>
           <p class="err" hidden></p>
-        </form>`) : '<p class="muted">Serveren er ikke satt opp, så spillet lagres bare i denne nettleseren.</p>'}
+        </form>`) : '<p class="muted">Nettfunksjonene er ikke slått på, så spillet lagres bare i denne nettleseren.</p>'}
       <div class="row">
         <button class="big" data-a="play">${local?.save ? 'Fortsett' : 'Nytt spill'}${online && !Api.token ? ' (uten konto)' : ''}</button>
         ${local?.save ? '<button data-a="new">Nytt spill</button>' : ''}
       </div>
+      ${hasOld ? '<p class="muted small">Spillet er bygget om (versjon 2). En gammel lagring fra versjon 1 er tatt vare på i nettleseren, men kan ikke spilles videre.</p>' : ''}
       <p class="muted small">Styring: piltaster/WASD for å gå, Enter/Space for å snakke og velge, Esc for å avbryte, M for meny.</p>`;
     const err = body.querySelector('.err');
     const auth = async action => {
@@ -142,79 +220,48 @@ async function startMenu() {
     body.querySelector('[data-a=register]')?.addEventListener('click', () => auth('register'));
     body.querySelector('[data-a=logout]')?.addEventListener('click', () => { logout(); close('restart'); });
     body.querySelector('[data-a=play]').onclick = () => close('play');
-    body.querySelector('[data-a=new]')?.addEventListener('click', async () => {
-      if (confirm('Starte et helt nytt spill? Lokal lagring i denne nettleseren blir overskrevet.')) close('new');
-    });
-  }).then(async choice => {
-    if (choice === 'restart' || choice === null) return startMenu();
-    await loadGame(choice);
+    body.querySelector('[data-a=new]')?.addEventListener('click', () => { if (confirm('Starte et helt nytt spill? Lokal lagring i denne nettleseren blir overskrevet.')) close('new'); });
   });
+  if (choice === 'restart' || choice === null) return startMenu();
+  await loadGame(choice);
 }
-
-function logout() {
-  Api.token = null; game.username = null;
-  localStorage.removeItem(SESSION_KEY);
-}
+function logout() { Api.token = null; game.username = null; localStorage.removeItem(SESSION_KEY); }
 
 async function loadGame(choice) {
   const local = game.loadLocal();
+  let save = null;
   if (Api.token) {
     try {
       const r = await Api.call('load');
-      if (r.save && choice !== 'new') { game.save = r.save; game.rev = r.rev; }
-      else if (local?.save && choice !== 'new' && (!local.user || local.user === game.username)) {
-        game.save = local.save; game.rev = r.rev; // første gang: last opp lokal lagring til kontoen
-      } else { game.save = null; game.rev = r.rev; }
+      game.rev = r.rev;
+      if (choice !== 'new') {
+        if (r.save && r.save.v === SAVE_VERSION) save = r.save;
+        else if (local?.save && (!local.user || local.user === game.username)) save = local.save;
+      }
     } catch (e) {
       if (e.status === 401) { logout(); toast('Innloggingen har utløpt.'); return startMenu(); }
       toast('Fikk ikke kontakt med serveren – spiller lokalt.');
-      game.save = choice !== 'new' ? local?.save : null;
+      if (choice !== 'new') save = local?.save || null;
     }
+  } else if (choice !== 'new') { save = local?.save || null; game.rev = local?.rev || 0; }
+  if (save && save.v !== SAVE_VERSION) save = null; // v1-lagringer kan ikke spilles videre (artene er nye)
+  game.save = save ? game.normalize(save) : null;
+  game.busy = false;
+  if (!game.save) {
+    game.save = game.newSave(game.username || 'Student');
+    syncWorldState();
+    await withBusy(() => runEvent('prolog_start'));
   } else {
-    game.save = choice !== 'new' ? local?.save || null : null;
-    game.rev = local?.rev || 0;
+    syncWorldState(); game.saveLocal();
+    if (Api.token) game.syncServer().catch(e => toast(e.message));
   }
-  game.busy = false;
-  if (game.save) game.normalize(game.save);
-  if (!game.save) await newGame();
-  else { game.saveLocal(); if (Api.token) game.syncServer().catch(e => toast(e.message)); }
-  game.busy = false;
-}
-
-async function newGame() {
-  game.busy = true;
-  game.save = game.newSave(game.username || 'Student');
-  if (!game.username) {
-    const name = (prompt('Hva heter du?', 'Student') || 'Student').trim().slice(0, 16) || 'Student';
-    game.save.name = name;
-  }
-  await UI.say(`Velkommen til Tyholt, ${game.save.name}!`);
-  await UI.say('Du er ny manhulitt på marin teknikk. Verden er full av Siving-Mon – rare vesener som bor i tangskogen, verkstedene, laboratoriene og på Dragvoll.');
-  await UI.say('Mannhullet har satt av en Siving-Mon til deg på Marinteknisk senter. Velg med omhu!');
-  await chooseStarter();
-  await UI.say('Tips: DNV-kontoret helbreder laget ditt, og SiT-kiosken selger nett og kaffe. Første prøve er modellforsøk i Havbassenget.');
-  game.autosave();
-  game.busy = false;
-}
-
-async function chooseStarter() {
-  let i = -1;
-  while (i === -1) {
-    i = await UI.choose('Hvilken Siving-Mon vil du ha?', STARTERS.map(n => {
-      const sp = SPECIES[ID[n]], ty = TYPES[sp.type];
-      return { html: `${esc(sp.name)} <small style="color:${ty.color}">${ty.name}</small>` };
-    }), { cancel: false });
-  }
-  const mon = createMon(ID[STARTERS[i]], 5, game.save.name);
-  game.addMon(mon);
-  await UI.say(`Du fikk ${monName(mon)}!`);
 }
 
 // ---------- Input ----------
 function bindInput() {
   addEventListener('keydown', e => {
     const k = KEYMAP[e.key];
-    if (!k || e.target.matches?.('input, textarea')) return;
+    if (!k || e.target.matches?.('input, textarea, select')) return;
     e.preventDefault();
     if (UI.active) { if (!UI.active.panel || k === 'back') UI.active.onKey(k); return; }
     if (['up', 'down', 'left', 'right'].includes(k)) game.held.add(k);
@@ -223,212 +270,372 @@ function bindInput() {
   });
   addEventListener('keyup', e => { const k = KEYMAP[e.key]; if (k) game.held.delete(k); });
   addEventListener('blur', () => game.held.clear());
-  // Touch-knapper
   document.querySelectorAll('[data-pad]').forEach(b => {
     const k = b.dataset.pad;
-    const down = e => {
+    b.addEventListener('pointerdown', e => {
       e.preventDefault();
       if (UI.active) { UI.active.onKey(k); return; }
       if (['up', 'down', 'left', 'right'].includes(k)) game.held.add(k);
       else if (k === 'ok') interact();
-      else if (k === 'menu' || k === 'back') openMenu();
-    };
-    b.addEventListener('pointerdown', down);
+      else openMenu();
+    });
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => game.held.delete(k)));
   });
 }
 
-// ---------- Løkke og bevegelse ----------
+// ---------- Løkke ----------
 const canvas = document.getElementById('world'), wctx = canvas.getContext('2d');
 function loop(now) {
   if (game.save) {
-    refreshField();
+    syncWorldState();
+    if (game.lastTick && !document.hidden) game.save.playtime += Math.min(1000, now - game.lastTick);
+    game.lastTick = now;
     if (!game.busy && !UI.active && game.held.size && now - game.lastStep > STEP_MS) {
       game.lastStep = now;
       step([...game.held].pop());
     }
-    drawWorld(wctx, game.save.pos, game.badges);
-  } else {
-    wctx.fillStyle = '#0c4a6e'; wctx.fillRect(0, 0, canvas.width, canvas.height);
-  }
+    drawWorld(wctx, curMap(), { x: game.save.x, y: game.save.y, dir: game.save.dir, color: game.save.color });
+  } else { wctx.fillStyle = '#0c4a6e'; wctx.fillRect(0, 0, canvas.width, canvas.height); }
   requestAnimationFrame(loop);
 }
+async function withBusy(fn) { game.busy = true; try { return await fn(); } finally { game.busy = false; } }
 
-const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 async function step(dir) {
-  const p = game.save.pos;
-  p.dir = dir;
-  const nx = p.x + DIRS[dir][0], ny = p.y + DIRS[dir][1];
-  const ch = tileAt(nx, ny);
-  if (!walkable(nx, ny, game.badges)) {
-    if (ch === 'G') { game.held.clear(); await withBusy(() => UI.say(gates[nx + ',' + ny].text)); }
-    else if (TILES[ch].field) { game.held.clear(); await withBusy(() => useField(TILES[ch].field, nx, ny)); }
+  const s = game.save, m = curMap();
+  s.dir = dir;
+  const [dx, dy] = DIRV[dir], nx = s.x + dx, ny = s.y + dy;
+  // Kasse: dytt den hvis feltet bak er ledig
+  const crate = crateAt(m, nx, ny);
+  if (crate) {
+    if (walkable(m, nx + dx, ny + dy) && !objAt(m, nx + dx, ny + dy)?.type?.match(/warp|portal/)) {
+      mapState(m.id).crates[crate.id] = (nx + dx) + ',' + (ny + dy);
+      s.x = nx; s.y = ny; game.autosave();
+    }
     return;
   }
-  p.x = nx; p.y = ny;
-  if (ch === 'D') { game.held.clear(); await withBusy(() => enterDoor(doors[nx + ',' + ny])); p.y += 1; p.dir = 'down'; game.autosave(); return; }
-  const seen = spottedBy(nx, ny, game.save.beaten, game.badges);
+  if (!walkable(m, nx, ny)) {
+    const o = objAt(m, nx, ny), ch = tileAt(m, nx, ny);
+    if (o && o.type === 'gate' && o.text) { game.held.clear(); await withBusy(() => UI.say(o.text)); }
+    else if (TILES[ch] && TILES[ch].field && !o) { game.held.clear(); await withBusy(() => useField(TILES[ch].field, nx, ny)); }
+    return;
+  }
+  s.x = nx; s.y = ny;
+  const o = objAt(m, nx, ny);
+  if (o && o.type === 'warp') { game.held.clear(); await withBusy(() => doWarp(o)); return; }
+  if (o && o.type === 'portal') { game.held.clear(); await withBusy(() => usePortal(m, o)); return; }
+  if (o && o.type === 'event' && !(o.once && s.flags['ev_' + m.id + '_' + o.x + '_' + o.y])) {
+    game.held.clear();
+    if (o.once) s.flags['ev_' + m.id + '_' + o.x + '_' + o.y] = true;
+    await withBusy(() => runEvent(o.id, o)); game.autosave(); return;
+  }
+  const reg = regionAt(m, nx, ny);
+  if (reg !== game.lastRegion) { const first = game.lastRegion === undefined; game.lastRegion = reg; if (!first) { await maybeRandomEvent(reg); if (UI.active) return; } }
+  const seen = spottedBy(m, nx, ny);
   if (seen) {
     game.held.clear();
-    const [tx, ty] = seen.key.split(',').map(Number);
-    p.dir = tx < nx ? 'left' : tx > nx ? 'right' : ty < ny ? 'up' : 'down';
-    await withBusy(async () => { await UI.say('!'); await trainerBattle(seen.npc.trainer); });
+    s.dir = seen.x < nx ? 'left' : seen.x > nx ? 'right' : seen.y < ny ? 'up' : 'down';
+    await withBusy(async () => { await UI.say('!'); await G.battle(seen.trainer); });
     return;
   }
-  if (TILES[ch].enc && Math.random() < ENCOUNTER_RATE) {
-    const z = zoneAt(nx, ny);
-    if (z && ENCOUNTERS[z.table]) { game.held.clear(); await withBusy(() => wildBattle(z.table)); }
-  }
-}
-// Hvilke feltangrep kan brukes nå: merket er tatt og en Siving-Mon av riktig type er på laget.
-function fieldUser(id) {
-  const f = FIELD_MOVES[id];
-  if (!game.save.badges.includes(f.badge)) return null;
-  return game.save.party.find(m => SPECIES[m.species].type === f.type) || null;
-}
-function refreshField() {
-  const ab = new Set(Object.keys(FIELD_MOVES).filter(id => fieldUser(id)));
-  setFieldState(new Set(game.save.cleared || []), ab);
-}
-async function useField(id, x, y) {
-  const f = FIELD_MOVES[id], mon = fieldUser(id);
-  if (!mon) return UI.say(f.blocked);
-  if (id === 'seile') return; // vann blir gåbart av seg selv når Seile er tilgjengelig
-  if (await UI.choose(`${f.info} Vil du bruke ${f.name}?`, ['Ja', 'Nei']) !== 0) return;
-  await UI.say(`${monName(mon)} bruker ${f.name}!`);
-  game.save.cleared.push(x + ',' + y);
-  refreshField();
-  game.autosave();
+  const z = encounterZone(m, nx, ny);
+  if (z && ENCOUNTERS[z.table] && Math.random() < ENCOUNTER_RATE) { game.held.clear(); await withBusy(() => wildEncounter(z.table)); }
 }
 
-async function withBusy(fn) { game.busy = true; try { await fn(); } finally { game.busy = false; } }
+async function doWarp(o) {
+  const s = game.save;
+  if (o.cond && !o.cond(stateHelpers(curMap()))) { if (o.locked) await UI.say(o.locked); s.y -= DIRV[s.dir][1]; s.x -= DIRV[s.dir][0]; return; }
+  if (o.event) { await runEvent(o.event, o); if (!o.to) { s.x -= DIRV[s.dir][0]; s.y -= DIRV[s.dir][1]; s.dir = 'down'; } game.autosave(); if (!o.to) return; }
+  if (o.to) {
+    const a = o.at ? getMap(o.to).anchors[o.at] : { x: o.tx, y: o.ty };
+    if (!a) throw new Error(`Mangler anker ${o.at} i ${o.to}`);
+    await warpTo(o.to, a.x, a.y, o.dir);
+  }
+}
+async function warpTo(map, x, y, dir) {
+  const s = game.save;
+  s.map = map; s.x = x; s.y = y; s.dir = dir || s.dir;
+  const m = getMap(map);
+  if (!s.visited.includes(m.region)) s.visited.push(m.region);
+  syncWorldState();
+  if (m.onEnter) await runEvent(m.onEnter);
+  game.autosave();
+}
+async function usePortal(m, o) {
+  if (o.needs && !WORLD_STATE.abilities.has(o.needs)) return UI.say(`En portal flimrer, men den er ustabil. ${FIELD_MOVES[o.needs].info} krever ${FIELD_MOVES[o.needs].name}.`);
+  const other = Object.values(m.objects).find(p => p.type === 'portal' && p.pair === o.pair && p !== o);
+  if (other) { const s = game.save; s.x = other.x; s.y = other.y + 1; if (!walkable(m, s.x, s.y)) s.y = other.y - 1; }
+}
 
 async function interact() {
   if (game.busy || !game.save) return;
-  const p = game.save.pos, [dx, dy] = DIRS[p.dir], x = p.x + dx, y = p.y + dy, key = x + ',' + y;
-  if (signs[key]) return withBusy(() => UI.say(signs[key]));
-  if (npcs[key]) return withBusy(() => talkToTrainer(npcs[key].trainer));
-  if (tileAt(x, y) === 'G') return withBusy(() => UI.say(gates[key].text));
-}
-
-// ---------- Hendelser ----------
-async function enterDoor(door) {
-  if (door.kind === 'heal') {
-    await UI.say(`Velkommen til DNV-kontoret${door.town ? ' på ' + door.town : ''}! Vi sjekker laget ditt mot regelverket...`);
-    healAll(game.save.party);
-    game.save.respawn = { x: game.save.pos.x, y: game.save.pos.y + 1 };
-    await UI.say('Laget ditt er sertifisert og i toppform. Lykke til!');
-  } else if (door.kind === 'home') {
-    await homeMenu();
-  } else if (door.kind === 'shop') {
-    await shopPanel();
-  } else if (door.kind === 'gym') {
-    const tr = TRAINERS[door.id];
-    if (game.save.beaten.includes(door.id)) return UI.say(`${tr.name}: «Du har allerede ${tr.badge}. Lykke til videre!»`);
-    await UI.say(`${door.town}, prøve ${tr.gym}: ${tr.place}.`);
-    const r = await trainerBattle(door.id);
-    if (r === 'win') {
-      game.save.badges.push(door.id);
-      await UI.say(`Du fikk ${tr.badge}! (${game.badges}/${GYM_COUNT} merker)`);
-      for (const f of Object.values(FIELD_MOVES)) if (f.badge === door.id)
-        await UI.say(`Nå kan du bruke ${f.name} utenfor kamp hvis du har en ${TYPES[f.type].name}-type på laget. ${f.info}`);
+  const s = game.save, m = curMap(), [dx, dy] = DIRV[s.dir], x = s.x + dx, y = s.y + dy;
+  const o = objAt(m, x, y), ms = mapState(m.id);
+  await withBusy(async () => {
+    if (o) switch (o.type) {
+      case 'sign': return UI.say(o.text);
+      case 'npc':
+        if (o.trainer && !WORLD_STATE.beaten.has(o.trainer)) return G.battle(o.trainer, { ask: !!(o.optional || TRAINERS[o.trainer].optional) });
+        if (o.trainer) { const tt = TRAINERS[o.trainer].talk; return tt && EVENTS[tt] ? runEvent(tt, o) : trainerRepeat(o.trainer); }
+        return talk(o.talk, o);
+      case 'thing': return talk(o.talk, o);
+      case 'item':
+        if (s.flags[o.flag]) return;
+        s.flags[o.flag] = true; G.give(o.item, o.qty);
+        await UI.say(`Du fant ${o.qty > 1 ? o.qty + ' × ' : ''}${ITEMS[o.item].name}!`); game.autosave(); return;
+      case 'switch':
+        ms.sw[o.group] = !ms.sw[o.group];
+        await UI.say(o.text ? o.text(ms.sw[o.group]) : `Du ${ms.sw[o.group] ? 'slo på' : 'slo av'} bryteren.`); game.autosave(); return;
+      case 'slot': {
+        const key = x + ',' + y;
+        if (ms.slots[key]) return;
+        if (o.needs && !WORLD_STATE.abilities.has(o.needs)) return UI.say(o.hint || `Her trengs ${FIELD_MOVES[o.needs].name}.`);
+        if (o.item && !G.has(o.item)) return UI.say(o.hint || `Her mangler det noe. Du trenger ${ITEMS[o.item].name}.`);
+        if (o.item) G.take(o.item, 1);
+        ms.slots[key] = true; await UI.say(o.done || 'Det passet!'); game.autosave(); return;
+      }
+      case 'node': {
+        if (ms.seq[o.group + ':done']) return UI.say('Noden er allerede aktiv.');
+        const at = ms.seq[o.group] || 0;
+        if (o.n === at) {
+          ms.seq[o.group] = at + 1;
+          const total = Object.values(m.objects).filter(p => p.type === 'node' && p.group === o.group).length;
+          if (at + 1 >= total) { ms.seq[o.group + ':done'] = true; await UI.say('Alle nodene er aktive. Systemet kjører uten feil!'); }
+          else await UI.say(`Node ${o.label} aktivert.`);
+        } else { ms.seq[o.group] = 0; await UI.say('Feil rekkefølge! Systemet krasjet og alle nodene ble nullstilt.'); }
+        game.autosave(); return;
+      }
+      case 'gate': if (o.text) return UI.say(o.text); return;
     }
-  } else if (door.kind === 'league') {
-    await leagueRun();
+    const ch = tileAt(m, x, y);
+    if (TILES[ch] && TILES[ch].field) return useField(TILES[ch].field, x, y);
+  });
+}
+async function talk(t, o) {
+  if (!t) return;
+  if (typeof t === 'string' && EVENTS[t]) return runEvent(t, o);
+  if (typeof t === 'string' && D[t]) { const d = D[t]; return sayLines((game.save.flags.league_cleared && d.postgame) || d.repeat || d.pre); }
+  if (typeof t === 'function') return t(G, o);
+  for (const line of [].concat(t)) await UI.say(line);
+}
+
+// Feltangrep på et hinder
+async function useField(id, x, y) {
+  const f = FIELD_MOVES[id], user = fieldUser(id);
+  const hint = {
+    fremdrift: 'Vannet er for dypt å vade i.', etsing: 'En seig, kjemisk avleiring sperrer veien.', moment: 'En diger steinblokk sperrer veien.',
+    induksjon: 'En strømløs maskin sperrer veien.', boring: 'En sprukket fjellvegg.', konstruksjon: 'Broen her er ødelagt.',
+    gravitasjon: 'Et tomrom. En svak, svevende plattform glimter.', overstyring: 'En digital lås blinker rødt.',
+  }[id];
+  if (!user) {
+    const hasMedal = game.save.medals.includes(f.medal);
+    await UI.say(hint);
+    return UI.say(hasMedal ? fmt(SYS.noMon, { fieldMove: f.name }) + ` (${f.types.map(t => TYPES[t].name).join('/')})`
+      : `${SYS.noMedal} ${f.name} krever ${TRAINERS[f.medal].medal}.`);
   }
-}
-
-async function homeMenu() {
-  while (true) {
-    const i = await UI.choose('Marinteknisk senter. Hva vil du gjøre?', ['Boksen (PC)', 'Hvil laget', 'Gå ut']);
-    if (i === 0) await boxPanel();
-    else if (i === 1) { healAll(game.save.party); await UI.say('Du tok en lur på lesesalen. Laget ditt er uthvilt.'); }
-    else return;
-  }
-}
-
-async function talkToTrainer(id) {
-  const tr = TRAINERS[id];
-  if (game.save.beaten.includes(id)) return UI.say(`${tr.name}: «${tr.lose}»`);
-  await trainerBattle(id);
-}
-
-async function trainerBattle(id) {
-  const tr = TRAINERS[id];
-  const team = tr.team.map(([n, l]) => createMon(ID[n], l, tr.name));
-  const r = await runBattle(game, { team, trainer: id });
-  if (r === 'win') {
-    game.save.beaten.push(id);
-    game.save.stats.wins++;
-    await UI.say(`${tr.name}: «${tr.lose}»`);
-    const top = Math.max(...tr.team.map(t => t[1]));
-    const money = tr.money ?? top * (tr.gym ? 60 : 25);
-    game.save.money = (game.save.money || 0) + money;
-    game.gainSp(top * (tr.gym ? 6 : 3));
-    const gifts = Object.entries(tr.reward || {});
-    for (const [k, n] of gifts) { game.save.bag[k] = (game.save.bag[k] || 0) + n; }
-    await UI.say(`Du fikk ${money} kr` + (gifts.length ? ' og ' + gifts.map(([k, n]) => `${n} × ${ITEMS[k].name}`).join(' og ') : '') + '.');
-  } else await blackout();
+  if (id === 'fremdrift' || id === 'gravitasjon') return; // gåbart av seg selv når feltangrepet er tilgjengelig
+  if (await UI.choose(`${hint} Vil du bruke ${f.name}?`, ['Ja', 'Nei']) !== 0) return;
+  await UI.say(fmt(SYS.field[id], { mon: monName(user) }));
+  mapState(curMap().id).cleared[x + ',' + y] = true;
   game.autosave();
-  return r;
 }
 
-async function wildBattle(table) {
+// ---------- Kamper ----------
+function rollEncounter(table) {
   const list = ENCOUNTERS[table], total = list.reduce((a, e) => a + e[3], 0);
   let roll = Math.random() * total, pick = list[0];
   for (const e of list) { roll -= e[3]; if (roll <= 0) { pick = e; break; } }
-  const level = pick[1] + Math.floor(Math.random() * (pick[2] - pick[1] + 1));
-  const r = await runBattle(game, { team: [createMon(ID[pick[0]], level)], wild: true });
-  if (r === 'win') game.gainSp(level);
+  return { species: ID[pick[0]], level: pick[1] + Math.floor(Math.random() * (pick[2] - pick[1] + 1)) };
+}
+async function wildEncounter(table) {
+  if (!alive(game.save.party).length) return;
+  const { species, level } = rollEncounter(table);
+  const r = await runBattle({ team: [createMon(species, level)], wild: true });
+  if (r === 'win') game.gainPlayerXp(Math.ceil(level / 3));
   if (r === 'lose') await blackout();
   game.autosave();
 }
-
 async function blackout() {
-  game.save.stats.losses++;
-  const lost = Math.floor((game.save.money || 0) / 2);
-  game.save.money -= lost;
-  await UI.say(`Hele laget ditt besvimte... Du mistet ${lost} kr i forvirringen og våkner opp på nærmeste DNV-kontor.`);
-  healAll(game.save.party);
-  game.save.pos = { ...game.save.respawn, dir: 'down' };
+  const s = game.save;
+  s.stats.losses++;
+  const lost = Math.floor(s.money / 4);
+  s.money -= lost;
+  await UI.say(`Hele laget ditt besvimte... ${lost ? `Du mistet ${lost} kr i forvirringen.` : ''}`);
+  healAll(s.party);
+  await UI.say(RAPIDO_LINES.respawn);
+  await warpTo(s.respawn.map, s.respawn.x, s.respawn.y, 'down');
+}
+// Bygger et trenerlag. '@rival' brukes for rivalens starterlinje.
+function buildTeam(team, ownerName) {
+  return team.map(([name, lvl, nick]) => {
+    let id = ID[name];
+    if (name === '@rival') {
+      id = ID[RIVAL_COUNTER[game.save.rival.starter] || 'Propellip'];
+      for (let sp = SPECIES[id]; sp.evo && sp.evo.level && lvl >= sp.evo.level; sp = SPECIES[id]) id = sp.evo.to;
+    }
+    const mon = createMon(id, lvl, ownerName);
+    if (nick) mon.nick = nick;
+    return mon;
+  });
 }
 
-async function leagueRun() {
-  await UI.say('Hovedbygningen på Gløshaugen. Fire runder, ingen pause. Taper du, må du begynne på nytt.');
-  if (await UI.choose('Er du klar?', ['Ja, kjør!', 'Ikke ennå']) !== 0) return;
-  for (const id of LEAGUE) {
-    const tr = TRAINERS[id];
-    const team = tr.team.map(([n, l]) => createMon(ID[n], l, tr.name));
-    const r = await runBattle(game, { team, trainer: id });
-    if (r !== 'win') { await blackout(); return; }
-    await UI.say(`${tr.name}: «${tr.lose}»`);
+// ---------- Hendelses-API for historien (js/data/story.js) ----------
+const G = {
+  say: (t) => UI.say(t),
+  async lines(arr) { for (const l of [].concat(arr)) await UI.say(l); },
+  choose: (t, opts) => UI.choose(t, opts, { cancel: false }),
+  flag: f => !!game.save.flags[f],
+  set(f, v = true) { game.save.flags[f] = v; },
+  give(item, n = 1) { game.save.bag[item] = (game.save.bag[item] || 0) + n; },
+  take(item, n = 1) { game.save.bag[item] = Math.max(0, (game.save.bag[item] || 0) - n); },
+  has: (item, n = 1) => (game.save.bag[item] || 0) >= n,
+  money(n) { game.save.money += n; },
+  xp(n) { game.gainPlayerXp(n); },
+  heal() { healAll(game.save.party); },
+  warp: (map, x, y, dir) => warpTo(map, x, y, dir),
+  mapState: id => mapState(id),
+  cv(entry) { if (!game.save.cv.includes(entry)) { game.save.cv.push(entry); toast('Ny linje på CV-en: ' + entry); } },
+  medals: () => game.save.medals.length,
+  async medal(gym) {
+    const s = game.save, tr = TRAINERS[gym];
+    if (s.medals.includes(gym)) return;
+    s.medals.push(gym); s.studiepoeng = s.medals.length * 7.5; s.flags['badge_' + gym] = true;
+    await UI.say(`Du fikk ${tr.medal}! (+7,5 studiepoeng, totalt ${String(s.studiepoeng).replace('.', ',')})`);
+    for (const [id, f] of Object.entries(FIELD_MOVES)) if (f.medal === gym) {
+      s.flags['fieldmove_' + id] = true;
+      await UI.say(`Du kan nå bruke feltangrepet ${f.name} når du har et ${f.types.map(t => TYPES[t].name).join('/')}-monster i laget. ${f.info}`);
+    }
+    toast(`Rang: ${rankTitle(s)}`);
+    game.autosave();
+  },
+  // Trenerkamp. Returnerer 'win' eller 'lose'. Belønning gis bare første gang.
+  async battle(id, extra = {}) {
+    const tr = TRAINERS[id], s = game.save;
+    if (!alive(s.party).length) { await UI.say('Du har ingen Siving-Mon som kan kjempe. Gå til en RAPIDO først.'); return 'lose'; }
+    const d = dlgOf(id), who = trainerDisplayName(tr);
+    if (!extra.quiet) await sayLines(d.pre_battle || tr.before, who);
+    if (extra.ask && await UI.choose(`Vil du ta kampen mot ${who}?`, ['Ja', 'Nei, en annen gang']) !== 0) { await UI.say(`${who}: «Greit. Du vet hvor du finner meg.»`); return 'declined'; }
+    const team = buildTeam(typeof tr.team === 'function' ? tr.team(s) : tr.team, tr.name);
+    const r = await runBattle(Object.assign({ team, trainer: id, trainerName: who, tutorial: tr.tutorial }, extra));
+    if (r === 'win') {
+      const first = !s.beaten.includes(id);
+      if (first) s.beaten.push(id);
+      s.flags['beaten_' + id] = true;
+      s.stats.wins++;
+      if (!extra.quiet) await sayLines(d.win || tr.after, who);
+      if (first) {
+        const top = Math.max(...team.map(m => m.level));
+        const money = tr.money ?? top * (tr.medal ? 80 : tr.boss ? 60 : 30);
+        s.money += money; game.gainPlayerXp(top * (tr.medal || tr.boss ? 4 : 2));
+        const gifts = Object.entries(tr.reward || {});
+        for (const [k, n] of gifts) G.give(k, n);
+        await UI.say(`Du fikk ${money} kr${gifts.length ? ' og ' + gifts.map(([k, n]) => `${n} × ${ITEMS[k].name}`).join(' og ') : ''}.`);
+        if (tr.medal) await G.medal(id);
+      }
+    } else {
+      if (!extra.quiet) await sayLines(d.loss || [SYS.genericLoss], d.loss ? who : null);
+      if (!extra.tutorial && !tr.tutorial && !extra.noBlackout) await blackout();
+    }
+    syncWorldState(); game.autosave();
+    return r;
+  },
+  // Kamp mot et fritt definert lag (rematch, PvP, superboss)
+  async battleTeam(name, team, extra = {}) {
+    const r = await runBattle(Object.assign({ team: buildTeam(team, name), trainerName: name }, extra));
+    if (r === 'lose' && !extra.noBlackout) await blackout();
+    game.autosave();
+    return r;
+  },
+  // Vill/statisk møte (legendariske). Returnerer resultatet.
+  async encounter(name, level, extra = {}) {
+    const r = await runBattle(Object.assign({ team: [createMon(ID[name], level)], wild: true }, extra));
+    if (r === 'lose') await blackout();
+    game.autosave();
+    return r;
+  },
+  partyTypes: () => new Set(game.save.party.flatMap(monTypes)),
+  async askName(text, def) { const n = prompt(text, def); return (n || def).trim().slice(0, 16) || def; },
+  rivalName: () => game.save.rival.name,
+  scene: (list, vars) => sayLines(list, null, vars),
+  tsay: (id, key = 'repeat') => (key === 'repeat' ? trainerRepeat(id) : sayLines(dlgOf(id)[key], trainerDisplayName(TRAINERS[id]))),
+  blackout: () => blackout(),
+  nextGoal: () => nextGoal(),
+  fmt,
+  beaten: id => game.save.beaten.includes(id),
+  async warpAnchor(map, anchor, dir) { const a = getMap(map).anchors[anchor]; await warpTo(map, a.x, a.y, dir || 'down'); },
+  async yes(text) { return (await UI.choose(fmt(text), ['Ja', 'Nei'])) === 0; },
+  async reward(item, n = 1, flag) {
+    if (flag && game.save.flags[flag]) { await UI.say(SYS.alreadyRewarded); return false; }
+    if (flag) game.save.flags[flag] = true;
+    if (item === 'money') { game.save.money += n; await UI.say(`Du fikk ${n} kr.`); }
+    else { G.give(item, n); await UI.say(`Du fikk ${n > 1 ? n + ' × ' : ''}${ITEMS[item].name}!`); }
+    game.autosave(); return true;
+  },
+};
+
+async function runEvent(id, obj) {
+  const fn = EVENTS[id];
+  if (!fn) { console.warn('Ukjent hendelse', id); return; }
+  await fn(G, obj);
+  syncWorldState();
+}
+
+// ---------- RAPIDO og Sit-kiosk (brukes fra dører i kartene) ----------
+async function rapido(o) {
+  const s = game.save, m = curMap();
+  // Respawn utenfor døra (ankeret), ellers rett foran
+  const a = o && o.key && m.anchors[o.key];
+  s.respawn = a ? { map: m.id, x: a.x, y: a.y } : { map: m.id, x: s.x, y: s.y + 1 };
+  const region = (o && o.key && o.key.startsWith('rapido_') && o.key.slice(7)) || m.region;
+  if (o && o.key === 'rapido_stripa' && !s.flags.stripa_end_seen) { s.flags.stripa_end_seen = true; await sayLines(SCENES.stripa_end); }
+  while (true) {
+    const i = await UI.choose(`RAPIDO-medarbeider: «${RAPIDO_LINES.hei}»`, ['Helbred laget', 'Lagringsboks', 'Ha det']);
+    if (i === 0) {
+      const full = s.party.every(mn => mn.hp >= maxHp(mn) && !mn.status);
+      healAll(s.party);
+      await UI.say(`RAPIDO-medarbeider: «${full ? RAPIDO_LINES.fullt : RAPIDO_LINES.ferdig}»`);
+      if (!full && RAPIDO_LINES.variant[region]) await UI.say(`RAPIDO-medarbeider: «${RAPIDO_LINES.variant[region]}»`);
+    } else if (i === 1) { await UI.say(RAPIDO_LINES.boks); await boxPanel(); }
+    else break;
   }
-  game.save.champion = true;
-  game.save.stats.wins += LEAGUE.length;
-  game.save.money += 20000; game.gainSp(500);
-  await UI.say(`GRATULERER, ${game.save.name}! Du har slått Rektor og tatt vitnemålet. Du er sivilingeniør!`);
-  await UI.say('Navnet ditt står nå øverst på leaderboarden. Fortsett å fange alle Siving-Mon, eller utfordre vennene dine!');
+  game.autosave();
+}
+function shopPanel(shopId) {
+  return UI.panel('Sit-kiosk', body => {
+    const render = () => {
+      const s = game.save, stock = SHOPS[shopId] || BASE_STOCK;
+      body.innerHTML = `<p class="muted">Sit-medarbeider: «${esc(SIT_LINES.hei)}»</p><p>Du har <b>${s.money} kr</b>. ${s.money < 100 ? esc(SIT_LINES.forLite) : ''}</p>` + stock.map(k => {
+        const it = ITEMS[k], locked = s.medals.length < (it.unlock || 0);
+        return `<div class="item"><div><b>${esc(it.name)}</b> – ${it.price} kr<br><small class="muted">${locked ? `Selges fra ${it.unlock} medaljer` : esc(it.info)} · du har ${s.bag[k] || 0}</small></div>
+          <div class="row"><button data-buy="${k}" data-n="1" ${locked || s.money < it.price ? 'disabled' : ''}>Kjøp 1</button>
+          ${it.kind !== 'tm' ? `<button data-buy="${k}" data-n="5" ${locked || s.money < it.price * 5 ? 'disabled' : ''}>Kjøp 5</button>` : ''}</div></div>`;
+      }).join('');
+      body.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
+        const k = b.dataset.buy, n = +b.dataset.n, cost = ITEMS[k].price * n;
+        if (s.money < cost) return;
+        s.money -= cost; G.give(k, n); game.autosave(); render();
+      });
+    };
+    render();
+  });
 }
 
-// ---------- Meny og paneler ----------
+// ---------- Meny ----------
 async function openMenu() {
   if (game.busy || !game.save) return;
   game.busy = true;
   try {
-    const online = !!Api.token;
-    const items = ['Lag', 'Sekk', 'Siving-dex', 'Lagre', 'Leaderboard', 'Bytte', 'Utfordre venn', 'Hovedmeny'];
-    const i = await UI.choose(null, items.map((t, j) => ({ html: t, disabled: !online && [4, 5, 6].includes(j) })), { columns: 2 });
+    const items = ['Lag', 'Siving-dex', 'Sekk', 'Studentbevis', 'Buss', 'Leaderboard', 'Lagre', 'Hovedmeny'];
+    const i = await UI.choose(null, items.map((t, j) => ({ html: t, disabled: (j === 5 && !Api.token) || (j === 4 && !game.save.flags.bus) })), { columns: 2 });
     if (i === 0) await partyPanel();
-    else if (i === 1) await bagPanel();
-    else if (i === 2) await dexPanel();
-    else if (i === 3) await saveNow();
-    else if (i === 4) await leaderboardPanel();
-    else if (i === 5) await tradePanel();
-    else if (i === 6) await pvpPanel();
+    else if (i === 1) await dexPanel();
+    else if (i === 2) await bagPanel();
+    else if (i === 3) await profilePanel();
+    else if (i === 4) await busPanel();
+    else if (i === 5) await leaderboardPanel();
+    else if (i === 6) await saveNow();
     else if (i === 7) { await saveNow(true); game.save = null; return startMenu(); }
   } finally { if (game.save) game.busy = false; }
 }
-
 async function saveNow(quiet) {
   game.saveLocal();
   if (Api.token) {
@@ -437,31 +644,28 @@ async function saveNow(quiet) {
   } else if (!quiet) await UI.say('Spillet er lagret i denne nettleseren.');
 }
 
+function typeBadges(types) { return types.map(t => `<span class="type" style="background:${TYPES[t].color}">${TYPES[t].name}</span>`).join(' '); }
 function monCard(m, extra = '') {
-  const sp = SPECIES[m.species], ty = TYPES[sp.type], st = calcStats(m);
+  const st = calcStats(m);
   return `<div class="mon"><canvas width="64" height="64" data-sp="${m.species}"></canvas><div class="mon-info">
-    <b>${esc(monName(m))}</b> <span class="type" style="background:${ty.color}">${ty.name}</span> Nv ${m.level}
+    <b>${esc(monName(m))}</b> ${typeBadges(monTypes(m))} Lv ${m.level}${m.status ? ` <span class="type" style="background:${STATUS[m.status].color}">${STATUS[m.status].short}</span>` : ''}
     <div class="hp"><i style="width:${Math.max(0, m.hp / st.hp * 100)}%"></i></div>
-    <small>${m.hp}/${st.hp} HP · Ang ${st.atk} · Fors ${st.def} · Fart ${st.spd}${m.ot && m.ot !== game.save.name ? ' · fra ' + esc(m.ot) : ''}</small>
+    <small>${m.hp}/${st.hp} HP · Ang ${st.atk} · Fors ${st.def} · Spes ${st.spes} · Fart ${st.fart}${m.ot && m.ot !== game.save.name ? ' · fra ' + esc(m.ot) : ''}</small>
     <small>${m.moves.map(id => esc(MOVES[id].name)).join(' · ')}</small></div>${extra}</div>`;
 }
-function paintMonCanvases(root) {
-  root.querySelectorAll('canvas[data-sp]').forEach(c => drawMon(c.getContext('2d'), Number(c.dataset.sp), 32, 30, 22));
-}
+function paintMonCanvases(root) { root.querySelectorAll('canvas[data-sp]').forEach(c => drawMon(c.getContext('2d'), Number(c.dataset.sp), 32, 30, 22)); }
 
 function partyPanel() {
-  return UI.panel('Laget ditt', (body) => {
+  return UI.panel('Laget ditt', body => {
     const render = () => {
-      body.innerHTML = game.save.party.map((m, i) => monCard(m, `<div class="mon-actions">
+      const p = game.save.party;
+      body.innerHTML = p.map((m, i) => monCard(m, `<div class="mon-actions">
         ${i > 0 ? `<button data-up="${i}">↑ Først</button>` : ''}
-        ${game.save.party.length > 1 ? `<button data-box="${i}">Til boksen</button>` : ''}
-        <button data-nick="${i}">Gi kallenavn</button></div>`)).join('');
+        <button data-nick="${i}">Kallenavn</button></div>`)).join('');
       paintMonCanvases(body);
-      body.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { const i = +b.dataset.up; const [m] = game.save.party.splice(i, 1); game.save.party.unshift(m); game.autosave(); render(); });
-      body.querySelectorAll('[data-box]').forEach(b => b.onclick = () => { const [m] = game.save.party.splice(+b.dataset.box, 1); game.save.box.push(m); game.autosave(); render(); });
+      body.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { const [m] = p.splice(+b.dataset.up, 1); p.unshift(m); game.autosave(); render(); });
       body.querySelectorAll('[data-nick]').forEach(b => b.onclick = () => {
-        const m = game.save.party[+b.dataset.nick];
-        const n = prompt('Kallenavn (tomt = artsnavn)', m.nick || '');
+        const m = p[+b.dataset.nick], n = prompt('Kallenavn (tomt = artsnavn)', m.nick || '');
         if (n === null) return;
         if (n.trim()) m.nick = n.trim().slice(0, 14); else delete m.nick;
         game.autosave(); render();
@@ -470,120 +674,152 @@ function partyPanel() {
     render();
   });
 }
-
 function boxPanel() {
-  return UI.panel('Boksen på Marinteknisk senter', (body) => {
-    const render = () => {
-      body.innerHTML = game.save.box.length ? game.save.box.map((m, i) => monCard(m, `<div class="mon-actions">
-        <button data-take="${i}" ${game.save.party.length >= 6 ? 'disabled' : ''}>Til laget</button></div>`)).join('') : '<p class="muted">Boksen er tom.</p>';
-      paintMonCanvases(body);
-      body.querySelectorAll('[data-take]').forEach(b => b.onclick = () => { const [m] = game.save.box.splice(+b.dataset.take, 1); game.save.party.push(m); game.autosave(); render(); });
-    };
-    render();
-  });
-}
-
-function bagPanel() {
-  return UI.panel('Sekk og studentkort', body => {
-    const render = () => {
-      const s = game.save, lvl = playerLevel(s.sp), next = 6 * lvl * lvl;
-      body.innerHTML = `<div class="card"><b>${esc(s.name)}</b> · studienivå ${lvl} <small class="muted">(${s.sp || 0}/${next} studiepoeng)</small><br>
-        ${s.money || 0} kr · ${s.dex.caught.length} fanget · ${game.badges}/${GYM_COUNT} merker${s.champion ? ' · 🎓 vitnemål' : ''}</div>
-        <h3>Gjenstander</h3>` +
-        (Object.entries(ITEMS).filter(([k]) => s.bag[k] > 0).map(([k, it]) => `<div class="item"><div><b>${esc(it.name)}</b> × ${s.bag[k]}<br><small class="muted">${esc(it.info)}</small></div>
-          ${it.kind !== 'ball' ? `<button data-use="${k}">Bruk</button>` : ''}</div>`).join('') || '<p class="muted">Sekken er tom.</p>') +
-        `<h3>Feltangrep</h3>` + Object.entries(FIELD_MOVES).map(([id, f]) => {
-          const user = fieldUser(id), has = s.badges.includes(f.badge);
-          return `<div class="item"><div><b>${esc(f.name)}</b> <span class="type" style="background:${TYPES[f.type].color}">${TYPES[f.type].name}</span><br><small class="muted">${esc(f.info)} ${user ? 'Klar – ' + esc(monName(user)) : has ? 'Mangler ' + TYPES[f.type].name + '-type på laget' : 'Krever ' + esc(TRAINERS[f.badge].badge)}</small></div></div>`;
-        }).join('') +
-        `<h3>Merker</h3>` + (s.badges.length ? '<ul>' + s.badges.map(id => `<li>${esc(TRAINERS[id].badge)} <small class="muted">${esc(TRAINERS[id].place)}</small></li>`).join('') + '</ul>' : '<p class="muted">Ingen merker ennå. Prøve 1 er i Havbassenget i Mannhullet.</p>');
-      body.querySelectorAll('[data-use]').forEach(b => b.onclick = async () => {
-        const key = b.dataset.use, it = ITEMS[key];
-        const targets = s.party.filter(m => it.kind === 'revive' ? m.hp <= 0 : m.hp > 0 && m.hp < maxHp(m));
-        if (!targets.length) return toast(it.kind === 'revive' ? 'Ingen har besvimt.' : 'Alle har full HP.');
-        const names = targets.map((m, i) => `${i + 1}: ${monName(m)} (${m.hp}/${maxHp(m)})`).join('\n');
-        const pick = targets.length === 1 ? 0 : (parseInt(prompt(`Hvem?\n${names}`, '1'), 10) - 1);
-        const m = targets[pick]; if (!m) return;
-        s.bag[key]--;
-        if (it.kind === 'revive') m.hp = Math.max(1, Math.floor(maxHp(m) * it.ratio)); else m.hp = Math.min(maxHp(m), m.hp + it.hp);
-        toast(`${monName(m)}: ${m.hp}/${maxHp(m)} HP`); game.autosave(); render();
-      });
-    };
-    render();
-  });
-}
-
-function shopPanel() {
-  return UI.panel('SiT-kiosk', body => {
+  return UI.panel('Lagringsboks', body => {
     const render = () => {
       const s = game.save;
-      body.innerHTML = `<p>Du har <b>${s.money || 0} kr</b>.</p>` + Object.entries(ITEMS).map(([k, it]) => {
-        const locked = game.badges < it.unlock;
-        return `<div class="item"><div><b>${esc(it.name)}</b> – ${it.price} kr<br><small class="muted">${locked ? `Selges fra ${it.unlock} merker` : esc(it.info)} · du har ${s.bag[k] || 0}</small></div>
-          <div class="row"><button data-buy="${k}" data-n="1" ${locked || s.money < it.price ? 'disabled' : ''}>Kjøp 1</button>
-          <button data-buy="${k}" data-n="5" ${locked || s.money < it.price * 5 ? 'disabled' : ''}>Kjøp 5</button></div></div>`;
-      }).join('');
-      body.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
-        const k = b.dataset.buy, n = +b.dataset.n, cost = ITEMS[k].price * n;
-        if (s.money < cost) return;
-        s.money -= cost; s.bag[k] = (s.bag[k] || 0) + n; game.autosave(); render();
-      });
+      body.innerHTML = '<h3>Laget</h3>' + s.party.map((m, i) => monCard(m, `<div class="mon-actions">${s.party.length > 1 ? `<button data-put="${i}">Til boksen</button>` : ''}</div>`)).join('') +
+        '<h3>Boksen</h3>' + (s.box.length ? s.box.map((m, i) => monCard(m, `<div class="mon-actions"><button data-take="${i}" ${s.party.length >= 6 ? 'disabled' : ''}>Til laget</button></div>`)).join('') : '<p class="muted">Boksen er tom.</p>');
+      paintMonCanvases(body);
+      body.querySelectorAll('[data-put]').forEach(b => b.onclick = () => { const [m] = s.party.splice(+b.dataset.put, 1); s.box.push(m); game.autosave(); render(); });
+      body.querySelectorAll('[data-take]').forEach(b => b.onclick = () => { const [m] = s.box.splice(+b.dataset.take, 1); s.party.push(m); game.autosave(); render(); });
     };
     render();
   });
 }
-
+function bagPanel() {
+  return UI.panel('Sekk', body => {
+    const render = () => {
+      const s = game.save;
+      const groups = [['Fangst', ['ball']], ['Helbredelse', ['heal', 'cure', 'revive']], ['Spesielt', ['levelup', 'tm', 'evo', 'fossil']], ['Nøkkelgjenstander', ['key', 'quest']]];
+      body.innerHTML = `<p><b>${s.money} kr</b></p>` + groups.map(([title, kinds]) => {
+        const list = Object.entries(ITEMS).filter(([k, it]) => s.bag[k] > 0 && kinds.includes(it.kind));
+        if (!list.length) return '';
+        return `<h3>${title}</h3>` + list.map(([k, it]) => `<div class="item"><div><b>${esc(it.name)}</b> × ${s.bag[k]}<br><small class="muted">${esc(it.info)}</small></div>
+          ${['heal', 'cure', 'revive', 'levelup', 'tm', 'evo'].includes(it.kind) ? `<button data-use="${k}">Bruk</button>` : ''}</div>`).join('');
+      }).join('') || '<p class="muted">Sekken er tom.</p>';
+      body.querySelectorAll('[data-use]').forEach(b => b.onclick = async () => { await useItemOutside(b.dataset.use); render(); });
+    };
+    render();
+  });
+}
+async function pickTarget(text, filter) {
+  const list = game.save.party.filter(filter);
+  if (!list.length) return null;
+  if (list.length === 1) return list[0];
+  const lines = list.map((m, i) => `${i + 1}: ${monName(m)} (lv ${m.level}, ${m.hp}/${maxHp(m)} HP)`).join('\n');
+  return list[parseInt(prompt(`${text}\n${lines}`, '1'), 10) - 1] || null;
+}
+async function useItemOutside(key) {
+  const it = ITEMS[key], s = game.save;
+  const say = t => { toast(t); return Promise.resolve(); };
+  let m;
+  if (it.kind === 'heal') { m = await pickTarget('Hvem?', x => x.hp > 0 && x.hp < maxHp(x)); if (!m) return toast('Ingen trenger det.'); m.hp = Math.min(maxHp(m), m.hp + it.hp); }
+  else if (it.kind === 'cure') { m = await pickTarget('Hvem?', x => x.status); if (!m) return toast('Ingen har statuseffekter.'); m.status = null; delete m.sleep; }
+  else if (it.kind === 'revive') { m = await pickTarget('Hvem?', x => x.hp <= 0); if (!m) return toast('Ingen har besvimt.'); m.hp = Math.max(1, Math.floor(maxHp(m) * it.ratio)); }
+  else if (it.kind === 'levelup') { m = await pickTarget('Hvem skal ta kontinuasjonseksamen?', x => x.level < 100); if (!m) return; await gainXp(m, xpForLevel(m.level + 1) - m.xp, say); await checkEvolution(m, say); }
+  else if (it.kind === 'tm') {
+    m = await pickTarget(`Hvem skal lære ${MOVES[it.move].name}?`, x => MOVES[it.move].type === 'NORMAL' || monTypes(x).includes(MOVES[it.move].type));
+    if (!m) return toast('Ingen på laget kan lære dette angrepet.');
+    if (!await learnMove(m, it.move, say)) return toast('Kan allerede angrepet.');
+  }
+  else if (it.kind === 'evo') {
+    m = await pickTarget('Hvem?', x => SPECIES[x.species].evo && SPECIES[x.species].evo.item === key);
+    if (!m) return toast('Ingen på laget reagerer på denne gjenstanden.');
+    await evolve(m, SPECIES[m.species].evo.to, say);
+  } else return;
+  s.bag[key]--; toast(`${monName(m)}: ${m.hp}/${maxHp(m)} HP`); game.autosave();
+}
 function dexPanel() {
-  return UI.panel(`Siving-dex – fanget ${game.save.dex.caught.length}/${Object.keys(SPECIES).length}`, body => {
+  const s = game.save;
+  return UI.panel(`Siving-dex – sett ${s.dex.seen.length}, fanget ${s.dex.caught.length}/${Object.keys(SPECIES).length}`, body => {
     body.innerHTML = TYPE_ORDER.map(type => {
-      const list = Object.entries(SPECIES).filter(([, sp]) => sp.type === type);
-      const caught = list.filter(([id]) => game.save.dex.caught.includes(+id)).length;
-      return `<h3><span class="type" style="background:${TYPES[type].color}">${TYPES[type].name}</span> ${caught}/${list.length} <small class="muted">${esc(TYPES[type].town)}</small></h3><div class="dex">` +
+      const list = Object.entries(SPECIES).filter(([, sp]) => sp.types[0] === type);
+      const caught = list.filter(([id]) => s.dex.caught.includes(+id)).length;
+      return `<h3>${typeBadges([type])} ${caught}/${list.length} <small class="muted">${esc(TYPES[type].home)}</small></h3><div class="dex">` +
         list.map(([id, sp]) => {
-          const seen = game.save.dex.seen.includes(+id), got = game.save.dex.caught.includes(+id);
-          return `<div class="dex-entry ${got ? 'caught' : seen ? 'seen' : ''}">${seen ? `<canvas width="64" height="64" data-sp="${id}"></canvas>` : '<div class="unknown">?</div>'}<small>#${id} ${seen ? esc(sp.name) : '???'}</small></div>`;
+          const seen = s.dex.seen.includes(+id), got = s.dex.caught.includes(+id);
+          return `<div class="dex-entry ${got ? 'caught' : seen ? 'seen' : ''}">${seen ? `<canvas width="64" height="64" data-sp="${id}"></canvas>` : '<div class="unknown">?</div>'}<small>#${id} ${seen ? esc(sp.name) : '???'}${sp.legendary && seen ? ' ★' : ''}</small></div>`;
         }).join('') + '</div>';
     }).join('');
     paintMonCanvases(body);
   });
 }
-
-async function leaderboardPanel() {
-  await UI.panel('Leaderboard', async body => {
-    body.innerHTML = '<p class="muted">Laster...</p>';
-    try {
-      const { players } = await Api.call('leaderboard');
-      body.innerHTML = `<table class="lb"><thead><tr><th>#</th><th>Spiller</th><th>Nivå</th><th>Merker</th><th>Fanget</th><th>Beste nv</th><th>PvP</th><th>Bytter</th></tr></thead><tbody>` +
-        players.map((p, i) => `<tr class="${p.username === game.username ? 'me' : ''}"><td>${i + 1}</td><td>${p.champion ? '🎓 ' : ''}${esc(p.username)}</td><td>${p.level ?? ''}</td><td>${p.badges}</td><td>${p.caught}</td><td>${p.best}</td><td>${p.pvp}</td><td>${p.trades}</td></tr>`).join('') +
-        '</tbody></table>';
-    } catch (e) { body.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+function fmtTime(ms) { const h = Math.floor(ms / 3600000), mi = Math.floor(ms / 60000) % 60; return `${h} t ${mi} min`; }
+function profilePanel() {
+  const s = game.save;
+  return UI.panel('Studentbevis', body => {
+    const legends = LEGENDARIES.filter(id => s.dex.caught.includes(id)).length;
+    body.innerHTML = `<div class="card"><b>${esc(s.name)}</b> – ${esc(rankTitle(s))}<br>
+      ${String(s.studiepoeng).replace('.', ',')} studiepoeng · studentnivå ${studentLevel(s.xp)} (${s.xp} XP) · ${s.money} kr<br>
+      ${s.dex.seen.length} sett · ${s.dex.caught.length} fanget · ${legends} legendariske · spilletid ${fmtTime(s.playtime)}
+      ${s.sluppenGrade ? `<br>Sluppen: karakter <b>${s.sluppenGrade}</b>` : ''}</div>
+      <h3>Linjemedaljer (${s.medals.length}/8)</h3>` +
+      (s.medals.length ? '<ul>' + s.medals.map(g => `<li>${esc(TRAINERS[g].medal)} <small class="muted">${esc(TRAINERS[g].place)}</small></li>`).join('') + '</ul>' : '<p class="muted">Ingen ennå. Første fagprøve er Havbassengprøven i Mannhullet.</p>') +
+      '<h3>Feltangrep</h3>' + Object.entries(FIELD_MOVES).map(([id, f]) => {
+        const has = s.medals.includes(f.medal), user = fieldUser(id);
+        return `<div class="item"><div><b>${esc(f.name)}</b> ${typeBadges(f.types)}<br><small class="muted">${esc(f.info)} ${user ? 'Klar – ' + esc(monName(user)) : has ? 'Mangler ' + f.types.map(t => TYPES[t].name).join('/') + '-monster i laget' : 'Krever ' + esc(TRAINERS[f.medal].medal)}</small></div></div>`;
+      }).join('') +
+      '<h3>CV</h3>' + (s.cv.length ? '<ul>' + s.cv.map(c => `<li>${esc(c)}</li>`).join('') + '</ul>' : '<p class="muted">Tom. Internships, verv og fagprøver havner her.</p>') +
+      (s.hallOfFame.length ? '<h3>Hall of Fame</h3>' + s.hallOfFame.map(h => `<p><small>${new Date(h.date).toLocaleDateString('no')} – ${esc(h.title)}</small><br>${h.team.map(t => esc(t)).join(', ')}</p>`).join('') : '');
+  });
+}
+function busPanel() {
+  const s = game.save;
+  return UI.panel('Buss', (body, close) => {
+    const stops = Object.entries(BUS_STOPS).filter(([region]) => s.visited.includes(region) && (!BUS_STOPS[region].cond || BUS_STOPS[region].cond(s)));
+    body.innerHTML = '<p class="muted">Bussen går mellom steder du allerede har besøkt.</p>' +
+      stops.map(([r, b]) => `<p><button data-stop="${r}">${esc(b.name)}</button></p>`).join('');
+    body.querySelectorAll('[data-stop]').forEach(b => b.onclick = async () => { const st = BUS_STOPS[b.dataset.stop], a = getMap(st.map).anchors[st.at]; close(); await warpTo(st.map, a.x, a.y, 'down'); });
   });
 }
 
-// Velg et av dine monstre i et panel (brukes av bytte)
-function pickMonPanel(title, filter = () => true) {
+// ---------- Nettfunksjoner (leaderboard her; bytte, PvP og turneringer i Samfundet) ----------
+const LB_TABS = [
+  ['xp', 'Beste student', 'Spiller-XP'], ['seen', 'Forsker', 'Arter oppdaget'], ['caught', 'Samler', 'Arter fanget'],
+  ['pvp', 'Kampmester', 'PvP-seire'], ['medals', 'Sivilingeniør', 'Medaljer'], ['legends', 'Legendejeger', 'Legendariske'],
+  ['time', 'Speedrunner', 'Tid til liga'], ['sluppen', 'Sluppen', 'Eksamenskarakter'],
+];
+async function leaderboardPanel() {
+  await UI.panel('Leaderboard', async body => {
+    body.innerHTML = '<p class="muted">Laster...</p>';
+    let players;
+    try { ({ players } = await Api.call('leaderboard')); } catch (e) { body.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+    const show = key => {
+      const [, title, unit] = LB_TABS.find(t => t[0] === key);
+      const val = p => key === 'time' ? p.time : key === 'sluppen' ? p.sluppen : p[key];
+      const list = players.filter(p => val(p) != null && val(p) !== 0).sort((a, b) => key === 'time' ? val(a) - val(b) : key === 'sluppen' ? String(val(a)).localeCompare(String(val(b))) : val(b) - val(a));
+      body.querySelector('.lbt').innerHTML = `<h3>${title} <small class="muted">${unit}</small></h3><table class="lb"><tbody>` +
+        (list.map((p, i) => `<tr class="${p.username === game.username ? 'me' : ''}"><td>${i + 1}</td><td>${p.league ? '🎓 ' : ''}${esc(p.username)}</td><td>${key === 'time' ? fmtTime(val(p)) : esc(val(p))}</td><td><small class="muted">${esc(p.rank)}</small></td></tr>`).join('') || '<tr><td>Ingen ennå.</td></tr>') + '</tbody></table>';
+      body.querySelectorAll('[data-lb]').forEach(b => b.classList.toggle('sel', b.dataset.lb === key));
+    };
+    body.innerHTML = '<div class="tabs">' + LB_TABS.map(([k, t]) => `<button data-lb="${k}">${t}</button>`).join('') + '</div><div class="lbt"></div>';
+    body.querySelectorAll('[data-lb]').forEach(b => b.onclick = () => show(b.dataset.lb));
+    show('xp');
+  });
+}
+function pickMonPanel(title) {
   return UI.panel(title, (body, close) => {
-    const all = [...game.save.party.map(m => ['lag', m]), ...game.save.box.map(m => ['boks', m])].filter(([, m]) => filter(m));
-    body.innerHTML = all.map(([where, m]) => monCard(m, `<div class="mon-actions"><small>${where}</small><button data-pick="${m.uid}">Velg</button></div>`)).join('') || '<p class="muted">Ingen å velge.</p>';
+    const all = [...game.save.party.map(m => ['lag', m]), ...game.save.box.map(m => ['boks', m])];
+    body.innerHTML = all.map(([w, m]) => monCard(m, `<div class="mon-actions"><small>${w}</small><button data-pick="${m.uid}">Velg</button></div>`)).join('') || '<p class="muted">Ingen å velge.</p>';
     paintMonCanvases(body);
     body.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => close(b.dataset.pick));
   });
 }
-
 async function tradePanel() {
-  await saveNow(true); // serveren må ha siste versjon før bytte
+  await saveNow(true);
   while (true) {
-    const action = await UI.panel('Byttetorget', async (body, close) => {
+    const action = await UI.panel('Byttetorget i Samfundet', async (body, close) => {
       body.innerHTML = '<p class="muted">Laster...</p>';
       let trades;
       try { ({ trades } = await Api.call('trades')); } catch (e) { body.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
       const open = trades.filter(t => t.status === 'open'), done = trades.filter(t => t.status === 'done').slice(0, 10);
-      const tline = t => { const s = SPECIES[t.offer.species]; return `<b>${esc(t.offer.name || s.name)}</b> nv ${t.offer.level} <span class="type" style="background:${TYPES[s.type].color}">${TYPES[s.type].name}</span>`; };
+      const tl = o => { const sp = SPECIES[o.species]; return sp ? `<b>${esc(o.name || sp.name)}</b> lv ${o.level} ${typeBadges(sp.types)}` : 'ukjent'; };
       body.innerHTML = `<p><button class="big" data-new>+ Legg ut et tilbud</button></p>
-        <h3>Åpne tilbud</h3>${open.length ? open.map(t => `<div class="trade">${tline(t)} <span class="muted">fra ${esc(t.from)}</span>
+        <h3>Åpne tilbud</h3>${open.length ? open.map(t => `<div class="trade">${tl(t.offer)} <span class="muted">fra ${esc(t.from)}</span>
           ${t.want ? `<div><small>Ønsker: ${esc(t.want)}</small></div>` : ''}
           <div>${t.mine ? `<button data-cancel="${t.id}">Trekk tilbake</button>` : `<button data-accept="${t.id}">Bytt med en av mine</button>`}</div></div>`).join('') : '<p class="muted">Ingen åpne tilbud.</p>'}
-        <h3>Siste bytter</h3>${done.length ? done.map(t => `<div class="trade small">${esc(t.from)} ga ${tline(t)} ↔ ${esc(t.to)} ga <b>${esc(t.reply.name || SPECIES[t.reply.species].name)}</b> nv ${t.reply.level}</div>`).join('') : '<p class="muted">Ingen ennå.</p>'}`;
+        <h3>Siste bytter</h3>${done.length ? done.map(t => `<div class="trade small">${esc(t.from)} ga ${tl(t.offer)} ↔ ${esc(t.to)} ga ${tl(t.reply)}</div>`).join('') : '<p class="muted">Ingen ennå.</p>'}`;
       body.querySelector('[data-new]').onclick = () => close({ a: 'new' });
       body.querySelectorAll('[data-accept]').forEach(b => b.onclick = () => close({ a: 'accept', id: +b.dataset.accept }));
       body.querySelectorAll('[data-cancel]').forEach(b => b.onclick = () => close({ a: 'cancel', id: +b.dataset.cancel }));
@@ -592,56 +828,109 @@ async function tradePanel() {
     try {
       let r = null;
       if (action.a === 'new') {
-        const uidPick = await pickMonPanel('Hvilken vil du tilby?');
-        if (!uidPick) continue;
-        const want = prompt('Hva ønsker du deg tilbake? (valgfritt)', '') ?? null;
-        if (want === null) continue;
-        r = await Api.call('trade_create', { mon: uidPick, want, rev: game.rev });
-        toast('Tilbudet er lagt ut!');
+        const pick = await pickMonPanel('Hvilken vil du tilby?'); if (!pick) continue;
+        const want = prompt('Hva ønsker du deg tilbake? (valgfritt)', ''); if (want === null) continue;
+        r = await Api.call('trade_create', { mon: pick, want, rev: game.rev }); toast('Tilbudet er lagt ut!');
       } else if (action.a === 'accept') {
-        const uidPick = await pickMonPanel('Hvilken gir du i bytte?');
-        if (!uidPick) continue;
-        r = await Api.call('trade_accept', { id: action.id, mon: uidPick, rev: game.rev });
-        toast('Byttet er gjennomført!');
-      } else if (action.a === 'cancel') {
-        r = await Api.call('trade_cancel', { id: action.id });
-        toast('Tilbudet er trukket tilbake.');
-      }
+        const pick = await pickMonPanel('Hvilken gir du i bytte?'); if (!pick) continue;
+        r = await Api.call('trade_accept', { id: action.id, mon: pick, rev: game.rev }); toast('Byttet er gjennomført!');
+      } else if (action.a === 'cancel') { r = await Api.call('trade_cancel', { id: action.id }); toast('Tilbudet er trukket tilbake.'); }
       if (r) game.adoptServerSave(r.save, r.rev);
     } catch (e) {
-      if (e.conflict) { await game.syncServer().catch(() => {}); toast('Lagringen ble oppdatert – prøv igjen.'); }
-      else toast(e.message);
+      if (e.conflict) { await game.syncServer().catch(() => {}); toast('Lagringen ble oppdatert – prøv igjen.'); } else toast(e.message);
     }
   }
 }
-
-async function pvpPanel() {
-  const target = await UI.panel('Utfordre en venn', async (body, close) => {
-    body.innerHTML = '<p class="muted">Laster...</p>';
-    try {
-      const { players } = await Api.call('leaderboard');
-      const others = players.filter(p => p.username !== game.username && p.hasTeam);
-      body.innerHTML = '<p class="muted">Du kjemper mot vennens lagrede lag. Laget deres styres av datamaskinen, og ingen mister noe.</p>' +
-        (others.map(p => `<p><button data-u="${esc(p.username)}">${esc(p.username)}</button> <small>${p.badges} merker · beste nv ${p.best}</small></p>`).join('') || '<p>Ingen andre spillere med lag ennå.</p>');
-      body.querySelectorAll('[data-u]').forEach(b => b.onclick = () => close(b.dataset.u));
-    } catch (e) { body.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
-  });
-  if (!target) return;
+async function fightSavedTeam(user, onResult) {
   let team;
-  try { ({ team } = await Api.call('team', { user: target })); } catch (e) { return UI.say(e.message); }
+  try { ({ team } = await Api.call('team', { user })); } catch (e) { return UI.say(e.message); }
   const enemy = team.filter(m => SPECIES[m.species]).map(m => {
-    const mon = createMon(m.species, m.level, target);
-    if (Array.isArray(m.moves) && m.moves.every(id => MOVES[id])) mon.moves = m.moves.slice(0, 4);
+    const mon = createMon(m.species, m.level, user);
+    if (Array.isArray(m.moves) && m.moves.length && m.moves.every(id => MOVES[id])) mon.moves = m.moves.slice(0, 4);
     if (m.nick) mon.nick = m.nick;
     return mon;
   });
   if (!enemy.length) return UI.say('Laget kunne ikke lastes.');
-  const backup = game.save.party.map(m => m.hp);
-  const r = await runBattle(game, { team: enemy, pvp: target });
-  if (r === 'win') { game.save.stats.pvpWins++; await UI.say(`Du slo ${target}! (+1 PvP-seier)`); }
-  else await UI.say(`${target} vant denne gangen.`);
-  game.save.party.forEach((m, i) => { m.hp = backup[i] ?? m.hp; }); // PvP er bare trening – HP tilbakestilles
+  const backup = game.save.party.map(m => ({ hp: m.hp, status: m.status }));
+  const r = await runBattle({ team: enemy, pvp: user, trainerName: user });
+  game.save.party.forEach((m, i) => { if (backup[i]) { m.hp = backup[i].hp; m.status = backup[i].status; } }); // trening – ingen tap
+  if (r === 'win') { game.save.stats.pvpWins++; await UI.say(`Du slo ${user}! (+1 PvP-seier)`); } else await UI.say(`${user} vant denne gangen.`);
+  if (onResult) await onResult(r === 'win');
   game.autosave();
+}
+async function pvpPanel() {
+  const target = await UI.panel('PvP-arenaen', async (body, close) => {
+    body.innerHTML = '<p class="muted">Laster...</p>';
+    try {
+      const { players } = await Api.call('leaderboard');
+      const others = players.filter(p => p.username !== game.username && p.hasTeam);
+      body.innerHTML = '<p class="muted">Kjemp mot vennenes lagrede lag. Laget deres styres av datamaskinen, og ingen mister noe.</p>' +
+        (others.map(p => `<p><button data-u="${esc(p.username)}">${esc(p.username)}</button> <small>${p.medals} medaljer · ${esc(p.rank)}</small></p>`).join('') || '<p>Ingen andre spillere med lag ennå.</p>');
+      body.querySelectorAll('[data-u]').forEach(b => b.onclick = () => close(b.dataset.u));
+    } catch (e) { body.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  });
+  if (target) await fightSavedTeam(target);
+}
+async function profileComparePanel() {
+  const target = await UI.panel('Venneliste og profiler', async (body, close) => {
+    body.innerHTML = '<p class="muted">Laster...</p>';
+    try {
+      const { players } = await Api.call('leaderboard');
+      body.innerHTML = players.filter(p => p.username !== game.username).map(p => `<p><button data-u="${esc(p.username)}">${esc(p.username)}</button> <small>${esc(p.rank)}</small></p>`).join('') || '<p>Ingen andre spillere ennå.</p>';
+      body.querySelectorAll('[data-u]').forEach(b => b.onclick = () => close(b.dataset.u));
+    } catch (e) { body.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  });
+  if (!target) return;
+  await UI.panel(`Profil: ${target}`, async body => {
+    try {
+      const p = await Api.call('profile', { user: target });
+      const mine = new Set(game.save.dex.caught), theirs = new Set(p.caught);
+      const onlyThem = [...theirs].filter(id => !mine.has(id) && SPECIES[id]).map(id => SPECIES[id].name);
+      const onlyMe = [...mine].filter(id => !theirs.has(id)).map(id => SPECIES[id].name);
+      body.innerHTML = `<div class="card"><b>${esc(target)}</b> – ${esc(p.rank)}<br>${String(p.studiepoeng).replace('.', ',')} studiepoeng · ${p.medals.length} medaljer · ${p.caught.length} fanget</div>
+        <h3>Medaljer</h3><p>${p.medals.map(g => esc(TRAINERS[g]?.medal || g)).join(', ') || '–'}</p>
+        <h3>CV</h3><p>${p.cv.map(esc).join('<br>') || '–'}</p>
+        <h3>Bare ${esc(target)} har fanget</h3><p>${onlyThem.map(esc).join(', ') || '–'}</p>
+        <h3>Bare du har fanget</h3><p>${onlyMe.map(esc).join(', ') || '–'}</p>`;
+    } catch (e) { body.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  });
+}
+async function tournamentPanel() {
+  while (true) {
+    const act = await UI.panel('Turneringer i Samfundet', async (body, close) => {
+      body.innerHTML = '<p class="muted">Laster...</p>';
+      let tours;
+      try { ({ tours } = await Api.call('tour_mine')); } catch (e) { body.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+      body.innerHTML = `<p class="muted">Private turneringer: alle møter alle sine lagrede lag. Del koden med vennene dine.</p>
+        <div class="row"><button class="big" data-create>Ny turnering</button><button data-join>Bli med (kode)</button></div>` +
+        (tours.length ? tours.map(t => `<p><button data-open="${esc(t.code)}">${esc(t.name)}</button> <small class="muted">kode ${esc(t.code)}</small></p>`).join('') : '<p class="muted">Du er ikke med i noen turneringer.</p>');
+      body.querySelector('[data-create]').onclick = () => close({ a: 'create' });
+      body.querySelector('[data-join]').onclick = () => close({ a: 'join' });
+      body.querySelectorAll('[data-open]').forEach(b => b.onclick = () => close({ a: 'open', code: b.dataset.open }));
+    });
+    if (!act) return;
+    try {
+      if (act.a === 'create') { const name = prompt('Navn på turneringen', 'Kollokviecupen'); if (name) { const r = await Api.call('tour_create', { name }); toast(`Turnering opprettet. Kode: ${r.code}`); } }
+      else if (act.a === 'join') { const code = prompt('Turneringskode'); if (code) { await Api.call('tour_join', { code: code.trim().toUpperCase() }); toast('Du er med!'); } }
+      else if (act.a === 'open') await tournamentView(act.code);
+    } catch (e) { toast(e.message); }
+  }
+}
+async function tournamentView(code) {
+  while (true) {
+    const fight = await UI.panel('Turnering', async (body, close) => {
+      const t = await Api.call('tour_get', { code });
+      const me = game.username;
+      const played = new Set(t.results.filter(r => r.player === me).map(r => r.opponent));
+      const table = t.players.map(p => ({ p, w: t.results.filter(r => r.player === p && r.win).length, l: t.results.filter(r => r.player === p && !r.win).length })).sort((a, b) => b.w - a.w);
+      body.innerHTML = `<h3>${esc(t.name)} <small class="muted">kode ${esc(code)}</small></h3>
+        <table class="lb"><tbody>${table.map((r, i) => `<tr class="${r.p === me ? 'me' : ''}"><td>${i + 1}</td><td>${esc(r.p)}</td><td>${r.w} seire</td><td>${r.l} tap</td></tr>`).join('')}</tbody></table>
+        <h3>Dine kamper</h3>` + (t.players.filter(p => p !== me).map(p => `<p>${esc(p)} ${played.has(p) ? '<small class="muted">spilt</small>' : `<button data-f="${esc(p)}">Kjemp</button>`}</p>`).join('') || '<p class="muted">Venter på flere deltakere.</p>');
+      body.querySelectorAll('[data-f]').forEach(b => b.onclick = () => close(b.dataset.f));
+    });
+    if (!fight) return;
+    await fightSavedTeam(fight, win => Api.call('tour_report', { code, opponent: fight, win: win ? 1 : 0 }).catch(e => toast(e.message)));
+  }
 }
 
 boot();

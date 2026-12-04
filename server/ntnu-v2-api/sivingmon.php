@@ -75,6 +75,23 @@ function db(): PDO {
         status TEXT NOT NULL DEFAULT \'open\',   -- open | done | cancelled
         created INTEGER NOT NULL,
         closed INTEGER)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS tournaments (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        code TEXT UNIQUE NOT NULL,
+        name TEXT NOT NULL,
+        owner INTEGER NOT NULL,
+        created INTEGER NOT NULL)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS tour_players (
+        tour_id INTEGER NOT NULL,
+        user_id INTEGER NOT NULL,
+        PRIMARY KEY (tour_id, user_id))');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS tour_results (
+        tour_id INTEGER NOT NULL,
+        user_id INTEGER NOT NULL,
+        opponent INTEGER NOT NULL,
+        win INTEGER NOT NULL,
+        created INTEGER NOT NULL,
+        PRIMARY KEY (tour_id, user_id, opponent))');
     return $pdo;
 }
 
@@ -97,8 +114,12 @@ function load_save(int $uid): ?array {
 }
 function write_save(int $uid, array $save): int {
     // json_decode(..., true) gjør tomme objekter {} om til []. Gjør dem til objekter igjen.
-    foreach (['stats', 'bag', 'dex', 'pos', 'respawn'] as $k) {
+    foreach (['stats', 'bag', 'dex', 'pos', 'respawn', 'flags', 'maps', 'rival'] as $k) {
         if (isset($save[$k]) && $save[$k] === []) $save[$k] = new stdClass();
+    }
+    if (is_array($save['maps'] ?? null)) foreach ($save['maps'] as $id => $ms) {
+        if (!is_array($ms)) continue;
+        foreach (['sw', 'slots', 'crates', 'seq', 'cleared'] as $k) if (isset($ms[$k]) && $ms[$k] === []) $save['maps'][$id][$k] = new stdClass();
     }
     $json = json_encode($save, JSON_UNESCAPED_UNICODE);
     if (strlen($json) > MAX_SAVE_BYTES) fail('Lagringsfila er for stor');
@@ -128,6 +149,41 @@ function give_mon(array &$save, array $mon): void {
 function mon_summary(array $m): array {
     return ['species' => $m['species'], 'name' => $m['nick'] ?? null, 'level' => $m['level'], 'ot' => $m['ot'] ?? null];
 }
+
+// ---------- Leaderboard og profil (lagringsformat v2) ----------
+const LEGENDARY_IDS = [116, 215, 512, 711, 810, 910];
+const RANKS = [[0, 'Førstis'], [7.5, 'Ny Mannhullitt'], [15, 'Ingeniørstudent'], [30, 'Viderekommen student'], [45, 'Seniorstudent'], [60, 'Ligakvalifisert']];
+function rank_title(array $s): string {
+    $f = $s['flags'] ?? [];
+    if (!empty($f['sluppen_cleared'])) return 'Overlevde Sluppen';
+    if (!empty($f['league_cleared'])) return 'Sivilingeniørmester';
+    $t = RANKS[0][1];
+    foreach (RANKS as [$sp, $name]) if ((float)($s['studiepoeng'] ?? 0) >= $sp) $t = $name;
+    return $t;
+}
+function int_list($v): array { return is_array($v) ? array_values(array_filter($v, 'is_int')) : []; }
+function str_list($v, int $max = 60): array {
+    return is_array($v) ? array_slice(array_values(array_map(fn($x) => mb_substr((string)$x, 0, 120), array_filter($v, 'is_string'))), 0, $max) : [];
+}
+
+// ---------- Turneringer: private, alle mot alle (lagrede lag, kampen kjøres i klienten) ----------
+function tour_by_code(string $code): array {
+    $q = db()->prepare('SELECT * FROM tournaments WHERE code = ?');
+    $q->execute([strtoupper(trim($code))]);
+    return $q->fetch() ?: fail('Fant ikke turneringen', 404);
+}
+function user_id_by_name(string $name): int {
+    $q = db()->prepare('SELECT id FROM users WHERE username = ?');
+    $q->execute([$name]);
+    $r = $q->fetch() ?: fail('Fant ikke spilleren', 404);
+    return (int)$r['id'];
+}
+function in_tour(int $tid, int $uid): bool {
+    $q = db()->prepare('SELECT 1 FROM tour_players WHERE tour_id = ? AND user_id = ?');
+    $q->execute([$tid, $uid]);
+    return (bool)$q->fetch();
+}
+
 
 // ---------- Handlinger ----------
 $action = param('action', '');
@@ -161,8 +217,12 @@ case 'login': {
 }
 
 case 'load': {
+    // Dekodes som objekter (ikke assosiative lister), så tomme {} forblir {} på veien tilbake til klienten.
     $u = auth();
-    out(load_save($u['id']) ?? ['save' => null, 'rev' => 0]);
+    $q = db()->prepare('SELECT data, rev FROM saves WHERE user_id = ?');
+    $q->execute([$u['id']]);
+    $r = $q->fetch();
+    out($r ? ['save' => json_decode($r['data']), 'rev' => (int)$r['rev']] : ['save' => null, 'rev' => 0]);
 }
 
 case 'save': {
@@ -183,29 +243,112 @@ case 'save': {
 
 case 'leaderboard': {
     $rows = db()->query('SELECT u.id, u.username, s.data FROM saves s JOIN users u ON u.id = s.user_id')->fetchAll();
-    $tradeCount = [];
-    foreach (db()->query("SELECT from_user, to_user FROM trades WHERE status = 'done'") as $t) {
-        $tradeCount[$t['from_user']] = ($tradeCount[$t['from_user']] ?? 0) + 1;
-        $tradeCount[$t['to_user']]   = ($tradeCount[$t['to_user']] ?? 0) + 1;
-    }
     $list = [];
     foreach ($rows as $r) {
         $s = json_decode($r['data'], true);
-        $all = array_merge($s['party'] ?? [], $s['box'] ?? []);
+        if (!is_array($s) || ($s['v'] ?? 1) !== 2) continue;              // gamle v1-lagringer vises ikke
+        $f = is_array($s['flags'] ?? null) ? $s['flags'] : [];
+        $caught = int_list($s['dex']['caught'] ?? []);
+        $grade = $s['sluppenGrade'] ?? null;
         $list[] = [
             'username' => $r['username'],
-            'level'    => (int)floor(sqrt(max(0, (int)($s['sp'] ?? 0)) / 6)) + 1,
-            'badges'   => count($s['badges'] ?? []),
-            'champion' => !empty($s['champion']),
-            'caught'   => count($s['dex']['caught'] ?? []),
-            'best'     => $all ? max(array_column($all, 'level')) : 0,
+            'xp'       => (int)($s['xp'] ?? 0),
+            'seen'     => count(int_list($s['dex']['seen'] ?? [])),
+            'caught'   => count($caught),
             'pvp'      => (int)($s['stats']['pvpWins'] ?? 0),
-            'trades'   => $tradeCount[$r['id']] ?? 0,
+            'medals'   => count(str_list($s['medals'] ?? [], 8)),
+            'legends'  => count(array_intersect($caught, LEGENDARY_IDS)),
+            'time'     => !empty($f['league_cleared']) && is_numeric($s['leagueTime'] ?? null) ? (int)$s['leagueTime'] : null,
+            'sluppen'  => is_string($grade) && preg_match('/^[A-E]$/', $grade) ? $grade : null,
+            'rank'     => rank_title($s),
+            'league'   => !empty($f['league_cleared']),
             'hasTeam'  => count($s['party'] ?? []) > 0,
         ];
     }
-    usort($list, fn($a, $b) => [$b['champion'], $b['badges'], $b['caught'], $b['best']] <=> [$a['champion'], $a['badges'], $a['caught'], $a['best']]);
+    usort($list, fn($a, $b) => $b['xp'] <=> $a['xp']);
     out(['players' => $list]);
+}
+
+case 'profile': {
+    auth();
+    $q = db()->prepare('SELECT u.username, s.data FROM saves s JOIN users u ON u.id = s.user_id WHERE u.username = ?');
+    $q->execute([(string)param('user', '')]);
+    $r = $q->fetch() ?: fail('Fant ikke spilleren', 404);
+    $s = json_decode($r['data'], true) ?: [];
+    out([
+        'username'    => $r['username'],
+        'rank'        => rank_title($s),
+        'studiepoeng' => (float)($s['studiepoeng'] ?? 0),
+        'medals'      => str_list($s['medals'] ?? [], 8),
+        'cv'          => str_list($s['cv'] ?? []),
+        'caught'      => int_list($s['dex']['caught'] ?? []),
+    ]);
+}
+
+// ---------- Turneringer (private, alle mot alle) ----------
+case 'tour_mine': {
+    $u = auth();
+    $q = db()->prepare('SELECT t.code, t.name FROM tournaments t JOIN tour_players p ON p.tour_id = t.id WHERE p.user_id = ? ORDER BY t.id DESC LIMIT 50');
+    $q->execute([$u['id']]);
+    out(['tours' => $q->fetchAll()]);
+}
+
+case 'tour_create': {
+    $u = auth();
+    $name = trim(mb_substr((string)param('name', ''), 0, 60));
+    if ($name === '') fail('Turneringen trenger et navn');
+    $mine = db()->prepare('SELECT COUNT(*) AS n FROM tournaments WHERE owner = ?');
+    $mine->execute([$u['id']]);
+    if ((int)$mine->fetch()['n'] >= 20) fail('Du har opprettet mange turneringer allerede');
+    $alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    do {
+        $code = '';
+        for ($i = 0; $i < 6; $i++) $code .= $alphabet[random_int(0, strlen($alphabet) - 1)];
+        $exists = db()->prepare('SELECT 1 FROM tournaments WHERE code = ?');
+        $exists->execute([$code]);
+    } while ($exists->fetch());
+    db()->prepare('INSERT INTO tournaments (code, name, owner, created) VALUES (?, ?, ?, ?)')->execute([$code, $name, $u['id'], time()]);
+    $tid = (int)db()->lastInsertId();
+    db()->prepare('INSERT INTO tour_players (tour_id, user_id) VALUES (?, ?)')->execute([$tid, $u['id']]);
+    out(['code' => $code]);
+}
+
+case 'tour_join': {
+    $u = auth();
+    $t = tour_by_code((string)param('code', ''));
+    $n = db()->prepare('SELECT COUNT(*) AS n FROM tour_players WHERE tour_id = ?');
+    $n->execute([$t['id']]);
+    if ((int)$n->fetch()['n'] >= 32 && !in_tour((int)$t['id'], (int)$u['id'])) fail('Turneringen er full');
+    db()->prepare('INSERT OR IGNORE INTO tour_players (tour_id, user_id) VALUES (?, ?)')->execute([$t['id'], $u['id']]);
+    out(['ok' => true, 'name' => $t['name']]);
+}
+
+case 'tour_get': {
+    $u = auth();
+    $t = tour_by_code((string)param('code', ''));
+    if (!in_tour((int)$t['id'], (int)$u['id'])) fail('Du er ikke med i denne turneringen', 403);
+    $p = db()->prepare('SELECT u.username FROM tour_players p JOIN users u ON u.id = p.user_id WHERE p.tour_id = ? ORDER BY u.username');
+    $p->execute([$t['id']]);
+    $res = db()->prepare('SELECT a.username AS player, b.username AS opponent, r.win FROM tour_results r
+        JOIN users a ON a.id = r.user_id JOIN users b ON b.id = r.opponent WHERE r.tour_id = ?');
+    $res->execute([$t['id']]);
+    out([
+        'name' => $t['name'],
+        'players' => array_column($p->fetchAll(), 'username'),
+        'results' => array_map(fn($r) => ['player' => $r['player'], 'opponent' => $r['opponent'], 'win' => (bool)$r['win']], $res->fetchAll()),
+    ]);
+}
+
+case 'tour_report': {
+    // Resultatet rapporteres av klienten (vennegjeng – juks er ikke et tema). Én kamp per motstander.
+    $u = auth();
+    $t = tour_by_code((string)param('code', ''));
+    $opp = user_id_by_name((string)param('opponent', ''));
+    if ($opp === (int)$u['id']) fail('Du kan ikke kjempe mot deg selv');
+    if (!in_tour((int)$t['id'], (int)$u['id']) || !in_tour((int)$t['id'], $opp)) fail('Begge må være med i turneringen', 403);
+    db()->prepare('INSERT OR IGNORE INTO tour_results (tour_id, user_id, opponent, win, created) VALUES (?, ?, ?, ?, ?)')
+        ->execute([$t['id'], $u['id'], $opp, (int)param('win', 0) ? 1 : 0, time()]);
+    out(['ok' => true]);
 }
 
 case 'team': {

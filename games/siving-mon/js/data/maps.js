@@ -1,0 +1,1109 @@
+// Siving-Mon – alle kart: Trondheim (oververden) og interiører.
+// Oververdenen bygges med kode; interiørene tegnes som ASCII. Dører peker på navngitte ankre (key/at),
+// så en bygning kan flyttes uten at døra tilbake må endres.
+//
+// ASCII-tegn som alltid betyr det samme (se TILES i world.js): # vegg, . gulv, ~ vann, , gress, ; tett gress,
+// c grottegulv, E avleiring (Etsing), O steinblokk (Moment), M maskin (Induksjon), R fjellvegg (Boring),
+// U ødelagt bro (Konstruksjon), p sveveplattform (Gravitasjon), v tomrom, X digital lås (Overstyring), k inventar, K stand.
+
+const OW = 'trondheim';
+const has = f => S => S.flag(f);
+const medals = n => () => game.save.medals.length >= n;
+
+function rapidoDoor(m, x, y, region) { return m.building(x, y, 4, 3, 'RAPIDO', { key: 'rapido_' + region, event: 'rapido' }, '#fecaca'); }
+function kioskDoor(m, x, y, shop) { return m.building(x, y, 4, 3, 'Sit-kiosk', { key: 'kiosk_' + shop, event: 'shop', shop }, '#fde68a'); }
+
+// Interiør fra ASCII. legend(m) gir tegn → flis eller funksjon. 'D' er utgangen (til opts.exit på opts.to, standard Trondheim).
+function interior(id, name, region, lines, legend, opts = {}) {
+  defineMap(id, {
+    name, region, w: Math.max(...lines.map(l => l.length)), h: lines.length, base: '#', noWild: !opts.zone, dark: !!opts.dark, onEnter: opts.onEnter,
+    build(m) {
+      const L = Object.assign({ '.': 'f', ' ': '#' }, legend ? legend(m) : {});
+      if (opts.exit && !L.D) L.D = (x, y) => { m.warp(x, y, { to: opts.to || OW, at: opts.exit }); m.anchor('entry', x, y - 1); return 'f'; };
+      m.ascii(0, 0, lines, L);
+      if (opts.zone) m.zone(0, 0, m.w, m.h, opts.zone, { all: !opts.zoneTilesOnly });
+      if (opts.build) opts.build(m);
+    },
+  });
+}
+
+// =====================================================================
+// TRONDHEIM (oververden, 124 × 100)
+// =====================================================================
+defineMap(OW, {
+  name: 'Trondheim', w: 124, h: 100, base: 'T', region: 'trondheim',
+  build(m) {
+    // ---- Fjorden og Munkholmen ----
+    m.fill(0, 0, 124, 2, 'w'); m.fill(0, 2, 124, 9, '~');
+    m.fill(68, 7, 12, 4, '*'); m.zone(68, 7, 12, 4, 'havna');                 // grunna i havna (tidlig fangst)
+    m.zone(0, 2, 124, 9, 'kystruta');
+    m.fill(55, 3, 10, 6, 's');
+    m.building(57, 3, 6, 3, 'Munkholmen', { key: 'munkholmen', to: 'munkholmen', at: 'entry' });
+    m.thing(10, 6, { talk: 'dykkeplass', color: '#0369a1', glyph: '◎' });
+    m.thing(20, 8, { talk: 'dykkeplass', color: '#0369a1', glyph: '◎' });
+
+    // ---- Låven (bare sjøveien) ----
+    m.fill(2, 11, 16, 1, 's'); m.fill(2, 12, 16, 16, '.');
+    m.building(5, 14, 8, 4, 'Låven', { key: 'laven', to: 'laven', at: 'entry' });
+    m.sign(10, 20, 'LÅVEN – dykkeklubbens base. Dykkeplassene ligger ute i fjorden.');
+
+    // ---- Nidarosdomen ----
+    m.fill(22, 11, 20, 1, 's'); m.fill(22, 12, 20, 17, ':');
+    m.fill(26, 13, 12, 7, 'B'); m.label(26, 13, 12, 'NIDAROSDOMEN', '#e9d5ff');
+    m.sign(31, 21, 'Nidarosdomen. Et historisk monument – vis respekt. Under bakken skal det finnes gamle, ukjente ganger.');
+    m.fill(37, 23, 3, 3, '#'); m.set(38, 23, 'R');                          // markert stein (Boring) foran en oppdiktet sidepassasje
+    m.set(38, 24, 'c'); m.warp(38, 24, { to: 'krypt', at: 'entry' }); m.anchor('krypt', 38, 22);
+    m.fill(30, 29, 4, 5, '.');                                                  // sti ned til Samfundet
+
+    // ---- Solsiden ----
+    m.fill(46, 11, 16, 1, 's'); m.fill(46, 12, 16, 17, ':');
+    rapidoDoor(m, 47, 13, 'solsiden'); kioskDoor(m, 52, 13, 'mannhullet');
+    m.building(57, 13, 5, 3, 'Rederiet', { key: 'rederiet', event: 'intern1' });
+    m.fill(48, 23, 10, 5, ','); m.zone(48, 23, 10, 5, 'solsiden');
+    m.npc(55, 19, { trainer: 'dnv', dir: 'down', color: '#0ea5e9' });
+    m.sign(50, 19, 'SOLSIDEN – havn, kaffebarer og bedriftsstands. DNV har stand her i dag.');
+    m.fill(52, 29, 4, 5, '.');                                                  // sti ned til Bakklandet
+
+    // ---- Nidelva ----
+    m.fill(62, 11, 2, 41, '~');
+    m.zone(62, 11, 2, 20, 'nidelva'); m.zone(62, 31, 2, 21, 'nidelva_sor');
+
+    // ---- Mannhullet (Tyholt) ----
+    m.fill(66, 11, 22, 1, '='); m.fill(66, 12, 22, 17, ':');
+    m.building(67, 13, 5, 3, 'Studenthybel', { key: 'hybel', to: 'hybel', at: 'entry' });
+    m.building(73, 13, 8, 3, 'Marinteknisk senter', { key: 'mts', to: 'mts', at: 'entry' });
+    rapidoDoor(m, 83, 13, 'mannhullet');
+    kioskDoor(m, 67, 19, 'mannhullet');
+    m.building(73, 20, 7, 4, 'Havbassenget', { key: 'havbasseng', to: 'havbasseng', at: 'entry', cond: has('mh_quest_done'), locked: 'Havbassenget er stengt til modellskipet er funnet.' });
+    m.building(82, 20, 5, 3, 'Skipslogen', { key: 'skipslogen', to: 'skipslogen', at: 'entry' });
+    m.label(72, 27, 10, 'MANNHULLET');
+    m.sign(71, 17, 'TYHOLT – Mannhullet, linjeforeningen for marin teknikk. Barslingsplassen er rett utenfor hybelen.');
+    m.npc(78, 18, { trainer: 'man_first', dir: 'left', color: '#1d4ed8' });
+    m.npc(86, 25, { trainer: 'man_third', dir: 'up', color: '#1e3a8a' });
+    m.npc(70, 25, { trainer: 'man_taakelur', dir: 'right', color: '#0369a1' });
+    m.npc(81, 26, { talk: 'mh_fadder', dir: 'up', color: '#f59e0b', cond: has('starter_chosen') });
+    m.npc(76, 26, { talk: 'mh_assistent', dir: 'up', color: '#0ea5e9', cond: S => S.flag('starter_chosen') && !S.flag('mh_quest_done') });
+    // Barslingen (første gang man går ut)
+    m.event(69, 17, { id: 'barsling', once: true });
+    // Ingen vei ut før starteren er valgt
+    for (let y = 17; y <= 20; y++) m.gate(88, y, { open: has('starter_chosen'), text: 'En fadder stopper deg: «Først må du hente et Siving-Mon på Marinteknisk senter!»', color: '#f59e0b' });
+    for (let x = 68; x < 80; x++) m.gate(x, 11, { open: has('starter_chosen'), text: 'Fadderen: «Ikke ut i grunna uten et eget Siving-Mon!»', color: '#f59e0b' });
+
+    // ---- Tyholttårnet og båthuset ----
+    m.fill(88, 17, 4, 4, '.');
+    m.fill(92, 11, 12, 1, 's'); m.fill(92, 12, 12, 17, '.');
+    m.building(93, 13, 5, 4, 'Tyholttårnet', { key: 'tarnet', to: 'tarnet', at: 'entry' });
+    m.building(99, 13, 4, 3, 'Båthuset', { key: 'bathus', to: 'bathus', at: 'entry', cond: has('mh_quest_started'), locked: 'Båthuset er låst. Hvorfor skulle du dit, egentlig?' });
+    m.fill(93, 21, 10, 7, ','); m.zone(93, 21, 10, 7, 'tyholt');
+    m.npc(97, 19, { trainer: 'man_model', dir: 'down', color: '#0ea5e9' });
+    m.npc(101, 24, { trainer: 'man_offshore', dir: 'left', color: '#334155' });
+    m.event(95, 20, { id: 'fangsttutorial', once: true, cond: has('starter_chosen') });
+    m.fill(96, 29, 4, 5, '.');                                                  // sti ned til Moholt
+
+    // ---- Kystruta (Mannhullet → HC, krever Fremdrift) ----
+    m.fill(64, 29, 26, 4, '~'); m.zone(64, 29, 26, 4, 'kystruta');
+    m.fill(76, 30, 2, 1, 's'); m.npc(76, 30, { trainer: 'man_aegir', dir: 'right', color: '#0e7490' });
+    m.npc(84, 31, { trainer: 'man_dive', dir: 'left', color: '#155e75' }); m.set(84, 31, 's');
+
+    // ---- St. Olavs / Øya ----
+    m.fill(2, 34, 16, 18, ':');
+    m.building(5, 35, 8, 4, 'St. Olavs', { key: 'stolavs', to: 'stolavs', at: 'entry' });
+    rapidoDoor(m, 3, 42, 'stolavs'); kioskDoor(m, 12, 42, 'stolavs');
+    m.npc(9, 47, { trainer: 'oya_placebo', dir: 'up', color: '#e11d48' });
+    m.npc(15, 38, { trainer: 'med_student', dir: 'left', color: '#f472b6' });
+    m.fill(18, 40, 4, 4, '.');
+
+    // ---- Studentersamfundet ----
+    m.fill(22, 34, 20, 18, ':');
+    m.fill(27, 36, 10, 6, 'B'); m.set(32, 41, ':'); m.warp(32, 41, { door: true, key: 'samfundet', to: 'samfundet', at: 'entry' }); m.anchor('samfundet', 32, 42);
+    m.label(27, 36, 10, 'STUDENTERSAMFUNDET', '#fecaca');
+    rapidoDoor(m, 23, 45, 'samfundet'); kioskDoor(m, 36, 45, 'hc');
+    m.sign(30, 47, 'Studentersamfundet – trading, PvP-arena, turneringer og UKA. Bussen går herfra.');
+    m.fill(42, 40, 4, 4, '.');
+
+    // ---- Bakklandet og Gamle Bybro ----
+    m.fill(46, 34, 16, 18, '.');
+    m.fill(47, 35, 6, 4, ';'); m.zone(47, 35, 6, 4, 'bakklandet_skjult'); m.fill(46, 39, 8, 1, 'T'); m.set(49, 39, 'U');
+    m.building(55, 35, 6, 3, 'Broderskabet', { key: 'broderskabet', to: 'broderskabet', at: 'entry' });
+    m.fill(48, 44, 9, 5, ','); m.zone(48, 44, 9, 5, 'bakklandet');
+    m.fill(62, 44, 2, 2, '='); m.fill(64, 44, 2, 2, '.'); m.label(60, 42, 6, 'Gamle Bybro');
+    m.sign(58, 41, 'BAKKLANDET – trehus, kaféer og Gamle Bybro over Nidelva.');
+    m.fill(52, 52, 4, 4, '.');                                                  // sti ned til Gløshaugen
+
+    // ---- HC (Kjemiblokkene) ----
+    m.fill(66, 33, 20, 1, 's'); m.fill(66, 34, 20, 18, ':');
+    rapidoDoor(m, 67, 35, 'hc'); kioskDoor(m, 67, 41, 'hc');
+    m.building(74, 35, 8, 4, 'Hovedlaboratoriet', { key: 'hc_lab', to: 'hc_lab', at: 'entry', cond: has('hc_quest_done'), locked: 'Hovedlaboratoriet er stengt etter et manipulert forsøk.' });
+    m.building(81, 42, 4, 3, 'Kjelleren', { key: 'hc_kjeller', to: 'hc_kjeller', at: 'entry', cond: S => S.flag('hc_reagens_3'), locked: 'Kjelleren er låst. Finn reagensene først.' });
+    m.building(73, 45, 6, 3, 'Fossillaben', { key: 'fossillab', to: 'fossillab', at: 'entry' });
+    m.label(70, 50, 10, 'HC');
+    m.npc(72, 40, { trainer: 'hc_glass', dir: 'right', color: '#7e22ce' });
+    m.npc(84, 38, { trainer: 'hc_finland', dir: 'left', color: '#f5f5f4' });
+    m.npc(80, 49, { trainer: 'hc_process', dir: 'up', color: '#a855f7' });
+    m.npc(78, 41, { talk: 'hc_labsjef', dir: 'down', color: '#4c1d95' });
+    m.item(68, 49, { item: 'reagens', flag: 'hc_r1', cond: has('hc_quest_started') });
+    m.item(84, 35, { item: 'reagens', flag: 'hc_r2', cond: has('hc_quest_started') });
+    m.item(75, 50, { item: 'reagens', flag: 'hc_r3', cond: has('hc_quest_started') });
+    m.zone(66, 34, 0, 0, 'hc');
+
+    // ---- Moholt ----
+    m.fill(92, 34, 22, 18, '.');
+    rapidoDoor(m, 93, 35, 'moholt'); kioskDoor(m, 98, 35, 'mannhullet');
+    m.building(104, 35, 8, 4, 'NTNUI-hallen', { key: 'ntnui', to: 'ntnui', at: 'entry' });
+    m.building(104, 42, 6, 3, 'Hybelblokka', { key: 'moholt_hybel', to: 'moholt_hybel', at: 'entry' });
+    m.fill(94, 44, 9, 6, ','); m.zone(94, 44, 9, 6, 'moholt');
+    m.npc(100, 41, { trainer: 'moholt_kollektiv', dir: 'left', color: '#78716c' });
+    m.npc(110, 48, { trainer: 'moholt_deadline', dir: 'up', color: '#1e293b' });
+    m.npc(96, 41, { trainer: 'moholt_vask', dir: 'right', color: '#16a34a' });
+    m.label(96, 50, 8, 'MOHOLT STUDENTBY');
+    m.fill(100, 52, 4, 4, '.');                                                 // sti ned til Dragvoll
+
+    // ---- HC → Smørekoppen (Etsing) ----
+    m.fill(72, 52, 6, 4, '.'); m.fill(72, 53, 6, 1, 'E'); m.fill(73, 54, 4, 2, ','); m.zone(72, 52, 6, 4, 'hc');
+
+    // ---- Smørekoppen ----
+    m.fill(70, 56, 18, 18, ':');
+    rapidoDoor(m, 71, 57, 'smorekoppen'); kioskDoor(m, 76, 57, 'smorekoppen');
+    m.building(81, 57, 6, 4, 'Verkstedhallen', { key: 'verksted', to: 'verksted', at: 'entry' });
+    m.building(71, 64, 7, 4, 'Maskinhallen', { key: 'smor_gym', to: 'smor_gym', at: 'entry', cond: has('sm_quest_done'), locked: 'Maskinhallen er stengt mens produksjonslinjen går amok.' });
+    m.fill(79, 66, 8, 6, ';'); m.zone(79, 66, 8, 6, 'smorekoppen');
+    m.npc(80, 62, { trainer: 'sm_bjoerk', dir: 'down', color: '#475569' });
+    m.npc(73, 70, { trainer: 'sm_cad', dir: 'right', color: '#334155' });
+    m.npc(86, 63, { trainer: 'sm_gear', dir: 'left', color: '#64748b' });
+    m.label(74, 72, 10, 'SMØREKOPPEN');
+
+    // ---- Smørekoppen → Omega (Moment) ----
+    m.fill(76, 74, 6, 4, '.'); m.fill(76, 75, 6, 1, 'O'); m.npc(80, 77, { trainer: 'sm_workshop', dir: 'up', color: '#64748b' });
+
+    // ---- Omega (Gamle Elektro) ----
+    m.fill(70, 78, 18, 18, ':');
+    rapidoDoor(m, 71, 79, 'omega'); kioskDoor(m, 76, 79, 'omega');
+    m.building(81, 79, 6, 4, 'Gamle Elektro', { key: 'omega_gym', to: 'omega_gym', at: 'entry', cond: has('om_quest_done'), locked: 'Strømmen er borte. Døra til Gamle Elektro er elektronisk og vil ikke åpne seg.' });
+    m.thing(72, 87, { talk: 'trafo1', color: '#ca8a04', glyph: '⚡' });
+    m.thing(78, 89, { talk: 'trafo2', color: '#ca8a04', glyph: '⚡' });
+    m.thing(85, 87, { talk: 'trafo3', color: '#ca8a04', glyph: '⚡' });
+    m.npc(79, 85, { talk: 'om_kontroll', dir: 'down', color: '#a16207' });
+    m.npc(74, 84, { trainer: 'omega_kyb', dir: 'right', color: '#eab308' });
+    m.npc(85, 84, { trainer: 'omega_circuit', dir: 'left', color: '#ca8a04' });
+    m.npc(80, 92, { trainer: 'omega_robot', dir: 'up', color: '#a16207' });
+    m.npc(76, 87, { trainer: 'admin_omega', dir: 'down', color: '#4c1d95', cond: S => S.flag('om_trafo_3') && !S.flag('om_quest_done') });
+    m.npc(71, 92, { talk: 'intern2', dir: 'right', color: '#0f766e' });
+    m.fill(73, 93, 12, 2, ';'); m.zone(73, 93, 12, 2, 'omega');
+    m.label(74, 94, 8, 'OMEGA');
+
+    // ---- Omega → Berg (Induksjon) ----
+    m.fill(66, 84, 4, 4, '.'); m.fill(67, 84, 1, 4, 'M'); m.npc(68, 87, { trainer: 'omega_power', dir: 'left', color: '#facc15' });
+
+    // ---- Berg ----
+    m.fill(46, 78, 20, 18, ':');
+    rapidoDoor(m, 47, 79, 'berg'); kioskDoor(m, 52, 79, 'berg');
+    m.building(58, 79, 6, 4, 'Gruva', { key: 'gruve', to: 'gruve1', at: 'entry' });
+    m.building(47, 86, 6, 4, 'Bergbygget', { key: 'berg_gym', to: 'berg_gym', at: 'entry', cond: has('be_quest_done'), locked: 'Bergmannsmesteren er nede i gruva og leter etter de savnede. Kom tilbake senere.' });
+    m.fill(55, 88, 9, 6, ';'); m.zone(55, 88, 9, 6, 'berg');
+    m.npc(56, 85, { trainer: 'berg_pockets', dir: 'left', color: '#78350f' });
+    m.npc(63, 86, { trainer: 'berg_granite', dir: 'down', color: '#92400e' });
+    m.label(48, 94, 6, 'BERG');
+
+    // ---- Berg → Aarhønen (Boring) ----
+    m.fill(42, 84, 4, 4, '.'); m.fill(43, 84, 1, 4, 'R');
+
+    // ---- Aarhønen ----
+    m.fill(24, 78, 18, 18, '.');
+    rapidoDoor(m, 25, 79, 'aarhonen'); kioskDoor(m, 30, 79, 'aarhonen');
+    m.building(35, 79, 6, 4, 'Trebyggeriet', { key: 'aar_gym', to: 'aar_gym', at: 'entry', cond: has('aar_bridge'), locked: 'Byggelederen er ute ved den ødelagte broen. Prøven venter til broen er reparert.' });
+    m.fill(26, 88, 14, 6, ';'); m.zone(26, 88, 14, 6, 'aarhonen');
+    m.npc(33, 85, { trainer: 'aar_beam', dir: 'down', color: '#16a34a' });
+    m.npc(26, 86, { trainer: 'aar_concrete', dir: 'right', color: '#a16207' });
+    m.npc(40, 86, { talk: 'aar_bygg', dir: 'left', color: '#facc15' });
+    m.item(28, 84, { item: 'bjelke', flag: 'aar_m1', cond: has('aar_quest_started') });
+    m.item(39, 92, { item: 'bjelke', flag: 'aar_m2', cond: has('aar_quest_started') });
+    m.item(44, 86, { item: 'bjelke', flag: 'aar_m3', cond: has('aar_quest_started') });
+    m.label(28, 94, 8, 'AARHØNEN');
+    // Broen mot Gløshaugen/Samfundet (repareres i oppdraget)
+    m.fill(42, 76, 4, 6, '.'); m.fill(42, 74, 8, 2, '.'); m.fill(45, 78, 1, 4, 'T');   // broen går ned i Aarhønen, ikke inn i Berg
+    for (let x = 42; x <= 45; x++) { m.set(x, 77, 'U'); m.gate(x, 77, { open: has('aar_bridge'), text: 'Broen har kollapset. Byggearbeiderne trenger materialer.', color: '#1c1917' }); }
+
+    // ---- Aarhønen → Nabla (Konstruksjon) ----
+    m.fill(30, 74, 6, 4, '.'); m.fill(30, 75, 6, 1, 'U'); m.npc(34, 77, { trainer: 'aar_group', dir: 'up', color: '#14532d' });
+
+    // ---- Nabla ----
+    m.fill(24, 56, 18, 18, ':');
+    rapidoDoor(m, 25, 57, 'nabla'); kioskDoor(m, 30, 57, 'nabla');
+    m.building(35, 57, 6, 4, 'Realfagbygget', { key: 'nabla_gym', to: 'nabla_gym', at: 'entry', cond: has('na_quest_done'), locked: 'Teoriprofessoren er opptatt med anomalien. Undersøk laboratoriene først.' });
+    m.building(25, 64, 5, 3, 'Observatoriet', { key: 'lab1', event: 'nabla_lab1' });
+    m.building(31, 64, 5, 3, 'Bølgelaben', { key: 'lab2', event: 'nabla_lab2' });
+    m.building(36, 64, 5, 3, 'Akseleratoren', { key: 'akselerator', event: 'nabla_lab3' });
+    m.fill(26, 69, 14, 4, ';'); m.zone(26, 69, 14, 4, 'nabla');
+    m.npc(33, 61, { trainer: 'nabla_math', dir: 'down', color: '#ec4899' });
+    m.npc(40, 68, { talk: 'gruppeprosjekt', dir: 'left', color: '#be185d' });
+    m.label(28, 73, 8, 'NABLA');
+
+    // ---- Nabla → Abakus (Gravitasjon) ----
+    m.fill(20, 61, 4, 5, 'v'); m.fill(20, 63, 4, 1, 'p');
+
+    // ---- Abakus ----
+    m.fill(2, 56, 18, 18, ':');
+    rapidoDoor(m, 3, 57, 'abakus'); kioskDoor(m, 8, 57, 'abakus');
+    m.building(13, 57, 6, 4, 'Datasalen', { key: 'abakus_gym', to: 'abakus_gym', at: 'entry', cond: has('ab_quest_done'), locked: 'Datasalen er låst. «Systemfeil: ukjent bruker.»' });
+    m.building(3, 64, 6, 3, 'Serverrommet', { key: 'serverrom', to: 'serverrom', at: 'entry' });
+    m.building(13, 64, 5, 3, 'Kjernen', { key: 'kjerne', to: 'kjerne', at: 'entry', cond: has('league_cleared'), locked: 'Abakulene: «Kjernen er et separat serverprosjekt. Kom tilbake etter ligaen.»' });
+    m.fill(4, 69, 14, 4, ';'); m.zone(4, 69, 14, 4, 'abakus');
+    m.npc(10, 62, { trainer: 'abak_local', dir: 'down', color: '#ef4444' });
+    m.npc(17, 68, { talk: 'intern3', dir: 'left', color: '#0f766e' });
+    m.label(5, 73, 8, 'ABAKUS');
+
+    // ---- Gløshaugen (ytre) ----
+    m.fill(46, 56, 20, 18, ':');
+    rapidoDoor(m, 47, 57, 'glos'); kioskDoor(m, 47, 66, 'glos');
+    m.fill(52, 57, 12, 6, 'B'); m.label(52, 57, 12, 'HOVEDBYGNINGEN', '#fde68a');
+    m.set(58, 62, ':'); m.warp(58, 62, { door: true, event: 'hovedbygning_stengt' });
+    m.sign(54, 65, 'GLØSHAUGEN. Siving-ligaen avholdes i Hovedbygningen under Bedriftsdagen. Inngang for kvalifiserte via Stripa.');
+    m.fill(58, 69, 1, 4, '_');
+    m.warp(58, 72, { to: 'stripa', at: 'entry', cond: S => game.save.medals.length >= 8 && S.flag('dragvoll_cleared'),
+      locked: 'Vakten ved Stripa: «Bare studenter med åtte linjemedaljer som har stanset Team Dragvoll, slipper inn.»' });
+    m.anchor('stripa', 58, 71); m.label(55, 73, 7, 'STRIPA →');
+    m.npc(62, 68, { talk: 'glos_info', dir: 'left', color: '#78716c' });
+
+    // ---- Dragvoll ----
+    m.fill(92, 56, 30, 40, 'x');
+    m.fill(94, 61, 10, 8, 'm'); m.fill(108, 62, 11, 8, 'm'); m.fill(96, 80, 8, 6, 'm');
+    m.zone(92, 56, 30, 40, 'dragvoll_ytre');
+    rapidoDoor(m, 94, 57, 'dragvoll');
+    m.label(100, 58, 8, 'DRAGVOLL', '#c4b5fd');
+    m.building(104, 72, 10, 6, 'Biblioteket', { key: 'base', to: 'base1', at: 'entry', cond: () => game.save.medals.length >= 8 && game.save.flags.ab_quest_done,
+      locked: 'En bibliotekar: «Kjelleren er stengt. Noen sier det foregår noe merkelig der nede... men du trenger åtte medaljer for å få komme inn.»' });
+    m.set(109, 78, 'X');
+    m.building(95, 88, 6, 4, 'Det gamle biblioteket', { key: 'bibkrypt', to: 'bibkrypt', at: 'entry', cond: has('league_cleared'), locked: 'Det gamle biblioteket er stengt for oppussing. Kom tilbake etter ligaen.' });
+    m.npc(100, 66, { trainer: 'drag_protest', dir: 'right', color: '#7e22ce' });
+    m.npc(114, 70, { trainer: 'drag_debate', dir: 'down', color: '#581c87' });
+    m.npc(106, 84, { trainer: 'drag_phil', dir: 'left', color: '#3b0764' });
+    m.npc(112, 60, { talk: 'dragvoll_hjelper', dir: 'down', color: '#a78bfa' });
+    m.npc(118, 88, { trainer: 'dragvoll_retur1', dir: 'left', color: '#4c0519', cond: has('league_cleared') });
+
+    // ---- Sluppen (bare med buss etter ligaen) ----
+    m.fill(2, 78, 18, 18, ':');
+    m.fill(5, 80, 12, 7, 'B'); m.label(5, 80, 12, 'EKSAMENSHUSET', '#94a3b8');
+    m.sign(11, 89, 'SLUPPEN. Eksamenshuset er stengt. Ingen eksamen er meldt opp... ennå.');
+    m.anchor('sluppen', 11, 90);
+  },
+});
+
+// Bussholdeplasser (ved hver RAPIDO). Kun steder spilleren har besøkt.
+const BUS_STOPS = {
+  mannhullet: { name: 'Mannhullet (Tyholt)', map: OW, at: 'rapido_mannhullet' },
+  solsiden: { name: 'Solsiden', map: OW, at: 'rapido_solsiden' },
+  stolavs: { name: 'St. Olavs / Øya', map: OW, at: 'rapido_stolavs' },
+  samfundet: { name: 'Studentersamfundet', map: OW, at: 'rapido_samfundet' },
+  hc: { name: 'HC', map: OW, at: 'rapido_hc' },
+  moholt: { name: 'Moholt', map: OW, at: 'rapido_moholt' },
+  smorekoppen: { name: 'Smørekoppen', map: OW, at: 'rapido_smorekoppen' },
+  omega: { name: 'Omega', map: OW, at: 'rapido_omega' },
+  berg: { name: 'Berg', map: OW, at: 'rapido_berg' },
+  aarhonen: { name: 'Aarhønen', map: OW, at: 'rapido_aarhonen' },
+  nabla: { name: 'Nabla', map: OW, at: 'rapido_nabla' },
+  abakus: { name: 'Abakus', map: OW, at: 'rapido_abakus' },
+  glos: { name: 'Gløshaugen', map: OW, at: 'rapido_glos' },
+  dragvoll: { name: 'Dragvoll', map: OW, at: 'rapido_dragvoll' },
+  sluppen: { name: 'Sluppen', map: 'sluppen', at: 'entry', cond: s => s.flags.sluppen_unlocked },
+};
+// Hvilket område (region) et punkt i Trondheim hører til – brukes for bussen («besøkt»).
+const OW_REGIONS = [
+  ['mannhullet', 66, 11, 22, 18], ['solsiden', 46, 11, 16, 18], ['stolavs', 2, 34, 16, 18], ['samfundet', 22, 34, 20, 18],
+  ['hc', 66, 33, 20, 19], ['moholt', 92, 34, 22, 18], ['smorekoppen', 70, 56, 18, 18], ['omega', 70, 78, 18, 18],
+  ['berg', 46, 78, 20, 18], ['aarhonen', 24, 78, 18, 18], ['nabla', 24, 56, 18, 18], ['abakus', 2, 56, 18, 18],
+  ['glos', 46, 56, 20, 18], ['dragvoll', 92, 56, 30, 40],
+];
+
+// =====================================================================
+// INTERIØRER
+// =====================================================================
+
+// ---- Prolog ----
+interior('hybel', 'Studenthybelen', 'mannhullet', [
+  '#########',
+  '#kk..b..#',
+  '#.......#',
+  '#..c....#',
+  '#.......#',
+  '####D####',
+], m => ({
+  k: (x, y) => { if (x === 1) m.thing(x, y, { talk: 'hybel_pc', color: '#1e3a8a', glyph: '▣' }); return 'k'; },
+  b: (x, y) => { m.thing(x, y, { talk: 'hybel_seng', color: '#7c3aed', glyph: '≡' }); },
+  c: (x, y) => { m.thing(x, y, { talk: 'hybel_kalender', color: '#fbbf24', glyph: '▦' }); },
+}), { exit: 'hybel', onEnter: null });
+
+interior('mts', 'Marinteknisk senter', 'mannhullet', [
+  '###############',
+  '#~~~~~~~~~~~~~#',
+  '#~~~~~~~~~~~~~#',
+  '#=============#',
+  '#.....P.......#',
+  '#.k.k.....k.k.#',
+  '#.............#',
+  '#######D#######',
+], m => ({
+  P: (x, y) => { m.npc(x, y, { talk: 'professor', dir: 'down', color: '#f8fafc' }); },
+  '~': 'w',
+}), { exit: 'mts', build: m => { m.event(7, 5, { id: 'havbasseng_hendelse', once: true }); m.event(6, 5, { id: 'havbasseng_hendelse', once: true }); m.event(8, 5, { id: 'havbasseng_hendelse', once: true }); } });
+
+// ---- Mannhullet ----
+interior('skipslogen', 'Skipslogen', 'mannhullet', [
+  '###########',
+  '#k.k.k.k..#',
+  '#.........#',
+  '#..S...N..#',
+  '#.........#',
+  '#####D#####',
+], m => ({
+  S: (x, y) => { m.npc(x, y, { talk: 'skipslogen_frivillig', dir: 'down', color: '#1d4ed8' }); },
+  N: (x, y) => { m.npc(x, y, { trainer: 'man_stability', dir: 'left', color: '#1e3a8a' }); },
+}), { exit: 'skipslogen' });
+
+interior('bathus', 'Båthuset', 'mannhullet', [
+  '############',
+  '#~~~~~~~~~~#',
+  '#~~====~~~~#',
+  '#..........#',
+  '#.k......Q.#',
+  '#....T.....#',
+  '######D#####',
+], m => ({
+  '~': 'w',
+  Q: (x, y) => { m.npc(x, y, { trainer: 'agent_man', dir: 'left', color: '#312e81', cond: S => !S.flag('beaten_agent_man') }); },
+  T: (x, y) => { m.thing(x, y, { talk: 'modellskip', color: '#f8fafc', glyph: '⛵' }); },
+}), { exit: 'bathus' });
+
+// Havbassengprøven: sluser. Spaken ved hver sluse tømmer den (vannet blir gangbart), men fyller den neste.
+interior('havbasseng', 'Havbassenget', 'mannhullet', [
+  '###############',
+  '#.....#...#..B#',
+  '#.a..2#.b.3...#',
+  '#.....#...#...#',
+  '#..1..........#',
+  '#.....#.c.#...#',
+  '#.....#...#...#',
+  '#######D#######',
+], m => ({
+  a: (x, y) => { m.lever(x, y, { group: 's1', text: on => on ? 'Sluse 1 tømmes. Klunk!' : 'Sluse 1 fylles igjen.' }); },
+  b: (x, y) => { m.lever(x, y, { group: 's2', text: on => on ? 'Sluse 2 tømmes – men sluse 1 fylles!' : 'Sluse 2 fylles.' }); },
+  c: (x, y) => { m.lever(x, y, { group: 's3', text: on => on ? 'Sluse 3 tømmes.' : 'Sluse 3 fylles.' }); },
+  1: (x, y) => { m.sign(x, y, 'Havbassengprøven: Få modellskipet gjennom slusene. Tøm slusene i riktig rekkefølge. Spak 1 tømmer sluse 1, spak 2 tømmer sluse 2, spak 3 tømmer sluse 3.'); },
+  2: (x, y) => { m.gate(x, y, { open: S => S.sw('s1') && !S.sw('s2'), text: 'Sluse 1 er full av vann.', color: '#1d4ed8' }); },
+  3: (x, y) => { m.gate(x, y, { open: S => S.sw('s2') && S.sw('s3'), text: 'Sluse 2 og 3 må tømmes for at skipet kan passere.', color: '#1d4ed8' }); },
+  B: (x, y) => { m.npc(x, y, { trainer: 'gym1', dir: 'left', color: '#0ea5e9' }); },
+}), { exit: 'havbasseng' });
+
+// ---- Tyholttårnet ----
+interior('tarnet', 'Tyholttårnet', 'mannhullet', [
+  '###########',
+  '#,,,,,,,,,#',
+  '#,,.....,,#',
+  '#,,..M..,,#',
+  '#,,.....,,#',
+  '#,,,,,,,,,#',
+  '#####D#####',
+], m => ({
+  M: (x, y) => { m.set(x, y - 1, 'f'); m.warp(x, y - 1, { to: 'tarnet_topp', at: 'entry', cond: () => WORLD_STATE.abilities.has('induksjon'), locked: 'Heisen er strømløs. Med Induksjon kunne du startet den.' }); return 'M'; },
+}), { exit: 'tarnet', zone: 'tarnet_nedre', zoneTilesOnly: true });
+interior('tarnet_topp', 'Toppen av Tyholttårnet', 'mannhullet', [
+  '#############',
+  '#..T........#',
+  '#vvvvvpvvvvv#',
+  '#vvvvvpvvvvv#',
+  '#,,,,,.,,,,,#',
+  '#,,,,,.,,,i,#',
+  '######D######',
+], m => ({
+  T: (x, y) => { m.npc(x, y, { trainer: 'tarn_topp', dir: 'down', color: '#0ea5e9' }); },
+  i: (x, y) => { m.item(x, y, { item: 'mineral', flag: 'min_tarn' }); },
+  D: (x, y) => { m.warp(x, y, { to: 'tarnet', at: 'lift' }); m.anchor('entry', x, y - 1); },
+}), { zone: 'tarnet_ovre', zoneTilesOnly: true, build: m => {} });
+// heisankeret nede
+MAP_DEFS.tarnet.build = (orig => m => { orig(m); m.anchor('lift', 5, 4); })(MAP_DEFS.tarnet.build);
+
+// ---- Låven, dykking og Havkolossen ----
+interior('laven', 'Låven', 'mannhullet', [
+  '############',
+  '#k.k.k..k..#',
+  '#..........#',
+  '#.A....B...#',
+  '#..I.......#',
+  '#####D######',
+], m => ({
+  A: (x, y) => { m.npc(x, y, { trainer: 'laven_dykker1', dir: 'right', color: '#0369a1' }); },
+  B: (x, y) => { m.npc(x, y, { trainer: 'laven_dykker2', dir: 'left', color: '#075985' }); },
+  I: (x, y) => { m.npc(x, y, { talk: 'laven_leder', dir: 'up', color: '#0c4a6e' }); },
+}), { exit: 'laven' });
+interior('dykk', 'Under fjorden', 'mannhullet', [
+  '################',
+  '#**************#',
+  '#**##******##**#',
+  '#**#M#*****#***#',
+  '#**************#',
+  '#*****####*****#',
+  '#**************#',
+  '#######D########',
+], m => ({
+  M: (x, y) => { m.warp(x, y + 1, { to: 'dypet', at: 'entry', cond: () => WORLD_STATE.abilities.has('induksjon'), locked: 'Bekmørkt. Uten lys (Induksjon) er det for farlig å dykke dypere.' }); return '#'; },
+  D: (x, y) => { m.event(x, y, { id: 'dykk_opp' }); m.anchor('entry', x, y - 1); return '*'; },
+}), { zone: 'dykk' });
+interior('dypet', 'Dypet', 'mannhullet', [
+  '##############',
+  '#c**********c#',
+  '#*****RRR****#',
+  '#*****RHR****#',
+  '#************#',
+  '#******D*****#',
+  '##############',
+], m => ({
+  H: (x, y) => { m.thing(x, y, { talk: 'havkolossen', color: '#0f172a', glyph: '◉' }); return 'c'; },
+  D: (x, y) => { m.warp(x, y, { to: 'dykk', at: 'dypet' }); m.anchor('entry', x, y - 1); return '*'; },
+}), { zone: 'dypet', build: m => {} });
+MAP_DEFS.dykk.build = (orig => m => { orig(m); m.anchor('dypet', 4, 4); })(MAP_DEFS.dykk.build);
+
+// ---- Munkholmen ----
+interior('munkholmen', 'Munkholmen', 'trondheim', [
+  '################',
+  '#cccccccRRccccc#',
+  '#ccccccc..cc,,c#',
+  '#c,,,ccccccc,,c#',
+  '#c,,,cccc,,cccc#',
+  '#ccicccc,,ccccc#',
+  '#######D########',
+], m => ({
+  i: (x, y) => { m.item(x, y, { item: 'mineral', flag: 'min_munk' }); return 'c'; },
+}), { exit: 'munkholmen', zone: 'munkholmen', build: m => { m.warp(8, 2, { to: 'munkholmen_indre', at: 'entry' }); m.set(8, 2, 'c'); m.warp(9, 2, { to: 'munkholmen_indre', at: 'entry' }); m.set(9, 2, 'c'); m.anchor('indre', 8, 3); } });
+interior('munkholmen_indre', 'Festningens indre', 'trondheim', [
+  '##############',
+  '#cccccBcccccc#',
+  '#cccccccccccc#',
+  '#cc,,,cc,,,cc#',
+  '#cccccDcccccc#',
+  '##############',
+], m => ({
+  B: (x, y) => { m.npc(x, y, { trainer: 'munk_boss', dir: 'down', color: '#57534e' }); return 'c'; },
+  D: (x, y) => { m.warp(x, y + 0, { to: 'munkholmen', at: 'indre' }); m.anchor('entry', x, y - 1); return 'c'; },
+}), { zone: 'munkholmen_indre' });
+
+// ---- Nidarosdomen: krypt ----
+interior('krypt', 'Krypten under domen', 'samfundet', [
+  '################',
+  '#cccccUcccccccc#',
+  '#cc##cUc##ccicc#',
+  '#cc##ccc##cccc##',
+  '#vvvvppvvvvvvvv#',
+  '#cccccccccccccc#',
+  '#######D########',
+], m => ({
+  i: (x, y) => { m.item(x, y, { item: 'mineral', flag: 'min_krypt' }); return 'c'; },
+}), { exit: 'krypt', zone: 'krypt', build: m => { m.item(2, 1, { item: 'fl_dekonstr', flag: 'krypt_tm' }); } });
+
+// ---- Studentersamfundet (hub) ----
+interior('samfundet', 'Studentersamfundet', 'samfundet', [
+  '##################',
+  '#kkk..kkkk..kkkk.#',
+  '#.T..P..L..R...U.#',
+  '#................#',
+  '#..1....2....3...#',
+  '#................#',
+  '#.B..........V...#',
+  '########D#########',
+], m => ({
+  T: (x, y) => { m.npc(x, y, { talk: 'samf_trade', dir: 'down', color: '#dc2626' }); },
+  P: (x, y) => { m.npc(x, y, { talk: 'samf_pvp', dir: 'down', color: '#b91c1c' }); },
+  L: (x, y) => { m.thing(x, y, { talk: 'samf_leaderboard', color: '#991b1b', glyph: '★' }); },
+  R: (x, y) => { m.npc(x, y, { talk: 'samf_turnering', dir: 'down', color: '#7f1d1d' }); },
+  U: (x, y) => { m.npc(x, y, { talk: 'samf_uka', dir: 'down', color: '#f59e0b' }); },
+  1: (x, y) => { m.npc(x, y, { talk: 'samf_cup', dir: 'down', color: '#ef4444' }); },
+  2: (x, y) => { m.npc(x, y, { talk: 'samf_venner', dir: 'down', color: '#fca5a5' }); },
+  3: (x, y) => { m.sign(x, y, 'Utveksling: Ålesund, Gjøvik, Stavanger og Bergen. Avganger kommer i en senere oppdatering.'); },
+  B: (x, y) => { m.npc(x, y, { talk: 'samf_buss', dir: 'down', color: '#16a34a' }); },
+  V: (x, y) => { m.npc(x, y, { talk: 'samf_vakt', dir: 'down', color: '#475569' }); },
+}), { exit: 'samfundet' });
+
+interior('stolavs', 'St. Olavs hospital', 'stolavs', [
+  '#############',
+  '#k.k.k...k.k#',
+  '#...........#',
+  '#.L......T..#',
+  '#...........#',
+  '######D######',
+], m => ({
+  L: (x, y) => { m.npc(x, y, { talk: 'stolavs_lege', dir: 'down', color: '#f8fafc' }); },
+  T: (x, y) => { m.npc(x, y, { trainer: 'oya_turnus', dir: 'left', color: '#e11d48' }); },
+}), { exit: 'stolavs' });
+
+// Broderskabet: arkitekturoppgave – aktiver søylene i rekkefølgen fra det gylne snitt (1, 1, 2, 3, 5 → plassene 1–5)
+interior('broderskabet', 'Broderskabet', 'samfundet', [
+  '#############',
+  '#..a..b..c..#',
+  '#...........#',
+  '#..d..S..e..#',
+  '#...........#',
+  '#........R..#',
+  '######D######',
+], m => {
+  const node = (n, label) => (x, y) => { m.node(x, y, { group: 'gs', n, label }); };
+  return {
+    a: node(2, 'Φ3'), b: node(0, 'Φ1'), c: node(4, 'Φ5'), d: node(1, 'Φ2'), e: node(3, 'Φ4'),
+    S: (x, y) => { m.sign(x, y, 'Arkitektenes oppgave: Aktiver søylene i stigende rekkefølge etter det gylne snitt (Φ1, Φ2, Φ3 ...).'); },
+    R: (x, y) => { m.npc(x, y, { talk: 'broderskabet_leder', dir: 'up', color: '#9333ea' }); },
+  };
+}, { exit: 'broderskabet' });
+
+// ---- HC ----
+// Prosesskontroll: tre ventiler må stå i riktig kombinasjon (hint på tavla).
+interior('hc_lab', 'Hovedlaboratoriet', 'hc', [
+  '###############',
+  '#....#B#......#',
+  '#....#g#......#',
+  '#.............#',
+  '#..0...1...2..#',
+  '#.............#',
+  '#.H...........#',
+  '#######D#######',
+], m => ({
+  0: (x, y) => { m.lever(x, y, { group: 'v0', text: on => `Ventil A: ${on ? 'åpen' : 'lukket'}.` }); },
+  1: (x, y) => { m.lever(x, y, { group: 'v1', text: on => `Ventil B: ${on ? 'åpen' : 'lukket'}.` }); },
+  2: (x, y) => { m.lever(x, y, { group: 'v2', text: on => `Ventil C: ${on ? 'åpen' : 'lukket'}.` }); },
+  g: (x, y) => { m.gate(x, y, { open: S => S.sw('v0') && !S.sw('v1') && S.sw('v2'), text: 'Reaktordøra er låst. Prosessen er ikke stabil.', color: '#7e22ce' }); },
+  H: (x, y) => { m.sign(x, y, 'Prosessinstruks: Syre (A) og base (C) skal inn i reaktoren. Kjølevann (B) må være stengt under nøytraliseringen.'); },
+  B: (x, y) => { m.npc(x, y, { trainer: 'gym2', dir: 'down', color: '#7e22ce' }); },
+}), { exit: 'hc_lab' });
+interior('hc_kjeller', 'Kjelleren i Kjemiblokka', 'hc', [
+  '##############',
+  '#k.k..A..k.k.#',
+  '#............#',
+  '#..k.....B...#',
+  '#............#',
+  '#....T.......#',
+  '######D#######',
+], m => ({
+  A: (x, y) => { m.npc(x, y, { trainer: 'agent_hc1', dir: 'down', color: '#312e81' }); },
+  B: (x, y) => { m.npc(x, y, { trainer: 'agent_hc2', dir: 'left', color: '#312e81' }); },
+  T: (x, y) => { m.thing(x, y, { talk: 'hc_forsterker', color: '#a855f7', glyph: '⚗' }); },
+}), { exit: 'hc_kjeller' });
+interior('fossillab', 'Fossillaben', 'hc', [
+  '###########',
+  '#k.k.k.k..#',
+  '#.F.....G.#',
+  '#.........#',
+  '#####D#####',
+], m => ({
+  F: (x, y) => { m.npc(x, y, { talk: 'fossilforsker', dir: 'down', color: '#d6a16b' }); },
+  G: (x, y) => { m.npc(x, y, { talk: 'chemie_gp', dir: 'down', color: '#a855f7' }); },
+}), { exit: 'fossillab' });
+
+// ---- Smørekoppen ----
+interior('verksted', 'Verkstedhallen', 'smorekoppen', [
+  '################',
+  '#kk.r....#ggg..#',
+  '#........#.T...#',
+  '#..R.......L...#',
+  '#............A.#',
+  '#,,,,,,..,,,,,,#',
+  '#,,,,,,..,,,,i,#',
+  '#######D########',
+], m => ({
+  r: (x, y) => { m.item(x, y, { item: 'reservedel', flag: 'sm_del1' }); },
+  i: (x, y) => { m.item(x, y, { item: 'reservedel', flag: 'sm_del2' }); return ','; },
+  R: (x, y) => { m.thing(x, y, { talk: 'regulator', color: '#334155', glyph: '⚙' }); },
+  A: (x, y) => { m.npc(x, y, { trainer: 'sm_machine', dir: 'left', color: '#64748b', sight: false }); },
+  L: (x, y) => { m.gate(x, y, { open: S => S.flag('sm_regulator'), text: 'Det låste tegnerommet. Skiltet sier «Konstruksjon – kun ansatte».', color: '#334155' }); },
+  g: '#',
+  T: (x, y) => { m.thing(x, y, { talk: 'tegninger', color: '#e2e8f0', glyph: '▤' }); },
+}), { exit: 'verksted', zone: 'smorekoppen', zoneTilesOnly: true });
+// Maskinmesterprøven: sett inn tre tannhjul i drivverket
+interior('smor_gym', 'Maskinhallen', 'smorekoppen', [
+  '###############',
+  '#.....#B#.....#',
+  '#.....#g#.....#',
+  '#.t...123...t.#',
+  '#.............#',
+  '#.S.....t.....#',
+  '#######D#######',
+], m => {
+  let n = 0;
+  return {
+    t: (x, y) => { m.item(x, y, { item: 'tannhjul', flag: 'gear_' + (n++) }); },
+    1: (x, y) => { m.slot(x, y, { item: 'tannhjul', group: 'drivverk', done: 'Tannhjulet griper i akslingen.', fillColor: '#94a3b8' }); return 'f'; },
+    2: (x, y) => { m.slot(x, y, { item: 'tannhjul', group: 'drivverk', done: 'Tannhjulet griper i akslingen.', fillColor: '#94a3b8' }); return 'f'; },
+    3: (x, y) => { m.slot(x, y, { item: 'tannhjul', group: 'drivverk', done: 'Tannhjulet griper i akslingen.', fillColor: '#94a3b8' }); return 'f'; },
+    g: (x, y) => { m.gate(x, y, { open: S => S.slotsDone('drivverk'), text: 'Porten drives av drivverket foran deg. Mangler tannhjul.', color: '#475569' }); },
+    S: (x, y) => { m.sign(x, y, 'Maskinmesterprøven: Finn tre tannhjul i hallen og sett dem inn i drivverket.'); },
+    B: (x, y) => { m.npc(x, y, { trainer: 'gym3', dir: 'down', color: '#475569' }); },
+  };
+}, { exit: 'smor_gym' });
+
+// ---- Omega ----
+// Kraftprøven: lampe 1 = A OG B (serie), lampe 2 = C ELLER D (parallell). E er en kortslutning som må være av.
+interior('omega_gym', 'Gamle Elektro', 'omega', [
+  '###############',
+  '#....#K#......#',
+  '#....#g#......#',
+  '#.............#',
+  '#.A.B...C.F.E.#',
+  '#.............#',
+  '#..1.....2..S.#',
+  '#######D#######',
+], m => ({
+  A: (x, y) => { m.lever(x, y, { group: 'A', text: on => `Bryter A ${on ? 'på' : 'av'}.` }); },
+  B: (x, y) => { m.lever(x, y, { group: 'B', text: on => `Bryter B ${on ? 'på' : 'av'}.` }); },
+  C: (x, y) => { m.lever(x, y, { group: 'C', text: on => `Bryter C ${on ? 'på' : 'av'}.` }); },
+  F: (x, y) => { m.lever(x, y, { group: 'D', text: on => `Bryter D ${on ? 'på' : 'av'}.` }); },
+  E: (x, y) => { m.lever(x, y, { group: 'E', text: on => on ? 'Bryter E på. Det lukter brent! (Kortslutning)' : 'Bryter E av.' }); },
+  1: (x, y) => { m.thing(x, y, { talk: 'lampe1', color: '#1f2937', glyph: '◯' }); },
+  2: (x, y) => { m.thing(x, y, { talk: 'lampe2', color: '#1f2937', glyph: '◯' }); },
+  g: (x, y) => { m.gate(x, y, { open: S => S.sw('A') && S.sw('B') && (S.sw('C') || S.sw('D')) && !S.sw('E'), text: 'Døra får ikke strøm. Begge lampene må lyse, uten kortslutning.', color: '#a16207' }); },
+  S: (x, y) => { m.sign(x, y, 'Kraftprøven: Lampe 1 står i serie med A og B. Lampe 2 står i parallell med C og D. E kortslutter alt.'); },
+  K: (x, y) => { m.npc(x, y, { trainer: 'gym4', dir: 'down', color: '#ca8a04' }); },
+}), { exit: 'omega_gym' });
+
+// ---- Berg: gruva (oppdrag) ----
+interior('gruve1', 'Gruva – nivå 1', 'berg', [
+  '################',
+  '#cccccc#ccccccc#',
+  '#cA,,cc#cc,,,cc#',
+  '#cc,,cccccc,,cc#',
+  '#cccccc#ccccc>c#',
+  '#ccciccccccB,cc#',
+  '#######D########',
+], m => ({
+  A: (x, y) => { m.npc(x, y, { trainer: 'agent_berg1', dir: 'down', color: '#312e81' }); return 'c'; },
+  B: (x, y) => { m.npc(x, y, { talk: 'savnet1', dir: 'up', color: '#92400e' }); return 'c'; },
+  i: (x, y) => { m.item(x, y, { item: 'ammonitt', flag: 'fossil1' }); return 'c'; },
+  '>': (x, y) => { m.warp(x, y, { to: 'gruve2', at: 'entry' }); m.anchor('ned', x - 1, y); return 'c'; },
+}), { exit: 'gruve', zone: 'berg', zoneTilesOnly: true });
+interior('gruve2', 'Gruva – nivå 2', 'berg', [
+  '################',
+  '#<cccccc#cccccc#',
+  '#cc,,,cccc,,Acc#',
+  '#cc,,,cc#cccccc#',
+  '#ccccccc#cc,,,c#',
+  '#cBccicc#ccc>cc#',
+  '################',
+], m => ({
+  '<': (x, y) => { m.warp(x, y, { to: 'gruve1', at: 'ned' }); m.anchor('entry', x + 1, y); return 'c'; },
+  A: (x, y) => { m.npc(x, y, { trainer: 'agent_berg2', dir: 'left', color: '#312e81' }); return 'c'; },
+  B: (x, y) => { m.npc(x, y, { talk: 'savnet2', dir: 'right', color: '#92400e' }); return 'c'; },
+  i: (x, y) => { m.item(x, y, { item: 'trilobitt', flag: 'fossil2' }); return 'c'; },
+  '>': (x, y) => { m.warp(x, y, { to: 'gruve3', at: 'entry' }); m.anchor('ned', x - 1, y); return 'c'; },
+}), { zone: 'berg', zoneTilesOnly: true });
+interior('gruve3', 'Utgravingsbasen', 'berg', [
+  '################',
+  '#<ccccccccccccc#',
+  '#ccc,,ccccc,,cc#',
+  '#cccccAccccccic#',
+  '#ccckkkkkccccRc#',
+  '#cccccBcccccc>c#',
+  '################',
+], m => ({
+  '<': (x, y) => { m.warp(x, y, { to: 'gruve2', at: 'ned' }); m.anchor('entry', x + 1, y); return 'c'; },
+  A: (x, y) => { m.npc(x, y, { trainer: 'admin_berg', dir: 'down', color: '#4c1d95' }); return 'c'; },
+  B: (x, y) => { m.npc(x, y, { talk: 'savnet3', dir: 'up', color: '#92400e' }); return 'c'; },
+  i: (x, y) => { m.item(x, y, { item: 'krystall', flag: 'krystall1' }); return 'c'; },
+  '>': (x, y) => { m.warp(x, y, { to: 'dypgruve', at: 'entry', cond: has('league_cleared'), locked: 'Et dypt sjakt. Bergmennene sier det er for farlig før du har vunnet ligaen.' }); m.anchor('ned', x - 1, y); return 'c'; },
+}), { zone: 'berg', zoneTilesOnly: true });
+interior('dypgruve', 'Den dype gruva', 'berg', [
+  '##############',
+  '#cccccKcccccc#',
+  '#cc,,cccc,,cc#',
+  '#cccccc<ccccc#',
+  '##############',
+], m => ({
+  K: (x, y) => { m.thing(x, y, { talk: 'bergkongen', color: '#44403c', glyph: '♛' }); return 'c'; },
+  '<': (x, y) => { m.warp(x, y, { to: 'gruve3', at: 'ned' }); m.anchor('entry', x, y - 1); return 'c'; },
+}), { zone: 'dypgruve', zoneTilesOnly: true });
+
+// Bergmannsprøven: dytt kassene (malmvogner) inn på sporsløyfene for å åpne porten. Mørkt.
+interior('berg_gym', 'Bergbygget', 'berg', [
+  '###############',
+  '#cccccc#B#cccc#',
+  '#cccccc#g#cccc#',
+  '#ccPccccccccPc#',
+  '#cccOcccccccOc#',
+  '#ccScccccccccc#',
+  '#ccccccDcccccc#',
+  '###############',
+], m => ({
+  P: (x, y) => { m.plate(x, y, { group: 'malm' }); return 'c'; },
+  O: (x, y) => { m.crate(x, y); return 'c'; },
+  g: (x, y) => { m.gate(x, y, { open: S => S.platesDone('malm'), text: 'Porten åpnes når begge malmvognene står på sporsløyfene.', color: '#57534e' }); return 'c'; },
+  S: (x, y) => { m.sign(x, y, 'Bergmannsprøven: Dytt malmvognene opp på de gule sporsløyfene.'); return 'c'; },
+  B: (x, y) => { m.npc(x, y, { trainer: 'gym5', dir: 'down', color: '#78350f' }); return 'c'; },
+  D: (x, y) => { m.warp(x, y, { to: OW, at: 'berg_gym' }); m.anchor('entry', x, y - 1); return 'c'; },
+}), { dark: true });
+
+// ---- Aarhønen ----
+// Konstruksjonsprøven: hent bjelker og legg dem over gapene for å bygge en bro.
+interior('aar_gym', 'Trebyggeriet', 'aarhonen', [
+  '###############',
+  '#....#####B...#',
+  '#.j..vvvvv....#',
+  '#.j..12345....#',
+  '#.j..vvvvv..S.#',
+  '#.j...........#',
+  '#######D#######',
+], m => {
+  let n = 0;
+  const gap = (x, y) => { m.slot(x, y, { item: 'bjelke', group: 'bro', hint: 'Et gap i broen. Her trengs en limtrebjelke.', done: 'Bjelken ligger stødig.' }); return 'f'; };
+  return {
+    j: (x, y) => { m.item(x, y, { item: 'bjelke', flag: 'gymbjelke_' + (n++) }); },
+    1: gap, 2: gap, 3: gap, 4: gap, 5: gap, 6: gap,
+    S: (x, y) => { m.sign(x, y, 'Konstruksjonsprøven: Bygg broen med limtrebjelker. Det trengs fem bjelker – bjelkene til venstre er ikke nok alene, så bruk dem du har i sekken også.'); },
+    B: (x, y) => { m.npc(x, y, { trainer: 'gym6', dir: 'left', color: '#16a34a' }); },
+  };
+}, { exit: 'aar_gym', build: m => { m.item(12, 5, { item: 'bjelke', flag: 'gymbjelke_x' }); } });
+
+// ---- Nabla ----
+// Det teoretiske problemet: portaler og en tyngdekraftsspak som snur hvilke vegger som er «gulv».
+interior('nabla_gym', 'Realfagbygget', 'nabla', [
+  '#################',
+  '#...#....#...#B.#',
+  '#.a.#.d..#.g.#..#',
+  '#...#....#...h..#',
+  '#..L#....#...#..#',
+  '#...b....c...#..#',
+  '#.S.#..e.#.f.#..#',
+  '########D########',
+], m => ({
+  a: (x, y) => { m.portal(x, y, { pair: 'A' }); }, d: (x, y) => { m.portal(x, y, { pair: 'A' }); },
+  e: (x, y) => { m.portal(x, y, { pair: 'B' }); }, g: (x, y) => { m.portal(x, y, { pair: 'B' }); },
+  f: (x, y) => { m.portal(x, y, { pair: 'C' }); },
+  L: (x, y) => { m.lever(x, y, { group: 'grav', text: on => on ? 'Tyngdekraften snur! Noe flytter seg i rommet.' : 'Tyngdekraften er normal igjen.' }); },
+  b: (x, y) => { m.gate(x, y, { open: S => !S.sw('grav'), text: 'En vegg som bare er gulv når tyngdekraften er normal.', color: '#9d174d' }); },
+  c: (x, y) => { m.gate(x, y, { open: S => S.sw('grav'), text: 'En vegg som bare er gulv når tyngdekraften er snudd.', color: '#9d174d' }); },
+  h: (x, y) => { m.gate(x, y, { open: S => !S.sw('grav'), text: 'Kraftfeltet er aktivt mens tyngdekraften er snudd.', color: '#9d174d' }); },
+  S: (x, y) => { m.sign(x, y, 'Det teoretiske problemet: Portaler med samme farge henger sammen. Spaken snur tyngdekraften – og dermed hvilke vegger du kan gå gjennom.'); },
+  B: (x, y) => { m.npc(x, y, { trainer: 'gym7', dir: 'down', color: '#ec4899' }); },
+}), { exit: 'nabla_gym' });
+interior('akselerator', 'Partikkelakseleratoren', 'nabla', [
+  '##############',
+  '#vvvvvvvvvvvv#',
+  '#vpppppppppSv#',
+  '#vpvvvvvvvvpv#',
+  '#,pppppppppp,#',
+  '#,,,,,,D,,,,,#',
+  '##############',
+], m => ({
+  S: (x, y) => { m.thing(x, y, { talk: 'singulariteten', color: '#111827', glyph: '●' }); return 'p'; },
+}), { exit: 'akselerator', zone: 'akselerator', zoneTilesOnly: true });
+
+// ---- Abakus ----
+interior('serverrom', 'Serverrommet', 'abakus', [
+  '################',
+  '#kkkk.kkkk.kkkk#',
+  '#..............#',
+  '#.A...1...2..B.#',
+  '#..............#',
+  '#kkkk.kkkk.3kkk#',
+  '#.......S......#',
+  '#######D########',
+], m => ({
+  A: (x, y) => { m.npc(x, y, { trainer: 'agent_ab', dir: 'right', color: '#312e81' }); },
+  B: (x, y) => { m.npc(x, y, { trainer: 'agent_ab2', dir: 'left', color: '#312e81' }); },
+  1: (x, y) => { m.node(x, y, { group: 'srv', n: 0, label: 'DB' }); },
+  2: (x, y) => { m.node(x, y, { group: 'srv', n: 1, label: 'API' }); },
+  3: (x, y) => { m.node(x, y, { group: 'srv', n: 2, label: 'WEB' }); return 'k'; },
+  S: (x, y) => { m.thing(x, y, { talk: 'serverlogg', color: '#0e7490', glyph: '▤' }); },
+}), { exit: 'serverrom' });
+// Debugging: start tjenestene i riktig avhengighetsrekkefølge (hint på skjermen)
+interior('abakus_gym', 'Datasalen', 'abakus', [
+  '###############',
+  '#.....#B#.....#',
+  '#.....#g#.....#',
+  '#.a...b...c...#',
+  '#.............#',
+  '#...d.....e...#',
+  '#.......S.....#',
+  '#######D#######',
+], m => ({
+  a: (x, y) => { m.node(x, y, { group: 'dbg', n: 3, label: 'UI' }); },
+  b: (x, y) => { m.node(x, y, { group: 'dbg', n: 0, label: 'NET' }); },
+  c: (x, y) => { m.node(x, y, { group: 'dbg', n: 2, label: 'API' }); },
+  d: (x, y) => { m.node(x, y, { group: 'dbg', n: 1, label: 'DB' }); },
+  e: (x, y) => { m.node(x, y, { group: 'dbg', n: 4, label: 'LOG' }); },
+  g: (x, y) => { m.gate(x, y, { open: S => S.seqDone('dbg'), text: 'Døra er låst av et system som ikke starter.', color: '#0e7490' }); },
+  S: (x, y) => { m.thing(x, y, { talk: 'debug_hint', color: '#0e7490', glyph: '▤' }); },
+  B: (x, y) => { m.npc(x, y, { trainer: 'gym8', dir: 'down', color: '#0ea5e9' }); },
+}), { exit: 'abakus_gym' });
+interior('kjerne', 'Kjernen', 'abakus', [
+  '############',
+  '#kkkkKkkkkk#',
+  '#..........#',
+  '#,,,,..,,,,#',
+  '#####D######',
+], m => ({
+  K: (x, y) => { m.thing(x, y, { talk: 'kjerne0', color: '#0ea5e9', glyph: '◆' }); },
+}), { exit: 'kjerne', zone: 'kjerne', zoneTilesOnly: true });
+
+// ---- Moholt ----
+interior('ntnui', 'NTNUI-hallen', 'moholt', [
+  '##############',
+  '#.....4......#',
+  '#............#',
+  '#..1.....3...#',
+  '#.....2......#',
+  '#............#',
+  '######D#######',
+], m => ({
+  1: (x, y) => { m.npc(x, y, { trainer: 'ntnui1', dir: 'down', sight: false, color: '#16a34a' }); },
+  2: (x, y) => { m.npc(x, y, { trainer: 'ntnui2', dir: 'down', sight: false, color: '#0ea5e9', cond: has('beaten_ntnui1') }); },
+  3: (x, y) => { m.npc(x, y, { trainer: 'ntnui3', dir: 'down', sight: false, color: '#a16207', cond: has('beaten_ntnui2') }); },
+  4: (x, y) => { m.npc(x, y, { trainer: 'ntnui4', dir: 'down', sight: false, color: '#dc2626', cond: has('beaten_ntnui3') }); },
+}), { exit: 'ntnui' });
+interior('moholt_hybel', 'Hybelblokka på Moholt', 'moholt', [
+  '###########',
+  '#k.k...k.k#',
+  '#..H....R.#',
+  '#.........#',
+  '#####D#####',
+], m => ({
+  H: (x, y) => { m.npc(x, y, { talk: 'moholt_hybelnabo', dir: 'down', color: '#78716c' }); },
+  R: (x, y) => { m.npc(x, y, { talk: 'rival_moholt', dir: 'left', color: '#dc2626' }); },
+}), { exit: 'moholt_hybel' });
+
+// ---- Dragvolls hovedbase ----
+interior('base1', 'Biblioteket – inngang', 'dragvoll', [
+  '################',
+  '#kk.kk.kk.kk.>.#',
+  '#..............#',
+  '#.A......k..B..#',
+  '#..............#',
+  '#mmmmm....mmmmm#',
+  '#######D########',
+], m => ({
+  A: (x, y) => { m.npc(x, y, { trainer: 'base_agent', dir: 'right', color: '#312e81' }); },
+  B: (x, y) => { m.npc(x, y, { talk: 'base_hjelper', dir: 'left', color: '#a78bfa' }); },
+  '>': (x, y) => { m.warp(x, y, { to: 'base2', at: 'entry' }); m.anchor('ned', x, y + 1); },
+}), { exit: 'base', zone: 'base', zoneTilesOnly: true, dark: true });
+interior('base2', 'Kjelleren', 'dragvoll', [
+  '################',
+  '#<..#.....#....#',
+  '#...#..A..#..M>#',
+  '#...O.....O....#',
+  '#...#.....#....#',
+  '#mmm#mmmmm#mmmm#',
+  '################',
+], m => ({
+  '<': (x, y) => { m.warp(x, y, { to: 'base1', at: 'ned' }); m.anchor('entry', x + 1, y); },
+  A: (x, y) => { m.npc(x, y, { trainer: 'base_phil', dir: 'down', color: '#581c87' }); },
+  '>': (x, y) => { m.warp(x, y, { to: 'base3', at: 'entry' }); m.anchor('ned', x, y + 1); },
+}), { zone: 'base', zoneTilesOnly: true, dark: true });
+interior('base3', 'Laboratoriet', 'dragvoll', [
+  '################',
+  '#<....#E#......#',
+  '#.....#.#..A...#',
+  '#..k..#U#......#',
+  '#.....#.#..k...#',
+  '#.....R....T..>#',
+  '################',
+], m => ({
+  '<': (x, y) => { m.warp(x, y, { to: 'base2', at: 'ned' }); m.anchor('entry', x + 1, y); },
+  A: (x, y) => { m.npc(x, y, { trainer: 'base_lab', dir: 'down', color: '#3b0764' }); },
+  T: (x, y) => { m.thing(x, y, { talk: 'base_energikilde', color: '#facc15', glyph: '✦' }); },
+  '>': (x, y) => { m.warp(x, y, { to: 'base4', at: 'entry' }); m.anchor('ned', x - 1, y); },
+}), { zone: 'base', zoneTilesOnly: true, dark: true });
+interior('base4', 'Serverrommet', 'dragvoll', [
+  '################',
+  '#<..kk..kk..kk.#',
+  '#..............#',
+  '#..B......A....#',
+  '#..............#',
+  '#kkkk.kkkk.X..>#',
+  '################',
+], m => ({
+  '<': (x, y) => { m.warp(x, y, { to: 'base3', at: 'ned' }); m.anchor('entry', x + 1, y); },
+  A: (x, y) => { m.npc(x, y, { trainer: 'admin_base', dir: 'down', color: '#4c1d95' }); },
+  B: (x, y) => { m.npc(x, y, { trainer: 'base_master', dir: 'right', color: '#312e81' }); },
+  '>': (x, y) => { m.warp(x, y, { to: 'base5', at: 'entry', cond: S => S.flag('beaten_admin_base'), locked: 'Administratoren sperrer veien til kontrollrommet.' }); m.anchor('ned', x - 1, y); },
+}), { dark: true });
+interior('base5', 'Kontrollrommet', 'dragvoll', [
+  '##############',
+  '#kk..EXM..kkk#',
+  '#.....L......#',
+  '#............#',
+  '#<...........#',
+  '##############',
+], m => ({
+  '<': (x, y) => { m.warp(x, y, { to: 'base4', at: 'ned' }); m.anchor('entry', x + 1, y); },
+  E: 'k', X: 'k', M: 'k',
+  L: (x, y) => { m.npc(x, y, { talk: 'leder', dir: 'down', color: '#1e1b4b', cond: S => !S.flag('dragvoll_cleared') }); m.sign(x, y + 2, 'Exmatrikulatoren er slått av. Kontrollrommet er tomt.'); },
+}), { dark: true });
+interior('bibkrypt', 'Under det gamle biblioteket', 'dragvoll', [
+  '##############',
+  '#mmmmmEmmmmmm#',
+  '#mmm,,,,,,mmm#',
+  '#xxxxxxxxxxxx#',
+  '######D#######',
+], m => ({
+  E: (x, y) => { m.thing(x, y, { talk: 'eksistensia', color: '#1e1b4b', glyph: '◐' }); return 'm'; },
+}), { exit: 'bibkrypt', zone: 'base', zoneTilesOnly: true, dark: true });
+
+// ---- Stripa (Victory Road): rett strekning med stands og trenere, ender i Hovedbygningen ----
+defineMap('stripa', {
+  name: 'Stripa', w: 64, h: 8, base: 'T', region: 'glos', noWild: true,
+  build(m) {
+    m.fill(0, 2, 64, 4, '_');
+    m.warp(0, 3, { to: OW, at: 'stripa' }); m.warp(0, 4, { to: OW, at: 'stripa' }); m.anchor('entry', 1, 3);
+    const stands = [['str_merch', 'Merch'], ['str_project', 'Prosjekt'], ['str_bedpres', 'Bedpres'], ['str_sommer', 'Sommerjobb'],
+      ['str_nito', 'NITO'], ['str_tekna', 'Tekna'], ['str_offshore', 'Offshore'], ['str_consult', 'Konsulent'], ['str_med', 'Øya'], ['str_dnv', 'DNV']];
+    stands.forEach(([tr, text], i) => {
+      const x = 4 + i * 5, top = i % 2 === 0;
+      m.fill(x, top ? 1 : 6, 4, 1, 'K'); m.label(x, top ? 1 : 6, 4, text);
+      m.npc(x + 2, top ? 2 : 5, { trainer: tr, dir: top ? 'down' : 'up', color: '#be185d' });
+    });
+    m.building(58, 0, 4, 2, 'RAPIDO', { key: 'rapido_stripa', event: 'rapido' }, '#fecaca');
+    m.npc(55, 4, { trainer: 'str_ntnui', dir: 'left', color: '#16a34a' });
+    m.npc(59, 4, { trainer: 'rival_stripa', dir: 'left', color: '#dc2626', sight: true });
+    const toLeague = { to: 'hovedbygningen', at: 'entry', cond: S => S.flag('beaten_rival_stripa'), locked: 'Rivalen din står i veien: «Ikke så fort! Én kamp til før Hovedbygningen.»' };
+    m.warp(63, 3, toLeague); m.warp(63, 4, toLeague);
+    m.anchor('slutt', 62, 3);
+  },
+});
+
+// ---- Hovedbygningen: Siving-ligaen ----
+// Rommene åpnes etter hverandre i én kampserie. Taper du, sendes du tilbake til RAPIDO i lobbyen og serien starter på nytt.
+interior('hovedbygningen', 'Hovedbygningen', 'glos', [
+  '#########################',
+  '#....#....#....#....#..H#',
+  '#.1..#.2..#.3..#.4..#.R.#',
+  '#....#....#....#....#...#',
+  '#....a....b....c....d...#',
+  '#....#....#....#....#...#',
+  '#.Q..#....#....#....#.Z.#',
+  '#...W#....#....#....#...#',
+  '##D######################',
+], m => ({
+  1: (x, y) => { m.npc(x, y, { talk: 'liga_e1', dir: 'down', color: '#ec4899' }); },
+  2: (x, y) => { m.npc(x, y, { talk: 'liga_e2', dir: 'down', color: '#facc15' }); },
+  3: (x, y) => { m.npc(x, y, { talk: 'liga_e3', dir: 'down', color: '#94a3b8' }); },
+  4: (x, y) => { m.npc(x, y, { talk: 'liga_e4', dir: 'down', color: '#f97316' }); },
+  R: (x, y) => { m.npc(x, y, { talk: 'liga_rektor', dir: 'down', color: '#fde68a' }); },
+  H: (x, y) => { m.thing(x, y, { talk: 'hall_of_fame', color: '#c2a14a', glyph: '★' }); },
+  Z: (x, y) => { m.npc(x, y, { talk: 'postgame_hoved', dir: 'up', color: '#c2a14a', cond: has('league_cleared') }); },
+  Q: (x, y) => { m.building(x, y, 1, 1, '', { key: 'rapido_liga', event: 'rapido' }); m.label(x - 1, y, 3, 'RAPIDO'); },
+  W: (x, y) => { m.sign(x, y, 'Siving-ligaen under Bedriftsdagen. Fire eliteprofessorer og Rektor, uten pause mellom rommene. RAPIDO-disken er her i lobbyen.'); },
+  a: (x, y) => { m.gate(x, y, { open: S => S.flag('liga_1'), text: 'Matematikkprofessoren må slås først.', color: '#be185d' }); },
+  b: (x, y) => { m.gate(x, y, { open: S => S.flag('liga_2'), text: 'Fysikkprofessoren må slås først.', color: '#a16207' }); },
+  c: (x, y) => { m.gate(x, y, { open: S => S.flag('liga_3'), text: 'Mekanikkprofessoren må slås først.', color: '#475569' }); },
+  d: (x, y) => { m.gate(x, y, { open: S => S.flag('liga_4'), text: 'Termodynamikkprofessoren må slås først.', color: '#c2410c' }); },
+  D: (x, y) => { m.warp(x, y, { to: 'stripa', at: 'slutt' }); m.anchor('entry', x, y - 1); },
+}));
+
+// ---- Sluppen: Eksamenshuset (skjult endgame) ----
+interior('sluppen', 'Eksamenshuset på Sluppen', 'sluppen', [
+  '##############################',
+  '#..........#....a....#..b....#',
+  '#.R..K.....#..p.p.p..#.O.P.O.#',
+  '#..........#vvpvvvp..#.......#',
+  '#....V.....1..pvpvp..2..P....#',
+  '#..........#..p.....A#.....B.#',
+  '#####3######################4#',
+  '#.......C...#....D......E....#',
+  '#..x.y.z....#..q.r.s.t.......#',
+  '#...........5..............6.#',
+  '#.......S...#.......L...F....#',
+  '##############################',
+], m => ({
+  R: (x, y) => { m.building(x, y, 1, 1, '', { key: 'rapido_sluppen', event: 'rapido' }); m.label(x - 1, y - 1, 3, 'RAPIDO'); },
+  K: (x, y) => { m.building(x, y, 1, 1, '', { key: 'kiosk_sluppen', event: 'shop', shop: 'glos' }); m.label(x - 1, y - 1, 3, 'Kiosk'); },
+  V: (x, y) => { m.npc(x, y, { trainer: 'sluppen_vakt', dir: 'right', color: '#475569' }); },
+  S: (x, y) => { m.npc(x, y, { talk: 'sluppen_ut', dir: 'up', color: '#16a34a' }); },
+  // Del A: matematikk – sveveplattformer (Gravitasjon) og mønsteret
+  a: (x, y) => { m.sign(x, y, 'Del A: Matematikk. Følg mønsteret over tomrommet. Sveveplattformene krever Gravitasjon.'); },
+  A: (x, y) => { m.npc(x, y, { trainer: 'sluppen_math', dir: 'up', color: '#ec4899' }); },
+  1: (x, y) => { m.gate(x, y, { open: S => S.flag('beaten_sluppen_vakt'), text: 'Eksamensvakten må sjekke eksamensbeviset ditt først.', color: '#475569' }); },
+  // Del B: mekanikk – dytt blokkene på plass
+  b: (x, y) => { m.sign(x, y, 'Del B: Mekanikk. Summen av kreftene skal være null: dytt blokkene opp på de gule feltene.'); },
+  O: (x, y) => { m.crate(x, y); },
+  P: (x, y) => { m.plate(x, y, { group: 'statikk' }); },
+  B: (x, y) => { m.npc(x, y, { trainer: 'sluppen_mech', dir: 'left', color: '#94a3b8' }); },
+  2: (x, y) => { m.gate(x, y, { open: S => S.flag('beaten_sluppen_math'), text: 'Del A må være besvart først.', color: '#be185d' }); },
+  4: (x, y) => { m.gate(x, y, { open: S => S.platesDone('statikk') && S.flag('beaten_sluppen_mech'), text: 'Del B er ikke ferdig. Blokkene må på plass og oppgaven besvares.', color: '#475569' }); },
+  // Del C: termo og kjemi – ventilkombinasjon
+  C: (x, y) => { m.sign(x, y, 'Del C: Termo og kjemi. Varmeveksleren trenger varm inn (X) og kald inn (Z), men bypass (Y) må være stengt.'); },
+  x: (x, y) => { m.lever(x, y, { group: 'tX', text: on => `Ventil X ${on ? 'åpen' : 'lukket'}.` }); },
+  y: (x, y) => { m.lever(x, y, { group: 'tY', text: on => `Ventil Y ${on ? 'åpen' : 'lukket'}.` }); },
+  z: (x, y) => { m.lever(x, y, { group: 'tZ', text: on => `Ventil Z ${on ? 'åpen' : 'lukket'}.` }); },
+  3: (x, y) => { m.gate(x, y, { open: S => S.flag('beaten_sluppen_thermo'), text: '...', color: '#c2410c' }); return '#'; },
+  5: (x, y) => { m.gate(x, y, { open: S => S.sw('tX') && !S.sw('tY') && S.sw('tZ') && S.flag('beaten_sluppen_thermo'), text: 'Del C er ikke ferdig. Riktig ventilkombinasjon og besvart oppgave trengs.', color: '#c2410c' }); },
+  // Del D: fysikk og elektro – nodene i riktig rekkefølge (spenningskilde → bryter → last → jord)
+  D: (x, y) => { m.sign(x, y, 'Del D: Fysikk og elektro. Følg strømmen: kilde, bryter, last, jord.'); },
+  q: (x, y) => { m.node(x, y, { group: 'krets', n: 2, label: 'L' }); },
+  r: (x, y) => { m.node(x, y, { group: 'krets', n: 0, label: 'V' }); },
+  s: (x, y) => { m.node(x, y, { group: 'krets', n: 3, label: '⏚' }); },
+  t: (x, y) => { m.node(x, y, { group: 'krets', n: 1, label: 'S' }); },
+  6: (x, y) => { m.gate(x, y, { open: S => S.seqDone('krets') && S.flag('beaten_sluppen_electro'), text: 'Del D er ikke ferdig. Kretsen må lukkes og oppgaven besvares.', color: '#a16207' }); },
+  L: (x, y) => { m.npc(x, y, { trainer: 'sluppen_electro', dir: 'up', color: '#facc15' }); },
+  E: (x, y) => { m.npc(x, y, { trainer: 'sluppen_thermo', dir: 'down', color: '#f97316' }); },
+  F: (x, y) => { m.npc(x, y, { talk: 'eksamen', dir: 'up', color: '#111827' }); },
+}), { zone: 'sluppen', zoneTilesOnly: true, build: m => { m.anchor('entry', 3, 4); } });
+
+// =====================================================================
+// Dialogbibelens ekstra trenere, NPC-er og sideoppdrag (lagt oppå kartene over)
+// =====================================================================
+const addToMap = (id, fn) => { MAP_DEFS[id].build = (orig => m => { orig(m); fn(m); })(MAP_DEFS[id].build); };
+const badge = n => () => game.save.medals.includes('gym' + n);
+
+addToMap(OW, m => {
+  const T = (x, y, trainer, dir, color, extra = {}) => m.npc(x, y, Object.assign({ trainer, dir, color }, extra));
+  const N = (x, y, talk, dir, color, extra = {}) => m.npc(x, y, Object.assign({ talk, dir, color }, extra));
+  // Mannhullet / Tyholt / Solsiden / Øya
+  N(66, 24, 'man_taakelur_amb', 'right', '#1e3a8a');
+  N(85, 17, 'marina', 'left', '#0369a1');
+  T(58, 22, 'sol_trener', 'left', '#0f766e', { sight: false, optional: true });
+  N(48, 21, 'sol_havn', 'right', '#64748b');
+  // HC
+  T(70, 48, 'hc_bio', 'right', '#16a34a'); T(84, 47, 'hc_material', 'left', '#94a3b8');
+  T(73, 42, 'hc_hms', 'down', '#f5f5f4'); T(79, 44, 'hc_thermo', 'left', '#f97316'); T(82, 50, 'hc_racer', 'up', '#a855f7');
+  T(72, 52, 'rival_hc', 'down', '#dc2626', { cond: badge(2) });
+  // Smørekoppen
+  T(72, 62, 'sm_sim', 'right', '#475569'); T(87, 66, 'sm_racing', 'left', '#334155'); T(76, 61, 'sm_thermal', 'down', '#b45309');
+  // Omega
+  T(83, 90, 'omega_sign', 'left', '#eab308'); T(73, 90, 'omega_scope', 'right', '#ca8a04');
+  // Berg
+  T(52, 84, 'berg_fossil', 'down', '#a16207'); T(64, 90, 'berg_geo', 'left', '#78350f');
+  T(50, 92, 'berg_field', 'right', '#92400e'); T(60, 84, 'berg_hammer', 'down', '#57534e');
+  m.item(50, 83, { item: 'etikett', flag: 'side_etikett', cond: has('side_fossil_label') });
+  T(45, 85, 'rival_berg', 'left', '#dc2626', { cond: badge(5) });
+  // Aarhønen
+  T(31, 84, 'aar_env', 'right', '#16a34a'); T(40, 91, 'aar_wood', 'left', '#65a30d'); T(38, 85, 'aar_bridge_npc', 'left', '#a16207');
+  // Nabla
+  T(26, 62, 'nabla_proof', 'right', '#ec4899'); T(40, 63, 'nabla_phys', 'left', '#db2777');
+  T(28, 67, 'nabla_quant', 'down', '#be185d'); T(37, 67, 'nabla_num', 'left', '#9d174d');
+  T(25, 73, 'nabla_units', 'right', '#f472b6'); T(39, 73, 'nabla_rel', 'left', '#f9a8d4');
+  N(30, 62, 'nabla_forsker', 'down', '#f8fafc');
+  T(25, 63, 'rival_nabla', 'left', '#dc2626', { cond: badge(7) });
+  // Abakus
+  T(6, 61, 'abak_git', 'down', '#ef4444'); T(16, 62, 'abak_lan', 'left', '#dc2626'); T(4, 68, 'abak_algo', 'right', '#f87171');
+  T(11, 67, 'abak_ai', 'down', '#b91c1c'); T(18, 73, 'abak_front', 'left', '#fca5a5'); T(14, 67, 'abak_backend', 'up', '#991b1b');
+  N(8, 62, 'abak_nettverk', 'down', '#0e7490');
+  // Dragvoll
+  T(98, 70, 'drag_socio', 'right', '#7e22ce'); T(118, 66, 'drag_source', 'left', '#6d28d9');
+  T(96, 78, 'drag_master', 'down', '#581c87'); T(115, 80, 'drag_political', 'left', '#7c3aed');
+  T(103, 93, 'drag_library', 'up', '#4c1d95');
+  for (let x = 100; x <= 103; x++) m.event(x, 56, { id: 'drag_outer_intro', once: true });
+  // Bakklandet: sikker gangvei (Konstruksjon) og ambient
+  N(50, 41, 'bakk_bybro', 'up', '#a16207'); N(57, 47, 'bakk_kafe', 'left', '#92400e'); N(60, 50, 'bakk_fisker', 'right', '#0369a1');
+  // Samfundet / Nidaros / Munkholmen (ambient)
+  N(25, 50, 'nid_guide', 'up', '#e9d5ff'); N(34, 22, 'nid_guide', 'left', '#e9d5ff');
+  // Moholt
+  N(108, 48, 'moholt_amb', 'left', '#78716c');
+  // Gløshaugen: ligavert ved Stripa
+  N(60, 70, 'stripa_vakt', 'left', '#475569');
+});
+
+addToMap('skipslogen', m => { m.item(9, 4, { item: 'kalender', flag: 'side_kalender', cond: has('side_tisk_calendar') }); });
+addToMap('verksted', m => { m.item(2, 4, { item: 'programark', flag: 'side_programark', cond: has('side_bjoerk') }); });
+addToMap('fossillab', m => { m.item(9, 3, { item: 'blaadress', flag: 'side_blaadress', cond: has('side_blue_suit') }); });
+addToMap('moholt_hybel', m => { m.item(8, 3, { item: 'nokkelbrikke', flag: 'side_nokkel', cond: has('side_moholt_keys') }); });
+addToMap('tarnet_topp', m => { m.thing(10, 1, { talk: 'tarn_maaling', color: '#22d3ee', glyph: '⌁' }); m.npc(2, 5, { talk: 'tarn_gjest', dir: 'right', color: '#f8fafc' }); });
+addToMap('tarnet', m => { m.npc(2, 3, { talk: 'tarn_omega', dir: 'right', color: '#eab308' }); m.npc(8, 2, { talk: 'tarn_turist', dir: 'left', color: '#94a3b8' }); });
+addToMap('stolavs', m => { m.npc(4, 3, { trainer: 'med_student', dir: 'down', color: '#fde047', sight: false, optional: true }); });
+addToMap('laven', m => { m.npc(9, 2, { talk: 'laven_npc', dir: 'down', color: '#0369a1' }); });
+addToMap('munkholmen', m => { m.npc(12, 4, { talk: 'munk_baat', dir: 'up', color: '#78350f' }); });
+addToMap('krypt', m => { m.npc(13, 5, { talk: 'nid_forsker', dir: 'left', color: '#d6a16b' }); m.npc(3, 5, { trainer: 'krypt_boss', dir: 'up', color: '#44403c', cond: has('league_cleared') }); });
+addToMap('ntnui', m => { m.npc(11, 1, { talk: 'ntnui_trener', dir: 'down', color: '#16a34a' }); });
+addToMap('samfundet', m => { m.npc(9, 3, { trainer: 'uka', dir: 'down', color: '#f59e0b', sight: false, optional: true, cond: () => game.save.flags.uka_aktiv }); m.npc(5, 6, { talk: 'off_med_4', dir: 'up', color: '#334155', cond: has('league_cleared') }); });
+addToMap('sluppen', m => { m.npc(7, 4, { talk: 'sluppen_stud', dir: 'down', color: '#64748b' }); });

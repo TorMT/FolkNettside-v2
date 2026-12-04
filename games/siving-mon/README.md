@@ -1,108 +1,85 @@
 # Siving-Mon
 
-Et monster-samlespill om NTNUs linjeforeninger, laget for gøy. Ren HTML/JS uten byggesteg; kjører fra
-`games/siving-mon/index.html` på GitHub Pages. Backenden (kontoer, skylagring, leaderboard, bytte, PvP)
-er `server/ntnu-v2-api/sivingmon.php` på folk.ntnu.no.
+Et monster-samlespill om NTNUs linjeforeninger, laget for gøy av og for en vennegjeng. Ren HTML/JS uten byggesteg;
+kjører fra `games/siving-mon/index.html` på GitHub Pages. Spillet kan spilles helt uten nett (lagring i nettleseren).
+Kontoer, skylagring, leaderboard, bytte, PvP og turneringer går via `server/ntnu-v2-api/sivingmon.php` på folk.ntnu.no,
+og er bare på når `data/service-endpoints.json` sier `sivingMon.enabled: true`.
+
+Fasit for innholdet er *Historiebibelen v2.0* (progresjon, byer, typer, feltangrep, gjenstander, postgame) og
+*Dialogbibelen v1.0* (all tekst). Når de to er uenige med koden, er det koden som skal endres.
 
 ## Filer
 
+Skriptene lastes i denne rekkefølgen (se `index.html`). Innhold og motor er skilt fra hverandre.
+
 | Fil | Innhold | Hvem endrer |
 | --- | --- | --- |
-| `js/data.js` | Typer, typekart, angrep, arter, ville monstre, trenere, liga | **Innhold – endre fritt** |
-| `js/world.js` | Kartet (`TOWNS`, `town()`, `building()`, `npc()`, `sign()`, `gate()`, `zone()`), synsfelt for trenere og plassholder-tegning | Innhold + litt motor |
-| `js/battle.js` | Stats, XP, utvikling, skadeformel, AI, kampflyt | Motor |
-| `js/game.js` | Spill-løkke, dører, menyer, lagring/synk, bytte, PvP | Motor |
-| `js/ui.js` | Dialogboks, valg, paneler, tastatur | Motor |
-| `js/api.js`, `js/config.js` | Kall mot backenden, og hvilken adresse som godtas | Motor |
+| `js/data/types-moves.js` | 11 typer, typekart, angrep, angrepspuljer | Innhold |
+| `js/data/species.js` | 129 arter (`DEX` per type), startere, rivalens motstarter, legendariske | Innhold |
+| `js/data/items.js` | Gjenstander, Formelark, kiosker, feltangrep, RAPIDO, ranger | Innhold |
+| `js/data/trainers.js` | Alle trenere (ID-ene følger dialogbibelen), ville monstre per sone, rematch og Bedriftsligaen | Innhold |
+| `js/data/dialogue.js` | **All tekst**: `D` (trenere/NPC-er), `SCENES` (historiescener), `RANDOM_EVENTS`, RAPIDO/Sit/systemreplikker | Innhold – endre fritt |
+| `js/world.js` | Kartmotor: fliser, byggeverktøy (`m.npc`, `m.gate`, …), synsfelt, tegning | Motor |
+| `js/data/maps.js` | Trondheim (oververden) og alle interiører, bussholdeplasser, ekstra trenere/NPC-er nederst | Innhold |
+| `js/data/story.js` | `EVENTS`: rekkefølge, flagg og belønninger for hele historien, og `nextGoal()` | Innhold + logikk |
+| `js/battle.js` | Stats, XP, utvikling, skade, status, AI, kampflyt, «Fem minutter igjen» | Motor |
+| `js/game.js` | Løkke, bevegelse, dialog-renderer, tilfeldige hendelser, menyer, lagring/synk, nettfunksjoner | Motor |
+| `js/ui.js`, `js/api.js`, `js/config.js` | Dialogboks/paneler, kall mot backenden, godkjent adresse | Motor |
 
-## Verdenen
+## Historien i korte trekk
 
-Åtte linjeforeningsbyer i spillrekkefølge, hver med sin type, en prøve (gym) knyttet til faget, et DNV-kontor
-(helbreder) og en SiT-kiosk (butikk):
+Prolog på Tyholt (hybel → Barsling → havbassenget på Marinteknisk senter → starter + opplæringskamp → rival →
+RAPIDO og Sit-kiosk → fangstopplæring). Deretter åtte byer i fast rekkefølge, hver med et oppdrag (med et spor
+etter Team Dragvoll), en faglig gåte-prøve, 7,5 studiepoeng, en medalje og et feltangrep:
 
-| # | By | Type | Prøve (gym) | Merke |
-| --- | --- | --- | --- | --- |
-| 1 | Mannhullet (start, Tyholt) | Hav | Modellforsøk i Havbassenget | Bølgemerket |
-| 2 | HC | Kjemi | Labeksamen | Erlenmeyermerket |
-| 3 | Smørekoppen | Stål | Verkstedkurset | Tannhjulmerket |
-| 4 | Omega | Strøm | Høyspenningslaben | Lynmerket |
-| 5 | Berg | Berg | Feltkurset | Geologhammermerket |
-| 6 | Aarhønen | Tre | Trebyggerverkstedet | Limtremerket |
-| 7 | Abakus | Data | Hackathon | Kompilertmerket |
-| 8 | Janus | Kapital | Casekonkurransen | Businesscasemerket |
+| # | By | Type | Oppdrag | Prøve | Medalje → feltangrep |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Mannhullet | Hav | Det savnede modellskipet (Båthuset) | Sluser i Havbassenget | Havmedaljen → Fremdrift |
+| 2 | HC | Gift | Reaktoren: tre reagenser + kjelleren | Ventiler i Hovedlaboratoriet | Reaktormedaljen → Etsing |
+| 3 | Smørekoppen | Stål | Produksjonslinjen går amok | Tannhjul i drivverket | Tannhjulsmedaljen → Moment |
+| 4 | Omega | Strøm | Blackout: tre transformatorstasjoner | Serie/parallell-lamper | Spenningsmedaljen → Induksjon |
+| 5 | Berg | Stein | Savnede feltstudenter i gruva | Malmvogner på sporsløyfer (mørkt) | Mineralmedaljen → Boring |
+| 6 | Aarhønen | Plante | Den kollapsede broen | Bjelker over gapene | Konstruksjonsmedaljen → Konstruksjon |
+| 7 | Nabla | Psykisk | Den umulige likningen (tre målinger) | Portaler og tyngdekraft | Nablamedaljen → Gravitasjon |
+| 8 | Abakus | Digital | Systemfeil i serverrommet | Oppstartsrekkefølge | Algoritmemedaljen → Overstyring |
 
-Deretter kommer Dragvoll (Mørk), Stripa (en rett strekning med stands og trenere) og Gløshaugen, der ligaen er
-Hovedbygningen med Studieveilederen, Eksamenskontoret, Dekanen og til slutt Rektor. Nivåene stiger jevnt: rute 1 er
-nivå 4–8, rute 7 er nivå 29–34, Dragvoll 32–38 og Hovedplenen 38–45.
+Så Team Dragvolls hovedbase under biblioteket (fem etasjer, alle feltangrepene, «Den evige masterstudenten»,
+`dragvoll_cleared`), Stripa (stands og rivalen), Siving-ligaen i Hovedbygningen (fire eliteprofessorer og Rektor med
+NTH-Titan lv 78, Hall of Fame, rulletekst) og til slutt Eksamenshuset på Sluppen (Del A–D og superbossen Eksamen,
+karakter A–E). Postgame: Masteroppgaven (legendariske), Kontinuasjonssesongen (rematch lv 75–90), Bedriftsligaen
+(lv 85–100), Titanens prøve og Samfundet-cupen.
 
-## Feltangrep (som HM-er)
+Feltangrep krever medaljen **og** et monster av riktig type i laget; de bruker ingen angrepsplass. Testene sjekker
+at hver type kan fanges før hinderet den trengs for.
 
-`FIELD_MOVES` i `data.js`. Et feltangrep kan brukes når spilleren har merket **og** en Siving-Mon av riktig type
-på laget. Da må man fange flere typer for å komme videre.
+## Legge til innhold
 
-| Feltangrep | Merke | Type | Hinder i `world.js` |
-| --- | --- | --- | --- |
-| Seile | Bølgemerket | Hav | `~` vann (elva på rute 7, havet ved Mannhullet med egne arter) |
-| Motorsag | Tannhjulmerket | Stål | `t` småtrær (rute 4) |
-| Lys | Lynmerket | Strøm | mørket på Dragvoll |
-| Sprenge | Geologhammermerket | Berg | `R` steinblokker (rute 6) |
+Alle regler testes i `tests/games-page.test.mjs` (`npm test`): at alle referanser finnes, at dialogen har riktig
+format og kjente tokens, at hvert hinder har et monster som kan fanges før det, og at historien kan fullføres steg for
+steg uten at noe nås for tidlig.
 
-Ryddede hindre lagres i `save.cleared`. Nytt hinder: en flis i `TILES` med `field: 'id'`, og plasser den med `fill()`.
+- **Ny replikk for en trener:** `D.<trener-ID> = { pre_battle: [...], win: [...], loss: [...], repeat: [...], postgame: [...] }`
+  i `dialogue.js`. En replikk er `'tekst'` (sies av treneren) eller `['Taler', 'tekst']`. Flere varianter som velges
+  tilfeldig: en liste med lister, f.eks. `repeat: [['variant 1'], ['variant 2']]`. Tokens: `{player}`, `{rival}`,
+  `{starter}`, `{badges}`, `{credits}`, `{grade}`, `{mon}`, `{fieldMove}`. Hold hver tekstboks under ~120 tegn.
+- **Ny trener:** legg til i `TRAINERS` (`team: [['Art', level]]`), plasser den i `maps.js` (nederst: `T(x, y, 'id', 'retning', 'farge')`),
+  og skriv dialogen i `D`. `optional: true` gjør at spilleren kan avslå kampen; `sight: false` slår av synsfeltet.
+- **Ny ambient NPC:** `D.<id> = { repeat: [...] }` og `N(x, y, 'id', 'retning', 'farge')` i `maps.js`. Ingen kode trengs.
+- **Ny tilfeldig hendelse:** legg et objekt i `RANDOM_EVENTS` med `regions` og `lines`. Hendelsene skjer med 8 % sjanse
+  ved områdeskifte, maks én per femte skifte, uten gjentakelse før alle er brukt, og sperrer aldri veien.
+- **Nytt oppdrag:** en funksjon i `EVENTS` i `story.js` (`E.mitt_oppdrag = async G => { ... }`) og et objekt i kartet med
+  `talk: 'mitt_oppdrag'`. Bruk `G.flag/G.set`, `G.scene(SCENES.x)`, `G.battle(id)`, `G.give/G.take/G.has`, `G.reward`.
+- **Nye arter:** legg linjer nederst i riktig type i `DEX` (`species.js`) – rekkefølgen bestemmer dex-nummeret, og
+  lagringer refererer til nummeret.
 
-## Legge til innhold (oppskrift, også for en AI-assistent)
+## Lagring
 
-Alt innhold er data i `js/data.js`. Reglene testes i `tests/games-page.test.mjs` (kjør `npm test`).
+`localStorage['sivingmon-save-v2']`, `SAVE_VERSION = 2`. Lagringer fra versjon 1 tas vare på, men kan ikke spilles
+videre (artene og kartene er nye). Med konto synkes lagringen til serveren med revisjonsnummer; ved konflikt (typisk
+etter et bytte) slås monstre og dex sammen. Ingen fiktiv «systemfeil» i historien rører ekte lagringer.
 
-1. **Arter** ligger i `DEX`, sortert etter type. Én linje er én utviklingsrekke:
-   `{ line: ['Navn1', 'Navn2'], evo: [nivå], profile: 'fast', shape: 'fish', color: '#hex' }`.
-   Stats regnes ut fra `profile` (`balanced`, `tank`, `fast`, `strong`, `glass`) og utviklingstrinnet, og angrepene fra
-   typen (`MOVE_POOL`). `extra: [[nivå, 'angrep']]` gir ekstra angrep, `rare: true` gjør den sjeldnere og litt sterkere.
-   **Legg nye linjer bare nederst i en type.** Dex-nummeret (#101, #102 …) kommer fra plassen i lista, og lagrede
-   spill bruker nummeret.
-2. **Typer**: ny type i `TYPES`, `TYPE_ORDER` og `MOVE_POOL`, og en rad i `TYPE_CHART`. Sjekk også hva de andre typene
-   gjør mot den. Bare 2 og 0.5 brukes; manglende = 1. Skriv begrunnelsen i en kommentar.
-3. **Angrep**: `MOVES[id] = { name, type, power, acc }`. Hver type har fire nivåer: 40 (nivå 1), 65 (14), 85 (28), 100/75 % (40).
-4. **Ville monstre**: `ENCOUNTERS[sone] = [['Navn', minNivå, maksNivå, vekt], ...]`. Sonene plasseres med `zone(...)` i
-   `world.js`. Hold nivåene i takt med gymmene rundt.
-5. **Trenere**: `TRAINERS[id] = { name, team: [['Navn', nivå]], intro, lose, reward: { nett: 1 } }`. Navnet vises som
-   «*name* utfordrer deg til kamp!», så skriv det som en beskrivelse: «Søt medisinstudent», «Chemiker i labfrakk».
-   Bruk det folk kaller seg selv (manhulitt, chemiker, bergmann, januser, abakule, omega-broder). Ikke bruk ekte navn
-   på personer. Plasser treneren med `npc(x, y, 'id', retning, farge)`. Treneren utfordrer deg når du går inn i
-   synsfeltet (4 ruter i retningen den ser), så sett retningen med vilje. Alle trenere må stå på kartet (testes).
-6. **Gjenstander**: `ITEMS` (`ball`, `heal`, `revive`). `unlock` = antall merker før kiosken selger den.
+## Ikke gjør
 
-Kartet er 92 × 60 ruter. Alt starter som skog (`T`), og byer/ruter «graves ut» med `fill()`. Testen sjekker at
-alle dører, trenere, bommer og soner kan nås fra start, slik at en NPC aldri sperrer den eneste veien.
-
-**Navn å sjekke:** «abakule» og «omega-broder» (fra Sct. Omega Broderskab) er beste gjetning. «Smørekopp» og
-«Aarhøne» brukes for Smørekoppen og Aarhønen. Bytt til det de faktisk kaller seg hvis noen vet bedre.
-
-## Sprites
-
-Ikke laget ennå. Sett `sprite: 'URL'` på en art i `SPECIES` for å bruke et bilde i stedet for plassholderen.
-Store bildefiler kan ligge på folk.ntnu.no; da må adressen være `https://tormt.folk.ntnu.no/...`.
-
-## Lagring og synk (motor – les før du endrer)
-
-- Lagringen er ett JSON-objekt (`game.newSave()`), lagret lokalt og på serveren med et versjonsnummer (`rev`).
-- Serveren avviser lagring med gammel `rev` (409). Klienten slår da sammen: monstre er union på `uid`, dex er
-  union, alt annet beholdes lokalt. Det er trygt fordi serveren bare *fjerner* monstre i handlinger klienten selv
-  starter (legge ut / godta tilbud), og da får klienten den nye lagringen tilbake.
-- Endrer du lagringsformatet, legg nye felt i `newSave()` – `normalize()` fyller dem inn i gamle lagringer.
-
-## Kjøre lokalt
-
-```sh
-# fra repoets rot
-SIVINGMON_DB=/tmp/sivingmon.sqlite SIVINGMON_EXTRA_ORIGINS=http://127.0.0.1:8090 php -S 127.0.0.1:8090
-# åpne:
-# http://127.0.0.1:8090/games/siving-mon/index.html?api=http://127.0.0.1:8090/server/ntnu-v2-api/sivingmon.php
-```
-
-Uten `?api=` og med `sivingMon.enabled: false` i `data/service-endpoints.json` spilles det bare lokalt.
-
-## Kilder for innholdet
-
-Undergruppene (Tåkeluren, Ølbryggerlauget, Marine Pinnar, MIT, MGK, Sekstanten, Skipslogen) er fra mannhullet.no.
-HC, Smørekoppen, Bergstuderendes Forening og Hennes Majestet Aarhønen er fra NTNUs studiesider. Kjellern,
-Vinterblotet og Pyrogruppen er fra HCs studieside, Røros-hytta fra BSF.
+- Ikke legg brukernavn, passord eller tokens i kildekoden.
+- Ikke påstå at backenden er i drift før den er lastet opp og verifisert; `sivingMon.enabled` er `false` til da.
+- Ikke bruk ekte navn på studenter, ekte sangtekster eller logoer. Team Dragvoll og alle anekdoter er oppdiktet.
