@@ -1,0 +1,709 @@
+// Siving-Mon – historien: alle hendelser (EVENTS) som kartene peker på.
+// Tekst hentes fra dialogue.js (D, SCENES, ...). Her ligger bare rekkefølge, flagg og belønninger.
+// Hver hendelse får (G, obj). G er hendelses-API-et i game.js.
+
+const EVENTS = {};
+const E = EVENTS;
+const S_ = () => game.save;
+const once = (G, f) => { if (G.flag(f)) return false; G.set(f); return true; };
+const partyHasSpecies = name => game.save.party.some(m => m.species === ID[name]);
+
+// ---------- Hva skal jeg gjøre nå? (professoren, fadderen og studentbeviset bruker denne) ----------
+function nextGoal() {
+  const s = S_(), f = s.flags, b = n => s.medals.includes('gym' + n);
+  if (!f.barsling_complete) return 'Gå ut av hybelen. Barslingen venter rett utenfor.';
+  if (!f.starter_chosen) return 'Gå til Marinteknisk senter ved siden av hybelen. Professoren skal vise dere havbassenget.';
+  if (!f.mh_quest_done) return f.mh_quest_started ? 'Finn modellskipet. Båthuset ligger ved Tyholttårnet, øst for Mannhullet.' : 'Snakk med havbassengassistenten i Mannhullet – noe er galt med slepeforsøket.';
+  if (!b(1)) return 'Ta Havbassengprøven i Havbassenget i Mannhullet.';
+  if (!f.hc_quest_done) return 'Kryss kystruta sørover til HC (Fremdrift + et Hav-monster i laget). Snakk med labsjefen.';
+  if (!b(2)) return 'Reaktormesteren venter i Hovedlaboratoriet i HC.';
+  if (!f.sm_quest_done) return 'Bruk Etsing (Gift-monster) på avleiringen sør for HC. Hjelp Smørekoppen i Verkstedhallen.';
+  if (!b(3)) return 'Maskinmesterprøven i Maskinhallen i Smørekoppen.';
+  if (!f.om_quest_done) return 'Bruk Moment (Stål-monster) sør for Smørekoppen. Omega har mistet strømmen – snakk med kontrollromsvakten.';
+  if (!b(4)) return 'Kraftprøven i Gamle Elektro på Omega.';
+  if (!f.be_quest_done) return 'Bruk Induksjon (Strøm-monster) vest for Omega. I Berg er to feltstudenter savnet i gruva.';
+  if (!b(5)) return 'Bergmannsprøven i Bergbygget.';
+  if (!f.aar_bridge) return 'Bruk Boring (Stein-monster) vest for Berg. Broen i Aarhønen har kollapset – snakk med byggstudenten.';
+  if (!b(6)) return 'Konstruksjonsprøven i Trebyggeriet i Aarhønen.';
+  if (!f.na_quest_done) return 'Bruk Konstruksjon (Plante-monster) nord for Aarhønen. Forskeren i Nabla har funnet en anomali.';
+  if (!b(7)) return 'Det teoretiske problemet i Realfagbygget i Nabla.';
+  if (!f.ab_quest_done) return 'Bruk Gravitasjon (Psykisk-monster) vest for Nabla. Abakus: snakk med nettverksstudenten om systemfeilen.';
+  if (!b(8)) return 'Debugging i Datasalen i Abakus.';
+  if (!f.dragvoll_cleared) return 'Dragvoll: bruk Overstyring (Digital-monster) på den digitale porten ved biblioteket og stopp Team Dragvoll.';
+  if (!f.league_cleared) return 'Gå til Stripa på Gløshaugen og videre til Siving-ligaen i Hovedbygningen.';
+  if (!f.sluppen_unlocked) return 'Gå hjem til hybelen. Det har kommet en melding i Studentweb.';
+  if (!f.sluppen_cleared) return 'Ta bussen til Sluppen (fra Studentersamfundet) og møt Eksamen.';
+  return 'Masteroppgaven, Kontinuasjonssesongen og Bedriftsligaen venter i Hovedbygningen. Og Siving-dexen er kanskje ikke full ennå.';
+}
+
+// =====================================================================
+// PROLOG
+// =====================================================================
+E.prolog_start = async G => {
+  const s = S_();
+  await G.say('Trondheim, august. Du har nettopp flyttet inn på en hybel på Tyholt.');
+  s.name = await G.askName('Hva heter du?', s.name && s.name !== 'Student' ? s.name : 'Student');
+  s.rival.name = await G.askName('Og hva heter studenten som skal bli rivalen din?', 'Rivalen');
+  await G.say(G.fmt('{player}, nybarslet Mannhullitt in spe. I dag er det Barsling.'));
+  await G.say('Tips: Gå bort til kalenderen og trykk Enter/Space for å se på den. M åpner menyen.');
+};
+E.hybel_kalender = async G => {
+  if (G.flag('league_cleared') && !G.flag('sluppen_unlocked')) return E.sluppen_message(G);
+  await G.say(G.flag('barsling_complete') ? 'Kalender: ' + nextGoal() : SCENES.prolog_room.kalender);
+};
+E.hybel_seng = async G => {
+  await G.say(SCENES.prolog_room.seng);
+  if (G.flag('starter_chosen') && await G.yes('Ta en powernap? (Laget blir helbredet.)')) { G.heal(); await G.say('Du sov i tjue minutter. Det føltes som tre timer. Laget ditt er i toppform.'); }
+};
+E.hybel_pc = async G => {
+  const s = S_();
+  if (!G.flag('starter_chosen')) return G.say(SCENES.prolog_room.pc);
+  await G.say(`Siving-dex: Sett ${s.dex.seen.length}, registrert ${s.dex.caught.length} av ${Object.keys(SPECIES).length} arter.`);
+  if (await G.yes('Åpne lagringsboksen?')) await boxPanel();
+};
+EVENTS.hybel_enter = async G => {
+  if (G.flag('league_cleared') && !G.flag('sluppen_unlocked')) await E.sluppen_message(G);
+};
+
+E.barsling = async G => {
+  if (G.flag('barsling_complete')) return;
+  await G.scene(SCENES.prolog_barsling);
+  G.set('barsling_complete'); G.give('studentbevis');
+  await G.say('Du fikk Studentbevis! (Studentbeviset ligger i menyen.)');
+};
+
+E.havbasseng_hendelse = async G => {
+  if (G.flag('starter_chosen')) return;
+  if (!G.flag('barsling_complete')) { await G.scene(SCENES.prolog_barsling); G.set('barsling_complete'); G.give('studentbevis'); }
+  const s = S_();
+  await G.scene(SCENES.prolog_basin);
+  let pick;
+  while (true) {
+    const i = await G.choose('Tre kapsler står på benken. Hvilken velger du?', STARTERS.map(n => `${n} (${SPECIES[ID[n]].types.map(t => TYPES[t].name).join('/')})`));
+    pick = STARTERS[i];
+    await G.scene([['Professoren', SCENES.prolog_starter[pick]]]);
+    if (await G.yes(`Vil du ha ${pick}?`)) break;
+  }
+  s.starter = ID[pick]; s.rival.starter = pick;
+  const mon = createMon(ID[pick], 5, s.name);
+  game.addMon(mon, true); s.stats.catches--;
+  await G.say(`Du fikk ${pick}!`);
+  await G.scene(SCENES.prolog_tutorial);
+  // Opplæringskamp mot monsteret som rømte. Tap = nytt forsøk uten straff.
+  while (true) {
+    const r = await runBattle({ team: [createMon(ID.Krillo, 3)], trainerName: 'Det rømte monsteret', tutorial: true });
+    G.heal();
+    if (r === 'win') break;
+    await G.scene(SCENES.prolog_tutorial_retry);
+  }
+  await G.scene(SCENES.prolog_after);
+  G.set('starter_chosen');
+  await G.scene(SCENES.prolog_rival);
+  await G.battle('rival_prolog', { quiet: true });
+  await G.scene(G.beaten('rival_prolog') ? D.rival_prolog.win : D.rival_prolog.loss);
+  await G.scene(D.rival_prolog.after);
+  G.heal();
+  for (const [k, n] of Object.entries(START_BAG)) G.give(k, n);
+  if (!s.money) s.money = START_MONEY;
+  G.set('bus');
+  await G.scene(SCENES.prolog_services);
+  await G.say(`Du fikk ${START_BAG.monkapsel} Mon-kapsler, ${START_BAG.kaffe} kaffe og ${START_MONEY} kr. Bussen er nå tilgjengelig i menyen.`);
+  const a = getMap(OW).anchors.rapido_mannhullet;
+  if (a) s.respawn = { map: OW, x: a.x, y: a.y };
+  game.autosave();
+};
+
+E.professor = async G => {
+  if (!G.flag('starter_chosen')) return G.scene([['Marinprofessoren', 'Kom bort til bassenget, så skal du få se noe.']]);
+  if (G.flag('league_cleared')) return G.scene([['Marinprofessoren', 'Gratulerer igjen. Har du sett på Masteroppgaven i Hovedbygningen?']]);
+  await G.scene([['Marinprofessoren', 'Hvordan går det med {starter}?'], ['Marinprofessoren', nextGoal()]]);
+};
+E.mh_fadder = async G => { await G.scene(D.mh_fadder.repeat); await G.scene([['Fadder', nextGoal()]]); };
+
+E.fangsttutorial = async G => {
+  if (!once(G, 'catch_tutorial')) return;
+  await G.scene(SCENES.prolog_catch);
+  G.give('monkapsel', 3); await G.say('Fadderen ga deg 3 Mon-kapsler.');
+  const r = await runBattle({ team: [createMon(ID.Luris, 3)], wild: true });
+  if (r === 'caught') await G.scene(SCENES.prolog_caught);
+  else if (r === 'lose') await G.blackout();
+  else await G.scene([['Fadder', 'Det er flere i gresset. Prøv igjen når du er klar.']]);
+  game.autosave();
+};
+
+// =====================================================================
+// MANNHULLET – Det savnede modellskipet + Havbassengprøven
+// =====================================================================
+E.mh_assistent = async G => {
+  const q = SCENES.man_missing_ship;
+  if (!G.flag('mh_quest_started')) { await G.scene(q.start); G.set('mh_quest_started'); return; }
+  if (!G.flag('mh_quest_done')) {
+    if (!G.has('modellskip')) return G.scene(q.active);
+    G.take('modellskip'); G.give('adgangskort');
+    await G.scene(q.retur); G.set('mh_quest_done'); G.xp(20); G.cv('Fant modellskipet til slepeforsøket');
+    await G.say('Havbassenget er åpnet. Havbassengprøven venter.');
+    return;
+  }
+  await G.scene(q.senere);
+};
+E.modellskip = async G => {
+  const q = SCENES.man_missing_ship;
+  if (G.flag('ship_found')) return G.say('Hyllen der modellskipet sto, er tom.');
+  if (!G.beaten('agent_man')) { await G.scene(q.vakt); return G.say('En mystisk trener står vakt. Du må forbi først.'); }
+  await G.scene(q.skip);
+  G.set('ship_found'); G.give('modellskip');
+  await G.scene(['Du fikk Modellskipet!', 'Du fant også et adgangskort med et ukjent symbol.']);
+};
+E.skipslogen_frivillig = async G => {
+  await G.scene(D.skipslogen.repeat);
+};
+E.side_tisk_calendar = async G => {
+  const q = SCENES.side_tisk_calendar;
+  if (G.flag('side_tisk_done')) return G.scene(q.repeat);
+  if (!G.flag('side_tisk_calendar')) { await G.tsay('man_taakelur'); await G.scene(q.start); G.set('side_tisk_calendar'); return; }
+  if (!G.has('kalender')) return G.scene(q.active);
+  G.take('kalender'); await G.scene(q.done); G.set('side_tisk_done');
+  await G.reward('kaffe', 5);
+};
+D.man_taakelur_amb = D.taakelur_amb;
+
+// Låven, dykking, Havkolossen
+E.laven_leder = async G => {
+  if (G.has('dykkeutstyr')) return G.scene([['Dykkeleder', 'Alt er sjekket. Til og med den ene tingen vi pleier å glemme.'], ['Dykkeleder', 'Dykkeplassene er de blå ringene ute i fjorden.']]);
+  if (!G.beaten('laven_dykker1') || !G.beaten('laven_dykker2')) return G.scene([['Dykkeleder', 'Vi har planlagt en tur i den grunne undervannssonen. Vis at laget holder mot begge dykkerne her først.'], ['Dykkeleder', 'Feltkravene gjelder bare i spillet. I virkeligheten tar man kurs.']]);
+  G.give('dykkeutstyr');
+  await G.scene([['Dykkeleder', 'Bra lag. Du holdt kontroll på ressursene hele veien.'], 'Du fikk Dykkeutstyr! Bruk det på dykkeplassene i fjorden.']);
+};
+E.dykkeplass = async G => {
+  if (!G.has('dykkeutstyr')) return G.say('En dykkeplass. Uten utstyr fra Låven kommer du ingen vei.');
+  if (await G.yes('Dykke ned?')) await G.warpAnchor('dykk', 'entry', 'up');
+};
+E.dykk_opp = async G => { await G.say('Du svømmer opp til overflaten.'); await G.warp(OW, 10, 7, 'down'); };
+
+async function legendary(G, key, species, level, flag) {
+  const [intro, done] = LEGEND_TEXT[key];
+  if (G.flag(flag)) return G.say('Det er stille her nå. ' + done);
+  if (!G.flag('league_cleared')) return G.say('Noe stort beveger seg i nærheten, men det trekker seg unna. (Kommer tilbake etter ligaen.)');
+  await G.scene([['Forsker (melding)', intro]]);
+  const r = await G.encounter(species, level, { legendary: true, noFlee: false });
+  if (r === 'caught') { G.set(flag); await G.scene([['Forsker (melding)', done]]); G.cv(`Registrerte ${species}`); }
+  else await G.say(`${species} trakk seg tilbake. Du kan prøve igjen.`);
+}
+E.havkolossen = G => legendary(G, 'legend_hav', 'Havkolossen', 75, 'legend_hav_done');
+E.bergkongen = G => legendary(G, 'legend_berg', 'Bergkongen', 75, 'legend_berg_done');
+E.singulariteten = G => legendary(G, 'legend_nabla', 'Singulariteten', 78, 'legend_nabla_done');
+E.eksistensia = G => legendary(G, 'legend_drag', 'Eksistensia', 80, 'legend_drag_done');
+E.kjerne0 = G => legendary(G, 'legend_core', 'Kjerne-0', 82, 'legend_core_done');
+
+// Bedriftsstands (DNV-sponsor på Solsiden og rekrutterere)
+async function recruiter(G, id, cv) {
+  if (G.beaten(id)) return G.tsay(id);
+  const r = await G.battle(id, { ask: true });
+  if (r === 'win') G.cv(cv);
+}
+E.intern1 = G => recruiter(G, 'intern1', 'Sommerjobb i rederiet');
+E.intern2 = G => recruiter(G, 'intern2', 'Internship i kraftselskapet');
+E.intern3 = G => recruiter(G, 'intern3', 'Case-intervju hos konsulenthuset');
+
+// Offshoreentusiasten og medisinstudenten (frivillig, tilbakevendende)
+E.off_med = async G => {
+  if (!G.flag('off_med_1')) { G.set('off_med_1'); return G.scene(SCENES.off_med_1); }
+  if (G.beaten('med_student') && !G.flag('off_med_2')) { G.set('off_med_2'); return G.scene(SCENES.off_med_2.senere); }
+  if (G.medals() >= 6 && !G.flag('off_med_3')) {
+    if (!G.flag('off_med_3_started')) { G.set('off_med_3_started'); return G.scene(SCENES.off_med_3.start); }
+    if (!G.has('cv_mal')) return G.scene([['Offshoreentusiast', 'Standene på Stripa deler ut CV-maler. Bedriftspresentasjonen, tror jeg.']]);
+    G.take('cv_mal'); G.set('off_med_3'); await G.scene(SCENES.off_med_3.done); return G.reward('espresso', 3);
+  }
+  if (G.flag('league_cleared') && !G.flag('off_med_4')) return G.scene([['Offshoreentusiast', 'Jeg har nyheter! Møt meg på Samfundet.']]);
+  await G.tsay('man_offshore');
+};
+E.off_med_4 = async G => {
+  if (G.flag('off_med_4')) return G.scene([['Offshoreentusiast', 'Neste mål: en kaffe. Sammen. Kanskje.']]);
+  G.set('off_med_4'); await G.scene(SCENES.off_med_4); await G.reward('semesterferie', 1);
+};
+
+// =====================================================================
+// HC – Reaktoren
+// =====================================================================
+E.hc_labsjef = async G => {
+  const q = SCENES.hc_reactor, f = S_().flags;
+  if (!G.flag('hc_quest_started')) { await G.scene(q.start); G.set('hc_quest_started'); return; }
+  if (!G.flag('hc_reagens_3')) {
+    const n = ['hc_r1', 'hc_r2', 'hc_r3'].filter(k => f[k]).length;
+    if (n < 3) { await G.scene(q.active); return G.scene([q.brikkeA, q.brikkeB, q.brikkeC][n] || []); }
+    await G.scene(q.alle); G.set('hc_reagens_3'); return;
+  }
+  if (!G.flag('hc_quest_done')) {
+    if (!G.flag('hc_forsterker_found')) return G.scene([['Labassistent', 'Kjelleren, nede til høyre. Noen har vært der. Se hva de har tatt.']]);
+    G.take('reagens', 3); await G.scene(q.done); G.set('hc_quest_done'); G.xp(40); return;
+  }
+  await G.scene(D.hc_trial.repeat);
+};
+E.hc_forsterker = async G => {
+  if (G.flag('hc_forsterker_found')) return G.say('Et tomt stativ. Forsterkeren er borte.');
+  if (!G.beaten('agent_hc1') || !G.beaten('agent_hc2')) return G.scene(SCENES.hc_reactor.agent);
+  G.set('hc_forsterker_found');
+  await G.scene([...SCENES.hc_reactor.agent_win, 'Du finner en logg med det samme symbolet som adgangskortet. Ta den med til labassistenten.']);
+};
+E.fossilforsker = async G => {
+  const q = SCENES.fossillab, fossils = ['ammonitt', 'trilobitt'].filter(k => G.has(k));
+  if (!fossils.length) return G.scene(G.flag('fossil_revived') ? q.ingen : q.for_berg);
+  const i = await G.choose('Hvilket fossil vil du levere?', [...fossils.map(k => ITEMS[k].name), 'Ingen']);
+  if (i >= fossils.length) return;
+  const it = ITEMS[fossils[i]];
+  await G.scene(q.med_fossil);
+  G.take(fossils[i]);
+  game.addMon(createMon(ID[it.species], 25, S_().name));
+  G.set('fossil_revived');
+  await G.scene([...q.etter, `Du fikk ${it.species}!`]);
+};
+E.chemie_gp = G => G.scene([['Chemie Grand Prix-entusiast', 'Vi har et kjøretøy. Det er fortsatt uklart hvor fort og hvor lenge.'], ['Chemie Grand Prix-entusiast', 'Neste iterasjon får bedre hjul.']]);
+E.side_blue_suit = async G => {
+  const q = SCENES.side_blue_suit;
+  if (G.flag('side_suit_done')) return G.tsay('hc_finland');
+  if (!G.flag('side_blue_suit')) { await G.scene(q.rykte); await G.scene(q.start); G.set('side_blue_suit'); return G.say('Kanskje i Fossillaben?'); }
+  if (!G.has('blaadress')) return G.scene(q.start);
+  G.take('blaadress'); await G.scene(q.done); G.set('side_suit_done'); await G.reward('money', 1500);
+};
+
+// =====================================================================
+// SMØREKOPPEN – Produksjonslinjen
+// =====================================================================
+E.regulator = async G => {
+  const q = SCENES.sm_factory;
+  if (G.flag('sm_regulator')) return G.say('Regulatoren står stille. Produksjonslinjen er stoppet.');
+  if (!G.flag('sm_started')) { await G.scene(q.start); await G.scene(q.bjoerk); G.set('sm_started'); return; }
+  if (!G.has('reservedel', 2)) { await G.scene(q.mangler); return G.say(`Du har ${S_().bag.reservedel || 0} av 2 reservedeler.`); }
+  await G.scene(q.panel);
+  if (!G.beaten('sm_machine')) {
+    const r = await G.battle('sm_machine');
+    if (r !== 'win') return;
+  }
+  G.take('reservedel', 2); G.set('sm_regulator');
+  await G.scene(q.stoppet);
+};
+E.tegninger = async G => {
+  const q = SCENES.sm_factory;
+  if (G.flag('sm_quest_done')) return G.say('Tegningene ligger her fortsatt. Merket er det samme som på adgangskortet.');
+  await G.scene(q.tegninger); await G.scene(q.done);
+  G.set('sm_quest_done'); G.xp(60);
+};
+E.side_bjoerk = async G => {
+  const q = SCENES.side_bjoerk;
+  if (G.flag('side_bjoerk_done')) return G.tsay('sm_bjoerk');
+  if (!G.flag('side_bjoerk')) { await G.scene(q.start); G.set('side_bjoerk'); return G.say('Programarket ligger visst ved en benk i Verkstedhallen.'); }
+  if (!G.has('programark')) return G.scene(q.start);
+  G.take('programark'); await G.scene(q.done); G.set('side_bjoerk_done'); await G.reward('girsett', 1);
+};
+
+// =====================================================================
+// OMEGA – Blackout
+// =====================================================================
+E.om_kontroll = async G => {
+  const q = SCENES.omega_blackout;
+  if (!G.flag('om_started')) { await G.scene(q.start); G.set('om_started'); return; }
+  if (!G.flag('om_trafo_3')) { const n = [1, 2, 3].filter(i => G.flag('om_trafo' + i)).length; return G.scene([['Kontrollromsvakt', `${n} av 3 stasjoner er inne. Følg markeringene.`]]); }
+  if (!G.flag('om_quest_done')) {
+    if (!G.beaten('admin_omega')) return G.scene([['Kontrollromsvakt', 'Noen fra Team Dragvoll står ved anlegget! Stopp dem!']]);
+    await G.scene(q.done); G.set('om_quest_done'); G.xp(80);
+    return G.say('Døra til Gamle Elektro har strøm igjen.');
+  }
+  await G.scene(D.omega_trial.repeat);
+};
+const TRAFO = {
+  1: ['Hvordan fullfører du kretsen?', ['Koble den løse ledningen til klemme B', 'La bryteren stå åpen', 'Koble begge ender til jord'], 0],
+  2: ['Begge lastene må få forsyning. Hvordan kobler du?', ['Begge lastene i parallell over kilden', 'I serie, med en åpen bryter mellom', 'Bare den ene lasten'], 0],
+  3: ['Hvilken kobling gir stabil indikator?', ['Positiv tilbakekobling', 'Negativ tilbakekobling', 'Ingen tilbakekobling'], 1],
+};
+async function trafo(G, n) {
+  const q = SCENES.omega_blackout;
+  if (!G.flag('om_started')) return G.say('En strømløs transformatorstasjon. Kontrollromsvakten vet mer.');
+  if (G.flag('om_trafo' + n)) return G.say('Stasjonen er inne. Indikatoren lyser grønt.');
+  await G.say(q['st' + n]);
+  const [text, opts, right] = TRAFO[n];
+  if (await G.choose(text, opts) !== right) return G.say(q.feil);
+  G.set('om_trafo' + n); await G.say(q.ok);
+  if ([1, 2, 3].every(i => G.flag('om_trafo' + i))) { G.set('om_trafo_3'); await G.say('Alle tre stasjonene er inne! Men noen beveger seg ved anlegget...'); await G.scene(q.admin.slice(0, 1)); }
+}
+E.trafo1 = G => trafo(G, 1); E.trafo2 = G => trafo(G, 2); E.trafo3 = G => trafo(G, 3);
+E.lampe1 = G => { const sw = mapState('omega_gym').sw; return G.say(sw.E ? 'Lampe 1 er mørk. Det lukter brent – kortslutning!' : sw.A && sw.B ? 'Lampe 1 lyser!' : 'Lampe 1 er mørk. Den står i serie med A og B.'); };
+E.lampe2 = G => { const sw = mapState('omega_gym').sw; return G.say(sw.E ? 'Lampe 2 er mørk. Kortslutning!' : sw.C || sw.D ? 'Lampe 2 lyser!' : 'Lampe 2 er mørk. Den står i parallell med C og D.'); };
+
+// =====================================================================
+// BERG – Det ukjente mineralet
+// =====================================================================
+E.berg_mine_start = async G => { if (once(G, 'be_started')) await G.scene(SCENES.berg_mine.start); };
+E.savnet1 = async G => { if (once(G, 'be_s1')) return G.scene(SCENES.berg_mine.savnet1); await G.scene([['Feltstudent', 'Jeg går opp når jeg har tegnet kartet på nytt.']]); };
+E.savnet2 = async G => { if (once(G, 'be_s2')) return G.scene(SCENES.berg_mine.savnet2); await G.scene([['Feltstudent', 'Pass deg for agentene lenger inne.']]); };
+E.savnet3 = async G => {
+  const q = SCENES.berg_mine;
+  if (G.flag('be_quest_done')) return G.scene([['Bergmann', 'Ser du den der? Ikke granitt.']]);
+  if (!G.beaten('admin_berg')) return G.scene(q.agent);
+  if (!G.flag('be_s1') || !G.flag('be_s2')) return G.scene([['Bergmann', 'Takk! Men vi mangler fortsatt noen. Har du funnet begge feltstudentene?']]);
+  await G.scene(q.agent_win); await G.scene(q.done);
+  G.set('be_quest_done'); G.xp(100);
+};
+E.side_fossil_label = async G => {
+  const q = SCENES.side_fossil_label;
+  if (G.flag('side_label_done')) return G.tsay('berg_fossil');
+  if (!G.flag('side_fossil_label')) { await G.scene(q.start); G.set('side_fossil_label'); return; }
+  if (!G.has('etikett')) return G.scene(q.start.slice(1));
+  G.take('etikett'); await G.scene(q.done); G.set('side_label_done'); await G.reward('ammonitt', 1);
+};
+
+// =====================================================================
+// AARHØNEN – Den kollapsede broen
+// =====================================================================
+E.aar_bygg = async G => {
+  const q = SCENES.aar_bridge, f = S_().flags;
+  if (G.flag('aar_bridge')) return G.scene([['Byggstudent', 'Broen er åpen. Dokumentasjonen er ikke ferdig, så teknisk sett har vi litt igjen.']]);
+  if (!G.flag('aar_quest_started')) { await G.scene(q.start); G.set('aar_quest_started'); return; }
+  const n = ['aar_m1', 'aar_m2', 'aar_m3'].filter(k => f[k]).length;
+  if (n < 3) return G.scene([...q.active, `Du har funnet ${n} av 3 materialpakker.`]);
+  if (!G.beaten('agent_aar')) {
+    await G.scene(q.fundament);
+    const r = await G.battle('agent_aar');
+    if (r !== 'win') return;
+  }
+  await G.scene(q.agent_win.slice(1));
+  // Modellen: lastveien fra brudekket til fundamentet
+  while (true) {
+    const a = await G.choose('Hva setter du på plass først?', ['Støtten ned til fundamentet', 'Brudekket', 'Rekkverket']);
+    if (a !== 0) { await G.scene(D.aar_trial.wrong); continue; }
+    const b = await G.choose('Hvordan avstiver du ramma?', ['Med diagonaler (trekanter)', 'Med flere firkanter', 'Ikke i det hele tatt']);
+    if (b !== 0) { await G.scene([['Konstruktør', 'Uten avstivning vipper ramma. Trekanter gjør den stivere.']]); continue; }
+    break;
+  }
+  G.take('bjelke', 3); G.set('aar_bridge'); G.xp(120);
+  await G.scene(q.done);
+};
+E.bakk_bybro = async G => {
+  const q = SCENES.side_bakk_bridge, cleared = mapState(OW).cleared['49,39'];
+  if (G.flag('side_bybro_done')) return G.scene(q.done);
+  if (!cleared) return G.scene(q.start);
+  G.set('side_bybro_done'); await G.scene(q.done); await G.reward('feltkapsel', 3);
+};
+
+// =====================================================================
+// NABLA – Den umulige likningen
+// =====================================================================
+E.nabla_forsker = async G => {
+  const q = SCENES.nabla_anomaly;
+  if (!G.flag('na_started')) { await G.scene(q.start); G.set('na_started'); return; }
+  if (!G.flag('na_quest_done')) {
+    const n = [1, 2, 3].filter(i => G.flag('na_lab' + i)).length;
+    if (n < 3) return G.scene([['Forsker', `Du har målt ${n} av 3 steder: observatoriet, bølgelaben og akseleratoren.`]]);
+    await G.scene(q.done); G.set('na_quest_done'); G.xp(140); return;
+  }
+  const t = SCENES.side_tower_signal;
+  if (G.medals() >= 7 && !G.flag('side_tower_done')) {
+    if (!G.flag('side_tower')) { G.set('side_tower'); return G.scene(t.start); }
+    if (!G.flag('tarn_measured')) return G.scene(t.start);
+    G.set('side_tower_done'); await G.scene(t.done); return G.reward('kretskort', 1);
+  }
+  await G.scene([['Forsker', 'Det er alltid en målefeil til. Spørsmålet er hvor stor.']]);
+};
+async function nablaLab(G, n) {
+  const q = SCENES.nabla_anomaly;
+  if (n === 3 && G.flag('league_cleared')) {
+    if (await G.yes('Akseleratoren er åpen for besøkende nå. Gå inn?')) return G.warpAnchor('akselerator', 'entry', 'up');
+    return;
+  }
+  if (!G.flag('na_started')) return G.say('Døra er låst. Et skilt: «Måling pågår. Kontakt forskeren.»');
+  if (G.flag('na_lab' + n)) return G.say('Målingen herfra er allerede registrert.');
+  await G.scene(q['lab' + n]); G.set('na_lab' + n);
+  if ([1, 2, 3].every(i => G.flag('na_lab' + i))) await G.say('Alle tre målingene er gjort. Gå tilbake til forskeren.');
+}
+E.nabla_lab1 = G => nablaLab(G, 1); E.nabla_lab2 = G => nablaLab(G, 2); E.nabla_lab3 = G => nablaLab(G, 3);
+E.tarn_maaling = async G => {
+  if (!G.flag('side_tower')) return G.say('En antennemodell som roterer sakte.');
+  if (G.flag('tarn_measured')) return G.say('Målepunktet er registrert.');
+  G.set('tarn_measured'); await G.scene(SCENES.side_tower_signal.maaling); await G.say('Ta målingen med tilbake til forskeren i Nabla.');
+};
+E.gruppeprosjekt = G => G.scene(pickVariant([[['Studentprosjektleder', 'Vi bygger en prototype. Den siste prototypen brukes nå som bord.']], [['Prosjektmedlem', 'Elektronikk, mekanikk, software og litt tape. Vi trenger alle sammen.']]]));
+
+// =====================================================================
+// ABAKUS – Systemfeil
+// =====================================================================
+E.abak_nettverk = async G => {
+  const q = SCENES.abak_system;
+  if (!G.flag('ab_started')) { await G.scene(q.start); G.set('ab_started'); return; }
+  if (!G.flag('ab_quest_done')) {
+    const srvDone = mapState('serverrom').seq['srv:done'];
+    if (!G.beaten('agent_ab') || !srvDone) return G.scene([['Nettverksstudent', `Serverrommet: ${srvDone ? 'tjenestene kjører' : 'start tjenestene i riktig rekkefølge'}${G.beaten('agent_ab') ? '' : ', og stopp agenten'}.`]]);
+    await G.scene(q.done); G.set('ab_quest_done'); G.xp(160); return;
+  }
+  await G.scene(D.abak_trial.repeat);
+};
+E.serverlogg = async G => {
+  const q = SCENES.abak_system;
+  await G.scene(['Terminal A: ' + q.termA, 'Terminal B: ' + q.termB, 'Terminal C: ' + q.termC]);
+  await G.say('Nederst i loggen: «Oppstart: DB før API, API før WEB.»');
+};
+E.debug_hint = G => G.scene(['Feilsøkingsnotat: UI trenger API. API trenger DB. DB trenger NET. LOG startes alltid sist.', ...D.abak_trial.intro.slice(1)]);
+
+// =====================================================================
+// DRAGVOLL – Team Dragvoll
+// =====================================================================
+E.drag_outer_intro = async G => { if (once(G, 'drag_intro_seen')) await G.scene(SCENES.drag_outer_intro); };
+E.dragvoll_hjelper = async G => {
+  const d = D.dragvoll_hjelper;
+  if (G.flag('dragvoll_cleared')) return G.scene(d.postgame);
+  if (G.medals() >= 8 && G.flag('ab_quest_done')) return G.scene(d.ready);
+  await G.scene(d.pre);
+};
+E.base1_enter = async G => { if (once(G, 'base_entry_seen')) await G.say(SCENES.drag_base_entry.ok); };
+E.base_hjelper = async G => {
+  await G.scene([['Kildekritisk student', 'Her er et kart over basen. Kjelleren, laboratoriet, serverrommet og kontrollrommet.'], ['Kildekritisk student', 'Alle feltangrepene dine kommer til å trengs der nede.']]);
+  G.heal(); await G.say('Studenten deler matpakka si med laget ditt. Laget ditt er helbredet.');
+};
+E.base_energikilde = async G => { await G.scene(SCENES.drag_basement.energi); await G.scene(SCENES.drag_basement.skjema); G.set('base_skjema'); };
+E.base5_enter = async G => { if (once(G, 'base_freed')) { await G.scene(SCENES.drag_server.admin.slice(1)); await G.scene(SCENES.drag_server.fri); } };
+E.leder = async G => {
+  const q = SCENES.drag_final;
+  if (G.flag('dragvoll_cleared')) return G.say('Kontrollrommet er tomt.');
+  await G.scene(q.pre);
+  const r = await G.battle('dragvoll_boss', { quiet: true, noBlackout: true });
+  if (r !== 'win') { await G.scene(q.loss); return G.blackout(); }
+  await G.scene(q.win);
+  G.set('dragvoll_cleared'); G.cv('Stoppet Team Dragvoll og Exmatrikulatoren');
+  await G.say('Du fikk en Masterkapsel som takk fra studentene på Dragvoll!');
+};
+
+// =====================================================================
+// GLØSHAUGEN, STRIPA OG LIGAEN
+// =====================================================================
+E.glos_info = G => G.scene([['Gløshaugen-student', 'Ligaen er i Hovedbygningen under Bedriftsdagen. Man kommer inn via Stripa.'], ['Gløshaugen-student', `Du har ${G.medals()} av 8 medaljer. ${nextGoal()}`]]);
+E.hovedbygning_stengt = G => G.say(G.flag('league_cleared') ? 'Hovedinngangen er stengt etter Bedriftsdagen. Bruk Stripa.' : 'Hovedinngangen er stengt under Bedriftsdagen. Kvalifiserte studenter går inn via Stripa.');
+E.stripa_vakt = async G => {
+  const q = SCENES.stripa_gate;
+  await G.scene(G.medals() >= 8 && G.flag('dragvoll_cleared') ? q.ok : q.laast);
+};
+
+E.liga_entry = async G => {
+  if (!G.flag('league_entry_seen')) { await G.scene(SCENES.league_entry); G.set('league_entry_seen'); }
+  return G.yes('Vert: «Er du klar?»');
+};
+function resetLeague() { for (let i = 1; i <= 4; i++) delete S_().flags['liga_' + i]; }
+async function eliteBattle(G, n, id) {
+  if (G.flag('liga_' + n)) return G.scene([[TRAINERS[id].name, 'Rektor venter lenger inne.']]);
+  if (n === 1 && !await E.liga_entry(G)) return;
+  if (n === 1) S_().respawn = { map: 'hovedbygningen', x: 2, y: 5 };
+  const r = await G.battle(id, { noBlackout: true });
+  if (r === 'win') { G.set('liga_' + n); return; }
+  resetLeague();
+  await G.say('Ligaserien er brutt. Du må begynne på nytt fra første rom.');
+  await G.blackout();
+}
+E.liga_e1 = G => eliteBattle(G, 1, 'elite_math');
+E.liga_e2 = G => eliteBattle(G, 2, 'elite_physics');
+E.liga_e3 = G => eliteBattle(G, 3, 'elite_mechanics');
+E.liga_e4 = G => eliteBattle(G, 4, 'elite_thermo');
+E.liga_rektor = async G => {
+  const s = S_();
+  if (G.flag('league_cleared') && !G.flag('liga_4')) return G.scene([['Rektor', 'Gratulerer igjen, {player}. Har du sjekket Studentweb?']]);
+  if (!G.flag('liga_4')) return G.scene([['Rektor', 'Eliteprofessorene først.']]);
+  const r = await G.battle('rektor', {
+    noBlackout: true,
+    onSendOut: async (mon, say) => { if (mon.species === ID['NTH-Titan']) await say('Rektor: «NTH-Titan. Summen av generasjoners kunnskap. Dette er den siste prøven i ligaen.»'); },
+  });
+  resetLeague();
+  if (r !== 'win') { await G.say('Ligaserien starter på nytt fra første rom.'); return G.blackout(); }
+  const first = !G.flag('league_cleared');
+  s.hallOfFame.push({ date: new Date().toISOString().slice(0, 10), time: s.playtime, team: s.party.map(m => ({ species: m.species, level: m.level, nick: m.nick || null })) });
+  if (first) { G.set('league_cleared'); s.leagueTime = s.playtime; G.cv('Sivilingeniørmester – vant Siving-ligaen'); }
+  G.heal();
+  await credits();
+  await G.scene(SCENES.after_credits);
+  if (first) {
+    await G.say('Du tar bussen hjem og sovner som en stein.');
+    await G.warpAnchor('hybel', 'entry', 'up');
+    await E.sluppen_message(G);
+  }
+};
+function credits() {
+  return UI.panel('Hall of Fame', (body, close) => {
+    const s = S_();
+    body.innerHTML = `<p class="lead">Gratulerer, ${esc(s.name)}! Du er årets Sivilingeniørmester.</p>
+      <div class="cards">${s.party.map(m => monCard(m)).join('')}</div>
+      <h3>Rulletekst</h3>
+      <p>Siving-Mon – laget for gøy av og for noen kompiser på NTNU.<br>
+      Takk til alle linjeforeningene som (helt uten å vite det) inspirerte byene: Mannhullet, HC, Smørekoppen, Omega, Berg, Aarhønen, Nabla og Abakus.<br>
+      Alle personer, Team Dragvoll og hendelser er oppdiktet.</p>
+      <p class="muted">Spilletid: ${fmtTime(s.playtime)}</p>
+      <button class="big" data-a="ok">Videre</button>`;
+    paintMonCanvases(body);
+    body.querySelector('[data-a=ok]').onclick = () => close();
+  });
+}
+E.hall_of_fame = async G => {
+  const hof = S_().hallOfFame;
+  if (!hof.length) return G.say('Hall of Fame: Ingen lag er registrert ennå. Det kan bli ditt.');
+  await G.say(`Hall of Fame: ${hof.length} registrerte lag.`);
+  const last = hof[hof.length - 1];
+  await G.say(`Siste: ${last.date} – ${last.team.map(t => `${t.nick || SPECIES[t.species].name} (lv ${t.level})`).join(', ')}`);
+};
+
+// ---------- Postgame: Masteroppgaven, Kontinuasjonssesongen, Bedriftsligaen, NTH-Titan ----------
+E.postgame_hoved = async G => {
+  if (once(G, 'post_master_seen')) await G.scene(SCENES.post_master);
+  const caught = n => S_().dex.caught.includes(ID[n]);
+  while (true) {
+    const i = await G.choose('Marinprofessoren: «Hva vil du ta fatt på?»', ['Masteroppgaven', 'Kontinuasjonssesongen', 'Bedriftsligaen', 'Titanens prøve', 'Ha det']);
+    if (i === 0) {
+      const req = ['Havkolossen', 'Bergkongen', 'Singulariteten'], got = req.filter(caught);
+      await G.say(`Registrerte observasjoner: ${got.length} av 3 (${req.map(n => `${n} ${caught(n) ? '✓' : '–'}`).join(', ')}).`);
+      if (got.length === 3 && once(G, 'masteroppgave_done')) { await G.scene([['Marinprofessoren', 'Godkjent. Nå mangler bare formatteringen.']]); G.give('masterkapsel', 1); G.cv('Masteroppgave: sjeldne Siving-Mon i Trondheim'); await G.say('Du fikk en Masterkapsel!'); }
+      else if (got.length < 3) await G.say('Hint: fjorden (dykk dypt med Induksjon), den dype gruva i Berg og akseleratoren i Nabla.');
+    } else if (i === 1) {
+      const [intro, done] = LEGEND_TEXT.post_retake;
+      await G.scene([['Sensor', intro]]);
+      const gyms = Object.keys(REMATCH_LEVEL);
+      const g = await G.choose('Hvilken fagmester?', [...gyms.map(id => TRAINERS[id].name + (G.flag('rematch_' + id) ? ' ✓' : '')), 'Avbryt']);
+      if (g >= gyms.length) continue;
+      const id = gyms[g], tr = TRAINERS[id], base = REMATCH_LEVEL[id], top = Math.max(...tr.team.map(t => t[1]));
+      const r = await G.battleTeam(tr.name, tr.team.map(([n, l]) => [n, base - (top - l)]));
+      if (r === 'win') { G.set('rematch_' + id); await G.scene([['Sensor', done]]); if (gyms.every(k => G.flag('rematch_' + k)) && once(G, 'kont_done')) { G.give('konteeksamen', 3); await G.say('Du fikk 3 Kontinuasjonseksamen!'); } }
+      return;
+    } else if (i === 2) {
+      const [intro, done] = LEGEND_TEXT.post_industry;
+      await G.scene([['Bedriftsvert', intro], ['Bedriftsvert', 'Fire representanter på rad. Ingen RAPIDO mellom kampene.']]);
+      if (!await G.yes('Starte Bedriftsligaen?')) continue;
+      for (const b of BEDRIFTSLIGA) {
+        const r = await G.battleTeam(b.name, b.team);
+        if (r !== 'win') return;
+      }
+      G.heal(); await G.scene([['Bedriftsvert', done]]);
+      if (once(G, 'bedriftsliga_cleared')) { G.cv('Vant Bedriftsligaen'); G.give('semesterferie', 3); await G.say('Du fikk 3 Semesterferie!'); }
+      return;
+    } else if (i === 3) {
+      const [intro, done] = LEGEND_TEXT.legend_nth;
+      if (G.flag('legend_nth_done')) { await G.scene([['Rektor', done]]); continue; }
+      if (G.medals() < 8) { await G.say('Titanens prøve krever alle åtte medaljer.'); continue; }
+      await G.scene([['Rektor', intro]]);
+      const r = await G.encounter('NTH-Titan', 85, { legendary: true });
+      if (r === 'caught') { G.set('legend_nth_done'); await G.scene([['Rektor', done]]); }
+      return;
+    } else return;
+  }
+};
+
+// =====================================================================
+// SLUPPEN – Eksamen
+// =====================================================================
+E.sluppen_message = async G => {
+  if (G.flag('sluppen_unlocked')) return;
+  await G.scene(SCENES.sluppen_message);
+  G.set('sluppen_unlocked'); G.give('eksamensbevis');
+};
+E.sluppen_enter = async G => {
+  if (once(G, 'sluppen_bus_seen')) await G.scene(SCENES.sluppen_bus);
+  if (G.flag('sluppen_checkin_seen')) return;
+  await G.scene(SCENES.sluppen_checkin);
+  G.set('sluppen_checkin_seen');
+};
+E.sluppen_ut = async G => {
+  if (await G.yes('Ta bussen tilbake til Studentersamfundet?')) await G.warpAnchor(OW, 'rapido_samfundet', 'down');
+};
+D.sluppen_stud = { repeat: [[['Student', 'Jeg har lest hele pensum.'], ['Annen student', 'Har vi hatt det der i pensum?'], ['Første student', 'Nei. Ikke begynn.']], [['Student', 'Hva fikk du i oppgave fire?'], ['Annen', 'Vi hadde en oppgave fire?'], ['Første', 'La oss gå.']], [['Protesterende student', 'Vi krever fem minutter ekstra!'], ['Eksamensvakt', 'Eksamen har ikke startet.'], ['Protesterende student', 'Vi vil være tidlig ute.']]] };
+const GRADES = ['A', 'B', 'C', 'D', 'E'];
+E.eksamen = async G => {
+  const q = SCENES.sluppen_final, s = S_();
+  if (!G.beaten('sluppen_electro')) return G.say('En tom eksamenspult. Del A til D må leveres først.');
+  if (G.flag('sluppen_cleared')) {
+    const [intro] = LEGEND_TEXT.post_retake;
+    if (!await G.yes(`Sensor: «${intro}» Ta eksamen på nytt?`)) return;
+  } else await G.scene(G.flag('eksamen_tried') ? q.retry : q.pre);
+  const r = await G.battle('eksamen', {
+    quiet: true, noBlackout: true, fiveMinutes: true,
+    onSendOut: async (mon, say) => { if (mon.nick && EKSAMEN_TRIGGERS[mon.nick]) await say(`Eksamen: «${EKSAMEN_TRIGGERS[mon.nick]}»`); },
+  });
+  if (r !== 'win') { G.set('eksamen_tried'); await G.scene(q.loss); return G.blackout(); }
+  const fainted = s.party.filter(m => m.hp <= 0).length, grade = GRADES[Math.min(4, fainted)];
+  if (!s.sluppenGrade || GRADES.indexOf(grade) < GRADES.indexOf(s.sluppenGrade)) s.sluppenGrade = grade;
+  const first = !G.flag('sluppen_cleared');
+  G.set('sluppen_cleared');
+  await G.scene(first ? q.win : q.win.slice(0, 2), { grade });
+  if (first) {
+    G.cv('Bestått Sluppen – Overlevde Sluppen');
+    G.give('fl_takebrol', 1); G.give('semesterferie', 2);
+    await G.say('Du fikk et Formelark (Tåkebrøl) og 2 Semesterferie!');
+  }
+  G.heal();
+};
+
+// =====================================================================
+// STUDENTERSAMFUNDET, SIDEOMRÅDER OG FRIVILLIGE OPPDRAG
+// =====================================================================
+const online = async G => { if (Api.enabled() && Api.token) return true; await G.scene([['Samfundet-vert', 'Vi får ikke kontakt med byttetavla. Du kan fortsatt spille hovedhistorien.']]); return false; };
+E.samf_trade = async G => { await G.scene([['Trading-NPC', 'Du legger ut et tilbud. Den andre spilleren må godta før noe byttes. Se nøye på hvilket monster du velger.']]); if (await online(G)) await tradePanel(); };
+E.samf_pvp = async G => { await G.scene([['PvP-NPC', 'Utfordre et lag en annen spiller har lagret. Du trenger ikke at vedkommende er pålogget.']]); if (await online(G)) await pvpPanel(); };
+E.samf_leaderboard = async G => { await G.scene([['Leaderboard-NPC', 'Noen har fanget alle artene. Andre har brukt 40 timer på å optimalisere samme lag.']]); if (await online(G)) await leaderboardPanel(); };
+E.samf_turnering = async G => { await G.scene([['Turneringsansvarlig', 'Lag en turnering med en kode, og del koden med vennene dine.']]); if (await online(G)) await tournamentPanel(); };
+E.samf_venner = async G => { await G.scene([['Venneliste', 'Sammenlign studentbevis med andre spillere.']]); if (await online(G)) await profileComparePanel(); };
+E.samf_vakt = G => G.scene(D.samf_vert.repeat);
+E.samf_buss = async G => { await G.scene([['Bussjåfør', G.flag('sluppen_unlocked') ? 'Rutene går til alle stedene du har vært. Og Sluppen, dessverre.' : 'Hvor skal du?']]); await busPanel(); };
+E.samf_uka = async G => {
+  await G.scene(D.samf_uka.repeat);
+  await G.say(isUkaWeek() ? 'UKA pågår denne uka! En UKA-frivillig står klar for kamp i salen.' : 'UKA arrangeres i oddetallsuker i dette spillet. Kom tilbake en annen uke.');
+};
+function isUkaWeek() { const d = new Date(), j = new Date(d.getFullYear(), 0, 1); return Math.ceil(((d - j) / 864e5 + j.getDay() + 1) / 7) % 2 === 1; }
+E.samfundet_enter = async G => { S_().flags.uka_aktiv = isUkaWeek(); };
+E.samf_cup = async G => {
+  if (G.medals() < 4) return G.scene([['Cup-ansvarlig', 'Samfundet-cupen krever minst fire medaljer. Kom tilbake senere!']]);
+  if (G.flag('samf_cup_won')) return G.scene([['Cup-ansvarlig', 'Fjorårets vinner er i år deg. Gratulerer igjen!']]);
+  if (!await G.yes('Cup-ansvarlig: «Tre kamper på rad, ingen RAPIDO mellom. Vil du melde deg på?»')) return;
+  for (const id of ['samf1', 'samf2', 'samf3']) {
+    const r = await G.battle(id);
+    if (r !== 'win') return;
+  }
+  G.set('samf_cup_won'); G.cv('Vant Samfundet-cupen');
+  await G.say('Du vant Samfundet-cupen!');
+};
+E.broderskabet_leder = async G => {
+  if (!mapState('broderskabet').seq['gs:done']) return G.scene([['Broderskabet-inspirert NPC', 'Et bygg skal ikke bare stå. Det skal også være et godt sted å være.'], ['Broderskabet-inspirert NPC', 'Løs søyleoppgaven, så får du en premie.']]);
+  if (G.flag('brod_reward')) return G.scene([['Broderskabet-inspirert NPC', 'Proporsjonene stemmer. Det gylne snitt er ikke bare pynt.']]);
+  await G.scene([['Broderskabet-inspirert NPC', 'Riktig rekkefølge! Du har sans for proporsjoner.']]);
+  await G.reward('feltkapsel', 3, 'brod_reward');
+};
+E.stolavs_lege = async G => {
+  await G.scene([['Medisinstudent', 'Du kommer vel ikke hit for å få RAPIDO-reparasjon på deg selv?']]);
+  G.heal(); await G.scene([['Medisinstudent', 'Jeg har sjekket laget ditt likevel. Alt ser fint ut nå.']]);
+};
+E.moholt_hybelnabo = async G => {
+  const q = { start: [['Kollektiv-NPC', 'Det er fellesvask i dag. Og jeg har mistet nøkkelbrikken min. Den ligger sikkert et sted her inne.']], done: [['Kollektiv-NPC', 'Takk! Nå kommer jeg meg inn igjen etter vasken.']] };
+  if (G.flag('side_keys_done')) return G.scene([['Kollektiv-NPC', 'Jeg har en stekepanne og ingen lokk. Romkameraten har tre lokk og ingen stekepanne.']]);
+  if (!G.flag('side_moholt_keys')) { G.set('side_moholt_keys'); return G.scene(q.start); }
+  if (!G.has('nokkelbrikke')) return G.scene(q.start);
+  G.take('nokkelbrikke'); G.set('side_keys_done'); await G.scene(q.done); await G.reward('kaffe', 5);
+};
+D.moholt_amb = { repeat: [[['Nablist', 'Jeg har laget en optimal vaskeliste.'], ['Abakul', 'Jeg har laget en app til den.'], ['Byggstudent', 'Jeg vasket kjøkkenet.'], ['Alle', 'Å.']], [['Student', 'Det er ikke tung bagasje. Det er prøvemateriale.']]] };
+E.rival_moholt = async G => {
+  const s = S_();
+  if (G.flag('sluppen_cleared') && s.dex.caught.length >= Object.keys(SPECIES).length) return G.scene(SCENES.post_alt);
+  if (G.flag('league_cleared')) {
+    if (G.beaten('rival_postgame')) return G.scene([['{rival}', 'Du er fortsatt best. Men Sluppen har ikke sett karakterene dine.']]);
+    return void await G.battle('rival_postgame', { ask: true });
+  }
+  await G.scene([['{rival}', `Jeg har ${Math.max(0, G.medals() - 1)} medaljer, tror jeg. Du har ${G.medals()}. Ikke at jeg teller.`], ['{rival}', nextGoal()]]);
+};
+
+// =====================================================================
+// Kartkoblinger: intro til fagprøvene, områdeinnganger
+// =====================================================================
+const TRIAL_MAPS = { havbasseng: 'man_trial', hc_lab: 'hc_trial', smor_gym: 'sm_trial', omega_gym: 'omega_trial', berg_gym: 'berg_trial', aar_gym: 'aar_trial', nabla_gym: 'nabla_trial', abakus_gym: 'abak_trial' };
+E.trial_intro = async G => {
+  const id = game.save.map, d = D[TRIAL_MAPS[id]];
+  if (d && once(G, 'trial_intro_' + id)) await G.scene(d.intro);
+};
+for (const id of Object.keys(TRIAL_MAPS)) MAP_DEFS[id].onEnter = 'trial_intro';
+MAP_DEFS.hybel.onEnter = 'hybel_enter';
+MAP_DEFS.gruve1.onEnter = 'berg_mine_start';
+MAP_DEFS.base5.onEnter = 'base5_enter';
+MAP_DEFS.base1.onEnter = 'base1_enter';
+MAP_DEFS.sluppen.onEnter = 'sluppen_enter';
+MAP_DEFS.samfundet.onEnter = 'samfundet_enter';
+
+// Hendelser som bare er dører
+E.rapido = (G, o) => rapido(o);
+E.shop = async (G, o) => { await shopPanel(o && o.shop); };

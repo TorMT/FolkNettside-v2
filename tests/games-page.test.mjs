@@ -27,60 +27,140 @@ test("Siving-Mon only accepts the exact NTNU endpoint or a localhost override",(
   assert.equal(endpoints.sivingMon.endpoint,"https://tormt.folk.ntnu.no/v2-api/sivingmon.php");
 });
 
-function loadGame(files){
+const GAME_FILES=["data/types-moves.js","data/species.js","data/items.js","data/trainers.js","data/dialogue.js","data/sprites.js","world.js","data/maps.js","data/story.js"];
+function loadGame(files=GAME_FILES){
   return import("node:vm").then(vm=>{
-    const ctx={performance:{now:()=>0}};vm.createContext(ctx);
-    for(const f of files)vm.runInContext(readFileSync(new URL(`../games/siving-mon/js/${f}`,import.meta.url),"utf8"),ctx);
-    return {ctx,vm};
+    const ctx={performance:{now:()=>0},game:{save:{medals:[],flags:{},party:[],bag:{},beaten:[]}}};vm.createContext(ctx);
+    for(const f of files)vm.runInContext(readFileSync(new URL(`../games/siving-mon/js/${f}`,import.meta.url),"utf8"),ctx,{filename:f});
+    return {ctx,run:code=>vm.runInContext(code,ctx)};
   });
 }
 
-test("Siving-Mon data references only defined moves, species, items and encounter tables",async()=>{
-  const {ctx,vm}=await loadGame(["data.js"]);
-  const D=vm.runInContext("({TYPES,TYPE_ORDER,TYPE_CHART,MOVES,MOVE_POOL,SPECIES,ID,STARTERS,ENCOUNTERS,TRAINERS,LEAGUE,ITEMS,START_BAG,GYM_COUNT})",ctx);
-  assert.equal(D.TYPE_ORDER.length,Object.keys(D.TYPES).length);
-  for(const [atk,row] of Object.entries(D.TYPE_CHART)){assert.ok(D.TYPES[atk],atk);for(const def of Object.keys(row))assert.ok(D.TYPES[def],`${atk}->${def}`);}
-  for(const [id,mv] of Object.entries(D.MOVES))assert.ok(D.TYPES[mv.type],`move ${id}`);
-  for(const list of Object.values(D.MOVE_POOL))for(const [,mv] of list)assert.ok(D.MOVES[mv],mv);
-  const names=new Set();
-  for(const [id,sp] of Object.entries(D.SPECIES)){
-    assert.ok(!names.has(sp.name),`duplicate species name ${sp.name}`);names.add(sp.name);
-    assert.ok(D.TYPES[sp.type],`species ${id} type`);
-    assert.ok(sp.learn.some(([lv])=>lv===1),`${sp.name} has a level 1 move`);
-    for(const [lv,mv] of sp.learn)assert.ok(D.MOVES[mv]&&lv>=1,`${sp.name} learns ${mv}`);
-    if(sp.evo)assert.ok(D.SPECIES[sp.evo[1]],`${sp.name} evolves to missing ${sp.evo[1]}`);
-  }
-  assert.ok(Object.keys(D.SPECIES).length>=100,"at least 100 species");
-  for(const n of D.STARTERS)assert.ok(D.ID[n],n);
-  for(const [zone,list] of Object.entries(D.ENCOUNTERS))for(const [n,min,max] of list)assert.ok(D.ID[n]&&min<=max,`${zone}: ${n}`);
-  for(const [id,tr] of Object.entries(D.TRAINERS)){
-    for(const [n] of tr.team)assert.ok(D.ID[n],`trainer ${id} species ${n}`);
-    for(const item of Object.keys(tr.reward||{}))assert.ok(D.ITEMS[item],`trainer ${id} item ${item}`);
-  }
-  for(const k of Object.keys(D.START_BAG))assert.ok(D.ITEMS[k]);
-  assert.equal(Object.values(D.TRAINERS).filter(t=>t.gym).length,D.GYM_COUNT);
-  for(const id of D.LEAGUE)assert.ok(D.TRAINERS[id]);
+test("Siving-Mon has 129 species with the bible's type distribution and six legendaries",async()=>{
+  const {run}=await loadGame();
+  const r=run(`(()=>{const c={};for(const s of Object.values(SPECIES))c[s.types[0]]=(c[s.types[0]]||0)+1;return {n:Object.keys(SPECIES).length,c,leg:LEGENDARIES.map(i=>SPECIES[i].name).sort()};})()`);
+  assert.equal(r.n,129);
+  assert.deepEqual({...r.c},{HAV:16,STAL:15,STROM:13,GIFT:12,STEIN:12,PLANTE:12,DIGITAL:11,PSYKISK:10,MORKE:10,ILD:9,NORMAL:9});
+  assert.deepEqual([...r.leg],["Bergkongen","Eksistensia","Havkolossen","Kjerne-0","NTH-Titan","Singulariteten"]);
 });
 
-test("Siving-Mon map: every door, trainer, gate and zone is reachable from the start",async()=>{
-  const {ctx,vm}=await loadGame(["data.js","world.js"]);
-  vm.runInContext("buildWorld()",ctx);
-  const W=vm.runInContext("({map,doors,npcs,gates,zones,SPAWN,TILES,TRAINERS,ENCOUNTERS,MAP_W,MAP_H,TOWNS})",ctx);
-  const walk=(x,y)=>{const ch=(W.map[y]||[])[x];return ch==="G"||(W.TILES[ch]&&(W.TILES[ch].walk||W.TILES[ch].field));}; // all gates open, all field moves available
-  const seen=new Set([W.SPAWN.x+","+W.SPAWN.y]),queue=[[W.SPAWN.x,W.SPAWN.y]];
-  while(queue.length){const [x,y]=queue.pop();for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const k=(x+dx)+","+(y+dy);if(!seen.has(k)&&walk(x+dx,y+dy)){seen.add(k);queue.push([x+dx,y+dy]);}}}
-  const near=key=>{const [x,y]=key.split(",").map(Number);return [[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>seen.has((x+dx)+","+(y+dy)));};
-  for(const key of Object.keys(W.doors))assert.ok(seen.has(key),`door ${key} ${JSON.stringify(W.doors[key])}`);
-  for(const [key,n] of Object.entries(W.npcs)){assert.ok(W.TRAINERS[n.trainer],`npc ${n.trainer}`);assert.ok(near(key),`trainer ${n.trainer} at ${key}`);}
-  for(const key of Object.keys(W.gates))assert.ok(seen.has(key),`gate ${key}`);
-  for(const z of W.zones){
-    assert.ok(W.ENCOUNTERS[z.table],z.table);
-    let ok=false;for(let y=z.y;y<z.y+z.h;y++)for(let x=z.x;x<z.x+z.w;x++)if(W.TILES[W.map[y][x]].enc&&seen.has(x+","+y))ok=true;
-    assert.ok(ok,`zone ${z.table} has a reachable encounter tile`);
+test("Siving-Mon content only references defined species, moves, items, trainers, events and anchors",async()=>{
+  const {run}=await loadGame();
+  const bad=run(`(()=>{const bad=[];
+    for(const [id,t] of Object.entries(TRAINERS)){for(const [n] of t.team) if(n!=='@rival'&&!ID[n]) bad.push('trener '+id+': '+n);
+      for(const k of Object.keys(t.reward||{})) if(!ITEMS[k]) bad.push('belønning '+k); if(t.talk&&!EVENTS[t.talk]) bad.push('talk '+t.talk);}
+    for(const [z,l] of Object.entries(ENCOUNTERS)) for(const e of l) if(!ID[e[0]]) bad.push('sone '+z+': '+e[0]);
+    for(const b of BEDRIFTSLIGA) for(const [n] of b.team) if(!ID[n]) bad.push('bedriftsliga '+n);
+    for(const s of Object.values(SPECIES)){ for(const m of s.moves||[]) if(!MOVES[m[1]||m]) bad.push('move '+s.name);
+      if(s.evo&&!SPECIES[s.evo.to]) bad.push('evo '+s.name); if(s.evo&&s.evo.item&&!ITEMS[s.evo.item]) bad.push('evo item '+s.evo.item);}
+    for(const id of Object.keys(MAP_DEFS)){ const m=getMap(id);
+      if(m.onEnter&&!EVENTS[m.onEnter]) bad.push('onEnter '+id);
+      for(const z of m.zones) if(z.table&&!ENCOUNTERS[z.table]) bad.push('zone '+z.table);
+      for(const o of Object.values(m.objects)){
+        if(typeof o.talk==='string'&&!EVENTS[o.talk]&&!D[o.talk]) bad.push('talk '+id+' '+o.talk);
+        if(o.event&&!EVENTS[o.event]) bad.push('event '+id+' '+o.event);
+        if(o.type==='event'&&!EVENTS[o.id]) bad.push('hendelse '+id+' '+o.id);
+        if(o.trainer&&!TRAINERS[o.trainer]) bad.push('trener '+id+' '+o.trainer);
+        if(o.to&&(!MAP_DEFS[o.to]||(o.at&&!getMap(o.to).anchors[o.at]))) bad.push('dør '+id+' → '+o.to+'.'+o.at);
+        if((o.type==='item'||o.type==='slot')&&o.item&&!ITEMS[o.item]) bad.push('gjenstand '+o.item);
+        if(o.shop&&!SHOPS[o.shop]) bad.push('butikk '+o.shop);
+      }
+      for(const [k,a] of Object.entries(m.anchors)){ const ob=m.objects[a.x+','+a.y]; if(ob&&['npc','sign','thing','item','switch','node'].includes(ob.type)) bad.push('anker sperret '+id+'.'+k); }
+    }
+    for(const [k,b] of Object.entries(BUS_STOPS)) if(!getMap(b.map).anchors[b.at]) bad.push('buss '+k);
+    return bad;})()`);
+  assert.deepEqual([...bad],[]);
+});
+
+test("Siving-Mon dialogue follows the bible format: valid lines, known tokens, short text boxes",async()=>{
+  const {run}=await loadGame();
+  const bad=run(`(()=>{const bad=[];
+    const isLine=x=>typeof x==='string'||(Array.isArray(x)&&x.length===2&&typeof x[0]==='string'&&typeof x[1]==='string');
+    const chk=(w,list)=>{ if(list==null) return; if(typeof list==='string') list=[list]; if(!Array.isArray(list)) return bad.push('ikke liste '+w);
+      if(!list.every(isLine)) for(const v of list){ const vv=isLine(v)?[v]:v; if(!Array.isArray(vv)||!vv.every(isLine)) bad.push('format '+w); }
+      for(const l of list.flat(2)) if(typeof l==='string'&&l.length>200) bad.push('for lang '+w); };
+    for(const [id,d] of Object.entries(D)) for(const [k,v] of Object.entries(d)) chk('D.'+id+'.'+k,v);
+    for(const [id,sc] of Object.entries(SCENES)) { if(Array.isArray(sc)) chk(id,sc); else for(const [k,v] of Object.entries(sc)) chk(id+'.'+k,v); }
+    for(const e of RANDOM_EVENTS) { chk(e.id,e.lines); if(!e.regions.length) bad.push('region '+e.id); }
+    const toks=new Set(['player','starter','rival','mon','badges','credits','price','grade','trainer','fieldMove']);
+    for(const m of JSON.stringify([D,SCENES,RANDOM_EVENTS,SYS,RAPIDO_LINES,SIT_LINES,LEGEND_TEXT]).matchAll(/\\{(\\w+)\\}/g)) if(!toks.has(m[1])) bad.push('token '+m[1]);
+    for(const id of Object.keys(TRAINERS)) if(!D[TRAINERS[id].dlg||id]&&id!=='eksamen') bad.push('mangler dialog '+id);
+    return bad;})()`);
+  assert.deepEqual([...bad],[]);
+});
+
+test("Siving-Mon field moves: every required type can be caught before its obstacle",async()=>{
+  const {run}=await loadGame();
+  // sone som kan nås før feltangrepet trengs
+  const before={fremdrift:"havna",etsing:"hc",moment:"smorekoppen",induksjon:"omega",boring:"berg",konstruksjon:"tyholt",gravitasjon:"nabla",overstyring:"abakus"};
+  for(const [fm,zone] of Object.entries(before)){
+    const ok=run(`ENCOUNTERS[${JSON.stringify(zone)}].some(e=>FIELD_MOVES[${JSON.stringify(fm)}].types.some(t=>SPECIES[ID[e[0]]].types.includes(t)))`);
+    assert.ok(ok,`${fm} mangler kompatibelt monster i ${zone}`);
   }
-  const used=new Set(Object.values(W.npcs).map(n=>n.trainer));
-  for(const [id,tr] of Object.entries(W.TRAINERS))if(!tr.gym&&!tr.league)assert.ok(used.has(id),`trainer ${id} is placed on the map`);
-  const F=vm.runInContext("FIELD_MOVES",ctx);
-  for(const [id,f] of Object.entries(F)){assert.ok(W.TRAINERS[f.badge]&&W.TRAINERS[f.badge].gym,id);assert.ok(W.TILES&&Object.values(W.TILES).some(t=>t.field===id)||id==="lys",`field move ${id} is used on the map`);}
-  for(const t of W.TOWNS)assert.ok(Object.values(W.doors).some(d=>d.kind==="gym"&&d.id===t.gym),t.name);
+});
+
+test("Siving-Mon story is completable step by step and nothing is reachable too early",async()=>{
+  const {run}=await loadGame();
+  const out=run(`(()=>{
+    let solved=false;
+    const solve=()=>{ const ms=id=>(WORLD_STATE.maps[id] ||= {sw:{},slots:{},crates:{},seq:{},cleared:{}});
+      Object.assign(ms('hc_lab').sw,{v0:true,v2:true}); Object.assign(ms('omega_gym').sw,{A:true,B:true,C:true});
+      for(const id of ['smor_gym','aar_gym']) for(const o of Object.values(getMap(id).objects)) if(o.type==='slot') ms(id).slots[o.x+','+o.y]=true;
+      for(const id of ['berg_gym','sluppen']){ const m=getMap(id); const plates=Object.values(m.objects).filter(o=>o.type==='plate'); m.crates.forEach((c,i)=>{ if(plates[i]) ms(id).crates[c.id]=plates[i].x+','+plates[i].y; }); }
+      ms('abakus_gym').seq['dbg:done']=true; ms('serverrom').seq['srv:done']=true; };
+    function reach(flags, medals, abil){
+      game.save.flags=flags; game.save.medals=medals; game.save.beaten=Object.keys(flags).filter(k=>k.startsWith('beaten_')).map(k=>k.slice(7));
+      WORLD_STATE.flags=flags; WORLD_STATE.maps={}; WORLD_STATE.abilities=new Set(abil); WORLD_STATE.beaten=new Set(game.save.beaten); if(solved) solve();
+      const seen=new Set(), q=[['hybel',3,3]], objs=new Set();
+      const ok=(m,x,y)=>{ if(x<0||y<0||x>=m.w||y>=m.h) return false; const o=objAt(m,x,y); if(o&&objSolid(m,o)) return false;
+        const t=TILES[m.tiles[y][x]]; if(t&&t.field) return WORLD_STATE.abilities.has(t.field); return walkable(m,x,y); };
+      while(q.length){ const [id,x,y]=q.pop(), k=id+':'+x+','+y; if(seen.has(k)) continue; seen.add(k);
+        const m=getMap(id), o=objAt(m,x,y);
+        if(o&&o.type==='warp'&&o.to&&!(o.cond&&!o.cond(stateHelpers(m)))){ const a=getMap(o.to).anchors[o.at]; q.push([o.to,a.x,a.y]); }
+        if(o&&o.type==='portal'){ const p=Object.values(m.objects).find(p=>p.type==='portal'&&p.pair===o.pair&&p!==o); if(p) q.push([id,p.x,ok(m,p.x,p.y+1)?p.y+1:p.y-1]); }
+        for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy, ob=objAt(m,nx,ny); if(ob) objs.add(ob.talk||ob.trainer||ob.event||ob.item); if(ok(m,nx,ny)) q.push([id,nx,ny]); }
+      }
+      return objs;
+    }
+    const F={barsling_complete:1}, M=[], A=[], miss=[], early=[];
+    const step=(label,targets,notYet=[])=>{ const r=reach(F,M,A); for(const t of targets) if(!r.has(t)) miss.push(label+': '+t); for(const t of notYet) if(r.has(t)) early.push(label+': '+t); };
+    const gym=(n,f)=>{ M.push('gym'+n); A.push(f); };
+    step('start',['professor','hybel_kalender']);
+    Object.assign(F,{starter_chosen:1,mh_quest_started:1}); step('Mannhullet',['mh_assistent','modellskip','agent_man'],['hc_labsjef']);
+    Object.assign(F,{mh_quest_done:1}); solved=true; step('Havbasseng',['gym1']);
+    gym(1,'fremdrift'); step('Fremdrift',['hc_labsjef','samf_trade','laven_leder','med_student'],['regulator']);
+    Object.assign(F,{hc_quest_started:1,hc_r1:1,hc_r2:1,hc_r3:1,hc_reagens_3:1,hc_quest_done:1}); step('HC',['hc_forsterker','gym2']);
+    gym(2,'etsing'); step('Etsing',['regulator','reservedel'],['om_kontroll']);
+    Object.assign(F,{sm_started:1,sm_regulator:1,sm_quest_done:1}); step('Smørekoppen',['tegninger','gym3']);
+    gym(3,'moment'); step('Moment',['om_kontroll','trafo1','trafo2','trafo3'],['savnet1']);
+    Object.assign(F,{om_started:1,om_trafo_3:1,om_quest_done:1}); step('Omega',['gym4']);
+    gym(4,'induksjon'); step('Induksjon',['savnet1','savnet2','savnet3','admin_berg'],['aar_bygg']);
+    Object.assign(F,{be_quest_done:1}); step('Berg',['gym5']);
+    gym(5,'boring'); step('Boring',['aar_bygg'],['nabla_forsker']);
+    Object.assign(F,{aar_quest_started:1,aar_m1:1,aar_m2:1,aar_m3:1,aar_bridge:1}); step('Aarhønen',['gym6']);
+    gym(6,'konstruksjon'); step('Konstruksjon',['nabla_forsker','nabla_lab1','nabla_lab2','nabla_lab3'],['abak_nettverk']);
+    Object.assign(F,{na_quest_done:1}); step('Nabla',['gym7']);
+    gym(7,'gravitasjon'); step('Gravitasjon',['abak_nettverk','serverlogg','agent_ab','tarn_maaling'],['base_hjelper']);
+    Object.assign(F,{ab_quest_done:1}); step('Abakus',['gym8']);
+    gym(8,'overstyring'); step('Overstyring',['base_hjelper','base_energikilde','admin_base','dragvoll_hjelper'],['str_merch']);
+    Object.assign(F,{beaten_admin_base:1}); step('Kontrollrommet',['leder']);
+    Object.assign(F,{dragvoll_cleared:1}); step('Stripa',['str_merch','rival_stripa'],['liga_e1']);
+    Object.assign(F,{beaten_rival_stripa:1,liga_1:1,liga_2:1,liga_3:1,liga_4:1}); step('Ligaen',['liga_e1','liga_rektor']);
+    Object.assign(F,{league_cleared:1}); step('Postgame',['postgame_hoved','bergkongen','eksistensia','kjerne0','krypt_boss','munk_boss']);
+    return {miss,early};
+  })()`);
+  assert.deepEqual([...out.miss],[]);
+  assert.deepEqual([...out.early],[]);
+});
+
+test("Siving-Mon sprites: every mapped trainer exists and every image file is present and small",async()=>{
+  const {run}=await loadGame();
+  const r=run(`({ids:Object.keys(TRAINER_SPRITE).filter(id=>!TRAINERS[id]), files:[...new Set([...Object.values(TRAINER_SPRITE),...SPRITE_PREFIX.flatMap(p=>p[1]),'trenere/helbredelse_01.png'])], gyms:['gym1','gym2','gym3','gym4','gym5','gym6','gym7','gym8','eksamen'].filter(id=>!trainerSprite(id))})`);
+  assert.deepEqual([...r.ids],[]);
+  assert.deepEqual([...r.gyms],[]);
+  for(const f of r.files){
+    const url=new URL(`../games/siving-mon/img/${f}`,import.meta.url);
+    assert.ok(existsSync(url),f);
+    assert.ok(readFileSync(url).length<60_000,`${f} er for stor`);
+  }
 });
