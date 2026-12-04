@@ -90,3 +90,6 @@ button { font: inherit; cursor: pointer; }
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .tabs button { padding: 5px 10px; font-size: 13px; }
 .tabs button.sel { background: #0ea5e9; color: #04131d; border-color: #0ea5e9; }
+#portrait { position: absolute; right: 3%; bottom: 30%; height: 52%; max-width: 40%; object-fit: contain; object-position: bottom; pointer-events: none; z-index: 3; filter: drop-shadow(0 4px 6px rgba(0,0,0,.45)); }
+#dialog { z-index: 4; }
+#battle:not([hidden]) ~ #portrait { bottom: auto; top: 3%; height: 40%; right: 30%; max-width: 30%; }

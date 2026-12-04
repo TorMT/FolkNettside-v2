@@ -27,7 +27,7 @@ test("Siving-Mon only accepts the exact NTNU endpoint or a localhost override",(
   assert.equal(endpoints.sivingMon.endpoint,"https://tormt.folk.ntnu.no/v2-api/sivingmon.php");
 });
 
-const GAME_FILES=["data/types-moves.js","data/species.js","data/items.js","data/trainers.js","data/dialogue.js","world.js","data/maps.js","data/story.js"];
+const GAME_FILES=["data/types-moves.js","data/species.js","data/items.js","data/trainers.js","data/dialogue.js","data/sprites.js","world.js","data/maps.js","data/story.js"];
 function loadGame(files=GAME_FILES){
   return import("node:vm").then(vm=>{
     const ctx={performance:{now:()=>0},game:{save:{medals:[],flags:{},party:[],bag:{},beaten:[]}}};vm.createContext(ctx);
@@ -151,4 +151,16 @@ test("Siving-Mon story is completable step by step and nothing is reachable too 
   })()`);
   assert.deepEqual([...out.miss],[]);
   assert.deepEqual([...out.early],[]);
+});
+
+test("Siving-Mon sprites: every mapped trainer exists and every image file is present and small",async()=>{
+  const {run}=await loadGame();
+  const r=run(`({ids:Object.keys(TRAINER_SPRITE).filter(id=>!TRAINERS[id]), files:[...new Set([...Object.values(TRAINER_SPRITE),...SPRITE_PREFIX.flatMap(p=>p[1]),'trenere/helbredelse_01.png'])], gyms:['gym1','gym2','gym3','gym4','gym5','gym6','gym7','gym8','eksamen'].filter(id=>!trainerSprite(id))})`);
+  assert.deepEqual([...r.ids],[]);
+  assert.deepEqual([...r.gyms],[]);
+  for(const f of r.files){
+    const url=new URL(`../games/siving-mon/img/${f}`,import.meta.url);
+    assert.ok(existsSync(url),f);
+    assert.ok(readFileSync(url).length<60_000,`${f} er for stor`);
+  }
 });

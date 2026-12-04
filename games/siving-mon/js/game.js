@@ -125,7 +125,8 @@ const trainerDisplayName = tr => (tr.name === '@rival' ? game.save.rival.name : 
 async function trainerRepeat(id) {
   const tr = TRAINERS[id], d = dlgOf(id);
   const list = (game.save.flags.league_cleared && d.postgame) || d.repeat || tr.after || d.win;
-  await sayLines(list, trainerDisplayName(tr));
+  UI.portrait(trainerSprite(id));
+  try { await sayLines(list, trainerDisplayName(tr)); } finally { UI.portrait(null); }
 }
 
 // ---------- Tilfeldige småhendelser (8 %, maks én per femte områdeskifte, ingen gjentakelser før alle er brukt) ----------
@@ -511,11 +512,13 @@ const G = {
   async battle(id, extra = {}) {
     const tr = TRAINERS[id], s = game.save;
     if (!alive(s.party).length) { await UI.say('Du har ingen Siving-Mon som kan kjempe. Gå til en RAPIDO først.'); return 'lose'; }
-    const d = dlgOf(id), who = trainerDisplayName(tr);
+    const d = dlgOf(id), who = trainerDisplayName(tr), sprite = trainerSprite(id);
+    UI.portrait(sprite);
     if (!extra.quiet) await sayLines(d.pre_battle || tr.before, who);
-    if (extra.ask && await UI.choose(`Vil du ta kampen mot ${who}?`, ['Ja', 'Nei, en annen gang']) !== 0) { await UI.say(`${who}: «Greit. Du vet hvor du finner meg.»`); return 'declined'; }
+    if (extra.ask && await UI.choose(`Vil du ta kampen mot ${who}?`, ['Ja', 'Nei, en annen gang']) !== 0) { await UI.say(`${who}: «Greit. Du vet hvor du finner meg.»`); UI.portrait(null); return 'declined'; }
     const team = buildTeam(typeof tr.team === 'function' ? tr.team(s) : tr.team, tr.name);
     const r = await runBattle(Object.assign({ team, trainer: id, trainerName: who, tutorial: tr.tutorial }, extra));
+    UI.portrait(sprite);
     if (r === 'win') {
       const first = !s.beaten.includes(id);
       if (first) s.beaten.push(id);
@@ -533,8 +536,10 @@ const G = {
       }
     } else {
       if (!extra.quiet) await sayLines(d.loss || [SYS.genericLoss], d.loss ? who : null);
+      UI.portrait(null);
       if (!extra.tutorial && !tr.tutorial && !extra.noBlackout) await blackout();
     }
+    UI.portrait(null);
     syncWorldState(); game.autosave();
     return r;
   },
@@ -586,6 +591,7 @@ async function rapido(o) {
   const a = o && o.key && m.anchors[o.key];
   s.respawn = a ? { map: m.id, x: a.x, y: a.y } : { map: m.id, x: s.x, y: s.y + 1 };
   const region = (o && o.key && o.key.startsWith('rapido_') && o.key.slice(7)) || m.region;
+  UI.portrait(RAPIDO_SPRITE);
   if (o && o.key === 'rapido_stripa' && !s.flags.stripa_end_seen) { s.flags.stripa_end_seen = true; await sayLines(SCENES.stripa_end); }
   while (true) {
     const i = await UI.choose(`RAPIDO-medarbeider: «${RAPIDO_LINES.hei}»`, ['Helbred laget', 'Lagringsboks', 'Ha det']);
@@ -597,6 +603,7 @@ async function rapido(o) {
     } else if (i === 1) { await UI.say(RAPIDO_LINES.boks); await boxPanel(); }
     else break;
   }
+  UI.portrait(null);
   game.autosave();
 }
 function shopPanel(shopId) {

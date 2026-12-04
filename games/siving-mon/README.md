@@ -72,6 +72,14 @@ steg uten at noe nås for tidlig.
 - **Nye arter:** legg linjer nederst i riktig type i `DEX` (`species.js`) – rekkefølgen bestemmer dex-nummeret, og
   lagringer refererer til nummeret.
 
+## Sprites
+
+`img/bosser/` (de åtte fagmesterne og Eksamen) og `img/trenere/` er beskåret og nedskalert fra spritepakken
+(originalene ligger utenfor repoet). Koblingen trener → bilde står i `js/data/sprites.js`: først en eksplisitt ID,
+ellers et bilde valgt fast ut fra ID-prefikset (`hc_`, `omega_`, …). Bildet vises over dialogboksen når treneren
+snakker og ved kampstart. Kartfigurene er fortsatt enkle former. Nytt bilde: høyde ca. 180 px, PNG med alfakanal
+under 60 kB (testen sjekker), legg det i `img/trenere/` og før det inn i `TRAINER_SPRITE`.
+
 ## Lagring
 
 `localStorage['sivingmon-save-v2']`, `SAVE_VERSION = 2`. Lagringer fra versjon 1 tas vare på, men kan ikke spilles

@@ -275,6 +275,7 @@ async function runBattle(opts) {
     await say(`${foeName} sender ut ${monName(E.mon)}!`);
     if (opts.onSendOut) await opts.onSendOut(E.mon, say);
   }
+  UI.portrait(null);
   await say(`Kom igjen, ${monName(P.mon)}!`);
 
   while (!result) {
