@@ -528,7 +528,7 @@
     "year": 2026,
     "summary": "3D-printet festeplate til ABLOY 6540 klikkhengsel på en Swedoor-innerdør, som erstatter en sprukket original. Modellert i Fusion etter kalipermål, bilder og produsentens målsatte tegning.",
     "problem": "Plastplaten i dørbladet som hengselbladet klikker inn i hadde sprukket gjennom begge skruehullene, så døra hang skjevt. En ny originaldel koster 120–160 kr og må hentes i butikk.",
-    "solution": "Omriss, skruehull og hengselbladets mål ble hentet fra ABLOY-tegningen (65 × 39 mm, R17,5, hullavstand 44 mm, blad 30 × 2,5 mm), mens tykkelsen ble målt på døra. Platen har en lukket kanal for hengselbladet og en fjærende klikk-tunge som låser i firkanthullet i bladet.",
+    "solution": "Omriss og hengselbladets mål ble hentet fra ABLOY-tegningen (65 × 39 mm, R17,5, blad 30 × 2,5 mm), mens tykkelsen (5 mm) og hullavstanden ble målt på originalen. Platen har en kanal for hengselbladet og en fjærende klikk-tunge som låser i firkanthullet i bladet.",
     "skills": [
       "Fusion",
       "Parametrisk CAD",
@@ -559,7 +559,7 @@
       "Materialkostnad omtrent 15 g plast, mot 120–160 kr for en ny originaldel."
     ],
     "next": [
-      "Printe på nytt i hvit PETG med 100 % fyll, slik at platen tåler varig last og matcher døra."
+      "Printe v2 i hvit PETG med 100 % fyll: kanalen er åpen bak slik at bunnen av utfresingen i døra blir bakveggen (ingen bro eller overheng ved print med fronten ned), og hullavstanden er rettet til 38,6 mm etter måling på originalen."
     ],
     "gallery": [
       {
