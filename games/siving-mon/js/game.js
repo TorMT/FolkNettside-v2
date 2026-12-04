@@ -23,6 +23,8 @@ const game = {
       rules: RULES_VERSION, manuals: [],
       // V6: holdegjenstander (egen beholdning), skjulte prestasjoner, klær
       held: {}, achievements: {}, unlockedSkins: ['standard'], skinId: 'standard',
+      // V7: vennskap (bok over daglige grenser og engangsbelønninger) og valgt følgesvenn
+      friendLedger: {}, friendOnce: {}, followerUid: null,
     };
   },
   normalize(save) {
@@ -32,7 +34,7 @@ const game = {
     save.dex.seen ||= []; save.dex.caught ||= [];
     // PHP kan gjøre tomme objekter om til tomme lister; lister mister tekstnøkler i JSON, så gjør dem til objekter igjen.
     const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
-    for (const k of ['flags', 'maps', 'bag', 'stats', 'rival', 'held', 'achievements']) save[k] = obj(save[k]);
+    for (const k of ['flags', 'maps', 'bag', 'stats', 'rival', 'held', 'achievements', 'friendLedger', 'friendOnce']) save[k] = obj(save[k]);
     if (Array.isArray(save.skins)) save.unlockedSkins = [...new Set([...save.unlockedSkins, ...save.skins])]; // referansefeltet i V6
     save.unlockedSkins = save.unlockedSkins.filter(k => SKINS[k]);
     if (!SKINS[save.skinId]) save.skinId = 'standard';
@@ -51,6 +53,8 @@ const game = {
     }
     save.party = save.party.map(m => migrateMon(m, from)).filter(Boolean);
     save.box = save.box.map(m => migrateMon(m, from)).filter(Boolean);
+    // Vennskap mangler i eldre lagringer: 50, starteren (egen, ikke byttet) 70
+    for (const m of [...save.party, ...save.box]) initFriend(m, m.species === save.starter && !m.traded && (!m.ot || m.ot === save.name));
     for (const k of Object.keys(save.bag)) if (!ITEMS[k] || !(save.bag[k] > 0)) { if (save.bag[k] > 0) save.money += 300 * save.bag[k]; delete save.bag[k]; }
     // Ingen softlock: alle med medaljen har feltmanualen (gjenbrukbar).
     save.manuals = Array.isArray(save.manuals) ? save.manuals : [];
@@ -97,6 +101,7 @@ const game = {
     this.save = Object.assign(this.normalize(save), keep); this.rev = rev; this.saveLocal(); syncWorldState();
   },
   addMon(mon, silent) {
+    initFriend(mon);
     if (this.save.party.length < 6) this.save.party.push(mon);
     else { this.save.box.push(mon); if (!silent) toast(`${monName(mon)} ble sendt til lagringsboksen.`); }
     this.markCaught(mon.species);
@@ -192,7 +197,7 @@ async function maybeRandomEvent(region) {
   if ((f.evt_cooldown || 0) > 0) { f.evt_cooldown--; return; }
   if (Math.random() >= 0.08) return;
   const seen = Array.isArray(f.evt_seen) ? f.evt_seen : [];
-  let pool = RANDOM_EVENTS.filter(e => e.regions.includes(region) && (!e.requires || f[e.requires]));
+  let pool = RANDOM_EVENTS.filter(e => e.regions.includes(region) && (!e.requires || f[e.requires]) && (!e.cond || e.cond(s)));
   if (!pool.length) return;
   let fresh = pool.filter(e => !seen.includes(e.id));
   if (!fresh.length) { f.evt_seen = seen.filter(id => !pool.some(e => e.id === id)); fresh = pool; }
@@ -201,6 +206,7 @@ async function maybeRandomEvent(region) {
   f.evt_cooldown = 4;
   game.held.clear();
   await withBusy(async () => {
+    if (e.optional && await UI.choose('Noe skjer i nærheten. Bli og se?', ['Ja', 'Gå videre'], { columns: 2 }) !== 0) return;
     await sayLines(e.lines);
     if (e.battle && await UI.choose('Ta en frivillig debattkamp?', ['Ja', 'Nei, gå videre']) === 0) {
       const lvl = Math.max(5, Math.round(Math.max(...s.party.map(m => m.level)) * 0.85));
@@ -362,7 +368,7 @@ function loop(now) {
       game.lastStep = now;
       step([...game.held].pop());
     }
-    drawWorld(wctx, curMap(), { x: game.save.x, y: game.save.y, dir: game.save.dir, color: game.save.color, skinId: game.save.skinId, moving: now - game.lastStep < STEP_MS + 40 && game.held.size > 0 });
+    drawWorld(wctx, curMap(), { x: game.save.x, y: game.save.y, dir: game.save.dir, color: game.save.color, skinId: game.save.skinId, follower: followerView(), moving: now - game.lastStep < STEP_MS + 40 && game.held.size > 0 });
   } else { wctx.fillStyle = '#0c4a6e'; wctx.fillRect(0, 0, canvas.width, canvas.height); }
   requestAnimationFrame(loop);
 }
@@ -390,6 +396,7 @@ async function step(dir) {
   const from = [s.x, s.y];
   s.x = nx; s.y = ny;
   if (s.skinId === 'tisk' || s.tiskProgress) tiskStep(from, [nx, ny]);
+  followerStep(from, dir);
   const o = objAt(m, nx, ny);
   if (o && o.type === 'warp') { game.held.clear(); await withBusy(() => doWarp(o)); return; }
   if (o && o.type === 'portal') { game.held.clear(); await withBusy(() => usePortal(m, o)); return; }
@@ -428,7 +435,9 @@ async function warpTo(map, x, y, dir) {
   const s = game.save;
   s.map = map; s.x = x; s.y = y; s.dir = dir || s.dir;
   resetTisk();
+  followerReset();
   const m = getMap(map);
+  followerVisit(map);
   Sound.sfx('door');
   if (!s.visited.includes(m.region)) s.visited.push(m.region);
   syncWorldState();
@@ -446,6 +455,8 @@ async function interact() {
   if (game.busy || !game.save) return;
   const s = game.save, m = curMap(), [dx, dy] = DIRV[s.dir], x = s.x + dx, y = s.y + dy;
   const o = objAt(m, x, y), ms = mapState(m.id);
+  const fv = followerView();
+  if (!o && fv && fv.x === x && fv.y === y) return withBusy(talkToFollower);
   await withBusy(async () => {
     if (o) switch (o.type) {
       case 'sign': return UI.say(o.text);
@@ -774,6 +785,7 @@ function monCard(m, extra = '') {
   const pct = Math.max(0, m.hp / st.hp * 100);
   return `<div class="mon"><canvas width="64" height="64" data-sp="${m.species}" ${m.shiny ? 'data-shiny="1"' : ''}></canvas><div class="mon-info">
     <b>${esc(monName(m))}</b>${m.shiny ? ' <span title="Shiny">✨</span>' : ''} ${typeBadges(monTypes(m))} <span class="lv">Lv ${m.level}</span>${m.status ? ` <span class="type" style="background:${STATUS[m.status].color}">${STATUS[m.status].short}</span>` : ''}
+    ${friendBadge(m)}
     ${m.heldItem ? `<span class="held" title="${esc(HELD[m.heldItem]?.description || '')}">${heldIcon(m.heldItem, 16)} ${esc(heldName(m.heldItem))}</span>` : ''}
     <div class="hp ${pct <= 20 ? 'low' : pct <= 50 ? 'mid' : ''}"><i style="width:${pct}%"></i></div>
     <small>${m.hp}/${st.hp} HP${mark('hp')} · ${['atk', 'def', 'spatk', 'spdef', 'spd'].map(k => `${STAT_SHORT[k]} ${st[k]}${mark(k)}`).join(' · ')}${m.ot && m.ot !== game.save.name ? ' · fra ' + esc(m.ot) : ''}</small>
@@ -800,10 +812,12 @@ function partyPanel() {
         ${i > 0 ? `<button data-up="${i}" title="Sett først">↑ Først</button>` : '<small class="muted">Leder</small>'}
         <button data-moves="${i}">Angrep</button>
         <button data-held="${i}">Gjenstand</button>
+        <button data-follow="${i}" ${followerMon() === m ? 'disabled' : ''}>${followerMon() === m ? 'Følger deg' : 'Følg meg'}</button>
         <button data-nick="${i}">Kallenavn</button></div>`)).join('');
       paintMonCanvases(body);
       body.querySelectorAll('[data-moves]').forEach(b => b.onclick = async () => { await movesPanel(p[+b.dataset.moves]); render(); });
       body.querySelectorAll('[data-held]').forEach(b => b.onclick = async () => { await equipHeldPanel(p[+b.dataset.held]); render(); });
+      body.querySelectorAll('[data-follow]').forEach(b => b.onclick = () => { game.save.followerUid = p[+b.dataset.follow].uid; followerReset(); game.autosave(); render(); });
       body.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { const [m] = p.splice(+b.dataset.up, 1); p.unshift(m); game.autosave(); render(); });
       body.querySelectorAll('[data-nick]').forEach(b => b.onclick = () => {
         const m = p[+b.dataset.nick], n = prompt('Kallenavn (tomt = artsnavn)', m.nick || '');
@@ -911,10 +925,11 @@ function dexPanel() {
       return `<h3>${typeBadges([type])} ${caught}/${list.length} </h3><div class="dex">` +
         list.map(([id, sp]) => {
           const seen = s.dex.seen.includes(+id), got = s.dex.caught.includes(+id);
-          return `<div class="dex-entry ${got ? 'caught' : seen ? 'seen' : ''}">${seen ? `<canvas width="64" height="64" data-sp="${id}"></canvas>` : '<div class="unknown">?</div>'}<small>#${id} ${seen ? esc(sp.name) : '???'}${sp.legendary && seen ? ' ★' : ''}</small></div>`;
+          return `<button class="dex-entry ${got ? 'caught' : seen ? 'seen' : ''}" ${seen ? `data-dex="${id}"` : 'disabled'}>${seen ? `<canvas width="64" height="64" data-sp="${id}"></canvas>` : '<div class="unknown">?</div>'}<small>#${id} ${seen ? esc(sp.name) : '???'}${sp.legendary && seen ? ' ★' : ''}</small></button>`;
         }).join('') + '</div>';
     }).join('');
     paintMonCanvases(body);
+    body.querySelectorAll('[data-dex]').forEach(b => b.onclick = () => dexEntryPanel(+b.dataset.dex));
   });
 }
 function fmtTime(ms) { const h = Math.floor(ms / 3600000), mi = Math.floor(ms / 60000) % 60; return `${h} t ${mi} min`; }

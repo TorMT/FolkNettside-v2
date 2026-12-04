@@ -86,6 +86,7 @@ E.havbasseng_hendelse = async G => {
   }
   s.starter = ID[pick]; s.rival.starter = pick;
   const mon = createMon(ID[pick], 5, s.name);
+  mon.friendship = FRIENDSHIP.starter;
   game.addMon(mon, true); s.stats.catches--;
   await G.say(`Du fikk ${pick}!`);
   await G.scene(SCENES.prolog_tutorial);

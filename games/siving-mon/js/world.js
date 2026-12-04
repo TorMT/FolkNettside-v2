@@ -235,6 +235,10 @@ function drawWorld(ctx, m, player) {
     const px = (cx - camX) * TILE, py = (cy - camY) * TILE;
     if (!tileImg(ctx, 'crate', px, py)) { ctx.fillStyle = '#a16207'; ctx.fillRect(px + 3, py + 3, TILE - 6, TILE - 6); }
   }
+  if (player.follower && typeof drawFollower === 'function') {
+    const f = player.follower, fx = (f.x - camX) * TILE, fy = (f.y - camY) * TILE;
+    persons.push({ y: f.y - 0.01, draw: () => drawFollower(ctx, fx, fy, f, t) });
+  }
   const ppx = (player.x - camX) * TILE + (player.ox || 0), ppy = (player.y - camY) * TILE + (player.oy || 0);
   const under = tileAt(m, player.x, player.y);
   persons.push({ y: player.y, draw: () => {

@@ -12,6 +12,8 @@ Object.assign(RULES.HOOKS, {
     let f = 1;
     const a = heldOf(att), d = heldOf(def);
     if (a === 'kok') f *= HELD.kok.value;
+    // V7: vennskap gir 0–10 % ekstra på angrep med STAB (friendBoost settes i kampen, 0 i rangerte kamper)
+    if (att.friendBoost && (att.types || []).includes(m.type)) f *= 1 + att.friendBoost;
     if (a === 'hjelpeark' && m.category === 'special') f *= HELD.hjelpeark.value;
     if (a === 'eksamenssett' && m.type === 'VANLIG') f *= HELD.eksamenssett.value;
     if (a === 'skiftenokkel' && m.type === 'STAL') f *= HELD.skiftenokkel.value;

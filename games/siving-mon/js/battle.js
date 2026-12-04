@@ -65,6 +65,7 @@ async function gainXp(mon, amount, say) {
     const after = monStats(mon);
     if (mon.hp > 0) mon.hp = Math.min(after.hp, mon.hp + after.hp - before.hp);
     Sound.sfx('levelup');
+    if (typeof addFriend === 'function' && game.save?.party.includes(mon)) addFriend(mon, FR.gains.level);
     await say(`${monName(mon)} gikk opp til level ${mon.level}!`);
     for (const [lv, id] of SPECIES[mon.species].learn) if (lv === mon.level) await offerMove(mon, id, say);
   }
@@ -136,6 +137,7 @@ async function runBattle(opts) {
     c.hp = Math.max(0, Math.min(c.base.hp, mon.hp)); c.status = mon.status || null; c.statusTurns = mon.status === 'frost' ? 2 : 0;
     for (const id of mon.moves) c.pp[id] = mon.pp[id] ?? MOVES[id].pp;
     c.heldItem = mon.heldItem || null;
+    c.friendBoost = opts.ranked ? 0 : friendTier(mon).boost;
     const ab = abilityOf(mon);
     if (ab !== c.ability) { c.ability = ab; c.abilityKind = ABILITIES[ab]?.kind; }
     return { mon, c };
@@ -148,12 +150,25 @@ async function runBattle(opts) {
   };
   let P = side(alive(party)[0]), E = side(enemy[0]);
   participants = new Set([P.mon]);
+  const everIn = new Set([P.mon]); // alle som har vært ute (vennskap etter kampen)
 
   // --- tegning ---
   const view = { pClip: 'idle', eClip: 'idle', pT0: 0, eT0: 0, hideP: false, hideE: false, busy: false, flash: 0 };
   const EPOS = { x: 470, y: 170, s: 2.5 }, PPOS = { x: 170, y: 302, s: 2.5 };
+  // Bakgrunnen (320×180) tegnes i 2× og forlenges nedover med bakkestripen, så tekstboksen kan ligge oppå scenen.
   function drawBg() {
-    if (!drawImg(ctx, `assets/backgrounds/${bgName}.png`, 0, -20, 640, 360)) { ctx.fillStyle = '#155e75'; ctx.fillRect(0, 0, cv.width, cv.height); }
+    const bg = img(`assets/backgrounds/${bgName}.png`);
+    ctx.imageSmoothingEnabled = false;
+    if (bg.complete && bg.naturalWidth) {
+      ctx.drawImage(bg, 0, 0, 320, 180, 0, -20, 640, 360);
+      for (let y = 340; y < cv.height; y += 30) ctx.drawImage(bg, 0, 165, 320, 15, 0, y, 640, 30);
+    } else { ctx.fillStyle = '#155e75'; ctx.fillRect(0, 0, cv.width, cv.height); }
+    const g = ctx.createLinearGradient(0, 250, 0, cv.height);
+    g.addColorStop(0, 'rgba(4,10,16,0)'); g.addColorStop(1, 'rgba(4,10,16,0.6)');
+    ctx.fillStyle = g; ctx.fillRect(0, 250, cv.width, cv.height - 250);
+    const v = ctx.createRadialGradient(320, 200, 180, 320, 220, 480);
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.35)');
+    ctx.fillStyle = v; ctx.fillRect(0, 0, cv.width, cv.height);
   }
   function drawMonAt(S, pos, sideName, clip, t, hidden) {
     if (hidden || !S || S.c.hp <= 0 && clip !== 'faint') return;
@@ -172,30 +187,56 @@ async function runBattle(opts) {
     }
     if (!ANIM || !ANIM.monster(ctx, String(S.mon.species), sideName, pos.x, pos.y, clip, t, pos.s)) drawMon(ctx, S.mon.species, pos.x, pos.y - 50, 50, sideName === 'back');
   }
-  function hpBar(x, y, S, showNum) {
-    const mon = S.mon, mh = S.c.base.hp, r = Math.max(0, S.c.hp / mh);
-    ctx.fillStyle = 'rgba(15,23,42,0.82)'; ctx.fillRect(x, y, 236, 64);
-    ctx.fillStyle = '#fff'; ctx.font = 'bold 15px system-ui'; ctx.textAlign = 'left';
-    ctx.fillText(`${monName(mon)}  Lv ${mon.level}`, x + 10, y + 20, showNum ? 150 : 216);
-    monTypes(mon).slice().reverse().forEach((t, i) => {
-      ctx.fillStyle = TYPES[t].color; ctx.fillRect(x + 176 - i * 54, y + 44, 50, 14);
-      ctx.fillStyle = '#000'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center'; ctx.fillText(TYPES[t].name, x + 201 - i * 54, y + 55);
-    });
-    ctx.fillStyle = '#333'; ctx.fillRect(x + 10, y + 30, 216, 8);
-    ctx.fillStyle = r > 0.5 ? '#22c55e' : r > 0.2 ? '#eab308' : '#ef4444'; ctx.fillRect(x + 10, y + 30, 216 * r, 8);
-    ctx.textAlign = 'left'; ctx.font = '11px system-ui';
-    let sx = x + 10;
-    for (const st of [S.c.status, S.c.confusion ? 'confusion' : null].filter(Boolean)) {
-      ctx.fillStyle = STATUS[st].color; ctx.fillRect(sx, y + 44, 30, 14); ctx.fillStyle = '#000'; ctx.fillText(STATUS[st].short, sx + 3, y + 55); sx += 34;
+  // HUD: halvgjennomsiktige glassbokser som ligger oppå scenen. HP glir mot ny verdi i stedet for å hoppe.
+  function glass(x, y, w, h) {
+    ctx.save();
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, 10);
+    ctx.fillStyle = 'rgba(6,16,24,0.58)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(x + 1, y + 1, w - 2, h / 2, [9, 9, 0, 0]); ctx.fillStyle = 'rgba(255,255,255,0.04)'; ctx.fill();
+    ctx.restore();
+  }
+  function pill(x, y, text, color) {
+    ctx.font = '600 10px system-ui'; const w = ctx.measureText(text).width + 12;
+    ctx.beginPath(); ctx.roundRect(x, y, w, 15, 7); ctx.fillStyle = color; ctx.globalAlpha = 0.85; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.fillStyle = '#0b1117'; ctx.textAlign = 'left'; ctx.fillText(text, x + 6, y + 11);
+    return w + 4;
+  }
+  function hpBar(x, y, S, showNum, team) {
+    const mon = S.mon, mh = S.c.base.hp, W = 250, H = showNum ? 70 : 58;
+    S.disp = S.disp == null || S.dispMon !== mon ? S.c.hp : S.disp + (S.c.hp - S.disp) * 0.18;
+    S.dispMon = mon;
+    if (Math.abs(S.disp - S.c.hp) < 0.3) S.disp = S.c.hp;
+    const r = Math.max(0, S.disp / mh);
+    glass(x, y, W, H);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#f8fafc'; ctx.font = '700 15px system-ui';
+    ctx.fillText(monName(mon) + (mon.shiny ? ' ✦' : ''), x + 12, y + 21, 150);
+    ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(226,232,240,0.75)'; ctx.font = '600 12px system-ui';
+    ctx.fillText(`Lv ${mon.level}`, x + W - 12, y + 20);
+    // HP-linje
+    const bx = x + 12, by = y + 29, bw = W - 24;
+    ctx.beginPath(); ctx.roundRect(bx, by, bw, 6, 3); ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fill();
+    if (r > 0) {
+      ctx.beginPath(); ctx.roundRect(bx, by, Math.max(4, bw * r), 6, 3);
+      ctx.fillStyle = r > 0.5 ? '#4ade80' : r > 0.2 ? '#facc15' : '#f87171'; ctx.fill();
     }
-    const stg = Object.entries(S.c.stages).filter(([, v]) => v).map(([k, v]) => `${STAT_NAMES[k].slice(0, 4)}${v > 0 ? '+' : ''}${v}`).join(' ');
-    if (stg) { ctx.fillStyle = '#e5e7eb'; ctx.fillText(stg, sx, y + 55); }
-    if (showNum) { ctx.fillStyle = '#fff'; ctx.textAlign = 'right'; ctx.font = '12px system-ui'; ctx.fillText(`${Math.max(0, S.c.hp)} / ${mh}`, x + 226, y + 20); }
+    // Typer, status og stadier
+    let sx = x + 12;
+    for (const t of monTypes(mon)) sx += pill(sx, y + 40, TYPES[t].name, TYPES[t].color);
+    for (const st of [S.c.status, S.c.confusion ? 'confusion' : null].filter(Boolean)) sx += pill(sx, y + 40, STATUS[st].short, STATUS[st].color);
+    const stg = Object.entries(S.c.stages).filter(([, v]) => v).map(([k, v]) => `${STAT_NAMES[k].slice(0, 3)}${v > 0 ? '+' : ''}${v}`).join(' ');
+    ctx.textAlign = 'left'; ctx.font = '600 10px system-ui';
+    if (stg) { ctx.fillStyle = 'rgba(226,232,240,0.8)'; ctx.fillText(stg, sx + 2, y + 51); }
+    if (showNum) { ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(241,245,249,0.9)'; ctx.font = '600 12px system-ui'; ctx.fillText(`${Math.max(0, Math.round(S.disp))} / ${mh}`, x + W - 12, y + 64); }
+    // Lagkuler (hvor mange som fortsatt kan kjempe)
+    if (team && team.length > 1) team.forEach((m, i) => {
+      ctx.beginPath(); ctx.arc(x + W - 14 - i * 11, y + 47, 3.5, 0, 7);
+      ctx.fillStyle = m.hp > 0 ? 'rgba(248,250,252,0.85)' : 'rgba(148,163,184,0.3)'; ctx.fill();
+    });
   }
   function drawHud() {
-    hpBar(16, 14, E, false);
-    if (P) hpBar(390, 232, P, true);
-    if (!opts.wild) enemy.forEach((m, i) => { ctx.fillStyle = m.hp > 0 ? '#f87171' : '#555'; ctx.beginPath(); ctx.arc(26 + i * 16, 92, 5, 0, 7); ctx.fill(); });
+    hpBar(16, 14, E, false, opts.wild ? null : enemy);
+    if (P) hpBar(374, 232, P, true, party);
   }
   function drawScene(now) {
     drawBg();
@@ -282,10 +323,11 @@ async function runBattle(opts) {
       await UI.say(`${monName(party[i])} er allerede ute!`);
     }
   }
-  async function sendOut(mon) { sync(P); P = side(mon); participants.add(mon); view.hideP = false; Sound.cry(mon.species); await clip('p', 'enter', 500); }
+  async function sendOut(mon) { sync(P); P = side(mon); participants.add(mon); everIn.add(mon); view.hideP = false; Sound.cry(mon.species); await clip('p', 'enter', 500); }
 
   async function handlePlayerFaint() {
     info.faints++;
+    if (!opts.pvp) addFriend(P.mon, FR.gains.faint);
     await clip('p', 'faint', 600);
     await say(`${monName(P.mon)} besvimte!`);
     participants.delete(P.mon);
@@ -411,7 +453,7 @@ async function runBattle(opts) {
     if (result === 'run') Sound.sfx('escape');
     // Midlertidige effekter forsvinner etter kamp; primærstatus består (RAPIDO fjerner den).
     if (!opts.pvp && (result === 'win' || result === 'caught')) for (const m of party) await checkEvolution(m, say);
-    if (!opts.pvp) achievementsAfterBattle(opts, result, info);
+    if (!opts.pvp) { achievementsAfterBattle(opts, result, info); friendshipAfterBattle(opts, result, [...everIn]); }
   } finally {
     cancelAnimationFrame(raf);
     overlay.hidden = true;

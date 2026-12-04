@@ -215,3 +215,25 @@ test("Siving-Mon direct battles: the shared seed gives both players the same ran
   for(const a of ["ping","duel_challenge","duel_respond","duel_state","duel_move","duel_result","duel_claim","duel_forfeit","duels_recent"])assert.match(php,new RegExp(`case '${a}'`));
   assert.match(php,/Valg vises først når begge har valgt/);
 });
+
+test("Siving-Mon V7 and creative add-on: followers cover every species, flavour texts name real species, friendship bonus only on STAB",async()=>{
+  const {run,ctx}=await loadGame([...GAME_FILES,"data/v6.js","data/v7.js"]);
+  Object.assign(ctx,{addEventListener(){},document:{addEventListener(){},hidden:false},localStorage:{getItem:()=>null,setItem(){}}});
+  const vm=await import("node:vm");
+  vm.runInContext(readFileSync(new URL("../games/siving-mon/js/extras.js",import.meta.url),"utf8"),ctx,{filename:"extras.js"});
+  const r=JSON.parse(run(`(()=>{
+    const names=new Set(Object.values(SPECIES).map(s=>s.name));
+    const mk=boost=>{const c=RULES.createCombatant(SPECIES[ID['Bølgis']],40,[MOVES.sprut],ABILITIES,{uid:'f'});c.friendBoost=boost;return c;};
+    const d=RULES.createCombatant(SPECIES[ID['Propello']],40,[],ABILITIES,{uid:'g'});
+    const stab=MOVES.sprut.type==='HAV', base=RULES.damage(mk(0),d,MOVES.sprut,TYPE_CHART,()=>0.5).amount, best=RULES.damage(mk(0.1),d,MOVES.sprut,TYPE_CHART,()=>0.5).amount;
+    const off=Object.entries(MOVES).find(([,m])=>m.power&&m.type!=='HAV'&&m.category==='physical')[1];
+    const offA=RULES.damage(mk(0),d,off,TYPE_CHART,()=>0.5).amount, offB=RULES.damage(mk(0.1),d,off,TYPE_CHART,()=>0.5).amount;
+    return JSON.stringify({missingFollowers:Object.keys(SPECIES).filter(id=>!FOLLOWERS.species[id]),badFlavor:Object.keys(DEX_FLAVOR).filter(n=>!names.has(n)),
+      stab,base,best,offA,offB,tiers:FRIENDSHIP.tiers.at(-1).boost,events:CREATIVE_EVENTS.length,lines:CREATIVE_EVENTS.every(e=>e.lines.length&&e.regions.length)});
+  })()`));
+  assert.deepEqual(r.missingFollowers,[]); assert.deepEqual(r.badFlavor,[]);
+  assert.ok(r.stab); assert.ok(r.best>r.base&&r.best<=Math.ceil(r.base*1.1)+1,`STAB move gets up to 10 % (${r.base} → ${r.best})`);
+  assert.equal(r.offA,r.offB,"no friendship bonus without STAB");
+  assert.equal(r.tiers,0.1); assert.ok(r.events>20); assert.ok(r.lines);
+  for(const f of ["followers.png","followers_shiny.png"])assert.ok(existsSync(new URL(`../games/siving-mon/assets/v7/${f}`,import.meta.url)));
+});

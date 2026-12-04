@@ -19,6 +19,7 @@ function teamFromServer(team, fair) {
     if (fair) mon.level = 50;
     mon.heldItem = HELD[m.heldItem] ? m.heldItem : null;
     mon.shiny = !!m.shiny; mon.hiddenAbility = !!m.hiddenAbility;
+    mon.friendship = Number.isFinite(m.friendship) ? m.friendship : FRIENDSHIP.start;
     healMon(mon);
     return mon;
   }).filter(Boolean);
@@ -143,7 +144,8 @@ async function playDuel(id) {
   Net.inDuel = true;
   let result;
   try {
-    result = await runBattle({ team: enemy, party, pvp: foe, trainerName: foe, introText: true, bg: 'league', live: { me, rng: seededRng(st.seed), exchange } });
+    // Rettferdig modus er rangert: alle på level 50 og ingen vennskapsbonus. Ekte level bruker vennskapet slik det er.
+    result = await runBattle({ team: enemy, party, pvp: foe, trainerName: foe, introText: true, bg: 'league', ranked: !!st.fair, live: { me, rng: seededRng(st.seed), exchange } });
   } catch (e) {
     const s = e.ended;
     result = e.forfeit ? 'lose' : s && s.winner ? (s.winner === me ? 'win' : 'lose') : null;

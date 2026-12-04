@@ -237,6 +237,7 @@ function team_of(array $save): array {
         'uid' => is_string($m['uid'] ?? null) ? mb_substr($m['uid'], 0, 40) : null, 'fieldLearned' => str_list($m['fieldLearned'] ?? [], 10),
         'heldItem' => is_string($m['heldItem'] ?? null) && preg_match(SKIN_RE, $m['heldItem']) ? $m['heldItem'] : null,
         'shiny' => !empty($m['shiny']), 'hiddenAbility' => !empty($m['hiddenAbility']), 'rules' => $rules,
+        'friendship' => is_int($m['friendship'] ?? null) ? max(0, min(255, $m['friendship'])) : 50,
     ], array_slice($save['party'] ?? [], 0, 6));
 }
 function rating(int $uid): array {
@@ -536,6 +537,7 @@ case 'trade_accept': {
     $reply = take_mon($mine, (string)param('mon', '')) ?? fail('Fant ikke monsteret ditt');
     $offer = json_decode($t['offer_mon'], true);
     $offer['traded'] = true; $reply['traded'] = true;
+    $offer['friendship'] = 50; $reply['friendship'] = 50;   // ny eier: vennskapet starter på nytt (V7)
     give_mon($mine, $offer);
     $theirs = load_save((int)$t['from_user'])['save'];
     give_mon($theirs, $reply);
