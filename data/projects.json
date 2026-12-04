@@ -573,6 +573,11 @@
         "caption": "Den sprukne originalplaten"
       },
       {
+        "src": "./assets/demos/festeplate/img/original.jpg",
+        "alt": "Den gamle festeplaten demontert, med avbrukket kanalvegg og sprekk gjennom nedre skruehull",
+        "caption": "Originalen tatt ut av døra"
+      },
+      {
         "src": "./assets/demos/festeplate/img/printing.jpg",
         "alt": "Voron 2.4 som printer første lag av festeplaten",
         "caption": "Første lag på Voron 2.4"
