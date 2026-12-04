@@ -37,6 +37,28 @@ def js(name, value):
     return f'const {name} = {json.dumps(value, ensure_ascii=False, separators=(",", ":"))};\n'
 
 
+HOOKS = ('const HOOKS={damageFactor:()=>1,defenseFactor:()=>1,directHit:(a,d,m,r)=>r.amount,accuracy:(a,m)=>m.acc,'
+         'orderBonus:()=>0,speedFactor:()=>1,blocksConfusion:()=>false,endTurn:()=>0};\n')
+# Krokpunkter i pakkens regler (V6-integrasjonen: holdegjenstander). Hver erstatning må treffe nøyaktig én gang.
+HOOK_PATCHES = [
+    ("defense=effective(def,special?'spdef':'def')", "defense=effective(def,special?'spdef':'def')*HOOKS.defenseFactor(def,m)"),
+    ("*(.85+.15*rng())*ability)", "*(.85+.15*rng())*ability*HOOKS.damageFactor(att,def,m,mult))"),
+    ("const d=effective(a,'spd')-effective(b,'spd');",
+     "const k=HOOKS.orderBonus(a)-HOOKS.orderBonus(b);if(k)return k>0?[0,1]:[1,0];const d=effective(a,'spd')*HOOKS.speedFactor(a)-effective(b,'spd')*HOOKS.speedFactor(b);"),
+    ("if(rng()*100>=move.acc)return {miss:true};", "if(rng()*100>=HOOKS.accuracy(att,move))return {miss:true};"),
+    ("const actual=hurt(def,r.amount);", "const actual=hurt(def,HOOKS.directHit(att,def,move,r));"),
+    ("if(s==='confusion'){if(a.confusion)return false;", "if(s==='confusion'){if(a.confusion||HOOKS.blocksConfusion(a))return false;"),
+    ("return {residual,regenerated};", "const item=a.hp>0?HOOKS.endTurn(a):0;return {residual,regenerated,item};"),
+]
+
+
+def add_hooks(code):
+    for a, b in HOOK_PATCHES:
+        assert code.count(a) == 1, f'Krokpunkt ikke funnet i pakkens regler: {a}'
+        code = code.replace(a, b)
+    return code
+
+
 def write_rules(pack):
     """balance.mjs + field.mjs som klassisk skript (RULES-objekt). Logikken er uendret; bare export fjernes."""
     import re
@@ -45,9 +67,11 @@ def write_rules(pack):
         src = (pack / 'runtime' / f).read_text(encoding='utf-8')
         names += re.findall(r'^export\s+(?:async\s+)?(?:function|const|class)\s+([A-Za-z_$][\w$]*)', src, re.M)
         body.append(re.sub(r'^export\s+', '', src, flags=re.M))
+    code = add_hooks('\n'.join(body))
     out = ('// GENERERT av tools/import_pack.py fra pakkens runtime/balance.mjs og runtime/field.mjs (V4-kampregler, V3-feltregler).\n'
            '// Eneste kilde til skade, status, PP, rekkefølge, angrepsvalg og feltlåser. Ikke rediger for hånd.\n'
-           'const RULES = (() => {\n' + '\n'.join(body) + '\nreturn { ' + ', '.join(names) + ' };\n})();\n')
+           '// HOOKS er tomme kroker (ingen effekt) som js/held-items.js fyller med V6-holdegjenstandene.\n'
+           'const RULES = (() => {\n' + HOOKS + code + '\nreturn { HOOKS, ' + ', '.join(names) + ' };\n})();\n')
     (GAME / 'js/rules.js').write_text(out, encoding='utf-8')
 
 

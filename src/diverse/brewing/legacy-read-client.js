@@ -1,6 +1,6 @@
 import {
   getFolkAccessToken,getFolkAccountSnapshot,validateFolkAuthConfig
-} from "../../platform/folkside-auth.js?v=1c71485918b3cda06a6d9b067fed9f30fb6664e7";
+} from "../../platform/folkside-auth.js?v=9cadb07441d0974c42c1135c5cad1ae5827e01de";
 
 export const LEGACY_READ_BASE=
   "https://aeuouzkiyddfjtjfdosp.supabase.co/functions/v1/legacy-brewing/";

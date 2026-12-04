@@ -12,12 +12,12 @@
 <header class="bar">
   <a class="back" href="../../#/spill">← Spill</a>
   <h1>Siving-Mon</h1>
-  <button class="menu-btn" data-pad="menu" aria-label="Meny">☰</button>
+  <button class="menu-btn" data-pad="menu" aria-label="Meny">☰<span class="badge" data-net-badge hidden></span></button>
 </header>
 <main class="stage">
   <div class="screen">
     <canvas id="world" width="640" height="480" aria-label="Spillverden"></canvas>
-    <div id="battle" hidden><canvas id="bcanvas" width="640" height="320"></canvas></div>
+    <div id="battle" hidden><canvas id="bcanvas" width="640" height="480"></canvas></div>
     <img id="portrait" alt="" hidden>
     <div id="dialog" hidden role="dialog" aria-live="polite"></div>
     <div id="panel" hidden role="dialog"></div>
@@ -42,6 +42,8 @@
 <script src="js/data/pack.js"></script>
 <script src="js/data/campaign.js"></script>
 <script src="js/rules.js"></script>
+<script src="js/data/v6.js"></script>
+<script src="js/extras.js"></script>
 <script src="js/anim.js"></script>
 <script src="js/data/anim-data.js"></script>
 <script src="js/data/items.js"></script>
@@ -51,7 +53,10 @@
 <script src="js/world.js"></script>
 <script src="js/data/maps.js"></script>
 <script src="js/data/story.js"></script>
+<script src="js/data/v7.js"></script>
+<script src="js/companions.js"></script>
 <script src="js/battle.js"></script>
+<script src="js/net.js"></script>
 <script src="js/game.js"></script>
 </body>
 </html>
