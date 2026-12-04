@@ -1,8 +1,9 @@
-import {escapeHTML} from "../viewers/utils.js?v=dd695ea87f5322ece4a167bd1132c85ae2a16057";
+import {escapeHTML} from "../viewers/utils.js?v=3fec015a98d55432c3fab30ae9dd3f7265e386ca";
 export const PRIMARY_NAV=[
   {id:"portfolio",label:"Projects",route:"/portfolio"},
   {id:"engineering",label:"Engineering",route:"/engineering"},
   {id:"diverse",label:"Diverse",route:"/diverse"},
+  {id:"spill",label:"Spill",route:"/spill"},
   {id:"about",label:"About",route:"/about"},
   {id:"cv",label:"CV",route:"/cv"},
   {id:"contact",label:"Contact",route:"/contact"}
@@ -65,6 +66,7 @@ export function renderTopShell(active,{coursesLabel="Courses",account={},folkAcc
   </header>
   <nav class="mobile-nav" aria-label="Primary">${mobile}</nav>
   <nav class="mobile-more-menu" id="mobile-more-menu" aria-label="Additional navigation" hidden>
+    <button type="button" data-go="/spill">Spill</button>
     <button type="button" data-go="/about">About</button>
     <button type="button" data-go="/cv">CV</button>
     <button type="button" data-go="/contact">Contact</button>

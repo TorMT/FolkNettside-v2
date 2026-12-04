@@ -1,4 +1,4 @@
-import {createModelDocument} from "../model-document.js?v=dd695ea87f5322ece4a167bd1132c85ae2a16057";
+import {createModelDocument} from "../model-document.js?v=3fec015a98d55432c3fab30ae9dd3f7265e386ca";
 
 export const CAD_EXTENSIONS=["step","stp","iges","igs","brep"];
 const MAX_TRIANGLES=1_500_000;

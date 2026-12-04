@@ -3,8 +3,8 @@
  * Public read; only allowlisted Supabase Auth users can write, enforced by Postgres RLS.
  * NTNU files/paths are never modified by this module.
  */
-import {validateNTNUDisplayNames} from "../courses/ntnu-display-names.js?v=dd695ea87f5322ece4a167bd1132c85ae2a16057";
-import {validateFolkAuthConfig,getFolkAccessToken,getFolkAccountSnapshot} from "./folkside-auth.js?v=dd695ea87f5322ece4a167bd1132c85ae2a16057";
+import {validateNTNUDisplayNames} from "../courses/ntnu-display-names.js?v=3fec015a98d55432c3fab30ae9dd3f7265e386ca";
+import {validateFolkAuthConfig,getFolkAccessToken,getFolkAccountSnapshot} from "./folkside-auth.js?v=3fec015a98d55432c3fab30ae9dd3f7265e386ca";
 
 const KINDS=new Set(["course-title","course-description","section","file"]);
 const MAX_ROWS=5000;

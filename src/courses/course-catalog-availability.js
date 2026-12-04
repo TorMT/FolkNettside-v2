@@ -1,4 +1,4 @@
-import {escapeHTML} from "../viewers/utils.js?v=dd695ea87f5322ece4a167bd1132c85ae2a16057";
+import {escapeHTML} from "../viewers/utils.js?v=3fec015a98d55432c3fab30ae9dd3f7265e386ca";
 
 /**
  * A partial NTNU index read is not the same as an empty public semester.
