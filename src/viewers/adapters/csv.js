@@ -1,8 +1,8 @@
-import {escapeHTML,fetchText} from "../utils.js?v=3e147793dcabb0e5bdb68f223a78d773acd08a76";
-import {publicCodePreviewURL} from "../ntnu-public-code.js?v=3e147793dcabb0e5bdb68f223a78d773acd08a76";
-import {createDomFinder} from "../dom-search.js?v=3e147793dcabb0e5bdb68f223a78d773acd08a76";
-import {detectCSVDelimiter,filterDelimitedRows,parseDelimitedText} from "../csv-core.js?v=3e147793dcabb0e5bdb68f223a78d773acd08a76";
-import {csvTableDisplayLimits} from "../csv-display-limits.js?v=3e147793dcabb0e5bdb68f223a78d773acd08a76";
+import {escapeHTML,fetchText} from "../utils.js?v=1c71485918b3cda06a6d9b067fed9f30fb6664e7";
+import {publicCodePreviewURL} from "../ntnu-public-code.js?v=1c71485918b3cda06a6d9b067fed9f30fb6664e7";
+import {createDomFinder} from "../dom-search.js?v=1c71485918b3cda06a6d9b067fed9f30fb6664e7";
+import {detectCSVDelimiter,filterDelimitedRows,parseDelimitedText} from "../csv-core.js?v=1c71485918b3cda06a6d9b067fed9f30fb6664e7";
+import {csvTableDisplayLimits} from "../csv-display-limits.js?v=1c71485918b3cda06a6d9b067fed9f30fb6664e7";
 
 export async function render(container,resource){
   const source=await fetchText(publicCodePreviewURL(resource));

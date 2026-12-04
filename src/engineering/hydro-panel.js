@@ -1,8 +1,8 @@
-import {hydrostaticCurveRows,hydrostaticParticulars} from "../hydro/stability.js?v=3e147793dcabb0e5bdb68f223a78d773acd08a76";
-import {gzMetrics} from "../hydro/gz.js?v=3e147793dcabb0e5bdb68f223a78d773acd08a76";
-import {estimateSmallAngleRollPeriod} from "../hydro/roll-period.js?v=3e147793dcabb0e5bdb68f223a78d773acd08a76";
-import {auditHydroCurve,auditSmallAngleGz} from "../hydro/numerical-audit.js?v=3e147793dcabb0e5bdb68f223a78d773acd08a76";
-import {hydroForcesHTML} from "./hydro-force-diagram.js?v=3e147793dcabb0e5bdb68f223a78d773acd08a76";
+import {hydrostaticCurveRows,hydrostaticParticulars} from "../hydro/stability.js?v=1c71485918b3cda06a6d9b067fed9f30fb6664e7";
+import {gzMetrics} from "../hydro/gz.js?v=1c71485918b3cda06a6d9b067fed9f30fb6664e7";
+import {estimateSmallAngleRollPeriod} from "../hydro/roll-period.js?v=1c71485918b3cda06a6d9b067fed9f30fb6664e7";
+import {auditHydroCurve,auditSmallAngleGz} from "../hydro/numerical-audit.js?v=1c71485918b3cda06a6d9b067fed9f30fb6664e7";
+import {hydroForcesHTML} from "./hydro-force-diagram.js?v=1c71485918b3cda06a6d9b067fed9f30fb6664e7";
 
 function esc(value){
   return String(value??"").replace(/[&<>"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[char]));

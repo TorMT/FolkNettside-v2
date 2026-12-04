@@ -21,7 +21,7 @@
     "base": "https://tormt.folk.ntnu.no/v2-api/brewing.php/"
   },
   "sivingMon": {
-    "enabled": false,
+    "enabled": true,
     "endpoint": "https://tormt.folk.ntnu.no/v2-api/sivingmon.php"
   }
 }

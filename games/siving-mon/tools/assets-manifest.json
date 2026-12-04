@@ -1,0 +1,7113 @@
+{
+  "tileSize": 16,
+  "tiles": {
+    "grass": {
+      "src": "assets/tiles/grass.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "ground",
+      "encounters": false,
+      "fieldMove": null
+    },
+    "grass_dark": {
+      "src": "assets/tiles/grass_dark.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "ground",
+      "encounters": false,
+      "fieldMove": null
+    },
+    "grass_autumn": {
+      "src": "assets/tiles/grass_autumn.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "ground",
+      "encounters": false,
+      "fieldMove": null
+    },
+    "sand": {
+      "src": "assets/tiles/sand.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "ground",
+      "encounters": false,
+      "fieldMove": null
+    },
+    "dirt": {
+      "src": "assets/tiles/dirt.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "ground",
+      "encounters": false,
+      "fieldMove": null
+    },
+    "gravel": {
+      "src": "assets/tiles/gravel.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "ground",
+      "encounters": false,
+      "fieldMove": null
+    },
+    "rock_floor": {
+      "src": "assets/tiles/rock_floor.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "ground",
+      "encounters": false,
+      "fieldMove": null
+    },
+    "snow": {
+      "src": "assets/tiles/snow.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "ground",
+      "encounters": false,
+      "fieldMove": null
+    },
+    "floor_lab": {
+      "src": "assets/tiles/floor_lab.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "ground",
+      "encounters": false,
+      "fieldMove": null
+    },
+    "floor_wood": {
+      "src": "assets/tiles/floor_wood.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "ground",
+      "encounters": false,
+      "fieldMove": null
+    },
+    "floor_stone": {
+      "src": "assets/tiles/floor_stone.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "ground",
+      "encounters": false,
+      "fieldMove": null
+    },
+    "asphalt": {
+      "src": "assets/tiles/asphalt.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "ground",
+      "encounters": false,
+      "fieldMove": null
+    },
+    "water": {
+      "src": "assets/tiles/water.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "ground",
+      "encounters": false,
+      "fieldMove": "seile",
+      "animation": {
+        "src": "assets/tiles/water_anim.png",
+        "frames": 4,
+        "frameMs": 220
+      }
+    },
+    "deep_water": {
+      "src": "assets/tiles/deep_water.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "ground",
+      "encounters": false,
+      "fieldMove": "seile",
+      "animation": {
+        "src": "assets/tiles/deep_water_anim.png",
+        "frames": 4,
+        "frameMs": 220
+      }
+    },
+    "ice": {
+      "src": "assets/tiles/ice.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "ground",
+      "encounters": false,
+      "fieldMove": null
+    },
+    "tall_grass": {
+      "src": "assets/tiles/tall_grass.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "ground",
+      "encounters": true,
+      "fieldMove": null
+    },
+    "dark_grass": {
+      "src": "assets/tiles/dark_grass.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "ground",
+      "encounters": true,
+      "fieldMove": null
+    },
+    "path": {
+      "src": "assets/tiles/path.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "ground",
+      "encounters": false,
+      "fieldMove": null
+    },
+    "road_horizontal": {
+      "src": "assets/tiles/road_horizontal.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "road_vertical": {
+      "src": "assets/tiles/road_vertical.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "road_cross": {
+      "src": "assets/tiles/road_cross.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "road_corner_ne": {
+      "src": "assets/tiles/road_corner_ne.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "road_corner_nw": {
+      "src": "assets/tiles/road_corner_nw.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "road_corner_se": {
+      "src": "assets/tiles/road_corner_se.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "road_corner_sw": {
+      "src": "assets/tiles/road_corner_sw.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "bridge_horizontal": {
+      "src": "assets/tiles/bridge_horizontal.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "bridge_vertical": {
+      "src": "assets/tiles/bridge_vertical.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "shore_n": {
+      "src": "assets/tiles/shore_n.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "shore_s": {
+      "src": "assets/tiles/shore_s.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "shore_e": {
+      "src": "assets/tiles/shore_e.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "shore_w": {
+      "src": "assets/tiles/shore_w.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "stairs": {
+      "src": "assets/tiles/stairs.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "rail": {
+      "src": "assets/tiles/rail.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "wall": {
+      "src": "assets/tiles/wall.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "wall_dark": {
+      "src": "assets/tiles/wall_dark.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "fence": {
+      "src": "assets/tiles/fence.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "gate": {
+      "src": "assets/tiles/gate.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "door": {
+      "src": "assets/tiles/door.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "rug": {
+      "src": "assets/tiles/rug.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "lab_bench": {
+      "src": "assets/tiles/lab_bench.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "server_rack": {
+      "src": "assets/tiles/server_rack.png",
+      "width": 32,
+      "height": 32,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        16,
+        31
+      ]
+    },
+    "desk": {
+      "src": "assets/tiles/desk.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "bookshelf": {
+      "src": "assets/tiles/bookshelf.png",
+      "width": 32,
+      "height": 32,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        16,
+        31
+      ]
+    },
+    "exam_desk": {
+      "src": "assets/tiles/exam_desk.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "stand": {
+      "src": "assets/tiles/stand.png",
+      "width": 32,
+      "height": 32,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        16,
+        31
+      ]
+    },
+    "sign": {
+      "src": "assets/tiles/sign.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "manhole": {
+      "src": "assets/tiles/manhole.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "flower": {
+      "src": "assets/tiles/flower.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "lamp": {
+      "src": "assets/tiles/lamp.png",
+      "width": 32,
+      "height": 32,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        16,
+        31
+      ]
+    },
+    "trash": {
+      "src": "assets/tiles/trash.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "bench": {
+      "src": "assets/tiles/bench.png",
+      "width": 32,
+      "height": 32,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        16,
+        31
+      ]
+    },
+    "bicycle": {
+      "src": "assets/tiles/bicycle.png",
+      "width": 32,
+      "height": 32,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        16,
+        31
+      ]
+    },
+    "boat": {
+      "src": "assets/tiles/boat.png",
+      "width": 32,
+      "height": 32,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        16,
+        31
+      ]
+    },
+    "buoy": {
+      "src": "assets/tiles/buoy.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "traffic_cone": {
+      "src": "assets/tiles/traffic_cone.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "crate": {
+      "src": "assets/tiles/crate.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "barrel": {
+      "src": "assets/tiles/barrel.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "stone": {
+      "src": "assets/tiles/stone.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "ore": {
+      "src": "assets/tiles/ore.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "small_tree": {
+      "src": "assets/tiles/small_tree.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": "motorsag",
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "bush": {
+      "src": "assets/tiles/bush.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "pine": {
+      "src": "assets/tiles/pine.png",
+      "width": 32,
+      "height": 32,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        16,
+        31
+      ]
+    },
+    "birch": {
+      "src": "assets/tiles/birch.png",
+      "width": 32,
+      "height": 32,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        16,
+        31
+      ]
+    },
+    "oak": {
+      "src": "assets/tiles/oak.png",
+      "width": 32,
+      "height": 32,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        16,
+        31
+      ]
+    },
+    "stump": {
+      "src": "assets/tiles/stump.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "mushroom": {
+      "src": "assets/tiles/mushroom.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "flowerbed": {
+      "src": "assets/tiles/flowerbed.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "rock_barrier": {
+      "src": "assets/tiles/rock_barrier.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": "sprenge",
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "chem_barrier": {
+      "src": "assets/tiles/chem_barrier.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": "etsing",
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "power_box": {
+      "src": "assets/tiles/power_box.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": "induksjon",
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "digital_lock": {
+      "src": "assets/tiles/digital_lock.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": "overstyring",
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "construction_gap": {
+      "src": "assets/tiles/construction_gap.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": "konstruksjon",
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "portal": {
+      "src": "assets/tiles/portal.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": "gravitasjon",
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "ladder": {
+      "src": "assets/tiles/ladder.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "chest": {
+      "src": "assets/tiles/chest.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "capsule_pickup": {
+      "src": "assets/tiles/capsule_pickup.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "snowbank": {
+      "src": "assets/tiles/snowbank.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "cobble": {
+      "src": "assets/tiles/cobble.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "crosswalk": {
+      "src": "assets/tiles/crosswalk.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "dock": {
+      "src": "assets/tiles/dock.png",
+      "width": 16,
+      "height": 16,
+      "solid": false,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "wave_tank": {
+      "src": "assets/tiles/wave_tank.png",
+      "width": 32,
+      "height": 32,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        16,
+        31
+      ]
+    },
+    "pipe": {
+      "src": "assets/tiles/pipe.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "gear_machine": {
+      "src": "assets/tiles/gear_machine.png",
+      "width": 32,
+      "height": 32,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        16,
+        31
+      ]
+    },
+    "transformer": {
+      "src": "assets/tiles/transformer.png",
+      "width": 32,
+      "height": 32,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        16,
+        31
+      ]
+    },
+    "test_tube_rack": {
+      "src": "assets/tiles/test_tube_rack.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "computer": {
+      "src": "assets/tiles/computer.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "chalkboard": {
+      "src": "assets/tiles/chalkboard.png",
+      "width": 32,
+      "height": 32,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        16,
+        31
+      ]
+    },
+    "coffee_machine": {
+      "src": "assets/tiles/coffee_machine.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "potted_plant": {
+      "src": "assets/tiles/potted_plant.png",
+      "width": 16,
+      "height": 16,
+      "solid": true,
+      "kind": "object",
+      "fieldMove": null,
+      "anchor": [
+        8,
+        15
+      ]
+    }
+  },
+  "buildings": {
+    "samfundet": {
+      "src": "assets/landmarks/samfundet.png",
+      "width": 112,
+      "height": 96,
+      "anchor": [
+        56,
+        91
+      ],
+      "footprintTiles": [
+        7,
+        4
+      ],
+      "doorPixel": [
+        56,
+        91
+      ],
+      "solid": true,
+      "category": "landmarks",
+      "artRevision": "facade-v2",
+      "referenceUrl": "https://byggeprosjekter.bygg.no/2024-trondelag/studentersamfundet-i-trondhjem/2615570",
+      "style": "original simplified pixel-art interpretation"
+    },
+    "hovedbygningen": {
+      "src": "assets/landmarks/hovedbygningen.png",
+      "width": 144,
+      "height": 112,
+      "anchor": [
+        72,
+        107
+      ],
+      "footprintTiles": [
+        9,
+        4
+      ],
+      "doorPixel": [
+        72,
+        107
+      ],
+      "solid": true,
+      "category": "landmarks",
+      "artRevision": "facade-v2",
+      "referenceUrl": "https://snl.no/NTNU",
+      "style": "original simplified pixel-art interpretation"
+    },
+    "tyholttarnet": {
+      "src": "assets/landmarks/tyholttarnet.png",
+      "width": 80,
+      "height": 144,
+      "anchor": [
+        40,
+        139
+      ],
+      "footprintTiles": [
+        5,
+        6
+      ],
+      "doorPixel": [
+        40,
+        139
+      ],
+      "solid": true,
+      "category": "landmarks",
+      "artRevision": "facade-v2",
+      "referenceUrl": "https://no.hotels.com/go/norge/tyholttarnet-trondheim",
+      "style": "original simplified pixel-art interpretation"
+    },
+    "nidarosdomen": {
+      "src": "assets/landmarks/nidarosdomen.png",
+      "width": 144,
+      "height": 144,
+      "anchor": [
+        72,
+        139
+      ],
+      "footprintTiles": [
+        9,
+        6
+      ],
+      "doorPixel": [
+        72,
+        139
+      ],
+      "solid": true,
+      "category": "landmarks",
+      "artRevision": "facade-v2",
+      "referenceUrl": "https://www.nidarosdomen.no/nyheter/2016/vestfronten",
+      "style": "original simplified pixel-art interpretation"
+    },
+    "sluppen": {
+      "src": "assets/landmarks/sluppen.png",
+      "width": 128,
+      "height": 80,
+      "anchor": [
+        64,
+        75
+      ],
+      "footprintTiles": [
+        8,
+        3
+      ],
+      "doorPixel": [
+        64,
+        75
+      ],
+      "solid": true,
+      "category": "landmarks",
+      "artRevision": "facade-v2",
+      "referenceUrl": "https://www.underdusken.no/eksamenslokale-skal-brukes-til-massevaksinering/285362",
+      "style": "original simplified pixel-art interpretation"
+    },
+    "havbassenget": {
+      "src": "assets/landmarks/havbassenget.png",
+      "width": 112,
+      "height": 80,
+      "anchor": [
+        56,
+        75
+      ],
+      "footprintTiles": [
+        7,
+        3
+      ],
+      "doorPixel": [
+        56,
+        75
+      ],
+      "solid": true,
+      "category": "landmarks",
+      "artRevision": "facade-v2",
+      "referenceUrl": null,
+      "style": "original simplified pixel-art interpretation"
+    },
+    "rapido": {
+      "src": "assets/landmarks/rapido.png",
+      "width": 80,
+      "height": 64,
+      "anchor": [
+        40,
+        59
+      ],
+      "footprintTiles": [
+        5,
+        2
+      ],
+      "doorPixel": [
+        40,
+        59
+      ],
+      "solid": true,
+      "category": "landmarks",
+      "artRevision": "facade-v2",
+      "referenceUrl": null,
+      "style": "original simplified pixel-art interpretation"
+    },
+    "sit_kiosk": {
+      "src": "assets/landmarks/sit_kiosk.png",
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        59
+      ],
+      "footprintTiles": [
+        4,
+        2
+      ],
+      "doorPixel": [
+        32,
+        59
+      ],
+      "solid": true,
+      "category": "landmarks",
+      "artRevision": "facade-v2",
+      "referenceUrl": null,
+      "style": "original simplified pixel-art interpretation"
+    },
+    "dragvoll": {
+      "src": "assets/landmarks/dragvoll.png",
+      "width": 112,
+      "height": 80,
+      "anchor": [
+        56,
+        75
+      ],
+      "footprintTiles": [
+        7,
+        3
+      ],
+      "doorPixel": [
+        56,
+        75
+      ],
+      "solid": true,
+      "category": "landmarks",
+      "artRevision": "facade-v2",
+      "referenceUrl": "https://www.universitetsavisa.no/campusprosjektet-dragvoll-samarbeid/hva-kan-en-samlet-campus-med-ny-arkitektur-bety-som-laeringsarena-for-studenter/382807",
+      "style": "original simplified pixel-art interpretation"
+    },
+    "munkholmen": {
+      "src": "assets/landmarks/munkholmen.png",
+      "width": 96,
+      "height": 72,
+      "anchor": [
+        48,
+        67
+      ],
+      "footprintTiles": [
+        6,
+        3
+      ],
+      "doorPixel": [
+        48,
+        67
+      ],
+      "solid": true,
+      "category": "landmarks",
+      "artRevision": "facade-v2",
+      "referenceUrl": "https://no.hotels.com/go/norge/munkholmen",
+      "style": "original simplified pixel-art interpretation"
+    },
+    "bakklandet": {
+      "src": "assets/landmarks/bakklandet.png",
+      "width": 80,
+      "height": 80,
+      "anchor": [
+        40,
+        75
+      ],
+      "footprintTiles": [
+        5,
+        3
+      ],
+      "doorPixel": [
+        40,
+        75
+      ],
+      "solid": true,
+      "category": "landmarks",
+      "artRevision": "facade-v2",
+      "referenceUrl": "https://snl.no/Trondheim",
+      "style": "Original stylized cluster of timber warehouses; not a particular address."
+    },
+    "gamle_bybro": {
+      "src": "assets/landmarks/gamle_bybro.png",
+      "width": 112,
+      "height": 64,
+      "anchor": [
+        56,
+        59
+      ],
+      "footprintTiles": [
+        7,
+        2
+      ],
+      "doorPixel": [
+        56,
+        59
+      ],
+      "solid": true,
+      "category": "landmarks",
+      "artRevision": "facade-v2",
+      "referenceUrl": "https://shershegoes.com/trondheim-norway/",
+      "style": "original simplified pixel-art interpretation"
+    },
+    "moholt": {
+      "src": "assets/landmarks/moholt.png",
+      "width": 96,
+      "height": 96,
+      "anchor": [
+        48,
+        91
+      ],
+      "footprintTiles": [
+        6,
+        4
+      ],
+      "doorPixel": [
+        48,
+        91
+      ],
+      "solid": true,
+      "category": "landmarks",
+      "artRevision": "facade-v2",
+      "referenceUrl": "https://www.underdusken.no/nyheter/nye-studentboliger-pa-moholt/142542",
+      "style": "original simplified pixel-art interpretation"
+    },
+    "dnv": {
+      "src": "assets/landmarks/dnv.png",
+      "width": 80,
+      "height": 64,
+      "anchor": [
+        40,
+        59
+      ],
+      "footprintTiles": [
+        5,
+        2
+      ],
+      "doorPixel": [
+        40,
+        59
+      ],
+      "solid": true,
+      "category": "landmarks"
+    },
+    "house_blue": {
+      "src": "assets/buildings/house_blue.png",
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        59
+      ],
+      "footprintTiles": [
+        4,
+        2
+      ],
+      "doorPixel": [
+        32,
+        59
+      ],
+      "solid": true,
+      "category": "buildings"
+    },
+    "house_red": {
+      "src": "assets/buildings/house_red.png",
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        59
+      ],
+      "footprintTiles": [
+        4,
+        2
+      ],
+      "doorPixel": [
+        32,
+        59
+      ],
+      "solid": true,
+      "category": "buildings"
+    },
+    "house_yellow": {
+      "src": "assets/buildings/house_yellow.png",
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        59
+      ],
+      "footprintTiles": [
+        4,
+        2
+      ],
+      "doorPixel": [
+        32,
+        59
+      ],
+      "solid": true,
+      "category": "buildings"
+    },
+    "student_hybel": {
+      "src": "assets/buildings/student_hybel.png",
+      "width": 80,
+      "height": 64,
+      "anchor": [
+        40,
+        59
+      ],
+      "footprintTiles": [
+        5,
+        2
+      ],
+      "doorPixel": [
+        40,
+        59
+      ],
+      "solid": true,
+      "category": "buildings"
+    },
+    "mannhullet_club": {
+      "src": "assets/buildings/mannhullet_club.png",
+      "width": 80,
+      "height": 64,
+      "anchor": [
+        40,
+        59
+      ],
+      "footprintTiles": [
+        5,
+        2
+      ],
+      "doorPixel": [
+        40,
+        59
+      ],
+      "solid": true,
+      "category": "buildings"
+    },
+    "hc_lab": {
+      "src": "assets/buildings/hc_lab.png",
+      "width": 96,
+      "height": 80,
+      "anchor": [
+        48,
+        75
+      ],
+      "footprintTiles": [
+        6,
+        3
+      ],
+      "doorPixel": [
+        48,
+        75
+      ],
+      "solid": true,
+      "category": "buildings"
+    },
+    "smorekoppen_verksted": {
+      "src": "assets/buildings/smorekoppen_verksted.png",
+      "width": 96,
+      "height": 80,
+      "anchor": [
+        48,
+        75
+      ],
+      "footprintTiles": [
+        6,
+        3
+      ],
+      "doorPixel": [
+        48,
+        75
+      ],
+      "solid": true,
+      "category": "buildings"
+    },
+    "omega_hoyspent": {
+      "src": "assets/buildings/omega_hoyspent.png",
+      "width": 96,
+      "height": 80,
+      "anchor": [
+        48,
+        75
+      ],
+      "footprintTiles": [
+        6,
+        3
+      ],
+      "doorPixel": [
+        48,
+        75
+      ],
+      "solid": true,
+      "category": "buildings"
+    },
+    "berg_feltstasjon": {
+      "src": "assets/buildings/berg_feltstasjon.png",
+      "width": 80,
+      "height": 64,
+      "anchor": [
+        40,
+        59
+      ],
+      "footprintTiles": [
+        5,
+        2
+      ],
+      "doorPixel": [
+        40,
+        59
+      ],
+      "solid": true,
+      "category": "buildings"
+    },
+    "berg_gruve": {
+      "src": "assets/buildings/berg_gruve.png",
+      "width": 80,
+      "height": 64,
+      "anchor": [
+        40,
+        59
+      ],
+      "footprintTiles": [
+        5,
+        2
+      ],
+      "doorPixel": [
+        40,
+        59
+      ],
+      "solid": true,
+      "category": "buildings"
+    },
+    "aarhonen_treverksted": {
+      "src": "assets/buildings/aarhonen_treverksted.png",
+      "width": 96,
+      "height": 80,
+      "anchor": [
+        48,
+        75
+      ],
+      "footprintTiles": [
+        6,
+        3
+      ],
+      "doorPixel": [
+        48,
+        75
+      ],
+      "solid": true,
+      "category": "buildings"
+    },
+    "nabla_observatorium": {
+      "src": "assets/buildings/nabla_observatorium.png",
+      "width": 96,
+      "height": 96,
+      "anchor": [
+        48,
+        91
+      ],
+      "footprintTiles": [
+        6,
+        4
+      ],
+      "doorPixel": [
+        48,
+        91
+      ],
+      "solid": true,
+      "category": "buildings"
+    },
+    "abakus_serverhall": {
+      "src": "assets/buildings/abakus_serverhall.png",
+      "width": 96,
+      "height": 80,
+      "anchor": [
+        48,
+        75
+      ],
+      "footprintTiles": [
+        6,
+        3
+      ],
+      "doorPixel": [
+        48,
+        75
+      ],
+      "solid": true,
+      "category": "buildings"
+    },
+    "janus_casehall": {
+      "src": "assets/buildings/janus_casehall.png",
+      "width": 96,
+      "height": 80,
+      "anchor": [
+        48,
+        75
+      ],
+      "footprintTiles": [
+        6,
+        3
+      ],
+      "doorPixel": [
+        48,
+        75
+      ],
+      "solid": true,
+      "category": "buildings"
+    },
+    "team_dragvoll_base": {
+      "src": "assets/buildings/team_dragvoll_base.png",
+      "width": 96,
+      "height": 80,
+      "anchor": [
+        48,
+        75
+      ],
+      "footprintTiles": [
+        6,
+        3
+      ],
+      "doorPixel": [
+        48,
+        75
+      ],
+      "solid": true,
+      "category": "buildings"
+    },
+    "bibliotek": {
+      "src": "assets/buildings/bibliotek.png",
+      "width": 96,
+      "height": 80,
+      "anchor": [
+        48,
+        75
+      ],
+      "footprintTiles": [
+        6,
+        3
+      ],
+      "doorPixel": [
+        48,
+        75
+      ],
+      "solid": true,
+      "category": "buildings"
+    },
+    "sit_kantine": {
+      "src": "assets/buildings/sit_kantine.png",
+      "width": 96,
+      "height": 64,
+      "anchor": [
+        48,
+        59
+      ],
+      "footprintTiles": [
+        6,
+        2
+      ],
+      "doorPixel": [
+        48,
+        59
+      ],
+      "solid": true,
+      "category": "buildings"
+    },
+    "ntnui_hall": {
+      "src": "assets/buildings/ntnui_hall.png",
+      "width": 96,
+      "height": 80,
+      "anchor": [
+        48,
+        75
+      ],
+      "footprintTiles": [
+        6,
+        3
+      ],
+      "doorPixel": [
+        48,
+        75
+      ],
+      "solid": true,
+      "category": "buildings"
+    },
+    "st_olavs": {
+      "src": "assets/buildings/st_olavs.png",
+      "width": 112,
+      "height": 80,
+      "anchor": [
+        56,
+        75
+      ],
+      "footprintTiles": [
+        7,
+        3
+      ],
+      "doorPixel": [
+        56,
+        75
+      ],
+      "solid": true,
+      "category": "buildings"
+    },
+    "bedriftsstand": {
+      "src": "assets/buildings/bedriftsstand.png",
+      "width": 64,
+      "height": 48,
+      "anchor": [
+        32,
+        43
+      ],
+      "footprintTiles": [
+        4,
+        2
+      ],
+      "doorPixel": [
+        32,
+        43
+      ],
+      "solid": true,
+      "category": "buildings"
+    }
+  },
+  "overworld": {
+    "mannhullet_01": {
+      "src": "assets/overworld/mannhullet_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "mannhullet"
+    },
+    "mannhullet_02": {
+      "src": "assets/overworld/mannhullet_02.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "mannhullet"
+    },
+    "mannhullet_03": {
+      "src": "assets/overworld/mannhullet_03.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "mannhullet"
+    },
+    "mannhullet_04": {
+      "src": "assets/overworld/mannhullet_04.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "mannhullet"
+    },
+    "mannhullet_05": {
+      "src": "assets/overworld/mannhullet_05.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "mannhullet"
+    },
+    "mannhullet_06": {
+      "src": "assets/overworld/mannhullet_06.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "mannhullet"
+    },
+    "hc_01": {
+      "src": "assets/overworld/hc_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "hc"
+    },
+    "hc_02": {
+      "src": "assets/overworld/hc_02.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "hc"
+    },
+    "hc_03": {
+      "src": "assets/overworld/hc_03.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "hc"
+    },
+    "hc_04": {
+      "src": "assets/overworld/hc_04.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "hc"
+    },
+    "hc_05": {
+      "src": "assets/overworld/hc_05.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "hc"
+    },
+    "hc_06": {
+      "src": "assets/overworld/hc_06.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "hc"
+    },
+    "smorekoppen_01": {
+      "src": "assets/overworld/smorekoppen_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "smorekoppen"
+    },
+    "smorekoppen_02": {
+      "src": "assets/overworld/smorekoppen_02.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "smorekoppen"
+    },
+    "smorekoppen_03": {
+      "src": "assets/overworld/smorekoppen_03.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "smorekoppen"
+    },
+    "smorekoppen_04": {
+      "src": "assets/overworld/smorekoppen_04.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "smorekoppen"
+    },
+    "smorekoppen_05": {
+      "src": "assets/overworld/smorekoppen_05.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "smorekoppen"
+    },
+    "smorekoppen_06": {
+      "src": "assets/overworld/smorekoppen_06.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "smorekoppen"
+    },
+    "omega_01": {
+      "src": "assets/overworld/omega_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "omega"
+    },
+    "omega_02": {
+      "src": "assets/overworld/omega_02.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "omega"
+    },
+    "omega_03": {
+      "src": "assets/overworld/omega_03.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "omega"
+    },
+    "omega_04": {
+      "src": "assets/overworld/omega_04.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "omega"
+    },
+    "omega_05": {
+      "src": "assets/overworld/omega_05.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "omega"
+    },
+    "omega_06": {
+      "src": "assets/overworld/omega_06.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "omega"
+    },
+    "berg_01": {
+      "src": "assets/overworld/berg_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "berg"
+    },
+    "berg_02": {
+      "src": "assets/overworld/berg_02.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "berg"
+    },
+    "berg_03": {
+      "src": "assets/overworld/berg_03.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "berg"
+    },
+    "berg_04": {
+      "src": "assets/overworld/berg_04.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "berg"
+    },
+    "berg_05": {
+      "src": "assets/overworld/berg_05.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "berg"
+    },
+    "berg_06": {
+      "src": "assets/overworld/berg_06.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "berg"
+    },
+    "aarhonen_01": {
+      "src": "assets/overworld/aarhonen_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "aarhonen"
+    },
+    "aarhonen_02": {
+      "src": "assets/overworld/aarhonen_02.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "aarhonen"
+    },
+    "aarhonen_03": {
+      "src": "assets/overworld/aarhonen_03.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "aarhonen"
+    },
+    "aarhonen_04": {
+      "src": "assets/overworld/aarhonen_04.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "aarhonen"
+    },
+    "aarhonen_05": {
+      "src": "assets/overworld/aarhonen_05.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "aarhonen"
+    },
+    "aarhonen_06": {
+      "src": "assets/overworld/aarhonen_06.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "aarhonen"
+    },
+    "nabla_01": {
+      "src": "assets/overworld/nabla_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "nabla"
+    },
+    "nabla_02": {
+      "src": "assets/overworld/nabla_02.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "nabla"
+    },
+    "nabla_03": {
+      "src": "assets/overworld/nabla_03.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "nabla"
+    },
+    "nabla_04": {
+      "src": "assets/overworld/nabla_04.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "nabla"
+    },
+    "nabla_05": {
+      "src": "assets/overworld/nabla_05.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "nabla"
+    },
+    "nabla_06": {
+      "src": "assets/overworld/nabla_06.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "nabla"
+    },
+    "abakus_01": {
+      "src": "assets/overworld/abakus_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "abakus"
+    },
+    "abakus_02": {
+      "src": "assets/overworld/abakus_02.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "abakus"
+    },
+    "abakus_03": {
+      "src": "assets/overworld/abakus_03.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "abakus"
+    },
+    "abakus_04": {
+      "src": "assets/overworld/abakus_04.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "abakus"
+    },
+    "abakus_05": {
+      "src": "assets/overworld/abakus_05.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "abakus"
+    },
+    "abakus_06": {
+      "src": "assets/overworld/abakus_06.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "abakus"
+    },
+    "janus_01": {
+      "src": "assets/overworld/janus_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "janus"
+    },
+    "janus_02": {
+      "src": "assets/overworld/janus_02.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "janus"
+    },
+    "janus_03": {
+      "src": "assets/overworld/janus_03.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "janus"
+    },
+    "janus_04": {
+      "src": "assets/overworld/janus_04.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "janus"
+    },
+    "janus_05": {
+      "src": "assets/overworld/janus_05.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "janus"
+    },
+    "janus_06": {
+      "src": "assets/overworld/janus_06.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "janus"
+    },
+    "dragvoll_01": {
+      "src": "assets/overworld/dragvoll_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "dragvoll"
+    },
+    "dragvoll_02": {
+      "src": "assets/overworld/dragvoll_02.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "dragvoll"
+    },
+    "dragvoll_03": {
+      "src": "assets/overworld/dragvoll_03.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "dragvoll"
+    },
+    "dragvoll_04": {
+      "src": "assets/overworld/dragvoll_04.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "dragvoll"
+    },
+    "dragvoll_05": {
+      "src": "assets/overworld/dragvoll_05.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "dragvoll"
+    },
+    "dragvoll_06": {
+      "src": "assets/overworld/dragvoll_06.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "dragvoll"
+    },
+    "team_dragvoll_01": {
+      "src": "assets/overworld/team_dragvoll_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "team_dragvoll"
+    },
+    "team_dragvoll_02": {
+      "src": "assets/overworld/team_dragvoll_02.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "team_dragvoll"
+    },
+    "team_dragvoll_03": {
+      "src": "assets/overworld/team_dragvoll_03.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "team_dragvoll"
+    },
+    "team_dragvoll_04": {
+      "src": "assets/overworld/team_dragvoll_04.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "team_dragvoll"
+    },
+    "team_dragvoll_05": {
+      "src": "assets/overworld/team_dragvoll_05.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "team_dragvoll"
+    },
+    "team_dragvoll_06": {
+      "src": "assets/overworld/team_dragvoll_06.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "team_dragvoll"
+    },
+    "medisin_01": {
+      "src": "assets/overworld/medisin_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "medisin"
+    },
+    "medisin_02": {
+      "src": "assets/overworld/medisin_02.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "medisin"
+    },
+    "medisin_03": {
+      "src": "assets/overworld/medisin_03.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "medisin"
+    },
+    "medisin_04": {
+      "src": "assets/overworld/medisin_04.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "medisin"
+    },
+    "medisin_05": {
+      "src": "assets/overworld/medisin_05.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "medisin"
+    },
+    "medisin_06": {
+      "src": "assets/overworld/medisin_06.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "medisin"
+    },
+    "offshore_01": {
+      "src": "assets/overworld/offshore_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "offshore"
+    },
+    "offshore_02": {
+      "src": "assets/overworld/offshore_02.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "offshore"
+    },
+    "offshore_03": {
+      "src": "assets/overworld/offshore_03.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "offshore"
+    },
+    "offshore_04": {
+      "src": "assets/overworld/offshore_04.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "offshore"
+    },
+    "offshore_05": {
+      "src": "assets/overworld/offshore_05.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "offshore"
+    },
+    "offshore_06": {
+      "src": "assets/overworld/offshore_06.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "offshore"
+    },
+    "stripa_01": {
+      "src": "assets/overworld/stripa_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "stripa"
+    },
+    "stripa_02": {
+      "src": "assets/overworld/stripa_02.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "stripa"
+    },
+    "stripa_03": {
+      "src": "assets/overworld/stripa_03.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "stripa"
+    },
+    "stripa_04": {
+      "src": "assets/overworld/stripa_04.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "stripa"
+    },
+    "stripa_05": {
+      "src": "assets/overworld/stripa_05.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "stripa"
+    },
+    "stripa_06": {
+      "src": "assets/overworld/stripa_06.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "stripa"
+    },
+    "samfundet_01": {
+      "src": "assets/overworld/samfundet_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "samfundet"
+    },
+    "samfundet_02": {
+      "src": "assets/overworld/samfundet_02.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "samfundet"
+    },
+    "samfundet_03": {
+      "src": "assets/overworld/samfundet_03.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "samfundet"
+    },
+    "samfundet_04": {
+      "src": "assets/overworld/samfundet_04.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "samfundet"
+    },
+    "samfundet_05": {
+      "src": "assets/overworld/samfundet_05.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "samfundet"
+    },
+    "samfundet_06": {
+      "src": "assets/overworld/samfundet_06.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "samfundet"
+    },
+    "rapido_01": {
+      "src": "assets/overworld/rapido_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "rapido"
+    },
+    "rapido_02": {
+      "src": "assets/overworld/rapido_02.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "rapido"
+    },
+    "rapido_03": {
+      "src": "assets/overworld/rapido_03.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "rapido"
+    },
+    "rapido_04": {
+      "src": "assets/overworld/rapido_04.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "rapido"
+    },
+    "rapido_05": {
+      "src": "assets/overworld/rapido_05.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "rapido"
+    },
+    "rapido_06": {
+      "src": "assets/overworld/rapido_06.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "rapido"
+    },
+    "sit_01": {
+      "src": "assets/overworld/sit_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "sit"
+    },
+    "sit_02": {
+      "src": "assets/overworld/sit_02.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "sit"
+    },
+    "sit_03": {
+      "src": "assets/overworld/sit_03.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "sit"
+    },
+    "sit_04": {
+      "src": "assets/overworld/sit_04.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "sit"
+    },
+    "sit_05": {
+      "src": "assets/overworld/sit_05.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "sit"
+    },
+    "sit_06": {
+      "src": "assets/overworld/sit_06.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "sit"
+    },
+    "professor_01": {
+      "src": "assets/overworld/professor_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "professor"
+    },
+    "professor_02": {
+      "src": "assets/overworld/professor_02.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "professor"
+    },
+    "professor_03": {
+      "src": "assets/overworld/professor_03.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "professor"
+    },
+    "professor_04": {
+      "src": "assets/overworld/professor_04.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "professor"
+    },
+    "professor_05": {
+      "src": "assets/overworld/professor_05.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "professor"
+    },
+    "professor_06": {
+      "src": "assets/overworld/professor_06.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "professor"
+    },
+    "eksamensvakt_01": {
+      "src": "assets/overworld/eksamensvakt_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "eksamensvakt"
+    },
+    "eksamensvakt_02": {
+      "src": "assets/overworld/eksamensvakt_02.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "eksamensvakt"
+    },
+    "eksamensvakt_03": {
+      "src": "assets/overworld/eksamensvakt_03.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "eksamensvakt"
+    },
+    "eksamensvakt_04": {
+      "src": "assets/overworld/eksamensvakt_04.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "eksamensvakt"
+    },
+    "eksamensvakt_05": {
+      "src": "assets/overworld/eksamensvakt_05.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "eksamensvakt"
+    },
+    "eksamensvakt_06": {
+      "src": "assets/overworld/eksamensvakt_06.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "eksamensvakt"
+    },
+    "aegir_01": {
+      "src": "assets/overworld/aegir_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "aegir"
+    },
+    "aegir_02": {
+      "src": "assets/overworld/aegir_02.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "aegir"
+    },
+    "aegir_03": {
+      "src": "assets/overworld/aegir_03.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "aegir"
+    },
+    "aegir_04": {
+      "src": "assets/overworld/aegir_04.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "aegir"
+    },
+    "aegir_05": {
+      "src": "assets/overworld/aegir_05.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "aegir"
+    },
+    "aegir_06": {
+      "src": "assets/overworld/aegir_06.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "aegir"
+    },
+    "spiller_01": {
+      "src": "assets/overworld/spiller_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "spiller"
+    },
+    "spiller_02": {
+      "src": "assets/overworld/spiller_02.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "spiller"
+    },
+    "spiller_03": {
+      "src": "assets/overworld/spiller_03.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "spiller"
+    },
+    "spiller_04": {
+      "src": "assets/overworld/spiller_04.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "spiller"
+    },
+    "spiller_05": {
+      "src": "assets/overworld/spiller_05.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "spiller"
+    },
+    "spiller_06": {
+      "src": "assets/overworld/spiller_06.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "spiller"
+    },
+    "rival_01": {
+      "src": "assets/overworld/rival_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "rival"
+    },
+    "rival_02": {
+      "src": "assets/overworld/rival_02.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "rival"
+    },
+    "rival_03": {
+      "src": "assets/overworld/rival_03.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "rival"
+    },
+    "rival_04": {
+      "src": "assets/overworld/rival_04.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "rival"
+    },
+    "rival_05": {
+      "src": "assets/overworld/rival_05.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "rival"
+    },
+    "rival_06": {
+      "src": "assets/overworld/rival_06.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "rival"
+    },
+    "rektor_01": {
+      "src": "assets/overworld/rektor_01.png",
+      "frameWidth": 24,
+      "frameHeight": 32,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "walkSequence": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "idleFrame": 0,
+      "frameMs": 125,
+      "anchor": [
+        12,
+        30
+      ],
+      "class": "rektor"
+    }
+  },
+  "effects": {
+    "wave": {
+      "src": "assets/effects/wave.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    },
+    "bubbles": {
+      "src": "assets/effects/bubbles.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    },
+    "slash": {
+      "src": "assets/effects/slash.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    },
+    "lightning": {
+      "src": "assets/effects/lightning.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    },
+    "rocks": {
+      "src": "assets/effects/rocks.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    },
+    "leaves": {
+      "src": "assets/effects/leaves.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    },
+    "pixels": {
+      "src": "assets/effects/pixels.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    },
+    "coins": {
+      "src": "assets/effects/coins.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    },
+    "shadow": {
+      "src": "assets/effects/shadow.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    },
+    "ice": {
+      "src": "assets/effects/ice.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    },
+    "impact": {
+      "src": "assets/effects/impact.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    },
+    "orbit": {
+      "src": "assets/effects/orbit.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    },
+    "heal": {
+      "src": "assets/effects/heal.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "self",
+      "loop": false
+    },
+    "capture": {
+      "src": "assets/effects/capture.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    },
+    "faint": {
+      "src": "assets/effects/faint.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    },
+    "evolution": {
+      "src": "assets/effects/evolution.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "self",
+      "loop": false
+    },
+    "alert": {
+      "src": "assets/effects/alert.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    },
+    "door": {
+      "src": "assets/effects/door.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    },
+    "splash": {
+      "src": "assets/effects/splash.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    },
+    "dust": {
+      "src": "assets/effects/dust.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    },
+    "flash": {
+      "src": "assets/effects/flash.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    },
+    "buff": {
+      "src": "assets/effects/buff.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "self",
+      "loop": false
+    },
+    "debuff": {
+      "src": "assets/effects/debuff.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    },
+    "shield": {
+      "src": "assets/effects/shield.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "self",
+      "loop": false
+    },
+    "miss": {
+      "src": "assets/effects/miss.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    },
+    "critical": {
+      "src": "assets/effects/critical.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    },
+    "teleport": {
+      "src": "assets/effects/teleport.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "frameMs": 65,
+      "target": "target",
+      "loop": false
+    }
+  },
+  "items": {
+    "nett": {
+      "src": "assets/items/nett.png",
+      "width": 24,
+      "height": 24
+    },
+    "tral": {
+      "src": "assets/items/tral.png",
+      "width": 24,
+      "height": 24
+    },
+    "snurpe": {
+      "src": "assets/items/snurpe.png",
+      "width": 24,
+      "height": 24
+    },
+    "kaffe": {
+      "src": "assets/items/kaffe.png",
+      "width": 24,
+      "height": 24
+    },
+    "energi": {
+      "src": "assets/items/energi.png",
+      "width": 24,
+      "height": 24
+    },
+    "middag": {
+      "src": "assets/items/middag.png",
+      "width": 24,
+      "height": 24
+    },
+    "fadder": {
+      "src": "assets/items/fadder.png",
+      "width": 24,
+      "height": 24
+    },
+    "mon_kapsel": {
+      "src": "assets/items/mon_kapsel.png",
+      "width": 24,
+      "height": 24
+    },
+    "pro_kapsel": {
+      "src": "assets/items/pro_kapsel.png",
+      "width": 24,
+      "height": 24
+    },
+    "industrikapsel": {
+      "src": "assets/items/industrikapsel.png",
+      "width": 24,
+      "height": 24
+    },
+    "masterkapsel": {
+      "src": "assets/items/masterkapsel.png",
+      "width": 24,
+      "height": 24
+    },
+    "formelark": {
+      "src": "assets/items/formelark.png",
+      "width": 24,
+      "height": 24
+    },
+    "studentbevis": {
+      "src": "assets/items/studentbevis.png",
+      "width": 24,
+      "height": 24
+    },
+    "medalje": {
+      "src": "assets/items/medalje.png",
+      "width": 24,
+      "height": 24
+    },
+    "fossil": {
+      "src": "assets/items/fossil.png",
+      "width": 24,
+      "height": 24
+    },
+    "kaffekort": {
+      "src": "assets/items/kaffekort.png",
+      "width": 24,
+      "height": 24
+    },
+    "adgangskort": {
+      "src": "assets/items/adgangskort.png",
+      "width": 24,
+      "height": 24
+    }
+  },
+  "monsters": {
+    "101": {
+      "front": "assets/monsters/front/101.png",
+      "back": "assets/monsters/back/101.png",
+      "idle": "assets/monsters/idle/101.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "102": {
+      "front": "assets/monsters/front/102.png",
+      "back": "assets/monsters/back/102.png",
+      "idle": "assets/monsters/idle/102.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "103": {
+      "front": "assets/monsters/front/103.png",
+      "back": "assets/monsters/back/103.png",
+      "idle": "assets/monsters/idle/103.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "104": {
+      "front": "assets/monsters/front/104.png",
+      "back": "assets/monsters/back/104.png",
+      "idle": "assets/monsters/idle/104.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "105": {
+      "front": "assets/monsters/front/105.png",
+      "back": "assets/monsters/back/105.png",
+      "idle": "assets/monsters/idle/105.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "106": {
+      "front": "assets/monsters/front/106.png",
+      "back": "assets/monsters/back/106.png",
+      "idle": "assets/monsters/idle/106.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "107": {
+      "front": "assets/monsters/front/107.png",
+      "back": "assets/monsters/back/107.png",
+      "idle": "assets/monsters/idle/107.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "108": {
+      "front": "assets/monsters/front/108.png",
+      "back": "assets/monsters/back/108.png",
+      "idle": "assets/monsters/idle/108.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "109": {
+      "front": "assets/monsters/front/109.png",
+      "back": "assets/monsters/back/109.png",
+      "idle": "assets/monsters/idle/109.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "110": {
+      "front": "assets/monsters/front/110.png",
+      "back": "assets/monsters/back/110.png",
+      "idle": "assets/monsters/idle/110.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "111": {
+      "front": "assets/monsters/front/111.png",
+      "back": "assets/monsters/back/111.png",
+      "idle": "assets/monsters/idle/111.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "112": {
+      "front": "assets/monsters/front/112.png",
+      "back": "assets/monsters/back/112.png",
+      "idle": "assets/monsters/idle/112.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "113": {
+      "front": "assets/monsters/front/113.png",
+      "back": "assets/monsters/back/113.png",
+      "idle": "assets/monsters/idle/113.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "114": {
+      "front": "assets/monsters/front/114.png",
+      "back": "assets/monsters/back/114.png",
+      "idle": "assets/monsters/idle/114.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "115": {
+      "front": "assets/monsters/front/115.png",
+      "back": "assets/monsters/back/115.png",
+      "idle": "assets/monsters/idle/115.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "201": {
+      "front": "assets/monsters/front/201.png",
+      "back": "assets/monsters/back/201.png",
+      "idle": "assets/monsters/idle/201.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "202": {
+      "front": "assets/monsters/front/202.png",
+      "back": "assets/monsters/back/202.png",
+      "idle": "assets/monsters/idle/202.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "203": {
+      "front": "assets/monsters/front/203.png",
+      "back": "assets/monsters/back/203.png",
+      "idle": "assets/monsters/idle/203.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "204": {
+      "front": "assets/monsters/front/204.png",
+      "back": "assets/monsters/back/204.png",
+      "idle": "assets/monsters/idle/204.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "205": {
+      "front": "assets/monsters/front/205.png",
+      "back": "assets/monsters/back/205.png",
+      "idle": "assets/monsters/idle/205.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "206": {
+      "front": "assets/monsters/front/206.png",
+      "back": "assets/monsters/back/206.png",
+      "idle": "assets/monsters/idle/206.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "207": {
+      "front": "assets/monsters/front/207.png",
+      "back": "assets/monsters/back/207.png",
+      "idle": "assets/monsters/idle/207.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "208": {
+      "front": "assets/monsters/front/208.png",
+      "back": "assets/monsters/back/208.png",
+      "idle": "assets/monsters/idle/208.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "209": {
+      "front": "assets/monsters/front/209.png",
+      "back": "assets/monsters/back/209.png",
+      "idle": "assets/monsters/idle/209.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "210": {
+      "front": "assets/monsters/front/210.png",
+      "back": "assets/monsters/back/210.png",
+      "idle": "assets/monsters/idle/210.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "211": {
+      "front": "assets/monsters/front/211.png",
+      "back": "assets/monsters/back/211.png",
+      "idle": "assets/monsters/idle/211.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "212": {
+      "front": "assets/monsters/front/212.png",
+      "back": "assets/monsters/back/212.png",
+      "idle": "assets/monsters/idle/212.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "301": {
+      "front": "assets/monsters/front/301.png",
+      "back": "assets/monsters/back/301.png",
+      "idle": "assets/monsters/idle/301.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "302": {
+      "front": "assets/monsters/front/302.png",
+      "back": "assets/monsters/back/302.png",
+      "idle": "assets/monsters/idle/302.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "303": {
+      "front": "assets/monsters/front/303.png",
+      "back": "assets/monsters/back/303.png",
+      "idle": "assets/monsters/idle/303.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "304": {
+      "front": "assets/monsters/front/304.png",
+      "back": "assets/monsters/back/304.png",
+      "idle": "assets/monsters/idle/304.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "305": {
+      "front": "assets/monsters/front/305.png",
+      "back": "assets/monsters/back/305.png",
+      "idle": "assets/monsters/idle/305.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "306": {
+      "front": "assets/monsters/front/306.png",
+      "back": "assets/monsters/back/306.png",
+      "idle": "assets/monsters/idle/306.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "307": {
+      "front": "assets/monsters/front/307.png",
+      "back": "assets/monsters/back/307.png",
+      "idle": "assets/monsters/idle/307.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "308": {
+      "front": "assets/monsters/front/308.png",
+      "back": "assets/monsters/back/308.png",
+      "idle": "assets/monsters/idle/308.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "309": {
+      "front": "assets/monsters/front/309.png",
+      "back": "assets/monsters/back/309.png",
+      "idle": "assets/monsters/idle/309.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "310": {
+      "front": "assets/monsters/front/310.png",
+      "back": "assets/monsters/back/310.png",
+      "idle": "assets/monsters/idle/310.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "311": {
+      "front": "assets/monsters/front/311.png",
+      "back": "assets/monsters/back/311.png",
+      "idle": "assets/monsters/idle/311.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "312": {
+      "front": "assets/monsters/front/312.png",
+      "back": "assets/monsters/back/312.png",
+      "idle": "assets/monsters/idle/312.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "401": {
+      "front": "assets/monsters/front/401.png",
+      "back": "assets/monsters/back/401.png",
+      "idle": "assets/monsters/idle/401.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "402": {
+      "front": "assets/monsters/front/402.png",
+      "back": "assets/monsters/back/402.png",
+      "idle": "assets/monsters/idle/402.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "403": {
+      "front": "assets/monsters/front/403.png",
+      "back": "assets/monsters/back/403.png",
+      "idle": "assets/monsters/idle/403.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "404": {
+      "front": "assets/monsters/front/404.png",
+      "back": "assets/monsters/back/404.png",
+      "idle": "assets/monsters/idle/404.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "405": {
+      "front": "assets/monsters/front/405.png",
+      "back": "assets/monsters/back/405.png",
+      "idle": "assets/monsters/idle/405.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "406": {
+      "front": "assets/monsters/front/406.png",
+      "back": "assets/monsters/back/406.png",
+      "idle": "assets/monsters/idle/406.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "407": {
+      "front": "assets/monsters/front/407.png",
+      "back": "assets/monsters/back/407.png",
+      "idle": "assets/monsters/idle/407.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "408": {
+      "front": "assets/monsters/front/408.png",
+      "back": "assets/monsters/back/408.png",
+      "idle": "assets/monsters/idle/408.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "409": {
+      "front": "assets/monsters/front/409.png",
+      "back": "assets/monsters/back/409.png",
+      "idle": "assets/monsters/idle/409.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "410": {
+      "front": "assets/monsters/front/410.png",
+      "back": "assets/monsters/back/410.png",
+      "idle": "assets/monsters/idle/410.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "411": {
+      "front": "assets/monsters/front/411.png",
+      "back": "assets/monsters/back/411.png",
+      "idle": "assets/monsters/idle/411.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "412": {
+      "front": "assets/monsters/front/412.png",
+      "back": "assets/monsters/back/412.png",
+      "idle": "assets/monsters/idle/412.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "501": {
+      "front": "assets/monsters/front/501.png",
+      "back": "assets/monsters/back/501.png",
+      "idle": "assets/monsters/idle/501.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "502": {
+      "front": "assets/monsters/front/502.png",
+      "back": "assets/monsters/back/502.png",
+      "idle": "assets/monsters/idle/502.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "503": {
+      "front": "assets/monsters/front/503.png",
+      "back": "assets/monsters/back/503.png",
+      "idle": "assets/monsters/idle/503.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "504": {
+      "front": "assets/monsters/front/504.png",
+      "back": "assets/monsters/back/504.png",
+      "idle": "assets/monsters/idle/504.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "505": {
+      "front": "assets/monsters/front/505.png",
+      "back": "assets/monsters/back/505.png",
+      "idle": "assets/monsters/idle/505.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "506": {
+      "front": "assets/monsters/front/506.png",
+      "back": "assets/monsters/back/506.png",
+      "idle": "assets/monsters/idle/506.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "507": {
+      "front": "assets/monsters/front/507.png",
+      "back": "assets/monsters/back/507.png",
+      "idle": "assets/monsters/idle/507.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "508": {
+      "front": "assets/monsters/front/508.png",
+      "back": "assets/monsters/back/508.png",
+      "idle": "assets/monsters/idle/508.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "509": {
+      "front": "assets/monsters/front/509.png",
+      "back": "assets/monsters/back/509.png",
+      "idle": "assets/monsters/idle/509.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "510": {
+      "front": "assets/monsters/front/510.png",
+      "back": "assets/monsters/back/510.png",
+      "idle": "assets/monsters/idle/510.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "511": {
+      "front": "assets/monsters/front/511.png",
+      "back": "assets/monsters/back/511.png",
+      "idle": "assets/monsters/idle/511.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "512": {
+      "front": "assets/monsters/front/512.png",
+      "back": "assets/monsters/back/512.png",
+      "idle": "assets/monsters/idle/512.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "601": {
+      "front": "assets/monsters/front/601.png",
+      "back": "assets/monsters/back/601.png",
+      "idle": "assets/monsters/idle/601.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "602": {
+      "front": "assets/monsters/front/602.png",
+      "back": "assets/monsters/back/602.png",
+      "idle": "assets/monsters/idle/602.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "603": {
+      "front": "assets/monsters/front/603.png",
+      "back": "assets/monsters/back/603.png",
+      "idle": "assets/monsters/idle/603.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "604": {
+      "front": "assets/monsters/front/604.png",
+      "back": "assets/monsters/back/604.png",
+      "idle": "assets/monsters/idle/604.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "605": {
+      "front": "assets/monsters/front/605.png",
+      "back": "assets/monsters/back/605.png",
+      "idle": "assets/monsters/idle/605.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "606": {
+      "front": "assets/monsters/front/606.png",
+      "back": "assets/monsters/back/606.png",
+      "idle": "assets/monsters/idle/606.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "607": {
+      "front": "assets/monsters/front/607.png",
+      "back": "assets/monsters/back/607.png",
+      "idle": "assets/monsters/idle/607.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "608": {
+      "front": "assets/monsters/front/608.png",
+      "back": "assets/monsters/back/608.png",
+      "idle": "assets/monsters/idle/608.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "609": {
+      "front": "assets/monsters/front/609.png",
+      "back": "assets/monsters/back/609.png",
+      "idle": "assets/monsters/idle/609.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "610": {
+      "front": "assets/monsters/front/610.png",
+      "back": "assets/monsters/back/610.png",
+      "idle": "assets/monsters/idle/610.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "611": {
+      "front": "assets/monsters/front/611.png",
+      "back": "assets/monsters/back/611.png",
+      "idle": "assets/monsters/idle/611.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "612": {
+      "front": "assets/monsters/front/612.png",
+      "back": "assets/monsters/back/612.png",
+      "idle": "assets/monsters/idle/612.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "701": {
+      "front": "assets/monsters/front/701.png",
+      "back": "assets/monsters/back/701.png",
+      "idle": "assets/monsters/idle/701.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "702": {
+      "front": "assets/monsters/front/702.png",
+      "back": "assets/monsters/back/702.png",
+      "idle": "assets/monsters/idle/702.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "703": {
+      "front": "assets/monsters/front/703.png",
+      "back": "assets/monsters/back/703.png",
+      "idle": "assets/monsters/idle/703.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "704": {
+      "front": "assets/monsters/front/704.png",
+      "back": "assets/monsters/back/704.png",
+      "idle": "assets/monsters/idle/704.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "705": {
+      "front": "assets/monsters/front/705.png",
+      "back": "assets/monsters/back/705.png",
+      "idle": "assets/monsters/idle/705.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "706": {
+      "front": "assets/monsters/front/706.png",
+      "back": "assets/monsters/back/706.png",
+      "idle": "assets/monsters/idle/706.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "707": {
+      "front": "assets/monsters/front/707.png",
+      "back": "assets/monsters/back/707.png",
+      "idle": "assets/monsters/idle/707.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "708": {
+      "front": "assets/monsters/front/708.png",
+      "back": "assets/monsters/back/708.png",
+      "idle": "assets/monsters/idle/708.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "709": {
+      "front": "assets/monsters/front/709.png",
+      "back": "assets/monsters/back/709.png",
+      "idle": "assets/monsters/idle/709.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "710": {
+      "front": "assets/monsters/front/710.png",
+      "back": "assets/monsters/back/710.png",
+      "idle": "assets/monsters/idle/710.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "711": {
+      "front": "assets/monsters/front/711.png",
+      "back": "assets/monsters/back/711.png",
+      "idle": "assets/monsters/idle/711.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "712": {
+      "front": "assets/monsters/front/712.png",
+      "back": "assets/monsters/back/712.png",
+      "idle": "assets/monsters/idle/712.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "801": {
+      "front": "assets/monsters/front/801.png",
+      "back": "assets/monsters/back/801.png",
+      "idle": "assets/monsters/idle/801.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "802": {
+      "front": "assets/monsters/front/802.png",
+      "back": "assets/monsters/back/802.png",
+      "idle": "assets/monsters/idle/802.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "803": {
+      "front": "assets/monsters/front/803.png",
+      "back": "assets/monsters/back/803.png",
+      "idle": "assets/monsters/idle/803.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "804": {
+      "front": "assets/monsters/front/804.png",
+      "back": "assets/monsters/back/804.png",
+      "idle": "assets/monsters/idle/804.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "805": {
+      "front": "assets/monsters/front/805.png",
+      "back": "assets/monsters/back/805.png",
+      "idle": "assets/monsters/idle/805.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "806": {
+      "front": "assets/monsters/front/806.png",
+      "back": "assets/monsters/back/806.png",
+      "idle": "assets/monsters/idle/806.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "807": {
+      "front": "assets/monsters/front/807.png",
+      "back": "assets/monsters/back/807.png",
+      "idle": "assets/monsters/idle/807.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "808": {
+      "front": "assets/monsters/front/808.png",
+      "back": "assets/monsters/back/808.png",
+      "idle": "assets/monsters/idle/808.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "809": {
+      "front": "assets/monsters/front/809.png",
+      "back": "assets/monsters/back/809.png",
+      "idle": "assets/monsters/idle/809.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "810": {
+      "front": "assets/monsters/front/810.png",
+      "back": "assets/monsters/back/810.png",
+      "idle": "assets/monsters/idle/810.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "811": {
+      "front": "assets/monsters/front/811.png",
+      "back": "assets/monsters/back/811.png",
+      "idle": "assets/monsters/idle/811.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "901": {
+      "front": "assets/monsters/front/901.png",
+      "back": "assets/monsters/back/901.png",
+      "idle": "assets/monsters/idle/901.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "902": {
+      "front": "assets/monsters/front/902.png",
+      "back": "assets/monsters/back/902.png",
+      "idle": "assets/monsters/idle/902.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "903": {
+      "front": "assets/monsters/front/903.png",
+      "back": "assets/monsters/back/903.png",
+      "idle": "assets/monsters/idle/903.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "904": {
+      "front": "assets/monsters/front/904.png",
+      "back": "assets/monsters/back/904.png",
+      "idle": "assets/monsters/idle/904.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "905": {
+      "front": "assets/monsters/front/905.png",
+      "back": "assets/monsters/back/905.png",
+      "idle": "assets/monsters/idle/905.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "906": {
+      "front": "assets/monsters/front/906.png",
+      "back": "assets/monsters/back/906.png",
+      "idle": "assets/monsters/idle/906.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "907": {
+      "front": "assets/monsters/front/907.png",
+      "back": "assets/monsters/back/907.png",
+      "idle": "assets/monsters/idle/907.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "908": {
+      "front": "assets/monsters/front/908.png",
+      "back": "assets/monsters/back/908.png",
+      "idle": "assets/monsters/idle/908.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "909": {
+      "front": "assets/monsters/front/909.png",
+      "back": "assets/monsters/back/909.png",
+      "idle": "assets/monsters/idle/909.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "910": {
+      "front": "assets/monsters/front/910.png",
+      "back": "assets/monsters/back/910.png",
+      "idle": "assets/monsters/idle/910.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "911": {
+      "front": "assets/monsters/front/911.png",
+      "back": "assets/monsters/back/911.png",
+      "idle": "assets/monsters/idle/911.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1001": {
+      "front": "assets/monsters/front/1001.png",
+      "back": "assets/monsters/back/1001.png",
+      "idle": "assets/monsters/idle/1001.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1002": {
+      "front": "assets/monsters/front/1002.png",
+      "back": "assets/monsters/back/1002.png",
+      "idle": "assets/monsters/idle/1002.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1003": {
+      "front": "assets/monsters/front/1003.png",
+      "back": "assets/monsters/back/1003.png",
+      "idle": "assets/monsters/idle/1003.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1004": {
+      "front": "assets/monsters/front/1004.png",
+      "back": "assets/monsters/back/1004.png",
+      "idle": "assets/monsters/idle/1004.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1005": {
+      "front": "assets/monsters/front/1005.png",
+      "back": "assets/monsters/back/1005.png",
+      "idle": "assets/monsters/idle/1005.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1006": {
+      "front": "assets/monsters/front/1006.png",
+      "back": "assets/monsters/back/1006.png",
+      "idle": "assets/monsters/idle/1006.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1007": {
+      "front": "assets/monsters/front/1007.png",
+      "back": "assets/monsters/back/1007.png",
+      "idle": "assets/monsters/idle/1007.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1008": {
+      "front": "assets/monsters/front/1008.png",
+      "back": "assets/monsters/back/1008.png",
+      "idle": "assets/monsters/idle/1008.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1101": {
+      "front": "assets/monsters/front/1101.png",
+      "back": "assets/monsters/back/1101.png",
+      "idle": "assets/monsters/idle/1101.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1102": {
+      "front": "assets/monsters/front/1102.png",
+      "back": "assets/monsters/back/1102.png",
+      "idle": "assets/monsters/idle/1102.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1103": {
+      "front": "assets/monsters/front/1103.png",
+      "back": "assets/monsters/back/1103.png",
+      "idle": "assets/monsters/idle/1103.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1104": {
+      "front": "assets/monsters/front/1104.png",
+      "back": "assets/monsters/back/1104.png",
+      "idle": "assets/monsters/idle/1104.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1105": {
+      "front": "assets/monsters/front/1105.png",
+      "back": "assets/monsters/back/1105.png",
+      "idle": "assets/monsters/idle/1105.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1106": {
+      "front": "assets/monsters/front/1106.png",
+      "back": "assets/monsters/back/1106.png",
+      "idle": "assets/monsters/idle/1106.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1107": {
+      "front": "assets/monsters/front/1107.png",
+      "back": "assets/monsters/back/1107.png",
+      "idle": "assets/monsters/idle/1107.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1108": {
+      "front": "assets/monsters/front/1108.png",
+      "back": "assets/monsters/back/1108.png",
+      "idle": "assets/monsters/idle/1108.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1109": {
+      "front": "assets/monsters/front/1109.png",
+      "back": "assets/monsters/back/1109.png",
+      "idle": "assets/monsters/idle/1109.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1110": {
+      "front": "assets/monsters/front/1110.png",
+      "back": "assets/monsters/back/1110.png",
+      "idle": "assets/monsters/idle/1110.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1111": {
+      "front": "assets/monsters/front/1111.png",
+      "back": "assets/monsters/back/1111.png",
+      "idle": "assets/monsters/idle/1111.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1112": {
+      "front": "assets/monsters/front/1112.png",
+      "back": "assets/monsters/back/1112.png",
+      "idle": "assets/monsters/idle/1112.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1201": {
+      "front": "assets/monsters/front/1201.png",
+      "back": "assets/monsters/back/1201.png",
+      "idle": "assets/monsters/idle/1201.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1202": {
+      "front": "assets/monsters/front/1202.png",
+      "back": "assets/monsters/back/1202.png",
+      "idle": "assets/monsters/idle/1202.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1203": {
+      "front": "assets/monsters/front/1203.png",
+      "back": "assets/monsters/back/1203.png",
+      "idle": "assets/monsters/idle/1203.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1204": {
+      "front": "assets/monsters/front/1204.png",
+      "back": "assets/monsters/back/1204.png",
+      "idle": "assets/monsters/idle/1204.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1205": {
+      "front": "assets/monsters/front/1205.png",
+      "back": "assets/monsters/back/1205.png",
+      "idle": "assets/monsters/idle/1205.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1206": {
+      "front": "assets/monsters/front/1206.png",
+      "back": "assets/monsters/back/1206.png",
+      "idle": "assets/monsters/idle/1206.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1207": {
+      "front": "assets/monsters/front/1207.png",
+      "back": "assets/monsters/back/1207.png",
+      "idle": "assets/monsters/idle/1207.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1208": {
+      "front": "assets/monsters/front/1208.png",
+      "back": "assets/monsters/back/1208.png",
+      "idle": "assets/monsters/idle/1208.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1209": {
+      "front": "assets/monsters/front/1209.png",
+      "back": "assets/monsters/back/1209.png",
+      "idle": "assets/monsters/idle/1209.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    },
+    "1210": {
+      "front": "assets/monsters/front/1210.png",
+      "back": "assets/monsters/back/1210.png",
+      "idle": "assets/monsters/idle/1210.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "frameMs": 160,
+      "anchor": [
+        32,
+        61
+      ]
+    }
+  },
+  "backgrounds": {
+    "coast": {
+      "src": "assets/backgrounds/coast.png",
+      "width": 320,
+      "height": 180
+    },
+    "lab": {
+      "src": "assets/backgrounds/lab.png",
+      "width": 320,
+      "height": 180
+    },
+    "workshop": {
+      "src": "assets/backgrounds/workshop.png",
+      "width": 320,
+      "height": 180
+    },
+    "electric": {
+      "src": "assets/backgrounds/electric.png",
+      "width": 320,
+      "height": 180
+    },
+    "mine": {
+      "src": "assets/backgrounds/mine.png",
+      "width": 320,
+      "height": 180
+    },
+    "forest": {
+      "src": "assets/backgrounds/forest.png",
+      "width": 320,
+      "height": 180
+    },
+    "nabla": {
+      "src": "assets/backgrounds/nabla.png",
+      "width": 320,
+      "height": 180
+    },
+    "server": {
+      "src": "assets/backgrounds/server.png",
+      "width": 320,
+      "height": 180
+    },
+    "dragvoll": {
+      "src": "assets/backgrounds/dragvoll.png",
+      "width": 320,
+      "height": 180
+    },
+    "strip": {
+      "src": "assets/backgrounds/strip.png",
+      "width": 320,
+      "height": 180
+    },
+    "league": {
+      "src": "assets/backgrounds/league.png",
+      "width": 320,
+      "height": 180
+    },
+    "sluppen": {
+      "src": "assets/backgrounds/sluppen.png",
+      "width": 320,
+      "height": 180
+    }
+  }
+}

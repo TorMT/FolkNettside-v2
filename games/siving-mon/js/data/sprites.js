@@ -51,3 +51,41 @@ function trainerSprite(id) {
   return SPRITE_DIR + list[h % list.length];
 }
 const RAPIDO_SPRITE = SPRITE_DIR + 'trenere/helbredelse_01.png';
+
+// ---------- Kart: gangfigurer og fasader (pakkens V5-grafikk, assets/overworld og assets/buildings|landmarks) ----------
+const WALKER_CLASS = [
+  ['rival', 'rival'], ['gym', 'professor'], ['elite_', 'professor'], ['professor', 'professor'], ['rektor', 'rektor'], ['liga_rektor', 'rektor'],
+  ['liga_', 'professor'], ['postgame', 'professor'], ['agent_', 'team_dragvoll'], ['admin_', 'team_dragvoll'], ['base_', 'team_dragvoll'],
+  ['dragvoll_boss', 'team_dragvoll'], ['leder', 'team_dragvoll'], ['man_offshore', 'offshore'], ['str_offshore', 'offshore'], ['man_aegir', 'aegir'],
+  ['med_', 'medisin'], ['oya_', 'medisin'], ['stolavs', 'medisin'], ['str_med', 'medisin'], ['str_', 'stripa'], ['stripa', 'stripa'],
+  ['sluppen', 'eksamensvakt'], ['eksamen', 'eksamensvakt'], ['samf', 'samfundet'], ['uka', 'samfundet'], ['broderskabet', 'samfundet'],
+  ['man_', 'mannhullet'], ['mh_', 'mannhullet'], ['skipslogen', 'mannhullet'], ['laven', 'mannhullet'], ['hc_', 'hc'], ['chemie', 'hc'], ['fossil', 'hc'],
+  ['sm_', 'smorekoppen'], ['omega', 'omega'], ['om_', 'omega'], ['tarn_omega', 'omega'], ['berg', 'berg'], ['savnet', 'berg'],
+  ['aar_', 'aarhonen'], ['bakk_bybro', 'aarhonen'], ['nabla', 'nabla'], ['gruppeprosjekt', 'nabla'], ['abak', 'abakus'],
+  ['drag', 'dragvoll'], ['protest', 'dragvoll'], ['moholt', 'samfundet'], ['ntnui', 'samfundet'], ['intern', 'stripa'], ['dnv', 'stripa'],
+];
+const WALKER_FALLBACK = ['mannhullet', 'samfundet', 'sit', 'stripa', 'medisin', 'hc', 'omega', 'berg'];
+function hashStr(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+function walkerFor(o) {
+  const id = o.trainer || o.talk || '';
+  if (o.walker) return o.walker;
+  const hit = WALKER_CLASS.find(([p]) => id.startsWith(p));
+  const cls = hit ? hit[1] : WALKER_FALLBACK[hashStr(id + o.x + ',' + o.y) % WALKER_FALLBACK.length];
+  if (cls === 'rektor') return 'rektor_01';
+  return `${cls}_0${hashStr(id || o.x + ',' + o.y) % 6 + 1}`;
+}
+// Bygningsnavn (etiketten i kartet) → fasadebilde.
+const FACADES = [
+  ['RAPIDO', 'landmarks/rapido.png'], ['Sit-kiosk', 'landmarks/sit_kiosk.png'], ['St. Olavs', 'buildings/st_olavs.png'], ['NTNUI', 'buildings/ntnui_hall.png'],
+  ['Låven', 'buildings/mannhullet_club.png'], ['Skipslogen', 'buildings/mannhullet_club.png'], ['Hovedlaboratoriet', 'buildings/hc_lab.png'],
+  ['Fossillaben', 'buildings/hc_lab.png'], ['Havbassenget', 'landmarks/havbassenget.png'], ['Marinteknisk', 'buildings/house_blue.png'],
+  ['Maskinhallen', 'buildings/smorekoppen_verksted.png'], ['Verkstedhallen', 'buildings/smorekoppen_verksted.png'], ['Trebyggeriet', 'buildings/aarhonen_treverksted.png'],
+  ['Realfagbygget', 'buildings/nabla_observatorium.png'], ['Observatoriet', 'buildings/nabla_observatorium.png'], ['Akseleratoren', 'buildings/nabla_observatorium.png'],
+  ['Bølgelaben', 'buildings/house_blue.png'], ['Gruva', 'buildings/berg_gruve.png'], ['Bergbygget', 'buildings/berg_feltstasjon.png'],
+  ['Gamle Elektro', 'buildings/omega_hoyspent.png'], ['Det gamle biblioteket', 'buildings/bibliotek.png'], ['Biblioteket', 'landmarks/dragvoll.png'],
+  ['Datasalen', 'buildings/abakus_serverhall.png'], ['Serverrommet', 'buildings/abakus_serverhall.png'], ['Kjernen', 'buildings/abakus_serverhall.png'],
+  ['Munkholmen', 'landmarks/munkholmen.png'], ['Hybelblokka', 'landmarks/moholt.png'], ['Tyholttårnet', 'landmarks/tyholttarnet.png'],
+  ['Studenthybel', 'buildings/student_hybel.png'], ['Broderskabet', 'buildings/house_yellow.png'], ['Rederiet', 'buildings/house_red.png'],
+  ['Kjelleren', 'buildings/house_red.png'], ['Båthuset', 'buildings/house_red.png'],
+];
+function facadeFor(text) { const hit = FACADES.find(([k]) => text.startsWith(k)); return hit ? hit[1] : null; }
