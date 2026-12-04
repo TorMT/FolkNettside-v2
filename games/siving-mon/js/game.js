@@ -18,7 +18,7 @@ const game = {
     return {
       v: 1, name, pos: { ...SPAWN, dir: 'down' }, respawn: { ...SPAWN },
       party: [], box: [], dex: { seen: [], caught: [] }, bag: { ...START_BAG },
-      badges: [], beaten: [], champion: false,
+      badges: [], beaten: [], champion: false, money: START_MONEY, sp: 0,
       stats: { wins: 0, losses: 0, pvpWins: 0 }, created: Date.now(),
     };
   },
@@ -81,6 +81,13 @@ const game = {
     this.markSeen(mon.species);
     if (!this.save.dex.caught.includes(mon.species)) this.save.dex.caught.push(mon.species);
   },
+  // Studiepoeng gir spillernivå
+  gainSp(n) {
+    const before = playerLevel(this.save.sp);
+    this.save.sp = (this.save.sp || 0) + Math.max(1, Math.round(n));
+    const after = playerLevel(this.save.sp);
+    if (after > before) toast(`Du er nå på studienivå ${after}!`);
+  },
   markSeen(id) { if (this.save && !this.save.dex.seen.includes(id)) this.save.dex.seen.push(id); },
 };
 
@@ -107,7 +114,7 @@ async function startMenu() {
   await UI.panel('Siving-Mon', (body, close) => {
     const online = Api.enabled();
     body.innerHTML = `
-      <p class="lead">Et studentspill om NTNUs linjeforeninger. Start som manhulitt på Tyholt, søk internships i seks byer, og ta vitnemålet fra Rektor på Gløshaugen.</p>
+      <p class="lead">Et studentspill om NTNUs linjeforeninger. Start som manhulitt i Mannhullet, klar prøvene i åtte linjeforeninger, overlev Dragvoll og Stripa, og ta vitnemålet fra Rektor på Gløshaugen.</p>
       ${online ? (Api.token ? `<p>Innlogget som <b>${esc(game.username)}</b>. <button class="link" data-a="logout">Logg ut</button></p>` : `
         <form class="login">
           <input name="u" placeholder="Brukernavn" autocomplete="username" required>
@@ -182,10 +189,10 @@ async function newGame() {
     game.save.name = name;
   }
   await UI.say(`Velkommen til Tyholt, ${game.save.name}!`);
-  await UI.say('Du er ny manhulitt på marin teknikk. Verden er full av Siving-Mon – rare vesener som bor i tangskogen, verkstedene og laboratoriene.');
+  await UI.say('Du er ny manhulitt på marin teknikk. Verden er full av Siving-Mon – rare vesener som bor i tangskogen, verkstedene, laboratoriene og på Dragvoll.');
   await UI.say('Mannhullet har satt av en Siving-Mon til deg på Marinteknisk senter. Velg med omhu!');
   await chooseStarter();
-  await UI.say('Tips: Gå inn på DNV-kontoret for å hvile laget ditt. Søknad 1 ligger på Mannhullet-kontoret.');
+  await UI.say('Tips: DNV-kontoret helbreder laget ditt, og SiT-kiosken selger nett og kaffe. Første prøve er modellforsøk i Havbassenget.');
   game.autosave();
   game.busy = false;
 }
@@ -193,12 +200,12 @@ async function newGame() {
 async function chooseStarter() {
   let i = -1;
   while (i === -1) {
-    i = await UI.choose('Hvilken Siving-Mon vil du ha?', STARTERS.map(id => {
-      const sp = SPECIES[id], ty = TYPES[sp.type];
+    i = await UI.choose('Hvilken Siving-Mon vil du ha?', STARTERS.map(n => {
+      const sp = SPECIES[ID[n]], ty = TYPES[sp.type];
       return { html: `${esc(sp.name)} <small style="color:${ty.color}">${ty.name}</small>` };
     }), { cancel: false });
   }
-  const mon = createMon(STARTERS[i], 5, game.save.name);
+  const mon = createMon(ID[STARTERS[i]], 5, game.save.name);
   game.addMon(mon);
   await UI.say(`Du fikk ${monName(mon)}!`);
 }
@@ -258,6 +265,14 @@ async function step(dir) {
   }
   p.x = nx; p.y = ny;
   if (ch === 'D') { game.held.clear(); await withBusy(() => enterDoor(doors[nx + ',' + ny])); p.y += 1; p.dir = 'down'; game.autosave(); return; }
+  const seen = spottedBy(nx, ny, game.save.beaten, game.badges);
+  if (seen) {
+    game.held.clear();
+    const [tx, ty] = seen.key.split(',').map(Number);
+    p.dir = tx < nx ? 'left' : tx > nx ? 'right' : ty < ny ? 'up' : 'down';
+    await withBusy(async () => { await UI.say('!'); await trainerBattle(seen.npc.trainer); });
+    return;
+  }
   if (TILES[ch].enc && Math.random() < ENCOUNTER_RATE) {
     const z = zoneAt(nx, ny);
     if (z && ENCOUNTERS[z.table]) { game.held.clear(); await withBusy(() => wildBattle(z.table)); }
@@ -282,14 +297,16 @@ async function enterDoor(door) {
     await UI.say('Laget ditt er sertifisert og i toppform. Lykke til!');
   } else if (door.kind === 'home') {
     await homeMenu();
+  } else if (door.kind === 'shop') {
+    await shopPanel();
   } else if (door.kind === 'gym') {
     const tr = TRAINERS[door.id];
-    if (game.save.beaten.includes(door.id)) return UI.say(`${tr.name}: «Du har allerede fått tilbudet fra oss. Lykke til videre!»`);
-    await UI.say(`Du leverer søknad ${tr.gym}: ${tr.badge.split(': ')[1]}.`);
+    if (game.save.beaten.includes(door.id)) return UI.say(`${tr.name}: «Du har allerede ${tr.badge}. Lykke til videre!»`);
+    await UI.say(`${door.town}, prøve ${tr.gym}: ${tr.place}.`);
     const r = await trainerBattle(door.id);
     if (r === 'win') {
       game.save.badges.push(door.id);
-      await UI.say(`Du fikk «${tr.badge}»! (${game.badges}/${GYM_COUNT} tilbud)`);
+      await UI.say(`Du fikk ${tr.badge}! (${game.badges}/${GYM_COUNT} merker)`);
     }
   } else if (door.kind === 'league') {
     await leagueRun();
@@ -313,15 +330,19 @@ async function talkToTrainer(id) {
 
 async function trainerBattle(id) {
   const tr = TRAINERS[id];
-  const team = tr.team.map(([s, l]) => createMon(s, l, tr.name));
+  const team = tr.team.map(([n, l]) => createMon(ID[n], l, tr.name));
   const r = await runBattle(game, { team, trainer: id });
   if (r === 'win') {
     game.save.beaten.push(id);
     game.save.stats.wins++;
     await UI.say(`${tr.name}: «${tr.lose}»`);
+    const top = Math.max(...tr.team.map(t => t[1]));
+    const money = tr.money ?? top * (tr.gym ? 60 : 25);
+    game.save.money = (game.save.money || 0) + money;
+    game.gainSp(top * (tr.gym ? 6 : 3));
     const gifts = Object.entries(tr.reward || {});
     for (const [k, n] of gifts) { game.save.bag[k] = (game.save.bag[k] || 0) + n; }
-    if (gifts.length) await UI.say('Du fikk ' + gifts.map(([k, n]) => `${n} × ${ITEMS[k].name}`).join(' og ') + '.');
+    await UI.say(`Du fikk ${money} kr` + (gifts.length ? ' og ' + gifts.map(([k, n]) => `${n} × ${ITEMS[k].name}`).join(' og ') : '') + '.');
   } else await blackout();
   game.autosave();
   return r;
@@ -332,14 +353,17 @@ async function wildBattle(table) {
   let roll = Math.random() * total, pick = list[0];
   for (const e of list) { roll -= e[3]; if (roll <= 0) { pick = e; break; } }
   const level = pick[1] + Math.floor(Math.random() * (pick[2] - pick[1] + 1));
-  const r = await runBattle(game, { team: [createMon(pick[0], level)], wild: true });
+  const r = await runBattle(game, { team: [createMon(ID[pick[0]], level)], wild: true });
+  if (r === 'win') game.gainSp(level);
   if (r === 'lose') await blackout();
   game.autosave();
 }
 
 async function blackout() {
   game.save.stats.losses++;
-  await UI.say('Hele laget ditt besvimte... Du våkner opp på nærmeste DNV-kontor.');
+  const lost = Math.floor((game.save.money || 0) / 2);
+  game.save.money -= lost;
+  await UI.say(`Hele laget ditt besvimte... Du mistet ${lost} kr i forvirringen og våkner opp på nærmeste DNV-kontor.`);
   healAll(game.save.party);
   game.save.pos = { ...game.save.respawn, dir: 'down' };
 }
@@ -349,13 +373,14 @@ async function leagueRun() {
   if (await UI.choose('Er du klar?', ['Ja, kjør!', 'Ikke ennå']) !== 0) return;
   for (const id of LEAGUE) {
     const tr = TRAINERS[id];
-    const team = tr.team.map(([s, l]) => createMon(s, l, tr.name));
+    const team = tr.team.map(([n, l]) => createMon(ID[n], l, tr.name));
     const r = await runBattle(game, { team, trainer: id });
     if (r !== 'win') { await blackout(); return; }
     await UI.say(`${tr.name}: «${tr.lose}»`);
   }
   game.save.champion = true;
   game.save.stats.wins += LEAGUE.length;
+  game.save.money += 20000; game.gainSp(500);
   await UI.say(`GRATULERER, ${game.save.name}! Du har slått Rektor og tatt vitnemålet. Du er sivilingeniør!`);
   await UI.say('Navnet ditt står nå øverst på leaderboarden. Fortsett å fange alle Siving-Mon, eller utfordre vennene dine!');
 }
@@ -434,21 +459,62 @@ function boxPanel() {
 }
 
 function bagPanel() {
-  return UI.panel('Sekk', body => {
-    body.innerHTML = Object.entries(ITEMS).map(([k, it]) => `<p><b>${esc(it.name)}</b> × ${game.save.bag[k] || 0}<br><small class="muted">${esc(it.info)}</small></p>`).join('') +
-      `<h3>Tilbud (${game.badges}/${GYM_COUNT})</h3>` +
-      (game.save.badges.length ? '<ul>' + game.save.badges.map(id => `<li>${esc(TRAINERS[id].badge)}</li>`).join('') + '</ul>' : '<p class="muted">Ingen tilbud ennå. Lever søknad 1 på Mannhullet-kontoret.</p>') +
-      (game.save.champion ? '<p>🎓 <b>Vitnemål fra Rektor</b></p>' : '');
+  return UI.panel('Sekk og studentkort', body => {
+    const render = () => {
+      const s = game.save, lvl = playerLevel(s.sp), next = 6 * lvl * lvl;
+      body.innerHTML = `<div class="card"><b>${esc(s.name)}</b> · studienivå ${lvl} <small class="muted">(${s.sp || 0}/${next} studiepoeng)</small><br>
+        ${s.money || 0} kr · ${s.dex.caught.length} fanget · ${game.badges}/${GYM_COUNT} merker${s.champion ? ' · 🎓 vitnemål' : ''}</div>
+        <h3>Gjenstander</h3>` +
+        (Object.entries(ITEMS).filter(([k]) => s.bag[k] > 0).map(([k, it]) => `<div class="item"><div><b>${esc(it.name)}</b> × ${s.bag[k]}<br><small class="muted">${esc(it.info)}</small></div>
+          ${it.kind !== 'ball' ? `<button data-use="${k}">Bruk</button>` : ''}</div>`).join('') || '<p class="muted">Sekken er tom.</p>') +
+        `<h3>Merker</h3>` + (s.badges.length ? '<ul>' + s.badges.map(id => `<li>${esc(TRAINERS[id].badge)} <small class="muted">${esc(TRAINERS[id].place)}</small></li>`).join('') + '</ul>' : '<p class="muted">Ingen merker ennå. Prøve 1 er i Havbassenget i Mannhullet.</p>');
+      body.querySelectorAll('[data-use]').forEach(b => b.onclick = async () => {
+        const key = b.dataset.use, it = ITEMS[key];
+        const targets = s.party.filter(m => it.kind === 'revive' ? m.hp <= 0 : m.hp > 0 && m.hp < maxHp(m));
+        if (!targets.length) return toast(it.kind === 'revive' ? 'Ingen har besvimt.' : 'Alle har full HP.');
+        const names = targets.map((m, i) => `${i + 1}: ${monName(m)} (${m.hp}/${maxHp(m)})`).join('\n');
+        const pick = targets.length === 1 ? 0 : (parseInt(prompt(`Hvem?\n${names}`, '1'), 10) - 1);
+        const m = targets[pick]; if (!m) return;
+        s.bag[key]--;
+        if (it.kind === 'revive') m.hp = Math.max(1, Math.floor(maxHp(m) * it.ratio)); else m.hp = Math.min(maxHp(m), m.hp + it.hp);
+        toast(`${monName(m)}: ${m.hp}/${maxHp(m)} HP`); game.autosave(); render();
+      });
+    };
+    render();
+  });
+}
+
+function shopPanel() {
+  return UI.panel('SiT-kiosk', body => {
+    const render = () => {
+      const s = game.save;
+      body.innerHTML = `<p>Du har <b>${s.money || 0} kr</b>.</p>` + Object.entries(ITEMS).map(([k, it]) => {
+        const locked = game.badges < it.unlock;
+        return `<div class="item"><div><b>${esc(it.name)}</b> – ${it.price} kr<br><small class="muted">${locked ? `Selges fra ${it.unlock} merker` : esc(it.info)} · du har ${s.bag[k] || 0}</small></div>
+          <div class="row"><button data-buy="${k}" data-n="1" ${locked || s.money < it.price ? 'disabled' : ''}>Kjøp 1</button>
+          <button data-buy="${k}" data-n="5" ${locked || s.money < it.price * 5 ? 'disabled' : ''}>Kjøp 5</button></div></div>`;
+      }).join('');
+      body.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
+        const k = b.dataset.buy, n = +b.dataset.n, cost = ITEMS[k].price * n;
+        if (s.money < cost) return;
+        s.money -= cost; s.bag[k] = (s.bag[k] || 0) + n; game.autosave(); render();
+      });
+    };
+    render();
   });
 }
 
 function dexPanel() {
   return UI.panel(`Siving-dex – fanget ${game.save.dex.caught.length}/${Object.keys(SPECIES).length}`, body => {
-    body.innerHTML = '<div class="dex">' + Object.entries(SPECIES).map(([id, sp]) => {
-      const seen = game.save.dex.seen.includes(+id), caught = game.save.dex.caught.includes(+id);
-      return `<div class="dex-entry ${caught ? 'caught' : seen ? 'seen' : ''}">${seen ? `<canvas width="64" height="64" data-sp="${id}"></canvas>` : '<div class="unknown">?</div>'}
-        <small>#${id} ${seen ? esc(sp.name) : '???'}</small>${seen ? `<span class="type" style="background:${TYPES[sp.type].color}">${TYPES[sp.type].name}</span>` : ''}</div>`;
-    }).join('') + '</div>';
+    body.innerHTML = TYPE_ORDER.map(type => {
+      const list = Object.entries(SPECIES).filter(([, sp]) => sp.type === type);
+      const caught = list.filter(([id]) => game.save.dex.caught.includes(+id)).length;
+      return `<h3><span class="type" style="background:${TYPES[type].color}">${TYPES[type].name}</span> ${caught}/${list.length} <small class="muted">${esc(TYPES[type].town)}</small></h3><div class="dex">` +
+        list.map(([id, sp]) => {
+          const seen = game.save.dex.seen.includes(+id), got = game.save.dex.caught.includes(+id);
+          return `<div class="dex-entry ${got ? 'caught' : seen ? 'seen' : ''}">${seen ? `<canvas width="64" height="64" data-sp="${id}"></canvas>` : '<div class="unknown">?</div>'}<small>#${id} ${seen ? esc(sp.name) : '???'}</small></div>`;
+        }).join('') + '</div>';
+    }).join('');
     paintMonCanvases(body);
   });
 }
@@ -458,8 +524,8 @@ async function leaderboardPanel() {
     body.innerHTML = '<p class="muted">Laster...</p>';
     try {
       const { players } = await Api.call('leaderboard');
-      body.innerHTML = `<table class="lb"><thead><tr><th>#</th><th>Spiller</th><th>Tilbud</th><th>Fanget</th><th>Beste nv</th><th>PvP</th><th>Bytter</th></tr></thead><tbody>` +
-        players.map((p, i) => `<tr class="${p.username === game.username ? 'me' : ''}"><td>${i + 1}</td><td>${p.champion ? '🎓 ' : ''}${esc(p.username)}</td><td>${p.badges}</td><td>${p.caught}</td><td>${p.best}</td><td>${p.pvp}</td><td>${p.trades}</td></tr>`).join('') +
+      body.innerHTML = `<table class="lb"><thead><tr><th>#</th><th>Spiller</th><th>Nivå</th><th>Merker</th><th>Fanget</th><th>Beste nv</th><th>PvP</th><th>Bytter</th></tr></thead><tbody>` +
+        players.map((p, i) => `<tr class="${p.username === game.username ? 'me' : ''}"><td>${i + 1}</td><td>${p.champion ? '🎓 ' : ''}${esc(p.username)}</td><td>${p.level ?? ''}</td><td>${p.badges}</td><td>${p.caught}</td><td>${p.best}</td><td>${p.pvp}</td><td>${p.trades}</td></tr>`).join('') +
         '</tbody></table>';
     } catch (e) { body.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
   });
@@ -527,7 +593,7 @@ async function pvpPanel() {
       const { players } = await Api.call('leaderboard');
       const others = players.filter(p => p.username !== game.username && p.hasTeam);
       body.innerHTML = '<p class="muted">Du kjemper mot vennens lagrede lag. Laget deres styres av datamaskinen, og ingen mister noe.</p>' +
-        (others.map(p => `<p><button data-u="${esc(p.username)}">${esc(p.username)}</button> <small>${p.badges} tilbud · beste nv ${p.best}</small></p>`).join('') || '<p>Ingen andre spillere med lag ennå.</p>');
+        (others.map(p => `<p><button data-u="${esc(p.username)}">${esc(p.username)}</button> <small>${p.badges} merker · beste nv ${p.best}</small></p>`).join('') || '<p>Ingen andre spillere med lag ennå.</p>');
       body.querySelectorAll('[data-u]').forEach(b => b.onclick = () => close(b.dataset.u));
     } catch (e) { body.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
   });

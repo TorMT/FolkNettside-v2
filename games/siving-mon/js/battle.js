@@ -215,28 +215,39 @@ async function runBattle(game, opts) {
       await enemyTurn();
     } else if (a === 2) {
       const bag = game.save.bag;
-      const opts2 = Object.keys(ITEMS).map(k => ({ html: `${ITEMS[k].name} <small>× ${bag[k] || 0}</small>`, disabled: !bag[k] }));
-      const ii = await UI.choose('Sekk', opts2, { columns: 2 });
+      const keys = Object.keys(ITEMS).filter(k => bag[k] > 0);
+      if (!keys.length) { await say('Sekken er tom!'); continue; }
+      const ii = await UI.choose('Sekk', keys.map(k => ({ html: `${esc(ITEMS[k].name)} <small>× ${bag[k]}</small>` })), { columns: 2 });
       if (ii === -1) continue;
-      const key = Object.keys(ITEMS)[ii];
-      if (key === 'nett') {
+      const key = keys[ii], it = ITEMS[key];
+      if (it.kind === 'ball') {
         if (!opts.wild) { await say('Du kan ikke fange andres Siving-Mon!'); continue; }
-        bag.nett--;
-        await say('Du kaster planktonnettet...');
+        bag[key]--;
+        await say(`Du kaster ${it.name.toLowerCase()}et...`);
         const sp = SPECIES[B.e.species];
-        const chance = sp.catchRate * (1 - 0.75 * B.e.hp / maxHp(B.e)) + 0.05;
-        for (let i = 0; i < 3; i++) { await shake('shakeE'); await sleep(150); if (Math.random() > Math.pow(chance, 1 / 3)) break; if (i === 2) { result = 'caught'; } }
+        const chance = Math.min(1, sp.catchRate * it.mult * (1 - 0.75 * B.e.hp / maxHp(B.e)) + 0.05);
+        for (let i = 0; i < 3; i++) { await shake('shakeE'); await sleep(150); if (Math.random() > Math.pow(chance, 1 / 3)) break; if (i === 2) result = 'caught'; }
         if (result === 'caught') {
           await say(`Du fanget ${monName(B.e)}!`);
           B.e.ot = game.save.name; B.e.uid = uid();
           game.addMon(B.e);
+          game.gainSp(B.e.level);
           break;
         }
         await say('Åh nei! Den slapp ut av nettet!');
-      } else if (key === 'kaffe') {
-        bag.kaffe--;
-        const h = Math.min(30, maxHp(B.p) - B.p.hp); B.p.hp += h;
-        await say(`${monName(B.p)} drakk kontorkaffe og fikk tilbake ${h} HP.`);
+      } else if (it.kind === 'heal') {
+        if (B.p.hp >= maxHp(B.p)) { await say(`${monName(B.p)} har allerede full HP.`); continue; }
+        bag[key]--;
+        const h = Math.min(it.hp, maxHp(B.p) - B.p.hp); B.p.hp += h;
+        await say(`${monName(B.p)} fikk ${it.name.toLowerCase()} og fikk tilbake ${h} HP.`);
+      } else if (it.kind === 'revive') {
+        const fainted = party.filter(m => m.hp <= 0);
+        if (!fainted.length) { await say('Ingen på laget har besvimt.'); continue; }
+        const fi = await UI.choose('Hvem skal vekkes?', fainted.map(m => esc(monName(m))));
+        if (fi === -1) continue;
+        bag[key]--;
+        fainted[fi].hp = Math.max(1, Math.floor(maxHp(fainted[fi]) * it.ratio));
+        await say(`${monName(fainted[fi])} våknet!`);
       }
       await enemyTurn();
     } else if (a === 3) {

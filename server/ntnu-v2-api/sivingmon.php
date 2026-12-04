@@ -194,6 +194,7 @@ case 'leaderboard': {
         $all = array_merge($s['party'] ?? [], $s['box'] ?? []);
         $list[] = [
             'username' => $r['username'],
+            'level'    => (int)floor(sqrt(max(0, (int)($s['sp'] ?? 0)) / 6)) + 1,
             'badges'   => count($s['badges'] ?? []),
             'champion' => !empty($s['champion']),
             'caught'   => count($s['dex']['caught'] ?? []),

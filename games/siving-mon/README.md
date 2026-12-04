@@ -9,35 +9,59 @@ er `server/ntnu-v2-api/sivingmon.php` på folk.ntnu.no.
 | Fil | Innhold | Hvem endrer |
 | --- | --- | --- |
 | `js/data.js` | Typer, typekart, angrep, arter, ville monstre, trenere, liga | **Innhold – endre fritt** |
-| `js/world.js` | Kartet (bygges med `town()`, `building()`, `npc()`, `sign()`, `gate()`, `zone()`) og plassholder-tegning | Innhold + litt motor |
+| `js/world.js` | Kartet (`TOWNS`, `town()`, `building()`, `npc()`, `sign()`, `gate()`, `zone()`), synsfelt for trenere og plassholder-tegning | Innhold + litt motor |
 | `js/battle.js` | Stats, XP, utvikling, skadeformel, AI, kampflyt | Motor |
 | `js/game.js` | Spill-løkke, dører, menyer, lagring/synk, bytte, PvP | Motor |
 | `js/ui.js` | Dialogboks, valg, paneler, tastatur | Motor |
 | `js/api.js`, `js/config.js` | Kall mot backenden, og hvilken adresse som godtas | Motor |
 
+## Verdenen
+
+Åtte linjeforeningsbyer i spillrekkefølge, hver med sin type, en prøve (gym) knyttet til faget, et DNV-kontor
+(helbreder) og en SiT-kiosk (butikk):
+
+| # | By | Type | Prøve (gym) | Merke |
+| --- | --- | --- | --- | --- |
+| 1 | Mannhullet (start, Tyholt) | Hav | Modellforsøk i Havbassenget | Bølgemerket |
+| 2 | HC | Kjemi | Labeksamen | Erlenmeyermerket |
+| 3 | Smørekoppen | Stål | Verkstedkurset | Tannhjulmerket |
+| 4 | Omega | Strøm | Høyspenningslaben | Lynmerket |
+| 5 | Berg | Berg | Feltkurset | Geologhammermerket |
+| 6 | Aarhønen | Tre | Trebyggerverkstedet | Limtremerket |
+| 7 | Abakus | Data | Hackathon | Kompilertmerket |
+| 8 | Janus | Kapital | Casekonkurransen | Businesscasemerket |
+
+Deretter kommer Dragvoll (Mørk), Stripa (en rett strekning med stands og trenere) og Gløshaugen, der ligaen er
+Hovedbygningen med Studieveilederen, Eksamenskontoret, Dekanen og til slutt Rektor. Nivåene stiger jevnt: rute 1 er
+nivå 4–8, rute 7 er nivå 29–34, Dragvoll 32–38 og Hovedplenen 38–45.
+
 ## Legge til innhold (oppskrift, også for en AI-assistent)
 
-Alt innhold er data i `js/data.js`. Regler som må holdes (testes i `tests/games-page.test.mjs`):
+Alt innhold er data i `js/data.js`. Reglene testes i `tests/games-page.test.mjs` (kjør `npm test`).
 
-1. **Typer**: ny type i `TYPES` (`name`, `color`). Legg til en rad i `TYPE_CHART` og husk å se på
-   hva de andre typene gjør mot den. Bare 2 og 0.5 brukes; manglende = 1. Skriv begrunnelsen i en kommentar.
-2. **Angrep**: `MOVES[id] = { name, type, power, acc }`. `power: 0` + `heal: 0.4` gir et helbredende angrep.
-   Vanlig styrke: 35–45 (svake), 60–80 (middels), 85–95 (sterke, gjerne med `acc` 75–80).
-3. **Arter**: neste ledige nummer i `SPECIES`. `base: [hp, angrep, forsvar, fart]` – summen bør være
-   ca. 180–220 for vanlige, 260–330 for utviklede. `learn` er `[nivå, angrepsId]`, og arten må kunne minst ett
-   angrep på nivå 1. `evo: [nivå, nyArtId]`. `shape` velger plassholder-tegning (`blob`, `fish`, `eel`, `prop`,
-   `gear`, `horn`, `yarn`, `jelly`, `flask`, `drop`, `coil`, `rock`, `block`, `ghost`, `angler`).
-4. **Ville monstre**: `ENCOUNTERS[sone] = [[art, minNivå, maksNivå, vekt], ...]`. Sonene kobles til kartet med
-   `zone(x, y, b, h, 'sone')` i `world.js`. Hold nivåene i takt med gymmene rundt (rute 1 ≈ 4–7, siste rute ≈ 28–32).
-5. **Trenere**: `TRAINERS[id] = { name, team: [[art, nivå]], reward: { nett: 1 }, intro, lose }`. Navnet vises som
+1. **Arter** ligger i `DEX`, sortert etter type. Én linje er én utviklingsrekke:
+   `{ line: ['Navn1', 'Navn2'], evo: [nivå], profile: 'fast', shape: 'fish', color: '#hex' }`.
+   Stats regnes ut fra `profile` (`balanced`, `tank`, `fast`, `strong`, `glass`) og utviklingstrinnet, og angrepene fra
+   typen (`MOVE_POOL`). `extra: [[nivå, 'angrep']]` gir ekstra angrep, `rare: true` gjør den sjeldnere og litt sterkere.
+   **Legg nye linjer bare nederst i en type.** Dex-nummeret (#101, #102 …) kommer fra plassen i lista, og lagrede
+   spill bruker nummeret.
+2. **Typer**: ny type i `TYPES`, `TYPE_ORDER` og `MOVE_POOL`, og en rad i `TYPE_CHART`. Sjekk også hva de andre typene
+   gjør mot den. Bare 2 og 0.5 brukes; manglende = 1. Skriv begrunnelsen i en kommentar.
+3. **Angrep**: `MOVES[id] = { name, type, power, acc }`. Hver type har fire nivåer: 40 (nivå 1), 65 (14), 85 (28), 100/75 % (40).
+4. **Ville monstre**: `ENCOUNTERS[sone] = [['Navn', minNivå, maksNivå, vekt], ...]`. Sonene plasseres med `zone(...)` i
+   `world.js`. Hold nivåene i takt med gymmene rundt.
+5. **Trenere**: `TRAINERS[id] = { name, team: [['Navn', nivå]], intro, lose, reward: { nett: 1 } }`. Navnet vises som
    «*name* utfordrer deg til kamp!», så skriv det som en beskrivelse: «Søt medisinstudent», «Chemiker i labfrakk».
-   Bruk det folk kaller seg selv (manhulitter, chemikere). Plasser treneren med `npc(x, y, 'id', retning, farge)`.
-   Ikke bruk ekte navn på personer.
-6. **Gymmer** (`gym: n`, `badge`) og **ligaen** (`LEAGUE`) styrer progresjonen. Bommer (`gate(...)`) åpnes når
-   spilleren har `need` tilbud.
+   Bruk det folk kaller seg selv (manhulitt, chemiker, bergmann, januser, abakule, omega-broder). Ikke bruk ekte navn
+   på personer. Plasser treneren med `npc(x, y, 'id', retning, farge)`. Treneren utfordrer deg når du går inn i
+   synsfeltet (4 ruter i retningen den ser), så sett retningen med vilje. Alle trenere må stå på kartet (testes).
+6. **Gjenstander**: `ITEMS` (`ball`, `heal`, `revive`). `unlock` = antall merker før kiosken selger den.
 
-Kartet er 64 × 48 ruter. Alt starter som skog (`T`), og byer/ruter «graves ut» med `fill()`. Pass på at
-NPC-er og skilt ikke sperrer den eneste veien gjennom en rute.
+Kartet er 92 × 60 ruter. Alt starter som skog (`T`), og byer/ruter «graves ut» med `fill()`. Testen sjekker at
+alle dører, trenere, bommer og soner kan nås fra start, slik at en NPC aldri sperrer den eneste veien.
+
+**Navn å sjekke:** «abakule» og «omega-broder» (fra Sct. Omega Broderskab) er beste gjetning. «Smørekopp» og
+«Aarhøne» brukes for Smørekoppen og Aarhønen. Bytt til det de faktisk kaller seg hvis noen vet bedre.
 
 ## Sprites
 

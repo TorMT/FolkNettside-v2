@@ -82,3 +82,8 @@ button { font: inherit; cursor: pointer; }
   .ab button { width: 54px; height: 54px; }
   .ab { gap: 8px; }
 }
+
+.card { background: #12364a; border-radius: 8px; padding: 10px 12px; }
+.item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #1d3a4d; }
+.item .row { margin: 0; flex-wrap: nowrap; }
+.panel-body h3 .type { margin-right: 6px; }
