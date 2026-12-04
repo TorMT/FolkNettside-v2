@@ -1,6 +1,6 @@
-import {getGLTFRuntime} from "../../model/three-runtime.js?v=3fec015a98d55432c3fab30ae9dd3f7265e386ca";
-import {modelDocumentFromThree} from "../three-model-import.js?v=3fec015a98d55432c3fab30ae9dd3f7265e386ca";
-import {renderModelWorkbench} from "../model-workbench.js?v=3fec015a98d55432c3fab30ae9dd3f7265e386ca";
+import {getGLTFRuntime} from "../../model/three-runtime.js?v=3e147793dcabb0e5bdb68f223a78d773acd08a76";
+import {modelDocumentFromThree} from "../three-model-import.js?v=3e147793dcabb0e5bdb68f223a78d773acd08a76";
+import {renderModelWorkbench} from "../model-workbench.js?v=3e147793dcabb0e5bdb68f223a78d773acd08a76";
 export async function render(container,resource){
   const url=resource.path||resource.url;
   const {GLTFLoader,MeshoptDecoder}=await getGLTFRuntime();

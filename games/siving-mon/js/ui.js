@@ -5,6 +5,15 @@ const UI = {
 
   el() { return document.getElementById('dialog'); },
 
+  // Viser en trener-/NPC-sprite over dialogboksen (null skjuler den).
+  portrait(src) {
+    const img = document.getElementById('portrait');
+    if (!img) return;
+    if (!src) { img.hidden = true; img.removeAttribute('src'); return; }
+    if (img.getAttribute('src') !== src) img.src = src;
+    img.hidden = false;
+  },
+
   // Viser tekst og venter på Enter/Space/klikk.
   say(text) {
     return new Promise(resolve => {

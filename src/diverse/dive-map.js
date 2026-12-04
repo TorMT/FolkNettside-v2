@@ -1,9 +1,9 @@
-import {fetchDiveBathymetry} from "./dive-bathymetry.js?v=3fec015a98d55432c3fab30ae9dd3f7265e386ca";
-import {loadDiveCatalog} from "./dive-catalog.js?v=3fec015a98d55432c3fab30ae9dd3f7265e386ca";
-import {mountDiveLog} from "./dive-log.js?v=3fec015a98d55432c3fab30ae9dd3f7265e386ca";
-import {diveCoordinateAssessment,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureWildlife,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js?v=3fec015a98d55432c3fab30ae9dd3f7265e386ca";
-import {diveFeaturesCSV,diveFeaturesGeoJSON,downloadDiveText} from "./dive-export.js?v=3fec015a98d55432c3fab30ae9dd3f7265e386ca";
-import {diveMapLegendHTML,diveMarkerClass,diveMarkerHTML} from "./dive-marker-icons.js?v=3fec015a98d55432c3fab30ae9dd3f7265e386ca";
+import {fetchDiveBathymetry} from "./dive-bathymetry.js?v=3e147793dcabb0e5bdb68f223a78d773acd08a76";
+import {loadDiveCatalog} from "./dive-catalog.js?v=3e147793dcabb0e5bdb68f223a78d773acd08a76";
+import {mountDiveLog} from "./dive-log.js?v=3e147793dcabb0e5bdb68f223a78d773acd08a76";
+import {diveCoordinateAssessment,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureWildlife,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js?v=3e147793dcabb0e5bdb68f223a78d773acd08a76";
+import {diveFeaturesCSV,diveFeaturesGeoJSON,downloadDiveText} from "./dive-export.js?v=3e147793dcabb0e5bdb68f223a78d773acd08a76";
+import {diveMapLegendHTML,diveMarkerClass,diveMarkerHTML} from "./dive-marker-icons.js?v=3e147793dcabb0e5bdb68f223a78d773acd08a76";
 
 function esc(value){
   return String(value??"").replace(/[&<>"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[char]));
