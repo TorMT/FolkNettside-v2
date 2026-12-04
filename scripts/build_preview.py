@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT = ROOT / ".deploy"
-COPY_DIRS = ("assets", "src", "config", "data", "examples")
+COPY_DIRS = ("assets", "src", "config", "data", "examples", "games")
 COPY_FILES = ("index.html",)
 # Explicit allowlist: never publish the complete scripts/ source tree.
 PUBLIC_SCRIPT_FILES = ("scripts/fusion_export_folknet.py",)

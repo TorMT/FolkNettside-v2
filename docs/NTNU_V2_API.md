@@ -10,6 +10,7 @@ No key leaves NTNU and none is in this repository.
 | `matpris.php?action=search\|compare` | Kassalapp search and EAN compare, cached 5–10 min | `KASSALAPP_API_KEY` from the environment or the V1 site's `.env.local` |
 | `brewing.php/<service>/<file>` | Read-only GET to the four V1 routes the Supabase bridge allows (`rapt/dashboard.php`, `brewing/recipes.php`, `reference.php`, `logs.php`); drops token-, password- and user-name-like JSON fields | V1's own secrets, untouched |
 | `quiz-leaderboard.php` | The V2 leaderboard; every `semestre/*/*/quiz/quiz.json` is enabled | Scores and a generated HMAC key in `/.v2-data/quiz-leaderboard/` (mode 0700, so Apache returns 403) |
+| `sivingmon.php` | Siving-Mon (games/siving-mon): kontoer, skylagring, leaderboard, bytte, PvP-lag. **Ikke deployet ennå**; `sivingMon.enabled` er `false` til den er lagt ut | SQLite i `/.v2-data/siving-mon/` (mode 0700). Passord med `password_hash` |
 
 All three send `Access-Control-Allow-Origin: https://tormt.github.io` only for that origin and answer
 the CORS preflight. A `.htaccess` with `Header set` made its folder return 403 on folk.ntnu.no, so CORS is
