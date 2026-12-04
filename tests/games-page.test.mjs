@@ -27,7 +27,7 @@ test("Siving-Mon only accepts the exact NTNU endpoint or a localhost override",(
   assert.equal(endpoints.sivingMon.endpoint,"https://tormt.folk.ntnu.no/v2-api/sivingmon.php");
 });
 
-const GAME_FILES=["data/types-moves.js","data/species.js","data/items.js","data/trainers.js","data/dialogue.js","data/sprites.js","world.js","data/maps.js","data/story.js"];
+const GAME_FILES=["data/pack.js","data/campaign.js","rules.js","data/items.js","data/trainers.js","data/dialogue.js","data/sprites.js","world.js","data/maps.js","data/story.js"];
 function loadGame(files=GAME_FILES){
   return import("node:vm").then(vm=>{
     const ctx={performance:{now:()=>0},game:{save:{medals:[],flags:{},party:[],bag:{},beaten:[]}}};vm.createContext(ctx);
@@ -36,23 +36,31 @@ function loadGame(files=GAME_FILES){
   });
 }
 
-test("Siving-Mon has 129 species with the bible's type distribution and six legendaries",async()=>{
+test("Siving-Mon uses the asset pack's V4 rules: 139 species, 12 types, four legal moves at every level",async()=>{
   const {run}=await loadGame();
-  const r=run(`(()=>{const c={};for(const s of Object.values(SPECIES))c[s.types[0]]=(c[s.types[0]]||0)+1;return {n:Object.keys(SPECIES).length,c,leg:LEGENDARIES.map(i=>SPECIES[i].name).sort()};})()`);
-  assert.equal(r.n,129);
-  assert.deepEqual({...r.c},{HAV:16,STAL:15,STROM:13,GIFT:12,STEIN:12,PLANTE:12,DIGITAL:11,PSYKISK:10,MORKE:10,ILD:9,NORMAL:9});
-  assert.deepEqual([...r.leg],["Bergkongen","Eksistensia","Havkolossen","Kjerne-0","NTH-Titan","Singulariteten"]);
+  const r=run(`(()=>{const bad=[];
+    for(const s of Object.values(SPECIES)){
+      if(!s.types.every(t=>TYPES[t])) bad.push('type '+s.name);
+      if(s.evo&&!SPECIES[s.evo[1]]) bad.push('evo '+s.name);
+      if(s.ability&&!ABILITIES[s.ability]) bad.push('ability '+s.name);
+      for(const [,id] of s.learn) if(!MOVES[id]) bad.push('learn '+s.name+' '+id);
+      for(const L of [1,5,20,50,100]){const mv=RULES.chooseMoves(s,L,MOVES); if(mv.length!==4||new Set(mv).size!==4) bad.push('moves '+s.name+' L'+L);}
+    }
+    for(const [k,f] of Object.entries(FIELD)){ if(!MOVES[f.moveId]) bad.push('field move '+k); if(!ITEMS[f.manualId]) bad.push('manual '+k); if(!TRAINERS[f.badge]||!TRAINERS[f.badge].medal) bad.push('badge '+k); }
+    for(const n of STARTERS) if(!ID[n]) bad.push('starter '+n);
+    return {n:Object.keys(SPECIES).length,types:TYPE_ORDER.length,fields:Object.keys(FIELD).length,bad};})()`);
+  assert.equal(r.n,139); assert.equal(r.types,12); assert.equal(r.fields,10);
+  assert.deepEqual([...r.bad],[]);
 });
 
 test("Siving-Mon content only references defined species, moves, items, trainers, events and anchors",async()=>{
   const {run}=await loadGame();
   const bad=run(`(()=>{const bad=[];
-    for(const [id,t] of Object.entries(TRAINERS)){for(const [n] of t.team) if(n!=='@rival'&&!ID[n]) bad.push('trener '+id+': '+n);
+    for(const [id,t] of Object.entries(TRAINERS)){for(const [n,,,mv] of t.team){ if(n!=='@rival'&&!ID[n]) bad.push('trener '+id+': '+n); for(const m of mv||[]) if(!MOVES[m]) bad.push('angrep '+id+': '+m); }
       for(const k of Object.keys(t.reward||{})) if(!ITEMS[k]) bad.push('belønning '+k); if(t.talk&&!EVENTS[t.talk]) bad.push('talk '+t.talk);}
     for(const [z,l] of Object.entries(ENCOUNTERS)) for(const e of l) if(!ID[e[0]]) bad.push('sone '+z+': '+e[0]);
     for(const b of BEDRIFTSLIGA) for(const [n] of b.team) if(!ID[n]) bad.push('bedriftsliga '+n);
-    for(const s of Object.values(SPECIES)){ for(const m of s.moves||[]) if(!MOVES[m[1]||m]) bad.push('move '+s.name);
-      if(s.evo&&!SPECIES[s.evo.to]) bad.push('evo '+s.name); if(s.evo&&s.evo.item&&!ITEMS[s.evo.item]) bad.push('evo item '+s.evo.item);}
+    for(const k of Object.values(SHOPS).flat()) if(!ITEMS[k]) bad.push('butikkvare '+k);
     for(const id of Object.keys(MAP_DEFS)){ const m=getMap(id);
       if(m.onEnter&&!EVENTS[m.onEnter]) bad.push('onEnter '+id);
       for(const z of m.zones) if(z.table&&!ENCOUNTERS[z.table]) bad.push('zone '+z.table);
@@ -89,14 +97,16 @@ test("Siving-Mon dialogue follows the bible format: valid lines, known tokens, s
   assert.deepEqual([...bad],[]);
 });
 
-test("Siving-Mon field moves: every required type can be caught before its obstacle",async()=>{
+test("Siving-Mon field manuals: a compatible species can be caught before every obstacle",async()=>{
   const {run}=await loadGame();
-  // sone som kan nås før feltangrepet trengs
-  const before={fremdrift:"havna",etsing:"hc",moment:"smorekoppen",induksjon:"omega",boring:"berg",konstruksjon:"tyholt",gravitasjon:"nabla",overstyring:"abakus"};
+  // sone som kan nås før feltangrepet trengs (pakken: ikke legg eneste kompatible art bak sperren den åpner)
+  const before={seile:"havna",etsing:"hc",moment:"smorekoppen",motorsag:"smorekoppen",lys:"omega",induksjon:"omega",sprenge:"berg",konstruksjon:"aarhonen",gravitasjon:"nabla",overstyring:"abakus"};
   for(const [fm,zone] of Object.entries(before)){
-    const ok=run(`ENCOUNTERS[${JSON.stringify(zone)}].some(e=>FIELD_MOVES[${JSON.stringify(fm)}].types.some(t=>SPECIES[ID[e[0]]].types.includes(t)))`);
-    assert.ok(ok,`${fm} mangler kompatibelt monster i ${zone}`);
+    const ok=run(`ENCOUNTERS[${JSON.stringify(zone)}].some(e=>FIELD[${JSON.stringify(fm)}].compatibleSpecies.includes(ID[e[0]]))`);
+    assert.ok(ok,`${fm} mangler kompatibel art i ${zone}`);
   }
+  // Hav-arter også på Tyholt, så Fremdrift ikke låses uansett starter
+  assert.ok(run(`ENCOUNTERS.tyholt.some(e=>FIELD.seile.compatibleSpecies.includes(ID[e[0]]))`));
 });
 
 test("Siving-Mon story is completable step by step and nothing is reachable too early",async()=>{
@@ -116,7 +126,7 @@ test("Siving-Mon story is completable step by step and nothing is reachable too 
         const t=TILES[m.tiles[y][x]]; if(t&&t.field) return WORLD_STATE.abilities.has(t.field); return walkable(m,x,y); };
       while(q.length){ const [id,x,y]=q.pop(), k=id+':'+x+','+y; if(seen.has(k)) continue; seen.add(k);
         const m=getMap(id), o=objAt(m,x,y);
-        if(o&&o.type==='warp'&&o.to&&!(o.cond&&!o.cond(stateHelpers(m)))){ const a=getMap(o.to).anchors[o.at]; q.push([o.to,a.x,a.y]); }
+        if(o&&o.type==='warp'&&o.to&&!(o.cond&&!o.cond(stateHelpers(m)))&&!(getMap(o.to).needsLight&&!WORLD_STATE.abilities.has('lys'))){ const a=getMap(o.to).anchors[o.at]; q.push([o.to,a.x,a.y]); }
         if(o&&o.type==='portal'){ const p=Object.values(m.objects).find(p=>p.type==='portal'&&p.pair===o.pair&&p!==o); if(p) q.push([id,p.x,ok(m,p.x,p.y+1)?p.y+1:p.y-1]); }
         for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy, ob=objAt(m,nx,ny); if(ob) objs.add(ob.talk||ob.trainer||ob.event||ob.item); if(ok(m,nx,ny)) q.push([id,nx,ny]); }
       }
@@ -128,15 +138,15 @@ test("Siving-Mon story is completable step by step and nothing is reachable too 
     step('start',['professor','hybel_kalender']);
     Object.assign(F,{starter_chosen:1,mh_quest_started:1}); step('Mannhullet',['mh_assistent','modellskip','agent_man'],['hc_labsjef']);
     Object.assign(F,{mh_quest_done:1}); solved=true; step('Havbasseng',['gym1']);
-    gym(1,'fremdrift'); step('Fremdrift',['hc_labsjef','samf_trade','laven_leder','med_student'],['regulator']);
+    gym(1,'seile'); step('Fremdrift',['hc_labsjef','samf_trade','laven_leder','med_student'],['regulator']);
     Object.assign(F,{hc_quest_started:1,hc_r1:1,hc_r2:1,hc_r3:1,hc_reagens_3:1,hc_quest_done:1}); step('HC',['hc_forsterker','gym2']);
     gym(2,'etsing'); step('Etsing',['regulator','reservedel'],['om_kontroll']);
     Object.assign(F,{sm_started:1,sm_regulator:1,sm_quest_done:1}); step('Smørekoppen',['tegninger','gym3']);
-    gym(3,'moment'); step('Moment',['om_kontroll','trafo1','trafo2','trafo3'],['savnet1']);
+    gym(3,'moment'); A.push('motorsag'); step('Moment',['om_kontroll','trafo1','trafo2','trafo3'],['savnet1']);
     Object.assign(F,{om_started:1,om_trafo_3:1,om_quest_done:1}); step('Omega',['gym4']);
-    gym(4,'induksjon'); step('Induksjon',['savnet1','savnet2','savnet3','admin_berg'],['aar_bygg']);
+    gym(4,'induksjon'); A.push('lys'); step('Induksjon',['savnet1','savnet2','savnet3','admin_berg'],['aar_bygg']);
     Object.assign(F,{be_quest_done:1}); step('Berg',['gym5']);
-    gym(5,'boring'); step('Boring',['aar_bygg'],['nabla_forsker']);
+    gym(5,'sprenge'); step('Boring',['aar_bygg'],['nabla_forsker']);
     Object.assign(F,{aar_quest_started:1,aar_m1:1,aar_m2:1,aar_m3:1,aar_bridge:1}); step('Aarhønen',['gym6']);
     gym(6,'konstruksjon'); step('Konstruksjon',['nabla_forsker','nabla_lab1','nabla_lab2','nabla_lab3'],['abak_nettverk']);
     Object.assign(F,{na_quest_done:1}); step('Nabla',['gym7']);

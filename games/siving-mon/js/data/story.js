@@ -15,21 +15,21 @@ function nextGoal() {
   if (!f.starter_chosen) return 'Gå til Marinteknisk senter ved siden av hybelen. Professoren skal vise dere havbassenget.';
   if (!f.mh_quest_done) return f.mh_quest_started ? 'Finn modellskipet. Båthuset ligger ved Tyholttårnet, øst for Mannhullet.' : 'Snakk med havbassengassistenten i Mannhullet – noe er galt med slepeforsøket.';
   if (!b(1)) return 'Ta Havbassengprøven i Havbassenget i Mannhullet.';
-  if (!f.hc_quest_done) return 'Kryss kystruta sørover til HC (Fremdrift + et Hav-monster i laget). Snakk med labsjefen.';
+  if (!f.hc_quest_done) return 'Lær Fremdrift-manualen til et Hav-monster (Lag → Angrep) og kryss kystruta sørover til HC. Snakk med labsjefen.';
   if (!b(2)) return 'Reaktormesteren venter i Hovedlaboratoriet i HC.';
-  if (!f.sm_quest_done) return 'Bruk Etsing (Gift-monster) på avleiringen sør for HC. Hjelp Smørekoppen i Verkstedhallen.';
+  if (!f.sm_quest_done) return 'Lær Etsing til et Kjemi-monster og fjern avleiringen sør for HC. Hjelp Smørekoppen i Verkstedhallen.';
   if (!b(3)) return 'Maskinmesterprøven i Maskinhallen i Smørekoppen.';
-  if (!f.om_quest_done) return 'Bruk Moment (Stål-monster) sør for Smørekoppen. Omega har mistet strømmen – snakk med kontrollromsvakten.';
+  if (!f.om_quest_done) return 'Lær Moment til et Stål-monster og flytt blokkene sør for Smørekoppen. Omega har mistet strømmen – snakk med kontrollromsvakten.';
   if (!b(4)) return 'Kraftprøven i Gamle Elektro på Omega.';
-  if (!f.be_quest_done) return 'Bruk Induksjon (Strøm-monster) vest for Omega. I Berg er to feltstudenter savnet i gruva.';
+  if (!f.be_quest_done) return 'Lær Induksjon (og Lys for gruva) til Strøm-monstre og gå vest for Omega. I Berg er to feltstudenter savnet i gruva.';
   if (!b(5)) return 'Bergmannsprøven i Bergbygget.';
-  if (!f.aar_bridge) return 'Bruk Boring (Stein-monster) vest for Berg. Broen i Aarhønen har kollapset – snakk med byggstudenten.';
+  if (!f.aar_bridge) return 'Lær Boring til et Berg-monster og gå vest for Berg. Broen i Aarhønen har kollapset – snakk med byggstudenten.';
   if (!b(6)) return 'Konstruksjonsprøven i Trebyggeriet i Aarhønen.';
-  if (!f.na_quest_done) return 'Bruk Konstruksjon (Plante-monster) nord for Aarhønen. Forskeren i Nabla har funnet en anomali.';
+  if (!f.na_quest_done) return 'Lær Konstruksjon til et Tre-monster og gå nord for Aarhønen. Forskeren i Nabla har funnet en anomali.';
   if (!b(7)) return 'Det teoretiske problemet i Realfagbygget i Nabla.';
-  if (!f.ab_quest_done) return 'Bruk Gravitasjon (Psykisk-monster) vest for Nabla. Abakus: snakk med nettverksstudenten om systemfeilen.';
+  if (!f.ab_quest_done) return 'Lær Gravitasjon til et Psykisk-monster og gå vest for Nabla. Abakus: snakk med nettverksstudenten om systemfeilen.';
   if (!b(8)) return 'Debugging i Datasalen i Abakus.';
-  if (!f.dragvoll_cleared) return 'Dragvoll: bruk Overstyring (Digital-monster) på den digitale porten ved biblioteket og stopp Team Dragvoll.';
+  if (!f.dragvoll_cleared) return 'Dragvoll: lær Overstyring til et Data-monster, åpne den digitale porten ved biblioteket og stopp Team Dragvoll.';
   if (!f.league_cleared) return 'Gå til Stripa på Gløshaugen og videre til Siving-ligaen i Hovedbygningen.';
   if (!f.sluppen_unlocked) return 'Gå hjem til hybelen. Det har kommet en melding i Studentweb.';
   if (!f.sluppen_cleared) return 'Ta bussen til Sluppen (fra Studentersamfundet) og møt Eksamen.';
@@ -189,11 +189,11 @@ async function legendary(G, key, species, level, flag) {
   if (r === 'caught') { G.set(flag); await G.scene([['Forsker (melding)', done]]); G.cv(`Registrerte ${species}`); }
   else await G.say(`${species} trakk seg tilbake. Du kan prøve igjen.`);
 }
-E.havkolossen = G => legendary(G, 'legend_hav', 'Havkolossen', 75, 'legend_hav_done');
-E.bergkongen = G => legendary(G, 'legend_berg', 'Bergkongen', 75, 'legend_berg_done');
-E.singulariteten = G => legendary(G, 'legend_nabla', 'Singulariteten', 78, 'legend_nabla_done');
-E.eksistensia = G => legendary(G, 'legend_drag', 'Eksistensia', 80, 'legend_drag_done');
-E.kjerne0 = G => legendary(G, 'legend_core', 'Kjerne-0', 82, 'legend_core_done');
+E.havkolossen = G => legendary(G, 'legend_hav', QUEST_RARES.hav, 75, 'legend_hav_done');
+E.bergkongen = G => legendary(G, 'legend_berg', QUEST_RARES.berg, 75, 'legend_berg_done');
+E.singulariteten = G => legendary(G, 'legend_nabla', QUEST_RARES.nabla, 78, 'legend_nabla_done');
+E.eksistensia = G => legendary(G, 'legend_drag', QUEST_RARES.drag, 80, 'legend_drag_done');
+E.kjerne0 = G => legendary(G, 'legend_core', QUEST_RARES.core, 82, 'legend_core_done');
 
 // Bedriftsstands (DNV-sponsor på Solsiden og rekrutterere)
 async function recruiter(G, id, cv) {
@@ -293,7 +293,7 @@ E.side_bjoerk = async G => {
   if (G.flag('side_bjoerk_done')) return G.tsay('sm_bjoerk');
   if (!G.flag('side_bjoerk')) { await G.scene(q.start); G.set('side_bjoerk'); return G.say('Programarket ligger visst ved en benk i Verkstedhallen.'); }
   if (!G.has('programark')) return G.scene(q.start);
-  G.take('programark'); await G.scene(q.done); G.set('side_bjoerk_done'); await G.reward('girsett', 1);
+  G.take('programark'); await G.scene(q.done); G.set('side_bjoerk_done'); await G.reward('formelark', 2);
 };
 
 // =====================================================================
@@ -399,7 +399,7 @@ E.nabla_forsker = async G => {
   if (G.medals() >= 7 && !G.flag('side_tower_done')) {
     if (!G.flag('side_tower')) { G.set('side_tower'); return G.scene(t.start); }
     if (!G.flag('tarn_measured')) return G.scene(t.start);
-    G.set('side_tower_done'); await G.scene(t.done); return G.reward('kretskort', 1);
+    G.set('side_tower_done'); await G.scene(t.done); return G.reward('formelark', 2);
   }
   await G.scene([['Forsker', 'Det er alltid en målefeil til. Spørsmålet er hvor stor.']]);
 };
@@ -505,7 +505,7 @@ E.liga_rektor = async G => {
   if (!G.flag('liga_4')) return G.scene([['Rektor', 'Eliteprofessorene først.']]);
   const r = await G.battle('rektor', {
     noBlackout: true,
-    onSendOut: async (mon, say) => { if (mon.species === ID['NTH-Titan']) await say('Rektor: «NTH-Titan. Summen av generasjoners kunnskap. Dette er den siste prøven i ligaen.»'); },
+    onSendOut: async (mon, say) => { if (mon.species === ID.Mannhullmonsteret) await say('Rektor: «Mannhullmonsteret. Eldre enn NTH selv. Dette er den siste prøven i ligaen.»'); },
   });
   resetLeague();
   if (r !== 'win') { await G.say('Ligaserien starter på nytt fra første rom.'); return G.blackout(); }
@@ -551,7 +551,7 @@ E.postgame_hoved = async G => {
   while (true) {
     const i = await G.choose('Marinprofessoren: «Hva vil du ta fatt på?»', ['Masteroppgaven', 'Kontinuasjonssesongen', 'Bedriftsligaen', 'Titanens prøve', 'Ha det']);
     if (i === 0) {
-      const req = ['Havkolossen', 'Bergkongen', 'Singulariteten'], got = req.filter(caught);
+      const req = [QUEST_RARES.hav, QUEST_RARES.berg, QUEST_RARES.nabla], got = req.filter(caught);
       await G.say(`Registrerte observasjoner: ${got.length} av 3 (${req.map(n => `${n} ${caught(n) ? '✓' : '–'}`).join(', ')}).`);
       if (got.length === 3 && once(G, 'masteroppgave_done')) { await G.scene([['Marinprofessoren', 'Godkjent. Nå mangler bare formatteringen.']]); G.give('masterkapsel', 1); G.cv('Masteroppgave: sjeldne Siving-Mon i Trondheim'); await G.say('Du fikk en Masterkapsel!'); }
       else if (got.length < 3) await G.say('Hint: fjorden (dykk dypt med Induksjon), den dype gruva i Berg og akseleratoren i Nabla.');
@@ -581,8 +581,9 @@ E.postgame_hoved = async G => {
       if (G.flag('legend_nth_done')) { await G.scene([['Rektor', done]]); continue; }
       if (G.medals() < 8) { await G.say('Titanens prøve krever alle åtte medaljer.'); continue; }
       await G.scene([['Rektor', intro]]);
-      const r = await G.encounter('NTH-Titan', 85, { legendary: true });
-      if (r === 'caught') { G.set('legend_nth_done'); await G.scene([['Rektor', done]]); }
+      // Titanens prøve: Rektors lag ti nivåer høyere, uten RAPIDO-pause.
+      const r = await G.battleTeam('Rektor', TRAINERS.rektor.team.map(([n, l, k]) => [n, Math.min(100, l + 10), k, null]), { noBlackout: true });
+      if (r === 'win') { G.set('legend_nth_done'); G.cv('Bestod Titanens prøve'); await G.scene([['Rektor', done]]); }
       return;
     } else return;
   }
@@ -626,8 +627,8 @@ E.eksamen = async G => {
   await G.scene(first ? q.win : q.win.slice(0, 2), { grade });
   if (first) {
     G.cv('Bestått Sluppen – Overlevde Sluppen');
-    G.give('fl_takebrol', 1); G.give('semesterferie', 2);
-    await G.say('Du fikk et Formelark (Tåkebrøl) og 2 Semesterferie!');
+    G.give('formelark', 3); G.give('semesterferie', 2);
+    await G.say('Du fikk 3 Formelark og 2 Semesterferie!');
   }
   G.heal();
 };

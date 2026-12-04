@@ -496,7 +496,7 @@ interior('krypt', 'Krypten under domen', 'samfundet', [
   '#######D########',
 ], m => ({
   i: (x, y) => { m.item(x, y, { item: 'mineral', flag: 'min_krypt' }); return 'c'; },
-}), { exit: 'krypt', zone: 'krypt', build: m => { m.item(2, 1, { item: 'fl_dekonstr', flag: 'krypt_tm' }); } });
+}), { exit: 'krypt', zone: 'krypt', build: m => { m.item(2, 1, { item: 'formelark', qty: 3, flag: 'krypt_tm' }); } });
 
 // ---- Studentersamfundet (hub) ----
 interior('samfundet', 'Studentersamfundet', 'samfundet', [
@@ -701,7 +701,7 @@ interior('gruve3', 'Utgravingsbasen', 'berg', [
   '<': (x, y) => { m.warp(x, y, { to: 'gruve2', at: 'ned' }); m.anchor('entry', x + 1, y); return 'c'; },
   A: (x, y) => { m.npc(x, y, { trainer: 'admin_berg', dir: 'down', color: '#4c1d95' }); return 'c'; },
   B: (x, y) => { m.npc(x, y, { talk: 'savnet3', dir: 'up', color: '#92400e' }); return 'c'; },
-  i: (x, y) => { m.item(x, y, { item: 'krystall', flag: 'krystall1' }); return 'c'; },
+  i: (x, y) => { m.item(x, y, { item: 'industri', qty: 2, flag: 'krystall1' }); return 'c'; },
   '>': (x, y) => { m.warp(x, y, { to: 'dypgruve', at: 'entry', cond: has('league_cleared'), locked: 'Et dypt sjakt. Bergmennene sier det er for farlig før du har vunnet ligaen.' }); m.anchor('ned', x - 1, y); return 'c'; },
 }), { zone: 'berg', zoneTilesOnly: true });
 interior('dypgruve', 'Den dype gruva', 'berg', [
@@ -1107,3 +1107,13 @@ addToMap('krypt', m => { m.npc(13, 5, { talk: 'nid_forsker', dir: 'left', color:
 addToMap('ntnui', m => { m.npc(11, 1, { talk: 'ntnui_trener', dir: 'down', color: '#16a34a' }); });
 addToMap('samfundet', m => { m.npc(9, 3, { trainer: 'uka', dir: 'down', color: '#f59e0b', sight: false, optional: true, cond: () => game.save.flags.uka_aktiv }); m.npc(5, 6, { talk: 'off_med_4', dir: 'up', color: '#334155', cond: has('league_cleared') }); });
 addToMap('sluppen', m => { m.npc(7, 4, { talk: 'sluppen_stud', dir: 'down', color: '#64748b' }); });
+
+// Fasader for landemerkene som er tegnet som B-flater i oververdenen
+MAP_DEFS.gruve1.needsLight = true;
+MAP_DEFS.dypgruve.needsLight = true;
+addToMap(OW, m => {
+  m.facade(26, 13, 12, 7, 'landmarks/nidarosdomen.png');
+  m.facade(27, 36, 10, 6, 'landmarks/samfundet.png');
+  m.facade(52, 57, 12, 6, 'landmarks/hovedbygningen.png');
+  m.facade(5, 80, 12, 7, 'landmarks/sluppen.png');
+});
