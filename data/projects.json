@@ -520,6 +520,74 @@
     ]
   },
   {
+    "slug": "festeplate-dor",
+    "title": "Festeplate til innerdørhengsel",
+    "type": "physical",
+    "current": true,
+    "status": "I bruk · testversjon i PLA, skal printes på nytt i hvit",
+    "year": 2026,
+    "summary": "3D-printet festeplate til ABLOY 6540 klikkhengsel på en Swedoor-innerdør, som erstatter en sprukket original. Modellert i Fusion etter kalipermål, bilder og produsentens målsatte tegning.",
+    "problem": "Plastplaten i dørbladet som hengselbladet klikker inn i hadde sprukket gjennom begge skruehullene, så døra hang skjevt. En ny originaldel koster 120–160 kr og må hentes i butikk.",
+    "solution": "Omriss, skruehull og hengselbladets mål ble hentet fra ABLOY-tegningen (65 × 39 mm, R17,5, hullavstand 44 mm, blad 30 × 2,5 mm), mens tykkelsen ble målt på døra. Platen har en lukket kanal for hengselbladet og en fjærende klikk-tunge som låser i firkanthullet i bladet.",
+    "skills": [
+      "Fusion",
+      "Parametrisk CAD",
+      "Reverse engineering",
+      "Design for 3D-print",
+      "Toleranser og passform"
+    ],
+    "tools": [
+      "Fusion",
+      "Skyvelære",
+      "PrusaSlicer",
+      "Voron 2.4"
+    ],
+    "materials": [
+      "PLA (test)",
+      "PETG (endelig)"
+    ],
+    "process": [
+      "Målte utfresingen og den sprukne platen med skyvelære og fotograferte detaljene.",
+      "Hentet omriss, hullavstand og bladdimensjoner fra produsentens målsatte tegning.",
+      "Modellerte platen i Fusion med kanal for bladet (0,3 mm klaring) og klikk-tunge.",
+      "Valgte printretning ut fra hvordan tunga bøyes og hvordan dørvekta går gjennom lagene.",
+      "Printet en testversjon i PLA på Voron 2.4 (ca. 40 min) og monterte den i døra."
+    ],
+    "results": [
+      "Første testprint passet i utfresingen, og hengselbladet klikket inn.",
+      "Døra henger rett og går som før.",
+      "Materialkostnad omtrent 15 g plast, mot 120–160 kr for en ny originaldel."
+    ],
+    "next": [
+      "Printe på nytt i hvit PETG med 100 % fyll, slik at platen tåler varig last og matcher døra."
+    ],
+    "gallery": [
+      {
+        "src": "./assets/demos/festeplate/img/montert.jpg",
+        "alt": "Grønn 3D-printet festeplate montert i dørbladet med ABLOY-hengselet klikket inn",
+        "caption": "Testversjonen i PLA montert i døra"
+      },
+      {
+        "src": "./assets/demos/festeplate/img/sprukket.jpg",
+        "alt": "Original festeplate i plast med sprekk gjennom begge skruehullene",
+        "caption": "Den sprukne originalplaten"
+      },
+      {
+        "src": "./assets/demos/festeplate/img/printing.jpg",
+        "alt": "Voron 2.4 som printer første lag av festeplaten",
+        "caption": "Første lag på Voron 2.4"
+      }
+    ],
+    "files": [],
+    "links": [
+      {
+        "label": "Last ned STL",
+        "url": "./assets/demos/festeplate/festeplate-stl.zip",
+        "primary": true
+      }
+    ]
+  },
+  {
     "slug": "pitch-drive-wind-turbine",
     "title": "Wind turbine pitch drive",
     "type": "design",
