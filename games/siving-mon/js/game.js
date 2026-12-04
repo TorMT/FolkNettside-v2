@@ -18,7 +18,7 @@ const game = {
     return {
       v: 1, name, pos: { ...SPAWN, dir: 'down' }, respawn: { ...SPAWN },
       party: [], box: [], dex: { seen: [], caught: [] }, bag: { ...START_BAG },
-      badges: [], beaten: [], champion: false, money: START_MONEY, sp: 0,
+      badges: [], beaten: [], champion: false, money: START_MONEY, sp: 0, cleared: [],
       stats: { wins: 0, losses: 0, pvpWins: 0 }, created: Date.now(),
     };
   },
@@ -242,6 +242,7 @@ function bindInput() {
 const canvas = document.getElementById('world'), wctx = canvas.getContext('2d');
 function loop(now) {
   if (game.save) {
+    refreshField();
     if (!game.busy && !UI.active && game.held.size && now - game.lastStep > STEP_MS) {
       game.lastStep = now;
       step([...game.held].pop());
@@ -261,6 +262,7 @@ async function step(dir) {
   const ch = tileAt(nx, ny);
   if (!walkable(nx, ny, game.badges)) {
     if (ch === 'G') { game.held.clear(); await withBusy(() => UI.say(gates[nx + ',' + ny].text)); }
+    else if (TILES[ch].field) { game.held.clear(); await withBusy(() => useField(TILES[ch].field, nx, ny)); }
     return;
   }
   p.x = nx; p.y = ny;
@@ -278,6 +280,27 @@ async function step(dir) {
     if (z && ENCOUNTERS[z.table]) { game.held.clear(); await withBusy(() => wildBattle(z.table)); }
   }
 }
+// Hvilke feltangrep kan brukes nå: merket er tatt og en Siving-Mon av riktig type er på laget.
+function fieldUser(id) {
+  const f = FIELD_MOVES[id];
+  if (!game.save.badges.includes(f.badge)) return null;
+  return game.save.party.find(m => SPECIES[m.species].type === f.type) || null;
+}
+function refreshField() {
+  const ab = new Set(Object.keys(FIELD_MOVES).filter(id => fieldUser(id)));
+  setFieldState(new Set(game.save.cleared || []), ab);
+}
+async function useField(id, x, y) {
+  const f = FIELD_MOVES[id], mon = fieldUser(id);
+  if (!mon) return UI.say(f.blocked);
+  if (id === 'seile') return; // vann blir gåbart av seg selv når Seile er tilgjengelig
+  if (await UI.choose(`${f.info} Vil du bruke ${f.name}?`, ['Ja', 'Nei']) !== 0) return;
+  await UI.say(`${monName(mon)} bruker ${f.name}!`);
+  game.save.cleared.push(x + ',' + y);
+  refreshField();
+  game.autosave();
+}
+
 async function withBusy(fn) { game.busy = true; try { await fn(); } finally { game.busy = false; } }
 
 async function interact() {
@@ -307,6 +330,8 @@ async function enterDoor(door) {
     if (r === 'win') {
       game.save.badges.push(door.id);
       await UI.say(`Du fikk ${tr.badge}! (${game.badges}/${GYM_COUNT} merker)`);
+      for (const f of Object.values(FIELD_MOVES)) if (f.badge === door.id)
+        await UI.say(`Nå kan du bruke ${f.name} utenfor kamp hvis du har en ${TYPES[f.type].name}-type på laget. ${f.info}`);
     }
   } else if (door.kind === 'league') {
     await leagueRun();
@@ -467,6 +492,10 @@ function bagPanel() {
         <h3>Gjenstander</h3>` +
         (Object.entries(ITEMS).filter(([k]) => s.bag[k] > 0).map(([k, it]) => `<div class="item"><div><b>${esc(it.name)}</b> × ${s.bag[k]}<br><small class="muted">${esc(it.info)}</small></div>
           ${it.kind !== 'ball' ? `<button data-use="${k}">Bruk</button>` : ''}</div>`).join('') || '<p class="muted">Sekken er tom.</p>') +
+        `<h3>Feltangrep</h3>` + Object.entries(FIELD_MOVES).map(([id, f]) => {
+          const user = fieldUser(id), has = s.badges.includes(f.badge);
+          return `<div class="item"><div><b>${esc(f.name)}</b> <span class="type" style="background:${TYPES[f.type].color}">${TYPES[f.type].name}</span><br><small class="muted">${esc(f.info)} ${user ? 'Klar – ' + esc(monName(user)) : has ? 'Mangler ' + TYPES[f.type].name + '-type på laget' : 'Krever ' + esc(TRAINERS[f.badge].badge)}</small></div></div>`;
+        }).join('') +
         `<h3>Merker</h3>` + (s.badges.length ? '<ul>' + s.badges.map(id => `<li>${esc(TRAINERS[id].badge)} <small class="muted">${esc(TRAINERS[id].place)}</small></li>`).join('') + '</ul>' : '<p class="muted">Ingen merker ennå. Prøve 1 er i Havbassenget i Mannhullet.</p>');
       body.querySelectorAll('[data-use]').forEach(b => b.onclick = async () => {
         const key = b.dataset.use, it = ITEMS[key];

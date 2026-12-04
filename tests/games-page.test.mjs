@@ -66,7 +66,7 @@ test("Siving-Mon map: every door, trainer, gate and zone is reachable from the s
   const {ctx,vm}=await loadGame(["data.js","world.js"]);
   vm.runInContext("buildWorld()",ctx);
   const W=vm.runInContext("({map,doors,npcs,gates,zones,SPAWN,TILES,TRAINERS,ENCOUNTERS,MAP_W,MAP_H,TOWNS})",ctx);
-  const walk=(x,y)=>{const ch=(W.map[y]||[])[x];return ch==="G"||(W.TILES[ch]&&W.TILES[ch].walk);}; // all gates open
+  const walk=(x,y)=>{const ch=(W.map[y]||[])[x];return ch==="G"||(W.TILES[ch]&&(W.TILES[ch].walk||W.TILES[ch].field));}; // all gates open, all field moves available
   const seen=new Set([W.SPAWN.x+","+W.SPAWN.y]),queue=[[W.SPAWN.x,W.SPAWN.y]];
   while(queue.length){const [x,y]=queue.pop();for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const k=(x+dx)+","+(y+dy);if(!seen.has(k)&&walk(x+dx,y+dy)){seen.add(k);queue.push([x+dx,y+dy]);}}}
   const near=key=>{const [x,y]=key.split(",").map(Number);return [[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>seen.has((x+dx)+","+(y+dy)));};
@@ -80,5 +80,7 @@ test("Siving-Mon map: every door, trainer, gate and zone is reachable from the s
   }
   const used=new Set(Object.values(W.npcs).map(n=>n.trainer));
   for(const [id,tr] of Object.entries(W.TRAINERS))if(!tr.gym&&!tr.league)assert.ok(used.has(id),`trainer ${id} is placed on the map`);
+  const F=vm.runInContext("FIELD_MOVES",ctx);
+  for(const [id,f] of Object.entries(F)){assert.ok(W.TRAINERS[f.badge]&&W.TRAINERS[f.badge].gym,id);assert.ok(W.TILES&&Object.values(W.TILES).some(t=>t.field===id)||id==="lys",`field move ${id} is used on the map`);}
   for(const t of W.TOWNS)assert.ok(Object.values(W.doors).some(d=>d.kind==="gym"&&d.id===t.gym),t.name);
 });

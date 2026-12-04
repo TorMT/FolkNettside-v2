@@ -11,7 +11,9 @@ const TILES = {
   ',': { color: '#2f855a', walk: true, enc: true },    // høyt gress / tang
   ';': { color: '#276749', walk: true, enc: true },    // tett gress
   '*': { color: '#1e3a5f', walk: true, enc: true },    // dyprenna (grunt vann med monstre)
-  '~': { color: '#2b6cb0', walk: false },              // sjø
+  '~': { color: '#2b6cb0', walk: false, enc: true, field: 'seile' },  // sjø (Seile)
+  't': { color: '#d6c79a', walk: false, field: 'motorsag' },          // lite tre (Motorsag)
+  'R': { color: '#d6c79a', walk: false, field: 'sprenge' },           // steinblokk (Sprenge)
   '=': { color: '#8b5e34', walk: true },               // brygge
   'T': { color: '#14532d', walk: false },              // skog
   'B': { color: '#7c2d12', walk: false },              // bygning
@@ -76,6 +78,7 @@ function buildWorld() {
   fill(2, 14, 16, 8, '~');
   fill(9, 14, 1, 2, '=');
   fill(4, 16, 12, 4, '*'); zone(4, 16, 12, 4, 'dyprenna');
+  zone(2, 14, 16, 8, 'havet');                      // dypt vann rundt Dyprenna: krever Seile (etter dyprenna, så zoneAt treffer den først)
   sign(8, 12, 'Brygga til Dyprenna. Gå ut i grunna for å finne ville Siving-Mon.');
   npc(8, 9, 'luren', 'right', '#ea580c');
   npc(10, 12, 'pinnar', 'up', '#c026d3');
@@ -118,6 +121,8 @@ function buildWorld() {
 
   // --- Rute 4 (lang, sørover) → Berg
   fill(79, 14, 4, 32, '.'); fill(79, 16, 4, 27, ';'); zone(79, 14, 4, 32, 'rute4');
+  fill(79, 15, 4, 1, 't');                          // småtrær: krever Motorsag
+  sign(78, 14, 'Rute 4 sørover mot Berg. Småtrærne må kappes med Motorsag.');
   npc(79, 20, 'r4a', 'right', '#92400e');
   npc(82, 28, 'r4b', 'left', '#c2410c');
   npc(79, 36, 'r4c', 'right', '#6366f1');
@@ -138,6 +143,7 @@ function buildWorld() {
 
   // --- Rute 6 → Abakus
   fill(42, 50, 8, 4, '.'); fill(43, 50, 6, 4, ','); zone(42, 50, 8, 4, 'rute6');
+  fill(48, 50, 1, 4, 'R');                          // steinblokker: krever Sprenge
   npc(46, 53, 'abakus1', 'up', '#0284c7');
   gate(42, 50, 1, 4, 6, 'Vakt: «Abakus slipper bare inn folk med Limtremerket.»');
 
@@ -147,7 +153,8 @@ function buildWorld() {
 
   // --- Rute 7 → Janus
   fill(18, 50, 8, 4, '.'); fill(19, 50, 6, 4, ','); zone(18, 50, 8, 4, 'rute7');
-  npc(22, 50, 'janus1', 'down', '#1e293b');
+  fill(23, 47, 2, 10, '~');                         // elva: krever Seile
+  npc(20, 50, 'janus1', 'down', '#1e293b');
   gate(18, 50, 1, 4, 7, 'Vakt: «Janus tar bare imot folk med Kompilertmerket.»');
 
   // --- Janus
@@ -192,10 +199,15 @@ function buildWorld() {
 
 const SPAWN = { x: 14, y: 11 }; // rett utenfor Marinteknisk senter
 
-function tileAt(x, y) { return (map[y] && map[y][x]) || 'T'; }
+// Feltstatus settes av spillet: ryddede hindre (fra lagringen) og hvilke feltangrep spilleren kan bruke nå.
+let CLEARED = new Set(), ABILITIES = new Set();
+function setFieldState(cleared, abilities) { CLEARED = cleared; ABILITIES = abilities; }
+
+function tileAt(x, y) { return CLEARED.has(x + ',' + y) ? '.' : (map[y] && map[y][x]) || 'T'; }
 function walkable(x, y, badges = 0) {
   const ch = tileAt(x, y);
   if (ch === 'G') return badges >= gates[x + ',' + y].need;
+  if (ch === '~') return ABILITIES.has('seile');
   return TILES[ch].walk;
 }
 // Trener som ser spilleren (står vendt mot spilleren, inntil 4 ruter, fri sikt). beaten = liste med slåtte.
@@ -237,6 +249,12 @@ function drawWorld(ctx, player, badges) {
       for (const k of [8, 16, 24]) { ctx.moveTo(px + k, py + 28); ctx.lineTo(px + k + Math.sin(t + mx * k) * 4, py + 10); }
       ctx.stroke();
       if ((mx * 7 + my * 13) % 11 === 0) { ctx.fillStyle = '#fde047'; ctx.fillRect(px + 10, py + 12, 3, 3); ctx.fillRect(px + 18, py + 12, 3, 3); } // øyne i mørket
+    } else if (ch === 't') {
+      ctx.fillStyle = '#15803d'; ctx.beginPath(); ctx.arc(px + 16, py + 14, 9, 0, 7); ctx.fill();
+      ctx.fillStyle = '#78350f'; ctx.fillRect(px + 14, py + 20, 4, 8);
+    } else if (ch === 'R') {
+      ctx.fillStyle = '#78716c'; ctx.beginPath(); ctx.ellipse(px + 16, py + 18, 13, 11, 0, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#44403c'; ctx.stroke();
     } else if (ch === 'K') {
       ctx.fillStyle = '#fbcfe8'; ctx.fillRect(px + 2, py + 18, TILE - 4, 10);
     } else if (ch === 'T') {
@@ -259,7 +277,16 @@ function drawWorld(ctx, player, badges) {
     ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(lx - l.w * 16 + 4, ly - 11, l.w * 32 - 8, 16);
     ctx.fillStyle = '#fff'; ctx.fillText(l.text, lx, ly + 1);
   }
-  drawPerson(ctx, (player.x - camX) * TILE, (player.y - camY) * TILE, '#0f766e', player.dir, true);
+  const ppx = (player.x - camX) * TILE, ppy = (player.y - camY) * TILE;
+  if (tileAt(player.x, player.y) === '~') { ctx.fillStyle = '#92400e'; ctx.beginPath(); ctx.ellipse(ppx + 16, ppy + 26, 15, 6, 0, 0, 7); ctx.fill(); } // båt
+  drawPerson(ctx, ppx, ppy, '#0f766e', player.dir, true);
+  // Mørket på Dragvoll uten Lys
+  const z = zoneAt(player.x, player.y);
+  if (z && z.table === 'dragvoll' && !ABILITIES.has('lys')) {
+    const g = ctx.createRadialGradient(ppx + 16, ppy + 16, 30, ppx + 16, ppy + 16, 110);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.97)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, VIEW_W * TILE, VIEW_H * TILE);
+  }
 }
 
 function drawPerson(ctx, px, py, color, dir, isPlayer) {

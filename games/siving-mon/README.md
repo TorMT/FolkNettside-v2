@@ -35,6 +35,20 @@ Deretter kommer Dragvoll (Mørk), Stripa (en rett strekning med stands og trener
 Hovedbygningen med Studieveilederen, Eksamenskontoret, Dekanen og til slutt Rektor. Nivåene stiger jevnt: rute 1 er
 nivå 4–8, rute 7 er nivå 29–34, Dragvoll 32–38 og Hovedplenen 38–45.
 
+## Feltangrep (som HM-er)
+
+`FIELD_MOVES` i `data.js`. Et feltangrep kan brukes når spilleren har merket **og** en Siving-Mon av riktig type
+på laget. Da må man fange flere typer for å komme videre.
+
+| Feltangrep | Merke | Type | Hinder i `world.js` |
+| --- | --- | --- | --- |
+| Seile | Bølgemerket | Hav | `~` vann (elva på rute 7, havet ved Mannhullet med egne arter) |
+| Motorsag | Tannhjulmerket | Stål | `t` småtrær (rute 4) |
+| Lys | Lynmerket | Strøm | mørket på Dragvoll |
+| Sprenge | Geologhammermerket | Berg | `R` steinblokker (rute 6) |
+
+Ryddede hindre lagres i `save.cleared`. Nytt hinder: en flis i `TILES` med `field: 'id'`, og plasser den med `fill()`.
+
 ## Legge til innhold (oppskrift, også for en AI-assistent)
 
 Alt innhold er data i `js/data.js`. Reglene testes i `tests/games-page.test.mjs` (kjør `npm test`).

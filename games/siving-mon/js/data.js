@@ -253,6 +253,7 @@ const ENCOUNTERS = {
   rute5:       [['Malmus', 21, 25, 20], ['Kobberkis', 21, 25, 15], ['Kvartsix', 22, 25, 15], ['Spirling', 21, 25, 20], ['Bjørkis', 22, 25, 15], ['Mosegrodd', 22, 26, 10], ['Solskinnsgnom', 23, 25, 5]],
   rute6:       [['Spirling', 25, 29, 15], ['Grantroll', 25, 29, 15], ['Soppolin', 26, 29, 15], ['Bitling', 25, 29, 20], ['Bugsy', 26, 29, 20], ['Cachemus', 25, 29, 15]],
   rute7:       [['Bitling', 29, 33, 15], ['Klikkus', 29, 33, 15], ['Rekursilla', 30, 33, 10], ['Kronekrabbe', 29, 33, 20], ['Excelfant', 30, 34, 20], ['Kaffekonsulent', 30, 33, 15], ['Startupling', 31, 33, 5]],
+  havet:       [['Krillmaster', 18, 24, 25], ['Brennmanet', 18, 24, 25], ['Skreiko', 20, 25, 20], ['Abyssalux', 22, 26, 15], ['Lomvis', 20, 24, 10], ['Bardehvalp', 20, 24, 5]],
   dragvoll:    [['Pensumspøkelse', 32, 36, 25], ['Skyggefilosof', 32, 36, 20], ['Kaffeskygge', 32, 35, 20], ['Hybelrotte', 32, 35, 15], ['Protestkråke', 33, 36, 10], ['Deadlinedemon', 34, 37, 7], ['Kontinuasjonsgast', 35, 38, 3]],
   hovedplenen: [['Isbjørnis', 38, 42, 10], ['Megaamp', 38, 42, 12], ['Gruvgolem', 38, 42, 12], ['Bjørkemor', 38, 42, 12], ['Segfaulter', 38, 42, 12], ['Utbyttus', 38, 42, 12], ['Smøremester', 38, 42, 12], ['Primadonna', 38, 42, 12], ['Blåhvalen', 40, 43, 4], ['Mannhullmonsteret', 45, 45, 2]],
 };
@@ -365,6 +366,19 @@ const TRAINERS = {
 };
 const LEAGUE = ['league1', 'league2', 'league3', 'champion'];
 const GYM_COUNT = 8;
+
+// ---------- Feltangrep (som HM-er) ----------
+// Låses opp av et merke og krever en Siving-Mon av riktig type på laget. Brukes utenfor kamp for å komme forbi hindre.
+const FIELD_MOVES = {
+  seile:    { name: 'Seile',    type: 'HAV',   badge: 'gym1', info: 'Kryss vann.',
+              blocked: 'Vannet er for dypt å vade i. Med Bølgemerket og en Hav-type på laget kan du seile over.' },
+  motorsag: { name: 'Motorsag', type: 'STAL',  badge: 'gym3', info: 'Kapp småtrær som sperrer veien.',
+              blocked: 'Et lite tre sperrer veien. Med Tannhjulmerket og en Stål-type på laget kunne du kappet det.' },
+  lys:      { name: 'Lys',      type: 'STROM', badge: 'gym4', info: 'Lys opp Dragvoll.',
+              blocked: 'Det er bekmørkt. Med Lynmerket og en Strøm-type på laget kunne du lyst opp.' },
+  sprenge:  { name: 'Sprenge',  type: 'BERG',  badge: 'gym5', info: 'Sprenge steinblokker.',
+              blocked: 'En diger steinblokk sperrer veien. Med Geologhammermerket og en Berg-type på laget kunne du sprengt den.' },
+};
 
 // ---------- Spillernivå (studiepoeng) ----------
 // Spilleren får studiepoeng for seire og fangster. Nivået vises i menyen og på leaderboarden.
