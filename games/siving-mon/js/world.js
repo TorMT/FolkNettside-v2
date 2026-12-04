@@ -17,7 +17,7 @@ const TILES = {
   ';': { color: '#276749', walk: true, enc: true },         // tett gress
   'm': { color: '#2e1065', walk: true, enc: true },         // skyggekratt (Dragvoll)
   '*': { color: '#1e3a5f', walk: true, enc: true },         // grunt vann med monstre
-  '~': { color: '#2b6cb0', walk: false, enc: true, field: 'fremdrift' }, // vann (Fremdrift)
+  '~': { color: '#2b6cb0', walk: false, enc: true, field: 'seile' },    // vann (Fremdrift)
   'w': { color: '#0b3b66', walk: false },                   // dypt/farlig vann (ikke gåbart)
   'T': { color: '#14532d', walk: false },                   // skog
   '#': { color: '#44403c', walk: false },                   // vegg
@@ -28,13 +28,14 @@ const TILES = {
   'E': { color: '#a3e635', walk: false, field: 'etsing' },        // kjemisk avleiring
   'O': { color: '#d6c79a', walk: false, field: 'moment' },        // tung steinblokk
   'M': { color: '#ca8a04', walk: false, field: 'induksjon' },     // strømløs maskin / port / heis
-  'R': { color: '#78716c', walk: false, field: 'boring' },        // fjellvegg
+  'R': { color: '#78716c', walk: false, field: 'sprenge' },       // fjellvegg (Boring)
+  'Y': { color: '#166534', walk: false, field: 'motorsag' },      // småtre (Motorsag)
   'U': { color: '#1c1917', walk: false, field: 'konstruksjon' },  // ødelagt bro / ravine
   'p': { color: '#831843', walk: false, field: 'gravitasjon' },   // sveveplattform (gåbar med Gravitasjon)
   'X': { color: '#0e7490', walk: false, field: 'overstyring' },   // digital lås
 };
 // Når et hinder er fjernet, blir flisen til dette:
-const CLEARED_AS = { E: '.', O: '.', M: ':', R: 'c', U: '=', X: 'f' };
+const CLEARED_AS = { E: '.', O: '.', M: ':', R: 'c', U: '=', X: 'f', Y: '.' };
 
 // ---------- Kartdefinisjoner ----------
 const MAP_DEFS = {};
@@ -45,7 +46,8 @@ const MAP_CACHE = {};
 function makeBuilder(id, def) {
   const m = {
     id, name: def.name, w: def.w, h: def.h, region: def.region || id, dark: !!def.dark,
-    tiles: [], objects: {}, zones: [], labels: [], crates: [], anchors: {}, onEnter: def.onEnter, noWild: !!def.noWild,
+    tiles: [], objects: {}, zones: [], labels: [], crates: [], anchors: {}, facades: [], onEnter: def.onEnter, noWild: !!def.noWild,
+    needsLight: !!def.needsLight,
   };
   for (let y = 0; y < m.h; y++) m.tiles.push(Array(m.w).fill(def.base || '#'));
   const put = (x, y, o) => { m.objects[x + ',' + y] = Object.assign({ x, y }, o); return o; };
@@ -62,6 +64,8 @@ function makeBuilder(id, def) {
       }));
     },
     label(x, y, w, text, color) { m.labels.push({ x, y, w, text, color }); },
+    // Fasadebilde over et område med B-fliser (bunnen midt på flukter med døra). src: sti under assets/.
+    facade(x, y, w, h, src) { m.facades.push({ x, y, w, h, src }); },
     // Navngitt ankerpunkt (dører og buss peker hit i stedet for på koordinater)
     anchor(name, x, y) { m.anchors[name] = { x, y }; },
     zone(x, y, w, h, table, opts = {}) { m.zones.push({ x, y, w, h, table, all: !!opts.all }); },
@@ -73,6 +77,7 @@ function makeBuilder(id, def) {
       put(dx, dy, Object.assign({ type: 'warp', door: true }, door));
       if (door.key) m.anchors[door.key] = { x: dx, y: dy + 1 };
       m.labels.push({ x, y, w, text, color });
+      if (w > 1 && typeof facadeFor === 'function') { const src = facadeFor(text); if (src) m.facades.push({ x, y, w, h, src }); }
       return { dx, dy };
     },
     warp(x, y, o) { return put(x, y, Object.assign({ type: 'warp' }, o)); },
@@ -148,7 +153,7 @@ function walkable(m, x, y) {
   const o = objAt(m, x, y);
   if (o && objSolid(m, o)) return false;
   const ch = tileAt(m, x, y), t = TILES[ch] || TILES['#'];
-  if (ch === '~') return WORLD_STATE.abilities.has('fremdrift');
+  if (ch === '~') return WORLD_STATE.abilities.has('seile');
   if (ch === 'p') return WORLD_STATE.abilities.has('gravitasjon');
   return !!t.walk;
 }
@@ -175,107 +180,134 @@ function spottedBy(m, px, py) {
 }
 
 // ---------- Tegning ----------
+// Grafikk fra pakken (16 px fliser og 24×32 gangfigurer), tegnet i heltallsskala 2 med nærmeste nabo.
+const PX = TILE / 16;
+const TILE_IMG = {
+  '.': 'path', ':': 'gravel', '_': 'floor_stone', 'f': 'floor_wood', 'c': 'rock_floor', 'x': 'dirt', 's': 'sand', '=': 'dock',
+  ',': 'tall_grass', ';': 'dark_grass', 'm': 'dark_grass', '#': 'wall', 'k': 'desk', 'K': 'stand', 'E': 'chem_barrier', 'O': 'crate',
+  'M': 'power_box', 'R': 'rock_barrier', 'U': 'construction_gap', 'p': 'portal', 'X': 'digital_lock', 'Y': 'small_tree', 'T': 'pine',
+};
+const OVERLAY_TILES = new Set(['k', 'K', 'E', 'O', 'M', 'R', 'U', 'p', 'X', 'Y', 'T']); // tegnes oppå bakken
+const WIMG = {};
+function wimg(src) { return WIMG[src] || (WIMG[src] = Object.assign(new Image(), { src })); }
+function blit(ctx, src, sx, sy, sw, sh, dx, dy, dw, dh) {
+  const i = wimg(src); if (!i.complete || !i.naturalWidth) return false;
+  ctx.drawImage(i, sx, sy, sw, sh, Math.round(dx), Math.round(dy), dw, dh); return true;
+}
+function tileImg(ctx, name, px, py) {
+  const i = wimg('assets/tiles/' + name + '.png'); if (!i.complete || !i.naturalWidth) return false;
+  if (i.naturalWidth > 16 && i.naturalWidth === i.naturalHeight) { ctx.drawImage(i, px, py, TILE, TILE); return true; } // 32×32-objekt: én rute
+  ctx.drawImage(i, 0, 0, 16, 16, px, py, TILE, TILE); return true;
+}
+function groundFor(m) { return m.id === 'trondheim' ? 'grass' : m.dark ? 'rock_floor' : 'floor_stone'; }
+
 function drawWorld(ctx, m, player) {
   const W = VIEW_W * TILE, H = VIEW_H * TILE;
+  ctx.imageSmoothingEnabled = false;
   ctx.fillStyle = '#0b1320'; ctx.fillRect(0, 0, W, H);
   const camX = m.w <= VIEW_W ? -Math.floor((VIEW_W - m.w) / 2) : Math.max(0, Math.min(m.w - VIEW_W, player.x - Math.floor(VIEW_W / 2)));
   const camY = m.h <= VIEW_H ? -Math.floor((VIEW_H - m.h) / 2) : Math.max(0, Math.min(m.h - VIEW_H, player.y - Math.floor(VIEW_H / 2)));
-  const t = performance.now() / 1000, ms = mapState(m.id);
-  for (let y = 0; y < VIEW_H; y++) for (let x = 0; x < VIEW_W; x++) {
+  const t = performance.now() / 1000, ms = mapState(m.id), ground = groundFor(m);
+  for (let y = -1; y <= VIEW_H; y++) for (let x = 0; x < VIEW_W; x++) {
     const mx = x + camX, my = y + camY;
     if (mx < 0 || my < 0 || mx >= m.w || my >= m.h) continue;
-    const ch = tileAt(m, mx, my), px = x * TILE, py = y * TILE;
-    drawTile(ctx, ch, px, py, mx, my, t);
+    drawTile(ctx, tileAt(m, mx, my), x * TILE, y * TILE, mx, my, t, ground);
   }
-  // objekter
+  // fasader (bygninger), sortert ovenfra og ned
+  for (const f of m.facades) {
+    const i = wimg('assets/' + f.src); if (!i.complete || !i.naturalWidth) continue;
+    const w = i.naturalWidth * PX, h = i.naturalHeight * PX;
+    const bx = (f.x - camX) * TILE + f.w * TILE / 2 - w / 2, by = (f.y + f.h - camY) * TILE - h + 6;
+    if (bx > W || by > H || bx + w < 0 || by + h < 0) continue;
+    ctx.drawImage(i, Math.round(bx), Math.round(by), w, h);
+  }
+  // objekter (personer sorteres på y så føttene overlapper riktig)
+  const persons = [];
   for (const o of Object.values(m.objects)) {
     if (!visible(m, o)) continue;
     const px = (o.x - camX) * TILE, py = (o.y - camY) * TILE;
-    if (px < -TILE || py < -TILE || px > W || py > H) continue;
-    drawObject(ctx, m, o, px, py, ms, t);
+    if (px < -TILE * 2 || py < -TILE * 2 || px > W + TILE || py > H + TILE) continue;
+    if (o.type === 'npc') persons.push({ y: o.y, draw: () => drawPerson(ctx, px, py, o.color, o.dir, false, walkerFor(o), false, t) });
+    else drawObject(ctx, m, o, px, py, ms, t);
   }
   for (const c of m.crates) {
     const [cx, cy] = (ms.crates[c.id] || (c.x + ',' + c.y)).split(',').map(Number);
     const px = (cx - camX) * TILE, py = (cy - camY) * TILE;
-    ctx.fillStyle = '#a16207'; ctx.fillRect(px + 3, py + 3, TILE - 6, TILE - 6);
-    ctx.strokeStyle = '#713f12'; ctx.lineWidth = 2; ctx.strokeRect(px + 3, py + 3, TILE - 6, TILE - 6);
-    ctx.beginPath(); ctx.arc(px + 16, py + 16, 7, 0, 7); ctx.stroke(); ctx.lineWidth = 1;
+    if (!tileImg(ctx, 'crate', px, py)) { ctx.fillStyle = '#a16207'; ctx.fillRect(px + 3, py + 3, TILE - 6, TILE - 6); }
   }
+  const ppx = (player.x - camX) * TILE + (player.ox || 0), ppy = (player.y - camY) * TILE + (player.oy || 0);
+  const under = tileAt(m, player.x, player.y);
+  persons.push({ y: player.y, draw: () => {
+    if (under === '~' && !blit(ctx, 'assets/tiles/boat.png', 0, 0, 32, 32, ppx - 8, ppy - 4, 48, 48)) { ctx.fillStyle = '#92400e'; ctx.beginPath(); ctx.ellipse(ppx + 16, ppy + 26, 15, 6, 0, 0, 7); ctx.fill(); }
+    if (under === 'p') { ctx.fillStyle = 'rgba(236,72,153,0.5)'; ctx.beginPath(); ctx.ellipse(ppx + 16, ppy + 28, 14, 5, 0, 0, 7); ctx.fill(); }
+    drawPerson(ctx, ppx, ppy, player.color || '#0f766e', player.dir, true, 'spiller_01', !!player.moving, t);
+  } });
+  persons.sort((a, b) => a.y - b.y).forEach(p => p.draw());
   // etiketter
   ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
   for (const l of m.labels) {
     const lx = (l.x - camX) * TILE + l.w * TILE / 2, ly = (l.y - camY) * TILE + 14;
     if (lx < -300 || lx > W + 300 || ly < -20 || ly > H + 20) continue;
-    ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(lx - l.w * 16 + 4, ly - 11, l.w * 32 - 8, 16);
+    const tw = Math.min(l.w * 32 - 8, ctx.measureText(l.text).width + 12);
+    ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(lx - tw / 2, ly - 11, tw, 16);
     ctx.fillStyle = l.color || '#fff'; ctx.fillText(l.text, lx, ly + 1);
   }
-  // spiller
-  const ppx = (player.x - camX) * TILE, ppy = (player.y - camY) * TILE;
-  const under = tileAt(m, player.x, player.y);
-  if (under === '~') { ctx.fillStyle = '#92400e'; ctx.beginPath(); ctx.ellipse(ppx + 16, ppy + 26, 15, 6, 0, 0, 7); ctx.fill(); }
-  if (under === 'p') { ctx.fillStyle = 'rgba(236,72,153,0.5)'; ctx.beginPath(); ctx.ellipse(ppx + 16, ppy + 28, 14, 5, 0, 0, 7); ctx.fill(); }
-  drawPerson(ctx, ppx, ppy, player.color || '#0f766e', player.dir, true);
   if (m.dark) {
-    const g = ctx.createRadialGradient(ppx + 16, ppy + 16, 60, ppx + 16, ppy + 16, 260);
-    g.addColorStop(0, 'rgba(10,0,25,0)'); g.addColorStop(1, 'rgba(10,0,25,0.75)');
+    const lit = WORLD_STATE.abilities.has('lys');
+    const g = ctx.createRadialGradient(ppx + 16, ppy + 16, lit ? 140 : 50, ppx + 16, ppy + 16, lit ? 420 : 220);
+    g.addColorStop(0, 'rgba(10,0,25,0)'); g.addColorStop(1, `rgba(10,0,25,${lit ? 0.55 : 0.85})`);
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   }
 }
 
-function drawTile(ctx, ch, px, py, mx, my, t) {
+function drawTile(ctx, ch, px, py, mx, my, t, ground) {
   const T = TILES[ch] || TILES['#'];
-  ctx.fillStyle = T.color; ctx.fillRect(px, py, TILE, TILE);
-  switch (ch) {
-    case '~': case '*': case 'w': {
-      ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.beginPath();
-      const o = Math.sin(t * 2 + mx + my) * 3;
-      ctx.moveTo(px + 6, py + 14 + o); ctx.quadraticCurveTo(px + 16, py + 8 + o, px + 26, py + 14 + o); ctx.stroke(); break;
+  if (ch === '~' || ch === '*' || ch === 'w') {
+    const src = ch === 'w' ? 'assets/tiles/deep_water_anim.png' : 'assets/tiles/water_anim.png', f = Math.floor(t * 1000 / 220 + (mx + my) % 4) % 4;
+    if (blit(ctx, src, f * 16, 0, 16, 16, px, py, TILE, TILE)) { if (ch === '*') { ctx.fillStyle = 'rgba(16,185,129,0.18)'; ctx.fillRect(px, py, TILE, TILE); } return; }
+  } else if (ch === 'v') { ctx.fillStyle = '#05050a'; ctx.fillRect(px, py, TILE, TILE); return; }
+  else if (ch === 'B') { if (tileImg(ctx, ground === 'grass' ? 'grass' : ground, px, py)) return; }
+  else {
+    const name = TILE_IMG[ch];
+    if (name) {
+      const base = OVERLAY_TILES.has(ch) ? (ch === 'k' || ch === 'K' || ch === 'X' || ch === 'M' ? (ground === 'grass' ? 'cobble' : ground) : ground) : null;
+      if ((!base || tileImg(ctx, base, px, py)) && tileImg(ctx, name, px, py)) {
+        if (ch === 'm') { ctx.fillStyle = 'rgba(76,29,149,0.35)'; ctx.fillRect(px, py, TILE, TILE); }
+        if (ch === 'x') { ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(px, py, TILE, TILE); }
+        return;
+      }
     }
-    case ',': case ';': case 'm': {
-      ctx.strokeStyle = ch === 'm' ? 'rgba(167,139,250,0.35)' : 'rgba(0,0,0,0.25)'; ctx.beginPath();
-      for (const k of [8, 16, 24]) { ctx.moveTo(px + k, py + 28); ctx.lineTo(px + k + Math.sin(t * 2 + mx + k) * 3, py + 12); }
-      ctx.stroke();
-      if (ch === 'm' && (mx * 7 + my * 13) % 11 === 0) { ctx.fillStyle = '#fde047'; ctx.fillRect(px + 10, py + 12, 3, 3); ctx.fillRect(px + 18, py + 12, 3, 3); }
-      break;
-    }
-    case 'T': ctx.fillStyle = '#166534'; ctx.beginPath(); ctx.arc(px + 16, py + 14, 12, 0, 7); ctx.fill(); break;
-    case '#': ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fillRect(px, py, TILE, 4); break;
-    case '=': ctx.strokeStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.moveTo(px, py + 10); ctx.lineTo(px + TILE, py + 10); ctx.moveTo(px, py + 22); ctx.lineTo(px + TILE, py + 22); ctx.stroke(); break;
-    case 'K': ctx.fillStyle = '#fbcfe8'; ctx.fillRect(px + 2, py + 18, TILE - 4, 10); break;
-    case 'k': ctx.fillStyle = '#a78bfa'; ctx.fillRect(px + 4, py + 8, TILE - 8, 12); break;
-    case 'E': ctx.fillStyle = '#65a30d'; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(px + 6 + i * 5, py + 18 + Math.sin(i * 2) * 6, 5, 0, 7); ctx.fill(); } break;
-    case 'O': ctx.fillStyle = '#78716c'; ctx.beginPath(); ctx.ellipse(px + 16, py + 18, 13, 11, 0, 0, 7); ctx.fill(); ctx.strokeStyle = '#44403c'; ctx.stroke(); break;
-    case 'M': ctx.fillStyle = '#1f2937'; ctx.fillRect(px + 4, py + 4, 24, 24); ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.moveTo(px + 18, py + 6); ctx.lineTo(px + 10, py + 18); ctx.lineTo(px + 16, py + 18); ctx.lineTo(px + 13, py + 27); ctx.lineTo(px + 22, py + 14); ctx.lineTo(px + 16, py + 14); ctx.closePath(); ctx.fill(); break;
-    case 'R': ctx.fillStyle = '#57534e'; ctx.fillRect(px, py, TILE, TILE); ctx.strokeStyle = '#a8a29e'; ctx.beginPath(); ctx.moveTo(px + 6, py + 6); ctx.lineTo(px + 16, py + 18); ctx.lineTo(px + 26, py + 10); ctx.moveTo(px + 16, py + 18); ctx.lineTo(px + 14, py + 28); ctx.stroke(); break;
-    case 'U': ctx.fillStyle = '#7c2d12'; ctx.fillRect(px, py + 12, 8, 8); ctx.fillRect(px + 24, py + 12, 8, 8); break;
-    case 'p': ctx.strokeStyle = 'rgba(244,114,182,0.7)'; ctx.strokeRect(px + 3, py + 3, TILE - 6, TILE - 6); break;
-    case 'X': ctx.fillStyle = '#22d3ee'; ctx.fillRect(px + 12, py + 6, 8, 20); ctx.fillStyle = '#083344'; ctx.fillRect(px + 14, py + 14, 4, 4); break;
-    case 'v': ctx.fillStyle = 'rgba(255,255,255,0.03)'; if ((mx + my) % 5 === 0) ctx.fillRect(px + 15, py + 15, 2, 2); break;
   }
+  ctx.fillStyle = T.color; ctx.fillRect(px, py, TILE, TILE);
 }
 
 function drawObject(ctx, m, o, px, py, ms, t) {
   const key = o.x + ',' + o.y;
   switch (o.type) {
-    case 'npc': drawPerson(ctx, px, py, o.color, o.dir); break;
-    case 'sign': ctx.fillStyle = '#a16207'; ctx.fillRect(px + 14, py + 16, 4, 14); ctx.fillStyle = '#fde68a'; ctx.fillRect(px + 5, py + 5, 22, 14); break;
-    case 'item': if (!WORLD_STATE.flags[o.flag]) { ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(px + 16, py + 18, 7, Math.PI, 0); ctx.fill(); ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(px + 16, py + 18, 7, 0, Math.PI); ctx.fill(); ctx.strokeStyle = '#111'; ctx.stroke(); } break;
-    case 'warp': if (!o.door) { ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(px + 4, py + 4, 24, 24); ctx.fillStyle = '#e5e7eb'; for (let i = 0; i < 3; i++) ctx.fillRect(px + 6, py + 8 + i * 7, 20, 3); }
-      else { ctx.fillStyle = '#111827'; ctx.fillRect(px + 6, py + 2, 20, 30); ctx.fillStyle = '#facc15'; ctx.fillRect(px + 21, py + 16, 3, 3); } break;
+    case 'sign': if (!tileImg(ctx, 'sign', px, py)) { ctx.fillStyle = '#a16207'; ctx.fillRect(px + 14, py + 16, 4, 14); ctx.fillStyle = '#fde68a'; ctx.fillRect(px + 5, py + 5, 22, 14); } break;
+    case 'item': if (!WORLD_STATE.flags[o.flag]) tileImg(ctx, 'capsule_pickup', px, py); break;
+    case 'warp': if (!o.door) { if (!tileImg(ctx, 'stairs', px, py)) { ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(px + 4, py + 4, 24, 24); } }
+      else if (!m.facades.length || m.id !== 'trondheim') { ctx.fillStyle = 'rgba(17,24,39,0.6)'; ctx.fillRect(px + 6, py + 2, 20, 30); } break;
     case 'switch': { const on = !!ms.sw[o.group]; ctx.fillStyle = '#374151'; ctx.fillRect(px + 8, py + 18, 16, 10); ctx.strokeStyle = on ? '#22c55e' : '#ef4444'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(px + 16, py + 20); ctx.lineTo(px + (on ? 24 : 8), py + 6); ctx.stroke(); ctx.lineWidth = 1; break; }
-    case 'gate': if (objSolid(m, o)) { ctx.fillStyle = o.color || '#475569'; ctx.fillRect(px, py, TILE, TILE); ctx.fillStyle = '#e2e8f0'; for (let i = 0; i < 4; i++) ctx.fillRect(px + 3 + i * 8, py + 2, 3, 28); } break;
+    case 'gate': if (objSolid(m, o)) { if (!tileImg(ctx, 'gate', px, py)) { ctx.fillStyle = o.color || '#475569'; ctx.fillRect(px, py, TILE, TILE); } } break;
     case 'slot': if (!ms.slots[key]) { ctx.fillStyle = '#0a0a0a'; ctx.fillRect(px, py, TILE, TILE); ctx.strokeStyle = '#fbbf24'; ctx.setLineDash([4, 3]); ctx.strokeRect(px + 3, py + 3, TILE - 6, TILE - 6); ctx.setLineDash([]); }
       else { ctx.fillStyle = o.fillColor || '#92400e'; ctx.fillRect(px + 2, py + 6, TILE - 4, TILE - 12); } break;
     case 'plate': ctx.fillStyle = crateAt(m, o.x, o.y) ? '#22c55e' : '#f59e0b'; ctx.fillRect(px + 6, py + 6, 20, 20); break;
-    case 'portal': ctx.strokeStyle = '#ec4899'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(px + 16, py + 16, 11, 13, 0, 0, 7); ctx.stroke(); ctx.lineWidth = 1;
-      ctx.fillStyle = `rgba(236,72,153,${0.25 + 0.2 * Math.sin(t * 3)})`; ctx.fill(); break;
+    case 'portal': if (!tileImg(ctx, 'portal', px, py)) { ctx.strokeStyle = '#ec4899'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(px + 16, py + 16, 11, 13, 0, 0, 7); ctx.stroke(); ctx.lineWidth = 1; } break;
     case 'node': { const done = ms.seq[o.group + ':done'] || (ms.seq[o.group] || 0) > o.n;
       ctx.fillStyle = done ? '#22d3ee' : '#164e63'; ctx.fillRect(px + 4, py + 4, 24, 24); ctx.fillStyle = '#fff'; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center'; ctx.fillText(o.label ?? '', px + 16, py + 21); break; }
     case 'thing': ctx.fillStyle = o.color || '#6b7280'; ctx.fillRect(px + 4, py + 6, 24, 22); if (o.glyph) { ctx.fillStyle = '#fff'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center'; ctx.fillText(o.glyph, px + 16, py + 22); } break;
   }
 }
 
-function drawPerson(ctx, px, py, color, dir, isPlayer) {
+// Person: gangfigur fra pakken (4 retninger × 3 bilder, gangsekvens 0-1-0-2) med reserve-tegning.
+const WALK_DIRS = ['down', 'left', 'right', 'up'], WALK_SEQ = [0, 1, 0, 2];
+function drawPerson(ctx, px, py, color, dir, isPlayer, sheet, moving, t) {
+  if (sheet) {
+    const row = Math.max(0, WALK_DIRS.indexOf(dir)), f = moving ? WALK_SEQ[Math.floor((t || 0) * 1000 / 125) % 4] : 0;
+    ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(px + 16, py + 29, 11, 4, 0, 0, 7); ctx.fill();
+    if (blit(ctx, 'assets/overworld/' + sheet + '.png', f * 24, row * 32, 24, 32, px + 16 - 12 * PX, py + 31 - 30 * PX, 24 * PX, 32 * PX)) return;
+  }
   ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(px + 16, py + 28, 10, 4, 0, 0, 7); ctx.fill();
   ctx.fillStyle = color; ctx.fillRect(px + 9, py + 13, 14, 14);
   ctx.fillStyle = '#fcd9b6'; ctx.beginPath(); ctx.arc(px + 16, py + 10, 7, 0, 7); ctx.fill();
@@ -288,9 +320,10 @@ function drawPerson(ctx, px, py, color, dir, isPlayer) {
 function drawMon(ctx, speciesId, cx, cy, size, flip) {
   const sp = SPECIES[speciesId];
   if (!sp) return;
-  if (sp.sprite) {
-    const img = drawMon.cache[sp.sprite] ||= Object.assign(new Image(), { src: sp.sprite });
-    if (img.complete && img.naturalWidth) { ctx.drawImage(img, cx - size, cy - size, size * 2, size * 2); return; }
+  const src = flip && sp.back ? sp.back : sp.sprite;
+  if (src) {
+    const img = drawMon.cache[src] ||= Object.assign(new Image(), { src });
+    if (img.complete && img.naturalWidth) { ctx.imageSmoothingEnabled = false; ctx.drawImage(img, cx - size, cy - size, size * 2, size * 2); return; }
   }
   const s = size, c = sp.color;
   ctx.save(); ctx.translate(cx, cy); if (flip) ctx.scale(-1, 1);

@@ -4,7 +4,8 @@
 const LOCAL_KEY = 'sivingmon-save-v2';
 const OLD_KEY = 'sivingmon-save-v1';
 const SESSION_KEY = 'sivingmon-session-v1';
-const SAVE_VERSION = 2;
+const SAVE_VERSION = 2;   // lagringsformatet (serveren kjenner v2)
+const RULES_VERSION = 4;  // kampreglene (pakkens V4). Lagringer uten rules: 4 er fra før pakken og migreres ved innlasting.
 const STEP_MS = 140;
 const ENCOUNTER_RATE = 0.1;
 
@@ -19,9 +20,11 @@ const game = {
       flags: {}, maps: {}, beaten: [], medals: [], studiepoeng: 0, xp: 0, cv: [], hallOfFame: [],
       rival: { name: 'Rivalen', starter: null }, starter: null, stats: { wins: 0, losses: 0, pvpWins: 0, catches: 0 },
       playtime: 0, leagueTime: null, sluppenGrade: null, visited: [], created: Date.now(),
+      rules: RULES_VERSION, manuals: [],
     };
   },
   normalize(save) {
+    const from = save.rules; // før standardverdiene fylles inn
     const d = this.newSave(save.name || 'Student');
     for (const k of Object.keys(d)) if (save[k] === undefined || (Array.isArray(save[k]) && !Array.isArray(d[k]))) save[k] = d[k];
     save.dex.seen ||= []; save.dex.caught ||= [];
@@ -32,6 +35,21 @@ const game = {
       const ms = save.maps[id] = obj(save.maps[id]);
       for (const k of ['sw', 'slots', 'crates', 'seq', 'cleared']) ms[k] = obj(ms[k]);
     }
+    // Pakkens regler: migrer arter/angrep fra før pakken, valider angrep og PP på alle monstre.
+    if (from !== RULES_VERSION) {
+      const conv = id => (typeof v2SpeciesToPack === 'function' ? v2SpeciesToPack(id) : null);
+      for (const k of ['seen', 'caught']) save.dex[k] = [...new Set(save.dex[k].map(conv).filter(Boolean))];
+      if (save.starter) save.starter = conv(save.starter);
+      if (save.rival.starter && !ID[save.rival.starter]) save.rival.starter = V2_RENAME[save.rival.starter] || null;
+      for (const h of save.hallOfFame || []) for (const t of h.team || []) if (t.species) t.species = conv(t.species) || t.species;
+    }
+    save.party = save.party.map(m => migrateMon(m, from)).filter(Boolean);
+    save.box = save.box.map(m => migrateMon(m, from)).filter(Boolean);
+    for (const k of Object.keys(save.bag)) if (!ITEMS[k] || !(save.bag[k] > 0)) { if (save.bag[k] > 0) save.money += 300 * save.bag[k]; delete save.bag[k]; }
+    // Ingen softlock: alle med medaljen har feltmanualen (gjenbrukbar).
+    save.manuals = Array.isArray(save.manuals) ? save.manuals : [];
+    for (const f of Object.values(FIELD)) if (save.medals.includes(f.badge) && !save.manuals.includes(f.manualId)) { save.manuals.push(f.manualId); save.bag[f.manualId] = 1; }
+    save.rules = RULES_VERSION;
     return save;
   },
   saveLocal() { try { localStorage.setItem(LOCAL_KEY, JSON.stringify({ save: this.save, rev: this.rev, user: this.username })); } catch (e) { /* privat modus */ } },
@@ -63,9 +81,9 @@ const game = {
   mergeFromServer(server) {
     if (!server || server.v !== SAVE_VERSION) return [];
     const local = new Set([...this.save.party, ...this.save.box].map(m => m.uid));
-    const received = [...(server.party || []), ...(server.box || [])].filter(m => !local.has(m.uid) && SPECIES[m.species]);
+    const received = [...(server.party || []), ...(server.box || [])].filter(m => !local.has(m.uid)).map(m => migrateMon(m, server.rules)).filter(Boolean);
     for (const m of received) this.addMon(m, true);
-    for (const k of ['seen', 'caught']) this.save.dex[k] = [...new Set([...this.save.dex[k], ...(server.dex?.[k] || [])])];
+    if (server.rules === RULES_VERSION) for (const k of ['seen', 'caught']) this.save.dex[k] = [...new Set([...this.save.dex[k], ...(server.dex?.[k] || [])])];
     return received;
   },
   adoptServerSave(save, rev) {
@@ -87,6 +105,32 @@ const game = {
     if (after > before) toast(`Studentnivå ${after}!`);
   },
 };
+
+// ---------- Migrering og validering av ett monster (pakkens regler) ----------
+const OLD_STATUS = { gift: 'poison', brann: 'burn', lammet: 'paralysis', sovn: null, forvirret: null };
+function migrateMon(m, fromRules) {
+  if (!m || typeof m !== 'object') return null;
+  if (fromRules !== RULES_VERSION) {
+    const id = typeof v2SpeciesToPack === 'function' ? v2SpeciesToPack(m.species) : null;
+    if (!id) return null;
+    m.species = id; m.moves = []; m.pp = {}; m.fieldLearned = [];
+  }
+  const sp = SPECIES[m.species];
+  if (!sp) return null;
+  m.level = Math.max(1, Math.min(100, Math.floor(m.level) || 1));
+  m.uid ||= uid();
+  if (m.status in OLD_STATUS) m.status = OLD_STATUS[m.status];
+  if (!STATUS[m.status] || m.status === 'confusion') m.status = null;
+  m.fieldLearned = (Array.isArray(m.fieldLearned) ? m.fieldLearned : []).filter(id => Object.values(FIELD).some(f => f.moveId === id && f.compatibleSpecies.includes(sp.id)));
+  const legal = new Set([...RULES.learnedMoves(sp, m.level, MOVES), ...m.fieldLearned]);
+  m.moves = [...new Set((Array.isArray(m.moves) ? m.moves : []).filter(id => legal.has(id)))].slice(0, 4);
+  for (const id of RULES.chooseMoves(sp, m.level, MOVES)) if (m.moves.length < 4 && !m.moves.includes(id)) m.moves.push(id);
+  ensurePP(m);
+  if (!(m.xp >= xpForLevel(m.level)) || m.xp >= xpForLevel(m.level + 1)) m.xp = xpForLevel(m.level);
+  const max = maxHp(m);
+  m.hp = fromRules !== RULES_VERSION ? (m.hp > 0 ? max : 0) : Math.max(0, Math.min(max, Math.floor(m.hp ?? max)));
+  return m;
+}
 
 function toast(text) {
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = text;
@@ -161,19 +205,22 @@ async function maybeRandomEvent(region) {
 }
 
 // ---------- Verdenstilstand ----------
+// Pakkens feltregel (RULES.checkGate): medalje + manual + et monster i laget med feltangrepet blant sine fire aktive angrep.
+const fieldProgress = () => ({ badges: game.save.medals, manuals: game.save.manuals || [] });
+function fieldCheck(id) { return RULES.checkGate(id, game.save.party, SPECIES, FIELD, fieldProgress()); }
 function fieldUser(id) {
-  const f = FIELD_MOVES[id];
-  if (!game.save.medals.includes(f.medal)) return null;
-  return game.save.party.find(m => monTypes(m).some(t => f.types.includes(t))) || null;
+  const r = fieldCheck(id);
+  return r.ok ? game.save.party.find(m => m.uid === r.uid) || null : null;
 }
 function syncWorldState() {
   if (!game.save) return;
   WORLD_STATE.flags = game.save.flags;
   WORLD_STATE.maps = game.save.maps;
   WORLD_STATE.beaten = new Set(game.save.beaten);
-  WORLD_STATE.abilities = new Set(Object.keys(FIELD_MOVES).filter(fieldUser));
+  WORLD_STATE.abilities = new Set(Object.keys(FIELD_MOVES).filter(id => fieldCheck(id).ok));
 }
 function curMap() { return getMap(game.save.map); }
+game.curRegion = () => (game.save.map === 'hovedbygningen' ? 'liga' : regionAt(curMap(), game.save.x, game.save.y) || curMap().region);
 
 // ---------- Oppstart ----------
 async function boot() {
@@ -295,7 +342,7 @@ function loop(now) {
       game.lastStep = now;
       step([...game.held].pop());
     }
-    drawWorld(wctx, curMap(), { x: game.save.x, y: game.save.y, dir: game.save.dir, color: game.save.color });
+    drawWorld(wctx, curMap(), { x: game.save.x, y: game.save.y, dir: game.save.dir, color: game.save.color, moving: now - game.lastStep < STEP_MS + 40 && game.held.size > 0 });
   } else { wctx.fillStyle = '#0c4a6e'; wctx.fillRect(0, 0, canvas.width, canvas.height); }
   requestAnimationFrame(loop);
 }
@@ -346,6 +393,9 @@ async function doWarp(o) {
   const s = game.save;
   if (o.cond && !o.cond(stateHelpers(curMap()))) { if (o.locked) await UI.say(o.locked); s.y -= DIRV[s.dir][1]; s.x -= DIRV[s.dir][0]; return; }
   if (o.event) { await runEvent(o.event, o); if (!o.to) { s.x -= DIRV[s.dir][0]; s.y -= DIRV[s.dir][1]; s.dir = 'down'; } game.autosave(); if (!o.to) return; }
+  if (o.to && getMap(o.to).needsLight && !WORLD_STATE.abilities.has('lys')) {
+    await useField('lys'); s.x -= DIRV[s.dir][0]; s.y -= DIRV[s.dir][1]; return;
+  }
   if (o.to) {
     const a = o.at ? getMap(o.to).anchors[o.at] : { x: o.tx, y: o.ty };
     if (!a) throw new Error(`Mangler anker ${o.at} i ${o.to}`);
@@ -419,22 +469,26 @@ async function talk(t, o) {
   for (const line of [].concat(t)) await UI.say(line);
 }
 
-// Feltangrep på et hinder
+// Feltangrep på et hinder (pakkens V3-regler). x/y mangler for Lys (mørke grotter).
 async function useField(id, x, y) {
-  const f = FIELD_MOVES[id], user = fieldUser(id);
+  const f = FIELD_MOVES[id], r = fieldCheck(id);
   const hint = {
-    fremdrift: 'Vannet er for dypt å vade i.', etsing: 'En seig, kjemisk avleiring sperrer veien.', moment: 'En diger steinblokk sperrer veien.',
-    induksjon: 'En strømløs maskin sperrer veien.', boring: 'En sprukket fjellvegg.', konstruksjon: 'Broen her er ødelagt.',
-    gravitasjon: 'Et tomrom. En svak, svevende plattform glimter.', overstyring: 'En digital lås blinker rødt.',
+    seile: 'Vannet er for dypt å vade i.', etsing: 'En seig, kjemisk avleiring sperrer veien.', moment: 'En tung kasse sperrer veien.',
+    motorsag: 'Et lite, tett tre sperrer stien.', lys: 'Det er bekmørkt der inne.', induksjon: 'En strømløs maskin sperrer veien.',
+    sprenge: 'En sprukket fjellvegg.', konstruksjon: 'Broen her er ødelagt.', gravitasjon: 'Et tomrom. En svak, svevende plattform glimter.',
+    overstyring: 'En digital lås blinker rødt.',
   }[id];
-  if (!user) {
-    const hasMedal = game.save.medals.includes(f.medal);
+  if (!r.ok) {
     await UI.say(hint);
-    return UI.say(hasMedal ? fmt(SYS.noMon, { fieldMove: f.name }) + ` (${f.types.map(t => TYPES[t].name).join('/')})`
-      : `${SYS.noMedal} ${f.name} krever ${TRAINERS[f.medal].medal}.`);
+    const typeName = f.types.map(t => TYPES[t].name).join('/');
+    if (r.reason === 'badge') return UI.say(`${SYS.noMedal} ${f.name} krever ${TRAINERS[f.medal].medal}.`);
+    if (r.reason === 'manual') return UI.say(`Du mangler feltmanualen for ${f.name}. Snakk med fagmesteren som ga deg medaljen.`);
+    if (r.reason === 'species') return UI.say(fmt(SYS.noMon, { fieldMove: f.name }) + ` Det må være en art som kan lære manualen (${typeName}).`);
+    return UI.say(`Et monster i laget kan lære ${f.name}, men angrepet er ikke blant de fire aktive. Åpne Lag → Angrep og lær det fra feltmanualen.`);
   }
-  if (id === 'fremdrift' || id === 'gravitasjon') return; // gåbart av seg selv når feltangrepet er tilgjengelig
-  if (await UI.choose(`${hint} Vil du bruke ${f.name}?`, ['Ja', 'Nei']) !== 0) return;
+  if (id === 'seile' || id === 'gravitasjon' || id === 'lys' || x === undefined) return; // gåbart av seg selv når feltangrepet er aktivt
+  const user = fieldUser(id);
+  if (await UI.choose(`${hint} Vil ${monName(user)} bruke ${f.name}?`, ['Ja', 'Nei']) !== 0) return;
   await UI.say(fmt(SYS.field[id], { mon: monName(user) }));
   mapState(curMap().id).cleared[x + ',' + y] = true;
   game.autosave();
@@ -466,14 +520,15 @@ async function blackout() {
   await warpTo(s.respawn.map, s.respawn.x, s.respawn.y, 'down');
 }
 // Bygger et trenerlag. '@rival' brukes for rivalens starterlinje.
+// Lagoppføring: [art, level, kallenavn?, angrep?]. Uten angrep velger pakkens chooseMoves fire lovlige for nivået.
 function buildTeam(team, ownerName) {
-  return team.map(([name, lvl, nick]) => {
+  return team.map(([name, lvl, nick, moves]) => {
     let id = ID[name];
     if (name === '@rival') {
-      id = ID[RIVAL_COUNTER[game.save.rival.starter] || 'Propellip'];
-      for (let sp = SPECIES[id]; sp.evo && sp.evo.level && lvl >= sp.evo.level; sp = SPECIES[id]) id = sp.evo.to;
+      id = ID[RIVAL_COUNTER[game.save.rival.starter] || 'Glimmanet'];
+      for (let sp = SPECIES[id]; sp.evo && lvl >= sp.evo[0]; sp = SPECIES[id]) id = sp.evo[1];
     }
-    const mon = createMon(id, lvl, ownerName);
+    const mon = createMon(id, lvl, ownerName, moves);
     if (nick) mon.nick = nick;
     return mon;
   });
@@ -503,7 +558,10 @@ const G = {
     await UI.say(`Du fikk ${tr.medal}! (+7,5 studiepoeng, totalt ${String(s.studiepoeng).replace('.', ',')})`);
     for (const [id, f] of Object.entries(FIELD_MOVES)) if (f.medal === gym) {
       s.flags['fieldmove_' + id] = true;
-      await UI.say(`Du kan nå bruke feltangrepet ${f.name} når du har et ${f.types.map(t => TYPES[t].name).join('/')}-monster i laget. ${f.info}`);
+      if (!s.manuals.includes(f.manualId)) s.manuals.push(f.manualId);
+      s.bag[f.manualId] = 1;
+      await UI.say(`Du fikk ${ITEMS[f.manualId].name}! ${f.info}`);
+      await UI.say(`Lær den til en ${f.types.map(t => TYPES[t].name).join('/')}-art som kan bruke den (Lag → Angrep). Angrepet må være blant de fire aktive for å virke ute i verden.`);
     }
     toast(`Rang: ${rankTitle(s)}`);
     game.autosave();
@@ -594,13 +652,14 @@ async function rapido(o) {
   UI.portrait(RAPIDO_SPRITE);
   if (o && o.key === 'rapido_stripa' && !s.flags.stripa_end_seen) { s.flags.stripa_end_seen = true; await sayLines(SCENES.stripa_end); }
   while (true) {
-    const i = await UI.choose(`RAPIDO-medarbeider: «${RAPIDO_LINES.hei}»`, ['Helbred laget', 'Lagringsboks', 'Ha det']);
+    const i = await UI.choose(`RAPIDO-medarbeider: «${RAPIDO_LINES.hei}»`, ['Helbred laget', 'Lagringsboks', 'Angrep og feltmanualer', 'Ha det']);
     if (i === 0) {
-      const full = s.party.every(mn => mn.hp >= maxHp(mn) && !mn.status);
+      const full = s.party.every(mn => mn.hp >= maxHp(mn) && !mn.status && mn.moves.every(id => (mn.pp?.[id] ?? 0) >= MOVES[id].pp));
       healAll(s.party);
       await UI.say(`RAPIDO-medarbeider: «${full ? RAPIDO_LINES.fullt : RAPIDO_LINES.ferdig}»`);
       if (!full && RAPIDO_LINES.variant[region]) await UI.say(`RAPIDO-medarbeider: «${RAPIDO_LINES.variant[region]}»`);
     } else if (i === 1) { await UI.say(RAPIDO_LINES.boks); await boxPanel(); }
+    else if (i === 2) await partyPanel();
     else break;
   }
   UI.portrait(null);
@@ -614,7 +673,7 @@ function shopPanel(shopId) {
         const it = ITEMS[k], locked = s.medals.length < (it.unlock || 0);
         return `<div class="item"><div><b>${esc(it.name)}</b> – ${it.price} kr<br><small class="muted">${locked ? `Selges fra ${it.unlock} medaljer` : esc(it.info)} · du har ${s.bag[k] || 0}</small></div>
           <div class="row"><button data-buy="${k}" data-n="1" ${locked || s.money < it.price ? 'disabled' : ''}>Kjøp 1</button>
-          ${it.kind !== 'tm' ? `<button data-buy="${k}" data-n="5" ${locked || s.money < it.price * 5 ? 'disabled' : ''}>Kjøp 5</button>` : ''}</div></div>`;
+          <button data-buy="${k}" data-n="5" ${locked || s.money < it.price * 5 ? 'disabled' : ''}>Kjøp 5</button></div></div>`;
       }).join('');
       body.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
         const k = b.dataset.buy, n = +b.dataset.n, cost = ITEMS[k].price * n;
@@ -652,13 +711,16 @@ async function saveNow(quiet) {
 }
 
 function typeBadges(types) { return types.map(t => `<span class="type" style="background:${TYPES[t].color}">${TYPES[t].name}</span>`).join(' '); }
+const STAT_SHORT = { hp: 'HP', atk: 'Ang', def: 'Fors', spatk: 'SpA', spdef: 'SpF', spd: 'Fart' };
 function monCard(m, extra = '') {
-  const st = calcStats(m);
+  const st = monStats(m), tr = RULES.individualTraits(m), ab = ABILITIES[SPECIES[m.species].ability];
+  const mark = k => (tr.boost === k ? '<b class="up">+</b>' : tr.penalty === k ? '<b class="down">−</b>' : '');
   return `<div class="mon"><canvas width="64" height="64" data-sp="${m.species}"></canvas><div class="mon-info">
     <b>${esc(monName(m))}</b> ${typeBadges(monTypes(m))} Lv ${m.level}${m.status ? ` <span class="type" style="background:${STATUS[m.status].color}">${STATUS[m.status].short}</span>` : ''}
     <div class="hp"><i style="width:${Math.max(0, m.hp / st.hp * 100)}%"></i></div>
-    <small>${m.hp}/${st.hp} HP · Ang ${st.atk} · Fors ${st.def} · Spes ${st.spes} · Fart ${st.fart}${m.ot && m.ot !== game.save.name ? ' · fra ' + esc(m.ot) : ''}</small>
-    <small>${m.moves.map(id => esc(MOVES[id].name)).join(' · ')}</small></div>${extra}</div>`;
+    <small>${m.hp}/${st.hp} HP${mark('hp')} · ${['atk', 'def', 'spatk', 'spdef', 'spd'].map(k => `${STAT_SHORT[k]} ${st[k]}${mark(k)}`).join(' · ')}${m.ot && m.ot !== game.save.name ? ' · fra ' + esc(m.ot) : ''}</small>
+    ${ab ? `<small title="${esc(ab.description)}">Evne: ${esc(ab.name)} – ${esc(ab.description)}</small>` : ''}
+    <small>${m.moves.map(id => `${esc(MOVES[id].name)} <span class="muted">${m.pp?.[id] ?? MOVES[id].pp}/${MOVES[id].pp}</span>`).join(' · ')}</small></div>${extra}</div>`;
 }
 function paintMonCanvases(root) { root.querySelectorAll('canvas[data-sp]').forEach(c => drawMon(c.getContext('2d'), Number(c.dataset.sp), 32, 30, 22)); }
 
@@ -668,14 +730,44 @@ function partyPanel() {
       const p = game.save.party;
       body.innerHTML = p.map((m, i) => monCard(m, `<div class="mon-actions">
         ${i > 0 ? `<button data-up="${i}">↑ Først</button>` : ''}
+        <button data-moves="${i}">Angrep</button>
         <button data-nick="${i}">Kallenavn</button></div>`)).join('');
       paintMonCanvases(body);
+      body.querySelectorAll('[data-moves]').forEach(b => b.onclick = async () => { await movesPanel(p[+b.dataset.moves]); render(); });
       body.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { const [m] = p.splice(+b.dataset.up, 1); p.unshift(m); game.autosave(); render(); });
       body.querySelectorAll('[data-nick]').forEach(b => b.onclick = () => {
         const m = p[+b.dataset.nick], n = prompt('Kallenavn (tomt = artsnavn)', m.nick || '');
         if (n === null) return;
         if (n.trim()) m.nick = n.trim().slice(0, 14); else delete m.nick;
         game.autosave(); render();
+      });
+    };
+    render();
+  });
+}
+// Angrepsoppsett utenfor kamp: bytt mellom lærte angrep (RULES.equipKnown) og lær feltmanualer (RULES.teachField).
+function movesPanel(mon) {
+  return UI.panel(`Angrep – ${monName(mon)}`, body => {
+    const sp = () => SPECIES[mon.species];
+    const render = (msg = '') => {
+      const known = RULES.knownMoves(mon, sp(), MOVES, FIELD, fieldProgress()).filter(id => !mon.moves.includes(id));
+      const manuals = Object.entries(FIELD).filter(([, f]) => game.save.manuals.includes(f.manualId) && game.save.medals.includes(f.badge) && f.compatibleSpecies.includes(mon.species) && !mon.moves.includes(f.moveId));
+      body.innerHTML = (msg ? `<p class="card">${esc(msg)}</p>` : '') + '<h3>Aktive angrep</h3>' +
+        mon.moves.map((id, i) => `<div class="item"><div>${moveLabel(id, mon)}<br><small class="muted">${esc(MOVES[id].description || '')}</small></div><div>${i + 1}</div></div>`).join('') +
+        '<h3>Feltmanualer</h3>' + (manuals.length ? manuals.map(([k, f]) => `<div class="item"><div><b>${esc(f.name)}</b> ${typeBadges([f.type])}<br><small class="muted">${esc(f.description)}</small></div><button data-teach="${k}">Lær</button></div>`).join('')
+          : '<p class="muted">Ingen manualer som passer denne arten.</p>') +
+        '<h3>Andre lærte angrep</h3>' + (known.length ? known.map(id => `<div class="item"><div>${moveLabel(id)}<br><small class="muted">${esc(MOVES[id].description || '')}</small></div><button data-equip="${id}">Bytt inn</button></div>`).join('')
+          : '<p class="muted">Ingen andre angrep er lært ennå.</p>');
+      const slot = text => UI.choose(text, mon.moves.map(id => ({ html: moveLabel(id, mon) })), { columns: 1 });
+      body.querySelectorAll('[data-teach]').forEach(b => b.onclick = async () => {
+        const i = await slot(`Hvilket angrep skal ${FIELD[b.dataset.teach].name} erstatte?`); if (i < 0) return;
+        try { const r = RULES.teachField(mon, sp(), b.dataset.teach, FIELD, fieldProgress(), i); ensurePP(mon); syncWorldState(); game.autosave(); render(`${monName(mon)} lærte ${MOVES[r.newId].name}.`); }
+        catch (e) { render(e.message); }
+      });
+      body.querySelectorAll('[data-equip]').forEach(b => b.onclick = async () => {
+        const i = await slot(`Hvilket angrep skal ${MOVES[b.dataset.equip].name} erstatte?`); if (i < 0) return;
+        try { RULES.equipKnown(mon, sp(), MOVES, FIELD, fieldProgress(), i, b.dataset.equip); ensurePP(mon); syncWorldState(); game.autosave(); render(`${monName(mon)} bruker nå ${MOVES[b.dataset.equip].name}.`); }
+        catch (e) { render(e.message); }
       });
     };
     render();
@@ -698,12 +790,12 @@ function bagPanel() {
   return UI.panel('Sekk', body => {
     const render = () => {
       const s = game.save;
-      const groups = [['Fangst', ['ball']], ['Helbredelse', ['heal', 'cure', 'revive']], ['Spesielt', ['levelup', 'tm', 'evo', 'fossil']], ['Nøkkelgjenstander', ['key', 'quest']]];
+      const groups = [['Fangst', ['ball']], ['Helbredelse', ['heal', 'cure', 'revive', 'pp']], ['Spesielt', ['levelup', 'fossil']], ['Feltmanualer', ['manual']], ['Nøkkelgjenstander', ['key', 'quest']]];
       body.innerHTML = `<p><b>${s.money} kr</b></p>` + groups.map(([title, kinds]) => {
         const list = Object.entries(ITEMS).filter(([k, it]) => s.bag[k] > 0 && kinds.includes(it.kind));
         if (!list.length) return '';
         return `<h3>${title}</h3>` + list.map(([k, it]) => `<div class="item"><div><b>${esc(it.name)}</b> × ${s.bag[k]}<br><small class="muted">${esc(it.info)}</small></div>
-          ${['heal', 'cure', 'revive', 'levelup', 'tm', 'evo'].includes(it.kind) ? `<button data-use="${k}">Bruk</button>` : ''}</div>`).join('');
+          ${['heal', 'cure', 'revive', 'levelup', 'pp', 'manual'].includes(it.kind) ? `<button data-use="${k}">Bruk</button>` : ''}</div>`).join('');
       }).join('') || '<p class="muted">Sekken er tom.</p>';
       body.querySelectorAll('[data-use]').forEach(b => b.onclick = async () => { await useItemOutside(b.dataset.use); render(); });
     };
@@ -722,28 +814,26 @@ async function useItemOutside(key) {
   const say = t => { toast(t); return Promise.resolve(); };
   let m;
   if (it.kind === 'heal') { m = await pickTarget('Hvem?', x => x.hp > 0 && x.hp < maxHp(x)); if (!m) return toast('Ingen trenger det.'); m.hp = Math.min(maxHp(m), m.hp + it.hp); }
-  else if (it.kind === 'cure') { m = await pickTarget('Hvem?', x => x.status); if (!m) return toast('Ingen har statuseffekter.'); m.status = null; delete m.sleep; }
-  else if (it.kind === 'revive') { m = await pickTarget('Hvem?', x => x.hp <= 0); if (!m) return toast('Ingen har besvimt.'); m.hp = Math.max(1, Math.floor(maxHp(m) * it.ratio)); }
-  else if (it.kind === 'levelup') { m = await pickTarget('Hvem skal ta kontinuasjonseksamen?', x => x.level < 100); if (!m) return; await gainXp(m, xpForLevel(m.level + 1) - m.xp, say); await checkEvolution(m, say); }
-  else if (it.kind === 'tm') {
-    m = await pickTarget(`Hvem skal lære ${MOVES[it.move].name}?`, x => MOVES[it.move].type === 'NORMAL' || monTypes(x).includes(MOVES[it.move].type));
-    if (!m) return toast('Ingen på laget kan lære dette angrepet.');
-    if (!await learnMove(m, it.move, say)) return toast('Kan allerede angrepet.');
+  else if (it.kind === 'cure') { m = await pickTarget('Hvem?', x => x.status); if (!m) return toast('Ingen har statuseffekter.'); m.status = null; }
+  else if (it.kind === 'pp') { m = await pickTarget('Hvem?', x => x.moves.some(id => (x.pp?.[id] ?? 0) < MOVES[id].pp)); if (!m) return toast('Alle har full PP.'); restorePP(m); }
+  else if (it.kind === 'manual') {
+    const f = FIELD[it.field];
+    m = await pickTarget(`Hvem skal lære ${f.name}?`, x => f.compatibleSpecies.includes(x.species) && !x.moves.includes(f.moveId));
+    if (!m) return toast(`Ingen på laget kan lære ${f.name} (eller de kan det allerede).`);
+    await movesPanel(m); return;
   }
-  else if (it.kind === 'evo') {
-    m = await pickTarget('Hvem?', x => SPECIES[x.species].evo && SPECIES[x.species].evo.item === key);
-    if (!m) return toast('Ingen på laget reagerer på denne gjenstanden.');
-    await evolve(m, SPECIES[m.species].evo.to, say);
-  } else return;
+  else if (it.kind === 'revive') { m = await pickTarget('Hvem?', x => x.hp <= 0); if (!m) return toast('Ingen har besvimt.'); m.hp = Math.max(1, Math.floor(maxHp(m) * it.ratio)); if (it.pp) restorePP(m); }
+  else if (it.kind === 'levelup') { m = await pickTarget('Hvem skal ta kontinuasjonseksamen?', x => x.level < 100); if (!m) return; await gainXp(m, xpForLevel(m.level + 1) - m.xp, say); await checkEvolution(m, say); }
+  else return;
   s.bag[key]--; toast(`${monName(m)}: ${m.hp}/${maxHp(m)} HP`); game.autosave();
 }
 function dexPanel() {
   const s = game.save;
   return UI.panel(`Siving-dex – sett ${s.dex.seen.length}, fanget ${s.dex.caught.length}/${Object.keys(SPECIES).length}`, body => {
     body.innerHTML = TYPE_ORDER.map(type => {
-      const list = Object.entries(SPECIES).filter(([, sp]) => sp.types[0] === type);
+      const list = Object.entries(SPECIES).filter(([, sp]) => sp.types.includes(type));
       const caught = list.filter(([id]) => s.dex.caught.includes(+id)).length;
-      return `<h3>${typeBadges([type])} ${caught}/${list.length} <small class="muted">${esc(TYPES[type].home)}</small></h3><div class="dex">` +
+      return `<h3>${typeBadges([type])} ${caught}/${list.length} </h3><div class="dex">` +
         list.map(([id, sp]) => {
           const seen = s.dex.seen.includes(+id), got = s.dex.caught.includes(+id);
           return `<div class="dex-entry ${got ? 'caught' : seen ? 'seen' : ''}">${seen ? `<canvas width="64" height="64" data-sp="${id}"></canvas>` : '<div class="unknown">?</div>'}<small>#${id} ${seen ? esc(sp.name) : '???'}${sp.legendary && seen ? ' ★' : ''}</small></div>`;
@@ -764,8 +854,10 @@ function profilePanel() {
       <h3>Linjemedaljer (${s.medals.length}/8)</h3>` +
       (s.medals.length ? '<ul>' + s.medals.map(g => `<li>${esc(TRAINERS[g].medal)} <small class="muted">${esc(TRAINERS[g].place)}</small></li>`).join('') + '</ul>' : '<p class="muted">Ingen ennå. Første fagprøve er Havbassengprøven i Mannhullet.</p>') +
       '<h3>Feltangrep</h3>' + Object.entries(FIELD_MOVES).map(([id, f]) => {
-        const has = s.medals.includes(f.medal), user = fieldUser(id);
-        return `<div class="item"><div><b>${esc(f.name)}</b> ${typeBadges(f.types)}<br><small class="muted">${esc(f.info)} ${user ? 'Klar – ' + esc(monName(user)) : has ? 'Mangler ' + f.types.map(t => TYPES[t].name).join('/') + '-monster i laget' : 'Krever ' + esc(TRAINERS[f.medal].medal)}</small></div></div>`;
+        const has = s.medals.includes(f.medal), user = fieldUser(id), r = fieldCheck(id);
+        const why = user ? 'Klar – ' + esc(monName(user)) : !has ? 'Krever ' + esc(TRAINERS[f.medal].medal)
+          : r.reason === 'species' ? `Ingen i laget kan lære den (${f.types.map(t => TYPES[t].name).join('/')})` : 'Lær den til et monster (Lag → Angrep)';
+        return `<div class="item"><div><b>${esc(f.name)}</b> ${typeBadges(f.types)}<br><small class="muted">${esc(f.info)} ${why}</small></div></div>`;
       }).join('') +
       '<h3>CV</h3>' + (s.cv.length ? '<ul>' + s.cv.map(c => `<li>${esc(c)}</li>`).join('') + '</ul>' : '<p class="muted">Tom. Internships, verv og fagprøver havner her.</p>') +
       (s.hallOfFame.length ? '<h3>Hall of Fame</h3>' + s.hallOfFame.map(h => `<p><small>${new Date(h.date).toLocaleDateString('no')} – ${esc(h.title)}</small><br>${h.team.map(t => esc(t)).join(', ')}</p>`).join('') : '');
@@ -851,12 +943,8 @@ async function tradePanel() {
 async function fightSavedTeam(user, onResult) {
   let team;
   try { ({ team } = await Api.call('team', { user })); } catch (e) { return UI.say(e.message); }
-  const enemy = team.filter(m => SPECIES[m.species]).map(m => {
-    const mon = createMon(m.species, m.level, user);
-    if (Array.isArray(m.moves) && m.moves.length && m.moves.every(id => MOVES[id])) mon.moves = m.moves.slice(0, 4);
-    if (m.nick) mon.nick = m.nick;
-    return mon;
-  });
+  // Laget bygges på nytt fra art, level, UID og angrep (stats regnes alltid ut lokalt, aldri fra tall i lagringen).
+  const enemy = team.map(m => migrateMon({ ...m, hp: 1, pp: {}, status: null }, m.rules ?? RULES_VERSION)).filter(Boolean).map(m => { healMon(m); return m; });
   if (!enemy.length) return UI.say('Laget kunne ikke lastes.');
   const backup = game.save.party.map(m => ({ hp: m.hp, status: m.status }));
   const r = await runBattle({ team: enemy, pvp: user, trainerName: user });

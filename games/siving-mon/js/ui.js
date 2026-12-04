@@ -46,6 +46,9 @@ const UI = {
       box.append(grid); box.hidden = false;
       const paint = () => btns.forEach((b, i) => b.classList.toggle('sel', i === sel));
       const finish = i => { box.hidden = true; this.active = null; resolve(i); };
+      // Start på første valg som kan velges (f.eks. når et angrep er tomt for PP)
+      const firstOk = btns.findIndex(b => !b.disabled);
+      if (firstOk > 0) sel = firstOk;
       paint();
       this.active = { onKey: k => {
         const n = btns.length;

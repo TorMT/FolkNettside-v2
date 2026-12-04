@@ -14,8 +14,9 @@ Skriptene lastes i denne rekkefølgen (se `index.html`). Innhold og motor er ski
 
 | Fil | Innhold | Hvem endrer |
 | --- | --- | --- |
-| `js/data/types-moves.js` | 11 typer, typekart, angrep, angrepspuljer | Innhold |
-| `js/data/species.js` | 129 arter (`DEX` per type), startere, rivalens motstarter, legendariske | Innhold |
+| `js/data/pack.js` | **Generert** fra assetpakken: 12 typer, typekart, statuser, evner, 262 angrep, 139 arter, feltmanualer | Ikke rediger – kjør importøren |
+| `js/rules.js`, `js/anim.js`, `js/data/anim-data.js` | **Generert**: pakkens V4-regler (`RULES`), V5-animasjonsmotor og -klipp | Ikke rediger |
+| `js/data/campaign.js` | Startere, rivalens motstarter, legendariske/sjeldne til oppdrag, gamle artsnavn → nye (`V2_RENAME`) | Innhold |
 | `js/data/items.js` | Gjenstander, Formelark, kiosker, feltangrep, RAPIDO, ranger | Innhold |
 | `js/data/trainers.js` | Alle trenere (ID-ene følger dialogbibelen), ville monstre per sone, rematch og Bedriftsligaen | Innhold |
 | `js/data/dialogue.js` | **All tekst**: `D` (trenere/NPC-er), `SCENES` (historiescener), `RANDOM_EVENTS`, RAPIDO/Sit/systemreplikker | Innhold – endre fritt |
@@ -72,22 +73,42 @@ steg uten at noe nås for tidlig.
 - **Nye arter:** legg linjer nederst i riktig type i `DEX` (`species.js`) – rekkefølgen bestemmer dex-nummeret, og
   lagringer refererer til nummeret.
 
+## Regler og grafikk fra assetpakken
+
+Spillet kjører reglene i *Siving-Mon Assetpakke V5* (V4-regler, V3-feltmanualer, V5-animasjoner). Ny pakke:
+
+```
+python3 -I tools/import_pack.py /sti/til/Siving-Mon_Assetpakke
+```
+
+Importøren leser bare JSON og PNG, og skriver `js/data/pack.js`, `js/rules.js`, `js/anim.js`, `js/data/anim-data.js`
+og `assets/`. Kort om reglene: 6 stats, PP per angrep, faste ±2/−2-trekk per individ (ut fra `uid`), evner, STAB 1,5,
+stadier ±3, statusene gift/brann/lammelse/frost/forvirring, og Strøm gjør ingenting mot Berg.
+
+**Feltmanualer** (HM-prinsippet): en medalje gir en manual. Feltangrepet virker bare når et kompatibelt monster i laget
+har lært angrepet og har det blant de fire aktive. Det læres på RAPIDO («Angrep og feltmanualer») eller fra laget.
+De ti nøklene er `seile, etsing, motorsag, moment, lys, induksjon, sprenge, konstruksjon, gravitasjon, overstyring`.
+Gruvene (`needsLight`) krever Lys. Pakkens merke `gym_nabla` er vår gym7 (Nabla), og pakkens `gym7` er vår gym8 (Abakus).
+
 ## Sprites
 
 `img/bosser/` (de åtte fagmesterne og Eksamen) og `img/trenere/` er beskåret og nedskalert fra spritepakken
 (originalene ligger utenfor repoet). Koblingen trener → bilde står i `js/data/sprites.js`: først en eksplisitt ID,
 ellers et bilde valgt fast ut fra ID-prefikset (`hc_`, `omega_`, …). Bildet vises over dialogboksen når treneren
-snakker og ved kampstart. Kartfigurene er fortsatt enkle former. Nytt bilde: høyde ca. 180 px, PNG med alfakanal
+snakker og ved kampstart. Kartet bruker pakkens fliser, fasader, landemerker og gåfigurer
+(`WALKER_CLASS`/`FACADES` i `sprites.js`). Nytt bilde: høyde ca. 180 px, PNG med alfakanal
 under 60 kB (testen sjekker), legg det i `img/trenere/` og før det inn i `TRAINER_SPRITE`.
 
 ## Lagring
 
 `localStorage['sivingmon-save-v2']`, `SAVE_VERSION = 2`. Lagringer fra versjon 1 tas vare på, men kan ikke spilles
 videre (artene og kartene er nye). Med konto synkes lagringen til serveren med revisjonsnummer; ved konflikt (typisk
-etter et bytte) slås monstre og dex sammen. Ingen fiktiv «systemfeil» i historien rører ekte lagringer.
+etter et bytte) slås monstre og dex sammen. Lagringer uten `rules: 4` migreres automatisk: arter oversettes via
+`V2_RENAME`, angrep velges på nytt etter pakkens læringsliste, PP fylles og ukjente gjenstander byttes mot 300 kr stykket.
+Manualer for medaljer man allerede har, deles ut. Ingen fiktiv «systemfeil» i historien rører ekte lagringer.
 
 ## Ikke gjør
 
 - Ikke legg brukernavn, passord eller tokens i kildekoden.
-- Ikke påstå at backenden er i drift før den er lastet opp og verifisert; `sivingMon.enabled` er `false` til da.
+- Ikke påstå at backenden er i drift uten å ha verifisert den (sist sjekket 2026-12-04 fra tormt.github.io).
 - Ikke bruk ekte navn på studenter, ekte sangtekster eller logoer. Team Dragvoll og alle anekdoter er oppdiktet.

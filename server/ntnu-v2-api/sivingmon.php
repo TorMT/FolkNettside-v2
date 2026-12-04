@@ -151,7 +151,8 @@ function mon_summary(array $m): array {
 }
 
 // ---------- Leaderboard og profil (lagringsformat v2) ----------
-const LEGENDARY_IDS = [116, 215, 512, 711, 810, 910];
+// Legendariske arter i assetpakkens regler (Mannhullmonsteret, Singulariteten). Saves uten rules: 4 er fra før pakken.
+const LEGENDARY_IDS = [115, 1210];
 const RANKS = [[0, 'Førstis'], [7.5, 'Ny Mannhullitt'], [15, 'Ingeniørstudent'], [30, 'Viderekommen student'], [45, 'Seniorstudent'], [60, 'Ligakvalifisert']];
 function rank_title(array $s): string {
     $f = $s['flags'] ?? [];
@@ -257,7 +258,7 @@ case 'leaderboard': {
             'caught'   => count($caught),
             'pvp'      => (int)($s['stats']['pvpWins'] ?? 0),
             'medals'   => count(str_list($s['medals'] ?? [], 8)),
-            'legends'  => count(array_intersect($caught, LEGENDARY_IDS)),
+            'legends'  => ($s['rules'] ?? null) === 4 ? count(array_intersect($caught, LEGENDARY_IDS)) : 0,
             'time'     => !empty($f['league_cleared']) && is_numeric($s['leagueTime'] ?? null) ? (int)$s['leagueTime'] : null,
             'sluppen'  => is_string($grade) && preg_match('/^[A-E]$/', $grade) ? $grade : null,
             'rank'     => rank_title($s),
@@ -358,7 +359,10 @@ case 'team': {
     $s->execute([(string)param('user', '')]);
     $r = $s->fetch() ?: fail('Fant ikke spilleren', 404);
     $save = json_decode($r['data'], true);
-    $team = array_map(fn($m) => ['species' => $m['species'], 'level' => $m['level'], 'moves' => $m['moves'] ?? [], 'nick' => $m['nick'] ?? null],
+    // uid trengs for individuelle stats (+2/−2); stats regnes ut av klienten fra art, level og uid, aldri fra lagrede tall.
+    $rules = $save['rules'] ?? null;
+    $team = array_map(fn($m) => ['species' => $m['species'], 'level' => $m['level'], 'moves' => $m['moves'] ?? [], 'nick' => $m['nick'] ?? null,
+        'uid' => is_string($m['uid'] ?? null) ? mb_substr($m['uid'], 0, 40) : null, 'fieldLearned' => str_list($m['fieldLearned'] ?? [], 10), 'rules' => $rules],
         array_slice($save['party'] ?? [], 0, 6));
     out(['team' => $team]);
 }

@@ -33,9 +33,9 @@ SCENES.prolog_basin = [
   ['Professoren', 'Da er det ikke en enhetsfeil. {player}, velg en av de tre kapslene!'],
 ];
 SCENES.prolog_starter = {
-  Propellip: 'Godt valg for en Mannhullitt. Du har både fremdrift og sjøegenskaper å tenke på.',
-  Tannhjuling: 'Et mekanisk vidunder. Bare ikke få fingrene inn mellom tannhjulene.',
-  Amperepus: 'Flink på energi. Ikke la den lade i havbassenget.',
+  Bølgis: 'Godt valg for en Mannhullitt. Du har både bølger og sjøegenskaper å tenke på.',
+  Propello: 'Et mekanisk vidunder. Bare ikke få fingrene inn i propellen.',
+  Glimmanet: 'Flink på energi. Ikke la den lade i havbassenget.',
 };
 SCENES.prolog_tutorial = [['Professoren', 'Velg et angrep. Les hva det gjør, og prøv å holde monsteret ditt på beina.']];
 SCENES.prolog_tutorial_retry = [['Professoren', 'Det var et dyrt forsøk. Heldigvis er det gratis å prøve igjen her.']];
@@ -161,7 +161,7 @@ D.sm_trial = {
   intro: [['Verkstedmesteren', 'Motoren skal drive utgående aksel. Plasser tannhjulene så kraften overføres riktig.'], ['Hint', 'To tannhjul i inngrep roterer motsatt vei. Utveksling påvirker både moment og hastighet.']],
   wrong: [['Verkstedmesteren', 'Den akselen henger i løse lufta. Se etter lager og støttepunkter.']],
   pre_battle: [['Verkstedmesteren', 'Drivlinja går rundt uten å kollidere. Godt nok til at vi kan snakke om kamp.']],
-  win: [['Verkstedmesteren', 'Tannhjulsmedaljen, 7,5 studiepoeng og Moment. Nå kan du flytte de tunge, markerte blokkene.']],
+  win: [['Verkstedmesteren', 'Tannhjulsmedaljen, 7,5 studiepoeng og to manualer: Moment flytter tunge blokker, Motorsag kapper småtrær.']],
   loss: [['Verkstedmesteren', 'Kontroller lasttilfellet. Og monsterets HP.']],
   repeat: [['Verkstedmesteren', 'Har du toleransesatt tegninga? Ingen andre vet hva du tenkte.']],
 };
@@ -193,7 +193,7 @@ D.omega_trial = {
   intro: [['Kraftmesteren', 'Alle lastene må ha en lukket strømvei. Følg koblingsskjemaet.']],
   wrong: [['Kraftmesteren', 'Åpen krets. Den lampen ser like fornøyd ut som før.']],
   pre_battle: [['Kraftmesteren', 'Riktig. Nå kan vi ta en kamp uten at hele bygget mister strøm.']],
-  win: [['Kraftmesteren', 'Spenningsmedaljen, 7,5 studiepoeng og Induksjon. Aktiver merkede maskiner og heiser.']],
+  win: [['Kraftmesteren', 'Spenningsmedaljen, 7,5 studiepoeng og to manualer: Induksjon starter maskiner, Lys lyser opp mørke gruver.']],
   loss: [['Kraftmesteren', 'Det er forskjell på maksimal effekt og maksimal innsats. Kom tilbake etter en pause.']],
   repeat: [['Kraftmesteren', 'Husk at kortslutning ikke er en snarvei.']],
 };
@@ -537,7 +537,7 @@ const SYS = {
   evolve: 'Vent litt. {mon} er i ferd med å utvikle seg!',
   noMedal: 'Du har ikke bestått fagprøven som kreves her.', noMon: 'Du trenger et kompatibelt monster i laget for å bruke {fieldMove}.',
   genericLoss: 'Godt forsøk. RAPIDO kan hjelpe deg med laget.', alreadyRewarded: 'Du har allerede fått belønningen. Godt jobbet!',
-  field: { fremdrift: '{mon} setter kursen over vannet.', etsing: '{mon} fjerner den markerte barrieren.', moment: '{mon} flytter blokka.', induksjon: 'Panelet våkner til liv.', boring: 'En skjult passasje åpner seg.', konstruksjon: 'Gangveien er reparert.', gravitasjon: 'Plattformen endrer retning.', overstyring: 'Den digitale låsen åpnes.' },
+  field: { seile: '{mon} setter kursen over vannet.', etsing: '{mon} fjerner den markerte barrieren.', moment: '{mon} flytter blokka.', motorsag: '{mon} kapper treet.', lys: '{mon} lyser opp mørket.', induksjon: 'Panelet våkner til liv.', sprenge: 'En skjult passasje åpner seg.', konstruksjon: 'Gangveien er reparert.', gravitasjon: 'Plattformen endrer retning.', overstyring: 'Den digitale låsen åpnes.' },
 };
 
 // ===================== Postgame =====================
