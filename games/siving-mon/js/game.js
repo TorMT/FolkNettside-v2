@@ -142,7 +142,12 @@ const game = {
     }
     this.save = this.normalize(m.save); this.rev = rev; this.base = srv; this.dirty = true;
     this.saveLocal(); syncWorldState();
-    for (const mon of m.received) toast(`Du mottok ${monName(mon)} (lv ${mon.level}) via bytte!`);
+    for (const mon of m.received) {
+      toast(`Du mottok ${monName(mon)} (lv ${mon.level}) via bytte!`);
+      // Mottatt fra serveren etter et gjennomført bytte: kan gi bytteutvikling (tilbys fra laget eller etter neste kamp)
+      const here = [...this.save.party, ...this.save.box].find(x => x.uid === mon.uid);
+      if (here && typeof markEvolution === 'function' && markEvolution(here, 'trade', evoContext({ confirmed: true, receivedUid: here.uid, tradeId: 'server' }))) toast(`${monName(here)} kan utvikle seg! Åpne laget.`);
+    }
     return m;
   },
   adoptServerSave(save, rev) {
@@ -675,15 +680,21 @@ async function useField(id, x, y) {
 }
 
 // ---------- Kamper ----------
+// V8 B3: én pipeline for gress, vann, fiske og nye tabeller (js/weather.js). Filtrer først (art, vær, tid), normaliser
+// så vektene. Tom liste: intet møte, aldri en reserveart som ikke er lov.
 function rollEncounter(table) {
-  const list = ENCOUNTERS[table], total = list.reduce((a, e) => a + e[3], 0);
-  let roll = Math.random() * total, pick = list[0];
-  for (const e of list) { roll -= e[3]; if (roll <= 0) { pick = e; break; } }
-  return { species: ID[pick[0]], level: pick[1] + Math.floor(Math.random() * (pick[2] - pick[1] + 1)) };
+  const list = encounterRows(table);
+  if (!list.length) return null;
+  const total = list.reduce((a, e) => a + e.weight, 0);
+  let roll = Math.random() * total, pick = list[list.length - 1];
+  for (const e of list) { roll -= e.weight; if (roll < 0) { pick = e; break; } }
+  return { species: pick.species, level: pick.min + Math.floor(Math.random() * (pick.max - pick.min + 1)) };
 }
 async function wildEncounter(table) {
-  if (!alive(game.save.party).length) return;
-  const { species, level } = rollEncounter(table);
+  if (!alive(game.save.party).length) return false;
+  const enc = rollEncounter(table);
+  if (!enc) return false;
+  const { species, level } = enc;
   const r = await runBattle({ team: [rollIndividual(createMon(species, level))], wild: true });
   if (r === 'win') game.gainPlayerXp(Math.ceil(level / 3));
   if (r === 'lose') await blackout();
@@ -904,7 +915,7 @@ async function openMenu() {
       ['home', '🏠', 'Hovedmeny', ''],
     ];
     const pick = await UI.panel('Meny', (body, close) => {
-      body.innerHTML = `<div class="menu-head">${'<canvas class="skin-ico" width="36" height="48" data-skin="' + esc(s.skinId) + '"></canvas>'}<div><b>${esc(s.name)}</b><br><small class="muted">${esc(rankTitle(s))} · studentnivå ${studentLevel(s.xp)}</small></div></div>
+      body.innerHTML = `<div class="menu-head">${'<canvas class="skin-ico" width="36" height="48" data-skin="' + esc(s.skinId) + '"></canvas>'}<div><b>${esc(s.name)}</b><br><small class="muted">${esc(rankTitle(s))} · studentnivå ${studentLevel(s.xp)}</small><br><small class="muted" title="Været i Trondheim styrer hvilke monstre du møter">${esc(weatherLabel())}</small></div></div>
         <div class="tiles menu">` + tiles.map(([k, ico, t, sub, off]) => `<button class="tile" data-k="${k}" ${off ? 'disabled' : ''}><span>${ico}</span><b>${t}${k === 'net' ? ' <span class="badge" data-net-badge hidden></span>' : ''}</b><small>${sub}</small></button>`).join('') + '</div>';
       paintSkins(body); Net.badge();
       body.querySelectorAll('[data-k]').forEach(b => b.onclick = () => close(b.dataset.k));
@@ -950,7 +961,8 @@ function paintMonCanvases(root) {
 }
 
 function partyPanel() {
-  return UI.panel('Laget ditt', body => {
+  for (const m of game.save.party) markEvolution(m, 'check', evoContext());   // V8 B1: vanlige level-regler som allerede er oppfylt
+  return UI.panel('Laget ditt', (body, close) => {
     const render = () => {
       const p = game.save.party;
       body.innerHTML = p.map((m, i) => monCard(m, `<div class="mon-actions">
@@ -958,9 +970,12 @@ function partyPanel() {
         <button data-moves="${i}">Angrep</button>
         <button data-held="${i}">Gjenstand</button>
         <button data-follow="${i}" ${followerMon() === m ? 'disabled' : ''}>${followerMon() === m ? 'Følger deg' : 'Følg meg'}</button>
-        <button data-nick="${i}">Kallenavn</button></div>`)).join('');
+        <button data-nick="${i}">Kallenavn</button>
+        ${m.pendingEvolution ? `<button class="big" data-evo="${i}">✨ Utvikle</button>` : ''}</div>
+        ${evoHint(m) ? `<small class="muted evo-hint">${esc(evoHint(m))}</small>` : ''}`)).join('');
       paintMonCanvases(body);
       body.querySelectorAll('[data-moves]').forEach(b => b.onclick = async () => { await movesPanel(p[+b.dataset.moves]); render(); });
+      body.querySelectorAll('[data-evo]').forEach(b => b.onclick = async () => { close(); await offerEvolution(p[+b.dataset.evo], t => UI.say(t)); });
       body.querySelectorAll('[data-held]').forEach(b => b.onclick = async () => { await equipHeldPanel(p[+b.dataset.held]); render(); });
       body.querySelectorAll('[data-follow]').forEach(b => b.onclick = () => { game.save.followerUid = p[+b.dataset.follow].uid; followerReset(); game.autosave(); render(); });
       body.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { const [m] = p.splice(+b.dataset.up, 1); p.unshift(m); game.autosave(); render(); });
@@ -1063,6 +1078,12 @@ async function useItemOutside(key) {
     await movesPanel(m); return;
   }
   else if (it.kind === 'revive') { m = await pickTarget('Hvem?', x => x.hp <= 0); if (!m) return toast('Ingen har besvimt.'); m.hp = Math.max(1, Math.floor(maxHp(m) * it.ratio)); if (it.pp) restorePP(m); }
+  else if (it.kind === 'evolution') {
+    m = await pickTarget(`Hvem skal få ${it.name}?`, x => evaluateEvolution(x, 'item', evoContext({ itemId: key })));
+    if (!m) return toast('Ingen på laget kan bruke den nå.');
+    markEvolution(m, 'item', evoContext({ itemId: key }));
+    return offerEvolution(m, say);
+  }
   else if (it.kind === 'levelup') { m = await pickTarget('Hvem skal ta kontinuasjonseksamen?', x => x.level < 100); if (!m) return; await gainXp(m, xpForLevel(m.level + 1) - m.xp, say); await checkEvolution(m, say); }
   else return;
   s.bag[key]--; toast(`${monName(m)}: ${m.hp}/${maxHp(m)} HP`); game.autosave();
@@ -1114,6 +1135,7 @@ async function fish(fromBag) {
   const table = z ? z.table : 'havna';
   await UI.say('Du kaster ut snøret …');
   if (Math.random() < 0.3) { await UI.say('Ingenting napper. Prøv igjen!'); return true; }
+  if (!encounterRows(table).length) { await UI.say('Ingenting napper her akkurat nå.'); return true; }
   await UI.say('Noe napper! Du sveiver inn …');
   s.stats.fished = (s.stats.fished || 0) + 1;
   await wildEncounter(table);

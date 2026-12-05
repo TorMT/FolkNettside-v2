@@ -312,6 +312,49 @@ function idem_store(int $user, array $resp): void {
     db()->prepare('DELETE FROM idem WHERE created < ?')->execute([time() - 7 * 86400]);
 }
 
+// ---------- Vær (V8 B2) ----------
+function weather_class(string $s): ?string {
+    foreach (['thunder' => 'thunder', 'sleet' => 'sleet', 'snow' => 'snow', 'rain' => 'rain', 'fog' => 'fog'] as $k => $v) if (strpos($s, $k) !== false) return $v;
+    if (strpos($s, 'clearsky') !== false || strpos($s, 'fair') === 0) return 'clear';
+    if (strpos($s, 'cloudy') !== false) return 'cloudy';
+    return null;
+}
+function weather_now(): array {
+    $pdo = db();
+    $now = time();
+    $pdo->exec('BEGIN IMMEDIATE');
+    $cache = json_decode((string)($pdo->query("SELECT v FROM meta WHERE k = 'weather'")->fetchColumn() ?: 'null'), true) ?: [];
+    if (($cache['nextFetch'] ?? 0) <= $now) {
+        $agent = getenv('SIVINGMON_WEATHER_AGENT') ?: 'Siving-Mon/1.0 (studentspill; https://tormt.folk.ntnu.no/)';
+        $hdr = ['Accept: application/json', 'User-Agent: ' . $agent];
+        if (!empty($cache['lastModified'])) $hdr[] = 'If-Modified-Since: ' . $cache['lastModified'];
+        $headers = []; $code = 0; $body = '';
+        if (function_exists('curl_init')) {
+            $ch = curl_init('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=63.43&lon=10.40');
+            curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8, CURLOPT_CONNECTTIMEOUT => 3, CURLOPT_HTTPHEADER => $hdr, CURLOPT_ENCODING => '',
+                CURLOPT_HEADERFUNCTION => function ($c, $line) use (&$headers) { $p = explode(':', $line, 2); if (count($p) === 2) $headers[strtolower(trim($p[0]))] = trim($p[1]); return strlen($line); }]);
+            $body = (string)curl_exec($ch); $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+        }
+        $next = max($now + 1800, strtotime($headers['expires'] ?? '') ?: 0);
+        $doc = $code === 200 ? json_decode($body, true) : null;
+        $ts = $doc['properties']['timeseries'][0] ?? null;
+        $sym = (string)($ts['data']['next_1_hours']['summary']['symbol_code'] ?? '');
+        if ($code === 200 && ($w = weather_class($sym))) {
+            $cache = ['weather' => $w, 'symbol' => $sym, 'asOf' => $ts['time'] ?? gmdate('c'), 'fetchedAt' => $now, 'nextFetch' => $next, 'lastModified' => $headers['last-modified'] ?? null];
+        } elseif ($code === 304 && !empty($cache['weather'])) {
+            $cache['fetchedAt'] = $now; $cache['nextFetch'] = $next;
+        } else {
+            // 429/503/feil: vent minst 30 min (eller Retry-After) før neste forsøk
+            $cache['nextFetch'] = max($now + 1800, $now + (int)($headers['retry-after'] ?? 0));
+        }
+        $pdo->prepare("INSERT OR REPLACE INTO meta (k, v) VALUES ('weather', ?)")->execute([json_encode($cache)]);
+    }
+    $pdo->exec('COMMIT');
+    if (empty($cache['weather']) || $now - (int)($cache['fetchedAt'] ?? 0) > 3 * 3600) fail('Værvarselet er ikke tilgjengelig', 503);
+    return ['weather' => $cache['weather'], 'symbol' => $cache['symbol'], 'asOf' => $cache['asOf'], 'fetchedAt' => (int)$cache['fetchedAt'],
+        'validUntil' => (int)$cache['fetchedAt'] + 3 * 3600, 'source' => 'MET-varsel', 'attribution' => 'MET Norway (Locationforecast 2.0, avledet spillvær)'];
+}
+
 // ---------- Kontoer og økter (V8 A3) ----------
 // Hver innlogging får en egen økt, så flere enheter kan være pålogget samtidig. Bare en hash av tokenet lagres.
 // Gamle tokens i users.token godtas én gang til og flyttes inn som økt.
@@ -529,6 +572,14 @@ function clean_act($raw): array {
 $action = param('action', '');
 try {
 switch ($action) {
+
+case 'weather': {
+    // V8 B2: Trondheim-vær fra MET Norway Locationforecast 2.0 (korttidsvarsel, ikke observasjon), delt cache for alle
+    // spillere. Hentes høyst hver 30. min (eller når Expires/Retry-After tillater), med If-Modified-Since. Ingen posisjon
+    // fra spilleren. Verdier eldre enn 3 timer gis ikke ut (klienten bruker da simulert vær).
+    header('Cache-Control: public, max-age=300');
+    out(weather_now());
+}
 
 case 'register': {
     $user = trim((string)param('username', ''));

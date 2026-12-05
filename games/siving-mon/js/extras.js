@@ -360,10 +360,15 @@ function tiskStep(from, to) {
   const dir = (i - j + n) % n === 1 ? 1 : (j - i + n) % n === 1 ? -1 : 0;
   if (!dir) return resetTisk();
   let p = s.tiskProgress;
-  if (!p || p.last !== j || p.dir !== dir) p = { last: j, dir, count: 0, start: j };
+  if (!p || p.last !== j || p.dir !== dir) p = { last: j, dir, count: 0, start: j, follower: (typeof followerMon === 'function' && followerMon()?.uid) || null };
   p.last = i; p.count++; s.tiskProgress = p;
   if (p.count === n && i === p.start) {
     resetTisk();
+    // V8 B1: Luris (og andre med tisk_lap-regel) som var følgesvenn hele runden, kan utvikle seg. Uavhengig av prestasjonen.
+    const fm = typeof followerMon === 'function' ? followerMon() : null;
+    if (fm && typeof markEvolution === 'function' && markEvolution(fm, 'tisk_lap', evoContext({ validLap: true, skin: s.skinId, followerUid: p.follower, sameFollower: fm.uid === p.follower }))) {
+      setTimeout(() => withBusy(() => offerEvolution(fm, t => UI.say(t))), 600);
+    }
     unlockAchievement('tisk').then(ok => {
       if (!ok) return;
       // Første runde: medlemskap og ventende gratulasjonsscene lagres sammen med prestasjonen (v8Tick spiller den når spillet er ledig)

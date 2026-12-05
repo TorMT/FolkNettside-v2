@@ -228,6 +228,26 @@ forteller av og til hvor du bør gå videre (`veiHint()`), sørover over sundet 
   - `v10_stolavs_03` er flyttet ett hakk, fra [15,44] til [16,45], på grunn av en konflikt med live-kartet.
   - Ikke gjort: breddekravene. `V10_TERRAIN.audit` gir fortsatt avvik på alle 10 målte strekninger; det krever at bygg flyttes.
 
+## Utvikling, vær og møter (V8 B)
+- **Ett utviklingssystem** (`js/evolution.js`): alle 52 regler fra V7/V8. `evaluateEvolution(mon, event, ctx)` kalles ved:
+  - level-opp, med vær, tid og sted akkurat da
+  - endret vennskap
+  - bruk av gjenstand (Presisjonsgir, selges i Smørekoppen)
+  - bekreftet bytte, enten mottatt uid med trade-ID fra serveren eller mottatt via synk
+  - TISK-runde med samme følgesvenn hele runden
+  - åpning av laget (vanlige level-regler)
+- **Aldri tvang:** kvalifisering lagres i `mon.pendingEvolution`. «Ikke nå» beholder den, og ✨ Utvikle står i laget. Gjenstanden brukes først når utviklingen faktisk skjer. Et besvimt monster forblir besvimt.
+- **Unntak:** brygge-minispill og praksisplasser finnes ikke ennå. De to reglene (201, 806) bruker artens vanlige level til systemene finnes.
+- **Vær** (`js/weather.js` og `sivingmon.php?action=weather`):
+  - MET-korttidsvarsel for Trondheim (63.43, 10.40) med felles servercache: maks hvert 30. minutt, If-Modified-Since, Expires/Retry-After.
+  - Uten fersk verdi (maks 3 timer) brukes deterministisk simulert vær per halvtime, merket «simulert».
+  - Dag 06–20, natt 20–06 (Oslo-tid). Været vises øverst i menyen.
+- **Møter:** én pipeline (`rollEncounter` → `encounterRows`) for gress, vann, fiske og V9-tabeller.
+  - Arter med spesialutvikling finnes aldri vilt.
+  - Vær- og tidsarter finnes bare når vilkåret er oppfylt (f.eks. Dypglo i nattregn/-tåke, Brennmanet i regn, Fotonis på klar dag).
+  - Tillegg fra `encounter_additions` er med.
+  - Tom liste gir intet møte.
+
 ## Menyer, chat og spillere
 
 På PC (mus og bred skjerm) legger panelene seg som vinduer over spillet: menyen er en smal liste til høyre, kart og

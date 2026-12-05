@@ -27,6 +27,7 @@ function addFriend(mon, delta, onceId) {
   if (onceId) { const k = mon.uid + ':' + onceId; if (once[k]) return 0; once[k] = 1; }
   const before = mon.friendship;
   mon.friendship = clampFriend(before + delta);
+  if (mon.friendship !== before && typeof markEvolution === 'function' && game.save.party.includes(mon)) markEvolution(mon, 'friendship', evoContext());
   return mon.friendship - before;
 }
 function friendLedger(mon) {

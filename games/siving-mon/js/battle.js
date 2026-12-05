@@ -68,25 +68,24 @@ async function gainXp(mon, amount, say) {
     if (typeof addFriend === 'function' && game.save?.party.includes(mon)) addFriend(mon, FR.gains.level);
     await say(`${monName(mon)} gikk opp til level ${mon.level}!`);
     for (const [lv, id] of SPECIES[mon.species].learn) if (lv === mon.level) await offerMove(mon, id, say);
+    if (typeof markEvolution === 'function') markEvolution(mon, 'level', evoContext({ levelIncreased: true }));   // vær, sted og tid ved selve level-opp
   }
 }
 async function evolve(mon, to, say) {
   const from = monName(mon), oldSp = SPECIES[mon.species], ratio = mon.hp / maxHp(mon);
   await animateEvolution(mon.species, to);
   mon.species = to;
-  mon.hp = Math.max(1, Math.round(ratio * maxHp(mon)));
+  mon.hp = mon.hp > 0 ? Math.max(1, Math.round(ratio * maxHp(mon))) : 0;   // besvimt forblir besvimt
   await say(`Hva?! ${from} utvikler seg... til ${SPECIES[to].name}!`);
   game.markCaught(to);
   const known = new Set(oldSp.learn.filter(([l]) => l <= mon.level).map(([, id]) => id));
   for (const [lv, id] of SPECIES[to].learn) if (lv <= mon.level && !known.has(id)) await offerMove(mon, id, say);
 }
+// V8 B1: alle utviklinger går gjennom evaluateEvolution (js/evolution.js). Her: vanlige level-regler som allerede er
+// oppfylt, og tilbud om det som venter.
 async function checkEvolution(mon, say) {
-  const evo = SPECIES[mon.species].evo;
-  if (evo && mon.level >= evo[0] && mon.hp > 0) {
-    if (await UI.choose(`${monName(mon)} er klar til å utvikle seg! La det skje?`, ['Ja', 'Ikke nå']) !== 0) return false;
-    await evolve(mon, evo[1], say); return true;
-  }
-  return false;
+  markEvolution(mon, 'check', evoContext());
+  return offerEvolution(mon, say);
 }
 
 // ---------- Grafikk (pakkens V5-animasjoner; tegnes alltid med nærmeste nabo) ----------

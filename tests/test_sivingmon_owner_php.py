@@ -203,5 +203,18 @@ class SivingMonOwnershipTests(unittest.TestCase):
         self.assertEqual(r.get("id"), d["id"])
 
 
+    def test_6_weather(self):
+        # Uten nett i testmiljøet gir serveren 503 (klienten bruker simulert vær); med nett et gyldig MET-svar.
+        r = self.call("weather")
+        if r.get("_status") == 503:
+            con = sqlite3.connect(self.db)
+            cache = json.loads(con.execute("SELECT v FROM meta WHERE k = 'weather'").fetchone()[0])
+            con.close()
+            self.assertGreaterEqual(cache["nextFetch"], int(time.time()) + 1700, "venter minst 30 min før neste forsøk")
+        else:
+            self.assertIn(r["weather"], {"clear", "cloudy", "rain", "fog", "snow", "sleet", "thunder"})
+            self.assertEqual(r["source"], "MET-varsel")
+
+
 if __name__ == "__main__":
     unittest.main()

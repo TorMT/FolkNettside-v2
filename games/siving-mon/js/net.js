@@ -325,7 +325,10 @@ const HUB_TABS = {
     tb.querySelector('[data-new]').onclick = () => close({ run: () => newTradeOffer('') });
     tb.querySelectorAll('[data-accept]').forEach(b => b.onclick = () => close({ run: async () => {
       const pick = await pickMonPanel('Hvilken gir du i bytte?'); if (!pick) return;
-      await tradeCall('trade_accept', { id: +b.dataset.accept, mon: pick }); Sound.sfx('capture'); toast('Byttet er gjennomført!', 'accent');
+      const r = await tradeCall('trade_accept', { id: +b.dataset.accept, mon: pick }); Sound.sfx('capture'); toast('Byttet er gjennomført!', 'accent');
+      // V8 B1: byttet er bekreftet av serveren (trade-ID); bytteutvikling knyttes til akkurat det mottatte monsteret
+      const got = r && [...game.save.party, ...game.save.box].find(m => m.uid === r.received);
+      if (got && markEvolution(got, 'trade', evoContext({ confirmed: true, receivedUid: got.uid, tradeId: r.tradeId }))) await withBusy(() => offerEvolution(got, t => UI.say(t)));
     } }));
     tb.querySelectorAll('[data-cancel]').forEach(b => b.onclick = () => close({ run: async () => { await tradeCall('trade_cancel', { id: +b.dataset.cancel }); toast('Tilbudet er trukket tilbake.'); } }));
   },
