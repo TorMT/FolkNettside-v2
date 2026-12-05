@@ -451,29 +451,8 @@ interior('bathus', 'Båthuset', 'mannhullet', [
 }), { exit: 'bathus' });
 
 // Hav-prøven: sluser. Spaken ved hver sluse tømmer den (vannet blir gangbart), men fyller den neste.
-interior('havbasseng', 'Havbassenget', 'mannhullet', [
-  // Hav-prøven: tre sluser i serie mellom hallen og prøvelederen. Slusene har ulik størrelse (3, 2 og 4 enheter) og starter
-  // med 3, 2 og 1 enhet vann. Spak n slipper så mye vann fra sluse n videre til neste som det er plass til (sluse 3 renner
-  // ut i fjorden). En port åpner seg bare når slusa er helt tom, så rekkefølgen må planlegges. Logikk: js/data/gym-puzzles.js.
-  '###############',
-  '#.....#.#.#..B#',
-  '#.....1.2.3...#',
-  '#.....#.#.#...#',
-  '#a.b.c#.#.#...#',
-  '#.....#.#.#...#',
-  '#.H..R#.#.#...#',
-  '###D###########',
-], m => ({
-  a: (x, y) => { m.thing(x, y, { talk: 'basseng_spak', n: 1, gymLever: 'basseng', glyph: '1' }); },
-  b: (x, y) => { m.thing(x, y, { talk: 'basseng_spak', n: 2, gymLever: 'basseng', glyph: '2' }); },
-  c: (x, y) => { m.thing(x, y, { talk: 'basseng_spak', n: 3, gymLever: 'basseng', glyph: '3' }); },
-  R: (x, y) => { m.thing(x, y, { talk: 'basseng_fyll', color: '#0e7490', glyph: '↺' }); },
-  H: (x, y) => { m.sign(x, y, 'Hav-prøven: Tøm slusene så modellskipet kommer fram. Hver spak slipper vann videre til neste sluse, men bare så mye som det er plass til der. Sluse 3 renner ut i fjorden. Hjulet fyller alt på nytt.'); },
-  1: (x, y) => { m.gate(x, y, { lock: 1, open: S => S.lvl(1) === 0, text: 'Sluse 1 har fortsatt vann i seg.' }); },
-  2: (x, y) => { m.gate(x, y, { lock: 2, open: S => S.lvl(2) === 0, text: 'Sluse 2 har fortsatt vann i seg.' }); },
-  3: (x, y) => { m.gate(x, y, { lock: 3, open: S => S.lvl(3) === 0, text: 'Sluse 3 har fortsatt vann i seg.' }); },
-  B: (x, y) => { m.npc(x, y, { trainer: 'gym1', dir: 'left', color: '#0ea5e9' }); },
-}), { exit: 'havbasseng' });
+// havbasseng: det store prøverommet defineres i js/data/gym-maps.js
+
 
 // ---- Tyholttårnet ----
 interior('tarnet', 'Tyholttårnet', 'mannhullet', [
@@ -635,26 +614,8 @@ interior('broderskabet', 'Broderskabet', 'samfundet', [
 
 // ---- HC ----
 // Kjemi-prøven (prosesskontroll): tre ventiler må stå i riktig kombinasjon (hint på tavla).
-interior('hc_lab', 'Hovedlaboratoriet', 'hc', [
-  // Kjemi-prøven: fire ventiler med regler for rekkefølgen. Lufting (D) før syre (A), base (C) bare når syra står på,
-  // og kjølevannet (B) stengt når nøytraliseringen starter. Brytes en regel, går reaktoren i nødstopp og alt stenges.
-  '###############',
-  '#....#B#......#',
-  '#....#g#......#',
-  '#.............#',
-  '#..0.3.1...2..#',
-  '#.............#',
-  '#.H...........#',
-  '#######D#######',
-], m => ({
-  0: (x, y) => { m.thing(x, y, { talk: 'hc_ventil', group: 'v0', gymLever: 'hc', label: 'A (syre)', glyph: 'A' }); },
-  1: (x, y) => { m.thing(x, y, { talk: 'hc_ventil', group: 'v1', gymLever: 'hc', label: 'B (kjølevann)', glyph: 'B' }); },
-  2: (x, y) => { m.thing(x, y, { talk: 'hc_ventil', group: 'v2', gymLever: 'hc', label: 'C (base)', glyph: 'C' }); },
-  3: (x, y) => { m.thing(x, y, { talk: 'hc_ventil', group: 'v3', gymLever: 'hc', label: 'D (lufting)', glyph: 'D' }); },
-  g: (x, y) => { m.gate(x, y, { lamps: ['v0', 'v1', 'v2', 'v3'], reactor: true, open: S => S.sw('v0') && !S.sw('v1') && S.sw('v2') && S.sw('v3'), text: 'Reaktordøra er låst. Lampene over døra viser hvilke ventiler som står åpne.', color: '#7e22ce' }); },
-  H: (x, y) => { m.sign(x, y, 'Prosessinstruks: 1) Lufting (D) må være åpen før syre (A). 2) Base (C) tilsettes bare i syre. 3) Kjølevann (B) skal være stengt når nøytraliseringen starter. Feil gir nødstopp.'); },
-  B: (x, y) => { m.npc(x, y, { trainer: 'gym2', dir: 'down', color: '#7e22ce' }); },
-}), { exit: 'hc_lab' });
+// hc_lab: det store prøverommet defineres i js/data/gym-maps.js
+
 interior('hc_kjeller', 'Kjelleren i Kjemiblokka', 'hc', [
   '##############',
   '#k.k..A..k.k.#',
@@ -699,55 +660,13 @@ interior('verksted', 'Verkstedhallen', 'smorekoppen', [
   T: (x, y) => { m.thing(x, y, { talk: 'tegninger', color: '#e2e8f0', glyph: '▤' }); },
 }), { exit: 'verksted', zone: 'smorekoppen', zoneTilesOnly: true });
 // Stål-prøven: sett inn tre tannhjul i drivverket
-interior('smor_gym', 'Maskinhallen', 'smorekoppen', [
-  // Stål-prøven: et drivverk med tre aksler. Fire tannhjul (12, 24, 36 og 48 tenner) ligger i hallen. Utgående aksel skal gå
-  // fire ganger saktere enn motoren, så utvekslingen (siste / første) må bli 4:1. Det midterste hjulet endrer ikke utvekslingen.
-  '###############',
-  '#.....#B#.....#',
-  '#.....#g#.....#',
-  '#.t...123...t.#',
-  '#.............#',
-  '#.S.t.....t...#',
-  '#######D#######',
-], m => {
-  let n = 0;
-  const teeth = [36, 12, 48, 24];
-  return {
-    t: (x, y) => { m.thing(x, y, { talk: 'smor_hjul', teeth: teeth[n++], gearPickup: true }); },
-    1: (x, y) => { m.thing(x, y, { talk: 'smor_aksel', axle: 0, gearSlot: true }); return 'f'; },
-    2: (x, y) => { m.thing(x, y, { talk: 'smor_aksel', axle: 1, gearSlot: true }); return 'f'; },
-    3: (x, y) => { m.thing(x, y, { talk: 'smor_aksel', axle: 2, gearSlot: true }); return 'f'; },
-    g: (x, y) => { m.gate(x, y, { open: S => S.gearsOk(), text: 'Porten drives av drivverket. Utgående aksel må gå fire ganger saktere enn motoren.', color: '#475569' }); },
-    S: (x, y) => { m.sign(x, y, 'Stål-prøven: Motoren driver aksel 1, porten henger på aksel 3. Porten må gå fire ganger saktere enn motoren. Finn tannhjulene i hallen.'); },
-    B: (x, y) => { m.npc(x, y, { trainer: 'gym3', dir: 'down', color: '#475569' }); },
-  };
-}, { exit: 'smor_gym' });
+// smor_gym: det store prøverommet defineres i js/data/gym-maps.js
+
 
 // ---- Omega ----
 // Strøm-prøven: lampe 1 = A OG B (serie), lampe 2 = C ELLER D (parallell). E er en kortslutning som må være av.
-interior('omega_gym', 'Gamle Elektro', 'omega', [
-  // Strøm-prøven: strømskinner. Går du inn på en skinne, blir du ført med i pilens retning til skinna tar slutt eller
-  // noe står i veien. Bryter A snur alle skinnene i krets A (^ v < >), bryter B alle i krets B (n u { }).
-  // Kartet er laget med en løser: minst 19 handlinger, og begge bryterne må brukes.
-  '###############',
-  '#H....#K#.....#',
-  '#..v<^<.>..>.^#',
-  '#v##}{v>n>.^}}#',
-  '#..u.uu.<^}n}n#',
-  '#<^^>}.{><n#}^#',
-  '#.a.........b.#',
-  '#######D#######',
-], m => {
-  const belt = (group, dir) => (x, y) => { m.objects[x + ',' + y] = { x, y, type: 'belt', group, dir }; return 'f'; };
-  return {
-    '^': belt('A', 'up'), v: belt('A', 'down'), '<': belt('A', 'left'), '>': belt('A', 'right'),
-    n: belt('B', 'up'), u: belt('B', 'down'), '{': belt('B', 'left'), '}': belt('B', 'right'),
-    a: (x, y) => { m.thing(x, y, { talk: 'omega_krets', group: 'A', gymLever: 'omega', glyph: 'A' }); },
-    b: (x, y) => { m.thing(x, y, { talk: 'omega_krets', group: 'B', gymLever: 'omega', glyph: 'B' }); },
-    H: (x, y) => { m.sign(x, y, 'Strøm-prøven: Strømskinnene fører deg med seg. Bryter A snur skinnene i krets A, bryter B dem i krets B. Finn veien til Kraftmesteren.'); },
-    K: (x, y) => { m.npc(x, y, { trainer: 'gym4', dir: 'down', sight: false, color: '#ca8a04' }); },
-  };
-}, { exit: 'omega_gym' });
+// omega_gym: det store prøverommet defineres i js/data/gym-maps.js
+
 
 // ---- Berg: gruva (oppdrag) ----
 interior('gruve1', 'Gruva – nivå 1', 'berg', [
@@ -806,76 +725,18 @@ interior('dypgruve', 'Den dype gruva', 'berg', [
 }), { zone: 'dypgruve', zoneTilesOnly: true });
 
 // Berg-prøven: dytt kassene (malmvogner) inn på sporsløyfene for å åpne porten. Mørkt.
-interior('berg_gym', 'Bergbygget', 'berg', [
-  // Berg-prøven: tre malmvogner skal dyttes opp på tre sporsløyfer (minst 18 dytt; sjekket med en løser).
-  // Spaken ved veggen setter vognene tilbake hvis en havner i et hjørne.
-  '###############',
-  '#cc#ccc#B#cc#c#',
-  '#ccccPc#g#cPcc#',
-  '#c#cOcccccOc#c#',
-  '#cccc#c#cc#ccc#',
-  '#cOcccc#ccccPc#',
-  '#ccSccccccccXc#',
-  '#######D#######',
-], m => ({
-  P: (x, y) => { m.plate(x, y, { group: 'malm' }); return 'c'; },
-  O: (x, y) => { m.crate(x, y); return 'c'; },
-  g: (x, y) => { m.gate(x, y, { open: S => S.platesDone('malm'), text: 'Porten åpnes når alle tre malmvognene står på sporsløyfene.', color: '#57534e' }); return 'c'; },
-  S: (x, y) => { m.sign(x, y, 'Berg-prøven: Dytt de tre malmvognene opp på de gule sporsløyfene. Vogner kan bare dyttes. Spaken ved østveggen setter dem tilbake.'); return 'c'; },
-  X: (x, y) => { m.thing(x, y, { talk: 'berg_reset', color: '#57534e', glyph: '↺' }); return 'c'; },
-  B: (x, y) => { m.npc(x, y, { trainer: 'gym5', dir: 'down', color: '#78350f' }); return 'c'; },
-  D: (x, y) => { m.warp(x, y, { to: OW, at: 'berg_gym' }); m.anchor('entry', x, y - 1); return 'c'; },
-}), { dark: true });
+// berg_gym: det store prøverommet defineres i js/data/gym-maps.js
+
 
 // ---- Aarhønen ----
 // Tre-prøven: hent bjelker og legg dem over gapene for å bygge en bro.
-interior('aar_gym', 'Trebyggeriet', 'aarhonen', [
-  // Tre-prøven: legg fem limtrebjelker over kløfta, og vend diagonalene så de danner trekanter (/\/\/ eller \/\/\).
-  // Lastvogna ved brohodet tester broa; porten på andre siden åpner seg først når testen går gjennom.
-  '###############',
-  '#j..jvvvvv..B.#',
-  '#.jT.vvvvv....#',
-  '#.j..12345g...#',
-  '#j...vvvvv....#',
-  '#..S.vvvvv....#',
-  '##D############',
-], m => {
-  let n = 0;
-  const gap = (x, y) => { m.slot(x, y, { item: 'bjelke', group: 'bro', truss: true, hint: 'Et gap i broen. Her trengs en limtrebjelke.', done: 'Bjelken ligger på plass. Trykk på den igjen for å vende diagonalen.' }); return 'f'; };
-  return {
-    j: (x, y) => { m.item(x, y, { item: 'bjelke', flag: 'gymbjelke_' + (n++) }); },
-    1: gap, 2: gap, 3: gap, 4: gap, 5: gap,
-    T: (x, y) => { m.thing(x, y, { talk: 'aar_lasttest', color: '#a16207', glyph: '⛟' }); },
-    g: (x, y) => { m.gate(x, y, { open: S => S.trussOk(), text: 'Bommen åpnes når lastvogna har kjørt trygt over broa.', color: '#65a30d' }); },
-    S: (x, y) => { m.sign(x, y, 'Tre-prøven: Legg fem bjelker over kløfta. Vend diagonalene så de danner trekanter, og kjør lastvogna over for å teste broa.'); },
-    B: (x, y) => { m.npc(x, y, { trainer: 'gym6', dir: 'down', color: '#16a34a' }); },
-  };
-}, { exit: 'aar_gym' });
+// aar_gym: det store prøverommet defineres i js/data/gym-maps.js
+
 
 // ---- Nabla ----
 // Fysikk-prøven (det teoretiske problemet): portaler og en tyngdekraftsspak som snur hvilke vegger som er «gulv».
-interior('nabla_gym', 'Realfagbygget', 'nabla', [
-  // Fysikk-prøven: tyngdekraften styres av spakene (L og M). Vegg b er gulv ved normal tyngde, vegg c ved snudd tyngde,
-  // kraftfeltet h slipper deg bare gjennom ved normal tyngde. Portalen (a ↔ f) får bare strøm når tyngden er snudd.
-  // Løsningen krever to vendinger (sjekket med en løser i testene); uten spakene kommer du ikke fram.
-  '#################',
-  '#...#....#...#B.#',
-  '#.a.#....#.f.#..#',
-  '#...b....c...h..#',
-  '#.L.#....#.M.#..#',
-  '#...#....#...#..#',
-  '#.S.#....#...#..#',
-  '########D########',
-], m => ({
-  a: (x, y) => { m.portal(x, y, { pair: 'A', powered: S => S.sw('grav') }); }, f: (x, y) => { m.portal(x, y, { pair: 'A', powered: S => S.sw('grav') }); },
-  L: (x, y) => { m.thing(x, y, { talk: 'nabla_grav', gymLever: 'nabla', toggle: 'grav', glyph: 'g' }); },
-  M: (x, y) => { m.thing(x, y, { talk: 'nabla_grav', gymLever: 'nabla', toggle: 'grav', glyph: 'g' }); },
-  b: (x, y) => { m.gate(x, y, { field: 'N', open: S => !S.sw('grav'), text: 'En vegg som bare er gulv når tyngdekraften er normal.', color: '#9d174d' }); },
-  c: (x, y) => { m.gate(x, y, { field: 'F', open: S => S.sw('grav'), text: 'En vegg som bare er gulv når tyngdekraften er snudd.', color: '#9d174d' }); },
-  h: (x, y) => { m.gate(x, y, { field: 'N', open: S => !S.sw('grav'), text: 'Kraftfeltet slipper deg bare gjennom ved normal tyngde.', color: '#9d174d' }); },
-  S: (x, y) => { m.sign(x, y, 'Fysikk-prøven: Spakene snur tyngdekraften i hele rommet. Noen vegger er gulv bare i én retning, og portalen får strøm bare når tyngden er snudd.'); },
-  B: (x, y) => { m.npc(x, y, { trainer: 'gym7', dir: 'down', color: '#ec4899' }); },
-}), { exit: 'nabla_gym' });
+// nabla_gym: det store prøverommet defineres i js/data/gym-maps.js
+
 interior('akselerator', 'Partikkelakseleratoren', 'nabla', [
   '##############',
   '#vvvvvvvvvvvv#',
@@ -907,23 +768,8 @@ interior('serverrom', 'Serverrommet', 'abakus', [
   S: (x, y) => { m.thing(x, y, { talk: 'serverlogg', color: '#0e7490', glyph: '▤' }); },
 }), { exit: 'serverrom' });
 // Data-prøven (debugging): start tjenestene i riktig avhengighetsrekkefølge (hint på skjermen)
-interior('abakus_gym', 'Datasalen', 'abakus', [
-  // Data-prøven: pakkeflyt. Gulvet i serverhallen er glatt som en datapakke på nettet: du glir til du treffer en ruter (k)
-  // eller en vegg. Ruten til Algoritmemesteren krever 14 trekk (laget med en løser). Feil vei? Gå tilbake til startflisene.
-  '###############',
-  '#kiiii#B#iiiii#',
-  '#iiiiiiiiiiiki#',
-  '#iiiiiiiikikii#',
-  '#iikiikiiiiiik#',
-  '#iiiikikiikiii#',
-  '#iiiiiS..kiiii#',
-  '#######D#######',
-], m => ({
-  i: (x, y) => { m.objects[x + ',' + y] = { x, y, type: 'ice' }; return 'f'; },
-  k: (x, y) => { m.thing(x, y, { talk: 'abakus_ruter', router: true }); return 'f'; },
-  S: (x, y) => { m.thing(x, y, { talk: 'debug_hint', color: '#0e7490', glyph: '▤' }); },
-  B: (x, y) => { m.npc(x, y, { trainer: 'gym8', dir: 'down', sight: false, color: '#0ea5e9' }); },
-}), { exit: 'abakus_gym' });
+// abakus_gym: det store prøverommet defineres i js/data/gym-maps.js
+
 interior('kjerne', 'Kjernen', 'abakus', [
   '############',
   '#kkkkKkkkkk#',

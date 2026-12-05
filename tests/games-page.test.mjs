@@ -27,7 +27,7 @@ test("Siving-Mon only accepts the exact NTNU endpoint or a localhost override",(
   assert.equal(endpoints.sivingMon.endpoint,"https://tormt.folk.ntnu.no/v2-api/sivingmon.php");
 });
 
-const GAME_FILES=["data/pack.js","data/campaign.js","rules.js","data/items.js","data/trainers.js","data/dialogue.js","data/sprites.js","world.js","data/maps.js","data/world-dress.js","data/story.js","data/gym-puzzles.js","camper.js"];
+const GAME_FILES=["data/pack.js","data/campaign.js","rules.js","data/items.js","data/trainers.js","data/dialogue.js","data/sprites.js","world.js","data/maps.js","data/gym-maps.js","data/world-dress.js","data/story.js","data/gym-puzzles.js","camper.js"];
 function loadGame(files=GAME_FILES){
   return import("node:vm").then(vm=>{
     const ctx={performance:{now:()=>0},game:{save:{medals:[],flags:{},party:[],bag:{},beaten:[]}}};vm.createContext(ctx);
@@ -114,7 +114,7 @@ test("Siving-Mon story is completable step by step and nothing is reachable too 
   const out=run(`(()=>{
     let solved=false;
     const solve=()=>{ const ms=id=>(WORLD_STATE.maps[id] ||= {sw:{},slots:{},crates:{},seq:{},cleared:{}});
-      Object.assign(ms('hc_lab').sw,{v0:true,v2:true,v3:true}); Object.assign(ms('havbasseng').seq,{lvl1:0,lvl2:0,lvl3:0}); Object.assign(ms('smor_gym').seq,{axle0:12,axle1:24,axle2:48}); ms('aar_gym').seq['truss:ok']=1; Object.assign(ms('omega_gym').sw,{A:true,B:true,C:true});
+      for(let b=0;b<3;b++){ for(let n=1;n<=3;n++) ms('havbasseng').seq['lvl'+b+'_'+n]=0; for(const v of ['v3','v0','v2']) ms('hc_lab').sw['b'+b+v]=true; Object.assign(ms('smor_gym').seq,{['axle'+b+'_0']:12,['axle'+b+'_1']:24,['axle'+b+'_2']:12*GYM_GEARS[b].ratio}); ms('aar_gym').seq['truss:ok'+b]=1; } Object.assign(ms('omega_gym').sw,{A:true,B:true,C:true});
       for(const id of ['smor_gym','aar_gym']) for(const o of Object.values(getMap(id).objects)) if(o.type==='slot') ms(id).slots[o.x+','+o.y]=true;
       for(const id of ['berg_gym','sluppen']){ const m=getMap(id); const plates=Object.values(m.objects).filter(o=>o.type==='plate'); m.crates.forEach((c,i)=>{ if(plates[i]) ms(id).crates[c.id]=plates[i].x+','+plates[i].y; }); }
       ms('abakus_gym').seq['dbg:done']=true; ms('serverrom').seq['srv:done']=true; };
@@ -126,11 +126,11 @@ test("Siving-Mon story is completable step by step and nothing is reachable too 
       const ok=(m,x,y)=>{ if(x<0||y<0||x>=m.w||y>=m.h) return false; const o=objAt(m,x,y); if(o&&objSolid(m,o)) return false;
         const t=TILES[m.tiles[y][x]]; if(t&&t.field) return WORLD_STATE.abilities.has(t.field); return walkable(m,x,y); };
       while(q.length){ const [id,x,y,tg]=q.pop(), k=id+':'+x+','+y+':'+tg; if(seen.has(k)) continue; seen.add(k);
-        const m=getMap(id), tog=Object.values(m.objects).find(t=>t.toggle); if(tog) (WORLD_STATE.maps[id] ||= {sw:{},slots:{},crates:{},seq:{},cleared:{}}).sw[tog.toggle]=!!tg;
+        const m=getMap(id), togs=[...new Set(Object.values(m.objects).filter(t=>t.toggle).map(t=>t.toggle))]; togs.forEach((t,i)=>{ (WORLD_STATE.maps[id] ||= {sw:{},slots:{},crates:{},seq:{},cleared:{}}).sw[t]=!!(tg>>i&1); });
         const o=objAt(m,x,y);
         if(o&&o.type==='warp'&&o.to&&!(o.cond&&!o.cond(stateHelpers(m)))&&!(getMap(o.to).needsLight&&!WORLD_STATE.abilities.has('lys'))){ const a=getMap(o.to).anchors[o.at]; q.push([o.to,a.x,a.y,0]); }
         if(o&&o.type==='portal'){ const p=Object.values(m.objects).find(p=>p.type==='portal'&&p.pair===o.pair&&p!==o); if(p) q.push([id,p.x,ok(m,p.x,p.y+1)?p.y+1:p.y-1,tg]); }
-        for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy, ob=objAt(m,nx,ny); if(ob) objs.add(ob.talk||ob.trainer||ob.event||ob.item); if(ob&&ob.toggle) q.push([id,x,y,tg?0:1]); if(ok(m,nx,ny)) q.push([id,nx,ny,tg]); }
+        for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy, ob=objAt(m,nx,ny); if(ob) objs.add(ob.talk||ob.trainer||ob.event||ob.item); if(ob&&ob.toggle) q.push([id,x,y,tg^(1<<togs.indexOf(ob.toggle))]); if(ok(m,nx,ny)) q.push([id,nx,ny,tg]); }
       }
       return objs;
     }
@@ -262,32 +262,33 @@ test("Siving-Mon world v2: stretched overworld with routes, town paths and safe 
   assert.deepEqual(mig.slice(0,3),[71,38,20]); assert.deepEqual(mig[3],[117,46]);   // 72 + 8 + 8 (sømmer ved 19 og 20) + 8 (41) + 10 (44) + 6 (46) + 6 (66)
 });
 
-test("Siving-Mon prøvegåter: slusene, ventilene, tannhjulene og fagverket har én løsning og stopper feil",async()=>{
+test("Siving-Mon prøvegåter: slusene, ventilene, tannhjulene og fagverket stopper feil og åpner ved riktig løsning",async()=>{
   const {run}=await loadGame();
   const out=run(`(async()=>{
     const fresh=id=>(WORLD_STATE.maps[id]={sw:{},slots:{},crates:{},seq:{},cleared:{}});
-    const said=[]; const G={say:async t=>said.push(t),yes:async()=>true,scene:async()=>{},choose:async()=>0};
-    const objs=(id,f)=>Object.values(getMap(id).objects).filter(f), shut=id=>objs(id,o=>o.type==='gate').map(o=>objSolid(getMap(id),o));
+    const said=[]; const G={say:async t=>said.push(t),yes:async()=>true,scene:async()=>{},choose:async()=>0,battle:async()=>'win'};
+    const objs=(id,f)=>Object.values(getMap(id).objects).filter(f), shut=(id,f=o=>o.type==='gate')=>objs(id,f).map(o=>objSolid(getMap(id),o));
     const r={};
-    // Hav: spak 1 er blokkert i starten, løsningen 3,2,1,2,1,3,2,3 tømmer alt
-    fresh('havbasseng'); const lev=n=>objs('havbasseng',o=>o.talk==='basseng_spak'&&o.n===n)[0];
-    r.havStart=shut('havbasseng'); await EVENTS.basseng_spak(G,lev(1)); r.havBlocked=/rikker seg ikke/.test(said.at(-1));
-    for(const n of [3,2,1,2,1,3,2,3]) await EVENTS.basseng_spak(G,lev(n)); r.hav=shut('havbasseng');
-    // HC: syre uten lufting gir nødstopp; D, A, C åpner døra
-    fresh('hc_lab'); const v=g=>objs('hc_lab',o=>o.group===g)[0];
-    await EVENTS.hc_ventil(G,v('v0')); r.hcStop=/NØDSTOPP/.test(said.at(-1));
-    for(const g of ['v3','v0','v2']) await EVENTS.hc_ventil(G,v(g)); r.hc=shut('hc_lab');
-    // Stål: 36-24-48 gir feil utveksling, 12-24-48 åpner
-    fresh('smor_gym'); const ms=WORLD_STATE.maps.smor_gym.seq; Object.assign(ms,{have12:1,have24:1,have36:1,have48:1,axle0:36,axle1:24,axle2:48});
-    r.smorWrong=shut('smor_gym'); ms.axle0=12; r.smor=shut('smor_gym');
-    // Tre: like diagonaler stopper vogna, vekslende diagonaler åpner bommen
-    fresh('aar_gym'); for(const x of [5,6,7,8,9]) WORLD_STATE.maps.aar_gym.slots[x+',3']=true;
-    await EVENTS.aar_lasttest(G); r.aarWrong=shut('aar_gym'); for(const x of [6,8]) await EVENTS.aar_vend(G,{x,y:3}); await EVENTS.aar_lasttest(G); r.aar=shut('aar_gym');
+    // Hav, blokk 1 (3 sluser 3/2/4): spak 1 er blokkert i starten, løsningen 2,1,2,1,3,2,3 tømmer alt
+    fresh('havbasseng'); const lev=n=>objs('havbasseng',o=>o.talk==='basseng_spak'&&o.sys===1&&o.n===n)[0];
+    r.havStart=shut('havbasseng',o=>o.type==='gate'&&o.sys===1); await EVENTS.basseng_spak(G,lev(1)); r.havBlocked=said.some(t=>/rikker seg ikke/.test(t));
+    for(const n of [2,1,2,1,3,2,3]) await EVENTS.basseng_spak(G,lev(n)); r.hav=shut('havbasseng',o=>o.type==='gate'&&o.sys===1);
+    // HC, blokk 3: syre uten lufting gir nødstopp; D, A, C åpner døra
+    fresh('hc_lab'); const v=g=>objs('hc_lab',o=>o.blk===2&&o.group===g)[0];
+    await EVENTS.hc_ventil(G,v('v0')); r.hcStop=said.some(t=>/NØDSTOPP/.test(t));
+    for(const g of ['v3','v0','v2']) await EVENTS.hc_ventil(G,v(g)); r.hc=shut('hc_lab',o=>o.type==='gate'&&o.reactor===2);
+    // Stål, blokk 3 (4:1): 36-24-48 er feil, 12-24-48 åpner
+    fresh('smor_gym'); const ms=WORLD_STATE.maps.smor_gym.seq; Object.assign(ms,{axle2_0:36,axle2_1:24,axle2_2:48});
+    const smorGate=()=>shut('smor_gym').filter((_, i)=>i===2); r.smorWrong=smorGate(); ms.axle2_0=12; r.smor=smorGate();
+    // Tre, blokk 1: like diagonaler stopper vogna, vekslende åpner bommen
+    fresh('aar_gym'); const L=objs('aar_gym',o=>o.talk==='aar_lasttest'&&o.blk===0)[0], y=objs('aar_gym',o=>o.truss&&o.x===L.xs[0])[0].y;
+    for(const x of L.xs) WORLD_STATE.maps.aar_gym.slots[x+','+y]=true;
+    await EVENTS.aar_lasttest(G,L); r.aarWrong=WORLD_STATE.maps.aar_gym.seq['truss:ok0']||0; await EVENTS.aar_vend(G,{x:L.xs[1],y,blk:0}); await EVENTS.aar_lasttest(G,L); r.aar=WORLD_STATE.maps.aar_gym.seq['truss:ok0']||0;
     return JSON.stringify(r);
   })()`);
   const r=JSON.parse(await out);
   assert.deepEqual(r.havStart,[true,true,true]); assert.equal(r.havBlocked,true); assert.deepEqual(r.hav,[false,false,false]);
   assert.equal(r.hcStop,true); assert.deepEqual(r.hc,[false]);
   assert.deepEqual(r.smorWrong,[true]); assert.deepEqual(r.smor,[false]);
-  assert.deepEqual(r.aarWrong,[true]); assert.deepEqual(r.aar,[false]);
+  assert.equal(r.aarWrong,0); assert.equal(r.aar,1);
 });

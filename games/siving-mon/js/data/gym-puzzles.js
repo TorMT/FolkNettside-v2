@@ -7,83 +7,97 @@ const gymSleep = ms => new Promise(r => (typeof setTimeout === 'function' ? setT
 const gymSfx = id => { if (typeof Sound !== 'undefined') Sound.sfx(id); };
 const gymSave = () => { if (typeof game !== 'undefined' && game.autosave) game.autosave(); };
 
+// Feil i en gåte: treneren i blokka (hvis du ikke har slått den ennå) kommer bort og utfordrer deg.
+async function gymMistake(G, mapId, blk) {
+  if (typeof gymTrainerId !== 'function') return;
+  const id = gymTrainerId(mapId, blk);
+  if (!TRAINERS[id] || game.save.beaten.includes(id)) return;
+  await G.say(`${TRAINERS[id].name}: «Der gikk det galt! Kom igjen, vis meg hva du kan!»`);
+  await G.battle(id);
+}
+
 // ---------- Hav-prøven: sluser med ulik størrelse ----------
-const BASSENG = { cap: [3, 2, 4], start: [3, 2, 1] };
-const bassengLvl = (ms, n) => (ms.seq['lvl' + n] ?? BASSENG.start[n - 1]);
-const GYM_ANIM = { basseng: null };
-const bassengTekst = ms => [1, 2, 3].map(n => `Sluse ${n}: ${bassengLvl(ms, n)}/${BASSENG.cap[n - 1]}`).join(' · ');
+const lockCfg = sys => (typeof GYM_LOCKS !== 'undefined' ? GYM_LOCKS[sys] : { cap: [3, 2, 4], start: [3, 2, 1] });
+const lockLvl = (ms, sys, n) => (ms.seq[`lvl${sys}_${n}`] ?? lockCfg(sys).start[n - 1]);
+const lockCount = sys => lockCfg(sys).cap.length;
+const GYM_ANIM = { basseng: {} };
+const bassengTekst = (ms, sys) => lockCfg(sys).cap.map((c, i) => `Sluse ${i + 1}: ${lockLvl(ms, sys, i + 1)}/${c}`).join(' · ');
 E.basseng_spak = async (G, o) => {
-  const ms = mapState('havbasseng'), n = o.n, have = bassengLvl(ms, n);
-  if (!have) return G.say(`Sluse ${n} er allerede tom. ${bassengTekst(ms)}`);
-  const room = n < 3 ? BASSENG.cap[n] - bassengLvl(ms, n + 1) : Infinity, move = Math.min(have, room);
+  const ms = mapState('havbasseng'), sys = o.sys || 0, n = o.n, N = lockCount(sys), have = lockLvl(ms, sys, n), cap = lockCfg(sys).cap;
+  const gateOf = k => Object.values(getMap('havbasseng').objects).find(g => g.type === 'gate' && g.sys === sys && g.lock === k);
+  if (!have) return G.say(`Sluse ${n} er allerede tom. ${bassengTekst(ms, sys)}`);
+  const room = n < N ? cap[n] - lockLvl(ms, sys, n + 1) : Infinity, move = Math.min(have, room);
   gymFx('havbasseng', o.x, o.y, 'pull', 500);
-  if (!move) { gymSfx('cancel'); gymFx('havbasseng', [0, 6, 8, 10][n], 2, 'splash', 600); return G.say(`Ventilen rikker seg ikke: sluse ${n + 1} er full. ${bassengTekst(ms)}`); }
-  const from = [1, 2, 3].map(k => bassengLvl(ms, k));
-  ms.seq['lvl' + n] = have - move; if (n < 3) ms.seq['lvl' + (n + 1)] = bassengLvl(ms, n + 1) + move;
-  GYM_ANIM.basseng = { from, to: [1, 2, 3].map(k => bassengLvl(ms, k)), t0: performance.now(), dur: 900 };
-  gymFx('havbasseng', [0, 6, 8, 10][n], 2, 'splash', 900); gymSfx('menu');
+  if (!move) { gymSfx('cancel'); const g = gateOf(n + 1); if (g) gymFx('havbasseng', g.x, g.y, 'splash', 600); await G.say(`Ventilen rikker seg ikke: sluse ${n + 1} er full. ${bassengTekst(ms, sys)}`); return gymMistake(G, 'havbasseng', sys); }
+  const from = [1, 2, 3].slice(0, N).map(k => lockLvl(ms, sys, k));
+  ms.seq[`lvl${sys}_${n}`] = have - move; if (n < N) ms.seq[`lvl${sys}_${n + 1}`] = lockLvl(ms, sys, n + 1) + move;
+  GYM_ANIM.basseng[sys] = { from, to: [1, 2, 3].slice(0, N).map(k => lockLvl(ms, sys, k)), t0: performance.now(), dur: 900 };
+  const g = gateOf(n); if (g) gymFx('havbasseng', g.x, g.y, 'splash', 900); gymSfx('menu');
   await gymSleep(700);
-  await G.say(`Klunk! ${move} enhet${move > 1 ? 'er' : ''} vann renner fra sluse ${n} ${n < 3 ? 'inn i sluse ' + (n + 1) : 'ut i fjorden'}${move < have ? ' (resten får ikke plass)' : ''}.`);
-  await G.say(bassengTekst(ms));
-  if ([1, 2, 3].every(k => !bassengLvl(ms, k))) { gymSfx('confirm'); for (const x of [6, 8, 10]) gymFx('havbasseng', x, 2, 'sparkle', 1400); await G.say('Alle slusene er tomme. Modellskipet glir fram, og veien til prøvelederen er åpen!'); }
+  await G.say(`Klunk! ${move} enhet${move > 1 ? 'er' : ''} vann renner fra sluse ${n} ${n < N ? 'inn i sluse ' + (n + 1) : 'ut i fjorden'}${move < have ? ' (resten får ikke plass)' : ''}.`);
+  await G.say(bassengTekst(ms, sys));
+  if ([1, 2, 3].slice(0, N).every(k => !lockLvl(ms, sys, k))) { gymSfx('confirm'); for (let k = 1; k <= N; k++) { const q = gateOf(k); if (q) gymFx('havbasseng', q.x, q.y, 'sparkle', 1400); } await G.say('Slusene er tomme. Veien videre er åpen!'); }
   gymSave();
 };
-E.basseng_fyll = async G => {
-  const ms = mapState('havbasseng');
-  if ([1, 2, 3].every(k => bassengLvl(ms, k) === BASSENG.start[k - 1])) return G.say('Slusene står allerede slik de startet.');
-  if (!await G.yes('Vil du sette alle slusene tilbake og begynne på nytt?')) return;
-  const from = [1, 2, 3].map(k => bassengLvl(ms, k));
-  for (const k of [1, 2, 3]) delete ms.seq['lvl' + k];
-  GYM_ANIM.basseng = { from, to: BASSENG.start.slice(), t0: performance.now(), dur: 900 };
+E.basseng_fyll = async (G, o) => {
+  const ms = mapState('havbasseng'), sys = o.sys || 0, N = lockCount(sys);
+  if ([1, 2, 3].slice(0, N).every(k => lockLvl(ms, sys, k) === lockCfg(sys).start[k - 1])) return G.say('Slusene står allerede slik de startet.');
+  if (!await G.yes('Vil du sette slusene her tilbake og begynne på nytt?')) return;
+  const from = [1, 2, 3].slice(0, N).map(k => lockLvl(ms, sys, k));
+  for (let k = 1; k <= N; k++) delete ms.seq[`lvl${sys}_${k}`];
+  GYM_ANIM.basseng[sys] = { from, to: lockCfg(sys).start.slice(), t0: performance.now(), dur: 900 };
   gymSfx('cancel'); await G.say('Hjulet knirker, og slusene fylles opp igjen.'); gymSave();
 };
 
-// ---------- Kjemi-prøven: ventiler med rekkefølgeregler ----------
+// ---------- Kjemi-prøven: ventiler med rekkefølgeregler (strengere for hver blokk) ----------
+const HC_VALVES = [['v3', 'v0'], ['v3', 'v0', 'v2'], ['v3', 'v0', 'v2', 'v1']];
+function hcDone(blk, on) { const vs = HC_VALVES[blk]; return vs.every(v => (v === 'v1' ? !on(v) : on(v))); }
 E.hc_ventil = async (G, o) => {
-  const sw = mapState('hc_lab').sw, g = o.group, opening = !sw[g];
-  const nodstopp = async why => { for (const k of ['v0', 'v1', 'v2', 'v3']) sw[k] = false; gymSfx('hit'); gymFx('hc_lab', 7, 2, 'steam', 1600); await gymSleep(400); await G.say(`NØDSTOPP! ${why} Alle ventilene stenges automatisk.`); gymSave(); };
+  const sw = mapState('hc_lab').sw, b = o.blk || 0, K = v => 'b' + b + v, g = o.group, opening = !sw[K(g)];
+  const gate = Object.values(getMap('hc_lab').objects).find(q => q.type === 'gate' && q.reactor === b);
+  const nodstopp = async why => { for (const v of HC_VALVES[b]) sw[K(v)] = false; gymSfx('hit'); if (gate) gymFx('hc_lab', gate.x, gate.y, 'steam', 1600); await gymSleep(400); await G.say(`NØDSTOPP! ${why} Ventilene her stenges automatisk.`); gymSave(); return gymMistake(G, 'hc_lab', b); };
   gymFx('hc_lab', o.x, o.y, 'pull', 500);
-  if (opening && g === 'v0' && !sw.v3) return nodstopp('Syre uten lufting ga overtrykk i reaktoren.');
-  if (opening && g === 'v2' && !sw.v0) return nodstopp('Base uten syre i reaktoren felte ut et salt som tettet røret.');
-  if (!opening && g === 'v3' && sw.v0) return nodstopp('Luftinga ble stengt mens syra sto på.');
-  sw[g] = opening; gymSfx('menu');
-  if ((g === 'v0' || g === 'v2') && opening && sw.v0 && sw.v2 && sw.v1) { sw[g] = false; return nodstopp('Kjølevannet sto på da nøytraliseringen startet, og reaksjonen stoppet opp.'); }
-  if (g === 'v1' && opening && sw.v0 && sw.v2) { sw[g] = false; return nodstopp('Kjølevann midt i nøytraliseringen stoppet reaksjonen.'); }
-  await G.say(`Ventil ${o.label}: ${sw[g] ? 'åpen' : 'stengt'}.`);
-  if (sw.v0 && !sw.v1 && sw.v2 && sw.v3) { gymSfx('confirm'); gymFx('hc_lab', 7, 2, 'sparkle', 1600); await G.say('Reaktoren bobler jevnt, og alle lampene står på grønt. Reaktordøra glir opp!'); }
+  if (opening && g === 'v0' && !sw[K('v3')]) return nodstopp('Syre uten lufting ga overtrykk i reaktoren.');
+  if (opening && g === 'v2' && !sw[K('v0')]) return nodstopp('Base uten syre i reaktoren felte ut et salt som tettet røret.');
+  if (!opening && g === 'v3' && sw[K('v0')]) return nodstopp('Luftinga ble stengt mens syra sto på.');
+  sw[K(g)] = opening; gymSfx('menu');
+  if ((g === 'v0' || g === 'v2') && opening && sw[K('v0')] && sw[K('v2')] && sw[K('v1')]) { sw[K(g)] = false; return nodstopp('Kjølevannet sto på da nøytraliseringen startet, og reaksjonen stoppet opp.'); }
+  if (g === 'v1' && opening && sw[K('v0')] && sw[K('v2')]) { sw[K(g)] = false; return nodstopp('Kjølevann midt i nøytraliseringen stoppet reaksjonen.'); }
+  await G.say(`Ventil ${o.label}: ${sw[K(g)] ? 'åpen' : 'stengt'}.`);
+  if (hcDone(b, v => sw[K(v)])) { gymSfx('confirm'); if (gate) gymFx('hc_lab', gate.x, gate.y, 'sparkle', 1600); await G.say('Reaktoren går jevnt, og reaktordøra glir opp!'); }
   gymSave();
 };
 
 // ---------- Stål-prøven: tannhjul med riktig utveksling ----------
 const smorMs = () => mapState('smor_gym');
-const smorHave = t => !!smorMs().seq['have' + t];
-const smorAxle = i => smorMs().seq['axle' + i] || 0;
-const smorFree = () => [12, 24, 36, 48].filter(t => smorHave(t) && ![0, 1, 2].some(i => smorAxle(i) === t));
-const smorRatio = () => smorAxle(2) / smorAxle(0);
+const smorKey = (b, k) => `${k}${b}_`;
+const smorHave = (b, t) => !!smorMs().seq[`have${b}_${t}`];
+const smorAxle = (b, i) => smorMs().seq[`axle${b}_${i}`] || 0;
+const smorFree = b => [12, 24, 36, 48].filter(t => smorHave(b, t) && ![0, 1, 2].some(i => smorAxle(b, i) === t));
 E.smor_hjul = async (G, o) => {
-  const ms = smorMs(); if (ms.seq['have' + o.teeth]) return;
-  ms.seq['have' + o.teeth] = 1; gymSfx('confirm'); gymFx('smor_gym', o.x, o.y, 'sparkle', 700);
+  const ms = smorMs(), b = o.blk || 0; if (ms.seq[`have${b}_${o.teeth}`]) return;
+  ms.seq[`have${b}_${o.teeth}`] = 1; gymSfx('confirm'); gymFx('smor_gym', o.x, o.y, 'sparkle', 700);
   await G.say(`Du fant et tannhjul med ${o.teeth} tenner.`); gymSave();
 };
 E.smor_aksel = async (G, o) => {
-  const ms = smorMs(), cur = smorAxle(o.axle), free = smorFree();
+  const ms = smorMs(), b = o.blk || 0, cur = smorAxle(b, o.axle), free = smorFree(b), want = typeof GYM_GEARS !== 'undefined' ? GYM_GEARS[b].ratio : 4;
   const name = ['Aksel 1 (motoren)', 'Aksel 2 (mellomhjul)', 'Aksel 3 (porten)'][o.axle];
   if (cur) {
     const i = await G.choose(`${name}: tannhjul med ${cur} tenner.`, ['Ta det av', ...free.map(t => `Bytt til ${t} tenner`), 'La det stå']);
-    if (i === 0) { ms.seq['axle' + o.axle] = 0; gymSfx('cancel'); }
-    else if (i > 0 && i <= free.length) { ms.seq['axle' + o.axle] = free[i - 1]; gymSfx('menu'); }
+    if (i === 0) { ms.seq[`axle${b}_${o.axle}`] = 0; gymSfx('cancel'); }
+    else if (i > 0 && i <= free.length) { ms.seq[`axle${b}_${o.axle}`] = free[i - 1]; gymSfx('menu'); }
     else return;
   } else {
-    if (!free.length) return G.say(`${name} er tom. Finn tannhjul i hallen.`);
+    if (!free.length) return G.say(`${name} er tom. Finn tannhjul i denne delen av hallen.`);
     const i = await G.choose(`${name}: hvilket tannhjul vil du sette på?`, [...free.map(t => `${t} tenner`), 'Avbryt']);
     if (i < 0 || i >= free.length) return;
-    ms.seq['axle' + o.axle] = free[i]; gymSfx('menu'); gymFx('smor_gym', o.x, o.y, 'dust', 500);
+    ms.seq[`axle${b}_${o.axle}`] = free[i]; gymSfx('menu'); gymFx('smor_gym', o.x, o.y, 'dust', 500);
   }
   gymSave();
-  if ([0, 1, 2].every(i => smorAxle(i))) {
-    const r = smorRatio();
-    if (r === 4) { gymSfx('confirm'); gymFx('smor_gym', 7, 2, 'sparkle', 1600); await G.say('Motoren starter. Utvekslingen er 4:1, og porten løfter seg sakte og stødig!'); }
-    else await G.say(`Motoren starter, men utvekslingen er ${r >= 1 ? r.toFixed(r % 1 ? 1 : 0).replace('.', ',') + ':1' : '1:' + (1 / r).toFixed(0)}. Porten må gå fire ganger saktere enn motoren.`);
+  if ([0, 1, 2].every(i => smorAxle(b, i))) {
+    const r = smorAxle(b, 2) / smorAxle(b, 0);
+    if (r === want) { gymSfx('confirm'); gymFx('smor_gym', o.x + 2 - o.axle, o.y, 'sparkle', 1600); await G.say(`Motoren starter. Utvekslingen er ${want}:1, og porten løfter seg!`); }
+    else { await G.say(`Motoren starter, men utvekslingen er ${r >= 1 ? String(Math.round(r * 10) / 10).replace('.', ',') + ':1' : '1:' + Math.round(1 / r)}. Porten skal gå ${want} ganger saktere enn motoren.`); return gymMistake(G, 'smor_gym', b); }
   }
 };
 
@@ -108,43 +122,45 @@ function gymForce(m, x, y, dir) {
   return walkable(m, x + dx, y + dy) ? d : null;
 }
 
-// ---------- Berg-prøven: tilbakestill vognene ----------
-E.berg_reset = async G => {
-  const ms = mapState('berg_gym');
-  if (!Object.keys(ms.crates).length) return G.say('Vognene står allerede der de startet.');
-  if (!await G.yes('Vil du sette malmvognene tilbake til start?')) return;
-  ms.crates = {}; gymSfx('cancel'); gymFx('berg_gym', 12, 6, 'dust', 800); await G.say('Det klirrer i skinnene, og vognene ruller tilbake.'); gymSave();
+// ---------- Berg-prøven: tilbakestill vognene i én blokk ----------
+E.berg_reset = async (G, o) => {
+  const ms = mapState('berg_gym'), m = getMap('berg_gym'), blk = o.blk || 0, ids = m.crates.filter(c => (c.blk || 0) === blk).map(c => c.id);
+  if (!ids.some(id => ms.crates[id])) return G.say('Vognene her står allerede der de startet.');
+  if (!await G.yes('Vil du sette malmvognene her tilbake til start?')) return;
+  for (const id of ids) delete ms.crates[id];
+  gymSfx('cancel'); gymFx('berg_gym', o.x, o.y, 'dust', 800); await G.say('Det klirrer i skinnene, og vognene ruller tilbake.'); gymSave();
+  return gymMistake(G, 'berg_gym', blk);
 };
 
 // ---------- Tre-prøven: fagverk med diagonaler og lasttest ----------
-const AAR_SLOTS = [5, 6, 7, 8, 9];
 const aarDiag = (ms, x) => ms.seq['diag' + x] || 0;   // 0 = «/», 1 = «\»
 E.aar_vend = async (G, o) => {
-  const ms = mapState('aar_gym'); ms.seq['diag' + o.x] = aarDiag(ms, o.x) ? 0 : 1; delete ms.seq['truss:ok'];
+  const ms = mapState('aar_gym'); ms.seq['diag' + o.x] = aarDiag(ms, o.x) ? 0 : 1; delete ms.seq['truss:ok' + (o.blk || 0)];
   gymSfx('menu'); gymFx('aar_gym', o.x, o.y, 'dust', 400);
   await G.say(`Diagonalen peker nå ${aarDiag(ms, o.x) ? '«\\»' : '«/»'}.`); gymSave();
 };
-E.aar_lasttest = async G => {
-  const ms = mapState('aar_gym'), m = getMap('aar_gym'), y = 3;
-  if (!AAR_SLOTS.every(x => ms.slots[x + ',' + y])) return G.say('Lastvogna står klar, men broa er ikke ferdig. Legg bjelker over alle gapene først.');
+E.aar_lasttest = async (G, o) => {
+  const ms = mapState('aar_gym'), xs = o.xs || [5, 6, 7, 8, 9], blk = o.blk || 0, y = Object.values(getMap('aar_gym').objects).find(q => q.truss && q.x === xs[0]).y;
+  if (!xs.every(x => ms.slots[x + ',' + y])) return G.say('Lastvogna står klar, men broa er ikke ferdig. Legg bjelker over alle gapene først.');
   if (!await G.yes('Kjøre lastvogna over broa?')) return;
-  const bad = AAR_SLOTS.findIndex((x, i) => i > 0 && aarDiag(ms, x) === aarDiag(ms, AAR_SLOTS[i - 1]));
-  const stop = bad < 0 ? AAR_SLOTS.length : bad;
-  gymFx('aar_gym', 4, y, 'cart', 400 + 450 * stop); GYM_FX[GYM_FX.length - 1].stop = stop; gymSfx('menu');
+  const bad = xs.findIndex((x, i) => i > 0 && aarDiag(ms, x) === aarDiag(ms, xs[i - 1]));
+  const stop = bad < 0 ? xs.length : bad;
+  gymFx('aar_gym', xs[0] - 1, y, 'cart', 400 + 450 * stop); Object.assign(GYM_FX[GYM_FX.length - 1], { stop, x0: xs[0] - 1 }); gymSfx('menu');
   await gymSleep(400 + 450 * stop);
   if (bad >= 0) {
-    gymFx('aar_gym', AAR_SLOTS[bad], y, 'shake', 900); gymSfx('hit'); await gymSleep(500);
-    return G.say(`Broa vrir seg ved bjelke ${bad + 1}: to diagonaler peker samme vei, så det blir ingen trekant der. Vogna ruller tilbake.`);
+    gymFx('aar_gym', xs[bad], y, 'shake', 900); gymSfx('hit'); await gymSleep(500);
+    await G.say(`Broa vrir seg ved bjelke ${bad + 1}: to diagonaler peker samme vei, så det blir ingen trekant der. Vogna ruller tilbake.`);
+    return gymMistake(G, 'aar_gym', blk);
   }
-  ms.seq['truss:ok'] = 1; gymSfx('confirm'); gymFx('aar_gym', 10, y, 'sparkle', 1600);
+  ms.seq['truss:ok' + blk] = 1; gymSfx('confirm'); gymFx('aar_gym', xs[xs.length - 1] + 1, y, 'sparkle', 1600);
   await G.say('Vogna kommer trygt over! Trekantene fører lasten ned i fundamentet, og bommen åpner seg.'); gymSave();
 };
 
 // ---------- Fysikk-prøven: tyngdekraft ----------
 E.nabla_grav = async (G, o) => {
-  const sw = mapState('nabla_gym').sw; sw.grav = !sw.grav;
+  const sw = mapState('nabla_gym').sw, k = o.toggle || 'grav'; sw[k] = !sw[k]; const on = sw[k];
   gymSfx('menu'); gymFx('nabla_gym', o.x, o.y, 'swirl', 1200);
-  await G.say(sw.grav ? 'Tyngdekraften snur! Det som var tak, er nå gulv, og portalen lyser opp.' : 'Tyngdekraften er normal igjen. Portalen slukner.'); gymSave();
+  await G.say(on ? 'Tyngdekraften snur! Det som var tak, er nå gulv, og portalen lyser opp.' : 'Tyngdekraften er normal igjen. Portalen slukner.'); gymSave();
 };
 
 // ---------- Data-prøven: logger med avhengigheter ----------
@@ -156,21 +172,20 @@ if (typeof D !== 'undefined' && D.omega_trial) D.omega_trial.intro = [['Kraftmes
 const gymBaseHelpers = stateHelpers;
 stateHelpers = function (m) {
   const h = gymBaseHelpers(m), ms = mapState(m.id);
-  h.lvl = n => bassengLvl(ms, n);
-  h.gearsOk = () => m.id === 'smor_gym' && [0, 1, 2].every(i => ms.seq['axle' + i]) && ms.seq.axle2 / ms.seq.axle0 === 4;
-  h.trussOk = () => !!ms.seq['truss:ok'];
-  h.has = t => !!ms.seq['have' + t];
+  h.lvl2 = (sys, n) => lockLvl(ms, sys, n);
+  h.gearsOk2 = b => [0, 1, 2].every(i => ms.seq[`axle${b}_${i}`]) && ms.seq[`axle${b}_2`] / ms.seq[`axle${b}_0`] === (typeof GYM_GEARS !== 'undefined' ? GYM_GEARS[b].ratio : 4);
+  h.trussOk2 = b => !!ms.seq['truss:ok' + b];
   return h;
 };
 // Tannhjul i hallen forsvinner når de er plukket; aksler blir gangbare med hjul på (som de gamle sporene)
 const gymBaseSolid = objSolid;
 objSolid = function (m, o) {
-  if (o.gearSlot) return !mapState(m.id).seq['axle' + o.axle];
+  if (o.gearSlot) return !mapState(m.id).seq[`axle${o.blk || 0}_${o.axle}`];
   return gymBaseSolid(m, o);
 };
 const gymBaseVisible = visible;
 visible = function (m, o) {
-  if (o.gearPickup && mapState(m.id).seq['have' + o.teeth]) return false;
+  if (o.gearPickup && mapState(m.id).seq[`have${o.blk || 0}_${o.teeth}`]) return false;
   return gymBaseVisible(m, o);
 };
 
@@ -191,13 +206,13 @@ drawObject = function (ctx, m, o, px, py, ms, t) {
   else handled = false;
   if (!handled) gymBaseDraw(ctx, m, o, px, py, ms, t);
   if (o.truss && ms.slots[o.x + ',' + o.y]) drawTruss(ctx, o, px, py, ms);
-  if (o.reactor) drawReactor(ctx, o, px, py, ms, now);
+  if (o.reactor !== undefined) drawReactor(ctx, o, px, py, ms, now);
   for (let i = GYM_FX.length - 1; i >= 0; i--) {
     const f = GYM_FX[i], k = (now - f.t0) / f.dur;
     if (k >= 1) { GYM_FX.splice(i, 1); continue; }
     if (f.map !== m.id) continue;
     if (f.kind === 'cart') {   // lastvogna ruller fra brohodet (x=4) over bjelkene til den stopper (eller kommer over)
-      const cx = 4 + k * (f.stop + 1); if (o.truss && o.y === f.y && Math.floor(cx) === o.x) drawCart(ctx, px + (cx - o.x) * T, py, k);
+      const cx = (f.x0 ?? 4) + k * (f.stop + 1); if (o.truss && o.y === f.y && Math.floor(cx) === o.x) drawCart(ctx, px + (cx - o.x) * T, py, k);
       continue;
     }
     if (f.x === o.x && f.y === o.y) drawFx(ctx, f, px, py, k);
@@ -206,10 +221,10 @@ drawObject = function (ctx, m, o, px, py, ms, t) {
 function drawGymLever(ctx, m, o, px, py, ms, now) {
   const pull = GYM_FX.find(f => f.map === m.id && f.x === o.x && f.y === o.y && f.kind === 'pull');
   let on = false;
-  if (o.gymLever === 'hc') on = !!ms.sw[o.group];
-  else if (o.gymLever === 'omega') on = !!ms.sw[o.group];   // strømskinnene: grønn = snudd
-  else if (o.gymLever === 'nabla') on = !!ms.sw.grav;
-  else if (o.gymLever === 'basseng') on = !bassengLvl(ms, o.n);
+  if (o.gymLever === 'omega') on = !!ms.sw[o.group];   // strømskinnene: grønn = snudd
+  else if (o.gymLever === 'nabla') on = !!ms.sw[o.toggle || 'grav'];
+  else if (o.gymLever === 'basseng') on = !lockLvl(ms, o.sys || 0, o.n);
+  else if (o.gymLever === 'hc') on = !!ms.sw['b' + (o.blk || 0) + o.group];
   const k = pull ? Math.sin(Math.min(1, (now - pull.t0) / pull.dur) * Math.PI) : 0;
   ctx.fillStyle = '#1f2937'; ctx.fillRect(px + 6, py + 19, 20, 10);
   ctx.fillStyle = on ? '#22c55e' : '#ef4444'; ctx.fillRect(px + 8, py + 21, 4, 4);
@@ -217,7 +232,7 @@ function drawGymLever(ctx, m, o, px, py, ms, now) {
   ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(px + 16, py + 21); ctx.lineTo(px + 16 + Math.sin(ang) * 13, py + 21 - Math.cos(ang) * 13); ctx.stroke();
   ctx.fillStyle = on ? '#4ade80' : '#f87171'; ctx.beginPath(); ctx.arc(px + 16 + Math.sin(ang) * 13, py + 21 - Math.cos(ang) * 13, 3, 0, 7); ctx.fill(); ctx.lineWidth = 1;
   if (o.glyph) { ctx.fillStyle = '#fff'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'center'; ctx.fillText(o.glyph, px + 21, py + 28); }
-  if (o.gymLever === 'basseng') { ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'center'; ctx.fillText(`${bassengLvl(ms, o.n)}/${BASSENG.cap[o.n - 1]}`, px + 16, py + 9); }
+  if (o.gymLever === 'basseng') { ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'center'; ctx.fillText(`${lockLvl(ms, o.sys || 0, o.n)}/${lockCfg(o.sys || 0).cap[o.n - 1]}`, px + 16, py + 9); }
 }
 function drawBelt(ctx, o, px, py, ms, now) {
   const d = beltDir(ms, o), col = o.group === 'A' ? ['#1e3a8a', '#60a5fa'] : ['#713f12', '#facc15'];
@@ -241,9 +256,9 @@ function drawRouter(ctx, px, py, now) {
   ctx.strokeStyle = '#94a3b8'; ctx.beginPath(); ctx.moveTo(px + 10, py + 10); ctx.lineTo(px + 8, py + 3); ctx.moveTo(px + 22, py + 10); ctx.lineTo(px + 24, py + 3); ctx.stroke();
 }
 function drawLock(ctx, o, px, py, ms, now) {
-  const n = o.lock, cap = BASSENG.cap[n - 1], A = GYM_ANIM.basseng;
-  let lvl = bassengLvl(ms, n);
-  if (A) { const k = Math.min(1, (now - A.t0) / A.dur), e = 1 - Math.pow(1 - k, 3); lvl = A.from[n - 1] + (A.to[n - 1] - A.from[n - 1]) * e; if (k >= 1) GYM_ANIM.basseng = null; }
+  const n = o.lock, sys = o.sys || 0, cap = lockCfg(sys).cap[n - 1], A = GYM_ANIM.basseng[sys];
+  let lvl = lockLvl(ms, sys, n);
+  if (A) { const k = Math.min(1, (now - A.t0) / A.dur), e = 1 - Math.pow(1 - k, 3); lvl = A.from[n - 1] + (A.to[n - 1] - A.from[n - 1]) * e; if (k >= 1) delete GYM_ANIM.basseng[sys]; }
   const f = lvl / cap, top = py + 30 - 26 * f;
   ctx.fillStyle = '#334155'; ctx.fillRect(px, py, 32, 32);
   ctx.fillStyle = '#0f172a'; ctx.fillRect(px, py, 3, 32); ctx.fillRect(px + 29, py, 3, 32);
@@ -269,7 +284,7 @@ function drawGear(ctx, cx, cy, teeth, rot, color) {
   ctx.closePath(); ctx.fill(); ctx.fillStyle = '#1f2937'; ctx.beginPath(); ctx.arc(0, 0, 2, 0, 7); ctx.fill(); ctx.restore();
 }
 function drawAxle(ctx, o, px, py, ms, now) {
-  const t = ms.seq['axle' + o.axle] || 0, all = [0, 1, 2].every(i => ms.seq['axle' + i]), ok = all && ms.seq.axle2 / ms.seq.axle0 === 4;
+  const b = o.blk || 0, ax = i => ms.seq[`axle${b}_${i}`] || 0, t = ax(o.axle), all = [0, 1, 2].every(i => ax(i)), ok = all && ax(2) / ax(0) === (typeof GYM_GEARS !== 'undefined' ? GYM_GEARS[b].ratio : 4);
   ctx.fillStyle = '#1f2937'; ctx.fillRect(px + 13, py + 4, 6, 26); ctx.fillStyle = '#facc15'; ctx.font = 'bold 8px system-ui'; ctx.textAlign = 'center'; ctx.fillText(String(o.axle + 1), px + 16, py + 31);
   if (!t) return;
   const speed = all ? (12 / t) * (o.axle % 2 ? -1 : 1) * (ok ? 1 : 2.4) : 0, wob = all && !ok ? Math.sin(now / 40) * 0.08 : 0;
@@ -282,8 +297,7 @@ function drawTruss(ctx, o, px, py, ms) {
   ctx.stroke(); ctx.lineWidth = 1;
 }
 function drawReactor(ctx, o, px, py, ms, now) {
-  const ok = ms.sw.v0 && !ms.sw.v1 && ms.sw.v2 && ms.sw.v3;
-  if (!ok) return;
+  if (!hcDone(o.reactor, v => ms.sw['b' + o.reactor + v])) return;
   for (let i = 0; i < 4; i++) { const k = ((now / 900) + i / 4) % 1; ctx.fillStyle = `rgba(167,243,208,${1 - k})`; ctx.beginPath(); ctx.arc(px + 8 + i * 5, py + 28 - k * 22, 2 + k * 2, 0, 7); ctx.fill(); }
 }
 function drawCart(ctx, px, py, k) {
