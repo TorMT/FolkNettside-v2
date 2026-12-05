@@ -533,6 +533,7 @@ async function interact() {
   const o = objAt(m, x, y), ms = mapState(m.id);
   const fv = followerView();
   if (!o && fv && fv.x === x && fv.y === y) return withBusy(talkToFollower);
+  let after = null;   // handling som må kjøre etter at dialogen er lukket (f.eks. seile ut)
   await withBusy(async () => {
     if (o) switch (o.type) {
       case 'sign': return UI.say(o.text);
@@ -571,17 +572,19 @@ async function interact() {
     }
     const ch = tileAt(m, x, y);
     if (WATER.has(ch)) {
-      // Vannet reagerer bare når du samhandler med det, og tilbyr det du har: fiskestang, ellers hint om Fremdrift
-      const canSail = WORLD_STATE.abilities.has('seile');
-      if (s.bag.fiskestang) {
-        const opts = ['Bruk fiskestang', 'La være'];
-        return (await UI.choose(canSail ? 'Vannet ligger stille. (Gå ut i det for å seile.)' : 'Vannet ligger stille.', opts)) === 0 ? fish(false) : null;
-      }
-      if (canSail) return UI.say('Vannet ligger stille. Gå ut i det, så seiler du med Fremdrift.');
-      return useField('seile', x, y);
+      // Vannet reagerer bare når du samhandler med det. Det du kan gjøre her samles i et valg:
+      // ett alternativ → bekreft det, flere → velg, ingen → hint om hva som trengs.
+      const acts = [];
+      if (s.bag.fiskestang) acts.push(['🎣 Fisk', () => fish(false)]);
+      // Står du alt på vannet, seiler du bare videre; ellers kan du seile ut herfra
+      if (walkable(m, x, y) && !WATER.has(tileAt(m, s.x, s.y))) acts.push(['⛵ Seil ut', () => { after = () => step(s.dir); }]);
+      if (!acts.length) return useField('seile', x, y);
+      const pick = await UI.choose(acts.length > 1 ? 'Vannet ligger stille. Hva vil du gjøre?' : 'Vannet ligger stille.', [...acts.map(a => a[0]), 'La være']);
+      return acts[pick] ? acts[pick][1]() : null;
     }
     if (TILES[ch] && TILES[ch].field) return useField(TILES[ch].field, x, y);
   });
+  if (after) await after();
 }
 async function talk(t, o) {
   if (!t) return;
