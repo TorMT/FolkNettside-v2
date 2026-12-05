@@ -159,13 +159,40 @@ function settingsPanel() {
       <h3>Spill</h3>
       <div class="row seg">Tekstfart: ${['sakte', 'normal', 'rask', 'straks'].map(v => `<button data-text="${v}" class="${c.text === v ? 'sel' : ''}">${v[0].toUpperCase() + v.slice(1)}</button>`).join('')}</div>
       <label class="check"><input type="checkbox" ${c.autoRun ? 'checked' : ''} data-b="autoRun"> Løp alltid (hold Shift/B for å gå)</label>
-      <p class="muted small">Innstillingene huskes i denne nettleseren${Api.token ? ' og på kontoen din' : ''}.</p>`;
+      <p class="muted small">Innstillingene huskes i denne nettleseren${Api.token ? ' og på kontoen din' : ''}.</p>
+      <h3>Sikkerhetskopier</h3>
+      ${backupsHtml()}`;
+    bindBackups(body);
     body.querySelectorAll('[data-n]').forEach(i => i.oninput = () => { Settings.set(i.dataset.n, +i.value); if (i.dataset.n === 'sfx') Sound.sfx('menu'); });
     body.querySelectorAll('[data-b]').forEach(i => i.onchange = () => Settings.set(i.dataset.b, i.checked));
     body.querySelectorAll('[data-text]').forEach(b => b.onclick = () => { Settings.set('text', b.dataset.text); body.querySelectorAll('[data-text]').forEach(x => x.classList.toggle('sel', x === b)); });
   });
 }
 const soundPanel = settingsPanel;
+// Lagringer som ble tatt vare på ved en synkkonflikt. Kan lastes ned som fil eller tas i bruk igjen.
+function backupsHtml() {
+  const list = backupsList();
+  if (!list.length) return '<p class="muted small">Ingen. Hvis lagringen blir endret to steder samtidig, tas begge versjonene vare på her.</p>';
+  return list.map((b, i) => `<div class="backup-row"><span>${new Date(b.at).toLocaleString('nb-NO')} · ${esc((b.conflicts || []).length)} felt</span>
+    <button data-bk="${i}" data-which="local">Last ned denne enheten</button><button data-bk="${i}" data-which="server">Last ned server</button>
+    <button data-bkuse="${i}">Bruk denne enhetens versjon</button></div>`).join('');
+}
+function bindBackups(body) {
+  body.querySelectorAll('[data-bk]').forEach(b => b.onclick = () => {
+    const bk = backupsList()[+b.dataset.bk]; if (!bk) return;
+    const url = URL.createObjectURL(new Blob([JSON.stringify(bk[b.dataset.which], null, 1)], { type: 'application/json' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: `siving-mon-${b.dataset.which}-${new Date(bk.at).toISOString().slice(0, 19).replace(/:/g, '-')}.json` });
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+  });
+  body.querySelectorAll('[data-bkuse]').forEach(b => b.onclick = async () => {
+    const bk = backupsList()[+b.dataset.bkuse]; if (!bk || !bk.local) return;
+    if (!confirm('Ta i bruk denne enhetens versjon fra sikkerhetskopien? Den slås sammen med serveren slik at byttede monstre ikke dukker opp igjen.')) return;
+    backupPush('før gjenoppretting', { local: game.save, server: game.base, conflicts: [] });
+    game.save = game.normalize(clone(bk.local)); game.dirty = true; game.saveLocal(); syncWorldState();
+    if (Api.token) await game.syncServer().catch(e => toast(e.message));
+    toast('Sikkerhetskopien er tatt i bruk.');
+  });
+}
 
 // ---------- Shiny og skjult evne ----------
 const SHINY_RATE = 1 / 4096, HIDDEN_ABILITY_RATE = 0.02;

@@ -174,6 +174,22 @@ forteller av og til hvor du bør gå videre (`veiHint()`), sørover over sundet 
   - Gamle lagringer med TISK blir medlemmer uten at scenen vises i ettertid.
 - Dialogen er språkrevidert etter V8-pakken (`apply_dialogue_revisions.py`, 71 treff).
 
+## Lagring og bytte (V8 A1)
+- **Eierlogg på serveren** (`mon_owner`, `mon_events`): hvert monster (uid) har én eier. Bytter flytter eierskapet i samme transaksjon som begge lagringene.
+  - Hver `save` sjekkes mot loggen. Gamle kopier av monstre som er byttet bort eller ligger i et åpent tilbud, tas ut av lagringen, og klienten får beskjed (`removed`).
+  - Ukjente uid-er (offline-fangster) blir eid av den første som lagrer dem.
+- **Validering:** unik uid, art/level/angrep, maks 6 på laget (resten i boksen). Ingenting slettes: det som tas ut, kopieres til `quarantine`.
+- **Migrering:** eierloggen bygges én gang fra lagringer og byttelogg. Dubletter uten et bytte som avgjør dem, blir `contested`: de blir der de er, kan ikke byttes og ligger i karantene for manuell avklaring.
+- **Idempotens:** `trade_create`/`trade_accept`/`trade_cancel` tar en `idem`-nøkkel, så nytt forsøk eller dobbeltklikk gir samme svar.
+- **Klient** (`js/sync.js`):
+  - treveis sammenslåing mot siste bekreftede serverversjon (`base` i lokal lagring)
+  - penger, sekk og tellere slås sammen som endringer
+  - monstre slås sammen per uid
+  - ekte konflikter: serveren vinner, og begge versjonene havner under Innstillinger → Sikkerhetskopier
+  - nettfeil: «Ikke synkronisert» vises, med nytt forsøk hvert 30. sekund og når nettet er tilbake
+  - bytter lagrer lokale endringer først
+- **Tester:** `tests/test_sivingmon_owner_php.py` (PHP) og `tests/siving-mon-sync.test.mjs` (sammenslåing).
+
 ## Menyer, chat og spillere
 
 På PC (mus og bred skjerm) legger panelene seg som vinduer over spillet: menyen er en smal liste til høyre, kart og

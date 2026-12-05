@@ -363,13 +363,21 @@ const LB_TABS = [
   { key: 'sluppen', title: 'Sluppen', info: 'Beste eksamenskarakter.', val: p => p.sluppen, show: p => p.sluppen, sort: (a, b) => String(a.sluppen).localeCompare(String(b.sluppen)) },
 ];
 
+// Bytter skjer på serverens lagring. Lagre lokale endringer først, så ingenting går tapt når serverens versjon tas i bruk.
+// Idempotensnøkkelen gjør at et nytt forsøk etter nettfeil (eller dobbeltklikk) aldri gir to bytter.
 async function tradeCall(action, data) {
-  try {
-    const r = await Api.call(action, { ...data, rev: game.rev });
-    game.adoptServerSave(r.save, r.rev);
-  } catch (e) {
-    if (e.conflict) { await game.syncServer().catch(() => {}); throw new Error('Lagringen ble oppdatert – prøv igjen.'); }
-    throw e;
+  await game.syncServer();
+  const idem = 'tr' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const r = await Api.call(action, { ...data, rev: game.rev, idem });
+      game.adoptServerSave(r.save, r.rev);
+      return r;
+    } catch (e) {
+      if (e.offline && attempt < 2) { await new Promise(res => setTimeout(res, 800 * (attempt + 1))); continue; }
+      if (e.conflict) { await game.syncServer().catch(() => {}); throw new Error('Lagringen ble oppdatert – prøv igjen.'); }
+      throw e;
+    }
   }
 }
 async function newTradeOffer(to) {
