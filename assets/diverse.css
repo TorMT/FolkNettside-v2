@@ -200,9 +200,10 @@
   overflow-wrap:anywhere;
 }
 /* Spill-fanen */
-.games-featured{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.6fr);gap:24px;margin:28px max(26px,calc((100vw - 1280px)/2));padding:22px;border:1px solid var(--line,#d6e0e6);border-radius:16px;background:var(--panel,#fff)}
+.games-featured{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.6fr);gap:24px;margin:28px max(26px,calc((100vw - 1280px)/2));padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
 .games-featured-art{display:flex;align-items:center;justify-content:center;gap:10px;min-height:200px;border-radius:12px;background:linear-gradient(135deg,#0c4a6e,#155e75 55%,#2e1065);font-size:46px}
 .games-featured-body h2{font-size:30px;margin:8px 0 4px;letter-spacing:-.02em}
-.games-tagline{font-weight:600;margin:0 0 10px}
+.games-tagline{font-weight:600;margin:0 0 10px;color:var(--ink)}
+.games-featured-body p{color:var(--ink-2);line-height:1.55}.games-featured-body h2{color:var(--ink)}.games-featured-body ul{color:var(--ink-2)}.games-featured-body li::marker{color:var(--accent)}
 .games-featured-body ul{margin:10px 0 18px;padding-left:20px;line-height:1.6}
 @media(max-width:760px){.games-featured{grid-template-columns:1fr;margin:16px 12px;padding:15px;gap:14px}.games-featured-art{min-height:120px;font-size:34px}.games-featured-body h2{font-size:24px}}
