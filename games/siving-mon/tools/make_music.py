@@ -8,6 +8,7 @@ bass, arpeggio og trommer. Stemningen styres av toneart, skala, tempo og instrum
 Skriver assets/music/<navn>.mp3 (ffmpeg). Ingen eksisterende musikk er brukt; alt er generert her.
 """
 import random
+import sys
 import subprocess
 import tempfile
 import wave
@@ -227,6 +228,71 @@ def compose(name, root, scale, bpm, prog, style, seed):
     return mix
 
 
+# Kampmusikk (egen komponist): 32 takter med intro-riff, A-del, B-del et trinn opp, oppbygging med tammer og A igjen
+# med terts-stemme. Pumpende sekstendels-bass, synkopert melodi, trommefill hver fjerde takt og crash ved nye deler.
+def drum_extra(buf, start, kind, vol):
+    s = int(start * SR)
+    if kind == 'tom':
+        n = int(0.22 * SR); t = np.arange(n) / SR
+        w = np.sin(2 * np.pi * np.cumsum(220 * np.exp(-t * 12) + 90) / SR) * np.exp(-t * 11)
+    else:  # crash
+        n = int(0.9 * SR); t = np.arange(n) / SR
+        w = np.diff(np.concatenate([[0], np.random.uniform(-1, 1, n)])) * np.exp(-t * 4.5)
+    n = min(len(w), len(buf) - s)
+    if n > 0: buf[s:s + n] += w[:n] * vol
+
+
+def compose_battle(name, root, scale, bpm, prog, style, seed):
+    rnd = random.Random(seed); np.random.seed(seed)
+    sc = SCALES[scale]
+    beat = 60 / bpm; bar = beat * 4; bars = 32
+    total = bar * bars
+    mel, harm, bass, arp, drums = (np.zeros(int(total * SR) + SR) for _ in range(5))
+    deg = lambda d, octave=0, up=0: root + up + 12 * octave + sc[d % 7] + 12 * (d // 7)
+    # Form: 0–1 intro, 2–9 A, 10–17 B (et trinn opp), 18–21 oppbygging, 22–29 A' med stemme, 30–31 overgang til starten
+    section = lambda b: 'intro' if b < 2 else 'A' if b < 10 else 'B' if b < 18 else 'build' if b < 22 else 'A2' if b < 30 else 'turn'
+    up = lambda b: 2 if section(b) == 'B' else 0
+    chord = lambda b: prog[(b // 2) % len(prog)] if section(b) != 'build' else [prog[-1], prog[-1], 4, 4][b - 18]
+    lead, duty = style.get('lead', ('square', 0.25))
+    # Melodimotiv i sekstendeler: synkopert, gjentas og varieres
+    pat = [(0, 3, 0), (3, 1, 2), (4, 2, 4), (6, 2, 2), (8, 3, 5), (11, 1, 4), (12, 2, 2), (14, 2, 1)]
+    pat2 = [(0, 2, 7), (2, 2, 6), (4, 2, 4), (6, 2, 5), (8, 4, 4), (12, 2, 2), (14, 2, 0)]
+    for b in range(bars):
+        sec, c, t0, s16 = section(b), chord(b), b * bar, beat / 4
+        if sec in ('A', 'B', 'A2'):
+            p = pat if (b // 2) % 2 == 0 else pat2
+            for st, ln, d in p:
+                dd = d + (rnd.choice([0, 0, 1, -1]) if b % 4 == 3 else 0)
+                note(mel, t0 + st * s16, ln * s16 * 0.9, deg(c + dd, 1, up(b)), lead[0] if isinstance(lead, tuple) else lead, 0.17, duty, (0.003, 0.05, 0.6, 0.03), 0.004)
+                if sec == 'A2': note(harm, t0 + st * s16, ln * s16 * 0.9, deg(c + dd + 2, 1, up(b)), 'square', 0.08, 0.125, (0.003, 0.05, 0.5, 0.03))
+        elif sec in ('intro', 'turn'):   # riff i oktaver
+            for i, d in enumerate([0, 0, 7, 0, 6, 0, 4, 2] * 2):
+                note(mel, t0 + i * s16 * 2, s16 * 1.7, deg(d, 0), 'saw', 0.14, 0.5, (0.002, 0.04, 0.5, 0.02))
+        else:                            # oppbygging: stigende linje
+            for i in range(8):
+                note(mel, t0 + i * beat / 2, beat / 2 * 0.85, deg(c + i, 1), lead[0] if isinstance(lead, tuple) else lead, 0.15, duty, (0.003, 0.04, 0.6, 0.02))
+        # Pumpende bass i sekstendeler (grunntone/oktav)
+        for i in range(16):
+            d = c if i % 8 != 6 else c + 4
+            note(bass, t0 + i * s16, s16 * 0.8, deg(d, -1 + (i % 2), up(b)), 'tri', 0.3 if i % 2 == 0 else 0.2, adsr=(0.002, 0.03, 0.7, 0.02))
+        # Arpeggio
+        for i in range(8):
+            note(arp, t0 + i * beat / 2, beat / 2 * 0.7, deg(c + [0, 2, 4, 2, 4, 6, 4, 2][i], 1, up(b)), 'square', 0.05, 0.125, (0.002, 0.03, 0.4, 0.02))
+        # Trommer: drive med ekstra hihat, fill hver 4. takt, crash ved nye deler
+        if b in (0, 2, 10, 18, 22, 30): drum_extra(drums, t0, 'crash', 0.18)
+        for i in range(16):
+            t = t0 + i * s16
+            fill = b % 4 == 3 and i >= 12 or section(b) == 'build' and b == 21 and i >= 8
+            if fill: drum_extra(drums, t, 'tom', 0.32 - (i % 4) * 0.03); continue
+            if i in (0, 6, 8, 11) or (section(b) == 'build' and i % 4 == 0): drum(drums, t, 'kick', 0.5)
+            if i in (4, 12): drum(drums, t, 'snare', 0.3)
+            drum(drums, t, 'hat', 0.1 if i % 2 == 0 else 0.05)
+    mix = mel + harm + bass + arp + drums * style.get('drum_vol', 1.0)
+    n = int(total * SR)
+    tail = mix[n:]; mix = mix[:n]; mix[:len(tail)] += tail
+    return mix / max(1e-6, np.max(np.abs(mix))) * 0.85
+
+
 def save(name, data):
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as f: tmp = f.name
@@ -270,8 +336,11 @@ SONGS = {
 
 
 def main():
+    only = set(sys.argv[1:])        # f.eks. «python3 tools/make_music.py kamp_vill kamp_sjef» lager bare de sporene
     for i, (name, (root, scale, bpm, prog, style)) in enumerate(SONGS.items()):
-        save(name, compose(name, root, scale, bpm, prog, style, seed=1000 + i * 17))
+        if only and name not in only: continue
+        fn = compose_battle if name.startswith('kamp_') else compose
+        save(name, fn(name, root, scale, bpm, prog, style, seed=1000 + i * 17))
     print(f'{len(SONGS)} spor i {OUT}')
 
 
