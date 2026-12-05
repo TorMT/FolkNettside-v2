@@ -107,6 +107,14 @@ async function animateEvolution(from, to) {
   await SivingAnimationV5.animate(2200, t => { ctx.fillStyle = '#0b1320'; ctx.fillRect(0, 0, cv.width, cv.height); ANIM.evolve(ctx, from, to, t, { x: 320, y: 250, scale: 2.4 }); });
   overlay.hidden = wasHidden;
 }
+async function battleIntro(kind) {
+  const el = document.getElementById('transition');
+  if (!el || prefersReducedMotion()) return;
+  Sound.sfx('alert');
+  el.classList.remove('flash', 'bars'); void el.offsetWidth;
+  el.classList.add('flash'); await sleep(kind === 'wild' ? 320 : 380);
+  el.classList.add('bars'); await sleep(360);
+}
 function prefersReducedMotion() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
 
 // ---------- Kamp ----------
@@ -170,8 +178,11 @@ async function runBattle(opts) {
     v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.35)');
     ctx.fillStyle = v; ctx.fillRect(0, 0, cv.width, cv.height);
   }
-  function drawMonAt(S, pos, sideName, clip, t, hidden) {
+  function drawMonAt(S, pos0, sideName, clip, t, hidden) {
     if (hidden || !S || S.c.hp <= 0 && clip !== 'faint') return;
+    // Innglidning de første 650 ms: fienden fra høyre, eget monster fra venstre
+    const k = view.slideT0 && !reduced ? Math.min(1, (performance.now() - view.slideT0) / 650) : 1, ease = 1 - Math.pow(1 - k, 3);
+    const pos = k < 1 ? { ...pos0, x: pos0.x + (sideName === 'front' ? 1 : -1) * (1 - ease) * 340 } : pos0;
     if (S.mon.shiny) {
       // Shiny har bare stillbilder (64×64): tegnes med en liten gyngebevegelse og glitter.
       const back = sideName === 'back', i = img(shinySrc(S.mon.species, back));
@@ -363,7 +374,11 @@ async function runBattle(opts) {
   }
 
   // ---- Start ----
+  // Overgang fra kartet: to hvite blink og svarte felt som lukker seg (som i de klassiske spillene), så glir monstrene inn.
+  await battleIntro(opts.wild ? 'wild' : 'trainer');
+  view.slideT0 = performance.now();
   overlay.hidden = false;
+  document.getElementById('transition')?.classList.remove('flash', 'bars');
   raf = requestAnimationFrame(loop);
   const areaTrack = Sound.track;
   Sound.music(opts.wild && !opts.legendary ? 'wild_battle' : 'boss');
