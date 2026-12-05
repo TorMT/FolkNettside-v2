@@ -114,6 +114,14 @@ pynt (`deco`) bare der alle åtte naboer er gåbare. Innhold som skal ligge i de
 Grafikk: glidende bevegelse og kamera, områdenavn ved inngang, dag/natt etter Trondheim-tid (lykter lyser om kvelden)
 og snø fra desember til februar.
 
+## Utendørsgrafikk (`js/terrain.js`)
+
+Oververdenen tegnes ikke lenger med løse 16×16-fliser, men prosedyrisk i én felles palett (`PAL`): sømløst gress med tuster,
+stier/plasser/sand med avrundede kanter mot gresset (`TCLASS` avgjør hva som flyter sammen), skum langs vannkanten,
+svaiende høyt gress og en tett skog med overlappende trær. Navn på bygninger vises bare når du er i nærheten.
+Overganger: dører tones til svart (`screenFade`), kamper starter med blink og svarte felt (`battleIntro`) og monstrene
+glir inn. Hold Shift (eller B mens du går på mobil) for å løpe.
+
 ## Flerspiller (`js/net.js`)
 
 Lobby (ping hvert 10. s), direkte kamper, Elo, byttetilbud (til alle eller én spiller), leaderboard, profiler,

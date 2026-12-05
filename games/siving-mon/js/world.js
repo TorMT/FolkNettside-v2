@@ -248,12 +248,17 @@ function drawWorld(ctx, m, player) {
   const camX = m.w <= VIEW_W ? -Math.floor((VIEW_W - m.w) / 2) : Math.max(0, Math.min(m.w - VIEW_W, fx - Math.floor(VIEW_W / 2)));
   const camY = m.h <= VIEW_H ? -Math.floor((VIEW_H - m.h) / 2) : Math.max(0, Math.min(m.h - VIEW_H, fy - Math.floor(VIEW_H / 2)));
   const t = performance.now() / 1000, ms = mapState(m.id), ground = groundFor(m);
-  const cx0 = Math.floor(camX), cy0 = Math.floor(camY);
+  const cx0 = Math.floor(camX), cy0 = Math.floor(camY), outdoor = m.id === 'trondheim' && typeof drawTerrain === 'function';
   for (let y = -1; y <= VIEW_H + 1; y++) for (let x = -1; x <= VIEW_W + 1; x++) {
     const mx = x + cx0, my = y + cy0;
     if (mx < 0 || my < 0 || mx >= m.w || my >= m.h) continue;
-    drawTile(ctx, tileAt(m, mx, my), Math.round((mx - camX) * TILE), Math.round((my - camY) * TILE), mx, my, t, ground);
+    const ch = tileAt(m, mx, my), px = Math.round((mx - camX) * TILE), py = Math.round((my - camY) * TILE);
+    if (!(outdoor && drawTerrain(ctx, m, ch, px, py, mx, my, t))) {
+      if (outdoor && OVERLAY_TILES.has(ch)) drawTerrain(ctx, m, 'g', px, py, mx, my, t);  // hinder oppå gress, ikke grå flis
+      drawTile(ctx, ch, px, py, mx, my, t, outdoor && OVERLAY_TILES.has(ch) ? null : ground);
+    }
   }
+  if (outdoor) drawForest(ctx, m, camX, camY, t);
   // fasader (bygninger), sortert ovenfra og ned
   for (const f of m.facades) {
     const i = wimg('assets/' + f.src); if (!i.complete || !i.naturalWidth) continue;
@@ -294,9 +299,19 @@ function drawWorld(ctx, m, player) {
   for (const l of m.labels) {
     const lx = (l.x - camX) * TILE + l.w * TILE / 2, ly = (l.y - camY) * TILE + 14;
     if (lx < -300 || lx > W + 300 || ly < -20 || ly > H + 20) continue;
-    const tw = Math.min(l.w * 32 - 8, ctx.measureText(l.text).width + 12);
-    ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(lx - tw / 2, ly - 11, tw, 16);
-    ctx.fillStyle = l.color || '#fff'; ctx.fillText(l.text, lx, ly + 1);
+    // Utendørs vises navnet bare når du er i nærheten (som et skilt), og tones inn
+    let alpha = 1;
+    if (m.id === 'trondheim') {
+      const d = Math.hypot(l.x + l.w / 2 - (fx + 0.5), l.y + 2 - fy);
+      alpha = Math.max(0, Math.min(1, (6 - d) / 2));
+      if (!alpha) continue;
+    }
+    const tw = Math.min(l.w * 32 - 8, ctx.measureText(l.text).width + 14);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = 'rgba(255,253,246,0.92)'; ctx.beginPath(); ctx.roundRect(lx - tw / 2, ly - 12, tw, 18, 6); ctx.fill();
+    ctx.strokeStyle = 'rgba(31,41,55,0.8)'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#1f2937'; ctx.fillText(l.text, lx, ly + 1);
+    ctx.globalAlpha = 1;
   }
   if (m.id === 'trondheim' && typeof ambience === 'function') ambience(ctx, m, camX, camY, W, H, t);
   if (m.dark) {

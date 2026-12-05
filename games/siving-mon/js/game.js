@@ -7,7 +7,7 @@ const SESSION_KEY = 'sivingmon-session-v1';
 const SAVE_VERSION = 2;   // lagringsformatet (serveren kjenner v2)
 const RULES_VERSION = 4;
 const WORLD_VERSION = 2;  // 2: oververdenen er strukket ut med ruter (world.js stretchMap)  // kampreglene (pakkens V4). Lagringer uten rules: 4 er fra før pakken og migreres ved innlasting.
-const STEP_MS = 140;
+const STEP_MS = 150, RUN_MS = 85;
 const ENCOUNTER_RATE = 0.1;
 
 const game = {
@@ -345,19 +345,27 @@ async function loadGame(choice) {
   checkAchievements();
 }
 
+// Overgang mellom kart (dører, buss, teleport): skjermen tones kort til svart.
+function screenFade(on) {
+  const el = document.getElementById('fade'); if (!el) return Promise.resolve();
+  el.classList.toggle('on', !!on);
+  return sleep(on && !prefersReducedMotion() ? 180 : 0);
+}
+
 // ---------- Input ----------
 function bindInput() {
   addEventListener('keydown', e => {
     const k = KEYMAP[e.key];
     if (!k || e.target.matches?.('input, textarea, select')) return;
     e.preventDefault();
-    if (UI.active) { if (!UI.active.panel || k === 'back') UI.active.onKey(k); return; }
+    if (UI.active) { UI.active.onKey(k); return; }
     if (['up', 'down', 'left', 'right'].includes(k)) game.held.add(k);
     else if (k === 'ok') interact();
     else if (k === 'menu' || k === 'back') openMenu();
   });
-  addEventListener('keyup', e => { const k = KEYMAP[e.key]; if (k) game.held.delete(k); });
-  addEventListener('blur', () => game.held.clear());
+  addEventListener('keyup', e => { const k = KEYMAP[e.key]; if (k) game.held.delete(k); if (e.key === 'Shift') game.run = false; });
+  addEventListener('keydown', e => { if (e.key === 'Shift') game.run = true; });   // løp med Shift
+  addEventListener('blur', () => { game.held.clear(); game.run = false; });
   document.querySelectorAll('[data-pad]').forEach(b => {
     const k = b.dataset.pad;
     b.addEventListener('pointerdown', e => {
@@ -365,9 +373,10 @@ function bindInput() {
       if (UI.active) { UI.active.onKey(k); return; }
       if (['up', 'down', 'left', 'right'].includes(k)) game.held.add(k);
       else if (k === 'ok') interact();
+      else if (k === 'back' && game.held.size) game.run = true;   // B mens du går = løp
       else openMenu();
     });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => game.held.delete(k)));
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => { game.held.delete(k); if (k === 'back') game.run = false; }));
   });
 }
 
@@ -378,12 +387,13 @@ function loop(now) {
     syncWorldState();
     if (game.lastTick && !document.hidden) game.save.playtime += Math.min(1000, now - game.lastTick);
     game.lastTick = now;
-    if (!game.busy && !UI.active && game.held.size && now - game.lastStep > STEP_MS) {
+    const stepMs = game.run ? RUN_MS : STEP_MS;
+    if (!game.busy && !UI.active && game.held.size && now - game.lastStep > stepMs) {
       game.lastStep = now;
       step([...game.held].pop());
     }
     // Glidende bevegelse: spilleren (og kameraet og følgeren) tegnes mellom forrige og nye rute i løpet av ett steg
-    const a = game.anim, p = a ? Math.min(1, (now - a.t0) / STEP_MS) : 1;
+    const a = game.anim, p = a ? Math.min(1, (now - a.t0) / (a.dur || STEP_MS)) : 1;
     const ox = a && p < 1 ? -a.dx * (1 - p) * TILE : 0, oy = a && p < 1 ? -a.dy * (1 - p) * TILE : 0;
     const fv = followerView();
     if (fv && a && p < 1 && follower.prev) { fv.ox = (follower.prev[0] - fv.x) * (1 - p) * TILE; fv.oy = (follower.prev[1] - fv.y) * (1 - p) * TILE; }
@@ -414,7 +424,7 @@ async function step(dir) {
     return;
   }
   const from = [s.x, s.y];
-  game.anim = { dx, dy, t0: performance.now() };   // glidende steg (tegnes i loop)
+  game.anim = { dx, dy, t0: performance.now(), dur: game.run ? RUN_MS : STEP_MS };   // glidende steg (tegnes i loop)
   s.x = nx; s.y = ny;
   if (s.skinId === 'tisk' || s.tiskProgress) tiskStep(from, [nx, ny]);
   followerStep(from, dir);
@@ -454,6 +464,7 @@ async function doWarp(o) {
 }
 async function warpTo(map, x, y, dir) {
   const s = game.save;
+  await screenFade(1);
   s.map = map; s.x = x; s.y = y; s.dir = dir || s.dir;
   resetTisk();
   followerReset();
@@ -465,6 +476,7 @@ async function warpTo(map, x, y, dir) {
   syncWorldState();
   Sound.area();
   game.lastRegion = regionAt(m, x, y);
+  screenFade(0);
   showArea(m.id === OW ? game.lastRegion : null, m.id === OW ? null : m.name);
   if (m.onEnter) await runEvent(m.onEnter);
   game.autosave();
