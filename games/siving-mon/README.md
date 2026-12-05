@@ -163,6 +163,13 @@ tilbyr deg en fiskestang; sier du nei, kan du snakke med ham igjen. Med fiskesta
 Smørekoppen gir deg en sykkel (C eller Sekk → Bruk, går av innendørs og på vann). To fremmede i hver by får `hint` og
 forteller av og til hvor du bør gå videre (`veiHint()`), sørover over sundet til HC og videre langs prøvene.
 
+## Menyer, chat og spillere
+
+På PC (mus og bred skjerm) legger panelene seg som vinduer over spillet: menyen er en smal liste til høyre, kart og
+flerspiller bruker nesten hele skjermen, og resten er et vindu på høyre side (`UI.panel(..., { size })`). På mobil dekker
+de skjermen som før. Flerspiller har fanene Chat (felles chat for alle innloggede, `chat`/`chat_send` i PHP, ulest-merke
+via `chatLast` i ping) og Spillere (alle som har spilt, pålogget først, ellers «sist sett», fra `lastSeen` i leaderboard).
+
 ## Kart og buss
 
 Menyen har «Kart» (`mapPanel` i game.js): hele Trondheim tegnet i små ruter, med deg som rød prikk. Områder du ikke har

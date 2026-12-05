@@ -841,7 +841,7 @@ async function openMenu() {
         <div class="tiles menu">` + tiles.map(([k, ico, t, sub, off]) => `<button class="tile" data-k="${k}" ${off ? 'disabled' : ''}><span>${ico}</span><b>${t}${k === 'net' ? ' <span class="badge" data-net-badge hidden></span>' : ''}</b><small>${sub}</small></button>`).join('') + '</div>';
       paintSkins(body); Net.badge();
       body.querySelectorAll('[data-k]').forEach(b => b.onclick = () => close(b.dataset.k));
-    });
+    }, { size: 'menu' });
     const run = { party: partyPanel, dex: dexPanel, bag: bagPanel, card: profilePanel, net: () => multiplayerHub(), wardrobe: wardrobePanel, ach: achievementsPanel, bus: busPanel, map: () => mapPanel(false), sound: settingsPanel, save: () => saveNow() };
     if (pick === 'home') { await saveNow(true); Net.stop(); game.save = null; Sound.music('tittel'); return startMenu(); }
     if (run[pick]) await run[pick]();
@@ -1142,7 +1142,7 @@ function mapPanel(busMode) {
     const list = body.querySelector('.stops');
     list.innerHTML = Object.entries(BUS_STOPS).filter(([r]) => stopOk(r)).map(([r, b]) => `<button data-stop="${r}">🚌 ${esc(b.name)}</button>`).join('') || '<span class="muted small">Ingen holdeplasser ennå.</span>';
     list.querySelectorAll('[data-stop]').forEach(b => b.onclick = () => travel(b.dataset.stop));
-  });
+  }, { size: 'wide' });
 }
 const busPanel = () => mapPanel(true);
 

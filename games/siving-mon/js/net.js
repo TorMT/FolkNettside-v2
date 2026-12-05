@@ -52,9 +52,12 @@ const Net = {
       else toast(`⚔️ ${c.from_name} utfordrer deg! Åpne Flerspiller for å svare.`, 'accent');
     }
   },
+  chatRead() { return +(localStorage.getItem('sivingmon-chat-read') || 0); },
+  markChatRead(id) { if (id > this.chatRead()) localStorage.setItem('sivingmon-chat-read', String(id)); this.badge(); },
   badge() {
     const c = this.state?.challenges.length || 0, t = this.state?.tradesForMe || 0;
-    const n = { '': c + t, c, t };
+    const m = this.state && this.state.chatLast > this.chatRead() ? 1 : 0;
+    const n = { '': c + t + m, c, t, m: m ? '•' : 0 };
     document.querySelectorAll('[data-net-badge]').forEach(b => { const v = n[b.dataset.netBadge] ?? 0; b.textContent = v || ''; b.hidden = !v; });
     const on = document.querySelector('[data-online-count]');
     if (on) on.textContent = this.state ? String(this.state.online.length) : '';
@@ -190,20 +193,25 @@ async function multiplayerHub(tab = 'lobby') {
   await saveNow(true);
   while (true) {
     const act = await UI.panel('Flerspiller', async (body, close) => {
-      const tabs = [['lobby', 'Lobby'], ['trade', 'Bytte'], ['lb', 'Leaderboard'], ['duels', 'Siste kamper'], ['more', 'Mer']];
-      body.innerHTML = '<div class="tabs big-tabs">' + tabs.map(([k, t]) => `<button data-tab="${k}" class="${k === tab ? 'sel' : ''}">${t}${k === 'lobby' ? ' <span class="badge" data-net-badge="c" hidden></span>' : k === 'trade' ? ' <span class="badge" data-net-badge="t" hidden></span>' : ''}</button>`).join('') + '</div><div class="tab-body"><p class="muted">Laster...</p></div>';
+      const tabs = [['lobby', 'Lobby'], ['chat', 'Chat'], ['players', 'Spillere'], ['trade', 'Bytte'], ['lb', 'Leaderboard'], ['duels', 'Siste kamper'], ['more', 'Mer']];
+      body.innerHTML = '<div class="tabs big-tabs">' + tabs.map(([k, t]) => `<button data-tab="${k}" class="${k === tab ? 'sel' : ''}">${t}${k === 'chat' ? ' <span class="badge" data-net-badge="m" hidden></span>' : k === 'lobby' ? ' <span class="badge" data-net-badge="c" hidden></span>' : k === 'trade' ? ' <span class="badge" data-net-badge="t" hidden></span>' : ''}</button>`).join('') + '</div><div class="tab-body"><p class="muted">Laster...</p></div>';
       body.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => close({ a: 'tab', tab: b.dataset.tab }));
       Net.badge();
       const tb = body.querySelector('.tab-body');
       try { await HUB_TABS[tab](tb, close); } catch (e) { tb.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
       paintAll(tb);
-    });
+    }, { size: 'wide' });
     if (!act) return;
     if (act.a === 'tab') { tab = act.tab; continue; }
     try { await act.run(); } catch (e) { toast(e.message); }
   }
 }
 
+function fmtAgo(ts) {
+  if (!ts) return 'aldri sett';
+  const d = Math.max(0, Date.now() / 1000 - ts);
+  return d < 90 ? 'akkurat nå' : d < 3600 ? `${Math.round(d / 60)} min siden` : d < 86400 ? `${Math.round(d / 3600)} t siden` : d < 86400 * 30 ? `${Math.round(d / 86400)} dager siden` : new Date(ts * 1000).toLocaleDateString('no');
+}
 const HUB_TABS = {
   async lobby(tb, close) {
     await Net.ping();
@@ -229,6 +237,56 @@ const HUB_TABS = {
     tb.querySelectorAll('[data-accept]').forEach(b => b.onclick = () => close({ run: async () => { await Api.call('duel_respond', { id: +b.dataset.accept, accept: 1 }); await playDuel(+b.dataset.accept); } }));
     tb.querySelectorAll('[data-decline]').forEach(b => b.onclick = () => close({ run: () => Api.call('duel_respond', { id: +b.dataset.decline, accept: '' }) }));
     tb.querySelectorAll('[data-resume]').forEach(b => b.onclick = () => close({ run: () => UI.say('Kampen kan ikke gjenopptas etter at spillet er lukket. Den avsluttes automatisk, eller motstanderen kan kreve seier.') }));
+    tb.querySelectorAll('[data-duel]').forEach(b => b.onclick = () => close({ run: () => challengePlayer(b.dataset.duel) }));
+    tb.querySelectorAll('[data-offer]').forEach(b => b.onclick = () => close({ run: () => newTradeOffer(b.dataset.offer) }));
+    tb.querySelectorAll('[data-profile]').forEach(b => b.onclick = () => close({ run: () => profileView(b.dataset.profile) }));
+  },
+
+  // Felles chat for alle spillere. Oppdateres hvert tredje sekund mens fanen er åpen.
+  async chat(tb) {
+    tb.innerHTML = `<div class="chat"><div class="chat-log" aria-live="polite"><p class="muted">Laster ...</p></div>
+      <form class="chat-form"><input maxlength="300" placeholder="Skriv til alle spillerne ..." aria-label="Melding"><button class="big">Send</button></form>
+      <p class="muted small">Alle innloggede spillere ser chatten. Vær grei.</p></div>`;
+    const log = tb.querySelector('.chat-log'), input = tb.querySelector('input'), form = tb.querySelector('form');
+    let last = 0, first = true;
+    const add = msgs => {
+      if (first) { log.innerHTML = ''; first = false; }
+      for (const mm of msgs) {
+        last = Math.max(last, mm.id);
+        const el = document.createElement('div'); el.className = 'chat-msg' + (mm.username === game.username ? ' me' : '');
+        el.innerHTML = `${skinCanvas(mm.skin, 18)}<div><b>${esc(mm.username)}</b> <small class="muted">${new Date(mm.at * 1000).toLocaleTimeString('no', { hour: '2-digit', minute: '2-digit' })}</small><br><span></span></div>`;
+        el.querySelector('span').textContent = mm.text;
+        log.append(el);
+      }
+      if (!log.children.length) log.innerHTML = '<p class="muted">Ingen meldinger ennå. Si hei!</p>';
+      paintSkins(log); log.scrollTop = log.scrollHeight; Net.markChatRead(last);
+    };
+    const poll = async () => { try { const { messages } = await Api.call('chat', { since: last }); if (messages.length || first) add(messages); } catch (e) { /* prøver igjen */ } };
+    await poll();
+    const timer = setInterval(() => { if (!tb.isConnected) return clearInterval(timer); poll(); }, 3000);
+    form.onsubmit = async e => {
+      e.preventDefault();
+      const text = input.value.trim(); if (!text) return;
+      input.value = '';
+      try { await Api.call('chat_send', { text }); await poll(); } catch (err) { toast(err.message); input.value = text; }
+    };
+    input.focus();
+  },
+
+  // Alle som har spilt, pålogget først, så etter når de sist var inne.
+  async players(tb, close) {
+    const { players } = await Api.call('leaderboard');
+    const list = players.filter(p => p.username !== game.username).sort((a, b) => (b.online - a.online) || ((b.lastSeen || 0) - (a.lastSeen || 0)));
+    const on = list.filter(p => p.online).length;
+    tb.innerHTML = `<h3>Alle spillere <span class="pill">${list.length}</span> <span class="pill on">${on} pålogget</span></h3>` +
+      (list.length ? '<div class="players">' + list.map(p => `<div class="player ${p.online ? '' : 'offline'}">
+          ${skinCanvas(p.skin, 30)}
+          <div class="pl-info"><b>${esc(p.username)}</b> <span class="dot ${p.online ? 'idle' : 'off'}"></span><small class="muted">${p.online ? 'pålogget' : 'sist sett ' + fmtAgo(p.lastSeen)}</small><br>
+            <small class="muted">${esc(p.rank)} · ${p.medals}/8 medaljer · høyeste lv ${p.topLevel} · Elo ${p.elo}</small></div>
+          ${monIco(p.topMon, 36)}
+          <div class="pl-actions">${p.online ? `<button class="big" data-duel="${esc(p.username)}" ${p.hasTeam ? '' : 'disabled'}>Utfordre</button>` : ''}
+            <button data-offer="${esc(p.username)}">Bytt</button><button data-profile="${esc(p.username)}">Profil</button></div></div>`).join('') + '</div>'
+        : '<p class="muted">Ingen andre har spilt ennå.</p>');
     tb.querySelectorAll('[data-duel]').forEach(b => b.onclick = () => close({ run: () => challengePlayer(b.dataset.duel) }));
     tb.querySelectorAll('[data-offer]').forEach(b => b.onclick = () => close({ run: () => newTradeOffer(b.dataset.offer) }));
     tb.querySelectorAll('[data-profile]').forEach(b => b.onclick = () => close({ run: () => profileView(b.dataset.profile) }));

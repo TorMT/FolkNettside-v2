@@ -122,6 +122,11 @@ function db(): PDO {
         act TEXT NOT NULL,
         created INTEGER NOT NULL,
         PRIMARY KEY (duel_id, step, user_id))');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS chat (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL,
+        text TEXT NOT NULL,
+        created INTEGER NOT NULL)');
     $pdo->exec('CREATE TABLE IF NOT EXISTS ratings (
         user_id INTEGER PRIMARY KEY,
         elo REAL NOT NULL DEFAULT 1000,
@@ -385,6 +390,7 @@ case 'leaderboard': {
             'achievements' => is_array($s['achievements'] ?? null) ? count($s['achievements']) : 0,
             'skin'     => is_string($r['skin']) && preg_match(SKIN_RE, $r['skin']) ? $r['skin'] : null,
             'online'   => $r['seen'] !== null && time() - (int)$r['seen'] <= ONLINE_SECONDS,
+            'lastSeen' => $r['seen'] !== null ? (int)$r['seen'] : null,
         ];
     }
     usort($list, fn($a, $b) => $b['xp'] <=> $a['xp']);
@@ -592,7 +598,8 @@ case 'ping': {
     $tr = db()->prepare("SELECT COUNT(*) FROM trades WHERE status = 'open' AND target = ?");
     $tr->execute([$me]);
     $mine = rating($me);
-    out(['online' => $online, 'challenges' => $in->fetchAll(), 'outgoing' => $outq->fetch() ?: null,
+    $chatLast = (int)db()->query('SELECT COALESCE(MAX(id), 0) FROM chat')->fetchColumn();
+    out(['chatLast' => $chatLast, 'online' => $online, 'challenges' => $in->fetchAll(), 'outgoing' => $outq->fetch() ?: null,
         'active' => $active ? (int)$active['id'] : null, 'tradesForMe' => (int)$tr->fetchColumn(),
         'rating' => ['elo' => (int)round((float)$mine['elo']), 'wins' => (int)$mine['wins'], 'losses' => (int)$mine['losses'], 'draws' => (int)$mine['draws']]]);
 }
@@ -739,6 +746,32 @@ case 'duels_recent': {
     $q->execute();
     out(['duels' => array_map(fn($r) => ['p1' => $r['p1'], 'p2' => $r['p2'], 'status' => $r['status'], 'fair' => (bool)$r['fair'],
         'winner' => $r['winner'] === null ? null : ((int)$r['winner'] === (int)$r['p1id'] ? $r['p1'] : $r['p2']), 'at' => (int)$r['updated']], $q->fetchAll())]);
+}
+
+case 'chat': {
+    // Felles chat for alle spillere. Henter de siste meldingene (eller bare de nye etter «since»).
+    auth();
+    $since = max(0, (int)param('since', 0));
+    $q = db()->prepare('SELECT c.id, c.text, c.created, u.username, p.skin FROM chat c JOIN users u ON u.id = c.user_id
+        LEFT JOIN presence p ON p.user_id = c.user_id WHERE c.id > ? ORDER BY c.id DESC LIMIT 60');
+    $q->execute([$since]);
+    $rows = array_reverse($q->fetchAll());
+    out(['messages' => array_map(fn($r) => ['id' => (int)$r['id'], 'username' => $r['username'], 'text' => $r['text'], 'at' => (int)$r['created'],
+        'skin' => is_string($r['skin']) && preg_match(SKIN_RE, $r['skin']) ? $r['skin'] : null], $rows)]);
+}
+
+case 'chat_send': {
+    $u = auth();
+    $text = trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', (string)param('text', '')));
+    $text = mb_substr($text, 0, 300);
+    if ($text === '') fail('Tom melding');
+    $last = db()->prepare('SELECT MAX(created) FROM chat WHERE user_id = ?');
+    $last->execute([(int)$u['id']]);
+    if (time() - (int)$last->fetchColumn() < 2) fail('Vent litt før du sender en ny melding.', 429);
+    db()->prepare('INSERT INTO chat (user_id, text, created) VALUES (?, ?, ?)')->execute([(int)$u['id'], $text, time()]);
+    $id = (int)db()->lastInsertId();
+    db()->prepare('DELETE FROM chat WHERE id <= ?')->execute([$id - 1000]);      // behold de siste 1000
+    out(['ok' => true, 'id' => $id]);
 }
 
 default:

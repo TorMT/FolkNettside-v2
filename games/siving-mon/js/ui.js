@@ -74,9 +74,12 @@ const UI = {
 
   // Større panel (lag, leaderboard, bytte, innlogging). build(div, close) fyller innholdet.
   // Piltastene flytter fokus mellom knappene i panelet (nærmeste i den retningen), Enter trykker.
-  panel(title, build) {
+  // opts.size: 'menu' (smal liste ved siden av spillet), 'wide' (kart, flerspiller) eller vanlig. På PC legger panelet seg
+  // som et vindu over spillet i stedet for å dekke hele skjermen.
+  panel(title, build, opts = {}) {
     return new Promise(resolve => {
       const wrap = document.getElementById('panel');
+      wrap.dataset.size = opts.size || 'normal';
       wrap.innerHTML = `<div class="panel-head"><h2></h2><button class="close" aria-label="Lukk">✕</button></div><div class="panel-body"></div>`;
       wrap.querySelector('h2').textContent = title;
       let done = false;
