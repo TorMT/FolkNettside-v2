@@ -1,6 +1,7 @@
 // GENERERT av tools/import_pack.py fra pakkens runtime/balance.mjs og runtime/field.mjs (V4-kampregler, V3-feltregler).
 // Eneste kilde til skade, status, PP, rekkefølge, angrepsvalg og feltlåser. Ikke rediger for hånd.
 // HOOKS er tomme kroker (ingen effekt) som js/held-items.js fyller med V6-holdegjenstandene.
+// V11: statusreglene (søvn, frost/søvn i to handlinger) er lagt inn av v11_status() i importøren.
 const RULES = (() => {
 const HOOKS={damageFactor:()=>1,defenseFactor:()=>1,directHit:(a,d,m,r)=>r.amount,accuracy:(a,m)=>m.acc,orderBonus:()=>0,speedFactor:()=>1,blocksConfusion:()=>false,endTurn:()=>0};
 // V4 reference battle rules; integrate as the single source of damage and status resolution.
@@ -14,7 +15,7 @@ function stabMultiplier(moveType,att){return typesOf(att).includes(moveType)?1.5
 // UID is permanent and travels with a traded monster. Fixed +2/-2 actual points, not a reroll per battle.
 function individualTraits(individual){const uid=typeof individual==='string'?individual:individual?.uid;if(!uid)return {boost:null,penalty:null,offsets:{}};let h=2166136261;for(const c of String(uid)){h=Math.imul(h^c.charCodeAt(0),16777619)>>>0}const i=h%6,j=(i+1+Math.floor(h/6)%5)%6;return {boost:STAT_KEYS[i],penalty:STAT_KEYS[j],offsets:{[STAT_KEYS[i]]:2,[STAT_KEYS[j]]:-2}}}
 function stats(s,L,individual){const [hp,atk,def,spd]=s.base,[sa,sd]=s.baseSpecial||[atk,def];const f=v=>Math.floor(v*2*L/100)+5;const out={hp:Math.floor(hp*2*L/100)+L+10,atk:f(atk),def:f(def),spd:f(spd),spatk:f(sa),spdef:f(sd)};for(const [k,v] of Object.entries(individualTraits(individual).offsets))out[k]=Math.max(1,out[k]+v);return out;}
-function createCombatant(s,level,moves,abilities={},individual){const base=stats(s,level,individual);return {species:s.id,type:s.type,types:typesOf(s),traits:individualTraits(individual),level,base,hp:base.hp,stages:Object.fromEntries(stageKeys.map(k=>[k,0])),pp:Object.fromEntries(moves.map(m=>[m.id,m.pp])),ability:s.ability,abilityKind:abilities[s.ability]?.kind,status:null,confusion:0,guard:false,guardChain:0,acted:false,flinch:false};}
+function createCombatant(s,level,moves,abilities={},individual){const base=stats(s,level,individual);return {species:s.id,type:s.type,types:typesOf(s),traits:individualTraits(individual),level,base,hp:base.hp,stages:Object.fromEntries(stageKeys.map(k=>[k,0])),pp:Object.fromEntries(moves.map(m=>[m.id,m.pp])),ability:s.ability,abilityKind:abilities[s.ability]?.kind,status:null,statusTurns:0,confusion:0,guard:false,guardChain:0,acted:false,flinch:false};}
 const aKind=(a,k)=>a.abilityKind===k;
 function effective(a,k){let v=a.base[k]*stageFactor(a.stages[k]||0);if(k==='spd'){if(a.status==='paralysis')v*=.75;if(aKind(a,'fullSpeed')&&a.hp===a.base.hp)v*=1.1;}if(k==='atk'&&a.status==='burn')v*=.75;return v;}
 function damage(att,def,m,chart,rng=Math.random){const mult=m.id==='__struggle'?1:typeEffectiveness(m.type,def,chart),stab=m.id==='__struggle'?1:stabMultiplier(m.type,att),crit=rng()<(m.critRate??.0625);const special=m.category==='special';let attack=effective(att,special?'spatk':'atk'),defense=effective(def,special?'spdef':'def')*HOOKS.defenseFactor(def,m);let ability=1;if(aKind(att,'lowHp')&&att.hp<=att.base.hp/3&&typesOf(att).includes(m.type))ability*=1.2;if(aKind(def,special?'specialGuard':'physicalGuard'))ability*=.85;const base=((2*att.level/5+2)*m.power*attack/defense)/50+2;return {mult,stab,crit,amount:m.power&&mult?Math.max(1,Math.floor(base*stab*mult*(crit?1.5:1)*(.85+.15*rng())*ability*HOOKS.damageFactor(att,def,m,mult))):0};}
@@ -22,7 +23,7 @@ function turnOrder(a,am,b,bm,rng=Math.random){const p=(am.priority||0)-(bm.prior
 const changeStage=(a,k,v)=>{const old=a.stages[k];a.stages[k]=clamp(old+v,-3,3);return a.stages[k]-old};
 const heal=(a,v)=>{const h=Math.min(a.base.hp-a.hp,Math.max(0,Math.floor(v)));a.hp+=h;return h};
 const hurt=(a,v)=>{const d=Math.min(a.hp,Math.max(0,Math.floor(v)));a.hp-=d;return d};
-function status(a,s){const immune={poison:'immunePoison',paralysis:'immuneParalysis',frost:'immuneFrost',confusion:'immuneConfusion'};if(immune[s]&&a.abilityKind===immune[s])return false;if(s==='confusion'){if(a.confusion||HOOKS.blocksConfusion(a))return false;a.confusion=3;return true;}if(a.status)return false;a.status=s;a.statusTurns=s==='frost'?2:0;return true;}
+function status(a,s){if(!['poison','burn','paralysis','frost','sleep','confusion'].includes(s)||a.statusImmune===s)return false;const immune={poison:'immunePoison',paralysis:'immuneParalysis',frost:'immuneFrost',confusion:'immuneConfusion'};if(immune[s]&&a.abilityKind===immune[s])return false;if(s==='confusion'){if(a.confusion||HOOKS.blocksConfusion(a))return false;a.confusion=3;return true;}if(a.status)return false;a.status=s;a.statusTurns=(s==='frost'||s==='sleep')?2:0;return true;}
 const STRUGGLE={id:'__struggle',name:'Siste innsats',type:'VANLIG',power:45,acc:100,category:'physical',priority:0,effect:{kind:'recoil',value:.25,chance:1}};
 function executeMove(att,def,move,chart,rng=Math.random){
  if(att.hp<=0||def.hp<=0)return {skipped:true};if(att.acted)return {skipped:true};
@@ -30,7 +31,8 @@ function executeMove(att,def,move,chart,rng=Math.random){
  att.acted=true;
  if(att.flinch){att.flinch=false;att.guardChain=0;return {flinch:true};}
  if(att.status==='paralysis'&&rng()<.15){att.guardChain=0;return {paralyzed:true};}
- if(att.status==='frost'&&att.statusTurns>0){att.statusTurns--;if(!att.statusTurns)att.status=null;if(rng()<.25){att.guardChain=0;return {frozen:true};}}
+ if(att.status==='frost'||att.status==='sleep'){const blocked=att.status;att.statusTurns=Math.max(0,(att.statusTurns??2)-1);const expired=att.statusTurns===0;if(expired){att.status=null;att.statusTurns=0;att.statusImmune=blocked;}att.guardChain=0;return {[blocked==='sleep'?'asleep':'frozen']:true,expiredStatus:expired?blocked:null};}
+ att.statusImmune=null;
  if(att.confusion){att.confusion--;if(rng()<.25){att.guardChain=0;return {confused:true,selfDamage:hurt(att,Math.max(1,att.base.hp/16))};}}
  if(move.id&&move.id!==STRUGGLE.id)att.pp[move.id]--;
  const e=move.effect,kind=e?.kind;

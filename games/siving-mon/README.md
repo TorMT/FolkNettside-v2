@@ -200,6 +200,19 @@ forteller av og til hvor du bør gå videre (`veiHint()`), sørover over sundet 
 - **Ratebegrensning:** innlogging per IP (20 per 10 min) og per bruker (8 feil per 10 min), registrering per IP (20 per time).
 - **Direkte kamp:** klienten sender kampreglenes fingeravtrykk (`duelVersion()` i `net.js`: typer, angrep, arter, evner, holdegjenstander og kamp-hooks) og protokollversjon. Serveren avbryter utfordringen hvis de to ikke er like. Rangerte kamper er på level 50 uten vennskapsbonus og endrer ikke ekte HP/PP.
 
+## Kamppresentasjon (V11)
+- Kampen beregnes som før, én gang og med samme tilfeldighet (`RULES.executeMove`/`endTurn`). Det som vises, er en egen visuell kopi (`js/v11/battle-presentation.js`, satt inn med pakkens `patch-battle.py`):
+  - HP, status og statendringer står stille mens angrepet annonseres.
+  - HP faller først på treffet i animasjonen, og hvert treff for seg ved multitreff.
+  - Baren glir på 160–410 ms. Gift/brann/regenerering vises hver for seg.
+  - Et monster forsvinner ikke før treffet.
+- Kampfart ×1/×2/×3 under Innstillinger. Redusert bevegelse viser endringen straks etter meldingen.
+- **Statusregler (V11):**
+  - **Søvn** er en ny primærstatus. Frost og søvn blokkerer nøyaktig to handlingsmuligheter (før: 25 % sjanse) og går så over («… våknet!» / «… tinet!»).
+  - **Ingen evig lås:** rett etter oppvåkning eller opptining kan samme status ikke legges på igjen før monsteret har handlet én gang.
+  - **Teller:** `statusTurns` lagres på monsteret og nullstilles ved helbredelse, RAPIDO, middag, pensjonat, kur og gjenoppliving.
+  - **Nytt angrep:** Nattforelesning (Psykisk, PP 10, 80 %) læres av Pensumspøkelse (22), Skyggefilosof (25), Kaffeskygge (20) og Nabling (23).
+  - **Kilder:** reglene ligger i `rules.js` via importørens `v11_status()`, og data i `js/v11/status.js`. Duellprotokollen er 3, og regel-hashen dekker nå hele RULES.
 ## Kartutvidelser V9 og V10 (Masterpakke V5–V10.1)
 - **V9** (`js/v9/`, installert med pakkens `install.mjs`): 44 nye rom med egen grafikk, NPC, lokalt oppdrag, samleobjekter (94), 30 valgfrie trenere og egne møtetabeller.
   - 19 gamle banke-dører er gjort til innganger med krav (medaljer, feltangrep, TISK, flaskeposter, postgame). Resten av rommene nås via sideinnganger i eksisterende rom og via hverandre.
