@@ -188,6 +188,7 @@ kbd { background: #17344a; border: 1px solid #2a4e66; border-bottom-width: 2px; 
 .skin small { font-size: 11px; color: var(--muted); }
 .slider { display: flex; flex-direction: column; gap: 4px; margin: 12px 0; }
 .slider input { width: 100%; accent-color: var(--accent); }
+.seg { gap: 6px; } .seg button.sel { background: var(--accent2) !important; color: #04131d !important; border-color: var(--accent2) !important; font-weight: 700; }
 .check { display: flex; gap: 8px; align-items: center; margin: 12px 0; }
 
 /* ---------- Startskjerm ---------- */
@@ -207,6 +208,15 @@ kbd { background: #17344a; border: 1px solid #2a4e66; border-bottom-width: 2px; 
 .start-online p { margin: 4px 0; }
 .keys { text-align: center; margin-top: 12px; }
 
+#fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 6; transition: opacity .18s ease; }
+#fade.on { opacity: 1; }
+/* Overgang inn i kamp: hvite blink, deretter svarte felt som lukkes fra topp og bunn */
+#transition { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+#transition.flash { animation: intro-flash .32s steps(1) 1; }
+@keyframes intro-flash { 0%, 50% { background: rgba(255,255,255,.85); } 25%, 75%, 100% { background: transparent; } }
+#transition::before, #transition::after { content: ''; position: absolute; left: 0; right: 0; height: 50%; background: #05080c; transform: scaleY(0); transition: transform .34s cubic-bezier(.6,0,.4,1); }
+#transition::before { top: 0; transform-origin: top; } #transition::after { bottom: 0; transform-origin: bottom; }
+#transition.bars::before, #transition.bars::after { transform: scaleY(1); }
 /* Områdenavn når du kommer inn et sted */
 #area { position: absolute; left: 12px; top: 12px; z-index: 3; pointer-events: none; padding: 7px 16px 7px 12px; border-radius: 0 10px 10px 0;
   background: linear-gradient(90deg, rgba(6,16,24,.85), rgba(6,16,24,.55)); border-left: 3px solid var(--accent); color: #f8fafc;

@@ -6,8 +6,9 @@ const OLD_KEY = 'sivingmon-save-v1';
 const SESSION_KEY = 'sivingmon-session-v1';
 const SAVE_VERSION = 2;   // lagringsformatet (serveren kjenner v2)
 const RULES_VERSION = 4;
-const WORLD_VERSION = 2;  // 2: oververdenen er strukket ut med ruter (world.js stretchMap)  // kampreglene (pakkens V4). Lagringer uten rules: 4 er fra før pakken og migreres ved innlasting.
-const STEP_MS = 140;
+const WORLD_VERSION = 3;  // 2: oververdenen strukket ut med ruter, 3: byene gjort større (søm gjennom byene)
+// Kampreglene (pakkens V4). Lagringer uten rules: 4 er fra før pakken og migreres ved innlasting.
+const STEP_MS = 150, RUN_MS = 85;
 const ENCOUNTER_RATE = 0.1;
 
 const game = {
@@ -56,15 +57,16 @@ const game = {
     save.party = save.party.map(m => migrateMon(m, from)).filter(Boolean);
     save.box = save.box.map(m => migrateMon(m, from)).filter(Boolean);
     // Verden v2: oververdenen er strukket ut med ruter mellom byene. Flytt posisjoner og koordinatnøkler.
-    if (worldV < 2) {
-      const P = (x, y) => stretchPoint(MAP_DEFS.trondheim, x, y);
+    if (worldV < 3) {
+      const P = worldV < 2 ? (x, y) => stretchPoint(MAP_DEFS.trondheim, x, y)
+        : (x, y) => stretchPoint(MAP_DEFS.trondheim, unstretch(STRETCH_V2.x, x), unstretch(STRETCH_V2.y, y));
       const rekey = obj => Object.fromEntries(Object.entries(obj || {}).map(([k, v]) => { const [x, y] = k.split(',').map(Number); return Number.isFinite(y) ? [P(x, y).join(','), v] : [k, v]; }));
       if (save.map === 'trondheim') [save.x, save.y] = P(save.x, save.y);
       if (save.respawn?.map === 'trondheim') [save.respawn.x, save.respawn.y] = P(save.respawn.x, save.respawn.y);
       const ms = save.maps.trondheim;
       if (ms) { ms.cleared = rekey(ms.cleared); ms.slots = rekey(ms.slots); for (const k of Object.keys(ms.crates || {})) { const [x, y] = String(ms.crates[k]).split(',').map(Number); ms.crates[k] = P(x, y).join(','); } }
       for (const k of Object.keys(save.flags)) { const mm = /^ev_trondheim_(\d+)_(\d+)$/.exec(k); if (mm) { const [x, y] = P(+mm[1], +mm[2]); save.flags[`ev_trondheim_${x}_${y}`] = save.flags[k]; delete save.flags[k]; } }
-      delete save.tiskProgress;
+      delete save.tiskProgress;   // TISK-runden er koordinater på kartet: start den på nytt
     }
     save.worldV = WORLD_VERSION;
     // Vennskap mangler i eldre lagringer: 50, starteren (egen, ikke byttet) 70
@@ -263,7 +265,7 @@ async function startMenu() {
   game.busy = true;
   const local = game.loadLocal();
   const hasOld = (() => { try { return !!localStorage.getItem(OLD_KEY); } catch (e) { return false; } })();
-  Sound.music('samfundet');
+  Sound.music('tittel');
   const choice = await UI.panel('Siving-Mon', (body, close) => {
     const online = Api.enabled();
     body.closest('#panel').classList.add('start');
@@ -340,9 +342,17 @@ async function loadGame(choice) {
     syncWorldState(); game.saveLocal();
     if (Api.token) game.syncServer().catch(e => toast(e.message));
   }
+  Settings.adopt(game.save);
   Net.start();
   Sound.area();
   checkAchievements();
+}
+
+// Overgang mellom kart (dører, buss, teleport): skjermen tones kort til svart.
+function screenFade(on) {
+  const el = document.getElementById('fade'); if (!el) return Promise.resolve();
+  el.classList.toggle('on', !!on);
+  return sleep(on && !prefersReducedMotion() ? 180 : 0);
 }
 
 // ---------- Input ----------
@@ -351,13 +361,14 @@ function bindInput() {
     const k = KEYMAP[e.key];
     if (!k || e.target.matches?.('input, textarea, select')) return;
     e.preventDefault();
-    if (UI.active) { if (!UI.active.panel || k === 'back') UI.active.onKey(k); return; }
+    if (UI.active) { UI.active.onKey(k); return; }
     if (['up', 'down', 'left', 'right'].includes(k)) game.held.add(k);
     else if (k === 'ok') interact();
     else if (k === 'menu' || k === 'back') openMenu();
   });
-  addEventListener('keyup', e => { const k = KEYMAP[e.key]; if (k) game.held.delete(k); });
-  addEventListener('blur', () => game.held.clear());
+  addEventListener('keyup', e => { const k = KEYMAP[e.key]; if (k) game.held.delete(k); if (e.key === 'Shift') game.run = false; });
+  addEventListener('keydown', e => { if (e.key === 'Shift') game.run = true; });   // løp med Shift
+  addEventListener('blur', () => { game.held.clear(); game.run = false; });
   document.querySelectorAll('[data-pad]').forEach(b => {
     const k = b.dataset.pad;
     b.addEventListener('pointerdown', e => {
@@ -365,9 +376,10 @@ function bindInput() {
       if (UI.active) { UI.active.onKey(k); return; }
       if (['up', 'down', 'left', 'right'].includes(k)) game.held.add(k);
       else if (k === 'ok') interact();
+      else if (k === 'back' && game.held.size) game.run = true;   // B mens du går = løp
       else openMenu();
     });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => game.held.delete(k)));
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => { game.held.delete(k); if (k === 'back') game.run = false; }));
   });
 }
 
@@ -378,17 +390,19 @@ function loop(now) {
     syncWorldState();
     if (game.lastTick && !document.hidden) game.save.playtime += Math.min(1000, now - game.lastTick);
     game.lastTick = now;
-    if (!game.busy && !UI.active && game.held.size && now - game.lastStep > STEP_MS) {
+    const running = Settings.cfg.autoRun ? !game.run : game.run;
+    const stepMs = running ? RUN_MS : STEP_MS;
+    if (!game.busy && !UI.active && game.held.size && now - game.lastStep > stepMs) {
       game.lastStep = now;
       step([...game.held].pop());
     }
     // Glidende bevegelse: spilleren (og kameraet og følgeren) tegnes mellom forrige og nye rute i løpet av ett steg
-    const a = game.anim, p = a ? Math.min(1, (now - a.t0) / STEP_MS) : 1;
+    const a = game.anim, p = a ? Math.min(1, (now - a.t0) / (a.dur || STEP_MS)) : 1;
     const ox = a && p < 1 ? -a.dx * (1 - p) * TILE : 0, oy = a && p < 1 ? -a.dy * (1 - p) * TILE : 0;
     const fv = followerView();
     if (fv && a && p < 1 && follower.prev) { fv.ox = (follower.prev[0] - fv.x) * (1 - p) * TILE; fv.oy = (follower.prev[1] - fv.y) * (1 - p) * TILE; }
     idleNpcs(curMap(), now);
-    drawWorld(wctx, curMap(), { x: game.save.x, y: game.save.y, ox, oy, dir: game.save.dir, color: game.save.color, skinId: game.save.skinId, follower: fv, moving: (a && p < 1) || (now - game.lastStep < STEP_MS + 40 && game.held.size > 0) });
+    drawWorld(wctx, curMap(), { x: game.save.x, y: game.save.y, ox, oy, dir: game.save.dir, color: game.save.color,  skinId: game.save.skinId, lvl: game.save.lvl || 0, follower: fv, moving: (a && p < 1) || (now - game.lastStep < STEP_MS + 40 && game.held.size > 0) });
   } else { wctx.fillStyle = '#0c4a6e'; wctx.fillRect(0, 0, canvas.width, canvas.height); }
   requestAnimationFrame(loop);
 }
@@ -407,6 +421,9 @@ async function step(dir) {
     }
     return;
   }
+  // Nivåer (platåer, trapper, broer): sjekk om steget er lov på nivået du står på
+  const lvlAfter = walkable(m, nx, ny) ? levelMove(m, s, nx, ny, dir) : 0;
+  if (lvlAfter === null) return;
   if (!walkable(m, nx, ny)) {
     const o = objAt(m, nx, ny), ch = tileAt(m, nx, ny);
     if (o && o.type === 'gate' && o.text) { game.held.clear(); await withBusy(() => UI.say(o.text)); }
@@ -414,7 +431,8 @@ async function step(dir) {
     return;
   }
   const from = [s.x, s.y];
-  game.anim = { dx, dy, t0: performance.now() };   // glidende steg (tegnes i loop)
+  s.lvl = lvlAfter;
+  game.anim = { dx, dy, t0: performance.now(), dur: (Settings.cfg.autoRun ? !game.run : game.run) ? RUN_MS : STEP_MS };   // glidende steg (tegnes i loop)
   s.x = nx; s.y = ny;
   if (s.skinId === 'tisk' || s.tiskProgress) tiskStep(from, [nx, ny]);
   followerStep(from, dir);
@@ -439,6 +457,16 @@ async function step(dir) {
   if (z && ENCOUNTERS[z.table] && Math.random() < ENCOUNTER_RATE) { game.held.clear(); await withBusy(() => wildEncounter(z.table)); }
 }
 
+// Nivå etter et steg, eller null hvis steget ikke går (f.eks. ut over kanten av en bro eller rett opp på et platå).
+function levelMove(m, s, nx, ny, dir) {
+  const lvl = s.lvl || 0, from = tileAt(m, s.x, s.y), to = tileAt(m, nx, ny);
+  const deckTo = m.decks.get(nx + ',' + ny), deckFrom = m.decks.get(s.x + ',' + s.y), vert = dir === 'up' || dir === 'down';
+  if (deckTo) { const along = deckTo === 'v' ? vert : !vert; return (lvl === 1 ? along : !along) ? lvl : null; }
+  if (to === 'h') return lvl === 1 || from === 'S' ? 1 : null;
+  if (to === 'S') return from === 'h' || deckFrom && lvl === 1 ? 1 : lvl;
+  if (from === 'S') return 0;
+  return lvl === 1 && (from === 'h' || deckFrom) ? null : 0;
+}
 async function doWarp(o) {
   const s = game.save;
   if (o.cond && !o.cond(stateHelpers(curMap()))) { if (o.locked) await UI.say(o.locked); s.y -= DIRV[s.dir][1]; s.x -= DIRV[s.dir][0]; return; }
@@ -454,7 +482,8 @@ async function doWarp(o) {
 }
 async function warpTo(map, x, y, dir) {
   const s = game.save;
-  s.map = map; s.x = x; s.y = y; s.dir = dir || s.dir;
+  await screenFade(1);
+  s.map = map; s.x = x; s.y = y; s.dir = dir || s.dir; s.lvl = tileAt(getMap(map), x, y) === 'h' ? 1 : 0;   // dør på et platå: du står oppe
   resetTisk();
   followerReset();
   game.anim = null;
@@ -465,6 +494,7 @@ async function warpTo(map, x, y, dir) {
   syncWorldState();
   Sound.area();
   game.lastRegion = regionAt(m, x, y);
+  screenFade(0);
   showArea(m.id === OW ? game.lastRegion : null, m.id === OW ? null : m.name);
   if (m.onEnter) await runEvent(m.onEnter);
   game.autosave();
@@ -778,7 +808,7 @@ async function openMenu() {
       ['wardrobe', '👕', 'Garderobe', SKINS[s.skinId]?.name || ''],
       ['ach', '🏆', 'Prestasjoner', `${nAch}/${Object.keys(ACHIEVEMENTS).length}`],
       ['bus', '🚌', 'Buss', s.flags.bus ? 'Reis raskt' : 'Ikke låst opp', !s.flags.bus],
-      ['sound', Sound.cfg.muted ? '🔇' : '🔊', 'Lyd', Sound.cfg.muted ? 'Av' : 'På'],
+      ['sound', '⚙️', 'Innstillinger', Settings.cfg.muted ? 'Lyd av' : 'Lyd, tekst, løping'],
       ['save', '💾', 'Lagre', online ? 'Server + lokalt' : 'I nettleseren'],
       ['home', '🏠', 'Hovedmeny', ''],
     ];
@@ -788,8 +818,8 @@ async function openMenu() {
       paintSkins(body); Net.badge();
       body.querySelectorAll('[data-k]').forEach(b => b.onclick = () => close(b.dataset.k));
     });
-    const run = { party: partyPanel, dex: dexPanel, bag: bagPanel, card: profilePanel, net: () => multiplayerHub(), wardrobe: wardrobePanel, ach: achievementsPanel, bus: busPanel, sound: soundPanel, save: () => saveNow() };
-    if (pick === 'home') { await saveNow(true); Net.stop(); game.save = null; Sound.music('samfundet'); return startMenu(); }
+    const run = { party: partyPanel, dex: dexPanel, bag: bagPanel, card: profilePanel, net: () => multiplayerHub(), wardrobe: wardrobePanel, ach: achievementsPanel, bus: busPanel, sound: settingsPanel, save: () => saveNow() };
+    if (pick === 'home') { await saveNow(true); Net.stop(); game.save = null; Sound.music('tittel'); return startMenu(); }
     if (run[pick]) await run[pick]();
   } finally { if (game.save) game.busy = false; }
 }

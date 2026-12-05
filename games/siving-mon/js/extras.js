@@ -5,6 +5,8 @@
 // Ett per monster (mon.heldItem). Ligger i save.held (egen beholdning, adskilt fra sekken).
 // Effektene kobles inn i pakkens regler via RULES.HOOKS. Kampdeltakeren har c.heldItem.
 const HELD = HELD_ITEMS;
+// Skins tegnes i samme stil som resten av figurene (tools/make_chars.py)
+for (const id of Object.keys(SKINS)) SKINS[id].sprite = `assets/chars/skin_${id}.png`;
 const heldOf = c => (c && c.heldItem && HELD[c.heldItem] ? c.heldItem : null);
 Object.assign(RULES.HOOKS, {
   // Etter STAB, type, crit, evne og tilfeldig faktor, før avrunding (avrundes én gang i damage()).
@@ -65,31 +67,80 @@ async function equipHeldPanel(mon) {
   });
 }
 
-// ---------- Lyd ----------
-// Musikk per område, kampmusikk, lydeffekter og monsterlyder. Starter først etter et klikk/tastetrykk (nettleserkrav),
-// pauser når fanen er skjult. Volum lagres i nettleseren.
-const REGION_MUSIC = {
-  mannhullet: 'mannhullet', tyholt: 'mannhullet', solsiden: 'mannhullet', munkholmen: 'mannhullet', hc: 'hc', smorekoppen: 'smorekoppen',
-  omega: 'omega', berg: 'berg', aarhonen: 'aarhonen', nabla: 'nabla', abakus: 'abakus', janus: 'janus', bakklandet: 'janus',
-  dragvoll: 'dragvoll', stripa: 'stripa', samfundet: 'samfundet', sluppen: 'sluppen', liga: 'boss', gloshaugen: 'nabla',
+// ---------- Lyd og innstillinger ----------
+// Innstillinger: lagres i nettleseren og i lagringsfila (følger kontoen mellom enheter).
+const SETTINGS_KEY = 'sivingmon-settings';
+const Settings = {
+  cfg: (() => {
+    const base = { music: 0.35, sfx: 0.6, muted: false, text: 'normal', autoRun: false };
+    try { return { ...base, ...JSON.parse(localStorage.getItem('sivingmon-audio') || '{}'), ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; } catch (e) { return base; }
+  })(),
+  set(k, v) {
+    this.cfg[k] = v;
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(this.cfg)); } catch (e) { /* privat modus */ }
+    if (game.save) { game.save.settings = { ...this.cfg }; game.autosave(); }
+    Sound.apply();
+  },
+  // Når en lagring lastes: innstillingene derfra vinner (de ble sist endret der)
+  adopt(save) {
+    if (save && save.settings && typeof save.settings === 'object') {
+      for (const k of Object.keys(this.cfg)) if (k in save.settings && typeof save.settings[k] === typeof this.cfg[k]) this.cfg[k] = save.settings[k];
+      try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(this.cfg)); } catch (e) { /* */ }
+    } else if (save) save.settings = { ...this.cfg };
+    Sound.apply();
+  },
 };
+
+// Musikk: eget spor per by, rutetema, kamptype og noen steder (tools/make_music.py). Mellom spor toner det ene ut mens
+// det neste tones inn. Effekter og monsterlyder fra V6. Starter først etter et klikk/tastetrykk (nettleserkrav).
+const MUSIC = ['tittel', 'mannhullet', 'hc', 'smorekoppen', 'omega', 'berg', 'aarhonen', 'nabla', 'abakus', 'samfundet', 'stolavs', 'moholt', 'bakklandet',
+  'dragvoll', 'liga', 'sluppen', 'rute_park', 'rute_kyst', 'rute_fjell', 'rute_lov', 'rute_myr', 'rute_industri', 'kamp_vill', 'kamp_trener', 'kamp_sjef', 'kamp_pvp', 'rapido'];
+const REGION_MUSIC = {
+  mannhullet: 'mannhullet', tyholt: 'mannhullet', solsiden: 'bakklandet', laven: 'mannhullet', munkholmen: 'mannhullet', hc: 'hc', smorekoppen: 'smorekoppen',
+  omega: 'omega', berg: 'berg', aarhonen: 'aarhonen', nabla: 'nabla', abakus: 'abakus', janus: 'bakklandet', bakklandet: 'bakklandet', bakklandet_skjult: 'bakklandet',
+  dragvoll: 'dragvoll', stripa: 'liga', samfundet: 'samfundet', sluppen: 'sluppen', liga: 'liga', glos: 'liga', nidaros: 'stolavs', stolavs: 'stolavs', moholt: 'moholt',
+};
+const musicSrc = key => (MUSIC.includes(key) ? `assets/music/${key}.mp3` : AUDIO.music[key]);
 const Sound = {
-  cfg: (() => { try { return { music: 0.35, sfx: 0.6, muted: false, ...JSON.parse(localStorage.getItem('sivingmon-audio') || '{}') }; } catch (e) { return { music: 0.35, sfx: 0.6, muted: false }; } })(),
+  get cfg() { return Settings.cfg; },
   unlocked: false, track: null, el: null, wanted: null,
-  save() { try { localStorage.setItem('sivingmon-audio', JSON.stringify(this.cfg)); } catch (e) { /* privat modus */ } this.apply(); },
-  apply() { if (this.el) { this.el.volume = this.cfg.music; if (this.cfg.muted || document.hidden) this.el.pause(); else if (this.unlocked) this.el.play().catch(() => {}); } },
+  save() { Settings.set('music', this.cfg.music); },
+  apply() {
+    if (!this.el) return;
+    if (!this.fading) this.el.volume = this.cfg.music;
+    if (this.cfg.muted || document.hidden) this.el.pause(); else if (this.unlocked) this.el.play().catch(() => {});
+  },
   music(key) {
     this.wanted = key;
-    if (!this.unlocked || !AUDIO.music[key] || this.track === key) return;
-    if (this.el) this.el.pause();
-    this.track = key;
-    this.el = Object.assign(new Audio(AUDIO.music[key]), { loop: true, volume: this.cfg.music });
-    if (!this.cfg.muted && !document.hidden) this.el.play().catch(() => {});
+    const src = musicSrc(key);
+    if (!this.unlocked || !src || this.track === key) return;
+    const old = this.el, el = Object.assign(new Audio(src), { loop: true, volume: 0 });
+    this.track = key; this.el = el;
+    if (!this.cfg.muted && !document.hidden) el.play().catch(() => {});
+    // Kryssfade (0,9 s)
+    const t0 = performance.now(), from = old ? old.volume : 0;
+    this.fading = true;
+    const tick = () => {
+      const k = Math.min(1, (performance.now() - t0) / 900);
+      if (this.el === el) el.volume = this.cfg.music * k;
+      if (old) old.volume = Math.max(0, from * (1 - k));
+      if (k < 1) requestAnimationFrame(tick); else { if (old) old.pause(); if (this.el === el) this.fading = false; }
+    };
+    requestAnimationFrame(tick);
   },
   play(src, vol) { if (!this.unlocked || this.cfg.muted || !src || document.hidden) return; const a = new Audio(src); a.volume = vol; a.play().catch(() => {}); },
   sfx(key) { this.play(AUDIO.sfx[key], this.cfg.sfx); },
   cry(species) { this.play(AUDIO.cries[String(species)], this.cfg.sfx * 0.8); },
-  area() { if (game.save) this.music(REGION_MUSIC[game.curRegion()] || REGION_MUSIC[curMap().region] || 'samfundet'); },
+  area() {
+    if (!game.save) return;
+    const r = game.curRegion(), route = typeof ROUTES !== 'undefined' && ROUTES.find(x => x.id === r);
+    this.music(route ? 'rute_' + route.theme : REGION_MUSIC[r] || REGION_MUSIC[curMap().region] || 'samfundet');
+  },
+  battle(opts) {
+    const t = opts.trainer || '';
+    this.music(opts.live || opts.pvp ? 'kamp_pvp' : opts.wild && !opts.legendary ? 'kamp_vill'
+      : /^(gym|elite_|liga_|rektor|eksamen|dragvoll_boss|krypt_boss|munk_boss|postgame)/.test(t) || opts.legendary || opts.fiveMinutes ? 'kamp_sjef' : 'kamp_trener');
+  },
 };
 ['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, () => {
   if (Sound.unlocked) return;
@@ -98,17 +149,23 @@ const Sound = {
 }, { passive: true }));
 document.addEventListener('visibilitychange', () => Sound.apply());
 
-function soundPanel() {
-  return UI.panel('Lyd', body => {
-    const c = Sound.cfg;
-    body.innerHTML = `<label class="slider">Musikk <input type="range" min="0" max="1" step="0.05" value="${c.music}" data-k="music"></label>
-      <label class="slider">Effekter og monsterlyder <input type="range" min="0" max="1" step="0.05" value="${c.sfx}" data-k="sfx"></label>
-      <label class="check"><input type="checkbox" ${c.muted ? 'checked' : ''} data-mute> Slå av all lyd</label>
-      <p class="muted small">Musikken og lydene er korte, syntetiske loops fra V6-tillegget.</p>`;
-    body.querySelectorAll('[data-k]').forEach(i => i.oninput = () => { c[i.dataset.k] = +i.value; Sound.save(); if (i.dataset.k === 'sfx') Sound.sfx('menu'); });
-    body.querySelector('[data-mute]').onchange = e => { c.muted = e.target.checked; Sound.save(); };
+function settingsPanel() {
+  return UI.panel('Innstillinger', body => {
+    const c = Settings.cfg;
+    body.innerHTML = `<h3>Lyd</h3>
+      <label class="check"><input type="checkbox" ${c.muted ? 'checked' : ''} data-b="muted"> Slå av all lyd</label>
+      <label class="slider">Musikk <input type="range" min="0" max="1" step="0.05" value="${c.music}" data-n="music"></label>
+      <label class="slider">Effekter og monsterlyder <input type="range" min="0" max="1" step="0.05" value="${c.sfx}" data-n="sfx"></label>
+      <h3>Spill</h3>
+      <div class="row seg">Tekstfart: ${['sakte', 'normal', 'rask', 'straks'].map(v => `<button data-text="${v}" class="${c.text === v ? 'sel' : ''}">${v[0].toUpperCase() + v.slice(1)}</button>`).join('')}</div>
+      <label class="check"><input type="checkbox" ${c.autoRun ? 'checked' : ''} data-b="autoRun"> Løp alltid (hold Shift/B for å gå)</label>
+      <p class="muted small">Innstillingene huskes i denne nettleseren${Api.token ? ' og på kontoen din' : ''}.</p>`;
+    body.querySelectorAll('[data-n]').forEach(i => i.oninput = () => { Settings.set(i.dataset.n, +i.value); if (i.dataset.n === 'sfx') Sound.sfx('menu'); });
+    body.querySelectorAll('[data-b]').forEach(i => i.onchange = () => Settings.set(i.dataset.b, i.checked));
+    body.querySelectorAll('[data-text]').forEach(b => b.onclick = () => { Settings.set('text', b.dataset.text); body.querySelectorAll('[data-text]').forEach(x => x.classList.toggle('sel', x === b)); });
   });
 }
+const soundPanel = settingsPanel;
 
 // ---------- Shiny og skjult evne ----------
 const SHINY_RATE = 1 / 4096, HIDDEN_ABILITY_RATE = 0.02;
@@ -199,7 +256,7 @@ function paintSkins(root) {
   root.querySelectorAll('canvas[data-skin]').forEach(c => {
     const sk = SKINS[c.dataset.skin]; if (!sk) return;
     const img = drawMon.cache[sk.sprite] ||= Object.assign(new Image(), { src: sk.sprite });
-    const draw = () => { const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.clearRect(0, 0, c.width, c.height); x.drawImage(img, 24, 0, 24, 32, 0, 0, c.width, c.height); };
+    const draw = () => { const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.clearRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, 24, 32, 0, 0, c.width, c.height); };
     if (img.complete && img.naturalWidth) draw(); else img.addEventListener('load', draw, { once: true });
   });
 }

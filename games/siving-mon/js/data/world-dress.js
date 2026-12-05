@@ -8,8 +8,11 @@
 (() => {
   const def = MAP_DEFS[OW];
   for (const r of OW_REGIONS) {
-    const [x, y] = stretchPoint(def, r[1], r[2]), [x2, y2] = stretchPoint(def, r[1] + r[3] - 1, r[2] + r[4] - 1);
-    r[1] = x; r[2] = y; r[3] = x2 - x + 1; r[4] = y2 - y + 1;
+    const ex = r[1] + r[3] - 1, ey = r[2] + r[4] - 1;
+    const [x, y] = stretchPoint(def, r[1], r[2]), [x2, y2] = stretchPoint(def, ex, ey);
+    // En bysøm i områdets siste kolonne/rad: kopiene hører til området (byen blir større mot øst/sør)
+    const extra = (seams, v) => (seams.find(z => z[2] && z[0] === v) || [0, 0])[1];
+    r[1] = x; r[2] = y; r[3] = x2 - x + 1 + extra(def.stretch.x, ex); r[4] = y2 - y + 1 + extra(def.stretch.y, ey);
   }
 })();
 
@@ -20,6 +23,44 @@ const REGION_NAMES = {
   sluppen: 'Sluppen', tyholt: 'Tyholttårnet',
 };
 const ROUTES = [];
+
+// ---------- Temaer: hver rute og hver by har sitt eget preg ----------
+// Farger (gress, skog, stein), trær og pynt per tema. terrain.js leser temaet per felt (m.theme), så bakken skifter preg.
+const THEMES = {
+  park:     { name: 'Parkvei', grass: '#86cc62', dark: '#6fb44f', light: '#a3dd7c', forest: '#6aaa50', trees: ['oak', 'oak', 'birch'], props: ['flowerbed', 'bench', 'lamp', 'flowerbed', 'bush'], flowers: 9 },
+  kyst:     { name: 'Kyststi', grass: '#a3c76d', dark: '#8bb05a', light: '#bad88d', forest: '#7aa95a', trees: ['pine', 'pine', 'oak'], props: ['stump', 'stone', 'bush', 'stone'], sand: true },
+  fjell:    { name: 'Fjellsti', grass: '#74ad5c', dark: '#5b9349', light: '#8ec274', forest: '#4f7c42', trees: ['pine', 'pine', 'pine', 'birch'], props: ['stone', 'stone', 'stump', 'bush'], overpass: true },
+  lov:      { name: 'Løvskog', grass: '#aab45a', dark: '#929d49', light: '#c2c873', forest: '#87893f', trees: ['oak', 'birch', 'oak'], tint: 'rgba(214,112,32,0.55)', props: ['mushroom', 'stump', 'bush', 'mushroom'] },
+  myr:      { name: 'Myr', grass: '#6f9e5a', dark: '#557f48', light: '#86b06e', forest: '#4c7342', trees: ['birch', 'pine', 'birch'], props: ['mushroom', 'stump', 'bush'], pond: true },
+  industri: { name: 'Industriområde', grass: '#8fb562', dark: '#7aa052', light: '#a5c67a', forest: '#6b8f4d', trees: ['pine', 'oak'], props: ['barrel', 'traffic_cone', 'crate', 'barrel', 'pipe'], overpass: true, gravel: true },
+};
+// Byene: farge på brosteinen og hvilken pynt som hører hjemme der
+const TOWN_STYLE = {
+  mannhullet: { stone: '#c6cfdb', lawn: '#86c46a', props: ['bench', 'lamp', 'barrel', 'flowerbed'] }, tyholt: { stone: '#c6cfdb', lawn: '#86c46a', props: ['bench', 'lamp', 'flowerbed'] },
+  solsiden: { stone: '#d9d2c3', lawn: '#8fcb69', props: ['bench', 'barrel', 'lamp', 'bicycle'] }, laven: { stone: '#d6cfc2', lawn: '#9cbf68', props: ['barrel', 'stump', 'crate'] },
+  hc: { stone: '#d4d9cc', lawn: '#7fc78a', props: ['test_tube_rack', 'barrel', 'potted_plant', 'flowerbed'] }, smorekoppen: { stone: '#c4beb4', lawn: '#97ad62', props: ['gear_machine', 'pipe', 'barrel', 'crate', 'traffic_cone'] },
+  omega: { stone: '#d2ccb6', lawn: '#9fbe5c', props: ['transformer', 'power_box', 'lamp', 'traffic_cone'] }, berg: { stone: '#c9b8a2', lawn: '#a3a865', props: ['ore', 'stone', 'barrel', 'stump'] },
+  aarhonen: { stone: '#d3c3a4', lawn: '#8bb453', props: ['stump', 'crate', 'birch', 'small_tree'] }, nabla: { stone: '#cdc8de', lawn: '#86bf8a', props: ['chalkboard', 'lamp', 'bench', 'potted_plant'] },
+  abakus: { paved: true, neon: '#22d3ee', stone: '#3c4454', lawn: '#6fa767', props: ['server_rack', 'lamp', 'bicycle', 'computer'] }, samfundet: { stone: '#d2a894', lawn: '#7fc35e', props: ['bench', 'lamp', 'flowerbed', 'bicycle'] },
+  stolavs: { stone: '#dde1e6', lawn: '#8ccf7a', props: ['bench', 'potted_plant', 'flowerbed', 'lamp'] }, bakklandet: { stone: '#d7bf9e', lawn: '#93c564', props: ['flowerbed', 'bench', 'bicycle', 'potted_plant'] },
+  moholt: { stone: '#cbcbcb', lawn: '#88b66a', props: ['bicycle', 'trash', 'bench'] }, glos: { stone: '#d4d4d8', lawn: '#84c862', props: ['bench', 'lamp', 'flowerbed'] },
+  nidaros: { stone: '#cfc9bf', lawn: '#80bd66', props: ['bench', 'lamp', 'flowerbed'] }, sluppen: { stone: '#c7c7cc', lawn: '#8aa784', props: ['lamp', 'bench', 'trash'] },
+};
+function routeTheme(A, B) {
+  const has = (...r) => r.includes(A) || r.includes(B);
+  if (has('berg', 'omega')) return 'fjell';
+  if (has('aarhonen', 'nabla')) return 'lov';
+  if (has('moholt', 'dragvoll')) return 'myr';
+  if (has('hc', 'smorekoppen')) return 'industri';
+  if (has('mannhullet', 'tyholt', 'solsiden', 'laven')) return 'kyst';
+  return 'park';
+}
+const THEME_KEYS = Object.keys(THEMES), TOWN_KEYS = Object.keys(TOWN_STYLE);
+// Temanummer per felt: 1.. = rutetema, 100.. = bystil
+function setTheme(m, x, y, w, h, code) {
+  m.theme ||= new Uint8Array(m.w * m.h);
+  for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) if (i >= 0 && j >= 0 && i < m.w && j < m.h) m.theme[j * m.w + i] = code;
+}
 
 // ---------- Ekstra trenere fra Kreativt tillegg ----------
 // Valgfrie: de står langs rutene og i byene og ber om kamp når du snakker med dem.
@@ -84,8 +125,8 @@ function townTable(m, region) {
 addAfterStretch(OW, m => {
   const st = MAP_DEFS[OW].stretch;
   const bands = [
-    ...st.x.map(([at, n]) => ({ axis: 'x', a: stretchPoint(MAP_DEFS[OW], at, 0)[0] + 1, n })),
-    ...st.y.map(([at, n]) => ({ axis: 'y', a: stretchPoint(MAP_DEFS[OW], 0, at)[1] + 1, n })),
+    ...st.x.filter(z => !z[2]).map(([at, n]) => ({ axis: 'x', a: stretchPoint(MAP_DEFS[OW], at, 0)[0] + 1, n })),
+    ...st.y.filter(z => !z[2]).map(([at, n]) => ({ axis: 'y', a: stretchPoint(MAP_DEFS[OW], 0, at)[1] + 1, n })),
   ].map(b => ({ ...b, b: b.a + b.n - 1 }));
   const inBand = (bd, x, y) => (bd.axis === 'x' ? x >= bd.a && x <= bd.b : y >= bd.a && y <= bd.b) && x >= 0 && y >= 0 && x < m.w && y < m.h;
   const ground = ch => ch !== 'T' && ch !== 'w';
@@ -115,9 +156,16 @@ addAfterStretch(OW, m => {
       n++;
       const id = 'rute_' + n, name = `Rute ${n}`;
       const compSet = new Set(comp.map(([a, b]) => K(a, b)));
+      // Naturlig sperre på tvers av ruten (vann for Fremdrift, småtrær for Motorsag) når ruten fører til en by som
+      // først nås etter at feltangrepet er tilgjengelig. Ellers: høydedrag med bro over stien.
+      const themeKey = routeTheme(A, B), theme = THEMES[themeKey];
+      const belt = beltKind(A, B, n);
+      if (belt && !BELT_SKIP.has(id) && placeBelt(m, bd, comp, belt)) ROUTE_BELTS.push([id, belt]);
+      else if (theme.overpass) placeOverpass(m, bd, comp, compSet, n);
       // Rydd en lysning langs stien (2–4 ruter), med gress (ville monstre) i den ene halvdelen og plen i den andre.
       const grassCells = [], lawnCells = [];
       for (const [cx, cy] of comp) {
+        if (m.noCarve?.has(K(cx, cy))) continue;
         const t = bd.axis === 'x' ? cx - bd.a : cy - bd.a, edge = t < 1 || t > bd.n - 2;
         for (const [px, py] of perp) {
           const depth = 3 + (hash2(cx, cy, 1) % 3);
@@ -152,12 +200,19 @@ addAfterStretch(OW, m => {
       REGION_NAMES[id] = [name, [REGION_NAMES[A], REGION_NAMES[B]].filter(Boolean).join(' – ')].filter(Boolean).join(' · ');
       const table = townTable(m, B) || townTable(m, A);
       if (table && grassCells.length) m.zone(...box, table);
-      ROUTES.push({ id, name, from: A, to: B, table, grass: grassCells.length });
+      ROUTES.push({ id, name, from: A, to: B, table, grass: grassCells.length, theme: themeKey });
       // Skilt ved inngangen, trener midt på, gjenstander i lysningen
       const free = c => !m.objects[K(c[0], c[1])] && !used.has(K(c[0], c[1]));
       const side = lawnCells.concat(grassCells).filter(free);
       const along1 = c => (bd.axis === 'x' ? c[0] : c[1]);
-      const entrance = side.filter(c => comp.some(p => Math.abs(p[0] - c[0]) + Math.abs(p[1] - c[1]) === 1)).sort((a, b) => along1(a) - along1(b))[0];
+      const entrance = side.filter(c => comp.some(p => Math.abs(p[0] - c[0]) + Math.abs(p[1] - c[1]) === 1)).sort((a, b) => along1(a) - along1(b))[0]
+        || comp.filter(c => m.tiles[c[1]][c[0]] === 'g' && !m.decks.has(K(...c)) && free(c)).sort((a, b) => along1(a) - along1(b))[0]   // gresskanten av en bred sti
+        || side.filter(free)[0]
+        || plateauSignSpot(m, bd, comp);   // ellers oppe på platået
+      if (entrance) {
+        const r = OW_REGIONS[OW_REGIONS.length - 1], [ex, ey] = entrance;   // ta med skiltet i ruteområdet
+        const x2 = Math.max(r[1] + r[3] - 1, ex), y2 = Math.max(r[2] + r[4] - 1, ey); r[1] = Math.min(r[1], ex); r[2] = Math.min(r[2], ey); r[3] = x2 - r[1] + 1; r[4] = y2 - r[2] + 1;
+      }
       if (entrance) { m.sign(entrance[0], entrance[1], `${name.toUpperCase()} – ${REGION_NAMES[A] || ''} ↔ ${REGION_NAMES[B] || ''}${table ? '. Ville Siving-Mon i gresset.' : ''}`); used.add(K(...entrance)); }
       const trainer = CREATIVE_TRAINERS.find(t => !used.has(t[0]) && (t[1] === A || t[1] === B));
       const mid = side.filter(free).sort((a, b) => Math.abs((bd.axis === 'x' ? a[0] : a[1]) - (bd.a + bd.n / 2)) - Math.abs((bd.axis === 'x' ? b[0] : b[1]) - (bd.a + bd.n / 2)))
@@ -168,6 +223,9 @@ addAfterStretch(OW, m => {
         m.npc(mid[0], mid[1], { trainer: trainer[0], dir, sight: false, optional: true, color: '#0f766e' });
         used.add(trainer[0]); used.add(K(...mid));
       }
+      // Naturlig sperret lomme ved ruten: småtrær (Motorsag), vann (Fremdrift), steinblokk (Moment) eller fjell (Boring)
+      placePocket(m, bd, [...grassCells, ...lawnCells], n, table, 0);
+      placePocket(m, bd, [...grassCells, ...lawnCells], n, table, 1);
       const loot = ['kaffe', 'monkapsel', 'espresso', 'prokapsel', 'statuskur', 'formelark', 'middag', 'energidrikk'];
       side.filter(free).filter((c, i) => hash2(c[0], c[1], 7) % 19 === 0).slice(0, 2).forEach((c, i) => {
         m.item(c[0], c[1], { item: loot[(n + i) % loot.length], qty: 1 + (hash2(c[0], c[1]) % 2), flag: `item_${id}_${i}` }); used.add(K(...c));
@@ -177,8 +235,23 @@ addAfterStretch(OW, m => {
         if (m.objects[K(cx, cy)] || hash2(cx, cy, 21) % 6) continue;
         let ok = true;
         for (let j = -1; j <= 1 && ok; j++) for (let i = -1; i <= 1 && ok; i++) { const k = K(cx + i, cy + j); if (!carved.has(k) || m.objects[k]) ok = false; }
-        if (ok) m.objects[K(cx, cy)] = { x: cx, y: cy, type: 'deco', img: ['oak', 'birch', 'bush', 'stump', 'flowerbed'][hash2(cx, cy, 22) % 5] };
+        if (ok) m.objects[K(cx, cy)] = { x: cx, y: cy, type: 'deco', auto: true, img: theme.props[hash2(cx, cy, 22) % theme.props.length] };
       }
+      // Temaets særpreg i lysningen: sandflekker ved kysten, grus i industriområdet, en dam i myra
+      for (const [cx, cy] of lawnCells) {
+        if (m.objects[K(cx, cy)]) continue;
+        const blob = hash2(Math.floor(cx / 2), Math.floor(cy / 2), 41) % 4 === 0;
+        if (theme.sand && blob) m.tiles[cy][cx] = 's';
+        if (theme.gravel && blob) m.tiles[cy][cx] = '.';
+      }
+      if (theme.pond) {
+        const pondCells = lawnCells.filter(([cx, cy]) => !m.objects[K(cx, cy)] && hash2(Math.floor(cx / 3), Math.floor(cy / 3), 43) % 3 === 0
+          && [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([dx, dy]) => !compSet.has(K(cx + dx, cy + dy))));
+        for (const [cx, cy] of pondCells) m.tiles[cy][cx] = '~';
+      }
+      const rb = OW_REGIONS[OW_REGIONS.length - 1];
+      setTheme(m, rb[1] - 3, rb[2] - 3, rb[3] + 6, rb[4] + 6, THEME_KEYS.indexOf(themeKey) + 1);
+      REGION_NAMES[id] = REGION_NAMES[id].replace(name, `${name} (${theme.name})`);
     }
   }
   // Trenere som ikke fikk plass langs en rute, står i byen sin
@@ -193,6 +266,111 @@ addAfterStretch(OW, m => {
   }
 });
 
+// Hvilken by kommer i hvilken rekkefølge (medaljen der gir feltangrepet). Byer uten fagprøve teller 0.
+const TOWN_GYM = { mannhullet: 1, tyholt: 1, hc: 2, smorekoppen: 3, omega: 4, berg: 5, aarhonen: 6, nabla: 7, abakus: 8 };
+const ROUTE_BELTS = [];
+// Ruter der en sperre ville stengt noe historien trenger tidligere (funnet med reachability-testen)
+const BELT_SKIP = new Set();
+function beltKind(A, B, n) {
+  const later = Math.max(TOWN_GYM[A] || 0, TOWN_GYM[B] || 0), earlier = Math.min(TOWN_GYM[A] || 9, TOWN_GYM[B] || 9);
+  if (later >= 4 && earlier >= 3) return n % 2 ? 'Y' : '~';   // etter Smørekoppen: Motorsag eller Fremdrift
+  if (later >= 2) return '~';                                   // etter Mannhullet: Fremdrift
+  return null;
+}
+// Sperre over hele stien midt i beltet: to rader vann eller én rad småtrær. Lysningen ryddes ikke rundt den (ingen omvei).
+function placeBelt(m, bd, comp, kind) {
+  const X = bd.axis === 'x', mid = bd.a + Math.floor(bd.n / 2);
+  const rows = kind === '~' ? [mid - 1, mid] : [mid];
+  const cells = comp.filter(([x, y]) => rows.includes(X ? x : y));
+  if (!cells.length) return false;
+  for (const [x, y] of cells) { m.tiles[y][x] = kind; m.noCarve ||= new Set(); }
+  for (const [x, y] of comp) if (Math.abs((X ? x : y) - mid) <= 3) (m.noCarve ||= new Set()).add(x + ',' + y);
+  return true;
+}
+
+// En lomme bak et naturlig hinder: 3×3 felt i skogen ved siden av lysningen, med én inngang. Lommen er omringet av skog,
+// så den kan ikke bli en snarvei; bak hinderet ligger høyt gress og en gjenstand (eller en øy med gjenstand i en dam).
+const POCKET_KINDS = ['Y', '~', 'O', 'R'];
+const POCKET_LOOT = ['industri', 'formelark', 'prokapsel', 'semesterferie', 'espresso', 'statuskur'];
+function placePocket(m, bd, clearing, n, table, k = 0) {
+  const K = (x, y) => x + ',' + y, kind = POCKET_KINDS[(n + k * 2) % POCKET_KINDS.length];
+  const perps = bd.axis === 'x' ? [[0, -1], [0, 1]] : [[-1, 0], [1, 0]];
+  const inBand = (x, y) => (bd.axis === 'x' ? x >= bd.a && x <= bd.b : y >= bd.a && y <= bd.b);
+  for (const [cx, cy] of clearing.slice().sort((p, q) => hash2(p[0], p[1], 31) - hash2(q[0], q[1], 31))) {
+    if (m.objects[K(cx, cy)]) continue;
+    for (const [px, py] of perps) {
+      const ex = cx + px, ey = cy + py;
+      if (m.tiles[ey]?.[ex] !== 'T') continue;
+      // Lommen: 3 felt langs, 3 felt ut, sentrert på inngangen; skog rundt hele (unntatt inngangen fra lysningen)
+      const cells = [];
+      let ok = true;
+      for (let a = -1; a <= 1 && ok; a++) for (let d = 1; d <= 3 && ok; d++) {
+        const x = ex + (px ? px * d : a), y = ey + (py ? py * d : a);
+        cells.push([x, y]);
+      }
+      for (const [x, y] of [...cells, [ex, ey]]) for (let j = -1; j <= 1 && ok; j++) for (let i = -1; i <= 1 && ok; i++) {
+        const nx = x + i, ny = y + j;
+        if (nx === cx && ny === cy) continue;
+        if (!inBand(nx, ny) || m.tiles[ny]?.[nx] !== 'T' && !cells.some(c => c[0] === nx && c[1] === ny) && !(nx === ex && ny === ey)) ok = false;
+        if (m.objects[K(nx, ny)]) ok = false;
+      }
+      if (!ok) continue;
+      const mid = cells[4];   // midten av 3×3
+      if (kind === '~') { for (const [x, y] of cells) m.tiles[y][x] = '~'; m.tiles[ey][ex] = '~'; m.tiles[mid[1]][mid[0]] = 's'; }
+      else { for (const [x, y] of cells) m.tiles[y][x] = ','; m.tiles[ey][ex] = kind; }
+      m.item(mid[0], mid[1], { item: POCKET_LOOT[(n + k) % POCKET_LOOT.length], qty: kind === '~' ? 1 : 2, flag: `item_lomme_${n}_${k}` });
+      if (table && kind !== '~') m.zone(Math.min(...cells.map(c => c[0])), Math.min(...cells.map(c => c[1])), 3, 3, table);
+      return true;
+    }
+  }
+  return false;
+}
+
+// Et ledig felt midt inne på et av platåene ved ruten (ikke ved trapp eller brokar)
+function plateauSignSpot(m, bd, comp) {
+  for (const [cx, cy] of comp) for (let d = -6; d <= 6; d++) {
+    const [x, y] = bd.axis === 'x' ? [cx, cy + d] : [cx + d, cy];
+    if (m.tiles[y]?.[x] !== 'h' || m.objects[x + ',' + y]) continue;
+    if ([[1, 0], [-1, 0], [0, 1], [0, -1]].every(([dx, dy]) => m.tiles[y + dy]?.[x + dx] === 'h' && !m.objects[(x + dx) + ',' + (y + dy)])) return [x, y];
+  }
+  return null;
+}
+// Platå–bro–platå over en sti. u = langs stien, v = på tvers. Platåene omringes av fjellvegg ('|'), og eneste veier
+// opp er trappene ('S') fra stien og broen. Bygges bare i ren skog innenfor beltet, så ingenting annet sperres.
+function placeOverpass(m, bd, comp, compSet, n) {
+  const X = bd.axis === 'x', at = (u, v) => (X ? [u, v] : [v, u]), K = (x, y) => x + ',' + y;
+  const uc = bd.a + Math.floor(bd.n / 2) - 1, vs = comp.filter(([x, y]) => (X ? x : y) === uc).map(([x, y]) => (X ? y : x));
+  if (!vs.length || bd.n < 8) return;
+  const v1 = Math.min(...vs), v2 = Math.max(...vs);
+  if (v2 - v1 > 3 || vs.length !== v2 - v1 + 1) return;
+  const u0 = bd.a, u1 = bd.b;                                     // platåene fyller beltets bredde
+  const sides = [[v1 - 6, v1 - 1, -1], [v2 + 6, v2 + 1, 1]];      // [ytterst, innerst (mot stien), retning]
+  // Alt må være skog i dag (og ikke inntil noe annet enn stien vår)
+  for (const [va, vb] of sides.map(([o, i]) => [Math.min(o, i), Math.max(o, i)])) for (let v = va - 1; v <= vb + 1; v++) for (let u = u0; u <= u1; u++) {
+    const [x, y] = at(u, v), ch = m.tiles[y]?.[x];
+    const edge = v === va - 1 || v === vb + 1;
+    if (ch === undefined || (!edge && ch !== 'T') || (edge && ch !== 'T' && !compSet.has(K(x, y)))) return;
+    if (m.objects[K(x, y)]) return;
+  }
+  const set = (u, v, ch) => { const [x, y] = at(u, v); m.tiles[y][x] = ch; };
+  for (const [outer, inner, dir] of sides) {
+    const vlo = Math.min(outer, inner), vhi = Math.max(outer, inner);
+    for (let v = vlo; v <= vhi; v++) for (let u = u0; u <= u1; u++) {
+      const ring = v === vlo || v === vhi || u === u0 || u === u1;
+      set(u, v, ring ? '|' : 'h');
+    }
+    // Trapp fra stien opp gjennom kanten mot stien, i hver sin ende av broen
+    set(dir < 0 ? u0 + 1 : u1 - 1, inner, 'S');
+    // Brokar: kanten der broen lander er platå
+    set(uc, inner, 'h'); set(uc + 1, inner, 'h');
+    // En gjenstand på platået
+    const [ix, iy] = at(dir < 0 ? u1 - 1 : u0 + 1, (outer + inner) >> 1);
+    m.item(ix, iy, { item: ['prokapsel', 'espresso', 'statuskur', 'formelark', 'middag'][(n + (dir > 0 ? 1 : 0)) % 5], qty: 1, flag: `item_platå_${n}_${dir > 0 ? 's' : 'n'}` });
+  }
+  // Broen over stien (to ruter bred): på nivå 1 går den på tvers av stien
+  for (let v = v1; v <= v2; v++) for (const u of [uc, uc + 1]) { const [x, y] = at(u, v); m.decks.set(K(x, y), X ? 'v' : 'h'); }
+}
+
 // ---------- 3) Bybildet ----------
 // Brostein (q) mellom alt man skal fram til, plen (g) resten, og pynt med fri plass rundt.
 addAfterStretch(OW, m => {
@@ -200,6 +378,7 @@ addAfterStretch(OW, m => {
   for (const [region, rx, ry, rw, rh] of OW_REGIONS) {
     if (region.startsWith('rute_') || region === 'dragvoll') continue;
     const inside = (x, y) => x >= rx && y >= ry && x < rx + rw && y < ry + rh;
+    const style = TOWN_STYLE[region];
     const isGround = (x, y) => inside(x, y) && (m.tiles[y]?.[x] === ':' || m.tiles[y]?.[x] === '.');
     // Mål: feltet foran dører, ved siden av personer/skilt/ting/gjenstander, og innganger fra utsiden
     const goals = [];
@@ -240,18 +419,19 @@ addAfterStretch(OW, m => {
     for (let y = ry; y < ry + rh; y++) for (let x = rx; x < rx + rw; x++) if (isGround(x, y)) {
       const below = m.objects[K(x, y)];
       if (below && below.type === 'warp' && below.door) continue; // dørfeltet beholdes
-      m.tiles[y][x] = path.has(K(x, y)) ? 'q' : 'g';
+      m.tiles[y][x] = path.has(K(x, y)) || style?.paved ? 'q' : 'g';
     }
     // Pynt på plenen: bare der alle åtte naboer er plen og ingen person eller ting står ved siden av
     let placed = [];
-    const props = ['oak', 'birch', 'bush', 'flowerbed', 'bench', 'lamp', 'oak', 'flowerbed', 'small_tree'];
+    const props = style ? [...style.props, 'oak', 'birch'] : ['oak', 'birch', 'bush', 'flowerbed', 'bench', 'lamp', 'oak', 'flowerbed', 'small_tree'];
+    if (style) setTheme(m, rx, ry, rw, rh, 100 + TOWN_KEYS.indexOf(region));
     for (let y = ry + 1; y < ry + rh - 1; y++) for (let x = rx + 1; x < rx + rw - 1; x++) {
-      if (m.tiles[y][x] !== 'g' || m.objects[K(x, y)] || hash2(x, y, 3) % 5) continue;
+      if (m.tiles[y][x] !== 'g' || m.objects[K(x, y)] || m.marks.has(K(x, y)) || hash2(x, y, 3) % 5) continue;
       let ok = true;
-      for (let j = -1; j <= 1 && ok; j++) for (let i = -1; i <= 1 && ok; i++) if (m.tiles[y + j][x + i] !== 'g' || m.objects[K(x + i, y + j)]) ok = false;
+      for (let j = -1; j <= 1 && ok; j++) for (let i = -1; i <= 1 && ok; i++) if (m.tiles[y + j][x + i] !== 'g' || m.objects[K(x + i, y + j)] || m.marks.has(K(x + i, y + j))) ok = false;
       for (let j = -2; j <= 2 && ok; j++) for (let i = -2; i <= 2 && ok; i++) { const o = m.objects[K(x + i, y + j)]; if (o && o.type !== 'deco') ok = false; }
       if (!ok || placed.some(([px, py]) => Math.abs(px - x) < 3 && Math.abs(py - y) < 3)) continue;
-      m.objects[K(x, y)] = { x, y, type: 'deco', img: props[hash2(x, y, 4) % props.length] };
+      m.objects[K(x, y)] = { x, y, type: 'deco', auto: true, img: props[hash2(x, y, 4) % props.length] };
       placed.push([x, y]);
     }
   }

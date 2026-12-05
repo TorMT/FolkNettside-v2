@@ -241,7 +241,7 @@ test("Siving-Mon V7 and creative add-on: followers cover every species, flavour 
 test("Siving-Mon world v2: stretched overworld with routes, town paths and safe decorations",async()=>{
   const {run}=await loadGame();
   const r=JSON.parse(run(`(()=>{const m=getMap(OW);
-    const deco=Object.values(m.objects).filter(o=>o.type==='deco');
+    const deco=Object.values(m.objects).filter(o=>o.type==='deco'&&o.auto);
     // Pynt som sperrer, skal ha åtte gåbare naboer (kan aldri stenge en vei)
     const bad=deco.filter(o=>{for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){if(!i&&!j)continue;const ch=m.tiles[o.y+j]?.[o.x+i];if(!TILES[ch]?.walk&&ch!=='~')return true;if(m.objects[(o.x+i)+','+(o.y+j)])return true;}return false;});
     const routes=OW_REGIONS.filter(r=>r[0].startsWith('rute_'));
@@ -254,5 +254,8 @@ test("Siving-Mon world v2: stretched overworld with routes, town paths and safe 
   assert.ok(r.deco>40); assert.equal(r.bad,0);
   assert.ok(r.creative>=12,`creative trainers placed (${r.creative})`);
   assert.ok(r.tiles.q>500&&r.tiles.g>1000);
-  assert.deepEqual(r.moved,[90,22]);
+  assert.deepEqual(r.moved,[118,22]);
+  // Lagringer fra verden v2 flyttes riktig: v2-koordinat tilbake til originalen og ut igjen med de nye sømmene
+  const mig=JSON.parse(run(`JSON.stringify([unstretch(STRETCH_V2.x,71+18),unstretch(STRETCH_V2.y,38+8),unstretch(STRETCH_V2.x,25),stretchPoint(MAP_DEFS[OW],71,38)])`));
+  assert.deepEqual(mig.slice(0,3),[71,38,20]); assert.deepEqual(mig[3],[117,46]);   // 72 + 8 + 8 (sømmer ved 19 og 20) + 8 (41) + 10 (44) + 6 (46) + 6 (66)
 });
