@@ -197,6 +197,51 @@ E.mbk_vrak = async G => {
   G.set('mbk_found'); game.autosave();
 };
 
+// Fiskeren fra Molde: går Marin, elsker å snakke om fisk og Molde, vil selge bilen sin (han skal kjøpe en RAV4)
+// og tilbyr deg en fiskestang. Sier du nei, kan du snakke med ham igjen og si ja.
+E.molde_fisker = async G => {
+  const who = 'Fiskeren fra Molde';
+  if (G.flag('fiskestang_fatt')) {
+    const lines = ['Visste du at du ser 222 fjelltoppa fra Molde? I har tælt dem. To gonga.', 'RAV4-en kjem neste veke. Hybrid. Da kan i køyre heim te Molde og fiske på straum.',
+      'Bilen min e fortsatt te salgs, forresten. Han dreg litt te høgre, men det gjer i au.', 'Torsken i Molde e større. Det e berre sånn det e. Ikkje diskuter med mæ.',
+      'Har du fått nåkka på stanga? Det bit best rett før forelesning. Derfor e i aldri på forelesning.'];
+    return G.scene([[who, lines[Math.floor(Math.random() * lines.length)]]]);
+  }
+  if (!G.flag('molde_intro')) {
+    await G.scene([[who, 'Hei du! Går du Marin au? I går Marin. Beste linja. Ingen diskusjon.'],
+      [who, 'I e fra Molde, rosebyen! Der står du på kaia og dreg opp torsk så stor at han treng eigen parkeringsplass.']]);
+    await G.scene([[who, 'Apropos parkering: vil du kjøpe bilen min? I ska nemlig kjøpe mæ ein RAV4.']]);
+    const car = await G.choose('Kjøpe bilen hans?', ['Ja, gjerne!', 'Nei takk']);
+    await G.scene(car === 0 ? [[who, 'Du har ikkje lappen? Og ikkje pæng? Hm. Da får i vel prøve å selge han te ein Abakus-student.']]
+      : [[who, 'Synd. Han har berre 300 000 km på telleren, og alle rustflekkan e symmetriske.']]);
+    G.set('molde_intro');
+  } else await G.scene([[who, 'Fint fiskever i dag! I Molde e det alltid fint fiskever. Unntatt når det regne. Det regne alltid.']]);
+  await G.scene([[who, 'Hør her: i har ei ekstra fiskestang. Med ho kan du fiske fra kaia, og det bit dei same monstran som ute på sjøen.']]);
+  if (await G.yes('Ta imot fiskestangen?')) {
+    G.give('fiskestang'); G.set('fiskestang_fatt');
+    await G.say('Du fikk Fiskestang! Stå vendt mot vann og trykk Enter for å fiske (eller Sekk → Bruk).');
+    await G.scene([[who, 'Skitt fiske! Det seie vi i Molde. Det betyr lykke te.']]);
+    game.autosave();
+  } else await G.scene([[who, 'Ho står her om du ombestemme dæ. Berre kom og snakk med mæ igjen.']]);
+};
+
+// Maskinstudenten i Smørekoppen har bygget for mange sykler
+E.maskin_sykkel = async G => {
+  const who = 'Maskinstudent';
+  if (G.flag('sykkel_fatt')) {
+    const lines = ['Sykkelen har 21 gir. Jeg bruker to av dem. Resten er for syns skyld.', 'Hvis kjedet hopper av, er det et designvalg. Det kalles «manuell girkasse».',
+      'Neste prosjekt: en sykkel med CNC-fresede pedaler. Den blir tyngre enn en RAV4.'];
+    return G.scene([[who, lines[Math.floor(Math.random() * lines.length)]]]);
+  }
+  await G.scene([[who, 'Jeg har bygget sju sykler i år. Det er seks for mange for en hybel på fjorten kvadratmeter.'], [who, 'Vil du ha en? Den er sveiset av meg selv. Bremsene er nesten helt sikkert koblet til.']]);
+  if (await G.yes('Ta imot sykkelen?')) {
+    G.give('sykkel'); G.set('sykkel_fatt');
+    await G.say('Du fikk Sykkel! Trykk C (eller Sekk → Bruk) for å sette deg på eller gå av. Du sykler mye fortere enn du går.');
+    await G.scene([[who, 'Husk: høyre brems er foran. Eller venstre. Prøv deg fram på en plen.']]);
+    game.autosave();
+  } else await G.scene([[who, 'Greit. Den står her og tar plass hvis du ombestemmer deg.']]);
+};
+
 // Seilforeningen har mistet tre fendere i stormen (sideoppdrag i Mannhullet og på Tyholt-jordet)
 E.seil_fendere = async G => {
   if (G.flag('fender_done')) return G.scene([['Seiler', 'Fenderne sitter som de skal. Båtene takker deg. På sin måte.']]);

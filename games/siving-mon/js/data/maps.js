@@ -1181,7 +1181,7 @@ addAfterStretch(OW, m => {
     D([[x0 + 3, q + 2, 'boat'], [x0 + 14, q + 3, 'boat'], [x0 + 18, q + 2, 'boat'], [x0 + 22, q + 2, 'boat'], [x0 + 28, q + 3, 'boat'], [x0 + 30, q + 2, 'boat'], [x0 + 26, q + 5, 'buoy'], [x0 + 3, q + 5, 'buoy'],
        [x0 + 8, q, 'crate'], [x0 + 9, q, 'barrel'], [x0 + 17, q, 'barrel'], [x0 + 25, q, 'crate'], [x0 + 33, q, 'barrel']]);
     m.deco(x0 + 2, q, 'footing'); m.overhead(x0 + 2, q, 5, 1, 'crane');           // havnekran
-    N(piers[0], q + 5, 'Fisker: «Det biter best når det regner. Det regner alltid. Derfor er jeg her.»', 'mannhullet_04', 'down');
+    m.npc(piers[0], q + 5, { talk: 'molde_fisker', dir: 'down', walker: 'molde_fisker' });             // fiskeren fra Molde (fiskestang)
     m.npc(x0 + 27, q - 1, { talk: 'mbk_leder', dir: 'down', walker: 'mannhullet_04', cond: has('starter_chosen') });     // MBK ved havna
     { const [vx, vy] = P(78, 31); m.thing(vx, vy, { talk: 'mbk_vrak', img: 'bubbles' }); }                              // vraket ute i sundet
     N(piers[3] + 1, q + 4, 'Matros fra skipet: «Vi går til Kristiansund i kveld. Eller i morgen. Det kommer an på kapteinens kaffe.»', 'mannhullet_06', 'left');
@@ -1193,6 +1193,8 @@ addAfterStretch(OW, m => {
     for (let y = y0 + 4; y <= y0 + 14; y++) { m.mark(a + 1, y, 1, 1, 'road'); m.mark(a + 6, y, 1, 1, 'road'); }
     D([[a + 1, y0 + 8, 'racecar'], [a + 3, y0 + 7, 'tire'], [a + 4, y0 + 11, 'tire'], [a + 7, y0 + 4, 'traffic_cone'], [a, y0 + 14, 'traffic_cone']]);
     N(a + 3, y0 + 15, ['Revolve-ingeniør: «Bilen går fra null til hundre på under tre sekunder.»', 'Revolve-ingeniør: «Fra hundre til null går den på ett sekund. Det kalles en vegg.»'], 'smorekoppen_05', 'up');
+    m.npc(a + 5, y0 + 15, { talk: 'maskin_sykkel', dir: 'up', walker: 'smorekoppen_04' });            // maskinstudenten med syklene
+    D([[a + 6, y0 + 15, 'bicycle'], [a + 7, y0 + 15, 'bicycle']]);
     D([[x0 + 1, b + 1, 'container'], [x0 + 2, b + 1, 'container_b'], [x0 + 4, b + 1, 'container'], [x0 + 5, b + 1, 'container_b'],
        [x0 + 1, b + 5, 'container_b'], [x0 + 2, b + 5, 'container'], [x0 + 4, b + 5, 'container_b'], [x0 + 6, b + 3, 'forklift']]);
     S(x0 + 12, b + 1, 5, 3, 'lager');
@@ -1272,6 +1274,12 @@ addAfterStretch(OW, m => {
     D([[x0 + 4, b + 2, 'statue'], [x0 + 8, b + 4, 'flowerbed'], [x0 + 2, b + 5, 'flowerbed'], [x0 + 12, b + 2, 'bench']]);
     N(x0 + 10, b + 3, 'Guide: «Statuen er av en professor som fant opp kaffepausen. Han står fortsatt og venter på at den skal slutte.»', 'professor_03', 'left');
     I(x0 + 6, b + 6, 'prokapsel', 'glos_1');
+  }
+  // Fremmede i byene gir hint om hvor du bør gå videre (to per by)
+  for (const r of OW_REGIONS) {
+    if (r[0].startsWith('rute_')) continue;
+    Object.values(m.objects).filter(o => o.type === 'npc' && !o.trainer && Array.isArray(o.talk) && o.walker !== 'liis' && o.x >= r[1] && o.x < r[1] + r[3] && o.y >= r[2] && o.y < r[2] + r[4])
+      .sort((p, q) => p.x - q.x || p.y - q.y).slice(0, 2).forEach(o => { o.hint = true; });
   }
   // Prøvene (gymmene) får en tydelig etikett på bygget
   const GYMS = { Havbassenget: 'Hav', Hovedlaboratoriet: 'Kjemi', Maskinhallen: 'Stål', 'Gamle Elektro': 'Strøm', Bergbygget: 'Berg', Trebyggeriet: 'Tre', Realfagbygget: 'Fysikk', Datasalen: 'Data' };

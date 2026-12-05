@@ -331,6 +331,12 @@ function drawWorld(ctx, m, player) {
   persons.push({ y: player.y, draw: () => {
     if (under === '~' && !blit(ctx, 'assets/tiles/boat.png', 0, 0, 32, 32, ppx - 8, ppy - 4, 48, 48)) { ctx.fillStyle = '#92400e'; ctx.beginPath(); ctx.ellipse(ppx + 16, ppy + 26, 15, 6, 0, 0, 7); ctx.fill(); }
     if (under === 'p') { ctx.fillStyle = 'rgba(236,72,153,0.5)'; ctx.beginPath(); ctx.ellipse(ppx + 16, ppy + 28, 14, 5, 0, 0, 7); ctx.fill(); }
+    if (player.cycling) {   // sykkel under spilleren
+      const side = player.dir === 'left' || player.dir === 'right';
+      ctx.strokeStyle = '#111827'; ctx.lineWidth = 2;
+      if (side) { for (const wx of [ppx + 6, ppx + 26]) { ctx.beginPath(); ctx.arc(wx, ppy + 26, 6, 0, 7); ctx.stroke(); } ctx.strokeStyle = '#dc2626'; ctx.beginPath(); ctx.moveTo(ppx + 6, ppy + 26); ctx.lineTo(ppx + 16, ppy + 18); ctx.lineTo(ppx + 26, ppy + 26); ctx.stroke(); }
+      else { ctx.fillStyle = '#111827'; ctx.fillRect(ppx + 14, ppy + 16, 4, 16); ctx.fillStyle = '#dc2626'; ctx.fillRect(ppx + 15, ppy + 20, 2, 8); ctx.fillStyle = '#6b7280'; ctx.fillRect(ppx + 8, ppy + 17, 16, 2); }
+    }
     drawPerson(ctx, ppx, ppy, player.color || '#0f766e', player.dir, true, (typeof SKINS !== 'undefined' && player.skinId && SKINS[player.skinId]?.sprite) || 'spiller_01', !!player.moving, t);
   } });
   const decks = m.decks && m.decks.size && typeof drawDecks === 'function';

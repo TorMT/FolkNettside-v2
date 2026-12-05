@@ -383,6 +383,7 @@ function bindInput() {
   });
   addEventListener('keyup', e => { const k = KEYMAP[e.key]; if (k) game.held.delete(k); if (e.key === 'Shift') game.run = false; });
   addEventListener('keydown', e => { if (e.key === 'Shift') game.run = true; });   // løp med Shift
+  addEventListener('keydown', e => { if ((e.key === 'c' || e.key === 'C') && game.save && !UI.active && !game.busy && !e.target.matches?.('input, textarea')) toggleBike(); });
   addEventListener('blur', () => { game.held.clear(); game.run = false; });
   document.querySelectorAll('[data-pad]').forEach(b => {
     const k = b.dataset.pad;
@@ -406,7 +407,7 @@ function loop(now) {
     if (game.lastTick && !document.hidden) game.save.playtime += Math.min(1000, now - game.lastTick);
     game.lastTick = now;
     const running = Settings.cfg.autoRun ? !game.run : game.run;
-    const stepMs = running ? RUN_MS : STEP_MS;
+    const stepMs = game.save.cycling ? BIKE_MS : running ? RUN_MS : STEP_MS;
     if (!game.busy && !UI.active && game.held.size && now - game.lastStep > stepMs) {
       game.lastStep = now;
       step([...game.held].pop());
@@ -417,7 +418,7 @@ function loop(now) {
     const fv = followerView();
     if (fv && a && p < 1 && follower.prev) { fv.ox = (follower.prev[0] - fv.x) * (1 - p) * TILE; fv.oy = (follower.prev[1] - fv.y) * (1 - p) * TILE; }
     idleNpcs(curMap(), now);
-    drawWorld(wctx, curMap(), { x: game.save.x, y: game.save.y, ox, oy, dir: game.save.dir, color: game.save.color,  skinId: game.save.skinId, lvl: game.save.lvl || 0, follower: fv, moving: (a && p < 1) || (now - game.lastStep < STEP_MS + 40 && game.held.size > 0) });
+    drawWorld(wctx, curMap(), { x: game.save.x, y: game.save.y, ox, oy, dir: game.save.dir, color: game.save.color,  skinId: game.save.skinId, lvl: game.save.lvl || 0, follower: fv, moving: (a && p < 1) || (now - game.lastStep < STEP_MS + 40 && game.held.size > 0), cycling: !!game.save.cycling });
   } else { wctx.fillStyle = '#0c4a6e'; wctx.fillRect(0, 0, canvas.width, canvas.height); }
   requestAnimationFrame(loop);
 }
@@ -447,9 +448,10 @@ async function step(dir) {
     else if (TILES[ch] && TILES[ch].field && !o) { game.held.clear(); await withBusy(() => useField(TILES[ch].field, nx, ny)); }
     return;
   }
+  if (s.cycling && WATER.has(tileAt(m, nx, ny))) s.cycling = false;
   const from = [s.x, s.y];
   s.lvl = lvlAfter;
-  game.anim = { dx, dy, t0: performance.now(), dur: (Settings.cfg.autoRun ? !game.run : game.run) ? RUN_MS : STEP_MS };   // glidende steg (tegnes i loop)
+  game.anim = { dx, dy, t0: performance.now(), dur: s.cycling ? BIKE_MS : (Settings.cfg.autoRun ? !game.run : game.run) ? RUN_MS : STEP_MS };   // glidende steg (tegnes i loop)
   s.x = nx; s.y = ny;
   if (s.skinId === 'tisk' || s.tiskProgress) tiskStep(from, [nx, ny]);
   followerStep(from, dir);
@@ -501,6 +503,7 @@ async function doWarp(o) {
 async function warpTo(map, x, y, dir) {
   const s = game.save;
   await screenFade(1);
+  if (map !== OW) s.cycling = false;
   s.map = map; s.x = x; s.y = y; s.dir = dir || s.dir; s.lvl = tileAt(getMap(map), x, y) === 'h' ? 1 : 0;   // dør på et platå: du står oppe
   resetTisk();
   followerReset();
@@ -567,6 +570,7 @@ async function interact() {
       case 'gate': if (o.text) return UI.say(o.text); return;
     }
     const ch = tileAt(m, x, y);
+    if (WATER.has(ch) && s.bag.fiskestang) return fish(false);
     if (TILES[ch] && TILES[ch].field) return useField(TILES[ch].field, x, y);
   });
 }
@@ -576,6 +580,7 @@ async function talk(t, o) {
   if (typeof t === 'string' && D[t]) { const d = D[t]; return sayLines((game.save.flags.league_cleared && d.postgame) || d.repeat || d.pre); }
   if (typeof t === 'function') return t(G, o);
   for (const line of [].concat(t)) await UI.say(line);
+  if (o && o.hint && Math.random() < 0.7) await UI.say(veiHint());
 }
 
 // Feltangrep på et hinder (pakkens V3-regler). x/y mangler for Lys (mørke grotter).
@@ -944,7 +949,7 @@ function boxPanel() {
   });
 }
 function bagPanel() {
-  return UI.panel('Sekk', body => {
+  return UI.panel('Sekk', (body, close) => {
     const render = () => {
       const s = game.save;
       const groups = [['Fangst', ['ball']], ['Helbredelse', ['heal', 'cure', 'revive', 'pp']], ['Spesielt', ['levelup', 'fossil']], ['Feltmanualer', ['manual']], ['Nøkkelgjenstander', ['key', 'quest']]];
@@ -952,10 +957,14 @@ function bagPanel() {
         const list = Object.entries(ITEMS).filter(([k, it]) => s.bag[k] > 0 && kinds.includes(it.kind));
         if (!list.length) return '';
         return `<h3>${title}</h3>` + list.map(([k, it]) => `<div class="item"><div><b>${esc(it.name)}</b> × ${s.bag[k]}<br><small class="muted">${esc(it.info)}</small></div>
-          ${['heal', 'cure', 'revive', 'levelup', 'pp', 'manual'].includes(it.kind) ? `<button data-use="${k}">Bruk</button>` : ''}</div>`).join('');
+          ${['heal', 'cure', 'revive', 'levelup', 'pp', 'manual'].includes(it.kind) || it.use ? `<button data-use="${k}">Bruk</button>` : ''}</div>`).join('');
       }).join('') + (Object.keys(s.held).length ? '<h3>Holdegjenstander</h3>' + Object.entries(s.held).map(([k, n]) => `<div class="item"><div class="shop-name">${heldIcon(k, 28)}<div><b>${esc(heldName(k))}</b> × ${n}<br><small class="muted">${esc(HELD[k].description)}</small></div></div></div>`).join('')
         + '<p class="muted small">Gi en holdegjenstand til et monster under Lag → Gjenstand.</p>' : '') || '<p class="muted">Sekken er tom.</p>';
-      body.querySelectorAll('[data-use]').forEach(b => b.onclick = async () => { await useItemOutside(b.dataset.use); render(); });
+      body.querySelectorAll('[data-use]').forEach(b => b.onclick = async () => {
+        const k = b.dataset.use;
+        if (ITEMS[k].use) { close(); setTimeout(() => useItemOutside(k), 250); return; }   // fiske/sykle skjer ute i verden
+        await useItemOutside(k); render();
+      });
     };
     render();
   });
@@ -973,6 +982,8 @@ async function pickTarget(text, filter) {
 }
 async function useItemOutside(key) {
   const it = ITEMS[key], s = game.save;
+  if (it.use === 'fish') { if (game.busy) return; return withBusy(() => fish(true)); }
+  if (it.use === 'bike') return toggleBike();
   const say = t => { toast(t); return Promise.resolve(); };
   let m;
   if (it.kind === 'heal') { m = await pickTarget('Hvem?', x => x.hp > 0 && x.hp < maxHp(x)); if (!m) return toast('Ingen trenger det.'); m.hp = Math.min(maxHp(m), m.hp + it.hp); }
@@ -1026,6 +1037,45 @@ function profilePanel() {
       (s.hallOfFame.length ? '<h3>Hall of Fame</h3>' + s.hallOfFame.map(h => `<p><small>${new Date(h.date).toLocaleDateString('no')} – ${esc(h.title)}</small><br>${h.team.map(t => esc(t)).join(', ')}</p>`).join('') : '');
   });
 }
+// ---------- Fiskestang og sykkel ----------
+const WATER = new Set(['~', '*', 'w']);
+// Fisk i vannet du står vendt mot. Du møter de samme monstrene som i vannet der (sonen), ellers de fra havna.
+async function fish(fromBag) {
+  const s = game.save, m = curMap(), [dx, dy] = DIRV[s.dir], x = s.x + dx, y = s.y + dy;
+  if (!WATER.has(tileAt(m, x, y))) { if (fromBag) await UI.say('Du må stå vendt mot vann for å fiske.'); return false; }
+  const z = m.id === OW ? m.zones.find(q => x >= q.x && x < q.x + q.w && y >= q.y && y < q.y + q.h && ENCOUNTERS[q.table]) : null;
+  const table = z ? z.table : 'havna';
+  await UI.say('Du kaster ut snøret …');
+  if (Math.random() < 0.3) { await UI.say('Ingenting napper. Prøv igjen!'); return true; }
+  await UI.say('Noe napper! Du sveiver inn …');
+  s.stats.fished = (s.stats.fished || 0) + 1;
+  await wildEncounter(table);
+  return true;
+}
+function toggleBike() {
+  const s = game.save;
+  if (!s.bag.sykkel) return;
+  if (!s.cycling && curMap().id !== OW) return toast('Du kan ikke sykle innendørs.');
+  if (!s.cycling && WATER.has(tileAt(curMap(), s.x, s.y))) return toast('Ikke på vannet!');
+  s.cycling = !s.cycling; toast(s.cycling ? 'Du setter deg på sykkelen. 🚲' : 'Du går av sykkelen.'); Sound.sfx('menu');
+}
+const BIKE_MS = 70;
+
+// Fremmede gir hint om hvor du bør gå videre (stemmer med historien: sørover over sundet, så sør og vest)
+function veiHint() {
+  const s = game.save, f = s.flags, n = s.medals.length;
+  if (!f.starter_chosen) return 'Har du hentet deg et Siving-Mon på Marinteknisk senter ennå?';
+  if (n === 0) return f.mh_quest_done ? 'Havbassenget har åpnet igjen. Hav-prøven er der inne – den første prøven for nye studenter.' : 'Assistenten ved Havbassenget leter etter et modellskip. Folk på havna vet visst noe.';
+  return ['', 'Folk sier at kjemistudentene i HC er de neste du bør utfordre. HC ligger rett sør, over sundet – det krever Fremdrift.',
+    'Har du vært sør for HC? Bak avleiringene ligger Smørekoppen, der maskinstudentene holder til.',
+    'Enda lenger sør ligger Omega. Steinblokkene på veien flyttes med Moment.',
+    'Vest for Omega går stien opp mot Berg, gruvebyen i fjellsiden.',
+    'Lenger vest, forbi Berg, ligger Aarhønen. Broen dit er visst ødelagt.',
+    'Nord for Aarhønen ligger Nabla. Der er det noe merkelig som foregår, sier de.',
+    'Vest for Nabla ligger Abakus, bak sveveplattformene.',
+    'Har du hørt om Dragvoll? Veien fra Moholt går sørover dit, men den er stengt med en digital bom.'][Math.min(n, 8)];
+}
+
 // ---------- Kart over hele Trondheim (også bussen) ----------
 // Hele oververdenen tegnes i små ruter. Områder du ikke har vært i ennå er grået ut, og områder som er låst til du har
 // bestått flere prøver har en lås. Bussholdeplasser (RAPIDO) du har besøkt kan trykkes på for å reise dit med bussen.

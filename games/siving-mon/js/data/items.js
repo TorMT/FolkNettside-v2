@@ -25,6 +25,8 @@ const ITEMS = {
   // Nøkkel- og oppdragsgjenstander
   adgangskort:  { name: 'Ukjent adgangskort', kind: 'key', info: 'Mistet av en mystisk trener. Et symbol du ikke kjenner igjen.' },
   modellskip:   { name: 'Modellskipet',     kind: 'quest', info: 'Modellen til det viktige forsøket i Havbassenget.' },
+  fiskestang:   { name: 'Fiskestang',       kind: 'key', use: 'fish', info: 'Fra fiskeren fra Molde. Stå vendt mot vann og trykk Bruk (eller Enter) for å fiske. Du møter de samme monstrene som ute på sjøen.' },
+  sykkel:       { name: 'Sykkel',           kind: 'key', use: 'bike', info: 'Bygget av en maskinstudent. Mye raskere enn å gå. Trykk Bruk eller C for å sette deg på eller gå av.' },
   fender:       { name: 'Fender',           kind: 'quest', info: 'En av seilforeningens fendere. Stormen tok den.' },
   reagens:      { name: 'Reagens',          kind: 'quest', info: 'Trengs for å stabilisere reaktoren i HC.' },
   reservedel:   { name: 'Reservedel',       kind: 'quest', info: 'Trengs for å stanse produksjonslinjen i Smørekoppen.' },
