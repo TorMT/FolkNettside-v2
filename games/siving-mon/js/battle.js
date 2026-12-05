@@ -27,7 +27,7 @@ function createMon(species, level, ot = null, moves = null) {
   mon.hp = maxHp(mon);
   return mon;
 }
-function healMon(m) { m.hp = maxHp(m); m.status = null; restorePP(m); }
+function healMon(m) { m.hp = maxHp(m); m.status = null; m.statusTurns = 0; restorePP(m); }
 function healAll(team) { for (const m of team) healMon(m); }
 function alive(team) { return team.filter(m => m.hp > 0); }
 
@@ -142,7 +142,7 @@ async function runBattle(opts) {
   // Kampdeltaker: monsteret (lagret) + pakkens kamptilstand (stages, PP, forvirring osv.)
   const side = mon => {
     const c = RULES.createCombatant(SPECIES[mon.species], mon.level, mon.moves.map(moveObj), ABILITIES, mon);
-    c.hp = Math.max(0, Math.min(c.base.hp, mon.hp)); c.status = mon.status || null; c.statusTurns = mon.status === 'frost' ? 2 : 0;
+    c.hp = Math.max(0, Math.min(c.base.hp, mon.hp)); c.status = mon.status || null; c.statusTurns = (c.status === 'frost' || c.status === 'sleep') ? V11Status.normalize({ hp: 1, status: c.status, statusTurns: mon.statusTurns }).statusTurns : 0;   // V11: telleren følger monsteret
     for (const id of mon.moves) c.pp[id] = mon.pp[id] ?? MOVES[id].pp;
     c.heldItem = mon.heldItem || null;
     c.friendBoost = opts.ranked ? 0 : friendTier(mon).boost;
@@ -152,7 +152,7 @@ async function runBattle(opts) {
   };
   const sync = S => {
     if (!S) return;
-    S.mon.hp = S.c.hp; S.mon.status = S.c.status;
+    S.mon.hp = S.c.hp; S.mon.status = S.c.status; S.mon.statusTurns = S.c.statusTurns || 0;
     for (const id of S.mon.moves) if (id in S.c.pp) S.mon.pp[id] = S.c.pp[id];
     if (!opts.pvp && S.mon.heldItem && !S.c.heldItem) S.mon.heldItem = null; // forbrukt
   };
@@ -294,7 +294,11 @@ async function runBattle(opts) {
     if (ev.skipped || ev.noPP) return;
     if (ev.flinch === true && ev.damage === undefined) return say(`${who} nølte og klarte ikke å handle!`);
     if (ev.paralyzed) return say(`${who} er lammet og klarer ikke å bevege seg!`);
-    if (ev.frozen) return say(`${who} er frosset fast!`);
+    if (ev.frozen || ev.asleep) {
+      await say(ev.asleep ? `${who} sover og kan ikke handle!` : `${who} er frosset fast!`);
+      if (ev.expiredStatus) await say(ev.expiredStatus === 'sleep' ? `${who} våknet!` : `${who} tinet!`);
+      return;
+    }
     if (ev.confused) { if(!reduced) await sleep(120); V11Presentation.settle(attS); Sound.sfx('hit'); await clip(isP ? 'p' : 'e', 'hit', 350); return say(`${who} er forvirret og skadet seg selv! (−${ev.selfDamage} HP)`); }
     await say(`${who} bruker ${move.name}!`);
     if (ev.miss) { await playMove(attS, defS, move.id, 'miss'); return say('Men det bommet!'); }
@@ -316,7 +320,7 @@ async function runBattle(opts) {
       const st = ev.stage, name = st.target === 'selfStage' ? who : target;
       await say(st.value === 0 ? `${name} sitt ${STAT_NAMES[st.stat]} kan ikke endres mer.` : `${name} sitt ${STAT_NAMES[st.stat]} ${st.value > 0 ? 'økte' : 'sank'}${Math.abs(st.value) > 1 ? ' kraftig' : ''}!`);
     }
-    if (ev.status) await say(`${target} ble ${STATUS[ev.status].name}!`);
+    if (ev.status) await say(ev.status === 'sleep' ? `${target} sovnet!` : `${target} ble ${STATUS[ev.status].name}!`);
     if (ev.cleansed) await say(`${who} er kvitt alle statuseffekter.`);
     if (ev.flinch) await say(`${target} nøler!`);
   }
@@ -648,7 +652,7 @@ async function runBattle(opts) {
       const fi = await UI.choose('Hvem skal vekkes?', fainted.map(m => esc(monName(m))));
       if (fi === -1) return 'cancel';
       bag[key]--;
-      fainted[fi].hp = Math.max(1, Math.floor(maxHp(fainted[fi]) * it.ratio)); fainted[fi].status = null;
+      fainted[fi].hp = Math.max(1, Math.floor(maxHp(fainted[fi]) * it.ratio)); fainted[fi].status = null; fainted[fi].statusTurns = 0;
       if (it.pp) restorePP(fainted[fi]);
       await say(`${monName(fainted[fi])} våknet!`);
       return 'used';

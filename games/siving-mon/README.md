@@ -207,7 +207,12 @@ forteller av og til hvor du bør gå videre (`veiHint()`), sørover over sundet 
   - Baren glir på 160–410 ms. Gift/brann/regenerering vises hver for seg.
   - Et monster forsvinner ikke før treffet.
 - Kampfart ×1/×2/×3 under Innstillinger. Redusert bevegelse viser endringen straks etter meldingen.
-- Ikke gjort ennå: V11-statusreglene (søvn, frost i to runder, `statusTurns`, nytt angrep Nattforelesning). De endrer kampreglene og dermed duellenes regel-hash.
+- **Statusregler (V11):**
+  - **Søvn** er en ny primærstatus. Frost og søvn blokkerer nøyaktig to handlingsmuligheter (før: 25 % sjanse) og går så over («… våknet!» / «… tinet!»).
+  - **Ingen evig lås:** rett etter oppvåkning eller opptining kan samme status ikke legges på igjen før monsteret har handlet én gang.
+  - **Teller:** `statusTurns` lagres på monsteret og nullstilles ved helbredelse, RAPIDO, middag, pensjonat, kur og gjenoppliving.
+  - **Nytt angrep:** Nattforelesning (Psykisk, PP 10, 80 %) læres av Pensumspøkelse (22), Skyggefilosof (25), Kaffeskygge (20) og Nabling (23).
+  - **Kilder:** reglene ligger i `rules.js` via importørens `v11_status()`, og data i `js/v11/status.js`. Duellprotokollen er 3, og regel-hashen dekker nå hele RULES.
 
 ## Menyer, chat og spillere
 
