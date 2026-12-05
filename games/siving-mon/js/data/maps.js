@@ -88,7 +88,7 @@ defineMap(OW, {
     rapidoDoor(m, 83, 14, 'mannhullet');
     m.building(67, 20, 5, 3, 'Studenthybel', { key: 'hybel', to: 'hybel', at: 'entry' });
     kioskDoor(m, 73, 20, 'mannhullet');
-    m.building(79, 20, 7, 4, 'Havbassenget', { key: 'havbasseng', to: 'havbasseng', at: 'entry', cond: has('mh_quest_done'), locked: 'Havbassenget er stengt til modellskipet er funnet.' });
+    m.building(79, 20, 7, 4, 'Havbassenget', { col: 5, key: 'havbasseng', to: 'havbasseng', at: 'entry', cond: has('mh_quest_done'), locked: 'Havbassenget er stengt til modellskipet er funnet.' });
     m.label(72, 24, 10, 'MANNHULLET');
     m.sign(66, 13, 'TYHOLT HAVN – Mannhullet, linjeforeningen for marin teknikk. Barslingsplassen er rett utenfor hybelen.');
     m.npc(80, 18, { trainer: 'man_first', dir: 'left', color: '#1d4ed8' });
@@ -447,21 +447,25 @@ interior('bathus', 'Båthuset', 'mannhullet', [
 
 // Hav-prøven: sluser. Spaken ved hver sluse tømmer den (vannet blir gangbart), men fyller den neste.
 interior('havbasseng', 'Havbassenget', 'mannhullet', [
+  // Tre sluser etter hverandre mellom inngangshallen og prøvelederen. Spakene står i hallen.
+  // Å tømme en sluse sender vannet videre til neste sluse, så de må tømmes fra innerst (nærmest deg) og utover.
   '###############',
-  '#.....#...#..B#',
-  '#.a..2#.b.3...#',
-  '#.....#...#...#',
-  '#..1..........#',
-  '#.....#.c.#...#',
-  '#.....#...#...#',
-  '#######D#######',
+  '#.....#.#.#..B#',
+  '#.....1.2.3...#',
+  '#.....#.#.#...#',
+  '#a.b.c#.#.#...#',
+  '#.....#.#.#...#',
+  '#.H..R#.#.#...#',
+  '###D###########',
 ], m => ({
-  a: (x, y) => { m.lever(x, y, { group: 's1', text: on => on ? 'Sluse 1 tømmes. Klunk!' : 'Sluse 1 fylles igjen.' }); },
-  b: (x, y) => { m.lever(x, y, { group: 's2', text: on => on ? 'Sluse 2 tømmes – men sluse 1 fylles!' : 'Sluse 2 fylles.' }); },
-  c: (x, y) => { m.lever(x, y, { group: 's3', text: on => on ? 'Sluse 3 tømmes.' : 'Sluse 3 fylles.' }); },
-  1: (x, y) => { m.sign(x, y, 'Hav-prøven: Få modellskipet gjennom slusene. Tøm slusene i riktig rekkefølge. Spak 1 tømmer sluse 1, spak 2 tømmer sluse 2, spak 3 tømmer sluse 3.'); },
-  2: (x, y) => { m.gate(x, y, { open: S => S.sw('s1') && !S.sw('s2'), text: 'Sluse 1 er full av vann.', color: '#1d4ed8' }); },
-  3: (x, y) => { m.gate(x, y, { open: S => S.sw('s2') && S.sw('s3'), text: 'Sluse 2 og 3 må tømmes for at skipet kan passere.', color: '#1d4ed8' }); },
+  a: (x, y) => { m.thing(x, y, { talk: 'basseng_spak', n: 1, lever: 'tom1', color: '#1d4ed8', glyph: '1' }); },
+  b: (x, y) => { m.thing(x, y, { talk: 'basseng_spak', n: 2, lever: 'tom2', color: '#1d4ed8', glyph: '2' }); },
+  c: (x, y) => { m.thing(x, y, { talk: 'basseng_spak', n: 3, lever: 'tom3', color: '#1d4ed8', glyph: '3' }); },
+  R: (x, y) => { m.thing(x, y, { talk: 'basseng_fyll', color: '#0e7490', glyph: '↺' }); },
+  H: (x, y) => { m.sign(x, y, 'Hav-prøven: Tøm de tre slusene så modellskipet kommer fram. Vannet fra en sluse renner videre inn i neste. Hjulet ved veggen fyller alt på nytt.'); },
+  1: (x, y) => { m.gate(x, y, { water: true, open: S => S.sw('tom1'), text: 'Sluse 1 er full av vann.' }); },
+  2: (x, y) => { m.gate(x, y, { water: true, open: S => S.sw('tom2'), text: 'Sluse 2 er full av vann.' }); },
+  3: (x, y) => { m.gate(x, y, { water: true, open: S => S.sw('tom3'), text: 'Sluse 3 er full av vann.' }); },
   B: (x, y) => { m.npc(x, y, { trainer: 'gym1', dir: 'left', color: '#0ea5e9' }); },
 }), { exit: 'havbasseng' });
 
@@ -635,10 +639,10 @@ interior('hc_lab', 'Hovedlaboratoriet', 'hc', [
   '#.H...........#',
   '#######D#######',
 ], m => ({
-  0: (x, y) => { m.lever(x, y, { group: 'v0', text: on => `Ventil A: ${on ? 'åpen' : 'lukket'}.` }); },
-  1: (x, y) => { m.lever(x, y, { group: 'v1', text: on => `Ventil B: ${on ? 'åpen' : 'lukket'}.` }); },
-  2: (x, y) => { m.lever(x, y, { group: 'v2', text: on => `Ventil C: ${on ? 'åpen' : 'lukket'}.` }); },
-  g: (x, y) => { m.gate(x, y, { open: S => S.sw('v0') && !S.sw('v1') && S.sw('v2'), text: 'Reaktordøra er låst. Prosessen er ikke stabil.', color: '#7e22ce' }); },
+  0: (x, y) => { m.thing(x, y, { talk: 'hc_ventil', group: 'v0', lever: 'v0', label: 'A (syre)', color: '#7e22ce', glyph: 'A' }); },
+  1: (x, y) => { m.thing(x, y, { talk: 'hc_ventil', group: 'v1', lever: 'v1', label: 'B (kjølevann)', color: '#7e22ce', glyph: 'B' }); },
+  2: (x, y) => { m.thing(x, y, { talk: 'hc_ventil', group: 'v2', lever: 'v2', label: 'C (base)', color: '#7e22ce', glyph: 'C' }); },
+  g: (x, y) => { m.gate(x, y, { lamps: ['v0', 'v1', 'v2'], open: S => S.sw('v0') && !S.sw('v1') && S.sw('v2'), text: 'Reaktordøra er låst. Prosessen er ikke stabil: se på lampene over døra.', color: '#7e22ce' }); },
   H: (x, y) => { m.sign(x, y, 'Prosessinstruks: Syre (A) og base (C) skal inn i reaktoren. Kjølevann (B) må være stengt under nøytraliseringen.'); },
   B: (x, y) => { m.npc(x, y, { trainer: 'gym2', dir: 'down', color: '#7e22ce' }); },
 }), { exit: 'hc_lab' });
@@ -1323,7 +1327,9 @@ addAfterStretch(OW, m => {
 const badge = n => () => game.save.medals.includes('gym' + n);
 
 addToMap(OW, m => {
-  const T = (x, y, trainer, dir, color, extra = {}) => m.npc(x, y, Object.assign({ trainer, dir, color }, extra));
+  // Ekstra trenere i byene er frivillige: de står ikke og venter på å se deg, men tar gjerne en kamp hvis du snakker med dem.
+  // (Før kunne man ikke gå ti ruter i HC uten å bli stoppet.) Rivalen stopper deg fortsatt.
+  const T = (x, y, trainer, dir, color, extra = {}) => m.npc(x, y, Object.assign({ trainer, dir, color }, /^rival_/.test(trainer) ? {} : { sight: false, optional: true }, extra));
   const N = (x, y, talk, dir, color, extra = {}) => m.npc(x, y, Object.assign({ talk, dir, color }, extra));
   // Mannhullet / Tyholt / Solsiden / Øya
   N(66, 24, 'man_taakelur_amb', 'right', '#1e3a8a');

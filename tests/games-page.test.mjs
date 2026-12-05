@@ -114,7 +114,7 @@ test("Siving-Mon story is completable step by step and nothing is reachable too 
   const out=run(`(()=>{
     let solved=false;
     const solve=()=>{ const ms=id=>(WORLD_STATE.maps[id] ||= {sw:{},slots:{},crates:{},seq:{},cleared:{}});
-      Object.assign(ms('hc_lab').sw,{v0:true,v2:true}); Object.assign(ms('omega_gym').sw,{A:true,B:true,C:true});
+      Object.assign(ms('hc_lab').sw,{v0:true,v2:true}); Object.assign(ms('havbasseng').sw,{tom1:true,tom2:true,tom3:true}); Object.assign(ms('omega_gym').sw,{A:true,B:true,C:true});
       for(const id of ['smor_gym','aar_gym']) for(const o of Object.values(getMap(id).objects)) if(o.type==='slot') ms(id).slots[o.x+','+o.y]=true;
       for(const id of ['berg_gym','sluppen']){ const m=getMap(id); const plates=Object.values(m.objects).filter(o=>o.type==='plate'); m.crates.forEach((c,i)=>{ if(plates[i]) ms(id).crates[c.id]=plates[i].x+','+plates[i].y; }); }
       ms('abakus_gym').seq['dbg:done']=true; ms('serverrom').seq['srv:done']=true; };
@@ -258,4 +258,27 @@ test("Siving-Mon world v2: stretched overworld with routes, town paths and safe 
   // Lagringer fra verden v2 flyttes riktig: v2-koordinat tilbake til originalen og ut igjen med de nye sømmene
   const mig=JSON.parse(run(`JSON.stringify([unstretch(STRETCH_V2.x,71+18),unstretch(STRETCH_V2.y,38+8),unstretch(STRETCH_V2.x,25),stretchPoint(MAP_DEFS[OW],71,38)])`));
   assert.deepEqual(mig.slice(0,3),[71,38,20]); assert.deepEqual(mig[3],[117,46]);   // 72 + 8 + 8 (sømmer ved 19 og 20) + 8 (41) + 10 (44) + 6 (46) + 6 (66)
+});
+
+test("Siving-Mon Havbassenget: slusene må tømmes 1-2-3, feil rekkefølge fyller neste sluse og hjulet nullstiller",async()=>{
+  const {run}=await loadGame();
+  const out=run(`(async()=>{
+    const m=getMap('havbasseng'), ms=(WORLD_STATE.maps.havbasseng ||= {sw:{},slots:{},crates:{},seq:{},cleared:{}});
+    const gates=Object.values(m.objects).filter(o=>o.type==='gate'), lever=n=>Object.values(m.objects).find(o=>o.talk==='basseng_spak'&&o.n===n);
+    const G={say:async()=>{},yes:async()=>true}; const pull=n=>EVENTS.basseng_spak(G,lever(n));
+    const shut=()=>gates.map(g=>objSolid(m,g));
+    const r={start:shut()};
+    await pull(3); await pull(2); r.wrong={...ms.sw};
+    await EVENTS.basseng_fyll(G); r.reset={...ms.sw};
+    await pull(1); await pull(2); await pull(3); r.done=shut();
+    const leader=Object.values(m.objects).find(o=>o.trainer==='gym1');
+    r.leaderBehindGates=leader.x>Math.max(...gates.map(g=>g.x));
+    return r;
+  })()`);
+  const r=JSON.parse(JSON.stringify(await out));
+  assert.deepEqual(r.start,[true,true,true]);
+  assert.equal(!!r.wrong.tom3,false,'tømming av sluse 2 fyller sluse 3 igjen');
+  assert.deepEqual([!!r.reset.tom1,!!r.reset.tom2,!!r.reset.tom3],[false,false,false]);
+  assert.deepEqual(r.done,[false,false,false]);
+  assert.equal(r.leaderBehindGates,true);
 });
