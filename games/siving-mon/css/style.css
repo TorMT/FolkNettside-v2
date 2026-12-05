@@ -270,3 +270,8 @@ kbd { background: #17344a; border: 1px solid #2a4e66; border-bottom-width: 2px; 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Kart over hele byen */
+.worldmap { overflow: auto; max-height: 62vh; border-radius: 10px; border: 1px solid var(--line); background: #0b1320; }
+.worldmap canvas { display: block; width: 100%; min-width: 640px; image-rendering: pixelated; cursor: pointer; }
+.stops { gap: 6px; margin-top: 8px; }

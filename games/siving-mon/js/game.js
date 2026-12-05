@@ -462,6 +462,7 @@ async function step(dir) {
     await withBusy(() => runEvent(o.id, o)); game.autosave(); return;
   }
   const reg = regionAt(m, nx, ny);
+  if (reg && !s.visited.includes(reg)) s.visited.push(reg);
   if (reg !== game.lastRegion) { const first = game.lastRegion === undefined; game.lastRegion = reg; Sound.area(); showArea(reg); if (!first) { await maybeRandomEvent(reg); if (UI.active) return; } }
   const seen = spottedBy(m, nx, ny);
   if (seen) {
@@ -511,6 +512,7 @@ async function warpTo(map, x, y, dir) {
   syncWorldState();
   Sound.area();
   game.lastRegion = regionAt(m, x, y);
+  if (game.lastRegion && !s.visited.includes(game.lastRegion)) s.visited.push(game.lastRegion);
   screenFade(0);
   showArea(m.id === OW ? game.lastRegion : null, m.id === OW ? null : m.name);
   if (m.onEnter) await runEvent(m.onEnter);
@@ -824,7 +826,7 @@ async function openMenu() {
       ['net', '🌐', 'Flerspiller', online ? `<span data-online-count>${Net.state ? Net.state.online.length : ''}</span> pålogget` : 'Krever innlogging', !online],
       ['wardrobe', '👕', 'Garderobe', SKINS[s.skinId]?.name || ''],
       ['ach', '🏆', 'Prestasjoner', `${nAch}/${Object.keys(ACHIEVEMENTS).length}`],
-      ['bus', '🚌', 'Buss', s.flags.bus ? 'Reis raskt' : 'Ikke låst opp', !s.flags.bus],
+      ['map', '🗺️', 'Kart', s.flags.bus ? 'Hele byen + buss' : 'Hele byen'],
       ['sound', '⚙️', 'Innstillinger', Settings.cfg.muted ? 'Lyd av' : 'Lyd, tekst, løping'],
       ['save', '💾', 'Lagre', online ? 'Server + lokalt' : 'I nettleseren'],
       ['home', '🏠', 'Hovedmeny', ''],
@@ -835,7 +837,7 @@ async function openMenu() {
       paintSkins(body); Net.badge();
       body.querySelectorAll('[data-k]').forEach(b => b.onclick = () => close(b.dataset.k));
     });
-    const run = { party: partyPanel, dex: dexPanel, bag: bagPanel, card: profilePanel, net: () => multiplayerHub(), wardrobe: wardrobePanel, ach: achievementsPanel, bus: busPanel, sound: settingsPanel, save: () => saveNow() };
+    const run = { party: partyPanel, dex: dexPanel, bag: bagPanel, card: profilePanel, net: () => multiplayerHub(), wardrobe: wardrobePanel, ach: achievementsPanel, bus: busPanel, map: () => mapPanel(false), sound: settingsPanel, save: () => saveNow() };
     if (pick === 'home') { await saveNow(true); Net.stop(); game.save = null; Sound.music('tittel'); return startMenu(); }
     if (run[pick]) await run[pick]();
   } finally { if (game.save) game.busy = false; }
@@ -1024,14 +1026,74 @@ function profilePanel() {
       (s.hallOfFame.length ? '<h3>Hall of Fame</h3>' + s.hallOfFame.map(h => `<p><small>${new Date(h.date).toLocaleDateString('no')} – ${esc(h.title)}</small><br>${h.team.map(t => esc(t)).join(', ')}</p>`).join('') : '');
   });
 }
-function busPanel() {
-  const s = game.save;
-  return UI.panel('Buss', (body, close) => {
-    const stops = Object.entries(BUS_STOPS).filter(([region]) => s.visited.includes(region) && (!BUS_STOPS[region].cond || BUS_STOPS[region].cond(s)));
-    body.innerHTML = '<p class="muted">Bussen går mellom steder du allerede har besøkt.</p>' +
-      stops.map(([r, b]) => `<p><button data-stop="${r}">${esc(b.name)}</button></p>`).join('');
-    body.querySelectorAll('[data-stop]').forEach(b => b.onclick = async () => { const st = BUS_STOPS[b.dataset.stop], a = getMap(st.map).anchors[st.at]; close(); await warpTo(st.map, a.x, a.y, 'down'); });
+// ---------- Kart over hele Trondheim (også bussen) ----------
+// Hele oververdenen tegnes i små ruter. Områder du ikke har vært i ennå er grået ut, og områder som er låst til du har
+// bestått flere prøver har en lås. Bussholdeplasser (RAPIDO) du har besøkt kan trykkes på for å reise dit med bussen.
+const MAP_COLORS = { T: '#2e5b36', ':': '#cdbf94', '.': '#d6c79a', q: '#b9bfc8', g: '#79b25c', ';': '#4a7c2e', ',': '#5b8f3a', '~': '#3a7dc0', w: '#1e3a8a', '*': '#6aa9e4',
+  B: '#a14b3a', '=': '#8a5a2b', s: '#ecdcaa', '#': '#5b5b5b', h: '#93c26a', '|': '#6b5b4b', S: '#d4a017', v: '#141414', p: '#a78bfa', x: '#8f8f8f', m: '#a3a3a3', X: '#0e7490', _: '#e9d18b' };
+function worldMapImage() {
+  if (game.mapImage) return game.mapImage;
+  const m = getMap(OW), c = document.createElement('canvas'); c.width = m.w; c.height = m.h;
+  const g = c.getContext('2d');
+  for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) { const t = m.tiles[y][x]; g.fillStyle = MAP_COLORS[t] || (TILES[t] && TILES[t].walk ? '#b8a878' : '#6b6b5b'); g.fillRect(x, y, 1, 1); }
+  return (game.mapImage = c);
+}
+function mapPanel(busMode) {
+  const s = game.save, m = getMap(OW), S = 4, canBus = !!s.flags.bus;
+  const nameOf = r => (typeof REGION_NAMES !== 'undefined' && REGION_NAMES[r]) || BUS_STOPS[r]?.name || r;
+  const stopOk = r => canBus && s.visited.includes(r) && (!BUS_STOPS[r].cond || BUS_STOPS[r].cond(s));
+  // Hvor står spilleren? Inne i et bygg: ved RAPIDO-en/inngangen til området bygget hører til.
+  const here = s.map === OW ? [s.x, s.y] : (() => { const r = getMap(s.map).region, a = m.anchors['rapido_' + r] || m.anchors[r]; return a ? [a.x, a.y] : null; })();
+  return UI.panel(busMode ? 'Buss' : 'Kart', (body, close) => {
+    body.innerHTML = `<p class="muted small">${canBus ? 'Trykk på en bussholdeplass 🚌 du har besøkt for å reise dit.' : 'Bussen låses opp i starten av spillet.'} Grå områder har du ikke vært i ennå. 🔒 = åpner seg etter flere prøver.</p>
+      <div class="worldmap"><canvas width="${m.w * S}" height="${m.h * S}"></canvas></div><div class="row wrap stops"></div>`;
+    const cv = body.querySelector('canvas'), g = cv.getContext('2d');
+    g.imageSmoothingEnabled = false; g.drawImage(worldMapImage(), 0, 0, m.w * S, m.h * S);
+    const towns = OW_REGIONS.filter(r => !r[0].startsWith('rute_'));
+    // Tåke over områder du ikke har sett
+    for (const [r, x, y, w, h] of OW_REGIONS) {
+      if (s.visited.includes(r)) continue;
+      g.fillStyle = r.startsWith('rute_') ? 'rgba(28,30,36,0.6)' : 'rgba(28,30,36,0.84)'; g.fillRect(x * S, y * S, w * S, h * S);
+    }
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (const [r, x, y, w, h] of towns) {
+      const seen = s.visited.includes(r), lock = typeof REGION_LOCK !== 'undefined' && REGION_LOCK[r] && s.medals.length < REGION_LOCK[r][0];
+      const cx = (x + w / 2) * S, cy = (y + h / 2) * S;
+      g.font = 'bold 13px system-ui'; g.lineWidth = 4; g.strokeStyle = 'rgba(0,0,0,0.75)';
+      const label = seen ? nameOf(r) : '???';
+      g.strokeText(label, cx, cy - 10); g.fillStyle = seen ? '#fff' : '#9ca3af'; g.fillText(label, cx, cy - 10);
+      if (lock) { g.font = '18px system-ui'; g.fillText('🔒', cx, cy + 10); g.font = 'bold 10px system-ui'; g.strokeText(`${REGION_LOCK[r][0]} prøver`, cx, cy + 26); g.fillStyle = '#fde68a'; g.fillText(`${REGION_LOCK[r][0]} prøver`, cx, cy + 26); }
+    }
+    // Bussholdeplasser
+    const stops = Object.entries(BUS_STOPS).filter(([, b]) => b.map === OW && m.anchors[b.at]);
+    for (const [r, b] of stops) {
+      const a = m.anchors[b.at], ok = stopOk(r);
+      g.fillStyle = ok ? '#f5c518' : 'rgba(120,120,120,0.8)'; g.beginPath(); g.arc(a.x * S, a.y * S, 7, 0, 7); g.fill();
+      g.strokeStyle = '#111'; g.lineWidth = 2; g.stroke(); g.font = '9px system-ui'; g.fillStyle = '#111'; g.fillText('🚌', a.x * S, a.y * S + 1);
+    }
+    // Her er du
+    if (here) { g.fillStyle = '#ef4444'; g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(here[0] * S, here[1] * S, 6, 0, 7); g.fill(); g.stroke(); }
+    // Rull kartet slik at du ser deg selv
+    const wrap = body.querySelector('.worldmap');
+    if (here) requestAnimationFrame(() => { const k = cv.clientWidth / cv.width; wrap.scrollLeft = here[0] * S * k - wrap.clientWidth / 2; wrap.scrollTop = here[1] * S * k - wrap.clientHeight / 2; });
+    const travel = async r => {
+      const st = BUS_STOPS[r], a = getMap(st.map).anchors[st.at];
+      close(); await warpTo(st.map, a.x, a.y, 'down');
+    };
+    cv.onclick = e => {
+      const k = cv.width / cv.getBoundingClientRect().width, tx = (e.offsetX * k) / S, ty = (e.offsetY * k) / S;
+      let best = null, bd = 6;
+      for (const [r, b] of stops) { const a = m.anchors[b.at], d = Math.hypot(a.x - tx, a.y - ty); if (d < bd) { bd = d; best = r; } }
+      if (!best) { const t = towns.find(([, x, y, w, h]) => tx >= x && tx < x + w && ty >= y && ty < y + h); if (t && BUS_STOPS[t[0]]) best = t[0]; }
+      if (!best) return;
+      if (stopOk(best)) travel(best); else toast(!canBus ? 'Bussen er ikke låst opp ennå.' : s.visited.includes(best) ? 'Bussen går ikke dit ennå.' : `Du har ikke vært i ${s.visited.includes(best) ? nameOf(best) : 'dette området'} ennå.`);
+    };
+    // Knapper for holdeplassene (også for Sluppen, som ikke ligger på kartet)
+    const list = body.querySelector('.stops');
+    list.innerHTML = Object.entries(BUS_STOPS).filter(([r]) => stopOk(r)).map(([r, b]) => `<button data-stop="${r}">🚌 ${esc(b.name)}</button>`).join('') || '<span class="muted small">Ingen holdeplasser ennå.</span>';
+    list.querySelectorAll('[data-stop]').forEach(b => b.onclick = () => travel(b.dataset.stop));
   });
 }
+const busPanel = () => mapPanel(true);
 
 boot();

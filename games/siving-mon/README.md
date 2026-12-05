@@ -155,6 +155,12 @@ trenger Fremdrift for å finne den (se etter boblene).
 Bygg som er tegnet med dør, men ikke har eget interiør, får en «bank på»-hendelse, så alle dører reagerer. Bygninger
 tegnes sortert sammen med personene etter nederste rad, så taket dekker deg når du står bak et hus.
 
+## Kart og buss
+
+Menyen har «Kart» (`mapPanel` i game.js): hele Trondheim tegnet i små ruter, med deg som rød prikk. Områder du ikke har
+vært i er grå, låste områder har en lås med hvor mange prøver som trengs, og bussholdeplassene du har besøkt kan trykkes
+på for å reise dit (bussen bruker samme kart). Områdene du går inn i lagres i `save.visited`.
+
 ## Musikk og innstillinger
 
 `tools/make_music.py` komponerer 27 chiptune-spor (numpy → MP3 i `assets/music/`): ett per by med lyd som passer temaet
