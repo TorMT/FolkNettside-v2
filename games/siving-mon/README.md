@@ -192,6 +192,14 @@ forteller av og til hvor du bør gå videre (`veiHint()`), sørover over sundet 
   - bytter lagrer lokale endringer først
 - **Tester:** `tests/test_sivingmon_owner_php.py` (PHP) og `tests/siving-mon-sync.test.mjs` (sammenslåing).
 
+## Kontoer og direkte kamper (V8 A3)
+- **Økter:** hver innlogging får sin egen økt (`sessions`), så flere enheter kan være pålogget samtidig.
+  - Bare SHA-256 av tokenet lagres. Økter utløper etter 120 dager uten bruk, og en konto har maks 8.
+  - `logout` logger ut denne enheten, `logout` med `all=1` logger ut alle. `password` bytter passord og logger ut de andre øktene (Innstillinger → Konto).
+- **Passord:** minst 8 tegn og ikke et av de vanligste. Eksisterende kontoer beholder passordet sitt.
+- **Ratebegrensning:** innlogging per IP (20 per 10 min) og per bruker (8 feil per 10 min), registrering per IP (20 per time).
+- **Direkte kamp:** klienten sender kampreglenes fingeravtrykk (`duelVersion()` i `net.js`: typer, angrep, arter, evner, holdegjenstander og kamp-hooks) og protokollversjon. Serveren avbryter utfordringen hvis de to ikke er like. Rangerte kamper er på level 50 uten vennskapsbonus og endrer ikke ekte HP/PP.
+
 ## Menyer, chat og spillere
 
 På PC (mus og bred skjerm) legger panelene seg som vinduer over spillet: menyen er en smal liste til høyre, kart og

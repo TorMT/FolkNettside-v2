@@ -161,8 +161,27 @@ function settingsPanel() {
       <label class="check"><input type="checkbox" ${c.autoRun ? 'checked' : ''} data-b="autoRun"> Løp alltid (hold Shift/B for å gå)</label>
       <p class="muted small">Innstillingene huskes i denne nettleseren${Api.token ? ' og på kontoen din' : ''}.</p>
       <h3>Sikkerhetskopier</h3>
-      ${backupsHtml()}`;
+      ${backupsHtml()}
+      ${Api.token ? `<h3>Konto</h3>
+      <form class="acct" data-pw><input type="password" name="old" placeholder="Nåværende passord" autocomplete="current-password" required>
+        <input type="password" name="new" placeholder="Nytt passord (minst 8 tegn)" autocomplete="new-password" minlength="8" required>
+        <div class="row"><button type="submit">Bytt passord</button><button type="button" data-logout-all>Logg ut alle enheter</button></div>
+        <p class="muted small" data-acct-msg></p></form>` : ''}`;
     bindBackups(body);
+    const pw = body.querySelector('[data-pw]'), msg = body.querySelector('[data-acct-msg]');
+    if (pw) {
+      pw.onsubmit = async e => {
+        e.preventDefault();
+        try { await Api.call('password', { old: pw.old.value, new: pw.new.value }); msg.textContent = 'Passordet er byttet, og andre enheter er logget ut.'; pw.reset(); }
+        catch (err) { msg.textContent = err.message; }
+      };
+      body.querySelector('[data-logout-all]').onclick = async () => {
+        if (!confirm('Logge ut alle enheter, også denne? Du må logge inn igjen her etterpå.')) return;
+        // Alle økter, også denne, tilbakekalles; du logger inn igjen her med passordet
+        try { await Api.call('logout', { all: 1 }); msg.textContent = 'Alle enheter er logget ut. Logg inn igjen her.'; logout(); }
+        catch (err) { msg.textContent = err.message; }
+      };
+    }
     body.querySelectorAll('[data-n]').forEach(i => i.oninput = () => { Settings.set(i.dataset.n, +i.value); if (i.dataset.n === 'sfx') Sound.sfx('menu'); });
     body.querySelectorAll('[data-b]').forEach(i => i.onchange = () => Settings.set(i.dataset.b, i.checked));
     body.querySelectorAll('[data-text]').forEach(b => b.onclick = () => { Settings.set('text', b.dataset.text); body.querySelectorAll('[data-text]').forEach(x => x.classList.toggle('sel', x === b)); });

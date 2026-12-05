@@ -168,6 +168,17 @@ function db(): PDO {
         response TEXT NOT NULL,
         created INTEGER NOT NULL,
         PRIMARY KEY (user_id, k))');
+    // V8 A3: flere økter per konto (én per enhet), lagret som hash. Innloggingsforsøk for enkel ratebegrensning.
+    $pdo->exec('CREATE TABLE IF NOT EXISTS sessions (
+        token_hash TEXT PRIMARY KEY,
+        user_id INTEGER NOT NULL,
+        created INTEGER NOT NULL,
+        last_used INTEGER NOT NULL)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS auth_attempts (
+        k TEXT NOT NULL,
+        at INTEGER NOT NULL)');
+    try { $pdo->exec('ALTER TABLE duels ADD COLUMN rules TEXT'); } catch (PDOException $e) { /* finnes allerede */ }
+    try { $pdo->exec('ALTER TABLE duels ADD COLUMN proto INTEGER'); } catch (PDOException $e) { /* finnes allerede */ }
     $ver = $pdo->query("SELECT v FROM meta WHERE k = 'ownership'")->fetchColumn();
     if ($ver !== '1') migrate_ownership($pdo);
     return $pdo;
@@ -301,14 +312,58 @@ function idem_store(int $user, array $resp): void {
     db()->prepare('DELETE FROM idem WHERE created < ?')->execute([time() - 7 * 86400]);
 }
 
+// ---------- Kontoer og økter (V8 A3) ----------
+// Hver innlogging får en egen økt, så flere enheter kan være pålogget samtidig. Bare en hash av tokenet lagres.
+// Gamle tokens i users.token godtas én gang til og flyttes inn som økt.
+const MAX_SESSIONS = 8;
+const SESSION_DAYS = 120;
+const MIN_PASSWORD = 8;
+function token_hash(string $t): string { return hash('sha256', $t); }
+function new_session(int $uid): string {
+    $token = bin2hex(random_bytes(24));
+    $pdo = db();
+    $pdo->prepare('INSERT INTO sessions (token_hash, user_id, created, last_used) VALUES (?, ?, ?, ?)')->execute([token_hash($token), $uid, time(), time()]);
+    // Eldste økter ut når det blir for mange (glemte enheter)
+    $pdo->prepare('DELETE FROM sessions WHERE user_id = ? AND token_hash NOT IN (SELECT token_hash FROM sessions WHERE user_id = ? ORDER BY last_used DESC LIMIT ' . MAX_SESSIONS . ')')->execute([$uid, $uid]);
+    return $token;
+}
 function auth(): array {
-    $t = param('token');
-    if (!$t) fail('Ikke innlogget', 401);
-    $s = db()->prepare('SELECT id, username FROM users WHERE token = ?');
+    $t = (string)param('token', '');
+    if ($t === '' || strlen($t) > 128) fail('Ikke innlogget', 401);
+    $pdo = db();
+    $s = $pdo->prepare('SELECT u.id, u.username, s.last_used FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?');
+    $s->execute([token_hash($t)]);
+    $u = $s->fetch();
+    if ($u) {
+        if ((int)$u['last_used'] < time() - SESSION_DAYS * 86400) { $pdo->prepare('DELETE FROM sessions WHERE token_hash = ?')->execute([token_hash($t)]); fail('Innloggingen har utløpt – logg inn på nytt', 401); }
+        if ((int)$u['last_used'] < time() - 300) $pdo->prepare('UPDATE sessions SET last_used = ? WHERE token_hash = ?')->execute([time(), token_hash($t)]);
+        return ['id' => $u['id'], 'username' => $u['username']];
+    }
+    // Token fra før øktene: godta og flytt over (slettes fra users)
+    $s = $pdo->prepare('SELECT id, username FROM users WHERE token = ?');
     $s->execute([$t]);
     $u = $s->fetch();
     if (!$u) fail('Ugyldig token – logg inn på nytt', 401);
+    $pdo->prepare('INSERT OR IGNORE INTO sessions (token_hash, user_id, created, last_used) VALUES (?, ?, ?, ?)')->execute([token_hash($t), $u['id'], time(), time()]);
+    $pdo->prepare('UPDATE users SET token = NULL WHERE id = ?')->execute([$u['id']]);
     return $u;
+}
+// Enkel ratebegrensning per IP (hashet, lagres maks et døgn)
+function client_key(string $what): string { return $what . ':' . hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . '|siving-mon'); }
+function rate_limit(string $k, int $max, int $seconds, string $msg): void {
+    $pdo = db();
+    $pdo->prepare('DELETE FROM auth_attempts WHERE at < ?')->execute([time() - 86400]);
+    $q = $pdo->prepare('SELECT COUNT(*) FROM auth_attempts WHERE k = ? AND at > ?');
+    $q->execute([$k, time() - $seconds]);
+    if ((int)$q->fetchColumn() >= $max) fail($msg, 429);
+}
+function note_attempt(string $k): void { db()->prepare('INSERT INTO auth_attempts (k, at) VALUES (?, ?)')->execute([$k, time()]); }
+function weak_password(string $p, string $user): ?string {
+    if (mb_strlen($p) < MIN_PASSWORD) return 'Passordet må ha minst ' . MIN_PASSWORD . ' tegn';
+    $low = mb_strtolower($p);
+    if ($low === mb_strtolower($user) || in_array($low, ['passord1', 'password', 'password1', '12345678', '123456789', 'qwertyui', 'sivingmon', 'trondheim', 'gloshaugen'], true)) return 'Velg et passord som er vanskeligere å gjette';
+    if (count(array_unique(preg_split('//u', $low, -1, PREG_SPLIT_NO_EMPTY))) < 4) return 'Passordet har for få forskjellige tegn';
+    return null;
 }
 
 // ---------- Lagringsfiler (save-JSON) ----------
@@ -453,6 +508,14 @@ function active_duel_of(int $uid): ?array {
     return $q->fetch() ?: null;
 }
 // Gyldig handling i en kamp: {t: move|switch|replace|wait|forfeit, i: 0–5}
+// Kampreglenes hash (klienten regner den ut av typer, angrep, arter, evner og kamp-hooks) og protokollversjon
+function duel_version(): array {
+    $rules = (string)param('rules', '');
+    if (!preg_match('/^[0-9a-f]{8,64}$/', $rules)) fail('Oppdater siden for å kjempe: spillet ditt er for gammelt.', 409);
+    $proto = (int)param('proto', 0);
+    if ($proto < 1) fail('Oppdater siden for å kjempe: spillet ditt er for gammelt.', 409);
+    return [$rules, $proto];
+}
 function clean_act($raw): array {
     $a = json_decode((string)$raw, true);
     if (!is_array($a) || !in_array($a['t'] ?? '', ['move', 'switch', 'replace', 'wait', 'forfeit'], true)) fail('Ugyldig handling');
@@ -474,23 +537,49 @@ case 'register': {
     if ($invite !== '' && !hash_equals($invite, (string)param('invite', ''))) fail('Feil invitasjonskode', 403);
     if ((int)db()->query('SELECT COUNT(*) FROM users')->fetchColumn() >= MAX_USERS) fail('Maks antall brukere er nådd', 403);
     if (!preg_match('/^[\p{L}0-9_\-]{2,20}$/u', $user)) fail('Brukernavn: 2–20 tegn, bokstaver/tall/_/-');
-    if (strlen($pass) < 4) fail('Passordet må ha minst 4 tegn');
-    $token = bin2hex(random_bytes(24));
+    if ($why = weak_password($pass, $user)) fail($why);
+    rate_limit(client_key('register'), 20, 3600, 'For mange nye kontoer herfra. Prøv igjen senere.');
     try {
-        db()->prepare('INSERT INTO users (username, pass_hash, token, created) VALUES (?, ?, ?, ?)')
-            ->execute([$user, password_hash($pass, PASSWORD_DEFAULT), $token, time()]);
+        db()->prepare('INSERT INTO users (username, pass_hash, token, created) VALUES (?, ?, NULL, ?)')
+            ->execute([$user, password_hash($pass, PASSWORD_DEFAULT), time()]);
     } catch (PDOException $e) { fail('Brukernavnet er tatt'); }
-    out(['token' => $token, 'username' => $user]);
+    $newId = (int)db()->lastInsertId();
+    note_attempt(client_key('register'));
+    out(['token' => new_session($newId), 'username' => $user]);
 }
 
 case 'login': {
+    $name = trim((string)param('username', ''));
+    $kIp = client_key('login'); $kUser = 'login-user:' . hash('sha256', mb_strtolower($name));
+    rate_limit($kIp, 20, 600, 'For mange innloggingsforsøk. Vent litt og prøv igjen.');
+    rate_limit($kUser, 8, 600, 'For mange feil passord for denne brukeren. Vent ti minutter.');
     $s = db()->prepare('SELECT id, username, pass_hash FROM users WHERE username = ?');
-    $s->execute([trim((string)param('username', ''))]);
+    $s->execute([$name]);
     $u = $s->fetch();
-    if (!$u || !password_verify((string)param('password', ''), $u['pass_hash'])) fail('Feil brukernavn eller passord', 401);
-    $token = bin2hex(random_bytes(24));
-    db()->prepare('UPDATE users SET token = ? WHERE id = ?')->execute([$token, $u['id']]);
-    out(['token' => $token, 'username' => $u['username']]);
+    if (!$u || !password_verify((string)param('password', ''), $u['pass_hash'])) { note_attempt($kIp); note_attempt($kUser); fail('Feil brukernavn eller passord', 401); }
+    if (password_needs_rehash($u['pass_hash'], PASSWORD_DEFAULT)) db()->prepare('UPDATE users SET pass_hash = ? WHERE id = ?')->execute([password_hash((string)param('password', ''), PASSWORD_DEFAULT), $u['id']]);
+    out(['token' => new_session((int)$u['id']), 'username' => $u['username']]);
+}
+
+case 'logout': {
+    // Logger ut denne enheten. all=1 logger ut alle enheter (f.eks. etter et mistet passord).
+    $u = auth();
+    if (param('all')) db()->prepare('DELETE FROM sessions WHERE user_id = ?')->execute([$u['id']]);
+    else db()->prepare('DELETE FROM sessions WHERE token_hash = ?')->execute([token_hash((string)param('token', ''))]);
+    out(['ok' => true]);
+}
+
+case 'password': {
+    // Bytt passord: alle andre økter logges ut
+    $u = auth();
+    $q = db()->prepare('SELECT pass_hash FROM users WHERE id = ?');
+    $q->execute([$u['id']]);
+    if (!password_verify((string)param('old', ''), (string)$q->fetchColumn())) fail('Feil nåværende passord', 403);
+    $new = (string)param('new', '');
+    if ($why = weak_password($new, $u['username'])) fail($why);
+    db()->prepare('UPDATE users SET pass_hash = ?, token = NULL WHERE id = ?')->execute([password_hash($new, PASSWORD_DEFAULT), $u['id']]);
+    db()->prepare('DELETE FROM sessions WHERE user_id = ? AND token_hash <> ?')->execute([$u['id'], token_hash((string)param('token', ''))]);
+    out(['ok' => true]);
 }
 
 case 'load': {
@@ -806,9 +895,10 @@ case 'duel_challenge': {
     if (active_duel_of($to)) fail('Spilleren er opptatt i en annen kamp');
     $mine = load_save($me) ?? fail('Lagre spillet først');
     if (!count($mine['save']['party'] ?? [])) fail('Du har ingen på laget');
+    [$rules, $proto] = duel_version();
     db()->prepare("UPDATE duels SET status = 'cancelled', updated = ? WHERE p1 = ? AND status = 'pending'")->execute([time(), $me]);
-    db()->prepare('INSERT INTO duels (p1, p2, fair, team1, created, updated) VALUES (?, ?, ?, ?, ?, ?)')
-        ->execute([$me, $to, param('fair') ? 1 : 0, json_encode(team_of($mine['save']), JSON_UNESCAPED_UNICODE), time(), time()]);
+    db()->prepare('INSERT INTO duels (p1, p2, fair, team1, created, updated, rules, proto) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+        ->execute([$me, $to, param('fair') ? 1 : 0, json_encode(team_of($mine['save']), JSON_UNESCAPED_UNICODE), time(), time(), $rules, $proto]);
     out(['id' => (int)db()->lastInsertId()]);
 }
 
@@ -830,6 +920,13 @@ case 'duel_respond': {
         out(['ok' => true]);
     }
     if (active_duel_of($me)) { db()->exec('ROLLBACK'); fail('Du er allerede i en kamp'); }
+    // Begge må kjøre samme kampregler og protokoll, ellers kan de ende med ulikt resultat
+    [$rules, $proto] = duel_version();
+    if ($rules !== (string)$d['rules'] || $proto !== (int)$d['proto']) {
+        db()->prepare("UPDATE duels SET status = 'cancelled', updated = ? WHERE id = ?")->execute([time(), $d['id']]);
+        db()->exec('COMMIT');
+        out(['error' => 'Dere har ulike versjoner av spillet. Begge må laste inn siden på nytt før dere kan kjempe.', 'version' => true], 409);
+    }
     $mine = load_save($me);
     if (!$mine || !count($mine['save']['party'] ?? [])) { db()->exec('ROLLBACK'); fail('Lagre spillet først'); }
     db()->prepare("UPDATE duels SET status = 'active', team2 = ?, seed = ?, last1 = ?, last2 = ?, updated = ? WHERE id = ?")

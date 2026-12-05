@@ -353,7 +353,7 @@ async function startMenu() {
     };
     body.querySelector('form')?.addEventListener('submit', e => { e.preventDefault(); auth('login'); });
     body.querySelector('[data-a=register]')?.addEventListener('click', () => auth('register'));
-    body.querySelector('[data-a=logout]')?.addEventListener('click', () => { logout(); close('restart'); });
+    body.querySelector('[data-a=logout]')?.addEventListener('click', () => { logout(true); close('restart'); });
     body.querySelector('[data-a=play]').onclick = () => close('play');
     body.querySelector('[data-a=new]')?.addEventListener('click', () => { if (confirm('Starte et helt nytt spill? Lokal lagring i denne nettleseren blir overskrevet.')) close('new'); });
   });
@@ -361,7 +361,10 @@ async function startMenu() {
   if (choice === 'restart' || choice === null) return startMenu();
   await loadGame(choice);
 }
-function logout() { Api.token = null; game.username = null; localStorage.removeItem(SESSION_KEY); Net.stop(); }
+function logout(remote) {
+  if (remote && Api.token) Api.call('logout').catch(() => {});   // tilbakekaller økten på serveren
+  Api.token = null; game.username = null; localStorage.removeItem(SESSION_KEY); Net.stop();
+}
 
 async function loadGame(choice) {
   const local = game.loadLocal();

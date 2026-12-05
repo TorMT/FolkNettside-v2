@@ -103,8 +103,8 @@ class SivingMonOwnershipTests(unittest.TestCase):
         con.close()
 
     def test_2_trade_flow(self):
-        a = self.call("register", username="anna", password="passord1")["token"]
-        b = self.call("register", username="bjorn", password="passord1")["token"]
+        a = self.call("register", username="anna", password="Sterkt-pass-9")["token"]
+        b = self.call("register", username="bjorn", password="Sterkt-pass-9")["token"]
         ra = self.call("save", token=a, save=save([mon("a1"), mon("a2")]), rev=0)
         self.call("save", token=b, save=save([mon("b1"), mon("b2")]), rev=0)
         self.assertNotIn("save", ra)
@@ -142,7 +142,7 @@ class SivingMonOwnershipTests(unittest.TestCase):
         self.assertNotIn("removed", self.call("save", token=b, save=cc["save"], rev=cc["rev"]))
 
     def test_3_validation(self):
-        t = self.call("register", username="cato", password="passord1")["token"]
+        t = self.call("register", username="cato", password="Sterkt-pass-9")["token"]
         s = save([mon("x1"), mon("x1")] + [mon(f"y{i}") for i in range(7)] + [{"uid": "bad", "species": "x", "level": 5}])
         r = self.call("save", token=t, save=s, rev=0)
         self.assertEqual(len(r["save"]["party"]), 6)
@@ -156,6 +156,51 @@ class SivingMonOwnershipTests(unittest.TestCase):
         self.assertNotIn("dup1", [x["uid"] for x in r.get("removed", [])])
         res = self.call("trade_create", token="t1", mon="dup1", want="", rev=r["rev"])
         self.assertEqual(res.get("_status"), 400)
+
+
+    def test_4_accounts(self):
+        weak = self.call("register", username="dora", password="kort")
+        self.assertEqual(weak.get("_status"), 400)
+        self.assertEqual(self.call("register", username="dora", password="passord1").get("_status"), 400)
+        t1 = self.call("register", username="dora", password="Sterkt-pass-9")["token"]
+        t2 = self.call("login", username="dora", password="Sterkt-pass-9")["token"]
+        # To enheter samtidig: begge økter gyldige
+        self.assertIn("rev", self.call("load", token=t1))
+        self.assertIn("rev", self.call("load", token=t2))
+        con = sqlite3.connect(self.db)
+        self.assertEqual(con.execute("SELECT COUNT(*) FROM sessions WHERE token_hash = ?", (t1,)).fetchone()[0], 0, "tokens lagres bare som hash")
+        con.close()
+        self.call("logout", token=t1)
+        self.assertEqual(self.call("load", token=t1).get("_status"), 401)
+        self.assertIn("rev", self.call("load", token=t2))
+        # Bytt passord: andre økter ut, denne beholdes
+        t3 = self.call("login", username="dora", password="Sterkt-pass-9")["token"]
+        self.assertTrue(self.call("password", token=t2, old="Sterkt-pass-9", new="Enda-sterkere-7").get("ok"))
+        self.assertEqual(self.call("load", token=t3).get("_status"), 401)
+        self.assertIn("rev", self.call("load", token=t2))
+        # Gammelt token fra users.token godtas og flyttes inn som økt
+        self.assertIn("rev", self.call("load", token="t2"))
+        self.assertIn("rev", self.call("load", token="t2"))
+        # Ratebegrensning: feil passord mange ganger for samme bruker
+        codes = [self.call("login", username="dora", password=f"feil-{i}-xyz").get("_status") for i in range(10)]
+        self.assertEqual(codes[0], 401)
+        self.assertIn(429, codes)
+
+    def test_5_duel_version(self):
+        a = self.call("register", username="erik", password="Sterkt-pass-9")["token"]
+        b = self.call("register", username="frida", password="Sterkt-pass-9")["token"]
+        for t, n in ((a, "e1"), (b, "f1")):
+            self.call("save", token=t, save=save([mon(n)]), rev=0)
+            self.call("ping", token=t)
+        old = self.call("duel_challenge", token=a, user="frida")
+        self.assertEqual(old.get("_status"), 409, "klient uten regelhash avvises")
+        d = self.call("duel_challenge", token=a, user="frida", rules="0123abcd0123abcd", proto=2)
+        r = self.call("duel_respond", token=b, id=d["id"], accept=1, rules="ffffeeee0123abcd", proto=2)
+        self.assertEqual(r.get("_status"), 409)
+        self.assertTrue(r.get("version"))
+        d = self.call("duel_challenge", token=a, user="frida", rules="0123abcd0123abcd", proto=2)
+        r = self.call("duel_respond", token=b, id=d["id"], accept=1, rules="0123abcd0123abcd", proto=2)
+        self.assertEqual(r.get("id"), d["id"])
 
 
 if __name__ == "__main__":
