@@ -15,11 +15,22 @@ const TCLASS = { g: 'grass', T: 'forest', B: 'grass', ',': 'tall', ';': 'dark', 
 const FILL = { dirt: ['dirt', 'dirtEdge'], stone: ['stone', 'stoneEdge'], sand: ['sand', 'sandEdge'] };
 const thash = (x, y, s = 0) => { let h = (x * 374761393 + y * 668265263 + s * 974634547) >>> 0; h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; return (h ^ (h >>> 16)) >>> 0; };
 
+// Tema for et felt (world-dress.js setter m.theme): rutetema eller bystil, ellers standardpaletten
+function themeAt(m, x, y) {
+  const c = m && m.theme ? m.theme[y * m.w + x] : 0;
+  if (!c || typeof THEMES === 'undefined') return null;
+  return c >= 100 ? { town: TOWN_STYLE[TOWN_KEYS[c - 100]] } : THEMES[THEME_KEYS[c - 1]];
+}
 function terrainClass(m, x, y) { const ch = tileAt(m, x, y); return TCLASS[ch] || (TILES[ch]?.walk ? 'dirt' : 'grass'); }
 
 // Grunnlag: gress med små tuster (samme for alt som ikke er sti, plass, sand eller vann)
 function drawGrass(ctx, px, py, mx, my, base) {
+  const th = themeAt(DRAW_MAP, mx, my);
+  if (th && !th.town) base = base === PAL.grass ? th.grass : base === PAL.grassDark ? th.dark : base === PAL.grassLight ? th.light : base === PAL.forest ? th.forest : base;
+  else if (th && th.town.lawn && base === PAL.grass) base = th.town.lawn;
   ctx.fillStyle = base; ctx.fillRect(px, py, TILE, TILE);
+  if (th?.flowers && thash(mx, my, 17) % th.flowers === 0) { ctx.fillStyle = ['#f472b6', '#facc15', '#f8fafc', '#a78bfa'][thash(mx, my, 18) % 4]; ctx.fillRect(px + 6 + thash(mx, my, 19) % 18, py + 8 + thash(mx, my, 20) % 16, 3, 3); }
+  if (th?.tint && thash(mx, my, 23) % 7 === 0) { ctx.fillStyle = ['#d97706', '#b45309', '#dc2626'][thash(mx, my, 24) % 3]; ctx.fillRect(px + 4 + thash(mx, my, 25) % 22, py + 6 + thash(mx, my, 26) % 20, 3, 2); }  // nedfalne blader
   const h = thash(mx, my, 1);
   for (let k = 0; k < 3; k++) {
     const hh = thash(mx, my, 2 + k);
@@ -35,7 +46,9 @@ function drawGrass(ctx, px, py, mx, my, base) {
 function drawSurface(ctx, m, cls, px, py, mx, my) {
   const same = (dx, dy) => { const c = terrainClass(m, mx + dx, my + dy); return c === cls || (cls !== 'stone' && c === 'water' && false); };
   const n = same(0, -1), s = same(0, 1), w = same(-1, 0), e = same(1, 0), R = 11;
-  const [fill, edge] = FILL[cls].map(k => PAL[k]);
+  let [fill, edge] = FILL[cls].map(k => PAL[k]);
+  const th = cls === 'stone' && themeAt(m, mx, my);
+  if (th && th.town) { fill = th.town.stone; edge = mix(th.town.stone, 0.72); }
   ctx.fillStyle = fill;
   ctx.beginPath(); ctx.roundRect(px, py, TILE, TILE, [!n && !w ? R : 0, !n && !e ? R : 0, !s && !e ? R : 0, !s && !w ? R : 0]); ctx.fill();
   // Kantlinje innenfor flaten mot gress
@@ -145,8 +158,9 @@ function drawForest(ctx, m, camX, camY, t) {
   const x0 = Math.floor(camX) - 1, y0 = Math.floor(camY) - 1;
   for (let my = y0; my <= y0 + VIEW_H + 3; my++) for (let mx = x0; mx <= x0 + VIEW_W + 2; mx++) {
     if (tileAt(m, mx, my) !== 'T' || mx < 0 || my < 0 || mx >= m.w || my >= m.h) continue;
-    const h = thash(mx, my, 9), kind = h % 9 < 5 ? 'pine' : h % 9 < 8 ? 'oak' : 'birch';
-    const i = wimg('assets/tiles/' + kind + '.png'); if (!i.complete || !i.naturalWidth) continue;
+    const h = thash(mx, my, 9), th = themeAt(m, mx, my);
+    const kind = th && th.trees ? th.trees[h % th.trees.length] : h % 9 < 5 ? 'pine' : h % 9 < 8 ? 'oak' : 'birch';
+    const i = th && th.tint && kind !== 'pine' ? tintedTree(kind, th.tint, h % 2) : wimg('assets/tiles/' + kind + '.png'); if (!i.complete && !i.getContext || i.naturalWidth === 0) continue;
     const sc = 1.3 + (h >>> 5) % 3 * 0.08, w = 32 * sc, ox = ((h >>> 9) % 7) - 3;
     const px = (mx - camX) * TILE + 16 - w / 2 + ox, py = (my - camY) * TILE + TILE - w + 2;
     ctx.fillStyle = 'rgba(20,50,20,0.25)'; ctx.beginPath(); ctx.ellipse(px + w / 2, py + w - 3, w * 0.32, 5, 0, 0, 7); ctx.fill();
@@ -307,4 +321,16 @@ function drawDecks(ctx, m, camX, camY) {
     if (v && !side(0, 1)) ctx.fillRect(px, py + TILE, TILE, 6);
     if (!v && !side(1, 0)) ctx.fillRect(px + TILE, py, 6, TILE);
   }
+}
+
+// Løvtrær i høstfarger: et farget lag oppå bladverket (lagres én gang per variant)
+const TINT_CACHE = {};
+function tintedTree(kind, tint, v) {
+  const key = kind + tint + v; if (TINT_CACHE[key]) return TINT_CACHE[key];
+  const src = wimg('assets/tiles/' + kind + '.png');
+  if (!src.complete || !src.naturalWidth) return src;
+  const c = document.createElement('canvas'); c.width = 32; c.height = 32; const x = c.getContext('2d');
+  x.drawImage(src, 0, 0, 32, 32, 0, 0, 32, 32);
+  x.globalCompositeOperation = 'source-atop'; x.fillStyle = v ? tint : tint.replace(/[\d.]+\)$/, '0.4)').replace('214,112,32', '200,60,30'); x.fillRect(0, 0, 32, 23);   // bare kronen, ikke stammen
+  return (TINT_CACHE[key] = c);
 }
