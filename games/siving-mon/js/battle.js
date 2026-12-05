@@ -132,7 +132,7 @@ async function runBattle(opts) {
   const party = opts.party || game.save.party;
   const live = opts.live || null;
   const rng = live ? live.rng : Math.random;
-  const info = { faints: 0, kokWin: false };
+  const info = { faints: 0, kokWin: false, v8: { dmgTypes: [], stabHits: 0, nonStabHits: 0, survived4x: false, kokBoth: false, vestSaved: false, maxFriendshipHit: false, participants: [], activeTypes: [] } };
   const enemy = opts.team;
   for (const m of [...party, ...enemy]) ensurePP(m);
   const foeName = opts.trainerName || (opts.trainer && TRAINERS[opts.trainer] && TRAINERS[opts.trainer].name) || opts.pvp;
@@ -331,7 +331,17 @@ async function runBattle(opts) {
   }
   async function act(attS, defS, move) {
     const a=V11Presentation.hold(attS),d=V11Presentation.hold(defS);
+    const hpBefore = defS.c.hp;
     const ev = RULES.executeMove(attS.c, defS.c, move, TYPE_CHART, rng);
+    // V8 D: oppsummering til prestasjonene (bare faktiske treff som gjorde skade teller)
+    if (ev.damage && move.power) {
+      const v8 = info.v8;
+      if (attS === P) { if (!v8.dmgTypes.includes(move.type)) v8.dmgTypes.push(move.type); if (monTypes(P.mon).includes(move.type)) v8.stabHits++; else v8.nonStabHits++;
+        if ((P.mon.friendship || 0) >= 255) v8.maxFriendshipHit = true; }
+      if (defS === P && ev.mult >= 4 && P.c.hp > 0) v8.survived4x = true;
+    }
+    if (defS === P && P.c.itemUsed === 'redningsvest' && hpBefore > 0 && P.c.hp > 0) info.v8.vestSaved = true;
+    if (P && E && (P.mon.heldItem === 'kok') && (E.mon.heldItem === 'kok')) info.v8.kokBoth = true;
     pendingV11={a,d,afterA:V11Presentation.snapshot(attS.c),afterD:V11Presentation.snapshot(defS.c),ev};
     try { await narrate(attS, defS, move, ev); }
     finally { pendingV11=null; V11Presentation.release(attS); V11Presentation.release(defS); }
@@ -503,7 +513,7 @@ async function runBattle(opts) {
     if (result === 'run') Sound.sfx('escape');
     // Midlertidige effekter forsvinner etter kamp; primærstatus består (RAPIDO fjerner den).
     if (!opts.pvp && (result === 'win' || result === 'caught')) for (const m of party) await checkEvolution(m, say);
-    if (!opts.pvp) { achievementsAfterBattle(opts, result, info); friendshipAfterBattle(opts, result, [...everIn]); }
+    if (!opts.pvp) { info.v8.participants = [...everIn].map(m => m.uid); info.v8.activeTypes = P ? monTypes(P.mon) : []; achievementsAfterBattle(opts, result, info); friendshipAfterBattle(opts, result, [...everIn]); }
   } finally {
     cancelAnimationFrame(raf);
     overlay.hidden = true;

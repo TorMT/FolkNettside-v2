@@ -1,5 +1,5 @@
-import {parseKisssoftBuffer} from "./kisssoft-core.js?v=5841ba2a9f44d6bb54addfce828519ff74da0b96";
-import {externalGearPair,checkPlanetaryPitch} from "./gear-pitch-checks.js?v=5841ba2a9f44d6bb54addfce828519ff74da0b96";
+import {parseKisssoftBuffer} from "./kisssoft-core.js?v=b251c1b19753bdc63cdacd9bb8d8c7236a816cb3";
+import {externalGearPair,checkPlanetaryPitch} from "./gear-pitch-checks.js?v=b251c1b19753bdc63cdacd9bb8d8c7236a816cb3";
 const esc=x=>String(x??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mm=n=>Number.isFinite(n)?n.toFixed(2)+" mm":"unknown";
 function gearShape(cx,cy,r,z,{internal=false,fill="#75b9e0",phase=0}={}){
@@ -108,11 +108,11 @@ export async function mountKisssoftVisual(target,model){
  try{
   let cleanup;
   if(model.planetary&&model.consistent){
-    const {mountKisssoft3D}=await import("./kisssoft-3d.js?v=5841ba2a9f44d6bb54addfce828519ff74da0b96");
+    const {mountKisssoft3D}=await import("./kisssoft-3d.js?v=b251c1b19753bdc63cdacd9bb8d8c7236a816cb3");
     if(!stage.isConnected)return ()=>{};
     cleanup=await mountKisssoft3D(stage,model);
   }else{
-    const {mountKisssoftPair3D}=await import("./kisssoft-pair-3d.js?v=5841ba2a9f44d6bb54addfce828519ff74da0b96");
+    const {mountKisssoftPair3D}=await import("./kisssoft-pair-3d.js?v=b251c1b19753bdc63cdacd9bb8d8c7236a816cb3");
     if(!stage.isConnected)return ()=>{};
     cleanup=await mountKisssoftPair3D(stage,model);
   }
