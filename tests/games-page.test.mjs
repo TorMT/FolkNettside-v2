@@ -27,7 +27,7 @@ test("Siving-Mon only accepts the exact NTNU endpoint or a localhost override",(
   assert.equal(endpoints.sivingMon.endpoint,"https://tormt.folk.ntnu.no/v2-api/sivingmon.php");
 });
 
-const GAME_FILES=["data/pack.js","data/campaign.js","rules.js","data/items.js","data/trainers.js","data/dialogue.js","data/sprites.js","world.js","data/maps.js","data/world-dress.js","data/story.js","camper.js"];
+const GAME_FILES=["data/pack.js","data/campaign.js","rules.js","data/items.js","data/trainers.js","data/dialogue.js","data/sprites.js","world.js","data/maps.js","data/world-dress.js","data/story.js","data/gym-puzzles.js","camper.js"];
 function loadGame(files=GAME_FILES){
   return import("node:vm").then(vm=>{
     const ctx={performance:{now:()=>0},game:{save:{medals:[],flags:{},party:[],bag:{},beaten:[]}}};vm.createContext(ctx);
@@ -114,21 +114,23 @@ test("Siving-Mon story is completable step by step and nothing is reachable too 
   const out=run(`(()=>{
     let solved=false;
     const solve=()=>{ const ms=id=>(WORLD_STATE.maps[id] ||= {sw:{},slots:{},crates:{},seq:{},cleared:{}});
-      Object.assign(ms('hc_lab').sw,{v0:true,v2:true}); Object.assign(ms('havbasseng').sw,{tom1:true,tom2:true,tom3:true}); Object.assign(ms('omega_gym').sw,{A:true,B:true,C:true});
+      Object.assign(ms('hc_lab').sw,{v0:true,v2:true,v3:true}); Object.assign(ms('havbasseng').seq,{lvl1:0,lvl2:0,lvl3:0}); Object.assign(ms('smor_gym').seq,{axle0:12,axle1:24,axle2:48}); ms('aar_gym').seq['truss:ok']=1; Object.assign(ms('omega_gym').sw,{A:true,B:true,C:true});
       for(const id of ['smor_gym','aar_gym']) for(const o of Object.values(getMap(id).objects)) if(o.type==='slot') ms(id).slots[o.x+','+o.y]=true;
       for(const id of ['berg_gym','sluppen']){ const m=getMap(id); const plates=Object.values(m.objects).filter(o=>o.type==='plate'); m.crates.forEach((c,i)=>{ if(plates[i]) ms(id).crates[c.id]=plates[i].x+','+plates[i].y; }); }
       ms('abakus_gym').seq['dbg:done']=true; ms('serverrom').seq['srv:done']=true; };
     function reach(flags, medals, abil){
       game.save.flags=flags; game.save.medals=medals; game.save.beaten=Object.keys(flags).filter(k=>k.startsWith('beaten_')).map(k=>k.slice(7));
       WORLD_STATE.flags=flags; WORLD_STATE.maps={}; WORLD_STATE.abilities=new Set(abil); WORLD_STATE.beaten=new Set(game.save.beaten); if(solved) solve();
-      const seen=new Set(), q=[['hybel',3,3]], objs=new Set();
+      // Spaker med «toggle» (f.eks. tyngdekraften i Realfagbygget) er en del av tilstanden: søket kan snu dem underveis
+      const seen=new Set(), q=[['hybel',3,3,0]], objs=new Set();
       const ok=(m,x,y)=>{ if(x<0||y<0||x>=m.w||y>=m.h) return false; const o=objAt(m,x,y); if(o&&objSolid(m,o)) return false;
         const t=TILES[m.tiles[y][x]]; if(t&&t.field) return WORLD_STATE.abilities.has(t.field); return walkable(m,x,y); };
-      while(q.length){ const [id,x,y]=q.pop(), k=id+':'+x+','+y; if(seen.has(k)) continue; seen.add(k);
-        const m=getMap(id), o=objAt(m,x,y);
-        if(o&&o.type==='warp'&&o.to&&!(o.cond&&!o.cond(stateHelpers(m)))&&!(getMap(o.to).needsLight&&!WORLD_STATE.abilities.has('lys'))){ const a=getMap(o.to).anchors[o.at]; q.push([o.to,a.x,a.y]); }
-        if(o&&o.type==='portal'){ const p=Object.values(m.objects).find(p=>p.type==='portal'&&p.pair===o.pair&&p!==o); if(p) q.push([id,p.x,ok(m,p.x,p.y+1)?p.y+1:p.y-1]); }
-        for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy, ob=objAt(m,nx,ny); if(ob) objs.add(ob.talk||ob.trainer||ob.event||ob.item); if(ok(m,nx,ny)) q.push([id,nx,ny]); }
+      while(q.length){ const [id,x,y,tg]=q.pop(), k=id+':'+x+','+y+':'+tg; if(seen.has(k)) continue; seen.add(k);
+        const m=getMap(id), tog=Object.values(m.objects).find(t=>t.toggle); if(tog) (WORLD_STATE.maps[id] ||= {sw:{},slots:{},crates:{},seq:{},cleared:{}}).sw[tog.toggle]=!!tg;
+        const o=objAt(m,x,y);
+        if(o&&o.type==='warp'&&o.to&&!(o.cond&&!o.cond(stateHelpers(m)))&&!(getMap(o.to).needsLight&&!WORLD_STATE.abilities.has('lys'))){ const a=getMap(o.to).anchors[o.at]; q.push([o.to,a.x,a.y,0]); }
+        if(o&&o.type==='portal'){ const p=Object.values(m.objects).find(p=>p.type==='portal'&&p.pair===o.pair&&p!==o); if(p) q.push([id,p.x,ok(m,p.x,p.y+1)?p.y+1:p.y-1,tg]); }
+        for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy, ob=objAt(m,nx,ny); if(ob) objs.add(ob.talk||ob.trainer||ob.event||ob.item); if(ob&&ob.toggle) q.push([id,x,y,tg?0:1]); if(ok(m,nx,ny)) q.push([id,nx,ny,tg]); }
       }
       return objs;
     }
@@ -260,25 +262,32 @@ test("Siving-Mon world v2: stretched overworld with routes, town paths and safe 
   assert.deepEqual(mig.slice(0,3),[71,38,20]); assert.deepEqual(mig[3],[117,46]);   // 72 + 8 + 8 (sømmer ved 19 og 20) + 8 (41) + 10 (44) + 6 (46) + 6 (66)
 });
 
-test("Siving-Mon Havbassenget: slusene må tømmes 1-2-3, feil rekkefølge fyller neste sluse og hjulet nullstiller",async()=>{
+test("Siving-Mon prøvegåter: slusene, ventilene, tannhjulene og fagverket har én løsning og stopper feil",async()=>{
   const {run}=await loadGame();
   const out=run(`(async()=>{
-    const m=getMap('havbasseng'), ms=(WORLD_STATE.maps.havbasseng ||= {sw:{},slots:{},crates:{},seq:{},cleared:{}});
-    const gates=Object.values(m.objects).filter(o=>o.type==='gate'), lever=n=>Object.values(m.objects).find(o=>o.talk==='basseng_spak'&&o.n===n);
-    const G={say:async()=>{},yes:async()=>true}; const pull=n=>EVENTS.basseng_spak(G,lever(n));
-    const shut=()=>gates.map(g=>objSolid(m,g));
-    const r={start:shut()};
-    await pull(3); await pull(2); r.wrong={...ms.sw};
-    await EVENTS.basseng_fyll(G); r.reset={...ms.sw};
-    await pull(1); await pull(2); await pull(3); r.done=shut();
-    const leader=Object.values(m.objects).find(o=>o.trainer==='gym1');
-    r.leaderBehindGates=leader.x>Math.max(...gates.map(g=>g.x));
-    return r;
+    const fresh=id=>(WORLD_STATE.maps[id]={sw:{},slots:{},crates:{},seq:{},cleared:{}});
+    const said=[]; const G={say:async t=>said.push(t),yes:async()=>true,scene:async()=>{},choose:async()=>0};
+    const objs=(id,f)=>Object.values(getMap(id).objects).filter(f), shut=id=>objs(id,o=>o.type==='gate').map(o=>objSolid(getMap(id),o));
+    const r={};
+    // Hav: spak 1 er blokkert i starten, løsningen 3,2,1,2,1,3,2,3 tømmer alt
+    fresh('havbasseng'); const lev=n=>objs('havbasseng',o=>o.talk==='basseng_spak'&&o.n===n)[0];
+    r.havStart=shut('havbasseng'); await EVENTS.basseng_spak(G,lev(1)); r.havBlocked=/rikker seg ikke/.test(said.at(-1));
+    for(const n of [3,2,1,2,1,3,2,3]) await EVENTS.basseng_spak(G,lev(n)); r.hav=shut('havbasseng');
+    // HC: syre uten lufting gir nødstopp; D, A, C åpner døra
+    fresh('hc_lab'); const v=g=>objs('hc_lab',o=>o.group===g)[0];
+    await EVENTS.hc_ventil(G,v('v0')); r.hcStop=/NØDSTOPP/.test(said.at(-1));
+    for(const g of ['v3','v0','v2']) await EVENTS.hc_ventil(G,v(g)); r.hc=shut('hc_lab');
+    // Stål: 36-24-48 gir feil utveksling, 12-24-48 åpner
+    fresh('smor_gym'); const ms=WORLD_STATE.maps.smor_gym.seq; Object.assign(ms,{have12:1,have24:1,have36:1,have48:1,axle0:36,axle1:24,axle2:48});
+    r.smorWrong=shut('smor_gym'); ms.axle0=12; r.smor=shut('smor_gym');
+    // Tre: like diagonaler stopper vogna, vekslende diagonaler åpner bommen
+    fresh('aar_gym'); for(const x of [5,6,7,8,9]) WORLD_STATE.maps.aar_gym.slots[x+',3']=true;
+    await EVENTS.aar_lasttest(G); r.aarWrong=shut('aar_gym'); for(const x of [6,8]) await EVENTS.aar_vend(G,{x,y:3}); await EVENTS.aar_lasttest(G); r.aar=shut('aar_gym');
+    return JSON.stringify(r);
   })()`);
-  const r=JSON.parse(JSON.stringify(await out));
-  assert.deepEqual(r.start,[true,true,true]);
-  assert.equal(!!r.wrong.tom3,false,'tømming av sluse 2 fyller sluse 3 igjen');
-  assert.deepEqual([!!r.reset.tom1,!!r.reset.tom2,!!r.reset.tom3],[false,false,false]);
-  assert.deepEqual(r.done,[false,false,false]);
-  assert.equal(r.leaderBehindGates,true);
+  const r=JSON.parse(await out);
+  assert.deepEqual(r.havStart,[true,true,true]); assert.equal(r.havBlocked,true); assert.deepEqual(r.hav,[false,false,false]);
+  assert.equal(r.hcStop,true); assert.deepEqual(r.hc,[false]);
+  assert.deepEqual(r.smorWrong,[true]); assert.deepEqual(r.smor,[false]);
+  assert.deepEqual(r.aarWrong,[true]); assert.deepEqual(r.aar,[false]);
 });

@@ -523,6 +523,13 @@ async function step(dir) {
     if (o.once) s.flags['ev_' + m.id + '_' + o.x + '_' + o.y] = true;
     await withBusy(() => runEvent(o.id, o)); game.autosave(); return;
   }
+  // Prøvegåter: strømskinner og glatt gulv flytter deg videre av seg selv (js/data/gym-puzzles.js)
+  const forced = typeof gymForce === 'function' ? gymForce(m, nx, ny, dir) : null;
+  if (forced && (game.forceN = (game.forceN || 0) + 1) < 80) {
+    game.busy = true; await new Promise(r => setTimeout(r, game.anim.dur)); game.busy = false;
+    return step(forced);
+  }
+  game.forceN = 0;
   const reg = regionAt(m, nx, ny);
   if (reg && !s.visited.includes(reg)) s.visited.push(reg);
   if (reg !== game.lastRegion) { if (typeof npcAwayReset === 'function') npcAwayReset(); const first = game.lastRegion === undefined; game.lastRegion = reg; Sound.area(); showArea(reg); if (!first) { await maybeRandomEvent(reg); if (UI.active) return; } }
@@ -584,6 +591,7 @@ async function warpTo(map, x, y, dir) {
 }
 async function usePortal(m, o) {
   if (o.needs && !WORLD_STATE.abilities.has(o.needs)) return UI.say(`En portal flimrer, men den er ustabil. ${FIELD_MOVES[o.needs].info} krever ${FIELD_MOVES[o.needs].name}.`);
+  if (o.powered && !o.powered(stateHelpers(m))) return;   // portal uten strøm: du står bare på plattformen
   const other = Object.values(m.objects).find(p => p.type === 'portal' && p.pair === o.pair && p !== o);
   if (other) { const s = game.save; s.x = other.x; s.y = other.y + 1; if (!walkable(m, s.x, s.y)) s.y = other.y - 1; }
 }
@@ -612,11 +620,11 @@ async function interact() {
         await UI.say(o.text ? o.text(ms.sw[o.group]) : `Du ${ms.sw[o.group] ? 'slo på' : 'slo av'} bryteren.`); game.autosave(); return;
       case 'slot': {
         const key = x + ',' + y;
-        if (ms.slots[key]) return;
+        if (ms.slots[key]) return o.truss && EVENTS.aar_vend ? runEvent('aar_vend', o) : undefined;   // Tre-prøven: vend diagonalen
         if (o.needs && !WORLD_STATE.abilities.has(o.needs)) return UI.say(o.hint || `Her trengs ${FIELD_MOVES[o.needs].name}.`);
         if (o.item && !G.has(o.item)) return UI.say(o.hint || `Her mangler det noe. Du trenger ${ITEMS[o.item].name}.`);
         if (o.item) G.take(o.item, 1);
-        ms.slots[key] = true; await UI.say(o.done || 'Det passet!'); game.autosave(); return;
+        ms.slots[key] = true; if (typeof gymFx === 'function') gymFx(m.id, x, y, 'dust'); await UI.say(o.done || 'Det passet!'); game.autosave(); return;
       }
       case 'node': {
         if (ms.seq[o.group + ':done']) return UI.say('Noden er allerede aktiv.');
