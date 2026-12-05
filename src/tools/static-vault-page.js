@@ -1,4 +1,4 @@
-import {encryptVault} from "../viewers/vault-core.js?v=9cadb07441d0974c42c1135c5cad1ae5827e01de";
+import {encryptVault} from "../viewers/vault-core.js?v=0ddde3685ffa255ca9cd30ceddabbf0b6012306f";
 function downloadBlob(blob,filename){
  const url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download=filename;a.click();

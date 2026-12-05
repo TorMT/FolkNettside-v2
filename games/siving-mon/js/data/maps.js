@@ -32,6 +32,8 @@ function interior(id, name, region, lines, legend, opts = {}) {
 // =====================================================================
 defineMap(OW, {
   name: 'Trondheim', w: 124, h: 100, base: 'T', region: 'trondheim',
+  // Byene ligger i et rutenett; skogbeltene mellom dem strekkes ut til ruter (se world.js stretchMap og rutene nederst).
+  stretch: { x: [[20, 8], [44, 10], [89, 10]], y: [[31, 8], [52, 10], [74, 10]] },
   build(m) {
     // ---- Fjorden og Munkholmen ----
     m.fill(0, 0, 124, 2, 'w'); m.fill(0, 2, 124, 9, '~');
@@ -312,6 +314,8 @@ const OW_REGIONS = [
   ['hc', 66, 33, 20, 19], ['moholt', 92, 34, 22, 18], ['smorekoppen', 70, 56, 18, 18], ['omega', 70, 78, 18, 18],
   ['berg', 46, 78, 20, 18], ['aarhonen', 24, 78, 18, 18], ['nabla', 24, 56, 18, 18], ['abakus', 2, 56, 18, 18],
   ['glos', 46, 56, 20, 18], ['dragvoll', 92, 56, 30, 40],
+  ['nidaros', 22, 11, 20, 18], ['laven', 2, 11, 16, 17], ['sluppen', 2, 78, 16, 18], ['tyholt', 92, 11, 22, 18],
+  ['bakklandet', 46, 33, 16, 19],
 ];
 
 // =====================================================================
@@ -1044,6 +1048,8 @@ interior('sluppen', 'Eksamenshuset på Sluppen', 'sluppen', [
 // Dialogbibelens ekstra trenere, NPC-er og sideoppdrag (lagt oppå kartene over)
 // =====================================================================
 const addToMap = (id, fn) => { MAP_DEFS[id].build = (orig => m => { orig(m); fn(m); })(MAP_DEFS[id].build); };
+// Innhold i kartets endelige (strakte) koordinater, f.eks. rutene mellom byene
+const addAfterStretch = (id, fn) => { (MAP_DEFS[id].after ||= []).push(fn); };
 const badge = n => () => game.save.medals.includes('gym' + n);
 
 addToMap(OW, m => {

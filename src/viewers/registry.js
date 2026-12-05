@@ -1,4 +1,4 @@
-import {extension} from "./utils.js?v=9cadb07441d0974c42c1135c5cad1ae5827e01de";
+import {extension} from "./utils.js?v=0ddde3685ffa255ca9cd30ceddabbf0b6012306f";
 
 /**
  * Single dispatch table for every file in the Courses library. Unknown

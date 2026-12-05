@@ -8,6 +8,8 @@ const TILES = {
   '.': { color: '#d6c79a', walk: true },                    // sti / grus
   ':': { color: '#a8a29e', walk: true },                    // asfalt / by
   '_': { color: '#cbd5e1', walk: true },                    // Stripa / flislagt
+  'g': { color: '#6aa84f', walk: true },                    // plen (by og ruter, ingen ville monstre)
+  'q': { color: '#9ca3af', walk: true },                    // brostein (gangveier i byene)
   'f': { color: '#e7e5e4', walk: true },                    // innendørs gulv
   'c': { color: '#57534e', walk: true },                    // grotte / gruvegulv
   'x': { color: '#292524', walk: true },                    // mørk grunn (Dragvoll)
@@ -102,9 +104,43 @@ function getMap(id) {
     if (!def) throw new Error('Ukjent kart: ' + id);
     const m = makeBuilder(id, def);
     def.build(m);
+    if (def.stretch) stretchMap(m, def.stretch);
+    for (const fn of def.after || []) fn(m);   // innhold i de nye (strakte) koordinatene
     MAP_CACHE[id] = m;
   }
   return MAP_CACHE[id];
+}
+
+// ---------- Strekking av et kart ----------
+// stretch: { x: [[kolonne, antall], ...], y: [[rad, antall], ...] }. Kolonnen/raden kopieres «antall» ganger rett etter seg selv,
+// så alt som krysser den (veier, elver, skog) blir lengre, og alt etter den flyttes. Hindre som fjernes med feltangrep kopieres
+// som sin ryddede form, så det fortsatt bare er originalen som sperrer. Kartinnholdet skrives i de opprinnelige koordinatene.
+function stretchShift(seams, v) { let d = 0; for (const [at, n] of seams) if (v > at) d += n; return d; }
+function stretchPoint(def, x, y) {
+  const st = def && def.stretch; if (!st) return [x, y];
+  return [x + stretchShift(st.x || [], x), y + stretchShift(st.y || [], y)];
+}
+function stretchMap(m, st) {
+  const sx = st.x || [], sy = st.y || [];
+  // En kopi av et hinder ryddes (ellers blir det ti hindre etter hverandre), unntatt når feltene på begge sider på tvers er
+  // farbare: da ville ryddede kopier lage en vei rundt originalen, så kopiene forblir hindre.
+  const pass = ch => ch != null && (TILES[ch]?.walk || ch === '~' || ch === 'p' || !!CLEARED_AS[ch]);
+  const copy = (ch, a, b) => (CLEARED_AS[ch] && !(pass(a) && pass(b)) ? CLEARED_AS[ch] : ch);
+  for (const [at, n] of [...sx].sort((a, b) => b[0] - a[0])) m.tiles.forEach((row, y) => {
+    row.splice(at + 1, 0, ...Array(n).fill(copy(row[at], m.tiles[y - 1]?.[at], m.tiles[y + 1]?.[at])));
+  });
+  for (const [at, n] of [...sy].sort((a, b) => b[0] - a[0])) {
+    const row = m.tiles[at].map((ch, x) => copy(ch, m.tiles[at][x - 1], m.tiles[at][x + 1]));
+    m.tiles.splice(at + 1, 0, ...Array.from({ length: n }, () => [...row]));
+  }
+  m.h = m.tiles.length; m.w = m.tiles[0].length;
+  const X = x => x + stretchShift(sx, x), Y = y => y + stretchShift(sy, y);
+  const rect = r => { const x2 = X(r.x + r.w - 1), y2 = r.h != null ? Y(r.y + r.h - 1) : null; r.x = X(r.x); r.w = x2 - r.x + 1; if (y2 != null) { r.y = Y(r.y); r.h = y2 - r.y + 1; } else r.y = Y(r.y); };
+  const objs = Object.values(m.objects); m.objects = {};
+  for (const o of objs) { o.x = X(o.x); o.y = Y(o.y); m.objects[o.x + ',' + o.y] = o; }
+  m.zones.forEach(rect); m.facades.forEach(rect); m.labels.forEach(l => { const x2 = X(l.x + l.w - 1); l.x = X(l.x); l.y = Y(l.y); l.w = x2 - l.x + 1; });
+  for (const a of Object.values(m.anchors)) { a.x = X(a.x); a.y = Y(a.y); }
+  for (const c of m.crates) { c.x = X(c.x); c.y = Y(c.y); }
 }
 
 // ---------- Tilstand (settes av spillet) ----------
@@ -140,7 +176,7 @@ function tileAt(m, x, y) {
 function objSolid(m, o) {
   const ms = mapState(m.id), key = o.x + ',' + o.y;
   switch (o.type) {
-    case 'npc': case 'sign': case 'switch': case 'node': case 'thing': return true;
+    case 'npc': case 'sign': case 'switch': case 'node': case 'thing': case 'deco': return true;
     case 'item': return !WORLD_STATE.flags[o.flag];
     case 'slot': return !ms.slots[key];
     case 'gate': return !(o.open && o.open(stateHelpers(m)));
@@ -183,7 +219,7 @@ function spottedBy(m, px, py) {
 // Grafikk fra pakken (16 px fliser og 24×32 gangfigurer), tegnet i heltallsskala 2 med nærmeste nabo.
 const PX = TILE / 16;
 const TILE_IMG = {
-  '.': 'path', ':': 'gravel', '_': 'floor_stone', 'f': 'floor_wood', 'c': 'rock_floor', 'x': 'dirt', 's': 'sand', '=': 'dock',
+  '.': 'path', ':': 'gravel', 'q': 'cobble', 'g': 'grass', '_': 'floor_stone', 'f': 'floor_wood', 'c': 'rock_floor', 'x': 'dirt', 's': 'sand', '=': 'dock',
   ',': 'tall_grass', ';': 'dark_grass', 'm': 'dark_grass', '#': 'wall', 'k': 'desk', 'K': 'stand', 'E': 'chem_barrier', 'O': 'crate',
   'M': 'power_box', 'R': 'rock_barrier', 'U': 'construction_gap', 'p': 'portal', 'X': 'digital_lock', 'Y': 'small_tree', 'T': 'pine',
 };
@@ -201,17 +237,22 @@ function tileImg(ctx, name, px, py) {
 }
 function groundFor(m) { return m.id === 'trondheim' ? 'grass' : m.dark ? 'rock_floor' : 'floor_stone'; }
 
+let DRAW_MAP = null;
 function drawWorld(ctx, m, player) {
+  DRAW_MAP = m;
   const W = VIEW_W * TILE, H = VIEW_H * TILE;
   ctx.imageSmoothingEnabled = false;
   ctx.fillStyle = '#0b1320'; ctx.fillRect(0, 0, W, H);
-  const camX = m.w <= VIEW_W ? -Math.floor((VIEW_W - m.w) / 2) : Math.max(0, Math.min(m.w - VIEW_W, player.x - Math.floor(VIEW_W / 2)));
-  const camY = m.h <= VIEW_H ? -Math.floor((VIEW_H - m.h) / 2) : Math.max(0, Math.min(m.h - VIEW_H, player.y - Math.floor(VIEW_H / 2)));
+  // Kameraet følger den glidende posisjonen (player.ox/oy = pikselforskyvning mens et steg pågår)
+  const fx = player.x + (player.ox || 0) / TILE, fy = player.y + (player.oy || 0) / TILE;
+  const camX = m.w <= VIEW_W ? -Math.floor((VIEW_W - m.w) / 2) : Math.max(0, Math.min(m.w - VIEW_W, fx - Math.floor(VIEW_W / 2)));
+  const camY = m.h <= VIEW_H ? -Math.floor((VIEW_H - m.h) / 2) : Math.max(0, Math.min(m.h - VIEW_H, fy - Math.floor(VIEW_H / 2)));
   const t = performance.now() / 1000, ms = mapState(m.id), ground = groundFor(m);
-  for (let y = -1; y <= VIEW_H; y++) for (let x = 0; x < VIEW_W; x++) {
-    const mx = x + camX, my = y + camY;
+  const cx0 = Math.floor(camX), cy0 = Math.floor(camY);
+  for (let y = -1; y <= VIEW_H + 1; y++) for (let x = -1; x <= VIEW_W + 1; x++) {
+    const mx = x + cx0, my = y + cy0;
     if (mx < 0 || my < 0 || mx >= m.w || my >= m.h) continue;
-    drawTile(ctx, tileAt(m, mx, my), x * TILE, y * TILE, mx, my, t, ground);
+    drawTile(ctx, tileAt(m, mx, my), Math.round((mx - camX) * TILE), Math.round((my - camY) * TILE), mx, my, t, ground);
   }
   // fasader (bygninger), sortert ovenfra og ned
   for (const f of m.facades) {
@@ -227,7 +268,8 @@ function drawWorld(ctx, m, player) {
     if (!visible(m, o)) continue;
     const px = (o.x - camX) * TILE, py = (o.y - camY) * TILE;
     if (px < -TILE * 2 || py < -TILE * 2 || px > W + TILE || py > H + TILE) continue;
-    if (o.type === 'npc') persons.push({ y: o.y, draw: () => drawPerson(ctx, px, py, o.color, o.dir, false, walkerFor(o), false, t) });
+    if (o.type === 'npc') persons.push({ y: o.y, draw: () => drawPerson(ctx, px, py, o.color, o.idleDir || o.dir, false, walkerFor(o), false, t) });
+    else if (o.type === 'deco' && ['oak', 'birch', 'lamp', 'small_tree'].includes(o.img)) persons.push({ y: o.y, draw: () => drawObject(ctx, m, o, px, py, ms, t) });
     else drawObject(ctx, m, o, px, py, ms, t);
   }
   for (const c of m.crates) {
@@ -236,8 +278,8 @@ function drawWorld(ctx, m, player) {
     if (!tileImg(ctx, 'crate', px, py)) { ctx.fillStyle = '#a16207'; ctx.fillRect(px + 3, py + 3, TILE - 6, TILE - 6); }
   }
   if (player.follower && typeof drawFollower === 'function') {
-    const f = player.follower, fx = (f.x - camX) * TILE, fy = (f.y - camY) * TILE;
-    persons.push({ y: f.y - 0.01, draw: () => drawFollower(ctx, fx, fy, f, t) });
+    const f = player.follower, ffx = (f.x - camX) * TILE + (f.ox || 0), ffy = (f.y - camY) * TILE + (f.oy || 0);
+    persons.push({ y: f.y - 0.01, draw: () => drawFollower(ctx, ffx, ffy, f, t) });
   }
   const ppx = (player.x - camX) * TILE + (player.ox || 0), ppy = (player.y - camY) * TILE + (player.oy || 0);
   const under = tileAt(m, player.x, player.y);
@@ -256,6 +298,7 @@ function drawWorld(ctx, m, player) {
     ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(lx - tw / 2, ly - 11, tw, 16);
     ctx.fillStyle = l.color || '#fff'; ctx.fillText(l.text, lx, ly + 1);
   }
+  if (m.id === 'trondheim' && typeof ambience === 'function') ambience(ctx, m, camX, camY, W, H, t);
   if (m.dark) {
     const lit = WORLD_STATE.abilities.has('lys');
     const g = ctx.createRadialGradient(ppx + 16, ppy + 16, lit ? 140 : 50, ppx + 16, ppy + 16, lit ? 420 : 220);
@@ -271,7 +314,34 @@ function drawTile(ctx, ch, px, py, mx, my, t, ground) {
     if (blit(ctx, src, f * 16, 0, 16, 16, px, py, TILE, TILE)) { if (ch === '*') { ctx.fillStyle = 'rgba(16,185,129,0.18)'; ctx.fillRect(px, py, TILE, TILE); } return; }
   } else if (ch === 'v') { ctx.fillStyle = '#05050a'; ctx.fillRect(px, py, TILE, TILE); return; }
   else if (ch === 'B') { if (tileImg(ctx, ground === 'grass' ? 'grass' : ground, px, py)) return; }
-  else {
+  else if (ch === 'T') {
+    // Skog: blanding av furu, eik og bjørk på gress
+    if (tileImg(ctx, ground === 'grass' ? 'grass' : ground, px, py)) {
+      const h = ((mx * 73856093) ^ (my * 19349663)) >>> 0;
+      tileImg(ctx, h % 7 < 4 ? 'pine' : h % 7 < 6 ? 'oak' : 'birch', px, py); return;
+    }
+  } else if (ch === 'g') {
+    // Plen med litt variasjon: blomster og mørkere gressflekker her og der
+    if (tileImg(ctx, 'grass', px, py)) {
+      const h = ((mx * 2654435761) ^ (my * 40503)) >>> 0;
+      if (h % 23 === 0) tileImg(ctx, 'flower', px, py);
+      else if (h % 11 === 0) { ctx.globalAlpha = 0.5; tileImg(ctx, 'grass_dark', px, py); ctx.globalAlpha = 1; }
+      return;
+    }
+  } else if (ch === 'q') {
+    if (tileImg(ctx, 'floor_stone', px, py)) {
+      // myk kant mot plen
+      ctx.fillStyle = 'rgba(30,41,59,0.18)';
+      const m = DRAW_MAP;
+      if (m) {
+        if (m.tiles[my - 1]?.[mx] === 'g') ctx.fillRect(px, py, TILE, 3);
+        if (m.tiles[my + 1]?.[mx] === 'g') ctx.fillRect(px, py + TILE - 3, TILE, 3);
+        if (m.tiles[my]?.[mx - 1] === 'g') ctx.fillRect(px, py, 3, TILE);
+        if (m.tiles[my]?.[mx + 1] === 'g') ctx.fillRect(px + TILE - 3, py, 3, TILE);
+      }
+      return;
+    }
+  } else {
     const name = TILE_IMG[ch];
     if (name) {
       const base = OVERLAY_TILES.has(ch) ? (ch === 'k' || ch === 'K' || ch === 'X' || ch === 'M' ? (ground === 'grass' ? 'cobble' : ground) : ground) : null;
@@ -288,6 +358,7 @@ function drawTile(ctx, ch, px, py, mx, my, t, ground) {
 function drawObject(ctx, m, o, px, py, ms, t) {
   const key = o.x + ',' + o.y;
   switch (o.type) {
+    case 'deco': tileImg(ctx, o.img, px, py); break;
     case 'sign': if (!tileImg(ctx, 'sign', px, py)) { ctx.fillStyle = '#a16207'; ctx.fillRect(px + 14, py + 16, 4, 14); ctx.fillStyle = '#fde68a'; ctx.fillRect(px + 5, py + 5, 22, 14); } break;
     case 'item': if (!WORLD_STATE.flags[o.flag]) tileImg(ctx, 'capsule_pickup', px, py); break;
     case 'warp': if (!o.door) { if (!tileImg(ctx, 'stairs', px, py)) { ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(px + 4, py + 4, 24, 24); } }

@@ -1,8 +1,8 @@
-import {mountModelScene} from "../model/model-scene.js?v=9cadb07441d0974c42c1135c5cad1ae5827e01de";
-import {mountWaveControls} from "../model/model-wave-controls.js?v=9cadb07441d0974c42c1135c5cad1ae5827e01de";
-import {validateHydroModel} from "../model/hull-surface-validator.js?v=9cadb07441d0974c42c1135c5cad1ae5827e01de";
-import {hydroPreflightHTML} from "../engineering/hydro-panel.js?v=9cadb07441d0974c42c1135c5cad1ae5827e01de";
-import {modelHydroSummaryAtAttitude,parseModelBuffer} from "./model-inspector-core.js?v=9cadb07441d0974c42c1135c5cad1ae5827e01de";
+import {mountModelScene} from "../model/model-scene.js?v=0ddde3685ffa255ca9cd30ceddabbf0b6012306f";
+import {mountWaveControls} from "../model/model-wave-controls.js?v=0ddde3685ffa255ca9cd30ceddabbf0b6012306f";
+import {validateHydroModel} from "../model/hull-surface-validator.js?v=0ddde3685ffa255ca9cd30ceddabbf0b6012306f";
+import {hydroPreflightHTML} from "../engineering/hydro-panel.js?v=0ddde3685ffa255ca9cd30ceddabbf0b6012306f";
+import {modelHydroSummaryAtAttitude,parseModelBuffer} from "./model-inspector-core.js?v=0ddde3685ffa255ca9cd30ceddabbf0b6012306f";
 
 function fmt(value,digits=4){
   const n=Number(value);

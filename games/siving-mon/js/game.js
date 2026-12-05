@@ -5,7 +5,8 @@ const LOCAL_KEY = 'sivingmon-save-v2';
 const OLD_KEY = 'sivingmon-save-v1';
 const SESSION_KEY = 'sivingmon-session-v1';
 const SAVE_VERSION = 2;   // lagringsformatet (serveren kjenner v2)
-const RULES_VERSION = 4;  // kampreglene (pakkens V4). Lagringer uten rules: 4 er fra før pakken og migreres ved innlasting.
+const RULES_VERSION = 4;
+const WORLD_VERSION = 2;  // 2: oververdenen er strukket ut med ruter (world.js stretchMap)  // kampreglene (pakkens V4). Lagringer uten rules: 4 er fra før pakken og migreres ved innlasting.
 const STEP_MS = 140;
 const ENCOUNTER_RATE = 0.1;
 
@@ -25,10 +26,11 @@ const game = {
       held: {}, achievements: {}, unlockedSkins: ['standard'], skinId: 'standard',
       // V7: vennskap (bok over daglige grenser og engangsbelønninger) og valgt følgesvenn
       friendLedger: {}, friendOnce: {}, followerUid: null,
+      worldV: WORLD_VERSION,
     };
   },
   normalize(save) {
-    const from = save.rules; // før standardverdiene fylles inn
+    const from = save.rules, worldV = save.worldV || 1; // før standardverdiene fylles inn
     const d = this.newSave(save.name || 'Student');
     for (const k of Object.keys(d)) if (save[k] === undefined || (Array.isArray(save[k]) && !Array.isArray(d[k]))) save[k] = d[k];
     save.dex.seen ||= []; save.dex.caught ||= [];
@@ -53,6 +55,18 @@ const game = {
     }
     save.party = save.party.map(m => migrateMon(m, from)).filter(Boolean);
     save.box = save.box.map(m => migrateMon(m, from)).filter(Boolean);
+    // Verden v2: oververdenen er strukket ut med ruter mellom byene. Flytt posisjoner og koordinatnøkler.
+    if (worldV < 2) {
+      const P = (x, y) => stretchPoint(MAP_DEFS.trondheim, x, y);
+      const rekey = obj => Object.fromEntries(Object.entries(obj || {}).map(([k, v]) => { const [x, y] = k.split(',').map(Number); return Number.isFinite(y) ? [P(x, y).join(','), v] : [k, v]; }));
+      if (save.map === 'trondheim') [save.x, save.y] = P(save.x, save.y);
+      if (save.respawn?.map === 'trondheim') [save.respawn.x, save.respawn.y] = P(save.respawn.x, save.respawn.y);
+      const ms = save.maps.trondheim;
+      if (ms) { ms.cleared = rekey(ms.cleared); ms.slots = rekey(ms.slots); for (const k of Object.keys(ms.crates || {})) { const [x, y] = String(ms.crates[k]).split(',').map(Number); ms.crates[k] = P(x, y).join(','); } }
+      for (const k of Object.keys(save.flags)) { const mm = /^ev_trondheim_(\d+)_(\d+)$/.exec(k); if (mm) { const [x, y] = P(+mm[1], +mm[2]); save.flags[`ev_trondheim_${x}_${y}`] = save.flags[k]; delete save.flags[k]; } }
+      delete save.tiskProgress;
+    }
+    save.worldV = WORLD_VERSION;
     // Vennskap mangler i eldre lagringer: 50, starteren (egen, ikke byttet) 70
     for (const m of [...save.party, ...save.box]) initFriend(m, m.species === save.starter && !m.traded && (!m.ot || m.ot === save.name));
     for (const k of Object.keys(save.bag)) if (!ITEMS[k] || !(save.bag[k] > 0)) { if (save.bag[k] > 0) save.money += 300 * save.bag[k]; delete save.bag[k]; }
@@ -368,7 +382,13 @@ function loop(now) {
       game.lastStep = now;
       step([...game.held].pop());
     }
-    drawWorld(wctx, curMap(), { x: game.save.x, y: game.save.y, dir: game.save.dir, color: game.save.color, skinId: game.save.skinId, follower: followerView(), moving: now - game.lastStep < STEP_MS + 40 && game.held.size > 0 });
+    // Glidende bevegelse: spilleren (og kameraet og følgeren) tegnes mellom forrige og nye rute i løpet av ett steg
+    const a = game.anim, p = a ? Math.min(1, (now - a.t0) / STEP_MS) : 1;
+    const ox = a && p < 1 ? -a.dx * (1 - p) * TILE : 0, oy = a && p < 1 ? -a.dy * (1 - p) * TILE : 0;
+    const fv = followerView();
+    if (fv && a && p < 1 && follower.prev) { fv.ox = (follower.prev[0] - fv.x) * (1 - p) * TILE; fv.oy = (follower.prev[1] - fv.y) * (1 - p) * TILE; }
+    idleNpcs(curMap(), now);
+    drawWorld(wctx, curMap(), { x: game.save.x, y: game.save.y, ox, oy, dir: game.save.dir, color: game.save.color, skinId: game.save.skinId, follower: fv, moving: (a && p < 1) || (now - game.lastStep < STEP_MS + 40 && game.held.size > 0) });
   } else { wctx.fillStyle = '#0c4a6e'; wctx.fillRect(0, 0, canvas.width, canvas.height); }
   requestAnimationFrame(loop);
 }
@@ -394,6 +414,7 @@ async function step(dir) {
     return;
   }
   const from = [s.x, s.y];
+  game.anim = { dx, dy, t0: performance.now() };   // glidende steg (tegnes i loop)
   s.x = nx; s.y = ny;
   if (s.skinId === 'tisk' || s.tiskProgress) tiskStep(from, [nx, ny]);
   followerStep(from, dir);
@@ -406,7 +427,7 @@ async function step(dir) {
     await withBusy(() => runEvent(o.id, o)); game.autosave(); return;
   }
   const reg = regionAt(m, nx, ny);
-  if (reg !== game.lastRegion) { const first = game.lastRegion === undefined; game.lastRegion = reg; Sound.area(); if (!first) { await maybeRandomEvent(reg); if (UI.active) return; } }
+  if (reg !== game.lastRegion) { const first = game.lastRegion === undefined; game.lastRegion = reg; Sound.area(); showArea(reg); if (!first) { await maybeRandomEvent(reg); if (UI.active) return; } }
   const seen = spottedBy(m, nx, ny);
   if (seen) {
     game.held.clear();
@@ -436,12 +457,15 @@ async function warpTo(map, x, y, dir) {
   s.map = map; s.x = x; s.y = y; s.dir = dir || s.dir;
   resetTisk();
   followerReset();
+  game.anim = null;
   const m = getMap(map);
   followerVisit(map);
   Sound.sfx('door');
   if (!s.visited.includes(m.region)) s.visited.push(m.region);
   syncWorldState();
   Sound.area();
+  game.lastRegion = regionAt(m, x, y);
+  showArea(m.id === OW ? game.lastRegion : null, m.id === OW ? null : m.name);
   if (m.onEnter) await runEvent(m.onEnter);
   game.autosave();
 }
