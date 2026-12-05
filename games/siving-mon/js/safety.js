@@ -70,3 +70,27 @@ async function returnToSafety() {
   SAFETY.cache = null;
   game.autosave();
 }
+
+// V10.1 terrasser: gamle lagringer som står inne i et rektangel som nå er platå/trapp/mur, flyttes én gang til nærmeste
+// frie rute på bakkenivå i samme område (søk utover fra posisjonen). Historie, oppdrag, lag og sekk røres ikke.
+function v10FixPosition() {
+  const s = game.save;
+  if (!s || s.flags.v10_terrain || typeof V10_CONTENT === 'undefined') return;
+  s.flags.v10_terrain = true;
+  const fix = (pos, isPlayer) => {
+    if (!pos || pos.map !== OW) return;
+    const rect = V10_CONTENT.terrain_revision.terraces.map(t => t.rect).find(([x, y, w, h]) => pos.x >= x && pos.x < x + w && pos.y >= y && pos.y < y + h);
+    if (!rect) return;
+    const m = getMap(OW), reg = regionAt(m, pos.x, pos.y);
+    for (let r = 1; r < 20; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+      if (Math.abs(dx) + Math.abs(dy) !== r) continue;
+      const x = pos.x + dx, y = pos.y + dy, ch = tileAt(m, x, y);
+      if (!walkable(m, x, y) || 'hS|'.includes(ch) || objAt(m, x, y) || regionAt(m, x, y) !== reg) continue;
+      pos.x = x; pos.y = y; if (isPlayer) s.lvl = 0;
+      return;
+    }
+  };
+  const p = { map: s.map, x: s.x, y: s.y };
+  fix(p, true); s.x = p.x; s.y = p.y;
+  fix(s.respawn, false);
+}
