@@ -57,7 +57,7 @@ const SHOPS = {
   glos: [...BASE_STOCK, 'havkapsel', 'feltkapsel', 'formelark'],
 };
 
-// Feltangrep (pakkens V3-regler, HM-prinsippet): fagprøven gir medalje + en gjenbrukbar feltmanual.
+// Feltangrep (pakkens V3-regler, HM-prinsippet): midtveisen gir medalje + en gjenbrukbar feltmanual.
 // Manualen læres til en kompatibel art (FIELD[key].compatibleSpecies) og må ligge blant de fire aktive angrepene
 // på et monster i laget for å åpne hinderet. Feltbruk koster ikke PP og virker også om monsteret har besvimt.
 const FIELD_MOVES = Object.fromEntries(Object.entries(FIELD).map(([key, f]) => [key, {
@@ -69,7 +69,7 @@ for (const [key, f] of Object.entries(FIELD_MOVES)) ITEMS[f.manualId] = { name: 
 // Sit-kiosken er butikken. DNV og andre bedrifter er sponsorer og stands, ikke helbredelsessentre.
 const RAPIDO = { name: 'RAPIDO', staff: 'RAPIDO-verten' };
 
-// Spillerrang fra studiepoeng (7,5 per fagprøve)
+// Spillerrang fra studiepoeng (7,5 per midtveis)
 const RANKS = [[0, 'Førstis'], [7.5, 'Ny Mannhullitt'], [15, 'Ingeniørstudent'], [30, 'Viderekommen student'], [45, 'Seniorstudent'], [60, 'Ligakvalifisert']];
 function rankTitle(save) {
   if (save.flags && save.flags.sluppen_cleared) return 'Overlevde Sluppen';

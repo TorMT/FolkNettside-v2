@@ -1,9 +1,9 @@
 // Siving-Mon – trenere, bosser, rival og ville monstre.
 // team: [[artsnavn, level, kallenavn?]]. '@rival' = rivalens starterlinje (velger riktig utviklingstrinn selv).
-// before/after: replikker før og etter kamp. medal/place: fagprøve. money/reward: valgfri belønning.
+// before/after: replikker før og etter kamp. medal/place: midtveis (gym). money/reward: valgfri belønning.
 // Navnet vises som «<name> utfordrer deg til kamp!» – skriv det som en rolle, ikke et personnavn.
 
-// Felter: name, team [[art, level, kallenavn?]], boss, medal/place (fagprøve), reward {gjenstand: antall}, money,
+// Felter: name, team [[art, level, kallenavn?]], boss, medal/place (midtveis), reward {gjenstand: antall}, money,
 // tutorial (tap gir ikke blackout), dlg (dialog-ID i dialogue.js hvis ulik trener-ID),
 // talk (hendelse når man snakker med en slått trener), optional (kampen kan avslås).
 const TRAINERS = {
@@ -135,7 +135,7 @@ const TRAINERS = {
   str_med:      { name: 'Søt medisinstudent', team: [['Garnøgle', 62], ['Smellbong', 63], ['Mykorrhiza', 63]] },
   str_ntnui:    { name: 'NTNUI-entusiast', team: [['Faddermor', 63], ['Tåkelurven', 64]] },
 
-  // ---------- Fagprøver (dialog: <by>_trial) ----------
+  // ---------- Midtveiser (gymmer, dialog: <by>_trial) ----------
   gym1: { name: 'Marinprofessoren', medal: 'Havmedaljen', place: 'Havbassengprøven i Mannhullet', boss: true, dlg: 'man_trial',
           team: [['Torsko', 10, null, ["sprut", "propell", "fokus", "bitt"]], ['Tanghest', 11, null, ["sprut", "grus", "aksel", "tac_stagger"]], ['Dypglo', 12, null, ["sig_109", "sprut", "skygge", "forstyr"]]] },
   gym2: { name: 'Reaktormesteren', medal: 'Reaktormedaljen', place: 'Prosesskontroll i HC', boss: true, dlg: 'hc_trial',
@@ -195,7 +195,7 @@ const TRAINERS = {
   protest_debatt: { name: 'Protesterende Dragvolling', team: [['Protestkråke', 10], ['Kantinemåke', 10]] },
 };
 
-// Kontinuasjonssesongen: rematch mot fagprøvebossene etter ligaen, level 75–90.
+// Kontinuasjonssesongen: rematch mot midtveisbossene etter ligaen, level 75–90.
 const REMATCH_LEVEL = { gym1: 75, gym2: 77, gym3: 79, gym4: 81, gym5: 83, gym6: 85, gym7: 87, gym8: 90 };
 // Bedriftsligaen (postgame): level 85–100
 const BEDRIFTSLIGA = [

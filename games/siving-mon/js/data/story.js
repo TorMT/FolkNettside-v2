@@ -747,7 +747,7 @@ E.rival_moholt = async G => {
 };
 
 // =====================================================================
-// Kartkoblinger: intro til fagprøvene, områdeinnganger
+// Kartkoblinger: intro til midtveisene, områdeinnganger
 // =====================================================================
 const TRIAL_MAPS = { havbasseng: 'man_trial', hc_lab: 'hc_trial', smor_gym: 'sm_trial', omega_gym: 'omega_trial', berg_gym: 'berg_trial', aar_gym: 'aar_trial', nabla_gym: 'nabla_trial', abakus_gym: 'abak_trial' };
 E.trial_intro = async G => {

@@ -348,7 +348,7 @@ defineMap(OW, {
     m.npc(118, 88, { trainer: 'dragvoll_retur1', dir: 'left', color: '#4c0519', cond: has('league_cleared') });
     // Veien fra Moholt: Team Dragvoll har stengt den med en digital bom. Først med Overstyring (etter Abakus) kommer man inn.
     for (let x = 100; x <= 103; x++) m.set(x, 55, 'X');
-    m.sign(99, 51, 'DRAGVOLL ↓  Team Dragvoll har stengt veien med en digital bom. Bare et Data-monster med Overstyring kan åpne den. (Den siste fagprøven er i Abakus.)');
+    m.sign(99, 51, 'DRAGVOLL ↓  Team Dragvoll har stengt veien med en digital bom. Bare et Data-monster med Overstyring kan åpne den. (Den siste midtveisen er i Abakus.)');
 
     // ---- Sluppen (bare med buss etter ligaen) ----
     m.fill(2, 78, 18, 18, ':');
@@ -1273,9 +1273,9 @@ addAfterStretch(OW, m => {
     N(x0 + 10, b + 3, 'Guide: «Statuen er av en professor som fant opp kaffepausen. Han står fortsatt og venter på at den skal slutte.»', 'professor_03', 'left');
     I(x0 + 6, b + 6, 'prokapsel', 'glos_1');
   }
-  // Fagprøvene får en tydelig etikett på bygget
+  // Midtveisene (gymmene) får en tydelig etikett på bygget
   const GYMS = { Havbassenget: 1, Hovedlaboratoriet: 2, Maskinhallen: 3, 'Gamle Elektro': 4, Bergbygget: 5, Trebyggeriet: 6, Realfagbygget: 7, Datasalen: 8 };
-  for (const l of m.labels) if (GYMS[l.text]) { l.text += ' · Fagprøve ' + GYMS[l.text]; l.color = '#fde68a'; }
+  for (const l of m.labels) if (GYMS[l.text]) { l.text += ' · Midtveis ' + GYMS[l.text]; l.color = '#fde68a'; }
   // Bygg som er tegnet med dør, men ikke har noe innhold: døra blir en hendelse (du banker på, noen svarer), så
   // alle dører i byen reagerer når du går inn i dem.
   const KNOCK = {

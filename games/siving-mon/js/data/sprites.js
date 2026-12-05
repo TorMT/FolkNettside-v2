@@ -6,7 +6,7 @@
 
 const SPRITE_DIR = 'img/';
 const TRAINER_SPRITE = {
-  // Fagprøvene og superbossen
+  // Midtveisene og superbossen
   gym1: 'bosser/mannhullet.png', gym2: 'bosser/hc.png', gym3: 'bosser/smorekoppen.png', gym4: 'bosser/omega.png',
   gym5: 'bosser/berg.png', gym6: 'bosser/aarhonen.png', gym7: 'bosser/nabla.png', gym8: 'bosser/abakus.png',
   eksamen: 'bosser/sluppen_eksamen.png',
