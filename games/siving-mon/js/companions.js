@@ -6,7 +6,7 @@
 // legges inn i skadeberegningen via krokpunktet i extras.js og er alltid 0 i rangerte kamper (rettferdig modus).
 const FR = FRIENDSHIP;
 const clampFriend = n => Math.max(0, Math.min(FR.max, Math.trunc(n)));
-const friendTier = mon => FR.tiers.filter(t => (mon.friendship ?? FR.start) >= t.min).at(-1);
+const friendTier = mon => FR.tiers.filter(t => (mon.friendship ?? FR.start) >= t.min).slice(-1)[0];
 function initFriend(mon, starter = false) {
   if (!Number.isFinite(mon.friendship)) mon.friendship = starter ? FR.starter : FR.start;
   mon.friendship = clampFriend(mon.friendship);
