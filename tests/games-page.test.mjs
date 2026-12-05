@@ -27,7 +27,7 @@ test("Siving-Mon only accepts the exact NTNU endpoint or a localhost override",(
   assert.equal(endpoints.sivingMon.endpoint,"https://tormt.folk.ntnu.no/v2-api/sivingmon.php");
 });
 
-const GAME_FILES=["data/pack.js","data/campaign.js","rules.js","data/items.js","data/trainers.js","data/dialogue.js","data/sprites.js","world.js","data/maps.js","data/story.js"];
+const GAME_FILES=["data/pack.js","data/campaign.js","rules.js","data/items.js","data/trainers.js","data/dialogue.js","data/sprites.js","world.js","data/maps.js","data/world-dress.js","data/story.js"];
 function loadGame(files=GAME_FILES){
   return import("node:vm").then(vm=>{
     const ctx={performance:{now:()=>0},game:{save:{medals:[],flags:{},party:[],bag:{},beaten:[]}}};vm.createContext(ctx);
@@ -236,4 +236,23 @@ test("Siving-Mon V7 and creative add-on: followers cover every species, flavour 
   assert.equal(r.offA,r.offB,"no friendship bonus without STAB");
   assert.equal(r.tiers,0.1); assert.ok(r.events>20); assert.ok(r.lines);
   for(const f of ["followers.png","followers_shiny.png"])assert.ok(existsSync(new URL(`../games/siving-mon/assets/v7/${f}`,import.meta.url)));
+});
+
+test("Siving-Mon world v2: stretched overworld with routes, town paths and safe decorations",async()=>{
+  const {run}=await loadGame();
+  const r=JSON.parse(run(`(()=>{const m=getMap(OW);
+    const deco=Object.values(m.objects).filter(o=>o.type==='deco');
+    // Pynt som sperrer, skal ha åtte gåbare naboer (kan aldri stenge en vei)
+    const bad=deco.filter(o=>{for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){if(!i&&!j)continue;const ch=m.tiles[o.y+j]?.[o.x+i];if(!TILES[ch]?.walk&&ch!=='~')return true;if(m.objects[(o.x+i)+','+(o.y+j)])return true;}return false;});
+    const routes=OW_REGIONS.filter(r=>r[0].startsWith('rute_'));
+    const signs=routes.filter(r=>Object.values(m.objects).some(o=>o.type==='sign'&&o.x>=r[1]&&o.x<r[1]+r[3]&&o.y>=r[2]&&o.y<r[2]+r[4]));
+    const creative=Object.values(m.objects).filter(o=>o.type==='npc'&&String(o.trainer).startsWith('creative_')).length;
+    return JSON.stringify({w:m.w,h:m.h,deco:deco.length,bad:bad.length,routes:routes.length,signs:signs.length,creative,
+      moved:stretchPoint(MAP_DEFS[OW],72,22),tiles:{q:m.tiles.flat().filter(c=>c==='q').length,g:m.tiles.flat().filter(c=>c==='g').length}});})()`));
+  assert.ok(r.w>124&&r.h>100,"the overworld is larger than the original grid");
+  assert.ok(r.routes>=8,`at least 8 routes (${r.routes})`); assert.equal(r.signs,r.routes);
+  assert.ok(r.deco>40); assert.equal(r.bad,0);
+  assert.ok(r.creative>=12,`creative trainers placed (${r.creative})`);
+  assert.ok(r.tiles.q>500&&r.tiles.g>1000);
+  assert.deepEqual(r.moved,[90,22]);
 });

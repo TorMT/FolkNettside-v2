@@ -103,6 +103,17 @@ python3 -I tools/import_v7.py /sti/til/v7 /sti/til/creative # følgesvenner, ven
   Dex-tekster og byhendelser. Ikke med ennå: sideoppdrag, ekstra trenere, minispill, vær fra MET, spesielle utviklinger,
   dekor og de 26 ekstra prestasjonene.
 
+## Verden v2 (`js/data/world-dress.js`)
+
+Oververdenen skrives fortsatt i `maps.js` i det kompakte rutenettet (124×100), men `MAP_DEFS.trondheim.stretch` strekker
+skogbeltene mellom byene ut (`world.js stretchMap`), så kartet blir 152×128 med lengre veier. `world-dress.js` gjør så
+beltene om til ruter (lysninger med høyt gress og ville monstre fra nærmeste by, skilt, valgfrie trenere fra Kreativt
+tillegg, gjenstander, trær), legger brostein (`q`) mellom dører og innganger i byene og plen (`g`) rundt, og setter ut
+pynt (`deco`) bare der alle åtte naboer er gåbare. Innhold som skal ligge i de nye koordinatene, legges med
+`addAfterStretch`. Gamle lagringer flyttes én gang (`worldV: 2`, også ryddede hindre og engangshendelser).
+Grafikk: glidende bevegelse og kamera, områdenavn ved inngang, dag/natt etter Trondheim-tid (lykter lyser om kvelden)
+og snø fra desember til februar.
+
 ## Flerspiller (`js/net.js`)
 
 Lobby (ping hvert 10. s), direkte kamper, Elo, byttetilbud (til alle eller én spiller), leaderboard, profiler,
