@@ -304,7 +304,7 @@ async function startMenu() {
           </form>`) : '<p class="muted">Nettfunksjonene er ikke slått på, så spillet lagres bare i denne nettleseren.</p>'}</div>
       </div>
       ${hasOld ? '<p class="muted small">Spillet er bygget om (versjon 2). En gammel lagring fra versjon 1 er tatt vare på i nettleseren, men kan ikke spilles videre.</p>' : ''}
-      <p class="muted small keys"><kbd>←↑↓→</kbd>/<kbd>WASD</kbd> gå · <kbd>Enter</kbd> snakk/velg · <kbd>Esc</kbd> tilbake · <kbd>M</kbd> meny</p>`;
+      <p class="muted small keys"><kbd>←↑↓→</kbd>/<kbd>WASD</kbd> gå · <kbd>E</kbd>/<kbd>Enter</kbd> snakk/bruk · <kbd>Esc</kbd> tilbake · <kbd>M</kbd> meny</p>`;
     paintMonCanvases(body);
     const err = body.querySelector('.err');
     const auth = async action => {
@@ -445,7 +445,7 @@ async function step(dir) {
   if (!walkable(m, nx, ny)) {
     const o = objAt(m, nx, ny), ch = tileAt(m, nx, ny);
     if (o && o.type === 'gate' && o.text) { game.held.clear(); await withBusy(() => UI.say(o.text)); }
-    else if (TILES[ch] && TILES[ch].field && !o) { game.held.clear(); await withBusy(() => useField(TILES[ch].field, nx, ny)); }
+    else if (TILES[ch] && TILES[ch].field && !o && !WATER.has(ch)) { game.held.clear(); await withBusy(() => useField(TILES[ch].field, nx, ny)); }   // vann: bare når du samhandler med det
     return;
   }
   if (s.cycling && WATER.has(tileAt(m, nx, ny))) s.cycling = false;
@@ -570,7 +570,16 @@ async function interact() {
       case 'gate': if (o.text) return UI.say(o.text); return;
     }
     const ch = tileAt(m, x, y);
-    if (WATER.has(ch) && s.bag.fiskestang) return fish(false);
+    if (WATER.has(ch)) {
+      // Vannet reagerer bare når du samhandler med det, og tilbyr det du har: fiskestang, ellers hint om Fremdrift
+      const canSail = WORLD_STATE.abilities.has('seile');
+      if (s.bag.fiskestang) {
+        const opts = ['Bruk fiskestang', 'La være'];
+        return (await UI.choose(canSail ? 'Vannet ligger stille. (Gå ut i det for å seile.)' : 'Vannet ligger stille.', opts)) === 0 ? fish(false) : null;
+      }
+      if (canSail) return UI.say('Vannet ligger stille. Gå ut i det, så seiler du med Fremdrift.');
+      return useField('seile', x, y);
+    }
     if (TILES[ch] && TILES[ch].field) return useField(TILES[ch].field, x, y);
   });
 }

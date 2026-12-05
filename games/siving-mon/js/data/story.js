@@ -45,7 +45,7 @@ E.prolog_start = async G => {
   s.name = await G.askName('Hva heter du?', s.name && s.name !== 'Student' ? s.name : 'Student');
   s.rival.name = await G.askName('Og hva heter studenten som skal bli rivalen din?', 'Rivalen');
   await G.say(G.fmt('{player}, nybarslet Mannhullitt in spe. I dag er det Barsling.'));
-  await G.say('Tips: Gå bort til kalenderen og trykk Enter/Space for å se på den. M åpner menyen.');
+  await G.say('Tips: Gå bort til kalenderen og trykk E (eller Enter, A på mobil) for å se på den. Med E snakker du med folk og bruker ting. M åpner menyen.');
 };
 E.hybel_kalender = async G => {
   if (G.flag('league_cleared') && !G.flag('sluppen_unlocked')) return E.sluppen_message(G);
@@ -219,7 +219,7 @@ E.molde_fisker = async G => {
   await G.scene([[who, 'Hør her: i har ei ekstra fiskestang. Med ho kan du fiske fra kaia, og det bit dei same monstran som ute på sjøen.']]);
   if (await G.yes('Ta imot fiskestangen?')) {
     G.give('fiskestang'); G.set('fiskestang_fatt');
-    await G.say('Du fikk Fiskestang! Stå vendt mot vann og trykk Enter for å fiske (eller Sekk → Bruk).');
+    await G.say('Du fikk Fiskestang! Stå vendt mot vann og trykk E (eller A på mobil) for å fiske.');
     await G.scene([[who, 'Skitt fiske! Det seie vi i Molde. Det betyr lykke te.']]);
     game.autosave();
   } else await G.scene([[who, 'Ho står her om du ombestemme dæ. Berre kom og snakk med mæ igjen.']]);

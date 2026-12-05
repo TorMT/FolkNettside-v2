@@ -157,7 +157,7 @@ const UI = {
 const KEYMAP = {
   ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'down', s: 'down', S: 'down',
   ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right',
-  Enter: 'ok', ' ': 'ok', z: 'ok', Z: 'ok', Escape: 'back', x: 'back', X: 'back', m: 'menu', M: 'menu',
+  Enter: 'ok', ' ': 'ok', e: 'ok', E: 'ok', z: 'ok', Z: 'ok', Escape: 'back', x: 'back', X: 'back', m: 'menu', M: 'menu',
 };
 
 function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
