@@ -78,14 +78,14 @@ function walkerFor(o) {
 const FACADES = [
   ['RAPIDO', 'landmarks/rapido.png'], ['Sit-kiosk', 'landmarks/sit_kiosk.png'], ['St. Olavs', 'buildings/st_olavs.png'], ['NTNUI', 'buildings/ntnui_hall.png'],
   ['Låven', 'buildings/mannhullet_club.png'], ['Skipslogen', 'buildings/mannhullet_club.png'], ['Hovedlaboratoriet', 'buildings/hc_lab.png'],
-  ['Fossillaben', 'buildings/hc_lab.png'], ['Havbassenget', 'landmarks/havbassenget.png'], ['Marinteknisk', 'buildings/house_blue.png'],
-  ['Maskinhallen', 'buildings/smorekoppen_verksted.png'], ['Verkstedhallen', 'buildings/smorekoppen_verksted.png'], ['Trebyggeriet', 'buildings/aarhonen_treverksted.png'],
-  ['Realfagbygget', 'buildings/nabla_observatorium.png'], ['Observatoriet', 'buildings/nabla_observatorium.png'], ['Akseleratoren', 'buildings/nabla_observatorium.png'],
-  ['Bølgelaben', 'buildings/house_blue.png'], ['Gruva', 'buildings/berg_gruve.png'], ['Bergbygget', 'buildings/berg_feltstasjon.png'],
+  ['Fossillaben', 'buildings/hc_fossil.png'], ['Havbassenget', 'landmarks/havbassenget.png'], ['Marinteknisk', 'buildings/house_blue.png'],
+  ['Maskinhallen', 'buildings/smorekoppen_maskinhall.png'], ['Verkstedhallen', 'buildings/smorekoppen_verksted.png'], ['Trebyggeriet', 'buildings/aarhonen_treverksted.png'],
+  ['Realfagbygget', 'buildings/nabla_realfag.png'], ['Observatoriet', 'buildings/nabla_observatorium.png'], ['Akseleratoren', 'buildings/nabla_akselerator.png'],
+  ['Bølgelaben', 'buildings/nabla_lab.png'], ['Gruva', 'buildings/berg_gruve.png'], ['Bergbygget', 'buildings/berg_feltstasjon.png'],
   ['Gamle Elektro', 'buildings/omega_hoyspent.png'], ['Det gamle biblioteket', 'buildings/bibliotek.png'], ['Biblioteket', 'landmarks/dragvoll.png'],
-  ['Datasalen', 'buildings/abakus_serverhall.png'], ['Serverrommet', 'buildings/abakus_serverhall.png'], ['Kjernen', 'buildings/abakus_serverhall.png'],
+  ['Datasalen', 'buildings/abakus_serverhall.png'], ['Serverrommet', 'buildings/abakus_kontor.png'], ['Kjernen', 'buildings/abakus_kjerne.png'],
   ['Munkholmen', 'landmarks/munkholmen.png'], ['Hybelblokka', 'landmarks/moholt.png'], ['Tyholttårnet', 'landmarks/tyholttarnet.png'],
   ['Studenthybel', 'buildings/student_hybel.png'], ['Broderskabet', 'buildings/house_yellow.png'], ['Rederiet', 'buildings/house_red.png'],
-  ['Kjelleren', 'buildings/house_red.png'], ['Båthuset', 'buildings/house_red.png'],
+  ['Kjelleren', 'buildings/hc_kjeller.png'], ['Brakka', 'buildings/brakke.png'], ['Lageret', 'buildings/lager.png'], ['Båthuset', 'buildings/house_red.png'],
 ];
 function facadeFor(text) { const hit = FACADES.find(([k]) => text.startsWith(k)); return hit ? hit[1] : null; }

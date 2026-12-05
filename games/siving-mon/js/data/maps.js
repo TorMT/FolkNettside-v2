@@ -11,6 +11,11 @@ const has = f => S => S.flag(f);
 const medals = n => () => game.save.medals.length >= n;
 
 function rapidoDoor(m, x, y, region) { return m.building(x, y, 4, 3, 'RAPIDO', { key: 'rapido_' + region, event: 'rapido' }, '#fecaca'); }
+// Platå med fjellvegg rundt og trapper (S) i veggen. Bare trappene fører opp og ned.
+function plateau(m, x, y, w, h, stairs) {
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) m.set(x + i, y + j, i === 0 || j === 0 || i === w - 1 || j === h - 1 ? '|' : 'h');
+  for (const [sx, sy] of stairs) m.set(sx, sy, 'S');
+}
 function kioskDoor(m, x, y, shop) { return m.building(x, y, 4, 3, 'Sit-kiosk', { key: 'kiosk_' + shop, event: 'shop', shop }, '#fde68a'); }
 
 // Interiør fra ASCII. legend(m) gir tegn → flis eller funksjon. 'D' er utgangen (til opts.exit på opts.to, standard Trondheim).
@@ -33,7 +38,8 @@ function interior(id, name, region, lines, legend, opts = {}) {
 defineMap(OW, {
   name: 'Trondheim', w: 124, h: 100, base: 'T', region: 'trondheim',
   // Byene ligger i et rutenett; skogbeltene mellom dem strekkes ut til ruter (se world.js stretchMap og rutene nederst).
-  stretch: { x: [[20, 8], [44, 10], [89, 10]], y: [[31, 8], [52, 10], [74, 10]] },
+  // Søm som går gjennom byene (merket 'by') gjør byene større; de andre blir ruter mellom byene (world-dress.js).
+  stretch: { x: [[19, 8, 'by'], [20, 8], [41, 8, 'by'], [44, 10], [46, 6, 'by'], [66, 6, 'by'], [87, 8, 'by'], [89, 10]], y: [[31, 8], [51, 8, 'by'], [52, 10], [71, 8, 'by'], [74, 10], [94, 8, 'by']] },
   build(m) {
     // ---- Fjorden og Munkholmen ----
     m.fill(0, 0, 124, 2, 'w'); m.fill(0, 2, 124, 9, '~');
@@ -70,26 +76,39 @@ defineMap(OW, {
     m.fill(62, 11, 2, 41, '~');
     m.zone(62, 11, 2, 20, 'nidelva'); m.zone(62, 31, 2, 21, 'nidelva_sor');
 
-    // ---- Mannhullet (Tyholt) ----
-    m.fill(66, 11, 22, 1, '='); m.fill(66, 12, 22, 17, ':');
-    m.building(67, 13, 5, 3, 'Studenthybel', { key: 'hybel', to: 'hybel', at: 'entry' });
-    m.building(73, 13, 8, 3, 'Marinteknisk senter', { key: 'mts', to: 'mts', at: 'entry' });
-    rapidoDoor(m, 83, 13, 'mannhullet');
-    kioskDoor(m, 67, 19, 'mannhullet');
-    m.building(73, 20, 7, 4, 'Havbassenget', { key: 'havbasseng', to: 'havbasseng', at: 'entry', cond: has('mh_quest_done'), locked: 'Havbassenget er stengt til modellskipet er funnet.' });
-    m.building(82, 20, 5, 3, 'Skipslogen', { key: 'skipslogen', to: 'skipslogen', at: 'entry' });
-    m.label(72, 27, 10, 'MANNHULLET');
-    m.sign(71, 17, 'TYHOLT – Mannhullet, linjeforeningen for marin teknikk. Barslingsplassen er rett utenfor hybelen.');
-    m.npc(78, 18, { trainer: 'man_first', dir: 'left', color: '#1d4ed8' });
-    m.npc(86, 25, { trainer: 'man_third', dir: 'up', color: '#1e3a8a' });
-    m.npc(70, 25, { trainer: 'man_taakelur', dir: 'right', color: '#0369a1' });
-    m.npc(81, 26, { talk: 'mh_fadder', dir: 'up', color: '#f59e0b', cond: has('starter_chosen') });
-    m.npc(76, 26, { talk: 'mh_assistent', dir: 'up', color: '#0ea5e9', cond: S => S.flag('starter_chosen') && !S.flag('mh_quest_done') });
-    // Barslingen (første gang man går ut)
-    m.event(69, 17, { id: 'barsling', once: true });
+    // ---- Mannhullet (Tyholt): havneby ved fjorden ----
+    // Kai langs fjorden med brygger, et fyr ytterst, sjøbuer på begge sider av havnegata og strand ned mot Kystruta.
+    m.fill(66, 11, 22, 18, ':');
+    m.fill(66, 11, 22, 2, '=');                                                  // kaia
+    m.fill(70, 6, 2, 5, '='); m.fill(76, 7, 2, 4, '='); m.fill(84, 4, 2, 7, '='); // brygger ut i fjorden
+    m.fill(83, 2, 4, 2, 'B'); m.facade(83, 2, 4, 2, 'buildings/fyr.png');         // fyret ytterst på moloen
+    m.fill(66, 26, 22, 3, 's');                                                  // stranda
+    m.building(67, 14, 5, 3, 'Skipslogen', { key: 'skipslogen', to: 'skipslogen', at: 'entry' });
+    m.building(73, 14, 8, 3, 'Marinteknisk senter', { key: 'mts', to: 'mts', at: 'entry' });
+    rapidoDoor(m, 83, 14, 'mannhullet');
+    m.building(67, 20, 5, 3, 'Studenthybel', { key: 'hybel', to: 'hybel', at: 'entry' });
+    kioskDoor(m, 73, 20, 'mannhullet');
+    m.building(79, 20, 7, 4, 'Havbassenget', { key: 'havbasseng', to: 'havbasseng', at: 'entry', cond: has('mh_quest_done'), locked: 'Havbassenget er stengt til modellskipet er funnet.' });
+    m.label(72, 24, 10, 'MANNHULLET');
+    m.sign(66, 13, 'TYHOLT HAVN – Mannhullet, linjeforeningen for marin teknikk. Barslingsplassen er rett utenfor hybelen.');
+    m.npc(80, 18, { trainer: 'man_first', dir: 'left', color: '#1d4ed8' });
+    m.npc(85, 27, { trainer: 'man_third', dir: 'up', color: '#1e3a8a' });
+    m.npc(71, 24, { trainer: 'man_taakelur', dir: 'right', color: '#0369a1' });
+    m.npc(81, 25, { talk: 'mh_fadder', dir: 'up', color: '#f59e0b', cond: has('starter_chosen') });
+    m.npc(76, 25, { talk: 'mh_assistent', dir: 'up', color: '#0ea5e9', cond: S => S.flag('starter_chosen') && !S.flag('mh_quest_done') });
+    // Sjøfolk på bryggene
+    m.npc(70, 6, { talk: ['Sjømann: «Vinden står rett inn fjorden i dag. Monstrene i grunna liker det.»'], dir: 'down', walker: 'mannhullet_03' });
+    m.npc(77, 7, { talk: ['Fisker: «Jeg har fisket her i tretti år. Aldri fått noe som ikke svarte.»'], dir: 'left', walker: 'offshore_02' });
+    m.npc(85, 5, { talk: ['Fyrvokter: «Fyret står her for at modellskipene skal finne hjem. Og studentene.»'], dir: 'down', walker: 'mannhullet_05' });
+    m.npc(87, 17, { talk: ['Matros: «Havnegata går rett til Tyholttårnet. Strandsti i sør, båt over fjorden når du kan Fremdrift.»'], dir: 'left', walker: 'mannhullet_01' });
+    // Havneliv: tønner, kasser og båter
+    for (const [x, y, img] of [[67, 11, 'barrel'], [68, 11, 'crate'], [74, 11, 'barrel'], [80, 11, 'crate'], [81, 11, 'barrel'], [87, 11, 'crate'],
+      [73, 8, 'boat'], [79, 9, 'boat'], [82, 6, 'boat'], [68, 4, 'buoy'], [74, 3, 'buoy'], [80, 4, 'buoy']]) m.deco(x, y, img);
+    // Barslingen (første gang man går ut av hybelen)
+    for (const [x, y] of [[69, 24], [68, 23], [70, 23]]) m.event(x, y, { id: 'barsling', once: true });
     // Ingen vei ut før starteren er valgt
     for (let y = 17; y <= 20; y++) m.gate(88, y, { open: has('starter_chosen'), text: 'En fadder stopper deg: «Først må du hente et Siving-Mon på Marinteknisk senter!»', color: '#f59e0b' });
-    for (let x = 68; x < 80; x++) m.gate(x, 11, { open: has('starter_chosen'), text: 'Fadderen: «Ikke ut i grunna uten et eget Siving-Mon!»', color: '#f59e0b' });
+    for (let x = 66; x < 88; x++) m.gate(x, 12, { open: has('starter_chosen'), text: 'Fadderen: «Ikke ut på kaia uten et eget Siving-Mon!»', color: '#f59e0b' });
 
     // ---- Tyholttårnet og båthuset ----
     m.fill(88, 17, 4, 4, '.');
@@ -132,22 +151,32 @@ defineMap(OW, {
     m.sign(58, 41, 'BAKKLANDET – trehus, kaféer og Gamle Bybro over Nidelva.');
     m.fill(52, 52, 4, 4, '.');                                                  // sti ned til Gløshaugen
 
-    // ---- HC (Kjemiblokkene) ----
-    m.fill(66, 33, 20, 1, 's'); m.fill(66, 34, 20, 18, ':');
-    rapidoDoor(m, 67, 35, 'hc'); kioskDoor(m, 67, 41, 'hc');
-    m.building(74, 35, 8, 4, 'Hovedlaboratoriet', { key: 'hc_lab', to: 'hc_lab', at: 'entry', cond: has('hc_quest_done'), locked: 'Hovedlaboratoriet er stengt etter et manipulert forsøk.' });
-    m.building(81, 42, 4, 3, 'Kjelleren', { key: 'hc_kjeller', to: 'hc_kjeller', at: 'entry', cond: S => S.flag('hc_reagens_3'), locked: 'Kjelleren er låst. Finn reagensene først.' });
-    m.building(73, 45, 6, 3, 'Fossillaben', { key: 'fossillab', to: 'fossillab', at: 'entry' });
+    // ---- HC (Kjemiblokkene): kjemiby ved kaia ----
+    // Kai og tankanlegg i nord, laboratoriene i vest, rørgater som går over gatene (du går under dem).
+    m.fill(66, 33, 20, 1, '='); m.fill(66, 34, 20, 18, ':');
+    m.building(67, 34, 8, 4, 'Hovedlaboratoriet', { key: 'hc_lab', to: 'hc_lab', at: 'entry', cond: has('hc_quest_done'), locked: 'Hovedlaboratoriet er stengt etter et manipulert forsøk.' });
+    m.struct(76, 34, 3, 3, 'tank'); m.struct(80, 34, 3, 3, 'tank');
+    for (let x = 76; x <= 83; x++) if (x !== 79) m.deco(x, 37, 'fence');
+    m.mark(75, 38, 9, 1, 'hazard');
+    kioskDoor(m, 67, 39, 'hc');
+    m.building(81, 39, 4, 3, 'Kjelleren', { key: 'hc_kjeller', to: 'hc_kjeller', at: 'entry', cond: S => S.flag('hc_reagens_3'), locked: 'Kjelleren er låst. Finn reagensene først.' });
+    m.deco(78, 39, 'footing'); m.deco(78, 46, 'footing'); m.overhead(78, 39, 1, 8, 'pipes_v');      // rørgate over hovedgata
+    rapidoDoor(m, 67, 46, 'hc');
+    m.deco(72, 48, 'footing'); m.deco(77, 48, 'footing'); m.overhead(72, 48, 6, 1, 'pipes_h');      // rørgate over avenyen
+    m.building(79, 47, 6, 3, 'Fossillaben', { key: 'fossillab', to: 'fossillab', at: 'entry' });
+    m.mark(73, 45, 4, 7, 'grate');
+    for (const [x, y, img] of [[75, 34, 'valve'], [85, 34, 'small_tank'], [68, 33, 'barrel'], [73, 33, 'barrel'], [85, 33, 'crate'], [66, 50, 'small_tank'], [85, 45, 'valve'], [71, 42, 'valve']]) m.deco(x, y, img);
     m.label(70, 50, 10, 'HC');
-    m.npc(72, 40, { trainer: 'hc_glass', dir: 'right', color: '#7e22ce' });
-    m.npc(84, 38, { trainer: 'hc_finland', dir: 'left', color: '#f5f5f4' });
-    m.npc(80, 49, { trainer: 'hc_process', dir: 'up', color: '#a855f7' });
-    m.npc(78, 41, { talk: 'hc_labsjef', dir: 'down', color: '#4c1d95' });
-    m.item(68, 49, { item: 'reagens', flag: 'hc_r1', cond: has('hc_quest_started') });
+    m.npc(73, 41, { trainer: 'hc_glass', dir: 'right', color: '#7e22ce' });
+    m.npc(85, 42, { trainer: 'hc_finland', dir: 'left', color: '#f5f5f4' });
+    m.npc(77, 50, { trainer: 'hc_process', dir: 'left', color: '#a855f7' });
+    m.npc(72, 39, { talk: 'hc_labsjef', dir: 'down', color: '#4c1d95' });
+    m.npc(75, 46, { talk: ['Prosessingeniør: «Ikke bli stående under rørgata når det drypper. Det er bare kondens. Sannsynligvis.»'], dir: 'down', walker: 'hc_02' });
+    m.npc(79, 33, { talk: ['Laborant på kaia: «Tankene er fulle av destillert vann. Det står i hvert fall det på lappen.»'], dir: 'up', walker: 'hc_05' });
+    m.item(67, 50, { item: 'reagens', flag: 'hc_r1', cond: has('hc_quest_started') });
     m.item(84, 35, { item: 'reagens', flag: 'hc_r2', cond: has('hc_quest_started') });
     m.item(75, 50, { item: 'reagens', flag: 'hc_r3', cond: has('hc_quest_started') });
     m.zone(66, 34, 0, 0, 'hc');
-
     // ---- Moholt ----
     m.fill(92, 34, 22, 18, '.');
     rapidoDoor(m, 93, 35, 'moholt'); kioskDoor(m, 98, 35, 'mannhullet');
@@ -163,62 +192,87 @@ defineMap(OW, {
     // ---- HC → Smørekoppen (Etsing) ----
     m.fill(72, 52, 6, 4, '.'); m.fill(72, 53, 6, 1, 'E'); m.fill(73, 54, 4, 2, ','); m.zone(72, 52, 6, 4, 'hc');
 
-    // ---- Smørekoppen ----
+    // ---- Smørekoppen: industriområde ----
+    // To rekker med haller rundt et betonggårdsrom, en tårnkran over gården, lager, containere og et sidespor.
     m.fill(70, 56, 18, 18, ':');
-    rapidoDoor(m, 71, 57, 'smorekoppen'); kioskDoor(m, 76, 57, 'smorekoppen');
-    m.building(81, 57, 6, 4, 'Verkstedhallen', { key: 'verksted', to: 'verksted', at: 'entry' });
-    m.building(71, 64, 7, 4, 'Maskinhallen', { key: 'smor_gym', to: 'smor_gym', at: 'entry', cond: has('sm_quest_done'), locked: 'Maskinhallen er stengt mens produksjonslinjen går amok.' });
-    m.fill(79, 66, 8, 6, ';'); m.zone(79, 66, 8, 6, 'smorekoppen');
-    m.npc(80, 62, { trainer: 'sm_bjoerk', dir: 'down', color: '#475569' });
-    m.npc(73, 70, { trainer: 'sm_cad', dir: 'right', color: '#334155' });
-    m.npc(86, 63, { trainer: 'sm_gear', dir: 'left', color: '#64748b' });
-    m.label(74, 72, 10, 'SMØREKOPPEN');
-
+    rapidoDoor(m, 79, 56, 'smorekoppen'); kioskDoor(m, 83, 56, 'smorekoppen');
+    m.building(70, 59, 6, 4, 'Verkstedhallen', { key: 'verksted', to: 'verksted', at: 'entry' });
+    m.building(80, 60, 7, 4, 'Maskinhallen', { key: 'smor_gym', to: 'smor_gym', at: 'entry', cond: has('sm_quest_done'), locked: 'Maskinhallen er stengt mens produksjonslinjen går amok.' });
+    m.mark(70, 64, 18, 4, 'slab');
+    m.deco(71, 67, 'footing'); m.overhead(71, 67, 8, 1, 'crane');
+    m.struct(73, 68, 5, 3, 'lager');
+    m.mark(70, 72, 11, 1, 'rail'); m.deco(71, 72, 'cart');
+    m.fill(82, 68, 5, 5, ';'); m.zone(82, 68, 5, 5, 'smorekoppen');
+    for (const [x, y, img] of [[70, 69, 'container'], [70, 70, 'container_b'], [71, 69, 'container_b'], [72, 71, 'forklift'], [87, 60, 'gear_machine'], [87, 62, 'pipe'], [76, 66, 'spool'], [79, 68, 'traffic_cone'], [86, 58, 'crate']]) m.deco(x, y, img);
+    m.npc(78, 61, { trainer: 'sm_bjoerk', dir: 'left', color: '#475569' });
+    m.npc(78, 70, { trainer: 'sm_cad', dir: 'right', color: '#334155' });
+    m.npc(87, 65, { trainer: 'sm_gear', dir: 'left', color: '#64748b' });
+    m.npc(81, 66, { talk: ['Kranfører: «Fra førerhuset ser jeg hele Smørekoppen. Mest ser jeg folk som har glemt vernebriller.»'], dir: 'up', walker: 'smorekoppen_03' });
+    m.label(72, 73, 10, 'SMØREKOPPEN');
     // ---- Smørekoppen → Omega (Moment) ----
     m.fill(76, 74, 6, 4, '.'); m.fill(76, 75, 6, 1, 'O'); m.npc(80, 77, { trainer: 'sm_workshop', dir: 'up', color: '#64748b' });
 
-    // ---- Omega (Gamle Elektro) ----
+    // ---- Omega: byen rundt trafostasjonen ----
+    // Inngjerdet trafostasjon midt i byen (de tre transformatorene i oppdraget står inne), høyspentmaster med ledninger over byen.
     m.fill(70, 78, 18, 18, ':');
-    rapidoDoor(m, 71, 79, 'omega'); kioskDoor(m, 76, 79, 'omega');
-    m.building(81, 79, 6, 4, 'Gamle Elektro', { key: 'omega_gym', to: 'omega_gym', at: 'entry', cond: has('om_quest_done'), locked: 'Strømmen er borte. Døra til Gamle Elektro er elektronisk og vil ikke åpne seg.' });
-    m.thing(72, 87, { talk: 'trafo1', color: '#ca8a04', glyph: '⚡' });
-    m.thing(78, 89, { talk: 'trafo2', color: '#ca8a04', glyph: '⚡' });
-    m.thing(85, 87, { talk: 'trafo3', color: '#ca8a04', glyph: '⚡' });
+    m.building(70, 79, 6, 4, 'Gamle Elektro', { key: 'omega_gym', to: 'omega_gym', at: 'entry', cond: has('om_quest_done'), locked: 'Strømmen er borte. Døra til Gamle Elektro er elektronisk og vil ikke åpne seg.' });
+    rapidoDoor(m, 82, 79, 'omega'); kioskDoor(m, 70, 90, 'omega');
+    for (let x = 76; x <= 85; x++) { if (x !== 80 && x !== 81) m.deco(x, 87, 'fence'); m.deco(x, 92, 'fence'); }
+    for (let y = 88; y <= 91; y++) { m.deco(76, y, 'fence'); m.deco(85, y, 'fence'); }
+    m.mark(77, 88, 8, 4, 'grate'); m.mark(80, 86, 2, 1, 'hazard');
+    m.struct(77, 88, 2, 2, 'trafo'); m.struct(83, 88, 2, 2, 'trafo');
+    m.thing(79, 89, { talk: 'trafo1', color: '#ca8a04', glyph: '⚡' });
+    m.thing(82, 89, { talk: 'trafo2', color: '#ca8a04', glyph: '⚡' });
+    m.thing(80, 91, { talk: 'trafo3', color: '#ca8a04', glyph: '⚡' });
+    for (const [x, y] of [[70, 88], [87, 80], [87, 94]]) { m.deco(x, y, 'footing'); m.overhead(x, y, 1, 1, 'pylon'); }
+    m.overhead(70, 80, 18, 9, 'wires_up'); m.overhead(87, 80, 1, 15, 'wires');
+    m.deco(86, 87, 'hv_sign'); m.deco(75, 86, 'power_box'); m.deco(86, 83, 'spool');
     m.npc(79, 85, { talk: 'om_kontroll', dir: 'down', color: '#a16207' });
     m.npc(74, 84, { trainer: 'omega_kyb', dir: 'right', color: '#eab308' });
-    m.npc(85, 84, { trainer: 'omega_circuit', dir: 'left', color: '#ca8a04' });
-    m.npc(80, 92, { trainer: 'omega_robot', dir: 'up', color: '#a16207' });
-    m.npc(76, 87, { trainer: 'admin_omega', dir: 'down', color: '#4c1d95', cond: S => S.flag('om_trafo_3') && !S.flag('om_quest_done') });
-    m.npc(71, 92, { talk: 'intern2', dir: 'right', color: '#0f766e' });
-    m.fill(73, 93, 12, 2, ';'); m.zone(73, 93, 12, 2, 'omega');
+    m.npc(86, 84, { trainer: 'omega_circuit', dir: 'left', color: '#ca8a04' });
+    m.npc(80, 94, { trainer: 'omega_robot', dir: 'up', color: '#a16207' });
+    m.npc(78, 86, { trainer: 'admin_omega', dir: 'down', color: '#4c1d95', cond: S => S.flag('om_trafo_3') && !S.flag('om_quest_done') });
+    m.npc(74, 92, { talk: 'intern2', dir: 'left', color: '#0f766e' });
+    m.fill(75, 93, 11, 2, ';'); m.zone(75, 93, 11, 2, 'omega');
     m.label(74, 94, 8, 'OMEGA');
-
     // ---- Omega → Berg (Induksjon) ----
     m.fill(66, 84, 4, 4, '.'); m.fill(67, 84, 1, 4, 'M'); m.npc(68, 87, { trainer: 'omega_power', dir: 'left', color: '#facc15' });
 
-    // ---- Berg ----
+    // ---- Berg: gruveby i fjellsiden ----
+    // Gruva ligger på en terrasse oppe i fjellet (trapper opp), med heisetårn og skinner med malmvogner. Byen ligger nedenfor.
     m.fill(46, 78, 20, 18, ':');
-    rapidoDoor(m, 47, 79, 'berg'); kioskDoor(m, 52, 79, 'berg');
-    m.building(58, 79, 6, 4, 'Gruva', { key: 'gruve', to: 'gruve1', at: 'entry' });
-    m.building(47, 86, 6, 4, 'Bergbygget', { key: 'berg_gym', to: 'berg_gym', at: 'entry', cond: has('be_quest_done'), locked: 'Bergmannsmesteren er nede i gruva og leter etter de savnede. Kom tilbake senere.' });
-    m.fill(55, 88, 9, 6, ';'); m.zone(55, 88, 9, 6, 'berg');
+    plateau(m, 47, 78, 17, 5, [[54, 82], [61, 82]]);
+    m.building(55, 78, 6, 3, 'Gruva', { key: 'gruve', to: 'gruve1', at: 'entry' }); m.set(58, 80, 'h');
+    m.deco(51, 79, 'footing'); m.deco(52, 79, 'footing'); m.overhead(51, 79, 2, 1, 'headframe');
+    m.mark(49, 81, 9, 1, 'rail'); m.mark(47, 88, 9, 1, 'rail');
+    for (const [x, y, img] of [[49, 81, 'cart_ore'], [48, 79, 'ore_pile'], [62, 80, 'lantern'], [47, 88, 'cart_ore'], [53, 90, 'ore_pile'], [52, 89, 'lantern'], [65, 83, 'cart']]) m.deco(x, y, img);
+    rapidoDoor(m, 47, 89, 'berg'); kioskDoor(m, 55, 89, 'berg');
+    m.building(60, 89, 6, 4, 'Bergbygget', { key: 'berg_gym', to: 'berg_gym', at: 'entry', cond: has('be_quest_done'), locked: 'Bergmannsmesteren er nede i gruva og leter etter de savnede. Kom tilbake senere.' });
+    m.fill(51, 93, 8, 3, ';'); m.zone(51, 93, 8, 3, 'berg');
     m.npc(56, 85, { trainer: 'berg_pockets', dir: 'left', color: '#78350f' });
     m.npc(63, 86, { trainer: 'berg_granite', dir: 'down', color: '#92400e' });
-    m.label(48, 94, 6, 'BERG');
-
+    m.npc(60, 81, { talk: ['Gruvearbeider: «Vognene ruller av seg selv nedover. Oppover må vi bare tro på dem.»'], dir: 'left', walker: 'berg_03' });
+    m.label(46, 94, 6, 'BERG');
     // ---- Berg → Aarhønen (Boring) ----
     m.fill(42, 84, 4, 4, '.'); m.fill(43, 84, 1, 4, 'R');
 
-    // ---- Aarhønen ----
+    // ---- Aarhønen: byen er en byggeplass ----
+    // Byggegrop midt i byen med tårnkran over, et bygg i stillas, brakkerigg og materiallager.
     m.fill(24, 78, 18, 18, '.');
-    rapidoDoor(m, 25, 79, 'aarhonen'); kioskDoor(m, 30, 79, 'aarhonen');
-    m.building(35, 79, 6, 4, 'Trebyggeriet', { key: 'aar_gym', to: 'aar_gym', at: 'entry', cond: has('aar_bridge'), locked: 'Byggelederen er ute ved den ødelagte broen. Prøven venter til broen er reparert.' });
-    m.fill(26, 88, 14, 6, ';'); m.zone(26, 88, 14, 6, 'aarhonen');
+    m.building(24, 79, 6, 4, 'Trebyggeriet', { key: 'aar_gym', to: 'aar_gym', at: 'entry', cond: has('aar_bridge'), locked: 'Byggelederen er ute ved den ødelagte broen. Prøven venter til broen er reparert.' });
+    rapidoDoor(m, 36, 79, 'aarhonen'); kioskDoor(m, 31, 91, 'aarhonen');
+    m.fill(30, 86, 6, 4, '#'); m.mark(30, 86, 6, 4, 'pit');
+    m.mark(29, 85, 8, 1, 'hazard'); m.mark(29, 90, 8, 1, 'hazard'); m.mark(29, 86, 1, 4, 'hazard'); m.mark(36, 86, 1, 4, 'hazard');
+    m.deco(29, 87, 'footing'); m.overhead(29, 87, 8, 1, 'crane');
+    m.struct(24, 89, 5, 3, 'stillas'); m.struct(36, 91, 4, 2, 'brakke');
+    m.fill(24, 93, 6, 3, ';'); m.zone(24, 93, 6, 3, 'aarhonen'); m.fill(36, 93, 6, 3, ';'); m.zone(36, 93, 6, 3, 'aarhonen');
+    for (const [x, y, img] of [[24, 87, 'lumber'], [25, 87, 'lumber'], [38, 88, 'mixer'], [40, 89, 'spool'], [35, 84, 'traffic_cone'], [29, 84, 'traffic_cone'], [41, 90, 'crate']]) m.deco(x, y, img);
     m.npc(33, 85, { trainer: 'aar_beam', dir: 'down', color: '#16a34a' });
     m.npc(26, 86, { trainer: 'aar_concrete', dir: 'right', color: '#a16207' });
     m.npc(40, 86, { talk: 'aar_bygg', dir: 'left', color: '#facc15' });
+    m.npc(32, 82, { talk: ['Anleggsarbeider: «Gropa skal bli et nytt studentbygg. Eller et basseng. Tegningene var litt våte.»'], dir: 'down', walker: 'aarhonen_04' });
     m.item(28, 84, { item: 'bjelke', flag: 'aar_m1', cond: has('aar_quest_started') });
-    m.item(39, 92, { item: 'bjelke', flag: 'aar_m2', cond: has('aar_quest_started') });
+    m.item(40, 94, { item: 'bjelke', flag: 'aar_m2', cond: has('aar_quest_started') });
     m.item(44, 86, { item: 'bjelke', flag: 'aar_m3', cond: has('aar_quest_started') });
     m.label(28, 94, 8, 'AARHØNEN');
     // Broen mot Gløshaugen/Samfundet (repareres i oppdraget)
@@ -228,30 +282,41 @@ defineMap(OW, {
     // ---- Aarhønen → Nabla (Konstruksjon) ----
     m.fill(30, 74, 6, 4, '.'); m.fill(30, 75, 6, 1, 'U'); m.npc(34, 77, { trainer: 'aar_group', dir: 'up', color: '#14532d' });
 
-    // ---- Nabla ----
+    // ---- Nabla: campus ----
+    // Realfagbygget i nord, en stjerneplass med kompassrose midt på campus og observatoriet oppe på en høyde (trapp opp).
     m.fill(24, 56, 18, 18, ':');
-    rapidoDoor(m, 25, 57, 'nabla'); kioskDoor(m, 30, 57, 'nabla');
-    m.building(35, 57, 6, 4, 'Realfagbygget', { key: 'nabla_gym', to: 'nabla_gym', at: 'entry', cond: has('na_quest_done'), locked: 'Teoriprofessoren er opptatt med anomalien. Undersøk laboratoriene først.' });
-    m.building(25, 64, 5, 3, 'Observatoriet', { key: 'lab1', event: 'nabla_lab1' });
-    m.building(31, 64, 5, 3, 'Bølgelaben', { key: 'lab2', event: 'nabla_lab2' });
-    m.building(36, 64, 5, 3, 'Akseleratoren', { key: 'akselerator', event: 'nabla_lab3' });
-    m.fill(26, 69, 14, 4, ';'); m.zone(26, 69, 14, 4, 'nabla');
+    rapidoDoor(m, 24, 56, 'nabla'); kioskDoor(m, 37, 56, 'nabla');
+    m.building(29, 56, 8, 4, 'Realfagbygget', { key: 'nabla_gym', to: 'nabla_gym', at: 'entry', cond: has('na_quest_done'), locked: 'Teoriprofessoren er opptatt med anomalien. Undersøk laboratoriene først.' });
+    plateau(m, 34, 61, 7, 7, [[37, 67]]);
+    m.building(35, 62, 5, 3, 'Observatoriet', { key: 'lab1', event: 'nabla_lab1' }); m.set(37, 64, 'h');
+    m.mark(28, 61, 6, 6, 'star'); m.mark(30, 63, 1, 1, 'starc');
+    m.building(24, 67, 5, 3, 'Bølgelaben', { key: 'lab2', event: 'nabla_lab2' });
+    m.building(29, 68, 5, 3, 'Akseleratoren', { key: 'akselerator', event: 'nabla_lab3' });
+    m.fill(29, 72, 6, 2, ';'); m.zone(29, 72, 6, 2, 'nabla');
+    for (const [x, y, img] of [[41, 61, 'oak'], [41, 66, 'oak'], [39, 65, 'telescope'], [27, 61, 'lamp'], [27, 66, 'lamp'], [36, 72, 'chalkboard'], [24, 72, 'bench'], [38, 69, 'sundial']]) m.deco(x, y, img);
     m.npc(33, 61, { trainer: 'nabla_math', dir: 'down', color: '#ec4899' });
-    m.npc(40, 68, { talk: 'gruppeprosjekt', dir: 'left', color: '#be185d' });
+    m.npc(41, 69, { talk: 'gruppeprosjekt', dir: 'left', color: '#be185d' });
+    m.npc(36, 65, { talk: ['Astronom: «Stjerneplassen er lagt slik at stjernene står riktig klokka tre om natta i januar. Ingen har sjekket.»'], dir: 'right', walker: 'nabla_05' });
     m.label(28, 73, 8, 'NABLA');
-
     // ---- Nabla → Abakus (Gravitasjon) ----
     m.fill(20, 61, 4, 5, 'v'); m.fill(20, 63, 4, 1, 'p');
 
-    // ---- Abakus ----
+    // ---- Abakus: høyteknologisk by ----
+    // Asfalt med lysende ledninger, glasstårn, en fontene med lys og en «kabelhage» med digitalt gress.
     m.fill(2, 56, 18, 18, ':');
     rapidoDoor(m, 3, 57, 'abakus'); kioskDoor(m, 8, 57, 'abakus');
     m.building(13, 57, 6, 4, 'Datasalen', { key: 'abakus_gym', to: 'abakus_gym', at: 'entry', cond: has('ab_quest_done'), locked: 'Datasalen er låst. «Systemfeil: ukjent bruker.»' });
     m.building(3, 64, 6, 3, 'Serverrommet', { key: 'serverrom', to: 'serverrom', at: 'entry' });
     m.building(13, 64, 5, 3, 'Kjernen', { key: 'kjerne', to: 'kjerne', at: 'entry', cond: has('league_cleared'), locked: 'Abakulene: «Kjernen er et separat serverprosjekt. Kom tilbake etter ligaen.»' });
-    m.fill(4, 69, 14, 4, ';'); m.zone(4, 69, 14, 4, 'abakus');
+    m.fill(10, 64, 2, 2, '~');                                                    // lysfontene midt i byen
+    m.fill(4, 69, 9, 4, ';'); m.zone(4, 69, 9, 4, 'abakus');                      // kabelhagen
+    m.fill(14, 68, 4, 3, 'B'); m.facade(14, 68, 4, 3, 'buildings/glasstarn.png');   // glasstårn (kontorer)
+    m.fill(2, 68, 1, 3, 'B'); m.facade(2, 68, 1, 3, 'buildings/glasstarn.png');
     m.npc(10, 62, { trainer: 'abak_local', dir: 'down', color: '#ef4444' });
     m.npc(17, 68, { talk: 'intern3', dir: 'left', color: '#0f766e' });
+    m.npc(12, 66, { talk: ['Utvikler: «Fontena er koblet til serverne. Når den blinker rødt, er det deploy.»'], dir: 'left', walker: 'abakus_04' });
+    m.npc(18, 63, { talk: ['Abakule: «Velkommen til Abakus. Wi-Fi-passordet står på veggen. Veggen er digital.»'], dir: 'left', walker: 'abakus_02' });
+    for (const [x, y, img] of [[2, 61, 'server_rack'], [2, 63, 'computer'], [12, 60, 'power_box'], [9, 67, 'lamp'], [12, 68, 'lamp'], [2, 67, 'server_rack']]) m.deco(x, y, img);
     m.label(5, 73, 8, 'ABAKUS');
 
     // ---- Gløshaugen (ytre) ----
@@ -1050,6 +1115,145 @@ interior('sluppen', 'Eksamenshuset på Sluppen', 'sluppen', [
 const addToMap = (id, fn) => { MAP_DEFS[id].build = (orig => m => { orig(m); fn(m); })(MAP_DEFS[id].build); };
 // Innhold i kartets endelige (strakte) koordinater, f.eks. rutene mellom byene
 const addAfterStretch = (id, fn) => { (MAP_DEFS[id].after ||= []).push(fn); };
+
+// ---------- Større byer ----------
+// Bysømmene (merket 'by' i stretch) gir hver by en ny stripe på 6–8 ruter langs én side og én tvers gjennom. Her ryddes
+// kopiert høyt gress bort og stripene får innhold: boliger, parker, en testbane, solcellepark, steinbrudd og folk å prate med.
+addAfterStretch(OW, m => {
+  const def = MAP_DEFS[OW], P = (x, y) => stretchPoint(def, x, y);
+  const col = x => P(x, 0)[0] + 1, row = y => P(0, y)[1] + 1;          // første kopi av en søm
+  const R = n => OW_REGIONS.find(r => r[0] === n);
+  // 1) Kopiert høyt gress i bystripene blir vanlig grunn (byene skal ikke bli store gressfelt)
+  for (const r of OW_REGIONS) {
+    if (r[0].startsWith('rute_')) continue;
+    for (const [at, n, by] of def.stretch.x) if (by) { const a = col(at); for (let x = a; x < a + n; x++) for (let y = r[2]; y < r[2] + r[4]; y++) if (x >= r[1] && x < r[1] + r[3] && ';,'.includes(m.tiles[y][x])) m.tiles[y][x] = ':'; }
+    for (const [at, n, by] of def.stretch.y) if (by) { const a = row(at); for (let y = a; y < a + n; y++) for (let x = r[1]; x < r[1] + r[3]; x++) if (y >= r[2] && y < r[2] + r[4] && ';,'.includes(m.tiles[y]?.[x])) m.tiles[y][x] = ':'; }
+  }
+  const D = list => { for (const [x, y, img] of list) m.deco(x, y, img); };
+  const S = (x, y, w, h, kind) => m.struct(x, y, w, h, kind);
+  const N = (x, y, text, walker, dir = 'down') => m.npc(x, y, { talk: Array.isArray(text) ? text : [text], dir, walker });
+  const I = (x, y, item, id) => m.item(x, y, { item, qty: 1, flag: 'item_by_' + id });
+  const keepGrass = (x, y, w, h) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) m.tiles[y + j][x + i] = ';'; };
+
+  // HC: kjemihybler langs vestsiden, Kjemiparken i sør – og LIIS med kajakkene sine i hjørnet
+  { const [, x0, y0, w, h] = R('hc'), a = col(66), b = row(51);
+    S(a + 1, y0 + 2, 4, 3, 'student_hybel'); S(a + 1, y0 + 6, 4, 3, 'house_blue'); S(a + 1, y0 + 14, 4, 3, 'house_yellow');
+    D([[a + 5, y0 + 5, 'bicycle'], [a, y0 + 9, 'bicycle'], [a + 5, y0 + 13, 'flowerbed']]);
+    N(a + 2, y0 + 9, 'Hybelboer: «Fra vinduet ser jeg rett inn i Hovedlaboratoriet. Jeg har lært mer kjemi av det enn av forelesningene.»', 'hc_03');
+    m.fill(a + 3, b + 2, 4, 2, '~');                                              // dam i Kjemiparken
+    D([[a + 2, b + 1, 'oak'], [a + 8, b + 1, 'oak'], [a + 8, b + 4, 'bench'], [a + 9, b + 4, 'bench'], [a + 10, b + 2, 'flowerbed']]);
+    S(x0 + w - 6, b + 1, 5, 3, 'hc_fossil');                                     // drivhuset
+    D([[x0 + w - 7, b + 5, 'small_tank'], [x0 + w - 2, b + 5, 'potted_plant']]);
+    N(a + 11, b + 3, 'Kjemistudent: «Dammen er helt ren. Vi har titrert den.»', 'hc_04', 'left');
+    I(x0 + w - 3, b + 6, 'espresso', 'hc_1');
+    // LIIS: leder av Anti-HC og sjef i NTNUI Padling. Kjemistudent, men ikke så mye linjeforening.
+    const lx = x0, ly = y0 + h - 2;
+    D([[lx, ly + 1, 'kayak'], [lx + 1, ly + 1, 'kayak_b'], [lx + 2, ly + 1, 'kayak']]);
+    m.npc(lx, ly, { walker: 'liis', dir: 'right', talk: [
+      'LIIS: «Heisann! Så koselig at du tok turen helt bort i hjørnet. Jeg er LIIS – leder for Anti-HC og sjef i NTNUI Padling.»',
+      'LIIS: «Jada, jeg går kjemi. Men linjeforeningsgreiene er ikke helt meg. Noen må jo holde balansen her, så da ble det Anti-HC.»',
+      'LIIS: «Har du lyst å bli med og padle en gang? Kajakkene står klare, og vi padler ut fra kaia på torsdager. Alle er velkomne – også HC-folk.»'] });
+  }
+  // Mannhullet – startbyen og havnebyen: fiskemarked og naust i vest, seilforeningen i øst, og hele sørsiden er havn
+  // med kai, brygger ut i sundet, fiskebåter, et skip ved kai og en havnekran. Bryggene stopper i god avstand fra HC.
+  { const [, x0, y0, w, h] = R('mannhullet'), a = col(66), e = col(87), q = y0 + 15;
+    D([[a + 1, y0 + 3, 'stand'], [a + 3, y0 + 3, 'stand'], [a + 5, y0 + 3, 'stand'], [a + 1, y0 + 6, 'barrel'], [a + 5, y0 + 6, 'crate']]);
+    N(a + 3, y0 + 5, ['Fiskehandler: «Dagens fangst: torsk, sei og en sko. Skoen er dyrest, den er fra Prada.»'], 'mannhullet_03', 'down');
+    S(a + 1, y0 + 9, 4, 3, 'house_red');                                         // naust
+    N(a + 5, y0 + 12, 'Gammel los: «Jeg har lost skip inn til Trondheim i førti år. GPS-en har jeg aldri skrudd på. Den har aldri spurt.»', 'mannhullet_05', 'left');
+    S(e + 1, y0 + 3, 5, 3, 'mannhullet_club');                                   // seilforeningen
+    D([[e + 6, y0 + 4, 'lamp'], [e + 6, y0 + 13, 'barrel']]);
+    N(e + 3, y0 + 11, ['Seiler: «Seilforeningen har tre båter og tolv meninger om hvordan de skal rigges.»', 'Seiler: «Kom igjen når du har lært Fremdrift, så tar vi deg med rundt Munkholmen.»'], 'mannhullet_02', 'down');
+    I(e + 7, y0 + 13, 'semesterferie', 'mh_1');
+    // Havna: kai langs hele sørsiden, vann innenfor, brygger som går ut i sundet
+    for (let x = x0 + 1; x < x0 + w - 1; x++) { m.tiles[q][x] = '='; m.tiles[q + 1][x] = '~'; m.tiles[q + 2][x] = '~'; }
+    const piers = [x0 + 5, x0 + 13, x0 + 21, x0 + 29];
+    for (const px of piers) for (let y = q + 1; y <= q + 5; y++) m.tiles[y][px] = '=';
+    for (const px of piers) m.tiles[q + 5][px + 1] = '=';                      // T-ende på bryggene
+    const third = Object.values(m.objects).find(o => o.trainer === 'man_third');
+    if (third) { delete m.objects[third.x + ',' + third.y]; third.x = piers[2]; third.y = q + 4; third.dir = 'down'; m.objects[third.x + ',' + third.y] = third; }
+    S(x0 + 6, q + 3, 6, 2, 'skip');                                             // skipet ved kai
+    D([[x0 + 3, q + 2, 'boat'], [x0 + 14, q + 3, 'boat'], [x0 + 18, q + 2, 'boat'], [x0 + 22, q + 2, 'boat'], [x0 + 28, q + 3, 'boat'], [x0 + 30, q + 2, 'boat'], [x0 + 26, q + 5, 'buoy'], [x0 + 3, q + 5, 'buoy'],
+       [x0 + 8, q, 'crate'], [x0 + 9, q, 'barrel'], [x0 + 17, q, 'barrel'], [x0 + 25, q, 'crate'], [x0 + 33, q, 'barrel']]);
+    m.deco(x0 + 2, q, 'footing'); m.overhead(x0 + 2, q, 5, 1, 'crane');           // havnekran
+    N(piers[0], q + 5, 'Fisker: «Det biter best når det regner. Det regner alltid. Derfor er jeg her.»', 'mannhullet_04', 'down');
+    N(piers[3] + 1, q + 4, 'Matros fra skipet: «Vi går til Kristiansund i kveld. Eller i morgen. Det kommer an på kapteinens kaffe.»', 'mannhullet_06', 'left');
+  }
+  // Smørekoppen: Revolve-testbanen i øst, lagerplass med containere tvers gjennom byen
+  { const [, x0, y0, w, h] = R('smorekoppen'), a = col(87), b = row(71);
+    S(a + 2, y0 + 1, 5, 3, 'smorekoppen_verksted');
+    for (let x = a + 1; x <= a + 6; x++) { m.mark(x, y0 + 4, 1, 1, 'road'); m.mark(x, y0 + 14, 1, 1, 'road'); }
+    for (let y = y0 + 4; y <= y0 + 14; y++) { m.mark(a + 1, y, 1, 1, 'road'); m.mark(a + 6, y, 1, 1, 'road'); }
+    D([[a + 1, y0 + 8, 'racecar'], [a + 3, y0 + 7, 'tire'], [a + 4, y0 + 11, 'tire'], [a + 7, y0 + 4, 'traffic_cone'], [a, y0 + 14, 'traffic_cone']]);
+    N(a + 3, y0 + 15, ['Revolve-ingeniør: «Bilen går fra null til hundre på under tre sekunder.»', 'Revolve-ingeniør: «Fra hundre til null går den på ett sekund. Det kalles en vegg.»'], 'smorekoppen_05', 'up');
+    D([[x0 + 1, b + 1, 'container'], [x0 + 2, b + 1, 'container_b'], [x0 + 4, b + 1, 'container'], [x0 + 5, b + 1, 'container_b'],
+       [x0 + 1, b + 5, 'container_b'], [x0 + 2, b + 5, 'container'], [x0 + 4, b + 5, 'container_b'], [x0 + 6, b + 3, 'forklift']]);
+    S(x0 + 12, b + 1, 5, 3, 'lager');
+    N(x0 + 10, b + 5, 'Lagerarbeider: «Containerne er sortert etter farge. Innholdet har vi ikke sjekket.»', 'smorekoppen_02', 'left');
+    I(x0 + 15, b + 6, 'prokapsel', 'smor_1');
+  }
+  // Omega: solcellepark og vindturbin i øst, kabelverksted i sør
+  { const [, x0, y0, w, h] = R('omega'), a = col(87), b = row(94);
+    for (let yy = y0 + 2; yy <= y0 + 10; yy += 2) for (let x = a + 1; x <= a + 6; x++) m.deco(x, yy, 'solar');
+    m.deco(a + 4, y0 + 14, 'footing'); m.overhead(a + 4, y0 + 14, 1, 1, 'turbine');
+    N(a + 1, y0 + 12, 'Energistudent: «Solcellene gir strøm til trafostasjonen når sola skinner. I Trondheim er det et teoretisk scenario.»', 'omega_04', 'right');
+    const g = b + 4; keepGrass(x0 + 5, b, 11, 4);                                 // de øverste radene av stripa forblir høyt gress
+    S(x0 + 2, g, 4, 2, 'brakke'); D([[x0 + 7, g + 1, 'spool'], [x0 + 9, g + 1, 'spool'], [x0 + 8, g + 3, 'power_box']]);
+    N(x0 + 12, g + 2, 'Kabelmontør: «Rull ut, kobl til, rull inn igjen. Det er hele faget.»', 'omega_02');
+    I(x0 + 15, g + 1, 'statuskur', 'om_1');
+  }
+  // Berg: gruvearbeiderboliger i vest, steinbrudd i sør
+  { const [, x0, y0, w, h] = R('berg'), a = col(46), b = row(94);
+    S(a, y0 + 1, 4, 3, 'house_red'); S(a, y0 + 11, 4, 3, 'house_yellow');
+    D([[a + 4, y0 + 2, 'lantern'], [a + 4, y0 + 12, 'lantern'], [a + 1, y0 + 15, 'cart']]);
+    N(a + 2, y0 + 16, 'Gruvekone: «Mannen min sier han jobber i gruva. Jeg har aldri sett ham uten kaffekopp.»', 'berg_05');
+    const g = b + 4; keepGrass(x0 + 11, b, 8, 4);
+    S(x0 + w - 7, g, 5, 3, 'berg_feltstasjon');
+    D([[x0 + 2, g + 1, 'ore_pile'], [x0 + 5, g + 2, 'ore_pile'], [x0 + 8, g + 1, 'stone'], [x0 + 3, g + 3, 'stone'], [x0 + 10, g + 3, 'ore_pile']]);
+    N(x0 + 13, g + 2, 'Geolog: «Denne steinen er 400 millioner år gammel. Han ved siden av er fra i fjor, han kom med lastebilen.»', 'berg_02', 'left');
+    I(x0 + w - 3, g + 3, 'formelark', 'berg_1');
+  }
+  // Aarhønen: ferdige hus i øst, nytt boligfelt under bygging i sør
+  { const [, x0, y0, w, h] = R('aarhonen'), a = col(41), b = row(94);
+    S(a, y0 + 10, 3, 3, 'house_blue'); S(a + 4, y0 + 10, 4, 3, 'house_red');
+    D([[a + 6, y0 + 5, 'lumber'], [a + 1, y0 + 14, 'flowerbed'], [a + 5, y0 + 14, 'small_tree']]);
+    N(a + 3, y0 + 14, 'Nyinnflyttet: «Huset ble ferdig i går. Stillaset ble ferdig i forgårs, så det står fortsatt.»', 'aarhonen_02');
+    const g = b + 1;
+    S(x0 + 2, g, 5, 3, 'stillas'); S(x0 + 14, g, 4, 3, 'house_yellow'); S(x0 + 19, g + 1, 4, 3, 'student_hybel');
+    D([[x0 + 9, g + 4, 'mixer'], [x0 + 3, g + 5, 'lumber'], [x0 + 4, g + 5, 'lumber'], [x0 + 11, g + 1, 'traffic_cone']]);
+    N(x0 + 10, g + 2, 'Snekker: «Mål to ganger, sag én gang. Eller mål én gang og kjøp nye planker. Begge deler funker.»', 'aarhonen_05');
+    I(x0 + w - 3, g + 6, 'middag', 'aar_1');
+  }
+  // Nabla: botanisk hage med drivhus i øst, Fysikkhuset og matteparken i sør
+  { const [, x0, y0, w, h] = R('nabla'), a = col(41), b = row(71);
+    S(a + 1, y0 + 2, 5, 3, 'nabla_lab'); m.fill(a + 3, y0 + 10, 3, 2, '~');
+    D([[a + 1, y0 + 8, 'flowerbed'], [a + 6, y0 + 8, 'flowerbed'], [a + 1, y0 + 13, 'oak'], [a + 6, y0 + 13, 'birch'], [a + 2, y0 + 15, 'bench'], [a + 5, y0 + 15, 'potted_plant']]);
+    N(a + 4, y0 + 7, 'Biologistudent på utveksling hos Nabla: «Plantene her vokser eksponentielt. Det sier i hvert fall matematikerne.»', 'nabla_02');
+    S(x0 + 4, b + 2, 5, 3, 'nabla_akselerator');
+    D([[x0 + 12, b + 2, 'chalkboard'], [x0 + 14, b + 2, 'chalkboard'], [x0 + 13, b + 5, 'statue']]);
+    N(x0 + 16, b + 4, 'Matematiker: «Statuen er av ingen. Den er et bevis på at noe kan eksistere uten å være konstruert.»', 'nabla_04', 'left');
+    I(x0 + 1, b + 6, 'formelark', 'nab_1');
+  }
+  // Abakus: startup-gata i øst, hackerspace i sør
+  { const [, x0, y0, w, h] = R('abakus'), a = col(19), b = row(71);
+    S(a + 1, y0 + 1, 5, 3, 'abakus_kontor'); S(a + 1, y0 + 13, 3, 3, 'glasstarn'); S(a + 5, y0 + 13, 3, 3, 'glasstarn');
+    D([[a + 3, y0 + 18, 'foodtruck'], [a + 6, y0 + 5, 'computer'], [a, y0 + 18, 'bench']]);
+    N(a + 3, y0 + 20, 'Taco-gründer: «Vi er en plattform for tacoer. Investorer liker ordet plattform.»', 'abakus_06', 'up');
+    N(a + 6, y0 + 10, 'Startup-gründer: «Vi har tre ansatte og en app som foreslår hvilken app du bør bruke.»', 'abakus_03', 'left');
+    S(x0 + 2, b + 1, 6, 3, 'abakus_serverhall');
+    D([[x0 + 10, b + 2, 'computer'], [x0 + 11, b + 2, 'computer'], [x0 + 10, b + 5, 'server_rack']]);
+    N(x0 + 13, b + 3, 'Hacker: «Hackerspacet er åpent hele døgnet. Lyset er også på hele døgnet. Det er derfor vi ikke vet hva klokka er.»', 'abakus_05', 'left');
+    I(x0 + 16, b + 6, 'espresso', 'ab_1');
+  }
+  // Gløshaugen: campuspark i vest, plenen ved Stripa
+  { const [, x0, y0, w, h] = R('glos'), a = col(46), b = row(71);
+    D([[a + 1, y0 + 4, 'oak'], [a + 4, y0 + 4, 'oak'], [a + 1, y0 + 10, 'birch'], [a + 4, y0 + 10, 'oak'], [a + 2, y0 + 7, 'bench'], [a + 3, y0 + 7, 'bench']]);
+    N(a + 2, y0 + 13, 'Student i hengekøye-modus: «Jeg leser til eksamen. Med øynene igjen. Det heter passiv læring.»', 'samfundet_03');
+    D([[x0 + 4, b + 2, 'statue'], [x0 + 8, b + 4, 'flowerbed'], [x0 + 2, b + 5, 'flowerbed'], [x0 + 12, b + 2, 'bench']]);
+    N(x0 + 10, b + 3, 'Guide: «Statuen er av en professor som fant opp kaffepausen. Han står fortsatt og venter på at den skal slutte.»', 'professor_03', 'left');
+    I(x0 + 6, b + 6, 'prokapsel', 'glos_1');
+  }
+});
 const badge = n => () => game.save.medals.includes('gym' + n);
 
 addToMap(OW, m => {
@@ -1057,27 +1261,27 @@ addToMap(OW, m => {
   const N = (x, y, talk, dir, color, extra = {}) => m.npc(x, y, Object.assign({ talk, dir, color }, extra));
   // Mannhullet / Tyholt / Solsiden / Øya
   N(66, 24, 'man_taakelur_amb', 'right', '#1e3a8a');
-  N(85, 17, 'marina', 'left', '#0369a1');
+  N(86, 18, 'marina', 'left', '#0369a1');
   T(58, 22, 'sol_trener', 'left', '#0f766e', { sight: false, optional: true });
   N(48, 21, 'sol_havn', 'right', '#64748b');
   // HC
-  T(70, 48, 'hc_bio', 'right', '#16a34a'); T(84, 47, 'hc_material', 'left', '#94a3b8');
-  T(73, 42, 'hc_hms', 'down', '#f5f5f4'); T(79, 44, 'hc_thermo', 'left', '#f97316'); T(82, 50, 'hc_racer', 'up', '#a855f7');
+  T(71, 50, 'hc_bio', 'right', '#16a34a'); T(85, 46, 'hc_material', 'left', '#94a3b8');
+  T(73, 43, 'hc_hms', 'down', '#f5f5f4'); T(80, 44, 'hc_thermo', 'left', '#f97316'); T(85, 50, 'hc_racer', 'left', '#a855f7');
   T(72, 52, 'rival_hc', 'down', '#dc2626', { cond: badge(2) });
   // Smørekoppen
-  T(72, 62, 'sm_sim', 'right', '#475569'); T(87, 66, 'sm_racing', 'left', '#334155'); T(76, 61, 'sm_thermal', 'down', '#b45309');
+  T(74, 64, 'sm_sim', 'down', '#475569'); T(87, 67, 'sm_racing', 'left', '#334155'); T(77, 58, 'sm_thermal', 'down', '#b45309');
   // Omega
-  T(83, 90, 'omega_sign', 'left', '#eab308'); T(73, 90, 'omega_scope', 'right', '#ca8a04');
+  T(86, 90, 'omega_sign', 'left', '#eab308'); T(74, 88, 'omega_scope', 'right', '#ca8a04');
   // Berg
-  T(52, 84, 'berg_fossil', 'down', '#a16207'); T(64, 90, 'berg_geo', 'left', '#78350f');
-  T(50, 92, 'berg_field', 'right', '#92400e'); T(60, 84, 'berg_hammer', 'down', '#57534e');
+  T(52, 84, 'berg_fossil', 'down', '#a16207'); T(65, 88, 'berg_geo', 'left', '#78350f');
+  T(53, 92, 'berg_field', 'right', '#92400e'); T(60, 84, 'berg_hammer', 'down', '#57534e');
   m.item(50, 83, { item: 'etikett', flag: 'side_etikett', cond: has('side_fossil_label') });
   T(45, 85, 'rival_berg', 'left', '#dc2626', { cond: badge(5) });
   // Aarhønen
-  T(31, 84, 'aar_env', 'right', '#16a34a'); T(40, 91, 'aar_wood', 'left', '#65a30d'); T(38, 85, 'aar_bridge_npc', 'left', '#a16207');
+  T(31, 84, 'aar_env', 'right', '#16a34a'); T(41, 92, 'aar_wood', 'left', '#65a30d'); T(38, 85, 'aar_bridge_npc', 'left', '#a16207');
   // Nabla
-  T(26, 62, 'nabla_proof', 'right', '#ec4899'); T(40, 63, 'nabla_phys', 'left', '#db2777');
-  T(28, 67, 'nabla_quant', 'down', '#be185d'); T(37, 67, 'nabla_num', 'left', '#9d174d');
+  T(26, 62, 'nabla_proof', 'right', '#ec4899'); T(41, 64, 'nabla_phys', 'left', '#db2777');
+  T(36, 70, 'nabla_quant', 'left', '#be185d'); T(40, 68, 'nabla_num', 'left', '#9d174d');
   T(25, 73, 'nabla_units', 'right', '#f472b6'); T(39, 73, 'nabla_rel', 'left', '#f9a8d4');
   N(30, 62, 'nabla_forsker', 'down', '#f8fafc');
   T(25, 63, 'rival_nabla', 'left', '#dc2626', { cond: badge(7) });
