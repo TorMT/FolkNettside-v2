@@ -1050,12 +1050,12 @@ function bagPanel() {
   return UI.panel('Sekk', (body, close) => {
     const render = () => {
       const s = game.save;
-      const groups = [['Fangst', ['ball']], ['Helbredelse', ['heal', 'cure', 'revive', 'pp']], ['Spesielt', ['levelup', 'fossil', 'evolution']], ['Feltmanualer', ['manual']], ['Nøkkelgjenstander', ['key', 'quest']]];
+      const groups = [['Fangst', ['ball']], ['Helbredelse', ['heal', 'cure', 'revive', 'pp']], ['Mat', ['food']], ['Spesielt', ['levelup', 'fossil', 'evolution']], ['Feltmanualer', ['manual']], ['Nøkkelgjenstander', ['key', 'quest']]];
       body.innerHTML = `<p><b>${s.money} kr</b></p>` + groups.map(([title, kinds]) => {
         const list = Object.entries(ITEMS).filter(([k, it]) => s.bag[k] > 0 && kinds.includes(it.kind));
         if (!list.length) return '';
         return `<h3>${title}</h3>` + list.map(([k, it]) => `<div class="item"><div><b>${esc(it.name)}</b> × ${s.bag[k]}<br><small class="muted">${esc(it.info)}</small></div>
-          ${['heal', 'cure', 'revive', 'levelup', 'pp', 'manual', 'evolution'].includes(it.kind) || it.use ? `<button data-use="${k}">Bruk</button>` : ''}</div>`).join('');
+          ${['heal', 'cure', 'revive', 'levelup', 'pp', 'manual', 'evolution', 'food'].includes(it.kind) || it.use ? `<button data-use="${k}">Bruk</button>` : ''}</div>`).join('');
       }).join('') + (Object.keys(s.held).length ? '<h3>Holdegjenstander</h3>' + Object.entries(s.held).map(([k, n]) => `<div class="item"><div class="shop-name">${heldIcon(k, 28)}<div><b>${esc(heldName(k))}</b> × ${n}<br><small class="muted">${esc(HELD[k].description)}</small></div></div></div>`).join('')
         + '<p class="muted small">Gi en holdegjenstand til et monster under Lag → Gjenstand.</p>' : '') || '<p class="muted">Sekken er tom.</p>';
       body.querySelectorAll('[data-use]').forEach(b => b.onclick = async () => {
@@ -1082,6 +1082,7 @@ async function useItemOutside(key) {
   const it = ITEMS[key], s = game.save;
   if (it.use === 'fish') { if (game.busy) return; return withBusy(() => fish(true)); }
   if (it.use === 'bike') return toggleBike();
+  if (it.kind === 'food') return feedMon(key);
   const say = t => { toast(t); return Promise.resolve(); };
   let m;
   if (it.kind === 'heal') { m = await pickTarget('Hvem?', x => x.hp > 0 && x.hp < maxHp(x)); if (!m) return toast('Ingen trenger det.'); m.hp = Math.min(maxHp(m), m.hp + it.hp); }
