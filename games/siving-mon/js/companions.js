@@ -61,6 +61,7 @@ function followerStep(from, dir) {
   const s = game.save, mon = followerMon();
   if (!mon) return followerReset();
   const sameMap = follower.map === s.map && follower.x !== null;
+  follower.prev = sameMap ? [follower.x, follower.y] : from;
   follower.x = from[0]; follower.y = from[1]; follower.dir = dir; follower.map = s.map; follower.moved = performance.now();
   if (!sameMap) return;
   const l = friendLedger(mon);
@@ -127,4 +128,51 @@ function dexEntryPanel(id) {
       ${sp.evo ? `<p class="muted small">Utvikler seg${caught ? ` til ${esc(SPECIES[sp.evo[1]]?.name || '?')} ved level ${sp.evo[0]}` : ''}.</p>` : ''}</div></div>`;
     paintMonCanvases(body);
   });
+}
+
+// ---------- Stemning i oververdenen ----------
+// Dag og natt etter klokka i Trondheim (natt 20–06, skumring rundt), lys fra lyktene om kvelden, og snø om vinteren.
+const AREA_EL = () => document.getElementById('area');
+let areaTimer = 0;
+function showArea(region, name) {
+  const el = AREA_EL(), text = name || (typeof REGION_NAMES !== 'undefined' && REGION_NAMES[region]);
+  if (!el || !text) return;
+  el.textContent = text; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  clearTimeout(areaTimer); areaTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+// Personer som ikke er trenere, ser seg rundt av og til (trenere står stille, for synsfeltet deres teller).
+function idleNpcs(m, now) {
+  if (!m.idleNext || now > m.idleNext) {
+    m.idleNext = now + 1500;
+    const dirs = ['down', 'left', 'right', 'up'];
+    for (const o of Object.values(m.objects)) if (o.type === 'npc' && !o.trainer && Math.random() < 0.25) o.idleDir = Math.random() < 0.5 ? null : dirs[Math.floor(Math.random() * 4)];
+  }
+}
+function ambience(ctx, m, camX, camY, W, H, t) {
+  const { hour } = osloNow(), month = new Date().getMonth() + 1;
+  const night = hour >= 21 || hour < 6, dusk = !night && (hour >= 18 || hour < 8);
+  if (night || dusk) {
+    ctx.fillStyle = night ? 'rgba(14,22,60,0.42)' : 'rgba(255,140,60,0.10)';
+    ctx.fillRect(0, 0, W, H);
+    // Lyktene lyser
+    ctx.globalCompositeOperation = 'lighter';
+    for (const o of Object.values(m.objects)) {
+      if (o.type !== 'deco' || o.img !== 'lamp') continue;
+      const px = (o.x - camX) * TILE + 16, py = (o.y - camY) * TILE + 6;
+      if (px < -80 || py < -80 || px > W + 80 || py > H + 80) continue;
+      const g = ctx.createRadialGradient(px, py, 2, px, py, 70);
+      g.addColorStop(0, `rgba(255,214,140,${night ? 0.45 : 0.2})`); g.addColorStop(1, 'rgba(255,214,140,0)');
+      ctx.fillStyle = g; ctx.fillRect(px - 70, py - 70, 140, 140);
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  // Snø fra desember til februar (følger kameraet litt, så den ligger i verden og ikke på skjermen)
+  if (month === 12 || month <= 2) {
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    for (let i = 0; i < 70; i++) {
+      const sx = (i * 97.3 + t * (12 + i % 7) - camX * TILE * 0.6) % (W + 20), sy = (i * 53.7 + t * (26 + i % 11) - camY * TILE * 0.6) % (H + 20);
+      const r = 1 + (i % 3) * 0.6;
+      ctx.fillRect((sx + W + 20) % (W + 20) - 10 + Math.sin(t + i) * 4, (sy + H + 20) % (H + 20) - 10, r, r);
+    }
+  }
 }
