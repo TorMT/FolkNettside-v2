@@ -108,7 +108,7 @@ python3 -I tools/import_v7.py /sti/til/v7 /sti/til/creative # følgesvenner, ven
 Oververdenen skrives fortsatt i `maps.js` i det kompakte rutenettet (124×100), men `MAP_DEFS.trondheim.stretch` strekker
 skogbeltene mellom byene ut (`world.js stretchMap`), så kartet blir 188×150 med lengre veier. Sømmer merket `'by'` går
 gjennom rene gater i byene i stedet og gjør dem 26×26 ruter; `addAfterStretch` øverst i maps.js gir de nye stripene innhold
-(boliger, parker, Revolve-testbanen, solcellepark, steinbrudd, LIIS i hjørnet av HC). En bysøm må ikke krysse bygninger,
+(boliger, parker, Revolve-testbanen, solcellepark, steinbrudd, LIIS i hjørnet av HC). Mannhullet, startbyen, har havn langs hele sørsiden: kai, brygger ut i sundet, fiskebåter, skip ved kai og havnekran. En bysøm må ikke krysse bygninger,
 platåer eller merker noe sted på kartet (sjekk med en kolonne-/radtest før du flytter bygninger dit). `world-dress.js` gjør så
 beltene om til ruter (lysninger med høyt gress og ville monstre fra nærmeste by, skilt, valgfrie trenere fra Kreativt
 tillegg, gjenstander, trær), legger brostein (`q`) mellom dører og innganger i byene og plen (`g`) rundt, og setter ut

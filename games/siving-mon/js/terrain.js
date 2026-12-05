@@ -198,12 +198,12 @@ const BUILD_KIND = {
   hc_lab: 'lab', st_olavs: 'hospital', ntnui_hall: 'hall', sit_kantine: 'lab', bibliotek: 'library', janus_casehall: 'lab', bedriftsstand: 'lab',
   smorekoppen_verksted: 'workshop', aarhonen_treverksted: 'wood', omega_hoyspent: 'power', nabla_observatorium: 'observatory',
   abakus_serverhall: 'server', berg_gruve: 'mine', berg_feltstasjon: 'station', team_dragvoll_base: 'server',
-  fyr: 'lighthouse', glasstarn: 'tower',
+  fyr: 'lighthouse', glasstarn: 'tower', skip: 'ship',
   abakus_kontor: 'office', abakus_kjerne: 'core', nabla_realfag: 'campus', nabla_lab: 'lab', nabla_akselerator: 'lab', hc_fossil: 'lab', hc_kjeller: 'bunker',
   smorekoppen_maskinhall: 'workshop', lager: 'workshop', brakke: 'brakke', tank: 'tank', trafo: 'trafo', stillas: 'scaffold',
 };
 // Konstruksjoner uten vanlig vegg (tegnes helt selv)
-const OPEN_KINDS = new Set(['lighthouse', 'tower', 'tank', 'core', 'scaffold']);
+const OPEN_KINDS = new Set(['lighthouse', 'tower', 'tank', 'core', 'scaffold', 'ship']);
 const REGION_ACCENT = { abakus: '#22d3ee', mannhullet: '#1d4ed8', tyholt: '#1d4ed8', solsiden: '#0e7490', laven: '#1d4ed8', hc: '#15803d', smorekoppen: '#ea580c', omega: '#ca8a04',
   berg: '#92400e', aarhonen: '#4d7c0f', nabla: '#7e22ce', stolavs: '#0369a1', samfundet: '#b91c1c', moholt: '#475569', dragvoll: '#6d28d9', glos: '#334155' };
 const HOUSE_WALL = { house_blue: '#9fb8d6', house_red: '#d98e7a', house_yellow: '#ecd28a', student_hybel: '#d8d2c4', mannhullet_club: '#e8e2d2' };
@@ -216,7 +216,7 @@ function genFacade(src, w, h, accent, variant = 0) {
   const key = `${src}|${w}|${h}|${accent}|${variant}`;
   if (FACADE_CACHE[key]) return FACADE_CACHE[key];
   const name = src.replace(/^buildings\//, '').replace(/\.png$/, ''), kind = BUILD_KIND[name] || 'house';
-  const roofH = { house: 14, club: 14, observatory: 16, tower: 22, lighthouse: 30, tank: 10, core: 20, campus: 12, scaffold: 10, office: 8, trafo: 8 }[kind] ?? 6;
+  const roofH = { house: 14, club: 14, observatory: 16, tower: 22, lighthouse: 30, tank: 10, core: 20, campus: 12, scaffold: 10, office: 8, trafo: 8, ship: 20 }[kind] ?? 6;
   const W = w * 16, H = h * 16 + roofH, wallTop = roofH, door = Math.floor(w / 2) * 16;
   const cv = document.createElement('canvas'); cv.width = W + 2; cv.height = H + 2;
   const c = cv.getContext('2d'), R = (x, y, ww, hh, col) => { c.fillStyle = col; c.fillRect(x + 1, y + 1, ww, hh); };
@@ -285,6 +285,16 @@ function genFacade(src, w, h, accent, variant = 0) {
     for (let y = 2; y < H - 3; y += 4) for (let x = 1; x < W - 1; x += 4) R(x, y, 3, 3, (x + y) % 12 < 4 ? '#7dd3fc' : '#3b82f6');
     for (let y = 0; y < H; y++) R(Math.round(y * 0.4) % W, y, 2, 1, 'rgba(255,255,255,0.25)');
     R(W / 2 - 1, -6, 2, 6, '#94a3b8'); R(W / 2 - 1, -8, 2, 2, '#ef4444');
+  } else if (kind === 'ship') {
+    // Skip ved kai: mørkt skrog med rød vannlinje og baug mot øst, hvitt overbygg med vindusrader, bro og skorstein
+    const hullTop = H - 16;
+    for (let x = 0; x < W; x++) { const bow = Math.max(0, x - (W - 18)); R(x, hullTop + Math.floor(bow / 2), 1, 14 - Math.floor(bow / 2), '#1e3a5f'); R(x, H - 4, 1, 3, bow > 14 ? '#1e3a5f' : '#b91c1c'); }
+    R(0, hullTop, W - 10, 2, '#f8fafc'); for (let x = 6; x < W - 22; x += 6) R(x, hullTop + 6, 3, 3, '#cbd5e1');
+    R(6, 8, W - 34, hullTop - 8, '#f8fafc'); R(6, hullTop - 2, W - 34, 2, '#cbd5e1');
+    for (let y = 12; y < hullTop - 3; y += 6) for (let x = 9; x < W - 30; x += 5) R(x, y, 3, 3, '#334155');
+    R(W - 44, 2, 16, 8, '#f1f5f9'); R(W - 42, 4, 12, 3, '#38bdf8');
+    R(18, 0, 7, 9, '#b91c1c'); R(18, -2, 7, 3, '#111827');
+    R(-2, H - 1, W + 4, 2, 'rgba(255,255,255,0.5)');
   } else if (kind === 'tank') {
     // Sylindertank med kuppel, bånd, stige og merking
     const base = variant % 2 ? '#e5e7eb' : '#cbd5e1';

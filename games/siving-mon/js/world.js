@@ -276,7 +276,8 @@ function drawWorld(ctx, m, player) {
   for (let y = -1; y <= VIEW_H + 1; y++) for (let x = -1; x <= VIEW_W + 1; x++) {
     const mx = x + cx0, my = y + cy0;
     if (mx < 0 || my < 0 || mx >= m.w || my >= m.h) continue;
-    const ch = tileAt(m, mx, my), px = Math.round((mx - camX) * TILE), py = Math.round((my - camY) * TILE);
+    let ch = tileAt(m, mx, my); const px = Math.round((mx - camX) * TILE), py = Math.round((my - camY) * TILE);
+    if (ch === 'B' && outdoor && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => tileAt(m, mx + dx, my + dy) === '~')) ch = '~';   // skip/brygge i vannet
     if (!(outdoor && drawTerrain(ctx, m, ch, px, py, mx, my, t))) {
       if (outdoor && OVERLAY_TILES.has(ch)) drawTerrain(ctx, m, 'g', px, py, mx, my, t);  // hinder oppå gress, ikke grå flis
       drawTile(ctx, ch, px, py, mx, my, t, outdoor && OVERLAY_TILES.has(ch) ? null : ground);

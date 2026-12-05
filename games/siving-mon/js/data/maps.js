@@ -89,7 +89,7 @@ defineMap(OW, {
     m.building(67, 20, 5, 3, 'Studenthybel', { key: 'hybel', to: 'hybel', at: 'entry' });
     kioskDoor(m, 73, 20, 'mannhullet');
     m.building(79, 20, 7, 4, 'Havbassenget', { key: 'havbasseng', to: 'havbasseng', at: 'entry', cond: has('mh_quest_done'), locked: 'Havbassenget er stengt til modellskipet er funnet.' });
-    m.label(72, 27, 10, 'MANNHULLET');
+    m.label(72, 24, 10, 'MANNHULLET');
     m.sign(66, 13, 'TYHOLT HAVN – Mannhullet, linjeforeningen for marin teknikk. Barslingsplassen er rett utenfor hybelen.');
     m.npc(80, 18, { trainer: 'man_first', dir: 'left', color: '#1d4ed8' });
     m.npc(85, 27, { trainer: 'man_third', dir: 'up', color: '#1e3a8a' });
@@ -1154,16 +1154,30 @@ addAfterStretch(OW, m => {
       'LIIS: «Jada, jeg går kjemi. Men linjeforeningsgreiene er ikke helt meg. Noen må jo holde balansen her, så da ble det Anti-HC.»',
       'LIIS: «Har du lyst å bli med og padle en gang? Kajakkene står klare, og vi padler ut fra kaia på torsdager. Alle er velkomne – også HC-folk.»'] });
   }
-  // Mannhullet: fiskemarked og naust i vest, seilforeningen med båter i øst (havnebyen ble bredere med bysømmene)
-  { const [, x0, y0, w, h] = R('mannhullet'), a = col(66), e = col(87);
-    D([[a + 1, y0 + 3, 'stand'], [a + 3, y0 + 3, 'stand'], [a + 5, y0 + 3, 'stand'], [a + 1, y0 + 6, 'barrel'], [a + 5, y0 + 6, 'crate'], [a + 2, y0 + 14, 'boat'], [a + 5, y0 + 16, 'boat']]);
+  // Mannhullet – startbyen og havnebyen: fiskemarked og naust i vest, seilforeningen i øst, og hele sørsiden er havn
+  // med kai, brygger ut i sundet, fiskebåter, et skip ved kai og en havnekran. Bryggene stopper i god avstand fra HC.
+  { const [, x0, y0, w, h] = R('mannhullet'), a = col(66), e = col(87), q = y0 + 15;
+    D([[a + 1, y0 + 3, 'stand'], [a + 3, y0 + 3, 'stand'], [a + 5, y0 + 3, 'stand'], [a + 1, y0 + 6, 'barrel'], [a + 5, y0 + 6, 'crate']]);
     N(a + 3, y0 + 5, ['Fiskehandler: «Dagens fangst: torsk, sei og en sko. Skoen er dyrest, den er fra Prada.»'], 'mannhullet_03', 'down');
     S(a + 1, y0 + 9, 4, 3, 'house_red');                                         // naust
     N(a + 5, y0 + 12, 'Gammel los: «Jeg har lost skip inn til Trondheim i førti år. GPS-en har jeg aldri skrudd på. Den har aldri spurt.»', 'mannhullet_05', 'left');
     S(e + 1, y0 + 3, 5, 3, 'mannhullet_club');                                   // seilforeningen
-    D([[e + 6, y0 + 4, 'lamp'], [e + 1, y0 + 15, 'boat'], [e + 4, y0 + 16, 'boat'], [e + 6, y0 + 13, 'barrel']]);
+    D([[e + 6, y0 + 4, 'lamp'], [e + 6, y0 + 13, 'barrel']]);
     N(e + 3, y0 + 11, ['Seiler: «Seilforeningen har tre båter og tolv meninger om hvordan de skal rigges.»', 'Seiler: «Kom igjen når du har lært Fremdrift, så tar vi deg med rundt Munkholmen.»'], 'mannhullet_02', 'down');
     I(e + 7, y0 + 13, 'semesterferie', 'mh_1');
+    // Havna: kai langs hele sørsiden, vann innenfor, brygger som går ut i sundet
+    for (let x = x0 + 1; x < x0 + w - 1; x++) { m.tiles[q][x] = '='; m.tiles[q + 1][x] = '~'; m.tiles[q + 2][x] = '~'; }
+    const piers = [x0 + 5, x0 + 13, x0 + 21, x0 + 29];
+    for (const px of piers) for (let y = q + 1; y <= q + 5; y++) m.tiles[y][px] = '=';
+    for (const px of piers) m.tiles[q + 5][px + 1] = '=';                      // T-ende på bryggene
+    const third = Object.values(m.objects).find(o => o.trainer === 'man_third');
+    if (third) { delete m.objects[third.x + ',' + third.y]; third.x = piers[2]; third.y = q + 4; third.dir = 'down'; m.objects[third.x + ',' + third.y] = third; }
+    S(x0 + 6, q + 3, 6, 2, 'skip');                                             // skipet ved kai
+    D([[x0 + 3, q + 2, 'boat'], [x0 + 14, q + 3, 'boat'], [x0 + 18, q + 2, 'boat'], [x0 + 22, q + 2, 'boat'], [x0 + 28, q + 3, 'boat'], [x0 + 30, q + 2, 'boat'], [x0 + 26, q + 5, 'buoy'], [x0 + 3, q + 5, 'buoy'],
+       [x0 + 8, q, 'crate'], [x0 + 9, q, 'barrel'], [x0 + 17, q, 'barrel'], [x0 + 25, q, 'crate'], [x0 + 33, q, 'barrel']]);
+    m.deco(x0 + 2, q, 'footing'); m.overhead(x0 + 2, q, 5, 1, 'crane');           // havnekran
+    N(piers[0], q + 5, 'Fisker: «Det biter best når det regner. Det regner alltid. Derfor er jeg her.»', 'mannhullet_04', 'down');
+    N(piers[3] + 1, q + 4, 'Matros fra skipet: «Vi går til Kristiansund i kveld. Eller i morgen. Det kommer an på kapteinens kaffe.»', 'mannhullet_06', 'left');
   }
   // Smørekoppen: Revolve-testbanen i øst, lagerplass med containere tvers gjennom byen
   { const [, x0, y0, w, h] = R('smorekoppen'), a = col(87), b = row(71);
