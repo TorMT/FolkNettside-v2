@@ -238,6 +238,7 @@ function tileImg(ctx, name, px, py) {
 function groundFor(m) { return m.id === 'trondheim' ? 'grass' : m.dark ? 'rock_floor' : 'floor_stone'; }
 
 let DRAW_MAP = null;
+const regionAtXY = (x, y) => (typeof OW_REGIONS !== 'undefined' ? (OW_REGIONS.find(([n, rx, ry, w, h]) => !n.startsWith('rute_') && x >= rx && y >= ry && x < rx + w && y < ry + h) || [])[0] : null);
 function drawWorld(ctx, m, player) {
   DRAW_MAP = m;
   const W = VIEW_W * TILE, H = VIEW_H * TILE;
@@ -261,7 +262,16 @@ function drawWorld(ctx, m, player) {
   if (outdoor) drawForest(ctx, m, camX, camY, t);
   // fasader (bygninger), sortert ovenfra og ned
   for (const f of m.facades) {
-    const i = wimg('assets/' + f.src); if (!i.complete || !i.naturalWidth) continue;
+    // Vanlige bygninger tegnes av terrain.js i samme stil som resten; landemerker bruker bildet sitt
+    const gen = m.id === 'trondheim' && f.src.startsWith('buildings/') && typeof genFacade === 'function';
+    const i = gen ? genFacade(f.src, f.w, f.h, REGION_ACCENT[regionAtXY(f.x, f.y)] || '#475569') : wimg('assets/' + f.src);
+    if (!gen && (!i.complete || !i.naturalWidth)) continue;
+    if (gen) {
+      const bx = (f.x - camX) * TILE - PX, by = (f.y + f.h - camY) * TILE - i.height * PX + PX * 2;
+      ctx.fillStyle = 'rgba(20,40,20,0.22)'; ctx.fillRect(Math.round(bx + 6), Math.round(by + i.height * PX - 6), f.w * TILE, 8);   // skygge
+      ctx.drawImage(i, Math.round(bx), Math.round(by), i.width * PX, i.height * PX);
+      continue;
+    }
     const w = i.naturalWidth * PX, h = i.naturalHeight * PX;
     const bx = (f.x - camX) * TILE + f.w * TILE / 2 - w / 2, by = (f.y + f.h - camY) * TILE - h + 6;
     if (bx > W || by > H || bx + w < 0 || by + h < 0) continue;
@@ -395,7 +405,7 @@ const WALK_DIRS = ['down', 'left', 'right', 'up'], WALK_SEQ = [0, 1, 0, 2];
 function drawPerson(ctx, px, py, color, dir, isPlayer, sheet, moving, t) {
   if (sheet && sheet.startsWith('assets/')) {
     // V6-skin: 3 kolonner (gange, midtrammen er stillestående) × 4 retninger, 24×32
-    const row = Math.max(0, WALK_DIRS.indexOf(dir)), f = moving ? [0, 1, 2, 1][Math.floor((t || 0) * 1000 / 125) % 4] : 1;
+    const row = Math.max(0, WALK_DIRS.indexOf(dir)), f = moving ? WALK_SEQ[Math.floor((t || 0) * 1000 / 125) % 4] : 0;
     ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(px + 16, py + 29, 11, 4, 0, 0, 7); ctx.fill();
     if (blit(ctx, sheet, f * 24, row * 32, 24, 32, px + 16 - 12 * PX, py + 31 - 30 * PX, 24 * PX, 32 * PX)) return;
     sheet = 'spiller_01';
@@ -403,7 +413,7 @@ function drawPerson(ctx, px, py, color, dir, isPlayer, sheet, moving, t) {
   if (sheet) {
     const row = Math.max(0, WALK_DIRS.indexOf(dir)), f = moving ? WALK_SEQ[Math.floor((t || 0) * 1000 / 125) % 4] : 0;
     ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(px + 16, py + 29, 11, 4, 0, 0, 7); ctx.fill();
-    if (blit(ctx, 'assets/overworld/' + sheet + '.png', f * 24, row * 32, 24, 32, px + 16 - 12 * PX, py + 31 - 30 * PX, 24 * PX, 32 * PX)) return;
+    if (blit(ctx, 'assets/chars/' + sheet + '.png', f * 24, row * 32, 24, 32, px + 16 - 12 * PX, py + 31 - 30 * PX, 24 * PX, 32 * PX)) return;
   }
   ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(px + 16, py + 28, 10, 4, 0, 0, 7); ctx.fill();
   ctx.fillStyle = color; ctx.fillRect(px + 9, py + 13, 14, 14);

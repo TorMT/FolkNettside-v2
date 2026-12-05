@@ -109,3 +109,102 @@ function drawForest(ctx, m, camX, camY, t) {
     ctx.drawImage(i, 0, 0, 32, 32, Math.round(px), Math.round(py), Math.round(w), Math.round(w));
   }
 }
+
+// ---------- Bygninger ----------
+// Vanlige bygninger tegnes i samme pikselstil som figurene: 1:1-piksler på et lite lerret som skaleres ×2, med skygge,
+// lys kant og mørk kontur. Landemerkene (RAPIDO, Sit-kiosk, Nidarosdomen, Samfundet ...) beholder sine egne bilder.
+// Typen styres av hvilket bilde bygningen hadde (FACADES i sprites.js), fargen av byen den står i.
+const BUILD_KIND = {
+  house_blue: 'house', house_red: 'house', house_yellow: 'house', student_hybel: 'house', mannhullet_club: 'club',
+  hc_lab: 'lab', st_olavs: 'hospital', ntnui_hall: 'hall', sit_kantine: 'lab', bibliotek: 'library', janus_casehall: 'lab', bedriftsstand: 'lab',
+  smorekoppen_verksted: 'workshop', aarhonen_treverksted: 'wood', omega_hoyspent: 'power', nabla_observatorium: 'observatory',
+  abakus_serverhall: 'server', berg_gruve: 'mine', berg_feltstasjon: 'station', team_dragvoll_base: 'server',
+};
+const REGION_ACCENT = { mannhullet: '#1d4ed8', tyholt: '#1d4ed8', solsiden: '#0e7490', laven: '#1d4ed8', hc: '#15803d', smorekoppen: '#ea580c', omega: '#ca8a04',
+  berg: '#92400e', aarhonen: '#4d7c0f', nabla: '#7e22ce', abakus: '#b91c1c', stolavs: '#0369a1', samfundet: '#b91c1c', moholt: '#475569', dragvoll: '#6d28d9', glos: '#334155' };
+const HOUSE_WALL = { house_blue: '#9fb8d6', house_red: '#d98e7a', house_yellow: '#ecd28a', student_hybel: '#d8d2c4', mannhullet_club: '#e8e2d2' };
+const FACADE_CACHE = {};
+const rgb = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const mix = (h, f) => { const [r, g, b] = rgb(h); const c = v => Math.max(0, Math.min(255, Math.round(f < 1 ? v * f : v + (255 - v) * (f - 1)))); return `rgb(${c(r)},${c(g)},${c(b)})`; };
+
+function genFacade(src, w, h, accent) {
+  const key = `${src}|${w}|${h}|${accent}`;
+  if (FACADE_CACHE[key]) return FACADE_CACHE[key];
+  const name = src.replace(/^buildings\//, '').replace(/\.png$/, ''), kind = BUILD_KIND[name] || 'house';
+  const roofH = kind === 'house' || kind === 'club' ? 14 : kind === 'observatory' ? 16 : 6;
+  const W = w * 16, H = h * 16 + roofH, wallTop = roofH, door = Math.floor(w / 2) * 16;
+  const cv = document.createElement('canvas'); cv.width = W + 2; cv.height = H + 2;
+  const c = cv.getContext('2d'), R = (x, y, ww, hh, col) => { c.fillStyle = col; c.fillRect(x + 1, y + 1, ww, hh); };
+  const wall = HOUSE_WALL[name] || { lab: '#e7e3da', hospital: '#f1f5f9', hall: '#d6d3d1', library: '#d9c7a7', workshop: '#9ca3af', wood: '#b07a45', power: '#a8a29e', observatory: '#e5e7eb', server: '#374151', mine: '#8b8178', station: '#a8a29e' }[kind];
+  const win = (x, y, ww = 8, hh = 9, glass = '#7fb8e0') => {
+    R(x - 1, y - 1, ww + 2, hh + 2, mix(wall, 0.62)); R(x, y, ww, hh, glass); R(x, y, ww, 2, mix(glass, 1.35)); R(x + 1, y + 2, 2, hh - 3, 'rgba(255,255,255,0.35)');
+    R(x + ww / 2 - 0.5, y, 1, hh, mix(wall, 0.75)); R(x - 1, y + hh + 1, ww + 2, 1, mix(wall, 1.2));
+  };
+  const doorAt = (glass) => {
+    const dx = door + 3, dy = H - 14;
+    R(dx - 1, dy - 1, 12, 15, mix(wall, 0.55));
+    if (glass) { R(dx, dy, 10, 14, '#6fa9d2'); R(dx + 5, dy, 1, 14, '#334155'); R(dx + 1, dy + 1, 2, 10, 'rgba(255,255,255,0.4)'); }
+    else { R(dx, dy, 10, 14, '#7c4a2a'); R(dx + 1, dy + 1, 8, 5, '#8f5a35'); R(dx + 1, dy + 7, 8, 6, '#8f5a35'); R(dx + 7, dy + 7, 1, 2, '#facc15'); }
+    R(dx - 2, H - 1, 14, 1, '#9ca3af');
+  };
+  // Vegg
+  R(0, wallTop, W, H - wallTop, wall);
+  R(0, H - 3, W, 3, mix(wall, 0.72));                                   // sokkel
+  R(W - 3, wallTop, 3, H - wallTop, mix(wall, 0.85));                    // skygge på høyre side
+  if (kind === 'house' || kind === 'club') {
+    for (let y = wallTop + 3; y < H - 3; y += 3) R(0, y, W - 3, 1, mix(wall, 0.9));   // panel
+    // Saltak med takstein
+    const roof = name === 'house_red' ? '#7f1d1d' : name === 'house_yellow' ? '#7c2d12' : kind === 'club' ? accent : '#334155';
+    for (let y = 0; y < roofH + 2; y++) { const inset = Math.max(0, Math.round((roofH - y) * 0.5)); R(inset - 2, y, W - 2 * inset + 4, 1, y % 3 === 2 ? mix(roof, 0.75) : y < 3 ? mix(roof, 1.2) : roof); }
+    R(-2, roofH, W + 4, 2, mix(roof, 0.6));
+    R(W - 16, 0, 5, 8, '#7c5f52'); R(W - 17, -1, 7, 2, '#5b463c');                  // pipe
+    for (let x = 6; x < W - 10; x += 16) if (Math.abs(x - door) > 10) { win(x, wallTop + 6); R(x - 1, wallTop + 16, 10, 3, '#4d7c0f'); R(x, wallTop + 16, 2, 2, '#f472b6'); R(x + 5, wallTop + 16, 2, 2, '#fde047'); }
+    if (kind === 'club') { R(4, wallTop + 2, W - 8, 3, accent); }
+    doorAt(false);
+  } else if (kind === 'workshop' || kind === 'power' || kind === 'wood') {
+    // Hall med sagtak og port
+    const roof = kind === 'wood' ? '#57534e' : '#4b5563';
+    for (let x = 0; x < W; x += 12) { for (let y = 0; y < 6; y++) R(x + y, wallTop - 6 + y + 6 - y, 12 - y, 1, roof); R(x, 0, 2, wallTop + 1, mix(roof, 0.7)); }
+    R(0, wallTop - 1, W, 2, mix(roof, 0.6));
+    if (kind === 'wood') for (let x = 0; x < W; x += 4) R(x, wallTop, 1, H - wallTop - 3, mix(wall, 0.8));
+    else for (let x = 0; x < W; x += 3) R(x, wallTop, 1, H - wallTop - 3, mix(wall, 0.9));
+    const gx = door > 24 ? 4 : door + 18; R(gx, H - 22, 20, 19, mix(wall, 0.55)); for (let y = H - 21; y < H - 3; y += 3) R(gx + 1, y, 18, 2, '#6b7280');
+    for (let x = 4; x < W - 8; x += 14) if (Math.abs(x - door) > 10 && Math.abs(x - gx) > 22) win(x, wallTop + 5, 9, 6);
+    if (kind === 'power') { for (let x = 0; x < W; x += 6) R(x, wallTop + 1, 3, 3, '#facc15'), R(x + 3, wallTop + 1, 3, 3, '#1f2937'); R(W - 12, wallTop - 10, 3, 10, '#6b7280'); R(W - 14, wallTop - 11, 7, 2, '#facc15'); }
+    if (kind === 'workshop') { R(W - 10, 0, 4, wallTop, '#6b7280'); R(W - 11, -1, 6, 2, '#4b5563'); R(6, wallTop + 2, 10, 2, accent); }
+    doorAt(false);
+  } else if (kind === 'mine' || kind === 'station') {
+    // Stein og tømmer
+    for (let y = wallTop; y < H - 3; y += 4) for (let x = (y / 4) % 2 ? 0 : 3; x < W; x += 7) R(x, y, 6, 3, mix(wall, 0.85 + ((x * 7 + y) % 5) * 0.06));
+    R(0, 0, W, wallTop + 1, '#5b4636'); R(0, wallTop - 1, W, 2, '#3f2f24');
+    if (kind === 'mine') { const dx = door - 2; R(dx, H - 20, 20, 17, '#1c1917'); R(dx - 2, H - 22, 24, 3, '#78350f'); R(dx - 2, H - 22, 3, 19, '#78350f'); R(dx + 19, H - 22, 3, 19, '#78350f'); R(dx + 2, H - 4, 16, 1, '#a8a29e'); }
+    else { for (let x = 6; x < W - 8; x += 16) if (Math.abs(x - door) > 10) win(x, wallTop + 5); doorAt(false); }
+    R(4, wallTop + 2, 8, 2, accent);
+  } else if (kind === 'server') {
+    R(0, 0, W, wallTop + 1, '#1f2937'); R(0, wallTop - 1, W, 2, '#111827');
+    for (let x = 4; x < W - 6; x += 6) R(x, wallTop + 4, 4, H - wallTop - 12, '#1f2937');
+    for (let x = 5; x < W - 6; x += 6) for (let y = wallTop + 6; y < H - 10; y += 4) R(x, y, 2, 1, (x + y) % 3 ? accent : '#22d3ee');
+    R(0, wallTop + 1, W, 2, accent);
+    doorAt(true);
+  } else {
+    // Moderne bygg: flatt tak, vindusbånd, glassinngang, aggregat på taket
+    R(-1, wallTop - 2, W + 2, 3, mix(wall, 0.65)); R(0, 0, 10, wallTop - 2, '#9ca3af'); R(W - 16, 1, 8, wallTop - 3, '#9ca3af');
+    R(0, wallTop + 1, W, 2, kind === 'hospital' ? '#0369a1' : accent);
+    const rows = Math.max(1, Math.floor((H - wallTop - 18) / 13));
+    for (let r = 0; r < rows; r++) for (let x = 5; x < W - 8; x += 12) if (r < rows - 1 || Math.abs(x - door) > 12) win(x, wallTop + 6 + r * 13, 8, 8);
+    if (kind === 'hospital') { R(W / 2 - 4, wallTop + 3, 8, 2, '#dc2626'); R(W / 2 - 1, wallTop + 0, 2, 8, '#dc2626'); }
+    if (kind === 'observatory') { const cx = W / 2; for (let y = 0; y < 16; y++) { const r = Math.round(Math.sqrt(Math.max(0, 16 * 16 - (16 - y) * (16 - y)))); R(cx - r, y, r * 2, 1, y < 4 ? '#e5e7eb' : y % 4 === 0 ? '#9ca3af' : '#cbd5e1'); } R(cx - 1, 2, 3, 13, '#1f2937'); }
+    if (kind === 'library') for (let x = 2; x < W; x += 10) R(x, wallTop + 4, 3, H - wallTop - 7, mix(wall, 1.15));
+    doorAt(true);
+  }
+  // Kontur rundt bygningen
+  const img = c.getImageData(0, 0, cv.width, cv.height), d = img.data, a = i => d[i * 4 + 3];
+  const add = [];
+  for (let y = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++) {
+    const i = y * cv.width + x; if (a(i)) continue;
+    if ((x > 0 && a(i - 1)) || (x < cv.width - 1 && a(i + 1)) || (y > 0 && a(i - cv.width)) || (y < cv.height - 1 && a(i + cv.width))) add.push(i);
+  }
+  for (const i of add) { d[i * 4] = 34; d[i * 4 + 1] = 32; d[i * 4 + 2] = 44; d[i * 4 + 3] = 255; }
+  c.putImageData(img, 0, 0);
+  return (FACADE_CACHE[key] = cv);
+}

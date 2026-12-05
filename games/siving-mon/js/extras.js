@@ -5,6 +5,8 @@
 // Ett per monster (mon.heldItem). Ligger i save.held (egen beholdning, adskilt fra sekken).
 // Effektene kobles inn i pakkens regler via RULES.HOOKS. Kampdeltakeren har c.heldItem.
 const HELD = HELD_ITEMS;
+// Skins tegnes i samme stil som resten av figurene (tools/make_chars.py)
+for (const id of Object.keys(SKINS)) SKINS[id].sprite = `assets/chars/skin_${id}.png`;
 const heldOf = c => (c && c.heldItem && HELD[c.heldItem] ? c.heldItem : null);
 Object.assign(RULES.HOOKS, {
   // Etter STAB, type, crit, evne og tilfeldig faktor, før avrunding (avrundes én gang i damage()).
@@ -199,7 +201,7 @@ function paintSkins(root) {
   root.querySelectorAll('canvas[data-skin]').forEach(c => {
     const sk = SKINS[c.dataset.skin]; if (!sk) return;
     const img = drawMon.cache[sk.sprite] ||= Object.assign(new Image(), { src: sk.sprite });
-    const draw = () => { const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.clearRect(0, 0, c.width, c.height); x.drawImage(img, 24, 0, 24, 32, 0, 0, c.width, c.height); };
+    const draw = () => { const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.clearRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, 24, 32, 0, 0, c.width, c.height); };
     if (img.complete && img.naturalWidth) draw(); else img.addEventListener('load', draw, { once: true });
   });
 }
