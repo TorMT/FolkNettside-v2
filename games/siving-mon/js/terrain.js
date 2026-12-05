@@ -48,7 +48,7 @@ function drawSurface(ctx, m, cls, px, py, mx, my) {
   const n = same(0, -1), s = same(0, 1), w = same(-1, 0), e = same(1, 0), R = 11;
   let [fill, edge] = FILL[cls].map(k => PAL[k]);
   const th = cls === 'stone' && themeAt(m, mx, my);
-  if (th && th.town) { fill = th.town.stone; edge = mix(th.town.stone, 0.72); }
+  if (th && th.town) { fill = th.town.stone; edge = th.town.neon || mix(th.town.stone, 0.72); }
   ctx.fillStyle = fill;
   ctx.beginPath(); ctx.roundRect(px, py, TILE, TILE, [!n && !w ? R : 0, !n && !e ? R : 0, !s && !e ? R : 0, !s && !w ? R : 0]); ctx.fill();
   // Kantlinje innenfor flaten mot gress
@@ -62,6 +62,16 @@ function drawSurface(ctx, m, cls, px, py, mx, my) {
   if (!n && !w) corner(px + R, py + R, Math.PI); if (!n && !e) corner(px + TILE - R, py + R, -Math.PI / 2);
   if (!s && !e) corner(px + TILE - R, py + TILE - R, 0); if (!s && !w) corner(px + R, py + TILE - R, Math.PI / 2);
   const h = thash(mx, my, 5);
+  if (cls === 'stone' && th && th.town && th.town.neon) {
+    // Høyteknologisk asfalt: mørke plater med lysende ledninger i et rutenett
+    ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fillRect(px + 2, py + 2, TILE - 4, TILE - 4);
+    ctx.fillStyle = th.town.neon; ctx.globalAlpha = 0.55;
+    if (mx % 3 === 0) ctx.fillRect(px + 15, py, 2, TILE);
+    if (my % 3 === 0) ctx.fillRect(px, py + 15, TILE, 2);
+    ctx.globalAlpha = 1;
+    if (h % 9 === 0) { ctx.fillStyle = '#f472b6'; ctx.fillRect(px + 14, py + 14, 4, 4); }
+    return;
+  }
   if (cls === 'stone') {
     // Heller i forband (to ruter brede), svake fuger og lys kant
     ctx.fillStyle = PAL.stoneSeam;
@@ -76,6 +86,17 @@ function drawSurface(ctx, m, cls, px, py, mx, my) {
 }
 // Høyt gress: tuster av strå som svaier litt (der ville monstre gjemmer seg)
 function drawTallGrass(ctx, px, py, mx, my, t, dark) {
+  const tt = themeAt(DRAW_MAP, mx, my);
+  if (tt && tt.town && tt.town.neon) {
+    // «Kabelhagen»: mørk bunn med lysende kabler som svaier
+    ctx.fillStyle = '#1f2a37'; ctx.fillRect(px, py, TILE, TILE);
+    for (let c = 0; c < 4; c++) {
+      const bx = px + 4 + c * 7, sway = Math.sin(t * 2 + mx + c) * 2;
+      ctx.strokeStyle = c % 2 ? tt.town.neon : '#a78bfa'; ctx.lineWidth = 2; ctx.globalAlpha = 0.8;
+      ctx.beginPath(); ctx.moveTo(bx, py + TILE); ctx.quadraticCurveTo(bx + sway, py + 14, bx + sway * 1.5, py + 6); ctx.stroke();
+    }
+    ctx.globalAlpha = 1; return;
+  }
   drawGrass(ctx, px, py, mx, my, dark ? PAL.forest : PAL.grassDark);
   for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
     const bx = px + 3 + c * 10 + (r % 2) * 5, by = py + 12 + r * 14, sway = Math.round(Math.sin(t * 2 + mx * 0.7 + my * 0.4 + c) * 1.2);
@@ -177,9 +198,10 @@ const BUILD_KIND = {
   hc_lab: 'lab', st_olavs: 'hospital', ntnui_hall: 'hall', sit_kantine: 'lab', bibliotek: 'library', janus_casehall: 'lab', bedriftsstand: 'lab',
   smorekoppen_verksted: 'workshop', aarhonen_treverksted: 'wood', omega_hoyspent: 'power', nabla_observatorium: 'observatory',
   abakus_serverhall: 'server', berg_gruve: 'mine', berg_feltstasjon: 'station', team_dragvoll_base: 'server',
+  fyr: 'lighthouse', glasstarn: 'tower',
 };
-const REGION_ACCENT = { mannhullet: '#1d4ed8', tyholt: '#1d4ed8', solsiden: '#0e7490', laven: '#1d4ed8', hc: '#15803d', smorekoppen: '#ea580c', omega: '#ca8a04',
-  berg: '#92400e', aarhonen: '#4d7c0f', nabla: '#7e22ce', abakus: '#b91c1c', stolavs: '#0369a1', samfundet: '#b91c1c', moholt: '#475569', dragvoll: '#6d28d9', glos: '#334155' };
+const REGION_ACCENT = { abakus: '#22d3ee', mannhullet: '#1d4ed8', tyholt: '#1d4ed8', solsiden: '#0e7490', laven: '#1d4ed8', hc: '#15803d', smorekoppen: '#ea580c', omega: '#ca8a04',
+  berg: '#92400e', aarhonen: '#4d7c0f', nabla: '#7e22ce', stolavs: '#0369a1', samfundet: '#b91c1c', moholt: '#475569', dragvoll: '#6d28d9', glos: '#334155' };
 const HOUSE_WALL = { house_blue: '#9fb8d6', house_red: '#d98e7a', house_yellow: '#ecd28a', student_hybel: '#d8d2c4', mannhullet_club: '#e8e2d2' };
 const FACADE_CACHE = {};
 const rgb = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
@@ -189,7 +211,7 @@ function genFacade(src, w, h, accent) {
   const key = `${src}|${w}|${h}|${accent}`;
   if (FACADE_CACHE[key]) return FACADE_CACHE[key];
   const name = src.replace(/^buildings\//, '').replace(/\.png$/, ''), kind = BUILD_KIND[name] || 'house';
-  const roofH = kind === 'house' || kind === 'club' ? 14 : kind === 'observatory' ? 16 : 6;
+  const roofH = kind === 'house' || kind === 'club' ? 14 : kind === 'observatory' ? 16 : kind === 'tower' ? 40 : kind === 'lighthouse' ? 30 : 6;
   const W = w * 16, H = h * 16 + roofH, wallTop = roofH, door = Math.floor(w / 2) * 16;
   const cv = document.createElement('canvas'); cv.width = W + 2; cv.height = H + 2;
   const c = cv.getContext('2d'), R = (x, y, ww, hh, col) => { c.fillStyle = col; c.fillRect(x + 1, y + 1, ww, hh); };
@@ -206,9 +228,8 @@ function genFacade(src, w, h, accent) {
     R(dx - 2, H - 1, 14, 1, '#9ca3af');
   };
   // Vegg
-  R(0, wallTop, W, H - wallTop, wall);
-  R(0, H - 3, W, 3, mix(wall, 0.72));                                   // sokkel
-  R(W - 3, wallTop, 3, H - wallTop, mix(wall, 0.85));                    // skygge på høyre side
+  if (kind !== 'lighthouse' && kind !== 'tower') R(0, wallTop, W, H - wallTop, wall);
+  if (kind !== 'lighthouse' && kind !== 'tower') { R(0, H - 3, W, 3, mix(wall, 0.72)); R(W - 3, wallTop, 3, H - wallTop, mix(wall, 0.85)); }
   if (kind === 'house' || kind === 'club') {
     for (let y = wallTop + 3; y < H - 3; y += 3) R(0, y, W - 3, 1, mix(wall, 0.9));   // panel
     // Saltak med takstein
@@ -238,6 +259,19 @@ function genFacade(src, w, h, accent) {
     if (kind === 'mine') { const dx = door - 2; R(dx, H - 20, 20, 17, '#1c1917'); R(dx - 2, H - 22, 24, 3, '#78350f'); R(dx - 2, H - 22, 3, 19, '#78350f'); R(dx + 19, H - 22, 3, 19, '#78350f'); R(dx + 2, H - 4, 16, 1, '#a8a29e'); }
     else { for (let x = 6; x < W - 8; x += 16) if (Math.abs(x - door) > 10) win(x, wallTop + 5); doorAt(false); }
     R(4, wallTop + 2, 8, 2, accent);
+  } else if (kind === 'lighthouse') {
+    // Fyr: hvitt og rødt tårn med lykt på toppen
+    R(0, 0, W, H, 'rgba(0,0,0,0)');
+    const cx = W / 2;
+    for (let y = 8; y < H - 4; y++) { const r = Math.round(5 + (y - 8) * 0.12); R(cx - r, y, r * 2, 1, Math.floor((y - 8) / 6) % 2 ? '#dc2626' : '#f8fafc'); }
+    R(cx - 7, 4, 14, 4, '#1f2937'); R(cx - 5, 1, 10, 4, '#fde047'); R(cx - 6, 0, 12, 1, '#1f2937');
+    R(cx - 10, H - 4, 20, 4, '#78716c');
+  } else if (kind === 'tower') {
+    // Glasstårn: blå glassfasade i rutenett med refleks, antenne med blinkende lys
+    R(0, 0, W, H, '#1e3a5f');
+    for (let y = 2; y < H - 3; y += 4) for (let x = 1; x < W - 1; x += 4) R(x, y, 3, 3, (x + y) % 12 < 4 ? '#7dd3fc' : '#3b82f6');
+    for (let y = 0; y < H; y++) R(Math.round(y * 0.4) % W, y, 2, 1, 'rgba(255,255,255,0.25)');
+    R(W / 2 - 1, -6, 2, 6, '#94a3b8'); R(W / 2 - 1, -8, 2, 2, '#ef4444');
   } else if (kind === 'server') {
     R(0, 0, W, wallTop + 1, '#1f2937'); R(0, wallTop - 1, W, 2, '#111827');
     for (let x = 4; x < W - 6; x += 6) R(x, wallTop + 4, 4, H - wallTop - 12, '#1f2937');

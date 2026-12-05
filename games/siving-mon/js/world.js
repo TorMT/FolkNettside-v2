@@ -99,6 +99,7 @@ function makeBuilder(id, def) {
     node(x, y, o) { return put(x, y, Object.assign({ type: 'node' }, o)); },
     crate(x, y) { m.crates.push({ id: 'c' + m.crates.length, x, y }); },
     thing(x, y, o) { return put(x, y, Object.assign({ type: 'thing' }, o)); }, // interaktivt objekt med talk-hendelse
+    deco(x, y, img) { return put(x, y, { type: 'deco', img }); },             // pynt som står i veien (tønne, båt, lykt ...)
   });
   return m;
 }

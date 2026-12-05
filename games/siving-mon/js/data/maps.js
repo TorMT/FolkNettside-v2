@@ -70,26 +70,39 @@ defineMap(OW, {
     m.fill(62, 11, 2, 41, '~');
     m.zone(62, 11, 2, 20, 'nidelva'); m.zone(62, 31, 2, 21, 'nidelva_sor');
 
-    // ---- Mannhullet (Tyholt) ----
-    m.fill(66, 11, 22, 1, '='); m.fill(66, 12, 22, 17, ':');
-    m.building(67, 13, 5, 3, 'Studenthybel', { key: 'hybel', to: 'hybel', at: 'entry' });
-    m.building(73, 13, 8, 3, 'Marinteknisk senter', { key: 'mts', to: 'mts', at: 'entry' });
-    rapidoDoor(m, 83, 13, 'mannhullet');
-    kioskDoor(m, 67, 19, 'mannhullet');
-    m.building(73, 20, 7, 4, 'Havbassenget', { key: 'havbasseng', to: 'havbasseng', at: 'entry', cond: has('mh_quest_done'), locked: 'Havbassenget er stengt til modellskipet er funnet.' });
-    m.building(82, 20, 5, 3, 'Skipslogen', { key: 'skipslogen', to: 'skipslogen', at: 'entry' });
+    // ---- Mannhullet (Tyholt): havneby ved fjorden ----
+    // Kai langs fjorden med brygger, et fyr ytterst, sjøbuer på begge sider av havnegata og strand ned mot Kystruta.
+    m.fill(66, 11, 22, 18, ':');
+    m.fill(66, 11, 22, 2, '=');                                                  // kaia
+    m.fill(70, 6, 2, 5, '='); m.fill(76, 7, 2, 4, '='); m.fill(84, 4, 2, 7, '='); // brygger ut i fjorden
+    m.fill(83, 2, 4, 2, 'B'); m.facade(83, 2, 4, 2, 'buildings/fyr.png');         // fyret ytterst på moloen
+    m.fill(66, 26, 22, 3, 's');                                                  // stranda
+    m.building(67, 14, 5, 3, 'Skipslogen', { key: 'skipslogen', to: 'skipslogen', at: 'entry' });
+    m.building(73, 14, 8, 3, 'Marinteknisk senter', { key: 'mts', to: 'mts', at: 'entry' });
+    rapidoDoor(m, 83, 14, 'mannhullet');
+    m.building(67, 20, 5, 3, 'Studenthybel', { key: 'hybel', to: 'hybel', at: 'entry' });
+    kioskDoor(m, 73, 20, 'mannhullet');
+    m.building(79, 20, 7, 4, 'Havbassenget', { key: 'havbasseng', to: 'havbasseng', at: 'entry', cond: has('mh_quest_done'), locked: 'Havbassenget er stengt til modellskipet er funnet.' });
     m.label(72, 27, 10, 'MANNHULLET');
-    m.sign(71, 17, 'TYHOLT – Mannhullet, linjeforeningen for marin teknikk. Barslingsplassen er rett utenfor hybelen.');
-    m.npc(78, 18, { trainer: 'man_first', dir: 'left', color: '#1d4ed8' });
-    m.npc(86, 25, { trainer: 'man_third', dir: 'up', color: '#1e3a8a' });
-    m.npc(70, 25, { trainer: 'man_taakelur', dir: 'right', color: '#0369a1' });
-    m.npc(81, 26, { talk: 'mh_fadder', dir: 'up', color: '#f59e0b', cond: has('starter_chosen') });
-    m.npc(76, 26, { talk: 'mh_assistent', dir: 'up', color: '#0ea5e9', cond: S => S.flag('starter_chosen') && !S.flag('mh_quest_done') });
-    // Barslingen (første gang man går ut)
-    m.event(69, 17, { id: 'barsling', once: true });
+    m.sign(66, 13, 'TYHOLT HAVN – Mannhullet, linjeforeningen for marin teknikk. Barslingsplassen er rett utenfor hybelen.');
+    m.npc(80, 18, { trainer: 'man_first', dir: 'left', color: '#1d4ed8' });
+    m.npc(85, 27, { trainer: 'man_third', dir: 'up', color: '#1e3a8a' });
+    m.npc(71, 24, { trainer: 'man_taakelur', dir: 'right', color: '#0369a1' });
+    m.npc(81, 25, { talk: 'mh_fadder', dir: 'up', color: '#f59e0b', cond: has('starter_chosen') });
+    m.npc(76, 25, { talk: 'mh_assistent', dir: 'up', color: '#0ea5e9', cond: S => S.flag('starter_chosen') && !S.flag('mh_quest_done') });
+    // Sjøfolk på bryggene
+    m.npc(70, 6, { talk: ['Sjømann: «Vinden står rett inn fjorden i dag. Monstrene i grunna liker det.»'], dir: 'down', walker: 'mannhullet_03' });
+    m.npc(77, 7, { talk: ['Fisker: «Jeg har fisket her i tretti år. Aldri fått noe som ikke svarte.»'], dir: 'left', walker: 'offshore_02' });
+    m.npc(85, 5, { talk: ['Fyrvokter: «Fyret står her for at modellskipene skal finne hjem. Og studentene.»'], dir: 'down', walker: 'mannhullet_05' });
+    m.npc(87, 17, { talk: ['Matros: «Havnegata går rett til Tyholttårnet. Strandsti i sør, båt over fjorden når du kan Fremdrift.»'], dir: 'left', walker: 'mannhullet_01' });
+    // Havneliv: tønner, kasser og båter
+    for (const [x, y, img] of [[67, 11, 'barrel'], [68, 11, 'crate'], [74, 11, 'barrel'], [80, 11, 'crate'], [81, 11, 'barrel'], [87, 11, 'crate'],
+      [73, 8, 'boat'], [79, 9, 'boat'], [82, 6, 'boat'], [68, 4, 'buoy'], [74, 3, 'buoy'], [80, 4, 'buoy']]) m.deco(x, y, img);
+    // Barslingen (første gang man går ut av hybelen)
+    for (const [x, y] of [[69, 24], [68, 23], [70, 23]]) m.event(x, y, { id: 'barsling', once: true });
     // Ingen vei ut før starteren er valgt
     for (let y = 17; y <= 20; y++) m.gate(88, y, { open: has('starter_chosen'), text: 'En fadder stopper deg: «Først må du hente et Siving-Mon på Marinteknisk senter!»', color: '#f59e0b' });
-    for (let x = 68; x < 80; x++) m.gate(x, 11, { open: has('starter_chosen'), text: 'Fadderen: «Ikke ut i grunna uten et eget Siving-Mon!»', color: '#f59e0b' });
+    for (let x = 66; x < 88; x++) m.gate(x, 12, { open: has('starter_chosen'), text: 'Fadderen: «Ikke ut på kaia uten et eget Siving-Mon!»', color: '#f59e0b' });
 
     // ---- Tyholttårnet og båthuset ----
     m.fill(88, 17, 4, 4, '.');
@@ -243,15 +256,22 @@ defineMap(OW, {
     // ---- Nabla → Abakus (Gravitasjon) ----
     m.fill(20, 61, 4, 5, 'v'); m.fill(20, 63, 4, 1, 'p');
 
-    // ---- Abakus ----
+    // ---- Abakus: høyteknologisk by ----
+    // Asfalt med lysende ledninger, glasstårn, en fontene med lys og en «kabelhage» med digitalt gress.
     m.fill(2, 56, 18, 18, ':');
     rapidoDoor(m, 3, 57, 'abakus'); kioskDoor(m, 8, 57, 'abakus');
     m.building(13, 57, 6, 4, 'Datasalen', { key: 'abakus_gym', to: 'abakus_gym', at: 'entry', cond: has('ab_quest_done'), locked: 'Datasalen er låst. «Systemfeil: ukjent bruker.»' });
     m.building(3, 64, 6, 3, 'Serverrommet', { key: 'serverrom', to: 'serverrom', at: 'entry' });
     m.building(13, 64, 5, 3, 'Kjernen', { key: 'kjerne', to: 'kjerne', at: 'entry', cond: has('league_cleared'), locked: 'Abakulene: «Kjernen er et separat serverprosjekt. Kom tilbake etter ligaen.»' });
-    m.fill(4, 69, 14, 4, ';'); m.zone(4, 69, 14, 4, 'abakus');
+    m.fill(10, 64, 2, 2, '~');                                                    // lysfontene midt i byen
+    m.fill(4, 69, 9, 4, ';'); m.zone(4, 69, 9, 4, 'abakus');                      // kabelhagen
+    m.fill(14, 69, 4, 3, 'B'); m.facade(14, 69, 4, 3, 'buildings/glasstarn.png');   // glasstårn (kontorer)
+    m.fill(2, 69, 1, 3, 'B'); m.facade(2, 69, 1, 3, 'buildings/glasstarn.png');
     m.npc(10, 62, { trainer: 'abak_local', dir: 'down', color: '#ef4444' });
     m.npc(17, 68, { talk: 'intern3', dir: 'left', color: '#0f766e' });
+    m.npc(12, 66, { talk: ['Utvikler: «Fontena er koblet til serverne. Når den blinker rødt, er det deploy.»'], dir: 'left', walker: 'abakus_04' });
+    m.npc(18, 63, { talk: ['Abakule: «Velkommen til Abakus. Wi-Fi-passordet står på veggen. Veggen er digital.»'], dir: 'left', walker: 'abakus_02' });
+    for (const [x, y, img] of [[2, 61, 'server_rack'], [2, 63, 'computer'], [12, 60, 'power_box'], [9, 67, 'lamp'], [12, 68, 'lamp'], [2, 67, 'server_rack']]) m.deco(x, y, img);
     m.label(5, 73, 8, 'ABAKUS');
 
     // ---- Gløshaugen (ytre) ----
@@ -1057,7 +1077,7 @@ addToMap(OW, m => {
   const N = (x, y, talk, dir, color, extra = {}) => m.npc(x, y, Object.assign({ talk, dir, color }, extra));
   // Mannhullet / Tyholt / Solsiden / Øya
   N(66, 24, 'man_taakelur_amb', 'right', '#1e3a8a');
-  N(85, 17, 'marina', 'left', '#0369a1');
+  N(86, 18, 'marina', 'left', '#0369a1');
   T(58, 22, 'sol_trener', 'left', '#0f766e', { sight: false, optional: true });
   N(48, 21, 'sol_havn', 'right', '#64748b');
   // HC

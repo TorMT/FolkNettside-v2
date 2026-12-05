@@ -241,7 +241,7 @@ test("Siving-Mon V7 and creative add-on: followers cover every species, flavour 
 test("Siving-Mon world v2: stretched overworld with routes, town paths and safe decorations",async()=>{
   const {run}=await loadGame();
   const r=JSON.parse(run(`(()=>{const m=getMap(OW);
-    const deco=Object.values(m.objects).filter(o=>o.type==='deco');
+    const deco=Object.values(m.objects).filter(o=>o.type==='deco'&&o.auto);
     // Pynt som sperrer, skal ha åtte gåbare naboer (kan aldri stenge en vei)
     const bad=deco.filter(o=>{for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){if(!i&&!j)continue;const ch=m.tiles[o.y+j]?.[o.x+i];if(!TILES[ch]?.walk&&ch!=='~')return true;if(m.objects[(o.x+i)+','+(o.y+j)])return true;}return false;});
     const routes=OW_REGIONS.filter(r=>r[0].startsWith('rute_'));

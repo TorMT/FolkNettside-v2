@@ -38,7 +38,7 @@ const TOWN_STYLE = {
   hc: { stone: '#d4d9cc', lawn: '#7fc78a', props: ['test_tube_rack', 'barrel', 'potted_plant', 'flowerbed'] }, smorekoppen: { stone: '#c4beb4', lawn: '#97ad62', props: ['gear_machine', 'pipe', 'barrel', 'crate', 'traffic_cone'] },
   omega: { stone: '#d2ccb6', lawn: '#9fbe5c', props: ['transformer', 'power_box', 'lamp', 'traffic_cone'] }, berg: { stone: '#c9b8a2', lawn: '#a3a865', props: ['ore', 'stone', 'barrel', 'stump'] },
   aarhonen: { stone: '#d3c3a4', lawn: '#8bb453', props: ['stump', 'crate', 'birch', 'small_tree'] }, nabla: { stone: '#cdc8de', lawn: '#86bf8a', props: ['chalkboard', 'lamp', 'bench', 'potted_plant'] },
-  abakus: { stone: '#c3c6cf', lawn: '#6fa767', props: ['server_rack', 'lamp', 'bicycle', 'computer'] }, samfundet: { stone: '#d2a894', lawn: '#7fc35e', props: ['bench', 'lamp', 'flowerbed', 'bicycle'] },
+  abakus: { paved: true, neon: '#22d3ee', stone: '#3c4454', lawn: '#6fa767', props: ['server_rack', 'lamp', 'bicycle', 'computer'] }, samfundet: { stone: '#d2a894', lawn: '#7fc35e', props: ['bench', 'lamp', 'flowerbed', 'bicycle'] },
   stolavs: { stone: '#dde1e6', lawn: '#8ccf7a', props: ['bench', 'potted_plant', 'flowerbed', 'lamp'] }, bakklandet: { stone: '#d7bf9e', lawn: '#93c564', props: ['flowerbed', 'bench', 'bicycle', 'potted_plant'] },
   moholt: { stone: '#cbcbcb', lawn: '#88b66a', props: ['bicycle', 'trash', 'bench'] }, glos: { stone: '#d4d4d8', lawn: '#84c862', props: ['bench', 'lamp', 'flowerbed'] },
   nidaros: { stone: '#cfc9bf', lawn: '#80bd66', props: ['bench', 'lamp', 'flowerbed'] }, sluppen: { stone: '#c7c7cc', lawn: '#8aa784', props: ['lamp', 'bench', 'trash'] },
@@ -232,7 +232,7 @@ addAfterStretch(OW, m => {
         if (m.objects[K(cx, cy)] || hash2(cx, cy, 21) % 6) continue;
         let ok = true;
         for (let j = -1; j <= 1 && ok; j++) for (let i = -1; i <= 1 && ok; i++) { const k = K(cx + i, cy + j); if (!carved.has(k) || m.objects[k]) ok = false; }
-        if (ok) m.objects[K(cx, cy)] = { x: cx, y: cy, type: 'deco', img: theme.props[hash2(cx, cy, 22) % theme.props.length] };
+        if (ok) m.objects[K(cx, cy)] = { x: cx, y: cy, type: 'deco', auto: true, img: theme.props[hash2(cx, cy, 22) % theme.props.length] };
       }
       // Temaets særpreg i lysningen: sandflekker ved kysten, grus i industriområdet, en dam i myra
       for (const [cx, cy] of lawnCells) {
@@ -375,6 +375,7 @@ addAfterStretch(OW, m => {
   for (const [region, rx, ry, rw, rh] of OW_REGIONS) {
     if (region.startsWith('rute_') || region === 'dragvoll') continue;
     const inside = (x, y) => x >= rx && y >= ry && x < rx + rw && y < ry + rh;
+    const style = TOWN_STYLE[region];
     const isGround = (x, y) => inside(x, y) && (m.tiles[y]?.[x] === ':' || m.tiles[y]?.[x] === '.');
     // Mål: feltet foran dører, ved siden av personer/skilt/ting/gjenstander, og innganger fra utsiden
     const goals = [];
@@ -415,11 +416,10 @@ addAfterStretch(OW, m => {
     for (let y = ry; y < ry + rh; y++) for (let x = rx; x < rx + rw; x++) if (isGround(x, y)) {
       const below = m.objects[K(x, y)];
       if (below && below.type === 'warp' && below.door) continue; // dørfeltet beholdes
-      m.tiles[y][x] = path.has(K(x, y)) ? 'q' : 'g';
+      m.tiles[y][x] = path.has(K(x, y)) || style?.paved ? 'q' : 'g';
     }
     // Pynt på plenen: bare der alle åtte naboer er plen og ingen person eller ting står ved siden av
     let placed = [];
-    const style = TOWN_STYLE[region];
     const props = style ? [...style.props, 'oak', 'birch'] : ['oak', 'birch', 'bush', 'flowerbed', 'bench', 'lamp', 'oak', 'flowerbed', 'small_tree'];
     if (style) setTheme(m, rx, ry, rw, rh, 100 + TOWN_KEYS.indexOf(region));
     for (let y = ry + 1; y < ry + rh - 1; y++) for (let x = rx + 1; x < rx + rw - 1; x++) {
@@ -428,7 +428,7 @@ addAfterStretch(OW, m => {
       for (let j = -1; j <= 1 && ok; j++) for (let i = -1; i <= 1 && ok; i++) if (m.tiles[y + j][x + i] !== 'g' || m.objects[K(x + i, y + j)]) ok = false;
       for (let j = -2; j <= 2 && ok; j++) for (let i = -2; i <= 2 && ok; i++) { const o = m.objects[K(x + i, y + j)]; if (o && o.type !== 'deco') ok = false; }
       if (!ok || placed.some(([px, py]) => Math.abs(px - x) < 3 && Math.abs(py - y) < 3)) continue;
-      m.objects[K(x, y)] = { x, y, type: 'deco', img: props[hash2(x, y, 4) % props.length] };
+      m.objects[K(x, y)] = { x, y, type: 'deco', auto: true, img: props[hash2(x, y, 4) % props.length] };
       placed.push([x, y]);
     }
   }
