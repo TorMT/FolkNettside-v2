@@ -59,6 +59,30 @@ def add_hooks(code):
     return code
 
 
+# V11-statusregler (pakken «Siving-Mon V11 Tillegg», tools/status-transform.py): søvn som ny primærstatus,
+# frost og søvn blokkerer to handlingsmuligheter (ingen tilfeldighet), ukjente statuser avvises. Eksakte treff, ellers stopp.
+V11_STATUS = [
+    ('status:null,confusion:0,guard:false', 'status:null,statusTurns:0,confusion:0,guard:false'),
+    ("a.statusTurns=s==='frost'?2:0", "a.statusTurns=(s==='frost'||s==='sleep')?2:0"),
+    ("if(att.status==='frost'&&att.statusTurns>0){att.statusTurns--;if(!att.statusTurns)att.status=null;if(rng()<.25){att.guardChain=0;return {frozen:true};}}",
+     "if(att.status==='frost'||att.status==='sleep'){const blocked=att.status;att.statusTurns=Math.max(0,(att.statusTurns??2)-1);const expired=att.statusTurns===0;if(expired){att.status=null;att.statusTurns=0;}att.guardChain=0;return {[blocked==='sleep'?'asleep':'frozen']:true,expiredStatus:expired?blocked:null};}"),
+    ("function status(a,s){const immune=", "function status(a,s){if(!['poison','burn','paralysis','frost','sleep','confusion'].includes(s))return false;const immune="),
+    # FolkNettside: hindrer evig søvn/frost-lås. Etter oppvåkning/opptining er monsteret immunt mot samme status til det
+    # selv har fått handle én gang (anbefalt i pakkens docs/STATUS.md under balansetesting).
+    ("if(expired){att.status=null;att.statusTurns=0;}", "if(expired){att.status=null;att.statusTurns=0;att.statusImmune=blocked;}"),
+    ("function status(a,s){if(!['poison','burn','paralysis','frost','sleep','confusion'].includes(s))return false;", "function status(a,s){if(!['poison','burn','paralysis','frost','sleep','confusion'].includes(s)||a.statusImmune===s)return false;"),
+    (" if(att.confusion){att.confusion--;", " att.statusImmune=null;\n if(att.confusion){att.confusion--;"),
+]
+
+
+def v11_status(code):
+    for old, new in V11_STATUS:
+        if code.count(old) != 1:
+            raise SystemExit('V11-status: fant ikke eksakt ' + old[:80])
+        code = code.replace(old, new)
+    return code
+
+
 def write_rules(pack):
     """balance.mjs + field.mjs som klassisk skript (RULES-objekt). Logikken er uendret; bare export fjernes."""
     import re
@@ -68,6 +92,7 @@ def write_rules(pack):
         names += re.findall(r'^export\s+(?:async\s+)?(?:function|const|class)\s+([A-Za-z_$][\w$]*)', src, re.M)
         body.append(re.sub(r'^export\s+', '', src, flags=re.M))
     code = add_hooks('\n'.join(body))
+    code = v11_status(code)
     out = ('// GENERERT av tools/import_pack.py fra pakkens runtime/balance.mjs og runtime/field.mjs (V4-kampregler, V3-feltregler).\n'
            '// Eneste kilde til skade, status, PP, rekkefølge, angrepsvalg og feltlåser. Ikke rediger for hånd.\n'
            '// HOOKS er tomme kroker (ingen effekt) som js/held-items.js fyller med V6-holdegjenstandene.\n'

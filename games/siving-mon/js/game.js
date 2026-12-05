@@ -168,7 +168,7 @@ const game = {
 };
 
 // ---------- Migrering og validering av ett monster (pakkens regler) ----------
-const OLD_STATUS = { gift: 'poison', brann: 'burn', lammet: 'paralysis', sovn: null, forvirret: null };
+const OLD_STATUS = { gift: 'poison', brann: 'burn', lammet: 'paralysis', sovn: 'sleep', forvirret: null };
 function migrateMon(m, fromRules) {
   if (!m || typeof m !== 'object') return null;
   if (fromRules !== RULES_VERSION) {
@@ -182,6 +182,7 @@ function migrateMon(m, fromRules) {
   m.uid ||= uid();
   if (m.status in OLD_STATUS) m.status = OLD_STATUS[m.status];
   if (!STATUS[m.status] || m.status === 'confusion') m.status = null;
+  V11Status.normalize(m);   // V11: frost/søvn har en teller (1–2), ellers 0
   m.fieldLearned = (Array.isArray(m.fieldLearned) ? m.fieldLearned : []).filter(id => Object.values(FIELD).some(f => f.moveId === id && f.compatibleSpecies.includes(sp.id)));
   const legal = new Set([...RULES.learnedMoves(sp, m.level, MOVES), ...m.fieldLearned]);
   m.moves = [...new Set((Array.isArray(m.moves) ? m.moves : []).filter(id => legal.has(id)))].slice(0, 4);
@@ -1049,7 +1050,7 @@ async function useItemOutside(key) {
   const say = t => { toast(t); return Promise.resolve(); };
   let m;
   if (it.kind === 'heal') { m = await pickTarget('Hvem?', x => x.hp > 0 && x.hp < maxHp(x)); if (!m) return toast('Ingen trenger det.'); m.hp = Math.min(maxHp(m), m.hp + it.hp); }
-  else if (it.kind === 'cure') { m = await pickTarget('Hvem?', x => x.status); if (!m) return toast('Ingen har statuseffekter.'); m.status = null; }
+  else if (it.kind === 'cure') { m = await pickTarget('Hvem?', x => x.status); if (!m) return toast('Ingen har statuseffekter.'); m.statusTurns = 0; m.status = null; }
   else if (it.kind === 'pp') { m = await pickTarget('Hvem?', x => x.moves.some(id => (x.pp?.[id] ?? 0) < MOVES[id].pp)); if (!m) return toast('Alle har full PP.'); restorePP(m); }
   else if (it.kind === 'manual') {
     const f = FIELD[it.field];

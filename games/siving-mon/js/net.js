@@ -14,15 +14,16 @@ function seededRng(seed) {
 // Rettferdig modus: alle på level 50, så det er lagbyggingen som avgjør.
 // V8 A3: kampreglenes fingeravtrykk. Begge spillerne må ha samme typer, angrep, arter, evner, holdegjenstander og
 // kamp-hooks (funksjonskilden tas med), ellers avviser serveren duellen før noen har valgt noe.
-const DUEL_PROTO = 2;
+const DUEL_PROTO = 3;   // 3: V11-statusregler (søvn, frost/søvn i to handlinger)
 let duelHashCache = null;
 function duelVersion() {
   if (!duelHashCache) {
     const fnv = str => { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
     const st = v => (typeof v === 'function' ? 'fn:' + v.toString() : Array.isArray(v) ? '[' + v.map(st).join(',') + ']' : v && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k => k + ':' + st(v[k])).join(',') + '}' : JSON.stringify(v));
-    const spec = Object.values(SPECIES).map(sp => [sp.id, sp.types, sp.base || sp.stats, sp.ability]);
+    const spec = Object.values(SPECIES).map(sp => [sp.id, sp.types, sp.base || sp.stats, sp.baseSpecial, sp.ability, sp.learn]);
+    // Hele RULES (alle funksjonene, også statusreglene), STATUS og angrepene med læringslister
     const parts = [RULES_VERSION, TYPES, typeof TYPE_CHART !== 'undefined' ? TYPE_CHART : null, MOVES, spec, typeof ABILITIES !== 'undefined' ? ABILITIES : null,
-      typeof HELD !== 'undefined' ? HELD : null, RULES.HOOKS || null, typeof RULES.damage === 'function' ? RULES.damage : null];
+      typeof HELD !== 'undefined' ? HELD : null, RULES, STATUS];
     const text = parts.map(st).join('|');
     duelHashCache = fnv(text) + fnv(text.split('').reverse().join(''));
   }
