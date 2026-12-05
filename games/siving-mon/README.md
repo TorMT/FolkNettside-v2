@@ -200,6 +200,21 @@ forteller av og til hvor du bør gå videre (`veiHint()`), sørover over sundet 
 - **Ratebegrensning:** innlogging per IP (20 per 10 min) og per bruker (8 feil per 10 min), registrering per IP (20 per time).
 - **Direkte kamp:** klienten sender kampreglenes fingeravtrykk (`duelVersion()` i `net.js`: typer, angrep, arter, evner, holdegjenstander og kamp-hooks) og protokollversjon. Serveren avbryter utfordringen hvis de to ikke er like. Rangerte kamper er på level 50 uten vennskapsbonus og endrer ikke ekte HP/PP.
 
+## Kartutvidelser V9 og V10 (Masterpakke V5–V10.1)
+- **V9** (`js/v9/`, installert med pakkens `install.mjs`): 44 nye rom med egen grafikk, NPC, lokalt oppdrag, samleobjekter (94), 30 valgfrie trenere og egne møtetabeller.
+  - 19 gamle banke-dører er gjort til innganger med krav (medaljer, feltangrep, TISK, flaskeposter, postgame). Resten av rommene nås via sideinnganger i eksisterende rom og via hverandre.
+  - Låste dører forklarer hva som mangler. Utgangen går alltid tilbake til returankeret.
+  - Avvik fra pakken: tre tekniske bygg i live-kartet hadde ikke banke-dør (`v9_kraftrom`, `v9_lynrom`, `v9_bygghall`). Døra legges der på fasadens dørplass når ruta foran er fri (`maps-v9.js`).
+  - Lagres i `save.v9`, som synkes med treveis sammenslåing.
+  - Ikke koblet inn ennå: `systems.mjs` (kart-evner, vær, nye gjenstander, fangstmetoder, V9-prestasjoner).
+- **V10.1** (`js/v10/`): 46 steder på kartet, 18 av dem på Dragvoll. NPC-er står der det er trygt, ellers blir de ikke-blokkerende punkter som leses med E.
+  - Punktene tegnes som små markører på bakken (`render-v10.js`) og håndteres i `interact()` etter vanlige objekter.
+  - Gangveimarkering på Dragvoll.
+  - Tre terrasser med to trapper hver (Dragvoll vest og sør, Moholt).
+  - Gamle lagringer som står inne i en ny terrasse, flyttes én gang til nærmeste frie rute på bakkenivå (`v10FixPosition`).
+  - `v10_stolavs_03` er flyttet ett hakk, fra [15,44] til [16,45], på grunn av en konflikt med live-kartet.
+  - Ikke gjort: breddekravene. `V10_TERRAIN.audit` gir fortsatt avvik på alle 10 målte strekninger; det krever at bygg flyttes.
+
 ## Menyer, chat og spillere
 
 På PC (mus og bred skjerm) legger panelene seg som vinduer over spillet: menyen er en smal liste til høyre, kart og
