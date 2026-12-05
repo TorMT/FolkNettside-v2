@@ -5,8 +5,8 @@ export const GAMES=[
     title:"Siving-Mon",
     href:"./games/siving-mon/index.html",
     tagline:"Et monster-samlespill om NTNUs linjeforeninger, laget for gøy.",
-    summary:"Start som manhulitt i Mannhullet, fang Siving-Mon og klar prøvene i åtte linjeforeninger – fra modellforsøk i Havbassenget til casekonkurranse hos Janus. Overlev Dragvoll og standene på Stripa, og ta vitnemålet fra Rektor på Gløshaugen.",
-    features:["129 Siving-Mon fordelt på 11 typer","Åtte byer: Mannhullet, HC, Smørekoppen, Omega, Berg, Aarhønen, Abakus og Janus","Leaderboard, bytte og PvP mellom venner","Fungerer på mobil med touch-kontroller"],
+    summary:"Start som mannhullitt i havnebyen Mannhullet, fang Siving-Mon og klar de åtte prøvene – fra Hav-prøven i Havbassenget til Data-prøven i Abakus. Stopp Team Dragvoll, vinn ligaen på Gløshaugen og møt Eksamen på Sluppen.",
+    features:["139 Siving-Mon fordelt på 12 typer","Åtte byer: Mannhullet, HC, Smørekoppen, Omega, Berg, Aarhønen, Nabla og Abakus","Kart, buss, fiskestang og sykkel","Chat, leaderboard, bytte og kamper mot venner","Fungerer på mobil med touch-kontroller"],
     status:"Tidlig versjon"
   }
 ];

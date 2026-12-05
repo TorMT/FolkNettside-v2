@@ -15,32 +15,47 @@ const UI = {
   },
 
   // Viser tekst og venter på Enter/Space/klikk.
+  // Teksten legges ut ferdig (usynlig) med en gang, så ord aldri hopper til neste linje mens den skrives, og bokstavene
+  // tones inn jevnt i takt med skjermen (requestAnimationFrame). Litt pause etter punktum og komma gir naturlig rytme.
+  // Boksen blir stående mellom replikker som kommer rett etter hverandre, så den ikke blinker.
   say(text) {
     return new Promise(resolve => {
-      const box = this.el();
+      const box = this.el(), wasOpen = this.keepOpen();
       box.innerHTML = '';
       const p = document.createElement('div'); p.className = 'dlg-text';
-      const more = document.createElement('span'); more.className = 'dlg-more'; more.textContent = '▼';
-      box.append(p, more); box.hidden = false; box.classList.remove('status');
-      // Skrivemaskin: teksten kommer bokstav for bokstav (tekstfart i innstillingene). Første trykk viser resten.
-      const speed = { sakte: 45, normal: 22, rask: 9, straks: 0 }[(typeof Settings !== 'undefined' && Settings.cfg.text) || 'normal'] ?? 22;
-      let shown = speed ? 0 : text.length, timer = null;
-      const render = () => { p.textContent = text.slice(0, shown); more.hidden = shown < text.length; };
-      if (speed) timer = setInterval(() => { shown = Math.min(text.length, shown + 1); render(); if (shown >= text.length) clearInterval(timer); }, speed);
-      render();
+      const more = document.createElement('span'); more.className = 'dlg-more'; more.textContent = '▼'; more.hidden = true;
+      const chars = [...String(text)];
+      const spans = chars.map(c => { const sp = document.createElement('span'); sp.textContent = c; return sp; });
+      p.append(...spans);
+      box.append(p, more); box.hidden = false; box.classList.remove('status'); box.classList.toggle('stay', wasOpen);
+      const cps = { sakte: 28, normal: 55, rask: 120, straks: 0 }[(typeof Settings !== 'undefined' && Settings.cfg.text) || 'normal'] ?? 55;
+      // tidspunktet hver bokstav skal vises (ms), med pauser etter tegnsetting
+      let acc = 0;
+      const at = chars.map((c, i) => { const t = acc; acc += 1000 / (cps || 1) * ('.!?'.includes(c) ? 7 : ',;:'.includes(c) ? 3 : c === '\n' ? 5 : 1); return t; });
+      let shown = 0, raf = 0;
+      const t0 = performance.now();
+      const reveal = n => { for (; shown < n; shown++) spans[shown].className = 'on'; more.hidden = shown < chars.length; };
+      if (!cps) { p.classList.add('all'); reveal(chars.length); }
+      else {
+        const tick = now => { let n = shown; while (n < chars.length && at[n] <= now - t0) n++; reveal(n); if (shown < chars.length) raf = requestAnimationFrame(tick); };
+        raf = requestAnimationFrame(tick);
+      }
       const done = () => {
-        if (shown < text.length) { shown = text.length; clearInterval(timer); render(); return; }
-        box.hidden = true; box.onclick = null; this.active = null; resolve();
+        if (shown < chars.length) { cancelAnimationFrame(raf); p.classList.add('all'); reveal(chars.length); return; }   // første trykk: vis resten
+        box.onclick = null; this.active = null; this.hideSoon(); resolve();
       };
       box.onclick = done;
       this.active = { onKey: k => { if (k === 'ok' || k === 'back') done(); } };
     });
   },
+  // Skjul dialogboksen litt senere; kommer det en ny replikk før det, blir den stående (ingen blinking)
+  hideSoon() { const box = this.el(); clearTimeout(this._hide); this._hide = setTimeout(() => { box.hidden = true; box.classList.remove('stay'); }, 90); },
+  keepOpen() { clearTimeout(this._hide); return !this.el().hidden; },
 
   // Viser et valg. Returnerer indeks, eller -1 hvis avbrutt (bare når cancel = true).
   choose(text, options, { cancel = true, columns = 1 } = {}) {
     return new Promise(resolve => {
-      const box = this.el();
+      const box = this.el(); box.classList.toggle('stay', this.keepOpen());
       box.innerHTML = '';
       if (text) { const p = document.createElement('div'); p.className = 'dlg-text'; p.textContent = text; box.append(p); }
       const grid = document.createElement('div'); grid.className = 'dlg-opts'; grid.style.gridTemplateColumns = `repeat(${columns}, 1fr)`;
@@ -54,7 +69,7 @@ const UI = {
       });
       box.append(grid); box.hidden = false; box.classList.remove('status');
       const paint = () => btns.forEach((b, i) => b.classList.toggle('sel', i === sel));
-      const finish = i => { box.hidden = true; this.active = null; resolve(i); };
+      const finish = i => { this.active = null; this.hideSoon(); resolve(i); };
       // Start på første valg som kan velges (f.eks. når et angrep er tomt for PP)
       const firstOk = btns.findIndex(b => !b.disabled);
       if (firstOk > 0) sel = firstOk;
@@ -117,6 +132,7 @@ const UI = {
   // Ikke-blokkerende statusboks (f.eks. «Venter på motstanderen...») med valgfrie knapper.
   status(text, buttons = []) {
     const box = this.el(), handlers = {}, keys = new Set();
+    this.keepOpen();
     box.innerHTML = '';
     box.classList.add('status');
     const p = document.createElement('div'); p.className = 'dlg-text'; p.innerHTML = '<span class="spinner"></span>';

@@ -19,6 +19,7 @@ export const MOBILE_NAV=[
   {id:"courses",label:"Courses",route:"/courses",icon:"▤"},
   {id:"engineering",label:"Eng.",route:"/engineering",icon:"⌁"},
   {id:"diverse",label:"Diverse",route:"/diverse",icon:"•••"},
+  {id:"spill",label:"Spill",route:"/spill",icon:"🎮"},
   {id:"search",label:"Search",action:"search",icon:"⌕"},
   {id:"more",label:"More",action:"more",icon:"☰"}
 ];
