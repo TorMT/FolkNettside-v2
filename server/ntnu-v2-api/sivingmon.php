@@ -43,7 +43,10 @@ function out($data, int $code = 200): void {
     echo json_encode($data, JSON_UNESCAPED_UNICODE);
     exit;
 }
-function fail(string $msg, int $code = 400): void { out(['error' => $msg], $code); }
+function fail(string $msg, int $code = 400): void {
+    try { if (db()->inTransaction()) db()->rollBack(); } catch (Throwable $e) { /* ingen åpen transaksjon */ }
+    out(['error' => $msg], $code);
+}
 function param(string $k, $default = null) { return $_POST[$k] ?? ($k === 'action' ? ($_GET[$k] ?? $default) : $default); }
 
 // ---------- Database ----------
@@ -134,17 +137,233 @@ function db(): PDO {
         losses INTEGER NOT NULL DEFAULT 0,
         draws INTEGER NOT NULL DEFAULT 0)');
     try { $pdo->exec('ALTER TABLE trades ADD COLUMN target INTEGER'); } catch (PDOException $e) { /* finnes allerede */ }
+    // V8 A1: autoritativ eierlogg for monstre (uid → eier), hendelseslogg, karantene og idempotensnøkler
+    $pdo->exec('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS mon_owner (
+        uid TEXT PRIMARY KEY,
+        owner INTEGER,                         -- NULL når eierskapet er omstridt
+        state TEXT NOT NULL,                   -- held | escrow | contested
+        trade_id INTEGER,
+        seq INTEGER NOT NULL,
+        updated INTEGER NOT NULL)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS mon_events (
+        seq INTEGER PRIMARY KEY AUTOINCREMENT,
+        uid TEXT NOT NULL,
+        kind TEXT NOT NULL,                    -- claim | escrow | trade_in | cancel | migrate | contested
+        from_user INTEGER,
+        to_user INTEGER,
+        trade_id INTEGER,
+        created INTEGER NOT NULL)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS quarantine (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL,
+        uid TEXT NOT NULL,
+        reason TEXT NOT NULL,
+        data TEXT NOT NULL,
+        created INTEGER NOT NULL,
+        resolved INTEGER NOT NULL DEFAULT 0)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS idem (
+        user_id INTEGER NOT NULL,
+        k TEXT NOT NULL,
+        response TEXT NOT NULL,
+        created INTEGER NOT NULL,
+        PRIMARY KEY (user_id, k))');
+    // V8 A3: flere økter per konto (én per enhet), lagret som hash. Innloggingsforsøk for enkel ratebegrensning.
+    $pdo->exec('CREATE TABLE IF NOT EXISTS sessions (
+        token_hash TEXT PRIMARY KEY,
+        user_id INTEGER NOT NULL,
+        created INTEGER NOT NULL,
+        last_used INTEGER NOT NULL)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS auth_attempts (
+        k TEXT NOT NULL,
+        at INTEGER NOT NULL)');
+    try { $pdo->exec('ALTER TABLE duels ADD COLUMN rules TEXT'); } catch (PDOException $e) { /* finnes allerede */ }
+    try { $pdo->exec('ALTER TABLE duels ADD COLUMN proto INTEGER'); } catch (PDOException $e) { /* finnes allerede */ }
+    $ver = $pdo->query("SELECT v FROM meta WHERE k = 'ownership'")->fetchColumn();
+    if ($ver !== '1') migrate_ownership($pdo);
     return $pdo;
 }
 
+// ---------- Eierlogg (V8 A1) ----------
+// Hvert monster (uid) har én eier på serveren. Bytter flytter eierskapet i samme transaksjon som lagringene,
+// og hver lagring sjekkes mot loggen: en eldre klient kan aldri gjeninnføre et monster som er byttet bort
+// eller ligger i deponi. Ukjente uid-er gjøres krav på av den første som lagrer dem (offline-fangster).
+// Ingenting slettes: monstre som fjernes fra en lagring, kopieres til karantene for manuell avklaring.
+function mon_event(PDO $pdo, string $uid, string $kind, ?int $from, ?int $to, ?int $trade): int {
+    $pdo->prepare('INSERT INTO mon_events (uid, kind, from_user, to_user, trade_id, created) VALUES (?, ?, ?, ?, ?, ?)')
+        ->execute([$uid, $kind, $from, $to, $trade, time()]);
+    return (int)$pdo->lastInsertId();
+}
+function set_owner(PDO $pdo, string $uid, ?int $owner, string $state, ?int $trade, string $kind, ?int $from = null): void {
+    $seq = mon_event($pdo, $uid, $kind, $from, $owner, $trade);
+    $pdo->prepare('INSERT INTO mon_owner (uid, owner, state, trade_id, seq, updated) VALUES (?, ?, ?, ?, ?, ?)
+        ON CONFLICT(uid) DO UPDATE SET owner = excluded.owner, state = excluded.state, trade_id = excluded.trade_id, seq = excluded.seq, updated = excluded.updated')
+        ->execute([$uid, $owner, $state, $trade, $seq, time()]);
+}
+function owner_row(string $uid): ?array {
+    $q = db()->prepare('SELECT * FROM mon_owner WHERE uid = ?');
+    $q->execute([$uid]);
+    return $q->fetch() ?: null;
+}
+function quarantine(PDO $pdo, int $user, $mon, string $reason): void {
+    $pdo->prepare('INSERT INTO quarantine (user_id, uid, reason, data, created) VALUES (?, ?, ?, ?, ?)')
+        ->execute([$user, is_array($mon) ? (string)($mon['uid'] ?? '') : '', $reason, json_encode($mon, JSON_UNESCAPED_UNICODE), time()]);
+}
+// Alle monstre i en lagring: [plass, indeks, monster]. Campervanen (daycare) er også en plass.
+function save_mons(array $save): array {
+    $out = [];
+    foreach (['party', 'box'] as $w) foreach (($save[$w] ?? []) as $i => $m) $out[] = [$w, $i, $m];
+    foreach (($save['daycare']['slots'] ?? []) as $i => $sl) $out[] = ['daycare', $i, $sl['mon'] ?? null];
+    return $out;
+}
+function valid_mon($m): bool {
+    if (!is_array($m)) return false;
+    $uid = $m['uid'] ?? null;
+    if (!is_string($uid) || $uid === '' || strlen($uid) > 64) return false;
+    if (!is_int($m['species'] ?? null) || $m['species'] < 1 || $m['species'] > 99999) return false;
+    if (!is_int($m['level'] ?? null) || $m['level'] < 1 || $m['level'] > 100) return false;
+    if (isset($m['moves'])) {
+        if (!is_array($m['moves']) || count($m['moves']) > 4) return false;
+        foreach ($m['moves'] as $mv) if (!is_array($mv) && !is_int($mv) && !is_string($mv)) return false;
+    }
+    return true;
+}
+// Rydder en lagring mot eierloggen. Returnerer hva som ble endret. Kalles innenfor en åpen transaksjon.
+function enforce_save(int $user, array &$save): array {
+    $pdo = db();
+    $rep = ['removed' => [], 'claimed' => 0, 'moved' => 0];
+    foreach (['party', 'box'] as $w) $save[$w] = array_values(is_array($save[$w] ?? null) ? $save[$w] : []);
+    if (isset($save['daycare']) && is_array($save['daycare'])) $save['daycare']['slots'] = array_values(is_array($save['daycare']['slots'] ?? null) ? $save['daycare']['slots'] : []);
+    $drop = ['party' => [], 'box' => [], 'daycare' => []];
+    $seen = [];
+    foreach (save_mons($save) as [$w, $i, $m]) {
+        $uid = is_array($m) ? (string)($m['uid'] ?? '') : '';
+        if (!valid_mon($m)) { quarantine($pdo, $user, $m, 'invalid'); $drop[$w][] = $i; $rep['removed'][] = ['uid' => $uid, 'reason' => 'invalid']; continue; }
+        if (isset($seen[$uid])) { quarantine($pdo, $user, $m, 'dup_in_save'); $drop[$w][] = $i; $rep['removed'][] = ['uid' => $uid, 'reason' => 'duplicate']; continue; }
+        $seen[$uid] = true;
+        $row = owner_row($uid);
+        if (!$row) { set_owner($pdo, $uid, $user, 'held', null, 'claim'); $rep['claimed']++; continue; }
+        if ($row['state'] === 'contested') continue;                       // venter på manuell avklaring, blir der den er
+        if ((int)$row['owner'] === $user && $row['state'] === 'held') continue;
+        // Byttet bort, i deponi i et åpent tilbud, eller eid av en annen: en gammel kopi. Tas ut, men tas vare på.
+        $why = (int)$row['owner'] === $user ? 'in_escrow' : 'not_owner';
+        if ($why === 'not_owner') quarantine($pdo, $user, $m, 'not_owner');
+        $drop[$w][] = $i; $rep['removed'][] = ['uid' => $uid, 'reason' => $why];
+    }
+    foreach ($drop as $w => $idx) {
+        if (!$idx) continue;
+        if ($w === 'daycare') { foreach (array_reverse($idx) as $i) array_splice($save['daycare']['slots'], $i, 1); }
+        else foreach (array_reverse($idx) as $i) array_splice($save[$w], $i, 1);
+    }
+    while (count($save['party']) > 6) { $save['box'][] = array_pop($save['party']); $rep['moved']++; }
+    return $rep;
+}
+function changed(array $rep): bool { return $rep['removed'] || $rep['moved']; }
+// Engangsmigrering: bygg eierloggen fra lagringene og bytteloggen. Dubletter uten bytte som avgjør dem blir omstridt.
+function migrate_ownership(PDO $pdo): void {
+    $pdo->exec('BEGIN IMMEDIATE');
+    if ($pdo->query("SELECT v FROM meta WHERE k = 'ownership'")->fetchColumn() === '1') { $pdo->exec('COMMIT'); return; }
+    $holders = []; $mons = [];
+    foreach ($pdo->query('SELECT user_id, data FROM saves ORDER BY user_id') as $r) {
+        $save = json_decode($r['data'], true);
+        if (!is_array($save)) continue;
+        foreach (save_mons($save) as [, , $m]) {
+            if (!valid_mon($m)) continue;
+            $holders[$m['uid']][(int)$r['user_id']] = true; $mons[$m['uid']][(int)$r['user_id']] = $m;
+        }
+    }
+    $byTrade = []; $escrow = [];
+    foreach ($pdo->query("SELECT * FROM trades ORDER BY id") as $t) {
+        $offer = json_decode($t['offer_mon'], true); $reply = $t['reply_mon'] ? json_decode($t['reply_mon'], true) : null;
+        if ($t['status'] === 'done') {
+            if (isset($offer['uid'])) $byTrade[$offer['uid']] = [(int)$t['to_user'], (int)$t['id']];
+            if (isset($reply['uid'])) $byTrade[$reply['uid']] = [(int)$t['from_user'], (int)$t['id']];
+        } elseif ($t['status'] === 'open' && isset($offer['uid'])) $escrow[$offer['uid']] = [(int)$t['from_user'], (int)$t['id']];
+    }
+    foreach ($escrow as $uid => [$u, $tid]) set_owner($pdo, (string)$uid, $u, 'escrow', $tid, 'migrate');
+    foreach ($holders as $uid => $hs) {
+        $uid = (string)$uid;
+        if (isset($escrow[$uid])) continue;
+        if (isset($byTrade[$uid])) { set_owner($pdo, $uid, $byTrade[$uid][0], 'held', $byTrade[$uid][1], 'migrate'); continue; }
+        if (count($hs) === 1) { set_owner($pdo, $uid, (int)array_key_first($hs), 'held', null, 'migrate'); continue; }
+        set_owner($pdo, $uid, null, 'contested', null, 'contested');
+        foreach (array_keys($hs) as $u) quarantine($pdo, (int)$u, $mons[$uid][$u], 'contested');
+    }
+    $pdo->exec("INSERT OR REPLACE INTO meta (k, v) VALUES ('ownership', '1')");
+    $pdo->exec('COMMIT');
+}
+// Idempotens: samme nøkkel fra samme bruker gir samme svar (dobbeltklikk, nettfeil og nytt forsøk)
+function idem_key(): ?string {
+    $k = (string)param('idem', '');
+    return preg_match('/^[A-Za-z0-9_-]{8,64}$/', $k) ? $k : null;
+}
+function idem_replay(int $user): void {
+    $k = idem_key();
+    if (!$k) return;
+    $q = db()->prepare('SELECT response FROM idem WHERE user_id = ? AND k = ?');
+    $q->execute([$user, $k]);
+    $r = $q->fetchColumn();
+    if ($r !== false) { if (db()->inTransaction()) db()->rollBack(); out(json_decode($r, true) + ['replayed' => true]); }
+}
+function idem_store(int $user, array $resp): void {
+    $k = idem_key();
+    if (!$k) return;
+    db()->prepare('INSERT OR REPLACE INTO idem (user_id, k, response, created) VALUES (?, ?, ?, ?)')->execute([$user, $k, json_encode($resp, JSON_UNESCAPED_UNICODE), time()]);
+    db()->prepare('DELETE FROM idem WHERE created < ?')->execute([time() - 7 * 86400]);
+}
+
+// ---------- Kontoer og økter (V8 A3) ----------
+// Hver innlogging får en egen økt, så flere enheter kan være pålogget samtidig. Bare en hash av tokenet lagres.
+// Gamle tokens i users.token godtas én gang til og flyttes inn som økt.
+const MAX_SESSIONS = 8;
+const SESSION_DAYS = 120;
+const MIN_PASSWORD = 8;
+function token_hash(string $t): string { return hash('sha256', $t); }
+function new_session(int $uid): string {
+    $token = bin2hex(random_bytes(24));
+    $pdo = db();
+    $pdo->prepare('INSERT INTO sessions (token_hash, user_id, created, last_used) VALUES (?, ?, ?, ?)')->execute([token_hash($token), $uid, time(), time()]);
+    // Eldste økter ut når det blir for mange (glemte enheter)
+    $pdo->prepare('DELETE FROM sessions WHERE user_id = ? AND token_hash NOT IN (SELECT token_hash FROM sessions WHERE user_id = ? ORDER BY last_used DESC LIMIT ' . MAX_SESSIONS . ')')->execute([$uid, $uid]);
+    return $token;
+}
 function auth(): array {
-    $t = param('token');
-    if (!$t) fail('Ikke innlogget', 401);
-    $s = db()->prepare('SELECT id, username FROM users WHERE token = ?');
+    $t = (string)param('token', '');
+    if ($t === '' || strlen($t) > 128) fail('Ikke innlogget', 401);
+    $pdo = db();
+    $s = $pdo->prepare('SELECT u.id, u.username, s.last_used FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?');
+    $s->execute([token_hash($t)]);
+    $u = $s->fetch();
+    if ($u) {
+        if ((int)$u['last_used'] < time() - SESSION_DAYS * 86400) { $pdo->prepare('DELETE FROM sessions WHERE token_hash = ?')->execute([token_hash($t)]); fail('Innloggingen har utløpt – logg inn på nytt', 401); }
+        if ((int)$u['last_used'] < time() - 300) $pdo->prepare('UPDATE sessions SET last_used = ? WHERE token_hash = ?')->execute([time(), token_hash($t)]);
+        return ['id' => $u['id'], 'username' => $u['username']];
+    }
+    // Token fra før øktene: godta og flytt over (slettes fra users)
+    $s = $pdo->prepare('SELECT id, username FROM users WHERE token = ?');
     $s->execute([$t]);
     $u = $s->fetch();
     if (!$u) fail('Ugyldig token – logg inn på nytt', 401);
+    $pdo->prepare('INSERT OR IGNORE INTO sessions (token_hash, user_id, created, last_used) VALUES (?, ?, ?, ?)')->execute([token_hash($t), $u['id'], time(), time()]);
+    $pdo->prepare('UPDATE users SET token = NULL WHERE id = ?')->execute([$u['id']]);
     return $u;
+}
+// Enkel ratebegrensning per IP (hashet, lagres maks et døgn)
+function client_key(string $what): string { return $what . ':' . hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . '|siving-mon'); }
+function rate_limit(string $k, int $max, int $seconds, string $msg): void {
+    $pdo = db();
+    $pdo->prepare('DELETE FROM auth_attempts WHERE at < ?')->execute([time() - 86400]);
+    $q = $pdo->prepare('SELECT COUNT(*) FROM auth_attempts WHERE k = ? AND at > ?');
+    $q->execute([$k, time() - $seconds]);
+    if ((int)$q->fetchColumn() >= $max) fail($msg, 429);
+}
+function note_attempt(string $k): void { db()->prepare('INSERT INTO auth_attempts (k, at) VALUES (?, ?)')->execute([$k, time()]); }
+function weak_password(string $p, string $user): ?string {
+    if (mb_strlen($p) < MIN_PASSWORD) return 'Passordet må ha minst ' . MIN_PASSWORD . ' tegn';
+    $low = mb_strtolower($p);
+    if ($low === mb_strtolower($user) || in_array($low, ['passord1', 'password', 'password1', '12345678', '123456789', 'qwertyui', 'sivingmon', 'trondheim', 'gloshaugen'], true)) return 'Velg et passord som er vanskeligere å gjette';
+    if (count(array_unique(preg_split('//u', $low, -1, PREG_SPLIT_NO_EMPTY))) < 4) return 'Passordet har for få forskjellige tegn';
+    return null;
 }
 
 // ---------- Lagringsfiler (save-JSON) ----------
@@ -289,6 +508,14 @@ function active_duel_of(int $uid): ?array {
     return $q->fetch() ?: null;
 }
 // Gyldig handling i en kamp: {t: move|switch|replace|wait|forfeit, i: 0–5}
+// Kampreglenes hash (klienten regner den ut av typer, angrep, arter, evner og kamp-hooks) og protokollversjon
+function duel_version(): array {
+    $rules = (string)param('rules', '');
+    if (!preg_match('/^[0-9a-f]{8,64}$/', $rules)) fail('Oppdater siden for å kjempe: spillet ditt er for gammelt.', 409);
+    $proto = (int)param('proto', 0);
+    if ($proto < 1) fail('Oppdater siden for å kjempe: spillet ditt er for gammelt.', 409);
+    return [$rules, $proto];
+}
 function clean_act($raw): array {
     $a = json_decode((string)$raw, true);
     if (!is_array($a) || !in_array($a['t'] ?? '', ['move', 'switch', 'replace', 'wait', 'forfeit'], true)) fail('Ugyldig handling');
@@ -310,23 +537,49 @@ case 'register': {
     if ($invite !== '' && !hash_equals($invite, (string)param('invite', ''))) fail('Feil invitasjonskode', 403);
     if ((int)db()->query('SELECT COUNT(*) FROM users')->fetchColumn() >= MAX_USERS) fail('Maks antall brukere er nådd', 403);
     if (!preg_match('/^[\p{L}0-9_\-]{2,20}$/u', $user)) fail('Brukernavn: 2–20 tegn, bokstaver/tall/_/-');
-    if (strlen($pass) < 4) fail('Passordet må ha minst 4 tegn');
-    $token = bin2hex(random_bytes(24));
+    if ($why = weak_password($pass, $user)) fail($why);
+    rate_limit(client_key('register'), 20, 3600, 'For mange nye kontoer herfra. Prøv igjen senere.');
     try {
-        db()->prepare('INSERT INTO users (username, pass_hash, token, created) VALUES (?, ?, ?, ?)')
-            ->execute([$user, password_hash($pass, PASSWORD_DEFAULT), $token, time()]);
+        db()->prepare('INSERT INTO users (username, pass_hash, token, created) VALUES (?, ?, NULL, ?)')
+            ->execute([$user, password_hash($pass, PASSWORD_DEFAULT), time()]);
     } catch (PDOException $e) { fail('Brukernavnet er tatt'); }
-    out(['token' => $token, 'username' => $user]);
+    $newId = (int)db()->lastInsertId();
+    note_attempt(client_key('register'));
+    out(['token' => new_session($newId), 'username' => $user]);
 }
 
 case 'login': {
+    $name = trim((string)param('username', ''));
+    $kIp = client_key('login'); $kUser = 'login-user:' . hash('sha256', mb_strtolower($name));
+    rate_limit($kIp, 20, 600, 'For mange innloggingsforsøk. Vent litt og prøv igjen.');
+    rate_limit($kUser, 8, 600, 'For mange feil passord for denne brukeren. Vent ti minutter.');
     $s = db()->prepare('SELECT id, username, pass_hash FROM users WHERE username = ?');
-    $s->execute([trim((string)param('username', ''))]);
+    $s->execute([$name]);
     $u = $s->fetch();
-    if (!$u || !password_verify((string)param('password', ''), $u['pass_hash'])) fail('Feil brukernavn eller passord', 401);
-    $token = bin2hex(random_bytes(24));
-    db()->prepare('UPDATE users SET token = ? WHERE id = ?')->execute([$token, $u['id']]);
-    out(['token' => $token, 'username' => $u['username']]);
+    if (!$u || !password_verify((string)param('password', ''), $u['pass_hash'])) { note_attempt($kIp); note_attempt($kUser); fail('Feil brukernavn eller passord', 401); }
+    if (password_needs_rehash($u['pass_hash'], PASSWORD_DEFAULT)) db()->prepare('UPDATE users SET pass_hash = ? WHERE id = ?')->execute([password_hash((string)param('password', ''), PASSWORD_DEFAULT), $u['id']]);
+    out(['token' => new_session((int)$u['id']), 'username' => $u['username']]);
+}
+
+case 'logout': {
+    // Logger ut denne enheten. all=1 logger ut alle enheter (f.eks. etter et mistet passord).
+    $u = auth();
+    if (param('all')) db()->prepare('DELETE FROM sessions WHERE user_id = ?')->execute([$u['id']]);
+    else db()->prepare('DELETE FROM sessions WHERE token_hash = ?')->execute([token_hash((string)param('token', ''))]);
+    out(['ok' => true]);
+}
+
+case 'password': {
+    // Bytt passord: alle andre økter logges ut
+    $u = auth();
+    $q = db()->prepare('SELECT pass_hash FROM users WHERE id = ?');
+    $q->execute([$u['id']]);
+    if (!password_verify((string)param('old', ''), (string)$q->fetchColumn())) fail('Feil nåværende passord', 403);
+    $new = (string)param('new', '');
+    if ($why = weak_password($new, $u['username'])) fail($why);
+    db()->prepare('UPDATE users SET pass_hash = ?, token = NULL WHERE id = ?')->execute([password_hash($new, PASSWORD_DEFAULT), $u['id']]);
+    db()->prepare('DELETE FROM sessions WHERE user_id = ? AND token_hash <> ?')->execute([$u['id'], token_hash((string)param('token', ''))]);
+    out(['ok' => true]);
 }
 
 case 'load': {
@@ -349,9 +602,11 @@ case 'save': {
         db()->exec('ROLLBACK');
         out(['error' => 'Serveren har en nyere lagring (bytte?). Last inn på nytt.', 'conflict' => true], 409);
     }
+    $rep = enforce_save((int)$u['id'], $save);
     $rev = write_save($u['id'], $save);
     db()->exec('COMMIT');
-    out(['rev' => $rev]);
+    // Hvis lagringen måtte ryddes (gamle kopier av byttede monstre, dubletter), får klienten den rensede versjonen tilbake
+    out(changed($rep) ? ['rev' => $rev, 'save' => $save, 'removed' => $rep['removed']] : ['rev' => $rev]);
 }
 
 case 'leaderboard': {
@@ -513,9 +768,13 @@ case 'trade_create': {
     // Monsteret tas ut av lagringen din og legges i "deponi" til noen godtar eller du trekker tilbudet.
     $u = auth();
     db()->exec('BEGIN IMMEDIATE');
+    idem_replay((int)$u['id']);
     $cur = load_save($u['id']) ?? fail('Lagre spillet først');
     if ((int)param('rev', -1) !== $cur['rev']) { db()->exec('ROLLBACK'); out(['error' => 'Lagre/last inn på nytt først', 'conflict' => true], 409); }
     $save = $cur['save'];
+    enforce_save((int)$u['id'], $save);
+    $own = owner_row((string)param('mon', ''));
+    if ($own && $own['state'] === 'contested') fail('Dette monsteret venter på avklaring av eierskap og kan ikke byttes ennå');
     $mon = take_mon($save, (string)param('mon', '')) ?? fail('Fant ikke monsteret');
     if (count($save['party']) === 0) fail('Du kan ikke bytte bort ditt siste monster på laget');
     $to = trim((string)param('to', ''));
@@ -523,15 +782,19 @@ case 'trade_create': {
     if ($target === (int)$u['id']) fail('Du kan ikke bytte med deg selv');
     db()->prepare('INSERT INTO trades (from_user, offer_mon, want, created, target) VALUES (?, ?, ?, ?, ?)')
         ->execute([$u['id'], json_encode($mon, JSON_UNESCAPED_UNICODE), mb_substr((string)param('want', ''), 0, 120), time(), $target]);
+    set_owner(db(), (string)$mon['uid'], (int)$u['id'], 'escrow', (int)db()->lastInsertId(), 'escrow', (int)$u['id']);
     $rev = write_save($u['id'], $save);
+    $resp = ['save' => $save, 'rev' => $rev];
+    idem_store((int)$u['id'], $resp);
     db()->exec('COMMIT');
-    out(['save' => $save, 'rev' => $rev]);
+    out($resp);
 }
 
 case 'trade_accept': {
     // Du gir ett av dine monstre og får tilbudet. Den andre får ditt monster inn i sin lagring med en gang.
     $u = auth();
     db()->exec('BEGIN IMMEDIATE');
+    idem_replay((int)$u['id']);
     $s = db()->prepare("SELECT * FROM trades WHERE id = ? AND status = 'open'");
     $s->execute([(int)param('id')]);
     $t = $s->fetch() ?: fail('Tilbudet finnes ikke lenger');
@@ -540,33 +803,49 @@ case 'trade_accept': {
     $cur = load_save($u['id']) ?? fail('Lagre spillet først');
     if ((int)param('rev', -1) !== $cur['rev']) { db()->exec('ROLLBACK'); out(['error' => 'Lagre/last inn på nytt først', 'conflict' => true], 409); }
     $mine = $cur['save'];
+    enforce_save((int)$u['id'], $mine);
+    $own = owner_row((string)param('mon', ''));
+    if ($own && $own['state'] === 'contested') fail('Dette monsteret venter på avklaring av eierskap og kan ikke byttes ennå');
     $reply = take_mon($mine, (string)param('mon', '')) ?? fail('Fant ikke monsteret ditt');
     $offer = json_decode($t['offer_mon'], true);
+    $esc = owner_row((string)($offer['uid'] ?? ''));
+    if ($esc && ($esc['state'] !== 'escrow' || (int)$esc['trade_id'] !== (int)$t['id'])) fail('Tilbudet er ikke gyldig lenger');
     $offer['traded'] = true; $reply['traded'] = true;
     $offer['friendship'] = 50; $reply['friendship'] = 50;   // ny eier: vennskapet starter på nytt (V7)
     give_mon($mine, $offer);
     $theirs = load_save((int)$t['from_user'])['save'];
     give_mon($theirs, $reply);
+    // Eierskapet flyttes i samme transaksjon som begge lagringene og byttet
+    set_owner(db(), (string)$offer['uid'], (int)$u['id'], 'held', (int)$t['id'], 'trade_in', (int)$t['from_user']);
+    set_owner(db(), (string)$reply['uid'], (int)$t['from_user'], 'held', (int)$t['id'], 'trade_in', (int)$u['id']);
     write_save((int)$t['from_user'], $theirs);
     $rev = write_save($u['id'], $mine);
     db()->prepare("UPDATE trades SET status = 'done', to_user = ?, reply_mon = ?, closed = ? WHERE id = ?")
         ->execute([$u['id'], json_encode($reply, JSON_UNESCAPED_UNICODE), time(), $t['id']]);
+    $resp = ['save' => $mine, 'rev' => $rev, 'tradeId' => (int)$t['id'], 'received' => (string)$offer['uid']];
+    idem_store((int)$u['id'], $resp);
     db()->exec('COMMIT');
-    out(['save' => $mine, 'rev' => $rev]);
+    out($resp);
 }
 
 case 'trade_cancel': {
     $u = auth();
     db()->exec('BEGIN IMMEDIATE');
+    idem_replay((int)$u['id']);
     $s = db()->prepare("SELECT * FROM trades WHERE id = ? AND status = 'open' AND from_user = ?");
     $s->execute([(int)param('id'), $u['id']]);
     $t = $s->fetch() ?: fail('Fant ikke tilbudet');
     $save = load_save($u['id'])['save'];
-    give_mon($save, json_decode($t['offer_mon'], true));
+    $offer = json_decode($t['offer_mon'], true);
+    set_owner(db(), (string)$offer['uid'], (int)$u['id'], 'held', (int)$t['id'], 'cancel', (int)$u['id']);
+    enforce_save((int)$u['id'], $save);
+    give_mon($save, $offer);
     $rev = write_save($u['id'], $save);
     db()->prepare("UPDATE trades SET status = 'cancelled', closed = ? WHERE id = ?")->execute([time(), $t['id']]);
+    $resp = ['save' => $save, 'rev' => $rev];
+    idem_store((int)$u['id'], $resp);
     db()->exec('COMMIT');
-    out(['save' => $save, 'rev' => $rev]);
+    out($resp);
 }
 
 case 'ping': {
@@ -616,9 +895,10 @@ case 'duel_challenge': {
     if (active_duel_of($to)) fail('Spilleren er opptatt i en annen kamp');
     $mine = load_save($me) ?? fail('Lagre spillet først');
     if (!count($mine['save']['party'] ?? [])) fail('Du har ingen på laget');
+    [$rules, $proto] = duel_version();
     db()->prepare("UPDATE duels SET status = 'cancelled', updated = ? WHERE p1 = ? AND status = 'pending'")->execute([time(), $me]);
-    db()->prepare('INSERT INTO duels (p1, p2, fair, team1, created, updated) VALUES (?, ?, ?, ?, ?, ?)')
-        ->execute([$me, $to, param('fair') ? 1 : 0, json_encode(team_of($mine['save']), JSON_UNESCAPED_UNICODE), time(), time()]);
+    db()->prepare('INSERT INTO duels (p1, p2, fair, team1, created, updated, rules, proto) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+        ->execute([$me, $to, param('fair') ? 1 : 0, json_encode(team_of($mine['save']), JSON_UNESCAPED_UNICODE), time(), time(), $rules, $proto]);
     out(['id' => (int)db()->lastInsertId()]);
 }
 
@@ -640,6 +920,13 @@ case 'duel_respond': {
         out(['ok' => true]);
     }
     if (active_duel_of($me)) { db()->exec('ROLLBACK'); fail('Du er allerede i en kamp'); }
+    // Begge må kjøre samme kampregler og protokoll, ellers kan de ende med ulikt resultat
+    [$rules, $proto] = duel_version();
+    if ($rules !== (string)$d['rules'] || $proto !== (int)$d['proto']) {
+        db()->prepare("UPDATE duels SET status = 'cancelled', updated = ? WHERE id = ?")->execute([time(), $d['id']]);
+        db()->exec('COMMIT');
+        out(['error' => 'Dere har ulike versjoner av spillet. Begge må laste inn siden på nytt før dere kan kjempe.', 'version' => true], 409);
+    }
     $mine = load_save($me);
     if (!$mine || !count($mine['save']['party'] ?? [])) { db()->exec('ROLLBACK'); fail('Lagre spillet først'); }
     db()->prepare("UPDATE duels SET status = 'active', team2 = ?, seed = ?, last1 = ?, last2 = ?, updated = ? WHERE id = ?")

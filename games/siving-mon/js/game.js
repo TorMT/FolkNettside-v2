@@ -79,43 +79,76 @@ const game = {
     save.rules = RULES_VERSION;
     return save;
   },
-  saveLocal() { try { localStorage.setItem(LOCAL_KEY, JSON.stringify({ save: this.save, rev: this.rev, user: this.username })); } catch (e) { /* privat modus */ } },
+  // base: siste serverversjon denne enheten har bekreftet (brukes til treveis sammenslåing). dirty: lokale endringer som ikke er synket.
+  saveLocal() { try { localStorage.setItem(LOCAL_KEY, JSON.stringify({ save: this.save, rev: this.rev, user: this.username, base: this.base || null, dirty: !!this.dirty })); } catch (e) { /* privat modus */ } },
   loadLocal() { try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || 'null'); } catch (e) { return null; } },
   autosave() {
     if (!this.save) return;
+    this.dirty = true; this.changeSeq = (this.changeSeq || 0) + 1;
     this.saveLocal();
     if (!Api.token) return;
     clearTimeout(this.syncTimer);
     this.syncTimer = setTimeout(() => this.syncServer().catch(e => toast(e.message)), 2500);
   },
+  // Serverversjonen normalisert som en lokal lagring, så sammenligninger ikke ser forskjeller som bare er format
+  asBase(save) { try { return save && save.v === SAVE_VERSION ? this.normalize(clone(save)) : null; } catch (e) { return null; } },
+  // Lagrer til serveren. Ved konflikt: hent serverens versjon, slå sammen treveis og prøv igjen (maks tre ganger).
+  // Bare én synk kjører om gangen; endringer underveis tas i neste runde.
   async syncServer() {
     if (!Api.token || !this.save) return;
     clearTimeout(this.syncTimer);
-    try {
-      const r = await Api.call('save', { save: this.save, rev: this.rev });
-      this.rev = r.rev; this.saveLocal();
-    } catch (e) {
-      if (!e.conflict) throw e;
-      // Serveren har en nyere versjon (typisk et gjennomført bytte). Slå sammen: union av monstre og dex.
-      const server = await Api.call('load');
-      const received = this.mergeFromServer(server.save);
-      this.rev = server.rev;
-      const r = await Api.call('save', { save: this.save, rev: this.rev });
-      this.rev = r.rev; this.saveLocal();
-      for (const m of received) toast(`Du mottok ${monName(m)} (lv ${m.level}) via bytte!`);
-    }
+    if (this.syncing) { this.syncAgain = true; return this.syncing; }
+    this.syncing = (async () => {
+      setSync('pending');
+      try {
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const sent = clone(this.save), seq = this.changeSeq || 0, changedDuring = () => (this.changeSeq || 0) !== seq;
+          try {
+            const r = await Api.call('save', { save: sent, rev: this.rev });
+            this.rev = r.rev;
+            if (r.save) { applyServerRemovals(r.removed); this.base = this.asBase(r.save); }
+            else this.base = this.asBase(sent);
+            this.dirty = changedDuring();
+            this.saveLocal(); setSync('ok');
+            return;
+          } catch (e) {
+            if (!e.conflict) throw e;
+            await this.pullAndMerge();
+          }
+        }
+        throw new Error('Lagringen endret seg på serveren flere ganger – prøv igjen.');
+      } catch (e) {
+        setSync(e.offline ? 'offline' : 'error', e.message);
+        throw e;
+      } finally {
+        this.syncing = null;
+        if (this.syncAgain) { this.syncAgain = false; if (this.dirty) setTimeout(() => this.syncServer().catch(() => {}), 50); }
+      }
+    })();
+    return this.syncing;
   },
-  mergeFromServer(server) {
-    if (!server || server.v !== SAVE_VERSION) return [];
-    const local = new Set([...this.save.party, ...this.save.box, ...((this.save.daycare && this.save.daycare.slots) || []).map(sl => sl.mon)].map(m => m.uid));   // monstre i campervanen er også dine
-    const received = [...(server.party || []), ...(server.box || [])].filter(m => !local.has(m.uid)).map(m => migrateMon(m, server.rules)).filter(Boolean);
-    for (const m of received) this.addMon(m, true);
-    if (server.rules === RULES_VERSION) for (const k of ['seen', 'caught']) this.save.dex[k] = [...new Set([...this.save.dex[k], ...(server.dex?.[k] || [])])];
-    return received;
+  // Henter serverens lagring og slår den sammen med den lokale (treveis mot base). Brukes ved konflikt og innlasting.
+  async pullAndMerge() {
+    const server = await Api.call('load');
+    if (!server.save || server.save.v !== SAVE_VERSION) { this.rev = server.rev; return; }
+    this.mergeWith(server.save, server.rev);
+  },
+  mergeWith(serverSave, rev) {
+    const srv = this.asBase(serverSave);
+    const m = mergeSaves(this.base, this.save, srv);
+    if (m.conflicts.length) {
+      backupPush('konflikt', { local: this.save, server: srv, base: this.base, conflicts: m.conflicts });
+      toast(`Lagringen var endret to steder (${m.conflicts.length} felt). Serverens versjon ble brukt der; begge er tatt vare på under Innstillinger → Sikkerhetskopier.`);
+    }
+    this.save = this.normalize(m.save); this.rev = rev; this.base = srv; this.dirty = true;
+    this.saveLocal(); syncWorldState();
+    for (const mon of m.received) toast(`Du mottok ${monName(mon)} (lv ${mon.level}) via bytte!`);
+    return m;
   },
   adoptServerSave(save, rev) {
     const keep = { map: this.save.map, x: this.save.x, y: this.save.y, dir: this.save.dir, respawn: this.save.respawn };
-    this.save = Object.assign(this.normalize(save), keep); this.rev = rev; this.saveLocal(); syncWorldState();
+    this.save = Object.assign(this.normalize(save), keep); this.rev = rev; this.base = this.asBase(save); this.dirty = false;
+    this.saveLocal(); syncWorldState();
   },
   addMon(mon, silent) {
     initFriend(mon);
@@ -320,7 +353,7 @@ async function startMenu() {
     };
     body.querySelector('form')?.addEventListener('submit', e => { e.preventDefault(); auth('login'); });
     body.querySelector('[data-a=register]')?.addEventListener('click', () => auth('register'));
-    body.querySelector('[data-a=logout]')?.addEventListener('click', () => { logout(); close('restart'); });
+    body.querySelector('[data-a=logout]')?.addEventListener('click', () => { logout(true); close('restart'); });
     body.querySelector('[data-a=play]').onclick = () => close('play');
     body.querySelector('[data-a=new]')?.addEventListener('click', () => { if (confirm('Starte et helt nytt spill? Lokal lagring i denne nettleseren blir overskrevet.')) close('new'); });
   });
@@ -328,7 +361,10 @@ async function startMenu() {
   if (choice === 'restart' || choice === null) return startMenu();
   await loadGame(choice);
 }
-function logout() { Api.token = null; game.username = null; localStorage.removeItem(SESSION_KEY); Net.stop(); }
+function logout(remote) {
+  if (remote && Api.token) Api.call('logout').catch(() => {});   // tilbakekaller økten på serveren
+  Api.token = null; game.username = null; localStorage.removeItem(SESSION_KEY); Net.stop();
+}
 
 async function loadGame(choice) {
   const local = game.loadLocal();
@@ -337,14 +373,22 @@ async function loadGame(choice) {
     try {
       const r = await Api.call('load');
       game.rev = r.rev;
+      game.base = game.asBase(r.save);
       if (choice !== 'new') {
-        if (r.save && r.save.v === SAVE_VERSION) save = r.save;
-        else if (local?.save && (!local.user || local.user === game.username)) save = local.save;
+        const mine = local?.save && local.save.v === SAVE_VERSION && (!local.user || local.user === game.username);
+        if (r.save && r.save.v === SAVE_VERSION && mine && local.dirty && local.base) {
+          // Ulagrede endringer fra denne enheten (f.eks. spilt uten nett): slå sammen med serverens versjon
+          game.save = game.normalize(local.save); game.base = local.base;
+          game.mergeWith(r.save, r.rev);
+          save = game.save;
+        } else if (r.save && r.save.v === SAVE_VERSION) save = r.save;
+        else if (mine) save = local.save;
       }
     } catch (e) {
       if (e.status === 401) { logout(); toast('Innloggingen har utløpt.'); return startMenu(); }
-      toast('Fikk ikke kontakt med serveren – spiller lokalt.');
-      if (choice !== 'new') save = local?.save || null;
+      toast('Fikk ikke kontakt med serveren – spiller lokalt. Endringene synkes når nettet er tilbake.');
+      if (choice !== 'new') { save = local?.save || null; game.rev = local?.rev || 0; game.base = local?.base || null; }
+      game.dirty = !!(local && local.dirty);
     }
   } else if (choice !== 'new') { save = local?.save || null; game.rev = local?.rev || 0; }
   if (save && save.v !== SAVE_VERSION) save = null; // v1-lagringer kan ikke spilles videre (artene er nye)
@@ -420,6 +464,7 @@ function loop(now) {
     if (fv && a && p < 1 && follower.prev) { fv.ox = (follower.prev[0] - fv.x) * (1 - p) * TILE; fv.oy = (follower.prev[1] - fv.y) * (1 - p) * TILE; }
     idleNpcs(curMap(), now);
     if (typeof v8Tick === 'function') v8Tick();
+    if (typeof safetyTick === 'function') safetyTick(now);
     drawWorld(wctx, curMap(), { x: game.save.x, y: game.save.y, ox, oy, dir: game.save.dir, color: game.save.color,  skinId: game.save.skinId, lvl: game.save.lvl || 0, follower: fv, moving: (a && p < 1) || (now - game.lastStep < STEP_MS + 40 && game.held.size > 0), cycling: !!game.save.cycling });
   } else { wctx.fillStyle = '#0c4a6e'; wctx.fillRect(0, 0, canvas.width, canvas.height); }
   requestAnimationFrame(loop);
@@ -847,6 +892,7 @@ async function openMenu() {
       ['net', '🌐', 'Flerspiller', online ? `<span data-online-count>${Net.state ? Net.state.online.length : ''}</span> pålogget` : 'Krever innlogging', !online],
       ['wardrobe', '👕', 'Garderobe', SKINS[s.skinId]?.name || ''],
       ['ach', '🏆', 'Prestasjoner', `${nAch}/${Object.keys(ACHIEVEMENTS).length}`],
+      ...(typeof isStranded === 'function' && isStranded() ? [['safe', '🧭', 'Tilbake til trygt sted', esc(safePlaceName())]] : []),
       ['map', '🗺️', 'Kart', s.flags.bus ? 'Hele byen + buss' : 'Hele byen'],
       ['sound', '⚙️', 'Innstillinger', Settings.cfg.muted ? 'Lyd av' : 'Lyd, tekst, løping'],
       ['save', '💾', 'Lagre', online ? 'Server + lokalt' : 'I nettleseren'],
@@ -858,7 +904,7 @@ async function openMenu() {
       paintSkins(body); Net.badge();
       body.querySelectorAll('[data-k]').forEach(b => b.onclick = () => close(b.dataset.k));
     }, { size: 'menu' });
-    const run = { party: partyPanel, dex: dexPanel, bag: bagPanel, card: profilePanel, net: () => multiplayerHub(), wardrobe: wardrobePanel, ach: achievementsPanel, bus: busPanel, map: () => mapPanel(false), sound: settingsPanel, save: () => saveNow() };
+    const run = { party: partyPanel, dex: dexPanel, bag: bagPanel, card: profilePanel, net: () => multiplayerHub(), wardrobe: wardrobePanel, ach: achievementsPanel, bus: busPanel, map: () => mapPanel(false), safe: () => returnToSafety(), sound: settingsPanel, save: () => saveNow() };
     if (pick === 'home') { await saveNow(true); Net.stop(); game.save = null; Sound.music('tittel'); return startMenu(); }
     if (run[pick]) await run[pick]();
   } finally { if (game.save) game.busy = false; }
@@ -1107,7 +1153,8 @@ function worldMapImage() {
 function mapPanel(busMode) {
   const s = game.save, m = getMap(OW), S = 4, canBus = !!s.flags.bus;
   const nameOf = r => (typeof REGION_NAMES !== 'undefined' && REGION_NAMES[r]) || BUS_STOPS[r]?.name || r;
-  const stopOk = r => canBus && s.visited.includes(r) && (!BUS_STOPS[r].cond || BUS_STOPS[r].cond(s));
+  // Bussen omgår aldri regionlåsene (gamle lagringer kan ha besøkt et område før låsene fantes)
+  const stopOk = r => canBus && s.visited.includes(r) && !(typeof REGION_LOCK !== 'undefined' && REGION_LOCK[r] && s.medals.length < REGION_LOCK[r][0]) && (!BUS_STOPS[r].cond || BUS_STOPS[r].cond(s));
   // Hvor står spilleren? Inne i et bygg: ved RAPIDO-en/inngangen til området bygget hører til.
   const here = s.map === OW ? [s.x, s.y] : (() => { const r = getMap(s.map).region, a = m.anchors['rapido_' + r] || m.anchors[r]; return a ? [a.x, a.y] : null; })();
   return UI.panel(busMode ? 'Buss' : 'Kart', (body, close) => {

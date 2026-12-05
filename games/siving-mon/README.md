@@ -50,8 +50,10 @@ NTH-Titan lv 78, Hall of Fame, rulletekst) og til slutt Eksamenshuset på Sluppe
 karakter A–E). Postgame: Masteroppgaven (legendariske), Kontinuasjonssesongen (rematch lv 75–90), Bedriftsligaen
 (lv 85–100), Titanens prøve og Samfundet-cupen.
 
-Feltangrep krever medaljen **og** et monster av riktig type i laget; de bruker ingen angrepsplass. Testene sjekker
-at hver type kan fanges før hinderet den trengs for.
+Feltangrep krever medaljen, feltmanualen **og** et kompatibelt monster i laget som har lært angrepet blant de fire aktive
+(se «Feltmanualer» under; PP 0 og besvimt bruker er lov). Testene sjekker at hver type kan fanges før hinderet den trengs for.
+Hvis laget endres slik at du står fast (f.eks. på vannet uten Fremdrift), vises «Tilbake til trygt sted» i menyen
+(`js/safety.js`): tilbake til siste RAPIDO/hybel, uten helbredelse. Bussen og Overstyring omgår aldri regionlåsene.
 
 ## Legge til innhold
 
@@ -173,6 +175,30 @@ forteller av og til hvor du bør gå videre (`veiHint()`), sørover over sundet 
   - Scenen lagres som `flags.v8_tisk_scene` (`pending`, så `done`) og gjenopptas etter omlasting.
   - Gamle lagringer med TISK blir medlemmer uten at scenen vises i ettertid.
 - Dialogen er språkrevidert etter V8-pakken (`apply_dialogue_revisions.py`, 71 treff).
+
+## Lagring og bytte (V8 A1)
+- **Eierlogg på serveren** (`mon_owner`, `mon_events`): hvert monster (uid) har én eier. Bytter flytter eierskapet i samme transaksjon som begge lagringene.
+  - Hver `save` sjekkes mot loggen. Gamle kopier av monstre som er byttet bort eller ligger i et åpent tilbud, tas ut av lagringen, og klienten får beskjed (`removed`).
+  - Ukjente uid-er (offline-fangster) blir eid av den første som lagrer dem.
+- **Validering:** unik uid, art/level/angrep, maks 6 på laget (resten i boksen). Ingenting slettes: det som tas ut, kopieres til `quarantine`.
+- **Migrering:** eierloggen bygges én gang fra lagringer og byttelogg. Dubletter uten et bytte som avgjør dem, blir `contested`: de blir der de er, kan ikke byttes og ligger i karantene for manuell avklaring.
+- **Idempotens:** `trade_create`/`trade_accept`/`trade_cancel` tar en `idem`-nøkkel, så nytt forsøk eller dobbeltklikk gir samme svar.
+- **Klient** (`js/sync.js`):
+  - treveis sammenslåing mot siste bekreftede serverversjon (`base` i lokal lagring)
+  - penger, sekk og tellere slås sammen som endringer
+  - monstre slås sammen per uid
+  - ekte konflikter: serveren vinner, og begge versjonene havner under Innstillinger → Sikkerhetskopier
+  - nettfeil: «Ikke synkronisert» vises, med nytt forsøk hvert 30. sekund og når nettet er tilbake
+  - bytter lagrer lokale endringer først
+- **Tester:** `tests/test_sivingmon_owner_php.py` (PHP) og `tests/siving-mon-sync.test.mjs` (sammenslåing).
+
+## Kontoer og direkte kamper (V8 A3)
+- **Økter:** hver innlogging får sin egen økt (`sessions`), så flere enheter kan være pålogget samtidig.
+  - Bare SHA-256 av tokenet lagres. Økter utløper etter 120 dager uten bruk, og en konto har maks 8.
+  - `logout` logger ut denne enheten, `logout` med `all=1` logger ut alle. `password` bytter passord og logger ut de andre øktene (Innstillinger → Konto).
+- **Passord:** minst 8 tegn og ikke et av de vanligste. Eksisterende kontoer beholder passordet sitt.
+- **Ratebegrensning:** innlogging per IP (20 per 10 min) og per bruker (8 feil per 10 min), registrering per IP (20 per time).
+- **Direkte kamp:** klienten sender kampreglenes fingeravtrykk (`duelVersion()` i `net.js`: typer, angrep, arter, evner, holdegjenstander og kamp-hooks) og protokollversjon. Serveren avbryter utfordringen hvis de to ikke er like. Rangerte kamper er på level 50 uten vennskapsbonus og endrer ikke ekte HP/PP.
 
 ## Menyer, chat og spillere
 
