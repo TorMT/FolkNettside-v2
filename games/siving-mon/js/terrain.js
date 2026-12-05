@@ -593,6 +593,7 @@ function drawOverhead(ctx, m, camX, camY, t) {
 const PNG_PROPS = {
   v8_campervan: { src: 'assets/props/v8_campervan.png', w: 96, h: 64, frames: 1, scale: 2 },
   v8_dinner: { src: 'assets/props/v8_dinner.png', w: 32, h: 32, frames: 4, ms: 220, scale: 1 },
+  modellskip: { src: 'assets/props/modellskip.png', w: 32, h: 32, frames: 1, scale: 1 },   // slepetankmodellen i Båthuset
 };
 function drawProp(ctx, name, px, py, t) {
   if (name === 'none') return true;                         // usynlig, solid del av et større objekt

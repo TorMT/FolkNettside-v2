@@ -176,9 +176,9 @@ const V8D_RT = (() => {
     ['###########', '#S...1....#', '#.###..##.#', '#..2...#..#', '#.##.#.#3.#', '#....#.4..#', '#.##...##.#', '#.....5...#', '###########'],
     ['############', '#S..1..#...#', '#.##..#..2.#', '#.#.3....#.#', '#...##.#...#', '#.##4.....5#', '#....##.##.#', '#.6.......##', '############'],
   ];
-  function play(id) {
-    const g = GAMES[id];
-    if (!g) return Promise.resolve(null);
+  function play(id) { return GAMES[id] ? playGame(GAMES[id]) : Promise.resolve(null); }
+  function playGame(g) {
+    const id = g.id;
     return UI.panel(g.title, (body, close) => {
       let lvl = 0, mistakes = 0, collisions = 0;
       const finish = completed => {
@@ -553,6 +553,6 @@ const V8D_RT = (() => {
   const baseFish = fish;
   fish = async function (fromBag) { V8D_RT.fishing = true; try { return await baseFish(fromBag); } finally { V8D_RT.fishing = false; } };
 
-  const api = { interact, play, questStatus, anchorVisible, gateOk, emit, unlock, st, bossOpen, DECOR_SLOTS };
+  const api = { interact, play, playGame, questStatus, anchorVisible, gateOk, emit, unlock, st, bossOpen, DECOR_SLOTS };
   return api;
 })();

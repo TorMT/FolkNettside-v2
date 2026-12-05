@@ -446,7 +446,8 @@ interior('bathus', 'Båthuset', 'mannhullet', [
 ], m => ({
   '~': 'w',
   Q: (x, y) => { m.npc(x, y, { trainer: 'agent_man', dir: 'left', color: '#312e81', cond: S => !S.flag('beaten_agent_man') }); },
-  T: (x, y) => { m.thing(x, y, { talk: 'modellskip', color: '#f8fafc', glyph: '⛵' }); },
+  // Modellen står på et stativ og forsvinner fra rommet når du har tatt den med deg
+  T: (x, y) => { m.thing(x, y, { talk: 'modellskip', img: 'modellskip', cond: S => !S.flag('ship_found') }); },
 }), { exit: 'bathus' });
 
 // Hav-prøven: sluser. Spaken ved hver sluse tømmer den (vannet blir gangbart), men fyller den neste.
