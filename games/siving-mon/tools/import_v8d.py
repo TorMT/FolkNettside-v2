@@ -23,12 +23,13 @@ AREAS = {
     'laven': ('trondheim', 'laven'), 'ravnkloa': ('trondheim', 'solsiden'), 'sluppen': ('sluppen', None), 'dykk': ('dykk', None),
     'sluppen_inne': ('sluppen', None), 'munkholmen': ('munkholmen', None), 'skipslogen': ('skipslogen', None), 'bymarka': ('v9_bymarka', None), 'offshore': ('v9_offshore', None),
     'sit': ('trondheim', 'glos'), 'hovedbygningen_kjeller': ('hovedbygningen', None),
+    'moholt': ('trondheim', 'moholt'), 'magmakammer': ('v9_magmakammer', None), 'observatorium': ('v9_observatorium', None), 'kontrollrom': ('base5', None),
 }
 AREA_NAME = {'tyholttarnet': 'Tyholt', 'mannhullet': 'Mannhullet', 'hc': 'HC', 'smorekoppen': 'Smørekoppen', 'omega': 'Omega',
              'berg': 'Berg', 'aarhonen': 'Aarhønen', 'nabla': 'Nabla', 'abakus': 'Abakus', 'janus': 'Bakklandet', 'dragvoll': 'Dragvoll',
              'oya': 'Øya', 'samfundet': 'Samfundet', 'nidaros': 'Nidarosdomen', 'gloshaugen': 'Gløshaugen', 'laven': 'Låven',
              'ravnkloa': 'Ravnkloa', 'sluppen': 'Sluppen', 'munkholmen': 'Munkholmen', 'bymarka': 'Bymarka', 'offshore': 'Offshore',
-             'sit': 'Gløshaugen', 'skipslogen': 'Skipslogen', 'sluppen_inne': 'Sluppen', 'dykk': 'Under fjorden', 'hovedbygningen_kjeller': 'Hovedbygningen'}
+             'sit': 'Gløshaugen', 'moholt': 'Moholt', 'magmakammer': 'Magmakammeret', 'observatorium': 'Observatoriet', 'kontrollrom': 'Kontrollrommet', 'skipslogen': 'Skipslogen', 'sluppen_inne': 'Sluppen', 'dykk': 'Under fjorden', 'hovedbygningen_kjeller': 'Hovedbygningen'}
 # Hvem et innholdsanker er (navn i dialog og gangfigur). Gjester (nabla_tutor på Tyholt osv.) får samme navn der de står.
 PEOPLE = {
     'taakelur': ('Mannhullitt fra Tåkeluren', 'mannhullet_02'), 'kok_student': ('Førsteklassing med KOK', 'mannhullet_03'),
@@ -280,10 +281,29 @@ def main():
     for q in quests:
         if q['reward'].get('decor') and q['reward']['decor'] not in decor: sys.exit(f"ukjent dekor {q['reward']['decor']}")
 
+    # --- V14: inngangene til de fire grottene og stedene for sjeldne møter ---
+    v14 = {'dungeons': [], 'rares': []}
+    for did, area, name, field, medals in [('v14_isgrotta', 'moholt', 'Isgrotta', 'seile', 2), ('v14_skinnegruva', 'berg', 'Skinnegruva', 'sprenge', 5),
+                                           ('v14_reservoar', 'mannhullet', 'Vannreservoaret', 'seile', 1), ('v14_optikklab', 'nabla', 'Optikklaben', 'overstyring', 8)]:
+        key = f'{did}@{area}'
+        anchors[key] = {'kind': 'door', 'name': name, 'dungeon': did, 'field': field, 'medals': medals, 'area': area, 'map': AREAS[area][0], 'region': AREAS[area][1]}
+        v14['dungeons'].append({'id': did, 'name': name, 'at': key, 'field': field, 'medals': medals})
+    for rid, area, species, level, cond, thing, story in [
+        ('rare_midgardyp', 'mannhullet', 'Mannhullmonsteret', 60, {'weather': 'rain', 'medals': 6}, 'Sonarbøye', ['Sonaren piper i takt med regnet.', 'Noe stort beveger seg under brygga.']),
+        ('rare_sunnom', 'magmakammer', 'Solskinnsgnom', 58, {'flag': 'fossil_revived'}, 'Varm stein', ['Steinen gløder svakt, som om sola var her nede.', 'Fossilet du gjenopplivet, har visst en slektning.']),
+        ('rare_singulor', 'observatorium', 'Singulariteten', 70, {'weather': 'clear', 'period': 'night', 'medals': 8}, 'Teleskopet', ['Gjennom teleskopet ser du et punkt der lyset forsvinner.', 'Punktet ser tilbake.']),
+        ('rare_teslarva', 'omega', 'Teslamanet', 55, {'weather': 'thunder'}, 'Transformator', ['Transformatoren summer i takt med tordenværet.', 'Lynet slår ned rett ved siden av deg!']),
+        ('rare_rimdyr', 'bymarka', 'Isbjørnis', 52, {'weather': 'snow'}, 'Spor i snøen', ['Store poter i snøen. Sporene er ferske.', 'Noe hvitt reiser seg fra snøfonna.']),
+        ('rare_eksgast', 'kontrollrom', 'Eksamensgast', 65, {'flag': 'dragvoll_cleared'}, 'Glemte dokumenter', ['En bunke eksamensbesvarelser ingen har rettet.', 'Arkene reiser seg og danner en skikkelse.']),
+        ('rare_takebukk', 'tyholttarnet', 'Tåkelurven', 50, {'period': 'night', 'achievement': 'tisk'}, 'Tåkete hjørne', ['Tåka ligger tett rundt tårnet i natt.', 'BÆÆÆ! Noe svarer fra tåka.'])]:
+        key = f'{rid}@{area}'
+        anchors[key] = {'kind': 'thing', 'name': thing, 'color': '#334155', 'glyph': '✧', 'rare': rid, 'area': area, 'map': AREAS[area][0], 'region': AREAS[area][1]}
+        v14['rares'].append({'id': rid, 'at': key, 'species': species, 'level': level, 'cond': cond, 'story': story})
+
     for k, v in anchors.items(): v['id'] = k
     out = {'areas': {k: {'map': v[0], 'region': v[1], 'name': AREA_NAME[k]} for k, v in AREAS.items()},
            'quests': quests, 'anchors': anchors, 'games': games, 'guilds': guilds, 'trainers': trainers, 'bosses': bosses,
-           'achievements': ach, 'alias': alias, 'decor': decor}
+           'achievements': ach, 'alias': alias, 'decor': decor, 'v14': v14}
     js = ('// GENERERT av tools/import_v8d.py (V8 D og F: sideoppdrag, minispill, prestasjoner, dekor, undergrupper, ekstra trenere, postgame).\n'
           '// Ikke rediger for hånd. Plasseringer: js/data/v8d-places.js.\n'
           'const V8D = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')

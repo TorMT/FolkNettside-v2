@@ -57,3 +57,10 @@ test("V8D: prestasjoner kolliderer ikke med V6, aliasene peker på kanoniske, de
   for (const t of [...Object.values(V8D.trainers), ...V8D.bosses]) for (const [sp] of t.team) assert.ok(SPECIES[sp], `art ${sp}`);
   for (const b of V8D.bosses) assert.ok(V8D_PLACES[b.at], b.id);
 });
+
+test("V14: fire grotter og sju sjeldne møter har faste plasser, og de sjeldne artene finnes", () => {
+  assert.equal(V8D.v14.dungeons.length, 4); assert.equal(V8D.v14.rares.length, 7);
+  for (const d of V8D.v14.dungeons) assert.ok(V8D_PLACES[d.at], d.id);
+  const names = new Set(Object.values(SPECIES).map(s => s.name));
+  for (const r of V8D.v14.rares) { assert.ok(V8D_PLACES[r.at], r.id); assert.ok(names.has(r.species), r.species); }
+});

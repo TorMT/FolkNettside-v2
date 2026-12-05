@@ -557,6 +557,7 @@ function levelMove(m, s, nx, ny, dir) {
 async function doWarp(o) {
   const s = game.save;
   if (o.cond && !o.cond(stateHelpers(curMap()))) { if (o.locked) await UI.say(o.locked); s.y -= DIRV[s.dir][1]; s.x -= DIRV[s.dir][0]; return; }
+  if (o.need && !o.need()) { await UI.say(o.locked || 'Du kommer ikke inn her ennå.'); s.y -= DIRV[s.dir][1]; s.x -= DIRV[s.dir][0]; return; }   // synlig, men låst inngang (V14-grottene)
   if (o.event) { await runEvent(o.event, o); if (!o.to) { s.x -= DIRV[s.dir][0]; s.y -= DIRV[s.dir][1]; s.dir = 'down'; } game.autosave(); if (!o.to) return; }
   if (o.to && getMap(o.to).needsLight && !WORLD_STATE.abilities.has('lys')) {
     await useField('lys'); s.x -= DIRV[s.dir][0]; s.y -= DIRV[s.dir][1]; return;
