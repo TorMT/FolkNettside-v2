@@ -7,13 +7,13 @@
    speed=[1,2,3].includes(speed)?speed:1;
    const dur=Math.max(1,Number(meta.durationMs)||420), valid=(meta.hitAt||[]).filter(Number.isFinite).map(t=>clamp(t,0,dur)).sort((a,b)=>a-b);
    const hits=(ev.hits||[]).filter(n=>Number.isFinite(n)&&n>0), points=[];
-   const marker=i=>valid[i]??(valid.length?Math.min(dur,valid.at(-1)+i*80):dur*.5);
+   const marker=i=>valid[i]??(valid.length?Math.min(dur,valid[valid.length-1]+i*80):dur*.5);
    let dh=beforeD.hp;
    if(!ev.miss&&!ev.immune&&!ev.blocked){
      const amounts=hits.length?hits:beforeD.hp>afterD.hp?[beforeD.hp-afterD.hp]:[];
      amounts.forEach((n,i)=>{dh=Math.max(afterD.hp,dh-n);points.push({at:marker(i),side:'d',hp:dh,kind:'hit'});});
    }
-   const last=points.length?points.at(-1).at:marker(0);
+   const last=points.length?points[points.length-1].at:marker(0);
    // Status and non-damage state become visible with the actual effect, not on move announcement.
    points.push({at:last,side:'d',state:afterD,kind:'state'});
    points.push({at:Math.min(dur,last+(ev.recoil||ev.healed?100:0)),side:'a',state:afterA,kind:ev.recoil?'recoil':ev.healed?'heal':'state'});

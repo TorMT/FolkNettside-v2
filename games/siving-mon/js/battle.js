@@ -179,7 +179,9 @@ async function runBattle(opts) {
     ctx.fillStyle = v; ctx.fillRect(0, 0, cv.width, cv.height);
   }
   function drawMonAt(S, pos0, sideName, clip, t, hidden) {
-    if (hidden || !S) return; // V11: faint only after visual impact; authoritative HP may already be zero
+    // V11: skjul etter besvimelse, men først når den viste HP-en (ikke den beregnede) er 0, så monsteret står til treffet lander
+    const shownHp = S && S.v11Visual ? S.v11Visual.hp : S && S.c.hp;
+    if (hidden || !S || shownHp <= 0 && clip !== 'faint') return;
     // Innglidning de første 650 ms: fienden fra høyre, eget monster fra venstre
     const k = view.slideT0 && !reduced ? Math.min(1, (performance.now() - view.slideT0) / 650) : 1, ease = 1 - Math.pow(1 - k, 3);
     const pos = k < 1 ? { ...pos0, x: pos0.x + (sideName === 'front' ? 1 : -1) * (1 - ease) * 340 } : pos0;
