@@ -14,21 +14,21 @@ function nextGoal() {
   if (!f.barsling_complete) return 'Gå ut av hybelen. Barslingen venter rett utenfor.';
   if (!f.starter_chosen) return 'Gå til Marinteknisk senter ved siden av hybelen. Professoren skal vise dere havbassenget.';
   if (!f.mh_quest_done) return f.mh_quest_started ? 'Finn modellskipet. Båthuset ligger ved Tyholttårnet, øst for Mannhullet.' : 'Snakk med havbassengassistenten i Mannhullet – noe er galt med slepeforsøket.';
-  if (!b(1)) return 'Ta Havbassengprøven i Havbassenget i Mannhullet.';
+  if (!b(1)) return 'Ta Hav-prøven i Havbassenget i Mannhullet.';
   if (!f.hc_quest_done) return 'Lær Fremdrift-manualen til et Hav-monster (Lag → Angrep) og kryss kystruta sørover til HC. Snakk med labsjefen.';
   if (!b(2)) return 'Reaktormesteren venter i Hovedlaboratoriet i HC.';
   if (!f.sm_quest_done) return 'Lær Etsing til et Kjemi-monster og fjern avleiringen sør for HC. Hjelp Smørekoppen i Verkstedhallen.';
-  if (!b(3)) return 'Maskinmesterprøven i Maskinhallen i Smørekoppen.';
+  if (!b(3)) return 'Stål-prøven i Maskinhallen i Smørekoppen.';
   if (!f.om_quest_done) return 'Lær Moment til et Stål-monster og flytt blokkene sør for Smørekoppen. Omega har mistet strømmen – snakk med kontrollromsvakten.';
-  if (!b(4)) return 'Kraftprøven i Gamle Elektro på Omega.';
+  if (!b(4)) return 'Strøm-prøven i Gamle Elektro på Omega.';
   if (!f.be_quest_done) return 'Lær Induksjon (og Lys for gruva) til Strøm-monstre og gå vest for Omega. I Berg er to feltstudenter savnet i gruva.';
-  if (!b(5)) return 'Bergmannsprøven i Bergbygget.';
+  if (!b(5)) return 'Berg-prøven i Bergbygget.';
   if (!f.aar_bridge) return 'Lær Boring til et Berg-monster og gå vest for Berg. Broen i Aarhønen har kollapset – snakk med byggstudenten.';
-  if (!b(6)) return 'Konstruksjonsprøven i Trebyggeriet i Aarhønen.';
+  if (!b(6)) return 'Tre-prøven i Trebyggeriet i Aarhønen.';
   if (!f.na_quest_done) return 'Lær Konstruksjon til et Tre-monster og gå nord for Aarhønen. Forskeren i Nabla har funnet en anomali.';
-  if (!b(7)) return 'Det teoretiske problemet i Realfagbygget i Nabla.';
+  if (!b(7)) return 'Fysikk-prøven i Realfagbygget i Nabla.';
   if (!f.ab_quest_done) return 'Lær Gravitasjon til et Psykisk-monster og gå vest for Nabla. Abakus: snakk med nettverksstudenten om systemfeilen.';
-  if (!b(8)) return 'Debugging i Datasalen i Abakus.';
+  if (!b(8)) return 'Data-prøven i Datasalen i Abakus.';
   if (!f.dragvoll_cleared) return 'Dragvoll: lær Overstyring til et Data-monster, åpne den digitale porten ved biblioteket og stopp Team Dragvoll.';
   if (!f.league_cleared) return 'Gå til Stripa på Gløshaugen og videre til Siving-ligaen i Hovedbygningen.';
   if (!f.sluppen_unlocked) return 'Gå hjem til hybelen. Det har kommet en melding i Studentweb.';
@@ -133,7 +133,7 @@ E.fangsttutorial = async G => {
 };
 
 // =====================================================================
-// MANNHULLET – Det savnede modellskipet + Havbassengprøven
+// MANNHULLET – Det savnede modellskipet + Hav-prøven
 // =====================================================================
 E.mh_assistent = async G => {
   const q = SCENES.man_missing_ship;
@@ -142,7 +142,7 @@ E.mh_assistent = async G => {
     if (!G.has('modellskip')) return G.scene(q.active);
     G.take('modellskip'); G.give('adgangskort');
     await G.scene(q.retur); G.set('mh_quest_done'); G.xp(20); G.cv('Fant modellskipet til slepeforsøket');
-    await G.say('Havbassenget er åpnet. Havbassengprøven venter.');
+    await G.say('Havbassenget er åpnet. Hav-prøven venter.');
     return;
   }
   await G.scene(q.senere);
@@ -154,6 +154,107 @@ E.modellskip = async G => {
   await G.scene(q.skip);
   G.set('ship_found'); G.give('modellskip');
   await G.scene(['Du fikk Modellskipet!', 'Du fant også et adgangskort med et ukjent symbol.']);
+};
+// Spor etter modellskipet: folka på havna i Mannhullet vet hvor det ble av (lederen til Båthuset ved Tyholttårnet)
+const mhSpor = (flag, who, before, during, after) => async G => {
+  if (G.flag('mh_quest_started') && !G.flag('ship_found')) {
+    await G.scene(during.map(l => [who, l]));
+    if (once(G, flag)) {
+      const n = ['mh_spor_fyr', 'mh_spor_fisker', 'mh_spor_matros'].filter(f => G.flag(f)).length;
+      await G.say(n >= 3 ? 'Alle sporene peker samme vei: Båthuset ved Tyholttårnet, øst for Mannhullet.' : `Spor ${n} av 3 om modellskipet. Spør flere på havna.`);
+    }
+    return;
+  }
+  await G.scene((G.flag('mh_quest_done') ? after : before).map(l => [who, l]));
+};
+E.mh_spor_fyr = mhSpor('mh_spor_fyr', 'Fyrvokter', ['Fyret står her for at modellskipene skal finne hjem. Og studentene.'],
+  ['I går kveld så jeg lys i Båthuset ved Tyholttårnet. Det er aldri lys der. Ikke engang når det er folk der.'], ['Modellskipet kom hjem. Fyret har gjort jobben sin.']);
+E.mh_spor_fisker = mhSpor('mh_spor_fisker', 'Fisker', ['Jeg har fisket her i tretti år. Aldri fått noe som ikke svarte.'],
+  ['Noen i svart hettegenser bar en stor kasse langs kaia i natt.', 'De gikk østover, mot Tyholt. Kassa sa «skjør» på tre språk.'], ['Skipet er tilbake? Da kan jeg fiske i fred. Eller i hvert fall i ro.']);
+E.mh_spor_matros = mhSpor('mh_spor_matros', 'Matros', ['Havnegata går rett til Tyholttårnet. Strandsti i sør, båt over fjorden når du kan Fremdrift.'],
+  ['En fyr spurte meg om veien til Båthuset i går. Han hadde et adgangskort med et rart symbol.', 'Havnegata går rett østover til Tyholttårnet. Båthuset er det lave huset ved siden av.'],
+  ['Havnegata går rett til Tyholttårnet. Strandsti i sør, båt over fjorden når du kan Fremdrift.']);
+
+// MBK har sunket motorbåten sin. For hundrede gang. Sideoppdrag så snart du kan Fremdrift (krysse vann).
+E.mbk_leder = async G => {
+  const who = 'MBK-leder', canSail = WORLD_STATE.abilities.has('seile');
+  if (G.flag('mbk_done')) return G.scene([[who, 'Båten flyter! Foreløpig. Vi har malt «101» på skroget, bare for å være forberedt.']]);
+  if (!G.flag('mbk_started')) {
+    await G.scene([[who, 'Hei! Vi er MBK. Vi har en motorbåt. Eller, vi HADDE en motorbåt.'], [who, 'Den sank i natt. Igjen. Det er hundrede gang. Vi har feiret det med kake.'],
+      [who, canSail ? 'Den ligger et sted ute i sundet mot HC. Se etter bobler! Du kan jo krysse vann med Fremdrift.' : 'Den ligger et sted ute i sundet mot HC. Kom tilbake når et Hav-monster på laget ditt kan Fremdrift, så kan du lete der ute.']]);
+    G.set('mbk_started'); return;
+  }
+  if (!G.flag('mbk_found')) return G.scene([[who, canSail ? 'Se etter bobler ute i sundet, mellom bryggene og HC.' : 'Du trenger Fremdrift for å komme ut på vannet. Den lærer du etter Hav-prøven.']]);
+  G.set('mbk_done'); G.give('monkapsel', 3); G.give('kaffe', 3); G.money(600);
+  await G.scene([[who, 'Du fant den! Vi har festet en bøye, så den kan heises opp i morgen. Og synke i overmorgen.'], 'Du fikk 3 Mon-kapsler, 3 kaffe og 600 kr!']);
+  G.cv('Fant MBK sin motorbåt (synk nr. 100)'); game.autosave();
+};
+E.mbk_vrak = async G => {
+  if (G.flag('mbk_found')) return G.say('En bøye med MBK-logo dupper over vraket. Båten venter på å bli heist opp. Igjen.');
+  if (!G.flag('mbk_started')) return G.say('Det stiger bobler fra bunnen. Noe stort ligger der nede.');
+  await G.say('Du ser ned i vannet. Der ligger en motorbåt med et klistremerke: «MBK – synk nr. 100».');
+  await G.say('Du knyter fast en bøye så MBK finner den igjen.');
+  G.set('mbk_found'); game.autosave();
+};
+
+// Fiskeren fra Molde: går Marin, elsker å snakke om fisk og Molde, vil selge bilen sin (han skal kjøpe en RAV4)
+// og tilbyr deg en fiskestang. Sier du nei, kan du snakke med ham igjen og si ja.
+E.molde_fisker = async G => {
+  const who = 'Fiskeren fra Molde';
+  if (G.flag('fiskestang_fatt')) {
+    const lines = ['Visste du at du ser 222 fjelltoppa fra Molde? I har tælt dem. To gonga.', 'RAV4-en kjem neste veke. Hybrid. Da kan i køyre heim te Molde og fiske på straum.',
+      'Bilen min e fortsatt te salgs, forresten. Han dreg litt te høgre, men det gjer i au.', 'Torsken i Molde e større. Det e berre sånn det e. Ikkje diskuter med mæ.',
+      'Har du fått nåkka på stanga? Det bit best rett før forelesning. Derfor e i aldri på forelesning.'];
+    return G.scene([[who, lines[Math.floor(Math.random() * lines.length)]]]);
+  }
+  if (!G.flag('molde_intro')) {
+    await G.scene([[who, 'Hei du! Går du Marin au? I går Marin. Beste linja. Ingen diskusjon.'],
+      [who, 'I e fra Molde, rosebyen! Der står du på kaia og dreg opp torsk så stor at han treng eigen parkeringsplass.']]);
+    await G.scene([[who, 'Apropos parkering: vil du kjøpe bilen min? I ska nemlig kjøpe mæ ein RAV4.']]);
+    const car = await G.choose('Kjøpe bilen hans?', ['Ja, gjerne!', 'Nei takk']);
+    await G.scene(car === 0 ? [[who, 'Du har ikkje lappen? Og ikkje pæng? Hm. Da får i vel prøve å selge han te ein Abakus-student.']]
+      : [[who, 'Synd. Han har berre 300 000 km på telleren, og alle rustflekkan e symmetriske.']]);
+    G.set('molde_intro');
+  } else await G.scene([[who, 'Fint fiskever i dag! I Molde e det alltid fint fiskever. Unntatt når det regne. Det regne alltid.']]);
+  await G.scene([[who, 'Hør her: i har ei ekstra fiskestang. Med ho kan du fiske fra kaia, og det bit dei same monstran som ute på sjøen.']]);
+  if (await G.yes('Ta imot fiskestangen?')) {
+    G.give('fiskestang'); G.set('fiskestang_fatt');
+    await G.say('Du fikk Fiskestang! Stå vendt mot vann og trykk Enter for å fiske (eller Sekk → Bruk).');
+    await G.scene([[who, 'Skitt fiske! Det seie vi i Molde. Det betyr lykke te.']]);
+    game.autosave();
+  } else await G.scene([[who, 'Ho står her om du ombestemme dæ. Berre kom og snakk med mæ igjen.']]);
+};
+
+// Maskinstudenten i Smørekoppen har bygget for mange sykler
+E.maskin_sykkel = async G => {
+  const who = 'Maskinstudent';
+  if (G.flag('sykkel_fatt')) {
+    const lines = ['Sykkelen har 21 gir. Jeg bruker to av dem. Resten er for syns skyld.', 'Hvis kjedet hopper av, er det et designvalg. Det kalles «manuell girkasse».',
+      'Neste prosjekt: en sykkel med CNC-fresede pedaler. Den blir tyngre enn en RAV4.'];
+    return G.scene([[who, lines[Math.floor(Math.random() * lines.length)]]]);
+  }
+  await G.scene([[who, 'Jeg har bygget sju sykler i år. Det er seks for mange for en hybel på fjorten kvadratmeter.'], [who, 'Vil du ha en? Den er sveiset av meg selv. Bremsene er nesten helt sikkert koblet til.']]);
+  if (await G.yes('Ta imot sykkelen?')) {
+    G.give('sykkel'); G.set('sykkel_fatt');
+    await G.say('Du fikk Sykkel! Trykk C (eller Sekk → Bruk) for å sette deg på eller gå av. Du sykler mye fortere enn du går.');
+    await G.scene([[who, 'Husk: høyre brems er foran. Eller venstre. Prøv deg fram på en plen.']]);
+    game.autosave();
+  } else await G.scene([[who, 'Greit. Den står her og tar plass hvis du ombestemmer deg.']]);
+};
+
+// Seilforeningen har mistet tre fendere i stormen (sideoppdrag i Mannhullet og på Tyholt-jordet)
+E.seil_fendere = async G => {
+  if (G.flag('fender_done')) return G.scene([['Seiler', 'Fenderne sitter som de skal. Båtene takker deg. På sin måte.']]);
+  if (!G.flag('fender_started')) {
+    await G.scene([['Seiler', 'Stormen i natt tok tre fendere fra seilforeningen. Uten dem skraper båtene mot brygga.'],
+      ['Seiler', 'Én drev inn på Tyholt-jordet, én ligger kanskje ytterst på kaia i nord, og én så jeg ved fiskemarkedet.'], ['Seiler', 'Finner du alle tre, skal du få noe for strevet.']]);
+    G.set('fender_started'); return;
+  }
+  const n = G.has('fender', 3) ? 3 : G.has('fender', 2) ? 2 : G.has('fender') ? 1 : 0;
+  if (n < 3) return G.scene([['Seiler', `Du har funnet ${n} av 3 fendere. Fortsett å lete!`]]);
+  G.take('fender', 3); G.set('fender_done'); G.give('monkapsel', 5); G.money(400);
+  await G.scene([['Seiler', 'Alle tre! Du er herved æresmatros i seilforeningen.'], 'Du fikk 5 Mon-kapsler og 400 kr!']);
+  G.cv('Reddet fenderne til seilforeningen'); game.autosave();
 };
 E.skipslogen_frivillig = async G => {
   await G.scene(D.skipslogen.repeat);
@@ -691,7 +792,7 @@ E.rival_moholt = async G => {
 };
 
 // =====================================================================
-// Kartkoblinger: intro til fagprøvene, områdeinnganger
+// Kartkoblinger: intro til prøvene, områdeinnganger
 // =====================================================================
 const TRIAL_MAPS = { havbasseng: 'man_trial', hc_lab: 'hc_trial', smor_gym: 'sm_trial', omega_gym: 'omega_trial', berg_gym: 'berg_trial', aar_gym: 'aar_trial', nabla_gym: 'nabla_trial', abakus_gym: 'abak_trial' };
 E.trial_intro = async G => {

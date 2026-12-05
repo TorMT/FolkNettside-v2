@@ -207,6 +207,21 @@ function regionAt(m, x, y) {
   const r = OW_REGIONS.find(([, rx, ry, w, h]) => x >= rx && x < rx + w && y >= ry && y < ry + h);
   return r ? r[0] : null;
 }
+// Sideområder åpner seg først når du har bestått nok prøver, så du ikke kommer lenger enn historien er kommet.
+// (Selve gym-linjen er sperret av feltangrepene: Fremdrift, Etsing, Moment ...)
+const REGION_LOCK = {
+  moholt: [1, 'En gjeng fadderbarn sperrer stien'], solsiden: [2, 'Havnevakten på Solsiden vinker deg tilbake'], bakklandet: [2, 'En sykkelbud stopper deg ved brua'],
+  stolavs: [3, 'En portvakt ved St. Olavs rister på hodet'], samfundet: [3, 'Dørvakten på Samfundet holder opp en hånd'], nidaros: [3, 'En kirketjener ved Nidarosdomen stopper deg'],
+  laven: [3, 'Dykkelederen på Låven vinker deg vekk fra brygga'], glos: [6, 'En vekter på Gløshaugen stopper deg'],
+};
+function regionLock(m, x, y) {
+  if (m.id !== OW) return null;
+  const r = regionAt(m, x, y), lock = REGION_LOCK[r], s = game.save;
+  if (!lock || s.medals.length >= lock[0] || regionAt(m, s.x, s.y) === r) return null;   // aldri stengt inne i et område du allerede står i
+  const next = TRAINERS['gym' + (s.medals.length + 1)];
+  return `${lock[1]}: «Her slipper du inn når du har bestått ${lock[0]} prøve${lock[0] > 1 ? 'r' : ''}. Du har ${s.medals.length}.» ` +
+    (next ? `Neste prøve: ${next.place}. (Spør fadderen eller se i studentbeviset hvis du står fast.)` : '');
+}
 async function maybeRandomEvent(region) {
   const s = game.save, f = s.flags;
   if (!region || !f.starter_chosen || !alive(s.party).length) return;
@@ -368,6 +383,7 @@ function bindInput() {
   });
   addEventListener('keyup', e => { const k = KEYMAP[e.key]; if (k) game.held.delete(k); if (e.key === 'Shift') game.run = false; });
   addEventListener('keydown', e => { if (e.key === 'Shift') game.run = true; });   // løp med Shift
+  addEventListener('keydown', e => { if ((e.key === 'c' || e.key === 'C') && game.save && !UI.active && !game.busy && !e.target.matches?.('input, textarea')) toggleBike(); });
   addEventListener('blur', () => { game.held.clear(); game.run = false; });
   document.querySelectorAll('[data-pad]').forEach(b => {
     const k = b.dataset.pad;
@@ -391,7 +407,7 @@ function loop(now) {
     if (game.lastTick && !document.hidden) game.save.playtime += Math.min(1000, now - game.lastTick);
     game.lastTick = now;
     const running = Settings.cfg.autoRun ? !game.run : game.run;
-    const stepMs = running ? RUN_MS : STEP_MS;
+    const stepMs = game.save.cycling ? BIKE_MS : running ? RUN_MS : STEP_MS;
     if (!game.busy && !UI.active && game.held.size && now - game.lastStep > stepMs) {
       game.lastStep = now;
       step([...game.held].pop());
@@ -402,7 +418,7 @@ function loop(now) {
     const fv = followerView();
     if (fv && a && p < 1 && follower.prev) { fv.ox = (follower.prev[0] - fv.x) * (1 - p) * TILE; fv.oy = (follower.prev[1] - fv.y) * (1 - p) * TILE; }
     idleNpcs(curMap(), now);
-    drawWorld(wctx, curMap(), { x: game.save.x, y: game.save.y, ox, oy, dir: game.save.dir, color: game.save.color,  skinId: game.save.skinId, lvl: game.save.lvl || 0, follower: fv, moving: (a && p < 1) || (now - game.lastStep < STEP_MS + 40 && game.held.size > 0) });
+    drawWorld(wctx, curMap(), { x: game.save.x, y: game.save.y, ox, oy, dir: game.save.dir, color: game.save.color,  skinId: game.save.skinId, lvl: game.save.lvl || 0, follower: fv, moving: (a && p < 1) || (now - game.lastStep < STEP_MS + 40 && game.held.size > 0), cycling: !!game.save.cycling });
   } else { wctx.fillStyle = '#0c4a6e'; wctx.fillRect(0, 0, canvas.width, canvas.height); }
   requestAnimationFrame(loop);
 }
@@ -424,15 +440,18 @@ async function step(dir) {
   // Nivåer (platåer, trapper, broer): sjekk om steget er lov på nivået du står på
   const lvlAfter = walkable(m, nx, ny) ? levelMove(m, s, nx, ny, dir) : 0;
   if (lvlAfter === null) return;
+  const locked = walkable(m, nx, ny) && regionLock(m, nx, ny);
+  if (locked) { game.held.clear(); await withBusy(() => UI.say(locked)); return; }
   if (!walkable(m, nx, ny)) {
     const o = objAt(m, nx, ny), ch = tileAt(m, nx, ny);
     if (o && o.type === 'gate' && o.text) { game.held.clear(); await withBusy(() => UI.say(o.text)); }
     else if (TILES[ch] && TILES[ch].field && !o) { game.held.clear(); await withBusy(() => useField(TILES[ch].field, nx, ny)); }
     return;
   }
+  if (s.cycling && WATER.has(tileAt(m, nx, ny))) s.cycling = false;
   const from = [s.x, s.y];
   s.lvl = lvlAfter;
-  game.anim = { dx, dy, t0: performance.now(), dur: (Settings.cfg.autoRun ? !game.run : game.run) ? RUN_MS : STEP_MS };   // glidende steg (tegnes i loop)
+  game.anim = { dx, dy, t0: performance.now(), dur: s.cycling ? BIKE_MS : (Settings.cfg.autoRun ? !game.run : game.run) ? RUN_MS : STEP_MS };   // glidende steg (tegnes i loop)
   s.x = nx; s.y = ny;
   if (s.skinId === 'tisk' || s.tiskProgress) tiskStep(from, [nx, ny]);
   followerStep(from, dir);
@@ -445,6 +464,7 @@ async function step(dir) {
     await withBusy(() => runEvent(o.id, o)); game.autosave(); return;
   }
   const reg = regionAt(m, nx, ny);
+  if (reg && !s.visited.includes(reg)) s.visited.push(reg);
   if (reg !== game.lastRegion) { const first = game.lastRegion === undefined; game.lastRegion = reg; Sound.area(); showArea(reg); if (!first) { await maybeRandomEvent(reg); if (UI.active) return; } }
   const seen = spottedBy(m, nx, ny);
   if (seen) {
@@ -483,6 +503,7 @@ async function doWarp(o) {
 async function warpTo(map, x, y, dir) {
   const s = game.save;
   await screenFade(1);
+  if (map !== OW) s.cycling = false;
   s.map = map; s.x = x; s.y = y; s.dir = dir || s.dir; s.lvl = tileAt(getMap(map), x, y) === 'h' ? 1 : 0;   // dør på et platå: du står oppe
   resetTisk();
   followerReset();
@@ -494,6 +515,7 @@ async function warpTo(map, x, y, dir) {
   syncWorldState();
   Sound.area();
   game.lastRegion = regionAt(m, x, y);
+  if (game.lastRegion && !s.visited.includes(game.lastRegion)) s.visited.push(game.lastRegion);
   screenFade(0);
   showArea(m.id === OW ? game.lastRegion : null, m.id === OW ? null : m.name);
   if (m.onEnter) await runEvent(m.onEnter);
@@ -548,6 +570,7 @@ async function interact() {
       case 'gate': if (o.text) return UI.say(o.text); return;
     }
     const ch = tileAt(m, x, y);
+    if (WATER.has(ch) && s.bag.fiskestang) return fish(false);
     if (TILES[ch] && TILES[ch].field) return useField(TILES[ch].field, x, y);
   });
 }
@@ -557,6 +580,7 @@ async function talk(t, o) {
   if (typeof t === 'string' && D[t]) { const d = D[t]; return sayLines((game.save.flags.league_cleared && d.postgame) || d.repeat || d.pre); }
   if (typeof t === 'function') return t(G, o);
   for (const line of [].concat(t)) await UI.say(line);
+  if (o && o.hint && Math.random() < 0.7) await UI.say(veiHint());
 }
 
 // Feltangrep på et hinder (pakkens V3-regler). x/y mangler for Lys (mørke grotter).
@@ -807,7 +831,7 @@ async function openMenu() {
       ['net', '🌐', 'Flerspiller', online ? `<span data-online-count>${Net.state ? Net.state.online.length : ''}</span> pålogget` : 'Krever innlogging', !online],
       ['wardrobe', '👕', 'Garderobe', SKINS[s.skinId]?.name || ''],
       ['ach', '🏆', 'Prestasjoner', `${nAch}/${Object.keys(ACHIEVEMENTS).length}`],
-      ['bus', '🚌', 'Buss', s.flags.bus ? 'Reis raskt' : 'Ikke låst opp', !s.flags.bus],
+      ['map', '🗺️', 'Kart', s.flags.bus ? 'Hele byen + buss' : 'Hele byen'],
       ['sound', '⚙️', 'Innstillinger', Settings.cfg.muted ? 'Lyd av' : 'Lyd, tekst, løping'],
       ['save', '💾', 'Lagre', online ? 'Server + lokalt' : 'I nettleseren'],
       ['home', '🏠', 'Hovedmeny', ''],
@@ -817,8 +841,8 @@ async function openMenu() {
         <div class="tiles menu">` + tiles.map(([k, ico, t, sub, off]) => `<button class="tile" data-k="${k}" ${off ? 'disabled' : ''}><span>${ico}</span><b>${t}${k === 'net' ? ' <span class="badge" data-net-badge hidden></span>' : ''}</b><small>${sub}</small></button>`).join('') + '</div>';
       paintSkins(body); Net.badge();
       body.querySelectorAll('[data-k]').forEach(b => b.onclick = () => close(b.dataset.k));
-    });
-    const run = { party: partyPanel, dex: dexPanel, bag: bagPanel, card: profilePanel, net: () => multiplayerHub(), wardrobe: wardrobePanel, ach: achievementsPanel, bus: busPanel, sound: settingsPanel, save: () => saveNow() };
+    }, { size: 'menu' });
+    const run = { party: partyPanel, dex: dexPanel, bag: bagPanel, card: profilePanel, net: () => multiplayerHub(), wardrobe: wardrobePanel, ach: achievementsPanel, bus: busPanel, map: () => mapPanel(false), sound: settingsPanel, save: () => saveNow() };
     if (pick === 'home') { await saveNow(true); Net.stop(); game.save = null; Sound.music('tittel'); return startMenu(); }
     if (run[pick]) await run[pick]();
   } finally { if (game.save) game.busy = false; }
@@ -925,7 +949,7 @@ function boxPanel() {
   });
 }
 function bagPanel() {
-  return UI.panel('Sekk', body => {
+  return UI.panel('Sekk', (body, close) => {
     const render = () => {
       const s = game.save;
       const groups = [['Fangst', ['ball']], ['Helbredelse', ['heal', 'cure', 'revive', 'pp']], ['Spesielt', ['levelup', 'fossil']], ['Feltmanualer', ['manual']], ['Nøkkelgjenstander', ['key', 'quest']]];
@@ -933,10 +957,14 @@ function bagPanel() {
         const list = Object.entries(ITEMS).filter(([k, it]) => s.bag[k] > 0 && kinds.includes(it.kind));
         if (!list.length) return '';
         return `<h3>${title}</h3>` + list.map(([k, it]) => `<div class="item"><div><b>${esc(it.name)}</b> × ${s.bag[k]}<br><small class="muted">${esc(it.info)}</small></div>
-          ${['heal', 'cure', 'revive', 'levelup', 'pp', 'manual'].includes(it.kind) ? `<button data-use="${k}">Bruk</button>` : ''}</div>`).join('');
+          ${['heal', 'cure', 'revive', 'levelup', 'pp', 'manual'].includes(it.kind) || it.use ? `<button data-use="${k}">Bruk</button>` : ''}</div>`).join('');
       }).join('') + (Object.keys(s.held).length ? '<h3>Holdegjenstander</h3>' + Object.entries(s.held).map(([k, n]) => `<div class="item"><div class="shop-name">${heldIcon(k, 28)}<div><b>${esc(heldName(k))}</b> × ${n}<br><small class="muted">${esc(HELD[k].description)}</small></div></div></div>`).join('')
         + '<p class="muted small">Gi en holdegjenstand til et monster under Lag → Gjenstand.</p>' : '') || '<p class="muted">Sekken er tom.</p>';
-      body.querySelectorAll('[data-use]').forEach(b => b.onclick = async () => { await useItemOutside(b.dataset.use); render(); });
+      body.querySelectorAll('[data-use]').forEach(b => b.onclick = async () => {
+        const k = b.dataset.use;
+        if (ITEMS[k].use) { close(); setTimeout(() => useItemOutside(k), 250); return; }   // fiske/sykle skjer ute i verden
+        await useItemOutside(k); render();
+      });
     };
     render();
   });
@@ -954,6 +982,8 @@ async function pickTarget(text, filter) {
 }
 async function useItemOutside(key) {
   const it = ITEMS[key], s = game.save;
+  if (it.use === 'fish') { if (game.busy) return; return withBusy(() => fish(true)); }
+  if (it.use === 'bike') return toggleBike();
   const say = t => { toast(t); return Promise.resolve(); };
   let m;
   if (it.kind === 'heal') { m = await pickTarget('Hvem?', x => x.hp > 0 && x.hp < maxHp(x)); if (!m) return toast('Ingen trenger det.'); m.hp = Math.min(maxHp(m), m.hp + it.hp); }
@@ -996,25 +1026,124 @@ function profilePanel() {
       ${s.dex.seen.length} sett · ${s.dex.caught.length} fanget · ${legends} legendariske · spilletid ${fmtTime(s.playtime)}
       ${s.sluppenGrade ? `<br>Sluppen: karakter <b>${s.sluppenGrade}</b>` : ''}</div>
       <h3>Linjemedaljer (${s.medals.length}/8)</h3>` +
-      (s.medals.length ? '<ul>' + s.medals.map(g => `<li>${esc(TRAINERS[g].medal)} <small class="muted">${esc(TRAINERS[g].place)}</small></li>`).join('') + '</ul>' : '<p class="muted">Ingen ennå. Første fagprøve er Havbassengprøven i Mannhullet.</p>') +
+      (s.medals.length ? '<ul>' + s.medals.map(g => `<li>${esc(TRAINERS[g].medal)} <small class="muted">${esc(TRAINERS[g].place)}</small></li>`).join('') + '</ul>' : '<p class="muted">Ingen ennå. Første prøve er Hav-prøven i Mannhullet.</p>') +
       '<h3>Feltangrep</h3>' + Object.entries(FIELD_MOVES).map(([id, f]) => {
         const has = s.medals.includes(f.medal), user = fieldUser(id), r = fieldCheck(id);
         const why = user ? 'Klar – ' + esc(monName(user)) : !has ? 'Krever ' + esc(TRAINERS[f.medal].medal)
           : r.reason === 'species' ? `Ingen i laget kan lære den (${f.types.map(t => TYPES[t].name).join('/')})` : 'Lær den til et monster (Lag → Angrep)';
         return `<div class="item"><div><b>${esc(f.name)}</b> ${typeBadges(f.types)}<br><small class="muted">${esc(f.info)} ${why}</small></div></div>`;
       }).join('') +
-      '<h3>CV</h3>' + (s.cv.length ? '<ul>' + s.cv.map(c => `<li>${esc(c)}</li>`).join('') + '</ul>' : '<p class="muted">Tom. Internships, verv og fagprøver havner her.</p>') +
+      '<h3>CV</h3>' + (s.cv.length ? '<ul>' + s.cv.map(c => `<li>${esc(c)}</li>`).join('') + '</ul>' : '<p class="muted">Tom. Internships, verv og prøver havner her.</p>') +
       (s.hallOfFame.length ? '<h3>Hall of Fame</h3>' + s.hallOfFame.map(h => `<p><small>${new Date(h.date).toLocaleDateString('no')} – ${esc(h.title)}</small><br>${h.team.map(t => esc(t)).join(', ')}</p>`).join('') : '');
   });
 }
-function busPanel() {
-  const s = game.save;
-  return UI.panel('Buss', (body, close) => {
-    const stops = Object.entries(BUS_STOPS).filter(([region]) => s.visited.includes(region) && (!BUS_STOPS[region].cond || BUS_STOPS[region].cond(s)));
-    body.innerHTML = '<p class="muted">Bussen går mellom steder du allerede har besøkt.</p>' +
-      stops.map(([r, b]) => `<p><button data-stop="${r}">${esc(b.name)}</button></p>`).join('');
-    body.querySelectorAll('[data-stop]').forEach(b => b.onclick = async () => { const st = BUS_STOPS[b.dataset.stop], a = getMap(st.map).anchors[st.at]; close(); await warpTo(st.map, a.x, a.y, 'down'); });
-  });
+// ---------- Fiskestang og sykkel ----------
+const WATER = new Set(['~', '*', 'w']);
+// Fisk i vannet du står vendt mot. Du møter de samme monstrene som i vannet der (sonen), ellers de fra havna.
+async function fish(fromBag) {
+  const s = game.save, m = curMap(), [dx, dy] = DIRV[s.dir], x = s.x + dx, y = s.y + dy;
+  if (!WATER.has(tileAt(m, x, y))) { if (fromBag) await UI.say('Du må stå vendt mot vann for å fiske.'); return false; }
+  const z = m.id === OW ? m.zones.find(q => x >= q.x && x < q.x + q.w && y >= q.y && y < q.y + q.h && ENCOUNTERS[q.table]) : null;
+  const table = z ? z.table : 'havna';
+  await UI.say('Du kaster ut snøret …');
+  if (Math.random() < 0.3) { await UI.say('Ingenting napper. Prøv igjen!'); return true; }
+  await UI.say('Noe napper! Du sveiver inn …');
+  s.stats.fished = (s.stats.fished || 0) + 1;
+  await wildEncounter(table);
+  return true;
 }
+function toggleBike() {
+  const s = game.save;
+  if (!s.bag.sykkel) return;
+  if (!s.cycling && curMap().id !== OW) return toast('Du kan ikke sykle innendørs.');
+  if (!s.cycling && WATER.has(tileAt(curMap(), s.x, s.y))) return toast('Ikke på vannet!');
+  s.cycling = !s.cycling; toast(s.cycling ? 'Du setter deg på sykkelen. 🚲' : 'Du går av sykkelen.'); Sound.sfx('menu');
+}
+const BIKE_MS = 70;
+
+// Fremmede gir hint om hvor du bør gå videre (stemmer med historien: sørover over sundet, så sør og vest)
+function veiHint() {
+  const s = game.save, f = s.flags, n = s.medals.length;
+  if (!f.starter_chosen) return 'Har du hentet deg et Siving-Mon på Marinteknisk senter ennå?';
+  if (n === 0) return f.mh_quest_done ? 'Havbassenget har åpnet igjen. Hav-prøven er der inne – den første prøven for nye studenter.' : 'Assistenten ved Havbassenget leter etter et modellskip. Folk på havna vet visst noe.';
+  return ['', 'Folk sier at kjemistudentene i HC er de neste du bør utfordre. HC ligger rett sør, over sundet – det krever Fremdrift.',
+    'Har du vært sør for HC? Bak avleiringene ligger Smørekoppen, der maskinstudentene holder til.',
+    'Enda lenger sør ligger Omega. Steinblokkene på veien flyttes med Moment.',
+    'Vest for Omega går stien opp mot Berg, gruvebyen i fjellsiden.',
+    'Lenger vest, forbi Berg, ligger Aarhønen. Broen dit er visst ødelagt.',
+    'Nord for Aarhønen ligger Nabla. Der er det noe merkelig som foregår, sier de.',
+    'Vest for Nabla ligger Abakus, bak sveveplattformene.',
+    'Har du hørt om Dragvoll? Veien fra Moholt går sørover dit, men den er stengt med en digital bom.'][Math.min(n, 8)];
+}
+
+// ---------- Kart over hele Trondheim (også bussen) ----------
+// Hele oververdenen tegnes i små ruter. Områder du ikke har vært i ennå er grået ut, og områder som er låst til du har
+// bestått flere prøver har en lås. Bussholdeplasser (RAPIDO) du har besøkt kan trykkes på for å reise dit med bussen.
+const MAP_COLORS = { T: '#2e5b36', ':': '#cdbf94', '.': '#d6c79a', q: '#b9bfc8', g: '#79b25c', ';': '#4a7c2e', ',': '#5b8f3a', '~': '#3a7dc0', w: '#1e3a8a', '*': '#6aa9e4',
+  B: '#a14b3a', '=': '#8a5a2b', s: '#ecdcaa', '#': '#5b5b5b', h: '#93c26a', '|': '#6b5b4b', S: '#d4a017', v: '#141414', p: '#a78bfa', x: '#8f8f8f', m: '#a3a3a3', X: '#0e7490', _: '#e9d18b' };
+function worldMapImage() {
+  if (game.mapImage) return game.mapImage;
+  const m = getMap(OW), c = document.createElement('canvas'); c.width = m.w; c.height = m.h;
+  const g = c.getContext('2d');
+  for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) { const t = m.tiles[y][x]; g.fillStyle = MAP_COLORS[t] || (TILES[t] && TILES[t].walk ? '#b8a878' : '#6b6b5b'); g.fillRect(x, y, 1, 1); }
+  return (game.mapImage = c);
+}
+function mapPanel(busMode) {
+  const s = game.save, m = getMap(OW), S = 4, canBus = !!s.flags.bus;
+  const nameOf = r => (typeof REGION_NAMES !== 'undefined' && REGION_NAMES[r]) || BUS_STOPS[r]?.name || r;
+  const stopOk = r => canBus && s.visited.includes(r) && (!BUS_STOPS[r].cond || BUS_STOPS[r].cond(s));
+  // Hvor står spilleren? Inne i et bygg: ved RAPIDO-en/inngangen til området bygget hører til.
+  const here = s.map === OW ? [s.x, s.y] : (() => { const r = getMap(s.map).region, a = m.anchors['rapido_' + r] || m.anchors[r]; return a ? [a.x, a.y] : null; })();
+  return UI.panel(busMode ? 'Buss' : 'Kart', (body, close) => {
+    body.innerHTML = `<p class="muted small">${canBus ? 'Trykk på en bussholdeplass 🚌 du har besøkt for å reise dit.' : 'Bussen låses opp i starten av spillet.'} Grå områder har du ikke vært i ennå. 🔒 = åpner seg etter flere prøver.</p>
+      <div class="worldmap"><canvas width="${m.w * S}" height="${m.h * S}"></canvas></div><div class="row wrap stops"></div>`;
+    const cv = body.querySelector('canvas'), g = cv.getContext('2d');
+    g.imageSmoothingEnabled = false; g.drawImage(worldMapImage(), 0, 0, m.w * S, m.h * S);
+    const towns = OW_REGIONS.filter(r => !r[0].startsWith('rute_'));
+    // Tåke over områder du ikke har sett
+    for (const [r, x, y, w, h] of OW_REGIONS) {
+      if (s.visited.includes(r)) continue;
+      g.fillStyle = r.startsWith('rute_') ? 'rgba(28,30,36,0.6)' : 'rgba(28,30,36,0.84)'; g.fillRect(x * S, y * S, w * S, h * S);
+    }
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (const [r, x, y, w, h] of towns) {
+      const seen = s.visited.includes(r), lock = typeof REGION_LOCK !== 'undefined' && REGION_LOCK[r] && s.medals.length < REGION_LOCK[r][0];
+      const cx = (x + w / 2) * S, cy = (y + h / 2) * S;
+      g.font = 'bold 13px system-ui'; g.lineWidth = 4; g.strokeStyle = 'rgba(0,0,0,0.75)';
+      const label = seen ? nameOf(r) : '???';
+      g.strokeText(label, cx, cy - 10); g.fillStyle = seen ? '#fff' : '#9ca3af'; g.fillText(label, cx, cy - 10);
+      if (lock) { g.font = '18px system-ui'; g.fillText('🔒', cx, cy + 10); g.font = 'bold 10px system-ui'; g.strokeText(`${REGION_LOCK[r][0]} prøver`, cx, cy + 26); g.fillStyle = '#fde68a'; g.fillText(`${REGION_LOCK[r][0]} prøver`, cx, cy + 26); }
+    }
+    // Bussholdeplasser
+    const stops = Object.entries(BUS_STOPS).filter(([, b]) => b.map === OW && m.anchors[b.at]);
+    for (const [r, b] of stops) {
+      const a = m.anchors[b.at], ok = stopOk(r);
+      g.fillStyle = ok ? '#f5c518' : 'rgba(120,120,120,0.8)'; g.beginPath(); g.arc(a.x * S, a.y * S, 7, 0, 7); g.fill();
+      g.strokeStyle = '#111'; g.lineWidth = 2; g.stroke(); g.font = '9px system-ui'; g.fillStyle = '#111'; g.fillText('🚌', a.x * S, a.y * S + 1);
+    }
+    // Her er du
+    if (here) { g.fillStyle = '#ef4444'; g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(here[0] * S, here[1] * S, 6, 0, 7); g.fill(); g.stroke(); }
+    // Rull kartet slik at du ser deg selv
+    const wrap = body.querySelector('.worldmap');
+    if (here) requestAnimationFrame(() => { const k = cv.clientWidth / cv.width; wrap.scrollLeft = here[0] * S * k - wrap.clientWidth / 2; wrap.scrollTop = here[1] * S * k - wrap.clientHeight / 2; });
+    const travel = async r => {
+      const st = BUS_STOPS[r], a = getMap(st.map).anchors[st.at];
+      close(); await warpTo(st.map, a.x, a.y, 'down');
+    };
+    cv.onclick = e => {
+      const k = cv.width / cv.getBoundingClientRect().width, tx = (e.offsetX * k) / S, ty = (e.offsetY * k) / S;
+      let best = null, bd = 6;
+      for (const [r, b] of stops) { const a = m.anchors[b.at], d = Math.hypot(a.x - tx, a.y - ty); if (d < bd) { bd = d; best = r; } }
+      if (!best) { const t = towns.find(([, x, y, w, h]) => tx >= x && tx < x + w && ty >= y && ty < y + h); if (t && BUS_STOPS[t[0]]) best = t[0]; }
+      if (!best) return;
+      if (stopOk(best)) travel(best); else toast(!canBus ? 'Bussen er ikke låst opp ennå.' : s.visited.includes(best) ? 'Bussen går ikke dit ennå.' : `Du har ikke vært i ${s.visited.includes(best) ? nameOf(best) : 'dette området'} ennå.`);
+    };
+    // Knapper for holdeplassene (også for Sluppen, som ikke ligger på kartet)
+    const list = body.querySelector('.stops');
+    list.innerHTML = Object.entries(BUS_STOPS).filter(([r]) => stopOk(r)).map(([r, b]) => `<button data-stop="${r}">🚌 ${esc(b.name)}</button>`).join('') || '<span class="muted small">Ingen holdeplasser ennå.</span>';
+    list.querySelectorAll('[data-stop]').forEach(b => b.onclick = () => travel(b.dataset.stop));
+  }, { size: 'wide' });
+}
+const busPanel = () => mapPanel(true);
 
 boot();

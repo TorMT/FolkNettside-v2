@@ -1,4 +1,4 @@
-import {escapeHTML} from "../viewers/utils.js?v=13e4e6b17736dbf86e25052cb796f22ea5160318";
+import {escapeHTML} from "../viewers/utils.js?v=689279c613e96535dc41f4ff07b129b6ab92f49b";
 export const PRIMARY_NAV=[
   {id:"portfolio",label:"Projects",route:"/portfolio"},
   {id:"engineering",label:"Engineering",route:"/engineering"},
@@ -19,6 +19,7 @@ export const MOBILE_NAV=[
   {id:"courses",label:"Courses",route:"/courses",icon:"▤"},
   {id:"engineering",label:"Eng.",route:"/engineering",icon:"⌁"},
   {id:"diverse",label:"Diverse",route:"/diverse",icon:"•••"},
+  {id:"spill",label:"Spill",route:"/spill",icon:"🎮"},
   {id:"search",label:"Search",action:"search",icon:"⌕"},
   {id:"more",label:"More",action:"more",icon:"☰"}
 ];
