@@ -135,6 +135,11 @@ def figure(o, view, step):
     if o.get('prop') == 'sign':                # protestskilt
         px = 19 if not side else 5
         f.rect(px, 8 - bob, px, 22 - bob, '#8b5e34', 'detail'); f.rect(px - 3, 5 - bob, px + 3, 10 - bob, '#f5f0e1', 'sign'); f.rect(px - 2, 7 - bob, px + 2, 7 - bob, '#b91c1c', 'detail')
+    if o.get('prop') == 'paddle':              # kajakkpadle over skulderen
+        px = 20 if not side else 4
+        f.rect(px, 3 - bob, px, 26 - bob, '#a16207', 'detail'); f.rect(px - 1, 1 - bob, px + 1, 5 - bob, '#16a34a', 'board'); f.rect(px - 1, 24 - bob, px + 1, 28 - bob, '#16a34a', 'board')
+    if o.get('scribble') and view == 'down':    # hvit t-skjorte med tusjstreker
+        for x, y in [(8, 18), (9, 19), (10, 18), (14, 20), (15, 21), (13, 22), (9, 23), (10, 22), (15, 18)]: f.dot(x, y - bob, '#6b7280', 'detail')
     if o.get('prop') == 'clipboard' and view == 'down':
         f.rect(17, 19 - bob, 20, 24 - bob, '#a16207', 'board'); f.rect(18, 20 - bob, 19, 23 - bob, '#f8fafc', 'detail')
     # Hode
@@ -173,6 +178,8 @@ def figure(o, view, step):
             f.dot(8, hy + 10, '#f4a3a3'); f.dot(15, hy + 10, '#f4a3a3')
             if o.get('glasses'): f.rect(8, hy + 7, 10, hy + 7, '#111827', 'detail'); f.rect(13, hy + 7, 15, hy + 7, '#111827', 'detail'); f.dot(11, hy + 7, '#111827'); f.dot(12, hy + 7, '#111827')
             if o.get('beard'): f.rect(8, hy + 11, 15, hy + 13, hair, 'hair')
+            if o.get('goatee'): f.rect(10, hy + 10, 13, hy + 10, hair, 'detail'); f.rect(11, hy + 12, 12, hy + 13, hair, 'detail')
+            if o.get('midpart'): f.rect(10, hy + 3, 13, hy + 4, skin, 'skin'); f.dot(11, hy + 2, skin, 'skin'); f.dot(12, hy + 2, skin, 'skin')
     # Hodeplagg
     hat = o.get('hat')
     if hat:
@@ -272,6 +279,9 @@ def main():
         for i in range(6):
             sheet(outfit(cls, i)).save(OUT / f'{cls}_0{i + 1}.png'); n += 1
     sheet(outfit('rektor', 0)).save(OUT / 'rektor_01.png'); n += 1
+    # Egne figurer: LIIS (leder av Anti-HC og sjef i NTNUI Padling) – langt brunt hår med midtskill, bukkeskjegg, hvit t-skjorte og padle
+    liis = dict(skin=SKIN[1], hair='#5b3b24', style='long', goatee=True, midpart=True, top='#f1f5f9', bottom='#1f2937', shoes='#e5e7eb', scribble=True, prop='paddle')
+    sheet(liis).save(OUT / 'liis.png'); n += 1
     player = outfit('spiller', 0)
     for sid, o in SKINS.items():
         p = dict(player); p.update(o)

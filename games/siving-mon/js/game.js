@@ -6,7 +6,8 @@ const OLD_KEY = 'sivingmon-save-v1';
 const SESSION_KEY = 'sivingmon-session-v1';
 const SAVE_VERSION = 2;   // lagringsformatet (serveren kjenner v2)
 const RULES_VERSION = 4;
-const WORLD_VERSION = 2;  // 2: oververdenen er strukket ut med ruter (world.js stretchMap)  // kampreglene (pakkens V4). Lagringer uten rules: 4 er fra før pakken og migreres ved innlasting.
+const WORLD_VERSION = 3;  // 2: oververdenen strukket ut med ruter, 3: byene gjort større (søm gjennom byene)
+// Kampreglene (pakkens V4). Lagringer uten rules: 4 er fra før pakken og migreres ved innlasting.
 const STEP_MS = 150, RUN_MS = 85;
 const ENCOUNTER_RATE = 0.1;
 
@@ -56,15 +57,16 @@ const game = {
     save.party = save.party.map(m => migrateMon(m, from)).filter(Boolean);
     save.box = save.box.map(m => migrateMon(m, from)).filter(Boolean);
     // Verden v2: oververdenen er strukket ut med ruter mellom byene. Flytt posisjoner og koordinatnøkler.
-    if (worldV < 2) {
-      const P = (x, y) => stretchPoint(MAP_DEFS.trondheim, x, y);
+    if (worldV < 3) {
+      const P = worldV < 2 ? (x, y) => stretchPoint(MAP_DEFS.trondheim, x, y)
+        : (x, y) => stretchPoint(MAP_DEFS.trondheim, unstretch(STRETCH_V2.x, x), unstretch(STRETCH_V2.y, y));
       const rekey = obj => Object.fromEntries(Object.entries(obj || {}).map(([k, v]) => { const [x, y] = k.split(',').map(Number); return Number.isFinite(y) ? [P(x, y).join(','), v] : [k, v]; }));
       if (save.map === 'trondheim') [save.x, save.y] = P(save.x, save.y);
       if (save.respawn?.map === 'trondheim') [save.respawn.x, save.respawn.y] = P(save.respawn.x, save.respawn.y);
       const ms = save.maps.trondheim;
       if (ms) { ms.cleared = rekey(ms.cleared); ms.slots = rekey(ms.slots); for (const k of Object.keys(ms.crates || {})) { const [x, y] = String(ms.crates[k]).split(',').map(Number); ms.crates[k] = P(x, y).join(','); } }
       for (const k of Object.keys(save.flags)) { const mm = /^ev_trondheim_(\d+)_(\d+)$/.exec(k); if (mm) { const [x, y] = P(+mm[1], +mm[2]); save.flags[`ev_trondheim_${x}_${y}`] = save.flags[k]; delete save.flags[k]; } }
-      delete save.tiskProgress;
+      delete save.tiskProgress;   // TISK-runden er koordinater på kartet: start den på nytt
     }
     save.worldV = WORLD_VERSION;
     // Vennskap mangler i eldre lagringer: 50, starteren (egen, ikke byttet) 70
@@ -263,7 +265,7 @@ async function startMenu() {
   game.busy = true;
   const local = game.loadLocal();
   const hasOld = (() => { try { return !!localStorage.getItem(OLD_KEY); } catch (e) { return false; } })();
-  Sound.music('samfundet');
+  Sound.music('tittel');
   const choice = await UI.panel('Siving-Mon', (body, close) => {
     const online = Api.enabled();
     body.closest('#panel').classList.add('start');
@@ -340,6 +342,7 @@ async function loadGame(choice) {
     syncWorldState(); game.saveLocal();
     if (Api.token) game.syncServer().catch(e => toast(e.message));
   }
+  Settings.adopt(game.save);
   Net.start();
   Sound.area();
   checkAchievements();
@@ -387,7 +390,8 @@ function loop(now) {
     syncWorldState();
     if (game.lastTick && !document.hidden) game.save.playtime += Math.min(1000, now - game.lastTick);
     game.lastTick = now;
-    const stepMs = game.run ? RUN_MS : STEP_MS;
+    const running = Settings.cfg.autoRun ? !game.run : game.run;
+    const stepMs = running ? RUN_MS : STEP_MS;
     if (!game.busy && !UI.active && game.held.size && now - game.lastStep > stepMs) {
       game.lastStep = now;
       step([...game.held].pop());
@@ -428,7 +432,7 @@ async function step(dir) {
   }
   const from = [s.x, s.y];
   s.lvl = lvlAfter;
-  game.anim = { dx, dy, t0: performance.now(), dur: game.run ? RUN_MS : STEP_MS };   // glidende steg (tegnes i loop)
+  game.anim = { dx, dy, t0: performance.now(), dur: (Settings.cfg.autoRun ? !game.run : game.run) ? RUN_MS : STEP_MS };   // glidende steg (tegnes i loop)
   s.x = nx; s.y = ny;
   if (s.skinId === 'tisk' || s.tiskProgress) tiskStep(from, [nx, ny]);
   followerStep(from, dir);
@@ -479,7 +483,7 @@ async function doWarp(o) {
 async function warpTo(map, x, y, dir) {
   const s = game.save;
   await screenFade(1);
-  s.map = map; s.x = x; s.y = y; s.dir = dir || s.dir; s.lvl = 0;
+  s.map = map; s.x = x; s.y = y; s.dir = dir || s.dir; s.lvl = tileAt(getMap(map), x, y) === 'h' ? 1 : 0;   // dør på et platå: du står oppe
   resetTisk();
   followerReset();
   game.anim = null;
@@ -804,7 +808,7 @@ async function openMenu() {
       ['wardrobe', '👕', 'Garderobe', SKINS[s.skinId]?.name || ''],
       ['ach', '🏆', 'Prestasjoner', `${nAch}/${Object.keys(ACHIEVEMENTS).length}`],
       ['bus', '🚌', 'Buss', s.flags.bus ? 'Reis raskt' : 'Ikke låst opp', !s.flags.bus],
-      ['sound', Sound.cfg.muted ? '🔇' : '🔊', 'Lyd', Sound.cfg.muted ? 'Av' : 'På'],
+      ['sound', '⚙️', 'Innstillinger', Settings.cfg.muted ? 'Lyd av' : 'Lyd, tekst, løping'],
       ['save', '💾', 'Lagre', online ? 'Server + lokalt' : 'I nettleseren'],
       ['home', '🏠', 'Hovedmeny', ''],
     ];
@@ -814,8 +818,8 @@ async function openMenu() {
       paintSkins(body); Net.badge();
       body.querySelectorAll('[data-k]').forEach(b => b.onclick = () => close(b.dataset.k));
     });
-    const run = { party: partyPanel, dex: dexPanel, bag: bagPanel, card: profilePanel, net: () => multiplayerHub(), wardrobe: wardrobePanel, ach: achievementsPanel, bus: busPanel, sound: soundPanel, save: () => saveNow() };
-    if (pick === 'home') { await saveNow(true); Net.stop(); game.save = null; Sound.music('samfundet'); return startMenu(); }
+    const run = { party: partyPanel, dex: dexPanel, bag: bagPanel, card: profilePanel, net: () => multiplayerHub(), wardrobe: wardrobePanel, ach: achievementsPanel, bus: busPanel, sound: settingsPanel, save: () => saveNow() };
+    if (pick === 'home') { await saveNow(true); Net.stop(); game.save = null; Sound.music('tittel'); return startMenu(); }
     if (run[pick]) await run[pick]();
   } finally { if (game.save) game.busy = false; }
 }

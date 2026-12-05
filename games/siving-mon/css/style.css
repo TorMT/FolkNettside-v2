@@ -188,6 +188,7 @@ kbd { background: #17344a; border: 1px solid #2a4e66; border-bottom-width: 2px; 
 .skin small { font-size: 11px; color: var(--muted); }
 .slider { display: flex; flex-direction: column; gap: 4px; margin: 12px 0; }
 .slider input { width: 100%; accent-color: var(--accent); }
+.seg { gap: 6px; } .seg button.sel { background: var(--accent2) !important; color: #04131d !important; border-color: var(--accent2) !important; font-weight: 700; }
 .check { display: flex; gap: 8px; align-items: center; margin: 12px 0; }
 
 /* ---------- Startskjerm ---------- */

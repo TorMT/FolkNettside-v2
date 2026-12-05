@@ -19,10 +19,19 @@ const UI = {
     return new Promise(resolve => {
       const box = this.el();
       box.innerHTML = '';
-      const p = document.createElement('div'); p.className = 'dlg-text'; p.textContent = text;
+      const p = document.createElement('div'); p.className = 'dlg-text';
       const more = document.createElement('span'); more.className = 'dlg-more'; more.textContent = '▼';
       box.append(p, more); box.hidden = false; box.classList.remove('status');
-      const done = () => { box.hidden = true; box.onclick = null; this.active = null; resolve(); };
+      // Skrivemaskin: teksten kommer bokstav for bokstav (tekstfart i innstillingene). Første trykk viser resten.
+      const speed = { sakte: 45, normal: 22, rask: 9, straks: 0 }[(typeof Settings !== 'undefined' && Settings.cfg.text) || 'normal'] ?? 22;
+      let shown = speed ? 0 : text.length, timer = null;
+      const render = () => { p.textContent = text.slice(0, shown); more.hidden = shown < text.length; };
+      if (speed) timer = setInterval(() => { shown = Math.min(text.length, shown + 1); render(); if (shown >= text.length) clearInterval(timer); }, speed);
+      render();
+      const done = () => {
+        if (shown < text.length) { shown = text.length; clearInterval(timer); render(); return; }
+        box.hidden = true; box.onclick = null; this.active = null; resolve();
+      };
       box.onclick = done;
       this.active = { onKey: k => { if (k === 'ok' || k === 'back') done(); } };
     });

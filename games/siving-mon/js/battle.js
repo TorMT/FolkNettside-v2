@@ -381,7 +381,7 @@ async function runBattle(opts) {
   document.getElementById('transition')?.classList.remove('flash', 'bars');
   raf = requestAnimationFrame(loop);
   const areaTrack = Sound.track;
-  Sound.music(opts.wild && !opts.legendary ? 'wild_battle' : 'boss');
+  Sound.battle(opts);
   try {
     if (!opts.pvp) game.markSeen(E.mon.species);
     Sound.cry(E.mon.species);

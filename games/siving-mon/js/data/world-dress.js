@@ -8,8 +8,11 @@
 (() => {
   const def = MAP_DEFS[OW];
   for (const r of OW_REGIONS) {
-    const [x, y] = stretchPoint(def, r[1], r[2]), [x2, y2] = stretchPoint(def, r[1] + r[3] - 1, r[2] + r[4] - 1);
-    r[1] = x; r[2] = y; r[3] = x2 - x + 1; r[4] = y2 - y + 1;
+    const ex = r[1] + r[3] - 1, ey = r[2] + r[4] - 1;
+    const [x, y] = stretchPoint(def, r[1], r[2]), [x2, y2] = stretchPoint(def, ex, ey);
+    // En bysøm i områdets siste kolonne/rad: kopiene hører til området (byen blir større mot øst/sør)
+    const extra = (seams, v) => (seams.find(z => z[2] && z[0] === v) || [0, 0])[1];
+    r[1] = x; r[2] = y; r[3] = x2 - x + 1 + extra(def.stretch.x, ex); r[4] = y2 - y + 1 + extra(def.stretch.y, ey);
   }
 })();
 
@@ -122,8 +125,8 @@ function townTable(m, region) {
 addAfterStretch(OW, m => {
   const st = MAP_DEFS[OW].stretch;
   const bands = [
-    ...st.x.map(([at, n]) => ({ axis: 'x', a: stretchPoint(MAP_DEFS[OW], at, 0)[0] + 1, n })),
-    ...st.y.map(([at, n]) => ({ axis: 'y', a: stretchPoint(MAP_DEFS[OW], 0, at)[1] + 1, n })),
+    ...st.x.filter(z => !z[2]).map(([at, n]) => ({ axis: 'x', a: stretchPoint(MAP_DEFS[OW], at, 0)[0] + 1, n })),
+    ...st.y.filter(z => !z[2]).map(([at, n]) => ({ axis: 'y', a: stretchPoint(MAP_DEFS[OW], 0, at)[1] + 1, n })),
   ].map(b => ({ ...b, b: b.a + b.n - 1 }));
   const inBand = (bd, x, y) => (bd.axis === 'x' ? x >= bd.a && x <= bd.b : y >= bd.a && y <= bd.b) && x >= 0 && y >= 0 && x < m.w && y < m.h;
   const ground = ch => ch !== 'T' && ch !== 'w';
@@ -423,9 +426,9 @@ addAfterStretch(OW, m => {
     const props = style ? [...style.props, 'oak', 'birch'] : ['oak', 'birch', 'bush', 'flowerbed', 'bench', 'lamp', 'oak', 'flowerbed', 'small_tree'];
     if (style) setTheme(m, rx, ry, rw, rh, 100 + TOWN_KEYS.indexOf(region));
     for (let y = ry + 1; y < ry + rh - 1; y++) for (let x = rx + 1; x < rx + rw - 1; x++) {
-      if (m.tiles[y][x] !== 'g' || m.objects[K(x, y)] || hash2(x, y, 3) % 5) continue;
+      if (m.tiles[y][x] !== 'g' || m.objects[K(x, y)] || m.marks.has(K(x, y)) || hash2(x, y, 3) % 5) continue;
       let ok = true;
-      for (let j = -1; j <= 1 && ok; j++) for (let i = -1; i <= 1 && ok; i++) if (m.tiles[y + j][x + i] !== 'g' || m.objects[K(x + i, y + j)]) ok = false;
+      for (let j = -1; j <= 1 && ok; j++) for (let i = -1; i <= 1 && ok; i++) if (m.tiles[y + j][x + i] !== 'g' || m.objects[K(x + i, y + j)] || m.marks.has(K(x + i, y + j))) ok = false;
       for (let j = -2; j <= 2 && ok; j++) for (let i = -2; i <= 2 && ok; i++) { const o = m.objects[K(x + i, y + j)]; if (o && o.type !== 'deco') ok = false; }
       if (!ok || placed.some(([px, py]) => Math.abs(px - x) < 3 && Math.abs(py - y) < 3)) continue;
       m.objects[K(x, y)] = { x, y, type: 'deco', auto: true, img: props[hash2(x, y, 4) % props.length] };

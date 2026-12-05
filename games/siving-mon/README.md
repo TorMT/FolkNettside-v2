@@ -106,11 +106,14 @@ python3 -I tools/import_v7.py /sti/til/v7 /sti/til/creative # følgesvenner, ven
 ## Verden v2 (`js/data/world-dress.js`)
 
 Oververdenen skrives fortsatt i `maps.js` i det kompakte rutenettet (124×100), men `MAP_DEFS.trondheim.stretch` strekker
-skogbeltene mellom byene ut (`world.js stretchMap`), så kartet blir 152×128 med lengre veier. `world-dress.js` gjør så
+skogbeltene mellom byene ut (`world.js stretchMap`), så kartet blir 188×150 med lengre veier. Sømmer merket `'by'` går
+gjennom rene gater i byene i stedet og gjør dem 26×26 ruter; `addAfterStretch` øverst i maps.js gir de nye stripene innhold
+(boliger, parker, Revolve-testbanen, solcellepark, steinbrudd, LIIS i hjørnet av HC). En bysøm må ikke krysse bygninger,
+platåer eller merker noe sted på kartet (sjekk med en kolonne-/radtest før du flytter bygninger dit). `world-dress.js` gjør så
 beltene om til ruter (lysninger med høyt gress og ville monstre fra nærmeste by, skilt, valgfrie trenere fra Kreativt
 tillegg, gjenstander, trær), legger brostein (`q`) mellom dører og innganger i byene og plen (`g`) rundt, og setter ut
 pynt (`deco`) bare der alle åtte naboer er gåbare. Innhold som skal ligge i de nye koordinatene, legges med
-`addAfterStretch`. Gamle lagringer flyttes én gang (`worldV: 2`, også ryddede hindre og engangshendelser).
+`addAfterStretch`. Gamle lagringer flyttes én gang (`worldV: 3`; fra v2 via `unstretch` med de gamle sømmene, også ryddede hindre og engangshendelser).
 Grafikk: glidende bevegelse og kamera, områdenavn ved inngang, dag/natt etter Trondheim-tid (lykter lyser om kvelden)
 og snø fra desember til februar.
 
@@ -126,7 +129,25 @@ Nivåer: platå (`h`), fjellvegg (`|`) og trapp (`S`), og broer i `m.decks` som 
 (`save.lvl`, 0 eller 1); `levelMove` i game.js sier hvilke steg som er lov, og broen tegnes over spilleren når hen går under.
 På rutene legger `placeOverpass` platå–bro–platå over stien, og `placePocket` lommer bak naturlige hindre (småtrær for
 Motorsag, dam med øy for Fremdrift, steinblokk for Moment, fjell for Boring) med høyt gress og en gjenstand.
-Figurene (`assets/chars/`) lages av `tools/make_chars.py`; vanlige bygninger tegnes av `genFacade` i terrain.js.
+Figurene (`assets/chars/`) lages av `tools/make_chars.py`; vanlige bygninger tegnes av `genFacade` i terrain.js med en
+variant (0–3) per bygning, så hus i samme by får ulikt tak, vinduer og veggfarge. Egne byggtyper: glasskontor, Kjernen,
+campusbygg, tank, transformator, stillas, brakke, bunker.
+
+Byene har egne planløsninger: HC ved kaia med tankanlegg og rørgater over gatene, Smørekoppen som industriområde med
+tårnkran, Omega rundt en inngjerdet trafostasjon med høyspentledninger, Berg med gruva på en terrasse (heisetårn og
+skinner), Aarhønen rundt en byggegrop, Nabla som campus med stjerneplass og observatoriet på en høyde. Verktøy i
+builderen: `m.mark` (gåbar merking: skinner, stjerneplass, fareskilt, betong, rist, byggegrop, bilbane), `m.overhead`
+(tegnes over spilleren: rørgater, kran, høyspentmast og ledninger, heisetårn, vindturbin), `m.struct` (solid
+konstruksjon med generert fasade) og egentegnet pynt i `drawProp` (malmvogn, kajakk, solcellepanel, racerbil m.m.).
+
+## Musikk og innstillinger
+
+`tools/make_music.py` komponerer 27 chiptune-spor (numpy → MP3 i `assets/music/`): ett per by med lyd som passer temaet
+(trekkspill og bøyeklokke i Mannhullet, boblende kolber i HC, ambolt og damp i Smørekoppen, elektrisk summing i Omega,
+hakke i Berg, hammer i Aarhønen, stjerneklokker i Nabla, datapip i Abakus), ett per rutetema (bølger, vind, fugler,
+frosker), kamper (vill, trener, sjef, PvP), ligaen, Sluppen og tittel. `Sound.music` toner over på 0,9 s.
+`Settings` (extras.js) husker lyd av/på, volum, tekstfart og «løp alltid» i `localStorage['sivingmon-settings']` og i
+lagringsfila (`save.settings`), så de følger kontoen. Lagringsfila vinner når en lagring lastes.
 
 ## Flerspiller (`js/net.js`)
 

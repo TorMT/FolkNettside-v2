@@ -53,6 +53,8 @@ function makeBuilder(id, def) {
     id, name: def.name, w: def.w, h: def.h, region: def.region || id, dark: !!def.dark,
     tiles: [], objects: {}, zones: [], labels: [], crates: [], anchors: {}, facades: [], onEnter: def.onEnter, noWild: !!def.noWild,
     decks: new Map(), // "x,y" -> 'v' | 'h': bro på nivå 1 som går nord–sør eller øst–vest over en sti på nivå 0
+    marks: new Map(), // "x,y" -> merking på bakken (skinner, stjerneplass, fareskilt-striper, betongplate). Gåbar.
+    over: [],         // ting over hodet: rørgater, strømledninger, kranarm. Du går under dem.
     needsLight: !!def.needsLight,
   };
   for (let y = 0; y < m.h; y++) m.tiles.push(Array(m.w).fill(def.base || '#'));
@@ -99,7 +101,11 @@ function makeBuilder(id, def) {
     node(x, y, o) { return put(x, y, Object.assign({ type: 'node' }, o)); },
     crate(x, y) { m.crates.push({ id: 'c' + m.crates.length, x, y }); },
     thing(x, y, o) { return put(x, y, Object.assign({ type: 'thing' }, o)); }, // interaktivt objekt med talk-hendelse
-    deco(x, y, img) { return put(x, y, { type: 'deco', img }); },             // pynt som står i veien (tønne, båt, lykt ...)
+    deco(x, y, img) { return put(x, y, { type: 'deco', img }); },
+    mark(x, y, w, h, kind) { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) m.marks.set((x + i) + ',' + (y + j), kind); },
+    overhead(x, y, w, h, kind) { m.over.push({ x, y, w, h, kind }); },
+    // Stor konstruksjon (tank, kran, mast ...): solide fliser og en generert fasade
+    struct(x, y, w, h, kind) { m.fill(x, y, w, h, 'B'); m.facades.push({ x, y, w, h, src: 'buildings/' + kind + '.png' }); },             // pynt som står i veien (tønne, båt, lykt ...)
   });
   return m;
 }
@@ -125,6 +131,10 @@ function stretchPoint(def, x, y) {
   const st = def && def.stretch; if (!st) return [x, y];
   return [x + stretchShift(st.x || [], x), y + stretchShift(st.y || [], y)];
 }
+// Sømmene slik de var i verden v2 (for å flytte posisjoner i gamle lagringer)
+const STRETCH_V2 = { x: [[20, 8], [44, 10], [89, 10]], y: [[31, 8], [52, 10], [74, 10]] };
+// Fra strukket koordinat tilbake til kartets opprinnelige (en kopi av en søm regnes som sømmen selv)
+function unstretch(seams, v) { let d = 0; for (const [at, n] of [...seams].sort((a, b) => a[0] - b[0])) { if (v <= at + d) break; if (v <= at + d + n) return at; d += n; } return v - d; }
 function stretchMap(m, st) {
   const sx = st.x || [], sy = st.y || [];
   // En kopi av et hinder ryddes (ellers blir det ti hindre etter hverandre), unntatt når feltene på begge sider på tvers er
@@ -143,7 +153,8 @@ function stretchMap(m, st) {
   const rect = r => { const x2 = X(r.x + r.w - 1), y2 = r.h != null ? Y(r.y + r.h - 1) : null; r.x = X(r.x); r.w = x2 - r.x + 1; if (y2 != null) { r.y = Y(r.y); r.h = y2 - r.y + 1; } else r.y = Y(r.y); };
   const objs = Object.values(m.objects); m.objects = {};
   for (const o of objs) { o.x = X(o.x); o.y = Y(o.y); m.objects[o.x + ',' + o.y] = o; }
-  m.zones.forEach(rect); m.facades.forEach(rect); m.labels.forEach(l => { const x2 = X(l.x + l.w - 1); l.x = X(l.x); l.y = Y(l.y); l.w = x2 - l.x + 1; });
+  m.zones.forEach(rect); m.facades.forEach(rect); m.over.forEach(rect);
+  m.marks = new Map([...m.marks].map(([k, v]) => { const [x, y] = k.split(',').map(Number); return [X(x) + ',' + Y(y), v]; })); m.labels.forEach(l => { const x2 = X(l.x + l.w - 1); l.x = X(l.x); l.y = Y(l.y); l.w = x2 - l.x + 1; });
   for (const a of Object.values(m.anchors)) { a.x = X(a.x); a.y = Y(a.y); }
   for (const c of m.crates) { c.x = X(c.x); c.y = Y(c.y); }
 }
@@ -264,12 +275,14 @@ function drawWorld(ctx, m, player) {
       drawTile(ctx, ch, px, py, mx, my, t, outdoor && OVERLAY_TILES.has(ch) ? null : ground);
     }
   }
+  if (outdoor && m.marks.size && typeof drawMarks === 'function') drawMarks(ctx, m, camX, camY, t);
   if (outdoor) drawForest(ctx, m, camX, camY, t);
   // fasader (bygninger), sortert ovenfra og ned
+  if (!m.facadesSorted) { m.facades.sort((a, b) => a.y + a.h - b.y - b.h); m.facadesSorted = true; }   // nordligst først
   for (const f of m.facades) {
     // Vanlige bygninger tegnes av terrain.js i samme stil som resten; landemerker bruker bildet sitt
     const gen = m.id === 'trondheim' && f.src.startsWith('buildings/') && typeof genFacade === 'function';
-    const i = gen ? genFacade(f.src, f.w, f.h, REGION_ACCENT[regionAtXY(f.x, f.y)] || '#475569') : wimg('assets/' + f.src);
+    const i = gen ? genFacade(f.src, f.w, f.h, REGION_ACCENT[regionAtXY(f.x, f.y)] || '#475569', (f.x * 7 + f.y * 13) % 4) : wimg('assets/' + f.src);
     if (!gen && (!i.complete || !i.naturalWidth)) continue;
     if (gen) {
       const bx = (f.x - camX) * TILE - PX, by = (f.y + f.h - camY) * TILE - i.height * PX + PX * 2;
@@ -312,6 +325,7 @@ function drawWorld(ctx, m, player) {
   if (decks && player.lvl === 1) drawDecks(ctx, m, camX, camY);          // på broen: broen under spilleren
   persons.sort((a, b) => a.y - b.y).forEach(p => p.draw());
   if (decks && player.lvl !== 1) drawDecks(ctx, m, camX, camY);          // under broen: broen over spilleren
+  if (outdoor && m.over.length && typeof drawOverhead === 'function') drawOverhead(ctx, m, camX, camY, t);
   // etiketter
   ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
   for (const l of m.labels) {
@@ -391,7 +405,7 @@ function drawTile(ctx, ch, px, py, mx, my, t, ground) {
 function drawObject(ctx, m, o, px, py, ms, t) {
   const key = o.x + ',' + o.y;
   switch (o.type) {
-    case 'deco': tileImg(ctx, o.img, px, py); break;
+    case 'deco': if (!(typeof drawProp === 'function' && drawProp(ctx, o.img, px, py, t))) tileImg(ctx, o.img, px, py); break;
     case 'sign': if (!tileImg(ctx, 'sign', px, py)) { ctx.fillStyle = '#a16207'; ctx.fillRect(px + 14, py + 16, 4, 14); ctx.fillStyle = '#fde68a'; ctx.fillRect(px + 5, py + 5, 22, 14); } break;
     case 'item': if (!WORLD_STATE.flags[o.flag]) tileImg(ctx, 'capsule_pickup', px, py); break;
     case 'warp': if (!o.door) { if (!tileImg(ctx, 'stairs', px, py)) { ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(px + 4, py + 4, 24, 24); } }

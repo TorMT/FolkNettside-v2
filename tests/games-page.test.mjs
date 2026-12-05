@@ -254,5 +254,8 @@ test("Siving-Mon world v2: stretched overworld with routes, town paths and safe 
   assert.ok(r.deco>40); assert.equal(r.bad,0);
   assert.ok(r.creative>=12,`creative trainers placed (${r.creative})`);
   assert.ok(r.tiles.q>500&&r.tiles.g>1000);
-  assert.deepEqual(r.moved,[90,22]);
+  assert.deepEqual(r.moved,[118,22]);
+  // Lagringer fra verden v2 flyttes riktig: v2-koordinat tilbake til originalen og ut igjen med de nye sømmene
+  const mig=JSON.parse(run(`JSON.stringify([unstretch(STRETCH_V2.x,71+18),unstretch(STRETCH_V2.y,38+8),unstretch(STRETCH_V2.x,25),stretchPoint(MAP_DEFS[OW],71,38)])`));
+  assert.deepEqual(mig.slice(0,3),[71,38,20]); assert.deepEqual(mig[3],[117,46]);   // 72 + 8 + 8 (sømmer ved 19 og 20) + 8 (41) + 10 (44) + 6 (46) + 6 (66)
 });
