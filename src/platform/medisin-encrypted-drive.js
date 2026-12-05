@@ -3,9 +3,9 @@
  * Drive sees only opaque ciphertext; does not read/replace legacy plaintext
  * folk-medisin-v2.json. Scoped to a deterministic account vault name.
  */
-import {getGoogleAccessToken,getGoogleSessionSnapshot} from "./google-session.js?v=aa3f59a0c92fa5b6dd1a378ddf4f407bb08bd3cf";
-import {validateMedisinBackup} from "./medisin-drive.js?v=aa3f59a0c92fa5b6dd1a378ddf4f407bb08bd3cf";
-import {encryptMedisinVault,decryptMedisinVault,medisinVaultFileName} from "./medisin-vault.js?v=aa3f59a0c92fa5b6dd1a378ddf4f407bb08bd3cf";
+import {getGoogleAccessToken,getGoogleSessionSnapshot} from "./google-session.js?v=51d596fae2ff89d4d98427585b5a0c93fb98e333";
+import {validateMedisinBackup} from "./medisin-drive.js?v=51d596fae2ff89d4d98427585b5a0c93fb98e333";
+import {encryptMedisinVault,decryptMedisinVault,medisinVaultFileName} from "./medisin-vault.js?v=51d596fae2ff89d4d98427585b5a0c93fb98e333";
 
 const API="https://www.googleapis.com/drive/v3/files";
 const UPLOAD="https://www.googleapis.com/upload/drive/v3/files";

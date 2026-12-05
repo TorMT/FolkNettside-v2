@@ -1,4 +1,4 @@
-import {integrateWaterplaneContours} from "./waterplane-contours.js?v=aa3f59a0c92fa5b6dd1a378ddf4f407bb08bd3cf";
+import {integrateWaterplaneContours} from "./waterplane-contours.js?v=51d596fae2ff89d4d98427585b5a0c93fb98e333";
 
 const EPS=1e-10;
 

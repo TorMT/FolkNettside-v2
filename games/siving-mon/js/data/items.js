@@ -16,6 +16,8 @@ const ITEMS = {
   energidrikk:  { name: 'Energidrikk',      kind: 'heal', hp: 120,  price: 600,  unlock: 3, info: 'Gjenoppretter 120 HP.' },
   middag:       { name: 'Middag på Sit',    kind: 'heal', hp: 9999, price: 1000, unlock: 5, info: 'Gjenoppretter all HP.' },
   statuskur:    { name: 'Statuskur',        kind: 'cure', price: 250, unlock: 1, info: 'Fjerner negative statuseffekter.' },
+  // V8 B1 (V7 items_extra): utviklingsgjenstand for Tannhjulet → brukes først når utviklingen faktisk skjer
+  v7_gear_component: { name: 'Presisjonsgir', kind: 'evolution', price: 2500, info: 'En presisjonskomponent som gir et nytt drivverk. Brukes på et monster som kan utvikle seg med den.' },
   powernap:     { name: 'Powernap',         kind: 'revive', ratio: 0.5, price: 1000, unlock: 2, info: 'Gjenoppliver med 50 % HP.' },
   semesterferie:{ name: 'Semesterferie',    kind: 'revive', ratio: 1, pp: true, price: 2500, unlock: 6, info: 'Gjenoppliver med full HP og full PP.' },
   formelark:    { name: 'Formelark',        kind: 'pp', price: 900, unlock: 2, info: 'Fyller opp PP på alle angrepene til ett monster.' },
@@ -49,7 +51,7 @@ const BASE_STOCK = ['monkapsel', 'prokapsel', 'industri', 'kaffe', 'espresso', '
 const SHOPS = {
   mannhullet: [...BASE_STOCK, 'havkapsel'],
   hc: [...BASE_STOCK, 'havkapsel'],
-  smorekoppen: [...BASE_STOCK, 'formelark'],
+  smorekoppen: [...BASE_STOCK, 'formelark', 'v7_gear_component'],
   omega: [...BASE_STOCK, 'formelark'],
   berg: [...BASE_STOCK, 'feltkapsel'],
   aarhonen: [...BASE_STOCK, 'feltkapsel'],

@@ -2,10 +2,10 @@ import {
   DEFAULT_FLUIDS,DEFAULT_UNITS,INPUTS,OUTPUTS,PROCESS_TYPES,TABLE4_PRESETS,
   computeBatch,computeCourseReferenceTable,computeProcess,computeState,computeTable4,convertCoolPropDraftUnits,courseCalibrationSummary,courseTableConfig,courseTableDefaultRows,courseTableLabel,processTargetOptions,
   rowsToCSV,rowsToJSON,saturationWarning,tableReferenceProfile,unitLabel
-} from "./coolprop-core.js?v=aa3f59a0c92fa5b6dd1a378ddf4f407bb08bd3cf";
-import {getCoolProp} from "../vendor/coolprop-runtime.js?v=aa3f59a0c92fa5b6dd1a378ddf4f407bb08bd3cf";
-import {mountCoolPropDiagram} from "./coolprop-diagram-view.js?v=aa3f59a0c92fa5b6dd1a378ddf4f407bb08bd3cf";
-import {COOLPROP_HELP,searchCoolPropHelp} from "./coolprop-help.js?v=aa3f59a0c92fa5b6dd1a378ddf4f407bb08bd3cf";
+} from "./coolprop-core.js?v=51d596fae2ff89d4d98427585b5a0c93fb98e333";
+import {getCoolProp} from "../vendor/coolprop-runtime.js?v=51d596fae2ff89d4d98427585b5a0c93fb98e333";
+import {mountCoolPropDiagram} from "./coolprop-diagram-view.js?v=51d596fae2ff89d4d98427585b5a0c93fb98e333";
+import {COOLPROP_HELP,searchCoolPropHelp} from "./coolprop-help.js?v=51d596fae2ff89d4d98427585b5a0c93fb98e333";
 
 function esc(value){
   return String(value??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
