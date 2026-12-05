@@ -152,7 +152,14 @@ function stretchMap(m, st) {
   const X = x => x + stretchShift(sx, x), Y = y => y + stretchShift(sy, y);
   const rect = r => { const x2 = X(r.x + r.w - 1), y2 = r.h != null ? Y(r.y + r.h - 1) : null; r.x = X(r.x); r.w = x2 - r.x + 1; if (y2 != null) { r.y = Y(r.y); r.h = y2 - r.y + 1; } else r.y = Y(r.y); };
   const objs = Object.values(m.objects); m.objects = {};
-  for (const o of objs) { o.x = X(o.x); o.y = Y(o.y); m.objects[o.x + ',' + o.y] = o; }
+  for (const o of objs) {
+    const ox = o.x, oy = o.y; o.x = X(ox); o.y = Y(oy); m.objects[o.x + ',' + o.y] = o;
+    // En sperre (gate) som står på en søm, må også stå på kopiene, ellers kan man gå rundt den
+    if (o.type === 'gate') {
+      for (const [at, n] of sx) if (at === ox) for (let k = 1; k <= n; k++) { const c = { ...o, x: o.x + k }; m.objects[c.x + ',' + c.y] = c; }
+      for (const [at, n] of sy) if (at === oy) for (let k = 1; k <= n; k++) { const c = { ...o, y: o.y + k }; m.objects[c.x + ',' + c.y] = c; }
+    }
+  }
   m.zones.forEach(rect); m.facades.forEach(rect); m.over.forEach(rect);
   m.marks = new Map([...m.marks].map(([k, v]) => { const [x, y] = k.split(',').map(Number); return [X(x) + ',' + Y(y), v]; })); m.labels.forEach(l => { const x2 = X(l.x + l.w - 1); l.x = X(l.x); l.y = Y(l.y); l.w = x2 - l.x + 1; });
   for (const a of Object.values(m.anchors)) { a.x = X(a.x); a.y = Y(a.y); }

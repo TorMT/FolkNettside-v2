@@ -1154,6 +1154,17 @@ addAfterStretch(OW, m => {
       'LIIS: «Jada, jeg går kjemi. Men linjeforeningsgreiene er ikke helt meg. Noen må jo holde balansen her, så da ble det Anti-HC.»',
       'LIIS: «Har du lyst å bli med og padle en gang? Kajakkene står klare, og vi padler ut fra kaia på torsdager. Alle er velkomne – også HC-folk.»'] });
   }
+  // Mannhullet: fiskemarked og naust i vest, seilforeningen med båter i øst (havnebyen ble bredere med bysømmene)
+  { const [, x0, y0, w, h] = R('mannhullet'), a = col(66), e = col(87);
+    D([[a + 1, y0 + 3, 'stand'], [a + 3, y0 + 3, 'stand'], [a + 5, y0 + 3, 'stand'], [a + 1, y0 + 6, 'barrel'], [a + 5, y0 + 6, 'crate'], [a + 2, y0 + 14, 'boat'], [a + 5, y0 + 16, 'boat']]);
+    N(a + 3, y0 + 5, ['Fiskehandler: «Dagens fangst: torsk, sei og en sko. Skoen er dyrest, den er fra Prada.»'], 'mannhullet_03', 'down');
+    S(a + 1, y0 + 9, 4, 3, 'house_red');                                         // naust
+    N(a + 5, y0 + 12, 'Gammel los: «Jeg har lost skip inn til Trondheim i førti år. GPS-en har jeg aldri skrudd på. Den har aldri spurt.»', 'mannhullet_05', 'left');
+    S(e + 1, y0 + 3, 5, 3, 'mannhullet_club');                                   // seilforeningen
+    D([[e + 6, y0 + 4, 'lamp'], [e + 1, y0 + 15, 'boat'], [e + 4, y0 + 16, 'boat'], [e + 6, y0 + 13, 'barrel']]);
+    N(e + 3, y0 + 11, ['Seiler: «Seilforeningen har tre båter og tolv meninger om hvordan de skal rigges.»', 'Seiler: «Kom igjen når du har lært Fremdrift, så tar vi deg med rundt Munkholmen.»'], 'mannhullet_02', 'down');
+    I(e + 7, y0 + 13, 'semesterferie', 'mh_1');
+  }
   // Smørekoppen: Revolve-testbanen i øst, lagerplass med containere tvers gjennom byen
   { const [, x0, y0, w, h] = R('smorekoppen'), a = col(87), b = row(71);
     S(a + 2, y0 + 1, 5, 3, 'smorekoppen_verksted');
