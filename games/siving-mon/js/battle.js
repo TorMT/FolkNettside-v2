@@ -342,7 +342,10 @@ async function runBattle(opts) {
     }
     sync(P); sync(E);
   }
-  const enemyMove = () => RULES.aiPickMove(E.c, P.c, E.mon.moves, MOVES, TYPE_CHART);
+  // V8 E: fagmestere og bosser bruker strategi-AI (js/ai.js); vanlige trenere og ville monstre de enkle scorene
+  const bossId = !opts.pvp && !opts.wild && opts.trainer && typeof isBoss === 'function' && isBoss(opts.trainer) ? opts.trainer : null;
+  const aiState = { turn: 0, lastSwitch: -99 };
+  const enemyMove = () => bossId ? bossPickMove(E, P, bossId) : RULES.aiPickMove(E.c, P.c, E.mon.moves, MOVES, TYPE_CHART);
 
   async function pickPartyMember(text, cancel) {
     while (true) {
@@ -455,8 +458,16 @@ async function runBattle(opts) {
       }
 
       if (move) {
-        const em = enemyMove();
-        const order = RULES.turnOrder(P.c, move, E.c, em);
+        aiState.turn++;
+        // Bossen kan bytte (før angrepene) hvis det aktive monsteret er i alvorlig fare og benken tåler det bedre
+        const sw = bossId ? bossWantsSwitch(E, P, enemy, bossId, aiState) : -1;
+        if (sw >= 0) {
+          await say(`${opts.trainerName || 'Motstanderen'} kaller tilbake ${monName(E.mon)}!`);
+          sync(E); E = side(enemy[sw]); view.hideE = false; aiState.lastSwitch = aiState.turn;
+          await say(`${opts.trainerName || 'Motstanderen'} sender ut ${monName(E.mon)}!`);
+        }
+        const em = sw >= 0 ? null : enemyMove();
+        const order = sw >= 0 ? [0] : RULES.turnOrder(P.c, move, E.c, em);
         for (const k of order) {
           if (P.c.hp <= 0 || E.c.hp <= 0) break;
           if (k === 0) await act(P, E, move); else await act(E, P, em);

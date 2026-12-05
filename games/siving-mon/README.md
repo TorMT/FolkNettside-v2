@@ -265,6 +265,16 @@ forteller av og til hvor du bør gå videre (`veiHint()`), sørover over sundet 
 - **Vennskap:** tallverdien og STAB-bonusen vises på kortet.
 - **Sekk:** Presisjonsgir ligger under «Spesielt».
 
+## Kamp-AI og balansemåling (V8 E)
+- **Fagmestere, Rektor og Eksamen** bruker `bossPickMove` (`js/ai.js`). Den bygger på motorens egen AI, med to rettelser:
+  - et sikkert KO tas alltid, med prioritet først
+  - statusangrep brukes aldri mot et mål som ikke kan få statusen
+- Vanlige trenere og ville monstre bruker fortsatt `RULES.aiPickMove`. AI-en ser aldri spillerens valg på forhånd.
+- **Bytte for bosser** finnes (`bossWantsSwitch`), men er slått av (`BOSS_SWITCHING`). Målingen viste at bytte svekket bossen.
+- **`node tools/balance-sim.mjs [N]`** kjører motoren uten nettleser: tre spillerlag mot hver fagmester, enkel AI og strategi-AI, med seedet tilfeldighet. Den skriver vinnerandel, turer og bytter.
+  - Måling med N=100: flere fagmestere ligger langt utenfor målet på 55–80 % spillerseier, f.eks. gym1 mot Stål-starter 0 % og gym6 1–7 %.
+  - Lagene er ikke justert ennå. Det er et designvalg (moveset, holdegjenstander, lagdekning).
+
 ## Menyer, chat og spillere
 
 På PC (mus og bred skjerm) legger panelene seg som vinduer over spillet: menyen er en smal liste til høyre, kart og
