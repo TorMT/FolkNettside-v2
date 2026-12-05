@@ -47,11 +47,15 @@ async function offerMove(mon, id, say) {
   }
 }
 const learnMove = offerMove;
-function moveLabel(id, mon) {
+// V8 C3: type, kategori, styrke, treffsikkerhet, PP, prioritet, STAB (samme type som brukeren) og beskrivelse
+function moveLabel(id, mon, userTypes) {
   const m = moveObj(id), ty = TYPES[m.type] || { name: 'Typeløs', color: '#999' };
   const pp = mon && mon.pp && MOVES[id] ? ` · PP ${mon.pp[id] ?? m.pp}/${m.pp}` : '';
   const cat = m.category === 'physical' ? 'fysisk' : m.category === 'special' ? 'spesial' : 'status';
-  return `${esc(m.name)} <small style="color:${ty.color}">${ty.name} · ${cat}${m.power ? ' · ' + m.power : ''}${pp}${m.priority ? ' · prioritet ' + m.priority : ''}</small>`;
+  const acc = m.acc && m.acc < 100 ? ` · ${m.acc} %` : '';
+  const stab = m.power && userTypes && userTypes.includes(m.type) ? ' · <b title="Samme type som monsteret: ×1,5">STAB</b>' : '';
+  const desc = m.description ? `<br><small class="muted move-desc">${esc(m.description)}</small>` : '';
+  return `${esc(m.name)} <small style="color:${ty.color}">${ty.name} · ${cat}${m.power ? ' · ' + m.power : ''}${acc}${pp}${m.priority ? ' · prioritet ' + m.priority : ''}</small>${stab ? `<small>${stab}</small>` : ''}${desc}`;
 }
 
 async function gainXp(mon, amount, say) {
@@ -338,7 +342,10 @@ async function runBattle(opts) {
     }
     sync(P); sync(E);
   }
-  const enemyMove = () => RULES.aiPickMove(E.c, P.c, E.mon.moves, MOVES, TYPE_CHART);
+  // V8 E: fagmestere og bosser bruker strategi-AI (js/ai.js); vanlige trenere og ville monstre de enkle scorene
+  const bossId = !opts.pvp && !opts.wild && opts.trainer && typeof isBoss === 'function' && isBoss(opts.trainer) ? opts.trainer : null;
+  const aiState = { turn: 0, lastSwitch: -99 };
+  const enemyMove = () => bossId ? bossPickMove(E, P, bossId) : RULES.aiPickMove(E.c, P.c, E.mon.moves, MOVES, TYPE_CHART);
 
   async function pickPartyMember(text, cancel) {
     while (true) {
@@ -425,7 +432,7 @@ async function runBattle(opts) {
           const mi = await UI.choose('Velg angrep', P.mon.moves.map(id => {
             const m = MOVES[id], eff = opts.wild || !opts.pvp ? RULES.typeEffectiveness(m.type, SPECIES[E.mon.species], TYPE_CHART) : 1;
             const tip = m.power && eff !== 1 ? ` · ${eff === 0 ? 'ingen effekt' : eff > 1 ? 'effektivt ×' + eff : 'svakt ×' + eff}` : '';
-            return { html: moveLabel(id, { pp: P.c.pp }) + (tip ? `<small> ${tip}</small>` : ''), disabled: (P.c.pp[id] ?? 0) <= 0 };
+            return { html: moveLabel(id, { pp: P.c.pp }, monTypes(P.mon)) + (tip ? `<small> ${tip}</small>` : ''), disabled: (P.c.pp[id] ?? 0) <= 0 };
           }), { columns: 2 });
           if (mi === -1) continue;
           move = MOVES[P.mon.moves[mi]];
@@ -451,8 +458,16 @@ async function runBattle(opts) {
       }
 
       if (move) {
-        const em = enemyMove();
-        const order = RULES.turnOrder(P.c, move, E.c, em);
+        aiState.turn++;
+        // Bossen kan bytte (før angrepene) hvis det aktive monsteret er i alvorlig fare og benken tåler det bedre
+        const sw = bossId ? bossWantsSwitch(E, P, enemy, bossId, aiState) : -1;
+        if (sw >= 0) {
+          await say(`${opts.trainerName || 'Motstanderen'} kaller tilbake ${monName(E.mon)}!`);
+          sync(E); E = side(enemy[sw]); view.hideE = false; aiState.lastSwitch = aiState.turn;
+          await say(`${opts.trainerName || 'Motstanderen'} sender ut ${monName(E.mon)}!`);
+        }
+        const em = sw >= 0 ? null : enemyMove();
+        const order = sw >= 0 ? [0] : RULES.turnOrder(P.c, move, E.c, em);
         for (const k of order) {
           if (P.c.hp <= 0 || E.c.hp <= 0) break;
           if (k === 0) await act(P, E, move); else await act(E, P, em);
@@ -524,7 +539,7 @@ async function runBattle(opts) {
           const mi = await UI.choose('Velg angrep', P.mon.moves.map(id => {
             const m = MOVES[id], eff = RULES.typeEffectiveness(m.type, SPECIES[E.mon.species], TYPE_CHART);
             const tip = m.power && eff !== 1 ? ` · ${eff === 0 ? 'ingen effekt' : eff > 1 ? 'effektivt ×' + eff : 'svakt ×' + eff}` : '';
-            return { html: moveLabel(id, { pp: P.c.pp }) + (tip ? `<small> ${tip}</small>` : ''), disabled: (P.c.pp[id] ?? 0) <= 0 };
+            return { html: moveLabel(id, { pp: P.c.pp }, monTypes(P.mon)) + (tip ? `<small> ${tip}</small>` : ''), disabled: (P.c.pp[id] ?? 0) <= 0 };
           }), { columns: 2 });
           if (mi >= 0) choice = { t: 'move', i: mi };
         } else if (a === 1) {
@@ -586,6 +601,97 @@ async function runBattle(opts) {
   }
 
   // Sekk i kamp
+  // ---------- Fangst: egen nærbilde-scene med kast, panorering og tre vipp ----------
+  // Kameraet zoomer inn på stedet der kapselen landet (egen «skjerm» med svarte felt og spotlys), kapselen vipper inntil
+  // tre ganger med økende pauser, og først etter en siste stille pause avgjøres det. Ved redusert bevegelse: tekst i stedet.
+  function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function tween(ms, f) { return new Promise(res => { const t0 = performance.now(); const tick = now => { const t = Math.min(1, (now - t0) / ms); f(t); if (t < 1) requestAnimationFrame(tick); else res(); }; requestAnimationFrame(tick); }); }
+  async function catchScene(itemSrc, holds, caught) {
+    if (reduced || !ctx) {
+      for (let i = 0; i < Math.min(holds, 3); i++) await say(['Én …', 'To …', 'Tre …'][i]);
+      if (!caught) { view.hideE = false; await say(holds >= 3 ? 'Å nei! Den slapp løs i siste liten!' : 'Kapselen åpnet seg. Monsteret brøt seg fri.'); }
+      return;
+    }
+    const W = cv.width, H = cv.height, sp = SPECIES[E.mon.species]?.sprite ? img(E.mon.shiny && typeof shinySrc === 'function' ? shinySrc(E.mon.species, false) : SPECIES[E.mon.species].sprite) : null, GROUND = H * 0.66, CX = W / 2;
+    const capsule = (x, y, sc, rot = 0, glow = 0) => {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+      if (glow) { ctx.fillStyle = `rgba(253,224,71,${0.35 * glow})`; ctx.beginPath(); ctx.arc(0, -12 * sc / 3, 26 * sc / 3, 0, 7); ctx.fill(); }
+      if (!drawImg(ctx, itemSrc, -12 * sc, -24 * sc, 24 * sc, 24 * sc)) { ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(0, -12 * sc, 12 * sc, Math.PI, 0); ctx.fill(); ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(0, -12 * sc, 12 * sc, 0, Math.PI); ctx.fill(); }
+      ctx.restore();
+    };
+    const closeUp = (k, cap) => {          // k: 0 = kampbildet, 1 = nærbildet
+      ctx.save();
+      // Fokuspunktet (der kapselen landet) flyttes til midten av skjermen og forstørres
+      const z = 1 + 1.6 * k, fx = EPOS.x, fy = EPOS.y + 40;
+      ctx.translate(fx + (CX - fx) * k, fy + (H * 0.62 - fy) * k); ctx.scale(z, z); ctx.translate(-fx, -fy);
+      drawBg();
+      ctx.restore();
+      // Spotlys og svarte felt glir inn
+      const g = ctx.createRadialGradient(CX, GROUND, 20, CX, GROUND, W * 0.55);
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(2,6,23,${0.75 * k})`);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 56 * k); ctx.fillRect(0, H - 56 * k, W, 56 * k);
+      if (cap) cap();
+    };
+    view.busy = true;
+    try {
+      // 1. Kast fra spilleren mot monsteret, blink og monsteret suges inn
+      await tween(620, t => {
+        drawScene(performance.now());
+        const x = PPOS.x + (EPOS.x - PPOS.x) * t, y = PPOS.y - 40 + (EPOS.y - PPOS.y) * t - Math.sin(Math.PI * t) * 150;
+        capsule(x, y, 2, t * 9);
+      });
+      Sound.sfx('confirm');
+      await tween(420, t => {
+        view.hideE = true; drawScene(performance.now());
+        if (sp && sp.complete && sp.naturalWidth) { ctx.save(); ctx.globalAlpha = 1 - t; const sz = 120 * EPOS.s / 2.5 * (1 - t); ctx.drawImage(sp, EPOS.x - sz / 2, EPOS.y - sz / 2 - 20 * t, sz, sz); ctx.restore(); }
+        ctx.fillStyle = `rgba(255,255,255,${0.7 * (1 - t)})`; ctx.fillRect(0, 0, W, H);
+        capsule(EPOS.x, EPOS.y, 2, 0, 1 - t);
+      });
+      // 2. Panorer inn til nærbildet mens kapselen faller ned
+      const capX = t => EPOS.x + (CX - EPOS.x) * ease(t), capY = t => EPOS.y + (GROUND - EPOS.y) * ease(t);
+      await tween(720, t => closeUp(ease(t), () => capsule(capX(t), capY(t), 2 + 2 * ease(t))));
+      // 3. To små sprett
+      for (const [h, ms] of [[40, 260], [14, 180]]) {
+        await tween(ms, t => closeUp(1, () => { shadow(); capsule(CX, GROUND - Math.sin(Math.PI * t) * h, 4); }));
+        Sound.sfx('menu');
+      }
+      function shadow(w = 1) { ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(CX, GROUND + 4, 44 * w, 10 * w, 0, 0, 7); ctx.fill(); }
+      const still = ms => tween(ms, () => closeUp(1, () => { shadow(); capsule(CX, GROUND, 4); }));
+      // 4. Inntil tre vipp, med lengre pause før hvert
+      const wobbles = Math.min(3, holds + (caught ? 0 : 1));
+      for (let i = 0; i < wobbles; i++) {
+        await still(380 + i * 160);
+        const dir = i % 2 ? -1 : 1;
+        await tween(520, t => closeUp(1, () => { shadow(); capsule(CX + Math.sin(t * Math.PI * 2) * 6 * dir, GROUND, 4, Math.sin(t * Math.PI * 2) * 0.42 * dir); }));
+        Sound.sfx('menu');
+        if (i >= holds) break;                      // brøt ut under dette vippet
+      }
+      // 5. Siste stille pause (spenning) og avgjørelsen
+      if (holds >= 3) await still(caught ? 900 : 1100);
+      if (caught) {
+        Sound.sfx('confirm');
+        await tween(900, t => closeUp(1, () => {
+          shadow(); capsule(CX, GROUND, 4, 0, Math.sin(Math.PI * Math.min(1, t * 1.5)));
+          for (let k = 0; k < 6; k++) {                 // stjerner skytes ut
+            const a = -Math.PI / 2 + (k - 2.5) * 0.45, r = 30 + 90 * t;
+            ctx.fillStyle = `rgba(253,224,71,${1 - t})`; ctx.font = `${18 + 8 * (1 - t)}px system-ui`; ctx.fillText('★', CX + Math.cos(a) * r - 8, GROUND - 50 + Math.sin(a) * r);
+          }
+        }));
+      } else {
+        Sound.sfx('escape');
+        await tween(420, t => closeUp(1, () => {
+          ctx.fillStyle = `rgba(255,255,255,${1 - t})`; ctx.fillRect(0, 0, W, H);
+          capsule(CX - 30 * t, GROUND - 20 * t, 4, -0.8 * t); capsule(CX + 30 * t, GROUND - 20 * t, 4, 0.8 * t);
+        }));
+        view.hideE = false;
+      }
+      // 6. Tilbake til kampbildet
+      await tween(520, t => { if (caught) closeUp(1 - ease(t), () => { shadow(1 - t); capsule(CX + (EPOS.x - CX) * ease(t), GROUND + (EPOS.y - GROUND) * ease(t), 4 - 2 * ease(t)); }); else { closeUp(1 - ease(t)); if (t > 0.5) drawScene(performance.now()); } });
+    } finally { view.busy = false; }
+    if (!caught) await say(holds >= 3 ? 'Å nei! Den slapp løs i siste liten!' : holds === 0 ? 'Kapselen åpnet seg med en gang!' : 'Kapselen åpnet seg. Monsteret brøt seg fri.');
+  }
+
   async function useItemInBattle() {
     const bag = game.save.bag;
     const keys = Object.keys(ITEMS).filter(k => bag[k] > 0 && ['ball', 'heal', 'cure', 'revive', 'pp'].includes(ITEMS[k].kind));
@@ -603,18 +709,14 @@ async function runBattle(opts) {
       if (E.c.status) mult *= 1.5;
       if (P.mon.heldItem === 'fadderband') mult *= HELD.fadderband.value;
       const chance = it.guaranteed ? 1 : Math.min(1, sp.catchRate * mult * (1 - 0.75 * E.c.hp / E.c.base.hp) + 0.03);
-      const caught = it.guaranteed || [0, 1, 2].every(() => Math.random() <= Math.pow(chance, 1 / 3));
-      if (ANIM && !reduced) {
-        view.busy = true;
-        try {
-          await SivingAnimationV5.animate(2100, t => {
-            drawBg();
-            ANIM.capture(ctx, { id: String(P.mon.species), side: 'back', x: PPOS.x, y: PPOS.y }, { id: String(E.mon.species), side: 'front', x: EPOS.x, y: EPOS.y }, t,
-              { success: caught, scale: EPOS.s, item: key === 'masterkapsel' ? 'assets/items/masterkapsel.png' : key === 'prokapsel' ? 'assets/items/pro_kapsel.png' : key === 'industri' ? 'assets/items/industrikapsel.png' : 'assets/items/mon_kapsel.png' });
-            drawHud();
-          });
-        } finally { view.busy = false; }
-      }
+      // Fire kontroller (tre vipp og et siste klikk) med p = sjanse^(1/4), så den samlede sjansen er uendret.
+      // Antall vellykkede kontroller avgjør hvor lenge kapselen holder: den kan slippe ut også etter tredje vipp.
+      const p4 = Math.pow(chance, 1 / 4);
+      let holds = 0;
+      if (it.guaranteed) holds = 4; else while (holds < 4 && Math.random() <= p4) holds++;
+      const caught = holds === 4;
+      const itemSrc = key === 'masterkapsel' ? 'assets/items/masterkapsel.png' : key === 'prokapsel' ? 'assets/items/pro_kapsel.png' : key === 'industri' ? 'assets/items/industrikapsel.png' : 'assets/items/mon_kapsel.png';
+      await catchScene(itemSrc, holds, caught);
       if (caught) {
         view.hideE = true;
         await say(`${monName(E.mon)} ble registrert i Siving-dex!`);
@@ -626,7 +728,6 @@ async function runBattle(opts) {
         if (m.shiny) unlockAchievement('shiny');
         return 'caught';
       }
-      await say('Kapselen åpnet seg. Monsteret brøt seg fri.');
       return 'used';
     }
     if (it.kind === 'heal') {

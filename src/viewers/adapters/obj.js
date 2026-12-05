@@ -1,6 +1,6 @@
-import {modelDocumentFromThree} from "../three-model-import.js?v=51d596fae2ff89d4d98427585b5a0c93fb98e333";
-import {renderModelWorkbench} from "../model-workbench.js?v=51d596fae2ff89d4d98427585b5a0c93fb98e333";
-import {escapeHTML} from "../utils.js?v=51d596fae2ff89d4d98427585b5a0c93fb98e333";
+import {modelDocumentFromThree} from "../three-model-import.js?v=5841ba2a9f44d6bb54addfce828519ff74da0b96";
+import {renderModelWorkbench} from "../model-workbench.js?v=5841ba2a9f44d6bb54addfce828519ff74da0b96";
+import {escapeHTML} from "../utils.js?v=5841ba2a9f44d6bb54addfce828519ff74da0b96";
 export async function render(container,resource){
   const url=resource.path||resource.url;
   const response=await fetch(url);

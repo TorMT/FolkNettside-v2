@@ -1,13 +1,13 @@
-import {getGoogleSessionSnapshot,subscribeGoogleSession} from "../../platform/google-session.js?v=51d596fae2ff89d4d98427585b5a0c93fb98e333";
+import {getGoogleSessionSnapshot,subscribeGoogleSession} from "../../platform/google-session.js?v=5841ba2a9f44d6bb54addfce828519ff74da0b96";
 import {
   readAccountVault,writeAccountVault,encryptAccountVault,decryptAccountVault,
   validateAccountVaultFolder
-} from "../../platform/account-vault-sync.js?v=51d596fae2ff89d4d98427585b5a0c93fb98e333";
+} from "../../platform/account-vault-sync.js?v=5841ba2a9f44d6bb54addfce828519ff74da0b96";
 import {
   validateIngredient,parseIngredientArchive,ingredientId,validateInventory,newInventory,
   importInventory,upsertInventory,deleteInventory,mergeInventory,visibleInventory
-} from "./inventory-model.js?v=51d596fae2ff89d4d98427585b5a0c93fb98e333";
-export {validateIngredient,parseIngredientArchive} from "./inventory-model.js?v=51d596fae2ff89d4d98427585b5a0c93fb98e333";
+} from "./inventory-model.js?v=5841ba2a9f44d6bb54addfce828519ff74da0b96";
+export {validateIngredient,parseIngredientArchive} from "./inventory-model.js?v=5841ba2a9f44d6bb54addfce828519ff74da0b96";
 
 const STORAGE="folk-v2-brewing-ingredients-v1";
 const PURPOSE="brew-inventory";
