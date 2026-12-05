@@ -159,7 +159,7 @@ tegnes sortert sammen med personene etter nederste rad, så taket dekker deg nå
 
 Fiskeren fra Molde (ytterst på den vestre brygga i Mannhullet, snakker moldedialekt) prøver å selge deg bilen sin og
 tilbyr deg en fiskestang; sier du nei, kan du snakke med ham igjen. Med fiskestangen fisker du i vannet du står vendt mot
-(Enter eller Sekk → Bruk) og møter monstrene fra vannsonen der (`fish()` i game.js). Maskinstudenten ved Revolve-banen i
+(E, Enter eller A, eller Sekk → Bruk) og møter monstrene fra vannsonen der (`fish()` i game.js). Maskinstudenten ved Revolve-banen i
 Smørekoppen gir deg en sykkel (C eller Sekk → Bruk, går av innendørs og på vann). To fremmede i hver by får `hint` og
 forteller av og til hvor du bør gå videre (`veiHint()`), sørover over sundet til HC og videre langs prøvene.
 

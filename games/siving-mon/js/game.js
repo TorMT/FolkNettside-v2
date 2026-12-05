@@ -304,7 +304,7 @@ async function startMenu() {
           </form>`) : '<p class="muted">Nettfunksjonene er ikke slått på, så spillet lagres bare i denne nettleseren.</p>'}</div>
       </div>
       ${hasOld ? '<p class="muted small">Spillet er bygget om (versjon 2). En gammel lagring fra versjon 1 er tatt vare på i nettleseren, men kan ikke spilles videre.</p>' : ''}
-      <p class="muted small keys"><kbd>←↑↓→</kbd>/<kbd>WASD</kbd> gå · <kbd>Enter</kbd> snakk/velg · <kbd>Esc</kbd> tilbake · <kbd>M</kbd> meny</p>`;
+      <p class="muted small keys"><kbd>←↑↓→</kbd>/<kbd>WASD</kbd> gå · <kbd>E</kbd>/<kbd>Enter</kbd> snakk/bruk · <kbd>Esc</kbd> tilbake · <kbd>M</kbd> meny</p>`;
     paintMonCanvases(body);
     const err = body.querySelector('.err');
     const auth = async action => {
@@ -445,7 +445,7 @@ async function step(dir) {
   if (!walkable(m, nx, ny)) {
     const o = objAt(m, nx, ny), ch = tileAt(m, nx, ny);
     if (o && o.type === 'gate' && o.text) { game.held.clear(); await withBusy(() => UI.say(o.text)); }
-    else if (TILES[ch] && TILES[ch].field && !o) { game.held.clear(); await withBusy(() => useField(TILES[ch].field, nx, ny)); }
+    else if (TILES[ch] && TILES[ch].field && !o && !WATER.has(ch)) { game.held.clear(); await withBusy(() => useField(TILES[ch].field, nx, ny)); }   // vann: bare når du samhandler med det
     return;
   }
   if (s.cycling && WATER.has(tileAt(m, nx, ny))) s.cycling = false;
@@ -533,6 +533,7 @@ async function interact() {
   const o = objAt(m, x, y), ms = mapState(m.id);
   const fv = followerView();
   if (!o && fv && fv.x === x && fv.y === y) return withBusy(talkToFollower);
+  let after = null;   // handling som må kjøre etter at dialogen er lukket (f.eks. seile ut)
   await withBusy(async () => {
     if (o) switch (o.type) {
       case 'sign': return UI.say(o.text);
@@ -570,9 +571,20 @@ async function interact() {
       case 'gate': if (o.text) return UI.say(o.text); return;
     }
     const ch = tileAt(m, x, y);
-    if (WATER.has(ch) && s.bag.fiskestang) return fish(false);
+    if (WATER.has(ch)) {
+      // Vannet reagerer bare når du samhandler med det. Det du kan gjøre her samles i et valg:
+      // ett alternativ → bekreft det, flere → velg, ingen → hint om hva som trengs.
+      const acts = [];
+      if (s.bag.fiskestang) acts.push(['🎣 Fisk', () => fish(false)]);
+      // Står du alt på vannet, seiler du bare videre; ellers kan du seile ut herfra
+      if (walkable(m, x, y) && !WATER.has(tileAt(m, s.x, s.y))) acts.push(['⛵ Seil ut', () => { after = () => step(s.dir); }]);
+      if (!acts.length) return useField('seile', x, y);
+      const pick = await UI.choose(acts.length > 1 ? 'Vannet ligger stille. Hva vil du gjøre?' : 'Vannet ligger stille.', [...acts.map(a => a[0]), 'La være']);
+      return acts[pick] ? acts[pick][1]() : null;
+    }
     if (TILES[ch] && TILES[ch].field) return useField(TILES[ch].field, x, y);
   });
+  if (after) await after();
 }
 async function talk(t, o) {
   if (!t) return;
