@@ -9,7 +9,7 @@ const SCENES = {}; // historiescener per ID
 
 // ===================== Prolog =====================
 SCENES.prolog_room = {
-  kalender: 'Barsling i dag. Oppmøte: Tyholt. Ta med deg selv. Resten finner du ut av.',
+  kalender: 'Barsling i dag. Oppmøte: Tyholt. Ta med deg selv. Resten finner du ut underveis.',
   seng: 'Her tilbringes mesteparten av studietiden. I hvert fall den delen du skulle brukt på matte.',
   pc: 'Siving-dex: Konto klar. Registrerte monstre: 0. Et imponerende utgangspunkt.',
   kjoleskap: 'En halv ost og tre bokser energidrikk. Lånekassen kommer snart.',
@@ -56,11 +56,11 @@ D.rival_prolog = {
 };
 SCENES.prolog_services = [
   ['Fadder', 'RAPIDO fikser hele laget gratis. Sit-kiosken fikser lommeboka motsatt vei.'],
-  ['RAPIDO-medarbeider', 'Legg kapslene på disken. Vi gjenoppretter HP, angrepsbruk og status.'],
+  ['RAPIDO-medarbeider', 'Legg kapslene på disken. Vi fyller opp HP og PP og fjerner statusproblemer.'],
   ['Sit-medarbeider', 'Mon-kapsler, kaffe og middag. Priser står på menyen. Vi tar ikke studiepoeng som betaling.'],
   ['Fadder', 'Gå østover mot Tyholttårnet. I gresset der lærer du å fange.'],
 ];
-SCENES.prolog_catch = [['Fadder ved gresset', 'Svekk det ville monsteret før du kaster en kapsel. Ikke slå det helt ut; da blir det vanskelig å fange.']];
+SCENES.prolog_catch = [['Fadder ved gresset', 'Svekk det ville monsteret før du kaster en kapsel. Ikke slå det helt ut – da kan du ikke fange det.']];
 SCENES.prolog_caught = [['Fadder', 'Der ja! Nå har du et lag. Husk at forskjellige typer kan hjelpe deg utenfor kamp også.']];
 D.mh_fadder = { repeat: [[['Fadder', 'Husk å møte på forelesning en gang iblant. Det er visst derfor vi har fått dette bygget.']], [['Fadder', 'Førsteklassingene kjenner alle. Femteklassingene kjenner bare innleveringsfristen.']]] };
 
@@ -69,7 +69,7 @@ SCENES.man_missing_ship = {
   start: [['Havbassengassistent', 'Vi skulle kjøre slepeforsøk, men modellskipet er borte. Det lå ikke i budsjettet.'], ['Assistent', 'Se i båthuset og langs kaia. Vi trenger både skipet og fremdriftsmodulen.'], ['Assistent', 'Spør folk på havna først. Fyrvokteren, fiskerne og matrosen ved Havnegata ser alt som skjer her.']],
   active: [['Assistent', 'Båthuset ligger ved Tyholttårnet, øst for byen. Jeg har låst det opp for deg.']],
   vakt: [['Båthusvakt', 'Noen trillet en modell forbi her. De sa det var et tverrfaglig prosjekt. Jeg burde ha bedt om prosjektnummer.']],
-  skip: ['Skroget er intakt. En viktig modul mangler. Det ligger ferske merker etter demontering.'],
+  skip: ['Skroget er intakt, men fremdriftsmodulen mangler. Det ligger ferske merker etter demontering.'],
   agent_pre: [['Mystisk trener', 'Vi har lånt litt ingeniørkompetanse. Dere har jo nok av den.'], ['Mystisk trener', 'Skal du ha skipet tilbake, må du slå meg først.']],
   agent_win: [['Mystisk trener', 'Modulen er allerede på vei. Lykke til med å finne ut hvor.'], 'Du fant et adgangskort med et ukjent symbol.'],
   retur: [['Assistent', 'Skipet er tilbake! Vi får finne en erstatning for modulen. Det kortet burde du beholde.']],
@@ -79,7 +79,7 @@ D.man_trial = {
   intro: [['Marinprofessoren', 'Et skip må flyte, kunne styres og ha tilstrekkelig fremdrift. I den rekkefølgen.'], ['Professoren', 'Juster vannstanden og åpne slusene så modellen når mål. Se på nivåmerkene.']],
   wrong: [['Professoren', 'Se på vannstanden. Slusa kan ikke løse alle problemer med større motorkraft.']],
   pre_battle: [['Professoren', 'Modellen er gjennom. Nå tester vi hvor godt du behersker Hav-monstre.']],
-  win: [['Professoren', 'Bestått! Havmedaljen, 7,5 studiepoeng og Fremdrift. Nå kan kompatible monstre føre deg over rolig vann.']],
+  win: [['Professoren', 'Bestått! Havmedaljen, 7,5 studiepoeng og Fremdrift. Lær Fremdrift til et kompatibelt monster, og ha det blant de fire aktive angrepene.']],
   loss: [['Professoren', 'En modelltest er billigere enn et fullskalaforsøk. Helbred laget og forsøk igjen.']],
   repeat: [['Professoren', 'Har du sjekket om du har nok stabilitet før du legger på mer utstyr?']],
 };
@@ -88,7 +88,7 @@ D.man_third = { pre_battle: ['Jeg har tre innleveringer, to labber og én kaffek
 D.man_taakelur = { pre_battle: ['Jeg drakk meg altfor dritings med Tåkeluren. Våknet som medlem i TISK.', 'Du får utfordre meg mens jeg finner kalenderen.'], win: ['Det gikk omtrent som medlemskapsavgjørelsen.'], repeat: ['Jeg har lært å ikke signere ting før jeg har sovet.'], loss: ['Godt forsøk. RAPIDO ligger borti gata.'] };
 D.man_offshore = { pre_battle: ['Subsea, 2–4-rotasjon og en blond medisinstudent. Har hele livet planlagt. Se laget mitt!'], win: ['Jeg må visst optimalisere både laget og CV-en.'], repeat: ['Har du vært på Øya? Bare faglig interesse, selvfølgelig.'] };
 D.tyholt_jogger = { pre_battle: ['Jeg jogger for å slippe å tenke på eksamen. Men jeg kan godt slåss litt først.'], win: ['Puh. Nå må jeg jogge en runde til for å komme over dette.'], repeat: ['Tyholt-jordet er perfekt for løping. Og for monstre som løper fra deg.'] };
-D.tyholt_piknik = { pre_battle: ['Du tråkket på pikniklaken vår! Det betyr kamp.'], win: ['Greit, du kan få en vaffel. Den er litt tråkket på.'], repeat: ['Ta gjerne en vaffel. Vi har laget tretti. Ingen har sagt hvorfor.'] };
+D.tyholt_piknik = { pre_battle: ['Du tråkket på piknikteppet vårt! Det betyr kamp.'], win: ['Greit, du kan få en vaffel. Den er litt tråkket på.'], repeat: ['Ta gjerne en vaffel. Vi har laget tretti. Ingen har sagt hvorfor.'] };
 D.man_model = { pre_battle: ['CAD-modellen var perfekt. Så oppdaget vi vann.'], win: ['Fullskalaversjonen får litt større sikkerhetsmargin.'], repeat: ['Forsøksresultatene er i hvert fall symmetriske. Nesten.'] };
 D.man_dive = { pre_battle: ['Jeg skulle bare hente utstyr. Nå er det blitt et tre timers prosjekt.'], win: ['Får ta en utstyrssjekk før neste kamp.'], repeat: ['Ta med Fremdrift hvis du vil ut på vannet.'] };
 D.man_aegir = { pre_battle: ['Dere regner på havet. Vi er også glade i å være på det. Skal vi se hvem som har best lag?'], win: ['Greit, den sjøtesten vant du.'], repeat: ['På vannet er forholdene viktigere enn selvtilliten.'] };
@@ -111,7 +111,7 @@ SCENES.hc_reactor = {
   brikkeA: [['Prosessstudent', 'Se etter innløpet. Det er forskjell på masse som går inn og det vi ønsker skal komme ut.']],
   brikkeB: [['Bioteknolog', 'Biologien er tålmodig. Studentene er det ikke.']],
   brikkeC: [['Finland-Chemicker', 'Jeg la den i skapet. Blådressen min kan ikke brukes som oppbevaring lenger.']],
-  alle: [['Assistent', 'Bra. Følg symbolene på rørskjemaet, så kommer vi videre. Kjelleren er åpen nå – noen har vært der nede.']],
+  alle: [['Assistent', 'Bra. Følg symbolene på rørskjemaet. Kjelleren er åpen nå – noen har vært der nede.']],
   agent: [['Agent i kjeller', 'Vi trengte bare et stoff som øker energiresponsen. Dere har jo så mange flasker.'], ['Chemicker', 'En flaske er ikke et stoff. Hva er det dere driver med?']],
   agent_win: [['Agent', 'Forsterkeren er sendt videre. Vi har allerede det vi trenger her.']],
   done: [['Assistent', 'Først fremdriftsmodulen og nå dette? Det er ikke tilfeldige uhell. Ta med loggen til Smørekoppen.'], ['Assistent', 'Hovedlaboratoriet er åpent igjen. Reaktormesteren venter.']],
@@ -119,12 +119,12 @@ SCENES.hc_reactor = {
 D.hc_trial = {
   intro: [['Reaktormesteren', 'Vi må skille mellom tilførsel, reaksjon og produkt. Se på pilene og indikatorene.']],
   wrong: [['Reaktormesteren', 'Massebalansen stemmer ikke. Prøv en annen kobling.']],
-  pre_battle: [['Reaktormesteren', 'Riktig strømning. Nå ser vi om du kan håndtere Gift- og Ild-monstre.']],
+  pre_battle: [['Reaktormesteren', 'Riktig strømning. Nå ser vi om laget ditt kan håndtere Kjemi-monstre.']],
   win: [['Reaktormesteren', 'Bestått. Reaktormedaljen, 7,5 studiepoeng og Etsing. Bare bruk det på de markerte hindringene.']],
   loss: [['Reaktormesteren', 'Et forsøk som ikke går som forventet, er også data. RAPIDO er rundt hjørnet.']],
   repeat: [['Reaktormesteren', 'Vi fører avvik nå. Det er blitt en ganske tykk perm.']],
 };
-D.hc_glass = { pre_battle: ['Jeg knuste to begerglass før lunsj. Nå tar jeg en kamp med noe som tåler støt.'], win: ['Ikke før det inn som et tredje glass.'], repeat: ['Har fått plast. Dette kan bli mitt beste semester.'] };
+D.hc_glass = { pre_battle: ['Jeg knuste to begerglass før lunsj. Nå tar jeg en kamp med noe som tåler støt.'], win: ['Ikke før det inn som et tredje glass.'], repeat: ['Jeg har fått plastbegre. Dette kan bli mitt beste semester.'] };
 D.hc_finland = { pre_battle: ['Blådressen var blå da vi dro til Finland. Det er omtrent alt jeg vet sikkert.'], win: ['Det gikk bedre enn med blådressen.'], repeat: [['Nei, jeg tror ikke det går bort i vask. Vi har prøvd.'], ['Var det kaffe? Jeg sa aldri det var kaffe.'], ['Det var minst tre land involvert i den vasken.'], ['Jeg vil helst at saken skal forbli en lukket massebalanse.']] };
 D.hc_process = { pre_battle: ['Jeg har optimalisert utbyttet. Du er den siste usikkerheten i systemet.'], win: ['Ny prosessmodell må til.'], repeat: ['Det er alltid en ventil til.'] };
 D.hc_bio = { pre_battle: ['Jeg har brukt en uke på å få disse skapningene til å vokse.'], win: ['Det var lettere å styre veksten enn kampen.'], repeat: ['Biologi har ikke angreknapp.'] };
@@ -199,7 +199,7 @@ D.omega_trial = {
   loss: [['Kraftmesteren', 'Det er forskjell på maksimal effekt og maksimal innsats. Kom tilbake etter en pause.']],
   repeat: [['Kraftmesteren', 'Husk at kortslutning ikke er en snarvei.']],
 };
-D.omega_kyb = { pre_battle: ['Jeg har regulert kaffekøen. Den oscillerer litt, men det er forventet.'], win: ['Jeg trenger mindre oversving.'], repeat: ['Nå er køen stabil. Ingen får kaffe.'] };
+D.omega_kyb = { pre_battle: ['Jeg prøver å regulere kaffekøen. Den oscillerer litt, men det var forventet.'], win: ['Jeg trenger mindre oversving.'], repeat: ['Nå er køen stabil. Ingen får kaffe.'] };
 D.omega_circuit = { pre_battle: ['Jeg fant en Thévenin-ekvivalent for problemet. Nå gjenstår bare deg.'], win: ['Ekvivalenten var visst litt for enkel.'], repeat: ['Du kan ikke addere fasorer som om de bare var størrelser.'] };
 D.omega_robot = { pre_battle: ['Den er autonom. Bortsett fra når jeg går ved siden av med fjernkontrollen.'], win: ['Vi kaller det menneske i loopen.'], repeat: ['Nå svinger den venstre. Av og til.'] };
 D.omega_power = { pre_battle: ['Frekvensen er stabil, og laget er klart.'], win: ['Det der var et lastbortfall.'], repeat: ['Vi har reservekapasitet til neste forsøk.'] };
@@ -228,7 +228,7 @@ D.berg_pockets = { pre_battle: ['Jeg fant en stein på vei hit. Og en til. Det e
 D.berg_granite = { pre_battle: ['Før vi begynner: Det der er ikke granitt.'], win: ['Riktig mineral, feil kampstrategi.'], repeat: ['Nei. Den heller ikke.'] };
 D.berg_fossil = { pre_battle: ['Mine monstre har hatt millioner av år på å utvikle seg.'], win: ['Kunne kanskje brukt noen minutter på moderne kampstrategi.'], repeat: ['HC kan rekonstruere visse fossiler.'] };
 D.berg_geo = { pre_battle: ['Grunnforholdene er gode. Så lenge vi ikke spør for nøye.'], win: ['Vi må nok utføre flere undersøkelser.'], repeat: ['Fjell på kartet betyr ikke nødvendigvis fjell rett under deg.'] };
-D.berg_field = { pre_battle: ['Jeg har vært ute i regnet i seks timer. Dette er den tørre delen av øvingen.'], win: ['Får ta en ekstra ullgenser neste gang.'], repeat: ['Feltarbeid er 20 prosent stein, 80 prosent vær.'] };
+D.berg_field = { pre_battle: ['Jeg har vært ute i regnet i seks timer. Dette er den tørre delen av øvingen.'], win: ['Jeg får ta med en ekstra ullgenser neste gang.'], repeat: ['Feltarbeid er 20 prosent stein, 80 prosent vær.'] };
 D.berg_hammer = { pre_battle: ['Det er ikke samling hvis du bare har én stein.'], win: ['Da mangler jeg visst en type i samlingen.'], repeat: ['Jeg har prøvd å sortere dem. Det ble flere esker.'] };
 D.agent_berg1 = { pre_battle: ['Endelig en energikilde som ikke er avhengig av budsjettet til en linjeforening.'], win: ['Den savnede bergmannen? Han er lenger inne.'], repeat: ['...'] };
 D.agent_berg2 = { pre_battle: ['Utgravingsbasen er stengt for besøkende.'], win: ['Energikilden er allerede sendt.'], repeat: ['...'] };
@@ -242,7 +242,7 @@ SCENES.side_fossil_label = {
 SCENES.aar_bridge = {
   start: [['Byggstudent', 'Broen er borte. Det er en setning jeg håpet å slippe å si i arbeidslivet.'], ['Konstruktør', 'Vi har stengt området. Først må vi finne ut hva som mangler i konstruksjonen.'], ['Byggstudent', 'Hent tre merkede materialpakker. Vi trenger bjelke, støtte og avstivning.'], ['Miljøstudent', 'Tre er et godt materiale når det brukes riktig. Det er ikke magi.']],
   active: [['Byggstudent', 'Tre materialpakker. Se rundt i Aarhønen og ved broen mot Berg.']],
-  fundament: ['Tegningsmappa mangler. Det samme symbolet som i gruva er risset inn på en kasse.'],
+  fundament: ['Tegningsmappa mangler. På en kasse er det risset inn det samme symbolet som i gruva.'],
   agent: [['Agent', 'Vi trengte fundamenttegningene. Broen var bare en distraksjon.']],
   agent_win: [['Agent', 'Dere kan jo bygge den opp igjen. Dere er byggstudenter.'], ['Byggstudent', 'Det var planen. Men du kunne spart oss ganske mange timer.'], ['Konstruktør', 'Nå har vi materialene. Sett delene på plass i modellen.']],
   done: [['Byggstudent', 'Broen er åpen. Dokumentasjonen er ikke ferdig, så teknisk sett har vi litt igjen.'], ['Byggstudent', 'Snarveien mot Gløshaugen og Samfundet er åpen. Byggmesteren venter i Trebyggeriet.']],
@@ -255,7 +255,7 @@ D.aar_trial = {
   loss: [['Byggmesteren', 'Ta en ny lastkombinasjon. Eller et sterkere lag.']],
   repeat: [['Byggmesteren', 'Du har vel ikke fjernet en bærende vegg siden sist?']],
 };
-D.aar_beam = { pre_battle: ['Jeg har regnet momentdiagrammet. Det ser skummelt ut akkurat der du står.'], win: ['Får øke tverrsnittet.'], repeat: ['Maks moment er ikke nødvendigvis der maks skjærkraft er.'] };
+D.aar_beam = { pre_battle: ['Jeg har regnet momentdiagrammet. Det ser skummelt ut akkurat der du står.'], win: ['Får øke tverrsnittet.'], repeat: ['Det største bøyemomentet opptrer ikke nødvendigvis der skjærkraften er størst.'] };
 D.aar_concrete = { pre_battle: ['Alt kan løses med mer betong. Bortsett fra egenvekta.'], win: ['Det var egenvekta.'], repeat: ['Vi har redusert volumet. Nå mangler vi bare godkjenning.'] };
 D.aar_wood = { pre_battle: ['Tre er lett, sterkt og pent. Hva mer trenger man?'], win: ['Tilsynelatende litt bedre typebalanse.'], repeat: ['Fiberretningen betyr faktisk noe.'] };
 D.aar_env = { pre_battle: ['Jeg har regnet livsløpsutslipp for hele laget. Hvordan ligger du an?'], win: ['Det er bra vi kan gjenbruke laget mitt.'], repeat: ['En miljøberegning må ha et definert system.'] };
@@ -301,32 +301,32 @@ SCENES.abak_system = {
   start: [['Abakul', 'Brukerne sier at monstrene er borte. Jeg har testet på min maskin, og her fungerer alt.'], ['Nettverksstudent', 'Du har testet lokalt. Det er den sentrale tjenesten som er rammet.'], ['Abakul', 'Det forklarer hvorfor ingen andre kan se testresultatet mitt.'], ['Nettverksstudent', 'Følg loggterminalene i serverrommet. Ikke stol på meldingene som ber deg oppgi passord.']],
   termA: 'Ukjent tilkobling registrert før strømbruddet på Omega.',
   termB: 'Samme symbol som modulene fra Tyholt, HC og Berg.',
-  termC: 'Fiktiv kontrollkommando: forsøk på å endre eierskapskobling.',
+  termC: 'Kontrollkommando: forsøk på å endre eierskapskobling for registrerte monstre.',
   agent: [['Agent', 'Vi har allerede fått tilgang. Snart trenger ingen å velge lag selv.']],
   done: [['Nettverksstudent', 'Vi har stoppet de aktive kommandoene. Hovedbasen ligger på Dragvoll.'], ['Abakul', 'Jeg har lagt inn en test som feiler hvis det skjer igjen. Den er rød akkurat nå.'], ['Nettverksstudent', 'Det betyr at testen virker. Vi må fikse feilen, ikke testen.'], ['Nettverksstudent', 'Datasalen er åpen. Algoritmemesteren venter.']],
 };
 D.abak_trial = {
-  intro: [['Algoritmemesteren', 'Fem tjenester, én riktig oppstartsrekkefølge. Finn en gyldig sti fra start til mål.'], ['Hint', 'Følg avhengighetene: en tjeneste kan ikke starte før det den trenger kjører.']],
+  intro: [['Algoritmemesteren', 'Fem tjenester, én riktig oppstartsrekkefølge. Finn en gyldig sti fra start til mål.'], ['Hint', 'Følg avhengighetene: En tjeneste kan ikke starte før tjenestene den trenger, kjører.']],
   wrong: [['Algoritmemesteren', 'Uendelig løkke. Det er lov å prøve igjen.']],
   pre_battle: [['Algoritmemesteren', 'Alle testene er grønne. Nå må det også fungere i praksis.']],
   win: [['Algoritmemesteren', 'Algoritmemedaljen, 7,5 studiepoeng og Overstyring. Du har {badges} medaljer og {credits} studiepoeng.'], ['Algoritmemesteren', 'Hovedbasen er låst digitalt. Bruk Overstyring på den markerte porten ved biblioteket på Dragvoll.']],
   loss: [['Algoritmemesteren', 'Det er ingen grunn til å omskrive hele prosjektet. Rett feilen og forsøk igjen.']],
   repeat: [['Algoritmemesteren', 'Vi har dokumentert det nå. Det er foreløpig én TODO i README.']],
 };
-D.abak_local = { pre_battle: ['Det fungerer på min maskin. La oss teste på din.'], win: ['Kan du sende en reproduksjonsbeskrivelse?'], repeat: ['Feilen var visst i min kode. Det står ikke i changelogen.'] };
-D.abak_git = { pre_battle: ['Jeg har tre branches og ingen vet hvilken som er main.'], win: ['Jeg reverterer den kampen.'], repeat: ['Merge conflict. Selvfølgelig.'] };
+D.abak_local = { pre_battle: ['Det fungerer på min maskin. La oss teste på din.'], win: ['Kan du sende meg stegene for å gjenskape feilen?'], repeat: ['Feilen var visst i min kode. Det står ikke i changelogen.'] };
+D.abak_git = { pre_battle: ['Jeg har tre branches, og ingen vet hvilken som er main.'], win: ['Jeg reverterer den kampen.'], repeat: ['Merge conflict. Selvfølgelig.'] };
 D.abak_lan = { pre_battle: ['Jeg har ikke vært ute siden siste oppdatering. Men jeg har godt nett.'], win: ['Det var i hvert fall lav ping.'], repeat: ['Sollys er en valgfri grafikkinnstilling.'] };
 D.abak_algo = { pre_battle: ['Jeg kan beseire deg i O(log n).'], win: ['Worst case ble litt verre.'], repeat: ['Konstantfaktoren er også viktig, har jeg hørt.'] };
-D.abak_ai = { pre_battle: ['Jeg har fått en modell til å lage kampstrategien min. Den virker veldig sikker.'], win: ['Den fant opp et angrep som ikke finnes.'], repeat: ['Har begynt å validere output.'] };
+D.abak_ai = { pre_battle: ['Jeg har fått en modell til å lage kampstrategien min. Den virker veldig sikker.'], win: ['Den fant opp et angrep som ikke finnes.'], repeat: ['Jeg har begynt å sjekke hva modellen faktisk svarer.'] };
 D.abak_front = { pre_battle: ['Jeg har gjort laget responsivt. Det tilpasser seg alle skjermstørrelser.'], win: ['Det var funksjonaliteten vi manglet.'], repeat: ['Nå virker det på mobil også. Tror jeg.'] };
-D.abak_backend = { pre_battle: ['Jeg har endelig fått API-et til å returnere 200.'], win: ['Det returnerte feil data, men 200.'], repeat: ['Tester faktisk responsen nå.'] };
+D.abak_backend = { pre_battle: ['Jeg har endelig fått API-et til å returnere 200.'], win: ['Det returnerte feil data, men statuskoden var 200.'], repeat: ['Tester faktisk responsen nå.'] };
 D.agent_ab2 = { pre_battle: ['Serverrommet er stengt for vedlikehold. Permanent.'], win: ['Jeg skulle bare holde vakt. Ingen sa noe om kamp.'], repeat: ['...'] };
 D.agent_ab = { pre_battle: ['Vi har allerede fått tilgang. Snart trenger ingen å velge lag selv.'], win: ['Hovedbasen er på Dragvoll. Men du kommer aldri inn.'], repeat: ['...'] };
 
 // ===================== Rival =====================
 D.rival_hc = { pre_battle: ['Jeg fikk to medaljer. Skulle fått tre, men jeg brukte en ettermiddag på en gruppetime.'], win: ['Greit. Jeg får trene mer, ikke bare lage plan.'], loss: ['Ikke stress. Det er tidlig i semesteret.'] };
 D.rival_berg = { pre_battle: ['Jeg trodde dette bare var en konkurranse. Nå driver noen og stjeler monstre. Vi burde finne ut av det.'], win: ['Du tar ledelsen. Jeg undersøker ruten videre.'], loss: ['Jeg hjelper deg med å finne riktig vei. Vi er på samme side her.'] };
-D.rival_nabla = { pre_battle: ['Jeg har sluttet å bare velge monstre med høy angrepsstatistikk. Laget må jo fungere sammen.'], win: ['Da har du skjønt det enda bedre enn meg.'], loss: ['Prøv å bruke litt mer av bredden i laget ditt.'] };
+D.rival_nabla = { pre_battle: ['Jeg velger ikke lenger monstre bare fordi de har høy angrepsstatistikk. Laget må jo fungere sammen.'], win: ['Da har du skjønt det enda bedre enn meg.'], loss: ['Prøv å bruke litt mer av bredden i laget ditt.'] };
 D.rival_stripa = { pre_battle: ['Vi startet med ett monster på Tyholt. Nå har vi faktisk kommet hit. Skal vi ta en skikkelig kamp?'], win: ['Du fortjener å møte Rektor. Jeg heier på deg.'], loss: ['RAPIDO er åpen. Vi tar en ny kamp når du er klar.'] };
 D.rival_postgame = { pre_battle: ['Sivilingeniørmester, ja? Har du sjekket Studentweb?'], win: ['Du er fortsatt best. Men Sluppen har ikke sett karakterene dine.'], loss: ['Du har vunnet ligaen. Én treningskamp endrer ikke det.'] };
 
@@ -350,12 +350,12 @@ D.dragvoll_hjelper = {
   postgame: [['Kildekritisk student', 'Takk. Du hørte på oss, selv om vi ikke studerer det samme. Det var viktig.']],
 };
 SCENES.drag_base_entry = {
-  tidlig: 'Det digitale panelet godtar ikke studentbeviset ditt. Kom tilbake etter Abakus.',
+  tidlig: 'Det digitale panelet godtar ikke studentbeviset ditt. Kom tilbake når du har bestått Data-prøven i Abakus.',
   ok: 'Overstyring aktivert. Døren åpnes.',
 };
 D.base_agent = { pre_battle: ['Adgang bare for medlemmer av arbeidsgruppen!'], win: ['Det er typisk at dere bare løser problemet i stedet for å drøfte det.'], repeat: ['...'] };
 D.base_phil = { pre_battle: ['Er en kjeller egentlig en kjeller hvis ingen har definert den?'], win: ['Den føltes ganske definert nå.'], repeat: ['Jeg drøfter fortsatt.'] };
-D.base_master = { pre_battle: ['Den har stått her midlertidig i tre semestre. Akkurat som meg.'], win: ['Kanskje neste semester.'], repeat: ['Jeg leverer snart. Snart.'] };
+D.base_master = { pre_battle: ['Maskinen har stått her midlertidig i tre semestre. Akkurat som meg.'], win: ['Kanskje neste semester.'], repeat: ['Jeg leverer snart. Snart.'] };
 D.base_lab = { pre_battle: ['Laboratoriet er hjertet i maskinen!'], win: ['Delsystemet... er nede.'], repeat: ['...'] };
 SCENES.drag_basement = {
   blokk: ['Moment kan flytte denne. Det står «midlertidig» på blokka.'],
@@ -419,14 +419,14 @@ SCENES.stripa_gate = {
   ok: [['Vakt', 'Åtte medaljer? Og Dragvoll-saken er ferdig? Da er du kvalifisert.'], ['Vakt', 'Stripa er full av stands. Du må ikke gi fra deg e-postadressen for å komme videre.']],
   laast: [['Vakt', 'Du har {badges} av åtte medaljer. Ligaen venter til alle prøvene og Dragvoll-oppdraget er fullført.']],
 };
-D.str_merch = { pre_battle: ['Jeg skulle på én forelesning. Nå eier jeg 14 penner og en flaske.'], win: ['Du kan få en penn. Jeg har flere.'], repeat: ['Jeg har blitt medlem i to nyhetsbrev.'] };
-D.str_project = { pre_battle: ['Vil du bli med på et spennende prosjekt? Det tar bare noen timer i uka.'], win: ['Noen timer, avhengig av definisjon.'], repeat: ['Vi trenger fortsatt en som kan dokumentasjon.'] };
+D.str_merch = { pre_battle: ['Jeg skulle på én forelesning. Nå eier jeg 14 penner og en flaske.'], win: ['Du kan få en penn. Jeg har flere.'], repeat: ['Jeg har meldt meg på to nyhetsbrev.'] };
+D.str_project = { pre_battle: ['Vil du bli med på et spennende prosjekt? Det tar bare noen timer i uka.'], win: ['Noen timer, ja. Vi glemte visst å si per dag.'], repeat: ['Vi trenger fortsatt en som kan dokumentasjon.'] };
 D.str_bedpres = { pre_battle: ['Vi tilbyr spennende muligheter i et dynamisk miljø. Også pizza.'], win: ['Pizzaen kommer etterpå.'], repeat: ['Vi har faktisk en konkret oppgavebeskrivelse nå.'] };
-D.str_sommer = { pre_battle: ['Jeg har sendt 37 søknader. Én bedrift svarte. Det var automatisk svar.'], win: ['Får føre kampen på CV-en som erfaring med motgang.'], repeat: ['Nå har jeg skreddersydd søknaden.'] };
+D.str_sommer = { pre_battle: ['Jeg har sendt 37 søknader. Én bedrift svarte. Det var et automatisk svar.'], win: ['Får føre kampen på CV-en som erfaring med motgang.'], repeat: ['Nå har jeg skreddersydd søknaden.'] };
 D.str_nito = { pre_battle: ['Vil du høre om studentmedlemskap? Eller bare ta en kamp?'], win: ['Du er god. Husk å lese kontrakten før du signerer.'], repeat: ['Lønn og vilkår er mer enn gratis merch.'] };
 D.str_tekna = { pre_battle: ['Jeg har en penn, en drikkeflaske og nyttige karrieretips. Kamp først?'], win: ['Fint. Husk å forhandle på et informert grunnlag.'], repeat: ['Du kan fortsatt få en penn.'] };
 D.str_dnv = { pre_battle: ['Har du dokumentert at laget oppfyller kravene? Da kan vi ta en verifikasjonskamp.'], win: ['Resultatet kan godkjennes.'], repeat: ['Kontroll av antakelser er halve jobben.'] };
-D.str_offshore = { pre_battle: ['Hvem har tenkt på systemintegrasjonen? Vi søker studenter som gjør det.'], win: ['Godt sammensatt lag. Det er faktisk relevant.'], repeat: ['CV og søknad er frivillig sideinnhold.'] };
+D.str_offshore = { pre_battle: ['Hvem har tenkt på systemintegrasjonen? Vi søker studenter som gjør det.'], win: ['Godt sammensatt lag. Det er faktisk relevant.'], repeat: ['Kom gjerne innom for en prat om CV og søknad.'] };
 D.str_consult = { pre_battle: ['Jeg foreslår et innledende møte for å diskutere hvordan vi skal planlegge kampen.'], win: ['Vi kan lage en rapport om dette.'], repeat: ['Det ble 48 slides.'] };
 D.str_med = { pre_battle: ['Hei igjen! Har laget ditt kommet seg etter sist? Skal vi teste det?'], win: ['Godt trent. Du har tenkt på utholdenhet denne gangen.'], repeat: ['Lykke til i Hovedbygningen.'] };
 D.str_ntnui = { pre_battle: ['Du trenger ikke lesesal i dag. Du trenger å bli med på trening.'], win: ['Bra økt. Husk restitusjon.'], repeat: ['Neste trening passer sikkert med timeplanen. Nesten.'] };
@@ -439,7 +439,7 @@ D.elite_physics = { pre_battle: ['Alt handler om energi, krefter og hva som skje
 D.elite_mechanics = { pre_battle: ['Jeg vil gjerne se et frittlegemediagram før vi begynner.', 'Spøk til side. Vurder forsvar, belastning og når du bør skifte monster.'], win: ['Du har forstått lastveiene. Det var en solid kamp.'], loss: ['Du hadde et ugunstig lasttilfelle. Prøv en ny strategi.'] };
 D.elite_thermo = { pre_battle: ['Ingen prosess har hundre prosent virkningsgrad. Ikke forvent at laget går gjennom uten tap.', 'Bruk ressursene effektivt.'], win: ['God energistyring. Rektor venter på deg.'], loss: ['Tapene ble større enn nyttig arbeid denne gangen.'] };
 D.rector_final = {
-  pre_battle: ['Velkommen, {player}. Jeg har hørt om hva du gjorde på Dragvoll.', 'Du begynte med ett monster på Tyholt. Siden har du lært av åtte forskjellige fagmiljøer.', 'En god ingeniør trenger ikke kunne alt. Men må forstå når andre kan noe bedre.', 'La oss se om laget ditt representerer det.'],
+  pre_battle: ['Velkommen, {player}. Jeg har hørt om hva du gjorde på Dragvoll.', 'Du begynte med ett monster på Tyholt. Siden har du lært av åtte forskjellige fagmiljøer.', 'En god ingeniør trenger ikke kunne alt, men må forstå når andre kan noe bedre.', 'La oss se om laget ditt representerer det.'],
   win: ['Gratulerer, {player}. Du er årets Sivilingeniørmester.', 'Vi registrerer laget ditt i Hall of Fame. Du har gjort både Mannhullet og de andre fagmiljøene stolte.'],
   loss: ['Du har kommet langt. Det forsvinner ikke fordi du taper én kamp. Forsøk igjen når du er klar.'],
 };
@@ -447,9 +447,9 @@ SCENES.after_credits = [['{rival}', 'Du har slått Rektor! Det betyr vel at du e
 
 // ===================== Sluppen =====================
 SCENES.sluppen_message = ['Ny vurdering registrert: TVERR0001 — Samlet kompetanseprøve. Oppmøtested: Sluppen.', 'Status: Oppmeldt.', ['Kalenderen', 'Det sto ikke i kalenderen i går.'], ['{rival} (melding)', 'Du fikk den også? Jeg trodde vi nettopp hadde vunnet hele spillet.'], ['Marinprofessoren', 'Ligaen var en konkurranse. Eksamen er noe annet.'], 'Du fikk et eksamensbevis. Bussen til Sluppen går fra Studentersamfundet.'];
-SCENES.sluppen_bus = [['Bussjåfør', 'Sluppen? Da er det vel eksamen. Det er en stille buss i dag.'], ['Forsinket student', 'Jeg har stått opp tre ganger tidligere enn vanlig og er fortsatt redd for å komme for sent.'], ['Student med formelark', 'Jeg har skrevet 14 sider med formler. Tillatt hjelpemiddel er to.'], ['Student med kaffe', 'Jeg tok kaffe for å våkne. Nå kjenner jeg hjertet litt for godt.'], ['{rival}', 'Har du med studentbeviset? Sjekk én gang til. Bare for sikkerhets skyld.']];
-SCENES.sluppen_checkin = [['Eksamensvakt', 'Studentbevis og fiktivt kandidatnummer, takk.'], ['Vakt', 'RAPIDO og Sit-kiosken er åpne før du går inn. Du kan fortsatt dra hjem.'], ['Student', 'Jeg har lest hele pensum.'], ['Annen student', 'Har vi hatt det der i pensum?'], ['Første student', 'Nei. Ikke begynn.'], ['Sensor', 'Velkommen. Del A til D må fullføres før siste innlevering. Ingen ekte nedtelling i denne modusen.']];
-D.sluppen_vakt = { pre_battle: ['Studentbevis og fiktivt kandidatnummer, takk.'], win: ['Alt i orden. Lykke til.'], repeat: ['Vi krever fem minutter ekstra! – Nei, eksamen har ikke startet.'] };
+SCENES.sluppen_bus = [['Bussjåfør', 'Sluppen? Da er det vel eksamen. Det er en stille buss i dag.'], ['Forsinket student', 'Jeg sto opp tre timer tidligere enn vanlig og er fortsatt redd for å komme for sent.'], ['Student med formelark', 'Jeg har skrevet 14 sider med formler. Tillatt hjelpemiddel er to.'], ['Student med kaffe', 'Jeg tok kaffe for å våkne. Nå kjenner jeg hjertet litt for godt.'], ['{rival}', 'Har du med studentbeviset? Sjekk én gang til. Bare for sikkerhets skyld.']];
+SCENES.sluppen_checkin = [['Eksamensvakt', 'Studentbevis og kandidatnummer, takk.'], ['Vakt', 'RAPIDO og Sit-kiosken er åpne før du går inn. Du kan fortsatt dra hjem.'], ['Student', 'Jeg har lest hele pensum.'], ['Annen student', 'Har vi hatt det der i pensum?'], ['Første student', 'Nei. Ikke begynn.'], ['Sensor', 'Velkommen. Del A til D må fullføres før siste innlevering. Ta den tiden du trenger.']];
+D.sluppen_vakt = { pre_battle: ['Studentbevis og kandidatnummer, takk.'], win: ['Alt i orden. Lykke til.'], repeat: ['Dere får ikke fem minutter ekstra før eksamen har begynt.'] };
 D.sluppen_math = { pre_battle: ['Vis framgangsmåte. Svaret alene gir ikke nødvendigvis full uttelling.', 'Det er ikke vanskelig. Det er bare fem sider med utregning.'], win: ['Del A levert. Du har fremdeles følelsen av å ha glemt et minustegn.'], repeat: ['Del A er levert.'] };
 D.sluppen_mech = { pre_battle: ['Velg positiv retning, identifiser krefter og moment, og plasser støttene.', 'Du har tegnet en pil i feil retning. Nå blir det en kamp om fortegnet.'], win: ['Del B levert. Du har begynt å lure på om du brukte grader eller radianer.'], repeat: ['Del B er levert.'] };
 D.sluppen_thermo = { pre_battle: ['Definer systemgrensen. Følg energistrømmen og koble symbolene riktig.', 'Det begynte med et ryddig formelark. Se på deg nå.'], win: ['Del C levert. Ingen prosess er helt reversibel. Heller ikke denne eksamenen.'], repeat: ['Del C er levert.'] };
@@ -473,9 +473,9 @@ const EKSAMEN_TRIGGERS = {
 D.samf_vert = { repeat: [['Samfundet-vert', 'Velkommen til det røde, runde huset. Her møtes alle linjene. Vi har trading, turneringer og folk som har glemt hva de studerer.']] };
 D.samf_uka = { repeat: [[['UKA-student', 'Det tar bare noen timer i uka å ha verv under UKA.'], ['Annen UKA-student', 'Han har ikke vært på hybelen siden august.']]] };
 D.tarn_turist = { repeat: [['Turist', 'Man ser hele Trondheim herfra. Jeg ser bare etter riktig retning til bussholdeplassen.']] };
-D.tarn_omega = { repeat: [['Omega-student ved heisen', 'Heisen trenger en aktivert spillnode. Induksjon åpner den.']] };
+D.tarn_omega = { repeat: [['Omega-student ved heisen', 'Heisen mangler strøm. Bruk Induksjon på panelet.']] };
 D.tarn_gjest = { repeat: [['Restaurantgjest', 'Jeg har sittet her så lenge at utsikten min har vært hele veien rundt.']] };
-D.tarn_topp = { pre_battle: ['På toppen av Tyholt er det endelig jeg som har høyest potensialenergi.'], win: ['Potensialenergi var ikke nok.'], repeat: [['Nablist på toppen', 'Plattformen roterer. Prøv å definere et referansesystem før du blir svimmel.']] };
+D.tarn_topp = { pre_battle: ['Her oppe har jeg i hvert fall høyere potensiell energi enn vennene mine nede på bakken.'], win: ['Potensiell energi var visst ikke nok.'], repeat: [['Nablist på toppen', 'Plattformen roterer. Prøv å definere et referansesystem før du blir svimmel.']] };
 D.nid_guide = { repeat: [[['Guide', 'Nidarosdomen er et viktig historisk bygg. Du kan utforske plassen og lære om arkitekturen.']], [['Byggstudent', 'Se på hvordan steinbuer leder last ned til fundamentet. Det er mer imponerende enn min øving.']], [['Broderskabet-inspirert NPC', 'Et bygg skal ikke bare stå. Det skal også være et godt sted å være.']]] };
 D.nid_forsker = { repeat: [['Arkeologisk forsker', 'De gamle skapningene her nede reagerer på form og resonans. Gå varsomt fram.']], postgame: [['Arkeologisk forsker', 'Du har løst gåten. Ta med artefakten til meg, ikke fjern noe fra selve monumentet.']] };
 D.krypt_boss = { pre_battle: ['Hummm. Resonansen din er ... interessant.'], win: ['Du har løst gåten.'], repeat: ['Krypten er stille igjen.'] };
@@ -483,20 +483,20 @@ D.bakk_kafe = { repeat: [[['Kafé-NPC', 'Vi har god kaffe. Prisene er en del av 
 D.bakk_fisker = { repeat: [['Fisker ved elva', 'Ville Hav-monstre dukker opp her. Du kan få mer enn en fisk på kroken.'], ['Fisker', 'Du trenger Fremdrift for å nå den andre bredden.']] };
 D.munk_baat = { repeat: [[['Båt-NPC', 'Du kan nå øyruta med Fremdrift. De dypere grottene krever Boring.']], [['Bergmann', 'Fint sted. Mye stein.'], ['Mannhullitt', 'Fint sted. Mye hav.'], ['Turist', 'Dere ser litt forskjellige ting i det samme landskapet.']]] };
 D.munk_boss = { pre_battle: ['Du kjenner vibrasjoner i fjellet. Noe stort holder til her.'], win: ['Den har trukket seg tilbake. Øya er rolig igjen.'], repeat: ['Øya er rolig igjen.'] };
-D.sol_havn = { repeat: [[['Havne-NPC', 'Her er det mest folk og måker. Måke-monene er svært interesserte i maten din.']], [['Mannhullitt', 'Jeg skulle bare kjøpe en kaffe. Det ble en middag og en kraftig reduksjon i budsjettet.']], [['Fisker', 'De sjeldne skapningene holder seg litt utenfor kaia. Kom tilbake med Fremdrift.']]] };
+D.sol_havn = { repeat: [[['Havne-NPC', 'Her er det mest folk og måker. Kantinemåkene er særlig interessert i maten din.']], [['Mannhullitt', 'Jeg skulle bare kjøpe en kaffe. Det ble en middag og en kraftig reduksjon i budsjettet.']], [['Fisker', 'De sjeldne skapningene holder seg litt utenfor kaia. Kom tilbake med Fremdrift.']]] };
 D.sol_trener = { pre_battle: ['Jeg har akkurat fått lønn. Jeg kan trene med et litt bedre lag denne uka.'], win: ['Neste investering blir Mon-kapsler.'], repeat: ['Lønna er allerede brukt opp.'] };
-D.moholt_kollektiv = { pre_battle: ['Det er fellesvask i dag. Vi har hatt tre avstemninger om hvem som skal gjøre det.'], win: ['Fjerde avstemning, da.'], repeat: ['Jeg har en stekepanne og ingen lokk. Romkameraten har tre lokk og ingen stekepanne.'] };
+D.moholt_kollektiv = { pre_battle: ['Det er fellesvask i dag. Vi har hatt tre avstemninger om hvem som skal gjøre det.'], win: ['Fjerde avstemning, da.'], repeat: ['Jeg har en stekepanne, men ikke noe lokk. Romkameraten min har tre lokk og ingen stekepanne.'] };
 D.moholt_vask = { pre_battle: ['Jeg har laget en optimal vaskeliste. Du står på den.'], win: ['Listen var optimal. Gjennomføringen var det ikke.'], repeat: ['Abakulen har laget en app til den. Ingen bruker den.'] };
 D.moholt_deadline = { pre_battle: ['Innlevering klokka 23.59. Det er jo nesten en hel dag.'], win: ['Klokka er 23.42. Jeg må gå.'], repeat: ['Levert 23.59.58. Akkurat som planlagt.'] };
-D.laven_npc = { repeat: [[['Mannhullitt ved Låven', 'Det begynte med at jeg ville se noen fisk. Nå har jeg mer utstyr enn klær.']], [['Dykkerstudent', 'Dypere områder låses opp senere. Ikke gå inn før du har riktig feltkrav.']]] };
+D.laven_npc = { repeat: [[['Mannhullitt ved Låven', 'Det begynte med at jeg ville se noen fisk. Nå har jeg mer utstyr enn klær.']], [['Dykkerstudent', 'De dypere områdene får du besøke når du har riktig utstyr og de nødvendige feltangrepene.']]] };
 D.laven_dykker1 = { pre_battle: ['Vi har planlagt en tur i den grunne undervannssonen. Vis at laget ditt holder.'], win: ['Bra lag. Du holdt kontroll på ressursene hele veien.'], repeat: ['Alt er sjekket. Til og med den ene tingen vi pleier å glemme.'] };
-D.laven_dykker2 = { pre_battle: ['Siste test før du får låne utstyr.'], win: ['Utstyret er ditt. Feltkrav gjelder bare spillet – i virkeligheten tar man kurs.'], repeat: ['Husk å puste.'] };
+D.laven_dykker2 = { pre_battle: ['Siste test før du får låne utstyr.'], win: ['Utstyret er ditt. Meld fra til dykkelederen før du drar til fjorden.'], repeat: ['Husk å puste.'] };
 D.oya_placebo = { pre_battle: ['Anatomi er pensum. Lagoppstilling er hobby.'], win: ['Hobbyen trenger mer pensum.'], repeat: ['Alle tror vi bare leser. De har rett ganske ofte.'] };
 D.oya_turnus = { pre_battle: ['Alle tror vi bare leser. De har rett ganske ofte.'], win: ['Kaffe, takk.'], repeat: ['Jeg har sovet fire timer. Det holder.'] };
 D.ntnui_trener = { repeat: [['Idrettstrener', 'Laget ditt trenger trening. Og du trenger kanskje å gå en tur.']] };
 D.ntnui1 = { pre_battle: ['Hu og hei! Postene venter.'], win: ['Jeg bommet på post 3.'], repeat: ['Neste løp er i morgen tidlig.'] };
-D.ntnui2 = { pre_battle: ['Vi ror på Nidelva hver morgen kl. 06.'], win: ['Kald morgen i morgen.'], repeat: ['Ror du med?'] };
-D.ntnui3 = { pre_battle: ['Jeg har sendt 7a. Du er en 4er.'], win: ['Jeg falt.'], repeat: ['Krittpose, anyone?'] };
+D.ntnui2 = { pre_battle: ['Vi ror på Nidelva hver morgen klokka seks.'], win: ['Kald morgen i morgen.'], repeat: ['Ror du med?'] };
+D.ntnui3 = { pre_battle: ['Jeg har gått en 7a. Skal vi se hvordan laget ditt takler litt motstand?'], win: ['Jeg falt.'], repeat: ['Noen som har sett krittposen min?'] };
 D.ntnui4 = { pre_battle: ['Klar for idrettslagets siste test?'], win: ['Velkommen som æresmedlem! Her er litt påfyll.'], repeat: ['Bra økt. Husk restitusjon.'] };
 D.samf1 = { pre_battle: ['Samfundet-cupen, runde 1!'], win: ['Videre til runde 2!'], repeat: ['Lykke til i finalen.'] };
 D.samf2 = { pre_battle: ['Runde 2. Jeg vant i fjor.'], win: ['Ikke i år, altså.'], repeat: ['Neste år.'] };
@@ -505,14 +505,14 @@ D.uka = { pre_battle: ['UKA er i gang! Billettene går fort, og det gjør du ogs
 D.dnv = { pre_battle: ['Har du dokumentert at laget oppfyller kravene? Da kan vi ta en verifikasjonskamp.'], win: ['Godkjent med anmerkninger. Kom på bedriftspresentasjon!'], repeat: ['Kontroll av antakelser er halve jobben.'] };
 D.intern1 = { pre_battle: ['Sommerjobb i rederiet? Vis hva du kan.'], win: ['Du får jobben! Vi ses i juni.'], repeat: ['Husk vernesko.'] };
 D.intern2 = { pre_battle: ['Internship i kraftselskapet krever stå-på-vilje.'], win: ['Velkommen om bord i sommer!'], repeat: ['Frekvensen er stabil. Det er du også.'] };
-D.intern3 = { pre_battle: ['Case-intervju: hvor mange Siving-Mon finnes i Trondheim?'], win: ['Riktig svar: 129. Du er ansatt!'], repeat: ['Vi har lagt 48 slides i innboksen din.'] };
-D.dragvoll_retur1 = { pre_battle: ['Vi er tilbake! Liksom.'], win: ['Lederen kommer. En gang.'], repeat: ['En ny kampanje kan legges til senere.'] };
+D.intern3 = { pre_battle: ['Case-intervju: Vis hvordan du løser et uventet problem. Klar for en kamp?'], win: ['Godt løst! Du får jobben.'], repeat: ['Vi har lagt 48 slides i innboksen din.'] };
+D.dragvoll_retur1 = { pre_battle: ['Vi er tilbake! Liksom.'], win: ['Lederen kommer. En gang.'], repeat: ['Vi har satt ned en komité for å finne ut hva vi gjør videre.'] };
 D.protest_debatt = { pre_battle: ['Ti minutter. Argumentene mine er klare.'], win: ['Greit, vi tar resten på torsdag.'], repeat: ['Torsdag. Ikke glem.'] };
 
 // ===================== RAPIDO, Sit og system =====================
 const RAPIDO_LINES = {
   hei: 'Velkommen til RAPIDO! Skal vi sette laget ditt tilbake i topp stand?',
-  ferdig: 'HP, angrepsbruk og status er gjenopprettet. Lykke til videre.',
+  ferdig: 'HP og PP er fylt opp, og alle statusproblemer er fjernet. Lykke til videre.',
   fullt: 'Alt ser bra ut. Det er lov å gå videre uten service også.',
   respawn: 'Du er tilbake på RAPIDO. Laget er trygt. Prøv igjen når du er klar.',
   boks: 'Her kan du flytte monstre mellom aktivt lag og lagringsboksen.',
@@ -520,7 +520,7 @@ const RAPIDO_LINES = {
   variant: {
     mannhullet: 'Vi har sett verre skader etter et slepeforsøk.', hc: 'Nei, den repareres ikke med mer reagens.',
     smorekoppen: 'Alle boltene er der de skal. Tror vi. Ja, vi har sjekket.', omega: 'Ladet, kalibrert og klar.',
-    berg: 'Selv et Stein-monster trenger vedlikehold.', aarhonen: 'Ingen synlige brudd. Godkjent for videre bruk.',
+    berg: 'Selv et Berg-monster trenger vedlikehold.', aarhonen: 'Ingen synlige brudd. Godkjent for videre bruk.',
     nabla: 'Tilstanden er gjenopprettet. Vi trenger ikke en ny utledning.', abakus: 'Service fullført. Nei, vi slettet ikke dataene dine.',
     sluppen: 'Vi kan reparere laget. Eksamensnervene må du dessverre ta med deg.',
   },
@@ -533,7 +533,7 @@ const SIT_LINES = {
   middag: 'Middag på Sit. Nå kan laget ditt få litt ordentlig mat.',
 };
 const SYS = {
-  wild: 'En vill {mon} dukket opp!', spotted: '{trainer} utfordrer deg til kamp!',
+  wild: 'Et vilt Siving-Mon dukket opp: {mon}!', spotted: '{trainer} utfordrer deg til kamp!',
   superEff: 'Det var svært effektivt!', notEff: 'Det var ikke særlig effektivt.',
   caught: '{mon} ble registrert i Siving-dex!', broke: 'Kapselen åpnet seg. Monsteret brøt seg fri.',
   evolve: 'Vent litt. {mon} er i ferd med å utvikle seg!',

@@ -169,8 +169,8 @@ const mhSpor = (flag, who, before, during, after) => async G => {
 };
 E.mh_spor_fyr = mhSpor('mh_spor_fyr', 'Fyrvokter', ['Fyret står her for at modellskipene skal finne hjem. Og studentene.'],
   ['I går kveld så jeg lys i Båthuset ved Tyholttårnet. Det er aldri lys der. Ikke engang når det er folk der.'], ['Modellskipet kom hjem. Fyret har gjort jobben sin.']);
-E.mh_spor_fisker = mhSpor('mh_spor_fisker', 'Fisker', ['Jeg har fisket her i tretti år. Aldri fått noe som ikke svarte.'],
-  ['Noen i svart hettegenser bar en stor kasse langs kaia i natt.', 'De gikk østover, mot Tyholt. Kassa sa «skjør» på tre språk.'], ['Skipet er tilbake? Da kan jeg fiske i fred. Eller i hvert fall i ro.']);
+E.mh_spor_fisker = mhSpor('mh_spor_fisker', 'Fisker', ['Jeg har fisket her i tretti år. Det er mer liv i fiskene enn i studentene før klokka åtte.'],
+  ['Noen i svart hettegenser bar en stor kasse langs kaia i natt.', 'De gikk østover, mot Tyholt. Det sto «Forsiktig – skjørt innhold» på kassa, på tre språk.'], ['Skipet er tilbake? Da kan jeg fiske i fred. Eller i hvert fall i ro.']);
 E.mh_spor_matros = mhSpor('mh_spor_matros', 'Matros', ['Havnegata går rett til Tyholttårnet. Strandsti i sør, båt over fjorden når du kan Fremdrift.'],
   ['En fyr spurte meg om veien til Båthuset i går. Han hadde et adgangskort med et rart symbol.', 'Havnegata går rett østover til Tyholttårnet. Båthuset er det lave huset ved siden av.'],
   ['Havnegata går rett til Tyholttårnet. Strandsti i sør, båt over fjorden når du kan Fremdrift.']);
@@ -180,8 +180,8 @@ E.mbk_leder = async G => {
   const who = 'MBK-leder', canSail = WORLD_STATE.abilities.has('seile');
   if (G.flag('mbk_done')) return G.scene([[who, 'Båten flyter! Foreløpig. Vi har malt «101» på skroget, bare for å være forberedt.']]);
   if (!G.flag('mbk_started')) {
-    await G.scene([[who, 'Hei! Vi er MBK. Vi har en motorbåt. Eller, vi HADDE en motorbåt.'], [who, 'Den sank i natt. Igjen. Det er hundrede gang. Vi har feiret det med kake.'],
-      [who, canSail ? 'Den ligger et sted ute i sundet mot HC. Se etter bobler! Du kan jo krysse vann med Fremdrift.' : 'Den ligger et sted ute i sundet mot HC. Kom tilbake når et Hav-monster på laget ditt kan Fremdrift, så kan du lete der ute.']]);
+    await G.scene([[who, 'Hei! Vi er MBK. Vi har en motorbåt. Eller, vi HADDE en motorbåt.'], [who, 'Den sank i natt. Igjen. Det er gang nummer hundre. Vi har feiret det med kake.'],
+      [who, canSail ? 'Den ligger et sted ute i sundet mot HC. Se etter bobler! Du kan jo krysse vann med Fremdrift.' : 'Den ligger et sted ute i sundet mot HC. Kom tilbake når et monster på laget ditt har lært Fremdrift. Da kan du lete der ute.']]);
     G.set('mbk_started'); return;
   }
   if (!G.flag('mbk_found')) return G.scene([[who, canSail ? 'Se etter bobler ute i sundet, mellom bryggene og HC.' : 'Du trenger Fremdrift for å komme ut på vannet. Den lærer du etter Hav-prøven.']]);
@@ -202,27 +202,27 @@ E.mbk_vrak = async G => {
 E.molde_fisker = async G => {
   const who = 'Fiskeren fra Molde';
   if (G.flag('fiskestang_fatt')) {
-    const lines = ['Visste du at du ser 222 fjelltoppa fra Molde? I har tælt dem. To gonga.', 'RAV4-en kjem neste veke. Hybrid. Da kan i køyre heim te Molde og fiske på straum.',
-      'Bilen min e fortsatt te salgs, forresten. Han dreg litt te høgre, men det gjer i au.', 'Torsken i Molde e større. Det e berre sånn det e. Ikkje diskuter med mæ.',
-      'Har du fått nåkka på stanga? Det bit best rett før forelesning. Derfor e i aldri på forelesning.'];
+    const lines = ['Visste du at du kan se 222 fjelltoppa fra Molde? I har telt dem. To ganga.', 'RAV4-en kjem neste uke. Hybrid, vettu. Da kan i kjøre hjem te Molde og fiske.',
+      'Bilen min e fortsatt te salgs, forresten. Den drar litt te høyre, men ellers e den fin.', 'Torsken i Molde e større. Det e bare sånn det e. Ikkje diskuter med me.',
+      'Har du fått nåkka på stanga? Det bit best rett før forelesning, så i blir ofte litt sein.'];
     return G.scene([[who, lines[Math.floor(Math.random() * lines.length)]]]);
   }
   if (!G.flag('molde_intro')) {
-    await G.scene([[who, 'Hei du! Går du Marin au? I går Marin. Beste linja. Ingen diskusjon.'],
-      [who, 'I e fra Molde, rosebyen! Der står du på kaia og dreg opp torsk så stor at han treng eigen parkeringsplass.']]);
-    await G.scene([[who, 'Apropos parkering: vil du kjøpe bilen min? I ska nemlig kjøpe mæ ein RAV4.']]);
+    await G.scene([[who, 'Hei! Går du på Marin du òg? I går på Marin. Beste linja, uten tvil.'],
+      [who, 'I e fra Molde, rosebyen! Der får du så stor torsk at den treng egen parkeringsplass.']]);
+    await G.scene([[who, 'Apropos parkering: Vil du kjøpe bilen min? I ska nemlig kjøpe me en RAV4.']]);
     const car = await G.choose('Kjøpe bilen hans?', ['Ja, gjerne!', 'Nei takk']);
-    await G.scene(car === 0 ? [[who, 'Du har ikkje lappen? Og ikkje pæng? Hm. Da får i vel prøve å selge han te ein Abakus-student.']]
-      : [[who, 'Synd. Han har berre 300 000 km på telleren, og alle rustflekkan e symmetriske.']]);
+    await G.scene(car === 0 ? [[who, 'Har du lappen da? I kan ikkje love finansiering. Vi får ta det en annen gang.']]
+      : [[who, 'Synd. Den har bare gått 300 000, og alle rustflekkan e symmetriske.']]);
     G.set('molde_intro');
-  } else await G.scene([[who, 'Fint fiskever i dag! I Molde e det alltid fint fiskever. Unntatt når det regne. Det regne alltid.']]);
-  await G.scene([[who, 'Hør her: i har ei ekstra fiskestang. Med ho kan du fiske fra kaia, og det bit dei same monstran som ute på sjøen.']]);
+  } else await G.scene([[who, 'Fint fiskevær i dag! I Molde e det alltid fint fiskevær. Bortsett fra når det regne. Og det gjør det ofte.']]);
+  await G.scene([[who, 'Hør her, i har ei ekstra fiskestang. Du kan få de samme monstran på kroken her som ute på sjøen.']]);
   if (await G.yes('Ta imot fiskestangen?')) {
     G.give('fiskestang'); G.set('fiskestang_fatt');
     await G.say('Du fikk Fiskestang! Stå vendt mot vann og trykk E (eller A på mobil) for å fiske.');
-    await G.scene([[who, 'Skitt fiske! Det seie vi i Molde. Det betyr lykke te.']]);
+    await G.scene([[who, 'Skitt fiske! Si fra om du får nåkka stort.']]);
     game.autosave();
-  } else await G.scene([[who, 'Ho står her om du ombestemme dæ. Berre kom og snakk med mæ igjen.']]);
+  } else await G.scene([[who, 'Stanga står her hvis du ombestemme de. Bare kom innom igjen.']]);
 };
 
 // Maskinstudenten i Smørekoppen har bygget for mange sykler
@@ -233,11 +233,11 @@ E.maskin_sykkel = async G => {
       'Neste prosjekt: en sykkel med CNC-fresede pedaler. Den blir tyngre enn en RAV4.'];
     return G.scene([[who, lines[Math.floor(Math.random() * lines.length)]]]);
   }
-  await G.scene([[who, 'Jeg har bygget sju sykler i år. Det er seks for mange for en hybel på fjorten kvadratmeter.'], [who, 'Vil du ha en? Den er sveiset av meg selv. Bremsene er nesten helt sikkert koblet til.']]);
+  await G.scene([[who, 'Jeg har bygget sju sykler i år. Det er seks for mange for en hybel på fjorten kvadratmeter.'], [who, 'Vil du ha en? Den er sveiset av meg selv. Bremsene har jeg faktisk testet. To ganger.']]);
   if (await G.yes('Ta imot sykkelen?')) {
     G.give('sykkel'); G.set('sykkel_fatt');
     await G.say('Du fikk Sykkel! Trykk C (eller Sekk → Bruk) for å sette deg på eller gå av. Du sykler mye fortere enn du går.');
-    await G.scene([[who, 'Husk: høyre brems er foran. Eller venstre. Prøv deg fram på en plen.']]);
+    await G.scene([[who, 'Husk å ta det rolig på sykkelen. Jeg brukte mer tid på girene enn på lakken.']]);
     game.autosave();
   } else await G.scene([[who, 'Greit. Den står her og tar plass hvis du ombestemmer deg.']]);
 };
@@ -272,7 +272,7 @@ D.man_taakelur_amb = D.taakelur_amb;
 // Låven, dykking, Havkolossen
 E.laven_leder = async G => {
   if (G.has('dykkeutstyr')) return G.scene([['Dykkeleder', 'Alt er sjekket. Til og med den ene tingen vi pleier å glemme.'], ['Dykkeleder', 'Dykkeplassene er de blå ringene ute i fjorden.']]);
-  if (!G.beaten('laven_dykker1') || !G.beaten('laven_dykker2')) return G.scene([['Dykkeleder', 'Vi har planlagt en tur i den grunne undervannssonen. Vis at laget holder mot begge dykkerne her først.'], ['Dykkeleder', 'Feltkravene gjelder bare i spillet. I virkeligheten tar man kurs.']]);
+  if (!G.beaten('laven_dykker1') || !G.beaten('laven_dykker2')) return G.scene([['Dykkeleder', 'Vi har planlagt en tur i den grunne undervannssonen. Vis at laget holder mot begge dykkerne her først.'], ['Dykkeleder', 'Du må ha utstyret i orden før du får bli med på tur.']]);
   G.give('dykkeutstyr');
   await G.scene([['Dykkeleder', 'Bra lag. Du holdt kontroll på ressursene hele veien.'], 'Du fikk Dykkeutstyr! Bruk det på dykkeplassene i fjorden.']);
 };
@@ -655,7 +655,7 @@ E.postgame_hoved = async G => {
     if (i === 0) {
       const req = [QUEST_RARES.hav, QUEST_RARES.berg, QUEST_RARES.nabla], got = req.filter(caught);
       await G.say(`Registrerte observasjoner: ${got.length} av 3 (${req.map(n => `${n} ${caught(n) ? '✓' : '–'}`).join(', ')}).`);
-      if (got.length === 3 && once(G, 'masteroppgave_done')) { await G.scene([['Marinprofessoren', 'Godkjent. Nå mangler bare formatteringen.']]); G.give('masterkapsel', 1); G.cv('Masteroppgave: sjeldne Siving-Mon i Trondheim'); await G.say('Du fikk en Masterkapsel!'); }
+      if (got.length === 3 && once(G, 'masteroppgave_done')) { await G.scene([['Marinprofessoren', 'Godkjent. Nå mangler bare formateringen.']]); G.give('masterkapsel', 1); G.cv('Masteroppgave: sjeldne Siving-Mon i Trondheim'); await G.say('Du fikk en Masterkapsel!'); }
       else if (got.length < 3) await G.say('Hint: fjorden (dykk dypt med Induksjon), den dype gruva i Berg og akseleratoren i Nabla.');
     } else if (i === 1) {
       const [intro, done] = LEGEND_TEXT.post_retake;
@@ -754,7 +754,7 @@ function isUkaWeek() { const d = new Date(), j = new Date(d.getFullYear(), 0, 1)
 E.samfundet_enter = async G => { S_().flags.uka_aktiv = isUkaWeek(); };
 E.samf_cup = async G => {
   if (G.medals() < 4) return G.scene([['Cup-ansvarlig', 'Samfundet-cupen krever minst fire medaljer. Kom tilbake senere!']]);
-  if (G.flag('samf_cup_won')) return G.scene([['Cup-ansvarlig', 'Fjorårets vinner er i år deg. Gratulerer igjen!']]);
+  if (G.flag('samf_cup_won')) return G.scene([['Cup-ansvarlig', 'Du vant årets cup. Gratulerer igjen!']]);
   if (!await G.yes('Cup-ansvarlig: «Tre kamper på rad, ingen RAPIDO mellom. Vil du melde deg på?»')) return;
   for (const id of ['samf1', 'samf2', 'samf3']) {
     const r = await G.battle(id);
