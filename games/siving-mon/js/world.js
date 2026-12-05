@@ -184,7 +184,10 @@ function stateHelpers(m) {
     combo: (g, pattern) => pattern.every((v, i) => !!ms.sw[g + i] === !!v),
   };
 }
-function visible(m, o) { return !o.cond || o.cond(stateHelpers(m)); }
+function visible(m, o) {
+  if (o.talk && typeof NPC_AWAY !== 'undefined' && NPC_AWAY[o.talk]) return false;   // har løpt vekk til neste områdeskifte
+  return !o.cond || o.cond(stateHelpers(m));
+}
 function objAt(m, x, y) { const o = m.objects[x + ',' + y]; return o && visible(m, o) ? o : null; }
 function crateAt(m, x, y) {
   const ms = mapState(m.id);
@@ -311,10 +314,10 @@ function drawWorld(ctx, m, player) {
   const persons = layered;
   for (const o of Object.values(m.objects)) {
     if (!visible(m, o)) continue;
-    const px = (o.x - camX) * TILE, py = (o.y - camY) * TILE;
+    const px = ((o.rx ?? o.x) - camX) * TILE, py = ((o.ry ?? o.y) - camY) * TILE;   // rx/ry: NPC midt i et skriptet steg
     if (px < -TILE * 2 || py < -TILE * 2 || px > W + TILE || py > H + TILE) continue;
-    if (o.type === 'npc') persons.push({ y: o.y, draw: () => drawPerson(ctx, px, py, o.color, o.idleDir || o.dir, false, walkerFor(o), false, t) });
-    else if (o.type === 'deco' && ['oak', 'birch', 'lamp', 'small_tree'].includes(o.img)) persons.push({ y: o.y, draw: () => drawObject(ctx, m, o, px, py, ms, t) });
+    if (o.type === 'npc') persons.push({ y: o.ry ?? o.y, draw: () => drawPerson(ctx, px, py, o.color, o.idleDir || o.dir, false, walkerFor(o), !!o.moving, t) });
+    else if (o.type === 'deco' && ['oak', 'birch', 'lamp', 'small_tree', 'v8_campervan'].includes(o.img)) persons.push({ y: o.y, draw: () => drawObject(ctx, m, o, px, py, ms, t) });
     else drawObject(ctx, m, o, px, py, ms, t);
   }
   for (const c of m.crates) {
