@@ -147,6 +147,10 @@ matrosen gir hvert sitt spor (`mh_spor_*` i story.js) som peker mot Båthuset ve
 sideoppdrag (tre fendere i Mannhullet og på Tyholt-jordet). Tyholt-jordet øst for tårnet er et åpent jorde med høyt
 gress, to lette trenere og ting å finne. Havbassenget er merket «Fagprøve 1» (alle fagprøvebygg har slik etikett).
 Veien fra Moholt til Dragvoll er stengt med en digital bom (`X`, krever Overstyring) til etter Abakus.
+Sideområdene åpner seg etter antall fagprøver (`REGION_LOCK` i game.js): Moholt 1, Solsiden og Bakklandet 2,
+St. Olavs, Samfundet, Nidaros og Låven 3, Gløshaugen 6. Gym-linjen sperres av feltangrepene. Sideoppdraget med MBK
+(`mbk_leder`/`mbk_vrak`): motorbåten har sunket for hundrede gang og ligger i sundet mellom Mannhullet og HC, så du
+trenger Fremdrift for å finne den (se etter boblene).
 
 Bygg som er tegnet med dør, men ikke har eget interiør, får en «bank på»-hendelse, så alle dører reagerer. Bygninger
 tegnes sortert sammen med personene etter nederste rad, så taket dekker deg når du står bak et hus.

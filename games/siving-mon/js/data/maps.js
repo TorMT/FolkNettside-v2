@@ -1182,6 +1182,8 @@ addAfterStretch(OW, m => {
        [x0 + 8, q, 'crate'], [x0 + 9, q, 'barrel'], [x0 + 17, q, 'barrel'], [x0 + 25, q, 'crate'], [x0 + 33, q, 'barrel']]);
     m.deco(x0 + 2, q, 'footing'); m.overhead(x0 + 2, q, 5, 1, 'crane');           // havnekran
     N(piers[0], q + 5, 'Fisker: «Det biter best når det regner. Det regner alltid. Derfor er jeg her.»', 'mannhullet_04', 'down');
+    m.npc(x0 + 27, q - 1, { talk: 'mbk_leder', dir: 'down', walker: 'mannhullet_04', cond: has('starter_chosen') });     // MBK ved havna
+    { const [vx, vy] = P(78, 31); m.thing(vx, vy, { talk: 'mbk_vrak', img: 'bubbles' }); }                              // vraket ute i sundet
     N(piers[3] + 1, q + 4, 'Matros fra skipet: «Vi går til Kristiansund i kveld. Eller i morgen. Det kommer an på kapteinens kaffe.»', 'mannhullet_06', 'left');
   }
   // Smørekoppen: Revolve-testbanen i øst, lagerplass med containere tvers gjennom byen

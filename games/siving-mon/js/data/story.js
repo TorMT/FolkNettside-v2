@@ -175,6 +175,28 @@ E.mh_spor_matros = mhSpor('mh_spor_matros', 'Matros', ['Havnegata går rett til 
   ['En fyr spurte meg om veien til Båthuset i går. Han hadde et adgangskort med et rart symbol.', 'Havnegata går rett østover til Tyholttårnet. Båthuset er det lave huset ved siden av.'],
   ['Havnegata går rett til Tyholttårnet. Strandsti i sør, båt over fjorden når du kan Fremdrift.']);
 
+// MBK har sunket motorbåten sin. For hundrede gang. Sideoppdrag så snart du kan Fremdrift (krysse vann).
+E.mbk_leder = async G => {
+  const who = 'MBK-leder', canSail = WORLD_STATE.abilities.has('seile');
+  if (G.flag('mbk_done')) return G.scene([[who, 'Båten flyter! Foreløpig. Vi har malt «101» på skroget, bare for å være forberedt.']]);
+  if (!G.flag('mbk_started')) {
+    await G.scene([[who, 'Hei! Vi er MBK. Vi har en motorbåt. Eller, vi HADDE en motorbåt.'], [who, 'Den sank i natt. Igjen. Det er hundrede gang. Vi har feiret det med kake.'],
+      [who, canSail ? 'Den ligger et sted ute i sundet mot HC. Se etter bobler! Du kan jo krysse vann med Fremdrift.' : 'Den ligger et sted ute i sundet mot HC. Kom tilbake når et Hav-monster på laget ditt kan Fremdrift, så kan du lete der ute.']]);
+    G.set('mbk_started'); return;
+  }
+  if (!G.flag('mbk_found')) return G.scene([[who, canSail ? 'Se etter bobler ute i sundet, mellom bryggene og HC.' : 'Du trenger Fremdrift for å komme ut på vannet. Den lærer du etter Havbassengprøven.']]);
+  G.set('mbk_done'); G.give('monkapsel', 3); G.give('kaffe', 3); G.money(600);
+  await G.scene([[who, 'Du fant den! Vi har festet en bøye, så den kan heises opp i morgen. Og synke i overmorgen.'], 'Du fikk 3 Mon-kapsler, 3 kaffe og 600 kr!']);
+  G.cv('Fant MBK sin motorbåt (synk nr. 100)'); game.autosave();
+};
+E.mbk_vrak = async G => {
+  if (G.flag('mbk_found')) return G.say('En bøye med MBK-logo dupper over vraket. Båten venter på å bli heist opp. Igjen.');
+  if (!G.flag('mbk_started')) return G.say('Det stiger bobler fra bunnen. Noe stort ligger der nede.');
+  await G.say('Du ser ned i vannet. Der ligger en motorbåt med et klistremerke: «MBK – synk nr. 100».');
+  await G.say('Du knyter fast en bøye så MBK finner den igjen.');
+  G.set('mbk_found'); game.autosave();
+};
+
 // Seilforeningen har mistet tre fendere i stormen (sideoppdrag i Mannhullet og på Tyholt-jordet)
 E.seil_fendere = async G => {
   if (G.flag('fender_done')) return G.scene([['Seiler', 'Fenderne sitter som de skal. Båtene takker deg. På sin måte.']]);

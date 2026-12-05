@@ -207,6 +207,21 @@ function regionAt(m, x, y) {
   const r = OW_REGIONS.find(([, rx, ry, w, h]) => x >= rx && x < rx + w && y >= ry && y < ry + h);
   return r ? r[0] : null;
 }
+// Sideområder åpner seg først når du har bestått nok fagprøver, så du ikke kommer lenger enn historien er kommet.
+// (Selve gym-linjen er sperret av feltangrepene: Fremdrift, Etsing, Moment ...)
+const REGION_LOCK = {
+  moholt: [1, 'En gjeng fadderbarn sperrer stien'], solsiden: [2, 'Havnevakten på Solsiden vinker deg tilbake'], bakklandet: [2, 'En sykkelbud stopper deg ved brua'],
+  stolavs: [3, 'En portvakt ved St. Olavs rister på hodet'], samfundet: [3, 'Dørvakten på Samfundet holder opp en hånd'], nidaros: [3, 'En kirketjener ved Nidarosdomen stopper deg'],
+  laven: [3, 'Dykkelederen på Låven vinker deg vekk fra brygga'], glos: [6, 'En vekter på Gløshaugen stopper deg'],
+};
+function regionLock(m, x, y) {
+  if (m.id !== OW) return null;
+  const r = regionAt(m, x, y), lock = REGION_LOCK[r], s = game.save;
+  if (!lock || s.medals.length >= lock[0] || regionAt(m, s.x, s.y) === r) return null;   // aldri stengt inne i et område du allerede står i
+  const next = TRAINERS['gym' + (s.medals.length + 1)];
+  return `${lock[1]}: «Her slipper du inn når du har bestått ${lock[0]} fagprøve${lock[0] > 1 ? 'r' : ''}. Du har ${s.medals.length}.» ` +
+    (next ? `Neste fagprøve: ${next.place}. (Spør fadderen eller se i studentbeviset hvis du står fast.)` : '');
+}
 async function maybeRandomEvent(region) {
   const s = game.save, f = s.flags;
   if (!region || !f.starter_chosen || !alive(s.party).length) return;
@@ -424,6 +439,8 @@ async function step(dir) {
   // Nivåer (platåer, trapper, broer): sjekk om steget er lov på nivået du står på
   const lvlAfter = walkable(m, nx, ny) ? levelMove(m, s, nx, ny, dir) : 0;
   if (lvlAfter === null) return;
+  const locked = walkable(m, nx, ny) && regionLock(m, nx, ny);
+  if (locked) { game.held.clear(); await withBusy(() => UI.say(locked)); return; }
   if (!walkable(m, nx, ny)) {
     const o = objAt(m, nx, ny), ch = tileAt(m, nx, ny);
     if (o && o.type === 'gate' && o.text) { game.held.clear(); await withBusy(() => UI.say(o.text)); }
