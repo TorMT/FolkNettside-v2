@@ -115,6 +115,8 @@ addAfterStretch(OW, m => {
       n++;
       const id = 'rute_' + n, name = `Rute ${n}`;
       const compSet = new Set(comp.map(([a, b]) => K(a, b)));
+      // Høydedrag: platå på hver side av stien, trapper opp, og en bro over stien mellom dem (stien går under).
+      if (n % 1 === 0) placeOverpass(m, bd, comp, compSet, n);
       // Rydd en lysning langs stien (2–4 ruter), med gress (ville monstre) i den ene halvdelen og plen i den andre.
       const grassCells = [], lawnCells = [];
       for (const [cx, cy] of comp) {
@@ -157,7 +159,14 @@ addAfterStretch(OW, m => {
       const free = c => !m.objects[K(c[0], c[1])] && !used.has(K(c[0], c[1]));
       const side = lawnCells.concat(grassCells).filter(free);
       const along1 = c => (bd.axis === 'x' ? c[0] : c[1]);
-      const entrance = side.filter(c => comp.some(p => Math.abs(p[0] - c[0]) + Math.abs(p[1] - c[1]) === 1)).sort((a, b) => along1(a) - along1(b))[0];
+      const entrance = side.filter(c => comp.some(p => Math.abs(p[0] - c[0]) + Math.abs(p[1] - c[1]) === 1)).sort((a, b) => along1(a) - along1(b))[0]
+        || comp.filter(c => m.tiles[c[1]][c[0]] === 'g' && !m.decks.has(K(...c)) && free(c)).sort((a, b) => along1(a) - along1(b))[0]   // gresskanten av en bred sti
+        || side.filter(free)[0]
+        || plateauSignSpot(m, bd, comp);   // ellers oppe på platået
+      if (entrance) {
+        const r = OW_REGIONS[OW_REGIONS.length - 1], [ex, ey] = entrance;   // ta med skiltet i ruteområdet
+        const x2 = Math.max(r[1] + r[3] - 1, ex), y2 = Math.max(r[2] + r[4] - 1, ey); r[1] = Math.min(r[1], ex); r[2] = Math.min(r[2], ey); r[3] = x2 - r[1] + 1; r[4] = y2 - r[2] + 1;
+      }
       if (entrance) { m.sign(entrance[0], entrance[1], `${name.toUpperCase()} – ${REGION_NAMES[A] || ''} ↔ ${REGION_NAMES[B] || ''}${table ? '. Ville Siving-Mon i gresset.' : ''}`); used.add(K(...entrance)); }
       const trainer = CREATIVE_TRAINERS.find(t => !used.has(t[0]) && (t[1] === A || t[1] === B));
       const mid = side.filter(free).sort((a, b) => Math.abs((bd.axis === 'x' ? a[0] : a[1]) - (bd.a + bd.n / 2)) - Math.abs((bd.axis === 'x' ? b[0] : b[1]) - (bd.a + bd.n / 2)))
@@ -168,6 +177,9 @@ addAfterStretch(OW, m => {
         m.npc(mid[0], mid[1], { trainer: trainer[0], dir, sight: false, optional: true, color: '#0f766e' });
         used.add(trainer[0]); used.add(K(...mid));
       }
+      // Naturlig sperret lomme ved ruten: småtrær (Motorsag), vann (Fremdrift), steinblokk (Moment) eller fjell (Boring)
+      placePocket(m, bd, [...grassCells, ...lawnCells], n, table, 0);
+      placePocket(m, bd, [...grassCells, ...lawnCells], n, table, 1);
       const loot = ['kaffe', 'monkapsel', 'espresso', 'prokapsel', 'statuskur', 'formelark', 'middag', 'energidrikk'];
       side.filter(free).filter((c, i) => hash2(c[0], c[1], 7) % 19 === 0).slice(0, 2).forEach((c, i) => {
         m.item(c[0], c[1], { item: loot[(n + i) % loot.length], qty: 1 + (hash2(c[0], c[1]) % 2), flag: `item_${id}_${i}` }); used.add(K(...c));
@@ -192,6 +204,89 @@ addAfterStretch(OW, m => {
     }
   }
 });
+
+// En lomme bak et naturlig hinder: 3×3 felt i skogen ved siden av lysningen, med én inngang. Lommen er omringet av skog,
+// så den kan ikke bli en snarvei; bak hinderet ligger høyt gress og en gjenstand (eller en øy med gjenstand i en dam).
+const POCKET_KINDS = ['Y', '~', 'O', 'R'];
+const POCKET_LOOT = ['industri', 'formelark', 'prokapsel', 'semesterferie', 'espresso', 'statuskur'];
+function placePocket(m, bd, clearing, n, table, k = 0) {
+  const K = (x, y) => x + ',' + y, kind = POCKET_KINDS[(n + k * 2) % POCKET_KINDS.length];
+  const perps = bd.axis === 'x' ? [[0, -1], [0, 1]] : [[-1, 0], [1, 0]];
+  const inBand = (x, y) => (bd.axis === 'x' ? x >= bd.a && x <= bd.b : y >= bd.a && y <= bd.b);
+  for (const [cx, cy] of clearing.slice().sort((p, q) => hash2(p[0], p[1], 31) - hash2(q[0], q[1], 31))) {
+    if (m.objects[K(cx, cy)]) continue;
+    for (const [px, py] of perps) {
+      const ex = cx + px, ey = cy + py;
+      if (m.tiles[ey]?.[ex] !== 'T') continue;
+      // Lommen: 3 felt langs, 3 felt ut, sentrert på inngangen; skog rundt hele (unntatt inngangen fra lysningen)
+      const cells = [];
+      let ok = true;
+      for (let a = -1; a <= 1 && ok; a++) for (let d = 1; d <= 3 && ok; d++) {
+        const x = ex + (px ? px * d : a), y = ey + (py ? py * d : a);
+        cells.push([x, y]);
+      }
+      for (const [x, y] of [...cells, [ex, ey]]) for (let j = -1; j <= 1 && ok; j++) for (let i = -1; i <= 1 && ok; i++) {
+        const nx = x + i, ny = y + j;
+        if (nx === cx && ny === cy) continue;
+        if (!inBand(nx, ny) || m.tiles[ny]?.[nx] !== 'T' && !cells.some(c => c[0] === nx && c[1] === ny) && !(nx === ex && ny === ey)) ok = false;
+        if (m.objects[K(nx, ny)]) ok = false;
+      }
+      if (!ok) continue;
+      const mid = cells[4];   // midten av 3×3
+      if (kind === '~') { for (const [x, y] of cells) m.tiles[y][x] = '~'; m.tiles[ey][ex] = '~'; m.tiles[mid[1]][mid[0]] = 's'; }
+      else { for (const [x, y] of cells) m.tiles[y][x] = ','; m.tiles[ey][ex] = kind; }
+      m.item(mid[0], mid[1], { item: POCKET_LOOT[(n + k) % POCKET_LOOT.length], qty: kind === '~' ? 1 : 2, flag: `item_lomme_${n}_${k}` });
+      if (table && kind !== '~') m.zone(Math.min(...cells.map(c => c[0])), Math.min(...cells.map(c => c[1])), 3, 3, table);
+      return true;
+    }
+  }
+  return false;
+}
+
+// Et ledig felt midt inne på et av platåene ved ruten (ikke ved trapp eller brokar)
+function plateauSignSpot(m, bd, comp) {
+  for (const [cx, cy] of comp) for (let d = -6; d <= 6; d++) {
+    const [x, y] = bd.axis === 'x' ? [cx, cy + d] : [cx + d, cy];
+    if (m.tiles[y]?.[x] !== 'h' || m.objects[x + ',' + y]) continue;
+    if ([[1, 0], [-1, 0], [0, 1], [0, -1]].every(([dx, dy]) => m.tiles[y + dy]?.[x + dx] === 'h' && !m.objects[(x + dx) + ',' + (y + dy)])) return [x, y];
+  }
+  return null;
+}
+// Platå–bro–platå over en sti. u = langs stien, v = på tvers. Platåene omringes av fjellvegg ('|'), og eneste veier
+// opp er trappene ('S') fra stien og broen. Bygges bare i ren skog innenfor beltet, så ingenting annet sperres.
+function placeOverpass(m, bd, comp, compSet, n) {
+  const X = bd.axis === 'x', at = (u, v) => (X ? [u, v] : [v, u]), K = (x, y) => x + ',' + y;
+  const uc = bd.a + Math.floor(bd.n / 2) - 1, vs = comp.filter(([x, y]) => (X ? x : y) === uc).map(([x, y]) => (X ? y : x));
+  if (!vs.length || bd.n < 8) return;
+  const v1 = Math.min(...vs), v2 = Math.max(...vs);
+  if (v2 - v1 > 3 || vs.length !== v2 - v1 + 1) return;
+  const u0 = bd.a, u1 = bd.b;                                     // platåene fyller beltets bredde
+  const sides = [[v1 - 6, v1 - 1, -1], [v2 + 6, v2 + 1, 1]];      // [ytterst, innerst (mot stien), retning]
+  // Alt må være skog i dag (og ikke inntil noe annet enn stien vår)
+  for (const [va, vb] of sides.map(([o, i]) => [Math.min(o, i), Math.max(o, i)])) for (let v = va - 1; v <= vb + 1; v++) for (let u = u0; u <= u1; u++) {
+    const [x, y] = at(u, v), ch = m.tiles[y]?.[x];
+    const edge = v === va - 1 || v === vb + 1;
+    if (ch === undefined || (!edge && ch !== 'T') || (edge && ch !== 'T' && !compSet.has(K(x, y)))) return;
+    if (m.objects[K(x, y)]) return;
+  }
+  const set = (u, v, ch) => { const [x, y] = at(u, v); m.tiles[y][x] = ch; };
+  for (const [outer, inner, dir] of sides) {
+    const vlo = Math.min(outer, inner), vhi = Math.max(outer, inner);
+    for (let v = vlo; v <= vhi; v++) for (let u = u0; u <= u1; u++) {
+      const ring = v === vlo || v === vhi || u === u0 || u === u1;
+      set(u, v, ring ? '|' : 'h');
+    }
+    // Trapp fra stien opp gjennom kanten mot stien, i hver sin ende av broen
+    set(dir < 0 ? u0 + 1 : u1 - 1, inner, 'S');
+    // Brokar: kanten der broen lander er platå
+    set(uc, inner, 'h'); set(uc + 1, inner, 'h');
+    // En gjenstand på platået
+    const [ix, iy] = at(dir < 0 ? u1 - 1 : u0 + 1, (outer + inner) >> 1);
+    m.item(ix, iy, { item: ['prokapsel', 'espresso', 'statuskur', 'formelark', 'middag'][(n + (dir > 0 ? 1 : 0)) % 5], qty: 1, flag: `item_platå_${n}_${dir > 0 ? 's' : 'n'}` });
+  }
+  // Broen over stien (to ruter bred): på nivå 1 går den på tvers av stien
+  for (let v = v1; v <= v2; v++) for (const u of [uc, uc + 1]) { const [x, y] = at(u, v); m.decks.set(K(x, y), X ? 'v' : 'h'); }
+}
 
 // ---------- 3) Bybildet ----------
 // Brostein (q) mellom alt man skal fram til, plen (g) resten, og pynt med fri plass rundt.

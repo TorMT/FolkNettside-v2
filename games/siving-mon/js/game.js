@@ -398,7 +398,7 @@ function loop(now) {
     const fv = followerView();
     if (fv && a && p < 1 && follower.prev) { fv.ox = (follower.prev[0] - fv.x) * (1 - p) * TILE; fv.oy = (follower.prev[1] - fv.y) * (1 - p) * TILE; }
     idleNpcs(curMap(), now);
-    drawWorld(wctx, curMap(), { x: game.save.x, y: game.save.y, ox, oy, dir: game.save.dir, color: game.save.color, skinId: game.save.skinId, follower: fv, moving: (a && p < 1) || (now - game.lastStep < STEP_MS + 40 && game.held.size > 0) });
+    drawWorld(wctx, curMap(), { x: game.save.x, y: game.save.y, ox, oy, dir: game.save.dir, color: game.save.color,  skinId: game.save.skinId, lvl: game.save.lvl || 0, follower: fv, moving: (a && p < 1) || (now - game.lastStep < STEP_MS + 40 && game.held.size > 0) });
   } else { wctx.fillStyle = '#0c4a6e'; wctx.fillRect(0, 0, canvas.width, canvas.height); }
   requestAnimationFrame(loop);
 }
@@ -417,6 +417,9 @@ async function step(dir) {
     }
     return;
   }
+  // Nivåer (platåer, trapper, broer): sjekk om steget er lov på nivået du står på
+  const lvlAfter = walkable(m, nx, ny) ? levelMove(m, s, nx, ny, dir) : 0;
+  if (lvlAfter === null) return;
   if (!walkable(m, nx, ny)) {
     const o = objAt(m, nx, ny), ch = tileAt(m, nx, ny);
     if (o && o.type === 'gate' && o.text) { game.held.clear(); await withBusy(() => UI.say(o.text)); }
@@ -424,6 +427,7 @@ async function step(dir) {
     return;
   }
   const from = [s.x, s.y];
+  s.lvl = lvlAfter;
   game.anim = { dx, dy, t0: performance.now(), dur: game.run ? RUN_MS : STEP_MS };   // glidende steg (tegnes i loop)
   s.x = nx; s.y = ny;
   if (s.skinId === 'tisk' || s.tiskProgress) tiskStep(from, [nx, ny]);
@@ -449,6 +453,16 @@ async function step(dir) {
   if (z && ENCOUNTERS[z.table] && Math.random() < ENCOUNTER_RATE) { game.held.clear(); await withBusy(() => wildEncounter(z.table)); }
 }
 
+// Nivå etter et steg, eller null hvis steget ikke går (f.eks. ut over kanten av en bro eller rett opp på et platå).
+function levelMove(m, s, nx, ny, dir) {
+  const lvl = s.lvl || 0, from = tileAt(m, s.x, s.y), to = tileAt(m, nx, ny);
+  const deckTo = m.decks.get(nx + ',' + ny), deckFrom = m.decks.get(s.x + ',' + s.y), vert = dir === 'up' || dir === 'down';
+  if (deckTo) { const along = deckTo === 'v' ? vert : !vert; return (lvl === 1 ? along : !along) ? lvl : null; }
+  if (to === 'h') return lvl === 1 || from === 'S' ? 1 : null;
+  if (to === 'S') return from === 'h' || deckFrom && lvl === 1 ? 1 : lvl;
+  if (from === 'S') return 0;
+  return lvl === 1 && (from === 'h' || deckFrom) ? null : 0;
+}
 async function doWarp(o) {
   const s = game.save;
   if (o.cond && !o.cond(stateHelpers(curMap()))) { if (o.locked) await UI.say(o.locked); s.y -= DIRV[s.dir][1]; s.x -= DIRV[s.dir][0]; return; }
@@ -465,7 +479,7 @@ async function doWarp(o) {
 async function warpTo(map, x, y, dir) {
   const s = game.save;
   await screenFade(1);
-  s.map = map; s.x = x; s.y = y; s.dir = dir || s.dir;
+  s.map = map; s.x = x; s.y = y; s.dir = dir || s.dir; s.lvl = 0;
   resetTisk();
   followerReset();
   game.anim = null;

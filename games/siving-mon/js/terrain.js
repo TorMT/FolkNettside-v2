@@ -83,7 +83,51 @@ function drawShore(ctx, m, px, py, mx, my, t) {
   if (land(1, 0)) ctx.fillRect(px + TILE - 5 - wob, py, 3, TILE);
 }
 // Én rute i oververdenen. Returnerer false for fliser som fortsatt tegnes av drawTile (hindre, bro, brygge osv.).
+// Naturlige hindre for feltangrepene: steinblokk (Moment), giftig søle (Etsing), kløft (Gravitasjon), småtre (Motorsag)
+function drawObstacle(ctx, m, ch, px, py, mx, my, t) {
+  if (ch === 'O') {
+    drawGrass(ctx, px, py, mx, my, PAL.grass);
+    ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(px + 16, py + 27, 13, 4, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#8a8f98'; ctx.beginPath(); ctx.ellipse(px + 16, py + 17, 13, 11, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#a7adb6'; ctx.beginPath(); ctx.ellipse(px + 12, py + 13, 7, 5, -0.4, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#5b616b'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(px + 18, py + 9); ctx.lineTo(px + 21, py + 16); ctx.lineTo(px + 18, py + 22); ctx.stroke();
+    ctx.strokeStyle = '#3f444c'; ctx.beginPath(); ctx.ellipse(px + 16, py + 17, 13, 11, 0, 0, 7); ctx.stroke();
+    return true;
+  }
+  if (ch === 'R') {
+    drawGrass(ctx, px, py, mx, my, PAL.grass);
+    ctx.fillStyle = '#7a6f66'; ctx.beginPath(); ctx.moveTo(px + 1, py + 30); ctx.lineTo(px + 4, py + 6); ctx.lineTo(px + 14, py + 1); ctx.lineTo(px + 27, py + 5); ctx.lineTo(px + 31, py + 30); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#968a7f'; ctx.beginPath(); ctx.moveTo(px + 5, py + 8); ctx.lineTo(px + 14, py + 3); ctx.lineTo(px + 20, py + 6); ctx.lineTo(px + 9, py + 14); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#3f3732'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(px + 15, py + 4); ctx.lineTo(px + 12, py + 14); ctx.lineTo(px + 18, py + 20); ctx.lineTo(px + 14, py + 29); ctx.stroke();
+    return true;
+  }
+  if (ch === 'E') {
+    drawGrass(ctx, px, py, mx, my, PAL.grass); drawSurface(ctx, m, 'dirt', px, py, mx, my);
+    ctx.fillStyle = '#65a30d'; ctx.beginPath(); ctx.ellipse(px + 16, py + 17, 14, 11, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#a3e635';
+    for (let k = 0; k < 3; k++) { const b = (t * 1.5 + k * 0.33 + mx * 0.1) % 1; ctx.globalAlpha = 1 - b; ctx.beginPath(); ctx.arc(px + 9 + k * 7, py + 18 - b * 8, 2 + b * 2, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = 1; return true;
+  }
+  if (ch === 'v') {
+    ctx.fillStyle = '#0b0d12'; ctx.fillRect(px, py, TILE, TILE);
+    const g = ctx.createLinearGradient(0, py, 0, py + TILE); g.addColorStop(0, '#3a2f28'); g.addColorStop(0.35, '#15110f'); g.addColorStop(1, '#050507');
+    ctx.fillStyle = g; ctx.fillRect(px, py, TILE, TILE);
+    return true;
+  }
+  if (ch === 'Y') {
+    drawGrass(ctx, px, py, mx, my, PAL.grass);
+    const i = wimg('assets/tiles/small_tree.png');
+    if (i.complete && i.naturalWidth) ctx.drawImage(i, 0, 0, 16, 16, px - 4, py - 8, 40, 40);
+    ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(px + 7, py + 26, 18, 2);   // merket stamme: kan kappes
+    return true;
+  }
+  return false;
+}
 function drawTerrain(ctx, m, ch, px, py, mx, my, t) {
+  if ('OEvYR'.includes(ch) && !(ch !== 'v' && mapState(m.id).cleared[mx + ',' + my]) && drawObstacle(ctx, m, ch, px, py, mx, my, t)) return true;
+  if (ch === 'h') { drawPlateau(ctx, px, py, mx, my); return true; }
+  if (ch === '|') { drawCliff(ctx, m, px, py, mx, my); return true; }
+  if (ch === 'S') { drawStairs(ctx, m, px, py, mx, my); return true; }
   const cls = TCLASS[ch];
   if (!cls) return false;
   if (cls === 'water') { drawTile(ctx, ch, px, py, mx, my, t, 'grass'); drawShore(ctx, m, px, py, mx, my, t); return true; }
@@ -207,4 +251,60 @@ function genFacade(src, w, h, accent) {
   for (const i of add) { d[i * 4] = 34; d[i * 4 + 1] = 32; d[i * 4 + 2] = 44; d[i * 4 + 3] = 255; }
   c.putImageData(img, 0, 0);
   return (FACADE_CACHE[key] = cv);
+}
+
+// ---------- Nivåer: platå, fjellvegg, trapp og bro ----------
+const isH = (m, x, y) => { const c = tileAt(m, x, y); return c === 'h' || c === 'S'; };
+function drawPlateau(ctx, px, py, mx, my) { drawGrass(ctx, px, py, mx, my, PAL.grassLight); }
+// Fjellvegg: mot sør (platå over) som en høy steinvegg med gresskant; mot andre kanter som en kant på platået.
+function drawCliff(ctx, m, px, py, mx, my) {
+  const n = isH(m, mx, my - 1), s = isH(m, mx, my + 1), w = isH(m, mx - 1, my), e = isH(m, mx + 1, my);
+  const corner = !n && !s && !w && !e, dNW = isH(m, mx - 1, my - 1), dNE = isH(m, mx + 1, my - 1), dSW = isH(m, mx - 1, my + 1), dSE = isH(m, mx + 1, my + 1);
+  if (n || (corner && (dNW || dNE))) {
+    // Sørvendt vegg: gresskant øverst, stein med lag, mørkere nederst
+    drawGrass(ctx, px, py, mx, my, PAL.grass);
+    ctx.fillStyle = PAL.grassLight; ctx.fillRect(px, py, TILE, 6);
+    const g = ctx.createLinearGradient(0, py + 6, 0, py + TILE); g.addColorStop(0, '#a08c74'); g.addColorStop(1, '#6f604f');
+    ctx.fillStyle = g; ctx.fillRect(px, py + 6, TILE, TILE - 6);
+    ctx.fillStyle = 'rgba(40,30,20,0.28)';
+    for (let k = 0; k < 3; k++) ctx.fillRect(px + ((mx * 7 + k * 11) % 20), py + 11 + k * 7, 10, 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fillRect(px, py + 6, TILE, 2);
+    ctx.fillStyle = '#4d7c3a'; for (let x = 0; x < TILE; x += 5) ctx.fillRect(px + x, py + 5, 3, 3);   // gress som henger over kanten
+    return;
+  }
+  // Kant på andre sider: platå-gress med mørk kantlinje utover
+  drawPlateau(ctx, px, py, mx, my);
+  ctx.fillStyle = '#6f604f';
+  if (s) ctx.fillRect(px, py, TILE, 4);            // nordkant (platået ligger sør for denne)
+  if (w) ctx.fillRect(px + TILE - 5, py, 5, TILE);
+  if (e) ctx.fillRect(px, py, 5, TILE);
+  if (corner) { ctx.fillRect(px, py, TILE, 4); if (dSE) ctx.fillRect(px, py, 5, TILE); if (dSW) ctx.fillRect(px + TILE - 5, py, 5, TILE); }
+}
+function drawStairs(ctx, m, px, py, mx, my) {
+  drawGrass(ctx, px, py, mx, my, PAL.grass);
+  const vertical = isH(m, mx, my - 1) || isH(m, mx, my + 1);
+  ctx.fillStyle = '#b7b0a6'; ctx.fillRect(px + 2, py, TILE - 4, TILE);
+  ctx.fillStyle = '#857b70';
+  for (let k = 0; k < 4; k++) vertical ? ctx.fillRect(px + 2, py + 6 + k * 7, TILE - 4, 2) : ctx.fillRect(px + 6 + k * 7, py, 2, TILE);
+  ctx.fillStyle = '#5b5148'; ctx.fillRect(px, py, 2, TILE); ctx.fillRect(px + TILE - 2, py, 2, TILE);
+}
+// Broene tegnes over eller under spilleren (world.js bestemmer rekkefølgen ut fra nivået).
+function drawDecks(ctx, m, camX, camY) {
+  for (const [k, axis] of m.decks) {
+    const [x, y] = k.split(',').map(Number), px = Math.round((x - camX) * TILE), py = Math.round((y - camY) * TILE);
+    if (px < -TILE || py < -TILE || px > VIEW_W * TILE + TILE || py > VIEW_H * TILE + TILE) continue;
+    const v = axis === 'v';
+    ctx.fillStyle = '#8b5e34'; ctx.fillRect(px, py, TILE, TILE);
+    ctx.fillStyle = '#a5713f';
+    for (let i = 0; i < 4; i++) v ? ctx.fillRect(px, py + i * 8 + 1, TILE, 6) : ctx.fillRect(px + i * 8 + 1, py, 6, TILE);
+    // Rekkverk på ytterkantene av broen
+    const side = (dx, dy) => m.decks.has((x + dx) + ',' + (y + dy));
+    ctx.fillStyle = '#5b3b1f';
+    if (v) { if (!side(-1, 0)) ctx.fillRect(px, py, 4, TILE); if (!side(1, 0)) ctx.fillRect(px + TILE - 4, py, 4, TILE); }
+    else { if (!side(0, -1)) ctx.fillRect(px, py, TILE, 4); if (!side(0, 1)) ctx.fillRect(px, py + TILE - 4, TILE, 4); }
+    // Skygge under broen på stien
+    ctx.fillStyle = 'rgba(0,0,0,0.18)';
+    if (v && !side(0, 1)) ctx.fillRect(px, py + TILE, TILE, 6);
+    if (!v && !side(1, 0)) ctx.fillRect(px + TILE, py, 6, TILE);
+  }
 }

@@ -10,6 +10,9 @@ const TILES = {
   '_': { color: '#cbd5e1', walk: true },                    // Stripa / flislagt
   'g': { color: '#6aa84f', walk: true },                    // plen (by og ruter, ingen ville monstre)
   'q': { color: '#9ca3af', walk: true },                    // brostein (gangveier i byene)
+  'h': { color: '#93d470', walk: true },                    // platå (høyere nivå, nås via trapp eller bro)
+  '|': { color: '#8b7d6b', walk: false },                   // fjellvegg/kant rundt et platå
+  'S': { color: '#a8a29e', walk: true },                    // trapp mellom nivåene
   'f': { color: '#e7e5e4', walk: true },                    // innendørs gulv
   'c': { color: '#57534e', walk: true },                    // grotte / gruvegulv
   'x': { color: '#292524', walk: true },                    // mørk grunn (Dragvoll)
@@ -49,6 +52,7 @@ function makeBuilder(id, def) {
   const m = {
     id, name: def.name, w: def.w, h: def.h, region: def.region || id, dark: !!def.dark,
     tiles: [], objects: {}, zones: [], labels: [], crates: [], anchors: {}, facades: [], onEnter: def.onEnter, noWild: !!def.noWild,
+    decks: new Map(), // "x,y" -> 'v' | 'h': bro på nivå 1 som går nord–sør eller øst–vest over en sti på nivå 0
     needsLight: !!def.needsLight,
   };
   for (let y = 0; y < m.h; y++) m.tiles.push(Array(m.w).fill(def.base || '#'));
@@ -303,7 +307,10 @@ function drawWorld(ctx, m, player) {
     if (under === 'p') { ctx.fillStyle = 'rgba(236,72,153,0.5)'; ctx.beginPath(); ctx.ellipse(ppx + 16, ppy + 28, 14, 5, 0, 0, 7); ctx.fill(); }
     drawPerson(ctx, ppx, ppy, player.color || '#0f766e', player.dir, true, (typeof SKINS !== 'undefined' && player.skinId && SKINS[player.skinId]?.sprite) || 'spiller_01', !!player.moving, t);
   } });
+  const decks = m.decks && m.decks.size && typeof drawDecks === 'function';
+  if (decks && player.lvl === 1) drawDecks(ctx, m, camX, camY);          // på broen: broen under spilleren
   persons.sort((a, b) => a.y - b.y).forEach(p => p.draw());
+  if (decks && player.lvl !== 1) drawDecks(ctx, m, camX, camY);          // under broen: broen over spilleren
   // etiketter
   ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
   for (const l of m.labels) {

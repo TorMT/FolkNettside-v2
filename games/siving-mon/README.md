@@ -122,6 +122,12 @@ svaiende høyt gress og en tett skog med overlappende trær. Navn på bygninger 
 Overganger: dører tones til svart (`screenFade`), kamper starter med blink og svarte felt (`battleIntro`) og monstrene
 glir inn. Hold Shift (eller B mens du går på mobil) for å løpe.
 
+Nivåer: platå (`h`), fjellvegg (`|`) og trapp (`S`), og broer i `m.decks` som går over en sti. Spilleren har et nivå
+(`save.lvl`, 0 eller 1); `levelMove` i game.js sier hvilke steg som er lov, og broen tegnes over spilleren når hen går under.
+På rutene legger `placeOverpass` platå–bro–platå over stien, og `placePocket` lommer bak naturlige hindre (småtrær for
+Motorsag, dam med øy for Fremdrift, steinblokk for Moment, fjell for Boring) med høyt gress og en gjenstand.
+Figurene (`assets/chars/`) lages av `tools/make_chars.py`; vanlige bygninger tegnes av `genFacade` i terrain.js.
+
 ## Flerspiller (`js/net.js`)
 
 Lobby (ping hvert 10. s), direkte kamper, Elo, byttetilbud (til alle eller én spiller), leaderboard, profiler,
