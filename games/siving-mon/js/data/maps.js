@@ -98,9 +98,9 @@ defineMap(OW, {
     m.npc(76, 25, { talk: 'mh_assistent', dir: 'up', color: '#0ea5e9', cond: S => S.flag('starter_chosen') && !S.flag('mh_quest_done') });
     // Sjøfolk på bryggene
     m.npc(70, 6, { talk: ['Sjømann: «Vinden står rett inn fjorden i dag. Monstrene i grunna liker det.»'], dir: 'down', walker: 'mannhullet_03' });
-    m.npc(77, 7, { talk: ['Fisker: «Jeg har fisket her i tretti år. Aldri fått noe som ikke svarte.»'], dir: 'left', walker: 'offshore_02' });
-    m.npc(85, 5, { talk: ['Fyrvokter: «Fyret står her for at modellskipene skal finne hjem. Og studentene.»'], dir: 'down', walker: 'mannhullet_05' });
-    m.npc(87, 17, { talk: ['Matros: «Havnegata går rett til Tyholttårnet. Strandsti i sør, båt over fjorden når du kan Fremdrift.»'], dir: 'left', walker: 'mannhullet_01' });
+    m.npc(77, 7, { talk: 'mh_spor_fisker', dir: 'left', walker: 'offshore_02' });
+    m.npc(85, 5, { talk: 'mh_spor_fyr', dir: 'down', walker: 'mannhullet_05' });
+    m.npc(87, 17, { talk: 'mh_spor_matros', dir: 'left', walker: 'mannhullet_01' });
     // Havneliv: tønner, kasser og båter
     for (const [x, y, img] of [[67, 11, 'barrel'], [68, 11, 'crate'], [74, 11, 'barrel'], [80, 11, 'crate'], [81, 11, 'barrel'], [87, 11, 'crate'],
       [73, 8, 'boat'], [79, 9, 'boat'], [82, 6, 'boat'], [68, 4, 'buoy'], [74, 3, 'buoy'], [80, 4, 'buoy']]) m.deco(x, y, img);
@@ -346,6 +346,9 @@ defineMap(OW, {
     m.npc(106, 84, { trainer: 'drag_phil', dir: 'left', color: '#3b0764' });
     m.npc(112, 60, { talk: 'dragvoll_hjelper', dir: 'down', color: '#a78bfa' });
     m.npc(118, 88, { trainer: 'dragvoll_retur1', dir: 'left', color: '#4c0519', cond: has('league_cleared') });
+    // Veien fra Moholt: Team Dragvoll har stengt den med en digital bom. Først med Overstyring (etter Abakus) kommer man inn.
+    for (let x = 100; x <= 103; x++) m.set(x, 55, 'X');
+    m.sign(99, 51, 'DRAGVOLL ↓  Team Dragvoll har stengt veien med en digital bom. Bare et Data-monster med Overstyring kan åpne den. (Den siste fagprøven er i Abakus.)');
 
     // ---- Sluppen (bare med buss etter ligaen) ----
     m.fill(2, 78, 18, 18, ':');
@@ -1163,7 +1166,9 @@ addAfterStretch(OW, m => {
     N(a + 5, y0 + 12, 'Gammel los: «Jeg har lost skip inn til Trondheim i førti år. GPS-en har jeg aldri skrudd på. Den har aldri spurt.»', 'mannhullet_05', 'left');
     S(e + 1, y0 + 3, 5, 3, 'mannhullet_club');                                   // seilforeningen
     D([[e + 6, y0 + 4, 'lamp'], [e + 6, y0 + 13, 'barrel']]);
-    N(e + 3, y0 + 11, ['Seiler: «Seilforeningen har tre båter og tolv meninger om hvordan de skal rigges.»', 'Seiler: «Kom igjen når du har lært Fremdrift, så tar vi deg med rundt Munkholmen.»'], 'mannhullet_02', 'down');
+    m.npc(e + 3, y0 + 11, { talk: 'seil_fendere', dir: 'down', walker: 'mannhullet_02' });
+    m.item(a + 6, y0 + 7, { item: 'fender', flag: 'fender_1', cond: has('fender_started') });           // ved fiskemarkedet
+    m.item(P(76, 11)[0], P(76, 11)[1], { item: 'fender', flag: 'fender_2', cond: has('fender_started') });  // ytterst på kaia i nord
     I(e + 7, y0 + 13, 'semesterferie', 'mh_1');
     // Havna: kai langs hele sørsiden, vann innenfor, brygger som går ut i sundet
     for (let x = x0 + 1; x < x0 + w - 1; x++) { m.tiles[q][x] = '='; m.tiles[q + 1][x] = '~'; m.tiles[q + 2][x] = '~'; }
@@ -1245,6 +1250,19 @@ addAfterStretch(OW, m => {
     N(x0 + 13, b + 3, 'Hacker: «Hackerspacet er åpent hele døgnet. Lyset er også på hele døgnet. Det er derfor vi ikke vet hva klokka er.»', 'abakus_05', 'left');
     I(x0 + 16, b + 6, 'espresso', 'ab_1');
   }
+  // Tyholt-jordet: et åpent jorde øst for Tyholttårnet – første sted å fange monstre, med to lette trenere og ting å finne
+  { const [, x0, y0, w, h] = R('tyholt'), e = x0 + 13;
+    for (let y = y0 + 1; y < y0 + h - 1; y++) for (let x = e - 1; x < x0 + w - 1; x++) if (m.tiles[y][x] === 'T') m.tiles[y][x] = ':';
+    keepGrass(e + 1, y0 + 2, 4, 4); m.zone(e + 1, y0 + 2, 4, 4, 'tyholt');
+    keepGrass(e + 3, y0 + 10, 5, 5); m.zone(e + 3, y0 + 10, 5, 5, 'tyholt');
+    m.fill(e + 6, y0 + 5, 2, 2, '~');
+    D([[e, y0 + 7, 'oak'], [e + 7, y0 + 1, 'birch'], [e + 2, y0 + 15, 'oak'], [e + 7, y0 + 15, 'birch'], [e + 1, y0 + 8, 'flowerbed'], [e + 4, y0 + 7, 'bench']]);
+    m.sign(e, y0 + 1, 'TYHOLT-JORDET. Høyt gress = ville Siving-Mon. Ta med Mon-kapsler!');
+    m.npc(e + 5, y0 + 7, { trainer: 'tyholt_jogger', dir: 'left', color: '#16a34a' });
+    m.npc(e + 1, y0 + 13, { trainer: 'tyholt_piknik', dir: 'right', color: '#db2777' });
+    I(e + 7, y0 + 3, 'kaffe', 'ty_1'); I(e, y0 + 16, 'monkapsel', 'ty_2');
+    m.item(e + 7, y0 + 16, { item: 'fender', flag: 'fender_3', cond: has('fender_started') });
+  }
   // Gløshaugen: campuspark i vest, plenen ved Stripa
   { const [, x0, y0, w, h] = R('glos'), a = col(46), b = row(71);
     D([[a + 1, y0 + 4, 'oak'], [a + 4, y0 + 4, 'oak'], [a + 1, y0 + 10, 'birch'], [a + 4, y0 + 10, 'oak'], [a + 2, y0 + 7, 'bench'], [a + 3, y0 + 7, 'bench']]);
@@ -1252,6 +1270,28 @@ addAfterStretch(OW, m => {
     D([[x0 + 4, b + 2, 'statue'], [x0 + 8, b + 4, 'flowerbed'], [x0 + 2, b + 5, 'flowerbed'], [x0 + 12, b + 2, 'bench']]);
     N(x0 + 10, b + 3, 'Guide: «Statuen er av en professor som fant opp kaffepausen. Han står fortsatt og venter på at den skal slutte.»', 'professor_03', 'left');
     I(x0 + 6, b + 6, 'prokapsel', 'glos_1');
+  }
+  // Fagprøvene får en tydelig etikett på bygget
+  const GYMS = { Havbassenget: 1, Hovedlaboratoriet: 2, Maskinhallen: 3, 'Gamle Elektro': 4, Bergbygget: 5, Trebyggeriet: 6, Realfagbygget: 7, Datasalen: 8 };
+  for (const l of m.labels) if (GYMS[l.text]) { l.text += ' · Fagprøve ' + GYMS[l.text]; l.color = '#fde68a'; }
+  // Bygg som er tegnet med dør, men ikke har noe innhold: døra blir en hendelse (du banker på, noen svarer), så
+  // alle dører i byen reagerer når du går inn i dem.
+  const KNOCK = {
+    house: ['Du banker på. En student åpner: «Vi har innlevering i morgen. Og i overmorgen. Kom tilbake i juni.»', 'Du banker på. Inne roper noen «MUTE DEG!» til et Teams-møte.',
+      'Du banker på. «Hei! Vi har vors på fredag. Ta med eget Siving-Mon.»', 'En lapp på døra: «Kollektivmøte kl. 20. Oppvasken er TEMA.»'],
+    lab: ['Døra krever adgangskort. Gjennom glasset ser du noen som stirrer intenst på en graf.', 'Skilt på døra: «Forsøk pågår. Ikke åpne døra. Ikke tenk på døra.»'],
+    work: ['Det dundrer av maskiner der inne. Noen roper «Stengt for i dag!»', 'Døra er låst. Gjennom vinduet ser du verktøy hengt opp i perfekt rekkefølge.'],
+  };
+  const GROUP = { house: 'house', club: 'house', lab: 'lab', office: 'lab', server: 'lab', campus: 'lab', core: 'lab', tower: 'lab', observatory: 'lab', hospital: 'lab', library: 'lab',
+    workshop: 'work', station: 'work', brakke: 'work', bunker: 'work', wood: 'work', power: 'work', mine: 'work', hall: 'work', lighthouse: 'work' };
+  for (const f of m.facades) {
+    const dx = f.x + Math.floor(f.w / 2), dy = f.y + f.h - 1, o = m.objects[dx + ',' + dy];
+    if (o) continue;
+    const name = f.src.replace(/^buildings\//, '').replace(/\.png$/, ''), group = GROUP[(typeof BUILD_KIND !== 'undefined' && BUILD_KIND[name]) || 'house'];
+    if (!group || f.src.startsWith('landmarks/')) continue;
+    const list = KNOCK[group], text = list[(dx * 7 + dy * 3) % list.length], id = 'banke_' + dx + '_' + dy;
+    EVENTS[id] = G => G.say(text);
+    m.tiles[dy][dx] = ':'; m.warp(dx, dy, { door: true, event: id });
   }
 });
 const badge = n => () => game.save.medals.includes('gym' + n);

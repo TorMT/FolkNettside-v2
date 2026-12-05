@@ -21,6 +21,8 @@ const TRAINERS = {
   man_taakelur:  { name: 'Mannhullitt fra Tåkeluren', team: [['Luris', 5], ['Garnøgle', 5]] },
   man_offshore:  { name: 'Offshoreentusiast', team: [['Torsko', 7], ['Ankris', 7]] },
   man_model:     { name: 'Modellbygger', team: [['Krillo', 6], ['Tanghest', 6]] },
+  tyholt_jogger: { name: 'Joggende student', team: [['Luris', 4], ['Kantinemåke', 5]] },
+  tyholt_piknik: { name: 'Studenter på piknik', team: [['Fadderling', 5], ['Garnøgle', 5]] },
   man_dive:      { name: 'Mannhullitt på vei til Låven', team: [['Krillo', 7], ['Taresprett', 7]] },
   man_aegir:     { name: 'Ægir-student langs kystruta', team: [['Torsko', 8], ['Brennmanet', 8]] },
   man_stability: { name: 'Stabilitetsentusiast', team: [['Tanghest', 8], ['Krillo', 9]] },

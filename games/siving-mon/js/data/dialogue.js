@@ -66,7 +66,7 @@ D.mh_fadder = { repeat: [[['Fadder', 'Husk å møte på forelesning en gang ibla
 
 // ===================== Mannhullet =====================
 SCENES.man_missing_ship = {
-  start: [['Havbassengassistent', 'Vi skulle kjøre slepeforsøk, men modellskipet er borte. Det lå ikke i budsjettet.'], ['Assistent', 'Se i båthuset og langs kaia. Vi trenger både skipet og fremdriftsmodulen.']],
+  start: [['Havbassengassistent', 'Vi skulle kjøre slepeforsøk, men modellskipet er borte. Det lå ikke i budsjettet.'], ['Assistent', 'Se i båthuset og langs kaia. Vi trenger både skipet og fremdriftsmodulen.'], ['Assistent', 'Spør folk på havna først. Fyrvokteren, fiskerne og matrosen ved Havnegata ser alt som skjer her.']],
   active: [['Assistent', 'Båthuset ligger ved Tyholttårnet, øst for byen. Jeg har låst det opp for deg.']],
   vakt: [['Båthusvakt', 'Noen trillet en modell forbi her. De sa det var et tverrfaglig prosjekt. Jeg burde ha bedt om prosjektnummer.']],
   skip: ['Skroget er intakt. En viktig modul mangler. Det ligger ferske merker etter demontering.'],
@@ -87,6 +87,8 @@ D.man_first = { pre_battle: ['Jeg har kjøpt blådress. Det faglige tar vi i mor
 D.man_third = { pre_battle: ['Jeg har tre innleveringer, to labber og én kaffekopp. Kamp?'], win: ['Det var i hvert fall en oppgave jeg ble ferdig med.'], repeat: ['Den ene øvingen har fått barn. Nå er det fire.'] };
 D.man_taakelur = { pre_battle: ['Jeg drakk meg altfor dritings med Tåkeluren. Våknet som medlem i TISK.', 'Du får utfordre meg mens jeg finner kalenderen.'], win: ['Det gikk omtrent som medlemskapsavgjørelsen.'], repeat: ['Jeg har lært å ikke signere ting før jeg har sovet.'], loss: ['Godt forsøk. RAPIDO ligger borti gata.'] };
 D.man_offshore = { pre_battle: ['Subsea, 2–4-rotasjon og en blond medisinstudent. Har hele livet planlagt. Se laget mitt!'], win: ['Jeg må visst optimalisere både laget og CV-en.'], repeat: ['Har du vært på Øya? Bare faglig interesse, selvfølgelig.'] };
+D.tyholt_jogger = { pre_battle: ['Jeg jogger for å slippe å tenke på eksamen. Men jeg kan godt slåss litt først.'], win: ['Puh. Nå må jeg jogge en runde til for å komme over dette.'], repeat: ['Tyholt-jordet er perfekt for løping. Og for monstre som løper fra deg.'] };
+D.tyholt_piknik = { pre_battle: ['Du tråkket på pikniklaken vår! Det betyr kamp.'], win: ['Greit, du kan få en vaffel. Den er litt tråkket på.'], repeat: ['Ta gjerne en vaffel. Vi har laget tretti. Ingen har sagt hvorfor.'] };
 D.man_model = { pre_battle: ['CAD-modellen var perfekt. Så oppdaget vi vann.'], win: ['Fullskalaversjonen får litt større sikkerhetsmargin.'], repeat: ['Forsøksresultatene er i hvert fall symmetriske. Nesten.'] };
 D.man_dive = { pre_battle: ['Jeg skulle bare hente utstyr. Nå er det blitt et tre timers prosjekt.'], win: ['Får ta en utstyrssjekk før neste kamp.'], repeat: ['Ta med Fremdrift hvis du vil ut på vannet.'] };
 D.man_aegir = { pre_battle: ['Dere regner på havet. Vi er også glade i å være på det. Skal vi se hvem som har best lag?'], win: ['Greit, den sjøtesten vant du.'], repeat: ['På vannet er forholdene viktigere enn selvtilliten.'] };

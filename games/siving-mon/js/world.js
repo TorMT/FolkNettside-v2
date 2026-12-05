@@ -287,24 +287,28 @@ function drawWorld(ctx, m, player) {
   if (outdoor) drawForest(ctx, m, camX, camY, t);
   // fasader (bygninger), sortert ovenfra og ned
   if (!m.facadesSorted) { m.facades.sort((a, b) => a.y + a.h - b.y - b.h); m.facadesSorted = true; }   // nordligst først
-  for (const f of m.facades) {
+  // Bygningene sorteres sammen med personene etter nederste rad: står du nord for et hus, dekker taket føttene dine
+  // (du er bak huset), og står du sør for det, er du foran. Ellers ser det ut som man kan gå oppå taket.
+  const layered = [];
+  for (const f of m.facades) layered.push({ y: f.y + f.h - 1.5, draw: () => drawFacade(f) });
+  function drawFacade(f) {
     // Vanlige bygninger tegnes av terrain.js i samme stil som resten; landemerker bruker bildet sitt
     const gen = m.id === 'trondheim' && f.src.startsWith('buildings/') && typeof genFacade === 'function';
     const i = gen ? genFacade(f.src, f.w, f.h, REGION_ACCENT[regionAtXY(f.x, f.y)] || '#475569', (f.x * 7 + f.y * 13) % 4) : wimg('assets/' + f.src);
-    if (!gen && (!i.complete || !i.naturalWidth)) continue;
+    if (!gen && (!i.complete || !i.naturalWidth)) return;
     if (gen) {
       const bx = (f.x - camX) * TILE - PX, by = (f.y + f.h - camY) * TILE - i.height * PX + PX * 2;
       ctx.fillStyle = 'rgba(20,40,20,0.22)'; ctx.fillRect(Math.round(bx + 6), Math.round(by + i.height * PX - 6), f.w * TILE, 8);   // skygge
       ctx.drawImage(i, Math.round(bx), Math.round(by), i.width * PX, i.height * PX);
-      continue;
+      return;
     }
     const w = i.naturalWidth * PX, h = i.naturalHeight * PX;
     const bx = (f.x - camX) * TILE + f.w * TILE / 2 - w / 2, by = (f.y + f.h - camY) * TILE - h + 6;
-    if (bx > W || by > H || bx + w < 0 || by + h < 0) continue;
+    if (bx > W || by > H || bx + w < 0 || by + h < 0) return;
     ctx.drawImage(i, Math.round(bx), Math.round(by), w, h);
   }
   // objekter (personer sorteres på y så føttene overlapper riktig)
-  const persons = [];
+  const persons = layered;
   for (const o of Object.values(m.objects)) {
     if (!visible(m, o)) continue;
     const px = (o.x - camX) * TILE, py = (o.y - camY) * TILE;

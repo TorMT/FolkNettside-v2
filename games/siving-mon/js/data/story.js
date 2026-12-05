@@ -155,6 +155,40 @@ E.modellskip = async G => {
   G.set('ship_found'); G.give('modellskip');
   await G.scene(['Du fikk Modellskipet!', 'Du fant også et adgangskort med et ukjent symbol.']);
 };
+// Spor etter modellskipet: folka på havna i Mannhullet vet hvor det ble av (lederen til Båthuset ved Tyholttårnet)
+const mhSpor = (flag, who, before, during, after) => async G => {
+  if (G.flag('mh_quest_started') && !G.flag('ship_found')) {
+    await G.scene(during.map(l => [who, l]));
+    if (once(G, flag)) {
+      const n = ['mh_spor_fyr', 'mh_spor_fisker', 'mh_spor_matros'].filter(f => G.flag(f)).length;
+      await G.say(n >= 3 ? 'Alle sporene peker samme vei: Båthuset ved Tyholttårnet, øst for Mannhullet.' : `Spor ${n} av 3 om modellskipet. Spør flere på havna.`);
+    }
+    return;
+  }
+  await G.scene((G.flag('mh_quest_done') ? after : before).map(l => [who, l]));
+};
+E.mh_spor_fyr = mhSpor('mh_spor_fyr', 'Fyrvokter', ['Fyret står her for at modellskipene skal finne hjem. Og studentene.'],
+  ['I går kveld så jeg lys i Båthuset ved Tyholttårnet. Det er aldri lys der. Ikke engang når det er folk der.'], ['Modellskipet kom hjem. Fyret har gjort jobben sin.']);
+E.mh_spor_fisker = mhSpor('mh_spor_fisker', 'Fisker', ['Jeg har fisket her i tretti år. Aldri fått noe som ikke svarte.'],
+  ['Noen i svart hettegenser bar en stor kasse langs kaia i natt.', 'De gikk østover, mot Tyholt. Kassa sa «skjør» på tre språk.'], ['Skipet er tilbake? Da kan jeg fiske i fred. Eller i hvert fall i ro.']);
+E.mh_spor_matros = mhSpor('mh_spor_matros', 'Matros', ['Havnegata går rett til Tyholttårnet. Strandsti i sør, båt over fjorden når du kan Fremdrift.'],
+  ['En fyr spurte meg om veien til Båthuset i går. Han hadde et adgangskort med et rart symbol.', 'Havnegata går rett østover til Tyholttårnet. Båthuset er det lave huset ved siden av.'],
+  ['Havnegata går rett til Tyholttårnet. Strandsti i sør, båt over fjorden når du kan Fremdrift.']);
+
+// Seilforeningen har mistet tre fendere i stormen (sideoppdrag i Mannhullet og på Tyholt-jordet)
+E.seil_fendere = async G => {
+  if (G.flag('fender_done')) return G.scene([['Seiler', 'Fenderne sitter som de skal. Båtene takker deg. På sin måte.']]);
+  if (!G.flag('fender_started')) {
+    await G.scene([['Seiler', 'Stormen i natt tok tre fendere fra seilforeningen. Uten dem skraper båtene mot brygga.'],
+      ['Seiler', 'Én drev inn på Tyholt-jordet, én ligger kanskje ytterst på kaia i nord, og én så jeg ved fiskemarkedet.'], ['Seiler', 'Finner du alle tre, skal du få noe for strevet.']]);
+    G.set('fender_started'); return;
+  }
+  const n = G.has('fender', 3) ? 3 : G.has('fender', 2) ? 2 : G.has('fender') ? 1 : 0;
+  if (n < 3) return G.scene([['Seiler', `Du har funnet ${n} av 3 fendere. Fortsett å lete!`]]);
+  G.take('fender', 3); G.set('fender_done'); G.give('monkapsel', 5); G.money(400);
+  await G.scene([['Seiler', 'Alle tre! Du er herved æresmatros i seilforeningen.'], 'Du fikk 5 Mon-kapsler og 400 kr!']);
+  G.cv('Reddet fenderne til seilforeningen'); game.autosave();
+};
 E.skipslogen_frivillig = async G => {
   await G.scene(D.skipslogen.repeat);
 };

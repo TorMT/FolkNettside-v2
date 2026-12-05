@@ -25,6 +25,7 @@ const ITEMS = {
   // Nøkkel- og oppdragsgjenstander
   adgangskort:  { name: 'Ukjent adgangskort', kind: 'key', info: 'Mistet av en mystisk trener. Et symbol du ikke kjenner igjen.' },
   modellskip:   { name: 'Modellskipet',     kind: 'quest', info: 'Modellen til det viktige forsøket i Havbassenget.' },
+  fender:       { name: 'Fender',           kind: 'quest', info: 'En av seilforeningens fendere. Stormen tok den.' },
   reagens:      { name: 'Reagens',          kind: 'quest', info: 'Trengs for å stabilisere reaktoren i HC.' },
   reservedel:   { name: 'Reservedel',       kind: 'quest', info: 'Trengs for å stanse produksjonslinjen i Smørekoppen.' },
   bjelke:       { name: 'Limtrebjelke',     kind: 'quest', info: 'Byggemateriale.' },

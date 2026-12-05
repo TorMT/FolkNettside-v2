@@ -140,6 +140,17 @@ builderen: `m.mark` (gåbar merking: skinner, stjerneplass, fareskilt, betong, r
 (tegnes over spilleren: rørgater, kran, høyspentmast og ledninger, heisetårn, vindturbin), `m.struct` (solid
 konstruksjon med generert fasade) og egentegnet pynt i `drawProp` (malmvogn, kajakk, solcellepanel, racerbil m.m.).
 
+## Starten i Mannhullet
+
+Mannhullet er startbyen. Etter starteren ber havbassengassistenten deg spørre folk på havna: fyrvokteren, fiskeren og
+matrosen gir hvert sitt spor (`mh_spor_*` i story.js) som peker mot Båthuset ved Tyholttårnet. Seilforeningen har et
+sideoppdrag (tre fendere i Mannhullet og på Tyholt-jordet). Tyholt-jordet øst for tårnet er et åpent jorde med høyt
+gress, to lette trenere og ting å finne. Havbassenget er merket «Fagprøve 1» (alle fagprøvebygg har slik etikett).
+Veien fra Moholt til Dragvoll er stengt med en digital bom (`X`, krever Overstyring) til etter Abakus.
+
+Bygg som er tegnet med dør, men ikke har eget interiør, får en «bank på»-hendelse, så alle dører reagerer. Bygninger
+tegnes sortert sammen med personene etter nederste rad, så taket dekker deg når du står bak et hus.
+
 ## Musikk og innstillinger
 
 `tools/make_music.py` komponerer 27 chiptune-spor (numpy → MP3 i `assets/music/`): ett per by med lyd som passer temaet
