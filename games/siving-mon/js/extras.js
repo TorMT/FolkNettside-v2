@@ -72,7 +72,7 @@ async function equipHeldPanel(mon) {
 const SETTINGS_KEY = 'sivingmon-settings';
 const Settings = {
   cfg: (() => {
-    const base = { music: 0.35, sfx: 0.6, muted: false, text: 'normal', autoRun: false, battleSpeed: 1 };
+    const base = { music: 0.35, sfx: 0.6, muted: false, text: 'normal', autoRun: false, battleSpeed: 1, questHints: 'normal' };
     try { return { ...base, ...JSON.parse(localStorage.getItem('sivingmon-audio') || '{}'), ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; } catch (e) { return base; }
   })(),
   set(k, v) {

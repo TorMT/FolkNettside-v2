@@ -248,6 +248,23 @@ forteller av og til hvor du bør gå videre (`veiHint()`), sørover over sundet 
   - Tillegg fra `encounter_additions` er med.
   - Tom liste gir intet møte.
 
+## Dex, oppdrag og kampmeny (V8 C)
+- **Siving-dex** (`js/dex.js`):
+  - **Filtre:** alle/fanget/sett/ikke sett, type, «finnes nå» (med været akkurat nå). Søket treffer bare kjente navn.
+  - **Hvert oppslag viser:**
+    - leveområder fra de faktiske møtetabellene, med level
+    - vær- og tidsvilkår, og om arten kan dukke opp nå
+    - typeforsvar, evne og angrep (bare fangede)
+    - utviklingskjeden: spesielle regler vises som hint til målet er sett
+  - Ukjente arter vises bare som nummer.
+- **Oppdrag** (`js/quests.js`, menyen):
+  - Hovedmålet øverst etter V10s 22 steg. Historien går bare framover: er et senere mål nådd, regnes de før som gjort.
+  - Kort eller detaljert veiledning.
+  - Sideoppdrag du har startet eller fullført, og V9-rommenes oppdrag.
+- **Kampmeny:** angrepene viser treffsikkerhet, STAB og beskrivelse i tillegg til type, kategori, styrke, PP og prioritet. Trykkflatene er minst 44 px.
+- **Vennskap:** tallverdien og STAB-bonusen vises på kortet.
+- **Sekk:** Presisjonsgir ligger under «Spesielt».
+
 ## Menyer, chat og spillere
 
 På PC (mus og bred skjerm) legger panelene seg som vinduer over spillet: menyen er en smal liste til høyre, kart og

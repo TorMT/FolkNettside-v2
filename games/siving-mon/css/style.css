@@ -334,3 +334,14 @@ kbd { background: #17344a; border: 1px solid #2a4e66; border-bottom-width: 2px; 
 .sync-state[data-state="offline"], .sync-state[data-state="error"] { background: rgba(127, 29, 29, .9); border-color: #fca5a5; }
 .backup-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; font-size: 13px; }
 .backup-row span { flex: 1 1 100%; }
+
+/* V8 C1: Dex-filtre */
+.dex-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.dex-tools select, .dex-tools input[type=search] { min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line, #334155); background: var(--card); color: inherit; }
+.dex-tools .seg button { min-height: 44px; }
+.dex-where, .dex-chain { margin: 4px 0 8px 18px; padding: 0; }
+.dex-entry:focus-visible { outline: 3px solid #fde68a; outline-offset: 2px; }
+
+/* V8 C3: trykkflater på minst 44 px */
+.dlg-opts button, .mon-actions button, .tile { min-height: 44px; }
+.move-desc { display: block; line-height: 1.25; opacity: .8; }

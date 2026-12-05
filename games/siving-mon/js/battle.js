@@ -47,11 +47,15 @@ async function offerMove(mon, id, say) {
   }
 }
 const learnMove = offerMove;
-function moveLabel(id, mon) {
+// V8 C3: type, kategori, styrke, treffsikkerhet, PP, prioritet, STAB (samme type som brukeren) og beskrivelse
+function moveLabel(id, mon, userTypes) {
   const m = moveObj(id), ty = TYPES[m.type] || { name: 'Typeløs', color: '#999' };
   const pp = mon && mon.pp && MOVES[id] ? ` · PP ${mon.pp[id] ?? m.pp}/${m.pp}` : '';
   const cat = m.category === 'physical' ? 'fysisk' : m.category === 'special' ? 'spesial' : 'status';
-  return `${esc(m.name)} <small style="color:${ty.color}">${ty.name} · ${cat}${m.power ? ' · ' + m.power : ''}${pp}${m.priority ? ' · prioritet ' + m.priority : ''}</small>`;
+  const acc = m.acc && m.acc < 100 ? ` · ${m.acc} %` : '';
+  const stab = m.power && userTypes && userTypes.includes(m.type) ? ' · <b title="Samme type som monsteret: ×1,5">STAB</b>' : '';
+  const desc = m.description ? `<br><small class="muted move-desc">${esc(m.description)}</small>` : '';
+  return `${esc(m.name)} <small style="color:${ty.color}">${ty.name} · ${cat}${m.power ? ' · ' + m.power : ''}${acc}${pp}${m.priority ? ' · prioritet ' + m.priority : ''}</small>${stab ? `<small>${stab}</small>` : ''}${desc}`;
 }
 
 async function gainXp(mon, amount, say) {
@@ -425,7 +429,7 @@ async function runBattle(opts) {
           const mi = await UI.choose('Velg angrep', P.mon.moves.map(id => {
             const m = MOVES[id], eff = opts.wild || !opts.pvp ? RULES.typeEffectiveness(m.type, SPECIES[E.mon.species], TYPE_CHART) : 1;
             const tip = m.power && eff !== 1 ? ` · ${eff === 0 ? 'ingen effekt' : eff > 1 ? 'effektivt ×' + eff : 'svakt ×' + eff}` : '';
-            return { html: moveLabel(id, { pp: P.c.pp }) + (tip ? `<small> ${tip}</small>` : ''), disabled: (P.c.pp[id] ?? 0) <= 0 };
+            return { html: moveLabel(id, { pp: P.c.pp }, monTypes(P.mon)) + (tip ? `<small> ${tip}</small>` : ''), disabled: (P.c.pp[id] ?? 0) <= 0 };
           }), { columns: 2 });
           if (mi === -1) continue;
           move = MOVES[P.mon.moves[mi]];
@@ -524,7 +528,7 @@ async function runBattle(opts) {
           const mi = await UI.choose('Velg angrep', P.mon.moves.map(id => {
             const m = MOVES[id], eff = RULES.typeEffectiveness(m.type, SPECIES[E.mon.species], TYPE_CHART);
             const tip = m.power && eff !== 1 ? ` · ${eff === 0 ? 'ingen effekt' : eff > 1 ? 'effektivt ×' + eff : 'svakt ×' + eff}` : '';
-            return { html: moveLabel(id, { pp: P.c.pp }) + (tip ? `<small> ${tip}</small>` : ''), disabled: (P.c.pp[id] ?? 0) <= 0 };
+            return { html: moveLabel(id, { pp: P.c.pp }, monTypes(P.mon)) + (tip ? `<small> ${tip}</small>` : ''), disabled: (P.c.pp[id] ?? 0) <= 0 };
           }), { columns: 2 });
           if (mi >= 0) choice = { t: 'move', i: mi };
         } else if (a === 1) {
