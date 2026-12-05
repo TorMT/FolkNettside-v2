@@ -148,7 +148,7 @@ async function runBattle(opts) {
     c.friendBoost = opts.ranked ? 0 : friendTier(mon).boost;
     const ab = abilityOf(mon);
     if (ab !== c.ability) { c.ability = ab; c.abilityKind = ABILITIES[ab]?.kind; }
-    return { mon, c };
+    return { mon, c, v11Visual: null, v11Instant: reduced, v11Speed: [1,2,3].includes(Number(Settings.cfg.battleSpeed)) ? Number(Settings.cfg.battleSpeed) : 1 };
   };
   const sync = S => {
     if (!S) return;
@@ -179,7 +179,7 @@ async function runBattle(opts) {
     ctx.fillStyle = v; ctx.fillRect(0, 0, cv.width, cv.height);
   }
   function drawMonAt(S, pos0, sideName, clip, t, hidden) {
-    if (hidden || !S || S.c.hp <= 0 && clip !== 'faint') return;
+    if (hidden || !S) return; // V11: faint only after visual impact; authoritative HP may already be zero
     // Innglidning de første 650 ms: fienden fra høyre, eget monster fra venstre
     const k = view.slideT0 && !reduced ? Math.min(1, (performance.now() - view.slideT0) / 650) : 1, ease = 1 - Math.pow(1 - k, 3);
     const pos = k < 1 ? { ...pos0, x: pos0.x + (sideName === 'front' ? 1 : -1) * (1 - ease) * 340 } : pos0;
@@ -215,9 +215,8 @@ async function runBattle(opts) {
   }
   function hpBar(x, y, S, showNum, team) {
     const mon = S.mon, mh = S.c.base.hp, W = 250, H = showNum ? 70 : 58;
-    S.disp = S.disp == null || S.dispMon !== mon ? S.c.hp : S.disp + (S.c.hp - S.disp) * 0.18;
-    S.dispMon = mon;
-    if (Math.abs(S.disp - S.c.hp) < 0.3) S.disp = S.c.hp;
+    const visual = V11Presentation.display(S, performance.now());
+    S.disp = visual.hp;
     const r = Math.max(0, S.disp / mh);
     glass(x, y, W, H);
     ctx.textAlign = 'left'; ctx.fillStyle = '#f8fafc'; ctx.font = '700 15px system-ui';
@@ -234,15 +233,15 @@ async function runBattle(opts) {
     // Typer, status og stadier
     let sx = x + 12;
     for (const t of monTypes(mon)) sx += pill(sx, y + 40, TYPES[t].name, TYPES[t].color);
-    for (const st of [S.c.status, S.c.confusion ? 'confusion' : null].filter(Boolean)) sx += pill(sx, y + 40, STATUS[st].short, STATUS[st].color);
-    const stg = Object.entries(S.c.stages).filter(([, v]) => v).map(([k, v]) => `${STAT_NAMES[k].slice(0, 3)}${v > 0 ? '+' : ''}${v}`).join(' ');
+    for (const st of [visual.status, visual.confusion ? 'confusion' : null].filter(Boolean)) sx += pill(sx, y + 40, STATUS[st].short, STATUS[st].color);
+    const stg = Object.entries(visual.stages).filter(([, v]) => v).map(([k, v]) => `${STAT_NAMES[k].slice(0, 3)}${v > 0 ? '+' : ''}${v}`).join(' ');
     ctx.textAlign = 'left'; ctx.font = '600 10px system-ui';
     if (stg) { ctx.fillStyle = 'rgba(226,232,240,0.8)'; ctx.fillText(stg, sx + 2, y + 51); }
     if (showNum) { ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(241,245,249,0.9)'; ctx.font = '600 12px system-ui'; ctx.fillText(`${Math.max(0, Math.round(S.disp))} / ${mh}`, x + W - 12, y + 64); }
     // Lagkuler (hvor mange som fortsatt kan kjempe)
     if (team && team.length > 1) team.forEach((m, i) => {
       ctx.beginPath(); ctx.arc(x + W - 14 - i * 11, y + 47, 3.5, 0, 7);
-      ctx.fillStyle = m.hp > 0 ? 'rgba(248,250,252,0.85)' : 'rgba(148,163,184,0.3)'; ctx.fill();
+      ctx.fillStyle = (m === S.mon ? visual.hp : m.hp) > 0 ? 'rgba(248,250,252,0.85)' : 'rgba(148,163,184,0.3)'; ctx.fill();
     });
   }
   function drawHud() {
@@ -264,21 +263,29 @@ async function runBattle(opts) {
     if (!reduced) await sleep(ms);
     if (name !== 'faint') { view[sideKey + 'Clip'] = 'idle'; view[sideKey + 'T0'] = performance.now(); }
   }
+  // V11_PRESENTATION_PATCH
+  let pendingV11 = null;
   async function playMove(attS, defS, moveId, outcome) {
-    if (!ANIM || reduced || !SIVING_ANIMATIONS.moves[moveId]) return;
+    const meta = typeof SIVING_ANIMATIONS !== 'undefined' ? SIVING_ANIMATIONS.moves[moveId] : null;
+    const p = pendingV11, speed = attS.v11Speed || 1;
+    const tl = p && V11Presentation.timeline(p.a,p.d,p.afterA,p.afterD,p.ev,meta||{},speed);
+    let nextHit = 0; const hits = tl ? tl.points.filter(x=>x.kind==='hit') : [];
+    const advance = t => { if (!tl) return; V11Presentation.setSample(attS,defS,tl,t); while(nextHit<hits.length && t>=hits[nextHit].at){Sound.sfx(p.ev.crit?'critical':'hit');nextHit++;} };
+    if (!ANIM || reduced || !meta) { if(tl) { if(!reduced) await sleep(tl.duration/2); advance(tl.duration); } return; }
     const isP = attS === P, aPos = isP ? PPOS : EPOS, dPos = isP ? EPOS : PPOS;
     const m = SIVING_ANIMATIONS.moves[moveId];
     view.busy = true;
     try {
-      await SivingAnimationV5.animate(m.durationMs, t => {
+      await SivingAnimationV5.animate(m.durationMs / speed, t => {
+        advance(t);
         drawBg();
         // Monsteret som ikke er med, tegnes i ro; de to involverte tegnes av pakkens battleMove (samme skala for enkelhets skyld per side).
         ANIM.battleMove(ctx, moveId,
           { id: String(attS.mon.species), side: isP ? 'back' : 'front', x: aPos.x, y: aPos.y },
-          { id: String(defS.mon.species), side: isP ? 'front' : 'back', x: dPos.x, y: dPos.y }, t, { scale: isP ? PPOS.s : EPOS.s, outcome });
+          { id: String(defS.mon.species), side: isP ? 'front' : 'back', x: dPos.x, y: dPos.y }, t * speed, { scale: isP ? PPOS.s : EPOS.s, outcome });
         drawHud();
       });
-    } finally { view.busy = false; }
+    } finally { if(tl) advance(tl.duration); view.busy = false; }
   }
 
   // --- tekst for et utfall fra RULES.executeMove ---
@@ -288,7 +295,7 @@ async function runBattle(opts) {
     if (ev.flinch === true && ev.damage === undefined) return say(`${who} nølte og klarte ikke å handle!`);
     if (ev.paralyzed) return say(`${who} er lammet og klarer ikke å bevege seg!`);
     if (ev.frozen) return say(`${who} er frosset fast!`);
-    if (ev.confused) { await clip(isP ? 'p' : 'e', 'hit', 350); return say(`${who} er forvirret og skadet seg selv! (−${ev.selfDamage} HP)`); }
+    if (ev.confused) { if(!reduced) await sleep(120); V11Presentation.settle(attS); Sound.sfx('hit'); await clip(isP ? 'p' : 'e', 'hit', 350); return say(`${who} er forvirret og skadet seg selv! (−${ev.selfDamage} HP)`); }
     await say(`${who} bruker ${move.name}!`);
     if (ev.miss) { await playMove(attS, defS, move.id, 'miss'); return say('Men det bommet!'); }
     if ('guard' in ev) { await playMove(attS, defS, move.id, 'hit'); return say(ev.guard ? `${who} beskytter seg!` : 'Men beskyttelsen feilet!'); }
@@ -314,9 +321,12 @@ async function runBattle(opts) {
     if (ev.flinch) await say(`${target} nøler!`);
   }
   async function act(attS, defS, move) {
+    const a=V11Presentation.hold(attS),d=V11Presentation.hold(defS);
     const ev = RULES.executeMove(attS.c, defS.c, move, TYPE_CHART, rng);
-    if (ev.damage) Sound.sfx(ev.crit ? 'critical' : 'hit');
-    await narrate(attS, defS, move, ev);
+    pendingV11={a,d,afterA:V11Presentation.snapshot(attS.c),afterD:V11Presentation.snapshot(defS.c),ev};
+    try { await narrate(attS, defS, move, ev); }
+    finally { pendingV11=null; V11Presentation.release(attS); V11Presentation.release(defS); }
+    if (!reduced && (a.hp!==attS.c.hp || d.hp!==defS.c.hp)) await sleep(430/(attS.v11Speed||1));
     for (const S of [defS, attS]) if (S.c.itemUsed) {
       const used = S.c.itemUsed; S.c.itemUsed = null;
       await say(used === 'studentflaks' ? `${monName(S.mon)} holdt ut takket være ${HELD.studentflaks.name}!` : `${HELD[used].name} tok av for treffet! Den er brukt opp.`);
@@ -444,11 +454,16 @@ async function runBattle(opts) {
         }
       }
       // Slutten av turen: gift/brann og regenerering
+      V11Presentation.hold(P); V11Presentation.hold(E);
       const res = RULES.endTurn(P.c, E.c);
       sync(P); sync(E);
       for (const [S, r, isP] of [[P, res[0], true], [E, res[1], false]]) {
+        if (r.residual) { S.v11Visual.hp -= r.residual; if(!reduced) await sleep(430/(S.v11Speed||1)); }
         if (r.residual) await say(`${isP ? '' : wildPrefix()}${monName(S.mon)} tar ${r.residual} skade av å være ${STATUS[S.c.status].name}.`);
+        if (r.regenerated) { S.v11Visual.hp += r.regenerated; if(!reduced) await sleep(430/(S.v11Speed||1)); }
         if (r.regenerated) await say(`${isP ? '' : wildPrefix()}${monName(S.mon)} henter seg inn (${ABILITIES[S.c.ability]?.name || 'evne'}).`);
+        if (r.item) { S.v11Visual.hp += r.item; if(!reduced) await sleep(430/(S.v11Speed||1)); }
+        V11Presentation.release(S);
         if (r.item) await say(`${isP ? '' : wildPrefix()}${monName(S.mon)} drikker fra ${HELD.kaffetermos.name} (+${r.item} HP).`);
       }
       // «Fem minutter igjen» (Eksamen): siste monster under halv HP får +1 angrep, spesialangrep og fart (maks +3).
@@ -533,12 +548,17 @@ async function runBattle(opts) {
         if (k === 0) await act(A, B, mA); else await act(B, A, mB);
       }
       // 3. Slutten av turen
+      V11Presentation.hold(A); V11Presentation.hold(B);
       const res = RULES.endTurn(A.c, B.c);
       sync(P); sync(E);
       for (const [S, r] of [[A, res[0]], [B, res[1]]]) {
         const who = (S === E ? 'Motstanderens ' : '') + monName(S.mon);
+        if (r.residual) { S.v11Visual.hp -= r.residual; if(!reduced) await sleep(430/(S.v11Speed||1)); }
         if (r.residual) await say(`${who} tar ${r.residual} skade av å være ${STATUS[S.c.status].name}.`);
+        if (r.regenerated) { S.v11Visual.hp += r.regenerated; if(!reduced) await sleep(430/(S.v11Speed||1)); }
         if (r.regenerated) await say(`${who} henter seg inn (${ABILITIES[S.c.ability]?.name || 'evne'}).`);
+        if (r.item) { S.v11Visual.hp += r.item; if(!reduced) await sleep(430/(S.v11Speed||1)); }
+        V11Presentation.release(S);
         if (r.item) await say(`${who} drikker fra ${HELD.kaffetermos.name} (+${r.item} HP).`);
       }
       if (++turns >= 120) { await say('Tidsfristen er ute. Kampen endte uavgjort.'); return 'draw'; }
@@ -607,14 +627,14 @@ async function runBattle(opts) {
     if (it.kind === 'heal') {
       if (P.c.hp >= P.c.base.hp) { await say(`${monName(P.mon)} har allerede full HP.`); return 'cancel'; }
       bag[key]--; Sound.sfx('heal');
-      const h = Math.min(it.hp, P.c.base.hp - P.c.hp); P.c.hp += h; sync(P);
-      await say(`${monName(P.mon)} fikk ${it.name.toLowerCase()} og fikk tilbake ${h} HP.`);
+      const h = Math.min(it.hp, P.c.base.hp - P.c.hp); V11Presentation.hold(P); P.c.hp += h; sync(P);
+      await say(`${monName(P.mon)} fikk ${it.name.toLowerCase()} og fikk tilbake ${h} HP.`); V11Presentation.release(P); if(!reduced) await sleep(430/(P.v11Speed||1));
       return 'used';
     }
     if (it.kind === 'cure') {
       if (!P.c.status && !P.c.confusion) { await say(`${monName(P.mon)} har ingen statuseffekt.`); return 'cancel'; }
-      bag[key]--; P.c.status = null; P.c.statusTurns = 0; P.c.confusion = 0; sync(P);
-      await say(`${monName(P.mon)} er frisk igjen!`);
+      bag[key]--; V11Presentation.hold(P); P.c.status = null; P.c.statusTurns = 0; P.c.confusion = 0; sync(P);
+      await say(`${monName(P.mon)} er frisk igjen!`); V11Presentation.release(P);
       return 'used';
     }
     if (it.kind === 'pp') {

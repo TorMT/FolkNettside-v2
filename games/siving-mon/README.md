@@ -200,6 +200,15 @@ forteller av og til hvor du bør gå videre (`veiHint()`), sørover over sundet 
 - **Ratebegrensning:** innlogging per IP (20 per 10 min) og per bruker (8 feil per 10 min), registrering per IP (20 per time).
 - **Direkte kamp:** klienten sender kampreglenes fingeravtrykk (`duelVersion()` i `net.js`: typer, angrep, arter, evner, holdegjenstander og kamp-hooks) og protokollversjon. Serveren avbryter utfordringen hvis de to ikke er like. Rangerte kamper er på level 50 uten vennskapsbonus og endrer ikke ekte HP/PP.
 
+## Kamppresentasjon (V11)
+- Kampen beregnes som før, én gang og med samme tilfeldighet (`RULES.executeMove`/`endTurn`). Det som vises, er en egen visuell kopi (`js/v11/battle-presentation.js`, satt inn med pakkens `patch-battle.py`):
+  - HP, status og statendringer står stille mens angrepet annonseres.
+  - HP faller først på treffet i animasjonen, og hvert treff for seg ved multitreff.
+  - Baren glir på 160–410 ms. Gift/brann/regenerering vises hver for seg.
+  - Et monster forsvinner ikke før treffet.
+- Kampfart ×1/×2/×3 under Innstillinger. Redusert bevegelse viser endringen straks etter meldingen.
+- Ikke gjort ennå: V11-statusreglene (søvn, frost i to runder, `statusTurns`, nytt angrep Nattforelesning). De endrer kampreglene og dermed duellenes regel-hash.
+
 ## Menyer, chat og spillere
 
 På PC (mus og bred skjerm) legger panelene seg som vinduer over spillet: menyen er en smal liste til høyre, kart og
