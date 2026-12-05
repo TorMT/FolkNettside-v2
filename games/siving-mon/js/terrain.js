@@ -645,6 +645,12 @@ drawProp = function (ctx, name, px, py, t) {
   if (name === 'tire') { F(6, 24, 22, 5, 'rgba(15,23,42,0.2)'); for (let i = 0; i < 3; i++) { F(6, 20 - i * 5, 20, 5, '#1f2937'); F(11, 21 - i * 5, 10, 2, '#4b5563'); } return true; }
   if (name === 'foodtruck') { F(0, 26, 32, 5, 'rgba(15,23,42,0.25)'); F(0, 6, 32, 18, '#f59e0b'); F(2, 9, 18, 8, '#1f2937'); F(3, 10, 16, 6, '#fde68a'); F(0, 4, 32, 3, '#dc2626'); F(22, 9, 8, 7, '#7dd3fc'); F(3, 22, 7, 7, '#111827'); F(22, 22, 7, 7, '#111827'); F(4, 18, 14, 2, '#b45309'); return true; }
   if (name === 'statue') { F(6, 26, 22, 4, 'rgba(15,23,42,0.2)'); F(6, 20, 20, 8, '#a8a29e'); F(6, 20, 20, 2, '#d6d3d1'); F(12, 4, 8, 16, '#78716c'); F(13, 1, 6, 5, '#78716c'); F(10, 8, 12, 3, '#78716c'); return true; }
+  if (name === 'bubbles') {   // bobler fra noe som ligger på bunnen
+    ctx.fillStyle = 'rgba(15,23,42,0.25)'; ctx.beginPath(); ctx.ellipse(px + 16, py + 20, 12, 5, 0, 0, 7); ctx.fill();
+    for (let i = 0; i < 5; i++) { const k = (t * 0.8 + i / 5) % 1, bx = px + 8 + (i * 7) % 16 + Math.sin(t * 3 + i) * 2, by = py + 24 - k * 20;
+      ctx.strokeStyle = `rgba(255,255,255,${(1 - k).toFixed(2)})`; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(bx, by, 2 + i % 3, 0, 7); ctx.stroke(); }
+    return true;
+  }
   if (name === 'footing') { ctx.fillStyle = 'rgba(15,23,42,0.2)'; ctx.fillRect(px + 4, py + 24, 26, 6); ctx.fillStyle = '#9ca3af'; ctx.fillRect(px + 4, py + 20, 24, 8); ctx.fillStyle = '#d1d5db'; ctx.fillRect(px + 4, py + 20, 24, 2); return true; }
   return _drawPropBase(ctx, name, px, py, t);
 };

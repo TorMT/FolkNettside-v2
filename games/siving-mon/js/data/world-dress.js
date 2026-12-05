@@ -266,7 +266,7 @@ addAfterStretch(OW, m => {
   }
 });
 
-// Hvilken by kommer i hvilken rekkefølge (medaljen der gir feltangrepet). Byer uten fagprøve teller 0.
+// Hvilken by kommer i hvilken rekkefølge (medaljen der gir feltangrepet). Byer uten prøve teller 0.
 const TOWN_GYM = { mannhullet: 1, tyholt: 1, hc: 2, smorekoppen: 3, omega: 4, berg: 5, aarhonen: 6, nabla: 7, abakus: 8 };
 const ROUTE_BELTS = [];
 // Ruter der en sperre ville stengt noe historien trenger tidligere (funnet med reachability-testen)

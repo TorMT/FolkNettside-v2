@@ -140,6 +140,42 @@ builderen: `m.mark` (gåbar merking: skinner, stjerneplass, fareskilt, betong, r
 (tegnes over spilleren: rørgater, kran, høyspentmast og ledninger, heisetårn, vindturbin), `m.struct` (solid
 konstruksjon med generert fasade) og egentegnet pynt i `drawProp` (malmvogn, kajakk, solcellepanel, racerbil m.m.).
 
+## Starten i Mannhullet
+
+Mannhullet er startbyen. Etter starteren ber havbassengassistenten deg spørre folk på havna: fyrvokteren, fiskeren og
+matrosen gir hvert sitt spor (`mh_spor_*` i story.js) som peker mot Båthuset ved Tyholttårnet. Seilforeningen har et
+sideoppdrag (tre fendere i Mannhullet og på Tyholt-jordet). Tyholt-jordet øst for tårnet er et åpent jorde med høyt
+gress, to lette trenere og ting å finne. Havbassenget er merket «Hav-prøven» (alle prøvebygg har slik etikett).
+Veien fra Moholt til Dragvoll er stengt med en digital bom (`X`, krever Overstyring) til etter Abakus.
+Sideområdene åpner seg etter antall prøver (`REGION_LOCK` i game.js): Moholt 1, Solsiden og Bakklandet 2,
+St. Olavs, Samfundet, Nidaros og Låven 3, Gløshaugen 6. Gym-linjen sperres av feltangrepene. Sideoppdraget med MBK
+(`mbk_leder`/`mbk_vrak`): motorbåten har sunket for hundrede gang og ligger i sundet mellom Mannhullet og HC, så du
+trenger Fremdrift for å finne den (se etter boblene).
+
+Bygg som er tegnet med dør, men ikke har eget interiør, får en «bank på»-hendelse, så alle dører reagerer. Bygninger
+tegnes sortert sammen med personene etter nederste rad, så taket dekker deg når du står bak et hus.
+
+## Fiskestang, sykkel og hint
+
+Fiskeren fra Molde (ytterst på den vestre brygga i Mannhullet, snakker moldedialekt) prøver å selge deg bilen sin og
+tilbyr deg en fiskestang; sier du nei, kan du snakke med ham igjen. Med fiskestangen fisker du i vannet du står vendt mot
+(Enter eller Sekk → Bruk) og møter monstrene fra vannsonen der (`fish()` i game.js). Maskinstudenten ved Revolve-banen i
+Smørekoppen gir deg en sykkel (C eller Sekk → Bruk, går av innendørs og på vann). To fremmede i hver by får `hint` og
+forteller av og til hvor du bør gå videre (`veiHint()`), sørover over sundet til HC og videre langs prøvene.
+
+## Menyer, chat og spillere
+
+På PC (mus og bred skjerm) legger panelene seg som vinduer over spillet: menyen er en smal liste til høyre, kart og
+flerspiller bruker nesten hele skjermen, og resten er et vindu på høyre side (`UI.panel(..., { size })`). På mobil dekker
+de skjermen som før. Flerspiller har fanene Chat (felles chat for alle innloggede, `chat`/`chat_send` i PHP, ulest-merke
+via `chatLast` i ping) og Spillere (alle som har spilt, pålogget først, ellers «sist sett», fra `lastSeen` i leaderboard).
+
+## Kart og buss
+
+Menyen har «Kart» (`mapPanel` i game.js): hele Trondheim tegnet i små ruter, med deg som rød prikk. Områder du ikke har
+vært i er grå, låste områder har en lås med hvor mange prøver som trengs, og bussholdeplassene du har besøkt kan trykkes
+på for å reise dit (bussen bruker samme kart). Områdene du går inn i lagres i `save.visited`.
+
 ## Musikk og innstillinger
 
 `tools/make_music.py` komponerer 27 chiptune-spor (numpy → MP3 i `assets/music/`): ett per by med lyd som passer temaet

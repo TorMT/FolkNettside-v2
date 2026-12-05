@@ -287,24 +287,28 @@ function drawWorld(ctx, m, player) {
   if (outdoor) drawForest(ctx, m, camX, camY, t);
   // fasader (bygninger), sortert ovenfra og ned
   if (!m.facadesSorted) { m.facades.sort((a, b) => a.y + a.h - b.y - b.h); m.facadesSorted = true; }   // nordligst først
-  for (const f of m.facades) {
+  // Bygningene sorteres sammen med personene etter nederste rad: står du nord for et hus, dekker taket føttene dine
+  // (du er bak huset), og står du sør for det, er du foran. Ellers ser det ut som man kan gå oppå taket.
+  const layered = [];
+  for (const f of m.facades) layered.push({ y: f.y + f.h - 1.5, draw: () => drawFacade(f) });
+  function drawFacade(f) {
     // Vanlige bygninger tegnes av terrain.js i samme stil som resten; landemerker bruker bildet sitt
     const gen = m.id === 'trondheim' && f.src.startsWith('buildings/') && typeof genFacade === 'function';
     const i = gen ? genFacade(f.src, f.w, f.h, REGION_ACCENT[regionAtXY(f.x, f.y)] || '#475569', (f.x * 7 + f.y * 13) % 4) : wimg('assets/' + f.src);
-    if (!gen && (!i.complete || !i.naturalWidth)) continue;
+    if (!gen && (!i.complete || !i.naturalWidth)) return;
     if (gen) {
       const bx = (f.x - camX) * TILE - PX, by = (f.y + f.h - camY) * TILE - i.height * PX + PX * 2;
       ctx.fillStyle = 'rgba(20,40,20,0.22)'; ctx.fillRect(Math.round(bx + 6), Math.round(by + i.height * PX - 6), f.w * TILE, 8);   // skygge
       ctx.drawImage(i, Math.round(bx), Math.round(by), i.width * PX, i.height * PX);
-      continue;
+      return;
     }
     const w = i.naturalWidth * PX, h = i.naturalHeight * PX;
     const bx = (f.x - camX) * TILE + f.w * TILE / 2 - w / 2, by = (f.y + f.h - camY) * TILE - h + 6;
-    if (bx > W || by > H || bx + w < 0 || by + h < 0) continue;
+    if (bx > W || by > H || bx + w < 0 || by + h < 0) return;
     ctx.drawImage(i, Math.round(bx), Math.round(by), w, h);
   }
   // objekter (personer sorteres på y så føttene overlapper riktig)
-  const persons = [];
+  const persons = layered;
   for (const o of Object.values(m.objects)) {
     if (!visible(m, o)) continue;
     const px = (o.x - camX) * TILE, py = (o.y - camY) * TILE;
@@ -327,6 +331,12 @@ function drawWorld(ctx, m, player) {
   persons.push({ y: player.y, draw: () => {
     if (under === '~' && !blit(ctx, 'assets/tiles/boat.png', 0, 0, 32, 32, ppx - 8, ppy - 4, 48, 48)) { ctx.fillStyle = '#92400e'; ctx.beginPath(); ctx.ellipse(ppx + 16, ppy + 26, 15, 6, 0, 0, 7); ctx.fill(); }
     if (under === 'p') { ctx.fillStyle = 'rgba(236,72,153,0.5)'; ctx.beginPath(); ctx.ellipse(ppx + 16, ppy + 28, 14, 5, 0, 0, 7); ctx.fill(); }
+    if (player.cycling) {   // sykkel under spilleren
+      const side = player.dir === 'left' || player.dir === 'right';
+      ctx.strokeStyle = '#111827'; ctx.lineWidth = 2;
+      if (side) { for (const wx of [ppx + 6, ppx + 26]) { ctx.beginPath(); ctx.arc(wx, ppy + 26, 6, 0, 7); ctx.stroke(); } ctx.strokeStyle = '#dc2626'; ctx.beginPath(); ctx.moveTo(ppx + 6, ppy + 26); ctx.lineTo(ppx + 16, ppy + 18); ctx.lineTo(ppx + 26, ppy + 26); ctx.stroke(); }
+      else { ctx.fillStyle = '#111827'; ctx.fillRect(ppx + 14, ppy + 16, 4, 16); ctx.fillStyle = '#dc2626'; ctx.fillRect(ppx + 15, ppy + 20, 2, 8); ctx.fillStyle = '#6b7280'; ctx.fillRect(ppx + 8, ppy + 17, 16, 2); }
+    }
     drawPerson(ctx, ppx, ppy, player.color || '#0f766e', player.dir, true, (typeof SKINS !== 'undefined' && player.skinId && SKINS[player.skinId]?.sprite) || 'spiller_01', !!player.moving, t);
   } });
   const decks = m.decks && m.decks.size && typeof drawDecks === 'function';
@@ -426,7 +436,7 @@ function drawObject(ctx, m, o, px, py, ms, t) {
     case 'portal': if (!tileImg(ctx, 'portal', px, py)) { ctx.strokeStyle = '#ec4899'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(px + 16, py + 16, 11, 13, 0, 0, 7); ctx.stroke(); ctx.lineWidth = 1; } break;
     case 'node': { const done = ms.seq[o.group + ':done'] || (ms.seq[o.group] || 0) > o.n;
       ctx.fillStyle = done ? '#22d3ee' : '#164e63'; ctx.fillRect(px + 4, py + 4, 24, 24); ctx.fillStyle = '#fff'; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center'; ctx.fillText(o.label ?? '', px + 16, py + 21); break; }
-    case 'thing': ctx.fillStyle = o.color || '#6b7280'; ctx.fillRect(px + 4, py + 6, 24, 22); if (o.glyph) { ctx.fillStyle = '#fff'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center'; ctx.fillText(o.glyph, px + 16, py + 22); } break;
+    case 'thing': if (o.img && typeof drawProp === 'function' && drawProp(ctx, o.img, px, py, t)) break; ctx.fillStyle = o.color || '#6b7280'; ctx.fillRect(px + 4, py + 6, 24, 22); if (o.glyph) { ctx.fillStyle = '#fff'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center'; ctx.fillText(o.glyph, px + 16, py + 22); } break;
   }
 }
 

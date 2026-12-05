@@ -19,9 +19,14 @@ const overflow=()=>{
  if(contentWidth>width+6)throw Error("Horizontal overflow at "+frame.contentWindow.location.hash+": "+contentWidth+"/"+width);
 };
 try{
- await wait(()=>btn(".mobile-nav [data-mobile-more-toggle]"));
- check(dom().querySelectorAll(".mobile-nav button").length===6,"Mobile navigation count not six");
  const more=()=>btn(".mobile-nav [data-mobile-more-toggle]");
+ await wait(()=>btn(".mobile-nav [data-mobile-more-toggle]"));
+ check(dom().querySelectorAll(".mobile-nav button").length===7,"Mobile navigation count not seven");
+ check(btn('.mobile-nav [data-go="/spill"]'),"Spill missing from mobile navigation");
+ // Alle knappene må ligge på én synlig rad (ellers havner «More» utenfor skjermen)
+ {const tops=[...dom().querySelectorAll(".mobile-nav button")].map(b=>Math.round(b.getBoundingClientRect().top));
+  check(Math.max(...tops)-Math.min(...tops)<=2,"Mobile navigation wraps onto more than one row");
+  check(more().getBoundingClientRect().bottom<=frame.contentWindow.innerHeight+1,"Mobile More button is outside the viewport");}
  more().click();
  check(btn("#mobile-more-menu")&&!btn("#mobile-more-menu").hidden,"Mobile More menu did not open");
  const menu=btn("#mobile-more-menu");

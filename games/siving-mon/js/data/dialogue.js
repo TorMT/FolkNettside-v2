@@ -52,7 +52,7 @@ SCENES.prolog_rival = [
 D.rival_prolog = {
   win: [['{rival}', 'Jeg tapte med vilje for å samle data. Ganske gode data, faktisk.']],
   loss: [['{rival}', 'Jeg skal ikke bli høy på meg selv. Bare føre det opp på CV-en.']],
-  after: [['{rival}', 'Vi ses på neste fagprøve. Ikke bli hengende etter!']],
+  after: [['{rival}', 'Vi ses på neste prøve. Ikke bli hengende etter!']],
 };
 SCENES.prolog_services = [
   ['Fadder', 'RAPIDO fikser hele laget gratis. Sit-kiosken fikser lommeboka motsatt vei.'],
@@ -66,7 +66,7 @@ D.mh_fadder = { repeat: [[['Fadder', 'Husk å møte på forelesning en gang ibla
 
 // ===================== Mannhullet =====================
 SCENES.man_missing_ship = {
-  start: [['Havbassengassistent', 'Vi skulle kjøre slepeforsøk, men modellskipet er borte. Det lå ikke i budsjettet.'], ['Assistent', 'Se i båthuset og langs kaia. Vi trenger både skipet og fremdriftsmodulen.']],
+  start: [['Havbassengassistent', 'Vi skulle kjøre slepeforsøk, men modellskipet er borte. Det lå ikke i budsjettet.'], ['Assistent', 'Se i båthuset og langs kaia. Vi trenger både skipet og fremdriftsmodulen.'], ['Assistent', 'Spør folk på havna først. Fyrvokteren, fiskerne og matrosen ved Havnegata ser alt som skjer her.']],
   active: [['Assistent', 'Båthuset ligger ved Tyholttårnet, øst for byen. Jeg har låst det opp for deg.']],
   vakt: [['Båthusvakt', 'Noen trillet en modell forbi her. De sa det var et tverrfaglig prosjekt. Jeg burde ha bedt om prosjektnummer.']],
   skip: ['Skroget er intakt. En viktig modul mangler. Det ligger ferske merker etter demontering.'],
@@ -87,6 +87,8 @@ D.man_first = { pre_battle: ['Jeg har kjøpt blådress. Det faglige tar vi i mor
 D.man_third = { pre_battle: ['Jeg har tre innleveringer, to labber og én kaffekopp. Kamp?'], win: ['Det var i hvert fall en oppgave jeg ble ferdig med.'], repeat: ['Den ene øvingen har fått barn. Nå er det fire.'] };
 D.man_taakelur = { pre_battle: ['Jeg drakk meg altfor dritings med Tåkeluren. Våknet som medlem i TISK.', 'Du får utfordre meg mens jeg finner kalenderen.'], win: ['Det gikk omtrent som medlemskapsavgjørelsen.'], repeat: ['Jeg har lært å ikke signere ting før jeg har sovet.'], loss: ['Godt forsøk. RAPIDO ligger borti gata.'] };
 D.man_offshore = { pre_battle: ['Subsea, 2–4-rotasjon og en blond medisinstudent. Har hele livet planlagt. Se laget mitt!'], win: ['Jeg må visst optimalisere både laget og CV-en.'], repeat: ['Har du vært på Øya? Bare faglig interesse, selvfølgelig.'] };
+D.tyholt_jogger = { pre_battle: ['Jeg jogger for å slippe å tenke på eksamen. Men jeg kan godt slåss litt først.'], win: ['Puh. Nå må jeg jogge en runde til for å komme over dette.'], repeat: ['Tyholt-jordet er perfekt for løping. Og for monstre som løper fra deg.'] };
+D.tyholt_piknik = { pre_battle: ['Du tråkket på pikniklaken vår! Det betyr kamp.'], win: ['Greit, du kan få en vaffel. Den er litt tråkket på.'], repeat: ['Ta gjerne en vaffel. Vi har laget tretti. Ingen har sagt hvorfor.'] };
 D.man_model = { pre_battle: ['CAD-modellen var perfekt. Så oppdaget vi vann.'], win: ['Fullskalaversjonen får litt større sikkerhetsmargin.'], repeat: ['Forsøksresultatene er i hvert fall symmetriske. Nesten.'] };
 D.man_dive = { pre_battle: ['Jeg skulle bare hente utstyr. Nå er det blitt et tre timers prosjekt.'], win: ['Får ta en utstyrssjekk før neste kamp.'], repeat: ['Ta med Fremdrift hvis du vil ut på vannet.'] };
 D.man_aegir = { pre_battle: ['Dere regner på havet. Vi er også glade i å være på det. Skal vi se hvem som har best lag?'], win: ['Greit, den sjøtesten vant du.'], repeat: ['På vannet er forholdene viktigere enn selvtilliten.'] };
@@ -415,7 +417,7 @@ SCENES.off_med_4 = [['Offshoreentusiast', 'Jeg fikk sommerjobb! Måtte faktisk s
 // ===================== Stripa =====================
 SCENES.stripa_gate = {
   ok: [['Vakt', 'Åtte medaljer? Og Dragvoll-saken er ferdig? Da er du kvalifisert.'], ['Vakt', 'Stripa er full av stands. Du må ikke gi fra deg e-postadressen for å komme videre.']],
-  laast: [['Vakt', 'Du har {badges} av åtte medaljer. Ligaen venter til alle fagprøvene og Dragvoll-oppdraget er fullført.']],
+  laast: [['Vakt', 'Du har {badges} av åtte medaljer. Ligaen venter til alle prøvene og Dragvoll-oppdraget er fullført.']],
 };
 D.str_merch = { pre_battle: ['Jeg skulle på én forelesning. Nå eier jeg 14 penner og en flaske.'], win: ['Du kan få en penn. Jeg har flere.'], repeat: ['Jeg har blitt medlem i to nyhetsbrev.'] };
 D.str_project = { pre_battle: ['Vil du bli med på et spennende prosjekt? Det tar bare noen timer i uka.'], win: ['Noen timer, avhengig av definisjon.'], repeat: ['Vi trenger fortsatt en som kan dokumentasjon.'] };
@@ -535,7 +537,7 @@ const SYS = {
   superEff: 'Det var svært effektivt!', notEff: 'Det var ikke særlig effektivt.',
   caught: '{mon} ble registrert i Siving-dex!', broke: 'Kapselen åpnet seg. Monsteret brøt seg fri.',
   evolve: 'Vent litt. {mon} er i ferd med å utvikle seg!',
-  noMedal: 'Du har ikke bestått fagprøven som kreves her.', noMon: 'Du trenger et kompatibelt monster i laget for å bruke {fieldMove}.',
+  noMedal: 'Du har ikke bestått prøven som kreves her.', noMon: 'Du trenger et kompatibelt monster i laget for å bruke {fieldMove}.',
   genericLoss: 'Godt forsøk. RAPIDO kan hjelpe deg med laget.', alreadyRewarded: 'Du har allerede fått belønningen. Godt jobbet!',
   field: { seile: '{mon} setter kursen over vannet.', etsing: '{mon} fjerner den markerte barrieren.', moment: '{mon} flytter blokka.', motorsag: '{mon} kapper treet.', lys: '{mon} lyser opp mørket.', induksjon: 'Panelet våkner til liv.', sprenge: 'En skjult passasje åpner seg.', konstruksjon: 'Gangveien er reparert.', gravitasjon: 'Plattformen endrer retning.', overstyring: 'Den digitale låsen åpnes.' },
 };

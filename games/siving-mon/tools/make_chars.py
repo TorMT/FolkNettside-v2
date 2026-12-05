@@ -135,6 +135,11 @@ def figure(o, view, step):
     if o.get('prop') == 'sign':                # protestskilt
         px = 19 if not side else 5
         f.rect(px, 8 - bob, px, 22 - bob, '#8b5e34', 'detail'); f.rect(px - 3, 5 - bob, px + 3, 10 - bob, '#f5f0e1', 'sign'); f.rect(px - 2, 7 - bob, px + 2, 7 - bob, '#b91c1c', 'detail')
+    if o.get('prop') == 'rod':                 # fiskestang med snøre og dupp
+        px = 20 if not side else 4
+        f.rect(px, 1 - bob, px, 24 - bob, '#78350f', 'detail'); f.dot(px, 25 - bob, '#1f2937', 'detail')
+        tip = px + (2 if not side else -2)
+        f.dot(tip, 0 - bob if bob else 0, '#78350f', 'detail'); f.rect(tip, 1, tip, 6, '#e5e7eb', 'detail'); f.dot(tip, 7, '#dc2626', 'detail')
     if o.get('prop') == 'paddle':              # kajakkpadle over skulderen
         px = 20 if not side else 4
         f.rect(px, 3 - bob, px, 26 - bob, '#a16207', 'detail'); f.rect(px - 1, 1 - bob, px + 1, 5 - bob, '#16a34a', 'board'); f.rect(px - 1, 24 - bob, px + 1, 28 - bob, '#16a34a', 'board')
@@ -178,6 +183,7 @@ def figure(o, view, step):
             f.dot(8, hy + 10, '#f4a3a3'); f.dot(15, hy + 10, '#f4a3a3')
             if o.get('glasses'): f.rect(8, hy + 7, 10, hy + 7, '#111827', 'detail'); f.rect(13, hy + 7, 15, hy + 7, '#111827', 'detail'); f.dot(11, hy + 7, '#111827'); f.dot(12, hy + 7, '#111827')
             if o.get('beard'): f.rect(8, hy + 11, 15, hy + 13, hair, 'hair')
+            if o.get('mustache'): f.rect(9, hy + 10, 14, hy + 10, o['mustache'], 'detail'); f.dot(9, hy + 11, o['mustache'], 'detail'); f.dot(14, hy + 11, o['mustache'], 'detail')
             if o.get('goatee'): f.rect(10, hy + 10, 13, hy + 10, hair, 'detail'); f.rect(11, hy + 12, 12, hy + 13, hair, 'detail')
             if o.get('midpart'): f.rect(10, hy + 3, 13, hy + 4, skin, 'skin'); f.dot(11, hy + 2, skin, 'skin'); f.dot(12, hy + 2, skin, 'skin')
     # Hodeplagg
@@ -282,6 +288,9 @@ def main():
     # Egne figurer: LIIS (leder av Anti-HC og sjef i NTNUI Padling) – langt brunt hår med midtskill, bukkeskjegg, hvit t-skjorte og padle
     liis = dict(skin=SKIN[1], hair='#5b3b24', style='long', goatee=True, midpart=True, top='#f1f5f9', bottom='#1f2937', shoes='#e5e7eb', scribble=True, prop='paddle')
     sheet(liis).save(OUT / 'liis.png'); n += 1
+    # Fiskeren fra Molde: går Marin, kort svart hår, svart bart, marineblå jakke og fiskestang
+    molde = dict(skin=SKIN[1], hair='#151515', style='short', mustache='#151515', top='#1e3a8a', bottom='#374151', shoes='#111827', prop='rod')
+    sheet(molde).save(OUT / 'molde_fisker.png'); n += 1
     player = outfit('spiller', 0)
     for sid, o in SKINS.items():
         p = dict(player); p.update(o)
