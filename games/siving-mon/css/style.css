@@ -325,3 +325,12 @@ kbd { background: #17344a; border: 1px solid #2a4e66; border-bottom-width: 2px; 
   .tiles.menu { grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .panel-body .tile { min-height: 64px; padding: 8px; } .panel-body .tile small { display: none; }
 }
+
+/* V8 A1: synkstatus og sikkerhetskopier */
+.sync-state { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 8px); left: 50%; transform: translateX(-50%); z-index: 40;
+  font: 600 12px/1 system-ui, sans-serif; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25);
+  background: rgba(15, 23, 42, .82); color: #e2e8f0; cursor: pointer; }
+.sync-state[data-state="pending"] { opacity: .7; }
+.sync-state[data-state="offline"], .sync-state[data-state="error"] { background: rgba(127, 29, 29, .9); border-color: #fca5a5; }
+.backup-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; font-size: 13px; }
+.backup-row span { flex: 1 1 100%; }

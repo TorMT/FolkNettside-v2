@@ -12,6 +12,23 @@ function seededRng(seed) {
 
 // Et lag fra serveren gjøres om til monstre. Stats regnes alltid ut lokalt fra art, level og uid.
 // Rettferdig modus: alle på level 50, så det er lagbyggingen som avgjør.
+// V8 A3: kampreglenes fingeravtrykk. Begge spillerne må ha samme typer, angrep, arter, evner, holdegjenstander og
+// kamp-hooks (funksjonskilden tas med), ellers avviser serveren duellen før noen har valgt noe.
+const DUEL_PROTO = 3;   // 3: V11-statusregler (søvn, frost/søvn i to handlinger)
+let duelHashCache = null;
+function duelVersion() {
+  if (!duelHashCache) {
+    const fnv = str => { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
+    const st = v => (typeof v === 'function' ? 'fn:' + v.toString() : Array.isArray(v) ? '[' + v.map(st).join(',') + ']' : v && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k => k + ':' + st(v[k])).join(',') + '}' : JSON.stringify(v));
+    const spec = Object.values(SPECIES).map(sp => [sp.id, sp.types, sp.base || sp.stats, sp.baseSpecial, sp.ability, sp.learn]);
+    // Hele RULES (alle funksjonene, også statusreglene), STATUS og angrepene med læringslister
+    const parts = [RULES_VERSION, TYPES, typeof TYPE_CHART !== 'undefined' ? TYPE_CHART : null, MOVES, spec, typeof ABILITIES !== 'undefined' ? ABILITIES : null,
+      typeof HELD !== 'undefined' ? HELD : null, RULES, STATUS];
+    const text = parts.map(st).join('|');
+    duelHashCache = fnv(text) + fnv(text.split('').reverse().join(''));
+  }
+  return { rules: duelHashCache, proto: DUEL_PROTO };
+}
 function teamFromServer(team, fair) {
   return (team || []).map(m => {
     const mon = migrateMon({ ...m, hp: 1, pp: {}, status: null, xp: 0 }, m.rules ?? RULES_VERSION);
@@ -74,7 +91,7 @@ async function answerChallenge(c) {
     try {
       if (i !== 0) { await Api.call('duel_respond', { id: c.id, accept: '' }); return; }
       await saveNow(true);
-      await Api.call('duel_respond', { id: c.id, accept: 1 });
+      await Api.call('duel_respond', { id: c.id, accept: 1, ...duelVersion() });
       await playDuel(c.id);
     } catch (e) { await UI.say(e.message); }
   });
@@ -85,7 +102,7 @@ async function challengePlayer(user) {
   if (mode < 0) return;
   await saveNow(true);
   let id;
-  try { ({ id } = await Api.call('duel_challenge', { user, fair: mode === 0 ? 1 : '' })); } catch (e) { return UI.say(e.message); }
+  try { ({ id } = await Api.call('duel_challenge', { user, fair: mode === 0 ? 1 : '', ...duelVersion() })); } catch (e) { return UI.say(e.message); }
   // Vent på svar (maks 90 s)
   const box = UI.status(`Venter på at ${user} svarer...`, [['Avbryt', 'cancel']]);
   const t0 = Date.now();
@@ -234,7 +251,7 @@ const HUB_TABS = {
         : '<p class="muted">Ingen andre er pålogget akkurat nå. Del lenken med vennene dine, eller kjemp mot lagrede lag under «Mer».</p>') +
       '<p class="muted small">Direkte kamper: begge velger samtidig hver tur. Rettferdig modus setter alle til level 50. Seire og tap gir Elo-poeng.</p>';
     tb.querySelector('[data-act=wardrobe]').onclick = () => close({ run: wardrobePanel });
-    tb.querySelectorAll('[data-accept]').forEach(b => b.onclick = () => close({ run: async () => { await Api.call('duel_respond', { id: +b.dataset.accept, accept: 1 }); await playDuel(+b.dataset.accept); } }));
+    tb.querySelectorAll('[data-accept]').forEach(b => b.onclick = () => close({ run: async () => { await Api.call('duel_respond', { id: +b.dataset.accept, accept: 1, ...duelVersion() }); await playDuel(+b.dataset.accept); } }));
     tb.querySelectorAll('[data-decline]').forEach(b => b.onclick = () => close({ run: () => Api.call('duel_respond', { id: +b.dataset.decline, accept: '' }) }));
     tb.querySelectorAll('[data-resume]').forEach(b => b.onclick = () => close({ run: () => UI.say('Kampen kan ikke gjenopptas etter at spillet er lukket. Den avsluttes automatisk, eller motstanderen kan kreve seier.') }));
     tb.querySelectorAll('[data-duel]').forEach(b => b.onclick = () => close({ run: () => challengePlayer(b.dataset.duel) }));
@@ -308,7 +325,10 @@ const HUB_TABS = {
     tb.querySelector('[data-new]').onclick = () => close({ run: () => newTradeOffer('') });
     tb.querySelectorAll('[data-accept]').forEach(b => b.onclick = () => close({ run: async () => {
       const pick = await pickMonPanel('Hvilken gir du i bytte?'); if (!pick) return;
-      await tradeCall('trade_accept', { id: +b.dataset.accept, mon: pick }); Sound.sfx('capture'); toast('Byttet er gjennomført!', 'accent');
+      const r = await tradeCall('trade_accept', { id: +b.dataset.accept, mon: pick }); Sound.sfx('capture'); toast('Byttet er gjennomført!', 'accent');
+      // V8 B1: byttet er bekreftet av serveren (trade-ID); bytteutvikling knyttes til akkurat det mottatte monsteret
+      const got = r && [...game.save.party, ...game.save.box].find(m => m.uid === r.received);
+      if (got && markEvolution(got, 'trade', evoContext({ confirmed: true, receivedUid: got.uid, tradeId: r.tradeId }))) await withBusy(() => offerEvolution(got, t => UI.say(t)));
     } }));
     tb.querySelectorAll('[data-cancel]').forEach(b => b.onclick = () => close({ run: async () => { await tradeCall('trade_cancel', { id: +b.dataset.cancel }); toast('Tilbudet er trukket tilbake.'); } }));
   },
@@ -363,13 +383,21 @@ const LB_TABS = [
   { key: 'sluppen', title: 'Sluppen', info: 'Beste eksamenskarakter.', val: p => p.sluppen, show: p => p.sluppen, sort: (a, b) => String(a.sluppen).localeCompare(String(b.sluppen)) },
 ];
 
+// Bytter skjer på serverens lagring. Lagre lokale endringer først, så ingenting går tapt når serverens versjon tas i bruk.
+// Idempotensnøkkelen gjør at et nytt forsøk etter nettfeil (eller dobbeltklikk) aldri gir to bytter.
 async function tradeCall(action, data) {
-  try {
-    const r = await Api.call(action, { ...data, rev: game.rev });
-    game.adoptServerSave(r.save, r.rev);
-  } catch (e) {
-    if (e.conflict) { await game.syncServer().catch(() => {}); throw new Error('Lagringen ble oppdatert – prøv igjen.'); }
-    throw e;
+  await game.syncServer();
+  const idem = 'tr' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const r = await Api.call(action, { ...data, rev: game.rev, idem });
+      game.adoptServerSave(r.save, r.rev);
+      return r;
+    } catch (e) {
+      if (e.offline && attempt < 2) { await new Promise(res => setTimeout(res, 800 * (attempt + 1))); continue; }
+      if (e.conflict) { await game.syncServer().catch(() => {}); throw new Error('Lagringen ble oppdatert – prøv igjen.'); }
+      throw e;
+    }
   }
 }
 async function newTradeOffer(to) {

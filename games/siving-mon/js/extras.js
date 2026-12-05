@@ -72,7 +72,7 @@ async function equipHeldPanel(mon) {
 const SETTINGS_KEY = 'sivingmon-settings';
 const Settings = {
   cfg: (() => {
-    const base = { music: 0.35, sfx: 0.6, muted: false, text: 'normal', autoRun: false };
+    const base = { music: 0.35, sfx: 0.6, muted: false, text: 'normal', autoRun: false, battleSpeed: 1 };
     try { return { ...base, ...JSON.parse(localStorage.getItem('sivingmon-audio') || '{}'), ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; } catch (e) { return base; }
   })(),
   set(k, v) {
@@ -159,13 +159,61 @@ function settingsPanel() {
       <h3>Spill</h3>
       <div class="row seg">Tekstfart: ${['sakte', 'normal', 'rask', 'straks'].map(v => `<button data-text="${v}" class="${c.text === v ? 'sel' : ''}">${v[0].toUpperCase() + v.slice(1)}</button>`).join('')}</div>
       <label class="check"><input type="checkbox" ${c.autoRun ? 'checked' : ''} data-b="autoRun"> Løp alltid (hold Shift/B for å gå)</label>
-      <p class="muted small">Innstillingene huskes i denne nettleseren${Api.token ? ' og på kontoen din' : ''}.</p>`;
+      <div class="row seg">Kampfart: ${[1, 2, 3].map(v => `<button data-speed="${v}" class="${(c.battleSpeed || 1) === v ? 'sel' : ''}">×${v}</button>`).join('')}</div>
+      <p class="muted small">Innstillingene huskes i denne nettleseren${Api.token ? ' og på kontoen din' : ''}.</p>
+      <h3>Sikkerhetskopier</h3>
+      ${backupsHtml()}
+      ${Api.token ? `<h3>Konto</h3>
+      <form class="acct" data-pw><input type="password" name="old" placeholder="Nåværende passord" autocomplete="current-password" required>
+        <input type="password" name="new" placeholder="Nytt passord (minst 8 tegn)" autocomplete="new-password" minlength="8" required>
+        <div class="row"><button type="submit">Bytt passord</button><button type="button" data-logout-all>Logg ut alle enheter</button></div>
+        <p class="muted small" data-acct-msg></p></form>` : ''}`;
+    bindBackups(body);
+    const pw = body.querySelector('[data-pw]'), msg = body.querySelector('[data-acct-msg]');
+    if (pw) {
+      pw.onsubmit = async e => {
+        e.preventDefault();
+        try { await Api.call('password', { old: pw.old.value, new: pw.new.value }); msg.textContent = 'Passordet er byttet, og andre enheter er logget ut.'; pw.reset(); }
+        catch (err) { msg.textContent = err.message; }
+      };
+      body.querySelector('[data-logout-all]').onclick = async () => {
+        if (!confirm('Logge ut alle enheter, også denne? Du må logge inn igjen her etterpå.')) return;
+        // Alle økter, også denne, tilbakekalles; du logger inn igjen her med passordet
+        try { await Api.call('logout', { all: 1 }); msg.textContent = 'Alle enheter er logget ut. Logg inn igjen her.'; logout(); }
+        catch (err) { msg.textContent = err.message; }
+      };
+    }
     body.querySelectorAll('[data-n]').forEach(i => i.oninput = () => { Settings.set(i.dataset.n, +i.value); if (i.dataset.n === 'sfx') Sound.sfx('menu'); });
     body.querySelectorAll('[data-b]').forEach(i => i.onchange = () => Settings.set(i.dataset.b, i.checked));
+    body.querySelectorAll('[data-speed]').forEach(b => b.onclick = () => { Settings.set('battleSpeed', +b.dataset.speed); body.querySelectorAll('[data-speed]').forEach(x => x.classList.toggle('sel', x === b)); });
     body.querySelectorAll('[data-text]').forEach(b => b.onclick = () => { Settings.set('text', b.dataset.text); body.querySelectorAll('[data-text]').forEach(x => x.classList.toggle('sel', x === b)); });
   });
 }
 const soundPanel = settingsPanel;
+// Lagringer som ble tatt vare på ved en synkkonflikt. Kan lastes ned som fil eller tas i bruk igjen.
+function backupsHtml() {
+  const list = backupsList();
+  if (!list.length) return '<p class="muted small">Ingen. Hvis lagringen blir endret to steder samtidig, tas begge versjonene vare på her.</p>';
+  return list.map((b, i) => `<div class="backup-row"><span>${new Date(b.at).toLocaleString('nb-NO')} · ${esc((b.conflicts || []).length)} felt</span>
+    <button data-bk="${i}" data-which="local">Last ned denne enheten</button><button data-bk="${i}" data-which="server">Last ned server</button>
+    <button data-bkuse="${i}">Bruk denne enhetens versjon</button></div>`).join('');
+}
+function bindBackups(body) {
+  body.querySelectorAll('[data-bk]').forEach(b => b.onclick = () => {
+    const bk = backupsList()[+b.dataset.bk]; if (!bk) return;
+    const url = URL.createObjectURL(new Blob([JSON.stringify(bk[b.dataset.which], null, 1)], { type: 'application/json' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: `siving-mon-${b.dataset.which}-${new Date(bk.at).toISOString().slice(0, 19).replace(/:/g, '-')}.json` });
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+  });
+  body.querySelectorAll('[data-bkuse]').forEach(b => b.onclick = async () => {
+    const bk = backupsList()[+b.dataset.bkuse]; if (!bk || !bk.local) return;
+    if (!confirm('Ta i bruk denne enhetens versjon fra sikkerhetskopien? Den slås sammen med serveren slik at byttede monstre ikke dukker opp igjen.')) return;
+    backupPush('før gjenoppretting', { local: game.save, server: game.base, conflicts: [] });
+    game.save = game.normalize(clone(bk.local)); game.dirty = true; game.saveLocal(); syncWorldState();
+    if (Api.token) await game.syncServer().catch(e => toast(e.message));
+    toast('Sikkerhetskopien er tatt i bruk.');
+  });
+}
 
 // ---------- Shiny og skjult evne ----------
 const SHINY_RATE = 1 / 4096, HIDDEN_ABILITY_RATE = 0.02;
@@ -312,10 +360,15 @@ function tiskStep(from, to) {
   const dir = (i - j + n) % n === 1 ? 1 : (j - i + n) % n === 1 ? -1 : 0;
   if (!dir) return resetTisk();
   let p = s.tiskProgress;
-  if (!p || p.last !== j || p.dir !== dir) p = { last: j, dir, count: 0, start: j };
+  if (!p || p.last !== j || p.dir !== dir) p = { last: j, dir, count: 0, start: j, follower: (typeof followerMon === 'function' && followerMon()?.uid) || null };
   p.last = i; p.count++; s.tiskProgress = p;
   if (p.count === n && i === p.start) {
     resetTisk();
+    // V8 B1: Luris (og andre med tisk_lap-regel) som var følgesvenn hele runden, kan utvikle seg. Uavhengig av prestasjonen.
+    const fm = typeof followerMon === 'function' ? followerMon() : null;
+    if (fm && typeof markEvolution === 'function' && markEvolution(fm, 'tisk_lap', evoContext({ validLap: true, skin: s.skinId, followerUid: p.follower, sameFollower: fm.uid === p.follower }))) {
+      setTimeout(() => withBusy(() => offerEvolution(fm, t => UI.say(t))), 600);
+    }
     unlockAchievement('tisk').then(ok => {
       if (!ok) return;
       // Første runde: medlemskap og ventende gratulasjonsscene lagres sammen med prestasjonen (v8Tick spiller den når spillet er ledig)

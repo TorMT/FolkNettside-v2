@@ -50,8 +50,10 @@ NTH-Titan lv 78, Hall of Fame, rulletekst) og til slutt Eksamenshuset på Sluppe
 karakter A–E). Postgame: Masteroppgaven (legendariske), Kontinuasjonssesongen (rematch lv 75–90), Bedriftsligaen
 (lv 85–100), Titanens prøve og Samfundet-cupen.
 
-Feltangrep krever medaljen **og** et monster av riktig type i laget; de bruker ingen angrepsplass. Testene sjekker
-at hver type kan fanges før hinderet den trengs for.
+Feltangrep krever medaljen, feltmanualen **og** et kompatibelt monster i laget som har lært angrepet blant de fire aktive
+(se «Feltmanualer» under; PP 0 og besvimt bruker er lov). Testene sjekker at hver type kan fanges før hinderet den trengs for.
+Hvis laget endres slik at du står fast (f.eks. på vannet uten Fremdrift), vises «Tilbake til trygt sted» i menyen
+(`js/safety.js`): tilbake til siste RAPIDO/hybel, uten helbredelse. Bussen og Overstyring omgår aldri regionlåsene.
 
 ## Legge til innhold
 
@@ -173,6 +175,78 @@ forteller av og til hvor du bør gå videre (`veiHint()`), sørover over sundet 
   - Scenen lagres som `flags.v8_tisk_scene` (`pending`, så `done`) og gjenopptas etter omlasting.
   - Gamle lagringer med TISK blir medlemmer uten at scenen vises i ettertid.
 - Dialogen er språkrevidert etter V8-pakken (`apply_dialogue_revisions.py`, 71 treff).
+
+## Lagring og bytte (V8 A1)
+- **Eierlogg på serveren** (`mon_owner`, `mon_events`): hvert monster (uid) har én eier. Bytter flytter eierskapet i samme transaksjon som begge lagringene.
+  - Hver `save` sjekkes mot loggen. Gamle kopier av monstre som er byttet bort eller ligger i et åpent tilbud, tas ut av lagringen, og klienten får beskjed (`removed`).
+  - Ukjente uid-er (offline-fangster) blir eid av den første som lagrer dem.
+- **Validering:** unik uid, art/level/angrep, maks 6 på laget (resten i boksen). Ingenting slettes: det som tas ut, kopieres til `quarantine`.
+- **Migrering:** eierloggen bygges én gang fra lagringer og byttelogg. Dubletter uten et bytte som avgjør dem, blir `contested`: de blir der de er, kan ikke byttes og ligger i karantene for manuell avklaring.
+- **Idempotens:** `trade_create`/`trade_accept`/`trade_cancel` tar en `idem`-nøkkel, så nytt forsøk eller dobbeltklikk gir samme svar.
+- **Klient** (`js/sync.js`):
+  - treveis sammenslåing mot siste bekreftede serverversjon (`base` i lokal lagring)
+  - penger, sekk og tellere slås sammen som endringer
+  - monstre slås sammen per uid
+  - ekte konflikter: serveren vinner, og begge versjonene havner under Innstillinger → Sikkerhetskopier
+  - nettfeil: «Ikke synkronisert» vises, med nytt forsøk hvert 30. sekund og når nettet er tilbake
+  - bytter lagrer lokale endringer først
+- **Tester:** `tests/test_sivingmon_owner_php.py` (PHP) og `tests/siving-mon-sync.test.mjs` (sammenslåing).
+
+## Kontoer og direkte kamper (V8 A3)
+- **Økter:** hver innlogging får sin egen økt (`sessions`), så flere enheter kan være pålogget samtidig.
+  - Bare SHA-256 av tokenet lagres. Økter utløper etter 120 dager uten bruk, og en konto har maks 8.
+  - `logout` logger ut denne enheten, `logout` med `all=1` logger ut alle. `password` bytter passord og logger ut de andre øktene (Innstillinger → Konto).
+- **Passord:** minst 8 tegn og ikke et av de vanligste. Eksisterende kontoer beholder passordet sitt.
+- **Ratebegrensning:** innlogging per IP (20 per 10 min) og per bruker (8 feil per 10 min), registrering per IP (20 per time).
+- **Direkte kamp:** klienten sender kampreglenes fingeravtrykk (`duelVersion()` i `net.js`: typer, angrep, arter, evner, holdegjenstander og kamp-hooks) og protokollversjon. Serveren avbryter utfordringen hvis de to ikke er like. Rangerte kamper er på level 50 uten vennskapsbonus og endrer ikke ekte HP/PP.
+
+## Kamppresentasjon (V11)
+- Kampen beregnes som før, én gang og med samme tilfeldighet (`RULES.executeMove`/`endTurn`). Det som vises, er en egen visuell kopi (`js/v11/battle-presentation.js`, satt inn med pakkens `patch-battle.py`):
+  - HP, status og statendringer står stille mens angrepet annonseres.
+  - HP faller først på treffet i animasjonen, og hvert treff for seg ved multitreff.
+  - Baren glir på 160–410 ms. Gift/brann/regenerering vises hver for seg.
+  - Et monster forsvinner ikke før treffet.
+- Kampfart ×1/×2/×3 under Innstillinger. Redusert bevegelse viser endringen straks etter meldingen.
+- **Statusregler (V11):**
+  - **Søvn** er en ny primærstatus. Frost og søvn blokkerer nøyaktig to handlingsmuligheter (før: 25 % sjanse) og går så over («… våknet!» / «… tinet!»).
+  - **Ingen evig lås:** rett etter oppvåkning eller opptining kan samme status ikke legges på igjen før monsteret har handlet én gang.
+  - **Teller:** `statusTurns` lagres på monsteret og nullstilles ved helbredelse, RAPIDO, middag, pensjonat, kur og gjenoppliving.
+  - **Nytt angrep:** Nattforelesning (Psykisk, PP 10, 80 %) læres av Pensumspøkelse (22), Skyggefilosof (25), Kaffeskygge (20) og Nabling (23).
+  - **Kilder:** reglene ligger i `rules.js` via importørens `v11_status()`, og data i `js/v11/status.js`. Duellprotokollen er 3, og regel-hashen dekker nå hele RULES.
+## Kartutvidelser V9 og V10 (Masterpakke V5–V10.1)
+- **V9** (`js/v9/`, installert med pakkens `install.mjs`): 44 nye rom med egen grafikk, NPC, lokalt oppdrag, samleobjekter (94), 30 valgfrie trenere og egne møtetabeller.
+  - 19 gamle banke-dører er gjort til innganger med krav (medaljer, feltangrep, TISK, flaskeposter, postgame). Resten av rommene nås via sideinnganger i eksisterende rom og via hverandre.
+  - Låste dører forklarer hva som mangler. Utgangen går alltid tilbake til returankeret.
+  - Avvik fra pakken: tre tekniske bygg i live-kartet hadde ikke banke-dør (`v9_kraftrom`, `v9_lynrom`, `v9_bygghall`). Døra legges der på fasadens dørplass når ruta foran er fri (`maps-v9.js`).
+  - Lagres i `save.v9`, som synkes med treveis sammenslåing.
+  - Ikke koblet inn ennå: `systems.mjs` (kart-evner, vær, nye gjenstander, fangstmetoder, V9-prestasjoner).
+- **V10.1** (`js/v10/`): 46 steder på kartet, 18 av dem på Dragvoll. NPC-er står der det er trygt, ellers blir de ikke-blokkerende punkter som leses med E.
+  - Punktene tegnes som små markører på bakken (`render-v10.js`) og håndteres i `interact()` etter vanlige objekter.
+  - Gangveimarkering på Dragvoll.
+  - Tre terrasser med to trapper hver (Dragvoll vest og sør, Moholt).
+  - Gamle lagringer som står inne i en ny terrasse, flyttes én gang til nærmeste frie rute på bakkenivå (`v10FixPosition`).
+  - `v10_stolavs_03` er flyttet ett hakk, fra [15,44] til [16,45], på grunn av en konflikt med live-kartet.
+  - Ikke gjort: breddekravene. `V10_TERRAIN.audit` gir fortsatt avvik på alle 10 målte strekninger; det krever at bygg flyttes.
+
+## Utvikling, vær og møter (V8 B)
+- **Ett utviklingssystem** (`js/evolution.js`): alle 52 regler fra V7/V8. `evaluateEvolution(mon, event, ctx)` kalles ved:
+  - level-opp, med vær, tid og sted akkurat da
+  - endret vennskap
+  - bruk av gjenstand (Presisjonsgir, selges i Smørekoppen)
+  - bekreftet bytte, enten mottatt uid med trade-ID fra serveren eller mottatt via synk
+  - TISK-runde med samme følgesvenn hele runden
+  - åpning av laget (vanlige level-regler)
+- **Aldri tvang:** kvalifisering lagres i `mon.pendingEvolution`. «Ikke nå» beholder den, og ✨ Utvikle står i laget. Gjenstanden brukes først når utviklingen faktisk skjer. Et besvimt monster forblir besvimt.
+- **Unntak:** brygge-minispill og praksisplasser finnes ikke ennå. De to reglene (201, 806) bruker artens vanlige level til systemene finnes.
+- **Vær** (`js/weather.js` og `sivingmon.php?action=weather`):
+  - MET-korttidsvarsel for Trondheim (63.43, 10.40) med felles servercache: maks hvert 30. minutt, If-Modified-Since, Expires/Retry-After.
+  - Uten fersk verdi (maks 3 timer) brukes deterministisk simulert vær per halvtime, merket «simulert».
+  - Dag 06–20, natt 20–06 (Oslo-tid). Været vises øverst i menyen.
+- **Møter:** én pipeline (`rollEncounter` → `encounterRows`) for gress, vann, fiske og V9-tabeller.
+  - Arter med spesialutvikling finnes aldri vilt.
+  - Vær- og tidsarter finnes bare når vilkåret er oppfylt (f.eks. Dypglo i nattregn/-tåke, Brennmanet i regn, Fotonis på klar dag).
+  - Tillegg fra `encounter_additions` er med.
+  - Tom liste gir intet møte.
 
 ## Menyer, chat og spillere
 

@@ -36,6 +36,8 @@ jobs:
           php -l server/quiz-leaderboard.php
           python3 -m unittest discover -s tests -p 'test_quiz_leaderboard_php.py' -v
           python3 -m unittest discover -s tests -p 'test_legacy_public_google_import.py' -v
+          php -l server/ntnu-v2-api/sivingmon.php
+          python3 -m unittest discover -s tests -p 'test_sivingmon_owner_php.py' -v
 
       - name: Check Munin mobile converter syntax and test contract
         run: |
