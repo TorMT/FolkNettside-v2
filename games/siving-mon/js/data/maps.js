@@ -420,12 +420,16 @@ interior('mts', 'Marinteknisk senter', 'mannhullet', [
 
 // ---- Mannhullet ----
 interior('skipslogen', 'Skipslogen', 'mannhullet', [
-  '###########',
-  '#k.k.k.k..#',
-  '#.........#',
-  '#..S...N..#',
-  '#.........#',
-  '#####D#####',
+  // V8 D: Skipslogen er også klubbhuset til undergruppene i Mannhullet (Tåkeluren, Marine Pinnar, Sekstanten, MIT, lauget).
+  '###################',
+  '#k.k.k.k..#.......#',
+  '#.........#.......#',
+  '#..S...N..........#',
+  '#.................#',
+  '#.........#.......#',
+  '#.........#.......#',
+  '#.........#.......#',
+  '#########D#########',
 ], m => ({
   S: (x, y) => { m.npc(x, y, { talk: 'skipslogen_frivillig', dir: 'down', color: '#1d4ed8' }); },
   N: (x, y) => { m.npc(x, y, { trainer: 'man_stability', dir: 'left', color: '#1e3a8a' }); },
