@@ -316,6 +316,11 @@ function tiskStep(from, to) {
   p.last = i; p.count++; s.tiskProgress = p;
   if (p.count === n && i === p.start) {
     resetTisk();
-    unlockAchievement('tisk').then(ok => { if (ok) withBusy(() => UI.say('Du har nå fullført den eneste runden på Tyholt som ikke gir studiepoeng.')); });
+    unlockAchievement('tisk').then(ok => {
+      if (!ok) return;
+      // Første runde: medlemskap og ventende gratulasjonsscene lagres sammen med prestasjonen (v8Tick spiller den når spillet er ledig)
+      s.flags.v8_tisk_member = true; s.flags.v8_tisk_scene = 'pending'; game.autosave();
+      withBusy(() => UI.say('Du har nå fullført den eneste runden på Tyholt som ikke gir studiepoeng.'));
+    });
   }
 }

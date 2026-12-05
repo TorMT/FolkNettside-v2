@@ -163,6 +163,17 @@ tilbyr deg en fiskestang; sier du nei, kan du snakke med ham igjen. Med fiskesta
 Smørekoppen gir deg en sykkel (C eller Sekk → Bruk, går av innendørs og på vann). To fremmede i hver by får `hint` og
 forteller av og til hvor du bør gå videre (`veiHint()`), sørover over sundet til HC og videre langs prøvene.
 
+## V8: campervan og TISK-rekrutterer (`js/camper.js`)
+- **Mars og Lille** står ved campervanen i en lysning øst for Tyholt-jordet. De har et pensjonat og «magisk god middag».
+  - Pensjonatet har to plasser og er gratis. Hvert ekte steg (gange, løp, sykkel) gir 1 XP, med maks 20 000 steg per opphold.
+  - XP-en gis ved henting med vanlige level-opp og spørsmål om angrep. Etterpå blir monsteret helbredet, og du får tilbud om vanlig utvikling. Etter minst 128 steg får det også +5 vennskap.
+  - Lagres i `save.daycare` og regnes som dine monstre ved synk-sammenslåing.
+- **TISK-rekruttereren** ved Tyholttårnet anbefaler TISK uten å forklare noe, og løper så av gårde. Han er borte til neste områdeskifte.
+  - Første gang du fullfører TISK, får du gratulasjonsscenen: han roper, løper inn, gratulerer og løper ut igjen.
+  - Scenen lagres som `flags.v8_tisk_scene` (`pending`, så `done`) og gjenopptas etter omlasting.
+  - Gamle lagringer med TISK blir medlemmer uten at scenen vises i ettertid.
+- Dialogen er språkrevidert etter V8-pakken (`apply_dialogue_revisions.py`, 71 treff).
+
 ## Menyer, chat og spillere
 
 På PC (mus og bred skjerm) legger panelene seg som vinduer over spillet: menyen er en smal liste til høyre, kart og

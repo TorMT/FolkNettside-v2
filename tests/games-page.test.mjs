@@ -27,7 +27,7 @@ test("Siving-Mon only accepts the exact NTNU endpoint or a localhost override",(
   assert.equal(endpoints.sivingMon.endpoint,"https://tormt.folk.ntnu.no/v2-api/sivingmon.php");
 });
 
-const GAME_FILES=["data/pack.js","data/campaign.js","rules.js","data/items.js","data/trainers.js","data/dialogue.js","data/sprites.js","world.js","data/maps.js","data/world-dress.js","data/story.js"];
+const GAME_FILES=["data/pack.js","data/campaign.js","rules.js","data/items.js","data/trainers.js","data/dialogue.js","data/sprites.js","world.js","data/maps.js","data/world-dress.js","data/story.js","camper.js"];
 function loadGame(files=GAME_FILES){
   return import("node:vm").then(vm=>{
     const ctx={performance:{now:()=>0},game:{save:{medals:[],flags:{},party:[],bag:{},beaten:[]}}};vm.createContext(ctx);

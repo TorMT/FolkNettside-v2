@@ -194,6 +194,8 @@ def figure(o, view, step):
             f.rect(6, hy - 2, 17, hy + 2, col, 'hat')
             if view == 'down': f.rect(6, hy + 3, 17, hy + 3, shade(hx(col), 0.7), 'detail'); f.rect(10, hy - 1, 13, hy, '#f8fafc', 'detail')
             elif side: f.rect(4, hy + 2, 8, hy + 3, shade(hx(col), 0.8), 'hat')
+        elif kind == 'beanie':   # strikkelue med dusk
+            f.rect(6, hy - 1, 17, hy + 3, col, 'hat'); f.rect(6, hy + 3, 17, hy + 3, '#f8fafc', 'detail'); f.rect(10, hy - 3, 13, hy - 2, '#f8fafc', 'detail')
         elif kind == 'helmet':
             f.rect(5, hy - 2, 18 if not side else 17, hy + 3, col, 'hat'); f.rect(4 if not side else 5, hy + 3, 19 if not side else 17, hy + 3, shade(hx(col), 0.8), 'hat')
         elif kind == 'sailor':
@@ -291,6 +293,14 @@ def main():
     # Fiskeren fra Molde: går Marin, kort svart hår, svart bart, marineblå jakke og fiskestang
     molde = dict(skin=SKIN[1], hair='#151515', style='short', mustache='#151515', top='#1e3a8a', bottom='#374151', shoes='#111827', prop='rod')
     sheet(molde).save(OUT / 'molde_fisker.png'); n += 1
+    # Campervertene Mars og Lille (Tyholt-jordet) og den mystiske TISK-rekruttereren ved Tyholttårnet.
+    # Nøytrale rollefigurer i samme stil som resten; ikke portretter.
+    mars = dict(skin=SKIN[1], hair='#4a3426', style='short', beard=True, top='#3f6f5a', bottom='#3b3f4a', shoes='#5b4636')
+    sheet(mars).save(OUT / 'camper_mars.png'); n += 1
+    lille = dict(skin=SKIN[0], hair='#7a4e2d', style='pony', top='#b7793f', bottom='#2f3a4a', shoes='#e5e7eb')
+    sheet(lille).save(OUT / 'camper_lille.png'); n += 1
+    tisk = dict(skin=SKIN[0], hair='#e8c766', style='spiky', top='#1e3a8a', bottom='#0f172a', shoes='#f8fafc', hat=('beanie', '#dc2626'))
+    sheet(tisk).save(OUT / 'tisk_rekrutterer.png'); n += 1
     player = outfit('spiller', 0)
     for sid, o in SKINS.items():
         p = dict(player); p.update(o)
