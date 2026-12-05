@@ -216,5 +216,23 @@ class SivingMonOwnershipTests(unittest.TestCase):
             self.assertEqual(r["source"], "MET-varsel")
 
 
+    def test_7_admin(self):
+        # Reservert navn: kan ikke registreres uten oppsettfilen i den private datamappen
+        self.assertEqual(self.call("register", username="admin", password="Testpass-77").get("_status"), 400)
+        setup = self.db.parent / "admin-setup"
+        setup.write_text("")
+        r = self.call("register", username="admin", password="Testpass-77")
+        self.assertTrue(r.get("admin"))
+        self.assertFalse(setup.exists(), "oppsettfilen slettes etter bruk")
+        t = r["token"]
+        self.assertTrue(self.call("load", token=t).get("admin"))
+        self.assertTrue(self.call("login", username="admin", password="Testpass-77").get("admin"))
+        self.assertFalse(self.call("login", username="erik", password="Sterkt-pass-9").get("admin"))
+        self.call("save", token=t, save=save([mon("adm1"), mon("adm2")]), rev=0)
+        self.assertEqual(self.call("trade_create", token=t, mon="adm1", want="", rev=1).get("_status"), 403)
+        self.assertNotIn("admin", [str(p.get("name") or p.get("user") or p.get("username")) for p in self.call("leaderboard").get("players", [])])
+        self.assertTrue(self.call("leaderboard").get("players"), "andre spillere vises fortsatt")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -361,6 +361,18 @@ function weather_now(): array {
 const MAX_SESSIONS = 8;
 const SESSION_DAYS = 120;
 const MIN_PASSWORD = 8;
+// ---------- Admin (utviklermodus) ----------
+// Kontoer i SIVINGMON_ADMIN_USERS (standard «admin») får utviklermodus. Passordet ligger aldri i koden: kontoen opprettes
+// med vanlig registrering, men et reservert navn kan bare registreres mens filen «admin-setup» finnes i den private
+// datamappen (samme mappe som databasen). Filen slettes når kontoen er laget. Adminkontoer er utenfor leaderboard,
+// bytter og direkte kamper; testlagringer i utviklermodus sendes aldri til serveren.
+function admin_users(): array {
+    $env = getenv('SIVINGMON_ADMIN_USERS');
+    return array_values(array_filter(array_map(fn($x) => mb_strtolower(trim($x)), explode(',', is_string($env) && $env !== '' ? $env : 'admin'))));
+}
+function is_admin_name(string $name): bool { return in_array(mb_strtolower($name), admin_users(), true); }
+function admin_setup_file(): string { return dirname(db_path()) . '/admin-setup'; }
+function no_admin(array $u, string $what): void { if (is_admin_name($u['username'])) fail("Adminkontoen kan ikke $what (testkonto).", 403); }
 function token_hash(string $t): string { return hash('sha256', $t); }
 function new_session(int $uid): string {
     $token = bin2hex(random_bytes(24));
@@ -589,6 +601,11 @@ case 'register': {
     if ((int)db()->query('SELECT COUNT(*) FROM users')->fetchColumn() >= MAX_USERS) fail('Maks antall brukere er nådd', 403);
     if (!preg_match('/^[\p{L}0-9_\-]{2,20}$/u', $user)) fail('Brukernavn: 2–20 tegn, bokstaver/tall/_/-');
     if ($why = weak_password($pass, $user)) fail($why);
+    $adminSetup = false;
+    if (is_admin_name($user)) {
+        if (!is_file(admin_setup_file())) fail('Brukernavnet er reservert');
+        $adminSetup = true;
+    }
     rate_limit(client_key('register'), 20, 3600, 'For mange nye kontoer herfra. Prøv igjen senere.');
     try {
         db()->prepare('INSERT INTO users (username, pass_hash, token, created) VALUES (?, ?, NULL, ?)')
@@ -596,7 +613,8 @@ case 'register': {
     } catch (PDOException $e) { fail('Brukernavnet er tatt'); }
     $newId = (int)db()->lastInsertId();
     note_attempt(client_key('register'));
-    out(['token' => new_session($newId), 'username' => $user]);
+    if ($adminSetup) @unlink(admin_setup_file());
+    out(['token' => new_session($newId), 'username' => $user, 'admin' => is_admin_name($user)]);
 }
 
 case 'login': {
@@ -609,7 +627,7 @@ case 'login': {
     $u = $s->fetch();
     if (!$u || !password_verify((string)param('password', ''), $u['pass_hash'])) { note_attempt($kIp); note_attempt($kUser); fail('Feil brukernavn eller passord', 401); }
     if (password_needs_rehash($u['pass_hash'], PASSWORD_DEFAULT)) db()->prepare('UPDATE users SET pass_hash = ? WHERE id = ?')->execute([password_hash((string)param('password', ''), PASSWORD_DEFAULT), $u['id']]);
-    out(['token' => new_session((int)$u['id']), 'username' => $u['username']]);
+    out(['token' => new_session((int)$u['id']), 'username' => $u['username'], 'admin' => is_admin_name($u['username'])]);
 }
 
 case 'logout': {
@@ -639,7 +657,8 @@ case 'load': {
     $q = db()->prepare('SELECT data, rev FROM saves WHERE user_id = ?');
     $q->execute([$u['id']]);
     $r = $q->fetch();
-    out($r ? ['save' => json_decode($r['data']), 'rev' => (int)$r['rev']] : ['save' => null, 'rev' => 0]);
+    $adm = is_admin_name($u['username']);
+    out($r ? ['save' => json_decode($r['data']), 'rev' => (int)$r['rev'], 'admin' => $adm] : ['save' => null, 'rev' => 0, 'admin' => $adm]);
 }
 
 case 'save': {
@@ -667,6 +686,7 @@ case 'leaderboard': {
     foreach ($rows as $r) {
         $s = json_decode($r['data'], true);
         if (!is_array($s) || ($s['v'] ?? 1) !== 2) continue;              // gamle v1-lagringer vises ikke
+        if (is_admin_name((string)$r['username'])) continue;               // adminkontoen er en testkonto
         $f = is_array($s['flags'] ?? null) ? $s['flags'] : [];
         $caught = int_list($s['dex']['caught'] ?? []);
         $grade = $s['sluppenGrade'] ?? null;
@@ -818,6 +838,7 @@ case 'trades': {
 case 'trade_create': {
     // Monsteret tas ut av lagringen din og legges i "deponi" til noen godtar eller du trekker tilbudet.
     $u = auth();
+    no_admin($u, 'bytte');
     db()->exec('BEGIN IMMEDIATE');
     idem_replay((int)$u['id']);
     $cur = load_save($u['id']) ?? fail('Lagre spillet først');
@@ -830,6 +851,7 @@ case 'trade_create': {
     if (count($save['party']) === 0) fail('Du kan ikke bytte bort ditt siste monster på laget');
     $to = trim((string)param('to', ''));
     $target = $to !== '' ? user_id_by_name($to) : null;
+    if ($to !== '' && is_admin_name($to)) fail('Adminkontoen kan ikke bytte (testkonto).', 403);
     if ($target === (int)$u['id']) fail('Du kan ikke bytte med deg selv');
     db()->prepare('INSERT INTO trades (from_user, offer_mon, want, created, target) VALUES (?, ?, ?, ?, ?)')
         ->execute([$u['id'], json_encode($mon, JSON_UNESCAPED_UNICODE), mb_substr((string)param('want', ''), 0, 120), time(), $target]);
@@ -844,6 +866,7 @@ case 'trade_create': {
 case 'trade_accept': {
     // Du gir ett av dine monstre og får tilbudet. Den andre får ditt monster inn i sin lagring med en gang.
     $u = auth();
+    no_admin($u, 'bytte');
     db()->exec('BEGIN IMMEDIATE');
     idem_replay((int)$u['id']);
     $s = db()->prepare("SELECT * FROM trades WHERE id = ? AND status = 'open'");
@@ -936,6 +959,7 @@ case 'ping': {
 
 case 'duel_challenge': {
     $u = auth();
+    no_admin($u, 'kjempe mot andre');
     $me = (int)$u['id'];
     $to = user_id_by_name((string)param('user', ''));
     if ($to === $me) fail('Du kan ikke utfordre deg selv');
@@ -961,6 +985,7 @@ case 'duel_cancel': {
 
 case 'duel_respond': {
     $u = auth();
+    no_admin($u, 'kjempe mot andre');
     $me = (int)$u['id'];
     db()->exec('BEGIN IMMEDIATE');
     $d = duel_for((int)param('id'), $me);

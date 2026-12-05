@@ -352,7 +352,7 @@ async function startMenu() {
       if (!f.u.value || !f.p.value) { err.hidden = false; err.textContent = 'Fyll inn brukernavn og passord.'; return; }
       try {
         const r = await Api.call(action, { username: f.u.value, password: f.p.value });
-        Api.token = r.token; game.username = r.username;
+        Api.token = r.token; game.username = r.username; game.admin = !!r.admin;   // admin avgjøres av serveren
         localStorage.setItem(SESSION_KEY, JSON.stringify({ token: r.token, username: r.username }));
         close('online');
       } catch (e) { err.hidden = false; err.textContent = e.message; }
@@ -368,6 +368,8 @@ async function startMenu() {
   await loadGame(choice);
 }
 function logout(remote) {
+  if (typeof devLeave === 'function') devLeave(true);
+  game.admin = false;
   if (remote && Api.token) Api.call('logout').catch(() => {});   // tilbakekaller økten på serveren
   Api.token = null; game.username = null; localStorage.removeItem(SESSION_KEY); Net.stop();
 }
@@ -378,7 +380,7 @@ async function loadGame(choice) {
   if (Api.token) {
     try {
       const r = await Api.call('load');
-      game.rev = r.rev;
+      game.rev = r.rev; game.admin = !!r.admin;
       game.base = game.asBase(r.save);
       if (choice !== 'new') {
         const mine = local?.save && local.save.v === SAVE_VERSION && (!local.user || local.user === game.username);
@@ -913,6 +915,7 @@ async function openMenu() {
       ['map', '🗺️', 'Kart', s.flags.bus ? 'Hele byen + buss' : 'Hele byen'],
       ['sound', '⚙️', 'Innstillinger', Settings.cfg.muted ? 'Lyd av' : 'Lyd, tekst, løping'],
       ['save', '💾', 'Lagre', online ? 'Server + lokalt' : 'I nettleseren'],
+      ...(game.admin ? [['dev', '🛠️', 'Utvikler', typeof DEV !== 'undefined' && DEV.on ? 'Testlagring (F2)' : 'Admin (F2)']] : []),
       ['home', '🏠', 'Hovedmeny', ''],
     ];
     const pick = await UI.panel('Meny', (body, close) => {
@@ -921,7 +924,7 @@ async function openMenu() {
       paintSkins(body); Net.badge();
       body.querySelectorAll('[data-k]').forEach(b => b.onclick = () => close(b.dataset.k));
     }, { size: 'menu' });
-    const run = { party: partyPanel, dex: dexPanel, quests: () => questPanel(), bag: bagPanel, card: profilePanel, net: () => multiplayerHub(), wardrobe: wardrobePanel, ach: achievementsPanel, bus: busPanel, map: () => mapPanel(false), safe: () => returnToSafety(), sound: settingsPanel, save: () => saveNow() };
+    const run = { party: partyPanel, dex: dexPanel, quests: () => questPanel(), dev: () => devPanel(), bag: bagPanel, card: profilePanel, net: () => multiplayerHub(), wardrobe: wardrobePanel, ach: achievementsPanel, bus: busPanel, map: () => mapPanel(false), safe: () => returnToSafety(), sound: settingsPanel, save: () => saveNow() };
     if (pick === 'home') { await saveNow(true); Net.stop(); game.save = null; Sound.music('tittel'); return startMenu(); }
     if (run[pick]) await run[pick]();
   } finally { if (game.save) game.busy = false; }

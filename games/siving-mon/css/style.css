@@ -345,3 +345,12 @@ kbd { background: #17344a; border: 1px solid #2a4e66; border-bottom-width: 2px; 
 /* V8 C3: trykkflater på minst 44 px */
 .dlg-opts button, .mon-actions button, .tile { min-height: 44px; }
 .move-desc { display: block; line-height: 1.25; opacity: .8; }
+
+/* V16: utviklermodus */
+.dev-badge { position: fixed; bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); left: 8px; z-index: 45; padding: 4px 10px; border-radius: 999px;
+  background: #b45309; color: #fff7ed; font: 700 11px/1.4 system-ui, sans-serif; letter-spacing: .04em; pointer-events: none; }
+.dev-tabs { flex-wrap: wrap; margin-bottom: 8px; }
+.dev-body .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+.dev-body select, .dev-body input:not([type=checkbox]) { min-height: 36px; border-radius: 8px; padding: 0 8px; background: var(--card); color: inherit; border: 1px solid var(--line, #334155); }
+.dev-out { white-space: pre-wrap; font: 12px/1.4 ui-monospace, monospace; background: rgba(15,23,42,.6); padding: 8px; border-radius: 8px; max-height: 320px; overflow: auto; }
+.warn { color: #fbbf24; }

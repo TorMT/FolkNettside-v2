@@ -275,6 +275,24 @@ forteller av og til hvor du bør gå videre (`veiHint()`), sørover over sundet 
   - Måling med N=100: flere fagmestere ligger langt utenfor målet på 55–80 % spillerseier, f.eks. gym1 mot Stål-starter 0 % og gym6 1–7 %.
   - Lagene er ikke justert ennå. Det er et designvalg (moveset, holdegjenstander, lagdekning).
 
+## Utviklermodus for admin (V16)
+- **Hvem er admin:** serveren avgjør det. Kontoer i `SIVINGMON_ADMIN_USERS` (standard `admin`) får `admin: true` ved innlogging og lasting. Passordet ligger aldri i koden.
+- **Opprette admin-kontoen én gang:**
+  1. Lag en tom fil som heter `admin-setup` i den private datamappen ved siden av databasen (`/.v2-data/siving-mon/`).
+  2. Registrer brukernavnet `admin` i spillet med ønsket passord. Filen slettes automatisk.
+  3. Uten filen er navnet reservert.
+- **Testkonto:** adminkontoen er utenfor leaderboard, bytter og direkte kamper.
+- **Panelet** (F2 eller menyen «Utvikler»):
+  - **Utviklermodus** bruker en egen testlagring i nettleseren (`sivingmon-dev-save-v1`) som aldri sendes til serveren. «Normal modus» henter den vanlige lagringen tilbake uten å logge ut.
+  - **Verden:** teleport til alle 89 kart (koordinat eller område), vis kollisjon/dører/NPC-er/låser og koordinater, kollisjon av, tilfeldige kamper av, og mal fliser på kartet. Malte fliser gjelder bare i utviklermodus og kan eksporteres. Lenken åpner V11-karteditoren (`dev/editor/`) for NPC-, bygnings-, dialog- og kartforslag.
+  - **Lag og ting:** gi monster (også shiny), sett level, tving utvikling, status, gjenstander, penger, XP og medaljer.
+  - **Kamp:** testkamp mot valgfri art og level, eventuelt med bare ett bestemt angrep (animasjon og status).
+  - **Vær og tid:** overstyr vær, dag/natt og måned for simulert vær.
+  - **Historie:** sett/fjern flagg, se hovedmålet, kjør hvilken som helst hendelse eller mellomsekvens.
+  - **Kontroll:** nåbarhet for 0–8 medaljer, alle V9-rom, møtetabeller i alt vær, hovedmål og regionlåser.
+  - **Data:** eksport/import av lagring, eksport av aktivt kart og kartendringer.
+- **Merk:** koden er offentlig, så panelet er bare skjult for vanlige brukere, ikke låst. Det som teller, er at serveren aldri får testlagringer og holder adminkontoen utenfor konkurranser.
+
 ## Menyer, chat og spillere
 
 På PC (mus og bred skjerm) legger panelene seg som vinduer over spillet: menyen er en smal liste til høyre, kart og
