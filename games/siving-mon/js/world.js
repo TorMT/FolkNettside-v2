@@ -80,7 +80,7 @@ function makeBuilder(id, def) {
     // Bygning med dør nederst i midten som fører til et annet kart (eller en hendelse).
     building(x, y, w, h, text, door, color) {
       m.fill(x, y, w, h, 'B');
-      const dx = x + Math.floor(w / 2), dy = y + h - 1;
+      const dx = x + (door.col ?? Math.floor(w / 2)), dy = y + h - 1;   // col: dørens kolonne når fasadebildet har døra utenfor midten
       m.set(dx, dy, ':');
       put(dx, dy, Object.assign({ type: 'warp', door: true }, door));
       if (door.key) m.anchors[door.key] = { x: dx, y: dy + 1 };
@@ -432,14 +432,33 @@ function drawObject(ctx, m, o, px, py, ms, t) {
     case 'warp': if (!o.door) { if (!tileImg(ctx, 'stairs', px, py)) { ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(px + 4, py + 4, 24, 24); } }
       else if (!m.facades.length || m.id !== 'trondheim') { ctx.fillStyle = 'rgba(17,24,39,0.6)'; ctx.fillRect(px + 6, py + 2, 20, 30); } break;
     case 'switch': { const on = !!ms.sw[o.group]; ctx.fillStyle = '#374151'; ctx.fillRect(px + 8, py + 18, 16, 10); ctx.strokeStyle = on ? '#22c55e' : '#ef4444'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(px + 16, py + 20); ctx.lineTo(px + (on ? 24 : 8), py + 6); ctx.stroke(); ctx.lineWidth = 1; break; }
-    case 'gate': if (objSolid(m, o)) { if (!tileImg(ctx, 'gate', px, py)) { ctx.fillStyle = o.color || '#475569'; ctx.fillRect(px, py, TILE, TILE); } } break;
+    case 'gate': {
+      const shut = objSolid(m, o);
+      if (o.water) {   // sluseport: fullt vann når den er stengt, tom kanal når den er åpen
+        ctx.fillStyle = shut ? '#2563eb' : '#334155'; ctx.fillRect(px, py, TILE, TILE);
+        ctx.strokeStyle = shut ? 'rgba(191,219,254,.8)' : 'rgba(148,163,184,.5)'; ctx.lineWidth = 2;
+        for (let k = 0; k < 3; k++) { const yy = py + 7 + k * 9 + (shut ? Math.sin(t / 300 + k) * 1.5 : 0); ctx.beginPath(); ctx.moveTo(px + 3, yy); ctx.lineTo(px + 29, yy); ctx.stroke(); }
+        ctx.lineWidth = 1; ctx.fillStyle = '#0f172a'; ctx.fillRect(px, py, 3, TILE); ctx.fillRect(px + 29, py, 3, TILE);
+      } else if (shut) { if (!tileImg(ctx, 'gate', px, py)) { ctx.fillStyle = o.color || '#475569'; ctx.fillRect(px, py, TILE, TILE); } }
+      if (o.lamps) o.lamps.forEach((g, k) => {   // lamper som viser hvilke ventiler som står åpne
+        ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(px + 7 + k * 9, py + 5, 4, 0, 7); ctx.fill();
+        ctx.fillStyle = ms.sw[g] ? '#4ade80' : '#7f1d1d'; ctx.beginPath(); ctx.arc(px + 7 + k * 9, py + 5, 3, 0, 7); ctx.fill();
+      });
+      break;
+    }
     case 'slot': if (!ms.slots[key]) { ctx.fillStyle = '#0a0a0a'; ctx.fillRect(px, py, TILE, TILE); ctx.strokeStyle = '#fbbf24'; ctx.setLineDash([4, 3]); ctx.strokeRect(px + 3, py + 3, TILE - 6, TILE - 6); ctx.setLineDash([]); }
       else { ctx.fillStyle = o.fillColor || '#92400e'; ctx.fillRect(px + 2, py + 6, TILE - 4, TILE - 12); } break;
     case 'plate': ctx.fillStyle = crateAt(m, o.x, o.y) ? '#22c55e' : '#f59e0b'; ctx.fillRect(px + 6, py + 6, 20, 20); break;
     case 'portal': if (!tileImg(ctx, 'portal', px, py)) { ctx.strokeStyle = '#ec4899'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(px + 16, py + 16, 11, 13, 0, 0, 7); ctx.stroke(); ctx.lineWidth = 1; } break;
     case 'node': { const done = ms.seq[o.group + ':done'] || (ms.seq[o.group] || 0) > o.n;
       ctx.fillStyle = done ? '#22d3ee' : '#164e63'; ctx.fillRect(px + 4, py + 4, 24, 24); ctx.fillStyle = '#fff'; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center'; ctx.fillText(o.label ?? '', px + 16, py + 21); break; }
-    case 'thing': if (o.img && typeof drawProp === 'function' && drawProp(ctx, o.img, px, py, t)) break; ctx.fillStyle = o.color || '#6b7280'; ctx.fillRect(px + 4, py + 6, 24, 22); if (o.glyph) { ctx.fillStyle = '#fff'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center'; ctx.fillText(o.glyph, px + 16, py + 22); } break;
+    case 'thing': if (o.lever) {   // spak med synlig stilling (grønn = åpen/tømt)
+        const on = !!ms.sw[o.lever]; ctx.fillStyle = '#374151'; ctx.fillRect(px + 7, py + 18, 18, 11); ctx.strokeStyle = on ? '#22c55e' : '#ef4444'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(px + 16, py + 20); ctx.lineTo(px + (on ? 25 : 7), py + 5); ctx.stroke(); ctx.lineWidth = 1;
+        if (o.glyph) { ctx.fillStyle = '#fff'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center'; ctx.fillText(o.glyph, px + 16, py + 28); }
+        break;
+      }
+      if (o.img && typeof drawProp === 'function' && drawProp(ctx, o.img, px, py, t)) break; ctx.fillStyle = o.color || '#6b7280'; ctx.fillRect(px + 4, py + 6, 24, 22); if (o.glyph) { ctx.fillStyle = '#fff'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center'; ctx.fillText(o.glyph, px + 16, py + 22); } break;
   }
 }
 

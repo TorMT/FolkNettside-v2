@@ -72,6 +72,34 @@ E.barsling = async G => {
   await G.say('Du fikk Studentbevis! (Studentbeviset ligger i menyen.)');
 };
 
+// Hav-prøven: tre sluser i serie. Tømmes sluse n, renner vannet inn i sluse n+1 (som fylles igjen).
+// Riktig rekkefølge er derfor 1, 2, 3. Hjulet fyller alt på nytt hvis du har gått deg vill.
+const pling = id => { if (typeof Sound !== 'undefined') Sound.sfx(id); };
+const bassengTekst = sw => [1, 2, 3].map(n => `Sluse ${n}: ${sw['tom' + n] ? 'tom' : 'full'}`).join(' · ');
+E.basseng_spak = async (G, o) => {
+  const sw = mapState('havbasseng').sw, n = o.n;
+  if (sw['tom' + n]) return G.say(`Sluse ${n} er allerede tom. ${bassengTekst(sw)}`);
+  sw['tom' + n] = true; pling('menu');
+  let txt = `Klunk! Sluse ${n} tømmes`;
+  if (n < 3 && sw['tom' + (n + 1)]) { sw['tom' + (n + 1)] = false; txt += `, og vannet renner inn i sluse ${n + 1} igjen`; }
+  else if (n < 3) txt += `. Vannet renner over i sluse ${n + 1}, som allerede er full`;
+  else txt += ' rett ut i fjorden';
+  await G.say(txt + '.'); await G.say(bassengTekst(sw));
+  if (sw.tom1 && sw.tom2 && sw.tom3) { pling('confirm'); await G.say('Alle slusene er tomme. Modellskipet glir fram, og veien til prøvelederen er åpen!'); }
+  if (typeof game !== 'undefined' && game.autosave) game.autosave();
+};
+E.basseng_fyll = async G => {
+  const sw = mapState('havbasseng').sw;
+  if (!(sw.tom1 || sw.tom2 || sw.tom3)) return G.say('Alle slusene er allerede fulle.');
+  if (!await G.yes('Vil du fylle alle slusene og begynne på nytt?')) return;
+  sw.tom1 = sw.tom2 = sw.tom3 = false; pling('cancel'); await G.say('Hjulet knirker. Alle slusene fylles opp igjen.'); if (typeof game !== 'undefined' && game.autosave) game.autosave();
+};
+E.hc_ventil = async (G, o) => {
+  const sw = mapState('hc_lab').sw; sw[o.group] = !sw[o.group]; pling('menu');
+  await G.say(`Ventil ${o.label}: ${sw[o.group] ? 'åpen' : 'stengt'}.`);
+  if (sw.v0 && !sw.v1 && sw.v2) { pling('confirm'); await G.say('Alle tre lampene over reaktordøra viser riktig. Døra glir opp!'); }
+  if (typeof game !== 'undefined' && game.autosave) game.autosave();
+};
 E.havbasseng_hendelse = async G => {
   if (G.flag('starter_chosen')) return;
   if (!G.flag('barsling_complete')) { await G.scene(SCENES.prolog_barsling); G.set('barsling_complete'); G.give('studentbevis'); }
