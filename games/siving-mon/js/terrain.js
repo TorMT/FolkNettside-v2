@@ -589,7 +589,20 @@ function drawOverhead(ctx, m, camX, camY, t) {
 }
 
 // ---------- Egentegnet pynt (tegnes i stedet for et flisbilde) ----------
+// Ferdigtegnede PNG-props fra V8-pakken. scale: pikselstørrelse (2 = samme som figurene). Ankeret er nederst til venstre i ruta.
+const PNG_PROPS = {
+  v8_campervan: { src: 'assets/props/v8_campervan.png', w: 96, h: 64, frames: 1, scale: 2 },
+  v8_dinner: { src: 'assets/props/v8_dinner.png', w: 32, h: 32, frames: 4, ms: 220, scale: 1 },
+};
 function drawProp(ctx, name, px, py, t) {
+  if (name === 'none') return true;                         // usynlig, solid del av et større objekt
+  const P = PNG_PROPS[name];
+  if (P) {
+    const f = P.frames > 1 ? Math.floor((t || 0) * 1000 / P.ms) % P.frames : 0, dh = P.h * P.scale;
+    ctx.imageSmoothingEnabled = false;
+    if (typeof blit === 'function') blit(ctx, P.src, f * P.w, 0, P.w, P.h, px, py + 32 - dh, P.w * P.scale, dh);
+    return true;
+  }
   const F = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(px + x, py + y, w, h); };
   const shadow = (w = 24) => { ctx.fillStyle = 'rgba(15,23,42,0.22)'; ctx.beginPath(); ctx.ellipse(px + 16, py + 28, w / 2, 4, 0, 0, 7); ctx.fill(); };
   switch (name) {

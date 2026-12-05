@@ -41,6 +41,7 @@ const game = {
     if (Array.isArray(save.skins)) save.unlockedSkins = [...new Set([...save.unlockedSkins, ...save.skins])]; // referansefeltet i V6
     save.unlockedSkins = save.unlockedSkins.filter(k => SKINS[k]);
     if (!SKINS[save.skinId]) save.skinId = 'standard';
+    if (typeof v8Normalize === 'function') v8Normalize(save);
     for (const k of Object.keys(save.held)) if (!HELD[k] || !(save.held[k] > 0)) delete save.held[k];
     for (const id of Object.keys(save.maps)) {
       const ms = save.maps[id] = obj(save.maps[id]);
@@ -106,7 +107,7 @@ const game = {
   },
   mergeFromServer(server) {
     if (!server || server.v !== SAVE_VERSION) return [];
-    const local = new Set([...this.save.party, ...this.save.box].map(m => m.uid));
+    const local = new Set([...this.save.party, ...this.save.box, ...((this.save.daycare && this.save.daycare.slots) || []).map(sl => sl.mon)].map(m => m.uid));   // monstre i campervanen er også dine
     const received = [...(server.party || []), ...(server.box || [])].filter(m => !local.has(m.uid)).map(m => migrateMon(m, server.rules)).filter(Boolean);
     for (const m of received) this.addMon(m, true);
     if (server.rules === RULES_VERSION) for (const k of ['seen', 'caught']) this.save.dex[k] = [...new Set([...this.save.dex[k], ...(server.dex?.[k] || [])])];
@@ -418,6 +419,7 @@ function loop(now) {
     const fv = followerView();
     if (fv && a && p < 1 && follower.prev) { fv.ox = (follower.prev[0] - fv.x) * (1 - p) * TILE; fv.oy = (follower.prev[1] - fv.y) * (1 - p) * TILE; }
     idleNpcs(curMap(), now);
+    if (typeof v8Tick === 'function') v8Tick();
     drawWorld(wctx, curMap(), { x: game.save.x, y: game.save.y, ox, oy, dir: game.save.dir, color: game.save.color,  skinId: game.save.skinId, lvl: game.save.lvl || 0, follower: fv, moving: (a && p < 1) || (now - game.lastStep < STEP_MS + 40 && game.held.size > 0), cycling: !!game.save.cycling });
   } else { wctx.fillStyle = '#0c4a6e'; wctx.fillRect(0, 0, canvas.width, canvas.height); }
   requestAnimationFrame(loop);
@@ -454,6 +456,7 @@ async function step(dir) {
   game.anim = { dx, dy, t0: performance.now(), dur: s.cycling ? BIKE_MS : (Settings.cfg.autoRun ? !game.run : game.run) ? RUN_MS : STEP_MS };   // glidende steg (tegnes i loop)
   s.x = nx; s.y = ny;
   if (s.skinId === 'tisk' || s.tiskProgress) tiskStep(from, [nx, ny]);
+  if (typeof daycareStep === 'function') daycareStep();   // pensjonatet i campervanen: 1 XP per ekte steg
   followerStep(from, dir);
   const o = objAt(m, nx, ny);
   if (o && o.type === 'warp') { game.held.clear(); await withBusy(() => doWarp(o)); return; }
@@ -465,7 +468,7 @@ async function step(dir) {
   }
   const reg = regionAt(m, nx, ny);
   if (reg && !s.visited.includes(reg)) s.visited.push(reg);
-  if (reg !== game.lastRegion) { const first = game.lastRegion === undefined; game.lastRegion = reg; Sound.area(); showArea(reg); if (!first) { await maybeRandomEvent(reg); if (UI.active) return; } }
+  if (reg !== game.lastRegion) { if (typeof npcAwayReset === 'function') npcAwayReset(); const first = game.lastRegion === undefined; game.lastRegion = reg; Sound.area(); showArea(reg); if (!first) { await maybeRandomEvent(reg); if (UI.active) return; } }
   const seen = spottedBy(m, nx, ny);
   if (seen) {
     game.held.clear();
@@ -507,6 +510,7 @@ async function warpTo(map, x, y, dir) {
   s.map = map; s.x = x; s.y = y; s.dir = dir || s.dir; s.lvl = tileAt(getMap(map), x, y) === 'h' ? 1 : 0;   // dør på et platå: du står oppe
   resetTisk();
   followerReset();
+  if (typeof npcAwayReset === 'function') npcAwayReset();
   game.anim = null;
   const m = getMap(map);
   followerVisit(map);

@@ -1266,6 +1266,22 @@ addAfterStretch(OW, m => {
     m.npc(e + 1, y0 + 13, { trainer: 'tyholt_piknik', dir: 'right', color: '#db2777' });
     I(e + 7, y0 + 3, 'kaffe', 'ty_1'); I(e, y0 + 16, 'monkapsel', 'ty_2');
     m.item(e + 7, y0 + 16, { item: 'fender', flag: 'fender_3', cond: has('fender_started') });
+    // V8: en liten campingplass i skogkanten øst for jordet – Mars og Lille i campervanen (pensjonat og magisk god middag)
+    { const cx = x0 + w - 1, cy = y0 + 4;                          // lysning 8 × 7 ruter, inngang fra jordet
+      for (let y = cy; y < cy + 7; y++) for (let x = cx; x < cx + 8; x++) if (x < m.w) m.tiles[y][x] = 'g';
+      for (let y = cy + 3; y < cy + 6; y++) m.tiles[y][cx - 1] = 'g';
+      m.deco(cx + 1, cy + 3, 'v8_campervan');                      // bilen er 6 × 4 ruter; de to nederste radene er solide
+      for (let i = 0; i < 6; i++) for (let j = 2; j < 4; j++) if (i || j !== 3) m.deco(cx + 1 + i, cy + j, 'none');
+      m.thing(cx + 3, cy + 5, { talk: 'camper', img: 'v8_dinner' });
+      m.npc(cx + 2, cy + 5, { talk: 'camper', dir: 'down', walker: 'camper_mars', color: '#3f6f5a' });
+      m.npc(cx + 4, cy + 5, { talk: 'camper', dir: 'down', walker: 'camper_lille', color: '#b7793f' });
+      D([[cx + 7, cy + 6, 'birch'], [cx, cy + 6, 'flowerbed']]);
+      m.sign(cx, cy + 2, 'CAMPINGPLASS. Magisk god middag hver dag. Monsterpass: spør i vognen.');
+    }
+  }
+  // V8: den mystiske TISK-rekruttereren står like ved Tyholttårnet, utenfor ringen rundt tårnet
+  { const [, x0, y0] = R('tyholt');
+    m.npc(x0 + 8, y0 + 7, { talk: 'tisk_rekrutterer', dir: 'left', walker: 'tisk_rekrutterer', color: '#1e3a8a' });
   }
   // Gløshaugen: campuspark i vest, plenen ved Stripa
   { const [, x0, y0, w, h] = R('glos'), a = col(46), b = row(71);

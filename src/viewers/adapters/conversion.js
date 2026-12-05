@@ -1,4 +1,4 @@
-import {extension,escapeHTML} from "../utils.js?v=1d8e0feef64120080e622d933e2dc9d65e7fb7de";
+import {extension,escapeHTML} from "../utils.js?v=aa3f59a0c92fa5b6dd1a378ddf4f407bb08bd3cf";
 export const formatGuidance=ext=>{
  const e=String(ext).toLowerCase();
  if(["step","stp","iges","igs","sat","x_t","x_b","sldprt","sldasm","ipt","iam","catpart","catproduct","fbm","blend","skp","dwg","dxf"].includes(e))
