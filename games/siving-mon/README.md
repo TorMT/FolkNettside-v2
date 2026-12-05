@@ -50,8 +50,10 @@ NTH-Titan lv 78, Hall of Fame, rulletekst) og til slutt Eksamenshuset på Sluppe
 karakter A–E). Postgame: Masteroppgaven (legendariske), Kontinuasjonssesongen (rematch lv 75–90), Bedriftsligaen
 (lv 85–100), Titanens prøve og Samfundet-cupen.
 
-Feltangrep krever medaljen **og** et monster av riktig type i laget; de bruker ingen angrepsplass. Testene sjekker
-at hver type kan fanges før hinderet den trengs for.
+Feltangrep krever medaljen, feltmanualen **og** et kompatibelt monster i laget som har lært angrepet blant de fire aktive
+(se «Feltmanualer» under; PP 0 og besvimt bruker er lov). Testene sjekker at hver type kan fanges før hinderet den trengs for.
+Hvis laget endres slik at du står fast (f.eks. på vannet uten Fremdrift), vises «Tilbake til trygt sted» i menyen
+(`js/safety.js`): tilbake til siste RAPIDO/hybel, uten helbredelse. Bussen og Overstyring omgår aldri regionlåsene.
 
 ## Legge til innhold
 
