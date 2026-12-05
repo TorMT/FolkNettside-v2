@@ -408,7 +408,10 @@ async function loadGame(choice) {
     await withBusy(() => runEvent('prolog_start'));
   } else {
     if (typeof v10FixPosition === 'function') v10FixPosition();
-    syncWorldState(); game.saveLocal();
+    syncWorldState();
+    // V12: står en gammel lagring på en rute der det nå står et nytt møbel, flyttes den til rommets inngang (ingenting annet endres)
+    if (typeof V12 !== 'undefined') try { V12.relocateSave(game.save); } catch (e) { console.warn(e); }
+    game.saveLocal();
     if (Api.token) game.syncServer().catch(e => toast(e.message));
   }
   Settings.adopt(game.save);
