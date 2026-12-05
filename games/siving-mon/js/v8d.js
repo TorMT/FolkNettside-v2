@@ -376,7 +376,7 @@ const V8D_RT = (() => {
       if (caught) { S.periods ||= {}; const p = S.periods[caught.species] ||= []; if (!p.includes(period)) p.push(period); }
       emit('catch', {});
     }
-    if (opts.wild && result === 'win' && opts.team && opts.team[0] && SPECIES[opts.team[0].species]?.name === 'Kantinemåke') S.maaker = (S.maaker || 0) + 1;
+    if (opts.wild && result === 'win' && opts.team && opts.team[0] && opts.team[0].species === ID['Kantinemåke']) S.maaker = (S.maaker || 0) + 1;
     if (opts.trainer === 'liga_rektor' && result === 'win') emit('rector', {});
     if (opts.trainer === 'eksamen' && result === 'win') emit('exam', { participants: b.participants || [] });
     const left = alive(s.party);
