@@ -19,7 +19,7 @@ const game = {
       v: SAVE_VERSION, name, color: '#0f766e',
       map: 'hybel', x: 3, y: 3, dir: 'down', respawn: { map: 'hybel', x: 3, y: 3 },
       party: [], box: [], dex: { seen: [], caught: [] }, bag: {}, money: 0,
-      flags: {}, maps: {}, beaten: [], medals: [], studiepoeng: 0, xp: 0, cv: [], hallOfFame: [],
+      flags: { v10_terrain: true }, maps: {}, beaten: [], medals: [], studiepoeng: 0, xp: 0, cv: [], hallOfFame: [],
       rival: { name: 'Rivalen', starter: null }, starter: null, stats: { wins: 0, losses: 0, pvpWins: 0, catches: 0 },
       playtime: 0, leagueTime: null, sluppenGrade: null, visited: [], created: Date.now(),
       rules: RULES_VERSION, manuals: [],
@@ -400,6 +400,7 @@ async function loadGame(choice) {
     syncWorldState();
     await withBusy(() => runEvent('prolog_start'));
   } else {
+    if (typeof v10FixPosition === 'function') v10FixPosition();
     syncWorldState(); game.saveLocal();
     if (Api.token) game.syncServer().catch(e => toast(e.message));
   }
@@ -620,6 +621,9 @@ async function interact() {
       }
       case 'gate': if (o.text) return UI.say(o.text); return;
     }
+    // V10: små, ikke-blokkerende interaksjonspunkter (skilt, utsikt, infotavler). Etter vanlige objekter, før terrenget.
+    const pt = !o && typeof V10_MAP !== 'undefined' && V10_MAP.pointAt(m, x, y);
+    if (pt) return runEvent(pt.id, pt);
     const ch = tileAt(m, x, y);
     if (WATER.has(ch)) {
       // Vannet reagerer bare når du samhandler med det. Det du kan gjøre her samles i et valg:
