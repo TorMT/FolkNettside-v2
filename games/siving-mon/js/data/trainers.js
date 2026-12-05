@@ -1,9 +1,9 @@
 // Siving-Mon – trenere, bosser, rival og ville monstre.
 // team: [[artsnavn, level, kallenavn?]]. '@rival' = rivalens starterlinje (velger riktig utviklingstrinn selv).
-// before/after: replikker før og etter kamp. medal/place: midtveis (gym). money/reward: valgfri belønning.
+// before/after: replikker før og etter kamp. medal/place: prøve (gym). money/reward: valgfri belønning.
 // Navnet vises som «<name> utfordrer deg til kamp!» – skriv det som en rolle, ikke et personnavn.
 
-// Felter: name, team [[art, level, kallenavn?]], boss, medal/place (midtveis), reward {gjenstand: antall}, money,
+// Felter: name, team [[art, level, kallenavn?]], boss, medal/place (prøve), reward {gjenstand: antall}, money,
 // tutorial (tap gir ikke blackout), dlg (dialog-ID i dialogue.js hvis ulik trener-ID),
 // talk (hendelse når man snakker med en slått trener), optional (kampen kan avslås).
 const TRAINERS = {
@@ -135,22 +135,22 @@ const TRAINERS = {
   str_med:      { name: 'Søt medisinstudent', team: [['Garnøgle', 62], ['Smellbong', 63], ['Mykorrhiza', 63]] },
   str_ntnui:    { name: 'NTNUI-entusiast', team: [['Faddermor', 63], ['Tåkelurven', 64]] },
 
-  // ---------- Midtveiser (gymmer, dialog: <by>_trial) ----------
-  gym1: { name: 'Marinprofessoren', medal: 'Havmedaljen', place: 'Havbassengprøven i Mannhullet', boss: true, dlg: 'man_trial',
+  // ---------- Prøver (gymmer, dialog: <by>_trial) ----------
+  gym1: { name: 'Marinprofessoren', medal: 'Havmedaljen', place: 'Hav-prøven i Mannhullet', boss: true, dlg: 'man_trial',
           team: [['Torsko', 10, null, ["sprut", "propell", "fokus", "bitt"]], ['Tanghest', 11, null, ["sprut", "grus", "aksel", "tac_stagger"]], ['Dypglo', 12, null, ["sig_109", "sprut", "skygge", "forstyr"]]] },
-  gym2: { name: 'Reaktormesteren', medal: 'Reaktormedaljen', place: 'Prosesskontroll i HC', boss: true, dlg: 'hc_trial',
+  gym2: { name: 'Reaktormesteren', medal: 'Reaktormedaljen', place: 'Kjemi-prøven i HC', boss: true, dlg: 'hc_trial',
           team: [['Syrling', 16, null, ["sig_206", "gjaering", "spire", "aksel"]], ['Reagentus', 18, null, ["sig_203", "gjaering", "psy_felt", "tac_read"]], ['Katalyx', 20, null, ["sig_204", "gjaering", "psy_felt", "tac_read"]]] },
-  gym3: { name: 'Verkstedmesteren', medal: 'Tannhjulsmedaljen', place: 'Maskinmesterprøven i Smørekoppen', boss: true, dlg: 'sm_trial',
+  gym3: { name: 'Verkstedmesteren', medal: 'Tannhjulsmedaljen', place: 'Stål-prøven i Smørekoppen', boss: true, dlg: 'sm_trial',
           team: [['Smøris', 23, null, ["sig_306", "tac_stal_1", "geohammer", "aksel"]], ['Boltix', 25, null, ["sig_308", "tac_stal_1", "lyn", "fokus"]], ['Tannhjulio', 27, null, ["sig_304", "tac_stal_1", "geohammer", "skjerm"]]] },
-  gym4: { name: 'Kraftmesteren', medal: 'Spenningsmedaljen', place: 'Kraftprøven i Omega', boss: true, dlg: 'omega_trial',
+  gym4: { name: 'Kraftmesteren', medal: 'Spenningsmedaljen', place: 'Strøm-prøven på Omega', boss: true, dlg: 'omega_trial',
           team: [['Kondensatus', 30, null, ["sig_409", "hoyspent", "bolge", "tac_read"]], ['Megaamp', 32, null, ["sig_405", "hoyspent", "bolge", "sig_404"]], ['Volturion', 34, null, ["sig_402", "hoyspent", "bolge", "tac_read"]]] },
-  gym5: { name: 'Bergmesteren', medal: 'Mineralmedaljen', place: 'Bergmannsprøven i Berg', boss: true, dlg: 'berg_trial',
+  gym5: { name: 'Bergmesteren', medal: 'Mineralmedaljen', place: 'Berg-prøven i Berg', boss: true, dlg: 'berg_trial',
           team: [['Kvartsix', 36, null, ["sig_508", "salve", "lyn", "hurtig"]], ['Rørosaurus', 38, null, ["sig_504", "salve", "lyn", "press"]], ['Gruvgolem', 41, null, ["sig_502", "ras", "lyn", "pause"]]] },
-  gym6: { name: 'Byggmesteren', medal: 'Konstruksjonsmedaljen', place: 'Konstruksjonsprøven i Aarhønen', boss: true, dlg: 'aar_trial',
+  gym6: { name: 'Byggmesteren', medal: 'Konstruksjonsmedaljen', place: 'Tre-prøven i Aarhønen', boss: true, dlg: 'aar_trial',
           team: [['Bjørkemor', 43, null, ["sig_606", "stormfall", "salve", "fokus"]], ['Selbugran', 45, null, ["sig_609", "stormfall", "bolge", "press"]], ['Massivtrus', 47, null, ["sig_603", "stormfall", "tannhjul", "foto"]]] },
-  gym7: { name: 'Teorimesteren', medal: 'Nablamedaljen', place: 'Det teoretiske problemet i Nabla', boss: true, dlg: 'nabla_trial',
+  gym7: { name: 'Teorimesteren', medal: 'Nablamedaljen', place: 'Fysikk-prøven i Nabla', boss: true, dlg: 'nabla_trial',
           team: [['Egenvektor', 49, null, ["sig_1207", "psy_singular", "cfd", "tac_read"]], ['Gradientor', 50, null, ["sig_1202", "psy_singular", "protest", "tac_read"]], ['Integralion', 52, null, ["sig_1204", "psy_singular", "salve", "pause"]], ['Gravitonix', 54, null, ["sig_1209", "psy_singular", "salve", "tac_read"]]] },
-  gym8: { name: 'Algoritmemesteren', medal: 'Algoritmemedaljen', place: 'Debugging i Abakus', boss: true, dlg: 'abak_trial',
+  gym8: { name: 'Algoritmemesteren', medal: 'Algoritmemedaljen', place: 'Data-prøven i Abakus', boss: true, dlg: 'abak_trial',
           team: [['Segfaulter', 55, null, ["sig_705", "overflow", "dekonstr", "sig_704"]], ['Mekklakk', 57, null, ["sig_710", "tac_data_3", "tannhjul", "tac_read"]], ['Kompilox', 59, null, ["sig_702", "tac_data_3", "rente", "tac_read"]], ['Kvantorius', 61, null, ["sig_703", "tac_data_3", "psy_bolge", "tac_read"]]] },
 
   // ---------- Siving-ligaen ----------
@@ -195,7 +195,7 @@ const TRAINERS = {
   protest_debatt: { name: 'Protesterende Dragvolling', team: [['Protestkråke', 10], ['Kantinemåke', 10]] },
 };
 
-// Kontinuasjonssesongen: rematch mot midtveisbossene etter ligaen, level 75–90.
+// Kontinuasjonssesongen: rematch mot prøvebossene etter ligaen, level 75–90.
 const REMATCH_LEVEL = { gym1: 75, gym2: 77, gym3: 79, gym4: 81, gym5: 83, gym6: 85, gym7: 87, gym8: 90 };
 // Bedriftsligaen (postgame): level 85–100
 const BEDRIFTSLIGA = [

@@ -30,7 +30,7 @@ const ITEMS = {
   reservedel:   { name: 'Reservedel',       kind: 'quest', info: 'Trengs for å stanse produksjonslinjen i Smørekoppen.' },
   bjelke:       { name: 'Limtrebjelke',     kind: 'quest', info: 'Byggemateriale.' },
   mineral:      { name: 'Sjeldent mineral', kind: 'quest', info: 'Glitrer svakt.' },
-  tannhjul:     { name: 'Tannhjul',         kind: 'quest', info: 'Til drivverket i Maskinmesterprøven.' },
+  tannhjul:     { name: 'Tannhjul',         kind: 'quest', info: 'Til drivverket i Stål-prøven.' },
   kalender:     { name: 'TISK-kalender',    kind: 'quest', info: 'Tåkelurstudentens kalender. Tre møter samtidig.' },
   programark:   { name: 'Programark',       kind: 'quest', info: 'Programmet til Bjørklangen-arrangementet.' },
   blaadress:    { name: 'Ren blådress',     kind: 'quest', info: 'Fremdeles blå.' },
@@ -57,7 +57,7 @@ const SHOPS = {
   glos: [...BASE_STOCK, 'havkapsel', 'feltkapsel', 'formelark'],
 };
 
-// Feltangrep (pakkens V3-regler, HM-prinsippet): midtveisen gir medalje + en gjenbrukbar feltmanual.
+// Feltangrep (pakkens V3-regler, HM-prinsippet): prøven gir medalje + en gjenbrukbar feltmanual.
 // Manualen læres til en kompatibel art (FIELD[key].compatibleSpecies) og må ligge blant de fire aktive angrepene
 // på et monster i laget for å åpne hinderet. Feltbruk koster ikke PP og virker også om monsteret har besvimt.
 const FIELD_MOVES = Object.fromEntries(Object.entries(FIELD).map(([key, f]) => [key, {
@@ -69,7 +69,7 @@ for (const [key, f] of Object.entries(FIELD_MOVES)) ITEMS[f.manualId] = { name: 
 // Sit-kiosken er butikken. DNV og andre bedrifter er sponsorer og stands, ikke helbredelsessentre.
 const RAPIDO = { name: 'RAPIDO', staff: 'RAPIDO-verten' };
 
-// Spillerrang fra studiepoeng (7,5 per midtveis)
+// Spillerrang fra studiepoeng (7,5 per prøve)
 const RANKS = [[0, 'Førstis'], [7.5, 'Ny Mannhullitt'], [15, 'Ingeniørstudent'], [30, 'Viderekommen student'], [45, 'Seniorstudent'], [60, 'Ligakvalifisert']];
 function rankTitle(save) {
   if (save.flags && save.flags.sluppen_cleared) return 'Overlevde Sluppen';

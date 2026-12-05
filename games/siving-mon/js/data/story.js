@@ -14,21 +14,21 @@ function nextGoal() {
   if (!f.barsling_complete) return 'Gå ut av hybelen. Barslingen venter rett utenfor.';
   if (!f.starter_chosen) return 'Gå til Marinteknisk senter ved siden av hybelen. Professoren skal vise dere havbassenget.';
   if (!f.mh_quest_done) return f.mh_quest_started ? 'Finn modellskipet. Båthuset ligger ved Tyholttårnet, øst for Mannhullet.' : 'Snakk med havbassengassistenten i Mannhullet – noe er galt med slepeforsøket.';
-  if (!b(1)) return 'Ta Havbassengprøven i Havbassenget i Mannhullet.';
+  if (!b(1)) return 'Ta Hav-prøven i Havbassenget i Mannhullet.';
   if (!f.hc_quest_done) return 'Lær Fremdrift-manualen til et Hav-monster (Lag → Angrep) og kryss kystruta sørover til HC. Snakk med labsjefen.';
   if (!b(2)) return 'Reaktormesteren venter i Hovedlaboratoriet i HC.';
   if (!f.sm_quest_done) return 'Lær Etsing til et Kjemi-monster og fjern avleiringen sør for HC. Hjelp Smørekoppen i Verkstedhallen.';
-  if (!b(3)) return 'Maskinmesterprøven i Maskinhallen i Smørekoppen.';
+  if (!b(3)) return 'Stål-prøven i Maskinhallen i Smørekoppen.';
   if (!f.om_quest_done) return 'Lær Moment til et Stål-monster og flytt blokkene sør for Smørekoppen. Omega har mistet strømmen – snakk med kontrollromsvakten.';
-  if (!b(4)) return 'Kraftprøven i Gamle Elektro på Omega.';
+  if (!b(4)) return 'Strøm-prøven i Gamle Elektro på Omega.';
   if (!f.be_quest_done) return 'Lær Induksjon (og Lys for gruva) til Strøm-monstre og gå vest for Omega. I Berg er to feltstudenter savnet i gruva.';
-  if (!b(5)) return 'Bergmannsprøven i Bergbygget.';
+  if (!b(5)) return 'Berg-prøven i Bergbygget.';
   if (!f.aar_bridge) return 'Lær Boring til et Berg-monster og gå vest for Berg. Broen i Aarhønen har kollapset – snakk med byggstudenten.';
-  if (!b(6)) return 'Konstruksjonsprøven i Trebyggeriet i Aarhønen.';
+  if (!b(6)) return 'Tre-prøven i Trebyggeriet i Aarhønen.';
   if (!f.na_quest_done) return 'Lær Konstruksjon til et Tre-monster og gå nord for Aarhønen. Forskeren i Nabla har funnet en anomali.';
-  if (!b(7)) return 'Det teoretiske problemet i Realfagbygget i Nabla.';
+  if (!b(7)) return 'Fysikk-prøven i Realfagbygget i Nabla.';
   if (!f.ab_quest_done) return 'Lær Gravitasjon til et Psykisk-monster og gå vest for Nabla. Abakus: snakk med nettverksstudenten om systemfeilen.';
-  if (!b(8)) return 'Debugging i Datasalen i Abakus.';
+  if (!b(8)) return 'Data-prøven i Datasalen i Abakus.';
   if (!f.dragvoll_cleared) return 'Dragvoll: lær Overstyring til et Data-monster, åpne den digitale porten ved biblioteket og stopp Team Dragvoll.';
   if (!f.league_cleared) return 'Gå til Stripa på Gløshaugen og videre til Siving-ligaen i Hovedbygningen.';
   if (!f.sluppen_unlocked) return 'Gå hjem til hybelen. Det har kommet en melding i Studentweb.';
@@ -133,7 +133,7 @@ E.fangsttutorial = async G => {
 };
 
 // =====================================================================
-// MANNHULLET – Det savnede modellskipet + Havbassengprøven
+// MANNHULLET – Det savnede modellskipet + Hav-prøven
 // =====================================================================
 E.mh_assistent = async G => {
   const q = SCENES.man_missing_ship;
@@ -142,7 +142,7 @@ E.mh_assistent = async G => {
     if (!G.has('modellskip')) return G.scene(q.active);
     G.take('modellskip'); G.give('adgangskort');
     await G.scene(q.retur); G.set('mh_quest_done'); G.xp(20); G.cv('Fant modellskipet til slepeforsøket');
-    await G.say('Havbassenget er åpnet. Havbassengprøven venter.');
+    await G.say('Havbassenget er åpnet. Hav-prøven venter.');
     return;
   }
   await G.scene(q.senere);
@@ -184,7 +184,7 @@ E.mbk_leder = async G => {
       [who, canSail ? 'Den ligger et sted ute i sundet mot HC. Se etter bobler! Du kan jo krysse vann med Fremdrift.' : 'Den ligger et sted ute i sundet mot HC. Kom tilbake når et Hav-monster på laget ditt kan Fremdrift, så kan du lete der ute.']]);
     G.set('mbk_started'); return;
   }
-  if (!G.flag('mbk_found')) return G.scene([[who, canSail ? 'Se etter bobler ute i sundet, mellom bryggene og HC.' : 'Du trenger Fremdrift for å komme ut på vannet. Den lærer du etter Havbassengprøven.']]);
+  if (!G.flag('mbk_found')) return G.scene([[who, canSail ? 'Se etter bobler ute i sundet, mellom bryggene og HC.' : 'Du trenger Fremdrift for å komme ut på vannet. Den lærer du etter Hav-prøven.']]);
   G.set('mbk_done'); G.give('monkapsel', 3); G.give('kaffe', 3); G.money(600);
   await G.scene([[who, 'Du fant den! Vi har festet en bøye, så den kan heises opp i morgen. Og synke i overmorgen.'], 'Du fikk 3 Mon-kapsler, 3 kaffe og 600 kr!']);
   G.cv('Fant MBK sin motorbåt (synk nr. 100)'); game.autosave();
@@ -747,7 +747,7 @@ E.rival_moholt = async G => {
 };
 
 // =====================================================================
-// Kartkoblinger: intro til midtveisene, områdeinnganger
+// Kartkoblinger: intro til prøvene, områdeinnganger
 // =====================================================================
 const TRIAL_MAPS = { havbasseng: 'man_trial', hc_lab: 'hc_trial', smor_gym: 'sm_trial', omega_gym: 'omega_trial', berg_gym: 'berg_trial', aar_gym: 'aar_trial', nabla_gym: 'nabla_trial', abakus_gym: 'abak_trial' };
 E.trial_intro = async G => {

@@ -52,7 +52,7 @@ SCENES.prolog_rival = [
 D.rival_prolog = {
   win: [['{rival}', 'Jeg tapte med vilje for å samle data. Ganske gode data, faktisk.']],
   loss: [['{rival}', 'Jeg skal ikke bli høy på meg selv. Bare føre det opp på CV-en.']],
-  after: [['{rival}', 'Vi ses på neste midtveis. Ikke bli hengende etter!']],
+  after: [['{rival}', 'Vi ses på neste prøve. Ikke bli hengende etter!']],
 };
 SCENES.prolog_services = [
   ['Fadder', 'RAPIDO fikser hele laget gratis. Sit-kiosken fikser lommeboka motsatt vei.'],
@@ -417,7 +417,7 @@ SCENES.off_med_4 = [['Offshoreentusiast', 'Jeg fikk sommerjobb! Måtte faktisk s
 // ===================== Stripa =====================
 SCENES.stripa_gate = {
   ok: [['Vakt', 'Åtte medaljer? Og Dragvoll-saken er ferdig? Da er du kvalifisert.'], ['Vakt', 'Stripa er full av stands. Du må ikke gi fra deg e-postadressen for å komme videre.']],
-  laast: [['Vakt', 'Du har {badges} av åtte medaljer. Ligaen venter til alle midtveisene og Dragvoll-oppdraget er fullført.']],
+  laast: [['Vakt', 'Du har {badges} av åtte medaljer. Ligaen venter til alle prøvene og Dragvoll-oppdraget er fullført.']],
 };
 D.str_merch = { pre_battle: ['Jeg skulle på én forelesning. Nå eier jeg 14 penner og en flaske.'], win: ['Du kan få en penn. Jeg har flere.'], repeat: ['Jeg har blitt medlem i to nyhetsbrev.'] };
 D.str_project = { pre_battle: ['Vil du bli med på et spennende prosjekt? Det tar bare noen timer i uka.'], win: ['Noen timer, avhengig av definisjon.'], repeat: ['Vi trenger fortsatt en som kan dokumentasjon.'] };
@@ -537,7 +537,7 @@ const SYS = {
   superEff: 'Det var svært effektivt!', notEff: 'Det var ikke særlig effektivt.',
   caught: '{mon} ble registrert i Siving-dex!', broke: 'Kapselen åpnet seg. Monsteret brøt seg fri.',
   evolve: 'Vent litt. {mon} er i ferd med å utvikle seg!',
-  noMedal: 'Du har ikke bestått midtveisen som kreves her.', noMon: 'Du trenger et kompatibelt monster i laget for å bruke {fieldMove}.',
+  noMedal: 'Du har ikke bestått prøven som kreves her.', noMon: 'Du trenger et kompatibelt monster i laget for å bruke {fieldMove}.',
   genericLoss: 'Godt forsøk. RAPIDO kan hjelpe deg med laget.', alreadyRewarded: 'Du har allerede fått belønningen. Godt jobbet!',
   field: { seile: '{mon} setter kursen over vannet.', etsing: '{mon} fjerner den markerte barrieren.', moment: '{mon} flytter blokka.', motorsag: '{mon} kapper treet.', lys: '{mon} lyser opp mørket.', induksjon: 'Panelet våkner til liv.', sprenge: 'En skjult passasje åpner seg.', konstruksjon: 'Gangveien er reparert.', gravitasjon: 'Plattformen endrer retning.', overstyring: 'Den digitale låsen åpnes.' },
 };

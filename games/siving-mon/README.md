@@ -145,9 +145,9 @@ konstruksjon med generert fasade) og egentegnet pynt i `drawProp` (malmvogn, kaj
 Mannhullet er startbyen. Etter starteren ber havbassengassistenten deg spørre folk på havna: fyrvokteren, fiskeren og
 matrosen gir hvert sitt spor (`mh_spor_*` i story.js) som peker mot Båthuset ved Tyholttårnet. Seilforeningen har et
 sideoppdrag (tre fendere i Mannhullet og på Tyholt-jordet). Tyholt-jordet øst for tårnet er et åpent jorde med høyt
-gress, to lette trenere og ting å finne. Havbassenget er merket «Midtveis 1» (alle midtveisbygg har slik etikett).
+gress, to lette trenere og ting å finne. Havbassenget er merket «Hav-prøven» (alle prøvebygg har slik etikett).
 Veien fra Moholt til Dragvoll er stengt med en digital bom (`X`, krever Overstyring) til etter Abakus.
-Sideområdene åpner seg etter antall midtveiser (`REGION_LOCK` i game.js): Moholt 1, Solsiden og Bakklandet 2,
+Sideområdene åpner seg etter antall prøver (`REGION_LOCK` i game.js): Moholt 1, Solsiden og Bakklandet 2,
 St. Olavs, Samfundet, Nidaros og Låven 3, Gløshaugen 6. Gym-linjen sperres av feltangrepene. Sideoppdraget med MBK
 (`mbk_leder`/`mbk_vrak`): motorbåten har sunket for hundrede gang og ligger i sundet mellom Mannhullet og HC, så du
 trenger Fremdrift for å finne den (se etter boblene).

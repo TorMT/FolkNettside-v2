@@ -207,7 +207,7 @@ function regionAt(m, x, y) {
   const r = OW_REGIONS.find(([, rx, ry, w, h]) => x >= rx && x < rx + w && y >= ry && y < ry + h);
   return r ? r[0] : null;
 }
-// Sideområder åpner seg først når du har bestått nok midtveiser, så du ikke kommer lenger enn historien er kommet.
+// Sideområder åpner seg først når du har bestått nok prøver, så du ikke kommer lenger enn historien er kommet.
 // (Selve gym-linjen er sperret av feltangrepene: Fremdrift, Etsing, Moment ...)
 const REGION_LOCK = {
   moholt: [1, 'En gjeng fadderbarn sperrer stien'], solsiden: [2, 'Havnevakten på Solsiden vinker deg tilbake'], bakklandet: [2, 'En sykkelbud stopper deg ved brua'],
@@ -219,8 +219,8 @@ function regionLock(m, x, y) {
   const r = regionAt(m, x, y), lock = REGION_LOCK[r], s = game.save;
   if (!lock || s.medals.length >= lock[0] || regionAt(m, s.x, s.y) === r) return null;   // aldri stengt inne i et område du allerede står i
   const next = TRAINERS['gym' + (s.medals.length + 1)];
-  return `${lock[1]}: «Her slipper du inn når du har bestått ${lock[0]} midtveis${lock[0] > 1 ? 'er' : ''}. Du har ${s.medals.length}.» ` +
-    (next ? `Neste midtveis: ${next.place}. (Spør fadderen eller se i studentbeviset hvis du står fast.)` : '');
+  return `${lock[1]}: «Her slipper du inn når du har bestått ${lock[0]} prøve${lock[0] > 1 ? 'r' : ''}. Du har ${s.medals.length}.» ` +
+    (next ? `Neste prøve: ${next.place}. (Spør fadderen eller se i studentbeviset hvis du står fast.)` : '');
 }
 async function maybeRandomEvent(region) {
   const s = game.save, f = s.flags;
@@ -1013,14 +1013,14 @@ function profilePanel() {
       ${s.dex.seen.length} sett · ${s.dex.caught.length} fanget · ${legends} legendariske · spilletid ${fmtTime(s.playtime)}
       ${s.sluppenGrade ? `<br>Sluppen: karakter <b>${s.sluppenGrade}</b>` : ''}</div>
       <h3>Linjemedaljer (${s.medals.length}/8)</h3>` +
-      (s.medals.length ? '<ul>' + s.medals.map(g => `<li>${esc(TRAINERS[g].medal)} <small class="muted">${esc(TRAINERS[g].place)}</small></li>`).join('') + '</ul>' : '<p class="muted">Ingen ennå. Første midtveis er Havbassengprøven i Mannhullet.</p>') +
+      (s.medals.length ? '<ul>' + s.medals.map(g => `<li>${esc(TRAINERS[g].medal)} <small class="muted">${esc(TRAINERS[g].place)}</small></li>`).join('') + '</ul>' : '<p class="muted">Ingen ennå. Første prøve er Hav-prøven i Mannhullet.</p>') +
       '<h3>Feltangrep</h3>' + Object.entries(FIELD_MOVES).map(([id, f]) => {
         const has = s.medals.includes(f.medal), user = fieldUser(id), r = fieldCheck(id);
         const why = user ? 'Klar – ' + esc(monName(user)) : !has ? 'Krever ' + esc(TRAINERS[f.medal].medal)
           : r.reason === 'species' ? `Ingen i laget kan lære den (${f.types.map(t => TYPES[t].name).join('/')})` : 'Lær den til et monster (Lag → Angrep)';
         return `<div class="item"><div><b>${esc(f.name)}</b> ${typeBadges(f.types)}<br><small class="muted">${esc(f.info)} ${why}</small></div></div>`;
       }).join('') +
-      '<h3>CV</h3>' + (s.cv.length ? '<ul>' + s.cv.map(c => `<li>${esc(c)}</li>`).join('') + '</ul>' : '<p class="muted">Tom. Internships, verv og midtveiser havner her.</p>') +
+      '<h3>CV</h3>' + (s.cv.length ? '<ul>' + s.cv.map(c => `<li>${esc(c)}</li>`).join('') + '</ul>' : '<p class="muted">Tom. Internships, verv og prøver havner her.</p>') +
       (s.hallOfFame.length ? '<h3>Hall of Fame</h3>' + s.hallOfFame.map(h => `<p><small>${new Date(h.date).toLocaleDateString('no')} – ${esc(h.title)}</small><br>${h.team.map(t => esc(t)).join(', ')}</p>`).join('') : '');
   });
 }
