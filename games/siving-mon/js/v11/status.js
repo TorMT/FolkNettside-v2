@@ -3,7 +3,7 @@
 // Ingen arts- eller angreps-ID endres; angrepet læres bare ved level-opp eller på RAPIDO, aldri automatisk.
 (() => {
   STATUS.sleep = { name: 'sover', short: 'SØV', color: '#94a3b8' };
-  MOVES.v11_nattforelesning = { name: 'Nattforelesning', type: 'PSYKISK', power: 0, acc: 80, pp: 10, category: 'status', priority: 0, target: 'enemy',
+  MOVES.v11_nattforelesning = { id: 'v11_nattforelesning', name: 'Nattforelesning', type: 'PSYKISK', power: 0, acc: 80, pp: 10, category: 'status', priority: 0, target: 'enemy',
     critRate: 0, effect: { kind: 'status', value: 'sleep', chance: 1 }, description: 'Får motstanderen til å sovne i to handlingsmuligheter.' };
   for (const [id, lvl] of [[901, 22], [903, 25], [905, 20], [1201, 23]]) {
     const sp = SPECIES[id];

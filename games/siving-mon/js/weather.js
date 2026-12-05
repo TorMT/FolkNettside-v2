@@ -43,7 +43,7 @@ function maybeFetchWeather(now) {
   }).catch(() => { weatherNext = now + 5 * 60 * 1000; });
 }
 function weatherLabel(w = currentWeather()) {
-  const t = w.source === 'met' ? `MET-varsel${w.asOf ? ' ' + new Date(w.asOf).toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Oslo' }) : ''}` : 'simulert';
+  const t = w.source === 'utvikler' ? 'utvikler' : w.source === 'met' ? `MET-varsel${w.asOf ? ' ' + new Date(w.asOf).toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Oslo' }) : ''}` : 'simulert';
   return `${WEATHER_ICON[w.kind] || ''} ${WEATHER_NAMES[w.kind] || w.kind} · ${w.period === 'night' ? 'natt' : 'dag'} (${t})`;
 }
 // Vilkåret for en vær-/tidsart (null = alltid)
