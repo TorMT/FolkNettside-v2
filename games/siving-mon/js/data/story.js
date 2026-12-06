@@ -79,10 +79,10 @@ E.havbasseng_hendelse = async G => {
   await G.scene(SCENES.prolog_basin);
   let pick;
   while (true) {
-    const i = await G.choose('Tre kapsler står på benken. Hvilken velger du?', STARTERS.map(n => `${n} (${SPECIES[ID[n]].types.map(t => TYPES[t].name).join('/')})`));
+    const i = await G.choose('Tre kapsler står på benken. Hvilken velger du?', STARTERS.map(n => `${SPECIES[ID[n]].name} (${SPECIES[ID[n]].types.map(t => TYPES[t].name).join('/')})`));
     pick = STARTERS[i];
     await G.scene([['Professoren', SCENES.prolog_starter[pick]]]);
-    if (await G.yes(`Vil du ha ${pick}?`)) break;
+    if (await G.yes(`Vil du ha ${SPECIES[ID[pick]].name}?`)) break;
   }
   s.starter = ID[pick]; s.rival.starter = pick;
   const mon = createMon(ID[pick], 5, s.name);
@@ -357,7 +357,7 @@ E.fossilforsker = async G => {
   G.take(fossils[i]);
   game.addMon(createMon(ID[it.species], 25, S_().name));
   G.set('fossil_revived');
-  await G.scene([...q.etter, `Du fikk ${it.species}!`]);
+  await G.scene([...q.etter, `Du fikk ${SPECIES[ID[it.species]].name}!`]);
 };
 E.chemie_gp = G => G.scene([['Chemie Grand Prix-entusiast', 'Vi har et kjøretøy. Det er fortsatt uklart hvor fort og hvor lenge.'], ['Chemie Grand Prix-entusiast', 'Neste iterasjon får bedre hjul.']]);
 E.side_blue_suit = async G => {
