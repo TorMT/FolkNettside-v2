@@ -9645,6 +9645,169 @@
           "description": "Originalfiler på NTNU",
           "resources": [
             {
+              "folders": [],
+              "kind": "PDF",
+              "label": "Dynamikk formelark Rekdal rettet",
+              "modified": 0,
+              "name": "Dynamikk_formelark_Rekdal_rettet.pdf",
+              "path": "/semestre/5/Marin-Dynamikk/filer/Dynamikk_formelark_Rekdal_rettet.pdf",
+              "relativePath": "filer/Dynamikk_formelark_Rekdal_rettet.pdf",
+              "section": "filer",
+              "size": 0,
+              "source": "ntnu",
+              "url": "https://tormt.folk.ntnu.no/semestre/5/Marin-Dynamikk/filer/Dynamikk_formelark_Rekdal_rettet.pdf"
+            },
+            {
+              "folders": [
+                "EksamensØving"
+              ],
+              "kind": "PDF",
+              "label": "E22",
+              "modified": 0,
+              "name": "E22.pdf",
+              "path": "/semestre/5/Marin-Dynamikk/filer/Eksamens%C3%98ving/E22.pdf",
+              "relativePath": "filer/EksamensØving/E22.pdf",
+              "section": "filer",
+              "size": 0,
+              "source": "ntnu",
+              "url": "https://tormt.folk.ntnu.no/semestre/5/Marin-Dynamikk/filer/Eksamens%C3%98ving/E22.pdf"
+            },
+            {
+              "folders": [
+                "EksamensØving"
+              ],
+              "kind": "PDF",
+              "label": "E23",
+              "modified": 0,
+              "name": "E23.pdf",
+              "path": "/semestre/5/Marin-Dynamikk/filer/Eksamens%C3%98ving/E23.pdf",
+              "relativePath": "filer/EksamensØving/E23.pdf",
+              "section": "filer",
+              "size": 0,
+              "source": "ntnu",
+              "url": "https://tormt.folk.ntnu.no/semestre/5/Marin-Dynamikk/filer/Eksamens%C3%98ving/E23.pdf"
+            },
+            {
+              "folders": [
+                "EksamensØving"
+              ],
+              "kind": "PDF",
+              "label": "E24",
+              "modified": 0,
+              "name": "E24.pdf",
+              "path": "/semestre/5/Marin-Dynamikk/filer/Eksamens%C3%98ving/E24.pdf",
+              "relativePath": "filer/EksamensØving/E24.pdf",
+              "section": "filer",
+              "size": 0,
+              "source": "ntnu",
+              "url": "https://tormt.folk.ntnu.no/semestre/5/Marin-Dynamikk/filer/Eksamens%C3%98ving/E24.pdf"
+            },
+            {
+              "folders": [
+                "EksamensØving"
+              ],
+              "kind": "PDF",
+              "label": "E25",
+              "modified": 0,
+              "name": "E25.pdf",
+              "path": "/semestre/5/Marin-Dynamikk/filer/Eksamens%C3%98ving/E25.pdf",
+              "relativePath": "filer/EksamensØving/E25.pdf",
+              "section": "filer",
+              "size": 0,
+              "source": "ntnu",
+              "url": "https://tormt.folk.ntnu.no/semestre/5/Marin-Dynamikk/filer/Eksamens%C3%98ving/E25.pdf"
+            },
+            {
+              "folders": [
+                "EksamensØving"
+              ],
+              "kind": "PDF",
+              "label": "Eksamen2025",
+              "modified": 0,
+              "name": "Eksamen2025.pdf",
+              "path": "/semestre/5/Marin-Dynamikk/filer/Eksamens%C3%98ving/Eksamen2025.pdf",
+              "relativePath": "filer/EksamensØving/Eksamen2025.pdf",
+              "section": "filer",
+              "size": 0,
+              "source": "ntnu",
+              "url": "https://tormt.folk.ntnu.no/semestre/5/Marin-Dynamikk/filer/Eksamens%C3%98ving/Eksamen2025.pdf"
+            },
+            {
+              "folders": [
+                "EksamensØving"
+              ],
+              "kind": "PDF",
+              "label": "Eksamen21",
+              "modified": 0,
+              "name": "Eksamen21.pdf",
+              "path": "/semestre/5/Marin-Dynamikk/filer/Eksamens%C3%98ving/Eksamen21.pdf",
+              "relativePath": "filer/EksamensØving/Eksamen21.pdf",
+              "section": "filer",
+              "size": 0,
+              "source": "ntnu",
+              "url": "https://tormt.folk.ntnu.no/semestre/5/Marin-Dynamikk/filer/Eksamens%C3%98ving/Eksamen21.pdf"
+            },
+            {
+              "folders": [
+                "EksamensØving"
+              ],
+              "kind": "PDF",
+              "label": "eksamen22",
+              "modified": 0,
+              "name": "eksamen22.pdf",
+              "path": "/semestre/5/Marin-Dynamikk/filer/Eksamens%C3%98ving/eksamen22.pdf",
+              "relativePath": "filer/EksamensØving/eksamen22.pdf",
+              "section": "filer",
+              "size": 0,
+              "source": "ntnu",
+              "url": "https://tormt.folk.ntnu.no/semestre/5/Marin-Dynamikk/filer/Eksamens%C3%98ving/eksamen22.pdf"
+            },
+            {
+              "folders": [
+                "EksamensØving"
+              ],
+              "kind": "PDF",
+              "label": "Eksamen23",
+              "modified": 0,
+              "name": "Eksamen23.pdf",
+              "path": "/semestre/5/Marin-Dynamikk/filer/Eksamens%C3%98ving/Eksamen23.pdf",
+              "relativePath": "filer/EksamensØving/Eksamen23.pdf",
+              "section": "filer",
+              "size": 0,
+              "source": "ntnu",
+              "url": "https://tormt.folk.ntnu.no/semestre/5/Marin-Dynamikk/filer/Eksamens%C3%98ving/Eksamen23.pdf"
+            },
+            {
+              "folders": [
+                "EksamensØving"
+              ],
+              "kind": "PDF",
+              "label": "Eksamen24",
+              "modified": 0,
+              "name": "Eksamen24.pdf",
+              "path": "/semestre/5/Marin-Dynamikk/filer/Eksamens%C3%98ving/Eksamen24.pdf",
+              "relativePath": "filer/EksamensØving/Eksamen24.pdf",
+              "section": "filer",
+              "size": 0,
+              "source": "ntnu",
+              "url": "https://tormt.folk.ntnu.no/semestre/5/Marin-Dynamikk/filer/Eksamens%C3%98ving/Eksamen24.pdf"
+            },
+            {
+              "folders": [
+                "EksamensØving"
+              ],
+              "kind": "PDF",
+              "label": "EksamenH2019",
+              "modified": 0,
+              "name": "EksamenH2019.pdf",
+              "path": "/semestre/5/Marin-Dynamikk/filer/Eksamens%C3%98ving/EksamenH2019.pdf",
+              "relativePath": "filer/EksamensØving/EksamenH2019.pdf",
+              "section": "filer",
+              "size": 0,
+              "source": "ntnu",
+              "url": "https://tormt.folk.ntnu.no/semestre/5/Marin-Dynamikk/filer/Eksamens%C3%98ving/EksamenH2019.pdf"
+            },
+            {
               "folders": [
                 "Øving1"
               ],
@@ -10220,6 +10383,32 @@
               "url": "https://tormt.folk.ntnu.no/semestre/5/marin-machinery-design-and-condition-monitoring/filer/Lecture5.pdf"
             },
             {
+              "folders": [],
+              "kind": "PDF",
+              "label": "Lecture7",
+              "modified": 0,
+              "name": "Lecture7.pdf",
+              "path": "/semestre/5/marin-machinery-design-and-condition-monitoring/filer/Lecture7.pdf",
+              "relativePath": "filer/Lecture7.pdf",
+              "section": "filer",
+              "size": 0,
+              "source": "ntnu",
+              "url": "https://tormt.folk.ntnu.no/semestre/5/marin-machinery-design-and-condition-monitoring/filer/Lecture7.pdf"
+            },
+            {
+              "folders": [],
+              "kind": "PDF",
+              "label": "Lecture8",
+              "modified": 0,
+              "name": "Lecture8.pdf",
+              "path": "/semestre/5/marin-machinery-design-and-condition-monitoring/filer/Lecture8.pdf",
+              "relativePath": "filer/Lecture8.pdf",
+              "section": "filer",
+              "size": 0,
+              "source": "ntnu",
+              "url": "https://tormt.folk.ntnu.no/semestre/5/marin-machinery-design-and-condition-monitoring/filer/Lecture8.pdf"
+            },
+            {
               "folders": [
                 "PitchSystem"
               ],
@@ -10547,6 +10736,51 @@
           "code": "marin-teknikk-4-propulsjon",
           "description": "Originalfiler på NTNU",
           "resources": [
+            {
+              "folders": [
+                "EksamensØving"
+              ],
+              "kind": "PDF",
+              "label": "23Eksamen",
+              "modified": 0,
+              "name": "23Eksamen.pdf",
+              "path": "/semestre/5/marin-teknikk-4-propulsjon/filer/Eksamens%C3%98ving/23Eksamen.pdf",
+              "relativePath": "filer/EksamensØving/23Eksamen.pdf",
+              "section": "filer",
+              "size": 0,
+              "source": "ntnu",
+              "url": "https://tormt.folk.ntnu.no/semestre/5/marin-teknikk-4-propulsjon/filer/Eksamens%C3%98ving/23Eksamen.pdf"
+            },
+            {
+              "folders": [
+                "EksamensØving"
+              ],
+              "kind": "PDF",
+              "label": "24Eksamen",
+              "modified": 0,
+              "name": "24Eksamen.pdf",
+              "path": "/semestre/5/marin-teknikk-4-propulsjon/filer/Eksamens%C3%98ving/24Eksamen.pdf",
+              "relativePath": "filer/EksamensØving/24Eksamen.pdf",
+              "section": "filer",
+              "size": 0,
+              "source": "ntnu",
+              "url": "https://tormt.folk.ntnu.no/semestre/5/marin-teknikk-4-propulsjon/filer/Eksamens%C3%98ving/24Eksamen.pdf"
+            },
+            {
+              "folders": [
+                "EksamensØving"
+              ],
+              "kind": "PDF",
+              "label": "Eksamen19",
+              "modified": 0,
+              "name": "Eksamen19.pdf",
+              "path": "/semestre/5/marin-teknikk-4-propulsjon/filer/Eksamens%C3%98ving/Eksamen19.pdf",
+              "relativePath": "filer/EksamensØving/Eksamen19.pdf",
+              "section": "filer",
+              "size": 0,
+              "source": "ntnu",
+              "url": "https://tormt.folk.ntnu.no/semestre/5/marin-teknikk-4-propulsjon/filer/Eksamens%C3%98ving/Eksamen19.pdf"
+            },
             {
               "folders": [
                 "Prosjekt"
