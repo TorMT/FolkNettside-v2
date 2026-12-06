@@ -81,6 +81,7 @@ const V8D_RT = (() => {
     // Bosser og trenere uten oppdrag
     if (a.boss) return bossTalk(a.boss);
     if (a.rare && typeof v14Rare === 'function') return v14Rare(G, a.rare);
+    if (a.event && EVENTS[a.event]) return EVENTS[a.event](G);
     // Oppdrag som har et steg på dette ankeret
     for (const q of Q) {
       let status = questStatus(q);
@@ -156,7 +157,7 @@ const V8D_RT = (() => {
     const a = A[id], s = game.save;
     if (!s) return false;
     if (a.boss) return bossOpen(a.boss);
-    if (a.rare || a.kind === 'door') return true;
+    if (a.rare || a.event || a.kind === 'door') return true;
     if (a.trainer && !Q.some(q => q.steps.some(x => x.at === id))) return true;
     for (const q of Q) {
       const i = q.steps.findIndex(x => x.at === id || (x.set && x.set.includes(id)));

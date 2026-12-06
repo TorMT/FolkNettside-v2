@@ -1,0 +1,100 @@
+// V15: sosiale bonussystemer. Alt er frivillig; singleplayer fungerer alene og krever ingenting herfra.
+// - Synlige venner: i hub-områdene (Samfundet, Gløshaugen, Stripa, Hovedbygningen) sendes posisjonen med pingen, og
+//   andre spillere der vises som halvgjennomsiktige figurer med navn.
+// - Hybelbesøk: les en annen spillers hybel (pynt, titler, undergrupper, medaljer og lag) fra serveren. Aldri sanntid.
+// - Fiskekonkurranse (lørdag): fangster med fiskestang gir poeng i en ukentlig toppliste.
+// - Samfundet-turnering (fredag): tre runder mot andre spilleres lagrede lag, styrt av datamaskinen.
+const V15 = (() => {
+  const HUB_MAPS = new Set(['samfundet', 'stripa', 'hovedbygningen']), HUB_REGIONS = new Set(['samfundet', 'glos']);
+  function inHub() {
+    const s = game.save; if (!s) return false;
+    if (HUB_MAPS.has(s.map)) return true;
+    return s.map === OW && HUB_REGIONS.has(regionAt(curMap(), s.x, s.y));
+  }
+  window.v15HubPos = () => (inHub() ? { map: game.save.map, x: game.save.x, y: game.save.y } : {});
+  // Andre spillere i samme hub-område tegnes over kartet (ikke solide, ingen kollisjon)
+  const baseWorld = drawWorld;
+  drawWorld = function (ctx, m, player) {
+    baseWorld(ctx, m, player);
+    const st = typeof Net !== 'undefined' && Net.state; if (!st || !st.online || !inHub()) return;
+    const fx = player.x + (player.ox || 0) / TILE, fy = player.y + (player.oy || 0) / TILE;
+    const camX = m.w <= VIEW_W ? -Math.floor((VIEW_W - m.w) / 2) : Math.max(0, Math.min(m.w - VIEW_W, fx - Math.floor(VIEW_W / 2)));
+    const camY = m.h <= VIEW_H ? -Math.floor((VIEW_H - m.h) / 2) : Math.max(0, Math.min(m.h - VIEW_H, fy - Math.floor(VIEW_H / 2)));
+    const t = performance.now() / 1000;
+    for (const o of st.online) {
+      if (o.map !== m.id || o.x === null || (o.x === player.x && o.y === player.y)) continue;
+      const px = Math.round((o.x - camX) * TILE), py = Math.round((o.y - camY) * TILE);
+      if (px < -TILE || py < -TILE || px > VIEW_W * TILE || py > VIEW_H * TILE) continue;
+      ctx.save(); ctx.globalAlpha = 0.75;
+      drawPerson(ctx, px, py, '#64748b', 'down', false, (typeof SKINS !== 'undefined' && SKINS[o.skin]?.sprite) || 'spiller_01', false, t);
+      ctx.restore();
+      ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center'; const w = ctx.measureText(o.username).width + 8;
+      ctx.fillStyle = 'rgba(15,23,42,.75)'; ctx.fillRect(px + 16 - w / 2, py - 14, w, 14); ctx.fillStyle = '#e2e8f0'; ctx.fillText(o.username, px + 16, py - 3);
+    }
+  };
+
+  // ---------- Hybelbesøk ----------
+  async function visit(user) {
+    let v;
+    try { v = await Api.call('visit', { user }); } catch (e) { return UI.say(e.message || 'Kunne ikke besøke hybelen.'); }
+    const hybel = getMap('hybel'), slots = (V8D_RT && V8D_RT.DECOR_SLOTS) || [];
+    const cells = [];
+    for (let y = 0; y < hybel.h; y++) for (let x = 0; x < hybel.w; x++) {
+      const d = v.decor[x + ',' + y], ch = hybel.tiles[y][x], dec = d && V8D.decor[d];
+      cells.push(`<div title="${dec ? esc(dec.name) : ''}" style="width:30px;height:30px;background:${ch === '#' ? '#475569' : '#b98f58'};display:flex;align-items:center;justify-content:center">${dec ? `<img src="${dec.img}" width="28" height="28" style="image-rendering:pixelated" alt="">` : ''}</div>`);
+    }
+    const team = (v.team || []).map(m => `<span class="chip">${esc((SPECIES[m.species] || {}).name || '?')} lv ${m.level | 0}</span>`).join(' ');
+    return UI.panel(`Hybelen til ${v.username}`, body => {
+      body.innerHTML = `<p class="small muted">${esc(v.rank)} · ${v.medals.length} medaljer · ${v.achievements} prestasjoner</p>
+        <div style="display:grid;grid-template-columns:repeat(${hybel.w},30px);gap:1px;width:max-content;border:2px solid #1e293b">${cells.join('')}</div>
+        <p class="small muted">${Object.keys(v.decor).length ? 'Pynten står der eieren satte den.' : 'Ingen pynt ennå.'}</p>
+        ${v.titles.length ? `<h3>Titler</h3><p class="small">${v.titles.map(esc).join(' · ')}</p>` : ''}
+        ${v.guilds.length ? `<h3>Undergrupper</h3><p class="small">${v.guilds.map(g => esc((V8D.guilds.find(x => x.id === g) || {}).name || g)).join(' · ')}</p>` : ''}
+        <h3>Laget</h3><p>${team || '<span class="muted">Ingen monstre på laget.</span>'}</p>`;
+    });
+  }
+  window.v15Visit = visit;
+
+  // ---------- Fiskekonkurranse (lørdag) ----------
+  // Ukedag i norsk tid (1 = mandag … 7 = søndag), samme som serveren bruker
+  const isDay = n => { try { return new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Oslo', weekday: 'short' }).format(new Date()) === ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][n - 1]; } catch (e) { return new Date().getDay() === n % 7; } };
+  const baseAfter = achievementsAfterBattle;
+  achievementsAfterBattle = function (opts, result, info) {
+    baseAfter(opts, result, info);
+    if (result !== 'caught' || !(V8D_RT && V8D_RT.fishing) || !Api.token || !isDay(6) || (typeof DEV !== 'undefined' && DEV.on)) return;
+    const mon = opts.team && opts.team[0]; if (!mon) return;
+    const rare = (typeof WEATHER_POLICY !== 'undefined' && WEATHER_POLICY.restricted.includes(mon.species)) ? 2 : 1;
+    const points = Math.min(60, Math.round((mon.level + (mon.shiny ? 30 : 0)) * rare));
+    Api.call('fish_score', { points }).then(r => toast(`🎣 Fiskekonkurransen: +${points} poeng (${r.points} totalt i dag)`)).catch(() => {});
+  };
+  async function fishBoard(G) {
+    let b; try { b = await Api.call('fish_board', {}); } catch (e) { return G.say('Resultattavla er ikke tilgjengelig akkurat nå.'); }
+    await G.say(b.saturday ? 'Fiskekonkurransen pågår i dag! Alle fangster med fiskestang gir poeng.' : 'Fiskekonkurransen er på lørdager. Her er resultatene denne uka.');
+    await G.say(b.top.length ? b.top.slice(0, 5).map((r, i) => `${i + 1}. ${r.username}: ${r.points}`).join(' · ') : 'Ingen fangster registrert ennå denne uka.');
+  }
+
+  // ---------- Samfundet-turnering (fredag) ----------
+  async function tournament(G) {
+    const s = game.save, week = (() => { const d = new Date(); const j = new Date(d.getFullYear(), 0, 1); return d.getFullYear() + '-' + Math.ceil(((d - j) / 864e5 + j.getDay() + 1) / 7); })();
+    if (!Api.token) return G.say('Frivillig: «Turneringen er for innloggede studenter. Logg inn, så setter vi deg opp på lista!»');
+    if (!isDay(5)) return G.say('Frivillig: «Samfundet-turneringen er hver fredag. Kom tilbake da!»');
+    if ((s.flags.v15_tour_won || '') === week) return G.say('Frivillig: «Du har allerede vunnet denne uka. Gratulerer igjen!»');
+    if (!alive(s.party).length) return G.say('Frivillig: «Du trenger et lag som kan kjempe.»');
+    if (!await G.yes('Frivillig: «Tre kamper, ingen pause. Taper du, er du ute. Vil du være med?»')) return;
+    let r; try { r = await Api.call('tour_ghosts', {}); } catch (e) { return G.say(e.message || 'Turneringen er ikke tilgjengelig akkurat nå.'); }
+    if (!r.opponents.length) return G.say('Frivillig: «Ingen andre lag er påmeldt ennå. Prøv igjen senere!»');
+    const top = Math.max(...s.party.map(m => m.level));
+    for (const [i, o] of r.opponents.entries()) {
+      await G.say(`Runde ${i + 1}: ${o.username} sitt lag!`);
+      const team = o.team.slice(0, 6).filter(m => SPECIES[m.species]).map(m => [SPECIES[m.species].name, Math.max(5, Math.min(100, Math.round(top * (0.9 + i * 0.05))))]);
+      const res = await G.battleTeam(o.username, team, { noBlackout: true });
+      healAll(s.party);
+      if (res !== 'win') { await G.say('Frivillig: «Godt kjempet! Laget ditt er leget opp. Prøv igjen neste fredag.»'); game.autosave(); return; }
+    }
+    s.flags.v15_tour_won = week; s.money += 1500; G.give('prokapsel', 5);
+    await G.say('Du vant Samfundet-turneringen! Du fikk 1500 kr og 5 Pro-kapsler.'); game.autosave();
+  }
+  return { visit, fishBoard, tournament, inHub };
+})();
+EVENTS.v15_turnering = G => V15.tournament(G);
+EVENTS.v15_fisketavle = G => V15.fishBoard(G);

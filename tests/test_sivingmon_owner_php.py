@@ -55,7 +55,7 @@ class SivingMonOwnershipTests(unittest.TestCase):
         with socket.socket() as s:
             s.bind(("127.0.0.1", 0))
             cls.port = s.getsockname()[1]
-        env = dict(os.environ, SIVINGMON_DB=str(cls.db))
+        env = dict(os.environ, SIVINGMON_DB=str(cls.db), SIVINGMON_TEST_WEEKDAY="6")
         cls.proc = subprocess.Popen(["php", "-S", f"127.0.0.1:{cls.port}", "-t", str(www)], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         for _ in range(50):
             try:
@@ -233,6 +233,28 @@ class SivingMonOwnershipTests(unittest.TestCase):
         self.assertNotIn("admin", [str(p.get("name") or p.get("user") or p.get("username")) for p in self.call("leaderboard").get("players", [])])
         self.assertTrue(self.call("leaderboard").get("players"), "andre spillere vises fortsatt")
 
+
+    def test_8_social(self):
+        # V15: hybelbesøk, fiskekonkurranse (lørdag i testen), turnering bare fredag, og posisjon i hub-områdene
+        a = self.call("register", username="vera", password="Sterkt-pass-9")["token"]
+        b = self.call("register", username="wilma", password="Sterkt-pass-9")["token"]
+        sv = save([mon("v1", 104, 12)]); sv["v8d"] = {"decor": {"placed": {"3,1": "sonarprint", "<x>": "hack", "4,1": "<script>"}}, "titles": ["Fast studiegruppe"], "guilds": ["taakeluren"]}
+        self.call("save", token=a, save=sv, rev=0)
+        self.call("save", token=b, save=save([mon("w1", 106, 9)]), rev=0)
+        v = self.call("visit", token=b, user="vera")
+        self.assertEqual(v["decor"], {"3,1": "sonarprint"})
+        self.assertEqual(v["titles"], ["Fast studiegruppe"]); self.assertEqual(v["guilds"], ["taakeluren"])
+        self.assertEqual(v["team"][0]["species"], 104)
+        r = self.call("fish_score", token=a, points=500)
+        self.assertEqual(r["points"], 60)
+        self.assertEqual(self.call("fish_score", token=a, points=5).get("_status"), 429)
+        top = self.call("fish_board")["top"]
+        self.assertEqual(top[0], {"username": "vera", "points": 60})
+        self.assertEqual(self.call("tour_ghosts", token=a).get("_status"), 409)
+        self.call("ping", token=a, map="samfundet", x=5, y=6)
+        online = self.call("ping", token=b)["online"]
+        me = [o for o in online if o["username"] == "vera"][0]
+        self.assertEqual((me["map"], me["x"], me["y"]), ("samfundet", 5, 6))
 
 if __name__ == "__main__":
     unittest.main()

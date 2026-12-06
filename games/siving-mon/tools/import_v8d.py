@@ -300,6 +300,12 @@ def main():
         anchors[key] = {'kind': 'thing', 'name': thing, 'color': '#334155', 'glyph': '✧', 'rare': rid, 'area': area, 'map': AREAS[area][0], 'region': AREAS[area][1]}
         v14['rares'].append({'id': rid, 'at': key, 'species': species, 'level': level, 'cond': cond, 'story': story})
 
+    # --- V15: turneringsansvarlig på Samfundet og resultattavla for fiskekonkurransen ---
+    PEOPLE['v15_frivillig'] = ('Turneringsansvarlig', 'samfundet_02')
+    k = anchor('v15_frivillig', 'samfundet'); anchors[k]['event'] = 'v15_turnering'
+    THINGS['v15_fisketavle'] = ('Resultattavle for fiskekonkurransen', '#0e7490', '▤')
+    k = anchor('v15_fisketavle', 'mannhullet', 'thing'); anchors[k]['event'] = 'v15_fisketavle'
+
     for k, v in anchors.items(): v['id'] = k
     out = {'areas': {k: {'map': v[0], 'region': v[1], 'name': AREA_NAME[k]} for k, v in AREAS.items()},
            'quests': quests, 'anchors': anchors, 'games': games, 'guilds': guilds, 'trainers': trainers, 'bosses': bosses,

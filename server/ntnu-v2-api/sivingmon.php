@@ -139,6 +139,10 @@ function db(): PDO {
     try { $pdo->exec('ALTER TABLE trades ADD COLUMN target INTEGER'); } catch (PDOException $e) { /* finnes allerede */ }
     // V8 A1: autoritativ eierlogg for monstre (uid → eier), hendelseslogg, karantene og idempotensnøkler
     $pdo->exec('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)');
+    // V15: fiskekonkurranse per uke, og hvor spillerne står (synlige venner i hub-områdene)
+    $pdo->exec('CREATE TABLE IF NOT EXISTS fish_scores (user_id INTEGER NOT NULL, week TEXT NOT NULL, points INTEGER NOT NULL DEFAULT 0, last INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (user_id, week))');
+    $cols = array_column($pdo->query('PRAGMA table_info(presence)')->fetchAll(), 'name');
+    if (!in_array('map', $cols, true)) { $pdo->exec('ALTER TABLE presence ADD COLUMN map TEXT'); $pdo->exec('ALTER TABLE presence ADD COLUMN x INTEGER'); $pdo->exec('ALTER TABLE presence ADD COLUMN y INTEGER'); }
     $pdo->exec('CREATE TABLE IF NOT EXISTS mon_owner (
         uid TEXT PRIMARY KEY,
         owner INTEGER,                         -- NULL når eierskapet er omstridt
@@ -509,6 +513,9 @@ const ABANDON_SECONDS = 600;   // ingen av dem har gjort noe på ti minutter →
 const SKIN_RE = '/^[a-z_]{1,24}$/';
 
 // Laget slik det ligger i serverens lagring. Klienten regner ut stats selv fra art, level og uid.
+// V15: uke og ukedag i norsk tid (fiskekonkurranse lørdag, turnering fredag). SIVINGMON_TEST_WEEKDAY overstyrer i testene.
+function iso_week(): string { $d = new DateTimeImmutable('now', new DateTimeZone('Europe/Oslo')); return $d->format('o-\WW'); }
+function oslo_weekday(): int { $t = getenv('SIVINGMON_TEST_WEEKDAY'); if (is_string($t) && $t !== '') return (int)$t; return (int)(new DateTimeImmutable('now', new DateTimeZone('Europe/Oslo')))->format('N'); }
 function team_of(array $save): array {
     $rules = $save['rules'] ?? null;
     return array_map(fn($m) => [
@@ -929,10 +936,14 @@ case 'ping': {
     $status = in_array(param('status'), ['idle', 'battle', 'duel'], true) ? param('status') : 'idle';
     $skin = preg_match(SKIN_RE, (string)param('skin', '')) ? (string)param('skin') : null;
     $place = mb_substr(preg_replace('/[^\p{L}0-9 \-]/u', '', (string)param('place', '')), 0, 30);
-    db()->prepare('INSERT INTO presence (user_id, seen, status, skin, place) VALUES (?, ?, ?, ?, ?)
-        ON CONFLICT(user_id) DO UPDATE SET seen = excluded.seen, status = excluded.status, skin = excluded.skin, place = excluded.place')
-        ->execute([$me, time(), $status, $skin, $place]);
-    $q = db()->prepare('SELECT u.username, p.status, p.skin, p.place, s.data, r.elo FROM presence p JOIN users u ON u.id = p.user_id
+    // V15: kart og posisjon (bare i hub-områdene), så venner kan vises som figurer der
+    $map = preg_match('/^[a-z0-9_]{1,30}$/', (string)param('map', '')) ? (string)param('map') : null;
+    $px = $map !== null ? max(0, min(999, (int)param('x', 0))) : null;
+    $py = $map !== null ? max(0, min(999, (int)param('y', 0))) : null;
+    db()->prepare('INSERT INTO presence (user_id, seen, status, skin, place, map, x, y) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(user_id) DO UPDATE SET seen = excluded.seen, status = excluded.status, skin = excluded.skin, place = excluded.place, map = excluded.map, x = excluded.x, y = excluded.y')
+        ->execute([$me, time(), $status, $skin, $place, $map, $px, $py]);
+    $q = db()->prepare('SELECT u.username, p.status, p.skin, p.place, p.map, p.x, p.y, s.data, r.elo FROM presence p JOIN users u ON u.id = p.user_id
         LEFT JOIN saves s ON s.user_id = u.id LEFT JOIN ratings r ON r.user_id = u.id WHERE p.seen >= ? AND p.user_id <> ? ORDER BY u.username');
     $q->execute([time() - ONLINE_SECONDS, $me]);
     $online = [];
@@ -941,7 +952,8 @@ case 'ping': {
         $levels = array_map(fn($m) => (int)($m['level'] ?? 0), array_merge($s['party'] ?? [], $s['box'] ?? []));
         $online[] = ['username' => $r['username'], 'status' => $r['status'], 'skin' => $r['skin'], 'place' => $r['place'],
             'rank' => rank_title($s), 'topLevel' => $levels ? max($levels) : 0, 'elo' => $r['elo'] !== null ? (int)round((float)$r['elo']) : 1000,
-            'hasTeam' => count($s['party'] ?? []) > 0, 'lead' => isset($s['party'][0]) ? mon_summary($s['party'][0]) : null];
+            'hasTeam' => count($s['party'] ?? []) > 0, 'lead' => isset($s['party'][0]) ? mon_summary($s['party'][0]) : null,
+            'map' => $r['map'], 'x' => $r['x'] !== null ? (int)$r['x'] : null, 'y' => $r['y'] !== null ? (int)$r['y'] : null];
     }
     $in = db()->prepare("SELECT d.id, d.fair, u.username AS from_name FROM duels d JOIN users u ON u.id = d.p1 WHERE d.p2 = ? AND d.status = 'pending' AND d.created >= ?");
     $in->execute([$me, time() - CHALLENGE_SECONDS]);
@@ -1109,6 +1121,65 @@ case 'duels_recent': {
     $q->execute();
     out(['duels' => array_map(fn($r) => ['p1' => $r['p1'], 'p2' => $r['p2'], 'status' => $r['status'], 'fair' => (bool)$r['fair'],
         'winner' => $r['winner'] === null ? null : ((int)$r['winner'] === (int)$r['p1id'] ? $r['p1'] : $r['p2']), 'at' => (int)$r['updated']], $q->fetchAll())]);
+}
+
+// ---------- V15: hybelbesøk, fiskekonkurranse og Samfundet-turnering ----------
+// Hybelbesøk: et lesbart utdrag av en annen spillers lagring (pynt, titler, undergrupper, medaljer og lag). Aldri sanntid.
+case 'visit': {
+    auth();
+    $q = db()->prepare('SELECT u.username, s.data FROM saves s JOIN users u ON u.id = s.user_id WHERE u.username = ?');
+    $q->execute([(string)param('user', '')]);
+    $r = $q->fetch() ?: fail('Fant ikke spilleren', 404);
+    if (is_admin_name($r['username'])) fail('Fant ikke spilleren', 404);
+    $s = json_decode($r['data'], true) ?: [];
+    $v = is_array($s['v8d'] ?? null) ? $s['v8d'] : [];
+    $placed = [];
+    foreach ((is_array($v['decor']['placed'] ?? null) ? $v['decor']['placed'] : []) as $k => $id) {
+        if (preg_match('/^\d{1,2},\d{1,2}$/', (string)$k) && is_string($id) && preg_match('/^[a-z0-9_]{1,40}$/', $id)) $placed[(string)$k] = $id;
+        if (count($placed) >= 16) break;
+    }
+    out(['username' => $r['username'], 'rank' => rank_title($s), 'medals' => str_list($s['medals'] ?? [], 8), 'decor' => $placed,
+        'titles' => str_list($v['titles'] ?? [], 20), 'guilds' => str_list($v['guilds'] ?? [], 12),
+        'achievements' => is_array($s['achievements'] ?? null) ? count($s['achievements']) : 0, 'team' => team_of($s)]);
+}
+
+
+// Fiskekonkurransen (lørdag): poeng for fangster med fiskestang. Maks 60 poeng per fangst og én innsending per 8 sekunder.
+case 'fish_score': {
+    $u = auth(); no_admin($u, 'delta i fiskekonkurransen');
+    if (oslo_weekday() !== 6) fail('Fiskekonkurransen er bare på lørdager.', 409);
+    $pts = max(1, min(60, (int)param('points', 0)));
+    $week = iso_week(); $pdo = db();
+    $row = $pdo->prepare('SELECT points, last FROM fish_scores WHERE user_id = ? AND week = ?'); $row->execute([(int)$u['id'], $week]);
+    $cur = $row->fetch();
+    if ($cur && (int)$cur['last'] > time() - 8) fail('Vent litt mellom hver fangst.', 429);
+    $pdo->prepare('INSERT INTO fish_scores (user_id, week, points, last) VALUES (?, ?, ?, ?) ON CONFLICT(user_id, week) DO UPDATE SET points = points + excluded.points, last = excluded.last')
+        ->execute([(int)$u['id'], $week, $pts, time()]);
+    out(['ok' => true, 'week' => $week, 'points' => ((int)($cur['points'] ?? 0)) + $pts]);
+}
+case 'fish_board': {
+    $week = iso_week();
+    $q = db()->prepare('SELECT u.username, f.points FROM fish_scores f JOIN users u ON u.id = f.user_id WHERE f.week = ? ORDER BY f.points DESC, f.last ASC LIMIT 10');
+    $q->execute([$week]);
+    out(['week' => $week, 'saturday' => oslo_weekday() === 6, 'top' => array_map(fn($r) => ['username' => $r['username'], 'points' => (int)$r['points']], $q->fetchAll())]);
+}
+
+// Samfundet-turneringen (fredag): tre motstandere trukket fra andre spilleres lagrede lag. Klienten kjemper mot dem som
+// datastyrte lag (nivåene skaleres til ditt eget lag), så ingen må være pålogget samtidig.
+case 'tour_ghosts': {
+    $u = auth(); no_admin($u, 'delta i turneringen');
+    if (oslo_weekday() !== 5) fail('Samfundet-turneringen er bare på fredager.', 409);
+    $admins = admin_users();
+    $q = db()->prepare('SELECT u.username, s.data FROM saves s JOIN users u ON u.id = s.user_id WHERE u.id <> ? ORDER BY s.updated DESC LIMIT 60');
+    $q->execute([(int)$u['id']]);
+    $pool = [];
+    foreach ($q->fetchAll() as $r) {
+        if (in_array(mb_strtolower($r['username']), $admins, true)) continue;
+        $t = team_of(json_decode($r['data'], true) ?: []);
+        if ($t) $pool[] = ['username' => $r['username'], 'team' => $t];
+    }
+    shuffle($pool);
+    out(['week' => iso_week(), 'opponents' => array_slice($pool, 0, 3)]);
 }
 
 case 'chat': {
