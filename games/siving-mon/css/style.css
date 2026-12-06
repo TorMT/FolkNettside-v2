@@ -354,3 +354,30 @@ kbd { background: #17344a; border: 1px solid #2a4e66; border-bottom-width: 2px; 
 .dev-body select, .dev-body input:not([type=checkbox]) { min-height: 36px; border-radius: 8px; padding: 0 8px; background: var(--card); color: inherit; border: 1px solid var(--line, #334155); }
 .dev-out { white-space: pre-wrap; font: 12px/1.4 ui-monospace, monospace; background: rgba(15,23,42,.6); padding: 8px; border-radius: 8px; max-height: 320px; overflow: auto; }
 .warn { color: #fbbf24; }
+
+/* Mobil stående: dialogboksen og kampvalgene får en egen stripe under spillbildet i stedet for å dekke det.
+   Da vises alle fire angrep, spørsmålet over valgene kuttes ikke, og verden/kamp-HUD er synlig mens du velger. */
+@media (max-width: 700px) and (orientation: portrait) {
+  .screen { --dlg-h: clamp(118px, calc(100dvh - 49px - 75vw - 214px), 200px); aspect-ratio: auto; padding-bottom: var(--dlg-h); background: #0b1622; }
+  .screen > canvas#world { height: auto; aspect-ratio: 4 / 3; }
+  #battle { inset: 0 0 auto 0; aspect-ratio: 4 / 3; }
+  #battle canvas { height: 100%; }
+  #dialog, #battle:not([hidden]) ~ #dialog { left: 4px; right: 4px; top: auto; bottom: 4px; min-height: calc(var(--dlg-h) - 8px); height: auto;
+    max-height: calc(100% - 8px); overflow: auto; }
+  #battle:not([hidden]) ~ #dialog { background: #0e1c28; backdrop-filter: none; }
+  #battle:not([hidden]) ~ #dialog .dlg-text:has(+ .dlg-opts) { display: block; font-size: 13px; }
+  .dlg-opts button { min-height: 40px; }
+  .stage { justify-content: flex-start; padding-top: 8px; }
+}
+/* Meldinger: når en meny er åpen legger de seg nederst, så de ikke dekker overskriften */
+body:has(#panel:not([hidden])) #toasts { position: fixed; top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); z-index: 60; }
+/* Smale skjermer: menyknappene bryter lange ord i stedet for å kutte dem */
+@media (max-width: 560px) {
+  .panel-body .tile b { font-size: clamp(11.5px, 3.4vw, 15px); line-height: 1.15; overflow-wrap: anywhere; hyphens: auto; max-width: 100%; }
+}
+/* Mobil liggende: kampvalgene får plass til begge radene (alle fire angrep) */
+@media (orientation: landscape) and (max-height: 540px) {
+  #battle:not([hidden]) ~ #dialog { height: auto; max-height: 48%; padding: 4px 6px; }
+  #battle:not([hidden]) ~ #dialog .dlg-opts button { padding: 3px 8px; font-size: 13px; min-height: 0; }
+  #battle:not([hidden]) ~ #dialog .dlg-text:has(+ .dlg-opts) { display: none; }
+}
