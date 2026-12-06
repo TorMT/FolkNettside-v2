@@ -93,9 +93,18 @@ const gymTrainerId = (id, k) => `${id}_t${k}`;
         H: (x, y) => { m.sign(x, y, 'Fysikk-prøven: Spakene snur tyngdekraften i denne delen av rommet. Noen vegger er gulv bare i én retning, og portalene får strøm bare når tyngden er snudd.'); } };
     },
   };
+  // Kartet: de tre gåteblokkene (uten den gamle hallen), så mesterhallen (js/data/gym-master.js) og prøvelederens rom.
   for (const [id, info] of Object.entries(GYM_INFO)) {
-    const blocks = GYM_LAYOUT[id], w = blocks.reduce((s, b) => s + b[0].length, 0);
-    defineMap(id, { name: info.name, region: info.region, w, h: 9, base: '#', noWild: true, dark: !!info.dark,
-      build(m) { const xs = gymBlockX(id); blocks.forEach((rows, b) => m.ascii(xs[b], 0, rows, Object.assign(common(m, id, b), LEG[id](m, b)))); } });
+    const blocks = GYM_LAYOUT[id].slice(0, -1), wb = blocks.reduce((s, b) => s + b[0].length, 0);
+    const last = blocks[blocks.length - 1], r2 = last.findIndex(r => r[r.length - 1] !== '#');
+    const stages = GYM_MASTER[id], ey = stages[0].findIndex(r => r[0] === '<');
+    const yb = Math.max(0, ey - r2), y0 = r2 + yb - ey, hs = stages[0].length;
+    const wm = stages.reduce((s, r, i) => s + r[0].length - (i ? 1 : 0), 0) + GYM_LEADER_HALL[0].length - 1;
+    defineMap(id, { name: info.name, region: info.region, w: wb + wm, h: Math.max(9 + yb, y0 + hs), base: '#', noWild: true, dark: !!info.dark,
+      build(m) {
+        const xs = gymBlockX(id);
+        blocks.forEach((rows, b) => m.ascii(xs[b], yb, rows, Object.assign(common(m, id, b), LEG[id](m, b))));
+        gymMasterBuild(m, id, wb, y0, common(m, id, 3));
+      } });
   }
 })();
