@@ -607,6 +607,7 @@ async function interact() {
   await withBusy(async () => {
     if (o) switch (o.type) {
       case 'sign': return UI.say(o.text);
+      case 'deco': if (typeof V9SYS !== 'undefined' && await V9SYS.deco(o, m)) return; break;
       case 'npc':
         if (o.trainer && !WORLD_STATE.beaten.has(o.trainer)) return G.battle(o.trainer, { ask: !!(o.optional || TRAINERS[o.trainer].optional) });
         if (o.trainer) { const tt = TRAINERS[o.trainer].talk; if (tt && EVENTS[tt]) return runEvent(tt, o); if (typeof V10P !== 'undefined' && await V10P.rematch(o.trainer)) return; return trainerRepeat(o.trainer); }

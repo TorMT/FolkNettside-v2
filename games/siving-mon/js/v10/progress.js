@@ -150,7 +150,8 @@ const V10P = (() => {
     const cv = document.getElementById('world'); if (!cv) return;
     const a = Object.assign(document.createElement('a'), { href: cv.toDataURL('image/png'), download: `siving-mon-foto-${new Date().toISOString().slice(0, 19).replace(/:/g, '-')}.png` });
     document.body.appendChild(a); a.click(); a.remove();
-    toast('Bildet er lagret på enheten din (ikke lastet opp).');
+    const hint = typeof V9SYS !== 'undefined' && V9SYS.photoHint();
+    toast(hint || 'Bildet er lagret på enheten din (ikke lastet opp).');
   }
   async function newGamePlus() {
     const s = game.save;
