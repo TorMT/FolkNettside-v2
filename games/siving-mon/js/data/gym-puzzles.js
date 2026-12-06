@@ -207,6 +207,12 @@ drawObject = function (ctx, m, o, px, py, ms, t) {
   if (!handled) gymBaseDraw(ctx, m, o, px, py, ms, t);
   if (o.truss && ms.slots[o.x + ',' + o.y]) drawTruss(ctx, o, px, py, ms);
   if (o.reactor !== undefined) drawReactor(ctx, o, px, py, ms, now);
+  if (o.mgate) {   // mesterhallene: bokstav og lampe på portene (grønn = åpen nå)
+    const open = o.open && o.open(stateHelpers(m));
+    ctx.fillStyle = 'rgba(15,23,42,.8)'; ctx.fillRect(px + 9, py + 1, 14, 12);
+    ctx.fillStyle = open ? '#4ade80' : '#f87171'; ctx.fillRect(px + 11, py + 3, 3, 8);
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'left'; ctx.fillText(o.mgate, px + 15, py + 11);
+  }
   for (let i = GYM_FX.length - 1; i >= 0; i--) {
     const f = GYM_FX[i], k = (now - f.t0) / f.dur;
     if (k >= 1) { GYM_FX.splice(i, 1); continue; }
@@ -235,14 +241,15 @@ function drawGymLever(ctx, m, o, px, py, ms, now) {
   if (o.gymLever === 'basseng') { ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'center'; ctx.fillText(`${lockLvl(ms, o.sys || 0, o.n, m.id)}/${lockCfg(o.sys || 0, m.id).cap[o.n - 1]}`, px + 16, py + 9); }
 }
 function drawBelt(ctx, o, px, py, ms, now) {
-  const d = beltDir(ms, o), col = o.group === 'A' ? ['#1e3a8a', '#60a5fa'] : ['#713f12', '#facc15'];
+  const th = o.theme && typeof GYM_MASTER_THEME !== 'undefined' ? GYM_MASTER_THEME[o.theme] : null, isA = /A$/.test(o.group);
+  const d = beltDir(ms, o), col = th ? (isA ? th.A : th.B) : o.group === 'A' ? ['#1e3a8a', '#60a5fa'] : ['#713f12', '#facc15'];
   ctx.fillStyle = col[0]; ctx.fillRect(px + 1, py + 1, 30, 30);
   const off = (now / 60) % 10, ang = { up: -Math.PI / 2, down: Math.PI / 2, left: Math.PI, right: 0 }[d];
   ctx.save(); ctx.translate(px + 16, py + 16); ctx.rotate(ang); ctx.beginPath(); ctx.rect(-15, -15, 30, 30); ctx.clip();
   ctx.strokeStyle = col[1]; ctx.lineWidth = 3;
   for (let k = -20; k < 20; k += 10) { const x = k + off; ctx.beginPath(); ctx.moveTo(x - 4, -7); ctx.lineTo(x + 2, 0); ctx.lineTo(x - 4, 7); ctx.stroke(); }
   ctx.restore(); ctx.lineWidth = 1;
-  ctx.fillStyle = col[1]; ctx.font = 'bold 8px system-ui'; ctx.textAlign = 'left'; ctx.fillText(o.group, px + 2, py + 9);
+  ctx.fillStyle = col[1]; ctx.font = 'bold 8px system-ui'; ctx.textAlign = 'left'; ctx.fillText(th ? (isA ? 'A' : 'B') : o.group, px + 2, py + 9);
 }
 function drawIce(ctx, o, px, py, now) {
   ctx.fillStyle = 'rgba(165,243,252,.55)'; ctx.fillRect(px, py, 32, 32);
@@ -311,3 +318,23 @@ function drawFx(ctx, f, px, py, k) {
     case 'swirl': ctx.strokeStyle = `rgba(236,72,153,${a})`; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 0; i < 40; i++) { const an = i / 6 + k * 8, r = i / 2.5; ctx.lineTo(px + 16 + Math.cos(an) * r, py + 16 + Math.sin(an) * r); } ctx.stroke(); ctx.lineWidth = 1; break;
   }
 }
+
+// ---------- Mesterhallene: brytere og tilbakestilling (kart og data i js/data/gym-master.js) ----------
+E.gym_master_bryter = async (G, o) => {
+  const mid = o.mapId, sw = mapState(mid).sw, th = GYM_MASTER_THEME[mid]; sw[o.group] = !sw[o.group];
+  gymSfx('menu'); gymFx(mid, o.x, o.y, 'spark', 700);
+  for (const b of Object.values(getMap(mid).objects)) {
+    if (b.type === 'belt' && b.group === o.group) gymFx(mid, b.x, b.y, 'flash', 500);
+    if (b.type === 'gate' && b.text && b.text.includes(`${th.sw.toLowerCase()} ${o.label}`)) gymFx(mid, b.x, b.y, 'sparkle', 700);
+  }
+  await G.say(`${th.sw} ${o.label}: ${sw[o.group] ? 'slått om' : 'tilbake i grunnstilling'}. ${th.belt.toLowerCase()} ${o.label} snur, og portene merket ${o.label} skifter.`); gymSave();
+};
+E.gym_master_reset = async (G, o) => {
+  const mid = o.mapId, ms = mapState(mid), m = getMap(mid), s = o.stage, ids = m.crates.filter(c => c.blk === 10 + s).map(c => c.id);
+  const sws = ['m' + s + 'A', 'm' + s + 'B'];
+  if (!ids.some(id => ms.crates[id]) && !sws.some(k => ms.sw[k])) return G.say('Trinnet står allerede slik det startet.');
+  if (!await G.yes('Sette dette trinnet tilbake til start (kasser og brytere)?')) return;
+  for (const id of ids) delete ms.crates[id];
+  for (const k of sws) delete ms.sw[k];
+  gymSfx('cancel'); gymFx(mid, o.x, o.y, 'dust', 800); await G.say('Alt i trinnet går tilbake til start.'); gymSave();
+};

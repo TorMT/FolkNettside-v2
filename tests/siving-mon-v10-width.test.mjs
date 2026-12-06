@@ -13,3 +13,19 @@ test("V10.1: breddemodulen er entydig og lastes sist", () => {
   assert.equal(new Set(from).size, from.length); assert.equal(new Set(to).size, to.length);
   for (const t of to) assert.ok(!from.includes(t), "mål er også en kilde: " + t);
 });
+
+test("Mesterhallene: tre trinn per gym, løsbare data og riktig lasterekkefølge", () => {
+  const src = readFileSync(new URL("js/data/gym-master.js", root), "utf8"), html = readFileSync(new URL("index.html", root), "utf8");
+  assert.ok(html.indexOf('src="js/data/gym-master.js"') > 0 && html.indexOf('src="js/data/gym-master.js"') < html.indexOf('src="js/data/gym-maps.js"'));
+  const GM = JSON.parse(src.match(/const GYM_MASTER = (.*?);\n/s)[1]), SOL = JSON.parse(src.match(/const GYM_MASTER_SOL = (.*?);\n/s)[1]);
+  assert.equal(Object.keys(GM).length, 8);
+  for (const [id, stages] of Object.entries(GM)) {
+    assert.equal(stages.length, 3, id);
+    for (const [i, rows] of stages.entries()) {
+      assert.ok(rows.every(r => r.length === rows[0].length), id + i);
+      assert.equal(rows.filter(r => r[0] === '<').length, 1); assert.equal(rows.filter(r => r[r.length - 1] === '>').length, 1);
+      assert.ok(SOL[id][i] >= 12, `${id} trinn ${i} er for kort (${SOL[id][i]})`);
+      const flat = rows.join(''); assert.equal((flat.match(/C/g) || []).length, (flat.match(/P/g) || []).length);
+    }
+  }
+});

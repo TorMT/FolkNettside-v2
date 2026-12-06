@@ -19,7 +19,7 @@ const game = {
       v: SAVE_VERSION, name, color: '#0f766e',
       map: 'hybel', x: 3, y: 3, dir: 'down', respawn: { map: 'hybel', x: 3, y: 3 },
       party: [], box: [], dex: { seen: [], caught: [] }, bag: {}, money: 0,
-      flags: { v10_terrain: true }, maps: {}, beaten: [], medals: [], studiepoeng: 0, xp: 0, cv: [], hallOfFame: [],
+      flags: { v10_terrain: true, gym_master_v1: true }, maps: {}, beaten: [], medals: [], studiepoeng: 0, xp: 0, cv: [], hallOfFame: [],
       rival: { name: 'Rivalen', starter: null }, starter: null, stats: { wins: 0, losses: 0, pvpWins: 0, catches: 0 },
       playtime: 0, leagueTime: null, sluppenGrade: null, visited: [], created: Date.now(),
       rules: RULES_VERSION, manuals: [],
@@ -411,6 +411,7 @@ async function loadGame(choice) {
     syncWorldState();
     // V12: står en gammel lagring på en rute der det nå står et nytt møbel, flyttes den til rommets inngang (ingenting annet endres)
     if (typeof V12 !== 'undefined') try { V12.relocateSave(game.save); } catch (e) { console.warn(e); }
+    if (typeof gymMasterRelocate === 'function') try { gymMasterRelocate(game.save); } catch (e) { console.warn(e); }
     game.saveLocal();
     if (Api.token) game.syncServer().catch(e => toast(e.message));
   }
@@ -524,7 +525,8 @@ async function step(dir) {
     await withBusy(() => runEvent(o.id, o)); game.autosave(); return;
   }
   // Prøvegåter: strømskinner og glatt gulv flytter deg videre av seg selv (js/data/gym-puzzles.js)
-  const forced = typeof gymForce === 'function' ? gymForce(m, nx, ny, dir) : null;
+  let forced = typeof gymForce === 'function' ? gymForce(m, nx, ny, dir) : null;
+  if (forced && typeof BELT_FLIP !== 'undefined' && forced === BELT_FLIP[dir]) forced = null;   // to belter mot hverandre: bli stående i stedet for å pendle
   if (forced && (game.forceN = (game.forceN || 0) + 1) < 80) {
     game.busy = true; await new Promise(r => setTimeout(r, game.anim.dur)); game.busy = false;
     return step(forced);
