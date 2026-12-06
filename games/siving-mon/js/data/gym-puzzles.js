@@ -17,35 +17,36 @@ async function gymMistake(G, mapId, blk) {
 }
 
 // ---------- Hav-prøven: sluser med ulik størrelse ----------
-const lockCfg = sys => (typeof GYM_LOCKS !== 'undefined' ? GYM_LOCKS[sys] : { cap: [3, 2, 4], start: [3, 2, 1] });
-const lockLvl = (ms, sys, n) => (ms.seq[`lvl${sys}_${n}`] ?? lockCfg(sys).start[n - 1]);
-const lockCount = sys => lockCfg(sys).cap.length;
+const LOCK_CFG = {};   // andre kart med sluser (V14-reservoaret) legger inn egne slusesystemer her
+const lockCfg = (sys, mid) => ((LOCK_CFG[mid] || (typeof GYM_LOCKS !== 'undefined' ? GYM_LOCKS : null)) || [{ cap: [3, 2, 4], start: [3, 2, 1] }])[sys];
+const lockLvl = (ms, sys, n, mid) => (ms.seq[`lvl${sys}_${n}`] ?? lockCfg(sys, mid).start[n - 1]);
+const lockCount = (sys, mid) => lockCfg(sys, mid).cap.length;
 const GYM_ANIM = { basseng: {} };
-const bassengTekst = (ms, sys) => lockCfg(sys).cap.map((c, i) => `Sluse ${i + 1}: ${lockLvl(ms, sys, i + 1)}/${c}`).join(' · ');
+const bassengTekst = (ms, sys, mid) => lockCfg(sys, mid).cap.map((c, i) => `Sluse ${i + 1}: ${lockLvl(ms, sys, i + 1, mid)}/${c}`).join(' · ');
 E.basseng_spak = async (G, o) => {
-  const ms = mapState('havbasseng'), sys = o.sys || 0, n = o.n, N = lockCount(sys), have = lockLvl(ms, sys, n), cap = lockCfg(sys).cap;
-  const gateOf = k => Object.values(getMap('havbasseng').objects).find(g => g.type === 'gate' && g.sys === sys && g.lock === k);
-  if (!have) return G.say(`Sluse ${n} er allerede tom. ${bassengTekst(ms, sys)}`);
-  const room = n < N ? cap[n] - lockLvl(ms, sys, n + 1) : Infinity, move = Math.min(have, room);
-  gymFx('havbasseng', o.x, o.y, 'pull', 500);
-  if (!move) { gymSfx('cancel'); const g = gateOf(n + 1); if (g) gymFx('havbasseng', g.x, g.y, 'splash', 600); await G.say(`Ventilen rikker seg ikke: sluse ${n + 1} er full. ${bassengTekst(ms, sys)}`); return gymMistake(G, 'havbasseng', sys); }
-  const from = [1, 2, 3].slice(0, N).map(k => lockLvl(ms, sys, k));
-  ms.seq[`lvl${sys}_${n}`] = have - move; if (n < N) ms.seq[`lvl${sys}_${n + 1}`] = lockLvl(ms, sys, n + 1) + move;
-  GYM_ANIM.basseng[sys] = { from, to: [1, 2, 3].slice(0, N).map(k => lockLvl(ms, sys, k)), t0: performance.now(), dur: 900 };
-  const g = gateOf(n); if (g) gymFx('havbasseng', g.x, g.y, 'splash', 900); gymSfx('menu');
+  const mid = o.mapId || 'havbasseng', ms = mapState(mid), sys = o.sys || 0, n = o.n, N = lockCount(sys, mid), have = lockLvl(ms, sys, n, mid), cap = lockCfg(sys, mid).cap;
+  const gateOf = k => Object.values(getMap(mid).objects).find(g => g.type === 'gate' && g.sys === sys && g.lock === k);
+  if (!have) return G.say(`Sluse ${n} er allerede tom. ${bassengTekst(ms, sys, mid)}`);
+  const room = n < N ? cap[n] - lockLvl(ms, sys, n + 1, mid) : Infinity, move = Math.min(have, room);
+  gymFx(mid, o.x, o.y, 'pull', 500);
+  if (!move) { gymSfx('cancel'); const g = gateOf(n + 1); if (g) gymFx(mid, g.x, g.y, 'splash', 600); await G.say(`Ventilen rikker seg ikke: sluse ${n + 1} er full. ${bassengTekst(ms, sys, mid)}`); return gymMistake(G, mid, sys); }
+  const from = [1, 2, 3].slice(0, N).map(k => lockLvl(ms, sys, k, mid));
+  ms.seq[`lvl${sys}_${n}`] = have - move; if (n < N) ms.seq[`lvl${sys}_${n + 1}`] = lockLvl(ms, sys, n + 1, mid) + move;
+  GYM_ANIM.basseng[mid + sys] = { from, to: [1, 2, 3].slice(0, N).map(k => lockLvl(ms, sys, k, mid)), t0: performance.now(), dur: 900 };
+  const g = gateOf(n); if (g) gymFx(mid, g.x, g.y, 'splash', 900); gymSfx('menu');
   await gymSleep(700);
   await G.say(`Klunk! ${move} enhet${move > 1 ? 'er' : ''} vann renner fra sluse ${n} ${n < N ? 'inn i sluse ' + (n + 1) : 'ut i fjorden'}${move < have ? ' (resten får ikke plass)' : ''}.`);
-  await G.say(bassengTekst(ms, sys));
-  if ([1, 2, 3].slice(0, N).every(k => !lockLvl(ms, sys, k))) { gymSfx('confirm'); for (let k = 1; k <= N; k++) { const q = gateOf(k); if (q) gymFx('havbasseng', q.x, q.y, 'sparkle', 1400); } await G.say('Slusene er tomme. Veien videre er åpen!'); }
+  await G.say(bassengTekst(ms, sys, mid));
+  if ([1, 2, 3].slice(0, N).every(k => !lockLvl(ms, sys, k, mid))) { gymSfx('confirm'); for (let k = 1; k <= N; k++) { const q = gateOf(k); if (q) gymFx(mid, q.x, q.y, 'sparkle', 1400); } await G.say('Slusene er tomme. Veien videre er åpen!'); }
   gymSave();
 };
 E.basseng_fyll = async (G, o) => {
-  const ms = mapState('havbasseng'), sys = o.sys || 0, N = lockCount(sys);
-  if ([1, 2, 3].slice(0, N).every(k => lockLvl(ms, sys, k) === lockCfg(sys).start[k - 1])) return G.say('Slusene står allerede slik de startet.');
+  const mid = o.mapId || 'havbasseng', ms = mapState(mid), sys = o.sys || 0, N = lockCount(sys, mid);
+  if ([1, 2, 3].slice(0, N).every(k => lockLvl(ms, sys, k, mid) === lockCfg(sys, mid).start[k - 1])) return G.say('Slusene står allerede slik de startet.');
   if (!await G.yes('Vil du sette slusene her tilbake og begynne på nytt?')) return;
-  const from = [1, 2, 3].slice(0, N).map(k => lockLvl(ms, sys, k));
+  const from = [1, 2, 3].slice(0, N).map(k => lockLvl(ms, sys, k, mid));
   for (let k = 1; k <= N; k++) delete ms.seq[`lvl${sys}_${k}`];
-  GYM_ANIM.basseng[sys] = { from, to: lockCfg(sys).start.slice(), t0: performance.now(), dur: 900 };
+  GYM_ANIM.basseng[mid + sys] = { from, to: lockCfg(sys, mid).start.slice(), t0: performance.now(), dur: 900 };
   gymSfx('cancel'); await G.say('Hjulet knirker, og slusene fylles opp igjen.'); gymSave();
 };
 
@@ -105,9 +106,9 @@ E.smor_aksel = async (G, o) => {
 const BELT_FLIP = { up: 'down', down: 'up', left: 'right', right: 'left' };
 const beltDir = (ms, o) => (ms.sw[o.group] ? BELT_FLIP[o.dir] : o.dir);
 E.omega_krets = async (G, o) => {
-  const sw = mapState('omega_gym').sw; sw[o.group] = !sw[o.group];
-  gymSfx('menu'); gymFx('omega_gym', o.x, o.y, 'spark', 700);
-  for (const b of Object.values(getMap('omega_gym').objects)) if (b.type === 'belt' && b.group === o.group) gymFx('omega_gym', b.x, b.y, 'flash', 500);
+  const mid = o.mapId || 'omega_gym', sw = mapState(mid).sw; sw[o.group] = !sw[o.group];
+  gymSfx('menu'); gymFx(mid, o.x, o.y, 'spark', 700);
+  for (const b of Object.values(getMap(mid).objects)) if (b.type === 'belt' && b.group === o.group) gymFx(mid, b.x, b.y, 'flash', 500);
   await G.say(`Bryter ${o.group}: strømmen i krets ${o.group} går nå ${sw[o.group] ? 'motsatt vei' : 'som normalt'}. Skinnene snur.`); gymSave();
 };
 
@@ -172,7 +173,7 @@ if (typeof D !== 'undefined' && D.omega_trial) D.omega_trial.intro = [['Kraftmes
 const gymBaseHelpers = stateHelpers;
 stateHelpers = function (m) {
   const h = gymBaseHelpers(m), ms = mapState(m.id);
-  h.lvl2 = (sys, n) => lockLvl(ms, sys, n);
+  h.lvl2 = (sys, n) => lockLvl(ms, sys, n, m.id);
   h.gearsOk2 = b => [0, 1, 2].every(i => ms.seq[`axle${b}_${i}`]) && ms.seq[`axle${b}_2`] / ms.seq[`axle${b}_0`] === (typeof GYM_GEARS !== 'undefined' ? GYM_GEARS[b].ratio : 4);
   h.trussOk2 = b => !!ms.seq['truss:ok' + b];
   return h;
@@ -199,8 +200,7 @@ drawObject = function (ctx, m, o, px, py, ms, t) {
   else if (o.router) drawRouter(ctx, px, py, now);
   else if (o.type === 'portal' && o.powered && !o.powered(stateHelpers(m))) { ctx.strokeStyle = 'rgba(148,163,184,.6)'; ctx.setLineDash([3, 3]); ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(px + 16, py + 16, 11, 13, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]); ctx.lineWidth = 1; }
   else if (o.gymLever) drawGymLever(ctx, m, o, px, py, ms, now);
-  else if (o.lock) drawLock(ctx, o, px, py, ms, now);
-  else if (o.lamp) drawLamp(ctx, o, px, py, now);
+  else if (o.lock) drawLock(ctx, m, o, px, py, ms, now);
   else if (o.gearPickup) drawGear(ctx, px + 16, py + 17, o.teeth, now / 900, '#94a3b8');
   else if (o.gearSlot) drawAxle(ctx, o, px, py, ms, now);
   else handled = false;
@@ -223,7 +223,7 @@ function drawGymLever(ctx, m, o, px, py, ms, now) {
   let on = false;
   if (o.gymLever === 'omega') on = !!ms.sw[o.group];   // strømskinnene: grønn = snudd
   else if (o.gymLever === 'nabla') on = !!ms.sw[o.toggle || 'grav'];
-  else if (o.gymLever === 'basseng') on = !lockLvl(ms, o.sys || 0, o.n);
+  else if (o.gymLever === 'basseng') on = !lockLvl(ms, o.sys || 0, o.n, m.id);
   else if (o.gymLever === 'hc') on = !!ms.sw['b' + (o.blk || 0) + o.group];
   const k = pull ? Math.sin(Math.min(1, (now - pull.t0) / pull.dur) * Math.PI) : 0;
   ctx.fillStyle = '#1f2937'; ctx.fillRect(px + 6, py + 19, 20, 10);
@@ -232,7 +232,7 @@ function drawGymLever(ctx, m, o, px, py, ms, now) {
   ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(px + 16, py + 21); ctx.lineTo(px + 16 + Math.sin(ang) * 13, py + 21 - Math.cos(ang) * 13); ctx.stroke();
   ctx.fillStyle = on ? '#4ade80' : '#f87171'; ctx.beginPath(); ctx.arc(px + 16 + Math.sin(ang) * 13, py + 21 - Math.cos(ang) * 13, 3, 0, 7); ctx.fill(); ctx.lineWidth = 1;
   if (o.glyph) { ctx.fillStyle = '#fff'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'center'; ctx.fillText(o.glyph, px + 21, py + 28); }
-  if (o.gymLever === 'basseng') { ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'center'; ctx.fillText(`${lockLvl(ms, o.sys || 0, o.n)}/${lockCfg(o.sys || 0).cap[o.n - 1]}`, px + 16, py + 9); }
+  if (o.gymLever === 'basseng') { ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'center'; ctx.fillText(`${lockLvl(ms, o.sys || 0, o.n, m.id)}/${lockCfg(o.sys || 0, m.id).cap[o.n - 1]}`, px + 16, py + 9); }
 }
 function drawBelt(ctx, o, px, py, ms, now) {
   const d = beltDir(ms, o), col = o.group === 'A' ? ['#1e3a8a', '#60a5fa'] : ['#713f12', '#facc15'];
@@ -255,10 +255,10 @@ function drawRouter(ctx, px, py, now) {
   for (let i = 0; i < 4; i++) { ctx.fillStyle = Math.floor(now / 250 + i) % 3 ? '#22c55e' : '#14532d'; ctx.fillRect(px + 8 + i * 5, py + 20, 3, 2); }
   ctx.strokeStyle = '#94a3b8'; ctx.beginPath(); ctx.moveTo(px + 10, py + 10); ctx.lineTo(px + 8, py + 3); ctx.moveTo(px + 22, py + 10); ctx.lineTo(px + 24, py + 3); ctx.stroke();
 }
-function drawLock(ctx, o, px, py, ms, now) {
-  const n = o.lock, sys = o.sys || 0, cap = lockCfg(sys).cap[n - 1], A = GYM_ANIM.basseng[sys];
-  let lvl = lockLvl(ms, sys, n);
-  if (A) { const k = Math.min(1, (now - A.t0) / A.dur), e = 1 - Math.pow(1 - k, 3); lvl = A.from[n - 1] + (A.to[n - 1] - A.from[n - 1]) * e; if (k >= 1) delete GYM_ANIM.basseng[sys]; }
+function drawLock(ctx, m, o, px, py, ms, now) {
+  const n = o.lock, sys = o.sys || 0, cap = lockCfg(sys, m.id).cap[n - 1], A = GYM_ANIM.basseng[m.id + sys];
+  let lvl = lockLvl(ms, sys, n, m.id);
+  if (A) { const k = Math.min(1, (now - A.t0) / A.dur), e = 1 - Math.pow(1 - k, 3); lvl = A.from[n - 1] + (A.to[n - 1] - A.from[n - 1]) * e; if (k >= 1) delete GYM_ANIM.basseng[m.id + sys]; }
   const f = lvl / cap, top = py + 30 - 26 * f;
   ctx.fillStyle = '#334155'; ctx.fillRect(px, py, 32, 32);
   ctx.fillStyle = '#0f172a'; ctx.fillRect(px, py, 3, 32); ctx.fillRect(px + 29, py, 3, 32);
@@ -269,12 +269,6 @@ function drawLock(ctx, o, px, py, ms, now) {
     ctx.stroke(); ctx.lineWidth = 1;
   }
   for (let k = 1; k < cap; k++) { ctx.fillStyle = 'rgba(226,232,240,.6)'; ctx.fillRect(px + 3, py + 30 - 26 * k / cap, 4, 1); }
-}
-function drawLamp(ctx, o, px, py, now) {
-  const lit = omegaLit(mapState('omega_gym').sw)[o.lamp - 1];
-  if (lit) { const g = ctx.createRadialGradient(px + 16, py + 14, 2, px + 16, py + 14, 18 + Math.sin(now / 200) * 2); g.addColorStop(0, 'rgba(253,224,71,.9)'); g.addColorStop(1, 'rgba(253,224,71,0)'); ctx.fillStyle = g; ctx.fillRect(px - 6, py - 8, 44, 44); }
-  ctx.fillStyle = lit ? '#fde047' : '#374151'; ctx.beginPath(); ctx.arc(px + 16, py + 13, 8, 0, 7); ctx.fill();
-  ctx.fillStyle = '#6b7280'; ctx.fillRect(px + 12, py + 20, 8, 6); ctx.fillStyle = '#9ca3af'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'center'; ctx.fillText(String(o.lamp), px + 16, py + 31);
 }
 function drawGear(ctx, cx, cy, teeth, rot, color) {
   const r = 4 + teeth / 6, n = Math.max(6, Math.round(teeth / 3));

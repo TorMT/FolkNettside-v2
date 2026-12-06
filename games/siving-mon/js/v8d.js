@@ -80,6 +80,7 @@ const V8D_RT = (() => {
     if (!a) return;
     // Bosser og trenere uten oppdrag
     if (a.boss) return bossTalk(a.boss);
+    if (a.rare && typeof v14Rare === 'function') return v14Rare(G, a.rare);
     // Oppdrag som har et steg på dette ankeret
     for (const q of Q) {
       let status = questStatus(q);
@@ -155,6 +156,7 @@ const V8D_RT = (() => {
     const a = A[id], s = game.save;
     if (!s) return false;
     if (a.boss) return bossOpen(a.boss);
+    if (a.rare || a.kind === 'door') return true;
     if (a.trainer && !Q.some(q => q.steps.some(x => x.at === id))) return true;
     for (const q of Q) {
       const i = q.steps.findIndex(x => x.at === id || (x.set && x.set.includes(id)));
@@ -497,6 +499,12 @@ const V8D_RT = (() => {
         if (m.objects[x + ',' + y]) { console.warn('V8D: plassen er opptatt', id, x, y); continue; }
         const a = A[id], cond = () => anchorVisible(id), talk = 'v8d:' + id;
         EVENTS[talk] = () => interact(id);
+        if (a.kind === 'door') {   // V14: inngang til en grotte. Synlig hele tiden, men låst til du har feltangrepet og medaljene.
+          const fm = FIELD[a.field] || { name: a.field };
+          m.warp(x, y, { to: a.dungeon, at: 'entry', v8dAnchor: id, need: () => WORLD_STATE.abilities.has(a.field) && game.save.medals.length >= a.medals,
+            locked: `${a.name}: inngangen er sperret. Her trengs ${fm.name} og minst ${a.medals} medalje${a.medals > 1 ? 'r' : ''}.` });
+          m.anchor(a.dungeon, x, y + 1); continue;
+        }
         if (a.kind === 'npc') m.npc(x, y, Object.assign({ talk, dir: 'down', walker: a.sheet, color: '#0f766e', v8dAnchor: id, cond }, a.trainer && !Q.some(q => q.steps.some(s2 => s2.at === id)) ? {} : {}));
         else m.thing(x, y, { talk, color: a.color, glyph: a.glyph, v8dAnchor: id, cond });
       }
