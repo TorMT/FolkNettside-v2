@@ -194,22 +194,34 @@ const V8D_RT = (() => {
       const wrong = (expl) => { mistakes++; sfx('cancel'); return `<div class="card" style="border-color:#f87171"><b>${esc2(g.feedback[1] || 'Ikke helt.')}</b>${expl ? `<p class="small">${esc2(expl)}</p>` : ''}</div>`; };
       const right = () => { sfx('confirm'); return `<div class="card" style="border-color:#4ade80"><b>${esc2(g.feedback[0] || 'Riktig!')}</b></div>`; };
       const next = () => { lvl++; if (lvl >= g.levels.length) finish(true); else render(); };
+      // V9: Pensumforståelse (følgeren) gir ett ekstra hint per forsøk; Multimeter gir ett i elektriske oppgaver.
+      const hintSources = () => typeof V9SYS !== 'undefined' ? V9SYS.hintSources(g) : [];
+      let hints = 0;
+      const hintBtn = () => hints > 0 ? `<button data-hint class="ghost">💡 Hint (${hints}) · ${esc2(hintSources().join(', '))}</button>` : '';
+      const useHint = (fn) => { const b = body.querySelector('[data-hint]'); if (b) b.onclick = () => { if (hints <= 0) return; hints--; fn(); }; };
       function render() {
         const L = g.levels[lvl];
+        hints = hintSources().length;
         const eng = L.engine || g.engine;
         if (eng === 'choice') {
-          body.innerHTML = header() + `<p><b>${esc2(L.prompt)}</b></p><div class="row" style="flex-wrap:wrap;gap:8px">${L.options.map((o, i) => `<button data-o="${i}">${esc2(o)}</button>`).join('')}</div><div data-fb></div>`;
+          body.innerHTML = header() + `<p><b>${esc2(L.prompt)}</b></p><div class="row" style="flex-wrap:wrap;gap:8px">${L.options.map((o, i) => `<button data-o="${i}">${esc2(o)}</button>`).join('')}</div><div data-fb></div>${hintBtn()}`;
+          // Hint: stryk ett galt svar per hint
+          const strike = () => { const wrongs = [...body.querySelectorAll('[data-o]:not([disabled])')].filter(b => L.options[+b.dataset.o] !== L.answer);
+            if (wrongs.length) { const w = wrongs[Math.floor(Math.random() * wrongs.length)]; w.disabled = true; w.style.opacity = .35; }
+            const hb = body.querySelector('[data-hint]'); if (hb) hb.outerHTML = hintBtn() || '<p class="small muted">Galt svar er strøket.</p>'; useHint(strike); };
+          useHint(strike);
           body.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
             const ok = L.options[+b.dataset.o] === L.answer, fb = body.querySelector('[data-fb]');
             if (ok) { fb.innerHTML = right(); body.querySelectorAll('[data-o]').forEach(x => x.disabled = true); setTimeout(next, 700); }
             else { fb.innerHTML = wrong(g.solution) + `<button data-show class="ghost">Vis fasit</button>`; fb.querySelector('[data-show]').onclick = () => { fb.innerHTML += `<p class="small">Fasit: <b>${esc2(L.answer)}</b></p>`; }; }
           });
         } else if (eng === 'sequence') {
-          const pick = [];
+          const pick = []; let shown = false;
           const draw = () => {
             body.innerHTML = header() + `<p><b>${esc2(L.prompt)}</b></p><p>Trykk brikkene i riktig rekkefølge.</p>
               <div class="row" style="gap:8px">${L.cards.map((c, i) => `<button data-c="${i}" ${pick.includes(i) ? 'disabled' : ''}>${esc2(c)}</button>`).join('')}</div>
-              <p>Valgt: <b>${pick.map(i => esc2(L.cards[i])).join(' → ') || '…'}</b></p><div data-fb></div>${restartBtn}`;
+              <p>Valgt: <b>${pick.map(i => esc2(L.cards[i])).join(' → ') || '…'}</b></p><div data-fb></div>${restartBtn}${hintBtn()}${shown ? `<p class="small muted">Hint: neste brikke er «${esc2(L.answer[pick.length] ?? '')}».</p>` : ''}`;
+            useHint(() => { shown = true; draw(); setTimeout(() => { shown = false; }, 0); });
             body.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
               pick.push(+b.dataset.c);
               if (pick.length === L.answer.length) {
@@ -239,11 +251,23 @@ const V8D_RT = (() => {
               <div style="display:inline-block;border:2px solid #0f172a">${cells}</div>
               <p class="small">Piltaster eller knappene. ${g.engine === 'ship' ? `Bøye ${Math.min(target, buoys)} av ${buoys}. Kollisjoner: ${hits}${maxHits < 99 ? ' (maks ' + maxHits + ')' : ''}.${L.drift ? ' Strømmen drar deg østover hvert fjerde trekk.' : ''}` : `Trekk: ${moves}/${max}.`}</p>
               <div class="row" style="gap:6px"><button data-d="left">←</button><button data-d="up">↑</button><button data-d="down">↓</button><button data-d="right">→</button></div>
-              <div data-fb>${msg}</div>${restartBtn}`;
+              <div data-fb>${msg}</div>${restartBtn}${hintBtn()}`;
             body.querySelectorAll('[data-d]').forEach(b => b.onclick = () => move(b.dataset.d));
+            useHint(() => { const d = nextStep(); draw(d ? `<p class="small">Hint: gå ${({ left: 'til venstre', right: 'til høyre', up: 'opp', down: 'ned' })[d]}.</p>` : ''); });
             body.querySelector('[data-restart]').onclick = () => render();
           };
           const blocked = (x, y) => !rows[y] || rows[y][x] === undefined || rows[y][x] === '#';
+          // Hint: første steg på korteste vei til neste mål (bøye eller ◎), uten strøm
+          function nextStep() {
+            let goal = null; rows.forEach((r, y) => r.forEach((c, x) => { if (g.engine === 'ship' ? c === String(target) : (L.goal && x === L.goal[0] && y === L.goal[1])) goal = [x, y]; }));
+            if (!goal) return null;
+            const seen = new Map([[px + ',' + py, null]]), q = [[px, py]];
+            while (q.length) { const [x, y] = q.shift(); if (x === goal[0] && y === goal[1]) break;
+              for (const [d, dx, dy] of [['left', -1, 0], ['right', 1, 0], ['up', 0, -1], ['down', 0, 1]]) { const k = (x + dx) + ',' + (y + dy); if (blocked(x + dx, y + dy) || seen.has(k)) continue; seen.set(k, [x, y, d]); q.push([x + dx, y + dy]); } }
+            let k = goal[0] + ',' + goal[1], d = null; if (!seen.has(k)) return null;
+            while (seen.get(k)) { const [x, y, dd] = seen.get(k); d = dd; k = x + ',' + y; }
+            return d;
+          }
           function move(d) {
             if (done) return;
             const [dx, dy] = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[d];
@@ -262,14 +286,15 @@ const V8D_RT = (() => {
           const prev = UI.active.onKey;
           UI.active.onKey = k => { if (['left', 'right', 'up', 'down'].includes(k)) return move(k); return prev(k); };
         } else if (g.engine === 'timing') {
-          const zone = Math.max(0.12, L.windowMs / 3000), need = L.successes;
+          let zone = Math.max(0.12, L.windowMs / 3000); const need = L.successes;
           let hits = 0, t0 = performance.now(), raf, center = 0.3 + Math.random() * 0.4, stopped = false;
           body.innerHTML = header() + `<p><b>Trykk når markøren er i den grønne sonen. ${need} treff trengs.</b></p>
             <div style="position:relative;height:28px;background:#1e293b;border-radius:6px;overflow:hidden"><div data-z style="position:absolute;top:0;bottom:0;background:#16a34a"></div><div data-m style="position:absolute;top:0;bottom:0;width:4px;background:#fde047"></div></div>
-            <p data-n>Treff: 0/${need}</p><button data-hit>Trekk inn!</button><div data-fb></div>`;
+            <p data-n>Treff: 0/${need}</p><button data-hit>Trekk inn!</button><div data-fb></div>${hintBtn()}`;
           const z = body.querySelector('[data-z]'), mk = body.querySelector('[data-m]');
           const place = () => { z.style.left = ((center - zone / 2) * 100) + '%'; z.style.width = (zone * 100) + '%'; };
           place();
+          useHint(() => { zone = Math.min(0.5, zone * 1.6); place(); const hb = body.querySelector('[data-hint]'); if (hb) hb.outerHTML = '<p class="small muted">Sonen er bredere for dette nivået.</p>'; });
           const pos = () => { const p = ((performance.now() - t0) / (L.windowMs * 2.2)) % 2; return p < 1 ? p : 2 - p; };
           const tick = () => { if (stopped || !body.isConnected) return; mk.style.left = (pos() * 100) + '%'; raf = requestAnimationFrame(tick); };
           tick();

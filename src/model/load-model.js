@@ -1,10 +1,10 @@
-import {extension} from "../viewers/utils.js?v=a48bc7a2c774859283206499576a910019699717";
-import {parseCADBuffer} from "./parsers/cad-runtime.js?v=a48bc7a2c774859283206499576a910019699717";
-import {parse3MF} from "./parsers/three-mf.js?v=a48bc7a2c774859283206499576a910019699717";
-import {parseSTL} from "./parsers/stl.js?v=a48bc7a2c774859283206499576a910019699717";
-import {parseOBJ} from "./parsers/obj.js?v=a48bc7a2c774859283206499576a910019699717";
-import {nativeFusionPlaceholder,parseFusionArchive} from "./parsers/fusion-archive.js?v=a48bc7a2c774859283206499576a910019699717";
-import {parseGLB} from "./parsers/gltf.js?v=a48bc7a2c774859283206499576a910019699717";
+import {extension} from "../viewers/utils.js?v=99b4c8c8ae6efa06457053b87ddc392a028bd442";
+import {parseCADBuffer} from "./parsers/cad-runtime.js?v=99b4c8c8ae6efa06457053b87ddc392a028bd442";
+import {parse3MF} from "./parsers/three-mf.js?v=99b4c8c8ae6efa06457053b87ddc392a028bd442";
+import {parseSTL} from "./parsers/stl.js?v=99b4c8c8ae6efa06457053b87ddc392a028bd442";
+import {parseOBJ} from "./parsers/obj.js?v=99b4c8c8ae6efa06457053b87ddc392a028bd442";
+import {nativeFusionPlaceholder,parseFusionArchive} from "./parsers/fusion-archive.js?v=99b4c8c8ae6efa06457053b87ddc392a028bd442";
+import {parseGLB} from "./parsers/gltf.js?v=99b4c8c8ae6efa06457053b87ddc392a028bd442";
 
 export function applyModelRules(documentModel,rules=[]){
   for(const component of documentModel.components){

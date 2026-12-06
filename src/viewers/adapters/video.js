@@ -1,5 +1,5 @@
-import {localVideoProgress} from "../../video/progress-store.js?v=a48bc7a2c774859283206499576a910019699717";
-import {previewContentURL} from "../utils.js?v=a48bc7a2c774859283206499576a910019699717";
+import {localVideoProgress} from "../../video/progress-store.js?v=99b4c8c8ae6efa06457053b87ddc392a028bd442";
+import {previewContentURL} from "../utils.js?v=99b4c8c8ae6efa06457053b87ddc392a028bd442";
 
 export async function render(container,resource){
   const wrap=document.createElement("div");

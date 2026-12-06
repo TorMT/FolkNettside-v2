@@ -241,5 +241,22 @@ const V9SYS = (() => {
   // Nattesyn: lysradius i mørke grotter +2 ruter (åpner ikke Lys-porter). Fotogen: et lite fotohint ved foto.
   const lightBonus = () => (followerAbility()?.params.lightRadiusBonus || 0) * 32;
   const photoHint = () => has('v9_photogenic') ? `${monName(followerMon())} poserer! Det blir et fint bilde i ${weatherLabel().toLowerCase()}.` : null;
-  return { abilityOf: abilityOf9, followerAbility, fishMiss, fishTable, install, check, nearest, eventOk, methodOk, deco, lightBonus, photoHint };
+  // Hint i minispill: Pensumforståelse (følgeren) og Multimeter (elektriske oppgaver)
+  const ELECTRIC = ['circuit', 'v8_circuit_check'];
+  function hintSources(g) {
+    const out = [];
+    if (has('v9_study')) out.push('Pensumforståelse');
+    if (game.save?.bag.v9_multimeter && ELECTRIC.includes(g.id)) out.push('Multimeter');
+    return out;
+  }
+  // Undervannskamera: i fotomodus registreres motiver (V9-funn) du alt har oppdaget i rommet du står i
+  function cameraShot() {
+    const s = game.save; if (!s?.bag.v9_kamera) return null;
+    const v = st(); v.photos = v.photos || {};
+    const here = C.collectibles.filter(c => c.area === s.map && v.collections[c.id] && !v.photos[c.id]);
+    for (const c of here) v.photos[c.id] = osloNow().day;
+    if (here.length) game.autosave();
+    return here.length ? `Undervannskamera: ${here.length} motiv${here.length > 1 ? 'er' : ''} registrert (${Object.keys(v.photos).length} totalt).` : null;
+  }
+  return { abilityOf: abilityOf9, followerAbility, fishMiss, fishTable, install, check, nearest, eventOk, methodOk, deco, lightBonus, photoHint, hintSources, cameraShot };
 })();

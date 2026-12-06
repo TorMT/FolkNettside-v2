@@ -1,4 +1,4 @@
-import {quizStorageKey,answerMatches} from "./quiz-core.js?v=a48bc7a2c774859283206499576a910019699717";
+import {quizStorageKey,answerMatches} from "./quiz-core.js?v=99b4c8c8ae6efa06457053b87ddc392a028bd442";
 
 function storageKey(resource){return quizStorageKey(resource)+":mistake-bank.v1"}
 function hash(text){

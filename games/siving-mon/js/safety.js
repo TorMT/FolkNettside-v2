@@ -16,7 +16,7 @@ function returnPathExists(m, sx, sy, slvl) {
     const o = objAt(m, x, y);
     if (o && (o.type === 'warp' || o.type === 'portal') && o.to && (!o.cond || o.cond(stateHelpers(m)))) return true;
     // Prøvegåter: står du ved en spak, bryter eller et tilbakestillingshjul, kan du selv åpne veien igjen
-    return [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => { const q = objAt(m, x + dx, y + dy); return q && (q.gymLever || q.toggle || ['basseng_fyll', 'berg_reset', 'smor_aksel', 'aar_lasttest'].includes(q.talk) || q.truss); });
+    return [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => { const q = objAt(m, x + dx, y + dy); return q && (q.gymLever || q.toggle || ['basseng_fyll', 'berg_reset', 'smor_aksel', 'aar_lasttest', 'gym_master_reset'].includes(q.talk) || q.truss); });
   };
   while (q.length) {
     const [x, y, l] = q.shift();

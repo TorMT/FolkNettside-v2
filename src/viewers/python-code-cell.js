@@ -1,5 +1,5 @@
-import {escapeHTML} from "./utils.js?v=a48bc7a2c774859283206499576a910019699717";
-import {renderPythonLines,pythonHighlightedLines,changeIndent,insertPythonNewline} from "./python-syntax.js?v=a48bc7a2c774859283206499576a910019699717";
+import {escapeHTML} from "./utils.js?v=99b4c8c8ae6efa06457053b87ddc392a028bd442";
+import {renderPythonLines,pythonHighlightedLines,changeIndent,insertPythonNewline} from "./python-syntax.js?v=99b4c8c8ae6efa06457053b87ddc392a028bd442";
 
 export function mountPythonCodeCell(container,{
   source="",title="Python",onRun=async()=>{},onStop=()=>{},output="",maxEditorHeight=520
