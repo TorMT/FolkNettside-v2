@@ -609,7 +609,7 @@ async function interact() {
       case 'sign': return UI.say(o.text);
       case 'npc':
         if (o.trainer && !WORLD_STATE.beaten.has(o.trainer)) return G.battle(o.trainer, { ask: !!(o.optional || TRAINERS[o.trainer].optional) });
-        if (o.trainer) { const tt = TRAINERS[o.trainer].talk; return tt && EVENTS[tt] ? runEvent(tt, o) : trainerRepeat(o.trainer); }
+        if (o.trainer) { const tt = TRAINERS[o.trainer].talk; if (tt && EVENTS[tt]) return runEvent(tt, o); if (typeof V10P !== 'undefined' && await V10P.rematch(o.trainer)) return; return trainerRepeat(o.trainer); }
         return talk(o.talk, o);
       case 'thing': return talk(o.talk, o);
       case 'item':
@@ -925,6 +925,7 @@ async function openMenu() {
       ['ach', '🏆', 'Prestasjoner', `${nAch}/${Object.keys(ACHIEVEMENTS).length}`],
       ...(typeof isStranded === 'function' && isStranded() ? [['safe', '🧭', 'Tilbake til trygt sted', esc(safePlaceName())]] : []),
       ['map', '🗺️', 'Kart', s.flags.bus ? 'Hele byen + buss' : 'Hele byen'],
+      ...(typeof V10P !== 'undefined' ? V10P.menuTiles() : []),
       ['sound', '⚙️', 'Innstillinger', Settings.cfg.muted ? 'Lyd av' : 'Lyd, tekst, løping'],
       ['save', '💾', 'Lagre', online ? 'Server + lokalt' : 'I nettleseren'],
       ...(game.admin ? [['dev', '🛠️', 'Utvikler', typeof DEV !== 'undefined' && DEV.on ? 'Testlagring (F2)' : 'Admin (F2)']] : []),
@@ -938,7 +939,8 @@ async function openMenu() {
     }, { size: 'menu' });
     const run = { party: partyPanel, dex: dexPanel, quests: () => questPanel(), dev: () => devPanel(), bag: bagPanel, card: profilePanel, net: () => multiplayerHub(), wardrobe: wardrobePanel, ach: achievementsPanel, bus: busPanel, map: () => mapPanel(false), safe: () => returnToSafety(), sound: settingsPanel, save: () => saveNow() };
     if (pick === 'home') { await saveNow(true); Net.stop(); game.save = null; Sound.music('tittel'); return startMenu(); }
-    if (run[pick]) await run[pick]();
+    if (typeof V10P !== 'undefined' && V10P.menuRun[pick]) await V10P.menuRun[pick]();
+    else if (run[pick]) await run[pick]();
   } finally { if (game.save) game.busy = false; }
 }
 async function saveNow(quiet) {
