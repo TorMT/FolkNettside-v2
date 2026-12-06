@@ -94,7 +94,51 @@ const V15 = (() => {
     s.flags.v15_tour_won = week; s.money += 1500; G.give('prokapsel', 5);
     await G.say('Du vant Samfundet-turneringen! Du fikk 1500 kr og 5 Pro-kapsler.'); game.autosave();
   }
-  return { visit, fishBoard, tournament, inHub };
+  // ---------- Felles bosskamp: to spillere slår mot samme sjef. Hver tar opptil to kamper; ved 100 % får begge premie. ----------
+  const COOP_BOSS = 'Massivtrus';   // tung Tre/Stål-art; hver spiller kan bidra med høyst 60 %, så den må slås sammen
+  const COOP_PRIZE = { money: 1000, item: 'prokapsel', qty: 3 };
+  function coopBoss(top) {
+    const sp = ID[COOP_BOSS] ?? Object.values(SPECIES).sort((x, y) => y.base.reduce((a, b) => a + b, 0) - x.base.reduce((a, b) => a + b, 0))[0].id;
+    return createMon(sp, Math.min(100, top + 6));
+  }
+  async function coopClaim(G, c) {
+    const s = game.save, key = 'v15_coop_' + c.id;
+    if (!c.done || s.flags[key]) return false;
+    s.flags[key] = true; s.money += COOP_PRIZE.money; G.give(COOP_PRIZE.item, COOP_PRIZE.qty); game.autosave();
+    await G.say(`Sjefen er slått sammen med ${c.partner}! Du fikk ${COOP_PRIZE.money} kr og ${COOP_PRIZE.qty} × ${ITEMS[COOP_PRIZE.item].name}.`);
+    return true;
+  }
+  async function coop(G) {
+    const s = game.save;
+    if (!Api.token) return G.say('Frivillig: «Felles bosskamp er for innloggede studenter.»');
+    let c; try { c = await Api.call('coop_state', {}); } catch (e) { return G.say('Felles bosskamp er ikke tilgjengelig akkurat nå.'); }
+    if (c.active && await coopClaim(G, c)) return;
+    if (!c.active || c.done) {
+      const others = (Net.state?.online || []).filter(o => o.hasTeam).map(o => o.username);
+      if (!others.length) return G.say('Frivillig: «Felles bosskamp krever en makker som er pålogget nå. Ingen andre er inne akkurat nå.»');
+      const i = await G.choose('Frivillig: «Hvem vil du ta sjefen sammen med?»', [...others.slice(0, 6), 'Avbryt']);
+      if (i < 0 || i >= Math.min(6, others.length)) return;
+      try { c = await Api.call('coop_start', { user: others[i] }); } catch (e) { return G.say(e.message || 'Kunne ikke starte.'); }
+      await G.say(`Frivillig: «Dere har 30 minutter. Hver av dere får to forsøk og kan bidra med høyst 60 %, så dere må begge være med. ${others[i]} kan bli med ved å snakke med meg.»`);
+    }
+    await G.say(`Felles sjef med ${c.partner}: ${c.progress} % slått. Dine forsøk: ${c.myHits}/2 · ${c.partner}: ${c.partnerHits}/2.`);
+    if (c.myHits >= 2) return G.say('Du har brukt begge forsøkene. Nå er det makkerens tur.');
+    if (!alive(s.party).length) return G.say('Frivillig: «Du trenger et lag som kan kjempe.»');
+    if (!await G.yes('Ta et forsøk mot sjefen nå?')) return;
+    const top = Math.max(...s.party.map(m => m.level)), boss = coopBoss(top), full = boss.hp;
+    const res = await runBattle({ team: [boss], trainerName: 'Felles sjef', coop: true });
+    const pct = res === 'win' ? 100 : Math.round(Math.max(0, 1 - Math.max(0, boss.hp) / full) * 100);
+    healAll(s.party); game.autosave();
+    try { c = await Api.call('coop_hit', { pct }); } catch (e) { return G.say(e.message || 'Skaden ble ikke registrert.'); }
+    await G.say(`Forsøket ditt tok ${pct} % av sjefen (du kan bidra med høyst 60 % totalt). Til sammen: ${c.progress} %.`);
+    await coopClaim(G, c);
+  }
+  async function volunteer(G) {
+    const i = await G.choose('Frivillig: «Hva kan jeg hjelpe med?»', ['Samfundet-turneringen (fredag)', 'Felles bosskamp (to spillere)', 'Ingenting']);
+    if (i === 0) return tournament(G);
+    if (i === 1) return coop(G);
+  }
+  return { visit, fishBoard, tournament, coop, volunteer, inHub };
 })();
-EVENTS.v15_turnering = G => V15.tournament(G);
+EVENTS.v15_turnering = G => V15.volunteer(G);
 EVENTS.v15_fisketavle = G => V15.fishBoard(G);

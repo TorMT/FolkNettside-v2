@@ -256,5 +256,22 @@ class SivingMonOwnershipTests(unittest.TestCase):
         me = [o for o in online if o["username"] == "vera"][0]
         self.assertEqual((me["map"], me["x"], me["y"]), ("samfundet", 5, 6))
 
+    def test_9_coop(self):
+        # V15: felles bosskamp. Begge må være pålogget; maks 60 % per kamp og to kamper hver; ferdig ved 100 %.
+        a = self.call("register", username="xena", password="Sterkt-pass-9")["token"]
+        b = self.call("register", username="yrja", password="Sterkt-pass-9")["token"]
+        self.assertEqual(self.call("coop_start", token=a, user="yrja").get("_status"), 400)   # yrja er ikke pålogget
+        self.call("ping", token=a); self.call("ping", token=b)
+        st = self.call("coop_start", token=a, user="yrja")
+        self.assertEqual((st["partner"], st["progress"], st["done"]), ("yrja", 0, False))
+        self.assertEqual(self.call("coop_start", token=b, user="xena").get("_status"), 409)
+        self.assertEqual(self.call("coop_state", token=b)["partner"], "xena")
+        self.assertEqual(self.call("coop_hit", token=a, pct=95)["progress"], 60)
+        self.assertEqual(self.call("coop_hit", token=a, pct=10).get("_status"), 429)
+        r = self.call("coop_hit", token=b, pct=45)
+        self.assertEqual((r["progress"], r["done"]), (100, True))
+        self.assertEqual(self.call("coop_hit", token=b, pct=10).get("_status"), 404)
+        self.assertTrue(self.call("coop_state", token=a)["done"])
+
 if __name__ == "__main__":
     unittest.main()

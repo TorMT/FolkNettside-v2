@@ -141,6 +141,9 @@ function db(): PDO {
     $pdo->exec('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)');
     // V15: fiskekonkurranse per uke, og hvor spillerne står (synlige venner i hub-områdene)
     $pdo->exec('CREATE TABLE IF NOT EXISTS fish_scores (user_id INTEGER NOT NULL, week TEXT NOT NULL, points INTEGER NOT NULL DEFAULT 0, last INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (user_id, week))');
+    // V15: felles bosskamp for to spillere. Hver spiller tar opptil to kamper; skaden (i prosent av sjefens HP) legges sammen.
+    $pdo->exec('CREATE TABLE IF NOT EXISTS coop (id INTEGER PRIMARY KEY AUTOINCREMENT, a INTEGER NOT NULL, b INTEGER NOT NULL, created INTEGER NOT NULL,
+        dmg_a INTEGER NOT NULL DEFAULT 0, dmg_b INTEGER NOT NULL DEFAULT 0, hits_a INTEGER NOT NULL DEFAULT 0, hits_b INTEGER NOT NULL DEFAULT 0, last_hit INTEGER NOT NULL DEFAULT 0)');
     $cols = array_column($pdo->query('PRAGMA table_info(presence)')->fetchAll(), 'name');
     if (!in_array('map', $cols, true)) { $pdo->exec('ALTER TABLE presence ADD COLUMN map TEXT'); $pdo->exec('ALTER TABLE presence ADD COLUMN x INTEGER'); $pdo->exec('ALTER TABLE presence ADD COLUMN y INTEGER'); }
     $pdo->exec('CREATE TABLE IF NOT EXISTS mon_owner (
@@ -516,6 +519,20 @@ const SKIN_RE = '/^[a-z_]{1,24}$/';
 // V15: uke og ukedag i norsk tid (fiskekonkurranse lørdag, turnering fredag). SIVINGMON_TEST_WEEKDAY overstyrer i testene.
 function iso_week(): string { $d = new DateTimeImmutable('now', new DateTimeZone('Europe/Oslo')); return $d->format('o-\WW'); }
 function oslo_weekday(): int { $t = getenv('SIVINGMON_TEST_WEEKDAY'); if (is_string($t) && $t !== '') return (int)$t; return (int)(new DateTimeImmutable('now', new DateTimeZone('Europe/Oslo')))->format('N'); }
+function coop_of(int $uid, bool $includeDone = false): ?array {
+    $q = db()->prepare('SELECT * FROM coop WHERE (a = ? OR b = ?) AND created >= ? ORDER BY id DESC LIMIT 1');
+    $q->execute([$uid, $uid, time() - 1800]);
+    $c = $q->fetch() ?: null;
+    if ($c && !$includeDone && (int)$c['dmg_a'] + (int)$c['dmg_b'] >= 100) return null;
+    return $c;
+}
+function coop_view(array $c, int $me): array {
+    $mine = (int)$c['a'] === $me ? 'a' : 'b'; $other = $mine === 'a' ? 'b' : 'a';
+    $n = db()->prepare('SELECT username FROM users WHERE id = ?'); $n->execute([(int)$c[$other]]);
+    $total = min(100, (int)$c['dmg_a'] + (int)$c['dmg_b']);
+    return ['active' => true, 'id' => (int)$c['id'], 'partner' => $n->fetchColumn(), 'progress' => $total, 'done' => $total >= 100,
+        'myHits' => (int)$c['hits_' . $mine], 'partnerHits' => (int)$c['hits_' . $other], 'expires' => (int)$c['created'] + 1800];
+}
 function team_of(array $save): array {
     $rules = $save['rules'] ?? null;
     return array_map(fn($m) => [
@@ -1180,6 +1197,40 @@ case 'tour_ghosts': {
     }
     shuffle($pool);
     out(['week' => iso_week(), 'opponents' => array_slice($pool, 0, 3)]);
+}
+
+case 'coop_start': {
+    // Start en felles bosskamp med en annen pålogget spiller. Varer i 30 minutter.
+    $u = auth(); no_admin($u, 'delta i felles bosskamp');
+    $me = (int)$u['id'];
+    $to = user_id_by_name((string)param('user', ''));
+    if ($to === $me) fail('Du kan ikke samarbeide med deg selv');
+    $p = db()->prepare('SELECT seen FROM presence WHERE user_id = ?'); $p->execute([$to]);
+    if (time() - (int)$p->fetchColumn() > ONLINE_SECONDS) fail('Spilleren er ikke pålogget');
+    if (coop_of($me) || coop_of($to)) fail('En av dere er allerede med i en felles bosskamp', 409);
+    $r = db()->prepare('SELECT MAX(created) FROM coop WHERE a = ?'); $r->execute([$me]);
+    if (time() - (int)$r->fetchColumn() < 300) fail('Vent litt før du starter en ny felles bosskamp', 429);
+    db()->prepare('INSERT INTO coop (a, b, created) VALUES (?, ?, ?)')->execute([$me, $to, time()]);
+    out(coop_view(coop_of($me), $me));
+}
+
+case 'coop_state': {
+    $u = auth(); $me = (int)$u['id'];
+    $c = coop_of($me, true);
+    out($c ? coop_view($c, $me) : ['active' => false]);
+}
+
+case 'coop_hit': {
+    // Skade i prosent av sjefens HP etter én kamp. Maks 60 % per spiller totalt, maks to kamper per spiller, 20 s mellom.
+    $u = auth(); $me = (int)$u['id'];
+    $c = coop_of($me) ?? fail('Ingen aktiv felles bosskamp', 404);
+    $side = (int)$c['a'] === $me ? 'a' : 'b';
+    if ((int)$c['hits_' . $side] >= 2) fail('Du har brukt begge kampene dine', 409);
+    if (time() - (int)$c['last_hit'] < 20 && (int)$c['last_hit'] > 0 && (int)$c['hits_' . $side] > 0) fail('Vent litt mellom kampene', 429);
+    $pct = max(0, min(60, (int)param('pct', 0)));
+    // Hver spiller kan bidra med høyst 60 % totalt, så sjefen kan bare slås sammen
+    db()->prepare("UPDATE coop SET dmg_$side = MIN(60, dmg_$side + ?), hits_$side = hits_$side + 1, last_hit = ? WHERE id = ?")->execute([$pct, time(), (int)$c['id']]);
+    out(coop_view(coop_of($me, true), $me));
 }
 
 case 'chat': {
