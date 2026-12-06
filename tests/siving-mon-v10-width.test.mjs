@@ -1,0 +1,15 @@
+// V10.1 breddekrav: flyttelisten er entydig og modulen lastes etter alle moduler som legger objekter på Trondheim.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const root = new URL("../games/siving-mon/", import.meta.url);
+test("V10.1: breddemodulen er entydig og lastes sist", () => {
+  const html = readFileSync(new URL("index.html", root), "utf8"), src = readFileSync(new URL("js/v10/width-qol.js", root), "utf8");
+  const pos = f => html.indexOf(`src="${f}"`);
+  for (const f of ["js/v8d.js", "js/v9/maps-v9.js", "js/v10/map-qol.js", "js/v10/terrain-qol.js", "js/v9/systems-rt.js"]) assert.ok(pos(f) > 0 && pos(f) < pos("js/v10/width-qol.js"), f);
+  const moves = [...src.matchAll(/\[\[(\d+), (\d+)\], \[(\d+), (\d+)\]/g)].map(m => [m[1] + "," + m[2], m[3] + "," + m[4]]);
+  assert.ok(moves.length >= 25);
+  const from = moves.map(m => m[0]), to = moves.map(m => m[1]);
+  assert.equal(new Set(from).size, from.length); assert.equal(new Set(to).size, to.length);
+  for (const t of to) assert.ok(!from.includes(t), "mål er også en kilde: " + t);
+});
