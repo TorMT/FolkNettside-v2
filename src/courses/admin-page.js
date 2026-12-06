@@ -1,6 +1,6 @@
-import {escapeHTML as esc} from "../viewers/utils.js?v=ca14cd07bb063d6cd3ea9de493bd6af23cd5a1ec";
-import {checkCourseAdmin,saveCourseLabel,deleteCourseLabel} from "../platform/folk-course-admin.js?v=ca14cd07bb063d6cd3ea9de493bd6af23cd5a1ec";
-import {getFolkAccountSnapshot} from "../platform/folkside-auth.js?v=ca14cd07bb063d6cd3ea9de493bd6af23cd5a1ec";
+import {escapeHTML as esc} from "../viewers/utils.js?v=1ffd9b2b2bf1d5e501789dfd4b5a3e83b419120e";
+import {checkCourseAdmin,saveCourseLabel,deleteCourseLabel} from "../platform/folk-course-admin.js?v=1ffd9b2b2bf1d5e501789dfd4b5a3e83b419120e";
+import {getFolkAccountSnapshot} from "../platform/folkside-auth.js?v=1ffd9b2b2bf1d5e501789dfd4b5a3e83b419120e";
 
 export function courseAdminTargets(course){
   if(!course||!Number.isInteger(Number(course.semester))||!course.code)return [];

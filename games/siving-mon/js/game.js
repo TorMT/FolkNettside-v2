@@ -408,7 +408,10 @@ async function loadGame(choice) {
     await withBusy(() => runEvent('prolog_start'));
   } else {
     if (typeof v10FixPosition === 'function') v10FixPosition();
-    syncWorldState(); game.saveLocal();
+    syncWorldState();
+    // V12: står en gammel lagring på en rute der det nå står et nytt møbel, flyttes den til rommets inngang (ingenting annet endres)
+    if (typeof V12 !== 'undefined') try { V12.relocateSave(game.save); } catch (e) { console.warn(e); }
+    game.saveLocal();
     if (Api.token) game.syncServer().catch(e => toast(e.message));
   }
   Settings.adopt(game.save);
@@ -520,6 +523,13 @@ async function step(dir) {
     if (o.once) s.flags['ev_' + m.id + '_' + o.x + '_' + o.y] = true;
     await withBusy(() => runEvent(o.id, o)); game.autosave(); return;
   }
+  // Prøvegåter: strømskinner og glatt gulv flytter deg videre av seg selv (js/data/gym-puzzles.js)
+  const forced = typeof gymForce === 'function' ? gymForce(m, nx, ny, dir) : null;
+  if (forced && (game.forceN = (game.forceN || 0) + 1) < 80) {
+    game.busy = true; await new Promise(r => setTimeout(r, game.anim.dur)); game.busy = false;
+    return step(forced);
+  }
+  game.forceN = 0;
   const reg = regionAt(m, nx, ny);
   if (reg && !s.visited.includes(reg)) s.visited.push(reg);
   if (reg !== game.lastRegion) { if (typeof npcAwayReset === 'function') npcAwayReset(); const first = game.lastRegion === undefined; game.lastRegion = reg; Sound.area(); showArea(reg); if (!first) { await maybeRandomEvent(reg); if (UI.active) return; } }
@@ -547,6 +557,7 @@ function levelMove(m, s, nx, ny, dir) {
 async function doWarp(o) {
   const s = game.save;
   if (o.cond && !o.cond(stateHelpers(curMap()))) { if (o.locked) await UI.say(o.locked); s.y -= DIRV[s.dir][1]; s.x -= DIRV[s.dir][0]; return; }
+  if (o.need && !o.need()) { await UI.say(o.locked || 'Du kommer ikke inn her ennå.'); s.y -= DIRV[s.dir][1]; s.x -= DIRV[s.dir][0]; return; }   // synlig, men låst inngang (V14-grottene)
   if (o.event) { await runEvent(o.event, o); if (!o.to) { s.x -= DIRV[s.dir][0]; s.y -= DIRV[s.dir][1]; s.dir = 'down'; } game.autosave(); if (!o.to) return; }
   if (o.to && getMap(o.to).needsLight && !WORLD_STATE.abilities.has('lys')) {
     await useField('lys'); s.x -= DIRV[s.dir][0]; s.y -= DIRV[s.dir][1]; return;
@@ -581,6 +592,7 @@ async function warpTo(map, x, y, dir) {
 }
 async function usePortal(m, o) {
   if (o.needs && !WORLD_STATE.abilities.has(o.needs)) return UI.say(`En portal flimrer, men den er ustabil. ${FIELD_MOVES[o.needs].info} krever ${FIELD_MOVES[o.needs].name}.`);
+  if (o.powered && !o.powered(stateHelpers(m))) return;   // portal uten strøm: du står bare på plattformen
   const other = Object.values(m.objects).find(p => p.type === 'portal' && p.pair === o.pair && p !== o);
   if (other) { const s = game.save; s.x = other.x; s.y = other.y + 1; if (!walkable(m, s.x, s.y)) s.y = other.y - 1; }
 }
@@ -609,11 +621,11 @@ async function interact() {
         await UI.say(o.text ? o.text(ms.sw[o.group]) : `Du ${ms.sw[o.group] ? 'slo på' : 'slo av'} bryteren.`); game.autosave(); return;
       case 'slot': {
         const key = x + ',' + y;
-        if (ms.slots[key]) return;
+        if (ms.slots[key]) return o.truss && EVENTS.aar_vend ? runEvent('aar_vend', o) : undefined;   // Tre-prøven: vend diagonalen
         if (o.needs && !WORLD_STATE.abilities.has(o.needs)) return UI.say(o.hint || `Her trengs ${FIELD_MOVES[o.needs].name}.`);
         if (o.item && !G.has(o.item)) return UI.say(o.hint || `Her mangler det noe. Du trenger ${ITEMS[o.item].name}.`);
         if (o.item) G.take(o.item, 1);
-        ms.slots[key] = true; await UI.say(o.done || 'Det passet!'); game.autosave(); return;
+        ms.slots[key] = true; if (typeof gymFx === 'function') gymFx(m.id, x, y, 'dust'); await UI.say(o.done || 'Det passet!'); game.autosave(); return;
       }
       case 'node': {
         if (ms.seq[o.group + ':done']) return UI.say('Noden er allerede aktiv.');
@@ -1038,12 +1050,12 @@ function bagPanel() {
   return UI.panel('Sekk', (body, close) => {
     const render = () => {
       const s = game.save;
-      const groups = [['Fangst', ['ball']], ['Helbredelse', ['heal', 'cure', 'revive', 'pp']], ['Spesielt', ['levelup', 'fossil', 'evolution']], ['Feltmanualer', ['manual']], ['Nøkkelgjenstander', ['key', 'quest']]];
+      const groups = [['Fangst', ['ball']], ['Helbredelse', ['heal', 'cure', 'revive', 'pp']], ['Mat', ['food']], ['Spesielt', ['levelup', 'fossil', 'evolution']], ['Feltmanualer', ['manual']], ['Nøkkelgjenstander', ['key', 'quest']]];
       body.innerHTML = `<p><b>${s.money} kr</b></p>` + groups.map(([title, kinds]) => {
         const list = Object.entries(ITEMS).filter(([k, it]) => s.bag[k] > 0 && kinds.includes(it.kind));
         if (!list.length) return '';
         return `<h3>${title}</h3>` + list.map(([k, it]) => `<div class="item"><div><b>${esc(it.name)}</b> × ${s.bag[k]}<br><small class="muted">${esc(it.info)}</small></div>
-          ${['heal', 'cure', 'revive', 'levelup', 'pp', 'manual', 'evolution'].includes(it.kind) || it.use ? `<button data-use="${k}">Bruk</button>` : ''}</div>`).join('');
+          ${['heal', 'cure', 'revive', 'levelup', 'pp', 'manual', 'evolution', 'food'].includes(it.kind) || it.use ? `<button data-use="${k}">Bruk</button>` : ''}</div>`).join('');
       }).join('') + (Object.keys(s.held).length ? '<h3>Holdegjenstander</h3>' + Object.entries(s.held).map(([k, n]) => `<div class="item"><div class="shop-name">${heldIcon(k, 28)}<div><b>${esc(heldName(k))}</b> × ${n}<br><small class="muted">${esc(HELD[k].description)}</small></div></div></div>`).join('')
         + '<p class="muted small">Gi en holdegjenstand til et monster under Lag → Gjenstand.</p>' : '') || '<p class="muted">Sekken er tom.</p>';
       body.querySelectorAll('[data-use]').forEach(b => b.onclick = async () => {
@@ -1070,6 +1082,7 @@ async function useItemOutside(key) {
   const it = ITEMS[key], s = game.save;
   if (it.use === 'fish') { if (game.busy) return; return withBusy(() => fish(true)); }
   if (it.use === 'bike') return toggleBike();
+  if (it.kind === 'food') return feedMon(key);
   const say = t => { toast(t); return Promise.resolve(); };
   let m;
   if (it.kind === 'heal') { m = await pickTarget('Hvem?', x => x.hp > 0 && x.hp < maxHp(x)); if (!m) return toast('Ingen trenger det.'); m.hp = Math.min(maxHp(m), m.hp + it.hp); }
@@ -1136,9 +1149,10 @@ async function fish(fromBag) {
   const s = game.save, m = curMap(), [dx, dy] = DIRV[s.dir], x = s.x + dx, y = s.y + dy;
   if (!WATER.has(tileAt(m, x, y))) { if (fromBag) await UI.say('Du må stå vendt mot vann for å fiske.'); return false; }
   const z = m.id === OW ? m.zones.find(q => x >= q.x && x < q.x + q.w && y >= q.y && y < q.y + q.h && ENCOUNTERS[q.table]) : null;
-  const table = z ? z.table : 'havna';
+  const table0 = z ? z.table : 'havna', V9F = typeof V9SYS !== 'undefined' ? V9SYS : null;
+  const table = V9F ? V9F.fishTable(table0) : table0;
   await UI.say('Du kaster ut snøret …');
-  if (Math.random() < 0.3) { await UI.say('Ingenting napper. Prøv igjen!'); return true; }
+  if (Math.random() < (V9F ? V9F.fishMiss(0.3) : 0.3)) { await UI.say('Ingenting napper. Prøv igjen!'); return true; }
   if (!encounterRows(table).length) { await UI.say('Ingenting napper her akkurat nå.'); return true; }
   await UI.say('Noe napper! Du sveiver inn …');
   s.stats.fished = (s.stats.fished || 0) + 1;

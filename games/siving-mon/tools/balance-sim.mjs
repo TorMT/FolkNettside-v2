@@ -40,7 +40,8 @@ function fight(pTeam, eTeam, trainerId, smart, rng) {
 }
 this.sim = (n) => {
   const rows = [];
-  const profiles = { 'Hav-starter': [101, 102, 103], 'Stål-starter': [301, 302, 303], 'Blandet': [101, 405, 605] };
+  // Starter + to vanlige fangster (ikke tre av samme linje, det er ikke et lag en spiller kan ha).
+  const profiles = { 'Hav-starter': [101, 401, 206], 'Stål-starter': [301, 401, 605], 'Blandet': [101, 405, 605], 'Allsidig': [101, 201, 401] };
   for (const g of ['gym1','gym2','gym3','gym4','gym5','gym6','gym7','gym8']) {
     const tr = TRAINERS[g]; if (!tr) continue;
     const top = Math.max(...tr.team.map(t => t[1]));
@@ -62,3 +63,7 @@ this.sim = (n) => {
 `, ctx);
 const rows = ctx.sim(N);
 console.table(rows);
+// Snitt over profilene per fagmester (strategi-AI). Mål: 55–80 %.
+const avg = {};
+for (const r of rows) (avg[r.gym] = avg[r.gym] || []).push(r['vinn % (strategi-AI)']);
+console.table(Object.entries(avg).map(([gym, v]) => ({ gym, 'snitt %': Math.round(v.reduce((a, b) => a + b, 0) / v.length), 'lavest %': Math.min(...v), 'innenfor 55–80': (a => a >= 55 && a <= 80)(v.reduce((a, b) => a + b, 0) / v.length) ? 'ja' : 'nei' })));

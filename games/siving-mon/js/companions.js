@@ -37,7 +37,7 @@ function friendLedger(mon) {
   if (Object.keys(L).length > 40) for (const k of Object.keys(L)) if (L[k].day !== d) delete L[k];
   return l;
 }
-const friendBadge = mon => { const t = friendTier(mon); return `<span class="friend" title="Vennskap ${mon.friendship ?? FR.start}/255 · ${Math.round(t.boost * 100)} % ekstra på STAB-angrep">♥ ${esc(t.name)} <small>${mon.friendship ?? FR.start}/255${t.boost ? ` · +${Math.round(t.boost * 100)} % STAB` : ""}</small></span>`; };
+const friendBadge = mon => { const t = friendTier(mon); return `<span class="friend" title="Vennskap ${mon.friendship ?? FR.start}/255 · ${Math.round(t.boost * 100)} % ekstra på STAB-angrep">♥ ${esc(t.name)} <small>${mon.friendship ?? FR.start}/255${t.boost ? ` · +${Math.round(t.boost * 100)} % STAB` : ""}${typeof knownFavorite === "function" && knownFavorite(mon.species) ? ` · liker ${esc(knownFavorite(mon.species).toLowerCase())}` : ""}</small></span>`; };
 
 // Kalles fra kampen. ids: unike ID-er for engangsbelønninger.
 function friendshipAfterBattle(opts, result, members) {

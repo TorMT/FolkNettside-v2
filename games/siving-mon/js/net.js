@@ -57,7 +57,7 @@ const Net = {
     if (!Api.token || !game.save) return;
     const battle = !document.getElementById('battle').hidden;
     try {
-      this.state = await Api.call('ping', { status: this.inDuel ? 'duel' : battle ? 'battle' : 'idle', skin: game.save.skinId || 'standard', place: placeName() });
+      this.state = await Api.call('ping', Object.assign({ status: this.inDuel ? 'duel' : battle ? 'battle' : 'idle', skin: game.save.skinId || 'standard', place: placeName() }, typeof v15HubPos === 'function' ? v15HubPos() : {}));
     } catch (e) { if (e.status === 401) this.stop(); return; }
     this.badge();
     // Ny utfordring: spør med en gang hvis spilleren står fritt, ellers et varsel (kan godtas fra lobbyen).
@@ -247,7 +247,7 @@ const HUB_TABS = {
             <small class="muted">${esc(p.rank)} · høyeste lv ${p.topLevel} · Elo ${p.elo}${p.place ? ' · ' + esc(p.place) : ''}</small></div>
           ${monIco(p.lead, 36)}
           <div class="pl-actions"><button class="big" data-duel="${esc(p.username)}" ${p.hasTeam && p.status === 'idle' ? '' : 'disabled'}>Utfordre</button>
-            <button data-offer="${esc(p.username)}">Bytt</button><button data-profile="${esc(p.username)}">Profil</button></div></div>`).join('') + '</div>'
+            <button data-offer="${esc(p.username)}">Bytt</button><button data-profile="${esc(p.username)}">Profil</button><button data-visit="${esc(p.username)}">Hybel</button></div></div>`).join('') + '</div>'
         : '<p class="muted">Ingen andre er pålogget akkurat nå. Del lenken med vennene dine, eller kjemp mot lagrede lag under «Mer».</p>') +
       '<p class="muted small">Direkte kamper: begge velger samtidig hver tur. Rettferdig modus setter alle til level 50. Seire og tap gir Elo-poeng.</p>';
     tb.querySelector('[data-act=wardrobe]').onclick = () => close({ run: wardrobePanel });
@@ -257,6 +257,7 @@ const HUB_TABS = {
     tb.querySelectorAll('[data-duel]').forEach(b => b.onclick = () => close({ run: () => challengePlayer(b.dataset.duel) }));
     tb.querySelectorAll('[data-offer]').forEach(b => b.onclick = () => close({ run: () => newTradeOffer(b.dataset.offer) }));
     tb.querySelectorAll('[data-profile]').forEach(b => b.onclick = () => close({ run: () => profileView(b.dataset.profile) }));
+    tb.querySelectorAll('[data-visit]').forEach(b => b.onclick = () => close({ run: () => v15Visit(b.dataset.visit) }));
   },
 
   // Felles chat for alle spillere. Oppdateres hvert tredje sekund mens fanen er åpen.
@@ -302,11 +303,12 @@ const HUB_TABS = {
             <small class="muted">${esc(p.rank)} · ${p.medals}/8 medaljer · høyeste lv ${p.topLevel} · Elo ${p.elo}</small></div>
           ${monIco(p.topMon, 36)}
           <div class="pl-actions">${p.online ? `<button class="big" data-duel="${esc(p.username)}" ${p.hasTeam ? '' : 'disabled'}>Utfordre</button>` : ''}
-            <button data-offer="${esc(p.username)}">Bytt</button><button data-profile="${esc(p.username)}">Profil</button></div></div>`).join('') + '</div>'
+            <button data-offer="${esc(p.username)}">Bytt</button><button data-profile="${esc(p.username)}">Profil</button><button data-visit="${esc(p.username)}">Hybel</button></div></div>`).join('') + '</div>'
         : '<p class="muted">Ingen andre har spilt ennå.</p>');
     tb.querySelectorAll('[data-duel]').forEach(b => b.onclick = () => close({ run: () => challengePlayer(b.dataset.duel) }));
     tb.querySelectorAll('[data-offer]').forEach(b => b.onclick = () => close({ run: () => newTradeOffer(b.dataset.offer) }));
     tb.querySelectorAll('[data-profile]').forEach(b => b.onclick = () => close({ run: () => profileView(b.dataset.profile) }));
+    tb.querySelectorAll('[data-visit]').forEach(b => b.onclick = () => close({ run: () => v15Visit(b.dataset.visit) }));
   },
 
   async trade(tb, close) {

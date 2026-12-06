@@ -72,34 +72,6 @@ E.barsling = async G => {
   await G.say('Du fikk Studentbevis! (Studentbeviset ligger i menyen.)');
 };
 
-// Hav-prøven: tre sluser i serie. Tømmes sluse n, renner vannet inn i sluse n+1 (som fylles igjen).
-// Riktig rekkefølge er derfor 1, 2, 3. Hjulet fyller alt på nytt hvis du har gått deg vill.
-const pling = id => { if (typeof Sound !== 'undefined') Sound.sfx(id); };
-const bassengTekst = sw => [1, 2, 3].map(n => `Sluse ${n}: ${sw['tom' + n] ? 'tom' : 'full'}`).join(' · ');
-E.basseng_spak = async (G, o) => {
-  const sw = mapState('havbasseng').sw, n = o.n;
-  if (sw['tom' + n]) return G.say(`Sluse ${n} er allerede tom. ${bassengTekst(sw)}`);
-  sw['tom' + n] = true; pling('menu');
-  let txt = `Klunk! Sluse ${n} tømmes`;
-  if (n < 3 && sw['tom' + (n + 1)]) { sw['tom' + (n + 1)] = false; txt += `, og vannet renner inn i sluse ${n + 1} igjen`; }
-  else if (n < 3) txt += `. Vannet renner over i sluse ${n + 1}, som allerede er full`;
-  else txt += ' rett ut i fjorden';
-  await G.say(txt + '.'); await G.say(bassengTekst(sw));
-  if (sw.tom1 && sw.tom2 && sw.tom3) { pling('confirm'); await G.say('Alle slusene er tomme. Modellskipet glir fram, og veien til prøvelederen er åpen!'); }
-  if (typeof game !== 'undefined' && game.autosave) game.autosave();
-};
-E.basseng_fyll = async G => {
-  const sw = mapState('havbasseng').sw;
-  if (!(sw.tom1 || sw.tom2 || sw.tom3)) return G.say('Alle slusene er allerede fulle.');
-  if (!await G.yes('Vil du fylle alle slusene og begynne på nytt?')) return;
-  sw.tom1 = sw.tom2 = sw.tom3 = false; pling('cancel'); await G.say('Hjulet knirker. Alle slusene fylles opp igjen.'); if (typeof game !== 'undefined' && game.autosave) game.autosave();
-};
-E.hc_ventil = async (G, o) => {
-  const sw = mapState('hc_lab').sw; sw[o.group] = !sw[o.group]; pling('menu');
-  await G.say(`Ventil ${o.label}: ${sw[o.group] ? 'åpen' : 'stengt'}.`);
-  if (sw.v0 && !sw.v1 && sw.v2) { pling('confirm'); await G.say('Alle tre lampene over reaktordøra viser riktig. Døra glir opp!'); }
-  if (typeof game !== 'undefined' && game.autosave) game.autosave();
-};
 E.havbasseng_hendelse = async G => {
   if (G.flag('starter_chosen')) return;
   if (!G.flag('barsling_complete')) { await G.scene(SCENES.prolog_barsling); G.set('barsling_complete'); G.give('studentbevis'); }
@@ -107,10 +79,10 @@ E.havbasseng_hendelse = async G => {
   await G.scene(SCENES.prolog_basin);
   let pick;
   while (true) {
-    const i = await G.choose('Tre kapsler står på benken. Hvilken velger du?', STARTERS.map(n => `${n} (${SPECIES[ID[n]].types.map(t => TYPES[t].name).join('/')})`));
+    const i = await G.choose('Tre kapsler står på benken. Hvilken velger du?', STARTERS.map(n => `${SPECIES[ID[n]].name} (${SPECIES[ID[n]].types.map(t => TYPES[t].name).join('/')})`));
     pick = STARTERS[i];
     await G.scene([['Professoren', SCENES.prolog_starter[pick]]]);
-    if (await G.yes(`Vil du ha ${pick}?`)) break;
+    if (await G.yes(`Vil du ha ${SPECIES[ID[pick]].name}?`)) break;
   }
   s.starter = ID[pick]; s.rival.starter = pick;
   const mon = createMon(ID[pick], 5, s.name);
@@ -385,7 +357,7 @@ E.fossilforsker = async G => {
   G.take(fossils[i]);
   game.addMon(createMon(ID[it.species], 25, S_().name));
   G.set('fossil_revived');
-  await G.scene([...q.etter, `Du fikk ${it.species}!`]);
+  await G.scene([...q.etter, `Du fikk ${SPECIES[ID[it.species]].name}!`]);
 };
 E.chemie_gp = G => G.scene([['Chemie Grand Prix-entusiast', 'Vi har et kjøretøy. Det er fortsatt uklart hvor fort og hvor lenge.'], ['Chemie Grand Prix-entusiast', 'Neste iterasjon får bedre hjul.']]);
 E.side_blue_suit = async G => {
