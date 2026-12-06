@@ -33,14 +33,14 @@ function questLog() {
   return out;
 }
 function questPanel() {
-  const L = questLog(), detail = Settings.cfg.questHints !== 'minimal';
+  const L = questLog(), detail = Settings.cfg.questHints !== 'minimal', V = typeof V10P !== 'undefined' ? V10P : null, mode = V ? V.mode() : (detail ? 'normal' : 'minimal');
   return UI.panel('Oppdrag', body => {
     body.innerHTML = `<div class="card quest-main"><small class="muted">Hovedmål · ${L.done}/${MAIN_GOALS.length}</small>
-        ${L.main ? `<h3>${esc(L.main.title)}</h3><p>${esc(detail ? L.main.normal : L.main.minimal)}</p>` : '<h3>Alt i hovedhistorien er gjort!</h3><p>Utforsk, fang og hjelp folk i byen.</p>'}
-        <label class="check"><input type="checkbox" data-hints ${detail ? 'checked' : ''}> Vis detaljert veiledning</label></div>
+        ${L.main ? `<h3>${esc(L.main.title)}</h3><p>${V ? V.goalHtml(L.main, game.save) : esc(detail ? L.main.normal : L.main.minimal)}</p>` : '<h3>Alt i hovedhistorien er gjort!</h3><p>Utforsk, fang og hjelp folk i byen.</p>'}
+        <div class="row seg">Veiledning: ${[['minimal', 'Kort'], ['normal', 'Normal'], ['detail', 'Detaljert']].map(([k, t]) => `<button data-hint="${k}" class="${mode === k ? 'sel' : ''}">${t}</button>`).join('')}</div></div>
       <h3>Pågår (${L.active.length})</h3>${L.active.map(q => `<div class="item"><div><b>${esc(q.title)}</b><br><small class="muted">${esc(q.text)}</small></div></div>`).join('') || '<p class="muted">Ingen sideoppdrag ennå. Snakk med folk!</p>'}
       ${L.finished.length ? `<h3>Fullført (${L.finished.length})</h3><p class="small muted">${L.finished.map(q => esc(q.title)).join(' · ')}</p>` : ''}`;
-    body.querySelector('[data-hints]').onchange = e => { Settings.set('questHints', e.target.checked ? 'normal' : 'minimal'); close(); questPanel(); };
+    body.querySelectorAll('[data-hint]').forEach(b => b.onclick = () => { Settings.set('questHints', b.dataset.hint); close(); questPanel(); });
     const close = () => document.querySelector('#panel .close')?.click();
   });
 }

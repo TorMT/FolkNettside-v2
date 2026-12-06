@@ -369,7 +369,8 @@ function drawWorld(ctx, m, player) {
   if (m.id === 'trondheim' && typeof ambience === 'function') ambience(ctx, m, camX, camY, W, H, t);
   if (m.dark) {
     const lit = WORLD_STATE.abilities.has('lys');
-    const g = ctx.createRadialGradient(ppx + 16, ppy + 16, lit ? 140 : 50, ppx + 16, ppy + 16, lit ? 420 : 220);
+    const nv = typeof V9SYS !== 'undefined' ? V9SYS.lightBonus() : 0;   // V9 Nattesyn: større lysradius, ingen Lys-port
+    const g = ctx.createRadialGradient(ppx + 16, ppy + 16, (lit ? 140 : 50) + nv, ppx + 16, ppy + 16, (lit ? 420 : 220) + nv);
     g.addColorStop(0, 'rgba(10,0,25,0)'); g.addColorStop(1, `rgba(10,0,25,${lit ? 0.55 : 0.85})`);
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   }
