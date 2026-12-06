@@ -1149,9 +1149,10 @@ async function fish(fromBag) {
   const s = game.save, m = curMap(), [dx, dy] = DIRV[s.dir], x = s.x + dx, y = s.y + dy;
   if (!WATER.has(tileAt(m, x, y))) { if (fromBag) await UI.say('Du må stå vendt mot vann for å fiske.'); return false; }
   const z = m.id === OW ? m.zones.find(q => x >= q.x && x < q.x + q.w && y >= q.y && y < q.y + q.h && ENCOUNTERS[q.table]) : null;
-  const table = z ? z.table : 'havna';
+  const table0 = z ? z.table : 'havna', V9F = typeof V9SYS !== 'undefined' ? V9SYS : null;
+  const table = V9F ? V9F.fishTable(table0) : table0;
   await UI.say('Du kaster ut snøret …');
-  if (Math.random() < 0.3) { await UI.say('Ingenting napper. Prøv igjen!'); return true; }
+  if (Math.random() < (V9F ? V9F.fishMiss(0.3) : 0.3)) { await UI.say('Ingenting napper. Prøv igjen!'); return true; }
   if (!encounterRows(table).length) { await UI.say('Ingenting napper her akkurat nå.'); return true; }
   await UI.say('Noe napper! Du sveiver inn …');
   s.stats.fished = (s.stats.fished || 0) + 1;
