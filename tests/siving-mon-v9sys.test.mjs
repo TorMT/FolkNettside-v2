@@ -19,5 +19,7 @@ test("V9: feltevner, møtevekter, holdegjenstander og vennskapsrest", () => {
   assert.equal(c.heldItem, null);
   assert.match(html, /js\/v9\/systems-rt\.js/);
   const rules = readFileSync(new URL("../games/siving-mon/js/rules.js", import.meta.url), "utf8");
-  assert.match(rules, /critFactor/); assert.match(rules, /blockDrop/);
+  assert.match(rules, /critFactor/);
+  const rt = readFileSync(new URL("../games/siving-mon/js/v9/systems-rt.js", import.meta.url), "utf8"), v8d = readFileSync(new URL("../games/siving-mon/js/v8d.js", import.meta.url), "utf8");
+  assert.match(rt, /function hintSources/); assert.match(rt, /function cameraShot/); assert.match(v8d, /V9SYS\.hintSources\(g\)/); assert.match(rules, /blockDrop/);
 });
