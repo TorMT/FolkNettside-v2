@@ -75,6 +75,23 @@ const V9SYS = (() => {
     };
   }
 
+  // Trær (riste), terminaler og tønner (undersøke): et villmøte én gang per dag per objekt når metoden er låst opp.
+  const DECO_METHOD = { oak: 'tree', birch: 'tree', small_tree: 'tree', bush: 'tree', computer: 'terminal', server_rack: 'terminal', barrel: 'bin' };
+  const DECO_TEXT = { tree: ['Du rister i treet …', 'Treet står stille. Det er bare et tre.'], terminal: ['Du logger inn på terminalen …', 'Terminalen ber om et passord du ikke har.'], bin: ['Du kikker ned i tønna …', 'Bare gamle kvitteringer.'] };
+  async function deco(o, m) {
+    const kind = DECO_METHOD[o.img], meth = kind && METHODS.find(x => x.id === kind);
+    if (!meth || !game.save.flags.starter_chosen) return false;
+    const [hit, miss] = DECO_TEXT[kind];
+    if (!methodOk(meth)) return kind === 'tree' ? false : (await UI.say(miss), true);
+    const v = st(), day = osloNow().day, key = m.id + ':' + o.x + ',' + o.y;
+    v.decoDay = v.decoDay || {};
+    if (v.decoDay[key] === day) { await UI.say(miss); return true; }
+    v.decoDay[key] = day; game.autosave();
+    await UI.say(hit);
+    if (Math.random() < 0.6) await _wild('v9m_' + kind); else await UI.say('Ingenting denne gangen.');
+    return true;
+  }
+
   // ---------- Gjenstander fra V9-oppdragene ----------
   for (const it of C.items) {
     if (it.type === 'held') HELD[it.id] = { id: it.id, name: it.name, description: it.desc, kind: 'v9', effect: it.effect, consumable: !!it.effect.consumed, icon: 'assets/v9/items/' + it.id + '.png', price: 0 };
@@ -221,5 +238,8 @@ const V9SYS = (() => {
   let busy = false;
   game.autosave = function (...a) { if (!busy) { busy = true; try { check(); } finally { busy = false; } } return _auto(...a); };
 
-  return { abilityOf: abilityOf9, followerAbility, fishMiss, fishTable, install, check, nearest, eventOk, methodOk };
+  // Nattesyn: lysradius i mørke grotter +2 ruter (åpner ikke Lys-porter). Fotogen: et lite fotohint ved foto.
+  const lightBonus = () => (followerAbility()?.params.lightRadiusBonus || 0) * 32;
+  const photoHint = () => has('v9_photogenic') ? `${monName(followerMon())} poserer! Det blir et fint bilde i ${weatherLabel().toLowerCase()}.` : null;
+  return { abilityOf: abilityOf9, followerAbility, fishMiss, fishTable, install, check, nearest, eventOk, methodOk, deco, lightBonus, photoHint };
 })();
