@@ -72,7 +72,7 @@ async function equipHeldPanel(mon) {
 const SETTINGS_KEY = 'sivingmon-settings';
 const Settings = {
   cfg: (() => {
-    const base = { music: 0.35, sfx: 0.6, muted: false, text: 'normal', autoRun: false, battleSpeed: 1, questHints: 'normal', speciesNames: 'ny' };
+    const base = { music: 0.35, sfx: 0.6, muted: false, text: 'normal', autoRun: false, battleSpeed: 1, questHints: 'normal', speciesNames: 'ny', xpShare: true };
     try { return { ...base, ...JSON.parse(localStorage.getItem('sivingmon-audio') || '{}'), ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; } catch (e) { return base; }
   })(),
   set(k, v) {
@@ -162,6 +162,7 @@ function settingsPanel() {
       <div class="row seg">Kampfart: ${[1, 2, 3].map(v => `<button data-speed="${v}" class="${(c.battleSpeed || 1) === v ? 'sel' : ''}">×${v}</button>`).join('')}</div>
       <div class="row seg">Artsnavn: <button data-names="ny" class="${(c.speciesNames || 'ny') === 'ny' ? 'sel' : ''}">Nye</button><button data-names="klassisk" class="${c.speciesNames === 'klassisk' ? 'sel' : ''}">Klassiske</button></div>
       <p class="muted small" data-names-msg></p>
+      <label class="check"><input type="checkbox" ${c.xpShare !== false ? 'checked' : ''} data-b="xpShare"> XP-deling: resten av laget får halv XP (etter første medalje)</label>
       <p class="muted small">Innstillingene huskes i denne nettleseren${Api.token ? ' og på kontoen din' : ''}.</p>
       <h3>Sikkerhetskopier</h3>
       ${backupsHtml()}

@@ -148,6 +148,7 @@ async function runBattle(opts) {
     c.hp = Math.max(0, Math.min(c.base.hp, mon.hp)); c.status = mon.status || null; c.statusTurns = (c.status === 'frost' || c.status === 'sleep') ? V11Status.normalize({ hp: 1, status: c.status, statusTurns: mon.statusTurns }).statusTurns : 0;   // V11: telleren følger monsteret
     for (const id of mon.moves) c.pp[id] = mon.pp[id] ?? MOVES[id].pp;
     c.heldItem = mon.heldItem || null;
+    c.mine = !!(game.save && game.save.party.includes(mon));   // V10 fordypning: bare spillerens monstre
     c.friendBoost = opts.ranked ? 0 : friendTier(mon).boost;
     const ab = abilityOf(mon);
     if (ab !== c.ability) { c.ability = ab; c.abilityKind = ABILITIES[ab]?.kind; }
@@ -389,7 +390,9 @@ async function runBattle(opts) {
       const active = alive([...participants]);
       // XP-deling: deltakerne deler summen, resten av laget får halvparten.
       for (const m of active) await gainXp(m, Math.max(1, Math.floor(total / active.length)), say);
-      for (const m of alive(party).filter(m => !participants.has(m))) await gainXp(m, Math.max(1, Math.floor(total / 2 / Math.max(1, active.length))), say);
+      // V10: XP-deling etter første medalje (kan slås av): levende ikke-deltakere får 50 % av den vanlige belønningen.
+      if (game.save.medals.length >= 1 && Settings.cfg.xpShare !== false)
+        for (const m of alive(party).filter(m => !participants.has(m))) await gainXp(m, Math.max(1, Math.floor(total * 0.5)), say);
       game.gainPlayerXp(Math.ceil(E.mon.level / 2));
       if (P) { const keep = P.c; P = side(P.mon); P.c.stages = keep.stages; P.c.confusion = keep.confusion; } // nye stats etter level, uten å nullstille kampen
     }
