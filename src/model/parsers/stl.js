@@ -1,5 +1,5 @@
-import {createModelDocument,UNIT_SCALE_TO_METERS} from "../model-document.js?v=591c295688a8f6ffa7c2ab6b50c2cf52531dcadb";
-import {toArrayBuffer} from "../binary-input.js?v=591c295688a8f6ffa7c2ab6b50c2cf52531dcadb";
+import {createModelDocument,UNIT_SCALE_TO_METERS} from "../model-document.js?v=a48bc7a2c774859283206499576a910019699717";
+import {toArrayBuffer} from "../binary-input.js?v=a48bc7a2c774859283206499576a910019699717";
 
 const HEADER_BYTES=84,TRIANGLE_BYTES=50;
 const SNIFF_BYTES=2048;
