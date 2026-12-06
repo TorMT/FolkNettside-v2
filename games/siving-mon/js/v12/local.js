@@ -5,3 +5,9 @@
   const r = V12_CONTENT.rooms.find(x => x.map === 'skipslogen');
   if (r && r.size[0] === 11 && r.size[1] === 6) r.size = [19, 9];
 })();
+// Prøverommene (gym 1–8) har nye gåter med presis geometri (sluser, skinner, glatt gulv, malmvogner). Pakkens nye solide
+// møbler der kunne gjort en gåte uløsbar, så bare veggpynt, tepper og grafikk på eksisterende møbler beholdes.
+(() => {
+  const GYMS = ['havbasseng', 'hc_lab', 'smor_gym', 'omega_gym', 'berg_gym', 'aar_gym', 'nabla_gym', 'abakus_gym'];
+  for (const r of V12_CONTENT.rooms) if (GYMS.includes(r.map)) r.placements = r.placements.filter(p => p.mode !== 'solid');
+})();
