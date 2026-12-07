@@ -3,8 +3,8 @@
 // men hver tur velger du handling for begge monstrene dine og hvem angrepet skal treffe.
 // Gruppekontrakt (V9-gjenstand): partneren til den som holder den, gjør 10 % mer skade (ingen stabling).
 const DOUBLE_POS = {
-  e: [{ x: 405, y: 172, s: 2.0 }, { x: 545, y: 190, s: 2.0 }],
-  p: [{ x: 125, y: 300, s: 2.1 }, { x: 280, y: 314, s: 2.1 }],
+  e: [{ x: 424, y: 186, s: 1.7 }, { x: 516, y: 196, s: 1.7 }],   // to og to på plattformene i bakgrunnen
+  p: [{ x: 118, y: 262, s: 2.1 }, { x: 248, y: 276, s: 2.1 }],
 };
 (() => {   // Gruppekontrakt: kampdeltakeren får dblBoost satt før hvert angrep i dobbeltkamp
   const H = RULES.HOOKS, base = H.damageFactor;
@@ -57,8 +57,11 @@ async function runDoubleBattle(opts) {
   const posOf = S => DOUBLE_POS[S.isP ? 'p' : 'e'][S.slot];
   function drawMonS(S, now) {
     if (!S || S.hidden || (S.disp <= 0.5 && S.clip !== 'faint')) return;
-    const pos = posOf(S), t = now - S.t0, sideName = S.isP ? 'back' : 'front';
+    const base = posOf(S), t = now - S.t0, sideName = S.isP ? 'back' : 'front';
     if (S.clip === 'faint' && t > 650) return;
+    const lift = BFX.lift(S.mon.species, base.s, now);   // svevende monstre over plattformen, med skygge
+    if (lift && S.clip !== 'faint') BFX.hoverShadow(ctx, base, lift);
+    const pos = lift ? { ...base, y: base.y - lift } : base;
     if (!ANIM || !ANIM.monster(ctx, String(S.mon.species), sideName, pos.x, pos.y, S.clip, t, pos.s)) drawMon(ctx, S.mon.species, pos.x, pos.y - 45, 44, S.isP);
   }
   function bar(x, y, S, showNum) {
@@ -92,7 +95,7 @@ async function runDoubleBattle(opts) {
     if (!ANIM || reduced || !meta) return;
     anim = true;
     try {
-      const a = posOf(att), d = posOf(def);
+      const lifted = S => { const p = posOf(S); return { ...p, y: p.y - BFX.lift(S.mon.species, p.s, 0) }; }, a = lifted(att), d = lifted(def);
       await SivingAnimationV5.animate(meta.durationMs / speed, t => {
         const now = performance.now(); BFX.begin(ctx, now); drawBg(); BFX.ambient(ctx, now);
         for (const S of [...E, ...P]) if (S && S !== att && S !== def) drawMonS(S, performance.now());

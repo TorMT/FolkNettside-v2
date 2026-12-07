@@ -45,6 +45,12 @@ const BFX = {
     const tag = ev.crit ? 'KRITISK!' : ev.mult >= 4 ? 'DOBBELT SUPER!' : ev.mult > 1 ? 'SUPER!' : ev.mult > 0 && ev.mult < 1 ? 'svakt' : '';
     this.nums.push({ x: pos.x + (Math.random() - .5) * 30, y: pos.y - 92, text: `-${dmg}`, tag, t: 0, big: ev.crit || ev.mult > 1, weak: ev.mult > 0 && ev.mult < 1 });
   },
+  // Flygende/svevende monstre (etter motiv): løftes over plattformen og vugger litt
+  FLOAT: new Set(['jelly', 'electricjelly', 'ghost', 'sheetghost', 'gull', 'crow', 'photon', 'orbit', 'singularity', 'snowflake', 'spark']),
+  lift(species, scale = 2.5, t = 0) { const sp = SPECIES[species]; if (!sp || !this.FLOAT.has(sp.motif)) return 0;
+    return (16 + (this.reduced ? 0 : Math.sin(t / 420) * 3)) * scale / 2.5; },
+  hoverShadow(ctx, pos, lift) { const k = Math.max(.45, 1 - lift / 60); ctx.save(); ctx.fillStyle = `rgba(0,0,0,${.28 * k})`;
+    ctx.beginPath(); ctx.ellipse(pos.x, pos.y - 2, 26 * pos.s / 2.5 * k, 6 * pos.s / 2.5 * k, 0, 0, 7); ctx.fill(); ctx.restore(); },
   heal(pos, amount) { if (amount > 0) this.nums.push({ x: pos.x, y: pos.y - 92, text: `+${amount}`, tag: '', t: 0, heal: true }); },
   begin(ctx, now) {
     const dt = Math.min(.05, this.last ? (now - this.last) / 1000 : 0); this.last = now; this.dt = dt;
