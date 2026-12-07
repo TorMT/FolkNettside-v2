@@ -22,28 +22,33 @@ SCENES.prolog_barsling = [
   ['Fadder', 'Bra. Du kan begynne med å finne oppmøtestedet.'],
   ['{rival}', 'Det var den andre halvdelen.'],
   ['Fadder', 'Da var Barsling gjennomført. Nå er du Mannhullitt. Studentbeviset er ditt.'],
-  ['Fadder', 'Neste stopp er Marinteknisk senter. Professoren skal vise dere havbassenget.'],
+  ['Fadder', 'Neste stopp er Professor Mørchs hus. Gå opp den store spiraltrappen. Sverre Steen venter på toppen.'],
 ];
 SCENES.prolog_basin = [
-  ['Marinprofessoren', 'Dette er havbassenget. Her tester vi modeller før noen finner på å bygge dem i full skala.'],
-  ['Professoren', 'Vi undersøker hvordan Hav-, Stål- og Strøm-monstre samarbeider.'],
-  ['Labassistent', 'Professor, den målte responsen er tre ganger større enn beregnet.'],
-  ['Professoren', 'Interessant. Har du sjekket enhetene?'],
-  ['Labassistent', 'Monsteret er ute av tanken.'],
-  ['Professoren', 'Da er det ikke en enhetsfeil. {player}, velg en av de tre kapslene!'],
+  ['Sverre Steen', 'Velkommen til fjerde etasje! Trappen er det alle tar bilde av, men det er her oppe det skjer.'],
+  ['Sverre Steen', 'Jeg er Sverre Steen. Vi undersøker hvordan Hav-, Stål- og Strøm-monstre oppfører seg i bølger.'],
+  ['Labassistent', 'Sverre, den målte responsen er tre ganger større enn beregnet.'],
+  ['Sverre Steen', 'Interessant. Har du sjekket enhetene?'],
+  ['Labassistent', 'Monsteret er ute av modelltanken.'],
+  ['Sverre Steen', 'Da er det ikke en enhetsfeil. {player}, velg en av de tre kapslene!'],
 ];
 SCENES.prolog_starter = {
   Bølgis: 'Godt valg for en Mannhullitt. Du har både bølger og sjøegenskaper å tenke på.',
   Propello: 'Et mekanisk vidunder. Bare ikke få fingrene inn i propellen.',
   Glimmanet: 'Flink på energi. Ikke la den lade i havbassenget.',
 };
-SCENES.prolog_tutorial = [['Professoren', 'Velg et angrep. Les hva det gjør, og prøv å holde monsteret ditt på beina.']];
-SCENES.prolog_tutorial_retry = [['Professoren', 'Det var et dyrt forsøk. Heldigvis er det gratis å prøve igjen her.']];
+SCENES.prolog_tutorial = [['Sverre Steen', 'Velg et angrep. Les hva det gjør, og prøv å holde monsteret ditt på beina.']];
+SCENES.prolog_tutorial_retry = [['Sverre Steen', 'Det var et dyrt forsøk. Heldigvis er det gratis å prøve igjen her.']];
 SCENES.prolog_after = [
-  ['Professoren', 'Fint! Forsøket var ikke helt som planlagt, men resultatet ble brukbart.'],
-  ['Professoren', '{starter} ser ut til å like deg. Behold den.'],
+  ['Sverre Steen', 'Fint! Forsøket var ikke helt som planlagt, men resultatet ble brukbart.'],
+  ['Sverre Steen', '{starter} ser ut til å like deg. Behold den.'],
   ['Labassistent', 'Skal vi skrive dette i rapporten?'],
-  ['Professoren', 'Skriv at vi observerte en ikke-lineær respons.'],
+  ['Sverre Steen', 'Skriv at vi observerte en ikke-lineær respons.'],
+];
+SCENES.morch_modell = [
+  ['Sverre Steen', 'En ting til før du går. Modellskipet vi skulle bruke i slepeforsøket i havbassenget, er borte.'],
+  ['Sverre Steen', 'Spør folk på havna i Mannhullet. Fyrvokteren, fiskerne og matrosen ved Havnegata ser alt som skjer der.'],
+  ['Sverre Steen', 'Finner du det, lever du det til assistenten ved havbassenget. Da får du adgangskortet til Hav-prøven.'],
 ];
 SCENES.prolog_rival = [
   ['{rival}', 'Du fikk {starter}? Da tar jeg en som har typefordel. Det kalles optimalisering.'],

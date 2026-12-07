@@ -69,3 +69,18 @@ test("Sprites fase 4: nye startere og legender, plattformer på bakken, svevende
   for (const id of [101, 301, 401, 115, 1210]) for (const p of [`assets/monsters/front/${id}.png`, `assets/monsters/back/${id}.png`, `assets/animations/monsters/${id}_front.png`, `assets/v6/shiny/front/${id}.png`])
     assert.ok(existsSync(new URL("../games/siving-mon/" + p, import.meta.url)), p);
 });
+
+test("Professor Mørchs hus: spiraltrapp med 3D-scene, Sverre Steen velger starter og ber om modellskipet", () => {
+  const maps = G("js/data/maps.js"), story = G("js/data/story.js"), dlg = G("js/data/dialogue.js"), mo = G("js/morch.js");
+  assert.match(maps, /m\.building\(73, 13, 9, 4, 'Professor Mørchs hus'/);
+  assert.match(maps, /interior\('mts_top', 'Professor Mørchs hus – 4\. etasje'/);
+  assert.match(maps, /to: 'mts_top', at: 'trapp', dir: 'down', event: 'morch_opp'/);
+  assert.match(maps, /to: 'mts', at: 'trapp', dir: 'down', event: 'morch_ned'/);
+  assert.match(story, /await morchClimb\(true\)/);
+  assert.match(story, /SCENES\.morch_modell\); G\.set\('mh_quest_started'\)/);
+  assert.match(dlg, /\['Sverre Steen', 'Da er det ikke en enhetsfeil\./);
+  assert.match(mo, /async function morchClimb\(up\)/);
+  assert.match(mo, /prefersReducedMotion/);
+  assert.match(mo, /function morchRelocate\(save\)/);
+  assert.doesNotMatch(story + dlg + maps + G("js/quests.js"), /Marinteknisk senter/);
+});
