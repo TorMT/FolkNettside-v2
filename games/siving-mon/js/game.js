@@ -461,6 +461,19 @@ function bindInput() {
 
 // ---------- Løkke ----------
 const canvas = document.getElementById('world'), wctx = canvas.getContext('2d');
+// PC: spillbildet fyller vinduet. Høyden er alltid 15 felt; bredden følger vinduets form (20–30 felt), så du ser mer av
+// verden i stedet for større felt. Mobil og nettbrett beholder 20 × 15.
+const VIEW_PC = typeof matchMedia === 'function' ? matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)') : { matches: false };
+function fitView() {
+  const stage = document.querySelector('.stage'), bar = document.querySelector('.bar');
+  const availW = (stage ? stage.clientWidth : innerWidth) - 12, availH = innerHeight - (bar ? bar.offsetHeight : 50) - 12;
+  const w = VIEW_PC.matches ? Math.max(20, Math.min(30, Math.round(VIEW_H * availW / Math.max(1, availH)))) : 20;
+  if (w !== VIEW_W || canvas.width !== w * TILE) { VIEW_W = w; canvas.width = w * TILE; }
+  document.documentElement.style.setProperty('--view-ar', String(VIEW_W / VIEW_H));
+}
+fitView();
+addEventListener('resize', () => requestAnimationFrame(fitView));
+if (VIEW_PC.addEventListener) VIEW_PC.addEventListener('change', fitView);
 function loop(now) {
   if (game.save) {
     syncWorldState();
@@ -940,7 +953,7 @@ async function openMenu() {
     ];
     const pick = await UI.panel('Meny', (body, close) => {
       body.innerHTML = `<div class="menu-head">${'<canvas class="skin-ico" width="36" height="48" data-skin="' + esc(s.skinId) + '"></canvas>'}<div><b>${esc(s.name)}</b><br><small class="muted">${esc(rankTitle(s))} · studentnivå ${studentLevel(s.xp)}</small><br><small class="muted" title="Været i Trondheim styrer hvilke monstre du møter">${esc(weatherLabel())}</small></div></div>
-        <div class="tiles menu">` + tiles.map(([k, ico, t, sub, off]) => `<button class="tile" data-k="${k}" ${off ? 'disabled' : ''}><span>${ico}</span><b>${t}${k === 'net' ? ' <span class="badge" data-net-badge hidden></span>' : ''}</b><small>${sub}</small></button>`).join('') + '</div>';
+        <div class="tiles menu">` + tiles.map(([k, ico, t, sub, off], i) => `<button class="tile" style="--i:${i}" data-k="${k}" ${off ? 'disabled' : ''}><span>${typeof pixImg === 'function' && pixImg(k) || ico}</span><b>${t}${k === 'net' ? ' <span class="badge" data-net-badge hidden></span>' : ''}</b><small>${sub}</small></button>`).join('') + '</div>';
       paintSkins(body); Net.badge();
       body.querySelectorAll('[data-k]').forEach(b => b.onclick = () => close(b.dataset.k));
     }, { size: 'menu' });
