@@ -1,4 +1,4 @@
-import {MANUAL_ATOMS} from "./crystal-analysis.js?v=4913c46f29ccf266bf7eb9b5e530fff5764e4678";
+import {MANUAL_ATOMS} from "./crystal-analysis.js?v=d934e625c1254a1dac2549eebcbc55fccb3639e7";
 
 function option(value,label,current){
   return "<option value=\""+value+"\""+(String(value)===String(current)?" selected":"")+">"+label+"</option>";
