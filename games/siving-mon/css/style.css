@@ -250,7 +250,11 @@ kbd { background: #17344a; border: 1px solid #2a4e66; border-bottom-width: 2px; 
 @media (hover: hover) and (pointer: fine) and (min-width: 900px) {
   .pad { display: none; }
   .stage { padding: 6px; }
-  .screen { width: min(100%, calc((100dvh - 64px) * 4 / 3)); }
+  .screen { width: min(100%, calc((100dvh - 64px) * var(--view-ar, 1.3333))); aspect-ratio: var(--view-ar, 4 / 3); container-type: size; }
+  /* Kampen er tegnet i 4:3: den står midt i det brede bildet, og tekstboksen følger den */
+  #battle { background: radial-gradient(ellipse at center, #0b1622, #02060b 75%); }
+  #battle canvas { object-fit: contain; }
+  #battle:not([hidden]) ~ #dialog { left: max(2%, calc((100cqw - 100cqh * 4 / 3) / 2 + 1.5%)); right: max(2%, calc((100cqw - 100cqh * 4 / 3) / 2 + 1.5%)); }
   #battle canvas { image-rendering: pixelated; }
   #dialog { font-size: clamp(15px, 1.15vw + 4px, 20px); }
   .dlg-opts button { font-size: inherit; }
@@ -397,3 +401,31 @@ body:has(#panel:not([hidden])) #dialog:not([hidden]) { z-index: 30; }
 .dlg-back:hover { background: rgba(0,0,0,.08); }
 #battle:not([hidden]) ~ #dialog .dlg-back { border-color: rgba(255,255,255,.25); }
 #battle:not([hidden]) ~ #dialog .dlg-back:hover { background: rgba(255,255,255,.1); }
+
+/* ---------- V19 fase 1: felles stil ---------- */
+/* Pixelify Sans (SIL OFL 1.1, assets/fonts/OFL-pixelify-sans.txt) til titler, menyer og dialog; vanlig skrift til lange tekster */
+@font-face { font-family: 'Pixelify Sans'; font-weight: 400; font-display: swap; src: url('../assets/fonts/pixelify-sans-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Pixelify Sans'; font-weight: 700; font-display: swap; src: url('../assets/fonts/pixelify-sans-latin-700-normal.woff2') format('woff2'); }
+:root { --pixel: 'Pixelify Sans', system-ui, sans-serif; --spring: cubic-bezier(.34, 1.56, .64, 1); }
+.bar h1, .panel-head h2, .panel-body h3, .tile b, #dialog, .dlg-opts button, .toast, .menu-head b { font-family: var(--pixel); }
+.bar h1 { letter-spacing: .04em; font-weight: 700; }
+.panel-head h2 { font-weight: 700; letter-spacing: .03em; font-size: 19px; }
+#dialog { font-size: clamp(15px, 2.8vw, 18px); line-height: 1.35; }
+.dlg-opts button { font-size: .95em; }
+.pix { image-rendering: pixelated; image-rendering: crisp-edges; display: block; filter: drop-shadow(0 2px 0 rgba(0,0,0,.35)); }
+/* Menyflisene kommer inn én etter én, løfter seg under markøren og fjærer når du trykker */
+.panel-body .tile { animation: tile-in .32s var(--spring) both; animation-delay: calc(var(--i, 0) * 22ms); transition: transform .14s var(--spring), border-color .15s, background .15s, box-shadow .15s; }
+.panel-body .tile:hover:not(:disabled), .panel-body .tile:focus-visible { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 6px 16px rgba(0,0,0,.35), 0 0 0 1px rgba(245,197,24,.35); }
+.panel-body .tile:active:not(:disabled) { transform: translateY(1px) scale(.97); }
+.panel-body .tile span:first-child .pix { width: 32px; height: 32px; }
+@keyframes tile-in { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }
+/* Paneler glir ut når de lukkes */
+#panel.out { animation: panel-out .14s ease-in forwards; pointer-events: none; }
+@keyframes panel-out { to { opacity: 0; transform: scale(.97) translateY(8px); } }
+/* Valg i dialogen fjærer litt når markøren kommer */
+.dlg-opts button.sel { transition: transform .16s var(--spring), border-color .12s, background .12s; }
+.dlg-opts button:active:not(:disabled) { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  .panel-body .tile, #panel.in, #panel.out { animation: none !important; }
+  .panel-body .tile, .dlg-opts button { transition: none !important; }
+}

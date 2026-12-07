@@ -1,0 +1,31 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import vm from "node:vm";
+
+// V19 fase 1: felles stil – pikselikoner, pikselfont (lokal fil, åpen lisens), bredt utsnitt på PC.
+const G = f => readFileSync(new URL("../games/siving-mon/" + f, import.meta.url), "utf8");
+
+test("Siving-Mon pixel icons are valid 16x16 grids using only the shared palette", () => {
+  const ctx = {}; vm.createContext(ctx); vm.runInContext(G("js/ui-style.js") + ";this.P=PIX_PAL;this.I=PIX_ICONS;", ctx);
+  const { P, I } = ctx;
+  assert.ok(Object.keys(I).length >= 18);
+  for (const [k, rows] of Object.entries(I)) {
+    assert.equal(rows.length, 16, k);
+    for (const r of rows) { assert.equal(r.length, 16, k); for (const c of r) assert.ok(c === "." || P[c], `${k}: ukjent farge ${c}`); }
+  }
+  // menyen bruker ikonene, med emoji bare som reserve
+  assert.match(G("js/game.js"), /pixImg\(k\) \|\| ico/);
+  for (const k of ["party", "dex", "quests", "bag", "card", "net", "wardrobe", "ach", "map", "sound", "save", "home"]) assert.ok(I[k], k);
+});
+
+test("Siving-Mon bundles its pixel font locally with the licence and fills the PC screen", () => {
+  for (const f of ["pixelify-sans-latin-400-normal.woff2", "pixelify-sans-latin-700-normal.woff2", "OFL-pixelify-sans.txt"]) assert.ok(existsSync(new URL("../games/siving-mon/assets/fonts/" + f, import.meta.url)), f);
+  const css = G("css/style.css");
+  assert.match(css, /@font-face \{ font-family: 'Pixelify Sans'/);
+  assert.doesNotMatch(css, /fonts\.googleapis|fonts\.gstatic/);
+  assert.match(css, /aspect-ratio: var\(--view-ar/);
+  assert.match(G("js/world.js"), /let VIEW_W = 20/);
+  assert.match(G("js/game.js"), /Math\.max\(20, Math\.min\(30, Math\.round\(VIEW_H \* availW/);
+  assert.ok(G("index.html").indexOf('js/ui-style.js') > G("index.html").indexOf('js/ui.js'));
+});

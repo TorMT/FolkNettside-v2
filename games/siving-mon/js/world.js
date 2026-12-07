@@ -1,7 +1,8 @@
 // Siving-Mon – kartmotor: flere kart, objektlag, puslespill, feltangrep-hindre, rendering.
 // Kartene selv defineres i js/data/maps.js med defineMap(). Denne fila inneholder ikke innhold.
 
-const TILE = 32, VIEW_W = 20, VIEW_H = 15;
+const TILE = 32, VIEW_H = 15;
+let VIEW_W = 20;   // PC: bredere utsnitt som fyller vinduet (fitView i game.js), mobil: 20 × 15
 
 // Flisetyper. walk: kan gå på. enc: ville monstre (hvis ruten ligger i en sone). field: feltangrep som fjerner/åpner hinderet.
 const TILES = {
