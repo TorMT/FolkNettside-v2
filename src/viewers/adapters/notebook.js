@@ -1,11 +1,11 @@
-import {pythonSourceURL} from "../python-source.js?v=e29375340e918c365e04ced1772dfbc14aff9797";
-import {escapeHTML,fetchJSON} from "../utils.js?v=e29375340e918c365e04ced1772dfbc14aff9797";
-import {publicCodePreviewURL,publicCodeRelayURL} from "../ntnu-public-code.js?v=e29375340e918c365e04ced1772dfbc14aff9797";
-import {createDomFinder} from "../dom-search.js?v=e29375340e918c365e04ced1772dfbc14aff9797";
-import {mountPythonCodeCell} from "../python-code-cell.js?v=e29375340e918c365e04ced1772dfbc14aff9797";
-import {createPythonSession} from "../python-session.js?v=e29375340e918c365e04ced1772dfbc14aff9797";
-import {notebookMarkdownHTML} from "../notebook-markdown.js?v=e29375340e918c365e04ced1772dfbc14aff9797";
-import {notebookPreviewCells,notebookSavedOutputs,limitedNotebookText,notebookPNGData} from "../notebook-preview-limits.js?v=e29375340e918c365e04ced1772dfbc14aff9797";
+import {pythonSourceURL} from "../python-source.js?v=4913c46f29ccf266bf7eb9b5e530fff5764e4678";
+import {escapeHTML,fetchJSON} from "../utils.js?v=4913c46f29ccf266bf7eb9b5e530fff5764e4678";
+import {publicCodePreviewURL,publicCodeRelayURL} from "../ntnu-public-code.js?v=4913c46f29ccf266bf7eb9b5e530fff5764e4678";
+import {createDomFinder} from "../dom-search.js?v=4913c46f29ccf266bf7eb9b5e530fff5764e4678";
+import {mountPythonCodeCell} from "../python-code-cell.js?v=4913c46f29ccf266bf7eb9b5e530fff5764e4678";
+import {createPythonSession} from "../python-session.js?v=4913c46f29ccf266bf7eb9b5e530fff5764e4678";
+import {notebookMarkdownHTML} from "../notebook-markdown.js?v=4913c46f29ccf266bf7eb9b5e530fff5764e4678";
+import {notebookPreviewCells,notebookSavedOutputs,limitedNotebookText,notebookPNGData} from "../notebook-preview-limits.js?v=4913c46f29ccf266bf7eb9b5e530fff5764e4678";
 
 export const cellText=value=>Array.isArray(value)?value.join(""):String(value||"");
 export function renderNotebookOutput(output={}){
