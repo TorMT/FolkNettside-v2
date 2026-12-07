@@ -36,13 +36,15 @@ function drawGrass(ctx, px, py, mx, my, base) {
   ctx.fillStyle = base; ctx.fillRect(px, py, TILE, TILE);
   if (th?.flowers && thash(mx, my, 17) % th.flowers === 0) { ctx.fillStyle = ['#f472b6', '#facc15', '#f8fafc', '#a78bfa'][thash(mx, my, 18) % 4]; ctx.fillRect(px + 6 + thash(mx, my, 19) % 18, py + 8 + thash(mx, my, 20) % 16, 3, 3); }
   if (th?.tint && thash(mx, my, 23) % 7 === 0) { ctx.fillStyle = ['#d97706', '#b45309', '#dc2626'][thash(mx, my, 24) % 3]; ctx.fillRect(px + 4 + thash(mx, my, 25) % 22, py + 6 + thash(mx, my, 26) % 20, 3, 2); }  // nedfalne blader
-  const h = thash(mx, my, 1);
+  const h = thash(mx, my, 1); let wsw = null;
   for (let k = 0; k < 3; k++) {
     const hh = thash(mx, my, 2 + k);
     if (hh % 3) continue;
     const tx = px + 3 + hh % 24, ty = py + 5 + (hh >>> 8) % 22;
     ctx.fillStyle = k === 1 ? PAL.grassLight : PAL.grassDark;
-    ctx.fillRect(tx, ty, 2, 4); ctx.fillRect(tx + 3, ty + 1, 2, 3);
+    if (wsw === null) wsw = typeof windAt === 'function' ? windAt(mx, my) : 0;   // vind (js/wind.js): toppen av tusten legger seg
+    const lean = Math.round(wsw * 2.2 + (wsw ? Math.sin(WIND.t * 3 + hh) * 0.6 : 0));
+    ctx.fillRect(tx, ty + 2, 2, 2); ctx.fillRect(tx + lean, ty, 2, 2); ctx.fillRect(tx + 3, ty + 2, 2, 2); ctx.fillRect(tx + 3 + lean, ty + 1, 2, 1);
   }
   if (h % 41 === 0) { ctx.fillStyle = '#f9fafb'; ctx.fillRect(px + 12, py + 14, 3, 3); ctx.fillStyle = '#fde047'; ctx.fillRect(px + 13, py + 15, 1, 1); }
   else if (h % 53 === 0) { ctx.fillStyle = '#f472b6'; ctx.fillRect(px + 18, py + 9, 3, 3); }
@@ -104,7 +106,7 @@ function drawTallGrass(ctx, px, py, mx, my, t, dark) {
   }
   drawGrass(ctx, px, py, mx, my, dark ? PAL.forest : PAL.grassDark);
   for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
-    const bx = px + 3 + c * 10 + (r % 2) * 5, by = py + 12 + r * 14, sway = Math.round(Math.sin(t * 2 + mx * 0.7 + my * 0.4 + c) * 1.2);
+    const bx = px + 3 + c * 10 + (r % 2) * 5, by = py + 12 + r * 14, sway = Math.round(Math.sin(t * 2 + mx * 0.7 + my * 0.4 + c) * 1.2 + (typeof windAt === 'function' ? windAt(mx, my) * 3.2 : 0));
     ctx.fillStyle = dark ? PAL.bladeDark : PAL.blade;
     ctx.beginPath(); ctx.moveTo(bx, by + 8); ctx.lineTo(bx + 2 + sway, by - 4); ctx.lineTo(bx + 4, by + 8); ctx.fill();
     ctx.beginPath(); ctx.moveTo(bx + 3, by + 8); ctx.lineTo(bx + 6 + sway, by - 2); ctx.lineTo(bx + 7, by + 8); ctx.fill();
