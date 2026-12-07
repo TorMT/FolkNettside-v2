@@ -117,7 +117,7 @@ E.abakus_ruter = G => G.say('En ruter. Datapakker som glir hit, stopper her.');
 
 // Tvungen bevegelse etter et steg: skinner fører deg videre, glatt gulv lar deg gli til noe stopper deg.
 function gymForce(m, x, y, dir) {
-  if (typeof gymUniqueForce === 'function') { const r = gymUniqueForce(m, x, y, dir); if (r !== undefined) return r; }
+  if (typeof gymRoomForce === 'function') { const r = gymRoomForce(m, x, y, dir); if (r !== undefined) return r; }
   const o = m.objects[x + ',' + y];
   if (!o || (o.type !== 'belt' && o.type !== 'ice')) return null;
   const d = o.type === 'belt' ? beltDir(mapState(m.id), o) : dir, [dx, dy] = DIRV[d];
@@ -196,7 +196,7 @@ const gymBaseDraw = drawObject;
 drawObject = function (ctx, m, o, px, py, ms, t) {
   const now = performance.now(), T = (typeof TILE !== 'undefined' ? TILE : 32);
   let handled = true;
-  if (o.uniq && typeof drawUnique === 'function' && drawUnique(ctx, m, o, px, py, ms, now)) { /* unik mesterhall */ }
+  if (o.uniq && typeof drawRoomObj === 'function' && drawRoomObj(ctx, m, o, px, py, ms, now)) { /* håndlaget prøverom */ }
   else if (o.type === 'belt') drawBelt(ctx, o, px, py, ms, now);
   else if (o.type === 'ice') drawIce(ctx, o, px, py, now);
   else if (o.router) drawRouter(ctx, px, py, now);
@@ -339,6 +339,5 @@ E.gym_master_reset = async (G, o) => {
   if (!await G.yes('Sette dette trinnet tilbake til start (kasser, spaker og brytere)?')) return;
   for (const id of ids) delete ms.crates[id];
   for (const k of sws) delete ms.sw[k];
-  if (typeof gymUniqueReset === 'function') gymUniqueReset(mid, s);
   gymSfx('cancel'); gymFx(mid, o.x, o.y, 'dust', 800); await G.say('Alt i trinnet går tilbake til start.'); gymSave();
 };
