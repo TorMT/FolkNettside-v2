@@ -27,7 +27,7 @@ test("Siving-Mon only accepts the exact NTNU endpoint or a localhost override",(
   assert.equal(endpoints.sivingMon.endpoint,"https://tormt.folk.ntnu.no/v2-api/sivingmon.php");
 });
 
-const GAME_FILES=["data/pack.js","data/campaign.js","rules.js","data/items.js","data/trainers.js","data/dialogue.js","data/sprites.js","world.js","data/maps.js","data/gym-master.js","data/gym-maps.js","data/long-routes.js","data/world-dress.js","data/story.js","data/gym-puzzles.js","camper.js"];
+const GAME_FILES=["data/pack.js","data/campaign.js","rules.js","data/items.js","data/trainers.js","data/dialogue.js","data/sprites.js","world.js","data/maps.js","data/gym-master.js","data/gym-maps.js","data/long-routes.js","data/world-dress.js","data/story.js","data/gym-puzzles.js","data/gym-unique.js","camper.js"];
 function loadGame(files=GAME_FILES){
   return import("node:vm").then(vm=>{
     const ctx={performance:{now:()=>0},game:{save:{medals:[],flags:{},party:[],bag:{},beaten:[]}}};vm.createContext(ctx);
@@ -117,13 +117,14 @@ test("Siving-Mon story is completable step by step and nothing is reachable too 
       for(let b=0;b<3;b++){ for(let n=1;n<=3;n++) ms('havbasseng').seq['lvl'+b+'_'+n]=0; for(const v of ['v3','v0','v2']) ms('hc_lab').sw['b'+b+v]=true; Object.assign(ms('smor_gym').seq,{['axle'+b+'_0']:12,['axle'+b+'_1']:24,['axle'+b+'_2']:12*GYM_GEARS[b].ratio}); ms('aar_gym').seq['truss:ok'+b]=1; } Object.assign(ms('omega_gym').sw,{A:true,B:true,C:true});
       for(const id of ['smor_gym','aar_gym']) for(const o of Object.values(getMap(id).objects)) if(o.type==='slot') ms(id).slots[o.x+','+o.y]=true;
       for(const id of ['berg_gym','sluppen',...Object.keys(GYM_MASTER)]){ const m=getMap(id); const plates=Object.values(m.objects).filter(o=>o.type==='plate'); m.crates.forEach((c,i)=>{ if(plates[i]) ms(id).crates[c.id]=plates[i].x+','+plates[i].y; }); }
+      for(const id of Object.keys(GYM_UNIQUE)) for(const c of getMap(id).crates) if(c.beam) ms(id).crates[c.id]='-99,-99';
       ms('abakus_gym').seq['dbg:done']=true; ms('serverrom').seq['srv:done']=true; };
     function reach(flags, medals, abil){
       game.save.flags=flags; game.save.medals=medals; game.save.beaten=Object.keys(flags).filter(k=>k.startsWith('beaten_')).map(k=>k.slice(7));
       WORLD_STATE.flags=flags; WORLD_STATE.maps={}; WORLD_STATE.abilities=new Set(abil); WORLD_STATE.beaten=new Set(game.save.beaten); if(solved) solve();
       // Spaker med «toggle» (f.eks. tyngdekraften i Realfagbygget) er en del av tilstanden: søket kan snu dem underveis
       const seen=new Set(), q=[['hybel',3,3,0]], objs=new Set();
-      const ok=(m,x,y)=>{ if(x<0||y<0||x>=m.w||y>=m.h) return false; const o=objAt(m,x,y); if(o&&objSolid(m,o)) return false;
+      const ok=(m,x,y)=>{ if(x<0||y<0||x>=m.w||y>=m.h) return false; const o=objAt(m,x,y); if(solved&&o&&o.uniq&&!o.uqLever&&!['boiler'].includes(o.uniq)) return true;   // unike mesterhaller: egne løsere (tests/siving-mon-unique.test.mjs + nettleser) if(o&&objSolid(m,o)) return false;
         const t=TILES[m.tiles[y][x]]; if(t&&t.field) return WORLD_STATE.abilities.has(t.field); return walkable(m,x,y); };
       while(q.length){ const [id,x,y,tg]=q.pop(), k=id+':'+x+','+y+':'+tg; if(seen.has(k)) continue; seen.add(k);
         const m=getMap(id), togs=[...new Set(Object.values(m.objects).filter(t=>t.toggle).map(t=>t.toggle))]; togs.forEach((t,i)=>{ (WORLD_STATE.maps[id] ||= {sw:{},slots:{},crates:{},seq:{},cleared:{}}).sw[t]=!!(tg>>i&1); });

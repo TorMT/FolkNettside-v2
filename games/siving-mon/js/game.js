@@ -19,7 +19,7 @@ const game = {
       v: SAVE_VERSION, name, color: '#0f766e',
       map: 'hybel', x: 3, y: 3, dir: 'down', respawn: { map: 'hybel', x: 3, y: 3 },
       party: [], box: [], dex: { seen: [], caught: [] }, bag: {}, money: 0,
-      flags: { v10_terrain: true, gym_master_v1: true }, maps: {}, beaten: [], medals: [], studiepoeng: 0, xp: 0, cv: [], hallOfFame: [],
+      flags: { v10_terrain: true, gym_master_v1: true, gym_unique_v1: true }, maps: {}, beaten: [], medals: [], studiepoeng: 0, xp: 0, cv: [], hallOfFame: [],
       rival: { name: 'Rivalen', starter: null }, starter: null, stats: { wins: 0, losses: 0, pvpWins: 0, catches: 0 },
       playtime: 0, leagueTime: null, sluppenGrade: null, visited: [], created: Date.now(),
       rules: RULES_VERSION, manuals: [],
@@ -412,6 +412,7 @@ async function loadGame(choice) {
     // V12: står en gammel lagring på en rute der det nå står et nytt møbel, flyttes den til rommets inngang (ingenting annet endres)
     if (typeof V12 !== 'undefined') try { V12.relocateSave(game.save); } catch (e) { console.warn(e); }
     if (typeof gymMasterRelocate === 'function') try { gymMasterRelocate(game.save); } catch (e) { console.warn(e); }
+    if (typeof gymUniqueRelocate === 'function') try { gymUniqueRelocate(game.save); } catch (e) { console.warn(e); }
     if (typeof longRouteRelocate === 'function') try { longRouteRelocate(game.save); } catch (e) { console.warn(e); }
     game.saveLocal();
     if (Api.token) game.syncServer().catch(e => toast(e.message));
@@ -489,6 +490,7 @@ async function step(dir) {
   const s = game.save, m = curMap();
   s.dir = dir;
   const [dx, dy] = DIRV[dir], nx = s.x + dx, ny = s.y + dy;
+  if (typeof gymUniqueBeforeStep === 'function' && gymUniqueBeforeStep(m, dir)) return;   // bjelke ned i kløfta (Årsmøtet)
   // Kasse: dytt den hvis feltet bak er ledig
   const crate = crateAt(m, nx, ny);
   if (crate) {
@@ -517,6 +519,7 @@ async function step(dir) {
   if (s.skinId === 'tisk' || s.tiskProgress) tiskStep(from, [nx, ny]);
   if (typeof daycareStep === 'function') daycareStep();   // pensjonatet i campervanen: 1 XP per ekte steg
   followerStep(from, dir);
+  if (typeof gymUniqueAfterMove === 'function' && gymUniqueAfterMove(m, from, nx, ny)) { game.held.clear(); game.forceN = 0; return; }   // malmvogner (Berg)
   const o = objAt(m, nx, ny);
   if (o && o.type === 'warp') { game.held.clear(); await withBusy(() => doWarp(o)); return; }
   if (o && o.type === 'portal') { game.held.clear(); await withBusy(() => usePortal(m, o)); return; }

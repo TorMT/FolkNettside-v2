@@ -21,7 +21,12 @@ function themeAt(m, x, y) {
   if (!c || typeof THEMES === 'undefined') return null;
   return c >= 100 ? { town: TOWN_STYLE[TOWN_KEYS[c - 100]] } : THEMES[THEME_KEYS[c - 1]];
 }
-function terrainClass(m, x, y) { const ch = tileAt(m, x, y); return TCLASS[ch] || (TILES[ch]?.walk ? 'dirt' : 'grass'); }
+function terrainClass(m, x, y) {
+  const ch = tileAt(m, x, y);
+  // Skip og bøyer (B) ute i vannet er vann under seg: ellers tegnes strandkanter rundt dem som et rart basseng
+  if (ch === 'B' && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => tileAt(m, x + dx, y + dy) === '~')) return 'water';
+  return TCLASS[ch] || (TILES[ch]?.walk ? 'dirt' : 'grass');
+}
 
 // Grunnlag: gress med små tuster (samme for alt som ikke er sti, plass, sand eller vann)
 function drawGrass(ctx, px, py, mx, my, base) {
