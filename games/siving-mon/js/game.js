@@ -793,7 +793,7 @@ const G = {
     if (!extra.quiet) await sayLines(d.pre_battle || tr.before, who);
     if (extra.ask && await UI.choose(`Vil du ta kampen mot ${who}?`, ['Ja', 'Nei, en annen gang']) !== 0) { await UI.say(`${who}: «Greit. Du vet hvor du finner meg.»`); UI.portrait(null); return 'declined'; }
     const team = buildTeam(typeof tr.team === 'function' ? tr.team(s) : tr.team, tr.name);
-    const r = await runBattle(Object.assign({ team, trainer: id, trainerName: who, tutorial: tr.tutorial }, extra));
+    const r = await runBattle(Object.assign({ team, trainer: id, trainerName: who, tutorial: tr.tutorial, double: !!tr.double }, extra));
     UI.portrait(sprite);
     if (r === 'win') {
       const first = !s.beaten.includes(id);
