@@ -29,3 +29,19 @@ test("Mesterhallene: tre trinn per gym, løsbare data og riktig lasterekkefølge
     }
   }
 });
+
+test("Lange ruter: fem rutekart med dører i begge ender og feltbarrierer i full bredde", () => {
+  const src = readFileSync(new URL("js/data/long-routes.js", root), "utf8"), html = readFileSync(new URL("index.html", root), "utf8");
+  assert.ok(html.indexOf('src="js/data/long-routes.js"') > html.indexOf('src="js/data/gym-maps.js"'));
+  const rows = JSON.parse(src.match(/const LONG_ROUTE_ROWS = (.*?);\n/s)[1]);
+  assert.deepEqual(Object.keys(rows).sort(), ["r11", "r12", "r3", "r9", "rob"]);
+  for (const [id, r] of Object.entries(rows)) {
+    const flat = r.join(""), len = Math.max(r.length, r[0].length);
+    assert.ok(len >= 54, `${id} er for kort (${len})`);
+    assert.equal((flat.match(/@/g) || []).length, 1); assert.equal((flat.match(/%/g) || []).length, 1);
+    assert.ok((flat.match(/t/g) || []).length >= 4, id + " trenere"); assert.ok((flat.match(/,/g) || []).length >= 40, id + " høyt gress");
+    // hver barriere går over hele bredden (rad i vertikale ruter, kolonne i horisontale)
+    const lines = r.length > r[0].length ? r : r[0].split("").map((_, x) => r.map(row => row[x]).join(""));
+    for (const ch of "~EOMRYU") for (const line of lines) if (line.includes(ch)) assert.match(line, new RegExp(`^T[${ch}]+T$`), `${id}: ${line}`);
+  }
+});
