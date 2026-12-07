@@ -1,5 +1,5 @@
 /** Local-only Drive destination; folder IDs are not secret but account-scoped. */
-import {validMedisinDriveFolder} from "./medisin-encrypted-drive.js?v=0f36fe7b2646f7ebdf3755c0caffab0d6e1dd914";
+import {validMedisinDriveFolder} from "./medisin-encrypted-drive.js?v=e0b49d2e2f040c6ab73b2f73cf88d94d4f093e9c";
 const prefix="folk-medisin-v2:drive-folder:";
 export function medisinDriveFolder(sub,storage=globalThis.localStorage){
   if(typeof sub!=="string"||!sub.trim())return null;
