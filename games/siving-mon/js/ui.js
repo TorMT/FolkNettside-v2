@@ -86,6 +86,7 @@ const UI = {
         if (k === 'left') sel = Math.max(0, sel - 1);
         if (k === 'ok' && !btns[sel].disabled) return finish(sel);
         if (k === 'back' && cancel) return finish(-1);
+        if (typeof UIFX !== 'undefined' && ['up', 'down', 'left', 'right'].includes(k)) UIFX.tick();
         paint();
       } };
     });
@@ -102,10 +103,13 @@ const UI = {
       wrap.innerHTML = `<div class="panel-head"><h2></h2><button class="close" aria-label="Lukk">✕</button></div><div class="panel-body"></div>`;
       wrap.querySelector('h2').textContent = title;
       let done = false;
-      const close = v => { if (done) return; done = true; wrap.hidden = true; wrap.classList.remove('in'); this.active = null; resolve(v); };
+      const token = (wrap.dataset.token = String(Math.random()));
+      // Lukking: panelet glir ut før det skjules (bare hvis ingen nytt panel har tatt over i mellomtiden)
+      const close = v => { if (done) return; done = true; this.active = null; wrap.classList.remove('in'); wrap.classList.add('out');
+        setTimeout(() => { if (wrap.dataset.token === token) { wrap.hidden = true; wrap.classList.remove('out'); } }, typeof prefersReducedMotion === 'function' && prefersReducedMotion() ? 0 : 140); resolve(v); };
       wrap.querySelector('.close').onclick = () => close(null);
       wrap.hidden = false;
-      wrap.classList.remove('in'); void wrap.offsetWidth; wrap.classList.add('in');
+      wrap.classList.remove('in', 'out'); void wrap.offsetWidth; wrap.classList.add('in');
       const body = wrap.querySelector('.panel-body');
       this.active = { panel: true, onKey: k => {
         if (k === 'back') return close(null);
@@ -127,7 +131,7 @@ const UI = {
           const d = along + across * 2;
           if (d < bestD) { bestD = d; best = b; }
         }
-        if (best) { best.focus(); best.scrollIntoView({ block: 'nearest' }); }
+        if (best) { best.focus(); best.scrollIntoView({ block: 'nearest' }); if (typeof UIFX !== 'undefined') UIFX.tick(); }
       } };
       build(body, close);
     });

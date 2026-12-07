@@ -461,6 +461,19 @@ function bindInput() {
 
 // ---------- Løkke ----------
 const canvas = document.getElementById('world'), wctx = canvas.getContext('2d');
+// PC: spillbildet fyller vinduet. Høyden er alltid 15 felt; bredden følger vinduets form (20–30 felt), så du ser mer av
+// verden i stedet for større felt. Mobil og nettbrett beholder 20 × 15.
+const VIEW_PC = typeof matchMedia === 'function' ? matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)') : { matches: false };
+function fitView() {
+  const stage = document.querySelector('.stage'), bar = document.querySelector('.bar');
+  const availW = (stage ? stage.clientWidth : innerWidth) - 12, availH = innerHeight - (bar ? bar.offsetHeight : 50) - 12;
+  const w = VIEW_PC.matches ? Math.max(20, Math.min(30, Math.round(VIEW_H * availW / Math.max(1, availH)))) : 20;
+  if (w !== VIEW_W || canvas.width !== w * TILE) { VIEW_W = w; canvas.width = w * TILE; }
+  document.documentElement.style.setProperty('--view-ar', String(VIEW_W / VIEW_H));
+}
+fitView();
+addEventListener('resize', () => requestAnimationFrame(fitView));
+if (VIEW_PC.addEventListener) VIEW_PC.addEventListener('change', fitView);
 function loop(now) {
   if (game.save) {
     syncWorldState();
@@ -919,11 +932,15 @@ async function openMenu() {
   game.busy = true;
   Sound.sfx('menu');
   try {
-    const s = game.save, online = !!Api.token;
-    const nAch = Object.keys(s.achievements).filter(k => ACHIEVEMENTS[k]).length;
+    // SivPhone (js/phone.js): hjemskjermen vises igjen når du går ut av en app, til du lukker telefonen
+    const leave = new Set(['home', 'map', 'bus', 'safe', 'v10esc', 'v10ngp', 'net', 'dev']);
+    for (let round = 0; round < 50 && game.save; round++) {
+      const s = game.save, online = !!Api.token;
+      const nAch = Object.keys(s.achievements).filter(k => ACHIEVEMENTS[k]).length;
     const tiles = [
       ['party', '🐟', 'Lag', `${s.party.length}/6`],
       ['dex', '📖', 'Siving-dex', `${s.dex.caught.length}/${Object.keys(SPECIES).length}`],
+      ['msgs', '💬', 'Meldinger', typeof phoneUnread === 'function' && phoneUnread() ? phoneUnread() + ' nye' : 'Ingen nye'],
       ['quests', '📜', 'Oppdrag', (typeof currentMainGoal === 'function' && currentMainGoal() ? esc(currentMainGoal().title) : 'Hovedhistorien er ferdig')],
       ['bag', '🎒', 'Sekk', `${s.money} kr`],
       ['card', '🪪', 'Studentbevis', `${s.medals.length}/8 medaljer`],
@@ -938,17 +955,24 @@ async function openMenu() {
       ...(game.admin ? [['dev', '🛠️', 'Utvikler', typeof DEV !== 'undefined' && DEV.on ? 'Testlagring (F2)' : 'Admin (F2)']] : []),
       ['home', '🏠', 'Hovedmeny', ''],
     ];
-    const pick = await UI.panel('Meny', (body, close) => {
-      body.innerHTML = `<div class="menu-head">${'<canvas class="skin-ico" width="36" height="48" data-skin="' + esc(s.skinId) + '"></canvas>'}<div><b>${esc(s.name)}</b><br><small class="muted">${esc(rankTitle(s))} · studentnivå ${studentLevel(s.xp)}</small><br><small class="muted" title="Været i Trondheim styrer hvilke monstre du møter">${esc(weatherLabel())}</small></div></div>
-        <div class="tiles menu">` + tiles.map(([k, ico, t, sub, off]) => `<button class="tile" data-k="${k}" ${off ? 'disabled' : ''}><span>${ico}</span><b>${t}${k === 'net' ? ' <span class="badge" data-net-badge hidden></span>' : ''}</b><small>${sub}</small></button>`).join('') + '</div>';
-      paintSkins(body); Net.badge();
-      body.querySelectorAll('[data-k]').forEach(b => b.onclick = () => close(b.dataset.k));
-    }, { size: 'menu' });
-    const run = { party: partyPanel, dex: dexPanel, quests: () => questPanel(), dev: () => devPanel(), bag: bagPanel, card: profilePanel, net: () => multiplayerHub(), wardrobe: wardrobePanel, ach: achievementsPanel, bus: busPanel, map: () => mapPanel(false), safe: () => returnToSafety(), sound: settingsPanel, save: () => saveNow() };
-    if (pick === 'home') { await saveNow(true); Net.stop(); game.save = null; Sound.music('tittel'); return startMenu(); }
-    if (typeof V10P !== 'undefined' && V10P.menuRun[pick]) await V10P.menuRun[pick]();
-    else if (run[pick]) await run[pick]();
+      const pick = typeof phoneHome === 'function' ? await phoneHome(tiles) : await legacyMenu(tiles, s);
+      if (!pick) break;
+      const run = { party: partyPanel, dex: dexPanel, quests: () => questPanel(), dev: () => devPanel(), bag: bagPanel, card: profilePanel, net: () => multiplayerHub(), wardrobe: wardrobePanel, ach: achievementsPanel, bus: busPanel, map: () => mapPanel(false), safe: () => returnToSafety(), sound: settingsPanel, save: () => saveNow() };
+      run.msgs = messagesPanel;
+      if (pick === 'home') { await saveNow(true); Net.stop(); game.save = null; Sound.music('tittel'); return startMenu(); }
+      if (typeof V10P !== 'undefined' && V10P.menuRun[pick]) await V10P.menuRun[pick]();
+      else if (run[pick]) await run[pick]();
+      document.getElementById('panel')?.classList.remove('zoom');
+      if (leave.has(pick) || UI.active) break;
+    }
   } finally { if (game.save) game.busy = false; }
+}
+// Den gamle menyen (uten telefon), brukes bare hvis phone.js mangler
+function legacyMenu(tiles, s) {
+  return UI.panel('Meny', (body, close) => {
+    body.innerHTML = `<div class="tiles menu">` + tiles.map(([k, ico, t, sub, off]) => `<button class="tile" data-k="${k}" ${off ? 'disabled' : ''}><span>${ico}</span><b>${t}</b><small>${sub || ''}</small></button>`).join('') + '</div>';
+    body.querySelectorAll('[data-k]').forEach(b => b.onclick = () => close(b.dataset.k));
+  }, { size: 'menu' });
 }
 async function saveNow(quiet) {
   game.saveLocal();

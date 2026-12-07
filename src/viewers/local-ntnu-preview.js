@@ -3,8 +3,8 @@
  * preview cannot fetch cross-origin content from GitHub Pages.
  * No upload, proxy or external account is involved.
  */
-import {extension} from "./utils.js?v=d934e625c1254a1dac2549eebcbc55fccb3639e7";
-import {viewerKind} from "./registry.js?v=d934e625c1254a1dac2549eebcbc55fccb3639e7";
+import {extension} from "./utils.js?v=9146c235100508ea0f185774482ca38d2e180a00";
+import {viewerKind} from "./registry.js?v=9146c235100508ea0f185774482ca38d2e180a00";
 
 const ORIGIN="https://tormt.folk.ntnu.no";
 const MAX_SIZE=55*1024*1024;
