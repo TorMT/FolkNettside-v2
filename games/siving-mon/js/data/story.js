@@ -12,7 +12,7 @@ const partyHasSpecies = name => game.save.party.some(m => m.species === ID[name]
 function nextGoal() {
   const s = S_(), f = s.flags, b = n => s.medals.includes('gym' + n);
   if (!f.barsling_complete) return 'Gå ut av hybelen. Barslingen venter rett utenfor.';
-  if (!f.starter_chosen) return 'Gå til Marinteknisk senter ved siden av hybelen. Professoren skal vise dere havbassenget.';
+  if (!f.starter_chosen) return 'Gå til Professor Mørchs hus ved siden av hybelen, og gå opp spiraltrappen til Sverre Steen.';
   if (!f.mh_quest_done) return f.mh_quest_started ? 'Finn modellskipet. Båthuset ligger ved Tyholttårnet, øst for Mannhullet.' : 'Snakk med havbassengassistenten i Mannhullet – noe er galt med slepeforsøket.';
   if (!b(1)) return 'Ta Hav-prøven i Havbassenget i Mannhullet.';
   if (!f.hc_quest_done) return 'Lær Fremdrift-manualen til et Hav-monster (Lag → Angrep) og kryss kystruta sørover til HC. Snakk med labsjefen.';
@@ -81,7 +81,7 @@ E.havbasseng_hendelse = async G => {
   while (true) {
     const i = await G.choose('Tre kapsler står på benken. Hvilken velger du?', STARTERS.map(n => `${SPECIES[ID[n]].name} (${SPECIES[ID[n]].types.map(t => TYPES[t].name).join('/')})`));
     pick = STARTERS[i];
-    await G.scene([['Professoren', SCENES.prolog_starter[pick]]]);
+    await G.scene([['Sverre Steen', SCENES.prolog_starter[pick]]]);
     if (await G.yes(`Vil du ha ${SPECIES[ID[pick]].name}?`)) break;
   }
   s.starter = ID[pick]; s.rival.starter = pick;
@@ -109,16 +109,28 @@ E.havbasseng_hendelse = async G => {
   G.set('bus');
   await G.scene(SCENES.prolog_services);
   await G.say(`Du fikk ${START_BAG.monkapsel} Mon-kapsler, ${START_BAG.kaffe} kaffe og ${START_MONEY} kr. Bussen er nå tilgjengelig i menyen.`);
+  if (!G.flag('mh_quest_started')) { await G.scene(SCENES.morch_modell); G.set('mh_quest_started'); }   // Sverre ber deg finne modellskipet
   const a = getMap(OW).anchors.rapido_mannhullet;
   if (a) s.respawn = { map: OW, x: a.x, y: a.y };
   game.autosave();
 };
 
 E.professor = async G => {
-  if (!G.flag('starter_chosen')) return G.scene([['Marinprofessoren', 'Kom bort til bassenget, så skal du få se noe.']]);
-  if (G.flag('league_cleared')) return G.scene([['Marinprofessoren', 'Gratulerer igjen. Har du sett på Masteroppgaven i Hovedbygningen?']]);
-  await G.scene([['Marinprofessoren', 'Hvordan går det med {starter}?'], ['Marinprofessoren', nextGoal()]]);
+  if (!G.flag('starter_chosen')) return G.scene([['Sverre Steen', 'Kom bort til bordet med kapslene, så skal du få se noe.']]);
+  if (G.flag('league_cleared')) return G.scene([['Sverre Steen', 'Gratulerer igjen. Har du sett på Masteroppgaven i Hovedbygningen?']]);
+  if (G.flag('mh_quest_started') && !G.flag('mh_quest_done')) return G.scene([['Sverre Steen', 'Har du funnet modellskipet? Båthuset ligger ved Tyholttårnet, øst for Mannhullet.']]);
+  await G.scene([['Sverre Steen', 'Hvordan går det med {starter}?'], ['Sverre Steen', nextGoal()]]);
 };
+// Spiraltrappen i Professor Mørchs hus: 3D-scenen (js/morch.js) og så over til neste etasje
+// (trinnene er dører med event: scenen spilles før du flyttes til ankeret «trapp» i den andre etasjen)
+E.morch_opp = async () => { Sound.sfx('confirm'); if (typeof morchClimb === 'function') await morchClimb(true); };
+E.morch_ned = async () => { if (typeof morchClimb === 'function') await morchClimb(false); };
+// Folk i Professor Mørchs hus
+E.morch_resepsjon = async G => G.scene([['Servicesenteret', G.flag('starter_chosen') ? 'Velkommen tilbake! Lesesalen er åpen, og trappen går fortsatt bare én vei av gangen.' : 'Velkommen til Professor Mørchs hus! Sverre Steen venter på deg i fjerde etasje. Bare gå opp trappen.']]);
+E.morch_student = async G => G.scene([['Masterstudent', 'Jeg skulle bare låne én bok om sjøbelastninger. Det var for tre timer siden.'], ['Masterstudent', 'Faltinsen skriver så bra at man glemmer tiden.']]);
+E.morch_lesesal = async G => G.scene([['Lesesalvakt', 'Lesesalen er stille sone. Siving-Mon-kamper tas ute på plassen, takk.']]);
+E.morch_skjerm = async G => G.scene([['Infoskjerm', 'PROFESSOR MØRCHS HUS. Oppkalt etter Hans R. Mørch, skipsmodelltankens far og Norges yngste professor (1913).'], ['Infoskjerm', 'Bibliotek, lesesal og servicesenter i 1. etasje. Marin hydrodynamikk i 4. etasje. Tankhodet nås via kulverten.']]);
+E.morch_labassistent = async G => G.scene([['Labassistent', G.flag('starter_chosen') ? 'Modelltanken er tett igjen. Tror jeg. Ikke stå for nærme.' : 'Ikke bry deg om vannet på gulvet. Det er bare litt bølgeoverføring.']]);
 E.mh_fadder = async G => { await G.scene(D.mh_fadder.repeat); await G.scene([['Fadder', nextGoal()]]); };
 
 E.fangsttutorial = async G => {

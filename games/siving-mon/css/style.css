@@ -518,3 +518,6 @@ body:has(#panel:not([hidden])) #dialog:not([hidden]) { z-index: 30; }
 .dlg-opts button:has(.mcard)::before, .dlg-opts button:has(.bact)::before { position: absolute; left: 4px; top: 50%; transform: translateY(-50%); z-index: 2; margin: 0; }
 .dlg-opts button:has(.bact) { padding-left: 18px; }
 #battle:not([hidden]) ~ #dialog:has(.mcard) { height: auto; max-height: 46%; }
+
+/* Professor Mørchs hus: 3D-scenen i spiraltrappen legges over hele skjermen */
+.screen canvas.morch-climb { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 9; cursor: pointer; }
