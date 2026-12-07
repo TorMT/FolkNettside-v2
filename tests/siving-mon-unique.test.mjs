@@ -6,15 +6,15 @@ import vm from "node:vm";
 // V17: hver gym har sin egen mekanikk i mesterhallen. Trinnene er løst av en BFS-løser med spillmotorens regler,
 // og spilt gjennom i nettleseren med ekte step()/interact() (se PR). Her sjekkes struktur og kartbygging.
 const G = f => readFileSync(new URL("../games/siving-mon/" + f, import.meta.url), "utf8");
-const SIG = { havbasseng: /[abc]/, hc_lab: /=/, smor_gym: /[\^v()nu\[\]]/, omega_gym: /[xyzwpqrXYZWPQR]/, berg_gym: /t/,
+const SIG = { hc_lab: /=/, smor_gym: /[\^v()nu\[\]]/, omega_gym: /[xyzwpqrXYZWPQR]/, berg_gym: /t/,
   aar_gym: /O/, nabla_gym: /[xX]|[yY]|[zZ]/, abakus_gym: /[\/\\]/ };
-const LEVERS = { havbasseng: /[WV]/, hc_lab: /[VO]/, smor_gym: /a/, omega_gym: /1/, berg_gym: null, aar_gym: /C/, nabla_gym: /i/, abakus_gym: /i/ };
+const LEVERS = { hc_lab: /[VO]/, smor_gym: /a/, omega_gym: /1/, berg_gym: null, aar_gym: /C/, nabla_gym: /i/, abakus_gym: /i/ };
 
 const src = G("js/data/gym-unique.js");
 const UNI = JSON.parse(src.match(/const GYM_UNIQUE = \/\*DATA\*\/(.*?);\n/s)[1]);
 const SOL = JSON.parse(src.match(/const GYM_UNIQUE_SOL = \/\*SOL\*\/(.*?);\n/s)[1]);
 
-test("Siving-Mon unique master halls: eight gyms, three 13x11 stages each with their own mechanic", () => {
+test("Siving-Mon unique master halls: seven gyms (Havbassenget has a handcrafted room), three 13x11 stages each with their own mechanic", () => {
   assert.deepEqual(Object.keys(UNI).sort(), Object.keys(SIG).sort());
   for (const [id, stages] of Object.entries(UNI)) {
     assert.equal(stages.length, 3, id);
@@ -33,14 +33,14 @@ test("Siving-Mon unique master halls: eight gyms, three 13x11 stages each with t
   }
   // Mekanikkene skiller seg fra hverandre: ingen to gymer deler signatur
   const sigs = Object.entries(UNI).map(([id, s]) => id + ":" + [...new Set(s.flatMap(x => x.rows.join("").replace(/[.#<>]/g, "").split("")))].sort().join(""));
-  assert.equal(new Set(sigs.map(s => s.split(":")[1])).size, 8);
+  assert.equal(new Set(sigs.map(s => s.split(":")[1])).size, 7);
 });
 
 test("Siving-Mon unique halls load after the puzzle engine and build into the gym maps", async () => {
   const html = G("index.html");
   assert.ok(html.indexOf('src="js/data/gym-unique.js"') > html.indexOf('src="js/data/gym-puzzles.js"'));
   assert.ok(html.indexOf('src="js/data/gym-unique.js"') < html.indexOf('src="js/game.js"'));
-  const files = ["data/pack.js", "data/campaign.js", "rules.js", "data/items.js", "data/trainers.js", "data/dialogue.js", "data/sprites.js", "world.js", "data/maps.js", "data/gym-master.js", "data/gym-maps.js", "data/long-routes.js", "data/world-dress.js", "data/story.js", "data/gym-puzzles.js", "data/gym-unique.js"];
+  const files = ["data/pack.js", "data/campaign.js", "rules.js", "data/items.js", "data/trainers.js", "data/dialogue.js", "data/sprites.js", "world.js", "data/maps.js", "data/gym-master.js", "data/gym-maps.js", "data/long-routes.js", "data/world-dress.js", "data/story.js", "data/gym-puzzles.js", "data/gym-unique.js", "data/gym-rooms.js"];
   const ctx = { performance: { now: () => 0 }, game: { save: { medals: [], flags: {}, party: [], bag: {}, beaten: [] } } }; vm.createContext(ctx);
   for (const f of files) vm.runInContext(G("js/" + f), ctx, { filename: f });
   const r = JSON.parse(vm.runInContext(`JSON.stringify(Object.keys(GYM_UNIQUE).map(id => { const m = getMap(id), st = UQ[id];
@@ -48,7 +48,7 @@ test("Siving-Mon unique halls load after the puzzle engine and build into the gy
     return { id, stages: st.length, kinds, leader: !!Object.values(m.objects).find(o => o.trainer === GYM_INFO[id].gym),
       entry: m.tiles[st[0].oy + 5][st[0].ox] !== '#', reset: Object.values(m.objects).filter(o => o.talk === 'gym_master_reset').length,
       sign: Object.values(m.objects).some(o => o.type === 'sign' && String(o.text).includes(GYM_UNIQUE_INFO[id].title)) }; }))`, ctx));
-  const want = { havbasseng: ["jetty", "sluse"], hc_lab: ["boiler", "pipe", "valve"], smor_gym: ["gir", "rbelt"], omega_gym: ["kbryter", "krets"],
+  const want = { hc_lab: ["boiler", "pipe", "valve"], smor_gym: ["gir", "rbelt"], omega_gym: ["kbryter", "krets"],
     berg_gym: ["track"], aar_gym: ["chasm"], nabla_gym: ["portal"], abakus_gym: ["router"] };
   for (const g of r) {
     assert.equal(g.stages, 3, g.id); assert.ok(g.leader, g.id); assert.ok(g.entry, g.id); assert.equal(g.reset, 3, g.id); assert.ok(g.sign, g.id);

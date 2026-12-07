@@ -1,5 +1,5 @@
 // Unike mesterhaller (V17): hver gym har sin egen signaturmekanikk i de tre trinnene i mesterhallen.
-//   havbasseng  Sluser: vannstand 0/1/2, flytebrygger er tørre bare på sin vannstand (▲ hever, ▼ senker)
+//   (havbasseng har fått et håndlaget prøverom i stedet, se js/data/gym-rooms.js)
 //   hc_lab      Damprør: ristene brenner når damp går gjennom dem; ventiler stenger og åpner rørnettet
 //   smor_gym    Girkasser: spak A/B dreier alle transportbånd med samme bokstav en kvart omdreining med klokka
 //   omega_gym   Kretsporter: åpne når et oddetall (eller partall) av bryterne deres står på
@@ -9,8 +9,8 @@
 //   abakus_gym  Glatt serverhall med rutere som bøyer av og vipper hver gang noe passerer
 // Trinnene er laget av en generator (tools, ikke i repoet) og løst av en BFS-løser som følger reglene her nøyaktig;
 // løsningslengden (antall tastetrykk og spakbruk) står i GYM_UNIQUE_SOL. Tilstand: mapState(id).seq/sw med nøkkel u<trinn>_…
-const GYM_UNIQUE = /*DATA*/{"havbasseng":[{"rows":["#############","##.c.a..ba..#","#..bVa.#ac..#","#..b#c..ac..#","#W..#a.#aa..#","<.#a.c##cc..>","#..c.a#.ac..#","#..V.b..ca..#","#.#c.b.#cb###","#.#a#a..bb..#","#############"]},{"rows":["#############","#...c.b.#b..#","##..b.a..c.##","#..#c.c..b.##","#...b.c..caV#","<...b.c..V..>","#.#.c.c.#a#.#","##..c.b#.W..#","#..#c.b..W.##","#...a.c#.a..#","#############"]},{"rows":["#############","#.Vcc.a..W..#","#..ba.a.ab..#","#..ab.a..c..#","#..ca.b.#b..#","<.#ab.a#.a#.>","#..ba#a.#a.##","#..b.W...b..#","#..ca.c.#b..#","#..bc.b..b.##","#############"]}],"hc_lab":[{"rows":["#############","#=...=.#.S..#","#==.#==.O=..#","#=V=.==#=#=##","#..#=#O==#.=#","<...#=..==#.>","##==..=#=V..#","#V=#S=#=.##=#","##...=...##=#","#.=.====...=#","#############"]},{"rows":["#############","#....=.=.=#=#","#..V=..===#=#","##=.#..#=#=.#","#...S.=S##.=#","<..=O=.=##..>","#.#..OO===.##","#=#.#.=..O==#","#.#.#.##==#.#","#..=..##==..#","#############"]},{"rows":["#############","#===#==.=..##","#.#=#==..#.S#","#.#..#.###O=#","#.##===#..=.#","<.=#V.OS..#.>","#..=.V...=###","#===.=O#===.#","#====..=##V=#","#....==.....#","#############"]}],"smor_gym":[{"rows":["#############","#][^.^#(n[)v#","#nn^)(vuu]][#","##n]^(v]a[^[#","#(#^([[)v(nb#","<.#)]^u))nv.>","#[.##^(([vv[#","#.([u#^.]nu]#","#.]n[n^.^vv.#","##n])nnu[][)#","#############"]},{"rows":["#############","#^uu[..[([v.#","#n[vv#[bn[[)#","#(nu#[)u...[#","#.v#].^#(.^[#","<.av#nnvv.u.>","##[))u^u.(^)#","#nn(u]v(.u#n#","#.u]^].[^)][#","##.(#^nn.(^v#","#############"]},{"rows":["#############","#.u)[n[n.n)(#","##(]^.)unnu)#","##[.^.)vu#.b#","#)..nv[nv[[##","<.^^n(().]u.>","#.)]a]n#((u.#","#]nvun[vn^[u#","#vu(#v].v]^[#","#)u).uu[)(].#","#############"]}],"omega_gym":[{"rows":["#############","#.3#..#..r..#","#.##..z..##.#","#..#..#..#..#","#..Y..Q.##.##","<.#W..Y..#..>","#..#2.#..#..#","##.#.##..#..#","#..p..#..#..#","#..#..#..1..#","#############"]},{"rows":["#############","#.##.#..P#..#","#..#3R.#.2..#","#..q.#..#...#","#.####..#.#.#","<..W.#..#.#.>","#1##.P#.#.#.#","#..R.#..#.#.#","##.#.#..r..##","#..#.P..#...#","#############"]},{"rows":["#############","#..p.P..w#..#","##.#.Q..#...#","#..#.#..#...#","#..#.#..P.#.#","<..#.##.##..>","#.##.##3#...#","#.1#.W..#...#","#.##.#.##...#","#..x.#.2z...#","#############"]}],"berg_gym":[{"rows":["#############","#........#..#","#.......ttt.#","#..#.#..t.t.#","#.......t#t.#","<..tttttt.t.>","#.#t...tt#t##","#..t..#tt.t.#","#..t.#.tttt.#","##.ttttt....#","#############"],"extra":{"loops":[{"cells":[[3,5],[4,5],[5,5],[6,5],[7,5],[7,6],[7,7],[7,8],[7,9],[6,9],[5,9],[4,9],[3,9],[3,8],[3,7],[3,6]],"carts":[14]},{"cells":[[8,2],[9,2],[10,2],[10,3],[10,4],[10,5],[10,6],[10,7],[10,8],[9,8],[8,8],[8,7],[8,6],[8,5],[8,4],[8,3]],"carts":[8,10]}]}},{"rows":["#############","##...tttt##.#","#....t..t...#","##...t.#t...#","#....t..t.###","<.tttt..t#..>","#.t.tt..t...#","#.t.ttttt...#","#.t#t......##","#.ttt##..#..#","#############"],"extra":{"loops":[{"cells":[[2,5],[3,5],[4,5],[4,6],[4,7],[4,8],[4,9],[3,9],[2,9],[2,8],[2,7],[2,6]],"carts":[11]},{"cells":[[5,2],[5,3],[5,4],[5,5],[5,6],[5,7],[6,7],[7,7],[8,7],[8,6],[8,5],[8,4],[8,3],[8,2],[8,1],[7,1],[6,1],[5,1]],"carts":[14]}]}},{"rows":["#############","#......##...#","#.........#.#","#....tttttt.#","#..#.t.tt.t##","<....t.tt.t.>","#...#tttt.t.#","#......#t.t##","#.#.....t.t.#","#.#..##.ttt.#","#############"],"extra":{"loops":[{"cells":[[5,3],[6,3],[7,3],[7,4],[7,5],[7,6],[6,6],[5,6],[5,5],[5,4]],"carts":[4]},{"cells":[[8,4],[8,5],[8,6],[8,7],[8,8],[8,9],[9,9],[10,9],[10,8],[10,7],[10,6],[10,5],[10,4],[10,3],[9,3],[8,3]],"carts":[8,12]}]}}],"aar_gym":[{"rows":["#############","#..###..O...#","##..C...O.#.#","#......#OO..#","#.......O.OO#","<.#..##.OO..>","#.......O.###","#..##...O..O#","##..CC#.O..##","#..#....O...#","#############"]},{"rows":["#############","##..##.O#O..#","##.....O.#..#","#....#.O..#.#","#.#..#.O#.O.#","<.#....O.#..>","#.C.#..OO#..#","###..##O...O#","#...C..O#.O.#","##.....O#...#","#############"]},{"rows":["#############","##....#O.O..#","#.#.#C.OOOOO#","#.#.C..O..O.#","#.C.###O.OO##","<....#.O.O..>","#.#....O#..##","##....#O#..O#","#..#.#.O....#","#......OO...#","#############"]}],"nabla_gym":[{"rows":["#############","#iiiiiiiii#Y#","##iiiiiiiiii#","#i#i.iiiiiii#","###x..iiiiiX#","<.iiiiiiii#.>","#iiii.#i#i#i#","#.#i#iii.i.##","#i#i#i#iii.y#","#iii.iiiiiii#","#############"]},{"rows":["#############","#ii#iYiiiiii#","#iiiiiiiiii##","#iii.iii#iii#","#iiiii#i#iii#","<.yiii.iiii.>","##.i.iii#iii#","#iiiiii.#iii#","#iii.iii#iiX#","#x#.ii##i#ii#","#############"]},{"rows":["#############","#ii..iiiiiii#","#iiixi.ii#X.#","#iiii.#iii#i#","#iiiii#i#.iz#","<.ii#iii#ii.>","#ii#iiii#iii#","#.#i.#iiii###","#ii#ii.iiiZi#","###iiyiiii.Y#","#############"]}],"abakus_gym":[{"rows":["#############","#iiiii.iiii##","##iiiiiiii/##","#i..iiii#iii#","#iiiiii#.iii#","<.\\iii#.#ii.>","##ii.#iiiiii#","#i#ii\\#iii.##","#iiii//i/iii#","#ii.iiiiii#i#","#############"]},{"rows":["#############","#i#iiii#iiii#","#ii#ii.#iii.#","#ii#..i#iiii#","#i\\\\i#i.iiii#","<.#ii.#iiii.>","#/#i#ii#ii..#","#i/#iiiiiiii#","##i##iiiii#/#","#iii\\ii##iii#","#############"]},{"rows":["#############","#iiiiiiiii.i#","#iiiiiiiiiii#","#iiiii.ii.#i#","#iiii..i.i.##","<.iii#ii#ii.>","#ii.ii#iii/\\#","#iiii\\#i#i/i#","#iiiiii/#iii#","#i#ii#.i.i#.#","#############"]}]};
-const GYM_UNIQUE_SOL = /*SOL*/{"havbasseng": [35, 53, 46], "hc_lab": [59, 65, 111], "smor_gym": [23, 18, 15], "omega_gym": [72, 87, 86], "berg_gym": [18, 20, 20], "aar_gym": [83, 109, 109], "nabla_gym": [17, 18, 19], "abakus_gym": [19, 23, 25]};
+const GYM_UNIQUE = /*DATA*/{"hc_lab":[{"rows":["#############","#=...=.#.S..#","#==.#==.O=..#","#=V=.==#=#=##","#..#=#O==#.=#","<...#=..==#.>","##==..=#=V..#","#V=#S=#=.##=#","##...=...##=#","#.=.====...=#","#############"]},{"rows":["#############","#....=.=.=#=#","#..V=..===#=#","##=.#..#=#=.#","#...S.=S##.=#","<..=O=.=##..>","#.#..OO===.##","#=#.#.=..O==#","#.#.#.##==#.#","#..=..##==..#","#############"]},{"rows":["#############","#===#==.=..##","#.#=#==..#.S#","#.#..#.###O=#","#.##===#..=.#","<.=#V.OS..#.>","#..=.V...=###","#===.=O#===.#","#====..=##V=#","#....==.....#","#############"]}],"smor_gym":[{"rows":["#############","#][^.^#(n[)v#","#nn^)(vuu]][#","##n]^(v]a[^[#","#(#^([[)v(nb#","<.#)]^u))nv.>","#[.##^(([vv[#","#.([u#^.]nu]#","#.]n[n^.^vv.#","##n])nnu[][)#","#############"]},{"rows":["#############","#^uu[..[([v.#","#n[vv#[bn[[)#","#(nu#[)u...[#","#.v#].^#(.^[#","<.av#nnvv.u.>","##[))u^u.(^)#","#nn(u]v(.u#n#","#.u]^].[^)][#","##.(#^nn.(^v#","#############"]},{"rows":["#############","#.u)[n[n.n)(#","##(]^.)unnu)#","##[.^.)vu#.b#","#)..nv[nv[[##","<.^^n(().]u.>","#.)]a]n#((u.#","#]nvun[vn^[u#","#vu(#v].v]^[#","#)u).uu[)(].#","#############"]}],"omega_gym":[{"rows":["#############","#.3#..#..r..#","#.##..z..##.#","#..#..#..#..#","#..Y..Q.##.##","<.#W..Y..#..>","#..#2.#..#..#","##.#.##..#..#","#..p..#..#..#","#..#..#..1..#","#############"]},{"rows":["#############","#.##.#..P#..#","#..#3R.#.2..#","#..q.#..#...#","#.####..#.#.#","<..W.#..#.#.>","#1##.P#.#.#.#","#..R.#..#.#.#","##.#.#..r..##","#..#.P..#...#","#############"]},{"rows":["#############","#..p.P..w#..#","##.#.Q..#...#","#..#.#..#...#","#..#.#..P.#.#","<..#.##.##..>","#.##.##3#...#","#.1#.W..#...#","#.##.#.##...#","#..x.#.2z...#","#############"]}],"berg_gym":[{"rows":["#############","#........#..#","#.......ttt.#","#..#.#..t.t.#","#.......t#t.#","<..tttttt.t.>","#.#t...tt#t##","#..t..#tt.t.#","#..t.#.tttt.#","##.ttttt....#","#############"],"extra":{"loops":[{"cells":[[3,5],[4,5],[5,5],[6,5],[7,5],[7,6],[7,7],[7,8],[7,9],[6,9],[5,9],[4,9],[3,9],[3,8],[3,7],[3,6]],"carts":[14]},{"cells":[[8,2],[9,2],[10,2],[10,3],[10,4],[10,5],[10,6],[10,7],[10,8],[9,8],[8,8],[8,7],[8,6],[8,5],[8,4],[8,3]],"carts":[8,10]}]}},{"rows":["#############","##...tttt##.#","#....t..t...#","##...t.#t...#","#....t..t.###","<.tttt..t#..>","#.t.tt..t...#","#.t.ttttt...#","#.t#t......##","#.ttt##..#..#","#############"],"extra":{"loops":[{"cells":[[2,5],[3,5],[4,5],[4,6],[4,7],[4,8],[4,9],[3,9],[2,9],[2,8],[2,7],[2,6]],"carts":[11]},{"cells":[[5,2],[5,3],[5,4],[5,5],[5,6],[5,7],[6,7],[7,7],[8,7],[8,6],[8,5],[8,4],[8,3],[8,2],[8,1],[7,1],[6,1],[5,1]],"carts":[14]}]}},{"rows":["#############","#......##...#","#.........#.#","#....tttttt.#","#..#.t.tt.t##","<....t.tt.t.>","#...#tttt.t.#","#......#t.t##","#.#.....t.t.#","#.#..##.ttt.#","#############"],"extra":{"loops":[{"cells":[[5,3],[6,3],[7,3],[7,4],[7,5],[7,6],[6,6],[5,6],[5,5],[5,4]],"carts":[4]},{"cells":[[8,4],[8,5],[8,6],[8,7],[8,8],[8,9],[9,9],[10,9],[10,8],[10,7],[10,6],[10,5],[10,4],[10,3],[9,3],[8,3]],"carts":[8,12]}]}}],"aar_gym":[{"rows":["#############","#..###..O...#","##..C...O.#.#","#......#OO..#","#.......O.OO#","<.#..##.OO..>","#.......O.###","#..##...O..O#","##..CC#.O..##","#..#....O...#","#############"]},{"rows":["#############","##..##.O#O..#","##.....O.#..#","#....#.O..#.#","#.#..#.O#.O.#","<.#....O.#..>","#.C.#..OO#..#","###..##O...O#","#...C..O#.O.#","##.....O#...#","#############"]},{"rows":["#############","##....#O.O..#","#.#.#C.OOOOO#","#.#.C..O..O.#","#.C.###O.OO##","<....#.O.O..>","#.#....O#..##","##....#O#..O#","#..#.#.O....#","#......OO...#","#############"]}],"nabla_gym":[{"rows":["#############","#iiiiiiiii#Y#","##iiiiiiiiii#","#i#i.iiiiiii#","###x..iiiiiX#","<.iiiiiiii#.>","#iiii.#i#i#i#","#.#i#iii.i.##","#i#i#i#iii.y#","#iii.iiiiiii#","#############"]},{"rows":["#############","#ii#iYiiiiii#","#iiiiiiiiii##","#iii.iii#iii#","#iiiii#i#iii#","<.yiii.iiii.>","##.i.iii#iii#","#iiiiii.#iii#","#iii.iii#iiX#","#x#.ii##i#ii#","#############"]},{"rows":["#############","#ii..iiiiiii#","#iiixi.ii#X.#","#iiii.#iii#i#","#iiiii#i#.iz#","<.ii#iii#ii.>","#ii#iiii#iii#","#.#i.#iiii###","#ii#ii.iiiZi#","###iiyiiii.Y#","#############"]}],"abakus_gym":[{"rows":["#############","#iiiii.iiii##","##iiiiiiii/##","#i..iiii#iii#","#iiiiii#.iii#","<.\\iii#.#ii.>","##ii.#iiiiii#","#i#ii\\#iii.##","#iiii//i/iii#","#ii.iiiiii#i#","#############"]},{"rows":["#############","#i#iiii#iiii#","#ii#ii.#iii.#","#ii#..i#iiii#","#i\\\\i#i.iiii#","<.#ii.#iiii.>","#/#i#ii#ii..#","#i/#iiiiiiii#","##i##iiiii#/#","#iii\\ii##iii#","#############"]},{"rows":["#############","#iiiiiiiii.i#","#iiiiiiiiiii#","#iiiii.ii.#i#","#iiii..i.i.##","<.iii#ii#ii.>","#ii.ii#iii/\\#","#iiii\\#i#i/i#","#iiiiii/#iii#","#i#ii#.i.i#.#","#############"]}]};
+const GYM_UNIQUE_SOL = /*SOL*/{"hc_lab": [59, 65, 111], "smor_gym": [23, 18, 15], "omega_gym": [72, 87, 86], "berg_gym": [18, 20, 20], "aar_gym": [83, 109, 109], "nabla_gym": [17, 18, 19], "abakus_gym": [19, 23, 25]};
 const UQ = {};   // UQ[kart][trinn] = { ox, oy, … } fylles når kartet bygges
 const UQ_GY = 5, UQ_W = 13;
 const uqK = (s, k) => `u${s}_${k}`;
@@ -21,9 +21,6 @@ const UQ_REF = { '/': { right: 'up', up: 'right', left: 'down', down: 'left' }, 
 const UQ_PORTAL = { x: '#ec4899', y: '#22d3ee', z: '#a3e635' };
 
 const GYM_UNIQUE_INFO = {
-  havbasseng: { title: 'Slusehallen', sign: [
-    'Vannstanden i slusehallen har tre trinn: 0, 1 og 2. Flytebryggene er merket med et tall og er bare tørre når vannstanden står på det tallet.',
-    'Slusehjulet ▲ hever vannet ett trinn (fra 2 går det rundt til 0), og ▼ senker det. Du kan ikke flytte vannet mens du står på en brygge som da ville gått under.'] },
   hc_lab: { title: 'Damprørene', sign: [
     'Ristene ligger over damprør. Strømmer det damp gjennom røret, er rista for varm å gå på.',
     'Dampen går fra kjelene ♨ gjennom rør og åpne ventiler (grønt ratt). Steng en ventil for å kjøle ned rørene bak den. Du kan ikke slippe damp inn under deg selv.'] },
@@ -49,7 +46,6 @@ const GYM_UNIQUE_INFO = {
 
 // ---------- Tilstand og hjelpere ----------
 const uqStageAt = (mid, x, y) => (UQ[mid] || []).findIndex(st => st && x >= st.ox && x <= st.ox + UQ_W - 2 && y > st.oy && y < st.oy + 10);
-const uqLvl = (mid, s) => uqMs(mid).seq[uqK(s, 'lvl')] || 0;
 function uqValveOpen(mid, s, i) { const v = UQ[mid][s].valves[i]; return !!uqMs(mid).sw[uqK(s, 'v' + i)] !== v.init; }
 function uqSteamed(mid, s, override) {
   const st = UQ[mid][s], open = new Set(st.valves.filter((v, i) => (override && i === override.i ? override.open : uqValveOpen(mid, s, i))).map(v => v.x + ',' + v.y));
@@ -82,13 +78,7 @@ function gymUniqueLegend(m, id, s, ox, oy, floor) {
   const dyn = (px, py, f) => Object.defineProperty(obj(px, py), 'text', { get: f, enumerable: true, configurable: true });
   const lever = (px, py, o) => m.thing(px, py, Object.assign({ mapId: id, stage: s, uniq: o.uniq, uqLever: true }, o));
   const leg = {};
-  if (id === 'havbasseng') {
-    for (const [ch, k] of [['a', 0], ['b', 1], ['c', 2]]) leg[ch] = (px, py) => {
-      m.gate(px, py, { uniq: 'jetty', k, mapId: id, stage: s, open: () => uqLvl(id, s) === k });
-      dyn(px, py, () => `Flytebrygga er bare tørr når vannstanden står på ${k}. Nå står den på ${uqLvl(id, s)}.`); return floor; };
-    leg.W = (px, py) => { lever(px, py, { talk: 'gu_sluse', delta: 1, uniq: 'sluse', glyph: '▲' }); return floor; };
-    leg.V = (px, py) => { lever(px, py, { talk: 'gu_sluse', delta: -1, uniq: 'sluse', glyph: '▼' }); return floor; };
-  } else if (id === 'hc_lab') {
+  if (id === 'hc_lab') {
     leg['='] = (px, py) => { st.pipes.add(px + ',' + py); m.gate(px, py, { uniq: 'pipe', mapId: id, stage: s, open: () => !uqSteamed(id, s).has(px + ',' + py), text: 'Det strømmer damp gjennom røret under rista. Den er for varm å gå på.' }); return floor; };
     leg.S = (px, py) => { st.src.push({ x: px, y: py }); st.srcSet.add(px + ',' + py); m.thing(px, py, { talk: 'gu_kjele', uniq: 'boiler', mapId: id, stage: s }); return floor; };
     for (const ch of ['V', 'O']) leg[ch] = (px, py) => { const i = st.valves.length; st.valves.push({ x: px, y: py, init: ch === 'O' }); lever(px, py, { talk: 'gu_ventil', uniq: 'valve', idx: i }); return floor; };
@@ -130,15 +120,6 @@ function gymUniqueLegend(m, id, s, ox, oy, floor) {
 
 // ---------- Spaker og ventiler ----------
 const uqSay = (G, t) => G.say(t);
-E.gu_sluse = async (G, o) => {
-  const mid = o.mapId, ms = uqMs(mid), s = o.stage, cur = uqLvl(mid, s), next = (cur + o.delta + 3) % 3;
-  const here = objAt(getMap(mid), game.save.x, game.save.y);
-  if (here && here.uniq === 'jetty' && here.k !== next) { gymSfx('cancel'); return uqSay(G, `Du står på en flytebrygge som ville gått under på vannstand ${next}. Gå over på kaia først.`); }
-  ms.seq[uqK(s, 'lvl')] = next; gymSfx('menu'); gymFx(mid, o.x, o.y, 'pull', 500);
-  for (const b of Object.values(getMap(mid).objects)) if (b.uniq === 'jetty' && b.stage === s) gymFx(mid, b.x, b.y, 'splash', 700);
-  await uqSay(G, `Slusehjulet går rundt. Vannstanden ${o.delta > 0 ? 'stiger' : 'synker'} til ${next}${o.delta > 0 && next === 0 ? ' (luka åpner og vannet renner ut)' : o.delta < 0 && next === 2 ? ' (sluseporten slipper inn fjorden)' : ''}.`);
-  gymSave();
-};
 E.gu_ventil = async (G, o) => {
   const mid = o.mapId, s = o.stage, ms = uqMs(mid), open = uqValveOpen(mid, s, o.idx);
   if (uqSteamed(mid, s, { i: o.idx, open: !open }).has(game.save.x + ',' + game.save.y)) { gymSfx('cancel'); return uqSay(G, 'Da ville dampen strømmet rett under deg. Gå av rista først.'); }
@@ -165,7 +146,7 @@ E.gu_krets = async (G, o) => {
 // Returnerer undefined når feltet ikke hører til en unik mesterhall.
 function gymUniqueForce(m, x, y, dir) {
   const o = m.objects[x + ',' + y];
-  if (!o || !o.uniq) return undefined;
+  if (!o || !o.uniq || o.type === 'ice') return undefined;   // is i prøverommene: vanlig glid (gym-puzzles.js)
   const next = d => walkable(m, x + UQ_DIRV[d][0], y + UQ_DIRV[d][1]) ? d : null;
   if (o.type === 'rbelt') return next(uqBeltDir(m.id, o));
   if (o.type === 'urouter') {
@@ -218,28 +199,9 @@ function gymUniqueReset(mid, s) {
 
 // ---------- Tegning (kalles fra drawObject i gym-puzzles.js) ----------
 function drawUnique(ctx, m, o, px, py, ms, now) {
+  if (typeof ROOM_DRAW !== 'undefined' && ROOM_DRAW[o.uniq]) return ROOM_DRAW[o.uniq](ctx, m, o, px, py, now);   // håndlagde prøverom
   const mid = m.id, s = o.stage;
   switch (o.uniq) {
-    case 'jetty': {
-      const lvl = uqLvl(mid, s), dry = lvl === o.k;
-      ctx.fillStyle = '#0c4a6e'; ctx.fillRect(px, py, 32, 32);
-      ctx.fillStyle = `rgba(56,189,248,${0.25 + 0.12 * lvl})`; ctx.fillRect(px, py + 18 - lvl * 7, 32, 14 + lvl * 7);
-      ctx.fillStyle = dry ? '#a16207' : 'rgba(120,53,15,.45)'; ctx.fillRect(px + 3, py + (dry ? 7 : 11), 26, 15);
-      ctx.strokeStyle = dry ? '#fde68a' : 'rgba(253,230,138,.3)'; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(px + 3, py + (dry ? 12 : 16) + i * 4); ctx.lineTo(px + 29, py + (dry ? 12 : 16) + i * 4); ctx.stroke(); }
-      if (!dry) { ctx.strokeStyle = 'rgba(191,219,254,.8)'; ctx.beginPath(); for (let x = 0; x <= 32; x += 2) { const yy = py + 9 + Math.sin(now / 260 + x / 3 + o.x) * 1.5; x ? ctx.lineTo(px + x, yy) : ctx.moveTo(px, yy); } ctx.stroke(); }
-      ctx.fillStyle = dry ? '#fff' : '#bae6fd'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center'; ctx.fillText(String(o.k), px + 16, py + 21);
-      return true;
-    }
-    case 'sluse': {
-      ctx.fillStyle = '#1e293b'; ctx.fillRect(px + 3, py + 3, 26, 26);
-      ctx.save(); ctx.translate(px + 16, py + 16); ctx.rotate(uqLvl(mid, s) * 2.1 + (o.delta > 0 ? 0 : 0.5));
-      ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, 9, 0, 7); ctx.stroke();
-      for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(i * 1.57) * 9, Math.sin(i * 1.57) * 9); ctx.stroke(); }
-      ctx.restore(); ctx.lineWidth = 1;
-      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center'; ctx.fillText(o.glyph, px + 16, py + 12);
-      ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 8px system-ui'; ctx.fillText('nivå ' + uqLvl(mid, s), px + 16, py + 30);
-      return true;
-    }
     case 'pipe': {
       const hot = uqSteamed(mid, s).has(o.x + ',' + o.y);
       ctx.fillStyle = hot ? '#7c2d12' : '#334155'; ctx.fillRect(px, py, 32, 32);

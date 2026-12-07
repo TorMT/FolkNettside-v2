@@ -27,7 +27,7 @@ test("Siving-Mon only accepts the exact NTNU endpoint or a localhost override",(
   assert.equal(endpoints.sivingMon.endpoint,"https://tormt.folk.ntnu.no/v2-api/sivingmon.php");
 });
 
-const GAME_FILES=["data/pack.js","data/campaign.js","rules.js","data/items.js","data/trainers.js","data/dialogue.js","data/sprites.js","world.js","data/maps.js","data/gym-master.js","data/gym-maps.js","data/long-routes.js","data/world-dress.js","data/story.js","data/gym-puzzles.js","data/gym-unique.js","camper.js"];
+const GAME_FILES=["data/pack.js","data/campaign.js","rules.js","data/items.js","data/trainers.js","data/dialogue.js","data/sprites.js","world.js","data/maps.js","data/gym-master.js","data/gym-maps.js","data/long-routes.js","data/world-dress.js","data/story.js","data/gym-puzzles.js","data/gym-unique.js","data/gym-rooms.js","camper.js"];
 function loadGame(files=GAME_FILES){
   return import("node:vm").then(vm=>{
     const ctx={performance:{now:()=>0},game:{save:{medals:[],flags:{},party:[],bag:{},beaten:[]}}};vm.createContext(ctx);
@@ -263,17 +263,14 @@ test("Siving-Mon world v2: stretched overworld with routes, town paths and safe 
   assert.deepEqual(mig.slice(0,3),[71,38,20]); assert.deepEqual(mig[3],[117,46]);   // 72 + 8 + 8 (sømmer ved 19 og 20) + 8 (41) + 10 (44) + 6 (46) + 6 (66)
 });
 
-test("Siving-Mon prøvegåter: slusene, ventilene, tannhjulene og fagverket stopper feil og åpner ved riktig løsning",async()=>{
+test("Siving-Mon prøvegåter: ventilene, tannhjulene og fagverket stopper feil og åpner ved riktig løsning",async()=>{
   const {run}=await loadGame();
   const out=run(`(async()=>{
     const fresh=id=>(WORLD_STATE.maps[id]={sw:{},slots:{},crates:{},seq:{},cleared:{}});
     const said=[]; const G={say:async t=>said.push(t),yes:async()=>true,scene:async()=>{},choose:async()=>0,battle:async()=>'win'};
     const objs=(id,f)=>Object.values(getMap(id).objects).filter(f), shut=(id,f=o=>o.type==='gate')=>objs(id,f).map(o=>objSolid(getMap(id),o));
     const r={};
-    // Hav, blokk 1 (3 sluser 3/2/4): spak 1 er blokkert i starten, løsningen 2,1,2,1,3,2,3 tømmer alt
-    fresh('havbasseng'); const lev=n=>objs('havbasseng',o=>o.talk==='basseng_spak'&&o.sys===1&&o.n===n)[0];
-    r.havStart=shut('havbasseng',o=>o.type==='gate'&&o.sys===1); await EVENTS.basseng_spak(G,lev(1)); r.havBlocked=said.some(t=>/rikker seg ikke/.test(t));
-    for(const n of [2,1,2,1,3,2,3]) await EVENTS.basseng_spak(G,lev(n)); r.hav=shut('havbasseng',o=>o.type==='gate'&&o.sys===1);
+    // (Hav-prøven er nå et håndlaget isrom, se siving-mon-rooms.test.mjs)
     // HC, blokk 3: syre uten lufting gir nødstopp; D, A, C åpner døra
     fresh('hc_lab'); const v=g=>objs('hc_lab',o=>o.blk===2&&o.group===g)[0];
     await EVENTS.hc_ventil(G,v('v0')); r.hcStop=said.some(t=>/NØDSTOPP/.test(t));
@@ -288,7 +285,6 @@ test("Siving-Mon prøvegåter: slusene, ventilene, tannhjulene og fagverket stop
     return JSON.stringify(r);
   })()`);
   const r=JSON.parse(await out);
-  assert.deepEqual(r.havStart,[true,true,true]); assert.equal(r.havBlocked,true); assert.deepEqual(r.hav,[false,false,false]);
   assert.equal(r.hcStop,true); assert.deepEqual(r.hc,[false]);
   assert.deepEqual(r.smorWrong,[true]); assert.deepEqual(r.smor,[false]);
   assert.equal(r.aarWrong,0); assert.equal(r.aar,1);
