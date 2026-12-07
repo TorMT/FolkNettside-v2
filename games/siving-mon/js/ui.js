@@ -64,7 +64,7 @@ const UI = {
         const b = document.createElement('button');
         if (typeof o === 'string') b.textContent = o; else { b.innerHTML = o.html; if (o.disabled) b.disabled = true; }
         b.onclick = e => { e.stopPropagation(); if (!b.disabled) finish(i); };
-        b.onmouseenter = () => { sel = i; paint(); };
+        b.onmousemove = () => { if (sel !== i) { sel = i; paint(); } };   // bare ekte musebevegelse, ikke en peker som tilfeldigvis står der menyen dukker opp
         grid.append(b); return b;
       });
       box.append(grid);

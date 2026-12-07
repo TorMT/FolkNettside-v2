@@ -117,6 +117,7 @@ E.abakus_ruter = G => G.say('En ruter. Datapakker som glir hit, stopper her.');
 
 // Tvungen bevegelse etter et steg: skinner fører deg videre, glatt gulv lar deg gli til noe stopper deg.
 function gymForce(m, x, y, dir) {
+  if (typeof gymUniqueForce === 'function') { const r = gymUniqueForce(m, x, y, dir); if (r !== undefined) return r; }
   const o = m.objects[x + ',' + y];
   if (!o || (o.type !== 'belt' && o.type !== 'ice')) return null;
   const d = o.type === 'belt' ? beltDir(mapState(m.id), o) : dir, [dx, dy] = DIRV[d];
@@ -195,7 +196,8 @@ const gymBaseDraw = drawObject;
 drawObject = function (ctx, m, o, px, py, ms, t) {
   const now = performance.now(), T = (typeof TILE !== 'undefined' ? TILE : 32);
   let handled = true;
-  if (o.type === 'belt') drawBelt(ctx, o, px, py, ms, now);
+  if (o.uniq && typeof drawUnique === 'function' && drawUnique(ctx, m, o, px, py, ms, now)) { /* unik mesterhall */ }
+  else if (o.type === 'belt') drawBelt(ctx, o, px, py, ms, now);
   else if (o.type === 'ice') drawIce(ctx, o, px, py, now);
   else if (o.router) drawRouter(ctx, px, py, now);
   else if (o.type === 'portal' && o.powered && !o.powered(stateHelpers(m))) { ctx.strokeStyle = 'rgba(148,163,184,.6)'; ctx.setLineDash([3, 3]); ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(px + 16, py + 16, 11, 13, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]); ctx.lineWidth = 1; }
@@ -331,10 +333,12 @@ E.gym_master_bryter = async (G, o) => {
 };
 E.gym_master_reset = async (G, o) => {
   const mid = o.mapId, ms = mapState(mid), m = getMap(mid), s = o.stage, ids = m.crates.filter(c => c.blk === 10 + s).map(c => c.id);
-  const sws = ['m' + s + 'A', 'm' + s + 'B'];
-  if (!ids.some(id => ms.crates[id]) && !sws.some(k => ms.sw[k])) return G.say('Trinnet står allerede slik det startet.');
-  if (!await G.yes('Sette dette trinnet tilbake til start (kasser og brytere)?')) return;
+  const sws = ['m' + s + 'A', 'm' + s + 'B'], pre = 'u' + s + '_';
+  const uq = [...Object.keys(ms.seq), ...Object.keys(ms.sw)].some(k => k.startsWith(pre) && !k.endsWith('_t'));
+  if (!ids.some(id => ms.crates[id]) && !sws.some(k => ms.sw[k]) && !uq) return G.say('Trinnet står allerede slik det startet.');
+  if (!await G.yes('Sette dette trinnet tilbake til start (kasser, spaker og brytere)?')) return;
   for (const id of ids) delete ms.crates[id];
   for (const k of sws) delete ms.sw[k];
+  if (typeof gymUniqueReset === 'function') gymUniqueReset(mid, s);
   gymSfx('cancel'); gymFx(mid, o.x, o.y, 'dust', 800); await G.say('Alt i trinnet går tilbake til start.'); gymSave();
 };
