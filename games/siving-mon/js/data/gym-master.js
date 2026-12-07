@@ -21,7 +21,9 @@ const GYM_MASTER_BELT = { '^': ['A', 'up'], v: ['A', 'down'], '(': ['A', 'left']
 const GYM_LEADER_HALL = ['###########', '#....B....#', '#.........#', '#.U.......#', '#.........#', 'O.........#', '#.......V.#', '#.........#', '#.........#', '#.........#', '###########'];
 // Bygg mesterhallen og prøvelederens rom inn i kartet m fra x0, y0. Returnerer bredden.
 function gymMasterBuild(m, id, x0, y0, common) {
-  const stages = GYM_MASTER[id], th = GYM_MASTER_THEME[id], floor = GYM_INFO[id].floor || 'f';
+  const uniq = typeof GYM_UNIQUE !== 'undefined' && GYM_UNIQUE[id];
+  const stages = uniq ? GYM_UNIQUE[id].map(d => d.rows) : GYM_MASTER[id], th = GYM_MASTER_THEME[id], floor = GYM_INFO[id].floor || 'f';
+  if (uniq) UQ[id] = [];
   let x = x0;
   stages.forEach((rows, s) => {
     const g = 'm' + s, xs = x;
@@ -39,13 +41,16 @@ function gymMasterBuild(m, id, x0, y0, common) {
       4: (px, py) => { m.gate(px, py, { open: S => !S.sw(g + 'B'), text: `Porten står åpen bare når ${th.sw.toLowerCase()} B står i grunnstilling.`, color: th.B[0], mgate: 'B' }); return floor; },
     };
     for (const [ch, [grp, dir]] of Object.entries(GYM_MASTER_BELT)) leg[ch] = (px, py) => { m.objects[px + ',' + py] = { x: px, y: py, type: 'belt', group: g + grp, dir, theme: id }; return floor; };
+    if (uniq) Object.assign(leg, gymUniqueLegend(m, id, s, s > 0 ? xs - 1 : xs, y0, floor));
     // Trinn etter det første deler veggkolonne med forrige trinn
     m.ascii(xs, y0, rows.map((r, i) => (s > 0 ? r.slice(1) : r)), leg);
     if (s > 0) { const ey = rows.findIndex(r => r[0] === '<'); m.tiles[y0 + ey][xs - 1] = floor; }
     // Tilbakestilling: en spak i veggen over inngangen
     const ey = rows.findIndex(r => r[0] === '<');
     m.thing(s > 0 ? xs - 1 : xs, y0 + ey - 1, { talk: 'gym_master_reset', mapId: id, stage: s, color: '#334155', glyph: '↺' });
-    if (s === 0) m.sign(xs, y0 + ey + 1, [`${GYM_INFO[id].name}: Mesterhallen. Tre trinn står mellom deg og prøvelederen.`,
+    if (s === 0 && uniq) m.sign(xs, y0 + ey + 1, [`${GYM_INFO[id].name}: ${GYM_UNIQUE_INFO[id].title}. Tre trinn står mellom deg og prøvelederen.`, ...GYM_UNIQUE_INFO[id].sign,
+      'Står du fast, setter spaken ↺ ved inngangen trinnet tilbake.']);
+    else if (s === 0) m.sign(xs, y0 + ey + 1, [`${GYM_INFO[id].name}: Mesterhallen. Tre trinn står mellom deg og prøvelederen.`,
       `${th.ice} får deg til å gli til noe stopper deg. ${th.belt} fører deg med seg, og ${th.sw.toLowerCase()} A og B snur ${th.belt.toLowerCase()} og portene med samme bokstav (lampen viser om porten er åpen).`,
       `Dytt ${th.crate.toLowerCase()} over på alle de oransje platene for å åpne plateporten. Står du fast, setter spaken ↺ ved inngangen trinnet tilbake.`]);
     x = xs + rows[0].length - (s > 0 ? 1 : 0);
