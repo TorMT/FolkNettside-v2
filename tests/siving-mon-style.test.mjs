@@ -14,8 +14,8 @@ test("Siving-Mon pixel icons are valid 16x16 grids using only the shared palette
     assert.equal(rows.length, 16, k);
     for (const r of rows) { assert.equal(r.length, 16, k); for (const c of r) assert.ok(c === "." || P[c], `${k}: ukjent farge ${c}`); }
   }
-  // menyen bruker ikonene, med emoji bare som reserve
-  assert.match(G("js/game.js"), /pixImg\(k\) \|\| ico/);
+  // telefonen (menyen) bruker ikonene, med emoji bare som reserve
+  assert.match(G("js/phone.js"), /pixImg\(k === 'msgs' \? 'phone' : k, 32\) \|\|/);
   for (const k of ["party", "dex", "quests", "bag", "card", "net", "wardrobe", "ach", "map", "sound", "save", "home"]) assert.ok(I[k], k);
 });
 
@@ -28,4 +28,14 @@ test("Siving-Mon bundles its pixel font locally with the licence and fills the P
   assert.match(G("js/world.js"), /let VIEW_W = 20/);
   assert.match(G("js/game.js"), /Math\.max\(20, Math\.min\(30, Math\.round\(VIEW_H \* availW/);
   assert.ok(G("index.html").indexOf('js/ui-style.js') > G("index.html").indexOf('js/ui.js'));
+});
+
+test("SivPhone: menyen er en telefon med meldinger, merker og retur til hjemskjermen", () => {
+  const phone = G("js/phone.js"), game = G("js/game.js");
+  assert.match(phone, /function phoneHome\(tiles\)/);
+  assert.match(phone, /function phoneMessages\(/);
+  assert.match(phone, /phoneSeen/);
+  assert.match(game, /await phoneHome\(tiles\)/);
+  assert.match(game, /run\.msgs = messagesPanel/);
+  assert.match(G("index.html"), /js\/phone\.js/);
 });
