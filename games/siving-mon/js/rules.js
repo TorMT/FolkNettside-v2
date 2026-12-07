@@ -87,13 +87,13 @@ function teachField(mon,s,key,fields,progress,slot,{inBattle=false}={}){
  if(inBattle)throw Error('Kan ikke lære feltangrep i kamp');
  const f=fields[key];if(!f||!hasFlag(progress.badges,f.badge)||!hasFlag(progress.manuals,f.manualId))throw Error('Mangler fagmerke eller feltmanual');
  if(!f.compatibleSpecies.includes(s.id)||mon.species!==s.id)throw Error('Inkompatibel art');
- if(!Array.isArray(mon.moves)||mon.moves.length!==4||!Number.isInteger(slot)||slot<0||slot>3)throw Error('Velg en av fire angrepsplasser');
+ if(!Array.isArray(mon.moves)||mon.moves.length<1||mon.moves.length>4||!Number.isInteger(slot)||slot<0||slot>Math.min(3,mon.moves.length))throw Error('Velg en av fire angrepsplasser');
  const existing=mon.moves.indexOf(f.moveId);if(existing>=0)return {old:f.moveId,newId:f.moveId,slot:existing};
  const old=mon.moves[slot];mon.fieldLearned=[...new Set([...(mon.fieldLearned||[]),f.moveId])];mon.moves[slot]=f.moveId;return {old,newId:f.moveId,slot};
 }
 function equipKnown(mon,s,moves,fields,progress,slot,id,{inBattle=false}={}){
  if(inBattle)throw Error('Kan ikke bytte angrep i kamp');
- if(!Number.isInteger(slot)||slot<0||slot>3||mon.moves?.length!==4)throw Error('Ugyldig angrepsplass');
+ if(!Array.isArray(mon.moves)||mon.moves.length>4||!Number.isInteger(slot)||slot<0||slot>Math.min(3,mon.moves.length))throw Error('Ugyldig angrepsplass');
  if(!knownMoves(mon,s,moves,fields,progress).includes(id)||mon.moves.includes(id))throw Error('Angrepet er ikke lært eller er allerede aktivt');
  const old=mon.moves[slot];mon.moves[slot]=id;return {old,newId:id};
 }

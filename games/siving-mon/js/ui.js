@@ -67,7 +67,11 @@ const UI = {
         b.onmousemove = () => { if (sel !== i) { sel = i; paint(); } };   // bare ekte musebevegelse, ikke en peker som tilfeldigvis står der menyen dukker opp
         grid.append(b); return b;
       });
-      box.append(grid); box.hidden = false; box.classList.remove('status');
+      box.append(grid);
+      // Synlig tilbakeknapp når valget kan avbrytes (mus/berøring har ingen Esc-tast)
+      if (cancel) { const back = document.createElement('button'); back.className = 'dlg-back'; back.type = 'button'; back.textContent = '← Tilbake';
+        back.onclick = e => { e.stopPropagation(); finish(-1); }; box.append(back); }
+      box.hidden = false; box.classList.remove('status');
       const paint = () => btns.forEach((b, i) => b.classList.toggle('sel', i === sel));
       const finish = i => { this.active = null; this.hideSoon(); resolve(i); };
       // Start på første valg som kan velges (f.eks. når et angrep er tomt for PP)
