@@ -246,7 +246,15 @@ kbd { background: #17344a; border: 1px solid #2a4e66; border-bottom-width: 2px; 
 .ab { display: flex; gap: 14px; }
 .ab button { width: 64px; height: 64px; border-radius: 50%; font-weight: 800; }
 .ab [data-pad=ok] { background: linear-gradient(#dc2626, #991b1b); box-shadow: 0 3px 0 #5f1010; }
-@media (hover: hover) and (pointer: fine) and (min-width: 900px) { .pad { display: none; } .screen { width: min(100%, 800px, calc((100dvh - 80px) * 4 / 3)); } }
+/* PC: spillbildet (verden og kamp) fyller vinduet i høyden; lerretet skaleres skarpt */
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .pad { display: none; }
+  .stage { padding: 6px; }
+  .screen { width: min(100%, calc((100dvh - 64px) * 4 / 3)); }
+  #battle canvas { image-rendering: pixelated; }
+  #dialog { font-size: clamp(15px, 1.15vw + 4px, 20px); }
+  .dlg-opts button { font-size: inherit; }
+}
 /* Små skjermer: panelene fyller hele vinduet under topplinjen, og kampvalgene pakkes tettere */
 @media (max-width: 700px) {
   #panel { position: fixed; inset: 49px 0 0 0; border-radius: 0; }
@@ -381,3 +389,11 @@ body:has(#panel:not([hidden])) #toasts { position: fixed; top: auto; bottom: cal
   #battle:not([hidden]) ~ #dialog .dlg-opts button { padding: 3px 8px; font-size: 13px; min-height: 0; }
   #battle:not([hidden]) ~ #dialog .dlg-text:has(+ .dlg-opts) { display: none; }
 }
+
+/* Valg som åpnes fra et panel (bytte angrep, lære feltangrep) må ligge over panelet */
+body:has(#panel:not([hidden])) #dialog:not([hidden]) { z-index: 30; }
+/* Tilbake i valg (kampmenyer, bytte angrep osv.) */
+.dlg-back { display: block; margin: 6px 0 0 auto; padding: 4px 12px; font: inherit; font-size: .85em; border-radius: 8px; border: 1px solid rgba(0,0,0,.25); background: transparent; color: inherit; cursor: pointer; }
+.dlg-back:hover { background: rgba(0,0,0,.08); }
+#battle:not([hidden]) ~ #dialog .dlg-back { border-color: rgba(255,255,255,.25); }
+#battle:not([hidden]) ~ #dialog .dlg-back:hover { background: rgba(255,255,255,.1); }
