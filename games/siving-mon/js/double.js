@@ -79,8 +79,9 @@ async function runDoubleBattle(opts) {
     ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(253,230,138,.85)'; ctx.font = '700 11px system-ui'; ctx.fillText('DOBBELTKAMP', 320, 18);
   }
   function drawScene(now) {
-    drawBg();
+    BFX.begin(ctx, now); drawBg(); BFX.ambient(ctx, now);
     for (const S of [...E, ...P]) drawMonS(S, now);
+    BFX.end(ctx);
     drawHud();
   }
   const loop = now => { if (!anim) drawScene(now); raf = requestAnimationFrame(loop); };
@@ -93,10 +94,11 @@ async function runDoubleBattle(opts) {
     try {
       const a = posOf(att), d = posOf(def);
       await SivingAnimationV5.animate(meta.durationMs / speed, t => {
-        drawBg();
+        const now = performance.now(); BFX.begin(ctx, now); drawBg(); BFX.ambient(ctx, now);
         for (const S of [...E, ...P]) if (S && S !== att && S !== def) drawMonS(S, performance.now());
         ANIM.battleMove(ctx, id, { id: String(att.mon.species), side: att.isP ? 'back' : 'front', x: a.x, y: a.y },
           { id: String(def.mon.species), side: def.isP ? 'back' : 'front', x: d.x, y: d.y }, t * speed, { scale: a.s, outcome });
+        BFX.end(ctx);
         drawHud();
       });
     } finally { anim = null; }
@@ -118,7 +120,7 @@ async function runDoubleBattle(opts) {
     await playMove(att, def, move.id, ev.immune ? 'immune' : 'hit');
     if (ev.immune) return say(`Det hadde ingen effekt på ${target}...`);
     if (ev.damage) {
-      Sound.sfx(ev.crit ? 'critical' : 'hit'); await clip(def, 'hit', 300);
+      Sound.sfx(ev.crit ? 'critical' : 'hit'); BFX.hit(posOf(def), ev, def.c.hp <= 0); BFX.number(posOf(def), ev.damage, ev); await clip(def, 'hit', 300);
       if (ev.hits && ev.hits.length > 1) await say(`Traff ${ev.hits.length} ganger!`);
       if (ev.crit) await say('Fullträff!');
       if (ev.mult >= 4) await say('Det var dobbelt supereffektivt!'); else if (ev.mult > 1) await say('Det var svært effektivt!');
@@ -153,7 +155,7 @@ async function runDoubleBattle(opts) {
   }
   const moveOpt = (S, id) => {
     const m = MOVES[id];
-    return { html: moveLabel(id, { pp: S.c.pp }, monTypes(S.mon)), disabled: (S.c.pp[id] ?? 0) <= 0 };
+    return { html: moveCard(id, S.c.pp, monTypes(S.mon)), disabled: (S.c.pp[id] ?? 0) <= 0 };
   };
   // Spilleren velger for hvert aktivt monster. Tilbake (Esc/B/«Tilbake») går ett steg tilbake.
   async function chooseActions() {
@@ -161,7 +163,7 @@ async function runDoubleBattle(opts) {
     let i = 0;
     while (i < slots.length) {
       const S = slots[i];
-      const a = await UI.choose(`Hva skal ${monName(S.mon)} gjøre?${slots.length > 1 ? ` (${i + 1} av ${slots.length})` : ''}`, ['Angrip', 'Bytt', { html: 'Sekk <small>(ikke i dobbeltkamp)</small>', disabled: true }], { cancel: i > 0, columns: 2 });
+      const a = await UI.choose(`Hva skal ${monName(S.mon)} gjøre?${slots.length > 1 ? ` (${i + 1} av ${slots.length})` : ''}`, battleActions(['Angrip', 'Bytt', { html: 'Sekk <small>(ikke i dobbeltkamp)</small>', disabled: true }]), { cancel: i > 0, columns: 2 });
       if (a === -1) { i--; acts.pop(); continue; }
       if (a === 0) {
         const usable = S.mon.moves.filter(id => (S.c.pp[id] ?? 0) > 0);
@@ -233,7 +235,8 @@ async function runDoubleBattle(opts) {
   const ended = () => (!activeE().length && !bench(enemy, E).length ? 'win' : !activeP().length && !bench(party, P).length ? 'lose' : null);
 
   // ---------- Start ----------
-  await battleIntro('trainer');
+  BFX.reset(bgName); battleBackdrop(bgName);
+  await battleIntroFx(opts.boss ? 'boss' : 'trainer');
   overlay.hidden = false; document.getElementById('transition')?.classList.remove('flash', 'bars');
   raf = requestAnimationFrame(loop);
   const areaTrack = Sound.track; Sound.battle(opts);

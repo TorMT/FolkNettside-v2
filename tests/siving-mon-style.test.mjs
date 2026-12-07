@@ -39,3 +39,13 @@ test("SivPhone: menyen er en telefon med meldinger, merker og retur til hjemskje
   assert.match(game, /run\.msgs = messagesPanel/);
   assert.match(G("index.html"), /js\/phone\.js/);
 });
+
+test("Kampeffekter: risting, skadetall, overganger per motstander og angrepskort i både enkel- og dobbeltkamp", () => {
+  const fx = G("js/battle-fx.js"), battle = G("js/battle.js"), dbl = G("js/double.js");
+  for (const k of ["fight", "run"]) { const g = fx.match(new RegExp(k + ': \\[([^\\]]+)\\]'))[1].match(/"([^"]+)"/g); assert.equal(g.length, 16); for (const r of g) assert.equal(r.length, 18); }
+  for (const src of [battle, dbl]) { assert.match(src, /BFX\.begin\(ctx, now\)/); assert.match(src, /BFX\.end\(ctx\)/); assert.match(src, /battleIntroFx\(/); assert.match(src, /moveCard\(id/); assert.match(src, /battleActions\(\[/); }
+  assert.match(battle, /BFX\.number\(/); assert.match(dbl, /BFX\.number\(/);
+  assert.match(fx, /kind === 'wild'/); assert.match(fx, /FAGMESTER!/);
+  assert.match(fx, /prefersReducedMotion/);   // ingen risting for dem som har bedt om mindre bevegelse
+  assert.match(G("index.html"), /js\/battle-fx\.js/);
+});

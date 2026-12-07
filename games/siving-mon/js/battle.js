@@ -257,9 +257,10 @@ async function runBattle(opts) {
     if (P) hpBar(374, 232, P, true, party);
   }
   function drawScene(now) {
-    drawBg();
+    BFX.begin(ctx, now); drawBg(); BFX.ambient(ctx, now);
     drawMonAt(E, EPOS, 'front', view.eClip, now - view.eT0, view.hideE);
     drawMonAt(P, PPOS, 'back', view.pClip, now - view.pT0, view.hideP);
+    BFX.end(ctx);
     drawHud();
     if (view.flash > 0) { ctx.fillStyle = `rgba(255,255,255,${view.flash})`; ctx.fillRect(0, 0, cv.width, cv.height); }
   }
@@ -278,7 +279,7 @@ async function runBattle(opts) {
     const p = pendingV11, speed = attS.v11Speed || 1;
     const tl = p && V11Presentation.timeline(p.a,p.d,p.afterA,p.afterD,p.ev,meta||{},speed);
     let nextHit = 0; const hits = tl ? tl.points.filter(x=>x.kind==='hit') : [];
-    const advance = t => { if (!tl) return; V11Presentation.setSample(attS,defS,tl,t); while(nextHit<hits.length && t>=hits[nextHit].at){Sound.sfx(p.ev.crit?'critical':'hit');nextHit++;} };
+    const advance = t => { if (!tl) return; V11Presentation.setSample(attS,defS,tl,t); while(nextHit<hits.length && t>=hits[nextHit].at){Sound.sfx(p.ev.crit?'critical':'hit');nextHit++;BFX.hit(defS===P?PPOS:EPOS,p.ev,nextHit===hits.length&&p.afterD.hp<=0);} };
     if (!ANIM || reduced || !meta) { if(tl) { if(!reduced) await sleep(tl.duration/2); advance(tl.duration); } return; }
     const isP = attS === P, aPos = isP ? PPOS : EPOS, dPos = isP ? EPOS : PPOS;
     const m = SIVING_ANIMATIONS.moves[moveId];
@@ -286,11 +287,12 @@ async function runBattle(opts) {
     try {
       await SivingAnimationV5.animate(m.durationMs / speed, t => {
         advance(t);
-        drawBg();
+        const now = performance.now(); BFX.begin(ctx, now); drawBg(); BFX.ambient(ctx, now);
         // Monsteret som ikke er med, tegnes i ro; de to involverte tegnes av pakkens battleMove (samme skala for enkelhets skyld per side).
         ANIM.battleMove(ctx, moveId,
           { id: String(attS.mon.species), side: isP ? 'back' : 'front', x: aPos.x, y: aPos.y },
           { id: String(defS.mon.species), side: isP ? 'front' : 'back', x: dPos.x, y: dPos.y }, t * speed, { scale: isP ? PPOS.s : EPOS.s, outcome });
+        BFX.end(ctx);
         drawHud();
       });
     } finally { if(tl) advance(tl.duration); view.busy = false; }
@@ -312,9 +314,11 @@ async function runBattle(opts) {
     if (ev.miss) { await playMove(attS, defS, move.id, 'miss'); return say('Men det bommet!'); }
     if ('guard' in ev) { await playMove(attS, defS, move.id, 'hit'); return say(ev.guard ? `${who} beskytter seg!` : 'Men beskyttelsen feilet!'); }
     if (ev.blocked) { await playMove(attS, defS, move.id, 'immune'); return say(`${target} beskyttet seg!`); }
-    if (ev.healed !== undefined && ev.damage === undefined) { await playMove(attS, defS, move.id, 'hit'); return say(`${who} fikk tilbake ${ev.healed} HP.`); }
+    if (ev.healed !== undefined && ev.damage === undefined) { await playMove(attS, defS, move.id, 'hit'); BFX.heal(isP ? PPOS : EPOS, ev.healed); return say(`${who} fikk tilbake ${ev.healed} HP.`); }
     await playMove(attS, defS, move.id, ev.immune ? 'immune' : 'hit');
     if (ev.immune) return say(`Det hadde ingen effekt på ${target}...`);
+    if (ev.damage) BFX.number(isP ? EPOS : PPOS, ev.damage, ev);
+    if (ev.healed) BFX.heal(isP ? PPOS : EPOS, ev.healed);
     if (ev.damage) {
       if (ev.hits && ev.hits.length > 1) await say(`Traff ${ev.hits.length} ganger!`);
       if (ev.crit) await say('Fullträff!');
@@ -412,7 +416,8 @@ async function runBattle(opts) {
 
   // ---- Start ----
   // Overgang fra kartet: to hvite blink og svarte felt som lukker seg (som i de klassiske spillene), så glir monstrene inn.
-  await battleIntro(opts.wild ? 'wild' : 'trainer');
+  BFX.reset(bgName); battleBackdrop(bgName);
+  await battleIntroFx(opts.wild ? (opts.legendary ? 'legend' : 'wild') : bossId || opts.boss ? 'boss' : 'trainer');
   view.slideT0 = performance.now();
   overlay.hidden = false;
   document.getElementById('transition')?.classList.remove('flash', 'bars');
@@ -438,7 +443,7 @@ async function runBattle(opts) {
     if (live) result = await liveLoop();
     while (!result) {
       RULES.beginTurn(P.c, E.c);
-      const a = await UI.choose(`Hva skal ${monName(P.mon)} gjøre?`, ['Angrip', 'Lag', 'Sekk', 'Flykt'], { cancel: false, columns: 2 });
+      const a = await UI.choose(`Hva skal ${monName(P.mon)} gjøre?`, battleActions(['Angrip', 'Lag', 'Sekk', 'Flykt']), { cancel: false, columns: 2 });
       let move = null;
       if (a === 0) {
         const usable = P.mon.moves.filter(id => (P.c.pp[id] ?? 0) > 0);
@@ -447,7 +452,7 @@ async function runBattle(opts) {
           const mi = await UI.choose('Velg angrep', P.mon.moves.map(id => {
             const m = MOVES[id], eff = opts.wild || !opts.pvp ? RULES.typeEffectiveness(m.type, SPECIES[E.mon.species], TYPE_CHART) : 1;
             const tip = m.power && eff !== 1 ? ` · ${eff === 0 ? 'ingen effekt' : eff > 1 ? 'effektivt ×' + eff : 'svakt ×' + eff}` : '';
-            return { html: moveLabel(id, { pp: P.c.pp }, monTypes(P.mon)) + (tip ? `<small> ${tip}</small>` : ''), disabled: (P.c.pp[id] ?? 0) <= 0 };
+            void tip; return { html: moveCard(id, P.c.pp, monTypes(P.mon), eff), disabled: (P.c.pp[id] ?? 0) <= 0 };
           }), { columns: 2 });
           if (mi === -1) continue;
           move = MOVES[P.mon.moves[mi]];
@@ -547,14 +552,14 @@ async function runBattle(opts) {
       // 1. Mitt valg
       let choice = null;
       while (!choice) {
-        const a = await UI.choose(`Hva skal ${monName(P.mon)} gjøre?`, ['Angrip', 'Bytt', { html: 'Sekk <small>(ikke i PvP)</small>', disabled: true }, 'Gi opp'], { cancel: false, columns: 2 });
+        const a = await UI.choose(`Hva skal ${monName(P.mon)} gjøre?`, battleActions(['Angrip', 'Bytt', { html: 'Sekk <small>(ikke i PvP)</small>', disabled: true }, 'Gi opp']), { cancel: false, columns: 2 });
         if (a === 0) {
           const usable = P.mon.moves.filter(id => (P.c.pp[id] ?? 0) > 0);
           if (!usable.length) { await say(`${monName(P.mon)} har ikke mer PP og bruker ${RULES.STRUGGLE.name}!`); choice = { t: 'move', i: -1 }; break; }
           const mi = await UI.choose('Velg angrep', P.mon.moves.map(id => {
             const m = MOVES[id], eff = RULES.typeEffectiveness(m.type, SPECIES[E.mon.species], TYPE_CHART);
             const tip = m.power && eff !== 1 ? ` · ${eff === 0 ? 'ingen effekt' : eff > 1 ? 'effektivt ×' + eff : 'svakt ×' + eff}` : '';
-            return { html: moveLabel(id, { pp: P.c.pp }, monTypes(P.mon)) + (tip ? `<small> ${tip}</small>` : ''), disabled: (P.c.pp[id] ?? 0) <= 0 };
+            void tip; return { html: moveCard(id, P.c.pp, monTypes(P.mon), eff), disabled: (P.c.pp[id] ?? 0) <= 0 };
           }), { columns: 2 });
           if (mi >= 0) choice = { t: 'move', i: mi };
         } else if (a === 1) {
