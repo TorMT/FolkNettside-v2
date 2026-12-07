@@ -168,7 +168,8 @@ async function runBattle(opts) {
 
   // --- tegning ---
   const view = { pClip: 'idle', eClip: 'idle', pT0: 0, eT0: 0, hideP: false, hideE: false, busy: false, flash: 0 };
-  const EPOS = { x: 470, y: 170, s: 2.5 }, PPOS = { x: 170, y: 302, s: 2.5 };
+  // Føttene står på plattformene i bakgrunnen (fiende 468,188 og egen 172,258 i lerretet); fienden er litt mindre, så den ser lenger unna ut
+  const EPOS = { x: 468, y: 190, s: 2.0 }, PPOS = { x: 172, y: 266, s: 2.5 };
   // Bakgrunnen (320×180) tegnes i 2× og forlenges nedover med bakkestripen, så tekstboksen kan ligge oppå scenen.
   function drawBg() {
     const bg = img(`assets/backgrounds/${bgName}.png`);
@@ -190,7 +191,11 @@ async function runBattle(opts) {
     if (hidden || !S || shownHp <= 0 && clip !== 'faint') return;
     // Innglidning de første 650 ms: fienden fra høyre, eget monster fra venstre
     const k = view.slideT0 && !reduced ? Math.min(1, (performance.now() - view.slideT0) / 650) : 1, ease = 1 - Math.pow(1 - k, 3);
-    const pos = k < 1 ? { ...pos0, x: pos0.x + (sideName === 'front' ? 1 : -1) * (1 - ease) * 340 } : pos0;
+    const slid = k < 1 ? { ...pos0, x: pos0.x + (sideName === 'front' ? 1 : -1) * (1 - ease) * 340 } : pos0;
+    // Flygende monstre svever over plattformen med en skygge under seg (se BFX.lift i battle-fx.js)
+    const lift = BFX.lift(S.mon.species, pos0.s, t);
+    if (lift && clip !== 'faint') BFX.hoverShadow(ctx, slid, lift);
+    const pos = lift ? { ...slid, y: slid.y - lift } : slid;
     if (S.mon.shiny) {
       // Shiny har bare stillbilder (64×64): tegnes med en liten gyngebevegelse og glitter.
       const back = sideName === 'back', i = img(shinySrc(S.mon.species, back));
@@ -281,7 +286,7 @@ async function runBattle(opts) {
     let nextHit = 0; const hits = tl ? tl.points.filter(x=>x.kind==='hit') : [];
     const advance = t => { if (!tl) return; V11Presentation.setSample(attS,defS,tl,t); while(nextHit<hits.length && t>=hits[nextHit].at){Sound.sfx(p.ev.crit?'critical':'hit');nextHit++;BFX.hit(defS===P?PPOS:EPOS,p.ev,nextHit===hits.length&&p.afterD.hp<=0);} };
     if (!ANIM || reduced || !meta) { if(tl) { if(!reduced) await sleep(tl.duration/2); advance(tl.duration); } return; }
-    const isP = attS === P, aPos = isP ? PPOS : EPOS, dPos = isP ? EPOS : PPOS;
+    const isP = attS === P, lifted = (S, p) => ({ ...p, y: p.y - BFX.lift(S.mon.species, p.s, 0) }), aPos = lifted(attS, isP ? PPOS : EPOS), dPos = lifted(defS, isP ? EPOS : PPOS);
     const m = SIVING_ANIMATIONS.moves[moveId];
     view.busy = true;
     try {
