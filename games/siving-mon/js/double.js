@@ -1,5 +1,5 @@
-// Dobbeltkamp (V17): to mot to. Brukes for trenere med double: true når du har minst to monstre som kan kjempe
-// (ellers blir det en vanlig kamp). Samme regler som enkeltkamp (RULES.executeMove, beginTurn/endTurn, AI),
+// Dobbeltkamp (V17): to mot to. Brukes for trenere med double: true. Har du bare ett monster som kan kjempe,
+// blir det to mot én. Samme regler som enkeltkamp (RULES.executeMove, beginTurn/endTurn, AI),
 // men hver tur velger du handling for begge monstrene dine og hvem angrepet skal treffe.
 // Gruppekontrakt (V9-gjenstand): partneren til den som holder den, gjør 10 % mer skade (ingen stabling).
 const DOUBLE_POS = {
@@ -38,10 +38,10 @@ async function runDoubleBattle(opts) {
   };
   const say = t => UI.say(t);
   const nm = S => (S.isP ? '' : 'Motstanderens ') + monName(S.mon);
-  const aliveP = alive(party), P = [side(aliveP[0], true, 0), side(aliveP[1], true, 1)];
+  const aliveP = alive(party), P = [side(aliveP[0], true, 0), aliveP[1] ? side(aliveP[1], true, 1) : null];
   const eAlive = alive(enemy), E = [side(eAlive[0], false, 0), eAlive[1] ? side(eAlive[1], false, 1) : null];
-  const everIn = new Set(P.map(S => S.mon));
-  const seenBy = new Map(E.filter(Boolean).map(S => [S.mon, new Set(P.map(p => p.mon))]));   // XP: hvem som var ute mot hver fiende
+  const everIn = new Set(P.filter(Boolean).map(S => S.mon));
+  const seenBy = new Map(E.filter(Boolean).map(S => [S.mon, new Set(P.filter(Boolean).map(p => p.mon))]));   // XP: hvem som var ute mot hver fiende
   const activeP = () => P.filter(S => S && S.c.hp > 0), activeE = () => E.filter(S => S && S.c.hp > 0);
   const bench = (team, act) => team.filter(m => m.hp > 0 && !act.some(S => S && S.mon === m));
 
@@ -240,13 +240,13 @@ async function runDoubleBattle(opts) {
   let result = null;
   try {
     for (const S of [...E, ...P]) if (S) S.hidden = true;
-    await say(`${foeName} utfordrer deg til dobbeltkamp! To mot to.`);
+    await say(P[1] ? `${foeName} utfordrer deg til dobbeltkamp! To mot to.` : `${foeName} utfordrer deg til dobbeltkamp! Du har bare ett monster som kan kjempe, så det blir to mot én.`);
     for (const S of E) if (S) { S.hidden = false; game.markSeen(S.mon.species); Sound.cry(S.mon.species); await clip(S, 'enter', 300); }
     await say(`${foeName} sender ut ${E.filter(Boolean).map(S => monName(S.mon)).join(' og ')}!`);
     UI.portrait(null);
-    for (const S of P) { S.hidden = false; Sound.cry(S.mon.species); await clip(S, 'enter', 300); }
-    await say(`Kom igjen, ${P.map(S => monName(S.mon)).join(' og ')}!`);
-    if (P.some(S => S.mon.heldItem === 'v9_gruppekontrakt')) await say('Gruppekontrakten er signert: partneren gjør 10 % mer skade.');
+    for (const S of P) if (S) { S.hidden = false; Sound.cry(S.mon.species); await clip(S, 'enter', 300); }
+    await say(`Kom igjen, ${P.filter(Boolean).map(S => monName(S.mon)).join(' og ')}!`);
+    if (P[1] && P.some(S => S.mon.heldItem === 'v9_gruppekontrakt')) await say('Gruppekontrakten er signert: partneren gjør 10 % mer skade.');
     while (!result) {
       RULES.beginTurn(...[...P, ...E].filter(Boolean).map(S => S.c));
       const mine = await chooseActions();

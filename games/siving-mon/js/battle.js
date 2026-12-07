@@ -129,8 +129,8 @@ function prefersReducedMotion() { return !!(window.matchMedia && matchMedia('(pr
 // via serveren, og først når begge har valgt, løses steget likt på begge sider. All tilfeldighet går gjennom opts.live.rng,
 // og pakkens regler kalles alltid i rekkefølgen spiller 1 → spiller 2, så begge klientene trekker de samme tallene.
 async function runBattle(opts) {
-  // Dobbeltkamp (js/double.js): bare når begge sider har minst to som kan kjempe, ellers vanlig kamp
-  if (opts.double && !opts.pvp && !opts.wild && typeof runDoubleBattle === 'function' && alive(opts.party || game.save.party).length >= 2 && alive(opts.team).length >= 2) return runDoubleBattle(opts);
+  // Dobbeltkamp (js/double.js): når motstanderen har minst to som kan kjempe. Har du bare ett, blir det to mot én.
+  if (opts.double && !opts.pvp && !opts.wild && typeof runDoubleBattle === 'function' && alive(opts.party || game.save.party).length >= 1 && alive(opts.team).length >= 2) return runDoubleBattle(opts);
   const party = opts.party || game.save.party;
   const live = opts.live || null;
   const rng = live ? live.rng : Math.random;

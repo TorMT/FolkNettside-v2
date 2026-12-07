@@ -28,9 +28,9 @@ test("Siving-Mon Gruppekontrakt boosts damage by 10 % only when the double battl
   assert.ok(Math.abs(out.boosted - 1.1) < 1e-9);
 });
 
-test("Siving-Mon routes trainer battles to the double engine only when both sides can field two", () => {
+test("Siving-Mon routes trainer battles to the double engine (2 v 1 when you have only one fighter)", () => {
   const battle = G("js/battle.js"), game = G("js/game.js"), html = G("index.html");
-  assert.match(battle, /opts\.double && !opts\.pvp && !opts\.wild && typeof runDoubleBattle === 'function' && alive\(opts\.party \|\| game\.save\.party\)\.length >= 2 && alive\(opts\.team\)\.length >= 2/);
+  assert.match(battle, /opts\.double && !opts\.pvp && !opts\.wild && typeof runDoubleBattle === 'function' && alive\(opts\.party \|\| game\.save\.party\)\.length >= 1 && alive\(opts\.team\)\.length >= 2/);
   assert.match(game, /double: !!tr\.double/);
   assert.ok(html.indexOf('src="js/double.js"') > html.indexOf('src="js/battle.js"') && html.indexOf('src="js/double.js"') < html.indexOf('src="js/game.js"'));
   assert.match(G("js/data/items.js") + G("js/v9/content-data.js"), /v9_gruppekontrakt[\s\S]*doubleOnly/);
