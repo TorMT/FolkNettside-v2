@@ -49,3 +49,14 @@ test("Kampeffekter: risting, skadetall, overganger per motstander og angrepskort
   assert.match(fx, /prefersReducedMotion/);   // ingen risting for dem som har bedt om mindre bevegelse
   assert.match(G("index.html"), /js\/battle-fx\.js/);
 });
+
+test("Vind: trær bøyer seg rundt foten, gresset legger seg, løv i vindkast, styrke etter været", () => {
+  const w = G("js/wind.js"), t = G("js/terrain.js");
+  assert.match(w, /function windAt\(/);
+  assert.match(w, /drawForest = function/);
+  assert.match(w, /windShear\(ctx/);
+  assert.match(w, /thunder: 2\.3/);
+  assert.match(w, /prefersReducedMotion/);
+  assert.match(t, /windAt\(mx, my\) \* 3\.2/);
+  assert.match(G("index.html"), /js\/weather\.js"><\/script>\n<script src="js\/wind\.js/);
+});
