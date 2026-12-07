@@ -1019,18 +1019,22 @@ function movesPanel(mon) {
       const known = RULES.knownMoves(mon, sp(), MOVES, FIELD, fieldProgress()).filter(id => !mon.moves.includes(id));
       const manuals = Object.entries(FIELD).filter(([, f]) => game.save.manuals.includes(f.manualId) && game.save.medals.includes(f.badge) && f.compatibleSpecies.includes(mon.species) && !mon.moves.includes(f.moveId));
       body.innerHTML = (msg ? `<p class="card">${esc(msg)}</p>` : '') + '<h3>Aktive angrep</h3>' +
-        mon.moves.map((id, i) => `<div class="item"><div>${moveLabel(id, mon)}<br><small class="muted">${esc(MOVES[id].description || '')}</small></div><div>${i + 1}</div></div>`).join('') +
+        mon.moves.map((id, i) => `<div class="item"><div>${moveLabel(id, mon)}</div><div>${i + 1}</div></div>`).join('') +
         '<h3>Feltmanualer</h3>' + (manuals.length ? manuals.map(([k, f]) => `<div class="item"><div><b>${esc(f.name)}</b> ${typeBadges([f.type])}<br><small class="muted">${esc(f.description)}</small></div><button data-teach="${k}">Lær</button></div>`).join('')
           : '<p class="muted">Ingen manualer som passer denne arten.</p>') +
-        '<h3>Andre lærte angrep</h3>' + (known.length ? known.map(id => `<div class="item"><div>${moveLabel(id)}<br><small class="muted">${esc(MOVES[id].description || '')}</small></div><button data-equip="${id}">Bytt inn</button></div>`).join('')
+        '<h3>Andre lærte angrep</h3>' + (known.length ? known.map(id => `<div class="item"><div>${moveLabel(id)}</div><button data-equip="${id}">${mon.moves.length < 4 ? 'Legg til' : 'Bytt inn'}</button></div>`).join('')
           : '<p class="muted">Ingen andre angrep er lært ennå.</p>');
       const slot = text => UI.choose(text, mon.moves.map(id => ({ html: moveLabel(id, mon) })), { columns: 1 });
       body.querySelectorAll('[data-teach]').forEach(b => b.onclick = async () => {
-        const i = await slot(`Hvilket angrep skal ${FIELD[b.dataset.teach].name} erstatte?`); if (i < 0) return;
+        const i = mon.moves.length < 4 ? mon.moves.length : await slot(`Hvilket angrep skal ${FIELD[b.dataset.teach].name} erstatte?`); if (i < 0) return;
         try { const r = RULES.teachField(mon, sp(), b.dataset.teach, FIELD, fieldProgress(), i); ensurePP(mon); syncWorldState(); game.autosave(); render(`${monName(mon)} lærte ${MOVES[r.newId].name}.`); }
         catch (e) { render(e.message); }
       });
       body.querySelectorAll('[data-equip]').forEach(b => b.onclick = async () => {
+        if (mon.moves.length < 4) {
+          try { const r = RULES.equipKnown(mon, sp(), MOVES, FIELD, fieldProgress(), mon.moves.length, b.dataset.equip); ensurePP(mon); syncWorldState(); game.autosave(); return render(`${monName(mon)} bruker nå ${MOVES[r.newId].name}.`); }
+          catch (e) { return render(e.message); }
+        }
         const i = await slot(`Hvilket angrep skal ${MOVES[b.dataset.equip].name} erstatte?`); if (i < 0) return;
         try { RULES.equipKnown(mon, sp(), MOVES, FIELD, fieldProgress(), i, b.dataset.equip); ensurePP(mon); syncWorldState(); game.autosave(); render(`${monName(mon)} bruker nå ${MOVES[b.dataset.equip].name}.`); }
         catch (e) { render(e.message); }
