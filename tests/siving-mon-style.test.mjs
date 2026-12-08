@@ -73,7 +73,7 @@ test("Sprites fase 4: nye startere og legender, plattformer på bakken, svevende
 test("Professor Mørchs hus: spiraltrapp med 3D-scene, Sverre Steen velger starter og ber om modellskipet", () => {
   const maps = G("js/data/maps.js"), story = G("js/data/story.js"), dlg = G("js/data/dialogue.js"), mo = G("js/morch.js");
   assert.match(maps, /m\.building\(73, 13, 9, 4, 'Professor Mørchs hus'/);
-  assert.match(maps, /interior\('mts_top', 'Professor Mørchs hus – 4\. etasje'/);
+  assert.match(maps, /interior\('mts_top', 'Professor Mørchs hus – 3\. etasje'/);
   assert.match(maps, /to: 'mts_top', at: 'trapp', dir: 'down', event: 'morch_opp'/);
   assert.match(maps, /to: 'mts', at: 'trapp', dir: 'down', event: 'morch_ned'/);
   assert.match(story, /await morchClimb\(true\)/);
@@ -131,4 +131,16 @@ test("XP-stolpe: teller opp, nivåtallet følger stolpen, «NIVÅ OPP!»", () =>
   assert.match(b, /ctx\.fillText\(`Lv \$\{shownLv\}`/);
   assert.match(b, /BFX\.levelUp\(PPOS\)/);
   assert.match(G("js/battle-fx.js"), /text: 'NIVÅ OPP!'/);
+});
+
+test("Start: lett opplæringskamp, rivalen venter utenfor Mørchs hus (tap = RAPIDO), fugler og løv i verdenskoordinater", () => {
+  const story = G("js/data/story.js"), maps = G("js/data/maps.js"), tr = G("js/data/trainers.js");
+  assert.match(story, /runaway\.tutorialWeak = 0\.3/);
+  assert.match(G("js/battle.js"), /a\.mon\.tutorialWeak/);
+  assert.match(story, /E\.rival_ute = async G =>/);
+  assert.doesNotMatch(story.slice(story.indexOf("E.havbasseng_hendelse"), story.indexOf("E.rival_ute")), /G\.battle\('rival_prolog'/);
+  assert.match(maps, /m\.event\(ex, ey, \{ id: 'rival_ute' \}\)/);
+  assert.doesNotMatch(tr.match(/rival_prolog: .*$/m)[0], /tutorial: true/);
+  assert.match(G("js/life.js"), /b\.x - ox/); assert.match(G("js/wind.js"), /l\.x - ox/);
+  assert.match(G("js/morch.js"), /function morchStairMark\(/);
 });

@@ -121,6 +121,8 @@ async function battleIntro(kind) {
 function prefersReducedMotion() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
 
 // ---------- Kamp ----------
+// Opplæringskampen: et monster med tutorialWeak slår bare en brøkdel så hardt, så den første kampen alltid kan vinnes
+(() => { const H = RULES.HOOKS, base = H.damageFactor; H.damageFactor = (a, d, m, mult) => base(a, d, m, mult) * ((a && a.mon && a.mon.tutorialWeak) || 1); })();
 // opts: { team, trainer (id), trainerName, wild, pvp (navn), noCatch, tutorial, fiveMinutes, legendary, noFlee, introText, onSendOut(mon, say), bg,
 //         party (eget lag i stedet for game.save.party), live ({ me, rng, exchange(act) }) for direkte kamp mot en annen spiller }
 // Returnerer 'win' | 'lose' | 'run' | 'caught' | 'draw'

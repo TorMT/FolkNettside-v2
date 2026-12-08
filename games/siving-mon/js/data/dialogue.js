@@ -25,7 +25,7 @@ SCENES.prolog_barsling = [
   ['Fadder', 'Neste stopp er Professor Mørchs hus. Gå opp den store spiraltrappen. Sverre Steen venter på toppen.'],
 ];
 SCENES.prolog_basin = [
-  ['Sverre Steen', 'Velkommen til fjerde etasje! Trappen er det alle tar bilde av, men det er her oppe det skjer.'],
+  ['Sverre Steen', 'Velkommen til tredje etasje! Trappen er det alle tar bilde av, men det er her oppe det skjer.'],
   ['Sverre Steen', 'Jeg er Sverre Steen. Vi undersøker hvordan Hav-, Stål- og Strøm-monstre oppfører seg i bølger.'],
   ['Labassistent', 'Sverre, den målte responsen er tre ganger større enn beregnet.'],
   ['Sverre Steen', 'Interessant. Har du sjekket enhetene?'],
