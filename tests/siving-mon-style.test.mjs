@@ -84,3 +84,18 @@ test("Professor Mørchs hus: spiraltrapp med 3D-scene, Sverre Steen velger start
   assert.match(mo, /function morchRelocate\(save\)/);
   assert.doesNotMatch(story + dlg + maps + G("js/quests.js"), /Marinteknisk senter/);
 });
+
+test("Sikksakk-ruter: bro over stien, trapper til platåer, elv med bru og egen palett per rute", () => {
+  const src = G("js/data/long-routes.js"), rows = JSON.parse(src.match(/const LONG_ROUTE_ROWS = (.*?);\n/s)[1]);
+  for (const [id, r] of Object.entries(rows)) {
+    const flat = r.join("");
+    assert.ok((flat.match(/H/g) || []).length >= 4, id + ": bro over stien");
+    assert.ok((flat.match(/S/g) || []).length >= 3, id + ": trapper");
+    assert.ok((flat.match(/h/g) || []).length >= 100, id + ": platåer");
+    assert.ok((flat.match(/=/g) || []).length >= 4, id + ": bru over elva");
+    assert.ok(Math.min(r.length, r[0].length) >= 27, id + ": bredere kart");
+  }
+  assert.match(src, /H: \(x, y\) => \{ m\.decks\.set\(x \+ ',' \+ y, longRouteDeckAxis\(rows, x, y\)\)/);
+  for (const t of ["park", "myr", "industri", "fjell", "lov"]) assert.match(src, new RegExp(`theme: '${t}'`));
+  assert.match(G("js/world.js"), /outdoor = \(m\.id === 'trondheim' \|\| m\.outdoor\)/);
+});

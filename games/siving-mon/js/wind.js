@@ -59,7 +59,7 @@ if (typeof drawObject === 'function') {
 // Løv i vindkastene: blåser inn fra venstre over utendørskartet når kastet er sterkt
 function windLeaves(ctx, m, player, now) {
   const W = VIEW_W * TILE, H = VIEW_H * TILE, dt = Math.min(0.05, WIND.last ? (now - WIND.last) / 1000 : 0); WIND.last = now;
-  const outdoor = m && m.id === 'trondheim';
+  const outdoor = m && (m.id === 'trondheim' || m.outdoor);
   if (!WIND.on || !outdoor) { WIND.leaves.length = 0; return; }
   const g = windAt(player.x, player.y), th = typeof themeAt === 'function' ? themeAt(m, player.x, player.y) : null;
   const winter = th && th.snow;
