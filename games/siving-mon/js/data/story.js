@@ -125,6 +125,15 @@ E.professor = async G => {
 // (trinnene er dører med event: scenen spilles før du flyttes til ankeret «trapp» i den andre etasjen)
 E.morch_opp = async () => { Sound.sfx('confirm'); if (typeof morchClimb === 'function') await morchClimb(true); };
 E.morch_ned = async () => { if (typeof morchClimb === 'function') await morchClimb(false); };
+// Utsiktspunktet på de lange rutene: panorama over Trondheim fra benken (js/life.js), og laget hviler litt
+E.lang_utsikt = async G => {
+  const R = typeof LONG_ROUTES !== 'undefined' && LONG_ROUTES[curMap().id], name = R ? R.name.split('–').pop().trim() : 'benken';
+  if (typeof viewPanorama === 'function') await viewPanorama(R && R.theme, 'Utsikt fra ' + name);
+  let healed = false;
+  for (const m of game.save.party) if (m.hp > 0 && m.hp < maxHp(m)) { m.hp = Math.min(maxHp(m), m.hp + Math.ceil(maxHp(m) * 0.25)); healed = true; }
+  await G.scene([['Utsikt', healed ? 'Du blir sittende en stund og ser utover byen og fjorden. Laget hviler seg også (+25 % HP).' : 'Du blir sittende en stund og ser utover byen og fjorden.']]);
+  game.autosave();
+};
 // Folk i Professor Mørchs hus
 E.morch_resepsjon = async G => G.scene([['Servicesenteret', G.flag('starter_chosen') ? 'Velkommen tilbake! Lesesalen er åpen, og trappen går fortsatt bare én vei av gangen.' : 'Velkommen til Professor Mørchs hus! Sverre Steen venter på deg i fjerde etasje. Bare gå opp trappen.']]);
 E.morch_student = async G => G.scene([['Masterstudent', 'Jeg skulle bare låne én bok om sjøbelastninger. Det var for tre timer siden.'], ['Masterstudent', 'Faltinsen skriver så bra at man glemmer tiden.']]);

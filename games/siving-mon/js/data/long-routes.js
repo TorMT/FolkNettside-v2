@@ -68,7 +68,7 @@ const longRouteTrainer = (r, k) => `${r}_t${k}`;
           i: (x, y) => { const [item, qty] = R.items[it % R.items.length]; m.item(x, y, { item, qty, flag: `${id}_i${it++}` }); return 'g'; },
           s: (x, y) => { const first = sg++ === 0; m.sign(x, y, `${R.name}: ${REG(R.a)} ↔ ${REG(R.b)}. ${first ? 'Lang tur videre til ' + REG(R.b) + '. Ville Siving-Mon i det høye gresset.' : REG(R.b) + ' rett fram.'}`); return '.'; },
           r: (x, y) => { const o = moved[rel++]; if (o) m.objects[x + ',' + y] = Object.assign({}, o, { x, y, dir: o.type === 'npc' ? 'down' : o.dir }); return 'g'; },
-          b: (x, y) => { m.objects[x + ',' + y] = { x, y, type: 'deco', img: 'bench', auto: true }; return 'g'; },
+          b: (x, y) => { m.thing(x, y, { img: 'bench', talk: 'lang_utsikt', auto: true }); return 'g'; },   // utsiktspunkt: sett deg og se utover (js/life.js)
           // bro over stien: stien går under (nivå 0), platå-veien over (nivå 1). Retningen er mot landkaret i enden av broa.
           H: (x, y) => { m.decks.set(x + ',' + y, longRouteDeckAxis(rows, x, y)); return '.'; },
         });

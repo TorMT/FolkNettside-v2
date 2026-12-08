@@ -99,3 +99,15 @@ test("Sikksakk-ruter: bro over stien, trapper til platåer, elv med bru og egen 
   for (const t of ["park", "myr", "industri", "fjell", "lov"]) assert.match(src, new RegExp(`theme: '${t}'`));
   assert.match(G("js/world.js"), /outdoor = \(m\.id === 'trondheim' \|\| m\.outdoor\)/);
 });
+
+test("Liv i verden: porter på rutene, utsiktspunkt med hvile, dyreliv, folk ser seg rundt (ikke trenere)", () => {
+  const life = G("js/life.js"), story = G("js/data/story.js"), routes = G("js/data/long-routes.js");
+  assert.match(life, /function drawRouteGates\(/);
+  assert.match(life, /async function viewPanorama\(theme, title\)/);
+  assert.match(life, /o\.type !== 'npc' \|\| o\.trainer/);          // trenere snur seg aldri (synslinjer uendret)
+  assert.match(life, /lifeReduced\(\)/);
+  assert.doesNotMatch(life, /\bconst placeName\b|function placeName\b/);   // navnet finnes i net.js
+  assert.match(routes, /m\.thing\(x, y, \{ img: 'bench', talk: 'lang_utsikt'/);
+  assert.match(story, /E\.lang_utsikt = async G =>/);
+  assert.match(G("index.html"), /js\/wind\.js"><\/script>\n<script src="js\/life\.js/);
+});
