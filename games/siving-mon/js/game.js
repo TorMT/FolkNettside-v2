@@ -19,7 +19,7 @@ const game = {
       v: SAVE_VERSION, name, color: '#0f766e',
       map: 'hybel', x: 3, y: 3, dir: 'down', respawn: { map: 'hybel', x: 3, y: 3 },
       party: [], box: [], dex: { seen: [], caught: [] }, bag: {}, money: 0,
-      flags: { v10_terrain: true, gym_master_v1: true, gym_unique_v1: true, gym_rooms_v1: true }, maps: {}, beaten: [], medals: [], studiepoeng: 0, xp: 0, cv: [], hallOfFame: [],
+      flags: { v10_terrain: true, gym_master_v1: true, gym_unique_v1: true, gym_rooms_v1: true, morch_v1: true }, maps: {}, beaten: [], medals: [], studiepoeng: 0, xp: 0, cv: [], hallOfFame: [],
       rival: { name: 'Rivalen', starter: null }, starter: null, stats: { wins: 0, losses: 0, pvpWins: 0, catches: 0 },
       playtime: 0, leagueTime: null, sluppenGrade: null, visited: [], created: Date.now(),
       rules: RULES_VERSION, manuals: [],
@@ -413,6 +413,7 @@ async function loadGame(choice) {
     if (typeof V12 !== 'undefined') try { V12.relocateSave(game.save); } catch (e) { console.warn(e); }
     if (typeof gymMasterRelocate === 'function') try { gymMasterRelocate(game.save); } catch (e) { console.warn(e); }
     if (typeof gymRoomsRelocate === 'function') try { gymRoomsRelocate(game.save); } catch (e) { console.warn(e); }
+    if (typeof morchRelocate === 'function') try { morchRelocate(game.save); } catch (e) { console.warn(e); }
     if (typeof longRouteRelocate === 'function') try { longRouteRelocate(game.save); } catch (e) { console.warn(e); }
     game.saveLocal();
     if (Api.token) game.syncServer().catch(e => toast(e.message));
@@ -1208,7 +1209,7 @@ const BIKE_MS = 70;
 // Fremmede gir hint om hvor du bør gå videre (stemmer med historien: sørover over sundet, så sør og vest)
 function veiHint() {
   const s = game.save, f = s.flags, n = s.medals.length;
-  if (!f.starter_chosen) return 'Har du hentet deg et Siving-Mon på Marinteknisk senter ennå?';
+  if (!f.starter_chosen) return 'Har du hentet deg et Siving-Mon i Professor Mørchs hus ennå?';
   if (n === 0) return f.mh_quest_done ? 'Havbassenget har åpnet igjen. Hav-prøven er der inne – den første prøven for nye studenter.' : 'Assistenten ved Havbassenget leter etter et modellskip. Folk på havna vet visst noe.';
   return ['', 'Folk sier at kjemistudentene i HC er de neste du bør utfordre. HC ligger rett sør, over sundet – det krever Fremdrift.',
     'Har du vært sør for HC? Bak avleiringene ligger Smørekoppen, der maskinstudentene holder til.',

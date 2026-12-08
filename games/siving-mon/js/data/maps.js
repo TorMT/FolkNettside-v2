@@ -84,7 +84,7 @@ defineMap(OW, {
     m.fill(83, 2, 4, 2, 'B'); m.facade(83, 2, 4, 2, 'buildings/fyr.png');         // fyret ytterst på moloen
     m.fill(66, 26, 22, 3, 's');                                                  // stranda
     m.building(67, 14, 5, 3, 'Skipslogen', { key: 'skipslogen', to: 'skipslogen', at: 'entry' });
-    m.building(73, 14, 8, 3, 'Marinteknisk senter', { key: 'mts', to: 'mts', at: 'entry' });
+    m.building(73, 13, 9, 4, 'Professor Mørchs hus', { key: 'mts', to: 'mts', at: 'entry' });
     rapidoDoor(m, 83, 14, 'mannhullet');
     m.building(67, 20, 5, 3, 'Studenthybel', { key: 'hybel', to: 'hybel', at: 'entry' });
     kioskDoor(m, 73, 20, 'mannhullet');
@@ -107,7 +107,7 @@ defineMap(OW, {
     // Barslingen (første gang man går ut av hybelen)
     for (const [x, y] of [[69, 24], [68, 23], [70, 23]]) m.event(x, y, { id: 'barsling', once: true });
     // Ingen vei ut før starteren er valgt
-    for (let y = 17; y <= 20; y++) m.gate(88, y, { open: has('starter_chosen'), text: 'En fadder stopper deg: «Først må du hente et Siving-Mon på Marinteknisk senter!»', color: '#f59e0b' });
+    for (let y = 17; y <= 20; y++) m.gate(88, y, { open: has('starter_chosen'), text: 'En fadder stopper deg: «Først må du hente et Siving-Mon i Professor Mørchs hus!»', color: '#f59e0b' });
     for (let x = 66; x < 88; x++) m.gate(x, 12, { open: has('starter_chosen'), text: 'Fadderen: «Ikke ut på kaia uten et eget Siving-Mon!»', color: '#f59e0b' });
 
     // ---- Tyholttårnet og båthuset ----
@@ -404,19 +404,62 @@ interior('hybel', 'Studenthybelen', 'mannhullet', [
   c: (x, y) => { m.thing(x, y, { talk: 'hybel_kalender', color: '#fbbf24', glyph: '▦' }); },
 }), { exit: 'hybel', onEnter: null });
 
-interior('mts', 'Marinteknisk senter', 'mannhullet', [
-  '###############',
-  '#~~~~~~~~~~~~~#',
-  '#~~~~~~~~~~~~~#',
-  '#=============#',
-  '#.....P.......#',
-  '#.k.k.....k.k.#',
-  '#.............#',
-  '#######D#######',
+// Professor Mørchs hus (Tyholt): stort atrium med den kjente spiraltrappen i midten. Trappen tegnes og animeres av js/morch.js:
+// går du opp i den, starter en egen 3D-scene der kameraet sirkler rundt trappen mens du klatrer, og du kommer ut i øverste etasje
+// der Sverre Steen lar deg velge Siving-Mon. (Kart-id-en er fortsatt «mts» så gamle lagringer og dører virker.)
+// Tegn: A glassfasade, L bokhyller, J lesebord, N sofa, P plante, Q resepsjon, W benk, F modellmonter, Z trappen, V lysgården,
+// I glassrekkverk, Ö infoskjerm; < og > er trappetrinnet du går inn på (nede/oppe). l/r/s/e er gulv med lys og hendelser.
+interior('mts', 'Professor Mørchs hus', 'mannhullet', [
+  '#########################',
+  '#AAAAAAAAAAAAAAAAAAAAAAA#',
+  '#LLLL.......Ö.......LLLL#',
+  '#.......................#',
+  '#LLLL....ZZZZZZZ....JJJ.#',
+  '#.......lZZZZZZZ....JJJ.#',
+  '#LLLL...lZZZZZZZ.......P#',
+  '#.......lZZZZZZZ....JJJ.#',
+  '#N......lZZZZZZZ....JJJ.#',
+  '#N.......ZZZZZZZ.......P#',
+  '#N.......ZZZ<ZZZ........#',
+  '#.......................#',
+  '#P...QQQQ........WWW....#',
+  '#.......................#',
+  '#F.....r...........r...F#',
+  '#.......................#',
+  '#AAAAAAAAAAAADAAAAAAAAAA#',
 ], m => ({
-  P: (x, y) => { m.npc(x, y, { talk: 'professor', dir: 'down', color: '#f8fafc' }); },
-  '~': 'w',
-}), { exit: 'mts', build: m => { m.event(7, 5, { id: 'havbasseng_hendelse', once: true }); m.event(6, 5, { id: 'havbasseng_hendelse', once: true }); m.event(8, 5, { id: 'havbasseng_hendelse', once: true }); } });
+  '<': (x, y) => { m.warp(x, y, { to: 'mts_top', at: 'trapp', dir: 'down', event: 'morch_opp' }); m.anchor('trapp', x, y + 1); return 'f'; },
+  l: 'f', r: (x, y) => { return 'f'; },
+  Ö: (x, y) => { m.thing(x, y, { talk: 'morch_skjerm', color: '#0ea5e9', glyph: ' ' }); return 'f'; },
+}), { exit: 'mts', build: m => {
+  m.npc(9, 12, { talk: 'morch_resepsjon', dir: 'left', color: '#0369a1' });
+  m.npc(6, 3, { talk: 'morch_student', dir: 'up', color: '#7c3aed' });
+  m.npc(19, 5, { talk: 'morch_lesesal', dir: 'right', color: '#b45309' });
+} });
+interior('mts_top', 'Professor Mørchs hus – 4. etasje', 'mannhullet', [
+  '#########################',
+  '#AAAAAAAAAAAAAAAAAAAAAAA#',
+  '#.......................#',
+  '#..JJJ...IIIIIII........#',
+  '#..JJJ..IVVVVVVVI..FJJJ.#',
+  '#.......IVVVVVVVI...s...#',
+  '#P......IVVVVVVVI..eee..#',
+  '#.......IVVVVVVVI.......#',
+  '#LLLL...IVVVVVVVI......P#',
+  '#.......IVVVVVVVI.......#',
+  '#LLLL...IVVV>VVVI.......#',
+  '#........III.III........#',
+  '#.......................#',
+  '#N....WWW.......WWW....N#',
+  '#.......................#',
+  '#AAAAAAAAAAAAAAAAAAAAAAA#',
+], m => ({
+  '>': (x, y) => { m.warp(x, y, { to: 'mts', at: 'trapp', dir: 'down', event: 'morch_ned' }); m.anchor('trapp', x, y + 1); return 'f'; },
+  s: (x, y) => { m.npc(x, y, { talk: 'professor', dir: 'down', color: '#f8fafc' }); return 'f'; },
+  e: (x, y) => { m.event(x, y, { id: 'havbasseng_hendelse' }); return 'f'; },
+}), { build: m => {
+  m.npc(23, 5, { talk: 'morch_labassistent', dir: 'left', color: '#16a34a' });
+} });
 
 // ---- Mannhullet ----
 interior('skipslogen', 'Skipslogen', 'mannhullet', [

@@ -36,13 +36,15 @@ function drawGrass(ctx, px, py, mx, my, base) {
   ctx.fillStyle = base; ctx.fillRect(px, py, TILE, TILE);
   if (th?.flowers && thash(mx, my, 17) % th.flowers === 0) { ctx.fillStyle = ['#f472b6', '#facc15', '#f8fafc', '#a78bfa'][thash(mx, my, 18) % 4]; ctx.fillRect(px + 6 + thash(mx, my, 19) % 18, py + 8 + thash(mx, my, 20) % 16, 3, 3); }
   if (th?.tint && thash(mx, my, 23) % 7 === 0) { ctx.fillStyle = ['#d97706', '#b45309', '#dc2626'][thash(mx, my, 24) % 3]; ctx.fillRect(px + 4 + thash(mx, my, 25) % 22, py + 6 + thash(mx, my, 26) % 20, 3, 2); }  // nedfalne blader
-  const h = thash(mx, my, 1);
+  const h = thash(mx, my, 1); let wsw = null;
   for (let k = 0; k < 3; k++) {
     const hh = thash(mx, my, 2 + k);
     if (hh % 3) continue;
     const tx = px + 3 + hh % 24, ty = py + 5 + (hh >>> 8) % 22;
     ctx.fillStyle = k === 1 ? PAL.grassLight : PAL.grassDark;
-    ctx.fillRect(tx, ty, 2, 4); ctx.fillRect(tx + 3, ty + 1, 2, 3);
+    if (wsw === null) wsw = typeof windAt === 'function' ? windAt(mx, my) : 0;   // vind (js/wind.js): toppen av tusten legger seg
+    const lean = Math.round(wsw * 2.2 + (wsw ? Math.sin(WIND.t * 3 + hh) * 0.6 : 0));
+    ctx.fillRect(tx, ty + 2, 2, 2); ctx.fillRect(tx + lean, ty, 2, 2); ctx.fillRect(tx + 3, ty + 2, 2, 2); ctx.fillRect(tx + 3 + lean, ty + 1, 2, 1);
   }
   if (h % 41 === 0) { ctx.fillStyle = '#f9fafb'; ctx.fillRect(px + 12, py + 14, 3, 3); ctx.fillStyle = '#fde047'; ctx.fillRect(px + 13, py + 15, 1, 1); }
   else if (h % 53 === 0) { ctx.fillStyle = '#f472b6'; ctx.fillRect(px + 18, py + 9, 3, 3); }
@@ -104,7 +106,7 @@ function drawTallGrass(ctx, px, py, mx, my, t, dark) {
   }
   drawGrass(ctx, px, py, mx, my, dark ? PAL.forest : PAL.grassDark);
   for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
-    const bx = px + 3 + c * 10 + (r % 2) * 5, by = py + 12 + r * 14, sway = Math.round(Math.sin(t * 2 + mx * 0.7 + my * 0.4 + c) * 1.2);
+    const bx = px + 3 + c * 10 + (r % 2) * 5, by = py + 12 + r * 14, sway = Math.round(Math.sin(t * 2 + mx * 0.7 + my * 0.4 + c) * 1.2 + (typeof windAt === 'function' ? windAt(mx, my) * 3.2 : 0));
     ctx.fillStyle = dark ? PAL.bladeDark : PAL.blade;
     ctx.beginPath(); ctx.moveTo(bx, by + 8); ctx.lineTo(bx + 2 + sway, by - 4); ctx.lineTo(bx + 4, by + 8); ctx.fill();
     ctx.beginPath(); ctx.moveTo(bx + 3, by + 8); ctx.lineTo(bx + 6 + sway, by - 2); ctx.lineTo(bx + 7, by + 8); ctx.fill();
@@ -392,7 +394,10 @@ function genFacade(src, w, h, accent, variant = 0) {
 
 // ---------- Nivåer: platå, fjellvegg, trapp og bro ----------
 const isH = (m, x, y) => { const c = tileAt(m, x, y); return c === 'h' || c === 'S'; };
-function drawPlateau(ctx, px, py, mx, my) { drawGrass(ctx, px, py, mx, my, PAL.grassLight); }
+function drawPlateau(ctx, px, py, mx, my) {
+  drawGrass(ctx, px, py, mx, my, PAL.grassLight);
+  ctx.fillStyle = 'rgba(255,236,170,0.16)'; ctx.fillRect(px, py, TILE, TILE);   // V19: solbelyst topp, så platået skiller seg fra bakken under
+}
 // Fjellvegg: mot sør (platå over) som en høy steinvegg med gresskant; mot andre kanter som en kant på platået.
 function drawCliff(ctx, m, px, py, mx, my) {
   const n = isH(m, mx, my - 1), s = isH(m, mx, my + 1), w = isH(m, mx - 1, my), e = isH(m, mx + 1, my);
@@ -409,12 +414,12 @@ function drawCliff(ctx, m, px, py, mx, my) {
     ctx.fillStyle = '#4d7c3a'; for (let x = 0; x < TILE; x += 5) ctx.fillRect(px + x, py + 5, 3, 3);   // gress som henger over kanten
     return;
   }
-  // Kant på andre sider: platå-gress med mørk kantlinje utover
+  // Kant på andre sider: platå-gress med en lys kant og en synlig fjellside utover (V19: gir høyde også mot øst/vest/nord)
   drawPlateau(ctx, px, py, mx, my);
-  ctx.fillStyle = '#6f604f';
-  if (s) ctx.fillRect(px, py, TILE, 4);            // nordkant (platået ligger sør for denne)
-  if (w) ctx.fillRect(px + TILE - 5, py, 5, TILE);
-  if (e) ctx.fillRect(px, py, 5, TILE);
+  const rock = (x, y, w, h, dark) => { const g = ctx.createLinearGradient(x, y, x + (w > h ? 0 : w), y + (w > h ? h : 0)); g.addColorStop(0, dark ? '#6f604f' : '#a08c74'); g.addColorStop(1, dark ? '#4f4438' : '#7d6c5a'); ctx.fillStyle = g; ctx.fillRect(x, y, w, h); };
+  if (s) { rock(px, py, TILE, 7, true); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(px, py + 7, TILE, 1); }            // nordkant
+  if (w) { rock(px + TILE - 9, py, 9, TILE, false); ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.fillRect(px + TILE - 10, py, 1, TILE); ctx.fillStyle = 'rgba(40,30,20,.3)'; ctx.fillRect(px + TILE - 7, py + (mx * 5 % 20), 5, 2); }   // østvendt fjellside
+  if (e) { rock(px, py, 9, TILE, true); ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.fillRect(px + 9, py, 1, TILE); ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(px + 2, py + (my * 7 % 20), 5, 2); }                  // vestvendt fjellside
   if (corner) { ctx.fillRect(px, py, TILE, 4); if (dSE) ctx.fillRect(px, py, 5, TILE); if (dSW) ctx.fillRect(px + TILE - 5, py, 5, TILE); }
 }
 function drawStairs(ctx, m, px, py, mx, my) {
@@ -427,22 +432,36 @@ function drawStairs(ctx, m, px, py, mx, my) {
 }
 // Broene tegnes over eller under spilleren (world.js bestemmer rekkefølgen ut fra nivået).
 function drawDecks(ctx, m, camX, camY) {
+  // V19: broen tegnes med tykkelse: planker, bjelke langs sidene (lys oppe, mørk side), rekkverk med stolper,
+  // pilarer ned i stien under og skygge. world.js tegner den over eller under spilleren etter nivået.
   for (const [k, axis] of m.decks) {
     const [x, y] = k.split(',').map(Number), px = Math.round((x - camX) * TILE), py = Math.round((y - camY) * TILE);
-    if (px < -TILE || py < -TILE || px > VIEW_W * TILE + TILE || py > VIEW_H * TILE + TILE) continue;
-    const v = axis === 'v';
+    if (px < -TILE * 2 || py < -TILE * 2 || px > VIEW_W * TILE + TILE || py > VIEW_H * TILE + TILE) continue;
+    const v = axis === 'v', side = (dx, dy) => m.decks.has((x + dx) + ',' + (y + dy));
+    // skygge på stien under (forskjøvet mot sørøst)
+    ctx.fillStyle = 'rgba(0,0,0,0.22)';
+    if (v) { if (!side(1, 0)) ctx.fillRect(px + TILE, py + 6, 8, TILE); } else if (!side(0, 1)) ctx.fillRect(px + 6, py + TILE + 6, TILE, 8);
+    // pilarer: der broen møter stien under, ved kanten av broen
+    ctx.fillStyle = '#6b5a48';
+    if (v) { if (!side(0, -1)) ctx.fillRect(px + 4, py + TILE - 2, 6, 10); if (!side(0, 1)) ctx.fillRect(px + TILE - 10, py + TILE - 2, 6, 10); }
+    else { if (!side(-1, 0)) ctx.fillRect(px + 2, py + TILE, 7, 12); if (!side(1, 0)) ctx.fillRect(px + TILE - 9, py + TILE, 7, 12); }
+    // dekket
     ctx.fillStyle = '#8b5e34'; ctx.fillRect(px, py, TILE, TILE);
     ctx.fillStyle = '#a5713f';
-    for (let i = 0; i < 4; i++) v ? ctx.fillRect(px, py + i * 8 + 1, TILE, 6) : ctx.fillRect(px + i * 8 + 1, py, 6, TILE);
-    // Rekkverk på ytterkantene av broen
-    const side = (dx, dy) => m.decks.has((x + dx) + ',' + (y + dy));
-    ctx.fillStyle = '#5b3b1f';
-    if (v) { if (!side(-1, 0)) ctx.fillRect(px, py, 4, TILE); if (!side(1, 0)) ctx.fillRect(px + TILE - 4, py, 4, TILE); }
-    else { if (!side(0, -1)) ctx.fillRect(px, py, TILE, 4); if (!side(0, 1)) ctx.fillRect(px, py + TILE - 4, TILE, 4); }
-    // Skygge under broen på stien
-    ctx.fillStyle = 'rgba(0,0,0,0.18)';
-    if (v && !side(0, 1)) ctx.fillRect(px, py + TILE, TILE, 6);
-    if (!v && !side(1, 0)) ctx.fillRect(px + TILE, py, 6, TILE);
+    for (let i = 0; i < 4; i++) v ? ctx.fillRect(px + 1, py + i * 8 + 1, TILE - 2, 6) : ctx.fillRect(px + i * 8 + 1, py + 1, 6, TILE - 2);
+    ctx.fillStyle = 'rgba(255,235,200,.18)';
+    for (let i = 0; i < 4; i++) v ? ctx.fillRect(px + 1, py + i * 8 + 1, TILE - 2, 1) : ctx.fillRect(px + i * 8 + 1, py + 1, 1, TILE - 2);
+    // sidebjelke + rekkverk med stolper på ytterkantene
+    if (v) {
+      for (const [dx, xx] of [[-1, px], [1, px + TILE - 5]]) if (!side(dx, 0)) {
+        ctx.fillStyle = '#4a2f18'; ctx.fillRect(xx, py, 5, TILE); ctx.fillStyle = '#c08a52'; ctx.fillRect(xx, py, 5, 2);
+        ctx.fillStyle = '#3b2412'; ctx.fillRect(xx + 1, py + 4, 3, 6); ctx.fillRect(xx + 1, py + 20, 3, 6);
+      }
+    } else {
+      if (!side(0, -1)) { ctx.fillStyle = '#c08a52'; ctx.fillRect(px, py - 6, TILE, 3); ctx.fillStyle = '#3b2412'; ctx.fillRect(px + 4, py - 4, 3, 7); ctx.fillRect(px + 20, py - 4, 3, 7); }
+      if (!side(0, 1)) { ctx.fillStyle = '#4a2f18'; ctx.fillRect(px, py + TILE - 4, TILE, 7); ctx.fillStyle = '#c08a52'; ctx.fillRect(px, py + TILE - 8, TILE, 3);
+        ctx.fillStyle = '#3b2412'; ctx.fillRect(px + 4, py + TILE - 8, 3, 8); ctx.fillRect(px + 20, py + TILE - 8, 3, 8); }
+    }
   }
 }
 

@@ -1,0 +1,8 @@
+{
+  "note": "SpriteCook-bilder (pixel-engine-image-v1, 128x64: forfra til venstre, bakfra til høyre). Bygges til spillet med tools/monster_sheet.py og tools/shiny_from.py.",
+  "101": { "asset_id": "efb26217-09f9-463d-a0c8-82862664244f", "label": "Bølgis" },
+  "301": { "asset_id": "85b1d4f6-ece7-4817-b973-f81925aa7a50", "label": "Propello" },
+  "401": { "asset_id": "564c4962-b48b-4e95-a5f7-f610482d329d", "label": "Glimmanet" },
+  "115": { "asset_id": "ace960f2-6a88-4c4d-af29-7b52ee49c483", "label": "Mannhullmonsteret" },
+  "1210": { "asset_id": "6b9792b7-11f8-45cd-9253-c85bbf6cf721", "label": "Singulariteten" }
+}

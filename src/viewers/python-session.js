@@ -3,7 +3,7 @@
  * Python globals; Stop destroys the Worker and therefore resets the session.
  */
 export function createPythonSession({workerFactory=()=>new Worker(
-  new URL("./python-worker.js?v=9146c235100508ea0f185774482ca38d2e180a00",import.meta.url)
+  new URL("./python-worker.js?v=3624ae5de70324253cc9241c5edabeb465e319c9",import.meta.url)
 )}={}){
   let worker=null,seq=0,pending=new Map(),disposed=false;
   const init=()=>{

@@ -483,3 +483,41 @@ body:has(#panel:not([hidden])) #dialog:not([hidden]) { z-index: 30; }
   #phone .phone-body { height: min(94%, 680px); margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { #phone .phone-body, #phone .app, #panel.in.zoom, .msg { animation: none !important; } }
+
+/* ---------- V19 fase 3: kamp ---------- */
+#transition canvas.tfx { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+#battle.has-bbg::before { content: ''; position: absolute; inset: -30px; z-index: 0; background: var(--bbg) center / cover no-repeat; filter: blur(14px) brightness(.45) saturate(1.2); image-rendering: auto; pointer-events: none; }
+#battle.has-bbg { overflow: hidden; }
+#battle.has-bbg > canvas { position: relative; z-index: 1; filter: drop-shadow(0 18px 40px rgba(0,0,0,.6)); }
+/* Hovedvalg som fliser */
+.bact { display: flex; align-items: center; gap: 10px; font: 700 17px var(--pixel); letter-spacing: .02em; }
+.bact .pix { width: 28px; height: 28px; filter: drop-shadow(0 2px 0 rgba(0,0,0,.4)); transition: transform .15s var(--spring); }
+.dlg-opts button:hover .bact .pix, .dlg-opts button.sel .bact .pix, .dlg-opts button:focus-visible .bact .pix { transform: scale(1.2) rotate(-8deg); }
+/* Angrepskort */
+.dlg-opts button:has(.mcard) { padding: 0; overflow: hidden; border-color: color-mix(in srgb, var(--tc, #64748b) 55%, transparent); }
+.mcard { --tc: #64748b; display: flex; flex-direction: column; gap: 5px; padding: 8px 11px 8px 15px; text-align: left; position: relative;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--tc) 32%, #0b1520) 0%, #0b1520 75%); }
+.mcard::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--tc); box-shadow: 0 0 12px var(--tc); }
+.mc-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.mc-top b { font: 700 16px var(--pixel); color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.5); }
+.mc-mid { display: flex; flex-wrap: wrap; gap: 4px; }
+.mc-mid em { font-style: normal; font-size: 11px; padding: 1px 7px; border-radius: 8px; background: rgba(255,255,255,.08); color: #cbd5e1; }
+.mc-mid em.mc-type { background: var(--tc); color: #0b1117; font-weight: 700; }
+.mc-mid sup { font-size: 9px; color: #fde047; margin-left: 3px; }
+.mc-pp { display: flex; align-items: center; gap: 8px; }
+.mc-pp small { font: 11px var(--pixel); color: #94a3b8; white-space: nowrap; }
+.mc-bar { flex: 1; height: 5px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; }
+.mc-bar i { display: block; height: 100%; background: var(--tc); }
+.mc-bar i.low { background: #f87171; }
+.eff { font: 700 10px var(--pixel); font-style: normal; padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+.eff.up { background: #16a34a; color: #fff; animation: pulse 1.4s infinite; } .eff.down { background: #475569; color: #e2e8f0; } .eff.none { background: #7f1d1d; color: #fecaca; }
+.dlg-opts button:has(.mcard):hover, .dlg-opts button.sel:has(.mcard) { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--tc, #fde047), 0 8px 18px rgba(0,0,0,.4); }
+.dlg-opts button:disabled .mcard { filter: grayscale(1) brightness(.6); }
+@media (prefers-reduced-motion: reduce) { .eff.up { animation: none; } }
+.dlg-opts button:has(.mcard), .dlg-opts button:has(.bact) { position: relative; }
+.dlg-opts button:has(.mcard)::before, .dlg-opts button:has(.bact)::before { position: absolute; left: 4px; top: 50%; transform: translateY(-50%); z-index: 2; margin: 0; }
+.dlg-opts button:has(.bact) { padding-left: 18px; }
+#battle:not([hidden]) ~ #dialog:has(.mcard) { height: auto; max-height: 46%; }
+
+/* Professor Mørchs hus: 3D-scenen i spiraltrappen legges over hele skjermen */
+.screen canvas.morch-climb { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 9; cursor: pointer; }
