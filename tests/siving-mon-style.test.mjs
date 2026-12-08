@@ -66,7 +66,7 @@ test("Sprites fase 4: nye startere og legender, plattformer på bakken, svevende
   assert.match(b, /const EPOS = \{ x: 468, y: 190, s: 2\.0 \}, PPOS = \{ x: 172, y: 266, s: 2\.5 \}/);
   assert.match(fx, /lift\(species, scale/);
   assert.match(G("js/double.js"), /BFX\.lift\(S\.mon\.species/);
-  for (const id of [101, 301, 401, 115, 1210]) for (const p of [`assets/monsters/front/${id}.png`, `assets/monsters/back/${id}.png`, `assets/animations/monsters/${id}_front.png`, `assets/v6/shiny/front/${id}.png`])
+  for (const id of [101, 301, 401, 115, 1210, 1108]) for (const p of [`assets/monsters/front/${id}.png`, `assets/monsters/back/${id}.png`, `assets/animations/monsters/${id}_front.png`, `assets/v6/shiny/front/${id}.png`])
     assert.ok(existsSync(new URL("../games/siving-mon/" + p, import.meta.url)), p);
 });
 
