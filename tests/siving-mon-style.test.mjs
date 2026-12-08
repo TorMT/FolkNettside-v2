@@ -124,3 +124,11 @@ test("Dialog og lyd: navneskilt, stemme per person, omgivelseslyd og innstilling
   assert.match(ex, /data-n="amb"/); assert.match(ex, /data-b="voice"/);
   assert.match(G("index.html"), /js\/life\.js"><\/script>\n<script src="js\/voice\.js/);
 });
+
+test("XP-stolpe: teller opp, nivåtallet følger stolpen, «NIVÅ OPP!»", () => {
+  const b = G("js/battle.js");
+  assert.match(b, /S\.xpShown = Math\.min\(mon\.xp, S\.xpShown \+ span \* dt \/ 0\.9\)/);
+  assert.match(b, /ctx\.fillText\(`Lv \$\{shownLv\}`/);
+  assert.match(b, /BFX\.levelUp\(PPOS\)/);
+  assert.match(G("js/battle-fx.js"), /text: 'NIVÅ OPP!'/);
+});

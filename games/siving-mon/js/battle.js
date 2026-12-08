@@ -234,8 +234,27 @@ async function runBattle(opts) {
     glass(x, y, W, H);
     ctx.textAlign = 'left'; ctx.fillStyle = '#f8fafc'; ctx.font = '700 15px system-ui';
     ctx.fillText(monName(mon) + (mon.shiny ? ' ✦' : ''), x + 12, y + 21, 150);
+    // XP (bare ditt eget monster): stolpen teller opp mot mon.xp; nivåtallet følger stolpen, så du ser nivået gå opp når den fylles
+    let shownLv = mon.level;
+    if (showNum && mon.level < 100 && typeof xpForLevel === 'function') {
+      const now = performance.now(), dt = Math.min(0.05, (now - (S.xpT || now)) / 1000); S.xpT = now;
+      if (S.xpMon !== mon || S.xpShown === undefined || S.xpShown > mon.xp) { S.xpMon = mon; S.xpShown = mon.xp; }
+      let L = Math.max(1, mon.level - 5); while (L < 100 && xpForLevel(L + 1) <= S.xpShown) L++;
+      const lo = xpForLevel(L), hi = xpForLevel(L + 1), span = Math.max(1, hi - lo);
+      if (S.xpShown < mon.xp) {
+        S.xpShown = Math.min(mon.xp, S.xpShown + span * dt / 0.9);
+        if (S.xpShown >= hi && L < 100) { S.xpFlash = now; if (typeof BFX !== 'undefined') BFX.levelUp(PPOS); }
+      }
+      shownLv = L;
+      const f = Math.max(0, Math.min(1, (S.xpShown - lo) / span)), ex = x + 12, ey = y + H - 8, ew = W - 24 - 78;   // plass til HP-tallet til høyre
+      ctx.beginPath(); ctx.roundRect(ex, ey, ew, 3, 2); ctx.fillStyle = 'rgba(255,255,255,0.1)'; ctx.fill();
+      ctx.textAlign = 'left'; ctx.font = '700 8px system-ui'; ctx.fillStyle = 'rgba(125,211,252,.8)'; ctx.fillText('XP', ex + ew + 4, ey + 4);
+      ctx.beginPath(); ctx.roundRect(ex, ey, Math.max(2, ew * f), 3, 2); ctx.fillStyle = S.xpShown < mon.xp ? '#7dd3fc' : '#38bdf8'; ctx.fill();
+      const fl = S.xpFlash ? Math.max(0, 1 - (now - S.xpFlash) / 500) : 0;   // blink når nivået går opp
+      if (fl) { ctx.save(); ctx.globalAlpha = fl; ctx.fillStyle = '#e0f2fe'; ctx.beginPath(); ctx.roundRect(x, y, W, H, 12); ctx.fill(); ctx.restore(); }
+    }
     ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(226,232,240,0.75)'; ctx.font = '600 12px system-ui';
-    ctx.fillText(`Lv ${mon.level}`, x + W - 12, y + 20);
+    ctx.fillText(`Lv ${shownLv}`, x + W - 12, y + 20);
     // HP-linje
     const bx = x + 12, by = y + 29, bw = W - 24;
     ctx.beginPath(); ctx.roundRect(bx, by, bw, 6, 3); ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fill();
