@@ -523,3 +523,12 @@ body:has(#panel:not([hidden])) #dialog:not([hidden]) { z-index: 30; }
 .screen canvas.morch-climb { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 9; cursor: pointer; }
 /* Utsiktspunkt: panorama fra benken på de lange rutene */
 .screen canvas.life-view { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 9; cursor: pointer; }
+
+/* ---------- V19 fase 6: navneskilt i dialogboksen ---------- */
+#dialog .dlg-name { position: absolute; top: -17px; left: 16px; padding: 2px 12px 3px; border-radius: 8px 8px 0 0; background: #1f2937; color: #fff;
+  font: 700 14px var(--pixel); letter-spacing: .02em; border: 3px solid #1f2937; border-bottom: 0; box-shadow: inset 0 -3px 0 var(--nc, #fbbf24); animation: tag-in .22s var(--spring) both; }
+#dialog .dlg-name::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 7px; background: var(--nc, #fbbf24); vertical-align: 1px; }
+#dialog.named { border-top-left-radius: 4px; }
+#battle:not([hidden]) ~ #dialog .dlg-name { position: static; display: inline-block; margin: 0 0 4px; border-radius: 6px; border: 0; background: rgba(255,255,255,.1); box-shadow: inset 0 -2px 0 var(--nc, #fbbf24); }
+@keyframes tag-in { from { transform: translateY(8px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #dialog .dlg-name { animation: none; } }
