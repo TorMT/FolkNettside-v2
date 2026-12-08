@@ -1,4 +1,4 @@
-import {legacyReadEndpoint} from "./legacy-read-client.js?v=3624ae5de70324253cc9241c5edabeb465e319c9";
+import {legacyReadEndpoint} from "./legacy-read-client.js?v=6c5581c76d3abeec08e47fda73a72785edb4f527";
 /** Explicit V2-only Brewing endpoint mapping, never fall back to V1 /includes/. */
 const ROOTS={
   brewing:"./includes/brewing/api/",

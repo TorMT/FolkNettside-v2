@@ -1,4 +1,4 @@
-import {escapeHTML} from "./utils.js?v=3624ae5de70324253cc9241c5edabeb465e319c9";
+import {escapeHTML} from "./utils.js?v=6c5581c76d3abeec08e47fda73a72785edb4f527";
 
 /** Render cached spreadsheet output and the original formula without evaluating it. */
 export function spreadsheetCellView({value="",formula=null,hasFormula=false}={}){
