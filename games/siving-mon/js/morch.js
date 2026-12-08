@@ -166,7 +166,7 @@ if (typeof drawTile === 'function') {
 
 // ---------- Spiraltrappen sett ovenfra (2,5D) ----------
 const STAIR = { turns: 1.6, steps: 30, rIn: 0.13, rOut: 0.47 };
-function stairStep(i) { const a = Math.PI / 2 - i * (Math.PI * 2 * STAIR.turns / STAIR.steps); return { a0: a, a1: a - Math.PI * 2 * STAIR.turns / STAIR.steps * 1.04 }; }
+function stairStep(i) { const a = Math.PI / 2 - i * (Math.PI * 2 * STAIR.turns / STAIR.steps); return { a0: a, a1: a - Math.PI * 2 * STAIR.turns / STAIR.steps * 0.74 }; }   // 0,74: åpne opptrinn, du ser gjennom mellom trinnene
 // Første etasje: trappen reiser seg mot taket. Trinnene forskyves oppover etter høyden, så spiralen ser ut til å stige.
 function morchStairTop(ctx, cx, cy, size, t) {
   const R = size * STAIR.rOut, r = size * STAIR.rIn, rise = size * 0.36, sq = 0.62;
@@ -215,15 +215,18 @@ function morchStairWell(ctx, x, y, w, h, t) {
   }
   const N = 48;
   for (let i = 0; i < N; i++) {                                   // nederst først
-    const depth = (N - i) / 16, k = 1 / (1 + depth * .55), a = -Math.PI / 2 - i * Math.PI * 2 / 16, da = Math.PI * 2 / 16 * 1.05;
-    const R = size * .46 * k, r = size * .12 * k, lit = .12 + .88 * Math.pow(k, 3.2), alt = i % 2 ? 1 : .9;
+    const depth = (N - i) / 16, k = 1 / (1 + depth * .55), a = -Math.PI / 2 - i * Math.PI * 2 / 16, da = Math.PI * 2 / 16 * 0.72;   // åpne opptrinn: svingene under synes gjennom
+    const R = size * .46 * k, r = size * .17 * k, lit = .12 + .88 * Math.pow(k, 3.2), alt = i % 2 ? 1 : .9;
     ctx.fillStyle = `rgb(${Math.round(205 * lit * alt)},${Math.round(155 * lit * alt)},${Math.round(105 * lit * alt)})`;
     ctx.beginPath(); ctx.arc(cx, cy, R, a - da, a); ctx.arc(cx, cy, r, a, a - da, true); ctx.fill();
     ctx.strokeStyle = `rgba(40,26,16,${.7 * lit})`; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); ctx.stroke();   // forkant på trinnet
     ctx.strokeStyle = `rgba(186,230,253,${.5 * lit})`; ctx.lineWidth = 2 * k; ctx.beginPath(); ctx.arc(cx, cy, R, a - da, a); ctx.stroke();
   }
-  ctx.fillStyle = '#e7e5e4'; ctx.beginPath(); ctx.arc(cx, cy, size * .12, 0, 7); ctx.fill();
-  ctx.fillStyle = '#a8a29e'; ctx.beginPath(); ctx.arc(cx, cy, size * .07, 0, 7); ctx.fill();
+  // åpen kjerne: et mørkt øye rundt en slank søyle som går helt ned
+  const eye = ctx.createRadialGradient(cx, cy, 0, cx, cy, size * .17); eye.addColorStop(0, 'rgba(0,0,0,0)'); eye.addColorStop(1, 'rgba(0,0,0,.35)');
+  ctx.fillStyle = eye; ctx.beginPath(); ctx.arc(cx, cy, size * .17, 0, 7); ctx.fill();
+  ctx.fillStyle = '#e7e5e4'; ctx.beginPath(); ctx.arc(cx, cy, size * .045, 0, 7); ctx.fill();
+  ctx.fillStyle = '#a8a29e'; ctx.beginPath(); ctx.arc(cx + size * .01, cy + size * .01, size * .03, 0, 7); ctx.fill();
   // lys fra takvinduet over
   const lg = ctx.createRadialGradient(cx, cy, 0, cx, cy, size * .8); lg.addColorStop(0, 'rgba(255,250,230,.18)'); lg.addColorStop(1, 'rgba(255,250,230,0)');
   ctx.fillStyle = lg; ctx.fillRect(x, y, w, h);
@@ -242,6 +245,7 @@ if (typeof drawWorld === 'function') {
     const S = MORCH_STAIR, x = (S.x - camX) * TILE, y = (S.y - camY) * TILE, w = S.w * TILE, h = S.h * TILE, t = performance.now() / 1000;
     if (m.id === 'mts') morchStairTop(ctx, x + w / 2, y + h * .62, w, t);
     else morchStairWell(ctx, x, y, w, h, t);
+    morchStairMark(ctx, (12 - camX) * TILE, (10 - camY) * TILE, m.id === 'mts', t);
     // sollys gjennom glassfasaden i nord: skrå, myke lysflekker på gulvet
     const hr = typeof osloNow === 'function' ? osloNow().hour : 12, day = hr >= 8 && hr < 20;
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = day ? .07 : 0;
@@ -256,6 +260,21 @@ if (typeof drawWorld === 'function') {
     }
     void W; void H;
   };
+}
+
+// Tydelig inngang til trappen: lysende første trinn, pulserende piler og et lite skilt
+function morchStairMark(ctx, px, py, up, t) {
+  const pulse = .5 + .5 * Math.sin(t * 3.2);
+  ctx.save();
+  ctx.fillStyle = `rgba(253,224,71,${.18 + .22 * pulse})`; ctx.fillRect(px + 2, py + 2, TILE - 4, TILE - 4);
+  ctx.strokeStyle = `rgba(253,224,71,${.6 + .4 * pulse})`; ctx.lineWidth = 2; ctx.strokeRect(px + 2.5, py + 2.5, TILE - 5, TILE - 5);
+  ctx.fillStyle = '#fde047';
+  for (let k = 0; k < 2; k++) { const yy = py + (up ? 20 - k * 9 - pulse * 3 : 8 + k * 9 + pulse * 3);
+    ctx.beginPath(); if (up) { ctx.moveTo(px + 9, yy + 5); ctx.lineTo(px + 16, yy - 1); ctx.lineTo(px + 23, yy + 5); } else { ctx.moveTo(px + 9, yy - 5); ctx.lineTo(px + 16, yy + 1); ctx.lineTo(px + 23, yy - 5); } ctx.lineTo(px + 23, yy + (up ? 8 : -8)); ctx.lineTo(px + 16, yy + (up ? 2 : -2)); ctx.lineTo(px + 9, yy + (up ? 8 : -8)); ctx.fill(); }
+  const label = up ? '▲ Trapp opp' : '▼ Trapp ned';
+  ctx.font = '700 11px "Pixelify Sans", system-ui'; const w = ctx.measureText(label).width + 12, lx = px + TILE / 2 - w / 2, ly = py + TILE + 6;
+  ctx.fillStyle = 'rgba(15,23,42,.85)'; ctx.fillRect(lx, ly, w, 16); ctx.fillStyle = '#fde68a'; ctx.textAlign = 'center'; ctx.fillText(label, px + TILE / 2, ly + 12);
+  ctx.restore();
 }
 
 // ---------- 3D-scenen i trappen ----------
@@ -277,7 +296,7 @@ async function morchClimb(up) {
   const dur = up ? 6400 : 3200, t0 = performance.now();
   let skip = false; const onKey = e => { if (['Enter', 'Escape', ' ', 'z', 'x'].includes(e.key)) skip = true; };
   addEventListener('keydown', onKey); cv.addEventListener('pointerdown', () => { skip = true; });
-  let lastStep = -1;
+  let lastStep = -1, lastFloor = 0, floorPop = 0;
   const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
   try {
     await new Promise(res => {
@@ -317,15 +336,15 @@ async function morchClimb(up) {
           quad([polar(a0, 0.01, -0.002), polar(a0, WALL_R, -0.002), polar(a1, WALL_R, -0.002), polar(a1, 0.01, -0.002)], k % 2 ? '#c9a27a' : '#bf9670', null); }
         // trappen
         for (let i = 0; i < N; i++) {
-          const a0 = -i * dA, a1 = a0 - dA * 1.02, y = (i + 1) * rise, bright = .7 + .3 * (i / N);
+          const a0 = -i * dA, a1 = a0 - dA * 0.78, a2 = a0 - dA * 1.02, y = (i + 1) * rise, bright = .7 + .3 * (i / N);   // trinnet dekker 78 %: åpne opptrinn
           const wood = `rgb(${Math.round(212 * bright)},${Math.round(163 * bright)},${Math.round(112 * bright)})`, woodD = `rgb(${Math.round(120 * bright)},${Math.round(84 * bright)},${Math.round(54 * bright)})`;
           quad([polar(a0, rIn, y), polar(a0, rOut, y), polar(a1, rOut, y), polar(a1, rIn, y)], wood, 'rgba(90,60,40,.35)', 1);
-          quad([polar(a0, rIn, y - thick), polar(a0, rOut, y - thick), polar(a0, rOut, y), polar(a0, rIn, y)], woodD, null);                 // opptrinn
-          quad([polar(a0, rOut, y - thick * 2.5), polar(a1, rOut, y - thick * 2.5), polar(a1, rOut, y), polar(a0, rOut, y)], '#f5f5f4', null);   // vange
-          quad([polar(a0, rOut, y), polar(a1, rOut, y + rise), polar(a1, rOut, y + rise + .62), polar(a0, rOut, y + .62)], 'rgba(186,230,253,.16)', null);
-          quad([polar(a0, rOut + .01, y + .62), polar(a1, rOut + .01, y + rise + .62), polar(a1, rOut + .01, y + rise + .66), polar(a0, rOut + .01, y + .66)], '#94a3b8', null);   // håndløper
+          quad([polar(a0, rIn, y - thick), polar(a0, rOut, y - thick), polar(a0, rOut, y), polar(a0, rIn, y)], woodD, null);                 // trinnets forkant (tykkelse), ingen tett opptrinn
+          quad([polar(a0, rOut, y - thick * 1.4), polar(a2, rOut, y + rise - thick * 1.4), polar(a2, rOut, y + rise - thick * .4), polar(a0, rOut, y - thick * .4)], '#f5f5f4', null);   // slank vange som stiger med trappa
+          quad([polar(a0, rOut, y), polar(a2, rOut, y + rise), polar(a2, rOut, y + rise + .62), polar(a0, rOut, y + .62)], 'rgba(186,230,253,.12)', null);
+          quad([polar(a0, rOut + .01, y + .62), polar(a2, rOut + .01, y + rise + .62), polar(a2, rOut + .01, y + rise + .66), polar(a0, rOut + .01, y + .66)], '#94a3b8', null);   // håndløper
           // sentersøylen i biter, så den sorteres riktig mot trinnene
-          quad([polar(a0, rIn * .6, y - rise), polar(a1, rIn * .6, y - rise), polar(a1, rIn * .6, y), polar(a0, rIn * .6, y)], Math.cos(a0 - yaw) > 0 ? '#fafaf9' : '#d6d3d1', null);
+          quad([polar(a0, rIn * .35, y - rise), polar(a2, rIn * .35, y - rise), polar(a2, rIn * .35, y), polar(a0, rIn * .35, y)], Math.cos(a0 - yaw) > 0 ? '#fafaf9' : '#d6d3d1', null);
         }
         // pendellamper som henger ned i lysgården
         for (let k = 0; k < 6; k++) { const a = k * 1.05 + 0.4, y = FLOORS * floorH - 0.6 - (k % 3) * .9, p = P(...polar(a, 2.0, y)), q = P(...polar(a, 2.0, FLOORS * floorH + 1));
@@ -358,7 +377,11 @@ async function morchClimb(up) {
         const bar = H * .09 * Math.min(1, T * 6, (1 - T) * 8 + .0001);
         c.fillStyle = '#000'; c.fillRect(0, 0, W, bar); c.fillRect(0, H - bar, W, bar);
         const v = c.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H * .9); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.45)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
-        const floorNow = Math.min(FLOORS, Math.floor(s / STEPS_PER_TURN + .15)) + 1;
+        const feet = yP + rise, floorNow = Math.max(1, Math.min(FLOORS + 1, Math.floor((feet + rise * .5) / floorH) + 1));   // etasje = hvilket dekke føttene er over
+        if (floorNow !== lastFloor) { if (lastFloor) floorPop = now; lastFloor = floorNow; }
+        if (floorPop && now - floorPop < 900) { const k = (now - floorPop) / 900, a = k < .15 ? k / .15 : 1 - Math.max(0, (k - .6) / .4);
+          c.save(); c.globalAlpha = a; c.textAlign = 'center'; c.font = `700 ${Math.round(40 * dpr * (1 + (1 - Math.min(1, k * 5)) * .3))}px "Pixelify Sans", system-ui`;
+          c.lineWidth = 7 * dpr; c.strokeStyle = 'rgba(15,23,42,.75)'; c.strokeText(`${floorNow}. ETASJE`, W / 2, H * .42); c.fillStyle = '#fde68a'; c.fillText(`${floorNow}. ETASJE`, W / 2, H * .42); c.restore(); }
         c.font = `700 ${Math.round(22 * dpr)}px "Pixelify Sans", system-ui`; c.textAlign = 'left'; c.fillStyle = 'rgba(255,255,255,.85)';
         c.fillText(`${floorNow}. ETASJE`, 24 * dpr, H - bar - 18 * dpr);
         if (up && T > .8) { const k = Math.min(1, (T - .8) / .12); c.globalAlpha = k; c.textAlign = 'center'; c.font = `700 ${Math.round(30 * dpr)}px "Pixelify Sans", system-ui`;

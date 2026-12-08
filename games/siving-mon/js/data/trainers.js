@@ -8,7 +8,7 @@
 // talk (hendelse når man snakker med en slått trener), optional (kampen kan avslås).
 const TRAINERS = {
   // ---------- Rival (dialog: rival_*) ----------
-  rival_prolog:   { name: '@rival', team: [['@rival', 5]], tutorial: true, money: 200 },
+  rival_prolog:   { name: '@rival', team: [['@rival', 6]], money: 200 },   // ekte kamp utenfor Mørchs hus: tap = RAPIDO
   rival_hc:       { name: '@rival', team: [['Krillo', 18], ['Humlebobl', 19], ['@rival', 22]], tutorial: true },
   rival_berg:     { name: '@rival', team: [['Krillmaster', 38], ['Bryggmester', 38], ['Bjørkis', 39], ['@rival', 42]], tutorial: true },
   rival_nabla:    { name: '@rival', team: [['Krillmaster', 47], ['Bryggmester', 47], ['Bjørkemor', 48], ['Superkondis', 48], ['@rival', 51]], tutorial: true },

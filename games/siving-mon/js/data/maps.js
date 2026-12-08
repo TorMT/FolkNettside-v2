@@ -85,6 +85,7 @@ defineMap(OW, {
     m.fill(66, 26, 22, 3, 's');                                                  // stranda
     m.building(67, 14, 5, 3, 'Skipslogen', { key: 'skipslogen', to: 'skipslogen', at: 'entry' });
     m.building(73, 13, 9, 4, 'Professor Mørchs hus', { key: 'mts', to: 'mts', at: 'entry' });
+    for (const [ex, ey] of [[76, 17], [78, 17], [76, 18], [77, 18], [78, 18]]) m.event(ex, ey, { id: 'rival_ute' });   // rivalen kommer løpende når du går ut
     rapidoDoor(m, 83, 14, 'mannhullet');
     m.building(67, 20, 5, 3, 'Studenthybel', { key: 'hybel', to: 'hybel', at: 'entry' });
     kioskDoor(m, 73, 20, 'mannhullet');

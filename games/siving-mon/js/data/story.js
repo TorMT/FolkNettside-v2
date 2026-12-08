@@ -90,19 +90,17 @@ E.havbasseng_hendelse = async G => {
   game.addMon(mon, true); s.stats.catches--;
   await G.say(`Du fikk ${pick}!`);
   await G.scene(SCENES.prolog_tutorial);
-  // Opplæringskamp mot monsteret som rømte. Tap = nytt forsøk uten straff.
+  // Opplæringskamp mot monsteret som rømte. Den er laget for å vinnes: Krillo er nivå 2 og slår svakt (tutorialWeak,
+  // se js/battle.js). Tap = nytt forsøk uten straff.
   while (true) {
-    const r = await runBattle({ team: [createMon(ID.Krillo, 3)], trainerName: 'Det rømte monsteret', tutorial: true });
+    const runaway = createMon(ID.Krillo, 2); runaway.tutorialWeak = 0.3;
+    const r = await runBattle({ team: [runaway], trainerName: 'Det rømte monsteret', tutorial: true });
     G.heal();
     if (r === 'win') break;
     await G.scene(SCENES.prolog_tutorial_retry);
   }
   await G.scene(SCENES.prolog_after);
   G.set('starter_chosen');
-  await G.scene(SCENES.prolog_rival);
-  await G.battle('rival_prolog', { quiet: true });
-  await G.scene(G.beaten('rival_prolog') ? D.rival_prolog.win : D.rival_prolog.loss);
-  await G.scene(D.rival_prolog.after);
   G.heal();
   for (const [k, n] of Object.entries(START_BAG)) G.give(k, n);
   if (!s.money) s.money = START_MONEY;
@@ -113,6 +111,31 @@ E.havbasseng_hendelse = async G => {
   const a = getMap(OW).anchors.rapido_mannhullet;
   if (a) s.respawn = { map: OW, x: a.x, y: a.y };
   game.autosave();
+};
+
+// Rivalen kommer løpende når du går ut av Professor Mørchs hus etter å ha fått starteren. Det er en ekte kamp:
+// taper du (det gjør de fleste), våkner du på RAPIDO i Mannhullet.
+E.rival_ute = async G => {
+  if (!G.flag('starter_chosen') || G.flag('rival_ute_done')) return;
+  G.set('rival_ute_done');
+  const s = S_(), m = curMap(), key = 'rival_runner';
+  const rival = { x: s.x, y: Math.min(m.h - 2, s.y + 5), type: 'npc', dir: 'up', color: '#dc2626', still: true };
+  m.objects[key] = rival;
+  try {
+    Sound.sfx('alert');
+    for (let k = 0; k < 4 && rival.y > s.y + 1; k++) { rival.y--; await new Promise(r => setTimeout(r, 140)); }   // løper opp til deg (tegnes fra o.x/o.y)
+    s.dir = 'down';
+    await G.scene([['{rival}', 'Vent! {player}! Ikke gå før vi har testet dem.']]);
+    await G.scene(SCENES.prolog_rival);
+    const a = getMap(OW).anchors.rapido_mannhullet;
+    if (a) s.respawn = { map: OW, x: a.x, y: a.y };
+    await G.battle('rival_prolog', { quiet: true });
+    await G.scene(G.beaten('rival_prolog') ? D.rival_prolog.win : D.rival_prolog.loss);
+    await G.scene(D.rival_prolog.after);
+  } finally {
+    delete m.objects[key];
+    game.autosave();
+  }
 };
 
 E.professor = async G => {

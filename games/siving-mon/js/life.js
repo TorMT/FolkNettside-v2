@@ -79,16 +79,19 @@ function drawLife(ctx, m, player, now) {
   // fugleflokk: kommer innimellom på dagtid, flyr med vinden (vestfra) og kaster skygge på bakken
   if (!night && now > LIFE.nextFlock) {
     LIFE.nextFlock = now + 14000 + Math.random() * 16000;
-    const n = 3 + Math.floor(Math.random() * 4), y0 = 40 + Math.random() * (H - 160), v = 70 + Math.random() * 40;
-    for (let i = 0; i < n; i++) LIFE.birds.push({ x: -30 - i * 18 - Math.abs(i - n / 2) * 6, y: y0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 12, v, ph: Math.random() * 6 });
+    // fuglene lever i verdenskoordinater (piksler i kartet), så de ligger fast i verden når du går
+    const n = 3 + Math.floor(Math.random() * 4), y0 = camY * TILE + 40 + Math.random() * (H - 160), x0 = camX * TILE - 30, v = 70 + Math.random() * 40;
+    for (let i = 0; i < n; i++) LIFE.birds.push({ x: x0 - i * 18 - Math.abs(i - n / 2) * 6, y: y0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 12, v, ph: Math.random() * 6, map: m.id });
   }
   ctx.save();
+  LIFE.birds = LIFE.birds.filter(b => b.map === m.id);
+  const ox = camX * TILE, oy = camY * TILE;
   for (const b of LIFE.birds) { b.x += b.v * dt; b.y += Math.sin(t * 1.5 + b.ph) * 6 * dt;
-    ctx.fillStyle = 'rgba(0,0,0,.13)'; ctx.beginPath(); ctx.ellipse(b.x + 40, b.y + 70, 5, 2, 0, 0, 7); ctx.fill(); }
+    ctx.fillStyle = 'rgba(0,0,0,.13)'; ctx.beginPath(); ctx.ellipse(b.x - ox + 40, b.y - oy + 70, 5, 2, 0, 0, 7); ctx.fill(); }
   ctx.strokeStyle = '#1f2937'; ctx.lineWidth = 2; ctx.lineCap = 'round';
-  for (const b of LIFE.birds) { const f = Math.sin(t * 9 + b.ph) * 4;
-    ctx.beginPath(); ctx.moveTo(b.x - 6, b.y - f); ctx.lineTo(b.x, b.y); ctx.lineTo(b.x + 6, b.y - f); ctx.stroke(); }
-  LIFE.birds = LIFE.birds.filter(b => b.x < W + 60);
+  for (const b of LIFE.birds) { const f = Math.sin(t * 9 + b.ph) * 4, X = b.x - ox, Y = b.y - oy;
+    ctx.beginPath(); ctx.moveTo(X - 6, Y - f); ctx.lineTo(X, Y); ctx.lineTo(X + 6, Y - f); ctx.stroke(); }
+  LIFE.birds = LIFE.birds.filter(b => b.x - ox < W + 60 && b.x - ox > -W && Math.abs(b.y - oy - H / 2) < H * 1.5);   // forsvinner når de er langt utenfor bildet
   // sommerfugler (dag) og ildfluer (natt) over høyt gress
   const want = night ? 12 : 6;
   if (LIFE.grass.length && LIFE.flies.length < want && Math.random() < .05) {
