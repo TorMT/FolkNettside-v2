@@ -437,7 +437,7 @@ interior('mts', 'Professor Mørchs hus', 'mannhullet', [
   m.npc(6, 3, { talk: 'morch_student', dir: 'up', color: '#7c3aed' });
   m.npc(19, 5, { talk: 'morch_lesesal', dir: 'right', color: '#b45309' });
 } });
-interior('mts_top', 'Professor Mørchs hus – 4. etasje', 'mannhullet', [
+interior('mts_top', 'Professor Mørchs hus – 3. etasje', 'mannhullet', [
   '#########################',
   '#AAAAAAAAAAAAAAAAAAAAAAA#',
   '#.......................#',

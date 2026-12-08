@@ -73,7 +73,7 @@ test("Sprites fase 4: nye startere og legender, plattformer på bakken, svevende
 test("Professor Mørchs hus: spiraltrapp med 3D-scene, Sverre Steen velger starter og ber om modellskipet", () => {
   const maps = G("js/data/maps.js"), story = G("js/data/story.js"), dlg = G("js/data/dialogue.js"), mo = G("js/morch.js");
   assert.match(maps, /m\.building\(73, 13, 9, 4, 'Professor Mørchs hus'/);
-  assert.match(maps, /interior\('mts_top', 'Professor Mørchs hus – 4\. etasje'/);
+  assert.match(maps, /interior\('mts_top', 'Professor Mørchs hus – 3\. etasje'/);
   assert.match(maps, /to: 'mts_top', at: 'trapp', dir: 'down', event: 'morch_opp'/);
   assert.match(maps, /to: 'mts', at: 'trapp', dir: 'down', event: 'morch_ned'/);
   assert.match(story, /await morchClimb\(true\)/);

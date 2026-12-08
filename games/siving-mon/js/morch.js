@@ -1,5 +1,5 @@
 // Professor Mørchs hus (Tyholt): fasaden i byen, atriet inne og den store spiraltrappen.
-// - Fasaden (fem etasjer i tre og glass, med trappen synlig bak glasset) lages som de andre generte fasadene (genFacade).
+// - Fasaden (tre etasjer i tre og glass, med trappen synlig bak glasset) lages som de andre generte fasadene (genFacade).
 // - Innvendig tegner MORCH_TILE gulv, glassvegger, bokhyller, lesebord osv. for kartene «mts» og «mts_top».
 // - Trappen tegnes oppå i 2,5D (morchStairTop / morchStairWell). Går du inn i den, spiller morchClimb en 3D-scene der
 //   kameraet sirkler rundt trappen mens du klatrer mot lyset, omtrent som oppgangen til ligaen i Pokémon Black/White.
@@ -17,7 +17,7 @@ if (typeof genFacade === 'function') {
     const roofH = 54, W = w * 16, H = h * 16 + roofH;
     const cv = document.createElement('canvas'); cv.width = W + 2; cv.height = H + 2;
     const c = cv.getContext('2d'), R = (x, y, ww, hh, col) => { c.fillStyle = col; c.fillRect(x + 1, y + 1, ww, hh); };
-    const floors = 5, gH = 20, fH = Math.floor((H - gH - 6) / (floors - 1));
+    const floors = 3, gH = 20, fH = Math.floor((H - gH - 6) / (floors - 1));
     const atX = Math.floor(W / 2) - 22, atW = 44;                 // glassatriet midt på, der trappen synes
     // skygge og grunnflate
     R(2, H - 2, W - 2, 2, 'rgba(0,0,0,.25)');
@@ -286,14 +286,14 @@ async function morchClimb(up) {
   const cv = document.createElement('canvas'), dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = Math.round(r0.width * dpr); cv.height = Math.round(r0.height * dpr); cv.className = 'morch-climb'; screen.append(cv);
   const c = cv.getContext('2d'), W = cv.width, H = cv.height, F = H * 1.05;
-  const STEPS_PER_TURN = 16, FLOORS = 3, N = STEPS_PER_TURN * FLOORS, rise = 0.19, rIn = 0.32, rOut = 1.55, thick = 0.07;
+  const STEPS_PER_TURN = 16, FLOORS = 2, N = STEPS_PER_TURN * FLOORS, rise = 0.19, rIn = 0.32, rOut = 1.55, thick = 0.07;
   const dA = Math.PI * 2 / STEPS_PER_TURN, floorH = STEPS_PER_TURN * rise;
   const hour = typeof osloNow === 'function' ? osloNow().hour : 12, night = hour >= 21 || hour < 6, dusk = !night && (hour >= 17 || hour < 8);
   const sky = night ? ['#0b1026', '#1e1b4b'] : dusk ? ['#fb923c', '#7c3aed'] : ['#bfe3ff', '#7cc0ee'];
   // spilleren som et lite bilde (samme figur som i verden)
   const me = document.createElement('canvas'); me.width = 64; me.height = 72; const mc = me.getContext('2d'); mc.imageSmoothingEnabled = false;
   const sheet = (typeof SKINS !== 'undefined' && game.save.skinId && SKINS[game.save.skinId]?.sprite) || 'spiller_01';
-  const dur = up ? 6400 : 3200, t0 = performance.now();
+  const dur = up ? 5400 : 2800, t0 = performance.now();
   let skip = false; const onKey = e => { if (['Enter', 'Escape', ' ', 'z', 'x'].includes(e.key)) skip = true; };
   addEventListener('keydown', onKey); cv.addEventListener('pointerdown', () => { skip = true; });
   let lastStep = -1, lastFloor = 0, floorPop = 0;

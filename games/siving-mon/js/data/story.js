@@ -158,10 +158,10 @@ E.lang_utsikt = async G => {
   game.autosave();
 };
 // Folk i Professor Mørchs hus
-E.morch_resepsjon = async G => G.scene([['Servicesenteret', G.flag('starter_chosen') ? 'Velkommen tilbake! Lesesalen er åpen, og trappen går fortsatt bare én vei av gangen.' : 'Velkommen til Professor Mørchs hus! Sverre Steen venter på deg i fjerde etasje. Bare gå opp trappen.']]);
+E.morch_resepsjon = async G => G.scene([['Servicesenteret', G.flag('starter_chosen') ? 'Velkommen tilbake! Lesesalen er åpen, og trappen går fortsatt bare én vei av gangen.' : 'Velkommen til Professor Mørchs hus! Sverre Steen venter på deg i tredje etasje. Bare gå opp trappen.']]);
 E.morch_student = async G => G.scene([['Masterstudent', 'Jeg skulle bare låne én bok om sjøbelastninger. Det var for tre timer siden.'], ['Masterstudent', 'Faltinsen skriver så bra at man glemmer tiden.']]);
 E.morch_lesesal = async G => G.scene([['Lesesalvakt', 'Lesesalen er stille sone. Siving-Mon-kamper tas ute på plassen, takk.']]);
-E.morch_skjerm = async G => G.scene([['Infoskjerm', 'PROFESSOR MØRCHS HUS. Oppkalt etter Hans R. Mørch, skipsmodelltankens far og Norges yngste professor (1913).'], ['Infoskjerm', 'Bibliotek, lesesal og servicesenter i 1. etasje. Marin hydrodynamikk i 4. etasje. Tankhodet nås via kulverten.']]);
+E.morch_skjerm = async G => G.scene([['Infoskjerm', 'PROFESSOR MØRCHS HUS. Oppkalt etter Hans R. Mørch, skipsmodelltankens far og Norges yngste professor (1913).'], ['Infoskjerm', 'Bibliotek, lesesal og servicesenter i 1. etasje. Marin hydrodynamikk i 3. etasje. Tankhodet nås via kulverten.']]);
 E.morch_labassistent = async G => G.scene([['Labassistent', G.flag('starter_chosen') ? 'Modelltanken er tett igjen. Tror jeg. Ikke stå for nærme.' : 'Ikke bry deg om vannet på gulvet. Det er bare litt bølgeoverføring.']]);
 E.mh_fadder = async G => { await G.scene(D.mh_fadder.repeat); await G.scene([['Fadder', nextGoal()]]); };
 
