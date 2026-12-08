@@ -51,6 +51,9 @@ const BFX = {
     return (16 + (this.reduced ? 0 : Math.sin(t / 420) * 3)) * scale / 2.5; },
   hoverShadow(ctx, pos, lift) { const k = Math.max(.45, 1 - lift / 60); ctx.save(); ctx.fillStyle = `rgba(0,0,0,${.28 * k})`;
     ctx.beginPath(); ctx.ellipse(pos.x, pos.y - 2, 26 * pos.s / 2.5 * k, 6 * pos.s / 2.5 * k, 0, 0, 7); ctx.fill(); ctx.restore(); },
+  levelUp(pos) { if (this.reduced) return; this.nums.push({ x: pos.x, y: pos.y - 100, text: 'NIVÅ OPP!', tag: '', t: 0, big: true, col: '#7dd3fc' });
+    for (let i = 0; i < 18; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * 2.2, v = 120 + Math.random() * 160;
+      this.parts.push({ x: pos.x, y: pos.y - 40, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: .7, t: 0, c: i % 2 ? '#7dd3fc' : '#fff', s: 3, g: 200 }); } },
   heal(pos, amount) { if (amount > 0) this.nums.push({ x: pos.x, y: pos.y - 92, text: `+${amount}`, tag: '', t: 0, heal: true }); },
   begin(ctx, now) {
     const dt = Math.min(.05, this.last ? (now - this.last) / 1000 : 0); this.last = now; this.dt = dt;
@@ -100,7 +103,7 @@ const BFX = {
       const size = Math.round((n.big ? 34 : n.weak ? 20 : 26) * pop);
       ctx.font = `700 ${size}px "Pixelify Sans", system-ui`;
       ctx.lineWidth = 5; ctx.strokeStyle = '#0b1117'; ctx.strokeText(n.text, n.x, y);
-      ctx.fillStyle = n.heal ? '#4ade80' : n.big ? '#fde047' : n.weak ? '#cbd5e1' : '#fff'; ctx.fillText(n.text, n.x, y);
+      ctx.fillStyle = n.col || (n.heal ? '#4ade80' : n.big ? '#fde047' : n.weak ? '#cbd5e1' : '#fff'); ctx.fillText(n.text, n.x, y);
       if (n.tag) { ctx.font = `700 ${n.big ? 15 : 12}px "Pixelify Sans", system-ui`; ctx.lineWidth = 4; ctx.strokeText(n.tag, n.x, y - size + 4);
         ctx.fillStyle = n.big ? '#fb923c' : '#94a3b8'; ctx.fillText(n.tag, n.x, y - size + 4); }
     }

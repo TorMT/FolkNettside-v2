@@ -1,5 +1,5 @@
-import {validateHydroGeometry,validateHydroModel} from "./hull-surface-validator.js?v=6c5581c76d3abeec08e47fda73a72785edb4f527";
-import {inspectMeshIntersections} from "./mesh-intersections.js?v=6c5581c76d3abeec08e47fda73a72785edb4f527";
+import {validateHydroGeometry,validateHydroModel} from "./hull-surface-validator.js?v=aa50d2f63b98e47dac34e470e525d3038aae589e";
+import {inspectMeshIntersections} from "./mesh-intersections.js?v=aa50d2f63b98e47dac34e470e525d3038aae589e";
 
 // Conservative, reversible repairs that never move vertices, alter source
 // transforms, or relax the hydro safety gate:
