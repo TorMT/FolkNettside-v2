@@ -262,7 +262,7 @@ function tileImg(ctx, name, px, py) {
   if (i.naturalWidth > 16 && i.naturalWidth === i.naturalHeight) { ctx.drawImage(i, px, py, TILE, TILE); return true; } // 32×32-objekt: én rute
   ctx.drawImage(i, 0, 0, 16, 16, px, py, TILE, TILE); return true;
 }
-function groundFor(m) { return m.id === 'trondheim' ? 'grass' : m.dark ? 'rock_floor' : 'floor_stone'; }
+function groundFor(m) { return m.id === 'trondheim' || m.outdoor ? 'grass' : m.dark ? 'rock_floor' : 'floor_stone'; }
 
 let DRAW_MAP = null;
 const regionAtXY = (x, y) => (typeof OW_REGIONS !== 'undefined' ? (OW_REGIONS.find(([n, rx, ry, w, h]) => !n.startsWith('rute_') && x >= rx && y >= ry && x < rx + w && y < ry + h) || [])[0] : null);
@@ -276,7 +276,7 @@ function drawWorld(ctx, m, player) {
   const camX = m.w <= VIEW_W ? -Math.floor((VIEW_W - m.w) / 2) : Math.max(0, Math.min(m.w - VIEW_W, fx - Math.floor(VIEW_W / 2)));
   const camY = m.h <= VIEW_H ? -Math.floor((VIEW_H - m.h) / 2) : Math.max(0, Math.min(m.h - VIEW_H, fy - Math.floor(VIEW_H / 2)));
   const t = performance.now() / 1000, ms = mapState(m.id), ground = groundFor(m);
-  const cx0 = Math.floor(camX), cy0 = Math.floor(camY), outdoor = m.id === 'trondheim' && typeof drawTerrain === 'function';
+  const cx0 = Math.floor(camX), cy0 = Math.floor(camY), outdoor = (m.id === 'trondheim' || m.outdoor) && typeof drawTerrain === 'function';
   for (let y = -1; y <= VIEW_H + 1; y++) for (let x = -1; x <= VIEW_W + 1; x++) {
     const mx = x + cx0, my = y + cy0;
     if (mx < 0 || my < 0 || mx >= m.w || my >= m.h) continue;
@@ -367,7 +367,7 @@ function drawWorld(ctx, m, player) {
     ctx.fillStyle = '#1f2937'; ctx.fillText(l.text, lx, ly + 1);
     ctx.globalAlpha = 1;
   }
-  if (m.id === 'trondheim' && typeof ambience === 'function') ambience(ctx, m, camX, camY, W, H, t);
+  if ((m.id === 'trondheim' || m.outdoor) && typeof ambience === 'function') ambience(ctx, m, camX, camY, W, H, t);
   if (m.dark) {
     const lit = WORLD_STATE.abilities.has('lys');
     const nv = typeof V9SYS !== 'undefined' ? V9SYS.lightBonus() : 0;   // V9 Nattesyn: større lysradius, ingen Lys-port
