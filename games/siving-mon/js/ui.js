@@ -22,26 +22,34 @@ const UI = {
     return new Promise(resolve => {
       const box = this.el(), wasOpen = this.keepOpen();
       box.innerHTML = '';
+      // V19 fase 6: «Navn: «replikk»» får et navneskilt over boksen og en egen stemme (js/voice.js)
+      const said = /^([^:«»\n]{1,40}): «([\s\S]*)»$/.exec(String(text)), speaker = said ? said[1] : null;
+      if (said) {
+        text = said[2];
+        const tag = document.createElement('div'); tag.className = 'dlg-name'; tag.textContent = speaker;
+        if (typeof Voice !== 'undefined') tag.style.setProperty('--nc', Voice.color(speaker));
+        box.append(tag);
+      }
       const p = document.createElement('div'); p.className = 'dlg-text';
       const more = document.createElement('span'); more.className = 'dlg-more'; more.textContent = '▼'; more.hidden = true;
       const chars = [...String(text)];
       const spans = chars.map(c => { const sp = document.createElement('span'); sp.textContent = c; return sp; });
       p.append(...spans);
-      box.append(p, more); box.hidden = false; box.classList.remove('status'); box.classList.toggle('stay', wasOpen);
+      box.append(p, more); box.hidden = false; box.classList.remove('status'); box.classList.toggle('stay', wasOpen); box.classList.toggle('named', !!said);
       const cps = { sakte: 28, normal: 55, rask: 120, straks: 0 }[(typeof Settings !== 'undefined' && Settings.cfg.text) || 'normal'] ?? 55;
       // tidspunktet hver bokstav skal vises (ms), med pauser etter tegnsetting
       let acc = 0;
       const at = chars.map((c, i) => { const t = acc; acc += 1000 / (cps || 1) * ('.!?'.includes(c) ? 7 : ',;:'.includes(c) ? 3 : c === '\n' ? 5 : 1); return t; });
       let shown = 0, raf = 0;
       const t0 = performance.now();
-      const reveal = n => { for (; shown < n; shown++) spans[shown].className = 'on'; more.hidden = shown < chars.length; };
-      if (!cps) { p.classList.add('all'); reveal(chars.length); }
+      const reveal = (n, quiet) => { for (; shown < n; shown++) { spans[shown].className = 'on'; if (!quiet && typeof Voice !== 'undefined') Voice.letter(speaker, chars[shown]); } more.hidden = shown < chars.length; };
+      if (!cps) { p.classList.add('all'); reveal(chars.length, true); }
       else {
         const tick = now => { let n = shown; while (n < chars.length && at[n] <= now - t0) n++; reveal(n); if (shown < chars.length) raf = requestAnimationFrame(tick); };
         raf = requestAnimationFrame(tick);
       }
       const done = () => {
-        if (shown < chars.length) { cancelAnimationFrame(raf); p.classList.add('all'); reveal(chars.length); return; }   // første trykk: vis resten
+        if (shown < chars.length) { cancelAnimationFrame(raf); p.classList.add('all'); reveal(chars.length, true); return; }   // første trykk: vis resten (uten en byge av pip)
         box.onclick = null; this.active = null; this.hideSoon(); resolve();
       };
       box.onclick = done;

@@ -72,7 +72,7 @@ async function equipHeldPanel(mon) {
 const SETTINGS_KEY = 'sivingmon-settings';
 const Settings = {
   cfg: (() => {
-    const base = { music: 0.35, sfx: 0.6, muted: false, text: 'normal', autoRun: false, battleSpeed: 1, questHints: 'normal', speciesNames: 'ny', xpShare: true };
+    const base = { music: 0.35, sfx: 0.6, muted: false, text: 'normal', autoRun: false, battleSpeed: 1, questHints: 'normal', speciesNames: 'ny', xpShare: true, voice: true, amb: 0.5 };
     try { return { ...base, ...JSON.parse(localStorage.getItem('sivingmon-audio') || '{}'), ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; } catch (e) { return base; }
   })(),
   set(k, v) {
@@ -156,6 +156,8 @@ function settingsPanel() {
       <label class="check"><input type="checkbox" ${c.muted ? 'checked' : ''} data-b="muted"> Slå av all lyd</label>
       <label class="slider">Musikk <input type="range" min="0" max="1" step="0.05" value="${c.music}" data-n="music"></label>
       <label class="slider">Effekter og monsterlyder <input type="range" min="0" max="1" step="0.05" value="${c.sfx}" data-n="sfx"></label>
+      <label class="slider">Omgivelser (vind, regn, fugler) <input type="range" min="0" max="1" step="0.05" value="${c.amb ?? 0.5}" data-n="amb"></label>
+      <label class="check"><input type="checkbox" ${c.voice !== false ? 'checked' : ''} data-b="voice"> Snakkelyd når folk snakker</label>
       <h3>Spill</h3>
       <div class="row seg">Tekstfart: ${['sakte', 'normal', 'rask', 'straks'].map(v => `<button data-text="${v}" class="${c.text === v ? 'sel' : ''}">${v[0].toUpperCase() + v.slice(1)}</button>`).join('')}</div>
       <label class="check"><input type="checkbox" ${c.autoRun ? 'checked' : ''} data-b="autoRun"> Løp alltid (hold Shift/B for å gå)</label>

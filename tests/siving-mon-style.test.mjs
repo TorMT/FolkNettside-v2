@@ -111,3 +111,16 @@ test("Liv i verden: porter på rutene, utsiktspunkt med hvile, dyreliv, folk ser
   assert.match(story, /E\.lang_utsikt = async G =>/);
   assert.match(G("index.html"), /js\/wind\.js"><\/script>\n<script src="js\/life\.js/);
 });
+
+test("Dialog og lyd: navneskilt, stemme per person, omgivelseslyd og innstillinger", () => {
+  const ui = G("js/ui.js"), v = G("js/voice.js"), ex = G("js/extras.js");
+  assert.match(ui, /tag\.className = 'dlg-name'/);
+  assert.match(ui, /Voice\.letter\(speaker, chars\[shown\]\)/);
+  assert.match(ui, /reveal\(chars\.length, true\); return; \}/);   // å hoppe over teksten gir ikke en byge av pip
+  assert.match(v, /'Sverre Steen': \{ f: 150/);
+  assert.match(v, /function|letter\(name, ch\)/);
+  assert.match(v, /set\(this\.nodes\.rain\.g, outdoor && wet/);
+  assert.match(ex, /voice: true, amb: 0\.5 \}/);
+  assert.match(ex, /data-n="amb"/); assert.match(ex, /data-b="voice"/);
+  assert.match(G("index.html"), /js\/life\.js"><\/script>\n<script src="js\/voice\.js/);
+});
