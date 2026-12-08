@@ -58,25 +58,31 @@ if (typeof drawObject === 'function') {
 
 // Løv i vindkastene: blåser inn fra venstre over utendørskartet når kastet er sterkt
 function windLeaves(ctx, m, player, now) {
+  // Løvet lever i verdenskoordinater (piksler i kartet), så det ligger fast i verden når du går.
   const W = VIEW_W * TILE, H = VIEW_H * TILE, dt = Math.min(0.05, WIND.last ? (now - WIND.last) / 1000 : 0); WIND.last = now;
   const outdoor = m && (m.id === 'trondheim' || m.outdoor);
   if (!WIND.on || !outdoor) { WIND.leaves.length = 0; return; }
+  const fx = player.x + (player.ox || 0) / TILE, fy = player.y + (player.oy || 0) / TILE;
+  const camX = m.w <= VIEW_W ? -Math.floor((VIEW_W - m.w) / 2) : Math.max(0, Math.min(m.w - VIEW_W, fx - Math.floor(VIEW_W / 2)));
+  const camY = m.h <= VIEW_H ? -Math.floor((VIEW_H - m.h) / 2) : Math.max(0, Math.min(m.h - VIEW_H, fy - Math.floor(VIEW_H / 2)));
+  const ox = camX * TILE, oy = camY * TILE;
+  WIND.leaves = WIND.leaves.filter(l => l.map === m.id);
   const g = windAt(player.x, player.y), th = typeof themeAt === 'function' ? themeAt(m, player.x, player.y) : null;
   const winter = th && th.snow;
   if (g > 0.55 && WIND.leaves.length < 40 && Math.random() < (g - 0.45) * 0.9) {
     const col = winter ? ['#f8fafc', '#e2e8f0'] : th && th.tint ? ['#d97706', '#b45309', '#dc2626', '#facc15'] : ['#65a30d', '#84cc16', '#a3e635', '#ca8a04'];
-    WIND.leaves.push({ x: -10, y: Math.random() * H * 0.9, vx: 90 + Math.random() * 90, vy: (Math.random() - .3) * 30, ph: Math.random() * 7, s: 2 + Math.random() * 2, c: col[Math.floor(Math.random() * col.length)], life: 0 });
+    WIND.leaves.push({ x: ox - 10, y: oy + Math.random() * H * 0.9, vx: 90 + Math.random() * 90, vy: (Math.random() - .3) * 30, ph: Math.random() * 7, s: 2 + Math.random() * 2, c: col[Math.floor(Math.random() * col.length)], life: 0, map: m.id });
   }
   ctx.save();
   for (const l of WIND.leaves) {
-    l.life += dt; const w = windAt(player.x + (l.x / TILE) - VIEW_W / 2, player.y);
+    l.life += dt; const w = windAt(l.x / TILE, l.y / TILE);
     l.x += l.vx * (0.4 + w) * dt; l.y += (l.vy + Math.sin(WIND.t * 4 + l.ph) * 26) * dt;
     ctx.globalAlpha = Math.min(1, l.life * 3) * 0.9; ctx.fillStyle = l.c;
-    ctx.save(); ctx.translate(l.x, l.y); ctx.rotate(Math.sin(WIND.t * 5 + l.ph) * 1.3);
+    ctx.save(); ctx.translate(l.x - ox, l.y - oy); ctx.rotate(Math.sin(WIND.t * 5 + l.ph) * 1.3);
     ctx.fillRect(-l.s, -1, l.s * 2, 2.5); ctx.fillRect(-1, -l.s / 2, 2, l.s); ctx.restore();
   }
   ctx.restore();
-  WIND.leaves = WIND.leaves.filter(l => l.x < W + 20 && l.y > -20 && l.y < H + 20);
+  WIND.leaves = WIND.leaves.filter(l => l.x - ox < W + 20 && l.x - ox > -W && l.y - oy > -H && l.y - oy < H * 2);
 }
 if (typeof drawWorld === 'function') {
   const _drawWorld = drawWorld;

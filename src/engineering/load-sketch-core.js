@@ -1,4 +1,4 @@
-import {normaliseAreaLoad} from "../hydro/hull-loading.js?v=aa50d2f63b98e47dac34e470e525d3038aae589e";
+import {normaliseAreaLoad} from "../hydro/hull-loading.js?v=d3af02e2b9d726a189cae02a7cf8ecfae0f1c200";
 
 /** Longitudinal X is rightwards; transverse Y is upwards in plan view. */
 export function planBounds(bounds){

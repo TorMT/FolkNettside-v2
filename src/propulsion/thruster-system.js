@@ -1,5 +1,5 @@
-import {componentSemantic} from "../model/semantic-assembly.js?v=aa50d2f63b98e47dac34e470e525d3038aae589e";
-import {actuatorDisk} from "./actuator-disk.js?v=aa50d2f63b98e47dac34e470e525d3038aae589e";
+import {componentSemantic} from "../model/semantic-assembly.js?v=d3af02e2b9d726a189cae02a7cf8ecfae0f1c200";
+import {actuatorDisk} from "./actuator-disk.js?v=d3af02e2b9d726a189cae02a7cf8ecfae0f1c200";
 
 const EPS=1e-12;
 const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
