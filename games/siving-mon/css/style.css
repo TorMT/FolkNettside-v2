@@ -521,3 +521,5 @@ body:has(#panel:not([hidden])) #dialog:not([hidden]) { z-index: 30; }
 
 /* Professor Mørchs hus: 3D-scenen i spiraltrappen legges over hele skjermen */
 .screen canvas.morch-climb { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 9; cursor: pointer; }
+/* Utsiktspunkt: panorama fra benken på de lange rutene */
+.screen canvas.life-view { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 9; cursor: pointer; }
