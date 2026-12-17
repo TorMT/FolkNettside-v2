@@ -1,7 +1,7 @@
-import {inspectFusionPackage} from "../model/parsers/fusion-preview.js?v=d3af02e2b9d726a189cae02a7cf8ecfae0f1c200";
-import {parseFusionArchive} from "../model/parsers/fusion-archive.js?v=d3af02e2b9d726a189cae02a7cf8ecfae0f1c200";
-import {renderModelWorkbench} from "./model-workbench.js?v=d3af02e2b9d726a189cae02a7cf8ecfae0f1c200";
-import {downloadFusionScriptPackage} from "../engineering/fusion-installer.js?v=d3af02e2b9d726a189cae02a7cf8ecfae0f1c200";
+import {inspectFusionPackage} from "../model/parsers/fusion-preview.js?v=328cef2159d1cfcf86c4f41b865630e956c9d1b4";
+import {parseFusionArchive} from "../model/parsers/fusion-archive.js?v=328cef2159d1cfcf86c4f41b865630e956c9d1b4";
+import {renderModelWorkbench} from "./model-workbench.js?v=328cef2159d1cfcf86c4f41b865630e956c9d1b4";
+import {downloadFusionScriptPackage} from "../engineering/fusion-installer.js?v=328cef2159d1cfcf86c4f41b865630e956c9d1b4";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>
  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
