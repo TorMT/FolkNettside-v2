@@ -80,7 +80,7 @@ def main(url):
         response=call("POST","/session",{"capabilities":{"alwaysMatch":{
             "browserName":"chrome",
             "goog:chromeOptions":{"args":["--headless=new","--no-sandbox",
-                "--disable-gpu","--disable-dev-shm-usage","--window-size="+window_size]}
+                "--disable-gpu","--enable-unsafe-swiftshader","--disable-dev-shm-usage","--window-size="+window_size]}
         }}},timeout=35)
         session=response.get("sessionId")
         if not session:raise RuntimeError("ChromeDriver did not return a session ID")
