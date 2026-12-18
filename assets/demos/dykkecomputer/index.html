@@ -188,7 +188,7 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a href="../../../#/diverse">← Til Diverse</a><span>Diverse · Dykkecomputer · sist oppdatert 17.12.2026</span></div>
+  <div class="top"><a href="../../../#/diverse">← Til Diverse</a><span>Diverse · Dykkecomputer · sist oppdatert 18.12.2026</span></div>
 
   <h1>Dykkecomputer for underarmen</h1>
   <p class="lead">Et studentprosjekt i marin teknikk ved NTNU: en dykkecomputer med stor skjerm, dekompresjonsberegning, lesing av flasketrykk fra trådløse sendere, kompass og logg. Her ligger alt på én side: 3D-modellen, simulatoren, utregningene, koblingsskjemaet, materiallisten og loggen.</p>
@@ -245,6 +245,7 @@
       <a class="btn" href="dykkecomputer-kildekode.zip" download><b>Kildekoden</b><span>Fastvare, tester, simulator (zip)</span></a>
       <a class="btn" href="dykkecomputer-revb3.zip" download><b>Hus rev B3</b><span>120 STEP-deler, Fusion-skript, kontroller (zip)</span></a>
       <a class="btn" href="dykkecomputer-skjema-og-fusion.zip" download><b>Koblingsskjema rev C</b><span>.sch, PDF, netliste, ERC (zip)</span></a>
+      <a class="btn" href="dykkecomputer-kretskort-reve.zip" download><b>Kretskort rev E</b><span>Håndmontering: Gerber, BOM, plassering, .brd/.sch, KiCad, fastvare for A/B-dybde (zip)</span></a>
       <a class="btn" href="dykkecomputer-kretskort-revd.zip" download><b>Kretskort rev D</b><span>Gerber, BOM, plassering, .brd/.sch, KiCad (zip)</span></a>
       <a class="btn" href="dykkecomputer-prosjektlogg.pdf"><b>Hele siden som PDF</b><span>Alt utfoldet, A4</span></a>
     </div>
@@ -599,7 +600,8 @@
       </div>
       <p class="note">Ved utlegget ble fem ting rettet mot databladene. GNSS er byttet til MAX-M10S, med LNA for passiv antenne. MMC5603 har ingen CAP-pinne. TPS22917 erstatter en 0,4 mm WCSP. Skjermen bruker standard 50-pols FPC med 4-tråds SPI. Det er også lagt til avkobling. Det som må sjekkes ved bestilling står i <code>LES_MEG.md</code> i zip-filen.</p>
       <div id="gerberslot" class="actions"><button class="btn primary" type="button" id="loadgerber"><b>Vis Gerber-filene her</b><span>Topp, bunn og hvert lag, slik kortet blir laget</span></button><a class="btn" href="../../../#/engineering/gerber/dykkecomputer"><b>Åpne i Gerber-viseren</b><span>Egen side, kan også åpne andre kort</span></a></div>
-      <div class="actions"><a class="btn" href="dykkecomputer-kretskort-revd.zip" download><b>Last ned kretskort rev D</b><span>Gerber, BOM, plassering, .brd/.sch for Fusion, KiCad, skript (1,6 MB)</span></a></div>
+      <p class="note"><b>Rev E (18.12.2026)</b> bygger på rev D med samme plassering og ruting, men for montering for hånd. I²C-multiplekseren er fjernet. Dybdesensor A leses av ESP32 og dybdesensor B av sikkerhets-MCU-en, hver på sin buss, og fastvaren sammenligner dem. Rev E legger også til 220 pF-filteret i mottakeren og testpunkter, og retter FRAM-delen. Fortsatt 0 DRC-feil og 0 åpne forbindelser. Detaljer står i <code>LES_MEG.md</code> i rev E-pakken.</p>
+      <div class="actions"><a class="btn" href="dykkecomputer-kretskort-reve.zip" download><b>Last ned kretskort rev E</b><span>For håndmontering, med fastvare for A/B-dybde (2,0 MB)</span></a><a class="btn" href="dykkecomputer-kretskort-revd.zip" download><b>Last ned kretskort rev D</b><span>Gerber, BOM, plassering, .brd/.sch for Fusion, KiCad, skript (1,6 MB)</span></a></div>
     </div>
 
     <div class="card" id="batterikalk" style="margin-top:16px">
@@ -814,6 +816,7 @@
       <table>
         <thead><tr><th>Dato</th><th>Hva</th><th>Resultat</th></tr></thead>
         <tbody>
+          <tr><td>18.12.2026</td><td>Kretskort rev E for håndmontering: TCA9548 fjernet (dybde A til ESP32, dybde B til CH32V003, fastvaren sammenligner), C49 220 pF over R22, testpunkter TP2–TP10, FRAM byttet til MB85RC256VPNF, Y1 12,5 pF. Sjekket mot huset i Fusion: TMAG5273 beholdes, GNSS forblir MAX-M10S.</td><td>0 DRC-feil, 0 åpne forbindelser; EAGLE-filen er sjekket mot KiCad (489 pads, 0 avvik); fastvaretest 8/8</td></tr>
           <tr><td>17.12.2026</td><td>Innkjøp til benketesten lagt i kurv (AliExpress) og LCSC-liste satt opp; tankmottakeren regnet om: C20 monteres ikke, C27/C28 100 nF, R20 10 kΩ</td><td>38 kHz fra 16 % til 97 % av signalet; høypass 1,6 kHz mot 50 Hz; rev D-pakken oppdatert (bare verdier, samme utlegg)</td></tr>
           <tr><td>22.11.2026</td><td>Kretskort rev D lagt ut og rutet: 4-lags hovedkort 70 × 96 mm og 2-lags sensorkort; fotavtrykk og pinner sjekket mot databladene; .brd/.sch lagt i Fusion</td><td>0 DRC-feil, 0 åpne forbindelser; Gerber, deleliste og plassering klare for JLCPCB</td></tr>
           <tr><td>22.11.2026</td><td>Full STEP av rev B3 (19 MB) og de arkiverte zip-filene flyttet til NTNU-disken (<code>diverse/Dykkecomputer/</code>); CAD-viseren kan åpne hele STEP-filen derfra</td><td>Sparer ca. 10 MB i GitHub; en liten PHP-fil gir nettleseren lov til å hente filen fra GitHub Pages</td></tr>
@@ -888,6 +891,8 @@
           <tr><td>Fusion</td><td>Fusion krasjet da mange filer ble lastet opp i én kjøring.</td><td>05 Dokumentasjon ble tom.</td><td>Én fil per kjøring neste gang. <span class="part">Planlagt</span></td></tr>
           <tr><td>Fusion</td><td>Første skjemaopplasting fikk ødelagte æ/ø/å (Windows skrev filen i cp1252).</td><td>Feil tekst i skjemaet.</td><td>Skrevet som UTF-8 og lastet opp på nytt. <span class="ok">Løst</span></td></tr>
           <tr><td>Hus, montering</td><td>Hengselstiftene i rev B2 kunne ikke settes inn: stroppøret sperret den ene veien og naboknappens øre den andre.</td><td>Knappene kunne ikke monteres.</td><td>Ø1,6 mm hull gjennom de indre stroppørene; stiften legges mellom ørene og skyves inn. <span class="fix">Rettet i rev B3</span></td></tr>
+          <tr><td>Elektronikk, BOM</td><td>FRAM U8 sto som MB85RC256VPF (SOP-8 på 208 mil, 5,3 mm), men fotavtrykket er SOIC-8 på 3,9 mm (150 mil).</td><td>Delen ville ikke passet på kortet.</td><td>MB85RC256VPNF-G-AMERE2 (150 mil). <span class="fix">Rettet i rev E</span></td></tr>
+          <tr><td>Elektronikk, dybde</td><td>Begge MS5837 gikk gjennom samme I²C-multiplekser (TCA9548) til ESP32, og CH32V003 lå på den ene kanalen.</td><td>En hengende buss eller en feil i multiplekseren kunne slått ut begge dybdemålingene.</td><td>Sensor A går direkte til ESP32 og sensor B til CH32V003. Fastvaren bruker den dypeste verdien og varsler ved avvik over 0,5 msw. <span class="fix">Rettet i rev E</span></td></tr>
           <tr><td>Elektronikk, tankmottaker</td><td>C20 avstemte 38/5,3 kHz-staven til 14,2 kHz. Ved 38 kHz kortsluttet kondensatoren staven, og R20 = 10 kΩ ga en støytopp med Q ≈ 11 midt mellom frekvensene.</td><td>Bare 16 % av 38 kHz-signalet nådde forforsterkeren; 50 Hz ble forsterket ca. 12 ganger (mot ca. 1,1 nå).</td><td>C20 monteres ikke (bredbåndet stav, R20 = 10 kΩ som last), C27/C28 100 nF gir høypass 1,6 kHz, 220 pF over R22/R24 som lavpass på prototypen. <span class="fix">Rettet i rev D-pakken 17.12.2026</span></td></tr>
           <tr><td>Hus, tetning</td><td>Qi-vinduets O-ring (snor 1,0) lå i et 1,05 mm dypt spor: ingen klem.</td><td>Lekkasje gjennom ladevinduet.</td><td>Snor 1,5 i spor 2,2 × 1,1 (26 % klem). <span class="fix">Rettet i rev B3</span></td></tr>
           <tr><td>Hus, tetning</td><td>Dybdesensorens O-ring (snor 0,75) i en 0,8 mm spalte: ingen klem. Våtkontaktens O-ring fylte 102 % av sporet.</td><td>Lekkasje, eller O-ring som presses ut.</td><td>3,0 × 1,0 (20 %) og 2,0 × 0,8 i et Ø3,95 × 0,65-spor (79 % fylling). <span class="fix">Rettet i rev B3</span></td></tr>
