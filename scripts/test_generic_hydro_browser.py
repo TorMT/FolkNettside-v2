@@ -29,7 +29,7 @@ def main(url):
         else:raise RuntimeError("Chromedriver missing")
         response=call("POST","/session",{"capabilities":{"alwaysMatch":{
             "browserName":"chrome","goog:chromeOptions":{"args":[
-              "--headless=new","--no-sandbox","--disable-gpu","--disable-dev-shm-usage",
+              "--headless=new","--no-sandbox","--disable-gpu","--enable-unsafe-swiftshader","--disable-dev-shm-usage",
               "--window-size=1440,1000"]}}}})
         sid=response.get("sessionId")
         if not sid:raise RuntimeError("No ChromeDriver session")
