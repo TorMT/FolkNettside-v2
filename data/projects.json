@@ -130,6 +130,16 @@
     "logUrl": "./assets/demos/dykkecomputer/index.html#logg",
     "log": [
       {
+        "date": "18.12.2026",
+        "title": "Benkesett bestilt",
+        "result": "8 varer fra AliExpress (ca. 692 kr); småkomponenter og ESP32-S3 SuperMini fra Omega Verksted; rev F venter på målt skjermkontakt"
+      },
+      {
+        "date": "18.12.2026",
+        "title": "Kretskort rev E for håndmontering",
+        "result": "I²C-multiplekser fjernet, A/B-dybde på hver sin buss; 0 DRC-feil; ikke bestilt fordi J2 ikke passer skjermen"
+      },
+      {
         "date": "22.11.2026",
         "title": "Kretskort rev D lagt ut og rutet",
         "result": "4-lags hovedkort og 2-lags sensorkort, 0 DRC-feil; Gerber, deleliste og plassering klare for JLCPCB"
