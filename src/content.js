@@ -1,11 +1,11 @@
-import {MUNIN_MODEL} from "./engineering/munin-model.js?v=2f1f1febb69f72d91fda7d3c299f453114ecf76b";
-import {ASV_MODEL} from "./engineering/asv-model.js?v=2f1f1febb69f72d91fda7d3c299f453114ecf76b";
-import {onNTNUHost} from "./courses/ntnu-catalog.js?v=2f1f1febb69f72d91fda7d3c299f453114ecf76b";
-import {loadNTNUAutoCatalog,loadPreferredNTNUCatalog} from "./courses/ntnu-autocatalog.js?v=2f1f1febb69f72d91fda7d3c299f453114ecf76b";
-import {loadPublicCourseLabels,mergeCloudCourseLabels} from "./platform/folk-course-admin.js?v=2f1f1febb69f72d91fda7d3c299f453114ecf76b";
-import {applyNTNUDisplayNames} from "./courses/ntnu-display-names.js?v=2f1f1febb69f72d91fda7d3c299f453114ecf76b";
-import {applyNTNUCourseVisibility} from "./courses/course-visibility.js?v=2f1f1febb69f72d91fda7d3c299f453114ecf76b";
-import {addPitchDriveCourseModel} from "./courses/pitch-drive-course-model.js?v=2f1f1febb69f72d91fda7d3c299f453114ecf76b";
+import {MUNIN_MODEL} from "./engineering/munin-model.js?v=9c0fe17cf3faef4519a4b5154b89bd6cfcd8d5b7";
+import {ASV_MODEL} from "./engineering/asv-model.js?v=9c0fe17cf3faef4519a4b5154b89bd6cfcd8d5b7";
+import {onNTNUHost} from "./courses/ntnu-catalog.js?v=9c0fe17cf3faef4519a4b5154b89bd6cfcd8d5b7";
+import {loadNTNUAutoCatalog,loadPreferredNTNUCatalog} from "./courses/ntnu-autocatalog.js?v=9c0fe17cf3faef4519a4b5154b89bd6cfcd8d5b7";
+import {loadPublicCourseLabels,mergeCloudCourseLabels} from "./platform/folk-course-admin.js?v=9c0fe17cf3faef4519a4b5154b89bd6cfcd8d5b7";
+import {applyNTNUDisplayNames} from "./courses/ntnu-display-names.js?v=9c0fe17cf3faef4519a4b5154b89bd6cfcd8d5b7";
+import {applyNTNUCourseVisibility} from "./courses/course-visibility.js?v=9c0fe17cf3faef4519a4b5154b89bd6cfcd8d5b7";
+import {addPitchDriveCourseModel} from "./courses/pitch-drive-course-model.js?v=9c0fe17cf3faef4519a4b5154b89bd6cfcd8d5b7";
 
 export function onGithubPagesArchive(hostname,pathname){
  return String(hostname||"").toLowerCase()==="tormt.github.io"&&
