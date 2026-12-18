@@ -1,5 +1,5 @@
-import {decryptVault,safeVaultMime,assertVaultEnvelope} from "../vault-core.js?v=328cef2159d1cfcf86c4f41b865630e956c9d1b4";
-import {escapeHTML} from "../utils.js?v=328cef2159d1cfcf86c4f41b865630e956c9d1b4";
+import {decryptVault,safeVaultMime,assertVaultEnvelope} from "../vault-core.js?v=2f1f1febb69f72d91fda7d3c299f453114ecf76b";
+import {escapeHTML} from "../utils.js?v=2f1f1febb69f72d91fda7d3c299f453114ecf76b";
 
 /** Static host vault: even knowing this URL reveals ciphertext only. */
 export async function render(container,resource){

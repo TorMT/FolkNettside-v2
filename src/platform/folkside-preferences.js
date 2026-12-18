@@ -5,7 +5,7 @@
  * concurrent overwrites from a second signed-in device.
  */
 import {getFolkAccessToken,getFolkAccountSnapshot,validateFolkAuthConfig}
-  from "./folkside-auth.js?v=328cef2159d1cfcf86c4f41b865630e956c9d1b4";
+  from "./folkside-auth.js?v=2f1f1febb69f72d91fda7d3c299f453114ecf76b";
 export const APPEARANCE_FIELDS=Object.freeze({
   mode:["system","light","dark"],
   accent:["magenta","teal","blue","amber","graphite"],

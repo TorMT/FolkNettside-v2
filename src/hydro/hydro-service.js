@@ -1,10 +1,10 @@
-import {analyzeModelDocument,hydroCurve,solveWaterlineForVolume} from "./hydrostatics.js?v=328cef2159d1cfcf86c4f41b865630e956c9d1b4";
-import {createHydroInclude} from "./hydro-selection.js?v=328cef2159d1cfcf86c4f41b865630e956c9d1b4";
-import {validateHydroModel} from "../model/hull-surface-validator.js?v=328cef2159d1cfcf86c4f41b865630e956c9d1b4";
-import {auditHydroCurve} from "./numerical-audit.js?v=328cef2159d1cfcf86c4f41b865630e956c9d1b4";
-import {gzCurve} from "./gz.js?v=328cef2159d1cfcf86c4f41b865630e956c9d1b4";
-import {attitudeCurve,attitudeHydro,solveAttitudeEquilibrium} from "./attitude.js?v=328cef2159d1cfcf86c4f41b865630e956c9d1b4";
-import {integrateModelHullPressure} from "./pressure-integration.js?v=328cef2159d1cfcf86c4f41b865630e956c9d1b4";
+import {analyzeModelDocument,hydroCurve,solveWaterlineForVolume} from "./hydrostatics.js?v=2f1f1febb69f72d91fda7d3c299f453114ecf76b";
+import {createHydroInclude} from "./hydro-selection.js?v=2f1f1febb69f72d91fda7d3c299f453114ecf76b";
+import {validateHydroModel} from "../model/hull-surface-validator.js?v=2f1f1febb69f72d91fda7d3c299f453114ecf76b";
+import {auditHydroCurve} from "./numerical-audit.js?v=2f1f1febb69f72d91fda7d3c299f453114ecf76b";
+import {gzCurve} from "./gz.js?v=2f1f1febb69f72d91fda7d3c299f453114ecf76b";
+import {attitudeCurve,attitudeHydro,solveAttitudeEquilibrium} from "./attitude.js?v=2f1f1febb69f72d91fda7d3c299f453114ecf76b";
+import {integrateModelHullPressure} from "./pressure-integration.js?v=2f1f1febb69f72d91fda7d3c299f453114ecf76b";
 
 export function executeHydroRequest(modelDocument,type,payload={}){
   if(!modelDocument)throw new Error("Hydro service has no model loaded");

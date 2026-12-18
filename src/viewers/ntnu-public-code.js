@@ -1,4 +1,4 @@
-import {previewContentURL} from "./utils.js?v=328cef2159d1cfcf86c4f41b865630e956c9d1b4";
+import {previewContentURL} from "./utils.js?v=2f1f1febb69f72d91fda7d3c299f453114ecf76b";
 /** V2's optional read-only relay for explicitly approved, public course source files. */
 export const APPROVED_PUBLIC_CODE_PATHS=Object.freeze([
   "/semestre/1/itgk/filer/%C3%98ving1/Avrundingsfeil%20-%20subtraksjon.ipynb",
