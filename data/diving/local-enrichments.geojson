@@ -2,9 +2,10 @@
   "type": "FeatureCollection",
   "metadata": {
     "title": "Pingvin, Scarsbrook, ReefRadar og Dykkekart – kildetillegg",
-    "records": 17,
+    "records": 41,
     "source_kind": "Local source citations; limited site descriptions, no wholesale copying",
-    "created": "2026-11-01"
+    "created": "2026-11-01",
+    "updated": "2026-12-21"
   },
   "features": [
     {
@@ -620,6 +621,879 @@
           "https://dykkekart.no/dive_site/eiksundbrua-nord/"
         ],
         "verified_date": "2026-11-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC018",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.56,
+          58.21
+        ]
+      },
+      "properties": {
+        "ID": "LC018",
+        "Navn": "Kanonvraket / Hollenderen",
+        "Land": "Norge",
+        "Område": "Hidra / Flekkefjord",
+        "Kategori": "Vrak",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": 58.21,
+        "Lon": 6.56,
+        "Dybde_min_m": null,
+        "Dybde_max_m": 30,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": "Båt fra Kirkehamn",
+        "Bunn_terreng": "Hvit sandbunn",
+        "Strøm_fare_forbehold": null,
+        "Observert_dyreliv": null,
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": "Spredte kanoner, noen stående i sanden, og stort anker.",
+        "Vern_kulturminne": "Eldre enn 100 år: automatisk vernet skipsfunn. Se, men ikke rør, grav eller ta med noe.",
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": "Posisjonen er med vilje avrundet til ca. 1 km fordi vraket er vernet og det er meldt om ulovlig graving. Koblingen til registerets «Krigsskip, 1700-tallet» er sannsynlig, ikke bekreftet. Kontakt Flekkefjord Dykkerklubb.",
+        "source_urls": [
+          "http://dykkogfoto.blogspot.com/2012/11/kanoner-ved-hidra.html",
+          "http://fuklogg.blogspot.com/2012/",
+          "https://data.kulturminne.no/askeladden/lokalitet/134372"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC019",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.53,
+          58.22
+        ]
+      },
+      "properties": {
+        "ID": "LC019",
+        "Navn": "Louis et Anne",
+        "Land": "Norge",
+        "Område": "Hidra / Flekkefjord",
+        "Kategori": "Vrak",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": 58.22,
+        "Lon": 6.53,
+        "Dybde_min_m": 18,
+        "Dybde_max_m": 23,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": "Båt fra Kirkehamn",
+        "Bunn_terreng": null,
+        "Strøm_fare_forbehold": null,
+        "Observert_dyreliv": "nakensnegler",
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": "Kaperskip som grunnstøtte i desember 1723 og sank i januar 1724. Funnet av tre dykkere i 2004.",
+        "Vern_kulturminne": "Eldre enn 100 år: automatisk vernet skipsfunn. Se, men ikke rør, grav eller ta med noe.",
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": "Ligger i skjærgården ved Dragøya, vest for Kirkehamn. Kildene er uenige om posisjonen med ca. 2 km, og kartpunktet er med vilje avrundet fordi vraket er vernet. Lite igjen av skroget. Granater og bomber på bunnen: ikke rør. Avklar med Flekkefjord Dykkerklubb før dykk.",
+        "source_urls": [
+          "http://fuklogg.blogspot.com/2012/",
+          "https://www.nrk.no/sorlandet/dykkefunn-blir-film-1.5269703",
+          "https://psai.com/2018/01/28/6779/",
+          "https://github.com/dykke-ellis/Dykkekart",
+          "http://www.dykkerspots.dk/Home/VisSpot/630"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC020",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.55875,
+          58.20848
+        ]
+      },
+      "properties": {
+        "ID": "LC020",
+        "Navn": "D/S Far",
+        "Land": "Norge",
+        "Område": "Hidra / Flekkefjord",
+        "Kategori": "Vrak",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": 58.20848,
+        "Lon": 6.55875,
+        "Dybde_min_m": null,
+        "Dybde_max_m": 60,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": null,
+        "Bunn_terreng": null,
+        "Strøm_fare_forbehold": null,
+        "Observert_dyreliv": null,
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": "Damper med kull, grunnstøtte utenfor Rasvåg 8. januar 1950.",
+        "Vern_kulturminne": null,
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": "Knuste skrogdeler ned til 15 m, mer skipsform fra ca. 25 m, rester ned til ca. 60 m.",
+        "source_urls": [
+          "https://github.com/dykke-ellis/Dykkekart"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC021",
+      "geometry": null,
+      "properties": {
+        "ID": "LC021",
+        "Navn": "Katedralen (Flekkefjord)",
+        "Land": "Norge",
+        "Område": "Hidra / Flekkefjord",
+        "Kategori": "Hule",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": null,
+        "Lon": null,
+        "Dybde_min_m": 15,
+        "Dybde_max_m": 35,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": "Båt",
+        "Bunn_terreng": "Hule/tunnel av nedrast fjell",
+        "Strøm_fare_forbehold": "Overhead-miljø: krever hulekompetanse, linje og reservelys.",
+        "Observert_dyreliv": null,
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": null,
+        "Vern_kulturminne": null,
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": "Inngang på ca. 15 m, utgang på 30–35 m. Posisjon ikke oppgitt i kilden.",
+        "source_urls": [
+          "https://www.ansk.dk/aktiviteter/turberetninger/588-flekkefjord-2022",
+          "https://www.ansk.dk/aktiviteter/turberetninger/151-gudrun-penetreret-i-flekkefjord",
+          "https://www.visitnorway.com/listings/flekkefjord-diving-club/24320/"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC022",
+      "geometry": null,
+      "properties": {
+        "ID": "LC022",
+        "Navn": "Megåsvika",
+        "Land": "Norge",
+        "Område": "Hidra / Flekkefjord",
+        "Kategori": "Naturdykk",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": null,
+        "Lon": null,
+        "Dybde_min_m": null,
+        "Dybde_max_m": null,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": null,
+        "Bunn_terreng": null,
+        "Strøm_fare_forbehold": null,
+        "Observert_dyreliv": null,
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": null,
+        "Vern_kulturminne": null,
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": "Naturdykk med meget god sikt i én turrapport. Dybde ukjent. Posisjon ikke oppgitt i kilden.",
+        "source_urls": [
+          "https://www.ansk.dk/aktiviteter/turberetninger/588-flekkefjord-2022"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC023",
+      "geometry": null,
+      "properties": {
+        "ID": "LC023",
+        "Navn": "Undhammer",
+        "Land": "Norge",
+        "Område": "Hidra / Flekkefjord",
+        "Kategori": "Vrak",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": null,
+        "Lon": null,
+        "Dybde_min_m": null,
+        "Dybde_max_m": null,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": null,
+        "Bunn_terreng": null,
+        "Strøm_fare_forbehold": null,
+        "Observert_dyreliv": null,
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": "Lite, nesten borte vrak og et kunstig rev.",
+        "Vern_kulturminne": null,
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": "Dybde ukjent. Posisjon ikke oppgitt i kilden.",
+        "source_urls": [
+          "https://www.ansk.dk/aktiviteter/turberetninger/588-flekkefjord-2022"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC024",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.55346,
+          58.11665
+        ]
+      },
+      "properties": {
+        "ID": "LC024",
+        "Navn": "KNM Mandal (minesveiper)",
+        "Land": "Norge",
+        "Område": "Lista / Farsund",
+        "Kategori": "Vrak",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": 58.11665,
+        "Lon": 6.55346,
+        "Dybde_min_m": null,
+        "Dybde_max_m": null,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": null,
+        "Bunn_terreng": null,
+        "Strøm_fare_forbehold": null,
+        "Observert_dyreliv": null,
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": "Bygd som hvalbåten Kos XIV i 1931, forliste 19. september 1945. Større seksjoner, propell og dampmaskin.",
+        "Vern_kulturminne": null,
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": "Dybde ukjent. Åpent farvann, sjekk vær.",
+        "source_urls": [
+          "https://github.com/dykke-ellis/Dykkekart",
+          "https://data.kulturminne.no/askeladden/lokalitet/136550"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC025",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.71566,
+          58.21396
+        ]
+      },
+      "properties": {
+        "ID": "LC025",
+        "Navn": "Vraket ved Sandvikodden",
+        "Land": "Norge",
+        "Område": "Hidra / Flekkefjord",
+        "Kategori": "Vrak",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": 58.21396,
+        "Lon": 6.71566,
+        "Dybde_min_m": null,
+        "Dybde_max_m": null,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": null,
+        "Bunn_terreng": null,
+        "Strøm_fare_forbehold": null,
+        "Observert_dyreliv": null,
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": "Ukjent stålfartøy, 39 m langt, tre lasterom.",
+        "Vern_kulturminne": null,
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": "Dybde ukjent.",
+        "source_urls": [
+          "https://github.com/dykke-ellis/Dykkekart",
+          "https://data.kulturminne.no/askeladden/lokalitet/136978"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.811015,
+          63.639175
+        ]
+      },
+      "properties": {
+        "ID": "LC026",
+        "Navn": "MS Sandsvalen (Sandy Hook)",
+        "Land": "Norge",
+        "Område": "Hitra / Frøya",
+        "Kategori": "Vrak",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": 63.639175,
+        "Lon": 8.811015,
+        "Dybde_min_m": null,
+        "Dybde_max_m": 28,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": "Fra flytebrygga i Dolmsundet Marina; følg kjettingen ned",
+        "Bunn_terreng": "Sandbunn",
+        "Strøm_fare_forbehold": null,
+        "Observert_dyreliv": null,
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": "Hevet og senket som dykkemål i 1991.",
+        "Vern_kulturminne": null,
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": "Kildene oppgir 25–30 m. Ofte uklar sikt.",
+        "source_urls": [
+          "https://dolmsundet-marina.no/dykking-undervannsjakt/",
+          "https://www.offbeatenwaves.com/hitra",
+          "https://github.com/dykke-ellis/Dykkekart"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC027",
+      "geometry": null,
+      "properties": {
+        "ID": "LC027",
+        "Navn": "Vettastraumen",
+        "Land": "Norge",
+        "Område": "Hitra / Frøya",
+        "Kategori": "Strømdykk",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": null,
+        "Lon": null,
+        "Dybde_min_m": 15,
+        "Dybde_max_m": 20,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": "Båt fra Dolmsundet Marina",
+        "Bunn_terreng": null,
+        "Strøm_fare_forbehold": "Ca. 3–4 knop. Drivdykk; planlegg etter tidevannet.",
+        "Observert_dyreliv": "dødningehånd; torsk; sei; kveite",
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": null,
+        "Vern_kulturminne": null,
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": "Under gamle Dolmøybrua. Posisjon ikke oppgitt i kilden.",
+        "source_urls": [
+          "https://dolmsundet-marina.no/dykking-undervannsjakt/",
+          "https://dyk.dk/artikel/hitra-%E2%80%93-dykning-kammuslingernes-rige"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC028",
+      "geometry": null,
+      "properties": {
+        "ID": "LC028",
+        "Navn": "Storstraumen (Barmfjorden)",
+        "Land": "Norge",
+        "Område": "Hitra / Frøya",
+        "Kategori": "Strømdykk",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": null,
+        "Lon": null,
+        "Dybde_min_m": 6,
+        "Dybde_max_m": 14,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": "Båt fra Dolmsundet Marina",
+        "Bunn_terreng": null,
+        "Strøm_fare_forbehold": "Opptil 12–15 knop på springflo. Kun med lokalkjente.",
+        "Observert_dyreliv": "svamper; kalkalger; tareskog",
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": null,
+        "Vern_kulturminne": null,
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": "Posisjon ikke oppgitt i kilden.",
+        "source_urls": [
+          "https://dolmsundet-marina.no/dykking-undervannsjakt/",
+          "https://dyk.dk/artikel/hitra-%E2%80%93-dykning-kammuslingernes-rige"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC029",
+      "geometry": null,
+      "properties": {
+        "ID": "LC029",
+        "Navn": "Mehjortholmen",
+        "Land": "Norge",
+        "Område": "Hitra / Frøya",
+        "Kategori": "Hule",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": null,
+        "Lon": null,
+        "Dybde_min_m": null,
+        "Dybde_max_m": null,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": "Båt",
+        "Bunn_terreng": null,
+        "Strøm_fare_forbehold": "Mulig overhead-miljø.",
+        "Observert_dyreliv": null,
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": null,
+        "Vern_kulturminne": null,
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": "Omtalt som hulekatedral ved Indre og Ytre Lyngvær. Dybde ukjent. Posisjon ikke oppgitt i kilden.",
+        "source_urls": [
+          "https://dolmsundet-marina.no/dykking-undervannsjakt/"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC030",
+      "geometry": null,
+      "properties": {
+        "ID": "LC030",
+        "Navn": "Dolmøya øst mot Ilsøya",
+        "Land": "Norge",
+        "Område": "Hitra / Frøya",
+        "Kategori": "Naturdykk",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": null,
+        "Lon": null,
+        "Dybde_min_m": 6,
+        "Dybde_max_m": 10,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": "Båt",
+        "Bunn_terreng": null,
+        "Strøm_fare_forbehold": null,
+        "Observert_dyreliv": "kveite; torsk; sei; breiflabb; kamskjell; taskekrabbe",
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": null,
+        "Vern_kulturminne": null,
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": "Fridykking og undervannsjakt. Posisjon ikke oppgitt i kilden.",
+        "source_urls": [
+          "https://dolmsundet-marina.no/dykking-undervannsjakt/"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC031",
+      "geometry": null,
+      "properties": {
+        "ID": "LC031",
+        "Navn": "Varden (Hitra)",
+        "Land": "Norge",
+        "Område": "Hitra / Frøya",
+        "Kategori": "Naturdykk",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": null,
+        "Lon": null,
+        "Dybde_min_m": null,
+        "Dybde_max_m": 37,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": "Båt, ca. 20 min fra Knutshaug",
+        "Bunn_terreng": null,
+        "Strøm_fare_forbehold": "God strøm på utsiden.",
+        "Observert_dyreliv": "sei; breiflabb; kamskjell",
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": null,
+        "Vern_kulturminne": null,
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": "Kilden er fra 2007. Posisjon ikke oppgitt i kilden.",
+        "source_urls": [
+          "https://dyk.dk/artikel/hitra-%E2%80%93-dykning-kammuslingernes-rige"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC032",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.8035822,
+          63.6956821
+        ]
+      },
+      "properties": {
+        "ID": "LC032",
+        "Navn": "Kjevika (Frøya)",
+        "Land": "Norge",
+        "Område": "Hitra / Frøya",
+        "Kategori": "Naturdykk",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": 63.6956821,
+        "Lon": 8.8035822,
+        "Dybde_min_m": 5,
+        "Dybde_max_m": 10,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": "Landdykk",
+        "Bunn_terreng": "Stein og grov sand, tareskog",
+        "Strøm_fare_forbehold": "Båttrafikk på østsiden.",
+        "Observert_dyreliv": "sekkdyr; flyndre; krabber; kutlinger",
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": null,
+        "Vern_kulturminne": null,
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": null,
+        "source_urls": [
+          "https://www.offbeatenwaves.com/hitra"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC033",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.027483,
+          63.653492
+        ]
+      },
+      "properties": {
+        "ID": "LC033",
+        "Navn": "Fjellvær",
+        "Land": "Norge",
+        "Område": "Hitra / Frøya",
+        "Kategori": "Naturdykk",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": 63.653492,
+        "Lon": 9.027483,
+        "Dybde_min_m": 10,
+        "Dybde_max_m": 15,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": "Landdykk",
+        "Bunn_terreng": "Sand og stein med tare",
+        "Strøm_fare_forbehold": null,
+        "Observert_dyreliv": "kamskjell",
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": null,
+        "Vern_kulturminne": null,
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": null,
+        "source_urls": [
+          "https://www.offbeatenwaves.com/hitra"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC034",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.74057,
+          63.63752
+        ]
+      },
+      "properties": {
+        "ID": "LC034",
+        "Navn": "M/S Haukøy",
+        "Land": "Norge",
+        "Område": "Hitra / Frøya",
+        "Kategori": "Vrak",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": 63.63752,
+        "Lon": 8.74057,
+        "Dybde_min_m": null,
+        "Dybde_max_m": null,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": null,
+        "Bunn_terreng": null,
+        "Strøm_fare_forbehold": null,
+        "Observert_dyreliv": null,
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": "Tidligere fiskedamper Kvædfjord (1902). Ligger på babord side, synlig på flyfoto.",
+        "Vern_kulturminne": null,
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": "Grunt, men dybde ikke oppgitt.",
+        "source_urls": [
+          "https://github.com/dykke-ellis/Dykkekart"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC035",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.24449,
+          63.59595
+        ]
+      },
+      "properties": {
+        "ID": "LC035",
+        "Navn": "SS Morven",
+        "Land": "Norge",
+        "Område": "Hitra / Frøya",
+        "Kategori": "Vrak",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": 63.59595,
+        "Lon": 9.24449,
+        "Dybde_min_m": 12,
+        "Dybde_max_m": 13,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": null,
+        "Bunn_terreng": null,
+        "Strøm_fare_forbehold": null,
+        "Observert_dyreliv": null,
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": "Jernskip bygd i 1883, forliste i oktober 1885. Få, store motordeler igjen.",
+        "Vern_kulturminne": "Eldre enn 100 år: automatisk vernet skipsfunn. Se, men ikke rør, grav eller ta med noe.",
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": null,
+        "source_urls": [
+          "https://github.com/dykke-ellis/Dykkekart"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC036",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.4717,
+          63.31338
+        ]
+      },
+      "properties": {
+        "ID": "LC036",
+        "Navn": "Märtainen",
+        "Land": "Norge",
+        "Område": "Aure / Nordmøre",
+        "Kategori": "Vrak",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": 63.31338,
+        "Lon": 8.4717,
+        "Dybde_min_m": 15,
+        "Dybde_max_m": 28,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": null,
+        "Bunn_terreng": null,
+        "Strøm_fare_forbehold": null,
+        "Observert_dyreliv": null,
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": "Svensk malmskip senket i april 1940, senere sprengt. Rester spredt i Svinvika.",
+        "Vern_kulturminne": null,
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": null,
+        "source_urls": [
+          "https://github.com/dykke-ellis/Dykkekart",
+          "https://data.kulturminne.no/askeladden/lokalitet/114955"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC037",
+      "geometry": null,
+      "properties": {
+        "ID": "LC037",
+        "Navn": "Albuskjell-plattformen",
+        "Land": "Norge",
+        "Område": "Trondheimsfjorden / Trondheim",
+        "Kategori": "Konstruksjon",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": null,
+        "Lon": null,
+        "Dybde_min_m": null,
+        "Dybde_max_m": null,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": null,
+        "Bunn_terreng": null,
+        "Strøm_fare_forbehold": "Privat konstruksjon: innhent tillatelse. Fare for heng og fallende gjenstander.",
+        "Observert_dyreliv": null,
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": null,
+        "Vern_kulturminne": null,
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": "Kandidat, ikke et bekreftet dykkested. Ved Ladehammeren. Dybde ukjent.",
+        "source_urls": [
+          "https://no.wikipedia.org/wiki/Norges_t%C3%B8ffeste"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC038",
+      "geometry": null,
+      "properties": {
+        "ID": "LC038",
+        "Navn": "Nyhavna, Frosta",
+        "Land": "Norge",
+        "Område": "Trondheimsfjorden",
+        "Kategori": "Naturdykk",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": null,
+        "Lon": null,
+        "Dybde_min_m": null,
+        "Dybde_max_m": 8,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": "Landdykk fra plattform eller strand",
+        "Bunn_terreng": "Sandbunn, slakt skrånende",
+        "Strøm_fare_forbehold": null,
+        "Observert_dyreliv": null,
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": null,
+        "Vern_kulturminne": null,
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": "Mest brukt til øving. Posisjon ikke oppgitt i kilden.",
+        "source_urls": [
+          "https://divessi.com/en/mydiveguide/divesite/holsandbukta-norway-311295"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC039",
+      "geometry": null,
+      "properties": {
+        "ID": "LC039",
+        "Navn": "Kalkovn strand, Skogn",
+        "Land": "Norge",
+        "Område": "Trondheimsfjorden",
+        "Kategori": "Naturdykk",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": null,
+        "Lon": null,
+        "Dybde_min_m": 3,
+        "Dybde_max_m": 50,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": "Landdykk fra strand",
+        "Bunn_terreng": null,
+        "Strøm_fare_forbehold": null,
+        "Observert_dyreliv": null,
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": null,
+        "Vern_kulturminne": null,
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": "Ca. 25 m svømming vestover før bunnen faller til 15, 30 og 50 m. Posisjon ikke oppgitt i kilden.",
+        "source_urls": [
+          "https://www.divessi.com/en/mydiveguide/divesite/kalkovn-strand-norway-313130"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC040",
+      "geometry": null,
+      "properties": {
+        "ID": "LC040",
+        "Navn": "Korallene ved Verrastranda",
+        "Land": "Norge",
+        "Område": "Trondheimsfjorden",
+        "Kategori": "Naturdykk",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": null,
+        "Lon": null,
+        "Dybde_min_m": 18,
+        "Dybde_max_m": null,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": "Båt",
+        "Bunn_terreng": null,
+        "Strøm_fare_forbehold": "Sterk tidevannsstrøm i området.",
+        "Observert_dyreliv": "bløtkoraller; steinkoraller; sjøtrær",
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": null,
+        "Vern_kulturminne": null,
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": "Kan overlappe med Verrasundet. Kilde fra 2020. Ikke rør korallene. Posisjon ikke oppgitt i kilden.",
+        "source_urls": [
+          "https://www.dykking.no/bransjeregister/dykkereiser/79-nyheter/1684-nytt-dykkesenter-apner-i-trondelag"
+        ],
+        "verified_date": "2026-12-21"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LC041",
+      "geometry": null,
+      "properties": {
+        "ID": "LC041",
+        "Navn": "Garten",
+        "Land": "Norge",
+        "Område": "Trondheimsfjorden",
+        "Kategori": "Naturdykk",
+        "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+        "Lat": null,
+        "Lon": null,
+        "Dybde_min_m": null,
+        "Dybde_max_m": 30,
+        "Kilde_nivå": "Ukjent",
+        "Lokal_vanskelighetsgrad": null,
+        "Adkomst": null,
+        "Bunn_terreng": "Fjell og tareskog",
+        "Strøm_fare_forbehold": null,
+        "Observert_dyreliv": "nakensnegler; steinkrabber; flyndre; kamskjell",
+        "Mulig_rapportert_dyreliv": null,
+        "Vrak_historie": null,
+        "Vern_kulturminne": null,
+        "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+        "Kilde_IDer": "Nettkilder 2026-12",
+        "Notater": "Ytterst i fjorden. Posisjon ikke oppgitt i kilden.",
+        "source_urls": [
+          "https://pdfs.xray-mag.com/artikler/Rejse_Trondheimsfjord_SteffenSchmitt_14_laast.pdf"
+        ],
+        "verified_date": "2026-12-21"
       }
     }
   ]
