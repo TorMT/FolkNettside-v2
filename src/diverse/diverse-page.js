@@ -1,5 +1,5 @@
-import {accessState,getSession} from "../platform/session.js?v=9c0fe17cf3faef4519a4b5154b89bd6cfcd8d5b7";
-import {DIVERSE_MODULES} from "./diverse-registry.js?v=9c0fe17cf3faef4519a4b5154b89bd6cfcd8d5b7";
+import {accessState,getSession} from "../platform/session.js?v=700902d1c5475585f35189e558eb3572748cbafc";
+import {DIVERSE_MODULES} from "./diverse-registry.js?v=700902d1c5475585f35189e558eb3572748cbafc";
 
 function esc(value){
   return String(value??"").replace(/[&<>"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[char]));

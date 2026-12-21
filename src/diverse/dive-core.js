@@ -128,7 +128,7 @@ export function diveFeatureCountry(feature){
 }
 export function diveFeatureSource(feature){
   const p=feature?.properties||{},id=String(p.ID||feature?.id||""),ids=String(p.Kilde_IDer||"").toLowerCase();
-  if(ids.includes("pingvin")||ids.includes("scarsbrook")||ids.includes("dykkekart")||ids.includes("reefradar"))return "local";
+  if(ids.includes("pingvin")||ids.includes("scarsbrook")||ids.includes("dykkekart")||ids.includes("reefradar")||id.startsWith("LC"))return "local";
   if(ids.includes("opendivemap")||id.startsWith("OD"))return "opendivemap";
   if(ids.includes("openstreetmap")||id.startsWith("OS"))return "osm";
   if(ids.includes("underwateratlas")||id.startsWith("GL"))return "atlas";

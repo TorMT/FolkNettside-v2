@@ -1,9 +1,11 @@
-import {fetchDiveBathymetry} from "./dive-bathymetry.js?v=9c0fe17cf3faef4519a4b5154b89bd6cfcd8d5b7";
-import {loadDiveCatalog} from "./dive-catalog.js?v=9c0fe17cf3faef4519a4b5154b89bd6cfcd8d5b7";
-import {mountDiveLog} from "./dive-log.js?v=9c0fe17cf3faef4519a4b5154b89bd6cfcd8d5b7";
-import {diveCoordinateAssessment,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureWildlife,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js?v=9c0fe17cf3faef4519a4b5154b89bd6cfcd8d5b7";
-import {diveFeaturesCSV,diveFeaturesGeoJSON,downloadDiveText} from "./dive-export.js?v=9c0fe17cf3faef4519a4b5154b89bd6cfcd8d5b7";
-import {diveMapLegendHTML,diveMarkerClass,diveMarkerHTML} from "./dive-marker-icons.js?v=9c0fe17cf3faef4519a4b5154b89bd6cfcd8d5b7";
+import {fetchDiveBathymetry} from "./dive-bathymetry.js?v=700902d1c5475585f35189e558eb3572748cbafc";
+import {loadDiveCatalog} from "./dive-catalog.js?v=700902d1c5475585f35189e558eb3572748cbafc";
+import {mountDiveLog} from "./dive-log.js?v=700902d1c5475585f35189e558eb3572748cbafc";
+import {diveCoordinateAssessment,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureWildlife,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js?v=700902d1c5475585f35189e558eb3572748cbafc";
+import {diveFeaturesCSV,diveFeaturesGeoJSON,downloadDiveText} from "./dive-export.js?v=700902d1c5475585f35189e558eb3572748cbafc";
+import {addDiveSpot,readDiveSpots,removeDiveSpot} from "./dive-own-spots.js?v=700902d1c5475585f35189e558eb3572748cbafc";
+import {divePhotoSearchLinks,fetchDivePhotos} from "./dive-photos.js?v=700902d1c5475585f35189e558eb3572748cbafc";
+import {diveMapLegendHTML,diveMarkerClass,diveMarkerHTML} from "./dive-marker-icons.js?v=700902d1c5475585f35189e558eb3572748cbafc";
 
 function esc(value){
   return String(value??"").replace(/[&<>"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[char]));
@@ -48,8 +50,20 @@ function featureDetail(feature,{origin=null}={}){
     ${p.Vern_kulturminne?`<p><b>Protection:</b> ${esc(p.Vern_kulturminne)}</p>`:""}
     <div class="dive-detail-foot"><span>${esc(p.Datakvalitet||"Quality not set")}</span><span>Checked ${esc(p.verified_date||"unknown")}</span></div>
     <div class="dive-source-links">${sourceLinks(p)}</div>
+    <div class="dive-source-links dive-photo-links"><span>Photos:</span>${divePhotoSearchLinks(feature).map(link=>`<a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.label)}</a>`).join("")}</div>
   </div>`;
 }
+
+function photoGalleryHTML(photos){
+  if(!photos.length)return '<p>No free photos found for this place. Try the Google links above.</p>';
+  const wide=photos.some(photo=>photo.radius===10000);
+  return `<div class="dive-photo-grid">${photos.map(photo=>`<figure><a href="${esc(photo.link)}" target="_blank" rel="noopener noreferrer"><img src="${esc(photo.thumb)}" alt="${esc(photo.title)}" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>${photo.match==="name"?"Name match":"Nearby"} · ${esc(photo.author)} · ${esc(photo.license)}</figcaption></figure>`).join("")}</div>
+    <p>Wikimedia Commons. Nearby photos show the area${wide?" within 10 km":""}, not necessarily the dive site; name matches can be another ship.</p>`;
+}
+
+// Kartverket's nautical raster chart (soundings and depth contours), Norway only.
+const SEA_CHART_URL="https://cache.kartverket.no/v1/wmts/1.0.0/sjokartraster/default/webmercator/{z}/{y}/{x}.png";
+const SEA_CHART_BOUNDS=[[57.6,3.7],[71.6,32]];
 
 export function diveMapHTML(){
   return `<main class="dive-page">
@@ -79,19 +93,23 @@ export function diveMapHTML(){
     </section>
     <details class="dive-log-panel"><summary>Min dykkelogg · lokal og kryptert Google Drive-synk</summary><div id="dive-log-root"></div></details>
     <section class="dive-workspace">
-      <div class="dive-map-panel"><div id="dive-map-canvas" aria-label="Dive sites map"></div>${diveMapLegendHTML()}<div id="dive-map-note" class="dive-map-note">Map loading…</div></div>
+      <div class="dive-map-panel"><div id="dive-map-canvas" aria-label="Dive sites map"></div><button class="btn dive-depth-toggle" id="dive-depth-toggle" type="button" aria-pressed="false" disabled>Depth chart</button>${diveMapLegendHTML()}<div id="dive-map-note" class="dive-map-note">Map loading…</div></div>
       <aside class="dive-list-panel"><div id="dive-list" class="dive-list"></div></aside>
       <aside class="dive-inspector" id="dive-inspector"><div class="dive-empty"><strong>Select a site</strong><span>Details, caveats and source links appear here.</span></div></aside>
     </section>
   </main>`;
 }
 
-export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.geojson",onBack=()=>{},leaflet=null,geolocation=globalThis.navigator?.geolocation}={}){
+export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.geojson",onBack=()=>{},leaflet=null,geolocation=globalThis.navigator?.geolocation,storage=null,photoFetch=(...args)=>fetch(...args)}={}){
   let disposed=false;
   let map=null;
   let layer=null;
   let dotLayer=null;
   let dotRenderer=null;
+  let seaChart=null;
+  let spotLayer=null;
+  let chartOn=false;
+  try{storage??=globalThis.localStorage}catch{storage=null}
   // Every mapped site gets a light canvas dot; full SVG pins (DOM elements) are
   // drawn for the sites inside the current view, at most PIN_LIMIT at a time.
   const PIN_LIMIT=300;
@@ -107,7 +125,7 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     query:root.querySelector("#dive-query"),country:root.querySelector("#dive-country"),region:root.querySelector("#dive-region"),source:root.querySelector("#dive-source"),level:root.querySelector("#dive-level"),kind:root.querySelector("#dive-kind"),quality:root.querySelector("#dive-quality"),
     depth:root.querySelector("#dive-depth"),wildlife:root.querySelector("#dive-wildlife"),wildlifeMode:root.querySelector("#dive-wildlife-mode"),sort:root.querySelector("#dive-sort"),locate:root.querySelector("#dive-locate"),stats:root.querySelector("#dive-stats"),
     list:root.querySelector("#dive-list"),inspector:root.querySelector("#dive-inspector"),map:root.querySelector("#dive-map-canvas"),
-    note:root.querySelector("#dive-map-note"),locationStatus:root.querySelector("#dive-location-status"),csv:root.querySelector("#dive-export-csv"),geojson:root.querySelector("#dive-export-geojson")
+    note:root.querySelector("#dive-map-note"),depthToggle:root.querySelector("#dive-depth-toggle"),locationStatus:root.querySelector("#dive-location-status"),csv:root.querySelector("#dive-export-csv"),geojson:root.querySelector("#dive-export-geojson")
   };
   root.querySelector("[data-go-diverse]")?.addEventListener("click",onBack);
   const countryCounts=new Map();
@@ -144,6 +162,13 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     state.selected=feature?.properties?.ID==null?null:String(feature.properties.ID);
     diveLog.selectSite(feature);
     elements.inspector.innerHTML=featureDetail(feature,{origin:state.origin});
+    const gallery=document.createElement("section");
+    gallery.className="dive-photos";
+    gallery.innerHTML='<strong>Photos</strong><div role="status">Looking for photos…</div>';
+    elements.inspector.querySelector(".dive-detail")?.append(gallery);
+    const photoBox=gallery.lastElementChild;
+    fetchDivePhotos(feature,photoFetch).then(photos=>{if(!disposed)photoBox.innerHTML=photoGalleryHTML(photos)})
+      .catch(()=>{if(!disposed)photoBox.textContent="Photos are unavailable right now. Try the Google links above."});
     const estimate=elements.inspector.querySelector("[data-dive-depth-estimate]");
     estimate?.addEventListener("click",async()=>{
       const result=elements.inspector.querySelector("[data-dive-depth-result]");
@@ -169,6 +194,48 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     if(marker&&map){marker.openPopup();if(zoom)map.setView(marker.getLatLng(),Math.max(map.getZoom(),11),{animate:true})}
     elements.map?.querySelectorAll(".dive-map-pin").forEach(el=>el.classList.toggle("is-selected",el.closest(".leaflet-marker-icon")?.getAttribute("data-site-id")===state.selected));
   };
+
+  // Own spots: tap the depth chart, read an approximate depth and save the point.
+  const drawSpots=()=>{
+    if(!spotLayer||typeof window.L.circleMarker!=="function")return;
+    spotLayer.clearLayers();
+    for(const spot of storage?readDiveSpots(storage):[]){
+      const box=document.createElement("div");
+      box.className="dive-spot-popup";
+      box.innerHTML=`<strong>${esc(spot.name)}</strong><span>${spot.lat.toFixed(5)}, ${spot.lon.toFixed(5)}</span><span>${spot.depth===null?"Depth unknown":`Seabed ~${esc(spot.depth)} m (model)`}</span><button class="btn" type="button">Delete spot</button>`;
+      box.querySelector("button").addEventListener("click",()=>{try{removeDiveSpot(storage,spot.id)}catch{}drawSpots()});
+      window.L.circleMarker([spot.lat,spot.lon],{radius:9,weight:3,color:"#fff",fillColor:"#d9480f",fillOpacity:1,bubblingMouseEvents:false})
+        .bindTooltip(`My spot: ${esc(spot.name)}`,{direction:"top"}).bindPopup(box).addTo(spotLayer);
+    }
+  };
+  const openSpotForm=latlng=>{
+    const lat=latlng.lat,lon=typeof latlng.wrap==="function"?latlng.wrap().lng:latlng.lng;
+    const box=document.createElement("form");
+    box.className="dive-spot-popup";
+    box.innerHTML=`<strong>New spot</strong><span>${lat.toFixed(5)}, ${lon.toFixed(5)}</span><span data-spot-depth role="status">Looking up seabed depth…</span><label>Name<input name="spot" maxlength="80" required autocomplete="off"></label><button class="btn" type="submit">Save my spot</button><small>Saved only in this browser. Trust the chart soundings over the model.</small>`;
+    let depth=null;
+    const depthNode=box.querySelector("[data-spot-depth]");
+    fetchDiveBathymetry({geometry:{type:"Point",coordinates:[lon,lat]},properties:{}}).then(sample=>{
+      depth=sample.status==="model"?sample.depth:null;
+      depthNode.textContent=depth===null?"No usable model depth here. Read the chart.":`Seabed ~${depth} m (EMODnet model, approximate)`;
+    }).catch(()=>{depthNode.textContent="Depth lookup unavailable. Read the chart."});
+    box.addEventListener("submit",event=>{
+      event.preventDefault();
+      try{
+        if(!storage)throw new Error("This browser blocks local storage.");
+        addDiveSpot(storage,{name:box.elements.spot.value,lat,lon,depth});
+        map?.closePopup();drawSpots();
+      }catch(error){depthNode.textContent=error?.message||"Could not save the spot."}
+    });
+    window.L.popup({maxWidth:260,autoPanPaddingTopLeft:[10,58],autoPanPaddingBottomRight:[10,10]}).setLatLng([lat,lon]).setContent(box).openOn(map);
+  };
+  elements.depthToggle?.addEventListener("click",()=>{
+    if(!map||!seaChart)return;
+    chartOn=!chartOn;
+    if(chartOn)seaChart.addTo(map);else map.removeLayer(seaChart);
+    elements.depthToggle.setAttribute("aria-pressed",String(chartOn));
+    elements.depthToggle.textContent=chartOn?"Depth on · tap map to add spot":"Depth chart";
+  });
 
   const makePin=feature=>{
     const {lat,lon}=diveFeaturePoint(feature);
@@ -380,9 +447,14 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
       maxZoom:18,attribution:'&copy; OpenStreetMap contributors'
     }).addTo(map);
+    seaChart=window.L.tileLayer(SEA_CHART_URL,{maxZoom:18,bounds:SEA_CHART_BOUNDS,attribution:'Sea chart &copy; <a href="https://www.kartverket.no/">Kartverket</a> · not for navigation'});
+    if(elements.depthToggle)elements.depthToggle.disabled=false;
     dotLayer=window.L.layerGroup().addTo(map);
     layer=window.L.layerGroup().addTo(map);
     render();
+    spotLayer=window.L.layerGroup().addTo(map);
+    drawSpots();
+    map.on?.("click",event=>{if(!disposed&&chartOn)openSpotForm(event.latlng)});
     map.on?.("moveend",()=>{if(!disposed)drawPins()});
     setTimeout(()=>map?.invalidateSize(),0);
   }catch(error){
@@ -401,6 +473,8 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     layer=null;
     dotLayer=null;
     dotRenderer=null;
+    seaChart=null;
+    spotLayer=null;
     markers.clear();
     if(window.L)delete window.L;
   };

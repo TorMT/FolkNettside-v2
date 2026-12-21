@@ -207,3 +207,15 @@
 .games-featured-body p{color:var(--ink-2);line-height:1.55}.games-featured-body h2{color:var(--ink)}.games-featured-body ul{color:var(--ink-2)}.games-featured-body li::marker{color:var(--accent)}
 .games-featured-body ul{margin:10px 0 18px;padding-left:20px;line-height:1.6}
 @media(max-width:760px){.games-featured{grid-template-columns:1fr;margin:16px 12px;padding:15px;gap:14px}.games-featured-art{min-height:120px;font-size:34px}.games-featured-body h2{font-size:24px}}
+
+/* Dive map: depth chart toggle, own spots and photo gallery. */
+.dive-depth-toggle{position:absolute;top:12px;left:56px;z-index:500;min-height:36px;padding:6px 11px;font-size:11px;box-shadow:0 2px 8px rgb(2 16 25 / .35)}
+.dive-depth-toggle[aria-pressed="true"]{background:#14658a;border-color:#fff;color:#fff}
+.dive-spot-popup{display:grid;gap:7px;min-width:190px;margin:0;color:#142c3b;font-size:12px}
+.dive-spot-popup label{display:grid;gap:3px}.dive-spot-popup input{min-width:0;padding:7px;border:1px solid #8aa1ae;border-radius:6px;background:#fff;color:#142c3b;font-size:16px}
+.dive-spot-popup small{color:#466171}
+.dive-photo-links span{color:var(--ink-2);font-size:10px}.leaflet-popup-content .dive-photo-links span{color:#466171}
+.dive-photos{display:grid;gap:7px;padding-top:9px;border-top:1px solid var(--line)}
+.dive-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:7px}
+.dive-photo-grid figure{margin:0;min-width:0}.dive-photo-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:7px;background:var(--surface-sunk)}
+.dive-photo-grid figcaption{margin-top:3px;color:var(--ink-3);font-size:9px;overflow-wrap:anywhere}
