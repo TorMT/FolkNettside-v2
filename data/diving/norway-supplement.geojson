@@ -2,7 +2,7 @@
  "type": "FeatureCollection",
  "metadata": {
   "title": "Norge – nye steder desember 2026",
-  "records": 68,
+  "records": 192,
   "source_kind": "Selected facts from cited public sources; own wording",
   "created": "2026-12-21"
  },
@@ -2613,6 +2613,4770 @@
     "Notater": "Dybde ikke oppgitt.",
     "source_urls": [
      "http://fuklogg.blogspot.com/2015/"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC110",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.239333,
+     59.077917
+    ]
+   },
+   "properties": {
+    "ID": "LC110",
+    "Navn": "Beinskjæra",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.077917,
+    "Lon": 10.239333,
+    "Dybde_min_m": 2,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og ur",
+    "Strøm_fare_forbehold": "Nær skipsleia: stig langs land.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC111",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.240972,
+     59.065667
+    ]
+   },
+   "properties": {
+    "ID": "LC111",
+    "Navn": "Håholmen vest",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.065667,
+    "Lon": 10.240972,
+    "Dybde_min_m": 8,
+    "Dybde_max_m": 14,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Sand, ur og lav vegg",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC112",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.242778,
+     59.066056
+    ]
+   },
+   "properties": {
+    "ID": "LC112",
+    "Navn": "Livbåten, Håholmen",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.066056,
+    "Lon": 10.242778,
+    "Dybde_min_m": 8,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Sand og vegg",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Livbåt på 15 m.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC113",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.255222,
+     59.069528
+    ]
+   },
+   "properties": {
+    "ID": "LC113",
+    "Navn": "Kvernberget",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.069528,
+    "Lon": 10.255222,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 18,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": "Vegg og mudder",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "krabbe",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC114",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.259333,
+     59.059083
+    ]
+   },
+   "properties": {
+    "ID": "LC114",
+    "Navn": "Rørvikveggen",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.059083,
+    "Lon": 10.259333,
+    "Dybde_min_m": 3,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": "Sand, ur og vegg",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Brukes til nattdykk.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC115",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.261167,
+     59.057806
+    ]
+   },
+   "properties": {
+    "ID": "LC115",
+    "Navn": "Rørvikholmen",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.057806,
+    "Lon": 10.261167,
+    "Dybde_min_m": 3,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": "Sand, ur og vegg",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Brukes til nattdykk.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC116",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.266694,
+     59.046639
+    ]
+   },
+   "properties": {
+    "ID": "LC116",
+    "Navn": "Folehavna fort",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.046639,
+    "Lon": 10.266694,
+    "Dybde_min_m": 3,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Ur, kløfter og sand",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC117",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.265278,
+     59.04
+    ]
+   },
+   "properties": {
+    "ID": "LC117",
+    "Navn": "Holtskjær vestholmen",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.04,
+    "Lon": 10.265278,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 60,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg",
+    "Strøm_fare_forbehold": "Lett å gå for dypt.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC118",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.266056,
+     59.0385
+    ]
+   },
+   "properties": {
+    "ID": "LC118",
+    "Navn": "Holtskjær – Styrehuset",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.0385,
+    "Lon": 10.266056,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Styrehus på 25 m.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC119",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.284778,
+     59.039667
+    ]
+   },
+   "properties": {
+    "ID": "LC119",
+    "Navn": "Helleskjæret, Vesterøya",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.039667,
+    "Lon": 10.284778,
+    "Dybde_min_m": 4,
+    "Dybde_max_m": 18,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Bratt fjell, grus og røys",
+    "Strøm_fare_forbehold": "Røff sjø og strøm i sørvest.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC120",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.278,
+     59.032667
+    ]
+   },
+   "properties": {
+    "ID": "LC120",
+    "Navn": "Leikerane sørøst",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.032667,
+    "Lon": 10.278,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Svaberg, ur, sand og vegger",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC121",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.27525,
+     59.03225
+    ]
+   },
+   "properties": {
+    "ID": "LC121",
+    "Navn": "Leikerane sørvest 1",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.03225,
+    "Lon": 10.27525,
+    "Dybde_min_m": 4,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Svaberg, ur, sand og vegger",
+    "Strøm_fare_forbehold": "Nordgående strøm på 1–2 knop.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC122",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.275167,
+     59.030833
+    ]
+   },
+   "properties": {
+    "ID": "LC122",
+    "Navn": "Leikerane sørvest 2",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.030833,
+    "Lon": 10.275167,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Svaberg, ur, sand og vegger",
+    "Strøm_fare_forbehold": "Ikke egnet ved sørlig vind eller dønning.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC123",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.292528,
+     59.050833
+    ]
+   },
+   "properties": {
+    "ID": "LC123",
+    "Navn": "Brottet",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Vrak",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.050833,
+    "Lon": 10.292528,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Dampslepebåt og engelsk seilskute.",
+    "Vern_kulturminne": "Seilskuten kan være vernet. Ikke ta med noe.",
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Dybde ikke oppgitt.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC124",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.296389,
+     59.044722
+    ]
+   },
+   "properties": {
+    "ID": "LC124",
+    "Navn": "Store Lyngholmen øst",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.044722,
+    "Lon": 10.296389,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Ur og store steiner",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "torsk",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Har samme posisjon som Søndre Lyngholmen i klubbens liste.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC125",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.296389,
+     59.044722
+    ]
+   },
+   "properties": {
+    "ID": "LC125",
+    "Navn": "Søndre Lyngholmen",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.044722,
+    "Lon": 10.296389,
+    "Dybde_min_m": 4,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Ur og vegg",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Jettegryte på 18 m. Har samme posisjon som Store Lyngholmen øst i klubbens liste.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC126",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.292861,
+     59.047972
+    ]
+   },
+   "properties": {
+    "ID": "LC126",
+    "Navn": "Store Lyngholmen vest",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.047972,
+    "Lon": 10.292861,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Svaberg og terrasser",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Klubbens liste har 58° i posisjonen; rettet til 59° ut fra nabostedene.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC127",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.36809,
+     59.047398
+    ]
+   },
+   "properties": {
+    "ID": "LC127",
+    "Navn": "Osskjær",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.047398,
+    "Lon": 10.36809,
+    "Dybde_min_m": 2,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Svaberg og sprekker",
+    "Strøm_fare_forbehold": "Utsatt: krever stille vær.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Vrak fra 1882 ligger ca. 80 m unna.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC128",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.231417,
+     59.047194
+    ]
+   },
+   "properties": {
+    "ID": "LC128",
+    "Navn": "Kalvika",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.047194,
+    "Lon": 10.231417,
+    "Dybde_min_m": 3,
+    "Dybde_max_m": 18,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Lav vegg og sand",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Fungerer i hard sørvestvind.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC129",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.226694,
+     59.042222
+    ]
+   },
+   "properties": {
+    "ID": "LC129",
+    "Navn": "Lillestranden, Kjerringvik",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.042222,
+    "Lon": 10.226694,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 15,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": "Ur og lav vegg",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "krabbe; flyndre",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC130",
+   "geometry": null,
+   "properties": {
+    "ID": "LC130",
+    "Navn": "Kjerringvik båtforening",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 16,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": "Sand, vegg og ur",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Utstyret må bæres et stykke.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC131",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.234722,
+     59.040083
+    ]
+   },
+   "properties": {
+    "ID": "LC131",
+    "Navn": "Kjerringholmane nord",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.040083,
+    "Lon": 10.234722,
+    "Dybde_min_m": 7,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Svaberg og sprekker",
+    "Strøm_fare_forbehold": "Dønning merkes ned til 20 m i grov sjø.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC132",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.234333,
+     59.036194
+    ]
+   },
+   "properties": {
+    "ID": "LC132",
+    "Navn": "Kjerringholmane sør",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.036194,
+    "Lon": 10.234333,
+    "Dybde_min_m": 4,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Svaberg og sprekker",
+    "Strøm_fare_forbehold": "Utsatt i grov sjø.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC133",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.229472,
+     59.034472
+    ]
+   },
+   "properties": {
+    "ID": "LC133",
+    "Navn": "Martaholmen",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.034472,
+    "Lon": 10.229472,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Dybde ikke oppgitt.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC134",
+   "geometry": null,
+   "properties": {
+    "ID": "LC134",
+    "Navn": "Gonsbukta",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": "Sand, ur og svaberg",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Jettegryter.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC135",
+   "geometry": null,
+   "properties": {
+    "ID": "LC135",
+    "Navn": "Pelikanbukta, Gon",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": "Svaberg med terrasser",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Mest liv på 15–20 m.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC136",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.235528,
+     59.030472
+    ]
+   },
+   "properties": {
+    "ID": "LC136",
+    "Navn": "Flaten",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.030472,
+    "Lon": 10.235528,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Marbakke, svaberg og ur",
+    "Strøm_fare_forbehold": "Utsatt: bare i rolig vær.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC137",
+   "geometry": null,
+   "properties": {
+    "ID": "LC137",
+    "Navn": "Meldeskjær",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": 8,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Bratt vegg og terrasser",
+    "Strøm_fare_forbehold": "Strøm, ubeskyttet.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC138",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.229083,
+     58.978333
+    ]
+   },
+   "properties": {
+    "ID": "LC138",
+    "Navn": "Ertholmen, Rauer",
+    "Land": "Norge",
+    "Område": "Larvik / Svenner",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.978333,
+    "Lon": 10.229083,
+    "Dybde_min_m": 4,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Ur, svaberg og grus",
+    "Strøm_fare_forbehold": "Bare i godt vær.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Gjennomsvømbar jettegryte.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC139",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.242778,
+     58.984333
+    ]
+   },
+   "properties": {
+    "ID": "LC139",
+    "Navn": "Gånarkollen, Rauer",
+    "Land": "Norge",
+    "Område": "Larvik / Svenner",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.984333,
+    "Lon": 10.242778,
+    "Dybde_min_m": 3,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Bratt fjell, sprekker og terrasser",
+    "Strøm_fare_forbehold": "Utsatt.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC140",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.215389,
+     58.977972
+    ]
+   },
+   "properties": {
+    "ID": "LC140",
+    "Navn": "Vesterskjær, Rauer",
+    "Land": "Norge",
+    "Område": "Larvik / Svenner",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.977972,
+    "Lon": 10.215389,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Store steiner og kløfter",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Grotter.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC141",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.22575,
+     58.986806
+    ]
+   },
+   "properties": {
+    "ID": "LC141",
+    "Navn": "Havneholmen, Rauer",
+    "Land": "Norge",
+    "Område": "Larvik / Svenner",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.986806,
+    "Lon": 10.22575,
+    "Dybde_min_m": 4,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Svaberg, grus og platåer",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC142",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.178417,
+     59.013111
+    ]
+   },
+   "properties": {
+    "ID": "LC142",
+    "Navn": "Fisebubåen",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.013111,
+    "Lon": 10.178417,
+    "Dybde_min_m": 3,
+    "Dybde_max_m": 15,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Knaus, røys og grus",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "krabbe",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC143",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.155047,
+     58.973303
+    ]
+   },
+   "properties": {
+    "ID": "LC143",
+    "Navn": "Oskjær, Svenner",
+    "Land": "Norge",
+    "Område": "Larvik / Svenner",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.973303,
+    "Lon": 10.155047,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Ur, svaberg og vegg",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC144",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.154611,
+     58.967306
+    ]
+   },
+   "properties": {
+    "ID": "LC144",
+    "Navn": "Bidevindsholmen",
+    "Land": "Norge",
+    "Område": "Larvik / Svenner",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.967306,
+    "Lon": 10.154611,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Ur og vegg med sprekker",
+    "Strøm_fare_forbehold": "Sterk strøm.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC145",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.145139,
+     58.965722
+    ]
+   },
+   "properties": {
+    "ID": "LC145",
+    "Navn": "Skipskjær",
+    "Land": "Norge",
+    "Område": "Larvik / Svenner",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.965722,
+    "Lon": 10.145139,
+    "Dybde_min_m": 4,
+    "Dybde_max_m": 16,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Store steiner og renner",
+    "Strøm_fare_forbehold": "Svært værutsatt.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Grotter.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC146",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.148167,
+     58.982139
+    ]
+   },
+   "properties": {
+    "ID": "LC146",
+    "Navn": "Svennerflaten",
+    "Land": "Norge",
+    "Område": "Larvik / Svenner",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.982139,
+    "Lon": 10.148167,
+    "Dybde_min_m": 8,
+    "Dybde_max_m": 35,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Bratt vegg og terrasser",
+    "Strøm_fare_forbehold": "Varierende strøm.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC147",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.152278,
+     58.971972
+    ]
+   },
+   "properties": {
+    "ID": "LC147",
+    "Navn": "Svenner øst",
+    "Land": "Norge",
+    "Område": "Larvik / Svenner",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.971972,
+    "Lon": 10.152278,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Bratt fjell, sprekker og terrasser",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Fungerer i sterk sørvestvind.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC148",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.136806,
+     58.970139
+    ]
+   },
+   "properties": {
+    "ID": "LC148",
+    "Navn": "Ferjeholmen, Svenner",
+    "Land": "Norge",
+    "Område": "Larvik / Svenner",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.970139,
+    "Lon": 10.136806,
+    "Dybde_min_m": 8,
+    "Dybde_max_m": 22,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Store steiner og grus",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Grotter.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC149",
+   "geometry": null,
+   "properties": {
+    "ID": "LC149",
+    "Navn": "Svennerskaten",
+    "Land": "Norge",
+    "Område": "Larvik / Svenner",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": 8,
+    "Dybde_max_m": 100,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Grunne, tare og kløfter",
+    "Strøm_fare_forbehold": "Værhardt: bare i pent vær.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Stuper mot 100 m. Posisjonen i klubbens liste er tydelig feilskrevet og er utelatt.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC150",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.172972,
+     58.995528
+    ]
+   },
+   "properties": {
+    "ID": "LC150",
+    "Navn": "Blyrauva",
+    "Land": "Norge",
+    "Område": "Larvik / Svenner",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.995528,
+    "Lon": 10.172972,
+    "Dybde_min_m": 12,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Skråning og ur",
+    "Strøm_fare_forbehold": "Utsatt, til tider sterk strøm.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC151",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.242722,
+     59.070194
+    ]
+   },
+   "properties": {
+    "ID": "LC151",
+    "Navn": "Karibåen",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.070194,
+    "Lon": 10.242722,
+    "Dybde_min_m": 6,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Bratt fjell, vegg og terrasser",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC152",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.258222,
+     58.986583
+    ]
+   },
+   "properties": {
+    "ID": "LC152",
+    "Navn": "Bonden",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.986583,
+    "Lon": 10.258222,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Bratt fjell, store steiner og ur",
+    "Strøm_fare_forbehold": "Utsatt allerede i bris; strøm.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC153",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.292944,
+     59.057111
+    ]
+   },
+   "properties": {
+    "ID": "LC153",
+    "Navn": "Terneskjæret",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.057111,
+    "Lon": 10.292944,
+    "Dybde_min_m": 4,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Sand, vegg og ur",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Fungerer i sterk vind.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC154",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.30325,
+     59.053111
+    ]
+   },
+   "properties": {
+    "ID": "LC154",
+    "Navn": "Ertsvikodden",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.053111,
+    "Lon": 10.30325,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Svaberg og marbakke",
+    "Strøm_fare_forbehold": "Utsatt i vind fra sørøst til sørvest.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC155",
+   "geometry": null,
+   "properties": {
+    "ID": "LC155",
+    "Navn": "Skåreskjæra",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": 8,
+    "Dybde_max_m": 60,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Bratte terrasser og grus",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "krabbe",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC156",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.260528,
+     59.051972
+    ]
+   },
+   "properties": {
+    "ID": "LC156",
+    "Navn": "Øgårdsbåen",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.051972,
+    "Lon": 10.260528,
+    "Dybde_min_m": 4,
+    "Dybde_max_m": 60,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Terrasser, grus og mudder",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "krabbe",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC157",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.265528,
+     59.039556
+    ]
+   },
+   "properties": {
+    "ID": "LC157",
+    "Navn": "Gyda",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Vrak",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.039556,
+    "Lon": 10.265528,
+    "Dybde_min_m": 4,
+    "Dybde_max_m": 16,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Grus og mudder",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Spanter på 14–16 m.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC158",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.164083,
+     59.005778
+    ]
+   },
+   "properties": {
+    "ID": "LC158",
+    "Navn": "Coaster",
+    "Land": "Norge",
+    "Område": "Larvik / Svenner",
+    "Kategori": "Vrak",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.005778,
+    "Lon": 10.164083,
+    "Dybde_min_m": 3,
+    "Dybde_max_m": 15,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Bergnabber, grus og røys",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Kystfrakter.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC159",
+   "geometry": null,
+   "properties": {
+    "ID": "LC159",
+    "Navn": "Veslehetta",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Bratt fjell, sprekker og terrasser",
+    "Strøm_fare_forbehold": "Utsatt, sterk strøm.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Teglrør på ca. 18 m.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC160",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.300056,
+     59.052639
+    ]
+   },
+   "properties": {
+    "ID": "LC160",
+    "Navn": "Saltskjæret",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.052639,
+    "Lon": 10.300056,
+    "Dybde_min_m": 8,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Renne, ur, vegg og sand",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC161",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.310861,
+     59.063028
+    ]
+   },
+   "properties": {
+    "ID": "LC161",
+    "Navn": "Strandvika, Tønsberg Tønne",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.063028,
+    "Lon": 10.310861,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 22,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og ur",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Fungerer i røff sørvestvind.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC162",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.310444,
+     59.058806
+    ]
+   },
+   "properties": {
+    "ID": "LC162",
+    "Navn": "Tønsberg Tønne",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.058806,
+    "Lon": 10.310444,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og ur",
+    "Strøm_fare_forbehold": "Litt utsatt.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC163",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.281444,
+     59.053778
+    ]
+   },
+   "properties": {
+    "ID": "LC163",
+    "Navn": "Krokane og Vabakkane",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.053778,
+    "Lon": 10.281444,
+    "Dybde_min_m": 8,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Kløfter, vegger, terrasser og tare",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC164",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.306472,
+     59.053472
+    ]
+   },
+   "properties": {
+    "ID": "LC164",
+    "Navn": "Ukjent lekter, Vesterøya",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Vrak",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.053472,
+    "Lon": 10.306472,
+    "Dybde_min_m": 19,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Sand, svaberg og røys",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Ukjent lekter.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Jettegryte på 16 m.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC165",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.263944,
+     59.054861
+    ]
+   },
+   "properties": {
+    "ID": "LC165",
+    "Navn": "Blyreva",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.054861,
+    "Lon": 10.263944,
+    "Dybde_min_m": 2,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg, ur, svaberg og sand",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "krabbe",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC166",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.321056,
+     58.990083
+    ]
+   },
+   "properties": {
+    "ID": "LC166",
+    "Navn": "Sydøstgrunnen",
+    "Land": "Norge",
+    "Område": "Larvik / Svenner",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.990083,
+    "Lon": 10.321056,
+    "Dybde_min_m": 8,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg, ur, svaberg og sand",
+    "Strøm_fare_forbehold": "Svært utsatt, strøm opp til 4–5 knop. Bare for erfarne.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Går dypere enn sportsdykking. Klubbens liste har 59°59; rettet til 58°59 ut fra Tønsberg Dykkeklubb.",
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC167",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.265889,
+     59.052194
+    ]
+   },
+   "properties": {
+    "ID": "LC167",
+    "Navn": "Susevika, Vesterøya",
+    "Land": "Norge",
+    "Område": "Sandefjord / Vestfold",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.052194,
+    "Lon": 10.265889,
+    "Dybde_min_m": 6,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Slette, vegg og ur",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "leppefisk; torsk; krabbe",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC168",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.48925,
+     59.239483
+    ]
+   },
+   "properties": {
+    "ID": "LC168",
+    "Navn": "Ormøya",
+    "Land": "Norge",
+    "Område": "Tønsberg / Færder",
+    "Kategori": "Vrak",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.239483,
+    "Lon": 10.48925,
+    "Dybde_min_m": 12,
+    "Dybde_max_m": 16,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Sand og stein",
+    "Strøm_fare_forbehold": "Dårlig sikt vår og sommer.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "MTB og tysk vaktbåt.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC169",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.478917,
+     59.22055
+    ]
+   },
+   "properties": {
+    "ID": "LC169",
+    "Navn": "Tobakksrullen (Steinklosskjær)",
+    "Land": "Norge",
+    "Område": "Tønsberg / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.22055,
+    "Lon": 10.478917,
+    "Dybde_min_m": 8,
+    "Dybde_max_m": 16,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og stein",
+    "Strøm_fare_forbehold": "Mye båttrafikk i sesongen.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC170",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.54745,
+     59.1873
+    ]
+   },
+   "properties": {
+    "ID": "LC170",
+    "Navn": "Ramsholmen lykt",
+    "Land": "Norge",
+    "Område": "Tønsberg / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.1873,
+    "Lon": 10.54745,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 32,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg, stein og overheng",
+    "Strøm_fare_forbehold": "Utsatt for sønnavind.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC171",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.583517,
+     59.184117
+    ]
+   },
+   "properties": {
+    "ID": "LC171",
+    "Navn": "Utfisken",
+    "Land": "Norge",
+    "Område": "Tønsberg / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.184117,
+    "Lon": 10.583517,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 32,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg, stein og overheng",
+    "Strøm_fare_forbehold": "Utsatt for sønnavind.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC172",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.544633,
+     59.159333
+    ]
+   },
+   "properties": {
+    "ID": "LC172",
+    "Navn": "Vierskjær",
+    "Land": "Norge",
+    "Område": "Tønsberg / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.159333,
+    "Lon": 10.544633,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg, stein og sand",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC173",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.578517,
+     59.20145
+    ]
+   },
+   "properties": {
+    "ID": "LC173",
+    "Navn": "Garnholmsund",
+    "Land": "Norge",
+    "Område": "Tønsberg / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.20145,
+    "Lon": 10.578517,
+    "Dybde_min_m": 3,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg, sand og stein",
+    "Strøm_fare_forbehold": "Utsatt for sønnavind. Fuglefredning 15. april–15. juli: hold 50 m avstand, også under vann.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC174",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.58885,
+     59.171183
+    ]
+   },
+   "properties": {
+    "ID": "LC174",
+    "Navn": "Havskåren",
+    "Land": "Norge",
+    "Område": "Tønsberg / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.171183,
+    "Lon": 10.58885,
+    "Dybde_min_m": 3,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og stein",
+    "Strøm_fare_forbehold": "Utsatt for sønnavind.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC175",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.576233,
+     59.186667
+    ]
+   },
+   "properties": {
+    "ID": "LC175",
+    "Navn": "Skarvesete",
+    "Land": "Norge",
+    "Område": "Tønsberg / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.186667,
+    "Lon": 10.576233,
+    "Dybde_min_m": 3,
+    "Dybde_max_m": 17,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg, sand og stein",
+    "Strøm_fare_forbehold": "Utsatt for sønnavind. Fuglefredning 15. april–15. juli: hold 50 m avstand, også under vann.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Kløfter.",
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC176",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.55845,
+     59.17735
+    ]
+   },
+   "properties": {
+    "ID": "LC176",
+    "Navn": "Vestre Klauver sør",
+    "Land": "Norge",
+    "Område": "Tønsberg / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.17735,
+    "Lon": 10.55845,
+    "Dybde_min_m": 3,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Sand og stein",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Motor og vrakrester.",
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC177",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.71,
+     59.17
+    ]
+   },
+   "properties": {
+    "ID": "LC177",
+    "Navn": "Søndre Missingen (Ovnskjær)",
+    "Land": "Norge",
+    "Område": "Tønsberg / Færder",
+    "Kategori": "Vrak",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.17,
+    "Lon": 10.71,
+    "Dybde_min_m": 3,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og stein",
+    "Strøm_fare_forbehold": "Utsatt for sønnavind. Fuglefredning 15. april–15. juli: hold 50 m avstand, også under vann.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Kanoner og stort anker.",
+    "Vern_kulturminne": "Trolig vernet skipsfunn. Se, men ikke rør eller ta med noe.",
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Posisjonen er med vilje avrundet til ca. 1 km.",
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC178",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.50115,
+     59.185233
+    ]
+   },
+   "properties": {
+    "ID": "LC178",
+    "Navn": "Bassen",
+    "Land": "Norge",
+    "Område": "Tønsberg / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.185233,
+    "Lon": 10.50115,
+    "Dybde_min_m": 3,
+    "Dybde_max_m": 38,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og sand",
+    "Strøm_fare_forbehold": "Utsatt for sønnavind.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Overheng på ca. 25 m.",
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC179",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.518383,
+     59.173083
+    ]
+   },
+   "properties": {
+    "ID": "LC179",
+    "Navn": "Kråkene",
+    "Land": "Norge",
+    "Område": "Tønsberg / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.173083,
+    "Lon": 10.518383,
+    "Dybde_min_m": 3,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og sand",
+    "Strøm_fare_forbehold": "Utsatt for sønnavind.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC180",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.5987,
+     59.175517
+    ]
+   },
+   "properties": {
+    "ID": "LC180",
+    "Navn": "Fulehuk",
+    "Land": "Norge",
+    "Område": "Tønsberg / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.175517,
+    "Lon": 10.5987,
+    "Dybde_min_m": 3,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og sand",
+    "Strøm_fare_forbehold": "Utsatt for sønnavind.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC181",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.599167,
+     59.15865
+    ]
+   },
+   "properties": {
+    "ID": "LC181",
+    "Navn": "Rauergrunnen",
+    "Land": "Norge",
+    "Område": "Tønsberg / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.15865,
+    "Lon": 10.599167,
+    "Dybde_min_m": 8,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Stein, fjell og sand",
+    "Strøm_fare_forbehold": "Utsatt for sønnavind.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Motordeler fra vrak på ca. 20 m.",
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC182",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.626117,
+     59.160817
+    ]
+   },
+   "properties": {
+    "ID": "LC182",
+    "Navn": "Hollenderbåen",
+    "Land": "Norge",
+    "Område": "Tønsberg / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.160817,
+    "Lon": 10.626117,
+    "Dybde_min_m": 9,
+    "Dybde_max_m": 100,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegger, daler og stein",
+    "Strøm_fare_forbehold": "Værutsatt, svært dypt på østsiden.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC183",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.530717,
+     59.18595
+    ]
+   },
+   "properties": {
+    "ID": "LC183",
+    "Navn": "Skjellerø øst",
+    "Land": "Norge",
+    "Område": "Tønsberg / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.18595,
+    "Lon": 10.530717,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og stein",
+    "Strøm_fare_forbehold": "Utsatt for vind fra øst og nord.",
+    "Observert_dyreliv": "krabbe",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC184",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.52595,
+     59.215567
+    ]
+   },
+   "properties": {
+    "ID": "LC184",
+    "Navn": "Vestre Bolæren vest",
+    "Land": "Norge",
+    "Område": "Tønsberg / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.215567,
+    "Lon": 10.52595,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Steinrøys",
+    "Strøm_fare_forbehold": "Hummerreservat. Militære rester: ikke rør.",
+    "Observert_dyreliv": "hummer",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC185",
+   "geometry": null,
+   "properties": {
+    "ID": "LC185",
+    "Navn": "Gåsø nordøst (Jacob og Swift)",
+    "Land": "Norge",
+    "Område": "Tønsberg / Færder",
+    "Kategori": "Vrak",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 42,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Sand",
+    "Strøm_fare_forbehold": "Ofte dårlig sikt. Fiskeutstyr på vrakene og båttrafikk.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Vrakene Jacob og Swift.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC186",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.490983,
+     59.175417
+    ]
+   },
+   "properties": {
+    "ID": "LC186",
+    "Navn": "Lindholmen sørøst",
+    "Land": "Norge",
+    "Område": "Tønsberg / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.175417,
+    "Lon": 10.490983,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og sand",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC187",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.9847,
+     59.294817
+    ]
+   },
+   "properties": {
+    "ID": "LC187",
+    "Navn": "Lille Rauer vest",
+    "Land": "Norge",
+    "Område": "Tønsberg / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.294817,
+    "Lon": 10.9847,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 54,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og sand",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Sprekker og overheng.",
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC188",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.47705,
+     59.249917
+    ]
+   },
+   "properties": {
+    "ID": "LC188",
+    "Navn": "Rødstein, Husvik",
+    "Land": "Norge",
+    "Område": "Tønsberg / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.249917,
+    "Lon": 10.47705,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": "Vegg og sand",
+    "Strøm_fare_forbehold": "Mange badende om sommeren.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC189",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.360667,
+     59.183917
+    ]
+   },
+   "properties": {
+    "ID": "LC189",
+    "Navn": "Storebukt, Tenvik",
+    "Land": "Norge",
+    "Område": "Tønsberg / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.183917,
+    "Lon": 10.360667,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 35,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": "Vegg og sand",
+    "Strøm_fare_forbehold": "Båttrafikk i sundet, få parkeringsplasser.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC190",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.52165,
+     59.078617
+    ]
+   },
+   "properties": {
+    "ID": "LC190",
+    "Navn": "Store Færder nord",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.078617,
+    "Lon": 10.52165,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Stein",
+    "Strøm_fare_forbehold": "Utsatt for nordavind.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC191",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.5219,
+     59.06155
+    ]
+   },
+   "properties": {
+    "ID": "LC191",
+    "Navn": "Store Færder sørvest",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.06155,
+    "Lon": 10.5219,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og sand",
+    "Strøm_fare_forbehold": "Utsatt for sønnavind.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Dybde ikke oppgitt.",
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC192",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.535733,
+     59.059683
+    ]
+   },
+   "properties": {
+    "ID": "LC192",
+    "Navn": "Knappeskjær",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.059683,
+    "Lon": 10.535733,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg",
+    "Strøm_fare_forbehold": "Utsatt for sønnavind.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Dybde ikke oppgitt.",
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC193",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.5108,
+     59.053633
+    ]
+   },
+   "properties": {
+    "ID": "LC193",
+    "Navn": "Høftøya (monitoren Thor)",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Vrak",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.053633,
+    "Lon": 10.5108,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 15,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Stein og fjell",
+    "Strøm_fare_forbehold": "Utsatt for sønnavind.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Panserfartøyet Thor. Overbygget er synlig over vann.",
+    "Vern_kulturminne": "Skipet er over 100 år gammelt og kan være vernet. Ikke ta med noe.",
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC194",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.5255,
+     59.026633
+    ]
+   },
+   "properties": {
+    "ID": "LC194",
+    "Navn": "Færder fyr",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.026633,
+    "Lon": 10.5255,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og sand",
+    "Strøm_fare_forbehold": "Mye båttrafikk om sommeren.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC195",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.462533,
+     59.047617
+    ]
+   },
+   "properties": {
+    "ID": "LC195",
+    "Navn": "Laksskjær",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.047617,
+    "Lon": 10.462533,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og stein",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC196",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.53,
+     59.03
+    ]
+   },
+   "properties": {
+    "ID": "LC196",
+    "Navn": "Bøla",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Vrak",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.03,
+    "Lon": 10.53,
+    "Dybde_min_m": 3,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": "Utsatt for sønnavind.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Fredet vrak.",
+    "Vern_kulturminne": "Klubben oppgir at vraket er fredet. Se, men ikke rør.",
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Posisjonen er med vilje avrundet til ca. 1 km.",
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC197",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.395633,
+     59.039633
+    ]
+   },
+   "properties": {
+    "ID": "LC197",
+    "Navn": "Svartskjær, Tjøme",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.039633,
+    "Lon": 10.395633,
+    "Dybde_min_m": 3,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og sand",
+    "Strøm_fare_forbehold": "Utsatt for sørvestvind. Bratt kant.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC198",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.4589,
+     59.048433
+    ]
+   },
+   "properties": {
+    "ID": "LC198",
+    "Navn": "Gloskjær",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.048433,
+    "Lon": 10.4589,
+    "Dybde_min_m": 12,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og stein",
+    "Strøm_fare_forbehold": "Utsatt for sønnavind.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC199",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.484917,
+     59.10085
+    ]
+   },
+   "properties": {
+    "ID": "LC199",
+    "Navn": "Busteinsund",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.10085,
+    "Lon": 10.484917,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Fjell, stein og sand",
+    "Strøm_fare_forbehold": "Trangt med båttrafikk om sommeren.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC200",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.488683,
+     59.093167
+    ]
+   },
+   "properties": {
+    "ID": "LC200",
+    "Navn": "Østre Bustein sør",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.093167,
+    "Lon": 10.488683,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Fjell og stein",
+    "Strøm_fare_forbehold": "Utsatt for sønnavind.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC201",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.506433,
+     59.105783
+    ]
+   },
+   "properties": {
+    "ID": "LC201",
+    "Navn": "Lille Fjærskjær",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.105783,
+    "Lon": 10.506433,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og stein",
+    "Strøm_fare_forbehold": "Strøm.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC202",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.4894,
+     59.086333
+    ]
+   },
+   "properties": {
+    "ID": "LC202",
+    "Navn": "Kringlene",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.086333,
+    "Lon": 10.4894,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og stein",
+    "Strøm_fare_forbehold": "Utsatt for sønnavind.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Brukes til nattdykk.",
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC203",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.450083,
+     59.049983
+    ]
+   },
+   "properties": {
+    "ID": "LC203",
+    "Navn": "Kløvningen",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.049983,
+    "Lon": 10.450083,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 15,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Fjell, stein og sand",
+    "Strøm_fare_forbehold": "Skjær i området.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC204",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.466217,
+     59.140817
+    ]
+   },
+   "properties": {
+    "ID": "LC204",
+    "Navn": "Mostein nord",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.140817,
+    "Lon": 10.466217,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Stein og fjell",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Huler.",
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC205",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.438667,
+     59.1323
+    ]
+   },
+   "properties": {
+    "ID": "LC205",
+    "Navn": "Kjerringskrævet",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.1323,
+    "Lon": 10.438667,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 24,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC206",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.501267,
+     59.145783
+    ]
+   },
+   "properties": {
+    "ID": "LC206",
+    "Navn": "Leistein",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.145783,
+    "Lon": 10.501267,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 18,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og fjell",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Huler og kløfter.",
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC207",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.48025,
+     59.127833
+    ]
+   },
+   "properties": {
+    "ID": "LC207",
+    "Navn": "Nuvle",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.127833,
+    "Lon": 10.48025,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 28,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg med overheng",
+    "Strøm_fare_forbehold": "Utsatt for sønnavind.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC208",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.493633,
+     59.122733
+    ]
+   },
+   "properties": {
+    "ID": "LC208",
+    "Navn": "Drillene",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.122733,
+    "Lon": 10.493633,
+    "Dybde_min_m": 3,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Fjell og hyller",
+    "Strøm_fare_forbehold": "Utsatt for sønnavind.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC209",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.4618,
+     59.128567
+    ]
+   },
+   "properties": {
+    "ID": "LC209",
+    "Navn": "Galiotbåen",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Vrak",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.128567,
+    "Lon": 10.4618,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Fjell",
+    "Strøm_fare_forbehold": "Båttrafikk i sesongen.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Stålvrak.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC210",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.460833,
+     59.124917
+    ]
+   },
+   "properties": {
+    "ID": "LC210",
+    "Navn": "Ildverket",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.124917,
+    "Lon": 10.460833,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og stein",
+    "Strøm_fare_forbehold": "Båttrafikk i sesongen.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Brukes til nattdykk.",
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC211",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.385433,
+     59.1676
+    ]
+   },
+   "properties": {
+    "ID": "LC211",
+    "Navn": "Vrengensundet",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Vrak",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.1676,
+    "Lon": 10.385433,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 32,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Sand og vegg",
+    "Strøm_fare_forbehold": "Båttrafikk, periodevis dårlig sikt.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Vrak i sundet.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC212",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.380483,
+     59.094933
+    ]
+   },
+   "properties": {
+    "ID": "LC212",
+    "Navn": "Dirhueskjær",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.094933,
+    "Lon": 10.380483,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 18,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og sand",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC213",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.366817,
+     59.087133
+    ]
+   },
+   "properties": {
+    "ID": "LC213",
+    "Navn": "Nylandsbåen",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.087133,
+    "Lon": 10.366817,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg og stein",
+    "Strøm_fare_forbehold": "Utsatt for sønnavind.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Jettegryte på 16–17 m.",
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC214",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.339317,
+     59.093083
+    ]
+   },
+   "properties": {
+    "ID": "LC214",
+    "Navn": "Stauper",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.093083,
+    "Lon": 10.339317,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 18,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": "Mye båttrafikk om sommeren.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC215",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.37935,
+     59.1347
+    ]
+   },
+   "properties": {
+    "ID": "LC215",
+    "Navn": "Svelvikstranda",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.1347,
+    "Lon": 10.37935,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 60,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": "Sand og vegg",
+    "Strøm_fare_forbehold": "Båttrafikk. Veien er stengt for biler om sommeren.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC216",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.382217,
+     59.116567
+    ]
+   },
+   "properties": {
+    "ID": "LC216",
+    "Navn": "Langvika, Bekkevika",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.116567,
+    "Lon": 10.382217,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": "Sand og vegg",
+    "Strøm_fare_forbehold": "Mange badende.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC217",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.39325,
+     59.080133
+    ]
+   },
+   "properties": {
+    "ID": "LC217",
+    "Navn": "Mostranda",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 59.080133,
+    "Lon": 10.39325,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 14,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": "Sand og vegg",
+    "Strøm_fare_forbehold": "Mange badende.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC218",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.632751,
+     58.327133
+    ]
+   },
+   "properties": {
+    "ID": "LC218",
+    "Navn": "Gråholmen, Grimstad",
+    "Land": "Norge",
+    "Område": "Grimstad",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.327133,
+    "Lon": 8.632751,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Skjellsand og tareskog",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Klubben bruker samme kartpunkt for SOBA.",
+    "source_urls": [
+     "https://www.uvktriton.no/dykkesteder-2/"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC219",
+   "geometry": null,
+   "properties": {
+    "ID": "LC219",
+    "Navn": "SOBA, Grimstad",
+    "Land": "Norge",
+    "Område": "Grimstad",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Skjellsand og tareskog",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Kartlenken er lik Gråholmen, så posisjonen er utelatt.",
+    "source_urls": [
+     "https://www.uvktriton.no/dykkesteder-2/"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC220",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.554896,
+     58.296277
+    ]
+   },
+   "properties": {
+    "ID": "LC220",
+    "Navn": "Bjorøy Svartskjær",
+    "Land": "Norge",
+    "Område": "Grimstad",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.296277,
+    "Lon": 8.554896,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Skjellsand",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.uvktriton.no/dykkesteder-2/"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC221",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.664994,
+     58.33448
+    ]
+   },
+   "properties": {
+    "ID": "LC221",
+    "Navn": "Tønneholmen",
+    "Land": "Norge",
+    "Område": "Grimstad",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.33448,
+    "Lon": 8.664994,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Skjellsand og tareskog",
+    "Strøm_fare_forbehold": "Moderat til sterk strøm.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.uvktriton.no/dykkesteder-2/"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC222",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.549269,
+     58.283704
+    ]
+   },
+   "properties": {
+    "ID": "LC222",
+    "Navn": "Helleskjær, Grimstad",
+    "Land": "Norge",
+    "Område": "Grimstad",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.283704,
+    "Lon": 8.549269,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Skjellsand og tareskog",
+    "Strøm_fare_forbehold": "Lett til moderat strøm.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.uvktriton.no/dykkesteder-2/"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC223",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.658193,
+     58.307819
+    ]
+   },
+   "properties": {
+    "ID": "LC223",
+    "Navn": "Hesnesbregen",
+    "Land": "Norge",
+    "Område": "Grimstad",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.307819,
+    "Lon": 8.658193,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Skjellsand og tareskog",
+    "Strøm_fare_forbehold": "Moderat til sterk strøm. Krevende dykk.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.uvktriton.no/dykkesteder-2/"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC224",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.558866,
+     58.300196
+    ]
+   },
+   "properties": {
+    "ID": "LC224",
+    "Navn": "Morvigskjær",
+    "Land": "Norge",
+    "Område": "Grimstad",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.300196,
+    "Lon": 8.558866,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Skjellsand",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.uvktriton.no/dykkesteder-2/"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC225",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.556659,
+     58.291525
+    ]
+   },
+   "properties": {
+    "ID": "LC225",
+    "Navn": "Bjorøy, Grimstad",
+    "Land": "Norge",
+    "Område": "Grimstad",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.291525,
+    "Lon": 8.556659,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Skjellsand",
+    "Strøm_fare_forbehold": "Lett til moderat strøm.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.uvktriton.no/dykkesteder-2/"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC226",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.596487,
+     58.3362
+    ]
+   },
+   "properties": {
+    "ID": "LC226",
+    "Navn": "Gundersholmen",
+    "Land": "Norge",
+    "Område": "Grimstad",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.3362,
+    "Lon": 8.596487,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": "Lett til moderat strøm.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.uvktriton.no/dykkesteder-2/"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC227",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.649359,
+     58.345779
+    ]
+   },
+   "properties": {
+    "ID": "LC227",
+    "Navn": "Drotningvika",
+    "Land": "Norge",
+    "Område": "Grimstad",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.345779,
+    "Lon": 8.649359,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": "Skjellsand",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.uvktriton.no/dykkesteder-2/"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC228",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.512185,
+     58.265999
+    ]
+   },
+   "properties": {
+    "ID": "LC228",
+    "Navn": "Homborsund brygge",
+    "Land": "Norge",
+    "Område": "Grimstad",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.265999,
+    "Lon": 8.512185,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": "Lett til moderat strøm.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.uvktriton.no/dykkesteder-2/"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC229",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.713079,
+     58.38164
+    ]
+   },
+   "properties": {
+    "ID": "LC229",
+    "Navn": "Kvennebekken",
+    "Land": "Norge",
+    "Område": "Grimstad",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 58.38164,
+    "Lon": 8.713079,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": "Skjellsand og tareskog",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.uvktriton.no/dykkesteder-2/"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC230",
+   "geometry": null,
+   "properties": {
+    "ID": "LC230",
+    "Navn": "Rønnes, Grimstad",
+    "Land": "Norge",
+    "Område": "Grimstad",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 35,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": "Moderat strøm.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Kartlenken er lik Drotningvika, så posisjonen er utelatt.",
+    "source_urls": [
+     "https://www.uvktriton.no/dykkesteder-2/"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC231",
+   "geometry": null,
+   "properties": {
+    "ID": "LC231",
+    "Navn": "Jensholmen",
+    "Land": "Norge",
+    "Område": "Herøy / Fosnavåg",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": "Ur, grov sand og vegg",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "To skjær ca. 100 m nord for anlegget.",
+    "source_urls": [
+     "http://www.heroydk.no/index.php/jensholmen"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC232",
+   "geometry": null,
+   "properties": {
+    "ID": "LC232",
+    "Navn": "Bøholmen",
+    "Land": "Norge",
+    "Område": "Herøy / Fosnavåg",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": 2,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": "Vegger",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "http://www.heroydk.no/index.php/boholmen"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC233",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.608833,
+     62.391667
+    ]
+   },
+   "properties": {
+    "ID": "LC233",
+    "Navn": "Den Blå Lagune",
+    "Land": "Norge",
+    "Område": "Herøy / Fosnavåg",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
+    "Lat": 62.391667,
+    "Lon": 5.608833,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": "Kløfter og jettegryter",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://www.heroydk.no/index.php/bla-lagune"
     ],
     "verified_date": "2026-12-21"
    }

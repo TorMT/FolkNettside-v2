@@ -1,8 +1,8 @@
-import {mountModelScene} from "../model/model-scene.js?v=3b87b8f530fbd32dcecac63ac06048b02c69703f";
-import {mountWaveControls} from "../model/model-wave-controls.js?v=3b87b8f530fbd32dcecac63ac06048b02c69703f";
-import {validateHydroModel} from "../model/hull-surface-validator.js?v=3b87b8f530fbd32dcecac63ac06048b02c69703f";
-import {hydroPreflightHTML} from "../engineering/hydro-panel.js?v=3b87b8f530fbd32dcecac63ac06048b02c69703f";
-import {modelHydroSummaryAtAttitude,parseModelBuffer} from "./model-inspector-core.js?v=3b87b8f530fbd32dcecac63ac06048b02c69703f";
+import {mountModelScene} from "../model/model-scene.js?v=8e7cefdba57b75e4294e27d428b729c7cce91429";
+import {mountWaveControls} from "../model/model-wave-controls.js?v=8e7cefdba57b75e4294e27d428b729c7cce91429";
+import {validateHydroModel} from "../model/hull-surface-validator.js?v=8e7cefdba57b75e4294e27d428b729c7cce91429";
+import {hydroPreflightHTML} from "../engineering/hydro-panel.js?v=8e7cefdba57b75e4294e27d428b729c7cce91429";
+import {modelHydroSummaryAtAttitude,parseModelBuffer} from "./model-inspector-core.js?v=8e7cefdba57b75e4294e27d428b729c7cce91429";
 
 function fmt(value,digits=4){
   const n=Number(value);
