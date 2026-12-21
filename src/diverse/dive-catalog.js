@@ -1,8 +1,9 @@
-import {diveDistanceKm,diveFeaturePoint,diveOriginalId} from "./dive-core.js?v=700902d1c5475585f35189e558eb3572748cbafc";
+import {diveDistanceKm,diveFeaturePoint,diveOriginalId} from "./dive-core.js?v=3b87b8f530fbd32dcecac63ac06048b02c69703f";
 
 export const DIVE_CATALOG_FILES=[
   "./data/diving/norway-additions.geojson",
   "./data/diving/local-enrichments.geojson",
+  "./data/diving/norway-supplement.geojson",
   ...Array.from({length:6},(_,i)=>`./data/diving/dykkekart-${String(i+1).padStart(2,"0")}.geojson`),
   ...Array.from({length:7},(_,i)=>`./data/diving/open-divemap-${String(i+1).padStart(2,"0")}.geojson`),
   ...Array.from({length:4},(_,i)=>`./data/diving/osm-vibe-${String(i+1).padStart(2,"0")}.geojson`),

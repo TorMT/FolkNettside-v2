@@ -1,4 +1,4 @@
-import {diveFeaturePoint} from "./dive-core.js?v=700902d1c5475585f35189e558eb3572748cbafc";
+import {diveFeaturePoint} from "./dive-core.js?v=3b87b8f530fbd32dcecac63ac06048b02c69703f";
 
 // EMODnet's avg is seabed ELEVATION relative to its vertical datum.
 // A negative value corresponds to water depth; a positive value may be land.

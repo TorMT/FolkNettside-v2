@@ -1,4 +1,4 @@
-import {escapeHTML} from "./utils.js?v=700902d1c5475585f35189e558eb3572748cbafc";
+import {escapeHTML} from "./utils.js?v=3b87b8f530fbd32dcecac63ac06048b02c69703f";
 
 /** Links are derived exclusively from an already loaded/validated course. */
 export function viewerBreadcrumbHTML(resource={}){

@@ -1,4 +1,4 @@
-import {normaliseSpaceMouseSettings} from "./spacemouse-settings.js?v=700902d1c5475585f35189e558eb3572748cbafc";
+import {normaliseSpaceMouseSettings} from "./spacemouse-settings.js?v=3b87b8f530fbd32dcecac63ac06048b02c69703f";
 
 /**
  * Camera-space movement adapter for 6-DOF HID reports.
