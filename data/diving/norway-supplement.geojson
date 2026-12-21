@@ -1,0 +1,2621 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "title": "Norge – nye steder desember 2026",
+  "records": 68,
+  "source_kind": "Selected facts from cited public sources; own wording",
+  "created": "2026-12-21"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "LC042",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.62876,
+     59.85583
+    ]
+   },
+   "properties": {
+    "ID": "LC042",
+    "Navn": "Betongfyrskip Ildjernsflu",
+    "Land": "Norge",
+    "Område": "Indre Oslofjorden",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 59.85583,
+    "Lon": 10.62876,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 15,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Betongfyrskip påkjørt av DS Storesand i 1929.",
+    "Vern_kulturminne": "Skipet er over 100 år gammelt og kan være vernet. Ikke ta med noe.",
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC043",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.26778,
+     59.7225
+    ]
+   },
+   "properties": {
+    "ID": "LC043",
+    "Navn": "Condor",
+    "Land": "Norge",
+    "Område": "Drammensfjorden",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 59.7225,
+    "Lon": 10.26778,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 11,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Skøyte på 60 fot som sank i 2010. Ligger med slagside.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC044",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.8292,
+     59.14205
+    ]
+   },
+   "properties": {
+    "ID": "LC044",
+    "Navn": "Transit",
+    "Land": "Norge",
+    "Område": "Ytre Oslofjorden",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 59.14205,
+    "Lon": 10.8292,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Kantret i 1929 med cellulose. To omkom: vis respekt.",
+    "Vern_kulturminne": "Skipet er over 100 år gammelt og kan være vernet. Ikke ta med noe.",
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC045",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.04665,
+     58.96656
+    ]
+   },
+   "properties": {
+    "ID": "LC045",
+    "Navn": "M/S Bussard",
+    "Land": "Norge",
+    "Område": "Larvik / Stavern",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 58.96656,
+    "Lon": 10.04665,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Motorskip på sandbunn øst av Rakke, forlist 1962.",
+    "Vern_kulturminne": "Skipet er over 100 år gammelt og kan være vernet. Ikke ta med noe.",
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC046",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.4098,
+     59.02313
+    ]
+   },
+   "properties": {
+    "ID": "LC046",
+    "Navn": "MS Rognvær",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 59.02313,
+    "Lon": 10.4098,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Forliste i 1950 vest for Tjømebåen.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC047",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.31659,
+     59.03945
+    ]
+   },
+   "properties": {
+    "ID": "LC047",
+    "Navn": "M/S Emmy",
+    "Land": "Norge",
+    "Område": "Tjøme / Færder",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 59.03945,
+    "Lon": 10.31659,
+    "Dybde_min_m": 24,
+    "Dybde_max_m": 26,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Ligger på sand i en kløft, forlist 1960.",
+    "Vern_kulturminne": "Skipet er over 100 år gammelt og kan være vernet. Ikke ta med noe.",
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC048",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.80978,
+     58.9887
+    ]
+   },
+   "properties": {
+    "ID": "LC048",
+    "Navn": "Bergingskranen Goliath",
+    "Land": "Norge",
+    "Område": "Kragerø / Langesund",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 58.9887,
+    "Lon": 9.80978,
+    "Dybde_min_m": 35,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Bergingskran som ligger opp ned på sand, sank i 1949.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC049",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.24523,
+     59.7437
+    ]
+   },
+   "properties": {
+    "ID": "LC049",
+    "Navn": "MF Melderskin",
+    "Land": "Norge",
+    "Område": "Drammensfjorden",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 59.7437,
+    "Lon": 10.24523,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 23,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Tidligere bilferge, sank i 2014.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC050",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.55811,
+     58.8205
+    ]
+   },
+   "properties": {
+    "ID": "LC050",
+    "Navn": "Joma",
+    "Land": "Norge",
+    "Område": "Kragerø / Jomfruland",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 58.8205,
+    "Lon": 9.55811,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 60,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Forliste i 1970.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC051",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.6,
+     58.85
+    ]
+   },
+   "properties": {
+    "ID": "LC051",
+    "Navn": "Follesøy",
+    "Land": "Norge",
+    "Område": "Kragerø / Jomfruland",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 58.85,
+    "Lon": 9.6,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 14,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Forliste i 1969 sørøst for Jomfruland.",
+    "Vern_kulturminne": "Skipet er over 100 år gammelt og kan være vernet. Ikke ta med noe.",
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC052",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.59871,
+     63.56183
+    ]
+   },
+   "properties": {
+    "ID": "LC052",
+    "Navn": "Heimdal",
+    "Land": "Norge",
+    "Område": "Hitra / Frøya",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 63.56183,
+    "Lon": 8.59871,
+    "Dybde_min_m": 6,
+    "Dybde_max_m": 15,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Treskip, strandet i 1986. Bare rester.",
+    "Vern_kulturminne": "Skipet er over 100 år gammelt og kan være vernet. Ikke ta med noe.",
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC053",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.3477,
+     63.57613
+    ]
+   },
+   "properties": {
+    "ID": "LC053",
+    "Navn": "DS Elima",
+    "Land": "Norge",
+    "Område": "Agdenes / Trondheimsleia",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 63.57613,
+    "Lon": 9.3477,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Malmskip som grunnstøtte på Leksen etter kollisjon i februar 1944. Delvis hogd.",
+    "Vern_kulturminne": "Skipet er over 100 år gammelt og kan være vernet. Ikke ta med noe.",
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC054",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.07576,
+     64.76168
+    ]
+   },
+   "properties": {
+    "ID": "LC054",
+    "Navn": "MV Kongsvåg",
+    "Land": "Norge",
+    "Område": "Vikna / Namdalen",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 64.76168,
+    "Lon": 11.07576,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Sank 25. november 1990.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC055",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.21052,
+     64.46532
+    ]
+   },
+   "properties": {
+    "ID": "LC055",
+    "Navn": "KNM Ogna M315",
+    "Land": "Norge",
+    "Område": "Flatanger / Namdalen",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 64.46532,
+    "Lon": 11.21052,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 19,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Tidligere minesveiper i Sauda-klassen, for det meste av tre.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC056",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.80513,
+     64.02991
+    ]
+   },
+   "properties": {
+    "ID": "LC056",
+    "Navn": "MS Urter",
+    "Land": "Norge",
+    "Område": "Åfjord / Fosen",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 64.02991,
+    "Lon": 9.80513,
+    "Dybde_min_m": 20,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Forliste i 1966.",
+    "Vern_kulturminne": "Skipet er over 100 år gammelt og kan være vernet. Ikke ta med noe.",
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC057",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.35669,
+     63.61483
+    ]
+   },
+   "properties": {
+    "ID": "LC057",
+    "Navn": "Rugg",
+    "Land": "Norge",
+    "Område": "Hitra / Frøya",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 63.61483,
+    "Lon": 8.35669,
+    "Dybde_min_m": 12,
+    "Dybde_max_m": 60,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Forliste i 1983. Knust, og deler ligger spredt.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC058",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.66583,
+     58.33385
+    ]
+   },
+   "properties": {
+    "ID": "LC058",
+    "Navn": "Sivas",
+    "Land": "Norge",
+    "Område": "Arendal / Grimstad",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 58.33385,
+    "Lon": 8.66583,
+    "Dybde_min_m": 8,
+    "Dybde_max_m": 13,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Forliste i 1947.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC059",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.31199,
+     58.74231
+    ]
+   },
+   "properties": {
+    "ID": "LC059",
+    "Navn": "Trio",
+    "Land": "Norge",
+    "Område": "Risør / Tvedestrand",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 58.74231,
+    "Lon": 9.31199,
+    "Dybde_min_m": 46,
+    "Dybde_max_m": 65,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Akterenden på 46 m, forskipet på ca. 65 m. Forliste i 1956.",
+    "Vern_kulturminne": "Skipet er over 100 år gammelt og kan være vernet. Ikke ta med noe.",
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC060",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.36938,
+     58.74874
+    ]
+   },
+   "properties": {
+    "ID": "LC060",
+    "Navn": "Tilsit",
+    "Land": "Norge",
+    "Område": "Risør / Kragerø",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 58.74874,
+    "Lon": 9.36938,
+    "Dybde_min_m": 21,
+    "Dybde_max_m": 23,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Senket i 1943. Motor, propell og forskip kan kjennes igjen.",
+    "Vern_kulturminne": "Skipet er over 100 år gammelt og kan være vernet. Ikke ta med noe.",
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC061",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.76633,
+     58.02063
+    ]
+   },
+   "properties": {
+    "ID": "LC061",
+    "Navn": "Monsøy",
+    "Land": "Norge",
+    "Område": "Mandal / Søgne",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 58.02063,
+    "Lon": 7.76633,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 27,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Fiskefartøy. Registeret oppgir både 15 og 27 m; det høyeste er brukt.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC062",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.52983,
+     57.97362
+    ]
+   },
+   "properties": {
+    "ID": "LC062",
+    "Navn": "Inger Mari",
+    "Land": "Norge",
+    "Område": "Mandal / Lindesnes",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 57.97362,
+    "Lon": 7.52983,
+    "Dybde_min_m": 28,
+    "Dybde_max_m": 32,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Forliste i 1965.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC063",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.75725,
+     58.40385
+    ]
+   },
+   "properties": {
+    "ID": "LC063",
+    "Navn": "Olga",
+    "Land": "Norge",
+    "Område": "Arendal",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 58.40385,
+    "Lon": 8.75725,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 10,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Grunnstøtte ved Halvorsholmene 1. januar 1940. Rester etter opphogging.",
+    "Vern_kulturminne": "Skipet er over 100 år gammelt og kan være vernet. Ikke ta med noe.",
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC064",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.32034,
+     58.16684
+    ]
+   },
+   "properties": {
+    "ID": "LC064",
+    "Navn": "Ingeborg",
+    "Land": "Norge",
+    "Område": "Lillesand",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 58.16684,
+    "Lon": 8.32034,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Forliste i 1944. Rester ved Skaarebøkslene.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC065",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.19405,
+     68.45882
+    ]
+   },
+   "properties": {
+    "ID": "LC065",
+    "Navn": "Hurtigruten DS Nordstjernen",
+    "Land": "Norge",
+    "Område": "Raftsundet / Lofoten",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 68.45882,
+    "Lon": 15.19405,
+    "Dybde_min_m": 42,
+    "Dybde_max_m": 58,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Hurtigruteskip som grunnstøtte i september 1954. Fem omkom: vis respekt.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC066",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.03679,
+     69.75167
+    ]
+   },
+   "properties": {
+    "ID": "LC066",
+    "Navn": "Olsa",
+    "Land": "Norge",
+    "Område": "Kirkenes",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 69.75167,
+    "Lon": 30.03679,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 15,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Bombet av sovjetiske fly i oktober 1944, slept til Leirpollen.",
+    "Vern_kulturminne": "Skipet er over 100 år gammelt og kan være vernet. Ikke ta med noe.",
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC067",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.08535,
+     69.7173
+    ]
+   },
+   "properties": {
+    "ID": "LC067",
+    "Navn": "Dornier DO 24 Kirkenes",
+    "Land": "Norge",
+    "Område": "Kirkenes",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 69.7173,
+    "Lon": 30.08535,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Dornier Do 24 sjøfly fra 1944, ganske intakt.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC068",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.07372,
+     65.52708
+    ]
+   },
+   "properties": {
+    "ID": "LC068",
+    "Navn": "Stålegg Senior",
+    "Land": "Norge",
+    "Område": "Brønnøysund / Helgeland",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 65.52708,
+    "Lon": 12.07372,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Sank i 2003.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC069",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.49713,
+     68.03632
+    ]
+   },
+   "properties": {
+    "ID": "LC069",
+    "Navn": "MS Atlas",
+    "Land": "Norge",
+    "Område": "Ballstad / Lofoten",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 68.03632,
+    "Lon": 13.49713,
+    "Dybde_min_m": 42,
+    "Dybde_max_m": 55,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Bergingsbåt som sank to ganger, sist i mars 1978. Ligger på styrbord side.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC070",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.44037,
+     68.07154
+    ]
+   },
+   "properties": {
+    "ID": "LC070",
+    "Navn": "Karlshorst",
+    "Land": "Norge",
+    "Område": "Ballstad / Lofoten",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 68.07154,
+    "Lon": 13.44037,
+    "Dybde_min_m": 12,
+    "Dybde_max_m": 22,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Lastebåt som sank i oktober 1977 etter at lasten forskjøv seg.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC071",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.05935,
+     62.4382
+    ]
+   },
+   "properties": {
+    "ID": "LC071",
+    "Navn": "Eisstrom",
+    "Land": "Norge",
+    "Område": "Ålesund / Giske",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 62.4382,
+    "Lon": 6.05935,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": "Mulig ammunisjon i vraket: ikke rør noe.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Torpedert av ubåten Ula 24. november 1943. Hadde ammunisjon i lasten.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister. Posisjonen er grov.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC072",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.48578,
+     58.70156
+    ]
+   },
+   "properties": {
+    "ID": "LC072",
+    "Navn": "Karpfanger",
+    "Land": "Norge",
+    "Område": "Jæren",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 58.70156,
+    "Lon": 5.48578,
+    "Dybde_min_m": 35,
+    "Dybde_max_m": 38,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": "Mulig ammunisjon i vraket: ikke rør noe.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Senket i september 1942 med kanoner og ammunisjon i lasten.",
+    "Vern_kulturminne": "Skipet er over 100 år gammelt og kan være vernet. Ikke ta med noe.",
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC073",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.48826,
+     58.88329
+    ]
+   },
+   "properties": {
+    "ID": "LC073",
+    "Navn": "Weichselland",
+    "Land": "Norge",
+    "Område": "Jæren / Feistein",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 58.88329,
+    "Lon": 5.48826,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Satt på grunn etter eksplosjon i desember 1944.",
+    "Vern_kulturminne": "Skipet er over 100 år gammelt og kan være vernet. Ikke ta med noe.",
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC074",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.43862,
+     58.76718
+    ]
+   },
+   "properties": {
+    "ID": "LC074",
+    "Navn": "MS Knute Nelson",
+    "Land": "Norge",
+    "Område": "Jæren",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 58.76718,
+    "Lon": 5.43862,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Senket i 1944. Ligger på flat sand sør for Klausgrunnen.",
+    "Vern_kulturminne": "Skipet er over 100 år gammelt og kan være vernet. Ikke ta med noe.",
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC075",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.57998,
+     61.65333
+    ]
+   },
+   "properties": {
+    "ID": "LC075",
+    "Navn": "Fisketråler LaForey",
+    "Land": "Norge",
+    "Område": "Florø / Kinn",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 61.65333,
+    "Lon": 4.57998,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 35,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Britisk tråler fra 1954, ligger opp ned.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister. Posisjonen er grov.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC076",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.91666,
+     61.645
+    ]
+   },
+   "properties": {
+    "ID": "LC076",
+    "Navn": "Frankenstein",
+    "Land": "Norge",
+    "Område": "Florø / Kinn",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 61.645,
+    "Lon": 4.91666,
+    "Dybde_min_m": 9,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Tysk lasteskip som grunnstøtte 15. juni 1940.",
+    "Vern_kulturminne": "Skipet er over 100 år gammelt og kan være vernet. Ikke ta med noe.",
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister. Posisjonen er grov.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC077",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.96665,
+     61.73666
+    ]
+   },
+   "properties": {
+    "ID": "LC077",
+    "Navn": "Sonja",
+    "Land": "Norge",
+    "Område": "Florø / Kinn",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 61.73666,
+    "Lon": 4.96665,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Svensk lasteskip, minesprengt 10. juni 1940. Flere omkom: vis respekt.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister. Posisjonen er grov.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC078",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.13333,
+     61.91667
+    ]
+   },
+   "properties": {
+    "ID": "LC078",
+    "Navn": "Fechenheim",
+    "Land": "Norge",
+    "Område": "Nordfjord / Måløy",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 61.91667,
+    "Lon": 5.13333,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 15,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Forliste i 1955.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister. Posisjonen er grov.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC079",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.7402,
+     62.29105
+    ]
+   },
+   "properties": {
+    "ID": "LC079",
+    "Navn": "MK Vollert",
+    "Land": "Norge",
+    "Område": "Herøy / Ulsteinvik",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 62.29105,
+    "Lon": 5.7402,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 15,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Sank ved kai i 2008.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC080",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.28374,
+     59.14079
+    ]
+   },
+   "properties": {
+    "ID": "LC080",
+    "Navn": "Betonglekter Måløysund",
+    "Land": "Norge",
+    "Område": "Karmøy / Bokn",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 59.14079,
+    "Lon": 5.28374,
+    "Dybde_min_m": 14,
+    "Dybde_max_m": 45,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Betongskip. Baug på 14 m, akterende på 41–45 m. Forliste i 1955.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC081",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.28075,
+     62.51588
+    ]
+   },
+   "properties": {
+    "ID": "LC081",
+    "Navn": "Vasstind",
+    "Land": "Norge",
+    "Område": "Ålesund / Ellingsøya",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 62.51588,
+    "Lon": 6.28075,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Ligger ved et nedlagt fiskemottak, sank i 2005.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC082",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.54548,
+     63.14932
+    ]
+   },
+   "properties": {
+    "ID": "LC082",
+    "Navn": "Saron",
+    "Land": "Norge",
+    "Område": "Smøla / Aure",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 63.14932,
+    "Lon": 8.54548,
+    "Dybde_min_m": 2,
+    "Dybde_max_m": 6,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Sammenrast, synlig fra overflaten. Forliste i 1950.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC083",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.17818,
+     62.09701
+    ]
+   },
+   "properties": {
+    "ID": "LC083",
+    "Navn": "MS Elin",
+    "Land": "Norge",
+    "Område": "Volda / Ørsta",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 62.09701,
+    "Lon": 6.17818,
+    "Dybde_min_m": 18,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Forliste i 1979.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC084",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.63433,
+     62.381
+    ]
+   },
+   "properties": {
+    "ID": "LC084",
+    "Navn": "Fram 3",
+    "Land": "Norge",
+    "Område": "Herøy / Runde",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 62.381,
+    "Lon": 5.63433,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 17,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Nedbrutt fiskeskøyte ved Rundebrua.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC085",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.45705,
+     58.71513
+    ]
+   },
+   "properties": {
+    "ID": "LC085",
+    "Navn": "Georg L. M. Russ",
+    "Land": "Norge",
+    "Område": "Jæren",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 58.71513,
+    "Lon": 5.45705,
+    "Dybde_min_m": 42,
+    "Dybde_max_m": 51,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Tysk lasteskip senket i 1942. Midtskips 42 m, bunn 48–51 m.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC086",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.46117,
+     58.8005
+    ]
+   },
+   "properties": {
+    "ID": "LC086",
+    "Navn": "Stålholm",
+    "Land": "Norge",
+    "Område": "Jæren",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 58.8005,
+    "Lon": 5.46117,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Forliste i 1975.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC087",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.53368,
+     58.91375
+    ]
+   },
+   "properties": {
+    "ID": "LC087",
+    "Navn": "Fjording",
+    "Land": "Norge",
+    "Område": "Stavanger / Sola",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 58.91375,
+    "Lon": 5.53368,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 38,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Kantret i 1983, sank under slep i februar 1984. Ligger opp ned.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Fra et åpent vrakregister.",
+    "source_urls": [
+     "https://github.com/dykke-ellis/Dykkekart"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC088",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.473644,
+     59.520539
+    ]
+   },
+   "properties": {
+    "ID": "LC088",
+    "Navn": "Knatvoldstranda, Hurum",
+    "Land": "Norge",
+    "Område": "Ytre Oslofjorden",
+    "Kategori": "Naturdykk",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 59.520539,
+    "Lon": 10.473644,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk; privat betalingsvei via camping",
+    "Bunn_terreng": "Skrånende sand og stein",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "blekksprut; eremittkreps",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Blekksprut sent i oktober og november.",
+    "source_urls": [
+     "https://www.offbeatenwaves.com/dr-oslofjord"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC089",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.881983,
+     59.917561
+    ]
+   },
+   "properties": {
+    "ID": "LC089",
+    "Navn": "Lutvann, Oslo",
+    "Land": "Norge",
+    "Område": "Oslo (ferskvann)",
+    "Kategori": "Naturdykk",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 59.917561,
+    "Lon": 10.881983,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk; ca. 1 km å gå fra parkering",
+    "Bunn_terreng": "Slam",
+    "Strøm_fare_forbehold": "Ferskvann. Trær under vann.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": null,
+    "source_urls": [
+     "https://www.offbeatenwaves.com/dr-oslofjord"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC090",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.541278,
+     59.8915
+    ]
+   },
+   "properties": {
+    "ID": "LC090",
+    "Navn": "Sjøholmen skulpturpark, Sandvika",
+    "Land": "Norge",
+    "Område": "Indre Oslofjorden",
+    "Kategori": "Naturdykk",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 59.8915,
+    "Lon": 10.541278,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 8,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk; svøm til plattformen",
+    "Bunn_terreng": "Slam",
+    "Strøm_fare_forbehold": "Kan være islagt om vinteren.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Tolv undervannsskulpturer av Jason deCaires Taylor.",
+    "source_urls": [
+     "https://www.offbeatenwaves.com/dr-oslofjord"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC091",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.08373,
+     60.42523
+    ]
+   },
+   "properties": {
+    "ID": "LC091",
+    "Navn": "Nordre Rotøyna",
+    "Land": "Norge",
+    "Område": "Bergen / Sotra",
+    "Kategori": "Naturdykk",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 60.42523,
+    "Lon": 5.08373,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Skrånende sand med stein",
+    "Strøm_fare_forbehold": "Noe strøm mellom øyene.",
+    "Observert_dyreliv": "eremittkreps; kamskjell",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": null,
+    "source_urls": [
+     "https://www.offbeatenwaves.com/bergen"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC092",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.302031,
+     60.176329
+    ]
+   },
+   "properties": {
+    "ID": "LC092",
+    "Navn": "Skorpo Nord",
+    "Land": "Norge",
+    "Område": "Bergen / Austevoll",
+    "Kategori": "Naturdykk",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 60.176329,
+    "Lon": 5.302031,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Vegg med hyller",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "rørmark; trollkrabbe; taskekrabbe; leppefisk; torsk",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": null,
+    "source_urls": [
+     "https://www.offbeatenwaves.com/bergen"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC093",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.31816,
+     60.17096
+    ]
+   },
+   "properties": {
+    "ID": "LC093",
+    "Navn": "Skorpo Øst",
+    "Land": "Norge",
+    "Område": "Bergen / Austevoll",
+    "Kategori": "Naturdykk",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 60.17096,
+    "Lon": 5.31816,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Berg og sand, tareskog",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "leppefisk; eremittkreps; taskekrabbe",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": null,
+    "source_urls": [
+     "https://www.offbeatenwaves.com/bergen"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC094",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.008683,
+     69.664217
+    ]
+   },
+   "properties": {
+    "ID": "LC094",
+    "Navn": "MF Rya",
+    "Land": "Norge",
+    "Område": "Tromsø",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 69.664217,
+    "Lon": 19.008683,
+    "Dybde_min_m": 20,
+    "Dybde_max_m": 21,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Sand",
+    "Strøm_fare_forbehold": "Strøm i sundet; planlegg etter tidevannet.",
+    "Observert_dyreliv": "sjøpølser; nakensnegler; torsk",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Oppbrutt fergevrak uten fast bøye.",
+    "source_urls": [
+     "https://www.offbeatenwaves.com/tromso"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC095",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.477333,
+     69.746283
+    ]
+   },
+   "properties": {
+    "ID": "LC095",
+    "Navn": "Grøtfjord",
+    "Land": "Norge",
+    "Område": "Tromsø / Kvaløya",
+    "Kategori": "Naturdykk",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 69.746283,
+    "Lon": 18.477333,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk; bratt sti fra veien",
+    "Bunn_terreng": "Sand med store steiner",
+    "Strøm_fare_forbehold": "Store steiner ved inngangen, verst på fjære.",
+    "Observert_dyreliv": "sjøanemoner; slangestjerner; brennmanet",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": null,
+    "source_urls": [
+     "https://www.offbeatenwaves.com/tromso"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC096",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.309958,
+     69.44267
+    ]
+   },
+   "properties": {
+    "ID": "LC096",
+    "Navn": "Skaland",
+    "Land": "Norge",
+    "Område": "Senja",
+    "Kategori": "Naturdykk",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 69.44267,
+    "Lon": 17.309958,
+    "Dybde_min_m": 4,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk ved flytebrygge",
+    "Bunn_terreng": "Stein, så sand",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "eremittkreps; kutlinger; kamskjell",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": null,
+    "source_urls": [
+     "https://www.offbeatenwaves.com/senja"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC097",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.332086,
+     69.489713
+    ]
+   },
+   "properties": {
+    "ID": "LC097",
+    "Navn": "Tungeneset",
+    "Land": "Norge",
+    "Område": "Senja",
+    "Kategori": "Naturdykk",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 69.489713,
+    "Lon": 17.332086,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 10,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk fra rasteplassen",
+    "Bunn_terreng": "Grov sand og tare",
+    "Strøm_fare_forbehold": "Glatte steiner ved inngangen.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Grunt og lunt.",
+    "source_urls": [
+     "https://www.offbeatenwaves.com/senja"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC098",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.350019,
+     70.723827
+    ]
+   },
+   "properties": {
+    "ID": "LC098",
+    "Navn": "Kongsfjord, Veines",
+    "Land": "Norge",
+    "Område": "Berlevåg / Finnmark",
+    "Kategori": "Naturdykk",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 70.723827,
+    "Lon": 29.350019,
+    "Dybde_min_m": 4,
+    "Dybde_max_m": 6,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": "Sand og stein",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "kråkeboller; rur; sjøpølser",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": null,
+    "source_urls": [
+     "https://www.offbeatenwaves.com/finmark"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC099",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.828972,
+     71.110548
+    ]
+   },
+   "properties": {
+    "ID": "LC099",
+    "Navn": "Skarsvåg",
+    "Land": "Norge",
+    "Område": "Nordkapp / Finnmark",
+    "Kategori": "Naturdykk",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 71.110548,
+    "Lon": 25.828972,
+    "Dybde_min_m": 4,
+    "Dybde_max_m": 6,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk fra Cape Marina; spør først",
+    "Bunn_terreng": "Sand",
+    "Strøm_fare_forbehold": "Havn med båttrafikk.",
+    "Observert_dyreliv": "kråkeboller; sjøstjerner; kveite",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": null,
+    "source_urls": [
+     "https://www.offbeatenwaves.com/finmark"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC100",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.046517,
+     64.19355
+    ]
+   },
+   "properties": {
+    "ID": "LC100",
+    "Navn": "Annesteinsundet",
+    "Land": "Norge",
+    "Område": "Osen / Fosen",
+    "Kategori": "Naturdykk",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 64.19355,
+    "Lon": 10.046517,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Renne med sand og store steiner",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "sjøanemoner",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": null,
+    "source_urls": [
+     "https://www.offbeatenwaves.com/trondelag"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC101",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.134583,
+     64.06855
+    ]
+   },
+   "properties": {
+    "ID": "LC101",
+    "Navn": "Vorphaugen",
+    "Land": "Norge",
+    "Område": "Åfjord / Fosen",
+    "Kategori": "Naturdykk",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 64.06855,
+    "Lon": 10.134583,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 35,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Bratt skråning med store steiner",
+    "Strøm_fare_forbehold": "Fiskeoppdrett like ved: hold avstand.",
+    "Observert_dyreliv": "torsk; flyndre",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": null,
+    "source_urls": [
+     "https://www.offbeatenwaves.com/trondelag"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC102",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.877267,
+     64.03438
+    ]
+   },
+   "properties": {
+    "ID": "LC102",
+    "Navn": "Husmannen",
+    "Land": "Norge",
+    "Område": "Åfjord / Fosen",
+    "Kategori": "Naturdykk",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": 64.03438,
+    "Lon": 9.877267,
+    "Dybde_min_m": 15,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk fra betongbrygge ved Torvikvelen",
+    "Bunn_terreng": "Sand og stein ved vegg",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "kamskjell",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": null,
+    "source_urls": [
+     "https://www.offbeatenwaves.com/trondelag"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC103",
+   "geometry": null,
+   "properties": {
+    "ID": "LC103",
+    "Navn": "Dynamittholmen",
+    "Land": "Norge",
+    "Område": "Tromsø / Ramfjorden",
+    "Kategori": "Vegg",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk; ca. 10 min svømming",
+    "Bunn_terreng": "Vegg rundt holmen",
+    "Strøm_fare_forbehold": "Noe strøm. Veggen går dypere enn 40 m.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Klubben anbefaler minst AOWD.",
+    "source_urls": [
+     "https://sites.google.com/site/sutdykk/dykking/dykke-plasser/andre-plasser/dynamittholmen"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC104",
+   "geometry": null,
+   "properties": {
+    "ID": "LC104",
+    "Navn": "Heinkel He 111, Buvik",
+    "Land": "Norge",
+    "Område": "Tromsø / Kvaløya",
+    "Kategori": "Flyvrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": 32,
+    "Dybde_max_m": 36,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Nedstigning langs line",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Tysk bombefly som ligger opp ned etter nødlanding under krigen.",
+    "source_urls": [
+     "https://sites.google.com/site/sutdykk/dykking/dykke-plasser/kvaloeya/flyet-i-buvika"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC105",
+   "geometry": null,
+   "properties": {
+    "ID": "LC105",
+    "Navn": "Elise Schulte",
+    "Land": "Norge",
+    "Område": "Dyrøy / Troms",
+    "Kategori": "Vrak",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 38,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk under Dyrøybrua, bratt ned; line fra ca. 6 m",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": "Trang parkering ved brua.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Dampskip på 117 m fra 1942, ligger på babord side.",
+    "source_urls": [
+     "https://sites.google.com/site/sutdykk/dykking/dykke-plasser/andre-plasser/elise-schuelte"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC106",
+   "geometry": null,
+   "properties": {
+    "ID": "LC106",
+    "Navn": "Terøy",
+    "Land": "Norge",
+    "Område": "Lista / Farsund",
+    "Kategori": "Naturdykk",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": 16,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "kamskjell; krabber",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Mulig eldre skipsfunn (ballast og fliser): ikke rør noe.",
+    "source_urls": [
+     "http://fuklogg.blogspot.com/2015/"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC107",
+   "geometry": null,
+   "properties": {
+    "ID": "LC107",
+    "Navn": "Store Håøy øst",
+    "Land": "Norge",
+    "Område": "Lista / Farsund",
+    "Kategori": "Naturdykk",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "lyr; leppefisk; kamskjell; krabber",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Ligger i le ved frisk vind. Dybde ikke oppgitt.",
+    "source_urls": [
+     "http://fuklogg.blogspot.com/2015/"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC108",
+   "geometry": null,
+   "properties": {
+    "ID": "LC108",
+    "Navn": "Lindholmen vest",
+    "Land": "Norge",
+    "Område": "Lista / Farsund",
+    "Kategori": "Naturdykk",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": "Mye strøm ifølge klubbens logg.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Dybde ikke oppgitt.",
+    "source_urls": [
+     "http://fuklogg.blogspot.com/2015/"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC109",
+   "geometry": null,
+   "properties": {
+    "ID": "LC109",
+    "Navn": "Bordvika, Rosfjorden",
+    "Land": "Norge",
+    "Område": "Lyngdal",
+    "Kategori": "Naturdykk",
+    "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Kai på stedet",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "kamskjell",
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
+    "Kilde_IDer": "Nettkilder 2026-12",
+    "Notater": "Dybde ikke oppgitt.",
+    "source_urls": [
+     "http://fuklogg.blogspot.com/2015/"
+    ],
+    "verified_date": "2026-12-21"
+   }
+  }
+ ]
+}
