@@ -683,8 +683,8 @@
         "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
         "Lat": 58.22,
         "Lon": 6.53,
-        "Dybde_min_m": null,
-        "Dybde_max_m": null,
+        "Dybde_min_m": 18,
+        "Dybde_max_m": 23,
         "Kilde_nivå": "Ukjent",
         "Lokal_vanskelighetsgrad": null,
         "Adkomst": "Båt fra Kirkehamn",
@@ -696,12 +696,13 @@
         "Vern_kulturminne": "Eldre enn 100 år: automatisk vernet skipsfunn. Se, men ikke rør, grav eller ta med noe.",
         "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
         "Kilde_IDer": "Nettkilder 2026-12",
-        "Notater": "Posisjonen er med vilje avrundet til ca. 1 km fordi vraket er vernet. Dybde ikke funnet. Avklar med Flekkefjord Dykkerklubb før dykk.",
+        "Notater": "Ligger i skjærgården ved Dragøya, vest for Kirkehamn. Kildene er uenige om posisjonen med ca. 2 km, og kartpunktet er med vilje avrundet fordi vraket er vernet. Lite igjen av skroget. Granater og bomber på bunnen: ikke rør. Avklar med Flekkefjord Dykkerklubb før dykk.",
         "source_urls": [
           "http://fuklogg.blogspot.com/2012/",
           "https://www.nrk.no/sorlandet/dykkefunn-blir-film-1.5269703",
           "https://psai.com/2018/01/28/6779/",
-          "https://github.com/dykke-ellis/Dykkekart"
+          "https://github.com/dykke-ellis/Dykkekart",
+          "http://www.dykkerspots.dk/Home/VisSpot/630"
         ],
         "verified_date": "2026-12-21"
       }
