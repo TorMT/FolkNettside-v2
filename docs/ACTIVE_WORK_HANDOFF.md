@@ -51,6 +51,7 @@ Continue finishing **all existing V2 capabilities**, incrementally. **One indepe
 
 | ID | Priority | Area / acceptance criterion | Status as of 2026-10-24 | External blocker |
 | --- | --- | --- | --- | --- |
+| 2026-12-21 | Dykkerkart: klubblister | Claude | data/klubbsteder | Steder fra klubbene i Sandefjord, Tønsberg, Grimstad og Herøy, dybde på ca. 230 naturdykk, og rettet merknad på Herøy/Olaf Kyrre. Neste: flere klubber med åpne lister, og resten av Herøy-listen. |
 | 2026-12-21 | Dykkerkart: resten av Norge | Claude | data/dykkesteder-norge | 68 nye steder i norway-supplement.geojson, og ca. 600 Dykkepedia-steder har fått dybde, nivå, adkomst og vern. Kilder og utelatelser: data/diving/norway-supplement-notes.md. Neste: bekreft Achilles-forbudet og posisjoner lokalt. |
 | 2026-12-21 | Dykkerkart: dybdekart, egne steder, bilder | Claude | feat/dykkerkart-dybdekart-bilder (stablet på #289) | Av/på-knapp for Kartverkets sjøkart; trykk i kartet for modelldybde og lagring av eget sted (kun localStorage). Bilder fra Wikimedia Commons i detaljpanelet, og lenker til Google Bilder/Maps. Neste: test på ekte mobil. |
 | 2026-12-21 | Dykkerkart: 24 nye steder | Claude | data/dykkesteder-hidra-hitra | LC018–LC041 i local-enrichments.geojson (Hidra, Hitra/Frøya, Trondheimsfjorden), alle merket ubekreftet. Vernede vrak ved Hidra har avrundet posisjon. LC-ID-er regnes nå som lokal kilde. Neste: verifiser posisjon og dybde lokalt. |
