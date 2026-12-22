@@ -51,6 +51,7 @@ Continue finishing **all existing V2 capabilities**, incrementally. **One indepe
 
 | ID | Priority | Area / acceptance criterion | Status as of 2026-10-24 | External blocker |
 | --- | --- | --- | --- | --- |
+| 2026-12-22 | Siving-Mon: gjennomgang av alle kart/hendelser; vegg-feil i Vannreservoaret fikset; animasjoner i Dragvoll-basen, ligaen og Sluppen | Claude | fix/siving-mon-sluttspill | Alle samtaler/hendelser kjørt tidlig og sent i spillet uten unntak (med stubbet dialog/kamp; ikke en manuell gjennomspilling). Kamper og balanse er ikke spilt. |
 | 2026-12-22 | Siving-Mon: ny gåte i strømgymmen (dreibare strømbokser i mørk sal) | Claude | feat/siving-mon-stromnett | Erstatter sikringsjakten i omega_gym. GYM_MASTER (vanskelig variant) er urørt. npm test grønn, skjermbilder PC og mobil; ikke testet på fysisk telefon. |
 | 2026-12-22 | Build it og Try it fra Claude | Claude | feat/claude-3d-builds | `scripts/import_3d_build.mjs` flytter Claudes 3D Builds-faner til `assets/builds/<slug>/`, spilt av `src/builds/`. Oppskrift i docs/CLAUDE_3D_BUILDS.md. Første modell: dykkelykt. Testet i Chromium 320, 390 og 1200 px, ikke på fysisk telefon. Neste: DPV, når designet har Build it eller Try it. |
 | 2026-12-22 | Siving-Mon: Dragvoll bygget om (glassgater, nummererte bygg, idrettssenter, Dragvoll gård), 40×64 ruter | Claude | feat/siving-mon-dragvoll | Ny js/dragvoll.js (lastes etter v15.js); flytter alle NPC-er/dører og lagringer som står i vegg. Stablet på PR #299. |

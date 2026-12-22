@@ -93,3 +93,10 @@ test("Siving-Mon gym rooms relocate old saves standing inside a rebuilt gym to i
     const again = gymRoomsRelocate(s); return JSON.stringify({ moved, at: s.x === a.x && s.y === a.y, again, flag: s.flags.gym_rooms_v1 }); })()`);
   assert.deepEqual(r, { moved: true, at: true, again: false, flag: true });
 });
+
+test("Siving-Mon rare caves: you never arrive inside a wall", () => {
+  vm.runInContext(G('js/data/v14.js'), ctx, { filename: 'data/v14.js' });
+  const r = run(`JSON.stringify(['v14_isgrotta', 'v14_skinnegruva', 'v14_reservoar', 'v14_optikklab'].filter(id => MAP_DEFS[id]).map(id => { const m = getMap(id), a = m.anchors.entry; return [id, walkable(m, a.x, a.y)]; }))`);
+  for (const [id, ok] of r) assert.ok(ok, id);
+  assert.ok(r.length > 0);
+});
