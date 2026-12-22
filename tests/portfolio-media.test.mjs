@@ -162,14 +162,14 @@ test("dive light is an ongoing project with checked-in page, sketch and 3D packa
  const project=projects.find(p=>p.slug==="dykkelykt");
  assert.ok(project,"dive light project card must exist");
  assert.equal(project.current,true);
- for(const file of ["index.html","dykkelykt-reva0-3d.zip","img/startdesign-snitt.png","img/reva0-3d-snitt.png","dykkelykt-reva5-3d.zip","img/reva5-oversikt.png","img/reva5-snitt.png","dykkelykt-reva6-3d.zip","img/reva6-oversikt.png","img/reva6-snitt.png","img/reva6-sikringskort.png"])
+ for(const file of ["index.html","dykkelykt-reva0-3d.zip","img/startdesign-snitt.png","img/reva0-3d-snitt.png","dykkelykt-reva5-3d.zip","img/reva5-oversikt.png","img/reva5-snitt.png","dykkelykt-reva6-3d.zip","img/reva6-oversikt.png","img/reva6-snitt.png","img/reva6-sikringskort.png","dykkelykt-reva9-3d.zip","img/reva9-oversikt.png","img/reva9-snitt.png","img/reva9-snitt-hode.png","img/reva9-bryterkort.png"])
    assert.ok(existsSync(new URL(`../assets/demos/dykkelykt/${file}`,import.meta.url)),"missing: "+file);
  const card=renderProjectCard(project);
  assert.match(card,/project-row-current/);
  assert.match(card,/href="#\/projects\/dykkelykt"/);
  const detail=renderProjectDetail(project);
  assert.match(detail,/href="\.\/assets\/demos\/dykkelykt\/index\.html"/);
- assert.match(detail,/href="\.\/assets\/demos\/dykkelykt\/dykkelykt-reva6-3d\.zip"/);
+ assert.match(detail,/href="\.\/assets\/demos\/dykkelykt\/dykkelykt-reva9-3d\.zip"/);
 });
 
 test("STA plate is an active project with page, 3D viewers, taco data and stress images",()=>{
