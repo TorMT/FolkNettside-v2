@@ -322,3 +322,7 @@ New ongoing project `sta-plate` (`current: true`) in `data/projects.json`. Stati
 ## Dykkelykt rev A5 page update — 2026-12-22
 
 Branch `dykkelykt-rev-a5`: dive light page, project card, rev A5 images and STL/STEP zip. Design is modelled only, not built or pressure-tested; open weaknesses are listed on the page.
+
+## Dykkelykt rev A6 page update — 2026-12-22
+
+Branch `dykkelykt-rev-a6`: dive light page, project card, rev A6 images and STL/STEP/Gerber zip. Design is modelled only, not built or pressure-tested; open weaknesses (single union O-ring first) are listed on the page.
