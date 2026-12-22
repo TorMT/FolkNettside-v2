@@ -120,7 +120,7 @@ test("Dialog og lyd: navneskilt, stemme per person, omgivelseslyd og innstilling
   assert.match(v, /'Sverre Steen': \{ f: 150/);
   assert.match(v, /function|letter\(name, ch\)/);
   assert.match(v, /set\(this\.nodes\.rain\.g, outdoor && wet/);
-  assert.match(ex, /voice: true, amb: 0\.5 \}/);
+  assert.match(ex, /voice: true, amb: 0\.5, live: true \}/);
   assert.match(ex, /data-n="amb"/); assert.match(ex, /data-b="voice"/);
   assert.match(G("index.html"), /js\/life\.js"><\/script>\n<script src="js\/voice\.js/);
 });

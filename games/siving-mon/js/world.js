@@ -326,6 +326,7 @@ function drawWorld(ctx, m, player) {
     const px = (cx - camX) * TILE, py = (cy - camY) * TILE;
     if (!tileImg(ctx, 'crate', px, py)) { ctx.fillStyle = '#a16207'; ctx.fillRect(px + 3, py + 3, TILE - 6, TILE - 6); }
   }
+  if (typeof livePersons === 'function') livePersons(persons, ctx, m, camX, camY, t);   // venner på kartet (js/live.js)
   if (player.follower && typeof drawFollower === 'function') {
     const f = player.follower, ffx = (f.x - camX) * TILE + (f.ox || 0), ffy = (f.y - camY) * TILE + (f.oy || 0);
     persons.push({ y: f.y - 0.01, draw: () => drawFollower(ctx, ffx, ffy, f, t) });
