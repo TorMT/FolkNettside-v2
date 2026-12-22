@@ -412,7 +412,7 @@ export async function createPlayer(stage, data, base) {
   function openScene(i, keep = null) {
     clearWorld();
     const tab = data.try, def = tab.scenes[i];
-    world = {index: i, def, let: {...tab.let, ...def.let}, sliders: new Map(), joints: new Map([...joints.values()].map(j => [j.name, j.start])), props: new Map(), state: new Map(), time: 0, queue: [], tweens: [], camera: {}, lights: new Map(), touch: new Map(), pressed: new Map(), holds: [], loop: null, electronics: null, groups: buttonGroups(def.steps)};
+    world = {index: i, def, let: {...tab.let, ...def.let}, sliders: new Map(), joints: new Map([...joints.values()].map(j => [j.name, tab.starts?.[j.name] ?? j.start])), props: new Map(), state: new Map(), time: 0, queue: [], tweens: [], camera: {}, lights: new Map(), touch: new Map(), pressed: new Map(), holds: [], loop: null, electronics: null, groups: buttonGroups(def.steps)};
     world.get = nameLookup(world);
     for (const s of [...tab.sliders, ...def.sliders]) {
       const range = (s.range || [0, 1]).map(x => num(x)), value = keep?.get(s.id) ?? (s.value === undefined ? range[0] : num(s.value, range[0]));

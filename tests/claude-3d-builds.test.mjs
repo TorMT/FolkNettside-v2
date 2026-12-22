@@ -117,3 +117,9 @@ test("project card links to the build page, and only to a plain model name", () 
   assert.match(renderProjectDetail(project), /href="\.\/assets\/builds\/index\.html\?modell=dykkelykt"/);
   for (const bad of ["./assets/builds/index.html?modell=../x", "./assets/builds/index.html?modell=a&b=1", "https://example.com/assets/builds/index.html?modell=a"]) assert.equal(projectLocalFileURL(bad), "");
 });
+
+test("a scene can start with a joint in another position than the model was drawn in", () => {
+  const tab = {title: "T", joints: {lid: {start: 0, sound: "plain"}, knob: {start: "sett * 2"}}, scenes: []};
+  assert.deepEqual(convertTry(tab, ["a"], new Map()).starts, {lid: 0});
+  assert.equal(convertTry({title: "T", scenes: []}, ["a"], new Map()).starts, undefined);
+});
