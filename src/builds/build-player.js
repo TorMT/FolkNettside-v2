@@ -476,7 +476,7 @@ export async function createPlayer(stage, data, base) {
   function openScene(i, keep = null) {
     clearWorld();
     const tab = data.try, def = tab.scenes[i];
-    world = {index: i, def, let: {...tab.let, ...def.let}, sliders: new Map(), joints: new Map([...joints.values()].map(j => [j.name, j.start])), props: new Map(), state: new Map(), time: 0, queue: [], tweens: [], camera: {}, base: M(), vars: new Map(), forces: new Map(), rules: {...tab.joints, ...def.joints}, taps: new Map(), flows: [], lights: new Map(), touch: new Map(), pressed: new Map(), holds: [], loop: null, electronics: null, groups: buttonGroups(def.steps)};
+    world = {index: i, def, let: {...tab.let, ...def.let}, sliders: new Map(), joints: new Map([...joints.values()].map(j => [j.name, tab.starts?.[j.name] ?? j.start])), props: new Map(), state: new Map(), time: 0, queue: [], tweens: [], camera: {}, base: M(), vars: new Map(), forces: new Map(), rules: {...tab.joints, ...def.joints}, taps: new Map(), flows: [], lights: new Map(), touch: new Map(), pressed: new Map(), holds: [], loop: null, electronics: null, groups: buttonGroups(def.steps)};
     world.get = nameLookup(world);
     for (const s of def.steps) if (s.set) world.vars.set(s.set, 0);
     for (const s of [...tab.sliders, ...def.sliders]) {

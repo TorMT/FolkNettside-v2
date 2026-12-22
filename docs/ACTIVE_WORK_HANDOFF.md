@@ -51,6 +51,8 @@ Continue finishing **all existing V2 capabilities**, incrementally. **One indepe
 
 | ID | Priority | Area / acceptance criterion | Status as of 2026-10-24 | External blocker |
 | --- | --- | --- | --- | --- |
+| 2026-12-22 | Siving-Mon: gjennomgang av alle kart/hendelser; vegg-feil i Vannreservoaret fikset; animasjoner i Dragvoll-basen, ligaen og Sluppen | Claude | fix/siving-mon-sluttspill | Alle samtaler/hendelser kjørt tidlig og sent i spillet uten unntak (med stubbet dialog/kamp; ikke en manuell gjennomspilling). Kamper og balanse er ikke spilt. |
+| 2026-12-22 | Vanningsanlegg: vannstyring og tømmebokser samkjørt | Claude | feat/vanningsanlegg-3d-builds | `vannstyring` importert på nytt (1797960247-488a) med scenen «Vann og tøm». Importen tar med startstillingen til ledd (`starts`). Kortene `vannstyring` og `dryppvanning-tommeventil` lenker til hverandre. Testet i Chromium 320, 390 og 1200 px, ikke på fysisk telefon. |
 | 2026-12-22 | Dryppvanning: tre tømmeventiler med Build it og Try it | Claude | dryppvanning-3d-builds | Prosjektet `dryppvanning-tommeventil` med modellene trykkventil, batteriboks og radioboks. Importen støtter nå undermodeller, `main`-parametre, `--project` og nettutgaver av Try it (`"web": true`). Testet i Chromium 320, 390 og 1200 px, ikke på fysisk telefon. Neste: kjør importen på nytt når designene endres. |
 | 2026-12-22 | Vannstyring (Sandalen Gård) i 3D | Claude | feat/vannstyring-3d-build | `assets/builds/vannstyring/` importert fra Claude-designet (versjon 1797952361-e932): 59 deler, 34 steg, 1 Try it-scene. Importen grupperer nå deler i underassemblyer (`station_1.actuator`) etter delen de bruker, så kopier plasseres riktig. Prosjektkort `vannstyring` i `data/projects.json`. Sjekket i Chrome på 320, 390 og 1280 px uten konsollfeil (three.js servert lokalt fordi esm.sh var blokkert i sandkassen). Neste: kjør importen på nytt når designet endres. |
 | 2026-12-22 | Siving-Mon: ny gåte i strømgymmen (dreibare strømbokser i mørk sal) | Claude | feat/siving-mon-stromnett | Erstatter sikringsjakten i omega_gym. GYM_MASTER (vanskelig variant) er urørt. npm test grønn, skjermbilder PC og mobil; ikke testet på fysisk telefon. |
@@ -339,6 +341,6 @@ Branch `dykkelykt-a6-review`: page now states A6 must not be built as drawn (sha
 
 Branch `dykkelykt-rev-a9`: dive light page, project card, rev A9 images and STL/STEP/Gerber zip, and Build it / Try it re-imported from the 3D Builds design (version 1797959285-dad2). Modelled only, not built or pressure-tested; A9 has not been independently reviewed. Open: single O-rings on union, relief plug and glass; assumed union/cap dimensions and footprints.
 
-## 3D Builds: DPV og nyere Vannstyring — 2026-12-22
+## 3D Builds: DPV — 2026-12-22
 
-Branch `feat/flere-3d-builds`: Try it for the DPV (rev A7), `vannstyring` re-imported from design version 1797958329-073a, and an importer and player that handle nested sub-assemblies, STEP bodies, taps and spring joints. Both designs are modelled only, not built or tested.
+Branch `feat/flere-3d-builds`: Try it for the DPV (rev A7), and an importer and player that handle nested sub-assemblies, STEP bodies, taps and spring joints. The DPV is modelled only, not built or tested.

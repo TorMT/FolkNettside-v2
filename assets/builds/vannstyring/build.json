@@ -3,9 +3,9 @@
  "slug": "vannstyring",
  "title": "Vannstyring – Sandalen Gård",
  "imported": "2026-12-22",
- "sourceVersion": "1797958329-073a",
+ "sourceVersion": "1797960247-488a",
  "up": "z",
- "model": "model.glb?v=f25f3a99a6",
+ "model": "model.glb?v=97d8eb94f7",
  "bodies": [
   {
    "name": "room",
@@ -2015,7 +2015,7 @@
  },
  "try": {
   "title": "Try it",
-  "about": "",
+  "about": "Åpne linjene, og tøm slangen etterpå. Tømmeboksen står egentlig ute på jordet.",
   "result": "illustrated",
   "camera": {
    "from": [
@@ -2031,14 +2031,6 @@
   },
   "let": {},
   "lights": {},
-  "taps": {},
-  "joints": {
-   "lid_hinge": {
-    "start": 0
-   }
-  },
-  "design": {},
-  "floor": 0,
   "electronics": null,
   "props": {
    "lamp1": {
@@ -2083,8 +2075,7 @@
       ],
       "d": 26,
       "color": "#7cc4ec",
-      "finish": "gloss",
-      "flow": 600
+      "finish": "gloss"
      }
     ]
    },
@@ -2130,8 +2121,7 @@
       ],
       "d": 26,
       "color": "#7cc4ec",
-      "finish": "gloss",
-      "flow": 600
+      "finish": "gloss"
      }
     ]
    },
@@ -2177,8 +2167,156 @@
       ],
       "d": 26,
       "color": "#7cc4ec",
-      "finish": "gloss",
-      "flow": 600
+      "finish": "gloss"
+     }
+    ]
+   },
+   "boks": {
+    "at": [
+     1050,
+     -900,
+     0
+    ],
+    "shapes": [
+     {
+      "tube": [
+       [
+        -900,
+        60,
+        20
+       ],
+       [
+        -420,
+        20,
+        40
+       ],
+       [
+        -150,
+        0,
+        150
+       ],
+       [
+        150,
+        0,
+        150
+       ]
+      ],
+      "d": 36,
+      "color": "#2b2f33"
+     },
+     {
+      "tube": [
+       [
+        -150,
+        0,
+        150
+       ],
+       [
+        190,
+        0,
+        150
+       ]
+      ],
+      "d": 44,
+      "color": "#c9a24a",
+      "finish": "metal"
+     },
+     {
+      "box": [
+       150,
+       130,
+       170
+      ],
+      "at": [
+       0,
+       0,
+       262
+      ],
+      "color": "#2f7a4d"
+     },
+     {
+      "cylinder": [
+       24,
+       150
+      ],
+      "at": [
+       0,
+       0,
+       420
+      ],
+      "color": "#2f7a4d"
+     },
+     {
+      "cylinder": [
+       14,
+       150
+      ],
+      "at": [
+       0,
+       60,
+       75
+      ],
+      "color": "#e8e2cf"
+     }
+    ]
+   },
+   "boks_lampe": {
+    "at": [
+     1050,
+     -972,
+     300
+    ],
+    "shapes": [
+     {
+      "ball": 26,
+      "color": "#3a3f45",
+      "finish": "gloss"
+     }
+    ]
+   },
+   "antenne_lampe": {
+    "at": [
+     1541,
+     -100,
+     1297
+    ],
+    "shapes": [
+     {
+      "ball": 18,
+      "color": "#3a3f45",
+      "finish": "gloss"
+     }
+    ]
+   },
+   "tomming": {
+    "at": [
+     1240,
+     -900,
+     0
+    ],
+    "opacity": 0,
+    "shapes": [
+     {
+      "tube": [
+       [
+        0,
+        0,
+        140
+       ],
+       [
+        0,
+        0,
+        70
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      "d": 26,
+      "color": "#7cc4ec",
+      "finish": "gloss"
      }
     ]
    }
@@ -2189,8 +2327,6 @@
     "title": "Åpne en linje",
     "let": {},
     "lights": {},
-    "taps": {},
-    "joints": {},
     "electronics": null,
     "props": {},
     "sliders": [],
@@ -2349,8 +2485,157 @@
       "glow": 0
      }
     ]
+   },
+   {
+    "title": "Vann og tøm",
+    "camera": {
+     "from": [
+      -6,
+      10
+     ],
+     "at": [
+      900,
+      -450,
+      560
+     ],
+     "span": 2750
+    },
+    "let": {},
+    "lights": {},
+    "electronics": null,
+    "props": {},
+    "sliders": [],
+    "steps": [
+     {
+      "t": 0.4,
+      "for": 0.6,
+      "change": "screen",
+      "bodies": [
+       "screen"
+      ],
+      "color": "#2f8fd8",
+      "glow": 1
+     },
+     {
+      "t": 1.2,
+      "button": "Åpne skapet",
+      "for": 1.4,
+      "drive": "lid_hinge",
+      "to": -100
+     },
+     {
+      "t": 3.2,
+      "button": "Start vanning av linje 1",
+      "for": 0.3,
+      "change": "antenne_lampe",
+      "color": "#2f8fd8",
+      "glow": 1
+     },
+     {
+      "t": 3.7,
+      "for": 0.3,
+      "change": "boks_lampe",
+      "color": "#2f8fd8",
+      "glow": 1
+     },
+     {
+      "t": 4.2,
+      "for": 0.3,
+      "change": "antenne_lampe",
+      "color": "#3a3f45",
+      "glow": 0
+     },
+     {
+      "t": 4.8,
+      "for": 0.3,
+      "change": "lamp1",
+      "color": "#38d35a",
+      "glow": 1
+     },
+     {
+      "t": 4.8,
+      "for": 0.6,
+      "change": "station_1.pipe",
+      "bodies": [
+       "station_1.pipe"
+      ],
+      "opacity": 0.3
+     },
+     {
+      "t": 5.2,
+      "for": 1,
+      "change": "water1",
+      "opacity": 0.85
+     },
+     {
+      "t": 9,
+      "button": "Stopp vanningen",
+      "for": 0.8,
+      "change": "water1",
+      "opacity": 0
+     },
+     {
+      "t": 9,
+      "for": 0.3,
+      "change": "lamp1",
+      "color": "#3a3f45",
+      "glow": 0
+     },
+     {
+      "t": 9.6,
+      "for": 0.6,
+      "change": "station_1.pipe",
+      "bodies": [
+       "station_1.pipe"
+      ],
+      "opacity": 1
+     },
+     {
+      "t": 10.4,
+      "for": 0.3,
+      "change": "antenne_lampe",
+      "color": "#2f8fd8",
+      "glow": 1
+     },
+     {
+      "t": 10.9,
+      "for": 0.3,
+      "change": "boks_lampe",
+      "color": "#38d35a",
+      "glow": 1
+     },
+     {
+      "t": 11.4,
+      "for": 0.3,
+      "change": "antenne_lampe",
+      "color": "#3a3f45",
+      "glow": 0
+     },
+     {
+      "t": 12,
+      "for": 0.8,
+      "change": "tomming",
+      "opacity": 0.85
+     },
+     {
+      "t": 17,
+      "for": 1,
+      "change": "tomming",
+      "opacity": 0
+     },
+     {
+      "t": 18.2,
+      "for": 0.3,
+      "change": "boks_lampe",
+      "color": "#3a3f45",
+      "glow": 0
+     }
+    ]
    }
   ],
+  "starts": {
+   "lid_hinge": 0
+  },
   "omitted": []
  }
 }

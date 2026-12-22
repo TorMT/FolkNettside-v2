@@ -446,9 +446,9 @@
     "current": true,
     "status": "Pågående · modellert, ikke bygget",
     "year": 2026,
-    "summary": "Automatisk styring av tre vanningslinjer på Sandalen Gård Frukt og Sider: dagens manuelle kuleventiler byttes med 24 V motorventiler, styrt fra et skap med berøringsskjerm. De to Dosatron-doserne står der de står.",
+    "summary": "Automatisk styring av tre vanningslinjer på Sandalen Gård Frukt og Sider: dagens manuelle kuleventiler byttes med 24 V motorventiler, styrt fra et skap med berøringsskjerm. Samme skap styrer batteribokser som tømmer dryppslangene etter vanning. De to Dosatron-doserne står der de står.",
     "problem": "Vanningslinjene åpnes og lukkes for hånd ved tre kuleventiler på kobberrøret. Løsningen skal kunne styres via nettet uten å flytte Dosatron-doserne eller legge 230 V i våtsonen.",
-    "solution": "Tre 1 1/4\" messingventiler med 24 V aktuator som lukker med fjær ved strømbrudd, på samme sted som de manuelle ventilene. Et IP65-skap med ESP32-S3-skjerm, Modbus-rele, DC-fordeling og sikringer, og en 24 V bordadapter utenfor skapet. Printet skjermfront og ventilskilt med delenummer.",
+    "solution": "Tre 1 1/4\" messingventiler med 24 V aktuator som lukker med fjær ved strømbrudd, på samme sted som de manuelle ventilene. Et IP65-skap med ESP32-S3-skjerm, Modbus-rele, DC-fordeling og sikringer, og en 24 V bordadapter utenfor skapet. Printet skjermfront og ventilskilt med delenummer. En radiomodul på 868 MHz ber tømmeboksene lukke før vanning og åpne etterpå.",
     "skills": [
       "Systemdesign",
       "Styring",
@@ -473,8 +473,9 @@
     ],
     "results": [
       "3D-modell uten kollisjoner, også gjennom hele lokkets bevegelse.",
-      "Build it med 34 steg og innkjøpsliste; samlet anslag ca. 15 500–21 500 kr inkl. mva., med radiomodul til tømmeboksene.",
-      "Rørmål, ventil- og aktuatorstørrelser er lest av bilder eller anslått og må måles før bestilling."
+      "Build it med 34 steg, tegninger og innkjøpsliste; samlet anslag ca. 15 500–21 500 kr inkl. mva., uten tømmeboksene.",
+      "Rørmål, ventil- og aktuatorstørrelser er lest av bilder eller anslått og må måles før bestilling.",
+      "Radiodekningen er ikke testet, og programvaren til radioen og tømmeboksene er ikke skrevet."
     ],
     "gallery": [],
     "files": [],
@@ -483,10 +484,19 @@
         "label": "Bygg og prøv vannstyringen i 3D",
         "url": "./assets/builds/index.html?modell=vannstyring",
         "primary": true
+      },
+      {
+        "label": "Tømmeboks A, som styres fra skapet",
+        "url": "./assets/builds/index.html?modell=dryppvanning-radioboks"
       }
     ],
     "embeds": [],
     "log": [
+      {
+        "date": "22.12.2026",
+        "title": "Tømming av dryppslangene samlet i skapet",
+        "result": "Radiomodul, antenne og sjette sikring lagt til; Try it viser vanning og tømming"
+      },
       {
         "date": "22.12.2026",
         "title": "Tilpasset det eksisterende anlegget",
@@ -503,7 +513,7 @@
     "year": 2026,
     "summary": "Tre løsninger som tømmer dryppslanger på lavpunktet etter vanning, uten kabler ut til ventilene. Hver finnes i en 3D-printet og en kjøpt variant.",
     "problem": "Når vanningen stopper, renner vannet i slangen ut gjennom de laveste dryppene. Plantene nederst får for mye vann, og i dag må endene åpnes for hånd. Kabler til styrte ventiler blir dyrt og upraktisk.",
-    "solution": "B er en fjærbelastet ventil som åpner når trykket faller. V3 er en batteriboks med trykksensor og motorventil. A er en motorventil som styres med radio. Slangens innvendige diameter er en parameter i modellene.",
+    "solution": "B er en fjærbelastet ventil som åpner når trykket faller. V3 er en batteriboks med trykksensor og motorventil. A er en motorventil som styres med radio. Slangens innvendige diameter er en parameter i modellene. Valgt retning er A med trykksensor, styrt fra samme skap som vannventilene. Mister boksen radioen, åpner den selv når trykket faller.",
     "skills": [
       "Ventildesign",
       "Hydrostatikk",
@@ -529,6 +539,7 @@
       "Tre 3D-modeller med byggetrinn og prøvescene.",
       "Trykket som står igjen etter stopp, ca. 0,1 bar per meter fall, avgjør hvilken løsning som passer.",
       "Den kjøpte trykkventilen lukker ved 0,06 bar og passer derfor best der fallet er under ca. 0,6 m.",
+      "Beregnet batterilevetid med litium: ca. 2,2 år for A med trykksensor, 2,3 år for V3 og ca. 10 år for håndsenderen. B trenger ikke batteri. Ikke målt.",
       "Programmet til ESP32 i V3 og A er ikke laget."
     ],
     "gallery": [
@@ -562,6 +573,10 @@
       {
         "label": "Bygg og prøv A: radiostyrt boks",
         "url": "./assets/builds/index.html?modell=dryppvanning-radioboks"
+      },
+      {
+        "label": "Vannstyringen som styrer tømmeboksene",
+        "url": "./assets/builds/index.html?modell=vannstyring"
       }
     ],
     "embeds": []

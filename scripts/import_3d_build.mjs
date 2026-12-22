@@ -253,13 +253,14 @@ export function convertTry(tab, bodies, uses) {
     const outputs = (e.outputs || []).filter(o => o.light || o.change || (o.motor && o.to !== undefined));
     return {sensors: e.sensors || {}, loop: e.loop || {}, outputs: outputs.map(o => (o.change ? {...o, bodies: known(o.change) || undefined} : o))};
   };
+  const starts = Object.entries(tab.joints || {}).filter(([, j]) => typeof j?.start === "number").map(([n, j]) => [n, j.start]);
   const taps = list => Object.fromEntries(Object.entries(list || {}).map(([n, t]) => [n, pick(t, ["at", "toward", "d", "rate", "color"])]));
   const jointRules = list => Object.fromEntries(Object.entries(list || {}).map(([n, j]) => [n, pick(j, ["spring", "rest", "start"])]).filter(([, j]) => Object.keys(j).length));
   const shown = list => Object.fromEntries(Object.entries(props(list)).filter(([n]) => !hidden.has(n)));
   return {
     title: tab.title, about: tab.about || "", result: tab.result || "simulated", ...pick(tab, ["camera", "dark"]), ...(tab.jointNames ? {jointNames: Object.fromEntries(tab.jointNames)} : {}), let: tab.let || {}, lights: allLights, taps: taps(tab.taps), joints: jointRules(tab.joints), design: pick(tab.design || {}, ["at", "turn"]), floor: tab.floor?.z ?? 0, electronics: electronics(tab.electronics), props: shown(tab.props), sliders: (tab.sliders || []).map(slider),
     scenes: (tab.scenes || []).map(s => ({title: s.title, ...pick(s, ["camera"]), let: s.let || {}, lights: lights(s.lights), taps: taps(s.taps), joints: jointRules(s.joints), electronics: electronics(s.electronics), props: shown(s.props), sliders: (s.sliders || []).map(slider), steps: steps(s.steps)})),
-    omitted: [...omitted]
+    ...(starts.length ? {starts: Object.fromEntries(starts)} : {}), omitted: [...omitted]
   };
 }
 const slider = s => pick(s, ["name", "id", "range", "value", "step", "shownAs", "unit"]);
