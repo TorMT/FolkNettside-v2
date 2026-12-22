@@ -1469,6 +1469,12 @@ a.project-row:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .project-build-copy small{font-size:13px;color:var(--ink-2)}
 .project-build-copy b{margin-top:auto;padding-top:6px;color:var(--accent)}
 :root[data-mode="dark"] .project-build-copy b{color:var(--accent-ink)}
+.project-build-item{display:flex;flex-direction:column;min-width:0}
+.project-build-item .project-build{flex:1 0 auto}
+.project-build-lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:6px 18px;padding:12px 4px 0;align-content:start}
+.project-build-lists h3{font-size:14px;margin:0 0 4px}
+.project-build-lists ul{margin:0;padding-left:18px;font-size:14px;line-height:1.45;color:var(--ink-2)}
+.project-build-lists li+li{margin-top:4px}
 @media(max-width:760px){.project-builds{margin-top:12px;padding:15px}}
 .project-model{margin-top:18px;padding:clamp(14px,2vw,22px);background:var(--surface);border:1px solid var(--line);border-radius:14px;min-width:0}
 .project-model h2{font-size:21px;margin:0 0 8px}

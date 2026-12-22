@@ -188,24 +188,28 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a href="../../../#/diverse">← Til Diverse</a><span>Diverse · DPV (Underwater Scooter) · sist oppdatert 23.11.2026</span></div>
+  <div class="top"><a href="../../../#/diverse">← Til Diverse</a><span>Diverse · DPV (Underwater Scooter) · sist oppdatert 22.12.2026</span></div>
 
   <h1>DPV – undervannsscooter for dykkere</h1>
-  <p class="lead">Et studentprosjekt i marin teknikk ved NTNU: en undervannsscooter (DPV) med fart og robusthet i tek-klassen, dimensjonert for 40 m, til under 3 000 kr. Den bygges av standard butikkdeler og 3D-printede deler, og har nøytral oppdrift ved design. Her ligger 3D-modellen, kravene, utregningene, budsjettet og loggen.</p>
+  <p class="lead">Et studentprosjekt i marin teknikk ved NTNU: en undervannsscooter (DPV) med fart og robusthet i tek-klassen, dimensjonert for 40 m, til under 3 000 kr. Den bygges av standard butikkdeler og 3D-printede deler, og har nøytral oppdrift ved design. Det finnes to design som deler motor, batteri og elektronikk. Her er de side om side, med fordeler, ulemper, deleliste og byggesteg.</p>
   <p class="warn"><strong>Prototype – ikke sertifisert dykkeutstyr.</strong> Ingenting her er testet i vann. Ingen test med dykker før huset er trykktestet til minst 6 bar (1,5 × 40 m), dødmannsbryteren er verifisert og propellen har vern. Litiumbatteri i tett hus er en brann- og trykkrisiko.</p>
 
   <div class="kpis" aria-label="Nøkkeltall">
-    <div class="kpi"><b>40 m</b><span>maks dybde, test 6 bar</span></div>
-    <div class="kpi"><b>1,1–1,5 m/s</b><span>toppfart ved 500 W (overslag)</span></div>
-    <div class="kpi"><b>194–318 Wh</b><span>6S Li-ion, egen pakke</span></div>
-    <div class="kpi"><b>32</b><span>deler i startmodell rev A2</span></div>
-    <div class="kpi"><b>+0,06 kg</b><span>netto i sjø med 0,69 kg bly (CAD)</span></div>
-    <div class="kpi"><b>≤ 3 000 kr</b><span>budsjettramme</span></div>
+    <div class="kpi"><b>40 m</b><span>mål for dybde, trykktest 6 bar</span></div>
+    <div class="kpi"><b>110 N</b><span>skyv ved full kraft (antatt)</span></div>
+    <div class="kpi"><b>110 Wh</b><span>7S1P Li-ion, ca. 10 min på full kraft</span></div>
+    <div class="kpi"><b>5,0–5,5 kg</b><span>nøytral i sjøvann (CAD)</span></div>
+    <div class="kpi"><b>0</b><span>dreide deler: print og butikkvarer</span></div>
+    <div class="kpi"><b>3 000–4 100 kr</b><span>anslag, over rammen på 3 000 kr</span></div>
   </div>
 
   <nav class="sections" aria-label="Deler av siden">
     <ul>
-      <li><a href="#status">Status</a></li>
+      <li><a href="#design">To design</a></li>
+      <li><a href="#rotasjon">Rotasjon</a></li>
+      <li><a href="#deler">Deler</a></li>
+      <li><a href="#bygging">Bygging</a></li>
+      <li><a href="#status">Rev A2</a></li>
       <li><a href="#modell">3D-modell</a></li>
       <li><a href="#krav">Krav</a></li>
       <li><a href="#oppdrift">Oppdrift</a></li>
@@ -217,7 +221,78 @@
     </ul>
   </nav>
 
+  <section class="sec" id="design">
+    <h2>To design <small>22.12.2026, modellert, ikke bygget</small></h2>
+    <p>Begge bruker samme trykkhus, motor, batteri og elektronikk. Forskjellen er hvor motoren og grepene sitter. Vi anbefaler å bygge <strong>DPV-Linje</strong> først, fordi grepene står i skyvlinjen.</p>
+    <div class="grid">
+      <article class="card">
+        <a href="../../builds/index.html?modell=dpv-linje"><img src="img/dpv-linje.jpg" alt="DPV-Linje med avrundet nese, oransje rør, vingegrep og dyse i samme akse" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;display:block;margin-bottom:12px"></a>
+        <h3>DPV-Linje <small>rev L1.1</small></h3>
+        <p>Strømlinjeformet. Alt ligger i én akse.</p>
+        <p class="ok">Fordeler</p><ul><li>Grepene står i skyvlinjen, så den vipper nesten ikke</li><li>Halvparten av frontarealet (195 cm²)</li><li>ESC-en sitter i halen, så ingen kabel går utvendig</li><li>Færre store printdeler og bare to slangeklemmer</li></ul>
+        <p class="no">Ulemper</p><ul><li>Ruller lett: bare 2,0 mm mellom oppdrift og tyngde</li><li>Propellen står i vannet bak huset, og virkningsgraden der er ukjent</li><li>Lengre og tyngre: 82 cm og 5,5 kg, med ca. 0,7 kg lodd i nesen</li><li>Slepesnoren går forbi innløpet til propellen</li></ul>
+        <div class="actions"><a class="btn primary" href="../../builds/index.html?modell=dpv-linje"><b>Bygg og prøv i 3D</b><span>Steg for steg</span></a>
+        <a class="btn" href="dpv-linje-l1-1-print.zip" download><b>Printfiler</b><span>STL, 4 MB (zip)</span></a></div>
+      </article>
+      <article class="card">
+        <a href="../../builds/index.html?modell=dpv"><img src="img/dpv-under.jpg" alt="DPV-Under med styre på toppen og dysen hengende i bøyler under røret" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;display:block;margin-bottom:12px"></a>
+        <h3>DPV-Under <small>rev A8.2</small></h3>
+        <p>Styre på toppen, motor under. Krever slepesnor.</p>
+        <p class="ok">Fordeler</p><ul><li>Tyngden ligger lavt, så den retter seg opp selv (17,8 mm mellom oppdrift og tyngde)</li><li>Propellen får uforstyrret vann</li><li>Kort og lett: 56 cm og 5,0 kg</li><li>Står støtt på bøylene og har plass til dykkecomputer på styret</li></ul>
+        <p class="no">Ulemper</p><ul><li>Skyvet ligger 27 cm under grepene: ca. 30 Nm vipper nesen opp uten slepesnor</li><li>Ryker snoren på full gass, kan den dra dykkeren oppover</li><li>Dobbelt så stort frontareal (417 cm²)</li><li>Flere deler og utvendig kabel</li></ul>
+        <div class="actions"><a class="btn primary" href="../../builds/index.html?modell=dpv"><b>Bygg og prøv i 3D</b><span>Steg for steg</span></a>
+        <a class="btn" href="dpv-under-a8-2-print.zip" download><b>Printfiler</b><span>STL, 9 MB (zip)</span></a></div>
+      </article>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Fra modellene</th><th>Linje</th><th>Under</th></tr></thead>
+      <tbody><tr><td>Vippemoment uten slepesnor, 110 N skyv</td><td>ca. 0 Nm</td><td>ca. 30 Nm</td></tr><tr><td>Frontareal, alt medregnet</td><td>195 cm²</td><td>417 cm²</td></tr><tr><td>Lengde</td><td>ca. 82 cm</td><td>ca. 56 cm</td></tr><tr><td>Masse</td><td>5,54 kg</td><td>5,02 kg</td></tr><tr><td>Netto i sjøvann</td><td>+0,02 kg</td><td>+0,04 kg</td></tr><tr><td>Avstand oppdrift til tyngde (selvrettende)</td><td>2,0 mm</td><td>17,8 mm</td></tr><tr><td>Rørlengde</td><td>411 mm</td><td>349 mm</td></tr><tr><td>Trimvekt</td><td>0,70 kg</td><td>0,15 kg</td></tr></tbody>
+    </table></div>
+    <p class="note">Tallene er beregnet i CAD, ikke målt. Dykkeren står for det meste av motstanden, så halvert frontareal på scooteren gir ikke halvert total motstand. Fart er ikke beregnet på nytt.</p>
+    <div class="shots">
+      <figure><img src="img/dpv-linje-bak.jpg" alt="DPV-Linje bakfra med propellvern og vingegrep" loading="lazy" decoding="async"><figcaption>DPV-Linje bakfra</figcaption></figure>
+      <figure><img src="img/dpv-linje-innmat.jpg" alt="DPV-Linje med gjennomsiktig hus" loading="lazy" decoding="async"><figcaption>Innmat: lodd, batteri, elektronikk og ESC</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="rotasjon">
+    <h2>Rotasjon <small>én propell vil rulle scooteren</small></h2>
+    <p>Propellen vrir vannet én vei, og scooteren vil rulle den andre veien. Derfor står sju krumme ledeskovler foran propellen og gir vannet motsatt rotasjon. Målet er at strålen går rett ut. Da er det lite moment igjen.</p>
+    <div class="eq">Q ≈ K<sub>t</sub>·I = 60/(2π·150)·26 ≈ 1,7 Nm</div>
+    <div class="eq">V<sub>θ</sub> = Q/(ṁ·r) ≈ 1,7/(30·0,037) ≈ 1,5 m/s → α = arctan(1,5/3,6) ≈ 23°</div>
+    <ul class="plain">
+      <li>Skovlene ender på 25°. De to ekstra gradene er for at strømmen ikke følger skovlen helt.</li>
+      <li>Uten skovlene måtte hver hånd holdt igjen ca. 7 N ved full kraft. Slipper du taket, ruller scooteren.</li>
+      <li><strong>Riktig utgave av dysen er viktig.</strong> Printes feil utgave, blir rullingen omtrent dobbelt så stor. Zip-filene har en dyse for hver dreieretning.</li>
+      <li>Vinkelen er et overslag. Mål rullemomentet i kar bak skjerm med 15°, 20° og 25°.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="deler">
+    <h2>Deler <small>samme innkjøp til begge der ikke annet står</small></h2>
+    <p>Alt annet printes: ca. 2,5 kg PETG og 120 g TPU. L er Linje og U er Under.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Del</th><th>Antall</th><th>Pris</th><th>Hvor</th><th>Merknad</th></tr></thead>
+      <tbody><tr><td>Motor med propell, ApisQueen A5060 150 KV</td><td>1</td><td>USD 87,90 pluss frakt og mva</td><td><a href="https://www.underwaterthruster.com/products/apisqueen-a5060-500w-waterproof-brushless-motor-with-propeller-u92-pro-simplified-version" rel="noopener">underwaterthruster.com</a></td><td>Velg 150 KV. Kan bestilles med propell for CW eller CCW: velg én, og print dysen som hører til</td></tr><tr><td>Alternativ: samme motor uten propell</td><td>1</td><td>USD 47,89 pluss frakt og mva</td><td><a href="https://www.underwaterthruster.com/products/apisqueen-5060-500w-waterproof-brushless-motor-for-underwater-boosters-underwater-thrusters-underwater-robots-etc" rel="noopener">underwaterthruster.com</a></td><td>Sparer ca. 500 kr hvis propellen printes. Printet propell er ikke tegnet for styrke ennå</td></tr><tr><td>ESC, ApisQueen 8S 80 A</td><td>1</td><td>ca. 350–450 kr (anslag)</td><td>underwaterthruster.com eller AliExpress</td><td>Må stoppe når signalet faller ut. Ikke bekreftet av selger</td></tr><tr><td>Celle Molicel INR21700-P45B</td><td>7</td><td>€ 4,55 per stk</td><td><a href="https://www.nkon.nl/rechargeable/li-ion/21700-20700-size/molicel-inr21700-p45b-4500mah-45a.html" rel="noopener">nkon.nl</a></td><td>Utsolgt da vi sjekket. Sjekk frakt av litium til Norge</td></tr><tr><td>Smart-BMS JBD 7–14S 30 A</td><td>1</td><td>ca. USD 15 pluss frakt</td><td><a href="https://www.aliexpress.com/item/1005004892183305.html" rel="noopener">AliExpress</a></td><td>63 × 52 × 12 mm med temperaturføler, ifølge en bruker på Endless Sphere. Datablad mangler</td></tr><tr><td>O-ring 94,84 × 3,53 NBR (2-240)</td><td>4</td><td>149 SEK for 20 stk</td><td><a href="https://se.rs-online.com/web/p/gaskets-o-rings/2562365" rel="noopener">RS</a></td><td>Fire i bruk, resten i reserve</td></tr><tr><td>Avløpsrør PP Ø110 SN8, 1 m</td><td>1</td><td>ca. 100 kr</td><td>Biltema</td><td>Mål innvendig diameter. Ta av resten til trykkprøver</td></tr><tr><td>Slangeklemme rustfri Ø104–127</td><td>L: 2 · U: 3</td><td>se butikk</td><td><a href="https://www.biltema.se/bil---mc/bilreservdelar/kylsystem/slangklammor/slangklamma-rostfri-104-127-mm-2-st-2000058958" rel="noopener">Biltema</a></td><td>Selges to i pakken</td></tr><tr><td>Aluminiumsrør Ø15 × 1,5, 1 m</td><td>1</td><td>se butikk</td><td><a href="https://www.biltema.se/bil---mc/stal-och-aluminiumprofiler/aluminiumror/aluminiumror-o15-x-15-x1000-mm-2000063872" rel="noopener">Biltema</a></td><td>Linje: to à 94,5 mm. Under: ett à 300 mm</td></tr><tr><td>Gjengestang M4 A4, 1 m</td><td>1</td><td>se butikk</td><td><a href="https://www.biltema.se/bygg/fastelement/gangstang/gangstang-m4-a4-1-m-2000061273" rel="noopener">Biltema</a></td><td>Stag i batteripakken og aksel til avtrekkeren</td></tr><tr><td>Lamineringsepoksy 0,3 l</td><td>1</td><td>se butikk</td><td><a href="https://www.biltema.se/bat/batvard/epoxi/lamineringsepoxi-03-l-2000052331" rel="noopener">Biltema</a></td><td>Tetter pluggene og støper inn ESC og bolter</td></tr><tr><td>Skruer M3, M4, M5 og M6 i A4</td><td>ca. 35</td><td>ca. 150–250 kr (anslag)</td><td>Biltema eller Clas Ohlson</td><td>Antall per lengde står i Build it</td></tr><tr><td>Fiskelodd eller dykkerbly</td><td>L: 0,7 kg</td><td>ca. 70–150 kr (anslag)</td><td>Sportsbutikk</td><td>Under bruker 0,15 kg skiver</td></tr><tr><td>Relé 24 V 40 A, forladingsrelé, 47 Ω motstand, MAXI 30 A</td><td>1 sett</td><td>ca. 150–250 kr (anslag)</td><td>Elektronikkbutikk</td><td>Reléet er CIT PC795. De andre typene er antatt</td></tr><tr><td>ESP32-C3, DC-DC 5 V, 2 hall-følere, 2 lekkasjefølere, magneter</td><td>1 sett</td><td>ca. 100–200 kr (anslag)</td><td>Elektronikkbutikk</td><td></td></tr></tbody>
+    </table></div>
+    <p class="note">Priser og lager er sjekket 22.12.2026 der det står lenke. Biltema-lenkene går til den svenske siden. Vi har ikke sjekket norsk lager. Med frakt, mva og lader er summen anslått til 3 000–4 100 kr, altså over rammen. Motor uten propell og printet propell kan spare ca. 500 kr.</p>
+  </section>
+
+  <section class="sec" id="bygging">
+    <h2>Bygging <small>rekkefølge og tester</small></h2>
+    <p>Hele monteringen vises steg for steg i 3D for <a href="../../builds/index.html?modell=dpv-linje">DPV-Linje</a> og <a href="../../builds/index.html?modell=dpv">DPV-Under</a>. Gjør testene i denne rekkefølgen, og gå ikke videre før hver av dem er godkjent:</p>
+    <ol class="list">
+      <li><strong>Plugg og rør:</strong> print to plugger, tett dem med epoksy og prøv dem i et rørstykke med vann på 6 bar i flere timer.</li>
+      <li><strong>Batteri:</strong> bygges bare av folk med opplæring. Prøv det utenfor huset med last og temperaturmåling.</li>
+      <li><strong>Dødmannsbryter:</strong> på benk uten propell. Motoren skal stoppe når avtrekkeren slippes, når signalet kuttes og når nødstoppen dras.</li>
+      <li><strong>Kar bak skjerm:</strong> mål skyv, strøm, temperatur og rullemoment.</li>
+      <li><strong>Hele huset:</strong> trykktest til 6 bar uten batteri, og vei scooteren i sjøvann.</li>
+    </ol>
+    <p class="warn">Litiumbatteri i tett hus kan gi brann og trykk. La noen med erfaring på trykkhus og litiumbatterier gå gjennom bygget før det brukes.</p>
+  </section>
+
   <section class="sec" id="status">
+    <p class="note">Resten av siden er forstudien og den første modellen, rev A2. Kravene gjelder fortsatt, men mål, rør, motor og pris er erstattet av de to designene over.</p>
     <h2>Status <small>hvor langt hver del er kommet</small></h2>
     <div class="progress" id="statusbar" aria-hidden="true"></div>
     <div class="legend" id="statuslegend"></div>
@@ -247,7 +322,7 @@
 
   <section class="sec" id="modell">
     <h2>3D-modell <small>startmodell rev A2, 32 deler</small></h2>
-    <p><a href="../../builds/index.html?modell=dpv">Prøv dødmannsbryteren og nødstoppen i 3D (rev A7)</a>. A7 er nyere enn tallene på denne siden. Den er modellert, ikke bygget eller testet i vann.</p>
+    <p>De nye modellene ligger under <a href="#design">To design</a>.</p>
     <p class="lead">Dra for å rotere, scroll eller knip for å zoome. Røret og frontkappen er gjennomsiktige så innmaten synes. Dra i «Sprenging», klikk en del for å se hva den er, og klikk en gruppe for å vise bare den.</p>
     <div class="viewer" id="viewer">
       <div class="stage" id="stage">
@@ -366,6 +441,9 @@
         <tr><td>23.11.2026</td><td>Rev A1b</td><td>Egenbygd 6S-pakke (6S2P P45B / 6S3P 50E) med egen BMS</td></tr>
         <tr><td>23.11.2026</td><td>Rev A2</td><td>Første design: alt printet er vått, PN16-trykkrør, POM-plugg, A4-gjennomføringer, hall-trigger</td></tr>
         <tr><td>23.11.2026</td><td>Rev A2-modell</td><td>Startmodell i CadQuery: 32 deler, 0 overlapp; netto +0,06 kg i sjø, x<sub>G</sub> − x<sub>B</sub> = +3,7 mm</td></tr>
+        <tr><td>22.12.2026</td><td>Rev A3–A8</td><td>Biltema-rør med printede skott, ApisQueen 5060 fra produsentens STEP-fil, 7S1P-batteri, forlading, nødstopp og propellvern</td></tr>
+        <tr><td>22.12.2026</td><td>Rev L1</td><td>Strømlinjeformet variant: motor, dyse og grep i samme akse</td></tr>
+        <tr><td>22.12.2026</td><td>Rev A8.2 og L1.1</td><td>Vridde ledeskovler mot rotasjon, printede plugger i stedet for dreide, skruer som ikke kunne nås er flyttet</td></tr>
       </tbody>
     </table></div>
     <p><a href="dok/prosjektlogg.md">Prosjektloggen</a> · <a href="dok/dpv-reva2-design.md">Designnotat rev A2</a></p>

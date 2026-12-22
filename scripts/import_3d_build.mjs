@@ -177,7 +177,8 @@ export function readAssemblies(read, file = "main", prefix = "", depth = 0, scop
 
 /** The bodies that a name in a tab stands for: itself, its copies, a sub-assembly's bodies, or every use of a file. */
 export function resolveNames(names, bodies, uses) {
-  return [...new Set((Array.isArray(names) ? names : [names]).flatMap(name => {
+  return [...new Set((Array.isArray(names) ? names : [names]).flatMap(full => {
+    const name = String(full).replace(/^main\.asm#/, ""); // how a tab writes a body of an imported STEP file
     if (name === "all") return bodies;
     const direct = bodies.filter(b => b === name || b.startsWith(`${name}[`) || b.startsWith(`${name}.`));
     if (direct.length) return direct;
@@ -366,8 +367,12 @@ async function main(argv) {
     });
 
     const bare = join(project, "preview.mesh.txt"), colors = existsSync(bare) ? previewColors(readFileSync(bare, "utf8"), bodies.map(b => ({name: b.name, box: b.bounds}))) : new Map();
+    /* A STEP file's bodies have no part file. The tab says how they are made, and names.json beside the import what they are called. */
+    const nameFile = join(beside, "names.json"), called = existsSync(nameFile) ? JSON.parse(readFileSync(nameFile, "utf8")) : {};
+    const tabMade = Object.assign({}, ...files.filter(f => f.endsWith(".tab.txt")).map(f => JSON.parse(read(f))).filter(t => t.show === "build" && !t.outdated).map(t => t.made || {}));
     const bodyInfo = bodies.map(b => {
-      const u = uses.get(b.name.replace(/\[\d+\]$/, "")), p = u && parts.get(u.file);
+      const u = uses.get(b.name.replace(/\[\d+\]$/, "")), p = u && parts.get(u.file), own = called[b.name.replace(/\[\d+\]$/, "")] || {}, way = u ? null : tabMade[`main.asm#${b.name}`];
+      if (own.label || way) return {name: b.name, file: null, label: own.label || b.name, color: colors.get(b.name) || "#8a939c", material: own.material || null, made: way && way !== "buy" ? (typeof way === "string" ? way : way.as || [way.by].flat().join(", ")) : null, bought: way === "buy", bounds: b.bounds.map(round3)};
       return {name: b.name, file: u?.file || null, label: p?.label || b.name.replace(/^.*\./, "").replace(/\[\d+\]$/, ""), color: p?.color || colors.get(b.name) || "#8a939c", material: p?.material || null, made: p?.made || null, bought: Boolean(p?.bought), ...(p?.designation != null && !p.designation.includes("{") ? {designation: p.designation} : {}), bounds: b.bounds.map(round3)};
     });
     const params = Object.fromEntries([...Object.entries(tree.params), ...[...parts].map(([f, p]) => [f, p.params])].filter(([, p]) => Object.keys(p).length));

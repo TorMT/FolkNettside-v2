@@ -24,6 +24,8 @@ Si dette til Claude: «Legg over Build it og Try it for *modell* til nettsiden.�
 
 Store modeller med STEP-filer bruker flere minutter. Gi kommandoen minst ti minutter, og kjør én import om gangen. `cli.mjs` får ny sjekksum når 3D Builds oppdateres, så hent den på nytt når summen ikke stemmer.
 
+Er designet laget av en STEP-fil, har delene ingen egne filer. Legg da navn og materiale i `assets/builds/<slug>/names.json`: `{"dpv.nese": {"label": "Nese", "material": "PETG"}}`. Hvordan de lages, leses fra `made` i Build it.
+
 Kjør samme kommando på nytt når designet endres. Resultatet overskrives, og adressen er den samme.
 
 Flere modeller kan høre til ett prosjekt: legg til `--project <slug i projects.json>`, så peker «Til prosjektene» riktig.
