@@ -51,6 +51,7 @@ Continue finishing **all existing V2 capabilities**, incrementally. **One indepe
 
 | ID | Priority | Area / acceptance criterion | Status as of 2026-10-24 | External blocker |
 | --- | --- | --- | --- | --- |
+| 2026-12-22 | Siving-Mon: Dragvoll bygget om (glassgater, nummererte bygg, idrettssenter, Dragvoll gård), 40×64 ruter | Claude | feat/siving-mon-dragvoll | Ny js/dragvoll.js (lastes etter v15.js); flytter alle NPC-er/dører og lagringer som står i vegg. Stablet på PR #299. |
 | 2026-12-22 | Siving-Mon: infostripe under kartet på mobil (sted, neste mål, laget) og meldinger som ikke dekker telefonen | Claude | feat/siving-mon-mobil-hud | Ny js/hud.js. Kun mobil stående. Testet i Chromium 390×780 og 360×640, ikke på fysisk telefon. |
 | 2026-12-22 | Siving-Mon: liv i prøvesalene | Claude | feat/siving-mon-puslerom | js/room-life.js: temaanimasjoner i alle åtte salene og konfetti når en gåte løses. Gåtemekanikken er uendret. Neste: eventuelt nye gåteelementer etter tilbakemelding. |
 | 2026-12-22 | Siving-Mon: penere sprites | Claude | feat/siving-mon-sprites | tools/shade_sprites.py har gitt de prosedyretegnede monstrene volum og runde øyne (SpriteCook-monstrene er urørt; verktøyet merker filene så de ikke skygges to ganger). Pust i kamp. Neste: kulere puslerom. |
