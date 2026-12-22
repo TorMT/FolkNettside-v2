@@ -1,8 +1,8 @@
 /* Build it and Try it player for designs imported from Claude's 3D Builds (scripts/import_3d_build.mjs). */
-import {evaluate, format} from "./formula.js?v=07292e2ef316d00c1b89d63b6ff7251b6478f9df";
-import {createLoop} from "./electronics.js?v=07292e2ef316d00c1b89d63b6ff7251b6478f9df";
-import {measure} from "./measure.js?v=07292e2ef316d00c1b89d63b6ff7251b6478f9df";
-import {buttonGroups, direction, flattenSteps, planSteps} from "./timeline.js?v=07292e2ef316d00c1b89d63b6ff7251b6478f9df";
+import {evaluate, format} from "./formula.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
+import {createLoop} from "./electronics.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
+import {measure} from "./measure.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
+import {buttonGroups, direction, flattenSteps, planSteps} from "./timeline.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
 
 const THREE_URL = "https://esm.sh/three@0.180.0";
 const SECONDS = {place: 1.1, press: 1.3, snap: 1.2, screw: 2, turn: 0.8};
@@ -412,7 +412,7 @@ export async function createPlayer(stage, data, base) {
   function openScene(i, keep = null) {
     clearWorld();
     const tab = data.try, def = tab.scenes[i];
-    world = {index: i, def, let: {...tab.let, ...def.let}, sliders: new Map(), joints: new Map([...joints.values()].map(j => [j.name, j.start])), props: new Map(), state: new Map(), time: 0, queue: [], tweens: [], camera: {}, lights: new Map(), touch: new Map(), pressed: new Map(), holds: [], loop: null, electronics: null, groups: buttonGroups(def.steps)};
+    world = {index: i, def, let: {...tab.let, ...def.let}, sliders: new Map(), joints: new Map([...joints.values()].map(j => [j.name, tab.starts?.[j.name] ?? j.start])), props: new Map(), state: new Map(), time: 0, queue: [], tweens: [], camera: {}, lights: new Map(), touch: new Map(), pressed: new Map(), holds: [], loop: null, electronics: null, groups: buttonGroups(def.steps)};
     world.get = nameLookup(world);
     for (const s of [...tab.sliders, ...def.sliders]) {
       const range = (s.range || [0, 1]).map(x => num(x)), value = keep?.get(s.id) ?? (s.value === undefined ? range[0] : num(s.value, range[0]));

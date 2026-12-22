@@ -1,5 +1,5 @@
-import {mountGerberViewer} from "../../engineering/gerber-viewer.js?v=07292e2ef316d00c1b89d63b6ff7251b6478f9df";
-import {fetchBoundedBuffer,previewContentURL} from "../utils.js?v=07292e2ef316d00c1b89d63b6ff7251b6478f9df";
+import {mountGerberViewer} from "../../engineering/gerber-viewer.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
+import {fetchBoundedBuffer,previewContentURL} from "../utils.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
 // Single Gerber or Excellon file from the library: shown in the Gerber viewer (layer view of that one file).
 export async function render(container,resource){
   const buffer=await fetchBoundedBuffer(previewContentURL(resource),{maxBytes:30_000_000});
