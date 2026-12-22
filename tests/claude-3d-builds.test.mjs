@@ -6,7 +6,7 @@ import {createLoop} from "../src/builds/electronics.js";
 import {measure} from "../src/builds/measure.js";
 import {buttonGroups, direction, flattenSteps, planSteps} from "../src/builds/timeline.js";
 import {projectLocalFileURL, renderProjectDetail} from "../src/components/project-card.js";
-import {convertBuild, convertTry, parseJoints, parsePart, parseUses, readStl, resolveNames, rigidBetween, screwOf, weld, writeGlb} from "../scripts/import_3d_build.mjs";
+import {convertBuild, convertTry, parseJoints, parsePart, parseUses, readAssemblies, readStl, resolveNames, rigidBetween, screwOf, weld, writeGlb} from "../scripts/import_3d_build.mjs";
 
 const near = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`);
 
@@ -54,6 +54,16 @@ test("design text: parts, uses, joints and names", () => {
   assert.deepEqual(resolveNames("screw.part", ["lid", "s[1]"], uses), ["s[1]"]);
   assert.throws(() => resolveNames("missing", ["lid"], uses));
   assert.equal(measure([{name: "lid", file: "lid", bounds: [0, 0, 0, 1, 2, 8]}], {lid: {t: 5}})("lid.zsize"), 8);
+});
+
+test("sub-assemblies: bodies, joints and main parameters get their full names", () => {
+  const files = {main: 'assembly "M" {\n param hose: length = 13.6 in 11..21 "Slange"\n use left = assembly("box.asm", hose: hose)\n use nut = part("nut.part")\n}', box: 'assembly "B" {\n param hose: length = 10\n use lid = part("lid.part")\n use tail = part("tail.part", hose: hose)\n joint turn = revolute(a.b, c.d, limit: 0..90 deg)\n}'};
+  const t = readAssemblies(n => files[n] || "");
+  assert.deepEqual([...t.uses.keys()], ["nut", "left.lid", "left.tail"]);
+  assert.equal(t.joints[0].name, "left.turn"); assert.equal(t.params.main.hose, 13.6);
+  assert.match(t.uses.get("left.tail").args, /@box\(, hose: hose\)$/);
+  assert.throws(() => readAssemblies(() => 'use a = assembly("main.asm")'), /for mange nivåer/);
+  assert.equal(measure([], t.params)("main.hose"), 13.6);
 });
 
 test("Build it: parts bring what is joined to them, and hidden work stays hidden", () => {

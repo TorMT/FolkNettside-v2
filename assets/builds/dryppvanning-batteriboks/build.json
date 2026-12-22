@@ -1,0 +1,2561 @@
+{
+ "v": 1,
+ "slug": "dryppvanning-batteriboks",
+ "project": "dryppvanning-tommeventil",
+ "title": "Tømmeboks V3 – batteri og trykksensor",
+ "imported": "2026-12-22",
+ "sourceVersion": "1797952226-5351",
+ "up": "z",
+ "model": "model.glb?v=c54bd338f1",
+ "bodies": [
+  {
+   "name": "trykt.bracket",
+   "file": "bracket",
+   "label": "Bærebøyle",
+   "color": "#2f7a4d",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -161.6,
+    -35,
+    -20,
+    -88.4,
+    35,
+    74
+   ]
+  },
+  {
+   "name": "trykt.box",
+   "file": "box",
+   "label": "Tørr boks",
+   "color": "#2f7a4d",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -217,
+    -50,
+    74,
+    -43,
+    50,
+    114
+   ]
+  },
+  {
+   "name": "trykt.lid",
+   "file": "lid",
+   "label": "Lokk",
+   "color": "#ee7a2b",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -217,
+    -50,
+    114.2,
+    -43,
+    50,
+    119.7
+   ]
+  },
+  {
+   "name": "trykt.gasket",
+   "file": "gasket",
+   "label": "Lokkpakning",
+   "color": "#5c5c5c",
+   "material": "EPDM",
+   "made": null,
+   "bought": true,
+   "designation": "Rund gummisnor EPDM 3 mm, ca. 45 cm",
+   "bounds": [
+    -205.5,
+    -42.5,
+    114,
+    -54.5,
+    42.5,
+    116.35
+   ]
+  },
+  {
+   "name": "trykt.manifold",
+   "file": "manifold",
+   "label": "Innløp med sensorport",
+   "color": "#ee7a2b",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -225.7,
+    -18.475,
+    -16,
+    -156.5,
+    18.475,
+    18
+   ]
+  },
+  {
+   "name": "trykt.pipe_nipple",
+   "file": "pipe_nipple",
+   "label": "Rørnippel 1/2 tomme x 30",
+   "color": "#d3ae5a",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "Rørnippel messing G 1/2, helgjenget, 30 mm lang",
+   "bounds": [
+    -171,
+    -10.35,
+    -10.35,
+    -141.5,
+    10.35,
+    10.35
+   ]
+  },
+  {
+   "name": "trykt.spout",
+   "file": "spout",
+   "label": "Utløp ned",
+   "color": "#ee7a2b",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -106.5,
+    -18.475,
+    -16,
+    -52.9,
+    18.475,
+    16
+   ]
+  },
+  {
+   "name": "trykt.seal",
+   "file": "seal_ring",
+   "label": "Pakning 21 x 26",
+   "color": "#5c5c5c",
+   "material": "EPDM",
+   "made": null,
+   "bought": true,
+   "designation": "Flatpakning 21 x 26 x 1.5 mm (G 1/2)",
+   "bounds": [
+    -156.5,
+    -12.99,
+    -12.998,
+    -155,
+    13,
+    12.998
+   ]
+  },
+  {
+   "name": "trykt.valve",
+   "file": "valve",
+   "label": "Kuleventil 1/2 tomme",
+   "color": "#c9a24b",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "Motorisert kuleventil G 1/2 innv. x 2, DN15, 5 V, 2 ledere (CWX-15)",
+   "bounds": [
+    -155,
+    -15.588,
+    -14.998,
+    -95,
+    15.588,
+    20
+   ]
+  },
+  {
+   "name": "kjopt.valve",
+   "file": "valve",
+   "label": "Kuleventil 1/2 tomme",
+   "color": "#c9a24b",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "Motorisert kuleventil G 1/2 innv. x 2, DN15, 5 V, 2 ledere (CWX-15)",
+   "bounds": [
+    120,
+    -15.588,
+    -14.998,
+    180,
+    15.588,
+    20
+   ]
+  },
+  {
+   "name": "trykt.ball",
+   "file": "valve_ball",
+   "label": "Ventilkule",
+   "color": "#cfd4d8",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -135.795,
+    -8.625,
+    -10.795,
+    -114.205,
+    8.625,
+    26
+   ]
+  },
+  {
+   "name": "kjopt.ball",
+   "file": "valve_ball",
+   "label": "Ventilkule",
+   "color": "#cfd4d8",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    139.205,
+    -8.625,
+    -10.795,
+    160.795,
+    8.625,
+    26
+   ]
+  },
+  {
+   "name": "trykt.actuator",
+   "file": "actuator",
+   "label": "Ventilmotor",
+   "color": "#6b7075",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -146,
+    -19,
+    20,
+    -102,
+    19,
+    64
+   ]
+  },
+  {
+   "name": "kjopt.actuator",
+   "file": "actuator",
+   "label": "Ventilmotor",
+   "color": "#6b7075",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    129,
+    -19,
+    20,
+    173,
+    19,
+    64
+   ]
+  },
+  {
+   "name": "trykt.sensor",
+   "file": "sensor",
+   "label": "Trykksensor",
+   "color": "#c3c8cc",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Trykktransmitter G 1/4, 0-0.5 MPa, 5 V, 0.5-4.5 V ut, med pakning",
+   "bounds": [
+    -191.97,
+    -9.5,
+    8.5,
+    -170.03,
+    9.5,
+    58
+   ]
+  },
+  {
+   "name": "kjopt.sensor",
+   "file": "sensor",
+   "label": "Trykksensor",
+   "color": "#c3c8cc",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Trykktransmitter G 1/4, 0-0.5 MPa, 5 V, 0.5-4.5 V ut, med pakning",
+   "bounds": [
+    74.03,
+    -9.5,
+    22.7,
+    95.97,
+    9.5,
+    72.2
+   ]
+  },
+  {
+   "name": "trykt.glands[0]",
+   "file": "gland",
+   "label": "Kabelnippel PG7",
+   "color": "#74797d",
+   "material": "PA66",
+   "made": null,
+   "bought": true,
+   "designation": "Kabelnippel PG7 IP68, 3-6.5 mm kabel, med mutter",
+   "bounds": [
+    -193.392,
+    15,
+    56,
+    -172.608,
+    33,
+    82.5
+   ]
+  },
+  {
+   "name": "trykt.glands[1]",
+   "file": "gland",
+   "label": "Kabelnippel PG7",
+   "color": "#74797d",
+   "material": "PA66",
+   "made": null,
+   "bought": true,
+   "designation": "Kabelnippel PG7 IP68, 3-6.5 mm kabel, med mutter",
+   "bounds": [
+    -83.392,
+    -9,
+    56,
+    -62.608,
+    9,
+    82.5
+   ]
+  },
+  {
+   "name": "kjopt.glands[0]",
+   "file": "gland",
+   "label": "Kabelnippel PG7",
+   "color": "#74797d",
+   "material": "PA66",
+   "made": null,
+   "bought": true,
+   "designation": "Kabelnippel PG7 IP68, 3-6.5 mm kabel, med mutter",
+   "bounds": [
+    89.608,
+    -11,
+    92,
+    110.392,
+    7,
+    118.5
+   ]
+  },
+  {
+   "name": "kjopt.glands[1]",
+   "file": "gland",
+   "label": "Kabelnippel PG7",
+   "color": "#74797d",
+   "material": "PA66",
+   "made": null,
+   "bought": true,
+   "designation": "Kabelnippel PG7 IP68, 3-6.5 mm kabel, med mutter",
+   "bounds": [
+    159.608,
+    -11,
+    92,
+    180.392,
+    7,
+    118.5
+   ]
+  },
+  {
+   "name": "trykt.battery",
+   "file": "battery",
+   "label": "Batteriholder 2 x AA",
+   "color": "#6b7075",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "Batteriholder 2 x AA med ledninger",
+   "bounds": [
+    -196,
+    -22,
+    77,
+    -138,
+    10,
+    91
+   ]
+  },
+  {
+   "name": "kjopt.battery",
+   "file": "battery",
+   "label": "Batteriholder 2 x AA",
+   "color": "#6b7075",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "Batteriholder 2 x AA med ledninger",
+   "bounds": [
+    85,
+    7,
+    137,
+    143,
+    21,
+    169
+   ]
+  },
+  {
+   "name": "trykt.cells[0]",
+   "file": "cell",
+   "label": "AA litium",
+   "color": "#ee7a2b",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "AA litium 1.5 V (L91). Estimert levetid ca. 2 år i boksen, bytt hver vår",
+   "bounds": [
+    -192,
+    -20.899,
+    79.005,
+    -141.8,
+    -6.501,
+    93.4
+   ]
+  },
+  {
+   "name": "trykt.cells[1]",
+   "file": "cell",
+   "label": "AA litium",
+   "color": "#ee7a2b",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "AA litium 1.5 V (L91). Estimert levetid ca. 2 år i boksen, bytt hver vår",
+   "bounds": [
+    -192.2,
+    -5.499,
+    79.005,
+    -142,
+    8.899,
+    93.4
+   ]
+  },
+  {
+   "name": "kjopt.cells[0]",
+   "file": "cell",
+   "label": "AA litium",
+   "color": "#ee7a2b",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "AA litium 1.5 V (L91). Estimert levetid ca. 2 år i boksen, bytt hver vår",
+   "bounds": [
+    89,
+    4.6,
+    138.101,
+    139.2,
+    18.995,
+    152.499
+   ]
+  },
+  {
+   "name": "kjopt.cells[1]",
+   "file": "cell",
+   "label": "AA litium",
+   "color": "#ee7a2b",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "AA litium 1.5 V (L91). Estimert levetid ca. 2 år i boksen, bytt hver vår",
+   "bounds": [
+    88.8,
+    4.6,
+    153.501,
+    139,
+    18.995,
+    167.899
+   ]
+  },
+  {
+   "name": "trykt.pcb",
+   "file": "pcb",
+   "label": "Kretskort 30 x 70",
+   "color": "#3f8f6a",
+   "material": "FR4",
+   "made": null,
+   "bought": true,
+   "designation": "Hullkort 30 x 70 mm",
+   "bounds": [
+    -126,
+    -35,
+    90,
+    -96,
+    35,
+    91.6
+   ]
+  },
+  {
+   "name": "kjopt.pcb",
+   "file": "pcb",
+   "label": "Kretskort 30 x 70",
+   "color": "#3f8f6a",
+   "material": "FR4",
+   "made": null,
+   "bought": true,
+   "designation": "Hullkort 30 x 70 mm",
+   "bounds": [
+    153,
+    14.4,
+    116,
+    183,
+    16,
+    186
+   ]
+  },
+  {
+   "name": "trykt.modules",
+   "file": "modules",
+   "label": "Moduler på kortet",
+   "color": "#5f6a78",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "ESP32-C3 Super Mini, DRV8833 motordriver, MT3608 5 V boost",
+   "bounds": [
+    -120,
+    -27.5,
+    91.6,
+    -102,
+    28.25,
+    99.6
+   ]
+  },
+  {
+   "name": "kjopt.modules",
+   "file": "modules",
+   "label": "Moduler på kortet",
+   "color": "#5f6a78",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "ESP32-C3 Super Mini, DRV8833 motordriver, MT3608 5 V boost",
+   "bounds": [
+    159,
+    6.4,
+    123.5,
+    177,
+    14.4,
+    179.25
+   ]
+  },
+  {
+   "name": "trykt.pcb_screws[0]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -125.798,
+    -34.799,
+    83.6,
+    -121.2,
+    -30.201,
+    94
+   ]
+  },
+  {
+   "name": "trykt.pcb_screws[1]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -100.798,
+    -34.799,
+    83.6,
+    -96.2,
+    -30.201,
+    94
+   ]
+  },
+  {
+   "name": "trykt.pcb_screws[2]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -125.798,
+    30.201,
+    83.6,
+    -121.2,
+    34.799,
+    94
+   ]
+  },
+  {
+   "name": "trykt.pcb_screws[3]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -100.798,
+    30.201,
+    83.6,
+    -96.2,
+    34.799,
+    94
+   ]
+  },
+  {
+   "name": "trykt.lid_screws[0]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -210.797,
+    38.201,
+    107.7,
+    -205.2,
+    43.799,
+    122.1
+   ]
+  },
+  {
+   "name": "trykt.lid_screws[1]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -54.797,
+    38.201,
+    107.7,
+    -49.2,
+    43.799,
+    122.1
+   ]
+  },
+  {
+   "name": "trykt.lid_screws[2]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -210.797,
+    -43.799,
+    107.7,
+    -205.2,
+    -38.201,
+    122.1
+   ]
+  },
+  {
+   "name": "trykt.lid_screws[3]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -54.797,
+    -43.799,
+    107.7,
+    -49.2,
+    -38.201,
+    122.1
+   ]
+  },
+  {
+   "name": "trykt.lid_screws[4]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -156.797,
+    43.501,
+    107.7,
+    -151.2,
+    49.099,
+    122.1
+   ]
+  },
+  {
+   "name": "trykt.lid_screws[5]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -108.797,
+    43.501,
+    107.7,
+    -103.2,
+    49.099,
+    122.1
+   ]
+  },
+  {
+   "name": "trykt.lid_screws[6]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -156.797,
+    -49.099,
+    107.7,
+    -151.2,
+    -43.501,
+    122.1
+   ]
+  },
+  {
+   "name": "trykt.lid_screws[7]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -108.797,
+    -49.099,
+    107.7,
+    -103.2,
+    -43.501,
+    122.1
+   ]
+  },
+  {
+   "name": "trykt.lid_screws[8]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -215.597,
+    -2.799,
+    107.7,
+    -210,
+    2.799,
+    122.1
+   ]
+  },
+  {
+   "name": "trykt.lid_screws[9]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -49.997,
+    -2.799,
+    107.7,
+    -44.4,
+    2.799,
+    122.1
+   ]
+  },
+  {
+   "name": "trykt.frame_screws[0]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -150.7,
+    -31.7,
+    65.6,
+    -143.3,
+    -24.3,
+    84
+   ]
+  },
+  {
+   "name": "trykt.frame_screws[1]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -106.7,
+    -31.7,
+    65.6,
+    -99.3,
+    -24.3,
+    84
+   ]
+  },
+  {
+   "name": "trykt.frame_screws[2]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -150.7,
+    24.3,
+    65.6,
+    -143.3,
+    31.7,
+    84
+   ]
+  },
+  {
+   "name": "trykt.frame_screws[3]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -106.7,
+    24.3,
+    65.6,
+    -99.3,
+    31.7,
+    84
+   ]
+  },
+  {
+   "name": "kjopt.board",
+   "file": "board",
+   "label": "Bakplate",
+   "color": "#2f7a4d",
+   "material": "HDPE",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    45,
+    24,
+    -35,
+    225,
+    34,
+    215
+   ]
+  },
+  {
+   "name": "kjopt.enclosure",
+   "file": "enclosure",
+   "label": "Koblingsboks IP67",
+   "color": "#c9ced0",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "Koblingsboks IP67 120 x 80 x 55 mm med festeører",
+   "bounds": [
+    75,
+    -21,
+    95.002,
+    195,
+    24,
+    204.998
+   ]
+  },
+  {
+   "name": "kjopt.cover",
+   "file": "cover",
+   "label": "Lokk til koblingsboks",
+   "color": "#dfe3e4",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    75,
+    -31,
+    110,
+    195,
+    -21,
+    190
+   ]
+  },
+  {
+   "name": "kjopt.coupling",
+   "file": "hose_fitting",
+   "label": "Slangenippel",
+   "color": "#ee7a2b",
+   "material": "PP",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    23,
+    -15.588,
+    -13.5,
+    70,
+    15.588,
+    13.5
+   ]
+  },
+  {
+   "name": "kjopt.tee",
+   "file": "tee",
+   "label": "T-rør 1/2 tomme",
+   "color": "#c9a24b",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "T-rør messing G 1/2 innv. x 3",
+   "bounds": [
+    58,
+    -14.998,
+    -14.998,
+    112,
+    15,
+    27
+   ]
+  },
+  {
+   "name": "kjopt.bushing",
+   "file": "bushing",
+   "label": "Overgang 1/2 til 1/4",
+   "color": "#d3ae5a",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "Reduksjon messing G 1/2 utv. x G 1/4 innv.",
+   "bounds": [
+    71.144,
+    -12,
+    16,
+    98.856,
+    12,
+    32.2
+   ]
+  },
+  {
+   "name": "kjopt.nipple",
+   "file": "nipple",
+   "label": "Nippel 1/2 tomme",
+   "color": "#d3ae5a",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "Sekskantnippel messing G 1/2 utv. x 2",
+   "bounds": [
+    101,
+    -13.856,
+    -12,
+    131,
+    13.856,
+    12
+   ]
+  },
+  {
+   "name": "kjopt.elbow",
+   "file": "elbow",
+   "label": "Vinkel ned",
+   "color": "#c9a24b",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "Vinkel 90 grader messing G 1/2 utv. x innv.",
+   "bounds": [
+    169,
+    -14.998,
+    -32,
+    213,
+    14.998,
+    11.995
+   ]
+  },
+  {
+   "name": "kjopt.clamp_tee",
+   "file": "clamp",
+   "label": "Rørklammer",
+   "color": "#aeb5ba",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    60,
+    -16.2,
+    -28,
+    68,
+    24,
+    28
+   ]
+  },
+  {
+   "name": "kjopt.clamp_valve",
+   "file": "clamp",
+   "label": "Rørklammer",
+   "color": "#aeb5ba",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    172,
+    -16.9,
+    -28.7,
+    180,
+    24,
+    28.7
+   ]
+  },
+  {
+   "name": "kjopt.clamp_screws[0]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    60.303,
+    20.4,
+    17.801,
+    67.7,
+    32.8,
+    25.199
+   ]
+  },
+  {
+   "name": "kjopt.clamp_screws[1]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    60.303,
+    20.4,
+    -25.199,
+    67.7,
+    32.8,
+    -17.801
+   ]
+  },
+  {
+   "name": "kjopt.clamp_screws2[0]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    172.303,
+    20.4,
+    18.501,
+    179.7,
+    32.8,
+    25.899
+   ]
+  },
+  {
+   "name": "kjopt.clamp_screws2[1]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    172.303,
+    20.4,
+    -25.899,
+    179.7,
+    32.8,
+    -18.501
+   ]
+  },
+  {
+   "name": "kjopt.box_screws[0]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    131.303,
+    18.6,
+    99.301,
+    138.7,
+    31,
+    106.699
+   ]
+  },
+  {
+   "name": "kjopt.box_screws[1]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    131.303,
+    18.6,
+    193.301,
+    138.7,
+    31,
+    200.699
+   ]
+  },
+  {
+   "name": "kjopt.cover_screws[0]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    78,
+    -29.4,
+    113.001,
+    85,
+    -11,
+    119.999
+   ]
+  },
+  {
+   "name": "kjopt.cover_screws[1]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    185,
+    -29.4,
+    113.001,
+    192,
+    -11,
+    119.999
+   ]
+  },
+  {
+   "name": "kjopt.cover_screws[2]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    78,
+    -29.4,
+    180.001,
+    85,
+    -11,
+    186.999
+   ]
+  },
+  {
+   "name": "kjopt.cover_screws[3]",
+   "file": "screw",
+   "label": "Skrue",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    185,
+    -29.4,
+    180.001,
+    192,
+    -11,
+    186.999
+   ]
+  }
+ ],
+ "params": {
+  "main": {
+   "hose_id": 13.6
+  },
+  "trykt": {
+   "hose_id": 13.6
+  },
+  "kjopt": {
+   "hose_id": 13.6
+  },
+  "board": {
+   "width": 180,
+   "height": 250
+  },
+  "box": {
+   "wall": 3,
+   "stake_d": 10.6
+  },
+  "bracket": {
+   "t": 6.4
+  },
+  "clamp": {
+   "d": 30,
+   "r": 15
+  },
+  "gland": {
+   "wall": 3
+  },
+  "hose_fitting": {
+   "hose_id": 13.6,
+   "root": 6.6,
+   "tip": 7.3
+  },
+  "lid": {
+   "t": 5.5
+  },
+  "manifold": {
+   "hose_id": 13.6,
+   "root": 6.6,
+   "tip": 7.3,
+   "x0": -77.7
+  },
+  "screw": {
+   "d": 4,
+   "length": 16,
+   "head_d": 7.4,
+   "head_h": 2.4
+  }
+ },
+ "joints": [
+  {
+   "name": "trykt.kule",
+   "kind": "revolute",
+   "range": [
+    0,
+    90
+   ],
+   "start": 90,
+   "screws": {
+    "trykt.ball": {
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "point": [
+      -125,
+      0.00001,
+      0
+     ],
+     "turn": -1,
+     "slide": 0
+    }
+   }
+  },
+  {
+   "name": "kjopt.kule",
+   "kind": "revolute",
+   "range": [
+    0,
+    90
+   ],
+   "start": 90,
+   "screws": {
+    "kjopt.ball": {
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "point": [
+      150,
+      -0.00003,
+      -0.00001
+     ],
+     "turn": -1,
+     "slide": 0
+    }
+   }
+  }
+ ],
+ "build": {
+  "title": "Build it",
+  "about": "Lag den printede eller den kjøpte",
+  "before": [
+   {
+    "title": "Velg én av variantene",
+    "note": "Lag bare én. Innkjøpslisten dekker begge, så av ventil, sensor, elektronikk, batterier og nipler trenger du halvparten. Den kjøpte er enklest og har IP67-boks. Den printede er ikke prøvd for tetthet. Trinnene merket «Printet» eller «Kjøpt» gjelder bare den varianten."
+   },
+   {
+    "title": "Mål slangen",
+    "note": "Mål innvendig diameter med skyvelære. Modellen er nå satt til 13,6 mm. Endre «Slangens innvendige diameter» før du printer eller kjøper nippel."
+   },
+   {
+    "title": "Mål trykk og fall",
+    "note": "Mål trykket ved enden av ledningen under vanning, og fallet i meter. Åpningsgrensen skal være 0,1 bar per meter fall, pluss 0,15 bar. Trykket under vanning må ligge minst 0,15 bar over grensen, ellers kan ikke boksen se forskjell på vanning og stopp. Trykket må heller ikke overstige 5 bar."
+   },
+   {
+    "title": "Kjøp og mål ventilen først",
+    "note": "Den må være for 5 V, ha to ledere og stoppe selv i endene. Printet: lengden mellom endene må være 60 mm, og bredden på motoren høyst 42 mm. Stemmer det ikke, må bøylen endres før du printer."
+   }
+  ],
+  "making": [
+   {
+    "bodies": [
+     "trykt.manifold"
+    ],
+    "steps": [
+     {
+      "title": "Print innløpet stående",
+      "note": "Slangeenden ned, 100 % fyll og 0,16 mm lag. Bruk bred brem. Prøv først en kort bit med bare den store gjengen, og se at messingnippelen går inn.",
+      "by": "print",
+      "from": "+x"
+     },
+     {
+      "title": "Gjeng sensorhullet",
+      "note": "Skjær G 1/4 for hånd, rett ned i den flate siden. Snu en kvart runde tilbake for hver halve, og blås ut spon.",
+      "by": "thread",
+      "with": "hand",
+      "from": "+z"
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "trykt.box"
+    ],
+    "steps": [
+     {
+      "title": "Print den tørre boksen",
+      "note": "Bunnen ned, 4 vegger og 30 % fyll. Uten støtte. Kanten øverst må være jevn, for der skal pakningen tette.",
+      "by": "print",
+      "from": "+z"
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "kjopt.board"
+    ],
+    "steps": [
+     {
+      "title": "Sag bakplaten",
+      "note": "180 mm bred og 250 mm høy.",
+      "by": "saw",
+      "with": "hand"
+     },
+     {
+      "title": "Bor hullene i bakplaten",
+      "note": "To gjennomgående hull på 6 mm til stolpen. Seks hull på 3,2 mm, bare 9 mm dype. Sett tape på boret som dybdemerke.",
+      "by": "drill",
+      "with": "cordless",
+      "from": "-y"
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "trykt.bracket",
+     "trykt.lid",
+     "trykt.spout"
+    ],
+    "steps": [
+     {
+      "title": "3D-print delene",
+      "note": "3 ulike deler. Materialet står under Deler.",
+      "by": "print"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "title": "Felles: still spenningen til 5,0 V",
+    "note": "Gjør dette før noe annet kobles til MT3608. Koble batteriene til IN+ og IN-, mål på utgangen og vri skruen til 5,0 V. Den kan gi mye høyere spenning fra start og ødelegge resten. Ta ut batteriene etterpå.",
+    "show": [
+     "trykt.modules"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Felles: lodd modulene på kortet",
+    "note": "ESP32 øverst, motordriveren i midten og MT3608 nederst, som vist. Ta bort den røde strømlampen på ESP32-kortet, den tapper batteriet.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "trykt.modules"
+      ],
+      "on": [
+       "trykt.pcb"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Felles: koble strømmen på kortet",
+    "note": "Batteri pluss går via polysikringen til IN+ på MT3608. OUT+ (5 V) går til 5V på ESP32 og VM på driveren. Alle minus kobles sammen. Sett 470 µF mellom 5 V og minus, med riktig vei.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "trykt.battery"
+      ],
+      "on": [
+       "trykt.box"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "trykt.pcb"
+      ],
+      "on": [
+       "trykt.box"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Felles: koble styresignalene",
+    "note": "GPIO4 til AIN1, GPIO5 til AIN2, GPIO6 til BIN1 og GPIO7 til sove-pinnen (EEP, SLP eller nSLEEP). BIN2 går til minus. Sett 100 kΩ fra sove-pinnen til minus, så driveren er av når ESP32 sover.",
+    "moves": []
+   },
+   {
+    "title": "Felles: lag deleren til sensoren",
+    "note": "Sensoren gir opptil 4,5 V, og ESP32 tåler 3,3 V. Sett 10 kΩ fra signalet til GPIO3 og 10 kΩ fra GPIO3 til minus. Sett 100 nF over den siste. Da er 0 bar ca. 0,25 V og 5 bar ca. 2,25 V.",
+    "show": [
+     "trykt.modules"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Felles: legg inn programmet",
+    "note": "Programmet må du skrive selv. Våkn hvert 30. sekund, slå på driveren og BIN1, vent 50 ms og mål. Når trykket først har vært over grensen og så ligger under i to målinger: åpne i 10 sekunder, vent 15 minutter, lukk i 10 sekunder. Vent så på nytt trykk. Lukk ved oppstart, og hold lukket ved signal under 0,15 V.",
+    "show": [
+     "trykt.modules"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Felles: husk dette om USB",
+    "note": "Ta alltid ut batteriene før du kobler til USB. Ellers møtes to 5 V-kilder på samme pinne. Grensen i programmet er 0,1 bar per meter fall, pluss 0,15 bar.",
+    "show": [
+     "trykt.battery"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Printet: skru nippelen i innløpet",
+    "note": "Surr gjengetape i skruretningen. Skru for hånd til den stopper. Bruk makt, og plasten sprekker.",
+    "moves": [
+     {
+      "from": "+x",
+      "by": "screw",
+      "add": [
+       "trykt.pipe_nipple"
+      ],
+      "on": [
+       "trykt.manifold"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Printet: skru i trykksensoren",
+    "note": "Bruk pakningen som følger med. Trekk til for hånd og så høyst en kvart runde.",
+    "moves": [
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "trykt.sensor"
+      ],
+      "on": [
+       "trykt.manifold"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Printet: sett ventilen i bøylen",
+    "note": "Motoren skal vende opp.",
+    "moves": [
+     {
+      "up": "+z",
+      "on": [
+       "trykt.bracket"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "trykt.valve",
+       "trykt.ball",
+       "trykt.actuator"
+      ],
+      "on": [
+       "trykt.bracket"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Printet: skru innløpet i ventilen",
+    "note": "Tre pakningen på nippelen først. Gjengetape på messinggjengen. Pakningen skal klemmes, og sensoren skal peke rett opp.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "trykt.seal"
+      ],
+      "on": [
+       "trykt.pipe_nipple"
+      ]
+     },
+     {
+      "from": "-x",
+      "by": "screw",
+      "add": [
+       "trykt.manifold"
+      ],
+      "on": [
+       "trykt.valve"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Printet: skru på utløpet",
+    "note": "Åpningen skal peke rett ned. Den trenger ikke være helt tett.",
+    "moves": [
+     {
+      "from": "+x",
+      "by": "screw",
+      "add": [
+       "trykt.spout"
+      ],
+      "on": [
+       "trykt.valve"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Printet: sett nipplene i boksen",
+    "note": "Gummiringen ligger utenpå, mutteren inni.",
+    "moves": [
+     {
+      "from": "-z",
+      "by": "screw",
+      "add": [
+       "trykt.glands[0]",
+       "trykt.glands[1]"
+      ],
+      "on": [
+       "trykt.box"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Printet: fest batteriholder og kort",
+    "note": "Tape under batteriholderen. Skru kortet fast på de fire stolpene, bare så vidt stramt.",
+    "moves": [
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "trykt.pcb_screws[0]",
+       "trykt.pcb_screws[1]",
+       "trykt.pcb_screws[2]",
+       "trykt.pcb_screws[3]"
+      ],
+      "on": [
+       "trykt.pcb"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Printet: skru bøylen under boksen",
+    "note": "De fire skruene går opp nedenfra, på hver side av ventilen.",
+    "moves": [
+     {
+      "from": "-z",
+      "add": [
+       "trykt.bracket"
+      ],
+      "on": [
+       "trykt.box"
+      ]
+     },
+     {
+      "from": "-z",
+      "by": "screw",
+      "add": [
+       "trykt.frame_screws[0]",
+       "trykt.frame_screws[1]",
+       "trykt.frame_screws[2]",
+       "trykt.frame_screws[3]"
+      ],
+      "on": [
+       "trykt.bracket"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Printet: koble til trykksensoren",
+    "note": "Kabelen går inn gjennom nippelen over sensoren. Pluss til BOUT1, minus til felles minus, signal til deleren. Fargene varierer, så følg sensorens datablad. Stram nippelen. Er kabelen under 3 mm, gjør den tykkere med krympestrømpe.",
+    "moves": []
+   },
+   {
+    "title": "Printet: koble til ventilen",
+    "note": "De to ledningene går gjennom den andre nippelen til AOUT1 og AOUT2. La dem henge i en bue under boksen, så vann drypper av.",
+    "moves": []
+   },
+   {
+    "title": "Printet: legg pakningen i lokket",
+    "note": "Trykk gummisnoren ned i sporet. Skjær endene rett av og lim dem sammen kant i kant.",
+    "moves": [
+     {
+      "from": "-z",
+      "add": [
+       "trykt.gasket"
+      ],
+      "on": [
+       "trykt.lid"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Printet: sett i batteriene",
+    "note": "Følg merkingen i holderen. Bruk litium AA (L91) og bytt begge samtidig. De kan ikke lades. Legg i tørkeposen.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "trykt.cells[0]",
+       "trykt.cells[1]"
+      ],
+      "on": [
+       "trykt.battery"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Printet: skru på lokket",
+    "note": "Trekk til på kryss, litt om gangen, til snoren er jevnt klemt.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "trykt.lid"
+      ],
+      "on": [
+       "trykt.box"
+      ]
+     },
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "trykt.lid_screws[0]",
+       "trykt.lid_screws[1]",
+       "trykt.lid_screws[2]",
+       "trykt.lid_screws[3]",
+       "trykt.lid_screws[4]",
+       "trykt.lid_screws[5]",
+       "trykt.lid_screws[6]",
+       "trykt.lid_screws[7]",
+       "trykt.lid_screws[8]",
+       "trykt.lid_screws[9]"
+      ],
+      "on": [
+       "trykt.lid"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Printet: sett den på støttepinnene",
+    "note": "Slå pinnene i bakken ved lavpunktet og sett boksen ned på dem. Utløpet skal være fritt, og stedet må aldri stå under vann.",
+    "show": [
+     "trykt.box"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Kjøpt: skru sammen T-røret",
+    "note": "Gjengetape på alle gjenger. Overgangen skal stå rett opp og slangenippelen ut til siden.",
+    "moves": [
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "kjopt.bushing"
+      ],
+      "on": [
+       "kjopt.tee"
+      ]
+     },
+     {
+      "from": "-x",
+      "by": "screw",
+      "add": [
+       "kjopt.coupling"
+      ],
+      "on": [
+       "kjopt.tee"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Kjøpt: skru i trykksensoren",
+    "note": "Bruk pakningen som følger med.",
+    "moves": [
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "kjopt.sensor"
+      ],
+      "on": [
+       "kjopt.bushing"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Kjøpt: skru på ventil og vinkel",
+    "note": "Hold igjen med en nøkkel nummer to. Motoren skal vende samme vei som sensoren, og vinkelen motsatt.",
+    "moves": [
+     {
+      "from": "+x",
+      "by": "screw",
+      "add": [
+       "kjopt.nipple"
+      ],
+      "on": [
+       "kjopt.tee"
+      ]
+     },
+     {
+      "from": "+x",
+      "by": "screw",
+      "add": [
+       "kjopt.valve",
+       "kjopt.ball",
+       "kjopt.actuator"
+      ],
+      "on": [
+       "kjopt.nipple"
+      ]
+     },
+     {
+      "from": "+x",
+      "by": "screw",
+      "add": [
+       "kjopt.elbow"
+      ],
+      "on": [
+       "kjopt.valve"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Kjøpt: bor hull til nipplene",
+    "note": "To hull på 12,5 mm i undersiden av boksen, 35 mm til hver side for midten og 22 mm fra baksiden. Bruk trinnbor og lav fart.",
+    "show": [
+     "kjopt.enclosure"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Kjøpt: skru boksen på bakplaten",
+    "note": "Den skal øverst, med nipplene ned.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "kjopt.board"
+      ],
+      "on": [
+       "trykt.box"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "kjopt.enclosure"
+      ],
+      "on": [
+       "kjopt.board"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "kjopt.box_screws[0]",
+       "kjopt.box_screws[1]"
+      ],
+      "on": [
+       "kjopt.enclosure"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Kjøpt: sett inn elektronikken",
+    "note": "Lodd og koble kortet som i trinnene merket «Felles». Tape under batteriholderen, og fire avstandsstykker på 5 mm under kortet.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "kjopt.battery"
+      ],
+      "on": [
+       "kjopt.enclosure"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "kjopt.modules"
+      ],
+      "on": [
+       "kjopt.pcb"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "kjopt.pcb"
+      ],
+      "on": [
+       "kjopt.enclosure"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Kjøpt: sett i nipplene",
+    "note": "Gummiringen ligger utenpå, mutteren inni. Kortet må være på plass først, ellers er mutteren i veien.",
+    "moves": [
+     {
+      "from": "-z",
+      "by": "screw",
+      "add": [
+       "kjopt.glands[0]",
+       "kjopt.glands[1]"
+      ],
+      "on": [
+       "kjopt.enclosure"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Kjøpt: klem røret fast",
+    "note": "Klamrene går rundt T-røret og ventilen. Utløpet skal peke ned.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "kjopt.tee"
+      ],
+      "on": [
+       "kjopt.board"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "kjopt.clamp_tee",
+       "kjopt.clamp_valve"
+      ],
+      "on": [
+       "kjopt.board"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "kjopt.clamp_screws[0]",
+       "kjopt.clamp_screws[1]"
+      ],
+      "on": [
+       "kjopt.clamp_tee"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "kjopt.clamp_screws2[0]",
+       "kjopt.clamp_screws2[1]"
+      ],
+      "on": [
+       "kjopt.clamp_valve"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Kjøpt: koble til trykksensoren",
+    "note": "Pluss til BOUT1, minus til felles minus, signal til deleren. Fargene varierer, så følg sensorens datablad. Stram nippelen, og gjør kabelen tykkere med krympestrømpe hvis den er under 3 mm.",
+    "moves": []
+   },
+   {
+    "title": "Kjøpt: koble til ventilen",
+    "note": "De to ledningene går til AOUT1 og AOUT2 gjennom den andre nippelen. La dem henge i en bue, så vann drypper av.",
+    "moves": []
+   },
+   {
+    "title": "Kjøpt: sett i batterier og lokk",
+    "note": "Følg merkingen. Bruk litium AA (L91), bytt begge samtidig og ikke lad dem. Legg i tørkeposen og trekk lokket til på kryss.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "kjopt.cells[0]",
+       "kjopt.cells[1]"
+      ],
+      "on": [
+       "kjopt.battery"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "kjopt.cover"
+      ],
+      "on": [
+       "kjopt.enclosure"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "kjopt.cover_screws[0]",
+       "kjopt.cover_screws[1]",
+       "kjopt.cover_screws[2]",
+       "kjopt.cover_screws[3]"
+      ],
+      "on": [
+       "kjopt.cover"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Kjøpt: skru den på stolpen",
+    "note": "To skruer gjennom hullene øverst og nederst, ved lavpunktet. Utløpet skal være fritt over bakken.",
+    "show": [
+     "kjopt.board"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Felles: sjekk hvilken vei den går",
+    "note": "Mål dette før du monterer ute. Lukker ventilen når den skal åpne, bytter du om de to ventilledningene. Se gjennom åpningen at kulen er lukket når programmet har startet.",
+    "show": [
+     "trykt.valve",
+     "kjopt.valve"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Felles: mål strømmen i hvile",
+    "note": "Mål i serie med batteriet mens ESP32 sover. Under 0,7 mA skal holde rundt fem måneder på 3000 mAh. Er den høyere, må batteriene byttes oftere. MT3608 står alltid på og er ikke målt her.",
+    "show": [
+     "trykt.battery",
+     "kjopt.battery"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Felles: koble til slangen",
+    "note": "Spyl slangen ren først. Skyv den inn over alle mothakene og stram slangeklemmen. Avlast slangen så den ikke drar i nippelen.",
+    "show": [
+     "trykt.manifold",
+     "kjopt.coupling"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Felles: prøv med lokket på",
+    "note": "Slipp på vannet forsiktig med ventilen lukket, og se etter lekkasje i 10 minutter. Steng så vannet. Ventilen skal åpne innen to minutter og lukke etter 15. Følg med i noen dager før den får stå alene.",
+    "show": [
+     "trykt.spout",
+     "kjopt.elbow"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Felles: gjør klart for vinteren",
+    "note": "Tøm ledningen før frost. Ta boksen inn, ta ut batteriene og la ventilen stå åpen.",
+    "show": [
+     "trykt.valve",
+     "kjopt.valve"
+    ],
+    "moves": []
+   }
+  ],
+  "buy": [
+   {
+    "name": "PETG-filament",
+    "note": "Printet. Til de fem printede delene"
+   },
+   {
+    "count": 1,
+    "name": "HDPE-plate, 10 mm tykk",
+    "note": "Kjøpt. Minst 180 mm x 250 mm, for eksempel en skjærefjøl"
+   },
+   {
+    "count": 2,
+    "name": "Hageplugg eller rundstang, 10 mm",
+    "note": "Printet. Ca. 50 cm lang, må passe i hull på 10,6 mm"
+   },
+   {
+    "count": 1,
+    "name": "Stolpe",
+    "note": "Kjøpt. Til å skru bakplaten på"
+   },
+   {
+    "count": 2,
+    "name": "Rustfri treskrue 5 x 50 mm med skive",
+    "note": "Kjøpt. Til stolpen"
+   },
+   {
+    "count": 1,
+    "name": "Slangeklemme, rustfri",
+    "note": "Skal passe slangens utvendige diameter"
+   },
+   {
+    "name": "Gjengetape (PTFE)"
+   },
+   {
+    "count": 1,
+    "name": "Polysikring, 1,1 A (PTC)",
+    "note": "Skal begrense strømmen ved kortslutning"
+   },
+   {
+    "count": 1,
+    "name": "Kondensator 470 µF, minst 10 V"
+   },
+   {
+    "count": 1,
+    "name": "Kondensator 100 nF"
+   },
+   {
+    "count": 2,
+    "name": "Motstand 10 kΩ"
+   },
+   {
+    "count": 1,
+    "name": "Motstand 100 kΩ"
+   },
+   {
+    "name": "Ledning 0,25 mm², flere farger",
+    "note": "Ca. 2 m i alt"
+   },
+   {
+    "name": "Rund kabel, 3 ledere, 4 til 6 mm ytre",
+    "note": "Ca. 0,5 m, hvis sensoren ikke har egen kabel"
+   },
+   {
+    "name": "Krympestrømpe",
+    "note": "Også til å gjøre tynne kabler tykke nok for nipplene"
+   },
+   {
+    "count": 4,
+    "name": "Selvklebende avstandsstykke, 5 mm",
+    "note": "Kjøpt. Under kretskortet"
+   },
+   {
+    "name": "Dobbeltsidig monteringstape"
+   },
+   {
+    "count": 1,
+    "name": "Tørkepose (silikagel)"
+   }
+  ],
+  "tools": [
+   {
+    "name": "Loddebolt og tinn"
+   },
+   {
+    "name": "Multimeter"
+   },
+   {
+    "name": "PC med USB-C-kabel"
+   },
+   {
+    "name": "Skyvelære"
+   },
+   {
+    "name": "Skiftenøkkel, opptil 32 mm"
+   },
+   {
+    "name": "Skrutrekker"
+   },
+   {
+    "name": "Printet: 3D-printer"
+   },
+   {
+    "name": "Printet: gjengetapp G 1/4 (19 gjenger per tomme)"
+   },
+   {
+    "name": "Kjøpt: sag og drill"
+   },
+   {
+    "name": "Kjøpt: bor 3,2 og 6 mm, trinnbor til 12,5 mm"
+   }
+  ]
+ },
+ "try": {
+  "title": "Try it",
+  "about": "Vannet stenges: boksene åpner, tømmer og lukker",
+  "result": "illustrated",
+  "camera": {
+   "from": [
+    -12,
+    8
+   ],
+   "at": [
+    -8,
+    0,
+    38
+   ],
+   "span": 640
+  },
+  "jointNames": {
+   "trykt.kule": "Printet boks: kuleventil (90° er stengt)",
+   "kjopt.kule": "Kjøpt boks: kuleventil (90° er stengt)"
+  },
+  "let": {},
+  "lights": {},
+  "electronics": null,
+  "props": {
+   "stakes": {
+    "at": [
+     0,
+     0,
+     -150
+    ],
+    "shapes": [
+     {
+      "cylinder": [
+       10,
+       250
+      ],
+      "at": [
+       -209,
+       24,
+       125
+      ],
+      "color": "#d8d4c4"
+     },
+     {
+      "cylinder": [
+       10,
+       250
+      ],
+      "at": [
+       -51,
+       24,
+       125
+      ],
+      "color": "#d8d4c4"
+     }
+    ]
+   },
+   "post": {
+    "at": [
+     0,
+     0,
+     -150
+    ],
+    "shapes": [
+     {
+      "box": [
+       48,
+       48,
+       420
+      ],
+      "at": [
+       135,
+       59,
+       210
+      ],
+      "color": "#a98a5c"
+     }
+    ]
+   },
+   "hose_a": {
+    "at": [
+     0,
+     0,
+     -150
+    ],
+    "shapes": [
+     {
+      "tube": [
+       [
+        -206,
+        0,
+        150
+       ],
+       [
+        -270,
+        0,
+        150
+       ],
+       [
+        -420,
+        20,
+        146
+       ],
+       [
+        -1300,
+        120,
+        170
+       ]
+      ],
+      "d": 16.5,
+      "color": "#5a5f5c"
+     },
+     {
+      "cylinder": [
+       19,
+       8
+      ],
+      "at": [
+       -215,
+       0,
+       150
+      ],
+      "turn": [
+       0,
+       90,
+       0
+      ],
+      "color": "#c4c8cc",
+      "finish": "metal"
+     }
+    ]
+   },
+   "hose_b": {
+    "at": [
+     0,
+     0,
+     -150
+    ],
+    "shapes": [
+     {
+      "tube": [
+       [
+        46,
+        0,
+        150
+       ],
+       [
+        10,
+        0,
+        150
+       ],
+       [
+        -22,
+        60,
+        148
+       ],
+       [
+        -30,
+        250,
+        150
+       ],
+       [
+        -60,
+        1200,
+        170
+       ]
+      ],
+      "d": 16.5,
+      "color": "#5a5f5c"
+     },
+     {
+      "cylinder": [
+       19,
+       8
+      ],
+      "at": [
+       36,
+       0,
+       150
+      ],
+      "turn": [
+       0,
+       90,
+       0
+      ],
+      "color": "#c4c8cc",
+      "finish": "metal"
+     }
+    ]
+   },
+   "drip": {
+    "at": [
+     -330,
+     8,
+     -9
+    ],
+    "shapes": [
+     {
+      "cylinder": [
+       14,
+       14
+      ],
+      "color": "#c0392b"
+     }
+    ]
+   },
+   "tub_a": {
+    "at": [
+     -70,
+     -14,
+     -150
+    ],
+    "shapes": [
+     {
+      "lathe": [
+       [
+        0,
+        0
+       ],
+       [
+        29,
+        0
+       ],
+       [
+        34,
+        62
+       ]
+      ]
+     }
+    ]
+   },
+   "tub_b": {
+    "at": [
+     198,
+     0,
+     -150
+    ],
+    "shapes": [
+     {
+      "lathe": [
+       [
+        0,
+        0
+       ],
+       [
+        29,
+        0
+       ],
+       [
+        34,
+        62
+       ]
+      ]
+     }
+    ]
+   },
+   "vann1": {
+    "opacity": 0,
+    "shapes": [
+     {
+      "cylinder": [
+       9,
+       132
+      ],
+      "at": [
+       -70,
+       0,
+       -80
+      ],
+      "color": "#4aa3e0",
+      "finish": "glass"
+     }
+    ]
+   },
+   "vann2": {
+    "opacity": 0,
+    "shapes": [
+     {
+      "cylinder": [
+       9,
+       115
+      ],
+      "at": [
+       198,
+       0,
+       -88.5
+      ],
+      "color": "#4aa3e0",
+      "finish": "glass"
+     }
+    ]
+   },
+   "drypp": {
+    "opacity": 0,
+    "shapes": [
+     {
+      "cylinder": [
+       2.5,
+       132
+      ],
+      "at": [
+       -330,
+       8,
+       -82
+      ],
+      "color": "#4aa3e0",
+      "finish": "glass"
+     }
+    ]
+   }
+  },
+  "sliders": [],
+  "scenes": [
+   {
+    "title": "Vann og tøm",
+    "let": {},
+    "lights": {},
+    "electronics": null,
+    "props": {},
+    "sliders": [],
+    "steps": [
+     {
+      "t": 0,
+      "for": 0.1,
+      "change": "trykt.valve",
+      "bodies": [
+       "trykt.valve"
+      ],
+      "opacity": 0.35
+     },
+     {
+      "t": 0,
+      "for": 0.1,
+      "change": "kjopt.valve",
+      "bodies": [
+       "kjopt.valve"
+      ],
+      "opacity": 0.35
+     },
+     {
+      "t": 1,
+      "button": "Kjør en vanning",
+      "for": 2,
+      "drive": "trykt.kule",
+      "to": 90
+     },
+     {
+      "t": 1.001,
+      "for": 2,
+      "drive": "kjopt.kule",
+      "to": 90
+     },
+     {
+      "t": 1.2,
+      "for": 0.4,
+      "change": "drypp",
+      "opacity": 0.9
+     },
+     {
+      "t": 5,
+      "for": 0.8,
+      "change": "drypp",
+      "opacity": 0
+     },
+     {
+      "t": 6,
+      "for": 2,
+      "drive": "trykt.kule",
+      "to": 0
+     },
+     {
+      "t": 6,
+      "for": 2,
+      "drive": "kjopt.kule",
+      "to": 0
+     },
+     {
+      "t": 7,
+      "for": 0.4,
+      "change": "vann1",
+      "opacity": 0.75
+     },
+     {
+      "t": 7,
+      "for": 0.4,
+      "change": "vann2",
+      "opacity": 0.75
+     },
+     {
+      "t": 12,
+      "for": 1,
+      "change": "vann1",
+      "opacity": 0
+     },
+     {
+      "t": 12,
+      "for": 1,
+      "change": "vann2",
+      "opacity": 0
+     },
+     {
+      "t": 13,
+      "for": 2,
+      "drive": "trykt.kule",
+      "to": 90
+     },
+     {
+      "t": 13,
+      "for": 2,
+      "drive": "kjopt.kule",
+      "to": 90
+     }
+    ]
+   }
+  ],
+  "omitted": []
+ }
+}

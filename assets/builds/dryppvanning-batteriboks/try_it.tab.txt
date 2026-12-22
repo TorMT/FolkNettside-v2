@@ -1,0 +1,412 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "web": true,
+ "format": "2.118",
+ "result": "illustrated",
+ "about": "Vannet stenges: boksene åpner, tømmer og lukker",
+ "camera": {
+  "from": [
+   -12,
+   8
+  ],
+  "at": [
+   -8,
+   0,
+   38
+  ],
+  "span": 640
+ },
+ "props": {
+  "stakes": {
+   "shapes": [
+    {
+     "cylinder": [
+      10,
+      250
+     ],
+     "at": [
+      -209,
+      24,
+      125
+     ],
+     "color": "#d8d4c4"
+    },
+    {
+     "cylinder": [
+      10,
+      250
+     ],
+     "at": [
+      -51,
+      24,
+      125
+     ],
+     "color": "#d8d4c4"
+    }
+   ],
+   "at": [
+    0,
+    0,
+    -150
+   ]
+  },
+  "post": {
+   "shapes": [
+    {
+     "box": [
+      48,
+      48,
+      420
+     ],
+     "at": [
+      135,
+      59,
+      210
+     ],
+     "color": "#a98a5c"
+    }
+   ],
+   "at": [
+    0,
+    0,
+    -150
+   ]
+  },
+  "hose_a": {
+   "shapes": [
+    {
+     "tube": [
+      [
+       -206,
+       0,
+       150
+      ],
+      [
+       -270,
+       0,
+       150
+      ],
+      [
+       -420,
+       20,
+       146
+      ],
+      [
+       -1300,
+       120,
+       170
+      ]
+     ],
+     "d": 16.5,
+     "color": "#5a5f5c"
+    },
+    {
+     "cylinder": [
+      19,
+      8
+     ],
+     "at": [
+      -215,
+      0,
+      150
+     ],
+     "turn": [
+      0,
+      90,
+      0
+     ],
+     "color": "#c4c8cc",
+     "finish": "metal"
+    }
+   ],
+   "at": [
+    0,
+    0,
+    -150
+   ]
+  },
+  "hose_b": {
+   "shapes": [
+    {
+     "tube": [
+      [
+       46,
+       0,
+       150
+      ],
+      [
+       10,
+       0,
+       150
+      ],
+      [
+       -22,
+       60,
+       148
+      ],
+      [
+       -30,
+       250,
+       150
+      ],
+      [
+       -60,
+       1200,
+       170
+      ]
+     ],
+     "d": 16.5,
+     "color": "#5a5f5c"
+    },
+    {
+     "cylinder": [
+      19,
+      8
+     ],
+     "at": [
+      36,
+      0,
+      150
+     ],
+     "turn": [
+      0,
+      90,
+      0
+     ],
+     "color": "#c4c8cc",
+     "finish": "metal"
+    }
+   ],
+   "at": [
+    0,
+    0,
+    -150
+   ]
+  },
+  "drip": {
+   "at": [
+    -330,
+    8,
+    -9
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      14,
+      14
+     ],
+     "color": "#c0392b"
+    }
+   ]
+  },
+  "tub_a": {
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       29,
+       0
+      ],
+      [
+       34,
+       62
+      ]
+     ],
+     "wall": 1.5
+    }
+   ],
+   "at": [
+    -70,
+    -14,
+    -150
+   ]
+  },
+  "tub_b": {
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       29,
+       0
+      ],
+      [
+       34,
+       62
+      ]
+     ],
+     "wall": 1.5
+    }
+   ],
+   "at": [
+    198,
+    0,
+    -150
+   ]
+  },
+  "vann1": {
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      9,
+      132
+     ],
+     "at": [
+      -70,
+      0,
+      -80.0
+     ],
+     "color": "#4aa3e0",
+     "finish": "glass"
+    }
+   ]
+  },
+  "vann2": {
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      9,
+      115
+     ],
+     "at": [
+      198,
+      0,
+      -88.5
+     ],
+     "color": "#4aa3e0",
+     "finish": "glass"
+    }
+   ]
+  },
+  "drypp": {
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      2.5,
+      132
+     ],
+     "at": [
+      -330,
+      8,
+      -82.0
+     ],
+     "color": "#4aa3e0",
+     "finish": "glass"
+    }
+   ]
+  }
+ },
+ "jointNames": [
+  [
+   "trykt.kule",
+   "Printet boks: kuleventil (90° er stengt)"
+  ],
+  [
+   "kjopt.kule",
+   "Kjøpt boks: kuleventil (90° er stengt)"
+  ]
+ ],
+ "scenes": [
+  {
+   "title": "Vann og tøm",
+   "steps": [
+    {
+     "t": 0,
+     "for": 0.1,
+     "change": "trykt.valve",
+     "opacity": 0.35
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "change": "kjopt.valve",
+     "opacity": 0.35
+    },
+    {
+     "t": 1.0,
+     "for": 2,
+     "drive": "trykt.kule",
+     "to": 90,
+     "button": "Kjør en vanning"
+    },
+    {
+     "t": 1.001,
+     "for": 2,
+     "drive": "kjopt.kule",
+     "to": 90
+    },
+    {
+     "t": 1.2,
+     "for": 0.4,
+     "change": "drypp",
+     "opacity": 0.9
+    },
+    {
+     "t": 5,
+     "for": 0.8,
+     "change": "drypp",
+     "opacity": 0
+    },
+    {
+     "t": 6,
+     "for": 2,
+     "drive": "trykt.kule",
+     "to": 0
+    },
+    {
+     "t": 6,
+     "for": 2,
+     "drive": "kjopt.kule",
+     "to": 0
+    },
+    {
+     "t": 7,
+     "for": 0.4,
+     "change": "vann1",
+     "opacity": 0.75
+    },
+    {
+     "t": 7,
+     "for": 0.4,
+     "change": "vann2",
+     "opacity": 0.75
+    },
+    {
+     "t": 12,
+     "for": 1,
+     "change": "vann1",
+     "opacity": 0
+    },
+    {
+     "t": 12,
+     "for": 1,
+     "change": "vann2",
+     "opacity": 0
+    },
+    {
+     "t": 13,
+     "for": 2,
+     "drive": "trykt.kule",
+     "to": 90
+    },
+    {
+     "t": 13,
+     "for": 2,
+     "drive": "kjopt.kule",
+     "to": 90
+    }
+   ]
+  }
+ ]
+}
