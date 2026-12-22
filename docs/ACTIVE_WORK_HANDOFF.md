@@ -309,3 +309,7 @@ New ongoing project `dykkelykt` (`current: true`) in `data/projects.json`, shown
 ## STA-omgjøringsplate project card — 2026-11-24
 
 New ongoing project `sta-plate` (`current: true`) in `data/projects.json`. Static page `assets/demos/sta-plate/index.html`: lazy three.js viewer for the six v0.4 print parts (`sta-modell3d.js` + `sta-plate-v04.glb`, assembled/exploded/one-by-one, part picking), the earlier cloth-sim taco test (`taco3d.js` + `taco-oppsett.glb`, four setups) with an SVG tip-height chart from `taco-profiler.json`, iteration notes v0.1–v0.4, generative-design preview and Fusion Static Stress screenshots (`img/`). Full 3MF/STL/STEP print files are **not** in Git: they are linked at `https://tormt.folk.ntnu.no/diverse/STA-plate/` and were copied to `Z:\diverse\STA-plate\` on 2026-11-24 (16 files incl. an index page; verified live over HTTPS). Node test added in `tests/portfolio-media.test.mjs`; viewers checked in headless Chrome at 390 and 1200 px with a local three@0.180.0. Future changes go into the project `log` and the page's log table.
+
+## Dykkekart: Stavanger Dykkerklubbs kart — 2026-12-22
+
+136 new Norwegian sites (LC IDs) in `data/diving/norway-supplement.geojson` from https://stavangerdykk.no/kart/, deduplicated against the existing catalog. Branch `data/stavanger-kart`. Not checked on site; see `data/diving/norway-supplement-notes.md`.
