@@ -436,20 +436,26 @@
     ]
   },
   {
-    "slug": "vannstyring",
-    "title": "Vannstyring for vanningsanlegg",
+    "slug": "vanningsanlegg",
+    "aliases": [
+      "vannstyring",
+      "dryppvanning-tommeventil"
+    ],
+    "title": "Vanningsanlegg",
     "type": "design",
     "current": true,
-    "status": "Pågående · modellert, ikke bygget",
+    "status": "Pågående · modellert, ikke bygget eller testet",
     "year": 2026,
-    "summary": "Automatisk styring av tre vanningslinjer på Sandalen Gård Frukt og Sider: dagens manuelle kuleventiler byttes med 24 V motorventiler, styrt fra et skap med berøringsskjerm. Samme skap styrer batteribokser som tømmer dryppslangene etter vanning. De to Dosatron-doserne står der de står.",
-    "problem": "Vanningslinjene åpnes og lukkes for hånd ved tre kuleventiler på kobberrøret. Løsningen skal kunne styres via nettet uten å flytte Dosatron-doserne eller legge 230 V i våtsonen.",
-    "solution": "Tre 1 1/4\" messingventiler med 24 V aktuator som lukker med fjær ved strømbrudd, på samme sted som de manuelle ventilene. Et IP65-skap med ESP32-S3-skjerm, Modbus-rele, DC-fordeling og sikringer, og en 24 V bordadapter utenfor skapet. Printet skjermfront og ventilskilt med delenummer. En radiomodul på 868 MHz ber tømmeboksene lukke før vanning og åpne etterpå.",
+    "summary": "Automatisk vanning av tre linjer på Sandalen Gård Frukt og Sider. Ett skap med berøringsskjerm styrer både ventilene og batteriboksene som tømmer dryppslangene etterpå.",
+    "problem": "Vanningslinjene åpnes og lukkes for hånd ved tre kuleventiler. Når vanningen stopper, renner vannet i slangene ut gjennom de laveste dryppene, så plantene nederst får for mye. Kabler ut til hvert lavpunkt blir dyrt og upraktisk.",
+    "solution": "Tre motorventiler på 24 V står der de manuelle ventilene er i dag, og lukker med fjær ved strømbrudd. Skapet har skjerm, rele, sikringer og en radiomodul på 868 MHz. Det ber tømmeboksene lukke før vanning og åpne etterpå. Mister en boks radioen, åpner den selv når trykket i slangen faller. De to Dosatron-doserne blir stående.",
     "skills": [
       "Systemdesign",
       "Styring",
-      "Rørarbeid",
-      "3D-modellering"
+      "Ventildesign",
+      "Elektronikk",
+      "3D-modellering",
+      "Design for 3D-printing"
     ],
     "tools": [
       "Claude 3D Builds",
@@ -457,35 +463,83 @@
     ],
     "materials": [
       "Messing",
-      "Kobber",
-      "PE",
       "PETG",
-      "Akryl"
+      "EPDM",
+      "Kobber",
+      "PE"
+    ],
+    "coverImage": "./assets/demos/dryppvanning/img/vannstyring.jpg",
+    "coverAlt": "Styreskap, tre motorventiler og Dosatron-dosere på veggen, med en tømmeboks foran",
+    "models": [
+      {
+        "title": "Vannstyring",
+        "group": "Valgt løsning",
+        "image": "./assets/demos/dryppvanning/img/vannstyring.jpg",
+        "alt": "Styreskap, tre motorventiler og Dosatron-dosere på veggen, med en tømmeboks foran",
+        "text": "Styreskapet, de tre motorventilene og radioen.",
+        "facts": [
+          "Strøm: 24 V fra stikkontakt",
+          "Pris: ca. 15 500–21 500 kr (anslag)"
+        ],
+        "url": "./assets/builds/index.html?modell=vannstyring"
+      },
+      {
+        "title": "Tømmeboks A: radio og trykksensor",
+        "group": "Valgt løsning",
+        "image": "./assets/demos/dryppvanning/img/radioboks.jpg",
+        "alt": "Radiostyrte tømmebokser med to sendere, printet og kjøpt variant",
+        "text": "Står på lavpunktet og styres fra skapet. Kan også styres med håndsender.",
+        "facts": [
+          "Batteri: ca. 2,2 år med litium (beregnet)",
+          "Pris: ca. 300–450 kr per punkt, pluss trykksensor (anslag)"
+        ],
+        "url": "./assets/builds/index.html?modell=dryppvanning-radioboks"
+      },
+      {
+        "title": "Tømmeboks V3: trykksensor",
+        "group": "Alternativer",
+        "image": "./assets/demos/dryppvanning/img/batteriboks.jpg",
+        "alt": "Batteriboks med trykksensor og motorventil, printet og kjøpt variant",
+        "text": "Virker uten radio. Reserven hvis radiodekningen er for dårlig.",
+        "facts": [
+          "Batteri: ca. 2,3 år med litium (beregnet)",
+          "Pris: ca. 250–350 kr per punkt (anslag)"
+        ],
+        "url": "./assets/builds/index.html?modell=dryppvanning-batteriboks"
+      },
+      {
+        "title": "Tømmeventil B: trykkstyrt",
+        "group": "Alternativer",
+        "image": "./assets/demos/dryppvanning/img/trykkventil.jpg",
+        "alt": "Trykkstyrt tømmeventil, printet til venstre og kjøpt til høyre, montert på hver sin slange",
+        "text": "Fjærbelastet ventil som åpner når trykket faller. Den kjøpte varianten passer best der fallet er under ca. 0,6 m.",
+        "facts": [
+          "Batteri: trengs ikke",
+          "Pris: ca. 20–60 kr per punkt for den kjøpte (anslag)"
+        ],
+        "url": "./assets/builds/index.html?modell=dryppvanning-trykkventil"
+      }
     ],
     "process": [
-      "Byggeguide for styringen: komponenter, strøm, rele og ventilkobling, fastvare og tester.",
-      "Modelleringsplan med delenummer VS-xxx, tegningsliste og sjekkpunkter før innkjøp.",
-      "3D-modell av veggen slik den er i dag, målt fra bilder, med motorventiler og skap tilpasset."
+      "Kravspesifikasjon for tømmingen med målverdier for åpningstid, lekkasje, vanntap og pris.",
+      "3D-modell av veggen slik den er i dag, lest av bilder, med motorventiler og skap tilpasset.",
+      "Tre måter å tømme slangene på, hver modellert i en printet og en kjøpt variant.",
+      "Tømmingen samlet i samme styring som ventilene."
     ],
     "results": [
-      "3D-modell uten kollisjoner, også gjennom hele lokkets bevegelse.",
-      "Build it med 34 steg, tegninger og innkjøpsliste; samlet anslag ca. 15 500–21 500 kr inkl. mva., uten tømmeboksene.",
-      "Rørmål, ventil- og aktuatorstørrelser er lest av bilder eller anslått og må måles før bestilling.",
-      "Radiodekningen er ikke testet, og programvaren til radioen og tømmeboksene er ikke skrevet."
+      "Fire 3D-modeller med byggetrinn, innkjøpslister og prøvescener.",
+      "Ingen kollisjoner i modellen av skapet og ventilene, heller ikke når lokket åpnes.",
+      "Trykket som står igjen etter stopp, ca. 0,1 bar per meter fall, avgjør når boksene skal åpne."
+    ],
+    "next": [
+      "Måle rør, gjenger og trykk. Målene i modellen er lest av bilder eller anslått.",
+      "Teste radiodekningen fra skapet til det fjerneste lavpunktet.",
+      "Skrive programvaren til radioen og tømmeboksene.",
+      "Bygge en prototype av tømmeboks A og måle strømforbruket."
     ],
     "gallery": [],
     "files": [],
-    "links": [
-      {
-        "label": "Bygg og prøv vannstyringen i 3D",
-        "url": "./assets/builds/index.html?modell=vannstyring",
-        "primary": true
-      },
-      {
-        "label": "Tømmeboks A, som styres fra skapet",
-        "url": "./assets/builds/index.html?modell=dryppvanning-radioboks"
-      }
-    ],
+    "links": [],
     "embeds": [],
     "log": [
       {
@@ -499,83 +553,6 @@
         "result": "Motorventiler på dagens plass, Dosatron uendret, skap på ledig vegg"
       }
     ]
-  },
-  {
-    "slug": "dryppvanning-tommeventil",
-    "title": "Automatisk tømmeventil for dryppvanning",
-    "type": "design",
-    "current": true,
-    "status": "Pågående · 3D-modellert, ikke bygget eller testet",
-    "year": 2026,
-    "summary": "Tre løsninger som tømmer dryppslanger på lavpunktet etter vanning, uten kabler ut til ventilene. Hver finnes i en 3D-printet og en kjøpt variant.",
-    "problem": "Når vanningen stopper, renner vannet i slangen ut gjennom de laveste dryppene. Plantene nederst får for mye vann, og i dag må endene åpnes for hånd. Kabler til styrte ventiler blir dyrt og upraktisk.",
-    "solution": "B er en fjærbelastet ventil som åpner når trykket faller. V3 er en batteriboks med trykksensor og motorventil. A er en motorventil som styres med radio. Slangens innvendige diameter er en parameter i modellene. Valgt retning er A med trykksensor, styrt fra samme skap som vannventilene. Mister boksen radioen, åpner den selv når trykket faller.",
-    "skills": [
-      "Ventildesign",
-      "Hydrostatikk",
-      "Parametrisk 3D-modellering",
-      "Design for 3D-printing",
-      "Elektronikk"
-    ],
-    "tools": [
-      "Claude 3D Builds"
-    ],
-    "materials": [
-      "PETG",
-      "EPDM",
-      "Messing"
-    ],
-    "process": [
-      "Kravspesifikasjon med målverdier for åpningstid, lekkasje, vanntap og pris.",
-      "Tre prinsipper modellert med printet og kjøpt variant side om side.",
-      "Styrkeberegning av huset, pluggen og slangestussen i modellen.",
-      "Byggetrinn, innkjøpslister og koblinger for alle tre."
-    ],
-    "results": [
-      "Tre 3D-modeller med byggetrinn og prøvescene.",
-      "Trykket som står igjen etter stopp, ca. 0,1 bar per meter fall, avgjør hvilken løsning som passer.",
-      "Den kjøpte trykkventilen lukker ved 0,06 bar og passer derfor best der fallet er under ca. 0,6 m.",
-      "Beregnet batterilevetid med litium: ca. 2,2 år for A med trykksensor, 2,3 år for V3 og ca. 10 år for håndsenderen. B trenger ikke batteri. Ikke målt.",
-      "Programmet til ESP32 i V3 og A er ikke laget."
-    ],
-    "gallery": [
-      {
-        "src": "./assets/demos/dryppvanning/img/trykkventil.jpg",
-        "alt": "Trykkstyrt tømmeventil, printet til venstre og kjøpt til høyre, montert på hver sin slange",
-        "caption": "B: trykkstyrt ventil"
-      },
-      {
-        "src": "./assets/demos/dryppvanning/img/batteriboks.jpg",
-        "alt": "Batteriboks med trykksensor og motorventil, printet og kjøpt variant",
-        "caption": "V3: batteri og trykksensor"
-      },
-      {
-        "src": "./assets/demos/dryppvanning/img/radioboks.jpg",
-        "alt": "Radiostyrte tømmebokser med to sendere, printet og kjøpt variant",
-        "caption": "A: radiostyrt"
-      }
-    ],
-    "files": [],
-    "links": [
-      {
-        "label": "Bygg og prøv B: trykkstyrt ventil",
-        "url": "./assets/builds/index.html?modell=dryppvanning-trykkventil",
-        "primary": true
-      },
-      {
-        "label": "Bygg og prøv V3: batteri og trykksensor",
-        "url": "./assets/builds/index.html?modell=dryppvanning-batteriboks"
-      },
-      {
-        "label": "Bygg og prøv A: radiostyrt boks",
-        "url": "./assets/builds/index.html?modell=dryppvanning-radioboks"
-      },
-      {
-        "label": "Vannstyringen som styrer tømmeboksene",
-        "url": "./assets/builds/index.html?modell=vannstyring"
-      }
-    ],
-    "embeds": []
   },
   {
     "slug": "sta-plate",

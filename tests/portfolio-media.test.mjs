@@ -28,8 +28,8 @@ test("V2 projects reuse actual screenshot filenames from the NTNU engineering po
    if(url.startsWith("./assets/demos/"))
      assert.ok(existsSync(new URL("../"+url.slice(2),import.meta.url)),p.slug+" demo image must be checked in: "+url);
    else assert.ok(images.has(new URL(url).pathname.split("/").at(-1)));
-   assert.ok(p.gallery?.[0]?.alt);
-   assert.ok(p.gallery?.[0]?.caption);
+   assert.ok(p.coverAlt||p.gallery?.[0]?.alt);
+   assert.ok(p.coverAlt||p.gallery?.[0]?.caption);
    sourceBacked++;
  }
  assert.ok(sourceBacked>=7,"Must retain original source-backed project media");

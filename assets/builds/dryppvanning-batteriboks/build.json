@@ -1,7 +1,7 @@
 {
  "v": 1,
  "slug": "dryppvanning-batteriboks",
- "project": "dryppvanning-tommeventil",
+ "project": "vanningsanlegg",
  "title": "Tømmeboks V3 – batteri og trykksensor",
  "imported": "2026-12-22",
  "sourceVersion": "1797952226-5351",
@@ -1263,7 +1263,7 @@
      ],
      "point": [
       -125,
-      0.00001,
+      1e-05,
       0
      ],
      "turn": -1,
@@ -1288,8 +1288,8 @@
      ],
      "point": [
       150,
-      -0.00003,
-      -0.00001
+      -3e-05,
+      -1e-05
      ],
      "turn": -1,
      "slide": 0

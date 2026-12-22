@@ -5,7 +5,7 @@ import {evaluate, fillText, format} from "../src/builds/formula.js";
 import {createLoop} from "../src/builds/electronics.js";
 import {measure} from "../src/builds/measure.js";
 import {buttonGroups, direction, flattenSteps, planSteps} from "../src/builds/timeline.js";
-import {projectLocalFileURL, renderProjectDetail} from "../src/components/project-card.js";
+import {findProject, projectLocalFileURL, renderProjectDetail} from "../src/components/project-card.js";
 import {convertBuild, convertTry, parseJoints, parsePart, parseUses, readAssemblies, readStl, resolveNames, rigidBetween, screwOf, weld, writeGlb} from "../scripts/import_3d_build.mjs";
 
 const near = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`);
@@ -122,4 +122,18 @@ test("a scene can start with a joint in another position than the model was draw
   const tab = {title: "T", joints: {lid: {start: 0, sound: "plain"}, knob: {start: "sett * 2"}}, scenes: []};
   assert.deepEqual(convertTry(tab, ["a"], new Map()).starts, {lid: 0});
   assert.equal(convertTry({title: "T", scenes: []}, ["a"], new Map()).starts, undefined);
+});
+
+test("the irrigation project gathers its models, and the two earlier project links still lead there", () => {
+  const projects = JSON.parse(readFileSync(new URL("../data/projects.json", import.meta.url), "utf8")), project = projects.find(p => p.slug === "vanningsanlegg"), html = renderProjectDetail(project);
+  for (const old of ["vanningsanlegg", "vannstyring", "dryppvanning-tommeventil"]) assert.equal(findProject(projects, old), project);
+  assert.equal(findProject(projects, "finnes-ikke"), undefined);
+  assert.ok(html.indexOf("Valgt løsning</h2>") < html.indexOf("Alternativer</h2>"));
+  assert.equal(project.models.length, 4);
+  for (const m of project.models) {
+    assert.ok(html.includes(`href="${m.url}"`)); assert.ok(existsSync(new URL(`../${m.image.slice(2)}`, import.meta.url)), m.image);
+    const slug = m.url.split("=")[1];
+    assert.equal(JSON.parse(readFileSync(new URL(`../assets/builds/${slug}/build.json`, import.meta.url), "utf8")).project, "vanningsanlegg");
+  }
+  assert.ok(!renderProjectDetail({...project, models: [{title: "x", url: "javascript:alert(1)"}]}).includes("project-build"));
 });
