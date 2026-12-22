@@ -52,22 +52,23 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a href="../../../#/projects/dykkelykt">← Til prosjektkortet</a><span>Prosjekter · Dykkelykt · sist oppdatert 23.11.2026</span></div>
+  <div class="top"><a href="../../../#/projects/dykkelykt">← Til prosjektkortet</a><span>Prosjekter · Dykkelykt · sist oppdatert 22.12.2026</span></div>
 
   <h1>Dykkelykt: kanisterlykt for dykking</h1>
-  <p class="lead">Et studentprosjekt i marin teknikk ved NTNU: en primærlykt med batterikanister, kabel og et lite lyktehode på hånden (Goodman-håndtak). Målet er å slå kommersielle kanisterlykter på lys, brenntid og service, til en materialkost på omtrent 1000 kr.</p>
+  <p class="lead">Et studentprosjekt i marin teknikk ved NTNU: en primærlykt med batterikanister, kabel og et lite lyktehode på hånden (Goodman-håndtak). Målet er å slå kommersielle kanisterlykter på lys, brenntid og service, for maks 800 kr inkl. mva. Maskinering og 3D-print regnes som gratis.</p>
   <p class="warn"><strong>Ikke til ekte dykking.</strong> Prototypen er i konseptfasen og er ikke sertifisert eller trykktestet. Den skal aldri være eneste lyskilde: det dykkes alltid med en kjøpt backup-lykt. Alle tall merket <span class="ass">antatt</span> skal kontrolleres mot datablad, leverandørpris eller beregning.</p>
 
   <div class="kpis" aria-label="Nøkkeltall (mål)">
     <div class="kpi"><b>≥ 80 kcd</b><span>senterstyrke (Halcyon ~80)</span></div>
-    <div class="kpi"><b>≥ 3 t</b><span>brenntid på høy, 10 °C</span></div>
+    <div class="kpi"><b>≈ 2,9 t</b><span>brenntid på høy (beregnet), 3 celler</span></div>
     <div class="kpi"><b>65 m</b><span>driftsdybde (test 100 m)</span></div>
-    <div class="kpi"><b>≈ 1000 kr</b><span>materialkost</span></div>
+    <div class="kpi"><b>≤ 800 kr</b><span>budsjett inkl. mva</span></div>
   </div>
 
   <nav class="sections" aria-label="Seksjoner">
     <ul>
       <li><a href="#mal">Mål</a></li>
+      <li><a href="#a5">Rev A5</a></li>
       <li><a href="#design">Startdesign</a></li>
       <li><a href="#beregninger">Beregninger</a></li>
       <li><a href="#sikkerhet">Sikkerhet</a></li>
@@ -104,8 +105,43 @@
     <p>Bevisste kompromisser i rev A: driftsdybde 65 m (kommersielle lykter tåler typisk ca. 150 m), ingen våt-koblbar kabel og en ferdigkjøpt driver.</p>
   </section>
 
+  <section id="a5">
+    <h2>Gjeldende design: rev A5 (PVC-trykkrør)</h2>
+    <p>Kanisteren bygges av rørdeler for å slippe dreiing. Alt under er modellert, <strong>ikke bygget eller testet</strong>.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Enhet</th><th>Utforming</th></tr></thead>
+      <tbody>
+        <tr><td>Kanister</td><td>PVC-U trykkrør 63 × 4,7 mm PN16 (kapp på 80 og 68 mm), to endekapper og en union som lokk. To hull og en limt forsterkningsskive i toppkappen. Ca. 176 mm høy uten kabel.</td></tr>
+        <tr><td>Batteri</td><td>3 × 21700 i parallell (1S3P), sikringskort med én sikring per celle og hovedsikring, vernekort.</td></tr>
+        <tr><td>Hode</td><td>Dreid aluminium med glatt reflektor, SST-40, 50 × 10 mm herdet seglass, ferdig driver og hall-bryter med låsepinne.</td></tr>
+        <tr><td>Kabel</td><td>Støpt i polyuretan med primer og skrudd klemme i begge ender.</td></tr>
+        <tr><td>Dreide deler</td><td>Lyktehodet med tilhørende deler og en liten avlastningsplugg i POM.</td></tr>
+      </tbody>
+    </table></div>
+    <figure>
+      <img src="img/reva5-oversikt.png" alt="3D-oversikt: lyktehode med Goodman-håndtak og støtring, og stående PVC-kanister med union og beltefeste" width="1280" height="960" loading="lazy">
+      <figcaption>Oversikt rev A5.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/reva5-snitt.png" alt="Snitt av PVC-kanisteren med celler nederst, union med O-ring og avlastningsplugg i toppkappen" width="1280" height="960" loading="lazy">
+      <figcaption>Snitt gjennom kanisteren ved avlastningspluggen.</figcaption>
+    </figure>
+    <p><a href="dykkelykt-reva5-3d.zip" download>Last ned filene for rev A5 (STL, STEP og les-meg)</a>. Bare rørdimensjonen er hentet fra datablad. Mål kapper og union før noe kappes eller printes.</p>
+    <h3>Rørknekking (E ≈ 3 GPa, ν ≈ 0,4 <span class="ass">antatt</span>)</h3>
+    <span class="eq">p<sub>cr</sub> = 2E/(1 − ν²) · (t/D<sub>m</sub>)³ = (6000 MPa / 0,84) · (4,7/58,3)³ ≈ 3,7 MPa &nbsp;→ ca. 3,4 × 11 bar</span>
+    <h3>Åpne svakheter</h3>
+    <ul>
+      <li>Unionen har bare én O-ring (kravet er to) og er laget for trykk innenfra. Ikke prøvd utenfra.</li>
+      <li>Toppkappen med to hull er trolig svakeste punkt. Forsterkningen er ikke regnet nøyaktig.</li>
+      <li>Kryp i PVC, heften mellom PU-støp og PVC og tetningen for avlastningspluggen er ikke testet.</li>
+      <li>Vernekortet oppgis til 3,5–8 A mot 5 A last, og driverens nedregulering i luft er ikke testet. Ikke kjør på høy ute av vann.</li>
+      <li>Kobberbanene på sikringskortet er ikke tegnet.</li>
+    </ul>
+    <p>Første test: tom kanister med tørkepapir inni, uten batteri, trinnvis til 16,5 bar i vannfylt trykktank. Aldri med luft.</p>
+  </section>
+
   <section id="design">
-    <h2>Startdesign rev A0</h2>
+    <h2>Tidligere: startdesign rev A0 (erstattet)</h2>
     <figure>
       <img src="img/startdesign-snitt.png" alt="Skjematisk snitt: POM-kanister med fire celler, vernekort og lokk, 2-leder kabel og aluminiumshode med driver, LED, TIR-linse og glass" width="1200" height="760" loading="lazy">
       <figcaption>Skjematisk oppbygging. Målene er foreløpige.</figcaption>
@@ -162,21 +198,9 @@
   </section>
 
   <section id="budsjett">
-    <h2>Budsjett <span class="ass">(antatte priser)</span></h2>
-    <div class="table-wrap"><table>
-      <thead><tr><th>Post</th><th>kr</th></tr></thead>
-      <tbody>
-        <tr><td>LED SST-40 + TIR-linse</td><td>100</td></tr>
-        <tr><td>Ferdig driver, hall-sensor og magnet</td><td>130</td></tr>
-        <tr><td>4 × 21700 + vernekort, sikring og holder</td><td>280</td></tr>
-        <tr><td>Kabel og epoksy</td><td>130</td></tr>
-        <tr><td>Husmateriale (0 kr med restmateriale fra verkstedet)</td><td>150</td></tr>
-        <tr><td>Glass og O-ringer</td><td>140</td></tr>
-        <tr><td>Håndtak, skruer A4, Tef-Gel, termisk pasta, silikagel</td><td>110</td></tr>
-        <tr><th>Sum</th><th>≈ 1040</th></tr>
-      </tbody>
-    </table></div>
-    <p>Lader, testbeholder og anodisering er ikke med.</p>
+    <h2>Budsjett <span class="ass">(anslag)</span></h2>
+    <p>Grensen er 800 kr inkl. mva. Maskinering og 3D-print regnes som gratis, og medlemskap i verksted regnes ikke med.</p>
+    <p>Siste anslag var ca. 785 kr uten frakt (rev A3). Sikringer per celle, klips, nylondeler, støpemasse og PVC-delene er ikke priset, så rammen holder trolig ikke uten at noe skaffes gratis.</p>
   </section>
 
   <section id="test">
@@ -213,6 +237,11 @@
     <div class="table-wrap"><table>
       <thead><tr><th>Dato</th><th>Rev</th><th>Endring</th></tr></thead>
       <tbody>
+        <tr><td>22.12.2026</td><td>A5</td><td>Kanister i PVC-trykkrør med union, for minst mulig maskinering.</td></tr>
+        <tr><td>22.12.2026</td><td>A4</td><td>Endringer etter sikkerhetsgjennomgang: sikring per celle, fastholdt pakke, kabelklemmer, åpen støtring, bryterlås.</td></tr>
+        <tr><td>22.12.2026</td><td>A3</td><td>Tre celler (ca. 2,9 t godtatt).</td></tr>
+        <tr><td>22.12.2026</td><td>A2</td><td>Budsjett maks 800 kr. Gjenger, O-ringer og pakninger modellert.</td></tr>
+        <tr><td>22.12.2026</td><td>A1</td><td>Deler modellert rundt undersøkte komponenter.</td></tr>
         <tr><td>23.11.2026</td><td>A0</td><td>Enkle 3D-startmodeller i CadQuery: 23 deler, 0 overlapp, STEP og GLB. Masse og oppdrift regnet fra modellen.</td></tr>
         <tr><td>23.11.2026</td><td>A0</td><td>Startdesign: POM-kanister Ø 67, Al-hode Ø 50 med én tetning, glass 4,5 mm, støpte gjennomføringer og hall-skyver.</td></tr>
         <tr><td>23.11.2026</td><td>Krav rev 3</td><td>Kostnadsmål ca. 1000 kr: 1S4P, SST-40, ferdig driver i hodet og 2-leder kabel.</td></tr>
