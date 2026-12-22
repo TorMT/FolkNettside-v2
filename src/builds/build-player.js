@@ -1,8 +1,8 @@
 /* Build it and Try it player for designs imported from Claude's 3D Builds (scripts/import_3d_build.mjs). */
-import {evaluate, format} from "./formula.js?v=18b481fffcd33d39b9f8d6d89ac5cdc564d356c5";
-import {createLoop} from "./electronics.js?v=18b481fffcd33d39b9f8d6d89ac5cdc564d356c5";
-import {measure} from "./measure.js?v=18b481fffcd33d39b9f8d6d89ac5cdc564d356c5";
-import {buttonGroups, direction, flattenSteps, planSteps} from "./timeline.js?v=18b481fffcd33d39b9f8d6d89ac5cdc564d356c5";
+import {evaluate, format} from "./formula.js?v=64e2d4639f371aba70a82905a8aa5ca75dbe42e4";
+import {createLoop} from "./electronics.js?v=64e2d4639f371aba70a82905a8aa5ca75dbe42e4";
+import {measure} from "./measure.js?v=64e2d4639f371aba70a82905a8aa5ca75dbe42e4";
+import {buttonGroups, direction, flattenSteps, planSteps} from "./timeline.js?v=64e2d4639f371aba70a82905a8aa5ca75dbe42e4";
 
 const THREE_URL = "https://esm.sh/three@0.180.0";
 const SECONDS = {place: 1.1, press: 1.3, snap: 1.2, screw: 2, turn: 0.8};

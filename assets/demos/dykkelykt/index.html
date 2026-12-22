@@ -118,7 +118,7 @@
   <section id="a6">
     <h2>Gjeldende design: rev A6 (PVC-trykkrør)</h2>
     <p>Kanisteren bygges av rørdeler for å slippe dreiing. Rev A6 bruker datablad-mål for union og bunnkappe. Alt under er modellert, <strong>ikke bygget eller testet</strong>.</p>
-    <p class="warn"><strong>Kritisk før bygging:</strong> unionen har bare én O-ring (kravet er to), den innlimte lokkskiven er eneste tetning i sin skjøt og er utestet, og det er ikke kontrollert at sikringene klarer å bryte en kortslutning fra Li-ion-cellene.</p>
+    <p class="warn"><strong>Ikke bygg A6 slik den er tegnet.</strong> En sikkerhetsgjennomgang fant at kabelrøret bare går 7 mm ned i lokkskiven uten stopp, at polaritetsvern mangler, og at cellesikringene ryker før hovedsikringen (plutselig mørke). I tillegg har union, avlastningsplugg og glass bare én O-ring (kravet er to), og pluggen holdes bare av friksjon. Rettes i rev A7.</p>
     <div class="table-wrap"><table>
       <thead><tr><th>Enhet</th><th>Utforming</th></tr></thead>
       <tbody>
@@ -160,9 +160,10 @@
       <li>Heft og kryp i limfugen mellom lokkskive og union er ikke testet.</li>
       <li>Kryp i PVC, heften mellom PU-støp og PVC og tetningen for avlastningspluggen er ikke testet.</li>
       <li>Vernekortets strømgrense og driverens nedregulering i luft er ikke testet. Ikke kjør på høy ute av vann.</li>
-      <li>Sikringenes bryteevne er ikke kontrollert.</li>
+      <li>Sikringenes bryteevne er bare anslått, med antatt cellemotstand.</li>
+      <li>Driveren er ikke spesifisert, så nedregulering og lavspenningsvarsel kan ikke verifiseres.</li>
     </ul>
-    <p>Første test: tom kanister og tomt hode med tørkepapir inni, uten batteri, trinnvis til 16,5 bar i vannfylt trykktank. Aldri med luft.</p>
+    <p>Første test: tom kanister og tomt hode med tørkepapir inni, uten batteri, trinnvis til ca. 10 bar (100 m) i vann. Aldri med luft. En lykt som har lekket kan ha trykk inni: pek endene bort og åpne sakte. Les-meg-fila i zip-en oppgir 16,5 bar; bruk 10 bar.</p>
   </section>
 
   <section id="design">
@@ -263,6 +264,7 @@
     <div class="table-wrap"><table>
       <thead><tr><th>Dato</th><th>Rev</th><th>Endring</th></tr></thead>
       <tbody>
+        <tr><td>22.12.2026</td><td>A6 gjennomgang</td><td>Uavhengig sikkerhetssjekk: kritiske funn, A6 skal ikke bygges. Testtrykk presisert til ca. 10 bar.</td></tr>
         <tr><td>22.12.2026</td><td>A6</td><td>Datablad-mål for union og bunnkappe, limt lokkskive i stedet for boret topplokk, kobberbaner på sikringskortet.</td></tr>
         <tr><td>22.12.2026</td><td>A5</td><td>Kanister i PVC-trykkrør med union, for minst mulig maskinering.</td></tr>
         <tr><td>22.12.2026</td><td>A4</td><td>Endringer etter sikkerhetsgjennomgang: sikring per celle, fastholdt pakke, kabelklemmer, åpen støtring, bryterlås.</td></tr>
