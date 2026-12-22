@@ -211,7 +211,14 @@ async function runBattle(opts) {
         return;
       }
     }
+    // Pust: monsteret strekker og senker seg litt rundt føttene mens det venter (hver side i sin takt)
+    ctx.save();
+    if (clip === 'idle' && !reduced) {
+      const b = Math.sin(performance.now() / 420 + (sideName === 'back' ? 2.2 : 0)) * 0.022;
+      ctx.translate(pos.x, pos.y); ctx.scale(1 - b * 0.6, 1 + b); ctx.translate(-pos.x, -pos.y);
+    }
     if (!ANIM || !ANIM.monster(ctx, String(S.mon.species), sideName, pos.x, pos.y, clip, t, pos.s)) drawMon(ctx, S.mon.species, pos.x, pos.y - 50, 50, sideName === 'back');
+    ctx.restore();
   }
   // HUD: halvgjennomsiktige glassbokser som ligger oppå scenen. HP glir mot ny verdi i stedet for å hoppe.
   function glass(x, y, w, h) {
