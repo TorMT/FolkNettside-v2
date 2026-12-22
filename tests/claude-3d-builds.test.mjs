@@ -103,7 +103,7 @@ test("published builds are complete and every step refers to real bodies", () =>
 });
 
 test("project card links to the build page, and only to a plain model name", () => {
-  const project = JSON.parse(readFileSync(new URL("../data/projects.json", import.meta.url), "utf8")).projects.find(p => p.slug === "dykkelykt");
+  const project = JSON.parse(readFileSync(new URL("../data/projects.json", import.meta.url), "utf8")).find(p => p.slug === "dykkelykt");
   assert.match(renderProjectDetail(project), /href="\.\/assets\/builds\/index\.html\?modell=dykkelykt"/);
   for (const bad of ["./assets/builds/index.html?modell=../x", "./assets/builds/index.html?modell=a&b=1", "https://example.com/assets/builds/index.html?modell=a"]) assert.equal(projectLocalFileURL(bad), "");
 });
