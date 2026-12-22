@@ -283,6 +283,10 @@
         "primary": true
       },
       {
+        "label": "Prøv DPV-en i 3D (rev A7)",
+        "url": "./assets/builds/index.html?modell=dpv"
+      },
+      {
         "label": "3D-modell (sprengbar)",
         "url": "#/engineering/cad/dpv"
       },

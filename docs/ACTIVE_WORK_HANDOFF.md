@@ -340,3 +340,7 @@ Branch `dykkelykt-a6-review`: page now states A6 must not be built as drawn (sha
 ## Dykkelykt rev A9 page and 3D build update — 2026-12-22
 
 Branch `dykkelykt-rev-a9`: dive light page, project card, rev A9 images and STL/STEP/Gerber zip, and Build it / Try it re-imported from the 3D Builds design (version 1797959285-dad2). Modelled only, not built or pressure-tested; A9 has not been independently reviewed. Open: single O-rings on union, relief plug and glass; assumed union/cap dimensions and footprints.
+
+## 3D Builds: DPV — 2026-12-22
+
+Branch `feat/flere-3d-builds`: Try it for the DPV (rev A7), and an importer and player that handle nested sub-assemblies, STEP bodies, taps and spring joints. The DPV is modelled only, not built or tested.

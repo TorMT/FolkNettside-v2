@@ -13,6 +13,7 @@ import {tmpdir} from "node:os";
 import {dirname, join, resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {promisify} from "node:util";
+import {gunzipSync} from "node:zlib";
 import {evaluate, fillText} from "../src/builds/formula.js";
 import {measure} from "../src/builds/measure.js";
 
@@ -131,11 +132,32 @@ export function parsePart(text) {
 export function parseUses(asm) {
   return new Map([...uncomment(asm).matchAll(/^\s*use\s+(\w+)\s*=\s*part\(\s*"([\w]+)\.part"\s*([^)]*)\)/gm)].map(m => [m[1], {file: m[2], args: m[3]}]));
 }
-export const parseJoints = asm => [...uncomment(asm).matchAll(/^\s*joint\s+(\w+)\s*=\s*(revolute|prismatic)\((.*)\)\s*$/gm)]
-  .filter(m => !/\bfollows\s*:/.test(m[3]))
+
+/** Bodies' colours from the design's preview, for STEP files that have no part text. */
+export function previewColors(text, listed) {
+  const shapes = JSON.parse(gunzipSync(Buffer.from(text.replace(/^data:[^,]*,/, ""), "base64")).toString("utf8")), found = [];
+  for (const {points, copies} of shapes) for (const {color, matrix: m} of copies || []) {
+    const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity], p = [0, 0, 0];
+    for (let i = 0; i < points.length; i += 3) for (let k = 0; k < 3; k++) {
+      if (k === 0) for (let a = 0; a < 3; a++) p[a] += points[i + a];
+      const w = m[k] * p[0] + m[k + 4] * p[1] + m[k + 8] * p[2] + m[k + 12];
+      lo[k] = Math.min(lo[k], w); hi[k] = Math.max(hi[k], w);
+    }
+    found.push({color: `#${(color & 0xffffff).toString(16).padStart(6, "0")}`, box: [...lo, ...hi]});
+  }
+  if (!found.length) return new Map();
+  const span = (list, k) => [Math.min(...list.map(b => b[k])), Math.max(...list.map(b => b[k + 3]))], a = [0, 1, 2].map(k => span(found.map(f => f.box), k)), b = [0, 1, 2].map(k => span(listed.map(l => l.box), k));
+  const boxes = found.map(f => ({...f, box: f.box.map((v, i) => { const k = i % 3; return b[k][0] + (v - a[k][0]) * (b[k][1] - b[k][0]) / (a[k][1] - a[k][0] || 1); })}));
+  return new Map(listed.flatMap(l => {
+    const [best] = boxes.map(f => ({f, off: Math.max(...f.box.map((v, i) => Math.abs(v - l.box[i])))})).sort((x, y) => x.off - y.off);
+    return best.off < 4 ? [[l.name, best.f.color]] : [];
+  }));
+}
+export const parseJoints = asm => [...uncomment(asm).matchAll(/^\s*joint\s+(\w+)\s*=\s*(revolute|prismatic|cylindrical)\((.*)\)\s*$/gm)]
+  .filter(m => !/\bfollows\s*:/.test(m[3]) && (m[2] !== "cylindrical" || /\bpitch\s*:/.test(m[3])))
   .map(m => {
     const range = /\blimit:\s*(-?[\d.]+)\s*(?:deg|mm)?\s*\.\.\s*(-?[\d.]+)/.exec(m[3]), start = /\bat:\s*(-?[\d.]+)/.exec(m[3]);
-    return {name: m[1], kind: m[2], range: range ? [Number(range[1]), Number(range[2])] : null, start: start ? Number(start[1]) : 0};
+    return {name: m[1], kind: m[2] === "prismatic" ? "prismatic" : "revolute", range: range ? [Number(range[1]), Number(range[2])] : null, start: start ? Number(start[1]) : 0};
   });
 
 /** Every part and joint of a design whose main assembly may use other assemblies, under its full name, such as "left.lid". */
@@ -200,23 +222,24 @@ export function convertTry(tab, bodies, uses) {
     if (p.grams !== undefined) omitted.add("fysikk (fall og kontakt)");
     if (p.model) { omitted.add(`gjenstanden «${name}»`); return []; }
     const shapes = (p.shapes || []).filter(s => SHAPES.some(k => s[k] !== undefined));
-    return [[name, {...pick(p, ["on", "at", "turn", "opacity", "scale"]), shapes: shapes.map(s => pick(s, [...SHAPES, "width", "d", "at", "turn", "color", "finish"]))}]];
+    return [[name, {...pick(p, ["on", "at", "turn", "opacity", "scale"]), shapes: shapes.map(s => pick(s, [...SHAPES, "width", "d", "at", "turn", "color", "finish", "flow"]))}]];
   }));
   const steps = list => (list || []).flatMap(s => {
     const b = pick(s, ["t", "button", "restarts", "camera"]), d = s.for ?? 0;
     for (const [key, label] of [["actor", "personer og dyr"], ["sound", "lyd"], ["throw", "fysikk (fall og kontakt)"]]) if (s[key]) omitted.add(label);
     if (s.change) { const target = known(s.change); return [{...b, for: d, change: s.change, ...(target ? {bodies: target} : {}), ...pick(s, ["opacity", "scale", "shift", "color", "glow"])}]; }
     if (s.drive) return [{...b, for: d, drive: s.drive, to: s.to}];
+    if (s.set) return [{...b, for: d, set: s.set, to: s.to}];
     if (s.light) return [{...b, for: d, light: s.light, lm: s.lm}];
     if (s.push) {
       const name = typeof s.push === "string" ? s.push : s.push[0], target = known(name);
       if (!target) { omitted.add("fysikk (fall og kontakt)"); return s.button ? [{...b, for: d}] : []; }
-      return [{...b, for: d, push: name, bodies: target, force: s.force}];
+      return [{...b, for: d, push: name, bodies: target, force: s.force, ...(s.hand === false ? {hand: false} : {})}];
     }
     if (s.carry) { const target = s.carry === "design" ? bodies : known(s.carry); return [{...b, for: d, carry: s.carry, ...(target ? {bodies: target} : {}), ...pick(s, ["to", "lift"])}]; }
     return s.camera || s.button ? [{...b, for: d}] : [];
   });
-  for (const key of ["actors", "vessels", "taps", "water", "wind", "ropes"]) if (tab[key] || (tab.scenes || []).some(s => s[key])) omitted.add({actors: "personer og dyr", ropes: "tau", wind: "luftstrøm"}[key] || "væske");
+  for (const key of ["actors", "water", "wind", "ropes"]) if (tab[key] || (tab.scenes || []).some(s => s[key])) omitted.add({actors: "personer og dyr", ropes: "tau", wind: "luftstrøm"}[key] || "væske");
   if (tab.readouts?.length || (tab.scenes || []).some(s => s.readouts?.length)) omitted.add("måleravlesninger");
   /* Lamps with a direction become drawn beams. Room lights, and props that only hold them, stay behind. */
   const hidden = new Set(), lights = list => Object.fromEntries(Object.entries(list || {}).flatMap(([n, l]) => {
@@ -231,10 +254,12 @@ export function convertTry(tab, bodies, uses) {
     return {sensors: e.sensors || {}, loop: e.loop || {}, outputs: outputs.map(o => (o.change ? {...o, bodies: known(o.change) || undefined} : o))};
   };
   const starts = Object.entries(tab.joints || {}).filter(([, j]) => typeof j?.start === "number").map(([n, j]) => [n, j.start]);
+  const taps = list => Object.fromEntries(Object.entries(list || {}).map(([n, t]) => [n, pick(t, ["at", "toward", "d", "rate", "color"])]));
+  const jointRules = list => Object.fromEntries(Object.entries(list || {}).map(([n, j]) => [n, pick(j, ["spring", "rest", "start"])]).filter(([, j]) => Object.keys(j).length));
   const shown = list => Object.fromEntries(Object.entries(props(list)).filter(([n]) => !hidden.has(n)));
   return {
-    title: tab.title, about: tab.about || "", result: tab.result || "simulated", ...pick(tab, ["camera", "dark"]), ...(tab.jointNames ? {jointNames: Object.fromEntries(tab.jointNames)} : {}), let: tab.let || {}, lights: allLights, electronics: electronics(tab.electronics), props: shown(tab.props), sliders: (tab.sliders || []).map(slider),
-    scenes: (tab.scenes || []).map(s => ({title: s.title, ...pick(s, ["camera"]), let: s.let || {}, lights: lights(s.lights), electronics: electronics(s.electronics), props: shown(s.props), sliders: (s.sliders || []).map(slider), steps: steps(s.steps)})),
+    title: tab.title, about: tab.about || "", result: tab.result || "simulated", ...pick(tab, ["camera", "dark"]), ...(tab.jointNames ? {jointNames: Object.fromEntries(tab.jointNames)} : {}), let: tab.let || {}, lights: allLights, taps: taps(tab.taps), joints: jointRules(tab.joints), design: pick(tab.design || {}, ["at", "turn"]), floor: tab.floor?.z ?? 0, electronics: electronics(tab.electronics), props: shown(tab.props), sliders: (tab.sliders || []).map(slider),
+    scenes: (tab.scenes || []).map(s => ({title: s.title, ...pick(s, ["camera"]), let: s.let || {}, lights: lights(s.lights), taps: taps(s.taps), joints: jointRules(s.joints), electronics: electronics(s.electronics), props: shown(s.props), sliders: (s.sliders || []).map(slider), steps: steps(s.steps)})),
     ...(starts.length ? {starts: Object.fromEntries(starts)} : {}), omitted: [...omitted]
   };
 }
@@ -275,11 +300,12 @@ async function main(argv) {
     throw new Error(`Klarte ikke å eksportere ${args.join(" ") || "modellen"}:\n${reasons.join("\n") || log.slice(-1500)}`);
   };
   try {
-    const whole = await stl("all.stl");
+    const whole = await stl("all.stl", "--picture", join(tmp, "look.png"));
     const problems = whole.log.split("\n").filter(l => /^(PROBLEM|ERROR)/.test(l));
     if (problems.length) throw new Error(`Rett dette i Claude-designet først:\n${problems.join("\n")}`);
     const more = /^All \d+ are in (.+)$/m.exec(whole.log), listing = more ? readFileSync(more[1].trim(), "utf8") : whole.log;
-    const listed = [...listing.matchAll(/^"([^"]+)": about x /gm)].map(m => m[1]);
+    const spots = new Map([...listing.matchAll(/^"([^"]+)": about x (-?[\d.]+)\.\.(-?[\d.]+), y (-?[\d.]+)\.\.(-?[\d.]+), z (-?[\d.]+)\.\.(-?[\d.]+)/gm)].map(m => [m[1], [m[2], m[4], m[6], m[3], m[5], m[7]].map(Number)]));
+    const listed = [...spots.keys()];
     if (!listed.length) throw new Error("Fant ingen deler i modellen");
     const read = n => readFileSync(join(project, n), "utf8"), files = readdirSync(project);
     const tree = readAssemblies(n => (files.includes(`${n}.asm.txt`) ? read(`${n}.asm.txt`) : "")), {uses} = tree;
@@ -287,17 +313,27 @@ async function main(argv) {
 
     /* Each part once in its own axes; the whole model holds the same triangles, body by body. */
     const keyOf = b => { const u = uses.get(b.replace(/\[\d+\]$/, "")); return u ? `${u.file}|${u.args.replace(/,?\s*copies:\s*\d+/, "")}` : `body|${b}`; };
-    /* The whole model's export keeps all uses of one part next to each other. */
-    const order = [...new Set(listed.map(keyOf))], names = order.flatMap(k => listed.filter(b => keyOf(b) === k));
+    const names = listed;
     const first = new Map(); names.forEach(b => first.has(keyOf(b)) || first.set(keyOf(b), b));
     const queue = [...first], own = new Map();
     await Promise.all([0, 1].map(async w => { while (queue.length) { const [key, b] = queue.shift(); own.set(key, (await stl(`own${w}.stl`, "--body", b)).v); } }));
+    /* The export has its own order, so find each body by its triangle count and its place in the listing. */
     let offset = 0;
-    const bodies = names.map(name => {
-      const mine = own.get(keyOf(name)), world = whole.v.subarray(offset, offset += mine.length), place = rigidBetween(mine, world);
-      if (world.length !== mine.length || place.error > 0.05) throw new Error(`Kunne ikke plassere «${name}» (avvik ${place.error} mm)`);
-      return {name, key: keyOf(name), place, world, bounds: bounds(world)};
-    });
+    const left = new Set(names), bodies = [];
+    while (left.size) {
+      let hit = null;
+      for (const name of left) {
+        const mine = own.get(keyOf(name)), world = whole.v.subarray(offset, offset + mine.length);
+        if (world.length !== mine.length) continue;
+        const b = bounds(world);
+        const off = Math.max(...b.map((v, i) => Math.abs(v - spots.get(name)[i]))); // the listing rounds thin tubes more coarsely
+        if (off > 2 || (hit && off >= hit.off)) continue;
+        const place = rigidBetween(mine, world);
+        if (place.error < 0.05) hit = {name, key: keyOf(name), place, world, bounds: b, off};
+      }
+      if (!hit) throw new Error(`Fant ikke igjen delene i eksporten. ${left.size} gjenstår: ${[...left].slice(0, 5).join(", ")}`);
+      bodies.push(hit); left.delete(hit.name); offset += hit.world.length;
+    }
     if (offset !== whole.v.length) throw new Error("Delene stemmer ikke med hele modellen");
 
     /* Joints: move each one a little and measure what that does to every body. */
@@ -329,9 +365,10 @@ async function main(argv) {
       return {points, index: out};
     });
 
+    const bare = join(project, "preview.mesh.txt"), colors = existsSync(bare) ? previewColors(readFileSync(bare, "utf8"), bodies.map(b => ({name: b.name, box: b.bounds}))) : new Map();
     const bodyInfo = bodies.map(b => {
       const u = uses.get(b.name.replace(/\[\d+\]$/, "")), p = u && parts.get(u.file);
-      return {name: b.name, file: u?.file || null, label: p?.label || b.name, color: p?.color || "#8a939c", material: p?.material || null, made: p?.made || null, bought: Boolean(p?.bought), ...(p?.designation != null && !p.designation.includes("{") ? {designation: p.designation} : {}), bounds: b.bounds.map(round3)};
+      return {name: b.name, file: u?.file || null, label: p?.label || b.name.replace(/^.*\./, "").replace(/\[\d+\]$/, ""), color: p?.color || colors.get(b.name) || "#8a939c", material: p?.material || null, made: p?.made || null, bought: Boolean(p?.bought), ...(p?.designation != null && !p.designation.includes("{") ? {designation: p.designation} : {}), bounds: b.bounds.map(round3)};
     });
     const params = Object.fromEntries([...Object.entries(tree.params), ...[...parts].map(([f, p]) => [f, p.params])].filter(([, p]) => Object.keys(p).length));
     const lookup = measure(bodyInfo, params);

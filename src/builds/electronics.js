@@ -19,6 +19,8 @@ export function createLoop(loop, read, lookup) {
   const get = n => (n === "time" ? time : n === "dt" ? STEP : n === "random" ? Math.random() : Object.hasOwn(values, n) ? values[n] : Object.hasOwn(sensors, n) ? sensors[n] : lookup(n));
   return {
     values, get,
+    /** An output's formula, with the same functions as the loop has. */
+    read(formula, id) { name = `output ${id}`; call = 0; return evaluate(formula, get, functions); },
     run(dt) {
       rest = Math.min(rest + dt, 0.1); sensors = read();
       while (rest >= STEP) {

@@ -170,7 +170,7 @@ export async function createPlayer(stage, data, base) {
       if (s.turn) { const u = ease((t - s.start) / (s.end - s.start)); turnQ.slerp(upTurn(s.turn), u); }
       else for (const n of s.move.bodies) if (!coming.has(n)) coming.set(n, s);
     }
-    const reach = Math.max(45, unionBox(plan.shown).getSize(V()).length() * 0.42);
+    const reach = reachOf(plan);
     const enclosing = new Set();
     for (const [n, s] of coming) {
       const inner = bodies.get(n)?.box; if (!inner) continue;
@@ -194,11 +194,18 @@ export async function createPlayer(stage, data, base) {
     }
     root.quaternion.copy(Z_UP).multiply(turnQ);
   }
+  /* How far away parts start. Small parts on a big thing come from nearby, so that the view can stay close. */
+  function reachOf(plan) {
+    const all = unionBox(plan.shown).getSize(V()).length(), mine = unionBox(plan.moves.flatMap(m => m.bodies || []));
+    return Math.max(45, Math.min(all * 0.42, mine.isEmpty() ? Infinity : mine.getSize(V()).length() * 1.5));
+  }
   function unionBox(list) { const box = new THREE.Box3(); for (const n of list) if (bodies.has(n)) box.union(bodies.get(n).box); return box; }
   function stepBox(i) {
     const step = steps[i], plan = plans[i], box = new THREE.Box3();
     if (step.phase === "making") { for (const {b, at} of layout(plan)) box.union(b.local.clone().translate(at)); return box.applyMatrix4(M().makeRotationFromQuaternion(Z_UP)); }
     box.copy(unionBox(plan.shown));
+    const mine = unionBox(plan.moves.flatMap(m => m.bodies || []));
+    if (!mine.isEmpty() && mine.getSize(V()).length() < box.getSize(V()).length() * 0.35) box.copy(mine.expandByScalar(Math.max(reachOf(plan) * 0.9, mine.getSize(V()).length() * 0.6)).intersect(box));
     const q = Z_UP.clone().multiply(upTurn(plan.up));
     const out = box.applyMatrix4(M().makeRotationFromQuaternion(q)), pad = plan.moves.length ? out.getSize(V()).length() * 0.12 : 0;
     return out.expandByScalar(pad);
@@ -228,6 +235,7 @@ export async function createPlayer(stage, data, base) {
     const busy = new Set();
     const get = n => {
       if (w.sliders.has(n)) return w.sliders.get(n).value;
+      if (w.vars.has(n)) return w.vars.get(n);
       if (Object.hasOwn(w.let, n)) { if (busy.has(n)) throw new ReferenceError(`«${n}» viser til seg selv`); busy.add(n); try { return evaluate(w.let[n], get); } finally { busy.delete(n); } }
       if (w.joints.has(n)) return w.joints.get(n);
       return facts(n);
@@ -244,7 +252,17 @@ export async function createPlayer(stage, data, base) {
     else if (s.cylinder) g = new THREE.CylinderGeometry(num(s.cylinder[0]) / 2, num(s.cylinder[0]) / 2, num(s.cylinder[1]), 48).rotateX(Math.PI / 2);
     else if (s.ball !== undefined) { const d = Array.isArray(s.ball) ? s.ball.map(x => num(x, 1)) : [1, 1, 1].map(() => num(s.ball, 1)); g = new THREE.SphereGeometry(0.5, 40, 24).scale(...d); }
     else if (s.lathe) g = new THREE.LatheGeometry(v(s.lathe).map(p => new THREE.Vector2(Math.max(0, p[0]), p[1])), 64).rotateX(Math.PI / 2);
-    else if (s.tube) { const p = v(s.tube).map(a => V(...a)), d = Array.isArray(s.d) ? num(s.d[0], 2) : num(s.d, 2); g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p, false, "catmullrom", 0.1), Math.max(12, p.length * 8), d / 2, 16); }
+    else if (s.tube) {
+      const p = v(s.tube).map(a => V(...a)), d = (Array.isArray(s.d) ? s.d : [s.d ?? 2]).map(x => num(x, 2)), rings = Math.max(12, p.length * 8), curve = new THREE.CatmullRomCurve3(p, false, "catmullrom", s.flow ? 0.5 : 0.1);
+      g = new THREE.TubeGeometry(curve, rings, 0.5, 16);
+      const q = g.getAttribute("position");
+      for (let i = 0; i <= rings; i++) {
+        const at = i / rings * (d.length - 1), k = Math.min(d.length - 1, Math.floor(at)), w = d[k] + ((d[k + 1] ?? d[k]) - d[k]) * (at - k), c = curve.getPointAt(i / rings);
+        for (let j = 0; j <= 16; j++) { const n = i * 17 + j; q.setXYZ(n, c.x + (q.getX(n) - c.x) * w, c.y + (q.getY(n) - c.y) * w, c.z + (q.getZ(n) - c.z) * w); }
+      }
+      g.userData.long = curve.getLength();
+      g.computeVertexNormals();
+    }
     else { const p = v(s.prism), w = num(s.width, 10); g = new THREE.ExtrudeGeometry(new THREE.Shape(p.map(a => new THREE.Vector2(a[0], a[1]))), {depth: w, bevelEnabled: false}).translate(0, 0, -w / 2).rotateX(Math.PI / 2); }
     const color = Array.isArray(s.color) ? s.color[0] : s.color || "#9aa4ae", glow = s.finish === "glow";
     const m = glow ? new THREE.MeshBasicMaterial({color, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide})
@@ -255,7 +273,15 @@ export async function createPlayer(stage, data, base) {
       for (let i = 0; i < z.count; i++) c.fill((1 - (z.getZ(i) - lo) / span) ** 1.4, i * 3, i * 3 + 3);
       g.setAttribute("color", new THREE.BufferAttribute(c, 3)); m.vertexColors = true;
     }
-    const mesh = new THREE.Mesh(g, m); mesh.userData.base = glow ? 1 : s.finish === "glass" ? 0.35 : 1; mesh.renderOrder = glow ? 3 : 0;
+    if (s.lathe && !glow) m.side = THREE.DoubleSide;
+    if (s.flow && s.tube) { // streaks that run along the stream
+      const c = document.createElement("canvas"); c.width = 128; c.height = 32;
+      const x = c.getContext("2d"); x.fillStyle = "#bbb"; x.fillRect(0, 0, 128, 32);
+      for (let i = 0; i < 46; i++) { x.fillStyle = `rgba(255,255,255,${0.25 + (i * 37 % 60) / 100})`; x.fillRect(i * 53 % 128, i * 11 % 32, 8 + i * 7 % 22, 1.5); }
+      m.map = new THREE.CanvasTexture(c); m.map.wrapS = m.map.wrapT = THREE.RepeatWrapping; m.map.repeat.set(Math.max(1, g.userData.long / 160), 2);
+      m.depthWrite = false; m.side = THREE.DoubleSide;
+    }
+    const mesh = new THREE.Mesh(g, m); mesh.userData.flow = m.map ? num(s.flow) / 160 : 0; mesh.userData.base = glow ? 1 : s.finish === "glass" ? 0.35 : s.flow ? 0.6 : 1; mesh.renderOrder = glow ? 3 : 0;
     if (s.at) mesh.position.copy(vec(s.at));
     if (s.turn) mesh.rotation.set(...s.turn.map(x => num(x) * Math.PI / 180), "ZYX");
     return mesh;
@@ -283,10 +309,10 @@ export async function createPlayer(stage, data, base) {
       A.multiply(M().makeTranslation(p.x + d.x, p.y + d.y, p.z + d.z)).multiply(M().makeRotationAxis(a, k.turn * q * Math.PI / 180)).multiply(M().makeTranslation(-p.x, -p.y, -p.z));
     }
     if (world.pressed.has(n)) { const f = world.pressed.get(n); A.premultiply(M().makeTranslation(f.x, f.y, f.z)); }
-    A.multiply(b.place);
+    A.premultiply(world.base).multiply(b.place);
     return bare ? A : A.multiply(M().makeTranslation(s.shift.x, s.shift.y, s.shift.z)).multiply(M().makeScale(s.scale.x, s.scale.y, s.scale.z));
   }
-  const frameOf = n => (bodies.has(n) ? bodyMatrix(n) : world.props.has(n) ? world.props.get(n).group.matrix.clone() : M());
+  const frameOf = n => (n === "design" ? world.base.clone() : bodies.has(n) ? bodyMatrix(n) : world.props.has(n) ? world.props.get(n).group.matrix.clone() : M());
   const point = p => (typeof p[0] === "string" && p.length === 4 ? vec(p.slice(1)).applyMatrix4(frameOf(p[0])) : vec(p));
 
   function drawTry() {
@@ -303,7 +329,7 @@ export async function createPlayer(stage, data, base) {
       p.group.visible = s.opacity > 0.005;
       p.group.children.forEach(c => { c.material.opacity = c.userData.base * s.opacity; if (s.color) c.material.color.copy(s.color); });
     }
-    drawLights();
+    drawLights(); drawTaps();
   }
   function drawLights() {
     for (const l of world.lights.values()) {
@@ -329,7 +355,7 @@ export async function createPlayer(stage, data, base) {
     return out;
   }
   function applyOutputs(dt) {
-    const rate = Math.min(1, dt * 14), value = x => { try { return evaluate(x, world.loop.get); } catch { return 0; } }, chosen = new Map();
+    const rate = Math.min(1, dt * 14), value = x => { try { return world.loop.read(x, x); } catch (e) { console.warn(e.message); return 0; } }, chosen = new Map();
     for (const o of world.electronics.outputs) { const id = o.light ? `light:${o.light}` : o.motor ? `motor:${o.motor}` : `change:${o.change}`; if (!chosen.has(id)) chosen.set(id, null); if (o.when === undefined || value(o.when) > 0) chosen.set(id, o); }
     let moving = false;
     const glide = (now, goal) => { if (Math.abs(goal - now) < 1e-3) return goal; moving = true; return now + (goal - now) * rate; };
@@ -343,7 +369,13 @@ export async function createPlayer(stage, data, base) {
   }
   const resolveBodies = name => { const hit = names.filter(b => b === name || b.startsWith(`${name}[`) || b.startsWith(`${name}.`)); return hit.length ? hit : undefined; };
   /** Press on a part for a moment, as a finger would: sensors feel it, and it gives way a little. */
-  function press(target, list, seconds, force) {
+  function press(target, list, seconds, force, hand = true) {
+    if (!hand || Object.entries(world.rules).some(([n, r]) => r.spring !== undefined && list.some(b => joints.get(n)?.screws[b]))) {
+      const id = Symbol(target); world.forces.set(id, {list, f: force || V()});
+      world.touch.set(target, force?.length() || 2);
+      world.holds.push({until: world.time + seconds, end() { world.forces.delete(id); world.touch.delete(target); }});
+      return;
+    }
     const f = force || V(0, 0, 0), newtons = f.length() || 2, dip = f.length() ? f.clone().normalize().multiplyScalar(1.2) : V();
     world.touch.set(target, newtons); for (const n of list) world.pressed.set(n, dip);
     world.holds.push({until: world.time + Math.max(0.2, seconds), end() { world.touch.delete(target); for (const n of list) world.pressed.delete(n); }});
@@ -354,10 +386,37 @@ export async function createPlayer(stage, data, base) {
     const w = Object.assign(world.camera, c), from = (w.from || [-35, 14]).map(x => num(x) * Math.PI / 180);
     const [a, e] = from, dir = V(Math.sin(a) * Math.cos(e), -Math.cos(a) * Math.cos(e), Math.sin(e)).applyQuaternion(Z_UP);
     const target = point(w.at || unionBox(names).getCenter(V()).toArray()).applyQuaternion(Z_UP), span = num(w.span, 0) || unionBox(names).getSize(V()).length();
-    const v = Math.tan(camera.fov * Math.PI / 360), dist = Math.max(span / 1.6 / 2 / v, span * 0.8 / 2 / (v * camera.aspect));
+    const v = Math.tan(camera.fov * Math.PI / 360), dist = Math.max(span / 1.6 / 2 / v, span / 2 / (v * camera.aspect));
     camera.near = Math.max(0.5, dist / 200); camera.far = dist * 40; camera.updateProjectionMatrix(); controls.minDistance = dist * 0.2; controls.maxDistance = dist * 6;
     moveCamera(target.clone().add(dir.multiplyScalar(dist)), target, seconds);
   };
+
+  /* A joint with a spring stands where the spring balances the push on it. Others start where the tab says. */
+  function settle(first, dt = 0) {
+    let moving = false;
+    for (const [n, rule] of Object.entries(world.rules)) {
+      const j = joints.get(n);
+      if (!j) continue;
+      const lo = j.range?.[0] ?? -Infinity, hi = j.range?.[1] ?? Infinity;
+      if (rule.spring === undefined) { if (rule.start !== undefined) world.joints.set(n, Math.min(hi, Math.max(lo, num(rule.start, j.start)))); continue; }
+      let force = 0;
+      for (const {list, f} of world.forces.values()) { const k = list.map(b => j.screws[b]).find(Boolean); if (k) force += V(...k.axis).multiplyScalar(k.slide || 0).dot(f); }
+      const goal = Math.min(hi, Math.max(lo, num(rule.rest, j.start) + force / Math.max(1e-6, num(rule.spring, 1)))), now = world.joints.get(n);
+      const next = first ? goal : Math.abs(goal - now) < 1e-3 ? goal : now + (goal - now) * Math.min(1, dt * 9);
+      if (next !== now) { world.joints.set(n, next); moving = true; }
+    }
+    return moving;
+  }
+  function drawTaps() {
+    for (const t of world.taps.values()) {
+      const rate = Math.max(0, num(t.def.rate, 0)), m = frameOf(typeof t.def.at[0] === "string" ? t.def.at[0] : ""), from = point(t.def.at);
+      const d = vec(t.def.toward || [0, 0, -1]).transformDirection(m), long = d.z < -0.3 ? Math.max(1, (from.z - num(data.try.floor)) / -d.z) : 150;
+      t.group.visible = rate > 1; if (!t.group.visible) continue;
+      const wide = Math.min(1, 0.25 + Math.sqrt(rate / 1e5) * 0.75);
+      t.group.matrix.makeTranslation(from.x, from.y, from.z).multiply(M().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), d))).multiply(M().makeScale(wide, wide, long));
+      t.group.matrixWorldNeedsUpdate = true;
+    }
+  }
 
   const aims = s => (s.bodies || [s.change || s.carry]).map(n => ({n, s: world.state.get(n) || world.props.get(n)?.state})).filter(x => x.s);
   function start(s) { // turn one step into tweens from wherever things are now
@@ -376,21 +435,25 @@ export async function createPlayer(stage, data, base) {
       for (const {s: st} of list) { const a = st.carry.clone(); add(u => { st.carry.copy(a).addScaledVector(total, u); st.carry.z += Math.sin(Math.PI * u) * lift; }); }
     }
     if (s.light && world.lights.has(s.light)) { const l = world.lights.get(s.light), a = l.now, b = num(s.lm); add(u => { l.now = a + (b - a) * u; }); }
-    if (s.push) press(s.push, s.bodies || [], num(s.for), s.force ? vec(s.force) : null);
+    if (s.set) world.vars.set(s.set, num(s.to));
+    if (s.push) press(s.push, s.bodies || [], num(s.for), s.force ? vec(s.force) : null, s.hand !== false);
     if (s.camera) sceneCamera(s.camera, seconds || 0.01);
   }
   let onTry = () => {};
   const tryTick = dt => {
     if (!world) return false;
     const active = world.queue.length + world.tweens.length + world.holds.length > 0;
-    if (!active && !world.loop) return false;
+    const springy = Object.values(world.rules).some(r => r.spring !== undefined);
+    let flowing = false;
+    if (!reduced) for (const f of world.flows) if (f.mesh.parent.visible) { f.map.offset.x -= f.speed * dt; flowing = true; }
+    if (!active && !world.loop && !springy) return flowing;
     world.time += dt;
     world.holds = world.holds.filter(h => { if (h.until > world.time) return true; h.end(); return false; });
     world.queue = world.queue.filter(q => { if (q.at > world.time + 1e-9) return true; start(q.step); return false; });
     world.tweens = world.tweens.filter(w => { const u = w.seconds ? clamp01((world.time - w.t0) / w.seconds) : 1; w.run(ease(u)); return u < 1; });
-    let moving = false;
+    let moving = settle(false, dt);
     if (world.loop) { world.loop.run(dt); moving = applyOutputs(dt); }
-    if (!active && !moving) return false;
+    if (!active && !moving) return flowing;
     drawTry();
     if (active && !world.queue.length && !world.tweens.length && !world.holds.length) onTry(tryState());
     return true;
@@ -399,6 +462,7 @@ export async function createPlayer(stage, data, base) {
     if (s.change) return aims(s).some(({s: st}) => (s.opacity !== undefined && Math.abs(st.opacity - num(s.opacity, 1)) > 1e-3) || (s.glow !== undefined && Math.abs(st.glow - num(s.glow)) > 1e-3) || (s.shift && st.shift.distanceTo(vec(s.shift)) > 1e-3) || s.scale !== undefined || Boolean(s.color));
     if (s.light) return world.lights.has(s.light) && Math.abs(world.lights.get(s.light).now - num(s.lm)) > 1;
     if (s.carry && bodies.has(s.bodies?.[0]) && s.carry !== "design") return V().setFromMatrixPosition(frameOf(s.bodies[0])).distanceTo(point(s.to || [0, 0, 0])) > 0.5;
+    if (s.set) return Math.abs((world.vars.get(s.set) || 0) - num(s.to)) > 1e-9;
     if (s.drive) return joints.has(s.drive) && Math.abs(world.joints.get(s.drive) - num(s.to)) > 1e-3;
     return true;
   });
@@ -406,24 +470,35 @@ export async function createPlayer(stage, data, base) {
     index: world.index, title: world.def.title, busy: Boolean(world.queue.length || world.tweens.length),
     buttons: world.groups.map((g, i) => ({i, label: g.button, enabled: wouldChange(g)})).filter(b => b.label),
     sliders: [...world.sliders.values()].map(s => ({...s, text: s.shownAs ? format(s.value, s.shownAs) : `${format(s.value)}${s.unit ? ` ${s.unit}` : ""}`})),
-    joints: [...joints.values()].filter(j => j.range).map(j => ({name: j.name, range: j.range, value: world.joints.get(j.name), text: `${format(world.joints.get(j.name))}${j.kind === "revolute" ? "°" : " mm"}`}))
+    joints: [...joints.values()].filter(j => j.range && world.rules[j.name]?.spring === undefined && typeof world.rules[j.name]?.start !== "string").map(j => ({name: j.name, range: j.range, value: world.joints.get(j.name), text: `${format(world.joints.get(j.name))}${j.kind === "revolute" ? "°" : " mm"}`}))
   });
-  function clearWorld() { if (world) for (const p of [...world.props.values(), ...world.lights.values()]) { root.remove(p.group); p.group.children.forEach(c => { c.geometry.dispose(); c.material.dispose(); }); } }
+  function clearWorld() { if (world) for (const p of [...world.props.values(), ...world.lights.values(), ...world.taps.values()]) { root.remove(p.group); p.group.children.forEach(c => { c.geometry.dispose(); c.material.dispose(); }); } }
   function openScene(i, keep = null) {
     clearWorld();
     const tab = data.try, def = tab.scenes[i];
-    world = {index: i, def, let: {...tab.let, ...def.let}, sliders: new Map(), joints: new Map([...joints.values()].map(j => [j.name, tab.starts?.[j.name] ?? j.start])), props: new Map(), state: new Map(), time: 0, queue: [], tweens: [], camera: {}, lights: new Map(), touch: new Map(), pressed: new Map(), holds: [], loop: null, electronics: null, groups: buttonGroups(def.steps)};
+    world = {index: i, def, let: {...tab.let, ...def.let}, sliders: new Map(), joints: new Map([...joints.values()].map(j => [j.name, tab.starts?.[j.name] ?? j.start])), props: new Map(), state: new Map(), time: 0, queue: [], tweens: [], camera: {}, base: M(), vars: new Map(), forces: new Map(), rules: {...tab.joints, ...def.joints}, taps: new Map(), flows: [], lights: new Map(), touch: new Map(), pressed: new Map(), holds: [], loop: null, electronics: null, groups: buttonGroups(def.steps)};
     world.get = nameLookup(world);
+    for (const s of def.steps) if (s.set) world.vars.set(s.set, 0);
     for (const s of [...tab.sliders, ...def.sliders]) {
       const range = (s.range || [0, 1]).map(x => num(x)), value = keep?.get(s.id) ?? (s.value === undefined ? range[0] : num(s.value, range[0]));
       world.sliders.set(s.id, {id: s.id, name: s.name, range, value, step: s.step === undefined ? (range[1] - range[0]) / 100 : num(s.step, 1), shownAs: s.shownAs, unit: s.unit});
     }
+    if (tab.design?.at) world.base.makeTranslation(...tab.design.at.map(x => num(x)));
+    if (tab.design?.turn) world.base.multiply(M().makeRotationFromEuler(new THREE.Euler(...tab.design.turn.map(x => num(x) * Math.PI / 180), "ZYX")));
+    settle(true);
     for (const n of names) world.state.set(n, fresh());
     const merged = {...tab.props};
     for (const [n, p] of Object.entries(def.props)) { if (p === null) delete merged[n]; else merged[n] = {...merged[n], ...p, shapes: p.shapes?.length ? p.shapes : merged[n]?.shapes || []}; }
     for (const [n, p] of Object.entries(merged)) {
       const group = new THREE.Group(); group.matrixAutoUpdate = false; p.shapes.forEach(s => group.add(shapeMesh(s))); root.add(group);
       world.props.set(n, {def: p, group, state: fresh(p)});
+    }
+    for (const p of world.props.values()) for (const c of p.group.children) if (c.userData.flow) world.flows.push({mesh: c, map: c.material.map, speed: c.userData.flow});
+    for (const [n, t] of Object.entries({...tab.taps, ...def.taps})) {
+      const group = new THREE.Group(); group.matrixAutoUpdate = false;
+      const g = new THREE.CylinderGeometry(0.5, 0.5, 1, 20, 1, true).rotateX(Math.PI / 2).translate(0, 0, 0.5).scale(num(t.d, 5), num(t.d, 5), 1);
+      const m = new THREE.MeshStandardMaterial({color: t.color || "#7db9e0", transparent: true, opacity: 0.6, roughness: 0.15, side: THREE.DoubleSide, depthWrite: false});
+      group.add(new THREE.Mesh(g, m)); root.add(group); world.taps.set(n, {def: t, group});
     }
     for (const [n, l] of Object.entries({...tab.lights, ...def.lights})) {
       const group = new THREE.Group(); group.matrixAutoUpdate = false; group.add(lightMesh(l)); root.add(group);
@@ -468,7 +543,7 @@ export async function createPlayer(stage, data, base) {
     try: {
       onChange(f) { onTry = f; }, open: i => openScene(i), restart: () => openScene(world.index),
       press(i) { const g = world.groups[i]; if (g.restarts) { openScene(world.index, new Map([...world.sliders].map(([k, s]) => [k, s.value]))); } const t = world.time; world.queue.push(...world.groups[i].steps.map(step => ({at: t + num(step.at), step}))); onTry(tryState()); },
-      slide(id, value) { world.sliders.get(id).value = value; drawTry(); dirty = true; onTry(tryState()); },
+      slide(id, value) { world.sliders.get(id).value = value; settle(false, 1); drawTry(); dirty = true; onTry(tryState()); },
       joint(name, value) { world.joints.set(name, value); drawTry(); dirty = true; onTry(tryState()); }
     },
     dispose() { alive = false; watcher.disconnect(); clearWorld(); controls.dispose(); renderer.dispose(); renderer.domElement.remove(); }
