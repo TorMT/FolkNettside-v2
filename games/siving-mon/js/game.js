@@ -326,7 +326,7 @@ async function startMenu() {
     body.closest('#panel').classList.add('start');
     const starters = STARTERS.map(n => `<canvas width="72" height="72" data-sp="${ID[n]}"></canvas>`).join('');
     body.innerHTML = `
-      <div class="hero"><div class="logo">Siving<span>-</span>Mon</div><div class="starters">${starters}</div>
+      <div class="hero"><canvas class="title-banner" width="640" height="320" aria-hidden="true"></canvas><div class="logo">Siving<span>-</span>Mon</div><div class="starters">${starters}</div>
         <p class="lead">Fra nybarslet Mannhullitt på Tyholt til Sivilingeniørmester på Gløshaugen – og deretter den virkelige prøven på Sluppen.</p></div>
       <div class="start-grid">
         <div class="start-actions">
@@ -495,7 +495,8 @@ function loop(now) {
     if (typeof v8Tick === 'function') v8Tick();
     if (typeof safetyTick === 'function') safetyTick(now);
     drawWorld(wctx, curMap(), { x: game.save.x, y: game.save.y, ox, oy, dir: game.save.dir, color: game.save.color,  skinId: game.save.skinId, lvl: game.save.lvl || 0, follower: fv, moving: (a && p < 1) || (now - game.lastStep < STEP_MS + 40 && game.held.size > 0), cycling: !!game.save.cycling });
-  } else { wctx.fillStyle = '#0c4a6e'; wctx.fillRect(0, 0, canvas.width, canvas.height); }
+  } else if (typeof titleScene === 'function') titleScene(wctx, now);   // levende tittelscene (js/title.js)
+  else { wctx.fillStyle = '#0c4a6e'; wctx.fillRect(0, 0, canvas.width, canvas.height); }
   requestAnimationFrame(loop);
 }
 async function withBusy(fn) { game.busy = true; try { return await fn(); } finally { game.busy = false; } }
