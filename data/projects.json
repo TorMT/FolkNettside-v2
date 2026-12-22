@@ -430,6 +430,78 @@
     ]
   },
   {
+    "slug": "dryppvanning-tommeventil",
+    "title": "Automatisk tømmeventil for dryppvanning",
+    "type": "design",
+    "current": true,
+    "status": "Pågående · 3D-modellert, ikke bygget eller testet",
+    "year": 2026,
+    "summary": "Tre løsninger som tømmer dryppslanger på lavpunktet etter vanning, uten kabler ut til ventilene. Hver finnes i en 3D-printet og en kjøpt variant.",
+    "problem": "Når vanningen stopper, renner vannet i slangen ut gjennom de laveste dryppene. Plantene nederst får for mye vann, og i dag må endene åpnes for hånd. Kabler til styrte ventiler blir dyrt og upraktisk.",
+    "solution": "B er en fjærbelastet ventil som åpner når trykket faller. V3 er en batteriboks med trykksensor og motorventil. A er en motorventil som styres med radio. Slangens innvendige diameter er en parameter i modellene.",
+    "skills": [
+      "Ventildesign",
+      "Hydrostatikk",
+      "Parametrisk 3D-modellering",
+      "Design for 3D-printing",
+      "Elektronikk"
+    ],
+    "tools": [
+      "Claude 3D Builds"
+    ],
+    "materials": [
+      "PETG",
+      "EPDM",
+      "Messing"
+    ],
+    "process": [
+      "Kravspesifikasjon med målverdier for åpningstid, lekkasje, vanntap og pris.",
+      "Tre prinsipper modellert med printet og kjøpt variant side om side.",
+      "Styrkeberegning av huset, pluggen og slangestussen i modellen.",
+      "Byggetrinn, innkjøpslister og koblinger for alle tre."
+    ],
+    "results": [
+      "Tre 3D-modeller med byggetrinn og prøvescene.",
+      "Trykket som står igjen etter stopp, ca. 0,1 bar per meter fall, avgjør hvilken løsning som passer.",
+      "Den kjøpte trykkventilen lukker ved 0,06 bar og passer derfor best der fallet er under ca. 0,6 m.",
+      "Programmet til ESP32 i V3 og A er ikke laget."
+    ],
+    "gallery": [
+      {
+        "src": "./assets/demos/dryppvanning/img/trykkventil.jpg",
+        "alt": "Trykkstyrt tømmeventil, printet til venstre og kjøpt til høyre, montert på hver sin slange",
+        "caption": "B: trykkstyrt ventil"
+      },
+      {
+        "src": "./assets/demos/dryppvanning/img/batteriboks.jpg",
+        "alt": "Batteriboks med trykksensor og motorventil, printet og kjøpt variant",
+        "caption": "V3: batteri og trykksensor"
+      },
+      {
+        "src": "./assets/demos/dryppvanning/img/radioboks.jpg",
+        "alt": "Radiostyrte tømmebokser med to sendere, printet og kjøpt variant",
+        "caption": "A: radiostyrt"
+      }
+    ],
+    "files": [],
+    "links": [
+      {
+        "label": "Bygg og prøv B: trykkstyrt ventil",
+        "url": "./assets/builds/index.html?modell=dryppvanning-trykkventil",
+        "primary": true
+      },
+      {
+        "label": "Bygg og prøv V3: batteri og trykksensor",
+        "url": "./assets/builds/index.html?modell=dryppvanning-batteriboks"
+      },
+      {
+        "label": "Bygg og prøv A: radiostyrt boks",
+        "url": "./assets/builds/index.html?modell=dryppvanning-radioboks"
+      }
+    ],
+    "embeds": []
+  },
+  {
     "slug": "sta-plate",
     "title": "STA-omgjøringsplate",
     "type": "design",

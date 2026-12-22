@@ -1,0 +1,464 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "web": true,
+ "format": "2.118",
+ "result": "illustrated",
+ "about": "Trykk på senderen og tøm slangen",
+ "camera": {
+  "from": [
+   -14,
+   9
+  ],
+  "at": [
+   0,
+   0,
+   60
+  ],
+  "span": 760
+ },
+ "props": {
+  "planke": {
+   "at": [
+    0,
+    26,
+    128
+   ],
+   "shapes": [
+    {
+     "box": [
+      300,
+      20,
+      260
+     ],
+     "round": 2,
+     "color": "#a98256"
+    },
+    {
+     "box": [
+      45,
+      45,
+      560
+     ],
+     "at": [
+      -85,
+      33,
+      -120
+     ],
+     "color": "#8d6b45"
+    },
+    {
+     "box": [
+      45,
+      45,
+      560
+     ],
+     "at": [
+      85,
+      33,
+      -120
+     ],
+     "color": "#8d6b45"
+    }
+   ]
+  },
+  "slange1": {
+   "shapes": [
+    {
+     "tube": [
+      [
+       "printed_box.adapter.xmin+2",
+       0,
+       0
+      ],
+      [
+       -327,
+       0,
+       0
+      ],
+      [
+       -392,
+       20,
+       -30
+      ],
+      [
+       -482,
+       180,
+       -80
+      ],
+      [
+       -572,
+       700,
+       -86
+      ],
+      [
+       -612,
+       1500,
+       -86
+      ]
+     ],
+     "d": 17,
+     "color": "#4a4d50"
+    }
+   ],
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  "slange2": {
+   "shapes": [
+    {
+     "tube": [
+      [
+       "bought_box.nipple.xmin+2",
+       0,
+       0
+      ],
+      [
+       160,
+       0,
+       -4
+      ],
+      [
+       148,
+       60,
+       -45
+      ],
+      [
+       178,
+       200,
+       -82
+      ],
+      [
+       258,
+       700,
+       -86
+      ],
+      [
+       308,
+       1500,
+       -86
+      ]
+     ],
+     "d": 17,
+     "color": "#4a4d50"
+    }
+   ],
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  "vann1": {
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      9,
+      82
+     ],
+     "at": [
+      -139,
+      0,
+      -53.0
+     ],
+     "color": "#4aa3e0",
+     "finish": "glass"
+    }
+   ]
+  },
+  "vann2": {
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      10,
+      67
+     ],
+     "at": [
+      345,
+      0,
+      -60.5
+     ],
+     "color": "#4aa3e0",
+     "finish": "glass"
+    }
+   ]
+  },
+  "drypp": {
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      2.5,
+      54
+     ],
+     "at": [
+      -392,
+      20,
+      -67.0
+     ],
+     "color": "#4aa3e0",
+     "finish": "glass"
+    }
+   ]
+  }
+ },
+ "dark": false,
+ "jointNames": [
+  [
+   "printed_box.turn_ball",
+   "Printet boks: kuleventil (0° er stengt)"
+  ],
+  [
+   "bought_box.turn_ball",
+   "Kjøpt boks: kuleventil (0° er stengt)"
+  ]
+ ],
+ "scenes": [
+  {
+   "title": "Tøm for hånd",
+   "electronics": {
+    "sensors": {
+     "a1": {
+      "touch": "printed_sender.button_open"
+     },
+     "l1": {
+      "touch": "printed_sender.button_close"
+     },
+     "a2": {
+      "touch": "bought_sender.button_open"
+     },
+     "l2": {
+      "touch": "bought_sender.button_close"
+     },
+     "k1": {
+      "joint": "printed_box.turn_ball"
+     },
+     "k2": {
+      "joint": "bought_box.turn_ball"
+     }
+    },
+    "loop": {
+     "apen1": "if(rose(a1), 1, if(rose(l1), 0, apen1))",
+     "apen2": "if(rose(a2), 1, if(rose(l2), 0, apen2))"
+    },
+    "outputs": [
+     {
+      "motor": "printed_box.turn_ball",
+      "to": "90 * apen1",
+      "speed": 45,
+      "most": "1 N·m"
+     },
+     {
+      "motor": "bought_box.turn_ball",
+      "to": "90 * apen2",
+      "speed": 45,
+      "most": "1 N·m"
+     },
+     {
+      "change": "printed_sender.lamp",
+      "when": "apen1",
+      "glow": 1,
+      "color": "#ffb030"
+     },
+     {
+      "change": "bought_sender.lamp",
+      "when": "apen2",
+      "glow": 1,
+      "color": "#ffb030"
+     },
+     {
+      "change": "vann1",
+      "opacity": 0
+     },
+     {
+      "change": "vann1",
+      "when": "k1 > 25",
+      "opacity": 0.75
+     },
+     {
+      "change": "vann2",
+      "opacity": 0
+     },
+     {
+      "change": "vann2",
+      "when": "k2 > 25",
+      "opacity": 0.75
+     }
+    ]
+   },
+   "steps": [
+    {
+     "t": 0,
+     "for": 0.1,
+     "change": "printed_box.body",
+     "opacity": 0.35
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "change": "bought_box.body",
+     "opacity": 0.35
+    },
+    {
+     "t": 0.6,
+     "for": 0.4,
+     "push": [
+      "printed_sender.button_open",
+      0,
+      0,
+      4.6
+     ],
+     "force": [
+      0,
+      "4 N",
+      0
+     ],
+     "button": "Printet sender: TØM"
+    },
+    {
+     "t": 3,
+     "for": 0.4,
+     "push": [
+      "bought_sender.button_open",
+      0,
+      0,
+      4.6
+     ],
+     "force": [
+      0,
+      "4 N",
+      0
+     ],
+     "button": "Kjøpt sender: TØM"
+    },
+    {
+     "t": 8,
+     "for": 0.4,
+     "push": [
+      "printed_sender.button_close",
+      0,
+      0,
+      4.6
+     ],
+     "force": [
+      0,
+      "4 N",
+      0
+     ],
+     "button": "Printet sender: LUKK"
+    },
+    {
+     "t": 11,
+     "for": 0.4,
+     "push": [
+      "bought_sender.button_close",
+      0,
+      0,
+      4.6
+     ],
+     "force": [
+      0,
+      "4 N",
+      0
+     ],
+     "button": "Kjøpt sender: LUKK"
+    }
+   ]
+  },
+  {
+   "title": "Vanning stopper",
+   "steps": [
+    {
+     "t": 0,
+     "for": 0.1,
+     "change": "printed_box.body",
+     "opacity": 0.35
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "change": "bought_box.body",
+     "opacity": 0.35
+    },
+    {
+     "t": 1.0,
+     "for": 2,
+     "drive": "printed_box.turn_ball",
+     "to": 0,
+     "button": "Kjør en vanning"
+    },
+    {
+     "t": 1.001,
+     "for": 2,
+     "drive": "bought_box.turn_ball",
+     "to": 0
+    },
+    {
+     "t": 1.2,
+     "for": 0.4,
+     "change": "drypp",
+     "opacity": 0.9
+    },
+    {
+     "t": 5,
+     "for": 0.8,
+     "change": "drypp",
+     "opacity": 0
+    },
+    {
+     "t": 6,
+     "for": 2,
+     "drive": "printed_box.turn_ball",
+     "to": 90
+    },
+    {
+     "t": 6,
+     "for": 2,
+     "drive": "bought_box.turn_ball",
+     "to": 90
+    },
+    {
+     "t": 7,
+     "for": 0.4,
+     "change": "vann1",
+     "opacity": 0.75
+    },
+    {
+     "t": 7,
+     "for": 0.4,
+     "change": "vann2",
+     "opacity": 0.75
+    },
+    {
+     "t": 12,
+     "for": 1,
+     "change": "vann1",
+     "opacity": 0
+    },
+    {
+     "t": 12,
+     "for": 1,
+     "change": "vann2",
+     "opacity": 0
+    },
+    {
+     "t": 13,
+     "for": 2,
+     "drive": "printed_box.turn_ball",
+     "to": 0
+    },
+    {
+     "t": 13,
+     "for": 2,
+     "drive": "bought_box.turn_ball",
+     "to": 0
+    }
+   ]
+  }
+ ]
+}
