@@ -1,0 +1,2191 @@
+{
+ "v": 1,
+ "slug": "dykkelykt",
+ "title": "Dykkelykt",
+ "imported": "2026-12-22",
+ "sourceVersion": "1797939642-9951",
+ "up": "z",
+ "model": "model.glb?v=7e4f24f323",
+ "bodies": [
+  {
+   "name": "washer_glass",
+   "file": "washer_glass",
+   "label": "Glass seat washer 49.8/47.6 x 0.25",
+   "color": "#f4f4f0",
+   "material": "PTFE",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -24.89,
+    -74.25,
+    35.102,
+    24.9,
+    -74,
+    84.898
+   ]
+  },
+  {
+   "name": "led_gasket",
+   "file": "led_gasket",
+   "label": "LED insulating gasket",
+   "color": "#f4f4f0",
+   "material": "PTFE",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -9.991,
+    -40.2,
+    50.002,
+    10,
+    -39,
+    69.998
+   ]
+  },
+  {
+   "name": "driver_clamp",
+   "file": "driver_clamp",
+   "label": "Driver clamp",
+   "color": "#f2c14e",
+   "material": "ASA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -7.99,
+    -25,
+    41.5,
+    8,
+    -22.8,
+    78.5
+   ]
+  },
+  {
+   "name": "cable_clamp",
+   "file": "cable_clamp",
+   "label": "Cable clamp",
+   "color": "#e07a2f",
+   "material": "ASA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -15.99,
+    16,
+    44.002,
+    16,
+    33,
+    75.998
+   ]
+  },
+  {
+   "name": "head",
+   "file": "head",
+   "label": "Lamp head",
+   "color": "#3a3f47",
+   "material": "6061-T6",
+   "made": "machine then coat",
+   "bought": false,
+   "bounds": [
+    -30,
+    -83.8,
+    30.01,
+    30,
+    0,
+    89.99
+   ]
+  },
+  {
+   "name": "bezel",
+   "file": "bezel",
+   "label": "Bezel ring",
+   "color": "#4b515a",
+   "material": "6061-T6",
+   "made": "machine then coat",
+   "bought": false,
+   "bounds": [
+    -30,
+    -86.5,
+    30.01,
+    30,
+    -71,
+    89.99
+   ]
+  },
+  {
+   "name": "pill",
+   "file": "pill",
+   "label": "LED heat pill",
+   "color": "#b9bec5",
+   "material": "6061-T6",
+   "made": "machine",
+   "bought": false,
+   "bounds": [
+    -22.94,
+    -38,
+    37.052,
+    22.95,
+    -24,
+    82.948
+   ]
+  },
+  {
+   "name": "endcap",
+   "file": "endcap",
+   "label": "Head end cap",
+   "color": "#3a3f47",
+   "material": "6061-T6",
+   "made": "machine then coat",
+   "bought": false,
+   "bounds": [
+    -30,
+    -16,
+    30.01,
+    30,
+    16,
+    89.99
+   ]
+  },
+  {
+   "name": "sleeve",
+   "file": "sleeve",
+   "label": "Board sleeve",
+   "color": "#e07a2f",
+   "material": "ASA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -22.74,
+    -23.9,
+    37.252,
+    22.75,
+    -16,
+    82.396
+   ]
+  },
+  {
+   "name": "switchboard",
+   "file": "switchboard",
+   "label": "Hall switch board",
+   "color": "#1f7a4d",
+   "material": "FR4",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -7,
+    -23.9,
+    79.8,
+    7,
+    -16,
+    82.5
+   ]
+  },
+  {
+   "name": "led",
+   "file": "led",
+   "label": "SST-40 on 20 mm MCPCB",
+   "color": "#d9a441",
+   "material": "Copper",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -10,
+    -42.26,
+    50,
+    10,
+    -37.5,
+    70
+   ]
+  },
+  {
+   "name": "reflector",
+   "file": "reflector",
+   "label": "Convoy C8 reflector",
+   "color": "#dfe3e8",
+   "material": "Aluminium",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -21,
+    -71,
+    39.01,
+    21,
+    -40.2,
+    80.99
+   ]
+  },
+  {
+   "name": "glass",
+   "file": "glass",
+   "label": "Sight glass 50 x 10",
+   "color": "#9fd4e8",
+   "material": "Borosilicate glass",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -25,
+    -84.25,
+    35,
+    25,
+    -74.25,
+    85
+   ]
+  },
+  {
+   "name": "driver",
+   "file": "driver",
+   "label": "Convoy 17 mm 5 A driver",
+   "color": "#14532d",
+   "material": "FR4",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -8.5,
+    -31,
+    51.5,
+    8.5,
+    -25,
+    68.5
+   ]
+  },
+  {
+   "name": "cable",
+   "file": "cable",
+   "label": "Cable H07RN-F 2 x 1.5",
+   "color": "#1c1c1c",
+   "material": "Rubber",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -5,
+    2,
+    55.01,
+    5,
+    70,
+    64.99
+   ]
+  },
+  {
+   "name": "bend_relief",
+   "file": "bend_relief",
+   "label": "Cable bend relief",
+   "color": "#2b2f36",
+   "material": "TPU",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -8.99,
+    33,
+    51.002,
+    9,
+    58,
+    68.998
+   ]
+  },
+  {
+   "name": "bend_relief_lid",
+   "file": "bend_relief",
+   "label": "Cable bend relief",
+   "color": "#2b2f36",
+   "material": "TPU",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    129.01,
+    -8.998,
+    237,
+    147,
+    8.998,
+    262
+   ]
+  },
+  {
+   "name": "switch_collar",
+   "file": "switch_collar",
+   "label": "Switch collar",
+   "color": "#e07a2f",
+   "material": "ASA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -33,
+    -50,
+    27.55,
+    33,
+    -8,
+    99
+   ]
+  },
+  {
+   "name": "goodman",
+   "file": "goodman",
+   "label": "Goodman handle",
+   "color": "#e07a2f",
+   "material": "ASA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -52,
+    -69,
+    -20,
+    52,
+    -51,
+    99.5
+   ]
+  },
+  {
+   "name": "lens_cap",
+   "file": "lens_cap",
+   "label": "Open glass bumper",
+   "color": "#2b2f36",
+   "material": "TPU",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -32,
+    -133,
+    28.01,
+    32,
+    -117,
+    91.99
+   ]
+  },
+  {
+   "name": "relief_plug",
+   "file": "relief_plug",
+   "label": "Pressure relief plug",
+   "color": "#c0392b",
+   "material": "POM",
+   "made": "turning",
+   "bought": false,
+   "bounds": [
+    155.01,
+    -8.998,
+    171,
+    173,
+    8.998,
+    194
+   ]
+  },
+  {
+   "name": "pipe",
+   "file": "pipe",
+   "label": "PVC pipe 63 x 4.7",
+   "color": "#5b6770",
+   "material": "PVC-U",
+   "made": "saw",
+   "bought": false,
+   "bounds": [
+    118.51,
+    -31.498,
+    10,
+    181.5,
+    31.498,
+    150
+   ]
+  },
+  {
+   "name": "lid_disc",
+   "file": "lid_disc",
+   "label": "PVC lid disc 63 x 20",
+   "color": "#5b6770",
+   "material": "PVC-U",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    118.51,
+    -31.498,
+    171,
+    181.5,
+    31.498,
+    191
+   ]
+  },
+  {
+   "name": "cap_bottom",
+   "file": "cap_bottom",
+   "label": "PVC end cap 63",
+   "color": "#434c55",
+   "material": "PVC-U",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    113,
+    -37,
+    -8,
+    187,
+    37,
+    48
+   ]
+  },
+  {
+   "name": "union_a",
+   "file": "union_a",
+   "label": "PVC union 63, body half",
+   "color": "#434c55",
+   "material": "PVC-U",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    110.01,
+    -39.998,
+    112,
+    190,
+    39.998,
+    153
+   ]
+  },
+  {
+   "name": "union_b",
+   "file": "union_b",
+   "label": "PVC union 63, tail half",
+   "color": "#434c55",
+   "material": "PVC-U",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    111.01,
+    -38.998,
+    153,
+    189,
+    38.998,
+    211
+   ]
+  },
+  {
+   "name": "union_nut",
+   "file": "union_nut",
+   "label": "PVC union nut",
+   "color": "#c2410c",
+   "material": "PVC-U",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    100,
+    -49.99,
+    139,
+    200,
+    49.99,
+    169
+   ]
+  },
+  {
+   "name": "oring_union",
+   "file": "oring_union",
+   "label": "Union face O-ring",
+   "color": "#111111",
+   "material": "NBR 70",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    118,
+    -31.99,
+    153,
+    182,
+    31.99,
+    154.5
+   ]
+  },
+  {
+   "name": "cable_tube",
+   "file": "cable_tube",
+   "label": "PVC pipe 25 x 1.9, potting tube",
+   "color": "#5b6770",
+   "material": "PVC-U",
+   "made": "saw",
+   "bought": false,
+   "bounds": [
+    125.51,
+    -12.498,
+    184,
+    150.5,
+    12.498,
+    224
+   ]
+  },
+  {
+   "name": "cable_clamp_lid",
+   "file": "cable_clamp_lid",
+   "label": "Cable clamp, lid",
+   "color": "#e07a2f",
+   "material": "ASA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    122.5,
+    -15.5,
+    212,
+    153.5,
+    21.5,
+    237
+   ]
+  },
+  {
+   "name": "holder_low",
+   "file": "holder_low",
+   "label": "Cell holder, lower",
+   "color": "#e07a2f",
+   "material": "ASA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    123.41,
+    -26.598,
+    10,
+    176.6,
+    26.482,
+    16
+   ]
+  },
+  {
+   "name": "holder_up",
+   "file": "holder_up",
+   "label": "Cell holder, upper",
+   "color": "#e07a2f",
+   "material": "ASA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    123.41,
+    -26.598,
+    78.45,
+    176.6,
+    26.482,
+    84.45
+   ]
+  },
+  {
+   "name": "pcm",
+   "file": "pcm",
+   "label": "1S protection board",
+   "color": "#1f7a4d",
+   "material": "FR4",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    147,
+    22.3,
+    16,
+    153,
+    23.5,
+    78
+   ]
+  },
+  {
+   "name": "saddle",
+   "file": "saddle",
+   "label": "Canister belt mount",
+   "color": "#e07a2f",
+   "material": "ASA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    109.5,
+    -45.5,
+    -11,
+    190.5,
+    35.555,
+    51
+   ]
+  },
+  {
+   "name": "pcm_carrier",
+   "file": "pcm_carrier",
+   "label": "Protection board carrier",
+   "color": "#e07a2f",
+   "material": "ASA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    145.5,
+    20.4,
+    16,
+    154.5,
+    23.6,
+    78.45
+   ]
+  },
+  {
+   "name": "tie_rod",
+   "file": "tie_rod",
+   "label": "Nylon rod M3",
+   "color": "#f1f1ea",
+   "material": "Nylon PA12",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    148.56,
+    -1.448,
+    10,
+    151.45,
+    1.448,
+    88
+   ]
+  },
+  {
+   "name": "fuse_board",
+   "file": "fuse_board",
+   "label": "Fuse board",
+   "color": "#1f7a4d",
+   "material": "FR4",
+   "made": "PCB etching then drill",
+   "bought": false,
+   "bounds": [
+    126.01,
+    -23.998,
+    84.45,
+    174,
+    23.869,
+    88.75
+   ]
+  },
+  {
+   "name": "main_fuse",
+   "file": "main_fuse",
+   "label": "Main fuse 5 x 20 ceramic, T8A",
+   "color": "#e9ecef",
+   "material": "Alumina",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    140,
+    -5.093,
+    88.252,
+    160,
+    0.1,
+    93.448
+   ]
+  },
+  {
+   "name": "spacer",
+   "file": "spacer",
+   "label": "Pack spacer ring",
+   "color": "#e07a2f",
+   "material": "ASA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    123.51,
+    -26.498,
+    86.05,
+    176.5,
+    26.382,
+    162
+   ]
+  },
+  {
+   "name": "foam",
+   "file": "foam",
+   "label": "Foam pad, compressed",
+   "color": "#555a66",
+   "material": "Foam",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    123.51,
+    -26.498,
+    162,
+    176.5,
+    26.498,
+    171
+   ]
+  },
+  {
+   "name": "oring_glass",
+   "file": "oring_glass",
+   "label": "O-ring 42 x 2",
+   "color": "#111111",
+   "material": "NBR 70",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -23.04,
+    -74.25,
+    36.952,
+    23.05,
+    -72.75,
+    83.048
+   ]
+  },
+  {
+   "name": "oring_cap_1",
+   "file": "oring_cap",
+   "label": "O-ring 40 x 3",
+   "color": "#111111",
+   "material": "NBR 70",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -22.99,
+    -6.5,
+    37.002,
+    23,
+    -3.5,
+    82.998
+   ]
+  },
+  {
+   "name": "oring_cap_2",
+   "file": "oring_cap",
+   "label": "O-ring 40 x 3",
+   "color": "#111111",
+   "material": "NBR 70",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -22.99,
+    -13,
+    37.002,
+    23,
+    -10,
+    82.998
+   ]
+  },
+  {
+   "name": "oring_plug",
+   "file": "oring_plug",
+   "label": "O-ring 9 x 2",
+   "color": "#111111",
+   "material": "NBR 70",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    158.006,
+    -5.999,
+    186.3,
+    170,
+    5.999,
+    188.3
+   ]
+  },
+  {
+   "name": "gasket_glass",
+   "file": "gasket_glass",
+   "label": "Glass front gasket 50/46 x 1",
+   "color": "#c2410c",
+   "material": "TPU",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -25,
+    -85,
+    35,
+    25,
+    -84.25,
+    85
+   ]
+  },
+  {
+   "name": "potting_cap",
+   "file": "potting_cap",
+   "label": "PU potting, head",
+   "color": "#8b6f47",
+   "material": "Polyurethane",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -8.85,
+    2,
+    51.15,
+    8.85,
+    16,
+    68.85
+   ]
+  },
+  {
+   "name": "potting_lid",
+   "file": "potting_lid",
+   "label": "PU potting, lid",
+   "color": "#8b6f47",
+   "material": "Polyurethane",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    127.41,
+    -10.598,
+    188,
+    148.6,
+    10.598,
+    224
+   ]
+  },
+  {
+   "name": "cable_lid",
+   "file": "cable_lid",
+   "label": "Cable at the lid",
+   "color": "#1c1c1c",
+   "material": "Rubber",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    133,
+    -4.99,
+    184,
+    143,
+    4.99,
+    270
+   ]
+  },
+  {
+   "name": "screw_cap_1",
+   "file": "screw_m3x16",
+   "label": "Screw M3 x 16 A4",
+   "color": "#aeb4bc",
+   "material": "Stainless steel 316",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -2.743,
+    -8,
+    83.752,
+    2.75,
+    11,
+    89.248
+   ]
+  },
+  {
+   "name": "screw_cap_2",
+   "file": "screw_m3x16",
+   "label": "Screw M3 x 16 A4",
+   "color": "#aeb4bc",
+   "material": "Stainless steel 316",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -25.693,
+    -8,
+    44.002,
+    -20.2,
+    11,
+    49.498
+   ]
+  },
+  {
+   "name": "screw_cap_3",
+   "file": "screw_m3x16",
+   "label": "Screw M3 x 16 A4",
+   "color": "#aeb4bc",
+   "material": "Stainless steel 316",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    20.207,
+    -8,
+    44.002,
+    25.7,
+    11,
+    49.498
+   ]
+  },
+  {
+   "name": "clamp_bolt",
+   "file": "screw_m4x20",
+   "label": "Screw M4 x 20 A4",
+   "color": "#aeb4bc",
+   "material": "Stainless steel 316",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -12.25,
+    -63.491,
+    92.502,
+    11.75,
+    -56.5,
+    99.498
+   ]
+  },
+  {
+   "name": "clamp_nut",
+   "file": "nut_m4",
+   "label": "Nut M4 A4",
+   "color": "#aeb4bc",
+   "material": "Stainless steel 316",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -10.95,
+    -64.04,
+    92.5,
+    -7.75,
+    -55.96,
+    99.5
+   ]
+  },
+  {
+   "name": "cell_1",
+   "file": "cell",
+   "label": "Molicel P50B",
+   "color": "#2e8b57",
+   "material": "Li-ion cell",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    139.235,
+    -23.773,
+    12,
+    160.775,
+    -2.227,
+    82.15
+   ]
+  },
+  {
+   "name": "cell_2",
+   "file": "cell",
+   "label": "Molicel P50B",
+   "color": "#2e8b57",
+   "material": "Li-ion cell",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    150.493,
+    -4.273,
+    12,
+    172.033,
+    17.273,
+    82.15
+   ]
+  },
+  {
+   "name": "cell_3",
+   "file": "cell",
+   "label": "Molicel P50B",
+   "color": "#2e8b57",
+   "material": "Li-ion cell",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    127.977,
+    -4.273,
+    12,
+    149.517,
+    17.273,
+    82.15
+   ]
+  },
+  {
+   "name": "slider",
+   "file": "slider",
+   "label": "Magnet slider",
+   "color": "#f2c14e",
+   "material": "ASA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -6.2,
+    -46,
+    91.25,
+    6.2,
+    -34,
+    101.25
+   ]
+  },
+  {
+   "name": "magnet",
+   "file": "magnet",
+   "label": "Magnet N42 6 x 3",
+   "color": "#c0c4cc",
+   "material": "NdFeB",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -2.997,
+    -42.999,
+    91.3,
+    3,
+    -37.001,
+    94.3
+   ]
+  },
+  {
+   "name": "lock_pin",
+   "file": "lock_pin",
+   "label": "Lockout pin",
+   "color": "#c0392b",
+   "material": "ASA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -14,
+    -35,
+    91,
+    9,
+    -29,
+    101
+   ]
+  },
+  {
+   "name": "grommet_1",
+   "file": "grommet",
+   "label": "LED lead sleeve",
+   "color": "#f4f4f0",
+   "material": "PTFE",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    11.3,
+    -38,
+    58.305,
+    14.7,
+    -24,
+    61.695
+   ]
+  },
+  {
+   "name": "grommet_2",
+   "file": "grommet",
+   "label": "LED lead sleeve",
+   "color": "#f4f4f0",
+   "material": "PTFE",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -14.7,
+    -38,
+    58.305,
+    -11.3,
+    -24,
+    61.695
+   ]
+  },
+  {
+   "name": "insulator_1",
+   "file": "insulator",
+   "label": "Insulator ring, positive end",
+   "color": "#7d8c5a",
+   "material": "Fish paper",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    139.2,
+    -23.79,
+    82.15,
+    160.8,
+    -2.21,
+    82.45
+   ]
+  },
+  {
+   "name": "insulator_2",
+   "file": "insulator",
+   "label": "Insulator ring, positive end",
+   "color": "#7d8c5a",
+   "material": "Fish paper",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    150.458,
+    -4.29,
+    82.15,
+    172.058,
+    17.29,
+    82.45
+   ]
+  },
+  {
+   "name": "insulator_3",
+   "file": "insulator",
+   "label": "Insulator ring, positive end",
+   "color": "#7d8c5a",
+   "material": "Fish paper",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    127.942,
+    -4.29,
+    82.15,
+    149.542,
+    17.29,
+    82.45
+   ]
+  },
+  {
+   "name": "tie_nut_1",
+   "file": "tie_nut",
+   "label": "Nylon nut M3",
+   "color": "#f1f1ea",
+   "material": "Nylon PA12",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    147,
+    -3,
+    10.1,
+    153,
+    3,
+    11.9
+   ]
+  },
+  {
+   "name": "tie_nut_2",
+   "file": "tie_nut",
+   "label": "Nylon nut M3",
+   "color": "#f1f1ea",
+   "material": "Nylon PA12",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    147,
+    -3,
+    86.05,
+    153,
+    3,
+    87.85
+   ]
+  },
+  {
+   "name": "screw_clamp_head_1",
+   "file": "screw_m3x10",
+   "label": "Screw M3 x 10 A4",
+   "color": "#aeb4bc",
+   "material": "Stainless steel 316",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    9.755,
+    11,
+    57.251,
+    15.25,
+    24,
+    62.749
+   ]
+  },
+  {
+   "name": "screw_clamp_head_2",
+   "file": "screw_m3x10",
+   "label": "Screw M3 x 10 A4",
+   "color": "#aeb4bc",
+   "material": "Stainless steel 316",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -15.245,
+    11,
+    57.251,
+    -9.75,
+    24,
+    62.749
+   ]
+  },
+  {
+   "name": "screw_driver_1",
+   "file": "screw_m3x6",
+   "label": "Screw M3 x 6 A4",
+   "color": "#aeb4bc",
+   "material": "Stainless steel 316",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -2.746,
+    -28.8,
+    73.251,
+    2.75,
+    -19.8,
+    78.749
+   ]
+  },
+  {
+   "name": "screw_driver_2",
+   "file": "screw_m3x6",
+   "label": "Screw M3 x 6 A4",
+   "color": "#aeb4bc",
+   "material": "Stainless steel 316",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    -2.746,
+    -28.8,
+    41.251,
+    2.75,
+    -19.8,
+    46.749
+   ]
+  }
+ ],
+ "params": {},
+ "joints": [],
+ "build": {
+  "title": "Build it",
+  "about": "Lag delene og sett sammen lykten",
+  "before": [
+   {
+    "title": "Mål de kjøpte delene",
+    "note": "Noen mål i modellen er fra datablad, andre er antatt. Mål de ekte delene før du kapper, dreier eller printer noe."
+   }
+  ],
+  "making": [
+   {
+    "bodies": [
+     "head"
+    ],
+    "steps": [
+     {
+      "title": "Drei lyktehodet",
+      "note": "Av 60 mm rundstang i 6061. Utvendig form, boringer, glassete og O-ringspor.",
+      "by": "turn",
+      "from": "+z"
+     },
+     {
+      "title": "Bor skruehullene",
+      "note": "Tre hull for M3 bak, utenfor O-ringene.",
+      "by": "drill",
+      "from": "-z"
+     },
+     {
+      "title": "Skjær gjengene",
+      "note": "M56 × 1,5 til frontringen og tre M3 bak.",
+      "by": "thread"
+     },
+     {
+      "title": "Anodiser hodet",
+      "by": "coat",
+      "with": "dip"
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "pill"
+    ],
+    "steps": [
+     {
+      "title": "Drei varmeblokken",
+      "note": "Skal ligge tett mot hodet, siden varmen går ut den veien.",
+      "by": "turn",
+      "from": "+z"
+     },
+     {
+      "title": "Bor hull for ledninger og skruer",
+      "by": "drill"
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "pipe"
+    ],
+    "steps": [
+     {
+      "title": "Kapp PVC-røret",
+      "note": "Trykkrør 63 × 4,7 mm, 140 mm langt. Rett kutt er viktig for limflaten.",
+      "by": "saw",
+      "with": "hand"
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "lid_disc"
+    ],
+    "steps": [
+     {
+      "title": "Kapp lokkskiven",
+      "note": "En 20 mm tykk skive av PVC-rundstang.",
+      "by": "saw",
+      "with": "band"
+     },
+     {
+      "title": "Bor lokkskiven",
+      "note": "Ett hull til kabelrøret og ett til avlastningspluggen.",
+      "by": "drill"
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "driver_clamp",
+     "cable_clamp",
+     "sleeve",
+     "bend_relief",
+     "switch_collar",
+     "goodman",
+     "lens_cap",
+     "cable_clamp_lid",
+     "holder_low",
+     "holder_up",
+     "saddle",
+     "pcm_carrier",
+     "spacer",
+     "gasket_glass",
+     "slider",
+     "lock_pin"
+    ],
+    "steps": [
+     {
+      "title": "3D-print delene",
+      "note": "16 ulike deler. Materialet står under Deler.",
+      "by": "print"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "title": "Legg LED-kortet på blokken",
+    "note": "Tynt lag varmepasta under kortet.",
+    "moves": [
+     {
+      "up": "-y",
+      "on": [
+       "pill"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "led"
+      ],
+      "on": [
+       "pill"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "led_gasket"
+      ],
+      "on": [
+       "led"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru fast driveren",
+    "note": "Klemmen holder driveren mot blokken. Ledningene til LED-en går gjennom hylsene.",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "grommet_1",
+       "grommet_2"
+      ],
+      "on": [
+       "pill"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "driver"
+      ],
+      "on": [
+       "pill"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "driver_clamp"
+      ],
+      "on": [
+       "driver"
+      ]
+     },
+     {
+      "from": "+y",
+      "by": "screw",
+      "add": [
+       "screw_driver_1",
+       "screw_driver_2"
+      ],
+      "on": [
+       "driver_clamp"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Legg reflektoren i hodet",
+    "note": "Den går inn bakfra, for glassleppen foran er trangere enn reflektoren. Ikke ta på den blanke flaten.",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "reflector"
+      ],
+      "on": [
+       "head"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skyv varmeblokken inn i hodet",
+    "note": "Den går inn bakfra til den stopper mot skulderen.",
+    "moves": [
+     {
+      "from": "+y",
+      "by": "press",
+      "add": [
+       "pill"
+      ],
+      "on": [
+       "head"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett inn bryterkortet",
+    "note": "Hall-sensoren skal peke mot toppen av hodet.",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "sleeve"
+      ],
+      "on": [
+       "head"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "switchboard"
+      ],
+      "on": [
+       "sleeve"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Legg i O-ring og glass",
+    "note": "Sjekk at O-ringen er ren, fettet og ligger i sporet hele veien rundt.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "oring_glass"
+      ],
+      "on": [
+       "head"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "washer_glass"
+      ],
+      "on": [
+       "head"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "glass"
+      ],
+      "on": [
+       "washer_glass"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "gasket_glass"
+      ],
+      "on": [
+       "glass"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru på frontringen",
+    "moves": [
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "bezel"
+      ],
+      "on": [
+       "head"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Støp kabelen i endelokket",
+    "note": "Primer på kabelen først. La støpen herde helt.",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "cable"
+      ],
+      "on": [
+       "endcap"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "potting_cap"
+      ],
+      "on": [
+       "endcap"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Fest kabelklemmen",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "cable_clamp"
+      ],
+      "on": [
+       "endcap"
+      ]
+     },
+     {
+      "from": "+y",
+      "by": "screw",
+      "add": [
+       "screw_clamp_head_1",
+       "screw_clamp_head_2"
+      ],
+      "on": [
+       "cable_clamp"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "bend_relief"
+      ],
+      "on": [
+       "cable_clamp"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett O-ringene på endelokket",
+    "note": "To O-ringer 40 × 3 mm, med litt silikonfett.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "oring_cap_1"
+      ],
+      "on": [
+       "endcap"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "oring_cap_2"
+      ],
+      "on": [
+       "endcap"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Lukk hodet",
+    "note": "Trekk de tre skruene jevnt.",
+    "moves": [
+     {
+      "from": "+y",
+      "by": "press",
+      "add": [
+       "endcap"
+      ],
+      "on": [
+       "head"
+      ]
+     },
+     {
+      "from": "+y",
+      "by": "screw",
+      "add": [
+       "screw_cap_1",
+       "screw_cap_2",
+       "screw_cap_3"
+      ],
+      "on": [
+       "endcap"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Tre på bryterkragen",
+    "note": "Magneten i skyveren styrer hall-bryteren. Låsepinnen hindrer at lyset slås på ved et uhell.",
+    "moves": [
+     {
+      "from": "-y",
+      "by": "snap",
+      "add": [
+       "switch_collar"
+      ],
+      "on": [
+       "head"
+      ]
+     },
+     {
+      "from": "-z",
+      "add": [
+       "magnet"
+      ],
+      "on": [
+       "slider"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "slider"
+      ],
+      "on": [
+       "switch_collar"
+      ]
+     },
+     {
+      "from": "-x",
+      "add": [
+       "lock_pin"
+      ],
+      "on": [
+       "switch_collar"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Klem fast håndtaket",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "goodman"
+      ],
+      "on": [
+       "head"
+      ]
+     },
+     {
+      "from": "-x",
+      "add": [
+       "clamp_nut"
+      ],
+      "on": [
+       "goodman"
+      ]
+     },
+     {
+      "from": "+x",
+      "by": "screw",
+      "add": [
+       "clamp_bolt"
+      ],
+      "on": [
+       "goodman"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett på støtringen",
+    "note": "Den er tegnet litt foran hodet i modellen.",
+    "moves": [
+     {
+      "from": "-y",
+      "by": "press",
+      "add": [
+       "lens_cap"
+      ],
+      "on": [
+       "bezel"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Lim nedre kanisterhalvdel",
+    "note": "Rens begge flatene før liming, og følg herdetiden til limet.",
+    "moves": [
+     {
+      "from": "+z",
+      "by": "press",
+      "glue": true,
+      "add": [
+       "pipe"
+      ],
+      "on": [
+       "cap_bottom"
+      ]
+     },
+     {
+      "from": "+z",
+      "by": "press",
+      "glue": true,
+      "add": [
+       "union_a"
+      ],
+      "on": [
+       "pipe"
+      ]
+     },
+     {
+      "up": "+z",
+      "on": [
+       "cap_bottom"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Lim lokkskiven i unionen",
+    "note": "Skiven hviler på skulderen inne i unionens løse halvdel.",
+    "moves": [
+     {
+      "from": "+z",
+      "by": "press",
+      "glue": true,
+      "add": [
+       "lid_disc"
+      ],
+      "on": [
+       "union_b"
+      ]
+     },
+     {
+      "from": "+z",
+      "by": "press",
+      "glue": true,
+      "add": [
+       "cable_tube"
+      ],
+      "on": [
+       "lid_disc"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Tre på unionsmutteren",
+    "moves": [
+     {
+      "from": "-z",
+      "add": [
+       "union_nut"
+      ],
+      "on": [
+       "union_b"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Støp kabelen i lokket",
+    "note": "Samme støpemasse og primer som i hodet.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "cable_lid"
+      ],
+      "on": [
+       "cable_tube"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "potting_lid"
+      ],
+      "on": [
+       "cable_tube"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "cable_clamp_lid"
+      ],
+      "on": [
+       "cable_tube"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "bend_relief_lid"
+      ],
+      "on": [
+       "cable_clamp_lid"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett inn avlastningspluggen",
+    "note": "Pluggen er ment å slippe ut trykk innenfra.",
+    "moves": [
+     {
+      "from": "-z",
+      "add": [
+       "oring_plug"
+      ],
+      "on": [
+       "relief_plug"
+      ]
+     },
+     {
+      "from": "+z",
+      "by": "press",
+      "add": [
+       "relief_plug"
+      ],
+      "on": [
+       "lid_disc"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett cellene i holderen",
+    "note": "Tre 21700-celler i parallell. Sjekk at alle har samme spenning før de kobles, og la noen som kan litiumbatterier kontrollere pakken.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "tie_rod"
+      ],
+      "on": [
+       "holder_low"
+      ]
+     },
+     {
+      "from": "-z",
+      "by": "screw",
+      "add": [
+       "tie_nut_1"
+      ],
+      "on": [
+       "tie_rod"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "cell_1",
+       "cell_2",
+       "cell_3"
+      ],
+      "on": [
+       "holder_low"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "insulator_1",
+       "insulator_2",
+       "insulator_3"
+      ],
+      "on": [
+       "cell_1"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett på toppen av pakken",
+    "note": "Én sikring per celle, og en hovedsikring på 8 A.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "pcm_carrier"
+      ],
+      "on": [
+       "holder_low"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "pcm"
+      ],
+      "on": [
+       "pcm_carrier"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "holder_up"
+      ],
+      "on": [
+       "cell_1"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "fuse_board"
+      ],
+      "on": [
+       "holder_up"
+      ]
+     },
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "tie_nut_2"
+      ],
+      "on": [
+       "tie_rod"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "main_fuse"
+      ],
+      "on": [
+       "fuse_board"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Senk pakken i kanisteren",
+    "note": "Skumputen holder pakken på plass.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "holder_low"
+      ],
+      "on": [
+       "pipe"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "spacer"
+      ],
+      "on": [
+       "holder_up"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "foam"
+      ],
+      "on": [
+       "spacer"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Steng kanisteren",
+    "note": "O-ringen i unionen er tetningen. Den skal være ren og hel.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "oring_union"
+      ],
+      "on": [
+       "union_a"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "union_b"
+      ],
+      "on": [
+       "union_a"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Klips på beltefestet",
+    "moves": [
+     {
+      "from": "-y",
+      "by": "snap",
+      "add": [
+       "saddle"
+      ],
+      "on": [
+       "cap_bottom"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Kabelen binder delene sammen",
+    "note": "Lyktehodet og kanisteren henger sammen med kabelen, som ikke er tegnet i full lengde. Ikke bruk lykten til dykking: den er ikke trykktestet.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "cap_bottom"
+      ],
+      "on": [
+       "cable"
+      ]
+     }
+    ]
+   }
+  ],
+  "buy": [
+   {
+    "count": 1,
+    "name": "Silikonfett til O-ringer"
+   },
+   {
+    "name": "Varmepasta",
+    "note": "Mellom LED-kort og varmeblokk"
+   },
+   {
+    "name": "PVC-lim og rens",
+    "note": "Til trykkrør av PVC-U"
+   },
+   {
+    "name": "Polyuretan støpemasse med primer",
+    "note": "Til kabelinnstøpingen i begge ender"
+   }
+  ],
+  "tools": [
+   {
+    "name": "Dreiebenk"
+   },
+   {
+    "name": "Søylebor"
+   },
+   {
+    "name": "3D-printer"
+   },
+   {
+    "name": "Finsag med gjærkasse"
+   },
+   {
+    "name": "Loddebolt"
+   },
+   {
+    "name": "Umbrakonøkler til M3 og M4"
+   },
+   {
+    "name": "M3 gjengetapp"
+   }
+  ]
+ },
+ "try": {
+  "title": "Try it",
+  "about": "Trekk låsepinnen og slå på. Lys tegnet i luft, ikke i vann.",
+  "result": "illustrated",
+  "camera": {
+   "from": [
+    65,
+    18
+   ],
+   "at": [
+    40,
+    -150,
+    90
+   ],
+   "span": 900
+  },
+  "let": {},
+  "lights": {
+   "lamp": {
+    "on": "glass",
+    "lm": 0,
+    "kelvin": 6000,
+    "toward": [
+     0,
+     0,
+     1
+    ],
+    "beam": 10
+   }
+  },
+  "electronics": {
+   "sensors": {
+    "pin": {
+     "track": "lock_pin",
+     "from": [
+      "design",
+      -1,
+      -32,
+      96
+     ]
+    },
+    "btn": {
+     "touch": "slider"
+    }
+   },
+   "loop": {
+    "on": "if(pin > 25, mod(on + rose(btn > 0.05), 2), 0)"
+   },
+   "outputs": [
+    {
+     "light": "lamp",
+     "when": "on",
+     "lm": 1800
+    }
+   ]
+  },
+  "props": {},
+  "sliders": [],
+  "scenes": [
+   {
+    "title": "Slå på",
+    "let": {},
+    "lights": {},
+    "electronics": null,
+    "props": {},
+    "sliders": [],
+    "steps": [
+     {
+      "t": 0.6,
+      "button": "Trekk låsepinnen",
+      "for": 1.2,
+      "carry": "lock_pin",
+      "bodies": [
+       "lock_pin"
+      ],
+      "to": [
+       -90,
+       -60,
+       8
+      ]
+     },
+     {
+      "t": 3,
+      "button": "Trykk på bryteren",
+      "for": 0.5,
+      "push": "slider",
+      "bodies": [
+       "slider"
+      ],
+      "force": [
+       0,
+       0,
+       "2 N"
+      ]
+     }
+    ]
+   }
+  ],
+  "omitted": [
+   "måleravlesninger"
+  ]
+ }
+}

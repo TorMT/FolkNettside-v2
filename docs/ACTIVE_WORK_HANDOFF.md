@@ -51,6 +51,7 @@ Continue finishing **all existing V2 capabilities**, incrementally. **One indepe
 
 | ID | Priority | Area / acceptance criterion | Status as of 2026-10-24 | External blocker |
 | --- | --- | --- | --- | --- |
+| 2026-12-22 | Build it og Try it fra Claude | Claude | feat/claude-3d-builds | `scripts/import_3d_build.mjs` flytter Claudes 3D Builds-faner til `assets/builds/<slug>/`, spilt av `src/builds/`. Oppskrift i docs/CLAUDE_3D_BUILDS.md. Første modell: dykkelykt. Testet i Chromium 320, 390 og 1200 px, ikke på fysisk telefon. Neste: DPV, når designet har Build it eller Try it. |
 | 2026-12-22 | Siving-Mon: Dragvoll bygget om (glassgater, nummererte bygg, idrettssenter, Dragvoll gård), 40×64 ruter | Claude | feat/siving-mon-dragvoll | Ny js/dragvoll.js (lastes etter v15.js); flytter alle NPC-er/dører og lagringer som står i vegg. Stablet på PR #299. |
 | 2026-12-22 | Siving-Mon: infostripe under kartet på mobil (sted, neste mål, laget) og meldinger som ikke dekker telefonen | Claude | feat/siving-mon-mobil-hud | Ny js/hud.js. Kun mobil stående. Testet i Chromium 390×780 og 360×640, ikke på fysisk telefon. |
 | 2026-12-22 | Siving-Mon: liv i prøvesalene | Claude | feat/siving-mon-puslerom | js/room-life.js: temaanimasjoner i alle åtte salene og konfetti når en gåte løses. Gåtemekanikken er uendret. Neste: eventuelt nye gåteelementer etter tilbakemelding. |
