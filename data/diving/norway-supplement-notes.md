@@ -15,3 +15,9 @@
 - Søndre Missingen og Bøla har avrundet posisjon fordi de er vernede vrak.
 - Naturdykk fra Dykkepedia har nå dybde fra feltet `dybde`. For vrak betyr det feltet skipets dybde, og er derfor ikke brukt.
 - Rettet: Herøy og Olaf Kyrre har samme posisjon fordi vrakene ligger delvis oppå hverandre, ikke fordi kilden tar feil.
+
+## Stavanger Dykkerklubbs kart, 22. desember 2026
+
+- Kilde: https://stavangerdykk.no/kart/ (174 punkter). Bare navn, posisjon, vanskelighetsgrad og dybde er brukt.
+- 136 lagt inn, 27 fantes fra før, 11 utelatt: grove eller usikre posisjoner, navn som ikke er et sted, en dublett og noen krigsvrak.
+- Steder uten opplysning om landdykk eller båt har tom adkomst.
