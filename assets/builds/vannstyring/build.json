@@ -1,6 +1,7 @@
 {
  "v": 1,
  "slug": "vannstyring",
+ "project": "vanningsanlegg",
  "title": "Vannstyring – Sandalen Gård",
  "imported": "2026-12-22",
  "sourceVersion": "1797960247-488a",
@@ -1196,7 +1197,7 @@
      "point": [
       1319.99897,
       -185.00685,
-      -0.00002
+      -2e-05
      ],
      "turn": 1,
      "slide": 0
@@ -1210,7 +1211,7 @@
      "point": [
       1319.99993,
       -185.00144,
-      0.00007
+      7e-05
      ],
      "turn": 1,
      "slide": 0

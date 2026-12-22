@@ -20,7 +20,7 @@ import {sectionalAreaCurve,sacCSV} from "./hydro/sac-curve.js";
 import {sacCurvePanelHTML} from "./engineering/sac-panel.js";
 import {combinePointWeights,pointWeightsFromLines} from "./hydro/point-loads.js";
 import {areaLoadsFromLines,combineHullLoading} from "./hydro/hull-loading.js";
-import {renderProjectCard,renderProjectDetail} from "./components/project-card.js";
+import {findProject,renderProjectCard,renderProjectDetail} from "./components/project-card.js";
 import {bindProjectImageFallback} from "./components/project-image-fallback.js";
 import {buildSearchIndex} from "./search/search-index.js";
 import {createSearchController} from "./components/search-dialog.js";
@@ -486,8 +486,9 @@ function portfolioPage(){
 }
 
 function projectPage(slug){
-  const project=projects.find(item=>item.slug===slug);
+  const project=findProject(projects,slug);
   if(!project)return notFoundPage("Project was not found.");
+  if(project.slug!==slug)history.replaceState(null,"","#/projects/"+encodeURIComponent(project.slug));
   document.documentElement.dataset.lens="portfolio";
   app.innerHTML=top("portfolio")+renderProjectDetail(project)+'<div class="preview-badge">Physical + digital engineering portfolio</div>';
   bindNav();

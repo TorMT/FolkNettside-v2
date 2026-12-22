@@ -53,9 +53,33 @@ export function projectTypeLabel(type){
   })[type] || type;
 }
 
+/** The project a link points to. A merged project keeps its old names in `aliases`, so earlier links still work. */
+export function findProject(projects,slug){
+  return projects.find(item=>item.slug===slug)||projects.find(item=>(item.aliases||[]).includes(slug));
+}
+
+/** 3D models of a project, in the groups and order they are listed. Only build pages in this repository are linked. */
+function renderModels(models){
+  const groups=new Map();
+  for(const item of models||[]){
+    const href=projectLocalFileURL(item?.url);
+    if(!href)continue;
+    const name=item.group||"3D-modeller",image=projectImageURL(item.image);
+    if(!groups.has(name))groups.set(name,[]);
+    groups.get(name).push(`<a class="project-build" href="${esc(href)}">
+        ${image?`<img src="${esc(image)}" alt="${esc(item.alt||item.title)}" loading="lazy" decoding="async">`:""}
+        <span class="project-build-copy"><strong>${esc(item.title)}</strong><span>${esc(item.text||"")}</span>
+          ${(item.facts||[]).map(fact=>`<small>${esc(fact)}</small>`).join("")}<b>Bygg og prøv i 3D →</b></span>
+      </a>`);
+  }
+  return [...groups].map(([name,items])=>`<section class="project-builds" aria-label="${esc(name)}">
+      <h2>${esc(name)}</h2><div class="project-builds-grid">${items.join("")}</div>
+    </section>`).join("");
+}
+
 export function renderProjectCard(project){
   const image=projectImageURL(project.coverImage||project.gallery?.[0]?.src);
-  const alt=project.gallery?.[0]?.alt||project.title+" project image";
+  const alt=project.coverAlt||project.gallery?.[0]?.alt||project.title+" project image";
   return `<a class="project-row project-row-link${project.current===true?" project-row-current":""}" data-project="${esc(project.slug)}"
       href="${esc(projectRoute(project.slug))}" aria-label="Åpne prosjekt: ${esc(project.title)}">
     <div class="project-art project-art-${esc(project.type)}">
@@ -149,6 +173,7 @@ export function renderProjectDetail(project){
         <div><span>Materials</span><strong>${esc((project.materials||[]).join(", ")||"—")}</strong></div>
       </aside>
     </header>
+    ${renderModels(project.models)}
     ${gallery?`<section class="project-gallery" aria-label="Bilder fra prosjektet">
        <h2>Prosjektbilder</h2><div class="project-gallery-grid">${gallery}</div>
        ${(project.gallery||[]).some(item=>/^https:/.test(item?.src||""))?'<p class="muted">Originalbilder fra Engineering Portfolio på NTNU.</p>':""}
