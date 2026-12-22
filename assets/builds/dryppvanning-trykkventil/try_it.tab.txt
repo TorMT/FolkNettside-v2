@@ -1,0 +1,670 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "web": true,
+ "format": "2.118",
+ "result": "illustrated",
+ "about": "Utskrevet til venstre, kjøpt til høyre",
+ "camera": {
+  "from": [
+   -6,
+   9
+  ],
+  "at": [
+   45,
+   0,
+   -50
+  ],
+  "span": 660
+ },
+ "props": {
+  "stake": {
+   "shapes": [
+    {
+     "cylinder": [
+      8,
+      185
+     ],
+     "at": [
+      34,
+      0,
+      92.5
+     ],
+     "color": "#d8d4c4"
+    }
+   ],
+   "at": [
+    0,
+    0,
+    -150
+   ]
+  },
+  "hose": {
+   "shapes": [
+    {
+     "tube": [
+      [
+       -33,
+       0,
+       138
+      ],
+      [
+       -90,
+       0,
+       138
+      ],
+      [
+       -350,
+       0,
+       139
+      ],
+      [
+       -1200,
+       0,
+       165
+      ]
+     ],
+     "d": "main.hose_id + 2.9",
+     "color": "#5a5f5c"
+    },
+    {
+     "cylinder": [
+      "main.hose_id + 5.4",
+      8
+     ],
+     "at": [
+      -43,
+      0,
+      138
+     ],
+     "turn": [
+      0,
+      90,
+      0
+     ],
+     "color": "#c4c8cc",
+     "finish": "metal"
+    }
+   ],
+   "at": [
+    0,
+    0,
+    -150
+   ]
+  },
+  "d1": {
+   "at": [
+    -178,
+    0,
+    -20
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      14,
+      14
+     ],
+     "color": "#c0392b"
+    }
+   ]
+  },
+  "d2": {
+   "at": [
+    -262,
+    0,
+    -20
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      14,
+      14
+     ],
+     "color": "#c0392b"
+    }
+   ]
+  },
+  "tub": {
+   "at": [
+    -62,
+    0,
+    -150
+   ],
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       78,
+       0
+      ],
+      [
+       88,
+       62
+      ]
+     ],
+     "wall": 2
+    }
+   ]
+  },
+  "stake2": {
+   "shapes": [
+    {
+     "cylinder": [
+      8,
+      185
+     ],
+     "at": [
+      95,
+      21,
+      92.5
+     ],
+     "color": "#d8d4c4"
+    }
+   ],
+   "at": [
+    0,
+    0,
+    -150
+   ]
+  },
+  "hose2": {
+   "shapes": [
+    {
+     "tube": [
+      [
+       129,
+       0,
+       138
+      ],
+      [
+       190,
+       0,
+       138
+      ],
+      [
+       450,
+       0,
+       139
+      ],
+      [
+       1300,
+       0,
+       165
+      ]
+     ],
+     "d": "main.hose_id + 2.9",
+     "color": "#5a5f5c"
+    },
+    {
+     "cylinder": [
+      "main.hose_id + 5.4",
+      8
+     ],
+     "at": [
+      139,
+      0,
+      138
+     ],
+     "turn": [
+      0,
+      90,
+      0
+     ],
+     "color": "#c4c8cc",
+     "finish": "metal"
+    }
+   ],
+   "at": [
+    0,
+    0,
+    -150
+   ]
+  },
+  "d3": {
+   "at": [
+    273,
+    0,
+    -20
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      14,
+      14
+     ],
+     "color": "#c0392b"
+    }
+   ]
+  },
+  "d4": {
+   "at": [
+    350,
+    0,
+    -20
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      14,
+      14
+     ],
+     "color": "#c0392b"
+    }
+   ]
+  },
+  "tub2": {
+   "at": [
+    136,
+    -58,
+    -150
+   ],
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       78,
+       0
+      ],
+      [
+       86,
+       44
+      ]
+     ],
+     "wall": 2
+    }
+   ]
+  },
+  "vann1": {
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      9,
+      104
+     ],
+     "at": [
+      0,
+      0,
+      -94.0
+     ],
+     "color": "#4aa3e0",
+     "finish": "glass"
+    }
+   ]
+  },
+  "vann2": {
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      8,
+      62
+     ],
+     "at": [
+      95,
+      0,
+      -115.0
+     ],
+     "color": "#4aa3e0",
+     "finish": "glass"
+    }
+   ]
+  },
+  "drypp1": {
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      2.5,
+      121
+     ],
+     "at": [
+      -178,
+      0,
+      -87.5
+     ],
+     "color": "#4aa3e0",
+     "finish": "glass"
+    }
+   ]
+  },
+  "drypp2": {
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      2.5,
+      121
+     ],
+     "at": [
+      -262,
+      0,
+      -87.5
+     ],
+     "color": "#4aa3e0",
+     "finish": "glass"
+    }
+   ]
+  },
+  "drypp3": {
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      2.5,
+      121
+     ],
+     "at": [
+      273,
+      0,
+      -87.5
+     ],
+     "color": "#4aa3e0",
+     "finish": "glass"
+    }
+   ]
+  },
+  "drypp4": {
+   "opacity": 0,
+   "shapes": [
+    {
+     "cylinder": [
+      2.5,
+      121
+     ],
+     "at": [
+      350,
+      0,
+      -87.5
+     ],
+     "color": "#4aa3e0",
+     "finish": "glass"
+    }
+   ]
+  }
+ },
+ "jointNames": [
+  [
+   "lift",
+   "Printet ventil: løft"
+  ],
+  [
+   "flush",
+   "Kjøpt ventil: skive"
+  ]
+ ],
+ "sliders": [
+  {
+   "name": "Fall i ledningen",
+   "id": "fall",
+   "range": [
+    "0.5 m",
+    "4 m"
+   ],
+   "value": "1 m",
+   "step": "0.5 m",
+   "shownAs": "length (m)"
+  },
+  {
+   "name": "Innstilling",
+   "id": "sett",
+   "range": [
+    "1 m",
+    "4 m"
+   ],
+   "value": "2 m",
+   "step": "0.5 m",
+   "shownAs": "length (m)"
+  }
+ ],
+ "scenes": [
+  {
+   "title": "Vann og tøm",
+   "steps": [
+    {
+     "t": 0,
+     "for": 0.1,
+     "change": "body",
+     "opacity": 0.35
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "change": "bonnet",
+     "opacity": 0.35
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "change": "flush_body",
+     "opacity": 0.35
+    },
+    {
+     "t": 1,
+     "for": 0.4,
+     "change": "vann1",
+     "opacity": 0.75,
+     "button": "Kjør en vanning"
+    },
+    {
+     "t": 1,
+     "for": 0.4,
+     "change": "vann2",
+     "opacity": 0.75
+    },
+    {
+     "t": 2.6,
+     "for": 0.5,
+     "drive": "lift",
+     "to": "1.2 * if(10000 > sett, 1, 0)"
+    },
+    {
+     "t": 2.6,
+     "for": 0.5,
+     "drive": "flush",
+     "to": "-3 * if(10000 > 600, 1, 0)"
+    },
+    {
+     "t": 2.8000000000000003,
+     "for": 0.4,
+     "change": "vann1",
+     "opacity": "0.75 * (1 - if(10000 > sett, 1, 0))"
+    },
+    {
+     "t": 2.8000000000000003,
+     "for": 0.4,
+     "change": "vann2",
+     "opacity": "0.75 * (1 - if(10000 > 600, 1, 0))"
+    },
+    {
+     "t": 2.8000000000000003,
+     "for": 0.4,
+     "change": "drypp1",
+     "opacity": "0.9 * if(10000 > sett, 1, 0)"
+    },
+    {
+     "t": 2.8000000000000003,
+     "for": 0.4,
+     "change": "drypp2",
+     "opacity": "0.9 * if(10000 > sett, 1, 0)"
+    },
+    {
+     "t": 2.8000000000000003,
+     "for": 0.4,
+     "change": "drypp3",
+     "opacity": "0.9 * if(10000 > 600, 1, 0)"
+    },
+    {
+     "t": 2.8000000000000003,
+     "for": 0.4,
+     "change": "drypp4",
+     "opacity": "0.9 * if(10000 > 600, 1, 0)"
+    },
+    {
+     "t": 6.5,
+     "for": 0.5,
+     "drive": "lift",
+     "to": "1.2 * if(fall > sett, 1, 0)"
+    },
+    {
+     "t": 6.5,
+     "for": 0.5,
+     "drive": "flush",
+     "to": "-3 * if(fall > 600, 1, 0)"
+    },
+    {
+     "t": 6.7,
+     "for": 0.4,
+     "change": "vann1",
+     "opacity": "0.75 * (1 - if(fall > sett, 1, 0))"
+    },
+    {
+     "t": 6.7,
+     "for": 0.4,
+     "change": "vann2",
+     "opacity": "0.75 * (1 - if(fall > 600, 1, 0))"
+    },
+    {
+     "t": 6.7,
+     "for": 0.4,
+     "change": "drypp1",
+     "opacity": "0.9 * if(fall > sett, 1, 0)"
+    },
+    {
+     "t": 6.7,
+     "for": 0.4,
+     "change": "drypp2",
+     "opacity": "0.9 * if(fall > sett, 1, 0)"
+    },
+    {
+     "t": 6.7,
+     "for": 0.4,
+     "change": "drypp3",
+     "opacity": "0.9 * if(fall > 600, 1, 0)"
+    },
+    {
+     "t": 6.7,
+     "for": 0.4,
+     "change": "drypp4",
+     "opacity": "0.9 * if(fall > 600, 1, 0)"
+    },
+    {
+     "t": 10,
+     "for": 0.5,
+     "drive": "lift",
+     "to": "1.2 * if((fall / 2) > sett, 1, 0)"
+    },
+    {
+     "t": 10,
+     "for": 0.5,
+     "drive": "flush",
+     "to": "-3 * if((fall / 2) > 600, 1, 0)"
+    },
+    {
+     "t": 10.2,
+     "for": 0.4,
+     "change": "vann1",
+     "opacity": "0.75 * (1 - if((fall / 2) > sett, 1, 0))"
+    },
+    {
+     "t": 10.2,
+     "for": 0.4,
+     "change": "vann2",
+     "opacity": "0.75 * (1 - if((fall / 2) > 600, 1, 0))"
+    },
+    {
+     "t": 10.2,
+     "for": 0.4,
+     "change": "drypp1",
+     "opacity": "0.9 * if((fall / 2) > sett, 1, 0)"
+    },
+    {
+     "t": 10.2,
+     "for": 0.4,
+     "change": "drypp2",
+     "opacity": "0.9 * if((fall / 2) > sett, 1, 0)"
+    },
+    {
+     "t": 10.2,
+     "for": 0.4,
+     "change": "drypp3",
+     "opacity": "0.9 * if((fall / 2) > 600, 1, 0)"
+    },
+    {
+     "t": 10.2,
+     "for": 0.4,
+     "change": "drypp4",
+     "opacity": "0.9 * if((fall / 2) > 600, 1, 0)"
+    },
+    {
+     "t": 13,
+     "for": 0.5,
+     "drive": "lift",
+     "to": "1.2 * if(0 > sett, 1, 0)"
+    },
+    {
+     "t": 13,
+     "for": 0.5,
+     "drive": "flush",
+     "to": "-3 * if(0 > 600, 1, 0)"
+    },
+    {
+     "t": 13.2,
+     "for": 0.4,
+     "change": "vann1",
+     "opacity": "0.75 * (1 - if(0 > sett, 1, 0))"
+    },
+    {
+     "t": 13.2,
+     "for": 0.4,
+     "change": "vann2",
+     "opacity": "0.75 * (1 - if(0 > 600, 1, 0))"
+    },
+    {
+     "t": 13.2,
+     "for": 0.4,
+     "change": "drypp1",
+     "opacity": "0.9 * if(0 > sett, 1, 0)"
+    },
+    {
+     "t": 13.2,
+     "for": 0.4,
+     "change": "drypp2",
+     "opacity": "0.9 * if(0 > sett, 1, 0)"
+    },
+    {
+     "t": 13.2,
+     "for": 0.4,
+     "change": "drypp3",
+     "opacity": "0.9 * if(0 > 600, 1, 0)"
+    },
+    {
+     "t": 13.2,
+     "for": 0.4,
+     "change": "drypp4",
+     "opacity": "0.9 * if(0 > 600, 1, 0)"
+    },
+    {
+     "t": 15.5,
+     "for": 0.8,
+     "change": "vann1",
+     "opacity": 0
+    },
+    {
+     "t": 15.5,
+     "for": 0.8,
+     "change": "vann2",
+     "opacity": 0
+    }
+   ]
+  }
+ ]
+}

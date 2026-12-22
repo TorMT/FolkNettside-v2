@@ -1,0 +1,1787 @@
+{
+ "v": 1,
+ "slug": "dryppvanning-trykkventil",
+ "project": "dryppvanning-tommeventil",
+ "title": "Tømmeventil B – trykkstyrt",
+ "imported": "2026-12-22",
+ "sourceVersion": "1797951507-f0f7",
+ "up": "z",
+ "model": "model.glb?v=70d56db1fb",
+ "bodies": [
+  {
+   "name": "body",
+   "file": "body",
+   "label": "Ventilhus",
+   "color": "#2f7a4d",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -55,
+    -27,
+    -44,
+    41.5,
+    27,
+    -1.2
+   ]
+  },
+  {
+   "name": "bonnet",
+   "file": "bonnet",
+   "label": "Overdel",
+   "color": "#2f7a4d",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -27,
+    -27,
+    0,
+    27,
+    27,
+    34.5
+   ]
+  },
+  {
+   "name": "cap",
+   "file": "cap",
+   "label": "Justeringslokk",
+   "color": "#ee7a2b",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -20.498,
+    -20.492,
+    20.5,
+    20.497,
+    20.5,
+    46
+   ]
+  },
+  {
+   "name": "diaphragm",
+   "file": "diaphragm",
+   "label": "Membran",
+   "color": "#5c5f63",
+   "material": "EPDM",
+   "made": "cut",
+   "bought": false,
+   "bounds": [
+    -27,
+    -27,
+    -1.8,
+    27,
+    27,
+    0
+   ]
+  },
+  {
+   "name": "lower_plate",
+   "file": "lower_plate",
+   "label": "Stempel med hylse",
+   "color": "#d9d6cc",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -14,
+    -14,
+    -27,
+    14,
+    14,
+    -1.8
+   ]
+  },
+  {
+   "name": "upper_plate",
+   "file": "upper_plate",
+   "label": "Fjærkopp",
+   "color": "#d9d6cc",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -14,
+    -14,
+    -0.6,
+    14,
+    14,
+    22
+   ]
+  },
+  {
+   "name": "seal",
+   "file": "seal",
+   "label": "Tetningsskive",
+   "color": "#5c5f63",
+   "material": "EPDM",
+   "made": "cut",
+   "bought": false,
+   "bounds": [
+    -8.492,
+    -8.498,
+    -30,
+    8.5,
+    8.498,
+    -27
+   ]
+  },
+  {
+   "name": "plug",
+   "file": "plug",
+   "label": "Plugg",
+   "color": "#ee7a2b",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -9.491,
+    -9.498,
+    -39.3,
+    9.5,
+    9.498,
+    -30
+   ]
+  },
+  {
+   "name": "stem",
+   "file": "stem",
+   "label": "Stamme M4x50",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "ISO 7045 M4 x 50 A2",
+   "bounds": [
+    -3.99,
+    -3.998,
+    -39.1,
+    4,
+    3.998,
+    14
+   ]
+  },
+  {
+   "name": "locknut",
+   "file": "locknut",
+   "label": "Låsemutter M4",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "ISO 10511 M4 A2",
+   "bounds": [
+    -4.041,
+    -3.5,
+    8.5,
+    4.041,
+    3.5,
+    13.5
+   ]
+  },
+  {
+   "name": "spring",
+   "file": "spring",
+   "label": "Trykkfjær",
+   "color": "#c9ced3",
+   "material": "302 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Trykkfjær 1.25 x 14 x 35 mm, ca. 1.9 N/mm, rustfri",
+   "bounds": [
+    -7,
+    -7,
+    8.507,
+    7,
+    7,
+    36.48
+   ]
+  },
+  {
+   "name": "screws[0]",
+   "file": "screw",
+   "label": "Skrue M4x25",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "ISO 4762 M4 x 25 A2",
+   "bounds": [
+    -24,
+    -23.99,
+    -18,
+    -17,
+    -17.01,
+    11
+   ]
+  },
+  {
+   "name": "screws[1]",
+   "file": "screw",
+   "label": "Skrue M4x25",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "ISO 4762 M4 x 25 A2",
+   "bounds": [
+    17,
+    -23.99,
+    -18,
+    24,
+    -17.01,
+    11
+   ]
+  },
+  {
+   "name": "screws[2]",
+   "file": "screw",
+   "label": "Skrue M4x25",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "ISO 4762 M4 x 25 A2",
+   "bounds": [
+    -24,
+    17.01,
+    -18,
+    -17,
+    23.99,
+    11
+   ]
+  },
+  {
+   "name": "screws[3]",
+   "file": "screw",
+   "label": "Skrue M4x25",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "ISO 4762 M4 x 25 A2",
+   "bounds": [
+    17,
+    17.01,
+    -18,
+    24,
+    23.99,
+    11
+   ]
+  },
+  {
+   "name": "washers[0]",
+   "file": "washer",
+   "label": "Skive M4",
+   "color": "#c9ced3",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "ISO 7089 M4 A2",
+   "bounds": [
+    -25,
+    -25,
+    -12,
+    -16,
+    -16,
+    -11.2
+   ]
+  },
+  {
+   "name": "washers[1]",
+   "file": "washer",
+   "label": "Skive M4",
+   "color": "#c9ced3",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "ISO 7089 M4 A2",
+   "bounds": [
+    16,
+    -25,
+    -12,
+    25,
+    -16,
+    -11.2
+   ]
+  },
+  {
+   "name": "washers[2]",
+   "file": "washer",
+   "label": "Skive M4",
+   "color": "#c9ced3",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "ISO 7089 M4 A2",
+   "bounds": [
+    -25,
+    16,
+    -12,
+    -16,
+    25,
+    -11.2
+   ]
+  },
+  {
+   "name": "washers[3]",
+   "file": "washer",
+   "label": "Skive M4",
+   "color": "#c9ced3",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "ISO 7089 M4 A2",
+   "bounds": [
+    16,
+    16,
+    -12,
+    25,
+    25,
+    -11.2
+   ]
+  },
+  {
+   "name": "nuts[0]",
+   "file": "nut",
+   "label": "Mutter M4",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "ISO 4032 M4 A2",
+   "bounds": [
+    -24.541,
+    -24,
+    -15.2,
+    -16.459,
+    -17,
+    -12
+   ]
+  },
+  {
+   "name": "nuts[1]",
+   "file": "nut",
+   "label": "Mutter M4",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "ISO 4032 M4 A2",
+   "bounds": [
+    16.459,
+    -24,
+    -15.2,
+    24.541,
+    -17,
+    -12
+   ]
+  },
+  {
+   "name": "nuts[2]",
+   "file": "nut",
+   "label": "Mutter M4",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "ISO 4032 M4 A2",
+   "bounds": [
+    -24.541,
+    17,
+    -15.2,
+    -16.459,
+    24,
+    -12
+   ]
+  },
+  {
+   "name": "nuts[3]",
+   "file": "nut",
+   "label": "Mutter M4",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "ISO 4032 M4 A2",
+   "bounds": [
+    16.459,
+    17,
+    -15.2,
+    24.541,
+    24,
+    -12
+   ]
+  },
+  {
+   "name": "adapter",
+   "file": "adapter",
+   "label": "Slangestuss 1/2 x slange",
+   "color": "#6b7075",
+   "material": "PP",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    105,
+    -13.856,
+    -24,
+    155,
+    13.856,
+    0
+   ]
+  },
+  {
+   "name": "elbow",
+   "file": "elbow",
+   "label": "Vinkel 1/2",
+   "color": "#c8a550",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "Vinkel 90 grader, 1/2 innvendig gjenge i begge ender, messing",
+   "bounds": [
+    80,
+    -14.998,
+    -36.5,
+    119.5,
+    14.998,
+    2.99
+   ]
+  },
+  {
+   "name": "flush_body",
+   "file": "flush_body",
+   "label": "Spyleventil 1/2",
+   "color": "#4f86b8",
+   "material": "PP",
+   "made": null,
+   "bought": true,
+   "designation": "Automatisk spyleventil for dryppslange, 1/2 utvendig gjenge, normalt åpen, lukker ved ca. 0,06 bar",
+   "bounds": [
+    79,
+    -15.998,
+    -86,
+    110.99,
+    15.998,
+    -22.5
+   ]
+  },
+  {
+   "name": "flush_disc",
+   "file": "flush_disc",
+   "label": "Tetning i spyleventilen",
+   "color": "#ee7a2b",
+   "material": "EPDM",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    84.5,
+    -10.498,
+    -61.5,
+    105.49,
+    10.498,
+    -40
+   ]
+  },
+  {
+   "name": "flush_spring",
+   "file": "flush_spring",
+   "label": "Fjær i spyleventilen",
+   "color": "#c9ced3",
+   "material": "302 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    85.9,
+    -9.1,
+    -69.999,
+    104.1,
+    9.1,
+    -62.001
+   ]
+  }
+ ],
+ "params": {
+  "main": {
+   "hose_id": 13.6
+  },
+  "adapter": {
+   "hose_id": 13.6,
+   "root": 6.6,
+   "tip": 7.3
+  },
+  "body": {
+   "hose_id": 13.6,
+   "throat_d": 11,
+   "stake_d": 8.4,
+   "root": 6.6,
+   "tip": 7.3,
+   "neck": 9.1
+  },
+  "cap": {
+   "phase": 195
+  }
+ },
+ "joints": [
+  {
+   "name": "lift",
+   "kind": "prismatic",
+   "range": [
+    0,
+    1.2
+   ],
+   "start": 0,
+   "screws": {
+    "lower_plate": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "upper_plate": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "seal": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "plug": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "stem": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "locknut": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    }
+   }
+  },
+  {
+   "name": "flush",
+   "kind": "prismatic",
+   "range": [
+    -3,
+    0
+   ],
+   "start": 0,
+   "screws": {
+    "flush_disc": {
+     "axis": [
+      0,
+      0,
+      -1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": -1
+    }
+   }
+  }
+ ],
+ "build": {
+  "title": "Build it",
+  "about": "Lag den utskrevne eller den kjøpte",
+  "before": [
+   {
+    "title": "Mål slangen",
+    "note": "Mål innvendig diameter med skyvelære. Begge variantene er nå satt til 13,6 mm. Endre «Slange, innvendig diameter» før du skriver ut eller kjøper. Mange 16 mm slanger måler ca. 13,6 mm inni, og mange 20 mm ca. 17,6 mm."
+   },
+   {
+    "title": "Mål trykk og fall",
+    "note": "Mål trykket ved enden av ledningen under vanning, og høyden fra toppen til bunnen. 0,1 bar tilsvarer 1 meter. Still ventilen omtrent 1 meter over fallet. Trykket under vanning må ligge klart over innstillingen, ellers lukker ikke ventilen og vannet renner ut hele tiden."
+   },
+   {
+    "title": "Velg én av variantene",
+    "note": "Den utskrevne kan stilles for omtrent 1 til 4 meter fall. Den kjøpte har fast innstilling, ofte rundt 0,06 bar. Det tilsvarer bare 0,6 meter fall, så i brattere felt åpner den først når mye av vannet har rent ut gjennom dryppene. Kjøp bare delene til varianten du velger. Trinnene for den kjøpte står til slutt."
+   }
+  ],
+  "making": [
+   {
+    "bodies": [
+     "body"
+    ],
+    "steps": [
+     {
+      "title": "Skriv ut ventilhuset",
+      "note": "Legg flensen ned på platen. Bruk støtte bare under slangestussen.",
+      "by": "print",
+      "from": "-z"
+     },
+     {
+      "title": "Puss tetningsflatene",
+      "note": "Fjern støtten. Puss den flate flensen og kanten rundt hullet i midten til de er jevne. Riper her gir lekkasje."
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "diaphragm"
+    ],
+    "steps": [
+     {
+      "title": "Klipp ut membranen",
+      "note": "Klipp en firkant på 54 x 54 mm av 1,5 mm EPDM, med runde hjørner. Stans fire 4,5 mm hull til skruene, 41 mm fra hverandre, og ett 4 mm hull i midten. Bruk ventilhuset som mal."
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "seal"
+    ],
+    "steps": [
+     {
+      "title": "Skjær ut tetningsskiven",
+      "note": "Skjær en 17 mm skive av 3 mm EPDM og stans et 4 mm hull i midten. Kanten må være ren.",
+      "by": "cut",
+      "with": "knife"
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "bonnet",
+     "cap",
+     "lower_plate",
+     "upper_plate",
+     "plug"
+    ],
+    "steps": [
+     {
+      "title": "3D-print delene",
+      "note": "5 ulike deler. Materialet står under Deler.",
+      "by": "print"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "title": "Sett stempelet ned i huset",
+    "note": "Hylsen skal ned gjennom hullet i midten, og de tre finnene skal hvile på trakten.",
+    "moves": [
+     {
+      "up": "+z",
+      "on": [
+       "body"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "lower_plate"
+      ],
+      "on": [
+       "body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Legg membranen på flensen",
+    "note": "Hullene skal treffe skruehullene. Den skal ligge flatt, uten folder og uten fett.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "diaphragm"
+      ],
+      "on": [
+       "body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett fjærkoppen på membranen",
+    "note": "Åpningen skal vende opp. Smør litt silikonfett på utsiden.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "upper_plate"
+      ],
+      "on": [
+       "diaphragm"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Tre plugg og skive på stammen",
+    "note": "Skruehodet skal ligge i forsenkningen i pluggen, og gummiskiven på den flate siden.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "plug"
+      ],
+      "on": [
+       "stem"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "seal"
+      ],
+      "on": [
+       "plug"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skyv stammen opp nedenfra",
+    "note": "Den går gjennom hylsen, membranen og fjærkoppen.",
+    "moves": [
+     {
+      "from": "-z",
+      "add": [
+       "stem"
+      ],
+      "on": [
+       "lower_plate"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru på låsemutteren",
+    "note": "Hold skruen med PH2 nedenfra og trekk til med 7 mm pipe. Stopp når gummien så vidt er klemt.",
+    "moves": [
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "locknut"
+      ],
+      "on": [
+       "upper_plate"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Prøv bevegelsen for hånd",
+    "note": "Løft pluggen nedenfra. Den skal gå lett litt over 1 mm opp, tette mot kanten og falle ned igjen.",
+    "show": [
+     "plug"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Sett på overdelen",
+    "note": "Sjekk at hullene i membranen fortsatt treffer.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "bonnet"
+      ],
+      "on": [
+       "body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru fast overdelen",
+    "note": "Skive og mutter kommer på undersiden. Trekk skruene litt om gangen, på kryss, til gummien er jevnt klemt og så vidt buler ut. Ikke bruk makt på plasten.",
+    "moves": [
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "screws[0]",
+       "screws[1]",
+       "screws[2]",
+       "screws[3]"
+      ],
+      "on": [
+       "bonnet"
+      ]
+     },
+     {
+      "from": "-z",
+      "add": [
+       "washers[0]",
+       "washers[1]",
+       "washers[2]",
+       "washers[3]"
+      ],
+      "on": [
+       "body"
+      ]
+     },
+     {
+      "from": "-z",
+      "by": "screw",
+      "add": [
+       "nuts[0]",
+       "nuts[1]",
+       "nuts[2]",
+       "nuts[3]"
+      ],
+      "on": [
+       "washers[0]",
+       "washers[1]",
+       "washers[2]",
+       "washers[3]"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Slipp fjæren ned i koppen",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "spring"
+      ],
+      "on": [
+       "upper_plate"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru på justeringslokket",
+    "note": "Start med 13,5 mm mellom flensen og underkanten av lokket. Det er beregnet til omtrent 2 meter fall.",
+    "moves": [
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "cap"
+      ],
+      "on": [
+       "bonnet"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Koble til slangen",
+    "note": "Spyl slangen ren først. Skyv den helt inn over mothakene og stram slangeklemmen.",
+    "show": [
+     "body"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Sett ventilen på lavpunktet",
+    "note": "Stikk støttepinnen gjennom øret. Utløpet skal peke ned og vannet må kunne renne bort fra plantene.",
+    "show": [
+     "body"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Juster med vann på",
+    "note": "En omdreining er omtrent én meter. Skru inn hvis den ikke åpner etter stopp, og ut hvis den ikke lukker under vanning. Test en hel vanning før du lager flere.",
+    "show": [
+     "cap"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Gjør klart for vinteren",
+    "note": "Ta ventilen av, skyll ut sand og oppbevar den tørt.",
+    "show": [
+     "body"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Kjøpt variant: sjekk databladet",
+    "note": "Finn trykket ventilen lukker ved. Del bar på 0,1 for å få meter. Fallet i ledningen bør være mindre enn dette, ellers åpner den for sent. Sjekk også at maks trykk er høyere enn vanntrykket.",
+    "show": [
+     "flush_body"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Skru slangestussen i vinkelen",
+    "note": "Surr gjengetape rundt gjengen først, i skruretningen. Trekk til for hånd og så forsiktig litt til med nøkkel.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "elbow"
+      ],
+      "on": [
+       "body"
+      ]
+     },
+     {
+      "from": "+x",
+      "by": "screw",
+      "add": [
+       "adapter"
+      ],
+      "on": [
+       "elbow"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru spyleventilen i vinkelen",
+    "note": "Bruk gjengetape her også. Stopp når den er tett, for plastgjengen sprekker lett i messing.",
+    "moves": [
+     {
+      "from": "-z",
+      "by": "screw",
+      "add": [
+       "flush_body",
+       "flush_disc",
+       "flush_spring"
+      ],
+      "on": [
+       "elbow"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Koble slangen på stussen",
+    "note": "Spyl slangen ren først. Skyv den inn over alle mothakene og stram slangeklemmen.",
+    "show": [
+     "adapter"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Fest den til en pinne",
+    "note": "Fest vinkelen til støttepinnen med strips. Utløpet skal peke ned og være fritt for jord.",
+    "show": [
+     "elbow"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Prøv den kjøpte varianten",
+    "note": "Slå på vannet og se at den lukker. Steng, og sjekk at den åpner før de nederste dryppene har rent lenge. Åpner den for sent, trenger du den utskrevne varianten.",
+    "show": [
+     "flush_body"
+    ],
+    "moves": []
+   }
+  ],
+  "buy": [
+   {
+    "name": "PETG-filament",
+    "note": "Utskrevet variant. Til de seks utskrevne delene"
+   },
+   {
+    "count": 1,
+    "name": "EPDM-gummi, 1,5 mm plate",
+    "note": "Utskrevet variant. Til membranen, minst 60 x 60 mm"
+   },
+   {
+    "count": 1,
+    "name": "EPDM-gummi, 3 mm plate",
+    "note": "Utskrevet variant. Til tetningsskiven, minst 30 x 30 mm"
+   },
+   {
+    "count": 1,
+    "name": "Slangeklemme, rustfri",
+    "note": "Én per ventil. Skal passe slangens utvendige diameter"
+   },
+   {
+    "count": 1,
+    "name": "Støttepinne",
+    "note": "Litt tynnere enn 8,4 mm"
+   },
+   {
+    "name": "Silikonfett",
+    "note": "Utskrevet variant. Ikke bruk vaselin eller olje, de skader EPDM"
+   },
+   {
+    "name": "Gjengetape (PTFE)",
+    "note": "Kjøpt variant, til de to gjengene"
+   },
+   {
+    "count": 2,
+    "name": "Strips, UV-bestandige",
+    "note": "Kjøpt variant, til å feste den til støttepinnen"
+   }
+  ],
+  "tools": [
+   {
+    "name": "3D-skriver"
+   },
+   {
+    "name": "Skyvelære"
+   },
+   {
+    "name": "Saks og skarp kniv"
+   },
+   {
+    "name": "Hulltang, 4 og 4,5 mm"
+   },
+   {
+    "name": "3 mm unbrakonøkkel"
+   },
+   {
+    "name": "Stjerneskrujern PH2"
+   },
+   {
+    "name": "7 mm pipenøkkel med smal hylse og fastnøkkel"
+   },
+   {
+    "name": "Fint sandpapir"
+   },
+   {
+    "name": "24 mm fastnøkkel eller skiftenøkkel"
+   }
+  ]
+ },
+ "try": {
+  "title": "Try it",
+  "about": "Utskrevet til venstre, kjøpt til høyre",
+  "result": "illustrated",
+  "camera": {
+   "from": [
+    -6,
+    9
+   ],
+   "at": [
+    45,
+    0,
+    -50
+   ],
+   "span": 660
+  },
+  "jointNames": {
+   "lift": "Printet ventil: løft",
+   "flush": "Kjøpt ventil: skive"
+  },
+  "let": {},
+  "lights": {},
+  "electronics": null,
+  "props": {
+   "stake": {
+    "at": [
+     0,
+     0,
+     -150
+    ],
+    "shapes": [
+     {
+      "cylinder": [
+       8,
+       185
+      ],
+      "at": [
+       34,
+       0,
+       92.5
+      ],
+      "color": "#d8d4c4"
+     }
+    ]
+   },
+   "hose": {
+    "at": [
+     0,
+     0,
+     -150
+    ],
+    "shapes": [
+     {
+      "tube": [
+       [
+        -33,
+        0,
+        138
+       ],
+       [
+        -90,
+        0,
+        138
+       ],
+       [
+        -350,
+        0,
+        139
+       ],
+       [
+        -1200,
+        0,
+        165
+       ]
+      ],
+      "d": "main.hose_id + 2.9",
+      "color": "#5a5f5c"
+     },
+     {
+      "cylinder": [
+       "main.hose_id + 5.4",
+       8
+      ],
+      "at": [
+       -43,
+       0,
+       138
+      ],
+      "turn": [
+       0,
+       90,
+       0
+      ],
+      "color": "#c4c8cc",
+      "finish": "metal"
+     }
+    ]
+   },
+   "d1": {
+    "at": [
+     -178,
+     0,
+     -20
+    ],
+    "shapes": [
+     {
+      "cylinder": [
+       14,
+       14
+      ],
+      "color": "#c0392b"
+     }
+    ]
+   },
+   "d2": {
+    "at": [
+     -262,
+     0,
+     -20
+    ],
+    "shapes": [
+     {
+      "cylinder": [
+       14,
+       14
+      ],
+      "color": "#c0392b"
+     }
+    ]
+   },
+   "tub": {
+    "at": [
+     -62,
+     0,
+     -150
+    ],
+    "shapes": [
+     {
+      "lathe": [
+       [
+        0,
+        0
+       ],
+       [
+        78,
+        0
+       ],
+       [
+        88,
+        62
+       ]
+      ]
+     }
+    ]
+   },
+   "stake2": {
+    "at": [
+     0,
+     0,
+     -150
+    ],
+    "shapes": [
+     {
+      "cylinder": [
+       8,
+       185
+      ],
+      "at": [
+       95,
+       21,
+       92.5
+      ],
+      "color": "#d8d4c4"
+     }
+    ]
+   },
+   "hose2": {
+    "at": [
+     0,
+     0,
+     -150
+    ],
+    "shapes": [
+     {
+      "tube": [
+       [
+        129,
+        0,
+        138
+       ],
+       [
+        190,
+        0,
+        138
+       ],
+       [
+        450,
+        0,
+        139
+       ],
+       [
+        1300,
+        0,
+        165
+       ]
+      ],
+      "d": "main.hose_id + 2.9",
+      "color": "#5a5f5c"
+     },
+     {
+      "cylinder": [
+       "main.hose_id + 5.4",
+       8
+      ],
+      "at": [
+       139,
+       0,
+       138
+      ],
+      "turn": [
+       0,
+       90,
+       0
+      ],
+      "color": "#c4c8cc",
+      "finish": "metal"
+     }
+    ]
+   },
+   "d3": {
+    "at": [
+     273,
+     0,
+     -20
+    ],
+    "shapes": [
+     {
+      "cylinder": [
+       14,
+       14
+      ],
+      "color": "#c0392b"
+     }
+    ]
+   },
+   "d4": {
+    "at": [
+     350,
+     0,
+     -20
+    ],
+    "shapes": [
+     {
+      "cylinder": [
+       14,
+       14
+      ],
+      "color": "#c0392b"
+     }
+    ]
+   },
+   "tub2": {
+    "at": [
+     136,
+     -58,
+     -150
+    ],
+    "shapes": [
+     {
+      "lathe": [
+       [
+        0,
+        0
+       ],
+       [
+        78,
+        0
+       ],
+       [
+        86,
+        44
+       ]
+      ]
+     }
+    ]
+   },
+   "vann1": {
+    "opacity": 0,
+    "shapes": [
+     {
+      "cylinder": [
+       9,
+       104
+      ],
+      "at": [
+       0,
+       0,
+       -94
+      ],
+      "color": "#4aa3e0",
+      "finish": "glass"
+     }
+    ]
+   },
+   "vann2": {
+    "opacity": 0,
+    "shapes": [
+     {
+      "cylinder": [
+       8,
+       62
+      ],
+      "at": [
+       95,
+       0,
+       -115
+      ],
+      "color": "#4aa3e0",
+      "finish": "glass"
+     }
+    ]
+   },
+   "drypp1": {
+    "opacity": 0,
+    "shapes": [
+     {
+      "cylinder": [
+       2.5,
+       121
+      ],
+      "at": [
+       -178,
+       0,
+       -87.5
+      ],
+      "color": "#4aa3e0",
+      "finish": "glass"
+     }
+    ]
+   },
+   "drypp2": {
+    "opacity": 0,
+    "shapes": [
+     {
+      "cylinder": [
+       2.5,
+       121
+      ],
+      "at": [
+       -262,
+       0,
+       -87.5
+      ],
+      "color": "#4aa3e0",
+      "finish": "glass"
+     }
+    ]
+   },
+   "drypp3": {
+    "opacity": 0,
+    "shapes": [
+     {
+      "cylinder": [
+       2.5,
+       121
+      ],
+      "at": [
+       273,
+       0,
+       -87.5
+      ],
+      "color": "#4aa3e0",
+      "finish": "glass"
+     }
+    ]
+   },
+   "drypp4": {
+    "opacity": 0,
+    "shapes": [
+     {
+      "cylinder": [
+       2.5,
+       121
+      ],
+      "at": [
+       350,
+       0,
+       -87.5
+      ],
+      "color": "#4aa3e0",
+      "finish": "glass"
+     }
+    ]
+   }
+  },
+  "sliders": [
+   {
+    "name": "Fall i ledningen",
+    "id": "fall",
+    "range": [
+     "0.5 m",
+     "4 m"
+    ],
+    "value": "1 m",
+    "step": "0.5 m",
+    "shownAs": "length (m)"
+   },
+   {
+    "name": "Innstilling",
+    "id": "sett",
+    "range": [
+     "1 m",
+     "4 m"
+    ],
+    "value": "2 m",
+    "step": "0.5 m",
+    "shownAs": "length (m)"
+   }
+  ],
+  "scenes": [
+   {
+    "title": "Vann og tøm",
+    "let": {},
+    "lights": {},
+    "electronics": null,
+    "props": {},
+    "sliders": [],
+    "steps": [
+     {
+      "t": 0,
+      "for": 0.1,
+      "change": "body",
+      "bodies": [
+       "body"
+      ],
+      "opacity": 0.35
+     },
+     {
+      "t": 0,
+      "for": 0.1,
+      "change": "bonnet",
+      "bodies": [
+       "bonnet"
+      ],
+      "opacity": 0.35
+     },
+     {
+      "t": 0,
+      "for": 0.1,
+      "change": "flush_body",
+      "bodies": [
+       "flush_body"
+      ],
+      "opacity": 0.35
+     },
+     {
+      "t": 1,
+      "button": "Kjør en vanning",
+      "for": 0.4,
+      "change": "vann1",
+      "opacity": 0.75
+     },
+     {
+      "t": 1,
+      "for": 0.4,
+      "change": "vann2",
+      "opacity": 0.75
+     },
+     {
+      "t": 2.6,
+      "for": 0.5,
+      "drive": "lift",
+      "to": "1.2 * if(10000 > sett, 1, 0)"
+     },
+     {
+      "t": 2.6,
+      "for": 0.5,
+      "drive": "flush",
+      "to": "-3 * if(10000 > 600, 1, 0)"
+     },
+     {
+      "t": 2.8000000000000003,
+      "for": 0.4,
+      "change": "vann1",
+      "opacity": "0.75 * (1 - if(10000 > sett, 1, 0))"
+     },
+     {
+      "t": 2.8000000000000003,
+      "for": 0.4,
+      "change": "vann2",
+      "opacity": "0.75 * (1 - if(10000 > 600, 1, 0))"
+     },
+     {
+      "t": 2.8000000000000003,
+      "for": 0.4,
+      "change": "drypp1",
+      "opacity": "0.9 * if(10000 > sett, 1, 0)"
+     },
+     {
+      "t": 2.8000000000000003,
+      "for": 0.4,
+      "change": "drypp2",
+      "opacity": "0.9 * if(10000 > sett, 1, 0)"
+     },
+     {
+      "t": 2.8000000000000003,
+      "for": 0.4,
+      "change": "drypp3",
+      "opacity": "0.9 * if(10000 > 600, 1, 0)"
+     },
+     {
+      "t": 2.8000000000000003,
+      "for": 0.4,
+      "change": "drypp4",
+      "opacity": "0.9 * if(10000 > 600, 1, 0)"
+     },
+     {
+      "t": 6.5,
+      "for": 0.5,
+      "drive": "lift",
+      "to": "1.2 * if(fall > sett, 1, 0)"
+     },
+     {
+      "t": 6.5,
+      "for": 0.5,
+      "drive": "flush",
+      "to": "-3 * if(fall > 600, 1, 0)"
+     },
+     {
+      "t": 6.7,
+      "for": 0.4,
+      "change": "vann1",
+      "opacity": "0.75 * (1 - if(fall > sett, 1, 0))"
+     },
+     {
+      "t": 6.7,
+      "for": 0.4,
+      "change": "vann2",
+      "opacity": "0.75 * (1 - if(fall > 600, 1, 0))"
+     },
+     {
+      "t": 6.7,
+      "for": 0.4,
+      "change": "drypp1",
+      "opacity": "0.9 * if(fall > sett, 1, 0)"
+     },
+     {
+      "t": 6.7,
+      "for": 0.4,
+      "change": "drypp2",
+      "opacity": "0.9 * if(fall > sett, 1, 0)"
+     },
+     {
+      "t": 6.7,
+      "for": 0.4,
+      "change": "drypp3",
+      "opacity": "0.9 * if(fall > 600, 1, 0)"
+     },
+     {
+      "t": 6.7,
+      "for": 0.4,
+      "change": "drypp4",
+      "opacity": "0.9 * if(fall > 600, 1, 0)"
+     },
+     {
+      "t": 10,
+      "for": 0.5,
+      "drive": "lift",
+      "to": "1.2 * if((fall / 2) > sett, 1, 0)"
+     },
+     {
+      "t": 10,
+      "for": 0.5,
+      "drive": "flush",
+      "to": "-3 * if((fall / 2) > 600, 1, 0)"
+     },
+     {
+      "t": 10.2,
+      "for": 0.4,
+      "change": "vann1",
+      "opacity": "0.75 * (1 - if((fall / 2) > sett, 1, 0))"
+     },
+     {
+      "t": 10.2,
+      "for": 0.4,
+      "change": "vann2",
+      "opacity": "0.75 * (1 - if((fall / 2) > 600, 1, 0))"
+     },
+     {
+      "t": 10.2,
+      "for": 0.4,
+      "change": "drypp1",
+      "opacity": "0.9 * if((fall / 2) > sett, 1, 0)"
+     },
+     {
+      "t": 10.2,
+      "for": 0.4,
+      "change": "drypp2",
+      "opacity": "0.9 * if((fall / 2) > sett, 1, 0)"
+     },
+     {
+      "t": 10.2,
+      "for": 0.4,
+      "change": "drypp3",
+      "opacity": "0.9 * if((fall / 2) > 600, 1, 0)"
+     },
+     {
+      "t": 10.2,
+      "for": 0.4,
+      "change": "drypp4",
+      "opacity": "0.9 * if((fall / 2) > 600, 1, 0)"
+     },
+     {
+      "t": 13,
+      "for": 0.5,
+      "drive": "lift",
+      "to": "1.2 * if(0 > sett, 1, 0)"
+     },
+     {
+      "t": 13,
+      "for": 0.5,
+      "drive": "flush",
+      "to": "-3 * if(0 > 600, 1, 0)"
+     },
+     {
+      "t": 13.2,
+      "for": 0.4,
+      "change": "vann1",
+      "opacity": "0.75 * (1 - if(0 > sett, 1, 0))"
+     },
+     {
+      "t": 13.2,
+      "for": 0.4,
+      "change": "vann2",
+      "opacity": "0.75 * (1 - if(0 > 600, 1, 0))"
+     },
+     {
+      "t": 13.2,
+      "for": 0.4,
+      "change": "drypp1",
+      "opacity": "0.9 * if(0 > sett, 1, 0)"
+     },
+     {
+      "t": 13.2,
+      "for": 0.4,
+      "change": "drypp2",
+      "opacity": "0.9 * if(0 > sett, 1, 0)"
+     },
+     {
+      "t": 13.2,
+      "for": 0.4,
+      "change": "drypp3",
+      "opacity": "0.9 * if(0 > 600, 1, 0)"
+     },
+     {
+      "t": 13.2,
+      "for": 0.4,
+      "change": "drypp4",
+      "opacity": "0.9 * if(0 > 600, 1, 0)"
+     },
+     {
+      "t": 15.5,
+      "for": 0.8,
+      "change": "vann1",
+      "opacity": 0
+     },
+     {
+      "t": 15.5,
+      "for": 0.8,
+      "change": "vann2",
+      "opacity": 0
+     }
+    ]
+   }
+  ],
+  "omitted": []
+ }
+}
