@@ -1,15 +1,15 @@
-import {createHydroInclude} from "../hydro/hydro-selection.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
-import {attitudeMatrix} from "./transforms.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
-import {getThreeRuntime} from "./three-runtime.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
-import {modelWaterlineContours} from "./waterline-preview.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
-import {normaliseWaveCase,waveElevation} from "./wave-core.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
-import {waveModelPose} from "./wave-model-motion.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
-import {interpolateMotionRAO,motionFromRAO} from "./motion-rao.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
-import {stressAtHullPoint,stressRGB,stressLegend} from "../structure/hull-contours.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
-import {createThrusterFlowRings} from "./thruster-flow-rings.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
-import {explodeOffsets} from "./explode-layout.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
-import {connectCADKeyboard} from "./cad-navigation.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
-import {fitDistanceForBox} from "./cad-camera-fit.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
+import {createHydroInclude} from "../hydro/hydro-selection.js?v=5ec7b9cb61cb3b8a27a441cfe4b5a2d84a6aaae1";
+import {attitudeMatrix} from "./transforms.js?v=5ec7b9cb61cb3b8a27a441cfe4b5a2d84a6aaae1";
+import {getThreeRuntime} from "./three-runtime.js?v=5ec7b9cb61cb3b8a27a441cfe4b5a2d84a6aaae1";
+import {modelWaterlineContours} from "./waterline-preview.js?v=5ec7b9cb61cb3b8a27a441cfe4b5a2d84a6aaae1";
+import {normaliseWaveCase,waveElevation} from "./wave-core.js?v=5ec7b9cb61cb3b8a27a441cfe4b5a2d84a6aaae1";
+import {waveModelPose} from "./wave-model-motion.js?v=5ec7b9cb61cb3b8a27a441cfe4b5a2d84a6aaae1";
+import {interpolateMotionRAO,motionFromRAO} from "./motion-rao.js?v=5ec7b9cb61cb3b8a27a441cfe4b5a2d84a6aaae1";
+import {stressAtHullPoint,stressRGB,stressLegend} from "../structure/hull-contours.js?v=5ec7b9cb61cb3b8a27a441cfe4b5a2d84a6aaae1";
+import {createThrusterFlowRings} from "./thruster-flow-rings.js?v=5ec7b9cb61cb3b8a27a441cfe4b5a2d84a6aaae1";
+import {explodeOffsets} from "./explode-layout.js?v=5ec7b9cb61cb3b8a27a441cfe4b5a2d84a6aaae1";
+import {connectCADKeyboard} from "./cad-navigation.js?v=5ec7b9cb61cb3b8a27a441cfe4b5a2d84a6aaae1";
+import {fitDistanceForBox} from "./cad-camera-fit.js?v=5ec7b9cb61cb3b8a27a441cfe4b5a2d84a6aaae1";
 
 export async function mountModelScene(container,documentModel,options={}){
   const {showSidebar=true,onSelect=null,onMeasurements=null,selectedComponentId=null}=options;

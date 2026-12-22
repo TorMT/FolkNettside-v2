@@ -1,5 +1,5 @@
 /* The "electronics" loop of a Try it scene: sensors in, remembered values, outputs out, 100 times a second. */
-import {evaluate} from "./formula.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
+import {evaluate} from "./formula.js?v=5ec7b9cb61cb3b8a27a441cfe4b5a2d84a6aaae1";
 
 const STEP = 0.01;
 
@@ -19,6 +19,8 @@ export function createLoop(loop, read, lookup) {
   const get = n => (n === "time" ? time : n === "dt" ? STEP : n === "random" ? Math.random() : Object.hasOwn(values, n) ? values[n] : Object.hasOwn(sensors, n) ? sensors[n] : lookup(n));
   return {
     values, get,
+    /** An output's formula, with the same functions as the loop has. */
+    read(formula, id) { name = `output ${id}`; call = 0; return evaluate(formula, get, functions); },
     run(dt) {
       rest = Math.min(rest + dt, 0.1); sensors = read();
       while (rest >= STEP) {

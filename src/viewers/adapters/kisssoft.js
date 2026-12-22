@@ -1,7 +1,7 @@
-import {parseKisssoftBuffer} from "../../engineering/kisssoft-core.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
-import {fetchBoundedBuffer,previewContentURL} from "../utils.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
-import {publicKisssoftRelayURL} from "../ntnu-kisssoft-proxy.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
-import {kisssoftSummary,mountKisssoftVisual,bindKisssoftParameterSearch} from "../../engineering/kisssoft-tool.js?v=fe04759497af6221cc61a98950f3233e97dbb4a8";
+import {parseKisssoftBuffer} from "../../engineering/kisssoft-core.js?v=5ec7b9cb61cb3b8a27a441cfe4b5a2d84a6aaae1";
+import {fetchBoundedBuffer,previewContentURL} from "../utils.js?v=5ec7b9cb61cb3b8a27a441cfe4b5a2d84a6aaae1";
+import {publicKisssoftRelayURL} from "../ntnu-kisssoft-proxy.js?v=5ec7b9cb61cb3b8a27a441cfe4b5a2d84a6aaae1";
+import {kisssoftSummary,mountKisssoftVisual,bindKisssoftParameterSearch} from "../../engineering/kisssoft-tool.js?v=5ec7b9cb61cb3b8a27a441cfe4b5a2d84a6aaae1";
 export async function render(container,resource){
  // NTNU original stays in resource.url; an explicitly selected local
  // copy lives at resource.path and must take precedence for preview bytes.

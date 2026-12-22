@@ -25,7 +25,7 @@ export function planSteps(steps, allBodies) {
   const parent = new Map(allBodies.map(b => [b, b]));
   const find = b => { let r = b; while (parent.get(r) !== r) r = parent.get(r); return r; };
   const group = b => { const r = find(b); return allBodies.filter(x => find(x) === r); };
-  let up = "+z";
+  let up = "+z", before = [];
   let lastAssembly = -1;
   steps.forEach((s, i) => { if (s.phase === "steps") lastAssembly = i; });
   return steps.map((step, index) => {
@@ -47,7 +47,9 @@ export function planSteps(steps, allBodies) {
     }
     const shown = new Set(index === lastAssembly ? allBodies : []);
     for (const b of touched) for (const x of group(b)) shown.add(x);
-    return {step, up, upBefore, moves, shown: [...shown]};
+    if (!shown.size) for (const b of before.length ? before : allBodies) shown.add(b); // wiring, tests and other steps with nothing to move
+    before = [...shown];
+    return {step, up, upBefore, moves, shown: before};
   });
 }
 
