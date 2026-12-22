@@ -1,8 +1,8 @@
 // Gerber viewer: loads a fabrication ZIP (nested ZIPs allowed) or loose Gerber/drill files and draws them on a canvas.
 // Views: realistic top, realistic bottom (mirrored as seen from below) and single layers. Wheel/pinch zoom, drag to pan.
 // Everything runs in the browser; local files are never uploaded.
-import {parseGerber, parseExcellon, classifyLayer, outlineLoops} from "./gerber.js?v=2a3c42056948020572ee2552440732a640b58d0f";
-import {getJSZip} from "../vendor/jszip.js?v=2a3c42056948020572ee2552440732a640b58d0f";
+import {parseGerber, parseExcellon, classifyLayer, outlineLoops} from "./gerber.js?v=9a6349c4b3946ca75ad0c7ef62d3827d8af20d44";
+import {getJSZip} from "../vendor/jszip.js?v=9a6349c4b3946ca75ad0c7ef62d3827d8af20d44";
 
 const T = {
   en: {top: "Top", bottom: "Bottom", layers: "Layers", fit: "Fit", board: "Board", loading: "Loading Gerber files…",
