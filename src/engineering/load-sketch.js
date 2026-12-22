@@ -1,12 +1,12 @@
-import {areaLoadsFromLines,normaliseAreaLoad} from "../hydro/hull-loading.js?v=70afb49d93ebc20f69537a9b7af8698ed42bacca";
-import {pointWeightsFromLines} from "../hydro/point-loads.js?v=70afb49d93ebc20f69537a9b7af8698ed42bacca";
+import {areaLoadsFromLines,normaliseAreaLoad} from "../hydro/hull-loading.js?v=b68394ca5e82e0aa74a5269d86de2ee2b3a847df";
+import {pointWeightsFromLines} from "../hydro/point-loads.js?v=b68394ca5e82e0aa74a5269d86de2ee2b3a847df";
 import {
   planBounds,planMetersToPixel,sketchAreaLoad,sketchPointMass,
   areaLoadLine,pointMassLine,appendSketchLine,updateSketchDataRow,
   moveSketchAreaLoad,moveSketchPointMass,editSketchAreaProperties,
   editSketchPointProperties
-} from "./load-sketch-core.js?v=70afb49d93ebc20f69537a9b7af8698ed42bacca";
-import {extractDeckSurfaceCandidates,deckSurfaceAt,sampledDeckFootprint} from "./deck-surface-projection.js?v=70afb49d93ebc20f69537a9b7af8698ed42bacca";
+} from "./load-sketch-core.js?v=b68394ca5e82e0aa74a5269d86de2ee2b3a847df";
+import {extractDeckSurfaceCandidates,deckSurfaceAt,sampledDeckFootprint} from "./deck-surface-projection.js?v=b68394ca5e82e0aa74a5269d86de2ee2b3a847df";
 
 /**
  * The validated text fields remain authoritative. Editing changes only the

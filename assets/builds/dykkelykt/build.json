@@ -1,18 +1,18 @@
 {
  "v": 1,
  "slug": "dykkelykt",
- "title": "Dykkelykt",
+ "title": "Dykkelykt rev A9 (prototype, ikke testet)",
  "imported": "2026-12-22",
- "sourceVersion": "1797939642-9951",
+ "sourceVersion": "1797959285-dad2",
  "up": "z",
- "model": "model.glb?v=7e4f24f323",
+ "model": "model.glb?v=219bcbed26",
  "bodies": [
   {
    "name": "washer_glass",
    "file": "washer_glass",
-   "label": "Glass seat washer 49.8/47.6 x 0.25",
-   "color": "#f4f4f0",
-   "material": "PTFE",
+   "label": "Glass seat washer 49.8/46.6 x 0.25",
+   "color": "#cfe8f4",
+   "material": "PET",
    "made": null,
    "bought": true,
    "bounds": [
@@ -105,7 +105,7 @@
     -86.5,
     30.01,
     30,
-    -71,
+    -72.2,
     89.99
    ]
   },
@@ -153,11 +153,11 @@
    "bought": false,
    "bounds": [
     -22.74,
-    -23.9,
+    -23,
     37.252,
     22.75,
-    -16,
-    82.396
+    -14.5,
+    81.581
    ]
   },
   {
@@ -168,10 +168,11 @@
    "material": "FR4",
    "made": null,
    "bought": true,
+   "designation": "Switch board A9: DRV5032FC, Si7615BDN, see switch board files",
    "bounds": [
     -7,
     -23.9,
-    79.8,
+    78.8,
     7,
     -16,
     82.5
@@ -185,6 +186,7 @@
    "material": "Copper",
    "made": null,
    "bought": true,
+   "designation": "Luminus SST-40 on 20 mm MCPCB",
    "bounds": [
     -10,
     -42.26,
@@ -219,6 +221,7 @@
    "material": "Borosilicate glass",
    "made": null,
    "bought": true,
+   "designation": "Tempered borosilicate sight glass 50 x 10 mm",
    "bounds": [
     -25,
     -84.25,
@@ -231,11 +234,12 @@
   {
    "name": "driver",
    "file": "driver",
-   "label": "Convoy 17 mm 5 A driver",
+   "label": "Convoy 17 mm 3V 5A 12-group driver",
    "color": "#14532d",
    "material": "FR4",
    "made": null,
    "bought": true,
+   "designation": "Convoy 17 mm 3V 5A 12-group linear driver for SST40",
    "bounds": [
     -8.5,
     -31,
@@ -358,10 +362,10 @@
    "bounds": [
     155.01,
     -8.998,
-    171,
+    173,
     173,
     8.998,
-    194
+    199
    ]
   },
   {
@@ -372,6 +376,7 @@
    "material": "PVC-U",
    "made": "saw",
    "bought": false,
+   "designation": "PVC-U pressure pipe 63 x 4.7 PN16, 140 mm",
    "bounds": [
     118.51,
     -31.498,
@@ -384,7 +389,7 @@
   {
    "name": "lid_disc",
    "file": "lid_disc",
-   "label": "PVC lid disc 63 x 20",
+   "label": "PVC lid disc 63 x 25",
    "color": "#5b6770",
    "material": "PVC-U",
    "made": "saw then drill",
@@ -395,7 +400,7 @@
     171,
     181.5,
     31.498,
-    191
+    196
    ]
   },
   {
@@ -406,6 +411,7 @@
    "material": "PVC-U",
    "made": null,
    "bought": true,
+   "designation": "GF PVC-U cap d63 721 960 111",
    "bounds": [
     113,
     -37,
@@ -423,6 +429,7 @@
    "material": "PVC-U",
    "made": null,
    "bought": true,
+   "designation": "",
    "bounds": [
     110.01,
     -39.998,
@@ -440,6 +447,7 @@
    "material": "PVC-U",
    "made": null,
    "bought": true,
+   "designation": "GF PVC-U union d63 PN16 721 510 111, complete",
    "bounds": [
     111.01,
     -38.998,
@@ -457,6 +465,7 @@
    "material": "PVC-U",
    "made": null,
    "bought": true,
+   "designation": "",
    "bounds": [
     100,
     -49.99,
@@ -484,6 +493,24 @@
    ]
   },
   {
+   "name": "grub",
+   "file": "grub",
+   "label": "Grub screw M3 x 4 A4",
+   "color": "#aeb4bc",
+   "material": "Stainless steel 316",
+   "made": null,
+   "bought": true,
+   "designation": "Grub screw M3 x 4, A4",
+   "bounds": [
+    136.55,
+    -15.5,
+    217.052,
+    139.45,
+    -11.5,
+    219.948
+   ]
+  },
+  {
    "name": "cable_tube",
    "file": "cable_tube",
    "label": "PVC pipe 25 x 1.9, potting tube",
@@ -493,8 +520,8 @@
    "bought": false,
    "bounds": [
     125.51,
-    -12.498,
-    184,
+    -12.5,
+    176,
     150.5,
     12.498,
     224
@@ -512,7 +539,7 @@
     122.5,
     -15.5,
     212,
-    153.5,
+    170,
     21.5,
     237
    ]
@@ -526,11 +553,11 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    123.41,
-    -26.598,
+    124,
+    -25.99,
     10,
-    176.6,
-    26.482,
+    176,
+    25.88,
     16
    ]
   },
@@ -543,29 +570,30 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    123.41,
-    -26.598,
+    124,
+    -25.99,
     78.45,
-    176.6,
-    26.482,
+    176,
+    25.88,
     84.45
    ]
   },
   {
    "name": "pcm",
    "file": "pcm",
-   "label": "1S protection board",
+   "label": "Protection board NKON YH10A",
    "color": "#1f7a4d",
    "material": "FR4",
    "made": null,
    "bought": true,
+   "designation": "NKON 1S PCM 4MOS YH10A",
    "bounds": [
-    147,
+    146.25,
     22.3,
     16,
-    153,
+    153.75,
     23.5,
-    78
+    70.9
    ]
   },
   {
@@ -594,12 +622,12 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    145.5,
+    144.75,
     20.4,
-    16,
-    154.5,
-    23.6,
-    78.45
+    12,
+    155.25,
+    25.75,
+    82.45
    ]
   },
   {
@@ -637,23 +665,6 @@
    ]
   },
   {
-   "name": "main_fuse",
-   "file": "main_fuse",
-   "label": "Main fuse 5 x 20 ceramic, T8A",
-   "color": "#e9ecef",
-   "material": "Alumina",
-   "made": null,
-   "bought": true,
-   "bounds": [
-    140,
-    -5.093,
-    88.252,
-    160,
-    0.1,
-    93.448
-   ]
-  },
-  {
    "name": "spacer",
    "file": "spacer",
    "label": "Pack spacer ring",
@@ -662,11 +673,11 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    123.51,
-    -26.498,
+    124,
+    -25.99,
     86.05,
-    176.5,
-    26.382,
+    176,
+    25.88,
     162
    ]
   },
@@ -679,29 +690,29 @@
    "made": null,
    "bought": true,
    "bounds": [
-    123.51,
-    -26.498,
+    124,
+    -25.99,
     162,
-    176.5,
-    26.498,
+    176,
+    25.99,
     171
    ]
   },
   {
    "name": "oring_glass",
    "file": "oring_glass",
-   "label": "O-ring 42 x 2",
+   "label": "O-ring 40 x 2",
    "color": "#111111",
    "material": "NBR 70",
    "made": null,
    "bought": true,
    "bounds": [
-    -23.04,
+    -22.45,
     -74.25,
-    36.952,
-    23.05,
+    37.56,
+    22.45,
     -72.75,
-    83.048
+    82.44
    ]
   },
   {
@@ -749,10 +760,10 @@
    "bounds": [
     158.006,
     -5.999,
-    186.3,
+    188.8,
     170,
     5.999,
-    188.3
+    191.2
    ]
   },
   {
@@ -800,7 +811,7 @@
    "bounds": [
     127.41,
     -10.598,
-    188,
+    176,
     148.6,
     10.598,
     224
@@ -817,7 +828,7 @@
    "bounds": [
     133,
     -4.99,
-    184,
+    171,
     143,
     4.99,
     270
@@ -866,12 +877,12 @@
    "made": null,
    "bought": true,
    "bounds": [
-    20.207,
+    17.557,
     -8,
-    44.002,
-    25.7,
+    40.218,
+    23.05,
     11,
-    49.498
+    45.714
    ]
   },
   {
@@ -885,10 +896,10 @@
    "bounds": [
     -12.25,
     -63.491,
-    92.502,
+    92.902,
     11.75,
     -56.5,
-    99.498
+    99.898
    ]
   },
   {
@@ -902,10 +913,10 @@
    "bounds": [
     -10.95,
     -64.04,
-    92.5,
+    92.9,
     -7.75,
     -55.96,
-    99.5
+    99.9
    ]
   },
   {
@@ -916,6 +927,7 @@
    "material": "Li-ion cell",
    "made": null,
    "bought": true,
+   "designation": "Molicel INR21700-P50B",
    "bounds": [
     139.235,
     -23.773,
@@ -933,6 +945,7 @@
    "material": "Li-ion cell",
    "made": null,
    "bought": true,
+   "designation": "Molicel INR21700-P50B",
    "bounds": [
     150.493,
     -4.273,
@@ -950,6 +963,7 @@
    "material": "Li-ion cell",
    "made": null,
    "bought": true,
+   "designation": "Molicel INR21700-P50B",
    "bounds": [
     127.977,
     -4.273,
@@ -1004,10 +1018,10 @@
    "bounds": [
     -14,
     -35,
-    91,
+    91.2,
     9,
     -29,
-    101
+    100.8
    ]
   },
   {
@@ -1196,94 +1210,115 @@
     -19.8,
     46.749
    ]
+  },
+  {
+   "name": "spring_1",
+   "file": "spring",
+   "label": "Compression spring 4 x 8, at 6 mm",
+   "color": "#c9ced6",
+   "material": "Stainless steel 302",
+   "made": null,
+   "bought": true,
+   "designation": "Compression spring OD 4 mm, free length 8 mm, about 5 N/mm",
+   "bounds": [
+    13.976,
+    -24,
+    69.186,
+    17.973,
+    -18,
+    73.184
+   ]
+  },
+  {
+   "name": "spring_2",
+   "file": "spring",
+   "label": "Compression spring 4 x 8, at 6 mm",
+   "color": "#c9ced6",
+   "material": "Stainless steel 302",
+   "made": null,
+   "bought": true,
+   "designation": "Compression spring OD 4 mm, free length 8 mm, about 5 N/mm",
+   "bounds": [
+    -17.97,
+    -24,
+    69.186,
+    -13.973,
+    -18,
+    73.184
+   ]
+  },
+  {
+   "name": "spring_3",
+   "file": "spring",
+   "label": "Compression spring 4 x 8, at 6 mm",
+   "color": "#c9ced6",
+   "material": "Stainless steel 302",
+   "made": null,
+   "bought": true,
+   "designation": "Compression spring OD 4 mm, free length 8 mm, about 5 N/mm",
+   "bounds": [
+    -17.97,
+    -24,
+    46.816,
+    -13.973,
+    -18,
+    50.814
+   ]
+  },
+  {
+   "name": "spring_4",
+   "file": "spring",
+   "label": "Compression spring 4 x 8, at 6 mm",
+   "color": "#c9ced6",
+   "material": "Stainless steel 302",
+   "made": null,
+   "bought": true,
+   "designation": "Compression spring OD 4 mm, free length 8 mm, about 5 N/mm",
+   "bounds": [
+    13.976,
+    -24,
+    46.816,
+    17.973,
+    -18,
+    50.814
+   ]
   }
  ],
- "params": {},
+ "params": {
+  "oring": {
+   "r_in": 20.6,
+   "r_out": 23,
+   "z0": 3.5,
+   "h": 3
+  }
+ },
  "joints": [],
  "build": {
   "title": "Build it",
-  "about": "Lag delene og sett sammen lykten",
+  "about": "Print, lim, test tom, så bygg inn",
   "before": [
    {
-    "title": "Mål de kjøpte delene",
-    "note": "Noen mål i modellen er fra datablad, andre er antatt. Mål de ekte delene før du kapper, dreier eller printer noe."
+    "title": "Mål de kjøpte delene først",
+    "note": "Innvendig rørmål (holderne er 52 mm), unionens spor, skulder og mutter, bunnkappens dybde, kortmål på vernekortet. Endre modellen før print."
    }
   ],
   "making": [
-   {
-    "bodies": [
-     "head"
-    ],
-    "steps": [
-     {
-      "title": "Drei lyktehodet",
-      "note": "Av 60 mm rundstang i 6061. Utvendig form, boringer, glassete og O-ringspor.",
-      "by": "turn",
-      "from": "+z"
-     },
-     {
-      "title": "Bor skruehullene",
-      "note": "Tre hull for M3 bak, utenfor O-ringene.",
-      "by": "drill",
-      "from": "-z"
-     },
-     {
-      "title": "Skjær gjengene",
-      "note": "M56 × 1,5 til frontringen og tre M3 bak.",
-      "by": "thread"
-     },
-     {
-      "title": "Anodiser hodet",
-      "by": "coat",
-      "with": "dip"
-     }
-    ]
-   },
-   {
-    "bodies": [
-     "pill"
-    ],
-    "steps": [
-     {
-      "title": "Drei varmeblokken",
-      "note": "Skal ligge tett mot hodet, siden varmen går ut den veien.",
-      "by": "turn",
-      "from": "+z"
-     },
-     {
-      "title": "Bor hull for ledninger og skruer",
-      "by": "drill"
-     }
-    ]
-   },
-   {
-    "bodies": [
-     "pipe"
-    ],
-    "steps": [
-     {
-      "title": "Kapp PVC-røret",
-      "note": "Trykkrør 63 × 4,7 mm, 140 mm langt. Rett kutt er viktig for limflaten.",
-      "by": "saw",
-      "with": "hand"
-     }
-    ]
-   },
    {
     "bodies": [
      "lid_disc"
     ],
     "steps": [
      {
-      "title": "Kapp lokkskiven",
-      "note": "En 20 mm tykk skive av PVC-rundstang.",
+      "title": "Sag skiven",
+      "note": "25 mm av 63 mm PVC-stang, rett snitt.",
       "by": "saw",
-      "with": "band"
+      "with": "hand"
      },
      {
-      "title": "Bor lokkskiven",
-      "note": "Ett hull til kabelrøret og ett til avlastningspluggen.",
-      "by": "drill"
+      "title": "Bor hullene",
+      "note": "12 mm gjennom for pluggen. 19 mm gjennom for kabelen, så 25 mm Forstner 20 mm dypt fra oversiden. 15 graders innløp (12 til 13,2 mm) øverst i pluggboringen med konisk brotsj eller sandpapir på dor. Spenn godt fast.",
+      "by": "drill",
+      "with": "cordless"
      }
     ]
    },
@@ -1317,139 +1352,149 @@
   ],
   "steps": [
    {
-    "title": "Legg LED-kortet på blokken",
-    "note": "Tynt lag varmepasta under kortet.",
+    "title": "Sett bunnkappen klar",
+    "note": "Tørr prøvemontering først: pakken (52 mm) skal gli fritt i røret.",
     "moves": [
      {
-      "up": "-y",
+      "from": "+z",
+      "add": [
+       "cap_bottom"
+      ],
       "on": [
-       "pill"
+       "head"
       ]
-     },
+     }
+    ]
+   },
+   {
+    "title": "Lim røret i bunnkappen",
+    "note": "140 mm trykkrør, helt i bunn i muffen.",
+    "moves": [
+     {
+      "from": "+z",
+      "glue": true,
+      "add": [
+       "pipe"
+      ],
+      "on": [
+       "cap_bottom"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Lim lokket: rør i skiven",
+    "note": "Kapp 48 mm av 25 mm rør og bor en 3,2 mm grop 42,5 mm fra nedre ende, 90 grader fra retningen mot pluggen, rett motsatt spalten i klemmen. Dybdestopp 1,0 mm INKLUDERT borspissen (ikke gjennom). PVC-primer og lim. Trykk til røret stopper mot leppen (20 mm inn). La herde etter limets datablad.",
+    "moves": [
+     {
+      "from": "+z",
+      "glue": true,
+      "add": [
+       "cable_tube"
+      ],
+      "on": [
+       "lid_disc"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Tre unionsmutteren på halvdelen",
+    "note": "Mutteren MÅ på union_b før skiven limes inn. Kontroller på den kjøpte unionen hvilken vei den skal.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "union_nut"
+      ],
+      "on": [
+       "union_b"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Lim skiven i unionshalvdelen",
+    "note": "Ned til den ligger jevnt på skulderen. Ingen lim på tetteflaten.",
+    "moves": [
+     {
+      "from": "+z",
+      "glue": true,
+      "add": [
+       "lid_disc"
+      ],
+      "on": [
+       "union_b"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Lim den andre halvdelen på røret",
+    "note": "Union-flaten må stå vinkelrett. Vern O-ringsporet mot lim.",
+    "moves": [
+     {
+      "from": "+z",
+      "glue": true,
+      "add": [
+       "union_a"
+      ],
+      "on": [
+       "pipe"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "PORT 1: støp kabelen i lokket",
+    "note": "Tre kabelen gjennom leppen, teip tett under, fyll PU ovenfra. La herde helt. Trekk 100 N. Lodd XT30 på innsiden. FØR andre ende støpes: tre klemmen og knekkvernet for lokket, så knekkvernet og klemmen for hodet, inn på kabelen (de kan ikke legges på etterpå).",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "cable_lid",
+       "potting_lid",
+       "bend_relief_lid"
+      ],
+      "on": [
+       "lid_disc"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Støp kabelen i bakdekselet",
+    "note": "Andre enden av samme kabel. Støp i koppen, så klemme og knekkvern. Trekk 100 N.",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "cable",
+       "potting_cap",
+       "cable_clamp",
+       "bend_relief",
+       "screw_clamp_head_1",
+       "screw_clamp_head_2"
+      ],
+      "on": [
+       "endcap"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett inn glasset",
+    "note": "Glassets fas skal helst være under 0,5 mm og aldri over 0,8 mm. Mål glasstykkelsen t med skyvelær FØR pakningen printes: pakningstykkelse = 10,95 mm - t (t = 10,0 gir 0,95). Sett PET-skive 0,25 i setet FØRST, så O-ring 40x2, glass, pakning og ring. Skru til for hånd. Det skal fortsatt være glipe (ca. 1,2 mm, minst 0,5) mellom ringen og skulderen på hodet: står ringen mot skulderen, klemmes ikke glasset.",
+    "moves": [
      {
       "from": "-y",
       "add": [
-       "led"
-      ],
-      "on": [
-       "pill"
-      ]
-     },
-     {
-      "from": "-y",
-      "add": [
-       "led_gasket"
-      ],
-      "on": [
-       "led"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Skru fast driveren",
-    "note": "Klemmen holder driveren mot blokken. Ledningene til LED-en går gjennom hylsene.",
-    "moves": [
-     {
-      "from": "+y",
-      "add": [
-       "grommet_1",
-       "grommet_2"
-      ],
-      "on": [
-       "pill"
-      ]
-     },
-     {
-      "from": "+y",
-      "add": [
-       "driver"
-      ],
-      "on": [
-       "pill"
-      ]
-     },
-     {
-      "from": "+y",
-      "add": [
-       "driver_clamp"
-      ],
-      "on": [
-       "driver"
-      ]
-     },
-     {
-      "from": "+y",
-      "by": "screw",
-      "add": [
-       "screw_driver_1",
-       "screw_driver_2"
-      ],
-      "on": [
-       "driver_clamp"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Legg reflektoren i hodet",
-    "note": "Den går inn bakfra, for glassleppen foran er trangere enn reflektoren. Ikke ta på den blanke flaten.",
-    "moves": [
-     {
-      "from": "+y",
-      "add": [
-       "reflector"
-      ],
-      "on": [
-       "head"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Skyv varmeblokken inn i hodet",
-    "note": "Den går inn bakfra til den stopper mot skulderen.",
-    "moves": [
-     {
-      "from": "+y",
-      "by": "press",
-      "add": [
-       "pill"
-      ],
-      "on": [
-       "head"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Sett inn bryterkortet",
-    "note": "Hall-sensoren skal peke mot toppen av hodet.",
-    "moves": [
-     {
-      "from": "+y",
-      "add": [
-       "sleeve"
+       "washer_glass"
       ],
       "on": [
        "head"
       ]
      },
-     {
-      "from": "+y",
-      "add": [
-       "switchboard"
-      ],
-      "on": [
-       "sleeve"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Legg i O-ring og glass",
-    "note": "Sjekk at O-ringen er ren, fettet og ligger i sporet hele veien rundt.",
-    "moves": [
      {
       "from": "-y",
       "add": [
@@ -1462,19 +1507,10 @@
      {
       "from": "-y",
       "add": [
-       "washer_glass"
-      ],
-      "on": [
-       "head"
-      ]
-     },
-     {
-      "from": "-y",
-      "add": [
        "glass"
       ],
       "on": [
-       "washer_glass"
+       "head"
       ]
      },
      {
@@ -1483,14 +1519,9 @@
        "gasket_glass"
       ],
       "on": [
-       "glass"
+       "head"
       ]
-     }
-    ]
-   },
-   {
-    "title": "Skru på frontringen",
-    "moves": [
+     },
      {
       "from": "-y",
       "by": "screw",
@@ -1504,353 +1535,37 @@
     ]
    },
    {
-    "title": "Støp kabelen i endelokket",
-    "note": "Primer på kabelen først. La støpen herde helt.",
-    "moves": [
-     {
-      "from": "+y",
-      "add": [
-       "cable"
-      ],
-      "on": [
-       "endcap"
-      ]
-     },
-     {
-      "from": "+y",
-      "add": [
-       "potting_cap"
-      ],
-      "on": [
-       "endcap"
-      ]
-     }
-    ]
+    "title": "PORT 2: trykktest TOM til 10 bar",
+    "note": "UTEN celler og elektronikk. Lukk hode (2 x O-ring 40x3) og kanister (union, plugg, klemme) med tørkepapir inni. Trinn 1, 3, 6,5 og 10 bar, hold lenge. Taudykk: 10/30/65/100 m med dybdelogger og lodd, aldri løkke rundt hånden. Papiret skal være knusktørt. Lekkasje = stopp. En lekk enhet kan komme opp under trykk: pek endene bort og åpne sakte. Ta så fra hverandre igjen.",
+    "show": [
+     "head",
+     "endcap",
+     "pipe",
+     "lid_disc"
+    ],
+    "moves": []
    },
    {
-    "title": "Fest kabelklemmen",
-    "moves": [
-     {
-      "from": "+y",
-      "add": [
-       "cable_clamp"
-      ],
-      "on": [
-       "endcap"
-      ]
-     },
-     {
-      "from": "+y",
-      "by": "screw",
-      "add": [
-       "screw_clamp_head_1",
-       "screw_clamp_head_2"
-      ],
-      "on": [
-       "cable_clamp"
-      ]
-     },
-     {
-      "from": "+y",
-      "add": [
-       "bend_relief"
-      ],
-      "on": [
-       "cable_clamp"
-      ]
-     }
-    ]
+    "title": "Etsing og lodding av sikringskortet",
+    "note": "Kontroller at kortet måler 48,0 mm. Lodd F1-F3 (453, 7 A) og F4 (453, 8 A), og tråd gjennom hvert hull på begge sider. Ohm-mål.",
+    "show": [
+     "fuse_board"
+    ],
+    "moves": []
    },
    {
-    "title": "Sett O-ringene på endelokket",
-    "note": "To O-ringer 40 × 3 mm, med litt silikonfett.",
-    "moves": [
-     {
-      "from": "-y",
-      "add": [
-       "oring_cap_1"
-      ],
-      "on": [
-       "endcap"
-      ]
-     },
-     {
-      "from": "-y",
-      "add": [
-       "oring_cap_2"
-      ],
-      "on": [
-       "endcap"
-      ]
-     }
-    ]
+    "title": "STOPP: punktsveis fliker, aldri lodd på celle",
+    "note": "Loddebolt skal ALDRI på en celle: varmen kan skade separatoren og gi brann, også lenge etterpå. Nikkelfliker PUNKTSVEISES på løse celler. Har du ikke punktsveiser: stopp her og få det gjort. Celler innen 0,05 V, isolasjonsring på hver +pol.",
+    "show": [
+     "cell_1",
+     "cell_2",
+     "cell_3"
+    ],
+    "moves": []
    },
    {
-    "title": "Lukk hodet",
-    "note": "Trekk de tre skruene jevnt.",
-    "moves": [
-     {
-      "from": "+y",
-      "by": "press",
-      "add": [
-       "endcap"
-      ],
-      "on": [
-       "head"
-      ]
-     },
-     {
-      "from": "+y",
-      "by": "screw",
-      "add": [
-       "screw_cap_1",
-       "screw_cap_2",
-       "screw_cap_3"
-      ],
-      "on": [
-       "endcap"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Tre på bryterkragen",
-    "note": "Magneten i skyveren styrer hall-bryteren. Låsepinnen hindrer at lyset slås på ved et uhell.",
-    "moves": [
-     {
-      "from": "-y",
-      "by": "snap",
-      "add": [
-       "switch_collar"
-      ],
-      "on": [
-       "head"
-      ]
-     },
-     {
-      "from": "-z",
-      "add": [
-       "magnet"
-      ],
-      "on": [
-       "slider"
-      ]
-     },
-     {
-      "from": "-y",
-      "add": [
-       "slider"
-      ],
-      "on": [
-       "switch_collar"
-      ]
-     },
-     {
-      "from": "-x",
-      "add": [
-       "lock_pin"
-      ],
-      "on": [
-       "switch_collar"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Klem fast håndtaket",
-    "moves": [
-     {
-      "from": "-y",
-      "add": [
-       "goodman"
-      ],
-      "on": [
-       "head"
-      ]
-     },
-     {
-      "from": "-x",
-      "add": [
-       "clamp_nut"
-      ],
-      "on": [
-       "goodman"
-      ]
-     },
-     {
-      "from": "+x",
-      "by": "screw",
-      "add": [
-       "clamp_bolt"
-      ],
-      "on": [
-       "goodman"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Sett på støtringen",
-    "note": "Den er tegnet litt foran hodet i modellen.",
-    "moves": [
-     {
-      "from": "-y",
-      "by": "press",
-      "add": [
-       "lens_cap"
-      ],
-      "on": [
-       "bezel"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Lim nedre kanisterhalvdel",
-    "note": "Rens begge flatene før liming, og følg herdetiden til limet.",
-    "moves": [
-     {
-      "from": "+z",
-      "by": "press",
-      "glue": true,
-      "add": [
-       "pipe"
-      ],
-      "on": [
-       "cap_bottom"
-      ]
-     },
-     {
-      "from": "+z",
-      "by": "press",
-      "glue": true,
-      "add": [
-       "union_a"
-      ],
-      "on": [
-       "pipe"
-      ]
-     },
-     {
-      "up": "+z",
-      "on": [
-       "cap_bottom"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Lim lokkskiven i unionen",
-    "note": "Skiven hviler på skulderen inne i unionens løse halvdel.",
-    "moves": [
-     {
-      "from": "+z",
-      "by": "press",
-      "glue": true,
-      "add": [
-       "lid_disc"
-      ],
-      "on": [
-       "union_b"
-      ]
-     },
-     {
-      "from": "+z",
-      "by": "press",
-      "glue": true,
-      "add": [
-       "cable_tube"
-      ],
-      "on": [
-       "lid_disc"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Tre på unionsmutteren",
-    "moves": [
-     {
-      "from": "-z",
-      "add": [
-       "union_nut"
-      ],
-      "on": [
-       "union_b"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Støp kabelen i lokket",
-    "note": "Samme støpemasse og primer som i hodet.",
-    "moves": [
-     {
-      "from": "+z",
-      "add": [
-       "cable_lid"
-      ],
-      "on": [
-       "cable_tube"
-      ]
-     },
-     {
-      "from": "+z",
-      "add": [
-       "potting_lid"
-      ],
-      "on": [
-       "cable_tube"
-      ]
-     },
-     {
-      "from": "+z",
-      "add": [
-       "cable_clamp_lid"
-      ],
-      "on": [
-       "cable_tube"
-      ]
-     },
-     {
-      "from": "+z",
-      "add": [
-       "bend_relief_lid"
-      ],
-      "on": [
-       "cable_clamp_lid"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Sett inn avlastningspluggen",
-    "note": "Pluggen er ment å slippe ut trykk innenfra.",
-    "moves": [
-     {
-      "from": "-z",
-      "add": [
-       "oring_plug"
-      ],
-      "on": [
-       "relief_plug"
-      ]
-     },
-     {
-      "from": "+z",
-      "by": "press",
-      "add": [
-       "relief_plug"
-      ],
-      "on": [
-       "lid_disc"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Sett cellene i holderen",
-    "note": "Tre 21700-celler i parallell. Sjekk at alle har samme spenning før de kobles, og la noen som kan litiumbatterier kontrollere pakken.",
+    "title": "Bygg cellepakken",
+    "note": "Sveis minusbånd og én plussflik per celle. Sett i holderne. Lodd så KUN på flikenden ved kretskortet, én celle om gangen, med kort loddetid. Mål polaritet før hver lodding. Vernebriller, isolert verktøy, sand tilgjengelig.",
     "moves": [
      {
       "from": "+z",
@@ -1863,7 +1578,6 @@
      },
      {
       "from": "-z",
-      "by": "screw",
       "add": [
        "tie_nut_1"
       ],
@@ -1892,29 +1606,15 @@
       "on": [
        "cell_1"
       ]
-     }
-    ]
-   },
-   {
-    "title": "Sett på toppen av pakken",
-    "note": "Én sikring per celle, og en hovedsikring på 8 A.",
-    "moves": [
-     {
-      "from": "+z",
-      "add": [
-       "pcm_carrier"
-      ],
-      "on": [
-       "holder_low"
-      ]
      },
      {
       "from": "+y",
       "add": [
+       "pcm_carrier",
        "pcm"
       ],
       "on": [
-       "pcm_carrier"
+       "holder_low"
       ]
      },
      {
@@ -1937,28 +1637,265 @@
      },
      {
       "from": "+z",
-      "by": "screw",
       "add": [
        "tie_nut_2"
       ],
       "on": [
        "tie_rod"
       ]
-     },
+     }
+    ]
+   },
+   {
+    "title": "Lag bryterkortet",
+    "note": "Bestill kortet (Gerber i kretskort/ i zip) og lodd etter skjemaet: DRV5032FC, Si7615BDN (varmluft), C1 1 µF, R1 100 ohm, R2 10 kohm, R3 100 kohm, D1 BAT54WS (SOD-323), D2 BZT52C5V1S (SOD-323) og D3 SMF5.0CA. Polaritet, streken i silketrykket er katoden: D1 har katoden ytterst mot kortkanten (anoden innerst), D2 har katoden på padden mot C1. Test med lab-forsyning før montering: ingen strøm ut uten magnet.",
+    "show": [
+     "switchboard"
+    ],
+    "moves": []
+   },
+   {
+    "title": "PORT 3: benketest elektronikken",
+    "note": "Utenfor huset. Først strømbegrenset lab-forsyning 3,7 V / 0,2 A, så pakken. Mål strøm, spenningsfall, temperatur, lavspenningsvarsel og temperaturnedtrapping. På bryterkortet: V(OUT)-V(VCC) skal være under 0,3 V uten magnet, lyset tennes med slideren PÅ og er helt av i AV (også med lås), ved 3,0 og 4,2 V. Mål hvilestrømmen ved 4,2 V med slideren i AV (mikroamperemeter i pluss): SMF5.0CA kan ifølge datablad lekke opptil 800 µA ved 5 V, som tømmer ca. 0,6 Ah i måneden. Over 100 µA: bytt til en del med lavere lekkasje (sjekk datablad) eller koble fra XT30 ved lagring.",
+    "show": [
+     "fuse_board",
+     "driver",
+     "switchboard"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Sett LED og driver i pillen",
+    "note": "Lim MCPCB i setet med varmeledende epoksy, press til den er herdet. Isolasjonspakning, ledninger gjennom hylsene, driver med klemme.",
+    "moves": [
      {
-      "from": "+z",
+      "from": "-y",
       "add": [
-       "main_fuse"
+       "led",
+       "led_gasket"
       ],
       "on": [
-       "fuse_board"
+       "pill"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "grommet_1",
+       "grommet_2"
+      ],
+      "on": [
+       "pill"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "driver"
+      ],
+      "on": [
+       "pill"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "driver_clamp"
+      ],
+      "on": [
+       "pill"
+      ]
+     },
+     {
+      "from": "+y",
+      "by": "screw",
+      "add": [
+       "screw_driver_1",
+       "screw_driver_2"
+      ],
+      "on": [
+       "driver_clamp"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "switchboard"
+      ],
+      "on": [
+       "sleeve"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "spring_1",
+       "spring_2",
+       "spring_3",
+       "spring_4"
+      ],
+      "on": [
+       "sleeve"
       ]
      }
     ]
    },
    {
-    "title": "Senk pakken i kanisteren",
-    "note": "Skumputen holder pakken på plass.",
+    "title": "Lukk hodet",
+    "note": "Reflektor, pille med pasta på sidene, hylse med fire fjærer. Tappen under hylsen ned i hullet i bakdekselet (kortsporet mot bryteren). Skruehullene er skjeve med vilje, så bakdekselet passer bare én vei: den alene skruen uten forskyvning (øverst) skal ligge på brytersiden. Bakdekselet presser fjærene (ca. 2 mm) så pillen alltid ligger mot kanten. Lodd kabelen til bryterkortet. Fest kortet i sporet med en stripe kaptontape over hylsen (ingen kobber mot husveggen). To fettede O-ringer 40x3.",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "reflector"
+      ],
+      "on": [
+       "head"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "pill"
+      ],
+      "on": [
+       "head"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "sleeve"
+      ],
+      "on": [
+       "head"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "oring_cap_1",
+       "oring_cap_2"
+      ],
+      "on": [
+       "endcap"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "endcap"
+      ],
+      "on": [
+       "head"
+      ]
+     },
+     {
+      "from": "+y",
+      "by": "screw",
+      "add": [
+       "screw_cap_1",
+       "screw_cap_2",
+       "screw_cap_3"
+      ],
+      "on": [
+       "endcap"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Fest bryter og håndtak",
+    "note": "Magnet limes i slideren. Krage, slider, så håndtak og låsepinne. Sett slideren midt over den øverste bakdekselskruen, så magneten står over hall-sensoren.",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "switch_collar"
+      ],
+      "on": [
+       "head"
+      ]
+     },
+     {
+      "from": "-z",
+      "add": [
+       "magnet"
+      ],
+      "on": [
+       "slider"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "slider"
+      ],
+      "on": [
+       "switch_collar"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "goodman"
+      ],
+      "on": [
+       "head"
+      ]
+     },
+     {
+      "from": "-x",
+      "add": [
+       "lock_pin"
+      ],
+      "on": [
+       "switch_collar"
+      ]
+     },
+     {
+      "from": "+x",
+      "add": [
+       "clamp_bolt"
+      ],
+      "on": [
+       "goodman"
+      ]
+     },
+     {
+      "from": "-x",
+      "add": [
+       "clamp_nut"
+      ],
+      "on": [
+       "goodman"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "lens_cap"
+      ],
+      "on": [
+       "bezel"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "PORT 4: tett test av ferdig enhet",
+    "note": "Ferdig lukket hode med elektronikk, kanisteren UTEN cellepakke (XT30 teipet, tørkepapir inni). Vei hodet. Trinn til 10 bar. Etterpå, i denne rekkefølgen: 1) tørk utvendig, vei hodet (uendret, vekt med 1 g oppløsning), se etter dugg bak glasset; 2) åpne unionen, papiret skal være tørt; 3) koble strømbegrenset lab-forsyning 3,7 V til XT30 og tenn noen sekunder (LED-en blir fort varm i luft). Først da settes pakken i. Merk: unionen er da åpnet, så neste lukking er ikke trykktestet. Se over O-ringen og ta et grunt prøvedykk med backup-lykt.",
+    "show": [
+     "head",
+     "endcap",
+     "lid_disc",
+     "pipe"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Sett pakken i kanisteren",
+    "note": "Avstandsring og skumpute over pakken. Koble XT30 mot lokket med 10 cm slakk.",
     "moves": [
      {
       "from": "+z",
@@ -1966,32 +1903,34 @@
        "holder_low"
       ],
       "on": [
-       "pipe"
+       "cap_bottom"
       ]
      },
      {
       "from": "+z",
       "add": [
-       "spacer"
+       "spacer",
+       "foam"
       ],
       "on": [
        "holder_up"
       ]
      },
      {
-      "from": "+z",
+      "from": "+y",
+      "by": "snap",
       "add": [
-       "foam"
+       "saddle"
       ],
       "on": [
-       "spacer"
+       "cap_bottom"
       ]
      }
     ]
    },
    {
-    "title": "Steng kanisteren",
-    "note": "O-ringen i unionen er tetningen. Den skal være ren og hel.",
+    "title": "Lukk kanisteren",
+    "note": "Tørk og se over unionens O-ring, tynt lag silikonfett. Skru igjen mutteren for hånd. Sett i pluggen med snor, så klemmen med armen over pluggen. Skru settskruen ned i gropen i røret: klemmen skal ikke kunne vris eller dras av.",
     "moves": [
      {
       "from": "+z",
@@ -2010,79 +1949,136 @@
       "on": [
        "union_a"
       ]
-     }
-    ]
-   },
-   {
-    "title": "Klips på beltefestet",
-    "moves": [
+     },
+     {
+      "from": "-z",
+      "add": [
+       "oring_plug"
+      ],
+      "on": [
+       "relief_plug"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "relief_plug"
+      ],
+      "on": [
+       "lid_disc"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "cable_clamp_lid"
+      ],
+      "on": [
+       "cable_tube"
+      ]
+     },
      {
       "from": "-y",
-      "by": "snap",
       "add": [
-       "saddle"
+       "grub"
       ],
       "on": [
-       "cap_bottom"
+       "cable_clamp_lid"
       ]
      }
     ]
    },
    {
-    "title": "Kabelen binder delene sammen",
-    "note": "Lyktehodet og kanisteren henger sammen med kabelen, som ikke er tegnet i full lengde. Ikke bruk lykten til dykking: den er ikke trykktestet.",
-    "moves": [
-     {
-      "from": "+x",
-      "add": [
-       "cap_bottom"
-      ],
-      "on": [
-       "cable"
-      ]
-     }
-    ]
+    "title": "Kontroll hver gang",
+    "note": "Etter hver lukking: se at mutter, plugg og klemme sitter. Etter skifte av O-ring eller åpnet hode: test tomt med papir grunt først. Lading bare med åpen union. Alltid kjøpt backup-lykt.",
+    "moves": []
    }
   ],
   "buy": [
    {
-    "count": 1,
-    "name": "Silikonfett til O-ringer"
+    "name": "PVC rundstang 63 mm",
+    "note": "25 mm lengde til lokkskiven"
    },
    {
-    "name": "Varmepasta",
-    "note": "Mellom LED-kort og varmeblokk"
+    "name": "PVC trykkrør 25 x 1,9",
+    "note": "48 mm"
    },
    {
-    "name": "PVC-lim og rens",
-    "note": "Til trykkrør av PVC-U"
+    "name": "POM rundstang 20 mm",
+    "note": "Avlastningsplugg, 26 mm"
    },
    {
-    "name": "Polyuretan støpemasse med primer",
-    "note": "Til kabelinnstøpingen i begge ender"
+    "name": "O-ring 9 x 2 NBR"
+   },
+   {
+    "count": 2,
+    "name": "O-ring 40 x 3 NBR"
+   },
+   {
+    "name": "O-ring 40 x 2 NBR (glass)"
+   },
+   {
+    "name": "Varmeledende epoksy og kjølepasta"
+   },
+   {
+    "name": "Bryterkort fra Gerber + komponenter"
+   },
+   {
+    "name": "O-ring til union (følger unionen)"
+   },
+   {
+    "name": "PVC-primer og lim"
+   },
+   {
+    "name": "PU-støpemasse"
+   },
+   {
+    "name": "Silikonfett"
+   },
+   {
+    "count": 3,
+    "name": "Littelfuse 453 7 A"
+   },
+   {
+    "name": "Littelfuse 453 8 A"
+   },
+   {
+    "name": "XT30 kontaktpar"
+   },
+   {
+    "name": "FR4 tosidig 50 x 50"
+   },
+   {
+    "name": "Nikkelbånd"
    }
   ],
   "tools": [
    {
-    "name": "Dreiebenk"
+    "name": "punktsveiser (lån, påkrevd)"
    },
    {
-    "name": "Søylebor"
+    "name": "varmluft til lodding"
    },
    {
     "name": "3D-printer"
    },
    {
-    "name": "Finsag med gjærkasse"
+    "name": "baufil eller båndsag"
    },
    {
-    "name": "Loddebolt"
+    "name": "boremaskin, 12, 19, 21 og 25 mm (Forstner)"
    },
    {
-    "name": "Umbrakonøkler til M3 og M4"
+    "name": "dreiebenk (kun plugg og lyktehode)"
    },
    {
-    "name": "M3 gjengetapp"
+    "name": "loddebolt"
+   },
+   {
+    "name": "multimeter"
+   },
+   {
+    "name": "lab-strømforsyning"
    }
   ]
  },
