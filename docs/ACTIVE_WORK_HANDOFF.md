@@ -51,6 +51,7 @@ Continue finishing **all existing V2 capabilities**, incrementally. **One indepe
 
 | ID | Priority | Area / acceptance criterion | Status as of 2026-10-24 | External blocker |
 | --- | --- | --- | --- | --- |
+| 2026-12-22 | Siving-Mon: penere sprites | Claude | feat/siving-mon-sprites | tools/shade_sprites.py har gitt de prosedyretegnede monstrene volum og runde øyne (SpriteCook-monstrene er urørt; verktøyet merker filene så de ikke skygges to ganger). Pust i kamp. Neste: kulere puslerom. |
 | 2026-12-22 | Siving-Mon: levende tittelskjerm | Claude | feat/siving-mon-tittelskjerm | js/title.js: animert Trondheimsscene bak startmenyen (banner på mobil). Bygger på venner-grenen (PR #293). Neste: penere sprites, så puslerom. |
 | 2026-12-22 | Siving-Mon: venner på kartet | Claude | feat/siving-mon-venner-live | Ny `live`-handling i sivingmon.php og js/live.js: andre spillere går på alle kart med følgesvenn, kan utfordres, byttes med, besøkes og få reaksjoner. Innstilling «Vis meg på kartet» (på som standard). Testet med to nettlesere mot lokal PHP. Neste: eieren laster opp sivingmon.php til NTNU etter merge; til da virker bare den gamle hub-visningen. |
 | 2026-12-21 | Dykkerkart: klubblister | Claude | data/klubbsteder | Steder fra klubbene i Sandefjord, Tønsberg, Grimstad og Herøy, dybde på ca. 230 naturdykk, og rettet merknad på Herøy/Olaf Kyrre. Neste: flere klubber med åpne lister, og resten av Herøy-listen. |
