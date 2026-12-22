@@ -28,11 +28,11 @@ async function main() {
   if (!response.ok) throw new Error("Fant ikke denne modellen.");
   const data = await response.json();
   $("title").textContent = data.title; document.title = `${data.title} – bygg og prøv`;
-  $("back").href = `../../#/projects/${slug}`;
+  $("back").href = `../../#/projects/${/^[a-z0-9][a-z0-9-]{0,60}$/.test(data.project || "") ? data.project : slug}`;
   const player = await createPlayer($("stage"), data, base);
   $("message").textContent = "";
 
-  const tabs = {build: data.build && $("tab-build"), try: data.try && $("tab-try")}, dark = Boolean(data.try) && (/"finish":"glow"/.test(JSON.stringify(data.try)) || [data.try, ...data.try.scenes].some(t => Object.keys(t.lights || {}).length > 0));
+  const tabs = {build: data.build && $("tab-build"), try: data.try && $("tab-try")}, dark = data.try?.dark ?? (Boolean(data.try) && (/"finish":"glow"/.test(JSON.stringify(data.try)) || [data.try, ...data.try.scenes].some(t => Object.keys(t.lights || {}).length > 0)));
   const show = name => {
     for (const k of ["build", "try"]) { $(`tab-${k}`).setAttribute("aria-selected", String(k === name)); $(`tab-${k}`).tabIndex = k === name ? 0 : -1; $(`panel-${k}`).hidden = k !== name; }
     $("stage").classList.toggle("dark", name === "try" && dark);
@@ -76,7 +76,7 @@ async function main() {
         for (const b of s.buttons) { const e = el("button", b.label); e.dataset.i = String(b.i); e.addEventListener("click", () => player.try.press(b.i)); $("buttons").append(e); }
         const knob = (label, x, act) => { const l = document.createElement("label"), r = document.createElement("input"), row = document.createElement("span"); l.className = "knob"; row.append(el("b", label), document.createElement("output")); r.type = "range"; r.min = x.range[0]; r.max = x.range[1]; r.step = x.step || "any"; r.value = x.value; r.addEventListener("input", () => act(Number(r.value))); l.append(row, r); $("sliders").append(l); };
         s.sliders.forEach(x => knob(x.name, x, v => player.try.slide(x.id, v)));
-        s.joints.forEach(j => knob(j.name.replaceAll("_", " "), j, v => player.try.joint(j.name, v)));
+        s.joints.forEach(j => knob(data.try.jointNames?.[j.name] || j.name.replaceAll("_", " "), j, v => player.try.joint(j.name, v)));
       }
       $("scene").value = String(s.index);
       for (const e of $("buttons").children) e.disabled = !s.buttons.find(b => String(b.i) === e.dataset.i)?.enabled;

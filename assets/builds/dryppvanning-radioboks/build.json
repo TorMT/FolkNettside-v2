@@ -1,0 +1,3277 @@
+{
+ "v": 1,
+ "slug": "dryppvanning-radioboks",
+ "project": "dryppvanning-tommeventil",
+ "title": "Tømmeboks A – radiostyrt",
+ "imported": "2026-12-22",
+ "sourceVersion": "1797952242-adc5",
+ "up": "z",
+ "model": "model.glb?v=081547cbab",
+ "bodies": [
+  {
+   "name": "printed_box.body",
+   "file": "valve_body",
+   "label": "Kuleventil, messinghus",
+   "color": "#c9a24a",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "Motorisert kuleventil G1/2 innv., DC 3-6 V, 2-leder",
+   "bounds": [
+    -220,
+    -14,
+    -14,
+    -160,
+    14,
+    18.5
+   ]
+  },
+  {
+   "name": "bought_box.body",
+   "file": "valve_body",
+   "label": "Kuleventil, messinghus",
+   "color": "#c9a24a",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "Motorisert kuleventil G1/2 innv., DC 3-6 V, 2-leder",
+   "bounds": [
+    265,
+    -14,
+    -14,
+    325,
+    14,
+    18.5
+   ]
+  },
+  {
+   "name": "printed_box.ball_valve",
+   "file": "valve_ball",
+   "label": "Kule",
+   "color": "#cfd4d8",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -200,
+    -7.599,
+    -10,
+    -180,
+    7.599,
+    10
+   ]
+  },
+  {
+   "name": "bought_box.ball_valve",
+   "file": "valve_ball",
+   "label": "Kule",
+   "color": "#cfd4d8",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    285,
+    -7.599,
+    -10,
+    305,
+    7.599,
+    10
+   ]
+  },
+  {
+   "name": "printed_box.motor",
+   "file": "valve_motor",
+   "label": "Ventilmotor",
+   "color": "#5d666d",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -219,
+    -21,
+    18.5,
+    -160.2,
+    21,
+    60.5
+   ]
+  },
+  {
+   "name": "bought_box.motor",
+   "file": "valve_motor",
+   "label": "Ventilmotor",
+   "color": "#5d666d",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    266,
+    -21,
+    18.5,
+    324.8,
+    21,
+    60.5
+   ]
+  },
+  {
+   "name": "printed_box.gaskets[0]",
+   "file": "gasket",
+   "label": "Pakning 1/2 tomme",
+   "color": "#565a5e",
+   "material": "EPDM",
+   "made": null,
+   "bought": true,
+   "designation": "Flatpakning EPDM 26 x 21 x 2",
+   "bounds": [
+    -222,
+    -12.99,
+    -12.998,
+    -220,
+    13,
+    12.998
+   ]
+  },
+  {
+   "name": "printed_box.gaskets[1]",
+   "file": "gasket",
+   "label": "Pakning 1/2 tomme",
+   "color": "#565a5e",
+   "material": "EPDM",
+   "made": null,
+   "bought": true,
+   "designation": "Flatpakning EPDM 26 x 21 x 2",
+   "bounds": [
+    -160,
+    -12.99,
+    -12.998,
+    -158,
+    13,
+    12.998
+   ]
+  },
+  {
+   "name": "printed_box.gaskets[2]",
+   "file": "gasket",
+   "label": "Pakning 1/2 tomme",
+   "color": "#565a5e",
+   "material": "EPDM",
+   "made": null,
+   "bought": true,
+   "designation": "Flatpakning EPDM 26 x 21 x 2",
+   "bounds": [
+    -274,
+    -12.99,
+    -12.998,
+    -272,
+    13,
+    12.998
+   ]
+  },
+  {
+   "name": "bought_box.gaskets[0]",
+   "file": "gasket",
+   "label": "Pakning 1/2 tomme",
+   "color": "#565a5e",
+   "material": "EPDM",
+   "made": null,
+   "bought": true,
+   "designation": "Flatpakning EPDM 26 x 21 x 2",
+   "bounds": [
+    263,
+    -12.99,
+    -12.998,
+    265,
+    13,
+    12.998
+   ]
+  },
+  {
+   "name": "bought_box.gaskets[1]",
+   "file": "gasket",
+   "label": "Pakning 1/2 tomme",
+   "color": "#565a5e",
+   "material": "EPDM",
+   "made": null,
+   "bought": true,
+   "designation": "Flatpakning EPDM 26 x 21 x 2",
+   "bounds": [
+    325,
+    -12.99,
+    -12.998,
+    327,
+    13,
+    12.998
+   ]
+  },
+  {
+   "name": "bought_box.gaskets[2]",
+   "file": "gasket",
+   "label": "Pakning 1/2 tomme",
+   "color": "#565a5e",
+   "material": "EPDM",
+   "made": null,
+   "bought": true,
+   "designation": "Flatpakning EPDM 26 x 21 x 2",
+   "bounds": [
+    211,
+    -12.99,
+    -12.998,
+    213,
+    13,
+    12.998
+   ]
+  },
+  {
+   "name": "printed_box.tee",
+   "file": "tee",
+   "label": "T-stykke med trykkuttak",
+   "color": "#c9a24a",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "T-stykke messing G1/2 utv. x G1/2 innv., avgrening G1/4 innv.",
+   "bounds": [
+    -272,
+    -12.99,
+    -12.998,
+    -211,
+    13,
+    22
+   ]
+  },
+  {
+   "name": "bought_box.tee",
+   "file": "tee",
+   "label": "T-stykke med trykkuttak",
+   "color": "#c9a24a",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "T-stykke messing G1/2 utv. x G1/2 innv., avgrening G1/4 innv.",
+   "bounds": [
+    213,
+    -12.99,
+    -12.998,
+    274,
+    13,
+    22
+   ]
+  },
+  {
+   "name": "printed_box.sensor",
+   "file": "pressure_sensor",
+   "label": "Trykksensor 0-5 bar",
+   "color": "#b9c0c4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Trykksensor G1/4, 0-5 bar relativt, 3,3 V, IP67 med fast kabel",
+   "bounds": [
+    -260.702,
+    -11,
+    13,
+    -235.298,
+    11,
+    70.9
+   ]
+  },
+  {
+   "name": "bought_box.sensor",
+   "file": "pressure_sensor",
+   "label": "Trykksensor 0-5 bar",
+   "color": "#b9c0c4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Trykksensor G1/4, 0-5 bar relativt, 3,3 V, IP67 med fast kabel",
+   "bounds": [
+    224.298,
+    -11,
+    13,
+    249.702,
+    11,
+    70.9
+   ]
+  },
+  {
+   "name": "printed_box.adapter",
+   "file": "hose_adapter",
+   "label": "Slangenippel, printet",
+   "color": "#2f7a4d",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -317,
+    -15.588,
+    -13.5,
+    -263,
+    15.588,
+    13.5
+   ]
+  },
+  {
+   "name": "printed_box.basket",
+   "file": "drain_basket",
+   "label": "Utløpskurv",
+   "color": "#ee7a2b",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -169,
+    -14,
+    -14,
+    -124,
+    14,
+    14
+   ]
+  },
+  {
+   "name": "printed_box.hood",
+   "file": "hood",
+   "label": "Hette med antennemast",
+   "color": "#2f7a4d",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -231,
+    -29,
+    18.5,
+    -149,
+    39,
+    182
+   ]
+  },
+  {
+   "name": "printed_box.tray_back",
+   "file": "tray",
+   "label": "Delt bunn",
+   "color": "#ee7a2b",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -230,
+    0,
+    15,
+    -150,
+    63,
+    35
+   ]
+  },
+  {
+   "name": "printed_box.tray_front",
+   "file": "tray",
+   "label": "Delt bunn",
+   "color": "#ee7a2b",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -230,
+    -28,
+    15,
+    -150,
+    0,
+    22.5
+   ]
+  },
+  {
+   "name": "printed_box.saddle",
+   "file": "saddle",
+   "label": "Sal for elektronikk",
+   "color": "#e4e6e2",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -217,
+    -23.8,
+    24,
+    -163,
+    28,
+    63
+   ]
+  },
+  {
+   "name": "printed_box.board",
+   "file": "radio_board",
+   "label": "Radiokort",
+   "color": "#2b6e58",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "ESP32-C3 + LoRa SX1262 868 MHz + DRV8833 motordriver, analog inngang for trykksensor",
+   "bounds": [
+    -215,
+    28,
+    28.25,
+    -165,
+    32.2,
+    53.75
+   ]
+  },
+  {
+   "name": "printed_sender.board",
+   "file": "radio_board",
+   "label": "Radiokort",
+   "color": "#2b6e58",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "ESP32-C3 + LoRa SX1262 868 MHz + DRV8833 motordriver, analog inngang for trykksensor",
+   "bounds": [
+    -90,
+    4.8,
+    110.25,
+    -40,
+    9,
+    135.75
+   ]
+  },
+  {
+   "name": "bought_sender.board",
+   "file": "radio_board",
+   "label": "Radiokort",
+   "color": "#2b6e58",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "ESP32-C3 + LoRa SX1262 868 MHz + DRV8833 motordriver, analog inngang for trykksensor",
+   "bounds": [
+    74.25,
+    4.8,
+    29,
+    99.75,
+    9,
+    79
+   ]
+  },
+  {
+   "name": "bought_box.board",
+   "file": "radio_board",
+   "label": "Radiokort",
+   "color": "#2b6e58",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "ESP32-C3 + LoRa SX1262 868 MHz + DRV8833 motordriver, analog inngang for trykksensor",
+   "bounds": [
+    304.25,
+    20.8,
+    109,
+    329.75,
+    25,
+    159
+   ]
+  },
+  {
+   "name": "printed_box.holder",
+   "file": "battery_holder",
+   "label": "Batteriholder 3xAA",
+   "color": "#6b7278",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "Batteriholder 3 x AA i serie, 58 x 47 x 16 mm",
+   "bounds": [
+    -219,
+    -23.5,
+    63,
+    -161,
+    23.5,
+    76
+   ]
+  },
+  {
+   "name": "printed_sender.holder",
+   "file": "battery_holder",
+   "label": "Batteriholder 3xAA",
+   "color": "#6b7278",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "Batteriholder 3 x AA i serie, 58 x 47 x 16 mm",
+   "bounds": [
+    -94,
+    0,
+    33.5,
+    -36,
+    13,
+    80.5
+   ]
+  },
+  {
+   "name": "bought_sender.holder",
+   "file": "battery_holder",
+   "label": "Batteriholder 3xAA",
+   "color": "#6b7278",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "Batteriholder 3 x AA i serie, 58 x 47 x 16 mm",
+   "bounds": [
+    25.5,
+    -4,
+    25,
+    72.5,
+    9,
+    83
+   ]
+  },
+  {
+   "name": "bought_box.holder",
+   "file": "battery_holder",
+   "label": "Batteriholder 3xAA",
+   "color": "#6b7278",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "Batteriholder 3 x AA i serie, 58 x 47 x 16 mm",
+   "bounds": [
+    255.5,
+    12,
+    105,
+    302.5,
+    25,
+    163
+   ]
+  },
+  {
+   "name": "printed_box.cells[0]",
+   "file": "cell",
+   "label": "AA litium",
+   "color": "#ee9a52",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "AA litium 1,5 V (FR6). Estimert levetid ca. 2 år i tømmeboksen, ca. 10 år i håndsenderen. Bytt i boksen hver vår",
+   "bounds": [
+    -215,
+    -22,
+    64.4,
+    -164.8,
+    -7.6,
+    78.8
+   ]
+  },
+  {
+   "name": "printed_box.cells[1]",
+   "file": "cell",
+   "label": "AA litium",
+   "color": "#ee9a52",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "AA litium 1,5 V (FR6). Estimert levetid ca. 2 år i tømmeboksen, ca. 10 år i håndsenderen. Bytt i boksen hver vår",
+   "bounds": [
+    -215.2,
+    -7.2,
+    64.4,
+    -165,
+    7.2,
+    78.8
+   ]
+  },
+  {
+   "name": "printed_box.cells[2]",
+   "file": "cell",
+   "label": "AA litium",
+   "color": "#ee9a52",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "AA litium 1,5 V (FR6). Estimert levetid ca. 2 år i tømmeboksen, ca. 10 år i håndsenderen. Bytt i boksen hver vår",
+   "bounds": [
+    -215,
+    7.6,
+    64.4,
+    -164.8,
+    22,
+    78.8
+   ]
+  },
+  {
+   "name": "printed_sender.cells[0]",
+   "file": "cell",
+   "label": "AA litium",
+   "color": "#ee9a52",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "AA litium 1,5 V (FR6). Estimert levetid ca. 2 år i tømmeboksen, ca. 10 år i håndsenderen. Bytt i boksen hver vår",
+   "bounds": [
+    -90,
+    -2.8,
+    35,
+    -39.8,
+    11.6,
+    49.4
+   ]
+  },
+  {
+   "name": "printed_sender.cells[1]",
+   "file": "cell",
+   "label": "AA litium",
+   "color": "#ee9a52",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "AA litium 1,5 V (FR6). Estimert levetid ca. 2 år i tømmeboksen, ca. 10 år i håndsenderen. Bytt i boksen hver vår",
+   "bounds": [
+    -90.2,
+    -2.8,
+    49.8,
+    -40,
+    11.6,
+    64.2
+   ]
+  },
+  {
+   "name": "printed_sender.cells[2]",
+   "file": "cell",
+   "label": "AA litium",
+   "color": "#ee9a52",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "AA litium 1,5 V (FR6). Estimert levetid ca. 2 år i tømmeboksen, ca. 10 år i håndsenderen. Bytt i boksen hver vår",
+   "bounds": [
+    -90,
+    -2.8,
+    64.6,
+    -39.8,
+    11.6,
+    79
+   ]
+  },
+  {
+   "name": "bought_sender.cells[0]",
+   "file": "cell",
+   "label": "AA litium",
+   "color": "#ee9a52",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "AA litium 1,5 V (FR6). Estimert levetid ca. 2 år i tømmeboksen, ca. 10 år i håndsenderen. Bytt i boksen hver vår",
+   "bounds": [
+    27,
+    -6.8,
+    29,
+    41.4,
+    7.6,
+    79.2
+   ]
+  },
+  {
+   "name": "bought_sender.cells[1]",
+   "file": "cell",
+   "label": "AA litium",
+   "color": "#ee9a52",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "AA litium 1,5 V (FR6). Estimert levetid ca. 2 år i tømmeboksen, ca. 10 år i håndsenderen. Bytt i boksen hver vår",
+   "bounds": [
+    41.8,
+    -6.8,
+    28.8,
+    56.2,
+    7.6,
+    79
+   ]
+  },
+  {
+   "name": "bought_sender.cells[2]",
+   "file": "cell",
+   "label": "AA litium",
+   "color": "#ee9a52",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "AA litium 1,5 V (FR6). Estimert levetid ca. 2 år i tømmeboksen, ca. 10 år i håndsenderen. Bytt i boksen hver vår",
+   "bounds": [
+    56.6,
+    -6.8,
+    29,
+    71,
+    7.6,
+    79.2
+   ]
+  },
+  {
+   "name": "bought_box.cells[0]",
+   "file": "cell",
+   "label": "AA litium",
+   "color": "#ee9a52",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "AA litium 1,5 V (FR6). Estimert levetid ca. 2 år i tømmeboksen, ca. 10 år i håndsenderen. Bytt i boksen hver vår",
+   "bounds": [
+    257,
+    9.2,
+    109,
+    271.4,
+    23.6,
+    159.2
+   ]
+  },
+  {
+   "name": "bought_box.cells[1]",
+   "file": "cell",
+   "label": "AA litium",
+   "color": "#ee9a52",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "AA litium 1,5 V (FR6). Estimert levetid ca. 2 år i tømmeboksen, ca. 10 år i håndsenderen. Bytt i boksen hver vår",
+   "bounds": [
+    271.8,
+    9.2,
+    108.8,
+    286.2,
+    23.6,
+    159
+   ]
+  },
+  {
+   "name": "bought_box.cells[2]",
+   "file": "cell",
+   "label": "AA litium",
+   "color": "#ee9a52",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "AA litium 1,5 V (FR6). Estimert levetid ca. 2 år i tømmeboksen, ca. 10 år i håndsenderen. Bytt i boksen hver vår",
+   "bounds": [
+    286.6,
+    9.2,
+    109,
+    301,
+    23.6,
+    159.2
+   ]
+  },
+  {
+   "name": "printed_box.whip",
+   "file": "whip",
+   "label": "Antennetråd 868 MHz",
+   "color": "#d8b45a",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "Antenne 868 MHz, 1/4 bølge 84 mm, med IPEX-plugg",
+   "bounds": [
+    -194.9,
+    0.11,
+    92,
+    -185.1,
+    9.89,
+    176
+   ]
+  },
+  {
+   "name": "printed_sender.whip",
+   "file": "whip",
+   "label": "Antennetråd 868 MHz",
+   "color": "#d8b45a",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "Antenne 868 MHz, 1/4 bølge 84 mm, med IPEX-plugg",
+   "bounds": [
+    -69.9,
+    -4.89,
+    143,
+    -60.1,
+    4.89,
+    227
+   ]
+  },
+  {
+   "name": "printed_box.screws[0]",
+   "file": "screw3",
+   "label": "Plastskrue 3x12",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Senkskrue for plast 3 x 12 A2",
+   "bounds": [
+    -226.895,
+    -18.899,
+    15,
+    -221.1,
+    -13.101,
+    27
+   ]
+  },
+  {
+   "name": "printed_box.screws[1]",
+   "file": "screw3",
+   "label": "Plastskrue 3x12",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Senkskrue for plast 3 x 12 A2",
+   "bounds": [
+    -158.895,
+    -18.899,
+    15,
+    -153.1,
+    -13.101,
+    27
+   ]
+  },
+  {
+   "name": "printed_box.screws[2]",
+   "file": "screw3",
+   "label": "Plastskrue 3x12",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Senkskrue for plast 3 x 12 A2",
+   "bounds": [
+    -226.895,
+    23.101,
+    15,
+    -221.1,
+    28.899,
+    27
+   ]
+  },
+  {
+   "name": "printed_box.screws[3]",
+   "file": "screw3",
+   "label": "Plastskrue 3x12",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Senkskrue for plast 3 x 12 A2",
+   "bounds": [
+    -158.895,
+    23.101,
+    15,
+    -153.1,
+    28.899,
+    27
+   ]
+  },
+  {
+   "name": "printed_sender.screws[0]",
+   "file": "screw3",
+   "label": "Plastskrue 3x12",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Senkskrue for plast 3 x 12 A2",
+   "bounds": [
+    -101.9,
+    4,
+    27.101,
+    -96.105,
+    16,
+    32.899
+   ]
+  },
+  {
+   "name": "printed_sender.screws[1]",
+   "file": "screw3",
+   "label": "Plastskrue 3x12",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Senkskrue for plast 3 x 12 A2",
+   "bounds": [
+    -33.9,
+    4,
+    27.101,
+    -28.105,
+    16,
+    32.899
+   ]
+  },
+  {
+   "name": "printed_sender.screws[2]",
+   "file": "screw3",
+   "label": "Plastskrue 3x12",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Senkskrue for plast 3 x 12 A2",
+   "bounds": [
+    -101.9,
+    4,
+    120.101,
+    -96.105,
+    16,
+    125.899
+   ]
+  },
+  {
+   "name": "printed_sender.screws[3]",
+   "file": "screw3",
+   "label": "Plastskrue 3x12",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Senkskrue for plast 3 x 12 A2",
+   "bounds": [
+    -33.9,
+    4,
+    120.101,
+    -28.105,
+    16,
+    125.899
+   ]
+  },
+  {
+   "name": "printed_box.clamp_screw",
+   "file": "thumb",
+   "label": "Klemskrue M4x10",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "ISO 4762 M4 x 10 A2",
+   "bounds": [
+    -193.5,
+    56,
+    22.5,
+    -186.5,
+    70,
+    29.5
+   ]
+  },
+  {
+   "name": "printed_box.stake",
+   "file": "rod_stake",
+   "label": "Støttepinne 8 mm",
+   "color": "#e9e4d2",
+   "material": "Glassfiber",
+   "made": null,
+   "bought": true,
+   "designation": "Glassfiberpinne 8 mm, kappes til 400 mm",
+   "bounds": [
+    -193.99,
+    48.002,
+    -355,
+    -186,
+    55.998,
+    45
+   ]
+  },
+  {
+   "name": "printed_sender.front",
+   "file": "sender_front",
+   "label": "Senderhus",
+   "color": "#2f7a4d",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -106,
+    -16,
+    20,
+    -24,
+    13,
+    234
+   ]
+  },
+  {
+   "name": "printed_sender.back",
+   "file": "sender_back",
+   "label": "Bakplate",
+   "color": "#ee7a2b",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -119.99,
+    9,
+    20,
+    -10,
+    16,
+    234
+   ]
+  },
+  {
+   "name": "printed_sender.button_open",
+   "file": "button_open",
+   "label": "Trykknapp TØM",
+   "color": "#ee7a2b",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "Trykknapp 16 mm, momentan, IP65",
+   "bounds": [
+    -93.392,
+    -20.6,
+    84.002,
+    -72.608,
+    7,
+    103.998
+   ]
+  },
+  {
+   "name": "printed_sender.button_close",
+   "file": "button_close",
+   "label": "Trykknapp LUKK",
+   "color": "#3c9a62",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "Trykknapp 16 mm, momentan, IP65",
+   "bounds": [
+    -57.392,
+    -20.6,
+    84.002,
+    -36.608,
+    7,
+    103.998
+   ]
+  },
+  {
+   "name": "printed_sender.lamp",
+   "file": "lamp",
+   "label": "Statuslampe",
+   "color": "#f4d06a",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "LED 5 mm med holder",
+   "bounds": [
+    -69.494,
+    -20,
+    113.501,
+    -60.5,
+    -7,
+    122.499
+   ]
+  },
+  {
+   "name": "bought_sender.lamp",
+   "file": "lamp",
+   "label": "Statuslampe",
+   "color": "#f4d06a",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "LED 5 mm med holder",
+   "bounds": [
+    60.506,
+    -38,
+    67.501,
+    69.5,
+    -25,
+    76.499
+   ]
+  },
+  {
+   "name": "printed_sender.gland",
+   "file": "gland",
+   "label": "Kabelnippel M12",
+   "color": "#777e84",
+   "material": "PA12",
+   "made": null,
+   "bought": true,
+   "designation": "Kabelnippel M12 x 1,5 IP68 med mutter",
+   "bounds": [
+    -73.66,
+    -7.5,
+    5,
+    -56.34,
+    7.5,
+    28
+   ]
+  },
+  {
+   "name": "bought_sender.box",
+   "file": "box_base",
+   "label": "Koblingsboks IP65, bunn",
+   "color": "#c3c9cd",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "Koblingsboks ABS IP65, 100 x 68 x 50 mm",
+   "bounds": [
+    15,
+    -22,
+    20,
+    115,
+    16,
+    88
+   ]
+  },
+  {
+   "name": "bought_sender.lid",
+   "file": "sender_lid",
+   "label": "Koblingsboks IP65, lokk med hull",
+   "color": "#d6dadd",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    15,
+    -34,
+    20,
+    115,
+    -22,
+    88
+   ]
+  },
+  {
+   "name": "bought_sender.lid_screws[0]",
+   "file": "lid_screw",
+   "label": "Lokkskrue",
+   "color": "#a9afb4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    18.007,
+    -33,
+    23.002,
+    24,
+    -12,
+    28.998
+   ]
+  },
+  {
+   "name": "bought_sender.lid_screws[1]",
+   "file": "lid_screw",
+   "label": "Lokkskrue",
+   "color": "#a9afb4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    106.007,
+    -33,
+    23.002,
+    112,
+    -12,
+    28.998
+   ]
+  },
+  {
+   "name": "bought_sender.lid_screws[2]",
+   "file": "lid_screw",
+   "label": "Lokkskrue",
+   "color": "#a9afb4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    18.007,
+    -33,
+    79.002,
+    24,
+    -12,
+    84.998
+   ]
+  },
+  {
+   "name": "bought_sender.lid_screws[3]",
+   "file": "lid_screw",
+   "label": "Lokkskrue",
+   "color": "#a9afb4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    106.007,
+    -33,
+    79.002,
+    112,
+    -12,
+    84.998
+   ]
+  },
+  {
+   "name": "bought_box.lid_screws[0]",
+   "file": "lid_screw",
+   "label": "Lokkskrue",
+   "color": "#a9afb4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    248.007,
+    -17,
+    103.002,
+    254,
+    4,
+    108.998
+   ]
+  },
+  {
+   "name": "bought_box.lid_screws[1]",
+   "file": "lid_screw",
+   "label": "Lokkskrue",
+   "color": "#a9afb4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    336.007,
+    -17,
+    103.002,
+    342,
+    4,
+    108.998
+   ]
+  },
+  {
+   "name": "bought_box.lid_screws[2]",
+   "file": "lid_screw",
+   "label": "Lokkskrue",
+   "color": "#a9afb4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    248.007,
+    -17,
+    159.002,
+    254,
+    4,
+    164.998
+   ]
+  },
+  {
+   "name": "bought_box.lid_screws[3]",
+   "file": "lid_screw",
+   "label": "Lokkskrue",
+   "color": "#a9afb4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    336.007,
+    -17,
+    159.002,
+    342,
+    4,
+    164.998
+   ]
+  },
+  {
+   "name": "bought_sender.button_open",
+   "file": "button_open",
+   "label": "Trykknapp TØM",
+   "color": "#ee7a2b",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "Trykknapp 16 mm, momentan, IP65",
+   "bounds": [
+    34.608,
+    -38.6,
+    44.002,
+    55.392,
+    -11,
+    63.998
+   ]
+  },
+  {
+   "name": "bought_sender.button_close",
+   "file": "button_close",
+   "label": "Trykknapp LUKK",
+   "color": "#3c9a62",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "Trykknapp 16 mm, momentan, IP65",
+   "bounds": [
+    74.608,
+    -38.6,
+    44.002,
+    95.392,
+    -11,
+    63.998
+   ]
+  },
+  {
+   "name": "bought_sender.gland",
+   "file": "gland",
+   "label": "Kabelnippel M12",
+   "color": "#777e84",
+   "material": "PA12",
+   "made": null,
+   "bought": true,
+   "designation": "Kabelnippel M12 x 1,5 IP68 med mutter",
+   "bounds": [
+    78.34,
+    -13.5,
+    5,
+    95.66,
+    1.5,
+    28
+   ]
+  },
+  {
+   "name": "bought_box.gland",
+   "file": "gland",
+   "label": "Kabelnippel M12",
+   "color": "#777e84",
+   "material": "PA12",
+   "made": null,
+   "bought": true,
+   "designation": "Kabelnippel M12 x 1,5 IP68 med mutter",
+   "bounds": [
+    308.34,
+    2.5,
+    85,
+    325.66,
+    17.5,
+    108
+   ]
+  },
+  {
+   "name": "bought_box.sensor_gland",
+   "file": "gland",
+   "label": "Kabelnippel M12",
+   "color": "#777e84",
+   "material": "PA12",
+   "made": null,
+   "bought": true,
+   "designation": "Kabelnippel M12 x 1,5 IP68 med mutter",
+   "bounds": [
+    230,
+    1.34,
+    126.5,
+    253,
+    18.66,
+    141.5
+   ]
+  },
+  {
+   "name": "bought_sender.antenna",
+   "file": "antenna",
+   "label": "Vinkelantenne 868 MHz",
+   "color": "#5d666d",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "Antenne 868 MHz SMA, vinklet, med kabel og pakning",
+   "bounds": [
+    107,
+    -11.196,
+    49.252,
+    129.75,
+    -0.804,
+    150
+   ]
+  },
+  {
+   "name": "bought_box.antenna",
+   "file": "antenna",
+   "label": "Vinkelantenne 868 MHz",
+   "color": "#5d666d",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "Antenne 868 MHz SMA, vinklet, med kabel og pakning",
+   "bounds": [
+    337,
+    4.804,
+    129.252,
+    359.75,
+    15.196,
+    230
+   ]
+  },
+  {
+   "name": "bought_box.nipple",
+   "file": "hose_nipple",
+   "label": "Slangenippel, kjøpt",
+   "color": "#c9a24a",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    168,
+    -14.434,
+    -12.5,
+    222,
+    14.434,
+    12.5
+   ]
+  },
+  {
+   "name": "bought_box.elbow",
+   "file": "elbow",
+   "label": "Albue 1/2 tomme",
+   "color": "#c9a24a",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "Albue 90 grader G1/2 utv. x innv.",
+   "bounds": [
+    316,
+    -14.434,
+    -28,
+    358,
+    14.434,
+    12.5
+   ]
+  },
+  {
+   "name": "bought_box.clamps[0]",
+   "file": "clamp",
+   "label": "Rørklammer 26-28 mm",
+   "color": "#aab1b6",
+   "material": "1018 steel",
+   "made": null,
+   "bought": true,
+   "designation": "Rørklammer 26-28 mm med gummi og skrue",
+   "bounds": [
+    266.01,
+    -21.5,
+    -14.998,
+    284,
+    32,
+    14.998
+   ]
+  },
+  {
+   "name": "bought_box.clamps[1]",
+   "file": "clamp",
+   "label": "Rørklammer 26-28 mm",
+   "color": "#aab1b6",
+   "material": "1018 steel",
+   "made": null,
+   "bought": true,
+   "designation": "Rørklammer 26-28 mm med gummi og skrue",
+   "bounds": [
+    306.01,
+    -21.5,
+    -14.998,
+    324,
+    32,
+    14.998
+   ]
+  },
+  {
+   "name": "bought_box.stake",
+   "file": "wood_stake",
+   "label": "Trepåle 48x23",
+   "color": "#b98f5e",
+   "material": "Impregnert furu",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    271,
+    32,
+    -220,
+    319,
+    55,
+    180
+   ]
+  },
+  {
+   "name": "bought_box.box",
+   "file": "node_box",
+   "label": "Koblingsboks IP65, bunn til tømmeboks",
+   "color": "#c3c9cd",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "Koblingsboks ABS IP65, 100 x 68 x 50 mm",
+   "bounds": [
+    245,
+    -6,
+    100,
+    345,
+    32,
+    168
+   ]
+  },
+  {
+   "name": "bought_box.lid",
+   "file": "box_lid",
+   "label": "Koblingsboks IP65, lokk",
+   "color": "#d6dadd",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    245,
+    -18,
+    100,
+    345,
+    -6,
+    168
+   ]
+  },
+  {
+   "name": "bought_box.wood_screws[0]",
+   "file": "wood_screw",
+   "label": "Treskrue 4x20",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Treskrue 4 x 20 A2, panhode",
+   "bounds": [
+    279.2,
+    26.6,
+    130.2,
+    286.8,
+    49,
+    137.8
+   ]
+  },
+  {
+   "name": "bought_box.wood_screws[1]",
+   "file": "wood_screw",
+   "label": "Treskrue 4x20",
+   "color": "#b9bec4",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Treskrue 4 x 20 A2, panhode",
+   "bounds": [
+    303.2,
+    26.6,
+    130.2,
+    310.8,
+    49,
+    137.8
+   ]
+  }
+ ],
+ "params": {
+  "main": {
+   "hose_id": 13.6
+  },
+  "printed_box": {
+   "hose_id": 13.6
+  },
+  "bought_box": {
+   "hose_id": 13.6
+  },
+  "button_close": {
+   "wall": 2.5
+  },
+  "button_open": {
+   "wall": 2.5
+  },
+  "drain_basket": {
+   "slot_w": 6
+  },
+  "gland": {
+   "wall": 2.5
+  },
+  "hood": {
+   "wall": 2.5
+  },
+  "hose_adapter": {
+   "hose_id": 13.6,
+   "root": 6.6,
+   "tip": 7.3
+  },
+  "hose_nipple": {
+   "hose_id": 13.6,
+   "root": 6.6,
+   "tip": 7.3
+  },
+  "rod_stake": {
+   "above": 45
+  },
+  "sender_front": {
+   "wall": 2.5
+  },
+  "tee": {
+   "length": 50,
+   "branch_x": -26
+  },
+  "tray": {
+   "half": 0,
+   "stake_d": 8.4
+  }
+ },
+ "joints": [
+  {
+   "name": "printed_box.turn_ball",
+   "kind": "revolute",
+   "range": [
+    0,
+    90
+   ],
+   "start": 0,
+   "screws": {
+    "printed_box.ball_valve": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      -190,
+      0.00002,
+      -0.00005
+     ],
+     "turn": 1,
+     "slide": 0
+    }
+   }
+  },
+  {
+   "name": "bought_box.turn_ball",
+   "kind": "revolute",
+   "range": [
+    0,
+    90
+   ],
+   "start": 0,
+   "screws": {
+    "bought_box.ball_valve": {
+     "axis": [
+      0,
+      -0.00001,
+      1
+     ],
+     "point": [
+      295,
+      -0.00002,
+      -0.00023
+     ],
+     "turn": 0.99999,
+     "slide": 0
+    }
+   }
+  }
+ ],
+ "build": {
+  "title": "Build it",
+  "about": "Lag printet eller kjøpt boks og sender",
+  "before": [
+   {
+    "title": "Velg boks og sender",
+    "note": "Du trenger én sender og én tømmeboks per lavpunkt. Velg printet eller kjøpt for hver. Listen under teller deler til begge variantene, så kjøp bare det som hører til den du velger. Begge bruker samme ventil, kort og batterier."
+   },
+   {
+    "title": "Få programmet på plass",
+    "note": "Programmet til ESP32 er ikke laget ennå, og uten det virker ikke boksene. Boksen må våkne ofte nok til å høre senderen, tømme av seg selv når trykket faller selv om signalet mangler, svare når ventilen er flyttet, og stenge ventilen hvis batteriet blir svakt. På 868 MHz skal den sende med høyst 25 mW og høyst 1 % av tiden."
+   },
+   {
+    "title": "Kjøp ventilen først og mål den",
+    "note": "Modellen bruker typiske mål. Den printede boksen passer bare hvis ventilen er 60 mm mellom endene, har hals på høyst 16 mm og motor på høyst 58 x 42 x 42 mm. Ventilen må ha to ledere, stoppe selv i begge ender og snu når polene byttes."
+   },
+   {
+    "title": "Mål trykket som står igjen",
+    "note": "Når vannet stenges, står det igjen ca. 0,1 bar per meter fall ved boksen. Trykkgrensen i programmet må ligge over dette og under trykket mens det vannes. Ellers åpner ventilen for sent, eller midt i vanningen. Mål begge med manometer."
+   },
+   {
+    "title": "Mål slangen",
+    "note": "Mål innvendig diameter med skyvelære. Nippelen er nå satt til 13,6 mm. Endre «Slangens innvendige diameter» før du printer eller kjøper."
+   },
+   {
+    "title": "Antatt batterilevetid",
+    "note": "Tre AA litium: ca. 2,2 år i tømmeboksen (alkalisk ca. 1,5 år) og ca. 10 år i håndsenderen. Beregnet for én vanning per døgn, ikke målt. Hvilestrømmen må være under 100 µA, så mål den på det første kortet. Bytt batterier i boksen hver vår. Styres boksene fra skapet i Vannstyring, trenger dere håndsenderen bare som reserve."
+   },
+   {
+    "title": "Print nippelen før resten",
+    "note": "Skru den i T-stykket med pakning, sett på slangen og prøv med vann før noe elektronikk er i nærheten. Går gjengen for trangt, skaler bare nippelen litt ned eller bruk messingnippelen. Print resten når den passer."
+   }
+  ],
+  "making": [
+   {
+    "bodies": [
+     "bought_box.stake"
+    ],
+    "steps": [
+     {
+      "title": "Sag til trepålen",
+      "note": "Kapp 400 mm av en impregnert lekt på 23 x 48 mm, og sag spiss i den ene enden. Bruk støvmaske og hansker.",
+      "by": "saw",
+      "with": "hand"
+     },
+     {
+      "title": "Forbor to hull",
+      "note": "3 mm, 22 mm dype og 24 mm fra hverandre, 46 mm fra toppen.",
+      "by": "drill",
+      "with": "cordless"
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "printed_box.adapter",
+     "printed_box.basket",
+     "printed_box.hood",
+     "printed_box.tray_back",
+     "printed_box.saddle",
+     "printed_sender.front",
+     "printed_sender.back"
+    ],
+    "steps": [
+     {
+      "title": "3D-print delene",
+      "note": "7 ulike deler. Materialet står under Deler.",
+      "by": "print"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "title": "Lodd strømmen på kretskortet",
+    "note": "Gjelder alle boksene, og batteriene skal være ute. Batteri pluss går gjennom sikringen og så dioden, med streken på dioden vekk fra batteriet. Derfra går den til 5V på ESP32 og VM på motordriveren. All GND kobles sammen. Kondensatoren skal mellom VM og GND, med minus mot GND.",
+    "moves": [
+     {
+      "on": [
+       "printed_box.board"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Lodd radioen til ESP32",
+    "note": "3V3 til 3V3 og GND til GND. SCK til GPIO6, MISO til 5, MOSI til 7, NSS til 10, BUSY til 4, DIO1 til 3 og RESET til 8. Sjekk navnene mot databladet for kortene du kjøpte.",
+    "show": [
+     "printed_box.board"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Lodd motordriveren, bare i tømmeboksen",
+    "note": "IN1 til GPIO1, IN2 til GPIO20 og SLP til GPIO21. Ventilen skal på OUT1 og OUT2. Senderen trenger ikke motordriver.",
+    "show": [
+     "printed_box.board"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Gjør klart til trykksensoren, bare i tømmeboksen",
+    "note": "Signalet går til GPIO0, minus til GND og pluss til GPIO21, så sensoren bare får strøm når boksen måler. Den må bruke 3,3 V, trekke høyst 10 mA og gi høyst 2,5 V ut. Fargene på ledningene står i databladet.",
+    "show": [
+     "printed_box.board"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Lodd knapper og lampe, bare i senderen",
+    "note": "TØM går mellom GPIO0 og GND, LUKK mellom GPIO1 og GND. Sett 10 kΩ fra hver av de to til 3V3. Lampen går fra GPIO20 gjennom 330 Ω, med kort bein til GND.",
+    "show": [
+     "printed_box.board"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Sjekk kortet før du setter i batterier",
+    "note": "Mål med multimeter at pluss og minus ikke er kortsluttet. Skru på antennen før kortet får strøm, for radioen kan bli ødelagt uten.",
+    "show": [
+     "printed_box.board"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Legg inn og prøv programmet",
+    "note": "Ta ut batteriene og last inn over USB, ett program for boksen og ett for senderen. Gi hver boks sitt eget nummer. Prøv på bordet: TØM skal åpne ventilen og LUKK stenge den. Går den feil vei, bytt om de to motorledningene. Prøv også uten senderen: Boksen skal tømme av seg selv når trykket faller.",
+    "show": [
+     "printed_box.board"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Printet boks: skru kortet på salen",
+    "note": "Fire skruer 2 x 6 mm i tappene på baksiden. Komponentene skal vende ut.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "printed_box.saddle"
+      ],
+      "on": [
+       "printed_box.board"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Teip batteriholderen på toppen",
+    "note": "Bruk tynn dobbeltsidig skumteip. Holderen skal ligge midt på salen.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "printed_box.holder"
+      ],
+      "on": [
+       "printed_box.saddle"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru T-stykket i ventilen",
+    "note": "Legg pakningen mellom og hold igjen på ventilhuset, ikke på motoren. Stopp når den lille avgreningen peker rett opp.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "printed_box.motor"
+      ],
+      "on": [
+       "printed_box.body"
+      ]
+     },
+     {
+      "from": "+x",
+      "add": [
+       "printed_box.ball_valve"
+      ],
+      "on": [
+       "printed_box.body"
+      ]
+     },
+     {
+      "from": "-x",
+      "add": [
+       "printed_box.gaskets[0]"
+      ],
+      "on": [
+       "printed_box.body"
+      ]
+     },
+     {
+      "from": "-x",
+      "by": "screw",
+      "add": [
+       "printed_box.tee"
+      ],
+      "on": [
+       "printed_box.body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru trykksensoren i avgreningen",
+    "note": "Bruk 22 mm nøkkel, og hold igjen på T-stykket. Skiven under sekskanten tetter.",
+    "moves": [
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "printed_box.sensor"
+      ],
+      "on": [
+       "printed_box.tee"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru slangenippelen i T-stykket",
+    "note": "Legg pakningen mellom, og skru med 27 mm nøkkel til den så vidt klemmes. Pakningen tetter, ikke gjengen, så ikke bruk makt på plasten.",
+    "moves": [
+     {
+      "from": "-x",
+      "add": [
+       "printed_box.gaskets[2]"
+      ],
+      "on": [
+       "printed_box.tee"
+      ]
+     },
+     {
+      "from": "-x",
+      "by": "screw",
+      "add": [
+       "printed_box.adapter"
+      ],
+      "on": [
+       "printed_box.tee"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Prøv ventilen med vann",
+    "note": "Koble til slangen og sett på vann, med elektronikken lagt langt unna. Alle skjøtene skal være tette, og stengt ventil skal ikke slippe ut vann. Tørk den før du går videre.",
+    "show": [
+     "printed_box.adapter",
+     "printed_box.sensor"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Legg bunnen rundt ventilhalsen",
+    "note": "Skyv de to halvdelene inn under motoren, fra hver sin side. Legg sensorkabelen i det lille hullet i skjøten på venstre side.",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "printed_box.tray_back"
+      ],
+      "on": [
+       "printed_box.body"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "printed_box.tray_front"
+      ],
+      "on": [
+       "printed_box.body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Senk salen over motoren",
+    "note": "Kortet skal være på samme side som hullet til støttepinnen.",
+    "moves": [
+     {
+      "from": "-z",
+      "add": [
+       "printed_box.body"
+      ],
+      "on": [
+       "printed_box.saddle"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Koble motor, batteri og sensor",
+    "note": "Lodd motorledningene til OUT1 og OUT2, holderen til inngangen med sikringen, og sensoren som i trinnet om trykksensoren. Isoler alle skjøter med krympestrømpe.",
+    "show": [
+     "printed_box.board"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Skyv antennen opp i masten",
+    "note": "Fest foten med en liten klatt silikon. La det herde.",
+    "moves": [
+     {
+      "from": "-z",
+      "add": [
+       "printed_box.whip"
+      ],
+      "on": [
+       "printed_box.hood"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett i tre AA litium",
+    "note": "Følg pluss og minus i holderen. Boksen er i drift fra nå, så koble antennekabelen til radiokortet først.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "printed_box.cells[0]",
+       "printed_box.cells[1]",
+       "printed_box.cells[2]"
+      ],
+      "on": [
+       "printed_box.holder"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett på hetten",
+    "note": "Pass på at ingen ledning kommer i klem.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "printed_box.hood"
+      ],
+      "on": [
+       "printed_box.tray_back"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru bunnen fast nedenfra",
+    "note": "Fire skruer 3 x 12 mm. Stopp når hodene ligger i flukt. De to små hullene i bunnen skal være åpne, for der slipper kondens ut.",
+    "moves": [
+     {
+      "from": "-z",
+      "by": "screw",
+      "add": [
+       "printed_box.screws[0]",
+       "printed_box.screws[1]",
+       "printed_box.screws[2]",
+       "printed_box.screws[3]"
+      ],
+      "on": [
+       "printed_box.hood"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru utløpskurven på til slutt",
+    "note": "Legg pakningen mellom. Den kommer etter bunnskruene, for den står i veien for skrutrekkeren.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "printed_box.gaskets[1]"
+      ],
+      "on": [
+       "printed_box.body"
+      ]
+     },
+     {
+      "from": "+x",
+      "by": "screw",
+      "add": [
+       "printed_box.basket"
+      ],
+      "on": [
+       "printed_box.body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett boksen på støttepinnen",
+    "note": "Pinnen skal gå opp gjennom hylsen bak. Stram klemskruen med 3 mm unbrako.",
+    "moves": [
+     {
+      "from": "-z",
+      "add": [
+       "printed_box.stake"
+      ],
+      "on": [
+       "printed_box.tray_back"
+      ]
+     },
+     {
+      "from": "+y",
+      "by": "screw",
+      "add": [
+       "printed_box.clamp_screw"
+      ],
+      "on": [
+       "printed_box.tray_back"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Kjøpt boks: bor hull i koblingsboksen",
+    "note": "To 4,5 mm hull i bakveggen, 24 mm fra hverandre, midt i høyden. Ett 12,5 mm hull i bunnen og ett i venstre side, og ett 6,5 mm i høyre side, alle 22 mm fra bakveggen. Bunnhullet skal 22 mm til høyre for midten, sidehullene midt i høyden. Start smalt og bor sakte.",
+    "show": [
+     "bought_box.box"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Skru koblingsboksen på pålen",
+    "note": "Legg litt silikon under skruehodene, så hullene er ment å tette.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "bought_box.stake"
+      ],
+      "on": [
+       "printed_box.stake"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "bought_box.box"
+      ],
+      "on": [
+       "bought_box.stake"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "bought_box.wood_screws[0]",
+       "bought_box.wood_screws[1]"
+      ],
+      "on": [
+       "bought_box.stake"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett i kabelnipler og antenne",
+    "note": "En kabelnippel i bunnen og en i venstre side, og antennen i høyre side. Gummipakningene skal ligge på utsiden av veggen.",
+    "moves": [
+     {
+      "from": "-z",
+      "add": [
+       "bought_box.gland"
+      ],
+      "on": [
+       "bought_box.box"
+      ]
+     },
+     {
+      "from": "-x",
+      "add": [
+       "bought_box.sensor_gland"
+      ],
+      "on": [
+       "bought_box.box"
+      ]
+     },
+     {
+      "from": "+x",
+      "add": [
+       "bought_box.antenna"
+      ],
+      "on": [
+       "bought_box.box"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Teip kort og batteriholder i boksen",
+    "note": "Lodd først 200 mm ledning til OUT1 og OUT2 på kortet, og ledningene fra holderen til inngangen med sikringen. Bruk så 4 mm skumteip, eller to lag på 2 mm. Delene må stå klar av skruehodene i bakveggen.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "bought_box.holder"
+      ],
+      "on": [
+       "bought_box.box"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "bought_box.board"
+      ],
+      "on": [
+       "bought_box.box"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett klamrene på ventilen",
+    "note": "Ett på hver ende, utenfor motoren. Ikke stram helt ennå.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "bought_box.motor"
+      ],
+      "on": [
+       "bought_box.body"
+      ]
+     },
+     {
+      "from": "+x",
+      "add": [
+       "bought_box.ball_valve"
+      ],
+      "on": [
+       "bought_box.body"
+      ]
+     },
+     {
+      "from": "-x",
+      "add": [
+       "bought_box.clamps[0]"
+      ],
+      "on": [
+       "bought_box.body"
+      ]
+     },
+     {
+      "from": "+x",
+      "add": [
+       "bought_box.clamps[1]"
+      ],
+      "on": [
+       "bought_box.body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru inn T-stykket",
+    "note": "Legg pakningen mellom og hold igjen på ventilhuset, ikke på motoren. Stopp når avgreningen peker rett opp.",
+    "moves": [
+     {
+      "from": "-x",
+      "add": [
+       "bought_box.gaskets[0]"
+      ],
+      "on": [
+       "bought_box.body"
+      ]
+     },
+     {
+      "from": "-x",
+      "by": "screw",
+      "add": [
+       "bought_box.tee"
+      ],
+      "on": [
+       "bought_box.body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru inn sensor og slangenippel",
+    "note": "Sensoren skal i avgreningen med 22 mm nøkkel. Nippelen skal i enden med pakning og 25 mm nøkkel.",
+    "moves": [
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "bought_box.sensor"
+      ],
+      "on": [
+       "bought_box.tee"
+      ]
+     },
+     {
+      "from": "-x",
+      "add": [
+       "bought_box.gaskets[2]"
+      ],
+      "on": [
+       "bought_box.tee"
+      ]
+     },
+     {
+      "from": "-x",
+      "by": "screw",
+      "add": [
+       "bought_box.nipple"
+      ],
+      "on": [
+       "bought_box.tee"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru inn albuen",
+    "note": "Pakning mellom her også. Stopp når albuen peker rett ned.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "bought_box.gaskets[1]"
+      ],
+      "on": [
+       "bought_box.body"
+      ]
+     },
+     {
+      "from": "+x",
+      "by": "screw",
+      "add": [
+       "bought_box.elbow"
+      ],
+      "on": [
+       "bought_box.body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Prøv den med vann",
+    "note": "Gjør dette før du kobler ledningene. Alle skjøtene skal være tette, og stengt ventil skal ikke slippe ut vann.",
+    "show": [
+     "bought_box.nipple",
+     "bought_box.elbow"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Skru ventilen på pålen",
+    "note": "Forbor 3 mm. Skru klamrene fast med motoren opp, og stram dem.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "bought_box.body"
+      ],
+      "on": [
+       "bought_box.stake"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Koble motor og sensor til boksen",
+    "note": "Før sensorkabelen inn gjennom nippelen på siden og lodd den som i trinnet om trykksensoren. Før ledningen fra OUT1 og OUT2 ut gjennom kabelnippelen. Lodd den til motorledningene utenfor boksen, med limt krympestrømpe over skjøtene. La begge kablene henge i en bue, så regn drypper av, og stram niplene.",
+    "show": [
+     "bought_box.board"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Sett i batterier og lukk boksen",
+    "note": "Koble antennekabelen til radiokortet først. Pakningen i lokket skal ligge rent hele veien rundt.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "bought_box.cells[0]",
+       "bought_box.cells[1]",
+       "bought_box.cells[2]"
+      ],
+      "on": [
+       "bought_box.holder"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "bought_box.lid"
+      ],
+      "on": [
+       "bought_box.box"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "bought_box.lid_screws[0]",
+       "bought_box.lid_screws[1]",
+       "bought_box.lid_screws[2]",
+       "bought_box.lid_screws[3]"
+      ],
+      "on": [
+       "bought_box.lid"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Printet sender: sett i knappene",
+    "note": "TØM til venstre og LUKK til høyre. Ta av mutteren, stikk knappen inn forfra og skru mutteren på fra innsiden. Lampen skal i det lille hullet.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "printed_sender.front"
+      ],
+      "on": [
+       "printed_box.stake"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "printed_sender.button_open",
+       "printed_sender.button_close"
+      ],
+      "on": [
+       "printed_sender.front"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "printed_sender.lamp"
+      ],
+      "on": [
+       "printed_sender.front"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett i antenne og kabelnippel",
+    "note": "Fest foten på antennen med en klatt silikon. Bruker du ikke tidsur, tett kabelnippelen med en liten plugg.",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "printed_sender.whip"
+      ],
+      "on": [
+       "printed_sender.front"
+      ]
+     },
+     {
+      "from": "-z",
+      "add": [
+       "printed_sender.gland"
+      ],
+      "on": [
+       "printed_sender.front"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Fest kort og batteriholder på bakplaten",
+    "note": "Kortet skrus med fire 2 x 6 mm skruer. Holderen festes med dobbeltsidig skumteip.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "printed_sender.board"
+      ],
+      "on": [
+       "printed_sender.back"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "printed_sender.holder"
+      ],
+      "on": [
+       "printed_sender.back"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Koble knapper, lampe og batteri",
+    "note": "La ledningene være ca. 150 mm lange, så bakplaten kan legges ned ved siden av huset.",
+    "show": [
+     "printed_sender.board"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Sett i batterier og lukk senderen",
+    "note": "Koble antennekabelen til radiokortet først. Skru bakplaten på med fire 3 x 12 mm skruer.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "printed_sender.cells[0]",
+       "printed_sender.cells[1]",
+       "printed_sender.cells[2]"
+      ],
+      "on": [
+       "printed_sender.holder"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "printed_sender.back"
+      ],
+      "on": [
+       "printed_sender.front"
+      ]
+     },
+     {
+      "from": "+y",
+      "by": "screw",
+      "add": [
+       "printed_sender.screws[0]",
+       "printed_sender.screws[1]",
+       "printed_sender.screws[2]",
+       "printed_sender.screws[3]"
+      ],
+      "on": [
+       "printed_sender.front"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Kjøpt sender: bor hull i boksen",
+    "note": "I lokket: to 16,5 mm hull, 40 mm fra hverandre og midt i høyden, og ett til lampen 18 mm over midten. Mål lampeholderen først. I boksen: 12,5 mm i bunnen og 6,5 mm i høyre side, på samme steder som i tømmeboksen. Skal den på vegg, bor de to hullene i bakveggen også.",
+    "show": [
+     "bought_sender.box",
+     "bought_sender.lid"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Sett knapper og lampe i lokket",
+    "note": "Oransje TØM til venstre, grønn LUKK til høyre. Skru mutrene på fra innsiden, og merk knappene.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "bought_sender.button_open",
+       "bought_sender.button_close"
+      ],
+      "on": [
+       "bought_sender.lid"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "bought_sender.lamp"
+      ],
+      "on": [
+       "bought_sender.lid"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Monter antenne, kort og batteriholder",
+    "note": "Bruk 4 mm skumteip under kort og holder. Bruker du ikke tidsur, tett kabelnippelen med en plugg.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "bought_sender.box"
+      ],
+      "on": [
+       "bought_box.stake"
+      ]
+     },
+     {
+      "from": "-z",
+      "add": [
+       "bought_sender.gland"
+      ],
+      "on": [
+       "bought_sender.box"
+      ]
+     },
+     {
+      "from": "-y",
+      "slide": [
+       25,
+       0,
+       0
+      ],
+      "add": [
+       "bought_sender.antenna"
+      ],
+      "on": [
+       "bought_sender.box"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "bought_sender.holder"
+      ],
+      "on": [
+       "bought_sender.box"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "bought_sender.board"
+      ],
+      "on": [
+       "bought_sender.box"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Koble knapper, lampe og batteri",
+    "note": "La ledningene til lokket være ca. 150 mm lange, så det kan åpnes.",
+    "show": [
+     "bought_sender.board"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Sett i batterier og skru på lokket",
+    "note": "Koble antennekabelen til radiokortet først.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "bought_sender.cells[0]",
+       "bought_sender.cells[1]",
+       "bought_sender.cells[2]"
+      ],
+      "on": [
+       "bought_sender.holder"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "bought_sender.lid"
+      ],
+      "on": [
+       "bought_sender.box"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "bought_sender.lid_screws[0]",
+       "bought_sender.lid_screws[1]",
+       "bought_sender.lid_screws[2]",
+       "bought_sender.lid_screws[3]"
+      ],
+      "on": [
+       "bought_sender.lid"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Tidsur er valgfritt",
+    "note": "Kan kobles over TØM-knappen gjennom kabelnippelen, men bare med en potensialfri kontakt. Koble aldri 230 V inn i boksen. Er du usikker på tidsuret, la en elektriker se på det.",
+    "show": [
+     "printed_sender.gland",
+     "bought_sender.gland"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Prøv rekkevidden på stedet",
+    "note": "Sett boksen på lavpunktet og trykk TØM fra der senderen skal stå. Prøv flere ganger, også med avlinger og maskiner i veien. Flytt senderen høyere hvis den bommer.",
+    "show": [
+     "printed_box.hood",
+     "bought_box.antenna"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Sett boksen på lavpunktet",
+    "note": "Verken printet eller kjøpt boks er laget for å stå under vann. Velg et sted der vannet renner bort, og hold utløpet fritt. Skyv slangen over alle mothakene og stram slangeklemmen.",
+    "show": [
+     "printed_box.adapter",
+     "bought_box.nipple"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Prøv en hel vanning",
+    "note": "Slå av vannet og trykk TØM. Luft må slippe inn på toppen for at slangen skal tømmes raskt. Trykk LUKK før neste vanning. Prøv også med senderen avslått, så du ser at trykksensoren åpner ventilen. Se etter lekkasje, og sjekk elektronikken for fukt etter første regnvær.",
+    "show": [
+     "printed_box.basket",
+     "bought_box.elbow"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Gjør klart for vinteren",
+    "note": "Tøm slangen og sett ventilen halvåpen før du tar ut batteriene, så vann ikke fryser inni. Oppbevar boksen tørt.",
+    "show": [
+     "printed_box.body",
+     "bought_box.body"
+    ],
+    "moves": []
+   }
+  ],
+  "buy": [
+   {
+    "name": "PETG-filament",
+    "note": "Printet variant. Ca. 300 g holder til én boks og én sender"
+   },
+   {
+    "count": 2,
+    "name": "Hullkort, minst 26 x 50 mm",
+    "note": "Bærer ESP32, radio og motordriver. Ett per boks og ett per sender"
+   },
+   {
+    "count": 2,
+    "name": "Polysikring (PTC) 1,1 A",
+    "note": "I plussledningen fra batteriet. Én per boks og sender"
+   },
+   {
+    "count": 2,
+    "name": "Schottkydiode 1N5822",
+    "note": "Er ment å hindre at USB lader litiumbatteriene. Én per boks og sender"
+   },
+   {
+    "count": 1,
+    "name": "Kondensator 220 µF, 10 V",
+    "note": "Ved motordriveren. Legg den flatt"
+   },
+   {
+    "count": 2,
+    "name": "Motstand 10 kΩ",
+    "note": "Til knappene i senderen"
+   },
+   {
+    "count": 1,
+    "name": "Motstand 330 Ω",
+    "note": "Til lampen i senderen"
+   },
+   {
+    "name": "Ledning 0,5 mm², flertrådet",
+    "note": "Rød, svart og to farger til. Ca. 2 m i alt"
+   },
+   {
+    "count": 8,
+    "name": "Plastskrue 2 x 6 mm",
+    "note": "Printet variant. Fester kortene, fire per kort"
+   },
+   {
+    "name": "Dobbeltsidig skumteip",
+    "note": "Tynn til printet variant, 4 mm til kjøpt"
+   },
+   {
+    "count": 1,
+    "name": "Slangeklemme, rustfri",
+    "note": "Skal passe slangens utvendige diameter"
+   },
+   {
+    "count": 1,
+    "name": "Impregnert lekt 23 x 48 mm",
+    "note": "Kjøpt variant. Minst 400 mm lang"
+   },
+   {
+    "name": "Krympestrømpe, loddetinn og nøytral silikon"
+   }
+  ],
+  "tools": [
+   {
+    "name": "3D-printer"
+   },
+   {
+    "name": "Skyvelære"
+   },
+   {
+    "name": "Loddebolt"
+   },
+   {
+    "name": "Multimeter"
+   },
+   {
+    "name": "PC og USB-C-kabel"
+   },
+   {
+    "name": "Avbitertang"
+   },
+   {
+    "name": "Stjerneskrutrekker"
+   },
+   {
+    "name": "3 mm unbrakonøkkel"
+   },
+   {
+    "name": "27, 25 og 22 mm nøkkel, eller skiftenøkkel"
+   },
+   {
+    "name": "Drill med 3, 4,5, 6,5 mm bor og trinnbor til 16,5 mm"
+   },
+   {
+    "name": "Håndsag"
+   },
+   {
+    "name": "Vernebriller, støvmaske og hansker"
+   }
+  ]
+ },
+ "try": {
+  "title": "Try it",
+  "about": "Trykk på senderen og tøm slangen",
+  "result": "illustrated",
+  "camera": {
+   "from": [
+    -14,
+    9
+   ],
+   "at": [
+    0,
+    0,
+    60
+   ],
+   "span": 760
+  },
+  "dark": false,
+  "jointNames": {
+   "printed_box.turn_ball": "Printet boks: kuleventil (0° er stengt)",
+   "bought_box.turn_ball": "Kjøpt boks: kuleventil (0° er stengt)"
+  },
+  "let": {},
+  "lights": {},
+  "electronics": null,
+  "props": {
+   "planke": {
+    "at": [
+     0,
+     26,
+     128
+    ],
+    "shapes": [
+     {
+      "box": [
+       300,
+       20,
+       260
+      ],
+      "color": "#a98256"
+     },
+     {
+      "box": [
+       45,
+       45,
+       560
+      ],
+      "at": [
+       -85,
+       33,
+       -120
+      ],
+      "color": "#8d6b45"
+     },
+     {
+      "box": [
+       45,
+       45,
+       560
+      ],
+      "at": [
+       85,
+       33,
+       -120
+      ],
+      "color": "#8d6b45"
+     }
+    ]
+   },
+   "slange1": {
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "shapes": [
+     {
+      "tube": [
+       [
+        "printed_box.adapter.xmin+2",
+        0,
+        0
+       ],
+       [
+        -327,
+        0,
+        0
+       ],
+       [
+        -392,
+        20,
+        -30
+       ],
+       [
+        -482,
+        180,
+        -80
+       ],
+       [
+        -572,
+        700,
+        -86
+       ],
+       [
+        -612,
+        1500,
+        -86
+       ]
+      ],
+      "d": 17,
+      "color": "#4a4d50"
+     }
+    ]
+   },
+   "slange2": {
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "shapes": [
+     {
+      "tube": [
+       [
+        "bought_box.nipple.xmin+2",
+        0,
+        0
+       ],
+       [
+        160,
+        0,
+        -4
+       ],
+       [
+        148,
+        60,
+        -45
+       ],
+       [
+        178,
+        200,
+        -82
+       ],
+       [
+        258,
+        700,
+        -86
+       ],
+       [
+        308,
+        1500,
+        -86
+       ]
+      ],
+      "d": 17,
+      "color": "#4a4d50"
+     }
+    ]
+   },
+   "vann1": {
+    "opacity": 0,
+    "shapes": [
+     {
+      "cylinder": [
+       9,
+       82
+      ],
+      "at": [
+       -139,
+       0,
+       -53
+      ],
+      "color": "#4aa3e0",
+      "finish": "glass"
+     }
+    ]
+   },
+   "vann2": {
+    "opacity": 0,
+    "shapes": [
+     {
+      "cylinder": [
+       10,
+       67
+      ],
+      "at": [
+       345,
+       0,
+       -60.5
+      ],
+      "color": "#4aa3e0",
+      "finish": "glass"
+     }
+    ]
+   },
+   "drypp": {
+    "opacity": 0,
+    "shapes": [
+     {
+      "cylinder": [
+       2.5,
+       54
+      ],
+      "at": [
+       -392,
+       20,
+       -67
+      ],
+      "color": "#4aa3e0",
+      "finish": "glass"
+     }
+    ]
+   }
+  },
+  "sliders": [],
+  "scenes": [
+   {
+    "title": "Tøm for hånd",
+    "let": {},
+    "lights": {},
+    "electronics": {
+     "sensors": {
+      "a1": {
+       "touch": "printed_sender.button_open"
+      },
+      "l1": {
+       "touch": "printed_sender.button_close"
+      },
+      "a2": {
+       "touch": "bought_sender.button_open"
+      },
+      "l2": {
+       "touch": "bought_sender.button_close"
+      },
+      "k1": {
+       "joint": "printed_box.turn_ball"
+      },
+      "k2": {
+       "joint": "bought_box.turn_ball"
+      }
+     },
+     "loop": {
+      "apen1": "if(rose(a1), 1, if(rose(l1), 0, apen1))",
+      "apen2": "if(rose(a2), 1, if(rose(l2), 0, apen2))"
+     },
+     "outputs": [
+      {
+       "motor": "printed_box.turn_ball",
+       "to": "90 * apen1",
+       "speed": 45,
+       "most": "1 N·m"
+      },
+      {
+       "motor": "bought_box.turn_ball",
+       "to": "90 * apen2",
+       "speed": 45,
+       "most": "1 N·m"
+      },
+      {
+       "change": "printed_sender.lamp",
+       "when": "apen1",
+       "glow": 1,
+       "color": "#ffb030",
+       "bodies": [
+        "printed_sender.lamp"
+       ]
+      },
+      {
+       "change": "bought_sender.lamp",
+       "when": "apen2",
+       "glow": 1,
+       "color": "#ffb030",
+       "bodies": [
+        "bought_sender.lamp"
+       ]
+      },
+      {
+       "change": "vann1",
+       "opacity": 0
+      },
+      {
+       "change": "vann1",
+       "when": "k1 > 25",
+       "opacity": 0.75
+      },
+      {
+       "change": "vann2",
+       "opacity": 0
+      },
+      {
+       "change": "vann2",
+       "when": "k2 > 25",
+       "opacity": 0.75
+      }
+     ]
+    },
+    "props": {},
+    "sliders": [],
+    "steps": [
+     {
+      "t": 0,
+      "for": 0.1,
+      "change": "printed_box.body",
+      "bodies": [
+       "printed_box.body"
+      ],
+      "opacity": 0.35
+     },
+     {
+      "t": 0,
+      "for": 0.1,
+      "change": "bought_box.body",
+      "bodies": [
+       "bought_box.body"
+      ],
+      "opacity": 0.35
+     },
+     {
+      "t": 0.6,
+      "button": "Printet sender: TØM",
+      "for": 0.4,
+      "push": "printed_sender.button_open",
+      "bodies": [
+       "printed_sender.button_open"
+      ],
+      "force": [
+       0,
+       "4 N",
+       0
+      ]
+     },
+     {
+      "t": 3,
+      "button": "Kjøpt sender: TØM",
+      "for": 0.4,
+      "push": "bought_sender.button_open",
+      "bodies": [
+       "bought_sender.button_open"
+      ],
+      "force": [
+       0,
+       "4 N",
+       0
+      ]
+     },
+     {
+      "t": 8,
+      "button": "Printet sender: LUKK",
+      "for": 0.4,
+      "push": "printed_sender.button_close",
+      "bodies": [
+       "printed_sender.button_close"
+      ],
+      "force": [
+       0,
+       "4 N",
+       0
+      ]
+     },
+     {
+      "t": 11,
+      "button": "Kjøpt sender: LUKK",
+      "for": 0.4,
+      "push": "bought_sender.button_close",
+      "bodies": [
+       "bought_sender.button_close"
+      ],
+      "force": [
+       0,
+       "4 N",
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Vanning stopper",
+    "let": {},
+    "lights": {},
+    "electronics": null,
+    "props": {},
+    "sliders": [],
+    "steps": [
+     {
+      "t": 0,
+      "for": 0.1,
+      "change": "printed_box.body",
+      "bodies": [
+       "printed_box.body"
+      ],
+      "opacity": 0.35
+     },
+     {
+      "t": 0,
+      "for": 0.1,
+      "change": "bought_box.body",
+      "bodies": [
+       "bought_box.body"
+      ],
+      "opacity": 0.35
+     },
+     {
+      "t": 1,
+      "button": "Kjør en vanning",
+      "for": 2,
+      "drive": "printed_box.turn_ball",
+      "to": 0
+     },
+     {
+      "t": 1.001,
+      "for": 2,
+      "drive": "bought_box.turn_ball",
+      "to": 0
+     },
+     {
+      "t": 1.2,
+      "for": 0.4,
+      "change": "drypp",
+      "opacity": 0.9
+     },
+     {
+      "t": 5,
+      "for": 0.8,
+      "change": "drypp",
+      "opacity": 0
+     },
+     {
+      "t": 6,
+      "for": 2,
+      "drive": "printed_box.turn_ball",
+      "to": 90
+     },
+     {
+      "t": 6,
+      "for": 2,
+      "drive": "bought_box.turn_ball",
+      "to": 90
+     },
+     {
+      "t": 7,
+      "for": 0.4,
+      "change": "vann1",
+      "opacity": 0.75
+     },
+     {
+      "t": 7,
+      "for": 0.4,
+      "change": "vann2",
+      "opacity": 0.75
+     },
+     {
+      "t": 12,
+      "for": 1,
+      "change": "vann1",
+      "opacity": 0
+     },
+     {
+      "t": 12,
+      "for": 1,
+      "change": "vann2",
+      "opacity": 0
+     },
+     {
+      "t": 13,
+      "for": 2,
+      "drive": "printed_box.turn_ball",
+      "to": 0
+     },
+     {
+      "t": 13,
+      "for": 2,
+      "drive": "bought_box.turn_ball",
+      "to": 0
+     }
+    ]
+   }
+  ],
+  "omitted": []
+ }
+}

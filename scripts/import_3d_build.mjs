@@ -129,20 +129,8 @@ export function parsePart(text) {
   };
 }
 
-/** Which part file each body comes from. `readAsm(name)` gives a sub-assembly's text, so "station_1.valve" is found too. */
-export function parseUses(asm, readAsm = () => null, prefix = "", depth = 0) {
-  const uses = new Map();
-  for (const [, name, kind, file, args] of uncomment(asm).matchAll(/^\s*use\s+(\w+)\s*=\s*(part|assembly)\(\s*"([\w]+)\.(?:part|asm)"\s*([^)]*)\)/gm)) {
-    if (kind === "part") uses.set(prefix + name, {file, args});
-    else { const inner = depth < 8 && readAsm(file); if (inner) for (const [k, v] of parseUses(inner, readAsm, `${prefix}${name}.`, depth + 1)) uses.set(k, v); }
-  }
-  return uses;
-}
-
-/** Every joint a reader can move, in sub-assemblies too ("printed_box.turn_ball"). */
-export function allJoints(asm, readAsm = () => null, prefix = "", depth = 0) {
-  const inner = depth < 8 ? [...uncomment(asm).matchAll(/^\s*use\s+(\w+)\s*=\s*assembly\(\s*"(\w+)\.asm"/gm)].flatMap(([, name, file]) => { const t = readAsm(file); return t ? allJoints(t, readAsm, `${prefix}${name}.`, depth + 1) : []; }) : [];
-  return [...parseJoints(asm).map(j => ({...j, name: prefix + j.name})), ...inner];
+export function parseUses(asm) {
+  return new Map([...uncomment(asm).matchAll(/^\s*use\s+(\w+)\s*=\s*part\(\s*"([\w]+)\.part"\s*([^)]*)\)/gm)].map(m => [m[1], {file: m[2], args: m[3]}]));
 }
 
 /** Bodies' colours from the design's preview, for STEP files that have no part text. */
@@ -171,6 +159,21 @@ export const parseJoints = asm => [...uncomment(asm).matchAll(/^\s*joint\s+(\w+)
     const range = /\blimit:\s*(-?[\d.]+)\s*(?:deg|mm)?\s*\.\.\s*(-?[\d.]+)/.exec(m[3]), start = /\bat:\s*(-?[\d.]+)/.exec(m[3]);
     return {name: m[1], kind: m[2] === "prismatic" ? "prismatic" : "revolute", range: range ? [Number(range[1]), Number(range[2])] : null, start: start ? Number(start[1]) : 0};
   });
+
+/** Every part and joint of a design whose main assembly may use other assemblies, under its full name, such as "left.lid". */
+export function readAssemblies(read, file = "main", prefix = "", depth = 0, scope = "") {
+  if (depth > 8) throw new Error("Modellen har for mange nivåer av undermodeller");
+  const asm = read(file), uses = new Map(), joints = parseJoints(asm).map(j => ({...j, name: prefix + j.name}));
+  const params = {[prefix ? prefix.slice(0, -1) : "main"]: parsePart(asm).params};
+  /* A name in the arguments can mean another size in another assembly. Two uses of one assembly with the same sizes share a key. */
+  for (const [name, u] of parseUses(asm)) uses.set(prefix + name, {file: u.file, args: prefix && /:\s*[A-Za-z_]/.test(u.args) ? `${u.args} @${scope}` : u.args});
+  for (const [, name, inner, args] of uncomment(asm).matchAll(/^\s*use\s+(\w+)\s*=\s*assembly\(\s*"(\w+)\.asm"\s*([^)]*)\)/gm)) {
+    const sub = readAssemblies(read, inner, `${prefix}${name}.`, depth + 1, `${inner}(${args})${scope}`);
+    for (const [k, u] of sub.uses) uses.set(k, u);
+    joints.push(...sub.joints); Object.assign(params, sub.params);
+  }
+  return {uses, joints, params};
+}
 
 /** The bodies that a name in a tab stands for: itself, its copies, a sub-assembly's bodies, or every use of a file. */
 export function resolveNames(names, bodies, uses) {
@@ -254,7 +257,7 @@ export function convertTry(tab, bodies, uses) {
   const jointRules = list => Object.fromEntries(Object.entries(list || {}).map(([n, j]) => [n, pick(j, ["spring", "rest", "start"])]).filter(([, j]) => Object.keys(j).length));
   const shown = list => Object.fromEntries(Object.entries(props(list)).filter(([n]) => !hidden.has(n)));
   return {
-    title: tab.title, about: tab.about || "", result: tab.result || "simulated", ...pick(tab, ["camera"]), let: tab.let || {}, lights: allLights, taps: taps(tab.taps), joints: jointRules(tab.joints), design: pick(tab.design || {}, ["at", "turn"]), floor: tab.floor?.z ?? 0, electronics: electronics(tab.electronics), props: shown(tab.props), sliders: (tab.sliders || []).map(slider),
+    title: tab.title, about: tab.about || "", result: tab.result || "simulated", ...pick(tab, ["camera", "dark"]), ...(tab.jointNames ? {jointNames: Object.fromEntries(tab.jointNames)} : {}), let: tab.let || {}, lights: allLights, taps: taps(tab.taps), joints: jointRules(tab.joints), design: pick(tab.design || {}, ["at", "turn"]), floor: tab.floor?.z ?? 0, electronics: electronics(tab.electronics), props: shown(tab.props), sliders: (tab.sliders || []).map(slider),
     scenes: (tab.scenes || []).map(s => ({title: s.title, ...pick(s, ["camera"]), let: s.let || {}, lights: lights(s.lights), taps: taps(s.taps), joints: jointRules(s.joints), electronics: electronics(s.electronics), props: shown(s.props), sliders: (s.sliders || []).map(slider), steps: steps(s.steps)})),
     omitted: [...omitted]
   };
@@ -265,18 +268,24 @@ const slider = s => pick(s, ["name", "id", "range", "value", "step", "shownAs", 
 async function main(argv) {
   const opt = {out: join(REPO, "assets/builds"), "max-triangles": "5000"};
   for (let i = 0; i < argv.length; i += 2) {
-    if (!/^--(root|slug|title|out|max-triangles|source-version)$/.test(argv[i]) || argv[i + 1] === undefined) throw new Error(`Ukjent valg: ${argv[i]}`);
+    if (!/^--(root|slug|title|out|project|max-triangles|source-version)$/.test(argv[i]) || argv[i + 1] === undefined) throw new Error(`Ukjent valg: ${argv[i]}`);
     opt[argv[i].slice(2)] = argv[i + 1];
   }
+  if (opt.project !== undefined && !/^[a-z0-9][a-z0-9-]{0,60}$/.test(opt.project)) throw new Error("--project må være et prosjektnavn fra data/projects.json");
   if (!opt.root || !/^[a-z0-9][a-z0-9-]{0,60}$/.test(opt.slug || "")) throw new Error("Bruk: --root MAPPE --slug navn-med-sma-bokstaver");
   const root = resolve(opt.root), source = join(root, "project"), cli = join(root, "artifact-type/cli.mjs");
   for (const p of [source, cli]) if (!existsSync(p)) throw new Error(`Mangler ${p}. Se docs/CLAUDE_3D_BUILDS.md`);
   const tmp = mkdtempSync(join(tmpdir(), "import3d-")), project = join(tmp, "project");
   cpSync(source, project, {recursive: true});
-  /* A tab saved beside the import (assets/builds/<slug>/build_it.tab.txt) stands in while the design has none of that kind. */
-  const beside = join(resolve(opt.out), opt.slug), kinds = dir => (existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith(".tab.txt")) : []).map(f => ({f, show: JSON.parse(readFileSync(join(dir, f), "utf8")).show}));
+  /* A tab saved beside the import (assets/builds/<slug>/build_it.tab.txt) stands in while the design has none of that kind.
+   * One with "web": true replaces the design's own, for scenes that need the physics this page lacks. */
+  const beside = join(resolve(opt.out), opt.slug), kinds = dir => (existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith(".tab.txt")) : []).map(f => { const t = JSON.parse(readFileSync(join(dir, f), "utf8")); return {f, show: t.show, web: t.web === true}; });
   const has = new Set(kinds(source).map(k => k.show));
-  for (const k of kinds(beside)) if (!has.has(k.show)) { cpSync(join(beside, k.f), join(project, k.f)); console.log(`Bruker ${k.f} fra nettsiden, siden designet mangler den`); }
+  for (const k of kinds(beside).filter(k => k.web)) {
+    for (const own of kinds(project).filter(o => o.show === k.show)) rmSync(join(project, own.f));
+    cpSync(join(beside, k.f), join(project, k.f)); console.log(`Bruker nettutgaven ${k.f}`);
+  }
+  for (const k of kinds(beside)) if (!k.web && !has.has(k.show)) { cpSync(join(beside, k.f), join(project, k.f)); console.log(`Bruker ${k.f} fra nettsiden, siden designet mangler den`); }
   const cad = async (...args) => (await run(process.execPath, [cli, project, ...args], {maxBuffer: 64e6, cwd: tmp})).stdout;
   const stl = async (name, ...args) => {
     const f = join(tmp, name);
@@ -298,7 +307,7 @@ async function main(argv) {
     const listed = [...spots.keys()];
     if (!listed.length) throw new Error("Fant ingen deler i modellen");
     const read = n => readFileSync(join(project, n), "utf8"), files = readdirSync(project);
-    const asm = files.includes("main.asm.txt") ? read("main.asm.txt") : "", readAsm = n => (files.includes(`${n}.asm.txt`) ? read(`${n}.asm.txt`) : null), uses = parseUses(asm, readAsm);
+    const tree = readAssemblies(n => (files.includes(`${n}.asm.txt`) ? read(`${n}.asm.txt`) : "")), {uses} = tree;
     const parts = new Map(files.filter(f => f.endsWith(".part.txt")).map(f => [f.slice(0, -9), parsePart(read(f))]));
 
     /* Each part once in its own axes; the whole model holds the same triangles, body by body. */
@@ -328,7 +337,7 @@ async function main(argv) {
 
     /* Joints: move each one a little and measure what that does to every body. */
     const joints = [];
-    for (const j of allJoints(asm, readAsm)) {
+    for (const j of tree.joints) {
       const d = j.kind === "revolute" ? 10 : 1, hi = j.range?.[1] ?? Infinity, q = j.start + d <= hi ? j.start + d : j.start - d;
       const moved = (await stl("pose.stl", "--pose", `${j.name}=${q}`)).v;
       let o = 0;
@@ -360,8 +369,7 @@ async function main(argv) {
       const u = uses.get(b.name.replace(/\[\d+\]$/, "")), p = u && parts.get(u.file);
       return {name: b.name, file: u?.file || null, label: p?.label || b.name.replace(/^.*\./, "").replace(/\[\d+\]$/, ""), color: p?.color || colors.get(b.name) || "#8a939c", material: p?.material || null, made: p?.made || null, bought: Boolean(p?.bought), ...(p?.designation != null && !p.designation.includes("{") ? {designation: p.designation} : {}), bounds: b.bounds.map(round3)};
     });
-    if (asm) parts.set("main", parsePart(asm));
-    const params = Object.fromEntries([...parts].filter(([, p]) => Object.keys(p.params).length).map(([f, p]) => [f, p.params]));
+    const params = Object.fromEntries([...Object.entries(tree.params), ...[...parts].map(([f, p]) => [f, p.params])].filter(([, p]) => Object.keys(p).length));
     const lookup = measure(bodyInfo, params);
     const load = kind => files.filter(f => f.endsWith(".tab.txt")).map(f => JSON.parse(read(f))).filter(t => t.show === kind && !t.outdated);
     const [buildTab] = load("build"), [tryTab] = load("world");
@@ -369,7 +377,7 @@ async function main(argv) {
     const meta = files.includes("design.json") ? JSON.parse(read("design.json")) : {};
     const glb = writeGlb(meshes, bodies.map(b => ({name: b.name, mesh: keys.indexOf(b.key), place: b.place})));
     const data = {
-      v: 1, slug: opt.slug, title: opt.title || meta.title || opt.slug, imported: new Date().toISOString().slice(0, 10), ...(opt["source-version"] ? {sourceVersion: opt["source-version"]} : {}),
+      v: 1, slug: opt.slug, ...(opt.project ? {project: opt.project} : {}), title: opt.title || meta.title || opt.slug, imported: new Date().toISOString().slice(0, 10), ...(opt["source-version"] ? {sourceVersion: opt["source-version"]} : {}),
       up: meta.up === "y" ? "y" : "z", model: `model.glb?v=${createHash("sha256").update(glb).digest("hex").slice(0, 10)}`, bodies: bodyInfo, params, joints,
       build: buildTab ? convertBuild(buildTab, names, uses, parts, lookup) : null, try: tryTab ? convertTry(tryTab, names, uses) : null
     };

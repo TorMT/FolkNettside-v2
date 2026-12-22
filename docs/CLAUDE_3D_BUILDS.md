@@ -26,6 +26,10 @@ Store modeller med STEP-filer bruker flere minutter. Gi kommandoen minst ti minu
 
 Kjør samme kommando på nytt når designet endres. Resultatet overskrives, og adressen er den samme.
 
+Flere modeller kan høre til ett prosjekt: legg til `--project <slug i projects.json>`, så peker «Til prosjektene» riktig.
+
+Bygger Try it på fysikk (vann, trykk, kontakt), blir scenen tom her. Lag da en nettutgave i `assets/builds/<slug>/try_it.tab.txt` med `"web": true` og `"result": "illustrated"`. Den erstatter designets egen fane bare på nettsiden. `"jointNames": [["ledd", "Lesbart navn"]]` gir leddene lesbare navn, og `"dark": false` gir lys bakgrunn.
+
 ## Hva som blir med
 
 | Fane | Med | Ikke med |

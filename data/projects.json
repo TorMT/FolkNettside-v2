@@ -342,9 +342,9 @@
     "current": true,
     "status": "Pågående · konseptfase, ikke trykktestet",
     "year": 2026,
-    "summary": "En kanisterlykt for dykking med batterikanister, kabel og lyktehode på hånden. Målet er å slå kommersielle kanisterlykter på lys, brenntid og service, for maks 800 kr inkl. mva.",
+    "summary": "En kanisterlykt for dykking med batterikanister, kabel og lyktehode på hånden. Målet er å slå kommersielle kanisterlykter på lys, brenntid og service, med et mål om maks 800 kr inkl. mva.",
     "problem": "Kommersielle kanisterlykter koster fra ca. 550 til over 1600 USD og bruker forseglede, proprietære batteripakker. Målet er en åpen lykt med standard 21700-celler som studenter kan bygge og vedlikeholde selv.",
-    "solution": "Rev A6: kanister av PVC-trykkrør med union og tre 21700-celler, støpt 2-leder kabel og et dreid aluminiumshode med Luminus SST-40, reflektor, ferdig driver og magnetisk hall-bryter. Modellert, ikke bygget eller trykktestet.",
+    "solution": "Rev A9: kanister av PVC-trykkrør med union og tre 21700-celler, støpt 2-leder kabel og et dreid aluminiumshode med Luminus SST-40, reflektor, ferdig driver og hall-bryter på eget kretskort. Modellert, ikke bygget eller trykktestet.",
     "skills": [
       "Trykkhus",
       "Varmeberegning",
@@ -372,19 +372,20 @@
     "results": [
       "Kravspesifikasjon rev 3 og startdesign rev A0 klare.",
       "Enkle 3D-startmodeller: 23 deler uten overlapp, som STEP for Fusion og GLB.",
-      "Siste materialanslag ca. 785 kr uten frakt (rev A3); PVC-delene i senere revisjoner er ikke priset.",
-      "Funn: en POM-kanister med samme vegg som aluminium knekker; 6 mm vegg gir sikkerhetsfaktor ca. 6,5."
+      "Funn: en POM-kanister med samme vegg som aluminium knekker; 6 mm vegg gir sikkerhetsfaktor ca. 6,5.",
+      "Anslått kost rev A9 er ca. 1100–1600 kr; målet på 800 kr nås ikke med kjøpte deler.",
+      "Union, avlastningsplugg og frontglass har én O-ring hver (kravet om to er fraveket)."
     ],
     "gallery": [
       {
-        "src": "./assets/demos/dykkelykt/img/reva6-oversikt.png",
+        "src": "./assets/demos/dykkelykt/img/reva9-oversikt.png",
         "alt": "3D-oversikt av dykkelykten: lyktehode med håndtak og kanister av PVC-rør",
-        "caption": "Rev A6, oversikt"
+        "caption": "Rev A9, oversikt"
       },
       {
-        "src": "./assets/demos/dykkelykt/img/reva6-snitt.png",
-        "alt": "Snitt av PVC-kanisteren med celler, union og avlastningsplugg",
-        "caption": "Rev A6, snitt av kanisteren"
+        "src": "./assets/demos/dykkelykt/img/reva9-snitt.png",
+        "alt": "Snitt av lyktehodet med håndtak, bryter og kabelfeste",
+        "caption": "Rev A9, snitt av lyktehodet"
       }
     ],
     "files": [],
@@ -399,13 +400,18 @@
         "url": "./assets/builds/index.html?modell=dykkelykt"
       },
       {
-        "label": "3D-filer rev A6 (STL, STEP og Gerber)",
-        "url": "./assets/demos/dykkelykt/dykkelykt-reva6-3d.zip"
+        "label": "3D-filer rev A9 (STL, STEP og Gerber)",
+        "url": "./assets/demos/dykkelykt/dykkelykt-reva9-3d.zip"
       }
     ],
     "embeds": [],
     "logUrl": "./assets/demos/dykkelykt/index.html",
     "log": [
+      {
+        "date": "22.12.2026",
+        "title": "Rev A9",
+        "result": "Rettelser etter to gjennomgangsrunder (A7–A9) og oppdatert Build it / Try it; ikke bygget eller testet"
+      },
       {
         "date": "23.11.2026",
         "title": "3D-startmodeller rev A0",
@@ -487,6 +493,78 @@
         "result": "Motorventiler på dagens plass, Dosatron uendret, skap på ledig vegg"
       }
     ]
+  },
+  {
+    "slug": "dryppvanning-tommeventil",
+    "title": "Automatisk tømmeventil for dryppvanning",
+    "type": "design",
+    "current": true,
+    "status": "Pågående · 3D-modellert, ikke bygget eller testet",
+    "year": 2026,
+    "summary": "Tre løsninger som tømmer dryppslanger på lavpunktet etter vanning, uten kabler ut til ventilene. Hver finnes i en 3D-printet og en kjøpt variant.",
+    "problem": "Når vanningen stopper, renner vannet i slangen ut gjennom de laveste dryppene. Plantene nederst får for mye vann, og i dag må endene åpnes for hånd. Kabler til styrte ventiler blir dyrt og upraktisk.",
+    "solution": "B er en fjærbelastet ventil som åpner når trykket faller. V3 er en batteriboks med trykksensor og motorventil. A er en motorventil som styres med radio. Slangens innvendige diameter er en parameter i modellene.",
+    "skills": [
+      "Ventildesign",
+      "Hydrostatikk",
+      "Parametrisk 3D-modellering",
+      "Design for 3D-printing",
+      "Elektronikk"
+    ],
+    "tools": [
+      "Claude 3D Builds"
+    ],
+    "materials": [
+      "PETG",
+      "EPDM",
+      "Messing"
+    ],
+    "process": [
+      "Kravspesifikasjon med målverdier for åpningstid, lekkasje, vanntap og pris.",
+      "Tre prinsipper modellert med printet og kjøpt variant side om side.",
+      "Styrkeberegning av huset, pluggen og slangestussen i modellen.",
+      "Byggetrinn, innkjøpslister og koblinger for alle tre."
+    ],
+    "results": [
+      "Tre 3D-modeller med byggetrinn og prøvescene.",
+      "Trykket som står igjen etter stopp, ca. 0,1 bar per meter fall, avgjør hvilken løsning som passer.",
+      "Den kjøpte trykkventilen lukker ved 0,06 bar og passer derfor best der fallet er under ca. 0,6 m.",
+      "Programmet til ESP32 i V3 og A er ikke laget."
+    ],
+    "gallery": [
+      {
+        "src": "./assets/demos/dryppvanning/img/trykkventil.jpg",
+        "alt": "Trykkstyrt tømmeventil, printet til venstre og kjøpt til høyre, montert på hver sin slange",
+        "caption": "B: trykkstyrt ventil"
+      },
+      {
+        "src": "./assets/demos/dryppvanning/img/batteriboks.jpg",
+        "alt": "Batteriboks med trykksensor og motorventil, printet og kjøpt variant",
+        "caption": "V3: batteri og trykksensor"
+      },
+      {
+        "src": "./assets/demos/dryppvanning/img/radioboks.jpg",
+        "alt": "Radiostyrte tømmebokser med to sendere, printet og kjøpt variant",
+        "caption": "A: radiostyrt"
+      }
+    ],
+    "files": [],
+    "links": [
+      {
+        "label": "Bygg og prøv B: trykkstyrt ventil",
+        "url": "./assets/builds/index.html?modell=dryppvanning-trykkventil",
+        "primary": true
+      },
+      {
+        "label": "Bygg og prøv V3: batteri og trykksensor",
+        "url": "./assets/builds/index.html?modell=dryppvanning-batteriboks"
+      },
+      {
+        "label": "Bygg og prøv A: radiostyrt boks",
+        "url": "./assets/builds/index.html?modell=dryppvanning-radioboks"
+      }
+    ],
+    "embeds": []
   },
   {
     "slug": "sta-plate",
