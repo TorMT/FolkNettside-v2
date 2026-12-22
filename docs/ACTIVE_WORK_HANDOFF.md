@@ -51,6 +51,8 @@ Continue finishing **all existing V2 capabilities**, incrementally. **One indepe
 
 | ID | Priority | Area / acceptance criterion | Status as of 2026-10-24 | External blocker |
 | --- | --- | --- | --- | --- |
+| 2026-12-22 | Vannstyring (Sandalen Gård) i 3D | Claude | feat/vannstyring-3d-build | `assets/builds/vannstyring/` importert fra Claude-designet (versjon 1797952361-e932): 59 deler, 34 steg, 1 Try it-scene. Importen grupperer nå deler i underassemblyer (`station_1.actuator`) etter delen de bruker, så kopier plasseres riktig. Prosjektkort `vannstyring` i `data/projects.json`. Sjekket i Chrome på 320, 390 og 1280 px uten konsollfeil (three.js servert lokalt fordi esm.sh var blokkert i sandkassen). Neste: kjør importen på nytt når designet endres. |
+| 2026-12-22 | Siving-Mon: ny gåte i strømgymmen (dreibare strømbokser i mørk sal) | Claude | feat/siving-mon-stromnett | Erstatter sikringsjakten i omega_gym. GYM_MASTER (vanskelig variant) er urørt. npm test grønn, skjermbilder PC og mobil; ikke testet på fysisk telefon. |
 | 2026-12-22 | Build it og Try it fra Claude | Claude | feat/claude-3d-builds | `scripts/import_3d_build.mjs` flytter Claudes 3D Builds-faner til `assets/builds/<slug>/`, spilt av `src/builds/`. Oppskrift i docs/CLAUDE_3D_BUILDS.md. Første modell: dykkelykt. Testet i Chromium 320, 390 og 1200 px, ikke på fysisk telefon. Neste: DPV, når designet har Build it eller Try it. |
 | 2026-12-22 | Siving-Mon: Dragvoll bygget om (glassgater, nummererte bygg, idrettssenter, Dragvoll gård), 40×64 ruter | Claude | feat/siving-mon-dragvoll | Ny js/dragvoll.js (lastes etter v15.js); flytter alle NPC-er/dører og lagringer som står i vegg. Stablet på PR #299. |
 | 2026-12-22 | Siving-Mon: infostripe under kartet på mobil (sted, neste mål, laget) og meldinger som ikke dekker telefonen | Claude | feat/siving-mon-mobil-hud | Ny js/hud.js. Kun mobil stående. Testet i Chromium 390×780 og 360×640, ikke på fysisk telefon. |
@@ -332,6 +334,6 @@ Branch `dykkelykt-rev-a6`: dive light page, project card, rev A6 images and STL/
 
 Branch `dykkelykt-a6-review`: page now states A6 must not be built as drawn (shallow unbacked cable tube joint, no reverse-polarity protection, non-selective fuses, single O-rings). Fixes are planned as rev A7; not started.
 
-## Flere 3D Builds: DPV, Vannstyring, Automatisk tømmeventil — 2026-12-22
+## 3D Builds: DPV og nyere Vannstyring — 2026-12-22
 
-Branch `feat/flere-3d-builds`: three imported builds under `assets/builds/`, project cards for `vannstyring` and `tommeventil`, and an importer that handles sub-assemblies, STEP bodies, taps and spring joints (see `docs/CLAUDE_3D_BUILDS.md`). All three designs are modelled only, not built or tested.
+Branch `feat/flere-3d-builds`: Try it for the DPV (rev A7), `vannstyring` re-imported from design version 1797958329-073a, and an importer and player that handle nested sub-assemblies, STEP bodies, taps and spring joints. Both designs are modelled only, not built or tested. PR #307 (dryppvanning) changes the same importer code; whichever merges second must be reconciled.

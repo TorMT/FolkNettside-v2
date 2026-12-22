@@ -336,111 +336,6 @@
     ]
   },
   {
-    "slug": "vannstyring",
-    "title": "Vannstyring",
-    "type": "design",
-    "current": true,
-    "status": "Pågående · modellert, ikke bygget",
-    "year": 2026,
-    "summary": "Styring av tre vanningslinjer fra én skjerm. Motorventiler bytter ut dagens manuelle kuleventiler, mens resten av røropplegget blir stående.",
-    "problem": "Tre vanningslinjer åpnes og stenges for hånd. Målet er å styre dem fra ett skap, og at ventilene lukker av seg selv når strømmen går.",
-    "solution": "Tre 24 V motorventiler med fjærretur, et veggskap med skjerm, relé, sikringer og radiomodul, og en 3D-printet skjermfront. Ventilene står lukket uten strøm.",
-    "skills": [
-      "Styringsteknikk",
-      "Elektronikk",
-      "Parametrisk CAD"
-    ],
-    "tools": [
-      "Claude 3D Builds"
-    ],
-    "materials": [
-      "PETG",
-      "Akryl"
-    ],
-    "process": [
-      "Rør, Dosatroner og vegg er modellert rundt det nye skapet og ventilene.",
-      "Monteringen er delt i steg med kobling, sikringer og tester."
-    ],
-    "results": [
-      "3D-modell med 59 deler, monteringsveiledning og skap og ventiler som kan åpnes i nettleseren.",
-      "Rørmål er antatt og må måles før bestilling. Ikke bygget eller testet."
-    ],
-    "gallery": [],
-    "files": [],
-    "links": [
-      {
-        "label": "Bygg og prøv i 3D",
-        "url": "./assets/builds/index.html?modell=vannstyring",
-        "primary": true
-      }
-    ],
-    "embeds": [],
-    "log": [
-      {
-        "date": "22.12.2026",
-        "title": "3D-modell på nettsiden",
-        "result": "Build it og Try it overført fra Claude"
-      }
-    ],
-    "next": [
-      "Måle rør og gjenger før bestilling.",
-      "Få ventil- og aktuatordata bekreftet.",
-      "Teste radiodekningen fra det fjerneste lavpunktet."
-    ]
-  },
-  {
-    "slug": "tommeventil",
-    "title": "Automatisk tømmeventil",
-    "type": "design",
-    "current": true,
-    "status": "Pågående · modellert, ikke testet med vann",
-    "year": 2026,
-    "summary": "En ventil uten strøm som tømmer dryppslangen på lavpunktet når vanningen stopper. Finnes i en 3D-printet og en kjøpt variant.",
-    "problem": "Vann blir stående i dryppslangen etter vanning og renner ut gjennom de nederste dryppene.",
-    "solution": "Vanntrykket løfter en membran og lukker ventilen under vanning. Når trykket faller, åpner en fjær den igjen. Den printede varianten kan stilles for omtrent 1 til 4 meter fall (beregnet).",
-    "skills": [
-      "Ventildesign",
-      "Parametrisk CAD",
-      "Design for 3D-print"
-    ],
-    "tools": [
-      "Claude 3D Builds"
-    ],
-    "materials": [
-      "PETG",
-      "EPDM"
-    ],
-    "process": [
-      "Printet membranventil med justerbar fjær.",
-      "Kjøpt spyleventil modellert som enklere alternativ."
-    ],
-    "results": [
-      "3D-modell med 28 deler, monteringsveiledning og en vanning som kan kjøres i nettleseren.",
-      "Innstillingen er beregnet, ikke målt."
-    ],
-    "gallery": [],
-    "files": [],
-    "links": [
-      {
-        "label": "Bygg og prøv i 3D",
-        "url": "./assets/builds/index.html?modell=tommeventil",
-        "primary": true
-      }
-    ],
-    "embeds": [],
-    "log": [
-      {
-        "date": "22.12.2026",
-        "title": "3D-modell på nettsiden",
-        "result": "Build it og Try it overført fra Claude"
-      }
-    ],
-    "next": [
-      "Måle slangen innvendig og trykket ved enden av ledningen.",
-      "Teste én ventil gjennom en hel vanning før flere lages."
-    ]
-  },
-  {
     "slug": "dykkelykt",
     "title": "Dykkelykt",
     "type": "design",
@@ -535,6 +430,61 @@
         "date": "23.11.2026",
         "title": "Kravspesifikasjon",
         "result": "Mål: bedre og billigere enn en tilsvarende kanisterlykt"
+      }
+    ]
+  },
+  {
+    "slug": "vannstyring",
+    "title": "Vannstyring for vanningsanlegg",
+    "type": "design",
+    "current": true,
+    "status": "Pågående · modellert, ikke bygget",
+    "year": 2026,
+    "summary": "Automatisk styring av tre vanningslinjer på Sandalen Gård Frukt og Sider: dagens manuelle kuleventiler byttes med 24 V motorventiler, styrt fra et skap med berøringsskjerm. De to Dosatron-doserne står der de står.",
+    "problem": "Vanningslinjene åpnes og lukkes for hånd ved tre kuleventiler på kobberrøret. Løsningen skal kunne styres via nettet uten å flytte Dosatron-doserne eller legge 230 V i våtsonen.",
+    "solution": "Tre 1 1/4\" messingventiler med 24 V aktuator som lukker med fjær ved strømbrudd, på samme sted som de manuelle ventilene. Et IP65-skap med ESP32-S3-skjerm, Modbus-rele, DC-fordeling og sikringer, og en 24 V bordadapter utenfor skapet. Printet skjermfront og ventilskilt med delenummer.",
+    "skills": [
+      "Systemdesign",
+      "Styring",
+      "Rørarbeid",
+      "3D-modellering"
+    ],
+    "tools": [
+      "Claude 3D Builds",
+      "Fusion"
+    ],
+    "materials": [
+      "Messing",
+      "Kobber",
+      "PE",
+      "PETG",
+      "Akryl"
+    ],
+    "process": [
+      "Byggeguide for styringen: komponenter, strøm, rele og ventilkobling, fastvare og tester.",
+      "Modelleringsplan med delenummer VS-xxx, tegningsliste og sjekkpunkter før innkjøp.",
+      "3D-modell av veggen slik den er i dag, målt fra bilder, med motorventiler og skap tilpasset."
+    ],
+    "results": [
+      "3D-modell uten kollisjoner, også gjennom hele lokkets bevegelse.",
+      "Build it med 34 steg og innkjøpsliste; samlet anslag ca. 15 500–21 500 kr inkl. mva., med radiomodul til tømmeboksene.",
+      "Rørmål, ventil- og aktuatorstørrelser er lest av bilder eller anslått og må måles før bestilling."
+    ],
+    "gallery": [],
+    "files": [],
+    "links": [
+      {
+        "label": "Bygg og prøv vannstyringen i 3D",
+        "url": "./assets/builds/index.html?modell=vannstyring",
+        "primary": true
+      }
+    ],
+    "embeds": [],
+    "log": [
+      {
+        "date": "22.12.2026",
+        "title": "Tilpasset det eksisterende anlegget",
+        "result": "Motorventiler på dagens plass, Dosatron uendret, skap på ledig vegg"
       }
     ]
   },

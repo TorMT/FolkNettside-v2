@@ -101,7 +101,7 @@ test("Build it: a step without moves keeps the last picture", () => {
 test("published builds are complete and every step refers to real bodies", () => {
   const root = new URL("../assets/builds/", import.meta.url);
   const slugs = readdirSync(root).filter(n => statSync(new URL(n, root)).isDirectory());
-  for (const s of ["dykkelykt", "dpv", "vannstyring", "tommeventil"]) assert.ok(slugs.includes(s));
+  for (const s of ["dykkelykt", "dpv", "vannstyring"]) assert.ok(slugs.includes(s));
   for (const slug of slugs) {
     const d = JSON.parse(readFileSync(new URL(`${slug}/build.json`, root), "utf8")), names = d.bodies.map(b => b.name), known = new Set(names);
     assert.equal(d.slug, slug); assert.ok(existsSync(new URL(`${slug}/model.glb`, root)));
