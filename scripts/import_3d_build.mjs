@@ -264,7 +264,14 @@ async function main(argv) {
     const parts = new Map(files.filter(f => f.endsWith(".part.txt")).map(f => [f.slice(0, -9), parsePart(read(f))]));
 
     /* Each part once in its own axes; the whole model holds the same triangles, body by body. */
-    const keyOf = b => { const u = uses.get(b.replace(/\[\d+\]$/, "")); return u ? `${u.file}|${u.args.replace(/,?\s*copies:\s*\d+/, "")}` : `body|${b}`; };
+    /* A body inside a sub-assembly ("station_1.actuator") is keyed by the part it uses there, so its copies group like the whole export does. */
+    const subs = new Map([...uncomment(asm).matchAll(/^\s*use\s+(\w+)\s*=\s*assembly\(\s*"(\w+)\.asm"\s*\)/gm)]
+      .filter(m => files.includes(`${m[2]}.asm.txt`)).map(m => [m[1], parseUses(read(`${m[2]}.asm.txt`))]));
+    const useOf = b => {
+      const n = b.replace(/\[\d+\]$/, ""), dot = n.indexOf(".");
+      return dot > 0 && subs.has(n.slice(0, dot)) ? subs.get(n.slice(0, dot)).get(n.slice(dot + 1)) : uses.get(n);
+    };
+    const keyOf = b => { const u = useOf(b); return u ? `${u.file}|${u.args.replace(/,?\s*copies:\s*\d+/, "")}` : `body|${b}`; };
     /* The whole model's export keeps all uses of one part next to each other. */
     const order = [...new Set(listed.map(keyOf))], names = order.flatMap(k => listed.filter(b => keyOf(b) === k));
     const first = new Map(); names.forEach(b => first.has(keyOf(b)) || first.set(keyOf(b), b));
