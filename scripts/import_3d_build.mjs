@@ -230,11 +230,12 @@ export function convertTry(tab, bodies, uses) {
     const outputs = (e.outputs || []).filter(o => o.light || o.change || (o.motor && o.to !== undefined));
     return {sensors: e.sensors || {}, loop: e.loop || {}, outputs: outputs.map(o => (o.change ? {...o, bodies: known(o.change) || undefined} : o))};
   };
+  const starts = Object.entries(tab.joints || {}).filter(([, j]) => typeof j?.start === "number").map(([n, j]) => [n, j.start]);
   const shown = list => Object.fromEntries(Object.entries(props(list)).filter(([n]) => !hidden.has(n)));
   return {
     title: tab.title, about: tab.about || "", result: tab.result || "simulated", ...pick(tab, ["camera", "dark"]), ...(tab.jointNames ? {jointNames: Object.fromEntries(tab.jointNames)} : {}), let: tab.let || {}, lights: allLights, electronics: electronics(tab.electronics), props: shown(tab.props), sliders: (tab.sliders || []).map(slider),
     scenes: (tab.scenes || []).map(s => ({title: s.title, ...pick(s, ["camera"]), let: s.let || {}, lights: lights(s.lights), electronics: electronics(s.electronics), props: shown(s.props), sliders: (s.sliders || []).map(slider), steps: steps(s.steps)})),
-    omitted: [...omitted]
+    ...(starts.length ? {starts: Object.fromEntries(starts)} : {}), omitted: [...omitted]
   };
 }
 const slider = s => pick(s, ["name", "id", "range", "value", "step", "shownAs", "unit"]);
