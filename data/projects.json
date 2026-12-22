@@ -283,6 +283,10 @@
         "primary": true
       },
       {
+        "label": "Prøv DPV-en i 3D (rev A7)",
+        "url": "./assets/builds/index.html?modell=dpv"
+      },
+      {
         "label": "3D-modell (sprengbar)",
         "url": "#/engineering/cad/dpv"
       },
@@ -329,6 +333,111 @@
       "O-ringspor fra Parker-tabell og pluggtykkelse mot 4,4 kN ved 6 bar.",
       "Propell og dyse (KT/KQ) mot motoren, Ø ≤ 0,18 m.",
       "Veie deler, trykkteste hus til 6 bar, verifisere dødmannsbryter og trimme i basseng før noen test med dykker."
+    ]
+  },
+  {
+    "slug": "vannstyring",
+    "title": "Vannstyring",
+    "type": "design",
+    "current": true,
+    "status": "Pågående · modellert, ikke bygget",
+    "year": 2026,
+    "summary": "Styring av tre vanningslinjer fra én skjerm. Motorventiler bytter ut dagens manuelle kuleventiler, mens resten av røropplegget blir stående.",
+    "problem": "Tre vanningslinjer åpnes og stenges for hånd. Målet er å styre dem fra ett skap, og at ventilene lukker av seg selv når strømmen går.",
+    "solution": "Tre 24 V motorventiler med fjærretur, et veggskap med skjerm, relé, sikringer og radiomodul, og en 3D-printet skjermfront. Ventilene står lukket uten strøm.",
+    "skills": [
+      "Styringsteknikk",
+      "Elektronikk",
+      "Parametrisk CAD"
+    ],
+    "tools": [
+      "Claude 3D Builds"
+    ],
+    "materials": [
+      "PETG",
+      "Akryl"
+    ],
+    "process": [
+      "Rør, Dosatroner og vegg er modellert rundt det nye skapet og ventilene.",
+      "Monteringen er delt i steg med kobling, sikringer og tester."
+    ],
+    "results": [
+      "3D-modell med 59 deler, monteringsveiledning og skap og ventiler som kan åpnes i nettleseren.",
+      "Rørmål er antatt og må måles før bestilling. Ikke bygget eller testet."
+    ],
+    "gallery": [],
+    "files": [],
+    "links": [
+      {
+        "label": "Bygg og prøv i 3D",
+        "url": "./assets/builds/index.html?modell=vannstyring",
+        "primary": true
+      }
+    ],
+    "embeds": [],
+    "log": [
+      {
+        "date": "22.12.2026",
+        "title": "3D-modell på nettsiden",
+        "result": "Build it og Try it overført fra Claude"
+      }
+    ],
+    "next": [
+      "Måle rør og gjenger før bestilling.",
+      "Få ventil- og aktuatordata bekreftet.",
+      "Teste radiodekningen fra det fjerneste lavpunktet."
+    ]
+  },
+  {
+    "slug": "tommeventil",
+    "title": "Automatisk tømmeventil",
+    "type": "design",
+    "current": true,
+    "status": "Pågående · modellert, ikke testet med vann",
+    "year": 2026,
+    "summary": "En ventil uten strøm som tømmer dryppslangen på lavpunktet når vanningen stopper. Finnes i en 3D-printet og en kjøpt variant.",
+    "problem": "Vann blir stående i dryppslangen etter vanning og renner ut gjennom de nederste dryppene.",
+    "solution": "Vanntrykket løfter en membran og lukker ventilen under vanning. Når trykket faller, åpner en fjær den igjen. Den printede varianten kan stilles for omtrent 1 til 4 meter fall (beregnet).",
+    "skills": [
+      "Ventildesign",
+      "Parametrisk CAD",
+      "Design for 3D-print"
+    ],
+    "tools": [
+      "Claude 3D Builds"
+    ],
+    "materials": [
+      "PETG",
+      "EPDM"
+    ],
+    "process": [
+      "Printet membranventil med justerbar fjær.",
+      "Kjøpt spyleventil modellert som enklere alternativ."
+    ],
+    "results": [
+      "3D-modell med 28 deler, monteringsveiledning og en vanning som kan kjøres i nettleseren.",
+      "Innstillingen er beregnet, ikke målt."
+    ],
+    "gallery": [],
+    "files": [],
+    "links": [
+      {
+        "label": "Bygg og prøv i 3D",
+        "url": "./assets/builds/index.html?modell=tommeventil",
+        "primary": true
+      }
+    ],
+    "embeds": [],
+    "log": [
+      {
+        "date": "22.12.2026",
+        "title": "3D-modell på nettsiden",
+        "result": "Build it og Try it overført fra Claude"
+      }
+    ],
+    "next": [
+      "Måle slangen innvendig og trykket ved enden av ledningen.",
+      "Teste én ventil gjennom en hel vanning før flere lages."
     ]
   },
   {

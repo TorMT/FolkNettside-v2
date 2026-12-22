@@ -331,3 +331,7 @@ Branch `dykkelykt-rev-a6`: dive light page, project card, rev A6 images and STL/
 ## Dykkelykt rev A6 safety review — 2026-12-22
 
 Branch `dykkelykt-a6-review`: page now states A6 must not be built as drawn (shallow unbacked cable tube joint, no reverse-polarity protection, non-selective fuses, single O-rings). Fixes are planned as rev A7; not started.
+
+## Flere 3D Builds: DPV, Vannstyring, Automatisk tømmeventil — 2026-12-22
+
+Branch `feat/flere-3d-builds`: three imported builds under `assets/builds/`, project cards for `vannstyring` and `tommeventil`, and an importer that handles sub-assemblies, STEP bodies, taps and spring joints (see `docs/CLAUDE_3D_BUILDS.md`). All three designs are modelled only, not built or tested.

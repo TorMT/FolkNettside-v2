@@ -32,7 +32,7 @@ async function main() {
   const player = await createPlayer($("stage"), data, base);
   $("message").textContent = "";
 
-  const tabs = {build: data.build && $("tab-build"), try: data.try && $("tab-try")}, dark = /"glow"|"toward"/.test(JSON.stringify(data.try || ""));
+  const tabs = {build: data.build && $("tab-build"), try: data.try && $("tab-try")}, dark = Boolean(data.try) && (/"finish":"glow"/.test(JSON.stringify(data.try)) || [data.try, ...data.try.scenes].some(t => Object.keys(t.lights || {}).length > 0));
   const show = name => {
     for (const k of ["build", "try"]) { $(`tab-${k}`).setAttribute("aria-selected", String(k === name)); $(`tab-${k}`).tabIndex = k === name ? 0 : -1; $(`panel-${k}`).hidden = k !== name; }
     $("stage").classList.toggle("dark", name === "try" && dark);

@@ -1,0 +1,2027 @@
+{
+ "v": 1,
+ "slug": "dpv",
+ "title": "DPV rev A7",
+ "imported": "2026-12-22",
+ "sourceVersion": "1797958338-31d7",
+ "up": "z",
+ "model": "model.glb?v=ca5eb81d22",
+ "bodies": [
+  {
+   "name": "dpv.nese",
+   "file": null,
+   "label": "nese",
+   "color": "#575c63",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    -62,
+    -59.524,
+    -59.524,
+    104,
+    59.524,
+    59.524
+   ]
+  },
+  {
+   "name": "dpv.frontplugg",
+   "file": null,
+   "label": "frontplugg",
+   "color": "#d9dbd4",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    57,
+    -55,
+    -55,
+    99,
+    55,
+    55
+   ]
+  },
+  {
+   "name": "dpv.foring1",
+   "file": null,
+   "label": "foring1",
+   "color": "#575759",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    79.577,
+    -51.201,
+    -51.201,
+    82.423,
+    51.201,
+    51.201
+   ]
+  },
+  {
+   "name": "dpv.foring2",
+   "file": null,
+   "label": "foring2",
+   "color": "#575759",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    89.577,
+    -51.201,
+    -51.201,
+    92.423,
+    51.201,
+    51.201
+   ]
+  },
+  {
+   "name": "dpv.neseskruer[0]",
+   "file": null,
+   "label": "neseskruer",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    68.5,
+    35.989,
+    19.335,
+    73.5,
+    54.944,
+    33.165
+   ]
+  },
+  {
+   "name": "dpv.neseskruer[1]",
+   "file": null,
+   "label": "neseskruer",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    68.5,
+    -54.944,
+    19.335,
+    73.5,
+    -35.989,
+    33.165
+   ]
+  },
+  {
+   "name": "dpv.neseskruer[2]",
+   "file": null,
+   "label": "neseskruer",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    68.5,
+    -2.5,
+    -62,
+    73.5,
+    2.5,
+    -43
+   ]
+  },
+  {
+   "name": "dpv.roer",
+   "file": null,
+   "label": "roer",
+   "color": "#ed661f",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    65,
+    -55,
+    -55,
+    357,
+    55,
+    55
+   ]
+  },
+  {
+   "name": "dpv.plugg",
+   "file": null,
+   "label": "plugg",
+   "color": "#d9dbd4",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    323,
+    -55,
+    -55,
+    365,
+    55,
+    55
+   ]
+  },
+  {
+   "name": "dpv.oring1",
+   "file": null,
+   "label": "oring1",
+   "color": "#575759",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    329.578,
+    -51.201,
+    -51.201,
+    332.422,
+    51.201,
+    51.201
+   ]
+  },
+  {
+   "name": "dpv.oring2",
+   "file": null,
+   "label": "oring2",
+   "color": "#575759",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    339.578,
+    -51.201,
+    -51.201,
+    342.422,
+    51.201,
+    51.201
+   ]
+  },
+  {
+   "name": "dpv.laaseskruer[0]",
+   "file": null,
+   "label": "laaseskruer",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    348.5,
+    35.989,
+    19.335,
+    353.5,
+    49.747,
+    30.165
+   ]
+  },
+  {
+   "name": "dpv.laaseskruer[1]",
+   "file": null,
+   "label": "laaseskruer",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    348.5,
+    -49.747,
+    19.335,
+    353.5,
+    -35.989,
+    30.165
+   ]
+  },
+  {
+   "name": "dpv.laaseskruer[2]",
+   "file": null,
+   "label": "laaseskruer",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    348.5,
+    -2.5,
+    -56,
+    353.5,
+    2.5,
+    -43
+   ]
+  },
+  {
+   "name": "dpv.bolter[0]",
+   "file": null,
+   "label": "bolter",
+   "color": "#d9a852",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    339,
+    -4.8,
+    18.457,
+    377,
+    4.8,
+    29.543
+   ]
+  },
+  {
+   "name": "dpv.bolter[1]",
+   "file": null,
+   "label": "bolter",
+   "color": "#d9a852",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    339,
+    -25.8,
+    -17.543,
+    377,
+    -16.2,
+    -6.457
+   ]
+  },
+  {
+   "name": "dpv.bolter[2]",
+   "file": null,
+   "label": "bolter",
+   "color": "#d9a852",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    339,
+    17.8,
+    -15.695,
+    377,
+    24.2,
+    -8.305
+   ]
+  },
+  {
+   "name": "dpv.ventil",
+   "file": null,
+   "label": "ventil",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    345,
+    -5.5,
+    -6.351,
+    378,
+    5.5,
+    6.351
+   ]
+  },
+  {
+   "name": "dpv.hale",
+   "file": null,
+   "label": "hale",
+   "color": "#5c6169",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    365.6,
+    -55.06,
+    -55.06,
+    441,
+    55.06,
+    55.06
+   ]
+  },
+  {
+   "name": "dpv.skott1",
+   "file": null,
+   "label": "skott1",
+   "color": "#575c63",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    164.925,
+    -51.05,
+    -51.05,
+    172.925,
+    51.05,
+    51.05
+   ]
+  },
+  {
+   "name": "dpv.skott2",
+   "file": null,
+   "label": "skott2",
+   "color": "#575c63",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    249.075,
+    -51.05,
+    -51.05,
+    257.075,
+    51.05,
+    51.05
+   ]
+  },
+  {
+   "name": "dpv.celleholder[0]",
+   "file": null,
+   "label": "celleholder",
+   "color": "#5c6169",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    181.925,
+    -51.049,
+    -51.043,
+    186.925,
+    51.049,
+    31.2
+   ]
+  },
+  {
+   "name": "dpv.celleholder[1]",
+   "file": null,
+   "label": "celleholder",
+   "color": "#5c6169",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    235.075,
+    -51.049,
+    -51.043,
+    240.075,
+    51.049,
+    31.2
+   ]
+  },
+  {
+   "name": "dpv.stag[0]",
+   "file": null,
+   "label": "stag",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    164.925,
+    38.27,
+    21.25,
+    257.075,
+    42.27,
+    25.25
+   ]
+  },
+  {
+   "name": "dpv.stag[1]",
+   "file": null,
+   "label": "stag",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    164.925,
+    -42.27,
+    21.25,
+    257.075,
+    -38.27,
+    25.25
+   ]
+  },
+  {
+   "name": "dpv.stag[2]",
+   "file": null,
+   "label": "stag",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    164.925,
+    -2,
+    -48.5,
+    257.075,
+    2,
+    -44.5
+   ]
+  },
+  {
+   "name": "dpv.celler[0]",
+   "file": null,
+   "label": "celler",
+   "color": "#1f6bc7",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    175.925,
+    12.425,
+    -10.775,
+    244.875,
+    33.975,
+    10.775
+   ]
+  },
+  {
+   "name": "dpv.celler[1]",
+   "file": null,
+   "label": "celler",
+   "color": "#1f6bc7",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    177.125,
+    0.825,
+    9.317,
+    246.075,
+    22.375,
+    30.867
+   ]
+  },
+  {
+   "name": "dpv.celler[2]",
+   "file": null,
+   "label": "celler",
+   "color": "#1f6bc7",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    175.925,
+    -22.375,
+    9.317,
+    244.875,
+    -0.825,
+    30.867
+   ]
+  },
+  {
+   "name": "dpv.celler[3]",
+   "file": null,
+   "label": "celler",
+   "color": "#1f6bc7",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    177.125,
+    -33.975,
+    -10.775,
+    246.075,
+    -12.425,
+    10.775
+   ]
+  },
+  {
+   "name": "dpv.celler[4]",
+   "file": null,
+   "label": "celler",
+   "color": "#1f6bc7",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    175.925,
+    -22.375,
+    -30.867,
+    244.875,
+    -0.825,
+    -9.317
+   ]
+  },
+  {
+   "name": "dpv.celler[5]",
+   "file": null,
+   "label": "celler",
+   "color": "#1f6bc7",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    177.125,
+    0.825,
+    -30.867,
+    246.075,
+    22.375,
+    -9.317
+   ]
+  },
+  {
+   "name": "dpv.celler[6]",
+   "file": null,
+   "label": "celler",
+   "color": "#1f6bc7",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    175.925,
+    -10.775,
+    -10.775,
+    244.875,
+    10.775,
+    10.775
+   ]
+  },
+  {
+   "name": "dpv.celletopp[0]",
+   "file": null,
+   "label": "celletopp",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    244.875,
+    18.8,
+    -4.4,
+    246.075,
+    27.6,
+    4.4
+   ]
+  },
+  {
+   "name": "dpv.celletopp[1]",
+   "file": null,
+   "label": "celletopp",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    175.925,
+    7.2,
+    15.692,
+    177.125,
+    16,
+    24.492
+   ]
+  },
+  {
+   "name": "dpv.celletopp[2]",
+   "file": null,
+   "label": "celletopp",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    244.875,
+    -16,
+    15.692,
+    246.075,
+    -7.2,
+    24.492
+   ]
+  },
+  {
+   "name": "dpv.celletopp[3]",
+   "file": null,
+   "label": "celletopp",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    175.925,
+    -27.6,
+    -4.4,
+    177.125,
+    -18.8,
+    4.4
+   ]
+  },
+  {
+   "name": "dpv.celletopp[4]",
+   "file": null,
+   "label": "celletopp",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    244.875,
+    -16,
+    -24.492,
+    246.075,
+    -7.2,
+    -15.692
+   ]
+  },
+  {
+   "name": "dpv.celletopp[5]",
+   "file": null,
+   "label": "celletopp",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    175.925,
+    7.2,
+    -24.492,
+    177.125,
+    16,
+    -15.692
+   ]
+  },
+  {
+   "name": "dpv.celletopp[6]",
+   "file": null,
+   "label": "celletopp",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    244.875,
+    -4.4,
+    -4.4,
+    246.075,
+    4.4,
+    4.4
+   ]
+  },
+  {
+   "name": "dpv.nikkel[0]",
+   "file": null,
+   "label": "nikkel",
+   "color": "#d4d1c2",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    246.125,
+    6.186,
+    -5.377,
+    246.425,
+    28.614,
+    25.469
+   ]
+  },
+  {
+   "name": "dpv.nikkel[1]",
+   "file": null,
+   "label": "nikkel",
+   "color": "#d4d1c2",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    175.575,
+    -15.5,
+    16.092,
+    175.875,
+    15.5,
+    24.092
+   ]
+  },
+  {
+   "name": "dpv.nikkel[2]",
+   "file": null,
+   "label": "nikkel",
+   "color": "#d4d1c2",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    246.125,
+    -28.614,
+    -5.377,
+    246.425,
+    -6.186,
+    25.469
+   ]
+  },
+  {
+   "name": "dpv.nikkel[3]",
+   "file": null,
+   "label": "nikkel",
+   "color": "#d4d1c2",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    175.575,
+    -28.614,
+    -25.469,
+    175.875,
+    -6.186,
+    5.377
+   ]
+  },
+  {
+   "name": "dpv.nikkel[4]",
+   "file": null,
+   "label": "nikkel",
+   "color": "#d4d1c2",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    246.125,
+    -15.5,
+    -24.092,
+    246.425,
+    15.5,
+    -16.092
+   ]
+  },
+  {
+   "name": "dpv.nikkel[5]",
+   "file": null,
+   "label": "nikkel",
+   "color": "#d4d1c2",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    175.575,
+    -5.414,
+    -25.469,
+    175.875,
+    17.014,
+    5.377
+   ]
+  },
+  {
+   "name": "dpv.isolasjon",
+   "file": null,
+   "label": "isolasjon",
+   "color": "#edba1f",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    176,
+    -26,
+    31.5,
+    246,
+    26,
+    32.3
+   ]
+  },
+  {
+   "name": "dpv.bms",
+   "file": null,
+   "label": "bms",
+   "color": "#197a40",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    176.5,
+    -25,
+    32.6,
+    245.5,
+    25,
+    34.6
+   ]
+  },
+  {
+   "name": "dpv.brett",
+   "file": null,
+   "label": "brett",
+   "color": "#5c6169",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    258.575,
+    -35,
+    -20,
+    321.5,
+    35,
+    -17
+   ]
+  },
+  {
+   "name": "dpv.rele",
+   "file": null,
+   "label": "rele",
+   "color": "#57575c",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    265.038,
+    -31,
+    -16.9,
+    291.038,
+    -9,
+    8.1
+   ]
+  },
+  {
+   "name": "dpv.sikring",
+   "file": null,
+   "label": "sikring",
+   "color": "#edba1f",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    265.337,
+    -2.4,
+    -6,
+    294.737,
+    6.4,
+    14
+   ]
+  },
+  {
+   "name": "dpv.sikringsholder",
+   "file": null,
+   "label": "sikringsholder",
+   "color": "#57575c",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    261.038,
+    -5.5,
+    -16.9,
+    299.038,
+    9.5,
+    -0.9
+   ]
+  },
+  {
+   "name": "dpv.esp32",
+   "file": null,
+   "label": "esp32",
+   "color": "#1f5299",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    296.788,
+    12,
+    -16.7,
+    319.288,
+    30,
+    -15.1
+   ]
+  },
+  {
+   "name": "dpv.dcdc",
+   "file": null,
+   "label": "dcdc",
+   "color": "#1f5299",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    297.038,
+    -30.5,
+    -16.7,
+    319.038,
+    -13.5,
+    -15.1
+   ]
+  },
+  {
+   "name": "dpv.komponenter[0]",
+   "file": null,
+   "label": "komponenter",
+   "color": "#57575c",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    182,
+    -20,
+    34.6,
+    196,
+    20,
+    40.6
+   ]
+  },
+  {
+   "name": "dpv.komponenter[1]",
+   "file": null,
+   "label": "komponenter",
+   "color": "#57575c",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    204,
+    -19,
+    34.6,
+    226,
+    -9,
+    38.6
+   ]
+  },
+  {
+   "name": "dpv.komponenter[2]",
+   "file": null,
+   "label": "komponenter",
+   "color": "#57575c",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    204,
+    3,
+    34.6,
+    226,
+    13,
+    38.6
+   ]
+  },
+  {
+   "name": "dpv.komponenter[3]",
+   "file": null,
+   "label": "komponenter",
+   "color": "#57575c",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    234,
+    -19,
+    34.6,
+    242,
+    19,
+    42
+   ]
+  },
+  {
+   "name": "dpv.komponenter[4]",
+   "file": null,
+   "label": "komponenter",
+   "color": "#57575c",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    310.737,
+    17.3,
+    -15.1,
+    319.737,
+    24.7,
+    -12.1
+   ]
+  },
+  {
+   "name": "dpv.komponenter[5]",
+   "file": null,
+   "label": "komponenter",
+   "color": "#57575c",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    304.038,
+    18,
+    -15.1,
+    310.038,
+    24,
+    -13.9
+   ]
+  },
+  {
+   "name": "dpv.komponenter[6]",
+   "file": null,
+   "label": "komponenter",
+   "color": "#57575c",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    297.138,
+    14,
+    -15.1,
+    302.138,
+    28,
+    -14.1
+   ]
+  },
+  {
+   "name": "dpv.komponenter[7]",
+   "file": null,
+   "label": "komponenter",
+   "color": "#57575c",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    304.538,
+    -25.5,
+    -15.1,
+    311.538,
+    -18.5,
+    -12.1
+   ]
+  },
+  {
+   "name": "dpv.komponenter[8]",
+   "file": null,
+   "label": "komponenter",
+   "color": "#57575c",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    313.038,
+    -24.5,
+    -15.1,
+    317.038,
+    -19.5,
+    -13.6
+   ]
+  },
+  {
+   "name": "dpv.hall[0]",
+   "file": null,
+   "label": "hall",
+   "color": "#57575c",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    263.95,
+    -1.5,
+    48.05,
+    268.05,
+    1.5,
+    49.55
+   ]
+  },
+  {
+   "name": "dpv.hall[1]",
+   "file": null,
+   "label": "hall",
+   "color": "#57575c",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    278.95,
+    41.721,
+    21.234,
+    283.05,
+    44.454,
+    24.587
+   ]
+  },
+  {
+   "name": "dpv.dyse",
+   "file": null,
+   "label": "dyse",
+   "color": "#5c6169",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    119.8,
+    -62.353,
+    -218.553,
+    255.8,
+    62.352,
+    -78
+   ]
+  },
+  {
+   "name": "dpv.motor",
+   "file": null,
+   "label": "motor",
+   "color": "#757a85",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    119.8,
+    -27.25,
+    -183.45,
+    246.3,
+    27.25,
+    -128.95
+   ]
+  },
+  {
+   "name": "dpv.motorbolter[0]",
+   "file": null,
+   "label": "motorbolter",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    178.3,
+    8.871,
+    -147.329,
+    192.3,
+    15.871,
+    -140.329
+   ]
+  },
+  {
+   "name": "dpv.motorbolter[1]",
+   "file": null,
+   "label": "motorbolter",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    178.3,
+    -15.871,
+    -147.329,
+    192.3,
+    -8.871,
+    -140.329
+   ]
+  },
+  {
+   "name": "dpv.motorbolter[2]",
+   "file": null,
+   "label": "motorbolter",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    178.3,
+    -15.871,
+    -172.071,
+    192.3,
+    -8.871,
+    -165.071
+   ]
+  },
+  {
+   "name": "dpv.motorbolter[3]",
+   "file": null,
+   "label": "motorbolter",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    178.3,
+    8.871,
+    -172.071,
+    192.3,
+    15.871,
+    -165.071
+   ]
+  },
+  {
+   "name": "dpv.propell",
+   "file": null,
+   "label": "propell",
+   "color": "#c7cfd6",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    223.038,
+    -45.532,
+    -199.748,
+    252.6,
+    52.142,
+    -103.627
+   ]
+  },
+  {
+   "name": "dpv.esc_konus",
+   "file": null,
+   "label": "esc_konus",
+   "color": "#575c63",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    45.08,
+    -32.45,
+    -188.65,
+    129.2,
+    32.45,
+    -123.75
+   ]
+  },
+  {
+   "name": "dpv.konusskruer[0]",
+   "file": null,
+   "label": "konusskruer",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    123.3,
+    23.542,
+    -143.474,
+    126.3,
+    29.372,
+    -138.376
+   ]
+  },
+  {
+   "name": "dpv.konusskruer[1]",
+   "file": null,
+   "label": "konusskruer",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    123.3,
+    -29.372,
+    -143.474,
+    126.3,
+    -23.542,
+    -138.376
+   ]
+  },
+  {
+   "name": "dpv.konusskruer[2]",
+   "file": null,
+   "label": "konusskruer",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    123.3,
+    -1.5,
+    -189.25,
+    126.3,
+    1.5,
+    -184.25
+   ]
+  },
+  {
+   "name": "dpv.esc",
+   "file": null,
+   "label": "esc",
+   "color": "#197a40",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    72.3,
+    -6.25,
+    -160.75,
+    105.3,
+    6.25,
+    -153.25
+   ]
+  },
+  {
+   "name": "dpv.epoksy",
+   "file": null,
+   "label": "epoksy",
+   "color": "#57575c",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    68.9,
+    -8.4,
+    -161.55,
+    108.7,
+    8.4,
+    -150.05
+   ]
+  },
+  {
+   "name": "dpv.festebolter[0]",
+   "file": null,
+   "label": "festebolter",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    195,
+    -18.5,
+    -84,
+    202,
+    -11.5,
+    -62
+   ]
+  },
+  {
+   "name": "dpv.festebolter[1]",
+   "file": null,
+   "label": "festebolter",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    195,
+    11.5,
+    -84,
+    202,
+    18.5,
+    -62
+   ]
+  },
+  {
+   "name": "dpv.festebolter[2]",
+   "file": null,
+   "label": "festebolter",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    230,
+    -18.5,
+    -84,
+    237,
+    -11.5,
+    -62
+   ]
+  },
+  {
+   "name": "dpv.festebolter[3]",
+   "file": null,
+   "label": "festebolter",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    230,
+    11.5,
+    -84,
+    237,
+    18.5,
+    -62
+   ]
+  },
+  {
+   "name": "dpv.boeyler[0]",
+   "file": null,
+   "label": "boeyler",
+   "color": "#575c63",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    131.733,
+    -87.417,
+    -237.579,
+    295.367,
+    -41.669,
+    -33.998
+   ]
+  },
+  {
+   "name": "dpv.boeyler[1]",
+   "file": null,
+   "label": "boeyler",
+   "color": "#575c63",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    131.732,
+    41.669,
+    -237.579,
+    295.367,
+    87.416,
+    -33.997
+   ]
+  },
+  {
+   "name": "dpv.foetter[0]",
+   "file": null,
+   "label": "foetter",
+   "color": "#575759",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    194.015,
+    -64,
+    -239.2,
+    247.99,
+    -48,
+    -223.2
+   ]
+  },
+  {
+   "name": "dpv.foetter[1]",
+   "file": null,
+   "label": "foetter",
+   "color": "#575759",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    194.015,
+    48,
+    -239.2,
+    247.99,
+    64,
+    -223.2
+   ]
+  },
+  {
+   "name": "dpv.styre",
+   "file": null,
+   "label": "styre",
+   "color": "#5c6169",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    233,
+    -84,
+    40.107,
+    353,
+    84,
+    144.099
+   ]
+  },
+  {
+   "name": "dpv.aluroer",
+   "file": null,
+   "label": "aluroer",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    283.5,
+    -150,
+    107.5,
+    298.5,
+    150,
+    122.5
+   ]
+  },
+  {
+   "name": "dpv.grep[0]",
+   "file": null,
+   "label": "grep",
+   "color": "#575759",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    275.5,
+    -160,
+    99.5,
+    306.5,
+    -84.3,
+    130.5
+   ]
+  },
+  {
+   "name": "dpv.grep[1]",
+   "file": null,
+   "label": "grep",
+   "color": "#575759",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    275.5,
+    84.3,
+    99.5,
+    306.5,
+    160,
+    130.5
+   ]
+  },
+  {
+   "name": "dpv.avtrekker[0]",
+   "file": null,
+   "label": "avtrekker",
+   "color": "#edba1f",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    260.5,
+    62,
+    80,
+    270.999,
+    119,
+    116.999
+   ]
+  },
+  {
+   "name": "dpv.avtrekker[1]",
+   "file": null,
+   "label": "avtrekker",
+   "color": "#edba1f",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    259.508,
+    -3.8,
+    62.5,
+    272.492,
+    3.8,
+    116.992
+   ]
+  },
+  {
+   "name": "dpv.aksel",
+   "file": null,
+   "label": "aksel",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    264,
+    -3,
+    110,
+    268,
+    73,
+    114
+   ]
+  },
+  {
+   "name": "dpv.magnet",
+   "file": null,
+   "label": "magnet",
+   "color": "#d4d1c2",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    263,
+    -3,
+    59.2,
+    269,
+    3,
+    62.4
+   ]
+  },
+  {
+   "name": "dpv.noedsete",
+   "file": null,
+   "label": "noedsete",
+   "color": "#5c6169",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    262,
+    36.964,
+    7.582,
+    300,
+    63.486,
+    45.789
+   ]
+  },
+  {
+   "name": "dpv.noedstopp",
+   "file": null,
+   "label": "noedstopp",
+   "color": "#d91f19",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    266,
+    48.584,
+    16.746,
+    296,
+    73.821,
+    45.694
+   ]
+  },
+  {
+   "name": "dpv.klemmer[0]",
+   "file": null,
+   "label": "klemmer",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    139.5,
+    -70.345,
+    -62.094,
+    152.5,
+    62.097,
+    62.099
+   ]
+  },
+  {
+   "name": "dpv.klemmer[1]",
+   "file": null,
+   "label": "klemmer",
+   "color": "#c7c9cf",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    326.5,
+    -70.345,
+    -62.094,
+    339.5,
+    62.097,
+    62.099
+   ]
+  },
+  {
+   "name": "dpv.sadel",
+   "file": null,
+   "label": "sadel",
+   "color": "#5c6169",
+   "material": null,
+   "made": null,
+   "bought": false,
+   "bounds": [
+    121,
+    -50,
+    -75,
+    311,
+    50,
+    -23.507
+   ]
+  }
+ ],
+ "params": {},
+ "joints": [],
+ "build": null,
+ "try": {
+  "title": "Try it",
+  "about": "Klem avtrekkeren og dra nødstoppen",
+  "result": "illustrated",
+  "camera": {
+   "from": [
+    40,
+    16
+   ],
+   "at": [
+    230,
+    0,
+    300
+   ],
+   "span": 760
+  },
+  "let": {},
+  "lights": {},
+  "taps": {},
+  "joints": {},
+  "design": {
+   "at": [
+    0,
+    0,
+    320
+   ]
+  },
+  "floor": 0,
+  "electronics": {
+   "sensors": {
+    "finger": {
+     "touch": "dpv.avtrekker[0]"
+    },
+    "stopp": {
+     "track": "dpv.noedstopp",
+     "from": [
+      "design",
+      281,
+      61,
+      31
+     ]
+    }
+   },
+   "loop": {
+    "klar": "stopp < 15",
+    "drift": "klar * (finger > 0.5)"
+   },
+   "outputs": [
+    {
+     "change": "jet",
+     "when": "drift",
+     "opacity": 0.55
+    },
+    {
+     "change": "jet",
+     "when": "not(drift)",
+     "opacity": 0
+    }
+   ]
+  },
+  "props": {
+   "jet": {
+    "opacity": 0,
+    "shapes": [
+     {
+      "tube": [
+       [
+        262,
+        0,
+        164
+       ],
+       [
+        420,
+        0,
+        164
+       ],
+       [
+        620,
+        0,
+        164
+       ],
+       [
+        860,
+        0,
+        164
+       ]
+      ],
+      "d": [
+       92,
+       100,
+       125,
+       170
+      ],
+      "color": "#a9d8f0",
+      "finish": "gloss",
+      "flow": 1500
+     }
+    ]
+   }
+  },
+  "sliders": [],
+  "scenes": [
+   {
+    "title": "Dødmannsbryter og nødstopp",
+    "let": {},
+    "lights": {},
+    "taps": {},
+    "joints": {},
+    "electronics": null,
+    "props": {},
+    "sliders": [],
+    "steps": [
+     {
+      "t": 0.5,
+      "button": "Klem inn avtrekkeren",
+      "for": 3.5,
+      "push": "dpv.avtrekker[0]",
+      "bodies": [
+       "dpv.avtrekker[0]"
+      ],
+      "force": [
+       "8 N",
+       0,
+       0
+      ]
+     },
+     {
+      "t": 5,
+      "button": "Dra av nødstoppen",
+      "for": 0.8,
+      "change": "dpv.noedstopp",
+      "bodies": [
+       "dpv.noedstopp"
+      ],
+      "shift": [
+       0,
+       45,
+       25
+      ]
+     },
+     {
+      "t": 11,
+      "button": "Sett nødstoppen på igjen",
+      "for": 0.8,
+      "change": "dpv.noedstopp",
+      "bodies": [
+       "dpv.noedstopp"
+      ],
+      "shift": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Se innsiden",
+    "camera": {
+     "from": [
+      25,
+      18
+     ],
+     "at": [
+      190,
+      0,
+      320
+     ],
+     "span": 560
+    },
+    "let": {},
+    "lights": {},
+    "taps": {},
+    "joints": {},
+    "electronics": null,
+    "props": {},
+    "sliders": [],
+    "steps": [
+     {
+      "t": 0.5,
+      "button": "Gjør skroget gjennomsiktig",
+      "for": 1.2,
+      "change": "dpv.roer",
+      "bodies": [
+       "dpv.roer"
+      ],
+      "opacity": 0.12
+     },
+     {
+      "t": 0.5,
+      "for": 1.2,
+      "change": "dpv.nese",
+      "bodies": [
+       "dpv.nese"
+      ],
+      "opacity": 0.12
+     },
+     {
+      "t": 0.5,
+      "for": 1.2,
+      "change": "dpv.hale",
+      "bodies": [
+       "dpv.hale"
+      ],
+      "opacity": 0.12
+     },
+     {
+      "t": 0.5,
+      "for": 1.2,
+      "change": "dpv.styre",
+      "bodies": [
+       "dpv.styre"
+      ],
+      "opacity": 0.2
+     },
+     {
+      "t": 0.5,
+      "for": 1.2,
+      "change": "dpv.klemmer[0]",
+      "bodies": [
+       "dpv.klemmer[0]"
+      ],
+      "opacity": 0.15
+     },
+     {
+      "t": 0.5,
+      "for": 1.2,
+      "change": "dpv.klemmer[1]",
+      "bodies": [
+       "dpv.klemmer[1]"
+      ],
+      "opacity": 0.15
+     },
+     {
+      "t": 3,
+      "button": "Vis motoren og propellen",
+      "for": 1,
+      "change": "dpv.dyse",
+      "bodies": [
+       "dpv.dyse"
+      ],
+      "opacity": 0.15
+     },
+     {
+      "t": 3,
+      "for": 1,
+      "change": "dpv.esc_konus",
+      "bodies": [
+       "dpv.esc_konus"
+      ],
+      "opacity": 0.15
+     },
+     {
+      "t": 6,
+      "button": "Vis skroget igjen",
+      "for": 1,
+      "change": "dpv.roer",
+      "bodies": [
+       "dpv.roer"
+      ],
+      "opacity": 1
+     },
+     {
+      "t": 6,
+      "for": 1,
+      "change": "dpv.nese",
+      "bodies": [
+       "dpv.nese"
+      ],
+      "opacity": 1
+     },
+     {
+      "t": 6,
+      "for": 1,
+      "change": "dpv.hale",
+      "bodies": [
+       "dpv.hale"
+      ],
+      "opacity": 1
+     },
+     {
+      "t": 6,
+      "for": 1,
+      "change": "dpv.styre",
+      "bodies": [
+       "dpv.styre"
+      ],
+      "opacity": 1
+     },
+     {
+      "t": 6,
+      "for": 1,
+      "change": "dpv.klemmer[0]",
+      "bodies": [
+       "dpv.klemmer[0]"
+      ],
+      "opacity": 1
+     },
+     {
+      "t": 6,
+      "for": 1,
+      "change": "dpv.klemmer[1]",
+      "bodies": [
+       "dpv.klemmer[1]"
+      ],
+      "opacity": 1
+     },
+     {
+      "t": 6,
+      "for": 1,
+      "change": "dpv.dyse",
+      "bodies": [
+       "dpv.dyse"
+      ],
+      "opacity": 1
+     },
+     {
+      "t": 6,
+      "for": 1,
+      "change": "dpv.esc_konus",
+      "bodies": [
+       "dpv.esc_konus"
+      ],
+      "opacity": 1
+     }
+    ]
+   }
+  ],
+  "omitted": []
+ }
+}

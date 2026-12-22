@@ -1,0 +1,2356 @@
+{
+ "v": 1,
+ "slug": "vannstyring",
+ "title": "Vannstyring",
+ "imported": "2026-12-22",
+ "sourceVersion": "1797958329-073a",
+ "up": "z",
+ "model": "model.glb?v=8c9a937198",
+ "bodies": [
+  {
+   "name": "room",
+   "file": "room",
+   "label": "Rom: betongvegg og gulv (eksisterende)",
+   "color": "#a9abaa",
+   "material": "Concrete",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -900,
+    -1600,
+    -100,
+    2200,
+    200,
+    2600
+   ]
+  },
+  {
+   "name": "window",
+   "file": "window_frame",
+   "label": "Vindu (eksisterende)",
+   "color": "#f4f5f3",
+   "material": "PVC",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -900,
+    36,
+    560,
+    -60,
+    130,
+    2100
+   ]
+  },
+  {
+   "name": "copper",
+   "file": "copper",
+   "label": "Kobberrør og messingunioner (eksisterende)",
+   "color": "#b8714f",
+   "material": "C12200 copper",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -21,
+    -155.796,
+    830,
+    1261,
+    -84.204,
+    2600
+   ]
+  },
+  {
+   "name": "dosatron_1",
+   "file": "dosatron",
+   "label": "Dosatron D8RE2 doseringspumpe (eksisterende)",
+   "color": "#1f3fbf",
+   "material": "PP",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    392,
+    -236,
+    773,
+    624,
+    0,
+    1542
+   ]
+  },
+  {
+   "name": "dosatron_2",
+   "file": "dosatron",
+   "label": "Dosatron D8RE2 doseringspumpe (eksisterende)",
+   "color": "#1f3fbf",
+   "material": "PP",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    677,
+    -236,
+    773,
+    909,
+    0,
+    1542
+   ]
+  },
+  {
+   "name": "conduit",
+   "file": "conduit",
+   "label": "Kabelrør (eksisterende)",
+   "color": "#1d1e20",
+   "material": "PVC",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    587.5,
+    -30.447,
+    0,
+    612.5,
+    -5.553,
+    2600
+   ]
+  },
+  {
+   "name": "blue_board",
+   "file": "blue_board",
+   "label": "Plastplate ved gulvet (eksisterende)",
+   "color": "#2846c4",
+   "material": "PP",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    660,
+    -10,
+    0,
+    2000,
+    0,
+    720
+   ]
+  },
+  {
+   "name": "tank",
+   "file": "tank",
+   "label": "Gjødseltank (eksisterende)",
+   "color": "#eceeea",
+   "material": "HDPE",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -250,
+    -940,
+    0,
+    650,
+    -340,
+    585
+   ]
+  },
+  {
+   "name": "clamp_supply",
+   "file": "clamp",
+   "label": "Rørklammer med gjengestag (eksisterende)",
+   "color": "#b9bdc2",
+   "material": "Galvanized steel",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    1080,
+    -143.5,
+    1010.5,
+    1100,
+    0,
+    1089.5
+   ]
+  },
+  {
+   "name": "clamp_riser",
+   "file": "clamp",
+   "label": "Rørklammer med gjengestag (eksisterende)",
+   "color": "#b9bdc2",
+   "material": "Galvanized steel",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    1200.5,
+    -143.5,
+    1440,
+    1279.5,
+    0,
+    1460
+   ]
+  },
+  {
+   "name": "station_1.valve",
+   "file": "valve",
+   "label": "VS-210 Motorventil DN32 messing",
+   "color": "#c4a55f",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "Kuleventil DN32 (1 1/4 tommer) messing, fullt løp, ISO 5211-topp. Ca. 400-700 kr (estimat), Ahlsell/Brødrene Dahl. Ofte solgt sammen med aktuatoren",
+   "bounds": [
+    -33,
+    -172,
+    653,
+    33,
+    -87,
+    763
+   ]
+  },
+  {
+   "name": "station_2.valve",
+   "file": "valve",
+   "label": "VS-210 Motorventil DN32 messing",
+   "color": "#c4a55f",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "Kuleventil DN32 (1 1/4 tommer) messing, fullt løp, ISO 5211-topp. Ca. 400-700 kr (estimat), Ahlsell/Brødrene Dahl. Ofte solgt sammen med aktuatoren",
+   "bounds": [
+    132,
+    -172,
+    653,
+    198,
+    -87,
+    763
+   ]
+  },
+  {
+   "name": "station_3.valve",
+   "file": "valve",
+   "label": "VS-210 Motorventil DN32 messing",
+   "color": "#c4a55f",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "Kuleventil DN32 (1 1/4 tommer) messing, fullt løp, ISO 5211-topp. Ca. 400-700 kr (estimat), Ahlsell/Brødrene Dahl. Ofte solgt sammen med aktuatoren",
+   "bounds": [
+    297,
+    -172,
+    653,
+    363,
+    -87,
+    763
+   ]
+  },
+  {
+   "name": "station_1.actuator",
+   "file": "actuator",
+   "label": "VS-211 Aktuator 24 V DC fjærretur, NC",
+   "color": "#24477a",
+   "material": "PA66",
+   "made": null,
+   "bought": true,
+   "designation": "Ventilaktuator 24 V DC, fjærretur til lukket (NC), ISO 5211 F03/F05. Ca. 2 000-3 000 kr (estimat), f.eks. Tonhe eller Belimo via Ahlsell",
+   "bounds": [
+    -50,
+    -272,
+    636,
+    50,
+    -172,
+    766
+   ]
+  },
+  {
+   "name": "station_2.actuator",
+   "file": "actuator",
+   "label": "VS-211 Aktuator 24 V DC fjærretur, NC",
+   "color": "#24477a",
+   "material": "PA66",
+   "made": null,
+   "bought": true,
+   "designation": "Ventilaktuator 24 V DC, fjærretur til lukket (NC), ISO 5211 F03/F05. Ca. 2 000-3 000 kr (estimat), f.eks. Tonhe eller Belimo via Ahlsell",
+   "bounds": [
+    115,
+    -272,
+    636,
+    215,
+    -172,
+    766
+   ]
+  },
+  {
+   "name": "station_3.actuator",
+   "file": "actuator",
+   "label": "VS-211 Aktuator 24 V DC fjærretur, NC",
+   "color": "#24477a",
+   "material": "PA66",
+   "made": null,
+   "bought": true,
+   "designation": "Ventilaktuator 24 V DC, fjærretur til lukket (NC), ISO 5211 F03/F05. Ca. 2 000-3 000 kr (estimat), f.eks. Tonhe eller Belimo via Ahlsell",
+   "bounds": [
+    280,
+    -272,
+    636,
+    380,
+    -172,
+    766
+   ]
+  },
+  {
+   "name": "station_1.union_top",
+   "file": "union_top",
+   "label": "Messingunion Cu 35 x 1 1/4 (eksisterende)",
+   "color": "#b8994f",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -31.177,
+    -147,
+    763,
+    31.177,
+    -93,
+    830
+   ]
+  },
+  {
+   "name": "station_2.union_top",
+   "file": "union_top",
+   "label": "Messingunion Cu 35 x 1 1/4 (eksisterende)",
+   "color": "#b8994f",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    133.823,
+    -147,
+    763,
+    196.177,
+    -93,
+    830
+   ]
+  },
+  {
+   "name": "station_3.union_top",
+   "file": "union_top",
+   "label": "Messingunion Cu 35 x 1 1/4 (eksisterende)",
+   "color": "#b8994f",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    298.823,
+    -147,
+    763,
+    361.177,
+    -93,
+    830
+   ]
+  },
+  {
+   "name": "station_1.coupling",
+   "file": "fitting",
+   "label": "PE-klemkobling 40 x 1 1/4 (eksisterende)",
+   "color": "#1e2023",
+   "material": "PP",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -35,
+    -155,
+    556,
+    35,
+    -85,
+    653
+   ]
+  },
+  {
+   "name": "station_2.coupling",
+   "file": "fitting",
+   "label": "PE-klemkobling 40 x 1 1/4 (eksisterende)",
+   "color": "#1e2023",
+   "material": "PP",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    130,
+    -155,
+    556,
+    200,
+    -85,
+    653
+   ]
+  },
+  {
+   "name": "station_3.coupling",
+   "file": "fitting",
+   "label": "PE-klemkobling 40 x 1 1/4 (eksisterende)",
+   "color": "#1e2023",
+   "material": "PP",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    295,
+    -155,
+    556,
+    365,
+    -85,
+    653
+   ]
+  },
+  {
+   "name": "station_1.pipe",
+   "file": "pipe",
+   "label": "PE-rør 40 mm (eksisterende)",
+   "color": "#1a1a1a",
+   "material": "HDPE",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -20,
+    -139.988,
+    0,
+    20,
+    -100.012,
+    590
+   ]
+  },
+  {
+   "name": "station_2.pipe",
+   "file": "pipe",
+   "label": "PE-rør 40 mm (eksisterende)",
+   "color": "#1a1a1a",
+   "material": "HDPE",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    145,
+    -139.988,
+    0,
+    185,
+    -100.012,
+    590
+   ]
+  },
+  {
+   "name": "station_3.pipe",
+   "file": "pipe",
+   "label": "PE-rør 40 mm (eksisterende)",
+   "color": "#1a1a1a",
+   "material": "HDPE",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    310,
+    -139.988,
+    0,
+    350,
+    -100.012,
+    590
+   ]
+  },
+  {
+   "name": "station_1.clamp",
+   "file": "clamp",
+   "label": "Rørklammer med gjengestag (eksisterende)",
+   "color": "#b9bdc2",
+   "material": "Galvanized steel",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -39.5,
+    -143.5,
+    850,
+    39.5,
+    0,
+    870
+   ]
+  },
+  {
+   "name": "station_2.clamp",
+   "file": "clamp",
+   "label": "Rørklammer med gjengestag (eksisterende)",
+   "color": "#b9bdc2",
+   "material": "Galvanized steel",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    125.5,
+    -143.5,
+    850,
+    204.5,
+    0,
+    870
+   ]
+  },
+  {
+   "name": "station_3.clamp",
+   "file": "clamp",
+   "label": "Rørklammer med gjengestag (eksisterende)",
+   "color": "#b9bdc2",
+   "material": "Galvanized steel",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    290.5,
+    -143.5,
+    850,
+    369.5,
+    0,
+    870
+   ]
+  },
+  {
+   "name": "tag_1",
+   "file": "tag_1",
+   "label": "VS-251 Ventilskilt 1",
+   "color": "#e2553e",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -40,
+    -146,
+    484,
+    40,
+    -101.265,
+    520
+   ]
+  },
+  {
+   "name": "tag_2",
+   "file": "tag_2",
+   "label": "VS-252 Ventilskilt 2",
+   "color": "#e2553e",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    125,
+    -146,
+    484,
+    205,
+    -101.265,
+    520
+   ]
+  },
+  {
+   "name": "tag_3",
+   "file": "tag_3",
+   "label": "VS-253 Ventilskilt 3",
+   "color": "#e2553e",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    290,
+    -146,
+    484,
+    370,
+    -101.265,
+    520
+   ]
+  },
+  {
+   "name": "enclosure",
+   "file": "enclosure",
+   "label": "VS-110 Kapsling, underdel",
+   "color": "#d3d6d9",
+   "material": "Polycarbonate",
+   "made": null,
+   "bought": true,
+   "designation": "IP65-kapsling 400 x 300 x 200, polykarbonat, hengslet lokk (f.eks. Fibox ARCA/Spelsberg). Ca. 1 500-2 500 kr (estimat), RS/Elfa",
+   "bounds": [
+    1296,
+    -170,
+    1200,
+    1744,
+    0,
+    1500
+   ]
+  },
+  {
+   "name": "lid",
+   "file": "lid",
+   "label": "VS-110 Kapsling, lokk",
+   "color": "#d3d6d9",
+   "material": "Polycarbonate",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    1236.404,
+    -581.528,
+    1200,
+    1334.772,
+    -183.03,
+    1500
+   ]
+  },
+  {
+   "name": "plate",
+   "file": "plate",
+   "label": "VS-110 Montasjeplate",
+   "color": "#b5bac0",
+   "material": "Galvanized steel",
+   "made": null,
+   "bought": true,
+   "designation": "Montasjeplate for kapslingen, 360 x 260 x 2. Ca. 200-300 kr (estimat), samme leverandør som kapslingen",
+   "bounds": [
+    1340,
+    -15,
+    1220,
+    1700,
+    -13,
+    1480
+   ]
+  },
+  {
+   "name": "rail_top",
+   "file": "din_rail",
+   "label": "VS-120 DIN-skinne TS35",
+   "color": "#c3c7cc",
+   "material": "1018 steel",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    1350,
+    -22.5,
+    1412.5,
+    1690,
+    -15,
+    1447.5
+   ]
+  },
+  {
+   "name": "rail_low",
+   "file": "din_rail",
+   "label": "VS-120 DIN-skinne TS35",
+   "color": "#c3c7cc",
+   "material": "1018 steel",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    1350,
+    -22.5,
+    1262.5,
+    1690,
+    -15,
+    1297.5
+   ]
+  },
+  {
+   "name": "duct",
+   "file": "duct",
+   "label": "VS-125 Kabelkanal 40 x 40",
+   "color": "#9aa0a6",
+   "material": "PVC",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    1350,
+    -55,
+    1332.5,
+    1690,
+    -15,
+    1372.5
+   ]
+  },
+  {
+   "name": "relay",
+   "file": "relay",
+   "label": "VS-130 Waveshare Modbus RTU Relay (D)",
+   "color": "#e6e6e1",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "Waveshare Modbus RTU Relay (D), 8 kanaler, 7-36 V. Ca. 400-500 kr (estimat), Waveshare/Elfa",
+   "bounds": [
+    1350,
+    -65.7,
+    1385,
+    1475,
+    -22.5,
+    1475
+   ]
+  },
+  {
+   "name": "dist_plus",
+   "file": "dist_plus",
+   "label": "VS-140 Fordelingsblokk +24 V",
+   "color": "#8a8f96",
+   "material": "PA66",
+   "made": null,
+   "bought": true,
+   "designation": "Potensialfordelingsblokk 1 inn/minst 6 ut, DIN, rød (+24 V). Ca. 150 kr (estimat), Elfa/RS",
+   "bounds": [
+    1485,
+    -67.5,
+    1402,
+    1512,
+    -22.5,
+    1458
+   ]
+  },
+  {
+   "name": "dist_minus",
+   "file": "dist_minus",
+   "label": "VS-140 Fordelingsblokk 0 V",
+   "color": "#8a8f96",
+   "material": "PA66",
+   "made": null,
+   "bought": true,
+   "designation": "Potensialfordelingsblokk 1 inn/minst 6 ut, DIN, svart (0 V). Ca. 150 kr (estimat), Elfa/RS",
+   "bounds": [
+    1514,
+    -67.5,
+    1402,
+    1541,
+    -22.5,
+    1458
+   ]
+  },
+  {
+   "name": "isolator",
+   "file": "isolator",
+   "label": "VS-150 Hovedsikring / DC-bryter",
+   "color": "#e9e9e6",
+   "material": "PA66",
+   "made": null,
+   "bought": true,
+   "designation": "DC-bryter 2-polet, DIN, minst 10 A DC. Ca. 300-450 kr (estimat), Elfa/RS",
+   "bounds": [
+    1352,
+    -90.5,
+    1239.5,
+    1388,
+    -22.5,
+    1320.5
+   ]
+  },
+  {
+   "name": "fuse_1",
+   "file": "fuse_holder",
+   "label": "VS-150 Sikringsholder",
+   "color": "#4a4f56",
+   "material": "PA66",
+   "made": null,
+   "bought": true,
+   "designation": "DIN-sikringsholder 10 x 38 for DC, 1-polet. Ca. 80 kr (estimat), Elfa/RS",
+   "bounds": [
+    1390.25,
+    -80.5,
+    1239.5,
+    1407.75,
+    -22.5,
+    1320.5
+   ]
+  },
+  {
+   "name": "fuse_2",
+   "file": "fuse_holder",
+   "label": "VS-150 Sikringsholder",
+   "color": "#4a4f56",
+   "material": "PA66",
+   "made": null,
+   "bought": true,
+   "designation": "DIN-sikringsholder 10 x 38 for DC, 1-polet. Ca. 80 kr (estimat), Elfa/RS",
+   "bounds": [
+    1408.25,
+    -80.5,
+    1239.5,
+    1425.75,
+    -22.5,
+    1320.5
+   ]
+  },
+  {
+   "name": "fuse_3",
+   "file": "fuse_holder",
+   "label": "VS-150 Sikringsholder",
+   "color": "#4a4f56",
+   "material": "PA66",
+   "made": null,
+   "bought": true,
+   "designation": "DIN-sikringsholder 10 x 38 for DC, 1-polet. Ca. 80 kr (estimat), Elfa/RS",
+   "bounds": [
+    1426.25,
+    -80.5,
+    1239.5,
+    1443.75,
+    -22.5,
+    1320.5
+   ]
+  },
+  {
+   "name": "fuse_4",
+   "file": "fuse_holder",
+   "label": "VS-150 Sikringsholder",
+   "color": "#4a4f56",
+   "material": "PA66",
+   "made": null,
+   "bought": true,
+   "designation": "DIN-sikringsholder 10 x 38 for DC, 1-polet. Ca. 80 kr (estimat), Elfa/RS",
+   "bounds": [
+    1444.25,
+    -80.5,
+    1239.5,
+    1461.75,
+    -22.5,
+    1320.5
+   ]
+  },
+  {
+   "name": "fuse_5",
+   "file": "fuse_holder",
+   "label": "VS-150 Sikringsholder",
+   "color": "#4a4f56",
+   "material": "PA66",
+   "made": null,
+   "bought": true,
+   "designation": "DIN-sikringsholder 10 x 38 for DC, 1-polet. Ca. 80 kr (estimat), Elfa/RS",
+   "bounds": [
+    1462.25,
+    -80.5,
+    1239.5,
+    1479.75,
+    -22.5,
+    1320.5
+   ]
+  },
+  {
+   "name": "fuse_6",
+   "file": "fuse_holder",
+   "label": "VS-150 Sikringsholder",
+   "color": "#4a4f56",
+   "material": "PA66",
+   "made": null,
+   "bought": true,
+   "designation": "DIN-sikringsholder 10 x 38 for DC, 1-polet. Ca. 80 kr (estimat), Elfa/RS",
+   "bounds": [
+    1480.25,
+    -80.5,
+    1239.5,
+    1497.75,
+    -22.5,
+    1320.5
+   ]
+  },
+  {
+   "name": "radio",
+   "file": "radio_gateway",
+   "label": "VS-190 Radiomodul 868 MHz",
+   "color": "#2f7a4d",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "Radiomodul: ESP32 + LoRa SX1262 868 MHz + RS485-krets, 24 V, i DIN-hus med 4 moduler. Ca. 300-500 kr i deler (estimat)",
+   "bounds": [
+    1504.25,
+    -72.7,
+    1235,
+    1575.75,
+    -22.5,
+    1325
+   ]
+  },
+  {
+   "name": "glands[0]",
+   "file": "gland",
+   "label": "VS-180 Kabelnippel M20",
+   "color": "#3a3d42",
+   "material": "PA66",
+   "made": null,
+   "bought": true,
+   "designation": "Kabelnippel M20 x 1,5, IP68, med låsemutter. Ca. 20 kr (estimat), Biltema/Elfa",
+   "bounds": [
+    1346.144,
+    -97,
+    1178,
+    1373.856,
+    -73,
+    1212
+   ]
+  },
+  {
+   "name": "glands[1]",
+   "file": "gland",
+   "label": "VS-180 Kabelnippel M20",
+   "color": "#3a3d42",
+   "material": "PA66",
+   "made": null,
+   "bought": true,
+   "designation": "Kabelnippel M20 x 1,5, IP68, med låsemutter. Ca. 20 kr (estimat), Biltema/Elfa",
+   "bounds": [
+    1406.144,
+    -97,
+    1178,
+    1433.856,
+    -73,
+    1212
+   ]
+  },
+  {
+   "name": "glands[2]",
+   "file": "gland",
+   "label": "VS-180 Kabelnippel M20",
+   "color": "#3a3d42",
+   "material": "PA66",
+   "made": null,
+   "bought": true,
+   "designation": "Kabelnippel M20 x 1,5, IP68, med låsemutter. Ca. 20 kr (estimat), Biltema/Elfa",
+   "bounds": [
+    1466.144,
+    -97,
+    1178,
+    1493.856,
+    -73,
+    1212
+   ]
+  },
+  {
+   "name": "glands[3]",
+   "file": "gland",
+   "label": "VS-180 Kabelnippel M20",
+   "color": "#3a3d42",
+   "material": "PA66",
+   "made": null,
+   "bought": true,
+   "designation": "Kabelnippel M20 x 1,5, IP68, med låsemutter. Ca. 20 kr (estimat), Biltema/Elfa",
+   "bounds": [
+    1526.144,
+    -97,
+    1178,
+    1553.856,
+    -73,
+    1212
+   ]
+  },
+  {
+   "name": "glands[4]",
+   "file": "gland",
+   "label": "VS-180 Kabelnippel M20",
+   "color": "#3a3d42",
+   "material": "PA66",
+   "made": null,
+   "bought": true,
+   "designation": "Kabelnippel M20 x 1,5, IP68, med låsemutter. Ca. 20 kr (estimat), Biltema/Elfa",
+   "bounds": [
+    1586.144,
+    -97,
+    1178,
+    1613.856,
+    -73,
+    1212
+   ]
+  },
+  {
+   "name": "glands[5]",
+   "file": "gland",
+   "label": "VS-180 Kabelnippel M20",
+   "color": "#3a3d42",
+   "material": "PA66",
+   "made": null,
+   "bought": true,
+   "designation": "Kabelnippel M20 x 1,5, IP68, med låsemutter. Ca. 20 kr (estimat), Biltema/Elfa",
+   "bounds": [
+    1646.144,
+    -97,
+    1178,
+    1673.856,
+    -73,
+    1212
+   ]
+  },
+  {
+   "name": "screen",
+   "file": "screen",
+   "label": "VS-160 Waveshare ESP32-S3-Touch-LCD-4.3B",
+   "color": "#1b6b3a",
+   "material": "FR4",
+   "made": null,
+   "bought": true,
+   "designation": "Waveshare ESP32-S3-Touch-LCD-4.3B. Ca. 550-700 kr (estimat), Waveshare/Elfa",
+   "bounds": [
+    1264.249,
+    -433.045,
+    1335.75,
+    1292.344,
+    -327.683,
+    1416
+   ]
+  },
+  {
+   "name": "screen_front",
+   "file": "screen_front",
+   "label": "VS-170 Skjermfront",
+   "color": "#2b2e33",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    1252.752,
+    -448.293,
+    1332,
+    1282.654,
+    -309.695,
+    1428
+   ]
+  },
+  {
+   "name": "pane",
+   "file": "window_pane",
+   "label": "VS-171 Vindu, klar akryl",
+   "color": "#a9c7d6",
+   "material": "Acrylic",
+   "made": "laser",
+   "bought": false,
+   "bounds": [
+    1259.369,
+    -431.305,
+    1347.25,
+    1279.658,
+    -327.061,
+    1412.75
+   ]
+  },
+  {
+   "name": "antenna",
+   "file": "antenna_mast",
+   "label": "VS-195 Antenne 868 MHz med veggfeste",
+   "color": "#e9ebe8",
+   "material": "Fiberglass",
+   "made": null,
+   "bought": true,
+   "designation": "Rundstrålende antenne 868 MHz, ca. 3 dBi, N-kontakt, med veggfeste i rustfritt. Ca. 300-600 kr (estimat)",
+   "bounds": [
+    1870,
+    200,
+    2300,
+    1930,
+    303.99,
+    2744
+   ]
+  },
+  {
+   "name": "psu",
+   "file": "psu",
+   "label": "VS-310 Mean Well GST160A24-R7B",
+   "color": "#1d1f22",
+   "material": "PC/ABS",
+   "made": null,
+   "bought": true,
+   "designation": "Mean Well GST160A24-R7B, 24 V 6,67 A. Ca. 800-1 000 kr (estimat), Elfa/RS",
+   "bounds": [
+    1414.5,
+    -35,
+    1010,
+    1607.5,
+    0,
+    1082
+   ]
+  }
+ ],
+ "params": {
+  "clamp": {
+   "pd": 35,
+   "reach": 120,
+   "z0": 0
+  },
+  "copper": {
+   "od": 35,
+   "H": 1050,
+   "yp": -120,
+   "zt": 830
+  },
+  "din_rail": {
+   "z0": 980,
+   "x0": -470,
+   "length": 340
+  },
+  "dist_minus": {
+   "x0": -321.5,
+   "z0": 980
+  },
+  "dist_plus": {
+   "x0": -321.5,
+   "z0": 980
+  },
+  "duct": {
+   "length": 340,
+   "x0": -470,
+   "z0": 902.5
+  },
+  "enclosure": {
+   "w": 400,
+   "h": 300,
+   "d": 170,
+   "wall": 3,
+   "cx": -300,
+   "cz": 900
+  },
+  "fuse_holder": {
+   "x0": -461,
+   "z0": 830
+  },
+  "isolator": {
+   "x0": -342,
+   "z0": 830
+  },
+  "lid": {
+   "w": 400,
+   "h": 300,
+   "depth": 30,
+   "cx": -300,
+   "cz": 900
+  },
+  "pipe": {
+   "z0": -708,
+   "run": 590,
+   "od": 40,
+   "wall": 3.7
+  },
+  "plate": {
+   "cx": -300,
+   "cz": 900
+  },
+  "psu": {
+   "cx": -300,
+   "cz": 596
+  },
+  "radio_gateway": {
+   "x0": -280,
+   "z0": 830
+  },
+  "relay": {
+   "x0": -407.5,
+   "z0": 980
+  },
+  "screen": {
+   "cx": -300,
+   "cz": 930
+  },
+  "screen_front": {
+   "fw": 140,
+   "fh": 96,
+   "t": 6,
+   "cx": -300,
+   "cz": 930
+  }
+ },
+ "joints": [
+  {
+   "name": "lid_hinge",
+   "kind": "revolute",
+   "range": [
+    -110,
+    0
+   ],
+   "start": -100,
+   "screws": {
+    "lid": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      1319.99967,
+      -185.00044,
+      -0.00016
+     ],
+     "turn": 1,
+     "slide": 0
+    },
+    "screen": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      1320.00007,
+      -184.99454,
+      -0.00062
+     ],
+     "turn": 1,
+     "slide": 0
+    },
+    "screen_front": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      1319.99897,
+      -185.00685,
+      -0.00002
+     ],
+     "turn": 1,
+     "slide": 0
+    },
+    "pane": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      1319.99993,
+      -185.00144,
+      0.00007
+     ],
+     "turn": 1,
+     "slide": 0
+    }
+   }
+  }
+ ],
+ "build": {
+  "title": "Build it",
+  "about": "Kjøp, monter og koble opp vannstyringen",
+  "before": [
+   {
+    "title": "Mål rør og gjenger før du bestiller",
+    "note": "Modellen antar kobberrør 35 mm, PE-rør 40 mm og 1 1/4 tommer gjenger på unionen over og nippelen under dagens ventiler. Mål med skyvelære og les av gjengene på den gamle ventilen. Motorventilen bestilles med samme gjenge, så den passer rett inn der den gamle satt."
+   },
+   {
+    "title": "Få ventil- og aktuatordata skriftlig",
+    "note": "Bekreft 24 V DC fjærretur til lukket (NC), dreiemoment nok for DN32, maks trykk, start- og holdestrøm, lukketid og ledningsfarger. Sikringene velges først når strømmen er kjent."
+   },
+   {
+    "title": "Dosatronene beholdes som de er",
+    "note": "Doseringspumpene står oppstrøms ventilene og flyttes ikke. De går bare når vannet renner, så de doserer når en motorventil er åpen og stopper når alle er lukket. Sjekk i Dosatron-manualen at minste vannmengde gjennom én linje er nok til at de går."
+   },
+   {
+    "title": "Sjekk trykkavlastning",
+    "note": "Hvis en pumpe forsyner rørene, må det være trykkavlastning, bypass eller pumpesperre før alle tre ventilene kan stenge samtidig."
+   },
+   {
+    "title": "Prisestimat",
+    "note": "Samlet ca. 15 500-21 500 kr inkl. mva for alt i handlelisten. Radiomodul og antenne utgjør ca. 1 300-2 000 kr av dette, tømmeboksene i felten kommer i tillegg. Alle priser er estimater fra vanlige norske leverandører (Elfa Distrelec, RS Norge, Ahlsell, Biltema, Clas Ohlson) og må sjekkes før bestilling. Ventil og aktuator er den største posten, ca. 7 000-11 000 kr for tre."
+   },
+   {
+    "title": "Test radiodekningen først",
+    "note": "Prøv sender og én tømmeboks fra det fjerneste lavpunktet før dere borer i veggen. Velg antenneplass etter testen; plasseringen i modellen er et forslag. Sjekk også hva som ligger skjult i veggen."
+   }
+  ],
+  "making": [
+   {
+    "bodies": [
+     "tag_1",
+     "tag_2",
+     "tag_3",
+     "screen_front"
+    ],
+    "steps": [
+     {
+      "title": "3D-print delene",
+      "note": "4 ulike deler. Materialet står under Deler.",
+      "by": "print"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "title": "Dagens anlegg blir stående",
+    "note": "Vegg, Dosatronene, kobberrørene, unionene, klemkoblingene og PE-rørene beholdes som de er. Bare de tre manuelle kuleventilene byttes.",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "window"
+      ],
+      "on": [
+       "room"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "copper"
+      ],
+      "on": [
+       "room"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "dosatron_1",
+       "dosatron_2"
+      ],
+      "on": [
+       "copper"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "conduit"
+      ],
+      "on": [
+       "room"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "blue_board"
+      ],
+      "on": [
+       "room"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "clamp_supply",
+       "clamp_riser"
+      ],
+      "on": [
+       "copper"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "station_1.union_top",
+       "station_1.clamp"
+      ],
+      "on": [
+       "copper"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "station_2.union_top",
+       "station_2.clamp"
+      ],
+      "on": [
+       "copper"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "station_3.union_top",
+       "station_3.clamp"
+      ],
+      "on": [
+       "copper"
+      ]
+     },
+     {
+      "from": "-z",
+      "add": [
+       "station_1.coupling"
+      ],
+      "on": [
+       "station_1.pipe"
+      ]
+     },
+     {
+      "from": "-z",
+      "add": [
+       "station_2.coupling"
+      ],
+      "on": [
+       "station_2.pipe"
+      ]
+     },
+     {
+      "from": "-z",
+      "add": [
+       "station_3.coupling"
+      ],
+      "on": [
+       "station_3.pipe"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "station_1.pipe"
+      ],
+      "on": [
+       "room"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "station_2.pipe"
+      ],
+      "on": [
+       "room"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "station_3.pipe"
+      ],
+      "on": [
+       "room"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "tank"
+      ],
+      "on": [
+       "room"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Steng vannet og slipp ut trykket",
+    "note": "Steng tilførselen oppstrøms Dosatronene, og åpne de manuelle ventilene for å tømme trykket. Ha en bøtte og tørkepapir klar.",
+    "moves": []
+   },
+   {
+    "title": "Skru ut de manuelle ventilene",
+    "note": "Løsne unionen over og nippelen under hver ventil. Hold mot med en rørtang så kobberrøret ikke vris. Ta vare på unionene og klemkoblingene, de brukes videre.",
+    "moves": []
+   },
+   {
+    "title": "Skru inn motorventilene",
+    "note": "Rens gjengene og bruk gjengetetning. Følg pilen for strømningsretning: vannet går nedover. Hold mot på unionen mens du strammer. Merk ventilene VS-210-1 til -3.",
+    "moves": [
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "station_1.valve"
+      ],
+      "on": [
+       "station_1.union_top"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "station_2.valve"
+      ],
+      "on": [
+       "station_2.union_top"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "station_3.valve"
+      ],
+      "on": [
+       "station_3.union_top"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Monter aktuatorene på ventilene",
+    "note": "Sett ventilen i lukket stilling og aktuatoren i hvilestilling (lukket) før montering. Kabelinngangen skal peke ned. Merk dem VS-211-1 til -3.",
+    "moves": [
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "station_1.actuator"
+      ],
+      "on": [
+       "station_1.valve"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "station_2.actuator"
+      ],
+      "on": [
+       "station_2.valve"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "station_3.actuator"
+      ],
+      "on": [
+       "station_3.valve"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Klips på ventilskiltene",
+    "note": "Skiltene er printet med linjenavn og VS-nummer, som på dagens spaker: LINJE 1, LINJE 2 DISC og LINJE 3 RUB. De klipses rundt PE-røret under ventilen. Klipset åpner mot veggen.",
+    "moves": [
+     {
+      "from": "-z",
+      "by": "snap",
+      "add": [
+       "tag_1"
+      ],
+      "on": [
+       "station_1.pipe"
+      ]
+     },
+     {
+      "from": "-z",
+      "by": "snap",
+      "add": [
+       "tag_2"
+      ],
+      "on": [
+       "station_2.pipe"
+      ]
+     },
+     {
+      "from": "-z",
+      "by": "snap",
+      "add": [
+       "tag_3"
+      ],
+      "on": [
+       "station_3.pipe"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Fyll vann og se etter lekkasjer",
+    "note": "Uten strøm står alle ventilene lukket av fjæren. Åpne tilførselen sakte og sjekk hver skjøt. Trenger dere vann før elektronikken er ferdig, bruk aktuatorenes manuelle overstyring hvis de har det.",
+    "moves": []
+   },
+   {
+    "title": "Bor nippelhullene i bunnen",
+    "note": "Seks hull på 20,5 mm i bunnen av kapslingen, målt fra kantene på tegningen. Avgrad hullene. Nipler i bunnen gjør at vann drypper av.",
+    "show": [
+     "enclosure"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Skjær ut skjermåpningen i lokket",
+    "note": "Bor hjørnehull, sag ut åpningen og fil rett. Bor de fire 4,5 mm hullene til frontskruene. Lokket holder ikke IP65 før fronten og tetningen er på.",
+    "show": [
+     "lid"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Skru kapslingen på veggen",
+    "note": "På den ledige veggen til høyre for tilførselsrøret, med skjermen i øyehøyde. Tegningen viser plasseringen målt fra kobberrørene. Bor 6 mm hull, bruk vater og betongskruer.",
+    "moves": [
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "enclosure"
+      ],
+      "on": [
+       "room"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett lokket på hengslene",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "lid"
+      ],
+      "on": [
+       "enclosure"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Monter kabelnipplene",
+    "note": "Stram låsemutteren fra innsiden. Sett blindplugg i hull som ikke brukes.",
+    "moves": [
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "glands[0]",
+       "glands[1]",
+       "glands[2]",
+       "glands[3]",
+       "glands[4]",
+       "glands[5]"
+      ],
+      "on": [
+       "enclosure"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru inn montasjeplaten",
+    "moves": [
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "plate"
+      ],
+      "on": [
+       "enclosure"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Fest DIN-skinner og kabelkanal",
+    "note": "Tegningen viser hvor skinnene og komponentene sitter, målt fra kantene på platen.",
+    "moves": [
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "rail_top",
+       "rail_low"
+      ],
+      "on": [
+       "plate"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "duct"
+      ],
+      "on": [
+       "plate"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Klikk på rele og fordeling",
+    "note": "Releet (VS-130) og de to fordelingsblokkene (VS-140) går på øverste skinne.",
+    "moves": [
+     {
+      "from": "-y",
+      "by": "snap",
+      "add": [
+       "relay"
+      ],
+      "on": [
+       "rail_top"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "snap",
+      "add": [
+       "dist_plus",
+       "dist_minus"
+      ],
+      "on": [
+       "rail_top"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Klikk på bryter og sikringer",
+    "note": "Hovedbryter til venstre, deretter F1 skjerm, F2 rele, F3 til F5 ventil 1 til 3 og F6 radio. Merk hver holder.",
+    "moves": [
+     {
+      "from": "-y",
+      "by": "snap",
+      "add": [
+       "isolator"
+      ],
+      "on": [
+       "rail_low"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "snap",
+      "add": [
+       "fuse_1",
+       "fuse_2",
+       "fuse_3",
+       "fuse_4",
+       "fuse_5",
+       "fuse_6"
+      ],
+      "on": [
+       "rail_low"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Klikk på radiomodulen",
+    "note": "Radiomodulen (VS-190) går rett til høyre for sikringene. Antennekontakten sitter på fronten, så kabelen får plass til å bøye seg.",
+    "moves": [
+     {
+      "from": "-y",
+      "by": "snap",
+      "add": [
+       "radio"
+      ],
+      "on": [
+       "rail_low"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Legg vinduet i fronten",
+    "note": "Akrylvinduet (VS-171) ligger i lommen bak på den printede fronten. Lim tetningslisten rundt åpningen på lokket.",
+    "moves": [
+     {
+      "from": "-y",
+      "glue": true,
+      "add": [
+       "pane"
+      ],
+      "on": [
+       "lid"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru fronten på lokket",
+    "note": "Fronten (VS-170) har gårdsnavnet gravert inn. Stram skruene jevnt i kryss så tetningen trykkes likt. Ikke overstram PETG.",
+    "moves": [
+     {
+      "from": [
+       -0.1736,
+       -0.9848,
+       0
+      ],
+      "by": "screw",
+      "add": [
+       "screen_front"
+      ],
+      "on": [
+       "lid"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Monter skjermkortet innenfor",
+    "note": "Følg hullbildet i Waveshare-tegningen. Sjekk at USB-C-porten kan nås for programmering.",
+    "moves": [
+     {
+      "from": [
+       0.985,
+       -0.174,
+       0
+      ],
+      "by": "screw",
+      "add": [
+       "screen"
+      ],
+      "on": [
+       "lid"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru strømforsyningen under skapet",
+    "note": "Adapteren (VS-310) står utenfor skapet, tørt og ventilert, med plass til dryppsløyfer over. Ikke åpne den eller endre 230 V-siden.",
+    "moves": [
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "psu"
+      ],
+      "on": [
+       "room"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Monter antennen ute",
+    "note": "Bor et 16 mm hull som heller litt ned og ut, så regn ikke renner inn. Skru antennen (VS-195) på utsiden med to M6-bolter, minst 20 cm fra metall. Overspenningsvernet settes ved antennen. Tett hullet når kabelen er trukket.",
+    "moves": [
+     {
+      "from": "+y",
+      "by": "screw",
+      "add": [
+       "antenna"
+      ],
+      "on": [
+       "room"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Koble strøm inn til hovedbryteren",
+    "note": "Hold adapteren frakoblet stikkontakten. Pigtail-kabelen går gjennom en nippel til hovedbryteren. Polariteten må sjekkes med multimeter, ikke ut fra fargene.",
+    "moves": []
+   },
+   {
+    "title": "Koble +24 V og 0 V til fordelingen",
+    "moves": []
+   },
+   {
+    "title": "Koble +24 V til de seks sikringene",
+    "moves": []
+   },
+   {
+    "title": "Gi strøm til rele, skjerm og radio",
+    "note": "F1 går til skjermens DC-inngang, ikke USB eller GPIO. F2 går til releets DC-inngang og F6 til radiomodulen. 0 V tas fra fordelingsblokken.",
+    "moves": []
+   },
+   {
+    "title": "Koble ventilsikringene til releet",
+    "note": "F3, F4 og F5 går til COM på kanal 1, 2 og 3. NC-kontaktene står ubrukt, og kanal 4 til 8 forblir av.",
+    "moves": []
+   },
+   {
+    "title": "Koble RS485 fra skjerm til rele og radio",
+    "note": "A til A og B til B med tvunnet par, i én rekke: skjerm, rele, radio. Bare skjermen og radioen skal ha 120 Ω-terminering, siden de er i hver ende. Gi rele og radio hver sin Modbus-adresse. Ikke legg til egen jord.",
+    "moves": []
+   },
+   {
+    "title": "Koble antennen til radiomodulen",
+    "note": "Kabelen går fra SMA-kontakten, ut en ledig nippel i bunnen med dryppsløyfe, opp langs veggen og gjennom hullet. Koble alltid til antennen før radioen får strøm, ellers kan radioen bli ødelagt.",
+    "moves": []
+   },
+   {
+    "title": "Trekk kablene ut til aktuatorene",
+    "note": "Legg kablene i klammer langs veggen under Dosatronene, bak røret og over plasten ved gulvet. NO på kanal 1 til 3 går til plusslederen på riktig aktuator, minus tilbake til 0 V-blokken. Lag dryppsløyfe under nippelen, og merk hver kabel VS-211-1 til -3. Monter bare transientvern som produsenten godkjenner.",
+    "moves": []
+   },
+   {
+    "title": "Test elektronikken",
+    "note": "Med adapteren frakoblet: sjekk at +24 V og 0 V ikke er kortsluttet. Mål så polaritet og ca. 24 V på fordelingen før skjerm og rele kobles inn hver for seg. Sjekk at hver kanal bare slår sin egen COM/NO, og at alt er av etter oppstart.",
+    "moves": []
+   },
+   {
+    "title": "Test ventilene én om gangen",
+    "note": "Sjekk åpning, lukking og at ventilen lukker når strømmen kuttes. Mål start- og holdestrøm, og velg sikringene ut fra det. Sjekk at Dosatronene går når én linje er åpen. Test så alle tre samtidig og kjenn at kabler og kontakter holder seg kalde.",
+    "moves": []
+   },
+   {
+    "title": "Test én tømmeboks fra skjermen",
+    "note": "Send LUKK og TØM fra skjermen og sjekk at boksen svarer med stilling og batteri. Slå så av F6 og steng vannet: boksen skal tømme av seg selv når trykket faller.",
+    "moves": []
+   },
+   {
+    "title": "Lukk lokket og dokumenter",
+    "note": "Sjekk at lukking ikke gir skadelige trykkstøt. Noter ventilmodell, sikringsverdier og målt strøm, og ha de manuelle stengekranene tilgjengelige.",
+    "moves": []
+   }
+  ],
+  "buy": [
+   {
+    "name": "PETG-filament",
+    "note": "Ca. 100 g til skjermfronten og tre ventilskilt. Ca. 60 kr (estimat)"
+   },
+   {
+    "name": "Klar akryl 2 mm",
+    "note": "Minst 110 x 70 mm til skjermvinduet. Ca. 100 kr (estimat), Biltema/Clas Ohlson"
+   },
+   {
+    "name": "Tetningslist EPDM, selvklebende",
+    "note": "Ca. 0,5 m rundt skjermåpningen. Ca. 80 kr (estimat)"
+   },
+   {
+    "count": 4,
+    "name": "Senkskrue M4 x 16 med mutter og skive",
+    "note": "Fester skjermfronten gjennom lokket. Ca. 40 kr (estimat)"
+   },
+   {
+    "name": "Avstandsstykker og skruer M3 for skjermkortet",
+    "note": "Etter hullbildet i Waveshare-tegningen. Ca. 50 kr (estimat)"
+   },
+   {
+    "count": 8,
+    "name": "Betongskrue 6 x 50 eller plugg og skrue",
+    "note": "Fire til kapslingen og to til strømforsyningen, pluss reserve. Ca. 100 kr (estimat)"
+   },
+   {
+    "name": "Gjengetetning (Loctite 55 eller teflontape)",
+    "note": "Til gjengene på motorventilene. Ca. 100 kr (estimat)"
+   },
+   {
+    "name": "Rød og sort fleksibel leder 1,5 mm²",
+    "note": "5 m av hver. Ca. 150 kr (estimat)"
+   },
+   {
+    "name": "To-leder kabel 2 x 1,5 mm², vannbestandig",
+    "note": "Ca. 8 m fra skapet til de tre aktuatorene, med slakk. Ca. 200 kr (estimat)"
+   },
+   {
+    "count": 20,
+    "name": "Kabelklammer for betong",
+    "note": "Til ventilkablene langs veggen. Ca. 80 kr (estimat)"
+   },
+   {
+    "name": "RS485 tvunnet par, 120 Ω",
+    "note": "2 m, fra skjerm til rele og videre til radiomodulen. Ca. 80 kr (estimat)"
+   },
+   {
+    "count": 40,
+    "name": "Kabelsko (ferruler) 1,5 mm²",
+    "note": "Ca. 100 kr (estimat)"
+   },
+   {
+    "name": "Kycon KPJX-CM-4S pigtail, ferdig koblet",
+    "note": "Til R7B-kontakten på strømforsyningen; be om strømklassifisert. Ca. 200 kr (estimat)"
+   },
+   {
+    "name": "Schuko til IEC C13-kabel, jordet",
+    "note": "Sjekk om den følger med strømforsyningen. Ca. 100 kr (estimat)"
+   },
+   {
+    "count": 7,
+    "name": "Sikringer 10 x 38 for DC",
+    "note": "Verdier velges fra målt startstrøm. Ca. 210 kr (estimat)"
+   },
+   {
+    "count": 3,
+    "name": "Transientvern for aktuatorene",
+    "note": "Bare type godkjent av aktuatorprodusenten. Ca. 150 kr (estimat)"
+   },
+   {
+    "name": "Blindplugg M20",
+    "note": "For ubrukte nippelhull. Ca. 20 kr (estimat)"
+   },
+   {
+    "name": "Kabelmerker og strips",
+    "note": "Merk hver kabel og del med VS-nummeret. Ca. 100 kr (estimat)"
+   },
+   {
+    "name": "USB-C datakabel",
+    "note": "For programmering. Ca. 100 kr (estimat)"
+   },
+   {
+    "name": "Antennekabel LMR-200, N hann til SMA hann",
+    "note": "Fra overspenningsvernet til radiomodulen. Mål lengden og hold den kort. Ca. 200 kr (estimat)"
+   },
+   {
+    "name": "Overspenningsvern for antenne, N-kontakt, med jordleder",
+    "note": "Ved antennen; jordingen gjøres av fagperson. Ca. 250 kr (estimat)"
+   },
+   {
+    "count": 2,
+    "name": "Ekspansjonsbolt M6 rustfri",
+    "note": "Fester antennen ute på betongveggen. Ca. 60 kr (estimat)"
+   },
+   {
+    "name": "Fugemasse for utendørs bruk",
+    "note": "Tetter kabelhullet på 16 mm. Ca. 100 kr (estimat)"
+   }
+  ],
+  "tools": [
+   {
+    "name": "Multimeter"
+   },
+   {
+    "name": "Avisoleringstang og avbiter"
+   },
+   {
+    "name": "Krympetang for kabelsko"
+   },
+   {
+    "name": "Isolert skrutrekkersett"
+   },
+   {
+    "name": "Slagdrill med 6 mm betongbor"
+   },
+   {
+    "name": "Trinnbor til 20,5 mm"
+   },
+   {
+    "name": "Stikksag eller nibbler og fil"
+   },
+   {
+    "name": "To rørtenger"
+   },
+   {
+    "name": "Skyvelære"
+   },
+   {
+    "name": "Vater"
+   },
+   {
+    "name": "3D-printer for PETG"
+   },
+   {
+    "name": "Borhammer med 16 mm betongbor, minst 250 mm"
+   }
+  ]
+ },
+ "try": {
+  "title": "Try it",
+  "about": "",
+  "result": "illustrated",
+  "camera": {
+   "from": [
+    -8,
+    12
+   ],
+   "at": [
+    650,
+    -200,
+    880
+   ],
+   "span": 2200
+  },
+  "let": {},
+  "lights": {},
+  "taps": {},
+  "joints": {
+   "lid_hinge": {
+    "start": 0
+   }
+  },
+  "design": {},
+  "floor": 0,
+  "electronics": null,
+  "props": {
+   "lamp1": {
+    "at": [
+     30,
+     -272,
+     746
+    ],
+    "shapes": [
+     {
+      "ball": 16,
+      "color": "#3a3f45",
+      "finish": "gloss"
+     }
+    ]
+   },
+   "water1": {
+    "at": [
+     0,
+     -120,
+     0
+    ],
+    "opacity": 0,
+    "shapes": [
+     {
+      "tube": [
+       [
+        0,
+        0,
+        700
+       ],
+       [
+        0,
+        0,
+        350
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      "d": 26,
+      "color": "#7cc4ec",
+      "finish": "gloss",
+      "flow": 600
+     }
+    ]
+   },
+   "lamp2": {
+    "at": [
+     195,
+     -272,
+     746
+    ],
+    "shapes": [
+     {
+      "ball": 16,
+      "color": "#3a3f45",
+      "finish": "gloss"
+     }
+    ]
+   },
+   "water2": {
+    "at": [
+     165,
+     -120,
+     0
+    ],
+    "opacity": 0,
+    "shapes": [
+     {
+      "tube": [
+       [
+        0,
+        0,
+        700
+       ],
+       [
+        0,
+        0,
+        350
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      "d": 26,
+      "color": "#7cc4ec",
+      "finish": "gloss",
+      "flow": 600
+     }
+    ]
+   },
+   "lamp3": {
+    "at": [
+     360,
+     -272,
+     746
+    ],
+    "shapes": [
+     {
+      "ball": 16,
+      "color": "#3a3f45",
+      "finish": "gloss"
+     }
+    ]
+   },
+   "water3": {
+    "at": [
+     330,
+     -120,
+     0
+    ],
+    "opacity": 0,
+    "shapes": [
+     {
+      "tube": [
+       [
+        0,
+        0,
+        700
+       ],
+       [
+        0,
+        0,
+        350
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      "d": 26,
+      "color": "#7cc4ec",
+      "finish": "gloss",
+      "flow": 600
+     }
+    ]
+   }
+  },
+  "sliders": [],
+  "scenes": [
+   {
+    "title": "Åpne en linje",
+    "let": {},
+    "lights": {},
+    "taps": {},
+    "joints": {},
+    "electronics": null,
+    "props": {},
+    "sliders": [],
+    "steps": [
+     {
+      "t": 0.6,
+      "for": 0.6,
+      "change": "screen",
+      "bodies": [
+       "screen"
+      ],
+      "color": "#2f8fd8",
+      "glow": 1
+     },
+     {
+      "t": 2.2,
+      "button": "Åpne skapet",
+      "for": 1.4,
+      "drive": "lid_hinge",
+      "to": -100
+     },
+     {
+      "t": 4.2,
+      "button": "Åpne linje 1",
+      "for": 0.3,
+      "change": "lamp1",
+      "color": "#38d35a",
+      "glow": 1
+     },
+     {
+      "t": 4.6000000000000005,
+      "for": 1,
+      "change": "water1",
+      "opacity": 0.85
+     },
+     {
+      "t": 4.2,
+      "for": 0.6,
+      "change": "station_1.pipe",
+      "bodies": [
+       "station_1.pipe"
+      ],
+      "opacity": 0.3
+     },
+     {
+      "t": 6.6,
+      "button": "Åpne linje 2 DISC",
+      "for": 0.3,
+      "change": "lamp2",
+      "color": "#38d35a",
+      "glow": 1
+     },
+     {
+      "t": 7,
+      "for": 1,
+      "change": "water2",
+      "opacity": 0.85
+     },
+     {
+      "t": 6.6,
+      "for": 0.6,
+      "change": "station_2.pipe",
+      "bodies": [
+       "station_2.pipe"
+      ],
+      "opacity": 0.3
+     },
+     {
+      "t": 9,
+      "button": "Åpne linje 3 RUB",
+      "for": 0.3,
+      "change": "lamp3",
+      "color": "#38d35a",
+      "glow": 1
+     },
+     {
+      "t": 9.4,
+      "for": 1,
+      "change": "water3",
+      "opacity": 0.85
+     },
+     {
+      "t": 9,
+      "for": 0.6,
+      "change": "station_3.pipe",
+      "bodies": [
+       "station_3.pipe"
+      ],
+      "opacity": 0.3
+     },
+     {
+      "t": 11.6,
+      "button": "Lukk alle",
+      "for": 0.8,
+      "change": "water1",
+      "opacity": 0
+     },
+     {
+      "t": 12.2,
+      "for": 0.6,
+      "change": "station_1.pipe",
+      "bodies": [
+       "station_1.pipe"
+      ],
+      "opacity": 1
+     },
+     {
+      "t": 11.6,
+      "for": 0.8,
+      "change": "water2",
+      "opacity": 0
+     },
+     {
+      "t": 12.2,
+      "for": 0.6,
+      "change": "station_2.pipe",
+      "bodies": [
+       "station_2.pipe"
+      ],
+      "opacity": 1
+     },
+     {
+      "t": 11.6,
+      "for": 0.8,
+      "change": "water3",
+      "opacity": 0
+     },
+     {
+      "t": 12.2,
+      "for": 0.6,
+      "change": "station_3.pipe",
+      "bodies": [
+       "station_3.pipe"
+      ],
+      "opacity": 1
+     },
+     {
+      "t": 11.6,
+      "for": 0.3,
+      "change": "lamp1",
+      "color": "#3a3f45",
+      "glow": 0
+     },
+     {
+      "t": 11.6,
+      "for": 0.3,
+      "change": "lamp2",
+      "color": "#3a3f45",
+      "glow": 0
+     },
+     {
+      "t": 11.6,
+      "for": 0.3,
+      "change": "lamp3",
+      "color": "#3a3f45",
+      "glow": 0
+     }
+    ]
+   }
+  ],
+  "omitted": []
+ }
+}

@@ -85,17 +85,31 @@ test("Try it: buttons, dropped physics, lamps and a sensing loop", () => {
   key = 0; loop.run(0.05); key = 2; loop.run(0.05); assert.equal(loop.values.on, 0);
 });
 
+test("design text: a sub-assembly brings its own parts, and outputs can use not()", () => {
+  const uses = parseUses('use box = assembly("box.asm")', () => 'use lid = part("lid.part")');
+  assert.equal(uses.get("box.lid").file, "lid");
+  const loop = createLoop({}, () => ({key: 1}), () => undefined);
+  loop.run(0.05);
+  assert.equal(loop.read("not(key)"), 0); assert.equal(loop.read("key * not(0)"), 1);
+});
+
+test("Build it: a step without moves keeps the last picture", () => {
+  const plans = planSteps([{phase: "steps", moves: [{do: "add", bodies: ["a"]}], bodies: ["a"]}, {phase: "steps", moves: []}], ["a", "b"]);
+  assert.ok(plans[1].shown.length > 0);
+});
+
 test("published builds are complete and every step refers to real bodies", () => {
   const root = new URL("../assets/builds/", import.meta.url);
   const slugs = readdirSync(root).filter(n => statSync(new URL(n, root)).isDirectory());
-  assert.ok(slugs.includes("dykkelykt"));
+  for (const s of ["dykkelykt", "dpv", "vannstyring", "tommeventil"]) assert.ok(slugs.includes(s));
   for (const slug of slugs) {
     const d = JSON.parse(readFileSync(new URL(`${slug}/build.json`, root), "utf8")), names = d.bodies.map(b => b.name), known = new Set(names);
     assert.equal(d.slug, slug); assert.ok(existsSync(new URL(`${slug}/model.glb`, root)));
     const glb = readFileSync(new URL(`${slug}/model.glb`, root)), json = JSON.parse(glb.toString("utf8", 20, 20 + glb.readUInt32LE(12)));
     assert.deepEqual(new Set(json.nodes.flatMap(n => n.extras?.body ?? [])), known);
     assert.ok(glb.length < 4_000_000, `${slug} is too heavy for phones`);
-    const steps = flattenSteps(d.build), plans = planSteps(steps, names);
+    assert.ok(d.build || d.try, `${slug} has nothing to show`);
+    const steps = d.build ? flattenSteps(d.build) : [], plans = planSteps(steps, names);
     for (const p of plans) for (const b of [...p.shown, ...p.moves.flatMap(m => m.bodies || [])]) assert.ok(known.has(b), `${slug}: ${b}`);
     if (steps.some(s => s.phase === "steps")) assert.equal(plans.at(-1).shown.length, names.length);
     for (const s of d.try?.scenes || []) for (const x of s.steps) for (const b of x.bodies || []) assert.ok(known.has(b));
@@ -105,5 +119,9 @@ test("published builds are complete and every step refers to real bodies", () =>
 test("project card links to the build page, and only to a plain model name", () => {
   const project = JSON.parse(readFileSync(new URL("../data/projects.json", import.meta.url), "utf8")).find(p => p.slug === "dykkelykt");
   assert.match(renderProjectDetail(project), /href="\.\/assets\/builds\/index\.html\?modell=dykkelykt"/);
+  for (const p of JSON.parse(readFileSync(new URL("../data/projects.json", import.meta.url), "utf8"))) for (const l of p.links || []) {
+    const slug = /builds\/index\.html\?modell=(.+)$/.exec(l.url)?.[1];
+    if (slug) assert.ok(existsSync(new URL(`../assets/builds/${slug}/build.json`, import.meta.url)), slug);
+  }
   for (const bad of ["./assets/builds/index.html?modell=../x", "./assets/builds/index.html?modell=a&b=1", "https://example.com/assets/builds/index.html?modell=a"]) assert.equal(projectLocalFileURL(bad), "");
 });
