@@ -85,7 +85,7 @@ const GYM_ROOMS = {
       'De røde spakene snur ALLE båndene i hallen på en gang.'],
   },
   omega_gym: {
-    title: 'Sikringsrommet', sol: 0, gimmick: 'Finn to skjulte sikringer i skapene; bommer du på den andre, flyttes begge.',
+    title: 'Strømnettet', sol: 0, gimmick: 'Mørkt rom: drei strømboksene så strømmen når sperra. Lyset følger strømmen.',
     rows: [
       '#####################',
       '#XXXXXXX..B..XXXXXXX#',
@@ -106,8 +106,8 @@ const GYM_ROOMS = {
       '##########D##########',
     ],
     trainers: [['left', 0], ['right', 1], ['left', 2]], guard: 'right',
-    sign: ['Sikringsrommet: Strømsperra slipper ingen gjennom før kretsen er sluttet.',
-      'To av skapene har en sikring. Den andre sitter alltid i et skap rett ved siden av den første (over, under eller til siden). Bommer du på den andre, slår vernet ut og begge flyttes.'],
+    sign: ['Strømnettet: Trykk A ved en strømboks for å dreie den. Kabelen lyser så langt strømmen kommer.',
+      'Strømmen kommer inn nederst til venstre. Få den ut av boksen øverst til høyre, så faller strømsperra.'],
   },
   berg_gym: {
     title: 'Gruvesjakta', sol: 0, gimmick: 'Malmvogner mellom plattformer i mørket; sporvekslerne bestemmer hvor du havner.',
@@ -323,30 +323,45 @@ E.gr_quiz = async (G, o) => {
   const r = await G.battle(trId);
   if (r === 'win') { await open('DØRA ÅPNES'); await G.say(`${TRAINERS[trId].name} låser opp døra for deg.`); }
 };
-const omegaNeighbors = i => { const c = i % 4, r = Math.floor(i / 4); return [[c - 1, r], [c + 1, r], [c, r - 1], [c, r + 1]].filter(([a, b]) => a >= 0 && a < 4 && b >= 0 && b < 3).map(([a, b]) => b * 4 + a); };
+// ---------- Strømnettet (omega_gym): 4×3 strømbokser som dreies. Retning 0=nord, 1=øst, 2=sør, 3=vest. ----------
+const OMEGA_GRID = {
+  kind: ['L', 'I', 'L', 'L', 'L', 'L', 'I', 'I', 'I', 'L', 'L', 'L'],
+  start: [2, 1, 3, 1, 3, 0, 1, 0, 1, 2, 1, 0],
+  source: 8, sink: 3,   // strømmen kommer inn i boks 8 fra sør og skal ut av boks 3 mot nord
+};
+const omegaEnds = (i, rot) => (OMEGA_GRID.kind[i] === 'I' ? [0, 2] : [0, 1]).map(d => (d + rot) % 4);
+const omegaRot = ms => ms.rot || (ms.rot = [...OMEGA_GRID.start]);
+// Følger strømmen fra kilden: chain = boksene den går gjennom, done = den når helt til sperra.
+function omegaPower(ms) {
+  const rot = omegaRot(ms), chain = [];
+  let i = OMEGA_GRID.source, from = 2;
+  while (i >= 0 && !chain.includes(i)) {
+    const ends = omegaEnds(i, rot[i]);
+    if (!ends.includes(from)) break;
+    chain.push(i);
+    const out = ends[0] === from ? ends[1] : ends[0];
+    if (i === OMEGA_GRID.sink && out === 0) return { chain, done: true };
+    const c = i % 4 + [0, 1, 0, -1][out], r = Math.floor(i / 4) + [-1, 0, 1, 0][out];
+    i = c >= 0 && c < 4 && r >= 0 && r < 3 ? r * 4 + c : -1;
+    from = (out + 2) % 4;
+  }
+  return { chain, done: false };
+}
 E.gr_skap = async (G, o) => {
-  const ms = mapState(o.mapId).seq, rt = ROOM_RT[o.mapId];
-  if (ms.fuses >= 2) return G.say('Skapet står åpent. Kretsen er sluttet.');
-  if (ms.first === undefined) ms.first = Math.floor(Math.random() * rt.cabinets.length);
-  if (!ms.fuses) {
-    if (o.idx !== ms.first) return G.say('Bare støv og gamle kabler her.');
-    const nb = omegaNeighbors(ms.first); ms.second = nb[Math.floor(Math.random() * nb.length)]; ms.fuses = 1;
-    rFx('sparks', { at: [o.x, o.y], dur: 900 }); rFx('banner', { text: 'SIKRING 1 AV 2', color: '#facc15', dur: 1300 }); rSfx('confirm'); rSave();
-    return G.say('Du fant en sikring! Den andre sitter i et skap rett ved siden av dette.');
-  }
-  if (o.idx === ms.first) return G.say('Denne sikringen har du allerede satt i.');
-  if (o.idx === ms.second) {
-    ms.fuses = 2; rSave();
-    const bar = Object.values(getMap(o.mapId).objects).filter(q => q.uniq === 'barrier');
-    for (const [cx, cy] of [rt.cabinets[ms.first], rt.cabinets[ms.second]]) for (let k = 0; k < 3; k++) { const b = bar[Math.floor(Math.random() * bar.length)]; rFx('bolt', { from: [cx, cy], to: [b.x, b.y], dur: 1100 + k * 150 }); }
-    rFx('flash', { color: '255,255,255', a: .8, dur: 700 }); rFx('shake', { amp: 8, dur: 900 }); rFx('banner', { text: 'STRØM PÅ!', color: '#facc15', dur: 1600 }); rSfx('critical');
-    await rSleep(900);
-    return G.say('Kretsen er sluttet! Strømsperra blafrer og slukker.');
-  }
-  ms.fuses = 0; ms.first = Math.floor(Math.random() * rt.cabinets.length); delete ms.second; rSave();
-  rFx('zap', { dur: 800 }); rFx('flash', { color: '250,204,21', a: .5, dur: 300 }); rFx('shake', { amp: 7, dur: 500 }); rFx('banner', { text: 'KORTSLUTNING!', color: '#f87171', dur: 1300 }); rSfx('hit');
-  await rSleep(400);
-  return G.say('Zzzt! Feil skap. Vernet slo ut, og sikringene ligger nå et annet sted. Begynn på nytt.');
+  const ms = mapState(o.mapId).seq;
+  if (ms.fuses >= 2) return G.say('Boksen summer fornøyd. Nettet har strøm.');
+  const rot = omegaRot(ms), before = omegaPower(ms).chain.length;
+  rot[o.idx] = (rot[o.idx] + 1) % 4; (ms.spin ||= {})[o.idx] = Date.now();
+  const now = omegaPower(ms);
+  rSfx(now.chain.length > before ? 'confirm' : 'select');
+  if (now.chain.length > before) rFx('sparks', { at: [o.x, o.y], dur: 600 });
+  if (!now.done) { rSave(); return; }
+  ms.fuses = 2; rSave();
+  const bar = Object.values(getMap(o.mapId).objects).filter(q => q.uniq === 'barrier'), cab = ROOM_RT[o.mapId].cabinets[OMEGA_GRID.sink];
+  for (let k = 0; k < 6; k++) { const b = bar[Math.floor(Math.random() * bar.length)]; rFx('bolt', { from: cab, to: [b.x, b.y], dur: 1000 + k * 130 }); }
+  rFx('flash', { color: '255,255,255', a: .8, dur: 700 }); rFx('shake', { amp: 8, dur: 900 }); rFx('banner', { text: 'STRØM PÅ!', color: '#facc15', dur: 1600 }); rSfx('critical');
+  await rSleep(900);
+  return G.say('Kretsen er sluttet! Lyset kommer tilbake og strømsperra slukker.');
 };
 E.gr_reset = async (G, o) => {
   const m = getMap(o.mapId), ms = mapState(o.mapId);
