@@ -17,6 +17,7 @@
       draw(c.ox + x, c.oy + y, i);
     }
   }
+  let dark = null;
   const LIFE = {
     havbasseng(ctx, c, m, t) {   // lysnett i vannet, bobler og glitring i isen
       ctx.globalCompositeOperation = 'lighter'; ctx.lineWidth = 2;
@@ -48,19 +49,26 @@
       ctx.globalCompositeOperation = 'lighter';
       for (const [i, gx] of [2, 18].entries()) glow(ctx, c.sx(gx), c.sy(1), 90, '251,146,60', 0.22 * Math.max(0, Math.sin(t * 3 + i * Math.PI)));
     },
-    omega_gym(ctx, c, m, t) {   // mørk sal der strømmen gir lys, og lynbuer mellom sikringsskapene
-      ctx.fillStyle = 'rgba(3,7,18,.34)'; ctx.fillRect(c.ox, c.oy, c.rw, c.rh);
+    omega_gym(ctx, c, m, t) {   // mørk sal: lys rundt deg og langs strømmen; alt tennes når kretsen er sluttet
+      const ms = mapState(m.id).seq, solved = ms.fuses >= 2, boxes = objs(m, 'cabinet').slice().sort((a, b) => a.idx - b.idx), lines = objs(m, 'gate');
+      const chain = solved ? boxes.map((o, i) => i) : omegaPower(ms).chain;
+      dark ||= document.createElement('canvas');
+      if (dark.width !== c.W || dark.height !== c.H) { dark.width = c.W; dark.height = c.H; }
+      const d = dark.getContext('2d');
+      d.globalCompositeOperation = 'source-over'; d.clearRect(0, 0, c.W, c.H); d.fillStyle = `rgba(2,6,23,${solved ? .1 : .78})`; d.fillRect(c.ox, c.oy, c.rw, c.rh);
+      d.globalCompositeOperation = 'destination-out';
+      const hole = (x, y, r, a) => glow(d, x, y, r, '0,0,0', a);
+      if (game.save) hole(c.sx(game.save.x), c.sy(game.save.y) - 8, 120, 1);
+      hole(c.sx(3), c.sy(14), 60, .8);
+      for (const i of chain) if (boxes[i]) { hole(c.sx(boxes[i].x), c.sy(boxes[i].y), 92, .95); }
+      for (const o of lines) hole(c.sx(o.x), c.sy(o.y), 30, .6);
+      ctx.drawImage(dark, 0, 0);
       ctx.globalCompositeOperation = 'lighter';
-      const boxes = objs(m, 'cabinet'), lines = objs(m, 'gate');
-      for (const [i, o] of lines.entries()) glow(ctx, c.sx(o.x), c.sy(o.y), 44, '250,204,21', 0.16 + 0.07 * Math.sin(t * 9 + i * 1.3));
-      for (const [i, o] of boxes.entries()) glow(ctx, c.sx(o.x), c.sy(o.y), 40, '96,165,250', 0.2 + 0.1 * Math.sin(t * 4 + i));
-      const slot = Math.floor(t * 2.5);
-      for (let n = 0; n < 2; n++) {
-        const a = boxes[Math.floor(hash(slot + n * 31) * boxes.length)]; if (!a) break;
-        const b = boxes.filter(o => o !== a && Math.abs(o.x - a.x) + Math.abs(o.y - a.y) <= 4)[0];
-        if (!b || (t * 2.5) % 1 > 0.45) continue;
-        for (const [w, col] of [[4, 'rgba(96,165,250,.35)'], [1.5, '#e0f2fe']]) { ctx.lineWidth = w; ctx.strokeStyle = col; boltPath(ctx, c.sx(a.x), c.sy(a.y) - 6, c.sx(b.x), c.sy(b.y) - 6, 16); }
-      }
+      for (const [i, o] of lines.entries()) if (!solved) glow(ctx, c.sx(o.x), c.sy(o.y), 36, '250,204,21', 0.13 + 0.06 * Math.sin(t * 9 + i * 1.3));
+      for (const [n, i] of chain.entries()) if (boxes[i]) glow(ctx, c.sx(boxes[i].x), c.sy(boxes[i].y), 34, '250,204,21', 0.18 + 0.1 * Math.sin(t * 5 - n * .9));
+      // gnist der strømmen stopper
+      const last = chain.length && boxes[chain[chain.length - 1]];
+      if (last && !solved && (t * 3) % 1 < .5) for (let k = 0; k < 3; k++) { const a = hash(Math.floor(t * 6) + k * 9) * 6.28; ctx.lineWidth = 1.5; ctx.strokeStyle = '#e0f2fe'; boltPath(ctx, c.sx(last.x), c.sy(last.y), c.sx(last.x) + Math.cos(a) * 24, c.sy(last.y) + Math.sin(a) * 24, 6); }
     },
     berg_gym(ctx, c, m, t) {   // støv i lyktelyset og steiner som drysser fra taket
       ctx.globalCompositeOperation = 'lighter';

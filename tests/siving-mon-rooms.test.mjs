@@ -76,7 +76,7 @@ test("Siving-Mon gate rooms open only when their puzzle is solved (quiz doors, f
   const r = run(`(() => { const out = {};
     fresh('hc_lab'); out.hcShut = walkReach('hc_lab'); for (const n of [1, 2, 3]) mapState('hc_lab').seq['q' + n] = 1; out.hcOpen = walkReach('hc_lab');
     fresh('omega_gym'); out.omShut = walkReach('omega_gym'); mapState('omega_gym').seq.fuses = 2; out.omOpen = walkReach('omega_gym');
-    out.omNeighbours = [0, 5, 11].map(i => omegaNeighbors(i).length);
+    out.omStart = omegaPower({}).done; out.omSolved = omegaPower({ rot: [2, 1, 1, 3, 1, 2, 0, 0, 0, 0, 3, 0] });
     fresh('aar_gym'); out.aarShut = walkReach('aar_gym'); Object.assign(mapState('aar_gym').seq, { f8_6: 1, f8_7: 1 }); out.aarOpen = walkReach('aar_gym');
     fresh('berg_gym'); out.bergShut = walkReach('berg_gym'); Object.assign(mapState('berg_gym').sw, { S: true, T: true }); out.bergOpen = walkReach('berg_gym');
     out.bergExits = GYM_ROOMS.berg_gym.carts.every(c => c.routes.every(r => walkable(getMap('berg_gym'), r.exit[0], r.exit[1])));
@@ -84,7 +84,7 @@ test("Siving-Mon gate rooms open only when their puzzle is solved (quiz doors, f
     out.pads = Object.values(Object.values(getMap('nabla_gym').objects).filter(o => o.type === 'tpad').reduce((a, o) => (a[o.pair] = (a[o.pair] || 0) + 1, a), {})).every(n => n === 2);
     out.quiz = GYM_QUIZ.every(([q, a]) => q && a.length === 4 && new Set(a).size === 4);
     return JSON.stringify(out); })()`);
-  assert.deepEqual(r, { hcShut: false, hcOpen: true, omShut: false, omOpen: true, omNeighbours: [2, 4, 2], aarShut: false, aarOpen: true,
+  assert.deepEqual(r, { hcShut: false, hcOpen: true, omShut: false, omOpen: true, omStart: false, omSolved: { chain: [8, 4, 5, 9, 10, 6, 2, 3], done: true }, aarShut: false, aarOpen: true,
     bergShut: false, bergOpen: true, bergExits: true, nabla: true, pads: true, quiz: true });
 });
 
