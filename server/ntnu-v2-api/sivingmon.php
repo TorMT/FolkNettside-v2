@@ -146,6 +146,10 @@ function db(): PDO {
         dmg_a INTEGER NOT NULL DEFAULT 0, dmg_b INTEGER NOT NULL DEFAULT 0, hits_a INTEGER NOT NULL DEFAULT 0, hits_b INTEGER NOT NULL DEFAULT 0, last_hit INTEGER NOT NULL DEFAULT 0)');
     $cols = array_column($pdo->query('PRAGMA table_info(presence)')->fetchAll(), 'name');
     if (!in_array('map', $cols, true)) { $pdo->exec('ALTER TABLE presence ADD COLUMN map TEXT'); $pdo->exec('ALTER TABLE presence ADD COLUMN x INTEGER'); $pdo->exec('ALTER TABLE presence ADD COLUMN y INTEGER'); }
+    // Venner på kartet: siste posisjon og de siste rutene, lever bare noen sekunder
+    $pdo->exec('CREATE TABLE IF NOT EXISTS live (user_id INTEGER PRIMARY KEY, at INTEGER NOT NULL, map TEXT NOT NULL, x INTEGER NOT NULL, y INTEGER NOT NULL,
+        dir TEXT NOT NULL, path TEXT NOT NULL, n INTEGER NOT NULL, species INTEGER NOT NULL, shiny INTEGER NOT NULL, skin TEXT, status TEXT NOT NULL,
+        emote INTEGER NOT NULL DEFAULT 0, emote_at INTEGER NOT NULL DEFAULT 0)');
     $pdo->exec('CREATE TABLE IF NOT EXISTS mon_owner (
         uid TEXT PRIMARY KEY,
         owner INTEGER,                         -- NULL når eierskapet er omstridt
@@ -944,6 +948,44 @@ case 'trade_cancel': {
     idem_store((int)$u['id'], $resp);
     db()->exec('COMMIT');
     out($resp);
+}
+
+case 'live': {
+    // Venner på kartet. Klienten kaller dette omtrent hvert 1,5. sekund, men bare mens andre er pålogget.
+    // hidden=1 sletter egen rad (spilleren har slått av «Vis meg på kartet»), men gir fortsatt de andre.
+    $u = auth();
+    $me = (int)$u['id'];
+    $map = preg_match('/^[a-z0-9_]{1,30}$/', (string)param('map', '')) ? (string)param('map') : null;
+    if ($map === null || param('hidden')) db()->prepare('DELETE FROM live WHERE user_id = ?')->execute([$me]);
+    if ($map === null) out(['peers' => []]);
+    if (!param('hidden')) {
+        $path = (string)param('path', '');
+        if (strlen($path) > 320 || !preg_match('/^(\d{1,3},\d{1,3}(;\d{1,3},\d{1,3}){0,31})?$/', $path)) $path = '';
+        $skin = preg_match(SKIN_RE, (string)param('skin', '')) ? (string)param('skin') : null;
+        $emote = max(0, min(4, (int)param('emote', 0)));
+        db()->prepare('INSERT INTO live (user_id, at, map, x, y, dir, path, n, species, shiny, skin, status, emote, emote_at)
+            VALUES (:u, :at, :map, :x, :y, :dir, :path, :n, :sp, :shiny, :skin, :status, :emote, :eat)
+            ON CONFLICT(user_id) DO UPDATE SET at = excluded.at, map = excluded.map, x = excluded.x, y = excluded.y, dir = excluded.dir,
+                path = excluded.path, n = excluded.n, species = excluded.species, shiny = excluded.shiny, skin = excluded.skin, status = excluded.status,
+                emote = CASE WHEN excluded.emote > 0 THEN excluded.emote ELSE live.emote END,
+                emote_at = CASE WHEN excluded.emote > 0 THEN excluded.emote_at ELSE live.emote_at END')
+            ->execute(['u' => $me, 'at' => time(), 'map' => $map, 'x' => max(0, min(999, (int)param('x', 0))), 'y' => max(0, min(999, (int)param('y', 0))),
+                'dir' => in_array(param('dir'), ['up', 'down', 'left', 'right'], true) ? param('dir') : 'down', 'path' => $path,
+                'n' => max(0, (int)param('n', 0)), 'sp' => max(0, min(99999, (int)param('species', 0))), 'shiny' => param('shiny') ? 1 : 0,
+                'skin' => $skin, 'status' => in_array(param('status'), ['idle', 'battle', 'duel'], true) ? param('status') : 'idle',
+                'emote' => $emote, 'eat' => $emote ? time() : 0]);
+    }
+    $q = db()->prepare('SELECT u.username, l.x, l.y, l.dir, l.path, l.n, l.species, l.shiny, l.skin, l.status, l.emote, l.emote_at
+        FROM live l JOIN users u ON u.id = l.user_id WHERE l.map = ? AND l.at >= ? AND l.user_id <> ? ORDER BY u.username LIMIT 30');
+    $q->execute([$map, time() - 8, $me]);
+    $peers = [];
+    foreach ($q->fetchAll() as $r) {
+        $fresh = (int)$r['emote_at'] >= time() - 4;
+        $peers[] = ['username' => $r['username'], 'x' => (int)$r['x'], 'y' => (int)$r['y'], 'dir' => $r['dir'], 'path' => $r['path'], 'n' => (int)$r['n'],
+            'species' => (int)$r['species'], 'shiny' => (bool)$r['shiny'], 'skin' => $r['skin'], 'status' => $r['status'],
+            'emote' => $fresh ? (int)$r['emote'] : 0, 'emoteAt' => $fresh ? (int)$r['emote_at'] : 0];
+    }
+    out(['peers' => $peers]);
 }
 
 case 'ping': {

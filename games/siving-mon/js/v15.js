@@ -11,12 +11,12 @@ const V15 = (() => {
     if (HUB_MAPS.has(s.map)) return true;
     return s.map === OW && HUB_REGIONS.has(regionAt(curMap(), s.x, s.y));
   }
-  window.v15HubPos = () => (inHub() ? { map: game.save.map, x: game.save.x, y: game.save.y } : {});
+  window.v15HubPos = () => (inHub() && Settings.cfg.live !== false ? { map: game.save.map, x: game.save.x, y: game.save.y } : {});
   // Andre spillere i samme hub-område tegnes over kartet (ikke solide, ingen kollisjon)
   const baseWorld = drawWorld;
   drawWorld = function (ctx, m, player) {
     baseWorld(ctx, m, player);
-    const st = typeof Net !== 'undefined' && Net.state; if (!st || !st.online || !inHub()) return;
+    const st = typeof Net !== 'undefined' && Net.state; if (!st || !st.online || !inHub() || (typeof Live !== 'undefined' && Live.supported)) return;   // ny server: js/live.js tegner dem
     const fx = player.x + (player.ox || 0) / TILE, fy = player.y + (player.oy || 0) / TILE;
     const camX = m.w <= VIEW_W ? -Math.floor((VIEW_W - m.w) / 2) : Math.max(0, Math.min(m.w - VIEW_W, fx - Math.floor(VIEW_W / 2)));
     const camY = m.h <= VIEW_H ? -Math.floor((VIEW_H - m.h) / 2) : Math.max(0, Math.min(m.h - VIEW_H, fy - Math.floor(VIEW_H / 2)));

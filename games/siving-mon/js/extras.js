@@ -72,7 +72,7 @@ async function equipHeldPanel(mon) {
 const SETTINGS_KEY = 'sivingmon-settings';
 const Settings = {
   cfg: (() => {
-    const base = { music: 0.35, sfx: 0.6, muted: false, text: 'normal', autoRun: false, battleSpeed: 1, questHints: 'normal', speciesNames: 'ny', xpShare: true, voice: true, amb: 0.5 };
+    const base = { music: 0.35, sfx: 0.6, muted: false, text: 'normal', autoRun: false, battleSpeed: 1, questHints: 'normal', speciesNames: 'ny', xpShare: true, voice: true, amb: 0.5, live: true };
     try { return { ...base, ...JSON.parse(localStorage.getItem('sivingmon-audio') || '{}'), ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; } catch (e) { return base; }
   })(),
   set(k, v) {
@@ -161,6 +161,7 @@ function settingsPanel() {
       <h3>Spill</h3>
       <div class="row seg">Tekstfart: ${['sakte', 'normal', 'rask', 'straks'].map(v => `<button data-text="${v}" class="${c.text === v ? 'sel' : ''}">${v[0].toUpperCase() + v.slice(1)}</button>`).join('')}</div>
       <label class="check"><input type="checkbox" ${c.autoRun ? 'checked' : ''} data-b="autoRun"> Løp alltid (hold Shift/B for å gå)</label>
+      <label class="check"><input type="checkbox" ${c.live !== false ? 'checked' : ''} data-b="live"> Vis meg på kartet for andre spillere</label>
       <div class="row seg">Kampfart: ${[1, 2, 3].map(v => `<button data-speed="${v}" class="${(c.battleSpeed || 1) === v ? 'sel' : ''}">×${v}</button>`).join('')}</div>
       <div class="row seg">Artsnavn: <button data-names="ny" class="${(c.speciesNames || 'ny') === 'ny' ? 'sel' : ''}">Nye</button><button data-names="klassisk" class="${c.speciesNames === 'klassisk' ? 'sel' : ''}">Klassiske</button></div>
       <p class="muted small" data-names-msg></p>

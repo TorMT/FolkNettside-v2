@@ -273,5 +273,24 @@ class SivingMonOwnershipTests(unittest.TestCase):
         self.assertEqual(self.call("coop_hit", token=b, pct=10).get("_status"), 404)
         self.assertTrue(self.call("coop_state", token=a)["done"])
 
+    def test_9_live_friends(self):
+        a = self.call("register", username="live_a", password="Sterkt-pass-9")["token"]
+        b = self.call("register", username="live_b", password="Sterkt-pass-9")["token"]
+        base = dict(map="trondheim", x=10, y=12, dir="left", path="11,12;10,12", n=2, species=1, skin="standard", status="idle")
+        self.assertEqual(self.call("live", token=a, **base)["peers"], [])
+        peer = self.call("live", token=b, **base)["peers"][0]
+        self.assertEqual((peer["username"], peer["x"], peer["y"], peer["dir"], peer["path"], peer["n"]), ("live_a", 10, 12, "left", "11,12;10,12", 2))
+        # Ugyldige verdier renses, andre kart ser ingenting, reaksjoner kommer frem
+        self.call("live", token=a, map="trondheim", x=9999, y=-3, dir="<b>", path="1,1;<script>", n=3, emote=99)
+        peer = self.call("live", token=b, **base)["peers"][0]
+        self.assertEqual((peer["x"], peer["y"], peer["dir"], peer["path"], peer["emote"]), (999, 0, "down", "", 4))
+        self.assertEqual(self.call("live", token=b, **{**base, "map": "hybel"})["peers"], [])
+        # Skjult spiller: raden slettes, men hun ser fortsatt de andre
+        self.call("live", token=b, **base)
+        self.assertEqual([p["username"] for p in self.call("live", token=a, map="trondheim", hidden=1)["peers"]], ["live_b"])
+        self.assertEqual(self.call("live", token=b, **base)["peers"], [])
+        self.assertEqual(self.call("live", map="trondheim").get("_status"), 401)
+
+
 if __name__ == "__main__":
     unittest.main()
