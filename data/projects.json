@@ -430,6 +430,61 @@
     ]
   },
   {
+    "slug": "vannstyring",
+    "title": "Vannstyring for vanningsanlegg",
+    "type": "design",
+    "current": true,
+    "status": "Pågående · modellert, ikke bygget",
+    "year": 2026,
+    "summary": "Automatisk styring av tre vanningslinjer på Sandalen Gård Frukt og Sider: dagens manuelle kuleventiler byttes med 24 V motorventiler, styrt fra et skap med berøringsskjerm. De to Dosatron-doserne står der de står.",
+    "problem": "Vanningslinjene åpnes og lukkes for hånd ved tre kuleventiler på kobberrøret. Løsningen skal kunne styres via nettet uten å flytte Dosatron-doserne eller legge 230 V i våtsonen.",
+    "solution": "Tre 1 1/4\" messingventiler med 24 V aktuator som lukker med fjær ved strømbrudd, på samme sted som de manuelle ventilene. Et IP65-skap med ESP32-S3-skjerm, Modbus-rele, DC-fordeling og sikringer, og en 24 V bordadapter utenfor skapet. Printet skjermfront og ventilskilt med delenummer.",
+    "skills": [
+      "Systemdesign",
+      "Styring",
+      "Rørarbeid",
+      "3D-modellering"
+    ],
+    "tools": [
+      "Claude 3D Builds",
+      "Fusion"
+    ],
+    "materials": [
+      "Messing",
+      "Kobber",
+      "PE",
+      "PETG",
+      "Akryl"
+    ],
+    "process": [
+      "Byggeguide for styringen: komponenter, strøm, rele og ventilkobling, fastvare og tester.",
+      "Modelleringsplan med delenummer VS-xxx, tegningsliste og sjekkpunkter før innkjøp.",
+      "3D-modell av veggen slik den er i dag, målt fra bilder, med motorventiler og skap tilpasset."
+    ],
+    "results": [
+      "3D-modell uten kollisjoner, også gjennom hele lokkets bevegelse.",
+      "Build it med 30 steg, tegninger og innkjøpsliste; samlet anslag ca. 14 000–19 500 kr inkl. mva.",
+      "Rørmål, ventil- og aktuatorstørrelser er lest av bilder eller anslått og må måles før bestilling."
+    ],
+    "gallery": [],
+    "files": [],
+    "links": [
+      {
+        "label": "Bygg og prøv vannstyringen i 3D",
+        "url": "./assets/builds/index.html?modell=vannstyring",
+        "primary": true
+      }
+    ],
+    "embeds": [],
+    "log": [
+      {
+        "date": "22.12.2026",
+        "title": "Tilpasset det eksisterende anlegget",
+        "result": "Motorventiler på dagens plass, Dosatron uendret, skap på ledig vegg"
+      }
+    ]
+  },
+  {
     "slug": "sta-plate",
     "title": "STA-omgjøringsplate",
     "type": "design",

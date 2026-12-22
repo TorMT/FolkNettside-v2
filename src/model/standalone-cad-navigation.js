@@ -1,7 +1,7 @@
-import {connectCADKeyboard} from "./cad-navigation.js?v=dd5804d29491bf5d0e559f2872dcbb41f4502ae0";
-import {connectSpaceMouse} from "./spacemouse-webhid.js?v=dd5804d29491bf5d0e559f2872dcbb41f4502ae0";
-import {spaceMouseMovement} from "./spacemouse-motion.js?v=dd5804d29491bf5d0e559f2872dcbb41f4502ae0";
-import {readSpaceMouseSettings,writeSpaceMouseSettings} from "./spacemouse-settings.js?v=dd5804d29491bf5d0e559f2872dcbb41f4502ae0";
+import {connectCADKeyboard} from "./cad-navigation.js?v=70afb49d93ebc20f69537a9b7af8698ed42bacca";
+import {connectSpaceMouse} from "./spacemouse-webhid.js?v=70afb49d93ebc20f69537a9b7af8698ed42bacca";
+import {spaceMouseMovement} from "./spacemouse-motion.js?v=70afb49d93ebc20f69537a9b7af8698ed42bacca";
+import {readSpaceMouseSettings,writeSpaceMouseSettings} from "./spacemouse-settings.js?v=70afb49d93ebc20f69537a9b7af8698ed42bacca";
 
 /** Attach the same desktop CAD navigation to standalone WebGL gear views.
  * This does not rotate actual design objects, only the display camera.
