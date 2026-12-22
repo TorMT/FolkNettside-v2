@@ -19,6 +19,13 @@ const shade = (ctx, px, py, w, h, a) => { ctx.fillStyle = `rgba(2,6,23,${a})`; c
 const ell = (ctx, x, y, rx, ry, col) => { ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, 7); ctx.fill(); };
 
 function roomFloor(ctx, m, o, px, py) {
+  roomFloorBase(ctx, m, o, px, py);
+  const seg = m.id === 'omega_gym' && omegaCable(o.x, o.y);
+  if (!seg) return;
+  const lit = omegaLit(seg, mapState(m.id).seq);
+  for (const [w, col] of [[10, '#0b1220'], [4, lit ? '#facc15' : '#64748b']]) { ctx.fillStyle = col; if (seg.v) ctx.fillRect(px + 16 - w / 2, py, w, 32); else ctx.fillRect(px, py + 16 - w / 2, 32, w); }
+}
+function roomFloorBase(ctx, m, o, px, py) {
   const th = rTheme(m), h = rHash(o.x, o.y);
   ctx.fillStyle = th.floor[0]; ctx.fillRect(px, py, 32, 32);
   ctx.strokeStyle = th.floor[1]; ctx.lineWidth = 1;
@@ -35,6 +42,22 @@ function roomFloor(ctx, m, o, px, py) {
     ctx.fillStyle = g; ctx.fillRect(px, py + 24, 32, 8);
   }
   if (rKind(m, o.x - 1, o.y) === 'low') shade(ctx, px, py, 3, 24, .15);
+}
+// Kablene i gulvet i strømgymmen. Hver strekning: hvilke to bokser den går mellom, og om den vannrett eller loddrett.
+function omegaCable(x, y) {
+  const col = (x - 3) / 4, row = (y - 6) / 3;
+  if (x === 3 && y >= 13 && y <= 16) return { v: true, from: 'kilde' };
+  if (x === 15 && y >= 4 && y <= 5) return { v: true, from: 'sperre' };
+  if (Number.isInteger(row) && row >= 0 && row < 3 && x > 3 && x < 15 && !Number.isInteger(col)) { const c = Math.floor(col); return { v: false, a: row * 4 + c, b: row * 4 + c + 1 }; }
+  if (Number.isInteger(col) && col >= 0 && col < 4 && y > 6 && y < 12 && !Number.isInteger(row)) { const r = Math.floor(row); return { v: true, a: r * 4 + col, b: (r + 1) * 4 + col }; }
+  return null;
+}
+function omegaLit(seg, ms) {
+  const p = omegaPower(ms);
+  if (seg.from === 'kilde') return true;
+  if (seg.from === 'sperre') return p.done || ms.fuses >= 2;
+  const i = p.chain.indexOf(seg.a), j = p.chain.indexOf(seg.b);
+  return i >= 0 && j >= 0 && Math.abs(i - j) === 1;
 }
 // gulv under ting som står på det (maskiner, skap, spaker …)
 const underFloor = (ctx, m, o, px, py) => roomFloor(ctx, m, { x: o.x, y: o.y }, px, py);
@@ -207,13 +230,19 @@ const ROOM_DRAW = {
     ctx.fillStyle = '#fef08a'; ctx.fillRect(px + 7, py + 19, 6, 2);
     return true;
   },
-  cabinet(ctx, m, o, px, py, now, ms) {
-    underFloor(ctx, m, o, px, py); ell(ctx, px + 18, py + 30, 12, 3, 'rgba(0,0,0,.4)');
-    ctx.fillStyle = '#4b5563'; ctx.fillRect(px + 5, py + 2, 22, 27); ctx.fillStyle = '#6b7280'; ctx.fillRect(px + 5, py + 2, 22, 3);
-    ctx.strokeStyle = '#1f2937'; ctx.strokeRect(px + 7.5, py + 7.5, 17, 19);
-    const s = ms.seq, found = s.fuses >= 1 && o.idx === s.first || s.fuses >= 2 && o.idx === s.second;
-    ell(ctx, px + 21, py + 11, 2, 2, found ? '#4ade80' : '#7f1d1d');
-    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.moveTo(px + 14, py + 13); ctx.lineTo(px + 17, py + 13); ctx.lineTo(px + 15, py + 17); ctx.lineTo(px + 18, py + 17); ctx.lineTo(px + 13, py + 24); ctx.lineTo(px + 15, py + 19); ctx.lineTo(px + 12, py + 19); ctx.fill();
+  cabinet(ctx, m, o, px, py, now, ms) {   // strømboks med ett dreibart lederstykke
+    underFloor(ctx, m, o, px, py); ell(ctx, px + 17, py + 29, 14, 4, 'rgba(0,0,0,.4)');
+    const s = ms.seq, live = omegaPower(s).chain.includes(o.idx) || s.fuses >= 2, rot = omegaRot(s)[o.idx];
+    ctx.fillStyle = '#1f2937'; ctx.fillRect(px + 1, py + 1, 30, 30); ctx.fillStyle = live ? '#57534e' : '#374151'; ctx.fillRect(px + 3, py + 3, 26, 24);
+    ctx.fillStyle = '#9ca3af'; for (const [a, b] of [[4, 4], [26, 4], [4, 24], [26, 24]]) ctx.fillRect(px + a, py + b, 2, 2);
+    const k = Math.max(0, 1 - (Date.now() - ((s.spin || {})[o.idx] || 0)) / 180);   // kort dreieanimasjon
+    ctx.save(); ctx.translate(px + 16, py + 16); ctx.rotate((rot - k) * Math.PI / 2); ctx.lineCap = 'round';
+    for (const [w, col] of [[10, '#111827'], [6, live ? '#facc15' : '#94a3b8'], [2, live ? '#fffbeb' : '#cbd5e1']]) {
+      ctx.lineWidth = w; ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(0, -15);
+      if (OMEGA_GRID.kind[o.idx] === 'I') ctx.lineTo(0, 15); else { ctx.quadraticCurveTo(0, 0, 15, 0); }
+      ctx.stroke();
+    }
+    ctx.restore(); ctx.lineWidth = 1; ctx.lineCap = 'butt';
     return true;
   },
   barrier(ctx, m, o, px, py, now) {

@@ -12,8 +12,8 @@
  * No inference from visual hull triangles, corrosion, effective breadth,
  * shear lag, cutouts, welds, torsion, buckling, or overlap subtraction.
  */
-import {validateGirderProfile} from "./girder-profiles.js?v=64e2d4639f371aba70a82905a8aa5ca75dbe42e4";
-import {structuralOverlapAudit} from "./girder-section-geometry.js?v=64e2d4639f371aba70a82905a8aa5ca75dbe42e4";
+import {validateGirderProfile} from "./girder-profiles.js?v=dd5804d29491bf5d0e559f2872dcbb41f4502ae0";
+import {structuralOverlapAudit} from "./girder-section-geometry.js?v=dd5804d29491bf5d0e559f2872dcbb41f4502ae0";
 const finite=Number.isFinite;
 function number(raw,name){
   if(raw===undefined||raw===null||String(raw).trim()==="")
