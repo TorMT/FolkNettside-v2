@@ -1,6 +1,6 @@
-import {mountBrewingIngredients} from "./brewing/inventory.js?v=8e7cefdba57b75e4294e27d428b729c7cce91429";
-import {brewingEndpoint,loadBrewingServiceConfig} from "./brewing/backend-config.js?v=8e7cefdba57b75e4294e27d428b729c7cce91429";
-import {folkBrewingFetch,LEGACY_READ_BASE,NTNU_READ_BASE} from "./brewing/legacy-read-client.js?v=8e7cefdba57b75e4294e27d428b729c7cce91429";
+import {mountBrewingIngredients} from "./brewing/inventory.js?v=2c54e0be9144ca56f8c6f8a070854553875cc81d";
+import {brewingEndpoint,loadBrewingServiceConfig} from "./brewing/backend-config.js?v=2c54e0be9144ca56f8c6f8a070854553875cc81d";
+import {folkBrewingFetch,LEGACY_READ_BASE,NTNU_READ_BASE} from "./brewing/legacy-read-client.js?v=2c54e0be9144ca56f8c6f8a070854553875cc81d";
 const LEGACY_BREWING_URL="https://tormt.folk.ntnu.no/diverse/Brygging/";
 const MODULES=[
   "./src/diverse/brewing/legacy/hydrometer-filter.js",

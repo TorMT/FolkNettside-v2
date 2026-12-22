@@ -2,7 +2,7 @@
  "type": "FeatureCollection",
  "metadata": {
   "title": "Norge – nye steder desember 2026",
-  "records": 192,
+  "records": 328,
   "source_kind": "Selected facts from cited public sources; own wording",
   "created": "2026-12-21"
  },
@@ -7379,6 +7379,5310 @@
      "https://www.heroydk.no/index.php/bla-lagune"
     ],
     "verified_date": "2026-12-21"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC234",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.56505,
+     58.8699
+    ]
+   },
+   "properties": {
+    "ID": "LC234",
+    "Navn": "Ølberg havn",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.8699,
+    "Lon": 5.56505,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC235",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.76153,
+     58.9572
+    ]
+   },
+   "properties": {
+    "ID": "LC235",
+    "Navn": "Ramsvik båthavn",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.9572,
+    "Lon": 5.76153,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC236",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.63264,
+     59.07388
+    ]
+   },
+   "properties": {
+    "ID": "LC236",
+    "Navn": "Hodnefjellvika på Mosterøy",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.07388,
+    "Lon": 5.63264,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC237",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.70757,
+     59.12351
+    ]
+   },
+   "properties": {
+    "ID": "LC237",
+    "Navn": "Eltarvåg",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.12351,
+    "Lon": 5.70757,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC238",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.57144,
+     59.08953
+    ]
+   },
+   "properties": {
+    "ID": "LC238",
+    "Navn": "Fjøløy fyr",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.08953,
+    "Lon": 5.57144,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC239",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.71117,
+     59.00227
+    ]
+   },
+   "properties": {
+    "ID": "LC239",
+    "Navn": "Dragsholmen, Husbøåkeren",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.00227,
+    "Lon": 5.71117,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC240",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.57835,
+     58.93042
+    ]
+   },
+   "properties": {
+    "ID": "LC240",
+    "Navn": "Tananger, moloen ved Hummeren",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.93042,
+    "Lon": 5.57835,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC241",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.77424,
+     58.88699
+    ]
+   },
+   "properties": {
+    "ID": "LC241",
+    "Navn": "Holmavikå",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.88699,
+    "Lon": 5.77424,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 100,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": "Går langt dypere enn sportsdykking; hold dybdegrensen.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC242",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.64415,
+     59.01277
+    ]
+   },
+   "properties": {
+    "ID": "LC242",
+    "Navn": "Øvre Grødem",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.01277,
+    "Lon": 5.64415,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC243",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.60354,
+     58.973
+    ]
+   },
+   "properties": {
+    "ID": "LC243",
+    "Navn": "Kvernevik",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.973,
+    "Lon": 5.60354,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC244",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.56578,
+     58.98054
+    ]
+   },
+   "properties": {
+    "ID": "LC244",
+    "Navn": "Vistnestangen",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.98054,
+    "Lon": 5.56578,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC245",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.84739,
+     59.14645
+    ]
+   },
+   "properties": {
+    "ID": "LC245",
+    "Navn": "Reilstad, Finnøy",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.14645,
+    "Lon": 5.84739,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC246",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.7486,
+     59.03411
+    ]
+   },
+   "properties": {
+    "ID": "LC246",
+    "Navn": "Vågsholmen, Austre Åmøy",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.03411,
+    "Lon": 5.7486,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC247",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.78894,
+     59.14337
+    ]
+   },
+   "properties": {
+    "ID": "LC247",
+    "Navn": "Lastein, Finnøy",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.14337,
+    "Lon": 5.78894,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC248",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.14522,
+     58.94928
+    ]
+   },
+   "properties": {
+    "ID": "LC248",
+    "Navn": "Dørvika",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.94928,
+    "Lon": 6.14522,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC249",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.57367,
+     58.95251
+    ]
+   },
+   "properties": {
+    "ID": "LC249",
+    "Navn": "Myklebust",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.95251,
+    "Lon": 5.57367,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC250",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.71973,
+     59.08074
+    ]
+   },
+   "properties": {
+    "ID": "LC250",
+    "Navn": "Dale, Rennesøy",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.08074,
+    "Lon": 5.71973,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC251",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.17148,
+     58.8368
+    ]
+   },
+   "properties": {
+    "ID": "LC251",
+    "Navn": "Dirdal",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.8368,
+    "Lon": 6.17148,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC252",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.6656,
+     59.09983
+    ]
+   },
+   "properties": {
+    "ID": "LC252",
+    "Navn": "Hellandvågen, Rennesøy",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.09983,
+    "Lon": 5.6656,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC253",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.64484,
+     59.05521
+    ]
+   },
+   "properties": {
+    "ID": "LC253",
+    "Navn": "Lysebotn",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.05521,
+    "Lon": 6.64484,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC254",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.76327,
+     58.87296
+    ]
+   },
+   "properties": {
+    "ID": "LC254",
+    "Navn": "Sandvika (Stavanger)",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.87296,
+    "Lon": 5.76327,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC255",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.71349,
+     59.03436
+    ]
+   },
+   "properties": {
+    "ID": "LC255",
+    "Navn": "Saltvika",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.03436,
+    "Lon": 5.71349,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC256",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.68326,
+     59.04497
+    ]
+   },
+   "properties": {
+    "ID": "LC256",
+    "Navn": "Vestre Åmøy",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.04497,
+    "Lon": 5.68326,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC257",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.77658,
+     58.90586
+    ]
+   },
+   "properties": {
+    "ID": "LC257",
+    "Navn": "Dalevika",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.90586,
+    "Lon": 5.77658,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC258",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.77512,
+     58.90875
+    ]
+   },
+   "properties": {
+    "ID": "LC258",
+    "Navn": "Dalevågen",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.90875,
+    "Lon": 5.77512,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC259",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.77563,
+     58.91231
+    ]
+   },
+   "properties": {
+    "ID": "LC259",
+    "Navn": "Dalevågen nord",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.91231,
+    "Lon": 5.77563,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC260",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.77954,
+     58.92771
+    ]
+   },
+   "properties": {
+    "ID": "LC260",
+    "Navn": "Einarnestet",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.92771,
+    "Lon": 5.77954,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC261",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.78417,
+     58.92851
+    ]
+   },
+   "properties": {
+    "ID": "LC261",
+    "Navn": "Einarneset",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.92851,
+    "Lon": 5.78417,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC262",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.81142,
+     58.94979
+    ]
+   },
+   "properties": {
+    "ID": "LC262",
+    "Navn": "Storeberget, Usken",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.94979,
+    "Lon": 5.81142,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC263",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.80619,
+     58.9535
+    ]
+   },
+   "properties": {
+    "ID": "LC263",
+    "Navn": "Uskeklubben",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.9535,
+    "Lon": 5.80619,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC264",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.81348,
+     58.95873
+    ]
+   },
+   "properties": {
+    "ID": "LC264",
+    "Navn": "Snekka, Usken",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.95873,
+    "Lon": 5.81348,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC265",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.8176,
+     58.95975
+    ]
+   },
+   "properties": {
+    "ID": "LC265",
+    "Navn": "Usken Langaneset",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.95975,
+    "Lon": 5.8176,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC266",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.8437,
+     58.9801
+    ]
+   },
+   "properties": {
+    "ID": "LC266",
+    "Navn": "Kalvøya (Stavanger)",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.9801,
+    "Lon": 5.8437,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC267",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.87872,
+     58.9709
+    ]
+   },
+   "properties": {
+    "ID": "LC267",
+    "Navn": "Tingholmen fyr",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.9709,
+    "Lon": 5.87872,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC268",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.88043,
+     58.96873
+    ]
+   },
+   "properties": {
+    "ID": "LC268",
+    "Navn": "Tingholmen brygga",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.96873,
+    "Lon": 5.88043,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC269",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.8692,
+     58.96832
+    ]
+   },
+   "properties": {
+    "ID": "LC269",
+    "Navn": "Brattholmen (Stavanger)",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.96832,
+    "Lon": 5.8692,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 60,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC270",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.85511,
+     58.97475
+    ]
+   },
+   "properties": {
+    "ID": "LC270",
+    "Navn": "Store Teistholmen rundt",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.97475,
+    "Lon": 5.85511,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC271",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.90893,
+     58.98709
+    ]
+   },
+   "properties": {
+    "ID": "LC271",
+    "Navn": "Idse Fiskavika",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.98709,
+    "Lon": 5.90893,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC272",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.90129,
+     58.9895
+    ]
+   },
+   "properties": {
+    "ID": "LC272",
+    "Navn": "Idse Tangane",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.9895,
+    "Lon": 5.90129,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC273",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.88678,
+     58.99602
+    ]
+   },
+   "properties": {
+    "ID": "LC273",
+    "Navn": "Krokholmen (Idse)",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.99602,
+    "Lon": 5.88678,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC274",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.83494,
+     59.01679
+    ]
+   },
+   "properties": {
+    "ID": "LC274",
+    "Navn": "Fugleøya, Horje",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.01679,
+    "Lon": 5.83494,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC275",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.74902,
+     58.97676
+    ]
+   },
+   "properties": {
+    "ID": "LC275",
+    "Navn": "Grasholmen (Stavanger)",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.97676,
+    "Lon": 5.74902,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC276",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.78216,
+     58.95935
+    ]
+   },
+   "properties": {
+    "ID": "LC276",
+    "Navn": "Store Marøy",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.95935,
+    "Lon": 5.78216,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC277",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.80559,
+     58.99186
+    ]
+   },
+   "properties": {
+    "ID": "LC277",
+    "Navn": "Lindøy kaien",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.99186,
+    "Lon": 5.80559,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC278",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.63847,
+     59.01418
+    ]
+   },
+   "properties": {
+    "ID": "LC278",
+    "Navn": "Harestad moloen",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.01418,
+    "Lon": 5.63847,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC279",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.65607,
+     59.03314
+    ]
+   },
+   "properties": {
+    "ID": "LC279",
+    "Navn": "Kaien på Bru",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.03314,
+    "Lon": 5.65607,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC280",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.65899,
+     59.10262
+    ]
+   },
+   "properties": {
+    "ID": "LC280",
+    "Navn": "Hellandsvågen",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.10262,
+    "Lon": 5.65899,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC281",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.89846,
+     58.96205
+    ]
+   },
+   "properties": {
+    "ID": "LC281",
+    "Navn": "Viervika",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.96205,
+    "Lon": 5.89846,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC282",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.93185,
+     58.95293
+    ]
+   },
+   "properties": {
+    "ID": "LC282",
+    "Navn": "Hollendervika",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.95293,
+    "Lon": 5.93185,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC283",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.06111,
+     58.89192
+    ]
+   },
+   "properties": {
+    "ID": "LC283",
+    "Navn": "Selvikvåg",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.89192,
+    "Lon": 6.06111,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC284",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.17535,
+     58.83551
+    ]
+   },
+   "properties": {
+    "ID": "LC284",
+    "Navn": "Dirdal steinkai",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.83551,
+    "Lon": 6.17535,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC285",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.1266,
+     58.94381
+    ]
+   },
+   "properties": {
+    "ID": "LC285",
+    "Navn": "Lysefjorden landdykk",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.94381,
+    "Lon": 6.1266,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC286",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.81254,
+     58.94633
+    ]
+   },
+   "properties": {
+    "ID": "LC286",
+    "Navn": "Usken vegg",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.94633,
+    "Lon": 5.81254,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC287",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.79752,
+     58.93433
+    ]
+   },
+   "properties": {
+    "ID": "LC287",
+    "Navn": "Riskafjorden",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.93433,
+    "Lon": 5.79752,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC288",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.8222,
+     58.96149
+    ]
+   },
+   "properties": {
+    "ID": "LC288",
+    "Navn": "Usken båtdykk",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.96149,
+    "Lon": 5.8222,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC289",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.63868,
+     59.03178
+    ]
+   },
+   "properties": {
+    "ID": "LC289",
+    "Navn": "Bru",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.03178,
+    "Lon": 5.63868,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC290",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.28073,
+     58.84165
+    ]
+   },
+   "properties": {
+    "ID": "LC290",
+    "Navn": "Frafjord kai",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.84165,
+    "Lon": 6.28073,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC291",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.83306,
+     58.9858
+    ]
+   },
+   "properties": {
+    "ID": "LC291",
+    "Navn": "Hellesøykalven",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.9858,
+    "Lon": 5.83306,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC292",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.59076,
+     59.0517
+    ]
+   },
+   "properties": {
+    "ID": "LC292",
+    "Navn": "Grydå, Bru",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.0517,
+    "Lon": 5.59076,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC293",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.78506,
+     58.97014
+    ]
+   },
+   "properties": {
+    "ID": "LC293",
+    "Navn": "Marøysteinen (Staken)",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.97014,
+    "Lon": 5.78506,
+    "Dybde_min_m": 8,
+    "Dybde_max_m": 35,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC294",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.81308,
+     58.98447
+    ]
+   },
+   "properties": {
+    "ID": "LC294",
+    "Navn": "Tunsøy",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.98447,
+    "Lon": 5.81308,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC295",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.73599,
+     59.01087
+    ]
+   },
+   "properties": {
+    "ID": "LC295",
+    "Navn": "Lundsneset – Kuneset",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.01087,
+    "Lon": 5.73599,
+    "Dybde_min_m": 12,
+    "Dybde_max_m": 35,
+    "Kilde_nivå": "Middels (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC296",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.10057,
+     58.9217
+    ]
+   },
+   "properties": {
+    "ID": "LC296",
+    "Navn": "Lysefjordbrua",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.9217,
+    "Lon": 6.10057,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 35,
+    "Kilde_nivå": "Middels (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC297",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.14962,
+     58.96428
+    ]
+   },
+   "properties": {
+    "ID": "LC297",
+    "Navn": "Fantahålå",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.96428,
+    "Lon": 6.14962,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Middels (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC298",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.71525,
+     59.00369
+    ]
+   },
+   "properties": {
+    "ID": "LC298",
+    "Navn": "Breivika (Stavanger)",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.00369,
+    "Lon": 5.71525,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC299",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.73523,
+     59.17595
+    ]
+   },
+   "properties": {
+    "ID": "LC299",
+    "Navn": "Ytre Alnaskjær",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.17595,
+    "Lon": 5.73523,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC300",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.7696,
+     59.01183
+    ]
+   },
+   "properties": {
+    "ID": "LC300",
+    "Navn": "Langøyosen",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.01183,
+    "Lon": 5.7696,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 22,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC301",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.9558,
+     60.36061
+    ]
+   },
+   "properties": {
+    "ID": "LC301",
+    "Navn": "Algerøy",
+    "Land": "Norge",
+    "Område": "Bergen / Sotra",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 60.36061,
+    "Lon": 4.9558,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC302",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.94929,
+     60.38669
+    ]
+   },
+   "properties": {
+    "ID": "LC302",
+    "Navn": "Langholmen (Sotra)",
+    "Land": "Norge",
+    "Område": "Bergen / Sotra",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 60.38669,
+    "Lon": 4.94929,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Middels (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC303",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.95525,
+     60.3088
+    ]
+   },
+   "properties": {
+    "ID": "LC303",
+    "Navn": "Narøyholmen",
+    "Land": "Norge",
+    "Område": "Bergen / Sotra",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 60.3088,
+    "Lon": 4.95525,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC304",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.76975,
+     58.98629
+    ]
+   },
+   "properties": {
+    "ID": "LC304",
+    "Navn": "Kuppholen",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.98629,
+    "Lon": 5.76975,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC305",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.82573,
+     58.96159
+    ]
+   },
+   "properties": {
+    "ID": "LC305",
+    "Navn": "Usken Nord",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.96159,
+    "Lon": 5.82573,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 60,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC306",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.77888,
+     59.00649
+    ]
+   },
+   "properties": {
+    "ID": "LC306",
+    "Navn": "Davidskjær",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.00649,
+    "Lon": 5.77888,
+    "Dybde_min_m": 3,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC307",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.73938,
+     58.98919
+    ]
+   },
+   "properties": {
+    "ID": "LC307",
+    "Navn": "Galeivågen",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.98919,
+    "Lon": 5.73938,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC308",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.79759,
+     59.08771
+    ]
+   },
+   "properties": {
+    "ID": "LC308",
+    "Navn": "Brimse",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.08771,
+    "Lon": 5.79759,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC309",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.78676,
+     59.00855
+    ]
+   },
+   "properties": {
+    "ID": "LC309",
+    "Navn": "Litle Lindøy",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.00855,
+    "Lon": 5.78676,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC310",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.52558,
+     59.0355
+    ]
+   },
+   "properties": {
+    "ID": "LC310",
+    "Navn": "Alstein",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.0355,
+    "Lon": 5.52558,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC311",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.64619,
+     59.06654
+    ]
+   },
+   "properties": {
+    "ID": "LC311",
+    "Navn": "Humleneset",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.06654,
+    "Lon": 5.64619,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC312",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.75121,
+     58.95181
+    ]
+   },
+   "properties": {
+    "ID": "LC312",
+    "Navn": "Hillevågneset",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.95181,
+    "Lon": 5.75121,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Middels (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC313",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.80458,
+     58.97176
+    ]
+   },
+   "properties": {
+    "ID": "LC313",
+    "Navn": "Fladaskjerstaken",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.97176,
+    "Lon": 5.80458,
+    "Dybde_min_m": 3,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC314",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.79386,
+     59.11748
+    ]
+   },
+   "properties": {
+    "ID": "LC314",
+    "Navn": "Talje",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.11748,
+    "Lon": 5.79386,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC315",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.76865,
+     59.11828
+    ]
+   },
+   "properties": {
+    "ID": "LC315",
+    "Navn": "Hanasand",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.11828,
+    "Lon": 5.76865,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC316",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.82349,
+     58.98311
+    ]
+   },
+   "properties": {
+    "ID": "LC316",
+    "Navn": "Søravika (Hellesøy)",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.98311,
+    "Lon": 5.82349,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC317",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.83455,
+     59.03588
+    ]
+   },
+   "properties": {
+    "ID": "LC317",
+    "Navn": "Sør-Hidle",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.03588,
+    "Lon": 5.83455,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC318",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.77415,
+     59.02659
+    ]
+   },
+   "properties": {
+    "ID": "LC318",
+    "Navn": "Klovningane",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.02659,
+    "Lon": 5.77415,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC319",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.27856,
+     58.99798
+    ]
+   },
+   "properties": {
+    "ID": "LC319",
+    "Navn": "Mulen",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.99798,
+    "Lon": 6.27856,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 340,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": "Går langt dypere enn sportsdykking; hold dybdegrensen.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC320",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.80464,
+     59.00033
+    ]
+   },
+   "properties": {
+    "ID": "LC320",
+    "Navn": "Revingen",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.00033,
+    "Lon": 5.80464,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Middels (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC321",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.72154,
+     59.15692
+    ]
+   },
+   "properties": {
+    "ID": "LC321",
+    "Navn": "Vagholmane",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.15692,
+    "Lon": 5.72154,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Middels (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC322",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.57575,
+     59.08468
+    ]
+   },
+   "properties": {
+    "ID": "LC322",
+    "Navn": "Fjøløy Sør",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.08468,
+    "Lon": 5.57575,
+    "Dybde_min_m": 4,
+    "Dybde_max_m": 20,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC323",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.60539,
+     59.05475
+    ]
+   },
+   "properties": {
+    "ID": "LC323",
+    "Navn": "Kålsbåane",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.05475,
+    "Lon": 5.60539,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Middels (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC324",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.8849,
+     58.96954
+    ]
+   },
+   "properties": {
+    "ID": "LC324",
+    "Navn": "Thingholmen Øst",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.96954,
+    "Lon": 5.8849,
+    "Dybde_min_m": 3,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC325",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.70915,
+     58.99759
+    ]
+   },
+   "properties": {
+    "ID": "LC325",
+    "Navn": "Ulsnes",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.99759,
+    "Lon": 5.70915,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC326",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.72043,
+     59.00871
+    ]
+   },
+   "properties": {
+    "ID": "LC326",
+    "Navn": "Kråkenes (Stavanger)",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.00871,
+    "Lon": 5.72043,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC327",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.15634,
+     58.95456
+    ]
+   },
+   "properties": {
+    "ID": "LC327",
+    "Navn": "Holmen Grå",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.95456,
+    "Lon": 6.15634,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC328",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.7427,
+     58.97875
+    ]
+   },
+   "properties": {
+    "ID": "LC328",
+    "Navn": "Sølyst nord",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.97875,
+    "Lon": 5.7427,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 22,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC329",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.78527,
+     59.08108
+    ]
+   },
+   "properties": {
+    "ID": "LC329",
+    "Navn": "Rennesøy marina",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.08108,
+    "Lon": 5.78527,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC330",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.78356,
+     58.96288
+    ]
+   },
+   "properties": {
+    "ID": "LC330",
+    "Navn": "Marøy Nord",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.96288,
+    "Lon": 5.78356,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC331",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.92105,
+     58.97943
+    ]
+   },
+   "properties": {
+    "ID": "LC331",
+    "Navn": "Fiskevigå",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.97943,
+    "Lon": 5.92105,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC332",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.75107,
+     58.97181
+    ]
+   },
+   "properties": {
+    "ID": "LC332",
+    "Navn": "Svankevika",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.97181,
+    "Lon": 5.75107,
+    "Dybde_min_m": 1,
+    "Dybde_max_m": 10,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC333",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.67445,
+     59.04418
+    ]
+   },
+   "properties": {
+    "ID": "LC333",
+    "Navn": "Lamholmen",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.04418,
+    "Lon": 5.67445,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC334",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.80873,
+     58.99344
+    ]
+   },
+   "properties": {
+    "ID": "LC334",
+    "Navn": "Lindøy Nord",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.99344,
+    "Lon": 5.80873,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 100,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": "Går langt dypere enn sportsdykking; hold dybdegrensen.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC335",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.83457,
+     58.97134
+    ]
+   },
+   "properties": {
+    "ID": "LC335",
+    "Navn": "Kalvøy Sør",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.97134,
+    "Lon": 5.83457,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC336",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.18394,
+     58.83835
+    ]
+   },
+   "properties": {
+    "ID": "LC336",
+    "Navn": "Dirdal båtforening",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.83835,
+    "Lon": 6.18394,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC337",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.84544,
+     59.25832
+    ]
+   },
+   "properties": {
+    "ID": "LC337",
+    "Navn": "Sjernarøyene",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.25832,
+    "Lon": 5.84544,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 22,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC338",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.76945,
+     58.96571
+    ]
+   },
+   "properties": {
+    "ID": "LC338",
+    "Navn": "Dreyersholmen",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.96571,
+    "Lon": 5.76945,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC339",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.64048,
+     59.05586
+    ]
+   },
+   "properties": {
+    "ID": "LC339",
+    "Navn": "Håneset",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.05586,
+    "Lon": 5.64048,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC340",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.27645,
+     59.14194
+    ]
+   },
+   "properties": {
+    "ID": "LC340",
+    "Navn": "Vikaholmen",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.14194,
+    "Lon": 5.27645,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 100,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": "Går langt dypere enn sportsdykking; hold dybdegrensen.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC341",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.82178,
+     58.9738
+    ]
+   },
+   "properties": {
+    "ID": "LC341",
+    "Navn": "Tyttebærholmen",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.9738,
+    "Lon": 5.82178,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC342",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.63469,
+     59.05579
+    ]
+   },
+   "properties": {
+    "ID": "LC342",
+    "Navn": "Smågrunnene",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.05579,
+    "Lon": 5.63469,
+    "Dybde_min_m": 4,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Middels (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC343",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.65984,
+     59.02781
+    ]
+   },
+   "properties": {
+    "ID": "LC343",
+    "Navn": "Flataskjer ved Persholmen",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.02781,
+    "Lon": 5.65984,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Middels (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC344",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.75293,
+     59.03059
+    ]
+   },
+   "properties": {
+    "ID": "LC344",
+    "Navn": "Storholmen (Stavanger)",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.03059,
+    "Lon": 5.75293,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Middels (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC345",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.83394,
+     58.99061
+    ]
+   },
+   "properties": {
+    "ID": "LC345",
+    "Navn": "Hellesøy, grunne nord for",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.99061,
+    "Lon": 5.83394,
+    "Dybde_min_m": 6,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Middels (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC346",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.86512,
+     58.9635
+    ]
+   },
+   "properties": {
+    "ID": "LC346",
+    "Navn": "Store Vargaviga",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.9635,
+    "Lon": 5.86512,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC347",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.88644,
+     59.0259
+    ]
+   },
+   "properties": {
+    "ID": "LC347",
+    "Navn": "Heng – Makrellsteinen",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.0259,
+    "Lon": 5.88644,
+    "Dybde_min_m": 10,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Middels (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC348",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.78839,
+     59.00527
+    ]
+   },
+   "properties": {
+    "ID": "LC348",
+    "Navn": "Vassøytåna",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.00527,
+    "Lon": 5.78839,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 100,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": "Går langt dypere enn sportsdykking; hold dybdegrensen.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC349",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.72801,
+     59.00995
+    ]
+   },
+   "properties": {
+    "ID": "LC349",
+    "Navn": "Hundvåg Nord",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.00995,
+    "Lon": 5.72801,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC350",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.91409,
+     58.98409
+    ]
+   },
+   "properties": {
+    "ID": "LC350",
+    "Navn": "Stokkavigflua",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.98409,
+    "Lon": 5.91409,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 150,
+    "Kilde_nivå": "Middels (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": "Går langt dypere enn sportsdykking; hold dybdegrensen.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC351",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.07476,
+     58.99958
+    ]
+   },
+   "properties": {
+    "ID": "LC351",
+    "Navn": "Jøssang",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.99958,
+    "Lon": 6.07476,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC352",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.76181,
+     58.98584
+    ]
+   },
+   "properties": {
+    "ID": "LC352",
+    "Navn": "Ormøy sør (Steinsøyosen)",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.98584,
+    "Lon": 5.76181,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 70,
+    "Kilde_nivå": "Middels (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": "Går langt dypere enn sportsdykking; hold dybdegrensen. Vær varsom med oppankring (klubbens advarsel).",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC353",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.78165,
+     58.9993
+    ]
+   },
+   "properties": {
+    "ID": "LC353",
+    "Navn": "Vassøy marina",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.9993,
+    "Lon": 5.78165,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Erfaren (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC354",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.74947,
+     58.98756
+    ]
+   },
+   "properties": {
+    "ID": "LC354",
+    "Navn": "Steinsøyholmen",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.98756,
+    "Lon": 5.74947,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 25,
+    "Kilde_nivå": "Middels (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC355",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.85656,
+     58.95564
+    ]
+   },
+   "properties": {
+    "ID": "LC355",
+    "Navn": "Bikkjeneset",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.95564,
+    "Lon": 5.85656,
+    "Dybde_min_m": 6,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC356",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.8089,
+     58.97979
+    ]
+   },
+   "properties": {
+    "ID": "LC356",
+    "Navn": "Raudsteinskjera",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.97979,
+    "Lon": 5.8089,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Middels (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC357",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.63018,
+     59.04149
+    ]
+   },
+   "properties": {
+    "ID": "LC357",
+    "Navn": "Ørnavika",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.04149,
+    "Lon": 5.63018,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC358",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.7845,
+     59.02204
+    ]
+   },
+   "properties": {
+    "ID": "LC358",
+    "Navn": "Odda (Stavanger)",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.02204,
+    "Lon": 5.7845,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC359",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.7928,
+     58.93617
+    ]
+   },
+   "properties": {
+    "ID": "LC359",
+    "Navn": "Lipynten",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.93617,
+    "Lon": 5.7928,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Middels (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC360",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.78707,
+     59.01529
+    ]
+   },
+   "properties": {
+    "ID": "LC360",
+    "Navn": "Dei Gule Skjæra",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.01529,
+    "Lon": 5.78707,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC361",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.8245,
+     59.05607
+    ]
+   },
+   "properties": {
+    "ID": "LC361",
+    "Navn": "Hidlekjerringa",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.05607,
+    "Lon": 5.8245,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Middels (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC362",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.75113,
+     58.94812
+    ]
+   },
+   "properties": {
+    "ID": "LC362",
+    "Navn": "Hillevågsvika",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.94812,
+    "Lon": 5.75113,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC363",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.16327,
+     59.73062
+    ]
+   },
+   "properties": {
+    "ID": "LC363",
+    "Navn": "Hanaskjæret",
+    "Land": "Norge",
+    "Område": "Bømlo",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.73062,
+    "Lon": 5.16327,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Middels (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC364",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.28367,
+     59.70581
+    ]
+   },
+   "properties": {
+    "ID": "LC364",
+    "Navn": "Litle Flatøya",
+    "Land": "Norge",
+    "Område": "Bømlo",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.70581,
+    "Lon": 5.28367,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC365",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.50362,
+     59.09419
+    ]
+   },
+   "properties": {
+    "ID": "LC365",
+    "Navn": "Sveina",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.09419,
+    "Lon": 5.50362,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC366",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.62126,
+     59.05223
+    ]
+   },
+   "properties": {
+    "ID": "LC366",
+    "Navn": "Bruholmen",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.05223,
+    "Lon": 5.62126,
+    "Dybde_min_m": 0,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Middels (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC367",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.76023,
+     59.02663
+    ]
+   },
+   "properties": {
+    "ID": "LC367",
+    "Navn": "Kuppholmen i Åmøyfjorden",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.02663,
+    "Lon": 5.76023,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Middels (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC368",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.75568,
+     59.00461
+    ]
+   },
+   "properties": {
+    "ID": "LC368",
+    "Navn": "Lundsvågen Naturskole",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 59.00461,
+    "Lon": 5.75568,
+    "Dybde_min_m": 5,
+    "Dybde_max_m": 15,
+    "Kilde_nivå": "Nybegynner (klubbens merking)",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC369",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.91004,
+     58.99766
+    ]
+   },
+   "properties": {
+    "ID": "LC369",
+    "Navn": "Risholmen",
+    "Land": "Norge",
+    "Område": "Stavanger / Ryfylke",
+    "Kategori": "Naturdykk",
+    "Status": "Fra dykkeklubbens eget kart; ikke kontrollert på stedet",
+    "Lat": 58.99766,
+    "Lon": 5.91004,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – navn og posisjon fra klubbkart, lite eller ingen beskrivelse",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": null,
+    "source_urls": [
+     "https://stavangerdykk.no/kart/"
+    ],
+    "verified_date": "2026-12-22"
    }
   }
  ]
