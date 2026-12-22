@@ -333,3 +333,7 @@ Branch `dykkelykt-rev-a6`: dive light page, project card, rev A6 images and STL/
 ## Dykkelykt rev A6 safety review — 2026-12-22
 
 Branch `dykkelykt-a6-review`: page now states A6 must not be built as drawn (shallow unbacked cable tube joint, no reverse-polarity protection, non-selective fuses, single O-rings). Fixes are planned as rev A7; not started.
+
+## Dykkelykt rev A9 page and 3D build update — 2026-12-22
+
+Branch `dykkelykt-rev-a9`: dive light page, project card, rev A9 images and STL/STEP/Gerber zip, and Build it / Try it re-imported from the 3D Builds design (version 1797959285-dad2). Modelled only, not built or pressure-tested; A9 has not been independently reviewed. Open: single O-rings on union, relief plug and glass; assumed union/cap dimensions and footprints.

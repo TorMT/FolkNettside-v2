@@ -57,21 +57,21 @@
   <div class="top"><a href="../../../#/projects/dykkelykt">← Til prosjektkortet</a><span>Prosjekter · Dykkelykt · sist oppdatert 22.12.2026</span></div>
 
   <h1>Dykkelykt: kanisterlykt for dykking</h1>
-  <p class="lead">Et studentprosjekt i marin teknikk ved NTNU: en primærlykt med batterikanister, kabel og et lite lyktehode på hånden (Goodman-håndtak). Målet er å slå kommersielle kanisterlykter på lys, brenntid og service, for maks 800 kr inkl. mva. Maskinering og 3D-print regnes som gratis.</p>
+  <p class="lead">Et studentprosjekt i marin teknikk ved NTNU: en primærlykt med batterikanister, kabel og et lite lyktehode på hånden (Goodman-håndtak). Målet er å slå kommersielle kanisterlykter på lys, brenntid og service, med et mål om maks 800 kr inkl. mva (anslaget er i dag høyere, se <a href="#budsjett">budsjett</a>). Maskinering og 3D-print regnes som gratis.</p>
   <p class="warn"><strong>Ikke til ekte dykking.</strong> Prototypen er i konseptfasen og er ikke sertifisert eller trykktestet. Den skal aldri være eneste lyskilde: det dykkes alltid med en kjøpt backup-lykt. Alle tall merket <span class="ass">antatt</span> skal kontrolleres mot datablad, leverandørpris eller beregning.</p>
 
   <div class="kpis" aria-label="Nøkkeltall (mål)">
     <div class="kpi"><b>≥ 80 kcd</b><span>senterstyrke (Halcyon ~80)</span></div>
     <div class="kpi"><b>≈ 2,9 t</b><span>brenntid på høy (beregnet), 3 celler</span></div>
     <div class="kpi"><b>65 m</b><span>driftsdybde (test 100 m)</span></div>
-    <div class="kpi"><b>≤ 800 kr</b><span>budsjett inkl. mva</span></div>
+    <div class="kpi"><b>≈ 1100–1600 kr</b><span>anslått kost (mål 800 kr)</span></div>
   </div>
 
   <nav class="sections" aria-label="Seksjoner">
     <ul>
       <li><a href="#mal">Mål</a></li>
       <li><a href="#bygg">Bygg og prøv</a></li>
-      <li><a href="#a6">Rev A6</a></li>
+      <li><a href="#a9">Rev A9</a></li>
       <li><a href="#design">Startdesign</a></li>
       <li><a href="#beregninger">Beregninger</a></li>
       <li><a href="#sikkerhet">Sikkerhet</a></li>
@@ -110,60 +110,52 @@
 
   <section id="bygg">
     <h2>Bygg og prøv</h2>
-    <p>Se hvordan delene lages og settes sammen, og slå på lykten selv. Les varselet under <a href="#a6">Rev A6</a> før du bygger noe.</p>
+    <p>Se hvordan delene lages og settes sammen, og slå på lykten selv. Les varslene under <a href="#a9">Rev A9</a> før du bygger noe.</p>
     <iframe class="build" src="../../builds/index.html?modell=dykkelykt&amp;innebygd=1" title="Interaktiv 3D-modell av dykkelykten med byggesteg" loading="lazy"></iframe>
     <p><a href="../../builds/index.html?modell=dykkelykt">Åpne i full størrelse</a></p>
   </section>
 
-  <section id="a6">
-    <h2>Gjeldende design: rev A6 (PVC-trykkrør)</h2>
-    <p>Kanisteren bygges av rørdeler for å slippe dreiing. Rev A6 bruker datablad-mål for union og bunnkappe. Alt under er modellert, <strong>ikke bygget eller testet</strong>.</p>
-    <p class="warn"><strong>Ikke bygg A6 slik den er tegnet.</strong> En sikkerhetsgjennomgang fant at kabelrøret bare går 7 mm ned i lokkskiven uten stopp, at polaritetsvern mangler, og at cellesikringene ryker før hovedsikringen (plutselig mørke). I tillegg har union, avlastningsplugg og glass bare én O-ring (kravet er to), og pluggen holdes bare av friksjon. Rettes i rev A7.</p>
+  <section id="a9">
+    <h2>Gjeldende design: rev A9 (PVC-trykkrør)</h2>
+    <p>Kanisteren bygges av rørdeler, lyktehodet dreies i aluminium og resten printes. Alt er modellert, <strong>ikke bygget, testet eller sertifisert</strong>. Få noen kvalifiserte til å kontrollere designet før noe bygges. A9 retter funn fra gjennomgangen av A8 og er ikke selv uavhengig gjennomgått.</p>
+    <p class="warn"><strong>Stopp før du bygger:</strong> cellene skal punktsveises. Loddebolt skal aldri på en celle. Uten punktsveiser må noen andre gjøre det.</p>
     <div class="table-wrap"><table>
       <thead><tr><th>Enhet</th><th>Utforming</th></tr></thead>
       <tbody>
-        <tr><td>Kanister</td><td>PVC-U trykkrør 63 × 4,7 mm PN16 (140 mm), bunnkappe (Ø 74 × 56) og union (Ø 100). Lokket er en flat PVC-skive 63 × 20 mm limt inn i unionen, med kabelrør og avlastningsplugg.</td></tr>
-        <tr><td>Batteri</td><td>3 × 21700 i parallell (1S3P), sikringskort med én sikring per celle og hovedsikring, vernekort.</td></tr>
-        <tr><td>Hode</td><td>Dreid aluminium med glatt reflektor, SST-40, 50 × 10 mm herdet seglass, ferdig driver og hall-bryter med låsepinne.</td></tr>
+        <tr><td>Kanister</td><td>PVC-U trykkrør 63 × 4,7 mm, bunnkappe og union. Limt lokkskive med kabelrør og avlastningsplugg.</td></tr>
+        <tr><td>Batteri</td><td>3 × 21700 i parallell, én sikring per celle, hovedsikring og vernekort.</td></tr>
+        <tr><td>Hode</td><td>Dreid aluminium, SST-40 med glatt reflektor, herdet borosilikatglass og ferdig driver.</td></tr>
+        <tr><td>Bryter</td><td>Magnetskyver med hall-sensor på eget lite kretskort. Ingen akselgjennomføring.</td></tr>
         <tr><td>Kabel</td><td>Støpt i polyuretan med primer og skrudd klemme i begge ender.</td></tr>
-        <tr><td>Dreide deler</td><td>Lyktehodet med tilhørende deler og en liten avlastningsplugg i POM.</td></tr>
       </tbody>
     </table></div>
     <figure>
-      <img src="img/reva6-oversikt.png" alt="3D-oversikt: lyktehode med Goodman-håndtak og stående PVC-kanister med union og beltefeste" width="1280" height="960" loading="lazy">
-      <figcaption>Oversikt rev A6.</figcaption>
+      <img src="img/reva9-oversikt.png" alt="3D-oversikt av lyktehode med håndtak og kanister av PVC-rør" loading="lazy">
+      <figcaption>Oversikt rev A9.</figcaption>
     </figure>
     <figure>
-      <img src="img/reva6-snitt.png" alt="Snitt av PVC-kanisteren med celler nederst, union med O-ring og avlastningsplugg i lokkskiven" width="1280" height="960" loading="lazy">
-      <figcaption>Snitt gjennom kanisteren ved avlastningspluggen.</figcaption>
+      <img src="img/reva9-snitt.png" alt="Snitt gjennom lyktehodet med håndtak, bryterskyver, kabelinnstøping og støtring" loading="lazy">
+      <figcaption>Lyktehodet med håndtak, bryter og kabelfeste i snitt.</figcaption>
     </figure>
     <figure>
-      <img src="img/reva6-sikringskort.png" alt="Kobberbanene på det tosidige sikringskortet" loading="lazy">
-      <figcaption>Sikringskort. Loddeputer og klipsplassering er antatt; mål delene før etsing.</figcaption>
+      <img src="img/reva9-snitt-hode.png" alt="Nærbilde av snittet med glass, reflektor, LED, varmeblokk og bakdeksel med to O-ringspor" loading="lazy">
+      <figcaption>Nærbilde av det indre i lyktehodet.</figcaption>
     </figure>
-    <p><a href="dykkelykt-reva6-3d.zip" download>Last ned filene for rev A6 (STL, STEP, Gerber og les-meg)</a>. Muffedybde, boring, O-ringspor og skulder i unionen er antatt. Mål delene før noe kappes eller printes.</p>
-    <h3>Frontglass (herdet borosilikat 50 × 10, støtteradius 24,4 mm <span class="ass">antatt</span>, 160 MPa fra datablad)</h3>
-    <span class="eq">Innspent: σ = 3p a² / 4t² &nbsp;|&nbsp; Fritt opplagt: σ = 3(3+ν) p a² / 8t²</span>
-    <div class="table-wrap"><table>
-      <thead><tr><th>Dyp</th><th>Innspent</th><th>Fritt opplagt</th></tr></thead>
-      <tbody>
-        <tr><td>65 m</td><td>2,9 MPa (faktor 55)</td><td>4,7 MPa (faktor 34)</td></tr>
-        <tr><td>100 m</td><td>4,5 MPa (faktor 36)</td><td>7,2 MPa (faktor 22)</td></tr>
-      </tbody>
-    </table></div>
-    <p>Riper, slag og skjevt sete er ikke med. Glasset må trykktestes.</p>
-    <h3>Rørknekking (E ≈ 3 GPa, ν ≈ 0,4 <span class="ass">antatt</span>)</h3>
-    <span class="eq">p<sub>cr</sub> = 2E/(1 − ν²) · (t/D<sub>m</sub>)³ = (6000 MPa / 0,84) · (4,7/58,3)³ ≈ 3,7 MPa &nbsp;→ ca. 3,4 × 11 bar</span>
+    <figure>
+      <img src="img/reva9-bryterkort.png" alt="Kobberbanene på bryterkortet" loading="lazy">
+      <figcaption>Bryterkort. Fotavtrykk er antatt og må kontrolleres 1:1 før bestilling.</figcaption>
+    </figure>
+    <p><a href="dykkelykt-reva9-3d.zip" download>Last ned filene for rev A9 (STL, STEP, Gerber, beregninger og les-meg)</a>. Mål union, bunnkappe, rør, vernekort og glass før noe kappes, printes eller limes.</p>
     <h3>Åpne svakheter</h3>
     <ul>
-      <li>Unionen har bare én O-ring og er laget for trykk innenfra. Ikke prøvd utenfra.</li>
-      <li>Heft og kryp i limfugen mellom lokkskive og union er ikke testet.</li>
-      <li>Kryp i PVC, heften mellom PU-støp og PVC og tetningen for avlastningspluggen er ikke testet.</li>
-      <li>Vernekortets strømgrense og driverens nedregulering i luft er ikke testet. Ikke kjør på høy ute av vann.</li>
-      <li>Sikringenes bryteevne er bare anslått, med antatt cellemotstand.</li>
-      <li>Driveren er ikke spesifisert, så nedregulering og lavspenningsvarsel kan ikke verifiseres.</li>
+      <li>Union, avlastningsplugg og frontglass har <strong>én O-ring hver</strong>. Kravet om to er fraveket.</li>
+      <li>Unionen åpnes for å sette inn batteripakken etter siste trykktest; den lukkingen er ikke testet.</li>
+      <li>Union, unionens spor og skulder og bunnkappens form er antatt. Limfugen mellom skive og union er utestet.</li>
+      <li>Avlastningspluggen slipper bare ut trykk i overflaten, ikke på dybde.</li>
+      <li>Tynneste vegg i hylsen rundt bryterkortet er ca. 0,5 mm.</li>
+      <li>Driverens nedregulering og lavspenningsvarsel er ikke spesifisert og må måles. Lyset avtar utover dykket.</li>
+      <li>Fotavtrykk, transistor- og diodedata, magnetstyrke og fjærrate er antatt. Magnetfeltet i AV-stilling må kontrolleres på bygget lykt.</li>
     </ul>
-    <p>Første test: tom kanister og tomt hode med tørkepapir inni, uten batteri, trinnvis til ca. 10 bar (100 m) i vann. Aldri med luft. En lykt som har lekket kan ha trykk inni: pek endene bort og åpne sakte. Les-meg-fila i zip-en oppgir 16,5 bar; bruk 10 bar.</p>
   </section>
 
   <section id="design">
@@ -211,13 +203,13 @@
 
   <section id="sikkerhet">
     <h2>Sikkerhet og kritiske feilmoder</h2>
-    <p>Tabellen viser tiltakene som kreves. Rev A6 oppfyller ikke alle ennå, se <a href="#a6">åpne svakheter</a>.</p>
+    <p>Tabellen viser tiltakene i rev A9. Ikke alle krav er oppfylt, se <a href="#a9">åpne svakheter</a>.</p>
     <div class="table-wrap"><table>
       <thead><tr><th>Feilmode</th><th>Tiltak</th></tr></thead>
       <tbody>
         <tr><td>Mørke uten forvarsel</td><td>Driver med varsel om lav spenning og temperaturregulering som ikke slukker lyset; backup-lykt alltid med</td></tr>
-        <tr><td>Lekkasje til batteriet eller langs kabelen</td><td>Krav: to O-ringer på tetninger som åpnes (rev A6 har én), støpte gjennomføringer med hver leder tettet, trykktest før bruk</td></tr>
-        <tr><td>Termisk løp i celle</td><td>1S-vernekort, sikring 10 A, polaritetskodet holder, trykkavlastningsplugg, lading bare utenfor kanisteren</td></tr>
+        <tr><td>Lekkasje til batteriet eller langs kabelen</td><td>Krav: to O-ringer på tetninger som åpnes (union, plugg og glass har én), støpte gjennomføringer med hver leder tettet, trykktest før bruk</td></tr>
+        <tr><td>Termisk løp i celle</td><td>Vernekort, sikring per celle og hovedsikring, måling før kobling (holderen kan ikke sperre feilvendte celler sikkert), trykkavlastningsplugg, lading bare utenfor kanisteren</td></tr>
         <tr><td>Overoppheting i luft</td><td>Massiv aluminiumshylle bak LED-en og temperaturregulering i driveren</td></tr>
         <tr><td>Kollaps av glass eller hus</td><td>Dimensjonert mot 10 bar med sikkerhetsfaktor, trykktestet med papir inni</td></tr>
       </tbody>
@@ -226,36 +218,31 @@
 
   <section id="budsjett">
     <h2>Budsjett <span class="ass">(anslag)</span></h2>
-    <p>Grensen er 800 kr inkl. mva. Maskinering og 3D-print regnes som gratis, og medlemskap i verksted regnes ikke med.</p>
-    <p>Siste anslag var ca. 785 kr uten frakt (rev A3). Sikringer per celle, klips, nylondeler, støpemasse og PVC-delene er ikke priset, så rammen holder trolig ikke uten at noe skaffes gratis.</p>
+    <p>Målet er 800 kr inkl. mva, og det nås ikke med kjøpte deler. Grovt anslag for rev A9 er ca. <strong>1600 kr</strong> om alt kjøpes og ca. <strong>1100 kr</strong> om verkstedet har forbruksmateriell. Unionen alene er trolig 350–400 kr. Prisene er for det meste antatt, uten frakt.</p>
   </section>
 
   <section id="test">
     <h2>Testplan</h2>
+    <p>Trykktest gjøres med vann, aldri med luft, og ikke over 10 bar. En lekk enhet kan ha trykk inni: pek endene bort og åpne sakte.</p>
     <div class="table-wrap"><table>
-      <thead><tr><th>#</th><th>Test</th><th>Bestått når</th></tr></thead>
+      <thead><tr><th>Port</th><th>Test</th><th>Bestått når</th></tr></thead>
       <tbody>
-        <tr><td>T0</td><td>Prøvestøp av kabelgjennomføringen (POM og Al) ved 10–11 bar</td><td>Ingen lekkasje</td></tr>
-        <tr><td>T1</td><td>Tomme hus med kabel og tørt papir inni, 10–11 bar i 30 min, 5 sykler</td><td>Papiret er tørt, ingen deformasjon</td></tr>
-        <tr><td>T2</td><td>Driver og LED på benk gjennom kabelen</td><td>Moduser, forvarsel og temperaturregulering virker</td></tr>
-        <tr><td>T3–T4</td><td>Varmetest i luft (25 °C) og i bøtte med vann</td><td>Hodet under 50 °C i luft, stabil full effekt i vann</td></tr>
-        <tr><td>T5</td><td>Brenntid ved 10 °C</td><td>≥ 3 t på høy</td></tr>
-        <tr><td>T6</td><td>Kabeltrekk, bøying og fallprøve</td><td>Ingen skade, T1 bestås etterpå</td></tr>
-        <tr><td>T7</td><td>Lux-måling på 1 m og 5 m</td><td>≥ 80 kcd</td></tr>
-        <tr><td>T8–T9</td><td>Basseng, deretter sjø gradvis ned til maks 65 m, alltid med backup-lykt</td><td>Ingen lekkasje, betjening med hansker virker</td></tr>
-        <tr><td>T10</td><td>Side om side med en lånt referanselykt</td><td>Dokumentert</td></tr>
+        <tr><td>1</td><td>Trekkprøv begge kabelstøpene med 100 N</td><td>Ingen bevegelse eller skade</td></tr>
+        <tr><td>2</td><td>Tomt hode og tom kanister med tørkepapir inni, trinnvis til 10 bar</td><td>Papiret er tørt, ingen deformasjon</td></tr>
+        <tr><td>3</td><td>Benketest av elektronikken: strøm, sikringer, hvilestrøm, temperatur, lavspenning, PÅ/AV ved 3,0 og 4,2 V</td><td>Lyset dimmes med forvarsel og slukker ikke uventet</td></tr>
+        <tr><td>4</td><td>Ferdig hode med elektronikk, kanister uten celler, til 10 bar. Vei, åpne unionen, deretter lampetest fra lab-forsyning</td><td>Tørt, uendret vekt, lyset virker</td></tr>
       </tbody>
     </table></div>
+    <p>Først etter dette: basseng, deretter sjø gradvis ned til maks 65 m, alltid med kjøpt backup-lykt.</p>
   </section>
 
   <section id="apent">
     <h2>Åpne valg</h2>
     <ul>
-      <li>Konkret TIR-linse (bestemmer hodets diameter) og konkret 1S-driver for ca. 5 A.</li>
-      <li>Cellemodell og faktiske priser.</li>
-      <li>Restmateriale og mulighet for anodisering i verkstedet.</li>
-      <li>Testbeholder for 10–11 bar (NTNU eller egen, alltid testet med vann).</li>
-      <li>Punktsveising av cellene, eller ferdig 1S4P-pakke.</li>
+      <li>Cellemodell, union og faktiske priser.</li>
+      <li>Konkret 1S-driver med dokumentert nedregulering og lavspenningsvarsel.</li>
+      <li>Testbeholder for 10 bar (NTNU eller egen).</li>
+      <li>Hvem som punktsveiser cellene og hvem som kontrollerer designet.</li>
     </ul>
   </section>
 
@@ -264,6 +251,9 @@
     <div class="table-wrap"><table>
       <thead><tr><th>Dato</th><th>Rev</th><th>Endring</th></tr></thead>
       <tbody>
+        <tr><td>22.12.2026</td><td>A9</td><td>Nøklet bakdeksel og hylse, klemreserve for glasset, rettet byggetrinn, kortdeler og tester. 3D-modellen med Build it og Try it oppdatert.</td></tr>
+        <tr><td>22.12.2026</td><td>A8</td><td>Bryterkort tegnet, fjærbelastet LED-blokk, sikret avlastningsplugg og tetthetstest av ferdig hode.</td></tr>
+        <tr><td>22.12.2026</td><td>A7</td><td>Rettet kabelrør, polaritetsvern og sikringer etter gjennomgangen av A6.</td></tr>
         <tr><td>22.12.2026</td><td>A6 gjennomgang</td><td>Uavhengig sikkerhetssjekk: kritiske funn, A6 skal ikke bygges. Testtrykk presisert til ca. 10 bar.</td></tr>
         <tr><td>22.12.2026</td><td>A6</td><td>Datablad-mål for union og bunnkappe, limt lokkskive i stedet for boret topplokk, kobberbaner på sikringskortet.</td></tr>
         <tr><td>22.12.2026</td><td>A5</td><td>Kanister i PVC-trykkrør med union, for minst mulig maskinering.</td></tr>
