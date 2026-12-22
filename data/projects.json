@@ -338,9 +338,9 @@
     "current": true,
     "status": "Pågående · konseptfase, ikke trykktestet",
     "year": 2026,
-    "summary": "En kanisterlykt for dykking med batterikanister, kabel og lyktehode på hånden. Målet er å slå kommersielle kanisterlykter på lys, brenntid og service, til en materialkost på omtrent 1000 kr.",
+    "summary": "En kanisterlykt for dykking med batterikanister, kabel og lyktehode på hånden. Målet er å slå kommersielle kanisterlykter på lys, brenntid og service, for maks 800 kr inkl. mva.",
     "problem": "Kommersielle kanisterlykter koster fra ca. 550 til over 1600 USD og bruker forseglede, proprietære batteripakker. Målet er en åpen lykt med standard 21700-celler som studenter kan bygge og vedlikeholde selv.",
-    "solution": "Kanister i POM med fire 21700-celler i parallell, 2-leder kabel støpt i epoksy og et lite aluminiumshode med Luminus SST-40, TIR-linse og ferdig driver med temperaturregulering og varsel om lav spenning. Magnetisk hall-bryter uten akselgjennomføring. Driftsdybde 65 m, trykktestet til 100 m.",
+    "solution": "Rev A5: kanister av PVC-trykkrør med union og tre 21700-celler, støpt 2-leder kabel og et dreid aluminiumshode med Luminus SST-40, reflektor, ferdig driver og magnetisk hall-bryter. Modellert, ikke bygget eller trykktestet.",
     "skills": [
       "Trykkhus",
       "Varmeberegning",
@@ -372,14 +372,14 @@
     ],
     "gallery": [
       {
-        "src": "./assets/demos/dykkelykt/img/startdesign-snitt.png",
-        "alt": "Skjematisk snitt av dykkelykten: POM-kanister med fire celler og lokk, kabel og aluminiumshode med LED, linse og glass",
-        "caption": "Startdesign rev A0 (skjematisk)"
+        "src": "./assets/demos/dykkelykt/img/reva5-oversikt.png",
+        "alt": "3D-oversikt av dykkelykten: lyktehode med håndtak og kanister av PVC-rør",
+        "caption": "Rev A5, oversikt"
       },
       {
-        "src": "./assets/demos/dykkelykt/img/reva0-3d-snitt.png",
-        "alt": "Halvsnitt av 3D-modellen: kanister med fire celler og lokk, og aluminiumshode med glass, linse, LED og driver",
-        "caption": "3D-startmodell rev A0 (halvsnitt)"
+        "src": "./assets/demos/dykkelykt/img/reva5-snitt.png",
+        "alt": "Snitt av PVC-kanisteren med celler, union og avlastningsplugg",
+        "caption": "Rev A5, snitt av kanisteren"
       }
     ],
     "files": [],
@@ -390,8 +390,8 @@
         "primary": true
       },
       {
-        "label": "3D-modeller rev A0 (STEP, GLB og CadQuery-skript)",
-        "url": "./assets/demos/dykkelykt/dykkelykt-reva0-3d.zip"
+        "label": "3D-filer rev A5 (STL og STEP)",
+        "url": "./assets/demos/dykkelykt/dykkelykt-reva5-3d.zip"
       }
     ],
     "embeds": [],

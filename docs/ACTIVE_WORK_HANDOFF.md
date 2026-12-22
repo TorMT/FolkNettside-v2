@@ -318,3 +318,7 @@ New ongoing project `sta-plate` (`current: true`) in `data/projects.json`. Stati
 ## Dykkekart: Stavanger Dykkerklubbs kart — 2026-12-22
 
 136 new Norwegian sites (LC IDs) in `data/diving/norway-supplement.geojson` from https://stavangerdykk.no/kart/, deduplicated against the existing catalog. Branch `data/stavanger-kart`. Not checked on site; see `data/diving/norway-supplement-notes.md`.
+
+## Dykkelykt rev A5 page update — 2026-12-22
+
+Branch `dykkelykt-rev-a5`: dive light page, project card, rev A5 images and STL/STEP zip. Design is modelled only, not built or pressure-tested; open weaknesses are listed on the page.
