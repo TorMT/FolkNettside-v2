@@ -340,7 +340,7 @@
     "year": 2026,
     "summary": "En kanisterlykt for dykking med batterikanister, kabel og lyktehode på hånden. Målet er å slå kommersielle kanisterlykter på lys, brenntid og service, for maks 800 kr inkl. mva.",
     "problem": "Kommersielle kanisterlykter koster fra ca. 550 til over 1600 USD og bruker forseglede, proprietære batteripakker. Målet er en åpen lykt med standard 21700-celler som studenter kan bygge og vedlikeholde selv.",
-    "solution": "Rev A5: kanister av PVC-trykkrør med union og tre 21700-celler, støpt 2-leder kabel og et dreid aluminiumshode med Luminus SST-40, reflektor, ferdig driver og magnetisk hall-bryter. Modellert, ikke bygget eller trykktestet.",
+    "solution": "Rev A6: kanister av PVC-trykkrør med union og tre 21700-celler, støpt 2-leder kabel og et dreid aluminiumshode med Luminus SST-40, reflektor, ferdig driver og magnetisk hall-bryter. Modellert, ikke bygget eller trykktestet.",
     "skills": [
       "Trykkhus",
       "Varmeberegning",
@@ -353,6 +353,7 @@
       "CadQuery"
     ],
     "materials": [
+      "PVC-U",
       "POM-C",
       "Aluminium 6061",
       "Borosilikatglass",
@@ -367,19 +368,19 @@
     "results": [
       "Kravspesifikasjon rev 3 og startdesign rev A0 klare.",
       "Enkle 3D-startmodeller: 23 deler uten overlapp, som STEP for Fusion og GLB.",
-      "Anslått materialkost ca. 1040 kr.",
+      "Siste materialanslag ca. 785 kr uten frakt (rev A3); PVC-delene i senere revisjoner er ikke priset.",
       "Funn: en POM-kanister med samme vegg som aluminium knekker; 6 mm vegg gir sikkerhetsfaktor ca. 6,5."
     ],
     "gallery": [
       {
-        "src": "./assets/demos/dykkelykt/img/reva5-oversikt.png",
+        "src": "./assets/demos/dykkelykt/img/reva6-oversikt.png",
         "alt": "3D-oversikt av dykkelykten: lyktehode med håndtak og kanister av PVC-rør",
-        "caption": "Rev A5, oversikt"
+        "caption": "Rev A6, oversikt"
       },
       {
-        "src": "./assets/demos/dykkelykt/img/reva5-snitt.png",
+        "src": "./assets/demos/dykkelykt/img/reva6-snitt.png",
         "alt": "Snitt av PVC-kanisteren med celler, union og avlastningsplugg",
-        "caption": "Rev A5, snitt av kanisteren"
+        "caption": "Rev A6, snitt av kanisteren"
       }
     ],
     "files": [],
@@ -394,8 +395,8 @@
         "url": "./assets/builds/index.html?modell=dykkelykt"
       },
       {
-        "label": "3D-filer rev A5 (STL og STEP)",
-        "url": "./assets/demos/dykkelykt/dykkelykt-reva5-3d.zip"
+        "label": "3D-filer rev A6 (STL, STEP og Gerber)",
+        "url": "./assets/demos/dykkelykt/dykkelykt-reva6-3d.zip"
       }
     ],
     "embeds": [],

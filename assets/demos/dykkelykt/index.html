@@ -71,7 +71,7 @@
     <ul>
       <li><a href="#mal">Mål</a></li>
       <li><a href="#bygg">Bygg og prøv</a></li>
-      <li><a href="#a5">Rev A5</a></li>
+      <li><a href="#a6">Rev A6</a></li>
       <li><a href="#design">Startdesign</a></li>
       <li><a href="#beregninger">Beregninger</a></li>
       <li><a href="#sikkerhet">Sikkerhet</a></li>
@@ -110,18 +110,19 @@
 
   <section id="bygg">
     <h2>Bygg og prøv</h2>
-    <p>Se hvordan delene lages og settes sammen, og slå på lykten selv. Dette er den nyeste modellen, som kan være nyere enn rev A5 under.</p>
+    <p>Se hvordan delene lages og settes sammen, og slå på lykten selv. Les varselet under <a href="#a6">Rev A6</a> før du bygger noe.</p>
     <iframe class="build" src="../../builds/index.html?modell=dykkelykt&amp;innebygd=1" title="Interaktiv 3D-modell av dykkelykten med byggesteg" loading="lazy"></iframe>
     <p><a href="../../builds/index.html?modell=dykkelykt">Åpne i full størrelse</a></p>
   </section>
 
-  <section id="a5">
-    <h2>Gjeldende design: rev A5 (PVC-trykkrør)</h2>
-    <p>Kanisteren bygges av rørdeler for å slippe dreiing. Alt under er modellert, <strong>ikke bygget eller testet</strong>.</p>
+  <section id="a6">
+    <h2>Gjeldende design: rev A6 (PVC-trykkrør)</h2>
+    <p>Kanisteren bygges av rørdeler for å slippe dreiing. Rev A6 bruker datablad-mål for union og bunnkappe. Alt under er modellert, <strong>ikke bygget eller testet</strong>.</p>
+    <p class="warn"><strong>Kritisk før bygging:</strong> unionen har bare én O-ring (kravet er to), den innlimte lokkskiven er eneste tetning i sin skjøt og er utestet, og det er ikke kontrollert at sikringene klarer å bryte en kortslutning fra Li-ion-cellene.</p>
     <div class="table-wrap"><table>
       <thead><tr><th>Enhet</th><th>Utforming</th></tr></thead>
       <tbody>
-        <tr><td>Kanister</td><td>PVC-U trykkrør 63 × 4,7 mm PN16 (kapp på 80 og 68 mm), to endekapper og en union som lokk. To hull og en limt forsterkningsskive i toppkappen. Ca. 176 mm høy uten kabel.</td></tr>
+        <tr><td>Kanister</td><td>PVC-U trykkrør 63 × 4,7 mm PN16 (140 mm), bunnkappe (Ø 74 × 56) og union (Ø 100). Lokket er en flat PVC-skive 63 × 20 mm limt inn i unionen, med kabelrør og avlastningsplugg.</td></tr>
         <tr><td>Batteri</td><td>3 × 21700 i parallell (1S3P), sikringskort med én sikring per celle og hovedsikring, vernekort.</td></tr>
         <tr><td>Hode</td><td>Dreid aluminium med glatt reflektor, SST-40, 50 × 10 mm herdet seglass, ferdig driver og hall-bryter med låsepinne.</td></tr>
         <tr><td>Kabel</td><td>Støpt i polyuretan med primer og skrudd klemme i begge ender.</td></tr>
@@ -129,25 +130,39 @@
       </tbody>
     </table></div>
     <figure>
-      <img src="img/reva5-oversikt.png" alt="3D-oversikt: lyktehode med Goodman-håndtak og støtring, og stående PVC-kanister med union og beltefeste" width="1280" height="960" loading="lazy">
-      <figcaption>Oversikt rev A5.</figcaption>
+      <img src="img/reva6-oversikt.png" alt="3D-oversikt: lyktehode med Goodman-håndtak og stående PVC-kanister med union og beltefeste" width="1280" height="960" loading="lazy">
+      <figcaption>Oversikt rev A6.</figcaption>
     </figure>
     <figure>
-      <img src="img/reva5-snitt.png" alt="Snitt av PVC-kanisteren med celler nederst, union med O-ring og avlastningsplugg i toppkappen" width="1280" height="960" loading="lazy">
+      <img src="img/reva6-snitt.png" alt="Snitt av PVC-kanisteren med celler nederst, union med O-ring og avlastningsplugg i lokkskiven" width="1280" height="960" loading="lazy">
       <figcaption>Snitt gjennom kanisteren ved avlastningspluggen.</figcaption>
     </figure>
-    <p><a href="dykkelykt-reva5-3d.zip" download>Last ned filene for rev A5 (STL, STEP og les-meg)</a>. Bare rørdimensjonen er hentet fra datablad. Mål kapper og union før noe kappes eller printes.</p>
+    <figure>
+      <img src="img/reva6-sikringskort.png" alt="Kobberbanene på det tosidige sikringskortet" loading="lazy">
+      <figcaption>Sikringskort. Loddeputer og klipsplassering er antatt; mål delene før etsing.</figcaption>
+    </figure>
+    <p><a href="dykkelykt-reva6-3d.zip" download>Last ned filene for rev A6 (STL, STEP, Gerber og les-meg)</a>. Muffedybde, boring, O-ringspor og skulder i unionen er antatt. Mål delene før noe kappes eller printes.</p>
+    <h3>Frontglass (herdet borosilikat 50 × 10, støtteradius 24,4 mm <span class="ass">antatt</span>, 160 MPa fra datablad)</h3>
+    <span class="eq">Innspent: σ = 3p a² / 4t² &nbsp;|&nbsp; Fritt opplagt: σ = 3(3+ν) p a² / 8t²</span>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Dyp</th><th>Innspent</th><th>Fritt opplagt</th></tr></thead>
+      <tbody>
+        <tr><td>65 m</td><td>2,9 MPa (faktor 55)</td><td>4,7 MPa (faktor 34)</td></tr>
+        <tr><td>100 m</td><td>4,5 MPa (faktor 36)</td><td>7,2 MPa (faktor 22)</td></tr>
+      </tbody>
+    </table></div>
+    <p>Riper, slag og skjevt sete er ikke med. Glasset må trykktestes.</p>
     <h3>Rørknekking (E ≈ 3 GPa, ν ≈ 0,4 <span class="ass">antatt</span>)</h3>
     <span class="eq">p<sub>cr</sub> = 2E/(1 − ν²) · (t/D<sub>m</sub>)³ = (6000 MPa / 0,84) · (4,7/58,3)³ ≈ 3,7 MPa &nbsp;→ ca. 3,4 × 11 bar</span>
     <h3>Åpne svakheter</h3>
     <ul>
-      <li>Unionen har bare én O-ring (kravet er to) og er laget for trykk innenfra. Ikke prøvd utenfra.</li>
-      <li>Toppkappen med to hull er trolig svakeste punkt. Forsterkningen er ikke regnet nøyaktig.</li>
+      <li>Unionen har bare én O-ring og er laget for trykk innenfra. Ikke prøvd utenfra.</li>
+      <li>Heft og kryp i limfugen mellom lokkskive og union er ikke testet.</li>
       <li>Kryp i PVC, heften mellom PU-støp og PVC og tetningen for avlastningspluggen er ikke testet.</li>
-      <li>Vernekortet oppgis til 3,5–8 A mot 5 A last, og driverens nedregulering i luft er ikke testet. Ikke kjør på høy ute av vann.</li>
-      <li>Kobberbanene på sikringskortet er ikke tegnet.</li>
+      <li>Vernekortets strømgrense og driverens nedregulering i luft er ikke testet. Ikke kjør på høy ute av vann.</li>
+      <li>Sikringenes bryteevne er ikke kontrollert.</li>
     </ul>
-    <p>Første test: tom kanister med tørkepapir inni, uten batteri, trinnvis til 16,5 bar i vannfylt trykktank. Aldri med luft.</p>
+    <p>Første test: tom kanister og tomt hode med tørkepapir inni, uten batteri, trinnvis til 16,5 bar i vannfylt trykktank. Aldri med luft.</p>
   </section>
 
   <section id="design">
@@ -175,7 +190,7 @@
   </section>
 
   <section id="beregninger">
-    <h2>Beregninger</h2>
+    <h2>Beregninger (startdesign rev A0)</h2>
     <p>Dimensjonerende trykk er testtrykket ved 100 m:</p>
     <span class="eq">p = ρ g h = 1025 · 9,81 · 100 ≈ 1,0 MPa ≈ 10 bar &nbsp;(driftsdybde 65 m ≈ 6,5 bar, forhold ≈ 1,55)</span>
     <h3>Kanister (POM, E ≈ 3 GPa, ν ≈ 0,35 <span class="ass">antatt</span>)</h3>
@@ -195,11 +210,12 @@
 
   <section id="sikkerhet">
     <h2>Sikkerhet og kritiske feilmoder</h2>
+    <p>Tabellen viser tiltakene som kreves. Rev A6 oppfyller ikke alle ennå, se <a href="#a6">åpne svakheter</a>.</p>
     <div class="table-wrap"><table>
       <thead><tr><th>Feilmode</th><th>Tiltak</th></tr></thead>
       <tbody>
         <tr><td>Mørke uten forvarsel</td><td>Driver med varsel om lav spenning og temperaturregulering som ikke slukker lyset; backup-lykt alltid med</td></tr>
-        <tr><td>Lekkasje til batteriet eller langs kabelen</td><td>To O-ringer på lokket, støpte gjennomføringer med hver leder tettet, trykktest før bruk</td></tr>
+        <tr><td>Lekkasje til batteriet eller langs kabelen</td><td>Krav: to O-ringer på tetninger som åpnes (rev A6 har én), støpte gjennomføringer med hver leder tettet, trykktest før bruk</td></tr>
         <tr><td>Termisk løp i celle</td><td>1S-vernekort, sikring 10 A, polaritetskodet holder, trykkavlastningsplugg, lading bare utenfor kanisteren</td></tr>
         <tr><td>Overoppheting i luft</td><td>Massiv aluminiumshylle bak LED-en og temperaturregulering i driveren</td></tr>
         <tr><td>Kollaps av glass eller hus</td><td>Dimensjonert mot 10 bar med sikkerhetsfaktor, trykktestet med papir inni</td></tr>
@@ -247,6 +263,7 @@
     <div class="table-wrap"><table>
       <thead><tr><th>Dato</th><th>Rev</th><th>Endring</th></tr></thead>
       <tbody>
+        <tr><td>22.12.2026</td><td>A6</td><td>Datablad-mål for union og bunnkappe, limt lokkskive i stedet for boret topplokk, kobberbaner på sikringskortet.</td></tr>
         <tr><td>22.12.2026</td><td>A5</td><td>Kanister i PVC-trykkrør med union, for minst mulig maskinering.</td></tr>
         <tr><td>22.12.2026</td><td>A4</td><td>Endringer etter sikkerhetsgjennomgang: sikring per celle, fastholdt pakke, kabelklemmer, åpen støtring, bryterlås.</td></tr>
         <tr><td>22.12.2026</td><td>A3</td><td>Tre celler (ca. 2,9 t godtatt).</td></tr>
