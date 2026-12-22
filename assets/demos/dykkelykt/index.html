@@ -46,6 +46,8 @@
   figure { margin: 16px 0 }
   figure img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #f4f6f9 }
   figcaption { font-size: .88rem; color: var(--muted); margin-top: 6px }
+  .build { display: block; width: 100%; height: min(900px, 130vh); border: 1px solid var(--line); border-radius: 12px; background: var(--bg) }
+  @media (min-width: 900px) { .build { height: 720px } }
   .ass { color: var(--muted); font-style: italic }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
 </style>
@@ -68,6 +70,7 @@
   <nav class="sections" aria-label="Seksjoner">
     <ul>
       <li><a href="#mal">Mål</a></li>
+      <li><a href="#bygg">Bygg og prøv</a></li>
       <li><a href="#a5">Rev A5</a></li>
       <li><a href="#design">Startdesign</a></li>
       <li><a href="#beregninger">Beregninger</a></li>
@@ -103,6 +106,13 @@
       </tbody>
     </table></div>
     <p>Bevisste kompromisser i rev A: driftsdybde 65 m (kommersielle lykter tåler typisk ca. 150 m), ingen våt-koblbar kabel og en ferdigkjøpt driver.</p>
+  </section>
+
+  <section id="bygg">
+    <h2>Bygg og prøv</h2>
+    <p>Se hvordan delene lages og settes sammen, og slå på lykten selv. Dette er den nyeste modellen, som kan være nyere enn rev A5 under.</p>
+    <iframe class="build" src="../../builds/index.html?modell=dykkelykt&amp;innebygd=1" title="Interaktiv 3D-modell av dykkelykten med byggesteg" loading="lazy"></iframe>
+    <p><a href="../../builds/index.html?modell=dykkelykt">Åpne i full størrelse</a></p>
   </section>
 
   <section id="a5">

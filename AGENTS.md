@@ -71,6 +71,11 @@ and [docs/NTNU_FOLK_HOSTING.md](docs/NTNU_FOLK_HOSTING.md) first.
    upload anything to NTNU production, change redirects, replace old files
    or retire V1 without the owner's explicit deployment approval.
 
+## Claude 3D Builds
+
+To move the Build it and Try it tabs of a Claude 3D design to this site, follow
+[docs/CLAUDE_3D_BUILDS.md](docs/CLAUDE_3D_BUILDS.md).
+
 ## Engineering constraints
 
 - Keep static V2 preview functional without NTNU or PHP. The public

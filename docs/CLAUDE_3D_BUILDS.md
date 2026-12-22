@@ -1,0 +1,42 @@
+# Fra Claude til nettsiden: Build it og Try it
+
+3D-modeller laget i Claudes «3D Builds» kan ha to interaktive faner: **Build it** (deler og montering steg for steg) og **Try it** (prøv modellen). Denne importen flytter begge til nettsiden.
+
+Si dette til Claude: «Legg over Build it og Try it for *modell* til nettsiden.»
+
+## Oppskrift for Claude
+
+1. Finn designet med `list_artifacts` og hent fillisten med `list_files`. Noter `version`.
+2. Hent med `read_file` og `paths` inn i `<root>`, på de samme stiene:
+   - alt under `project/` unntatt `*.mesh.txt`, `*.result.txt` og `*.stress.txt`
+   - `artifact-type/cli.mjs`, `artifact-type/kernel/cad.mjs`, `kernel/piece-1.txt` til `piece-3.txt`. Ta også `piece-4.txt` hvis designet har en STEP-fil eller mesh, og `piece-5.txt` hvis verktøyet ber om den.
+   - Filene lagres med tilfeldige navn. Koble dem til riktig sti med **sha256** fra fillisten, aldri etter rekkefølge, og sjekk `cli.mjs` mot samme liste før den kjøres.
+3. Mangler Build it eller Try it, lag fanen i designet først (`node cli.mjs --help tabs` og `--help try`). Ikke overskriv en fane som finnes. Er designet i bruk i en annen chat, legg fanen i `assets/builds/<slug>/build_it.tab.txt` i stedet. Den brukes bare så lenge designet mangler en slik fane.
+4. `npm install --no-save --no-package-lock meshoptimizer`, så:
+
+   ```
+   node scripts/import_3d_build.mjs --root <root> --slug <slug> --title "<tittel>" --source-version <version>
+   ```
+
+   Importen stopper hvis Claudes egen monteringssjekk melder `PROBLEM`. Rett steget, ikke sjekken.
+5. Åpne `assets/builds/index.html?modell=<slug>` og se gjennom alle stegene, også på 320 px og 390 px.
+6. Lenk til siden fra `data/projects.json` (`links`) og kjør `npm test`. Åpne en PR.
+
+Kjør samme kommando på nytt når designet endres. Resultatet overskrives, og adressen er den samme.
+
+## Hva som blir med
+
+| Fane | Med | Ikke med |
+| --- | --- | --- |
+| Build it | før-steg, produksjon (dreiing, saging, printing, overflate), montering, retning, skruing, liming, formler, kjøpe- og verktøyliste, delliste | måltegninger, maler, sying, loddeanimasjon |
+| Try it | knapper, glidere, ledd, `carry`, `drive`, `push` på en del, `change`, kamera, enkle former, lamper med retning, elektronikk med `touch`, `track` og `joint` | fysikk (fall, kontakt, væske, luft), ferdige gjenstander som krus og epler, personer, lyd, måleravlesninger, rom |
+
+Importen skriver hva som ikke ble med, og siden viser det til leseren. Det som er fysikksimulert i Claude, blir spilt av uten fysikk her.
+
+## Filer
+
+- `scripts/import_3d_build.mjs`: importen.
+- `src/builds/`: spilleren. Formler leses av en egen parser, ikke `eval`.
+- `assets/builds/<slug>/`: `build.json` og `model.glb` per modell.
+
+Ikke legg filer fra `artifact-type/` i repoet. De er Anthropics, og spilleren trenger dem ikke. Alt i `build.json` er offentlig.

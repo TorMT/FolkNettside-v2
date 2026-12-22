@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bygg og prøv</title>
+<meta name="description" content="Interaktive 3D-modeller: se hvordan delene settes sammen steg for steg, og prøv modellen selv.">
+<link rel="stylesheet" href="builds.css">
+</head>
+<body>
+<main class="shell">
+  <header class="head">
+    <a id="back" href="../../#/projects">← Til prosjektene</a>
+    <h1 id="title">Bygg og prøv</h1>
+  </header>
+  <div class="tabs" role="tablist" aria-label="Visning" hidden>
+    <button role="tab" id="tab-build" aria-controls="panel-build">Build it</button>
+    <button role="tab" id="tab-try" aria-controls="panel-try">Try it</button>
+  </div>
+  <div class="work">
+    <div class="stage" id="stage"><p id="message" role="status">Laster 3D-modellen …</p></div>
+    <div class="side">
+      <section id="panel-build" role="tabpanel" aria-labelledby="tab-build" hidden>
+        <p class="phase" id="phase"></p>
+        <div aria-live="polite"><h2 id="step-title"></h2><p id="step-note"></p></div>
+        <input id="step-range" type="range" min="1" step="1" aria-label="Velg steg">
+        <div class="row">
+          <button id="previous" aria-label="Forrige steg">←</button>
+          <button id="play" class="main"></button>
+          <button id="replay">Se på nytt</button>
+          <button id="next" aria-label="Neste steg">→</button>
+        </div>
+        <details><summary>Deler</summary><div id="parts"></div></details>
+        <details id="buy-box"><summary>Kjøp i tillegg</summary><ul id="buy"></ul></details>
+        <details id="tools-box"><summary>Verktøy</summary><ul id="tools"></ul></details>
+      </section>
+      <section id="panel-try" role="tabpanel" aria-labelledby="tab-try" hidden>
+        <label class="scene-pick" for="scene">Scene <select id="scene"></select></label>
+        <div class="stack" id="buttons"></div>
+        <div id="sliders"></div>
+        <button id="restart">Start på nytt</button>
+      </section>
+      <p class="fine" id="fine"></p>
+    </div>
+  </div>
+</main>
+<script type="module" src="builds.js"></script>
+</body>
+</html>

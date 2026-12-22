@@ -390,6 +390,10 @@
         "primary": true
       },
       {
+        "label": "Bygg og prøv lykten i 3D",
+        "url": "./assets/builds/index.html?modell=dykkelykt"
+      },
+      {
         "label": "3D-filer rev A5 (STL og STEP)",
         "url": "./assets/demos/dykkelykt/dykkelykt-reva5-3d.zip"
       }

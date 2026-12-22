@@ -23,9 +23,11 @@ function portfolioLink(value){
       url.href:"";
   }catch{return ""}
 }
-/** A checked-in demo page or download in this repository (no query, fragment or parent paths). */
+/** The Build it / Try it page for a model imported from Claude (docs/CLAUDE_3D_BUILDS.md). */
+const LOCAL_BUILD_PAGE=/^\.\/assets\/builds\/index\.html\?modell=[a-z0-9][a-z0-9-]*$/;
+/** A checked-in demo page, build page or download in this repository (no other query, fragment or parent paths). */
 export function projectLocalFileURL(value){
-  return typeof value==="string"&&LOCAL_DEMO_FILE.test(value)?value:"";
+  return typeof value==="string"&&(LOCAL_DEMO_FILE.test(value)||LOCAL_BUILD_PAGE.test(value))?value:"";
 }
 /** In-site route that opens a checked-in example model in the CAD workbench. */
 export function projectModelRoute(value){
