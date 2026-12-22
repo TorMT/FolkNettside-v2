@@ -17,8 +17,28 @@
       draw(c.ox + x, c.oy + y, i);
     }
   }
+  // Team Dragvolls base: jo lenger ned, jo mørkere og rødere. Løse ark svever og stearinlyset flakker.
+  function dragvollBase(ctx, c, m, t, floor) {
+    ctx.fillStyle = `rgba(30,8,48,${.1 + floor * .045})`; ctx.fillRect(c.ox, c.oy, c.rw, c.rh);
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 7; i++) { const x = c.ox + hash(i + floor) * c.rw, y = c.oy + hash(i + floor + 11) * c.rh; glow(ctx, x, y, 54 + Math.sin(t * 11 + i * 3) * 5, floor > 3 ? '248,113,113' : '192,132,252', .12 + .05 * Math.sin(t * 7 + i)); }
+    drift(ctx, c, 10 + floor * 3, t, 5, -11, (x, y, i) => { ctx.save(); ctx.translate(x, y); ctx.rotate(t * .5 + i); ctx.fillStyle = 'rgba(233,213,255,.22)'; ctx.fillRect(-4, -5, 8, 10); ctx.restore(); });
+  }
   let dark = null;
   const LIFE = {
+    // ---------- Sluttspillet ----------
+    base1(ctx, c, m, t) { dragvollBase(ctx, c, m, t, 1); }, base2(ctx, c, m, t) { dragvollBase(ctx, c, m, t, 2); }, base3(ctx, c, m, t) { dragvollBase(ctx, c, m, t, 3); },
+    base4(ctx, c, m, t) { dragvollBase(ctx, c, m, t, 4); }, base5(ctx, c, m, t) { dragvollBase(ctx, c, m, t, 5); }, bibkrypt(ctx, c, m, t) { dragvollBase(ctx, c, m, t, 1); },
+    hovedbygningen(ctx, c, m, t) {   // skrå solstriper fra vinduene og gullstøv
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 5; i++) { const x = c.ox + (i + .3) * c.rw / 5, a = 0.05 + 0.025 * Math.sin(t * .6 + i * 1.9); ctx.fillStyle = `rgba(253,230,138,${a})`;
+        ctx.beginPath(); ctx.moveTo(x, c.oy); ctx.lineTo(x + 44, c.oy); ctx.lineTo(x - 80, c.oy + c.rh); ctx.lineTo(x - 140, c.oy + c.rh); ctx.fill(); }
+      drift(ctx, c, 40, t, 3, -5, (x, y, i) => { ctx.fillStyle = `rgba(254,240,138,${.25 + .35 * Math.abs(Math.sin(t + i))})`; ctx.fillRect(x, y, 2, 2); });
+    },
+    sluppen(ctx, c, m, t) {   // eksamensark som daler ned, og kaldt lysrør som blinker
+      drift(ctx, c, 18, t, 7, 22, (x, y, i) => { ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(t * 1.3 + i) * .7); ctx.fillStyle = 'rgba(248,250,252,.55)'; ctx.fillRect(-6, -8, 12, 16); ctx.fillStyle = 'rgba(71,85,105,.6)'; for (let k = -5; k < 6; k += 3) ctx.fillRect(-4, k, 8, 1); ctx.restore(); });
+      if (hash(Math.floor(t * 9)) > .93) { ctx.fillStyle = 'rgba(226,232,240,.07)'; ctx.fillRect(c.ox, c.oy, c.rw, c.rh); }
+    },
     havbasseng(ctx, c, m, t) {   // lysnett i vannet, bobler og glitring i isen
       ctx.globalCompositeOperation = 'lighter'; ctx.lineWidth = 2;
       for (let k = 0; k < 9; k++) {
