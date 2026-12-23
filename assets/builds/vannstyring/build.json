@@ -1,12 +1,11 @@
 {
  "v": 1,
  "slug": "vannstyring",
- "project": "vanningsanlegg",
  "title": "Vannstyring – Sandalen Gård",
- "imported": "2026-12-22",
- "sourceVersion": "1797960247-488a",
+ "imported": "2026-12-23",
+ "sourceVersion": "1798068786-5453",
  "up": "z",
- "model": "model.glb?v=97d8eb94f7",
+ "model": "model.glb?v=99123c522f",
  "bodies": [
   {
    "name": "room",
@@ -196,7 +195,7 @@
    "material": "360 brass",
    "made": null,
    "bought": true,
-   "designation": "Kuleventil DN32 (1 1/4 tommer) messing, fullt løp, ISO 5211-topp. Ca. 400-700 kr (estimat), Ahlsell/Brødrene Dahl. Ofte solgt sammen med aktuatoren",
+   "designation": "Kuleventil DN32, Rp 1 1/4 innvendig begge ender (BSP, ISO 7-1), messing, fullt løp, ISO 5211-topp F03/F05. Ca. 400-700 kr (estimat), Ahlsell/Brødrene Dahl. Ofte solgt sammen med aktuatoren",
    "bounds": [
     -33,
     -172,
@@ -214,7 +213,7 @@
    "material": "360 brass",
    "made": null,
    "bought": true,
-   "designation": "Kuleventil DN32 (1 1/4 tommer) messing, fullt løp, ISO 5211-topp. Ca. 400-700 kr (estimat), Ahlsell/Brødrene Dahl. Ofte solgt sammen med aktuatoren",
+   "designation": "Kuleventil DN32, Rp 1 1/4 innvendig begge ender (BSP, ISO 7-1), messing, fullt løp, ISO 5211-topp F03/F05. Ca. 400-700 kr (estimat), Ahlsell/Brødrene Dahl. Ofte solgt sammen med aktuatoren",
    "bounds": [
     132,
     -172,
@@ -232,7 +231,7 @@
    "material": "360 brass",
    "made": null,
    "bought": true,
-   "designation": "Kuleventil DN32 (1 1/4 tommer) messing, fullt løp, ISO 5211-topp. Ca. 400-700 kr (estimat), Ahlsell/Brødrene Dahl. Ofte solgt sammen med aktuatoren",
+   "designation": "Kuleventil DN32, Rp 1 1/4 innvendig begge ender (BSP, ISO 7-1), messing, fullt løp, ISO 5211-topp F03/F05. Ca. 400-700 kr (estimat), Ahlsell/Brødrene Dahl. Ofte solgt sammen med aktuatoren",
    "bounds": [
     297,
     -172,
@@ -1197,7 +1196,7 @@
      "point": [
       1319.99897,
       -185.00685,
-      -2e-05
+      -0.00002
      ],
      "turn": 1,
      "slide": 0
@@ -1211,7 +1210,7 @@
      "point": [
       1319.99993,
       -185.00144,
-      7e-05
+      0.00007
      ],
      "turn": 1,
      "slide": 0
@@ -1224,8 +1223,8 @@
   "about": "Kjøp, monter og koble opp vannstyringen",
   "before": [
    {
-    "title": "Mål rør og gjenger før du bestiller",
-    "note": "Modellen antar kobberrør 35 mm, PE-rør 40 mm og 1 1/4 tommer gjenger på unionen over og nippelen under dagens ventiler. Mål med skyvelære og les av gjengene på den gamle ventilen. Motorventilen bestilles med samme gjenge, så den passer rett inn der den gamle satt."
+    "title": "Rev A: antatte rør- og gjengemål",
+    "note": "Rev A er tentativt ferdig og bygger på disse antatte målene: kobberrør Cu 35 mm, PE-rør 40 mm og 1 1/4 tommer BSP-gjenger (utvendig R, innvendig Rp, ISO 7-1 / ISO 228) på unionen over og nippelen under dagens ventiler. Motorventilen bestilles derfor med Rp 1 1/4 innvendig i begge ender. Antatt, kontroller ved montering: før dere løsner den første unionen, sjekk at den gamle ventilen har samme gjenge og at Cu 35 og PE 40 stemmer."
    },
    {
     "title": "Få ventil- og aktuatordata skriftlig",
@@ -2032,6 +2031,14 @@
   },
   "let": {},
   "lights": {},
+  "taps": {},
+  "joints": {
+   "lid_hinge": {
+    "start": 0
+   }
+  },
+  "design": {},
+  "floor": 0,
   "electronics": null,
   "props": {
    "lamp1": {
@@ -2076,7 +2083,8 @@
       ],
       "d": 26,
       "color": "#7cc4ec",
-      "finish": "gloss"
+      "finish": "gloss",
+      "flow": 600
      }
     ]
    },
@@ -2122,7 +2130,8 @@
       ],
       "d": 26,
       "color": "#7cc4ec",
-      "finish": "gloss"
+      "finish": "gloss",
+      "flow": 600
      }
     ]
    },
@@ -2168,7 +2177,8 @@
       ],
       "d": 26,
       "color": "#7cc4ec",
-      "finish": "gloss"
+      "finish": "gloss",
+      "flow": 600
      }
     ]
    },
@@ -2317,7 +2327,8 @@
       ],
       "d": 26,
       "color": "#7cc4ec",
-      "finish": "gloss"
+      "finish": "gloss",
+      "flow": 600
      }
     ]
    }
@@ -2328,6 +2339,8 @@
     "title": "Åpne en linje",
     "let": {},
     "lights": {},
+    "taps": {},
+    "joints": {},
     "electronics": null,
     "props": {},
     "sliders": [],
@@ -2503,6 +2516,8 @@
     },
     "let": {},
     "lights": {},
+    "taps": {},
+    "joints": {},
     "electronics": null,
     "props": {},
     "sliders": [],
