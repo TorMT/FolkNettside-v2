@@ -354,3 +354,7 @@ Branch `feat/nattoptikk-prosjekt`: new project `nattoptikk` (modular thermal + N
 ## Nattoptikk fusion binocular tab — 2026-12-23
 
 Branch `feat/nattoptikk-fusjon`: third model tab *Fusjon* on project `nattoptikk`, with Build it / Try it imported from 3D Builds design `nattoptikk-fusjon` (version 1798016742-5d21): both units on a printed fusion bridge, Wi-Fi image fusion described in Build it, prices incl. 25 % MVA. Modelled only; fusion software and Wi-Fi latency untested on hardware.
+
+## Nattoptikk thermal rangefinder clip-on — 2026-12-23
+
+Branch `feat/nattoptikk-lrf`: `nattoptikk-termisk` re-imported from 3D Builds version 1798017484-2f32 (rangefinder clip-on in the top shoe, "Mål avstand" Try it scene); web Try it override updated without the hunter figure; project text/prices updated. Rangefinder module size is a typical guess, not from a datasheet; the fusion model still uses the thermal unit without the rangefinder.

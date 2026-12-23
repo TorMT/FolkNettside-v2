@@ -673,7 +673,7 @@
     "coverAlt": "Modulær nattoptikk-monokular med grafittkropp, oliven termisk pod foran og oransje okular bak",
     "modelTabs": true,
     "modelGroupText": {
-      "Termisk": "Ser varme. Fungerer i totalt mørke og gjennom lett vegetasjon, men gir lav oppløsning. Eksakte deler: ca. 4 100 kr, sparevariant ca. 3 500 kr.",
+      "Termisk": "Ser varme. Fungerer i totalt mørke og gjennom lett vegetasjon, men gir lav oppløsning. Valgfri avstandsmåler som clip-on i toppskoen (905 nm, Class 1, ca. 2 300–2 400 kr inkl. 25 % mva). Eksakte deler: ca. 4 100 kr, ca. 6 450 kr med avstandsmåler; sparevariant ca. 3 500 kr.",
       "NVG": "Lavlyskamera med IR-lys. Gir skarpere bilde enn termisk, men trenger litt lys eller IR. Se aldri inn i IR-lampen. Eksakte deler: ca. 2 300 kr, sparevariant ca. 1 700 kr.",
       "Fusjon": "Termisk og NVG låst sammen på en printet fusjonsbro. Den termiske enheten sender bildet over Wi-Fi til NVG-enheten, som legger varmeflekkene oppå lavlysbildet og sender det samlede bildet tilbake til begge okularene. Hele systemet med 25 % mva: ca. 6 600 kr, sparevariant ca. 5 400 kr."
     },
@@ -683,10 +683,10 @@
         "group": "Termisk",
         "image": "./assets/demos/nattoptikk/img/termisk.jpg",
         "alt": "Termisk monokular med vribajonett-pod, okular med solhette og sidebro",
-        "text": "Kjerne med termisk pod (256×192, 9 mm linse) og binokularbro.",
+        "text": "Kjerne med termisk pod (256×192, 9 mm linse), valgfri avstandsmåler-clip-on og binokularbro.",
         "facts": [
           "Oppdage / kjenne igjen / identifisere: ca. 285 / 70 / 44 m (anslag)",
-          "Pris: ca. 4 100 kr med eksakte deler"
+          "Pris: ca. 4 100 kr inkl. mva, ca. 6 450 kr med avstandsmåler"
         ],
         "url": "./assets/builds/index.html?modell=nattoptikk-termisk"
       },
