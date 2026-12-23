@@ -58,8 +58,9 @@ export function findProject(projects,slug){
   return projects.find(item=>item.slug===slug)||projects.find(item=>(item.aliases||[]).includes(slug));
 }
 
-/** 3D models of a project, in the groups and order they are listed. Only build pages in this repository are linked. */
-function renderModels(models){
+/** 3D models of a project, in the groups and order they are listed. Only build pages in this repository are linked.
+ * With `tabs` (project.modelTabs === true) and more than one group, the groups become tabs; `groupText` adds a short intro per group. */
+export function renderModels(models,{tabs=false,groupText={},slug="project"}={}){
   const groups=new Map();
   for(const item of models||[]){
     const href=projectLocalFileURL(item?.url);
@@ -72,9 +73,45 @@ function renderModels(models){
           ${(item.facts||[]).map(fact=>`<small>${esc(fact)}</small>`).join("")}<b>Bygg og prøv i 3D →</b></span>
       </a>`);
   }
-  return [...groups].map(([name,items])=>`<section class="project-builds" aria-label="${esc(name)}">
-      <h2>${esc(name)}</h2><div class="project-builds-grid">${items.join("")}</div>
+  const intro=name=>typeof groupText?.[name]==="string"&&groupText[name]?`<p class="project-builds-intro">${esc(groupText[name])}</p>`:"";
+  const entries=[...groups];
+  if(tabs&&entries.length>1){
+    const base="pt-"+String(slug).replace(/[^a-z0-9-]/gi,"");
+    const tablist=entries.map(([name],i)=>`<button type="button" role="tab" class="project-tab" id="${base}-tab-${i}"
+        aria-controls="${base}-panel-${i}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${esc(name)}</button>`).join("");
+    const panels=entries.map(([name,items],i)=>`<div class="project-tab-panel" role="tabpanel" id="${base}-panel-${i}"
+        aria-labelledby="${base}-tab-${i}" tabindex="0"${i===0?"":" hidden"}>${intro(name)}<div class="project-builds-grid">${items.join("")}</div></div>`).join("");
+    return `<section class="project-builds project-builds-tabs" aria-label="3D-modeller" data-project-tabs>
+      <h2>3D-modeller</h2><div class="project-tabs" role="tablist" aria-label="Moduler">${tablist}</div>${panels}
+    </section>`;
+  }
+  return entries.map(([name,items])=>`<section class="project-builds" aria-label="${esc(name)}">
+      <h2>${esc(name)}</h2>${intro(name)}<div class="project-builds-grid">${items.join("")}</div>
     </section>`).join("");
+}
+
+/** Makes the model tabs of a rendered project page work: click, and arrow/Home/End keys. */
+export function bindProjectTabs(root){
+  for(const section of root.querySelectorAll("[data-project-tabs]")){
+    const tabs=[...section.querySelectorAll('[role="tab"]')];
+    const select=(tab,focus)=>{
+      for(const other of tabs){
+        const on=other===tab;
+        other.setAttribute("aria-selected",String(on));other.tabIndex=on?0:-1;
+        const panel=section.querySelector("#"+other.getAttribute("aria-controls"));
+        if(panel)panel.hidden=!on;
+      }
+      if(focus)tab.focus();
+    };
+    tabs.forEach((tab,i)=>{
+      tab.addEventListener("click",()=>select(tab,false));
+      tab.addEventListener("keydown",event=>{
+        const next={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[event.key];
+        if(next===undefined)return;
+        event.preventDefault();select(tabs[(next+tabs.length)%tabs.length],true);
+      });
+    });
+  }
 }
 
 export function renderProjectCard(project){
@@ -173,7 +210,7 @@ export function renderProjectDetail(project){
         <div><span>Materials</span><strong>${esc((project.materials||[]).join(", ")||"—")}</strong></div>
       </aside>
     </header>
-    ${renderModels(project.models)}
+    ${renderModels(project.models,{tabs:project.modelTabs===true,groupText:project.modelGroupText,slug:project.slug})}
     ${gallery?`<section class="project-gallery" aria-label="Bilder fra prosjektet">
        <h2>Prosjektbilder</h2><div class="project-gallery-grid">${gallery}</div>
        ${(project.gallery||[]).some(item=>/^https:/.test(item?.src||""))?'<p class="muted">Originalbilder fra Engineering Portfolio på NTNU.</p>':""}
