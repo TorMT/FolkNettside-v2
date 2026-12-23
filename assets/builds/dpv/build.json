@@ -2,11 +2,11 @@
  "v": 1,
  "slug": "dpv",
  "project": "dpv",
- "title": "DPV-Under rev A8.2",
- "imported": "2026-12-22",
- "sourceVersion": "1797966049-8ec2",
+ "title": "DPV-Under rev A8.3",
+ "imported": "2026-12-23",
+ "sourceVersion": "1798050476-4f81",
  "up": "z",
- "model": "model.glb?v=5614f0083d",
+ "model": "model.glb?v=dab5fe9135",
  "bodies": [
   {
    "name": "dpv.nese",
@@ -85,12 +85,12 @@
    "made": null,
    "bought": true,
    "bounds": [
-    44.043,
+    51.697,
     -22,
-    -22,
+    -34,
     56.8,
     22,
-    22
+    10
    ]
   },
   {
@@ -102,12 +102,12 @@
    "made": null,
    "bought": true,
    "bounds": [
-    40.043,
+    47.697,
     -2.5,
-    -2.5,
+    -14.5,
     65.8,
     2.5,
-    2.5
+    -9.5
    ]
   },
   {
@@ -119,18 +119,18 @@
    "made": null,
    "bought": true,
    "bounds": [
-    35.843,
+    43.497,
     -5,
-    -5.773,
-    39.843,
+    -17.774,
+    47.497,
     5,
-    5.773
+    -6.227
    ]
   },
   {
-   "name": "dpv.neseskruer[0]",
+   "name": "dpv.frontskruer[0]",
    "file": null,
-   "label": "Låseskruer M5 A4, holder også nesen",
+   "label": "Settskrue M5 × 12, låser frontpluggen",
    "color": "#c7c9cf",
    "material": "A4-stål",
    "made": null,
@@ -140,31 +140,31 @@
     35.989,
     19.335,
     73.5,
-    54.944,
-    33.165
+    48.881,
+    29.665
    ]
   },
   {
-   "name": "dpv.neseskruer[1]",
+   "name": "dpv.frontskruer[1]",
    "file": null,
-   "label": "Låseskruer M5 A4, holder også nesen",
+   "label": "Settskrue M5 × 12, låser frontpluggen",
    "color": "#c7c9cf",
    "material": "A4-stål",
    "made": null,
    "bought": true,
    "bounds": [
     68.5,
-    -54.944,
+    -48.881,
     19.335,
     73.5,
     -35.989,
-    33.165
+    29.665
    ]
   },
   {
-   "name": "dpv.neseskruer[2]",
+   "name": "dpv.frontskruer[2]",
    "file": null,
-   "label": "Låseskruer M5 A4, holder også nesen",
+   "label": "Settskrue M5 × 12, låser frontpluggen",
    "color": "#c7c9cf",
    "material": "A4-stål",
    "made": null,
@@ -172,16 +172,67 @@
    "bounds": [
     68.5,
     -2.5,
-    -62,
+    -55,
     73.5,
     2.5,
     -43
    ]
   },
   {
+   "name": "dpv.neseskruer[0]",
+   "file": null,
+   "label": "Skrue M4 × 12, holder nesen",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    59,
+    -2,
+    46.8,
+    63,
+    2,
+    59.6
+   ]
+  },
+  {
+   "name": "dpv.neseskruer[1]",
+   "file": null,
+   "label": "Skrue M4 × 12, holder nesen",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    59,
+    -52.615,
+    -31.532,
+    63,
+    -39.53,
+    -21.668
+   ]
+  },
+  {
+   "name": "dpv.neseskruer[2]",
+   "file": null,
+   "label": "Skrue M4 × 12, holder nesen",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    59,
+    39.53,
+    -31.532,
+    63,
+    52.615,
+    -21.668
+   ]
+  },
+  {
    "name": "dpv.roer",
    "file": null,
-   "label": "Biltema PP-rør 110×3,8 SN8",
+   "label": "PP-rør 110 × 3,8 SN8, massivt",
    "color": "#ed661f",
    "material": "PP",
    "made": "Kappet og boret",
@@ -190,7 +241,7 @@
     65,
     -55,
     -55,
-    414,
+    405,
     55,
     55
    ]
@@ -204,10 +255,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    380,
+    371,
     -55,
     -55,
-    422,
+    413,
     55,
     55
    ]
@@ -221,10 +272,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    386.578,
+    377.578,
     -51.201,
     -51.201,
-    389.422,
+    380.422,
     51.201,
     51.201
    ]
@@ -238,10 +289,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    396.578,
+    387.578,
     -51.201,
     -51.201,
-    399.422,
+    390.422,
     51.201,
     51.201
    ]
@@ -255,10 +306,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    405.5,
+    396.5,
     35.989,
     19.335,
-    410.5,
+    401.5,
     49.747,
     30.165
    ]
@@ -272,10 +323,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    405.5,
+    396.5,
     -49.747,
     19.335,
-    410.5,
+    401.5,
     -35.989,
     30.165
    ]
@@ -289,10 +340,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    405.5,
+    396.5,
     -2.5,
     -56,
-    410.5,
+    401.5,
     2.5,
     -43
    ]
@@ -306,10 +357,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    396,
+    387,
     -4.8,
     18.457,
-    434,
+    425,
     4.8,
     29.543
    ]
@@ -323,10 +374,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    396,
+    387,
     -25.8,
     -17.543,
-    434,
+    425,
     -16.2,
     -6.457
    ]
@@ -340,29 +391,46 @@
    "made": null,
    "bought": true,
    "bounds": [
-    396,
+    387,
     17.8,
     -15.695,
-    434,
+    425,
     24.2,
     -8.305
    ]
   },
   {
-   "name": "dpv.ventil",
+   "name": "dpv.ventil[0]",
    "file": null,
-   "label": "Vakuum-/avlastningsventil",
+   "label": "Avlastningsventil M10, åpner ved 0,8 bar",
    "color": "#c7c9cf",
-   "material": "A4-stål",
+   "material": "Aluminium",
    "made": null,
    "bought": true,
    "bounds": [
-    402,
-    -5.5,
-    -6.351,
-    435,
-    5.5,
-    6.351
+    57,
+    -8,
+    12.762,
+    77,
+    8,
+    31.238
+   ]
+  },
+  {
+   "name": "dpv.ventil[1]",
+   "file": null,
+   "label": "Avlastningsventil M10, åpner ved 0,8 bar",
+   "color": "#c7c9cf",
+   "material": "Aluminium",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    27.5,
+    -9,
+    13,
+    56.9,
+    9,
+    31
    ]
   },
   {
@@ -374,10 +442,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    416.6,
+    407.6,
     -2,
     46,
-    420.6,
+    411.6,
     2,
     58.6
    ]
@@ -391,10 +459,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    416.6,
+    407.6,
     -51.749,
     -31.032,
-    420.6,
+    411.6,
     -38.837,
     -21.268
    ]
@@ -408,10 +476,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    416.6,
+    407.6,
     38.837,
     -31.032,
-    420.6,
+    411.6,
     51.749,
     -21.268
    ]
@@ -425,10 +493,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    415,
+    406,
     -57.9,
     -57.9,
-    498,
+    489,
     57.9,
     57.9
    ]
@@ -459,10 +527,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    395.95,
+    386.95,
     -35.9,
     -35.9,
-    401.95,
+    392.95,
     35.9,
     35.9
    ]
@@ -476,10 +544,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    213.85,
+    204.85,
     -51.05,
     -51.05,
-    223.85,
+    214.85,
     51.05,
     51.05
    ]
@@ -493,10 +561,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    300,
+    291,
     -51.05,
     -51.05,
-    310,
+    301,
     51.05,
     51.05
    ]
@@ -510,10 +578,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    151.425,
+    146.925,
     -51.05,
     -51.05,
-    161.425,
+    156.925,
     51.05,
     51.05
    ]
@@ -527,10 +595,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    232.85,
+    223.85,
     -51.049,
     -51.043,
-    237.85,
+    228.85,
     51.049,
     31.2
    ]
@@ -544,10 +612,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    286,
+    277,
     -51.049,
     -51.043,
-    291,
+    282,
     51.049,
     31.2
    ]
@@ -564,7 +632,7 @@
     99.5,
     -50.946,
     -51.093,
-    150.925,
+    146.425,
     50.946,
     50.943
    ]
@@ -578,10 +646,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    161.925,
+    157.425,
     -50.946,
     -51.093,
-    213.35,
+    204.35,
     50.946,
     50.943
    ]
@@ -595,10 +663,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    213.85,
+    204.85,
     38.27,
     21.25,
-    310,
+    301,
     42.27,
     25.25
    ]
@@ -612,10 +680,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    213.85,
+    204.85,
     -42.27,
     21.25,
-    310,
+    301,
     -38.27,
     25.25
    ]
@@ -629,10 +697,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    213.85,
+    204.85,
     -2,
     -48.5,
-    310,
+    301,
     2,
     -44.5
    ]
@@ -646,10 +714,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    226.85,
+    217.85,
     12.425,
     -10.775,
-    295.8,
+    286.8,
     33.975,
     10.775
    ]
@@ -663,10 +731,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    228.05,
+    219.05,
     0.825,
     9.317,
-    297,
+    288,
     22.375,
     30.867
    ]
@@ -680,10 +748,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    226.85,
+    217.85,
     -22.375,
     9.317,
-    295.8,
+    286.8,
     -0.825,
     30.867
    ]
@@ -697,10 +765,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    228.05,
+    219.05,
     -33.975,
     -10.775,
-    297,
+    288,
     -12.425,
     10.775
    ]
@@ -714,10 +782,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    226.85,
+    217.85,
     -22.375,
     -30.867,
-    295.8,
+    286.8,
     -0.825,
     -9.317
    ]
@@ -731,10 +799,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    228.05,
+    219.05,
     0.825,
     -30.867,
-    297,
+    288,
     22.375,
     -9.317
    ]
@@ -748,10 +816,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    226.85,
+    217.85,
     -10.775,
     -10.775,
-    295.8,
+    286.8,
     10.775,
     10.775
    ]
@@ -765,10 +833,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    295.8,
+    286.8,
     18.8,
     -4.4,
-    297,
+    288,
     27.6,
     4.4
    ]
@@ -782,10 +850,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    226.85,
+    217.85,
     7.2,
     15.692,
-    228.05,
+    219.05,
     16,
     24.492
    ]
@@ -799,10 +867,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    295.8,
+    286.8,
     -16,
     15.692,
-    297,
+    288,
     -7.2,
     24.492
    ]
@@ -816,10 +884,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    226.85,
+    217.85,
     -27.6,
     -4.4,
-    228.05,
+    219.05,
     -18.8,
     4.4
    ]
@@ -833,10 +901,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    295.8,
+    286.8,
     -16,
     -24.492,
-    297,
+    288,
     -7.2,
     -15.692
    ]
@@ -850,10 +918,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    226.85,
+    217.85,
     7.2,
     -24.492,
-    228.05,
+    219.05,
     16,
     -15.692
    ]
@@ -867,10 +935,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    295.8,
+    286.8,
     -4.4,
     -4.4,
-    297,
+    288,
     4.4,
     4.4
    ]
@@ -884,10 +952,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    297.05,
+    288.05,
     6.186,
     -5.377,
-    297.35,
+    288.35,
     28.614,
     25.469
    ]
@@ -901,10 +969,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    226.5,
+    217.5,
     -15.5,
     16.092,
-    226.8,
+    217.8,
     15.5,
     24.092
    ]
@@ -918,10 +986,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    297.05,
+    288.05,
     -28.614,
     -5.377,
-    297.35,
+    288.35,
     -6.186,
     25.469
    ]
@@ -935,10 +1003,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    226.5,
+    217.5,
     -28.614,
     -25.469,
-    226.8,
+    217.8,
     -6.186,
     5.377
    ]
@@ -952,10 +1020,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    297.05,
+    288.05,
     -15.5,
     -24.092,
-    297.35,
+    288.35,
     15.5,
     -16.092
    ]
@@ -969,46 +1037,46 @@
    "made": null,
    "bought": true,
    "bounds": [
-    226.5,
+    217.5,
     -5.414,
     -25.469,
-    226.8,
+    217.8,
     17.014,
     5.377
    ]
   },
   {
-   "name": "dpv.isolasjon",
-   "file": null,
-   "label": "Isolasjonsplate FR4 0,8 mm",
-   "color": "#edba1f",
-   "material": "FR4",
-   "made": null,
-   "bought": true,
-   "bounds": [
-    226.925,
-    -26,
-    31.5,
-    296.925,
-    26,
-    32.3
-   ]
-  },
-  {
    "name": "dpv.bms",
    "file": null,
-   "label": "JBD mini smart-BMS 7S 30 A (63×52×12)",
+   "label": "BMS JBD SP14S004, 30 A",
    "color": "#197a40",
    "material": null,
    "made": null,
    "bought": true,
    "bounds": [
-    230.425,
+    199.65,
     -26,
-    32.4,
-    293.425,
+    -31.5,
+    201.65,
     26,
-    34.4
+    31.5
+   ]
+  },
+  {
+   "name": "dpv.styrekort",
+   "file": null,
+   "label": "Styrekort for dødmannskretsen",
+   "color": "#1f5299",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "bounds": [
+    126.125,
+    -25,
+    -20,
+    143.725,
+    25,
+    20
    ]
   },
   {
@@ -1020,10 +1088,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    310.5,
+    301.5,
     -51.093,
     -51.093,
-    379.5,
+    370.5,
     51.093,
     50.943
    ]
@@ -1037,10 +1105,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    316.7,
+    307.7,
     -34.8,
     -18.9,
-    345.3,
+    336.3,
     -6.2,
     7.1
    ]
@@ -1054,10 +1122,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    320.3,
+    311.3,
     -2,
     -6,
-    349.7,
+    340.7,
     6.8,
     14
    ]
@@ -1071,44 +1139,27 @@
    "made": null,
    "bought": true,
    "bounds": [
-    316,
+    307,
     -5.1,
     -18.9,
-    354,
+    345,
     9.9,
     -2.9
    ]
   },
   {
-   "name": "dpv.forlading",
-   "file": null,
-   "label": "Forladingsrelé 24 V (A)",
-   "color": "#1f5299",
-   "material": null,
-   "made": null,
-   "bought": true,
-   "bounds": [
-    350.5,
-    -31.75,
-    -18.85,
-    369.5,
-    -16.25,
-    -3.55
-   ]
-  },
-  {
    "name": "dpv.motstand",
    "file": null,
-   "label": "Forladingsmotstand 47 Ω 10 W (A)",
+   "label": "Forladingsmotstand 47 Ω 10 W",
    "color": "#d4d1c2",
    "material": null,
    "made": null,
    "bought": true,
    "bounds": [
-    342.5,
+    333.5,
     -26.5,
     -31.2,
-    367.5,
+    358.5,
     -17.5,
     -22.2
    ]
@@ -1122,10 +1173,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    350.75,
+    341.75,
     14,
     -16.8,
-    373.25,
+    364.25,
     32,
     -15.2
    ]
@@ -1133,18 +1184,18 @@
   {
    "name": "dpv.dcdc",
    "file": null,
-   "label": "DC-DC 29→5 V (A)",
+   "label": "Pololu D24V5F5, 5 V",
    "color": "#1f5299",
    "material": null,
    "made": null,
    "bought": true,
    "bounds": [
-    357.5,
-    -8,
-    -16.8,
-    374.5,
-    9,
-    -15.2
+    351.9,
+    -5.85,
+    -17.35,
+    362.1,
+    6.85,
+    -14.85
    ]
   },
   {
@@ -1156,10 +1207,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    258.925,
+    249.925,
     10.396,
     5.495,
-    264.925,
+    255.925,
     12.796,
     7.895
    ]
@@ -1173,10 +1224,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    118.213,
+    115.963,
     10.169,
     -49.124,
-    132.212,
+    129.962,
     17.174,
     -46.233
    ]
@@ -1190,10 +1241,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    338,
+    329,
     10.169,
     -49.124,
-    352,
+    343,
     17.174,
     -46.233
    ]
@@ -1207,12 +1258,12 @@
    "made": null,
    "bought": true,
    "bounds": [
-    234.925,
+    193.65,
     -19,
-    34.4,
-    248.925,
+    -27,
+    199.65,
     19,
-    40.4
+    -13
    ]
   },
   {
@@ -1224,12 +1275,12 @@
    "made": null,
    "bought": true,
    "bounds": [
-    254.925,
+    195.65,
     -19,
-    34.4,
-    276.925,
+    -7,
+    199.65,
     -9,
-    38.4
+    15
    ]
   },
   {
@@ -1241,12 +1292,12 @@
    "made": null,
    "bought": true,
    "bounds": [
-    254.925,
+    195.65,
     3,
-    34.4,
-    276.925,
+    -7,
+    199.65,
     13,
-    38.4
+    15
    ]
   },
   {
@@ -1258,12 +1309,12 @@
    "made": null,
    "bought": true,
    "bounds": [
-    281.925,
+    187.65,
     -18,
-    34.4,
-    289.925,
+    20,
+    199.65,
     18,
-    42.8
+    28
    ]
   },
   {
@@ -1275,10 +1326,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    364.7,
+    355.7,
     19.3,
     -15.1,
-    373.7,
+    364.7,
     26.7,
     -12.1
    ]
@@ -1292,10 +1343,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    358,
+    349,
     20,
     -15.1,
-    364,
+    355,
     26,
     -13.9
    ]
@@ -1309,61 +1360,61 @@
    "made": null,
    "bought": true,
    "bounds": [
-    351.1,
+    342.1,
     16,
     -15.1,
-    356.1,
+    347.1,
     30,
     -14.1
    ]
   },
   {
-   "name": "dpv.komponenter[7]",
-   "file": null,
-   "label": "Komponenter på kortene",
-   "color": "#57575c",
-   "material": null,
-   "made": null,
-   "bought": true,
-   "bounds": [
-    361.5,
-    -3,
-    -15.1,
-    368.5,
-    4,
-    -12.1
-   ]
-  },
-  {
    "name": "dpv.hall[0]",
    "file": null,
-   "label": "Hall-/reed-følere: gass og nødstopp (A)",
+   "label": "Hall-føler DRV5023",
    "color": "#57575c",
    "material": null,
    "made": null,
    "bought": true,
    "bounds": [
-    338.45,
-    -1.5,
+    331.5,
+    -4.65,
     48.05,
-    342.55,
-    1.5,
+    335.5,
+    -0.55,
     49.55
    ]
   },
   {
    "name": "dpv.hall[1]",
    "file": null,
-   "label": "Hall-/reed-følere: gass og nødstopp (A)",
+   "label": "Hall-føler DRV5023",
    "color": "#57575c",
    "material": null,
    "made": null,
    "bought": true,
    "bounds": [
-    335.95,
+    331.5,
+    0.55,
+    48.05,
+    335.5,
+    4.65,
+    49.55
+   ]
+  },
+  {
+   "name": "dpv.hall[2]",
+   "file": null,
+   "label": "Hall-føler DRV5023",
+   "color": "#57575c",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "bounds": [
+    326.95,
     41.721,
     21.234,
-    340.05,
+    331.05,
     44.454,
     24.587
    ]
@@ -1377,10 +1428,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    227.5,
+    228.5,
     -29,
     -185.2,
-    248.8,
+    249.8,
     29,
     -127.2
    ]
@@ -1394,10 +1445,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    229.8,
+    230.8,
     -22.592,
     -143.098,
-    232.8,
+    233.8,
     -14.45,
     -135.274
    ]
@@ -1411,10 +1462,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    229.8,
+    230.8,
     -15.826,
     -182.391,
-    232.8,
+    233.8,
     -9.106,
     -173.695
    ]
@@ -1428,10 +1479,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    229.8,
+    230.8,
     16.441,
     -145.519,
-    232.8,
+    233.8,
     24.977,
     -138.339
    ]
@@ -1445,10 +1496,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    278.1,
+    279.1,
     -61.6,
     -217.8,
-    289.1,
+    290.1,
     61.6,
     -94.6
    ]
@@ -1462,10 +1513,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    279.3,
+    280.3,
     56.8,
     -157.7,
-    282.3,
+    283.3,
     62,
     -154.7
    ]
@@ -1479,10 +1530,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    279.3,
+    280.3,
     -32.299,
     -107.76,
-    282.3,
+    283.3,
     -27.101,
     -101.756
    ]
@@ -1496,10 +1547,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    279.3,
+    280.3,
     -32.299,
     -210.644,
-    282.3,
+    283.3,
     -27.101,
     -204.64
    ]
@@ -1513,10 +1564,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    147.8,
+    148.8,
     -76.994,
     -218.553,
-    283.8,
+    284.8,
     76.994,
     -73
    ]
@@ -1530,10 +1581,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    147.8,
+    148.8,
     -27.25,
     -183.45,
-    274.3,
+    221.3,
     27.25,
     -128.95
    ]
@@ -1547,10 +1598,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    206.3,
+    207.3,
     8.871,
     -147.329,
-    220.3,
+    221.3,
     15.871,
     -140.329
    ]
@@ -1564,10 +1615,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    206.3,
+    207.3,
     -15.871,
     -147.329,
-    220.3,
+    221.3,
     -8.871,
     -140.329
    ]
@@ -1581,10 +1632,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    206.3,
+    207.3,
     -15.871,
     -172.071,
-    220.3,
+    221.3,
     -8.871,
     -165.071
    ]
@@ -1598,10 +1649,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    206.3,
+    207.3,
     8.871,
     -172.071,
-    220.3,
+    221.3,
     15.871,
     -165.071
    ]
@@ -1615,10 +1666,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    73.08,
+    74.08,
     -32.45,
     -188.65,
-    157.2,
+    158.2,
     32.45,
     -123.75
    ]
@@ -1632,10 +1683,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    151.3,
+    152.3,
     23.542,
     -143.474,
-    154.3,
+    155.3,
     29.372,
     -138.376
    ]
@@ -1649,10 +1700,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    151.3,
+    152.3,
     -29.372,
     -143.474,
-    154.3,
+    155.3,
     -23.542,
     -138.376
    ]
@@ -1666,10 +1717,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    151.3,
+    152.3,
     -1.5,
     -189.25,
-    154.3,
+    155.3,
     1.5,
     -184.25
    ]
@@ -1683,10 +1734,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    100.3,
+    101.3,
     -6.25,
     -160.75,
-    133.3,
+    134.3,
     6.25,
     -153.25
    ]
@@ -1700,10 +1751,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    96.9,
+    97.9,
     -8.4,
     -161.55,
-    136.7,
+    137.7,
     8.4,
     -150.05
    ]
@@ -1717,10 +1768,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    223,
+    224,
     -18.5,
     -84,
-    230,
+    231,
     -11.5,
     -62
    ]
@@ -1734,10 +1785,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    223,
+    224,
     11.5,
     -84,
-    230,
+    231,
     18.5,
     -62
    ]
@@ -1751,10 +1802,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    258,
+    259,
     -18.5,
     -84,
-    265,
+    266,
     -11.5,
     -62
    ]
@@ -1768,10 +1819,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    258,
+    259,
     11.5,
     -84,
-    265,
+    266,
     18.5,
     -62
    ]
@@ -1785,10 +1836,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    168.67,
+    169.67,
     -61.834,
     -59.464,
-    190.67,
+    191.67,
     -57.834,
     -55.464
    ]
@@ -1802,10 +1853,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    265.973,
+    266.973,
     -61.518,
     -59.476,
-    287.973,
+    288.973,
     -57.518,
     -55.476
    ]
@@ -1819,10 +1870,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    168.67,
+    169.67,
     57.834,
     -59.464,
-    190.67,
+    191.67,
     61.834,
     -55.464
    ]
@@ -1836,10 +1887,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    265.973,
+    266.973,
     57.518,
     -59.476,
-    287.973,
+    288.973,
     61.518,
     -55.476
    ]
@@ -1853,11 +1904,11 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    159.789,
+    160.789,
     -87.725,
     -237.546,
-    322.043,
-    -41.62,
+    323.043,
+    -41.621,
     -34.356
    ]
   },
@@ -1870,10 +1921,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    159.788,
-    41.621,
+    160.788,
+    41.62,
     -237.547,
-    322.043,
+    323.043,
     87.727,
     -34.355
    ]
@@ -1887,10 +1938,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    222.015,
+    223.015,
     -64,
     -239.2,
-    275.99,
+    276.99,
     -48,
     -223.2
    ]
@@ -1904,10 +1955,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    222.015,
+    223.015,
     48,
     -239.2,
-    275.99,
+    276.99,
     64,
     -223.2
    ]
@@ -1921,10 +1972,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    290,
+    281,
     -84,
     40.107,
-    410,
+    401,
     84,
     144.099
    ]
@@ -1938,10 +1989,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    340.5,
+    331.5,
     -150,
     107.5,
-    355.5,
+    346.5,
     150,
     122.5
    ]
@@ -1955,10 +2006,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    332.5,
+    323.5,
     -160,
     99.5,
-    363.5,
+    354.5,
     -84.3,
     130.5
    ]
@@ -1972,10 +2023,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    332.5,
+    323.5,
     84.3,
     99.5,
-    363.5,
+    354.5,
     160,
     130.5
    ]
@@ -1989,10 +2040,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    319.25,
+    310.25,
     16.45,
     108.25,
-    326.75,
+    317.75,
     17.55,
     115.75
    ]
@@ -2006,10 +2057,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    319.25,
+    310.25,
     17.75,
     108.25,
-    326.75,
+    317.75,
     18.85,
     115.75
    ]
@@ -2023,10 +2074,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    319.25,
+    310.25,
     19.05,
     108.25,
-    326.75,
+    317.75,
     20.15,
     115.75
    ]
@@ -2040,10 +2091,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    319.25,
+    310.25,
     20.35,
     108.25,
-    326.75,
+    317.75,
     21.45,
     115.75
    ]
@@ -2057,10 +2108,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    319.25,
+    310.25,
     21.65,
     108.25,
-    326.75,
+    317.75,
     22.75,
     115.75
    ]
@@ -2074,10 +2125,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    319.25,
+    310.25,
     41.45,
     108.25,
-    326.75,
+    317.75,
     42.55,
     115.75
    ]
@@ -2091,10 +2142,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    319.25,
+    310.25,
     42.75,
     108.25,
-    326.75,
+    317.75,
     43.85,
     115.75
    ]
@@ -2108,10 +2159,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    319.25,
+    310.25,
     44.05,
     108.25,
-    326.75,
+    317.75,
     45.15,
     115.75
    ]
@@ -2125,10 +2176,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    319.25,
+    310.25,
     45.35,
     108.25,
-    326.75,
+    317.75,
     46.45,
     115.75
    ]
@@ -2142,10 +2193,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    319.25,
+    310.25,
     46.65,
     108.25,
-    326.75,
+    317.75,
     47.75,
     115.75
    ]
@@ -2159,29 +2210,46 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    319,
+    310,
     36.964,
-    7.582,
-    357,
-    67.195,
-    47.761
+    7.581,
+    348,
+    64.546,
+    46.353
+   ]
+  },
+  {
+   "name": "dpv.nmagnet",
+   "file": null,
+   "label": "Neodymmagnet Ø8 × 5 i nødstoppen",
+   "color": "#d4d1c2",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "bounds": [
+    325,
+    49.51,
+    23.791,
+    333,
+    57.68,
+    33.202
    ]
   },
   {
    "name": "dpv.noedstopp",
    "file": null,
-   "label": "Nødstopp-magnet til håndleddssnor",
+   "label": "Nødstoppknapp med snor til skrittstroppen",
    "color": "#d91f19",
    "material": "PETG",
    "made": "print",
    "bought": false,
    "bounds": [
-    323,
-    48.584,
-    16.746,
-    353,
-    73.821,
-    45.694
+    314,
+    45.052,
+    14.868,
+    344,
+    70.289,
+    43.816
    ]
   },
   {
@@ -2193,10 +2261,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    153.5,
+    154.5,
     -70.345,
     -62.094,
-    166.5,
+    167.5,
     62.097,
     62.099
    ]
@@ -2210,10 +2278,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    294.5,
+    285.5,
     -70.345,
     -62.094,
-    307.5,
+    298.5,
     62.097,
     62.099
    ]
@@ -2227,10 +2295,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    383.5,
+    374.5,
     -70.345,
     -62.094,
-    396.5,
+    387.5,
     62.097,
     62.099
    ]
@@ -2244,10 +2312,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    149,
+    150,
     -72.056,
     -75,
-    339,
+    340,
     72.056,
     -20
    ]
@@ -2261,11 +2329,11 @@
    "made": null,
    "bought": true,
    "bounds": [
-    168.901,
+    169.901,
     -5.959,
     -84.391,
-    465.899,
-    40.35,
+    456.899,
+    40.334,
     -30.81
    ]
   },
@@ -2278,10 +2346,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    317.5,
+    308.5,
     62,
     80,
-    327.999,
+    318.999,
     119,
     116.999
    ]
@@ -2295,11 +2363,11 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    316.5,
-    -5,
-    62.3,
-    329.5,
-    5,
+    308.015,
+    -5.5,
+    56.827,
+    322.272,
+    5.5,
     116.992
    ]
   },
@@ -2312,10 +2380,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    321,
+    312,
     -3,
     110,
-    325,
+    316,
     73,
     114
    ]
@@ -2323,18 +2391,52 @@
   {
    "name": "av.magnet",
    "file": null,
-   "label": "Neodymmagnet Ø8×5",
+   "label": "To neodymmagneter Ø8 × 5 i stabel",
    "color": "#d4d1c2",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "bounds": [
+    309.568,
+    -4,
+    56.223,
+    319.472,
+    4,
+    67.668
+   ]
+  },
+  {
+   "name": "rotor.motoraksel",
+   "file": null,
+   "label": "Motoraksel",
+   "color": "#c7c9cf",
    "material": "A4-stål",
    "made": null,
    "bought": true,
    "bounds": [
-    319,
-    -4,
-    62.3,
-    327,
-    4,
-    67.3
+    214.5,
+    -3.4,
+    -159.6,
+    275.3,
+    3.4,
+    -152.8
+   ]
+  },
+  {
+   "name": "rotor.medbringer",
+   "file": null,
+   "label": "Medbringerpinne",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    252.8,
+    -7,
+    -157.2,
+    254.8,
+    7,
+    -155.2
    ]
   },
   {
@@ -2346,10 +2448,10 @@
    "made": null,
    "bought": true,
    "bounds": [
-    251.038,
+    252.038,
     -45.532,
     -199.748,
-    280.6,
+    280.517,
     52.142,
     -103.627
    ]
@@ -2362,7 +2464,7 @@
    "kind": "revolute",
    "range": [
     0,
-    20
+    22
    ],
    "start": 0,
    "screws": {
@@ -2373,9 +2475,9 @@
       0
      ],
      "point": [
-      323.00005,
-      -0.00007,
-      111.99987
+      314.00003,
+      -0.00001,
+      111.99994
      ],
      "turn": 1,
      "slide": 0
@@ -2387,9 +2489,9 @@
       0
      ],
      "point": [
-      323,
-      0.0001,
-      111.99997
+      314,
+      -0.00033,
+      112.00007
      ],
      "turn": 1,
      "slide": 0
@@ -2401,7 +2503,7 @@
       0
      ],
      "point": [
-      322.99998,
+      313.99998,
       -0.00022,
       112
      ],
@@ -2410,14 +2512,14 @@
     },
     "av.magnet": {
      "axis": [
-      -0.00001,
+      0,
       -1,
       0
      ],
      "point": [
-      322.99998,
-      -0.00212,
-      111.99998
+      314.00001,
+      0,
+      111.99992
      ],
      "turn": 1,
      "slide": 0
@@ -2430,6 +2532,34 @@
    "range": null,
    "start": 0,
    "screws": {
+    "rotor.motoraksel": {
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      -156.2
+     ],
+     "turn": 1,
+     "slide": 0
+    },
+    "rotor.medbringer": {
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      -156.2
+     ],
+     "turn": 1,
+     "slide": 0
+    },
     "rotor.propell": {
      "axis": [
       1,
@@ -2437,9 +2567,9 @@
       0
      ],
      "point": [
-      -0.00001,
-      -0.00007,
-      -156.19998
+      0,
+      -0.00003,
+      -156.2
      ],
      "turn": 1,
      "slide": 0
@@ -2449,7 +2579,7 @@
  ],
  "build": {
   "title": "Build it",
-  "about": "Lag delene og sett sammen A8",
+  "about": "Lag delene og sett sammen DPV-Under",
   "before": [
    {
     "title": "Les dette før du bygger",
@@ -2461,7 +2591,7 @@
    },
    {
     "title": "Slepesnor er nødvendig",
-    "note": "Skyvet ligger ca. 27 cm under grepene. Uten slepesnor gir full kraft ca. 30 Nm som løfter nesen. Ryker snoren på full gass, kan scooteren dra deg oppover. DPV-Linje har grepene i skyvlinjen."
+    "note": "Skyvet ligger ca. 27 cm under grepene. Uten slepesnor gir full kraft ca. 30 Nm som løfter nesen. Ryker snoren på full gass, kan scooteren dra deg oppover. Derfor festes nødstoppsnoren i skrittstroppen, ikke i håndleddet. DPV-Linje har grepene i skyvlinjen."
    },
    {
     "title": "Mål rør, motor og kort",
@@ -2479,7 +2609,7 @@
     ],
     "steps": [
      {
-      "title": "Kapp røret til 349 mm",
+      "title": "Kapp røret til 340 mm",
       "note": "Endene må være rette.",
       "by": "saw",
       "with": "hand",
@@ -2487,7 +2617,7 @@
      },
      {
       "title": "Bor seks hull Ø5",
-      "note": "Tre i hver ende, 6 mm fra kanten og 120° fra hverandre. Fas og puss innvendig, ellers kutter kanten O-ringen.",
+      "note": "Tre boremalen utenpå enden og bor gjennom hullene. Tre i hver ende, 6 mm fra kanten. Fas og puss innvendig, ellers kutter kanten O-ringen.",
       "by": "drill",
       "with": "cordless"
      },
@@ -2616,29 +2746,20 @@
     ]
    },
    {
-    "title": "Legg på BMS-en",
-    "note": "FR4-platen skal ligge mellom cellene og BMS-en. Mål hver celle på balansekabelen før den plugges i.",
+    "title": "Fest BMS-en på skottet foran cellene",
+    "note": "BMS-en står på tvers i det tomme faget, med strips gjennom hullene i skottet. Isoler baksiden med FR4-platen. Mål hver celle på balansekabelen før den plugges i.",
     "moves": [
      {
-      "from": "+z",
-      "add": [
-       "dpv.isolasjon"
-      ],
-      "on": [
-       "dpv.celleholder[0]"
-      ]
-     },
-     {
-      "from": "+z",
+      "from": "-x",
       "add": [
        "dpv.bms"
       ],
       "on": [
-       "dpv.isolasjon"
+       "dpv.skott1"
       ]
      },
      {
-      "from": "+z",
+      "from": "-x",
       "add": [
        "dpv.komponenter[0]"
       ],
@@ -2647,7 +2768,7 @@
       ]
      },
      {
-      "from": "+z",
+      "from": "-x",
       "add": [
        "dpv.komponenter[1]"
       ],
@@ -2656,7 +2777,7 @@
       ]
      },
      {
-      "from": "+z",
+      "from": "-x",
       "add": [
        "dpv.komponenter[2]"
       ],
@@ -2665,7 +2786,7 @@
       ]
      },
      {
-      "from": "+z",
+      "from": "-x",
       "add": [
        "dpv.komponenter[3]"
       ],
@@ -2692,17 +2813,8 @@
    },
    {
     "title": "Bygg elektronikkburet",
-    "note": "Pluss går fra cellene til sikringen, videre til reléet og ut på M6-bolten. Nødstoppen skal bryte reléet selv om ESP32 henger.",
+    "note": "Pluss går fra cellene til sikringen, videre til reléet og ut på M6-bolten. Nødstoppen skal bryte reléet selv om ESP32 henger. De to AJ-følerne limes på broen øverst, FA-føleren på den skrå broen.",
     "moves": [
-     {
-      "from": "+z",
-      "add": [
-       "dpv.sikringsholder"
-      ],
-      "on": [
-       "dpv.brett"
-      ]
-     },
      {
       "from": "+z",
       "add": [
@@ -2713,9 +2825,9 @@
       ]
      },
      {
-      "from": "+z",
+      "from": "+x",
       "add": [
-       "dpv.rele"
+       "dpv.sikringsholder"
       ],
       "on": [
        "dpv.brett"
@@ -2724,7 +2836,7 @@
      {
       "from": "+z",
       "add": [
-       "dpv.forlading"
+       "dpv.rele"
       ],
       "on": [
        "dpv.brett"
@@ -2749,7 +2861,7 @@
       ]
      },
      {
-      "from": "+z",
+      "from": "+x",
       "add": [
        "dpv.dcdc"
       ],
@@ -2787,17 +2899,29 @@
      {
       "from": "+z",
       "add": [
-       "dpv.komponenter[7]"
+       "dpv.hall[0]"
       ],
       "on": [
-       "dpv.dcdc"
+       "dpv.brett"
       ]
      },
      {
       "from": "+z",
       "add": [
-       "dpv.hall[0]",
        "dpv.hall[1]"
+      ],
+      "on": [
+       "dpv.brett"
+      ]
+     },
+     {
+      "from": [
+       0,
+       0.883,
+       0.469
+      ],
+      "add": [
+       "dpv.hall[2]"
       ],
       "on": [
        "dpv.brett"
@@ -2855,6 +2979,15 @@
      {
       "from": "-x",
       "add": [
+       "dpv.styrekort"
+      ],
+      "on": [
+       "dpv.skott3"
+      ]
+     },
+     {
+      "from": "-x",
+      "add": [
        "dpv.bur_foran"
       ],
       "on": [
@@ -2900,7 +3033,7 @@
    },
    {
     "title": "Skru trimvekten i frontpluggen",
-    "note": "Start med ca. 150 g. Antallet skiver justeres når scooteren veies i sjøvann.",
+    "note": "Start med ca. 60 g. Antallet skiver justeres når scooteren veies i sjøvann.",
     "moves": [
      {
       "from": "-x",
@@ -2965,18 +3098,9 @@
     ]
    },
    {
-    "title": "Sett på nesen",
-    "note": "Tre M5 holder både nese og plugg.",
+    "title": "Lås frontpluggen",
+    "note": "Tre settskruer M5 i flukt med røret. De skal bli sittende når nesen tas av.",
     "moves": [
-     {
-      "from": "-x",
-      "add": [
-       "dpv.nese"
-      ],
-      "on": [
-       "dpv.roer"
-      ]
-     },
      {
       "from": [
        0,
@@ -2985,10 +3109,10 @@
       ],
       "by": "screw",
       "add": [
-       "dpv.neseskruer[0]"
+       "dpv.frontskruer[0]"
       ],
       "on": [
-       "dpv.nese"
+       "dpv.roer"
       ]
      },
      {
@@ -2999,10 +3123,10 @@
       ],
       "by": "screw",
       "add": [
-       "dpv.neseskruer[1]"
+       "dpv.frontskruer[1]"
       ],
       "on": [
-       "dpv.nese"
+       "dpv.roer"
       ]
      },
      {
@@ -3013,10 +3137,10 @@
       ],
       "by": "screw",
       "add": [
-       "dpv.neseskruer[2]"
+       "dpv.frontskruer[2]"
       ],
       "on": [
-       "dpv.nese"
+       "dpv.roer"
       ]
      }
     ]
@@ -3040,16 +3164,6 @@
     "title": "Gjør bakpluggen klar",
     "note": "Mål at boltene er isolert fra hverandre.",
     "moves": [
-     {
-      "from": "+x",
-      "by": "screw",
-      "add": [
-       "dpv.ventil"
-      ],
-      "on": [
-       "dpv.plugg"
-      ]
-     },
      {
       "from": "-x",
       "add": [
@@ -3172,6 +3286,15 @@
      },
      {
       "from": "+x",
+      "add": [
+       "rotor.motoraksel"
+      ],
+      "on": [
+       "dpv.motor"
+      ]
+     },
+     {
+      "from": "+x",
       "by": "screw",
       "add": [
        "dpv.motorbolter[0]",
@@ -3247,12 +3370,21 @@
     "note": "Sett pinnen tilbake i akselen. Sjekk at ledeskovlene vrir motsatt vei av propellen. Drei for hånd. Det skal være ca. 1,5 mm klaring hele veien rundt.",
     "moves": [
      {
+      "from": "+y",
+      "add": [
+       "rotor.medbringer"
+      ],
+      "on": [
+       "rotor.motoraksel"
+      ]
+     },
+     {
       "from": "+x",
       "add": [
        "rotor.propell"
       ],
       "on": [
-       "dpv.motor"
+       "rotor.motoraksel"
       ]
      }
     ]
@@ -3482,10 +3614,14 @@
    },
    {
     "title": "Bygg avtrekkeren",
-    "note": "Lim magneten i armen. Avtrekkeren skal gå tilbake av seg selv når du slipper den.",
+    "note": "Stable to Ø8 × 5-magneter og lim dem i armen, samme vei som testen på benken viste. Mål at armen går fritt 1 til 2 mm over røret, og at avtrekkeren går helt tilbake av seg selv.",
     "moves": [
      {
-      "from": "-z",
+      "from": [
+       -0.208,
+       0,
+       -0.978
+      ],
       "add": [
        "av.magnet"
       ],
@@ -3584,8 +3720,21 @@
    },
    {
     "title": "Sett på nødstoppen",
-    "note": "Magneten har snor til håndleddet. Reléet skal åpne når den dras av.",
+    "note": "Lim magneten i bunnen av knappen. Snoren festes i samme ring som slepesnoren, bare 10 til 15 cm lengre. Ryker slepesnoren, drar scooteren av knappen selv. Fest den med 1–2 runder tape i setet, så den sitter løst fast. Den skal slippe ved 5 til 15 N, målt med fiskevekt.",
     "moves": [
+     {
+      "from": [
+       0,
+       -0.883,
+       -0.469
+      ],
+      "add": [
+       "dpv.nmagnet"
+      ],
+      "on": [
+       "dpv.noedstopp"
+      ]
+     },
      {
       "from": "+y",
       "glue": true,
@@ -3674,8 +3823,81 @@
     ]
    },
    {
+    "title": "Skru inn avlastningsventilen",
+    "note": "Stram til 3,5 Nm med O-ringen på utsiden. Vakuumtest huset her før hver tur: ta av nesen, skru ut den blå pluggen og sett på pumpen.",
+    "moves": [
+     {
+      "from": "-x",
+      "add": [
+       "dpv.ventil[0]",
+       "dpv.ventil[1]"
+      ],
+      "on": [
+       "dpv.frontplugg"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett på nesen",
+    "note": "Tre M4 holder bare nesen, så den kan tas av uten at huset åpnes.",
+    "moves": [
+     {
+      "from": "-x",
+      "add": [
+       "dpv.nese"
+      ],
+      "on": [
+       "dpv.roer"
+      ]
+     },
+     {
+      "from": [
+       0,
+       0,
+       1
+      ],
+      "by": "screw",
+      "add": [
+       "dpv.neseskruer[0]"
+      ],
+      "on": [
+       "dpv.nese"
+      ]
+     },
+     {
+      "from": [
+       0,
+       -0.866,
+       -0.5
+      ],
+      "by": "screw",
+      "add": [
+       "dpv.neseskruer[1]"
+      ],
+      "on": [
+       "dpv.nese"
+      ]
+     },
+     {
+      "from": [
+       0,
+       0.866,
+       -0.5
+      ],
+      "by": "screw",
+      "add": [
+       "dpv.neseskruer[2]"
+      ],
+      "on": [
+       "dpv.nese"
+      ]
+     }
+    ]
+   },
+   {
     "title": "Kontroller dødmannsbryteren tørt",
-    "note": "Gjør dette uten propell. Motoren skal stoppe når avtrekkeren slippes, når signalet kuttes og når nødstoppen dras.",
+    "note": "Uten propell. Motoren skal bli strømløs når avtrekkeren slippes og når nødstoppen dras. Klem fast avtrekkeren og trekk ut signalledningen: da skal ESC-en stoppe selv. Mål til slutt at begge sperrediodene sperrer.",
     "show": [
      "av.avtrekker[0]",
      "av.avtrekker[1]",
@@ -3705,7 +3927,7 @@
    {
     "count": 1,
     "name": "Avløpsrør PP 110 × 3,8 SN8",
-    "note": "349 mm til huset og minst 200 mm til trykkprøver. Biltema"
+    "note": "340 mm til huset og minst 200 mm til trykkprøver. Biltema"
    },
    {
     "count": 1,
@@ -3724,8 +3946,8 @@
    },
    {
     "count": 1,
-    "name": "Smart-BMS 7S 30 A med NTC",
-    "note": "JBD mini. Datablad må bekreftes før kjøp"
+    "name": "JBD SP14S004, Li-ion, 30 A",
+    "note": "Velg Li-ion, ikke LiFePO4. UART-kabel må være med"
    },
    {
     "count": 1,
@@ -3738,8 +3960,28 @@
    },
    {
     "count": 1,
-    "name": "Forladingsrelé 24 V og motstand 47 Ω 10 W",
-    "note": "Antatte typer, må verifiseres"
+    "name": "Motstand 47 Ω 10 W",
+    "note": "Forlading av ESC-en"
+   },
+   {
+    "count": 2,
+    "name": "IRF9540N, TO-220",
+    "note": "Bryter styrestrømmen for avtrekker og nødstopp"
+   },
+   {
+    "count": 1,
+    "name": "IRLZ44N, TO-220",
+    "note": "Styrer reléspolen"
+   },
+   {
+    "count": 3,
+    "name": "Diode 1N5408",
+    "note": "To i forladingen og én over spolen"
+   },
+   {
+    "count": 1,
+    "name": "Sikring 1 A med holder",
+    "note": "Til styrestrømmen"
    },
    {
     "count": 1,
@@ -3747,12 +3989,18 @@
    },
    {
     "count": 1,
-    "name": "DC-DC 29 V til 5 V"
+    "name": "Pololu D24V5F5",
+    "note": "5 V, tåler 36 V inn"
    },
    {
     "count": 2,
-    "name": "Hall-føler",
-    "note": "Én til gass, én til nødstopp"
+    "name": "DRV5023AJ, TO-92",
+    "note": "To uavhengige følere til avtrekkeren"
+   },
+   {
+    "count": 1,
+    "name": "DRV5023FA, TO-92",
+    "note": "Til nødstoppen"
    },
    {
     "count": 2,
@@ -3770,8 +4018,13 @@
    },
    {
     "count": 1,
-    "name": "Vakuum- og avlastningsventil",
-    "note": "Må slippe ut trykk innenfra"
+    "name": "Blue Robotics Pressure Relief Valve M10",
+    "note": "Slipper ut gass ved 0,8 bar overtrykk. Brukes også til vakuumtest"
+   },
+   {
+    "count": 1,
+    "name": "Vakuumplugg og håndpumpe",
+    "note": "Lånes om mulig. Vakuumpluggen må være den nye typen"
    },
    {
     "count": 3,
@@ -3779,14 +4032,19 @@
     "note": "To M6 til strøm og én M4 til signal"
    },
    {
-    "count": 6,
-    "name": "Skrue M5 A4, senkes ikke",
-    "note": "Til nese og bakplugg"
+    "count": 3,
+    "name": "Settskrue M5 × 12 A4",
+    "note": "Låser frontpluggen, i flukt med røret"
    },
    {
     "count": 3,
+    "name": "Skrue M5 × 12 A4",
+    "note": "Låser bakpluggen"
+   },
+   {
+    "count": 6,
     "name": "Skrue M4 × 12 A4",
-    "note": "Til halekonen"
+    "note": "Til nesen og halen"
    },
    {
     "count": 4,
@@ -3829,9 +4087,9 @@
     "note": "Tre stag à 96 mm og én aksel à 76 mm. Biltema"
    },
    {
-    "count": 2,
+    "count": 3,
     "name": "Neodymmagnet Ø8 × 5",
-    "note": "I tillegg en til nødstoppen"
+    "note": "To i avtrekkeren og én i nødstoppen"
    },
    {
     "count": 2,
@@ -3840,7 +4098,7 @@
    },
    {
     "name": "M6-bolt og trimskiver A4",
-    "note": "Ca. 150 g skiver"
+    "note": "60 g til å begynne med, og ca. 150 g i reserve"
    },
    {
     "name": "Nikkelstrimmel 0,3 mm og FR4-plate 0,8 mm"
@@ -4645,7 +4903,7 @@
       "button": "Klem inn avtrekkeren",
       "for": 0.5,
       "drive": "avtrekk",
-      "to": 20
+      "to": 22
      },
      {
       "t": 0.8,
@@ -4688,6 +4946,19 @@
      },
      {
       "t": 7,
+      "for": 0.8,
+      "change": "dpv.nmagnet",
+      "bodies": [
+       "dpv.nmagnet"
+      ],
+      "shift": [
+       0,
+       45,
+       25
+      ]
+     },
+     {
+      "t": 7,
       "for": 0.3,
       "change": "jet",
       "opacity": 0
@@ -4699,6 +4970,19 @@
       "change": "dpv.noedstopp",
       "bodies": [
        "dpv.noedstopp"
+      ],
+      "shift": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "t": 11,
+      "for": 0.8,
+      "change": "dpv.nmagnet",
+      "bodies": [
+       "dpv.nmagnet"
       ],
       "shift": [
        0,
