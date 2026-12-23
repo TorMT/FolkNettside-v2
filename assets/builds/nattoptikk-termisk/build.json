@@ -4,7 +4,7 @@
  "project": "nattoptikk",
  "title": "Nattoptikk – termisk modul",
  "imported": "2026-12-23",
- "sourceVersion": "1798009528-3afa",
+ "sourceVersion": "1798009978-d40d",
  "up": "z",
  "model": "model.glb?v=475abac0c7",
  "bodies": [
@@ -1200,7 +1200,7 @@
  },
  "try": {
   "title": "Try it",
-  "about": "",
+  "about": "Illustrert, ikke simulert. «Se gjennom» etterligner ca. 19° synsfelt (9,1 mm linse), men ikke den ekte 256×192-oppløsningen. Rådyret står på 44 m, mennesket på 71 m og hunden på 100 m. Anslått rekkevidde for et rådyr (Johnson-kriterier): oppdage ca. 284 m, kjenne igjen ca. 71 m, identifisere ca. 44 m. Ikke bestem skudd ut fra termisk bilde alene.",
   "result": "illustrated",
   "camera": {
    "from": [
@@ -1494,11 +1494,317 @@
       "to": "0 deg"
      }
     ]
+   },
+   {
+    "title": "Se gjennom",
+    "camera": {
+     "from": [
+      245,
+      8
+     ],
+     "at": [
+      0,
+      40,
+      1560
+     ],
+     "span": 1500
+    },
+    "let": {},
+    "lights": {},
+    "taps": {},
+    "joints": {},
+    "electronics": null,
+    "props": {
+     "raadyr": {
+      "at": [
+       400,
+       -12892,
+       0
+      ],
+      "shapes": []
+     },
+     "menneske": {
+      "at": [
+       -1100,
+       -20803,
+       0
+      ],
+      "shapes": [
+       {
+        "cylinder": [
+         340,
+         850
+        ],
+        "at": [
+         0,
+         0,
+         425
+        ],
+        "color": "#2f3b52"
+       },
+       {
+        "box": [
+         420,
+         260,
+         640
+        ],
+        "at": [
+         0,
+         0,
+         1190
+        ],
+        "color": "#6b4a2a"
+       },
+       {
+        "ball": 230,
+        "at": [
+         0,
+         0,
+         1640
+        ],
+        "color": "#d9b48f"
+       }
+      ]
+     },
+     "hund": {
+      "at": [
+       1700,
+       -29300,
+       0
+      ],
+      "shapes": [
+       {
+        "ball": [
+         780,
+         260,
+         300
+        ],
+        "at": [
+         0,
+         0,
+         520
+        ],
+        "color": "#7a6248"
+       },
+       {
+        "ball": [
+         260,
+         170,
+         190
+        ],
+        "at": [
+         430,
+         0,
+         700
+        ],
+        "color": "#6a5440"
+       },
+       {
+        "cylinder": [
+         70,
+         400
+        ],
+        "at": [
+         260,
+         80,
+         200
+        ],
+        "color": "#5e4a38"
+       },
+       {
+        "cylinder": [
+         70,
+         400
+        ],
+        "at": [
+         260,
+         -80,
+         200
+        ],
+        "color": "#5e4a38"
+       },
+       {
+        "cylinder": [
+         70,
+         400
+        ],
+        "at": [
+         -260,
+         80,
+         200
+        ],
+        "color": "#5e4a38"
+       },
+       {
+        "cylinder": [
+         70,
+         400
+        ],
+        "at": [
+         -260,
+         -80,
+         200
+        ],
+        "color": "#5e4a38"
+       }
+      ]
+     },
+     "traer": {
+      "at": [
+       0,
+       -40000,
+       0
+      ],
+      "shapes": []
+     },
+     "termisk_bakke": {
+      "opacity": 0,
+      "shapes": [
+       {
+        "box": [
+         40000,
+         46000,
+         4
+        ],
+        "at": [
+         0,
+         -23500,
+         6
+        ],
+        "color": "#1c1c1e",
+        "finish": "matte"
+       }
+      ]
+     },
+     "termisk_bakgrunn": {
+      "opacity": 0,
+      "shapes": [
+       {
+        "box": [
+         60000,
+         600,
+         30000
+        ],
+        "at": [
+         0,
+         -46000,
+         15000
+        ],
+        "color": "#2b2b2e",
+        "finish": "matte"
+       }
+      ]
+     }
+    },
+    "sliders": [],
+    "steps": [
+     {
+      "t": 0.3,
+      "button": "Ta av solhetta",
+      "for": 0.6,
+      "drive": "cap_off",
+      "to": "25 mm"
+     },
+     {
+      "t": 1.2,
+      "button": "Se gjennom",
+      "camera": {
+       "from": [
+        180,
+        1
+       ],
+       "at": [
+        0,
+        -30000,
+        1200
+       ],
+       "span": 34766
+      },
+      "for": 2
+     },
+     {
+      "t": 1.4,
+      "for": 1.2,
+      "change": "design",
+      "opacity": 0
+     },
+     {
+      "t": 3.6,
+      "button": "Termisk bilde",
+      "for": 1,
+      "change": "termisk_bakke",
+      "opacity": 1
+     },
+     {
+      "t": 3.6,
+      "for": 1,
+      "change": "termisk_bakgrunn",
+      "opacity": 1
+     },
+     {
+      "t": 3.6,
+      "for": 1,
+      "change": "traer",
+      "color": "#3a3a3c"
+     },
+     {
+      "t": 3.6,
+      "for": 1,
+      "change": "raadyr",
+      "color": "#ffffff",
+      "glow": 1
+     },
+     {
+      "t": 3.6,
+      "for": 1,
+      "change": "menneske",
+      "color": "#ffffff",
+      "glow": 1
+     },
+     {
+      "t": 3.6,
+      "for": 1,
+      "change": "hund",
+      "color": "#f2f2f2",
+      "glow": 0.9
+     },
+     {
+      "t": 5.4,
+      "button": "Digital zoom 2×",
+      "camera": {
+       "from": [
+        180,
+        1
+       ],
+       "at": [
+        0,
+        -30000,
+        1200
+       ],
+       "span": 17383
+      },
+      "for": 1.2
+     },
+     {
+      "t": 7.2,
+      "button": "Tilbake til 1×",
+      "camera": {
+       "from": [
+        180,
+        1
+       ],
+       "at": [
+        0,
+        -30000,
+        1200
+       ],
+       "span": 34766
+      },
+      "for": 1.2
+     }
+    ]
    }
   ],
-  "omitted": [
-   "personer og dyr",
-   "måleravlesninger"
-  ]
+  "omitted": []
  }
 }
