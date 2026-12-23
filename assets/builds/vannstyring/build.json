@@ -1,11 +1,12 @@
 {
  "v": 1,
  "slug": "vannstyring",
+ "project": "vanningsanlegg",
  "title": "Vannstyring – Sandalen Gård",
  "imported": "2026-12-23",
  "sourceVersion": "1798068786-5453",
  "up": "z",
- "model": "model.glb?v=99123c522f",
+ "model": "model.glb?v=860f5a47e9",
  "bodies": [
   {
    "name": "room",
