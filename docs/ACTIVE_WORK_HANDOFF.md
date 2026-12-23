@@ -350,3 +350,7 @@ Branch `feat/flere-3d-builds`: Try it for the DPV (rev A7), and an importer and 
 ## Nattoptikk project with model tabs — 2026-12-23
 
 Branch `feat/nattoptikk-prosjekt`: new project `nattoptikk` (modular thermal + NVG night optic, binocular bridge) with Build it / Try it imported for `nattoptikk-termisk` (3D Builds version 1798009528-3afa) and `nattoptikk-nvg` (1798009399-cee0). Adds `modelTabs` / `modelGroupText` to `data/projects.json` entries: model groups render as accessible tabs (`renderModels`, `bindProjectTabs`), covered by `tests/project-model-tabs.test.mjs`. Modelled only, not built or tested; ranges are Johnson-criteria estimates. The build player could not be viewed in the sandbox (esm.sh blocked); check `assets/builds/index.html?modell=nattoptikk-termisk` and `-nvg` at 320/390 px in a real browser.
+
+## Nattoptikk fusion binocular tab — 2026-12-23
+
+Branch `feat/nattoptikk-fusjon`: third model tab *Fusjon* on project `nattoptikk`, with Build it / Try it imported from 3D Builds design `nattoptikk-fusjon` (version 1798016742-5d21): both units on a printed fusion bridge, Wi-Fi image fusion described in Build it, prices incl. 25 % MVA. Modelled only; fusion software and Wi-Fi latency untested on hardware.
