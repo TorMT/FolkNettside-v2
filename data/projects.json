@@ -674,7 +674,8 @@
     "modelTabs": true,
     "modelGroupText": {
       "Termisk": "Ser varme. Fungerer i totalt mørke og gjennom lett vegetasjon, men gir lav oppløsning. Eksakte deler: ca. 4 100 kr, sparevariant ca. 3 500 kr.",
-      "NVG": "Lavlyskamera med IR-lys. Gir skarpere bilde enn termisk, men trenger litt lys eller IR. Se aldri inn i IR-lampen. Eksakte deler: ca. 2 300 kr, sparevariant ca. 1 700 kr."
+      "NVG": "Lavlyskamera med IR-lys. Gir skarpere bilde enn termisk, men trenger litt lys eller IR. Se aldri inn i IR-lampen. Eksakte deler: ca. 2 300 kr, sparevariant ca. 1 700 kr.",
+      "Fusjon": "Termisk og NVG låst sammen på en printet fusjonsbro. Den termiske enheten sender bildet over Wi-Fi til NVG-enheten, som legger varmeflekkene oppå lavlysbildet og sender det samlede bildet tilbake til begge okularene. Hele systemet med 25 % mva: ca. 6 600 kr, sparevariant ca. 5 400 kr."
     },
     "models": [
       {
@@ -700,6 +701,18 @@
           "Pris: ca. 2 300 kr med eksakte deler"
         ],
         "url": "./assets/builds/index.html?modell=nattoptikk-nvg"
+      },
+      {
+        "title": "Fusjonsbinokular",
+        "group": "Fusjon",
+        "image": "./assets/demos/nattoptikk/img/fusjon.jpg",
+        "alt": "Termisk og NVG-monokular side om side på en oransje printet fusjonsbro",
+        "text": "Begge enhetene på en stiv fusjonsbro med låste akser, 65 mm øyeavstand og kabelkanal.",
+        "facts": [
+          "Fusjon: termiske varmeflekker oppå lavlysbildet (ca. 0,1 s forsinkelse)",
+          "Hele systemet: ca. 6 600 kr inkl. mva"
+        ],
+        "url": "./assets/builds/index.html?modell=nattoptikk-fusjon"
       }
     ]
   },
