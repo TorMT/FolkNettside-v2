@@ -692,7 +692,7 @@
     "coverAlt": "Tre oppsett av modulsystemet side om side: termisk alt-i-ett, mono med batterimodul og kikkert med én kjerne",
     "modelTabs": true,
     "modelGroupText": {
-      "System": "Hele modulsystemet med ti oppsett (A, C–J) på én felles kjerne. Priser inkl. 25 % mva: kjerne ca. 2 450 kr (billig variant ca. 900 kr), termisk pod ca. 2 470 kr, NVG-pod ca. 570 kr + linse ca. 150–300 kr, IR-klips ca. 270 kr, batterimodul ca. 1 180 kr, hengselbro ca. 330 kr. Prøv «Se gjennom»-simulatoren for å se bildet på ulike avstander.",
+      "System": "Hele modulsystemet med ti oppsett (A, C–J) på én felles kjerne. Priser inkl. 25 % mva: kjerne ca. 2 450 kr (billig variant ca. 900 kr), termisk pod ca. 2 470 kr, NVG-pod ca. 570 kr + linse ca. 150–300 kr, IR-klips ca. 270 kr, batterimodul ca. 1 180 kr, hengselbro ca. 330 kr. Prøv «Se gjennom» lenger ned på siden: dra rundt i okularet og se skogkanten gjennom termisk, NVG og fusjon.",
       "Termisk": "Ser varme. Fungerer i totalt mørke og gjennom lett vegetasjon, men gir lav oppløsning. Priser inkl. 25 % mva: kjerne ca. 2 450 kr (billig variant ca. 900 kr) + termisk pod ca. 2 470 kr = ca. 4 920 kr (ca. 3 370 kr med billig kjerne). Avstandsmåler-klips (905 nm, Class 1) ca. 2 400 kr.",
       "NVG": "Lavlyskamera med 16 mm linse og IR-lys som klips (850 eller 940 nm). Skarpere bilde enn termisk, men trenger litt lys eller IR. Se aldri inn i IR-lyset. Priser inkl. 25 % mva: kjerne ca. 2 450 kr + NVG-pod ca. 570 kr + linse ca. 150–300 kr + IR-klips ca. 270 kr = ca. 3 500 kr (ca. 2 000 kr med billig kjerne).",
       "Fusjon": "To like kjerner på hengselbroen: termisk til venstre, NV med IR til høyre, ca. 8 760 kr inkl. mva (ca. 5 660 kr med to billige kjerner). Øyeavstand 56–66 mm, bussen går gjennom hengselet, og svalehalen passer hjelmfester av PVS-14-typen (kun observasjon, sjekk mot ditt feste)."
@@ -749,9 +749,16 @@
     ],
     "links": [
       {
-        "label": "Se gjennom: termisk, NV og fusjon på ulike avstander",
-        "url": "./assets/demos/nattoptikk/se-gjennom.html",
+        "label": "Se gjennom i full skjerm",
+        "url": "./assets/demos/nattoptikk/simulator.html",
         "primary": true
+      }
+    ],
+    "embeds": [
+      {
+        "src": "./assets/demos/nattoptikk/simulator.html",
+        "title": "Se gjennom",
+        "text": "Stå i kanten av et jorde om natta og se mot skogen: dra eller sveip for å se deg rundt, klyp for zoom, og bytt mellom øyet, termisk, NVG med IR og fusjon. Avstandsmåler, kompass og pinging vises i okularet når modulene er klikket på. Illustrert simulering, beregnet fra den ekte optikken."
       }
     ]
   },
