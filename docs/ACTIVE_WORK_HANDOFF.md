@@ -346,3 +346,7 @@ Branch `dykkelykt-rev-a9`: dive light page, project card, rev A9 images and STL/
 ## 3D Builds: DPV — 2026-12-22
 
 Branch `feat/flere-3d-builds`: Try it for the DPV (rev A7), and an importer and player that handle nested sub-assemblies, STEP bodies, taps and spring joints. The DPV is modelled only, not built or tested.
+
+## Nattoptikk project with model tabs — 2026-12-23
+
+Branch `feat/nattoptikk-prosjekt`: new project `nattoptikk` (modular thermal + NVG night optic, binocular bridge) with Build it / Try it imported for `nattoptikk-termisk` (3D Builds version 1798009528-3afa) and `nattoptikk-nvg` (1798009399-cee0). Adds `modelTabs` / `modelGroupText` to `data/projects.json` entries: model groups render as accessible tabs (`renderModels`, `bindProjectTabs`), covered by `tests/project-model-tabs.test.mjs`. Modelled only, not built or tested; ranges are Johnson-criteria estimates. The build player could not be viewed in the sandbox (esm.sh blocked); check `assets/builds/index.html?modell=nattoptikk-termisk` and `-nvg` at 320/390 px in a real browser.

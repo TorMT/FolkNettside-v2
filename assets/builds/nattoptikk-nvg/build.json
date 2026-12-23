@@ -1,0 +1,2637 @@
+{
+ "v": 1,
+ "slug": "nattoptikk-nvg",
+ "project": "nattoptikk",
+ "title": "Nattoptikk – NVG-modul",
+ "imported": "2026-12-23",
+ "sourceVersion": "1798010019-132c",
+ "up": "z",
+ "model": "model.glb?v=51cf9c3435",
+ "bodies": [
+  {
+   "name": "body",
+   "file": "body",
+   "label": "Core body",
+   "color": "#5a5f64",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -28,
+    -64,
+    3,
+    28,
+    56,
+    73
+   ]
+  },
+  {
+   "name": "base",
+   "file": "base_plate",
+   "label": "Base plate",
+   "color": "#4b4f53",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -28,
+    -58,
+    0,
+    28,
+    50,
+    9
+   ]
+  },
+  {
+   "name": "pod",
+   "file": "nvg_pod",
+   "label": "NVG pod",
+   "color": "#6b7046",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -26.8,
+    -93,
+    10,
+    26.8,
+    -58.3,
+    62
+   ]
+  },
+  {
+   "name": "cap",
+   "file": "nvg_cap",
+   "label": "NVG front cap",
+   "color": "#5a5f64",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -26,
+    -104,
+    10,
+    26,
+    -72.9,
+    62
+   ]
+  },
+  {
+   "name": "camera",
+   "file": "nvg_camera",
+   "label": "IMX462 starlight camera",
+   "color": "#1f5f9e",
+   "material": "FR4",
+   "made": null,
+   "bought": true,
+   "designation": "Waveshare IMX462 2MP IR-CUT Camera (A), SKU 30450, 90 deg, F2, 3.95 mm",
+   "bounds": [
+    -19,
+    -97.6,
+    17,
+    19,
+    -71,
+    55
+   ]
+  },
+  {
+   "name": "ir",
+   "file": "ir_module",
+   "label": "IR illuminator housing",
+   "color": "#6b7046",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -18.99,
+    -66,
+    69.2,
+    19,
+    -26,
+    111.998
+   ]
+  },
+  {
+   "name": "led",
+   "file": "ir_led",
+   "label": "IR LED board",
+   "color": "#2a2a2a",
+   "material": "FR4",
+   "made": null,
+   "bought": true,
+   "designation": "Waveshare Infrared LED Board (B), SKU 10670, 3 W 850 nm, light sensor and threshold pot",
+   "bounds": [
+    -15.99,
+    -62.1,
+    77.002,
+    16,
+    -56,
+    108.998
+   ]
+  },
+  {
+   "name": "cap_screws[0]",
+   "file": "screw",
+   "label": "Screw M2.5",
+   "color": "#b8bcc0",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "ISO 10642 M2.5 x 8",
+   "bounds": [
+    -2.6,
+    -96,
+    56,
+    2.6,
+    -88,
+    61.2
+   ]
+  },
+  {
+   "name": "cap_screws[1]",
+   "file": "screw",
+   "label": "Screw M2.5",
+   "color": "#b8bcc0",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "ISO 10642 M2.5 x 8",
+   "bounds": [
+    -2.6,
+    -96,
+    10.8,
+    2.6,
+    -88,
+    16
+   ]
+  },
+  {
+   "name": "screws[0]",
+   "file": "screw",
+   "label": "Screw M2.5",
+   "color": "#b8bcc0",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "ISO 10642 M2.5 x 8",
+   "bounds": [
+    18.9,
+    -54.1,
+    0,
+    24.1,
+    -48.9,
+    8
+   ]
+  },
+  {
+   "name": "screws[1]",
+   "file": "screw",
+   "label": "Screw M2.5",
+   "color": "#b8bcc0",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "ISO 10642 M2.5 x 8",
+   "bounds": [
+    -24.1,
+    -54.1,
+    0,
+    -18.9,
+    -48.9,
+    8
+   ]
+  },
+  {
+   "name": "screws[2]",
+   "file": "screw",
+   "label": "Screw M2.5",
+   "color": "#b8bcc0",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "ISO 10642 M2.5 x 8",
+   "bounds": [
+    18.9,
+    40.9,
+    0,
+    24.1,
+    46.1,
+    8
+   ]
+  },
+  {
+   "name": "screws[3]",
+   "file": "screw",
+   "label": "Screw M2.5",
+   "color": "#b8bcc0",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "ISO 10642 M2.5 x 8",
+   "bounds": [
+    -24.1,
+    40.9,
+    0,
+    -18.9,
+    46.1,
+    8
+   ]
+  },
+  {
+   "name": "eyepiece",
+   "file": "eyepiece",
+   "label": "Eyepiece barrel",
+   "color": "#5a5f64",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -20.946,
+    46.5,
+    15.01,
+    20.946,
+    76.5,
+    56.99
+   ]
+  },
+  {
+   "name": "lens",
+   "file": "eye_lens",
+   "label": "Eyepiece lens",
+   "color": "#9fc4d8",
+   "material": "Acrylic",
+   "made": null,
+   "bought": true,
+   "designation": "Edmund Optics #66-008, 25 mm dia x 25 mm FL plastic asphere, uncoated",
+   "bounds": [
+    -12.49,
+    62.8,
+    23.502,
+    12.5,
+    70.2,
+    48.498
+   ]
+  },
+  {
+   "name": "eyecup",
+   "file": "eyecup",
+   "label": "Eyecup",
+   "color": "#3a3c3e",
+   "material": "TPU",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -25,
+    70.7,
+    11,
+    25,
+    93,
+    61
+   ]
+  },
+  {
+   "name": "cell",
+   "file": "cell_18650",
+   "label": "18650 cell",
+   "color": "#2f6db5",
+   "material": "Li-ion cell",
+   "made": null,
+   "bought": true,
+   "designation": "Protected button-top 18650, 3400 mAh, about 69.5 mm (Nitecore NL1834 or Panasonic NCR18650GA protected)",
+   "bounds": [
+    -21.2,
+    -36,
+    3.3,
+    -2.8,
+    33.5,
+    21.7
+   ]
+  },
+  {
+   "name": "holder",
+   "file": "cell_holder",
+   "label": "18650 cell holder",
+   "color": "#1c1c1c",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "Keystone 1042P SMT holder for 18650 (long cells), 77.05 x 20.65 x 14.86 mm",
+   "bounds": [
+    -22.325,
+    -39.775,
+    3,
+    -1.675,
+    37.275,
+    17.86
+   ]
+  },
+  {
+   "name": "boost",
+   "file": "boost",
+   "label": "5 V boost regulator",
+   "color": "#1d4f91",
+   "material": "FR4",
+   "made": null,
+   "bought": true,
+   "designation": "Pololu U3V40F5 5 V step-up regulator (item 4012), 15.2 x 15.2 mm",
+   "bounds": [
+    4.4,
+    8.4,
+    3,
+    19.6,
+    23.6,
+    8.1
+   ]
+  },
+  {
+   "name": "cap_eye",
+   "file": "eye_cap",
+   "label": "Eyepiece cap",
+   "color": "#e8752a",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -27,
+    88.1,
+    9,
+    27,
+    96.1,
+    63
+   ]
+  },
+  {
+   "name": "pi_board",
+   "file": "pi_zero",
+   "label": "Raspberry Pi Zero 2 W",
+   "color": "#2e7d4f",
+   "material": "FR4",
+   "made": null,
+   "bought": true,
+   "designation": "Raspberry Pi Zero 2 W",
+   "bounds": [
+    -15,
+    -36,
+    26,
+    15,
+    29,
+    28.8
+   ]
+  },
+  {
+   "name": "charger",
+   "file": "charger",
+   "label": "TP4056 USB-C charger",
+   "color": "#3b5fa8",
+   "material": "FR4",
+   "made": null,
+   "bought": true,
+   "designation": "TP4056 USB-C 1 A Li-ion charger with DW01A + 8205A protection, 26 x 17 mm",
+   "bounds": [
+    -1,
+    -34.5,
+    4,
+    25,
+    -17.5,
+    8.4
+   ]
+  },
+  {
+   "name": "display",
+   "file": "display",
+   "label": "1.3 inch display",
+   "color": "#1f2a44",
+   "material": "FR4",
+   "made": null,
+   "bought": true,
+   "designation": "Adafruit 4313 1.3 in 240x240 ST7789 IPS breakout, 35.8 x 35.8 mm",
+   "bounds": [
+    -17.9,
+    36.3,
+    18.1,
+    17.9,
+    41.6,
+    53.9
+   ]
+  },
+  {
+   "name": "buttons[0]",
+   "file": "buttons",
+   "label": "Button cap",
+   "color": "#e8752a",
+   "material": "TPU",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -5.7,
+    -25.694,
+    63.9,
+    5.7,
+    -14.306,
+    71.5
+   ]
+  },
+  {
+   "name": "buttons[1]",
+   "file": "buttons",
+   "label": "Button cap",
+   "color": "#e8752a",
+   "material": "TPU",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -5.7,
+    -13.694,
+    63.9,
+    5.7,
+    -2.306,
+    71.5
+   ]
+  },
+  {
+   "name": "buttons[2]",
+   "file": "buttons",
+   "label": "Button cap",
+   "color": "#e8752a",
+   "material": "TPU",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -5.7,
+    -1.694,
+    63.9,
+    5.7,
+    9.694,
+    71.5
+   ]
+  },
+  {
+   "name": "buttons[3]",
+   "file": "buttons",
+   "label": "Button cap",
+   "color": "#e8752a",
+   "material": "TPU",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -5.7,
+    10.306,
+    63.9,
+    5.7,
+    21.694,
+    71.5
+   ]
+  },
+  {
+   "name": "band",
+   "file": "grip_band",
+   "label": "Grip band",
+   "color": "#e8752a",
+   "material": "TPU",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -28.3,
+    28.2,
+    3,
+    28.3,
+    33.8,
+    68.3
+   ]
+  },
+  {
+   "name": "button_board",
+   "file": "button_board",
+   "label": "Button board",
+   "color": "#3d6b3f",
+   "material": "FR4",
+   "made": null,
+   "bought": true,
+   "designation": "Perfboard strip 8 x 50 mm with 4 tactile switches 6 x 6 mm",
+   "bounds": [
+    -4,
+    -27,
+    58.6,
+    4,
+    23,
+    63.7
+   ]
+  },
+  {
+   "name": "power",
+   "file": "power_switch",
+   "label": "Power switch",
+   "color": "#c0c4c8",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "SS12D00 slide switch, SPDT, 2.54 mm pitch",
+   "bounds": [
+    7.7,
+    28.2,
+    -1,
+    16.3,
+    31.8,
+    6.5
+   ]
+  },
+  {
+   "name": "insert",
+   "file": "tripod_insert",
+   "label": "Tripod insert",
+   "color": "#c9a54a",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "Heat-set insert 1/4-20, 8 mm OD, 6 mm long",
+   "bounds": [
+    8,
+    -4,
+    0,
+    16,
+    4,
+    6
+   ]
+  },
+  {
+   "name": "bridge",
+   "file": "coupler",
+   "label": "Binocular bridge",
+   "color": "#e8752a",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    8.2,
+    -36,
+    50,
+    55.8,
+    16,
+    62
+   ]
+  }
+ ],
+ "params": {
+  "body": {
+   "wall": 3,
+   "axis_z": 36,
+   "rod_d": 5.3
+  },
+  "ir_module": {
+   "axis_ir": 93
+  },
+  "nvg_cap": {
+   "axis_z": 36,
+   "side": 52
+  },
+  "nvg_pod": {
+   "axis_z": 36,
+   "side": 52
+  }
+ },
+ "joints": [
+  {
+   "name": "pod_lock",
+   "kind": "revolute",
+   "range": [
+    0,
+    60
+   ],
+   "start": 0,
+   "screws": {
+    "pod": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0.00001,
+      0,
+      36
+     ],
+     "turn": 1,
+     "slide": 0
+    },
+    "cap": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      36.00001
+     ],
+     "turn": 1,
+     "slide": 0
+    },
+    "camera": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      36
+     ],
+     "turn": 1,
+     "slide": 0
+    },
+    "cap_screws[0]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0.00022,
+      0,
+      36.00007
+     ],
+     "turn": 1,
+     "slide": 0
+    },
+    "cap_screws[1]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0.00003,
+      0,
+      36.00002
+     ],
+     "turn": 1,
+     "slide": 0
+    }
+   }
+  },
+  {
+   "name": "focus",
+   "kind": "prismatic",
+   "range": [
+    0,
+    5
+   ],
+   "start": 0.5,
+   "screws": {
+    "eyepiece": {
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "lens": {
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "eyecup": {
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "cap_eye": {
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    }
+   }
+  },
+  {
+   "name": "ir_slide",
+   "kind": "prismatic",
+   "range": [
+    -30,
+    0
+   ],
+   "start": 0,
+   "screws": {
+    "ir": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": -1
+    },
+    "led": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": -1
+    }
+   }
+  },
+  {
+   "name": "eye_cap_on",
+   "kind": "prismatic",
+   "range": [
+    0,
+    40
+   ],
+   "start": 0,
+   "screws": {
+    "cap_eye": {
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    }
+   }
+  },
+  {
+   "name": "ipd",
+   "kind": "prismatic",
+   "range": [
+    0,
+    7
+   ],
+   "start": 2,
+   "screws": {
+    "bridge": {
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    }
+   }
+  }
+ ],
+ "build": {
+  "title": "Build it",
+  "about": "Skriv ut delene, kjøp elektronikken og sett NVG-enheten sammen",
+  "before": [
+   {
+    "title": "Dette koster NVG-enheten",
+    "note": "Omtrentlige priser levert i Norge, med 25 % mva: Waveshare IMX462 IR-CUT Camera (A) ca. 510 kr, Zero-kamerakabel 22-pin ca. 40 kr, Waveshare Infrared LED Board (B) ca. 60 kr, Raspberry Pi Zero 2 W ca. 250 kr, Adafruit 4313 skjerm ca. 230 kr, Edmund Optics #66-008 okularlinse ca. 470 kr, Nitecore NL1834 ca. 250 kr, Keystone 1042P holder ca. 70 kr, TP4056 USB-C lader med NTC ca. 40 kr, Pololu U3V40F5 ca. 135 kr, bryter, knapper, MOSFET og motstander ca. 40 kr, microSD ca. 80 kr, skruer og 1/4\"-innsats ca. 50 kr, Kapton, ledning og krympestrømpe ca. 70 kr. Alt printet er gratis. Totalt ca. 2 300 kr. Sparevariant: en generisk 25 mm okularlinse fra AliExpress og en bar 1,3\" ST7789-modul i stedet for Edmund-linsen og Adafruit-skjermen sparer ca. 570 kr, til ca. 1 700 kr, men da må skjermrammen og linsesetet sjekkes mot delene."
+   },
+   {
+    "title": "Mål delene når de kommer",
+    "note": "Poden er tegnet for et kamerakort på 38 x 38 mm med linse på 14 mm, IR-huset for et rundt LED-kort på 32 mm, og skjermrammen for Adafruit 4313 (35,8 x 35,8 mm, hullavstand ca. 30,4 mm). Avviker målene dine, må lommene endres før du printer."
+   },
+   {
+    "title": "Ikke se inn i IR-lampen",
+    "note": "850 nm-lyset er nesten usynlig, men sterkt på kort hold. Ikke se rett inn i lampen og ikke rett den mot andres øyne når den er på."
+   }
+  ],
+  "making": [
+   {
+    "bodies": [
+     "body"
+    ],
+    "steps": [
+     {
+      "title": "Skriv ut kroppen i PLA",
+      "note": "Med den åpne undersiden ned mot platen. Støtte bare under USB-hullet og skinnen på toppen. 3 vegger og 20 % fyll.",
+      "by": "print",
+      "from": "+z"
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "pod",
+     "cap",
+     "ir"
+    ],
+    "steps": [
+     {
+      "title": "Skriv ut pod, frontdeksel og IR-hus",
+      "note": "I PLA. Poden med kragen opp, dekselet med frontplaten ned, IR-huset stående på bakenden.",
+      "by": "print"
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "buttons[0]",
+     "band",
+     "eyecup"
+    ],
+    "steps": [
+     {
+      "title": "Skriv ut de myke delene i TPU",
+      "note": "Knapphetter, gripebånd og øyemusling. Sakte, ca. 20 mm/s.",
+      "by": "print"
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "base",
+     "eyepiece",
+     "cap_eye",
+     "bridge"
+    ],
+    "steps": [
+     {
+      "title": "3D-print delene",
+      "note": "4 ulike deler. Materialet står under Deler.",
+      "by": "print"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "title": "Legg kroppen opp ned",
+    "note": "Undersiden er åpen. Alt det indre monteres herfra.",
+    "moves": [
+     {
+      "up": "-z",
+      "on": [
+       "body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett knapphettene inn fra innsiden",
+    "note": "Klem flensen litt sammen og vipp hver hette inn i hullet.",
+    "moves": [
+     {
+      "from": "-z",
+      "add": [
+       "buttons[0]",
+       "buttons[1]",
+       "buttons[2]",
+       "buttons[3]"
+      ],
+      "on": [
+       "body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Lim inn bryterkortet",
+    "note": "Fire brytere med 12 mm avstand. Den ene siden av alle til GND, den andre til GPIO 5, 6, 13 og 19 (pinne 29, 31, 33 og 35). Lim kortet mot toppveggen mens du holder hettene inne.",
+    "moves": [
+     {
+      "from": "-z",
+      "glue": true,
+      "add": [
+       "button_board"
+      ],
+      "on": [
+       "body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Lodd ledninger til skjermen",
+    "note": "Ca. 8 cm. Vin til 3,3 V (pinne 1), GND til pinne 6, SCK til GPIO 11 (pinne 23), SI til GPIO 10 (pinne 19), TCS til GPIO 8 (pinne 24), D/C til GPIO 25 (pinne 22), RST til GPIO 27 (pinne 13), Lite til GPIO 18 (pinne 12).",
+    "show": [
+     "display"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Skru skjermen fast i rammen",
+    "note": "Glasset mot okularet. Fire M2.5 x 5 skruer i hjørnene.",
+    "moves": [
+     {
+      "from": "-z",
+      "by": "screw",
+      "add": [
+       "display"
+      ],
+      "on": [
+       "body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Lodd kamera- og IR-ledningene klare",
+    "note": "Plugg kamerakabelen i Pi-ens CSI-kontakt (kontaktene ned). Til IR-lampen: to 26 AWG-ledninger, ca. 15 cm, gjennom hullet i toppen ved skinnen. Rød til 5 V fra boosten, svart til MOSFET-ens drain. MOSFET-ens source til GND, gate til GPIO 26 (pinne 37) og 10 kΩ til GND.",
+    "show": [
+     "pi_board"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Fest Pi-en med Kapton under",
+    "note": "Kapton-tape på undersiden av Pi-en, så den ikke kortslutter mot cellen. Komponentsiden ned, skumteip mot taket. Ribben fra taket skal stå ved siden av kortet.",
+    "moves": [
+     {
+      "from": "-z",
+      "add": [
+       "pi_board"
+      ],
+      "on": [
+       "body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Lim inn laderen bak USB-hullet",
+    "note": "TP4056-kortet med USB-C-kontakten rett bak hullet på høyre side. Løft TEMP-pinnen fra GND-puten. Lodd 6,8 kΩ fra VCC til TEMP og NTC-en fra TEMP til GND. Da lader den bare mellom ca. 4 og 42 °C.",
+    "moves": [
+     {
+      "from": "-z",
+      "glue": true,
+      "add": [
+       "charger"
+      ],
+      "on": [
+       "body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Smelt inn stativinnsatsen",
+    "note": "Trykk 1/4\"-innsatsen ned i bunnplaten med loddebolten på ca. 220 °C.",
+    "moves": [
+     {
+      "from": "-z",
+      "by": "press",
+      "add": [
+       "insert"
+      ],
+      "on": [
+       "base"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Lim inn holderen, boosten og bryteren",
+    "note": "Keystone 1042P i rammen, Pololu U3V40F5 i den lille rammen og SS12D00 i lommen med spaken ned gjennom hullet. Kapton over loddepunktene på holderen.",
+    "moves": [
+     {
+      "from": "+z",
+      "glue": true,
+      "add": [
+       "holder"
+      ],
+      "on": [
+       "base"
+      ]
+     },
+     {
+      "from": "+z",
+      "glue": true,
+      "add": [
+       "boost"
+      ],
+      "on": [
+       "base"
+      ]
+     },
+     {
+      "from": "+z",
+      "glue": true,
+      "add": [
+       "power"
+      ],
+      "on": [
+       "base"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Koble strømmen",
+    "note": "Holderens + og − til B+ og B− på TP4056. OUT+ til bryteren, bryteren til VIN på boosten, OUT− til GND på boosten. Bryteren må sitte før boosten, for den slipper strøm gjennom når den er av. Boostens 5 V til Pi-ens pinne 2, GND til pinne 6. 22 AWG overalt her. Mål 5 V med multimeter før Pi-en kobles til.",
+    "show": [
+     "holder",
+     "boost",
+     "power",
+     "charger"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Legg cellen i holderen",
+    "note": "Nitecore NL1834, beskyttet med knapptopp. Pluss mot merket ende. Teip NTC-en mot cellen.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "cell"
+      ],
+      "on": [
+       "holder"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru bunnplaten på",
+    "note": "Sjekk at ingen ledning kommer i klem og at ribben trykker cellen ned. Ikke stram skruene for hardt.",
+    "moves": [
+     {
+      "from": "-z",
+      "add": [
+       "base"
+      ],
+      "on": [
+       "body"
+      ]
+     },
+     {
+      "from": "-z",
+      "by": "screw",
+      "add": [
+       "screws[0]",
+       "screws[1]",
+       "screws[2]",
+       "screws[3]"
+      ],
+      "on": [
+       "base"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Snu enheten riktig vei",
+    "moves": [
+     {
+      "up": "+z",
+      "on": [
+       "body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett kameraet i poden",
+    "note": "Før kamerakabelen gjennom sporet bak i poden og inn i kroppen. La den ha nok slakk til at poden kan vris 60°. Kamerakortet skyves inn forfra med linsen frem.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "camera"
+      ],
+      "on": [
+       "pod"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru frontdekselet på",
+    "note": "Rammen på innsiden klemmer kamerakortet mot bunnen av lommen. To M2.5 x 8 skruer.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "cap"
+      ],
+      "on": [
+       "pod"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "cap_screws[0]",
+       "cap_screws[1]"
+      ],
+      "on": [
+       "cap"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Vri poden på kroppen",
+    "note": "Sett den inn med 60° vridning, og vri til den låser.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "pod"
+      ],
+      "on": [
+       "body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett LED-kortet i IR-huset",
+    "note": "Waveshare Infrared LED Board (B) i lommen foran, lyssensoren ut. Lodd ledningene fra kroppen til 5 V og GND på kortet. Fest med en ring lim ytterst på kanten, ikke over LED-en.",
+    "moves": [
+     {
+      "from": "-y",
+      "glue": true,
+      "add": [
+       "led"
+      ],
+      "on": [
+       "ir"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skyv IR-huset inn i skinnen",
+    "note": "Inn forfra. Ventilene oppå skal være åpne, for LED-en blir varm.",
+    "moves": [
+     {
+      "from": "-y",
+      "slide": [
+       0,
+       -30,
+       0
+      ],
+      "add": [
+       "ir"
+      ],
+      "on": [
+       "body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett linsen i okularet",
+    "note": "Den flateste siden mot skjermen.",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "lens"
+      ],
+      "on": [
+       "eyepiece"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skyv okularet inn bak",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "eyepiece"
+      ],
+      "on": [
+       "body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Tre øyemuslingen på",
+    "note": "Den holder også linsen i setet.",
+    "moves": [
+     {
+      "from": "+y",
+      "by": "press",
+      "add": [
+       "eyecup"
+      ],
+      "on": [
+       "eyepiece"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett på okulardekselet",
+    "note": "Sett alltid dekselet på når enheten legges fra seg. Sollys gjennom okularet kan brenne skjermen.",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "cap_eye"
+      ],
+      "on": [
+       "eyecup"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Tre gripebåndet over kroppen",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "band"
+      ],
+      "on": [
+       "body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Installer programvaren",
+    "note": "Skriv Raspberry Pi OS Lite (64-bit, Bookworm) til kortet med Raspberry Pi Imager, med SSH og wifi på. I /boot/firmware/config.txt: camera_auto_detect=0, dtoverlay=imx462 og dtparam=spi=on. Sjekk kameraet med rpicam-hello --list-cameras. Installer python3-picamera2, python3-gpiozero og adafruit-circuitpython-rgb-display. Et lite Python-skript viser kamerabildet på skjermen, slår IR av og på med GPIO 26 og IR-CUT-filteret av om natten. Dette er ikke testet på denne maskinvaren ennå.",
+    "moves": []
+   },
+   {
+    "title": "Lad og test",
+    "note": "Lad med bryteren AV. TP4056 deler ikke strømmen mellom lading og last. Sjekk at laderen blir maks lunken. Er den varm, slutt å lade og sjekk koblingene. Få noen med erfaring til å se over batterikoblingene før første bruk.",
+    "moves": []
+   },
+   {
+    "title": "Koble to enheter til en binokular",
+    "note": "Valgfritt. Broen er en egen printet del. Pinnene går inn i hullene på siden av begge enhetene, og hver enhet virker fortsatt alene uten bro.",
+    "moves": [
+     {
+      "from": "+x",
+      "slide": [
+       20,
+       0,
+       0
+      ],
+      "add": [
+       "bridge"
+      ],
+      "on": [
+       "body"
+      ]
+     }
+    ]
+   }
+  ],
+  "buy": [
+   {
+    "count": 1,
+    "name": "Zero-kamerakabel 22-pin til 15-pin, 15 cm",
+    "note": "Kobler kameraet til Pi Zero 2 W. Ca. 40 kr."
+   },
+   {
+    "count": 1,
+    "name": "N-MOSFET AO3400 (SOT-23) eller IRLZ44N",
+    "note": "Slår IR-lampen av og på fra GPIO 26. Med 10 kΩ motstand fra gate til GND. Ca. 10 kr."
+   },
+   {
+    "count": 1,
+    "name": "NTC 10 kΩ B3950 med ledninger",
+    "note": "Teipes mot cellen og stopper ladingen utenfor ca. 4–42 °C. Ca. 10 kr."
+   },
+   {
+    "count": 1,
+    "name": "Motstand 6,8 kΩ",
+    "note": "Fra TP4056-ens VCC til TEMP, sammen med NTC-en."
+   },
+   {
+    "count": 1,
+    "name": "Hullkortstrimmel 8 x 50 mm med fire 6 x 6 mm taktile brytere",
+    "note": "Under knapphettene. Ca. 20 kr."
+   },
+   {
+    "count": 4,
+    "name": "Skruer M2.5 x 5",
+    "note": "Til skjermkortet i hjørnene."
+   },
+   {
+    "name": "Kapton-tape",
+    "note": "Under Pi-en og rundt loddepunktene på holderen. Ca. 30 kr."
+   },
+   {
+    "name": "Silikonledning 26 AWG og 22 AWG",
+    "note": "22 AWG for cellen, bryteren og boosten, 26 AWG for skjerm, knapper og signaler. Ca. 40 kr."
+   },
+   {
+    "name": "Krympestrømpe og dobbeltsidig skumteip"
+   },
+   {
+    "count": 1,
+    "name": "MicroSD-kort 16–32 GB",
+    "note": "Til Raspberry Pi OS. Ca. 80 kr."
+   }
+  ],
+  "tools": [
+   {
+    "name": "Loddebolt og loddetinn"
+   },
+   {
+    "name": "Avbitertang og avisoleringstang"
+   },
+   {
+    "name": "Multimeter"
+   },
+   {
+    "name": "1,5 mm sekskantnøkkel"
+   },
+   {
+    "name": "Limpistol"
+   },
+   {
+    "name": "PC med kortleser"
+   }
+  ]
+ },
+ "try": {
+  "title": "Try it",
+  "about": "",
+  "result": "illustrated",
+  "camera": {
+   "from": [
+    245,
+    8
+   ],
+   "at": [
+    0,
+    40,
+    1560
+   ],
+   "span": 1500
+  },
+  "let": {
+   "recog": "750 mm / (8 * (90 / 1920) * pi / 180)",
+   "ir_reach": "40000 mm"
+  },
+  "lights": {},
+  "taps": {},
+  "joints": {},
+  "design": {
+   "at": [
+    0,
+    0,
+    1595
+   ]
+  },
+  "floor": 0,
+  "electronics": null,
+  "props": {
+   "ir_beam": {
+    "on": "led",
+    "opacity": 0,
+    "shapes": [
+     {
+      "tube": [
+       [
+        0,
+        -62,
+        93
+       ],
+       [
+        0,
+        -9000,
+        120
+       ],
+       [
+        0,
+        -26000,
+        300
+       ]
+      ],
+      "d": [
+       30,
+       2600,
+       7000
+      ],
+      "color": "#7a2030",
+      "flow": 1500
+     }
+    ]
+   },
+   "raadyr": {
+    "at": [
+     400,
+     -25000,
+     0
+    ],
+    "turn": [
+     0,
+     0,
+     20
+    ],
+    "shapes": [
+     {
+      "ball": [
+       950,
+       380,
+       420
+      ],
+      "at": [
+       0,
+       0,
+       780
+      ],
+      "color": "#5a4030"
+     },
+     {
+      "tube": [
+       [
+        380,
+        0,
+        860
+       ],
+       [
+        470,
+        0,
+        1050
+       ]
+      ],
+      "d": [
+       170,
+       120
+      ],
+      "color": "#5a4030"
+     },
+     {
+      "ball": [
+       260,
+       150,
+       170
+      ],
+      "at": [
+       540,
+       0,
+       1100
+      ],
+      "color": "#4e3828"
+     },
+     {
+      "cylinder": [
+       60,
+       620
+      ],
+      "at": [
+       340,
+       110,
+       320
+      ],
+      "color": "#3a2a20"
+     },
+     {
+      "cylinder": [
+       60,
+       620
+      ],
+      "at": [
+       340,
+       -110,
+       320
+      ],
+      "color": "#3a2a20"
+     },
+     {
+      "cylinder": [
+       60,
+       620
+      ],
+      "at": [
+       -340,
+       110,
+       320
+      ],
+      "color": "#3a2a20"
+     },
+     {
+      "cylinder": [
+       60,
+       620
+      ],
+      "at": [
+       -340,
+       -110,
+       320
+      ],
+      "color": "#3a2a20"
+     },
+     {
+      "ball": [
+       60,
+       30,
+       130
+      ],
+      "at": [
+       500,
+       60,
+       1230
+      ],
+      "color": "#4e3828"
+     },
+     {
+      "ball": [
+       60,
+       30,
+       130
+      ],
+      "at": [
+       500,
+       -60,
+       1230
+      ],
+      "color": "#4e3828"
+     }
+    ]
+   },
+   "traer": {
+    "at": [
+     0,
+     -29000,
+     0
+    ],
+    "shapes": [
+     {
+      "cylinder": [
+       320,
+       2400
+      ],
+      "at": [
+       0,
+       0,
+       1200
+      ],
+      "color": "#2a2018"
+     },
+     {
+      "lathe": [
+       [
+        0,
+        1400
+       ],
+       [
+        1500,
+        1500
+       ],
+       [
+        0,
+        7200
+       ]
+      ],
+      "color": "#16241b"
+     }
+    ]
+   }
+  },
+  "sliders": [],
+  "scenes": [
+   {
+    "title": "Se i mørket",
+    "let": {},
+    "lights": {},
+    "taps": {},
+    "joints": {},
+    "electronics": null,
+    "props": {},
+    "sliders": [],
+    "steps": [
+     {
+      "t": 0,
+      "for": 0.05,
+      "change": "cap_eye",
+      "bodies": [
+       "cap_eye"
+      ],
+      "opacity": 0
+     },
+     {
+      "t": 0.8,
+      "button": "Se ut over jordet",
+      "camera": {
+       "from": [
+        180,
+        5
+       ],
+       "at": [
+        0,
+        -14000,
+        1200
+       ],
+       "span": 11000
+      },
+      "for": 2.4
+     },
+     {
+      "t": 4,
+      "button": "Slå på IR",
+      "for": 0.8,
+      "change": "led",
+      "bodies": [
+       "led"
+      ],
+      "glow": 1
+     },
+     {
+      "t": 4,
+      "for": 1.2,
+      "change": "ir_beam",
+      "opacity": 1
+     },
+     {
+      "t": 4.8,
+      "for": 1.2,
+      "change": "raadyr",
+      "color": "#e8e8e8",
+      "glow": 0.5
+     },
+     {
+      "t": 6.2,
+      "camera": {
+       "from": [
+        200,
+        7
+       ],
+       "at": [
+        400,
+        -25000,
+        750
+       ],
+       "span": 3200
+      },
+      "for": 2.2
+     },
+     {
+      "t": 9,
+      "button": "Slå av IR",
+      "for": 0.6,
+      "change": "led",
+      "bodies": [
+       "led"
+      ],
+      "glow": 0
+     },
+     {
+      "t": 9,
+      "for": 0.8,
+      "change": "ir_beam",
+      "opacity": 0
+     },
+     {
+      "t": 9.2,
+      "for": 0.8,
+      "change": "raadyr",
+      "color": "#5a4030",
+      "glow": 0
+     }
+    ]
+   },
+   {
+    "title": "Se gjennom",
+    "camera": {
+     "from": [
+      180,
+      4
+     ],
+     "at": [
+      0,
+      40,
+      1595
+     ],
+     "span": 360
+    },
+    "let": {},
+    "lights": {},
+    "taps": {},
+    "joints": {},
+    "electronics": null,
+    "props": {
+     "view_bg": {
+      "at": [
+       0,
+       -6000,
+       1600
+      ],
+      "shapes": [
+       {
+        "box": [
+         1700,
+         10,
+         1700
+        ],
+        "color": "#161a16"
+       }
+      ]
+     },
+     "view_ground": {
+      "at": [
+       0,
+       -5994,
+       1175
+      ],
+      "shapes": [
+       {
+        "box": [
+         1700,
+         6,
+         850
+        ],
+        "color": "#2a2f2a"
+       }
+      ]
+     },
+     "view_trees": {
+      "at": [
+       0,
+       -5990,
+       1600
+      ],
+      "shapes": [
+       {
+        "prism": [
+         [
+          -850,
+          0
+         ],
+         [
+          -850,
+          110
+         ],
+         [
+          -765,
+          106
+         ],
+         [
+          -680,
+          132
+         ],
+         [
+          -595,
+          51
+         ],
+         [
+          -510,
+          167
+         ],
+         [
+          -425,
+          90
+         ],
+         [
+          -340,
+          50
+         ],
+         [
+          -255,
+          21
+         ],
+         [
+          -170,
+          122
+         ],
+         [
+          -85,
+          57
+         ],
+         [
+          0,
+          41
+         ],
+         [
+          85,
+          62
+         ],
+         [
+          170,
+          202
+         ],
+         [
+          255,
+          79
+         ],
+         [
+          340,
+          86
+         ],
+         [
+          425,
+          81
+         ],
+         [
+          510,
+          156
+         ],
+         [
+          595,
+          26
+         ],
+         [
+          680,
+          27
+         ],
+         [
+          765,
+          66
+         ],
+         [
+          850,
+          120
+         ],
+         [
+          850,
+          0
+         ]
+        ],
+        "width": 4,
+        "color": "#070907"
+       }
+      ]
+     },
+     "view_ir_far": {
+      "at": [
+       0,
+       -5987,
+       1540
+      ],
+      "opacity": 0,
+      "shapes": [
+       {
+        "ball": [
+         820,
+         3,
+         150
+        ],
+        "color": "#9aa29a"
+       }
+      ]
+     },
+     "view_ir_near": {
+      "at": [
+       0,
+       -5988,
+       1180
+      ],
+      "opacity": 0,
+      "shapes": [
+       {
+        "ball": [
+         1300,
+         3,
+         560
+        ],
+        "color": "#7f877f"
+       }
+      ]
+     },
+     "view_deer": {
+      "at": [
+       90,
+       -5984,
+       1618
+      ],
+      "shapes": [
+       {
+        "ball": [
+         70,
+         3,
+         30
+        ],
+        "at": [
+         0,
+         0,
+         0
+        ],
+        "color": "#343934"
+       },
+       {
+        "tube": [
+         [
+          -30,
+          0,
+          8
+         ],
+         [
+          -40,
+          0,
+          26
+         ]
+        ],
+        "d": [
+         12,
+         8
+        ],
+        "color": "#343934"
+       },
+       {
+        "ball": [
+         18,
+         3,
+         13
+        ],
+        "at": [
+         -45,
+         0,
+         30
+        ],
+        "color": "#343934"
+       },
+       {
+        "box": [
+         4,
+         2,
+         24
+        ],
+        "at": [
+         22,
+         0,
+         -24
+        ],
+        "color": "#343934"
+       },
+       {
+        "box": [
+         4,
+         2,
+         24
+        ],
+        "at": [
+         14,
+         0,
+         -24
+        ],
+        "color": "#343934"
+       },
+       {
+        "box": [
+         4,
+         2,
+         24
+        ],
+        "at": [
+         -18,
+         0,
+         -24
+        ],
+        "color": "#343934"
+       },
+       {
+        "box": [
+         4,
+         2,
+         24
+        ],
+        "at": [
+         -26,
+         0,
+         -24
+        ],
+        "color": "#343934"
+       }
+      ]
+     },
+     "view_hud_off": {
+      "at": [
+       0,
+       -5980,
+       2160
+      ],
+      "turn": [
+       90,
+       0,
+       180
+      ],
+      "shapes": [
+       {
+        "box": [
+         360,
+         56,
+         2
+        ],
+        "color": "#161a16"
+       }
+      ]
+     },
+     "view_hud_on": {
+      "at": [
+       0,
+       -5980,
+       2160
+      ],
+      "turn": [
+       90,
+       0,
+       180
+      ],
+      "opacity": 0,
+      "shapes": [
+       {
+        "box": [
+         360,
+         56,
+         2
+        ],
+        "color": "#161a16"
+       }
+      ]
+     },
+     "view_label": {
+      "at": [
+       0,
+       -5980,
+       1000
+      ],
+      "turn": [
+       90,
+       0,
+       180
+      ],
+      "shapes": [
+       {
+        "box": [
+         520,
+         50,
+         2
+        ],
+        "color": "#2a2f2a"
+       }
+      ]
+     },
+     "view_mask": {
+      "at": [
+       0,
+       -5940,
+       1600
+      ],
+      "shapes": [
+       {
+        "tube": [
+         [
+          1450,
+          0,
+          0
+         ],
+         [
+          1438,
+          0,
+          189
+         ],
+         [
+          1401,
+          0,
+          375
+         ],
+         [
+          1340,
+          0,
+          555
+         ],
+         [
+          1256,
+          0,
+          725
+         ],
+         [
+          1150,
+          0,
+          883
+         ],
+         [
+          1025,
+          0,
+          1025
+         ],
+         [
+          883,
+          0,
+          1150
+         ],
+         [
+          725,
+          0,
+          1256
+         ],
+         [
+          555,
+          0,
+          1340
+         ],
+         [
+          375,
+          0,
+          1401
+         ],
+         [
+          189,
+          0,
+          1438
+         ],
+         [
+          0,
+          0,
+          1450
+         ],
+         [
+          -189,
+          0,
+          1438
+         ],
+         [
+          -375,
+          0,
+          1401
+         ],
+         [
+          -555,
+          0,
+          1340
+         ],
+         [
+          -725,
+          0,
+          1256
+         ],
+         [
+          -883,
+          0,
+          1150
+         ],
+         [
+          -1025,
+          0,
+          1025
+         ],
+         [
+          -1150,
+          0,
+          883
+         ],
+         [
+          -1256,
+          0,
+          725
+         ],
+         [
+          -1340,
+          0,
+          555
+         ],
+         [
+          -1401,
+          0,
+          375
+         ],
+         [
+          -1438,
+          0,
+          189
+         ],
+         [
+          -1450,
+          0,
+          0
+         ],
+         [
+          -1438,
+          0,
+          -189
+         ],
+         [
+          -1401,
+          0,
+          -375
+         ],
+         [
+          -1340,
+          0,
+          -555
+         ],
+         [
+          -1256,
+          0,
+          -725
+         ],
+         [
+          -1150,
+          0,
+          -883
+         ],
+         [
+          -1025,
+          0,
+          -1025
+         ],
+         [
+          -883,
+          0,
+          -1150
+         ],
+         [
+          -725,
+          0,
+          -1256
+         ],
+         [
+          -555,
+          0,
+          -1340
+         ],
+         [
+          -375,
+          0,
+          -1401
+         ],
+         [
+          -189,
+          0,
+          -1438
+         ],
+         [
+          0,
+          0,
+          -1450
+         ],
+         [
+          189,
+          0,
+          -1438
+         ],
+         [
+          375,
+          0,
+          -1401
+         ],
+         [
+          555,
+          0,
+          -1340
+         ],
+         [
+          725,
+          0,
+          -1256
+         ],
+         [
+          883,
+          0,
+          -1150
+         ],
+         [
+          1025,
+          0,
+          -1025
+         ],
+         [
+          1150,
+          0,
+          -883
+         ],
+         [
+          1256,
+          0,
+          -725
+         ],
+         [
+          1340,
+          0,
+          -555
+         ],
+         [
+          1401,
+          0,
+          -375
+         ],
+         [
+          1438,
+          0,
+          -189
+         ],
+         [
+          1450,
+          0,
+          0
+         ]
+        ],
+        "d": 1400,
+        "color": "#000000"
+       },
+       {
+        "box": [
+         8000,
+         8,
+         3000
+        ],
+        "at": [
+         0,
+         0,
+         2900
+        ],
+        "color": "#000000"
+       },
+       {
+        "box": [
+         8000,
+         8,
+         3000
+        ],
+        "at": [
+         0,
+         0,
+         -2900
+        ],
+        "color": "#000000"
+       },
+       {
+        "box": [
+         3000,
+         8,
+         3000
+        ],
+        "at": [
+         2900,
+         0,
+         0
+        ],
+        "color": "#000000"
+       },
+       {
+        "box": [
+         3000,
+         8,
+         3000
+        ],
+        "at": [
+         -2900,
+         0,
+         0
+        ],
+        "color": "#000000"
+       }
+      ]
+     }
+    },
+    "sliders": [],
+    "steps": [
+     {
+      "t": 0,
+      "for": 0.05,
+      "change": "cap_eye",
+      "bodies": [
+       "cap_eye"
+      ],
+      "opacity": 0
+     },
+     {
+      "t": 0.6,
+      "button": "Se gjennom okularet",
+      "camera": {
+       "from": [
+        180,
+        0
+       ],
+       "at": [
+        0,
+        -6000,
+        1600
+       ],
+       "span": 2500
+      },
+      "for": 2.4
+     },
+     {
+      "t": 3.6,
+      "button": "Slå på IR",
+      "for": 0.6,
+      "change": "view_ir_near",
+      "opacity": 0.4
+     },
+     {
+      "t": 3.6,
+      "for": 0.9,
+      "change": "view_ir_far",
+      "opacity": 0.55
+     },
+     {
+      "t": 3.8,
+      "for": 0.8,
+      "change": "view_deer",
+      "color": "#eef2ee",
+      "glow": 0.35
+     },
+     {
+      "t": 3.6,
+      "for": 0.2,
+      "change": "view_hud_off",
+      "opacity": 0
+     },
+     {
+      "t": 3.6,
+      "for": 0.2,
+      "change": "view_hud_on",
+      "opacity": 1
+     },
+     {
+      "t": 3.6,
+      "for": 0.6,
+      "change": "led",
+      "bodies": [
+       "led"
+      ],
+      "glow": 1
+     },
+     {
+      "t": 7.2,
+      "button": "Slå av IR",
+      "for": 0.6,
+      "change": "view_ir_near",
+      "opacity": 0
+     },
+     {
+      "t": 7.2,
+      "for": 0.6,
+      "change": "view_ir_far",
+      "opacity": 0
+     },
+     {
+      "t": 7.2,
+      "for": 0.6,
+      "change": "view_deer",
+      "color": "#343934",
+      "glow": 0
+     },
+     {
+      "t": 7.2,
+      "for": 0.2,
+      "change": "view_hud_on",
+      "opacity": 0
+     },
+     {
+      "t": 7.2,
+      "for": 0.2,
+      "change": "view_hud_off",
+      "opacity": 1
+     },
+     {
+      "t": 7.2,
+      "for": 0.6,
+      "change": "led",
+      "bodies": [
+       "led"
+      ],
+      "glow": 0
+     },
+     {
+      "t": 9.6,
+      "button": "Tilbake",
+      "camera": {
+       "from": [
+        180,
+        4
+       ],
+       "at": [
+        0,
+        40,
+        1595
+       ],
+       "span": 360
+      },
+      "for": 2
+     }
+    ]
+   },
+   {
+    "title": "Bytt modul",
+    "camera": {
+     "from": [
+      325,
+      14
+     ],
+     "at": [
+      0,
+      -5,
+      740
+     ],
+     "span": 420
+    },
+    "let": {},
+    "lights": {},
+    "taps": {},
+    "joints": {},
+    "electronics": null,
+    "props": {
+     "stubbe": {
+      "shapes": [
+       {
+        "cylinder": [
+         420,
+         700
+        ],
+        "at": [
+         0,
+         0,
+         350
+        ],
+        "color": "#6b5236",
+        "finish": "wood"
+       }
+      ]
+     }
+    },
+    "sliders": [],
+    "steps": [
+     {
+      "t": 0.8,
+      "button": "Vri av NVG-poden",
+      "for": 0.9,
+      "drive": "pod_lock",
+      "to": "60 deg"
+     },
+     {
+      "t": 2,
+      "for": 0.7,
+      "drive": "pod_lock",
+      "to": "0 deg"
+     },
+     {
+      "t": 3.4,
+      "button": "Skyv ut IR-lampen",
+      "for": 1,
+      "drive": "ir_slide",
+      "to": -30
+     },
+     {
+      "t": 4.8,
+      "for": 1,
+      "drive": "ir_slide",
+      "to": 0
+     },
+     {
+      "t": 6.2,
+      "button": "Ta av og på okulardekselet",
+      "for": 0.8,
+      "drive": "eye_cap_on",
+      "to": 30
+     },
+     {
+      "t": 7.6,
+      "for": 0.8,
+      "drive": "eye_cap_on",
+      "to": 0
+     }
+    ]
+   }
+  ],
+  "omitted": [
+   "personer og dyr",
+   "måleravlesninger"
+  ]
+ }
+}
