@@ -1,11 +1,11 @@
-import {fetchDiveBathymetry} from "./dive-bathymetry.js?v=c6496bd0c69c7da586d6ead90b710f38013bc1d5";
-import {loadDiveCatalog} from "./dive-catalog.js?v=c6496bd0c69c7da586d6ead90b710f38013bc1d5";
-import {mountDiveLog} from "./dive-log.js?v=c6496bd0c69c7da586d6ead90b710f38013bc1d5";
-import {diveCoordinateAssessment,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureWildlife,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js?v=c6496bd0c69c7da586d6ead90b710f38013bc1d5";
-import {diveFeaturesCSV,diveFeaturesGeoJSON,downloadDiveText} from "./dive-export.js?v=c6496bd0c69c7da586d6ead90b710f38013bc1d5";
-import {addDiveSpot,readDiveSpots,removeDiveSpot} from "./dive-own-spots.js?v=c6496bd0c69c7da586d6ead90b710f38013bc1d5";
-import {divePhotoSearchLinks,fetchDivePhotos} from "./dive-photos.js?v=c6496bd0c69c7da586d6ead90b710f38013bc1d5";
-import {diveMapLegendHTML,diveMarkerClass,diveMarkerHTML} from "./dive-marker-icons.js?v=c6496bd0c69c7da586d6ead90b710f38013bc1d5";
+import {fetchDiveBathymetry} from "./dive-bathymetry.js?v=984a4493e484d7a989946d697ce97d235c5731ea";
+import {loadDiveCatalog} from "./dive-catalog.js?v=984a4493e484d7a989946d697ce97d235c5731ea";
+import {mountDiveLog} from "./dive-log.js?v=984a4493e484d7a989946d697ce97d235c5731ea";
+import {diveCoordinateAssessment,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureWildlife,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js?v=984a4493e484d7a989946d697ce97d235c5731ea";
+import {diveFeaturesCSV,diveFeaturesGeoJSON,downloadDiveText} from "./dive-export.js?v=984a4493e484d7a989946d697ce97d235c5731ea";
+import {addDiveSpot,readDiveSpots,removeDiveSpot} from "./dive-own-spots.js?v=984a4493e484d7a989946d697ce97d235c5731ea";
+import {divePhotoSearchLinks,fetchDivePhotos} from "./dive-photos.js?v=984a4493e484d7a989946d697ce97d235c5731ea";
+import {diveMapLegendHTML,diveMarkerClass,diveMarkerHTML} from "./dive-marker-icons.js?v=984a4493e484d7a989946d697ce97d235c5731ea";
 
 function esc(value){
   return String(value??"").replace(/[&<>"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[char]));

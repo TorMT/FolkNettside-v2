@@ -1,4 +1,4 @@
-import {visibleTools} from "./tool-registry.js?v=c6496bd0c69c7da586d6ead90b710f38013bc1d5";
+import {visibleTools} from "./tool-registry.js?v=984a4493e484d7a989946d697ce97d235c5731ea";
 
 function parityLabel(tool){
   if(tool.parity==="full")return "Parity: full";

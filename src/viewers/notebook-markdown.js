@@ -1,5 +1,5 @@
-import {escapeHTML} from "./utils.js?v=c6496bd0c69c7da586d6ead90b710f38013bc1d5";
-import {pythonHighlightedLines} from "./python-syntax.js?v=c6496bd0c69c7da586d6ead90b710f38013bc1d5";
+import {escapeHTML} from "./utils.js?v=984a4493e484d7a989946d697ce97d235c5731ea";
+import {pythonHighlightedLines} from "./python-syntax.js?v=984a4493e484d7a989946d697ce97d235c5731ea";
 
 function renderInline(text){
  const parts=String(text).split(/(\u0060[^\u0060\n]+\u0060)/g);

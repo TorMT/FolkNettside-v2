@@ -1,4 +1,4 @@
-import {crystalPreset,crystalType,distance3} from "./crystal-structures-core.js?v=c6496bd0c69c7da586d6ead90b710f38013bc1d5";
+import {crystalPreset,crystalType,distance3} from "./crystal-structures-core.js?v=984a4493e484d7a989946d697ce97d235c5731ea";
 
 export const MANUAL_ATOMS={
   fe:{label:"Fe",species:"Fe",radius:.14,color:"#9aa6ad"},
