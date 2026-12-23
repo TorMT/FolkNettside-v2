@@ -153,3 +153,16 @@ test("the irrigation project gathers its models, and the two earlier project lin
   }
   assert.ok(!renderProjectDetail({...project, models: [{title: "x", url: "javascript:alert(1)"}]}).includes("project-build"));
 });
+
+test("the DPV project shows two designs with pros and cons, and imported STEP bodies have readable names", () => {
+  const project = JSON.parse(readFileSync(new URL("../data/projects.json", import.meta.url), "utf8")).find(p => p.slug === "dpv"), html = renderProjectDetail(project);
+  assert.deepEqual(project.models.map(m => m.url.split("=")[1]), ["dpv-linje", "dpv"]);
+  for (const m of project.models) {
+    assert.ok(m.pros.length && m.cons.length && html.includes(`<li>${m.pros[0]}</li>`) && html.includes(`<li>${m.cons[0]}</li>`));
+    const d = JSON.parse(readFileSync(new URL(`../assets/builds/${m.url.split("=")[1]}/build.json`, import.meta.url), "utf8"));
+    assert.equal(d.project, "dpv"); assert.ok(d.build && d.try);
+    assert.equal(d.bodies.find(b => b.name === "dpv.dyse").made, "print"); assert.ok(d.bodies.every(b => !/^(dpv|av|rotor)\./.test(b.label)));
+  }
+  assert.ok(renderProjectDetail({...project, models: [{...project.models[0], pros: ["<b>x</b>"]}]}).includes("&lt;b&gt;x"));
+  assert.deepEqual(resolveNames("main.asm#a", ["a", "b"], new Map()), ["a"]);
+});

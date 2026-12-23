@@ -1,19 +1,20 @@
 {
  "v": 1,
  "slug": "dpv",
- "title": "DPV rev A7",
+ "project": "dpv",
+ "title": "DPV-Under rev A8.2",
  "imported": "2026-12-22",
- "sourceVersion": "1797958338-31d7",
+ "sourceVersion": "1797966049-8ec2",
  "up": "z",
- "model": "model.glb?v=934102a87e",
+ "model": "model.glb?v=5614f0083d",
  "bodies": [
   {
    "name": "dpv.nese",
    "file": null,
-   "label": "nese",
+   "label": "Nese, drenert",
    "color": "#575c63",
-   "material": null,
-   "made": null,
+   "material": "PETG",
+   "made": "print",
    "bought": false,
    "bounds": [
     -62,
@@ -27,10 +28,10 @@
   {
    "name": "dpv.frontplugg",
    "file": null,
-   "label": "frontplugg",
+   "label": "Frontplugg",
    "color": "#d9dbd4",
-   "material": null,
-   "made": null,
+   "material": "PETG",
+   "made": "print",
    "bought": false,
    "bounds": [
     57,
@@ -44,11 +45,11 @@
   {
    "name": "dpv.foring1",
    "file": null,
-   "label": "foring1",
+   "label": "O-ring Parker 2-240 NBR70",
    "color": "#575759",
-   "material": null,
+   "material": "NBR70",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
     79.577,
     -51.201,
@@ -61,11 +62,11 @@
   {
    "name": "dpv.foring2",
    "file": null,
-   "label": "foring2",
+   "label": "O-ring Parker 2-240 NBR70",
    "color": "#575759",
-   "material": null,
+   "material": "NBR70",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
     89.577,
     -51.201,
@@ -76,13 +77,64 @@
    ]
   },
   {
+   "name": "dpv.trimvekt",
+   "file": null,
+   "label": "Trimskiver A4 (juster antall)",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    44.043,
+    -22,
+    -22,
+    56.8,
+    22,
+    22
+   ]
+  },
+  {
+   "name": "dpv.trimbolt[0]",
+   "file": null,
+   "label": "M6-bolt til trimskiver",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    40.043,
+    -2.5,
+    -2.5,
+    65.8,
+    2.5,
+    2.5
+   ]
+  },
+  {
+   "name": "dpv.trimbolt[1]",
+   "file": null,
+   "label": "M6-bolt til trimskiver",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    35.843,
+    -5,
+    -5.773,
+    39.843,
+    5,
+    5.773
+   ]
+  },
+  {
    "name": "dpv.neseskruer[0]",
    "file": null,
-   "label": "neseskruer",
+   "label": "Låseskruer M5 A4, holder også nesen",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
     68.5,
     35.989,
@@ -95,11 +147,11 @@
   {
    "name": "dpv.neseskruer[1]",
    "file": null,
-   "label": "neseskruer",
+   "label": "Låseskruer M5 A4, holder også nesen",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
     68.5,
     -54.944,
@@ -112,11 +164,11 @@
   {
    "name": "dpv.neseskruer[2]",
    "file": null,
-   "label": "neseskruer",
+   "label": "Låseskruer M5 A4, holder også nesen",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
     68.5,
     -2.5,
@@ -129,16 +181,16 @@
   {
    "name": "dpv.roer",
    "file": null,
-   "label": "roer",
+   "label": "Biltema PP-rør 110×3,8 SN8",
    "color": "#ed661f",
-   "material": null,
-   "made": null,
+   "material": "PP",
+   "made": "Kappet og boret",
    "bought": false,
    "bounds": [
     65,
     -55,
     -55,
-    357,
+    414,
     55,
     55
    ]
@@ -146,16 +198,16 @@
   {
    "name": "dpv.plugg",
    "file": null,
-   "label": "plugg",
+   "label": "Bakplugg",
    "color": "#d9dbd4",
-   "material": null,
-   "made": null,
+   "material": "PETG",
+   "made": "print",
    "bought": false,
    "bounds": [
-    323,
+    380,
     -55,
     -55,
-    365,
+    422,
     55,
     55
    ]
@@ -163,16 +215,16 @@
   {
    "name": "dpv.oring1",
    "file": null,
-   "label": "oring1",
+   "label": "O-ring Parker 2-240 NBR70",
    "color": "#575759",
-   "material": null,
+   "material": "NBR70",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    329.578,
+    386.578,
     -51.201,
     -51.201,
-    332.422,
+    389.422,
     51.201,
     51.201
    ]
@@ -180,16 +232,16 @@
   {
    "name": "dpv.oring2",
    "file": null,
-   "label": "oring2",
+   "label": "O-ring Parker 2-240 NBR70",
    "color": "#575759",
-   "material": null,
+   "material": "NBR70",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    339.578,
+    396.578,
     -51.201,
     -51.201,
-    342.422,
+    399.422,
     51.201,
     51.201
    ]
@@ -197,16 +249,16 @@
   {
    "name": "dpv.laaseskruer[0]",
    "file": null,
-   "label": "laaseskruer",
+   "label": "Låseskruer M5 A4",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    348.5,
+    405.5,
     35.989,
     19.335,
-    353.5,
+    410.5,
     49.747,
     30.165
    ]
@@ -214,16 +266,16 @@
   {
    "name": "dpv.laaseskruer[1]",
    "file": null,
-   "label": "laaseskruer",
+   "label": "Låseskruer M5 A4",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    348.5,
+    405.5,
     -49.747,
     19.335,
-    353.5,
+    410.5,
     -35.989,
     30.165
    ]
@@ -231,16 +283,16 @@
   {
    "name": "dpv.laaseskruer[2]",
    "file": null,
-   "label": "laaseskruer",
+   "label": "Låseskruer M5 A4",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    348.5,
+    405.5,
     -2.5,
     -56,
-    353.5,
+    410.5,
     2.5,
     -43
    ]
@@ -248,16 +300,16 @@
   {
    "name": "dpv.bolter[0]",
    "file": null,
-   "label": "bolter",
+   "label": "Gjennomføringer A4 (støpes inn)",
    "color": "#d9a852",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    339,
+    396,
     -4.8,
     18.457,
-    377,
+    434,
     4.8,
     29.543
    ]
@@ -265,16 +317,16 @@
   {
    "name": "dpv.bolter[1]",
    "file": null,
-   "label": "bolter",
+   "label": "Gjennomføringer A4 (støpes inn)",
    "color": "#d9a852",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    339,
+    396,
     -25.8,
     -17.543,
-    377,
+    434,
     -16.2,
     -6.457
    ]
@@ -282,16 +334,16 @@
   {
    "name": "dpv.bolter[2]",
    "file": null,
-   "label": "bolter",
+   "label": "Gjennomføringer A4 (støpes inn)",
    "color": "#d9a852",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    339,
+    396,
     17.8,
     -15.695,
-    377,
+    434,
     24.2,
     -8.305
    ]
@@ -299,50 +351,135 @@
   {
    "name": "dpv.ventil",
    "file": null,
-   "label": "ventil",
+   "label": "Vakuum-/avlastningsventil",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    345,
+    402,
     -5.5,
     -6.351,
-    378,
+    435,
     5.5,
     6.351
    ]
   },
   {
+   "name": "dpv.haleskruer[0]",
+   "file": null,
+   "label": "3 × M4×12 A4 til halekon",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    416.6,
+    -2,
+    46,
+    420.6,
+    2,
+    58.6
+   ]
+  },
+  {
+   "name": "dpv.haleskruer[1]",
+   "file": null,
+   "label": "3 × M4×12 A4 til halekon",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    416.6,
+    -51.749,
+    -31.032,
+    420.6,
+    -38.837,
+    -21.268
+   ]
+  },
+  {
+   "name": "dpv.haleskruer[2]",
+   "file": null,
+   "label": "3 × M4×12 A4 til halekon",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    416.6,
+    38.837,
+    -31.032,
+    420.6,
+    51.749,
+    -21.268
+   ]
+  },
+  {
    "name": "dpv.hale",
    "file": null,
-   "label": "hale",
+   "label": "Halekon over gjennomføringene",
    "color": "#5c6169",
-   "material": null,
-   "made": null,
+   "material": "PETG",
+   "made": "print",
    "bought": false,
    "bounds": [
-    365.6,
-    -55.06,
-    -55.06,
-    441,
-    55.06,
-    55.06
+    415,
+    -57.9,
+    -57.9,
+    498,
+    57.9,
+    57.9
+   ]
+  },
+  {
+   "name": "dpv.stoep1",
+   "file": null,
+   "label": "Epoksystøp i frontplugg",
+   "color": "#57575c",
+   "material": "Epoksy",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    71.05,
+    -35.9,
+    -35.9,
+    77.05,
+    35.9,
+    35.9
+   ]
+  },
+  {
+   "name": "dpv.stoep2",
+   "file": null,
+   "label": "Epoksystøp i bakplugg, rundt boltene",
+   "color": "#57575c",
+   "material": "Epoksy",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    395.95,
+    -35.9,
+    -35.9,
+    401.95,
+    35.9,
+    35.9
    ]
   },
   {
    "name": "dpv.skott1",
    "file": null,
-   "label": "skott1",
+   "label": "Forsterkningsskott",
    "color": "#575c63",
-   "material": null,
-   "made": null,
+   "material": "PETG",
+   "made": "print",
    "bought": false,
    "bounds": [
-    164.925,
+    213.85,
     -51.05,
     -51.05,
-    172.925,
+    223.85,
     51.05,
     51.05
    ]
@@ -350,16 +487,33 @@
   {
    "name": "dpv.skott2",
    "file": null,
-   "label": "skott2",
+   "label": "Forsterkningsskott",
    "color": "#575c63",
-   "material": null,
-   "made": null,
+   "material": "PETG",
+   "made": "print",
    "bought": false,
    "bounds": [
-    249.075,
+    300,
     -51.05,
     -51.05,
-    257.075,
+    310,
+    51.05,
+    51.05
+   ]
+  },
+  {
+   "name": "dpv.skott3",
+   "file": null,
+   "label": "Forsterkningsskott",
+   "color": "#575c63",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    151.425,
+    -51.05,
+    -51.05,
+    161.425,
     51.05,
     51.05
    ]
@@ -367,16 +521,16 @@
   {
    "name": "dpv.celleholder[0]",
    "file": null,
-   "label": "celleholder",
+   "label": "Celleholdere",
    "color": "#5c6169",
-   "material": null,
-   "made": null,
+   "material": "PETG",
+   "made": "print",
    "bought": false,
    "bounds": [
-    181.925,
+    232.85,
     -51.049,
     -51.043,
-    186.925,
+    237.85,
     51.049,
     31.2
    ]
@@ -384,33 +538,67 @@
   {
    "name": "dpv.celleholder[1]",
    "file": null,
-   "label": "celleholder",
+   "label": "Celleholdere",
    "color": "#5c6169",
-   "material": null,
-   "made": null,
+   "material": "PETG",
+   "made": "print",
    "bought": false,
    "bounds": [
-    235.075,
+    286,
     -51.049,
     -51.043,
-    240.075,
+    291,
     51.049,
     31.2
    ]
   },
   {
-   "name": "dpv.stag[0]",
+   "name": "dpv.bur_foran",
    "file": null,
-   "label": "stag",
-   "color": "#c7c9cf",
-   "material": null,
-   "made": null,
+   "label": "Avstandsbur foran",
+   "color": "#5c6169",
+   "material": "PETG",
+   "made": "print",
    "bought": false,
    "bounds": [
-    164.925,
+    99.5,
+    -50.946,
+    -51.093,
+    150.925,
+    50.946,
+    50.943
+   ]
+  },
+  {
+   "name": "dpv.bur_midt",
+   "file": null,
+   "label": "Avstandsbur midt",
+   "color": "#5c6169",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    161.925,
+    -50.946,
+    -51.093,
+    213.35,
+    50.946,
+    50.943
+   ]
+  },
+  {
+   "name": "dpv.stag[0]",
+   "file": null,
+   "label": "Gjengestang M4 A4, limes i skottene",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    213.85,
     38.27,
     21.25,
-    257.075,
+    310,
     42.27,
     25.25
    ]
@@ -418,16 +606,16 @@
   {
    "name": "dpv.stag[1]",
    "file": null,
-   "label": "stag",
+   "label": "Gjengestang M4 A4, limes i skottene",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    164.925,
+    213.85,
     -42.27,
     21.25,
-    257.075,
+    310,
     -38.27,
     25.25
    ]
@@ -435,16 +623,16 @@
   {
    "name": "dpv.stag[2]",
    "file": null,
-   "label": "stag",
+   "label": "Gjengestang M4 A4, limes i skottene",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    164.925,
+    213.85,
     -2,
     -48.5,
-    257.075,
+    310,
     2,
     -44.5
    ]
@@ -452,16 +640,16 @@
   {
    "name": "dpv.celler[0]",
    "file": null,
-   "label": "celler",
+   "label": "7 × Molicel P45B 21700 (7S1P)",
    "color": "#1f6bc7",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    175.925,
+    226.85,
     12.425,
     -10.775,
-    244.875,
+    295.8,
     33.975,
     10.775
    ]
@@ -469,16 +657,16 @@
   {
    "name": "dpv.celler[1]",
    "file": null,
-   "label": "celler",
+   "label": "7 × Molicel P45B 21700 (7S1P)",
    "color": "#1f6bc7",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    177.125,
+    228.05,
     0.825,
     9.317,
-    246.075,
+    297,
     22.375,
     30.867
    ]
@@ -486,16 +674,16 @@
   {
    "name": "dpv.celler[2]",
    "file": null,
-   "label": "celler",
+   "label": "7 × Molicel P45B 21700 (7S1P)",
    "color": "#1f6bc7",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    175.925,
+    226.85,
     -22.375,
     9.317,
-    244.875,
+    295.8,
     -0.825,
     30.867
    ]
@@ -503,16 +691,16 @@
   {
    "name": "dpv.celler[3]",
    "file": null,
-   "label": "celler",
+   "label": "7 × Molicel P45B 21700 (7S1P)",
    "color": "#1f6bc7",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    177.125,
+    228.05,
     -33.975,
     -10.775,
-    246.075,
+    297,
     -12.425,
     10.775
    ]
@@ -520,16 +708,16 @@
   {
    "name": "dpv.celler[4]",
    "file": null,
-   "label": "celler",
+   "label": "7 × Molicel P45B 21700 (7S1P)",
    "color": "#1f6bc7",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    175.925,
+    226.85,
     -22.375,
     -30.867,
-    244.875,
+    295.8,
     -0.825,
     -9.317
    ]
@@ -537,16 +725,16 @@
   {
    "name": "dpv.celler[5]",
    "file": null,
-   "label": "celler",
+   "label": "7 × Molicel P45B 21700 (7S1P)",
    "color": "#1f6bc7",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    177.125,
+    228.05,
     0.825,
     -30.867,
-    246.075,
+    297,
     22.375,
     -9.317
    ]
@@ -554,16 +742,16 @@
   {
    "name": "dpv.celler[6]",
    "file": null,
-   "label": "celler",
+   "label": "7 × Molicel P45B 21700 (7S1P)",
    "color": "#1f6bc7",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    175.925,
+    226.85,
     -10.775,
     -10.775,
-    244.875,
+    295.8,
     10.775,
     10.775
    ]
@@ -571,16 +759,16 @@
   {
    "name": "dpv.celletopp[0]",
    "file": null,
-   "label": "celletopp",
+   "label": "Plusspoler",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    244.875,
+    295.8,
     18.8,
     -4.4,
-    246.075,
+    297,
     27.6,
     4.4
    ]
@@ -588,16 +776,16 @@
   {
    "name": "dpv.celletopp[1]",
    "file": null,
-   "label": "celletopp",
+   "label": "Plusspoler",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    175.925,
+    226.85,
     7.2,
     15.692,
-    177.125,
+    228.05,
     16,
     24.492
    ]
@@ -605,16 +793,16 @@
   {
    "name": "dpv.celletopp[2]",
    "file": null,
-   "label": "celletopp",
+   "label": "Plusspoler",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    244.875,
+    295.8,
     -16,
     15.692,
-    246.075,
+    297,
     -7.2,
     24.492
    ]
@@ -622,16 +810,16 @@
   {
    "name": "dpv.celletopp[3]",
    "file": null,
-   "label": "celletopp",
+   "label": "Plusspoler",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    175.925,
+    226.85,
     -27.6,
     -4.4,
-    177.125,
+    228.05,
     -18.8,
     4.4
    ]
@@ -639,16 +827,16 @@
   {
    "name": "dpv.celletopp[4]",
    "file": null,
-   "label": "celletopp",
+   "label": "Plusspoler",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    244.875,
+    295.8,
     -16,
     -24.492,
-    246.075,
+    297,
     -7.2,
     -15.692
    ]
@@ -656,16 +844,16 @@
   {
    "name": "dpv.celletopp[5]",
    "file": null,
-   "label": "celletopp",
+   "label": "Plusspoler",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    175.925,
+    226.85,
     7.2,
     -24.492,
-    177.125,
+    228.05,
     16,
     -15.692
    ]
@@ -673,16 +861,16 @@
   {
    "name": "dpv.celletopp[6]",
    "file": null,
-   "label": "celletopp",
+   "label": "Plusspoler",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    244.875,
+    295.8,
     -4.4,
     -4.4,
-    246.075,
+    297,
     4.4,
     4.4
    ]
@@ -690,16 +878,16 @@
   {
    "name": "dpv.nikkel[0]",
    "file": null,
-   "label": "nikkel",
+   "label": "Nikkelstrimler 0,3 mm",
    "color": "#d4d1c2",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    246.125,
+    297.05,
     6.186,
     -5.377,
-    246.425,
+    297.35,
     28.614,
     25.469
    ]
@@ -707,16 +895,16 @@
   {
    "name": "dpv.nikkel[1]",
    "file": null,
-   "label": "nikkel",
+   "label": "Nikkelstrimler 0,3 mm",
    "color": "#d4d1c2",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    175.575,
+    226.5,
     -15.5,
     16.092,
-    175.875,
+    226.8,
     15.5,
     24.092
    ]
@@ -724,16 +912,16 @@
   {
    "name": "dpv.nikkel[2]",
    "file": null,
-   "label": "nikkel",
+   "label": "Nikkelstrimler 0,3 mm",
    "color": "#d4d1c2",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    246.125,
+    297.05,
     -28.614,
     -5.377,
-    246.425,
+    297.35,
     -6.186,
     25.469
    ]
@@ -741,16 +929,16 @@
   {
    "name": "dpv.nikkel[3]",
    "file": null,
-   "label": "nikkel",
+   "label": "Nikkelstrimler 0,3 mm",
    "color": "#d4d1c2",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    175.575,
+    226.5,
     -28.614,
     -25.469,
-    175.875,
+    226.8,
     -6.186,
     5.377
    ]
@@ -758,16 +946,16 @@
   {
    "name": "dpv.nikkel[4]",
    "file": null,
-   "label": "nikkel",
+   "label": "Nikkelstrimler 0,3 mm",
    "color": "#d4d1c2",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    246.125,
+    297.05,
     -15.5,
     -24.092,
-    246.425,
+    297.35,
     15.5,
     -16.092
    ]
@@ -775,16 +963,16 @@
   {
    "name": "dpv.nikkel[5]",
    "file": null,
-   "label": "nikkel",
+   "label": "Nikkelstrimler 0,3 mm",
    "color": "#d4d1c2",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    175.575,
+    226.5,
     -5.414,
     -25.469,
-    175.875,
+    226.8,
     17.014,
     5.377
    ]
@@ -792,16 +980,16 @@
   {
    "name": "dpv.isolasjon",
    "file": null,
-   "label": "isolasjon",
+   "label": "Isolasjonsplate FR4 0,8 mm",
    "color": "#edba1f",
-   "material": null,
+   "material": "FR4",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    176,
+    226.925,
     -26,
     31.5,
-    246,
+    296.925,
     26,
     32.3
    ]
@@ -809,288 +997,356 @@
   {
    "name": "dpv.bms",
    "file": null,
-   "label": "bms",
+   "label": "JBD mini smart-BMS 7S 30 A (63×52×12)",
    "color": "#197a40",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    176.5,
-    -25,
-    32.6,
-    245.5,
-    25,
-    34.6
+    230.425,
+    -26,
+    32.4,
+    293.425,
+    26,
+    34.4
    ]
   },
   {
    "name": "dpv.brett",
    "file": null,
-   "label": "brett",
+   "label": "Elektronikkbur",
    "color": "#5c6169",
-   "material": null,
-   "made": null,
+   "material": "PETG",
+   "made": "print",
    "bought": false,
    "bounds": [
-    258.575,
-    -35,
-    -20,
-    321.5,
-    35,
-    -17
+    310.5,
+    -51.093,
+    -51.093,
+    379.5,
+    51.093,
+    50.943
    ]
   },
   {
    "name": "dpv.rele",
    "file": null,
-   "label": "rele",
+   "label": "Hovedrelé CIT PC795 24 V, 40 A ved 28 V DC",
    "color": "#57575c",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    265.038,
-    -31,
-    -16.9,
-    291.038,
-    -9,
-    8.1
+    316.7,
+    -34.8,
+    -18.9,
+    345.3,
+    -6.2,
+    7.1
    ]
   },
   {
    "name": "dpv.sikring",
    "file": null,
-   "label": "sikring",
+   "label": "MAXI-sikring 30 A",
    "color": "#edba1f",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    265.337,
-    -2.4,
+    320.3,
+    -2,
     -6,
-    294.737,
-    6.4,
+    349.7,
+    6.8,
     14
    ]
   },
   {
    "name": "dpv.sikringsholder",
    "file": null,
-   "label": "sikringsholder",
+   "label": "MAXI-holder (A)",
    "color": "#57575c",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    261.038,
-    -5.5,
-    -16.9,
-    299.038,
-    9.5,
-    -0.9
+    316,
+    -5.1,
+    -18.9,
+    354,
+    9.9,
+    -2.9
+   ]
+  },
+  {
+   "name": "dpv.forlading",
+   "file": null,
+   "label": "Forladingsrelé 24 V (A)",
+   "color": "#1f5299",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "bounds": [
+    350.5,
+    -31.75,
+    -18.85,
+    369.5,
+    -16.25,
+    -3.55
+   ]
+  },
+  {
+   "name": "dpv.motstand",
+   "file": null,
+   "label": "Forladingsmotstand 47 Ω 10 W (A)",
+   "color": "#d4d1c2",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "bounds": [
+    342.5,
+    -26.5,
+    -31.2,
+    367.5,
+    -17.5,
+    -22.2
    ]
   },
   {
    "name": "dpv.esp32",
    "file": null,
-   "label": "esp32",
+   "label": "ESP32-C3 SuperMini (22,5×18)",
    "color": "#1f5299",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    296.788,
-    12,
-    -16.7,
-    319.288,
-    30,
-    -15.1
+    350.75,
+    14,
+    -16.8,
+    373.25,
+    32,
+    -15.2
    ]
   },
   {
    "name": "dpv.dcdc",
    "file": null,
-   "label": "dcdc",
+   "label": "DC-DC 29→5 V (A)",
    "color": "#1f5299",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    297.038,
-    -30.5,
-    -16.7,
-    319.038,
-    -13.5,
-    -15.1
+    357.5,
+    -8,
+    -16.8,
+    374.5,
+    9,
+    -15.2
+   ]
+  },
+  {
+   "name": "dpv.ntc",
+   "file": null,
+   "label": "NTC mellom cellene, til BMS",
+   "color": "#57575c",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "bounds": [
+    258.925,
+    10.396,
+    5.495,
+    264.925,
+    12.796,
+    7.895
+   ]
+  },
+  {
+   "name": "dpv.lekkasje[0]",
+   "file": null,
+   "label": "Lekkasjefølere, en i hvert fag",
+   "color": "#197a40",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "bounds": [
+    118.213,
+    10.169,
+    -49.124,
+    132.212,
+    17.174,
+    -46.233
+   ]
+  },
+  {
+   "name": "dpv.lekkasje[1]",
+   "file": null,
+   "label": "Lekkasjefølere, en i hvert fag",
+   "color": "#197a40",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "bounds": [
+    338,
+    10.169,
+    -49.124,
+    352,
+    17.174,
+    -46.233
    ]
   },
   {
    "name": "dpv.komponenter[0]",
    "file": null,
-   "label": "komponenter",
+   "label": "Komponenter på kortene",
    "color": "#57575c",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    182,
-    -20,
-    34.6,
-    196,
-    20,
-    40.6
+    234.925,
+    -19,
+    34.4,
+    248.925,
+    19,
+    40.4
    ]
   },
   {
    "name": "dpv.komponenter[1]",
    "file": null,
-   "label": "komponenter",
+   "label": "Komponenter på kortene",
    "color": "#57575c",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    204,
+    254.925,
     -19,
-    34.6,
-    226,
+    34.4,
+    276.925,
     -9,
-    38.6
+    38.4
    ]
   },
   {
    "name": "dpv.komponenter[2]",
    "file": null,
-   "label": "komponenter",
+   "label": "Komponenter på kortene",
    "color": "#57575c",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    204,
+    254.925,
     3,
-    34.6,
-    226,
+    34.4,
+    276.925,
     13,
-    38.6
+    38.4
    ]
   },
   {
    "name": "dpv.komponenter[3]",
    "file": null,
-   "label": "komponenter",
+   "label": "Komponenter på kortene",
    "color": "#57575c",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    234,
-    -19,
-    34.6,
-    242,
-    19,
-    42
+    281.925,
+    -18,
+    34.4,
+    289.925,
+    18,
+    42.8
    ]
   },
   {
    "name": "dpv.komponenter[4]",
    "file": null,
-   "label": "komponenter",
+   "label": "Komponenter på kortene",
    "color": "#57575c",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    310.737,
-    17.3,
+    364.7,
+    19.3,
     -15.1,
-    319.737,
-    24.7,
+    373.7,
+    26.7,
     -12.1
    ]
   },
   {
    "name": "dpv.komponenter[5]",
    "file": null,
-   "label": "komponenter",
+   "label": "Komponenter på kortene",
    "color": "#57575c",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    304.038,
-    18,
+    358,
+    20,
     -15.1,
-    310.038,
-    24,
+    364,
+    26,
     -13.9
    ]
   },
   {
    "name": "dpv.komponenter[6]",
    "file": null,
-   "label": "komponenter",
+   "label": "Komponenter på kortene",
    "color": "#57575c",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    297.138,
-    14,
+    351.1,
+    16,
     -15.1,
-    302.138,
-    28,
+    356.1,
+    30,
     -14.1
    ]
   },
   {
    "name": "dpv.komponenter[7]",
    "file": null,
-   "label": "komponenter",
+   "label": "Komponenter på kortene",
    "color": "#57575c",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    304.538,
-    -25.5,
+    361.5,
+    -3,
     -15.1,
-    311.538,
-    -18.5,
+    368.5,
+    4,
     -12.1
-   ]
-  },
-  {
-   "name": "dpv.komponenter[8]",
-   "file": null,
-   "label": "komponenter",
-   "color": "#57575c",
-   "material": null,
-   "made": null,
-   "bought": false,
-   "bounds": [
-    313.038,
-    -24.5,
-    -15.1,
-    317.038,
-    -19.5,
-    -13.6
    ]
   },
   {
    "name": "dpv.hall[0]",
    "file": null,
-   "label": "hall",
+   "label": "Hall-/reed-følere: gass og nødstopp (A)",
    "color": "#57575c",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    263.95,
+    338.45,
     -1.5,
     48.05,
-    268.05,
+    342.55,
     1.5,
     49.55
    ]
@@ -1098,50 +1354,186 @@
   {
    "name": "dpv.hall[1]",
    "file": null,
-   "label": "hall",
+   "label": "Hall-/reed-følere: gass og nødstopp (A)",
    "color": "#57575c",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    278.95,
+    335.95,
     41.721,
     21.234,
-    283.05,
+    340.05,
     44.454,
     24.587
    ]
   },
   {
-   "name": "dpv.dyse",
+   "name": "dpv.navlokk",
    "file": null,
-   "label": "dyse",
+   "label": "Navlokk over skruer og aksel",
    "color": "#5c6169",
-   "material": null,
-   "made": null,
+   "material": "PETG",
+   "made": "print",
    "bought": false,
    "bounds": [
-    119.8,
-    -62.353,
+    227.5,
+    -29,
+    -185.2,
+    248.8,
+    29,
+    -127.2
+   ]
+  },
+  {
+   "name": "dpv.lokkskruer[0]",
+   "file": null,
+   "label": "3 × M3 A4 til navlokk",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    229.8,
+    -22.592,
+    -143.098,
+    232.8,
+    -14.45,
+    -135.274
+   ]
+  },
+  {
+   "name": "dpv.lokkskruer[1]",
+   "file": null,
+   "label": "3 × M3 A4 til navlokk",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    229.8,
+    -15.826,
+    -182.391,
+    232.8,
+    -9.106,
+    -173.695
+   ]
+  },
+  {
+   "name": "dpv.lokkskruer[2]",
+   "file": null,
+   "label": "3 × M3 A4 til navlokk",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    229.8,
+    16.441,
+    -145.519,
+    232.8,
+    24.977,
+    -138.339
+   ]
+  },
+  {
+   "name": "dpv.propellvern",
+   "file": null,
+   "label": "Propellvern bak",
+   "color": "#5c6169",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    278.1,
+    -61.6,
+    -217.8,
+    289.1,
+    61.6,
+    -94.6
+   ]
+  },
+  {
+   "name": "dpv.vernskruer[0]",
+   "file": null,
+   "label": "3 × M3 A4 til propellvern",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    279.3,
+    56.8,
+    -157.7,
+    282.3,
+    62,
+    -154.7
+   ]
+  },
+  {
+   "name": "dpv.vernskruer[1]",
+   "file": null,
+   "label": "3 × M3 A4 til propellvern",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    279.3,
+    -32.299,
+    -107.76,
+    282.3,
+    -27.101,
+    -101.756
+   ]
+  },
+  {
+   "name": "dpv.vernskruer[2]",
+   "file": null,
+   "label": "3 × M3 A4 til propellvern",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    279.3,
+    -32.299,
+    -210.644,
+    282.3,
+    -27.101,
+    -204.64
+   ]
+  },
+  {
+   "name": "dpv.dyse",
+   "file": null,
+   "label": "Dyse med motorkurv",
+   "color": "#5c6169",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    147.8,
+    -76.994,
     -218.553,
-    255.8,
-    62.352,
-    -78
+    283.8,
+    76.994,
+    -73
    ]
   },
   {
    "name": "dpv.motor",
    "file": null,
-   "label": "motor",
+   "label": "ApisQueen 5060 150 KV (produsentens STEP)",
    "color": "#757a85",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    119.8,
+    147.8,
     -27.25,
     -183.45,
-    246.3,
+    274.3,
     27.25,
     -128.95
    ]
@@ -1149,16 +1541,16 @@
   {
    "name": "dpv.motorbolter[0]",
    "file": null,
-   "label": "motorbolter",
+   "label": "4 × M4×10 A4 (maks 7,5 mm inn i motoren)",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    178.3,
+    206.3,
     8.871,
     -147.329,
-    192.3,
+    220.3,
     15.871,
     -140.329
    ]
@@ -1166,16 +1558,16 @@
   {
    "name": "dpv.motorbolter[1]",
    "file": null,
-   "label": "motorbolter",
+   "label": "4 × M4×10 A4 (maks 7,5 mm inn i motoren)",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    178.3,
+    206.3,
     -15.871,
     -147.329,
-    192.3,
+    220.3,
     -8.871,
     -140.329
    ]
@@ -1183,16 +1575,16 @@
   {
    "name": "dpv.motorbolter[2]",
    "file": null,
-   "label": "motorbolter",
+   "label": "4 × M4×10 A4 (maks 7,5 mm inn i motoren)",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    178.3,
+    206.3,
     -15.871,
     -172.071,
-    192.3,
+    220.3,
     -8.871,
     -165.071
    ]
@@ -1200,50 +1592,33 @@
   {
    "name": "dpv.motorbolter[3]",
    "file": null,
-   "label": "motorbolter",
+   "label": "4 × M4×10 A4 (maks 7,5 mm inn i motoren)",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    178.3,
+    206.3,
     8.871,
     -172.071,
-    192.3,
+    220.3,
     15.871,
     -165.071
    ]
   },
   {
-   "name": "dpv.propell",
-   "file": null,
-   "label": "propell",
-   "color": "#c7cfd6",
-   "material": null,
-   "made": null,
-   "bought": false,
-   "bounds": [
-    223.038,
-    -45.532,
-    -199.748,
-    252.6,
-    52.142,
-    -103.627
-   ]
-  },
-  {
    "name": "dpv.esc_konus",
    "file": null,
-   "label": "esc_konus",
+   "label": "ESC-konus, drenert",
    "color": "#575c63",
-   "material": null,
-   "made": null,
+   "material": "PETG",
+   "made": "print",
    "bought": false,
    "bounds": [
-    45.08,
+    73.08,
     -32.45,
     -188.65,
-    129.2,
+    157.2,
     32.45,
     -123.75
    ]
@@ -1251,16 +1626,16 @@
   {
    "name": "dpv.konusskruer[0]",
    "file": null,
-   "label": "konusskruer",
+   "label": "3 × M3 A4 til konus",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    123.3,
+    151.3,
     23.542,
     -143.474,
-    126.3,
+    154.3,
     29.372,
     -138.376
    ]
@@ -1268,16 +1643,16 @@
   {
    "name": "dpv.konusskruer[1]",
    "file": null,
-   "label": "konusskruer",
+   "label": "3 × M3 A4 til konus",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    123.3,
+    151.3,
     -29.372,
     -143.474,
-    126.3,
+    154.3,
     -23.542,
     -138.376
    ]
@@ -1285,16 +1660,16 @@
   {
    "name": "dpv.konusskruer[2]",
    "file": null,
-   "label": "konusskruer",
+   "label": "3 × M3 A4 til konus",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    123.3,
+    151.3,
     -1.5,
     -189.25,
-    126.3,
+    154.3,
     1.5,
     -184.25
    ]
@@ -1302,16 +1677,16 @@
   {
    "name": "dpv.esc",
    "file": null,
-   "label": "esc",
+   "label": "ApisQueen 8S 80 A ESC (33×12,5×7,5)",
    "color": "#197a40",
    "material": null,
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    72.3,
+    100.3,
     -6.25,
     -160.75,
-    105.3,
+    133.3,
     6.25,
     -153.25
    ]
@@ -1319,16 +1694,16 @@
   {
    "name": "dpv.epoksy",
    "file": null,
-   "label": "epoksy",
+   "label": "Epoksystøp rundt ESC",
    "color": "#57575c",
-   "material": null,
+   "material": "FR4",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    68.9,
+    96.9,
     -8.4,
     -161.55,
-    108.7,
+    136.7,
     8.4,
     -150.05
    ]
@@ -1336,16 +1711,16 @@
   {
    "name": "dpv.festebolter[0]",
    "file": null,
-   "label": "festebolter",
+   "label": "4 × M4 A4 i messinginnsatser",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    195,
+    223,
     -18.5,
     -84,
-    202,
+    230,
     -11.5,
     -62
    ]
@@ -1353,16 +1728,16 @@
   {
    "name": "dpv.festebolter[1]",
    "file": null,
-   "label": "festebolter",
+   "label": "4 × M4 A4 i messinginnsatser",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    195,
+    223,
     11.5,
     -84,
-    202,
+    230,
     18.5,
     -62
    ]
@@ -1370,16 +1745,16 @@
   {
    "name": "dpv.festebolter[2]",
    "file": null,
-   "label": "festebolter",
+   "label": "4 × M4 A4 i messinginnsatser",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    230,
+    258,
     -18.5,
     -84,
-    237,
+    265,
     -11.5,
     -62
    ]
@@ -1387,67 +1762,135 @@
   {
    "name": "dpv.festebolter[3]",
    "file": null,
-   "label": "festebolter",
+   "label": "4 × M4 A4 i messinginnsatser",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    230,
+    258,
     11.5,
     -84,
-    237,
+    265,
     18.5,
     -62
    ]
   },
   {
+   "name": "dpv.boeylebolter[0]",
+   "file": null,
+   "label": "4 × M4×25 A4 gjennom bøylefestene",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    168.67,
+    -61.834,
+    -59.464,
+    190.67,
+    -57.834,
+    -55.464
+   ]
+  },
+  {
+   "name": "dpv.boeylebolter[1]",
+   "file": null,
+   "label": "4 × M4×25 A4 gjennom bøylefestene",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    265.973,
+    -61.518,
+    -59.476,
+    287.973,
+    -57.518,
+    -55.476
+   ]
+  },
+  {
+   "name": "dpv.boeylebolter[2]",
+   "file": null,
+   "label": "4 × M4×25 A4 gjennom bøylefestene",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    168.67,
+    57.834,
+    -59.464,
+    190.67,
+    61.834,
+    -55.464
+   ]
+  },
+  {
+   "name": "dpv.boeylebolter[3]",
+   "file": null,
+   "label": "4 × M4×25 A4 gjennom bøylefestene",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    265.973,
+    57.518,
+    -59.476,
+    287.973,
+    61.518,
+    -55.476
+   ]
+  },
+  {
    "name": "dpv.boeyler[0]",
    "file": null,
-   "label": "boeyler",
+   "label": "Bøyler: stativ og vern",
    "color": "#575c63",
-   "material": null,
-   "made": null,
+   "material": "PETG",
+   "made": "print",
    "bought": false,
    "bounds": [
-    131.733,
-    -87.417,
-    -237.579,
-    295.367,
-    -41.669,
-    -33.998
+    159.789,
+    -87.725,
+    -237.546,
+    322.043,
+    -41.62,
+    -34.356
    ]
   },
   {
    "name": "dpv.boeyler[1]",
    "file": null,
-   "label": "boeyler",
+   "label": "Bøyler: stativ og vern",
    "color": "#575c63",
-   "material": null,
-   "made": null,
+   "material": "PETG",
+   "made": "print",
    "bought": false,
    "bounds": [
-    131.732,
-    41.669,
-    -237.579,
-    295.367,
-    87.416,
-    -33.997
+    159.788,
+    41.621,
+    -237.547,
+    322.043,
+    87.727,
+    -34.355
    ]
   },
   {
    "name": "dpv.foetter[0]",
    "file": null,
-   "label": "foetter",
+   "label": "Føtter (TPU-print)",
    "color": "#575759",
-   "material": null,
-   "made": null,
+   "material": "TPU",
+   "made": "print",
    "bought": false,
    "bounds": [
-    194.015,
+    222.015,
     -64,
     -239.2,
-    247.99,
+    275.99,
     -48,
     -223.2
    ]
@@ -1455,16 +1898,16 @@
   {
    "name": "dpv.foetter[1]",
    "file": null,
-   "label": "foetter",
+   "label": "Føtter (TPU-print)",
    "color": "#575759",
-   "material": null,
-   "made": null,
+   "material": "TPU",
+   "made": "print",
    "bought": false,
    "bounds": [
-    194.015,
+    222.015,
     48,
     -239.2,
-    247.99,
+    275.99,
     64,
     -223.2
    ]
@@ -1472,16 +1915,16 @@
   {
    "name": "dpv.styre",
    "file": null,
-   "label": "styre",
+   "label": "Styre med hylle for dykkecomputer",
    "color": "#5c6169",
-   "material": null,
-   "made": null,
+   "material": "PETG",
+   "made": "print",
    "bought": false,
    "bounds": [
-    233,
+    290,
     -84,
     40.107,
-    353,
+    410,
     84,
     144.099
    ]
@@ -1489,16 +1932,16 @@
   {
    "name": "dpv.aluroer",
    "file": null,
-   "label": "aluroer",
+   "label": "Aluminiumsrør Ø15×1,5 (styrekjerne)",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "Aluminium",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    283.5,
+    340.5,
     -150,
     107.5,
-    298.5,
+    355.5,
     150,
     122.5
    ]
@@ -1506,16 +1949,16 @@
   {
    "name": "dpv.grep[0]",
    "file": null,
-   "label": "grep",
+   "label": "Grep (TPU-print)",
    "color": "#575759",
-   "material": null,
-   "made": null,
+   "material": "TPU",
+   "made": "print",
    "bought": false,
    "bounds": [
-    275.5,
+    332.5,
     -160,
     99.5,
-    306.5,
+    363.5,
     -84.3,
     130.5
    ]
@@ -1523,118 +1966,220 @@
   {
    "name": "dpv.grep[1]",
    "file": null,
-   "label": "grep",
+   "label": "Grep (TPU-print)",
    "color": "#575759",
-   "material": null,
-   "made": null,
+   "material": "TPU",
+   "made": "print",
    "bought": false,
    "bounds": [
-    275.5,
+    332.5,
     84.3,
     99.5,
-    306.5,
+    363.5,
     160,
     130.5
    ]
   },
   {
-   "name": "dpv.avtrekker[0]",
+   "name": "dpv.fjaerer[0]",
    "file": null,
-   "label": "avtrekker",
-   "color": "#edba1f",
-   "material": null,
-   "made": null,
-   "bought": false,
-   "bounds": [
-    260.5,
-    62,
-    80,
-    270.999,
-    119,
-    116.999
-   ]
-  },
-  {
-   "name": "dpv.avtrekker[1]",
-   "file": null,
-   "label": "avtrekker",
-   "color": "#edba1f",
-   "material": null,
-   "made": null,
-   "bought": false,
-   "bounds": [
-    259.508,
-    -3.8,
-    62.5,
-    272.492,
-    3.8,
-    116.992
-   ]
-  },
-  {
-   "name": "dpv.aksel",
-   "file": null,
-   "label": "aksel",
+   "label": "2 × torsjonsfjær A4, slår avtrekkeren av (A)",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    264,
-    -3,
-    110,
-    268,
-    73,
-    114
+    319.25,
+    16.45,
+    108.25,
+    326.75,
+    17.55,
+    115.75
    ]
   },
   {
-   "name": "dpv.magnet",
+   "name": "dpv.fjaerer[1]",
    "file": null,
-   "label": "magnet",
-   "color": "#d4d1c2",
-   "material": null,
+   "label": "2 × torsjonsfjær A4, slår avtrekkeren av (A)",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    263,
-    -3,
-    59.2,
-    269,
-    3,
-    62.4
+    319.25,
+    17.75,
+    108.25,
+    326.75,
+    18.85,
+    115.75
+   ]
+  },
+  {
+   "name": "dpv.fjaerer[2]",
+   "file": null,
+   "label": "2 × torsjonsfjær A4, slår avtrekkeren av (A)",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    319.25,
+    19.05,
+    108.25,
+    326.75,
+    20.15,
+    115.75
+   ]
+  },
+  {
+   "name": "dpv.fjaerer[3]",
+   "file": null,
+   "label": "2 × torsjonsfjær A4, slår avtrekkeren av (A)",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    319.25,
+    20.35,
+    108.25,
+    326.75,
+    21.45,
+    115.75
+   ]
+  },
+  {
+   "name": "dpv.fjaerer[4]",
+   "file": null,
+   "label": "2 × torsjonsfjær A4, slår avtrekkeren av (A)",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    319.25,
+    21.65,
+    108.25,
+    326.75,
+    22.75,
+    115.75
+   ]
+  },
+  {
+   "name": "dpv.fjaerer[5]",
+   "file": null,
+   "label": "2 × torsjonsfjær A4, slår avtrekkeren av (A)",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    319.25,
+    41.45,
+    108.25,
+    326.75,
+    42.55,
+    115.75
+   ]
+  },
+  {
+   "name": "dpv.fjaerer[6]",
+   "file": null,
+   "label": "2 × torsjonsfjær A4, slår avtrekkeren av (A)",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    319.25,
+    42.75,
+    108.25,
+    326.75,
+    43.85,
+    115.75
+   ]
+  },
+  {
+   "name": "dpv.fjaerer[7]",
+   "file": null,
+   "label": "2 × torsjonsfjær A4, slår avtrekkeren av (A)",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    319.25,
+    44.05,
+    108.25,
+    326.75,
+    45.15,
+    115.75
+   ]
+  },
+  {
+   "name": "dpv.fjaerer[8]",
+   "file": null,
+   "label": "2 × torsjonsfjær A4, slår avtrekkeren av (A)",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    319.25,
+    45.35,
+    108.25,
+    326.75,
+    46.45,
+    115.75
+   ]
+  },
+  {
+   "name": "dpv.fjaerer[9]",
+   "file": null,
+   "label": "2 × torsjonsfjær A4, slår avtrekkeren av (A)",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    319.25,
+    46.65,
+    108.25,
+    326.75,
+    47.75,
+    115.75
    ]
   },
   {
    "name": "dpv.noedsete",
    "file": null,
-   "label": "noedsete",
+   "label": "Sete for nødstopp",
    "color": "#5c6169",
-   "material": null,
-   "made": null,
+   "material": "PETG",
+   "made": "print",
    "bought": false,
    "bounds": [
-    262,
+    319,
     36.964,
     7.582,
-    300,
-    63.486,
-    45.789
+    357,
+    67.195,
+    47.761
    ]
   },
   {
    "name": "dpv.noedstopp",
    "file": null,
-   "label": "noedstopp",
+   "label": "Nødstopp-magnet til håndleddssnor",
    "color": "#d91f19",
-   "material": null,
-   "made": null,
+   "material": "PETG",
+   "made": "print",
    "bought": false,
    "bounds": [
-    266,
+    323,
     48.584,
     16.746,
-    296,
+    353,
     73.821,
     45.694
    ]
@@ -1642,16 +2187,16 @@
   {
    "name": "dpv.klemmer[0]",
    "file": null,
-   "label": "klemmer",
+   "label": "3 × Biltema slangeklemme Ø104–127",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    139.5,
+    153.5,
     -70.345,
     -62.094,
-    152.5,
+    166.5,
     62.097,
     62.099
    ]
@@ -1659,16 +2204,33 @@
   {
    "name": "dpv.klemmer[1]",
    "file": null,
-   "label": "klemmer",
+   "label": "3 × Biltema slangeklemme Ø104–127",
    "color": "#c7c9cf",
-   "material": null,
+   "material": "A4-stål",
    "made": null,
-   "bought": false,
+   "bought": true,
    "bounds": [
-    326.5,
+    294.5,
     -70.345,
     -62.094,
-    339.5,
+    307.5,
+    62.097,
+    62.099
+   ]
+  },
+  {
+   "name": "dpv.klemmer[2]",
+   "file": null,
+   "label": "3 × Biltema slangeklemme Ø104–127",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    383.5,
+    -70.345,
+    -62.094,
+    396.5,
     62.097,
     62.099
    ]
@@ -1676,27 +2238,1664 @@
   {
    "name": "dpv.sadel",
    "file": null,
-   "label": "sadel",
+   "label": "Sadel og pylon",
    "color": "#5c6169",
-   "material": null,
-   "made": null,
+   "material": "PETG",
+   "made": "print",
    "bought": false,
    "bounds": [
-    121,
-    -50,
+    149,
+    -72.056,
     -75,
-    311,
-    50,
-    -23.507
+    339,
+    72.056,
+    -20
+   ]
+  },
+  {
+   "name": "dpv.kabel",
+   "file": null,
+   "label": "Hovedkabel 2 × 4 mm² + signal",
+   "color": "#575759",
+   "material": "NBR70",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    168.901,
+    -5.959,
+    -84.391,
+    465.899,
+    40.35,
+    -30.81
+   ]
+  },
+  {
+   "name": "av.avtrekker[0]",
+   "file": null,
+   "label": "Avtrekker med veivarm",
+   "color": "#edba1f",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    317.5,
+    62,
+    80,
+    327.999,
+    119,
+    116.999
+   ]
+  },
+  {
+   "name": "av.avtrekker[1]",
+   "file": null,
+   "label": "Avtrekker med veivarm",
+   "color": "#edba1f",
+   "material": "PETG",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    316.5,
+    -5,
+    62.3,
+    329.5,
+    5,
+    116.992
+   ]
+  },
+  {
+   "name": "av.aksel",
+   "file": null,
+   "label": "Aksel, gjengestang M4 A4",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    321,
+    -3,
+    110,
+    325,
+    73,
+    114
+   ]
+  },
+  {
+   "name": "av.magnet",
+   "file": null,
+   "label": "Neodymmagnet Ø8×5",
+   "color": "#d4d1c2",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    319,
+    -4,
+    62.3,
+    327,
+    4,
+    67.3
+   ]
+  },
+  {
+   "name": "rotor.propell",
+   "file": null,
+   "label": "Propell Ø106, følger motoren (nav og blad antatt)",
+   "color": "#c7cfd6",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "bounds": [
+    251.038,
+    -45.532,
+    -199.748,
+    280.6,
+    52.142,
+    -103.627
    ]
   }
  ],
  "params": {},
- "joints": [],
- "build": null,
+ "joints": [
+  {
+   "name": "avtrekk",
+   "kind": "revolute",
+   "range": [
+    0,
+    20
+   ],
+   "start": 0,
+   "screws": {
+    "av.avtrekker[0]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      323.00005,
+      -0.00007,
+      111.99987
+     ],
+     "turn": 1,
+     "slide": 0
+    },
+    "av.avtrekker[1]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      323,
+      0.0001,
+      111.99997
+     ],
+     "turn": 1,
+     "slide": 0
+    },
+    "av.aksel": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      322.99998,
+      -0.00022,
+      112
+     ],
+     "turn": 0.99998,
+     "slide": 0
+    },
+    "av.magnet": {
+     "axis": [
+      -0.00001,
+      -1,
+      0
+     ],
+     "point": [
+      322.99998,
+      -0.00212,
+      111.99998
+     ],
+     "turn": 1,
+     "slide": 0
+    }
+   }
+  },
+  {
+   "name": "propell",
+   "kind": "revolute",
+   "range": null,
+   "start": 0,
+   "screws": {
+    "rotor.propell": {
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "point": [
+      -0.00001,
+      -0.00007,
+      -156.19998
+     ],
+     "turn": 1,
+     "slide": 0
+    }
+   }
+  }
+ ],
+ "build": {
+  "title": "Build it",
+  "about": "Lag delene og sett sammen A8",
+  "before": [
+   {
+    "title": "Les dette før du bygger",
+    "note": "Dette er en prototype som ikke er bygget eller testet. Den skal ikke brukes av dykker før huset er trykktestet til minst 1,5 ganger maks dybde, dødmannsbryteren er verifisert og propellvernet sitter på."
+   },
+   {
+    "title": "Finn propellens dreieretning",
+    "note": "Dysen finnes i to utgaver. Skovlene skal vri vannet motsatt vei av propellen. Feil utgave dobler rulleproblemet."
+   },
+   {
+    "title": "Slepesnor er nødvendig",
+    "note": "Skyvet ligger ca. 27 cm under grepene. Uten slepesnor gir full kraft ca. 30 Nm som løfter nesen. Ryker snoren på full gass, kan scooteren dra deg oppover. DPV-Linje har grepene i skyvlinjen."
+   },
+   {
+    "title": "Mål rør, motor og kort",
+    "note": "Mål rørets innvendige diameter på seks steder i hver ende. Modellen bruker 102,4 mm. Mål også motorens aksel, propellnav, ESC, BMS og relé, for flere av målene er antatt."
+   },
+   {
+    "title": "Trykkprøv et rørstykke først",
+    "note": "Bruk plugger og skott uten elektronikk. Prøv 6 bar i flere timer med vann, ikke luft, og bak skjerm."
+   }
+  ],
+  "making": [
+   {
+    "bodies": [
+     "dpv.roer"
+    ],
+    "steps": [
+     {
+      "title": "Kapp røret til 349 mm",
+      "note": "Endene må være rette.",
+      "by": "saw",
+      "with": "hand",
+      "from": "+x"
+     },
+     {
+      "title": "Bor seks hull Ø5",
+      "note": "Tre i hver ende, 6 mm fra kanten og 120° fra hverandre. Fas og puss innvendig, ellers kutter kanten O-ringen.",
+      "by": "drill",
+      "with": "cordless"
+     },
+     {
+      "title": "Puss tetningsflatene",
+      "note": "Fra 14 til 28 mm inn fra hver ende. Ingen riper på langs."
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "dpv.frontplugg",
+     "dpv.plugg"
+    ],
+    "steps": [
+     {
+      "title": "Print pluggene helt fylt",
+      "note": "PETG, 100 % fyll, flensen ned. Skaler til målt rør: kroppen skal være 0,12 mm mindre enn rørets innvendige diameter.",
+      "by": "print",
+      "from": "-x"
+     },
+     {
+      "title": "Puss O-ringsporene",
+      "note": "Spor 4,80 mm brede, bunn 5,69 mm mindre enn rørets innvendige diameter. Lagstriper her lekker."
+     },
+     {
+      "title": "Pensle pluggene med epoksy",
+      "note": "Dekk hele utsiden og sporene, puss og mål på nytt. Støp så 6 mm epoksy i bunnen av lommen. Printet plast alene er ikke tett."
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "title": "Sett cellene i holderen",
+    "note": "Kontroller at alle sju har lik spenning, innenfor 0,02 V. Annenhver celle snus. Bare for personer med batteriopplæring.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "dpv.celleholder[0]"
+      ],
+      "on": [
+       "dpv.skott1"
+      ]
+     },
+     {
+      "from": "+x",
+      "add": [
+       "dpv.stag[0]",
+       "dpv.stag[1]",
+       "dpv.stag[2]"
+      ],
+      "on": [
+       "dpv.skott1"
+      ]
+     },
+     {
+      "from": "+x",
+      "add": [
+       "dpv.celler[0]",
+       "dpv.celler[1]",
+       "dpv.celler[2]",
+       "dpv.celler[3]",
+       "dpv.celler[4]",
+       "dpv.celler[5]",
+       "dpv.celler[6]"
+      ],
+      "on": [
+       "dpv.celleholder[0]"
+      ]
+     },
+     {
+      "from": "+x",
+      "add": [
+       "dpv.celletopp[0]",
+       "dpv.celletopp[1]",
+       "dpv.celletopp[2]",
+       "dpv.celletopp[3]",
+       "dpv.celletopp[4]",
+       "dpv.celletopp[5]",
+       "dpv.celletopp[6]"
+      ],
+      "on": [
+       "dpv.celler[0]"
+      ]
+     },
+     {
+      "from": "+x",
+      "add": [
+       "dpv.celleholder[1]"
+      ],
+      "on": [
+       "dpv.celler[0]"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sveis på nikkelstrimlene",
+    "note": "Punktsveis dem. Lodd aldri på celler. Legg NTC-en mot midtcellen.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "dpv.nikkel[0]",
+       "dpv.nikkel[1]",
+       "dpv.nikkel[2]",
+       "dpv.nikkel[3]",
+       "dpv.nikkel[4]",
+       "dpv.nikkel[5]"
+      ],
+      "on": [
+       "dpv.celler[0]"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "dpv.ntc"
+      ],
+      "on": [
+       "dpv.celler[6]"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Legg på BMS-en",
+    "note": "FR4-platen skal ligge mellom cellene og BMS-en. Mål hver celle på balansekabelen før den plugges i.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "dpv.isolasjon"
+      ],
+      "on": [
+       "dpv.celleholder[0]"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "dpv.bms"
+      ],
+      "on": [
+       "dpv.isolasjon"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "dpv.komponenter[0]"
+      ],
+      "on": [
+       "dpv.bms"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "dpv.komponenter[1]"
+      ],
+      "on": [
+       "dpv.bms"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "dpv.komponenter[2]"
+      ],
+      "on": [
+       "dpv.bms"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "dpv.komponenter[3]"
+      ],
+      "on": [
+       "dpv.bms"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Lukk batteripakken",
+    "note": "Skottet festes i de tre stagene. Test pakken utenfor huset med last og temperaturmåling før du går videre.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "dpv.skott2"
+      ],
+      "on": [
+       "dpv.stag[0]"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Bygg elektronikkburet",
+    "note": "Pluss går fra cellene til sikringen, videre til reléet og ut på M6-bolten. Nødstoppen skal bryte reléet selv om ESP32 henger.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "dpv.sikringsholder"
+      ],
+      "on": [
+       "dpv.brett"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "dpv.sikring"
+      ],
+      "on": [
+       "dpv.sikringsholder"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "dpv.rele"
+      ],
+      "on": [
+       "dpv.brett"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "dpv.forlading"
+      ],
+      "on": [
+       "dpv.brett"
+      ]
+     },
+     {
+      "from": "-z",
+      "add": [
+       "dpv.motstand"
+      ],
+      "on": [
+       "dpv.brett"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "dpv.esp32"
+      ],
+      "on": [
+       "dpv.brett"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "dpv.dcdc"
+      ],
+      "on": [
+       "dpv.brett"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "dpv.komponenter[4]"
+      ],
+      "on": [
+       "dpv.esp32"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "dpv.komponenter[5]"
+      ],
+      "on": [
+       "dpv.esp32"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "dpv.komponenter[6]"
+      ],
+      "on": [
+       "dpv.esp32"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "dpv.komponenter[7]"
+      ],
+      "on": [
+       "dpv.dcdc"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "dpv.hall[0]",
+       "dpv.hall[1]"
+      ],
+      "on": [
+       "dpv.brett"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Koble buret til pakken",
+    "note": "Sikringen skal sitte så nær cellene som mulig. Fest lekkasjefølerne nederst i hvert fag.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "dpv.brett"
+      ],
+      "on": [
+       "dpv.skott2"
+      ]
+     },
+     {
+      "from": "-z",
+      "add": [
+       "dpv.lekkasje[0]",
+       "dpv.lekkasje[1]"
+      ],
+      "on": [
+       "dpv.brett"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett på bur og skott foran",
+    "note": "Burene låser innmaten på langs, og skottene bærer røret mot vanntrykket.",
+    "moves": [
+     {
+      "from": "-x",
+      "add": [
+       "dpv.bur_midt"
+      ],
+      "on": [
+       "dpv.skott1"
+      ]
+     },
+     {
+      "from": "-x",
+      "add": [
+       "dpv.skott3"
+      ],
+      "on": [
+       "dpv.bur_midt"
+      ]
+     },
+     {
+      "from": "-x",
+      "add": [
+       "dpv.bur_foran"
+      ],
+      "on": [
+       "dpv.skott3"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Støp epoksy i pluggene",
+    "note": "Hell 6 mm i bunnen av begge lommene. Boltene må stå på plass og være isolert fra hverandre før bakpluggen støpes.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "dpv.stoep1"
+      ],
+      "on": [
+       "dpv.frontplugg"
+      ]
+     },
+     {
+      "from": "+x",
+      "add": [
+       "dpv.bolter[0]",
+       "dpv.bolter[1]",
+       "dpv.bolter[2]"
+      ],
+      "on": [
+       "dpv.plugg"
+      ]
+     },
+     {
+      "from": "-x",
+      "add": [
+       "dpv.stoep2"
+      ],
+      "on": [
+       "dpv.plugg"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru trimvekten i frontpluggen",
+    "note": "Start med ca. 150 g. Antallet skiver justeres når scooteren veies i sjøvann.",
+    "moves": [
+     {
+      "from": "-x",
+      "add": [
+       "dpv.trimvekt"
+      ],
+      "on": [
+       "dpv.frontplugg"
+      ]
+     },
+     {
+      "from": "-x",
+      "by": "screw",
+      "add": [
+       "dpv.trimbolt[0]",
+       "dpv.trimbolt[1]"
+      ],
+      "on": [
+       "dpv.trimvekt"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett O-ringene på frontpluggen",
+    "note": "Rene, hele og med et tynt lag silikonfett.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "dpv.foring1"
+      ],
+      "on": [
+       "dpv.frontplugg"
+      ]
+     },
+     {
+      "from": "+x",
+      "add": [
+       "dpv.foring2"
+      ],
+      "on": [
+       "dpv.frontplugg"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Press frontpluggen i røret",
+    "note": "Skyv rett inn, og se etter at O-ringene ikke kuttes av skruehullene.",
+    "moves": [
+     {
+      "from": "-x",
+      "by": "press",
+      "add": [
+       "dpv.frontplugg"
+      ],
+      "on": [
+       "dpv.roer"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett på nesen",
+    "note": "Tre M5 holder både nese og plugg.",
+    "moves": [
+     {
+      "from": "-x",
+      "add": [
+       "dpv.nese"
+      ],
+      "on": [
+       "dpv.roer"
+      ]
+     },
+     {
+      "from": [
+       0,
+       0.866,
+       0.5
+      ],
+      "by": "screw",
+      "add": [
+       "dpv.neseskruer[0]"
+      ],
+      "on": [
+       "dpv.nese"
+      ]
+     },
+     {
+      "from": [
+       0,
+       -0.866,
+       0.5
+      ],
+      "by": "screw",
+      "add": [
+       "dpv.neseskruer[1]"
+      ],
+      "on": [
+       "dpv.nese"
+      ]
+     },
+     {
+      "from": [
+       0,
+       0,
+       -1
+      ],
+      "by": "screw",
+      "add": [
+       "dpv.neseskruer[2]"
+      ],
+      "on": [
+       "dpv.nese"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skyv innmaten inn bakfra",
+    "note": "Foran-buret skal stoppe mot frontpluggen. Hall-føleren peker opp mot styret.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "dpv.skott1"
+      ],
+      "on": [
+       "dpv.roer"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Gjør bakpluggen klar",
+    "note": "Mål at boltene er isolert fra hverandre.",
+    "moves": [
+     {
+      "from": "+x",
+      "by": "screw",
+      "add": [
+       "dpv.ventil"
+      ],
+      "on": [
+       "dpv.plugg"
+      ]
+     },
+     {
+      "from": "-x",
+      "add": [
+       "dpv.oring1"
+      ],
+      "on": [
+       "dpv.plugg"
+      ]
+     },
+     {
+      "from": "-x",
+      "add": [
+       "dpv.oring2"
+      ],
+      "on": [
+       "dpv.plugg"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Koble til og lukk huset",
+    "note": "Mål isolasjon og polaritet først. Vakuumtest huset hver gang det har vært åpnet.",
+    "moves": [
+     {
+      "from": "+x",
+      "by": "press",
+      "add": [
+       "dpv.plugg"
+      ],
+      "on": [
+       "dpv.roer"
+      ]
+     },
+     {
+      "from": [
+       0,
+       0.866,
+       0.5
+      ],
+      "by": "screw",
+      "add": [
+       "dpv.laaseskruer[0]"
+      ],
+      "on": [
+       "dpv.roer"
+      ]
+     },
+     {
+      "from": [
+       0,
+       -0.866,
+       0.5
+      ],
+      "by": "screw",
+      "add": [
+       "dpv.laaseskruer[1]"
+      ],
+      "on": [
+       "dpv.roer"
+      ]
+     },
+     {
+      "from": [
+       0,
+       0,
+       -1
+      ],
+      "by": "screw",
+      "add": [
+       "dpv.laaseskruer[2]"
+      ],
+      "on": [
+       "dpv.roer"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Støp ESC-en i konusen",
+    "note": "Test ESC-en først. Den kan ikke repareres etterpå.",
+    "moves": [
+     {
+      "from": "+x",
+      "slide": [
+       0,
+       0,
+       14
+      ],
+      "add": [
+       "dpv.esc"
+      ],
+      "on": [
+       "dpv.esc_konus"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "dpv.epoksy"
+      ],
+      "on": [
+       "dpv.esc"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru motoren i dysen",
+    "note": "Motoren går inn forfra. Skruene er M4 × 10, og lengre skruer treffer viklingene.",
+    "moves": [
+     {
+      "from": "-x",
+      "add": [
+       "dpv.motor"
+      ],
+      "on": [
+       "dpv.dyse"
+      ]
+     },
+     {
+      "from": "+x",
+      "by": "screw",
+      "add": [
+       "dpv.motorbolter[0]",
+       "dpv.motorbolter[1]",
+       "dpv.motorbolter[2]",
+       "dpv.motorbolter[3]"
+      ],
+      "on": [
+       "dpv.dyse"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru på navlokket",
+    "note": "Ta ut medbringerpinnen i akselen først. Det finnes to lengder. Velg den som passer akselen du har målt. Umbrakonøkkelen går inn gjennom hullene i dyseringen.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "dpv.navlokk"
+      ],
+      "on": [
+       "dpv.dyse"
+      ]
+     },
+     {
+      "from": [
+       0,
+       -0.736,
+       0.677
+      ],
+      "by": "screw",
+      "add": [
+       "dpv.lokkskruer[0]"
+      ],
+      "on": [
+       "dpv.navlokk"
+      ]
+     },
+     {
+      "from": [
+       0,
+       -0.496,
+       -0.868
+      ],
+      "by": "screw",
+      "add": [
+       "dpv.lokkskruer[1]"
+      ],
+      "on": [
+       "dpv.navlokk"
+      ]
+     },
+     {
+      "from": [
+       0,
+       0.823,
+       0.567
+      ],
+      "by": "screw",
+      "add": [
+       "dpv.lokkskruer[2]"
+      ],
+      "on": [
+       "dpv.navlokk"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett på propellen",
+    "note": "Sett pinnen tilbake i akselen. Sjekk at ledeskovlene vrir motsatt vei av propellen. Drei for hånd. Det skal være ca. 1,5 mm klaring hele veien rundt.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "rotor.propell"
+      ],
+      "on": [
+       "dpv.motor"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru på propellvernet",
+    "note": "Motoren skal aldri kjøres i nærheten av folk uten dette vernet.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "dpv.propellvern"
+      ],
+      "on": [
+       "dpv.dyse"
+      ]
+     },
+     {
+      "from": [
+       0,
+       1,
+       0
+      ],
+      "by": "screw",
+      "add": [
+       "dpv.vernskruer[0]"
+      ],
+      "on": [
+       "dpv.propellvern"
+      ]
+     },
+     {
+      "from": [
+       0,
+       -0.5,
+       0.87
+      ],
+      "by": "screw",
+      "add": [
+       "dpv.vernskruer[1]"
+      ],
+      "on": [
+       "dpv.propellvern"
+      ]
+     },
+     {
+      "from": [
+       0,
+       -0.5,
+       -0.87
+      ],
+      "by": "screw",
+      "add": [
+       "dpv.vernskruer[2]"
+      ],
+      "on": [
+       "dpv.propellvern"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru på konusen",
+    "note": "Legg kablene i kanalen på toppen først.",
+    "moves": [
+     {
+      "from": "-x",
+      "add": [
+       "dpv.esc_konus"
+      ],
+      "on": [
+       "dpv.dyse"
+      ]
+     },
+     {
+      "from": [
+       0,
+       0.866,
+       0.5
+      ],
+      "by": "screw",
+      "add": [
+       "dpv.konusskruer[0]"
+      ],
+      "on": [
+       "dpv.esc_konus"
+      ]
+     },
+     {
+      "from": [
+       0,
+       -0.866,
+       0.5
+      ],
+      "by": "screw",
+      "add": [
+       "dpv.konusskruer[1]"
+      ],
+      "on": [
+       "dpv.esc_konus"
+      ]
+     },
+     {
+      "from": [
+       0,
+       0,
+       -1
+      ],
+      "by": "screw",
+      "add": [
+       "dpv.konusskruer[2]"
+      ],
+      "on": [
+       "dpv.esc_konus"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru dysen til sadelen",
+    "note": "Dette må gjøres før sadelen kommer på røret, for skruehodene ligger inne i sadelen.",
+    "moves": [
+     {
+      "from": "-z",
+      "add": [
+       "dpv.dyse"
+      ],
+      "on": [
+       "dpv.sadel"
+      ]
+     },
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "dpv.festebolter[0]",
+       "dpv.festebolter[1]",
+       "dpv.festebolter[2]",
+       "dpv.festebolter[3]"
+      ],
+      "on": [
+       "dpv.sadel"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Fest bøylene",
+    "note": "Klem beina ca. 1 mm sammen når de går inn i soklene. Bøylene er stativ og vern. Fire tverrbolter holder dem.",
+    "moves": [
+     {
+      "from": "-z",
+      "add": [
+       "dpv.foetter[0]",
+       "dpv.foetter[1]"
+      ],
+      "on": [
+       "dpv.boeyler[0]"
+      ]
+     },
+     {
+      "from": [
+       0,
+       -0.514,
+       -0.857
+      ],
+      "add": [
+       "dpv.boeyler[0]"
+      ],
+      "on": [
+       "dpv.sadel"
+      ]
+     },
+     {
+      "from": [
+       0,
+       0.514,
+       -0.857
+      ],
+      "add": [
+       "dpv.boeyler[1]"
+      ],
+      "on": [
+       "dpv.sadel"
+      ]
+     },
+     {
+      "from": "+x",
+      "by": "screw",
+      "add": [
+       "dpv.boeylebolter[0]",
+       "dpv.boeylebolter[1]",
+       "dpv.boeylebolter[2]",
+       "dpv.boeylebolter[3]"
+      ],
+      "on": [
+       "dpv.sadel"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Klem sadelen på røret",
+    "note": "Trekk klemmene jevnt og ikke hardere enn at røret forblir rundt.",
+    "moves": [
+     {
+      "from": "-z",
+      "add": [
+       "dpv.sadel"
+      ],
+      "on": [
+       "dpv.roer"
+      ]
+     },
+     {
+      "from": "+x",
+      "add": [
+       "dpv.klemmer[0]",
+       "dpv.klemmer[1]",
+       "dpv.klemmer[2]"
+      ],
+      "on": [
+       "dpv.roer"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Bygg avtrekkeren",
+    "note": "Lim magneten i armen. Avtrekkeren skal gå tilbake av seg selv når du slipper den.",
+    "moves": [
+     {
+      "from": "-z",
+      "add": [
+       "av.magnet"
+      ],
+      "on": [
+       "av.avtrekker[1]"
+      ]
+     },
+     {
+      "from": "-z",
+      "add": [
+       "av.avtrekker[1]"
+      ],
+      "on": [
+       "dpv.styre"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "dpv.fjaerer[0]",
+       "dpv.fjaerer[1]",
+       "dpv.fjaerer[2]",
+       "dpv.fjaerer[3]",
+       "dpv.fjaerer[4]",
+       "dpv.fjaerer[5]",
+       "dpv.fjaerer[6]",
+       "dpv.fjaerer[7]",
+       "dpv.fjaerer[8]",
+       "dpv.fjaerer[9]"
+      ],
+      "on": [
+       "dpv.styre"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "av.aksel"
+      ],
+      "on": [
+       "av.avtrekker[0]"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "av.avtrekker[0]"
+      ],
+      "on": [
+       "dpv.styre"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett på styret",
+    "note": "Grepene limes på med gummilim. Styret bærer bare hendene, slepesnoren tar draget.",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "dpv.aluroer"
+      ],
+      "on": [
+       "dpv.styre"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "dpv.grep[0]"
+      ],
+      "on": [
+       "dpv.aluroer"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "dpv.grep[1]"
+      ],
+      "on": [
+       "dpv.aluroer"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "dpv.styre"
+      ],
+      "on": [
+       "dpv.roer"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett på nødstoppen",
+    "note": "Magneten har snor til håndleddet. Reléet skal åpne når den dras av.",
+    "moves": [
+     {
+      "from": "+y",
+      "glue": true,
+      "add": [
+       "dpv.noedsete"
+      ],
+      "on": [
+       "dpv.roer"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "dpv.noedstopp"
+      ],
+      "on": [
+       "dpv.noedsete"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Trekk kabelen og sett på halekonen",
+    "note": "Hver faseledning holdes unna propellen.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "dpv.kabel"
+      ],
+      "on": [
+       "dpv.bolter[0]"
+      ]
+     },
+     {
+      "from": "+x",
+      "add": [
+       "dpv.hale"
+      ],
+      "on": [
+       "dpv.plugg"
+      ]
+     },
+     {
+      "from": [
+       0,
+       0,
+       1
+      ],
+      "by": "screw",
+      "add": [
+       "dpv.haleskruer[0]"
+      ],
+      "on": [
+       "dpv.hale"
+      ]
+     },
+     {
+      "from": [
+       0,
+       -0.866,
+       -0.5
+      ],
+      "by": "screw",
+      "add": [
+       "dpv.haleskruer[1]"
+      ],
+      "on": [
+       "dpv.hale"
+      ]
+     },
+     {
+      "from": [
+       0,
+       0.866,
+       -0.5
+      ],
+      "by": "screw",
+      "add": [
+       "dpv.haleskruer[2]"
+      ],
+      "on": [
+       "dpv.hale"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Kontroller dødmannsbryteren tørt",
+    "note": "Gjør dette uten propell. Motoren skal stoppe når avtrekkeren slippes, når signalet kuttes og når nødstoppen dras.",
+    "show": [
+     "av.avtrekker[0]",
+     "av.avtrekker[1]",
+     "dpv.noedstopp"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Trykktest og vei scooteren",
+    "note": "Trykktest huset til minst 1,5 ganger maks dybde uten batteri. Vei den så i sjøvann. Modellen flyter så vidt i sjø (ca. 30 g oppdrift) og synker sakte i ferskvann (ca. 90 g for tung).",
+    "show": [
+     "dpv.roer",
+     "dpv.trimvekt"
+    ],
+    "moves": []
+   }
+  ],
+  "buy": [
+   {
+    "name": "PETG-filament",
+    "note": "Ca. 1,8 kg til delene. Regn med mer til prøver og feilprint"
+   },
+   {
+    "name": "TPU-filament",
+    "note": "Til grep og føtter, ca. 120 g"
+   },
+   {
+    "count": 1,
+    "name": "Avløpsrør PP 110 × 3,8 SN8",
+    "note": "349 mm til huset og minst 200 mm til trykkprøver. Biltema"
+   },
+   {
+    "count": 1,
+    "name": "Lamineringsepoksy, ca. 0,3 l",
+    "note": "Til pluggene, ESC-en og overflatene. Biltema"
+   },
+   {
+    "count": 4,
+    "name": "O-ring Parker 2-240 NBR70",
+    "note": "Kjøp noen ekstra"
+   },
+   {
+    "count": 7,
+    "name": "Celle Molicel P45B 21700",
+    "note": "Fra forhandler med sporbarhet"
+   },
+   {
+    "count": 1,
+    "name": "Smart-BMS 7S 30 A med NTC",
+    "note": "JBD mini. Datablad må bekreftes før kjøp"
+   },
+   {
+    "count": 1,
+    "name": "MAXI-sikring 30 A med holder"
+   },
+   {
+    "count": 1,
+    "name": "Relé CIT PC795, 24 V spole",
+    "note": "40 A ved 28 V DC"
+   },
+   {
+    "count": 1,
+    "name": "Forladingsrelé 24 V og motstand 47 Ω 10 W",
+    "note": "Antatte typer, må verifiseres"
+   },
+   {
+    "count": 1,
+    "name": "ESP32-C3 SuperMini"
+   },
+   {
+    "count": 1,
+    "name": "DC-DC 29 V til 5 V"
+   },
+   {
+    "count": 2,
+    "name": "Hall-føler",
+    "note": "Én til gass, én til nødstopp"
+   },
+   {
+    "count": 2,
+    "name": "Lekkasjeføler",
+    "note": "En i hvert fag"
+   },
+   {
+    "count": 1,
+    "name": "Motor ApisQueen 5060 150 KV med propell",
+    "note": "Mål aksellengden når den kommer"
+   },
+   {
+    "count": 1,
+    "name": "ESC ApisQueen 8S 80 A"
+   },
+   {
+    "count": 1,
+    "name": "Vakuum- og avlastningsventil",
+    "note": "Må slippe ut trykk innenfra"
+   },
+   {
+    "count": 3,
+    "name": "Gjennomføringsbolter A4",
+    "note": "To M6 til strøm og én M4 til signal"
+   },
+   {
+    "count": 6,
+    "name": "Skrue M5 A4, senkes ikke",
+    "note": "Til nese og bakplugg"
+   },
+   {
+    "count": 3,
+    "name": "Skrue M4 × 12 A4",
+    "note": "Til halekonen"
+   },
+   {
+    "count": 4,
+    "name": "Skrue M4 × 25 A4",
+    "note": "Til bøylene"
+   },
+   {
+    "count": 4,
+    "name": "Skrue M4 A4, 18 mm under hodet",
+    "note": "M4 × 20 med 2 mm skive passer"
+   },
+   {
+    "count": 4,
+    "name": "Skrue M4 × 10 A4",
+    "note": "Til motoren. Hullene er bare 7,5 mm dype"
+   },
+   {
+    "count": 9,
+    "name": "Skrue M3 A4",
+    "note": "Til konus, navlokk og propellvern"
+   },
+   {
+    "count": 4,
+    "name": "Messinginnsats M4",
+    "note": "Til dysens feste"
+   },
+   {
+    "count": 3,
+    "name": "Slangeklemme Ø104–127",
+    "note": "Rustfri"
+   },
+   {
+    "count": 1,
+    "name": "Aluminiumsrør Ø15 × 1,5",
+    "note": "300 mm"
+   },
+   {
+    "count": 1,
+    "name": "Gjengestang M4 A4, 1 m",
+    "note": "Tre stag à 96 mm og én aksel à 76 mm. Biltema"
+   },
+   {
+    "count": 2,
+    "name": "Neodymmagnet Ø8 × 5",
+    "note": "I tillegg en til nødstoppen"
+   },
+   {
+    "count": 2,
+    "name": "Torsjonsfjær A4",
+    "note": "Til aksel Ø4. Antatt type"
+   },
+   {
+    "name": "M6-bolt og trimskiver A4",
+    "note": "Ca. 150 g skiver"
+   },
+   {
+    "name": "Nikkelstrimmel 0,3 mm og FR4-plate 0,8 mm"
+   },
+   {
+    "name": "Kabel 2 × 4 mm² og signalkabel",
+    "note": "Tåler sjøvann"
+   },
+   {
+    "name": "Silikonfett"
+   },
+   {
+    "name": "Slepesnor og skrittstropp",
+    "note": "Må brukes. Se Før du starter"
+   }
+  ],
+  "tools": [
+   {
+    "name": "3D-printer med minst 170 mm høyde og 320 mm bredde, eller delte grep"
+   },
+   {
+    "name": "Slipepapir 120 til 600"
+   },
+   {
+    "name": "Finsag med gjærkasse"
+   },
+   {
+    "name": "Søylebor med 3, 4, 5, 6 og 10 mm bor"
+   },
+   {
+    "name": "Skyvelære"
+   },
+   {
+    "name": "Punktsveis for nikkel"
+   },
+   {
+    "name": "Loddebolt"
+   },
+   {
+    "name": "Multimeter"
+   },
+   {
+    "name": "Umbrakosett"
+   },
+   {
+    "name": "Vakuumpumpe med måler"
+   },
+   {
+    "name": "Vekt"
+   }
+  ]
+ },
  "try": {
   "title": "Try it",
-  "about": "Klem avtrekkeren og dra nødstoppen",
+  "about": "Klem avtrekkeren, dra nødstoppen og se strålen",
   "result": "illustrated",
   "camera": {
    "from": [
@@ -1704,11 +3903,16 @@
     16
    ],
    "at": [
-    230,
+    215,
     0,
-    300
+    320
    ],
    "span": 760
+  },
+  "dark": false,
+  "jointNames": {
+   "avtrekk": "Avtrekker",
+   "propell": "Propell"
   },
   "let": {},
   "lights": {},
@@ -1722,72 +3926,702 @@
    ]
   },
   "floor": 0,
-  "electronics": {
-   "sensors": {
-    "finger": {
-     "touch": "dpv.avtrekker[0]"
-    },
-    "stopp": {
-     "track": "dpv.noedstopp",
-     "from": [
-      "design",
-      281,
-      61,
-      31
-     ]
-    }
-   },
-   "loop": {
-    "klar": "stopp < 15",
-    "drift": "klar * (finger > 0.5)"
-   },
-   "outputs": [
-    {
-     "change": "jet",
-     "when": "drift",
-     "opacity": 0.55
-    },
-    {
-     "change": "jet",
-     "when": "not(drift)",
-     "opacity": 0
-    }
-   ]
-  },
+  "electronics": null,
   "props": {
    "jet": {
+    "at": [
+     0,
+     0,
+     320
+    ],
     "opacity": 0,
     "shapes": [
      {
       "tube": [
        [
-        262,
+        292,
         0,
-        164
+        -156.2
        ],
        [
-        420,
+        442,
         0,
-        164
+        -156.2
        ],
        [
-        620,
+        622,
         0,
-        164
+        -156.2
        ],
        [
-        860,
+        852,
         0,
-        164
+        -156.2
        ]
       ],
       "d": [
        92,
        100,
-       125,
-       170
+       122,
+       160
       ],
       "color": "#a9d8f0",
+      "finish": "gloss",
+      "flow": 1500
+     }
+    ]
+   },
+   "spiral": {
+    "at": [
+     0,
+     0,
+     320
+    ],
+    "opacity": 0,
+    "shapes": [
+     {
+      "tube": [
+       [
+        292,
+        0,
+        -120.2
+       ],
+       [
+        323.1,
+        -19.8,
+        -124.4
+       ],
+       [
+        354.2,
+        -35,
+        -139.2
+       ],
+       [
+        385.3,
+        -40.1,
+        -160.4
+       ],
+       [
+        416.4,
+        -32.9,
+        -181.9
+       ],
+       [
+        447.6,
+        -14.8,
+        -196.8
+       ],
+       [
+        478.7,
+        9.3,
+        -199.9
+       ],
+       [
+        509.8,
+        32,
+        -189.4
+       ],
+       [
+        540.9,
+        46.1,
+        -167.7
+       ],
+       [
+        572,
+        46.6,
+        -141.1
+       ],
+       [
+        603.1,
+        32.4,
+        -117.6
+       ],
+       [
+        634.2,
+        7.2,
+        -104.8
+       ],
+       [
+        665.3,
+        -21.7,
+        -107.5
+       ],
+       [
+        696.4,
+        -45.4,
+        -125.6
+       ],
+       [
+        727.6,
+        -56.2,
+        -154.2
+       ],
+       [
+        758.7,
+        -49.9,
+        -185
+       ],
+       [
+        789.8,
+        -27.8,
+        -208.4
+       ],
+       [
+        820.9,
+        4.2,
+        -216.6
+       ],
+       [
+        852,
+        36.4,
+        -206.4
+       ]
+      ],
+      "d": [
+       13,
+       11
+      ],
+      "color": "#e2574c",
+      "finish": "gloss",
+      "flow": 1500
+     },
+     {
+      "tube": [
+       [
+        292,
+        -31.2,
+        -174.2
+       ],
+       [
+        323.1,
+        -17.6,
+        -189.3
+       ],
+       [
+        354.2,
+        2.7,
+        -195
+       ],
+       [
+        385.3,
+        23.7,
+        -188.8
+       ],
+       [
+        416.4,
+        38.7,
+        -171.9
+       ],
+       [
+        447.6,
+        42.6,
+        -148.7
+       ],
+       [
+        478.7,
+        33.2,
+        -126.3
+       ],
+       [
+        509.8,
+        12.7,
+        -111.9
+       ],
+       [
+        540.9,
+        -13.1,
+        -110.5
+       ],
+       [
+        572,
+        -36.4,
+        -123.4
+       ],
+       [
+        603.1,
+        -49.7,
+        -147.4
+       ],
+       [
+        634.2,
+        -48.1,
+        -175.6
+       ],
+       [
+        665.3,
+        -31.3,
+        -199.3
+       ],
+       [
+        696.4,
+        -3.8,
+        -210.8
+       ],
+       [
+        727.6,
+        26.4,
+        -205.8
+       ],
+       [
+        758.7,
+        49.9,
+        -185
+       ],
+       [
+        789.8,
+        59.1,
+        -154.1
+       ],
+       [
+        820.9,
+        50.2,
+        -122.3
+       ],
+       [
+        852,
+        25.2,
+        -99.6
+       ]
+      ],
+      "d": [
+       13,
+       11
+      ],
+      "color": "#e2574c",
+      "finish": "gloss",
+      "flow": 1500
+     },
+     {
+      "tube": [
+       [
+        292,
+        31.2,
+        -174.2
+       ],
+       [
+        323.1,
+        37.4,
+        -154.9
+       ],
+       [
+        354.2,
+        32.2,
+        -134.5
+       ],
+       [
+        385.3,
+        16.4,
+        -119.4
+       ],
+       [
+        416.4,
+        -5.8,
+        -114.8
+       ],
+       [
+        447.6,
+        -27.8,
+        -123.1
+       ],
+       [
+        478.7,
+        -42.5,
+        -142.4
+       ],
+       [
+        509.8,
+        -44.7,
+        -167.4
+       ],
+       [
+        540.9,
+        -33,
+        -190.4
+       ],
+       [
+        572,
+        -10.2,
+        -204.1
+       ],
+       [
+        603.1,
+        17.3,
+        -203.6
+       ],
+       [
+        634.2,
+        40.9,
+        -188.1
+       ],
+       [
+        665.3,
+        53,
+        -161.8
+       ],
+       [
+        696.4,
+        49.2,
+        -132.2
+       ],
+       [
+        727.6,
+        29.8,
+        -108.5
+       ],
+       [
+        758.7,
+        0,
+        -98.5
+       ],
+       [
+        789.8,
+        -31.3,
+        -106.1
+       ],
+       [
+        820.9,
+        -54.4,
+        -129.7
+       ],
+       [
+        852,
+        -61.7,
+        -162.7
+       ]
+      ],
+      "d": [
+       13,
+       11
+      ],
+      "color": "#e2574c",
+      "finish": "gloss",
+      "flow": 1500
+     }
+    ]
+   },
+   "rett": {
+    "at": [
+     0,
+     0,
+     320
+    ],
+    "opacity": 0,
+    "shapes": [
+     {
+      "tube": [
+       [
+        292,
+        0,
+        -120.2
+       ],
+       [
+        323.1,
+        -1.6,
+        -118.8
+       ],
+       [
+        354.2,
+        -3.3,
+        -117.4
+       ],
+       [
+        385.3,
+        -5.1,
+        -116.2
+       ],
+       [
+        416.4,
+        -7,
+        -115
+       ],
+       [
+        447.6,
+        -9,
+        -113.9
+       ],
+       [
+        478.7,
+        -11.1,
+        -112.9
+       ],
+       [
+        509.8,
+        -13.3,
+        -112.1
+       ],
+       [
+        540.9,
+        -15.6,
+        -111.3
+       ],
+       [
+        572,
+        -18,
+        -110.6
+       ],
+       [
+        603.1,
+        -20.5,
+        -110.1
+       ],
+       [
+        634.2,
+        -23.1,
+        -109.7
+       ],
+       [
+        665.3,
+        -25.7,
+        -109.5
+       ],
+       [
+        696.4,
+        -28.4,
+        -109.3
+       ],
+       [
+        727.6,
+        -31.1,
+        -109.4
+       ],
+       [
+        758.7,
+        -33.9,
+        -109.5
+       ],
+       [
+        789.8,
+        -36.7,
+        -109.9
+       ],
+       [
+        820.9,
+        -39.6,
+        -110.4
+       ],
+       [
+        852,
+        -42.4,
+        -111
+       ]
+      ],
+      "d": [
+       13,
+       11
+      ],
+      "color": "#3fa7d6",
+      "finish": "gloss",
+      "flow": 1500
+     },
+     {
+      "tube": [
+       [
+        292,
+        -31.2,
+        -174.2
+       ],
+       [
+        323.1,
+        -31.6,
+        -176.3
+       ],
+       [
+        354.2,
+        -31.9,
+        -178.4
+       ],
+       [
+        385.3,
+        -32.1,
+        -180.6
+       ],
+       [
+        416.4,
+        -32.2,
+        -182.8
+       ],
+       [
+        447.6,
+        -32.1,
+        -185.1
+       ],
+       [
+        478.7,
+        -31.9,
+        -187.5
+       ],
+       [
+        509.8,
+        -31.6,
+        -189.8
+       ],
+       [
+        540.9,
+        -31.1,
+        -192.2
+       ],
+       [
+        572,
+        -30.4,
+        -194.6
+       ],
+       [
+        603.1,
+        -29.7,
+        -197
+       ],
+       [
+        634.2,
+        -28.7,
+        -199.4
+       ],
+       [
+        665.3,
+        -27.6,
+        -201.8
+       ],
+       [
+        696.4,
+        -26.4,
+        -204.2
+       ],
+       [
+        727.6,
+        -25,
+        -206.6
+       ],
+       [
+        758.7,
+        -23.5,
+        -208.9
+       ],
+       [
+        789.8,
+        -21.8,
+        -211.2
+       ],
+       [
+        820.9,
+        -19.9,
+        -213.4
+       ],
+       [
+        852,
+        -17.9,
+        -215.6
+       ]
+      ],
+      "d": [
+       13,
+       11
+      ],
+      "color": "#3fa7d6",
+      "finish": "gloss",
+      "flow": 1500
+     },
+     {
+      "tube": [
+       [
+        292,
+        31.2,
+        -174.2
+       ],
+       [
+        323.1,
+        33.2,
+        -173.5
+       ],
+       [
+        354.2,
+        35.2,
+        -172.8
+       ],
+       [
+        385.3,
+        37.2,
+        -171.8
+       ],
+       [
+        416.4,
+        39.2,
+        -170.8
+       ],
+       [
+        447.6,
+        41.1,
+        -169.6
+       ],
+       [
+        478.7,
+        43,
+        -168.2
+       ],
+       [
+        509.8,
+        44.9,
+        -166.7
+       ],
+       [
+        540.9,
+        46.7,
+        -165.1
+       ],
+       [
+        572,
+        48.5,
+        -163.4
+       ],
+       [
+        603.1,
+        50.2,
+        -161.5
+       ],
+       [
+        634.2,
+        51.8,
+        -159.5
+       ],
+       [
+        665.3,
+        53.3,
+        -157.3
+       ],
+       [
+        696.4,
+        54.8,
+        -155.1
+       ],
+       [
+        727.6,
+        56.1,
+        -152.7
+       ],
+       [
+        758.7,
+        57.4,
+        -150.2
+       ],
+       [
+        789.8,
+        58.5,
+        -147.6
+       ],
+       [
+        820.9,
+        59.5,
+        -144.9
+       ],
+       [
+        852,
+        60.4,
+        -142
+       ]
+      ],
+      "d": [
+       13,
+       11
+      ],
+      "color": "#3fa7d6",
       "finish": "gloss",
       "flow": 1500
      }
@@ -1797,7 +4631,7 @@
   "sliders": [],
   "scenes": [
    {
-    "title": "Dødmannsbryter og nødstopp",
+    "title": "Dødmannsbryter",
     "let": {},
     "lights": {},
     "taps": {},
@@ -1809,19 +4643,37 @@
      {
       "t": 0.5,
       "button": "Klem inn avtrekkeren",
-      "for": 3.5,
-      "push": "dpv.avtrekker[0]",
-      "bodies": [
-       "dpv.avtrekker[0]"
-      ],
-      "force": [
-       "8 N",
-       0,
-       0
-      ]
+      "for": 0.5,
+      "drive": "avtrekk",
+      "to": 20
+     },
+     {
+      "t": 0.8,
+      "for": 0.4,
+      "change": "jet",
+      "opacity": 0.55
+     },
+     {
+      "t": 0.8,
+      "for": 3.2,
+      "drive": "propell",
+      "to": 2880
      },
      {
       "t": 5,
+      "button": "Slipp avtrekkeren",
+      "for": 0.4,
+      "drive": "avtrekk",
+      "to": 0
+     },
+     {
+      "t": 5.1,
+      "for": 0.3,
+      "change": "jet",
+      "opacity": 0
+     },
+     {
+      "t": 7,
       "button": "Dra av nødstoppen",
       "for": 0.8,
       "change": "dpv.noedstopp",
@@ -1833,6 +4685,12 @@
        45,
        25
       ]
+     },
+     {
+      "t": 7,
+      "for": 0.3,
+      "change": "jet",
+      "opacity": 0
      },
      {
       "t": 11,
@@ -1851,18 +4709,18 @@
     ]
    },
    {
-    "title": "Se innsiden",
+    "title": "Vridde skovler",
     "camera": {
      "from": [
-      25,
-      18
+      60,
+      14
      ],
      "at": [
-      190,
+      412,
       0,
-      320
+      163.8
      ],
-     "span": 560
+     "span": 820
     },
     "let": {},
     "lights": {},
@@ -1874,7 +4732,69 @@
     "steps": [
      {
       "t": 0.5,
-      "button": "Gjør skroget gjennomsiktig",
+      "button": "Rette skovler: vannet roterer",
+      "for": 0.8,
+      "change": "spiral",
+      "opacity": 0.85
+     },
+     {
+      "t": 0.5,
+      "for": 0.5,
+      "change": "rett",
+      "opacity": 0
+     },
+     {
+      "t": 0.5,
+      "for": 3,
+      "drive": "propell",
+      "to": 2160
+     },
+     {
+      "t": 5,
+      "button": "Vridde skovler: strålen går rett",
+      "for": 0.8,
+      "change": "rett",
+      "opacity": 0.85
+     },
+     {
+      "t": 5,
+      "for": 0.5,
+      "change": "spiral",
+      "opacity": 0
+     },
+     {
+      "t": 5,
+      "for": 3,
+      "drive": "propell",
+      "to": 4320
+     }
+    ]
+   },
+   {
+    "title": "Se innsiden",
+    "camera": {
+     "from": [
+      25,
+      18
+     ],
+     "at": [
+      215,
+      0,
+      320
+     ],
+     "span": 646
+    },
+    "let": {},
+    "lights": {},
+    "taps": {},
+    "joints": {},
+    "electronics": null,
+    "props": {},
+    "sliders": [],
+    "steps": [
+     {
+      "t": 0.5,
+      "button": "Gjør huset gjennomsiktig",
       "for": 1.2,
       "change": "dpv.roer",
       "bodies": [
@@ -1907,49 +4827,32 @@
       "bodies": [
        "dpv.styre"
       ],
-      "opacity": 0.2
+      "opacity": 0.12
      },
      {
       "t": 0.5,
       "for": 1.2,
-      "change": "dpv.klemmer[0]",
+      "change": "dpv.sadel",
       "bodies": [
-       "dpv.klemmer[0]"
+       "dpv.sadel"
       ],
-      "opacity": 0.15
+      "opacity": 0.12
      },
      {
       "t": 0.5,
       "for": 1.2,
-      "change": "dpv.klemmer[1]",
+      "change": "dpv.klemmer",
       "bodies": [
-       "dpv.klemmer[1]"
+       "dpv.klemmer[0]",
+       "dpv.klemmer[1]",
+       "dpv.klemmer[2]"
       ],
-      "opacity": 0.15
+      "opacity": 0.12
      },
      {
-      "t": 3,
-      "button": "Vis motoren og propellen",
-      "for": 1,
-      "change": "dpv.dyse",
-      "bodies": [
-       "dpv.dyse"
-      ],
-      "opacity": 0.15
-     },
-     {
-      "t": 3,
-      "for": 1,
-      "change": "dpv.esc_konus",
-      "bodies": [
-       "dpv.esc_konus"
-      ],
-      "opacity": 0.15
-     },
-     {
-      "t": 6,
-      "button": "Vis skroget igjen",
-      "for": 1,
+      "t": 5,
+      "button": "Vis huset igjen",
+      "for": 1.2,
       "change": "dpv.roer",
       "bodies": [
        "dpv.roer"
@@ -1957,8 +4860,8 @@
       "opacity": 1
      },
      {
-      "t": 6,
-      "for": 1,
+      "t": 5,
+      "for": 1.2,
       "change": "dpv.nese",
       "bodies": [
        "dpv.nese"
@@ -1966,8 +4869,8 @@
       "opacity": 1
      },
      {
-      "t": 6,
-      "for": 1,
+      "t": 5,
+      "for": 1.2,
       "change": "dpv.hale",
       "bodies": [
        "dpv.hale"
@@ -1975,8 +4878,8 @@
       "opacity": 1
      },
      {
-      "t": 6,
-      "for": 1,
+      "t": 5,
+      "for": 1.2,
       "change": "dpv.styre",
       "bodies": [
        "dpv.styre"
@@ -1984,38 +4887,22 @@
       "opacity": 1
      },
      {
-      "t": 6,
-      "for": 1,
-      "change": "dpv.klemmer[0]",
+      "t": 5,
+      "for": 1.2,
+      "change": "dpv.sadel",
       "bodies": [
-       "dpv.klemmer[0]"
+       "dpv.sadel"
       ],
       "opacity": 1
      },
      {
-      "t": 6,
-      "for": 1,
-      "change": "dpv.klemmer[1]",
+      "t": 5,
+      "for": 1.2,
+      "change": "dpv.klemmer",
       "bodies": [
-       "dpv.klemmer[1]"
-      ],
-      "opacity": 1
-     },
-     {
-      "t": 6,
-      "for": 1,
-      "change": "dpv.dyse",
-      "bodies": [
-       "dpv.dyse"
-      ],
-      "opacity": 1
-     },
-     {
-      "t": 6,
-      "for": 1,
-      "change": "dpv.esc_konus",
-      "bodies": [
-       "dpv.esc_konus"
+       "dpv.klemmer[0]",
+       "dpv.klemmer[1]",
+       "dpv.klemmer[2]"
       ],
       "opacity": 1
      }
