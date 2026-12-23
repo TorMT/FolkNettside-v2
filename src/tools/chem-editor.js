@@ -1,5 +1,5 @@
-import {getKekule} from "../vendor/kekule-runtime.js?v=6268acf7d12725127e83959d8544eef8785e4efc";
-import {CHEM_IMPORT_EXTENSIONS,chemActionForEvent} from "./chem-editor-core.js?v=6268acf7d12725127e83959d8544eef8785e4efc";
+import {getKekule} from "../vendor/kekule-runtime.js?v=85e3de97100fb10d9f2bd31b548e3e61b4224ea0";
+import {CHEM_IMPORT_EXTENSIONS,chemActionForEvent} from "./chem-editor-core.js?v=85e3de97100fb10d9f2bd31b548e3e61b4224ea0";
 
 function downloadText(filename,text){
   const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
