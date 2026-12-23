@@ -1,5 +1,5 @@
-import {renderFusionPackage} from "../fusion-package-view.js?v=4bce905c1bce196ae622483aee5911bd4e5387a8";
-import {extension,previewContentURL} from "../utils.js?v=4bce905c1bce196ae622483aee5911bd4e5387a8";
+import {renderFusionPackage} from "../fusion-package-view.js?v=c6496bd0c69c7da586d6ead90b710f38013bc1d5";
+import {extension,previewContentURL} from "../utils.js?v=c6496bd0c69c7da586d6ead90b710f38013bc1d5";
 
 export async function render(container,resource){
  const source=previewContentURL(resource);

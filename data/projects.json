@@ -223,7 +223,7 @@
     "title": "DPV (Underwater Scooter)",
     "type": "design",
     "current": true,
-    "status": "Klar til å produsere demo · DPV-Linje L1.2, ikke bygget eller testet",
+    "status": "Klar til å produsere demo · Linje L1.2 og Under A8.3, ikke bygget eller testet",
     "year": 2026,
     "summary": "En billig undervannsscooter for dykkere, tegnet for 40 m og bygget mest mulig av 3D-print og butikkdeler. To design med samme motor, batteri og elektronikk: DPV-Under med motoren hengende under huset, og DPV-Linje der alt ligger i én strømlinjeformet akse.",
     "problem": "Tek-DPV-er koster 15 000–130 000 kr og er dimensjonert for 100–300 m. Målet er en DPV for 40 m med tek-fart som studenter kan bygge billig, uten å gå på akkord med sikkerhet: trykktest, dødmannsbryter, propellvern og trygg håndtering av litiumbatteriet.",
@@ -305,7 +305,7 @@
       },
       {
         "label": "Printfiler DPV-Under (zip, 9 MB)",
-        "url": "./assets/demos/dpv/dpv-under-a8-2-print.zip"
+        "url": "./assets/demos/dpv/dpv-under-a8-3-print.zip"
       },
       {
         "label": "3D-modell (sprengbar)",
@@ -319,6 +319,11 @@
     "embeds": [],
     "logUrl": "./assets/demos/dpv/index.html",
     "log": [
+      {
+        "date": "23.12.2026",
+        "title": "A8.3: DPV-Under klar til å produsere demo",
+        "result": "Sterkere og kontrollert avtrekkermagnet, ventil i frontpluggen, BMS på tvers og nødstoppsnor i skrittstroppen"
+      },
       {
         "date": "23.12.2026",
         "title": "L1.2: klar til å produsere demo",
@@ -369,7 +374,7 @@
       "Trinn 1: printe pluggene og trykkprøve dem uten elektronikk, til 60 m i line eller 6 bar i kammer.",
       "Trinn 2: benkteste dødmannskretsen uten propell.",
       "Trinn 3: måle skyv og rullemoment i kar bak skjerm.",
-      "DPV-Under: sterkere avtrekkermagnet og ny ventilplass før den kan bygges.",
+      "DPV-Under: prøve at nødstoppen dras av når slepesnoren slippes.",
       "Ingen test med dykker før huset er trykktestet, dødmannsbryteren er verifisert og propellen har vern."
     ],
     "coverImage": "./assets/demos/dpv/img/dpv-linje.jpg",
@@ -407,21 +412,21 @@
         "alt": "DPV-Under: oransje rør med styre på toppen og dysen hengende i bøyler under",
         "text": "Styre på toppen og motor under huset. Krever slepesnor.",
         "facts": [
-          "Ikke klarert for bygging (rev A8.2)",
-          "5,0 kg · 56 cm · nøytral i sjø (+0,04 kg)"
+          "Klar til å produsere demo (rev A8.3)",
+          "4,9 kg · 55 cm · nøytral i sjø (+0,03 kg)",
+            "Pris: ca. 4 500–6 100 kr (anslag)"
         ],
         "pros": [
-          "Tyngden ligger lavt, så den retter seg opp selv (17,8 mm mellom oppdrift og tyngde)",
+          "Tyngden ligger lavt, så den retter seg opp selv (18,7 mm mellom oppdrift og tyngde)",
           "Propellen får uforstyrret vann",
-          "Kort og lett: 56 cm og 5,0 kg",
+          "Kort og lett: 55 cm og 4,9 kg",
           "Står støtt på bøylene og har plass til dykkecomputer på styret"
         ],
         "cons": [
           "Skyvet ligger 27 cm under grepene: ca. 30 Nm vipper nesen opp uten slepesnor",
-          "Ryker snoren på full gass, kan den dra dykkeren oppover",
+          "Ryker slepesnoren på full gass, kan den dra dykkeren oppover. Nødstoppsnoren i skrittstroppen skal slå den av",
           "Dobbelt så stort frontareal (417 cm²)",
-          "Flere deler og utvendig kabel",
-          "Avtrekkermagneten gir for liten margin, så føleren kan bli stående på"
+          "Flere deler og utvendig kabel"
         ],
         "url": "./assets/builds/index.html?modell=dpv"
       }

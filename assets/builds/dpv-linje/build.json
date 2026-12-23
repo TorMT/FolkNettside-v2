@@ -4,9 +4,9 @@
  "project": "dpv",
  "title": "DPV-Linje rev L1.2",
  "imported": "2026-12-23",
- "sourceVersion": "1798041298-5876",
+ "sourceVersion": "1798050476-47a1",
  "up": "z",
- "model": "model.glb?v=fa509697c7",
+ "model": "model.glb?v=208e3145ac",
  "bodies": [
   {
    "name": "dpv.nese",
@@ -1584,7 +1584,7 @@
     586,
     -27.25,
     -27.25,
-    712.5,
+    658.5,
     27.25,
     27.25
    ]
@@ -2236,6 +2236,40 @@
    ]
   },
   {
+   "name": "rotor.motoraksel",
+   "file": null,
+   "label": "Motoraksel",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    651.7,
+    -3.4,
+    -3.4,
+    712.5,
+    3.4,
+    3.4
+   ]
+  },
+  {
+   "name": "rotor.medbringer",
+   "file": null,
+   "label": "Medbringerpinne",
+   "color": "#c7c9cf",
+   "material": "A4-stål",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    690,
+    -7,
+    -1,
+    692,
+    7,
+    1
+   ]
+  },
+  {
    "name": "rotor.propell",
    "file": null,
    "label": "Propell Ø106, følger motoren (nav og blad antatt)",
@@ -2247,7 +2281,7 @@
     689.238,
     -45.532,
     -43.548,
-    718.8,
+    717.717,
     52.142,
     52.573
    ]
@@ -2328,6 +2362,34 @@
    "range": null,
    "start": 0,
    "screws": {
+    "rotor.motoraksel": {
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 1,
+     "slide": 0
+    },
+    "rotor.medbringer": {
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 1,
+     "slide": 0
+    },
     "rotor.propell": {
      "axis": [
       1,
@@ -2336,7 +2398,7 @@
      ],
      "point": [
       0,
-      -0.00001,
+      0,
       0
      ],
      "turn": 1,
@@ -3111,6 +3173,15 @@
      },
      {
       "from": "+x",
+      "add": [
+       "rotor.motoraksel"
+      ],
+      "on": [
+       "dpv.motor"
+      ]
+     },
+     {
+      "from": "+x",
       "by": "screw",
       "add": [
        "dpv.motorbolter[0]",
@@ -3187,11 +3258,25 @@
     "moves": [
      {
       "from": "+x",
+      "slide": [
+       0,
+       14,
+       0
+      ],
+      "add": [
+       "rotor.medbringer"
+      ],
+      "on": [
+       "rotor.motoraksel"
+      ]
+     },
+     {
+      "from": "+x",
       "add": [
        "rotor.propell"
       ],
       "on": [
-       "dpv.motor"
+       "rotor.motoraksel"
       ]
      }
     ]
@@ -3529,7 +3614,7 @@
    },
    {
     "title": "Sett på nødstoppen",
-    "note": "Lim magneten i bunnen av knappen. Snoren går til håndleddet. Reléet skal åpne når knappen dras av.",
+    "note": "Lim magneten i bunnen av knappen. Snoren går til håndleddet. Reléet skal åpne når knappen dras av. Fest den med 1–2 runder tape i setet, så den sitter løst fast. Den skal slippe ved 5 til 15 N, målt med fiskevekt.",
     "moves": [
      {
       "from": "-z",

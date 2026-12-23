@@ -1,4 +1,4 @@
-import {createModelDocument} from "../model/model-document.js?v=4bce905c1bce196ae622483aee5911bd4e5387a8";
+import {createModelDocument} from "../model/model-document.js?v=c6496bd0c69c7da586d6ead90b710f38013bc1d5";
 /**
  * Convert a THREE scene (glTF/OBJ) to the existing, read-only ModelDocument.
  * Apply each object's full world matrix before passing coordinates to the

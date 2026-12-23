@@ -1,4 +1,4 @@
-import {escapeHTML} from "../viewers/utils.js?v=4bce905c1bce196ae622483aee5911bd4e5387a8";
+import {escapeHTML} from "../viewers/utils.js?v=c6496bd0c69c7da586d6ead90b710f38013bc1d5";
 export const PRIMARY_NAV=[
   {id:"portfolio",label:"Projects",route:"/portfolio"},
   {id:"engineering",label:"Engineering",route:"/engineering"},
