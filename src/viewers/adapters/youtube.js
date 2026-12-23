@@ -1,5 +1,5 @@
-import {getYouTubeAPI} from "../../vendor/youtube.js?v=ffb2f18bbfc87a46dcacf45f6e6e14bbf44c12d7";
-import {localVideoProgress} from "../../video/progress-store.js?v=ffb2f18bbfc87a46dcacf45f6e6e14bbf44c12d7";
+import {getYouTubeAPI} from "../../vendor/youtube.js?v=8207e43554bb527000049acebd1a1178796884ad";
+import {localVideoProgress} from "../../video/progress-store.js?v=8207e43554bb527000049acebd1a1178796884ad";
 
 export function youtubeVideoId(value){
   const raw=String(value||"").trim();

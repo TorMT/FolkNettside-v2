@@ -1,0 +1,254 @@
+{
+ "dpv.nese": {
+  "label": "Nese, drenert",
+  "material": "PETG"
+ },
+ "dpv.frontplugg": {
+  "label": "Frontplugg",
+  "material": "PETG"
+ },
+ "dpv.foring1": {
+  "label": "O-ring Parker 2-240 NBR70",
+  "material": "NBR70"
+ },
+ "dpv.foring2": {
+  "label": "O-ring Parker 2-240 NBR70",
+  "material": "NBR70"
+ },
+ "dpv.trimboks": {
+  "label": "Trimboks, eksentrisk",
+  "material": "PETG"
+ },
+ "dpv.trimvekt": {
+  "label": "Fiskelodd eller dykkerbly i trimboksen",
+  "material": "Bly"
+ },
+ "dpv.trimbolt": {
+  "label": "M6-bolt til trimskiver",
+  "material": "A4-stål"
+ },
+ "dpv.neseskruer": {
+  "label": "Låseskruer M5 A4, holder også nesen",
+  "material": "A4-stål"
+ },
+ "dpv.roer": {
+  "label": "Biltema PP-rør 110×3,8 SN8",
+  "material": "PP"
+ },
+ "dpv.plugg": {
+  "label": "Bakplugg",
+  "material": "PETG"
+ },
+ "dpv.oring1": {
+  "label": "O-ring Parker 2-240 NBR70",
+  "material": "NBR70"
+ },
+ "dpv.oring2": {
+  "label": "O-ring Parker 2-240 NBR70",
+  "material": "NBR70"
+ },
+ "dpv.laaseskruer": {
+  "label": "Låseskruer M5 A4",
+  "material": "A4-stål"
+ },
+ "dpv.bolter": {
+  "label": "Gjennomføringer A4 (støpes inn)",
+  "material": "A4-stål"
+ },
+ "dpv.ventil": {
+  "label": "Vakuum-/avlastningsventil",
+  "material": "A4-stål"
+ },
+ "dpv.stoep1": {
+  "label": "Epoksystøp i frontplugg",
+  "material": "Epoksy"
+ },
+ "dpv.stoep2": {
+  "label": "Epoksystøp i bakplugg, rundt boltene",
+  "material": "Epoksy"
+ },
+ "dpv.skott1": {
+  "label": "Forsterkningsskott",
+  "material": "PETG"
+ },
+ "dpv.skott2": {
+  "label": "Forsterkningsskott",
+  "material": "PETG"
+ },
+ "dpv.skott3": {
+  "label": "Forsterkningsskott",
+  "material": "PETG"
+ },
+ "dpv.skott4": {
+  "label": "Forsterkningsskott",
+  "material": "PETG"
+ },
+ "dpv.celleholder": {
+  "label": "Celleholdere",
+  "material": "PETG"
+ },
+ "dpv.bur_foran": {
+  "label": "Avstandsbur foran",
+  "material": "PETG"
+ },
+ "dpv.bur_bak": {
+  "label": "Avstandsbur bak",
+  "material": "PETG"
+ },
+ "dpv.bur_bak2": {
+  "label": "Avstandsbur bak 2",
+  "material": "PETG"
+ },
+ "dpv.stag": {
+  "label": "Gjengestang M4 A4, limes i skottene",
+  "material": "A4-stål"
+ },
+ "dpv.celler": {
+  "label": "7 × Molicel P45B 21700 (7S1P)"
+ },
+ "dpv.celletopp": {
+  "label": "Plusspoler",
+  "material": "A4-stål"
+ },
+ "dpv.nikkel": {
+  "label": "Nikkelstrimler 0,3 mm",
+  "material": "A4-stål"
+ },
+ "dpv.isolasjon": {
+  "label": "Isolasjonsplate FR4 0,8 mm",
+  "material": "FR4"
+ },
+ "dpv.bms": {
+  "label": "JBD mini smart-BMS 7S 30 A (63×52×12)"
+ },
+ "dpv.brett": {
+  "label": "Elektronikkbur",
+  "material": "PETG"
+ },
+ "dpv.rele": {
+  "label": "Hovedrelé CIT PC795 24 V, 40 A ved 28 V DC"
+ },
+ "dpv.sikring": {
+  "label": "MAXI-sikring 30 A"
+ },
+ "dpv.sikringsholder": {
+  "label": "MAXI-holder (A)"
+ },
+ "dpv.forlading": {
+  "label": "Forladingsrelé 24 V (A)"
+ },
+ "dpv.motstand": {
+  "label": "Forladingsmotstand 47 Ω 10 W (A)"
+ },
+ "dpv.esp32": {
+  "label": "ESP32-C3 SuperMini (22,5×18)"
+ },
+ "dpv.dcdc": {
+  "label": "DC-DC 29→5 V (A)"
+ },
+ "dpv.ntc": {
+  "label": "NTC mellom cellene, til BMS"
+ },
+ "dpv.lekkasje": {
+  "label": "Lekkasjefølere, en i hvert fag"
+ },
+ "dpv.komponenter": {
+  "label": "Komponenter på kortene"
+ },
+ "dpv.hall": {
+  "label": "Hall-/reed-følere: gass og nødstopp (A)"
+ },
+ "dpv.navlokk": {
+  "label": "Navlokk over skruer og aksel",
+  "material": "PETG"
+ },
+ "dpv.lokkskruer": {
+  "label": "3 × M3 A4 til navlokk",
+  "material": "A4-stål"
+ },
+ "dpv.propellvern": {
+  "label": "Propellvern bak",
+  "material": "PETG"
+ },
+ "dpv.vernskruer": {
+  "label": "3 × M3 A4 til propellvern",
+  "material": "A4-stål"
+ },
+ "dpv.dyse": {
+  "label": "Dyse med motorkurv",
+  "material": "PETG"
+ },
+ "dpv.motor": {
+  "label": "ApisQueen 5060 150 KV (produsentens STEP)"
+ },
+ "dpv.motorbolter": {
+  "label": "4 × M4×10 A4 (maks 7,5 mm inn i motoren)",
+  "material": "A4-stål"
+ },
+ "rotor.propell": {
+  "label": "Propell Ø106, følger motoren (nav og blad antatt)"
+ },
+ "dpv.haleskruer": {
+  "label": "3 × M4×12 A4 til halen",
+  "material": "A4-stål"
+ },
+ "dpv.hale": {
+  "label": "Hale med ESC-kopp, drenert",
+  "material": "PETG"
+ },
+ "dpv.konusskruer": {
+  "label": "6 × M3 A4 mellom hale og dyse",
+  "material": "A4-stål"
+ },
+ "dpv.esc": {
+  "label": "ApisQueen 8S 80 A ESC (33×12,5×7,5)"
+ },
+ "dpv.epoksy": {
+  "label": "Epoksystøp rundt ESC",
+  "material": "FR4"
+ },
+ "dpv.vingegrep": {
+  "label": "Krage med vingegrep og nødstoppsete",
+  "material": "PETG"
+ },
+ "dpv.klemmer": {
+  "label": "2 × Biltema slangeklemme Ø104–127",
+  "material": "A4-stål"
+ },
+ "dpv.aluroer": {
+  "label": "2 × aluminiumsrør Ø15×1,5, 94,5 mm",
+  "material": "Aluminium"
+ },
+ "dpv.grepbolter": {
+  "label": "2 × M4×30 A4 gjennom vinge og rør",
+  "material": "A4-stål"
+ },
+ "dpv.grep": {
+  "label": "Grep (TPU-print)",
+  "material": "TPU"
+ },
+ "av.avtrekker": {
+  "label": "Avtrekker med magnetarm",
+  "material": "PETG"
+ },
+ "av.aksel": {
+  "label": "Aksel Ø4 A4",
+  "material": "A4-stål"
+ },
+ "dpv.fjaerer": {
+  "label": "Torsjonsfjær A4, slår avtrekkeren av (A)",
+  "material": "A4-stål"
+ },
+ "av.magnet": {
+  "label": "Neodymmagnet Ø8×5",
+  "material": "A4-stål"
+ },
+ "dpv.noedstopp": {
+  "label": "Nødstopp-magnet til håndleddssnor",
+  "material": "PETG"
+ },
+ "dpv.kabel": {
+  "label": "Kort motorkabel fra ESC",
+  "material": "NBR70"
+ }
+}

@@ -58,6 +58,13 @@ export function findProject(projects,slug){
   return projects.find(item=>item.slug===slug)||projects.find(item=>(item.aliases||[]).includes(slug));
 }
 
+/** What speaks for and against a design. Both lists are optional. */
+function renderProsCons({pros,cons}){
+  const list=(title,items,kind)=>items?.length?`<div class="project-build-${kind}"><h3>${title}</h3><ul>${items.map(text=>`<li>${esc(text)}</li>`).join("")}</ul></div>`:"";
+  const lists=list("Fordeler",pros,"pros")+list("Ulemper",cons,"cons");
+  return lists&&`<div class="project-build-lists">${lists}</div>`;
+}
+
 /** 3D models of a project, in the groups and order they are listed. Only build pages in this repository are linked.
  * With `tabs` (project.modelTabs === true) and more than one group, the groups become tabs; `groupText` adds a short intro per group. */
 export function renderModels(models,{tabs=false,groupText={},slug="project"}={}){
@@ -67,11 +74,11 @@ export function renderModels(models,{tabs=false,groupText={},slug="project"}={})
     if(!href)continue;
     const name=item.group||"3D-modeller",image=projectImageURL(item.image);
     if(!groups.has(name))groups.set(name,[]);
-    groups.get(name).push(`<a class="project-build" href="${esc(href)}">
+    groups.get(name).push(`<div class="project-build-item"><a class="project-build" href="${esc(href)}">
         ${image?`<img src="${esc(image)}" alt="${esc(item.alt||item.title)}" loading="lazy" decoding="async">`:""}
         <span class="project-build-copy"><strong>${esc(item.title)}</strong><span>${esc(item.text||"")}</span>
           ${(item.facts||[]).map(fact=>`<small>${esc(fact)}</small>`).join("")}<b>Bygg og prøv i 3D →</b></span>
-      </a>`);
+      </a>${renderProsCons(item)}</div>`);
   }
   const intro=name=>typeof groupText?.[name]==="string"&&groupText[name]?`<p class="project-builds-intro">${esc(groupText[name])}</p>`:"";
   const entries=[...groups];
