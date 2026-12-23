@@ -58,6 +58,18 @@ export function findProject(projects,slug){
   return projects.find(item=>item.slug===slug)||projects.find(item=>(item.aliases||[]).includes(slug));
 }
 
+/** Why a project was dropped: `scrapped` is a list of paragraphs. Empty or missing means not scrapped. */
+export function scrappedReasons(project){
+  return Array.isArray(project?.scrapped)?project.scrapped.filter(text=>typeof text==="string"&&text.trim()):[];
+}
+function renderScrapped(project){
+  const reasons=scrappedReasons(project);
+  return reasons.length?`<section class="project-scrapped" aria-labelledby="project-scrapped-title">
+      <h2 id="project-scrapped-title"><span class="project-scrapped-label">Vraket</span> Hvorfor prosjektet er vraket</h2>
+      ${reasons.map(text=>`<p>${esc(text)}</p>`).join("")}
+    </section>`:"";
+}
+
 /** What speaks for and against a design. Both lists are optional. */
 function renderProsCons({pros,cons}){
   const list=(title,items,kind)=>items?.length?`<div class="project-build-${kind}"><h3>${title}</h3><ul>${items.map(text=>`<li>${esc(text)}</li>`).join("")}</ul></div>`:"";
@@ -133,7 +145,7 @@ export function renderProjectCard(project){
           aria-label="${esc(alt)}">Bilde utilgjengelig · åpne prosjektet for beskrivelse</span>`:
         '<div class="project-art-mark" aria-hidden="true">⌁</div>'}
       <div class="project-type-badge">${esc(projectTypeLabel(project.type))}</div>
-      ${project.current===true?'<div class="project-current-badge">Pågående</div>':""}
+      ${scrappedReasons(project).length?'<div class="project-scrapped-badge">Vraket</div>':project.current===true?'<div class="project-current-badge">Pågående</div>':""}
     </div>
     <div class="project-copy">
       <h3>${esc(project.title)}</h3>
@@ -217,6 +229,7 @@ export function renderProjectDetail(project){
         <div><span>Materials</span><strong>${esc((project.materials||[]).join(", ")||"—")}</strong></div>
       </aside>
     </header>
+    ${renderScrapped(project)}
     ${renderModels(project.models,{tabs:project.modelTabs===true,groupText:project.modelGroupText,slug:project.slug})}
     ${gallery?`<section class="project-gallery" aria-label="Bilder fra prosjektet">
        <h2>Prosjektbilder</h2><div class="project-gallery-grid">${gallery}</div>

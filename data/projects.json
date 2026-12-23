@@ -414,7 +414,7 @@
         "facts": [
           "Klar til å produsere demo (rev A8.3)",
           "4,9 kg · 55 cm · nøytral i sjø (+0,03 kg)",
-            "Pris: ca. 4 500–6 100 kr (anslag)"
+          "Pris: ca. 4 500–6 100 kr (anslag)"
         ],
         "pros": [
           "Tyngden ligger lavt, så den retter seg opp selv (18,7 mm mellom oppdrift og tyngde)",
@@ -866,6 +866,90 @@
         "result": "Mål: enkeltflaske som D12 på Donut 22, printbar på Bambu P2S"
       }
     ]
+  },
+  {
+    "slug": "siderkjoler",
+    "title": "Siderkjøler",
+    "type": "design",
+    "status": "Vraket · modellert og beregnet, ikke bygget eller testet",
+    "scrapped": [
+      "Kjøleren kan bygges for ca. 9 000–10 000 kr, men det lønner seg ikke. Sideren holder allerede 5 °C før tapping, og det er enklere å kjøle den de siste gradene i tanken.",
+      "Å kjøle 1000 L fra 5 til 1,5 °C krever ca. 4 kWh. Fordelt på et døgn i tanken er det bare ca. 170 W, pluss varmen som lekker inn. I linje må den samme varmen fjernes mens sideren renner forbi, og da trengs ca. 1,3 kW.",
+      "Løsningen med is krever ca. 46 kg is per 1000 L. En billig fryseboks bruker rundt fem døgn på å fryse det. I tillegg kommer to spiraler som må vaskes hver gang, og manglende dokumentasjon på matkontakt og trykk.",
+      "Risikoen veier også tungt. Kjøleren ville stått rett før karbonering og tapping, uten noe senere trinn som kan stoppe smitte. Blir spiralene ikke rene, kan bakterier eller gjær følge med i alle flaskene, gi bismak eller få sideren til å gjære videre så trykket stiger. Bygger vi selv, må vi også selv dokumentere matkontakt, trykk og vask. Det ansvaret er ikke verdt det for å spare noen tusen kroner.",
+      "Anbefalingen er å senke temperaturen i tanken eller kjølerommet til 1–2 °C. Går ikke det, er en kjøleplate i tanken med en liten glykolkjøler et bedre kjøp, anslått til ca. 15 000 kr. Prosjektet kan tas opp igjen hvis sideren ikke kan kjøles i tanken."
+    ],
+    "year": 2026,
+    "summary": "En åpen kjøler i linje som skulle ta 200–300 L sider i timen fra 5 °C til 1–2 °C før karbonering. Vraket fordi det er enklere, tryggere og bedre å kjøle sideren i tanken.",
+    "problem": "Sideren må være 1–2 °C før karbonering, i et rom på 15–16 °C. Ferdige kjølere for slike mengder er dyre, og kjøleren måtte tåle vask med lut og syre ved 60 °C.",
+    "solution": "To ferdige rør-i-rør-spiraler i rustfritt stål i serie på en trådhylle. Isvann fra et isolert kar går motsatt vei av sideren i lukket krets. Brukeren møter bare to DN25 meierikoblinger. Løsningen er vraket.",
+    "skills": [
+      "Varmeberegning",
+      "Kostnadsanalyse",
+      "Hygienisk design",
+      "Risikovurdering"
+    ],
+    "tools": [
+      "Python",
+      "Claude 3D Builds"
+    ],
+    "materials": [
+      "Rustfritt stål 304",
+      "EPDM",
+      "ASA"
+    ],
+    "process": [
+      "Varmebehov og temperatur ut beregnet med ε-NTU for motstrøm.",
+      "Et tårn med printet skall, et kjøpt skap og en isbankkjøler ble vurdert og forkastet på pris eller vask.",
+      "Til slutt ble hele løsningen sammenlignet med å kjøpe kjøler og med å kjøle i tanken."
+    ],
+    "results": [
+      "Beregnet 1,3 °C ut ved 300 L/t og 1,0 °C ved 200 L/t, med isvann på 0,5 °C. Ikke målt.",
+      "Anslått pris 9 000–10 000 kr, pluss ca. 2 500 kr for fryseboks.",
+      "Kjøling i tanken krever ca. 170 W over et døgn per 1000 L pluss varmelekkasje, mot ca. 1,3 kW i linje.",
+      "Braketten til UT-koblingen strøk i styrkesjekken: beregnet sikkerhetsfaktor 1,87 mot kravet 2.",
+      "Konklusjon: vraket. Kjøl i tanken."
+    ],
+    "gallery": [
+      {
+        "src": "./assets/demos/siderkjoler/img/siderkjoler.jpg",
+        "alt": "Åpen trådhylle med to stablede stålspiraler, to koblinger foran og et isolert kar med grønt lokk ved siden av",
+        "caption": "3D-modellen, ikke bygget"
+      }
+    ],
+    "files": [],
+    "links": [
+      {
+        "label": "Prosjektside: hvorfor vraket, beregninger og pris",
+        "url": "./assets/demos/siderkjoler/index.html",
+        "primary": true
+      },
+      {
+        "label": "Se kjøleren i 3D",
+        "url": "./assets/builds/index.html?modell=siderkjoler"
+      }
+    ],
+    "embeds": [],
+    "logUrl": "./assets/demos/siderkjoler/index.html",
+    "log": [
+      {
+        "date": "24.12.2026",
+        "title": "Vraket",
+        "result": "Kjøling i tanken er enklere, gir mindre smitterisiko og krever langt mindre effekt"
+      },
+      {
+        "date": "24.12.2026",
+        "title": "Åpen kjøler med isvann",
+        "result": "To spiraler på trådhylle, anslått 9 000–10 000 kr; beregnet 1,0–1,3 °C ut"
+      },
+      {
+        "date": "24.12.2026",
+        "title": "Isbankkjøler vurdert",
+        "result": "Spiralene ligger i isvann og kan ikke vaskes ved 60 °C"
+      }
+    ],
+    "coverImage": "./assets/demos/siderkjoler/img/siderkjoler.jpg",
+    "coverAlt": "Åpen trådhylle med to stablede stålspiraler, to koblinger foran og et isolert kar med grønt lokk ved siden av"
   },
   {
     "slug": "festeplate-dor",
