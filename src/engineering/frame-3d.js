@@ -1,4 +1,4 @@
-import {getThreeRuntime} from "../model/three-runtime.js?v=984a4493e484d7a989946d697ce97d235c5731ea";
+import {getThreeRuntime} from "../model/three-runtime.js?v=38ba93b15c7f685feb8110b973434f5449644888";
 
 /** Orbitable 3D visualisation of a *2D* Euler-Bernoulli frame.
  * Depth is purely illustrative; 2D FEM values are unchanged.

@@ -1,4 +1,4 @@
-import {escapeHTML,previewContentURL} from "../utils.js?v=984a4493e484d7a989946d697ce97d235c5731ea";
+import {escapeHTML,previewContentURL} from "../utils.js?v=38ba93b15c7f685feb8110b973434f5449644888";
 export async function render(container,resource){
   const path=previewContentURL(resource);
   if(!path)throw new Error("Image file has no source URL");

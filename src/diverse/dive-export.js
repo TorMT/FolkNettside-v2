@@ -1,4 +1,4 @@
-import {diveCoordinateAssessment,diveSourceUrls} from "./dive-core.js?v=984a4493e484d7a989946d697ce97d235c5731ea";
+import {diveCoordinateAssessment,diveSourceUrls} from "./dive-core.js?v=38ba93b15c7f685feb8110b973434f5449644888";
 
 function publicDiveFeature(feature){
   // Never silently turn source-disclaimed or invalid coordinates into

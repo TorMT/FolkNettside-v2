@@ -1,4 +1,4 @@
-import {readSpaceMouseSettings} from "../model/spacemouse-settings.js?v=984a4493e484d7a989946d697ce97d235c5731ea";
+import {readSpaceMouseSettings} from "../model/spacemouse-settings.js?v=38ba93b15c7f685feb8110b973434f5449644888";
 const SECTIONS=[
   ["appearance","Appearance"],
   ["connections","Account & connections"],
