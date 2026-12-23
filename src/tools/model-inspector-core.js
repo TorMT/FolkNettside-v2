@@ -1,10 +1,10 @@
-import {analyzeModelDocument} from "../hydro/hydrostatics.js?v=55b60ea9ec4e5e8ebb83f965270599959c1cf0b8";
-import {createHydroInclude} from "../hydro/hydro-selection.js?v=55b60ea9ec4e5e8ebb83f965270599959c1cf0b8";
-import {validateHydroModel} from "../model/hull-surface-validator.js?v=55b60ea9ec4e5e8ebb83f965270599959c1cf0b8";
-import {analyzeModelDiagnostics} from "../model/mesh-diagnostics.js?v=55b60ea9ec4e5e8ebb83f965270599959c1cf0b8";
-import {parseSTL} from "../model/parsers/stl.js?v=55b60ea9ec4e5e8ebb83f965270599959c1cf0b8";
-import {parse3MF} from "../model/parsers/three-mf.js?v=55b60ea9ec4e5e8ebb83f965270599959c1cf0b8";
-import {attitudeMatrix,transformedModelDocument} from "../model/transforms.js?v=55b60ea9ec4e5e8ebb83f965270599959c1cf0b8";
+import {analyzeModelDocument} from "../hydro/hydrostatics.js?v=6268acf7d12725127e83959d8544eef8785e4efc";
+import {createHydroInclude} from "../hydro/hydro-selection.js?v=6268acf7d12725127e83959d8544eef8785e4efc";
+import {validateHydroModel} from "../model/hull-surface-validator.js?v=6268acf7d12725127e83959d8544eef8785e4efc";
+import {analyzeModelDiagnostics} from "../model/mesh-diagnostics.js?v=6268acf7d12725127e83959d8544eef8785e4efc";
+import {parseSTL} from "../model/parsers/stl.js?v=6268acf7d12725127e83959d8544eef8785e4efc";
+import {parse3MF} from "../model/parsers/three-mf.js?v=6268acf7d12725127e83959d8544eef8785e4efc";
+import {attitudeMatrix,transformedModelDocument} from "../model/transforms.js?v=6268acf7d12725127e83959d8544eef8785e4efc";
 
 export function modelFileKind(name){
   const ext=String(name||"").split(".").pop()?.toLowerCase();
