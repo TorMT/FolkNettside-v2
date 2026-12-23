@@ -4,9 +4,9 @@
  "project": "nattoptikk",
  "title": "Nattoptikk – termisk modul",
  "imported": "2026-12-23",
- "sourceVersion": "1798017484-2f32",
+ "sourceVersion": "1798018428-a415",
  "up": "z",
- "model": "model.glb?v=ec3e704e7d",
+ "model": "model.glb?v=4d1bf93607",
  "bodies": [
   {
    "name": "body",
@@ -450,7 +450,7 @@
   {
    "name": "cap",
    "file": "eye_cap",
-   "label": "Eyepiece cap",
+   "label": "Eyepiece flip cap ring",
    "color": "#e8752a",
    "material": "PLA",
    "made": "print",
@@ -460,8 +460,8 @@
     87,
     9.2,
     26.8,
-    95.1,
-    62.8
+    98.6,
+    68.1
    ]
   },
   {
@@ -531,6 +531,57 @@
     25,
     -18,
     107.1
+   ]
+  },
+  {
+   "name": "lid",
+   "file": "eye_cap_lid",
+   "label": "Eyepiece flip lid",
+   "color": "#e8752a",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -25,
+    93.6,
+    7,
+    25,
+    98.6,
+    68.1
+   ]
+  },
+  {
+   "name": "ocap",
+   "file": "objective_cap",
+   "label": "Objective flip cap ring",
+   "color": "#e8752a",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -24.59,
+    -108.7,
+    11.402,
+    24.6,
+    -100,
+    66
+   ]
+  },
+  {
+   "name": "olid",
+   "file": "objective_cap_lid",
+   "label": "Objective flip lid",
+   "color": "#e8752a",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -23.99,
+    -108.7,
+    8,
+    24,
+    -103.7,
+    66
    ]
   }
  ],
@@ -634,6 +685,87 @@
      ],
      "turn": 0,
      "slide": 1
+    },
+    "lid": {
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    }
+   }
+  },
+  {
+   "name": "pod_lock",
+   "kind": "revolute",
+   "range": [
+    0,
+    60
+   ],
+   "start": 0,
+   "screws": {
+    "pod": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      36
+     ],
+     "turn": 1,
+     "slide": 0
+    },
+    "core": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0.00001,
+      0,
+      36
+     ],
+     "turn": 1,
+     "slide": 0
+    },
+    "ocap": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      36
+     ],
+     "turn": 1,
+     "slide": 0
+    },
+    "olid": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      36
+     ],
+     "turn": 1,
+     "slide": 0
     }
    }
   },
@@ -691,45 +823,6 @@
    }
   },
   {
-   "name": "pod_lock",
-   "kind": "revolute",
-   "range": [
-    0,
-    60
-   ],
-   "start": 0,
-   "screws": {
-    "pod": {
-     "axis": [
-      0,
-      -1,
-      0
-     ],
-     "point": [
-      0,
-      0,
-      36
-     ],
-     "turn": 1,
-     "slide": 0
-    },
-    "core": {
-     "axis": [
-      0,
-      -1,
-      0
-     ],
-     "point": [
-      0.00001,
-      0,
-      36
-     ],
-     "turn": 1,
-     "slide": 0
-    }
-   }
-  },
-  {
    "name": "cap_off",
    "kind": "prismatic",
    "range": [
@@ -751,6 +844,70 @@
      ],
      "turn": 0,
      "slide": 1
+    },
+    "lid": {
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    }
+   }
+  },
+  {
+   "name": "eye_flip",
+   "kind": "revolute",
+   "range": [
+    0,
+    120
+   ],
+   "start": 0,
+   "screws": {
+    "lid": {
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "point": [
+      -0.00001,
+      96.1,
+      65.6
+     ],
+     "turn": 1,
+     "slide": 0
+    }
+   }
+  },
+  {
+   "name": "obj_flip",
+   "kind": "revolute",
+   "range": [
+    0,
+    120
+   ],
+   "start": 0,
+   "screws": {
+    "olid": {
+     "axis": [
+      -1,
+      0,
+      0
+     ],
+     "point": [
+      -0.00001,
+      -106.2,
+      63.5
+     ],
+     "turn": 1,
+     "slide": 0
     }
    }
   },
@@ -785,8 +942,8 @@
   "about": "Skriv ut delene, kjøp elektronikken og sett den sammen",
   "before": [
    {
-    "title": "Sjekk budsjettet før du bestiller",
-    "note": "Eksakte deler, omtrentlige priser levert i Norge med 25 % mva: AeroMini 256 USB med 9 mm linse ca. 2 400 kr, Edmund Optics #66-008 okularlinse ca. 470 kr, Nitecore NL1834 ca. 250 kr, Raspberry Pi Zero 2 W (SC1176) ca. 250 kr, Adafruit 4313 skjerm ca. 230 kr, Pololu U3V40F5 boost (4012) ca. 135 kr, Keystone 1042P holder ca. 70 kr, TP4056 USB-C lader ca. 30 kr, SS12D00 bryter, innsatser og skruer ca. 50 kr, og småtteri (NTC, motstander, brytere, Kapton, ledning, OTG-kabel, microSD) ca. 230 kr. Alt printet er gratis. Totalt ca. 4 100 kr, altså over budsjettet på 2–3 000 kr. Sparevariant: en generisk 25 mm linse fra AliExpress (ca. 60 kr) og en enkel 1,3\" ST7789-modul (ca. 60 kr) sparer ca. 580 kr, og gir ca. 3 500 kr. Den termiske kjernen er nesten 60 % av prisen. Valgfri avstandsmåler-clip-on: Class 1 905 nm modul (ERDI LR1000E2 eller LRF1200A-type) ca. 2 300–2 400 kr med mva og frakt (LRF1200A er listet til ca. 180 USD), pluss JST-SH-kabel og bryter ca. 30 kr. Med avstandsmåler blir den termiske enheten ca. 6 450 kr."
+    "title": "Pris per modul, inkl. 25 % mva",
+    "note": "Bygg én modul av gangen; hver er ferdig og brukbar før neste. Omtrentlige priser levert i Norge med 25 % mva, alt printet er gratis.\nModul 1, kjerne (felles for termisk og NVG): Raspberry Pi Zero 2 W SC1176 ca. 250, Adafruit 4313 skjerm ca. 230, Edmund #66-008 okularlinse ca. 470, Nitecore NL1834 ca. 250, Keystone 1042P ca. 70, TP4056 USB-C ca. 30, Pololu U3V40F5 ca. 135, SS12D00 + stativinnsats + skruer ca. 50, småtteri (NTC, motstand, 3 brytere, hullkort, Kapton, ledning, microSD) ca. 190. Sum ca. 1 700 kr (sparevariant med generisk linse og ST7789-modul ca. 1 100 kr).\nModul 2, termisk pod med objektivlokk: AeroMini 256 USB med 9 mm linse ca. 2 400, OTG-kabel ca. 40. Sum ca. 2 450 kr.\nModul 3, avstandsmåler-clip-on: Class 1 905 nm modul (ERDI LR1000E2 eller LRF1200A-type) ca. 2 300–2 400, JST-SH 5-pins kabel og bryter ca. 30. Sum ca. 2 350–2 450 kr.\nModul 4, bro: bare print, ca. 0 kr.\nTotalt: kjerne + termisk ca. 4 150 kr; med avstandsmåler ca. 6 500 kr.\nFelles med NVG-enheten: hele modul 1 (kropp, bunnplate, Pi, skjerm, okular med lokk, batteri og lader), bajonetten og broen. Har du en kjerne, trenger du bare NVG-poden (IMX462-kamera ca. 510 kr + 22-pins kamerakabel ca. 40 kr) for å bytte til lavlys; kamerakabelen går gjennom samme åpning i kroppen som USB-kabelen."
    },
    {
     "title": "Mål delene når de kommer",
@@ -798,7 +955,7 @@
    },
    {
     "title": "Avstandsmåleren: bare Class 1, se aldri inn i den",
-    "note": "Kjøp bare en modul merket IEC 60825-1 Class 1. Se aldri inn i senderen, heller ikke for å sjekke om den virker, og ikke sikt på folk eller dyr på kort hold. Målene på modulen (ca. 44 x 44 x 26 mm, linser 10 og 22 mm) er typiske, ikke fra databladet: mål din modul og juster lommen og vinduene i huset før du printer. Mot et rådyr-stort mål (ca. 0,6 m) rekker en slik modul i praksis bare noen hundre meter, selv om den er oppgitt til 1 000 m."
+    "note": "Kjøp bare en modul merket IEC 60825-1 Class 1. Se aldri inn i senderen, heller ikke for å sjekke om den virker, og ikke sikt på folk eller dyr på kort hold. Målene på modulen (ca. 44 x 44 x 26 mm, linser 10 og 22 mm) er typiske, ikke fra databladet: mål din modul og juster lommen og vinduene i huset før du printer. Mot et rådyr-stort mål (ca. 0,6 m) rekker en slik modul i praksis bare noen hundre meter, selv om den er oppgitt til 1 000 m. Med live-avstand måler modulen kontinuerlig så lenge den sitter på. Det trekker typisk 0,3–0,8 W ekstra (sjekk databladet): batteritiden går ned fra ca. 5–6 timer til ca. 4 timer."
    }
   ],
   "making": [
@@ -808,7 +965,7 @@
     ],
     "steps": [
      {
-      "title": "Skriv ut kroppen i PLA",
+      "title": "Modul 1: skriv ut kroppen i PLA",
       "note": "Med den åpne undersiden ned mot platen. Støtte bare under USB-hullet, bryterspalten og skinnen på toppen. 3 vegger gir sterke skruestolper.",
       "by": "print",
       "from": "+z"
@@ -818,19 +975,16 @@
    {
     "bodies": [
      "base",
-     "pod",
      "eyepiece",
      "ring",
      "cap",
-     "keeper",
-     "bridge",
-     "lrf",
-     "lrf_cap"
+     "lid",
+     "keeper"
     ],
     "steps": [
      {
-      "title": "Skriv ut de andre stive delene i PLA",
-      "note": "Bunnplate, termisk pod, okular, linsering, solhette, celleholder-bøyle, bro og huset med bakdeksel til avstandsmåleren (printes med skinnen ned, vinduene trenger ikke støtte). Ingen av dem trenger støtte, unntatt bøylen, som printes med buene opp.",
+      "title": "Modul 1: skriv ut kjernens stive deler",
+      "note": "Bunnplate, okular, linsering, okularlokk med ring og celleholder-bøyle i PLA. Lokket flatt på platen, ringen med flensen ned. Bøylen med buene opp; de andre uten støtte.",
       "by": "print"
      }
     ]
@@ -843,8 +997,47 @@
     ],
     "steps": [
      {
-      "title": "Skriv ut de myke delene i TPU",
-      "note": "Knapphetter, gripebånd og øyemusling. Sakte, ca. 20 mm/s.",
+      "title": "Modul 1: skriv ut de myke delene i TPU",
+      "note": "Knapphetter, gripebånd og øyemusling i TPU, sakte (ca. 20 mm/s), uten støtte.",
+      "by": "print"
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "pod",
+     "ocap",
+     "olid"
+    ],
+    "steps": [
+     {
+      "title": "Modul 2: skriv ut termisk pod og lokk",
+      "note": "Poden med kragen ned, hylsen med frontflaten ned, lokket flatt. PLA, ingen støtte.",
+      "by": "print"
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "lrf",
+     "lrf_cap"
+    ],
+    "steps": [
+     {
+      "title": "Modul 3: skriv ut avstandsmåler-huset",
+      "note": "Med skinnen ned; vinduene trenger ikke støtte. Mål modulen først (se «Før du begynner»).",
+      "by": "print"
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "bridge"
+    ],
+    "steps": [
+     {
+      "title": "Modul 4: skriv ut broen",
+      "note": "Flatt på platen, PLA, 4 vegger.",
       "by": "print"
      }
     ]
@@ -852,7 +1045,7 @@
   ],
   "steps": [
    {
-    "title": "Lim inn cellholderen",
+    "title": "Modul 1 kjerne: lim inn cellholderen",
     "note": "Keystone 1042P skal ligge inne i den lave kanten på bunnplaten, pluss-enden bakover. Lim med CA-lim eller limpistol.",
     "moves": [
      {
@@ -1099,37 +1292,6 @@
     ]
    },
    {
-    "title": "Sett den termiske kjernen i poden",
-    "note": "Kjernen går inn bakfra, med linsen frem. Før USB-kabelen ut bak i poden. Fest med en dråpe lim.",
-    "moves": [
-     {
-      "from": "+y",
-      "glue": true,
-      "add": [
-       "core"
-      ],
-      "on": [
-       "pod"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Vri poden på kroppen",
-    "note": "Plugg OTG-kabelen i Pi-ens USB-port gjennom hullet foran. Sett poden inn med 60° vridning, og vri til den låser.",
-    "moves": [
-     {
-      "from": "-y",
-      "add": [
-       "pod"
-      ],
-      "on": [
-       "body"
-      ]
-     }
-    ]
-   },
-   {
     "title": "Sett linsen i okularet",
     "note": "Den mest buede siden mot øyet.",
     "moves": [
@@ -1190,11 +1352,22 @@
     ]
    },
    {
-    "title": "Klikk på solhetta",
-    "note": "Ha den på når enheten ikke er i bruk. Linsen samler sollys på skjermen og kan brenne den.",
+    "title": "Klikk på okularlokket",
+    "note": "Skyv en 22 mm lang bit 1,75 mm filament gjennom hengselet som pinne, med lokket mellom de to ørene på ringen. Klikk så ringen over flensen på øyemuslingen, hengselet opp. Lokket skal stå åpent av seg selv og lukkes over okularet når enheten ikke er i bruk: solen kan brenne skjermen gjennom linsen.",
     "moves": [
      {
+      "from": "+x",
+      "by": "press",
+      "add": [
+       "lid"
+      ],
+      "on": [
+       "cap"
+      ]
+     },
+     {
       "from": "+y",
+      "by": "press",
       "add": [
        "cap"
       ],
@@ -1219,8 +1392,116 @@
     ]
    },
    {
-    "title": "Sett avstandsmåleren i huset",
-    "note": "Lodd JST-kabelen til modulens 5 V, GND, TX og RX, og før den ut gjennom hullet i gulvet. Skyv modulen inn bakfra med linsene frem mot vinduene. Lodd «mål»-bryteren på et lite hullkort til en ledig GPIO og GND, og press bakdekselet inn.",
+    "title": "Installer kjernens programvare",
+    "note": "Raspberry Pi OS Lite (64-bit) med Raspberry Pi Imager; slå på SSH og wifi der.\nSlå på SPI med raspi-config. Installer python3-gpiozero og luma.lcd (ST7789).\nKjør testskriptet: skjermen skal vise batterispenning og et testbilde, knappene på GPIO 5, 6 og 13 skal svare.\nStart skriptet med systemd. Slå alltid av med «sudo poweroff» før bryteren.",
+    "show": [
+     "body",
+     "eyepiece"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Kjernen er ferdig: test den",
+    "note": "Slå på, se gjennom okularet og still skarpheten på testbildet med fokusringen.\nKjernen er lik for termisk og NVG: neste modul kan være en termisk pod (her) eller en NVG-pod (egen guide), og du kan bytte senere.",
+    "show": [
+     "body",
+     "eyepiece",
+     "eyecup",
+     "cap",
+     "lid"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Modul 2 termisk: kjernen i poden",
+    "note": "Kjernen går inn bakfra, med linsen frem. Før USB-kabelen ut bak i poden. Fest med en dråpe lim.",
+    "moves": [
+     {
+      "from": "+y",
+      "glue": true,
+      "add": [
+       "core"
+      ],
+      "on": [
+       "pod"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Vri poden på kroppen",
+    "note": "Plugg OTG-kabelen i Pi-ens USB-port gjennom hullet foran. Sett poden inn med 60° vridning, og vri til den låser.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "pod"
+      ],
+      "on": [
+       "body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett på objektivlokket",
+    "note": "Skyv en 22 mm bit 1,75 mm filament gjennom hengselet med lokket mellom ørene.\nPress hylsen over den fremre kanten på poden, hengselet opp. Lukk lokket på dagtid: direkte sol kan skade den termiske sensoren.",
+    "moves": [
+     {
+      "from": "+x",
+      "by": "press",
+      "add": [
+       "olid"
+      ],
+      "on": [
+       "ocap"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "press",
+      "add": [
+       "ocap"
+      ],
+      "on": [
+       "pod"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Installer programvaren for termisk",
+    "note": "Installer python3-opencv. Skriptet leser /dev/video0 (UVC), skalerer 256x192 til 240x240, legger på palett og viser bildet.\nGPIO 5, 6 og 13 bytter palett, zoom og lysstyrke.\nUten pod viser skjermen «ingen modul».",
+    "show": [
+     "body",
+     "pod"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Still skarpheten på den termiske",
+    "note": "Slå på, se på noe langt unna og skyv okularet til bildet er skarpt for ditt øye.",
+    "show": [
+     "body",
+     "eyepiece",
+     "eyecup"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Termisk pod er ferdig",
+    "note": "Åpne objektivlokket og okularlokket, slå på og still skarpheten på noe varmt et stykke unna.\nNå har du en fungerende termisk monokular. Avstandsmåler og bro er tillegg du kan bygge senere.",
+    "show": [
+     "body",
+     "pod",
+     "ocap",
+     "olid"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Modul 3: avstandsmåleren i huset",
+    "note": "Lodd JST-SH 5-pins kabelen til modulens 5 V, GND, TX og RX.\nLodd den femte lederen (DETECT) til GND inne i huset, så Pi-en merker når clip-on-en sitter på.\nFør kabelen ut gjennom hullet i gulvet og skyv modulen inn bakfra, linsene mot vinduene.\nLodd «mål»-bryteren til en ledig leder og GND, og press bakdekselet inn.",
     "moves": [
      {
       "from": "+y",
@@ -1244,7 +1525,7 @@
    },
    {
     "title": "Klikk avstandsmåleren i skoen",
-    "note": "Skyv skinnen inn i skoen forfra. Kabelen går ned gjennom hullet ved siden av skoen og kobles til Pi-en: 5 V til boostens 5 V, GND til GND, modulens TX til GPIO 15 (RXD) og RX til GPIO 14 (TXD). Sjekk i databladet at modulen tåler 3,3 V logikk.",
+    "note": "Skyv skinnen inn i skoen forfra. Kabelen går ned gjennom hullet ved siden av skoen.\nKoble: 5 V til boostens 5 V, GND til GND, modulens TX til GPIO 15 (RXD, pinne 10), RX til GPIO 14 (TXD, pinne 8), DETECT til GPIO 17 (pinne 11), «mål» til GPIO 22 (pinne 15).\nSjekk i databladet at modulen tåler 3,3 V logikk; ellers sett 1 kΩ / 2 kΩ spenningsdeler på modulens TX.",
     "moves": [
      {
       "from": "-y",
@@ -1258,26 +1539,25 @@
     ]
    },
    {
-    "title": "Installer programvaren",
-    "note": "Raspberry Pi OS Lite (64-bit) med Raspberry Pi Imager, slå på SSH og wifi der. Slå på SPI med raspi-config. Installer python3-opencv, python3-gpiozero og luma.lcd (ST7789). Et Python-skript leser /dev/video0, skalerer 256x192 til 240x240, legger på palett og viser bildet. GPIO 5, 6 og 13 bytter palett, zoom og lysstyrke. Med avstandsmåler: slå på UART med raspi-config (serial på, konsoll av), installer python3-serial, send modulens målekommando når «mål»-knappen trykkes, og skriv avstanden i hjørnet av skjermbildet. Start skriptet med systemd. Slå alltid av med «sudo poweroff» før bryteren.",
+    "title": "Installer programvaren for avstand",
+    "note": "Slå på UART med raspi-config (serial på, konsoll av) og installer python3-serial.\nNår GPIO 17 går lav (clip-on satt på) starter skriptet kontinuerlig måling (2–5 Hz; LR1000E2 klarer 3–10 Hz) og viser avstanden live nederst i bildet, med et lite målepunkt midt i bildet der laseren peker.\nNår clip-on-en tas av, stopper målingen. «Mål» (GPIO 22): kort trykk fryser siste verdi, nytt trykk går tilbake til live. Uten svar i 1 s vises «– – m».",
     "show": [
-     "body",
-     "pod"
+     "lrf",
+     "body"
     ],
     "moves": []
    },
    {
-    "title": "Still inn skarpheten",
-    "note": "Slå på, se på noe langt unna og skyv okularet til bildet er skarpt for ditt øye.",
+    "title": "Avstandsmåleren er ferdig",
+    "note": "Sikt på noe med kjent avstand og sjekk at tallet stemmer innen et par meter.\nKontinuerlig måling trekker typisk 0,3–0,8 W ekstra: ta av clip-on-en når du ikke trenger den.",
     "show": [
-     "body",
-     "eyepiece",
-     "eyecup"
+     "lrf",
+     "body"
     ],
     "moves": []
    },
    {
-    "title": "Koble to enheter sammen (valgfritt)",
+    "title": "Modul 4: koble to enheter sammen",
     "note": "Skyv broens pinner inn i begge enhetene. Øyeavstanden stilles fra 58 til 72 mm. Hver enhet virker også alene.",
     "moves": [
      {
@@ -1296,56 +1576,62 @@
    {
     "count": 1,
     "name": "NTC-termistor 10 kΩ, B3950",
-    "note": "Tapes til cellen. Ca. 10 kr."
+    "note": "Modul 1 (kjerne). Tapes til cellen. Ca. 10 kr."
    },
    {
     "count": 1,
     "name": "Motstand 6,8 kΩ, 1/4 W",
-    "note": "Spenningsdeler for laderens TEMP-pinne. Ca. 5 kr."
+    "note": "Modul 1 (kjerne). Spenningsdeler for laderens TEMP-pinne. Ca. 5 kr."
    },
    {
     "count": 3,
     "name": "Taktile brytere 6 x 6 mm, 5 mm høye",
-    "note": "Én under hver knapphette. Ca. 10 kr."
+    "note": "Modul 1 (kjerne). Én under hver knapphette. Ca. 10 kr."
    },
    {
     "name": "Liten bit hullkort (perfboard)",
-    "note": "Til bryterne under knappene."
+    "note": "Modul 1 (kjerne). Til bryterne under knappene."
    },
    {
     "count": 1,
     "name": "Kort micro-USB OTG-kabel, vinklet",
-    "note": "Kobler den termiske kjernen til Pi-ens USB-port. Ca. 40 kr."
+    "note": "Modul 2. Kobler den termiske kjernen til Pi-ens USB-port. Ca. 40 kr."
    },
    {
     "name": "Kaptontape 10 mm",
-    "note": "Under Pi-en, over cellen. Ca. 30 kr."
+    "note": "Modul 1 (kjerne). Under Pi-en, over cellen. Ca. 30 kr."
    },
    {
     "name": "Silikonledning 26 AWG og 22 AWG",
-    "note": "26 AWG til signaler, 22 AWG fra cellen gjennom bryteren til boosten. Ca. 40 kr."
+    "note": "Modul 1 (kjerne). 26 AWG til signaler, 22 AWG fra cellen gjennom bryteren til boosten. Ca. 40 kr."
    },
    {
-    "name": "Krympestrømpe og dobbeltsidig skumteip"
+    "name": "Krympestrømpe og dobbeltsidig skumteip",
+    "note": "Modul 1 (kjerne)."
    },
    {
     "count": 1,
     "name": "MicroSD-kort 16 GB",
-    "note": "Til Raspberry Pi OS. Ca. 80 kr, eller bruk et du har."
+    "note": "Modul 1 (kjerne). Til Raspberry Pi OS. Ca. 80 kr, eller bruk et du har."
    },
    {
     "count": 1,
-    "name": "JST-SH 4-pins kabel 100 mm, han og hun",
-    "note": "5 V, GND, TX og RX fra avstandsmåleren ned til Pi-ens UART. Ca. 20 kr."
+    "name": "JST-SH 5-pins kabel 100 mm, han og hun",
+    "note": "Modul 3. 5 V, GND, TX, RX og DETECT ned til Pi-en. Ca. 25 kr."
    },
    {
     "count": 1,
     "name": "Taktil bryter 6 x 6 mm til «mål»-knappen",
-    "note": "Sitter i bakdekselet på avstandsmåleren. Ca. 3 kr."
+    "note": "Modul 3. Sitter i bakdekselet. Ca. 3 kr."
    },
    {
     "name": "PLA og TPU filament",
     "note": "Alt printet. Gratis for deg."
+   },
+   {
+    "count": 1,
+    "name": "1,75 mm filament til hengselpinner",
+    "note": "Modul 1 og 2. To biter à ca. 22 mm, til okularlokket og objektivlokket. Gratis."
    }
   ],
   "tools": [
@@ -1371,7 +1657,7 @@
  },
  "try": {
   "title": "Try it",
-  "about": "Illustrert, ikke simulert. «Se gjennom» etterligner ca. 19° synsfelt (9,1 mm linse), men ikke den ekte 256×192-oppløsningen. Rådyret står på 44 m, mennesket på 71 m og hunden på 100 m. Anslått rekkevidde for et rådyr (Johnson-kriterier): oppdage ca. 284 m, kjenne igjen ca. 71 m, identifisere ca. 44 m. «Mål avstand» viser den valgfrie avstandsmåleren (clip-on i toppskoen) med illustrerte avstander 44, 71 og 100 m. Laseren er usynlig (905 nm, Class 1): se aldri inn i senderen. Mot et rådyr-stort mål rekker en slik modul bare noen hundre meter. Ikke bestem skudd ut fra termisk bilde alene.",
+  "about": "",
   "result": "illustrated",
   "camera": {
    "from": [
@@ -1589,10 +1875,16 @@
     "steps": [
      {
       "t": 0.2,
-      "button": "Ta av solhetta",
+      "button": "Åpne lokkene",
       "for": 0.6,
-      "drive": "cap_off",
-      "to": "25 mm"
+      "drive": "eye_flip",
+      "to": "105 deg"
+     },
+     {
+      "t": 0.2,
+      "for": 0.6,
+      "drive": "obj_flip",
+      "to": "105 deg"
      },
      {
       "t": 1.8,
@@ -1871,10 +2163,16 @@
     "steps": [
      {
       "t": 0.3,
-      "button": "Ta av solhetta",
+      "button": "Åpne lokkene",
       "for": 0.6,
-      "drive": "cap_off",
-      "to": "25 mm"
+      "drive": "eye_flip",
+      "to": "105 deg"
+     },
+     {
+      "t": 0.3,
+      "for": 0.6,
+      "drive": "obj_flip",
+      "to": "105 deg"
      },
      {
       "t": 1.2,
@@ -2174,6 +2472,117 @@
         "finish": "matte"
        }
       ]
+     },
+     "punkt_raadyr": {
+      "at": [
+       400,
+       -11992,
+       800
+      ],
+      "opacity": 0,
+      "shapes": [
+       {
+        "ball": 160,
+        "at": [
+         0,
+         0,
+         0
+        ],
+        "color": "#ff8a1f"
+       },
+       {
+        "box": [
+         1400,
+         520,
+         40
+        ],
+        "at": [
+         0,
+         0,
+         700
+        ],
+        "turn": [
+         -90,
+         0,
+         0
+        ],
+        "color": "#1c1c1e"
+       }
+      ]
+     },
+     "punkt_menneske": {
+      "at": [
+       -1100,
+       -19903,
+       1200
+      ],
+      "opacity": 0,
+      "shapes": [
+       {
+        "ball": 216,
+        "at": [
+         0,
+         0,
+         0
+        ],
+        "color": "#ff8a1f"
+       },
+       {
+        "box": [
+         1890.0000000000002,
+         702,
+         40
+        ],
+        "at": [
+         0,
+         0,
+         945.0000000000001
+        ],
+        "turn": [
+         -90,
+         0,
+         0
+        ],
+        "color": "#1c1c1e"
+       }
+      ]
+     },
+     "punkt_hund": {
+      "at": [
+       1700,
+       -28400,
+       550
+      ],
+      "opacity": 0,
+      "shapes": [
+       {
+        "ball": 272,
+        "at": [
+         0,
+         0,
+         0
+        ],
+        "color": "#ff8a1f"
+       },
+       {
+        "box": [
+         2380,
+         884,
+         40
+        ],
+        "at": [
+         0,
+         0,
+         1190
+        ],
+        "turn": [
+         -90,
+         0,
+         0
+        ],
+        "color": "#1c1c1e"
+       }
+      ]
      }
     },
     "sliders": [],
@@ -2186,7 +2595,7 @@
      },
      {
       "t": 1.1,
-      "button": "Klikk på avstandsmåler",
+      "button": "Klikk på avstandsmåleren",
       "for": 1,
       "drive": "lrf_slide",
       "to": "0 mm"
@@ -2194,8 +2603,14 @@
      {
       "t": 2.4,
       "for": 0.6,
-      "drive": "cap_off",
-      "to": "25 mm"
+      "drive": "eye_flip",
+      "to": "105 deg"
+     },
+     {
+      "t": 2.4,
+      "for": 0.6,
+      "drive": "obj_flip",
+      "to": "105 deg"
      },
      {
       "t": 3.2,
@@ -2261,7 +2676,7 @@
      },
      {
       "t": 6.4,
-      "button": "Mål avstand",
+      "button": "Live avstand",
       "camera": {
        "from": [
         180,
@@ -2275,6 +2690,12 @@
        "span": 9000
       },
       "for": 1.2
+     },
+     {
+      "t": 7.2,
+      "for": 0.3,
+      "change": "punkt_raadyr",
+      "opacity": 1
      },
      {
       "t": 8.2,
@@ -2293,6 +2714,18 @@
       "for": 1.2
      },
      {
+      "t": 8.2,
+      "for": 0.3,
+      "change": "punkt_raadyr",
+      "opacity": 0
+     },
+     {
+      "t": 9,
+      "for": 0.3,
+      "change": "punkt_menneske",
+      "opacity": 1
+     },
+     {
       "t": 10,
       "camera": {
        "from": [
@@ -2309,6 +2742,18 @@
       "for": 1.2
      },
      {
+      "t": 10,
+      "for": 0.3,
+      "change": "punkt_menneske",
+      "opacity": 0
+     },
+     {
+      "t": 10.8,
+      "for": 0.3,
+      "change": "punkt_hund",
+      "opacity": 1
+     },
+     {
       "t": 11.6,
       "camera": {
        "from": [
@@ -2323,10 +2768,18 @@
        "span": 34766
       },
       "for": 1.2
+     },
+     {
+      "t": 11.6,
+      "for": 0.3,
+      "change": "punkt_hund",
+      "opacity": 0
      }
     ]
    }
   ],
-  "omitted": []
+  "omitted": [
+   "måleravlesninger"
+  ]
  }
 }
