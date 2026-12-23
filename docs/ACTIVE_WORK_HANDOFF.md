@@ -379,3 +379,7 @@ Follow-up `feat/nattoptikk-se-gjennom-2`: simulator realism pass — thermal lig
 ## Siderkjøler, vraket — 2026-12-24
 
 Branch `siderkjoler`: new project `siderkjoler` with project page, and Build it / Try it imported from 3D Builds version 1798068938-a3d9 (web Try it override; three formula texts in Build it filled in with numbers). New optional project field `scrapped` (list of paragraphs) shows a red "Vraket" badge on the card and the reasons at the top of the project. Modelled and calculated only, not built. Known: the UT bracket failed its strength test. Tested: unit tests and Chrome at 320/390/1280 px. Next: nothing, unless the owner reopens it.
+
+## Photo feed: hunting album — 2026-12-24
+
+Branch `data/jaktalbum-20261220`: new public Drive album `JaktTur20122026` (six edited 4:5 photos) added to `data/diverse/photo-feed.json`. Data only, no layout change.
