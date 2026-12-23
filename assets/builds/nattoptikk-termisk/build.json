@@ -4,9 +4,9 @@
  "project": "nattoptikk",
  "title": "Nattoptikk – termisk modul",
  "imported": "2026-12-23",
- "sourceVersion": "1798009978-d40d",
+ "sourceVersion": "1798017484-2f32",
  "up": "z",
- "model": "model.glb?v=475abac0c7",
+ "model": "model.glb?v=ec3e704e7d",
  "bodies": [
   {
    "name": "body",
@@ -480,6 +480,58 @@
     25,
     25.2
    ]
+  },
+  {
+   "name": "lrf",
+   "file": "lrf_housing",
+   "label": "Rangefinder clip-on housing",
+   "color": "#6b7046",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -25,
+    -76,
+    69.2,
+    25,
+    -20,
+    107.1
+   ]
+  },
+  {
+   "name": "lrf_unit",
+   "file": "lrf_module",
+   "label": "Laser rangefinder module",
+   "color": "#2b2b2b",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "ERDI LR1000E2 905 nm laser rangefinder, IEC 60825-1 Class 1, 4-1000 m, UART-TTL 3.3-5 V (or LRF1200A-type Class 1 module)",
+   "bounds": [
+    -22,
+    -74.5,
+    78.1,
+    22,
+    -29,
+    104.1
+   ]
+  },
+  {
+   "name": "lrf_cap",
+   "file": "lrf_cap",
+   "label": "Rangefinder rear cap",
+   "color": "#6b7046",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -25,
+    -22.5,
+    75.1,
+    25,
+    -18,
+    107.1
+   ]
   }
  ],
  "params": {
@@ -487,6 +539,17 @@
    "wall": 3,
    "axis_z": 36,
    "rod_d": 5.3
+  },
+  "lrf_cap": {
+   "axis_lrf": 91.1
+  },
+  "lrf_housing": {
+   "axis_lrf": 91.1,
+   "pocket_w": 44.6,
+   "pocket_h": 26.6
+  },
+  "lrf_module": {
+   "axis_lrf": 91.1
   },
   "thermal_pod": {
    "axis_z": 36
@@ -571,6 +634,59 @@
      ],
      "turn": 0,
      "slide": 1
+    }
+   }
+  },
+  {
+   "name": "lrf_slide",
+   "kind": "prismatic",
+   "range": [
+    -30,
+    0
+   ],
+   "start": 0,
+   "screws": {
+    "lrf": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": -1
+    },
+    "lrf_unit": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": -1
+    },
+    "lrf_cap": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": -1
     }
    }
   },
@@ -670,7 +786,7 @@
   "before": [
    {
     "title": "Sjekk budsjettet før du bestiller",
-    "note": "Eksakte deler, omtrentlige priser levert i Norge med 25 % mva: AeroMini 256 USB med 9 mm linse ca. 2 400 kr, Edmund Optics #66-008 okularlinse ca. 470 kr, Nitecore NL1834 ca. 250 kr, Raspberry Pi Zero 2 W (SC1176) ca. 250 kr, Adafruit 4313 skjerm ca. 230 kr, Pololu U3V40F5 boost (4012) ca. 135 kr, Keystone 1042P holder ca. 70 kr, TP4056 USB-C lader ca. 30 kr, SS12D00 bryter, innsatser og skruer ca. 50 kr, og småtteri (NTC, motstander, brytere, Kapton, ledning, OTG-kabel, microSD) ca. 230 kr. Alt printet er gratis. Totalt ca. 4 100 kr, altså over budsjettet på 2–3 000 kr. Sparevariant: en generisk 25 mm linse fra AliExpress (ca. 60 kr) og en enkel 1,3\" ST7789-modul (ca. 60 kr) sparer ca. 580 kr, og gir ca. 3 500 kr. Den termiske kjernen er nesten 60 % av prisen."
+    "note": "Eksakte deler, omtrentlige priser levert i Norge med 25 % mva: AeroMini 256 USB med 9 mm linse ca. 2 400 kr, Edmund Optics #66-008 okularlinse ca. 470 kr, Nitecore NL1834 ca. 250 kr, Raspberry Pi Zero 2 W (SC1176) ca. 250 kr, Adafruit 4313 skjerm ca. 230 kr, Pololu U3V40F5 boost (4012) ca. 135 kr, Keystone 1042P holder ca. 70 kr, TP4056 USB-C lader ca. 30 kr, SS12D00 bryter, innsatser og skruer ca. 50 kr, og småtteri (NTC, motstander, brytere, Kapton, ledning, OTG-kabel, microSD) ca. 230 kr. Alt printet er gratis. Totalt ca. 4 100 kr, altså over budsjettet på 2–3 000 kr. Sparevariant: en generisk 25 mm linse fra AliExpress (ca. 60 kr) og en enkel 1,3\" ST7789-modul (ca. 60 kr) sparer ca. 580 kr, og gir ca. 3 500 kr. Den termiske kjernen er nesten 60 % av prisen. Valgfri avstandsmåler-clip-on: Class 1 905 nm modul (ERDI LR1000E2 eller LRF1200A-type) ca. 2 300–2 400 kr med mva og frakt (LRF1200A er listet til ca. 180 USD), pluss JST-SH-kabel og bryter ca. 30 kr. Med avstandsmåler blir den termiske enheten ca. 6 450 kr."
    },
    {
     "title": "Mål delene når de kommer",
@@ -679,6 +795,10 @@
    {
     "title": "Lad aldri en kald celle",
     "note": "Laderen får en temperaturføler, så den skal stanse lading under ca. 2 °C og over ca. 40 °C. Kommer du inn fra kulda, la enheten ligge en time i romtemperatur før du lader. Lad med av/på-bryteren AV, fordi TP4056-kortet ikke kan lade og drive Pi-en samtidig."
+   },
+   {
+    "title": "Avstandsmåleren: bare Class 1, se aldri inn i den",
+    "note": "Kjøp bare en modul merket IEC 60825-1 Class 1. Se aldri inn i senderen, heller ikke for å sjekke om den virker, og ikke sikt på folk eller dyr på kort hold. Målene på modulen (ca. 44 x 44 x 26 mm, linser 10 og 22 mm) er typiske, ikke fra databladet: mål din modul og juster lommen og vinduene i huset før du printer. Mot et rådyr-stort mål (ca. 0,6 m) rekker en slik modul i praksis bare noen hundre meter, selv om den er oppgitt til 1 000 m."
    }
   ],
   "making": [
@@ -703,12 +823,14 @@
      "ring",
      "cap",
      "keeper",
-     "bridge"
+     "bridge",
+     "lrf",
+     "lrf_cap"
     ],
     "steps": [
      {
       "title": "Skriv ut de andre stive delene i PLA",
-      "note": "Bunnplate, termisk pod, okular, linsering, solhette, celleholder-bøyle og bro. Ingen av dem trenger støtte, unntatt bøylen, som printes med buene opp.",
+      "note": "Bunnplate, termisk pod, okular, linsering, solhette, celleholder-bøyle, bro og huset med bakdeksel til avstandsmåleren (printes med skinnen ned, vinduene trenger ikke støtte). Ingen av dem trenger støtte, unntatt bøylen, som printes med buene opp.",
       "by": "print"
      }
     ]
@@ -1097,8 +1219,47 @@
     ]
    },
    {
+    "title": "Sett avstandsmåleren i huset",
+    "note": "Lodd JST-kabelen til modulens 5 V, GND, TX og RX, og før den ut gjennom hullet i gulvet. Skyv modulen inn bakfra med linsene frem mot vinduene. Lodd «mål»-bryteren på et lite hullkort til en ledig GPIO og GND, og press bakdekselet inn.",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "lrf_unit"
+      ],
+      "on": [
+       "lrf"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "lrf_cap"
+      ],
+      "on": [
+       "lrf"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Klikk avstandsmåleren i skoen",
+    "note": "Skyv skinnen inn i skoen forfra. Kabelen går ned gjennom hullet ved siden av skoen og kobles til Pi-en: 5 V til boostens 5 V, GND til GND, modulens TX til GPIO 15 (RXD) og RX til GPIO 14 (TXD). Sjekk i databladet at modulen tåler 3,3 V logikk.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "lrf"
+      ],
+      "on": [
+       "body"
+      ]
+     }
+    ]
+   },
+   {
     "title": "Installer programvaren",
-    "note": "Raspberry Pi OS Lite (64-bit) med Raspberry Pi Imager, slå på SSH og wifi der. Slå på SPI med raspi-config. Installer python3-opencv, python3-gpiozero og luma.lcd (ST7789). Et Python-skript leser /dev/video0, skalerer 256x192 til 240x240, legger på palett og viser bildet. GPIO 5, 6 og 13 bytter palett, zoom og lysstyrke. Start skriptet med systemd. Slå alltid av med «sudo poweroff» før bryteren.",
+    "note": "Raspberry Pi OS Lite (64-bit) med Raspberry Pi Imager, slå på SSH og wifi der. Slå på SPI med raspi-config. Installer python3-opencv, python3-gpiozero og luma.lcd (ST7789). Et Python-skript leser /dev/video0, skalerer 256x192 til 240x240, legger på palett og viser bildet. GPIO 5, 6 og 13 bytter palett, zoom og lysstyrke. Med avstandsmåler: slå på UART med raspi-config (serial på, konsoll av), installer python3-serial, send modulens målekommando når «mål»-knappen trykkes, og skriv avstanden i hjørnet av skjermbildet. Start skriptet med systemd. Slå alltid av med «sudo poweroff» før bryteren.",
     "show": [
      "body",
      "pod"
@@ -1173,6 +1334,16 @@
     "note": "Til Raspberry Pi OS. Ca. 80 kr, eller bruk et du har."
    },
    {
+    "count": 1,
+    "name": "JST-SH 4-pins kabel 100 mm, han og hun",
+    "note": "5 V, GND, TX og RX fra avstandsmåleren ned til Pi-ens UART. Ca. 20 kr."
+   },
+   {
+    "count": 1,
+    "name": "Taktil bryter 6 x 6 mm til «mål»-knappen",
+    "note": "Sitter i bakdekselet på avstandsmåleren. Ca. 3 kr."
+   },
+   {
     "name": "PLA og TPU filament",
     "note": "Alt printet. Gratis for deg."
    }
@@ -1200,7 +1371,7 @@
  },
  "try": {
   "title": "Try it",
-  "about": "Illustrert, ikke simulert. «Se gjennom» etterligner ca. 19° synsfelt (9,1 mm linse), men ikke den ekte 256×192-oppløsningen. Rådyret står på 44 m, mennesket på 71 m og hunden på 100 m. Anslått rekkevidde for et rådyr (Johnson-kriterier): oppdage ca. 284 m, kjenne igjen ca. 71 m, identifisere ca. 44 m. Ikke bestem skudd ut fra termisk bilde alene.",
+  "about": "Illustrert, ikke simulert. «Se gjennom» etterligner ca. 19° synsfelt (9,1 mm linse), men ikke den ekte 256×192-oppløsningen. Rådyret står på 44 m, mennesket på 71 m og hunden på 100 m. Anslått rekkevidde for et rådyr (Johnson-kriterier): oppdage ca. 284 m, kjenne igjen ca. 71 m, identifisere ca. 44 m. «Mål avstand» viser den valgfrie avstandsmåleren (clip-on i toppskoen) med illustrerte avstander 44, 71 og 100 m. Laseren er usynlig (905 nm, Class 1): se aldri inn i senderen. Mot et rådyr-stort mål rekker en slik modul bare noen hundre meter. Ikke bestem skudd ut fra termisk bilde alene.",
   "result": "illustrated",
   "camera": {
    "from": [
@@ -1788,6 +1959,357 @@
      {
       "t": 7.2,
       "button": "Tilbake til 1×",
+      "camera": {
+       "from": [
+        180,
+        1
+       ],
+       "at": [
+        0,
+        -30000,
+        1200
+       ],
+       "span": 34766
+      },
+      "for": 1.2
+     }
+    ]
+   },
+   {
+    "title": "Mål avstand",
+    "camera": {
+     "from": [
+      245,
+      8
+     ],
+     "at": [
+      0,
+      40,
+      1560
+     ],
+     "span": 1500
+    },
+    "let": {},
+    "lights": {},
+    "taps": {},
+    "joints": {},
+    "electronics": null,
+    "props": {
+     "raadyr": {
+      "at": [
+       400,
+       -12892,
+       0
+      ],
+      "shapes": []
+     },
+     "menneske": {
+      "at": [
+       -1100,
+       -20803,
+       0
+      ],
+      "shapes": [
+       {
+        "cylinder": [
+         340,
+         850
+        ],
+        "at": [
+         0,
+         0,
+         425
+        ],
+        "color": "#2f3b52"
+       },
+       {
+        "box": [
+         420,
+         260,
+         640
+        ],
+        "at": [
+         0,
+         0,
+         1190
+        ],
+        "color": "#6b4a2a"
+       },
+       {
+        "ball": 230,
+        "at": [
+         0,
+         0,
+         1640
+        ],
+        "color": "#d9b48f"
+       }
+      ]
+     },
+     "hund": {
+      "at": [
+       1700,
+       -29300,
+       0
+      ],
+      "shapes": [
+       {
+        "ball": [
+         780,
+         260,
+         300
+        ],
+        "at": [
+         0,
+         0,
+         520
+        ],
+        "color": "#7a6248"
+       },
+       {
+        "ball": [
+         260,
+         170,
+         190
+        ],
+        "at": [
+         430,
+         0,
+         700
+        ],
+        "color": "#6a5440"
+       },
+       {
+        "cylinder": [
+         70,
+         400
+        ],
+        "at": [
+         260,
+         80,
+         200
+        ],
+        "color": "#5e4a38"
+       },
+       {
+        "cylinder": [
+         70,
+         400
+        ],
+        "at": [
+         260,
+         -80,
+         200
+        ],
+        "color": "#5e4a38"
+       },
+       {
+        "cylinder": [
+         70,
+         400
+        ],
+        "at": [
+         -260,
+         80,
+         200
+        ],
+        "color": "#5e4a38"
+       },
+       {
+        "cylinder": [
+         70,
+         400
+        ],
+        "at": [
+         -260,
+         -80,
+         200
+        ],
+        "color": "#5e4a38"
+       }
+      ]
+     },
+     "traer": {
+      "at": [
+       0,
+       -40000,
+       0
+      ],
+      "shapes": []
+     },
+     "termisk_bakke": {
+      "opacity": 0,
+      "shapes": [
+       {
+        "box": [
+         40000,
+         46000,
+         4
+        ],
+        "at": [
+         0,
+         -23500,
+         6
+        ],
+        "color": "#1c1c1e",
+        "finish": "matte"
+       }
+      ]
+     },
+     "termisk_bakgrunn": {
+      "opacity": 0,
+      "shapes": [
+       {
+        "box": [
+         60000,
+         600,
+         30000
+        ],
+        "at": [
+         0,
+         -46000,
+         15000
+        ],
+        "color": "#2b2b2e",
+        "finish": "matte"
+       }
+      ]
+     }
+    },
+    "sliders": [],
+    "steps": [
+     {
+      "t": 0.2,
+      "for": 0.8,
+      "drive": "lrf_slide",
+      "to": "-30 mm"
+     },
+     {
+      "t": 1.1,
+      "button": "Klikk på avstandsmåler",
+      "for": 1,
+      "drive": "lrf_slide",
+      "to": "0 mm"
+     },
+     {
+      "t": 2.4,
+      "for": 0.6,
+      "drive": "cap_off",
+      "to": "25 mm"
+     },
+     {
+      "t": 3.2,
+      "button": "Se gjennom",
+      "camera": {
+       "from": [
+        180,
+        1
+       ],
+       "at": [
+        0,
+        -30000,
+        1200
+       ],
+       "span": 34766
+      },
+      "for": 2
+     },
+     {
+      "t": 3.4,
+      "for": 1.2,
+      "change": "design",
+      "opacity": 0
+     },
+     {
+      "t": 4.8,
+      "for": 1,
+      "change": "termisk_bakke",
+      "opacity": 1
+     },
+     {
+      "t": 4.8,
+      "for": 1,
+      "change": "termisk_bakgrunn",
+      "opacity": 1
+     },
+     {
+      "t": 4.8,
+      "for": 1,
+      "change": "traer",
+      "color": "#3a3a3c"
+     },
+     {
+      "t": 4.8,
+      "for": 1,
+      "change": "raadyr",
+      "color": "#ffffff",
+      "glow": 1
+     },
+     {
+      "t": 4.8,
+      "for": 1,
+      "change": "menneske",
+      "color": "#ffffff",
+      "glow": 1
+     },
+     {
+      "t": 4.8,
+      "for": 1,
+      "change": "hund",
+      "color": "#f2f2f2",
+      "glow": 0.9
+     },
+     {
+      "t": 6.4,
+      "button": "Mål avstand",
+      "camera": {
+       "from": [
+        180,
+        1
+       ],
+       "at": [
+        400,
+        -12892,
+        900
+       ],
+       "span": 9000
+      },
+      "for": 1.2
+     },
+     {
+      "t": 8.2,
+      "camera": {
+       "from": [
+        180,
+        1
+       ],
+       "at": [
+        -1100,
+        -20803,
+        1100
+       ],
+       "span": 12000
+      },
+      "for": 1.2
+     },
+     {
+      "t": 10,
+      "camera": {
+       "from": [
+        180,
+        1
+       ],
+       "at": [
+        1700,
+        -29300,
+        600
+       ],
+       "span": 15000
+      },
+      "for": 1.2
+     },
+     {
+      "t": 11.6,
       "camera": {
        "from": [
         180,
