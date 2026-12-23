@@ -14,7 +14,7 @@
  * All remote fields are treated as untrusted. The backend must authenticate
  * the user, authorize each ID against Autodesk, and prevent open redirects.
  */
-import {getFolkAccessToken} from "./folkside-auth.js?v=b7e9ebc23000ca1dc88d4e203f8c6747377527d3";
+import {getFolkAccessToken} from "./folkside-auth.js?v=ffb2f18bbfc87a46dcacf45f6e6e14bbf44c12d7";
 
 const LEVELS=new Set(["hubs","projects","topFolders","contents","versions"]);
 const FIELDS={hubs:[],projects:["hubId"],topFolders:["hubId","projectId"],

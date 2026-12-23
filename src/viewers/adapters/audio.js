@@ -1,4 +1,4 @@
-import {escapeHTML,previewContentURL} from "../utils.js?v=b7e9ebc23000ca1dc88d4e203f8c6747377527d3";
+import {escapeHTML,previewContentURL} from "../utils.js?v=ffb2f18bbfc87a46dcacf45f6e6e14bbf44c12d7";
 export async function render(container,resource){
   const path=previewContentURL(resource);
   if(!path)throw new Error("Audio file has no source URL");

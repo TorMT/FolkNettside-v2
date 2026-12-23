@@ -559,6 +559,72 @@
     ]
   },
   {
+    "slug": "nattoptikk",
+    "aliases": [
+      "termisk-monokular",
+      "nvg",
+      "termisk-sikte-clipon"
+    ],
+    "title": "Nattoptikk – modulær termisk og NVG",
+    "type": "design",
+    "current": true,
+    "status": "Pågående · modellert, ikke bygget eller testet",
+    "year": 2026,
+    "summary": "Et selvbygd, modulært nattoptikk-system for observasjon: én felles kjerne med skjerm, okular og batteri, og byttbare sensormoduler foran – termisk eller lavlys (NVG). To enheter kan kobles sammen med en egen printet bro til en binokular.",
+    "problem": "Ferdige termiske kikkerter koster mange tusen kroner, og termisk og NVG er som regel to helt separate apparater. Målet var å bygge noe som fungerer godt nok til gårdsbruk og jakt, med mest mulig 3D-printet i PLA, og et design der nye moduler kan bygges på senere.",
+    "solution": "Kjernen har Raspberry Pi Zero 2 W, en 1,3\" IPS-skjerm bak et 25 mm okular, en beskyttet 18650-celle i holder, TP4056-lader med NTC-føler som stopper lading i kulde, og 5 V boost etter av/på-bryteren. Foran sitter en vribajonett: den termiske poden har en 256×192-kjerne med 9 mm linse, NVG-poden et IMX462-lavlyskamera med 850 nm IR-lys i toppskoen. Med 9 mm linse er anslått rekkevidde ca. 285 m for å oppdage et rådyr, ca. 70 m for å kjenne igjen og ca. 44 m for å identifisere (Johnson-kriterier). Bestem aldri skudd ut fra termisk bilde alene, og sjekk hvilke regler som gjelder for nattoptikk der du jakter.",
+    "skills": [
+      "Produktdesign",
+      "Modulært design",
+      "Optikk",
+      "Elektronikk",
+      "Batterisikkerhet",
+      "3D-modellering",
+      "Design for 3D-printing"
+    ],
+    "tools": [
+      "Claude 3D Builds",
+      "Raspberry Pi OS"
+    ],
+    "materials": [
+      "PLA",
+      "TPU"
+    ],
+    "coverImage": "./assets/demos/nattoptikk/img/termisk.jpg",
+    "coverAlt": "Modulær nattoptikk-monokular med grafittkropp, oliven termisk pod foran og oransje okular bak",
+    "modelTabs": true,
+    "modelGroupText": {
+      "Termisk": "Ser varme. Fungerer i totalt mørke og gjennom lett vegetasjon, men gir lav oppløsning. Eksakte deler: ca. 4 100 kr, sparevariant ca. 3 500 kr.",
+      "NVG": "Lavlyskamera med IR-lys. Gir skarpere bilde enn termisk, men trenger litt lys eller IR. Se aldri inn i IR-lampen. Eksakte deler: ca. 2 300 kr, sparevariant ca. 1 700 kr."
+    },
+    "models": [
+      {
+        "title": "Termisk modul",
+        "group": "Termisk",
+        "image": "./assets/demos/nattoptikk/img/termisk.jpg",
+        "alt": "Termisk monokular med vribajonett-pod, okular med solhette og sidebro",
+        "text": "Kjerne med termisk pod (256×192, 9 mm linse) og binokularbro.",
+        "facts": [
+          "Oppdage / kjenne igjen / identifisere: ca. 285 / 70 / 44 m (anslag)",
+          "Pris: ca. 4 100 kr med eksakte deler"
+        ],
+        "url": "./assets/builds/index.html?modell=nattoptikk-termisk"
+      },
+      {
+        "title": "NVG-modul",
+        "group": "NVG",
+        "image": "./assets/demos/nattoptikk/img/nvg.jpg",
+        "alt": "NVG-monokular med lavlyskamera foran og IR-lys i toppskoen",
+        "text": "Samme kjerne med IMX462-lavlyskamera og 850 nm IR-lys i toppskoen.",
+        "facts": [
+          "Kamera: Sony IMX462 Starlight, 2 MP",
+          "Pris: ca. 2 300 kr med eksakte deler"
+        ],
+        "url": "./assets/builds/index.html?modell=nattoptikk-nvg"
+      }
+    ]
+  },
+  {
     "slug": "sta-plate",
     "title": "STA-omgjøringsplate",
     "type": "design",

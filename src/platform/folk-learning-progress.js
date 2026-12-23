@@ -4,7 +4,7 @@
  * Server migration is intentionally not deployed until two-user RLS checks.
  */
 import {getFolkAccessToken,getFolkAccountSnapshot,validateFolkAuthConfig}
- from "./folkside-auth.js?v=b7e9ebc23000ca1dc88d4e203f8c6747377527d3";
+ from "./folkside-auth.js?v=ffb2f18bbfc87a46dcacf45f6e6e14bbf44c12d7";
 
 const TYPES=["course","quiz","video"];
 const isObj=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);

@@ -1470,6 +1470,14 @@ a.project-row:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .project-build-copy b{margin-top:auto;padding-top:6px;color:var(--accent)}
 :root[data-mode="dark"] .project-build-copy b{color:var(--accent-ink)}
 @media(max-width:760px){.project-builds{margin-top:12px;padding:15px}}
+/* Model groups shown as tabs (projects with modelTabs). */
+.project-builds-intro{max-width:75ch;margin:0 0 14px;color:var(--ink-2);line-height:1.55}
+.project-tabs{display:flex;gap:6px;margin:0 0 16px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+.project-tab{min-height:44px;padding:10px 16px;border:0;border-bottom:3px solid transparent;background:none;color:var(--ink-2);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.project-tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.project-tab:hover{color:var(--ink)}
+.project-tab:focus-visible,.project-tab-panel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){.project-tab{transition:color .15s,border-color .15s}}
 .project-model{margin-top:18px;padding:clamp(14px,2vw,22px);background:var(--surface);border:1px solid var(--line);border-radius:14px;min-width:0}
 .project-model h2{font-size:21px;margin:0 0 8px}
 .project-model>p{max-width:75ch;color:var(--ink-2);line-height:1.55}
