@@ -1,8 +1,39 @@
 {
   "schema": 1,
   "rootFolderId": "1lBkBhTHl7CkVoAaUgWn2RAtKZXqRre3k",
-  "generatedAt": "2026-11-09T20:46:30.826Z",
+  "generatedAt": "2026-12-23T23:36:00.000Z",
   "albums": [
+    {
+      "id": "1Ni3WBIxatMb-XwI6-PgbpA289oM_7TQ0",
+      "title": "JaktTur20122026",
+      "date": "2026-12-23T23:34:31.227Z",
+      "images": [
+        {
+          "id": "1akITxs_ym2S_yMTt7WNf6Kg9FH_G54Zb",
+          "name": "Jakt_01_kikkert.jpg"
+        },
+        {
+          "id": "1LAzxl3b7t-qCUDqTiAxofglHOtLmJ1ge",
+          "name": "Jakt_02_skogen.jpg"
+        },
+        {
+          "id": "14sWUw8pgMQYFoneWmqGQ1t_5UCzYjOlE",
+          "name": "Jakt_03_myra.jpg"
+        },
+        {
+          "id": "1PUVCstcjGPpYWRP6Suzuqh-SmHkOsOaX",
+          "name": "Jakt_04_posten.jpg"
+        },
+        {
+          "id": "1xJKw1rCknQzK-5A3NFp4bUfuWP1NiXuI",
+          "name": "Jakt_05_sekken.jpg"
+        },
+        {
+          "id": "1viDogNoAZL3JczHwCmM50-eMCo9ms7Hq",
+          "name": "Jakt_06_kveld.jpg"
+        }
+      ]
+    },
     {
       "id": "1t1h4xaTQ_Bx4_oC-xHWkKwdwAkh9pRka",
       "title": "DykkeTur08112026K1",
