@@ -4,27 +4,10 @@
  "project": "nattoptikk",
  "title": "Nattoptikk – fusjonsbinokular",
  "imported": "2026-12-23",
- "sourceVersion": "1798016742-5d21",
+ "sourceVersion": "1798019728-1814",
  "up": "z",
- "model": "model.glb?v=a64f220035",
+ "model": "model.glb?v=2b9a4b8e78",
  "bodies": [
-  {
-   "name": "bridge",
-   "file": "fusion_bridge",
-   "label": "Fusion bridge",
-   "color": "#e8752a",
-   "material": "PLA",
-   "made": "print",
-   "bought": false,
-   "bounds": [
-    -60.5,
-    -46,
-    -8,
-    60.5,
-    26,
-    62
-   ]
-  },
   {
    "name": "thermal.body",
    "file": "t_body",
@@ -34,10 +17,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    -60.5,
+    -28,
     -64,
     3,
-    -4.5,
+    28,
     56,
     73
    ]
@@ -51,10 +34,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    -60.5,
+    -28,
     -58,
     0,
-    -4.5,
+    28,
     50,
     9
    ]
@@ -68,10 +51,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    -57.99,
+    -25.49,
     -104,
     10.502,
-    -7,
+    25.5,
     -58.3,
     61.498
    ]
@@ -86,10 +69,10 @@
    "bought": true,
    "designation": "AeroMini 256 USB LWIR core, 256x192 12 um, 9 mm F1.0 lens (ca. 2 400 kr)",
    "bounds": [
-    -43,
+    -10.5,
     -101,
     25.5,
-    -22,
+    10.5,
     -66.2,
     46.5
    ]
@@ -103,10 +86,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    -53.446,
+    -20.946,
     46.5,
     15.01,
-    -11.554,
+    20.946,
     76.5,
     56.99
    ]
@@ -121,10 +104,10 @@
    "bought": true,
    "designation": "Edmund Optics #66-008, 25 mm dia x 25 mm FL plastic asphere (ca. 470 kr)",
    "bounds": [
-    -44.99,
+    -12.49,
     60,
     23.502,
-    -20,
+    12.5,
     67.4,
     48.498
    ]
@@ -138,10 +121,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    -57.5,
+    -25,
     70.7,
     11,
-    -7.5,
+    25,
     93,
     61
    ]
@@ -155,10 +138,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    7.5,
+    41,
     70.7,
     11,
-    57.5,
+    91,
     93,
     61
    ]
@@ -173,10 +156,10 @@
    "bought": true,
    "designation": "Nitecore NL1834 18650, 3400 mAh, protected button top (ca. 250 kr)",
    "bounds": [
-    -53.7,
+    -21.2,
     -35.25,
     4.9,
-    -35.3,
+    -2.8,
     34.25,
     23.3
    ]
@@ -191,10 +174,10 @@
    "bought": true,
    "designation": "Raspberry Pi Zero 2 W, SC1176 (ca. 250 kr)",
    "bounds": [
-    -47.5,
+    -15,
     -36,
     26,
-    -17.5,
+    15,
     29,
     28.8
    ]
@@ -209,10 +192,10 @@
    "bought": true,
    "designation": "Raspberry Pi Zero 2 W",
    "bounds": [
-    17.5,
+    51,
     -36,
     26,
-    47.5,
+    81,
     29,
     28.8
    ]
@@ -227,10 +210,10 @@
    "bought": true,
    "designation": "TP4056 USB-C 1 A charger with DW01A/8205A protection, 26x17 mm (ca. 30 kr)",
    "bounds": [
-    -33.5,
+    -1,
     -34.5,
     5.5,
-    -7.5,
+    25,
     -17.5,
     10.3
    ]
@@ -245,10 +228,10 @@
    "bought": true,
    "designation": "Adafruit 4313, 1.3 in 240x240 ST7789 IPS breakout (ca. 230 kr)",
    "bounds": [
-    -50.4,
+    -17.9,
     36.4,
     18.1,
-    -14.6,
+    17.9,
     41.5,
     53.9
    ]
@@ -262,10 +245,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    -38.2,
+    -5.7,
     -23.694,
     63.9,
-    -26.8,
+    5.7,
     -12.306,
     71.5
    ]
@@ -279,10 +262,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    -38.2,
+    -5.7,
     -11.694,
     63.9,
-    -26.8,
+    5.7,
     -0.306,
     71.5
    ]
@@ -296,10 +279,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    -38.2,
+    -5.7,
     15.306,
     63.9,
-    -26.8,
+    5.7,
     26.694,
     71.5
    ]
@@ -313,10 +296,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    26.8,
+    60.3,
     -25.694,
     63.9,
-    38.2,
+    71.7,
     -14.306,
     71.5
    ]
@@ -330,10 +313,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    26.8,
+    60.3,
     -13.694,
     63.9,
-    38.2,
+    71.7,
     -2.306,
     71.5
    ]
@@ -347,10 +330,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    26.8,
+    60.3,
     -1.694,
     63.9,
-    38.2,
+    71.7,
     9.694,
     71.5
    ]
@@ -364,10 +347,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    26.8,
+    60.3,
     10.306,
     63.9,
-    38.2,
+    71.7,
     21.694,
     71.5
    ]
@@ -381,10 +364,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    -60.8,
+    -28.3,
     28.2,
     3,
-    -4.2,
+    28.3,
     33.8,
     68.3
    ]
@@ -398,10 +381,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    4.2,
+    37.7,
     28.2,
     3,
-    60.8,
+    94.3,
     33.8,
     68.3
    ]
@@ -416,10 +399,10 @@
    "bought": true,
    "designation": "Brass heat-set insert 1/4-20, 8 mm OD, 6 mm long (ca. 25 kr)",
    "bounds": [
-    -24.5,
+    8,
     -4,
     0,
-    -16.5,
+    16,
     4,
     6
    ]
@@ -434,10 +417,10 @@
    "bought": true,
    "designation": "Heat-set insert 1/4-20, 8 mm OD, 6 mm long",
    "bounds": [
-    40.5,
+    74,
     -4,
     0,
-    48.5,
+    82,
     4,
     6
    ]
@@ -452,10 +435,10 @@
    "bought": true,
    "designation": "ISO 10642 M2.5 x 8, stainless (ca. 5 kr)",
    "bounds": [
-    -13.6,
+    18.9,
     -54.1,
     0,
-    -8.4,
+    24.1,
     -48.9,
     8
    ]
@@ -470,10 +453,10 @@
    "bought": true,
    "designation": "ISO 10642 M2.5 x 8, stainless (ca. 5 kr)",
    "bounds": [
-    -56.6,
+    -24.1,
     -54.1,
     0,
-    -51.4,
+    -18.9,
     -48.9,
     8
    ]
@@ -488,10 +471,10 @@
    "bought": true,
    "designation": "ISO 10642 M2.5 x 8, stainless (ca. 5 kr)",
    "bounds": [
-    -13.6,
+    18.9,
     40.9,
     0,
-    -8.4,
+    24.1,
     46.1,
     8
    ]
@@ -506,10 +489,10 @@
    "bought": true,
    "designation": "ISO 10642 M2.5 x 8, stainless (ca. 5 kr)",
    "bounds": [
-    -56.6,
+    -24.1,
     40.9,
     0,
-    -51.4,
+    -18.9,
     46.1,
     8
    ]
@@ -524,10 +507,10 @@
    "bought": true,
    "designation": "ISO 10642 M2.5 x 8",
    "bounds": [
-    29.9,
+    63.4,
     -96,
     56,
-    35.1,
+    68.6,
     -88,
     61.2
    ]
@@ -542,10 +525,10 @@
    "bought": true,
    "designation": "ISO 10642 M2.5 x 8",
    "bounds": [
-    29.9,
+    63.4,
     -96,
     10.8,
-    35.1,
+    68.6,
     -88,
     16
    ]
@@ -560,10 +543,10 @@
    "bought": true,
    "designation": "ISO 10642 M2.5 x 8",
    "bounds": [
-    51.4,
+    84.9,
     -54.1,
     0,
-    56.6,
+    90.1,
     -48.9,
     8
    ]
@@ -578,10 +561,10 @@
    "bought": true,
    "designation": "ISO 10642 M2.5 x 8",
    "bounds": [
-    8.4,
+    41.9,
     -54.1,
     0,
-    13.6,
+    47.1,
     -48.9,
     8
    ]
@@ -596,10 +579,10 @@
    "bought": true,
    "designation": "ISO 10642 M2.5 x 8",
    "bounds": [
-    51.4,
+    84.9,
     40.9,
     0,
-    56.6,
+    90.1,
     46.1,
     8
    ]
@@ -614,10 +597,10 @@
    "bought": true,
    "designation": "ISO 10642 M2.5 x 8",
    "bounds": [
-    8.4,
+    41.9,
     40.9,
     0,
-    13.6,
+    47.1,
     46.1,
     8
    ]
@@ -632,10 +615,10 @@
    "bought": true,
    "designation": "Keystone 1042P SMT holder for long 18650 cells (ca. 70 kr)",
    "bounds": [
-    -54.825,
+    -22.325,
     -39.025,
     3,
-    -34.175,
+    -1.675,
     38.025,
     17.86
    ]
@@ -650,10 +633,10 @@
    "bought": true,
    "designation": "Pololu U3V40F5 5 V step-up regulator, item 4012 (ca. 135 kr)",
    "bounds": [
-    -26.5,
+    6,
     12,
     3,
-    -11.3,
+    21.2,
     27.2,
     7
    ]
@@ -668,10 +651,10 @@
    "bought": true,
    "designation": "SS12D00 slide switch, 1P2T (ca. 5 kr)",
    "bounds": [
-    -20.3,
+    12.2,
     33.7,
     -0.5,
-    -16.7,
+    15.8,
     42.3,
     6.5
    ]
@@ -685,10 +668,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    -45.2,
+    -12.7,
     61.7,
     23.3,
-    -19.8,
+    12.7,
     76.5,
     48.7
    ]
@@ -696,18 +679,35 @@
   {
    "name": "thermal.cap",
    "file": "t_eye_cap",
-   "label": "Eyepiece cap",
+   "label": "Eyepiece flip cap ring",
    "color": "#e8752a",
    "material": "PLA",
    "made": "print",
    "bought": false,
    "bounds": [
-    -59.3,
+    -26.8,
     87,
     9.2,
-    -5.7,
-    95.1,
-    62.8
+    26.8,
+    98.6,
+    68.1
+   ]
+  },
+  {
+   "name": "nvg.cap_eye",
+   "file": "n_eye_cap",
+   "label": "Eyepiece flip cap ring",
+   "color": "#e8752a",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    39.2,
+    87,
+    9.2,
+    92.8,
+    98.6,
+    68.1
    ]
   },
   {
@@ -719,12 +719,132 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    -56.8,
+    -24.3,
     -3,
     5,
-    -32.2,
+    0.3,
     25,
     25.2
+   ]
+  },
+  {
+   "name": "thermal.lrf",
+   "file": "t_lrf_housing",
+   "label": "Rangefinder clip-on housing",
+   "color": "#6b7046",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -25,
+    -76,
+    69.2,
+    25,
+    -20,
+    107.1
+   ]
+  },
+  {
+   "name": "thermal.lrf_unit",
+   "file": "t_lrf_module",
+   "label": "Laser rangefinder module",
+   "color": "#2b2b2b",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "ERDI LR1000E2 905 nm laser rangefinder, IEC 60825-1 Class 1, 4-1000 m, UART-TTL 3.3-5 V (or LRF1200A-type Class 1 module)",
+   "bounds": [
+    -22,
+    -74.5,
+    78.1,
+    22,
+    -29,
+    104.1
+   ]
+  },
+  {
+   "name": "thermal.lrf_cap",
+   "file": "t_lrf_cap",
+   "label": "Rangefinder rear cap",
+   "color": "#6b7046",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -25,
+    -22.5,
+    75.1,
+    25,
+    -18,
+    107.1
+   ]
+  },
+  {
+   "name": "thermal.lid",
+   "file": "t_eye_cap_lid",
+   "label": "Eyepiece flip lid",
+   "color": "#e8752a",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -25,
+    93.6,
+    7,
+    25,
+    98.6,
+    68.1
+   ]
+  },
+  {
+   "name": "nvg.lid_eye",
+   "file": "n_eye_cap_lid",
+   "label": "Eyepiece flip lid",
+   "color": "#e8752a",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    41,
+    93.6,
+    7,
+    91,
+    98.6,
+    68.1
+   ]
+  },
+  {
+   "name": "thermal.ocap",
+   "file": "t_objective_cap",
+   "label": "Objective flip cap ring",
+   "color": "#e8752a",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -24.59,
+    -108.7,
+    11.402,
+    24.6,
+    -100,
+    66
+   ]
+  },
+  {
+   "name": "thermal.olid",
+   "file": "t_objective_cap_lid",
+   "label": "Objective flip lid",
+   "color": "#e8752a",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -23.99,
+    -108.7,
+    8,
+    24,
+    -103.7,
+    66
    ]
   },
   {
@@ -736,10 +856,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    4.5,
+    38,
     -64,
     3,
-    60.5,
+    94,
     56,
     73
    ]
@@ -753,10 +873,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    4.5,
+    38,
     -58,
     0,
-    60.5,
+    94,
     50,
     9
    ]
@@ -770,10 +890,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    5.7,
+    39.2,
     -93,
     10,
-    59.3,
+    92.8,
     -58.3,
     62
    ]
@@ -787,10 +907,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    6.5,
-    -104,
+    40,
+    -107.5,
     10,
-    58.5,
+    92,
     -72.9,
     62
    ]
@@ -805,10 +925,10 @@
    "bought": true,
    "designation": "Waveshare IMX462 2MP IR-CUT Camera (A), SKU 30450, 90 deg, F2, 3.95 mm",
    "bounds": [
-    13.5,
+    47,
     -97.6,
     17,
-    51.5,
+    85,
     -71,
     55
    ]
@@ -816,16 +936,16 @@
   {
    "name": "nvg.ir",
    "file": "n_ir_module",
-   "label": "IR illuminator housing",
+   "label": "IR clip-on housing",
    "color": "#6b7046",
    "material": "PLA",
    "made": "print",
    "bought": false,
    "bounds": [
-    13.51,
+    47.01,
     -66,
     69.2,
-    51.5,
+    85,
     -26,
     111.998
    ]
@@ -833,19 +953,124 @@
   {
    "name": "nvg.led",
    "file": "n_ir_led",
-   "label": "IR LED board",
-   "color": "#2a2a2a",
+   "label": "IR emitter star",
+   "color": "#c9ccd0",
+   "material": "Aluminium",
+   "made": null,
+   "bought": true,
+   "designation": "ams OSRAM SFH 4715AS (850 nm) or SFH 4725AS (940 nm) OSLON Black, reflowed on a 20 mm aluminium star",
+   "bounds": [
+    56.009,
+    -55.9,
+    83.002,
+    76,
+    -52,
+    102.998
+   ]
+  },
+  {
+   "name": "nvg.optic",
+   "file": "n_ir_optic",
+   "label": "IR TIR optic",
+   "color": "#cfe3ea",
+   "material": "PMMA",
+   "made": null,
+   "bought": true,
+   "designation": "Carclo 20 mm single TIR optic, narrow spot (10° class), for OSLON-size LEDs",
+   "bounds": [
+    56.01,
+    -65.6,
+    83.002,
+    76,
+    -53.6,
+    102.998
+   ]
+  },
+  {
+   "name": "nvg.heatsink",
+   "file": "n_ir_heatsink",
+   "label": "IR heatsink",
+   "color": "#9aa0a6",
+   "material": "Aluminium",
+   "made": null,
+   "bought": true,
+   "designation": "Round aluminium LED star heatsink, 20 mm dia x 10 mm, finned, with thermal adhesive pad",
+   "bounds": [
+    56.01,
+    -52,
+    83.002,
+    76,
+    -42,
+    102.998
+   ]
+  },
+  {
+   "name": "nvg.driver",
+   "file": "n_ir_driver",
+   "label": "IR LED driver",
+   "color": "#2a6a3a",
    "material": "FR4",
    "made": null,
    "bought": true,
-   "designation": "Waveshare Infrared LED Board (B), SKU 10670, 3 W 850 nm, light sensor and threshold pot",
+   "designation": "17 mm linear constant-current driver, 2x AMC7135 (700 mA), 2.7-6 V in",
    "bounds": [
-    16.51,
-    -62.1,
-    77.002,
-    48.5,
-    -56,
-    108.998
+    57.508,
+    -40,
+    84.502,
+    74.5,
+    -36,
+    101.498
+   ]
+  },
+  {
+   "name": "nvg.bezel",
+   "file": "n_ir_bezel",
+   "label": "IR bezel",
+   "color": "#e8752a",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    51.01,
+    -68,
+    78.002,
+    81,
+    -63,
+    107.998
+   ]
+  },
+  {
+   "name": "nvg.ir_button",
+   "file": "n_ir_button",
+   "label": "IR button cap",
+   "color": "#e8752a",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    63.1,
+    -27,
+    101.103,
+    68.9,
+    -23.5,
+    106.897
+   ]
+  },
+  {
+   "name": "nvg.lens_flip",
+   "file": "n_nvg_flip",
+   "label": "NVG flip lens cap",
+   "color": "#e8752a",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    51.01,
+    -107.5,
+    21.002,
+    81,
+    -102.5,
+    57.5
    ]
   },
   {
@@ -857,10 +1082,10 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    11.554,
+    45.054,
     46.5,
     15.01,
-    53.446,
+    86.946,
     76.5,
     56.99
    ]
@@ -875,10 +1100,10 @@
    "bought": true,
    "designation": "Edmund Optics #66-008, 25 mm dia x 25 mm FL plastic asphere, uncoated",
    "bounds": [
-    20.01,
+    53.51,
     62.8,
     23.502,
-    45,
+    78.5,
     70.2,
     48.498
    ]
@@ -893,10 +1118,10 @@
    "bought": true,
    "designation": "Protected button-top 18650, 3400 mAh, about 69.5 mm (Nitecore NL1834 or Panasonic NCR18650GA protected)",
    "bounds": [
-    11.3,
+    44.8,
     -36,
     3.3,
-    29.7,
+    63.2,
     33.5,
     21.7
    ]
@@ -911,10 +1136,10 @@
    "bought": true,
    "designation": "Keystone 1042P SMT holder for 18650 (long cells), 77.05 x 20.65 x 14.86 mm",
    "bounds": [
-    10.175,
+    43.675,
     -39.775,
     3,
-    30.825,
+    64.325,
     37.275,
     17.86
    ]
@@ -929,29 +1154,12 @@
    "bought": true,
    "designation": "Pololu U3V40F5 5 V step-up regulator (item 4012), 15.2 x 15.2 mm",
    "bounds": [
-    36.9,
+    70.4,
     8.4,
     3,
-    52.1,
+    85.6,
     23.6,
     8.1
-   ]
-  },
-  {
-   "name": "nvg.cap_eye",
-   "file": "n_eye_cap",
-   "label": "Eyepiece cap",
-   "color": "#e8752a",
-   "material": "PLA",
-   "made": "print",
-   "bought": false,
-   "bounds": [
-    5.5,
-    88.1,
-    9,
-    59.5,
-    96.1,
-    63
    ]
   },
   {
@@ -964,10 +1172,10 @@
    "bought": true,
    "designation": "TP4056 USB-C 1 A Li-ion charger with DW01A + 8205A protection, 26 x 17 mm",
    "bounds": [
-    31.5,
+    65,
     -34.5,
     4,
-    57.5,
+    91,
     -17.5,
     8.4
    ]
@@ -982,10 +1190,10 @@
    "bought": true,
    "designation": "Adafruit 4313 1.3 in 240x240 ST7789 IPS breakout, 35.8 x 35.8 mm",
    "bounds": [
-    14.6,
+    48.1,
     36.3,
     18.1,
-    50.4,
+    83.9,
     41.6,
     53.9
    ]
@@ -1000,10 +1208,10 @@
    "bought": true,
    "designation": "Perfboard strip 8 x 50 mm with 4 tactile switches 6 x 6 mm",
    "bounds": [
-    28.5,
+    62,
     -27,
     58.6,
-    36.5,
+    70,
     23,
     63.7
    ]
@@ -1018,72 +1226,94 @@
    "bought": true,
    "designation": "SS12D00 slide switch, SPDT, 2.54 mm pitch",
    "bounds": [
-    40.2,
+    73.7,
     28.2,
     -1,
-    48.8,
+    82.3,
     31.8,
     6.5
    ]
   },
   {
-   "name": "thumb_t",
-   "file": "thumb_screw",
-   "label": "Thumbscrew 1/4-20",
-   "color": "#b8bcc0",
-   "material": "304 stainless",
-   "made": null,
-   "bought": true,
-   "designation": "1/4-20 D-ring camera thumbscrew, 1/2 in (12.7 mm) thread, 16 mm head (ca. 45 kr)",
+   "name": "hinge_l",
+   "file": "hinge_left",
+   "label": "Binocular hinge - left arm",
+   "color": "#e8752a",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
    "bounds": [
-    -28.491,
-    -7.998,
-    -9.6,
-    -12.5,
-    7.998,
-    7.7
+    8.5,
+    -36,
+    50,
+    44.5,
+    56,
+    93
    ]
   },
   {
-   "name": "thumb_n",
-   "file": "thumb_screw",
-   "label": "Thumbscrew 1/4-20",
-   "color": "#b8bcc0",
-   "material": "304 stainless",
-   "made": null,
-   "bought": true,
-   "designation": "1/4-20 D-ring camera thumbscrew, 1/2 in (12.7 mm) thread, 16 mm head (ca. 45 kr)",
+   "name": "hinge_r",
+   "file": "hinge_right",
+   "label": "Binocular hinge - right arm",
+   "color": "#e8752a",
+   "material": "PLA",
+   "made": "print",
+   "bought": false,
    "bounds": [
-    36.509,
-    -7.998,
-    -9.6,
-    52.5,
-    7.998,
-    7.7
+    26.01,
+    -36,
+    50,
+    57.5,
+    58.5,
+    83.998
    ]
   },
   {
-   "name": "center",
-   "file": "center_insert",
-   "label": "Tripod insert (bridge)",
-   "color": "#c9a54a",
+   "name": "bolt",
+   "file": "hinge_bolt",
+   "label": "Hinge bolt 1/4-20 x 2-1/4 in",
+   "color": "#b8bcc2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Socket head cap screw 1/4-20 UNC x 2-1/4 in, stainless",
+   "bounds": [
+    28.26,
+    -5,
+    72.252,
+    37.75,
+    58.3,
+    81.748
+   ]
+  },
+  {
+   "name": "nut",
+   "file": "coupling_nut",
+   "label": "Coupling nut 1/4-20 x 3/4 in",
+   "color": "#c9a24a",
    "material": "360 brass",
    "made": null,
    "bought": true,
-   "designation": "Brass heat-set insert 1/4-20, 8 mm OD, 6 mm long (ca. 25 kr)",
+   "designation": "Coupling nut 1/4-20 UNC, 3/4 in long, 7/16 in hex",
    "bounds": [
-    -4,
-    -14,
-    -8,
-    4,
-    -6,
-    -2
+    26.591,
+    -18,
+    71.45,
+    39.409,
+    1,
+    82.55
    ]
   }
  ],
  "params": {
-  "fusion_bridge": {
-   "ipd": 65,
+  "hinge_left": {
+   "hinge_z": 77,
+   "knuckle_d": 14,
+   "pin_d": 5
+  },
+  "hinge_right": {
+   "hinge_z": 77,
+   "knuckle_d": 14,
    "pin_d": 5
   },
   "n_body": {
@@ -1098,6 +1328,9 @@
    "axis_z": 36,
    "side": 52
   },
+  "n_nvg_flip": {
+   "axis_z": 36
+  },
   "n_nvg_pod": {
    "axis_z": 36,
    "side": 52
@@ -1107,11 +1340,688 @@
    "axis_z": 36,
    "rod_d": 5.3
   },
+  "t_lrf_cap": {
+   "axis_lrf": 91.1
+  },
+  "t_lrf_housing": {
+   "axis_lrf": 91.1,
+   "pocket_w": 44.6,
+   "pocket_h": 26.6
+  },
+  "t_lrf_module": {
+   "axis_lrf": 91.1
+  },
   "t_thermal_pod": {
    "axis_z": 36
   }
  },
  "joints": [
+  {
+   "name": "fold",
+   "kind": "revolute",
+   "range": [
+    -12.3,
+    6
+   ],
+   "start": 0,
+   "screws": {
+    "nvg.eyecup": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      33.00001,
+      -0.00001,
+      76.99999
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.pi_board": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      33,
+      0.00001,
+      77
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.buttons[0]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      32.99983,
+      -0.00001,
+      77.00003
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.buttons[1]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      32.99985,
+      -0.00001,
+      77.00002
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.buttons[2]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      32.99987,
+      -0.00001,
+      77.00001
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.buttons[3]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      32.99989,
+      -0.00001,
+      77
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.band": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      33,
+      0,
+      77.00001
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.insert": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      33.00016,
+      -0.00003,
+      76.99978
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.cap_screws[0]": {
+     "axis": [
+      0,
+      -1,
+      0.00001
+     ],
+     "point": [
+      32.99985,
+      0.00042,
+      76.99958
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.cap_screws[1]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      33.00001,
+      0.00005,
+      77.00003
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.screws[0]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      33.00023,
+      -0.00005,
+      76.99979
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.screws[1]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      33.00001,
+      0.00003,
+      76.99999
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.screws[2]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      33.00026,
+      -0.00005,
+      76.99972
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.screws[3]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      32.99998,
+      0.00003,
+      77.00004
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.cap_eye": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      33,
+      0,
+      76.99999
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.lid_eye": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      32.99998,
+      0,
+      77.00002
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.body": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      33.00001,
+      -0.00001,
+      77.00001
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.base": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      33,
+      -0.00003,
+      77.00001
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.pod": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      33.00003,
+      0.00001,
+      76.99996
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.cap": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      33.00002,
+      -0.00002,
+      77.00001
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.camera": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      32.99997,
+      0.00004,
+      76.99999
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.ir": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      32.99998,
+      0.00001,
+      76.99999
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.led": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      33.00003,
+      0,
+      77.00002
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.optic": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      32.99997,
+      0.00002,
+      77.00002
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.heatsink": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      33.0001,
+      -0.0001,
+      77.00004
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.driver": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      32.99998,
+      0.00001,
+      77
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.bezel": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      32.99998,
+      0,
+      77
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.ir_button": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      32.99995,
+      -0.00015,
+      76.99996
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.lens_flip": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      32.99998,
+      0.00001,
+      77.00001
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.eyepiece": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      33.00006,
+      0.00002,
+      76.99996
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.lens": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      32.99998,
+      0,
+      77.00003
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.cell": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      33,
+      -0.00002,
+      77.00001
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.holder": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      33,
+      0,
+      77
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.boost": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      33,
+      0.00001,
+      77.00001
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.charger": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      33.00001,
+      -0.00002,
+      77
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.display": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      32.99999,
+      0,
+      77.00002
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.button_board": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      32.99996,
+      -0.00002,
+      77.00001
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "nvg.power": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      32.99998,
+      -0.00016,
+      76.99995
+     ],
+     "turn": -1,
+     "slide": 0
+    },
+    "hinge_r": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      33.00001,
+      0.00001,
+      76.99999
+     ],
+     "turn": -1,
+     "slide": 0
+    }
+   }
+  },
+  {
+   "name": "nvg.ir_slide",
+   "kind": "prismatic",
+   "range": [
+    -30,
+    0
+   ],
+   "start": 0,
+   "screws": {
+    "nvg.ir": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": -1
+    },
+    "nvg.led": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": -1
+    },
+    "nvg.optic": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": -1
+    },
+    "nvg.heatsink": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": -1
+    },
+    "nvg.driver": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": -1
+    },
+    "nvg.bezel": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": -1
+    },
+    "nvg.ir_button": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": -1
+    }
+   }
+  },
   {
    "name": "thermal.focus",
    "kind": "prismatic",
@@ -1190,6 +2100,20 @@
      ],
      "turn": 0,
      "slide": 1
+    },
+    "thermal.lid": {
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
     }
    }
   },
@@ -1209,9 +2133,9 @@
       0
      ],
      "point": [
-      32.50021,
-      -0.00008,
-      36.00007
+      66.00022,
+      -0.00005,
+      35.99979
      ],
      "turn": 1,
      "slide": 0
@@ -1223,9 +2147,9 @@
       0
      ],
      "point": [
-      32.50003,
-      -0.00005,
-      36.00013
+      66.00004,
+      0.00001,
+      35.99992
      ],
      "turn": 1,
      "slide": 0
@@ -1237,9 +2161,9 @@
       0
      ],
      "point": [
-      32.50001,
+      66.00002,
       0,
-      35.99998
+      35.99996
      ],
      "turn": 1,
      "slide": 0
@@ -1251,8 +2175,8 @@
       0
      ],
      "point": [
-      32.49999,
-      0,
+      66.00001,
+      -0.00002,
       36.00001
      ],
      "turn": 1,
@@ -1265,8 +2189,22 @@
       0
      ],
      "point": [
-      32.50001,
-      -0.00001,
+      65.99998,
+      0.00002,
+      35.99998
+     ],
+     "turn": 1,
+     "slide": 0
+    },
+    "nvg.lens_flip": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      66,
+      0,
       36
      ],
      "turn": 1,
@@ -1284,6 +2222,34 @@
    "start": 0.5,
    "screws": {
     "nvg.eyecup": {
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "nvg.cap_eye": {
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "nvg.lid_eye": {
      "axis": [
       0,
       1,
@@ -1324,20 +2290,6 @@
      ],
      "turn": 0,
      "slide": 1
-    },
-    "nvg.cap_eye": {
-     "axis": [
-      0,
-      1,
-      0
-     ],
-     "point": [
-      0,
-      0,
-      0
-     ],
-     "turn": 0,
-     "slide": 1
     }
    }
   },
@@ -1357,9 +2309,9 @@
       0
      ],
      "point": [
-      -32.5,
-      0.00001,
-      35.99998
+      0,
+      0,
+      36
      ],
      "turn": 1,
      "slide": 0
@@ -1371,7 +2323,35 @@
       0
      ],
      "point": [
-      -32.5,
+      0.00001,
+      0,
+      36
+     ],
+     "turn": 1,
+     "slide": 0
+    },
+    "thermal.ocap": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      36
+     ],
+     "turn": 1,
+     "slide": 0
+    },
+    "thermal.olid": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
       0,
       36
      ],
@@ -1381,7 +2361,7 @@
    }
   },
   {
-   "name": "nvg.ir_slide",
+   "name": "thermal.lrf_slide",
    "kind": "prismatic",
    "range": [
     -30,
@@ -1389,7 +2369,7 @@
    ],
    "start": 0,
    "screws": {
-    "nvg.ir": {
+    "thermal.lrf": {
      "axis": [
       0,
       -1,
@@ -1403,7 +2383,21 @@
      "turn": 0,
      "slide": -1
     },
-    "nvg.led": {
+    "thermal.lrf_unit": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": -1
+    },
+    "thermal.lrf_cap": {
      "axis": [
       0,
       -1,
@@ -1441,15 +2435,29 @@
      ],
      "turn": 0,
      "slide": 1
+    },
+    "thermal.lid": {
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
     }
    }
   },
   {
-   "name": "nvg.eye_cap_on",
+   "name": "nvg.cap_off",
    "kind": "prismatic",
    "range": [
     0,
-    40
+    25
    ],
    "start": 0,
    "screws": {
@@ -1466,37 +2474,196 @@
      ],
      "turn": 0,
      "slide": 1
+    },
+    "nvg.lid_eye": {
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    }
+   }
+  },
+  {
+   "name": "thermal.eye_flip",
+   "kind": "revolute",
+   "range": [
+    0,
+    120
+   ],
+   "start": 0,
+   "screws": {
+    "thermal.lid": {
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "point": [
+      -0.00001,
+      96.1,
+      65.6
+     ],
+     "turn": 1,
+     "slide": 0
+    }
+   }
+  },
+  {
+   "name": "thermal.obj_flip",
+   "kind": "revolute",
+   "range": [
+    0,
+    120
+   ],
+   "start": 0,
+   "screws": {
+    "thermal.olid": {
+     "axis": [
+      -1,
+      0,
+      0
+     ],
+     "point": [
+      -0.00001,
+      -106.2,
+      63.5
+     ],
+     "turn": 1,
+     "slide": 0
+    }
+   }
+  },
+  {
+   "name": "nvg.bezel_off",
+   "kind": "prismatic",
+   "range": [
+    0,
+    20
+   ],
+   "start": 0,
+   "screws": {
+    "nvg.bezel": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    }
+   }
+  },
+  {
+   "name": "nvg.lens_flip_open",
+   "kind": "revolute",
+   "range": [
+    -115,
+    0
+   ],
+   "start": 0,
+   "screws": {
+    "nvg.lens_flip": {
+     "axis": [
+      -1,
+      0,
+      0
+     ],
+     "point": [
+      0.00004,
+      -105.00001,
+      55.00005
+     ],
+     "turn": -1,
+     "slide": 0
+    }
+   }
+  },
+  {
+   "name": "nvg.eye_flip",
+   "kind": "revolute",
+   "range": [
+    0,
+    120
+   ],
+   "start": 0,
+   "screws": {
+    "nvg.lid_eye": {
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "point": [
+      -0.00001,
+      96.1,
+      65.6
+     ],
+     "turn": 1,
+     "slide": 0
     }
    }
   }
  ],
  "build": {
   "title": "Build it",
-  "about": "Bygg begge enhetene, skriv ut fusjonsbroen og sett opp bildefusjonen",
+  "about": "Bygg én modul av gangen: kjerne, poder, clip-ons og broen",
   "before": [
    {
-    "title": "Dette koster hele systemet (med 25 % mva)",
-    "note": "Termisk enhet ca. 4 100 kr (AeroMini 256 USB 9 mm ca. 2 400, Edmund #66-008 ca. 470, Nitecore NL1834 ca. 250, Pi Zero 2 W ca. 250, Adafruit 4313 ca. 230, Pololu U3V40F5 ca. 135, Keystone 1042P ca. 70, TP4056 ca. 30, bryter/innsatser/skruer ca. 50, småtteri ca. 230).\nNVG-enhet ca. 2 300 kr (Waveshare IMX462 IR-CUT (A) ca. 510, kamerakabel ca. 40, Waveshare IR LED Board (B) ca. 60, Pi Zero 2 W ca. 250, Adafruit 4313 ca. 230, Edmund #66-008 ca. 470, Nitecore NL1834 ca. 250, Keystone 1042P ca. 70, TP4056 ca. 40, Pololu U3V40F5 ca. 135, småtteri ca. 245).\nFusjonsbro: to 1/4\"-20 tommelskruer ca. 90, 1/4\"-20 innsats ca. 25, valgfri vinklet USB-C-kabel ca. 80. Ca. 195 kr.\nTotalt ca. 6 600 kr. Sparevariant (generisk linse og ST7789-skjerm i begge) ca. 5 400 kr. Alt printet er gratis, og programvaren er gratis."
+    "title": "Pris per modul, inkl. 25 % mva",
+    "note": "Bygg én modul av gangen. Hver virker alene før du bygger neste, og alt printet (PLA/TPU) er gratis. Omtrentlige priser levert i Norge:\nKjerne (kropp, Pi Zero 2 W, skjerm, okular, batteri, lader): ca. 1 700 kr, sparevariant ca. 1 100 kr.\nTermisk pod (AeroMini 256, 9 mm linse, OTG-kabel): ca. 2 450 kr.\nNVG-pod (IMX462 IR-CUT + kamerakabel): ca. 550 kr.\nIR clip-on: ca. 225 kr med én stjerne (850 eller 940 nm), ca. 300 kr med begge.\nAvstandsmåler clip-on (Class 1, 905 nm): ca. 2 350–2 450 kr.\nBro (bolt, mutter, skiver, O-ringer, lenkekabel): ca. 100 kr.\nMålet er rimelige moduler som virker ut til et par hundre meter: varme dyr ses på 200–300 m med termisk, lavlys med IR rekker ca. 50–100 m."
    },
    {
-    "title": "Bygg og test hver enhet alene først",
-    "note": "Broen endrer ingenting inni enhetene. Få begge til å virke hver for seg før du kobler dem sammen."
+    "title": "Kombinasjoner og hva de koster",
+    "note": "Termisk enhet (kjerne + termisk pod): ca. 4 150 kr.\nNVG-enhet (kjerne + NVG-pod): ca. 2 250 kr, med IR ca. 2 475–2 550 kr.\nÉn kjerne med begge podene (bytt pod etter behov): ca. 4 700 kr.\n2× NVG som stereokikkert: ca. 4 600 kr.\n2× termisk som stereokikkert: ca. 8 400 kr.\nFusjon, termisk + NVG på broen: ca. 6 500 kr, med avstandsmåler ca. 8 900 kr.\nAlle kombinasjonene bruker samme bro og samme lenkekabel. Hver enhet virker fortsatt alene når du tar den av."
    },
    {
-    "title": "Sjekk pinnene mot hullene",
-    "note": "Print en testbit av broen først. Pinnene (5,0 mm) skal gli inn i hullene (5,3 mm) uten slark. Er de for løse, øk «Key pin diameter» med 0,1 mm og print på nytt."
+    "title": "Én kjerne, to poder",
+    "note": "Kjernen er én modul: termisk og NVG-poden vris på samme kropp. Øyemusling, okularlokk, knapphetter og gripebånd er helt like. Kroppen og bunnplaten er tegnet litt ulikt i de to enhetene i dag: den termiske har 3 knapper og USB-C litt høyere, NVG-kroppen har 4 knapper, et ekstra hull for IR-ledningen og skruehull for skjermen. Bygger du bare én kjerne, bruk NVG-varianten av kroppen og bunnplaten: den har plass til alt. Programvaren velger pod selv."
    },
    {
-    "title": "Slik blir bildene slått sammen",
-    "note": "Den termiske Pi-en sender 256x192-bildene over direkte wifi til NVG-Pi-en, fordi USB-porten er opptatt av den termiske kjernen. NVG-Pi-en legger varmeflekkene oppå lavlysbildet og sender det samlede bildet tilbake, så begge øynene ser det samme.\nAvstanden mellom linsene (ca. 65 mm) gir parallakse: kalibrert på 75 m er feilen under 1 termisk piksel fra ca. 40 m, og ca. 2 piksler på 20 m. Wifi gir litt forsinkelse, rundt 0,1 s."
+    "title": "Mål delene når de kommer",
+    "note": "Poden er tegnet for et kamerakort på 38 x 38 mm med linse på 14 mm, IR-modulen for en 20 mm stjerne, 20 mm optikk, 17 mm driver og en rund kjøleribbe på 20 x 10 mm, og skjermrammen for Adafruit 4313 (35,8 x 35,8 mm). Avviker målene dine, må lommene endres før du printer."
    },
    {
-    "title": "Ikke se inn i IR-lampen",
-    "note": "850 nm-lyset er nesten usynlig, men sterkt på kort hold. Ikke rett det mot noens øyne."
+    "title": "Mål delene til NVG-poden og IR-lyset",
+    "note": "Poden er tegnet for et kamerakort på 38 x 38 mm med linse på 14 mm, IR-modulen for en 20 mm stjerne, 20 mm optikk, 17 mm driver og en rund kjøleribbe på 20 x 10 mm, og skjermrammen for Adafruit 4313 (35,8 x 35,8 mm). Avviker målene dine, må lommene endres før du printer."
+   },
+   {
+    "title": "Lad aldri en kald celle",
+    "note": "Laderen får en temperaturføler, så den skal stanse lading under ca. 2 °C og over ca. 40 °C. Kommer du inn fra kulda, la enheten ligge en time i romtemperatur før du lader. Lad med av/på-bryteren AV, fordi TP4056-kortet ikke kan lade og drive Pi-en samtidig."
+   },
+   {
+    "title": "Avstandsmåleren: bare Class 1, se aldri inn i den",
+    "note": "Kjøp bare en modul merket IEC 60825-1 Class 1. Se aldri inn i senderen, heller ikke for å sjekke om den virker, og ikke sikt på folk eller dyr på kort hold. Målene på modulen (ca. 44 x 44 x 26 mm, linser 10 og 22 mm) er typiske, ikke fra databladet: mål din modul og juster lommen og vinduene i huset før du printer. Mot et rådyr-stort mål (ca. 0,6 m) rekker en slik modul i praksis bare noen hundre meter, selv om den er oppgitt til 1 000 m. Med live-avstand måler modulen kontinuerlig så lenge den sitter på. Det trekker typisk 0,3–0,8 W ekstra (sjekk databladet): batteritiden går ned fra ca. 5–6 timer til ca. 4 timer."
+   },
+   {
+    "title": "IR-lyset: ikke se inn i det, og det synes",
+    "note": "Ikke se rett inn i IR-modulen når den er på, og ikke rett den mot andres øyne. 850 nm gløder svakt mørkerødt og ses av folk på nært hold. Både 850 og 940 nm lyser som en lykt for alle med nattoptikk eller viltkamera. 940 nm er usynlig for øyet, men rekker kortere. Bruk IR bare når du trenger det. PLA mykner ved ca. 55 °C: kjør lampen i korte økter (programvaren slår den av etter 2 minutter) og hold ventilene åpne."
+   },
+   {
+    "title": "Hjelmfestet: sjekk mot ditt feste",
+    "note": "Svalehalen oppå broen er laget for å passe J-armer og hjelmfester av PVS-14-typen, bare for observasjon på hode eller hjelm. Målene er omtrentlige: prøv den mot festet ditt før du stoler på den, og fil eller print på nytt hvis den er trang eller slakk.\nHele paret med clip-ons veier ca. 0,7 kg printet med vanlige innstillinger, mye mer enn en vanlig monokular (ca. 0,35 kg). Bruk motvekt bak på hjelmen, og kjør bare korte økter."
+   },
+   {
+    "title": "Minste øyeavstand er ca. 62 mm",
+    "note": "Hengselet stiller øyeavstanden fra ca. 62 til 74 mm. Kroppene er 56 mm brede, så de møtes før det går smalere. Har du øyeavstand under ca. 62 mm, bruk én enhet om gangen inntil kjernen blir smalere."
    },
    {
     "title": "Ikke bestem skudd ut fra termisk bilde alene",
-    "note": "Varmebildet skiller dårlig mellom dyr, hund og menneske på avstand. Sjekk også hvilke regler som gjelder for nattoptikk der du er."
+    "note": "Varmebildet skiller dårlig mellom dyr, hund og menneske på avstand. Systemet er laget for håndholdt bruk, stativ og hodefeste, ikke for våpen. Sjekk hvilke regler som gjelder for nattoptikk der du er, og få noen med erfaring til å se over batterikoblingene før første bruk."
    }
   ],
   "making": [
@@ -1506,7 +2673,7 @@
     ],
     "steps": [
      {
-      "title": "Termisk: Skriv ut kroppen i PLA",
+      "title": "Modul 1: skriv ut kroppen i PLA",
       "note": "Med den åpne undersiden ned mot platen. Støtte bare under USB-hullet, bryterspalten og skinnen på toppen. 3 vegger gir sterke skruestolper.",
       "by": "print",
       "from": "+z"
@@ -1516,16 +2683,16 @@
    {
     "bodies": [
      "thermal.base",
-     "thermal.pod",
      "thermal.eyepiece",
      "thermal.ring",
      "thermal.cap",
+     "thermal.lid",
      "thermal.keeper"
     ],
     "steps": [
      {
-      "title": "Termisk: Skriv ut de andre stive delene i PLA",
-      "note": "Bunnplate, termisk pod, okular, linsering, solhette, celleholder-bøyle. Ingen av dem trenger støtte, unntatt bøylen, som printes med buene opp.",
+      "title": "Modul 1: skriv ut kjernens stive deler",
+      "note": "Bunnplate, okular, linsering, okularlokk med ring og celleholder-bøyle i PLA. Lokket flatt på platen, ringen med flensen ned. Bøylen med buene opp; de andre uten støtte.",
       "by": "print"
      }
     ]
@@ -1538,8 +2705,35 @@
     ],
     "steps": [
      {
-      "title": "Termisk: Skriv ut de myke delene i TPU",
-      "note": "Knapphetter, gripebånd og øyemusling. Sakte, ca. 20 mm/s.",
+      "title": "Modul 1: skriv ut de myke delene i TPU",
+      "note": "Knapphetter, gripebånd og øyemusling i TPU, sakte (ca. 20 mm/s), uten støtte.",
+      "by": "print"
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "thermal.pod",
+     "thermal.ocap",
+     "thermal.olid"
+    ],
+    "steps": [
+     {
+      "title": "Modul 2: skriv ut termisk pod og lokk",
+      "note": "Poden med kragen ned, hylsen med frontflaten ned, lokket flatt. PLA, ingen støtte.",
+      "by": "print"
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "thermal.lrf",
+     "thermal.lrf_cap"
+    ],
+    "steps": [
+     {
+      "title": "Modul 3: skriv ut avstandsmåler-huset",
+      "note": "Med skinnen ned; vinduene trenger ikke støtte. Mål modulen først (se «Før du begynner»).",
       "by": "print"
      }
     ]
@@ -1550,7 +2744,7 @@
     ],
     "steps": [
      {
-      "title": "NVG: Skriv ut kroppen i PLA",
+      "title": "NVG-kjerne: skriv ut kroppen i PLA",
       "note": "Med den åpne undersiden ned mot platen. Støtte bare under USB-hullet og skinnen på toppen. 3 vegger og 20 % fyll.",
       "by": "print",
       "from": "+z"
@@ -1559,14 +2753,15 @@
    },
    {
     "bodies": [
-     "nvg.pod",
-     "nvg.cap",
-     "nvg.ir"
+     "nvg.base",
+     "nvg.eyepiece",
+     "nvg.cap_eye",
+     "nvg.lid_eye"
     ],
     "steps": [
      {
-      "title": "NVG: Skriv ut pod, frontdeksel og IR-hus",
-      "note": "I PLA. Poden med kragen opp, dekselet med frontplaten ned, IR-huset stående på bakenden.",
+      "title": "NVG-kjerne: skriv ut bunnplate, okular og okulardeksel",
+      "note": "I PLA. Okularet stående, ringen og lokket flatt.",
       "by": "print"
      }
     ]
@@ -1579,7 +2774,7 @@
     ],
     "steps": [
      {
-      "title": "NVG: Skriv ut de myke delene i TPU",
+      "title": "NVG-kjerne: skriv ut de myke delene i TPU",
       "note": "Knapphetter, gripebånd og øyemusling. Sakte, ca. 20 mm/s.",
       "by": "print"
      }
@@ -1587,27 +2782,41 @@
    },
    {
     "bodies": [
-     "bridge"
+     "nvg.pod",
+     "nvg.cap",
+     "nvg.lens_flip"
     ],
     "steps": [
      {
-      "title": "Skriv ut fusjonsbroen i PLA",
-      "note": "Med platen ned. 4 vegger og 40 % fyll, så finnen og pinnene blir stive. Støtte bare under USB-vinduet.",
-      "by": "print",
-      "from": "+z"
+      "title": "NVG-pod: skriv ut pod, frontdeksel og linsedeksel",
+      "note": "I PLA. Poden med kragen opp, frontdekselet med frontplaten ned og støtte under hengselørene, linsedekselet flatt.",
+      "by": "print"
      }
     ]
    },
    {
     "bodies": [
-     "nvg.base",
-     "nvg.eyepiece",
-     "nvg.cap_eye"
+     "nvg.ir",
+     "nvg.bezel",
+     "nvg.ir_button"
     ],
     "steps": [
      {
-      "title": "3D-print delene",
-      "note": "3 ulike deler. Materialet står under Deler.",
+      "title": "IR clip-on: skriv ut hus, ring og knappehette",
+      "note": "I PLA, eller PETG hvis du har det (tåler mer varme). Huset stående på bakenden.",
+      "by": "print"
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "hinge_l",
+     "hinge_r"
+    ],
+    "steps": [
+     {
+      "title": "Bro: skriv ut de to hengselarmene",
+      "note": "PLA, 4 vegger og 40 % fyll. Venstre arm med svalehalen opp og støtte under knokene, høyre arm liggende på siden med pinnene opp. Pinnene printes liggende langs platen, så de blir sterkest.",
       "by": "print"
      }
     ]
@@ -1615,7 +2824,7 @@
   ],
   "steps": [
    {
-    "title": "Termisk: Lim inn cellholderen",
+    "title": "Modul 1 kjerne: lim inn cellholderen",
     "note": "Keystone 1042P skal ligge inne i den lave kanten på bunnplaten, pluss-enden bakover. Lim med CA-lim eller limpistol.",
     "moves": [
      {
@@ -1631,7 +2840,7 @@
     ]
    },
    {
-    "title": "Termisk: Lim inn boosten",
+    "title": "Termisk: lim inn boosten",
     "note": "Pololu U3V40F5 legges på platen bak stativinnsatsen, med VIN og GND mot cellen.",
     "moves": [
      {
@@ -1647,7 +2856,7 @@
     ]
    },
    {
-    "title": "Termisk: Lim av/på-bryteren i bunnplaten",
+    "title": "Termisk: lim av/på-bryteren i bunnplaten",
     "note": "SS12D00 legges opp ned på bunnplaten med spaken ned gjennom spalten, så den sitter beskyttet på undersiden. Lim med en dråpe varmlim. Den kobles i pluss-ledningen fra cellen til boostens VIN, før boosten, fordi boosten slipper strøm gjennom når den er av.",
     "moves": [
      {
@@ -1663,7 +2872,7 @@
     ]
    },
    {
-    "title": "Termisk: Bygg om laderen til temperaturstyring",
+    "title": "Termisk: bygg om laderen til temperaturstyring",
     "note": "På TP4056-kortet er TEMP (pinne 1 på brikken) koblet til GND. Kutt den forbindelsen, lodd 6,8 kΩ fra TEMP til VIN (5 V fra USB) og NTC-en fra TEMP til GND med 10 cm ledning. Mål med multimeter: rundt 3 V på TEMP ved romtemperatur med 5 V inn.",
     "show": [
      "thermal.charger"
@@ -1671,7 +2880,7 @@
     "moves": []
    },
    {
-    "title": "Termisk: Lim laderen på hylla",
+    "title": "Termisk: lim laderen på hylla",
     "note": "USB-C-kontakten skal peke mot høyre side, rett bak hullet i kroppen.",
     "moves": [
      {
@@ -1687,7 +2896,7 @@
     ]
    },
    {
-    "title": "Termisk: Smelt inn stativinnsatsen",
+    "title": "Termisk: smelt inn stativinnsatsen",
     "note": "Trykk den ned i hullet med loddebolten på ca. 220 °C til den er i flukt.",
     "moves": [
      {
@@ -1703,7 +2912,7 @@
     ]
    },
    {
-    "title": "Termisk: Legg cellen i holderen",
+    "title": "Termisk: legg cellen i holderen",
     "note": "Pluss mot pluss-merket. Tape NTC-føleren til cellens side med Kaptontape. Lodd aldri på selve cellen.",
     "moves": [
      {
@@ -1718,7 +2927,7 @@
     ]
    },
    {
-    "title": "Termisk: Sett bøylen over cellen",
+    "title": "Termisk: sett bøylen over cellen",
     "note": "Bøylens føtter står på holderkanten. Den skal så vidt trykke på cellen. Lim føttene til kanten.",
     "moves": [
      {
@@ -1734,7 +2943,7 @@
     ]
    },
    {
-    "title": "Termisk: Legg kroppen opp ned",
+    "title": "Termisk: legg kroppen opp ned",
     "note": "Undersiden er åpen. Alt det indre monteres herfra.",
     "moves": [
      {
@@ -1746,7 +2955,7 @@
     ]
    },
    {
-    "title": "Termisk: Sett knapphettene inn fra innsiden",
+    "title": "Termisk: sett knapphettene inn fra innsiden",
     "note": "Klem flensen litt og vipp hver hette inn i hullet.",
     "moves": [
      {
@@ -1763,7 +2972,7 @@
     ]
    },
    {
-    "title": "Termisk: Lodd og lim inn bryterkortet",
+    "title": "Termisk: lodd og lim inn bryterkortet",
     "note": "Lodd tre 6 x 6 mm brytere på hullkort under hettene (to foran, én bak). Den ene siden til GND, den andre til GPIO 5, 6 og 13. Lim kortene mot toppveggen mens du holder hettene inne.",
     "show": [
      "thermal.body",
@@ -1774,7 +2983,7 @@
     "moves": []
    },
    {
-    "title": "Termisk: Lodd ledninger til skjermen",
+    "title": "Termisk: lodd ledninger til skjermen",
     "note": "Ca. 8 cm. Adafruit 4313: VIN til 3,3 V (pinne 1), GND til pinne 6, SCK til GPIO 11 (pinne 23), MOSI/SI til GPIO 10 (pinne 19), RST til GPIO 27 (pinne 13), D/C til GPIO 25 (pinne 22), TCS til GPIO 8 (pinne 24) og Lite til GPIO 18 (pinne 12).",
     "show": [
      "thermal.display"
@@ -1782,7 +2991,7 @@
     "moves": []
    },
    {
-    "title": "Termisk: Sett skjermen i rammen",
+    "title": "Termisk: sett skjermen i rammen",
     "note": "Glasset mot okularet. Fest med en dråpe lim i hvert hjørne.",
     "moves": [
      {
@@ -1798,7 +3007,7 @@
     ]
    },
    {
-    "title": "Termisk: Lodd strømmen til Pi-en",
+    "title": "Termisk: lodd strømmen til Pi-en",
     "note": "Boostens VOUT til pinne 2 (5 V) og GND til pinne 6. Cellen B+ og B− til laderens B+ og B−, og laderens OUT+ gjennom bryteren til boostens VIN. Bruk 22 AWG her.",
     "show": [
      "thermal.pi_board",
@@ -1808,7 +3017,7 @@
     "moves": []
    },
    {
-    "title": "Termisk: Tape og fest Pi-en",
+    "title": "Termisk: tape og fest Pi-en",
     "note": "Kaptontape på hele undersiden av Pi-en, så lodding ikke kan gnage mot cellen. Fest den med skumteip mot taket, komponentsiden ned.",
     "moves": [
      {
@@ -1823,7 +3032,7 @@
     ]
    },
    {
-    "title": "Termisk: Skru bunnplaten på",
+    "title": "Termisk: skru bunnplaten på",
     "note": "Sjekk at ingen ledning kommer i klem. Skruene skjærer egne gjenger, så ikke stram for hardt.",
     "moves": [
      {
@@ -1851,7 +3060,7 @@
     ]
    },
    {
-    "title": "Termisk: Snu enheten riktig vei",
+    "title": "Termisk: snu enheten riktig vei",
     "moves": [
      {
       "up": "+z",
@@ -1862,38 +3071,7 @@
     ]
    },
    {
-    "title": "Termisk: Sett den termiske kjernen i poden",
-    "note": "Kjernen går inn bakfra, med linsen frem. Før USB-kabelen ut bak i poden. Fest med en dråpe lim.",
-    "moves": [
-     {
-      "from": "+y",
-      "glue": true,
-      "add": [
-       "thermal.core"
-      ],
-      "on": [
-       "thermal.pod"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Termisk: Vri poden på kroppen",
-    "note": "Plugg OTG-kabelen i Pi-ens USB-port gjennom hullet foran. Sett poden inn med 60° vridning, og vri til den låser.",
-    "moves": [
-     {
-      "from": "-y",
-      "add": [
-       "thermal.pod"
-      ],
-      "on": [
-       "thermal.body"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Termisk: Sett linsen i okularet",
+    "title": "Termisk: sett linsen i okularet",
     "note": "Den mest buede siden mot øyet.",
     "moves": [
      {
@@ -1908,7 +3086,7 @@
     ]
    },
    {
-    "title": "Termisk: Press inn linseringen",
+    "title": "Termisk: press inn linseringen",
     "note": "Den holder linsen rett i setet.",
     "moves": [
      {
@@ -1924,7 +3102,7 @@
     ]
    },
    {
-    "title": "Termisk: Skyv okularet inn bak",
+    "title": "Termisk: skyv okularet inn bak",
     "moves": [
      {
       "from": "+y",
@@ -1938,7 +3116,7 @@
     ]
    },
    {
-    "title": "Termisk: Tre øyemuslingen på",
+    "title": "Termisk: tre øyemuslingen på",
     "moves": [
      {
       "from": "+y",
@@ -1953,11 +3131,22 @@
     ]
    },
    {
-    "title": "Termisk: Klikk på solhetta",
-    "note": "Ha den på når enheten ikke er i bruk. Linsen samler sollys på skjermen og kan brenne den.",
+    "title": "Termisk: klikk på okularlokket",
+    "note": "Skyv en 22 mm lang bit 1,75 mm filament gjennom hengselet som pinne, med lokket mellom de to ørene på ringen. Klikk så ringen over flensen på øyemuslingen, hengselet opp. Lokket skal stå åpent av seg selv og lukkes over okularet når enheten ikke er i bruk: solen kan brenne skjermen gjennom linsen.",
     "moves": [
      {
+      "from": "+x",
+      "by": "press",
+      "add": [
+       "thermal.lid"
+      ],
+      "on": [
+       "thermal.cap"
+      ]
+     },
+     {
       "from": "+y",
+      "by": "press",
       "add": [
        "thermal.cap"
       ],
@@ -1968,7 +3157,7 @@
     ]
    },
    {
-    "title": "Termisk: Tre gripebåndet over kroppen",
+    "title": "Termisk: tre gripebåndet over kroppen",
     "moves": [
      {
       "from": "+y",
@@ -1982,8 +3171,86 @@
     ]
    },
    {
-    "title": "Termisk: Installer programvaren",
-    "note": "Raspberry Pi OS Lite (64-bit) med Raspberry Pi Imager, slå på SSH og wifi der. Slå på SPI med raspi-config. Installer python3-opencv, python3-gpiozero og luma.lcd (ST7789). Et Python-skript leser /dev/video0, skalerer 256x192 til 240x240, legger på palett og viser bildet. GPIO 5, 6 og 13 bytter palett, zoom og lysstyrke. Start skriptet med systemd. Slå alltid av med «sudo poweroff» før bryteren.",
+    "title": "Termisk: installer kjernens programvare",
+    "note": "Raspberry Pi OS Lite (64-bit) med Raspberry Pi Imager; slå på SSH og wifi der.\nSlå på SPI med raspi-config. Installer python3-gpiozero og luma.lcd (ST7789).\nKjør testskriptet: skjermen skal vise batterispenning og et testbilde, knappene på GPIO 5, 6 og 13 skal svare.\nStart skriptet med systemd. Slå alltid av med «sudo poweroff» før bryteren.",
+    "show": [
+     "thermal.body",
+     "thermal.eyepiece"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Termisk: kjernen er ferdig: test den",
+    "note": "Slå på, se gjennom okularet og still skarpheten på testbildet med fokusringen.\nKjernen er lik for termisk og NVG: neste modul kan være en termisk pod (her) eller en NVG-pod (egen guide), og du kan bytte senere.",
+    "show": [
+     "thermal.body",
+     "thermal.eyepiece",
+     "thermal.eyecup",
+     "thermal.cap",
+     "thermal.lid"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Modul 2 termisk: kjernen i poden",
+    "note": "Kjernen går inn bakfra, med linsen frem. Før USB-kabelen ut bak i poden. Fest med en dråpe lim.",
+    "moves": [
+     {
+      "from": "+y",
+      "glue": true,
+      "add": [
+       "thermal.core"
+      ],
+      "on": [
+       "thermal.pod"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Termisk: vri poden på kroppen",
+    "note": "Plugg OTG-kabelen i Pi-ens USB-port gjennom hullet foran. Sett poden inn med 60° vridning, og vri til den låser.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "thermal.pod"
+      ],
+      "on": [
+       "thermal.body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Termisk: sett på objektivlokket",
+    "note": "Skyv en 22 mm bit 1,75 mm filament gjennom hengselet med lokket mellom ørene.\nPress hylsen over den fremre kanten på poden, hengselet opp. Lukk lokket på dagtid: direkte sol kan skade den termiske sensoren.",
+    "moves": [
+     {
+      "from": "+x",
+      "by": "press",
+      "add": [
+       "thermal.olid"
+      ],
+      "on": [
+       "thermal.ocap"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "press",
+      "add": [
+       "thermal.ocap"
+      ],
+      "on": [
+       "thermal.pod"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Termisk: installer programvaren for termisk",
+    "note": "Installer python3-opencv. Skriptet leser /dev/video0 (UVC), skalerer 256x192 til 240x240, legger på palett og viser bildet.\nGPIO 5, 6 og 13 bytter palett, zoom og lysstyrke.\nUten pod viser skjermen «ingen modul».",
     "show": [
      "thermal.body",
      "thermal.pod"
@@ -1991,7 +3258,7 @@
     "moves": []
    },
    {
-    "title": "Termisk: Still inn skarpheten",
+    "title": "Termisk: still skarpheten på den termiske",
     "note": "Slå på, se på noe langt unna og skyv okularet til bildet er skarpt for ditt øye.",
     "show": [
      "thermal.body",
@@ -2001,9 +3268,157 @@
     "moves": []
    },
    {
-    "title": "NVG: Legg kroppen opp ned",
-    "note": "Undersiden er åpen. Alt det indre monteres herfra.",
+    "title": "Termisk pod er ferdig",
+    "note": "Åpne objektivlokket og okularlokket, slå på og still skarpheten på noe varmt et stykke unna.\nNå har du en fungerende termisk monokular. Avstandsmåler og bro er tillegg du kan bygge senere.",
+    "show": [
+     "thermal.body",
+     "thermal.pod",
+     "thermal.ocap",
+     "thermal.olid"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Modul 3: avstandsmåleren i huset",
+    "note": "Lodd JST-SH 5-pins kabelen til modulens 5 V, GND, TX og RX.\nLodd den femte lederen (DETECT) til GND inne i huset, så Pi-en merker når clip-on-en sitter på.\nFør kabelen ut gjennom hullet i gulvet og skyv modulen inn bakfra, linsene mot vinduene.\nLodd «mål»-bryteren til en ledig leder og GND, og press bakdekselet inn.",
     "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "thermal.lrf_unit"
+      ],
+      "on": [
+       "thermal.lrf"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "thermal.lrf_cap"
+      ],
+      "on": [
+       "thermal.lrf"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Termisk: klikk avstandsmåleren i skoen",
+    "note": "Skyv skinnen inn i skoen forfra. Kabelen går ned gjennom hullet ved siden av skoen.\nKoble: 5 V til boostens 5 V, GND til GND, modulens TX til GPIO 15 (RXD, pinne 10), RX til GPIO 14 (TXD, pinne 8), DETECT til GPIO 17 (pinne 11), «mål» til GPIO 22 (pinne 15).\nSjekk i databladet at modulen tåler 3,3 V logikk; ellers sett 1 kΩ / 2 kΩ spenningsdeler på modulens TX.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "thermal.lrf"
+      ],
+      "on": [
+       "thermal.body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Termisk: installer programvaren for avstand",
+    "note": "Slå på UART med raspi-config (serial på, konsoll av) og installer python3-serial.\nNår GPIO 17 går lav (clip-on satt på) starter skriptet kontinuerlig måling (2–5 Hz; LR1000E2 klarer 3–10 Hz) og viser avstanden live nederst i bildet, med et lite målepunkt midt i bildet der laseren peker.\nNår clip-on-en tas av, stopper målingen. «Mål» (GPIO 22): kort trykk fryser siste verdi, nytt trykk går tilbake til live. Uten svar i 1 s vises «– – m».",
+    "show": [
+     "thermal.lrf",
+     "thermal.body"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Termisk: avstandsmåleren er ferdig",
+    "note": "Sikt på noe med kjent avstand og sjekk at tallet stemmer innen et par meter.\nKontinuerlig måling trekker typisk 0,3–0,8 W ekstra: ta av clip-on-en når du ikke trenger den.",
+    "show": [
+     "thermal.lrf",
+     "thermal.body"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Bro: tre O-ringene på pinnene",
+    "note": "Én O-ring i sporet på hver av de fire pinnene. De skal holde enhetene på plass uten verktøy.",
+    "show": [
+     "hinge_l",
+     "hinge_r"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Bro: skyv venstre arm på den termiske",
+    "note": "Pinnene går inn i de to hullene i siden. Skyv til salen ligger på toppen bak gripebåndet.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "hinge_l"
+      ],
+      "on": [
+       "thermal.body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Bro: press mutteren inn foran",
+    "note": "Den lange messingmutteren går inn i sekskantlommen foran på hengselet. Den er også stativfestet foran. Trykk den inn med en skrustikke eller en drill-chuck, ikke hammer.",
+    "moves": [
+     {
+      "from": "-y",
+      "by": "press",
+      "add": [
+       "nut"
+      ],
+      "on": [
+       "hinge_l"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Bro: legg høyre arm mellom knokene",
+    "note": "Legg en bølgeskive på hver side av den midtre knoken og skyv knoken inn mellom de to på venstre arm.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "hinge_r"
+      ],
+      "on": [
+       "hinge_l"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Bro: skru hengselbolten inn bakfra",
+    "note": "Gjennom alle tre knokene og inn i mutteren. Stram til hengselet går stivt, men kan brettes med to hender. Løsner det med tiden, stram litt til.",
+    "moves": [
+     {
+      "from": "+y",
+      "by": "screw",
+      "add": [
+       "bolt"
+      ],
+      "on": [
+       "hinge_l"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "NVG-kjerne: legg kroppen opp ned",
+    "note": "Den andre enheten (her NVG) bygges helt for seg, som den første, og virker alene. Til slutt skyver du pinnene på høyre arm inn i hullene på siden. Her vises den på plass på broen.\nUndersiden er åpen. Alt det indre monteres herfra.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "nvg.body"
+      ],
+      "on": [
+       "hinge_r"
+      ]
+     },
      {
       "up": "-z",
       "on": [
@@ -2013,7 +3428,7 @@
     ]
    },
    {
-    "title": "NVG: Sett knapphettene inn fra innsiden",
+    "title": "NVG-kjerne: sett knapphettene inn fra innsiden",
     "note": "Klem flensen litt sammen og vipp hver hette inn i hullet.",
     "moves": [
      {
@@ -2031,7 +3446,7 @@
     ]
    },
    {
-    "title": "NVG: Lim inn bryterkortet",
+    "title": "NVG-kjerne: lim inn bryterkortet",
     "note": "Fire brytere med 12 mm avstand. Den ene siden av alle til GND, den andre til GPIO 5, 6, 13 og 19 (pinne 29, 31, 33 og 35). Lim kortet mot toppveggen mens du holder hettene inne.",
     "moves": [
      {
@@ -2047,7 +3462,7 @@
     ]
    },
    {
-    "title": "NVG: Lodd ledninger til skjermen",
+    "title": "NVG-kjerne: lodd ledninger til skjermen",
     "note": "Ca. 8 cm. Vin til 3,3 V (pinne 1), GND til pinne 6, SCK til GPIO 11 (pinne 23), SI til GPIO 10 (pinne 19), TCS til GPIO 8 (pinne 24), D/C til GPIO 25 (pinne 22), RST til GPIO 27 (pinne 13), Lite til GPIO 18 (pinne 12).",
     "show": [
      "nvg.display"
@@ -2055,7 +3470,7 @@
     "moves": []
    },
    {
-    "title": "NVG: Skru skjermen fast i rammen",
+    "title": "NVG-kjerne: skru skjermen fast i rammen",
     "note": "Glasset mot okularet. Fire M2.5 x 5 skruer i hjørnene.",
     "moves": [
      {
@@ -2071,15 +3486,15 @@
     ]
    },
    {
-    "title": "NVG: Lodd kamera- og IR-ledningene klare",
-    "note": "Plugg kamerakabelen i Pi-ens CSI-kontakt (kontaktene ned). Til IR-lampen: to 26 AWG-ledninger, ca. 15 cm, gjennom hullet i toppen ved skinnen. Rød til 5 V fra boosten, svart til MOSFET-ens drain. MOSFET-ens source til GND, gate til GPIO 26 (pinne 37) og 10 kΩ til GND.",
+    "title": "NVG-kjerne: lodd Pi-ledningene klare",
+    "note": "Skjerm og knapper til Pi-en som før. Trekk også to par ledninger opp til skinnen på toppen for clip-on-moduler: én 5-leder (5 V, GND, TX/GPIO 14, RX/GPIO 15, DETECT/GPIO 17 med pull-up, knapp/GPIO 22) gjennom det 6 mm store hullet ved skinnen for avstandsmåleren, og fire ledere (5 V, GND, GPIO 26 og GPIO 16) gjennom det lille hullet for IR-modulen. Kamerakabelen kommer i modul 2.",
     "show": [
      "nvg.pi_board"
     ],
     "moves": []
    },
    {
-    "title": "NVG: Fest Pi-en med Kapton under",
+    "title": "NVG-kjerne: fest Pi-en med Kapton under",
     "note": "Kapton-tape på undersiden av Pi-en, så den ikke kortslutter mot cellen. Komponentsiden ned, skumteip mot taket. Ribben fra taket skal stå ved siden av kortet.",
     "moves": [
      {
@@ -2094,7 +3509,7 @@
     ]
    },
    {
-    "title": "NVG: Lim inn laderen bak USB-hullet",
+    "title": "NVG-kjerne: lim inn laderen bak USB-hullet",
     "note": "TP4056-kortet med USB-C-kontakten rett bak hullet på høyre side. Løft TEMP-pinnen fra GND-puten. Lodd 6,8 kΩ fra VCC til TEMP og NTC-en fra TEMP til GND. Da lader den bare mellom ca. 4 og 42 °C.",
     "moves": [
      {
@@ -2110,7 +3525,7 @@
     ]
    },
    {
-    "title": "NVG: Smelt inn stativinnsatsen",
+    "title": "NVG-kjerne: smelt inn stativinnsatsen",
     "note": "Trykk 1/4\"-innsatsen ned i bunnplaten med loddebolten på ca. 220 °C.",
     "moves": [
      {
@@ -2126,7 +3541,7 @@
     ]
    },
    {
-    "title": "NVG: Lim inn holderen, boosten og bryteren",
+    "title": "NVG-kjerne: lim inn holderen, boosten og bryteren",
     "note": "Keystone 1042P i rammen, Pololu U3V40F5 i den lille rammen og SS12D00 i lommen med spaken ned gjennom hullet. Kapton over loddepunktene på holderen.",
     "moves": [
      {
@@ -2162,7 +3577,7 @@
     ]
    },
    {
-    "title": "NVG: Koble strømmen",
+    "title": "NVG-kjerne: koble strømmen",
     "note": "Holderens + og − til B+ og B− på TP4056. OUT+ til bryteren, bryteren til VIN på boosten, OUT− til GND på boosten. Bryteren må sitte før boosten, for den slipper strøm gjennom når den er av. Boostens 5 V til Pi-ens pinne 2, GND til pinne 6. 22 AWG overalt her. Mål 5 V med multimeter før Pi-en kobles til.",
     "show": [
      "nvg.holder",
@@ -2173,7 +3588,7 @@
     "moves": []
    },
    {
-    "title": "NVG: Legg cellen i holderen",
+    "title": "NVG-kjerne: legg cellen i holderen",
     "note": "Nitecore NL1834, beskyttet med knapptopp. Pluss mot merket ende. Teip NTC-en mot cellen.",
     "moves": [
      {
@@ -2188,7 +3603,7 @@
     ]
    },
    {
-    "title": "NVG: Skru bunnplaten på",
+    "title": "NVG-kjerne: skru bunnplaten på",
     "note": "Sjekk at ingen ledning kommer i klem og at ribben trykker cellen ned. Ikke stram skruene for hardt.",
     "moves": [
      {
@@ -2216,7 +3631,7 @@
     ]
    },
    {
-    "title": "NVG: Snu enheten riktig vei",
+    "title": "NVG-kjerne: snu enheten riktig vei",
     "moves": [
      {
       "up": "+z",
@@ -2227,7 +3642,100 @@
     ]
    },
    {
-    "title": "NVG: Sett kameraet i poden",
+    "title": "NVG-kjerne: sett linsen i okularet",
+    "note": "Den flateste siden mot skjermen.",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "nvg.lens"
+      ],
+      "on": [
+       "nvg.eyepiece"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "NVG-kjerne: skyv okularet inn bak",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "nvg.eyepiece"
+      ],
+      "on": [
+       "nvg.body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "NVG-kjerne: tre øyemuslingen på",
+    "note": "Den holder også linsen i setet.",
+    "moves": [
+     {
+      "from": "+y",
+      "by": "press",
+      "add": [
+       "nvg.eyecup"
+      ],
+      "on": [
+       "nvg.eyepiece"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "NVG-kjerne: hengsle på okulardekselet",
+    "note": "Trykk ringen over øyemuslingen så leppen smetter bak kanten, sett lokket med knoken mellom ringens to ører, og stikk et 1,75 mm filamentstykke gjennom. Smelt endene litt med loddebolten. Lokket vippes opp når du ser, og ned når du legger enheten fra deg, for sollys gjennom okularet kan brenne skjermen. Samme deksel som på den termiske enheten.",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "nvg.cap_eye"
+      ],
+      "on": [
+       "nvg.eyecup"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "nvg.lid_eye"
+      ],
+      "on": [
+       "nvg.cap_eye"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "NVG-kjerne: tre gripebåndet over kroppen",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "nvg.band"
+      ],
+      "on": [
+       "nvg.body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "NVG-kjerne: installer programvaren",
+    "note": "Skriv Raspberry Pi OS Lite (64-bit, Bookworm) til kortet med Raspberry Pi Imager, med SSH og wifi på. I /boot/firmware/config.txt: dtparam=spi=on og enable_uart=1. Installer python3-gpiozero, python3-serial og adafruit-circuitpython-rgb-display. Et lite Python-skript viser bildet fra den poden som sitter på, og legger inn batteri, IR-status og avstand (hvis avstandsmåleren er koblet til) i bildet. Dette er ikke testet på denne maskinvaren ennå.",
+    "moves": []
+   },
+   {
+    "title": "NVG-kjerne: lad og test",
+    "note": "Lad med bryteren AV (TP4056-kortet deler ikke strømmen med lasten), og la enheten bli romtemperert først etter kulde. Slå på: skjermen skal vise en testside. Kjernen er nå ferdig og tar hvilken som helst pod.",
+    "moves": []
+   },
+   {
+    "title": "NVG-pod: sett kameraet i poden",
     "note": "Før kamerakabelen gjennom sporet bak i poden og inn i kroppen. La den ha nok slakk til at poden kan vris 60°. Kamerakortet skyves inn forfra med linsen frem.",
     "moves": [
      {
@@ -2242,7 +3750,7 @@
     ]
    },
    {
-    "title": "NVG: Skru frontdekselet på",
+    "title": "NVG-pod: skru frontdekselet på",
     "note": "Rammen på innsiden klemmer kamerakortet mot bunnen av lommen. To M2.5 x 8 skruer.",
     "moves": [
      {
@@ -2268,7 +3776,22 @@
     ]
    },
    {
-    "title": "NVG: Vri poden på kroppen",
+    "title": "NVG-pod: hengsle på linsedekselet",
+    "note": "Sett knoken mellom de to ørene over linsehetten og stikk et 1,75 mm filamentstykke gjennom. Dekselet holdes lukket av ringen som går inn i linsehetten. Hold det lukket om dagen, for direkte sol skader lavlyssensoren.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "nvg.lens_flip"
+      ],
+      "on": [
+       "nvg.cap"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "NVG-pod: vri poden på kroppen",
     "note": "Sett den inn med 60° vridning, og vri til den låser.",
     "moves": [
      {
@@ -2283,12 +3806,45 @@
     ]
    },
    {
-    "title": "NVG: Sett LED-kortet i IR-huset",
-    "note": "Waveshare Infrared LED Board (B) i lommen foran, lyssensoren ut. Lodd ledningene fra kroppen til 5 V og GND på kortet. Fest med en ring lim ytterst på kanten, ikke over LED-en.",
+    "title": "NVG-pod: slå på kameraet og test",
+    "note": "Plugg kamerakabelen i Pi-ens CSI-kontakt (kontaktene ned) før poden vris på. I config.txt: camera_auto_detect=0 og dtoverlay=imx462. Sjekk med rpicam-hello --list-cameras og installer python3-picamera2. Vipp opp linsedekselet: NVG-enheten virker nå uten IR.",
+    "moves": []
+   },
+   {
+    "title": "IR clip-on: lodd LED-ene på stjernene",
+    "note": "Lodd SFH 4715AS (850 nm) på én 20 mm stjerne og eventuelt SFH 4725AS (940 nm) på en annen, med varmluft eller kokeplate. Pass på polariteten (se databladet). Kan du ikke reflow, kan en elektronikkbutikk eller en venn med varmluftstasjon gjøre det.",
+    "moves": []
+   },
+   {
+    "title": "IR clip-on: sett inn driveren",
+    "note": "Lodd ledningene fra kroppen til driverens inngang (5 V via MOSFET-en til GPIO 26) og to korte ledninger til stjernen. Skyv driveren inn i den runde lommen bak.",
     "moves": [
      {
       "from": "-y",
-      "glue": true,
+      "add": [
+       "nvg.driver"
+      ],
+      "on": [
+       "nvg.ir"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "IR clip-on: lim kjøleribben på stjernen",
+    "note": "Termisk lim eller termisk tape mellom stjernens bakside og ribben. Lodd driverledningene til stjernen. Skyv ribben inn i lommen, med finnene opp mot ventilene.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "nvg.heatsink"
+      ],
+      "on": [
+       "nvg.ir"
+      ]
+     },
+     {
+      "from": "-y",
       "add": [
        "nvg.led"
       ],
@@ -2299,8 +3855,47 @@
     ]
    },
    {
-    "title": "NVG: Skyv IR-huset inn i skinnen",
-    "note": "Inn forfra. Ventilene oppå skal være åpne, for LED-en blir varm.",
+    "title": "IR clip-on: legg i optikken og trykk på ringen",
+    "note": "Carclo-optikken med den flate siden ut, så ringen foran. Ringen trekkes av for å bytte mellom 850 og 940 nm-stjernen.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "nvg.optic"
+      ],
+      "on": [
+       "nvg.ir"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "nvg.bezel"
+      ],
+      "on": [
+       "nvg.ir"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "IR clip-on: knappen bak",
+    "note": "Lim en 6 x 6 mm bryter innerst i hullet bak og koble den til GPIO 16 og GND. Sett knappehetten inn.",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "nvg.ir_button"
+      ],
+      "on": [
+       "nvg.ir"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "IR clip-on: skyv modulen inn i skinnen",
+    "note": "Inn forfra. Ventilene oppå skal være åpne. Lampen er av når den settes på, og slås på med knappen bak eller fra menyen, og av igjen automatisk etter 2 minutter.",
     "moves": [
      {
       "from": "-y",
@@ -2319,184 +3914,87 @@
     ]
    },
    {
-    "title": "NVG: Sett linsen i okularet",
-    "note": "Den flateste siden mot skjermen.",
-    "moves": [
-     {
-      "from": "+y",
-      "add": [
-       "nvg.lens"
-      ],
-      "on": [
-       "nvg.eyepiece"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "NVG: Skyv okularet inn bak",
-    "moves": [
-     {
-      "from": "+y",
-      "add": [
-       "nvg.eyepiece"
-      ],
-      "on": [
-       "nvg.body"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "NVG: Tre øyemuslingen på",
-    "note": "Den holder også linsen i setet.",
-    "moves": [
-     {
-      "from": "+y",
-      "by": "press",
-      "add": [
-       "nvg.eyecup"
-      ],
-      "on": [
-       "nvg.eyepiece"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "NVG: Sett på okulardekselet",
-    "note": "Sett alltid dekselet på når enheten legges fra seg. Sollys gjennom okularet kan brenne skjermen.",
-    "moves": [
-     {
-      "from": "+y",
-      "add": [
-       "nvg.cap_eye"
-      ],
-      "on": [
-       "nvg.eyecup"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "NVG: Tre gripebåndet over kroppen",
-    "moves": [
-     {
-      "from": "+y",
-      "add": [
-       "nvg.band"
-      ],
-      "on": [
-       "nvg.body"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "NVG: Installer programvaren",
-    "note": "Skriv Raspberry Pi OS Lite (64-bit, Bookworm) til kortet med Raspberry Pi Imager, med SSH og wifi på. I /boot/firmware/config.txt: camera_auto_detect=0, dtoverlay=imx462 og dtparam=spi=on. Sjekk kameraet med rpicam-hello --list-cameras. Installer python3-picamera2, python3-gpiozero og adafruit-circuitpython-rgb-display. Et lite Python-skript viser kamerabildet på skjermen, slår IR av og på med GPIO 26 og IR-CUT-filteret av om natten. Dette er ikke testet på denne maskinvaren ennå.",
+    "title": "IR clip-on: test",
+    "note": "Pek bort fra folk og se gjennom okularet, ikke inn i lampen. Bildet skal lyse opp når IR er på. Bytt til 940 nm-stjernen når du vil være mer diskret.",
     "moves": []
    },
    {
-    "title": "NVG: Lad og test",
-    "note": "Lad med bryteren AV. TP4056 deler ikke strømmen mellom lading og last. Sjekk at laderen blir maks lunken. Er den varm, slutt å lade og sjekk koblingene. Få noen med erfaring til å se over batterikoblingene før første bruk.",
-    "moves": []
-   },
-   {
-    "title": "Smelt inn stativinnsatsen i broen",
-    "note": "1/4\"-20-innsatsen i hullet under midten, med loddebolten på ca. 220 °C, til den er i flukt.",
-    "moves": [
-     {
-      "from": "-z",
-      "by": "press",
-      "add": [
-       "center"
-      ],
-      "on": [
-       "bridge"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Skyv termisk enhet på pinnene",
-    "note": "Fra venstre, til kroppen ligger an mot finnen og står på platen. USB-hullet skal ligge i vinduet.",
-    "moves": [
-     {
-      "from": "-x",
-      "add": [
-       "thermal.body"
-      ],
-      "on": [
-       "bridge"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Skyv NVG-enheten på pinnene",
-    "note": "Fra høyre, til den ligger an mot finnen.",
-    "moves": [
-     {
-      "from": "+x",
-      "add": [
-       "nvg.body"
-      ],
-      "on": [
-       "bridge"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Skru inn tommelskruene",
-    "note": "Én i hver enhets stativinnsats, nedenfra. Stram med fingrene, ikke verktøy.",
-    "moves": [
-     {
-      "from": "-z",
-      "by": "screw",
-      "add": [
-       "thumb_t",
-       "thumb_n"
-      ],
-      "on": [
-       "bridge"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Legg inn USB-C-kabelen (valgfritt)",
-    "note": "Vinklet plugg i den termiske enhetens USB-C gjennom vinduet, kabelen ned gjennom kanalen. Lad alltid med bryterne av.",
+    "title": "Bro: bor kabelhull i begge enhetene",
+    "note": "5 mm hull i innerveggen på hver kropp (siden som vender mot broen), 10 mm fra bakkanten og 6 mm under toppen.\nTa ut bunnplaten først, og bor sakte med en finger bak veggen, så boret ikke treffer ledninger.",
     "show": [
-     "bridge",
-     "thermal.body"
+     "thermal.body",
+     "nvg.body"
     ],
     "moves": []
    },
    {
-    "title": "Sett opp wifi-lenken",
-    "note": "På NVG-Pi-en: lag et eget hotspot med NetworkManager (nmcli dev wifi hotspot), med ditt eget passord. På den termiske Pi-en: koble til det med nmcli. Gi begge faste adresser.",
+    "title": "Bro: tre lenkekabelen",
+    "note": "JST-SH 4-pins: inn gjennom hullet i hver arm og hullet du boret, langs sporet bak. TX på én Pi til RX på den andre (pinne 8 til 10), GND til GND (pinne 6), og GPIO 23 (pinne 16) til GPIO 23 som synk. Ikke koble 5 V mellom enhetene: to boostere skal ikke kobles sammen.",
     "show": [
-     "thermal.pi_board",
-     "nvg.pi_board"
+     "hinge_l",
+     "hinge_r"
     ],
     "moves": []
    },
    {
-    "title": "Installer fusjonsprogrammet",
-    "note": "Termisk Pi: send hvert bilde fra /dev/video0 som 8-biters 256x192 over UDP til NVG-Pi-en, og vis det som kommer tilbake.\nNVG Pi: les IMX462 med picamera2, beskjær midten til samme synsfelt som den termiske (ca. 19°), legg på varmeflekkene med OpenCV (warpPerspective + fargekart over en terskel) og send det samlede bildet tilbake som JPEG.\nEn knapp bytter mellom termisk, NVG og fusjon.",
+    "title": "Kombinasjon: still øyeavstanden",
+    "note": "Brett hengselet til du ser ett rundt bilde. Les av tallet på skalaen bak (62–74 mm) og velg det samme i menyen. Programvaren roterer bildene litt etter det, fordi enhetene tipper når hengselet brettes.",
     "show": [
-     "thermal.pi_board",
-     "nvg.pi_board"
+     "hinge_l",
+     "hinge_r"
     ],
     "moves": []
    },
    {
-    "title": "Kalibrer på et varmt mål",
-    "note": "Sett paret på stativ. Bruk et varmt mål på 50–100 m, for eksempel en lykt eller en varmeflaske på en stolpe. Marker målet i fire hjørner av bildet i begge kameraene, og la programmet regne ut homografien. Lagre den. Gjør det på nytt hvis broen tas av og på og bildene ikke ligger oppå hverandre.",
+    "title": "Kombinasjon: slå på lenken",
+    "note": "Slå på UART i raspi-config (skall av, port på) på begge. Programmet finner partneren over kabelen, deler meny, knapper og batteri, og bruker synk-linjen til å ta bildene samtidig. Selve bildene går fortsatt over Pi-enes wifi.",
     "show": [
-     "bridge"
+     "thermal.body",
+     "nvg.body"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Kombinasjon: 2× NVG eller 2× termisk",
+    "note": "To like enheter blir en stereokikkert: hvert øye får sitt eget bilde, med dybde og mindre støy. Med to NVG kan én ha 850 nm og én 940 nm IR, eller én IR deles. Ingen kalibrering trengs, bare still øyeavstand og fokus på hvert okular.",
+    "show": [
+     "thermal.body",
+     "nvg.body"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Kombinasjon: kalibrer fusjonen",
+    "note": "Termisk + NVG: sett paret på stativ (mutteren foran). Bruk et varmt mål på 50–100 m, for eksempel en varmeflaske på en stolpe. Marker målet i fire hjørner av bildet i begge kameraene, og la programmet regne ut homografien. Lagre den. Gjør det på nytt hvis bildene ikke ligger oppå hverandre.",
+    "show": [
+     "thermal.body",
+     "nvg.body"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Kombinasjon: avstand og IR i begge øyne",
+    "note": "Sitter avstandsmåleren eller IR-lyset på én enhet, sendes tilstanden over lenken. Begge øynene viser avstanden live og et lite IR-merke når lyset er på. Måleknappen virker fra begge enhetene.",
+    "show": [
+     "thermal.lrf",
+     "nvg.ir"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Kombinasjon: mobilvisning (valgfritt)",
+    "note": "Pi-en kan sende bildet med overlegg til mobilen over sitt eget wifi-hotspot. Åpne adressen i mobilens nettleser.\nMJPEG er enklest (ca. 150–300 ms forsinkelse), WebRTC gir ca. 100 ms men er mer arbeid. Strømmingen trekker ca. 0,3–0,5 W ekstra, så batteritiden går ned med rundt en time. Slå den av når du ikke trenger den.",
+    "show": [
+     "thermal.body",
+     "nvg.body"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Kombinasjon: på hjelm (valgfritt)",
+    "note": "Skyv svalehalen på broen inn i J-armen eller hjelmfestet til låsen klikker i hakket. Bare for observasjon. Bruk motvekt, og sjekk at festet holder før du går med det.",
+    "show": [
+     "hinge_l"
     ],
     "moves": []
    }
@@ -2504,43 +4002,54 @@
   "buy": [
    {
     "count": 1,
-    "name": "NTC-termistor 10 kΩ, B3950",
-    "note": "Tapes til cellen. Ca. 10 kr."
+    "name": "Termisk: NTC-termistor 10 kΩ, B3950",
+    "note": "Modul 1 (kjerne). Tapes til cellen. Ca. 10 kr."
    },
    {
     "count": 1,
-    "name": "Motstand 6,8 kΩ, 1/4 W",
-    "note": "Spenningsdeler for laderens TEMP-pinne. Ca. 5 kr."
+    "name": "Termisk: Motstand 6,8 kΩ, 1/4 W",
+    "note": "Modul 1 (kjerne). Spenningsdeler for laderens TEMP-pinne. Ca. 5 kr."
    },
    {
     "count": 3,
-    "name": "Taktile brytere 6 x 6 mm, 5 mm høye",
-    "note": "Én under hver knapphette. Ca. 10 kr."
+    "name": "Termisk: Taktile brytere 6 x 6 mm, 5 mm høye",
+    "note": "Modul 1 (kjerne). Én under hver knapphette. Ca. 10 kr."
    },
    {
-    "name": "Liten bit hullkort (perfboard)",
-    "note": "Til bryterne under knappene."
-   },
-   {
-    "count": 1,
-    "name": "Kort micro-USB OTG-kabel, vinklet",
-    "note": "Kobler den termiske kjernen til Pi-ens USB-port. Ca. 40 kr."
-   },
-   {
-    "name": "Kaptontape 10 mm",
-    "note": "Under Pi-en, over cellen. Ca. 30 kr."
-   },
-   {
-    "name": "Silikonledning 26 AWG og 22 AWG",
-    "note": "26 AWG til signaler, 22 AWG fra cellen gjennom bryteren til boosten. Ca. 40 kr."
-   },
-   {
-    "name": "Krympestrømpe og dobbeltsidig skumteip"
+    "name": "Termisk: Liten bit hullkort (perfboard)",
+    "note": "Modul 1 (kjerne). Til bryterne under knappene."
    },
    {
     "count": 1,
-    "name": "MicroSD-kort 16 GB",
-    "note": "Til Raspberry Pi OS. Ca. 80 kr, eller bruk et du har."
+    "name": "Termisk: Kort micro-USB OTG-kabel, vinklet",
+    "note": "Modul 2. Kobler den termiske kjernen til Pi-ens USB-port. Ca. 40 kr."
+   },
+   {
+    "name": "Termisk: Kaptontape 10 mm",
+    "note": "Modul 1 (kjerne). Under Pi-en, over cellen. Ca. 30 kr."
+   },
+   {
+    "name": "Termisk: Silikonledning 26 AWG og 22 AWG",
+    "note": "Modul 1 (kjerne). 26 AWG til signaler, 22 AWG fra cellen gjennom bryteren til boosten. Ca. 40 kr."
+   },
+   {
+    "name": "Termisk: Krympestrømpe og dobbeltsidig skumteip",
+    "note": "Modul 1 (kjerne)."
+   },
+   {
+    "count": 1,
+    "name": "Termisk: MicroSD-kort 16 GB",
+    "note": "Modul 1 (kjerne). Til Raspberry Pi OS. Ca. 80 kr, eller bruk et du har."
+   },
+   {
+    "count": 1,
+    "name": "Termisk: JST-SH 5-pins kabel 100 mm, han og hun",
+    "note": "Modul 3. 5 V, GND, TX, RX og DETECT ned til Pi-en. Ca. 25 kr."
+   },
+   {
+    "count": 1,
+    "name": "Termisk: Taktil bryter 6 x 6 mm til «mål»-knappen",
+    "note": "Modul 3. Sitter i bakdekselet. Ca. 3 kr."
    },
    {
     "name": "PLA og TPU filament",
@@ -2548,47 +4057,90 @@
    },
    {
     "count": 1,
-    "name": "Zero-kamerakabel 22-pin til 15-pin, 15 cm",
-    "note": "Kobler kameraet til Pi Zero 2 W. Ca. 40 kr."
+    "name": "NVG-kjerne: hullkortstrimmel 8 x 50 mm med fire 6 x 6 mm taktile brytere",
+    "note": "Under knapphettene. Ca. 20 kr."
    },
    {
     "count": 1,
-    "name": "N-MOSFET AO3400 (SOT-23) eller IRLZ44N",
-    "note": "Slår IR-lampen av og på fra GPIO 26. Med 10 kΩ motstand fra gate til GND. Ca. 10 kr."
-   },
-   {
-    "count": 1,
-    "name": "NTC 10 kΩ B3950 med ledninger",
+    "name": "NVG-kjerne: NTC 10 kΩ B3950 med ledninger",
     "note": "Teipes mot cellen og stopper ladingen utenfor ca. 4–42 °C. Ca. 10 kr."
    },
    {
     "count": 1,
-    "name": "Motstand 6,8 kΩ",
+    "name": "NVG-kjerne: motstand 6,8 kΩ",
     "note": "Fra TP4056-ens VCC til TEMP, sammen med NTC-en."
    },
    {
-    "count": 1,
-    "name": "Hullkortstrimmel 8 x 50 mm med fire 6 x 6 mm taktile brytere",
-    "note": "Under knapphettene. Ca. 20 kr."
-   },
-   {
     "count": 4,
-    "name": "Skruer M2.5 x 5",
+    "name": "NVG-kjerne: skruer M2.5 x 5",
     "note": "Til skjermkortet i hjørnene."
    },
    {
-    "name": "Kapton-tape",
+    "name": "NVG-kjerne: Kapton-tape",
     "note": "Under Pi-en og rundt loddepunktene på holderen. Ca. 30 kr."
    },
    {
-    "count": 1,
-    "name": "MicroSD-kort 16–32 GB",
-    "note": "Til Raspberry Pi OS. Ca. 80 kr."
+    "name": "NVG-kjerne: silikonledning 26 AWG og 22 AWG",
+    "note": "22 AWG for cellen, bryteren og boosten, 26 AWG for skjerm, knapper og signaler. Ca. 40 kr."
+   },
+   {
+    "name": "NVG-kjerne: krympestrømpe og dobbeltsidig skumteip"
    },
    {
     "count": 1,
-    "name": "Vinklet USB-C-kabel, 15 cm (valgfri)",
-    "note": "Går gjennom vinduet og kabelkanalen i broen, for å lade den termiske enheten med broen på. Ca. 80 kr."
+    "name": "NVG-kjerne: microSD-kort 16–32 GB",
+    "note": "Til Raspberry Pi OS. Ca. 80 kr."
+   },
+   {
+    "name": "NVG-kjerne og pod: 1,75 mm filament som hengselpinne",
+    "note": "Et stykke filament (PLA) brukes som pinne i hengslene til okulardekselet og linsedekselet. Gratis."
+   },
+   {
+    "count": 1,
+    "name": "NVG-pod: Zero-kamerakabel 22-pin til 15-pin, 15 cm",
+    "note": "Kobler kameraet til Pi Zero 2 W. Ca. 40 kr."
+   },
+   {
+    "count": 2,
+    "name": "IR clip-on: 20 mm aluminiumsstjerne for OSLON (3,85 mm)",
+    "note": "Én per LED. LED-en loddes på med varmluft eller kokeplate (reflow). Ca. 15 kr per stk."
+   },
+   {
+    "count": 1,
+    "name": "IR clip-on: N-MOSFET AO3400 (SOT-23) og 10 kΩ motstand",
+    "note": "Slår lampen av og på fra GPIO 26, med 10 kΩ fra gate til GND. Ca. 10 kr."
+   },
+   {
+    "count": 1,
+    "name": "IR clip-on: 6 x 6 mm taktil bryter",
+    "note": "Under knappehetten bak på modulen, til GPIO 16. Ca. 3 kr."
+   },
+   {
+    "name": "IR clip-on: termisk lim eller termisk tape",
+    "note": "Mellom stjernen og kjøleribben. Ca. 20 kr."
+   },
+   {
+    "name": "Bro: 1,75 mm filament som hengselpinne",
+    "note": "Til podenes og dekslenes hengsler. Ca. 0 kr."
+   },
+   {
+    "count": 2,
+    "name": "Bro: bølgeskiver 1/4\" (6,4 mm), rustfrie",
+    "note": "Én på hver side av den midtre knoken. De gir friksjonen som holder øyeavstanden. Ca. 20 kr."
+   },
+   {
+    "count": 4,
+    "name": "Bro: O-ringer 3 x 1 mm, NBR",
+    "note": "Én i sporet på hver pinne, så enhetene sitter uten verktøy. Kjøp en pose. Ca. 30 kr."
+   },
+   {
+    "count": 1,
+    "name": "Bro: JST-SH 4-pins kabel 150–200 mm, ferdig krympet",
+    "note": "Lenken mellom enhetene: TX, RX, GND og synk. Ca. 30 kr."
+   },
+   {
+    "name": "Bro: 5 mm bor",
+    "note": "Til kabelhullet i hver enhet. Har du det, ca. 0 kr."
    }
   ],
   "tools": [
@@ -2611,33 +4163,40 @@
     "name": "PC med kortleser"
    },
    {
+    "name": "Varmluftstasjon eller kokeplate for reflow av LED-en"
+   },
+   {
     "name": "Limpistol"
    },
    {
-    "name": "Loddebolt med innsatsspiss (ca. 220 °C)"
+    "name": "Drill med 5 mm bor"
+   },
+   {
+    "name": "5/32\" (4 mm) unbrakonøkkel til hengselbolten"
    }
   ]
  },
  "try": {
   "title": "Try it",
-  "about": "",
+  "about": "Brett hengselet og se gjennom fusjonen med live avstand",
   "result": "illustrated",
   "camera": {
    "from": [
-    215,
-    12
+    200,
+    25
    ],
    "at": [
-    0,
+    33,
     0,
     1590
    ],
-   "span": 700
+   "span": 420
   },
   "let": {
    "detect": "750 mm * 9.1 mm / (2 * 0.012 mm)",
    "recog": "750 mm * 9.1 mm / (8 * 0.012 mm)",
-   "ident": "750 mm * 9.1 mm / (13 * 0.012 mm)"
+   "ident": "750 mm * 9.1 mm / (13 * 0.012 mm)",
+   "lrf": "44 m"
   },
   "lights": {},
   "taps": {},
@@ -2827,6 +4386,67 @@
   "sliders": [],
   "scenes": [
    {
+    "title": "Still øyeavstanden",
+    "camera": {
+     "from": [
+      180,
+      20
+     ],
+     "at": [
+      33,
+      20,
+      1590
+     ],
+     "span": 360
+    },
+    "let": {},
+    "lights": {},
+    "taps": {},
+    "joints": {},
+    "electronics": null,
+    "props": {},
+    "sliders": [],
+    "steps": [
+     {
+      "t": 0.5,
+      "button": "Smalest (ca. 62 mm)",
+      "for": 1.5,
+      "drive": "fold",
+      "to": "6 deg"
+     },
+     {
+      "t": 3,
+      "button": "Bredest (ca. 74 mm)",
+      "for": 2,
+      "drive": "fold",
+      "to": "-12.3 deg"
+     },
+     {
+      "t": 6,
+      "button": "66 mm",
+      "for": 1.5,
+      "drive": "fold",
+      "to": "0 deg"
+     },
+     {
+      "t": 0,
+      "camera": {
+       "from": [
+        180,
+        20
+       ],
+       "at": [
+        33,
+        20,
+        1590
+       ],
+       "span": 360
+      },
+      "for": 2
+     }
+    ]
+   },
+   {
     "title": "Se gjennom fusjon",
     "camera": {
      "from": [
@@ -2834,7 +4454,7 @@
       12
      ],
      "at": [
-      0,
+      33,
       0,
       1590
      ],
@@ -3243,7 +4863,7 @@
         12
        ],
        "at": [
-        0,
+        33,
         0,
         1590
        ],

@@ -649,9 +649,9 @@
     "current": true,
     "status": "Pågående · modellert, ikke bygget eller testet",
     "year": 2026,
-    "summary": "Et selvbygd, modulært nattoptikk-system for observasjon: én felles kjerne med skjerm, okular og batteri, og byttbare sensormoduler foran – termisk eller lavlys (NVG). To enheter kan kobles sammen med en egen printet bro til en binokular.",
+    "summary": "Et selvbygd, modulært nattoptikk-system for observasjon: én felles kjerne med skjerm, okular og batteri, og byttbare sensormoduler foran – termisk eller lavlys (NVG) – med clip-ons for avstandsmåler og IR-lys. To enheter kobles sammen på en brettbar bro til en kikkert med justerbar øyeavstand.",
     "problem": "Ferdige termiske kikkerter koster mange tusen kroner, og termisk og NVG er som regel to helt separate apparater. Målet var å bygge noe som fungerer godt nok til gårdsbruk og jakt, med mest mulig 3D-printet i PLA, og et design der nye moduler kan bygges på senere.",
-    "solution": "Kjernen har Raspberry Pi Zero 2 W, en 1,3\" IPS-skjerm bak et 25 mm okular, en beskyttet 18650-celle i holder, TP4056-lader med NTC-føler som stopper lading i kulde, og 5 V boost etter av/på-bryteren. Foran sitter en vribajonett: den termiske poden har en 256×192-kjerne med 9 mm linse, NVG-poden et IMX462-lavlyskamera med 850 nm IR-lys i toppskoen. Med 9 mm linse er anslått rekkevidde ca. 285 m for å oppdage et rådyr, ca. 70 m for å kjenne igjen og ca. 44 m for å identifisere (Johnson-kriterier). Bestem aldri skudd ut fra termisk bilde alene, og sjekk hvilke regler som gjelder for nattoptikk der du jakter.",
+    "solution": "Kjernen har Raspberry Pi Zero 2 W, en 1,3\" IPS-skjerm bak et 25 mm okular, en beskyttet 18650-celle i holder, TP4056-lader med NTC-føler som stopper lading i kulde, og 5 V boost etter av/på-bryteren. Foran sitter en vribajonett: den termiske poden har en 256×192-kjerne med 9 mm linse, NVG-poden et IMX462-lavlyskamera med 850 nm IR-lys i toppskoen. Med 9 mm linse er anslått rekkevidde ca. 285 m for å oppdage et rådyr, ca. 70 m for å kjenne igjen og ca. 44 m for å identifisere (Johnson-kriterier). To enheter festes uten verktøy på en printet bro med sentralt hengsel, som en vanlig kikkert: øyeavstanden stilles fra ca. 62 til 74 mm, en kabel deler knapper, avstand og IR-status mellom enhetene, og bildet kan strømmes til mobilen. Bestem aldri skudd ut fra termisk bilde alene, og sjekk hvilke regler som gjelder for nattoptikk der du jakter.",
     "skills": [
       "Produktdesign",
       "Modulært design",
@@ -673,9 +673,9 @@
     "coverAlt": "Modulær nattoptikk-monokular med grafittkropp, oliven termisk pod foran og oransje okular bak",
     "modelTabs": true,
     "modelGroupText": {
-      "Termisk": "Ser varme. Fungerer i totalt mørke og gjennom lett vegetasjon, men gir lav oppløsning. Valgfri avstandsmåler som clip-on i toppskoen (905 nm, Class 1, ca. 2 300–2 400 kr inkl. 25 % mva). Eksakte deler: ca. 4 100 kr, ca. 6 450 kr med avstandsmåler; sparevariant ca. 3 500 kr.",
-      "NVG": "Lavlyskamera med IR-lys. Gir skarpere bilde enn termisk, men trenger litt lys eller IR. Se aldri inn i IR-lampen. Eksakte deler: ca. 2 300 kr, sparevariant ca. 1 700 kr.",
-      "Fusjon": "Termisk og NVG låst sammen på en printet fusjonsbro. Den termiske enheten sender bildet over Wi-Fi til NVG-enheten, som legger varmeflekkene oppå lavlysbildet og sender det samlede bildet tilbake til begge okularene. Hele systemet med 25 % mva: ca. 6 600 kr, sparevariant ca. 5 400 kr."
+      "Termisk": "Ser varme. Fungerer i totalt mørke og gjennom lett vegetasjon, men gir lav oppløsning. Priser inkl. 25 % mva: kjerne ca. 1 700 kr (sparevariant ca. 1 100 kr) + termisk pod ca. 2 450 kr = ca. 4 150 kr. Avstandsmåler-clip-on (905 nm, Class 1) ca. 2 350–2 450 kr.",
+      "NVG": "Lavlyskamera med IR-lys som clip-on (850 eller 940 nm). Skarpere bilde enn termisk, men trenger litt lys eller IR. Se aldri inn i IR-lyset. Priser inkl. 25 % mva: kjerne ca. 1 700 kr + NVG-pod ca. 550 kr = ca. 2 250 kr; IR clip-on ca. 225 kr (ca. 300 kr med begge stjernene). Én kjerne kan bruke begge podene: ca. 4 700 kr.",
+      "Fusjon": "To enheter på en brettbar bro (ca. 100 kr inkl. mva): 2× NVG som stereokikkert ca. 4 600 kr, 2× termisk ca. 8 400 kr, eller termisk + NVG med varmeflekkene lagt oppå lavlysbildet ca. 6 500 kr (ca. 8 900 kr med avstandsmåler). Avstand og IR-status vises i begge øyne, og broen har svalehale for hjelmfester av PVS-14-typen (kun observasjon, sjekk mot ditt feste)."
     },
     "models": [
       {
@@ -683,10 +683,10 @@
         "group": "Termisk",
         "image": "./assets/demos/nattoptikk/img/termisk.jpg",
         "alt": "Termisk monokular med vribajonett-pod, okular med solhette og sidebro",
-        "text": "Kjerne med termisk pod (256×192, 9 mm linse), valgfri avstandsmåler-clip-on og binokularbro.",
+        "text": "Kjerne med termisk pod (256×192, 9 mm linse), flip-deksler og avstandsmåler-clip-on med live avstand i bildet.",
         "facts": [
           "Oppdage / kjenne igjen / identifisere: ca. 285 / 70 / 44 m (anslag)",
-          "Pris: ca. 4 100 kr inkl. mva, ca. 6 450 kr med avstandsmåler"
+          "Kjerne ca. 1 700 kr + termisk pod ca. 2 450 kr inkl. mva; avstandsmåler ca. 2 350–2 450 kr"
         ],
         "url": "./assets/builds/index.html?modell=nattoptikk-termisk"
       },
@@ -695,22 +695,22 @@
         "group": "NVG",
         "image": "./assets/demos/nattoptikk/img/nvg.jpg",
         "alt": "NVG-monokular med lavlyskamera foran og IR-lys i toppskoen",
-        "text": "Samme kjerne med IMX462-lavlyskamera og 850 nm IR-lys i toppskoen.",
+        "text": "Samme kjerne med IMX462-lavlyskamera, flip-deksler og IR-lys som clip-on (850 eller 940 nm).",
         "facts": [
           "Kamera: Sony IMX462 Starlight, 2 MP",
-          "Pris: ca. 2 300 kr med eksakte deler"
+          "Kjerne ca. 1 700 kr + NVG-pod ca. 550 kr; IR clip-on ca. 225–300 kr inkl. mva"
         ],
         "url": "./assets/builds/index.html?modell=nattoptikk-nvg"
       },
       {
-        "title": "Fusjonsbinokular",
+        "title": "Kikkert med bro",
         "group": "Fusjon",
         "image": "./assets/demos/nattoptikk/img/fusjon.jpg",
-        "alt": "Termisk og NVG-monokular side om side på en oransje printet fusjonsbro",
-        "text": "Begge enhetene på en stiv fusjonsbro med låste akser, 65 mm øyeavstand og kabelkanal.",
+        "alt": "Termisk og NVG-enhet side om side, koblet med en brettbar bro med hengsel på toppen",
+        "text": "To enheter på en printet bro med sentralt hengsel: øyeavstand 62–74 mm, skala bak, lenkekabel, stativfeste foran og svalehale for hjelmfeste.",
         "facts": [
-          "Fusjon: termiske varmeflekker oppå lavlysbildet (ca. 0,1 s forsinkelse)",
-          "Hele systemet: ca. 6 600 kr inkl. mva"
+          "Bro ca. 100 kr inkl. mva; fusjon ca. 6 500 kr, 2× NVG ca. 4 600 kr, 2× termisk ca. 8 400 kr",
+          "Mobilvisning over Pi-ens wifi (MJPEG ca. 150–300 ms, WebRTC ca. 100 ms)"
         ],
         "url": "./assets/builds/index.html?modell=nattoptikk-fusjon"
       }
