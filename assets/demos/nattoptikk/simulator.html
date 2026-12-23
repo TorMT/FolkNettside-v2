@@ -28,7 +28,7 @@ header p{color:var(--mute);max-width:72ch;margin:.4em 0 0}
 .eye:focus-visible{outline:3px solid var(--acc);outline-offset:16px}
 #disp{display:block;width:100%;height:100%;border-radius:50%;image-rendering:pixelated;image-rendering:crisp-edges}
 .vig{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,transparent 87%,rgba(0,0,0,.45) 95%,#000 100%)}
-.hint{position:absolute;left:50%;top:66%;transform:translateX(-50%);padding:6px 12px;border-radius:999px;background:rgba(10,13,9,.78);color:#dfe8d8;font-size:13px;pointer-events:none;white-space:nowrap;transition:opacity .6s}
+.hint{position:absolute;left:50%;bottom:1.5%;transform:translateX(-50%);padding:3px 10px;border-radius:999px;background:rgba(10,13,9,.7);color:#dfe8d8;font-size:12px;pointer-events:none;white-space:nowrap;transition:opacity .6s}
 .hint.off{opacity:0}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button,.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600;font-size:15px}
@@ -228,7 +228,7 @@ const PLACES=[
  [{t:'villsvin',az:-2,d:46,hd:70,p:'graze'},{t:'villsvin',az:3,d:84,hd:250,p:'graze'},{t:'villsvin',az:6,d:92,hd:280,p:'walk',bush:1},{t:'villsvin',az:-9,d:181,hd:100,p:'graze'},{t:'rev',az:16,d:140,hd:200,p:'stand'}],
  [{t:'radyr',az:-4,d:50,hd:90,p:'stand'},{t:'radyr',az:6,d:150,hd:90,p:'stand'},{t:'radyr',az:30,d:300,hd:90,p:'stand'}]
 ];
-const MOONS=[45,22,6,60];
+const MOONS=[45,22,6,38];
 let TG=[],DYN=[];
 function mkMat(t,an,av,o){return Object.assign({t,an,av,em:0,ev:0,dens:1,tdf:1,leaf:.2,tex:0,fl:0,ob:-1,re:0,seed:1},o||{})}
 function loadScenario(list){
@@ -257,9 +257,9 @@ function randomScenario(){
 
 /* ---------- materials for static things ---------- */
 const MAT={
- trunkS:mkMat(-1.7,.28,.04,{tex:.5}),crownS:mkMat(-3.1,.48,.045,{dens:.9,tdf:.95,leaf:.22,tex:1.1}),
- trunkB:mkMat(-1.5,.5,.42,{tex:.4}),crownB:mkMat(-3.5,.52,.07,{dens:.6,tdf:.62,leaf:.18,tex:1.0}),
- bush:mkMat(-3.0,.46,.05,{dens:.78,tdf:.85,leaf:.14,tex:.9}),tuft:mkMat(-5.0,.44,.08,{dens:.58,tdf:.7,leaf:.06,tex:.6}),
+ trunkS:mkMat(-.9,.13,.03,{tex:.6}),crownS:mkMat(-3.1,.27,.035,{dens:.9,tdf:.95,leaf:.22,tex:1.5}),
+ trunkB:mkMat(-1.0,.36,.38,{tex:.5}),crownB:mkMat(-3.5,.4,.06,{dens:.6,tdf:.62,leaf:.18,tex:1.3}),
+ bush:mkMat(-3.0,.34,.045,{dens:.78,tdf:.85,leaf:.14,tex:.9}),tuft:mkMat(-5.0,.36,.07,{dens:.58,tdf:.7,leaf:.06,tex:.6}),
  bale:mkMat(.6,.62,.62,{tex:.4}),wallB:mkMat(-.8,.3,.12,{tex:.5}),roofB:mkMat(-7.5,.2,.08),wallH:mkMat(3,.35,.22,{tex:.6}),roofH:mkMat(-7,.2,.07),
  win:mkMat(12,.3,.3,{em:1.6,ev:2.4})
 };
@@ -269,7 +269,7 @@ function mkBuf(w,h){const n=w*h;return{w,h,n,D:new Float32Array(n),T:new Float32
 const BT=mkBuf(256,192),BN=mkBuf(240,180);
 const FT=9.1e-3/12e-6,FN=16e-3/2.9e-6*240/1440; // thermal sensor focal px; NVG display focal px at 1x
 const FTD=FT*240/256; // thermal display focal at 1x
-let B,W,H,F,CX,CY,MPP,TH=false,Mt=null,MOON=1;
+let B,W,H,F,CX,CY,MPP,TH=false,Mt=null,MOON=1,SH=1;
 let fx,fy,fz,rx,ry,ux,uy,uz,PX=0,PY=0,PZ=0;
 function setCam(yaw,pitch){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);fx=sy*cp;fy=cy*cp;fz=sp;rx=cy;ry=-sy;ux=-sy*sp;uy=-cy*sp;uz=cp}
 function proj(x,y,z){const dz=z-CAMZ,zc=x*fx+y*fy+dz*fz;if(zc<.4)return false;PX=CX+(x*rx+y*ry)/zc*F;PY=CY-(x*ux+y*uy+dz*uz)/zc*F;PZ=zc;return true}
@@ -280,7 +280,7 @@ function put(i,z,lx,ly){
  if(m.dens<1){const d=TH?m.dens*m.tdf:m.dens,L=m.leaf>MPP?m.leaf:MPP,q=h3(Math.floor(lx/L),Math.floor(ly/L),m.seed);if(q>d)return;hv=q/d}
  else if(m.tex)hv=h3(Math.floor(lx*2.86),Math.floor(ly*2.86),m.seed+7);
  b.D[i]=z;b.T[i]=m.tex?m.t+(hv-.5)*m.tex:m.t;
- b.AN[i]=m.dens<1?m.an*(.62+.7*hv):m.an;b.AV[i]=m.av;b.EM[i]=m.em;b.EV[i]=m.ev;b.OB[i]=m.ob;b.FL[i]=m.fl;b.RE[i]=m.re;
+ b.AN[i]=m.dens<1?m.an*(.55+.8*hv)*SH:m.an;b.AV[i]=m.dens<1?m.av*SH:m.av;b.EM[i]=m.em;b.EV[i]=m.ev;b.OB[i]=m.ob;b.FL[i]=m.fl;b.RE[i]=m.re;
 }
 function putC(i,z,c){
  const m=Mt,b=B;if(z>b.D[i]+.5)return;
@@ -292,8 +292,9 @@ function putC(i,z,c){
 function fEll(sx,sy,a,bb,z){
  if(a<1.3||bb<1.3){tiny(sx,sy,a,bb,z,0);return}
  const y0=Math.max(0,Math.ceil(sy-bb-.5)),y1=Math.min(H-1,Math.floor(sy+bb-.5));
- for(let y=y0;y<=y1;y++){const dy=(y+.5-sy)/bb,q=1-dy*dy;if(q<=0)continue;const hw=Math.sqrt(q)*a,x0=Math.max(0,Math.ceil(sx-hw-.5)),x1=Math.min(W-1,Math.floor(sx+hw-.5)),row=y*W,ly=(y+.5-sy)*MPP;
+ const fol=Mt.dens<1;for(let y=y0;y<=y1;y++){const dy=(y+.5-sy)/bb,q=1-dy*dy;if(q<=0)continue;if(fol)SH=1.12-.42*(dy+1)*.5;const hw=Math.sqrt(q)*a,x0=Math.max(0,Math.ceil(sx-hw-.5)),x1=Math.min(W-1,Math.floor(sx+hw-.5)),row=y*W,ly=(y+.5-sy)*MPP;
   for(let x=x0;x<=x1;x++)put(row+x,z,(x+.5-sx)*MPP,ly)}
+ SH=1;
 }
 function fRect(sx,sy,a,bb,z){
  if(a<1.3||bb<1.3){tiny(sx,sy,a,bb,z,1);return}
@@ -312,7 +313,8 @@ function fTri(ax,ay,by,hw,z,seed,layer){
  const y0=Math.max(0,Math.ceil(ay-.5)),y1=Math.min(H-1,Math.floor(by-.5)),inv=1/(by-ay);
  for(let y=y0;y<=y1;y++){const fr=(y+.5-ay)*inv,lv=(y+.5-ay)*MPP,j=.72+.56*h3(Math.floor(lv/.45),layer,seed),h=hw*fr*j,
   x0=Math.max(0,Math.ceil(ax-h-.5)),x1=Math.min(W-1,Math.floor(ax+h-.5)),row=y*W;
-  for(let x=x0;x<=x1;x++)put(row+x,z,(x+.5-ax)*MPP,lv)}
+  SH=1.18-.6*fr;for(let x=x0;x<=x1;x++)put(row+x,z,(x+.5-ax)*MPP,lv)}
+ SH=1;
 }
 
 /* ---------- drawing objects ---------- */
@@ -321,7 +323,7 @@ function drawObj(o){
  if(sx+o.w*k<-2||sx-o.w*k>W+2)return;
  switch(o.k){
  case'spruce':{
-  Mt=MAT.trunkS;MAT.trunkS.t=-1.7+o.tv;MAT.trunkS.fl=o.inF?1:0;MAT.trunkS.seed=o.seed;
+  Mt=MAT.trunkS;MAT.trunkS.t=-.9+o.tv;MAT.trunkS.fl=o.inF?1:0;MAT.trunkS.seed=o.seed;
   fRect(sx,sy-o.h*.2*k,.17*k,o.h*.2*k,z);
   const base=o.front?.02:.3,M=MAT.crownS;M.seed=o.seed;M.fl=o.inF?1:0;M.t=-3.1+o.tv;Mt=M;
   for(let i=0;i<5;i++){const v0=o.h*(base+(1-base)*i*.17),top=Math.min(o.h,v0+o.h*(1-base)*.42),w=o.w*.5*(1-i*.16);fTri(sx,sy-top*k,sy-v0*k,w*k,z,o.seed,i)}
@@ -359,7 +361,7 @@ function geom(buf,F_,yaw,pitch,thermal){
  B=buf;W=buf.w;H=buf.h;F=F_;CX=W/2;CY=H/2;TH=thermal;setCam(yaw,pitch);
  const D=B.D,T=B.T,AN=B.AN,AV=B.AV,EM=B.EM,EV=B.EV,OB=B.OB,FL=B.FL,RE=B.RE,M=MOON;
  const colAz=new Float32Array(W),colE=new Float32Array(W),colTop=new Float32Array(W),colBk=new Float32Array(W),colFarm=new Uint8Array(W);
- for(let x=0;x<W;x++){const a=wrapA(yaw+Math.atan((x+.5-CX)/F)),ti=tix(a);colAz[x]=a;const fm=isFarm(a);colFarm[x]=fm?1:0;colE[x]=fm?9999:ET[ti];const bk=fm?520:ET[ti]+FD;colBk[x]=bk;colTop[x]=Math.atan2(CT[ti]+SLOPE*bk*Math.cos(a)-CAMZ,bk)}
+ for(let x=0;x<W;x++){const a=wrapA(yaw+Math.atan((x+.5-CX)/F)),ti=tix(a);colAz[x]=a;const fm=isFarm(a);colFarm[x]=fm?1:0;colE[x]=fm?9999:ET[ti];const bk=fm?520:ET[ti]+FD;colBk[x]=bk;const tip=nz(a*620,3.3),hh=CT[ti]+6*tip*tip-2;colTop[x]=Math.atan2(hh+SLOPE*bk*Math.cos(a)-CAMZ,bk)}
  const tTop=new Float32Array(W);for(let x=0;x<W;x++)tTop[x]=Math.tan(colTop[x]);
  for(let y=0;y<H;y++){const vy=-(y+.5-CY)/F,dz=fz+vy*uz,bx=fx+vy*ux,by=fy+vy*uy;
   for(let x=0;x<W;x++){const vx=(x+.5-CX)/F,i=y*W+x;
@@ -377,7 +379,7 @@ function geom(buf,F_,yaw,pitch,thermal){
     else if(gh<e){tt=-5.3+n2*1.2;an=.42+n1*.06;av=.07}
     else{tt=-2.3+n2*1.0+n1*.4;an=.22+n1*.05;av=.035;fl=9}
     T[i]=tt;AN[i]=an;AV[i]=av;FL[i]=fl;
-   }else if(sl<tTop[x]){D[i]=bk/hl;T[i]=-2.7+(nz(colAz[x]*60,sl*60)-.5)*.8;AN[i]=.3+.25*nz(colAz[x]*90+40,sl*90);AV[i]=.045;FL[i]=1}
+   }else if(sl<tTop[x]){D[i]=bk/hl;const st=nz(colAz[x]*900,sl*25),gg=nz(colAz[x]*120+40,sl*120);T[i]=-3.1+(st-.5)*1.4+(gg-.5)*.6;AN[i]=.16+.14*gg;AV[i]=.035;FL[i]=1}
    else{D[i]=1e9;FL[i]=4;const ex=sl>0?sl:0;T[i]=-40+27*Math.exp(-ex*5.5);AN[i]=0;AV[i]=0;
     if(!thermal){let st=0;const sa=Math.round(colAz[x]*515),se=Math.round(sl*515);
      if(h3(sa,se,9)>.9975)st=.4+2*h3(sa,se,10);
@@ -399,7 +401,7 @@ const PAL={wh:lut([[0,[0,0,0]],[1,[255,255,255]]]),bh:lut([[0,[255,255,255]],[1,
  iron:lut([[0,[0,0,8]],[.2,[38,6,92]],[.42,[150,14,120]],[.6,[222,62,40]],[.8,[250,165,20]],[1,[255,250,215]]])};
 
 /* ---------- state ---------- */
-const S={mode:'therm',pal:'wh',zoom:1,zt:1,yaw:0,pitch:-.4*D2R,vy:0,vp:0,lrf:true,ir:0,nav:true,moon:45,scen:0,pins:[],aim:null,nucUntil:0,msg:'',msgUntil:0,dist:null,cen:-1,cenE:99,lastUI:0,next:-1};
+const S={mode:'therm',pal:'wh',zoom:1,zt:1,yaw:0,pitch:-.4*D2R,vy:0,vp:0,lrf:true,ir:0,nav:true,moon:45,scen:0,pins:[],aim:null,nucUntil:0,msg:'',msgUntil:0,dist:null,cen:-1,cenE:99,lastUI:0,next:-1,cenSNR:99};
 const disp=$('#disp'),dctx=disp.getContext('2d');dctx.imageSmoothingEnabled=false;
 const img=new ImageData(240,180),pix=img.data,ic=document.createElement('canvas');ic.width=240;ic.height=180;const ictx=ic.getContext('2d');
 const TB=new Float32Array(256*192),TB2=new Float32Array(256*192),FPN=new Float32Array(256*192);{const r=rng(3);for(let i=0;i<FPN.length;i++)FPN[i]=(r()-.5)*2}
@@ -411,8 +413,8 @@ function thermalFrame(now){
  if(now<S.nucUntil)return;
  for(let i=0;i<n;i++){const d=D[i];let t=T[i];if(d<1e8)t=TAIR+(t-TAIR)*Math.exp(-d/2600);TB2[i]=t+GT[(noiseOff+i*13)&GM]*.05+FPN[i]*.03}
  // slight optical blur [1 2 1]
- const w=256,h=192;for(let y=0;y<h;y++){const r=y*w;for(let x=1;x<w-1;x++)TB[r+x]=(TB2[r+x-1]+2*TB2[r+x]+TB2[r+x+1])*.25;TB[r]=TB2[r];TB[r+w-1]=TB2[r+w-1]}
- for(let y=1;y<h-1;y++){const r=y*w;for(let x=0;x<w;x++){const i=r+x;TB2[i]=(TB[i-w]+2*TB[i]+TB[i+w])*.25}}
+ const w=256,h=192;for(let y=0;y<h;y++){const r=y*w;for(let x=1;x<w-1;x++)TB[r+x]=(TB2[r+x-1]+6*TB2[r+x]+TB2[r+x+1])*.125;TB[r]=TB2[r];TB[r+w-1]=TB2[r+w-1]}
+ for(let y=1;y<h-1;y++){const r=y*w;for(let x=0;x<w;x++){const i=r+x;TB2[i]=(TB[i-w]+6*TB[i]+TB[i+w])*.125}}
  TB.set(TB2);
 }
 function agc(){ // histogram over displayed crop
@@ -422,7 +424,7 @@ function agc(){ // histogram over displayed crop
  let acc=0,lo=-50,hi=50;for(let b=0;b<400;b++){acc+=HIST[b];if(acc>cnt*.01){lo=b/4-50;break}}
  acc=0;for(let b=399;b>=0;b--){acc+=HIST[b];if(acc>cnt*.004){hi=b/4-50;break}}
  acc=0;for(let b=0;b<400;b++){acc+=HIST[b];if(acc>cnt*.5){agcMed=b/4-50;break}}
- hi=Math.max(hi,agcMed+11);lo=Math.min(lo,agcMed-2.5)
+ hi=Math.max(hi,agcMed+9);lo=Math.min(lo,agcMed-2.5)
  agcLo+=(lo-agcLo)*.25;agcHi+=(hi-agcHi)*.25;
  // plateau equalisation LUT over [agcLo,agcHi]
  const NB=128,hb=new Float32Array(NB),sp=agcHi-agcLo;let tot=0;
@@ -430,7 +432,7 @@ function agc(){ // histogram over displayed crop
  const cap=tot/NB*3;let s2=0;for(let k=0;k<NB;k++){hb[k]=Math.min(hb[k],cap);s2+=hb[k]}
  const L=new Float32Array(NB+1);let c=0;for(let k=0;k<NB;k++){L[k]=c/s2;c+=hb[k]}L[NB]=1;return L;
 }
-function thermV(t,L){const sp=agcHi-agcLo;let u=(t-agcLo)/sp;if(u<=0)return 0;if(u>=1)return 1;const f=u*128,k=f|0;const he=L[k]+(L[k+1]-L[k])*(f-k);return .22*he+.78*u}
+function thermV(t,L){const sp=agcHi-agcLo;let u=(t-agcLo)/sp;if(u<=0)return 0;if(u>=1)return 1;const f=u*128,k=f|0;const he=L[k]+(L[k+1]-L[k])*(f-k);return .15*he+.85*u}
 
 function composeTherm(){
  const L=agc(),P=PAL[S.pal],z=S.zoom,sc=256/(240*z);
@@ -447,30 +449,32 @@ function nvgFrame(){
 }
 const EBUF=new Float32Array(240*180),NR=new Float32Array(240*180);
 function composeNVG(dim){
- const b=BN,K=3000,RN2=4.8,ir=S.ir,P=ir===850?48:ir===940?8.5:0,M=MOON;noiseOff=(noiseOff+104729)&GM;
+ const b=BN,K=3000,RN2=4.8,ir=S.ir,P=ir===850?190:ir===940?34:0,M=MOON,HZ=(M*.04+.002)*K;noiseOff=(noiseOff+104729)&GM;
  let sum=0,cnt=0;
  for(let i=0;i<b.n;i++){let e;if(b.FL[i]&4)e=b.EM[i]*K;else{const d=b.D[i],fl=b.FL[i];let irr=M*(fl&1?.3:1)*(fl&8?.45:1),ii=0;if(P){ii=P/Math.max(d*d,4)*BEAM[i];if(fl&8)ii*=clamp(4*CAMZ/d,.12,1);irr+=ii}e=(b.AN[i]*irr+b.EM[i])*K+b.RE[i]*ii*K}
-  EBUF[i]=e;const x=i%240,y=(i/240)|0;if(x>60&&x<180&&y>40&&y<140){sum+=Math.min(e,4000);cnt++}}
- const mean=sum/cnt,target=.27/Math.max(mean,1e-3);expG+=(clamp(target,.00008,.03)-expG)*.3;const mv=drag||S.aim||S.vy||S.vp,kk=mv?.75:.4;
- S.cenE=EBUF[90*240+120];
+  if(!(b.FL[i]&4)){const at=Math.exp(-b.D[i]/420);e=e*at+HZ*(1-at)}
+  EBUF[i]=e;if(!(i&3)&&!(b.FL[i]&4)&&i>5400&&i<36000){sum+=Math.min(e,6000);cnt++}}
+ let mean=sum/Math.max(cnt,1),s2=0,c2=0;for(let i=5400;i<36000;i+=4){if(b.FL[i]&4)continue;const e=EBUF[i];if(e>mean){s2+=Math.min(e,6000);c2++}}
+ const bright=c2?s2/c2:mean,target=.36/Math.max(bright,1e-3);expG+=(clamp(target,.00008,.03)-expG)*.3;const mv=drag||S.aim||S.vy||S.vp,kk=mv?.75:.4;
+ {const c=90*240+120,et=EBUF[c];let mx=0;for(const o of[-24,24,-18*240,18*240])mx=Math.max(mx,Math.abs(et-EBUF[c+o]));S.cenE=et;S.cenSNR=mx/Math.sqrt(et+RN2)}
  for(let i=0;i<b.n;i++){const e=EBUF[i],v=(e+Math.sqrt(e+RN2)*GT[(noiseOff+i*7)&GM])*expG;let g=v<=0?0:Math.pow(Math.min(1,1-Math.exp(-v*2.1)),1/1.4);g=NR[i]+(g-NR[i])*kk;NR[i]=g;g*=dim;
   const o=i*4;pix[o]=g*212;pix[o+1]=g*250;pix[o+2]=g*205;pix[o+3]=255}
 }
 const VB=new Float32Array(240*180),VB2=new Float32Array(240*180);
 function composeEye(){
  const b=BN,M=MOON;
- for(let i=0;i<b.n;i++){const fl=b.FL[i];VB[i]=fl&4?b.EV[i]:b.AV[i]*M*(fl&1?.25:1)*(fl&8?.45:1)+b.EV[i]}
+ for(let i=0;i<b.n;i++){const fl=b.FL[i];if(fl&4){VB[i]=b.EV[i];continue}const at=Math.exp(-b.D[i]/650);VB[i]=(b.AV[i]*M*(fl&1?.25:1)*(fl&8?.45:1)+b.EV[i])*at+(M*.18+.0006)*(1-at)}
  for(let p=0;p<2;p++){for(let y=0;y<180;y++){const r=y*240;for(let x=1;x<239;x++)VB2[r+x]=(VB[r+x-1]+VB[r+x]+VB[r+x+1])/3;VB2[r]=VB[r];VB2[r+239]=VB[r+239]}
   for(let y=1;y<179;y++){const r=y*240;for(let x=0;x<240;x++){const i=r+x;VB[i]=(VB2[i-240]+VB2[i]+VB2[i+240])/3}}}
  noiseOff=(noiseOff+31337)&GM;
  for(let i=0;i<b.n;i++){let g=Math.pow(clamp((Math.log10(Math.max(VB[i],1e-6))+3.6)/3.2,0,1),1.6)*.7+GT[(noiseOff+i*3)&GM]*.008;g=clamp(g,0,1);const o=i*4;pix[o]=g*150;pix[o+1]=g*170;pix[o+2]=g*215;pix[o+3]=255}
 }
 function composeFusion(){
- composeNVG(.82);const L=agc(),sc=FT/(FN*S.zoom),m0=agcMed+3,sp=Math.max(4,agcHi-m0),P=PAL.iron;
+ composeNVG(.82);const L=agc(),sc=FT/(FN*S.zoom),m0=agcMed+6,sp=Math.max(4,agcHi-m0),P=PAL.iron;
  for(let y=0;y<180;y++){for(let x=0;x<240;x++){const sx=Math.round(128+(x+.5-120)*sc),sy=Math.round(96+(y+.5-90)*sc);if(sx<1||sx>254||sy<1||sy>190)continue;
   const i=sy*256+sx,t=TB[i],h=(t-m0)/sp,gx=TB[i+1]-TB[i-1],gy=TB[i+256]-TB[i-256],ed=Math.hypot(gx,gy)/(agcHi-agcLo);
   const o=(y*240+x)*4;let a=0,q=0;if(h>0){a=Math.min(.85,h*1.6);q=Math.min(255,150+h*105)|0}
-  if(ed>.18&&t>m0-1){a=Math.max(a,.55);q=Math.max(q,170)}
+  if(ed>.18&&t>m0){a=Math.max(a,.55);q=Math.max(q,170)}
   if(a>0){pix[o]+=(P[q*3]-pix[o])*a;pix[o+1]+=(P[q*3+1]-pix[o+1])*a;pix[o+2]+=(P[q*3+2]-pix[o+2])*a}}}
 }
 
@@ -584,7 +588,7 @@ function ui(){
   hh=t.sp.h*ppm,ww=Math.max(t.sp.human?.5:t.sp.len*Math.abs(Math.sin(t.hd-t.az)),.3)*ppm;
  px.textContent=hh.toFixed(1)+' × '+ww.toFixed(1);
  let L=hh>=13?3:hh>=8?2:hh>=2?1:0;
- if(S.mode==='nvg'&&S.cenE<6){lv.textContent='For mørkt – bare støy';lv.className='lvl-1';return}
+ if(S.mode==='nvg'&&S.cenSNR<3){lv.textContent='For mørkt – bare støy';lv.className='lvl-1';return}
  lv.textContent=LV[L];lv.className=L?'lvl-'+L:'';
 }
 
@@ -628,6 +632,7 @@ $('#next').addEventListener('click',nextTarget);$('#clear').addEventListener('cl
 /* ---------- look around: drag, inertia, pinch, wheel, keys ---------- */
 const eye=$('#eye'),pts=new Map();let drag=false,lastMove=0,pinch0=0,zoom0=1;
 function hideHint(){$('#hint').classList.add('off')}
+setTimeout(hideHint,4000);
 function radPerCss(){return 240/eye.getBoundingClientRect().width/dispF()}
 eye.addEventListener('pointerdown',e=>{eye.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY,t:performance.now()});drag=true;S.aim=null;S.vy=S.vp=0;hideHint();
  if(pts.size===2){const[a,b]=[...pts.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);zoom0=S.zt}});
