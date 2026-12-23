@@ -28,11 +28,11 @@
   "material": "A4-stål"
  },
  "dpv.neseskruer": {
-  "label": "Låseskruer M5 A4, holder også nesen",
-  "material": "A4-stål"
+  "label": "Skrue M4 × 12, holder nesen",
+  "material": "A4"
  },
  "dpv.roer": {
-  "label": "Biltema PP-rør 110×3,8 SN8",
+  "label": "PP-rør 110 × 3,8 SN8",
   "material": "PP"
  },
  "dpv.plugg": {
@@ -56,8 +56,8 @@
   "material": "A4-stål"
  },
  "dpv.ventil": {
-  "label": "Vakuum-/avlastningsventil",
-  "material": "A4-stål"
+  "label": "Avlastningsventil M10, åpner ved 0,8 bar",
+  "material": "Aluminium"
  },
  "dpv.stoep1": {
   "label": "Epoksystøp i frontplugg",
@@ -119,7 +119,8 @@
   "material": "FR4"
  },
  "dpv.bms": {
-  "label": "JBD mini smart-BMS 7S 30 A (63×52×12)"
+  "label": "BMS JBD SP14S004, 30 A",
+  "material": "FR4"
  },
  "dpv.brett": {
   "label": "Elektronikkbur",
@@ -134,17 +135,16 @@
  "dpv.sikringsholder": {
   "label": "MAXI-holder (A)"
  },
- "dpv.forlading": {
-  "label": "Forladingsrelé 24 V (A)"
- },
  "dpv.motstand": {
-  "label": "Forladingsmotstand 47 Ω 10 W (A)"
+  "label": "Forladingsmotstand 47 Ω 10 W",
+  "material": "Keramikk"
  },
  "dpv.esp32": {
   "label": "ESP32-C3 SuperMini (22,5×18)"
  },
  "dpv.dcdc": {
-  "label": "DC-DC 29→5 V (A)"
+  "label": "Pololu D24V5F5, 5 V",
+  "material": "FR4"
  },
  "dpv.ntc": {
   "label": "NTC mellom cellene, til BMS"
@@ -156,7 +156,8 @@
   "label": "Komponenter på kortene"
  },
  "dpv.hall": {
-  "label": "Hall-/reed-følere: gass og nødstopp (A)"
+  "label": "Hall-føler DRV5023",
+  "material": "Elektronikk"
  },
  "dpv.navlokk": {
   "label": "Navlokk over skruer og aksel",
@@ -250,5 +251,17 @@
  "dpv.kabel": {
   "label": "Kort motorkabel fra ESC",
   "material": "NBR70"
+ },
+ "dpv.frontskruer": {
+  "label": "Settskrue M5 × 12, låser frontpluggen",
+  "material": "A4"
+ },
+ "dpv.styrekort": {
+  "label": "Styrekort for dødmannskretsen",
+  "material": "FR4"
+ },
+ "dpv.nmagnet": {
+  "label": "Neodymmagnet Ø8 × 5 i nødstoppen",
+  "material": "NdFeB"
  }
 }
