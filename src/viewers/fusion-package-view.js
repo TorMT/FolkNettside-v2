@@ -1,7 +1,7 @@
-import {inspectFusionPackage} from "../model/parsers/fusion-preview.js?v=8207e43554bb527000049acebd1a1178796884ad";
-import {parseFusionArchive} from "../model/parsers/fusion-archive.js?v=8207e43554bb527000049acebd1a1178796884ad";
-import {renderModelWorkbench} from "./model-workbench.js?v=8207e43554bb527000049acebd1a1178796884ad";
-import {downloadFusionScriptPackage} from "../engineering/fusion-installer.js?v=8207e43554bb527000049acebd1a1178796884ad";
+import {inspectFusionPackage} from "../model/parsers/fusion-preview.js?v=aa656c4c60aca085feb37cd9549a1f08b7b788af";
+import {parseFusionArchive} from "../model/parsers/fusion-archive.js?v=aa656c4c60aca085feb37cd9549a1f08b7b788af";
+import {renderModelWorkbench} from "./model-workbench.js?v=aa656c4c60aca085feb37cd9549a1f08b7b788af";
+import {downloadFusionScriptPackage} from "../engineering/fusion-installer.js?v=aa656c4c60aca085feb37cd9549a1f08b7b788af";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>
  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

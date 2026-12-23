@@ -1,5 +1,5 @@
 import {createAutodeskHubClient,validateHubConfig}
-  from "../platform/autodesk-hub-client.js?v=8207e43554bb527000049acebd1a1178796884ad";
+  from "../platform/autodesk-hub-client.js?v=aa656c4c60aca085feb37cd9549a1f08b7b788af";
 
 const escapeHTML=text=>String(text??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
