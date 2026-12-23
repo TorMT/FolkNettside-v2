@@ -204,3 +204,18 @@ test("door hinge plate project has checked-in photos and STL download",()=>{
  const detail=renderProjectDetail(project);
  assert.match(detail,/href="\.\/assets\/demos\/festeplate\/festeplate-stl\.zip" download/);
 });
+
+test("night optics embeds the look-through simulator as a self-contained page",()=>{
+ const project=projects.find(p=>p.slug==="nattoptikk");
+ assert.ok(project,"nattoptikk project card must exist");
+ const src="./assets/demos/nattoptikk/simulator.html";
+ assert.equal(project.embeds?.[0]?.src,src);
+ assert.ok(existsSync(new URL("../assets/demos/nattoptikk/simulator.html",import.meta.url)));
+ assert.ok(existsSync(new URL("../assets/demos/nattoptikk/se-gjennom.html",import.meta.url)),"old link must keep working");
+ const page=readFileSync(new URL("../assets/demos/nattoptikk/simulator.html",import.meta.url),"utf8");
+ assert.doesNotMatch(page,/(?:src|href)\s*=\s*["']https?:/i,"simulator must not load external resources");
+ assert.doesNotMatch(page,/@import|fonts\.googleapis|localStorage|sessionStorage|indexedDB|document\.cookie/,"simulator must run in a scripts-only sandbox");
+ const detail=renderProjectDetail(project);
+ assert.match(detail,/<iframe class="project-model-frame project-embed-frame" src="\.\/assets\/demos\/nattoptikk\/simulator\.html"/);
+ assert.match(detail,/sandbox="allow-scripts"/);
+});
