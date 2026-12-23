@@ -263,5 +263,13 @@
  "dpv.nmagnet": {
   "label": "Neodymmagnet Ø8 × 5 i nødstoppen",
   "material": "NdFeB"
+ },
+ "rotor.motoraksel": {
+  "label": "Motoraksel",
+  "material": "A4-stål"
+ },
+ "rotor.medbringer": {
+  "label": "Medbringerpinne",
+  "material": "A4-stål"
  }
 }

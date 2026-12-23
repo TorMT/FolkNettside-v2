@@ -24,11 +24,11 @@
   "material": "A4-stål"
  },
  "dpv.neseskruer": {
-  "label": "Låseskruer M5 A4, holder også nesen",
+  "label": "Skrue M4 × 12, holder nesen",
   "material": "A4-stål"
  },
  "dpv.roer": {
-  "label": "Biltema PP-rør 110×3,8 SN8",
+  "label": "PP-rør 110 × 3,8 SN8, massivt",
   "material": "PP"
  },
  "dpv.plugg": {
@@ -52,8 +52,8 @@
   "material": "A4-stål"
  },
  "dpv.ventil": {
-  "label": "Vakuum-/avlastningsventil",
-  "material": "A4-stål"
+  "label": "Avlastningsventil M10, åpner ved 0,8 bar",
+  "material": "Aluminium"
  },
  "dpv.haleskruer": {
   "label": "3 × M4×12 A4 til halekon",
@@ -110,12 +110,8 @@
   "label": "Nikkelstrimler 0,3 mm",
   "material": "A4-stål"
  },
- "dpv.isolasjon": {
-  "label": "Isolasjonsplate FR4 0,8 mm",
-  "material": "FR4"
- },
  "dpv.bms": {
-  "label": "JBD mini smart-BMS 7S 30 A (63×52×12)"
+  "label": "BMS JBD SP14S004, 30 A"
  },
  "dpv.brett": {
   "label": "Elektronikkbur",
@@ -130,17 +126,14 @@
  "dpv.sikringsholder": {
   "label": "MAXI-holder (A)"
  },
- "dpv.forlading": {
-  "label": "Forladingsrelé 24 V (A)"
- },
  "dpv.motstand": {
-  "label": "Forladingsmotstand 47 Ω 10 W (A)"
+  "label": "Forladingsmotstand 47 Ω 10 W"
  },
  "dpv.esp32": {
   "label": "ESP32-C3 SuperMini (22,5×18)"
  },
  "dpv.dcdc": {
-  "label": "DC-DC 29→5 V (A)"
+  "label": "Pololu D24V5F5, 5 V"
  },
  "dpv.ntc": {
   "label": "NTC mellom cellene, til BMS"
@@ -152,7 +145,7 @@
   "label": "Komponenter på kortene"
  },
  "dpv.hall": {
-  "label": "Hall-/reed-følere: gass og nødstopp (A)"
+  "label": "Hall-føler DRV5023"
  },
  "dpv.navlokk": {
   "label": "Navlokk over skruer og aksel",
@@ -240,15 +233,14 @@
   "material": "A4-stål"
  },
  "av.magnet": {
-  "label": "Neodymmagnet Ø8×5",
-  "material": "A4-stål"
+  "label": "To neodymmagneter Ø8 × 5 i stabel"
  },
  "dpv.noedsete": {
   "label": "Sete for nødstopp",
   "material": "PETG"
  },
  "dpv.noedstopp": {
-  "label": "Nødstopp-magnet til håndleddssnor",
+  "label": "Nødstoppknapp med snor til skrittstroppen",
   "material": "PETG"
  },
  "dpv.klemmer": {
@@ -262,5 +254,23 @@
  "dpv.kabel": {
   "label": "Hovedkabel 2 × 4 mm² + signal",
   "material": "NBR70"
+ },
+ "dpv.frontskruer": {
+  "label": "Settskrue M5 × 12, låser frontpluggen",
+  "material": "A4-stål"
+ },
+ "dpv.styrekort": {
+  "label": "Styrekort for dødmannskretsen"
+ },
+ "dpv.nmagnet": {
+  "label": "Neodymmagnet Ø8 × 5 i nødstoppen"
+ },
+ "rotor.motoraksel": {
+  "label": "Motoraksel",
+  "material": "A4-stål"
+ },
+ "rotor.medbringer": {
+  "label": "Medbringerpinne",
+  "material": "A4-stål"
  }
 }
