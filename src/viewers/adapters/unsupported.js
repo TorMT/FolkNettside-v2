@@ -1,4 +1,4 @@
-import {escapeHTML,extension} from "../utils.js?v=3bcaad48295b764d82c8c609de92a78bbd7bd139";
+import {escapeHTML,extension} from "../utils.js?v=e68c6432a529fd987bbc7b8d015eb703e5002123";
 export async function render(container,resource){
   const ext=extension(resource.path||resource.url||resource.name||"");
   const path=resource.url||resource.path;

@@ -1,6 +1,6 @@
-import {prepareHydroModel,solvePreparedWaterlineForVolume} from "./hydrostatics.js?v=3bcaad48295b764d82c8c609de92a78bbd7bd139";
-import {createHydroInclude} from "./hydro-selection.js?v=3bcaad48295b764d82c8c609de92a78bbd7bd139";
-import {attitudeMatrix,transformPoint,transformedModelDocument} from "../model/transforms.js?v=3bcaad48295b764d82c8c609de92a78bbd7bd139";
+import {prepareHydroModel,solvePreparedWaterlineForVolume} from "./hydrostatics.js?v=e68c6432a529fd987bbc7b8d015eb703e5002123";
+import {createHydroInclude} from "./hydro-selection.js?v=e68c6432a529fd987bbc7b8d015eb703e5002123";
+import {attitudeMatrix,transformPoint,transformedModelDocument} from "../model/transforms.js?v=e68c6432a529fd987bbc7b8d015eb703e5002123";
 
 function zBounds(prepared){
   let min=Infinity,max=-Infinity;

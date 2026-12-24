@@ -1,4 +1,4 @@
-import {actuatorDisk,actuatorDiskCurve} from "../propulsion/actuator-disk.js?v=3bcaad48295b764d82c8c609de92a78bbd7bd139";
+import {actuatorDisk,actuatorDiskCurve} from "../propulsion/actuator-disk.js?v=e68c6432a529fd987bbc7b8d015eb703e5002123";
 
 let fixturePromise;
 function esc(value){

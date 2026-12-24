@@ -1510,6 +1510,12 @@ a.project-row:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 /* Current (ongoing) project: badge, log table and embedded simulator */
 .project-current-badge{position:absolute;right:9px;top:9px;z-index:1;background:var(--accent);color:#04121a;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
 .project-row-current{outline:2px solid var(--accent);outline-offset:-2px}
+.project-scrapped-badge,.project-scrapped-label{background:#b42318;color:#fff;border-radius:999px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.project-scrapped-badge{position:absolute;right:9px;top:9px;z-index:1;padding:4px 8px;font-size:10px}
+.project-scrapped{margin:22px 0;padding:18px 20px;border:1px solid #b42318;border-left-width:6px;border-radius:var(--radius);background:color-mix(in srgb,#b42318 8%,var(--surface));color:var(--ink)}
+.project-scrapped h2{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 8px;font-size:20px}
+.project-scrapped-label{padding:5px 12px;font-size:13px}
+.project-scrapped p{margin:8px 0 0;line-height:1.55;max-width:75ch}
 .project-log-wrap{overflow-x:auto;max-width:100%}
 .project-log-table{border-collapse:collapse;width:100%;font-size:14px}
 .project-log-table th,.project-log-table td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
