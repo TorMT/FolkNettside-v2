@@ -903,6 +903,72 @@
     ]
   },
   {
+    "slug": "korkemagasin",
+    "title": "Korkemagasin til tappemaskin",
+    "type": "design",
+    "current": true,
+    "status": "Utkast · mål anslått fra bilde, ikke bygget eller testet",
+    "year": 2026,
+    "summary": "Et 3D-printet magasin som skal gi hver flaske sin bruskork på vei fra fylling til korking, uten motor.",
+    "problem": "Tappemaskinen har ti korkestempler, og i dag må hver kork settes inn for hånd.",
+    "solution": "Korkene helles i et sorteringsbrett og sklir ned en spiral til et utløp over flaskene. Hver flaske skal selv dra ut én kork. Magasinet klemmes på et rør bak maskinen, uten boring i maskinen.",
+    "skills": [
+      "Mekanisk design",
+      "3D-printing",
+      "Friksjon og toleranser"
+    ],
+    "tools": [
+      "Claude 3D Builds"
+    ],
+    "materials": [
+      "PETG",
+      "PLA",
+      "UHMW-PE glidetape",
+      "PVC-rør 110 mm"
+    ],
+    "process": [
+      "Ytre mål er hentet fra produsenten. Resten av maskinen er målt fra et bilde forfra.",
+      "Maskinen ble tegnet inn i modellen. Det viste at renna ville truffet en bjelke, så fallet ble senket fra 25° til 17,5°.",
+      "Kanaler, utløp og lepper er tilpasset 29 mm bruskork."
+    ],
+    "results": [
+      "Modellert plass til 32 korker, pluss det som ligger i brettet.",
+      "Beregnet friksjonsgrense er 0,32. Glidetape er antatt å gi ca. 0,2, men det er ikke målt.",
+      "Klaringen mellom utløpet og korkestempelet er bare ca. 1,5 mm i modellen.",
+      "Ikke avklart: om stemplene kan ta en kork som allerede ligger på flasken."
+    ],
+    "gallery": [
+      {
+        "src": "./assets/demos/korkemagasin/img/bakfra.jpg",
+        "alt": "3D-modell av tappemaskinen bakfra, med korkemagasinet på et rør klemt til rammen",
+        "caption": "Plassering bak maskinen. Baksiden er delvis gjettet"
+      },
+      {
+        "src": "./assets/demos/korkemagasin/img/henter-kork.jpg",
+        "alt": "Flasker på rad under utløpet, der de fremste har fått kork",
+        "caption": "Illustrasjon av korkhentingen, ikke en simulering"
+      }
+    ],
+    "files": [],
+    "links": [
+      {
+        "label": "Bygg og prøv i 3D",
+        "url": "./assets/builds/index.html?modell=korkemagasin",
+        "primary": true
+      }
+    ],
+    "embeds": [],
+    "log": [
+      {
+        "date": "24.12.2026",
+        "title": "Første utkast",
+        "result": "Modellert med maskinen rundt og tilpasset 29 mm bruskork; ikke bygget eller testet"
+      }
+    ],
+    "coverImage": "./assets/demos/korkemagasin/img/bakfra.jpg",
+    "coverAlt": "3D-modell av tappemaskinen bakfra, med korkemagasinet på et rør klemt til rammen"
+  },
+  {
     "slug": "siderkjoler",
     "title": "Siderkjøler",
     "type": "design",
