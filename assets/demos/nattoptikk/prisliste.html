@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nattoptikk – prisliste og testplan (Rev 2.5.1)</title>
+<meta name="description" content="Prisliste per modul og oppsett (anbefalt og rimelig, inkl. 25 % mva), strømvei, strømbudsjett og testplan for prototypen av den selvbygde nattoptikken.">
+<style>
+:root{color-scheme:dark;--bg:#11160f;--panel:#1a2117;--line:#2c3627;--ink:#e8eee4;--mute:#a9b4a2;--acc:#e8662a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:clamp(16px,4vw,48px) max(4vw,16px)}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0 0 .4em}
+h2{font-size:clamp(20px,3vw,26px);margin:2em 0 .5em;padding-top:.6em;border-top:1px solid var(--line)}
+p,li{max-width:75ch}
+a{color:var(--acc)}
+.tag{display:inline-block;margin:0 0 1em;padding:4px 10px;border:1px solid var(--acc);color:var(--acc);border-radius:999px;font-size:14px;font-weight:600}
+.tablewrap{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{background:var(--panel);color:var(--mute);font-weight:600}
+td[style*="right"],th[style*="right"]{white-space:nowrap}
+tr:last-child td{border-bottom:0}
+code{background:var(--panel);padding:1px 5px;border-radius:5px}
+.note{background:var(--panel);border-left:3px solid var(--acc);padding:12px 16px;border-radius:6px;color:var(--ink)}
+nav a{display:inline-block;margin-right:14px}
+</style>
+</head>
+<body><main>
+<nav><a href="../../../#/projects/nattoptikk">← Til prosjektet</a><a href="./simulator.html">Se gjennom</a></nav>
+<span class="tag">Klar til prototype · modellert og gjennomgått, ikke printet eller testet ennå</span>
+<h1>Nattoptikk – prisliste Rev 2.5.1 (24.12.2026)</h1>
+<p>Rev 2.5.1: kjernens GND til TP4056 OUT− (så cellevernet virker), 10 kΩ i serie på podbryterens EN, riktige tider for «pod på plass» (ca. 8–13 ms på, 2–7 ms av), presisert testplan og ærlig strømbudsjett (ca. 3,1–3,4 A gjennom 2808 i verste hjørne). Ingen prisendring (én 10 kΩ ekstra).</p>
+<p>Alle priser inkl. 25 % MVA, avrundet, uten frakt. USD er regnet ×13,5 inkl. MVA. Rader merket ✓ er sjekket i dag; resten er Rev 2-priser fra tidligere søk.
+<strong>Rimelig</strong> bytter bare deler som ikke er sikkerhetsdeler. Cellevern, NTC på laderen, cellholder, sikringer, myk lås og kraftkortet beholdes i begge kolonner.</p>
+<h2>Kjerne (én)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Del</th>
+<th style="text-align: right;">Anbefalt</th>
+<th style="text-align: right;">Rimelig</th>
+<th>Merknad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raspberry Pi Zero 2 W ✓</td>
+<td style="text-align: right;">184</td>
+<td style="text-align: right;">184</td>
+<td>Farnell 147,25 kr eks. MVA; levering fra juni 2027. Electrokit 199 SEK, tom til mars 2027</td>
+</tr>
+<tr>
+<td>18650-celle med vern, knappetopp ✓</td>
+<td style="text-align: right;">292</td>
+<td style="text-align: right;">150</td>
+<td>Anbefalt Nitecore NL1834 (Varusteleka 24,99 €, utsolgt nå). Rimelig: annen beskyttet 18650 med knappetopp</td>
+</tr>
+<tr>
+<td>Cellholder Keystone 1042P</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">70</td>
+<td>Beholdes: holder cellen fast (sikkerhet)</td>
+</tr>
+<tr>
+<td>TP4056 USB-C med vern, HW-373 v1.2.1 (26 × 17 mm) + NTC og motstander</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">30</td>
+<td>Beholdes: NTC stopper lading i kulde/varme (sikkerhet). Ta HW-373, ikke 28 mm-kort</td>
+</tr>
+<tr>
+<td>Myk av/på Pololu 2808</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">110</td>
+<td>Beholdes i begge (Rev 2.3): SS12-skyvebryteren tålte bare 0,3–0,5 A i en celleledning som tar opptil ca. 4 A</td>
+</tr>
+<tr>
+<td>Boost 5 V Pololu U3V40F5</td>
+<td style="text-align: right;">135</td>
+<td style="text-align: right;">35</td>
+<td>Rimelig: generisk 2 A boost (FP6277-type). Sjekk at den holder 5 V ved 1 A</td>
+</tr>
+<tr>
+<td>Drivstoffmåler MAX17048</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">40</td>
+<td>Rimelig: generisk MAX17048-kort</td>
+</tr>
+<tr>
+<td>Kraftkort: Pololu 5398 ideell-diode-par ✓, 5 × TPS2552DBV (felles 5V_EXT 26,1 kΩ ca. 1 A, fire grener 52,3 kΩ ca. 0,5 A), 5 × LM66100, to FET-par, TCA4307, lite kretskort</td>
+<td style="text-align: right;">335</td>
+<td style="text-align: right;">335</td>
+<td>Rev 2.5: felles grense på ca. 1 A ut, så 2808 holder seg under ca. 3 A. Rev 2.4: egen inngangsdiode per bussinngang, BUS_IN bare med kjernens lås på. 5398: 9,95 USD hos Pololu</td>
+</tr>
+<tr>
+<td>Nærhetssensor VCNL4040</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">0</td>
+<td>Rimelig: sløyfes, skjermen slukkes med B4 i stedet</td>
+</tr>
+<tr>
+<td>Skjerm 1,3" 240×240 ST7789</td>
+<td style="text-align: right;">230</td>
+<td style="text-align: right;">70</td>
+<td>Anbefalt Adafruit 4313. Rimelig: generisk ST7789-modul (sjekk hullbildet)</td>
+</tr>
+<tr>
+<td>Okularlinse 25 mm</td>
+<td style="text-align: right;">470</td>
+<td style="text-align: right;">60</td>
+<td>Anbefalt Edmund #66-008. Rimelig: VR-linse Ø25, f ca. 25 mm (bildet blir litt mykere i kantene)</td>
+</tr>
+<tr>
+<td>Fjærkontakter: 5-pins stripe (2,54 mm), én enkel 5 V-pinne og én kort «pod på plass»-pinne</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">60</td>
+<td>Rev 2.5: podens 5 V slås på bare ved full lås. Mill-Max 825-22-005-10-001101 ca. 210 kr</td>
+</tr>
+<tr>
+<td>Kuleplunger, 1/4"-innsats, skruer, kobber, termopute</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">110</td>
+<td></td>
+</tr>
+<tr>
+<td>4 taktile brytere + hullkort</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+<td></td>
+</tr>
+<tr>
+<td>microSD 32 GB</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">70</td>
+<td></td>
+</tr>
+<tr>
+<td>2 busskontakter + ID-brikke + ledning</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">95</td>
+<td></td>
+</tr>
+<tr>
+<td>Rev 2.2-småting: BAT54, JST-SH 6- og JST-PH 4-kontakt, AO3401 + 2N7002 (IR-bryter)</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">28</td>
+<td>Retter av/på-lesing. Pinnene i klipsportene skal være døde eller sikret</td>
+</tr>
+<tr>
+<td>Rev 2.3–2.5-småting: 5 A SMD-sikring ved holderen, 1,1 A PTC 1812 (IR), R_PROG 2,4 kΩ, BAT54A, 4,7 kΩ ×5, 10 kΩ ×7, 15 kΩ, 100 kΩ, 0,47 µF, 150 Ω ×2, 52,3 kΩ ×4, 26,1 kΩ, loddebro MAIN</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">32</td>
+<td>Sikringer og vern (sikkerhet). Samme tall som i byggeguiden</td>
+</tr>
+<tr>
+<td><strong>Sum kjerne</strong></td>
+<td style="text-align: right;"><strong>2511</strong></td>
+<td style="text-align: right;"><strong>1489</strong></td>
+<td>Uten kompass (valgfritt, se Navigasjon)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Termisk pod (AeroMini 256, 9 mm)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Del</th>
+<th style="text-align: right;">Anbefalt</th>
+<th style="text-align: right;">Rimelig</th>
+<th>Merknad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AeroMini 256 USB, 9 mm</td>
+<td style="text-align: right;">2400</td>
+<td style="text-align: right;">2400</td>
+<td>Rev 2-pris. Fant ingen billigere 256×192 med smal linse i dag (Sipeed T256s ca. 219 USD har 56° og gir kortere rekkevidde)</td>
+</tr>
+<tr>
+<td>Kontaktputer (signal, 5 V og sansepute på samme lille kretskort), ID-brikke, MCP1700 3,3 V, USB-ledning</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">65</td>
+<td>Rev 2.5: kodet knast, sanseputen er jordet</td>
+</tr>
+<tr>
+<td><strong>Sum</strong></td>
+<td style="text-align: right;"><strong>2465</strong></td>
+<td style="text-align: right;"><strong>2465</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>NVG-pod (IMX462, 16 mm)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Del</th>
+<th style="text-align: right;">Anbefalt</th>
+<th style="text-align: right;">Rimelig</th>
+<th>Merknad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IMX462-kamera ✓</td>
+<td style="text-align: right;">810</td>
+<td style="text-align: right;">300</td>
+<td>Waveshare IMX462 (A) er nå 59,99 USD. Rimelig: generisk IMX462 med M12 (ikke verifisert, sjekk at den støttes av libcamera)</td>
+</tr>
+<tr>
+<td>16 mm M12-linse</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">80</td>
+<td></td>
+</tr>
+<tr>
+<td>FFC 22→15 pin, kontaktputer (signal, 5 V og sansepute), ID-brikke, MCP1700 3,3 V</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">80</td>
+<td>Rev 2.5: kodet knast</td>
+</tr>
+<tr>
+<td><strong>Sum</strong></td>
+<td style="text-align: right;"><strong>970</strong></td>
+<td style="text-align: right;"><strong>460</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>IR-klips (850/940 nm)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Del</th>
+<th style="text-align: right;">Anbefalt</th>
+<th style="text-align: right;">Rimelig</th>
+<th>Merknad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SFH 4715AS eller 4725AS på stjerne</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">70</td>
+<td></td>
+</tr>
+<tr>
+<td>Carclo-optikk</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">50</td>
+<td></td>
+</tr>
+<tr>
+<td>AMC7135-driver (2 × 350 mA), knapp</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">20</td>
+<td>Vernet (1,1 A PTC og IR-bryter) sitter i kjernen</td>
+</tr>
+<tr>
+<td>JST-PH 4-plugg og ledning</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td>IR_EN-bryteren sitter i kjernen</td>
+</tr>
+<tr>
+<td><strong>Sum</strong></td>
+<td style="text-align: right;"><strong>150</strong></td>
+<td style="text-align: right;"><strong>150</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Avstandsmåler-klips</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Del</th>
+<th style="text-align: right;">Anbefalt</th>
+<th style="text-align: right;">Rimelig</th>
+<th>Merknad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ERDI LR1000E2, 905 nm klasse 1, 4–1000 m ✓</td>
+<td style="text-align: right;">1080</td>
+<td style="text-align: right;">1080</td>
+<td>80 USD inkl. frakt (erdicn.com). Pluss eventuelt tollgebyr. Protokoll i lrf-protokoll.md</td>
+</tr>
+<tr>
+<td>AP2112K-3.3 på lite kort</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">40</td>
+<td>Modulen på 3,3 V, så TX er trygg for Pi-en</td>
+</tr>
+<tr>
+<td>JST-SH 6-pins ledning 100 mm</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">30</td>
+<td>5 V (egen TPS2552 i kjernen som DETECT slår på), GND, TX, RX, DETECT, knapp</td>
+</tr>
+<tr>
+<td><strong>Sum</strong></td>
+<td style="text-align: right;"><strong>1150</strong></td>
+<td style="text-align: right;"><strong>1150</strong></td>
+<td>Var 2330 kr i Rev 2.1</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Hengselbro</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Del</th>
+<th style="text-align: right;">Anbefalt</th>
+<th style="text-align: right;">Rimelig</th>
+<th>Merknad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 bussplugger, M3-skruer, innsatser</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">80</td>
+<td>Armene printes i PETG</td>
+</tr>
+<tr>
+<td><strong>Sum</strong></td>
+<td style="text-align: right;"><strong>80</strong></td>
+<td style="text-align: right;"><strong>80</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Oppsett</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Oppsett</th>
+<th style="text-align: right;">Anbefalt</th>
+<th style="text-align: right;">Rimelig</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Termisk alt-i-ett (kjerne + termisk pod)</td>
+<td style="text-align: right;">4976</td>
+<td style="text-align: right;">3954</td>
+</tr>
+<tr>
+<td>NVG alt-i-ett (kjerne + NVG-pod + IR)</td>
+<td style="text-align: right;">3631</td>
+<td style="text-align: right;">2099</td>
+</tr>
+<tr>
+<td>Termisk + avstandsmåler</td>
+<td style="text-align: right;">6126</td>
+<td style="text-align: right;">5104</td>
+</tr>
+<tr>
+<td>Fusjonskikkert (2 kjerner, termisk + NVG/IR, hengsel)</td>
+<td style="text-align: right;">8687</td>
+<td style="text-align: right;">6133</td>
+</tr>
+<tr>
+<td>Fusjonskikkert + avstandsmåler</td>
+<td style="text-align: right;">9837</td>
+<td style="text-align: right;">7283</td>
+</tr>
+<tr>
+<td>Navigasjon (kompass i kjernen + GNSS-modul), tillegg</td>
+<td style="text-align: right;">1125</td>
+<td style="text-align: right;">569</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kutt per kjerne (rimelig mot anbefalt): ca. 1025 kr. NVG-pod: 510 kr. Avstandsmåler: 1180 kr billigere med LR1000E2 direkte fra ERDI.
+Rev 2.3 gjorde hver kjerne ca. 210 kr dyrere (anbefalt) og ca. 315 kr dyrere (rimelig). Rev 2.4 la til ca. 105–110 kr per kjerne. Rev 2.5 legger til ca. 35 kr per kjerne: den felles 5V_EXT-bryteren, «pod på plass»-pinnen og RC-leddet.
+D (kjerne, okular og pakke) og F (hjernebro) er bare konsept i denne prototypen, og er ikke priset som byggbare. Strømveien deres kommer i en senere revisjon.</p>
+<h2>Hjernen er vanskelig å få tak i nå</h2>
+<ul>
+<li>Raspberry Pi Zero 2 W: Farnell ca. 184 kr inkl. MVA, levering fra juni 2027. Electrokit 199 SEK, tom til ca. mars 2027. Komplett fører den ikke lenger. Sett varsel hos Farnell, Electrokit, Elfa og Kjell.</li>
+<li>Alternativ: Radxa Zero 3W, samme størrelse og 40-pinners liste, med kamerakontakt. RS: ca. 766 kr inkl. MVA (4 GB/32 GB eMMC), også tom til april 2027. Programvaren bruker libgpiod, men kamera og skjerm er ikke testet på den.</li>
+<li>Med Radxa blir hver kjerne ca. 580 kr dyrere enn tabellen.</li>
+</ul>
+<h2>Budsjettet</h2>
+<p>Målet var 2–3 000 kr. NVG alt-i-ett i rimelig utgave havner rundt 2099 kr og er innenfor. Termisk alt-i-ett havner rundt 3954 kr fordi sensoren alene koster ca. 2 400 kr. Det finnes ingen trygg vei under 3 000 kr for termisk med 256×192 og smal linse uten å kutte i sikkerhetsdelene.</p>
+<p>Kilder: ERDI (erdicn.com), Botland (HW-373), Pololu, Adafruit, Edmund Optics, Farnell Norge, Electrokit, Komplett, RS Sverige, Varusteleka, Waveshare, raspberry.tips (lagerstatus 7.12.2026).</p>
+<h2>Moduler med ID-brikke (Rev 2.2)</h2>
+<p>Hver pod, klips og modul med 24C02 eller sensor får en MCP1700-3302 (ca. 5 kr), så brikkene går på 3,3 V. Pakken under bruker Adafruit 4712 LC709203F (ca. 135 kr) i stedet for MAX17048, så den ikke krasjer med batterimodulen på 0x36. Okularmodulen trenger en JST-SH 8-pins skjermledning (ca. 30 kr).</p>
+<h2>Mål sjekket mot datablad (Rev 2.2)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Del</th>
+<th>Datablad</th>
+<th>I modellen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pololu 2808</td>
+<td>15,2 × 17,8 × 3,0 mm</td>
+<td>Rettet fra 15 × 10. Står nå på høykant på innsiden av høyre vegg</td>
+</tr>
+<tr>
+<td>Pololu U3V40F5</td>
+<td>15,2 × 15,2 × 5,6 mm</td>
+<td>Rettet (komponenthøyde 4,6 mm)</td>
+</tr>
+<tr>
+<td>Adafruit 4313</td>
+<td>35,8 × 35,8 × 5,3 mm, hull Ø2,5 med 33 × 30 mm deling</td>
+<td>Skruehull rettet fra 30,4 × 30,4</td>
+</tr>
+<tr>
+<td>Edmund 66-008</td>
+<td>Ø25, EFL 25, BFL 20,52, CT 7,4 mm</td>
+<td>Stemmer</td>
+</tr>
+<tr>
+<td>TP4056 HW-373 v1.2.1</td>
+<td>26 × 17 mm</td>
+<td>Stemmer. Mange USB-C-kort er 28 mm og passer ikke</td>
+</tr>
+<tr>
+<td>ERDI LR1000E2</td>
+<td>25,7 × 13,3 × 24,6 mm</td>
+<td>Nytt sete og vindu i huset</td>
+</tr>
+<tr>
+<td>GX16-7 (samme skall som GX16-6)</td>
+<td>hull 15,7 mm, maks 6 mm panel</td>
+<td>Rev 2.4: 7 pinner for krysset MATE. Sjekk at panelhullet passer delen du får</td>
+</tr>
+<tr>
+<td>Adafruit 5469/5467 magnetkontakt</td>
+<td>2,2 mm deling, 3 A</td>
+<td>Ytre mål står i en tegning som ikke kunne leses herfra. Mål før du printer munningen</td>
+</tr>
+<tr>
+<td>MAX17048 (5580), VCNL4040 (4161)</td>
+<td>Adafruit-sidene kunne ikke åpnes herfra</td>
+<td>Kortene limes, så målene er ikke kritiske</td>
+</tr>
+<tr>
+<td>Svalehale for hjelmfeste</td>
+<td>Ingen offentlig tegning funnet</td>
+<td>Prøvebit med tre bredder, tail_w settes etter prøven</td>
+</tr>
+<tr>
+<td>Bajonett (Rev 2.5)</td>
+<td>Egen konstruksjon</td>
+<td>Kodet: én port 14 mm, knast 12,5 mm, de andre 10,5/9 mm. Spor med hardt stopp ved lås. Print bajonettprøven først</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Testplan for prototypen (Rev 2.5.1)</h2>
+<ul>
+<li>1 Prøvebiter (PLA er greit her): svalehale-prøven, en munningsprøve og en bajonettprøve (port og knast). Velg svalehalen som klikker fast i festet ditt, og sett tail_w. Sjekk at poden bare går inn én vei, og at den vris riktig vei (med klokka sett forfra) inn til stoppet.</li>
+<li>2 Mål delene: TP4056 (26 × 17), 2808 (15,2 × 17,8), 5398 (19,1 × 19,7), skjermens hull (33 × 30), kompasskortet (25,4 × 17,8), fjærpinnene og avstandsmåleren. Juster før du printer.</li>
+<li>3 Magnetfelt: kompasskortet på en prøvebit med en busskontakt der munningen skal sitte. Les feltet med kontakten på og av (programmets kompassvisning). Endrer det seg mye, kalibrer per oppsett, eller flytt kontakten ut.</li>
+<li>a Motstand med strømmen av: 5 V–GND, celle+–GND og hver munningspinne mot naboen. Ingen kortslutning. Sjekk at cellholderens + står ved merket + i bunnplaten.</li>
+<li>b Benkkilde i stedet for celle, i trinn: først 4,0 V med 0,1 A grense uten Pi. Så 1–1,5 A grense med Pi (0,5 A er for lite til at Pi-en starter gjennom boosten).</li>
+<li>c NTC uten celle: benkkilden som «celle», med ca. 8 Ω last parallelt (en benkkilde kan ikke ta imot ladestrøm), eller en ekte beskyttet celle. USB inn. Ca. 31 kΩ og ca. 4,2 kΩ i NTC-plassen skal begge stoppe ladingen. Med ca. 10 kΩ skal den lade ca. 0,5 A: les det på en USB-måler.</li>
+<li>d Én munning om gangen: bro fra høyre munning til en annen, påslått modul (broens frie ende alene gir ingen MATE). Mål at venstre munning og pakkekontakten forblir døde. Så omvendt.</li>
+<li>e Strømgrense: slå på munningen ved å jorde dens MATE-pinne, og sett høyst 5 Ω last, eller en kortslutning, på den. Den skal begrense til ca. 0,5 A uten at cellevernet eller boosten faller ut.</li>
+<li>f Uten Pi: mål tomgangsspenning på GPIO 9, SDA/SCL (2/3), buss 3 (23/24) og GPIO 20 (DETECT, ca. 3,0 V). Aldri over 3,3 V.</li>
+<li>g OFF på 2808 mens Pi-en starter: under 0,6 V (2808 slår av først over 1 V).</li>
+<li>h IR: med GPIO 26 lav skal IR-pinnen være død. Bruk en ekte celle eller en kilde på minst 3 A. Sett GPIO 26 høy og kortslutt pinnen kort gjennom 1 Ω (minst 5 W, den får ca. 3,5 A et øyeblikk): PTC-en eller cellevernet (DW01) skal løse ut. Begge er godkjent. Avstandsmålerens 5 V-pinne: død uten klips, også i det strømmen slås på, og med DETECT jordet skal en kort kortslutning begrenses til ca. 0,5 A.</li>
+<li>i To kjerner: lås den ene av, koble broen og mål at den forblir av, og at I²C-pinnene ikke mater den (TCA4307 av på partneren). Slå begge på og mål strømmen over broen (høyst ca. 0,5 A).</li>
+<li>j Tilbakemating: kjernen av, 5 V fra benkkilde (0,1 A grense) på en munningspinne. Det skal ikke gå strøm inn.</li>
+<li>k Boost-isolasjon: benkkilde på en munning med låsen på. Mål at det ikke går strøm bakover inn i boostens utgang.</li>
+<li>l IR-PTC: lampen på i 10 min i et lukket skall på ca. 40 °C. PTC-en skal ikke løse ut.</li>
+<li>m Pod: mål at 5 V-pinnen er død i en tom boring. Prøv å sette poden inn i alle tre stillinger: bare den riktige skal gå. Vri poden sakte på og av med oskilloskop på 5 V-pinnen, podens GND og GPIO 2/3: GND skal koble før 5 V, 5 V skal komme først ved full lås, og SDA/SCL skal aldri gå over 3,3 V.</li>
+<li>n Løs ende: bro eller kabel i én kjerne, den andre enden fri. Mål at pinnene i den frie enden er døde.</li>
+<li>o Jord først podens «pod på plass»-pinne og DETECT, så podgrenen og avstandsmålerens gren slår seg på. Belast så alle grener på grensen samtidig (begge munninger, pod og avstandsmåler), først med en ekte celle på ca. 3,3 V, så med benkkilde på 3,0–3,1 V for å vise spenningsfallet i cellen. Mål strømmen gjennom 2808: regn med ca. 3,1–3,4 A i dette hjørnet. Det varmer 2808, men skal ikke få den til å svikte. Kjør det kort. 5V_EXT skal begrense rundt 1 A. Slå så på IR: det er godkjent at cellevernet slår av, men ingenting skal bli varmt.</li>
+<li>4 Avstandsmåler i løkke: USB-seriell på 3,3 V mot PC, så på Pi-en.</li>
+<li>5 Skjerm, knapper, nærhetssensor og kompass (kalibrer med åttetall, og sjekk aksene med nord/øst/sør/vest-testen for hver brikke).</li>
+<li>6 Hele enheten i 30 min: logg vcgencmd measure_temp og skalltemperaturen. Avbryt hvis skallet går over 45 °C.</li>
+<li>Ingenting her er printet eller testet ennå. La en kyndig se over batteri- og strømkoblingen før første bruk.</li>
+</ul>
+<h2>Strømvei (Rev 2.5)</h2>
+<ul>
+<li>Celle + → 5 A sikring rett på holderens pluss → TP4056 B+. Celle − → B−. Kjernens GND = TP4056 OUT−, bare cellen på B− (laderkortets cellevern bryter på minussiden, så all annen GND må gå til OUT−, ellers blir vernet forbikoblet). Lad bare fra USB-C, aldri fra bussen. Det er ikke reversvern: sjekk + og − i bunnplaten før cellen settes i.</li>
+<li>TP4056 OUT+ → myk lås (Pololu 2808) VIN og → IR-grenen. 2808 VOUT → boost (U3V40F5) VIN.</li>
+<li>Boost 5 V → inngang A (VIN A) på Pololu 5398. 5398 OUT er kjernens 5 V-skinne → Pi pinne 2.</li>
+<li>Strøm inn fra bussen, én ideell diode per inngang (LM66100, CE → VOUT, ST → GND):</li>
+<li>venstre munning, pinne 1–2 → LM66100 → BUS_IN</li>
+<li>høyre munning, pinne 1–2 → LM66100 → BUS_IN</li>
+<li>pakkekontaktens 5 V → LM66100 → BUS_IN</li>
+<li>BUS_IN → AO3401 P-FET (source mot BUS_IN, 100 kΩ gate–source) → 5398 inngang B, på VINR-pinnen (20 mΩ). En 2N7002 med gate på 2808 VOUT (100 kΩ ned til GND) trekker gaten lav. BUS_IN slippes derfor inn bare når kjernens egen lås er på.</li>
+<li>5V_EXT: 5 V-skinnen → én felles TPS2552 (R_ILIM 26,1 kΩ 1 %, ca. 1 A, EN fast til GND). Alt kjernen sender ut, går gjennom denne.</li>
+<li>Ut til hver munning: 5V_EXT → TPS2552 (R_ILIM 52,3 kΩ 1 %, ca. 0,5 A) → LM66100 → bare den munningens pinne 1–2. EN (aktiv lav) fra munningens egen MATE, med 10 kΩ pull-up til 5 V.</li>
+<li>Hvorfor den andre munningen er død: strøm som går ut på høyre munning, kan gå tilbake inn i BUS_IN gjennom høyre inngangsdiode, men aldri ut av BUS_IN igjen. Venstre og pakkens inngangsdioder sperrer, og venstre utgang er av til venstre MATE jordes.</li>
+<li>Pakkekontakten: kjernen sender ikke strøm ut her. MATE-pinnen er jordet i kjernen, så pakken vet at den sitter.</li>
+<li>GPIO 9 (noe er plugget i en munning): BAT54A med felles anode på GPIO 9 og 10 kΩ pull-up til 3,3 V der. Katodene til høyre og venstre MATE.</li>
+<li>Poden: 5V_EXT → TPS2552 (52,3 kΩ, ca. 0,5 A) → den enkle 5 V-fjærpinnen øverst i bajonetten. EN har 100 kΩ og 0,47 µF til 5 V, og trekkes lav gjennom 10 kΩ av «pod på plass»-pinnen når den møter podens jordede sansepute ved full lås. Det gir ca. 8–13 ms forsinkelse på, og av innen ca. 2–7 ms når poden vris løs. En egen 10 kΩ sitter i serie rett på EN-pinnen, så kondensatoren ikke trekker EN under GND når strømmen går av. SDA og SCL til stripa nederst går gjennom 150 Ω hver.</li>
+<li>Avstandsmåleren: 5V_EXT → TPS2552 (52,3 kΩ, ca. 0,5 A) → JST-SH pinne 1. EN = DETECT (GPIO 20), med 10 kΩ til 5 V og 15 kΩ til GND (hviler på ca. 3,0 V, under 3,3 V for Pi-en). Pinnen er død til klipsen jorder DETECT, også i øyeblikket strømmen slås på.</li>
+<li>IR: TP4056 OUT+ → 1,1 A PTC (1812) → AO3401 (source). Gate 100 kΩ til samme node. 2N7002 fra GPIO 26 trekker gaten lav, med 100 kΩ fra 2N7002-gaten til GND. Drain → JST-PH pinne 1. Lampen går ikke gjennom 2808, men er av når Pi-en er av.</li>
+<li>MAX17048, VCNL4040 og kompasset: VIN og I²C pull-up fra Pi-ens 3,3 V, aldri fra VBAT. Fjern eventuelle pull-up-motstander til VBAT på et generisk kort.</li>
+<li>TCA4307: Pi-siden på buss 3 (GPIO 23/24), med 4,7 kΩ pull-up til 3,3 V i alle kjerner. Bussiden ut til munningene, med 4,7 kΩ pull-up bare på hovedkjernen.</li>
+<li>Loddebro MAIN (3 pads, midten = 3,3 V): venstre pad til bussidens to pull-ups, høyre pad til TCA4307 EN (10 kΩ ned til GND). Lodd alle tre på hovedkjernen. La den stå åpen på partner-kjernen: da er EN lav og bussidens pull-ups frakoblet. Sett samme rolle i programmet.</li>
+<li>2808: knappen fra A til GND (bare på). OFF ← GPIO 4 med 4,7 kΩ ned til GND. Låsen holder seg selv på.</li>
+<li>GPIO 12 ← BAT54 fra A (katode mot A). Programmet slår på Pi-ens pull-up.</li>
+<li>Kraftkortet har mange små SC-70-, SOT-23- og VSSOP-deler. Et lite bestilt kretskort er enklere enn hullkort med ca. 15 adapterkort.</li>
+<li>Mål først, før Pi-en kobles til, og følg testplanen a–o.</li>
+</ul>
+<h2>Strømbudsjett (Rev 2.5)</h2>
+<ul>
+<li>Fra cellen, ved 3,3–3,6 V og ca. 88 % virkningsgrad i boosten.</li>
+<li>Vanlig bruk: Pi ca. 0,5 A, skjerm 0,05 A, pod ca. 0,2 A, avstandsmåler i snitt ca. 0,15 A og en okularmodul ca. 0,1 A. Det blir ca. 1,0 A på 5 V og ca. 1,6 A gjennom 2808. IR-lampen (0,7 A) går utenom 2808, så cellen gir da ca. 2,3 A.</li>
+<li>Verst tenkelig: den felles 5V_EXT-grensen tillater høyst ca. 1,07 A ut, uansett hvor mange grener som står på grensen. Med Pi og skjerm (0,65 A) blir det ca. 1,72 A på 5 V, og ved 3,3 V celle ca. 2,96 A gjennom 2808. Det er på grensen av 2808-ens 3 A. Når cellen synker under last, boosten blir mindre effektiv ved høy strøm og Pi-en har topper, blir det i praksis ca. 3,1–3,4 A i dette hjørnet der alle grener står på grensen samtidig. Det gir varme i 2808, ikke svikt. Programmet slår av IR under ca. 3,5 V celle og mens avstandsmåleren måler kontinuerlig, og en maskinvare-vakthund starter Pi-en på nytt hvis den henger, så GPIO 26 faller og lampen slukkes.</li>
+<li>Med IR på i tillegg gir cellen ca. 3,7 A. Da kan laderkortets cellevern (DW01, løser ut rundt 2,5–3,75 A) slå av først. Det er siste skanse, sammen med 5 A-sikringen. Testplan o måler dette.</li>
+<li>To kjerner: 5398 velger den høyeste inngangen, og to boostere kan avvike litt. Den ene kjernen kan da mate den andre med opptil ca. 0,5 A over broen i vanlig bruk. Det er begrenset av munningens bryter og den felles grensen, og varmer ingenting, men det trekker litt av den ene cellen. Testplan i måler strømmen over broen.</li>
+</ul>
+<h2>Navigasjon (Rev 2.5, valgfritt)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Del</th>
+<th style="text-align: right;">Anbefalt</th>
+<th style="text-align: right;">Rimelig</th>
+<th>Merknad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kompass i kjernen</td>
+<td style="text-align: right;">265</td>
+<td style="text-align: right;">195</td>
+<td>Anbefalt Adafruit 4517 (LSM6DSOX + LIS3MDL, 0x6A/0x1C). Rimelig Adafruit 4413 (LSM303AGR, 0x19/0x1E), Electrokit 199 SEK</td>
+</tr>
+<tr>
+<td>STEMMA QT-ledning 50 mm</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+<td>Til I²C1</td>
+</tr>
+<tr>
+<td><strong>Sum kompass</strong></td>
+<td style="text-align: right;"><strong>280</strong></td>
+<td style="text-align: right;"><strong>210</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>GNSS-kort</td>
+<td style="text-align: right;">695</td>
+<td style="text-align: right;">209</td>
+<td>Anbefalt SparkFun GPS-21834 SAM-M10Q (0x42). Rimelig DFRobot TEL0157 L76K (0x20), Farnell levering fra 30.12. Antenne ca. 60 kr ekstra hvis den ikke følger med (ikke verifisert)</td>
+</tr>
+<tr>
+<td>ID-brikke 24C02 (0x57), MCP1700, kondensatorer</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+<td></td>
+</tr>
+<tr>
+<td>8-pins magnetkontakt (sokkel)</td>
+<td style="text-align: right;">135</td>
+<td style="text-align: right;">135</td>
+<td>Adafruit 5469-par, sokkelhalvdelen brukes her</td>
+</tr>
+<tr>
+<td>Hus og bunnplater</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>Printes i PETG/ASA</td>
+</tr>
+<tr>
+<td><strong>Sum GNSS-modul</strong></td>
+<td style="text-align: right;"><strong>845</strong></td>
+<td style="text-align: right;"><strong>359</strong></td>
+<td>Pluss kabeladapter (GX16-7) og kabel hvis den sitter på hjelmen</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Liten boks (52 × 58 × 18 mm) med GNSS på I²C buss 3: SparkFun SAM-M10Q (u-blox M10, 0x42, ca. 695 kr) eller DFRobot TEL0157 (L76K, 0x20, ca. 209 kr, pluss antenne ca. 60 kr hvis den ikke følger med). ID-brikke 24C02 på 0x57 og MCP1700 3,3 V inni.</li>
+<li>Patch-antennen ligger med forsiden opp rett under taket, som er 2 mm plast. Ingen metall, magnet eller skrue nærmere enn 10 mm over den. Print huset med taket ned.</li>
+<li>To bunnplater: svalehale-sko til hjelmfestet (samme tail_w som prøvebiten) og klips for 25 mm reim. Begge er bare for hjelm og reim.</li>
+<li>Kobles til en kjerne med kabeladapteren (GX16-7) og kabel inntil ca. 1,2 m. Modulen tar bare imot strøm (ca. 15–40 mA), og har ingen bryter.</li>
+<li>Kompasset sitter i kjernen, ikke her, fordi det må følge optikken. Det står ca. 50 mm fra sidekontaktene (ca. 42 mm fra magnetene), så kalibrer per moduloppsett. Det fantes ikke plass 60 mm unna i skallet.</li>
+<li>ID-brikken 24C02 på 0x57: A0, A1 og A2 til 3,3 V.</li>
+<li>Pris anbefalt / rimelig: modulen ca. 845 / 360 kr, kompass i kjernen ca. 280 / 210 kr.</li>
+</ul>
+<p>Ingenting er printet eller testet ennå. Sikringer, strømgrenser og vern er ment å begrense skade ved feil, men det må måles. La en kyndig se over batteri- og strømkoblingen før første bruk.</p>
+<p class="note">Kun for observasjon (håndholdt, stativ og hjelmfeste), aldri på våpen. Ingenting her er printet eller testet ennå. Sikringer, strømgrenser og vern er ment å begrense skade, men en kyndig person bør se over batteri- og strømkoblingen før første bruk. Sjekk hvilke regler som gjelder for nattoptikk der du jakter, og bestem aldri skudd ut fra et termisk bilde alene.</p>
+</main></body></html>
