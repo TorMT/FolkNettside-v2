@@ -6,7 +6,7 @@
     "source": "trondheim_dykke_DG_oppdatert_2026-10-04.xlsx",
     "source_kind": "canonical research master with DG Google My Maps additions",
     "records": 88,
-    "with_coordinates": 67,
+    "with_coordinates": 68,
     "warning": "Source-backed planning dataset. Coordinates and operational conditions may be stale or approximate. No unpublished sensitive coral positions are included. Verify access, weather/current, protection rules and qualification locally before diving."
   },
   "features": [
@@ -222,8 +222,8 @@
         "Dybde_min_m": 0,
         "Dybde_max_m": 50,
         "Kilde_nivå": "Nivå 2",
-        "Adkomst": null,
-        "Bunn_terreng": null,
+        "Adkomst": "Litt kronglete ned en steinrøys.",
+        "Bunn_terreng": "Vegg",
         "Strøm_fare_forbehold": "Dybde opptil ca. 50 m i regional tabell",
         "Observert_dyreliv": null,
         "Mulig_rapportert_dyreliv": null,
@@ -234,9 +234,11 @@
         "Notater": "Trenger lokal verifisering.",
         "source_urls": [
           "https://dykkepedia.com/wiki/Kategori%3ATr%C3%B8ndelag",
-          "https://dykkepedia.com/wiki/Tr%C3%B8ndelag"
+          "https://dykkepedia.com/wiki/Tr%C3%B8ndelag",
+          "https://dykkepedia.com/wiki/Kalurdalen"
         ],
-        "verified_date": "2026-10-04"
+        "verified_date": "2026-10-04",
+        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"
       }
     },
     {
@@ -298,7 +300,7 @@
         "Lon": 10.099933,
         "Dybde_min_m": 24,
         "Dybde_max_m": null,
-        "Kilde_nivå": null,
+        "Kilde_nivå": "Nivå 2 (Dykkepedia)",
         "Adkomst": "Krevende landrute ifølge eldre guide",
         "Bunn_terreng": "Korallforekomst fra ca. 24 m",
         "Strøm_fare_forbehold": "Sårbart habitat; historisk endring dokumentert",
@@ -315,7 +317,8 @@
           "https://www.havaksjonen.no/project-baseline-trondheim/",
           "https://prod.statsforvalteren.no/nb/trondelag/privatperson/natur-og-friluftsliv/nyheter/2026/09/nye-info-tavler-skal-gjere-det-enklare-a-ta-omsyn-til-korallane2/"
         ],
-        "verified_date": "2026-10-04"
+        "verified_date": "2026-10-04",
+        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"
       }
     },
     {
@@ -408,7 +411,7 @@
         "Lon": 10.324531,
         "Dybde_min_m": null,
         "Dybde_max_m": null,
-        "Kilde_nivå": null,
+        "Kilde_nivå": "Nivå 1 (Dykkepedia)",
         "Adkomst": "God parkering og enkel rigging",
         "Bunn_terreng": "Sand/mudder/stein",
         "Strøm_fare_forbehold": "Mye tapt fiskesene/sluk; klar entanglement-risiko",
@@ -424,7 +427,8 @@
           "https://projectbaseline.no/bevare/",
           "https://www.reddit.com/r/trondheim/comments/1v3aati/fishing/"
         ],
-        "verified_date": "2026-10-04"
+        "verified_date": "2026-10-04",
+        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"
       }
     },
     {
@@ -447,7 +451,7 @@
         "Lon": 10.312353,
         "Dybde_min_m": 0,
         "Dybde_max_m": 25,
-        "Kilde_nivå": null,
+        "Kilde_nivå": "Nivå 2 (Dykkepedia)",
         "Adkomst": "Landdykk; kurssted",
         "Bunn_terreng": "Sand/skråning nær land; betongelementer/stein etter svømmetur",
         "Strøm_fare_forbehold": "Lang overflatesvøm (~180 m) til mer interessant område ifølge guide",
@@ -462,7 +466,8 @@
           "https://dykkepedia.com/wiki/Trolla",
           "https://www.reddit.com/r/trondheim/comments/1ghsc11"
         ],
-        "verified_date": "2026-10-04"
+        "verified_date": "2026-10-04",
+        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"
       }
     },
     {
@@ -1186,7 +1191,7 @@
         "Lon": null,
         "Dybde_min_m": 50,
         "Dybde_max_m": 55,
-        "Kilde_nivå": null,
+        "Kilde_nivå": "Trimix (Dykkepedia)",
         "Adkomst": "Ikke oppgitt",
         "Bunn_terreng": "Flyvrak",
         "Strøm_fare_forbehold": "Kilden oppgir krigsgrav og dykkeforbud",
@@ -1200,9 +1205,11 @@
         "source_urls": [
           "https://dykkepedia.com/wiki/Vrak_tabell_fylke",
           "https://inte.statsforvalteren.no/nb/Trondelag/Miljo-og-klima/Verneomrader/marin-verneplan/",
-          "https://lovdata.no/dokument/LF/forskrift/2016-06-17-690/%C2%A77"
+          "https://lovdata.no/dokument/LF/forskrift/2016-06-17-690/%C2%A77",
+          "https://dykkepedia.com/wiki/Lockheed_Hudson_Mk._II"
         ],
-        "verified_date": "2026-10-04"
+        "verified_date": "2026-10-04",
+        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"
       }
     },
     {
@@ -1281,7 +1288,7 @@
         "Lon": null,
         "Dybde_min_m": 10,
         "Dybde_max_m": 30,
-        "Kilde_nivå": null,
+        "Kilde_nivå": "Nivå 2 (Dykkepedia)",
         "Adkomst": null,
         "Bunn_terreng": null,
         "Strøm_fare_forbehold": null,
@@ -1293,9 +1300,11 @@
         "Kilde_IDer": "S29",
         "Notater": "Eksakt plassering ikke verifisert i denne runden.",
         "source_urls": [
-          "https://dykkepedia.com/wiki/Vrak_tabell_fylke"
+          "https://dykkepedia.com/wiki/Vrak_tabell_fylke",
+          "https://dykkepedia.com/wiki/Aston_Villa"
         ],
-        "verified_date": "2026-10-04"
+        "verified_date": "2026-10-04",
+        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"
       }
     },
     {
@@ -1312,8 +1321,8 @@
         "Lon": null,
         "Dybde_min_m": 0,
         "Dybde_max_m": 16,
-        "Kilde_nivå": null,
-        "Adkomst": null,
+        "Kilde_nivå": "Nivå 1 (Dykkepedia)",
+        "Adkomst": "Med båt",
         "Bunn_terreng": null,
         "Strøm_fare_forbehold": null,
         "Observert_dyreliv": null,
@@ -1324,9 +1333,11 @@
         "Kilde_IDer": "S29",
         "Notater": null,
         "source_urls": [
-          "https://dykkepedia.com/wiki/Vrak_tabell_fylke"
+          "https://dykkepedia.com/wiki/Vrak_tabell_fylke",
+          "https://dykkepedia.com/wiki/Havblik"
         ],
-        "verified_date": "2026-10-04"
+        "verified_date": "2026-10-04",
+        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"
       }
     },
     {
@@ -1381,7 +1392,7 @@
         "Lon": 9.55478333333333,
         "Dybde_min_m": 10,
         "Dybde_max_m": 46,
-        "Kilde_nivå": null,
+        "Kilde_nivå": "Nivå 2 (Dykkepedia)",
         "Adkomst": null,
         "Bunn_terreng": null,
         "Strøm_fare_forbehold": null,
@@ -1394,9 +1405,11 @@
         "Notater": "Koordinat supplert fra DG Google My Maps 04.10.2026.",
         "source_urls": [
           "https://dykkepedia.com/wiki/Vrak_tabell_fylke",
-          "https://www.google.com/maps/d/u/0/edit?mid=1F7U2rljSB1tNf20KoI_oEmQc423_KZs&ll=63.68144799902454%2C9.740210450000006&z=9"
+          "https://www.google.com/maps/d/u/0/edit?mid=1F7U2rljSB1tNf20KoI_oEmQc423_KZs&ll=63.68144799902454%2C9.740210450000006&z=9",
+          "https://dykkepedia.com/wiki/Irma"
         ],
-        "verified_date": "2026-10-04"
+        "verified_date": "2026-10-04",
+        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"
       }
     },
     {
@@ -1419,7 +1432,7 @@
         "Lon": 10.0497326,
         "Dybde_min_m": 30,
         "Dybde_max_m": 40,
-        "Kilde_nivå": null,
+        "Kilde_nivå": "Nivå 3 (Dykkepedia)",
         "Adkomst": null,
         "Bunn_terreng": null,
         "Strøm_fare_forbehold": null,
@@ -1432,9 +1445,11 @@
         "Notater": "Koordinat supplert fra DG Google My Maps 04.10.2026.",
         "source_urls": [
           "https://dykkepedia.com/wiki/Vrak_tabell_fylke",
-          "https://www.google.com/maps/d/u/0/edit?mid=1F7U2rljSB1tNf20KoI_oEmQc423_KZs&ll=63.68144799902454%2C9.740210450000006&z=9"
+          "https://www.google.com/maps/d/u/0/edit?mid=1F7U2rljSB1tNf20KoI_oEmQc423_KZs&ll=63.68144799902454%2C9.740210450000006&z=9",
+          "https://dykkepedia.com/wiki/Lita"
         ],
-        "verified_date": "2026-10-04"
+        "verified_date": "2026-10-04",
+        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"
       }
     },
     {
@@ -1444,7 +1459,7 @@
       "properties": {
         "ID": "X006",
         "Navn": "M 468",
-        "Område": "Sør-Trøndelag (legacy indeks)",
+        "Område": "Flatanger, Trøndelag",
         "Kategori": "Skipsvrak",
         "Status": "Utvidet/legacy",
         "Lat": null,
@@ -1454,16 +1469,17 @@
         "Kilde_nivå": null,
         "Adkomst": null,
         "Bunn_terreng": null,
-        "Strøm_fare_forbehold": null,
+        "Strøm_fare_forbehold": "Værutsatt ifølge Steinkjer Sportsdykkere.",
         "Observert_dyreliv": null,
         "Mulig_rapportert_dyreliv": null,
-        "Vrak_historie": null,
+        "Vrak_historie": "Tysk minesveiper. Sank 12. august 1944 etter å ha gått på en mine.",
         "Vern_kulturminne": null,
         "Datakvalitet": "C – vrakindeks",
         "Kilde_IDer": "S29",
         "Notater": null,
         "source_urls": [
-          "https://dykkepedia.com/wiki/Vrak_tabell_fylke"
+          "https://dykkepedia.com/wiki/Vrak_tabell_fylke",
+          "https://www.facebook.com/SSDykkere/videos/vrakdykkehelg-i-flatanger/1703753913102229/"
         ],
         "verified_date": "2026-10-04"
       }
@@ -1488,14 +1504,14 @@
         "Lon": 9.971638,
         "Dybde_min_m": 25,
         "Dybde_max_m": 41,
-        "Kilde_nivå": null,
-        "Adkomst": null,
+        "Kilde_nivå": "Nivå 3 (Dykkepedia)",
+        "Adkomst": "Med båt",
         "Bunn_terreng": null,
         "Strøm_fare_forbehold": null,
         "Observert_dyreliv": null,
         "Mulig_rapportert_dyreliv": null,
         "Vrak_historie": "Fraktebåt, ca. 200 fot",
-        "Vern_kulturminne": null,
+        "Vern_kulturminne": "Skipet er bygget for over 100 år siden og kan være vernet. Se, men ikke rør, grav eller ta med noe.",
         "Datakvalitet": "B/C – koordinert vrakindeks",
         "Kilde_IDer": "S29;S30",
         "Notater": "Nær V 5706-området.",
@@ -1503,7 +1519,8 @@
           "https://dykkepedia.com/wiki/Vrak_tabell_fylke",
           "https://dykkepedia.com/wiki/V_5706"
         ],
-        "verified_date": "2026-10-04"
+        "verified_date": "2026-10-04",
+        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"
       }
     },
     {
@@ -1527,7 +1544,7 @@
         "Observert_dyreliv": null,
         "Mulig_rapportert_dyreliv": null,
         "Vrak_historie": "Bygget 1923; forliste 01.12.1951",
-        "Vern_kulturminne": null,
+        "Vern_kulturminne": "Skipet er bygget for over 100 år siden og kan være vernet. Se, men ikke rør, grav eller ta med noe.",
         "Datakvalitet": "B – detaljert vrakside",
         "Kilde_IDer": "S32;S29",
         "Notater": "Dyp del er >50 m.",
@@ -1535,25 +1552,32 @@
           "https://www.dykkepedia.com/wiki/Oakhill",
           "https://dykkepedia.com/wiki/Vrak_tabell_fylke"
         ],
-        "verified_date": "2026-10-04"
+        "verified_date": "2026-10-04",
+        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"
       }
     },
     {
       "type": "Feature",
       "id": "X009",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.442222,
+          64.402778
+        ]
+      },
       "properties": {
         "ID": "X009",
         "Navn": "Orkla",
         "Område": "Sør-Trøndelag (legacy indeks)",
         "Kategori": "Skipsvrak",
         "Status": "Utvidet/legacy",
-        "Lat": null,
-        "Lon": null,
+        "Lat": 64.402778,
+        "Lon": 10.442222,
         "Dybde_min_m": 5,
         "Dybde_max_m": 18,
-        "Kilde_nivå": null,
-        "Adkomst": null,
+        "Kilde_nivå": "Nivå 1 (Dykkepedia)",
+        "Adkomst": "Båt fra Sætervika er enkleste måte.",
         "Bunn_terreng": "Delvis hugget/nedbrutt",
         "Strøm_fare_forbehold": null,
         "Observert_dyreliv": null,
@@ -1564,9 +1588,11 @@
         "Kilde_IDer": "S29",
         "Notater": null,
         "source_urls": [
-          "https://dykkepedia.com/wiki/Vrak_tabell_fylke"
+          "https://dykkepedia.com/wiki/Vrak_tabell_fylke",
+          "https://dykkepedia.com/wiki/Orkla"
         ],
-        "verified_date": "2026-10-04"
+        "verified_date": "2026-10-04",
+        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"
       }
     },
     {
@@ -1589,8 +1615,8 @@
         "Lon": 10.3384945,
         "Dybde_min_m": 40,
         "Dybde_max_m": 40,
-        "Kilde_nivå": null,
-        "Adkomst": null,
+        "Kilde_nivå": "Nivå 3 (Dykkepedia)",
+        "Adkomst": "Båtdykk",
         "Bunn_terreng": null,
         "Strøm_fare_forbehold": null,
         "Observert_dyreliv": null,
@@ -1604,9 +1630,11 @@
           "https://dykkepedia.com/wiki/Vrak_tabell_fylke",
           "https://www.ntnu.no/museum/kulturminner-under-vann",
           "https://lovdata.no/nav/lov/1978-06-09-50/kapIV/%C2%A714",
-          "https://www.google.com/maps/d/u/0/edit?mid=1F7U2rljSB1tNf20KoI_oEmQc423_KZs&ll=63.68144799902454%2C9.740210450000006&z=9"
+          "https://www.google.com/maps/d/u/0/edit?mid=1F7U2rljSB1tNf20KoI_oEmQc423_KZs&ll=63.68144799902454%2C9.740210450000006&z=9",
+          "https://dykkepedia.com/wiki/Plaugen"
         ],
-        "verified_date": "2026-10-04"
+        "verified_date": "2026-10-04",
+        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"
       }
     },
     {
@@ -1616,20 +1644,20 @@
       "properties": {
         "ID": "X011",
         "Navn": "Pollux",
-        "Område": "Sør-Trøndelag (legacy indeks)",
+        "Område": "Flatanger / Buholmråsa, Trøndelag",
         "Kategori": "Skipsvrak",
         "Status": "Utvidet/legacy",
         "Lat": null,
         "Lon": null,
         "Dybde_min_m": 24,
         "Dybde_max_m": 33,
-        "Kilde_nivå": null,
-        "Adkomst": null,
+        "Kilde_nivå": "Nivå 2 (Dykkepedia)",
+        "Adkomst": "Båt",
         "Bunn_terreng": "Sterkt nedbrutt",
         "Strøm_fare_forbehold": null,
         "Observert_dyreliv": null,
         "Mulig_rapportert_dyreliv": null,
-        "Vrak_historie": "Frakteskip bygget 1882, 1112 brt",
+        "Vrak_historie": "Frakteskip bygget 1882, 1112 brt. Forliste i 1900 med kull fra Blyth til Tromsø.",
         "Vern_kulturminne": "Kulturminneloven §14 relevant",
         "Datakvalitet": "C – vrakindeks + lov",
         "Kilde_IDer": "S29;S44;S45",
@@ -1637,9 +1665,12 @@
         "source_urls": [
           "https://dykkepedia.com/wiki/Vrak_tabell_fylke",
           "https://www.ntnu.no/museum/kulturminner-under-vann",
-          "https://lovdata.no/nav/lov/1978-06-09-50/kapIV/%C2%A714"
+          "https://lovdata.no/nav/lov/1978-06-09-50/kapIV/%C2%A714",
+          "https://dykkepedia.com/wiki/Pollux",
+          "https://www.facebook.com/SSDykkere/videos/vrakdykkehelg-i-flatanger/1703753913102229/"
         ],
-        "verified_date": "2026-10-04"
+        "verified_date": "2026-10-04",
+        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"
       }
     },
     {
@@ -1701,13 +1732,16 @@
         "Strøm_fare_forbehold": null,
         "Observert_dyreliv": null,
         "Mulig_rapportert_dyreliv": "Frakteskip, bygget 1925; lite data i indeks",
-        "Vrak_historie": null,
+        "Vrak_historie": "Frakteskip, bygget 1925. Last: Stykkgods.",
         "Vern_kulturminne": "C – kun indeks",
         "Datakvalitet": "S29",
         "Kilde_IDer": "Mulig navneforveksling mot Uranus; må kildekontrolleres før bruk.",
         "Notater": null,
-        "source_urls": [],
-        "verified_date": "2026-10-04"
+        "source_urls": [
+          "https://dykkepedia.com/wiki/Uranos"
+        ],
+        "verified_date": "2026-10-04",
+        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"
       }
     },
     {
@@ -1724,14 +1758,14 @@
         "Lon": null,
         "Dybde_min_m": 75,
         "Dybde_max_m": 90,
-        "Kilde_nivå": null,
+        "Kilde_nivå": "Trimix (Dykkepedia)",
         "Adkomst": null,
         "Bunn_terreng": "Godt bevart ifølge klubbside/vrakside",
         "Strøm_fare_forbehold": "75–90 m",
         "Observert_dyreliv": null,
         "Mulig_rapportert_dyreliv": null,
         "Vrak_historie": "Grunnstøtte 05.07.1948, sank 06.07.1948",
-        "Vern_kulturminne": null,
+        "Vern_kulturminne": "Skipet er bygget for over 100 år siden og kan være vernet. Se, men ikke rør, grav eller ta med noe.",
         "Datakvalitet": "B – detaljert vrakside",
         "Kilde_IDer": "S35;S29",
         "Notater": null,
@@ -1739,7 +1773,8 @@
           "https://dykkepedia.com/wiki/Uranus",
           "https://dykkepedia.com/wiki/Vrak_tabell_fylke"
         ],
-        "verified_date": "2026-10-04"
+        "verified_date": "2026-10-04",
+        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"
       }
     },
     {
@@ -1769,7 +1804,7 @@
         "Observert_dyreliv": null,
         "Mulig_rapportert_dyreliv": null,
         "Vrak_historie": "Hvalbåt/forpostbåt, bygget 1925, sank 16.06.1941",
-        "Vern_kulturminne": null,
+        "Vern_kulturminne": "Skipet er bygget for over 100 år siden og kan være vernet. Se, men ikke rør, grav eller ta med noe.",
         "Datakvalitet": "B – detaljert vrakside",
         "Kilde_IDer": "S30;S29",
         "Notater": null,
@@ -1777,7 +1812,8 @@
           "https://dykkepedia.com/wiki/V_5706",
           "https://dykkepedia.com/wiki/Vrak_tabell_fylke"
         ],
-        "verified_date": "2026-10-04"
+        "verified_date": "2026-10-04",
+        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"
       }
     },
     {
