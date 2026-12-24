@@ -1,0 +1,460 @@
+{
+ "title": "Build it",
+ "about": "Skriv ut delene og sett dem sammen",
+ "show": "build",
+ "format": "3.154",
+ "inputs": [
+  "130 mm <= main.gap <= 180 mm",
+  "240 mm <= main.mouth_z <= 340 mm",
+  "chute.run = 161 mm",
+  "main.pitch >= 85 mm",
+  "1255 mm <= pipe.length <= 1275 mm",
+  "cap.slope = 17.5 deg",
+  "cap.cap_d >= 34 mm",
+  "main.rail_h = 60 mm",
+  "main.low_h = 80 mm",
+  "main.rear = 460 mm"
+ ],
+ "tools": [
+  "3D-printer med seng på minst 220 × 220 mm",
+  "Skyvelære og målebånd",
+  "Baufil og fil",
+  "Drill med 3 mm bor, bare til plastrøret",
+  "3, 4 og 5 mm unbrakonøkkel",
+  "7, 8, 10 og 13 mm fastnøkkel",
+  "Stjernetrekker",
+  "Vater"
+ ],
+ "buy": [
+  {
+   "name": "Glidetape av UHMW-polyetylen, 25 mm bred, 0,25 mm tykk",
+   "count": 1,
+   "note": "Ca. 1,5 m til bunnen i hele kanalen. Uten den stopper korkene trolig, for fallet er bare 17,5°"
+  },
+  {
+   "name": "PETG-filament",
+   "parts": [
+    "outlet.part",
+    "collar.part",
+    "frame_clamp.part",
+    "hook.part",
+    "jaw.part"
+   ],
+   "note": "Ca. 1,7 kg, pluss støtte"
+  },
+  {
+   "name": "PLA-filament",
+   "parts": [
+    "chute.part",
+    "tower.part",
+    "tray.part",
+    "pin.part"
+   ],
+   "note": "Ca. 0,7 kg, pluss støtte"
+  },
+  {
+   "name": "M4 × 16 sylinderskrue, rustfri",
+   "count": 8,
+   "note": "Skjøtene mellom utløp, renner og tårn"
+  },
+  {
+   "name": "M4 × 25 sylinderskrue, rustfri",
+   "count": 1,
+   "note": "Øret der sorteringsbrettet møter tårnet"
+  },
+  {
+   "name": "M4 × 12 senkeskrue, rustfri",
+   "count": 2,
+   "note": "Sorteringsbrettet ned i brakettene"
+  },
+  {
+   "name": "M4 låsemutter, rustfri",
+   "count": 7
+  },
+  {
+   "name": "M5 × 40 sylinderskrue med skive og låsemutter, rustfri",
+   "count": 1,
+   "note": "Klemringen"
+  },
+  {
+   "name": "M8 × 110 sekskantskrue med to skiver og låsemutter, rustfri",
+   "count": 4,
+   "note": "Øvre klemme, under bordbjelken"
+  },
+  {
+   "name": "M8 × 130 sekskantskrue med to skiver og låsemutter, rustfri",
+   "count": 4,
+   "note": "Nedre klemme, over og under rammerøret"
+  },
+  {
+   "name": "M6 × 40 sylinderskrue med skive og låsemutter, rustfri",
+   "count": 4,
+   "note": "Strammer ringene rundt røret"
+  },
+  {
+   "name": "4,2 × 19 mm plateskrue, rustfri",
+   "count": 4,
+   "note": "Skal hindre at røret glir ned"
+  },
+  {
+   "name": "Isopropanol eller mildt såpevann",
+   "note": "Rengjøring av renna"
+  }
+ ],
+ "before": [
+  {
+   "title": "Test korker løst på flaskene",
+   "note": "Slå av fyllingen. Bruk ti tomme flasker.\nLegg korkene løst på, uten kork i stemplene.\nSkyv brettet rolig inn, lukk dekselet og kjør korking.\nBlir ikke alle ti tette, vent med å bygge."
+  },
+  {
+   "title": "Mål korken, gapet og flaskehøyden",
+   "note": "Slå av maskinen og steng trykkluften først.\nMål korkens største bredde og høyde.\nMål fra siste fyllehode til første stempel, og fra flaskebrettet til flasketoppen.\nRett målene i modellen før du skriver ut.",
+   "do": {
+    "tool": "calipers",
+    "scrap": [
+     35.4,
+     6.8
+    ],
+    "on": "all"
+   }
+  },
+  {
+   "title": "Se på maskinen bakfra",
+   "note": "Bildet fra produsenten viser ikke baksiden, så noe her er gjettet.\nFinn rammerøret nede og bjelken under bordet, og mål høyde og dybde på begge.\nMål fra midten av flaskene til baksiden av rammen, og fri høyde under øvre bjelke.\nSe etter slanger, gassnipler og ledige skruehull der klemmene skal sitte.\nIkke løsne skruer som holder dyser, stempler, dør eller gass."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "outlet.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Skriv ut utløpet først",
+     "note": "Bruk støtte, men ikke inne i kanalen om du kan unngå det.\nFjern all støtte og fil bort trevler.\nEn kork skal stoppe mot leppene, og slippe når du drar lett i den.\nLegg korte biter glidetape i svingen, med skjøter som trapper nedover.",
+     "do": [
+      {
+       "tool": "printer_3d"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "chute.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Skriv ut tre like renner",
+     "note": "Legg bunnen ned, med kanalen opp.\nLegg glidetape midt i bunnen.\nEn kork skal skli gjennom av seg selv når renna heller 17,5°.",
+     "do": [
+      {
+       "tool": "printer_3d"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "tower.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Skriv ut begge tårnhalvdelene",
+     "note": "To ulike deler, én om gangen. Den øvre kan trenge litt støtte.\nFil kanten i kanalen glatt der halvdelene møtes.\nLegg korte biter glidetape i spiralen, med skjøter som trapper nedover.",
+     "do": [
+      {
+       "tool": "printer_3d"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "tray.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Skriv ut sorteringsbrettet",
+     "note": "Bunnen ned på sengen.\nPrøv en kork begge veier: bare den med åpningen ned skal gå under leppene.",
+     "do": [
+      {
+       "tool": "printer_3d"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "collar.part",
+    "pin.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Skriv ut klemring og pinner",
+     "note": "Du trenger fem pinner.\nPrøv ringen på røret før du går videre.",
+     "do": [
+      {
+       "tool": "printer_3d"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "frame_clamp.part",
+    "hook.part",
+    "jaw.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Skriv ut klemmene til rammen",
+     "note": "To klemmer, en krok og en klemmeplate, liggende som vist.\nKlemmene er ulike: den nedre er høyest og skjev.\nPrøv dem på røret og rammen før du går videre.",
+     "do": [
+      {
+       "tool": "printer_3d"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Finn plassen bak på maskinen",
+   "note": "Tårnet skal stå bak gapet mellom fylling og korking.\nHold det fritt for slanger, kabler og ventiler.\nHold det unna nødstopp, stoppknapper og dører.",
+   "show": [
+    "frame_body"
+   ],
+   "moves": [
+    {
+     "add": [
+      "panel",
+      "board"
+     ],
+     "on": "frame_body",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Klem holderne på rammen",
+   "note": "Slå av maskinen, steng trykkluft og gass, og slipp ut trykket.\nNede går fire M8 × 130 over og under rammerøret.\nOppe griper kroken om bjelken under bordet, med fire M8 × 110 under den.\nDu borer ikke i maskinen. Hold skruene unna gassniplene på nedre rør.\nStram for hånd nå.",
+   "moves": [
+    {
+     "add": "lower_clamp",
+     "on": "frame_body",
+     "from": "+y"
+    },
+    {
+     "add": "lower_jaw",
+     "on": "frame_body",
+     "from": "-z"
+    },
+    {
+     "add": "hook",
+     "on": "frame_body",
+     "from": [
+      0,
+      -0.5,
+      -1
+     ]
+    },
+    {
+     "add": "upper_clamp",
+     "on": "frame_body",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Kapp røret og tre det gjennom",
+   "note": "Kapp til 1265 mm, rett av, og fil bort grader.\nTre det ned gjennom begge klemmene og sett det i lodd.\nStram M6- og M8-skruene jevnt.\nForbor 3 mm i plastrøret og sett to plateskruer i hver klemme.",
+   "moves": [
+    {
+     "add": "pipe",
+     "on": "lower_clamp",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Tre klemringen på røret",
+   "note": "Undersiden skal stå ca. 1074 mm over rørets nedre ende.\nStram M5-skruen til ringen ikke glir når du trykker hardt på den.",
+   "moves": [
+    {
+     "add": "collar",
+     "on": "pipe",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Sett to pinner i ringen",
+   "moves": [
+    {
+     "add": [
+      "pins[3]",
+      "pins[4]"
+     ],
+     "on": "collar",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Senk nedre tårnhalvdel på ringen",
+   "note": "Pinnene går opp i hullene under tårnet.\nUtgangen skal peke mot maskinen.",
+   "moves": [
+    {
+     "add": "lower",
+     "on": "collar",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Sett på øvre tårnhalvdel",
+   "note": "Sett tre pinner i nedre halvdel først.\nKjenn etter med fingeren at det ikke er noen kant i kanalen.",
+   "moves": [
+    {
+     "add": [
+      "pins[0]",
+      "pins[1]",
+      "pins[2]"
+     ],
+     "on": "lower",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "upper",
+     "on": "lower",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Skru fast sorteringsbrettet",
+   "note": "To M4 × 12 senkeskruer ned i brakettene.\nÉn M4 × 25 med låsemutter gjennom øret ved porten.\nSkruehodene må ligge under bunnen, så korkene ikke stopper.",
+   "moves": [
+    {
+     "add": "tray",
+     "on": "upper",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Skru rennene til tårnet",
+   "note": "Tre dem inn bakfra, under øvre bjelke.\nØverste renne: to M4 × 16 rett i plasten. Stram forsiktig.\nDe to andre: to M4 × 16 med låsemutter i hver skjøt.\nBunnene må flukte. Hold oppe til skruene sitter.",
+   "moves": [
+    {
+     "add": "chutes[2]",
+     "on": "lower",
+     "from": "-y"
+    },
+    {
+     "add": "chutes[1]",
+     "on": "chutes[2]",
+     "from": "-y"
+    },
+    {
+     "add": "chutes[0]",
+     "on": "chutes[1]",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Skru på utløpet",
+   "note": "To M4 × 16 med låsemutter.\nIkke løft eller bær i leppene.",
+   "moves": [
+    {
+     "add": "outlet",
+     "on": "chutes[0]",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Sjekk at utløpet går fri",
+   "note": "Maskinen skal fortsatt være av og trykkluften stengt.\nUtløpet skal stå i gapet uten å røre fyllehode, stempel eller deksel.\nSjekk også med hodene helt nede. I modellen er det bare 1,5 mm klaring der.\nRenna skal gå fri under øvre bjelke, og dekselet må lukkes helt.",
+   "moves": [
+    {
+     "add": [
+      "heads",
+      "pressers",
+      "filler",
+      "capper"
+     ],
+     "on": "frame_body",
+     "from": "-y"
+    },
+    {
+     "add": "tank",
+     "on": "frame_body",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Still høyden med én flaske",
+   "note": "Løsne klemringen, hold tårnet og flytt det til styrelisten går {outlet.level as length} over flasketoppen.\nStram, og skyv flasken gjennom for hånd.\nGjenta for hver flaskehøyde.",
+   "moves": [
+    {
+     "add": "bottles",
+     "on": "board",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Fyll på og prøvekjør for hånd",
+   "note": "Hell korker på brettet og rist lett. Snu de som ligger feil vei.\nSkyv ti tomme flasker rolig gjennom, med maskinen av.\nAlle ti skal ha en rett kork før du slår på og lukker dekselet.\nSkum kan vippe korkene, så gjenta prøven med fylte flasker.",
+   "moves": [
+    {
+     "add": "caps",
+     "on": "tray",
+     "from": "+z"
+    },
+    {
+     "add": "infeed",
+     "on": "frame_body",
+     "from": "-y"
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "outlet",
+  "caps"
+ ],
+ "web": true
+}
