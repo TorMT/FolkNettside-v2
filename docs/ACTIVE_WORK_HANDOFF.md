@@ -384,3 +384,5 @@ Branch `siderkjoler`: new project `siderkjoler` with project page, and Build it 
 ## Photo feed: hunting album — 2026-12-24
 
 Branch `data/jaktalbum-20261220`: new public Drive album `JaktTur20122026` (six edited 4:5 photos) added to `data/diverse/photo-feed.json`. Data only, no layout change.
+
+Follow-up `data/jaktalbum-rekkefolge`: album `JaktTur20122026` extended to eight photos and reordered. Data only.

@@ -1,36 +1,44 @@
 {
   "schema": 1,
   "rootFolderId": "1lBkBhTHl7CkVoAaUgWn2RAtKZXqRre3k",
-  "generatedAt": "2026-12-23T23:36:00.000Z",
+  "generatedAt": "2026-12-24T07:05:00.000Z",
   "albums": [
     {
       "id": "1Ni3WBIxatMb-XwI6-PgbpA289oM_7TQ0",
       "title": "JaktTur20122026",
-      "date": "2026-12-23T23:34:31.227Z",
+      "date": "2026-12-24T07:05:00.000Z",
       "images": [
         {
+          "id": "1QHrdC56oCnLisgotzxdVo-6hK8GWKmWP",
+          "name": "Jakt_01_felling.jpg"
+        },
+        {
           "id": "1akITxs_ym2S_yMTt7WNf6Kg9FH_G54Zb",
-          "name": "Jakt_01_kikkert.jpg"
-        },
-        {
-          "id": "1LAzxl3b7t-qCUDqTiAxofglHOtLmJ1ge",
-          "name": "Jakt_02_skogen.jpg"
-        },
-        {
-          "id": "14sWUw8pgMQYFoneWmqGQ1t_5UCzYjOlE",
-          "name": "Jakt_03_myra.jpg"
-        },
-        {
-          "id": "1PUVCstcjGPpYWRP6Suzuqh-SmHkOsOaX",
-          "name": "Jakt_04_posten.jpg"
+          "name": "Jakt_02_kikkert.jpg"
         },
         {
           "id": "1xJKw1rCknQzK-5A3NFp4bUfuWP1NiXuI",
-          "name": "Jakt_05_sekken.jpg"
+          "name": "Jakt_03_sekken.jpg"
+        },
+        {
+          "id": "1LAzxl3b7t-qCUDqTiAxofglHOtLmJ1ge",
+          "name": "Jakt_04_skogen.jpg"
+        },
+        {
+          "id": "1jrL4ALdN9fDv1Pc1kXXbLZf-UAZ6WzP-",
+          "name": "Jakt_05_post.jpg"
+        },
+        {
+          "id": "1PUVCstcjGPpYWRP6Suzuqh-SmHkOsOaX",
+          "name": "Jakt_06_posten.jpg"
+        },
+        {
+          "id": "14sWUw8pgMQYFoneWmqGQ1t_5UCzYjOlE",
+          "name": "Jakt_07_myra.jpg"
         },
         {
           "id": "1viDogNoAZL3JczHwCmM50-eMCo9ms7Hq",
-          "name": "Jakt_06_kveld.jpg"
+          "name": "Jakt_08_kveld.jpg"
         }
       ]
     },
