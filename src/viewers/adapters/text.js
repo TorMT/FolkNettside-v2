@@ -1,9 +1,9 @@
-import {escapeHTML,fetchText,extension} from "../utils.js?v=5f4148d1e927806ff2fbed82fc768be59104ec10";
-import {publicCodePreviewURL} from "../ntnu-public-code.js?v=5f4148d1e927806ff2fbed82fc768be59104ec10";
-import {getHighlighter} from "../../vendor/highlight.js?v=5f4148d1e927806ff2fbed82fc768be59104ec10";
-import {createDomFinder} from "../dom-search.js?v=5f4148d1e927806ff2fbed82fc768be59104ec10";
-import {codeRows} from "../highlighted-lines.js?v=5f4148d1e927806ff2fbed82fc768be59104ec10";
-import {codePreview} from "../code-preview-limits.js?v=5f4148d1e927806ff2fbed82fc768be59104ec10";
+import {escapeHTML,fetchText,extension} from "../utils.js?v=5365975d3dfc47e5c980ee5efebb5cbdea812f96";
+import {publicCodePreviewURL} from "../ntnu-public-code.js?v=5365975d3dfc47e5c980ee5efebb5cbdea812f96";
+import {getHighlighter} from "../../vendor/highlight.js?v=5365975d3dfc47e5c980ee5efebb5cbdea812f96";
+import {createDomFinder} from "../dom-search.js?v=5365975d3dfc47e5c980ee5efebb5cbdea812f96";
+import {codeRows} from "../highlighted-lines.js?v=5365975d3dfc47e5c980ee5efebb5cbdea812f96";
+import {codePreview} from "../code-preview-limits.js?v=5365975d3dfc47e5c980ee5efebb5cbdea812f96";
 
 const languageByExtension={
   py:"python",js:"javascript",mjs:"javascript",ts:"typescript",tsx:"typescript",jsx:"javascript",

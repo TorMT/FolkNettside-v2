@@ -1,7 +1,7 @@
-import {validateHydroModel} from "../model/hull-surface-validator.js?v=5f4148d1e927806ff2fbed82fc768be59104ec10";
-import {analyzeModelDocument} from "../hydro/hydrostatics.js?v=5f4148d1e927806ff2fbed82fc768be59104ec10";
-import {componentGroupTree} from "../model/component-groups.js?v=5f4148d1e927806ff2fbed82fc768be59104ec10";
-import {identifiedThrusterIntakes,manualThrusterAtComponent,modelThrusterCandidates} from "../model/thruster-intake.js?v=5f4148d1e927806ff2fbed82fc768be59104ec10";
+import {validateHydroModel} from "../model/hull-surface-validator.js?v=5365975d3dfc47e5c980ee5efebb5cbdea812f96";
+import {analyzeModelDocument} from "../hydro/hydrostatics.js?v=5365975d3dfc47e5c980ee5efebb5cbdea812f96";
+import {componentGroupTree} from "../model/component-groups.js?v=5365975d3dfc47e5c980ee5efebb5cbdea812f96";
+import {identifiedThrusterIntakes,manualThrusterAtComponent,modelThrusterCandidates} from "../model/thruster-intake.js?v=5365975d3dfc47e5c980ee5efebb5cbdea812f96";
 
 const AXES=[
  ["1,0,0","+X"],["-1,0,0","−X"],["0,1,0","+Y"],["0,-1,0","−Y"],["0,0,1","+Z"],["0,0,-1","−Z"]

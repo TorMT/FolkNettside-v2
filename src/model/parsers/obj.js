@@ -1,4 +1,4 @@
-import {createModelDocument} from "../model-document.js?v=5f4148d1e927806ff2fbed82fc768be59104ec10";
+import {createModelDocument} from "../model-document.js?v=5365975d3dfc47e5c980ee5efebb5cbdea812f96";
 
 /**
  * Read-only, triangle-mesh OBJ import for the shared Engineering model selector.

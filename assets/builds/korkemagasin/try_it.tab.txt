@@ -1,0 +1,1562 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "3.154",
+ "physics": 8,
+ "result": "illustrated",
+ "place": "factory",
+ "floor": {
+  "z": "fz"
+ },
+ "let": {
+  "fz": "all.zmin",
+  "sx": "(bottles[1].xmin + bottles[1].xmax) / 2"
+ },
+ "design": {
+  "fixed": true
+ },
+ "props": {
+  "skyver": {
+   "at": [
+    "sx",
+    0,
+    0
+   ],
+   "material": "HDPE",
+   "shapes": [
+    {
+     "box": [
+      685,
+      14,
+      46
+     ],
+     "at": [
+      -95,
+      54,
+      24
+     ],
+     "color": "#e9eef0",
+     "round": 3,
+     "ghost": true
+    },
+    {
+     "box": [
+      6,
+      84,
+      46
+     ],
+     "at": [
+      -427.5,
+      14,
+      24
+     ],
+     "color": "#e9eef0",
+     "round": 2,
+     "ghost": true
+    },
+    {
+     "box": [
+      6,
+      84,
+      46
+     ],
+     "at": [
+      -332.5,
+      14,
+      24
+     ],
+     "color": "#e9eef0",
+     "round": 2,
+     "ghost": true
+    },
+    {
+     "box": [
+      6,
+      84,
+      46
+     ],
+     "at": [
+      -237.5,
+      14,
+      24
+     ],
+     "color": "#e9eef0",
+     "round": 2,
+     "ghost": true
+    },
+    {
+     "box": [
+      6,
+      84,
+      46
+     ],
+     "at": [
+      -142.5,
+      14,
+      24
+     ],
+     "color": "#e9eef0",
+     "round": 2,
+     "ghost": true
+    },
+    {
+     "box": [
+      6,
+      84,
+      46
+     ],
+     "at": [
+      -47.5,
+      14,
+      24
+     ],
+     "color": "#e9eef0",
+     "round": 2,
+     "ghost": true
+    },
+    {
+     "box": [
+      6,
+      84,
+      46
+     ],
+     "at": [
+      47.5,
+      14,
+      24
+     ],
+     "color": "#e9eef0",
+     "round": 2,
+     "ghost": true
+    },
+    {
+     "box": [
+      6,
+      84,
+      46
+     ],
+     "at": [
+      142.5,
+      14,
+      24
+     ],
+     "color": "#e9eef0",
+     "round": 2,
+     "ghost": true
+    },
+    {
+     "box": [
+      6,
+      84,
+      46
+     ],
+     "at": [
+      237.5,
+      14,
+      24
+     ],
+     "color": "#e9eef0",
+     "round": 2,
+     "ghost": true
+    }
+   ]
+  },
+  "flaske1": {
+   "on": "skyver",
+   "at": [
+    -190,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       40,
+       0
+      ],
+      [
+       43,
+       3
+      ],
+      [
+       43,
+       155
+      ],
+      [
+       34,
+       195
+      ],
+      [
+       19,
+       240
+      ],
+      [
+       15.2,
+       276
+      ],
+      [
+       15.2,
+       284
+      ],
+      [
+       14.5,
+       295
+      ],
+      [
+       14.5,
+       298.5
+      ],
+      [
+       13.2,
+       300
+      ]
+     ],
+     "color": "#1f7a3d",
+     "material": "HDPE",
+     "finish": "gloss",
+     "ghost": true
+    }
+   ]
+  },
+  "flaske2": {
+   "on": "skyver",
+   "at": [
+    -285,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       40,
+       0
+      ],
+      [
+       43,
+       3
+      ],
+      [
+       43,
+       155
+      ],
+      [
+       34,
+       195
+      ],
+      [
+       19,
+       240
+      ],
+      [
+       15.2,
+       276
+      ],
+      [
+       15.2,
+       284
+      ],
+      [
+       14.5,
+       295
+      ],
+      [
+       14.5,
+       298.5
+      ],
+      [
+       13.2,
+       300
+      ]
+     ],
+     "color": "#1f7a3d",
+     "material": "HDPE",
+     "finish": "gloss",
+     "ghost": true
+    }
+   ]
+  },
+  "flaske3": {
+   "on": "skyver",
+   "at": [
+    -380,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       0
+      ],
+      [
+       40,
+       0
+      ],
+      [
+       43,
+       3
+      ],
+      [
+       43,
+       155
+      ],
+      [
+       34,
+       195
+      ],
+      [
+       19,
+       240
+      ],
+      [
+       15.2,
+       276
+      ],
+      [
+       15.2,
+       284
+      ],
+      [
+       14.5,
+       295
+      ],
+      [
+       14.5,
+       298.5
+      ],
+      [
+       13.2,
+       300
+      ]
+     ],
+     "color": "#1f7a3d",
+     "material": "HDPE",
+     "finish": "gloss",
+     "ghost": true
+    }
+   ]
+  },
+  "tatt1": {
+   "on": "bottles[1]",
+   "at": [
+    0,
+    0,
+    294.5
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       6.8
+      ],
+      [
+       13.8,
+       6.8
+      ],
+      [
+       14.9,
+       5.9
+      ],
+      [
+       15.6,
+       3.4
+      ],
+      [
+       17.7,
+       0
+      ]
+     ],
+     "wall": 0.6,
+     "color": "#c9a227",
+     "material": "steel",
+     "ghost": true
+    }
+   ]
+  },
+  "tatt2": {
+   "on": "bottles[0]",
+   "at": [
+    0,
+    0,
+    294.5
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       6.8
+      ],
+      [
+       13.8,
+       6.8
+      ],
+      [
+       14.9,
+       5.9
+      ],
+      [
+       15.6,
+       3.4
+      ],
+      [
+       17.7,
+       0
+      ]
+     ],
+     "wall": 0.6,
+     "color": "#c9a227",
+     "material": "steel",
+     "ghost": true
+    }
+   ]
+  },
+  "tatt3": {
+   "on": "flaske1",
+   "at": [
+    0,
+    0,
+    294.5
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "lathe": [
+      [
+       0,
+       6.8
+      ],
+      [
+       13.8,
+       6.8
+      ],
+      [
+       14.9,
+       5.9
+      ],
+      [
+       15.6,
+       3.4
+      ],
+      [
+       17.7,
+       0
+      ]
+     ],
+     "wall": 0.6,
+     "color": "#c9a227",
+     "material": "steel",
+     "ghost": true
+    }
+   ]
+  },
+  "stenger": {
+   "at": [
+    "(capper.xmin + capper.xmax) / 2",
+    0,
+    300
+   ],
+   "fixed": true,
+   "material": "steel",
+   "shapes": [
+    {
+     "cylinder": [
+      28,
+      80
+     ],
+     "at": [
+      0,
+      0,
+      137
+     ],
+     "color": "#dfe2e3",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      28,
+      80
+     ],
+     "at": [
+      95,
+      0,
+      137
+     ],
+     "color": "#dfe2e3",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      28,
+      80
+     ],
+     "at": [
+      190,
+      0,
+      137
+     ],
+     "color": "#dfe2e3",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      28,
+      80
+     ],
+     "at": [
+      285,
+      0,
+      137
+     ],
+     "color": "#dfe2e3",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      28,
+      80
+     ],
+     "at": [
+      380,
+      0,
+      137
+     ],
+     "color": "#dfe2e3",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      28,
+      80
+     ],
+     "at": [
+      475,
+      0,
+      137
+     ],
+     "color": "#dfe2e3",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      28,
+      80
+     ],
+     "at": [
+      570,
+      0,
+      137
+     ],
+     "color": "#dfe2e3",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      28,
+      80
+     ],
+     "at": [
+      665,
+      0,
+      137
+     ],
+     "color": "#dfe2e3",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      28,
+      80
+     ],
+     "at": [
+      760,
+      0,
+      137
+     ],
+     "color": "#dfe2e3",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      28,
+      80
+     ],
+     "at": [
+      855,
+      0,
+      137
+     ],
+     "color": "#dfe2e3",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   -34,
+   5
+  ],
+  "at": [
+   60,
+   60,
+   330
+  ],
+  "span": 820
+ },
+ "scenes": [
+  {
+   "title": "Hent korker",
+   "seconds": 8,
+   "expect": [],
+   "inputs": [
+    "main.mouth_z >= 299 mm",
+    "main.mouth_z <= 301 mm",
+    "main.pitch == 95 mm",
+    "main.shift == 13.5 mm",
+    "cap.cap_d >= 34 mm",
+    "cap.cap_d <= 37 mm",
+    "cap.slope == 17.5 deg"
+   ],
+   "steps": [
+    {
+     "t": 0.0,
+     "for": 0.05,
+     "change": "tatt1",
+     "opacity": 1,
+     "button": "Skyv flaskene",
+     "restarts": true
+    },
+    {
+     "t": 0.0,
+     "for": 0.05,
+     "change": "caps[0]",
+     "opacity": 0
+    },
+    {
+     "t": 0.0,
+     "for": 1.1,
+     "change": "skyver",
+     "shift": [
+      95,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.0,
+     "for": 1.1,
+     "change": "bottles[0]",
+     "shift": [
+      95,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.0,
+     "for": 1.1,
+     "change": "bottles[1]",
+     "shift": [
+      95,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.0,
+     "for": 1.1,
+     "change": "bottles[2]",
+     "shift": [
+      95,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.0,
+     "for": 1.1,
+     "change": "bottles[3]",
+     "shift": [
+      95,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.0,
+     "for": 1.1,
+     "change": "caps[45]",
+     "shift": [
+      95,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.0,
+     "for": 1.1,
+     "change": "caps[46]",
+     "shift": [
+      95,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.45,
+     "for": 0.45,
+     "change": "caps[1]",
+     "shift": [
+      31.98,
+      -11.97,
+      -12.01
+     ]
+    },
+    {
+     "t": 0.45,
+     "for": 0.45,
+     "change": "caps[2]",
+     "shift": [
+      11.47,
+      -32.17,
+      -9.15
+     ]
+    },
+    {
+     "t": 0.45,
+     "for": 0.45,
+     "change": "caps[3]",
+     "shift": [
+      0,
+      -34.1,
+      -10.75
+     ]
+    },
+    {
+     "t": 0.45,
+     "for": 0.45,
+     "change": "caps[4]",
+     "shift": [
+      0,
+      -34.1,
+      -10.75
+     ]
+    },
+    {
+     "t": 0.45,
+     "for": 0.45,
+     "change": "caps[5]",
+     "shift": [
+      0,
+      -34.1,
+      -10.75
+     ]
+    },
+    {
+     "t": 0.45,
+     "for": 0.45,
+     "change": "caps[6]",
+     "shift": [
+      0,
+      -34.1,
+      -10.75
+     ]
+    },
+    {
+     "t": 0.45,
+     "for": 0.45,
+     "change": "caps[7]",
+     "shift": [
+      0,
+      -34.1,
+      -10.75
+     ]
+    },
+    {
+     "t": 0.45,
+     "for": 0.45,
+     "change": "caps[8]",
+     "shift": [
+      0,
+      -34.1,
+      -10.75
+     ]
+    },
+    {
+     "t": 0.45,
+     "for": 0.45,
+     "change": "caps[9]",
+     "shift": [
+      0,
+      -34.1,
+      -10.75
+     ]
+    },
+    {
+     "t": 1.2,
+     "for": 0.02,
+     "change": "caps[0]",
+     "opacity": 1
+    },
+    {
+     "t": 1.2,
+     "for": 0.02,
+     "change": "caps[1]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.2,
+     "for": 0.02,
+     "change": "caps[2]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.2,
+     "for": 0.02,
+     "change": "caps[3]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.2,
+     "for": 0.02,
+     "change": "caps[4]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.2,
+     "for": 0.02,
+     "change": "caps[5]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.2,
+     "for": 0.02,
+     "change": "caps[6]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.2,
+     "for": 0.02,
+     "change": "caps[7]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.2,
+     "for": 0.02,
+     "change": "caps[8]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.2,
+     "for": 0.02,
+     "change": "caps[9]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.5,
+     "for": 0.05,
+     "change": "tatt2",
+     "opacity": 1
+    },
+    {
+     "t": 1.5,
+     "for": 0.05,
+     "change": "caps[0]",
+     "opacity": 0
+    },
+    {
+     "t": 1.5,
+     "for": 1.1,
+     "change": "skyver",
+     "shift": [
+      190,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.5,
+     "for": 1.1,
+     "change": "bottles[0]",
+     "shift": [
+      190,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.5,
+     "for": 1.1,
+     "change": "bottles[1]",
+     "shift": [
+      190,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.5,
+     "for": 1.1,
+     "change": "bottles[2]",
+     "shift": [
+      190,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.5,
+     "for": 1.1,
+     "change": "bottles[3]",
+     "shift": [
+      190,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.5,
+     "for": 1.1,
+     "change": "caps[45]",
+     "shift": [
+      190,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.5,
+     "for": 1.1,
+     "change": "caps[46]",
+     "shift": [
+      190,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.95,
+     "for": 0.45,
+     "change": "caps[1]",
+     "shift": [
+      31.98,
+      -11.97,
+      -12.01
+     ]
+    },
+    {
+     "t": 1.95,
+     "for": 0.45,
+     "change": "caps[2]",
+     "shift": [
+      11.47,
+      -32.17,
+      -9.15
+     ]
+    },
+    {
+     "t": 1.95,
+     "for": 0.45,
+     "change": "caps[3]",
+     "shift": [
+      0,
+      -34.1,
+      -10.75
+     ]
+    },
+    {
+     "t": 1.95,
+     "for": 0.45,
+     "change": "caps[4]",
+     "shift": [
+      0,
+      -34.1,
+      -10.75
+     ]
+    },
+    {
+     "t": 1.95,
+     "for": 0.45,
+     "change": "caps[5]",
+     "shift": [
+      0,
+      -34.1,
+      -10.75
+     ]
+    },
+    {
+     "t": 1.95,
+     "for": 0.45,
+     "change": "caps[6]",
+     "shift": [
+      0,
+      -34.1,
+      -10.75
+     ]
+    },
+    {
+     "t": 1.95,
+     "for": 0.45,
+     "change": "caps[7]",
+     "shift": [
+      0,
+      -34.1,
+      -10.75
+     ]
+    },
+    {
+     "t": 1.95,
+     "for": 0.45,
+     "change": "caps[8]",
+     "shift": [
+      0,
+      -34.1,
+      -10.75
+     ]
+    },
+    {
+     "t": 1.95,
+     "for": 0.45,
+     "change": "caps[9]",
+     "shift": [
+      0,
+      -34.1,
+      -10.75
+     ]
+    },
+    {
+     "t": 2.7,
+     "for": 0.02,
+     "change": "caps[0]",
+     "opacity": 1
+    },
+    {
+     "t": 2.7,
+     "for": 0.02,
+     "change": "caps[1]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 2.7,
+     "for": 0.02,
+     "change": "caps[2]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 2.7,
+     "for": 0.02,
+     "change": "caps[3]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 2.7,
+     "for": 0.02,
+     "change": "caps[4]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 2.7,
+     "for": 0.02,
+     "change": "caps[5]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 2.7,
+     "for": 0.02,
+     "change": "caps[6]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 2.7,
+     "for": 0.02,
+     "change": "caps[7]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 2.7,
+     "for": 0.02,
+     "change": "caps[8]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 2.7,
+     "for": 0.02,
+     "change": "caps[9]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 3.0,
+     "for": 0.05,
+     "change": "tatt3",
+     "opacity": 1
+    },
+    {
+     "t": 3.0,
+     "for": 0.05,
+     "change": "caps[0]",
+     "opacity": 0
+    },
+    {
+     "t": 3.0,
+     "for": 1.1,
+     "change": "skyver",
+     "shift": [
+      285,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 3.0,
+     "for": 1.1,
+     "change": "bottles[0]",
+     "shift": [
+      285,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 3.0,
+     "for": 1.1,
+     "change": "bottles[1]",
+     "shift": [
+      285,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 3.0,
+     "for": 1.1,
+     "change": "bottles[2]",
+     "shift": [
+      285,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 3.0,
+     "for": 1.1,
+     "change": "bottles[3]",
+     "shift": [
+      285,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 3.0,
+     "for": 1.1,
+     "change": "caps[45]",
+     "shift": [
+      285,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 3.0,
+     "for": 1.1,
+     "change": "caps[46]",
+     "shift": [
+      285,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 3.45,
+     "for": 0.45,
+     "change": "caps[1]",
+     "shift": [
+      31.98,
+      -11.97,
+      -12.01
+     ]
+    },
+    {
+     "t": 3.45,
+     "for": 0.45,
+     "change": "caps[2]",
+     "shift": [
+      11.47,
+      -32.17,
+      -9.15
+     ]
+    },
+    {
+     "t": 3.45,
+     "for": 0.45,
+     "change": "caps[3]",
+     "shift": [
+      0,
+      -34.1,
+      -10.75
+     ]
+    },
+    {
+     "t": 3.45,
+     "for": 0.45,
+     "change": "caps[4]",
+     "shift": [
+      0,
+      -34.1,
+      -10.75
+     ]
+    },
+    {
+     "t": 3.45,
+     "for": 0.45,
+     "change": "caps[5]",
+     "shift": [
+      0,
+      -34.1,
+      -10.75
+     ]
+    },
+    {
+     "t": 3.45,
+     "for": 0.45,
+     "change": "caps[6]",
+     "shift": [
+      0,
+      -34.1,
+      -10.75
+     ]
+    },
+    {
+     "t": 3.45,
+     "for": 0.45,
+     "change": "caps[7]",
+     "shift": [
+      0,
+      -34.1,
+      -10.75
+     ]
+    },
+    {
+     "t": 3.45,
+     "for": 0.45,
+     "change": "caps[8]",
+     "shift": [
+      0,
+      -34.1,
+      -10.75
+     ]
+    },
+    {
+     "t": 3.45,
+     "for": 0.45,
+     "change": "caps[9]",
+     "shift": [
+      0,
+      -34.1,
+      -10.75
+     ]
+    },
+    {
+     "t": 4.2,
+     "for": 0.02,
+     "change": "caps[0]",
+     "opacity": 1
+    },
+    {
+     "t": 4.2,
+     "for": 0.02,
+     "change": "caps[1]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 4.2,
+     "for": 0.02,
+     "change": "caps[2]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 4.2,
+     "for": 0.02,
+     "change": "caps[3]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 4.2,
+     "for": 0.02,
+     "change": "caps[4]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 4.2,
+     "for": 0.02,
+     "change": "caps[5]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 4.2,
+     "for": 0.02,
+     "change": "caps[6]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 4.2,
+     "for": 0.02,
+     "change": "caps[7]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 4.2,
+     "for": 0.02,
+     "change": "caps[8]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 4.2,
+     "for": 0.02,
+     "change": "caps[9]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 4.5,
+     "for": 0.9,
+     "change": "skyver",
+     "shift": [
+      341.5,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 4.5,
+     "for": 0.9,
+     "change": "bottles[0]",
+     "shift": [
+      341.5,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 4.5,
+     "for": 0.9,
+     "change": "bottles[1]",
+     "shift": [
+      341.5,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 4.5,
+     "for": 0.9,
+     "change": "bottles[2]",
+     "shift": [
+      341.5,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 4.5,
+     "for": 0.9,
+     "change": "bottles[3]",
+     "shift": [
+      341.5,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 4.5,
+     "for": 0.9,
+     "change": "caps[45]",
+     "shift": [
+      341.5,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 4.5,
+     "for": 0.9,
+     "change": "caps[46]",
+     "shift": [
+      341.5,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 5.7,
+     "for": 0.45,
+     "change": "capper",
+     "shift": [
+      0,
+      0,
+      -71
+     ]
+    },
+    {
+     "t": 5.7,
+     "for": 0.45,
+     "change": "pressers",
+     "shift": [
+      0,
+      0,
+      -71
+     ]
+    },
+    {
+     "t": 6.6,
+     "for": 0.5,
+     "change": "capper",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 6.6,
+     "for": 0.5,
+     "change": "pressers",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "web": true,
+ "jointNames": [
+  [
+   "push",
+   "Flaskebrett"
+  ]
+ ]
+}
