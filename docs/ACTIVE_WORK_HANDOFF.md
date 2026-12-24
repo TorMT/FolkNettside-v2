@@ -391,3 +391,7 @@ Follow-up `data/jaktalbum-rekkefolge`: album `JaktTur20122026` extended to eight
 ## Nattoptikk: klar til prototype (Rev 2.5.1) — 2026-12-24
 
 Branch `feat/nattoptikk-prototype`: project `nattoptikk` status «Klar til prototype · modellert og gjennomgått, ikke printet eller testet ennå». Re-imported all four 3D Builds models (system, termisk, nvg, fusjon) at Rev 2.5.1 (thermal keeps its web Try it override, since the design's own scene has a person). New `assets/demos/nattoptikk/prisliste.html` (price list per module and setup, power path, budget, prototype test plan) and `nattoptikk-sw.zip` (device software, Python, 170 tests in the simulator, no caches). Tab images for termisk/nvg/fusjon re-rendered from Rev 2.5.1; system image unchanged. Summary, solution, materials (PETG/ASA default), Rev 2.5 prices, process, results and `next` (what the prototype must verify) updated. Observation only.
+
+## Dykkerkart: Dykkepedia på nytt — 2026-12-24
+
+Branch `data/dykkepedia-desember`: compared the map with all 859 sites and wrecks in Dykkepedia's open export. 24 new records (NO0808–NO0831) and empty fields filled on existing ones (wreck facts, level, wildlife, depth, access, county, protection notes, 8 positions). Orkla (X009) got a position, so the Trondheim point counts in `tests/dive-core.test.mjs` went from 67/64 to 68/65. Data only, no app code change. Rules and exclusions are in `data/diving/norway-supplement-notes.md`. Next: nothing.
