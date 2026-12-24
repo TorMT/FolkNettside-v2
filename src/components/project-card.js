@@ -133,6 +133,19 @@ export function bindProjectTabs(root){
   }
 }
 
+/** Badge for a current project: a status that opens with "Klar til …" replaces "Pågående". */
+export function currentProjectLabel(project){
+  if(project?.current!==true)return "";
+  const lead=String(project.status||"").split("·")[0].trim();
+  return /^klar til\s+\S/i.test(lead)?lead:"Pågående";
+}
+
+/** Short form for the small card image; the full status stands beside it. */
+function currentProjectBadge(project){
+  const label=currentProjectLabel(project);
+  return /^klar til .*prototype/i.test(label)?"Klar til prototype":/^klar til .*demo/i.test(label)?"Klar til demo":label;
+}
+
 export function renderProjectCard(project){
   const image=projectImageURL(project.coverImage||project.gallery?.[0]?.src);
   const alt=project.coverAlt||project.gallery?.[0]?.alt||project.title+" project image";
@@ -145,7 +158,7 @@ export function renderProjectCard(project){
           aria-label="${esc(alt)}">Bilde utilgjengelig · åpne prosjektet for beskrivelse</span>`:
         '<div class="project-art-mark" aria-hidden="true">⌁</div>'}
       <div class="project-type-badge">${esc(projectTypeLabel(project.type))}</div>
-      ${scrappedReasons(project).length?'<div class="project-scrapped-badge">Vraket</div>':project.current===true?'<div class="project-current-badge">Pågående</div>':""}
+      ${scrappedReasons(project).length?'<div class="project-scrapped-badge">Vraket</div>':project.current===true?`<div class="project-current-badge">${esc(currentProjectBadge(project))}</div>`:""}
     </div>
     <div class="project-copy">
       <h3>${esc(project.title)}</h3>
@@ -210,7 +223,7 @@ export function renderProjectDetail(project){
     <nav class="crumbs"><a href="#/portfolio">← Portfolio</a> / Projects / ${esc(project.title)}</nav>
     <header class="project-detail-hero">
       <div>
-        <span class="project-kicker">${esc(projectTypeLabel(project.type))}${project.current===true?" · Pågående prosjekt":""}</span>
+        <span class="project-kicker">${esc(projectTypeLabel(project.type))}${project.current===true?" · "+esc(currentProjectLabel(project).replace(/^Pågående$/,"Pågående prosjekt")):""}</span>
         <h1>${esc(project.title)}</h1>
         <p>${esc(project.summary)}</p>
         <div class="tags">${(project.skills||[]).map(skill=>`<span class="tag">${esc(skill)}</span>`).join("")}</div>
