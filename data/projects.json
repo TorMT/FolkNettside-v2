@@ -223,7 +223,7 @@
     "title": "DPV (Underwater Scooter)",
     "type": "design",
     "current": true,
-    "status": "Klar til å produsere demo · Linje L1.2 og Under A8.3, ikke bygget eller testet",
+    "status": "Klar til å produsere demo · Linje L1.3 og Under A8.4, ikke bygget eller testet",
     "year": 2026,
     "summary": "En billig undervannsscooter for dykkere, tegnet for 40 m og bygget mest mulig av 3D-print og butikkdeler. To design med samme motor, batteri og elektronikk: DPV-Under med motoren hengende under huset, og DPV-Linje der alt ligger i én strømlinjeformet akse.",
     "problem": "Tek-DPV-er koster 15 000–130 000 kr og er dimensjonert for 100–300 m. Målet er en DPV for 40 m med tek-fart som studenter kan bygge billig, uten å gå på akkord med sikkerhet: trykktest, dødmannsbryter, propellvern og trygg håndtering av litiumbatteriet.",
@@ -256,7 +256,7 @@
       "Feilsimulering av dødmannskretsen: ingen av enkeltfeilene som ble prøvd, hindret stopp."
     ],
     "results": [
-      "DPV-Linje L1.2 er klar til å produsere demo: bestillingsliste i tre trinn, koblingsskjema, kode og testplan.",
+      "DPV-Linje L1.3 er klar til å produsere demo: bestillingsliste i tre trinn, koblingsskjema, kode og testplan.",
       "To komplette 3D-modeller med byggesteg, handleliste og prøvescener. Ingen overlapp i modellene.",
       "Begge er nøytrale i sjøvann i modellen (+0,03 og +0,04 kg).",
       "Printfiler for begge, med dyse for begge dreieretninger."
@@ -301,11 +301,11 @@
       },
       {
         "label": "Printfiler DPV-Linje (zip, 4 MB)",
-        "url": "./assets/demos/dpv/dpv-linje-l1-2-print.zip"
+        "url": "./assets/demos/dpv/dpv-linje-l1-3-print.zip"
       },
       {
         "label": "Printfiler DPV-Under (zip, 9 MB)",
-        "url": "./assets/demos/dpv/dpv-under-a8-3-print.zip"
+        "url": "./assets/demos/dpv/dpv-under-a8-4-print.zip"
       },
       {
         "label": "3D-modell (sprengbar)",
@@ -319,6 +319,11 @@
     "embeds": [],
     "logUrl": "./assets/demos/dpv/index.html",
     "log": [
+      {
+        "date": "24.12.2026",
+        "title": "L1.3 og A8.4: siste papirfeil rettet",
+        "result": "BMS i eget fag i Linje, avtrekker som tåler slark i Under, og kode kompilert for ESP32-C3"
+      },
       {
         "date": "23.12.2026",
         "title": "A8.3: DPV-Under klar til å produsere demo",
@@ -387,8 +392,8 @@
         "alt": "DPV-Linje: avrundet nese, oransje rør, vingegrep og dyse i samme akse",
         "text": "Strømlinjeformet, med motor, dyse og grep i samme akse. Dette er den vi anbefaler å bygge først.",
         "facts": [
-          "Klar til å produsere demo (rev L1.2)",
-          "5,5 kg · 82 cm · nøytral i sjø (+0,03 kg)",
+          "Klar til å produsere demo (rev L1.3)",
+          "5,6 kg · 83 cm · nøytral i sjø (+0,03 kg)",
           "Pris: ca. 4 500–6 100 kr (anslag)"
         ],
         "pros": [
@@ -398,9 +403,9 @@
           "Færre store printdeler og bare to slangeklemmer"
         ],
         "cons": [
-          "Ruller lett: bare 1,9 mm mellom oppdrift og tyngde",
+          "Ruller lett: bare 2,4 mm mellom oppdrift og tyngde",
           "Propellen står i vannet bak huset, og virkningsgraden der er ukjent",
-          "Lengre og tyngre: 82 cm og 5,5 kg, med ca. 0,7 kg lodd i nesen",
+          "Lengre og tyngre: 83 cm og 5,6 kg, med ca. 0,7 kg lodd i nesen",
           "Slepesnoren går forbi innløpet til propellen"
         ],
         "url": "./assets/builds/index.html?modell=dpv-linje"
@@ -412,7 +417,7 @@
         "alt": "DPV-Under: oransje rør med styre på toppen og dysen hengende i bøyler under",
         "text": "Styre på toppen og motor under huset. Krever slepesnor.",
         "facts": [
-          "Klar til å produsere demo (rev A8.3)",
+          "Klar til å produsere demo (rev A8.4)",
           "4,9 kg · 55 cm · nøytral i sjø (+0,03 kg)",
             "Pris: ca. 4 500–6 100 kr (anslag)"
         ],

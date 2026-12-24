@@ -114,10 +114,6 @@
   "label": "Nikkelstrimler 0,3 mm",
   "material": "A4-stål"
  },
- "dpv.isolasjon": {
-  "label": "Isolasjonsplate FR4 0,8 mm",
-  "material": "FR4"
- },
  "dpv.bms": {
   "label": "BMS JBD SP14S004, 30 A",
   "material": "FR4"

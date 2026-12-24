@@ -234,14 +234,14 @@
   </nav>
 
   <section class="sec" id="demo">
-    <h2>Klar til å produsere demo <small>Linje L1.2 og Under A8.3, 23.12.2026</small></h2>
+    <h2>Klar til å produsere demo <small>Linje L1.3 og Under A8.4, 24.12.2026</small></h2>
     <p>Alle valg er tatt for begge designene, og delene kan bestilles. <strong>Klar til demo betyr klar til å bygges og testes, ikke klar til å dykkes med.</strong> Det som gjenstår, kan bare avgjøres med målinger. Bestill i tre trinn, så koster en utett plugg minst mulig.</p>
     <div class="table-wrap"><table><thead><tr><th>Var åpent</th><th>Løst slik</th></tr></thead><tbody>
       <tr><td>Stopper ESC-en når signalet faller ut?</td><td>Produsenten oppgir slikt vern. Designet er ikke lenger avhengig av det: avtrekkeren tar strømmen fra reléet direkte, uten programvare</td></tr>
       <tr><td>Relé</td><td>PC795: 40 A ved 28 V DC. Motoren trekker opptil ca. 26 A. Forladingen begrenser støtet når reléet lukker</td></tr>
-      <tr><td>BMS</td><td>Datablad funnet. Passer 7 celler i serie, 30 A, med ekstern temperaturføler. Blir den over 14 mm høy, flyttes den i Linje til det tomme faget bak. I Under står den på tvers foran cellene, med plass til 16 mm</td></tr>
+      <tr><td>BMS</td><td>Datablad funnet. Passer 7 celler i serie, 30 A, med ekstern temperaturføler. Den får ikke plass over cellene. Den står derfor på tvers i et eget fag i begge designene, med plass til 16 mm</td></tr>
       <tr><td>Avlastningsventil</td><td>Den gamle plassen var for tykk og skjult bak halen. Ventilen står nå i frontpluggen, og nesen tas av med tre skruer. Likt i begge</td></tr>
-      <tr><td>Avtrekkermagnet</td><td>Føleren slår på ved høyst 12 mT og av ved minst 1 mT. Linje: 18–33 mT klemt og 0,5 mT sluppet. Under: 15–21 mT klemt og negativt felt sluppet, med to magneter i stabel 2 mm over røret</td></tr>
+      <tr><td>Avtrekkermagnet</td><td>Føleren slår på ved høyst 12 mT og av ved minst 1 mT. Linje: 18–33 mT klemt og 0,5 mT sluppet. Under: 15–23 mT klemt og negativt felt sluppet, også med 5° slark, med to magneter i stabel 2 mm over røret</td></tr>
       <tr><td>Under: ryker slepesnoren</td><td>Nødstoppsnoren går til skrittstroppen, 10–15 cm lengre enn slepesnoren. Drar scooteren seg løs, slås motoren av</td></tr>
       <tr><td>Hull i røret</td><td>Printet boremal for begge designene, så ingen måling trengs</td></tr>
       <tr><td>Propellretning</td><td>Dyse for begge retninger. Se på propellen først</td></tr>
@@ -249,7 +249,7 @@
     <h3>Dødmannskretsen</h3>
     <p>To uavhengige kanaler. Slippes avtrekkeren eller dras nødstoppen av, blir reléet strømløst. I simulering stoppet motoren innen 0,01 s, også når ESP32 hang. Er relékontakten sveiset fast, må ESC-en stoppe selv (antatt 2 s). Ingen enkeltfeil vi prøvde, hindret stopp. Disse dobbeltfeilene gjorde det, og må testes bort på benken: sveiset relé og ESC uten signalvern, begge sperrediodene kortsluttet, og ESP32 som henger samtidig med avtrekkerføleren.</p>
     <a href="koblingsskjema.svg"><img src="koblingsskjema.svg" alt="Koblingsskjema: batteri, sikring, relé, ESC og motor, med avtrekker og nødstopp i serie foran reléspolen" loading="lazy" style="width:100%;height:auto;border-radius:8px;background:#fff"></a>
-    <p class="note">Kode og feilsimulering ligger i zip-filen under «elektronikk». Koden er ikke prøvd på maskinvare. Pådraget er begrenset til 60 % i demoen.</p>
+    <p class="note">Kode og feilsimulering ligger i zip-filen under «elektronikk». Koden er kompilert for ESP32-C3, men ikke prøvd på maskinvare. Motoren starter ikke før BMS-en svarer, og henger programmet, starter ESP32 på nytt. Pådraget er begrenset til 60 % i demoen.</p>
     <h3>Testplan</h3>
     <ol class="list">
       <li><strong>Trykkprøve uten elektronikk (trinn 1).</strong> 200 mm rør, begge pluggene og ett skott midt i. Vakuumtest først. Senk prøven tom i line til 60 m, eller bruk et trykkammer på 6 bar, i minst 2 timer. <em>Godkjent:</em> helt tørr, og diameteren er uendret.</li>
@@ -268,26 +268,26 @@
     <div class="grid">
       <article class="card">
         <a href="../../builds/index.html?modell=dpv-linje"><img src="img/dpv-linje.jpg" alt="DPV-Linje med avrundet nese, oransje rør, vingegrep og dyse i samme akse" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;display:block;margin-bottom:12px"></a>
-        <h3>DPV-Linje <small>rev L1.2 · klar til å produsere demo</small></h3>
+        <h3>DPV-Linje <small>rev L1.3 · klar til å produsere demo</small></h3>
         <p>Strømlinjeformet. Alt ligger i én akse.</p>
         <p class="ok">Fordeler</p><ul><li>Grepene står i skyvlinjen, så den vipper nesten ikke</li><li>Halvparten av frontarealet (195 cm²)</li><li>ESC-en sitter i halen, så ingen kabel går utvendig</li><li>Færre store printdeler og bare to slangeklemmer</li></ul>
-        <p class="no">Ulemper</p><ul><li>Ruller lett: bare 1,9 mm mellom oppdrift og tyngde</li><li>Propellen står i vannet bak huset, og virkningsgraden der er ukjent</li><li>Lengre og tyngre: 82 cm og 5,5 kg, med ca. 0,7 kg lodd i nesen</li><li>Slepesnoren går forbi innløpet til propellen</li></ul>
+        <p class="no">Ulemper</p><ul><li>Ruller lett: bare 2,4 mm mellom oppdrift og tyngde</li><li>Propellen står i vannet bak huset, og virkningsgraden der er ukjent</li><li>Lengre og tyngre: 83 cm og 5,6 kg, med ca. 0,7 kg lodd i nesen</li><li>Slepesnoren går forbi innløpet til propellen</li></ul>
         <div class="actions"><a class="btn primary" href="../../builds/index.html?modell=dpv-linje"><b>Bygg og prøv i 3D</b><span>Steg for steg</span></a>
-        <a class="btn" href="dpv-linje-l1-2-print.zip" download><b>Printfiler</b><span>STL, 4 MB (zip)</span></a></div>
+        <a class="btn" href="dpv-linje-l1-3-print.zip" download><b>Printfiler</b><span>STL, 4 MB (zip)</span></a></div>
       </article>
       <article class="card">
         <a href="../../builds/index.html?modell=dpv"><img src="img/dpv-under.jpg" alt="DPV-Under med styre på toppen og dysen hengende i bøyler under røret" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;display:block;margin-bottom:12px"></a>
-        <h3>DPV-Under <small>rev A8.3 · klar til å produsere demo</small></h3>
+        <h3>DPV-Under <small>rev A8.4 · klar til å produsere demo</small></h3>
         <p>Styre på toppen, motor under. Krever slepesnor.</p>
         <p class="ok">Fordeler</p><ul><li>Tyngden ligger lavt, så den retter seg opp selv (18,7 mm mellom oppdrift og tyngde)</li><li>Propellen får uforstyrret vann</li><li>Kort og lett: 55 cm og 4,9 kg</li><li>Står støtt på bøylene og har plass til dykkecomputer på styret</li></ul>
         <p class="no">Ulemper</p><ul><li>Skyvet ligger 27 cm under grepene: ca. 30 Nm vipper nesen opp uten slepesnor</li><li>Ryker slepesnoren på full gass, kan den dra dykkeren oppover. Nødstoppsnoren festes derfor i skrittstroppen, så scooteren drar av knappen selv</li><li>Dobbelt så stort frontareal (417 cm²)</li><li>Flere deler og utvendig kabel</li></ul>
         <div class="actions"><a class="btn primary" href="../../builds/index.html?modell=dpv"><b>Bygg og prøv i 3D</b><span>Steg for steg</span></a>
-        <a class="btn" href="dpv-under-a8-3-print.zip" download><b>Printfiler</b><span>STL, 9 MB (zip)</span></a></div>
+        <a class="btn" href="dpv-under-a8-4-print.zip" download><b>Printfiler</b><span>STL, 9 MB (zip)</span></a></div>
       </article>
     </div>
     <div class="table-wrap"><table>
       <thead><tr><th>Fra modellene</th><th>Linje</th><th>Under</th></tr></thead>
-      <tbody><tr><td>Vippemoment uten slepesnor, 110 N skyv</td><td>ca. 0 Nm</td><td>ca. 30 Nm</td></tr><tr><td>Frontareal, alt medregnet</td><td>195 cm²</td><td>417 cm²</td></tr><tr><td>Lengde</td><td>ca. 82 cm</td><td>ca. 55 cm</td></tr><tr><td>Masse</td><td>5,52 kg</td><td>4,93 kg</td></tr><tr><td>Netto i sjøvann</td><td>+0,03 kg</td><td>+0,03 kg</td></tr><tr><td>Avstand oppdrift til tyngde (selvrettende)</td><td>1,9 mm</td><td>18,7 mm</td></tr><tr><td>Rørlengde</td><td>409 mm</td><td>340 mm</td></tr><tr><td>Trimvekt</td><td>0,66 kg</td><td>0,06 kg</td></tr></tbody>
+      <tbody><tr><td>Vippemoment uten slepesnor, 110 N skyv</td><td>ca. 0 Nm</td><td>ca. 30 Nm</td></tr><tr><td>Frontareal, alt medregnet</td><td>195 cm²</td><td>417 cm²</td></tr><tr><td>Lengde</td><td>ca. 83 cm</td><td>ca. 55 cm</td></tr><tr><td>Masse</td><td>5,58 kg</td><td>4,93 kg</td></tr><tr><td>Netto i sjøvann</td><td>+0,03 kg</td><td>+0,03 kg</td></tr><tr><td>Avstand oppdrift til tyngde (selvrettende)</td><td>2,4 mm</td><td>18,7 mm</td></tr><tr><td>Rørlengde</td><td>415 mm</td><td>340 mm</td></tr><tr><td>Trimvekt</td><td>0,72 kg</td><td>0,06 kg</td></tr></tbody>
     </table></div>
     <p class="note">Tallene er beregnet i CAD, ikke målt. Dykkeren står for det meste av motstanden, så halvert frontareal på scooteren gir ikke halvert total motstand. Fart er ikke beregnet på nytt.</p>
     <div class="shots">
@@ -311,7 +311,7 @@
   </section>
 
   <section class="sec" id="deler">
-    <h2>Bestillingsliste <small>DPV-Linje L1.2, i tre trinn</small></h2>
+    <h2>Bestillingsliste <small>DPV-Linje L1.3, i tre trinn</small></h2>
     <p>Alt annet printes: ca. 2,5 kg PETG og 120 g TPU. Bestill neste trinn når det forrige er godkjent.</p>
     <h3>Trinn 1: Trykkprøven <small>ca. 1 100–1 700 kr</small></h3>
     <div class="table-wrap"><table class="stack"><thead><tr><th>Del</th><th>Antall</th><th>Pris</th><th>Hvor</th><th>Merknad</th></tr></thead><tbody><tr><td>PP-rør Ø110 × 3,8 SN8, massivt, 1 m</td><td>1</td><td>ca. 150–250 kr (anslag)</td><td><a href="https://www.ahlsell.se/en/products/infra--sewer/sewer-pipe-systems/pp-sewer-pipes-and-fittings/pp-sewer-pipes/2354784" rel="noopener">Pipelife PP-HM hos Ahlsell</a> eller Biltema</td><td>Må være massiv PP etter EN 1852 med 3,8 mm vegg. Ikke trelagsrør. Resten av røret brukes til trykkprøven</td></tr><tr><td>O-ring 94,84 × 3,53 NBR (2-240)</td><td>4</td><td>149 SEK for 20 stk</td><td><a href="https://se.rs-online.com/web/p/gaskets-o-rings/2562365" rel="noopener">RS</a></td><td>Resten er reserve til prøvene</td></tr><tr><td>Pressure Relief Valve M10, Blue Robotics</td><td>1</td><td>USD 36 pluss frakt og mva</td><td><a href="https://bluerobotics.com/store/watertight-enclosures/enclosure-tools-supplies/prv-m10-asm/" rel="noopener">bluerobotics.com</a></td><td>Åpner ved 0,8 bar overtrykk inne i huset. Brukes også til vakuumtest. Vakuumplugg og håndpumpe bør lånes</td></tr><tr><td>Lamineringsepoksy 0,3 l</td><td>1</td><td>se butikk</td><td><a href="https://www.biltema.se/bat/batvard/epoxi/lamineringsepoxi-03-l-2000052331" rel="noopener">Biltema</a></td><td>Tetter pluggene</td></tr><tr><td>Settskruer og skruer M5 × 12 A4, bolter M6 og M4 A4, silikonfett</td><td>1 sett</td><td>ca. 100–200 kr (anslag)</td><td>Biltema</td><td>Settskruene låser frontpluggen</td></tr></tbody></table></div>
@@ -321,7 +321,7 @@
     <div class="table-wrap"><table class="stack"><thead><tr><th>Del</th><th>Antall</th><th>Pris</th><th>Hvor</th><th>Merknad</th></tr></thead><tbody><tr><td>Slangeklemme rustfri Ø104–127</td><td>2</td><td>se butikk</td><td><a href="https://www.biltema.se/bil---mc/bilreservdelar/kylsystem/slangklammor/slangklamma-rostfri-104-127-mm-2-st-2000058958" rel="noopener">Biltema</a></td><td>Selges to i pakken</td></tr><tr><td>Aluminiumsrør Ø15 × 1,5, 1 m</td><td>1</td><td>se butikk</td><td><a href="https://www.biltema.se/bil---mc/stal-och-aluminiumprofiler/aluminiumror/aluminiumror-o15-x-15-x1000-mm-2000063872" rel="noopener">Biltema</a></td><td>To biter à 94,5 mm</td></tr><tr><td>Gjengestang M4 A4, 1 m</td><td>1</td><td>se butikk</td><td><a href="https://www.biltema.se/bygg/fastelement/gangstang/gangstang-m4-a4-1-m-2000061273" rel="noopener">Biltema</a></td><td>Stag og aksel til avtrekkeren</td></tr><tr><td>Fiskelodd eller dykkerbly</td><td>ca. 0,7 kg</td><td>ca. 70–150 kr (anslag)</td><td>Sportsbutikk</td><td>Trimmes etter veiing i sjøvann</td></tr><tr><td>Skruer M3 og M4 A4</td><td>1 sett</td><td>ca. 100 kr (anslag)</td><td>Biltema</td><td>Antall per lengde står i Build it</td></tr></tbody></table></div>
     <h3>Bygger du DPV-Under i stedet?</h3>
     <p>Trinn 1 og 2 er like. I trinn 3 endres dette:</p>
-    <ul class="list"><li>Tre slangeklemmer, altså to pakker</li><li>Aluminiumsrøret kappes til én bit på 300 mm</li><li>Fire M4-innsatser i messing, fire M4 × 20 med skive og fire M4 × 25</li><li>Tre magneter Ø8 × 5 i stedet for to</li><li>Ca. 60 g trimskiver i stedet for 0,66 kg lodd</li><li>Slepesnor og skrittstropp må være med</li></ul>
+    <ul class="list"><li>Tre slangeklemmer, altså to pakker</li><li>Aluminiumsrøret kappes til én bit på 300 mm</li><li>Fire M4-innsatser i messing, fire M4 × 20 med skive og fire M4 × 25</li><li>Tre magneter Ø8 × 5 i stedet for to</li><li>Ca. 60 g trimskiver i stedet for 0,72 kg lodd</li><li>Slepesnor og skrittstropp må være med</li></ul>
     <p class="note"><strong>Sum ca. 4 500–6 100 kr</strong> med mva og frakt, altså godt over rammen på 3 000 kr. Det forrige anslaget var for lavt: ventil, lader og sikkerhetskrets manglet. Lånt lader og motor uten propell (USD 47,89) kan spare ca. 700 kr, men printet propell er ikke styrkeberegnet. Regnet med 1 USD = 10 kr. Priser med lenke er sjekket 22.–23.12.2026. Biltema-lenkene går til den svenske siden. Lager i Norge er ikke bekreftet.</p>
   </section>
 
@@ -484,6 +484,7 @@
         <tr><td>22.12.2026</td><td>Rev A3–A8</td><td>Biltema-rør med printede skott, ApisQueen 5060 fra produsentens STEP-fil, 7S1P-batteri, forlading, nødstopp og propellvern</td></tr>
         <tr><td>22.12.2026</td><td>Rev L1</td><td>Strømlinjeformet variant: motor, dyse og grep i samme akse</td></tr>
         <tr><td>22.12.2026</td><td>Rev A8.2 og L1.1</td><td>Vridde ledeskovler mot rotasjon, printede plugger i stedet for dreide, skruer som ikke kunne nås er flyttet</td></tr>
+        <tr><td>24.12.2026</td><td>Rev L1.3 og A8.4</td><td>Linje: BMS flyttet til eget fag, fordi den ikke fikk plass over cellene. Under: avtrekkeren hviler 5° lenger fram, så slark ikke hindrer stopp. Kode F2 kompilert for ESP32-C3, starter ikke uten BMS-data</td></tr>
         <tr><td>23.12.2026</td><td>Rev A8.3</td><td>DPV-Under klar til å produsere demo: to magneter i avtrekkeren og åpnet spor, ventil i frontpluggen, BMS på tvers foran cellene, egen magnet i nødstoppen. Boremal til begge designene</td></tr>
         <tr><td>23.12.2026</td><td>Rev L1.2</td><td>Klar til å produsere demo: dødmannskrets i maskinvare, avlastningsventil i frontpluggen, egen feste for nesen, bestillingsliste og testplan</td></tr>
       </tbody>
