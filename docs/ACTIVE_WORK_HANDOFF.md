@@ -379,3 +379,7 @@ Follow-up `feat/nattoptikk-se-gjennom-2`: simulator realism pass — thermal lig
 ## Photo feed: hunting album — 2026-12-24
 
 Branch `data/jaktalbum-20261220`: new public Drive album `JaktTur20122026` (six edited 4:5 photos) added to `data/diverse/photo-feed.json`. Data only, no layout change.
+
+## Nattoptikk: klar til prototype (Rev 2.5.1) — 2026-12-24
+
+Branch `feat/nattoptikk-prototype`: project `nattoptikk` status «Klar til prototype · modellert og gjennomgått, ikke printet eller testet ennå». Re-imported all four 3D Builds models (system, termisk, nvg, fusjon) at Rev 2.5.1 (thermal keeps its web Try it override, since the design's own scene has a person). New `assets/demos/nattoptikk/prisliste.html` (price list per module and setup, power path, budget, prototype test plan) and `nattoptikk-sw.zip` (device software, Python, 170 tests in the simulator, no caches). Tab images for termisk/nvg/fusjon re-rendered from Rev 2.5.1; system image unchanged. Summary, solution, materials (PETG/ASA default), Rev 2.5 prices, process, results and `next` (what the prototype must verify) updated. Observation only.

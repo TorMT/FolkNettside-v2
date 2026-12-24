@@ -414,7 +414,7 @@
         "facts": [
           "Klar til å produsere demo (rev A8.3)",
           "4,9 kg · 55 cm · nøytral i sjø (+0,03 kg)",
-            "Pris: ca. 4 500–6 100 kr (anslag)"
+          "Pris: ca. 4 500–6 100 kr (anslag)"
         ],
         "pros": [
           "Tyngden ligger lavt, så den retter seg opp selv (18,7 mm mellom oppdrift og tyngde)",
@@ -665,11 +665,11 @@
     "title": "Nattoptikk – modulær termisk og NVG",
     "type": "design",
     "current": true,
-    "status": "Pågående · modellert, ikke bygget eller testet",
+    "status": "Klar til prototype · modellert og gjennomgått, ikke printet eller testet ennå",
     "year": 2026,
-    "summary": "Et selvbygd, modulært nattoptikk-system for observasjon: én felles kjerne med skjerm, okular, batteri og hjerne, og byttbare sensorpoder foran – termisk eller lavlys (NVG) – med clip-ons for avstandsmåler og IR-lys. Modulene klikkes sammen på en systembuss med ID-brikker, så kjernen kjenner igjen det som kobles på: mono, kikkert med hengselbro, batterimodul eller ekstra moduler på kabel.",
-    "problem": "Ferdige termiske kikkerter koster mange tusen kroner, og termisk og NVG er som regel to helt separate apparater. Målet var å bygge noe som fungerer godt nok til gårdsbruk og jakt, med mest mulig 3D-printet i PLA, og et design der nye moduler kan bygges på senere.",
-    "solution": "Rev 2 har én felles kjerne i alle enheter: Raspberry Pi Zero 2 W med SoC mot en kobberplate, 1,3\" IPS-skjerm bak et 25 mm okular med full skjermvisning, beskyttet 18650-celle, TP4056-lader med NTC (10 kΩ B3950, ca. 0–45 °C ladevindu), myk av/på med skjermring, drivstoffmåler, nærhetssensor som slukker skjermen, fire hanskeknapper og TPU-pakning. Podene vris på en bajonett med fjærkontakter; den termiske har en 256×192-kjerne med 9 mm linse, NVG-poden et IMX462-lavlyskamera med 16 mm linse og IR-clip-on (850/940 nm) matet fra cellen via polyfuse. Anslått termisk rekkevidde mot et rådyr: oppdage ca. 285 m, kjenne igjen ca. 71 m, identifisere ca. 44 m (Johnson-kriterier). NV med IR: kjenne igjen en person ca. 50–70 m, uten IR ca. 25–40 m. Sidene har innfelte 8-pins busskontakter med lastbryter, så pinnene er døde uten plugg. To kjerner kobles på en hengselbro med 56–66 mm øyeavstand og svalehale for hjelmfester (kun observasjon). PLA er standard; PETG/ASA anbefales for deler med celle og elektronikk som kan bli varme. Bestem aldri skudd ut fra termisk bilde alene, og sjekk hvilke regler som gjelder for nattoptikk der du jakter.",
+    "summary": "Et selvbygd, modulært nattoptikk-system for observasjon: én felles kjerne med skjerm, okular, batteri og hjerne, og byttbare sensorpoder foran – termisk eller lavlys (NVG) – med klips for avstandsmåler og IR-lys og en valgfri navigasjonsmodul med kompass, GPS og pinging på kart. Modulene klikkes på en systembuss med ID-brikker, så kjernen kjenner igjen det som kobles på. Rev 2.5.1 er gjennomgått uavhengig flere runder og er klar til første prototype.",
+    "problem": "Ferdige termiske kikkerter koster mange tusen kroner, og termisk og NVG er som regel to helt separate apparater. Målet var å bygge noe som fungerer godt nok til gårdsbruk og jakt på et par hundre meter, med mest mulig 3D-printet, rimelige moduler og et design der nye moduler alltid kan bygges på senere.",
+    "solution": "Rev 2.5.1 har én felles kjerne i alle enheter: Raspberry Pi Zero 2 W, 1,3\" IPS-skjerm bak et 25 mm okular, beskyttet 18650-celle med 5 A sikring ved holderen, TP4056-lader med NTC (ca. 0–45 °C ladevindu, 0,5 A), myk av/på (Pololu 2808), drivstoffmåler, nærhetssensor, fire hanskeknapper og TPU-pakning. Et kraftkort styrer strømmen: egen ideell diode inn fra hver busskontakt, en felles strømgrense på ca. 1 A ut og egen bryter på ca. 0,5 A per kontakt, pod og avstandsmåler, så en kontakt bare er strømførende når noe faktisk sitter i. Podene sitter på en kodet bajonett som bare går inn én vei og vris til et fast stopp, og podens 5 V slås først på av en egen kontaktpinne ved full lås. Den termiske poden har en 256×192-kjerne med 9 mm linse (oppdage / kjenne igjen / identifisere et rådyr ca. 285 / 71 / 44 m, anslag), NVG-poden et IMX462-lavlyskamera med 16 mm linse og IR-klips (850/940 nm). Avstandsmåleren er en ERDI LR1000E2 (905 nm, Class 1) med dokumentert protokoll. To kjerner kobles på en hengselbro med 56–66 mm øyeavstand og svalehale for hjelmfester (kun observasjon). Programvaren (Python, 170 tester) kjenner igjen moduler, viser HUD med kompassbånd og avstand, strømmer bildet til mobilen og har en kartside med pinger. PETG/ASA er standard for kropp og klips, TPU for pakninger og PLA bare for prøvebiter. Bestem aldri skudd ut fra termisk bilde alene, og sjekk hvilke regler som gjelder for nattoptikk der du jakter.",
     "skills": [
       "Produktdesign",
       "Modulært design",
@@ -681,32 +681,33 @@
     ],
     "tools": [
       "Claude 3D Builds",
-      "Raspberry Pi OS"
+      "Raspberry Pi OS",
+      "Python"
     ],
     "materials": [
-      "PLA",
-      "PETG/ASA (valgfritt)",
-      "TPU"
+      "PETG/ASA",
+      "TPU",
+      "PLA (prøvebiter)"
     ],
     "coverImage": "./assets/demos/nattoptikk/img/system.jpg",
     "coverAlt": "Tre oppsett av modulsystemet side om side: termisk alt-i-ett, mono med batterimodul og kikkert med én kjerne",
     "modelTabs": true,
     "modelGroupText": {
-      "System": "Hele modulsystemet med ti oppsett (A, C–J) på én felles kjerne. Priser inkl. 25 % mva: kjerne ca. 2 450 kr (billig variant ca. 900 kr), termisk pod ca. 2 470 kr, NVG-pod ca. 570 kr + linse ca. 150–300 kr, IR-klips ca. 270 kr, batterimodul ca. 1 180 kr, hengselbro ca. 330 kr. Prøv «Se gjennom» lenger ned på siden: dra rundt i okularet og se skogkanten gjennom termisk, NVG og fusjon.",
-      "Termisk": "Ser varme. Fungerer i totalt mørke og gjennom lett vegetasjon, men gir lav oppløsning. Priser inkl. 25 % mva: kjerne ca. 2 450 kr (billig variant ca. 900 kr) + termisk pod ca. 2 470 kr = ca. 4 920 kr (ca. 3 370 kr med billig kjerne). Avstandsmåler-klips (905 nm, Class 1) ca. 2 400 kr.",
-      "NVG": "Lavlyskamera med 16 mm linse og IR-lys som klips (850 eller 940 nm). Skarpere bilde enn termisk, men trenger litt lys eller IR. Se aldri inn i IR-lyset. Priser inkl. 25 % mva: kjerne ca. 2 450 kr + NVG-pod ca. 570 kr + linse ca. 150–300 kr + IR-klips ca. 270 kr = ca. 3 500 kr (ca. 2 000 kr med billig kjerne).",
-      "Fusjon": "To like kjerner på hengselbroen: termisk til venstre, NV med IR til høyre, ca. 8 760 kr inkl. mva (ca. 5 660 kr med to billige kjerner). Øyeavstand 56–66 mm, bussen går gjennom hengselet, og svalehalen passer hjelmfester av PVS-14-typen (kun observasjon, sjekk mot ditt feste)."
+      "System": "Hele modulsystemet på én felles kjerne. Priser inkl. 25 % mva, anbefalt / rimelig: kjerne ca. 2 510 / 1 490 kr, termisk pod ca. 2 465 kr, NVG-pod ca. 970 / 460 kr, IR-klips ca. 150 kr, avstandsmåler ca. 1 150 kr, hengselbro ca. 80 kr, navigasjon (kompass + GPS-modul) ca. 1 125 / 570 kr. Okularmodulen (D) og hjernebroen (F) er bare konsept i denne prototypen. Prøv «Se gjennom» lenger ned på siden.",
+      "Termisk": "Ser varme. Fungerer i totalt mørke og gjennom lett vegetasjon, men gir lav oppløsning. Termisk alt-i-ett ca. 4 975 / 3 955 kr inkl. mva (anbefalt / rimelig), med avstandsmåler ca. 6 125 / 5 105 kr. Sensoren alene koster ca. 2 400 kr, så termisk havner over budsjettet på 3 000 kr.",
+      "NVG": "Lavlyskamera med 16 mm linse og IR-lys som klips (850 eller 940 nm). Skarpere bilde enn termisk, men trenger litt lys eller IR. Se aldri inn i IR-lyset. NVG alt-i-ett ca. 3 630 / 2 100 kr inkl. mva (anbefalt / rimelig).",
+      "Fusjon": "To like kjerner på hengselbroen: termisk til venstre, NV med IR til høyre. Ca. 8 685 / 6 135 kr inkl. mva, med avstandsmåler ca. 9 835 / 7 285 kr. Øyeavstand 56–66 mm, og svalehalen passer hjelmfester av PVS-14-typen (kun observasjon, sjekk bredden mot ditt feste med prøvebiten)."
     },
     "models": [
       {
         "title": "Modulsystem",
         "group": "System",
         "image": "./assets/demos/nattoptikk/img/system.jpg",
-        "alt": "Tre oppsett av modulsystemet side om side med felles kjerne, poder og batterimodul",
-        "text": "Alle oppsettene på én felles kjerne: alt-i-ett, batterimodul, kikkert med én eller to kjerner, hjernebro, Pro tri, kabel til kroppen og hengselbro for hjelm.",
+        "alt": "Oppsettene i modulsystemet med felles kjerne, poder, batterimodul og navigasjonsmodul",
+        "text": "Alle oppsettene på én felles kjerne: alt-i-ett, batterimodul, kikkert med to kjerner på hengselbro, kabel til kroppen og navigasjonsmodul med GPS. Okularmodul og hjernebro er konsept.",
         "facts": [
-          "A termisk alt-i-ett ca. 4 920 kr · C + batterimodul ca. 6 270 kr · D bi, én kjerne ca. 7 520 kr · E bi, to kjerner ca. 8 600 kr (inkl. mva)",
-          "F hjernebro ca. 6 750 kr · G Pro tri ca. 8 790 kr · H batteri på kabel ca. 6 520 kr · I hengselbro ca. 8 760 kr (inkl. mva)"
+          "Termisk alt-i-ett ca. 4 975 / 3 955 kr · NVG alt-i-ett ca. 3 630 / 2 100 kr · fusjonskikkert ca. 8 685 / 6 135 kr (anbefalt / rimelig, inkl. mva)",
+          "Navigasjon: kompass i kjernen + GPS-modul på hjelm eller reim, ca. 1 125 / 570 kr"
         ],
         "url": "./assets/builds/index.html?modell=nattoptikk-system"
       },
@@ -714,11 +715,11 @@
         "title": "Termisk modul",
         "group": "Termisk",
         "image": "./assets/demos/nattoptikk/img/termisk.jpg",
-        "alt": "Termisk monokular med Rev 2-kjerne, vribajonett-pod og avstandsmåler i skoen",
-        "text": "Rev 2-kjernen med termisk pod (256×192, 9 mm linse), flip-deksler og avstandsmåler-klips med live avstand i bildet.",
+        "alt": "Termisk monokular med Rev 2.5.1-kjerne, kodet vribajonett-pod og avstandsmåler i skoen",
+        "text": "Rev 2.5.1-kjernen med termisk pod (256×192, 9 mm linse) på kodet bajonett, flip-deksler og avstandsmåler-klips med live avstand i bildet.",
         "facts": [
-          "Oppdage / kjenne igjen / identifisere: ca. 285 / 71 / 44 m (anslag)",
-          "Kjerne ca. 2 450 kr + termisk pod ca. 2 470 kr inkl. mva; avstandsmåler ca. 2 400 kr"
+          "Oppdage / kjenne igjen / identifisere et rådyr: ca. 285 / 71 / 44 m (anslag)",
+          "Ca. 4 975 / 3 955 kr inkl. mva, avstandsmåler ca. 1 150 kr i tillegg"
         ],
         "url": "./assets/builds/index.html?modell=nattoptikk-termisk"
       },
@@ -726,11 +727,11 @@
         "title": "NVG-modul",
         "group": "NVG",
         "image": "./assets/demos/nattoptikk/img/nvg.jpg",
-        "alt": "NVG-monokular med Rev 2-kjerne, lavlyskamera foran og IR-lys i skoen",
+        "alt": "NVG-monokular med Rev 2.5.1-kjerne, lavlyskamera foran og IR-lys i skoen",
         "text": "Samme kjerne med IMX462-lavlyskamera og 16 mm linse, flip-deksler og IR-lys som klips (850 eller 940 nm).",
         "facts": [
           "Kjenne igjen en person: ca. 50–70 m med IR, ca. 25–40 m uten (anslag)",
-          "Kjerne ca. 2 450 kr + NVG-pod ca. 570 kr + linse og IR-klips ca. 420–570 kr inkl. mva"
+          "Ca. 3 630 / 2 100 kr inkl. mva (anbefalt / rimelig)"
         ],
         "url": "./assets/builds/index.html?modell=nattoptikk-nvg"
       },
@@ -738,10 +739,10 @@
         "title": "Kikkert med hengselbro",
         "group": "Fusjon",
         "image": "./assets/demos/nattoptikk/img/fusjon.jpg",
-        "alt": "To Rev 2-kjerner side om side på en hengselbro, termisk til venstre og NVG med IR til høyre",
+        "alt": "To Rev 2.5.1-kjerner side om side på en hengselbro, termisk til venstre og NVG med IR til høyre",
         "text": "To like kjerner på en hengselbro med bussplugger og M3-låser: øyeavstand 56–66 mm, svalehale for hjelmfeste, fusjon av termisk og NV i begge øyne.",
         "facts": [
-          "Ca. 8 760 kr inkl. mva (ca. 5 660 kr med billige kjerner)",
+          "Ca. 8 685 / 6 135 kr inkl. mva (anbefalt / rimelig)",
           "Mobilvisning over Pi-ens wifi (MJPEG ca. 150–300 ms)"
         ],
         "url": "./assets/builds/index.html?modell=nattoptikk-fusjon"
@@ -752,6 +753,14 @@
         "label": "Se gjennom i full skjerm",
         "url": "./assets/demos/nattoptikk/simulator.html",
         "primary": true
+      },
+      {
+        "label": "Prisliste og testplan",
+        "url": "./assets/demos/nattoptikk/prisliste.html"
+      },
+      {
+        "label": "Programvare (zip)",
+        "url": "./assets/demos/nattoptikk/nattoptikk-sw.zip"
       }
     ],
     "embeds": [
@@ -760,6 +769,27 @@
         "title": "Se gjennom",
         "text": "Stå i kanten av et jorde om natta og se mot skogen: dra eller sveip for å se deg rundt, klyp for zoom, og bytt mellom øyet, termisk, NVG med IR og fusjon. Avstandsmåler, kompass og pinging vises i okularet når modulene er klikket på. Illustrert simulering, beregnet fra den ekte optikken."
       }
+    ],
+    "process": [
+      "Delene funnet hos ekte butikker og priset med mva, med en rimelig kolonne som ikke kutter i sikkerhetsdelene.",
+      "Felles kjerne og byttbare poder modellert i Claude 3D Builds, med byggeguide og Try it for hver enhet.",
+      "Programvaren skrevet med simulator, så alle knapper og menyer kunne testes uten maskinvare.",
+      "Fem uavhengige gjennomganger av batteri, strømvei og koblinger (Rev 2.1–2.5.1), med datablader sjekket der det gikk.",
+      "Navigasjonsmodul lagt til: tiltkompensert kompass i kjernen, GPS-modul på bussen og kartside på mobilen."
+    ],
+    "results": [
+      "Rev 2.5.1: siste uavhengige gjennomgang sier klar til første prototype, med prøvebiter og strømbegrenset oppstart på benk først.",
+      "Programvaren består 170 tester i simulatoren. Ingenting er kjørt på ekte maskinvare ennå.",
+      "NVG alt-i-ett i rimelig utgave havner rundt 2 100 kr og er innenfor budsjettet. Termisk havner rundt 3 955 kr fordi sensoren alene koster ca. 2 400 kr.",
+      "Raspberry Pi Zero 2 W er utsolgt i Norge til ca. våren 2027. Programvaren bruker libgpiod/lgpio, så et annet kort kan tilpasses."
+    ],
+    "next": [
+      "Print prøvebitene: svalehalen (velg bredden som klikker i ditt hjelmfeste), en munning og bajonetten med riktig vriretning.",
+      "Mål delene når de kommer: magnetkontaktenes ytre mål, fjærpinnene, GX16-lengdene og kompasskortets tykkelse.",
+      "Strømbegrenset oppstart på benk etter testplanen (a–o) før noen celle kobles til, og la en kyndig se over batteri- og strømkoblingen.",
+      "Mål magnetfeltet ved kompasset med og uten moduler, og kalibrer per oppsett.",
+      "Sjekk avstandsmålerens paritet, stoppbiter og knappepolaritet mot den ekte modulen.",
+      "Hele enheten i 30 min med temperaturlogg før bruk ute."
     ]
   },
   {

@@ -4,16 +4,16 @@
  "project": "nattoptikk",
  "title": "Nattoptikk – NVG-modul",
  "imported": "2026-12-23",
- "sourceVersion": "1798034407-65f0",
+ "sourceVersion": "1798069110-a9bd",
  "up": "z",
- "model": "model.glb?v=caf8452cde",
+ "model": "model.glb?v=c827f40515",
  "bodies": [
   {
    "name": "core.body",
    "file": "t_body",
    "label": "Core body (common to every core)",
    "color": "#5a5f64",
-   "material": "PLA",
+   "material": "PETG",
    "made": "print",
    "bought": false,
    "bounds": [
@@ -30,7 +30,7 @@
    "file": "t_base_plate",
    "label": "Base plate",
    "color": "#4b4f53",
-   "material": "PLA",
+   "material": "PETG",
    "made": "print",
    "bought": false,
    "bounds": [
@@ -138,7 +138,7 @@
    "material": "FR4",
    "made": null,
    "bought": true,
-   "designation": "TP4056 USB-C 1 A charger with DW01A/8205A protection, 26x17 mm (ca. 30 kr)",
+   "designation": "HW-373 v1.2.1 TP4056 USB-C charger with DW01A/8205A protection, 26 x 17 mm, R_PROG changed to 2.4 k (about 0.5 A) and TEMP cut from GND for the NTC divider (ca. 15 kr)",
    "bounds": [
     0,
     20,
@@ -308,19 +308,73 @@
   {
    "name": "core.pogo",
    "file": "t_pogo",
-   "label": "Pod spring contacts",
+   "label": "Pod spring contacts (signal strip)",
    "color": "#1b1b1b",
    "material": "PA66",
    "made": null,
    "bought": true,
-   "designation": "Mill-Max 6-pin spring-loaded connector, 2.54 mm pitch, through-hole (0906 series type, ca. 70 kr)",
+   "designation": "5-pin spring-loaded pogo strip, 2.54 mm pitch, through-hole: GND, D-, D+, SDA, SCL (generic ca. 25-60 kr; Mill-Max 825-22-005-10-001101 ca. 210 kr)",
    "bounds": [
-    -7.6,
+    -6.35,
     -58.3,
     19.25,
-    7.6,
+    6.35,
     -50.5,
     21.75
+   ]
+  },
+  {
+   "name": "core.pogo5",
+   "file": "t_pogo_5v",
+   "label": "Pod spring contact (5 V)",
+   "color": "#c9a227",
+   "material": "Brass",
+   "made": null,
+   "bought": true,
+   "designation": "Single spring-loaded contact, about 1.8 mm barrel, through-hole, e.g. Mill-Max 0906 series (ca. 15-30 kr). Fed from the core's pod TPS2552 (0.5 A), which the pod-present pin enables only at full lock.",
+   "bounds": [
+    -0.897,
+    -58.3,
+    50.601,
+    0.9,
+    -50.5,
+    52.399
+   ]
+  },
+  {
+   "name": "core.pogo_sense",
+   "file": "t_pogo_sense",
+   "label": "Pod-present spring contact",
+   "color": "#c9a227",
+   "material": "Brass",
+   "made": null,
+   "bought": true,
+   "designation": "Single short spring-loaded contact, about 1.8 mm barrel, through-hole (same family as the 5 V pin, ca. 15-30 kr). Pulls the pod 5 V switch's EN low through 10 kohm when it meets the pod's grounded sense pad.",
+   "bounds": [
+    -16.397,
+    -58.3,
+    35.101,
+    -14.6,
+    -50.5,
+    36.899
+   ]
+  },
+  {
+   "name": "core.compass",
+   "file": "t_compass",
+   "label": "Compass board (nav)",
+   "color": "#1f3a5f",
+   "material": "FR4",
+   "made": null,
+   "bought": true,
+   "designation": "Tilt-compensated compass: Adafruit 4517 LSM6DSOX + LIS3MDL, 25.4 x 17.8 mm, STEMMA QT (ca. 265 kr). Cheaper: Adafruit 4413 LSM303AGR, same outline (ca. 195 kr). 3.3 V, I2C1.",
+   "bounds": [
+    -12.7,
+    31,
+    38.7,
+    12.7,
+    35.2,
+    56.5
    ]
   },
   {
@@ -333,12 +387,12 @@
    "bought": true,
    "designation": "M3 x 6 spring ball plunger, slotted (ca. 15 kr)",
    "bounds": [
-    6.501,
+    -1.5,
     -46.5,
-    71.2,
-    9.5,
+    63.2,
+    1.5,
     -43.5,
-    73
+    69
    ]
   },
   {
@@ -359,56 +413,57 @@
    ]
   },
   {
-   "name": "core.loadsw",
-   "file": "t_loadsw",
-   "label": "Bus load switch",
+   "name": "core.power_board",
+   "file": "t_power_board",
+   "label": "Power board (bus power path, ideal diodes, I2C buffer)",
    "color": "#2f4f2f",
    "material": "FR4",
    "made": null,
    "bought": true,
-   "designation": "TPS2553 (or AP22653) ~2 A current-limited load switch on a 10 x 12 mm carrier, EN from the MATE loop (ca. 40 kr)",
+   "designation": "Power board 36 x 28.5 mm (a small ordered PCB is recommended; perfboard needs SC-70, SOT-23 and VSSOP adapters): Pololu 5398 ideal-diode pair (boost into VIN A, BUS_IN into VINR B), 5 x TPS2552DBV (one shared 5V_EXT limiter, R_ILIM 26.1 k, ~1 A; under it left mouth, right mouth, pod 5 V and rangefinder 5 V, each R_ILIM 52.3 k, ~0.5 A), 5 x LM66100DCK (CE to VOUT, ST to GND: 2 mouth outputs, 3 bus inputs), AO3401 + 2N7002 bus-in gate, AO3401 + 2N7002 IR switch with 100 k gate pull-down, TCA4307 I2C buffer, 3-pad MAIN jumper (ca. 320 kr in parts)",
    "bounds": [
-    9.4,
-    -15,
-    37,
-    12,
-    -5,
-    49
+    -18,
+    -48.5,
+    42.5,
+    18,
+    -20,
+    47.6
    ]
   },
   {
-   "name": "core.band",
-   "file": "t_grip_band",
-   "label": "Grip band",
-   "color": "#e8752a",
-   "material": "TPU",
-   "made": "print",
-   "bought": false,
-   "bounds": [
-    -28.3,
-    37.2,
-    3.5,
-    28.3,
-    42.8,
-    68.3
-   ]
-  },
-  {
-   "name": "core.insert",
-   "file": "t_tripod_insert",
-   "label": "Tripod insert",
-   "color": "#c9a54a",
-   "material": "360 brass",
+   "name": "core.pb_screws[0]",
+   "file": "t_screw",
+   "label": "Screw M2.5",
+   "color": "#b8bcc0",
+   "material": "304 stainless",
    "made": null,
    "bought": true,
-   "designation": "Brass heat-set insert 1/4-20, 8 mm OD, 6 mm long (ca. 25 kr)",
+   "designation": "ISO 10642 M2.5 x 8, stainless (ca. 5 kr)",
    "bounds": [
-    8,
-    -4,
-    0,
-    16,
-    4,
-    6
+    -12.6,
+    -46.6,
+    46,
+    -7.4,
+    -41.4,
+    54
+   ]
+  },
+  {
+   "name": "core.pb_screws[1]",
+   "file": "t_screw",
+   "label": "Screw M2.5",
+   "color": "#b8bcc0",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "ISO 10642 M2.5 x 8, stainless (ca. 5 kr)",
+   "bounds": [
+    7.4,
+    -46.6,
+    46,
+    12.6,
+    -41.4,
+    54
    ]
   },
   {
@@ -457,11 +512,11 @@
    "bought": true,
    "designation": "ISO 10642 M2.5 x 8, stainless (ca. 5 kr)",
    "bounds": [
-    18.2,
-    37.6,
+    17.6,
+    29.9,
     0,
-    23.4,
-    42.8,
+    22.8,
+    35.1,
     8
    ]
   },
@@ -476,10 +531,10 @@
    "designation": "ISO 10642 M2.5 x 8, stainless (ca. 5 kr)",
    "bounds": [
     -20.1,
-    40.6,
+    41.6,
     0,
     -14.9,
-    45.8,
+    46.8,
     8
    ]
   },
@@ -520,6 +575,41 @@
    ]
   },
   {
+   "name": "core.band",
+   "file": "t_grip_band",
+   "label": "Grip band",
+   "color": "#e8752a",
+   "material": "TPU",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -28.3,
+    37.2,
+    3.5,
+    28.3,
+    42.8,
+    68.3
+   ]
+  },
+  {
+   "name": "core.insert",
+   "file": "t_tripod_insert",
+   "label": "Tripod insert",
+   "color": "#c9a54a",
+   "material": "360 brass",
+   "made": null,
+   "bought": true,
+   "designation": "Brass heat-set insert 1/4-20, 8 mm OD, 6 mm long (ca. 25 kr)",
+   "bounds": [
+    8,
+    -4,
+    0,
+    16,
+    4,
+    6
+   ]
+  },
+  {
    "name": "core.holder",
    "file": "t_cell_holder",
    "label": "18650 holder",
@@ -527,7 +617,7 @@
    "material": "PBT",
    "made": null,
    "bought": true,
-   "designation": "Keystone 1042P SMT holder for long 18650 cells (ca. 70 kr)",
+   "designation": "Keystone 1042P SMT holder for long 18650 cells, with a 5 A SMD fuse soldered at its + tab (ca. 70 kr + 7 kr)",
    "bounds": [
     -22.325,
     -39.025,
@@ -552,7 +642,7 @@
     3,
     22.6,
     21.8,
-    7
+    8.6
    ]
   },
   {
@@ -563,14 +653,14 @@
    "material": "FR4",
    "made": null,
    "bought": true,
-   "designation": "Pololu 2808 Mini Pushbutton Power Switch LV, 2.2-20 V (ca. 90 kr)",
+   "designation": "Pololu 2808 Mini Pushbutton Power Switch LV, 2.2-20 V (ca. 110 kr)",
    "bounds": [
-    -8.5,
-    -54.5,
-    3.5,
-    6.5,
-    -44.5,
-    6.1
+    20,
+    -43.9,
+    6.4,
+    23,
+    -26.1,
+    21.6
    ]
   },
   {
@@ -612,7 +702,7 @@
    "file": "t_cell_keeper",
    "label": "Cell keeper",
    "color": "#4b4f53",
-   "material": "PLA",
+   "material": "PETG",
    "made": "print",
    "bought": false,
    "bounds": [
@@ -646,7 +736,7 @@
    "file": "n_ir_module",
    "label": "IR clip-on housing",
    "color": "#6b7046",
-   "material": "PLA",
+   "material": "PETG",
    "made": "print",
    "bought": false,
    "bounds": [
@@ -735,7 +825,7 @@
    "file": "n_ir_bezel",
    "label": "IR bezel",
    "color": "#e8752a",
-   "material": "PLA",
+   "material": "PETG",
    "made": "print",
    "bought": false,
    "bounds": [
@@ -823,7 +913,7 @@
    "file": "n_nvg_pod",
    "label": "NVG pod",
    "color": "#6b7046",
-   "material": "PLA",
+   "material": "PETG",
    "made": "print",
    "bought": false,
    "bounds": [
@@ -891,19 +981,55 @@
   {
    "name": "pod.pads",
    "file": "pod_pads",
-   "label": "Pod contact pads",
+   "label": "Pod contact pads (signal strip)",
    "color": "#c9a227",
    "material": "FR4",
    "made": null,
    "bought": true,
-   "designation": "6-pad gold contact board, 17 x 4 x 0.8 mm, 2.54 mm pitch (order with the pod's small PCB, ca. 20 kr)",
+   "designation": "Pod contact board, 14.5 x 4 x 0.8 mm, 5 gold pads at 2.54 mm: SCL, SDA, GND, D-, D+. Pads 1.6 mm wide, the GND pad 2.3 mm so it makes first (order with the pod's small PCB, ca. 15 kr)",
    "bounds": [
-    -8.5,
+    -7.25,
     -59.1,
     18.5,
-    8.5,
+    7.25,
     -58.3,
     22.5
+   ]
+  },
+  {
+   "name": "pod.pad5",
+   "file": "pod_pad_5v",
+   "label": "Pod contact pad (5 V)",
+   "color": "#c9a227",
+   "material": "FR4",
+   "made": null,
+   "bought": true,
+   "designation": "Pod 5 V contact board, 4.5 x 4 x 0.8 mm, one gold pad 1.4 mm wide, narrower than the strip pads so it makes last (on the same PCB order as the signal strip)",
+   "bounds": [
+    -2.25,
+    -59.1,
+    49.5,
+    2.25,
+    -58.3,
+    53.5
+   ]
+  },
+  {
+   "name": "pod.sense",
+   "file": "pod_pad_sense",
+   "label": "Pod sense pad (pod present)",
+   "color": "#c9a227",
+   "material": "FR4",
+   "made": null,
+   "bought": true,
+   "designation": "Pod sense board, 4.5 x 4 x 0.8 mm, one gold pad 2.5 mm wide, tied to the pod's GND (on the same PCB order as the signal strip)",
+   "bounds": [
+    -17.5,
+    -59.1,
+    33.75,
+    -13.5,
+    -58.3,
+    38.25
    ]
   },
   {
@@ -951,7 +1077,8 @@
    "rod_d": 5.3,
    "bevel": 2.2,
    "pitch": 17,
-   "eye_x": 0
+   "eye_x": 0,
+   "key_gate": 14
   },
   "t_gasket": {
    "bevel": 2.2
@@ -1061,7 +1188,35 @@
       0
      ],
      "point": [
+      -0.00001,
       0,
+      35.99999
+     ],
+     "turn": 1,
+     "slide": 0
+    },
+    "pod.pad5": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      -0.00003,
+      0.00001,
+      35.99999
+     ],
+     "turn": 1,
+     "slide": 0
+    },
+    "pod.sense": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      -0.00003,
       0,
       36
      ],
@@ -1413,15 +1568,23 @@
    },
    {
     "title": "Rev 2: samme kjerne overalt",
-    "note": "Kjernen er den samme som i modulsystemet: termisk, NVG og kikkerten bruker identisk skall, bunnplate og elektronikk.\n4 hanskeknapper med 17 mm deling og hver sin topp (kuppel, grop, rygg, prikk).\nAv/på på toppen bak en skjermring: myk lås (Pololu 2808). Kort trykk på, hold 2 s for ren avslåing. Rot-filsystemet skal være skrivebeskyttet.\nFjærkontakter (6 pinner) i bajonettflaten møter kontaktputer på poden. Kulekobling (M3) i skoen klikker i en grop i klipsens skinne.\nSoC opp mot en kobberplate. MAX17048 drivstoffmåler. Nærhetssensor bak øyemuslingen slukker skjermen.\nØyemuslingen er 8 mm kortere (ca. 17 mm øyeavstand), så hele skjermen (23,4 mm) skal synes.\nTPU-pakning under bunnplaten. To innfelte 8-pins busskontakter med lastbryter, for bro og hengsel."
+    "note": "Kjernen er den samme som i modulsystemet: termisk, NVG og kikkerten bruker identisk skall, bunnplate og elektronikk.\n4 hanskeknapper med 17 mm deling og hver sin topp (kuppel, grop, rygg, prikk).\nAv/på på toppen bak en skjermring: myk lås (Pololu 2808). Kort trykk på, hold 2 s for ren avslåing. Rot-filsystemet skal være skrivebeskyttet.\nFjærkontakter i bajonettflaten møter kontaktputer på poden: 5 signalpinner nederst og en egen 5 V-pinne øverst. Kulekobling (M3) i skoen klikker i en grop i klipsens skinne.\nSoC opp mot en kobberplate. MAX17048 drivstoffmåler. Nærhetssensor bak øyemuslingen slukker skjermen.\nØyemuslingen er 8 mm kortere (ca. 17 mm øyeavstand), så hele skjermen (23,4 mm) skal synes.\nTPU-pakning under bunnplaten. To innfelte 8-pins busskontakter, hver med sin egen lastbryter og ideelle diode, for bro og hengsel."
    },
    {
-    "title": "Materiale: PLA, men les dette",
-    "note": "Du valgte PLA, og det står som standard.\nPLA blir myk rundt 55 °C: i en bil i sol, ved ovnen når du tørker utstyr. Deler som holder celle eller elektronikk (kjerneskall, bunnplate, pod, IR-lampe) kan da slå seg.\nDisse har PETG eller ASA som valg i menyen. Velg det hvis enheten kan bli liggende varm.\nKnapper, øyemusling, gripebånd og pakning er TPU 95A."
+    "title": "Materiale: PETG som standard",
+    "note": "Skall, bunnplate, pod, klips og batterimoduler er PETG (eller ASA) som standard, fordi de sitter ved cellen, laderen, boosten eller IR-lampen.\nPLA blir myk rundt 55 °C. Den står fortsatt som valg i menyen, med advarsel, men bruk den bare til prøvebiter. Lokk, okular og prøvebiter kan være PLA.\nIR-lampens LED-stjerne sitter på en aluminiumskjøler. Hold luftehullene åpne.\nKnapper, øyemusling, gripebånd og pakning er TPU 95A."
+   },
+   {
+    "title": "Rev 2.5.1: strømvei og vern",
+    "note": "Rev 2.5 retter funnene fra den uavhengige gjennomgangen av Rev 2.4. Det viktigste:\n• Bajonetten er kodet: én port er 14 mm og de andre 10,5 mm, og poden har én 12,5 mm knast. Poden går derfor bare inn én vei rundt.\n• Sporet bak leppa er tre buer på 60° med hardt stopp ved låst stilling, ikke en hel ring. Poden kan bare vris én vei, og ikke forbi låst.\n• Podens 5 V slås på bare når en egen kort fjærpinne («pod på plass», til venstre i bajonetten) møter podens jordede sansepute ved full lås. I en tom boring og under vridningen skal 5 V-pinnen være død.\n• På poden er 5 V-puten smalere enn signalputene, og GND-puten bredest, så GND kobler først.\n• Én felles TPS2552 (R_ILIM 26,1 kΩ, ca. 1 A) sitter på 5398-utgangen og mater 5V_EXT. Munningene, poden og avstandsmåleren henger under den. Kjernen kan da sende ut høyst ca. 1 A, og 2808 skal holde seg under ca. 3 A også i verste fall. Se «Strømbudsjett».\n• IR-grenen tappes nå fra TP4056 OUT+ (gjennom 1,1 A PTC), ikke fra 2808 VOUT. 2N7002-en til IR har 100 kΩ ned på gaten, så lampen er av når Pi-en er av.\n• Avstandsmålerens EN trekkes opp mot 5 V (10 kΩ til 5 V og 15 kΩ til GND, hviler på ca. 3,0 V), så pinnen ikke er strømførende et øyeblikk ved oppstart, og GPIO 20 aldri ser over 3,3 V.\n• Hjernebroen (F) og okularmodulen (D) er bare konsept i denne prototypen. Strømveien deres kommer i en senere revisjon.\n• Ingen reversvern for cellen: holderen har + og − merket i bunnplaten. Sjekk at cellen står riktig før du slår på.\nEn kjerne med tom celle kan ikke startes fra bussen. Lad den først.\n• Rev 2.5.1: kjernens GND til TP4056 OUT− (så cellevernet virker), 10 kΩ i serie på podbryterens EN, riktige tider for «pod på plass» (ca. 8–13 ms på, 2–7 ms av), presisert testplan (e, h, o og bajonettens vriretning) og ærlig strømbudsjett (ca. 3,1–3,4 A gjennom 2808 i verste hjørne)."
+   },
+   {
+    "title": "Demo: testplan (i denne rekkefølgen)",
+    "note": "1 Prøvebiter (PLA er greit her): svalehale-prøven, en munningsprøve og en bajonettprøve (port og knast). Velg svalehalen som klikker fast i festet ditt, og sett tail_w. Sjekk at poden bare går inn én vei, og at den vris riktig vei (med klokka sett forfra) inn til stoppet.\n2 Mål delene: TP4056 (26 × 17), 2808 (15,2 × 17,8), 5398 (19,1 × 19,7), skjermens hull (33 × 30), kompasskortet (25,4 × 17,8), fjærpinnene og avstandsmåleren. Juster før du printer.\n3 Magnetfelt: kompasskortet på en prøvebit med en busskontakt der munningen skal sitte. Les feltet med kontakten på og av (programmets kompassvisning). Endrer det seg mye, kalibrer per oppsett, eller flytt kontakten ut.\na Motstand med strømmen av: 5 V–GND, celle+–GND og hver munningspinne mot naboen. Ingen kortslutning. Sjekk at cellholderens + står ved merket + i bunnplaten.\nb Benkkilde i stedet for celle, i trinn: først 4,0 V med 0,1 A grense uten Pi. Så 1–1,5 A grense med Pi (0,5 A er for lite til at Pi-en starter gjennom boosten).\nc NTC uten celle: benkkilden som «celle», med ca. 8 Ω last parallelt (en benkkilde kan ikke ta imot ladestrøm), eller en ekte beskyttet celle. USB inn. Ca. 31 kΩ og ca. 4,2 kΩ i NTC-plassen skal begge stoppe ladingen. Med ca. 10 kΩ skal den lade ca. 0,5 A: les det på en USB-måler.\nd Én munning om gangen: bro fra høyre munning til en annen, påslått modul (broens frie ende alene gir ingen MATE). Mål at venstre munning og pakkekontakten forblir døde. Så omvendt.\ne Strømgrense: slå på munningen ved å jorde dens MATE-pinne, og sett høyst 5 Ω last, eller en kortslutning, på den. Den skal begrense til ca. 0,5 A uten at cellevernet eller boosten faller ut.\nf Uten Pi: mål tomgangsspenning på GPIO 9, SDA/SCL (2/3), buss 3 (23/24) og GPIO 20 (DETECT, ca. 3,0 V). Aldri over 3,3 V.\ng OFF på 2808 mens Pi-en starter: under 0,6 V (2808 slår av først over 1 V).\nh IR: med GPIO 26 lav skal IR-pinnen være død. Bruk en ekte celle eller en kilde på minst 3 A. Sett GPIO 26 høy og kortslutt pinnen kort gjennom 1 Ω (minst 5 W, den får ca. 3,5 A et øyeblikk): PTC-en eller cellevernet (DW01) skal løse ut. Begge er godkjent. Avstandsmålerens 5 V-pinne: død uten klips, også i det strømmen slås på, og med DETECT jordet skal en kort kortslutning begrenses til ca. 0,5 A.\ni To kjerner: lås den ene av, koble broen og mål at den forblir av, og at I²C-pinnene ikke mater den (TCA4307 av på partneren). Slå begge på og mål strømmen over broen (høyst ca. 0,5 A).\nj Tilbakemating: kjernen av, 5 V fra benkkilde (0,1 A grense) på en munningspinne. Det skal ikke gå strøm inn.\nk Boost-isolasjon: benkkilde på en munning med låsen på. Mål at det ikke går strøm bakover inn i boostens utgang.\nl IR-PTC: lampen på i 10 min i et lukket skall på ca. 40 °C. PTC-en skal ikke løse ut.\nm Pod: mål at 5 V-pinnen er død i en tom boring. Prøv å sette poden inn i alle tre stillinger: bare den riktige skal gå. Vri poden sakte på og av med oskilloskop på 5 V-pinnen, podens GND og GPIO 2/3: GND skal koble før 5 V, 5 V skal komme først ved full lås, og SDA/SCL skal aldri gå over 3,3 V.\nn Løs ende: bro eller kabel i én kjerne, den andre enden fri. Mål at pinnene i den frie enden er døde.\no Jord først podens «pod på plass»-pinne og DETECT, så podgrenen og avstandsmålerens gren slår seg på. Belast så alle grener på grensen samtidig (begge munninger, pod og avstandsmåler), først med en ekte celle på ca. 3,3 V, så med benkkilde på 3,0–3,1 V for å vise spenningsfallet i cellen. Mål strømmen gjennom 2808: regn med ca. 3,1–3,4 A i dette hjørnet. Det varmer 2808, men skal ikke få den til å svikte. Kjør det kort. 5V_EXT skal begrense rundt 1 A. Slå så på IR: det er godkjent at cellevernet slår av, men ingenting skal bli varmt.\n4 Avstandsmåler i løkke: USB-seriell på 3,3 V mot PC, så på Pi-en.\n5 Skjerm, knapper, nærhetssensor og kompass (kalibrer med åttetall, og sjekk aksene med nord/øst/sør/vest-testen for hver brikke).\n6 Hele enheten i 30 min: logg vcgencmd measure_temp og skalltemperaturen. Avbryt hvis skallet går over 45 °C.\nIngenting her er printet eller testet ennå. La en kyndig se over batteri- og strømkoblingen før første bruk."
    },
    {
     "title": "Moduler – pris inkl. MVA",
-    "note": "Priser inkl. 25 % MVA, grove, fra Komplett, Kjell, Elfa, Electrokit og Adafruit/Pololu (frakt utenom).\nModul 1 Kjerne Standard, eksakte deler: ca. 2 450 kr. Billig variant (generisk ST7789, celle med DW01, VR-linse Ø40): ca. 900 kr.\nModul 2 NVG-pod (Waveshare IMX462 IR-CUT, kontaktputer, ID-brikke, print): ca. 570 kr, + 16 mm M12-linse ca. 150–300 kr\nModul 3 IR-klips (OSLON Black 850 eller 940 nm på stjerne, Carclo-optikk, 700 mA driver, kjøleribbe, polyfuse): ca. 270 kr\nSum NVG med IR: ca. 3 500 kr (billig kjerne: ca. 2 000 kr)."
+    "note": "Priser sjekket 23.12.2026, inkl. 25 % MVA, uten frakt. Anbefalt / rimelig:\nKjerne: ca. 2510 / 1490 kr. Rimelig: generisk skjerm, VR-linse, generisk boost og måler, uten nærhetssensor. Myk lås og kraftkort er like i begge.\nTermisk pod: ca. 2465 kr. NVG-pod: ca. 970 / 460 kr. IR-klips: ca. 150 kr. Avstandsmåler (ERDI LR1000E2): ca. 1150 kr. Hengselbro: ca. 80 kr.\nKraftkortet (Pololu 5398, 5 × TPS2552, 5 × LM66100, to FET-par, TCA4307) koster ca. 335 kr per kjerne. Sikringer og vern er like i begge kolonnene.\nNavigasjon (valgfritt): kompass i kjernen ca. 280 / 210 kr, GNSS-modul ca. 845 / 360 kr.\nOppsett, anbefalt / rimelig:\nTermisk alt-i-ett (kjerne + termisk pod): ca. 4975 / 3955 kr\nNVG alt-i-ett (kjerne + NVG-pod + IR): ca. 3630 / 2100 kr\nTermisk + avstandsmåler: ca. 6125 / 5105 kr\nFusjonskikkert (2 kjerner, termisk + NVG/IR, hengsel): ca. 8685 / 6135 kr\nFusjonskikkert + avstandsmåler: ca. 9835 / 7285 kr\nMed navigasjon (kompass + GNSS-modul): legg til ca. 1125 / 570 kr."
    },
    {
     "title": "Mål delene når de kommer",
@@ -1433,19 +1596,35 @@
    },
    {
     "title": "Strømkobling i kjernen",
-    "note": "Celle + → TP4056 B+, celle − → B−. Lad bare fra USB-C, aldri fra bussen.\nTP4056 OUT+ → myk lås (Pololu 2808) VIN → boost (U3V40F5) VIN. Boost 5 V → Pi pinne 2 og lastbryterens IN.\nLastbryter (TPS2553 eller AP22653, grense ca. 2 A): OUT → buss-pinne 1 og 2. EN ← MATE-sløyfen (10 kΩ). Uten plugg i munningen skal 5 V-pinnene være døde.\nMAX17048 rett på cellen (CELL og GND), I²C til Pi pinne 3 og 5.\nPi GPIO 4 → OFF på 2808: hjernen slipper låsen når den har slått seg av."
+    "note": "Celle + → 5 A sikring rett på holderens pluss → TP4056 B+. Celle − → B−. Kjernens GND = TP4056 OUT−, bare cellen på B− (laderkortets cellevern bryter på minussiden, så all annen GND må gå til OUT−, ellers blir vernet forbikoblet). Lad bare fra USB-C, aldri fra bussen. Det er ikke reversvern: sjekk + og − i bunnplaten før cellen settes i.\nTP4056 OUT+ → myk lås (Pololu 2808) VIN og → IR-grenen. 2808 VOUT → boost (U3V40F5) VIN.\nBoost 5 V → inngang A (VIN A) på Pololu 5398. 5398 OUT er kjernens 5 V-skinne → Pi pinne 2.\nStrøm inn fra bussen, én ideell diode per inngang (LM66100, CE → VOUT, ST → GND):\n• venstre munning, pinne 1–2 → LM66100 → BUS_IN\n• høyre munning, pinne 1–2 → LM66100 → BUS_IN\n• pakkekontaktens 5 V → LM66100 → BUS_IN\nBUS_IN → AO3401 P-FET (source mot BUS_IN, 100 kΩ gate–source) → 5398 inngang B, på VINR-pinnen (20 mΩ). En 2N7002 med gate på 2808 VOUT (100 kΩ ned til GND) trekker gaten lav. BUS_IN slippes derfor inn bare når kjernens egen lås er på.\n5V_EXT: 5 V-skinnen → én felles TPS2552 (R_ILIM 26,1 kΩ 1 %, ca. 1 A, EN fast til GND). Alt kjernen sender ut, går gjennom denne.\nUt til hver munning: 5V_EXT → TPS2552 (R_ILIM 52,3 kΩ 1 %, ca. 0,5 A) → LM66100 → bare den munningens pinne 1–2. EN (aktiv lav) fra munningens egen MATE, med 10 kΩ pull-up til 5 V.\nHvorfor den andre munningen er død: strøm som går ut på høyre munning, kan gå tilbake inn i BUS_IN gjennom høyre inngangsdiode, men aldri ut av BUS_IN igjen. Venstre og pakkens inngangsdioder sperrer, og venstre utgang er av til venstre MATE jordes.\nPakkekontakten: kjernen sender ikke strøm ut her. MATE-pinnen er jordet i kjernen, så pakken vet at den sitter.\nGPIO 9 (noe er plugget i en munning): BAT54A med felles anode på GPIO 9 og 10 kΩ pull-up til 3,3 V der. Katodene til høyre og venstre MATE.\nPoden: 5V_EXT → TPS2552 (52,3 kΩ, ca. 0,5 A) → den enkle 5 V-fjærpinnen øverst i bajonetten. EN har 100 kΩ og 0,47 µF til 5 V, og trekkes lav gjennom 10 kΩ av «pod på plass»-pinnen når den møter podens jordede sansepute ved full lås. Det gir ca. 8–13 ms forsinkelse på, og av innen ca. 2–7 ms når poden vris løs. En egen 10 kΩ sitter i serie rett på EN-pinnen, så kondensatoren ikke trekker EN under GND når strømmen går av. SDA og SCL til stripa nederst går gjennom 150 Ω hver.\nAvstandsmåleren: 5V_EXT → TPS2552 (52,3 kΩ, ca. 0,5 A) → JST-SH pinne 1. EN = DETECT (GPIO 20), med 10 kΩ til 5 V og 15 kΩ til GND (hviler på ca. 3,0 V, under 3,3 V for Pi-en). Pinnen er død til klipsen jorder DETECT, også i øyeblikket strømmen slås på.\nIR: TP4056 OUT+ → 1,1 A PTC (1812) → AO3401 (source). Gate 100 kΩ til samme node. 2N7002 fra GPIO 26 trekker gaten lav, med 100 kΩ fra 2N7002-gaten til GND. Drain → JST-PH pinne 1. Lampen går ikke gjennom 2808, men er av når Pi-en er av.\nMAX17048, VCNL4040 og kompasset: VIN og I²C pull-up fra Pi-ens 3,3 V, aldri fra VBAT. Fjern eventuelle pull-up-motstander til VBAT på et generisk kort.\nTCA4307: Pi-siden på buss 3 (GPIO 23/24), med 4,7 kΩ pull-up til 3,3 V i alle kjerner. Bussiden ut til munningene, med 4,7 kΩ pull-up bare på hovedkjernen.\nLoddebro MAIN (3 pads, midten = 3,3 V): venstre pad til bussidens to pull-ups, høyre pad til TCA4307 EN (10 kΩ ned til GND). Lodd alle tre på hovedkjernen. La den stå åpen på partner-kjernen: da er EN lav og bussidens pull-ups frakoblet. Sett samme rolle i programmet.\n2808: knappen fra A til GND (bare på). OFF ← GPIO 4 med 4,7 kΩ ned til GND. Låsen holder seg selv på.\nGPIO 12 ← BAT54 fra A (katode mot A). Programmet slår på Pi-ens pull-up.\nKraftkortet har mange små SC-70-, SOT-23- og VSSOP-deler. Et lite bestilt kretskort er enklere enn hullkort med ca. 15 adapterkort.\nMål først, før Pi-en kobles til, og følg testplanen a–o."
+   },
+   {
+    "title": "Strømbudsjett",
+    "note": "Fra cellen, ved 3,3–3,6 V og ca. 88 % virkningsgrad i boosten.\nVanlig bruk: Pi ca. 0,5 A, skjerm 0,05 A, pod ca. 0,2 A, avstandsmåler i snitt ca. 0,15 A og en okularmodul ca. 0,1 A. Det blir ca. 1,0 A på 5 V og ca. 1,6 A gjennom 2808. IR-lampen (0,7 A) går utenom 2808, så cellen gir da ca. 2,3 A.\nVerst tenkelig: den felles 5V_EXT-grensen tillater høyst ca. 1,07 A ut, uansett hvor mange grener som står på grensen. Med Pi og skjerm (0,65 A) blir det ca. 1,72 A på 5 V, og ved 3,3 V celle ca. 2,96 A gjennom 2808. Det er på grensen av 2808-ens 3 A. Når cellen synker under last, boosten blir mindre effektiv ved høy strøm og Pi-en har topper, blir det i praksis ca. 3,1–3,4 A i dette hjørnet der alle grener står på grensen samtidig. Det gir varme i 2808, ikke svikt. Programmet slår av IR under ca. 3,5 V celle og mens avstandsmåleren måler kontinuerlig, og en maskinvare-vakthund starter Pi-en på nytt hvis den henger, så GPIO 26 faller og lampen slukkes.\nMed IR på i tillegg gir cellen ca. 3,7 A. Da kan laderkortets cellevern (DW01, løser ut rundt 2,5–3,75 A) slå av først. Det er siste skanse, sammen med 5 A-sikringen. Testplan o måler dette.\nTo kjerner: 5398 velger den høyeste inngangen, og to boostere kan avvike litt. Den ene kjernen kan da mate den andre med opptil ca. 0,5 A over broen i vanlig bruk. Det er begrenset av munningens bryter og den felles grensen, og varmer ingenting, men det trekker litt av den ene cellen. Testplan i måler strømmen over broen."
    },
    {
     "title": "IR-klipsens strøm",
-    "note": "IR-driveren får strøm fra cellen (3,0–4,2 V) gjennom en 1,5 A polyfuse i skoledningen, ikke fra 5 V.\nFjærkontaktene i skoen tar celle +, GND og AV/PÅ (GPIO 16) fra knappen bak. Programvaren slår lampen av etter 2 minutter."
+    "note": "IR-driveren (2 × AMC7135, 700 mA) får cellestrøm, ikke 5 V. I kjernen tappes den rett etter laderen (TP4056 OUT+), så den har cellevern, men går utenom den myke låsen (Rev 2.5). Den er av når Pi-en er av, fordi 2N7002-gaten har 100 kΩ ned.\nDerfra går den gjennom en 1,1 A PTC og en AO3401 P-FET som IR_EN (GPIO 26) slår på via en 2N7002, med 100 kΩ fra gaten til samme node og 100 kΩ ned på 2N7002-gaten. Klipsen har ingen egen polyfuse lenger.\nPinnen i porten skal være død når lampen er av, når Pi-en er av og når klipsen er tatt av.\nJST-PH 4: 1 celle + (koblet av IR_EN), 2 GND, 3 knapp (GPIO 16), 4 GND.\nProgrammet slår lampen av etter 2 minutter."
    },
    {
     "title": "NTC på laderen",
-    "note": "Lim en 10 kΩ B3950 NTC til cellen med kapton.\nPå TP4056: kutt TEMP fra GND. Sett 4,7 kΩ fra VIN til TEMP, og 47 kΩ parallelt med NTC fra TEMP til GND.\nDet skal gi et ladevindu på omtrent 0–45 °C.\nKuldetest: legg en fryseklamp på cellen. Ladelyset skal slukke under ca. 0 °C, og lade igjen når cellen er varmet opp.\nVirker den ikke slik, ikke bruk laderen."
+    "note": "Lim en 10 kΩ B3950 NTC til cellen med kapton.\nPå TP4056 (HW-373): kutt TEMP fra GND. På dette kortet er TEMP koblet til GND, og da gjør NTC-en ingenting. Sett 4,7 kΩ fra VIN til TEMP, og 47 kΩ parallelt med NTC fra TEMP til GND. Det skal gi et ladevindu på omtrent 0–45 °C.\nBytt R_PROG (1,2 kΩ på kortet) til 2,4 kΩ: ladestrøm ca. 0,5 A og mindre varme i skallet.\nMål TEMP: ca. 3,2 V ved 25 °C med 5 V inn.\nTest uten celle først (testplan c): benkkilde som «celle», USB inn, og faste motstander i NTC-plassen. Ca. 31 kΩ (kald grense) og ca. 4,2 kΩ (varm grense) skal begge stoppe ladingen. Les strømmen på en USB-måler, ikke bare lyset.\nVirker den ikke slik, ikke bruk laderen."
    },
    {
     "title": "Sikkerhet",
-    "note": "Bare beskyttede celler (NL1834 eller med DW01 på laderen).\nLad med enheten av og under tilsyn.\nMål med multimeter at busspinnene er døde uten plugg før bruk.\nSe aldri inn i IR-lampen når den er på, og ikke rett den mot andres øyne. 850 nm gløder svakt, og begge ses av alle med nattoptikk eller viltkamera.\nHold linsedekselet lukket om dagen: direkte sol kan skade lavlyssensoren. PLA mykner ved ca. 55 °C: kjør IR i korte økter, eller print IR-huset i PETG/ASA.\nLa noen kyndige se over batteri- og strømkoblingen før første bruk.\nKun håndholdt, stativ eller hjelmfeste, for observasjon."
+    "note": "Bare beskyttede celler (NL1834 eller tilsvarende). I tvillingholdere: to like, beskyttede celler målt innen 0,05 V.\nLad med enheten av og under tilsyn.\nDet er ikke reversvern for cellen: sett den i med pluss mot merket + i bunnplaten.\nPoden er kodet og skal bare gå inn én vei. Tving den aldri.\nSikringer, strømgrenser og vern er ment å begrense skade ved en feil, men erstatter ikke at du måler før bruk.\nMål at busspinnene er døde uten plugg, at bare den munningen du plugger i blir strømførende, og at en løs bro- eller kabelende er død.\nEn kjerne med låsen av skal holde seg av med bro på. Mål det før bruk.\nMål at GPIO 2/3, 9, 12 og 23/24 aldri går over 3,3 V.\nAvstandsmåler bare klasse 1. Se aldri inn i senderen.\nLukk objektivlokket i sol: direkte sol kan skade sensoren.\nLa noen kyndige se over batteri- og strømkoblingen før første bruk.\nKun håndholdt, stativ eller hjelmfeste, for observasjon."
+   },
+   {
+    "title": "Hjernen: Pi Zero 2 W er utsolgt (des. 2026)",
+    "note": "Pi Zero 2 W er nesten ikke å få i Norge nå. Farnell: ca. 184 kr inkl. MVA, men levering fra juni 2027. Electrokit: 199 SEK, tom til ca. mars 2027. Komplett fører den ikke lenger.\nSett varsel hos Farnell, Electrokit, Elfa og Kjell. Restene på markedsplasser koster ofte 600 kr eller mer.\nAlternativ med kamerakontakt og samme 40-pinners liste: Radxa Zero 3W (RS: ca. 766 kr inkl. MVA for 4 GB/32 GB eMMC, også tom til april 2027). Programmet bruker libgpiod og skal kunne kjøre der med eget pinneoppsett, men kamera og skjerm er ikke testet på den.\nEn Pi 3A+ eller Pi 4 du har liggende virker til testing på benken, men passer ikke i skallet."
+   },
+   {
+    "title": "Pinner (Rev 2.5, lik i alle kjerner)",
+    "note": "I²C1 GPIO 2/3: bare inne i kjernen og på poden. Måler 0x36, nærhetssensor 0x60, pod-ID 0x50, kompass 0x6A + 0x1C (Adafruit 4517) eller 0x19 + 0x1E (4413). Pull-up til 3,3 V. 150 Ω i serie mot podens fjærpinner.\nBuss 3 (i2c-gpio, GPIO 23/24): 4,7 kΩ pull-up til 3,3 V på Pi-siden i alle kjerner. Ut gjennom TCA4307, som bare er på i hovedkjernen (loddebro MAIN). 4,7 kΩ pull-up på bussiden bare der. Moduler har ingen pull-up til 5 V. GNSS 0x42 (SAM-M10Q) eller 0x20 (TEL0157), nav-ID 0x57.\nKnapper GPIO 5, 6, 13, 19 mot GND.\nAv/på: knappen fra A til GND (bare på). GPIO 12 leser A gjennom en BAT54 med Pi-ens pull-up, lav = trykket. GPIO 4 → OFF med 4,7 kΩ ned.\nSkjerm SPI0: 8, 10, 11, DC 25, RST 27, lys 18.\nAvstandsmåler: UART 14/15 (115200 8N1), DETECT 20 og knapp 21, begge aktiv lav. DETECT har 10 kΩ til 5 V og 15 kΩ til GND på kraftkortet (hviler på ca. 3,0 V) og slår avstandsmålerens 5 V på.\nIR: knapp 16, EN 26 (høy = lampe på, 100 kΩ ned på kraftkortet).\nBuss: INT 17, MATE_SENSE 9 (BAT54A med felles anode, 10 kΩ pull-up på GPIO 9). GPIO 22 og 7 brukes ikke.\n«Pod på plass» går bare til podbryterens EN, ikke til noen GPIO. Programmet ser poden på ID-brikken som før.\nconfig.txt: dtoverlay=spi0-1cs,no_miso · dtoverlay=gpio-poweroff,gpiopin=4 · gpio=4=op,dl · dtoverlay=i2c-gpio,bus=3,i2c_gpio_sda=23,i2c_gpio_scl=24 · enable_uart=1 · core_freq=250.\nFjern console=serial0,115200 fra cmdline.txt, ellers går oppstartsloggen ut til avstandsmåleren."
+   },
+   {
+    "title": "Navigasjon (valgfritt)",
+    "note": "Kompass i kjernen: Adafruit 4517 (LSM6DSOX + LIS3MDL, ca. 265 kr) eller 4413 (LSM303AGR, ca. 195 kr) på I²C1, med en 50 mm STEMMA QT-ledning.\nKortet står i to slissede stolper bak knapperaden, vinkelrett på optikken, ca. 50 mm fra sidekontaktene (ca. 42 mm fra magnetene hvis de sitter i kontaktendene) og 15 mm over cellen. Rev 2.5 sjekket helt bak over okularet, men skjermrammen fyller den plassen, så det finnes ikke et sted 60 mm fra magnetene. Ingen stålskrue: kortet holdes av slissene og en dråpe lim.\nKalibrer derfor per moduloppsett: programmet lagrer én kalibrering per oppsett og varsler med «!» ved forstyrrelse. Kalibrer med åttetall hver gang du setter på eller tar av en modul med magnetplugg.\nLegg Pi-ens 5 V og GND som et tvunnet par langs gulvet, unna kompass-stolpene.\nKomponentene vender mot poden. Standardoppsettet i programmet er «+z+x+y». Sjekk det for hver brikke med nord/øst/sør/vest-testen, siden aksene kan avvike fra trykket på kortet.\nGNSS-modulen (posisjon til kart og pinging) er en egen liten boks på hjelmen eller reima. Se modulsystemet.\nUten kompass virker alt annet som før."
    }
   ],
   "making": [
@@ -1456,7 +1635,7 @@
     "steps": [
      {
       "title": "Skriv ut kjerneskallet",
-      "note": "PLA, eller PETG/ASA om den kan bli varm.\nÅpen underside ned mot platen. Støtte bare under USB-hullet og skoen.\n3 vegger for sterke skruestolper.",
+      "note": "PETG (eller ASA) som standard, fordi den sitter ved cellen, laderen og boosten. PLA bare til en prøveprint.\nÅpen underside ned mot platen. Støtte bare under USB-hullet og skoen.\n3 vegger for sterke skruestolper.",
       "by": "print",
       "from": "+z"
      }
@@ -1558,7 +1737,7 @@
    },
    {
     "title": "Lim inn cellholderen",
-    "note": "Keystone 1042P i den lave kanten, pluss-enden bakover.\nCA-lim eller limpistol.",
+    "note": "Keystone 1042P i den lave kanten, pluss-enden bakover.\nLodd 5 A-sikringen rett på plusstaggen (eller i ledningen tett ved).\nCA-lim eller limpistol.\nVend holderens + mot merket + i bunnplaten (ved laderen). Det er ikke reversvern, så en celle satt feil vei går rett på laderen.",
     "moves": [
      {
       "from": "+z",
@@ -1574,7 +1753,7 @@
    },
    {
     "title": "Bygg om laderen med NTC",
-    "note": "Se «NTC på laderen».\nMål ca. 2,5–3 V på TEMP ved romtemperatur med 5 V inn.",
+    "note": "Se «NTC på laderen».\nBytt R_PROG til 2,4 kΩ. Mål ca. 3,2 V på TEMP ved 25 °C med 5 V inn.",
     "show": [
      "core.charger"
     ],
@@ -1597,19 +1776,9 @@
     ]
    },
    {
-    "title": "Lim inn myk lås, boost og måler",
-    "note": "Pololu 2808, U3V40F5 og MAX17048 på platen.\nKoble dem som under «Strømkobling i kjernen».\nBruk 22 AWG fra cellen og ut til 5 V.",
+    "title": "Lim inn boost og måler",
+    "note": "U3V40F5 og MAX17048 på platen. Myk lås kommer senere, på veggen.\nKoble dem som under «Strømkobling i kjernen».\nBruk 22 AWG fra cellen og ut til 5 V.",
     "moves": [
-     {
-      "from": "+z",
-      "glue": true,
-      "add": [
-       "core.switch"
-      ],
-      "on": [
-       "core.base"
-      ]
-     },
      {
       "from": "+x",
       "glue": true,
@@ -1634,7 +1803,7 @@
    },
    {
     "title": "Lim inn pakkekontakten",
-    "note": "Magnetkontakten (6 pinner) under, for pakke eller kabel senere.\nPinnene i flukt med undersiden.",
+    "note": "Magnetkontakten (6 pinner) under, for pakken. MATE-pinnen jordes i kjernen, og 5 V-pinnen går bare inn (til 5398).\nPinnene i flukt med undersiden.",
     "moves": [
      {
       "from": "-z",
@@ -1784,14 +1953,33 @@
     ]
    },
    {
-    "title": "Sett inn lastbryteren",
-    "note": "Mellom boostens 5 V og buss-pinne 1–2.\nEN fra MATE-sløyfen med 10 kΩ.",
+    "title": "Sett inn myk lås og kraftkortet",
+    "note": "Skru først M3-kulen opp fra innsiden, midt i skoen, til kulen stikker ca. 0,5 mm opp i sporet (hullet i kraftkortet lar deg justere den senere).\nPololu 2808 på innsiden av høyre vegg bak skoen, delene inn. Knappen fra A til GND, OFF fra GPIO 4 med 4,7 kΩ ned.\nKraftkortet: 5398 (boost på VIN A, BUS_IN på VINR B), fem TPS2552 (én felles for 5V_EXT med R_ILIM 26,1 kΩ, og fire under den med 52,3 kΩ: to munninger, pod og avstandsmåler), fem LM66100 (CE → VOUT, ST → GND), to FET-par (BUS_IN-port og IR-bryter med 100 kΩ ned på gaten) og TCA4307. Helst på et lite bestilt kretskort. Skru det opp i de to tappene under taket med M2,5 × 8, delene ned.\nLoddebro MAIN: lodd alle tre pads på en kjerne som står alene eller er hovedkjerne. La den stå åpen på partner-kjernen.\nKoble som under «Strømkobling i kjernen». Mål testplan a, d, f og j før du går videre.",
     "moves": [
+     {
+      "from": "-z",
+      "by": "screw",
+      "add": [
+       "core.plunger"
+      ],
+      "on": [
+       "core.body"
+      ]
+     },
      {
       "from": "-z",
       "glue": true,
       "add": [
-       "core.loadsw"
+       "core.switch"
+      ],
+      "on": [
+       "core.body"
+      ]
+     },
+     {
+      "from": "-z",
+      "add": [
+       "core.power_board"
       ],
       "on": [
        "core.body"
@@ -1800,8 +1988,25 @@
     ]
    },
    {
-    "title": "Sett inn fjærkontakter og kule",
-    "note": "6-pins fjærkontakten i bajonettflaten, lim fra innsiden.\nSkru M3-kulen inn i skoen til kulen stikker ca. 0,5 mm opp.",
+    "title": "Skru kraftkortet fast",
+    "note": "To M2,5 × 8 senkskruer opp i tappene under taket. Ikke stram så hardt at kortet bøyer seg.",
+    "moves": [
+     {
+      "from": "-z",
+      "by": "screw",
+      "add": [
+       "core.pb_screws[0]",
+       "core.pb_screws[1]"
+      ],
+      "on": [
+       "core.power_board"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett inn fjærkontaktene",
+    "note": "Signalstripa (5 pinner: SCL, SDA, GND, D−, D+) nederst i bajonettflaten, den enkle 5 V-pinnen i tappen øverst, og den korte «pod på plass»-pinnen i tappen til venstre. Lim fra innsiden.\n5 V-pinnen går til podbryteren på kraftkortet (TPS2552), og «pod på plass» gjennom 10 kΩ til samme bryters EN. SDA og SCL gjennom 150 Ω hver.\nMål at 5 V-pinnen er død før en pod sitter på (testplan m).",
     "moves": [
      {
       "from": "-y",
@@ -1814,10 +2019,20 @@
       ]
      },
      {
-      "from": "+z",
-      "by": "screw",
+      "from": "-y",
+      "glue": true,
       "add": [
-       "core.plunger"
+       "core.pogo5"
+      ],
+      "on": [
+       "core.body"
+      ]
+     },
+     {
+      "from": "-y",
+      "glue": true,
+      "add": [
+       "core.pogo_sense"
       ],
       "on": [
        "core.body"
@@ -1827,7 +2042,7 @@
    },
    {
     "title": "Lim skjerm og nærhetssensor",
-    "note": "Adafruit 4313 med glasset mot okularet, en dråpe i hvert hjørne.\nVCNL4040 i vinduet ved siden av, I²C sammen med måleren.",
+    "note": "Adafruit 4313 med glasset mot okularet, en dråpe i hvert hjørne.\nVCNL4040 i vinduet ved siden av, på I²C1 (GPIO 2/3) sammen med måleren.",
     "moves": [
      {
       "from": "-z",
@@ -1852,8 +2067,24 @@
     ]
    },
    {
+    "title": "Skyv inn kompasset (valgfritt)",
+    "note": "Kompasskortet (Adafruit 4517 eller 4413) opp i de to slissene bak knapperaden, komponentene mot poden, til det stopper.\nEn dråpe lim nederst i hver sliss. Ingen stålskrue i nærheten.\nSTEMMA QT-ledningen til I²C1: 3,3 V, GND, SDA (GPIO 2) og SCL (GPIO 3). Hopp over steget hvis du ikke vil ha navigasjon.\nLegg Pi-ens 5 V og GND som et tvunnet par langs gulvet, unna stolpene.",
+    "moves": [
+     {
+      "from": "-z",
+      "glue": true,
+      "add": [
+       "core.compass"
+      ],
+      "on": [
+       "core.body"
+      ]
+     }
+    ]
+   },
+   {
     "title": "Fest Pi-en med SoC opp",
-    "note": "Kaptontape under Pi-en.\nTermopute og kobberplate på SoC, mot taket.\nSkjerm: SCK GPIO 11, MOSI GPIO 10, CS GPIO 8, DC GPIO 25, RST GPIO 27, lys GPIO 18.",
+    "note": "Kaptontape under Pi-en.\nTermopute og kobberplate på SoC, mot taket.\nSkjerm: SCK GPIO 11, MOSI GPIO 10, CS GPIO 8, DC GPIO 25, RST GPIO 27, lys GPIO 18.\nAv/på-knappen leses på GPIO 12 gjennom en BAT54 fra A på 2808 (programmet ser «hold 2 s»). Mål først at noden aldri går over 3,3 V.",
     "moves": [
      {
       "from": "-y",
@@ -2005,7 +2236,7 @@
    },
    {
     "title": "Installer programvaren",
-    "note": "Raspberry Pi OS Lite 64-bit med Pi Imager. Slå på SPI og I²C.\nInstaller nattoptikk-tjenesten og slå på skrivebeskyttet rot (overlayfs).\nTest: skjermen viser batteri i %, knappene svarer, skjermen slukker når øyet tas bort.",
+    "note": "Raspberry Pi OS Lite 64-bit med Pi Imager. Slå på SPI og I²C. Fjern console=serial0,115200 fra cmdline.txt.\nInstaller nattoptikk-tjenesten og slå på skrivebeskyttet rot (overlayfs).\nTest: skjermen viser batteri i %, knappene svarer, skjermen slukker når øyet tas bort.",
     "moves": []
    },
    {
@@ -2031,7 +2262,7 @@
    },
    {
     "title": "Sett kameraet i poden",
-    "note": "Inn forfra med linsen fram. Før FFC-kabelen gjennom sporet bak, med slakk til 60° vridning.\nKoble ID-brikken og 5 V/GND til kontaktputene.",
+    "note": "Inn forfra med linsen fram. Før FFC-kabelen gjennom sporet bak, med slakk til 60° vridning.\nKoble ID-brikken (24C02 på 3,3 V fra en MCP1700) og 5 V/GND til kontaktputene (5 V på den egne puten øverst, resten på stripa nederst).",
     "moves": [
      {
       "from": "+y",
@@ -2098,7 +2329,7 @@
    },
    {
     "title": "Vri poden på kjernen",
-    "note": "Plugg FFC-kabelen i Pi-ens CSI-kontakt med kjernen av.\nInn ved 60°, vri til 0°.\nconfig.txt: camera_auto_detect=0 og dtoverlay=imx462.",
+    "note": "Plugg FFC-kabelen i Pi-ens CSI-kontakt med kjernen av.\nInn ved 60°, vri til 0°.\nconfig.txt: camera_auto_detect=0 og dtoverlay=imx462.\nPoden går bare inn én vei: den brede knasten øverst mot den brede porten. Vri med klokka sett forfra til den stopper.",
     "moves": [
      {
       "from": "-y",
@@ -2108,6 +2339,8 @@
        "pod.camera",
        "pod.lens",
        "pod.pads",
+       "pod.pad5",
+       "pod.sense",
        "pod.lens_flip",
        "pod.cap_screws[0]",
        "pod.cap_screws[1]"
@@ -2125,7 +2358,7 @@
    },
    {
     "title": "Modul 3 IR: LED, kjøleribbe og driver",
-    "note": "SFH 4715AS (850 nm) eller SFH 4725AS (940 nm) er reflowet på stjernen.\nTermisk lim mellom stjerne og ribbe. Lodd driveren til stjernen.\nDriverens inngang til cellen via 1,5 A polyfuse.",
+    "note": "SFH 4715AS (850 nm) eller SFH 4725AS (940 nm) er reflowet på stjernen.\nTermisk lim mellom stjerne og ribbe. Lodd driveren til stjernen.\nDriverens inngang til JST-PH-pluggen. Vernet (1,1 A PTC og IR-bryteren) sitter i kjernen.",
     "moves": [
      {
       "from": "-y",
@@ -2158,7 +2391,7 @@
    },
    {
     "title": "Optikk, ring og knapp",
-    "note": "Carclo-optikken med den flate siden ut, så ringen.\nRingen trekkes av for å bytte 850/940 nm.\nKnappen bak til GPIO 16 og GND via skokontaktene.",
+    "note": "Carclo-optikken med den flate siden ut, så ringen.\nRingen trekkes av for å bytte 850/940 nm.\nLodd ledningen med JST-PH 4-pins plugg: celle +, GND, knapp (GPIO 16), GND. IR_EN slår strømmen av og på i kjernen.",
     "moves": [
      {
       "from": "-y",
@@ -2221,10 +2454,6 @@
     "name": "Motstander 4,7 kΩ og 47 kΩ (NTC-deler på TP4056), ett par"
    },
    {
-    "count": 1,
-    "name": "10 kΩ motstand (MATE-sløyfe til lastbryterens EN)"
-   },
-   {
     "name": "24C02 I²C EEPROM (ID-brikke i poden/klipsen), ca. 5 kr"
    },
    {
@@ -2246,7 +2475,7 @@
     "name": "1,75 mm filament til hengselpinner (gratis)"
    },
    {
-    "name": "PLA grå (skall) – eller PETG/ASA for deler med celle og elektronikk"
+    "name": "PETG grå (skall, bunnplate, pod, klips og batterimoduler), 1 kg"
    },
    {
     "name": "TPU 95A (knapper, øyemusling, gripebånd, pakning)"
@@ -2256,15 +2485,66 @@
     "name": "Kamerakabel FFC 22→15 pin 200 mm (Pi Zero), ca. 60 kr"
    },
    {
-    "count": 1,
-    "name": "Polyfuse 1,5 A (IR-klipsens celleledning), ca. 5 kr"
-   },
-   {
     "name": "Termisk lim eller termotape (LED-stjerne til ribbe)"
    },
    {
     "count": 1,
     "name": "Taktil bryter 6 × 6 mm (IR-knappen), ca. 3 kr"
+   },
+   {
+    "count": 1,
+    "name": "BAT54 (GPIO 12) og BAT54A (felles anode, MATE til GPIO 9): én av hver per kjerne, ca. 3 kr"
+   },
+   {
+    "count": 1,
+    "name": "Motstander og kondensatorer per kjerne: 10 kΩ × 7 (MATE × 2 til 5 V, GPIO 9, DETECT til 5 V, TCA4307 EN ned, «pod på plass» i serie, og i serie rett på podbryterens EN), 15 kΩ × 1 (DETECT ned), 4,7 kΩ × 5 (OFF ned, buss 3 Pi-side × 2, bussiden × 2), 100 kΩ × 1 og 0,47 µF × 1 (podbryterens EN), 150 Ω × 2 (SDA/SCL til poden), 3-pads loddebro MAIN"
+   },
+   {
+    "count": 2,
+    "name": "MCP1700-3302 LDO 3,3 V (ID-brikke og sensorer i pod/klips/modul), ca. 5 kr"
+   },
+   {
+    "count": 1,
+    "name": "JST-SH 6-pins kontakt + plugg (avstandsmåler) og JST-PH 4-pins kontakt + plugg (IR), ca. 10 kr"
+   },
+   {
+    "count": 2,
+    "name": "AO3401 P-FET, 2N7002 og 3 × 100 kΩ: to sett per kjerne (IR-bryter med gate-pull-down, og BUS_IN-port), ca. 8 kr per sett"
+   },
+   {
+    "count": 1,
+    "name": "PTC 1,1 A hold, 1812 (IR-grenen i kjernen), ca. 4 kr"
+   },
+   {
+    "count": 1,
+    "name": "5 A SMD-sikring, f.eks. Littelfuse 0466005 (ved cellholderens pluss), ca. 7 kr"
+   },
+   {
+    "count": 1,
+    "name": "2,4 kΩ 0603/0805 (ny R_PROG på TP4056, ca. 0,5 A lading), ca. 1 kr"
+   },
+   {
+    "count": 1,
+    "name": "R_ILIM 1 % for TPS2552 per kjerne: 52,3 kΩ × 4 (munninger, pod, avstandsmåler, ca. 0,5 A) og 26,1 kΩ × 1 (felles 5V_EXT, ca. 1 A), ca. 1 kr stk."
+   },
+   {
+    "name": "PLA (bare prøvebiter, lokk og okular)"
+   },
+   {
+    "count": 1,
+    "name": "Lite kretskort for kraftkortet (anbefalt, 5 stk. ca. 60 kr med frakt), eller ca. 15 adapterkort per kjerne (5 SC-70 for LM66100, 5 SOT-23 for TPS2552, 4 SOT-23 for FET-ene, 1 VSSOP-8 for TCA4307) til 2,54 mm"
+   },
+   {
+    "count": 1,
+    "name": "Valgfritt kompass: Adafruit 4517 (ca. 265 kr) eller 4413 (ca. 195 kr) med STEMMA QT-ledning 50 mm"
+   },
+   {
+    "count": 5,
+    "name": "TPS2552DBV (aktiv lav EN), fem per kjerne: felles 5V_EXT, to munninger, pod og avstandsmåler, ca. 15 kr"
+   },
+   {
+    "count": 1,
+    "name": "Kort fjærpinne «pod på plass» (Ø1,8 mm hylse, samme familie som 5 V-pinnen), ca. 20 kr"
    }
   ],
   "tools": [
