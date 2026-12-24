@@ -2,7 +2,7 @@
  "type": "FeatureCollection",
  "metadata": {
   "title": "Norge – nye steder desember 2026",
-  "records": 328,
+  "records": 333,
   "source_kind": "Selected facts from cited public sources; own wording",
   "created": "2026-12-21"
  },
@@ -12684,6 +12684,171 @@
      "https://stavangerdykk.no/kart/"
     ],
     "verified_date": "2026-12-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC370",
+   "geometry": null,
+   "properties": {
+    "ID": "LC370",
+    "Navn": "Arøyabratten",
+    "Land": "Norge",
+    "Område": "Langesund / Grenland",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpen nettside; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – bare navn og kort omtale, posisjon mangler",
+    "Kilde_IDer": "Åpen Facebook-side",
+    "Notater": "Grenland Dykkeklubb melder om 10–15 m sikt og mye liv i august. Posisjon er ikke oppgitt i kilden.",
+    "source_urls": [
+     "https://www.facebook.com/grenlanddykkeklubb/videos/s%C3%B8ndag-9-august-dykket-vi-p%C3%A5-ar%C3%B8yabratten-10-15-meter-sikt-og-masse-liv/808743422994755/"
+    ],
+    "verified_date": "2026-12-24"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC371",
+   "geometry": null,
+   "properties": {
+    "ID": "LC371",
+    "Navn": "Marholmen",
+    "Land": "Norge",
+    "Område": "Askøy, Vestland",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpen nettside; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – bare navn og kort omtale, posisjon mangler",
+    "Kilde_IDer": "Åpen Facebook-side",
+    "Notater": "Klubbdykk med Askøy Dykkerklubb i juni 2025. Posisjon er ikke oppgitt i kilden.",
+    "source_urls": [
+     "https://www.facebook.com/askoysportsdykk/"
+    ],
+    "verified_date": "2026-12-24"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC372",
+   "geometry": null,
+   "properties": {
+    "ID": "LC372",
+    "Navn": "Blakstadbukta",
+    "Land": "Norge",
+    "Område": "Asker / Oslofjorden",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpen nettside; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – bare navn og kort omtale, posisjon mangler",
+    "Kilde_IDer": "Klubbliste",
+    "Notater": "Sted for klubbdykk i Røyken Sportsdykkerklubb. Posisjon er ikke oppgitt i kilden.",
+    "source_urls": [
+     "https://www.rsdk.no/"
+    ],
+    "verified_date": "2026-12-24"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC373",
+   "geometry": null,
+   "properties": {
+    "ID": "LC373",
+    "Navn": "Slettingsundet",
+    "Land": "Norge",
+    "Område": "Hustadvika, Møre og Romsdal",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpen nettside; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – bare navn og kort omtale, posisjon mangler",
+    "Kilde_IDer": "Visit Norway",
+    "Notater": "Naturdykk nær Vevangstrømmen. Posisjon er ikke oppgitt i kilden.",
+    "source_urls": [
+     "https://www.visitnorway.no/aktiviteter-og-attraksjoner/utendorsaktiviteter/dykking/"
+    ],
+    "verified_date": "2026-12-24"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "LC374",
+   "geometry": null,
+   "properties": {
+    "ID": "LC374",
+    "Navn": "Lyn",
+    "Land": "Norge",
+    "Område": "Hidle, Kvinnherad",
+    "Kategori": "Vrak",
+    "Status": "Omtalt på åpen nettside; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Lokal_vanskelighetsgrad": null,
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": "Skipsvrak ved øya Hidle.",
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – bare navn og kort omtale, posisjon mangler",
+    "Kilde_IDer": "Åpen Facebook-side",
+    "Notater": "Omtalt i video fra Fonna Media. Posisjon er ikke oppgitt i kilden.",
+    "source_urls": [
+     "https://www.facebook.com/fonnamedia/videos/vrakdykking-p%C3%A5-hidle/687793021718238/"
+    ],
+    "verified_date": "2026-12-24"
    }
   }
  ]

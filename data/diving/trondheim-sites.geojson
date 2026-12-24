@@ -1459,7 +1459,7 @@
       "properties": {
         "ID": "X006",
         "Navn": "M 468",
-        "Område": "Sør-Trøndelag (legacy indeks)",
+        "Område": "Flatanger, Trøndelag",
         "Kategori": "Skipsvrak",
         "Status": "Utvidet/legacy",
         "Lat": null,
@@ -1469,16 +1469,17 @@
         "Kilde_nivå": null,
         "Adkomst": null,
         "Bunn_terreng": null,
-        "Strøm_fare_forbehold": null,
+        "Strøm_fare_forbehold": "Værutsatt ifølge Steinkjer Sportsdykkere.",
         "Observert_dyreliv": null,
         "Mulig_rapportert_dyreliv": null,
-        "Vrak_historie": null,
+        "Vrak_historie": "Tysk minesveiper. Sank 12. august 1944 etter å ha gått på en mine.",
         "Vern_kulturminne": null,
         "Datakvalitet": "C – vrakindeks",
         "Kilde_IDer": "S29",
         "Notater": null,
         "source_urls": [
-          "https://dykkepedia.com/wiki/Vrak_tabell_fylke"
+          "https://dykkepedia.com/wiki/Vrak_tabell_fylke",
+          "https://www.facebook.com/SSDykkere/videos/vrakdykkehelg-i-flatanger/1703753913102229/"
         ],
         "verified_date": "2026-10-04"
       }
@@ -1643,7 +1644,7 @@
       "properties": {
         "ID": "X011",
         "Navn": "Pollux",
-        "Område": "Sør-Trøndelag (legacy indeks)",
+        "Område": "Flatanger / Buholmråsa, Trøndelag",
         "Kategori": "Skipsvrak",
         "Status": "Utvidet/legacy",
         "Lat": null,
@@ -1656,7 +1657,7 @@
         "Strøm_fare_forbehold": null,
         "Observert_dyreliv": null,
         "Mulig_rapportert_dyreliv": null,
-        "Vrak_historie": "Frakteskip bygget 1882, 1112 brt",
+        "Vrak_historie": "Frakteskip bygget 1882, 1112 brt. Forliste i 1900 med kull fra Blyth til Tromsø.",
         "Vern_kulturminne": "Kulturminneloven §14 relevant",
         "Datakvalitet": "C – vrakindeks + lov",
         "Kilde_IDer": "S29;S44;S45",
@@ -1665,7 +1666,8 @@
           "https://dykkepedia.com/wiki/Vrak_tabell_fylke",
           "https://www.ntnu.no/museum/kulturminner-under-vann",
           "https://lovdata.no/nav/lov/1978-06-09-50/kapIV/%C2%A714",
-          "https://dykkepedia.com/wiki/Pollux"
+          "https://dykkepedia.com/wiki/Pollux",
+          "https://www.facebook.com/SSDykkere/videos/vrakdykkehelg-i-flatanger/1703753913102229/"
         ],
         "verified_date": "2026-10-04",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"

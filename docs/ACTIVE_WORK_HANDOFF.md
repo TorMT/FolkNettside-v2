@@ -399,3 +399,5 @@ Branch `data/dykkepedia-desember`: compared the map with all 859 sites and wreck
 ## Korkemagasin, utkast — 2026-12-24
 
 Branch `feat/korkemagasin`: new project `korkemagasin` with Build it / Try it imported from 3D Builds version 1798123665-6081. Both tabs have web versions in `assets/builds/korkemagasin/`: Build it has plain filament amounts and lengths in place of formulas the importer lacks, and adds the tank late so the tower shows; Try it only gets a readable joint name. Machine sizes are estimated from one front photo and the rear is partly guessed. Modelled only, not built or tested; cap pick-up is illustrated. Tested in Chrome at 320/390/1280 px with three.js served locally, since esm.sh was blocked in the workspace; not on a physical phone. Next: owner measures the machine and tests loose caps on ten bottles, then re-import to the same slug.
+
+Same branch: LC370–LC374, five sites without positions from open Facebook pages and websites; M 468 and Pollux placed in Flatanger. Closed groups and Reddit were not read.

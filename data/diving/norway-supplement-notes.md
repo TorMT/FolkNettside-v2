@@ -29,3 +29,10 @@
 - Bare tomme felt er fylt. Ved flere nivåer er det høyeste brukt. Dybder merket «?», «trolig» eller «antatt» er utelatt, og det samme er bunndybder over 60 m for naturdykk. Skipslengder er utelatt fordi noen er oppgitt i fot.
 - Vernmerknad er nå også satt når skipet er bygget i 1926 eller tidligere («kan være vernet»). Det er en forsiktig regel, ikke et vedtak.
 - Utelatt: Florvåg marina (båtrampe), SDK Dykkested Dokumentasjon (arbeidsside), posisjonene til Birka (ikke funnet), Thomas Walton (omtrentlig) og Kilde 2 (feil i kilden). Thor og Seeluft har avrundet posisjon.
+
+## Åpne Facebook-sider og nettsider, 24. desember 2026
+
+- LC370–LC374: fem steder uten posisjon, fra søketreff på åpne sider. Bare korte fakta er brukt, ingen navn på personer.
+- M 468 og Pollux er plassert i Flatanger etter Steinkjer Sportsdykkeres omtale.
+- Lukkede grupper er ikke lest. Reddit var ikke tilgjengelig.
+- Dykkepedias regionlister ga ingen nye dykkesteder. Skipslista fra Sjøfartsdirektoratets ulykkesdatabase er utelatt: grove posisjoner og ikke dykkesteder.
