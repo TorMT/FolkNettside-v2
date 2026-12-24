@@ -1,11 +1,11 @@
-import {pythonSourceURL} from "../python-source.js?v=6a41d152a5073e42d0eee2cee3498e576a395dca";
-import {pythonUploadPaths} from "../python-folder-paths.js?v=6a41d152a5073e42d0eee2cee3498e576a395dca";
-import {pythonDownloadFilename} from "../python-download-name.js?v=6a41d152a5073e42d0eee2cee3498e576a395dca";
-import {fetchText} from "../utils.js?v=6a41d152a5073e42d0eee2cee3498e576a395dca";
-import {publicCodePreviewURL,publicCodeRelayURL} from "../ntnu-public-code.js?v=6a41d152a5073e42d0eee2cee3498e576a395dca";
-import {mountPythonCodeCell} from "../python-code-cell.js?v=6a41d152a5073e42d0eee2cee3498e576a395dca";
-import {createPythonSession} from "../python-session.js?v=6a41d152a5073e42d0eee2cee3498e576a395dca";
-import {createDomFinder} from "../dom-search.js?v=6a41d152a5073e42d0eee2cee3498e576a395dca";
+import {pythonSourceURL} from "../python-source.js?v=1e7f13d7c61eb83f68f35dce764d97be5ba11937";
+import {pythonUploadPaths} from "../python-folder-paths.js?v=1e7f13d7c61eb83f68f35dce764d97be5ba11937";
+import {pythonDownloadFilename} from "../python-download-name.js?v=1e7f13d7c61eb83f68f35dce764d97be5ba11937";
+import {fetchText} from "../utils.js?v=1e7f13d7c61eb83f68f35dce764d97be5ba11937";
+import {publicCodePreviewURL,publicCodeRelayURL} from "../ntnu-public-code.js?v=1e7f13d7c61eb83f68f35dce764d97be5ba11937";
+import {mountPythonCodeCell} from "../python-code-cell.js?v=1e7f13d7c61eb83f68f35dce764d97be5ba11937";
+import {createPythonSession} from "../python-session.js?v=1e7f13d7c61eb83f68f35dce764d97be5ba11937";
+import {createDomFinder} from "../dom-search.js?v=1e7f13d7c61eb83f68f35dce764d97be5ba11937";
 
 export async function render(container,resource,{sessionFactory=createPythonSession}={}){
   const source=resource.sourceText!==undefined?String(resource.sourceText):await fetchText(publicCodePreviewURL(resource));
