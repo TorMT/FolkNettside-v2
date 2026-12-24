@@ -54,6 +54,8 @@ Continue finishing **all existing V2 capabilities**, incrementally. **One indepe
 | 2026-12-22 | DPV: to design side om side (Under A8.2 og Linje L1.1) | Claude | feat/dpv-to-design | `assets/builds/dpv` og `dpv-linje` med Build it og Try it, sammenligning, deleliste og printfiler på `assets/demos/dpv/`. Modellkort støtter nå `pros` og `cons`. Importen leser navn på STEP-deler fra `names.json`. Testet i Chrome 320, 390 og 1200 px, ikke på fysisk telefon. Designene er ikke bygget eller testet. |
 | 2026-12-23 | DPV-Linje L1.2: klar til å produsere demo | Claude | feat/dpv-demo-klar | `assets/demos/dpv/index.html` (#demo, #deler), `koblingsskjema.svg`, printpakke L1.2 og `assets/builds/dpv-linje`. DPV-Under er merket ikke klarert. Ingenting er bygget eller testet. |
 | 2026-12-23 | DPV-Under A8.3: klar til å produsere demo | Claude | feat/dpv-under-a83 | `assets/builds/dpv` og `dpv-linje` importert på nytt (propellen dreier med akselen), printpakker med boremal, `assets/demos/dpv/index.html`. Ingenting er bygget eller testet. |
+| 2026-12-24 | DPV L1.3 og A8.4: siste papirfeil rettet | Claude | feat/dpv-ferdig | Begge `assets/builds/dpv*` importert på nytt, nye printpakker, kode F2. Resten krever fysisk trykkprøve og benktest. |
+| 2026-12-24 | Prosjektmerket følger status: «Klar til …» i stedet for «Pågående» | Claude | fix/prosjektmerke-status | `currentProjectLabel` i `src/components/project-card.js`. Gjelder DPV, vanningsanlegg og STA-plate. Dykkecomputer, dykkelykt og nattoptikk står fortsatt som pågående. |
 | 2026-12-23 | Status: STA-plate og vanningsanlegg klare til prototypeproduksjon | Claude | chore/status-sta-vanning | Bare `status` i `data/projects.json`. Ingen av dem er bygget eller testet. |
 | 2026-12-22 | Siving-Mon: gjennomgang av alle kart/hendelser; vegg-feil i Vannreservoaret fikset; animasjoner i Dragvoll-basen, ligaen og Sluppen | Claude | fix/siving-mon-sluttspill | Alle samtaler/hendelser kjørt tidlig og sent i spillet uten unntak (med stubbet dialog/kamp; ikke en manuell gjennomspilling). Kamper og balanse er ikke spilt. |
 | 2026-12-22 | Vanningsanlegg samlet på én prosjektside | Claude | feat/vanningsanlegg-samlet | Kortene `vannstyring` og `dryppvanning-tommeventil` er slått sammen til `vanningsanlegg`. Gamle lenker virker via `aliases`. Nytt felt `models` i `data/projects.json` viser 3D-modeller i grupper. Importer de fire modellene med `--project vanningsanlegg`. Testet i Chromium, ikke på fysisk telefon. |
@@ -376,9 +378,15 @@ Branch `feat/nattoptikk-se-gjennom`: new self-contained `assets/demos/nattoptikk
 
 Follow-up `feat/nattoptikk-se-gjennom-2`: simulator realism pass — thermal lighter optical blur and AGC floor (median+9 °C) so a deer at 150 m is the brightest 3–4 px blob and at 300 m a faint 1–2 px dot; thermal treeline with warmer trunks, textured canopy, streaked forest mass and tree tips against cold sky. NVG: IR 850 nm usefully to ~60 m (940 nm ~25 m) with inverse-square falloff, centre-weighted exposure on the bright part, distance haze; beyond IR range the scene is dim moonlight. Darker spruce needles/trunks with top-lit crowns. Johnson readout says «For mørkt» when local SNR < 3. Hint is small at the bottom edge and fades after 4 s or the first drag.
 
+## Siderkjøler, vraket — 2026-12-24
+
+Branch `siderkjoler`: new project `siderkjoler` with project page, and Build it / Try it imported from 3D Builds version 1798068938-a3d9 (web Try it override; three formula texts in Build it filled in with numbers). New optional project field `scrapped` (list of paragraphs) shows a red "Vraket" badge on the card and the reasons at the top of the project. Modelled and calculated only, not built. Known: the UT bracket failed its strength test. Tested: unit tests and Chrome at 320/390/1280 px. Next: nothing, unless the owner reopens it.
+
 ## Photo feed: hunting album — 2026-12-24
 
 Branch `data/jaktalbum-20261220`: new public Drive album `JaktTur20122026` (six edited 4:5 photos) added to `data/diverse/photo-feed.json`. Data only, no layout change.
+
+Follow-up `data/jaktalbum-rekkefolge`: album `JaktTur20122026` extended to eight photos and reordered. Data only.
 
 ## Nattoptikk: klar til prototype (Rev 2.5.1) — 2026-12-24
 

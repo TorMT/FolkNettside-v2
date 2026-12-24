@@ -58,6 +58,18 @@ export function findProject(projects,slug){
   return projects.find(item=>item.slug===slug)||projects.find(item=>(item.aliases||[]).includes(slug));
 }
 
+/** Why a project was dropped: `scrapped` is a list of paragraphs. Empty or missing means not scrapped. */
+export function scrappedReasons(project){
+  return Array.isArray(project?.scrapped)?project.scrapped.filter(text=>typeof text==="string"&&text.trim()):[];
+}
+function renderScrapped(project){
+  const reasons=scrappedReasons(project);
+  return reasons.length?`<section class="project-scrapped" aria-labelledby="project-scrapped-title">
+      <h2 id="project-scrapped-title"><span class="project-scrapped-label">Vraket</span> Hvorfor prosjektet er vraket</h2>
+      ${reasons.map(text=>`<p>${esc(text)}</p>`).join("")}
+    </section>`:"";
+}
+
 /** What speaks for and against a design. Both lists are optional. */
 function renderProsCons({pros,cons}){
   const list=(title,items,kind)=>items?.length?`<div class="project-build-${kind}"><h3>${title}</h3><ul>${items.map(text=>`<li>${esc(text)}</li>`).join("")}</ul></div>`:"";
@@ -121,6 +133,19 @@ export function bindProjectTabs(root){
   }
 }
 
+/** Badge for a current project: a status that opens with "Klar til …" replaces "Pågående". */
+export function currentProjectLabel(project){
+  if(project?.current!==true)return "";
+  const lead=String(project.status||"").split("·")[0].trim();
+  return /^klar til\s+\S/i.test(lead)?lead:"Pågående";
+}
+
+/** Short form for the small card image; the full status stands beside it. */
+function currentProjectBadge(project){
+  const label=currentProjectLabel(project);
+  return /^klar til .*prototype/i.test(label)?"Klar til prototype":/^klar til .*demo/i.test(label)?"Klar til demo":label;
+}
+
 export function renderProjectCard(project){
   const image=projectImageURL(project.coverImage||project.gallery?.[0]?.src);
   const alt=project.coverAlt||project.gallery?.[0]?.alt||project.title+" project image";
@@ -133,7 +158,7 @@ export function renderProjectCard(project){
           aria-label="${esc(alt)}">Bilde utilgjengelig · åpne prosjektet for beskrivelse</span>`:
         '<div class="project-art-mark" aria-hidden="true">⌁</div>'}
       <div class="project-type-badge">${esc(projectTypeLabel(project.type))}</div>
-      ${project.current===true?'<div class="project-current-badge">Pågående</div>':""}
+      ${scrappedReasons(project).length?'<div class="project-scrapped-badge">Vraket</div>':project.current===true?`<div class="project-current-badge">${esc(currentProjectBadge(project))}</div>`:""}
     </div>
     <div class="project-copy">
       <h3>${esc(project.title)}</h3>
@@ -198,7 +223,7 @@ export function renderProjectDetail(project){
     <nav class="crumbs"><a href="#/portfolio">← Portfolio</a> / Projects / ${esc(project.title)}</nav>
     <header class="project-detail-hero">
       <div>
-        <span class="project-kicker">${esc(projectTypeLabel(project.type))}${project.current===true?" · Pågående prosjekt":""}</span>
+        <span class="project-kicker">${esc(projectTypeLabel(project.type))}${project.current===true?" · "+esc(currentProjectLabel(project).replace(/^Pågående$/,"Pågående prosjekt")):""}</span>
         <h1>${esc(project.title)}</h1>
         <p>${esc(project.summary)}</p>
         <div class="tags">${(project.skills||[]).map(skill=>`<span class="tag">${esc(skill)}</span>`).join("")}</div>
@@ -217,6 +242,7 @@ export function renderProjectDetail(project){
         <div><span>Materials</span><strong>${esc((project.materials||[]).join(", ")||"—")}</strong></div>
       </aside>
     </header>
+    ${renderScrapped(project)}
     ${renderModels(project.models,{tabs:project.modelTabs===true,groupText:project.modelGroupText,slug:project.slug})}
     ${gallery?`<section class="project-gallery" aria-label="Bilder fra prosjektet">
        <h2>Prosjektbilder</h2><div class="project-gallery-grid">${gallery}</div>

@@ -1,0 +1,3787 @@
+{
+ "v": 1,
+ "slug": "siderkjoler",
+ "project": "siderkjoler",
+ "title": "Siderkjøler (vraket)",
+ "imported": "2026-12-23",
+ "sourceVersion": "1798068938-a3d9",
+ "up": "z",
+ "model": "model.glb?v=0ec5a5e83f",
+ "bodies": [
+  {
+   "name": "stolpe1",
+   "file": "stolpe",
+   "label": "Stolpe til trådhylle",
+   "color": "#d3d7da",
+   "material": "1018 steel",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -229.476,
+    -179.494,
+    0,
+    -195.5,
+    -145.506,
+    1200
+   ]
+  },
+  {
+   "name": "stolpe2",
+   "file": "stolpe",
+   "label": "Stolpe til trådhylle",
+   "color": "#d3d7da",
+   "material": "1018 steel",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    195.524,
+    -179.494,
+    0,
+    229.5,
+    -145.506,
+    1200
+   ]
+  },
+  {
+   "name": "stolpe3",
+   "file": "stolpe",
+   "label": "Stolpe til trådhylle",
+   "color": "#d3d7da",
+   "material": "1018 steel",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -229.476,
+    145.506,
+    0,
+    -195.5,
+    179.494,
+    1200
+   ]
+  },
+  {
+   "name": "stolpe4",
+   "file": "stolpe",
+   "label": "Stolpe til trådhylle",
+   "color": "#d3d7da",
+   "material": "1018 steel",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    195.524,
+    145.506,
+    0,
+    229.5,
+    179.494,
+    1200
+   ]
+  },
+  {
+   "name": "hylle1",
+   "file": "hylle",
+   "label": "Trådhylle",
+   "color": "#d3d7da",
+   "material": "1018 steel",
+   "made": null,
+   "bought": true,
+   "designation": "ETT sett trådhylle i krom, ca. 45 x 35 x 120 cm, dekker alle fire hyller og stolper",
+   "bounds": [
+    -229.488,
+    -179.497,
+    45,
+    229.5,
+    179.497,
+    75
+   ]
+  },
+  {
+   "name": "hylle2",
+   "file": "hylle",
+   "label": "Trådhylle",
+   "color": "#d3d7da",
+   "material": "1018 steel",
+   "made": null,
+   "bought": true,
+   "designation": "ETT sett trådhylle i krom, ca. 45 x 35 x 120 cm, dekker alle fire hyller og stolper",
+   "bounds": [
+    -229.488,
+    -179.497,
+    320,
+    229.5,
+    179.497,
+    350
+   ]
+  },
+  {
+   "name": "hylle3",
+   "file": "hylle",
+   "label": "Trådhylle",
+   "color": "#d3d7da",
+   "material": "1018 steel",
+   "made": null,
+   "bought": true,
+   "designation": "ETT sett trådhylle i krom, ca. 45 x 35 x 120 cm, dekker alle fire hyller og stolper",
+   "bounds": [
+    -229.488,
+    -179.497,
+    695,
+    229.5,
+    179.497,
+    725
+   ]
+  },
+  {
+   "name": "hylle4",
+   "file": "hylle",
+   "label": "Trådhylle",
+   "color": "#d3d7da",
+   "material": "1018 steel",
+   "made": null,
+   "bought": true,
+   "designation": "ETT sett trådhylle i krom, ca. 45 x 35 x 120 cm, dekker alle fire hyller og stolper",
+   "bounds": [
+    -229.488,
+    -179.497,
+    1150,
+    229.5,
+    179.497,
+    1180
+   ]
+  },
+  {
+   "name": "dryppbrett",
+   "file": "drypbrett",
+   "label": "Dryppbrett",
+   "color": "#e8ebec",
+   "material": "PP",
+   "made": null,
+   "bought": true,
+   "designation": "Plastbrett ca. 40 x 30 x 4 cm, tett bunn",
+   "bounds": [
+    -195,
+    -147.5,
+    75,
+    195,
+    147.5,
+    115
+   ]
+  },
+  {
+   "name": "avstand11",
+   "file": "avstand",
+   "label": "Avstandsbolt M4 x 40 med skiver",
+   "color": "#b8bec3",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Avstandsbolt M4 x 40 hunn/hunn, to M4-skruer og to brede skiver 30 mm",
+   "bounds": [
+    -89.99,
+    48.302,
+    338,
+    -60,
+    78.298,
+    396.1
+   ]
+  },
+  {
+   "name": "avstand12",
+   "file": "avstand",
+   "label": "Avstandsbolt M4 x 40 med skiver",
+   "color": "#b8bec3",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Avstandsbolt M4 x 40 hunn/hunn, to M4-skruer og to brede skiver 30 mm",
+   "bounds": [
+    60.01,
+    48.302,
+    338,
+    90,
+    78.298,
+    396.1
+   ]
+  },
+  {
+   "name": "avstand13",
+   "file": "avstand",
+   "label": "Avstandsbolt M4 x 40 med skiver",
+   "color": "#b8bec3",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Avstandsbolt M4 x 40 hunn/hunn, to M4-skruer og to brede skiver 30 mm",
+   "bounds": [
+    -14.99,
+    -81.598,
+    338,
+    15,
+    -51.602,
+    396.1
+   ]
+  },
+  {
+   "name": "avstand21",
+   "file": "avstand",
+   "label": "Avstandsbolt M4 x 40 med skiver",
+   "color": "#b8bec3",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Avstandsbolt M4 x 40 hunn/hunn, to M4-skruer og to brede skiver 30 mm",
+   "bounds": [
+    -89.99,
+    48.302,
+    713,
+    -60,
+    78.298,
+    771.1
+   ]
+  },
+  {
+   "name": "avstand22",
+   "file": "avstand",
+   "label": "Avstandsbolt M4 x 40 med skiver",
+   "color": "#b8bec3",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Avstandsbolt M4 x 40 hunn/hunn, to M4-skruer og to brede skiver 30 mm",
+   "bounds": [
+    60.01,
+    48.302,
+    713,
+    90,
+    78.298,
+    771.1
+   ]
+  },
+  {
+   "name": "avstand23",
+   "file": "avstand",
+   "label": "Avstandsbolt M4 x 40 med skiver",
+   "color": "#b8bec3",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Avstandsbolt M4 x 40 hunn/hunn, to M4-skruer og to brede skiver 30 mm",
+   "bounds": [
+    -14.99,
+    -81.598,
+    713,
+    15,
+    -51.602,
+    771.1
+   ]
+  },
+  {
+   "name": "spiral1",
+   "file": "spiral",
+   "label": "Motstrømsspiral KegLand Coolossus Gen 2",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "KegLand Coolossus Gen 2 KL22514, 304, 9 m, 1,5 tommer Tri-Clamp (matkontakt)",
+   "bounds": [
+    -171,
+    -126.111,
+    378.561,
+    171,
+    160,
+    685.239
+   ]
+  },
+  {
+   "name": "spiral2",
+   "file": "spiral",
+   "label": "Motstrømsspiral KegLand Coolossus Gen 2",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "KegLand Coolossus Gen 2 KL22514, 304, 9 m, 1,5 tommer Tri-Clamp (matkontakt)",
+   "bounds": [
+    -171,
+    -126.111,
+    753.561,
+    171,
+    160,
+    1060.239
+   ]
+  },
+  {
+   "name": "pakning_s1lav",
+   "file": "pakning",
+   "label": "Pakning EPDM 1,5 tommer Tri-Clamp",
+   "color": "#2b2f33",
+   "material": "EPDM",
+   "made": null,
+   "bought": true,
+   "designation": "Tri-Clamp-pakning 1,5 tommer, EPDM for næringsmiddel (matkontakt)",
+   "bounds": [
+    -154.25,
+    -112,
+    378.55,
+    -103.75,
+    -110,
+    429.05
+   ]
+  },
+  {
+   "name": "pakning_s1hoy",
+   "file": "pakning",
+   "label": "Pakning EPDM 1,5 tommer Tri-Clamp",
+   "color": "#2b2f33",
+   "material": "EPDM",
+   "made": null,
+   "bought": true,
+   "designation": "Tri-Clamp-pakning 1,5 tommer, EPDM for næringsmiddel (matkontakt)",
+   "bounds": [
+    103.75,
+    -112,
+    634.75,
+    154.25,
+    -110,
+    685.25
+   ]
+  },
+  {
+   "name": "pakning_s2lav",
+   "file": "pakning",
+   "label": "Pakning EPDM 1,5 tommer Tri-Clamp",
+   "color": "#2b2f33",
+   "material": "EPDM",
+   "made": null,
+   "bought": true,
+   "designation": "Tri-Clamp-pakning 1,5 tommer, EPDM for næringsmiddel (matkontakt)",
+   "bounds": [
+    -154.25,
+    -112,
+    753.55,
+    -103.75,
+    -110,
+    804.05
+   ]
+  },
+  {
+   "name": "pakning_s2hoy",
+   "file": "pakning",
+   "label": "Pakning EPDM 1,5 tommer Tri-Clamp",
+   "color": "#2b2f33",
+   "material": "EPDM",
+   "made": null,
+   "bought": true,
+   "designation": "Tri-Clamp-pakning 1,5 tommer, EPDM for næringsmiddel (matkontakt)",
+   "bounds": [
+    103.75,
+    -112,
+    1009.75,
+    154.25,
+    -110,
+    1060.25
+   ]
+  },
+  {
+   "name": "pakning_inn",
+   "file": "pakning",
+   "label": "Pakning EPDM 1,5 tommer Tri-Clamp",
+   "color": "#2b2f33",
+   "material": "EPDM",
+   "made": null,
+   "bought": true,
+   "designation": "Tri-Clamp-pakning 1,5 tommer, EPDM for næringsmiddel (matkontakt)",
+   "bounds": [
+    -154.25,
+    -232.4,
+    373.55,
+    -103.75,
+    -230.4,
+    424.05
+   ]
+  },
+  {
+   "name": "pakning_ut",
+   "file": "pakning",
+   "label": "Pakning EPDM 1,5 tommer Tri-Clamp",
+   "color": "#2b2f33",
+   "material": "EPDM",
+   "made": null,
+   "bought": true,
+   "designation": "Tri-Clamp-pakning 1,5 tommer, EPDM for næringsmiddel (matkontakt)",
+   "bounds": [
+    103.75,
+    -232.4,
+    1004.75,
+    154.25,
+    -230.4,
+    1055.25
+   ]
+  },
+  {
+   "name": "klemme_s1lav",
+   "file": "klemme",
+   "label": "Tri-Clamp-klemme 1,5 tommer",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Tri-Clamp-klemme 1,5 tommer (50,5 mm), 304",
+   "bounds": [
+    -170.455,
+    -118.5,
+    369.494,
+    -97.504,
+    -103.5,
+    447.338
+   ]
+  },
+  {
+   "name": "klemme_s1hoy",
+   "file": "klemme",
+   "label": "Tri-Clamp-klemme 1,5 tommer",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Tri-Clamp-klemme 1,5 tommer (50,5 mm), 304",
+   "bounds": [
+    97.504,
+    -118.5,
+    625.694,
+    160.499,
+    -103.5,
+    712.801
+   ]
+  },
+  {
+   "name": "klemme_s2lav",
+   "file": "klemme",
+   "label": "Tri-Clamp-klemme 1,5 tommer",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Tri-Clamp-klemme 1,5 tommer (50,5 mm), 304",
+   "bounds": [
+    -170.455,
+    -118.5,
+    744.494,
+    -97.504,
+    -103.5,
+    822.338
+   ]
+  },
+  {
+   "name": "klemme_s2hoy",
+   "file": "klemme",
+   "label": "Tri-Clamp-klemme 1,5 tommer",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Tri-Clamp-klemme 1,5 tommer (50,5 mm), 304",
+   "bounds": [
+    97.504,
+    -118.5,
+    1000.694,
+    160.499,
+    -103.5,
+    1087.801
+   ]
+  },
+  {
+   "name": "klemme_inn",
+   "file": "klemme",
+   "label": "Tri-Clamp-klemme 1,5 tommer",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Tri-Clamp-klemme 1,5 tommer (50,5 mm), 304",
+   "bounds": [
+    -160.496,
+    -238.9,
+    364.494,
+    -97.501,
+    -223.9,
+    451.601
+   ]
+  },
+  {
+   "name": "klemme_ut",
+   "file": "klemme",
+   "label": "Tri-Clamp-klemme 1,5 tommer",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Tri-Clamp-klemme 1,5 tommer (50,5 mm), 304",
+   "bounds": [
+    87.545,
+    -238.9,
+    995.694,
+    160.496,
+    -223.9,
+    1073.538
+   ]
+  },
+  {
+   "name": "stuss_s1lav",
+   "file": "stuss",
+   "label": "Slangestuss 1,5 tommer Tri-Clamp x 13 mm",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "1,5 tommer Tri-Clamp x 1/2 tomme (13 mm) slangestuss, 304 (matkontakt)",
+   "bounds": [
+    -154.25,
+    -151,
+    378.55,
+    -103.75,
+    -112,
+    429.05
+   ]
+  },
+  {
+   "name": "stuss_s1hoy",
+   "file": "stuss",
+   "label": "Slangestuss 1,5 tommer Tri-Clamp x 13 mm",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "1,5 tommer Tri-Clamp x 1/2 tomme (13 mm) slangestuss, 304 (matkontakt)",
+   "bounds": [
+    103.75,
+    -151,
+    634.75,
+    154.25,
+    -112,
+    685.25
+   ]
+  },
+  {
+   "name": "stuss_s2lav",
+   "file": "stuss",
+   "label": "Slangestuss 1,5 tommer Tri-Clamp x 13 mm",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "1,5 tommer Tri-Clamp x 1/2 tomme (13 mm) slangestuss, 304 (matkontakt)",
+   "bounds": [
+    -154.25,
+    -151,
+    753.55,
+    -103.75,
+    -112,
+    804.05
+   ]
+  },
+  {
+   "name": "stuss_s2hoy",
+   "file": "stuss",
+   "label": "Slangestuss 1,5 tommer Tri-Clamp x 13 mm",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "1,5 tommer Tri-Clamp x 1/2 tomme (13 mm) slangestuss, 304 (matkontakt)",
+   "bounds": [
+    103.75,
+    -151,
+    1009.75,
+    154.25,
+    -112,
+    1060.25
+   ]
+  },
+  {
+   "name": "stuss_inn",
+   "file": "stuss",
+   "label": "Slangestuss 1,5 tommer Tri-Clamp x 13 mm",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "1,5 tommer Tri-Clamp x 1/2 tomme (13 mm) slangestuss, 304 (matkontakt)",
+   "bounds": [
+    -154.25,
+    -230.4,
+    373.55,
+    -103.75,
+    -191.4,
+    424.05
+   ]
+  },
+  {
+   "name": "stuss_ut",
+   "file": "stuss",
+   "label": "Slangestuss 1,5 tommer Tri-Clamp x 13 mm",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "1,5 tommer Tri-Clamp x 1/2 tomme (13 mm) slangestuss, 304 (matkontakt)",
+   "bounds": [
+    103.75,
+    -230.4,
+    1004.75,
+    154.25,
+    -191.4,
+    1055.25
+   ]
+  },
+  {
+   "name": "skl_s1lav",
+   "file": "slangeklemme",
+   "label": "Slangeklemme 16-27 mm",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Slangeklemme W4 rustfri, 16-27 mm, bånd 9 mm",
+   "bounds": [
+    -140.4,
+    -142.2,
+    392.4,
+    -117.6,
+    -132.2,
+    421.5
+   ]
+  },
+  {
+   "name": "skl_s1hoy",
+   "file": "slangeklemme",
+   "label": "Slangeklemme 16-27 mm",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Slangeklemme W4 rustfri, 16-27 mm, bånd 9 mm",
+   "bounds": [
+    117.6,
+    -142.2,
+    648.6,
+    140.4,
+    -132.2,
+    677.7
+   ]
+  },
+  {
+   "name": "skl_s2lav",
+   "file": "slangeklemme",
+   "label": "Slangeklemme 16-27 mm",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Slangeklemme W4 rustfri, 16-27 mm, bånd 9 mm",
+   "bounds": [
+    -140.4,
+    -142.2,
+    767.4,
+    -117.6,
+    -132.2,
+    796.5
+   ]
+  },
+  {
+   "name": "skl_s2hoy",
+   "file": "slangeklemme",
+   "label": "Slangeklemme 16-27 mm",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Slangeklemme W4 rustfri, 16-27 mm, bånd 9 mm",
+   "bounds": [
+    117.6,
+    -142.2,
+    1023.6,
+    140.4,
+    -132.2,
+    1052.7
+   ]
+  },
+  {
+   "name": "skl_inn",
+   "file": "slangeklemme",
+   "label": "Slangeklemme 16-27 mm",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Slangeklemme W4 rustfri, 16-27 mm, bånd 9 mm",
+   "bounds": [
+    -140.4,
+    -210.2,
+    387.4,
+    -117.6,
+    -200.2,
+    416.5
+   ]
+  },
+  {
+   "name": "skl_ut",
+   "file": "slangeklemme",
+   "label": "Slangeklemme 16-27 mm",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Slangeklemme W4 rustfri, 16-27 mm, bånd 9 mm",
+   "bounds": [
+    117.6,
+    -210.2,
+    1018.6,
+    140.4,
+    -200.2,
+    1047.7
+   ]
+  },
+  {
+   "name": "din_inn",
+   "file": "din25",
+   "label": "Overgang DN25 DIN 11851 hann til 1,5 tommer Tri-Clamp",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Brumetal DN25 hann (DIN 11851) x 1,5 tommer Tri-Clamp, 304 (matkontakt)",
+   "bounds": [
+    -155.2,
+    -280.4,
+    372.61,
+    -102.8,
+    -232.4,
+    424.99
+   ]
+  },
+  {
+   "name": "din_ut",
+   "file": "din25",
+   "label": "Overgang DN25 DIN 11851 hann til 1,5 tommer Tri-Clamp",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Brumetal DN25 hann (DIN 11851) x 1,5 tommer Tri-Clamp, 304 (matkontakt)",
+   "bounds": [
+    102.8,
+    -280.4,
+    1003.81,
+    155.2,
+    -232.4,
+    1056.19
+   ]
+  },
+  {
+   "name": "brakett_inn",
+   "file": "brakett_inn",
+   "label": "Brakett INN",
+   "color": "#f4f3ef",
+   "material": "ASA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    -238,
+    -260.4,
+    294.8,
+    -84,
+    -163.3,
+    438.8
+   ]
+  },
+  {
+   "name": "gummi_inn",
+   "file": "gummi",
+   "label": "Gummistripe EPDM 2 mm",
+   "color": "#2b2f33",
+   "material": "EPDM",
+   "made": null,
+   "bought": true,
+   "designation": "EPDM-gummi 2 mm, stripe 20 x 110 mm",
+   "bounds": [
+    -148.49,
+    -260.4,
+    379.302,
+    -109.5,
+    -240.4,
+    418.298
+   ]
+  },
+  {
+   "name": "gummi_ut",
+   "file": "gummi",
+   "label": "Gummistripe EPDM 2 mm",
+   "color": "#2b2f33",
+   "material": "EPDM",
+   "made": null,
+   "bought": true,
+   "designation": "EPDM-gummi 2 mm, stripe 20 x 110 mm",
+   "bounds": [
+    109.51,
+    -260.4,
+    1010.502,
+    148.5,
+    -240.4,
+    1049.498
+   ]
+  },
+  {
+   "name": "halsklemme_inn",
+   "file": "halsklemme",
+   "label": "U-bøyle M8 over koblingen",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "U-bøyle rustfri M8, innvendig bredde 44 mm (for 1 1/4 tomme rør), med to låsemuttere",
+   "bounds": [
+    -161.5,
+    -257.906,
+    344.8,
+    -96.5,
+    -242.894,
+    426.345
+   ]
+  },
+  {
+   "name": "halsklemme_ut",
+   "file": "halsklemme",
+   "label": "U-bøyle M8 over koblingen",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "U-bøyle rustfri M8, innvendig bredde 44 mm (for 1 1/4 tomme rør), med to låsemuttere",
+   "bounds": [
+    96.5,
+    -257.906,
+    976,
+    161.5,
+    -242.894,
+    1057.545
+   ]
+  },
+  {
+   "name": "stolpeklemme_inn1",
+   "file": "stolpeklemme",
+   "label": "Slangeklemme rundt stolpen",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Slangeklemme W4 rustfri, 40-60 mm, bånd 9 mm",
+   "bounds": [
+    -226.6,
+    -192.6,
+    369.8,
+    -198.4,
+    -141.8,
+    379.8
+   ]
+  },
+  {
+   "name": "stolpeklemme_inn2",
+   "file": "stolpeklemme",
+   "label": "Slangeklemme rundt stolpen",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Slangeklemme W4 rustfri, 40-60 mm, bånd 9 mm",
+   "bounds": [
+    -226.6,
+    -192.6,
+    420.8,
+    -198.4,
+    -141.8,
+    430.8
+   ]
+  },
+  {
+   "name": "stolpeklemme_ut1",
+   "file": "stolpeklemme",
+   "label": "Slangeklemme rundt stolpen",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Slangeklemme W4 rustfri, 40-60 mm, bånd 9 mm",
+   "bounds": [
+    198.4,
+    -192.6,
+    1001,
+    226.6,
+    -141.8,
+    1011
+   ]
+  },
+  {
+   "name": "stolpeklemme_ut2",
+   "file": "stolpeklemme",
+   "label": "Slangeklemme rundt stolpen",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Slangeklemme W4 rustfri, 40-60 mm, bånd 9 mm",
+   "bounds": [
+    198.4,
+    -192.6,
+    1052,
+    226.6,
+    -141.8,
+    1062
+   ]
+  },
+  {
+   "name": "brakett_ut",
+   "file": "brakett_ut",
+   "label": "Brakett UT",
+   "color": "#f4f3ef",
+   "material": "ASA",
+   "made": "print",
+   "bought": false,
+   "bounds": [
+    84,
+    -260.4,
+    926,
+    238,
+    -163.3,
+    1070
+   ]
+  },
+  {
+   "name": "termometer",
+   "file": "termometer",
+   "label": "Digitalt paneltermometer",
+   "color": "#2c3236",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "Digitalt paneltermometer 48 x 28,6 mm med 1 m føler, batteri LR44",
+   "bounds": [
+    177,
+    -265.4,
+    935.7,
+    225,
+    -247.4,
+    964.3
+   ]
+  },
+  {
+   "name": "slange_inn",
+   "file": "slange_inn",
+   "label": "Siderslange inn, ca. 80 mm",
+   "color": "#ece7da",
+   "material": "Silicone, food grade",
+   "made": null,
+   "bought": true,
+   "designation": "Næringsmiddelslange 13 x 20 mm, platinaherdet silikon eller EPDM med vev, for lut og syre ved 60 °C (matkontakt)",
+   "bounds": [
+    -139,
+    -214.266,
+    388.707,
+    -119,
+    -128.134,
+    413.893
+   ]
+  },
+  {
+   "name": "slange_ut",
+   "file": "slange_ut",
+   "label": "Siderslange ut, ca. 80 mm",
+   "color": "#ece7da",
+   "material": "Silicone, food grade",
+   "made": null,
+   "bought": true,
+   "designation": "Næringsmiddelslange 13 x 20 mm, platinaherdet silikon eller EPDM med vev, for lut og syre ved 60 °C (matkontakt)",
+   "bounds": [
+    119,
+    -214.266,
+    1019.907,
+    139,
+    -128.134,
+    1045.093
+   ]
+  },
+  {
+   "name": "slange_mellom",
+   "file": "slange_mellom",
+   "label": "Siderslange mellom spiralene, ca. 460 mm",
+   "color": "#ece7da",
+   "material": "Silicone, food grade",
+   "made": null,
+   "bought": true,
+   "designation": "Næringsmiddelslange 13 x 20 mm, platinaherdet silikon eller EPDM med vev, for lut og syre ved 60 °C (matkontakt)",
+   "bounds": [
+    -139.048,
+    -284.197,
+    649.909,
+    139.051,
+    -128.125,
+    788.894
+   ]
+  },
+  {
+   "name": "hurtig_ut",
+   "file": "hurtig_ut",
+   "label": "Hurtigkobling isvann retur",
+   "color": "#f4f3ef",
+   "material": "POM",
+   "made": null,
+   "bought": true,
+   "designation": "Hurtigkobling 1/2 tomme uten stengeventil, for drikkevann, hunn på kjøleren",
+   "bounds": [
+    -199,
+    -20.998,
+    387.81,
+    -157,
+    10.998,
+    419.8
+   ]
+  },
+  {
+   "name": "hurtig_ut_slange",
+   "file": "hurtig_ut_slange",
+   "label": "Slangedel isvann retur",
+   "color": "#b8bec3",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Hurtigkobling 1/2 tomme uten stengeventil, hann til 13 mm slange",
+   "bounds": [
+    -229,
+    -16.99,
+    391.8,
+    -178,
+    6.99,
+    415.8
+   ]
+  },
+  {
+   "name": "strom",
+   "file": "strom",
+   "label": "12 V strømforsyning",
+   "color": "#2c3236",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    45,
+    35,
+    1180,
+    155,
+    85,
+    1214
+   ]
+  },
+  {
+   "name": "vannstuss1",
+   "file": "vannstuss",
+   "label": "Slangenippel 1/2 tomme x 13 mm",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Slangenippel rustfri, 1/2 tomme innvendig gjenge x 13 mm, for drikkevann",
+   "bounds": [
+    157,
+    -18,
+    644.989,
+    201,
+    8,
+    675.011
+   ]
+  },
+  {
+   "name": "vannstuss2",
+   "file": "vannstuss",
+   "label": "Slangenippel 1/2 tomme x 13 mm",
+   "color": "#c9ced2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Slangenippel rustfri, 1/2 tomme innvendig gjenge x 13 mm, for drikkevann",
+   "bounds": [
+    -201,
+    -18,
+    763.789,
+    -157,
+    8,
+    793.811
+   ]
+  },
+  {
+   "name": "hurtig_inn",
+   "file": "hurtig_inn",
+   "label": "Hurtigkobling isvann inn",
+   "color": "#b8bec3",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Hurtigkobling 1/2 tomme uten stengeventil, for drikkevann, hann på kjøleren",
+   "bounds": [
+    157,
+    -18.5,
+    1019.412,
+    197,
+    8.5,
+    1050.589
+   ]
+  },
+  {
+   "name": "hurtig_inn_slange",
+   "file": "hurtig_inn_slange",
+   "label": "Slangedel isvann inn",
+   "color": "#1f8a86",
+   "material": "POM",
+   "made": null,
+   "bought": true,
+   "designation": "Hurtigkobling 1/2 tomme uten stengeventil, hunn til 13 mm slange",
+   "bounds": [
+    177,
+    -20.998,
+    1019.01,
+    229,
+    10.998,
+    1051
+   ]
+  },
+  {
+   "name": "kar",
+   "file": "kar",
+   "label": "Isolert iskar 70 L",
+   "color": "#f1f2f0",
+   "material": "PE, skumfylt",
+   "made": null,
+   "bought": true,
+   "designation": "Kjøleboks uten strøm, ca. 70 L, 62 x 40 x 42 cm, godkjent for mat",
+   "bounds": [
+    300,
+    -185,
+    0,
+    920,
+    215,
+    375
+   ]
+  },
+  {
+   "name": "lokk",
+   "file": "lokk",
+   "label": "Lokk til iskar",
+   "color": "#1f8a86",
+   "material": "PE, skumfylt",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    296,
+    -189,
+    375,
+    924,
+    219,
+    417
+   ]
+  },
+  {
+   "name": "pumpe",
+   "file": "pumpe",
+   "label": "Nedsenkbar pumpe 12 V",
+   "color": "#2f5d8a",
+   "material": "ABS",
+   "made": null,
+   "bought": true,
+   "designation": "Nedsenkbar drikkevannspumpe 12 V, sentrifugal uten tilbakeslagsventil, minst 10 L/min ved 5 m løftehøyde, med ferdig 12 V støpselstrømforsyning og bryter på ledningen",
+   "bounds": [
+    440.005,
+    -24.999,
+    40,
+    520,
+    54.999,
+    163
+   ]
+  },
+  {
+   "name": "veggklammer1",
+   "file": "veggklammer",
+   "label": "Rørklammer til vegg",
+   "color": "#b8bec3",
+   "material": "1018 steel",
+   "made": null,
+   "bought": true,
+   "designation": "Rørklammer 25-28 mm med gummi, M8 stendebolt og plugg",
+   "bounds": [
+    -240.5,
+    146.002,
+    1044.002,
+    -184.5,
+    222.5,
+    1075.998
+   ]
+  },
+  {
+   "name": "veggklammer2",
+   "file": "veggklammer",
+   "label": "Rørklammer til vegg",
+   "color": "#b8bec3",
+   "material": "1018 steel",
+   "made": null,
+   "bought": true,
+   "designation": "Rørklammer 25-28 mm med gummi, M8 stendebolt og plugg",
+   "bounds": [
+    184.5,
+    146.002,
+    1044.002,
+    240.5,
+    222.5,
+    1075.998
+   ]
+  }
+ ],
+ "params": {
+  "brakett_inn": {
+   "tykkelse": 20,
+   "hals": 35,
+   "stolpe_d": 25.4,
+   "px": -83.5,
+   "py": 87.7,
+   "r": 19.6,
+   "ytre_r": 15.299999999999999
+  },
+  "brakett_ut": {
+   "tykkelse": 20,
+   "hals": 35,
+   "stolpe_d": 25.4,
+   "px": 83.5,
+   "py": 87.7,
+   "r": 19.6,
+   "ytre_r": 15.299999999999999
+  },
+  "din25": {
+   "lengde": 48
+  },
+  "hylle": {
+   "bredde": 450,
+   "dybde": 350,
+   "px": 212.5,
+   "py": 162.5
+  },
+  "spiral": {
+   "diameter": 280,
+   "vindinger": 10.5,
+   "stigning": 24.4,
+   "ende": 130,
+   "r": 129,
+   "lav": 13.8,
+   "hoy": 270
+  },
+  "stolpe": {
+   "hoyde": 1200
+  },
+  "stolpeklemme": {
+   "innvendig_r": 13.2,
+   "lengde": 16
+  },
+  "veggklammer": {
+   "til_vegg": 60
+  }
+ },
+ "joints": [],
+ "build": {
+  "title": "Build it",
+  "about": "Vraket: ikke bygg denne. Beholdt som dokumentasjon.",
+  "before": [
+   {
+    "title": "Vraket: ikke bygg denne",
+    "note": "Vraket: ikke bygg denne. Beholdt som dokumentasjon.\nBraketten som holder UT-koblingen besto ikke styrketesten.\nKjølingen er beregnet, ikke målt, og matkontakt og trykk er ikke dokumentert."
+   },
+   {
+    "title": "Samle papirene for matkontakt",
+    "note": "Be butikkene om samsvarserklæring for matkontakt for spiraler, overganger, stusser, slange og pakninger.\nBe også om maks trykk og temperatur for spiralen og slangen.\nBruk ikke delene til sider før du har svaret."
+   },
+   {
+    "title": "Mål delene før du printer",
+    "note": "Mål halsen på DN25-overgangen, stolpen, og høyde, bredde og rørender på spiralene.\nButikken oppgir ikke alle målene som modellen bruker.\nStemmer de ikke, rett dem i modellen først."
+   }
+  ],
+  "making": [
+   {
+    "bodies": [
+     "brakett_inn",
+     "brakett_ut"
+    ],
+    "steps": [
+     {
+      "title": "3D-print delene",
+      "note": "2 ulike deler. Materialet står under Deler.",
+      "by": "print"
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "title": "Sett sammen de to nederste hyllene",
+    "note": "Følg anvisningen til hyllen. De to øverste hyllene venter.\nToppen av hyllene skal være 7,5 cm og 35,0 cm over gulvet.\nSkru på føttene til hyllen står støtt.",
+    "moves": [
+     {
+      "on": [
+       "stolpe1"
+      ]
+     },
+     {
+      "from": "-z",
+      "add": [
+       "stolpe2",
+       "stolpe3",
+       "stolpe4"
+      ],
+      "on": [
+       "hylle1"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "hylle1",
+       "hylle2"
+      ],
+      "on": [
+       "stolpe1"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett den første spiralen på plass",
+    "note": "Løft den ned mellom stolpene, med siderendene mot deg og den nederste til venstre.\nSkru fast tre avstandsbolter nedenfra, med en bred skive på hver side av trådene.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "spiral1"
+      ],
+      "on": [
+       "hylle2"
+      ]
+     },
+     {
+      "from": "-z",
+      "by": "screw",
+      "add": [
+       "avstand11",
+       "avstand12",
+       "avstand13"
+      ],
+      "on": [
+       "spiral1"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Tre på den tredje hyllen",
+    "note": "Toppen skal være 72,5 cm over gulvet.\nHyllen skal ikke hvile på spiralen.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "hylle3"
+      ],
+      "on": [
+       "stolpe1"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett den andre spiralen på plass",
+    "note": "Gjør som med den første, også her med den nederste siderenden til venstre.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "spiral2"
+      ],
+      "on": [
+       "hylle3"
+      ]
+     },
+     {
+      "from": "-z",
+      "by": "screw",
+      "add": [
+       "avstand21",
+       "avstand22",
+       "avstand23"
+      ],
+      "on": [
+       "spiral2"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Fest stativet til veggen",
+    "note": "Sett et rørklammer på hver bakre stolpe, med plugg og skrue som passer veggen.\nSjekk at det ikke går strøm eller vann der du borer.\nStativet er tungt øverst, så gjør dette før du går videre.",
+    "moves": [
+     {
+      "from": "+y",
+      "by": "screw",
+      "add": [
+       "veggklammer1",
+       "veggklammer2"
+      ],
+      "on": [
+       "stolpe3"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Tre på topphyllen",
+    "note": "Toppen skal være 118,0 cm over gulvet. Her ligger strømforsyningen tørt.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "hylle4"
+      ],
+      "on": [
+       "stolpe1"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru på vannkoblingene",
+    "note": "Bruk PTFE-tape på gjengene, og hold igjen på stussen med en nøkkel.\nSlangenippel midt på: øverste spiral til venstre, nederste til høyre.\nHurtigkobling øverst til høyre og nederst til venstre. De er ulike, så slangene ikke kan byttes om.",
+    "moves": [
+     {
+      "from": "+x",
+      "by": "screw",
+      "add": [
+       "vannstuss1"
+      ],
+      "on": [
+       "spiral1"
+      ]
+     },
+     {
+      "from": "-x",
+      "by": "screw",
+      "add": [
+       "vannstuss2"
+      ],
+      "on": [
+       "spiral2"
+      ]
+     },
+     {
+      "from": "+x",
+      "by": "screw",
+      "add": [
+       "hurtig_inn"
+      ],
+      "on": [
+       "spiral2"
+      ]
+     },
+     {
+      "from": "-x",
+      "by": "screw",
+      "add": [
+       "hurtig_ut"
+      ],
+      "on": [
+       "spiral1"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Fest brakettene på de fremre stolpene",
+    "note": "INN går nederst til venstre, UT øverst til høyre.\nTre to slangeklemmer gjennom sporene og rundt stolpen.\nBraketten for UT besto ikke styrketesten, så den må lages om før noen bygger.\nMidten av koblingene skal være ca. 40 cm og ca. 103 cm over gulvet. Stram bare lett nå.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "brakett_inn"
+      ],
+      "on": [
+       "stolpe1"
+      ]
+     },
+     {
+      "from": "-x",
+      "by": "screw",
+      "add": [
+       "stolpeklemme_inn1",
+       "stolpeklemme_inn2"
+      ],
+      "on": [
+       "brakett_inn"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "brakett_ut"
+      ],
+      "on": [
+       "stolpe2"
+      ]
+     },
+     {
+      "from": "+x",
+      "by": "screw",
+      "add": [
+       "stolpeklemme_ut1",
+       "stolpeklemme_ut2"
+      ],
+      "on": [
+       "brakett_ut"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Legg DN25-koblingene i brakettene",
+    "note": "Legg gummistripen rundt halsen og senk koblingen ned i sporet, med gjengen mot deg.\nSett U-bøylen rundt halsen og stram mutrene likt, til koblingen ikke kan vris for hånd.\nRett inn brakettene og stram dem mot stolpene.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "gummi_inn"
+      ],
+      "on": [
+       "brakett_inn"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "din_inn"
+      ],
+      "on": [
+       "brakett_inn"
+      ]
+     },
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "halsklemme_inn"
+      ],
+      "on": [
+       "din_inn"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "gummi_ut"
+      ],
+      "on": [
+       "brakett_ut"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "din_ut"
+      ],
+      "on": [
+       "brakett_ut"
+      ]
+     },
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "halsklemme_ut"
+      ],
+      "on": [
+       "din_ut"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Koble INN til den nederste spiralen",
+    "note": "Kutt slangen rett. Press en slangestuss inn i hver ende og stram slangeklemmene.\nLegg en ren pakning i hver skjøt og lukk Tri-Clamp-klemmene for hånd.\nSlangen skal ikke være vridd.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "pakning_s1lav"
+      ],
+      "on": [
+       "spiral1"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "stuss_s1lav"
+      ],
+      "on": [
+       "spiral1"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "klemme_s1lav"
+      ],
+      "on": [
+       "spiral1"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "press",
+      "add": [
+       "slange_inn"
+      ],
+      "on": [
+       "stuss_s1lav"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "skl_s1lav"
+      ],
+      "on": [
+       "slange_inn"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "stuss_inn"
+      ],
+      "on": [
+       "slange_inn"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "skl_inn"
+      ],
+      "on": [
+       "slange_inn"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "pakning_inn"
+      ],
+      "on": [
+       "din_inn"
+      ]
+     },
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "klemme_inn"
+      ],
+      "on": [
+       "din_inn"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Koble de to spiralene sammen",
+    "note": "Slangen går i en bue foran, fra toppen av den nederste spiralen til bunnen av den øverste.\nDen skal stige hele veien, uten knekk eller lommer, så alt renner tilbake ved tømming.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "pakning_s1hoy"
+      ],
+      "on": [
+       "spiral1"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "stuss_s1hoy"
+      ],
+      "on": [
+       "spiral1"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "klemme_s1hoy"
+      ],
+      "on": [
+       "spiral1"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "pakning_s2lav"
+      ],
+      "on": [
+       "spiral2"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "stuss_s2lav"
+      ],
+      "on": [
+       "spiral2"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "klemme_s2lav"
+      ],
+      "on": [
+       "spiral2"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "press",
+      "add": [
+       "slange_mellom"
+      ],
+      "on": [
+       "stuss_s1hoy"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "skl_s1hoy"
+      ],
+      "on": [
+       "slange_mellom"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "skl_s2lav"
+      ],
+      "on": [
+       "slange_mellom"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Koble den øverste spiralen til UT",
+    "note": "Gjør som ved INN, med ren pakning i hver skjøt.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "pakning_s2hoy"
+      ],
+      "on": [
+       "spiral2"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "stuss_s2hoy"
+      ],
+      "on": [
+       "spiral2"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "klemme_s2hoy"
+      ],
+      "on": [
+       "spiral2"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "press",
+      "add": [
+       "slange_ut"
+      ],
+      "on": [
+       "stuss_s2hoy"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "skl_s2hoy"
+      ],
+      "on": [
+       "slange_ut"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "stuss_ut"
+      ],
+      "on": [
+       "slange_ut"
+      ]
+     },
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "skl_ut"
+      ],
+      "on": [
+       "slange_ut"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "pakning_ut"
+      ],
+      "on": [
+       "din_ut"
+      ]
+     },
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "klemme_ut"
+      ],
+      "on": [
+       "din_ut"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Trykk inn termometeret og dryppbrettet",
+    "note": "Trykk termometeret inn i brakett UT forfra.\nStrips føleren mot stålhalsen på UT-koblingen, og dekk den med skumrør. Den skal aldri inn i sideren.\nTøm dryppbrettet i sluket etter bruk.",
+    "moves": [
+     {
+      "from": "-y",
+      "by": "snap",
+      "add": [
+       "termometer"
+      ],
+      "on": [
+       "brakett_ut"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "dryppbrett"
+      ],
+      "on": [
+       "hylle1"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Gjør klar kar, pumpe og slanger",
+    "note": "Sett pumpen på bunnen av karet og strømforsyningen på topphyllen.\nEn fast slange går rundt baksiden, mellom de to niplene midt på.\nPumpeslangen får koblingen til øverst til høyre. Returslangen får den til nederst til venstre.\nStram klemmene og tre på skumrør.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "kar"
+      ],
+      "on": [
+       "hylle1"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "pumpe"
+      ],
+      "on": [
+       "kar"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "lokk"
+      ],
+      "on": [
+       "kar"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "strom"
+      ],
+      "on": [
+       "hylle4"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Klikk på de to slangene",
+    "note": "Heng returslangen i jevnt fall til karet, med enden fri i luft over vannet.\nSett aldri kran eller tilbakeslagsventil i kretsen. Vannet skal kunne renne ut når pumpen stopper.",
+    "moves": [
+     {
+      "from": "+x",
+      "by": "snap",
+      "add": [
+       "hurtig_inn_slange"
+      ],
+      "on": [
+       "hurtig_inn"
+      ]
+     },
+     {
+      "from": "-x",
+      "by": "snap",
+      "add": [
+       "hurtig_ut_slange"
+      ],
+      "on": [
+       "hurtig_ut"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Test med rent vann",
+    "note": "Fyll karet, og sett støpselet i en kontakt med jordfeilvern.\nMål returen: minst 10 L på ett minutt. Se etter drypp i 15 minutter.\nKjør så vann gjennom sidersiden, først uten mottrykk. Gå aldri over det laveste trykket som er oppgitt for noen av delene.\nSlå av, og sjekk at vannet renner tilbake til karet.",
+    "show": [
+     "pumpe",
+     "hurtig_inn",
+     "hurtig_ut",
+     "din_inn",
+     "din_ut"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Slå av pumpen før varm vask",
+    "note": "Vent til returslangen har sluttet å renne, og trekk ut støpselet.\nKlikk så av begge slangene, så isvannsrørene står åpne under hele vasken. Innestengt vann kan bygge trykk når det blir varmt.",
+    "show": [
+     "hurtig_inn",
+     "hurtig_ut",
+     "strom"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Vask på høyst 60 °C",
+    "note": "Bruk briller og hansker. Rørene blir så varme at du kan brenne deg.\nSkyll, sirkuler lut, skyll, sirkuler syre og skyll igjen.\nBland aldri lut og syre, og bruk aldri klor.\nTøm til slutt ut gjennom INN.",
+    "show": [
+     "din_inn",
+     "din_ut"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Kjør den første prøven",
+    "note": "Fyll karet med is og vann, og start pumpen.\nKjør vann på 5 °C med 200-300 L/t og mål temperaturen ut. 1-2 °C er beregnet, ikke målt.\nFå noen kvalifiserte til å kontrollere anlegget før det brukes til sider.",
+    "show": [
+     "termometer",
+     "kar"
+    ],
+    "moves": []
+   }
+  ],
+  "buy": [
+   {
+    "name": "ASA-filament, hvitt",
+    "note": "Til de to brakettene. Printet plast skal aldri berøre sideren."
+   },
+   {
+    "name": "Vannslange 13 mm, for drikkevann",
+    "note": "Ca. 5 m: tur, retur og et stykke mellom spiralene. Mål opp før du kutter."
+   },
+   {
+    "count": 5,
+    "name": "Slangeklemmer 16-27 mm til isvannet, rustfrie",
+    "note": "En på hver slangeende, også på pumpen."
+   },
+   {
+    "name": "PTFE-tape for vanngjenger",
+    "note": "Bare til isvannet. Aldri på noe sideren går gjennom."
+   },
+   {
+    "name": "Skumrør til isolasjon, 22 mm",
+    "note": "Til isvannsslangene, mot kondens."
+   },
+   {
+    "count": 10,
+    "name": "Strips"
+   },
+   {
+    "name": "Løs is",
+    "note": "Beregnet ca. 14 kg per driftstime ved 300 L/t, i tillegg til varmen fra rommet. Lag litt ekstra."
+   },
+   {
+    "name": "Lut og syre godkjent for næringsmiddelutstyr",
+    "note": "Uten klor. Følg etiketten."
+   }
+  ],
+  "tools": [
+   {
+    "name": "Målebånd og skyvelære"
+   },
+   {
+    "name": "Flat skrutrekker til slangeklemmer"
+   },
+   {
+    "name": "3 mm unbrakonøkkel"
+   },
+   {
+    "name": "Skiftenøkkel til 32 mm"
+   },
+   {
+    "name": "Slangekutter eller skarp kniv"
+   },
+   {
+    "name": "Kroknøkkel til DN25 rundmutter"
+   },
+   {
+    "name": "Drill og bor som passer veggpluggen"
+   }
+  ]
+ },
+ "try": {
+  "title": "Try it",
+  "about": "",
+  "result": "illustrated",
+  "camera": {
+   "from": [
+    10,
+    12
+   ],
+   "at": [
+    230,
+    -120,
+    560
+   ],
+   "span": 2300
+  },
+  "dark": false,
+  "let": {},
+  "lights": {},
+  "taps": {},
+  "joints": {},
+  "design": {},
+  "floor": 0,
+  "electronics": null,
+  "props": {
+   "tilslange": {
+    "shapes": [
+     {
+      "tube": [
+       [
+        "(-155.17)/2+(-102.8)/2 + 0",
+        "(-280.4) + 0",
+        "(372.61)/2+(424.99)/2 + 0"
+       ],
+       [
+        "(-155.17)/2+(-102.8)/2 + 0",
+        "(-280.4) - 70",
+        "(372.61)/2+(424.99)/2 - 4"
+       ],
+       [
+        "(-155.17)/2+(-102.8)/2 - 50",
+        "(-280.4) - 130",
+        "(372.61)/2+(424.99)/2 - 70"
+       ],
+       [
+        -270,
+        -430,
+        36
+       ],
+       [
+        -420,
+        -330,
+        26
+       ],
+       [
+        -640,
+        -120,
+        26
+       ],
+       [
+        -1000,
+        80,
+        26
+       ]
+      ],
+      "d": 30,
+      "color": "#e9f1ee",
+      "finish": "glass"
+     }
+    ]
+   },
+   "fraslange": {
+    "shapes": [
+     {
+      "tube": [
+       [
+        "(102.83)/2+(155.2)/2 + 0",
+        "(-280.4) + 0",
+        "(1003.81)/2+(1056.19)/2 + 0"
+       ],
+       [
+        "(102.83)/2+(155.2)/2 + 0",
+        "(-280.4) - 70",
+        "(1003.81)/2+(1056.19)/2 + 0"
+       ],
+       [
+        "(102.83)/2+(155.2)/2 + 35",
+        "(-280.4) - 150",
+        "(1003.81)/2+(1056.19)/2 - 40"
+       ],
+       [
+        205,
+        -490,
+        700
+       ],
+       [
+        230,
+        -520,
+        560
+       ],
+       [
+        230,
+        -520,
+        400
+       ]
+      ],
+      "d": 30,
+      "color": "#e9f1ee",
+      "finish": "glass"
+     }
+    ]
+   },
+   "vann_inn": {
+    "shapes": [
+     {
+      "tube": [
+       [
+        500,
+        15,
+        150
+       ],
+       [
+        470,
+        30,
+        450
+       ],
+       [
+        430,
+        60,
+        760
+       ],
+       [
+        340,
+        60,
+        1010
+       ],
+       [
+        300,
+        20,
+        1036
+       ],
+       [
+        236,
+        -5,
+        1035
+       ]
+      ],
+      "d": 19,
+      "color": "#dfeef2",
+      "finish": "glass"
+     }
+    ]
+   },
+   "vann_mellom": {
+    "shapes": [
+     {
+      "tube": [
+       [
+        -198,
+        -5,
+        779
+       ],
+       [
+        -275,
+        10,
+        775
+       ],
+       [
+        -270,
+        215,
+        745
+       ],
+       [
+        0,
+        235,
+        715
+       ],
+       [
+        270,
+        215,
+        675
+       ],
+       [
+        275,
+        10,
+        661
+       ],
+       [
+        198,
+        -5,
+        660
+       ]
+      ],
+      "d": 19,
+      "color": "#dfeef2",
+      "finish": "glass"
+     }
+    ]
+   },
+   "vann_retur": {
+    "shapes": [
+     {
+      "tube": [
+       [
+        -232,
+        -5,
+        404
+       ],
+       [
+        -290,
+        10,
+        402
+       ],
+       [
+        -280,
+        215,
+        398
+       ],
+       [
+        0,
+        240,
+        392
+       ],
+       [
+        270,
+        240,
+        386
+       ],
+       [
+        330,
+        170,
+        384
+       ],
+       [
+        362,
+        70,
+        380
+       ],
+       [
+        372,
+        50,
+        345
+       ]
+      ],
+      "d": 19,
+      "color": "#dfeef2",
+      "finish": "glass"
+     }
+    ]
+   },
+   "kaldt": {
+    "shapes": [
+     {
+      "tube": [
+       [
+        500,
+        15,
+        150
+       ],
+       [
+        470,
+        30,
+        450
+       ],
+       [
+        430,
+        60,
+        760
+       ],
+       [
+        340,
+        60,
+        1010
+       ],
+       [
+        300,
+        20,
+        1036
+       ],
+       [
+        236,
+        -5,
+        1035
+       ]
+      ],
+      "d": 12,
+      "color": "#5fb4cf",
+      "finish": "gloss",
+      "flow": 420
+     },
+     {
+      "tube": [
+       [
+        198,
+        -5,
+        660
+       ],
+       [
+        275,
+        10,
+        661
+       ],
+       [
+        270,
+        215,
+        675
+       ],
+       [
+        0,
+        235,
+        715
+       ],
+       [
+        -270,
+        215,
+        745
+       ],
+       [
+        -275,
+        10,
+        775
+       ],
+       [
+        -198,
+        -5,
+        779
+       ]
+      ],
+      "d": 12,
+      "color": "#5fb4cf",
+      "finish": "gloss",
+      "flow": 420
+     },
+     {
+      "tube": [
+       [
+        -232,
+        -5,
+        404
+       ],
+       [
+        -290,
+        10,
+        402
+       ],
+       [
+        -280,
+        215,
+        398
+       ],
+       [
+        0,
+        240,
+        392
+       ],
+       [
+        270,
+        240,
+        386
+       ],
+       [
+        330,
+        170,
+        384
+       ],
+       [
+        362,
+        70,
+        380
+       ],
+       [
+        372,
+        50,
+        345
+       ]
+      ],
+      "d": 12,
+      "color": "#7cc3d6",
+      "finish": "gloss",
+      "flow": 420
+     }
+    ]
+   },
+   "is": {
+    "shapes": [
+     {
+      "box": [
+       546,
+       326,
+       6
+      ],
+      "at": [
+       610,
+       15,
+       318
+      ],
+      "color": "#a9d5e2",
+      "finish": "gloss"
+     },
+     {
+      "box": [
+       47.50539782265635,
+       36.789500874443384,
+       26.93121133951426
+      ],
+      "at": [
+       492,
+       -84,
+       332
+      ],
+      "turn": [
+       -7,
+       23,
+       7
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       44.6403834425948,
+       37.10796152713664,
+       27.48656609404142
+      ],
+      "at": [
+       486,
+       24,
+       327
+      ],
+      "turn": [
+       -24,
+       16,
+       33
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       45.43639897518885,
+       45.28556084343634,
+       36.24652592430205
+      ],
+      "at": [
+       749,
+       -62,
+       343
+      ],
+      "turn": [
+       -2,
+       -20,
+       77
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       43.97296497424665,
+       38.45179996285276,
+       29.919966334483377
+      ],
+      "at": [
+       539,
+       -13,
+       345
+      ],
+      "turn": [
+       10,
+       -6,
+       0
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       59.17561375709096,
+       49.26479358802543,
+       33.11721325465852
+      ],
+      "at": [
+       799,
+       33,
+       332
+      ],
+      "turn": [
+       13,
+       -7,
+       55
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       44.231723513470705,
+       48.35303527696648,
+       27.13505644089362
+      ],
+      "at": [
+       590,
+       -52,
+       333
+      ],
+      "turn": [
+       -8,
+       8,
+       68
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       41.48150622796038,
+       46.12801859915497,
+       26.930138571404854
+      ],
+      "at": [
+       680,
+       65,
+       344
+      ],
+      "turn": [
+       15,
+       15,
+       56
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       55.9266243437711,
+       39.77204025849535,
+       33.81940577016749
+      ],
+      "at": [
+       511,
+       -21,
+       344
+      ],
+      "turn": [
+       -19,
+       -22,
+       90
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       52.77036980308873,
+       38.273509056855865,
+       30.634937935204285
+      ],
+      "at": [
+       489,
+       81,
+       326
+      ],
+      "turn": [
+       4,
+       -24,
+       5
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       61.147392980111405,
+       39.14235026559087,
+       35.45298514841606
+      ],
+      "at": [
+       547,
+       -89,
+       330
+      ],
+      "turn": [
+       -5,
+       -7,
+       41
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       47.85026434565302,
+       50.97955061235366,
+       34.687146600489406
+      ],
+      "at": [
+       825,
+       84,
+       342
+      ],
+      "turn": [
+       -7,
+       14,
+       24
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       44.001136967236036,
+       44.77857399964813,
+       28.224665229307867
+      ],
+      "at": [
+       792,
+       -37,
+       336
+      ],
+      "turn": [
+       -2,
+       -23,
+       58
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       46.705382406208265,
+       39.22601625536534,
+       27.359430984784474
+      ],
+      "at": [
+       462,
+       86,
+       346
+      ],
+      "turn": [
+       2,
+       -12,
+       14
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       42.04808651129034,
+       46.1828881164725,
+       28.09496748813424
+      ],
+      "at": [
+       412,
+       -96,
+       323
+      ],
+      "turn": [
+       6,
+       12,
+       31
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       58.03641078398971,
+       39.27233347243263,
+       39.95668056406451
+      ],
+      "at": [
+       531,
+       -101,
+       338
+      ],
+      "turn": [
+       -13,
+       5,
+       25
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       38.88486043555644,
+       41.5819773076701,
+       29.480203636468197
+      ],
+      "at": [
+       495,
+       -7,
+       343
+      ],
+      "turn": [
+       -12,
+       6,
+       24
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       43.817338977875195,
+       37.74517887757481,
+       29.240533156990153
+      ],
+      "at": [
+       399,
+       -46,
+       343
+      ],
+      "turn": [
+       -16,
+       -5,
+       6
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       40.80454420874787,
+       44.25476210753111,
+       39.478573043743744
+      ],
+      "at": [
+       790,
+       -31,
+       338
+      ],
+      "turn": [
+       25,
+       20,
+       5
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       43.06211106716294,
+       49.72851209567105,
+       38.59666597260494
+      ],
+      "at": [
+       610,
+       -87,
+       344
+      ],
+      "turn": [
+       -4,
+       -7,
+       84
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       45.560891654758365,
+       41.559804838183744,
+       29.013332032905897
+      ],
+      "at": [
+       599,
+       115,
+       341
+      ],
+      "turn": [
+       -8,
+       -4,
+       50
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       61.306118657603434,
+       51.31192871407791,
+       35.356926356834215
+      ],
+      "at": [
+       820,
+       -91,
+       323
+      ],
+      "turn": [
+       14,
+       -17,
+       34
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       42.01437473675956,
+       45.43341622026542,
+       33.96888310172085
+      ],
+      "at": [
+       689,
+       -95,
+       340
+      ],
+      "turn": [
+       -1,
+       -12,
+       0
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       52.6402161496443,
+       38.63210296694949,
+       31.540964270667825
+      ],
+      "at": [
+       481,
+       -71,
+       340
+      ],
+      "turn": [
+       -1,
+       -11,
+       70
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       41.88563549604686,
+       44.949002816912355,
+       37.458008605871356
+      ],
+      "at": [
+       409,
+       128,
+       335
+      ],
+      "turn": [
+       25,
+       5,
+       67
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       54.69024740358952,
+       36.032496517888916,
+       33.85128782768605
+      ],
+      "at": [
+       585,
+       -90,
+       328
+      ],
+      "turn": [
+       24,
+       -17,
+       5
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       50.551671011156266,
+       34.189922834522214,
+       37.727645478075566
+      ],
+      "at": [
+       550,
+       82,
+       342
+      ],
+      "turn": [
+       -20,
+       9,
+       58
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       45.46806497370552,
+       38.20661069197066,
+       32.81312800926451
+      ],
+      "at": [
+       558,
+       87,
+       345
+      ],
+      "turn": [
+       -19,
+       -21,
+       14
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       46.78117850645923,
+       51.9925409690377,
+       31.822499319984132
+      ],
+      "at": [
+       802,
+       90,
+       339
+      ],
+      "turn": [
+       3,
+       -21,
+       80
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       45.25533120568092,
+       49.05595554870514,
+       31.91450224559318
+      ],
+      "at": [
+       786,
+       -61,
+       341
+      ],
+      "turn": [
+       -15,
+       -2,
+       20
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       49.86212549087192,
+       40.09452836703508,
+       33.586082440857936
+      ],
+      "at": [
+       465,
+       -73,
+       344
+      ],
+      "turn": [
+       20,
+       -15,
+       0
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       40.66012826320649,
+       48.151964104775786,
+       34.413949718918595
+      ],
+      "at": [
+       680,
+       -80,
+       335
+      ],
+      "turn": [
+       8,
+       -10,
+       52
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       56.40007832892179,
+       51.7444856431416,
+       34.77380780893337
+      ],
+      "at": [
+       771,
+       -21,
+       338
+      ],
+      "turn": [
+       14,
+       -5,
+       69
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       59.87379513412817,
+       39.501707292059535,
+       38.14536523143392
+      ],
+      "at": [
+       800,
+       7,
+       341
+      ],
+      "turn": [
+       14,
+       14,
+       56
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     },
+     {
+      "box": [
+       52.33011460820071,
+       51.746127530318205,
+       30.760615794849144
+      ],
+      "at": [
+       563,
+       -47,
+       332
+      ],
+      "turn": [
+       13,
+       -16,
+       86
+      ],
+      "color": "#e6f6fa",
+      "finish": "glass"
+     }
+    ]
+   },
+   "sider_inn": {
+    "opacity": 0,
+    "shapes": [
+     {
+      "tube": [
+       [
+        -1000,
+        80,
+        26
+       ],
+       [
+        -640,
+        -120,
+        26
+       ],
+       [
+        -420,
+        -330,
+        26
+       ],
+       [
+        -270,
+        -430,
+        36
+       ],
+       [
+        "(-155.17)/2+(-102.8)/2 - 50",
+        "(-280.4) - 130",
+        "(372.61)/2+(424.99)/2 - 70"
+       ],
+       [
+        "(-155.17)/2+(-102.8)/2 + 0",
+        "(-280.4) - 70",
+        "(372.61)/2+(424.99)/2 - 4"
+       ],
+       [
+        "(-155.17)/2+(-102.8)/2 + 0",
+        "(-280.4) + 0",
+        "(372.61)/2+(424.99)/2 + 0"
+       ]
+      ],
+      "d": 17,
+      "color": "#d99a2b",
+      "finish": "gloss",
+      "flow": 420
+     }
+    ]
+   },
+   "sider_ut": {
+    "opacity": 0,
+    "shapes": [
+     {
+      "tube": [
+       [
+        "(102.83)/2+(155.2)/2 + 0",
+        "(-280.4) + 0",
+        "(1003.81)/2+(1056.19)/2 + 0"
+       ],
+       [
+        "(102.83)/2+(155.2)/2 + 0",
+        "(-280.4) - 70",
+        "(1003.81)/2+(1056.19)/2 + 0"
+       ],
+       [
+        "(102.83)/2+(155.2)/2 + 35",
+        "(-280.4) - 150",
+        "(1003.81)/2+(1056.19)/2 - 40"
+       ],
+       [
+        205,
+        -490,
+        700
+       ],
+       [
+        230,
+        -520,
+        560
+       ],
+       [
+        230,
+        -520,
+        400
+       ]
+      ],
+      "d": 17,
+      "color": "#e8b64a",
+      "finish": "gloss",
+      "flow": 420
+     }
+    ]
+   },
+   "straale": {
+    "opacity": 0,
+    "shapes": [
+     {
+      "tube": [
+       [
+        230,
+        -520,
+        400
+       ],
+       [
+        230,
+        -520,
+        208
+       ],
+       [
+        230,
+        -520,
+        16
+       ]
+      ],
+      "d": 12,
+      "color": "#e0a02c",
+      "finish": "gloss",
+      "flow": 900
+     }
+    ]
+   }
+  },
+  "sliders": [],
+  "scenes": [
+   {
+    "title": "Kjøl sideren",
+    "let": {},
+    "lights": {},
+    "taps": {},
+    "joints": {},
+    "electronics": null,
+    "props": {
+     "ballong": {
+      "at": [
+       230,
+       -520,
+       1
+      ],
+      "shapes": [
+       {
+        "lathe": [
+         [
+          0,
+          0
+         ],
+         [
+          84,
+          0
+         ],
+         [
+          90,
+          8
+         ],
+         [
+          90,
+          215
+         ],
+         [
+          72,
+          262
+         ],
+         [
+          34,
+          290
+         ],
+         [
+          30,
+          330
+         ],
+         [
+          34,
+          332
+         ]
+        ],
+        "color": "#dfeadf",
+        "finish": "glass"
+       }
+      ]
+     },
+     "sider": {
+      "on": "ballong",
+      "at": [
+       0,
+       0,
+       7
+      ],
+      "scale": [
+       1,
+       1,
+       0.02
+      ],
+      "shapes": [
+       {
+        "cylinder": [
+         170,
+         205
+        ],
+        "at": [
+         0,
+         0,
+         102.5
+        ],
+        "color": "#e0a02c",
+        "finish": "gloss"
+       }
+      ]
+     },
+     "dugg": {
+      "on": "ballong",
+      "at": [
+       0,
+       0,
+       8
+      ],
+      "opacity": 0,
+      "shapes": [
+       {
+        "cylinder": [
+         181,
+         205
+        ],
+        "at": [
+         0,
+         0,
+         102
+        ],
+        "color": "#ffffff",
+        "finish": "frosted"
+       }
+      ]
+     },
+     "fulle": {
+      "shapes": [
+       {
+        "lathe": [
+         [
+          0,
+          0
+         ],
+         [
+          84,
+          0
+         ],
+         [
+          90,
+          8
+         ],
+         [
+          90,
+          215
+         ],
+         [
+          72,
+          262
+         ],
+         [
+          34,
+          290
+         ],
+         [
+          30,
+          330
+         ],
+         [
+          34,
+          332
+         ]
+        ],
+        "color": "#dfeadf",
+        "finish": "glass"
+       },
+       {
+        "cylinder": [
+         170,
+         205
+        ],
+        "at": [
+         0,
+         0,
+         109
+        ],
+        "color": "#e0a02c",
+        "finish": "gloss"
+       },
+       {
+        "cylinder": [
+         58,
+         22
+        ],
+        "at": [
+         0,
+         0,
+         338
+        ],
+        "color": "#b88b5a"
+       }
+      ]
+     }
+    },
+    "sliders": [],
+    "steps": [
+     {
+      "t": 0.5,
+      "button": "Slipp på sider",
+      "for": 0.5,
+      "change": "sider_inn",
+      "opacity": 1
+     },
+     {
+      "t": 1.8,
+      "for": 0.5,
+      "change": "sider_ut",
+      "opacity": 1
+     },
+     {
+      "t": 2.4,
+      "for": 0.3,
+      "change": "straale",
+      "opacity": 1
+     },
+     {
+      "t": 2.5,
+      "for": 6,
+      "change": "sider",
+      "scale": [
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "t": 4.8,
+      "for": 3.5,
+      "change": "dugg",
+      "opacity": 0.25
+     },
+     {
+      "t": 8.5,
+      "for": 0.3,
+      "change": "straale",
+      "opacity": 0
+     },
+     {
+      "t": 8.6,
+      "for": 0.4,
+      "change": "sider_ut",
+      "opacity": 0
+     },
+     {
+      "t": 8.6,
+      "for": 0.4,
+      "change": "sider_inn",
+      "opacity": 0
+     },
+     {
+      "t": 10,
+      "button": "Se på isen",
+      "for": 3.2,
+      "carry": "lokk",
+      "bodies": [
+       "lokk"
+      ],
+      "to": [
+       640,
+       520,
+       2
+      ],
+      "lift": 120
+     }
+    ]
+   },
+   {
+    "title": "Vask varmt",
+    "let": {},
+    "lights": {},
+    "taps": {},
+    "joints": {},
+    "electronics": null,
+    "props": {
+     "botte": {
+      "at": [
+       230,
+       -520,
+       1
+      ],
+      "shapes": [
+       {
+        "lathe": [
+         [
+          0,
+          0
+         ],
+         [
+          105,
+          0
+         ],
+         [
+          112,
+          8
+         ],
+         [
+          135,
+          250
+         ],
+         [
+          142,
+          252
+         ]
+        ],
+        "color": "#cfd4d8",
+        "finish": "metal"
+       }
+      ]
+     },
+     "tomt": {
+      "opacity": 0,
+      "shapes": [
+       {
+        "tube": [
+         [
+          -232,
+          -5,
+          404
+         ],
+         [
+          -290,
+          10,
+          402
+         ],
+         [
+          -280,
+          215,
+          398
+         ],
+         [
+          0,
+          240,
+          392
+         ],
+         [
+          270,
+          240,
+          386
+         ],
+         [
+          330,
+          170,
+          384
+         ],
+         [
+          362,
+          70,
+          380
+         ],
+         [
+          372,
+          50,
+          345
+         ]
+        ],
+        "d": 10,
+        "color": "#7cc3d6",
+        "finish": "gloss",
+        "flow": 600
+       }
+      ]
+     },
+     "vask_inn": {
+      "opacity": 0,
+      "shapes": [
+       {
+        "tube": [
+         [
+          -1000,
+          80,
+          26
+         ],
+         [
+          -640,
+          -120,
+          26
+         ],
+         [
+          -420,
+          -330,
+          26
+         ],
+         [
+          -270,
+          -430,
+          36
+         ],
+         [
+          "(-155.17)/2+(-102.8)/2 - 50",
+          "(-280.4) - 130",
+          "(372.61)/2+(424.99)/2 - 70"
+         ],
+         [
+          "(-155.17)/2+(-102.8)/2 + 0",
+          "(-280.4) - 70",
+          "(372.61)/2+(424.99)/2 - 4"
+         ],
+         [
+          "(-155.17)/2+(-102.8)/2 + 0",
+          "(-280.4) + 0",
+          "(372.61)/2+(424.99)/2 + 0"
+         ]
+        ],
+        "d": 17,
+        "color": "#d8553a",
+        "finish": "gloss",
+        "flow": 420
+       }
+      ]
+     },
+     "vask_ut": {
+      "opacity": 0,
+      "shapes": [
+       {
+        "tube": [
+         [
+          "(102.83)/2+(155.2)/2 + 0",
+          "(-280.4) + 0",
+          "(1003.81)/2+(1056.19)/2 + 0"
+         ],
+         [
+          "(102.83)/2+(155.2)/2 + 0",
+          "(-280.4) - 70",
+          "(1003.81)/2+(1056.19)/2 + 0"
+         ],
+         [
+          "(102.83)/2+(155.2)/2 + 35",
+          "(-280.4) - 150",
+          "(1003.81)/2+(1056.19)/2 - 40"
+         ],
+         [
+          205,
+          -490,
+          700
+         ],
+         [
+          230,
+          -520,
+          560
+         ],
+         [
+          230,
+          -520,
+          400
+         ]
+        ],
+        "d": 17,
+        "color": "#d8553a",
+        "finish": "gloss",
+        "flow": 420
+       }
+      ]
+     },
+     "vaskestraale": {
+      "opacity": 0,
+      "shapes": [
+       {
+        "tube": [
+         [
+          230,
+          -520,
+          400
+         ],
+         [
+          230,
+          -520,
+          208
+         ],
+         [
+          230,
+          -520,
+          16
+         ]
+        ],
+        "d": 12,
+        "color": "#d8553a",
+        "finish": "gloss",
+        "flow": 900
+       }
+      ]
+     }
+    },
+    "sliders": [],
+    "steps": [
+     {
+      "t": 0.5,
+      "button": "Slå av pumpen",
+      "for": 0.4,
+      "change": "tomt",
+      "opacity": 1
+     },
+     {
+      "t": 2,
+      "for": 2.5,
+      "change": "kaldt",
+      "opacity": 0
+     },
+     {
+      "t": 4.5,
+      "for": 0.4,
+      "change": "tomt",
+      "opacity": 0
+     },
+     {
+      "t": 5.5,
+      "button": "Kjør vask på 60 °C",
+      "for": 0.5,
+      "change": "vask_inn",
+      "opacity": 1
+     },
+     {
+      "t": 6.8,
+      "for": 0.5,
+      "change": "vask_ut",
+      "opacity": 1
+     },
+     {
+      "t": 7.4,
+      "for": 0.3,
+      "change": "vaskestraale",
+      "opacity": 1
+     },
+     {
+      "t": 12.5,
+      "for": 0.3,
+      "change": "vask_inn",
+      "opacity": 0
+     },
+     {
+      "t": 12.9,
+      "for": 0.3,
+      "change": "vask_ut",
+      "opacity": 0
+     },
+     {
+      "t": 13.1,
+      "for": 0.3,
+      "change": "vaskestraale",
+      "opacity": 0
+     }
+    ]
+   }
+  ],
+  "omitted": [
+   "fysikk (fall og kontakt)"
+  ]
+ }
+}

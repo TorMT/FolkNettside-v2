@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Siderkjøler – prosjekt</title>
+<meta name="description" content="Kjøler i linje for sider: 200–300 L/t fra 5 til 1–2 °C, bygget av nettkjøpte deler. Beregninger, deleliste, vask og 3D-modell.">
+<style>
+  :root {
+    --bg: #f4f6f9; --card: #ffffff; --ink: #1a202c; --muted: #5a6574; --line: #d6dbe2; --soft: #e9eef4;
+    --primary: #004f9f; --warn-bg: #fff4e0; --warn-line: #e3a23b; --warn-ink: #6b4300;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f151c; --card: #18212b; --ink: #e5eaf0; --muted: #9aa7b5; --line: #2a3643; --soft: #1f2a36;
+      --primary: #6aa8ea; --warn-bg: #2b2112; --warn-line: #a8782c; --warn-ink: #f2d29b; color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  a { color: var(--primary) }
+  .wrap { max-width: 1000px; margin: 0 auto; padding-block: 20px 64px }
+  .top { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; flex-wrap: wrap }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.2; margin: 22px 0 8px; color: var(--primary) }
+  h2 { font-size: 1.4rem; margin: 40px 0 10px; color: var(--primary) }
+  h3 { font-size: 1.05rem; margin: 22px 0 6px }
+  .lead { font-size: 1.08rem; color: var(--muted); max-width: 70ch }
+  .warn { background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-ink); border-radius: 8px; padding: 10px 14px; font-size: .95rem }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 18px 0 }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px }
+  .kpi b { display: block; font-size: 1.3rem; color: var(--primary); font-variant-numeric: tabular-nums }
+  .kpi span { font-size: .82rem; color: var(--muted) }
+  nav.sections { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); overflow-x: auto }
+  nav.sections ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 8px 0; white-space: nowrap }
+  nav.sections a { display: block; padding: 6px 12px; border-radius: 999px; text-decoration: none; color: var(--muted); font-size: .92rem }
+  nav.sections a:hover, nav.sections a:focus-visible { color: var(--ink); background: var(--soft) }
+  [id] { scroll-margin-top: 60px }
+  .table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top }
+  th { background: var(--soft); font-weight: 600 }
+  tr:last-child td { border-bottom: 0 }
+  .eq { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 8px 0;
+        font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: .92rem; overflow-x: auto; white-space: nowrap }
+  figure { margin: 16px 0 }
+  figure img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #f4f6f9 }
+  figcaption { font-size: .88rem; color: var(--muted); margin-top: 6px }
+  .build { display: block; width: 100%; height: min(900px, 130vh); border: 1px solid var(--line); border-radius: 12px; background: var(--bg) }
+  @media (min-width: 900px) { .build { height: 720px } }
+  .ass { color: var(--muted); font-style: italic }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
+  .calc { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px }
+  .calc label { display: block; font-size: .92rem; margin: 10px 0 2px }
+  .calc input { width: 100%; accent-color: var(--primary); min-height: 32px }
+  .calc output { font-variant-numeric: tabular-nums; font-weight: 600 }
+  .calc .kpis { margin-bottom: 0 }
+  .scrap { border: 1px solid #b42318; border-left-width: 6px; border-radius: 10px; padding: 14px 18px; background: color-mix(in srgb, #b42318 9%, var(--card)); margin: 18px 0 }
+  .scrap h2 { margin: 0 0 6px; color: var(--ink); display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+  .scrap h2 b { background: #b42318; color: #fff; border-radius: 999px; padding: 3px 12px; font-size: .95rem; text-transform: uppercase; letter-spacing: .05em }
+  .scrap p { margin: 8px 0 0 }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="../../../#/projects/siderkjoler">← Til prosjektkortet</a><span>Prosjekter · Siderkjøler · sist oppdatert 24.12.2026</span></div>
+
+  <h1>Siderkjøler: kjøling i linje før tapping</h1>
+  <section class="scrap" id="vraket" aria-labelledby="vraket-t">
+    <h2 id="vraket-t"><b>Vraket</b> Hvorfor prosjektet er vraket</h2>
+    <p>Kjøleren kan bygges for ca. 9 000–10 000 kr, men det lønner seg ikke. Sideren holder allerede 5 °C før tapping, og det er enklere å kjøle den de siste gradene i tanken.</p>
+    <p>Å kjøle 1000 L fra 5 til 1,5 °C krever ca. 4 kWh. Fordelt på et døgn i tanken er det bare ca. 170 W, pluss varmen som lekker inn. I linje må den samme varmen fjernes mens sideren renner forbi, og da trengs ca. 1,3 kW.</p>
+    <p>Løsningen med is krever ca. 46 kg is per 1000 L. En billig fryseboks bruker rundt fem døgn på å fryse det. I tillegg kommer to spiraler som må vaskes hver gang, og manglende dokumentasjon på matkontakt og trykk.</p>
+    <p>Risikoen veier også tungt. Kjøleren ville stått rett før karbonering og tapping, uten noe senere trinn som kan stoppe smitte. Blir spiralene ikke rene, kan bakterier eller gjær følge med i alle flaskene, gi bismak eller få sideren til å gjære videre så trykket stiger. Bygger vi selv, må vi også selv dokumentere matkontakt, trykk og vask. Det ansvaret er ikke verdt det for å spare noen tusen kroner.</p>
+    <p>Anbefalingen er å senke temperaturen i tanken eller kjølerommet til 1–2 °C. Går ikke det, er en kjøleplate i tanken med en liten glykolkjøler et bedre kjøp, anslått til ca. 15 000 kr. Prosjektet kan tas opp igjen hvis sideren ikke kan kjøles i tanken.</p>
+  </section>
+  <p class="lead">Ideen var en åpen, enkel kjøler i linje som tar 200–300 L stille sider i timen fra 5 °C til 1–2 °C, rett før karbonering og tapping. Den som bruker den, møter bare to DN25 meierikoblinger (DIN 11851): én inn og én ut. Siden er beholdt som dokumentasjon.</p>
+  <p class="warn"><strong>Modellert og beregnet, ikke bygget eller testet.</strong> Få noen kvalifiserte til å kontrollere designet før det tas i bruk, særlig trykk, elektrisk sikkerhet og matkontakt. Spiralene selges som vørterkjølere, og butikken oppgir ikke maks trykk.</p>
+
+  <div class="kpis" aria-label="Nøkkeltall">
+    <div class="kpi"><b>1,3 °C</b><span>ut ved 300 L/t og 5 °C inn (beregnet)</span></div>
+    <div class="kpi"><b>1,3 kW</b><span>varme som må fjernes da</span></div>
+    <div class="kpi"><b>0,16 bar</b><span>trykkfall for sideren i rett rør (beregnet)</span></div>
+    <div class="kpi"><b>ca. 2,1 L</b><span>sider i kjøleren</span></div>
+  </div>
+
+  <nav class="sections" aria-label="Seksjoner"><ul>
+    <li><a href="#vraket">Vraket</a></li><li><a href="#sammenligning">Bygge eller kjøpe</a></li><li><a href="#risiko">Risiko og ansvar</a></li><li><a href="#bygg">Bygg og prøv</a></li><li><a href="#virkemate">Virkemåte</a></li><li><a href="#kalkulator">Kalkulator</a></li>
+    <li><a href="#beregninger">Beregninger</a></li><li><a href="#kulde">Kuldekilde</a></li><li><a href="#pris">Deler og pris</a></li>
+    <li><a href="#vask">Vask</a></li><li><a href="#apent">Åpne valg</a></li>
+  </ul></nav>
+
+  <section id="sammenligning">
+    <h2>Bygge eller kjøpe</h2>
+    <p>Priser hentet 24.12.2026, med antatt kurs 11,5 kr/€. Summene er anslag uten frakt, og import-mva kan komme i tillegg.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Løsning</th><th>Ca. pris</th><th>Vurdering</th></tr></thead><tbody>
+      <tr><td><strong>Senke temperaturen i tanken eller kjølerommet</strong></td><td>0 kr hvis dagens kjøling klarer det</td><td>Best. Ingen ekstra deler å vaske.</td></tr>
+      <tr><td>Kjøleplate i tanken (<a href="https://www.polsinelli.it/en/refrigeration-kit-for-500-l-flat-bottom-stainless-steel-tank-P3961.htm">ca. 400 € for 1000 L</a>) og liten glykolkjøler (<a href="https://brewshop.no/butikk/merker/lindr">Lindr AS-40, 9490 kr</a>)</td><td>15 000 kr</td><td>Nest best. Går av seg selv. Kjøleeffekten må sjekkes mot tanken.</td></tr>
+      <tr><td>Denne kjøleren med is</td><td>9 000–10 000 kr, pluss ca. 2 500 kr for fryseboks</td><td>Billig, men mye arbeid med is og vask.</td></tr>
+      <tr><td>Lindr AS-200 glykolutgave (<a href="https://www.brewtools.no/glykolkj%C3%B8lere/7713565/lindr-as-200-brewtools-edition-glykolkj%C3%B8ler-3-4-hp-2000w">18 990 kr</a>) med spiralene herfra</td><td>26 000 kr</td><td>For dyrt til denne jobben.</td></tr>
+      <tr><td>Ferdig rør-i-rør-kjøler, <a href="https://www.destiller.com/tube-in-tube-cooling-unit-heat-pump-sr">WTG-Quantor SR9</a></td><td>270 000 kr uten mva</td><td>Dekker behovet, men er laget for vingårder.</td></tr>
+    </tbody></table></div>
+    <h3>Regnestykket som avgjorde</h3>
+    <span class="eq">E = m c_p ΔT = 1030 · 4,0 · (5 − 1,5) = 14 400 kJ ≈ 4,0 kWh per 1000 L</span>
+    <span class="eq">P = 4,0 kWh / 24 t ≈ 170 W i tanken,  mot ca. 1300 W i linje ved 300 L/t</span>
+    <p>Varmelekkasjen inn i tanken kommer i tillegg. Er en tank på 1000 L uisolert i et rom på 16 °C, kan den være rundt 0,5 kW, så tanken bør isoleres. Fra tanken til tapperen varmes sideren bare ca. 0,1–0,3 °C i 5 m slange, så det er lite å vinne på å kjøle rett før tapping.</p>
+  </section>
+
+  <section id="risiko">
+    <h2>Risiko og ansvar</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Risiko</th><th>Selvbygd kjøler i linje</th><th>Kjøling i tanken</th></tr></thead><tbody>
+      <tr><td>Smitte fra bakterier og gjær</td><td>Høyere. 19 m rør, mange skjøter og en innside som ikke kan inspiseres.</td><td>Lavere med dagens kjøling, siden ingenting nytt møter sideren. En kjøleplate gir én ny flate, men den kan tas ut og ses på.</td></tr>
+      <tr><td>Lekkasje fra kjølevannet</td><td>Bare én rørvegg skiller sider og isvann. Isvannet må derfor være rent drikkevann.</td><td>En kjøleplate har samme svakhet. Bruk bare næringsmiddelgodkjent propylenglykol.</td></tr>
+      <tr><td>Rester av lut og syre</td><td>Må skylles ut og kontrolleres hver gang</td><td>Inngår i vanlig tankvask</td></tr>
+      <tr><td>Dokumentasjon</td><td>Må samles inn for hver del, og vi står selv for helheten</td><td>Følger normalt med ferdig utstyr, men må etterspørres</td></tr>
+    </tbody></table></div>
+    <p>Den som produserer sider for salg, har ansvaret for at den er trygg, også med kjøpt utstyr. Ferdig utstyr fjerner altså ikke ansvaret, men gir leverandørens dokumentasjon, bruksanvisning og reklamasjonsrett. <a href="https://www.mattilsynet.no/mat-og-drikke/matproduksjon/matkontaktmaterialer/bruk-av-matkontaktmaterialer">Mattilsynet</a> krever samsvarserklæring for delene som møter mat, også metalldeler og pakninger i produksjonsutstyr. Dette er ikke juridisk rådgivning.</p>
+  </section>
+
+  <section id="bygg">
+    <h2>Bygg og prøv</h2>
+    <iframe class="build" src="../../builds/index.html?modell=siderkjoler&amp;innebygd=1" title="Interaktiv 3D-modell av siderkjøleren med byggesteg" loading="lazy"></iframe>
+    <p><a href="../../builds/index.html?modell=siderkjoler">Åpne i full størrelse</a></p>
+  </section>
+
+  <figure><img src="img/siderkjoler.jpg" alt="Åpen trådhylle med to stablede stålspiraler, to koblinger foran og et isolert kar med grønt lokk ved siden av" width="1280" height="960" loading="lazy"><figcaption>3D-modellen av den åpne kjøleren. Den er ikke bygget.</figcaption></figure>
+  <p><strong>Kjent svakhet:</strong> braketten til UT-koblingen strøk i styrkesjekken, med beregnet sikkerhetsfaktor 1,87 mot kravet 2. Den må forsterkes før noen bygger kjøleren.</p>
+
+  <section id="virkemate">
+    <h2>Virkemåte</h2>
+    <p>Kjernen er to like spiraler i serie. Hver av dem er et rør inni et rør. Sideren går i det blanke indre røret. Isvann går motsatt vei i det ytre røret og tar opp varmen gjennom stålveggen. Sideren møter bare rustfritt stål og pakninger, aldri printet plast. Alt som er i kontakt med sider, må ha samsvarserklæring for matkontakt.</p>
+    <p>Isvannet går i lukket krets, så kjøleren bruker ikke vann. Sluket trengs bare til kondens, tømming og vask. Rommet holder 15–16 °C, så kondens samles i et drypptrau under spiralene.</p>
+    <p>Kulden kommer fra <strong>isvann, ikke glykol</strong>. Rent isvann er aldri kaldere enn ca. 0 °C, og sider fryser først noe under det. Stopper tappingen, skal sideren derfor ikke kunne fryse fast i røret. Med glykol på −5 °C måtte kjøleren hatt frostvakt.</p>
+  </section>
+
+  <section id="kalkulator">
+    <h2>Kalkulator</h2>
+    <div class="calc">
+      <label for="v">Mengde: <output id="vo"></output></label><input id="v" type="range" min="200" max="300" step="10" value="300">
+      <label for="t">Sider inn: <output id="to"></output></label><input id="t" type="range" min="3" max="16" step="1" value="5">
+      <label for="k">Isvann: <output id="ko"></output></label><input id="k" type="range" min="7" max="16" step="1" value="10">
+      <div class="kpis" aria-live="polite">
+        <div class="kpi"><b id="ut"></b><span>sider ut</span></div><div class="kpi"><b id="q"></b><span>kjøleeffekt</span></div>
+        <div class="kpi"><b id="is"></b><span>is smeltet per time</span></div><div class="kpi"><b id="tid"></b><span>is per 1000 L sider</span></div>
+      </div>
+    </div>
+    <p>Kalkulatoren bruker formlene under, med isvann på 0,5 °C inn. Regn med et avvik på minst 15–20 % til den er målt på en ekte kjøler.</p>
+  </section>
+
+  <section id="beregninger">
+    <h2>Beregninger</h2>
+    <p>Positiv varmestrøm Q går fra sider til isvann. Dimensjonerende punkt er 300 L/t, 5 °C inn og 0,5 °C isvann.</p>
+    <h3>1. Varme som må fjernes</h3>
+    <span class="eq">ṁ = ρV̇ = 1030 · 300/(1000 · 3600) = 0,0858 kg/s</span>
+    <span class="eq">Q = ṁ c_p (T_inn − T_ut) = 0,0858 · 4000 · (5 − 1,3) ≈ 1270 W</span>
+    <h3>2. Varmeovergang</h3>
+    <span class="eq">v = V̇/A = 0,75 m/s,  Re = ρvD/μ ≈ 5700</span>
+    <span class="eq">Gnielinski:  h_i ≈ 2600 W/m²K (sider),  h_o ≈ 2400 W/m²K (isvann, 10 L/min)</span>
+    <span class="eq">1/U = d_o/(d_i h_i) + d_o ln(d_o/d_i)/(2k) + 1/h_o + R_f  →  U ≈ 1110 W/m²K</span>
+    <span class="eq">A = π d_o L = π · 0,0127 · (2 · 9) = 0,72 m²  →  UA ≈ 800 W/K</span>
+    <h3>3. Temperatur ut (ε-NTU, motstrøm)</h3>
+    <span class="eq">C_r = 343/700 = 0,49,  NTU = UA/C_min = 2,33  →  ε = 0,82</span>
+    <span class="eq">T_ut = T_inn − ε (T_inn − T_isvann) = 5 − 0,82 · 4,5 = 1,3 °C</span>
+    <p>Én spiral ville gitt ca. 2,2 °C ved 300 L/t. Derfor er det to.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Sider inn</th><th>200 L/t</th><th>250 L/t</th><th>300 L/t</th></tr></thead>
+      <tbody><tr><td>4 °C</td><td>0,9 °C (0,7 kW)</td><td>1,0 °C (0,9 kW)</td><td>1,1 °C (1,0 kW)</td></tr><tr><td>5 °C</td><td>1,0 °C (0,9 kW)</td><td>1,1 °C (1,1 kW)</td><td>1,3 °C (1,3 kW)</td></tr><tr><td>8 °C</td><td>1,3 °C (1,5 kW)</td><td>1,6 °C (1,8 kW)</td><td>1,9 °C (2,1 kW)</td></tr><tr><td>12 °C</td><td>1,7 °C (2,3 kW)</td><td>2,2 °C (2,8 kW)</td><td>2,6 °C (3,2 kW)</td></tr><tr><td>16 °C</td><td>2,2 °C (3,2 kW)</td><td>2,7 °C (3,8 kW)</td><td>3,3 °C (4,3 kW)</td></tr></tbody></table></div>
+    <p class="ass">Antatt: ρ = 1030 kg/m³, c_p = 4000 J/kgK, μ = 1,6 mPa·s og k = 0,56 W/mK for sider (ved ca. 9 °C, litt seigere ved 1–5 °C), k = 15 W/mK for stålet og beleggmotstand R_f = 5·10⁻⁵ m²K/W. Rørmålene er fra butikken. Strømningen ligger i overgangen til turbulent, der formlene er mest usikre. Krumningen i spiralen er ikke regnet med. Den bedrer kjølingen noe og øker trykkfallet.</p>
+  </section>
+
+  <section id="kulde">
+    <h2>Kuldekilde</h2>
+    <p>Kulden kommer fra et isolert kar med is og rent drikkevann, og en liten 12 V-pumpe med ferdig strømforsyning. Behovet er ca. 46 kg is per 1000 L sider. En fryseboks til 2 500 kr fryser ca. 9 kg i døgnet. Når pumpen slås av, er vannet ment å renne tilbake i karet.</p>
+  </section>
+
+  <section id="pris">
+    <h2>Deler og pris</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Del</th><th>Antall</th><th>Ca. pris</th></tr></thead><tbody>
+      <tr><td><a href="https://kegland.eu/products/coolossus-gen2-1-passivated-stainless-steel-counter-flow-chiller-with-1-5-tri-clover-wort-lines-1-2-water-line-9-5m-long">KegLand Coolossus Gen 2</a>, motstrømsspiral i 304-stål</td><td>2</td><td>2 · 199 € (4600 kr)</td></tr>
+      <tr><td><a href="https://brewshop.no/products/adapter-dn25-male-din-11851-til-1-5-tri-clamp">Overgang DN25 DIN 11851 hann til 1,5" Tri-Clamp</a></td><td>2</td><td>1318 kr</td></tr>
+      <tr><td>Klemmer, EPDM-pakninger, slange for næringsmidler og termometer</td><td>–</td><td class="ass">1000–1500 kr (anslag)</td></tr>
+      <tr><td>Trådhylle, isolert kar, 12 V-pumpe, vannslanger og drypptrau</td><td>–</td><td class="ass">2000–2500 kr (anslag)</td></tr>
+      <tr><th>Sum uten fryseboks</th><th></th><th>9 000–10 000 kr</th></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="vask">
+    <h2>Vask</h2>
+    <ol>
+      <li>Slå av pumpen og la isvannet renne ut av spiralene. Vannsiden må stå åpen, så det ikke bygger seg opp trykk når rørene blir varme.</li>
+      <li>Skyll siderrøret med vann.</li>
+      <li>Vask med 1–2 % lut ved 60 °C, minst 600 L/t. Skyll.</li>
+      <li>Vask ved behov med 0,5–1 % salpeter- eller fosforsyre ved høyst 60 °C. Skyll. Bland aldri lut og syre.</li>
+      <li>Desinfiser med et middel godkjent for næringsmiddelutstyr, etter etiketten. Vann på 60 °C er ikke nok alene.</li>
+      <li>Tøm kjøleren helt.</li>
+    </ol>
+    <p>Unngå klor, som kan skade 304-stål, særlig varmt. Rørene blir varme nok til å brenne seg på.</p>
+  </section>
+
+  <section id="apent">
+    <h2>Må avklares hvis prosjektet tas opp igjen</h2>
+    <ul>
+      <li>Om sideren kan kjøles i tanken. Da trengs ikke kjøleren.</li>
+      <li>Samsvarserklæring for matkontakt på alle deler som møter sider.</li>
+      <li>Maks trykk for spiralene, og tilbakeslagsventil mot karbonatoren.</li>
+      <li>Mål på spiralene og overgangene, som er antatt i modellen.</li>
+    </ul>
+  </section>
+</div>
+<script type="module">
+// Samme modell som beregningene over: motstrøm, epsilon-NTU
+const nusselt = (Re, Pr) => {
+  if (Re < 2300) return 3.66;
+  const f = (0.79 * Math.log(Re) - 1.64) ** -2;
+  return (f / 8) * (Re - 1000) * Pr / (1 + 12.7 * Math.sqrt(f / 8) * (Pr ** (2 / 3) - 1));
+};
+function kjol(liter, inn, vannLmin) {
+  const di = 0.0119, dy = 0.0127, Dy = 0.021, L = 18, kald = 0.5;
+  const q = liter / 3.6e6, Re = 1030 * q / (Math.PI * di ** 2 / 4) * di / 1.6e-3;
+  const hi = nusselt(Re, 4000 * 1.6e-3 / 0.56) * 0.56 / di;
+  const qv = vannLmin / 6e4, Dh = Dy - dy;
+  const Rv = 1000 * qv / (Math.PI * (Dy ** 2 - dy ** 2) / 4) * Dh / 1.7e-3;
+  const hy = nusselt(Rv, 4200 * 1.7e-3 / 0.565) * 0.565 / Dh;
+  const U = 1 / (dy / (di * hi) + dy * Math.log(dy / di) / 30 + 1 / hy + 5e-5);
+  const C = q * 1030 * 4000, Cv = qv * 1000 * 4200, m = Math.min(C, Cv), r = m / Math.max(C, Cv);
+  const e = Math.exp(-U * Math.PI * dy * L / m * (1 - r)), Q = (1 - e) / (1 - r * e) * m * (inn - kald);
+  return { ut: inn - Q / C, Q };
+}
+const el = id => document.getElementById(id), tall = (x, d = 1) => x.toFixed(d).replace(".", ",");
+function vis() {
+  const v = +el("v").value, t = +el("t").value, k = +el("k").value, r = kjol(v, t, k);
+  el("vo").textContent = v + " L/t"; el("to").textContent = t + " °C"; el("ko").textContent = k + " L/min";
+  el("ut").textContent = tall(r.ut) + " °C"; el("q").textContent = tall(r.Q / 1000) + " kW";
+  el("is").textContent = tall(r.Q * 3600 / 334e3, 0) + " kg";
+  el("tid").textContent = tall(r.Q * 3600 / 334e3 * 1000 / v, 0) + " kg";
+}
+for (const id of ["v", "t", "k"]) el(id).addEventListener("input", vis);
+vis();
+</script>
+</body>
+</html>
