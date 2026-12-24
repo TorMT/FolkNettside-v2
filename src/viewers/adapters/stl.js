@@ -1,5 +1,5 @@
-import {parseSTL} from "../../model/parsers/stl.js?v=1337683c591d364c0756c8ca7de2e72f5a4b4d05";
-import {renderModelWorkbench} from "../model-workbench.js?v=1337683c591d364c0756c8ca7de2e72f5a4b4d05";
+import {parseSTL} from "../../model/parsers/stl.js?v=5f4148d1e927806ff2fbed82fc768be59104ec10";
+import {renderModelWorkbench} from "../model-workbench.js?v=5f4148d1e927806ff2fbed82fc768be59104ec10";
 export async function render(container,resource){
   const response=await fetch(resource.path);if(!response.ok)throw new Error(`HTTP ${response.status}`);
   const model=parseSTL(await response.arrayBuffer(),resource.label||resource.name);

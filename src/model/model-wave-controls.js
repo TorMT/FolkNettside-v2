@@ -1,8 +1,8 @@
-import {normaliseWaveCase,waveObservationsCSV} from "./wave-core.js?v=1337683c591d364c0756c8ca7de2e72f5a4b4d05";
-import {parseMotionRAOCSV} from "./motion-rao.js?v=1337683c591d364c0756c8ca7de2e72f5a4b4d05";
-import {legacyAddedWaveResistance,legacyMorisonWaveForce} from "./wave-concept-estimates.js?v=1337683c591d364c0756c8ca7de2e72f5a4b4d05";
+import {normaliseWaveCase,waveObservationsCSV} from "./wave-core.js?v=5f4148d1e927806ff2fbed82fc768be59104ec10";
+import {parseMotionRAOCSV} from "./motion-rao.js?v=5f4148d1e927806ff2fbed82fc768be59104ec10";
+import {legacyAddedWaveResistance,legacyMorisonWaveForce} from "./wave-concept-estimates.js?v=5f4148d1e927806ff2fbed82fc768be59104ec10";
 import {appendWaveRecord,importWaveCSV,readWaveCollection,
-  sampleWaveRecord,writeWaveCollection,importWaveCollectionJSON} from "./wave-collection.js?v=1337683c591d364c0756c8ca7de2e72f5a4b4d05";
+  sampleWaveRecord,writeWaveCollection,importWaveCollectionJSON} from "./wave-collection.js?v=5f4148d1e927806ff2fbed82fc768be59104ec10";
 
 export function waveTraceSVG(points){
   if(!Array.isArray(points)||!points.length)return "<span>No observations</span>";
