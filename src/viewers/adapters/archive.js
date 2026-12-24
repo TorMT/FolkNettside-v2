@@ -1,5 +1,5 @@
-import {getJSZip} from "../../vendor/jszip.js?v=e68c6432a529fd987bbc7b8d015eb703e5002123";
-import {escapeHTML,fetchBoundedBuffer,previewContentURL} from "../utils.js?v=e68c6432a529fd987bbc7b8d015eb703e5002123";
+import {getJSZip} from "../../vendor/jszip.js?v=6a41d152a5073e42d0eee2cee3498e576a395dca";
+import {escapeHTML,fetchBoundedBuffer,previewContentURL} from "../utils.js?v=6a41d152a5073e42d0eee2cee3498e576a395dca";
 export async function render(container,resource){
  const path=previewContentURL(resource);
  const buffer=await fetchBoundedBuffer(path,{maxBytes:80_000_000});

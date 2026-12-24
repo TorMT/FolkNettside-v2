@@ -2,11 +2,11 @@
  "v": 1,
  "slug": "dpv",
  "project": "dpv",
- "title": "DPV-Under rev A8.3",
+ "title": "DPV-Under rev A8.4",
  "imported": "2026-12-23",
- "sourceVersion": "1798050476-4f81",
+ "sourceVersion": "1798067703-ce97",
  "up": "z",
- "model": "model.glb?v=dab5fe9135",
+ "model": "model.glb?v=988b862425",
  "bodies": [
   {
    "name": "dpv.nese",
@@ -2346,12 +2346,12 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    308.5,
+    305.732,
     62,
-    80,
-    318.999,
+    79.985,
+    319,
     119,
-    116.999
+    117
    ]
   },
   {
@@ -2363,12 +2363,12 @@
    "made": "print",
    "bought": false,
    "bounds": [
-    308.015,
+    303.439,
     -5.5,
-    56.827,
-    322.272,
+    56.57,
+    319,
     5.5,
-    116.992
+    116.997
    ]
   },
   {
@@ -2397,12 +2397,12 @@
    "made": null,
    "bought": true,
    "bounds": [
-    309.568,
+    304.868,
     -4,
-    56.223,
-    319.472,
+    56.14,
+    315.442,
     4,
-    67.668
+    68.042
    ]
   },
   {
@@ -2464,7 +2464,7 @@
    "kind": "revolute",
    "range": [
     0,
-    22
+    27
    ],
    "start": 0,
    "screws": {
@@ -2475,9 +2475,9 @@
       0
      ],
      "point": [
-      314.00003,
-      -0.00001,
-      111.99994
+      313.99991,
+      0,
+      112.00007
      ],
      "turn": 1,
      "slide": 0
@@ -2490,8 +2490,8 @@
      ],
      "point": [
       314,
-      -0.00033,
-      112.00007
+      0.00007,
+      111.99999
      ],
      "turn": 1,
      "slide": 0
@@ -2519,7 +2519,7 @@
      "point": [
       314.00001,
       0,
-      111.99992
+      111.99987
      ],
      "turn": 1,
      "slide": 0
@@ -3614,7 +3614,7 @@
    },
    {
     "title": "Bygg avtrekkeren",
-    "note": "Stable to Ø8 × 5-magneter og lim dem i armen, samme vei som testen på benken viste. Mål at armen går fritt 1 til 2 mm over røret, og at avtrekkeren går helt tilbake av seg selv.",
+    "note": "Stable to Ø8 × 5-magneter og lim dem i armen, samme vei som testen på benken viste. Sluppet skal armen hvile litt foran loddrett. Mål at den går fritt 1 til 2 mm over røret og går helt tilbake av seg selv.",
     "moves": [
      {
       "from": [
@@ -4903,7 +4903,7 @@
       "button": "Klem inn avtrekkeren",
       "for": 0.5,
       "drive": "avtrekk",
-      "to": 22
+      "to": 27
      },
      {
       "t": 0.8,
