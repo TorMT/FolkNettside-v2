@@ -140,7 +140,7 @@ test("current DPV project: badge, local links, log and checked-in 3D model in th
  const {projectModelRoute}=await import("../src/components/project-card.js");
  const project=projects.find(item=>item.slug==="dpv");
  assert.ok(project&&project.current===true,"DPV must be listed as a current project");
- assert.match(renderProjectCard(project),/class="project-current-badge">Pågående</);
+ assert.match(renderProjectCard(project),/class="project-current-badge">Klar til demo</);
  const detail=renderProjectDetail(project);
  assert.match(detail,/class="project-log-table"/);
  assert.match(detail,/href="\.\/assets\/demos\/dpv\/index\.html"/);
@@ -218,4 +218,21 @@ test("night optics embeds the look-through simulator as a self-contained page",(
  const detail=renderProjectDetail(project);
  assert.match(detail,/<iframe class="project-model-frame project-embed-frame" src="\.\/assets\/demos\/nattoptikk\/simulator\.html"/);
  assert.match(detail,/sandbox="allow-scripts"/);
+});
+
+test("the badge of a current project follows a status that opens with Klar til",async()=>{
+ const {currentProjectLabel}=await import("../src/components/project-card.js");
+ for(const project of projects.filter(item=>item.current===true)){
+   const ready=/^Klar til /.test(project.status);
+   const label=currentProjectLabel(project);
+   assert.equal(label,ready?project.status.split("·")[0].trim():"Pågående",project.slug);
+   const badge=!ready?"Pågående":/prototype/.test(label)?"Klar til prototype":/demo/.test(label)?"Klar til demo":label;
+   assert.ok(renderProjectCard(project).includes(`class="project-current-badge">${badge}<`),project.slug);
+   assert.ok(renderProjectDetail(project).includes(` · ${label}`),project.slug);
+   if(ready)assert.doesNotMatch(renderProjectCard(project)+renderProjectDetail(project).split("</header>")[0],/Pågående/,project.slug);
+ }
+ assert.equal(currentProjectLabel({status:"Klar til prototype"}),"");
+ assert.equal(currentProjectLabel({current:true}),"Pågående");
+ const unsafe={...projects[0],current:true,status:"Klar til <script>alert(1)</script>"};
+ assert.doesNotMatch(renderProjectCard(unsafe)+renderProjectDetail(unsafe),/<script>/);
 });
