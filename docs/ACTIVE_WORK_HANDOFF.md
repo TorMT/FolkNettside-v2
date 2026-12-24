@@ -376,6 +376,10 @@ Branch `feat/nattoptikk-se-gjennom`: new self-contained `assets/demos/nattoptikk
 
 Follow-up `feat/nattoptikk-se-gjennom-2`: simulator realism pass — thermal lighter optical blur and AGC floor (median+9 °C) so a deer at 150 m is the brightest 3–4 px blob and at 300 m a faint 1–2 px dot; thermal treeline with warmer trunks, textured canopy, streaked forest mass and tree tips against cold sky. NVG: IR 850 nm usefully to ~60 m (940 nm ~25 m) with inverse-square falloff, centre-weighted exposure on the bright part, distance haze; beyond IR range the scene is dim moonlight. Darker spruce needles/trunks with top-lit crowns. Johnson readout says «For mørkt» when local SNR < 3. Hint is small at the bottom edge and fades after 4 s or the first drag.
 
+## Siderkjøler, vraket — 2026-12-24
+
+Branch `siderkjoler`: new project `siderkjoler` with project page, and Build it / Try it imported from 3D Builds version 1798068938-a3d9 (web Try it override; three formula texts in Build it filled in with numbers). New optional project field `scrapped` (list of paragraphs) shows a red "Vraket" badge on the card and the reasons at the top of the project. Modelled and calculated only, not built. Known: the UT bracket failed its strength test. Tested: unit tests and Chrome at 320/390/1280 px. Next: nothing, unless the owner reopens it.
+
 ## Photo feed: hunting album — 2026-12-24
 
 Branch `data/jaktalbum-20261220`: new public Drive album `JaktTur20122026` (six edited 4:5 photos) added to `data/diverse/photo-feed.json`. Data only, no layout change.
