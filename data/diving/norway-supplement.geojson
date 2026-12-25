@@ -43,7 +43,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Akershus",
+    "Kommune": "Nesodden"
    }
   },
   {
@@ -82,7 +84,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Buskerud",
+    "Kommune": "Drammen"
    }
   },
   {
@@ -121,7 +125,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Østfold",
+    "Kommune": "Fredrikstad"
    }
   },
   {
@@ -160,7 +166,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -199,7 +207,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -238,7 +248,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -277,7 +289,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -316,7 +330,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Buskerud",
+    "Kommune": "Lier"
    }
   },
   {
@@ -355,7 +371,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Telemark",
+    "Kommune": "Kragerø"
    }
   },
   {
@@ -394,7 +412,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Telemark",
+    "Kommune": "Kragerø"
    }
   },
   {
@@ -433,7 +453,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Trøndelag",
+    "Kommune": "Hitra"
    }
   },
   {
@@ -472,7 +494,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Trøndelag",
+    "Kommune": "Orkland"
    }
   },
   {
@@ -511,7 +535,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Trøndelag",
+    "Kommune": "Nærøysund"
    }
   },
   {
@@ -550,7 +576,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Trøndelag",
+    "Kommune": "Namsos"
    }
   },
   {
@@ -589,7 +617,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Trøndelag",
+    "Kommune": "Åfjord"
    }
   },
   {
@@ -628,7 +658,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Trøndelag",
+    "Kommune": "Hitra"
    }
   },
   {
@@ -667,7 +699,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder",
+    "Kommune": "Grimstad"
    }
   },
   {
@@ -706,7 +740,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder",
+    "Kommune": "Risør"
    }
   },
   {
@@ -745,7 +781,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder",
+    "Kommune": "Risør"
    }
   },
   {
@@ -784,7 +822,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder",
+    "Kommune": "Kristiansand"
    }
   },
   {
@@ -823,7 +863,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder",
+    "Kommune": "Lindesnes"
    }
   },
   {
@@ -862,7 +904,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder",
+    "Kommune": "Arendal"
    }
   },
   {
@@ -901,7 +945,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder",
+    "Kommune": "Lillesand"
    }
   },
   {
@@ -940,7 +986,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Nordland",
+    "Kommune": "Hadsel"
    }
   },
   {
@@ -979,7 +1027,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Finnmark",
+    "Kommune": "Sør-Varanger"
    }
   },
   {
@@ -1018,7 +1068,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Finnmark",
+    "Kommune": "Sør-Varanger"
    }
   },
   {
@@ -1057,7 +1109,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Nordland",
+    "Kommune": "Brønnøy"
    }
   },
   {
@@ -1096,7 +1150,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Nordland",
+    "Kommune": "Vestvågøy"
    }
   },
   {
@@ -1135,7 +1191,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Nordland",
+    "Kommune": "Flakstad"
    }
   },
   {
@@ -1174,7 +1232,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Møre og Romsdal",
+    "Kommune": "Sula"
    }
   },
   {
@@ -1213,7 +1273,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Rogaland",
+    "Kommune": "Klepp"
    }
   },
   {
@@ -1252,7 +1314,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Rogaland",
+    "Kommune": "Sola"
    }
   },
   {
@@ -1291,7 +1355,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Rogaland",
+    "Kommune": "Klepp"
    }
   },
   {
@@ -1330,7 +1396,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestland",
+    "Kommune": "Kinn"
    }
   },
   {
@@ -1369,7 +1437,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestland",
+    "Kommune": "Kinn"
    }
   },
   {
@@ -1408,7 +1478,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestland",
+    "Kommune": "Bremanger"
    }
   },
   {
@@ -1447,7 +1519,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestland",
+    "Kommune": "Kinn"
    }
   },
   {
@@ -1486,7 +1560,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Møre og Romsdal",
+    "Kommune": "Herøy"
    }
   },
   {
@@ -1525,7 +1601,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Rogaland",
+    "Kommune": "Karmøy"
    }
   },
   {
@@ -1564,7 +1642,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Møre og Romsdal",
+    "Kommune": "Ålesund"
    }
   },
   {
@@ -1603,7 +1683,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Trøndelag",
+    "Kommune": "Heim"
    }
   },
   {
@@ -1642,7 +1724,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Møre og Romsdal",
+    "Kommune": "Volda"
    }
   },
   {
@@ -1681,7 +1765,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Møre og Romsdal",
+    "Kommune": "Herøy"
    }
   },
   {
@@ -1720,7 +1806,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Rogaland",
+    "Kommune": "Klepp"
    }
   },
   {
@@ -1759,7 +1847,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Rogaland",
+    "Kommune": "Klepp"
    }
   },
   {
@@ -1798,7 +1888,9 @@
     "source_urls": [
      "https://github.com/dykke-ellis/Dykkekart"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Rogaland",
+    "Kommune": "Sola"
    }
   },
   {
@@ -1837,7 +1929,9 @@
     "source_urls": [
      "https://www.offbeatenwaves.com/dr-oslofjord"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Akershus",
+    "Kommune": "Asker"
    }
   },
   {
@@ -1876,7 +1970,9 @@
     "source_urls": [
      "https://www.offbeatenwaves.com/dr-oslofjord"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Oslo",
+    "Kommune": "Oslo"
    }
   },
   {
@@ -1915,7 +2011,9 @@
     "source_urls": [
      "https://www.offbeatenwaves.com/dr-oslofjord"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Akershus",
+    "Kommune": "Bærum"
    }
   },
   {
@@ -1954,7 +2052,9 @@
     "source_urls": [
      "https://www.offbeatenwaves.com/bergen"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestland",
+    "Kommune": "Askøy"
    }
   },
   {
@@ -1993,7 +2093,9 @@
     "source_urls": [
      "https://www.offbeatenwaves.com/bergen"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestland",
+    "Kommune": "Bjørnafjorden"
    }
   },
   {
@@ -2032,7 +2134,9 @@
     "source_urls": [
      "https://www.offbeatenwaves.com/bergen"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestland",
+    "Kommune": "Bjørnafjorden"
    }
   },
   {
@@ -2071,7 +2175,9 @@
     "source_urls": [
      "https://www.offbeatenwaves.com/tromso"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Troms",
+    "Kommune": "Tromsø"
    }
   },
   {
@@ -2110,7 +2216,9 @@
     "source_urls": [
      "https://www.offbeatenwaves.com/tromso"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Troms",
+    "Kommune": "Tromsø"
    }
   },
   {
@@ -2149,7 +2257,9 @@
     "source_urls": [
      "https://www.offbeatenwaves.com/senja"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Troms",
+    "Kommune": "Senja"
    }
   },
   {
@@ -2188,7 +2298,9 @@
     "source_urls": [
      "https://www.offbeatenwaves.com/senja"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Troms",
+    "Kommune": "Senja"
    }
   },
   {
@@ -2227,7 +2339,9 @@
     "source_urls": [
      "https://www.offbeatenwaves.com/finmark"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Finnmark",
+    "Kommune": "Berlevåg"
    }
   },
   {
@@ -2266,7 +2380,9 @@
     "source_urls": [
      "https://www.offbeatenwaves.com/finmark"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Finnmark",
+    "Kommune": "Nordkapp"
    }
   },
   {
@@ -2305,7 +2421,9 @@
     "source_urls": [
      "https://www.offbeatenwaves.com/trondelag"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Trøndelag",
+    "Kommune": "Åfjord"
    }
   },
   {
@@ -2344,7 +2462,9 @@
     "source_urls": [
      "https://www.offbeatenwaves.com/trondelag"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Trøndelag",
+    "Kommune": "Åfjord"
    }
   },
   {
@@ -2383,7 +2503,9 @@
     "source_urls": [
      "https://www.offbeatenwaves.com/trondelag"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Trøndelag",
+    "Kommune": "Åfjord"
    }
   },
   {
@@ -2416,7 +2538,8 @@
     "source_urls": [
      "https://sites.google.com/site/sutdykk/dykking/dykke-plasser/andre-plasser/dynamittholmen"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Troms"
    }
   },
   {
@@ -2449,7 +2572,8 @@
     "source_urls": [
      "https://sites.google.com/site/sutdykk/dykking/dykke-plasser/kvaloeya/flyet-i-buvika"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Troms"
    }
   },
   {
@@ -2482,7 +2606,8 @@
     "source_urls": [
      "https://sites.google.com/site/sutdykk/dykking/dykke-plasser/andre-plasser/elise-schuelte"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Troms"
    }
   },
   {
@@ -2515,7 +2640,8 @@
     "source_urls": [
      "http://fuklogg.blogspot.com/2015/"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder"
    }
   },
   {
@@ -2548,7 +2674,8 @@
     "source_urls": [
      "http://fuklogg.blogspot.com/2015/"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder"
    }
   },
   {
@@ -2581,7 +2708,8 @@
     "source_urls": [
      "http://fuklogg.blogspot.com/2015/"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder"
    }
   },
   {
@@ -2614,7 +2742,8 @@
     "source_urls": [
      "http://fuklogg.blogspot.com/2015/"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder"
    }
   },
   {
@@ -2653,7 +2782,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -2692,7 +2823,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -2731,7 +2864,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -2770,7 +2905,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -2809,7 +2946,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -2848,7 +2987,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -2887,7 +3028,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -2926,7 +3069,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -2965,7 +3110,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -3004,7 +3151,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -3043,7 +3192,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -3082,7 +3233,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -3121,7 +3274,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -3160,7 +3315,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -3199,7 +3356,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -3238,7 +3397,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -3277,7 +3438,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -3316,7 +3479,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -3355,7 +3520,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -3394,7 +3561,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -3427,7 +3596,8 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold"
    }
   },
   {
@@ -3466,7 +3636,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -3505,7 +3677,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -3544,7 +3718,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -3577,7 +3753,8 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold"
    }
   },
   {
@@ -3610,7 +3787,8 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold"
    }
   },
   {
@@ -3649,7 +3827,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -3682,7 +3862,8 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold"
    }
   },
   {
@@ -3721,7 +3902,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -3760,7 +3943,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -3799,7 +3984,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -3838,7 +4025,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -3877,7 +4066,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -3916,7 +4107,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -3955,7 +4148,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -3994,7 +4189,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -4033,7 +4230,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -4072,7 +4271,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -4111,7 +4312,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -4144,7 +4347,8 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold"
    }
   },
   {
@@ -4183,7 +4387,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -4222,7 +4428,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -4261,7 +4469,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -4300,7 +4510,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -4339,7 +4551,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -4372,7 +4586,8 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold"
    }
   },
   {
@@ -4411,7 +4626,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -4450,7 +4667,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -4489,7 +4708,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -4522,7 +4743,8 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold"
    }
   },
   {
@@ -4561,7 +4783,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -4600,7 +4824,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -4639,7 +4865,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -4678,7 +4906,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -4717,7 +4947,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -4756,7 +4988,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -4795,7 +5029,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -4834,7 +5070,9 @@
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -4873,7 +5111,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Tønsberg"
    }
   },
   {
@@ -4912,7 +5152,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -4951,7 +5193,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -4990,7 +5234,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -5029,7 +5275,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -5068,7 +5316,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -5107,7 +5357,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -5146,7 +5398,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -5185,7 +5439,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -5225,7 +5481,9 @@
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf",
      "https://dykkepedia.com/wiki/S%C3%B8ndre_Missingen"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Østfold",
+    "Kommune": "Fredrikstad"
    }
   },
   {
@@ -5264,7 +5522,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -5303,7 +5563,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -5342,7 +5604,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -5381,7 +5645,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -5420,7 +5686,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Østfold",
+    "Kommune": "Fredrikstad"
    }
   },
   {
@@ -5459,7 +5727,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -5498,7 +5768,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -5531,7 +5803,8 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold"
    }
   },
   {
@@ -5570,7 +5843,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -5609,7 +5884,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Østfold",
+    "Kommune": "Fredrikstad"
    }
   },
   {
@@ -5648,7 +5925,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Tønsberg"
    }
   },
   {
@@ -5687,7 +5966,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -5726,7 +6007,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -5765,7 +6048,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -5804,7 +6089,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -5843,7 +6130,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -5882,7 +6171,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -5921,7 +6212,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -5960,7 +6253,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -5999,7 +6294,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -6038,7 +6335,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -6077,7 +6376,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -6116,7 +6417,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -6155,7 +6458,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -6194,7 +6499,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -6233,7 +6540,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -6272,7 +6581,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -6311,7 +6622,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -6350,7 +6663,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -6389,7 +6704,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -6428,7 +6745,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -6467,7 +6786,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -6506,7 +6827,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -6545,7 +6868,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -6584,7 +6909,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -6623,7 +6950,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -6662,7 +6991,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -6701,7 +7032,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -6740,7 +7073,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -6779,7 +7114,9 @@
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -6818,7 +7155,9 @@
     "source_urls": [
      "https://www.uvktriton.no/dykkesteder-2/"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder",
+    "Kommune": "Grimstad"
    }
   },
   {
@@ -6851,7 +7190,8 @@
     "source_urls": [
      "https://www.uvktriton.no/dykkesteder-2/"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder"
    }
   },
   {
@@ -6890,7 +7230,9 @@
     "source_urls": [
      "https://www.uvktriton.no/dykkesteder-2/"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder",
+    "Kommune": "Grimstad"
    }
   },
   {
@@ -6929,7 +7271,9 @@
     "source_urls": [
      "https://www.uvktriton.no/dykkesteder-2/"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder",
+    "Kommune": "Grimstad"
    }
   },
   {
@@ -6968,7 +7312,9 @@
     "source_urls": [
      "https://www.uvktriton.no/dykkesteder-2/"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder",
+    "Kommune": "Grimstad"
    }
   },
   {
@@ -7007,7 +7353,9 @@
     "source_urls": [
      "https://www.uvktriton.no/dykkesteder-2/"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder",
+    "Kommune": "Grimstad"
    }
   },
   {
@@ -7046,7 +7394,9 @@
     "source_urls": [
      "https://www.uvktriton.no/dykkesteder-2/"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder",
+    "Kommune": "Grimstad"
    }
   },
   {
@@ -7085,7 +7435,9 @@
     "source_urls": [
      "https://www.uvktriton.no/dykkesteder-2/"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder",
+    "Kommune": "Grimstad"
    }
   },
   {
@@ -7124,7 +7476,9 @@
     "source_urls": [
      "https://www.uvktriton.no/dykkesteder-2/"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder",
+    "Kommune": "Grimstad"
    }
   },
   {
@@ -7163,7 +7517,9 @@
     "source_urls": [
      "https://www.uvktriton.no/dykkesteder-2/"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder",
+    "Kommune": "Grimstad"
    }
   },
   {
@@ -7202,7 +7558,9 @@
     "source_urls": [
      "https://www.uvktriton.no/dykkesteder-2/"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder",
+    "Kommune": "Grimstad"
    }
   },
   {
@@ -7241,7 +7599,9 @@
     "source_urls": [
      "https://www.uvktriton.no/dykkesteder-2/"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder",
+    "Kommune": "Grimstad"
    }
   },
   {
@@ -7274,7 +7634,8 @@
     "source_urls": [
      "https://www.uvktriton.no/dykkesteder-2/"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Agder"
    }
   },
   {
@@ -7307,7 +7668,8 @@
     "source_urls": [
      "http://www.heroydk.no/index.php/jensholmen"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Møre og Romsdal"
    }
   },
   {
@@ -7340,7 +7702,8 @@
     "source_urls": [
      "http://www.heroydk.no/index.php/boholmen"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Møre og Romsdal"
    }
   },
   {
@@ -7379,7 +7742,9 @@
     "source_urls": [
      "https://www.heroydk.no/index.php/bla-lagune"
     ],
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-21",
+    "Fylke": "Møre og Romsdal",
+    "Kommune": "Herøy"
    }
   },
   {
@@ -7418,7 +7783,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sola"
    }
   },
   {
@@ -7457,7 +7824,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -7496,7 +7865,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -7535,7 +7906,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -7574,7 +7947,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -7613,7 +7988,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -7652,7 +8029,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sola"
    }
   },
   {
@@ -7691,7 +8070,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -7730,7 +8111,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Randaberg"
    }
   },
   {
@@ -7769,7 +8152,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -7808,7 +8193,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Randaberg"
    }
   },
   {
@@ -7847,7 +8234,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -7886,7 +8275,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -7925,7 +8316,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -7964,7 +8357,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -8003,7 +8398,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sola"
    }
   },
   {
@@ -8042,7 +8439,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -8081,7 +8480,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Gjesdal"
    }
   },
   {
@@ -8120,7 +8521,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -8159,7 +8562,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -8198,7 +8603,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -8237,7 +8644,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -8276,7 +8685,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -8315,7 +8726,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -8354,7 +8767,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -8393,7 +8808,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -8432,7 +8849,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -8471,7 +8890,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -8510,7 +8931,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -8549,7 +8972,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -8588,7 +9013,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -8627,7 +9054,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -8666,7 +9095,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -8705,7 +9136,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -8744,7 +9177,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -8783,7 +9218,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -8822,7 +9259,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -8861,7 +9300,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Strand"
    }
   },
   {
@@ -8900,7 +9341,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Strand"
    }
   },
   {
@@ -8939,7 +9382,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Strand"
    }
   },
   {
@@ -8978,7 +9423,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Strand"
    }
   },
   {
@@ -9017,7 +9464,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -9056,7 +9505,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -9095,7 +9546,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -9134,7 +9587,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Randaberg"
    }
   },
   {
@@ -9173,7 +9628,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -9212,7 +9669,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -9251,7 +9710,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -9290,7 +9751,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -9329,7 +9792,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -9368,7 +9833,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Gjesdal"
    }
   },
   {
@@ -9407,7 +9874,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -9446,7 +9915,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -9485,7 +9956,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -9524,7 +9997,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -9563,7 +10038,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -9602,7 +10079,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Gjesdal"
    }
   },
   {
@@ -9641,7 +10120,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -9680,7 +10161,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Randaberg"
    }
   },
   {
@@ -9719,7 +10202,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -9758,7 +10243,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -9797,7 +10284,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -9836,7 +10325,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -9875,7 +10366,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Strand"
    }
   },
   {
@@ -9914,7 +10407,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -9953,7 +10448,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -9992,7 +10489,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -10031,7 +10530,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Vestland",
+    "Kommune": "Øygarden"
    }
   },
   {
@@ -10070,7 +10571,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Vestland",
+    "Kommune": "Øygarden"
    }
   },
   {
@@ -10109,7 +10612,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Vestland",
+    "Kommune": "Øygarden"
    }
   },
   {
@@ -10148,7 +10653,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -10187,7 +10694,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -10226,7 +10735,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -10265,7 +10776,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -10304,7 +10817,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -10343,7 +10858,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -10382,7 +10899,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Randaberg"
    }
   },
   {
@@ -10421,7 +10940,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -10460,7 +10981,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -10499,7 +11022,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -10538,7 +11063,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -10577,7 +11104,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -10616,7 +11145,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -10655,7 +11186,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Strand"
    }
   },
   {
@@ -10694,7 +11227,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -10733,7 +11268,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -10772,7 +11309,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -10811,7 +11350,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -10850,7 +11391,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -10889,7 +11432,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -10928,7 +11473,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -10967,7 +11514,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -11006,7 +11555,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -11045,7 +11596,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -11084,7 +11637,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -11123,7 +11678,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -11162,7 +11719,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -11201,7 +11760,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Strand"
    }
   },
   {
@@ -11240,7 +11801,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -11279,7 +11842,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -11318,7 +11883,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -11357,7 +11924,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -11396,7 +11965,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Gjesdal"
    }
   },
   {
@@ -11435,7 +12006,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -11474,7 +12047,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -11513,7 +12088,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -11552,7 +12129,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Karmøy"
    }
   },
   {
@@ -11591,7 +12170,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -11630,7 +12211,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -11669,7 +12252,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -11708,7 +12293,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -11747,7 +12334,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -11786,7 +12375,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -11825,7 +12416,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Strand"
    }
   },
   {
@@ -11864,7 +12457,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -11903,7 +12498,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -11942,7 +12539,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Strand"
    }
   },
   {
@@ -11981,7 +12580,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Strand"
    }
   },
   {
@@ -12020,7 +12621,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -12059,7 +12662,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -12098,7 +12703,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -12137,7 +12744,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -12176,7 +12785,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -12215,7 +12826,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -12254,7 +12867,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -12293,7 +12908,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Sandnes"
    }
   },
   {
@@ -12332,7 +12949,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -12371,7 +12990,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Strand"
    }
   },
   {
@@ -12410,7 +13031,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -12449,7 +13072,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Vestland",
+    "Kommune": "Bømlo"
    }
   },
   {
@@ -12488,7 +13113,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Vestland",
+    "Kommune": "Bømlo"
    }
   },
   {
@@ -12527,7 +13154,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Kvitsøy"
    }
   },
   {
@@ -12566,7 +13195,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -12605,7 +13236,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -12644,7 +13277,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Stavanger"
    }
   },
   {
@@ -12683,7 +13318,9 @@
     "source_urls": [
      "https://stavangerdykk.no/kart/"
     ],
-    "verified_date": "2026-12-22"
+    "verified_date": "2026-12-22",
+    "Fylke": "Rogaland",
+    "Kommune": "Strand"
    }
   },
   {
@@ -12716,7 +13353,8 @@
     "source_urls": [
      "https://www.facebook.com/grenlanddykkeklubb/videos/s%C3%B8ndag-9-august-dykket-vi-p%C3%A5-ar%C3%B8yabratten-10-15-meter-sikt-og-masse-liv/808743422994755/"
     ],
-    "verified_date": "2026-12-24"
+    "verified_date": "2026-12-24",
+    "Fylke": "Telemark"
    }
   },
   {
@@ -12749,7 +13387,8 @@
     "source_urls": [
      "https://www.facebook.com/askoysportsdykk/"
     ],
-    "verified_date": "2026-12-24"
+    "verified_date": "2026-12-24",
+    "Fylke": "Vestland"
    }
   },
   {
@@ -12782,7 +13421,8 @@
     "source_urls": [
      "https://www.rsdk.no/"
     ],
-    "verified_date": "2026-12-24"
+    "verified_date": "2026-12-24",
+    "Fylke": "Akershus"
    }
   },
   {
@@ -12815,7 +13455,8 @@
     "source_urls": [
      "https://www.visitnorway.no/aktiviteter-og-attraksjoner/utendorsaktiviteter/dykking/"
     ],
-    "verified_date": "2026-12-24"
+    "verified_date": "2026-12-24",
+    "Fylke": "Møre og Romsdal"
    }
   },
   {
@@ -12848,7 +13489,8 @@
     "source_urls": [
      "https://www.facebook.com/fonnamedia/videos/vrakdykking-p%C3%A5-hidle/687793021718238/"
     ],
-    "verified_date": "2026-12-24"
+    "verified_date": "2026-12-24",
+    "Fylke": "Vestland"
    }
   }
  ]
