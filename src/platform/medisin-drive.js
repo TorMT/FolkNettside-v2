@@ -1,6 +1,6 @@
 // Private, explicit Google Drive backups for the native MedisinTimer migration.
 // The legacy cross-origin iframe is deliberately NOT read or modified here.
-import {getGoogleAccessToken,getGoogleSessionSnapshot} from "./google-session.js?v=8098a318c7b4ec3e044e633db9a5f9f2c616fef1";
+import {getGoogleAccessToken,getGoogleSessionSnapshot} from "./google-session.js?v=5391f0f1d6bd72f3041dd8c41e17b3cac7871abb";
 const FILE="folk-medisin-v2.json";
 const API="https://www.googleapis.com/drive/v3/files";
 const UPLOAD="https://www.googleapis.com/upload/drive/v3/files";

@@ -6,8 +6,8 @@
  * Do NOT confuse Fusion solid volume (material) with displaced hull volume.
  * There is no automatic hull tagging, hydro enablement, or derived EI.
  */
-import {getJSZip} from "../../vendor/jszip.js?v=8098a318c7b4ec3e044e633db9a5f9f2c616fef1";
-import {parseCADBuffer} from "./cad-runtime.js?v=8098a318c7b4ec3e044e633db9a5f9f2c616fef1";
+import {getJSZip} from "../../vendor/jszip.js?v=5391f0f1d6bd72f3041dd8c41e17b3cac7871abb";
+import {parseCADBuffer} from "./cad-runtime.js?v=5391f0f1d6bd72f3041dd8c41e17b3cac7871abb";
 
 const MAX_ARCHIVE=55*1024*1024, MAX_STEP=25*1024*1024;
 const MAX_JSON=1024*1024, MAX_ENTRIES=30;

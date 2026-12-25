@@ -1,14 +1,14 @@
-import {fetchDiveBathymetry} from "./dive-bathymetry.js?v=8098a318c7b4ec3e044e633db9a5f9f2c616fef1";
-import {loadDiveCatalog} from "./dive-catalog.js?v=8098a318c7b4ec3e044e633db9a5f9f2c616fef1";
-import {mountDiveLog} from "./dive-log.js?v=8098a318c7b4ec3e044e633db9a5f9f2c616fef1";
-import {diveCoordinateAssessment,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureWildlife,diveNeighbours,divePlaceLabel,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js?v=8098a318c7b4ec3e044e633db9a5f9f2c616fef1";
-import {diveFeaturesCSV,diveFeaturesGeoJSON,downloadDiveText} from "./dive-export.js?v=8098a318c7b4ec3e044e633db9a5f9f2c616fef1";
-import {addDiveSpot,readDiveSpots,removeDiveSpot} from "./dive-own-spots.js?v=8098a318c7b4ec3e044e633db9a5f9f2c616fef1";
-import {divePhotoSearchLinks,fetchDivePhotos} from "./dive-photos.js?v=8098a318c7b4ec3e044e633db9a5f9f2c616fef1";
-import {fetchDiveSpecies} from "./dive-species.js?v=8098a318c7b4ec3e044e633db9a5f9f2c616fef1";
-import {RESTRICTION_DISTANCE_M,diveConditionsUrl,diveRestrictionUrl,fetchDiveConditions,fetchDiveRestrictions,fetchDiveWind} from "./dive-conditions.js?v=8098a318c7b4ec3e044e633db9a5f9f2c616fef1";
-import {PARKING_RADIUS_M,directionsUrl,diveDaylight,diveParkingRequests,diveShareUrl,diveTideUrl,fetchDiveParking,fetchDiveTide,parkingSearchUrl,readDiveFavourites,toggleDiveFavourite} from "./dive-logistics.js?v=8098a318c7b4ec3e044e633db9a5f9f2c616fef1";
-import {diveMapLegendHTML,diveMarkerClass,diveMarkerHTML} from "./dive-marker-icons.js?v=8098a318c7b4ec3e044e633db9a5f9f2c616fef1";
+import {fetchDiveBathymetry} from "./dive-bathymetry.js?v=5391f0f1d6bd72f3041dd8c41e17b3cac7871abb";
+import {loadDiveCatalog} from "./dive-catalog.js?v=5391f0f1d6bd72f3041dd8c41e17b3cac7871abb";
+import {mountDiveLog} from "./dive-log.js?v=5391f0f1d6bd72f3041dd8c41e17b3cac7871abb";
+import {diveCoordinateAssessment,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureWildlife,diveNeighbours,divePlaceLabel,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js?v=5391f0f1d6bd72f3041dd8c41e17b3cac7871abb";
+import {diveFeaturesCSV,diveFeaturesGeoJSON,downloadDiveText} from "./dive-export.js?v=5391f0f1d6bd72f3041dd8c41e17b3cac7871abb";
+import {addDiveSpot,readDiveSpots,removeDiveSpot} from "./dive-own-spots.js?v=5391f0f1d6bd72f3041dd8c41e17b3cac7871abb";
+import {divePhotoSearchLinks,fetchDivePhotos} from "./dive-photos.js?v=5391f0f1d6bd72f3041dd8c41e17b3cac7871abb";
+import {fetchDiveSpecies} from "./dive-species.js?v=5391f0f1d6bd72f3041dd8c41e17b3cac7871abb";
+import {RESTRICTION_DISTANCE_M,diveConditionsUrl,diveRestrictionUrl,fetchDiveConditions,fetchDiveRestrictions,fetchDiveWind} from "./dive-conditions.js?v=5391f0f1d6bd72f3041dd8c41e17b3cac7871abb";
+import {PARKING_RADIUS_M,directionsUrl,diveDaylight,diveParkingRequests,diveShareUrl,diveTideUrl,fetchDiveParking,fetchDiveTide,parkingSearchUrl,readDiveFavourites,toggleDiveFavourite} from "./dive-logistics.js?v=5391f0f1d6bd72f3041dd8c41e17b3cac7871abb";
+import {diveMapLegendHTML,diveMarkerClass,diveMarkerHTML} from "./dive-marker-icons.js?v=5391f0f1d6bd72f3041dd8c41e17b3cac7871abb";
 
 function esc(value){
   return String(value??"").replace(/[&<>"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[char]));
@@ -394,7 +394,7 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
       const section=document.createElement("section");
       section.className="dive-photos dive-neighbours";
       section.innerHTML=`<h3>Other sites nearby</h3><ul class="dive-species-list">${near.map(({feature:other,km})=>
-        `<li><button type="button" data-near="${esc(other.properties.ID)}">${esc(other.properties.Navn)}</button><span>${km<1?`${Math.round(km*1000)} m`:`${km.toFixed(1)} km`} · ${esc(diveFeatureLevel(other))}</span></li>`).join("")}</ul>`;
+        `<li><button type="button" data-near="${esc(other.properties.ID)}">${esc(other.properties.Navn)}</button><span>${km<1?`${Math.round(km*1000)} m`:`${km.toFixed(1)} km`}${diveFeatureLevel(other)==="UNKNOWN"?"":`, ${esc((LEVEL_NAMES[diveFeatureLevel(other)]||"").toLowerCase())}`}</span></li>`).join("")}</ul>`;
       section.addEventListener("click",event=>{
         const id=event.target.closest?.("[data-near]")?.dataset.near,other=near.find(item=>String(item.feature.properties.ID)===id);
         if(other)selectFeature(other.feature);
