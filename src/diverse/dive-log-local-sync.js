@@ -2,7 +2,7 @@
  * This is not an atomic cross-tab or cross-device transaction: authoritative
  * concurrency requires transactional server-side compare-and-swap.
  */
-import {mergeDiveLogs,newDiveLog,validateDiveLog} from "./dive-log-model.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
+import {mergeDiveLogs,newDiveLog,validateDiveLog} from "./dive-log-model.js?v=cccc803fdf2b274a7dad3d68007761fafdd32177";
 
 export function reconcileDiveLogLocalWrite(incoming,currentRaw,{previouslySeenRaw=null}={}){
  validateDiveLog(incoming);

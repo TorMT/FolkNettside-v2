@@ -2614,7 +2614,13 @@
   {
    "type": "Feature",
    "id": "LC106",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9258,
+     58.0526
+    ]
+   },
    "properties": {
     "ID": "LC106",
     "Navn": "Terøy",
@@ -2622,8 +2628,8 @@
     "Område": "Lista / Farsund",
     "Kategori": "Naturdykk",
     "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
-    "Lat": null,
-    "Lon": null,
+    "Lat": 58.0526,
+    "Lon": 6.9258,
     "Dybde_min_m": 16,
     "Dybde_max_m": 30,
     "Kilde_nivå": "Ukjent",
@@ -2637,18 +2643,25 @@
     "Vern_kulturminne": null,
     "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
     "Kilde_IDer": "Nettkilder 2026-12",
-    "Notater": "Mulig eldre skipsfunn (ballast og fliser): ikke rør noe.",
+    "Notater": "Mulig eldre skipsfunn (ballast og fliser): ikke rør noe. Omtrentlig kartpunkt fra stedsnavnet «Terøy» i Kartverkets register (CC BY 4.0).",
     "source_urls": [
      "http://fuklogg.blogspot.com/2015/"
     ],
     "verified_date": "2026-12-21",
-    "Fylke": "Agder"
+    "Fylke": "Agder",
+    "Kommune": "Farsund"
    }
   },
   {
    "type": "Feature",
    "id": "LC107",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.8396,
+     58.0817
+    ]
+   },
    "properties": {
     "ID": "LC107",
     "Navn": "Store Håøy øst",
@@ -2656,8 +2669,8 @@
     "Område": "Lista / Farsund",
     "Kategori": "Naturdykk",
     "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
-    "Lat": null,
-    "Lon": null,
+    "Lat": 58.0817,
+    "Lon": 6.8396,
     "Dybde_min_m": null,
     "Dybde_max_m": null,
     "Kilde_nivå": "Ukjent",
@@ -2671,18 +2684,25 @@
     "Vern_kulturminne": null,
     "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
     "Kilde_IDer": "Nettkilder 2026-12",
-    "Notater": "Ligger i le ved frisk vind. Dybde ikke oppgitt.",
+    "Notater": "Ligger i le ved frisk vind. Dybde ikke oppgitt. Omtrentlig kartpunkt fra stedsnavnet «Store Håøy» i Kartverkets register (CC BY 4.0).",
     "source_urls": [
      "http://fuklogg.blogspot.com/2015/"
     ],
     "verified_date": "2026-12-21",
-    "Fylke": "Agder"
+    "Fylke": "Agder",
+    "Kommune": "Farsund"
    }
   },
   {
    "type": "Feature",
    "id": "LC108",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.87153,
+     58.05114
+    ]
+   },
    "properties": {
     "ID": "LC108",
     "Navn": "Lindholmen vest",
@@ -2690,8 +2710,8 @@
     "Område": "Lista / Farsund",
     "Kategori": "Naturdykk",
     "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
-    "Lat": null,
-    "Lon": null,
+    "Lat": 58.05114,
+    "Lon": 6.87153,
     "Dybde_min_m": null,
     "Dybde_max_m": null,
     "Kilde_nivå": "Ukjent",
@@ -2705,12 +2725,13 @@
     "Vern_kulturminne": null,
     "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
     "Kilde_IDer": "Nettkilder 2026-12",
-    "Notater": "Dybde ikke oppgitt.",
+    "Notater": "Dybde ikke oppgitt. Omtrentlig kartpunkt fra stedsnavnet «Lindholmen» i Kartverkets register (CC BY 4.0).",
     "source_urls": [
      "http://fuklogg.blogspot.com/2015/"
     ],
     "verified_date": "2026-12-21",
-    "Fylke": "Agder"
+    "Fylke": "Agder",
+    "Kommune": "Farsund"
    }
   },
   {
@@ -3570,7 +3591,13 @@
   {
    "type": "Feature",
    "id": "LC130",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.2262,
+     59.0422
+    ]
+   },
    "properties": {
     "ID": "LC130",
     "Navn": "Kjerringvik båtforening",
@@ -3578,8 +3605,8 @@
     "Område": "Sandefjord / Vestfold",
     "Kategori": "Naturdykk",
     "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
-    "Lat": null,
-    "Lon": null,
+    "Lat": 59.0422,
+    "Lon": 10.2262,
     "Dybde_min_m": null,
     "Dybde_max_m": 16,
     "Kilde_nivå": "Ukjent",
@@ -3593,12 +3620,13 @@
     "Vern_kulturminne": null,
     "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
     "Kilde_IDer": "Klubbliste",
-    "Notater": "Utstyret må bæres et stykke.",
+    "Notater": "Utstyret må bæres et stykke. Omtrentlig kartpunkt fra stedsnavnet «Kjerringvik» i Kartverkets register (CC BY 4.0).",
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
     "verified_date": "2026-12-21",
-    "Fylke": "Vestfold"
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -3727,7 +3755,13 @@
   {
    "type": "Feature",
    "id": "LC134",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.0699,
+     59.0215
+    ]
+   },
    "properties": {
     "ID": "LC134",
     "Navn": "Gonsbukta",
@@ -3735,8 +3769,8 @@
     "Område": "Sandefjord / Vestfold",
     "Kategori": "Naturdykk",
     "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
-    "Lat": null,
-    "Lon": null,
+    "Lat": 59.0215,
+    "Lon": 10.0699,
     "Dybde_min_m": 0,
     "Dybde_max_m": 25,
     "Kilde_nivå": "Ukjent",
@@ -3750,18 +3784,25 @@
     "Vern_kulturminne": null,
     "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
     "Kilde_IDer": "Klubbliste",
-    "Notater": "Jettegryter.",
+    "Notater": "Jettegryter. Omtrentlig kartpunkt fra stedsnavnet «Gonsbukta» i Kartverkets register (CC BY 4.0).",
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
     "verified_date": "2026-12-21",
-    "Fylke": "Vestfold"
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
    "type": "Feature",
    "id": "LC135",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.0695,
+     59.0187
+    ]
+   },
    "properties": {
     "ID": "LC135",
     "Navn": "Pelikanbukta, Gon",
@@ -3769,8 +3810,8 @@
     "Område": "Sandefjord / Vestfold",
     "Kategori": "Naturdykk",
     "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
-    "Lat": null,
-    "Lon": null,
+    "Lat": 59.0187,
+    "Lon": 10.0695,
     "Dybde_min_m": 0,
     "Dybde_max_m": 40,
     "Kilde_nivå": "Ukjent",
@@ -3784,12 +3825,13 @@
     "Vern_kulturminne": null,
     "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
     "Kilde_IDer": "Klubbliste",
-    "Notater": "Mest liv på 15–20 m.",
+    "Notater": "Mest liv på 15–20 m. Omtrentlig kartpunkt fra stedsnavnet «Pelikanbukta» i Kartverkets register (CC BY 4.0).",
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
     "verified_date": "2026-12-21",
-    "Fylke": "Vestfold"
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -4321,7 +4363,13 @@
   {
    "type": "Feature",
    "id": "LC149",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.1199,
+     58.9619
+    ]
+   },
    "properties": {
     "ID": "LC149",
     "Navn": "Svennerskaten",
@@ -4329,8 +4377,8 @@
     "Område": "Larvik / Svenner",
     "Kategori": "Naturdykk",
     "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
-    "Lat": null,
-    "Lon": null,
+    "Lat": 58.9619,
+    "Lon": 10.1199,
     "Dybde_min_m": 8,
     "Dybde_max_m": 100,
     "Kilde_nivå": "Ukjent",
@@ -4344,12 +4392,13 @@
     "Vern_kulturminne": null,
     "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
     "Kilde_IDer": "Klubbliste",
-    "Notater": "Stuper mot 100 m. Posisjonen i klubbens liste er tydelig feilskrevet og er utelatt.",
+    "Notater": "Stuper mot 100 m. Posisjonen i klubbens liste er tydelig feilskrevet og er utelatt. Omtrentlig kartpunkt fra stedsnavnet «Svennerskaten» i Kartverkets register (CC BY 4.0).",
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
     "verified_date": "2026-12-21",
-    "Fylke": "Vestfold"
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -4560,7 +4609,13 @@
   {
    "type": "Feature",
    "id": "LC155",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.0888,
+     59.0065
+    ]
+   },
    "properties": {
     "ID": "LC155",
     "Navn": "Skåreskjæra",
@@ -4568,8 +4623,8 @@
     "Område": "Sandefjord / Vestfold",
     "Kategori": "Naturdykk",
     "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
-    "Lat": null,
-    "Lon": null,
+    "Lat": 59.0065,
+    "Lon": 10.0888,
     "Dybde_min_m": 8,
     "Dybde_max_m": 60,
     "Kilde_nivå": "Ukjent",
@@ -4583,12 +4638,13 @@
     "Vern_kulturminne": null,
     "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
     "Kilde_IDer": "Klubbliste",
-    "Notater": null,
+    "Notater": "Omtrentlig kartpunkt fra stedsnavnet «Skåreskjæra» i Kartverkets register (CC BY 4.0).",
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
     "verified_date": "2026-12-21",
-    "Fylke": "Vestfold"
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -4717,7 +4773,13 @@
   {
    "type": "Feature",
    "id": "LC159",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.1778,
+     58.9711
+    ]
+   },
    "properties": {
     "ID": "LC159",
     "Navn": "Veslehetta",
@@ -4725,8 +4787,8 @@
     "Område": "Sandefjord / Vestfold",
     "Kategori": "Naturdykk",
     "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
-    "Lat": null,
-    "Lon": null,
+    "Lat": 58.9711,
+    "Lon": 10.1778,
     "Dybde_min_m": 10,
     "Dybde_max_m": 40,
     "Kilde_nivå": "Ukjent",
@@ -4740,12 +4802,13 @@
     "Vern_kulturminne": null,
     "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
     "Kilde_IDer": "Klubbliste",
-    "Notater": "Teglrør på ca. 18 m.",
+    "Notater": "Teglrør på ca. 18 m. Omtrentlig kartpunkt fra stedsnavnet «Veslehetta» i Kartverkets register (CC BY 4.0).",
     "source_urls": [
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
     "verified_date": "2026-12-21",
-    "Fylke": "Vestfold"
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
    }
   },
   {
@@ -5855,8 +5918,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     10.9847,
-     59.294817
+     10.59449,
+     59.17594
     ]
    },
    "properties": {
@@ -5866,8 +5929,8 @@
     "Område": "Tønsberg / Færder",
     "Kategori": "Naturdykk",
     "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
-    "Lat": 59.294817,
-    "Lon": 10.9847,
+    "Lat": 59.17594,
+    "Lon": 10.59449,
     "Dybde_min_m": 5,
     "Dybde_max_m": 54,
     "Kilde_nivå": "Ukjent",
@@ -5881,14 +5944,13 @@
     "Vern_kulturminne": null,
     "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
     "Kilde_IDer": "Klubbliste",
-    "Notater": "Sprekker og overheng. Punktet fra kilden ligger 8,9 km inne på land og er feil; ikke bruk koordinatet.",
+    "Notater": "Sprekker og overheng. Omtrentlig kartpunkt fra stedsnavnet «Lille Rauer» i Kartverkets register (CC BY 4.0).",
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
     "verified_date": "2026-12-21",
-    "Fylke": "Østfold",
-    "Kommune": "Fredrikstad",
-    "Innland_km": 8.9
+    "Fylke": "Vestfold",
+    "Kommune": "Færder"
    }
   },
   {
@@ -7609,7 +7671,13 @@
   {
    "type": "Feature",
    "id": "LC230",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6036,
+     58.3389
+    ]
+   },
    "properties": {
     "ID": "LC230",
     "Navn": "Rønnes, Grimstad",
@@ -7617,8 +7685,8 @@
     "Område": "Grimstad",
     "Kategori": "Naturdykk",
     "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
-    "Lat": null,
-    "Lon": null,
+    "Lat": 58.3389,
+    "Lon": 8.6036,
     "Dybde_min_m": 10,
     "Dybde_max_m": 35,
     "Kilde_nivå": "Ukjent",
@@ -7632,18 +7700,25 @@
     "Vern_kulturminne": null,
     "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
     "Kilde_IDer": "Klubbliste",
-    "Notater": "Kartlenken er lik Drotningvika, så posisjonen er utelatt.",
+    "Notater": "Kartlenken er lik Drotningvika, så posisjonen er utelatt. Omtrentlig kartpunkt fra stedsnavnet «Rønnes» i Kartverkets register (CC BY 4.0).",
     "source_urls": [
      "https://www.uvktriton.no/dykkesteder-2/"
     ],
     "verified_date": "2026-12-21",
-    "Fylke": "Agder"
+    "Fylke": "Agder",
+    "Kommune": "Grimstad"
    }
   },
   {
    "type": "Feature",
    "id": "LC231",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.7077,
+     62.3151
+    ]
+   },
    "properties": {
     "ID": "LC231",
     "Navn": "Jensholmen",
@@ -7651,8 +7726,8 @@
     "Område": "Herøy / Fosnavåg",
     "Kategori": "Naturdykk",
     "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
-    "Lat": null,
-    "Lon": null,
+    "Lat": 62.3151,
+    "Lon": 5.7077,
     "Dybde_min_m": 10,
     "Dybde_max_m": 30,
     "Kilde_nivå": "Ukjent",
@@ -7666,18 +7741,25 @@
     "Vern_kulturminne": null,
     "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
     "Kilde_IDer": "Klubbliste",
-    "Notater": "To skjær ca. 100 m nord for anlegget.",
+    "Notater": "To skjær ca. 100 m nord for anlegget. Omtrentlig kartpunkt fra stedsnavnet «Jensholmen» i Kartverkets register (CC BY 4.0).",
     "source_urls": [
      "http://www.heroydk.no/index.php/jensholmen"
     ],
     "verified_date": "2026-12-21",
-    "Fylke": "Møre og Romsdal"
+    "Fylke": "Møre og Romsdal",
+    "Kommune": "Herøy"
    }
   },
   {
    "type": "Feature",
    "id": "LC232",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.746,
+     62.3568
+    ]
+   },
    "properties": {
     "ID": "LC232",
     "Navn": "Bøholmen",
@@ -7685,8 +7767,8 @@
     "Område": "Herøy / Fosnavåg",
     "Kategori": "Naturdykk",
     "Status": "Fra dykkeklubbens egen liste; ikke kontrollert på stedet",
-    "Lat": null,
-    "Lon": null,
+    "Lat": 62.3568,
+    "Lon": 5.746,
     "Dybde_min_m": 2,
     "Dybde_max_m": 20,
     "Kilde_nivå": "Ukjent",
@@ -7700,12 +7782,13 @@
     "Vern_kulturminne": null,
     "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
     "Kilde_IDer": "Klubbliste",
-    "Notater": null,
+    "Notater": "Omtrentlig kartpunkt fra stedsnavnet «Bøholmen» i Kartverkets register (CC BY 4.0).",
     "source_urls": [
      "http://www.heroydk.no/index.php/boholmen"
     ],
     "verified_date": "2026-12-21",
-    "Fylke": "Møre og Romsdal"
+    "Fylke": "Møre og Romsdal",
+    "Kommune": "Herøy"
    }
   },
   {
@@ -13396,7 +13479,13 @@
   {
    "type": "Feature",
    "id": "LC372",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.4891,
+     59.8237
+    ]
+   },
    "properties": {
     "ID": "LC372",
     "Navn": "Blakstadbukta",
@@ -13404,8 +13493,8 @@
     "Område": "Asker / Oslofjorden",
     "Kategori": "Naturdykk",
     "Status": "Omtalt på åpen nettside; ikke kontrollert på stedet",
-    "Lat": null,
-    "Lon": null,
+    "Lat": 59.8237,
+    "Lon": 10.4891,
     "Dybde_min_m": null,
     "Dybde_max_m": null,
     "Kilde_nivå": "Ukjent",
@@ -13419,12 +13508,13 @@
     "Vern_kulturminne": null,
     "Datakvalitet": "C – bare navn og kort omtale, posisjon mangler",
     "Kilde_IDer": "Klubbliste",
-    "Notater": "Sted for klubbdykk i Røyken Sportsdykkerklubb. Posisjon er ikke oppgitt i kilden.",
+    "Notater": "Sted for klubbdykk i Røyken Sportsdykkerklubb. Omtrentlig kartpunkt fra stedsnavnet «Blakstadbukta» i Kartverkets register (CC BY 4.0).",
     "source_urls": [
      "https://www.rsdk.no/"
     ],
     "verified_date": "2026-12-24",
-    "Fylke": "Akershus"
+    "Fylke": "Akershus",
+    "Kommune": "Asker"
    }
   },
   {

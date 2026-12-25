@@ -1,4 +1,4 @@
-import {FLUIDS,fluidProperties} from "./fluid-properties.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
+import {FLUIDS,fluidProperties} from "./fluid-properties.js?v=cccc803fdf2b274a7dad3d68007761fafdd32177";
 
 function card(label,value,unit,description){
   return `<div class="tool-result-card"><span>${label}</span><strong>${value}</strong><small>${unit}</small><p>${description}</p></div>`;

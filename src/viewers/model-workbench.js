@@ -1,9 +1,9 @@
-import {mountModelScene} from "../model/model-scene.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
-import {mountWaveControls} from "../model/model-wave-controls.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
-import {mountAssemblyInspector} from "./assembly-inspector.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
-import {connectSpaceMouse} from "../model/spacemouse-webhid.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
-import {spaceMouseMovement} from "../model/spacemouse-motion.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
-import {readSpaceMouseSettings,writeSpaceMouseSettings} from "../model/spacemouse-settings.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
+import {mountModelScene} from "../model/model-scene.js?v=cccc803fdf2b274a7dad3d68007761fafdd32177";
+import {mountWaveControls} from "../model/model-wave-controls.js?v=cccc803fdf2b274a7dad3d68007761fafdd32177";
+import {mountAssemblyInspector} from "./assembly-inspector.js?v=cccc803fdf2b274a7dad3d68007761fafdd32177";
+import {connectSpaceMouse} from "../model/spacemouse-webhid.js?v=cccc803fdf2b274a7dad3d68007761fafdd32177";
+import {spaceMouseMovement} from "../model/spacemouse-motion.js?v=cccc803fdf2b274a7dad3d68007761fafdd32177";
+import {readSpaceMouseSettings,writeSpaceMouseSettings} from "../model/spacemouse-settings.js?v=cccc803fdf2b274a7dad3d68007761fafdd32177";
 
 export async function renderModelWorkbench(container,model,{showSidebar=false,mobileCompact=false}={}){
   container.innerHTML=`<div class="model-viewer-workbench ${mobileCompact?"model-viewer-mobile-compact":""}">

@@ -1,9 +1,10 @@
-import {diveDistanceKm,diveFeatureCountry,diveFeaturePoint,diveOriginalId} from "./dive-core.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
+import {diveDistanceKm,diveFeatureCountry,diveFeaturePoint,diveOriginalId} from "./dive-core.js?v=cccc803fdf2b274a7dad3d68007761fafdd32177";
 
 export const DIVE_CATALOG_FILES=[
   "./data/diving/norway-additions.geojson",
   "./data/diving/local-enrichments.geojson",
   "./data/diving/norway-supplement.geojson",
+  "./data/diving/norway-species-sites.geojson",
   ...Array.from({length:6},(_,i)=>`./data/diving/dykkekart-${String(i+1).padStart(2,"0")}.geojson`),
   ...Array.from({length:7},(_,i)=>`./data/diving/open-divemap-${String(i+1).padStart(2,"0")}.geojson`),
   ...Array.from({length:4},(_,i)=>`./data/diving/osm-vibe-${String(i+1).padStart(2,"0")}.geojson`),
@@ -30,6 +31,7 @@ export function diveSourceGroup(feature){
   const id=String(p.ID||feature?.id||"");
   if(diveOriginalId(id))return "original";
   if(ids.includes("pingvin")||ids.includes("scarsbrook")||ids.includes("dykkekart")||ids.includes("reefradar")||id.startsWith("LC"))return "local";
+  if(id.startsWith("GB"))return "gbif";
   if(ids.includes("opendivemap")||id.startsWith("OD"))return "opendivemap";
   if(ids.includes("openstreetmap")||id.startsWith("OS"))return "osm";
   if(ids.includes("underwateratlas")||id.startsWith("GL"))return "atlas";
@@ -39,7 +41,8 @@ export function diveSourceGroup(feature){
 // history fit. Sites that are only neighbours (a jetty and the barge beside it) are not here.
 const REVIEWED_SAME=[["NO0653","DK0272"],["NO0767","DK0223"],["NO0032","DK0033"],["NO0634","DK0120"],["NO0630","DK0119"],["NO0046","DK0269"],
   ["NO0756","DK0289"],["NO0743","DK0285"],["NO0240","OSN663871180"],["W006","NO0331"],["W003","NO0261"],["W002","NO0148"],["W013","NO0598"],
-  ["X015","NO0759"],["NO0541","DK0116"],["NO0457","DK0115"],["NO0208","DK0303"],["NO0330","DK0176"]];
+  ["X015","NO0759"],["NO0541","DK0116"],["NO0457","DK0115"],["NO0208","DK0303"],["NO0330","DK0176"],["NO0622","LC013"],["DK0143","LC015"],["DK0123","LC016"],["DK0124","LC017"],
+  ["LC060","NO0702"],["LC042","NO0317"],["DK0219","NO0802"]];
 function samePlace(a,b){
   if(diveCountry(a)!==diveCountry(b)||
     normalized(a.properties?.Navn)!==normalized(b.properties?.Navn))return false;

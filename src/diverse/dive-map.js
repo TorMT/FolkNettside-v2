@@ -1,14 +1,14 @@
-import {fetchDiveBathymetry} from "./dive-bathymetry.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
-import {loadDiveCatalog} from "./dive-catalog.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
-import {mountDiveLog} from "./dive-log.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
-import {diveCoordinateAssessment,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureWildlife,diveNeighbours,divePlaceLabel,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
-import {diveFeaturesCSV,diveFeaturesGeoJSON,downloadDiveText} from "./dive-export.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
-import {addDiveSpot,readDiveSpots,removeDiveSpot} from "./dive-own-spots.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
-import {divePhotoSearchLinks,fetchDivePhotos} from "./dive-photos.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
-import {fetchDiveSpecies} from "./dive-species.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
-import {RESTRICTION_DISTANCE_M,diveConditionsUrl,diveRestrictionUrl,fetchDiveConditions,fetchDiveRestrictions,fetchDiveWind} from "./dive-conditions.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
-import {PARKING_RADIUS_M,directionsUrl,diveDaylight,diveParkingRequests,diveShareUrl,diveTideUrl,fetchDiveParking,fetchDiveTide,parkingSearchUrl,readDiveFavourites,toggleDiveFavourite} from "./dive-logistics.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
-import {diveMapLegendHTML,diveMarkerClass,diveMarkerHTML} from "./dive-marker-icons.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
+import {fetchDiveBathymetry} from "./dive-bathymetry.js?v=cccc803fdf2b274a7dad3d68007761fafdd32177";
+import {loadDiveCatalog} from "./dive-catalog.js?v=cccc803fdf2b274a7dad3d68007761fafdd32177";
+import {mountDiveLog} from "./dive-log.js?v=cccc803fdf2b274a7dad3d68007761fafdd32177";
+import {diveCoordinateAssessment,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureWildlife,diveNeighbours,divePlaceLabel,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js?v=cccc803fdf2b274a7dad3d68007761fafdd32177";
+import {diveFeaturesCSV,diveFeaturesGeoJSON,downloadDiveText} from "./dive-export.js?v=cccc803fdf2b274a7dad3d68007761fafdd32177";
+import {addDiveSpot,readDiveSpots,removeDiveSpot} from "./dive-own-spots.js?v=cccc803fdf2b274a7dad3d68007761fafdd32177";
+import {divePhotoSearchLinks,fetchDivePhotos} from "./dive-photos.js?v=cccc803fdf2b274a7dad3d68007761fafdd32177";
+import {fetchDiveSpecies} from "./dive-species.js?v=cccc803fdf2b274a7dad3d68007761fafdd32177";
+import {RESTRICTION_DISTANCE_M,diveConditionsUrl,diveRestrictionUrl,fetchDiveConditions,fetchDiveRestrictions,fetchDiveWind} from "./dive-conditions.js?v=cccc803fdf2b274a7dad3d68007761fafdd32177";
+import {PARKING_RADIUS_M,directionsUrl,diveDaylight,diveParkingRequests,diveShareUrl,diveTideUrl,fetchDiveParking,fetchDiveTide,parkingSearchUrl,readDiveFavourites,toggleDiveFavourite} from "./dive-logistics.js?v=cccc803fdf2b274a7dad3d68007761fafdd32177";
+import {diveMapLegendHTML,diveMarkerClass,diveMarkerHTML} from "./dive-marker-icons.js?v=cccc803fdf2b274a7dad3d68007761fafdd32177";
 
 function esc(value){
   return String(value??"").replace(/[&<>"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[char]));
@@ -52,6 +52,7 @@ function featureDetail(feature,{origin=null}={}){
     ${p.Vrak_historie?`<p><b>Wreck:</b> ${esc(p.Vrak_historie)}</p>`:""}
     ${p.Vern_kulturminne?`<p><b>Protection:</b> ${esc(p.Vern_kulturminne)}</p>`:""}
     ${diveFeatureCountry(feature)==="Norge"?'<p><b>Emergency in Norway:</b> <a href="tel:113">113</a> medical · <a href="tel:120">120</a> at sea (VHF 16)</p>':""}
+    ${p.Lisens?`<p><b>Data licence:</b> ${esc(p.Lisens)}</p>`:""}
     <div class="dive-detail-foot"><span>${esc(p.Datakvalitet||"Quality not set")}</span><span>Checked ${esc(p.verified_date||"unknown")}</span></div>
     <div class="dive-source-links">${sourceLinks(p)}</div>
     <div class="dive-source-links dive-photo-links"><span>Photos:</span>${divePhotoSearchLinks(feature).map(link=>`<a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.label)}</a>`).join("")}</div>
@@ -136,7 +137,7 @@ export function diveMapHTML(){
       <button class="btn dive-location-button" id="dive-locate" type="button" aria-describedby="dive-location-status">Use my location</button>
       <button class="btn dive-location-button" id="dive-reset" type="button">Clear filters</button>
       <details class="dive-more-filters"><summary>More filters<span id="dive-more-count"></span></summary><div>
-        <label><span>Source</span><select id="dive-source"><option value="all">All sources</option><option value="original">Trondheim master</option><option value="local">Local guides / Dykkekart.no</option><option value="dykkepedia">Dykkepedia</option><option value="opendivemap">OpenDiveMap</option><option value="osm">OpenStreetMap / Dive Vibe</option><option value="atlas">World ranking</option></select></label>
+        <label><span>Source</span><select id="dive-source"><option value="all">All sources</option><option value="original">Trondheim master</option><option value="local">Local guides / Dykkekart.no</option><option value="dykkepedia">Dykkepedia</option><option value="gbif">Divers' species records (GBIF)</option><option value="opendivemap">OpenDiveMap</option><option value="osm">OpenStreetMap / Dive Vibe</option><option value="atlas">World ranking</option></select></label>
         <label><span>Level</span><select id="dive-level"><option value="all">All</option><option>P1</option><option>P2</option><option>P3</option><option value="TECH">Technical</option><option value="UNKNOWN">Unrated</option></select></label>
         <label><span>Data quality</span><select id="dive-quality"><option value="all">All</option><option value="A">A · strongest</option><option value="B">B · usable</option><option value="C">C · verify</option></select></label>
         <label><span>Max depth</span><input id="dive-depth" type="number" min="0" step="1" placeholder="m"></label>
