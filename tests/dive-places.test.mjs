@@ -30,7 +30,9 @@ test("country spellings are unified and test entries are gone",()=>{
   for(const name of ["USA","Türkiye","Curacao","Ukjent","Antigua and Barbuda"])assert.ok(!names.has(name),name);
   for(const id of ["OD00015","OD00990","OD01238","OD02775"])assert.equal(byId(id),undefined);
   assert.equal(diveFeatureCountry(byId("DK0022")),"Greece");
-  assert.equal(diveFeaturePoint(byId("D027")),null);
+  for(const id of ["D027","LC187"])assert.equal(diveFeaturePoint(byId(id)),null);
+  assert.ok(byId("NO0330").properties.Innland_km>1&&!byId("D003").properties.Innland_km);
+  assert.ok(!norway.some(feature=>["Hábmer","Dielddanuorri"].includes(feature.properties.Kommune)));
 });
 test("neighbours are sorted, limited and never the site itself",()=>{
   const near=diveNeighbours(byId("D003"),features);

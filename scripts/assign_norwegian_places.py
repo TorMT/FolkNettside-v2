@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write Fylke and Kommune on Norwegian dive sites. Safe to run again.
+"""Write Fylke, Kommune and Innland_km (only if over 1 km) on Norwegian dive sites. Safe to run again.
 
 Usage: assign_norwegian_places.py Kommuner-M.geojson Fylker-M.geojson
 Boundaries: https://github.com/robhop/fylker-og-kommuner (Kartverket, CC BY 4.0).
@@ -10,10 +10,12 @@ import json, math, re, sys
 from pathlib import Path
 from shapely import affinity
 from shapely.geometry import Point, shape
+from shapely.ops import unary_union
 
 DATA = Path(__file__).resolve().parent.parent / "data" / "diving"
 SAMI_FIRST = {"Gáivuotna": "Kåfjord", "Unjárga": "Nesseby", "Deatnu": "Tana", "Loabák": "Lavangen", "Snåase": "Snåsa",
-              "Kárášjohka": "Karasjok", "Guovdageaidnu": "Kautokeino", "Raarvihke": "Røyrvik", "Aarborte": "Hattfjelldal"}
+              "Kárášjohka": "Karasjok", "Guovdageaidnu": "Kautokeino", "Raarvihke": "Røyrvik", "Aarborte": "Hattfjelldal",
+              "Hábmer": "Hamarøy", "Dielddanuorri": "Tjeldsund"}
 
 def norwegian(name):
     first = name.split(" - ")[0].strip()
@@ -30,20 +32,31 @@ def main(municipality_path, county_path):
     for county, name, _ in areas:
         by_name.setdefault(name, set()).add(county)
 
+    # Municipal borders cross land, so the distance to the sea is measured to the edge of the whole country.
+    country = unary_union([area.buffer(1e-4) for _, _, area in areas])
+
+    def inland_km(lat, lon, to_own_border):
+        if to_own_border * 111.32 > 60:
+            return 60
+        point, squeeze = Point(lon, lat), math.cos(math.radians(lat))
+        near = country.boundary.intersection(point.buffer(1.2))
+        return affinity.scale(near, squeeze, 1, origin=(lon, lat)).distance(point) * 111.32 if not near.is_empty else 60
+
     def nearest(lat, lon):
         if lat > 73:
-            return "Svalbard", None
+            return "Svalbard", None, 0
         point, squeeze, best = Point(lon, lat), math.cos(math.radians(lat)), None
         for county, name, area in areas:
             west, south, east, north = area.bounds
             if not (west - 3 < lon < east + 3 and south - 1.5 < lat < north + 1.5):
                 continue
             if area.contains(point):
-                return county, name
+                inland = affinity.scale(area.boundary, squeeze, 1, origin=(lon, lat)).distance(point)
+                return county, name, inland_km(lat, lon, inland)
             distance = affinity.scale(area, squeeze, 1, origin=(lon, lat)).distance(point)
             if best is None or distance < best[0]:
                 best = (distance, county, name)
-        return best[1:] if best else (None, None)
+        return (*best[1:], 0) if best else (None, None, 0)
 
     def from_text(text):
         for word in re.split(r"[,/()]", text or ""):
@@ -69,15 +82,19 @@ def main(municipality_path, county_path):
                 continue
             p.pop("Fylke", None)
             p.pop("Kommune", None)
+            p.pop("Innland_km", None)
+            inland = 0
             if feature.get("geometry"):
                 lon, lat = feature["geometry"]["coordinates"][:2]
-                county, name = nearest(lat, lon)
+                county, name, inland = nearest(lat, lon)
             else:
                 county, name = from_text(p.get("Område")), None
             if county:
                 p["Fylke"] = county
             if name:
                 p["Kommune"] = name
+            if inland > 1:
+                p["Innland_km"] = round(inland, 1)
         path.write_text(json.dumps(data, ensure_ascii=False, **style) + raw[len(raw.rstrip("\n")):], encoding="utf-8")
 
 if __name__ == "__main__":

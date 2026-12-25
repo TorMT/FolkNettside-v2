@@ -24,6 +24,7 @@ test("tide table is parsed and only offered in Norway",()=>{
   const rows=parseDiveTide('<data><waterlevel value="315.8" time="2026-12-25T23:52:00+00:00" flag="high"/><waterlevel value="63.8" time="2026-12-26T05:56:00+00:00" flag="low"/></data>');
   assert.deepEqual(rows[0],{time:Date.parse("2026-12-25T23:52:00Z"),level:316,high:true});assert.equal(rows[1].high,false);
   assert.equal(diveTideUrl(site(12,121,"Philippines")),null);
+  const lake=site();lake.properties.Innland_km=5.5;assert.equal(diveTideUrl(lake),null);
 });
 test("daylight handles Trondheim in winter and polar night",()=>{
   const sun=diveDaylight({lat:63.43,lon:10.4},Date.parse("2026-12-25T12:00:00Z"));

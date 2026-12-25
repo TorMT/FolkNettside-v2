@@ -2068,7 +2068,8 @@
         "Koordinat_kilde": "Dykkepedia publikumskoordinat, ikke kontrollert nedstigningspunkt",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
         "Fylke": "Innlandet",
-        "Kommune": "Ringsaker"
+        "Kommune": "Ringsaker",
+        "Innland_km": 94.1
       }
     },
     {
@@ -4671,7 +4672,7 @@
         "Koordinat_kilde": "Dykkepedia publikumskoordinat, ikke kontrollert nedstigningspunkt",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
         "Fylke": "Troms",
-        "Kommune": "Dielddanuorri"
+        "Kommune": "Tjeldsund"
       }
     },
     {
@@ -6700,7 +6701,8 @@
         "Koordinat_kilde": "Dykkepedia publikumskoordinat, ikke kontrollert nedstigningspunkt",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
         "Fylke": "Rogaland",
-        "Kommune": "Bjerkreim"
+        "Kommune": "Bjerkreim",
+        "Innland_km": 11.6
       }
     },
     {
@@ -8390,7 +8392,8 @@
         "Koordinat_kilde": "Dykkepedia publikumskoordinat, ikke kontrollert nedstigningspunkt",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
         "Fylke": "Telemark",
-        "Kommune": "Fyresdal"
+        "Kommune": "Fyresdal",
+        "Innland_km": 53.9
       }
     },
     {
@@ -8476,7 +8479,7 @@
         "Koordinat_kilde": "Dykkepedia publikumskoordinat, ikke kontrollert nedstigningspunkt",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
         "Fylke": "Nordland",
-        "Kommune": "Hábmer"
+        "Kommune": "Hamarøy"
       }
     },
     {
@@ -10479,7 +10482,8 @@
         "Koordinat_kilde": "Dykkepedia publikumskoordinat, ikke kontrollert nedstigningspunkt",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
         "Fylke": "Vestland",
-        "Kommune": "Ullensvang"
+        "Kommune": "Ullensvang",
+        "Innland_km": 41.5
       }
     },
     {
@@ -12450,7 +12454,8 @@
         "verified_date": "2026-11-01",
         "Koordinat_kilde": "Dykkepedia publikumskoordinat, ikke kontrollert nedstigningspunkt",
         "Fylke": "Møre og Romsdal",
-        "Kommune": "Volda"
+        "Kommune": "Volda",
+        "Innland_km": 8.8
       }
     },
     {
@@ -12904,7 +12909,8 @@
         "Koordinat_kilde": "Dykkepedia publikumskoordinat, ikke kontrollert nedstigningspunkt",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
         "Fylke": "Buskerud",
-        "Kommune": "Modum"
+        "Kommune": "Modum",
+        "Innland_km": 27.9
       }
     },
     {
@@ -13782,7 +13788,8 @@
         "Koordinat_kilde": "Dykkepedia publikumskoordinat, ikke kontrollert nedstigningspunkt",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
         "Fylke": "Nordland",
-        "Kommune": "Narvik"
+        "Kommune": "Narvik",
+        "Innland_km": 5.5
       }
     },
     {
@@ -14765,7 +14772,8 @@
         "verified_date": "2026-11-01",
         "Koordinat_kilde": "Dykkepedia publikumskoordinat, ikke kontrollert nedstigningspunkt",
         "Fylke": "Østfold",
-        "Kommune": "Aremark"
+        "Kommune": "Aremark",
+        "Innland_km": 7.0
       }
     },
     {
@@ -17532,7 +17540,8 @@
         "Koordinat_kilde": "Dykkepedia publikumskoordinat, ikke kontrollert nedstigningspunkt",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
         "Fylke": "Møre og Romsdal",
-        "Kommune": "Ørsta"
+        "Kommune": "Ørsta",
+        "Innland_km": 4.4
       }
     },
     {
@@ -19936,7 +19945,8 @@
         "Koordinat_kilde": "Dykkepedia publikumskoordinat, ikke kontrollert nedstigningspunkt",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
         "Fylke": "Telemark",
-        "Kommune": "Skien"
+        "Kommune": "Skien",
+        "Innland_km": 5.2
       }
     },
     {
@@ -23658,7 +23668,8 @@
         "Koordinat_kilde": "Dykkepedia publikumskoordinat, ikke kontrollert nedstigningspunkt",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
         "Fylke": "Rogaland",
-        "Kommune": "Sandnes"
+        "Kommune": "Sandnes",
+        "Innland_km": 8.4
       }
     },
     {
@@ -24166,7 +24177,7 @@
         "verified_date": "2026-11-01",
         "Koordinat_kilde": "Dykkepedia publikumskoordinat, ikke kontrollert nedstigningspunkt",
         "Fylke": "Troms",
-        "Kommune": "Dielddanuorri"
+        "Kommune": "Tjeldsund"
       }
     },
     {
@@ -29382,7 +29393,8 @@
         "Koordinat_kilde": "Dykkepedia publikumskoordinat, ikke kontrollert nedstigningspunkt",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
         "Fylke": "Telemark",
-        "Kommune": "Tinn"
+        "Kommune": "Tinn",
+        "Innland_km": 98.5
       }
     },
     {
@@ -31414,7 +31426,8 @@
         "Koordinat_kilde": "Dykkepedia publikumskoordinat, ikke kontrollert nedstigningspunkt",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
         "Fylke": "Vestland",
-        "Kommune": "Ullensvang"
+        "Kommune": "Ullensvang",
+        "Innland_km": 40.6
       }
     },
     {
@@ -31801,7 +31814,8 @@
         "Koordinat_kilde": "Dykkepedia publikumskoordinat, ikke kontrollert nedstigningspunkt",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
         "Fylke": "Vestland",
-        "Kommune": "Ullensvang"
+        "Kommune": "Ullensvang",
+        "Innland_km": 26.7
       }
     },
     {
@@ -33656,7 +33670,8 @@
         "Koordinat_kilde": "Dykkepedia publikumskoordinat, ikke kontrollert nedstigningspunkt",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
         "Fylke": "Vestland",
-        "Kommune": "Årdal"
+        "Kommune": "Årdal",
+        "Innland_km": 8.5
       }
     },
     {
@@ -33858,7 +33873,8 @@
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
         "Koordinat_kilde": "Dykkepedia publikumskoordinat, ikke kontrollert nedstigningspunkt",
         "Fylke": "Nordland",
-        "Kommune": "Saltdal"
+        "Kommune": "Saltdal",
+        "Innland_km": 21.1
       }
     },
     {
@@ -34186,7 +34202,8 @@
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
         "Koordinat_kilde": "Dykkepedia publikumskoordinat, ikke kontrollert nedstigningspunkt",
         "Fylke": "Nordland",
-        "Kommune": "Brønnøy"
+        "Kommune": "Brønnøy",
+        "Innland_km": 4.7
       }
     },
     {

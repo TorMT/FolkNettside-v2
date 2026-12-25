@@ -316,19 +316,21 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
         .catch(()=>{if(!disposed)box.textContent="Could not check access bans right now. Look the area up in Naturbase before you go."});
     }
     if(diveConditionsUrl(feature)){
+      const inland=Boolean(feature.properties?.Innland_km);
       const section=document.createElement("section");
       section.className="dive-photos dive-conditions";
-      section.innerHTML='<strong>Sea conditions</strong><div role="status"><button class="btn" type="button">Show sea, wind, tide and daylight</button></div>';
+      section.innerHTML='<strong>Sea conditions</strong><div role="status"><button class="btn" type="button">Show weather and sea</button></div>';
+      if(inland)section.querySelector("button").textContent="Show wind and daylight";
       elements.inspector.querySelector(".dive-species")?.before(section);
       const box=section.lastElementChild;
       box.querySelector("button").addEventListener("click",()=>{
         box.textContent="Asking MET Norway and Kartverket…";
         const part=(promise,html,failed)=>promise.then(html).catch(()=>`<p>${failed}</p>`);
         Promise.all([
-          part(fetchDiveConditions(feature,conditionsFetch),conditionsHTML,"The sea forecast is unavailable right now."),
+          inland?"":part(fetchDiveConditions(feature,conditionsFetch),conditionsHTML,"The sea forecast is unavailable right now."),
           part(fetchDiveWind(feature,conditionsFetch),windHTML,"The wind forecast is unavailable right now."),
           diveTideUrl(feature)?part(fetchDiveTide(feature,conditionsFetch),tideHTML,"The tide table is unavailable right now."):""
-        ]).then(([sea,wind,tide])=>{if(!disposed)box.innerHTML=(diveTideUrl(feature)?daylightHTML(diveFeaturePoint(feature)):"")+wind+sea+tide});
+        ]).then(([sea,wind,tide])=>{if(!disposed)box.innerHTML=(diveFeatureCountry(feature)==="Norge"?daylightHTML(diveFeaturePoint(feature)):"")+wind+sea+tide+(inland?`<p>${feature.properties.Innland_km} km from the sea: no tide or sea forecast here. Wind: MET Norway (CC BY 4.0).</p>`:"")});
       });
     }
     const estimate=elements.inspector.querySelector("[data-dive-depth-estimate]");
