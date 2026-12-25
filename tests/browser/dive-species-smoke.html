@@ -9,12 +9,18 @@ try{
   const make=(species,speciesKey,n)=>Array.from({length:n},()=>({species,speciesKey,eventDate:"2024-05-01"}));
   const results=[...make("Anarhichas lupus",1,4),...make("Gadus morhua",2,9),...make("Limacia clavigera",3,2),...Array.from({length:14},(_,i)=>make(`Testus species${i}`,10+i,1)).flat()];
   await mountDiveMap(root,{dataUrl:"../../data/diving/trondheim-sites.geojson",photoFetch:async()=>({ok:true,json:async()=>({})}),
-    speciesFetch:async url=>({ok:true,json:async()=>({endOfRecords:true,results:url.includes("taxonKey=549")?results:[]})})});
+    speciesFetch:async url=>({ok:true,json:async()=>({endOfRecords:true,results:url.includes("taxonKey=549")?results:[]})}),
+    conditionsFetch:async url=>({ok:true,status:200,json:async()=>url.includes("api.met.no")
+      ?{properties:{meta:{},timeseries:[{time:new Date(Math.floor(Date.now()/36e5)*36e5).toISOString(),data:{instant:{details:{sea_water_temperature:4.8,sea_water_speed:0.1,sea_surface_wave_height:0.2}}}}]}}
+      :{features:[{attributes:{navn:"Giplingøya",verneform:"Naturreservat",restriksjoner_beskrivelse:"Ferdselsforbud (15.4-1.7)",faktaark:"https://faktaark.naturbase.no/?id=VR1"}}]}})});
   const item=[...root.querySelectorAll("[data-dive-id]")].find(node=>!/no usable|unverified/.test(node.textContent));
   item.click();
   await new Promise(done=>setTimeout(done,300));
+  root.querySelector(".dive-conditions button").click();
+  await new Promise(done=>setTimeout(done,200));
   const box=root.querySelector(".dive-species");
-  const ok=box&&/17 species within 500 m/.test(box.textContent)&&/gråsteinbit/.test(box.textContent)&&/Show 5 more/.test(box.textContent)&&box.querySelectorAll("script").length===0;
+  const extra=root.querySelector(".dive-conditions").textContent+root.querySelector(".dive-restrictions").textContent;
+  const ok=/4\.8 °C/.test(extra)&&/Giplingøya/.test(extra)&&/15\.4-1\.7/.test(extra)&&box&&/17 species within 500 m/.test(box.textContent)&&/gråsteinbit/.test(box.textContent)&&/Show 5 more/.test(box.textContent)&&box.querySelectorAll("script").length===0;
   document.body.dataset.status=ok?"pass":"fail";out.textContent=box?.textContent||"missing";
   if(new URLSearchParams(location.search).has("shot"))document.body.replaceChildren(root.querySelector("#dive-inspector"));
 }catch(error){document.body.dataset.status="fail";out.textContent=String(error?.stack||error)}
