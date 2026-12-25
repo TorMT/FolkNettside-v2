@@ -1,12 +1,12 @@
 import {fetchDiveBathymetry} from "./dive-bathymetry.js";
 import {loadDiveCatalog} from "./dive-catalog.js";
 import {mountDiveLog} from "./dive-log.js";
-import {diveCoordinateAssessment,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureWildlife,divePlaceLabel,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js";
+import {diveCoordinateAssessment,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureWildlife,diveNeighbours,divePlaceLabel,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js";
 import {diveFeaturesCSV,diveFeaturesGeoJSON,downloadDiveText} from "./dive-export.js";
 import {addDiveSpot,readDiveSpots,removeDiveSpot} from "./dive-own-spots.js";
 import {divePhotoSearchLinks,fetchDivePhotos} from "./dive-photos.js";
 import {fetchDiveSpecies} from "./dive-species.js";
-import {RESTRICTION_DISTANCE_M,diveConditionsUrl,diveRestrictionUrl,fetchDiveConditions,fetchDiveRestrictions} from "./dive-conditions.js";
+import {RESTRICTION_DISTANCE_M,diveConditionsUrl,diveRestrictionUrl,fetchDiveConditions,fetchDiveRestrictions,fetchDiveWind} from "./dive-conditions.js";
 import {PARKING_RADIUS_M,directionsUrl,diveDaylight,diveParkingRequests,diveShareUrl,diveTideUrl,fetchDiveParking,fetchDiveTide,parkingSearchUrl,readDiveFavourites,toggleDiveFavourite} from "./dive-logistics.js";
 import {diveMapLegendHTML,diveMarkerClass,diveMarkerHTML} from "./dive-marker-icons.js";
 
@@ -80,6 +80,16 @@ function tideHTML(rows){
 function daylightHTML(point){
   const sun=diveDaylight(point);
   return `<p><b>Daylight today:</b> ${sun.state==="dark"?"the sun does not rise":sun.state==="light"?"the sun does not set":`${localTime(sun.sunrise)}–${localTime(sun.sunset)}`}</p>`;
+}
+
+function windHTML(wind){
+  if(!wind)return "";
+  return `<ul class="dive-conditions-list"><li><span>Wind</span><strong>${wind.now.speed} m/s from ${wind.now.from}</strong><span>strongest next 24 h: ${wind.strongest.speed} m/s from ${wind.strongest.from}, ${esc(localTime(wind.strongest.time,true))}</span></li></ul>`;
+}
+// The popup sits on top of the map, so it only names the site; the panel has the rest.
+function popupHTML(feature){
+  const max=diveFeatureMaxDepth(feature);
+  return `<strong>${esc(feature.properties?.Navn)}</strong><br>${esc(divePlaceLabel(feature))}<br>${esc(feature.properties?.Kategori||"")} · ${esc(diveFeatureLevel(feature))}${max===null?"":` · max ${max} m`}<br><button class="btn dive-popup-more" type="button" data-dive-details>Show details</button>`;
 }
 
 function conditionsHTML(data){
@@ -273,6 +283,18 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
       fetchDiveSpecies(feature,speciesFetch).then(result=>{if(!disposed)speciesBox.innerHTML=speciesHTML(result)})
         .catch(()=>{if(!disposed)speciesBox.textContent="Species records are unavailable right now."});
     }
+    const near=diveNeighbours(feature,features);
+    if(near.length){
+      const section=document.createElement("section");
+      section.className="dive-photos dive-neighbours";
+      section.innerHTML=`<strong>Other sites nearby</strong><ul class="dive-species-list">${near.map(({feature:other,km})=>
+        `<li><button type="button" data-near="${esc(other.properties.ID)}">${esc(other.properties.Navn)}</button><span>${km<1?`${Math.round(km*1000)} m`:`${km.toFixed(1)} km`} · ${esc(diveFeatureLevel(other))}</span></li>`).join("")}</ul>`;
+      section.addEventListener("click",event=>{
+        const id=event.target.closest?.("[data-near]")?.dataset.near,other=near.find(item=>String(item.feature.properties.ID)===id);
+        if(other){selectFeature(other.feature);elements.inspector.scrollIntoView?.({block:"start"})}
+      });
+      gallery.before(section);
+    }
     addSiteTools(feature);
     drawParking([]);
     if(diveParkingRequests(feature).length){
@@ -296,7 +318,7 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     if(diveConditionsUrl(feature)){
       const section=document.createElement("section");
       section.className="dive-photos dive-conditions";
-      section.innerHTML='<strong>Sea conditions</strong><div role="status"><button class="btn" type="button">Show sea, tide and daylight</button></div>';
+      section.innerHTML='<strong>Sea conditions</strong><div role="status"><button class="btn" type="button">Show sea, wind, tide and daylight</button></div>';
       elements.inspector.querySelector(".dive-species")?.before(section);
       const box=section.lastElementChild;
       box.querySelector("button").addEventListener("click",()=>{
@@ -304,8 +326,9 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
         const part=(promise,html,failed)=>promise.then(html).catch(()=>`<p>${failed}</p>`);
         Promise.all([
           part(fetchDiveConditions(feature,conditionsFetch),conditionsHTML,"The sea forecast is unavailable right now."),
+          part(fetchDiveWind(feature,conditionsFetch),windHTML,"The wind forecast is unavailable right now."),
           diveTideUrl(feature)?part(fetchDiveTide(feature,conditionsFetch),tideHTML,"The tide table is unavailable right now."):""
-        ]).then(([sea,tide])=>{if(!disposed)box.innerHTML=(diveTideUrl(feature)?daylightHTML(diveFeaturePoint(feature)):"")+sea+tide});
+        ]).then(([sea,wind,tide])=>{if(!disposed)box.innerHTML=(diveTideUrl(feature)?daylightHTML(diveFeaturePoint(feature)):"")+wind+sea+tide});
       });
     }
     const estimate=elements.inspector.querySelector("[data-dive-depth-estimate]");
@@ -386,7 +409,7 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     }).addTo(layer);
     marker.getElement?.()?.setAttribute("data-site-id",String(feature.properties?.ID||""));
     marker.bindTooltip(esc(feature.properties?.Navn||""),{direction:"top"});
-    marker.bindPopup(featureDetail(feature,{origin:state.origin}),{maxWidth:340});
+    marker.bindPopup(popupHTML(feature),{maxWidth:260});
     marker.on("click",()=>selectFeature(feature,{zoom:false}));
     return marker;
   };
@@ -487,6 +510,9 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     element?.addEventListener(event,ev=>{state[key]=ev.currentTarget.value;render()});
   }
   elements.saved?.addEventListener("change",event=>{state.savedOnly=event.currentTarget.value==="saved";render()});
+  elements.map?.addEventListener("click",event=>{
+    if(event.target.closest?.("[data-dive-details]"))elements.inspector.scrollIntoView({block:"start",behavior:"smooth"});
+  });
   root.querySelector("#dive-reset")?.addEventListener("click",()=>{
     for(const [name,value] of [["query",""],["depth",""],["source","all"],["level","all"],["kind","all"],["quality","all"],["wildlife","all"],["entry","all"],["saved","all"],["wildlifeMode","include"],["region","all"]]){
       const field=elements[name];

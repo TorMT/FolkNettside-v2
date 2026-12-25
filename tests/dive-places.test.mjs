@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {loadDiveCatalog} from "../src/diverse/dive-catalog.js";
-import {diveFeatureCountry,diveFeaturePoint,divePlaceLabel,filterDiveFeatures} from "../src/diverse/dive-core.js";
+import {diveFeatureCountry,diveFeaturePoint,diveNeighbours,divePlaceLabel,filterDiveFeatures} from "../src/diverse/dive-core.js";
 
 const {features}=await loadDiveCatalog("./data/diving/trondheim-sites.geojson",async url=>({ok:true,json:async()=>JSON.parse(await readFile(new URL(`../${url}`,import.meta.url),"utf8"))}));
 const norway=features.filter(feature=>diveFeatureCountry(feature)==="Norge");
@@ -31,4 +31,10 @@ test("country spellings are unified and test entries are gone",()=>{
   for(const id of ["OD00015","OD00990","OD01238","OD02775"])assert.equal(byId(id),undefined);
   assert.equal(diveFeatureCountry(byId("DK0022")),"Greece");
   assert.equal(diveFeaturePoint(byId("D027")),null);
+});
+test("neighbours are sorted, limited and never the site itself",()=>{
+  const near=diveNeighbours(byId("D003"),features);
+  assert.ok(near.length>0&&near.length<=5);
+  assert.ok(near.every((item,i)=>item.feature.properties.ID!=="D003"&&item.km<=10&&(!i||item.km>=near[i-1].km)));
+  assert.deepEqual(diveNeighbours(byId("D027"),features),[]);
 });
