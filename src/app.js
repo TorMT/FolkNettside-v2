@@ -522,9 +522,9 @@ async function diveMapPage(){
   }catch(error){
     if(mountId!==diveMapMountId)return;
     const note=app.querySelector("#dive-map-note");
-    if(note)note.textContent=`Dykkekartet kunne ikke lastes: ${String(error?.message||error)}`;
+    if(note)note.textContent=`Dykkekartet kunne ikke lastes / The dive map could not load: ${String(error?.message||error)}`;
     const list=app.querySelector("#dive-list");
-    if(list)list.innerHTML='<div class="dive-empty"><strong>Fikk ikke lastet dykkestedene</strong><span>Sjekk nettforbindelsen og last siden på nytt.</span></div>';
+    if(list)list.innerHTML='<div class="dive-empty"><strong>Fikk ikke lastet dykkestedene</strong><span>Sjekk nettforbindelsen og last siden på nytt. / Check your connection and reload.</span></div>';
   }
 }
 

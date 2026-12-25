@@ -1,3 +1,4 @@
+import {diveLocale} from "./dive-i18n.js";
 // Only these IDs belong to the original, locally curated Trondheim master.
 // DKxxxx is a different external source, not an original record.
 export function diveOriginalId(value){return /^(?:[DWXA]\d{3})$/.test(String(value||""));}
@@ -149,11 +150,11 @@ export function diveFeatureCountry(feature){
   const country=String(feature?.properties?.Land||"Norge").trim();
   return /^(norge|norway)$/i.test(country)?"Norge":COUNTRY_NAMES[country.toLowerCase()]||country||"Ukjent";
 }
-// The records use English country names; show Norwegian ones when the browser has them.
+// The records use English country names; show them in the page language when the browser can.
 const countryCodes=new Map();
 export function diveCountryLabels(features){
   let names=null;
-  try{names=new Intl.DisplayNames(["nb"],{type:"region",fallback:"none"})}catch{}
+  try{names=new Intl.DisplayNames([diveLocale],{type:"region",fallback:"none"})}catch{}
   for(const feature of features){
     const code=String(feature?.properties?.Landkode||"").toUpperCase(),country=diveFeatureCountry(feature);
     if(/^[A-Z]{2}$/.test(code)&&!countryCodes.has(country))countryCodes.set(country,names?.of(code)||country);

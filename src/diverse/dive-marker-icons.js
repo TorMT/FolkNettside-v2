@@ -1,5 +1,7 @@
 import {diveFeatureKind,diveFeatureLevel,diveFeatureQuality} from "./dive-core.js";
 
+import {t} from "./dive-i18n.js";
+
 // Bundled vector artwork: unlike the Leaflet default PNG marker icons, these
 // do not depend on assets loading from the external Leaflet stylesheet/CDN.
 const diveGlyph='<path d="M6 18c-1.8-1.6-2.5-3.6-2.5-6.1C3.5 8 6.3 6 9.5 6h5c3.2 0 6 2 6 5.9 0 2.5-.7 4.5-2.5 6.1"/><path d="M5 12h5l2 2 2-2h5"/><path d="M12 6V3m-2 0h4"/>';
@@ -12,15 +14,15 @@ export function diveMarkerClass(feature){
 }
 export function diveMarkerHTML(feature){
   const wreck=diveFeatureKind(feature)==="wreck";
-  const label= wreck?"Vrak":"Dykkested";
+  const label= wreck?t("Vrak","Wreck"):t("Dykkested","Dive site");
   const level=diveFeatureLevel(feature);
   const quality=diveFeatureQuality(feature);
   const glyph=wreck?wreckGlyph:diveGlyph;
-  return `<span class="dive-map-pin ${diveMarkerClass(feature)}" data-dive-kind="${wreck?"wreck":"nature"}" data-dive-level="${safeText(level)}" data-dive-quality="${safeText(quality)}" role="img" aria-label="${label}: ${safeText(feature?.properties?.Navn||"Ukjent")}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${glyph}</svg></span>`;
+  return `<span class="dive-map-pin ${diveMarkerClass(feature)}" data-dive-kind="${wreck?"wreck":"nature"}" data-dive-level="${safeText(level)}" data-dive-quality="${safeText(quality)}" role="img" aria-label="${label}: ${safeText(feature?.properties?.Navn||t("Ukjent","Unknown"))}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${glyph}</svg></span>`;
 }
 export function diveMapLegendHTML(){
-  return `<div class="dive-map-legend" aria-label="Markører på kartet">
-    <span>${diveMarkerHTML({properties:{Navn:"Naturdykk",Kategori:"Natur"}})} Naturdykk</span>
-    <span>${diveMarkerHTML({properties:{Navn:"Vrakdykk",Kategori:"Vrak"}})} Vrak</span>
+  return `<div class="dive-map-legend" aria-label="${t("Markører på kartet","Map markers")}">
+    <span>${diveMarkerHTML({properties:{Navn:"Naturdykk",Kategori:"Natur"}})} ${t("Naturdykk","Nature dive")}</span>
+    <span>${diveMarkerHTML({properties:{Navn:"Vrakdykk",Kategori:"Vrak"}})} ${t("Vrak","Wreck")}</span>
   </div>`;
 }
