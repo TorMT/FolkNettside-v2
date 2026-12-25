@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dive species smoke</title>
+<link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="../../assets/diverse.css">
+<div id="root"></div><pre id="result"></pre>
+<script type="module">
+import {diveMapHTML,mountDiveMap} from "../../src/diverse/dive-map.js";
+const root=document.querySelector("#root"),out=document.querySelector("#result");
+try{
+  root.innerHTML=diveMapHTML();
+  const make=(species,speciesKey,n)=>Array.from({length:n},()=>({species,speciesKey,eventDate:"2024-05-01"}));
+  const results=[...make("Anarhichas lupus",1,4),...make("Gadus morhua",2,9),...make("Limacia clavigera",3,2),...Array.from({length:14},(_,i)=>make(`Testus species${i}`,10+i,1)).flat()];
+  await mountDiveMap(root,{dataUrl:"../../data/diving/trondheim-sites.geojson",photoFetch:async()=>({ok:true,json:async()=>({})}),
+    speciesFetch:async url=>({ok:true,json:async()=>({endOfRecords:true,results:url.includes("taxonKey=549")?results:[]})})});
+  const item=[...root.querySelectorAll("[data-dive-id]")].find(node=>!/no usable|unverified/.test(node.textContent));
+  item.click();
+  await new Promise(done=>setTimeout(done,300));
+  const box=root.querySelector(".dive-species");
+  const ok=box&&/17 species within 500 m/.test(box.textContent)&&/gråsteinbit/.test(box.textContent)&&/Show 5 more/.test(box.textContent)&&box.querySelectorAll("script").length===0;
+  document.body.dataset.status=ok?"pass":"fail";out.textContent=box?.textContent||"missing";
+  if(new URLSearchParams(location.search).has("shot"))document.body.replaceChildren(root.querySelector("#dive-inspector"));
+}catch(error){document.body.dataset.status="fail";out.textContent=String(error?.stack||error)}
+</script>
