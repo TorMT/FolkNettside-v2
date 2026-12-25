@@ -1,4 +1,4 @@
-import {diveFeaturePoint} from "./dive-core.js?v=5391f0f1d6bd72f3041dd8c41e17b3cac7871abb";
+import {diveFeaturePoint} from "./dive-core.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
 
 // Species records near a site, read live from GBIF (which includes Norwegian
 // Artsobservasjoner). Records are often trawl, shore or museum finds, not dives.
@@ -48,6 +48,13 @@ export function groupDiveSpecies(records){
   }
   return [...species.values()].sort((a,b)=>b.count-a.count||(b.lastYear||0)-(a.lastYear||0)||a.name.localeCompare(b.name));
 }
+// Depths that observers noted. They say where an animal was seen, never how deep
+// the site is: beside a wreck at 90 m the only find can be at 5 m on the shore.
+export function diveFindDepths(records){
+  const depths=(records||[]).filter(record=>!(Number(record?.coordinateUncertaintyInMeters)>MAX_UNCERTAINTY_M)&&record?.occurrenceStatus!=="ABSENT")
+    .map(record=>record?.depth).filter(value=>typeof value==="number"&&value>=1&&value<=70);
+  return depths.length>=3?{count:depths.length,min:Math.min(...depths),max:Math.max(...depths)}:null;
+}
 export async function fetchDiveSpecies(feature,fetchImpl=fetch){
   let result={species:[],radius:DIVE_SPECIES_RADII[0],partial:false};
   for(const radius of DIVE_SPECIES_RADII){
@@ -56,7 +63,8 @@ export async function fetchDiveSpecies(feature,fetchImpl=fetch){
       if(!response.ok)throw new Error(`GBIF HTTP ${response.status}`);
       return response.json();
     }));
-    result={radius,species:groupDiveSpecies(pages.flatMap(page=>page?.results||[])),partial:pages.some(page=>page?.endOfRecords===false)};
+    const records=pages.flatMap(page=>page?.results||[]);
+    result={radius,species:groupDiveSpecies(records),depth:diveFindDepths(records),partial:pages.some(page=>page?.endOfRecords===false)};
     // The wide radius is only a fallback when nothing was recorded close by.
     if(result.species.length)break;
   }

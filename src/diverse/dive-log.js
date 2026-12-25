@@ -1,7 +1,7 @@
-import {getGoogleSessionSnapshot,subscribeGoogleSession} from "../platform/google-session.js?v=5391f0f1d6bd72f3041dd8c41e17b3cac7871abb";
-import {readAccountVault,writeAccountVault,encryptAccountVault,decryptAccountVault,validateAccountVaultFolder} from "../platform/account-vault-sync.js?v=5391f0f1d6bd72f3041dd8c41e17b3cac7871abb";
-import {addDiveEntry,createDiveEntry,deleteDiveEntry,mergeDiveLogs,newDiveLog,validateDiveLog,visibleDiveEntries} from "./dive-log-model.js?v=5391f0f1d6bd72f3041dd8c41e17b3cac7871abb";
-import {reconcileDiveLogLocalWrite} from "./dive-log-local-sync.js?v=5391f0f1d6bd72f3041dd8c41e17b3cac7871abb";
+import {getGoogleSessionSnapshot,subscribeGoogleSession} from "../platform/google-session.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
+import {readAccountVault,writeAccountVault,encryptAccountVault,decryptAccountVault,validateAccountVaultFolder} from "../platform/account-vault-sync.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
+import {addDiveEntry,createDiveEntry,deleteDiveEntry,mergeDiveLogs,newDiveLog,validateDiveLog,visibleDiveEntries} from "./dive-log-model.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
+import {reconcileDiveLogLocalWrite} from "./dive-log-local-sync.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
 
 const PURPOSE="dive-log";
 const STORAGE="folk-v2-dive-log-v1";
@@ -9,6 +9,13 @@ const html=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt
 const accountId=()=>{const s=getGoogleSessionSnapshot();return s.status==="signed-in"&&s.profile?.sub?s.profile.sub:""};
 const keyFor=sub=>STORAGE+(sub?":"+sub:"");
 const folderFor=sub=>"folk-v2:dive-log-folder:"+sub;
+// The shared model and vault throw English errors; say the common ones in Norwegian.
+const ERRORS=[[/^Invalid dive fields|^Invalid date/,"Sjekk dato, dybde og varighet."],[/^Unsupported dive log backup|^Invalid dive log entry|^Duplicate|JSON/,"Filen er ikke en gyldig dykkelogg."],
+  [/exceeds size limit|too large/,"Loggen er for stor."],[/^Passphrase must/,"Passordfrasen må ha 12–1024 tegn."],[/^Cannot unlock/,"Feil passordfrase eller skadet fil. Ingenting i Drive er overskrevet."],
+  [/^Unsupported or mismatched|^Invalid (private|encrypted)/,"Filen er ikke en kryptert dykkelogg."],[/^Drive data changed|^Drive vault was removed/,"Filen i Drive ble endret underveis. Synkroniser på nytt."],
+  [/^Google account/,"Du er logget ut eller har byttet konto. Ingenting ble skrevet til Drive."],[/^Multiple Drive vaults/,"Det ligger flere dykkelogger i Drive-mappen. Fjern duplikatene først."],
+  [/^Invalid Drive folder/,"Ugyldig ID for Drive-mappe."],[/removed in another tab/,"Dykkeloggen ble fjernet i en annen fane. Last siden på nytt."],[/cannot be read/,"Loggen kan ikke leses, så lagring er stoppet."]];
+const explain=error=>{const text=String(error?.message||error);return ERRORS.find(([pattern])=>pattern.test(text))?.[1]||text};
 function download(data,filename){
   const href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
   const a=document.createElement("a");a.href=href;a.download=filename;a.click();
@@ -19,36 +26,36 @@ export function mountDiveLog(root){
  let disposed=false,sub=accountId(),key=keyFor(sub),backup=newDiveLog(),password=null;
  let unreadableLocalRaw=null,recoveryExported=false,lastSeenRaw=null,removedExternally=false;
  let busy=false,pending=false,timer=null;
- root.innerHTML='<p>Personal dive records are stored locally per Google account. Cloud synchronization is optional and encrypted; public map data is never modified.</p>'+
+ root.innerHTML='<p>Dykkene dine lagres bare i denne nettleseren, adskilt for hver Google-konto. Du kan velge kryptert kopi i Google Drive.</p>'+
  '<form id="dive-log-form" class="medisin-form">'+
  '<div class="medisin-form-grid">'+
- '<label>Site<input name="siteName" required maxlength="160" placeholder="Dive site"></label>'+
+ '<label>Dykkested<input name="siteName" required maxlength="160" placeholder="Dykkested"></label>'+
  '<input type="hidden" name="siteId">'+
- '<label>Date/time<input name="divedAt" type="datetime-local" required></label>'+
- '<label>Maximum depth (m)<input name="maxDepthM" type="number" min="0" max="500" step="any" required></label>'+
- '<label>Duration (minutes)<input name="durationMinutes" type="number" min="1" max="1440" step="any" required></label></div>'+
- '<label>Notes<input name="notes" maxlength="2000" placeholder="Conditions, equipment, observations…"></label>'+
- '<button class="btn primary" type="submit">Save dive</button></form>'+
+ '<label>Dato og tid<input name="divedAt" type="datetime-local" required></label>'+
+ '<label>Største dybde (m)<input name="maxDepthM" type="number" min="0" max="500" step="any" required></label>'+
+ '<label>Varighet (minutter)<input name="durationMinutes" type="number" min="1" max="1440" step="any" required></label></div>'+
+ '<label>Notater<input name="notes" maxlength="2000" placeholder="Forhold, utstyr, observasjoner…"></label>'+
+ '<button class="btn primary" type="submit">Lagre dykket</button></form>'+
  '<section id="dive-log-recovery" class="medisin-panel" hidden role="alert">'+
- '<strong>Local dive log cannot be read</strong>'+
- '<p>Saving, importing and cloud sync are blocked to protect the existing records. No local history has been erased.</p>'+
- '<p>Download the original unreadable text first. This export is unencrypted and may contain private information. Confirm that the file is saved before resetting this device profile.</p>'+
+ '<strong>Dykkeloggen kan ikke leses</strong>'+
+ '<p>Lagring, import og synkronisering er stoppet for å beskytte det som ligger der. Ingenting er slettet.</p>'+
+ '<p>Last ned originalteksten først. Filen er ikke kryptert og kan inneholde private opplysninger. Sjekk at den er lagret før du starter på nytt på denne enheten.</p>'+
  '<div class="medisin-buttons">'+
- '<button class="btn" type="button" id="dive-log-recovery-export">Download original unreadable text</button>'+
- '<button class="btn" type="button" id="dive-log-recovery-reset" disabled>Start empty local profile after backup</button></div></section>'+
+ '<button class="btn" type="button" id="dive-log-recovery-export">Last ned originalteksten</button>'+
+ '<button class="btn" type="button" id="dive-log-recovery-reset" disabled>Start med tom logg</button></div></section>'+
  '<div id="dive-log-list"></div>'+
  '<div class="medisin-buttons">'+
- '<button class="btn" type="button" id="dive-log-export">Export JSON (unencrypted)</button>'+
- '<button class="btn" type="button" id="dive-log-export-secure">Export encrypted</button>'+
- '<label class="btn">Import JSON or encrypted<input id="dive-log-import" type="file" accept=".json" hidden></label></div>'+
- '<div class="medisin-sync-panel"><div><strong>Encrypted Google Drive backup</strong><p id="dive-log-cloud-state"></p>'+
- '<small>Use one passphrase and the same folder on all devices. You must explicitly unlock to sync. Local browser storage and plain JSON export are not encrypted.</small></div>'+
+ '<button class="btn" type="button" id="dive-log-export">Last ned logg (ikke kryptert)</button>'+
+ '<button class="btn" type="button" id="dive-log-export-secure">Last ned kryptert</button>'+
+ '<label class="btn">Hent logg fra fil<input id="dive-log-import" type="file" accept=".json" hidden></label></div>'+
+ '<div class="medisin-sync-panel"><div><strong>Kryptert kopi i Google Drive</strong><p id="dive-log-cloud-state"></p>'+
+ '<small>Bruk samme passordfrase og mappe på alle enheter. Loggen synkroniseres først når du låser opp. Loggen i nettleseren og den vanlige filen er ikke kryptert.</small></div>'+
  '<div class="medisin-buttons">'+
- '<label>Passphrase<input id="dive-log-password" type="password" minlength="12" autocomplete="new-password" placeholder="At least 12 characters"></label>'+
- '<label>Drive folder ID (optional)<input id="dive-log-folder" type="text" autocomplete="off" spellcheck="false" placeholder="Blank = My Drive"></label>'+
- '<button class="btn" type="button" id="dive-log-save-folder">Save folder</button>'+
- '<button class="btn" type="button" id="dive-log-sync">Unlock / sync</button>'+
- '<button class="btn" type="button" id="dive-log-lock">Lock / stop sync</button></div></div>'+
+ '<label>Passordfrase<input id="dive-log-password" type="password" minlength="12" autocomplete="new-password" placeholder="Minst 12 tegn"></label>'+
+ '<label>ID for Drive-mappe (valgfritt)<input id="dive-log-folder" type="text" autocomplete="off" spellcheck="false" placeholder="Tomt = Min disk"></label>'+
+ '<button class="btn" type="button" id="dive-log-save-folder">Lagre mappe</button>'+
+ '<button class="btn" type="button" id="dive-log-sync">Lås opp og synkroniser</button>'+
+ '<button class="btn" type="button" id="dive-log-lock">Lås og stopp synkronisering</button></div></div>'+
  '<p id="dive-log-message" aria-live="polite"></p>';
  const message=root.querySelector("#dive-log-message");
  const state=root.querySelector("#dive-log-cloud-state");
@@ -68,7 +75,7 @@ export function mountDiveLog(root){
      // not evidence that an empty profile should be silently resurrected.
      if(raw===null&&lastSeenRaw!==null){
        removedExternally=true;backup=null;
-       notify("Dive log was removed in another tab. Reload before saving or syncing.");
+       notify("Dykkeloggen ble fjernet i en annen fane. Last siden på nytt før du lagrer eller synkroniserer.");
        return null;
      }
      const valid=raw===null?newDiveLog():validateDiveLog(JSON.parse(raw));
@@ -77,12 +84,12 @@ export function mountDiveLog(root){
      return valid;
    }catch{
      unreadableLocalRaw=raw;recoveryExported=false;backup=null;
-     notify("Local dive log cannot be read. Saving and sync are blocked; the original data is unchanged.");
+     notify("Dykkeloggen kan ikke leses. Lagring og synkronisering er stoppet, og originalen er uendret.");
      return null;
    }
  };
  const saveLocal=value=>{
-   if(!backup)throw Error("Local dive log unavailable; saving is blocked");
+   if(!backup)throw Error("Dykkeloggen er utilgjengelig, så lagring er stoppet");
    let raw=null,merged;
    try{
      raw=localStorage.getItem(key);
@@ -121,11 +128,11 @@ export function mountDiveLog(root){
    folderInput.disabled=!sub||busy||!backup;
    if(!backup){
      list.textContent=removedExternally
-       ?"Another tab removed this dive-log profile. Reload the page before making changes."
-       :"Stored data cannot be read. Download the original text before choosing to reset.";
+       ?"En annen fane fjernet dykkeloggen. Last siden på nytt før du endrer noe."
+       :"Loggen kan ikke leses. Last ned originalteksten før du starter på nytt.";
      state.textContent=removedExternally
-       ?"Local profile changed in another tab · synchronization blocked."
-       :"Local dive log unreadable · cloud synchronization blocked.";
+       ?"Loggen ble endret i en annen fane. Synkronisering er stoppet."
+       :"Loggen kan ikke leses. Synkronisering er stoppet.";
      return;
    }
    const rows=visibleDiveEntries(backup);
@@ -133,38 +140,38 @@ export function mountDiveLog(root){
      '<li class="medisin-history-item"><span><strong>'+html(row.siteName)+'</strong> · '+
      html(new Date(row.divedAt).toLocaleDateString("nb-NO"))+' · '+html(row.maxDepthM)+' m · '+
      html(row.durationMinutes)+' min'+(row.notes?' · '+html(row.notes):'')+
-     '</span><button class="btn" type="button" data-dive-log-delete="'+html(row.id)+'">Delete</button></li>').join("")+
-     '</ul>':"<p class='muted'>No saved dives in this storage profile.</p>";
-   state.textContent=!sub?"Guest log · sign in in Settings for optional Drive sync.":
-     password?"Unlocked for this tab · encrypted sync enabled.":
-       "Signed in · cloud data locked until you opt in.";
+     '</span><button class="btn" type="button" data-dive-log-delete="'+html(row.id)+'">Slett</button></li>').join("")+
+     '</ul>':"<p class='muted'>Ingen dykk er lagret ennå.</p>";
+   state.textContent=!sub?"Du er ikke logget inn. Logg inn under Innstillinger hvis du vil ha kopi i Drive.":
+     password?"Låst opp i denne fanen. Kryptert synkronisering er på.":
+       "Du er logget inn. Synkronisering er av til du låser opp.";
  };
  function schedule(){
    if(!sub||!password||!backup)return;
    clearTimeout(timer);timer=setTimeout(()=>{void syncCloud()},900);
  }
  function apply(value){
-   try{saveLocal(value);notify("Dive saved locally.");schedule();return true}
-   catch(error){notify("Save failed: "+error.message);return false}
+   try{saveLocal(value);notify("Loggen er lagret i nettleseren.");schedule();return true}
+   catch(error){notify("Lagring mislyktes: "+explain(error));return false}
  }
  async function syncCloud(){
    if(busy){pending=true;return}
    if(disposed||!sub||!password||!backup)return;
    const account=sub,secret=password,folderId=folder();
-   busy=true;render();state.textContent="Reading and merging encrypted Drive dive log…";
+   busy=true;render();state.textContent="Henter og slår sammen loggen fra Drive…";
    try{
      const remote=await readAccountVault(account,PURPOSE,secret,{folderId});
      if(disposed||sub!==account||password!==secret)return;
      const local=readLocal();
-     if(!local)throw Error("Local log unreadable; sync blocked");
+     if(!local)throw Error("Loggen kan ikke leses, så synkronisering er stoppet");
      const combined=remote?mergeDiveLogs(local,validateDiveLog(remote.data)):local;
      const persisted=saveLocal(combined);
      if(persisted.entries.length&&(!remote||JSON.stringify(persisted.entries)!==JSON.stringify(remote.data.entries))){
        await writeAccountVault(account,PURPOSE,secret,persisted,{folderId,expectedRevision:remote?.revision||null});
      }
-     notify("Encrypted Drive dive log synchronized.");
+     notify("Dykkeloggen er synkronisert med Drive.");
    }catch(error){
-     notify("Dive-log sync failed: "+error.message+". No unverified cloud replacement.");
+     notify("Synkronisering mislyktes: "+explain(error));
      if(/Cannot unlock|Unsupported or mismatched/.test(error.message)){password=null;passInput.value=""}
    }finally{
      busy=false;
@@ -178,24 +185,24 @@ export function mountDiveLog(root){
      if(apply(addDiveEntry(backup,createDiveEntry(Object.fromEntries(new FormData(form)))))){
        form.reset();
      }
-   }catch(error){notify(error.message)}
+   }catch(error){notify(explain(error))}
  });
  root.querySelector("#dive-log-list").addEventListener("click",event=>{
    const button=event.target.closest("[data-dive-log-delete]");
-   if(!button||!backup||!confirm("Delete this private dive log record?"))return;
+   if(!button||!backup||!confirm("Vil du slette dette dykket fra loggen?"))return;
    try{apply(deleteDiveEntry(backup,button.dataset.diveLogDelete))}
-   catch(error){notify(error.message)}
+   catch(error){notify(explain(error))}
  });
  root.querySelector("#dive-log-export").addEventListener("click",()=>{
    if(!backup)return;
-   download(backup,"folk-dive-log.json");notify("Plain JSON downloaded; keep the file private.");
+   download(backup,"folk-dive-log.json");notify("Loggen er lastet ned. Filen er ikke kryptert, så ta vare på den.");
  });
  root.querySelector("#dive-log-export-secure").addEventListener("click",async()=>{
    if(!backup)return;
    try{
      download(await encryptAccountVault(PURPOSE,backup,password||passInput.value),"folk-dive-log.enc.json");
-     notify("Encrypted offline backup saved. The passphrase cannot be recovered.");
-   }catch(error){notify("Encrypted export failed: "+error.message)}
+     notify("Den krypterte kopien er lastet ned. Passordfrasen kan ikke gjenopprettes.");
+   }catch(error){notify("Kryptert nedlasting mislyktes: "+explain(error))}
  });
  // Recovery is local, explicit and does not remove any encrypted Drive file.
  root.querySelector("#dive-log-recovery-export").addEventListener("click",()=>{
@@ -206,42 +213,42 @@ export function mountDiveLog(root){
    a.href=href;a.download="folk-dive-log-unreadable-original.txt";a.click();
    setTimeout(()=>URL.revokeObjectURL(href),1000);
    recoveryExported=true;render();
-   notify("Download started. Check that the unencrypted original is saved before resetting.");
+   notify("Nedlastingen er startet. Sjekk at originalen er lagret før du starter på nytt.");
  });
  root.querySelector("#dive-log-recovery-reset").addEventListener("click",()=>{
    if(backup||!recoveryExported||unreadableLocalRaw===null)return;
-   if(!confirm("Have you saved the original unreadable file? Reset only this local dive-log profile? Encrypted Drive data will not be deleted."))return;
+   if(!confirm("Har du lagret originalfilen? Loggen på denne enheten blir tømt. Den krypterte kopien i Drive blir ikke slettet."))return;
    try{
      // Another tab may have edited the value since the backup action.
      // Never remove bytes that are different from the exported snapshot.
      if(localStorage.getItem(key)!==unreadableLocalRaw){
        backup=readLocal();render();
-       notify("Local data changed since export. Recheck and export the current original before resetting.");
+       notify("Loggen er endret siden du lastet den ned. Last ned originalen på nytt først.");
        return;
      }
      localStorage.removeItem(key);
      password=null;passInput.value="";clearTimeout(timer);pending=false;
      lastSeenRaw=null;removedExternally=false;
      backup=readLocal();render();
-     notify("Empty local dive-log profile opened after confirmation. Encrypted Drive data was not changed.");
+     notify("Loggen er tom og klar til bruk. Kopien i Drive er ikke endret.");
    }catch{
-     notify("Could not reset local storage. Existing data was not deliberately replaced.");
+     notify("Fikk ikke tømt loggen. Ingenting er bevisst overskrevet.");
    }
  });
  const fileInput=root.querySelector("#dive-log-import");
  fileInput.addEventListener("change",async()=>{
    const file=fileInput.files?.[0];if(!file)return;
    try{
-     if(!backup)throw Error("Local records unreadable");
-     if(file.size>3_000_000)throw Error("File too large");
+     if(!backup)throw Error("Loggen kan ikke leses");
+     if(file.size>3_000_000)throw Error("Filen er for stor");
      const parsed=JSON.parse(await file.text());
      const decoded=parsed?.format==="folk-v2-private-vault"?
        await decryptAccountVault(PURPOSE,parsed,password||passInput.value):parsed;
      const imported=validateDiveLog(decoded);
-     if(!confirm("Merge imported dives with this local account?"))return;
+     if(!confirm("Vil du slå sammen dykkene fra filen med loggen her?"))return;
      if(apply(mergeDiveLogs(backup,imported)))
-       notify("Dive-log records merged without dropping older independent entries.");
-   }catch(error){notify("Import failed: "+error.message)}
+       notify("Dykkene er slått sammen. Ingen eldre dykk er fjernet.");
+   }catch(error){notify("Import mislyktes: "+explain(error))}
    finally{fileInput.value=""}
  });
  root.querySelector("#dive-log-save-folder").addEventListener("click",()=>{
@@ -250,40 +257,40 @@ export function mountDiveLog(root){
      const id=validateAccountVaultFolder(folderInput.value.trim());
      if(id)localStorage.setItem(folderFor(sub),id);
      else localStorage.removeItem(folderFor(sub));
-     notify("Dive-log folder saved for this Google account on this device.");
-   }catch(error){notify(error.message)}
+     notify("Mappen er lagret for denne Google-kontoen på denne enheten.");
+   }catch(error){notify(explain(error))}
  });
  root.querySelector("#dive-log-sync").addEventListener("click",()=>{
    if(!sub||!backup||busy)return;
    if(!password){
      const value=passInput.value;
-     if(value.length<12||value.length>1024){notify("Passphrase must contain 12–1024 characters.");return}
-     if(!confirm("Enable encrypted Drive synchronization of your personal dive log for this account?"))return;
+     if(value.length<12||value.length>1024){notify("Passordfrasen må ha 12–1024 tegn.");return}
+     if(!confirm("Vil du slå på kryptert synkronisering av dykkeloggen for denne kontoen?"))return;
      password=value;passInput.value="";
    }
    void syncCloud();
  });
  root.querySelector("#dive-log-lock").addEventListener("click",()=>{
    password=null;passInput.value="";clearTimeout(timer);pending=false;
-   render();notify("Dive log locked for this tab; Drive files were not deleted.");
+   render();notify("Loggen er låst i denne fanen. Filene i Drive er ikke slettet.");
  });
  const unsubscribe=subscribeGoogleSession(()=>{
    const next=accountId();if(next===sub)return;
    clearTimeout(timer);pending=false;password=null;passInput.value="";
    sub=next;key=keyFor(sub);lastSeenRaw=null;removedExternally=false;
    backup=readLocal();folderInput.value=folder()||"";
-   render();notify("Dive log switched to the current storage profile.");
+   render();notify("Viser nå loggen for denne kontoen.");
  });
  const onOtherTabChange=event=>{
    if(disposed||event.key!==key||event.storageArea!==localStorage)return;
    if(event.newValue===null&&lastSeenRaw!==null){
      removedExternally=true;backup=null;password=null;passInput.value="";
      clearTimeout(timer);pending=false;
-     render();notify("Dive log removed in another tab. Reload before saving or syncing.");
+     render();notify("Dykkeloggen ble fjernet i en annen fane. Last siden på nytt før du lagrer eller synkroniserer.");
      return;
    }
    backup=readLocal();render();
-   if(backup)notify("Dive log updated from another browser tab.");
+   if(backup)notify("Loggen ble oppdatert fra en annen fane.");
  };
  window.addEventListener("storage",onOtherTabChange);
  backup=readLocal();folderInput.value=folder()||"";render();
