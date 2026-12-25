@@ -163,6 +163,7 @@ export const diveFeatureRegions=feature=>{
 export function diveFeatureSource(feature){
   const p=feature?.properties||{},id=String(p.ID||feature?.id||""),ids=String(p.Kilde_IDer||"").toLowerCase();
   if(ids.includes("pingvin")||ids.includes("scarsbrook")||ids.includes("dykkekart")||ids.includes("reefradar")||id.startsWith("LC"))return "local";
+  if(id.startsWith("GB"))return "gbif";
   if(ids.includes("opendivemap")||id.startsWith("OD"))return "opendivemap";
   if(ids.includes("openstreetmap")||id.startsWith("OS"))return "osm";
   if(ids.includes("underwateratlas")||id.startsWith("GL"))return "atlas";
@@ -196,6 +197,7 @@ export function filterDiveFeatures(features,{query="",level="all",kind="all",qua
       const ids=String(p.Kilde_IDer||"").toLowerCase(),id=String(p.ID||feature?.id||"");
       if(source==="original"&&!diveOriginalId(id))return false;
       if(source==="local"&&!/pingvin|scarsbrook|dykkekart|reefradar/.test(ids))return false;
+      if(source==="gbif"&&!/(^|;)gbif(;|$)/.test(ids))return false;
       if(source==="opendivemap"&&!ids.includes("opendivemap")&&!id.startsWith("OD"))return false;
       if(source==="osm"&&!ids.includes("openstreetmap")&&!id.startsWith("OS"))return false;
       if(source==="atlas"&&!ids.includes("underwateratlas")&&!id.startsWith("GL"))return false;

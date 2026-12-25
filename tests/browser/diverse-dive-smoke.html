@@ -118,8 +118,8 @@ try{
   // Source-disclaimed places remain searchable, but no unsafe pin is mapped.
   query.value="Tråsåvika Camping";query.dispatchEvent(new Event("input",{bubbles:true}));
   assert(list()===1,"Unverified dive entry was hidden rather than retained in the list");
-  assert(!document.querySelector(".leaflet-marker-icon[data-site-id='D013']"),
-    "Disclaimed D013 position still creates a map marker");
+  assert(!document.querySelector(".leaflet-marker-icon[data-site-id='D027']"),
+    "Disclaimed D027 position still creates a map marker");
   document.querySelector(".dive-list-item").click();
   const details=document.querySelector("#dive-inspector").textContent;
   assert(details.includes("Unverified source coordinate")&&

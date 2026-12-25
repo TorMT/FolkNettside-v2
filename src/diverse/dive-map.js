@@ -52,6 +52,7 @@ function featureDetail(feature,{origin=null}={}){
     ${p.Vrak_historie?`<p><b>Wreck:</b> ${esc(p.Vrak_historie)}</p>`:""}
     ${p.Vern_kulturminne?`<p><b>Protection:</b> ${esc(p.Vern_kulturminne)}</p>`:""}
     ${diveFeatureCountry(feature)==="Norge"?'<p><b>Emergency in Norway:</b> <a href="tel:113">113</a> medical · <a href="tel:120">120</a> at sea (VHF 16)</p>':""}
+    ${p.Lisens?`<p><b>Data licence:</b> ${esc(p.Lisens)}</p>`:""}
     <div class="dive-detail-foot"><span>${esc(p.Datakvalitet||"Quality not set")}</span><span>Checked ${esc(p.verified_date||"unknown")}</span></div>
     <div class="dive-source-links">${sourceLinks(p)}</div>
     <div class="dive-source-links dive-photo-links"><span>Photos:</span>${divePhotoSearchLinks(feature).map(link=>`<a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.label)}</a>`).join("")}</div>
@@ -136,7 +137,7 @@ export function diveMapHTML(){
       <button class="btn dive-location-button" id="dive-locate" type="button" aria-describedby="dive-location-status">Use my location</button>
       <button class="btn dive-location-button" id="dive-reset" type="button">Clear filters</button>
       <details class="dive-more-filters"><summary>More filters<span id="dive-more-count"></span></summary><div>
-        <label><span>Source</span><select id="dive-source"><option value="all">All sources</option><option value="original">Trondheim master</option><option value="local">Local guides / Dykkekart.no</option><option value="dykkepedia">Dykkepedia</option><option value="opendivemap">OpenDiveMap</option><option value="osm">OpenStreetMap / Dive Vibe</option><option value="atlas">World ranking</option></select></label>
+        <label><span>Source</span><select id="dive-source"><option value="all">All sources</option><option value="original">Trondheim master</option><option value="local">Local guides / Dykkekart.no</option><option value="dykkepedia">Dykkepedia</option><option value="gbif">Divers' species records (GBIF)</option><option value="opendivemap">OpenDiveMap</option><option value="osm">OpenStreetMap / Dive Vibe</option><option value="atlas">World ranking</option></select></label>
         <label><span>Level</span><select id="dive-level"><option value="all">All</option><option>P1</option><option>P2</option><option>P3</option><option value="TECH">Technical</option><option value="UNKNOWN">Unrated</option></select></label>
         <label><span>Data quality</span><select id="dive-quality"><option value="all">All</option><option value="A">A · strongest</option><option value="B">B · usable</option><option value="C">C · verify</option></select></label>
         <label><span>Max depth</span><input id="dive-depth" type="number" min="0" step="1" placeholder="m"></label>

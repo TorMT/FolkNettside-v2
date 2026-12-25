@@ -1,0 +1,2111 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "title": "Norske dykkesteder fra dykkeres artsregistreringer",
+  "source": "https://www.gbif.org/",
+  "created": "2026-12-25",
+  "license": "CC BY 4.0 (Artsobservasjoner, Draugen Froskemannsklubb) og CC BY-NC 4.0 (Diveboard); se Lisens på hver post"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "GB001",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.50734,
+     63.58093
+    ]
+   },
+   "properties": {
+    "ID": "GB001",
+    "Navn": "Åkervika småbåthavn",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Orkland",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 63.58093,
+    "Lon": 9.50734,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – dykkeklubbens egne registreringer; posisjon kan være omtrentlig",
+    "Kilde_IDer": "GBIF;Artsobservasjoner;Draugen Froskemannsklubb",
+    "Notater": "Registrert av Draugen Froskemannsklubb: 11 arter, 2023.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/6161191397"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Trøndelag",
+    "Kommune": "Orkland"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB002",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.85175,
+     63.58718
+    ]
+   },
+   "properties": {
+    "ID": "GB002",
+    "Navn": "Hasselvika",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Indre Fosen",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 63.58718,
+    "Lon": 9.85175,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – dykkeklubbens egne registreringer; posisjon kan være omtrentlig",
+    "Kilde_IDer": "GBIF;Artsobservasjoner;Draugen Froskemannsklubb",
+    "Notater": "Registrert av Draugen Froskemannsklubb: 2 arter, 2022.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/6165202837"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Trøndelag",
+    "Kommune": "Indre Fosen"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB003",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.4434,
+     64.35299
+    ]
+   },
+   "properties": {
+    "ID": "GB003",
+    "Navn": "Bjørsneset",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Osen",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 64.35299,
+    "Lon": 10.4434,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – dykkeklubbens egne registreringer; posisjon kan være omtrentlig",
+    "Kilde_IDer": "GBIF;Artsobservasjoner;Draugen Froskemannsklubb",
+    "Notater": "Registrert av Draugen Froskemannsklubb: 1 art, 2023.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/6161248589"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Trøndelag",
+    "Kommune": "Osen"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB004",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.06113,
+     64.19107
+    ]
+   },
+   "properties": {
+    "ID": "GB004",
+    "Navn": "Annsteinskjæra",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Åfjord",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 64.19107,
+    "Lon": 10.06113,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – dykkeklubbens egne registreringer; posisjon kan være omtrentlig",
+    "Kilde_IDer": "GBIF;Artsobservasjoner;Draugen Froskemannsklubb",
+    "Notater": "Registrert av Draugen Froskemannsklubb: 1 art, 2026. Dypeste registrering: 12,5 m.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/6877882428"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Trøndelag",
+    "Kommune": "Åfjord"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB005",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.19265,
+     64.15767
+    ]
+   },
+   "properties": {
+    "ID": "GB005",
+    "Navn": "Brandsøya",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Åfjord",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 64.15767,
+    "Lon": 10.19265,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – dykkeklubbens egne registreringer; posisjon kan være omtrentlig",
+    "Kilde_IDer": "GBIF;Artsobservasjoner;Draugen Froskemannsklubb",
+    "Notater": "Registrert av Draugen Froskemannsklubb: 3 arter, 2026. Dypeste registrering: 17,5 m.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/6877831428"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Trøndelag",
+    "Kommune": "Åfjord"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB006",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.47385,
+     63.60199
+    ]
+   },
+   "properties": {
+    "ID": "GB006",
+    "Navn": "Drakestranda",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Indre Fosen",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 63.60199,
+    "Lon": 10.47385,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – dykkeklubbens egne registreringer; posisjon kan være omtrentlig",
+    "Kilde_IDer": "GBIF;Artsobservasjoner;Draugen Froskemannsklubb",
+    "Notater": "Registrert av Draugen Froskemannsklubb: 2 arter, 2023.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/6165186873"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Trøndelag",
+    "Kommune": "Indre Fosen"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB007",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.12824,
+     64.19036
+    ]
+   },
+   "properties": {
+    "ID": "GB007",
+    "Navn": "Farmannsøya",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Åfjord",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 64.19036,
+    "Lon": 10.12824,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – dykkeklubbens egne registreringer; posisjon kan være omtrentlig",
+    "Kilde_IDer": "GBIF;Artsobservasjoner;Draugen Froskemannsklubb",
+    "Notater": "Registrert av Draugen Froskemannsklubb: 4 arter, 2026. Dypeste registrering: 22,5 m.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/6877835572"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Trøndelag",
+    "Kommune": "Åfjord"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB008",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.11131,
+     64.12945
+    ]
+   },
+   "properties": {
+    "ID": "GB008",
+    "Navn": "Store Kiransholmen",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Åfjord",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 64.12945,
+    "Lon": 10.11131,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – dykkeklubbens egne registreringer; posisjon kan være omtrentlig",
+    "Kilde_IDer": "GBIF;Artsobservasjoner;Draugen Froskemannsklubb",
+    "Notater": "Registrert av Draugen Froskemannsklubb: 3 arter, 2026. Dypeste registrering: 24 m.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/6877914357"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Trøndelag",
+    "Kommune": "Åfjord"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB009",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.33698,
+     63.53182
+    ]
+   },
+   "properties": {
+    "ID": "GB009",
+    "Navn": "Hundholmen",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Hitra",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 63.53182,
+    "Lon": 8.33698,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – dykkeklubbens egne registreringer; posisjon kan være omtrentlig",
+    "Kilde_IDer": "GBIF;Artsobservasjoner;Draugen Froskemannsklubb",
+    "Notater": "Registrert av Draugen Froskemannsklubb: 6 arter, 2024.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/6161181877"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Trøndelag",
+    "Kommune": "Hitra"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB010",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.72295,
+     63.63506
+    ]
+   },
+   "properties": {
+    "ID": "GB010",
+    "Navn": "Skreddarøya",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Hitra",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 63.63506,
+    "Lon": 8.72295,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – dykkeklubbens egne registreringer; posisjon kan være omtrentlig",
+    "Kilde_IDer": "GBIF;Artsobservasjoner;Draugen Froskemannsklubb",
+    "Notater": "Registrert av Draugen Froskemannsklubb: 2 arter, 2024.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/6161198694"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Trøndelag",
+    "Kommune": "Hitra"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB011",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.73345,
+     63.65188
+    ]
+   },
+   "properties": {
+    "ID": "GB011",
+    "Navn": "Slåholmen",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Hitra",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 63.65188,
+    "Lon": 8.73345,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – dykkeklubbens egne registreringer; posisjon kan være omtrentlig",
+    "Kilde_IDer": "GBIF;Artsobservasjoner;Draugen Froskemannsklubb",
+    "Notater": "Registrert av Draugen Froskemannsklubb: 9 arter, 2024.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/6161189254"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Trøndelag",
+    "Kommune": "Hitra"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB012",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.88015,
+     63.79147
+    ]
+   },
+   "properties": {
+    "ID": "GB012",
+    "Navn": "Medhjortholmen",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Frøya",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 63.79147,
+    "Lon": 8.88015,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – dykkeklubbens egne registreringer; posisjon kan være omtrentlig",
+    "Kilde_IDer": "GBIF;Artsobservasjoner;Draugen Froskemannsklubb",
+    "Notater": "Registrert av Draugen Froskemannsklubb: 1 art, 2024.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/6161212240"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Trøndelag",
+    "Kommune": "Frøya"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB013",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.6796,
+     63.8173
+    ]
+   },
+   "properties": {
+    "ID": "GB013",
+    "Navn": "Valsfjorden",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Ørland",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 63.8173,
+    "Lon": 9.6796,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "B – dykkeklubbens egne registreringer; posisjon kan være omtrentlig",
+    "Kilde_IDer": "GBIF;Artsobservasjoner;Draugen Froskemannsklubb",
+    "Notater": "Registrert av Draugen Froskemannsklubb: 4 arter, 2026.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/6187474642"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Trøndelag",
+    "Kommune": "Ørland"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB014",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.82242,
+     70.09663
+    ]
+   },
+   "properties": {
+    "ID": "GB014",
+    "Navn": "Støa i Rundbukt",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Alta, Finnmark",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 70.09663,
+    "Lon": 22.82242,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Artsobservasjoner",
+    "Notater": "Observatøren oppgir at det ble dykket her (Artsobservasjoner): 3 arter, 2023.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/6161205454"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Finnmark",
+    "Kommune": "Alta"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB015",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.98635,
+     58.43583
+    ]
+   },
+   "properties": {
+    "ID": "GB015",
+    "Navn": "Fuglodden",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Eigersund",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 58.43583,
+    "Lon": 5.98635,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Artsobservasjoner",
+    "Notater": "Arter er registrert på dykkedyp her (Artsobservasjoner); at stedet brukes til dykking, er utledet av dette: 92 arter, 2015–2024. Dypeste registrering: 15 m. Havnespy, en skadelig fremmed art, er registrert her: skyll og tørk utstyret før neste dykk.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/4513799379"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Rogaland",
+    "Kommune": "Eigersund"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB016",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.01065,
+     58.41687
+    ]
+   },
+   "properties": {
+    "ID": "GB016",
+    "Navn": "Dyrnes",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Eigersund",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 58.41687,
+    "Lon": 6.01065,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Artsobservasjoner",
+    "Notater": "Arter er registrert på dykkedyp her (Artsobservasjoner); at stedet brukes til dykking, er utledet av dette: 19 arter, 2018–2023. Dypeste registrering: 30 m.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/4438221436"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Rogaland",
+    "Kommune": "Eigersund"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB017",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.3365,
+     58.31576
+    ]
+   },
+   "properties": {
+    "ID": "GB017",
+    "Navn": "Jøssingfjorden, ytre",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Sokndal",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 58.31576,
+    "Lon": 6.3365,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Artsobservasjoner",
+    "Notater": "Arter er registrert på dykkedyp her (Artsobservasjoner); at stedet brukes til dykking, er utledet av dette: 5 arter, 2023. Dypeste registrering: 19,5 m.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/4027425414"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Rogaland",
+    "Kommune": "Sokndal"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB018",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.62524,
+     67.22695
+    ]
+   },
+   "properties": {
+    "ID": "GB018",
+    "Navn": "Saltbrygga, Saltstraumen",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Bodø",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 67.22695,
+    "Lon": 14.62524,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": "Svært sterk tidevannsstrøm. Dykk bare på strømstille og med noen som kjenner stedet.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Artsobservasjoner",
+    "Notater": "Observatøren oppgir at det ble dykket her (Artsobservasjoner): 125 arter, 2013–2026. Dypeste registrering: 38 m.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/6911400444"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Nordland",
+    "Kommune": "Bodø"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB019",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.60049,
+     67.23725
+    ]
+   },
+   "properties": {
+    "ID": "GB019",
+    "Navn": "Kvitberget, Saltstraumen",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Bodø",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 67.23725,
+    "Lon": 14.60049,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": "Svært sterk tidevannsstrøm. Dykk bare på strømstille og med noen som kjenner stedet.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Artsobservasjoner",
+    "Notater": "Arter er registrert på dykkedyp her (Artsobservasjoner); at stedet brukes til dykking, er utledet av dette: 45 arter, 2010–2025. Dypeste registrering: 28 m.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/5150124476"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Nordland",
+    "Kommune": "Bodø"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB020",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.61711,
+     67.22158
+    ]
+   },
+   "properties": {
+    "ID": "GB020",
+    "Navn": "Laukeng, Saltstraumen",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Bodø",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 67.22158,
+    "Lon": 14.61711,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": "Svært sterk tidevannsstrøm. Dykk bare på strømstille og med noen som kjenner stedet.",
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Artsobservasjoner",
+    "Notater": "Arter er registrert på dykkedyp her (Artsobservasjoner); at stedet brukes til dykking, er utledet av dette: 9 arter, 2021–2023. Dypeste registrering: 20 m.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/5141391930"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Nordland",
+    "Kommune": "Bodø"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB021",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.6669,
+     67.23991
+    ]
+   },
+   "properties": {
+    "ID": "GB021",
+    "Navn": "Rotneset",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Bodø",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 67.23991,
+    "Lon": 14.6669,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Artsobservasjoner",
+    "Notater": "Arter er registrert på dykkedyp her (Artsobservasjoner); at stedet brukes til dykking, er utledet av dette: 13 arter, 2026. Dypeste registrering: 21 m.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/6165180597"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Nordland",
+    "Kommune": "Bodø"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB022",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.72871,
+     67.28331
+    ]
+   },
+   "properties": {
+    "ID": "GB022",
+    "Navn": "Ersvika",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Bodø",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 67.28331,
+    "Lon": 14.72871,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Artsobservasjoner",
+    "Notater": "Observatøren oppgir at det ble dykket her (Artsobservasjoner): 10 arter, 2020–2024. Dypeste registrering: 18 m.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/4978885329"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Nordland",
+    "Kommune": "Bodø"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB023",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.84437,
+     67.22859
+    ]
+   },
+   "properties": {
+    "ID": "GB023",
+    "Navn": "Krakvika",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Bodø",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 67.22859,
+    "Lon": 14.84437,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Artsobservasjoner",
+    "Notater": "Arter er registrert på dykkedyp her (Artsobservasjoner); at stedet brukes til dykking, er utledet av dette: 10 arter, 2018–2026. Dypeste registrering: 18 m.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/6221743486"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Nordland",
+    "Kommune": "Bodø"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB024",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.61668,
+     67.38363
+    ]
+   },
+   "properties": {
+    "ID": "GB024",
+    "Navn": "Buholmen, Kløkstad",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Bodø",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 67.38363,
+    "Lon": 14.61668,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Artsobservasjoner",
+    "Notater": "Arter er registrert på dykkedyp her (Artsobservasjoner); at stedet brukes til dykking, er utledet av dette: 14 arter, 2014–2024. Dypeste registrering: 28,5 m.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/4864827155"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Nordland",
+    "Kommune": "Bodø"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB025",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.44158,
+     60.04488
+    ]
+   },
+   "properties": {
+    "ID": "GB025",
+    "Navn": "Raftosundet",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Tysnes",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 60.04488,
+    "Lon": 5.44158,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Artsobservasjoner",
+    "Notater": "Observatøren oppgir at det ble dykket her (Artsobservasjoner): 12 arter, 2024. Dypeste registrering: 11 m.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/4930097409"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Vestland",
+    "Kommune": "Tysnes"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB026",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.06764,
+     60.12632
+    ]
+   },
+   "properties": {
+    "ID": "GB026",
+    "Navn": "Hillesvika",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Austevoll",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 60.12632,
+    "Lon": 5.06764,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Artsobservasjoner",
+    "Notater": "Arter er registrert på dykkedyp her (Artsobservasjoner); at stedet brukes til dykking, er utledet av dette: 5 arter, 2025. Dypeste registrering: 15 m.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/5931856791"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Vestland",
+    "Kommune": "Austevoll"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB027",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.86568,
+     59.71633
+    ]
+   },
+   "properties": {
+    "ID": "GB027",
+    "Navn": "Gjelmarvika",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Etne",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 59.71633,
+    "Lon": 5.86568,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Artsobservasjoner",
+    "Notater": "Observatøren oppgir at det ble dykket her (Artsobservasjoner): 6 arter, 2024–2025.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/5131709890"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Vestland",
+    "Kommune": "Etne"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB028",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.3731,
+     62.41712
+    ]
+   },
+   "properties": {
+    "ID": "GB028",
+    "Navn": "Flisnesholmen",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Ålesund",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 62.41712,
+    "Lon": 6.3731,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Artsobservasjoner",
+    "Notater": "Observatøren oppgir at det ble dykket her (Artsobservasjoner): 1 art, 2018. Observatøren beskriver en vegg på ca. 25 m.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/2006196765"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Møre og Romsdal",
+    "Kommune": "Sula"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB029",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.96834,
+     62.97912
+    ]
+   },
+   "properties": {
+    "ID": "GB029",
+    "Navn": "Ertneskjæret",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Hustadvika",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 62.97912,
+    "Lon": 6.96834,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Artsobservasjoner",
+    "Notater": "Observatøren oppgir at det ble dykket her (Artsobservasjoner): 1 art, 2024. Dypeste registrering: 16,5 m. Mange pigghå er sett her på ett dykk.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/4910573770"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Møre og Romsdal",
+    "Kommune": "Hustadvika"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB030",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.42656,
+     59.03758
+    ]
+   },
+   "properties": {
+    "ID": "GB030",
+    "Navn": "Sanderød, Iddefjorden",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Halden",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 59.03758,
+    "Lon": 11.42656,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Artsobservasjoner",
+    "Notater": "Arter er registrert på dykkedyp her (Artsobservasjoner); at stedet brukes til dykking, er utledet av dette: 3 arter, 2022. Dypeste registrering: 12 m.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/3912707345"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Østfold",
+    "Kommune": "Halden"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB031",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.11214,
+     58.09292
+    ]
+   },
+   "properties": {
+    "ID": "GB031",
+    "Navn": "Østre Randøy",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Kristiansand",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 58.09292,
+    "Lon": 8.11214,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Artsobservasjoner",
+    "Notater": "Observatøren oppgir at det ble dykket her (Artsobservasjoner): 42 arter, 2023.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/4401649452"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Agder",
+    "Kommune": "Kristiansand"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB032",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.69698,
+     59.83172
+    ]
+   },
+   "properties": {
+    "ID": "GB032",
+    "Navn": "Berger brygge",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Nesodden",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 59.83172,
+    "Lon": 10.69698,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Artsobservasjoner",
+    "Notater": "Observatøren oppgir at det ble dykket her (Artsobservasjoner): 2 arter, 2024. Dypeste registrering: 17,5 m. Mudderbunn med sjøfjær fra ca. 8 m.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/4958034615"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Akershus",
+    "Kommune": "Nesodden"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB033",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.78601,
+     59.19945
+    ]
+   },
+   "properties": {
+    "ID": "GB033",
+    "Navn": "Hankø klatrefelt",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Fredrikstad",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 59.19945,
+    "Lon": 10.78601,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Artsobservasjoner",
+    "Notater": "Observatøren oppgir at det ble dykket her (Artsobservasjoner): 5 arter, 2021.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/3320306388"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Østfold",
+    "Kommune": "Fredrikstad"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB034",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.13761,
+     60.29282
+    ]
+   },
+   "properties": {
+    "ID": "GB034",
+    "Navn": "Skagavika",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Øygarden",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 60.29282,
+    "Lon": 5.13761,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Artsobservasjoner",
+    "Notater": "Observatøren oppgir at det ble dykket her (Artsobservasjoner): 1 art, 2024. Dypeste registrering: 16 m.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/4532761758"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Vestland",
+    "Kommune": "Øygarden"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB035",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.57681,
+     63.72763
+    ]
+   },
+   "properties": {
+    "ID": "GB035",
+    "Navn": "Uthaug",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Ørland",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 63.72763,
+    "Lon": 9.57681,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Artsobservasjoner",
+    "Notater": "Observatøren oppgir at det ble dykket her (Artsobservasjoner): 3 arter, 2014–2025. Dypeste registrering: 14,5 m.",
+    "Lisens": "CC BY 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/5841616114"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Trøndelag",
+    "Kommune": "Ørland"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB036",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.59418,
+     58.3328
+    ]
+   },
+   "properties": {
+    "ID": "GB036",
+    "Navn": "Vesøya fyr",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Grimstad",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 58.3328,
+    "Lon": 8.59418,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Diveboard",
+    "Notater": "Logget av dykkere på Diveboard: 9 arter, 2017–2018. Dypeste registrering: 10,6 m.",
+    "Lisens": "CC BY-NC 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/1946389825"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Agder",
+    "Kommune": "Grimstad"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB037",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.08878,
+     62.4946
+    ]
+   },
+   "properties": {
+    "ID": "GB037",
+    "Navn": "Skjongflua",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Giske / Ålesund",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 62.4946,
+    "Lon": 6.08878,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Diveboard",
+    "Notater": "Logget av dykkere på Diveboard: 5 arter, 2014. Dypeste registrering: 25,7 m.",
+    "Lisens": "CC BY-NC 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/998034037"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Møre og Romsdal",
+    "Kommune": "Giske"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB038",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.18278,
+     62.4517
+    ]
+   },
+   "properties": {
+    "ID": "GB038",
+    "Navn": "Kveiteskjæret fyr",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Ålesund",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 62.4517,
+    "Lon": 6.18278,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Diveboard",
+    "Notater": "Logget av dykkere på Diveboard: 3 arter, 2014. Dypeste registrering: 21,6 m.",
+    "Lisens": "CC BY-NC 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/998034015"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Møre og Romsdal",
+    "Kommune": "Sula"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB039",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.20495,
+     62.4641
+    ]
+   },
+   "properties": {
+    "ID": "GB039",
+    "Navn": "Hundsvær",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Ålesund",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 62.4641,
+    "Lon": 6.20495,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Diveboard",
+    "Notater": "Logget av dykkere på Diveboard: 5 arter, 2014. Dypeste registrering: 23,2 m.",
+    "Lisens": "CC BY-NC 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/998034030"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Møre og Romsdal",
+    "Kommune": "Ålesund"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB040",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.0538,
+     62.437
+    ]
+   },
+   "properties": {
+    "ID": "GB040",
+    "Navn": "Eltrane",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Ålesund",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 62.437,
+    "Lon": 6.0538,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Diveboard",
+    "Notater": "Logget av dykkere på Diveboard: 4 arter, 2014. Dypeste registrering: 14,1 m.",
+    "Lisens": "CC BY-NC 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/998034063"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Møre og Romsdal",
+    "Kommune": "Sula"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB041",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.5989,
+     59.6741
+    ]
+   },
+   "properties": {
+    "ID": "GB041",
+    "Navn": "Sør for Håøya",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Drøbaksundet",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 59.6741,
+    "Lon": 10.5989,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Diveboard",
+    "Notater": "Logget av dykkere på Diveboard: 8 arter, 2013. Dypeste registrering: 12,6 m.",
+    "Lisens": "CC BY-NC 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/857010593"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Akershus",
+    "Kommune": "Frogn"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB042",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.6241,
+     59.6684
+    ]
+   },
+   "properties": {
+    "ID": "GB042",
+    "Navn": "Steinbit",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Drøbaksundet",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 59.6684,
+    "Lon": 10.6241,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Diveboard",
+    "Notater": "Logget av dykkere på Diveboard: 2 arter, 2014. Dypeste registrering: 11 m.",
+    "Lisens": "CC BY-NC 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/911440331"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Akershus",
+    "Kommune": "Frogn"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB043",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.6178,
+     59.5734
+    ]
+   },
+   "properties": {
+    "ID": "GB043",
+    "Navn": "Filtvet brygge",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Asker / Oslofjorden",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 59.5734,
+    "Lon": 10.6178,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Diveboard",
+    "Notater": "Logget av dykkere på Diveboard: 1 art, 2013. Dypeste registrering: 9 m.",
+    "Lisens": "CC BY-NC 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/1063852593"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Akershus",
+    "Kommune": "Asker"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB044",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.97912,
+     58.4599
+    ]
+   },
+   "properties": {
+    "ID": "GB044",
+    "Navn": "Langholmen, Eigersund",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Eigersund",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 58.4599,
+    "Lon": 5.97912,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Diveboard",
+    "Notater": "Logget av dykkere på Diveboard: 7 arter, 2012. Dypeste registrering: 4,6 m.",
+    "Lisens": "CC BY-NC 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/857008478"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Rogaland",
+    "Kommune": "Eigersund"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB045",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.7898,
+     58.5056
+    ]
+   },
+   "properties": {
+    "ID": "GB045",
+    "Navn": "Sirevåg havn",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Hå",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 58.5056,
+    "Lon": 5.7898,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Diveboard",
+    "Notater": "Logget av dykkere på Diveboard: 2 arter, 2012. Dypeste registrering: 8,5 m.",
+    "Lisens": "CC BY-NC 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/857007461"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Rogaland",
+    "Kommune": "Hå"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB046",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.78948,
+     58.4923
+    ]
+   },
+   "properties": {
+    "ID": "GB046",
+    "Navn": "Havstangen",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Hå",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 58.4923,
+    "Lon": 5.78948,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Diveboard",
+    "Notater": "Logget av dykkere på Diveboard: 1 art, 2012. Dypeste registrering: 7 m.",
+    "Lisens": "CC BY-NC 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/857006793"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Rogaland",
+    "Kommune": "Hå"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB047",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.1025,
+     69.9852
+    ]
+   },
+   "properties": {
+    "ID": "GB047",
+    "Navn": "Kidelv",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Alta, Finnmark",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 69.9852,
+    "Lon": 23.1025,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Diveboard",
+    "Notater": "Logget av dykkere på Diveboard: 1 art, 2011. Dypeste registrering: 11,9 m.",
+    "Lisens": "CC BY-NC 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/857010688"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Finnmark",
+    "Kommune": "Alta"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB048",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.7866,
+     68.7534
+    ]
+   },
+   "properties": {
+    "ID": "GB048",
+    "Navn": "Anne Gammvika",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Gratangen, Troms",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 68.7534,
+    "Lon": 17.7866,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Diveboard",
+    "Notater": "Logget av dykkere på Diveboard: 1 art, 2014. Dypeste registrering: 10,8 m.",
+    "Lisens": "CC BY-NC 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/1042460204"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Troms",
+    "Kommune": "Lavangen"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB049",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.0625,
+     70.4403
+    ]
+   },
+   "properties": {
+    "ID": "GB049",
+    "Navn": "Smalfjord",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Tanafjorden, Finnmark",
+    "Kategori": "Naturdykk",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 70.4403,
+    "Lon": 28.0625,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Diveboard",
+    "Notater": "Logget av dykkere på Diveboard: 1 art, 2013. Dypeste registrering: 9,5 m.",
+    "Lisens": "CC BY-NC 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/1090165340"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Finnmark",
+    "Kommune": "Tana"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "GB050",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.3864,
+     69.6706
+    ]
+   },
+   "properties": {
+    "ID": "GB050",
+    "Navn": "P-40 Warhawk, Karpbukt",
+    "Land": "Norge",
+    "Landkode": "NO",
+    "Område": "Sør-Varanger, Finnmark",
+    "Kategori": "Flyvrak",
+    "Status": "Hentet fra dykkeres egne registreringer; ikke kontrollert på stedet",
+    "Lat": 69.6706,
+    "Lon": 30.3864,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Mulig_rapportert_dyreliv": null,
+    "Vrak_historie": null,
+    "Vern_kulturminne": null,
+    "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
+    "Kilde_IDer": "GBIF;Diveboard",
+    "Notater": "Logget av dykkere på Diveboard: 1 art, 2015. Dypeste registrering: 10 m.",
+    "Lisens": "CC BY-NC 4.0",
+    "source_urls": [
+     "https://www.gbif.org/occurrence/1123777324"
+    ],
+    "verified_date": "2026-12-25",
+    "Fylke": "Finnmark",
+    "Kommune": "Sør-Varanger"
+   }
+  }
+ ]
+}

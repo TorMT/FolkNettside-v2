@@ -177,8 +177,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          9.868017,
-          63.483067
+          9.91063,
+          63.46366
         ]
       },
       "properties": {
@@ -187,8 +187,8 @@
         "Område": "Orkland-siden av fjorden",
         "Kategori": "Natur/landdykk",
         "Status": "Lite dokumentert",
-        "Lat": 63.483067,
-        "Lon": 9.868017,
+        "Lat": 63.46366,
+        "Lon": 9.91063,
         "Dybde_min_m": null,
         "Dybde_max_m": null,
         "Kilde_nivå": "Nivå 1",
@@ -201,7 +201,7 @@
         "Vern_kulturminne": null,
         "Datakvalitet": "C – indeks/tynn side",
         "Kilde_IDer": "S07;S01",
-        "Notater": "Verifiser posisjon lokalt før bruk.",
+        "Notater": "Omtrentlig kartpunkt fra stedsnavnet «Ingdalsbukta» i Kartverkets register (CC BY 4.0).",
         "source_urls": [
           "https://dykkepedia.com/wiki/Ingdalen_Strand",
           "https://dykkepedia.com/wiki/Kategori%3ATr%C3%B8ndelag"
@@ -380,15 +380,21 @@
     {
       "type": "Feature",
       "id": "D010",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.261024,
+          63.453749
+        ]
+      },
       "properties": {
         "ID": "D010",
         "Navn": "Storsteinan",
         "Område": "Mellom Trolla og Flakk",
         "Kategori": "Natur/landdykk",
         "Status": "Praktisk landdykk",
-        "Lat": null,
-        "Lon": null,
+        "Lat": 63.453749,
+        "Lon": 10.261024,
         "Dybde_min_m": null,
         "Dybde_max_m": null,
         "Kilde_nivå": "Nivå 1",
@@ -401,13 +407,14 @@
         "Vern_kulturminne": null,
         "Datakvalitet": "B – detaljert eldre guide uten sikker koordinat",
         "Kilde_IDer": "S13;S02",
-        "Notater": "Retning mot Trondheim omtales som mer interessant.",
+        "Notater": "Retning mot Trondheim omtales som mer interessant. Kartpunkt fra Draugen Froskemannsklubbs registreringer (Artsobservasjoner, CC BY 4.0).",
         "source_urls": [
           "https://dykkepedia.com/wiki/Storsteinan",
           "https://dykkepedia.com/wiki/Tr%C3%B8ndelag"
         ],
         "verified_date": "2026-10-04",
-        "Fylke": "Trøndelag"
+        "Fylke": "Trøndelag",
+        "Kommune": "Trondheim"
       }
     },
     {
@@ -499,8 +506,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          9.868017,
-          63.483067
+          9.9591,
+          63.3463
         ]
       },
       "properties": {
@@ -509,8 +516,8 @@
         "Område": "Orkland-siden",
         "Kategori": "Natur/landdykk",
         "Status": "Svært lite dokumentert",
-        "Lat": 63.483067,
-        "Lon": 9.868017,
+        "Lat": 63.3463,
+        "Lon": 9.9591,
         "Dybde_min_m": null,
         "Dybde_max_m": null,
         "Kilde_nivå": "Nivå 1",
@@ -523,14 +530,14 @@
         "Vern_kulturminne": null,
         "Datakvalitet": "C – indeks/placeholder",
         "Kilde_IDer": "S01;S02",
-        "Notater": "Ikke bruk koordinatet uten lokal verifisering.",
+        "Notater": "Omtrentlig kartpunkt fra stedsnavnet «Tråssåvika» i Kartverkets register (CC BY 4.0).",
         "source_urls": [
           "https://dykkepedia.com/wiki/Kategori%3ATr%C3%B8ndelag",
           "https://dykkepedia.com/wiki/Tr%C3%B8ndelag"
         ],
         "verified_date": "2026-10-04",
         "Fylke": "Trøndelag",
-        "Kommune": "Orkland"
+        "Kommune": "Skaun"
       }
     },
     {
@@ -579,15 +586,21 @@
     {
       "type": "Feature",
       "id": "D015",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0636,
+          63.8639
+        ]
+      },
       "properties": {
         "ID": "D015",
         "Navn": "Skarnsundet (område)",
         "Område": "Inderøy",
         "Kategori": "Korall/natur/teknisk",
         "Status": "30+ dokumenterte dykkemål hos lokalt senter",
-        "Lat": null,
-        "Lon": null,
+        "Lat": 63.8639,
+        "Lon": 11.0636,
         "Dybde_min_m": 0,
         "Dybde_max_m": 60,
         "Kilde_nivå": "Varierer",
@@ -600,7 +613,7 @@
         "Vern_kulturminne": "Marint verneområde (2020)",
         "Datakvalitet": "A – 2020–2025 feltarbeid + offentlig vern",
         "Kilde_IDer": "S39;S40;S43;S41",
-        "Notater": "Eksakte sårbare korallpunkter som ikke allerede er offentlige er med vilje ikke gjengitt.",
+        "Notater": "Eksakte sårbare korallpunkter som ikke allerede er offentlige er med vilje ikke gjengitt. Omtrentlig kartpunkt fra stedsnavnet «Skarnsundet» i Kartverkets register (CC BY 4.0).",
         "source_urls": [
           "https://baredykk.no/fagressurser/kaldtvannskoraller-skarnsundet-tauterryggen/",
           "https://baredykk.no/dykking-i-norge/",
@@ -608,21 +621,28 @@
           "https://prod.statsforvalteren.no/nb/trondelag/privatperson/natur-og-friluftsliv/nyheter/2026/09/nye-info-tavler-skal-gjere-det-enklare-a-ta-omsyn-til-korallane2/"
         ],
         "verified_date": "2026-10-04",
-        "Fylke": "Trøndelag"
+        "Fylke": "Trøndelag",
+        "Kommune": "Inderøy"
       }
     },
     {
       "type": "Feature",
       "id": "D016",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.5087,
+          63.6001
+        ]
+      },
       "properties": {
         "ID": "D016",
         "Navn": "Tauterryggen / Selligrunnen (område)",
         "Område": "Frosta / Indre Fosen",
         "Kategori": "Korall/natur",
         "Status": "Vernet korallområde",
-        "Lat": null,
-        "Lon": null,
+        "Lat": 63.6001,
+        "Lon": 10.5087,
         "Dybde_min_m": 39,
         "Dybde_max_m": null,
         "Kilde_nivå": null,
@@ -635,7 +655,7 @@
         "Vern_kulturminne": "Tauterryggen marine verneområde, 44 km²",
         "Datakvalitet": "A – forskrift + 2026 fagmateriale",
         "Kilde_IDer": "S39;S41;S42;S46;S55",
-        "Notater": "Nøyaktige sårbare korallposisjoner publiseres ikke her.",
+        "Notater": "Nøyaktige sårbare korallposisjoner publiseres ikke her. Omtrentlig kartpunkt fra stedsnavnet «Selligrunnen» i Kartverkets register (CC BY 4.0).",
         "source_urls": [
           "https://baredykk.no/fagressurser/kaldtvannskoraller-skarnsundet-tauterryggen/",
           "https://prod.statsforvalteren.no/nb/trondelag/privatperson/natur-og-friluftsliv/nyheter/2026/09/nye-info-tavler-skal-gjere-det-enklare-a-ta-omsyn-til-korallane2/",
@@ -644,7 +664,8 @@
           "https://www.visitnorway.no/aktiviteter-og-attraksjoner/utendorsaktiviteter/dykking/"
         ],
         "verified_date": "2026-10-04",
-        "Fylke": "Trøndelag"
+        "Fylke": "Trøndelag",
+        "Kommune": "Indre Fosen"
       }
     },
     {
