@@ -1972,7 +1972,8 @@
     ],
     "verified_date": "2026-12-21",
     "Fylke": "Oslo",
-    "Kommune": "Oslo"
+    "Kommune": "Oslo",
+    "Innland_km": 7.0
    }
   },
   {
@@ -5880,13 +5881,14 @@
     "Vern_kulturminne": null,
     "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
     "Kilde_IDer": "Klubbliste",
-    "Notater": "Sprekker og overheng.",
+    "Notater": "Sprekker og overheng. Punktet fra kilden ligger 8,9 km inne på land og er feil; ikke bruk koordinatet.",
     "source_urls": [
      "https://www.tbgdykk.no/wp-content/uploads/2018/07/TDK_dykkesteder_T%C3%B8nsberg_N%C3%B8tter%C3%B8y.pdf"
     ],
     "verified_date": "2026-12-21",
     "Fylke": "Østfold",
-    "Kommune": "Fredrikstad"
+    "Kommune": "Fredrikstad",
+    "Innland_km": 8.9
    }
   },
   {

@@ -42,7 +42,8 @@ export const parkingSearchUrl=({lat,lon})=>`https://www.google.com/maps/search/p
 // --- High and low water from Kartverket (CC BY 4.0).
 export function diveTideUrl(feature,now=Date.now()){
   const pt=norwegianPoint(feature);
-  if(!pt)return null;
+  // Lakes, rivers and caves (Innland_km) have no tide.
+  if(!pt||feature.properties?.Innland_km)return null;
   const stamp=time=>new Date(time).toISOString().slice(0,16);
   return `https://vannstand.kartverket.no/tideapi.php?${new URLSearchParams({lat:pt.lat.toFixed(4),lon:pt.lon.toFixed(4),fromtime:stamp(now),totime:stamp(now+30*36e5),
     datatype:"tab",refcode:"cd",lang:"en",interval:"60",dst:"0",tzone:"0",tide_request:"locationdata"})}`;
