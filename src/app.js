@@ -510,7 +510,7 @@ function diversePage(){
 async function diveMapPage(){
   const mountId=++diveMapMountId;
   document.documentElement.dataset.lens="study";
-  app.innerHTML=top("diverse")+diveMapHTML()+'<div class="preview-badge">Dive map · sourced snapshot</div>';
+  app.innerHTML=top("diverse")+diveMapHTML();
   bindNav();
   try{
     const cleanup=await mountDiveMap(app,{onBack:()=>go("/diverse")});
