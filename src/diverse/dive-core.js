@@ -155,7 +155,14 @@ export function diveFeatureSource(feature){
   if(diveOriginalId(id))return "original";
   return "dykkepedia";
 }
-export function filterDiveFeatures(features,{query="",level="all",kind="all",quality="all",maxDepth="",wildlife="all",excludeWildlife=false,country="all",region="all",source="all"}={}){
+// How you get to the water, read from the source's own words. Most records say
+// nothing, so "unknown" is common and never treated as shore. Where to park says
+// nothing about entry, so that clause is left out.
+export function diveFeatureEntry(feature){
+  const p=feature?.properties||{},hay=` ${String(p.Adkomst??"").replace(/parkering:.*/i,"")} ${p.Kategori??""} `.toLowerCase();
+  return {shore:/landdykk|fra land|\bland\b|\bbil\b|strand|\bkai\b|brygge|shore|beach/.test(hay),boat:/(?<![a-zæøå])båt(?!hav|ramp)|\bboat\b/.test(hay)};
+}
+export function filterDiveFeatures(features,{query="",level="all",kind="all",quality="all",maxDepth="",wildlife="all",excludeWildlife=false,country="all",region="all",source="all",entry="all",savedOnly=false,saved=null}={}){
   const q=text(query).trim();
   const depthLimit=maxDepth===""?null:Number(maxDepth);
   const wildlifeKey=text(wildlife);
@@ -172,6 +179,8 @@ export function filterDiveFeatures(features,{query="",level="all",kind="all",qua
       if(source==="atlas"&&!ids.includes("underwateratlas")&&!id.startsWith("GL"))return false;
       if(source==="dykkepedia"&&!ids.includes("dykkepedia")&&!id.startsWith("NO"))return false;
     }
+    if(savedOnly&&!saved?.has(String(p.ID)))return false;
+    if(entry!=="all"&&!diveFeatureEntry(feature)[entry])return false;
     if(level!=="all"&&diveFeatureLevel(feature)!==level)return false;
     if(kind!=="all"&&diveFeatureKind(feature)!==kind)return false;
     if(quality!=="all"&&diveFeatureQuality(feature)!==quality)return false;

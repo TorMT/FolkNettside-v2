@@ -5,7 +5,7 @@ export function getCoolProp(){
 
   runtimePromise=new Promise((resolve,reject)=>{
     const wasmUrl=new URL("./coolprop/coolprop.wasm",import.meta.url).href;
-    const scriptUrl=new URL("./coolprop/coolprop.js?v=610ecc09c28a93ec9e43b1733959c0bf413e91c8",import.meta.url).href;
+    const scriptUrl=new URL("./coolprop/coolprop.js?v=0fb4e43e0577b3a75371523e5b657761d2baea88",import.meta.url).href;
     const timeout=setTimeout(()=>reject(new Error("CoolProp runtime timed out")),30000);
 
     const previous=globalThis.Module;

@@ -1,8 +1,8 @@
-import {solveFrame2D} from "./frame2d.js?v=610ecc09c28a93ec9e43b1733959c0bf413e91c8";
-import {combineHullLoading} from "../hydro/hull-loading.js?v=610ecc09c28a93ec9e43b1733959c0bf413e91c8";
-import {auditGirderReactions,hermiteDeflectionExtrema} from "./girder-equilibrium.js?v=610ecc09c28a93ec9e43b1733959c0bf413e91c8";
-import {validateGirderProfile,girderProfileAt,baselineMassAudit} from "./girder-profiles.js?v=610ecc09c28a93ec9e43b1733959c0bf413e91c8";
-import {stressFromSectionMoment} from "./girder-section-properties.js?v=610ecc09c28a93ec9e43b1733959c0bf413e91c8";
+import {solveFrame2D} from "./frame2d.js?v=0fb4e43e0577b3a75371523e5b657761d2baea88";
+import {combineHullLoading} from "../hydro/hull-loading.js?v=0fb4e43e0577b3a75371523e5b657761d2baea88";
+import {auditGirderReactions,hermiteDeflectionExtrema} from "./girder-equilibrium.js?v=0fb4e43e0577b3a75371523e5b657761d2baea88";
+import {validateGirderProfile,girderProfileAt,baselineMassAudit} from "./girder-profiles.js?v=0fb4e43e0577b3a75371523e5b657761d2baea88";
+import {stressFromSectionMoment} from "./girder-section-properties.js?v=0fb4e43e0577b3a75371523e5b657761d2baea88";
 
 const G=9.80665;
 const number=(value,name)=>{
