@@ -17,9 +17,9 @@ export function readDiveSpots(storage){
 const write=(storage,rows)=>{storage.setItem(DIVE_SPOTS_KEY,JSON.stringify(rows));return rows};
 export function addDiveSpot(storage,{name,lat,lon,depth=null},id=crypto.randomUUID()){
   const spot={id,name:String(name||"").trim().slice(0,80),lat:Number(lat),lon:Number(lon),depth:Number.isFinite(depth)?depth:null};
-  if(!validDiveSpot(spot))throw new Error("Give the spot a name.");
+  if(!validDiveSpot(spot))throw new Error("Gi punktet et navn.");
   const rows=readDiveSpots(storage);
-  if(rows.length>=MAX)throw new Error("Too many saved spots.");
+  if(rows.length>=MAX)throw new Error("Du har lagret for mange punkter.");
   return write(storage,[...rows,spot]);
 }
 export function removeDiveSpot(storage,id){return write(storage,readDiveSpots(storage).filter(row=>row.id!==id))}

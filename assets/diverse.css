@@ -290,7 +290,7 @@
   .dive-app[data-view="detail"],.dive-app[data-view="log"]{grid-template-columns:360px 420px minmax(0,1fr)}
   .dive-app:is([data-view="detail"],[data-view="log"]) .dive-map-panel{grid-column:3}
   .dive-side,.dive-log-panel{grid-column:2}
-  .dive-side .dive-back{font-size:0;gap:0}.dive-side .dive-back::after{content:"Close";font-size:14px}
+  .dive-side .dive-back{font-size:0;gap:0}.dive-side .dive-back::after{content:"Lukk";font-size:14px}
 }
 @media(min-width:761px) and (max-width:940px){.dive-app{grid-template-columns:320px minmax(0,1fr)}.dive-map-legend{top:auto;bottom:34px}}
 

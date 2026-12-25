@@ -19,8 +19,8 @@ export function diveMarkerHTML(feature){
   return `<span class="dive-map-pin ${diveMarkerClass(feature)}" data-dive-kind="${wreck?"wreck":"nature"}" data-dive-level="${safeText(level)}" data-dive-quality="${safeText(quality)}" role="img" aria-label="${label}: ${safeText(feature?.properties?.Navn||"Ukjent")}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${glyph}</svg></span>`;
 }
 export function diveMapLegendHTML(){
-  return `<div class="dive-map-legend" aria-label="Map marker types">
-    <span>${diveMarkerHTML({properties:{Navn:"Naturdykk",Kategori:"Natur"}})} Nature dive</span>
-    <span>${diveMarkerHTML({properties:{Navn:"Vrakdykk",Kategori:"Vrak"}})} Wreck</span>
+  return `<div class="dive-map-legend" aria-label="Markører på kartet">
+    <span>${diveMarkerHTML({properties:{Navn:"Naturdykk",Kategori:"Natur"}})} Naturdykk</span>
+    <span>${diveMarkerHTML({properties:{Navn:"Vrakdykk",Kategori:"Vrak"}})} Vrak</span>
   </div>`;
 }

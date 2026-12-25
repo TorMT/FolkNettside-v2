@@ -122,10 +122,10 @@ try{
     "Disclaimed D027 position still creates a map marker");
   document.querySelector(".dive-list-item").click();
   const details=document.querySelector("#dive-inspector").textContent;
-  assert(details.includes("Unverified source coordinate")&&
+  assert(details.includes("Posisjonen er ikke bekreftet")&&
     details.includes("ikke bruk koordinatet"),
     "Unverified source caveat is not disclosed in the inspector");
-  assert(document.querySelector("#dive-stats-more").textContent.includes("unverified pins withheld"),
+  assert(document.querySelector("#dive-stats-more").textContent.includes("ubekreftet posisjon"),
     "Map does not report withheld point count");
   query.value="";query.dispatchEvent(new Event("input",{bubbles:true}));
   document.querySelector("#dive-kind").value="wreck";
@@ -145,7 +145,7 @@ try{
   assert(geoCalls===1,"Explicit location click did not request permission");
   assert(sort.value==="nearest","Nearest option not selected on location success");
   assert(locationButton.getAttribute("aria-pressed")==="true","Location enabled state missing");
-  assert(locationButton.textContent.includes("Clear"),"Location cannot be cleared");
+  assert(locationButton.textContent.includes("Fjern"),"Location cannot be cleared");
   assert(locationStatus.textContent.includes("±250 m"),"Accuracy not disclosed");
   assert(/\d km/.test(document.querySelector(".dive-list-item small").textContent),
     "Distance not displayed after permission");
@@ -166,17 +166,17 @@ try{
 
   geoBehavior="deny";
   locationButton.click();
-  assert(geoCalls===2&&locationStatus.textContent.includes("declined"),
+  assert(geoCalls===2&&locationStatus.textContent.includes("delte ikke"),
     "Permission denial was not handled");
   assert(locationButton.disabled===false&&locationButton.getAttribute("aria-pressed")==="false",
     "Permission denial must restore clickable control");
   geoBehavior="invalid";
   locationButton.click();
-  assert(geoCalls===3&&locationStatus.textContent.includes("invalid position"),
+  assert(geoCalls===3&&locationStatus.textContent.includes("ugyldig posisjon"),
     "Out-of-range browser coordinates were used");
   geoBehavior="defer";
   locationButton.click();
-  assert(locationButton.disabled&&locationButton.textContent.includes("Finding"),
+  assert(locationButton.disabled&&locationButton.textContent.includes("Finner"),
     "Pending browser permission does not announce pending state");
   assert(geoCalls===4,"Pending request missing");
   cleanup();

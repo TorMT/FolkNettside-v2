@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {diveSpeciesRequests,fetchDiveSpecies,groupDiveSpecies} from "../src/diverse/dive-species.js";
+import {diveFindDepths,diveSpeciesRequests,fetchDiveSpecies,groupDiveSpecies} from "../src/diverse/dive-species.js";
 
 const site={type:"Feature",geometry:{type:"Point",coordinates:[10.319,63.4507]},properties:{ID:"T1",Navn:"Test",Lat:63.4507,Lon:10.319}};
 const rec=(species,speciesKey,extra={})=>({species,speciesKey,eventDate:"2023-01-14",...extra});
@@ -36,4 +36,9 @@ test("the wide radius is only used when nothing is close",async()=>{
 });
 test("a failed lookup is reported, never shown as no species",async()=>{
   await assert.rejects(fetchDiveSpecies(site,async()=>({ok:false,status:503})),/503/);
+});
+test("depths noted on finds need three trustworthy records",()=>{
+  const at=(depth,extra={})=>rec("Gadus morhua",1,{depth,...extra});
+  assert.deepEqual(diveFindDepths([at(5),at(25.5),at(12),at(0),at(400),at(60,{coordinateUncertaintyInMeters:5000}),at(undefined)]),{count:3,min:5,max:25.5});
+  assert.equal(diveFindDepths([at(5),at(12)]),null);
 });
