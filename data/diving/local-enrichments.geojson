@@ -414,7 +414,13 @@
     {
       "type": "Feature",
       "id": "LC011",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.202,
+          60.5113
+        ]
+      },
       "properties": {
         "ID": "LC011",
         "Navn": "Dalstø",
@@ -422,8 +428,8 @@
         "Område": "Vestlandet",
         "Kategori": "Naturdykk",
         "Status": "Stedsbeskrivelse fra navngitt lokalkilde; sikkerhetsforhold må verifiseres",
-        "Lat": null,
-        "Lon": null,
+        "Lat": 60.5113,
+        "Lon": 5.202,
         "Dybde_min_m": null,
         "Dybde_max_m": 50,
         "Kilde_nivå": "Ukjent",
@@ -437,11 +443,13 @@
         "Vern_kulturminne": null,
         "Datakvalitet": "B – dokumentert lokalbeskrivelse; dybde og posisjon kan være omtrentlige",
         "Kilde_IDer": "Scarsbrook",
-        "Notater": "Vegglokalitet ved Herdlefjorden; publiserte kartkoordinater er bevisst avrundet og kartfestes derfor ikke.",
+        "Notater": "Vegglokalitet ved Herdlefjorden; publiserte kartkoordinater er bevisst avrundet og kartfestes derfor ikke. Omtrentlig kartpunkt fra stedsnavnet «Dalstø» i Kartverkets register (CC BY 4.0).",
         "source_urls": [
           "https://www.scarsbrook.net/dalsto.htm"
         ],
-        "verified_date": "2026-11-01"
+        "verified_date": "2026-11-01",
+        "Fylke": "Vestland",
+        "Kommune": "Alver"
       }
     },
     {
@@ -1008,7 +1016,13 @@
     {
       "type": "Feature",
       "id": "LC027",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.7823,
+          63.638
+        ]
+      },
       "properties": {
         "ID": "LC027",
         "Navn": "Vettastraumen",
@@ -1016,8 +1030,8 @@
         "Område": "Hitra / Frøya",
         "Kategori": "Strømdykk",
         "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
-        "Lat": null,
-        "Lon": null,
+        "Lat": 63.638,
+        "Lon": 8.7823,
         "Dybde_min_m": 15,
         "Dybde_max_m": 20,
         "Kilde_nivå": "Ukjent",
@@ -1031,19 +1045,26 @@
         "Vern_kulturminne": null,
         "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
         "Kilde_IDer": "Nettkilder 2026-12",
-        "Notater": "Under gamle Dolmøybrua. Posisjon ikke oppgitt i kilden.",
+        "Notater": "Under gamle Dolmøybrua. Posisjon ikke oppgitt i kilden. Omtrentlig kartpunkt fra stedsnavnet «Vettastraumen» i Kartverkets register (CC BY 4.0).",
         "source_urls": [
           "https://dolmsundet-marina.no/dykking-undervannsjakt/",
           "https://dyk.dk/artikel/hitra-%E2%80%93-dykning-kammuslingernes-rige"
         ],
         "verified_date": "2026-12-21",
-        "Fylke": "Trøndelag"
+        "Fylke": "Trøndelag",
+        "Kommune": "Hitra"
       }
     },
     {
       "type": "Feature",
       "id": "LC028",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.86811,
+          63.63741
+        ]
+      },
       "properties": {
         "ID": "LC028",
         "Navn": "Storstraumen (Barmfjorden)",
@@ -1051,8 +1072,8 @@
         "Område": "Hitra / Frøya",
         "Kategori": "Strømdykk",
         "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
-        "Lat": null,
-        "Lon": null,
+        "Lat": 63.63741,
+        "Lon": 8.86811,
         "Dybde_min_m": 6,
         "Dybde_max_m": 14,
         "Kilde_nivå": "Ukjent",
@@ -1066,13 +1087,14 @@
         "Vern_kulturminne": null,
         "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
         "Kilde_IDer": "Nettkilder 2026-12",
-        "Notater": "Posisjon ikke oppgitt i kilden.",
+        "Notater": "Posisjon ikke oppgitt i kilden. Omtrentlig kartpunkt fra stedsnavnet «Storstraumen» i Kartverkets register (CC BY 4.0).",
         "source_urls": [
           "https://dolmsundet-marina.no/dykking-undervannsjakt/",
           "https://dyk.dk/artikel/hitra-%E2%80%93-dykning-kammuslingernes-rige"
         ],
         "verified_date": "2026-12-21",
-        "Fylke": "Trøndelag"
+        "Fylke": "Trøndelag",
+        "Kommune": "Hitra"
       }
     },
     {
@@ -1112,7 +1134,13 @@
     {
       "type": "Feature",
       "id": "LC030",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.8856,
+          63.6552
+        ]
+      },
       "properties": {
         "ID": "LC030",
         "Navn": "Dolmøya øst mot Ilsøya",
@@ -1120,8 +1148,8 @@
         "Område": "Hitra / Frøya",
         "Kategori": "Naturdykk",
         "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
-        "Lat": null,
-        "Lon": null,
+        "Lat": 63.6552,
+        "Lon": 8.8856,
         "Dybde_min_m": 6,
         "Dybde_max_m": 10,
         "Kilde_nivå": "Ukjent",
@@ -1135,12 +1163,13 @@
         "Vern_kulturminne": null,
         "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
         "Kilde_IDer": "Nettkilder 2026-12",
-        "Notater": "Fridykking og undervannsjakt. Posisjon ikke oppgitt i kilden.",
+        "Notater": "Fridykking og undervannsjakt. Posisjon ikke oppgitt i kilden. Omtrentlig kartpunkt fra stedsnavnet «Ilsøya» i Kartverkets register (CC BY 4.0).",
         "source_urls": [
           "https://dolmsundet-marina.no/dykking-undervannsjakt/"
         ],
         "verified_date": "2026-12-21",
-        "Fylke": "Trøndelag"
+        "Fylke": "Trøndelag",
+        "Kommune": "Hitra"
       }
     },
     {
@@ -1522,7 +1551,13 @@
     {
       "type": "Feature",
       "id": "LC041",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.5157,
+          63.6423
+        ]
+      },
       "properties": {
         "ID": "LC041",
         "Navn": "Garten",
@@ -1530,8 +1565,8 @@
         "Område": "Trondheimsfjorden",
         "Kategori": "Naturdykk",
         "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
-        "Lat": null,
-        "Lon": null,
+        "Lat": 63.6423,
+        "Lon": 9.5157,
         "Dybde_min_m": null,
         "Dybde_max_m": 30,
         "Kilde_nivå": "Ukjent",
@@ -1545,12 +1580,13 @@
         "Vern_kulturminne": null,
         "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
         "Kilde_IDer": "Nettkilder 2026-12",
-        "Notater": "Ytterst i fjorden. Posisjon ikke oppgitt i kilden.",
+        "Notater": "Ytterst i fjorden. Posisjon ikke oppgitt i kilden. Omtrentlig kartpunkt fra stedsnavnet «Garten» i Kartverkets register (CC BY 4.0).",
         "source_urls": [
           "https://pdfs.xray-mag.com/artikler/Rejse_Trondheimsfjord_SteffenSchmitt_14_laast.pdf"
         ],
         "verified_date": "2026-12-21",
-        "Fylke": "Trøndelag"
+        "Fylke": "Trøndelag",
+        "Kommune": "Ørland"
       }
     }
   ]

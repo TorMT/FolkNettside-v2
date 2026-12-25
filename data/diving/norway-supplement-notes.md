@@ -36,3 +36,16 @@
 - M 468 og Pollux er plassert i Flatanger etter Steinkjer Sportsdykkeres omtale.
 - Lukkede grupper er ikke lest. Reddit var ikke tilgjengelig.
 - Dykkepedias regionlister ga ingen nye dykkesteder. Skipslista fra Sjøfartsdirektoratets ulykkesdatabase er utelatt: grove posisjoner og ikke dykkesteder.
+
+## Dykkeres artsregistreringer (GBIF), 25. desember 2026
+
+- Kilder: Artsobservasjoner og «Draugen Froskemannsklubb marine arter» (CC BY 4.0) og Diveboard (CC BY-NC 4.0), hentet via GBIF. 50 nye steder, `norway-species-sites.geojson` (GB001–GB050).
+- Tatt med når lokaliteten er kalt dykkested, observatøren skriver at det ble dykket, en dykkeklubb eller dykkelogg har registrert den, eller flere arter er registrert på 5–30 m. Det siste er en slutning og står i notatet.
+- Utelatt: flytebrygger, fjæra, ROV, trål og fiske, vage områdenavn, elver, og punkter på land. Navn på observatører er ikke lagret.
+- «Dypeste registrering» er dybden på et funn, ikke stedets dybde.
+
+## Posisjoner fra Kartverkets stedsnavn, 25. desember 2026
+
+- 34 steder uten kartpunkt har fått navnepunktet fra https://ws.geonorge.no/stedsnavn/v1/ (CC BY 4.0), og D010 har punkt fra Draugen. Punktene er omtrentlige, og det står i notatet.
+- Bare brukt når navnet var entydig i riktig område. Marholmen, Mehjortholmen, Rotset, Bordvika og Varden er utelatt fordi flere steder passer eller ingen gjør det.
+- Stokkbekken er en bekk i Trondheim; det rette dykkestedet er fortsatt ukjent.

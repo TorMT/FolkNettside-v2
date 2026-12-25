@@ -119,16 +119,16 @@ test("map coordinate validation refuses missing, null or out-of-range locations"
 });
 
 
-test("public map distinguishes 68 raw points from 64 usable pins without altering canonical source",()=>{
+test("public map distinguishes 71 raw points from 69 usable pins without altering canonical source",()=>{
   const raw=features.filter(feature=>feature.geometry?.type==="Point");
   const visible=features.filter(feature=>diveFeaturePoint(feature)!==null);
   const withheld=features.filter(feature=>diveCoordinateAssessment(feature).status==="unverified");
   assert.equal(features.length,88);
-  assert.equal(raw.length,68);
-  assert.equal(visible.length,64);
-  assert.deepEqual(withheld.map(feature=>feature.id).sort(),["D005","D013","D027","X010"]);
-  assert.equal(diveStats(features).unverifiedCoordinates,4);
-  assert.equal(diveStats(features).withCoordinates,64);
+  assert.equal(raw.length,71);
+  assert.equal(visible.length,69);
+  assert.deepEqual(withheld.map(feature=>feature.id).sort(),["D027","X010"]);
+  assert.equal(diveStats(features).unverifiedCoordinates,2);
+  assert.equal(diveStats(features).withCoordinates,69);
   for(const feature of withheld){
     assert.equal(diveFeaturePoint(feature),null,feature.id);
     assert.ok(feature.geometry?.coordinates?.length===2,

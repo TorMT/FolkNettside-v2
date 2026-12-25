@@ -2075,7 +2075,13 @@
     {
       "type": "Feature",
       "id": "NO0050",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.9356,
+          62.2206
+        ]
+      },
       "properties": {
         "ID": "NO0050",
         "Navn": "Berkneset",
@@ -2083,8 +2089,8 @@
         "Område": "Vestlandet",
         "Kategori": "Naturdykk (kildekategori)",
         "Status": "Fakta fra Dykkepedia; ikke kontrollert på stedet",
-        "Lat": null,
-        "Lon": null,
+        "Lat": 62.2206,
+        "Lon": 5.9356,
         "Dybde_min_m": null,
         "Dybde_max_m": null,
         "Kilde_nivå": "Nivå 1 (Dykkepedia)",
@@ -2097,13 +2103,15 @@
         "Vern_kulturminne": null,
         "Datakvalitet": "C – katalogomtale, krever stedskontroll",
         "Kilde_IDer": "Dykkepedia-2026",
-        "Notater": "Dybde, nivå og adkomst er hentet fra Dykkepedias faktafelt der de finnes. Kontroller med lokal klubb eller operatør.",
+        "Notater": "Dybde, nivå og adkomst er hentet fra Dykkepedias faktafelt der de finnes. Kontroller med lokal klubb eller operatør. Omtrentlig kartpunkt fra stedsnavnet «Berkneset» i Kartverkets register (CC BY 4.0).",
         "source_urls": [
           "https://dykkepedia.com/wiki/Berkneset",
           "https://dykkepedia.com/wiki/Kategori:Blomster"
         ],
         "verified_date": "2026-12-24",
-        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"
+        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
+        "Fylke": "Møre og Romsdal",
+        "Kommune": "Volda"
       }
     },
     {
@@ -2236,7 +2244,13 @@
     {
       "type": "Feature",
       "id": "NO0054",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.815,
+          58.2565
+        ]
+      },
       "properties": {
         "ID": "NO0054",
         "Navn": "Bines, Fedafjorden",
@@ -2244,8 +2258,8 @@
         "Område": "Sørlandet",
         "Kategori": "Naturdykk (kildekategori)",
         "Status": "Fakta fra Dykkepedia; ikke kontrollert på stedet",
-        "Lat": null,
-        "Lon": null,
+        "Lat": 58.2565,
+        "Lon": 6.815,
         "Dybde_min_m": null,
         "Dybde_max_m": 19,
         "Kilde_nivå": "Nivå 1 (Dykkepedia)",
@@ -2258,13 +2272,15 @@
         "Vern_kulturminne": null,
         "Datakvalitet": "C – katalogomtale, krever stedskontroll",
         "Kilde_IDer": "Dykkepedia-2026",
-        "Notater": "Dybde, nivå og adkomst er hentet fra Dykkepedias faktafelt der de finnes. Kontroller med lokal klubb eller operatør.",
+        "Notater": "Dybde, nivå og adkomst er hentet fra Dykkepedias faktafelt der de finnes. Kontroller med lokal klubb eller operatør. Omtrentlig kartpunkt fra stedsnavnet «Bines» i Kartverkets register (CC BY 4.0).",
         "source_urls": [
           "https://dykkepedia.com/wiki/Bines,_Fedafjorden",
           "https://dykkepedia.com/wiki/Kategori:Blomster"
         ],
         "verified_date": "2026-12-24",
-        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"
+        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
+        "Fylke": "Agder",
+        "Kommune": "Kvinesdal"
       }
     },
     {
@@ -3808,7 +3824,13 @@
     {
       "type": "Feature",
       "id": "NO0092",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.27708,
+          58.73254
+        ]
+      },
       "properties": {
         "ID": "NO0092",
         "Navn": "Bremsund",
@@ -3816,8 +3838,8 @@
         "Område": "Sørlandet",
         "Kategori": "Naturdykk (kildekategori)",
         "Status": "Fakta fra Dykkepedia; ikke kontrollert på stedet",
-        "Lat": null,
-        "Lon": null,
+        "Lat": 58.73254,
+        "Lon": 9.27708,
         "Dybde_min_m": null,
         "Dybde_max_m": null,
         "Kilde_nivå": "Nivå 2 (Dykkepedia)",
@@ -3830,13 +3852,15 @@
         "Vern_kulturminne": null,
         "Datakvalitet": "C – katalogomtale, krever stedskontroll",
         "Kilde_IDer": "Dykkepedia-2026",
-        "Notater": "Dybde, nivå og adkomst er hentet fra Dykkepedias faktafelt der de finnes. Kontroller med lokal klubb eller operatør.",
+        "Notater": "Dybde, nivå og adkomst er hentet fra Dykkepedias faktafelt der de finnes. Kontroller med lokal klubb eller operatør. Omtrentlig kartpunkt fra stedsnavnet «Bremsundet» i Kartverkets register (CC BY 4.0).",
         "source_urls": [
           "https://dykkepedia.com/wiki/Bremsund",
           "https://dykkepedia.com/wiki/Kategori:Blomster"
         ],
         "verified_date": "2026-12-24",
-        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"
+        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
+        "Fylke": "Agder",
+        "Kommune": "Risør"
       }
     },
     {
@@ -7033,7 +7057,13 @@
     {
       "type": "Feature",
       "id": "NO0170",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.887,
+          61.1749
+        ]
+      },
       "properties": {
         "ID": "NO0170",
         "Navn": "Fatla Hermansverk",
@@ -7041,8 +7071,8 @@
         "Område": "Vestlandet",
         "Kategori": "Naturdykk (kildekategori)",
         "Status": "Fakta fra Dykkepedia; ikke kontrollert på stedet",
-        "Lat": null,
-        "Lon": null,
+        "Lat": 61.1749,
+        "Lon": 6.887,
         "Dybde_min_m": 4,
         "Dybde_max_m": 40,
         "Kilde_nivå": "Nivå 2 (Dykkepedia)",
@@ -7055,13 +7085,15 @@
         "Vern_kulturminne": null,
         "Datakvalitet": "C – katalogomtale, krever stedskontroll",
         "Kilde_IDer": "Dykkepedia-2026",
-        "Notater": "Dybde, nivå og adkomst er hentet fra Dykkepedias faktafelt der de finnes. Kontroller med lokal klubb eller operatør.",
+        "Notater": "Dybde, nivå og adkomst er hentet fra Dykkepedias faktafelt der de finnes. Kontroller med lokal klubb eller operatør. Omtrentlig kartpunkt fra stedsnavnet «Fatla» i Kartverkets register (CC BY 4.0).",
         "source_urls": [
           "https://dykkepedia.com/wiki/Fatla_Hermansverk",
           "https://dykkepedia.com/wiki/Kategori:Blomster"
         ],
         "verified_date": "2026-12-24",
-        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"
+        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
+        "Fylke": "Vestland",
+        "Kommune": "Sogndal"
       }
     },
     {
@@ -7196,7 +7228,13 @@
     {
       "type": "Feature",
       "id": "NO0174",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.3267,
+          62.3742
+        ]
+      },
       "properties": {
         "ID": "NO0174",
         "Navn": "Festøya",
@@ -7204,8 +7242,8 @@
         "Område": "Vestlandet",
         "Kategori": "Naturdykk (kildekategori)",
         "Status": "Omtalt i offentlig kilderegister; operativ informasjon ikke kontrollert",
-        "Lat": null,
-        "Lon": null,
+        "Lat": 62.3742,
+        "Lon": 6.3267,
         "Dybde_min_m": null,
         "Dybde_max_m": null,
         "Kilde_nivå": "Ukjent",
@@ -7218,12 +7256,14 @@
         "Vern_kulturminne": null,
         "Datakvalitet": "C – katalogomtale, krever stedskontroll",
         "Kilde_IDer": "Dykkepedia-2026",
-        "Notater": "Oppført i Dykkepedia. Nivå, sikkerhet, dybde og dyreliv må kontrolleres mot lokal dykkeoperatør eller detaljert kilde; fravær av opplysninger er ikke et kvalitetstegn.",
+        "Notater": "Oppført i Dykkepedia. Nivå, sikkerhet, dybde og dyreliv må kontrolleres mot lokal dykkeoperatør eller detaljert kilde; fravær av opplysninger er ikke et kvalitetstegn. Omtrentlig kartpunkt fra stedsnavnet «Festøya» i Kartverkets register (CC BY 4.0).",
         "source_urls": [
           "https://dykkepedia.com/wiki/Fest%C3%B8ya",
           "https://dykkepedia.com/wiki/Kategori:Blomster"
         ],
-        "verified_date": "2026-11-01"
+        "verified_date": "2026-11-01",
+        "Fylke": "Møre og Romsdal",
+        "Kommune": "Ørsta"
       }
     },
     {
@@ -13174,7 +13214,13 @@
     {
       "type": "Feature",
       "id": "NO0316",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.9161,
+          58.9835
+        ]
+      },
       "properties": {
         "ID": "NO0316",
         "Navn": "Idse, Stokkaviga",
@@ -13182,8 +13228,8 @@
         "Område": "Rogaland",
         "Kategori": "Naturdykk (kildekategori)",
         "Status": "Fakta fra Dykkepedia; ikke kontrollert på stedet",
-        "Lat": null,
-        "Lon": null,
+        "Lat": 58.9835,
+        "Lon": 5.9161,
         "Dybde_min_m": null,
         "Dybde_max_m": null,
         "Kilde_nivå": "Nivå 3 (Dykkepedia)",
@@ -13196,14 +13242,15 @@
         "Vern_kulturminne": null,
         "Datakvalitet": "C – katalogomtale, krever stedskontroll",
         "Kilde_IDer": "Dykkepedia-2026",
-        "Notater": "Dybde, nivå og adkomst er hentet fra Dykkepedias faktafelt der de finnes. Kontroller med lokal klubb eller operatør.",
+        "Notater": "Dybde, nivå og adkomst er hentet fra Dykkepedias faktafelt der de finnes. Kontroller med lokal klubb eller operatør. Omtrentlig kartpunkt fra stedsnavnet «Stokkaviga» i Kartverkets register (CC BY 4.0).",
         "source_urls": [
           "https://dykkepedia.com/wiki/Idse,_Stokkaviga",
           "https://dykkepedia.com/wiki/Kategori:Blomster"
         ],
         "verified_date": "2026-12-24",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
-        "Fylke": "Rogaland"
+        "Fylke": "Rogaland",
+        "Kommune": "Strand"
       }
     },
     {
@@ -20245,7 +20292,13 @@
     {
       "type": "Feature",
       "id": "NO0484",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.1433,
+          62.3248
+        ]
+      },
       "properties": {
         "ID": "NO0484",
         "Navn": "Nordre Vartdal",
@@ -20253,8 +20306,8 @@
         "Område": "Møre og Romsdal",
         "Kategori": "Naturdykk (kildekategori)",
         "Status": "Fakta fra Dykkepedia; ikke kontrollert på stedet",
-        "Lat": null,
-        "Lon": null,
+        "Lat": 62.3248,
+        "Lon": 6.1433,
         "Dybde_min_m": null,
         "Dybde_max_m": null,
         "Kilde_nivå": "Nivå 1 (Dykkepedia)",
@@ -20267,14 +20320,15 @@
         "Vern_kulturminne": null,
         "Datakvalitet": "C – katalogomtale, krever stedskontroll",
         "Kilde_IDer": "Dykkepedia-2026",
-        "Notater": "Dybde, nivå og adkomst er hentet fra Dykkepedias faktafelt der de finnes. Kontroller med lokal klubb eller operatør.",
+        "Notater": "Dybde, nivå og adkomst er hentet fra Dykkepedias faktafelt der de finnes. Kontroller med lokal klubb eller operatør. Omtrentlig kartpunkt fra stedsnavnet «Nordre Vartdal» i Kartverkets register (CC BY 4.0).",
         "source_urls": [
           "https://dykkepedia.com/wiki/Nordre_Vartdal",
           "https://dykkepedia.com/mediawiki/index.php?title=Kategori:Blomster&pagefrom=Leksvik+Dykkeklubb"
         ],
         "verified_date": "2026-12-24",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
-        "Fylke": "Møre og Romsdal"
+        "Fylke": "Møre og Romsdal",
+        "Kommune": "Ørsta"
       }
     },
     {
@@ -25634,7 +25688,13 @@
     {
       "type": "Feature",
       "id": "NO0613",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.3172,
+          58.7365
+        ]
+      },
       "properties": {
         "ID": "NO0613",
         "Navn": "Skaddene",
@@ -25642,8 +25702,8 @@
         "Område": "Sørlandet",
         "Kategori": "Naturdykk (kildekategori)",
         "Status": "Fakta fra Dykkepedia; ikke kontrollert på stedet",
-        "Lat": null,
-        "Lon": null,
+        "Lat": 58.7365,
+        "Lon": 9.3172,
         "Dybde_min_m": null,
         "Dybde_max_m": null,
         "Kilde_nivå": "Nivå 1 (Dykkepedia)",
@@ -25656,13 +25716,15 @@
         "Vern_kulturminne": null,
         "Datakvalitet": "C – katalogomtale, krever stedskontroll",
         "Kilde_IDer": "Dykkepedia-2026",
-        "Notater": "Dybde, nivå og adkomst er hentet fra Dykkepedias faktafelt der de finnes. Kontroller med lokal klubb eller operatør.",
+        "Notater": "Dybde, nivå og adkomst er hentet fra Dykkepedias faktafelt der de finnes. Kontroller med lokal klubb eller operatør. Omtrentlig kartpunkt fra stedsnavnet «Skaddene» i Kartverkets register (CC BY 4.0).",
         "source_urls": [
           "https://dykkepedia.com/wiki/Skaddene",
           "https://dykkepedia.com/mediawiki/index.php?title=Kategori:Blomster&pagefrom=Leksvik+Dykkeklubb"
         ],
         "verified_date": "2026-12-24",
-        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0"
+        "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
+        "Fylke": "Agder",
+        "Kommune": "Risør"
       }
     },
     {
@@ -26055,7 +26117,13 @@
     {
       "type": "Feature",
       "id": "NO0623",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.7974,
+          60.5534
+        ]
+      },
       "properties": {
         "ID": "NO0623",
         "Navn": "Skogsøytuva",
@@ -26063,8 +26131,8 @@
         "Område": "Vestland",
         "Kategori": "Naturdykk (kildekategori)",
         "Status": "Fakta fra Dykkepedia; ikke kontrollert på stedet",
-        "Lat": null,
-        "Lon": null,
+        "Lat": 60.5534,
+        "Lon": 4.7974,
         "Dybde_min_m": 5,
         "Dybde_max_m": 35,
         "Kilde_nivå": "Nivå 2 (Dykkepedia)",
@@ -26077,14 +26145,15 @@
         "Vern_kulturminne": null,
         "Datakvalitet": "C – katalogomtale, krever stedskontroll",
         "Kilde_IDer": "Dykkepedia-2026",
-        "Notater": "Dybde, nivå og adkomst er hentet fra Dykkepedias faktafelt der de finnes. Kontroller med lokal klubb eller operatør.",
+        "Notater": "Dybde, nivå og adkomst er hentet fra Dykkepedias faktafelt der de finnes. Kontroller med lokal klubb eller operatør. Omtrentlig kartpunkt fra stedsnavnet «Skogsøytua» i Kartverkets register (CC BY 4.0).",
         "source_urls": [
           "https://dykkepedia.com/wiki/Skogs%C3%B8ytuva",
           "https://dykkepedia.com/mediawiki/index.php?title=Kategori:Blomster&pagefrom=Leksvik+Dykkeklubb"
         ],
         "verified_date": "2026-12-24",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
-        "Fylke": "Vestland"
+        "Fylke": "Vestland",
+        "Kommune": "Øygarden"
       }
     },
     {
@@ -26596,7 +26665,13 @@
     {
       "type": "Feature",
       "id": "NO0636",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.7489,
+          60.6646
+        ]
+      },
       "properties": {
         "ID": "NO0636",
         "Navn": "Stamneshella",
@@ -26604,8 +26679,8 @@
         "Område": "Vestland",
         "Kategori": "Naturdykk (kildekategori)",
         "Status": "Fakta fra Dykkepedia; ikke kontrollert på stedet",
-        "Lat": null,
-        "Lon": null,
+        "Lat": 60.6646,
+        "Lon": 5.7489,
         "Dybde_min_m": null,
         "Dybde_max_m": null,
         "Kilde_nivå": "Nivå 2 (Dykkepedia)",
@@ -26618,14 +26693,15 @@
         "Vern_kulturminne": null,
         "Datakvalitet": "C – katalogomtale, krever stedskontroll",
         "Kilde_IDer": "Dykkepedia-2026",
-        "Notater": "Dybde, nivå og adkomst er hentet fra Dykkepedias faktafelt der de finnes. Kontroller med lokal klubb eller operatør.",
+        "Notater": "Dybde, nivå og adkomst er hentet fra Dykkepedias faktafelt der de finnes. Kontroller med lokal klubb eller operatør. Omtrentlig kartpunkt fra stedsnavnet «Stamneshella» i Kartverkets register (CC BY 4.0).",
         "source_urls": [
           "https://dykkepedia.com/wiki/Stamneshella",
           "https://dykkepedia.com/mediawiki/index.php?title=Kategori:Blomster&pagefrom=Leksvik+Dykkeklubb"
         ],
         "verified_date": "2026-12-24",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
-        "Fylke": "Vestland"
+        "Fylke": "Vestland",
+        "Kommune": "Vaksdal"
       }
     },
     {
@@ -32593,7 +32669,13 @@
     {
       "type": "Feature",
       "id": "NO0780",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.8864,
+          62.1995
+        ]
+      },
       "properties": {
         "ID": "NO0780",
         "Navn": "Voldshammaren",
@@ -32601,8 +32683,8 @@
         "Område": "Møre og Romsdal",
         "Kategori": "Naturdykk (kildekategori)",
         "Status": "Fakta fra Dykkepedia; ikke kontrollert på stedet",
-        "Lat": null,
-        "Lon": null,
+        "Lat": 62.1995,
+        "Lon": 5.8864,
         "Dybde_min_m": null,
         "Dybde_max_m": null,
         "Kilde_nivå": "Nivå 2 (Dykkepedia)",
@@ -32615,14 +32697,15 @@
         "Vern_kulturminne": null,
         "Datakvalitet": "C – katalogomtale, krever stedskontroll",
         "Kilde_IDer": "Dykkepedia-2026",
-        "Notater": "Dybde, nivå og adkomst er hentet fra Dykkepedias faktafelt der de finnes. Kontroller med lokal klubb eller operatør.",
+        "Notater": "Dybde, nivå og adkomst er hentet fra Dykkepedias faktafelt der de finnes. Kontroller med lokal klubb eller operatør. Omtrentlig kartpunkt fra stedsnavnet «Voldshammaren» i Kartverkets register (CC BY 4.0).",
         "source_urls": [
           "https://dykkepedia.com/wiki/Voldshammaren",
           "https://dykkepedia.com/mediawiki/index.php?title=Kategori:Blomster&pagefrom=Leksvik+Dykkeklubb"
         ],
         "verified_date": "2026-12-24",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
-        "Fylke": "Møre og Romsdal"
+        "Fylke": "Møre og Romsdal",
+        "Kommune": "Volda"
       }
     },
     {

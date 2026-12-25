@@ -417,3 +417,5 @@ Branch `feat/dive-improve-2`: Norwegian sites carry `Fylke` and `Kommune` (run `
 Branch `feat/dive-improve-3`: wind from MET locationforecast in the sea panel, the five nearest other sites, and a short map popup with a button to the full details. Verified on the live site 2026-12-25 for Flakk: NVDB parking, Kartverket tides, MET sea forecast and Miljødirektoratet bans all answer from the published page.
 
 Branch `feat/dive-improve-4`: sites over 1 km from the sea carry `Innland_km` (same script) and show wind and daylight but no tide or sea forecast; `LC187` Lille Rauer vest has its pin withheld (8.9 km inland); Hamarøy and Tjeldsund use the Norwegian name.
+
+Branch `feat/dive-new-sites`: 50 new Norwegian sites from divers' species records (`norway-species-sites.geojson`, IDs `GB…`, source filter `gbif`), 35 unlocated sites placed from Kartverket place names or Draugen's records, 7 more reviewed duplicates merged, licence shown per site. Method and exclusions: `data/diving/norway-supplement-notes.md`.
