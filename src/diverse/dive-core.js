@@ -142,10 +142,24 @@ export function diveSourceUrls(properties){
   });
 }
 
+// The sources spell some countries in several ways.
+const COUNTRY_NAMES={"usa":"United States","türkiye":"Turkey","curacao":"Curaçao","antigua and barbuda":"Antigua & Barbuda",
+  "trinidad and tobago":"Trinidad & Tobago","saint kitts and nevis":"St. Kitts & Nevis","federated states of micronesia":"Micronesia"};
 export function diveFeatureCountry(feature){
   const country=String(feature?.properties?.Land||"Norge").trim();
-  return /^(norge|norway)$/i.test(country)?"Norge":country||"Ukjent";
+  return /^(norge|norway)$/i.test(country)?"Norge":COUNTRY_NAMES[country.toLowerCase()]||country||"Ukjent";
 }
+// "Kommune, Fylke" for Norwegian sites; the source's own area otherwise.
+export function divePlaceLabel(feature){
+  const p=feature?.properties||{};
+  return [p.Kommune,p.Fylke].filter((name,i,all)=>name&&all.indexOf(name)===i).join(", ")||String(p.Område||"");
+}
+// Region choices are the source's area name, and in Norway also "f:Fylke" and "k:Fylke|Kommune".
+export const diveFeatureRegions=feature=>{
+  const p=feature?.properties||{};
+  if(diveFeatureCountry(feature)!=="Norge")return [String(p.Område||"")];
+  return [String(p.Område||""),`f:${p.Fylke||""}`,p.Kommune?`k:${p.Fylke}|${p.Kommune}`:""];
+};
 export function diveFeatureSource(feature){
   const p=feature?.properties||{},id=String(p.ID||feature?.id||""),ids=String(p.Kilde_IDer||"").toLowerCase();
   if(ids.includes("pingvin")||ids.includes("scarsbrook")||ids.includes("dykkekart")||ids.includes("reefradar")||id.startsWith("LC"))return "local";
@@ -169,7 +183,7 @@ export function filterDiveFeatures(features,{query="",level="all",kind="all",qua
   return (features||[]).filter(feature=>{
     const p=feature.properties||{};
     if(country!=="all"&&diveFeatureCountry(feature)!==country)return false;
-    if(region!=="all"&&String(p.Område||"")!==region)return false;
+    if(region!=="all"&&!diveFeatureRegions(feature).includes(region))return false;
     if(source!=="all"){
       const ids=String(p.Kilde_IDer||"").toLowerCase(),id=String(p.ID||feature?.id||"");
       if(source==="original"&&!diveOriginalId(id))return false;
@@ -191,7 +205,7 @@ export function filterDiveFeatures(features,{query="",level="all",kind="all",qua
       if(excludeWildlife?matches:!matches)return false;
     }
     if(q){
-      const hay=text([p.Navn,p.Land,p.Område,p.Kategori,p.Status,p.Kilde_IDer,p.Observert_dyreliv,p.Mulig_rapportert_dyreliv,p.Vrak_historie,p.Notater].join(" "));
+      const hay=text([p.Navn,p.Alternative_navn,p.Land,p.Område,p.Kommune,p.Fylke,p.Kategori,p.Status,p.Kilde_IDer,p.Observert_dyreliv,p.Mulig_rapportert_dyreliv,p.Vrak_historie,p.Notater].join(" "));
       if(!hay.includes(q))return false;
     }
     return true;

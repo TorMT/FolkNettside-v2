@@ -44,7 +44,9 @@
         "source_urls": [
           "https://www.pingvindykk.no/?page_id=24"
         ],
-        "verified_date": "2026-11-01"
+        "verified_date": "2026-11-01",
+        "Fylke": "Trøndelag",
+        "Kommune": "Trondheim"
       }
     },
     {
@@ -83,7 +85,9 @@
         "source_urls": [
           "https://www.pingvindykk.no/?page_id=424"
         ],
-        "verified_date": "2026-11-01"
+        "verified_date": "2026-11-01",
+        "Fylke": "Trøndelag",
+        "Kommune": "Trondheim"
       }
     },
     {
@@ -122,7 +126,9 @@
         "source_urls": [
           "https://www.pingvindykk.no/?page_id=26"
         ],
-        "verified_date": "2026-11-01"
+        "verified_date": "2026-11-01",
+        "Fylke": "Trøndelag",
+        "Kommune": "Trondheim"
       }
     },
     {
@@ -155,7 +161,8 @@
         "source_urls": [
           "https://www.pingvindykk.no/?page_id=44"
         ],
-        "verified_date": "2026-11-01"
+        "verified_date": "2026-11-01",
+        "Fylke": "Trøndelag"
       }
     },
     {
@@ -194,7 +201,9 @@
         "source_urls": [
           "https://www.pingvindykk.no/?page_id=152"
         ],
-        "verified_date": "2026-11-01"
+        "verified_date": "2026-11-01",
+        "Fylke": "Trøndelag",
+        "Kommune": "Skaun"
       }
     },
     {
@@ -233,7 +242,9 @@
         "source_urls": [
           "https://www.pingvindykk.no/?page_id=397"
         ],
-        "verified_date": "2026-11-01"
+        "verified_date": "2026-11-01",
+        "Fylke": "Trøndelag",
+        "Kommune": "Skaun"
       }
     },
     {
@@ -272,7 +283,9 @@
         "source_urls": [
           "https://www.pingvindykk.no/?page_id=393"
         ],
-        "verified_date": "2026-11-01"
+        "verified_date": "2026-11-01",
+        "Fylke": "Trøndelag",
+        "Kommune": "Indre Fosen"
       }
     },
     {
@@ -311,7 +324,9 @@
         "source_urls": [
           "https://www.pingvindykk.no/?page_id=390"
         ],
-        "verified_date": "2026-11-01"
+        "verified_date": "2026-11-01",
+        "Fylke": "Trøndelag",
+        "Kommune": "Levanger"
       }
     },
     {
@@ -350,7 +365,9 @@
         "source_urls": [
           "https://www.pingvindykk.no/?page_id=47"
         ],
-        "verified_date": "2026-11-01"
+        "verified_date": "2026-11-01",
+        "Fylke": "Trøndelag",
+        "Kommune": "Orkland"
       }
     },
     {
@@ -389,7 +406,9 @@
         "source_urls": [
           "https://www.pingvindykk.no/?page_id=90"
         ],
-        "verified_date": "2026-11-01"
+        "verified_date": "2026-11-01",
+        "Fylke": "Trøndelag",
+        "Kommune": "Orkland"
       }
     },
     {
@@ -554,7 +573,8 @@
         "source_urls": [
           "https://dykkekart.no/dive_site/fureholmen/"
         ],
-        "verified_date": "2026-11-01"
+        "verified_date": "2026-11-01",
+        "Fylke": "Møre og Romsdal"
       }
     },
     {
@@ -587,7 +607,8 @@
         "source_urls": [
           "https://dykkekart.no/dive_site/eika/"
         ],
-        "verified_date": "2026-11-01"
+        "verified_date": "2026-11-01",
+        "Fylke": "Møre og Romsdal"
       }
     },
     {
@@ -620,7 +641,8 @@
         "source_urls": [
           "https://dykkekart.no/dive_site/eiksundbrua-nord/"
         ],
-        "verified_date": "2026-11-01"
+        "verified_date": "2026-11-01",
+        "Fylke": "Møre og Romsdal"
       }
     },
     {
@@ -661,7 +683,9 @@
           "http://fuklogg.blogspot.com/2012/",
           "https://data.kulturminne.no/askeladden/lokalitet/134372"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Agder",
+        "Kommune": "Flekkefjord"
       }
     },
     {
@@ -704,7 +728,9 @@
           "https://github.com/dykke-ellis/Dykkekart",
           "http://www.dykkerspots.dk/Home/VisSpot/630"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Agder",
+        "Kommune": "Flekkefjord"
       }
     },
     {
@@ -743,7 +769,9 @@
         "source_urls": [
           "https://github.com/dykke-ellis/Dykkekart"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Agder",
+        "Kommune": "Flekkefjord"
       }
     },
     {
@@ -778,7 +806,8 @@
           "https://www.ansk.dk/aktiviteter/turberetninger/151-gudrun-penetreret-i-flekkefjord",
           "https://www.visitnorway.com/listings/flekkefjord-diving-club/24320/"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Agder"
       }
     },
     {
@@ -811,7 +840,8 @@
         "source_urls": [
           "https://www.ansk.dk/aktiviteter/turberetninger/588-flekkefjord-2022"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Agder"
       }
     },
     {
@@ -844,7 +874,8 @@
         "source_urls": [
           "https://www.ansk.dk/aktiviteter/turberetninger/588-flekkefjord-2022"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Agder"
       }
     },
     {
@@ -884,7 +915,9 @@
           "https://github.com/dykke-ellis/Dykkekart",
           "https://data.kulturminne.no/askeladden/lokalitet/136550"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Agder",
+        "Kommune": "Farsund"
       }
     },
     {
@@ -924,7 +957,9 @@
           "https://github.com/dykke-ellis/Dykkekart",
           "https://data.kulturminne.no/askeladden/lokalitet/136978"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Agder",
+        "Kommune": "Flekkefjord"
       }
     },
     {
@@ -965,7 +1000,9 @@
           "https://www.offbeatenwaves.com/hitra",
           "https://github.com/dykke-ellis/Dykkekart"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Trøndelag",
+        "Kommune": "Hitra"
       }
     },
     {
@@ -999,7 +1036,8 @@
           "https://dolmsundet-marina.no/dykking-undervannsjakt/",
           "https://dyk.dk/artikel/hitra-%E2%80%93-dykning-kammuslingernes-rige"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Trøndelag"
       }
     },
     {
@@ -1033,7 +1071,8 @@
           "https://dolmsundet-marina.no/dykking-undervannsjakt/",
           "https://dyk.dk/artikel/hitra-%E2%80%93-dykning-kammuslingernes-rige"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Trøndelag"
       }
     },
     {
@@ -1066,7 +1105,8 @@
         "source_urls": [
           "https://dolmsundet-marina.no/dykking-undervannsjakt/"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Trøndelag"
       }
     },
     {
@@ -1099,7 +1139,8 @@
         "source_urls": [
           "https://dolmsundet-marina.no/dykking-undervannsjakt/"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Trøndelag"
       }
     },
     {
@@ -1132,7 +1173,8 @@
         "source_urls": [
           "https://dyk.dk/artikel/hitra-%E2%80%93-dykning-kammuslingernes-rige"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Trøndelag"
       }
     },
     {
@@ -1171,7 +1213,9 @@
         "source_urls": [
           "https://www.offbeatenwaves.com/hitra"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Trøndelag",
+        "Kommune": "Frøya"
       }
     },
     {
@@ -1210,7 +1254,9 @@
         "source_urls": [
           "https://www.offbeatenwaves.com/hitra"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Trøndelag",
+        "Kommune": "Hitra"
       }
     },
     {
@@ -1249,7 +1295,9 @@
         "source_urls": [
           "https://github.com/dykke-ellis/Dykkekart"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Trøndelag",
+        "Kommune": "Hitra"
       }
     },
     {
@@ -1288,7 +1336,9 @@
         "source_urls": [
           "https://github.com/dykke-ellis/Dykkekart"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Trøndelag",
+        "Kommune": "Hitra"
       }
     },
     {
@@ -1328,7 +1378,9 @@
           "https://github.com/dykke-ellis/Dykkekart",
           "https://data.kulturminne.no/askeladden/lokalitet/114955"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Møre og Romsdal",
+        "Kommune": "Aure"
       }
     },
     {
@@ -1361,7 +1413,8 @@
         "source_urls": [
           "https://no.wikipedia.org/wiki/Norges_t%C3%B8ffeste"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Trøndelag"
       }
     },
     {
@@ -1394,7 +1447,8 @@
         "source_urls": [
           "https://divessi.com/en/mydiveguide/divesite/holsandbukta-norway-311295"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Trøndelag"
       }
     },
     {
@@ -1427,7 +1481,8 @@
         "source_urls": [
           "https://www.divessi.com/en/mydiveguide/divesite/kalkovn-strand-norway-313130"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Trøndelag"
       }
     },
     {
@@ -1460,7 +1515,8 @@
         "source_urls": [
           "https://www.dykking.no/bransjeregister/dykkereiser/79-nyheter/1684-nytt-dykkesenter-apner-i-trondelag"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Trøndelag"
       }
     },
     {
@@ -1493,7 +1549,8 @@
         "source_urls": [
           "https://pdfs.xray-mag.com/artikler/Rejse_Trondheimsfjord_SteffenSchmitt_14_laast.pdf"
         ],
-        "verified_date": "2026-12-21"
+        "verified_date": "2026-12-21",
+        "Fylke": "Trøndelag"
       }
     }
   ]
