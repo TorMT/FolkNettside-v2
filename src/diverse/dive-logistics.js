@@ -1,4 +1,4 @@
-import {diveDistanceKm,diveFeatureCountry,diveFeaturePoint} from "./dive-core.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
+import {diveDistanceKm,diveFeatureCountry,diveFeaturePoint} from "./dive-core.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
 
 const norwegianPoint=feature=>diveFeatureCountry(feature)==="Norge"?diveFeaturePoint(feature):null;
 
@@ -74,6 +74,22 @@ export function diveDaylight({lat,lon},now=Date.now()){
   if(cos< -1)return {state:"light"};
   const half=Math.acos(cos)/rad/360,time=value=>Math.round((value+10957.5)*864e5);
   return {state:"normal",sunrise:time(transit-half),sunset:time(transit+half)};
+}
+
+// Degrees and decimal minutes, the form a rescue centre and a chart plotter use.
+export function divePositionText({lat,lon}){
+  const part=(value,width,signs)=>{
+    const total=Math.round(Math.abs(value)*6e4),degrees=Math.floor(total/6e4);
+    return `${String(degrees).padStart(width,"0")}° ${((total-degrees*6e4)/1e3).toFixed(3).padStart(6,"0")}′ ${value<0?signs[1]:signs[0]}`;
+  };
+  return `${part(lat,2,"NS")}, ${part(lon,3,"EW")}`;
+}
+export const diveShopSearchUrl=({lat,lon})=>`https://www.google.com/maps/search/${encodeURIComponent("dykkersenter")}/@${lat},${lon},10z`;
+const REPOSITORY="https://github.com/TorMT/FolkNettside-v2";
+export function diveCorrectionUrl(feature,href){
+  const p=feature?.properties||{},id=String(p.ID||"");
+  return `${REPOSITORY}/issues/new?${new URLSearchParams({title:`Dykkekart: ${String(p.Navn||"").slice(0,120)} (${id})`,
+    body:`${diveShareUrl(id,href)}\n\nHva er feil eller mangler (dybde, posisjon, adkomst ...)?\n\n\nHvor har du det fra?\n`})}`;
 }
 
 // --- Saved sites. Only in this browser, never sent anywhere.

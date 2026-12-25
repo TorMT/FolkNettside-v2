@@ -1,4 +1,4 @@
-import {waveElevation} from "./wave-core.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
+import {waveElevation} from "./wave-core.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
 
 const NO_MOTION=Object.freeze({heaveM:0,rollRad:0,pitchRad:0,slopeX:0,slopeY:0});
 

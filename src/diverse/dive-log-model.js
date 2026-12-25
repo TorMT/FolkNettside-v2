@@ -15,6 +15,11 @@ export function validateDiveEntry(value){
    !Number.isFinite(value.durationMinutes)||value.durationMinutes<=0||value.durationMinutes>1440||
    typeof value.notes!=="string"||value.notes.length>2000)
    throw Error("Invalid dive fields");
+ // Added later and optional, so logs from before stay valid.
+ if(value.visibilityM!==undefined&&!(Number.isFinite(value.visibilityM)&&value.visibilityM>=0&&value.visibilityM<=100)||
+   value.waterTempC!==undefined&&!(Number.isFinite(value.waterTempC)&&value.waterTempC>=-3&&value.waterTempC<=45)||
+   value.buddy!==undefined&&(typeof value.buddy!=="string"||value.buddy.length>160))
+   throw Error("Invalid dive fields");
  return value;
 }
 export function validateDiveLog(value){
@@ -33,8 +38,11 @@ export function newDiveLog(entries=[]){return validateDiveLog({schemaVersion:1,e
 export function createDiveEntry(value,{id=crypto.randomUUID(),at=new Date().toISOString()}={}){
  const when=new Date(value.divedAt);
  if(!Number.isFinite(when.getTime()))throw Error("Invalid date");
+ const extra={};
+ for(const key of ["visibilityM","waterTempC"])if(String(value[key]??"").trim()!=="")extra[key]=Number(value[key]);
+ if(String(value.buddy??"").trim())extra.buddy=String(value.buddy).trim();
  return validateDiveEntry({
-   id,siteId:String(value.siteId||""),siteName:String(value.siteName||"").trim(),
+   ...extra,id,siteId:String(value.siteId||""),siteName:String(value.siteName||"").trim(),
    divedAt:when.toISOString(),maxDepthM:Number(value.maxDepthM),
    durationMinutes:Number(value.durationMinutes),notes:String(value.notes||""),
    updatedAt:at,deleted:false
@@ -65,6 +73,11 @@ export function mergeDiveLogs(local,remote){
    ))entries.set(row.id,row);
  }
  return newDiveLog([...entries.values()].sort((a,b)=>a.id.localeCompare(b.id)));
+}
+export function diveLogStats(rows){
+ return {dives:rows.length,sites:new Set(rows.map(row=>row.siteId||row.siteName.toLowerCase())).size,
+   minutes:Math.round(rows.reduce((sum,row)=>sum+row.durationMinutes,0)),
+   deepest:rows.reduce((max,row)=>Math.max(max,row.maxDepthM),0)};
 }
 export function visibleDiveEntries(backup){
  return validateDiveLog(backup).entries.filter(row=>!row.deleted)

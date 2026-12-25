@@ -1,4 +1,5 @@
-import {diveFeatureKind,diveFeaturePoint} from "./dive-core.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
+import {t} from "./dive-i18n.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {diveFeatureKind,diveFeaturePoint} from "./dive-core.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
 
 // Freely licensed photos from Wikimedia Commons can be shown inline. Google does
 // not allow its image results to be embedded, so those open as an ordinary search.
@@ -11,8 +12,8 @@ const safeURL=value=>{try{const url=new URL(value);return url.protocol==="https:
 export function divePhotoSearchLinks(feature){
   const p=feature?.properties||{},point=diveFeaturePoint(feature);
   const query=[cleanName(feature),String(p.Område||"").replace(/[/]/g," "),diveFeatureKind(feature)==="wreck"?"vrak":"dykking"].filter(Boolean).join(" ");
-  const links=[{label:"Google Bilder",url:`https://www.google.com/search?udm=2&q=${encodeURIComponent(query)}`}];
-  if(point)links.push({label:"Området i Google Maps",url:`https://www.google.com/maps/@?api=1&map_action=map&center=${point.lat}%2C${point.lon}&zoom=15&basemap=satellite`});
+  const links=[{label:t("Google Bilder","Google Images"),url:`https://www.google.com/search?udm=2&q=${encodeURIComponent(query)}`}];
+  if(point)links.push({label:t("Området i Google Maps","Area in Google Maps"),url:`https://www.google.com/maps/@?api=1&map_action=map&center=${point.lat}%2C${point.lon}&zoom=15&basemap=satellite`});
   return links;
 }
 function apiURL(params){
@@ -33,7 +34,7 @@ export function parseDivePhotos(data,request={}){
     const thumb=safeURL(info?.thumburl),link=safeURL(info?.descriptionurl);
     if(!thumb||!link||!/^image\/(jpeg|png|webp)$/.test(info.mime||""))return null;
     return {id:String(page.pageid),thumb,link,title:String(page.title||"").replace(/^File:/,"").replace(/\.\w+$/,"").replace(/_/g," "),
-      author:plain(meta.Artist?.value).slice(0,80)||"Ukjent fotograf",license:plain(meta.LicenseShortName?.value).slice(0,40)||"Se kilden",
+      author:plain(meta.Artist?.value).slice(0,80)||t("Ukjent fotograf","Unknown author"),license:plain(meta.LicenseShortName?.value).slice(0,40)||t("Se kilden","See source"),
       match:request.match||"nearby",radius:request.radius||null};
   }).filter(Boolean);
 }

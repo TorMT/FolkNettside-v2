@@ -1,74 +1,74 @@
-import {initSettings,getSettings,setSetting} from "./settings.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {clearLocalStudyProgress,settingsPageHTML} from "./settings/settings-page.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {createStudyProgressBackup,importStudyProgressBackup} from "./settings/study-progress-backup.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {writeSpaceMouseSettings,resetSpaceMouseSettings} from "./model/spacemouse-settings.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {mountViewer} from "./viewer.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {courseViewerNeighbors} from "./viewers/course-file-navigation.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {loadContent} from "./content.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {renderResourceTree} from "./components/resource-tree.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {optionalKarakterwebUrl} from "./courses/external-links.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {bindCourseNavigation} from "./courses/course-navigation.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {createResourceNotices} from "./courses/resource-updates.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {initialCourseSemester,semesterTabsHTML,courseCatalogWarningHTML,emptySemesterHTML} from "./courses/course-catalog-availability.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {escapeHTML as escCourse} from "./viewers/utils.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {hydroPanelHTML,hydroPreflightHTML} from "./engineering/hydro-panel.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {hydroPressureResultHTML} from "./engineering/hydro-pressure-panel.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {hydrostaticParticulars} from "./hydro/stability.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {createHydroInclude} from "./hydro/hydro-selection.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {prepareHydroModel} from "./hydro/hydrostatics.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {sectionalAreaCurve,sacCSV} from "./hydro/sac-curve.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {sacCurvePanelHTML} from "./engineering/sac-panel.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {combinePointWeights,pointWeightsFromLines} from "./hydro/point-loads.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {areaLoadsFromLines,combineHullLoading} from "./hydro/hull-loading.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {bindProjectTabs,findProject,renderProjectCard,renderProjectDetail} from "./components/project-card.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {bindProjectImageFallback} from "./components/project-image-fallback.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {buildSearchIndex} from "./search/search-index.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {createSearchController} from "./components/search-dialog.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {toolsIndexHTML} from "./tools/tools-index.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {activeTools} from "./tools/tool-registry.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {loadModelDocument} from "./model/load-model.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {parseModelBuffer} from "./tools/model-inspector-core.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {prepareGenericHydroImport,withHydroSurfaceSelection,selectedHydroSurfaceIds} from "./model/generic-hydro-import.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {UNIT_SCALE_TO_METERS} from "./model/model-document.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {validateHydroModel} from "./model/hull-surface-validator.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {repairedHullSTL} from "./model/mesh-repair.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {mountModelScene} from "./model/model-scene.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {mountWaveControls} from "./model/model-wave-controls.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {analyzeModelDiagnostics} from "./model/mesh-diagnostics.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {componentSemantic,semanticComponents,semanticSummary} from "./model/semantic-assembly.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {integrateHullPressureAsync,analyzeHydroAsync,attitudeHydroAsync,gzCurveAsync,hydroCurveAsync,solveAttitudeEquilibriumAsync,solveHydroDraftAsync,validateHydroAsync} from "./hydro/hydro-client.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {downloadTextFile,gzCurveCSV,hydrostaticRowsCSV} from "./hydro/export.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {loadStructureFixture,structurePanelHTML} from "./engineering/structure-panel.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {mountFrame3D} from "./engineering/frame-3d.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {solveHullGirder} from "./structure/hull-girder.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {parseGirderStations} from "./structure/girder-profiles.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {parseStructuralMembers,deriveLongitudinalSections} from "./structure/girder-section-properties.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {mountSectionSketch} from "./engineering/section-sketch.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {girderResponseCSV,girderLoadsCSV,girderReactionsCSV,girderSectionsCSV} from "./structure/girder-export.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {projectPressureToBeam} from "./structure/hydro-beam-transfer.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {hullGirderPanelHTML} from "./engineering/hull-girder-panel.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {mountLoadSketch} from "./engineering/load-sketch.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {analysisCapability,capabilityLabel} from "./engineering/capabilities.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {downloadEngineeringCase,engineeringCaseReport} from "./engineering/case-report.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {loadResistanceFixture,resistancePanelHTML} from "./engineering/resistance-panel.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {loadPropulsionFixture,propulsionPanelHTML} from "./engineering/propulsion-panel.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {analyzeThrusterSystem,thrustersFromModelDocument} from "./propulsion/thruster-system.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {renderTopShell,bindShellNavigation} from "./shell/navigation.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {portfolioInfoPageHTML,loadCV} from "./portfolio/profile-pages.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {analyticsConsentChoice,analyticsConfigured,setAnalyticsConsent,registerAnalyticsCourses} from "./platform/analytics.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {mountAnalyticsNotice} from "./platform/analytics-notice.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {bindWorkspaceDrawers} from "./shell/workspace-drawers.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {mountWorkspaceResultsResize} from "./shell/workspace-resizer.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {diversePageHTML} from "./diverse/diverse-page.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {gamesPageHTML} from "./games/games-page.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {DIVERSE_MODULES} from "./diverse/diverse-registry.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {configuredMatprisEndpoint} from "./diverse/matpris-api.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {connectGoogleSession,disconnectGoogleSession,getGoogleSessionSnapshot,initGoogleSession} from "./platform/google-session.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {initializeFolkAccount,getFolkAccountSnapshot,folkSignIn,folkSignOut,getFolkLinkedProviders} from "./platform/folkside-auth.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {probeFolkCoreBackend} from "./platform/folkside-cloud.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {createFolkAppearanceBackup} from "./platform/folkside-preferences.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {isStartRoute} from "./shell/start-route.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
-import {lazyRouteKeys} from "./shell/lazy-routes.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
+import {initSettings,getSettings,setSetting} from "./settings.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {clearLocalStudyProgress,settingsPageHTML} from "./settings/settings-page.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {createStudyProgressBackup,importStudyProgressBackup} from "./settings/study-progress-backup.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {writeSpaceMouseSettings,resetSpaceMouseSettings} from "./model/spacemouse-settings.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {mountViewer} from "./viewer.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {courseViewerNeighbors} from "./viewers/course-file-navigation.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {loadContent} from "./content.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {renderResourceTree} from "./components/resource-tree.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {optionalKarakterwebUrl} from "./courses/external-links.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {bindCourseNavigation} from "./courses/course-navigation.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {createResourceNotices} from "./courses/resource-updates.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {initialCourseSemester,semesterTabsHTML,courseCatalogWarningHTML,emptySemesterHTML} from "./courses/course-catalog-availability.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {escapeHTML as escCourse} from "./viewers/utils.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {hydroPanelHTML,hydroPreflightHTML} from "./engineering/hydro-panel.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {hydroPressureResultHTML} from "./engineering/hydro-pressure-panel.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {hydrostaticParticulars} from "./hydro/stability.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {createHydroInclude} from "./hydro/hydro-selection.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {prepareHydroModel} from "./hydro/hydrostatics.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {sectionalAreaCurve,sacCSV} from "./hydro/sac-curve.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {sacCurvePanelHTML} from "./engineering/sac-panel.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {combinePointWeights,pointWeightsFromLines} from "./hydro/point-loads.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {areaLoadsFromLines,combineHullLoading} from "./hydro/hull-loading.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {bindProjectTabs,findProject,renderProjectCard,renderProjectDetail} from "./components/project-card.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {bindProjectImageFallback} from "./components/project-image-fallback.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {buildSearchIndex} from "./search/search-index.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {createSearchController} from "./components/search-dialog.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {toolsIndexHTML} from "./tools/tools-index.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {activeTools} from "./tools/tool-registry.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {loadModelDocument} from "./model/load-model.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {parseModelBuffer} from "./tools/model-inspector-core.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {prepareGenericHydroImport,withHydroSurfaceSelection,selectedHydroSurfaceIds} from "./model/generic-hydro-import.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {UNIT_SCALE_TO_METERS} from "./model/model-document.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {validateHydroModel} from "./model/hull-surface-validator.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {repairedHullSTL} from "./model/mesh-repair.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {mountModelScene} from "./model/model-scene.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {mountWaveControls} from "./model/model-wave-controls.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {analyzeModelDiagnostics} from "./model/mesh-diagnostics.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {componentSemantic,semanticComponents,semanticSummary} from "./model/semantic-assembly.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {integrateHullPressureAsync,analyzeHydroAsync,attitudeHydroAsync,gzCurveAsync,hydroCurveAsync,solveAttitudeEquilibriumAsync,solveHydroDraftAsync,validateHydroAsync} from "./hydro/hydro-client.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {downloadTextFile,gzCurveCSV,hydrostaticRowsCSV} from "./hydro/export.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {loadStructureFixture,structurePanelHTML} from "./engineering/structure-panel.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {mountFrame3D} from "./engineering/frame-3d.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {solveHullGirder} from "./structure/hull-girder.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {parseGirderStations} from "./structure/girder-profiles.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {parseStructuralMembers,deriveLongitudinalSections} from "./structure/girder-section-properties.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {mountSectionSketch} from "./engineering/section-sketch.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {girderResponseCSV,girderLoadsCSV,girderReactionsCSV,girderSectionsCSV} from "./structure/girder-export.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {projectPressureToBeam} from "./structure/hydro-beam-transfer.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {hullGirderPanelHTML} from "./engineering/hull-girder-panel.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {mountLoadSketch} from "./engineering/load-sketch.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {analysisCapability,capabilityLabel} from "./engineering/capabilities.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {downloadEngineeringCase,engineeringCaseReport} from "./engineering/case-report.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {loadResistanceFixture,resistancePanelHTML} from "./engineering/resistance-panel.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {loadPropulsionFixture,propulsionPanelHTML} from "./engineering/propulsion-panel.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {analyzeThrusterSystem,thrustersFromModelDocument} from "./propulsion/thruster-system.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {renderTopShell,bindShellNavigation} from "./shell/navigation.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {portfolioInfoPageHTML,loadCV} from "./portfolio/profile-pages.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {analyticsConsentChoice,analyticsConfigured,setAnalyticsConsent,registerAnalyticsCourses} from "./platform/analytics.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {mountAnalyticsNotice} from "./platform/analytics-notice.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {bindWorkspaceDrawers} from "./shell/workspace-drawers.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {mountWorkspaceResultsResize} from "./shell/workspace-resizer.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {diversePageHTML} from "./diverse/diverse-page.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {gamesPageHTML} from "./games/games-page.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {DIVERSE_MODULES} from "./diverse/diverse-registry.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {configuredMatprisEndpoint} from "./diverse/matpris-api.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {connectGoogleSession,disconnectGoogleSession,getGoogleSessionSnapshot,initGoogleSession} from "./platform/google-session.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {initializeFolkAccount,getFolkAccountSnapshot,folkSignIn,folkSignOut,getFolkLinkedProviders} from "./platform/folkside-auth.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {probeFolkCoreBackend} from "./platform/folkside-cloud.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {createFolkAppearanceBackup} from "./platform/folkside-preferences.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {isStartRoute} from "./shell/start-route.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {lazyRouteKeys} from "./shell/lazy-routes.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
 
 // Route-level code splitting. These page modules (and everything only they import,
 // about 80 files) are loaded the first time their route is opened instead of on every
@@ -84,27 +84,27 @@ let kisssoftPageHTML, mountKisssoft, cadToolHTML, mountCADTool, gerberPageHTML, 
     mountStudyCatalog, matprisPageHTML, mountMatpris, brewingPageHTML,
     mountBrewing, medisinPageHTML, mountMedisin, mountCourseAdmin;
 const lazyRouteLoaders={
-  "kisssoft":async()=>{({kisssoftPageHTML,mountKisssoft}=await import("./engineering/kisssoft-tool.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245"))},
-  "cad":async()=>{({cadToolHTML,mountCADTool}=await import("./engineering/cad-tool.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245"))},
-  "gerber":async()=>{({gerberPageHTML,mountGerberPage}=await import("./engineering/gerber-viewer.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245"))},
-  "vault":async()=>{({staticVaultPageHTML,bindStaticVaultPage}=await import("./tools/static-vault-page.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245"))},
-  "python":async()=>{({render:renderPythonWorkbench}=await import("./viewers/adapters/python.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245"))},
-  "fluid":async()=>{({fluidCalculatorHTML}=await import("./tools/fluid-calculator.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245"))},
-  "model-inspector":async()=>{({modelInspectorHTML,bindModelInspector}=await import("./tools/model-inspector.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245"))},
-  "chem":async()=>{({chemEditorHTML,bindChemEditor}=await import("./tools/chem-editor.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245"))},
-  "coolprop":async()=>{({coolPropToolHTML,bindCoolPropTool}=await import("./tools/coolprop-tool.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245"))},
-  "periodic":async()=>{({loadPeriodicFixture,periodicTableHTML}=await import("./tools/periodic-table.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245"))},
-  "crystal":async()=>{({crystalToolHTML,mountCrystalViewer}=await import("./tools/crystal-viewer.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245"))},
-  "crystal-editor":async()=>{({editFromState,readCrystalEditorState}=await import("./tools/crystal-editor-panel.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245"))},
-  "theme-studio":async()=>{({themeStudioHTML,bindThemeStudio}=await import("./settings/theme-studio.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245"))},
-  "photo-feed":async()=>{({photoFeedPageHTML,mountPhotoFeed}=await import("./diverse/photo-feed-page.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245"))},
-  "dive-map":async()=>{({diveMapHTML,mountDiveMap}=await import("./diverse/dive-map.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245"))},
-  "sandalen":async()=>{({sandalenPageHTML}=await import("./diverse/sandalen-page.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245"))},
-  "study-catalog":async()=>{({studyCatalogPageHTML,mountStudyCatalog}=await import("./diverse/study-catalog-pages.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245"))},
-  "matpris":async()=>{({matprisPageHTML,mountMatpris}=await import("./diverse/matpris-page.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245"))},
-  "brewing":async()=>{({brewingPageHTML,mountBrewing}=await import("./diverse/brewing-page.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245"))},
-  "medisin":async()=>{({medisinPageHTML,mountMedisin}=await import("./diverse/medisin-page.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245"))},
-  "course-admin":async()=>{({mountCourseAdmin}=await import("./courses/admin-page.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245"))}
+  "kisssoft":async()=>{({kisssoftPageHTML,mountKisssoft}=await import("./engineering/kisssoft-tool.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b"))},
+  "cad":async()=>{({cadToolHTML,mountCADTool}=await import("./engineering/cad-tool.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b"))},
+  "gerber":async()=>{({gerberPageHTML,mountGerberPage}=await import("./engineering/gerber-viewer.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b"))},
+  "vault":async()=>{({staticVaultPageHTML,bindStaticVaultPage}=await import("./tools/static-vault-page.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b"))},
+  "python":async()=>{({render:renderPythonWorkbench}=await import("./viewers/adapters/python.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b"))},
+  "fluid":async()=>{({fluidCalculatorHTML}=await import("./tools/fluid-calculator.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b"))},
+  "model-inspector":async()=>{({modelInspectorHTML,bindModelInspector}=await import("./tools/model-inspector.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b"))},
+  "chem":async()=>{({chemEditorHTML,bindChemEditor}=await import("./tools/chem-editor.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b"))},
+  "coolprop":async()=>{({coolPropToolHTML,bindCoolPropTool}=await import("./tools/coolprop-tool.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b"))},
+  "periodic":async()=>{({loadPeriodicFixture,periodicTableHTML}=await import("./tools/periodic-table.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b"))},
+  "crystal":async()=>{({crystalToolHTML,mountCrystalViewer}=await import("./tools/crystal-viewer.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b"))},
+  "crystal-editor":async()=>{({editFromState,readCrystalEditorState}=await import("./tools/crystal-editor-panel.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b"))},
+  "theme-studio":async()=>{({themeStudioHTML,bindThemeStudio}=await import("./settings/theme-studio.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b"))},
+  "photo-feed":async()=>{({photoFeedPageHTML,mountPhotoFeed}=await import("./diverse/photo-feed-page.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b"))},
+  "dive-map":async()=>{({diveMapHTML,mountDiveMap}=await import("./diverse/dive-map.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b"))},
+  "sandalen":async()=>{({sandalenPageHTML}=await import("./diverse/sandalen-page.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b"))},
+  "study-catalog":async()=>{({studyCatalogPageHTML,mountStudyCatalog}=await import("./diverse/study-catalog-pages.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b"))},
+  "matpris":async()=>{({matprisPageHTML,mountMatpris}=await import("./diverse/matpris-page.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b"))},
+  "brewing":async()=>{({brewingPageHTML,mountBrewing}=await import("./diverse/brewing-page.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b"))},
+  "medisin":async()=>{({medisinPageHTML,mountMedisin}=await import("./diverse/medisin-page.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b"))},
+  "course-admin":async()=>{({mountCourseAdmin}=await import("./courses/admin-page.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b"))}
 };
 const lazyRouteLoads=new Map();
 function loadLazyRouteModules(path){
@@ -522,9 +522,9 @@ async function diveMapPage(){
   }catch(error){
     if(mountId!==diveMapMountId)return;
     const note=app.querySelector("#dive-map-note");
-    if(note)note.textContent=`Dykkekartet kunne ikke lastes: ${String(error?.message||error)}`;
+    if(note)note.textContent=`Dykkekartet kunne ikke lastes / The dive map could not load: ${String(error?.message||error)}`;
     const list=app.querySelector("#dive-list");
-    if(list)list.innerHTML='<div class="dive-empty"><strong>Fikk ikke lastet dykkestedene</strong><span>Sjekk nettforbindelsen og last siden på nytt.</span></div>';
+    if(list)list.innerHTML='<div class="dive-empty"><strong>Fikk ikke lastet dykkestedene</strong><span>Sjekk nettforbindelsen og last siden på nytt. / Check your connection and reload.</span></div>';
   }
 }
 
@@ -2347,7 +2347,7 @@ async function engineeringPage(){
     if(status)status.textContent="Checking local triangulation repair…";
     try{
       const preview=await new Promise((resolve,reject)=>{
-        const worker=new Worker(new URL("./model/mesh-repair-worker.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245",import.meta.url),{type:"module"});
+        const worker=new Worker(new URL("./model/mesh-repair-worker.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b",import.meta.url),{type:"module"});
         let settled=false;
         const finish=(error,value)=>{
           if(settled)return;

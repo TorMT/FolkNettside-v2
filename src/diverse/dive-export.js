@@ -1,4 +1,4 @@
-import {diveCoordinateAssessment,diveSourceUrls} from "./dive-core.js?v=d78ae6f1c6cd4f46e5d75e23e7ef49b6d94e4245";
+import {diveCoordinateAssessment,diveSourceUrls} from "./dive-core.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
 
 function publicDiveFeature(feature){
   // Never silently turn source-disclaimed or invalid coordinates into
@@ -44,6 +44,18 @@ export function diveFeaturesCSV(features=[]){
     ].map(csvCell).join(",");
   });
   return [header.join(","),...rows].join("\n")+"\n";
+}
+
+// Waypoints for a chart plotter or GPS. Only sites with a usable position.
+export function diveFeaturesGPX(features=[]){
+  const xml=value=>String(value??"").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,"").replace(/[&<>"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[char]));
+  const points=(features||[]).flatMap(feature=>{
+    const {point}=diveCoordinateAssessment(feature),p=feature.properties||{};
+    if(!point)return [];
+    const depth=[p.Dybde_min_m,p.Dybde_max_m].filter(value=>value!==null&&value!==undefined&&value!=="").join("–");
+    return `  <wpt lat="${point.lat}" lon="${point.lon}"><name>${xml(p.Navn)}</name><desc>${xml([p.Kategori,depth&&`${depth} m`,"Omtrentlig posisjon"].filter(Boolean).join(", "))}</desc><type>${xml(p.Kategori)}</type></wpt>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="FolkNettside" xmlns="http://www.topografix.com/GPX/1/1">\n${points.join("\n")}\n</gpx>\n`;
 }
 
 export function diveFeaturesGeoJSON(features=[],metadata={}){
