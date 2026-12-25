@@ -522,9 +522,9 @@ async function diveMapPage(){
   }catch(error){
     if(mountId!==diveMapMountId)return;
     const note=app.querySelector("#dive-map-note");
-    if(note)note.textContent=`Dive map load error: ${String(error?.message||error)}`;
+    if(note)note.textContent=`Dykkekartet kunne ikke lastes: ${String(error?.message||error)}`;
     const list=app.querySelector("#dive-list");
-    if(list)list.innerHTML='<div class="dive-empty"><strong>Dataset unavailable</strong><span>Could not load the local dive snapshot.</span></div>';
+    if(list)list.innerHTML='<div class="dive-empty"><strong>Fikk ikke lastet dykkestedene</strong><span>Sjekk nettforbindelsen og last siden på nytt.</span></div>';
   }
 }
 
@@ -2633,7 +2633,8 @@ function disposeActiveViewer(){
 }
 async function viewerPage(info){const course=getCourse(info.semester,info.code),resource=course?.resources[info.resourceIndex];if(!course||!resource)return notFoundPage("Viewer resource was not found.");app.innerHTML=top("courses");bindNav();const holder=document.createElement("div");app.append(holder);app.__viewerHolder=holder;await mountViewer(holder,{...resource,semester:info.semester,courseCode:course.code,courseTitle:course.title,sectionIndex:course.sections.indexOf(resource.section),fileNavigation:courseViewerNeighbors({...course,semester:info.semester},info.resourceIndex)},()=>go(courseRoute(info.semester,course.code)))}
 
-async function render(){disposeActiveViewer();const currentPath=route();if(currentPath!=="/tools/python"){pythonToolCleanup?.();pythonToolCleanup=null;}if(currentPath!=="/tools/vault"){vaultToolCleanup?.();vaultToolCleanup=null;}app.__courseObserver?.disconnect();app.__courseObserver=null;const path=route();
+let renderedHash="";
+async function render(){disposeActiveViewer();renderedHash=location.hash;const currentPath=route();if(currentPath!=="/tools/python"){pythonToolCleanup?.();pythonToolCleanup=null;}if(currentPath!=="/tools/vault"){vaultToolCleanup?.();vaultToolCleanup=null;}app.__courseObserver?.disconnect();app.__courseObserver=null;const path=route();
   // Invalidate pending async engineering model loads when navigating to a
   // different route. Otherwise a slow WebGL/model promise may overwrite CAD,
   // KISSsoft, Tools or a document viewer after its page has already mounted.
@@ -2674,7 +2675,10 @@ if(path==="/engineering/kisssoft"){document.documentElement.dataset.lens="worksp
   // link gets an explicit Not found page instead of silently showing the start page.
   if(isStartRoute(path))return portfolioPage();
   return notFoundPage("There is no page at "+path.slice(0,120)+".",{route:"/portfolio",label:"Go to the start page"})}
-window.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();globalSearch.open()}});window.addEventListener("hashchange",render);render();
+window.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();globalSearch.open()}});window.addEventListener("hashchange",render);
+// Chrome sends no hashchange when a step in the history also differs before the
+// "#", as links to one dive site (?dive=ID) do.
+window.addEventListener("popstate",()=>setTimeout(()=>{if(location.hash!==renderedHash)render()},0));render();
 initializeFolkAccount().then(()=>{
   if(route()==="/settings/connections"&&settingsSection==="connections")settingsPage();
 }).catch(()=>{});

@@ -1,7 +1,7 @@
 import {fetchDiveBathymetry} from "./dive-bathymetry.js";
 import {loadDiveCatalog} from "./dive-catalog.js";
 import {mountDiveLog} from "./dive-log.js";
-import {diveCoordinateAssessment,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureWildlife,diveNeighbours,divePlaceLabel,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js";
+import {diveCoordinateAssessment,diveCountryLabel,diveCountryLabels,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureWildlife,diveNeighbours,divePlaceLabel,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js";
 import {diveFeaturesCSV,diveFeaturesGeoJSON,downloadDiveText} from "./dive-export.js";
 import {addDiveSpot,readDiveSpots,removeDiveSpot} from "./dive-own-spots.js";
 import {divePhotoSearchLinks,fetchDivePhotos} from "./dive-photos.js";
@@ -13,6 +13,9 @@ import {diveMapLegendHTML,diveMarkerClass,diveMarkerHTML} from "./dive-marker-ic
 function esc(value){
   return String(value??"").replace(/[&<>"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[char]));
 }
+// Norwegian decimals; at most one, which is all these sources can support.
+const num=value=>Number(value).toLocaleString("nb-NO",{maximumFractionDigits:1});
+const WIND_SIDES={N:"nord",NE:"nordøst",E:"øst",SE:"sørøst",S:"sør",SW:"sørvest",W:"vest",NW:"nordvest"};
 function ensureLeafletCSS(){
   if(document.querySelector('link[data-leaflet-css]'))return;
   const link=document.createElement("link");
@@ -22,21 +25,21 @@ function ensureLeafletCSS(){
   document.head.append(link);
 }
 function sourceLinks(properties){
-  return diveSourceUrls(properties).map((url,index)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Source ${index+1}</a>`).join("");
+  return diveSourceUrls(properties).map((url,index)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Kilde ${index+1}</a>`).join("");
 }
 // Depth as on a sea chart: tinted bands, with the documented range marked on top.
 function depthScaleHTML(min,max){
-  if(min===null&&max===null)return '<p class="dive-depth-none">No documented depth.</p>';
+  if(min===null&&max===null)return '<p class="dive-depth-none">Ingen kjent dybde.</p>';
   const from=min??0,to=max??min,end=Math.max(40,Math.ceil(to/10)*10),at=value=>(100*value/end).toFixed(1);
   const step=end>80?20:10,ticks=[];
   for(let depth=0;depth<=end;depth+=step)ticks.push(`<span style="left:${at(depth)}%">${depth}</span>`);
-  const label=max===null?`From ${from} m`:from===to?`${to} m`:min===null?`Down to ${to} m`:`${from}–${to} m`;
+  const label=max===null?`Fra ${from} m`:from===to?`${to} m`:min===null?`Ned til ${to} m`:`${from}–${to} m`;
   return `<div class="dive-depth-scale"><strong>${label}</strong><div class="dive-depth-bar" style="--ten:${(1000/end).toFixed(2)}%" aria-hidden="true"><i style="left:${at(from===to?0:from)}%;width:${at(from===to?to:to-from)}%"></i></div><div class="dive-depth-ticks" aria-hidden="true">${ticks.join("")}</div></div>`;
 }
 // Standard sentences that an import put on hundreds of sites. They belong with the
 // source information; shown as warnings they would teach people to skip the real ones.
 const STANDARD_TEXT=/^(Få lokal vurdering av strøm|Strøm og sikkerhetsforhold ikke lokalt|Sjekk lokale strømforhold|Ingen særskilt fare|Dybde, nivå og adkomst er hentet fra Dykkepedias|Faktiske punktdata fra ekstern katalog)/;
-const LEVEL_NAMES={P1:"Level 1",P2:"Level 2",P3:"Level 3",TECH:"Technical",UNKNOWN:"Unrated"};
+const LEVEL_NAMES={P1:"Nivå 1",P2:"Nivå 2",P3:"Nivå 3",TECH:"Teknisk",UNKNOWN:"Uten nivå"};
 function featureDetail(feature,{origin=null}={}){
   const p=feature.properties||{};
   const depthMin=p.Dybde_min_m!==null&&p.Dybde_min_m!==undefined&&p.Dybde_min_m!==""&&Number.isFinite(Number(p.Dybde_min_m))?Number(p.Dybde_min_m):null;
@@ -47,77 +50,77 @@ function featureDetail(feature,{origin=null}={}){
   const standard=text=>STANDARD_TEXT.test(String(text||"").trim());
   const caution=String(p.Strøm_fare_forbehold||""),notes=String(p.Notater||"");
   const fact=(name,value)=>value?`<div><dt>${name}</dt><dd>${value}</dd></div>`:"";
-  const place=[divePlaceLabel(feature),country==="Norge"?"":country].filter((name,index,all)=>name&&all.indexOf(name)===index).join(", ");
+  const place=[divePlaceLabel(feature),country==="Norge"?"":diveCountryLabel(country)].filter((name,index,all)=>name&&all.indexOf(name)===index).join(", ");
   return `<article class="dive-detail">
-    <header class="dive-detail-head"><h2 tabindex="-1">${esc(p.Navn||"Unnamed site")}</h2><p>${esc(place)}</p></header>
-    <div class="dive-detail-meta"><span>${diveFeatureKind(feature)==="wreck"?"Wreck":"Nature dive"}</span><span>${LEVEL_NAMES[level]||esc(level)}</span>${distance===null?"":`<span>${distance.toFixed(1)} km away</span>`}</div>
+    <header class="dive-detail-head"><h2 tabindex="-1">${esc(p.Navn||"Sted uten navn")}</h2><p>${esc(place)}</p></header>
+    <div class="dive-detail-meta"><span>${diveFeatureKind(feature)==="wreck"?"Vrak":"Naturdykk"}</span><span>${LEVEL_NAMES[level]||esc(level)}</span>${distance===null?"":`<span>${num(distance)} km unna</span>`}</div>
     ${depthScaleHTML(depthMin,depthMax)}
-    ${coordinate.status==="unverified"?`<p class="dive-notice">Unverified source coordinate. The site is left off the map and exports until someone confirms the position.</p>`:""}
-    ${coordinate.status==="invalid"?`<p class="dive-notice">Invalid coordinates. The site is left off the map.</p>`:""}
-    ${caution&&!standard(caution)?`<p class="dive-notice"><b>Conditions:</b> ${esc(caution)}</p>`:""}
-    <dl class="dive-facts">${fact("Access",esc(p.Adkomst))}${fact("Bottom",esc(p.Bunn_terreng))}${fact("Wreck",esc(p.Vrak_historie))}${fact("Protection",esc(p.Vern_kulturminne))}${fact("Wildlife seen",esc(p.Observert_dyreliv))}${fact("Wildlife reported",esc(p.Mulig_rapportert_dyreliv))}${fact("Notes",standard(notes)?"":esc(notes))}${fact("World ranking",p.Global_rangering?`#${esc(p.Global_rangering)}, an editorial list and not a safety score`:"")}${fact("Seabed at the pin",Number.isFinite(p.Estimert_bunndyp_m)?`~${esc(p.Estimert_bunndyp_m)} m, model: ${esc(p.Dybdeestimat_kilde||"unspecified")}. Not a dive depth.`:"")}</dl>
+    ${coordinate.status==="unverified"?`<p class="dive-notice">Posisjonen er ikke bekreftet. Stedet vises ikke på kartet og tas ikke med i nedlastinger før noen har bekreftet den.</p>`:""}
+    ${coordinate.status==="invalid"?`<p class="dive-notice">Ugyldig posisjon. Stedet vises ikke på kartet.</p>`:""}
+    ${caution&&!standard(caution)?`<p class="dive-notice"><b>Forhold:</b> ${esc(caution)}</p>`:""}
+    <dl class="dive-facts">${fact("Adkomst",esc(p.Adkomst))}${fact("Bunn",esc(p.Bunn_terreng))}${fact("Vrak",esc(p.Vrak_historie))}${fact("Vern",esc(p.Vern_kulturminne))}${fact("Dyreliv sett",esc(p.Observert_dyreliv))}${fact("Dyreliv omtalt",esc(p.Mulig_rapportert_dyreliv))}${fact("Notater",standard(notes)?"":esc(notes))}${fact("Verdensrangering",p.Global_rangering?`#${esc(p.Global_rangering)}. Redaksjonell liste, ikke en sikkerhetsvurdering`:"")}${fact("Bunn ved markøren",Number.isFinite(p.Estimert_bunndyp_m)?`~${esc(p.Estimert_bunndyp_m)} m, modell: ${esc(p.Dybdeestimat_kilde||"ikke oppgitt")}. Ikke dybden på dykket.`:"")}</dl>
     ${wildlife.length?`<div class="dive-wildlife-tags">${wildlife.slice(0,12).map(item=>`<span>${esc(item)}</span>`).join("")}</div>`:""}
-    ${!depthMax&&point&&country==="Norge"?'<div class="dive-depth-estimate"><button class="btn" type="button" data-dive-depth-estimate>Estimate seabed depth at the pin</button><p data-dive-depth-result>From the EMODnet model. This is not the depth of the dive.</p></div>':""}
+    ${!depthMax&&point&&country==="Norge"?'<div class="dive-depth-estimate"><button class="btn" type="button" data-dive-depth-estimate>Anslå bunndybden ved markøren</button><p data-dive-depth-result>Fra EMODnets havbunnsmodell. Det er ikke dybden på dykket.</p></div>':""}
     <div class="dive-about-data">
-      ${country==="Norge"?'<p class="dive-emergency"><b>Emergency in Norway</b> <a href="tel:113">113</a> medical, <a href="tel:120">120</a> at sea (VHF 16)</p>':""}
-      <details><summary>Sources and data quality</summary>
-        <dl class="dive-facts">${fact("Category",esc(p.Kategori))}${fact("Status",esc(p.Status))}${fact("Notes",standard(notes)?esc(notes):"")}${fact("Conditions",standard(caution)?esc(caution):"")}${fact("Quality",esc(p.Datakvalitet||"Not set"))}${fact("Checked",esc(p.verified_date||"Unknown"))}${fact("Licence",esc(p.Lisens))}</dl>
+      ${country==="Norge"?'<p class="dive-emergency"><b>Nødnummer</b> <a href="tel:113">113</a> medisinsk nødhjelp, <a href="tel:120">120</a> på sjøen (VHF 16)</p>':""}
+      <details><summary>Kilder og datakvalitet</summary>
+        <dl class="dive-facts">${fact("Kategori",esc(p.Kategori))}${fact("Status",esc(p.Status))}${fact("Notater",standard(notes)?esc(notes):"")}${fact("Forhold",standard(caution)?esc(caution):"")}${fact("Kvalitet",esc(p.Datakvalitet||"Ikke satt"))}${fact("Sjekket",esc(p.verified_date||"Ukjent"))}${fact("Lisens",esc(p.Lisens))}</dl>
         <div class="dive-source-links">${sourceLinks(p)}</div>
       </details>
-      <div class="dive-source-links dive-photo-links"><span>More pictures:</span>${divePhotoSearchLinks(feature).map(link=>`<a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.label)}</a>`).join("")}</div>
+      <div class="dive-source-links dive-photo-links"><span>Flere bilder:</span>${divePhotoSearchLinks(feature).map(link=>`<a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.label)}</a>`).join("")}</div>
     </div>
   </article>`;
 }
 
 function photoGalleryHTML(photos){
-  if(!photos.length)return '<p>No free photos found for this place. Try the Google links above.</p>';
+  if(!photos.length)return '<p>Fant ingen frie bilder herfra. Prøv Google-lenkene lenger ned.</p>';
   const wide=photos.some(photo=>photo.radius===10000);
-  return `<div class="dive-photo-grid">${photos.map(photo=>`<figure><a href="${esc(photo.link)}" target="_blank" rel="noopener noreferrer"><img src="${esc(photo.thumb)}" alt="${esc(photo.title)}" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>${photo.match==="name"?"Name match":"Nearby"} · ${esc(photo.author)} · ${esc(photo.license)}</figcaption></figure>`).join("")}</div>
-    <p>Wikimedia Commons. Nearby photos show the area${wide?" within 10 km":""}, not necessarily the dive site; name matches can be another ship.</p>`;
+  return `<div class="dive-photo-grid">${photos.map(photo=>`<figure><a href="${esc(photo.link)}" target="_blank" rel="noopener noreferrer"><img src="${esc(photo.thumb)}" alt="${esc(photo.title)}" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>${photo.match==="name"?"Treff på navn":"I nærheten"} · ${esc(photo.author)} · ${esc(photo.license)}</figcaption></figure>`).join("")}</div>
+    <p>Bilder fra Wikimedia Commons. «I nærheten» viser området${wide?" innen 10 km":""}, ikke nødvendigvis dykkestedet. Treff på navn kan være et annet skip.</p>`;
 }
 
 const localTime=(time,day=false)=>new Intl.DateTimeFormat("nb-NO",{timeZone:"Europe/Oslo",hour:"2-digit",minute:"2-digit",...(day?{weekday:"short"}:{})}).format(time);
 function parkingHTML(list,point){
-  const links=`<p><a href="${esc(directionsUrl(point))}" target="_blank" rel="noopener noreferrer">Drive to the site</a> · <a href="${esc(parkingSearchUrl(point))}" target="_blank" rel="noopener noreferrer">Search parking in Google Maps</a></p>`;
-  if(!list.length)return `<p>No parking or rest area registered within ${PARKING_RADIUS_M} m. There may still be somewhere to park.</p>${links}`;
-  return `<ul class="dive-species-list">${list.slice(0,8).map(item=>`<li><a href="${esc(directionsUrl(item))}" target="_blank" rel="noopener noreferrer">${esc(item.kind)}${item.name?` · ${esc(item.name)}`:""}</a><span>${item.distance} m${item.spaces?` · ${item.spaces} spaces`:""}</span></li>`).join("")}</ul>${links}
-    <p>Marked P on the map. Straight-line distance. Small, private and municipal places are often missing, and the register does not show fees or whether overnight or trailer parking is allowed: read the signs. Source: Statens vegvesen, NVDB (NLOD).</p>`;
+  const links=`<p><a href="${esc(directionsUrl(point))}" target="_blank" rel="noopener noreferrer">Kjør til stedet</a> · <a href="${esc(parkingSearchUrl(point))}" target="_blank" rel="noopener noreferrer">Søk etter parkering i Google Maps</a></p>`;
+  if(!list.length)return `<p>Ingen parkering eller rasteplass er registrert innen ${PARKING_RADIUS_M} m. Det kan likevel være mulig å parkere.</p>${links}`;
+  return `<ul class="dive-species-list">${list.slice(0,8).map(item=>`<li><a href="${esc(directionsUrl(item))}" target="_blank" rel="noopener noreferrer">${esc(item.kind)}${item.name?` · ${esc(item.name)}`:""}</a><span>${item.distance} m${item.spaces?` · ${item.spaces} plasser`:""}</span></li>`).join("")}</ul>${links}
+    <p>Merket P på kartet. Avstand i luftlinje. Små, private og kommunale plasser mangler ofte, og registeret viser ikke avgift eller om du kan stå over natten eller med henger. Les skiltene. Kilde: Statens vegvesen, NVDB (NLOD).</p>`;
 }
 function tideHTML(rows){
-  if(!rows.length)return "<p>No tide table for this point.</p>";
-  return `<ul class="dive-species-list">${rows.map(row=>`<li><span>${row.high?"High water":"Low water"} ${esc(localTime(row.time,true))}</span><span>${row.level} cm</span></li>`).join("")}</ul>
-    <p>Norwegian time, above chart datum. Tide table without weather effects. Slack water in a strait can come well before or after high and low water: ask locally. Source: Kartverket (CC BY 4.0).</p>`;
+  if(!rows.length)return "<p>Ingen tidevannstabell for dette punktet.</p>";
+  return `<ul class="dive-species-list">${rows.map(row=>`<li><span>${row.high?"Høyvann":"Lavvann"} ${esc(localTime(row.time,true))}</span><span>${row.level} cm</span></li>`).join("")}</ul>
+    <p>Norsk tid, høyde over sjøkartnull. Tabellen tar ikke med virkningen av vær. I et sund kan strømmen snu lenge før eller etter høy- og lavvann, så spør lokalt. Kilde: Kartverket (CC BY 4.0).</p>`;
 }
 function daylightHTML(point){
   const sun=diveDaylight(point);
-  return `<p><b>Daylight today:</b> ${sun.state==="dark"?"the sun does not rise":sun.state==="light"?"the sun does not set":`${localTime(sun.sunrise)}–${localTime(sun.sunset)}`}</p>`;
+  return `<p><b>Dagslys i dag:</b> ${sun.state==="dark"?"solen står ikke opp":sun.state==="light"?"solen går ikke ned":`${localTime(sun.sunrise)}–${localTime(sun.sunset)}`}</p>`;
 }
 
 function windHTML(wind){
   if(!wind)return "";
-  return `<ul class="dive-conditions-list"><li><span>Wind</span><strong>${wind.now.speed} m/s from ${wind.now.from}</strong><span>strongest next 24 h: ${wind.strongest.speed} m/s from ${wind.strongest.from}, ${esc(localTime(wind.strongest.time,true))}</span></li></ul>`;
+  return `<ul class="dive-conditions-list"><li><span>Vind</span><strong>${num(wind.now.speed)} m/s fra ${WIND_SIDES[wind.now.from]}</strong><span>sterkest neste døgn: ${num(wind.strongest.speed)} m/s fra ${WIND_SIDES[wind.strongest.from]}, ${esc(localTime(wind.strongest.time,true))}</span></li></ul>`;
 }
 
 function conditionsHTML(data){
-  if(!data)return "<p>MET Norway has no sea forecast for this point.</p>";
-  const row=(label,item,unit)=>item?`<li><span>${label}</span><strong>${item.now??"–"} ${unit}</strong><span>next 24 h: ${item.min}–${item.max} ${unit}</span></li>`:"";
-  return `<ul class="dive-conditions-list">${row("Surface temperature",data.temperature,"°C")}${row("Current",data.current,"m/s")}${row("Waves",data.waves,"m")}</ul>
-    <p>Model forecast from <a href="https://www.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) for the nearest sea point. It does not resolve narrow straits, harbours or local tidal currents. Never use it to judge a tidal dive such as Saltstraumen.</p>`;
+  if(!data)return "<p>Meteorologisk institutt har ikke havvarsel for dette punktet.</p>";
+  const row=(label,item,unit)=>item?`<li><span>${label}</span><strong>${item.now===null?"–":num(item.now)} ${unit}</strong><span>neste døgn: ${num(item.min)}–${num(item.max)} ${unit}</span></li>`:"";
+  return `<ul class="dive-conditions-list">${row("Overflatetemperatur",data.temperature,"°C")}${row("Strøm",data.current,"m/s")}${row("Bølger",data.waves,"m")}</ul>
+    <p>Modellvarsel fra <a href="https://www.met.no/" target="_blank" rel="noopener noreferrer">Meteorologisk institutt</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) for nærmeste punkt i havet. Modellen får ikke med trange sund, havner eller lokal tidevannsstrøm. Bruk den aldri til å vurdere et strømdykk som Saltstraumen.</p>`;
 }
 function restrictionsHTML(list){
-  if(!list.length)return `<p>No access ban registered within ${RESTRICTION_DISTANCE_M} m of the map pin. Other local rules and signs still apply.</p>`;
-  return `<ul class="dive-restriction-list">${list.map(item=>`<li><strong>${esc(item.name)}</strong> ${esc(item.type)}<br>${esc(item.rule)}${item.link?` <a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">Fact sheet</a>`:""}</li>`).join("")}</ul>
-    <p>Within ${RESTRICTION_DISTANCE_M} m of the map pin. Dates are day.month. Some bans cover land only; read the fact sheet before you go. Source: Miljødirektoratet (NLOD 2.0).</p>`;
+  if(!list.length)return `<p>Ingen ferdselsforbud er registrert innen ${RESTRICTION_DISTANCE_M} m fra markøren. Andre lokale regler og skilt gjelder fortsatt.</p>`;
+  return `<ul class="dive-restriction-list">${list.map(item=>`<li><strong>${esc(item.name)}</strong> ${esc(item.type)}<br>${esc(item.rule)}${item.link?` <a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">Faktaark</a>`:""}</li>`).join("")}</ul>
+    <p>Innen ${RESTRICTION_DISTANCE_M} m fra markøren. Noen forbud gjelder bare på land. Les faktaarket før du drar. Kilde: Miljødirektoratet (NLOD 2.0).</p>`;
 }
 
-function speciesHTML({species,radius,partial}){
-  const caveat="Records from GBIF, including Norwegian Artsobservasjoner, since 1980. They can be caught, washed ashore or misplaced, so a record is not a promise of a sighting.";
-  if(!species.length)return `<p>No marine species recorded within ${radius} m of the map pin. That usually means nobody has reported any.</p>`;
-  const row=item=>`<li><a href="https://www.gbif.org/species/${esc(item.key)}" target="_blank" rel="noopener noreferrer">${item.norwegian?`${esc(item.norwegian)} <i>${esc(item.name)}</i>`:`<i>${esc(item.name)}</i>`}</a><span>${item.count}×${item.lastYear?` · last ${item.lastYear}`:""}</span></li>`;
+function speciesHTML({species,radius,partial,depth}){
+  const caveat="Funn fra GBIF, blant annet Artsobservasjoner, siden 1980. De kan være fisket opp, skylt i land eller feilplassert, så et funn er ingen garanti for at du ser arten.";
+  if(!species.length)return `<p>Ingen marine arter er registrert innen ${radius} m fra markøren. Det betyr som regel at ingen har meldt inn noe.</p>`;
+  const row=item=>`<li><a href="https://www.gbif.org/species/${esc(item.key)}" target="_blank" rel="noopener noreferrer">${item.norwegian?`${esc(item.norwegian)} <i>${esc(item.name)}</i>`:`<i>${esc(item.name)}</i>`}</a><span>${item.count}×${item.lastYear?`, sist ${item.lastYear}`:""}</span></li>`;
   const top=species.slice(0,12),rest=species.slice(12);
-  return `<p>${species.length} species within ${radius} m of the map pin${partial?" (from a sample of the records)":""}.</p>
+  return `<p>${species.length} ${species.length===1?"art":"arter"} innen ${radius} m fra markøren${partial?" (fra et utvalg av funnene)":""}.</p>${depth?`<p>Dybde oppgitt på ${depth.count} av funnene: ${depth.min===depth.max?num(depth.min):`${num(depth.min)}–${num(depth.max)}`} m. Det er dybden på funnene, ikke på dykkestedet.</p>`:""}
     <ul class="dive-species-list">${top.map(row).join("")}</ul>
-    ${rest.length?`<details><summary>Show ${rest.length} more</summary><ul class="dive-species-list">${rest.map(row).join("")}</ul></details>`:""}
+    ${rest.length?`<details><summary>Vis ${rest.length} til</summary><ul class="dive-species-list">${rest.map(row).join("")}</ul></details>`:""}
     <p>${caveat}</p>`;
 }
 
@@ -125,54 +128,54 @@ function speciesHTML({species,radius,partial}){
 const SEA_CHART_URL="https://cache.kartverket.no/v1/wmts/1.0.0/sjokartraster/default/webmercator/{z}/{y}/{x}.png";
 const SEA_CHART_BOUNDS=[[57.6,3.7],[71.6,32]];
 
-const EMPTY_DETAIL='<div class="dive-empty"><strong>Select a site</strong><span>Tap a marker on the map or a name in the list.</span></div>';
+const EMPTY_DETAIL='<div class="dive-empty"><strong>Velg et sted</strong><span>Trykk på en markør i kartet eller et navn i listen.</span></div>';
 const ICONS={back:'<path d="m15 5-7 7 7 7"/>',filter:'<path d="M4 7h16M7 12h10M10 17h4"/>'};
 const icon=name=>`<svg class="dive-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
 export function diveMapHTML(){
   return `<main class="dive-page dive-app" data-view="list" data-sheet="half">
-    <section class="dive-top" aria-label="Search">
-      <div class="dive-title"><button class="dive-icon-button" type="button" data-go-diverse aria-label="Back to Diverse">${icon("back")}</button><h1>Dive map</h1></div>
-      <div class="dive-search"><label><span class="dive-sr">Search dive sites</span><input id="dive-query" type="search" placeholder="Search dive sites" autocomplete="off" enterkeyhint="search"></label>
-        <button class="dive-filter-toggle" id="dive-filter-toggle" type="button" aria-expanded="false" aria-controls="dive-filters">${icon("filter")}<span>Filters</span><b id="dive-more-count" hidden></b></button></div>
-      <div class="dive-chips" role="group" aria-label="Quick filters">
-        <button class="dive-chip" id="dive-locate" type="button" aria-describedby="dive-location-status">Near me</button>
-        <button class="dive-chip" type="button" data-chip="dive-kind" data-value="wreck">Wrecks</button>
-        <button class="dive-chip" type="button" data-chip="dive-entry" data-value="shore">Shore</button>
-        <button class="dive-chip" type="button" data-chip="dive-entry" data-value="boat">Boat</button>
-        <button class="dive-chip" type="button" data-chip="dive-saved" data-value="saved">Saved</button>
-        <button class="dive-chip dive-chip-link" id="dive-log-open" type="button">My dive log</button>
+    <section class="dive-top" aria-label="Søk">
+      <div class="dive-title"><button class="dive-icon-button" type="button" data-go-diverse aria-label="Tilbake til Diverse">${icon("back")}</button><h1>Dykkekart</h1></div>
+      <div class="dive-search"><label><span class="dive-sr">Søk etter dykkesteder</span><input id="dive-query" type="search" placeholder="Søk etter dykkesteder" autocomplete="off" enterkeyhint="search"></label>
+        <button class="dive-filter-toggle" id="dive-filter-toggle" type="button" aria-expanded="false" aria-controls="dive-filters">${icon("filter")}<span>Filtre</span><b id="dive-more-count" hidden></b></button></div>
+      <div class="dive-chips" role="group" aria-label="Hurtigfiltre">
+        <button class="dive-chip" id="dive-locate" type="button" aria-describedby="dive-location-status">Nær meg</button>
+        <button class="dive-chip" type="button" data-chip="dive-kind" data-value="wreck">Vrak</button>
+        <button class="dive-chip" type="button" data-chip="dive-entry" data-value="shore">Fra land</button>
+        <button class="dive-chip" type="button" data-chip="dive-entry" data-value="boat">Båt</button>
+        <button class="dive-chip" type="button" data-chip="dive-saved" data-value="saved">Lagret</button>
+        <button class="dive-chip dive-chip-link" id="dive-log-open" type="button">Min dykkelogg</button>
       </div>
-      <p class="dive-location-status" id="dive-location-status" role="status" aria-live="polite">Optional: location is requested only if you tap the button. Used locally for straight-line distances; not saved or exported.</p>
+      <p class="dive-location-status" id="dive-location-status" role="status" aria-live="polite">Valgfritt: Kartet spør om posisjonen din bare når du trykker på knappen. Den brukes til avstand i luftlinje og blir ikke lagret.</p>
     </section>
-    <section class="dive-filters" id="dive-filters" aria-label="Filters" hidden>
+    <section class="dive-filters" id="dive-filters" aria-label="Filtre" hidden>
       <div class="dive-filter-grid">
-        <label><span>Country</span><select id="dive-country"><option value="all">All countries</option></select></label>
-        <label><span>County or area</span><select id="dive-region"><option value="all">All regions</option></select></label>
-        <label><span>Type</span><select id="dive-kind"><option value="all">Any</option><option value="nature">Nature</option><option value="wreck">Wreck</option></select></label>
-        <label><span>Entry</span><select id="dive-entry"><option value="all">Shore or boat</option><option value="shore">Shore dive</option><option value="boat">Boat dive</option></select></label>
-        <label><span>Level</span><select id="dive-level"><option value="all">All</option><option>P1</option><option>P2</option><option>P3</option><option value="TECH">Technical</option><option value="UNKNOWN">Unrated</option></select></label>
-        <label><span>Deepest point, up to (m)</span><input id="dive-depth" type="number" min="0" step="1" placeholder="m"></label>
-        <label><span>Wildlife</span><select id="dive-wildlife"><option value="all">All species</option></select></label>
-        <label><span>Show sites</span><select id="dive-wildlife-mode"><option value="include">With this species</option><option value="exclude">Without this species</option></select></label>
-        <label><span>Saved</span><select id="dive-saved"><option value="all">All sites</option><option value="saved">My saved sites</option></select></label>
-        <label><span>Data quality</span><select id="dive-quality"><option value="all">All</option><option value="A">A, strongest</option><option value="B">B, usable</option><option value="C">C, verify first</option></select></label>
-        <label><span>Source</span><select id="dive-source"><option value="all">All sources</option><option value="original">Trondheim master</option><option value="local">Local guides / Dykkekart.no</option><option value="dykkepedia">Dykkepedia</option><option value="gbif">Divers' species records (GBIF)</option><option value="opendivemap">OpenDiveMap</option><option value="osm">OpenStreetMap / Dive Vibe</option><option value="atlas">World ranking</option></select></label>
+        <label><span>Land</span><select id="dive-country"><option value="all">Alle land</option></select></label>
+        <label><span>Fylke eller område</span><select id="dive-region"><option value="all">Alle områder</option></select></label>
+        <label><span>Type</span><select id="dive-kind"><option value="all">Alle</option><option value="nature">Natur</option><option value="wreck">Vrak</option></select></label>
+        <label><span>Fra land eller båt</span><select id="dive-entry"><option value="all">Begge</option><option value="shore">Dykk fra land</option><option value="boat">Dykk fra båt</option></select></label>
+        <label><span>Nivå</span><select id="dive-level"><option value="all">Alle</option><option value="P1">Nivå 1</option><option value="P2">Nivå 2</option><option value="P3">Nivå 3</option><option value="TECH">Teknisk</option><option value="UNKNOWN">Uten nivå</option></select></label>
+        <label><span>Dypeste punkt, høyst (m)</span><input id="dive-depth" type="number" min="0" step="1" placeholder="m"></label>
+        <label><span>Dyreliv</span><select id="dive-wildlife"><option value="all">Alle arter</option></select></label>
+        <label><span>Vis steder</span><select id="dive-wildlife-mode"><option value="include">Med denne arten</option><option value="exclude">Uten denne arten</option></select></label>
+        <label><span>Lagret</span><select id="dive-saved"><option value="all">Alle steder</option><option value="saved">Mine lagrede steder</option></select></label>
+        <label><span>Datakvalitet</span><select id="dive-quality"><option value="all">Alle</option><option value="A">A, best</option><option value="B">B, brukbar</option><option value="C">C, sjekk først</option></select></label>
+        <label><span>Kilde</span><select id="dive-source"><option value="all">Alle kilder</option><option value="original">Trondheim-listen</option><option value="local">Lokale guider / Dykkekart.no</option><option value="dykkepedia">Dykkepedia</option><option value="gbif">Dykkeres artsfunn (GBIF)</option><option value="opendivemap">OpenDiveMap</option><option value="osm">OpenStreetMap / Dive Vibe</option><option value="atlas">Verdensrangering</option></select></label>
       </div>
-      <p class="dive-filter-note">Depths are what the sources report for a site. They are not dive plans. Positions can be approximate: check access, conditions and rules locally before you dive.</p>
-      <div class="dive-export-actions"><span>Download this selection</span><button class="btn" type="button" id="dive-export-csv">CSV</button><button class="btn" type="button" id="dive-export-geojson">GeoJSON</button></div>
-      <p class="dive-filter-note">OpenDiveMap and OpenStreetMap-derived data © contributors (ODbL 1.0). Each site lists its own sources.</p>
+      <p class="dive-filter-note">Dybdene er det kildene oppgir for stedet, ikke en dykkeplan. Posisjoner kan være omtrentlige. Sjekk adkomst, forhold og regler lokalt før du dykker.</p>
+      <div class="dive-export-actions"><span>Last ned utvalget</span><button class="btn" type="button" id="dive-export-csv">CSV</button><button class="btn" type="button" id="dive-export-geojson">GeoJSON</button></div>
+      <p class="dive-filter-note">Data fra OpenDiveMap og OpenStreetMap © bidragsyterne (ODbL 1.0). Hvert sted viser sine egne kilder.</p>
       <p class="dive-filter-note" id="dive-stats-more"></p>
-      <div class="dive-filter-actions"><button class="btn" id="dive-reset" type="button">Clear filters</button><button class="btn primary" id="dive-filter-done" type="button">Show sites</button></div>
+      <div class="dive-filter-actions"><button class="btn" id="dive-reset" type="button">Nullstill filtre</button><button class="btn primary" id="dive-filter-done" type="button">Vis steder</button></div>
     </section>
-    <div class="dive-map-panel"><div id="dive-map-canvas" aria-label="Dive sites map"></div><button class="btn dive-depth-toggle" id="dive-depth-toggle" type="button" aria-pressed="false" disabled>Depth chart</button>${diveMapLegendHTML()}<div id="dive-map-note" class="dive-map-note">Map loading…</div></div>
-    <section class="dive-sheet" aria-label="Dive sites">
-      <button class="dive-sheet-handle" id="dive-sheet-handle" type="button" aria-label="Resize the panel"><i aria-hidden="true"></i><span id="dive-sheet-label">Dive sites</span></button>
+    <div class="dive-map-panel"><div id="dive-map-canvas" aria-label="Kart over dykkesteder"></div><button class="btn dive-depth-toggle" id="dive-depth-toggle" type="button" aria-pressed="false" disabled>Sjøkart</button>${diveMapLegendHTML()}<div id="dive-map-note" class="dive-map-note">Laster kartet…</div></div>
+    <section class="dive-sheet" aria-label="Dykkesteder">
+      <button class="dive-sheet-handle" id="dive-sheet-handle" type="button" aria-label="Endre størrelse på panelet"><i aria-hidden="true"></i><span id="dive-sheet-label">Dykkesteder</span></button>
       <div class="dive-list-panel">
-        <div class="dive-list-head"><div class="dive-stats" id="dive-stats" aria-live="polite">Loading dive sites…</div><label class="dive-sort"><span class="dive-sr">Sort by</span><select id="dive-sort"><option value="name">Sort: Name</option><option value="depth">Depth</option><option value="level">Level</option><option value="quality">Evidence quality</option><option value="nearest">Nearest me</option><option value="global">World ranking</option></select></label></div>
+        <div class="dive-list-head"><div class="dive-stats" id="dive-stats" aria-live="polite">Laster dykkesteder…</div><label class="dive-sort"><span class="dive-sr">Sorter etter</span><select id="dive-sort"><option value="name">Sorter: Navn</option><option value="depth">Dybde</option><option value="level">Nivå</option><option value="quality">Datakvalitet</option><option value="nearest">Nærmest meg</option><option value="global">Verdensrangering</option></select></label></div>
         <div id="dive-list" class="dive-list"></div>
       </div>
-      <aside class="dive-side" aria-label="Site details"><button class="dive-back" type="button" data-dive-close>${icon("back")}All sites</button><div class="dive-inspector" id="dive-inspector">${EMPTY_DETAIL}</div></aside>
-      <section class="dive-log-panel" aria-label="My dive log"><button class="dive-back" type="button" data-dive-close>${icon("back")}All sites</button><h2>My dive log</h2><div id="dive-log-root"></div></section>
+      <aside class="dive-side" aria-label="Om stedet"><button class="dive-back" type="button" data-dive-close>${icon("back")}Alle steder</button><div class="dive-inspector" id="dive-inspector">${EMPTY_DETAIL}</div></aside>
+      <section class="dive-log-panel" aria-label="Min dykkelogg"><button class="dive-back" type="button" data-dive-close>${icon("back")}Alle steder</button><h2>Min dykkelogg</h2><div id="dive-log-root"></div></section>
     </section>
   </main>`;
 }
@@ -198,6 +201,7 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
   const state={query:"",level:"all",kind:"all",quality:"all",maxDepth:"",wildlife:"all",excludeWildlife:false,sort:"name",country:"Norge",region:"all",source:"all",pageSize:200,selected:null,origin:null,entry:"all",savedOnly:false,saved};
   const data=await loadDiveCatalog(dataUrl);
   const features=data.features||[];
+  diveCountryLabels(features);
   const diveLog=mountDiveLog(root.querySelector("#dive-log-root"));
   let currentVisible=features;
   const elements={
@@ -212,7 +216,8 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
   const app=root.querySelector(".dive-app"),sheet=root.querySelector(".dive-sheet"),handle=root.querySelector("#dive-sheet-handle"),sheetLabel=root.querySelector("#dive-sheet-label");
   const filters=root.querySelector("#dive-filters"),filterToggle=root.querySelector("#dive-filter-toggle"),filterDone=root.querySelector("#dive-filter-done");
   const compact=()=>Boolean(globalThis.matchMedia?.("(max-width:760px)").matches);
-  let listLabel="Dive sites",sizeWatch=null;
+  let listLabel="Dykkesteder",sizeWatch=null,leaving=false,replaying=false;
+  const mountedHash=globalThis.location?.hash,browser=globalThis.history;
   const setSheet=size=>{if(app)app.dataset.sheet=size};
   const setView=(view,label)=>{
     if(!app)return;
@@ -220,12 +225,55 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     if(sheetLabel)sheetLabel.textContent=label||listLabel;
   };
   const setFilters=open=>{
-    if(!filters)return;
+    if(!filters||filters.hidden===!open)return;
     filters.hidden=!open;
     filterToggle?.setAttribute("aria-expanded",String(open));
     if(app)app.dataset.filters=open?"open":"";
+    // On a phone the filters cover the page, so they are a step for the back button too.
+    if(replaying||!browser?.pushState)return;
+    if(open&&compact())browser.pushState({dive:{view:"filters",depth:(browser.state?.dive?.depth||0)+1}},"",location.href);
+    else if(!open&&browser.state?.dive?.view==="filters")browser.back();
   };
+  // The phone's back button closes an open site instead of leaving the map, and
+  // the address bar always holds a link to the open site.
+  const siteById=id=>features.find(feature=>String(feature.properties?.ID)===id||feature.properties?.Andre_ID?.includes(id));
+  const siteUrl=id=>{
+    const url=new URL(location.href);
+    if(id)url.searchParams.set("dive",id);else url.searchParams.delete("dive");
+    return url.href;
+  };
+  const remember=(view,id)=>{
+    if(replaying||!browser?.pushState||!app)return;
+    const now=browser.state?.dive||{depth:0},next={dive:{view,depth:now.depth}};
+    // Moving from site to site is one step; the list and the log are others.
+    if(app.dataset.view===view){browser.replaceState(next,"",siteUrl(id));return}
+    next.dive.depth++;
+    browser.pushState(next,"",siteUrl(id));
+  };
+  const forget=()=>{
+    if(replaying||!browser?.pushState)return;
+    const depth=browser.state?.dive?.depth||0;
+    if(depth){leaving=true;browser.go(-depth)}else browser.replaceState(null,"",siteUrl(null));
+  };
+  const onHistory=()=>{
+    if(disposed||location.hash!==mountedHash)return;
+    if(leaving){leaving=false;browser.replaceState(null,"",siteUrl(null));return}
+    const id=new URLSearchParams(location.search).get("dive"),view=browser.state?.dive?.view;
+    replaying=true;
+    try{
+      setFilters(view==="filters");
+      if(view==="filters")return;
+      if(view==="log")openLog();
+      else if(id){
+        const feature=siteById(id);
+        if(feature&&state.selected===String(feature.properties.ID))setView("detail",String(feature.properties.Navn||"Dykkested"));
+        else if(feature)selectFeature(feature);
+      }else if(app.dataset.view!=="list")closeDetail();
+    }finally{replaying=false}
+  };
+  const openLog=()=>{setFilters(false);remember("log",state.selected);setView("log","Min dykkelogg");setSheet("full")};
   const closeDetail=()=>{
+    forget();
     const last=state.selected;
     state.selected=null;
     parkLayer?.clearLayers();
@@ -239,7 +287,7 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
   filterToggle?.addEventListener("click",()=>setFilters(filters.hidden));
   filterDone?.addEventListener("click",()=>{setFilters(false);filterToggle?.focus()});
   root.querySelectorAll("[data-dive-close]").forEach(button=>button.addEventListener("click",closeDetail));
-  root.querySelector("#dive-log-open")?.addEventListener("click",()=>{setFilters(false);setView("log","My dive log");setSheet("full")});
+  root.querySelector("#dive-log-open")?.addEventListener("click",openLog);
   root.querySelectorAll("[data-chip]").forEach(chip=>chip.addEventListener("click",()=>{
     const field=root.querySelector(`#${chip.dataset.chip}`);
     field.value=field.value===chip.dataset.value?"all":chip.dataset.value;
@@ -297,9 +345,9 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
   };
   const countryCounts=new Map();
   for(const feature of features){const name=diveFeatureCountry(feature);countryCounts.set(name,(countryCounts.get(name)||0)+1);}
-  const countryNames=[...countryCounts.keys()].sort((a,b)=>a==="Norge"?-1:b==="Norge"?1:a.localeCompare(b,"no"));
+  const countryNames=[...countryCounts.keys()].sort((a,b)=>a==="Norge"?-1:b==="Norge"?1:diveCountryLabel(a).localeCompare(diveCountryLabel(b),"nb"));
   elements.country?.insertAdjacentHTML("beforeend",
-    countryNames.map(name=>`<option value="${esc(name)}">${esc(name)} (${countryCounts.get(name)})</option>`).join(""));
+    countryNames.map(name=>`<option value="${esc(name)}">${esc(diveCountryLabel(name))} (${countryCounts.get(name)})</option>`).join(""));
   if(elements.country)elements.country.value=countryCounts.has("Norge")?"Norge":"all";
   state.country=elements.country?.value||"all";
   const refreshRegions=()=>{
@@ -314,15 +362,15 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
         counties.set(county,row);
       }
       const byName=([a],[b])=>!a-!b||a.localeCompare(b,"no");
-      elements.region.innerHTML='<option value="all">All counties</option>'+[...counties].sort(byName).map(([county,row])=>
-        `<optgroup label="${esc(county||"Other")}"><option value="f:${esc(county)}">${county?`All of ${esc(county)}`:"County not known"} (${row.total})</option>${
+      elements.region.innerHTML='<option value="all">Alle fylker</option>'+[...counties].sort(byName).map(([county,row])=>
+        `<optgroup label="${esc(county||"Annet")}"><option value="f:${esc(county)}">${county?`Hele ${esc(county)}`:"Ukjent fylke"} (${row.total})</option>${
           [...row.towns].sort(byName).map(([town,count])=>`<option value="k:${esc(county)}|${esc(town)}">${esc(town)} (${count})</option>`).join("")}</optgroup>`).join("");
       elements.region.value="all";
       state.region="all";
       return;
     }
     const areas=[...new Set(relevant.map(f=>String(f.properties?.Område||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"no"));
-    elements.region.innerHTML='<option value="all">All regions</option>'+
+    elements.region.innerHTML='<option value="all">Alle områder</option>'+
       areas.map(area=>`<option value="${esc(area)}">${esc(area)}</option>`).join("");
     elements.region.value="all";
     state.region="all";
@@ -340,32 +388,32 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
 
 
   const markers=new Map();
-  const failedNote=data.failed?.length?` ${data.failed.length} sources unavailable.`:"";
+  const failedNote=data.failed?.length?` ${data.failed.length} kilder er utilgjengelige.`:"";
   const drawParking=list=>{
     parkLayer?.clearLayers();
     if(!parkLayer)return;
     for(const item of list.slice(0,30)){
       window.L.marker([item.lat,item.lon],{icon:window.L.divIcon({className:"dive-parking-marker",html:"<span>P</span>",iconSize:[26,26],iconAnchor:[13,13]}),keyboard:true,title:`Parkering ${item.distance} m`})
-        .bindPopup(`<strong>${esc(item.kind)}</strong><br>${item.name?`${esc(item.name)}<br>`:""}${item.distance} m from the dive site${item.spaces?` · ${item.spaces} spaces`:""}<br><a href="${esc(directionsUrl(item))}" target="_blank" rel="noopener noreferrer">Drive here</a>`).addTo(parkLayer);
+        .bindPopup(`<strong>${esc(item.kind)}</strong><br>${item.name?`${esc(item.name)}<br>`:""}${item.distance} m fra dykkestedet${item.spaces?` · ${item.spaces} plasser`:""}<br><a href="${esc(directionsUrl(item))}" target="_blank" rel="noopener noreferrer">Kjør hit</a>`).addTo(parkLayer);
     }
   };
   const addSiteTools=feature=>{
     const id=String(feature?.properties?.ID??""),bar=document.createElement("div");
     if(!id)return;
     bar.className="dive-site-tools";
-    bar.innerHTML='<button class="btn" type="button" data-dive-save></button><button class="btn" type="button" data-dive-share>Copy link</button><button class="btn" type="button" data-dive-log>Log a dive</button>';
+    bar.innerHTML='<button class="btn" type="button" data-dive-save></button><button class="btn" type="button" data-dive-share>Kopier lenke</button><button class="btn" type="button" data-dive-log>Loggfør dykk</button>';
     const point=diveFeaturePoint(feature);
-    if(point)bar.insertAdjacentHTML("afterbegin",`<a class="btn primary" href="${esc(directionsUrl(point))}" target="_blank" rel="noopener noreferrer">Directions</a>`);
-    bar.querySelector("[data-dive-log]").addEventListener("click",()=>{setView("log","My dive log");setSheet("full")});
+    if(point)bar.insertAdjacentHTML("afterbegin",`<a class="btn primary" href="${esc(directionsUrl(point))}" target="_blank" rel="noopener noreferrer">Veibeskrivelse</a>`);
+    bar.querySelector("[data-dive-log]").addEventListener("click",openLog);
     const save=bar.querySelector("[data-dive-save]"),share=bar.querySelector("[data-dive-share]");
-    const label=()=>{save.textContent=saved.has(id)?"★ Saved":"☆ Save";save.setAttribute("aria-pressed",String(saved.has(id)))};
+    const label=()=>{save.textContent=saved.has(id)?"★ Lagret":"☆ Lagre";save.setAttribute("aria-pressed",String(saved.has(id)))};
     label();
     save.addEventListener("click",()=>{
-      try{saved=state.saved=toggleDiveFavourite(storage,id);label();if(state.savedOnly)render({fit:false})}catch{save.textContent="This browser blocks saving"}
+      try{saved=state.saved=toggleDiveFavourite(storage,id);label();if(state.savedOnly)render({fit:false})}catch{save.textContent="Nettleseren blokkerer lagring"}
     });
     share.addEventListener("click",async()=>{
       const url=diveShareUrl(id,location.href);
-      try{await navigator.clipboard.writeText(url);share.textContent="Link copied"}catch{prompt("Copy this link",url)}
+      try{await navigator.clipboard.writeText(url);share.textContent="Lenken er kopiert"}catch{prompt("Kopier denne lenken",url)}
     });
     elements.inspector.querySelector(".dive-depth-scale,.dive-depth-none")?.after(bar);
   };
@@ -375,26 +423,26 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     elements.inspector.innerHTML=featureDetail(feature,{origin:state.origin});
     const gallery=document.createElement("section");
     gallery.className="dive-photos dive-gallery";
-    gallery.innerHTML='<h3>Photos</h3><div role="status">Looking for photos…</div>';
+    gallery.innerHTML='<h3>Bilder</h3><div role="status">Leter etter bilder…</div>';
     elements.inspector.querySelector(".dive-detail")?.append(gallery);
     const photoBox=gallery.lastElementChild;
     fetchDivePhotos(feature,photoFetch).then(photos=>{if(!disposed)photoBox.innerHTML=photoGalleryHTML(photos)})
-      .catch(()=>{if(!disposed)photoBox.textContent="Photos are unavailable right now. Try the Google links above."});
+      .catch(()=>{if(!disposed)photoBox.textContent="Bildene er ikke tilgjengelige nå. Prøv Google-lenkene lenger ned."});
     if(diveFeaturePoint(feature)){
       const section=document.createElement("section");
       section.className="dive-photos dive-species";
-      section.innerHTML='<h3>Species recorded nearby</h3><div role="status">Looking for species records…</div>';
+      section.innerHTML='<h3>Arter registrert i nærheten</h3><div role="status">Leter etter artsfunn…</div>';
       gallery.before(section);
       const speciesBox=section.lastElementChild;
       fetchDiveSpecies(feature,speciesFetch).then(result=>{if(!disposed)speciesBox.innerHTML=speciesHTML(result)})
-        .catch(()=>{if(!disposed)speciesBox.textContent="Species records are unavailable right now."});
+        .catch(()=>{if(!disposed)speciesBox.textContent="Artsfunnene er ikke tilgjengelige nå."});
     }
     const near=diveNeighbours(feature,features);
     if(near.length){
       const section=document.createElement("section");
       section.className="dive-photos dive-neighbours";
-      section.innerHTML=`<h3>Other sites nearby</h3><ul class="dive-species-list">${near.map(({feature:other,km})=>
-        `<li><button type="button" data-near="${esc(other.properties.ID)}">${esc(other.properties.Navn)}</button><span>${km<1?`${Math.round(km*1000)} m`:`${km.toFixed(1)} km`}${diveFeatureLevel(other)==="UNKNOWN"?"":`, ${esc((LEVEL_NAMES[diveFeatureLevel(other)]||"").toLowerCase())}`}</span></li>`).join("")}</ul>`;
+      section.innerHTML=`<h3>Andre steder i nærheten</h3><ul class="dive-species-list">${near.map(({feature:other,km})=>
+        `<li><button type="button" data-near="${esc(other.properties.ID)}">${esc(other.properties.Navn)}</button><span>${km<1?`${Math.round(km*1000)} m`:`${num(km)} km`}${diveFeatureLevel(other)==="UNKNOWN"?"":`, ${esc((LEVEL_NAMES[diveFeatureLevel(other)]||"").toLowerCase())}`}</span></li>`).join("")}</ul>`;
       section.addEventListener("click",event=>{
         const id=event.target.closest?.("[data-near]")?.dataset.near,other=near.find(item=>String(item.feature.properties.ID)===id);
         if(other)selectFeature(other.feature);
@@ -406,37 +454,37 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     if(diveParkingRequests(feature).length){
       const section=document.createElement("section"),id=state.selected;
       section.className="dive-photos dive-parking";
-      section.innerHTML='<h3>Parking</h3><div role="status">Looking for parking…</div>';
+      section.innerHTML='<h3>Parkering</h3><div role="status">Leter etter parkering…</div>';
       elements.inspector.querySelector(".dive-species")?.before(section);
       const box=section.lastElementChild,point=diveFeaturePoint(feature);
       fetchDiveParking(feature,conditionsFetch).then(list=>{if(!disposed){box.innerHTML=parkingHTML(list,point);if(state.selected===id)drawParking(list)}})
-        .catch(()=>{if(!disposed)box.innerHTML=`<p>The parking register is unavailable right now. <a href="${esc(parkingSearchUrl(point))}" target="_blank" rel="noopener noreferrer">Search in Google Maps</a></p>`});
+        .catch(()=>{if(!disposed)box.innerHTML=`<p>Parkeringsregisteret er ikke tilgjengelig nå. <a href="${esc(parkingSearchUrl(point))}" target="_blank" rel="noopener noreferrer">Søk i Google Maps</a></p>`});
     }
     if(diveRestrictionUrl(feature)){
       const section=document.createElement("section");
       section.className="dive-photos dive-restrictions";
-      section.innerHTML='<h3>Access bans in nature reserves</h3><div role="status">Checking…</div>';
+      section.innerHTML='<h3>Ferdselsforbud i verneområder</h3><div role="status">Sjekker…</div>';
       elements.inspector.querySelector(".dive-species")?.before(section);
       const box=section.lastElementChild;
       fetchDiveRestrictions(feature,conditionsFetch).then(list=>{if(!disposed){box.innerHTML=restrictionsHTML(list);section.classList.toggle("has-ban",list.length>0);if(list.length)elements.inspector.querySelector(".dive-site-tools")?.after(section)}})
-        .catch(()=>{if(!disposed)box.textContent="Could not check access bans right now. Look the area up in Naturbase before you go."});
+        .catch(()=>{if(!disposed)box.textContent="Fikk ikke sjekket ferdselsforbud nå. Slå opp området i Naturbase før du drar."});
     }
     if(diveConditionsUrl(feature)){
       const inland=Boolean(feature.properties?.Innland_km);
       const section=document.createElement("section");
       section.className="dive-photos dive-conditions";
-      section.innerHTML='<h3>Weather and sea</h3><div role="status"><button class="btn" type="button">Show weather and sea</button></div>';
-      if(inland)section.querySelector("button").textContent="Show wind and daylight";
+      section.innerHTML='<h3>Vær og sjø</h3><div role="status"><button class="btn" type="button">Vis vær og sjø</button></div>';
+      if(inland)section.querySelector("button").textContent="Vis vind og dagslys";
       elements.inspector.querySelector(".dive-species")?.before(section);
       const box=section.lastElementChild;
       box.querySelector("button").addEventListener("click",()=>{
-        box.textContent="Asking MET Norway and Kartverket…";
+        box.textContent="Henter fra Meteorologisk institutt og Kartverket…";
         const part=(promise,html,failed)=>promise.then(html).catch(()=>`<p>${failed}</p>`);
         Promise.all([
-          inland?"":part(fetchDiveConditions(feature,conditionsFetch),conditionsHTML,"The sea forecast is unavailable right now."),
-          part(fetchDiveWind(feature,conditionsFetch),windHTML,"The wind forecast is unavailable right now."),
-          diveTideUrl(feature)?part(fetchDiveTide(feature,conditionsFetch),tideHTML,"The tide table is unavailable right now."):""
-        ]).then(([sea,wind,tide])=>{if(!disposed)box.innerHTML=(diveFeatureCountry(feature)==="Norge"?daylightHTML(diveFeaturePoint(feature)):"")+wind+sea+tide+(inland?`<p>${feature.properties.Innland_km} km from the sea: no tide or sea forecast here. Wind: MET Norway (CC BY 4.0).</p>`:"")});
+          inland?"":part(fetchDiveConditions(feature,conditionsFetch),conditionsHTML,"Havvarselet er ikke tilgjengelig nå."),
+          part(fetchDiveWind(feature,conditionsFetch),windHTML,"Vindvarselet er ikke tilgjengelig nå."),
+          diveTideUrl(feature)?part(fetchDiveTide(feature,conditionsFetch),tideHTML,"Tidevannstabellen er ikke tilgjengelig nå."):""
+        ]).then(([sea,wind,tide])=>{if(!disposed)box.innerHTML=(diveFeatureCountry(feature)==="Norge"?daylightHTML(diveFeaturePoint(feature)):"")+wind+sea+tide+(inland?`<p>${num(feature.properties.Innland_km)} km fra sjøen, så her er det verken tidevann eller havvarsel. Vind: Meteorologisk institutt (CC BY 4.0).</p>`:"")});
       });
     }
     const estimate=elements.inspector.querySelector("[data-dive-depth-estimate]");
@@ -444,18 +492,18 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
       const result=elements.inspector.querySelector("[data-dive-depth-result]");
       if(!result)return;
       estimate.disabled=true;
-      result.textContent="Looking up approximate seabed elevation in EMODnet…";
+      result.textContent="Slår opp omtrentlig bunndybde hos EMODnet…";
       try{
         const sample=await fetchDiveBathymetry(feature);
         if(disposed||state.selected!==String(feature?.properties?.ID))return;
         result.textContent=sample.status==="model"
-          ?`Estimated seabed depth at map coordinate: ~${sample.depth} m (EMODnet DTM cell mean${sample.spread!==null?`, cell range ${sample.spread} m`:""}). This is NOT a dive depth and may differ greatly from the nearby slope.`
+          ?`Anslått bunndybde ved markøren: ca. ${num(sample.depth)} m (snitt i en rute i EMODnets modell${sample.spread!==null?`, ${num(sample.spread)} m forskjell innen ruten`:""}). Dette er ikke dybden på dykket, og skråningen ved siden av kan være mye dypere eller grunnere.`
           :sample.status==="land-or-dry"||sample.status==="shoreline"
-            ?"The mapped GPS point is at/near land or too shallow for a reliable depth estimate. No depth assigned."
-            :"No usable seabed depth at this map position; no estimate assigned.";
+            ?"Markøren ligger på eller ved land, eller det er for grunt til et pålitelig anslag."
+            :"Modellen har ingen brukbar dybde her.";
       }catch(error){
         if(disposed)return;
-        result.textContent="Bathymetry lookup unavailable. No depth has been inferred; consult local nautical charts.";
+        result.textContent="Dybdeoppslaget er ikke tilgjengelig nå. Bruk sjøkartet.";
       }finally{if(!disposed)estimate.disabled=false;}
     });
     // Read in the order you plan a dive; data provenance comes last.
@@ -465,7 +513,8 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
       if(section)article.append(section);
     }
     setFilters(false);
-    setView("detail",String(feature?.properties?.Navn||"Site"));
+    remember("detail",state.selected);
+    setView("detail",String(feature?.properties?.Navn||"Dykkested"));
     if(app?.dataset.sheet!=="full"||zoom)setSheet("half");
     elements.inspector.scrollTop=0;
     article?.querySelector("h2")?.focus({preventScroll:true});
@@ -484,30 +533,30 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     for(const spot of storage?readDiveSpots(storage):[]){
       const box=document.createElement("div");
       box.className="dive-spot-popup";
-      box.innerHTML=`<strong>${esc(spot.name)}</strong><span>${spot.lat.toFixed(5)}, ${spot.lon.toFixed(5)}</span><span>${spot.depth===null?"Depth unknown":`Seabed ~${esc(spot.depth)} m (model)`}</span><button class="btn" type="button">Delete spot</button>`;
+      box.innerHTML=`<strong>${esc(spot.name)}</strong><span>${spot.lat.toFixed(5)}, ${spot.lon.toFixed(5)}</span><span>${spot.depth===null?"Ukjent dybde":`Bunn ca. ${num(spot.depth)} m (modell)`}</span><button class="btn" type="button">Slett punktet</button>`;
       box.querySelector("button").addEventListener("click",()=>{try{removeDiveSpot(storage,spot.id)}catch{}drawSpots()});
       window.L.circleMarker([spot.lat,spot.lon],{radius:9,weight:3,color:"#fff",fillColor:"#d9480f",fillOpacity:1,bubblingMouseEvents:false})
-        .bindTooltip(`My spot: ${esc(spot.name)}`,{direction:"top"}).bindPopup(box).addTo(spotLayer);
+        .bindTooltip(`Mitt punkt: ${esc(spot.name)}`,{direction:"top"}).bindPopup(box).addTo(spotLayer);
     }
   };
   const openSpotForm=latlng=>{
     const lat=latlng.lat,lon=typeof latlng.wrap==="function"?latlng.wrap().lng:latlng.lng;
     const box=document.createElement("form");
     box.className="dive-spot-popup";
-    box.innerHTML=`<strong>New spot</strong><span>${lat.toFixed(5)}, ${lon.toFixed(5)}</span><span data-spot-depth role="status">Looking up seabed depth…</span><label>Name<input name="spot" maxlength="80" required autocomplete="off"></label><button class="btn" type="submit">Save my spot</button><small>Saved only in this browser. Trust the chart soundings over the model.</small>`;
+    box.innerHTML=`<strong>Nytt punkt</strong><span>${lat.toFixed(5)}, ${lon.toFixed(5)}</span><span data-spot-depth role="status">Slår opp bunndybde…</span><label>Navn<input name="spot" maxlength="80" required autocomplete="off"></label><button class="btn" type="submit">Lagre punktet</button><small>Lagres bare i denne nettleseren. Stol mer på tallene i sjøkartet enn på modellen.</small>`;
     let depth=null;
     const depthNode=box.querySelector("[data-spot-depth]");
     fetchDiveBathymetry({geometry:{type:"Point",coordinates:[lon,lat]},properties:{}}).then(sample=>{
       depth=sample.status==="model"?sample.depth:null;
-      depthNode.textContent=depth===null?"No usable model depth here. Read the chart.":`Seabed ~${depth} m (EMODnet model, approximate)`;
-    }).catch(()=>{depthNode.textContent="Depth lookup unavailable. Read the chart."});
+      depthNode.textContent=depth===null?"Modellen har ingen brukbar dybde her. Les av sjøkartet.":`Bunn ca. ${num(depth)} m (EMODnets modell)`;
+    }).catch(()=>{depthNode.textContent="Dybdeoppslaget er ikke tilgjengelig nå. Les av sjøkartet."});
     box.addEventListener("submit",event=>{
       event.preventDefault();
       try{
-        if(!storage)throw new Error("This browser blocks local storage.");
+        if(!storage)throw new Error("Nettleseren blokkerer lagring.");
         addDiveSpot(storage,{name:box.elements.spot.value,lat,lon,depth});
         map?.closePopup();drawSpots();
-      }catch(error){depthNode.textContent=error?.message||"Could not save the spot."}
+      }catch(error){depthNode.textContent=error?.message||"Fikk ikke lagret punktet."}
     });
     window.L.popup({maxWidth:260,autoPanPaddingTopLeft:[10,58],autoPanPaddingBottomRight:[10,10]}).setLatLng([lat,lon]).setContent(box).openOn(map);
   };
@@ -516,8 +565,8 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     chartOn=!chartOn;
     if(chartOn)seaChart.addTo(map);else map.removeLayer(seaChart);
     elements.depthToggle.setAttribute("aria-pressed",String(chartOn));
-    elements.depthToggle.title=chartOn?"Tap the map to read a depth and save your own spot":"";
-    elements.depthToggle.textContent=chartOn?"Tap the map for depth":"Depth chart";
+    elements.depthToggle.title=chartOn?"Trykk i kartet for å lese av en dybde og lagre et eget punkt":"";
+    elements.depthToggle.textContent=chartOn?"Trykk i kartet for dybde":"Sjøkart";
   });
 
   const makePin=feature=>{
@@ -576,8 +625,8 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     if(elements.note){
       const pinned=Math.min(markers.size,mappedVisible.length);
       elements.note.textContent=mappedVisible.length<=PIN_LIMIT
-        ?`${features.length} sourced records · all ${mappedVisible.length} mapped sites in this filter are shown.${failedNote}`
-        :`${features.length} sourced records · ${mappedVisible.length} mapped sites shown as dots; ${pinned?`${pinned} with full markers in this view`:"zoom in for full markers"}.${failedNote}`;
+        ?`Viser alle ${mappedVisible.length} steder i utvalget som har posisjon.${failedNote}`
+        :`${mappedVisible.length} steder vises som prikker. ${pinned?`${pinned} har full markør i dette utsnittet`:"Zoom inn for å se fulle markører"}.${failedNote}`;
     }
   };
   let quiet=false;
@@ -589,32 +638,32 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
       parkLayer?.clearLayers();
       state.selected=null;
       elements.inspector.innerHTML=EMPTY_DETAIL;
-      if(app?.dataset.view==="detail")setView("list");
+      if(app?.dataset.view==="detail"){forget();setView("list")}
     }
     const stats=diveStats(visible);
     const count=[...filters?.querySelectorAll("select:not(#dive-country),input")||[]].filter(field=>!["all","include",""].includes(field.value)).length,badge=root.querySelector("#dive-more-count");
     if(badge){badge.textContent=count||"";badge.hidden=!count}
     root.querySelectorAll("[data-chip]").forEach(chip=>chip.setAttribute("aria-pressed",String(root.querySelector(`#${chip.dataset.chip}`)?.value===chip.dataset.value)));
-    if(filterDone)filterDone.textContent=stats.total===1?"Show 1 site":`Show ${stats.total} sites`;
-    elements.stats.innerHTML=`<strong>${stats.total} ${stats.total===1?"site":"sites"}</strong><span>${stats.withCoordinates} on the map</span>`;
+    if(filterDone)filterDone.textContent=stats.total===1?"Vis 1 sted":`Vis ${stats.total} steder`;
+    elements.stats.innerHTML=`<strong>${stats.total} ${stats.total===1?"sted":"steder"}</strong><span>${stats.withCoordinates} på kartet</span>`;
     const more=root.querySelector("#dive-stats-more");
-    if(more)more.textContent=`This selection: ${stats.nature} nature dives and ${stats.wrecks} wrecks. ${stats.withDepth} have a documented depth and ${stats.withWildlife} list wildlife.${stats.unverifiedCoordinates?` ${stats.unverifiedCoordinates} unverified pins withheld from the map.`:""}`;
-    listLabel=stats.total===1?"1 site":`${stats.total} sites`;
+    if(more)more.textContent=`Utvalget har ${stats.nature} naturdykk og ${stats.wrecks} vrak. ${stats.withDepth} har kjent dybde, og ${stats.withWildlife} har opplysninger om dyreliv.${stats.unverifiedCoordinates?` ${stats.unverifiedCoordinates} med ubekreftet posisjon er holdt utenfor kartet.`:""}`;
+    listLabel=stats.total===1?"1 sted":`${stats.total} steder`;
     if(app?.dataset.view==="list")setView("list");
     elements.list.innerHTML=visible.slice(0,state.pageSize).map(feature=>{
       const p=feature.properties||{},max=diveFeatureMaxDepth(feature),point=diveFeaturePoint(feature),level=diveFeatureLevel(feature);
       const distance=state.origin&&point?diveDistanceKm(state.origin,point):null;
-      const facts=[diveMarkerClass(feature).endsWith("wreck")?"Wreck":"Nature",level==="UNKNOWN"?"":LEVEL_NAMES[level]||level,distance===null?"":`${distance.toFixed(1)} km`,p.Global_rangering?`World #${p.Global_rangering}`:"",
-        point?"":diveCoordinateAssessment(feature).status==="unverified"?"position unverified":"not on the map"].filter(Boolean);
+      const facts=[diveMarkerClass(feature).endsWith("wreck")?"Vrak":"Natur",level==="UNKNOWN"?"":LEVEL_NAMES[level]||level,distance===null?"":`${num(distance)} km`,p.Global_rangering?`Nr. ${p.Global_rangering} i verden`:"",
+        point?"":diveCoordinateAssessment(feature).status==="unverified"?"posisjon ikke bekreftet":"ikke på kartet"].filter(Boolean);
       const band=max===null?"none":max<=10?"10":max<=20?"20":max<=30?"30":"deep";
       return `<button class="dive-list-item ${state.selected===p.ID?"selected":""}" type="button" data-dive-id="${esc(p.ID)}">
-        <span class="dive-sounding" data-band="${band}">${max===null?'<span class="dive-sr">Depth not documented</span><span aria-hidden="true">–</span>':`${Math.round(max)}<span class="dive-sr"> metres deep</span>`}</span>
+        <span class="dive-sounding" data-band="${band}">${max===null?'<span class="dive-sr">Ukjent dybde</span><span aria-hidden="true">–</span>':`${Math.round(max)}<span class="dive-sr"> meter dypt</span>`}</span>
         <span class="dive-list-text"><strong>${esc(p.Navn)}</strong><span>${esc(divePlaceLabel(feature))}</span><small>${facts.map(item=>`<span>${esc(item)}</span>`).join("")}</small></span>
       </button>`;
-    }).join("")||'<div class="dive-empty"><strong>No sites match</strong><span>Remove a filter or search for something else.</span><button class="btn" type="button" data-dive-clear>Clear filters</button></div>';
+    }).join("")||'<div class="dive-empty"><strong>Ingen steder passer</strong><span>Fjern et filter eller søk etter noe annet.</span><button class="btn" type="button" data-dive-clear>Nullstill filtre</button></div>';
     elements.list.querySelector("[data-dive-clear]")?.addEventListener("click",()=>root.querySelector("#dive-reset")?.click());
     if(visible.length>state.pageSize){
-      elements.list.insertAdjacentHTML("beforeend",`<button class="btn" id="dive-more" type="button">Show ${Math.min(200,visible.length-state.pageSize)} more</button>`);
+      elements.list.insertAdjacentHTML("beforeend",`<button class="btn" id="dive-more" type="button">Vis ${Math.min(200,visible.length-state.pageSize)} til</button>`);
       elements.list.querySelector("#dive-more")?.addEventListener("click",()=>{state.pageSize+=200;render({fit:false})});
     }
     elements.list.querySelectorAll("[data-dive-id]").forEach(button=>{
@@ -666,8 +715,8 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
   const setLocationButton=()=>{
     if(!elements.locate)return;
     elements.locate.disabled=locating;
-    elements.locate.textContent=locating?"Finding location…":
-      state.origin?"Clear my location":"Near me";
+    elements.locate.textContent=locating?"Finner posisjon…":
+      state.origin?"Fjern posisjonen":"Nær meg";
     elements.locate.setAttribute("aria-pressed",String(Boolean(state.origin)));
   };
   const locationMessage=message=>{
@@ -684,18 +733,18 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
         elements.sort.value="name";
       }
       setLocationButton();
-      locationMessage("Location cleared from this view. No coordinates were saved.");
+      locationMessage("Posisjonen er fjernet. Ingenting ble lagret.");
       render();
       return;
     }
     if(typeof geolocation?.getCurrentPosition!=="function"){
-      locationMessage("Location unavailable in this browser. The dive list still works without it.");
+      locationMessage("Nettleseren gir ikke posisjon. Listen virker fortsatt uten.");
       return;
     }
     const requestId=++locationRequestId;
     locating=true;
     setLocationButton();
-    locationMessage("Requesting browser permission for a one-time approximate distance sort…");
+    locationMessage("Nettleseren spør om du vil dele posisjonen din…");
     const finish=()=>{
       if(disposed||requestId!==locationRequestId)return false;
       locating=false;
@@ -707,7 +756,7 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
       const candidate={lat:position?.coords?.latitude,lon:position?.coords?.longitude};
       if(diveDistanceKm(candidate,candidate)===null){
         finish();
-        locationMessage("Browser returned an invalid position. The dive list is unchanged.");
+        locationMessage("Nettleseren ga en ugyldig posisjon. Listen er uendret.");
         return;
       }
       state.origin={lat:Number(candidate.lat),lon:Number(candidate.lon)};
@@ -716,17 +765,17 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
       finish();
       const accuracy=Number(position?.coords?.accuracy);
       const estimated=Number.isFinite(accuracy)&&accuracy>=0
-        ?` (browser accuracy about ±${Math.ceil(accuracy)} m)`:"";
-      locationMessage("Sorted by straight-line distance"+estimated+
-        ". Position stays in this page memory until you clear it or leave.");
+        ?` (nøyaktighet ca. ±${Math.ceil(accuracy)} m)`:"";
+      locationMessage("Sortert etter avstand i luftlinje"+estimated+
+        ". Posisjonen glemmes når du fjerner den eller forlater siden.");
       render();
     };
     const failure=error=>{
       if(!finish())return;
       const denied=error?.code===1;
       locationMessage(denied
-        ?"Location permission declined. Dive sites remain available without location."
-        :"Could not determine your location. Dive sites remain available without location.");
+        ?"Du delte ikke posisjonen. Kartet virker fortsatt uten."
+        :"Fant ikke posisjonen din. Kartet virker fortsatt uten.");
     };
     try{
       geolocation.getCurrentPosition(success,failure,{
@@ -740,13 +789,13 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
   elements.wildlife?.insertAdjacentHTML("beforeend",
     wildlifeChoices.map(item=>`<option value="${esc(item.key)}">${esc(item.label)} (${item.count})</option>`).join(""));
   elements.csv?.addEventListener("click",()=>{
-    downloadDiveText(diveFeaturesCSV(currentVisible),"world-dive-filtered.csv","text/csv;charset=utf-8");
+    downloadDiveText(diveFeaturesCSV(currentVisible),"dykkesteder.csv","text/csv;charset=utf-8");
   });
   elements.geojson?.addEventListener("click",()=>{
     const filters={query:state.query,country:state.country,region:state.region,source:state.source,level:state.level,kind:state.kind,quality:state.quality,maxDepth:state.maxDepth,sort:state.sort,wildlife:state.wildlife,excludeWildlife:state.excludeWildlife};
     downloadDiveText(
       diveFeaturesGeoJSON(currentVisible,{source:data.metadata?.source||null,sourceDate:data.metadata?.created||null,filters}),
-      "world-dive-filtered.geojson","application/geo+json"
+      "dykkesteder.geojson","application/geo+json"
     );
   });
 
@@ -758,10 +807,14 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     if(disposed)return ()=>{};
     window.L=module.default||module;
     map=window.L.map(elements.map,{zoomControl:true,preferCanvas:true});
+    for(const [name,label] of [["in","Zoom inn"],["out","Zoom ut"]]){
+      const button=elements.map.querySelector(`.leaflet-control-zoom-${name}`);
+      if(button){button.title=label;button.setAttribute("aria-label",label)}
+    }
     window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
       maxZoom:18,attribution:'&copy; OpenStreetMap contributors'
     }).addTo(map);
-    seaChart=window.L.tileLayer(SEA_CHART_URL,{maxZoom:18,bounds:SEA_CHART_BOUNDS,attribution:'Sea chart &copy; <a href="https://www.kartverket.no/">Kartverket</a> · not for navigation'});
+    seaChart=window.L.tileLayer(SEA_CHART_URL,{maxZoom:18,bounds:SEA_CHART_BOUNDS,attribution:'Sjøkart &copy; <a href="https://www.kartverket.no/">Kartverket</a>, ikke til navigasjon'});
     if(elements.depthToggle)elements.depthToggle.disabled=false;
     dotLayer=window.L.layerGroup().addTo(map);
     layer=window.L.layerGroup().addTo(map);
@@ -781,20 +834,24 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
       sizeWatch.observe(elements.map);
     }
   }catch(error){
-    elements.note.textContent="Interactive basemap unavailable; the searchable sourced location list still works.";
-    elements.map.innerHTML=`<div class="dive-map-fallback">Map library could not load.<br><small>${esc(error?.message||error)}</small></div>`;
+    elements.note.textContent="Kartet er ikke tilgjengelig nå. Listen og søket virker fortsatt.";
+    elements.map.innerHTML=`<div class="dive-map-fallback">Kartet kunne ikke lastes.<br><small>${esc(error?.message||error)}</small></div>`;
   }
 
   // A shared link (?dive=ID) opens that site, also outside the default country.
-  const shared=siteId?features.find(feature=>String(feature.properties?.ID)===siteId||feature.properties?.Andre_ID?.includes(siteId)):null;
+  globalThis.addEventListener?.("popstate",onHistory);
+  const shared=siteId?siteById(siteId):null;
   if(shared){
     const country=diveFeatureCountry(shared);
     if(state.country!=="all"&&state.country!==country){state.country=country;if(elements.country)elements.country.value=country;refreshRegions();render()}
-    selectFeature(shared);
+    replaying=true;
+    try{selectFeature(shared)}finally{replaying=false}
   }
 
   return ()=>{
     disposed=true;
+    globalThis.removeEventListener?.("popstate",onHistory);
+    if(browser?.replaceState&&location.search.includes("dive="))browser.replaceState(null,"",siteUrl(null));
     locationRequestId++; // discard a delayed browser permission result
     locating=false;
     state.origin=null;

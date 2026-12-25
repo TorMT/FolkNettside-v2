@@ -17,7 +17,7 @@ try{
       :url.includes("api.met.no")
       ?{properties:{meta:{},timeseries:[{time:new Date(Math.floor(Date.now()/36e5)*36e5).toISOString(),data:{instant:{details:{sea_water_temperature:4.8,sea_water_speed:0.1,sea_surface_wave_height:0.2}}}}]}}
       :{features:[{attributes:{navn:"Giplingøya",verneform:"Naturreservat",restriksjoner_beskrivelse:"Ferdselsforbud (15.4-1.7)",faktaark:"https://faktaark.naturbase.no/?id=VR1"}}]}})});
-  const item=[...root.querySelectorAll("[data-dive-id]")].find(node=>!/not on the map|unverified/.test(node.textContent));
+  const item=[...root.querySelectorAll("[data-dive-id]")].find(node=>!/ikke på kartet|ikke bekreftet/.test(node.textContent));
   item.click();
   await new Promise(done=>setTimeout(done,300));
   root.querySelector(".dive-conditions button").click();
@@ -25,7 +25,7 @@ try{
   const box=root.querySelector(".dive-species");
   root.querySelector("[data-dive-save]").click();
   const extra=root.querySelector(".dive-parking").textContent+root.querySelector("[data-dive-save]").textContent+root.querySelector(".dive-conditions").textContent+root.querySelector(".dive-restrictions").textContent;
-  const ok=/4\.8 °C/.test(extra)&&/Strandvegen/.test(extra)&&/12 spaces/.test(extra)&&/High water/.test(extra)&&/Daylight today/.test(extra)&&/4\.2 m\/s from S/.test(extra)&&root.querySelectorAll("[data-near]").length>0&&/★ Saved/.test(extra)&&/Giplingøya/.test(extra)&&/15\.4-1\.7/.test(extra)&&box&&/17 species within 500 m/.test(box.textContent)&&/gråsteinbit/.test(box.textContent)&&/Show 5 more/.test(box.textContent)&&box.querySelectorAll("script").length===0;
+  const ok=/4,8 °C/.test(extra)&&/Strandvegen/.test(extra)&&/12 plasser/.test(extra)&&/Høyvann/.test(extra)&&/Dagslys i dag/.test(extra)&&/4,2 m\/s fra sør/.test(extra)&&root.querySelectorAll("[data-near]").length>0&&/★ Lagret/.test(extra)&&/Giplingøya/.test(extra)&&/15\.4-1\.7/.test(extra)&&box&&/17 arter innen 500 m/.test(box.textContent)&&/gråsteinbit/.test(box.textContent)&&/Vis 5 til/.test(box.textContent)&&box.querySelectorAll("script").length===0;
   document.body.dataset.status=ok?"pass":"fail";out.textContent=box?.textContent||"missing";
   if(new URLSearchParams(location.search).has("shot"))document.body.replaceChildren(root.querySelector("#dive-inspector"));
 }catch(error){document.body.dataset.status="fail";out.textContent=String(error?.stack||error)}

@@ -149,6 +149,17 @@ export function diveFeatureCountry(feature){
   const country=String(feature?.properties?.Land||"Norge").trim();
   return /^(norge|norway)$/i.test(country)?"Norge":COUNTRY_NAMES[country.toLowerCase()]||country||"Ukjent";
 }
+// The records use English country names; show Norwegian ones when the browser has them.
+const countryCodes=new Map();
+export function diveCountryLabels(features){
+  let names=null;
+  try{names=new Intl.DisplayNames(["nb"],{type:"region",fallback:"none"})}catch{}
+  for(const feature of features){
+    const code=String(feature?.properties?.Landkode||"").toUpperCase(),country=diveFeatureCountry(feature);
+    if(/^[A-Z]{2}$/.test(code)&&!countryCodes.has(country))countryCodes.set(country,names?.of(code)||country);
+  }
+}
+export const diveCountryLabel=country=>countryCodes.get(country)||country;
 // "Kommune, Fylke" for Norwegian sites; the source's own area otherwise.
 export function divePlaceLabel(feature){
   const p=feature?.properties||{};

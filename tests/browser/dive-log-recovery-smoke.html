@@ -47,7 +47,7 @@ try{
   assert(localStorage.getItem(key)===damaged,
     "Saving overwrote damaged original local text");
   const notices=root.querySelector("#dive-log-message");
-  assert(notices.textContent.includes("blocked"),
+  assert(notices.textContent.includes("stoppet"),
     "The user did not receive a reason for blocked writes");
 
   let accept=false,confirmCount=0;

@@ -79,14 +79,14 @@ try{
   // the whole-country view is over the pin budget, so no DOM pins pile up.
   assert(dots.length===norway.length,`Norway: ${dots.length} dots for ${norway.length} mapped sites`);
   assert(pins.size<=300,"Norway overview exceeded the DOM pin budget: "+pins.size);
-  assert(note().includes(`${norway.length} mapped sites shown as dots`),"Norway note wrong: "+note());
+  assert(note().includes(`${norway.length} steder vises som prikker`),"Norway note wrong: "+note());
 
   // All countries: every mapped site is on the map as a dot.
   const country=document.querySelector("#dive-country");
   country.value="all";country.dispatchEvent(new Event("change",{bubbles:true}));
   assert(dots.length===mapped.length,`world: ${dots.length} dots for ${mapped.length} mapped sites`);
   assert(pins.size<=300,"world view exceeded the DOM pin budget: "+pins.size);
-  assert(note().includes(`${mapped.length} mapped sites shown as dots`),"world note wrong: "+note());
+  assert(note().includes(`${mapped.length} steder vises som prikker`),"world note wrong: "+note());
 
   // Zooming in to Trondheimsfjorden swaps in full markers for that view only.
   map.setView([63.45,10.4]);
