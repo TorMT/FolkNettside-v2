@@ -2,7 +2,7 @@
  * Editable structural-section CSV helpers. Human-authored comments, unrelated
  * data rows and newline convention are never rewritten by sketch operations.
  */
-import {parseStructuralMembers} from "../structure/girder-section-properties.js?v=6be5bd5b22d4d535a3cc1e168579ae5d112dfe3d";
+import {parseStructuralMembers} from "../structure/girder-section-properties.js?v=610ecc09c28a93ec9e43b1733959c0bf413e91c8";
 const finite=Number.isFinite;
 const num=v=>{
   if(!finite(v))throw Error("Cross-section coordinates and properties must be finite");
