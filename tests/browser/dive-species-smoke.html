@@ -17,7 +17,7 @@ try{
       :url.includes("api.met.no")
       ?{properties:{meta:{},timeseries:[{time:new Date(Math.floor(Date.now()/36e5)*36e5).toISOString(),data:{instant:{details:{sea_water_temperature:4.8,sea_water_speed:0.1,sea_surface_wave_height:0.2}}}}]}}
       :{features:[{attributes:{navn:"Giplingøya",verneform:"Naturreservat",restriksjoner_beskrivelse:"Ferdselsforbud (15.4-1.7)",faktaark:"https://faktaark.naturbase.no/?id=VR1"}}]}})});
-  const item=[...root.querySelectorAll("[data-dive-id]")].find(node=>!/no usable|unverified/.test(node.textContent));
+  const item=[...root.querySelectorAll("[data-dive-id]")].find(node=>!/not on the map|unverified/.test(node.textContent));
   item.click();
   await new Promise(done=>setTimeout(done,300));
   root.querySelector(".dive-conditions button").click();

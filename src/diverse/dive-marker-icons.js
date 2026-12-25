@@ -20,7 +20,7 @@ export function diveMarkerHTML(feature){
 }
 export function diveMapLegendHTML(){
   return `<div class="dive-map-legend" aria-label="Map marker types">
-    <span>${diveMarkerHTML({properties:{Navn:"Naturdykk",Kategori:"Natur"}})} Naturdykk</span>
-    <span>${diveMarkerHTML({properties:{Navn:"Vrakdykk",Kategori:"Vrak"}})} Vrak</span>
+    <span>${diveMarkerHTML({properties:{Navn:"Naturdykk",Kategori:"Natur"}})} Nature dive</span>
+    <span>${diveMarkerHTML({properties:{Navn:"Vrakdykk",Kategori:"Vrak"}})} Wreck</span>
   </div>`;
 }

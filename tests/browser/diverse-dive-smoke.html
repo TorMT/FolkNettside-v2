@@ -125,7 +125,7 @@ try{
   assert(details.includes("Unverified source coordinate")&&
     details.includes("ikke bruk koordinatet"),
     "Unverified source caveat is not disclosed in the inspector");
-  assert(document.querySelector("#dive-stats").textContent.includes("unverified pins withheld"),
+  assert(document.querySelector("#dive-stats-more").textContent.includes("unverified pins withheld"),
     "Map does not report withheld point count");
   query.value="";query.dispatchEvent(new Event("input",{bubbles:true}));
   document.querySelector("#dive-kind").value="wreck";
@@ -147,7 +147,7 @@ try{
   assert(locationButton.getAttribute("aria-pressed")==="true","Location enabled state missing");
   assert(locationButton.textContent.includes("Clear"),"Location cannot be cleared");
   assert(locationStatus.textContent.includes("±250 m"),"Accuracy not disclosed");
-  assert(document.querySelector("#dive-stats").textContent.includes("distance enabled"),
+  assert(/\d km/.test(document.querySelector(".dive-list-item small").textContent),
     "Distance not displayed after permission");
   // Revert filters from earlier test to compare all locations' nearest order.
   document.querySelector("#dive-kind").value="all";
@@ -160,7 +160,7 @@ try{
   locationButton.click();
   assert(sort.value==="name"&&locationButton.getAttribute("aria-pressed")==="false",
     "Clearing position must reset nearest sort and pressed state");
-  assert(!document.querySelector("#dive-stats").textContent.includes("distance enabled"),
+  assert(!/\d km/.test(document.querySelector(".dive-list-item small").textContent),
     "Location was retained after Clear");
   assert(geoCalls===1,"Clearing the location unexpectedly re-requested it");
 
