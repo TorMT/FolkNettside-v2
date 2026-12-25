@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {diveConditionsUrl,diveRestrictionUrl,fetchDiveConditions,fetchDiveRestrictions,parseDiveConditions} from "../src/diverse/dive-conditions.js";
+import {parseDiveWind,fetchDiveWind,diveConditionsUrl,diveRestrictionUrl,fetchDiveConditions,fetchDiveRestrictions,parseDiveConditions} from "../src/diverse/dive-conditions.js";
 import {diveFeatureWildlife,normalizeWildlife} from "../src/diverse/dive-core.js";
 
 const site=(lat=63.451631,lon=10.200398,Land="Norge")=>({geometry:{type:"Point",coordinates:[lon,lat]},properties:{Land,Lat:lat,Lon:lon}});
@@ -37,4 +37,15 @@ test("wildlife names are merged and stray remarks dropped",()=>{
   for(const junk of ["bygget 1925","Frakteskip","rød","ved mistet ruse","fisk"])assert.equal(normalizeWildlife(junk),null,junk);
   assert.equal(normalizeWildlife("rød solstjerne"),"rød solstjerne");
   assert.deepEqual(diveFeatureWildlife({properties:{Observert_dyreliv:"krabbe; krabber; torsk"}}),["krabbe","torsk"]);
+});
+
+test("wind names the side it comes from and the strongest hour within a day",()=>{
+  const now=Date.parse("2026-12-25T17:30:00Z"),step=(time,wind_speed,wind_from_direction)=>({time,data:{instant:{details:{wind_speed,wind_from_direction}}}});
+  const wind=parseDiveWind({properties:{timeseries:[step("2026-12-25T17:00:00Z",4.2,191),step("2026-12-25T20:00:00Z",5.2,340),step("2026-12-27T20:00:00Z",20,90)]}},now);
+  assert.equal(wind.now.from,"S");assert.deepEqual([wind.strongest.speed,wind.strongest.from],[5.2,"N"]);
+  assert.equal(parseDiveWind({}),null);
+});
+test("a failed wind lookup is an error, not calm weather",async()=>{
+  const site={geometry:{type:"Point",coordinates:[10.2,63.45]},properties:{Land:"Norge"}};
+  await assert.rejects(fetchDiveWind(site,async url=>{assert.match(url,/locationforecast\/2\.0\/compact\?lat=63\.45&lon=10\.2$/);return {ok:false,status:503}}),/503/);
 });
