@@ -1,5 +1,5 @@
-import {getJSZip} from "../../vendor/jszip.js?v=b46fab6d837ddbc90093198d39ac56d5655ea650";
-import {createModelDocument} from "../model-document.js?v=b46fab6d837ddbc90093198d39ac56d5655ea650";
+import {getJSZip} from "../../vendor/jszip.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
+import {createModelDocument} from "../model-document.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
 
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 

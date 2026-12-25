@@ -1,14 +1,14 @@
-import {fetchDiveBathymetry} from "./dive-bathymetry.js?v=b46fab6d837ddbc90093198d39ac56d5655ea650";
-import {loadDiveCatalog} from "./dive-catalog.js?v=b46fab6d837ddbc90093198d39ac56d5655ea650";
-import {mountDiveLog} from "./dive-log.js?v=b46fab6d837ddbc90093198d39ac56d5655ea650";
-import {diveCoordinateAssessment,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureWildlife,diveNeighbours,divePlaceLabel,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js?v=b46fab6d837ddbc90093198d39ac56d5655ea650";
-import {diveFeaturesCSV,diveFeaturesGeoJSON,downloadDiveText} from "./dive-export.js?v=b46fab6d837ddbc90093198d39ac56d5655ea650";
-import {addDiveSpot,readDiveSpots,removeDiveSpot} from "./dive-own-spots.js?v=b46fab6d837ddbc90093198d39ac56d5655ea650";
-import {divePhotoSearchLinks,fetchDivePhotos} from "./dive-photos.js?v=b46fab6d837ddbc90093198d39ac56d5655ea650";
-import {fetchDiveSpecies} from "./dive-species.js?v=b46fab6d837ddbc90093198d39ac56d5655ea650";
-import {RESTRICTION_DISTANCE_M,diveConditionsUrl,diveRestrictionUrl,fetchDiveConditions,fetchDiveRestrictions,fetchDiveWind} from "./dive-conditions.js?v=b46fab6d837ddbc90093198d39ac56d5655ea650";
-import {PARKING_RADIUS_M,directionsUrl,diveDaylight,diveParkingRequests,diveShareUrl,diveTideUrl,fetchDiveParking,fetchDiveTide,parkingSearchUrl,readDiveFavourites,toggleDiveFavourite} from "./dive-logistics.js?v=b46fab6d837ddbc90093198d39ac56d5655ea650";
-import {diveMapLegendHTML,diveMarkerClass,diveMarkerHTML} from "./dive-marker-icons.js?v=b46fab6d837ddbc90093198d39ac56d5655ea650";
+import {fetchDiveBathymetry} from "./dive-bathymetry.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
+import {loadDiveCatalog} from "./dive-catalog.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
+import {mountDiveLog} from "./dive-log.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
+import {diveCoordinateAssessment,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureWildlife,diveNeighbours,divePlaceLabel,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
+import {diveFeaturesCSV,diveFeaturesGeoJSON,downloadDiveText} from "./dive-export.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
+import {addDiveSpot,readDiveSpots,removeDiveSpot} from "./dive-own-spots.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
+import {divePhotoSearchLinks,fetchDivePhotos} from "./dive-photos.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
+import {fetchDiveSpecies} from "./dive-species.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
+import {RESTRICTION_DISTANCE_M,diveConditionsUrl,diveRestrictionUrl,fetchDiveConditions,fetchDiveRestrictions,fetchDiveWind} from "./dive-conditions.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
+import {PARKING_RADIUS_M,directionsUrl,diveDaylight,diveParkingRequests,diveShareUrl,diveTideUrl,fetchDiveParking,fetchDiveTide,parkingSearchUrl,readDiveFavourites,toggleDiveFavourite} from "./dive-logistics.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
+import {diveMapLegendHTML,diveMarkerClass,diveMarkerHTML} from "./dive-marker-icons.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
 
 function esc(value){
   return String(value??"").replace(/[&<>"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[char]));
@@ -316,19 +316,21 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
         .catch(()=>{if(!disposed)box.textContent="Could not check access bans right now. Look the area up in Naturbase before you go."});
     }
     if(diveConditionsUrl(feature)){
+      const inland=Boolean(feature.properties?.Innland_km);
       const section=document.createElement("section");
       section.className="dive-photos dive-conditions";
-      section.innerHTML='<strong>Sea conditions</strong><div role="status"><button class="btn" type="button">Show sea, wind, tide and daylight</button></div>';
+      section.innerHTML='<strong>Sea conditions</strong><div role="status"><button class="btn" type="button">Show weather and sea</button></div>';
+      if(inland)section.querySelector("button").textContent="Show wind and daylight";
       elements.inspector.querySelector(".dive-species")?.before(section);
       const box=section.lastElementChild;
       box.querySelector("button").addEventListener("click",()=>{
         box.textContent="Asking MET Norway and Kartverket…";
         const part=(promise,html,failed)=>promise.then(html).catch(()=>`<p>${failed}</p>`);
         Promise.all([
-          part(fetchDiveConditions(feature,conditionsFetch),conditionsHTML,"The sea forecast is unavailable right now."),
+          inland?"":part(fetchDiveConditions(feature,conditionsFetch),conditionsHTML,"The sea forecast is unavailable right now."),
           part(fetchDiveWind(feature,conditionsFetch),windHTML,"The wind forecast is unavailable right now."),
           diveTideUrl(feature)?part(fetchDiveTide(feature,conditionsFetch),tideHTML,"The tide table is unavailable right now."):""
-        ]).then(([sea,wind,tide])=>{if(!disposed)box.innerHTML=(diveTideUrl(feature)?daylightHTML(diveFeaturePoint(feature)):"")+wind+sea+tide});
+        ]).then(([sea,wind,tide])=>{if(!disposed)box.innerHTML=(diveFeatureCountry(feature)==="Norge"?daylightHTML(diveFeaturePoint(feature)):"")+wind+sea+tide+(inland?`<p>${feature.properties.Innland_km} km from the sea: no tide or sea forecast here. Wind: MET Norway (CC BY 4.0).</p>`:"")});
       });
     }
     const estimate=elements.inspector.querySelector("[data-dive-depth-estimate]");

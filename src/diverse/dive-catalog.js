@@ -1,4 +1,4 @@
-import {diveDistanceKm,diveFeatureCountry,diveFeaturePoint,diveOriginalId} from "./dive-core.js?v=b46fab6d837ddbc90093198d39ac56d5655ea650";
+import {diveDistanceKm,diveFeatureCountry,diveFeaturePoint,diveOriginalId} from "./dive-core.js?v=a26719cdc7ff37aa14b345a774b85811013b189e";
 
 export const DIVE_CATALOG_FILES=[
   "./data/diving/norway-additions.geojson",
