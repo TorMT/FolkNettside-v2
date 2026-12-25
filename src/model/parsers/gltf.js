@@ -1,5 +1,5 @@
-import {createModelDocument} from "../model-document.js?v=b4f76d9fd6daa2f5c6fcca650639ca3e0e888293";
-import {getGLTFRuntime} from "../three-runtime.js?v=b4f76d9fd6daa2f5c6fcca650639ca3e0e888293";
+import {createModelDocument} from "../model-document.js?v=b46fab6d837ddbc90093198d39ac56d5655ea650";
+import {getGLTFRuntime} from "../three-runtime.js?v=b46fab6d837ddbc90093198d39ac56d5655ea650";
 
 function identity(){
   return [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];

@@ -176,6 +176,14 @@ export function diveFeatureEntry(feature){
   const p=feature?.properties||{},hay=` ${String(p.Adkomst??"").replace(/parkering:.*/i,"")} ${p.Kategori??""} `.toLowerCase();
   return {shore:/landdykk|fra land|\bland\b|\bbil\b|strand|\bkai\b|brygge|shore|beach/.test(hay),boat:/(?<![a-zæøå])båt(?!hav|ramp)|\bboat\b/.test(hay)};
 }
+// The closest other mapped sites, for a second dive or a plan B.
+export function diveNeighbours(feature,features,{maxKm=10,limit=5}={}){
+  const origin=diveFeaturePoint(feature);
+  if(!origin)return [];
+  return features.filter(other=>other!==feature&&other.properties?.ID!==feature.properties?.ID)
+    .map(other=>({feature:other,km:diveDistanceKm(origin,diveFeaturePoint(other))}))
+    .filter(item=>item.km!==null&&item.km<=maxKm).sort((a,b)=>a.km-b.km).slice(0,limit);
+}
 export function filterDiveFeatures(features,{query="",level="all",kind="all",quality="all",maxDepth="",wildlife="all",excludeWildlife=false,country="all",region="all",source="all",entry="all",savedOnly=false,saved=null}={}){
   const q=text(query).trim();
   const depthLimit=maxDepth===""?null:Number(maxDepth);

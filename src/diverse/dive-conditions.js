@@ -1,4 +1,4 @@
-import {diveFeatureCountry,diveFeaturePoint} from "./dive-core.js?v=b4f76d9fd6daa2f5c6fcca650639ca3e0e888293";
+import {diveFeatureCountry,diveFeaturePoint} from "./dive-core.js?v=b46fab6d837ddbc90093198d39ac56d5655ea650";
 
 // Sea forecast from MET Norway (CC BY 4.0). Asked for one site at a time, on a
 // tap, with at most four decimals, as their terms ask of small web pages.
@@ -32,6 +32,22 @@ export async function fetchDiveConditions(feature,fetchImpl=fetch,now=Date.now()
   if(response.status===422)return null;
   if(!response.ok)throw new Error(`MET HTTP ${response.status}`);
   return parseDiveConditions(await response.json(),now);
+}
+
+// Wind from the same service. Direction is where the wind comes from.
+export function parseDiveWind(data,now=Date.now()){
+  const rows=(data?.properties?.timeseries||[]).map(item=>({time:Date.parse(item?.time),speed:item?.data?.instant?.details?.wind_speed,from:item?.data?.instant?.details?.wind_from_direction}))
+    .filter(row=>row.time>=now-36e5&&row.time<=now+24*36e5&&Number.isFinite(row.speed)&&Number.isFinite(row.from));
+  if(!rows.length)return null;
+  const side=row=>({speed:row.speed,time:row.time,from:["N","NE","E","SE","S","SW","W","NW"][Math.round(row.from/45)%8]});
+  return {now:side(rows[0]),strongest:side(rows.reduce((top,row)=>row.speed>top.speed?row:top))};
+}
+export async function fetchDiveWind(feature,fetchImpl=fetch,now=Date.now()){
+  const url=diveConditionsUrl(feature)?.replace("oceanforecast/2.0/complete","locationforecast/2.0/compact");
+  if(!url)return null;
+  const response=await fetchImpl(url,{cache:"default"});
+  if(!response.ok)throw new Error(`MET HTTP ${response.status}`);
+  return parseDiveWind(await response.json(),now);
 }
 
 // Access bans in nature reserves, from Miljødirektoratet (NLOD 2.0).
