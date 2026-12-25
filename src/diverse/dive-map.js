@@ -394,7 +394,7 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
       const section=document.createElement("section");
       section.className="dive-photos dive-neighbours";
       section.innerHTML=`<h3>Other sites nearby</h3><ul class="dive-species-list">${near.map(({feature:other,km})=>
-        `<li><button type="button" data-near="${esc(other.properties.ID)}">${esc(other.properties.Navn)}</button><span>${km<1?`${Math.round(km*1000)} m`:`${km.toFixed(1)} km`} · ${esc(diveFeatureLevel(other))}</span></li>`).join("")}</ul>`;
+        `<li><button type="button" data-near="${esc(other.properties.ID)}">${esc(other.properties.Navn)}</button><span>${km<1?`${Math.round(km*1000)} m`:`${km.toFixed(1)} km`}${diveFeatureLevel(other)==="UNKNOWN"?"":`, ${esc((LEVEL_NAMES[diveFeatureLevel(other)]||"").toLowerCase())}`}</span></li>`).join("")}</ul>`;
       section.addEventListener("click",event=>{
         const id=event.target.closest?.("[data-near]")?.dataset.near,other=near.find(item=>String(item.feature.properties.ID)===id);
         if(other)selectFeature(other.feature);
