@@ -1,11 +1,12 @@
-import {fetchDiveBathymetry} from "./dive-bathymetry.js?v=91d610b1bfa04f19c53fde1478bc762db0e367de";
-import {loadDiveCatalog} from "./dive-catalog.js?v=91d610b1bfa04f19c53fde1478bc762db0e367de";
-import {mountDiveLog} from "./dive-log.js?v=91d610b1bfa04f19c53fde1478bc762db0e367de";
-import {diveCoordinateAssessment,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureWildlife,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js?v=91d610b1bfa04f19c53fde1478bc762db0e367de";
-import {diveFeaturesCSV,diveFeaturesGeoJSON,downloadDiveText} from "./dive-export.js?v=91d610b1bfa04f19c53fde1478bc762db0e367de";
-import {addDiveSpot,readDiveSpots,removeDiveSpot} from "./dive-own-spots.js?v=91d610b1bfa04f19c53fde1478bc762db0e367de";
-import {divePhotoSearchLinks,fetchDivePhotos} from "./dive-photos.js?v=91d610b1bfa04f19c53fde1478bc762db0e367de";
-import {diveMapLegendHTML,diveMarkerClass,diveMarkerHTML} from "./dive-marker-icons.js?v=91d610b1bfa04f19c53fde1478bc762db0e367de";
+import {fetchDiveBathymetry} from "./dive-bathymetry.js?v=6be5bd5b22d4d535a3cc1e168579ae5d112dfe3d";
+import {loadDiveCatalog} from "./dive-catalog.js?v=6be5bd5b22d4d535a3cc1e168579ae5d112dfe3d";
+import {mountDiveLog} from "./dive-log.js?v=6be5bd5b22d4d535a3cc1e168579ae5d112dfe3d";
+import {diveCoordinateAssessment,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureWildlife,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js?v=6be5bd5b22d4d535a3cc1e168579ae5d112dfe3d";
+import {diveFeaturesCSV,diveFeaturesGeoJSON,downloadDiveText} from "./dive-export.js?v=6be5bd5b22d4d535a3cc1e168579ae5d112dfe3d";
+import {addDiveSpot,readDiveSpots,removeDiveSpot} from "./dive-own-spots.js?v=6be5bd5b22d4d535a3cc1e168579ae5d112dfe3d";
+import {divePhotoSearchLinks,fetchDivePhotos} from "./dive-photos.js?v=6be5bd5b22d4d535a3cc1e168579ae5d112dfe3d";
+import {fetchDiveSpecies} from "./dive-species.js?v=6be5bd5b22d4d535a3cc1e168579ae5d112dfe3d";
+import {diveMapLegendHTML,diveMarkerClass,diveMarkerHTML} from "./dive-marker-icons.js?v=6be5bd5b22d4d535a3cc1e168579ae5d112dfe3d";
 
 function esc(value){
   return String(value??"").replace(/[&<>"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[char]));
@@ -61,6 +62,17 @@ function photoGalleryHTML(photos){
     <p>Wikimedia Commons. Nearby photos show the area${wide?" within 10 km":""}, not necessarily the dive site; name matches can be another ship.</p>`;
 }
 
+function speciesHTML({species,radius,partial}){
+  const caveat="Records from GBIF, including Norwegian Artsobservasjoner, since 1980. They can be caught, washed ashore or misplaced, so a record is not a promise of a sighting.";
+  if(!species.length)return `<p>No marine species recorded within ${radius} m of the map pin. That usually means nobody has reported any.</p>`;
+  const row=item=>`<li><a href="https://www.gbif.org/species/${esc(item.key)}" target="_blank" rel="noopener noreferrer">${item.norwegian?`${esc(item.norwegian)} <i>${esc(item.name)}</i>`:`<i>${esc(item.name)}</i>`}</a><span>${item.count}×${item.lastYear?` · last ${item.lastYear}`:""}</span></li>`;
+  const top=species.slice(0,12),rest=species.slice(12);
+  return `<p>${species.length} species within ${radius} m of the map pin${partial?" (from a sample of the records)":""}.</p>
+    <ul class="dive-species-list">${top.map(row).join("")}</ul>
+    ${rest.length?`<details><summary>Show ${rest.length} more</summary><ul class="dive-species-list">${rest.map(row).join("")}</ul></details>`:""}
+    <p>${caveat}</p>`;
+}
+
 // Kartverket's nautical raster chart (soundings and depth contours), Norway only.
 const SEA_CHART_URL="https://cache.kartverket.no/v1/wmts/1.0.0/sjokartraster/default/webmercator/{z}/{y}/{x}.png";
 const SEA_CHART_BOUNDS=[[57.6,3.7],[71.6,32]];
@@ -100,7 +112,7 @@ export function diveMapHTML(){
   </main>`;
 }
 
-export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.geojson",onBack=()=>{},leaflet=null,geolocation=globalThis.navigator?.geolocation,storage=null,photoFetch=(...args)=>fetch(...args)}={}){
+export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.geojson",onBack=()=>{},leaflet=null,geolocation=globalThis.navigator?.geolocation,storage=null,photoFetch=(...args)=>fetch(...args),speciesFetch=(...args)=>fetch(...args)}={}){
   let disposed=false;
   let map=null;
   let layer=null;
@@ -169,6 +181,15 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     const photoBox=gallery.lastElementChild;
     fetchDivePhotos(feature,photoFetch).then(photos=>{if(!disposed)photoBox.innerHTML=photoGalleryHTML(photos)})
       .catch(()=>{if(!disposed)photoBox.textContent="Photos are unavailable right now. Try the Google links above."});
+    if(diveFeaturePoint(feature)){
+      const section=document.createElement("section");
+      section.className="dive-photos dive-species";
+      section.innerHTML='<strong>Species recorded nearby</strong><div role="status">Looking for species records…</div>';
+      gallery.before(section);
+      const speciesBox=section.lastElementChild;
+      fetchDiveSpecies(feature,speciesFetch).then(result=>{if(!disposed)speciesBox.innerHTML=speciesHTML(result)})
+        .catch(()=>{if(!disposed)speciesBox.textContent="Species records are unavailable right now."});
+    }
     const estimate=elements.inspector.querySelector("[data-dive-depth-estimate]");
     estimate?.addEventListener("click",async()=>{
       const result=elements.inspector.querySelector("[data-dive-depth-result]");
