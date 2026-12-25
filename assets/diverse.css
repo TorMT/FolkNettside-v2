@@ -108,7 +108,7 @@
 #dive-log-root{padding:15px 18px}
 #dive-log-root>p{font-size:12px;line-height:1.6;color:var(--ink-2)}
 #dive-log-root .medisin-form{max-width:100%}
-#dive-log-root .medisin-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
+#dive-log-root .medisin-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr));gap:10px}
 #dive-log-root .medisin-history{max-height:340px;overflow:auto;margin:15px 0}
 #dive-log-root .medisin-sync-panel,
 #brew-local-inventory .medisin-sync-panel{margin:14px 0 0;max-width:none;flex-wrap:wrap;align-items:flex-start}
@@ -261,6 +261,15 @@
 .dive-photo-grid figure{margin:0;min-width:0}.dive-photo-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:var(--surface-sunk)}
 .dive-photo-grid figcaption{margin-top:3px;font-size:12px;line-height:1.35;color:var(--ink-2);overflow-wrap:anywhere}
 .dive-emergency a{font-weight:700}
+.dive-position{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;user-select:all}.dive-emergency small,.dive-correct{color:var(--ink-2);font-size:13px}
+.dive-detail .dive-dived{margin-top:6px;color:var(--ink);font-size:14px;font-weight:600}
+.dive-photos .dive-window{padding:10px 12px;border-left:4px solid var(--chart-line);background:var(--surface-sunk);color:var(--ink);font-size:14px}
+.dive-hours summary{padding:8px 0;cursor:pointer;font-weight:600}
+.dive-hours table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.dive-hours :is(th,td){padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;font-weight:400}.dive-hours :is(th,td):first-child{text-align:left;white-space:nowrap}
+.dive-hours thead th{color:var(--ink-2);font-size:12.5px}.dive-hours thead small{font-size:11.5px}.dive-hours .is-dark{background:var(--surface-sunk);color:var(--ink-2)}
+.dive-log-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px 16px;margin:18px 0 0}.dive-log-stats[hidden]{display:none}
+.dive-log-stats dt{color:var(--ink-2);font-size:13px}.dive-log-stats dd{margin:0;font-size:18px;font-weight:650;font-variant-numeric:tabular-nums}
 .dive-source-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:13.5px}
 
 .dive-map-panel{grid-area:1/2/-1/-1;position:relative;isolation:isolate;min-width:0;background:#b9dcee}
@@ -290,7 +299,7 @@
   .dive-app[data-view="detail"],.dive-app[data-view="log"]{grid-template-columns:360px 420px minmax(0,1fr)}
   .dive-app:is([data-view="detail"],[data-view="log"]) .dive-map-panel{grid-column:3}
   .dive-side,.dive-log-panel{grid-column:2}
-  .dive-side .dive-back{font-size:0;gap:0}.dive-side .dive-back::after{content:"Lukk";font-size:14px}
+  .dive-side .dive-back{font-size:0;gap:0}.dive-side .dive-back::after{content:"Close";font-size:14px}.dive-side .dive-back:lang(no)::after{content:"Lukk"}
 }
 @media(min-width:761px) and (max-width:940px){.dive-app{grid-template-columns:320px minmax(0,1fr)}.dive-map-legend{top:auto;bottom:34px}}
 
