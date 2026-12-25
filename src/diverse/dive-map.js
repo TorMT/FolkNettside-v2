@@ -6,6 +6,7 @@ import {diveFeaturesCSV,diveFeaturesGeoJSON,downloadDiveText} from "./dive-expor
 import {addDiveSpot,readDiveSpots,removeDiveSpot} from "./dive-own-spots.js";
 import {divePhotoSearchLinks,fetchDivePhotos} from "./dive-photos.js";
 import {fetchDiveSpecies} from "./dive-species.js";
+import {RESTRICTION_DISTANCE_M,diveConditionsUrl,diveRestrictionUrl,fetchDiveConditions,fetchDiveRestrictions} from "./dive-conditions.js";
 import {diveMapLegendHTML,diveMarkerClass,diveMarkerHTML} from "./dive-marker-icons.js";
 
 function esc(value){
@@ -62,6 +63,18 @@ function photoGalleryHTML(photos){
     <p>Wikimedia Commons. Nearby photos show the area${wide?" within 10 km":""}, not necessarily the dive site; name matches can be another ship.</p>`;
 }
 
+function conditionsHTML(data){
+  if(!data)return "<p>MET Norway has no sea forecast for this point.</p>";
+  const row=(label,item,unit)=>item?`<li><span>${label}</span><strong>${item.now??"–"} ${unit}</strong><span>next 24 h: ${item.min}–${item.max} ${unit}</span></li>`:"";
+  return `<ul class="dive-conditions-list">${row("Surface temperature",data.temperature,"°C")}${row("Current",data.current,"m/s")}${row("Waves",data.waves,"m")}</ul>
+    <p>Model forecast from <a href="https://www.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) for the nearest sea point. It does not resolve narrow straits, harbours or local tidal currents. Never use it to judge a tidal dive such as Saltstraumen.</p>`;
+}
+function restrictionsHTML(list){
+  if(!list.length)return `<p>No access ban registered within ${RESTRICTION_DISTANCE_M} m of the map pin. Other local rules and signs still apply.</p>`;
+  return `<ul class="dive-restriction-list">${list.map(item=>`<li><strong>${esc(item.name)}</strong> ${esc(item.type)}<br>${esc(item.rule)}${item.link?` <a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">Fact sheet</a>`:""}</li>`).join("")}</ul>
+    <p>Within ${RESTRICTION_DISTANCE_M} m of the map pin. Dates are day.month. Some bans cover land only; read the fact sheet before you go. Source: Miljødirektoratet (NLOD 2.0).</p>`;
+}
+
 function speciesHTML({species,radius,partial}){
   const caveat="Records from GBIF, including Norwegian Artsobservasjoner, since 1980. They can be caught, washed ashore or misplaced, so a record is not a promise of a sighting.";
   if(!species.length)return `<p>No marine species recorded within ${radius} m of the map pin. That usually means nobody has reported any.</p>`;
@@ -112,7 +125,7 @@ export function diveMapHTML(){
   </main>`;
 }
 
-export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.geojson",onBack=()=>{},leaflet=null,geolocation=globalThis.navigator?.geolocation,storage=null,photoFetch=(...args)=>fetch(...args),speciesFetch=(...args)=>fetch(...args)}={}){
+export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.geojson",onBack=()=>{},leaflet=null,geolocation=globalThis.navigator?.geolocation,storage=null,photoFetch=(...args)=>fetch(...args),speciesFetch=(...args)=>fetch(...args),conditionsFetch=(...args)=>fetch(...args)}={}){
   let disposed=false;
   let map=null;
   let layer=null;
@@ -189,6 +202,27 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
       const speciesBox=section.lastElementChild;
       fetchDiveSpecies(feature,speciesFetch).then(result=>{if(!disposed)speciesBox.innerHTML=speciesHTML(result)})
         .catch(()=>{if(!disposed)speciesBox.textContent="Species records are unavailable right now."});
+    }
+    if(diveRestrictionUrl(feature)){
+      const section=document.createElement("section");
+      section.className="dive-photos dive-restrictions";
+      section.innerHTML='<strong>Access bans in nature reserves</strong><div role="status">Checking…</div>';
+      elements.inspector.querySelector(".dive-species")?.before(section);
+      const box=section.lastElementChild;
+      fetchDiveRestrictions(feature,conditionsFetch).then(list=>{if(!disposed){box.innerHTML=restrictionsHTML(list);section.classList.toggle("has-ban",list.length>0)}})
+        .catch(()=>{if(!disposed)box.textContent="Could not check access bans right now. Look the area up in Naturbase before you go."});
+    }
+    if(diveConditionsUrl(feature)){
+      const section=document.createElement("section");
+      section.className="dive-photos dive-conditions";
+      section.innerHTML='<strong>Sea conditions</strong><div role="status"><button class="btn" type="button">Show temperature, current and waves</button></div>';
+      elements.inspector.querySelector(".dive-species")?.before(section);
+      const box=section.lastElementChild;
+      box.querySelector("button").addEventListener("click",()=>{
+        box.textContent="Asking MET Norway…";
+        fetchDiveConditions(feature,conditionsFetch).then(data=>{if(!disposed)box.innerHTML=conditionsHTML(data)})
+          .catch(()=>{if(!disposed)box.textContent="The sea forecast is unavailable right now."});
+      });
     }
     const estimate=elements.inspector.querySelector("[data-dive-depth-estimate]");
     estimate?.addEventListener("click",async()=>{

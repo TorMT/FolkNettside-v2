@@ -1,0 +1,57 @@
+import {diveFeatureCountry,diveFeaturePoint} from "./dive-core.js";
+
+// Sea forecast from MET Norway (CC BY 4.0). Asked for one site at a time, on a
+// tap, with at most four decimals, as their terms ask of small web pages.
+export function diveConditionsUrl(feature){
+  const pt=diveFeaturePoint(feature);
+  if(!pt||pt.lat<50||pt.lat>82||pt.lon< -15||pt.lon>40)return null;
+  const cut=value=>Math.trunc(value*1e4)/1e4;
+  return `https://api.met.no/weatherapi/oceanforecast/2.0/complete?lat=${cut(pt.lat)}&lon=${cut(pt.lon)}`;
+}
+const range=(rows,key)=>{
+  const values=rows.map(row=>row[key]).filter(value=>typeof value==="number"&&Number.isFinite(value));
+  return values.length?{now:typeof rows[0][key]==="number"?rows[0][key]:null,min:Math.min(...values),max:Math.max(...values)}:null;
+};
+export function parseDiveConditions(data,now=Date.now()){
+  // Only 24 hours: later steps can come from a coarser model with other values.
+  const rows=(data?.properties?.timeseries||[])
+    .map(item=>({time:Date.parse(item?.time),...item?.data?.instant?.details}))
+    .filter(row=>Number.isFinite(row.time)&&row.time>=now-36e5&&row.time<=now+24*36e5);
+  if(!rows.length)return null;
+  const result={
+    temperature:range(rows,"sea_water_temperature"),current:range(rows,"sea_water_speed"),
+    waves:range(rows,"sea_surface_wave_height"),updated:data.properties.meta?.updated_at||null
+  };
+  return result.temperature||result.current||result.waves?result:null;
+}
+export async function fetchDiveConditions(feature,fetchImpl=fetch,now=Date.now()){
+  const url=diveConditionsUrl(feature);
+  if(!url)return null;
+  const response=await fetchImpl(url,{cache:"default"});
+  // MET answers 422 for points outside the sea model, for example lakes.
+  if(response.status===422)return null;
+  if(!response.ok)throw new Error(`MET HTTP ${response.status}`);
+  return parseDiveConditions(await response.json(),now);
+}
+
+// Access bans in nature reserves, from Miljødirektoratet (NLOD 2.0).
+export const RESTRICTION_DISTANCE_M=100;
+export function diveRestrictionUrl(feature){
+  const pt=diveFeaturePoint(feature);
+  if(!pt||diveFeatureCountry(feature)!=="Norge")return null;
+  return `https://kart3.miljodirektoratet.no/arcgis/rest/services/vern_restriksjonsomraader/MapServer/0/query?${new URLSearchParams({
+    geometry:`${pt.lon},${pt.lat}`,geometryType:"esriGeometryPoint",inSR:"4326",distance:String(RESTRICTION_DISTANCE_M),units:"esriSRUnit_Meter",
+    spatialRel:"esriSpatialRelIntersects",outFields:"navn,verneform,restriksjoner_beskrivelse,faktaark",returnGeometry:"false",f:"json"})}`;
+}
+const factSheet=value=>{try{const url=new URL(value);return url.protocol==="https:"&&url.hostname==="faktaark.naturbase.no"?url.href:null}catch{return null}};
+export async function fetchDiveRestrictions(feature,fetchImpl=fetch){
+  const url=diveRestrictionUrl(feature);
+  if(!url)return [];
+  const response=await fetchImpl(url,{cache:"default"});
+  if(!response.ok)throw new Error(`Miljødirektoratet HTTP ${response.status}`);
+  const data=await response.json();
+  // ArcGIS reports errors with HTTP 200, so an error must not look like "none".
+  if(data?.error||!Array.isArray(data?.features))throw new Error("Miljødirektoratet lookup failed");
+  return data.features.map(({attributes:a={}})=>({name:String(a.navn||"Uten navn"),type:String(a.verneform||""),
+    rule:String(a.restriksjoner_beskrivelse||"Ferdselsforbud"),link:factSheet(a.faktaark)}));
+}

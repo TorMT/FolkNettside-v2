@@ -30,12 +30,32 @@ export function diveFeatureQuality(feature){
   return "UNKNOWN";
 }
 
+// Source texts mix singular, plural, remarks and stray ship facts. The filter
+// needs one name per animal; the source text itself is shown unchanged.
+const WILDLIFE_NAMES={
+  krabber:"krabbe",nakensnegler:"nakensnegl",fiskestimer:"fiskestim",sjostjerner:"sjøstjerne",anemoner:"anemone",sjoanemoner:"anemone",
+  svamper:"svamp",krakeboller:"kråkebolle",leppefisker:"leppefisk",flyndrer:"flyndre",sjopolser:"sjøpølse",taskekrabber:"taskekrabbe",
+  murener:"murene",rokker:"rokke",reker:"reke",koraller:"korall",barrakuda:"barracuda",slangestjerner:"slangestjerne",kutlinger:"kutling",
+  "langpiggete krakeboller":"langpigget kråkebolle",sjoliljer:"sjølilje",sjopunger:"sjøpung",medusahoder:"medusahode",pyntekrabber:"pyntekrabbe",
+  sjonelliker:"sjønellik","sjotrær":"sjøtre",sjoroser:"sjørose",sjotre:"sjøtre",skater:"skate",skilpadder:"havskilpadde",tigerormer:"tigerorm",berggylte:"berggylt",
+  dodmannshand:"dødningehånd","dodmannshand-korall":"dødningehånd"
+};
+const NOT_WILDLIFE=/^(bygget|frakteskip|dg omtaler|andre arter|lite data|ved mistet|samme fulgte|rikt biologisk|bunndyrsfauna|flyndre dokumentert|storre fisk)(\b|$)|^(fisk|rod|bunndyr)$/;
+const foldName=value=>text(value).replace(/ø/g,"o");
+export function normalizeWildlife(value){
+  const name=String(value||"").replace(/\([^)]*\)?/g," ").replace(/^[\s:+.–-]+|[\s:+.–-]+$/g,"")
+    .replace(/^(arter|mange|mye|sommer:|store)\s+/i,"").replace(/\s+(noen ganger|nevnt som mulig|omtalt .*)$/i,"").replace(/\s+/g," ").trim();
+  if(name.length<3||NOT_WILDLIFE.test(foldName(name)))return null;
+  return WILDLIFE_NAMES[foldName(name)]||name;
+}
+
 function splitWildlife(value){
   return String(value||"")
     .split(/[;,/]|\bog\b/gi)
     .map(item=>item.trim().replace(/^\d+[x×]?\s*/,""))
     .filter(item=>item.length>=3&&item.length<=42)
-    .filter(item=>!["mye annet liv omtalt uten artsliste","godt nattdykk nevnt"].includes(text(item)));
+    .filter(item=>!["mye annet liv omtalt uten artsliste","godt nattdykk nevnt"].includes(text(item)))
+    .map(normalizeWildlife).filter(Boolean);
 }
 
 export function diveFeatureWildlife(feature){
