@@ -1,4 +1,4 @@
-import {escapeHTML} from "../viewers/utils.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {escapeHTML} from "../viewers/utils.js?v=0f72fd757d7071649bc13fafc1f37e9228d350d3";
 export const PRIMARY_NAV=[
   {id:"portfolio",label:"Projects",route:"/portfolio"},
   {id:"engineering",label:"Engineering",route:"/engineering"},
@@ -89,6 +89,7 @@ export function bindShellNavigation(root,{navigate,openSearch,onHome}){
     document.removeEventListener("pointerdown",closeOnOutside);
     document.removeEventListener("focusin",closeOnOutside);
     window.removeEventListener("hashchange",closeOnRoute);
+    window.removeEventListener("popstate",closeOnRoute);
     if(restoreFocus)moreButton?.focus();
   };
   function closeOnOutside(event){
@@ -109,6 +110,7 @@ export function bindShellNavigation(root,{navigate,openSearch,onHome}){
     document.addEventListener("pointerdown",closeOnOutside);
     document.addEventListener("focusin",closeOnOutside);
     window.addEventListener("hashchange",closeOnRoute);
+    window.addEventListener("popstate",closeOnRoute);
     if(event.detail===0)moreMenu.querySelector("button")?.focus();
   });
   moreButton?.addEventListener("keydown",closeOnEscape);

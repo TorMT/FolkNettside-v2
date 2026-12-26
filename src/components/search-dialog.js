@@ -1,4 +1,4 @@
-import {searchIndex} from "../search/search-index.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {searchIndex} from "../search/search-index.js?v=0f72fd757d7071649bc13fafc1f37e9228d350d3";
 
 function make(tag,className,text){
   const node=document.createElement(tag);
@@ -25,13 +25,18 @@ export function createSearchController({index,onNavigate}){
     input.type="search";
     input.placeholder="Search projects, courses, tools and Diverse";
     input.autocomplete="off";
-    inputRow.append(input,make("kbd","","Esc"));
+    const closeButton=make("button","search-close","Close");
+    closeButton.type="button";
+    closeButton.setAttribute("data-search-close","");
+    closeButton.addEventListener("click",close);
+    inputRow.append(input,closeButton);
 
     results=make("div","search-results");
     const help=make("div","search-help");
     help.append(
       make("span","","Up/Down navigate"),
       make("span","","Enter open"),
+      make("span","","Esc close"),
       make("span","","Ctrl/Cmd K")
     );
     box.append(inputRow,results,help);

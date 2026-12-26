@@ -1,9 +1,9 @@
-import {diveLocale} from "./dive-i18n.js?v=27cc5c567c0c6d924c6c762296e84d37e34f403b";
+import {diveLocale,t} from "./dive-i18n.js?v=0f72fd757d7071649bc13fafc1f37e9228d350d3";
 // Only these IDs belong to the original, locally curated Trondheim master.
 // DKxxxx is a different external source, not an original record.
 export function diveOriginalId(value){return /^(?:[DWXA]\d{3})$/.test(String(value||""));}
 
-function text(value){return String(value??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function text(value){return String(value??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ø/g,"o").replace(/æ/g,"ae")}
 
 export function diveFeatureLevel(feature){
   const raw=String(feature?.properties?.Kilde_nivå||"").toLowerCase();
@@ -166,11 +166,61 @@ export function divePlaceLabel(feature){
   const p=feature?.properties||{};
   return [p.Kommune,p.Fylke].filter((name,i,all)=>name&&all.indexOf(name)===i).join(", ")||String(p.Område||"");
 }
-// Region choices are the source's area name, and in Norway also "f:Fylke" and "k:Fylke|Kommune".
+// Parts of the country, for "Vestlandet" and the like. Sites without a county
+// often name one of these as their area.
+const PARTS={"Nord-Norge":["Northern Norway","Nordland","Troms","Finnmark"],"Midt-Norge":["Central Norway","Trøndelag"],"Vestlandet":["Western Norway","Møre og Romsdal","Vestland","Rogaland"],
+  "Sørlandet":["Southern Norway","Agder"],"Østlandet":["Eastern Norway","Telemark","Vestfold","Buskerud","Akershus","Oslo","Østfold","Innlandet"]};
+export const diveNorwayParts=Object.keys(PARTS);
+export const divePartLabel=part=>PARTS[part]?t(part,PARTS[part][0]):part;
+// Districts and former counties that follow today's municipality borders.
+const DISTRICTS=Object.entries({"Lofoten":"Nordland:Vågan,Vestvågøy,Flakstad,Moskenes,Værøy,Røst",
+  "Vesterålen":"Nordland:Andøy,Bø,Hadsel,Sortland,Øksnes",
+  "Helgeland":"Nordland:Bindal,Sømna,Brønnøy,Vega,Vevelstad,Herøy,Alstahaug,Leirfjord,Vefsn,Grane,Hattfjelldal,Dønna,Nesna,Hemnes,Rana,Lurøy,Træna,Rødøy",
+  "Fosen":"Trøndelag:Indre Fosen,Ørland,Åfjord,Osen",
+  "Nordmøre":"Møre og Romsdal:Kristiansund,Averøy,Gjemnes,Tingvoll,Sunndal,Surnadal,Smøla,Aure",
+  "Romsdal":"Møre og Romsdal:Molde,Aukra,Vestnes,Rauma,Hustadvika",
+  "Sunnmøre":"Møre og Romsdal:Ålesund,Haram,Giske,Sula,Sykkylven,Stranda,Fjord,Ørsta,Volda,Hareid,Ulstein,Herøy,Sande,Vanylven",
+  "Sogn og Fjordane":"Vestland:Kinn,Gulen,Solund,Hyllestad,Høyanger,Vik,Sogndal,Aurland,Lærdal,Årdal,Luster,Askvoll,Fjaler,Sunnfjord,Bremanger,Stad,Gloppen,Stryn",
+  "Hordaland":"Vestland:Bergen,Askøy,Øygarden,Alver,Austrheim,Fedje,Masfjorden,Osterøy,Vaksdal,Voss,Modalen,Samnanger,Bjørnafjorden,Austevoll,Kvam,Ulvik,Eidfjord,Ullensvang,Etne,Sveio,Bømlo,Stord,Fitjar,Tysnes,Kvinnherad"}).map(([name,list])=>{const [county,towns]=list.split(":");return [name,new Set(towns.split(",").map(town=>`${county}|${town}`))]});
+const districtsOf=p=>p.Kommune?DISTRICTS.filter(([,towns])=>towns.has(`${p.Fylke}|${p.Kommune}`)).map(([name])=>name):[];
+export const diveNorwayDistricts=DISTRICTS.map(([name])=>name).sort((a,b)=>a.localeCompare(b,"nb"));
+const partOf=p=>diveNorwayParts.find(part=>p.Fylke?PARTS[part].indexOf(p.Fylke)>0:p.Område===part)||"";
+// Places that match what someone types: countries, parts of Norway, counties,
+// municipalities and, abroad, the area names of the sources.
+export function divePlaceSuggestions(features,query,limit=5){
+  const q=text(query).trim();
+  if(q.length<2)return [];
+  const places=new Map();
+  const add=(kind,country,region,name,aliases=[],within="")=>{
+    if(!name)return;
+    const key=`${country}|${region}`,row=places.get(key);
+    if(row){row.count++;return}
+    places.set(key,{kind,country,region,name,within,count:1,words:[name,...aliases].map(text)});
+  };
+  for(const feature of features||[]){
+    const p=feature.properties||{},country=diveFeatureCountry(feature);
+    add("country",country,"all",diveCountryLabel(country),[country]);
+    if(country==="Norge"){
+      const part=partOf(p);
+      if(part)add("part",country,`l:${part}`,divePartLabel(part),[part]);
+      for(const name of districtsOf(p))add("district",country,`d:${name}`,name);
+      if(p.Fylke)add("county",country,`f:${p.Fylke}`,p.Fylke);
+      if(p.Kommune)add("town",country,`k:${p.Fylke}|${p.Kommune}`,p.Kommune,[],p.Fylke);
+    }else if(p.Område!==country)add("area",country,String(p.Område||""),String(p.Område||""));
+  }
+  const order=["country","part","county","district","town","area"],seen=new Set();
+  return [...places.values()].map(row=>({...row,start:row.words.some(word=>word.startsWith(q))}))
+    .filter(row=>row.start||row.words.some(word=>word.split(/[\s-]+/).some(piece=>piece.startsWith(q))))
+    .sort((a,b)=>b.start-a.start||(b.country==="Norge")-(a.country==="Norge")||order.indexOf(a.kind)-order.indexOf(b.kind)||b.count-a.count)
+    // Oslo is both a county and a municipality; one row is enough.
+    .filter(row=>{const key=`${row.country}|${row.words[0]}|${row.kind==="town"?row.region.split("|")[0].slice(2):row.kind==="county"?row.name:row.kind}`;return !seen.has(key)&&seen.add(key)})
+    .slice(0,limit).map(({words,start,...row})=>row);
+}
+// Region choices are the source's area name, and in Norway also "l:Landsdel", "d:Distrikt", "f:Fylke" and "k:Fylke|Kommune".
 export const diveFeatureRegions=feature=>{
   const p=feature?.properties||{};
   if(diveFeatureCountry(feature)!=="Norge")return [String(p.Område||"")];
-  return [String(p.Område||""),`f:${p.Fylke||""}`,p.Kommune?`k:${p.Fylke}|${p.Kommune}`:""];
+  return [String(p.Område||""),`l:${partOf(p)}`,...districtsOf(p).map(name=>`d:${name}`),`f:${p.Fylke||""}`,p.Kommune?`k:${p.Fylke}|${p.Kommune}`:""];
 };
 export function diveFeatureSource(feature){
   const p=feature?.properties||{},id=String(p.ID||feature?.id||""),ids=String(p.Kilde_IDer||"").toLowerCase();
@@ -198,7 +248,7 @@ export function diveNeighbours(feature,features,{maxKm=10,limit=5}={}){
     .filter(item=>item.km!==null&&item.km<=maxKm).sort((a,b)=>a.km-b.km).slice(0,limit);
 }
 export function filterDiveFeatures(features,{query="",level="all",kind="all",quality="all",maxDepth="",wildlife="all",excludeWildlife=false,country="all",region="all",source="all",entry="all",savedOnly=false,saved=null}={}){
-  const q=text(query).trim();
+  const words=text(query).split(/[\s,]+/).filter(Boolean);
   const depthLimit=maxDepth===""?null:Number(maxDepth);
   const wildlifeKey=text(wildlife);
   return (features||[]).filter(feature=>{
@@ -226,9 +276,9 @@ export function filterDiveFeatures(features,{query="",level="all",kind="all",qua
       const matches=diveFeatureWildlife(feature).some(name=>text(name).includes(wildlifeKey));
       if(excludeWildlife?matches:!matches)return false;
     }
-    if(q){
-      const hay=text([p.Navn,p.Alternative_navn,p.Land,p.Område,p.Kommune,p.Fylke,p.Kategori,p.Status,p.Kilde_IDer,p.Observert_dyreliv,p.Mulig_rapportert_dyreliv,p.Vrak_historie,p.Notater].join(" "));
-      if(!hay.includes(q))return false;
+    if(words.length){
+      const hay=text([p.Navn,p.Alternative_navn,p.Land,diveCountryLabel(diveFeatureCountry(feature)),partOf(p),...districtsOf(p),p.Område,p.Kommune,p.Fylke,p.Kategori,p.Status,p.Kilde_IDer,p.Observert_dyreliv,p.Mulig_rapportert_dyreliv,p.Vrak_historie,p.Notater].join(" "));
+      if(!words.every(word=>hay.includes(word)))return false;
     }
     return true;
   });
