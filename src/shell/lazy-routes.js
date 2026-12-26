@@ -17,6 +17,7 @@ const ROUTES={
   "/tools/crystal":["crystal","crystal-editor"],
   "/settings/theme-studio/manual":["theme-studio"],
   "/settings/theme-studio/image":["theme-studio"],
+  "/dykking":["dykking"],
   "/diverse/bilder":["photo-feed"],
   "/diverse/diving":["dive-map"],
   "/diverse/dive-map":["dive-map"],

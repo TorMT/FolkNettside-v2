@@ -453,6 +453,12 @@ Same PR: `diveSiteParking` reads what the sources say about parking for sites yo
 
 ## Innlogging: feil rettet og flyten fullført — 2026-12-26
 
+Branch `fix/innlogging-komplett`: `fetch` was called as an object method in `folkside-auth.js` and `folk-course-admin.js`, so FolkNet sign-in and public course labels failed in every browser. Added invitation/reset links (`consumeFolkAuthCallback`, runs before routing and analytics), password setup and change (`src/settings/folk-account-panel.js`), opt-in persistent sign-in, and V1's public Google client ID. Tested with unit tests and Chrome at 320/390/1280 px against a simulated server; no real account exists yet. Next: the owner's five steps at the top of `docs/LOGIN_ACCEPTANCE_2026-11-01.md` (site URL, sign-up off, invite, admin row, Google origin), then a real sign-in.
+
+## Dykking: samleside og plan — 2026-12-26
+
+Branch `feat/dykke-plan`: new front page `#/dykking` (`src/dykking/`, `assets/dykking.css`) with one part per depth and a gauge for pressure and air volume. Only the map is live; the other parts are planned in `docs/DYKKING_PLAN.md`, with work packages for separate agents. It has its own entry in the main menu, and the map goes back to it. Also 35 dive sites from the Diversnight 2009 list.
+
 Branch `fix/innlogging-komplett`: `fetch` was called as an object method in `folkside-auth.js` and `folk-course-admin.js`, so FolkNet sign-in and public course labels failed in every browser. Added invitation/reset links (`consumeFolkAuthCallback`, runs before routing and analytics), password setup and change (`src/settings/folk-account-panel.js`), opt-in persistent sign-in, and V1's public Google client ID. Tested with unit tests and Chrome at 320/390/1280 px against a simulated server; no real account exists yet. Supabase and Google are now set up (status at the top of `docs/LOGIN_ACCEPTANCE_2026-11-01.md`; sign-up stays open by the owner's choice). Next: the owner opens the invitation, chooses a password and tries both sign-ins.
 
 Google as a FolkNet sign-in (branch `feat/google-folknet`, 2026-12-26): the settings form has a `data-folk-google` container that `bindFolkAccountPanel` fills with Google's button. Keep it when rebuilding the UI. Drive access is still a separate Google consent. Next: a real sign-in by the owner, checking that the course rights follow.

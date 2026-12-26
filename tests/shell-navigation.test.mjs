@@ -9,7 +9,7 @@ test("header and phone menu share the same entries, and search is an action",()=
     assert.ok(menu.includes(`data-go="${item.route}"`),item.route);
   }
   for(const item of SECONDARY_NAV)assert.ok(menu.includes(`data-go="${item.route}"`),item.route);
-  assert.ok(PRIMARY_NAV.length<=6,"the phone menu must stay short");
+  assert.ok(PRIMARY_NAV.length<=7,"the phone menu must stay short");
   assert.match(html,/<button type="button" class="icon-btn" data-search-open/);
   assert.match(html,/data-go="\/settings\/connections"/);
 });

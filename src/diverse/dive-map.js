@@ -146,7 +146,7 @@ const icon=name=>`<svg class="dive-icon" viewBox="0 0 24 24" aria-hidden="true" 
 export function diveMapHTML(){
   return `<main class="dive-page dive-app" lang="${diveLanguage}" data-view="list" data-sheet="half">
     <section class="dive-top" aria-label="${t("Søk","Search")}">
-      <div class="dive-title"><button class="dive-icon-button" type="button" data-go-diverse aria-label="${t("Tilbake til Diverse","Back to Diverse")}">${icon("back")}</button><h1>${t("Dykkekart","Dive map")}</h1></div>
+      <div class="dive-title"><button class="dive-icon-button" type="button" data-go-diverse aria-label="${t("Tilbake til Dykking","Back to Dykking")}">${icon("back")}</button><h1>${t("Dykkekart","Dive map")}</h1></div>
       <div class="dive-search"><label><span class="dive-sr">${t("Søk etter dykkesteder","Search dive sites")}</span><input id="dive-query" type="search" placeholder="${t("Søk etter sted eller region","Search for a site or region")}" autocomplete="off" enterkeyhint="search"></label>
         <button class="dive-filter-toggle" id="dive-filter-toggle" type="button" aria-expanded="false" aria-controls="dive-filters">${icon("filter")}<span>${t("Filtre","Filters")}</span><b id="dive-more-count" hidden></b></button></div>
       <div class="dive-chips" role="group" aria-label="${t("Hurtigfiltre","Quick filters")}">
