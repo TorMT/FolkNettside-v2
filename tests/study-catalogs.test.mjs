@@ -49,7 +49,9 @@ test("native catalog pages retain source attribution but no obsolete embedded if
    const html=studyCatalogPageHTML(kind);
    assert.match(html,/id="catalog-results"/);
    assert.match(html,/id="catalog-search"/);
-   assert.match(html,/Opprinnelig kilde/);
+   // LAOS is fully moved (its three PDFs are checked in), so its old NTNU page is retired.
+   if(kind==="laos")assert.doesNotMatch(html,/Opprinnelig kilde|tormt\.folk\.ntnu\.no/);
+   else assert.match(html,/Opprinnelig kilde/);
    assert.doesNotMatch(html,/<iframe/);
    assert.doesNotMatch(html,/data-legacy-src=/);
  }

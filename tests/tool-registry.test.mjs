@@ -35,7 +35,6 @@ test("CoolProp is full after deployed and real-WASM numerical verification",()=>
   const tool=toolById("coolprop");
   assert.equal(toolParityComplete(tool),true);
   assert.equal(tool.parity,"full");
-  assert.ok(tool.legacyUrl);
 });
 
 
@@ -49,7 +48,6 @@ test("Theme Studio manual and image modes share one verified Settings architectu
   assert.equal(image.parity,"full");
   for(const tool of [manual,image]){
     assert.ok(tool.route?.startsWith("/settings/theme-studio/"));
-    assert.ok(tool.legacyUrl?.startsWith("https://"));
     assert.ok(visibleTools().some(item=>item.id===tool.id));
   }
   assert.equal(toolsNeedingParityReview().some(item=>item.id==="theme-creator"),false);
@@ -65,7 +63,7 @@ test("browser-verified parity tools are marked full",()=>{
     assert.equal(tool.status,"full",id+" status should match verified parity");
     assert.equal(tool.parity,"full",id+" should be full after deployed browser verification");
     assert.equal(toolParityComplete(tool),true);
-    assert.ok(tool.legacyUrl?.startsWith("https://"),id+" should keep legacy safety link for now");
+    assert.equal(tool.legacyUrl,undefined,id+" is fully moved: the old NTNU page is retired and must not be linked");
   }
 });
 
@@ -73,7 +71,6 @@ test("Image-to-Theme is full after deployed browser verification",()=>{
   const tool=toolById("image-theme");
   assert.equal(tool.parity,"full");
   assert.equal(toolParityComplete(tool),true);
-  assert.ok(tool.legacyUrl?.startsWith("https://"));
 });
 
 test("new static-only tools are not mislabeled as incomplete legacy migrations",()=>{

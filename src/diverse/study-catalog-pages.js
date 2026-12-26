@@ -1,7 +1,7 @@
 import {courseExerciseResources,distinctValues,filterKokSites,filterLAOSAssignments,mergeKokSources,safeCatalogUrl,studyLabel,validateDiverseCatalog} from "./study-catalog-core.js";
 import {studyLinkAuditSummary,studyLinkObservation,validateStudyLinkAudit} from "./catalog-link-audit.js";
 const URLS={
-  laos:{data:"./data/diverse/laos-assignments.json",legacy:"https://tormt.folk.ntnu.no/diverse/LAOS/"},
+  laos:{data:"./data/diverse/laos-assignments.json"},
   kok:{data:"./data/diverse/kok-sites.json",perrur:"./data/diverse/kok-perrur.json",register:"./data/diverse/kok-ntnu.json",audit:"./data/diverse/kok-link-audit-2026-10-26.json",legacy:"https://tormt.folk.ntnu.no/diverse/AndreKokSider/"}
 };
 const SUBMIT_URL="https://github.com/TorMT/FolkNettside-v2/issues/new?template=folkside.yml";
@@ -27,7 +27,7 @@ export function studyCatalogPageHTML(kind){
       <div class="legacy-diverse-actions">
         ${btn("Til Diverse",'data-study-catalog-back')}
         ${kok?`<a class="btn primary" href="${SUBMIT_URL}" target="_blank" rel="noopener noreferrer">Meld inn en side ↗</a>`:""}
-        <a class="btn" href="${URLS[kind].legacy}" target="_blank" rel="noopener noreferrer">Opprinnelig kilde ↗</a>
+        ${URLS[kind].legacy?`<a class="btn" href="${URLS[kind].legacy}" target="_blank" rel="noopener noreferrer">Opprinnelig kilde ↗</a>`:""}
       </div>
     </header>
     <section class="study-catalog-shell">
