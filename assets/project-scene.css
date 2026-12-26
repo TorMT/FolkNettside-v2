@@ -1,5 +1,6 @@
 /* 3D project page (src/projects/project-scene.js). Always dark: the model is lit for a dark room. */
-.project-detail.has-scene{padding-top:0!important}
+/* 100vw includes a classic scrollbar (Windows), so what reaches past the page is clipped. */
+.project-detail.has-scene{padding-top:0!important;overflow-x:clip}
 .ps{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template:auto 1fr auto/minmax(0,440px) minmax(0,1fr);
   column-gap:40px;min-height:max(660px,calc(100vh - 58px));margin:0 calc(50% - 50vw) 34px;padding:30px max(24px,calc((100vw - 1320px)/2)) 20px;
   background:var(--ps-ground);color:#fff;font-size:16px;color-scheme:dark}
