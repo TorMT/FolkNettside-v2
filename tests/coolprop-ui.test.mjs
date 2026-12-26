@@ -11,7 +11,7 @@ test("CoolProp compact workspace retains all functional controls",()=>{
   ]){
     assert.match(html,new RegExp(`id="${id}"`),id+" missing");
   }
-  assert.match(html,/coolprop-verified-badge/);
+  assert.doesNotMatch(html,/coolprop-verified-badge/);
   assert.match(html,/coolprop-workspace-head/);
   assert.doesNotMatch(html,/tool-parity-banner/);
 });
@@ -43,27 +43,27 @@ test("CoolProp reference-table workspace exposes mapped course tables",()=>{
 
 test("CoolProp reference presets expose correct per-fluid row semantics",()=>{
   const air=coolPropToolHTML({fluid:"Air",tab:"reference"});
-  assert.match(air,/One temperature per line · K/);
-  assert.match(air,/1 bar reference pressure/);
+  assert.match(air,/En temperatur per linje · K/);
+  assert.match(air,/Referansetrykk 1 bar/);
   assert.match(air,/>300\n400\n600/);
 
   const ammonia=coolPropToolHTML({fluid:"Ammonia",tab:"reference"});
-  assert.match(ammonia,/One temperature per line · °C/);
+  assert.match(ammonia,/En temperatur per linje · °C/);
   assert.match(ammonia,/>-40\n-20\n0\n20/);
 });
 
 test("CoolProp diagram states declare their fixed engineering axis units",()=>{
   const ph=coolPropToolHTML({diagram:{visible:true,type:"ph",states:[{valuesSI:{P:1e5,H:1e5}}]}});
-  assert.match(ph,/Axes: h in kJ\/kg · P in bar/);
+  assert.match(ph,/Akser: h i kJ\/kg · P i bar/);
   const ts=coolPropToolHTML({diagram:{visible:true,type:"ts",states:[{valuesSI:{T:300,S:1000}}]}});
-  assert.match(ts,/Axes: s in kJ\/\(kg·K\) · T in °C/);
+  assert.match(ts,/Akser: s i kJ\/\(kg·K\) · T i °C/);
 });
 
 
 test("unmapped course fluids expose an explicitly native property table",()=>{
   const propane=coolPropToolHTML({fluid:"Propane",tab:"reference"});
-  assert.match(propane,/Native property table/);
-  assert.match(propane,/Native-TP · Native T-P property table/);
-  assert.match(propane,/native CoolProp basis/i);
-  assert.doesNotMatch(propane,/No course-specific reference-table configuration/);
+  assert.match(propane,/Egenskapstabell/);
+  assert.match(propane,/Native-TP · Egenskaper etter temperatur og trykk/);
+  assert.match(propane,/CoolProps egen referanse/i);
+  assert.doesNotMatch(propane,/Det finnes ingen tabell/);
 });

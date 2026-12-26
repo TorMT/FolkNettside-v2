@@ -10,7 +10,7 @@ try{
  const model=parseKisssoftBuffer(bytes.buffer,"Stage3PlanetaryGear.Z14");
  if(model.centerDistance!==60||model.consistent!==true)throw Error("Geometry calculation mismatch");
  for(const ext of ["Z12","Z14","Z012","Z014","Z012RS","Z014RS","W10","KSYS"])if(viewerKind({path:"test."+ext})!=="kisssoft")throw Error("Adapter missing "+ext);
- if(viewerKind({path:"PitchInternal.Z012RS(1)"})!=="kisssoft")throw Error("Numbered real KISSsoft file unsupported");
+ if(viewerKind({path:"PitchInternal.Z012RS(1)"})!=="kisssoft")throw Error("Numbered real KISSsoft-fil unsupported");
  document.body.innerHTML=kisssoftPageHTML()+'<pre id="result">running</pre>';
  const cleanupEngineering=mountKisssoft(document.body);
  const input=document.querySelector("#kisssoft-file");
@@ -50,7 +50,7 @@ try{
  if(Math.abs(Number(canvas.dataset.ringAngle||0))>1e-12)throw Error("Initial ring should be stationary");
  const pause=document.querySelector("[data-gear-play]");
  if(!pause)throw Error("Gear animation control missing");
- if(pause.textContent.includes("Play"))pause.click();
+ if(pause.textContent.includes("Start"))pause.click();
  const start=Number(canvas.dataset.sunAngle||0);
  for(let tries=0;tries<30&&!document.hidden&&!(Number(canvas.dataset.sunAngle||0)>start);tries++)
    await new Promise(resolve=>setTimeout(resolve,100));
@@ -69,7 +69,7 @@ try{
  if(!settings)throw Error("Planetary boundary selection missing");
  settings.value="carrier-fixed";
  settings.dispatchEvent(new Event("change",{bubbles:true}));
- if(pause.textContent.includes("Play"))pause.click();
+ if(pause.textContent.includes("Start"))pause.click();
  await new Promise(resolve=>setTimeout(resolve,290));
  const sourceCanvas=document.querySelector("[data-kisssoft-3d] canvas");
  if(!sourceCanvas||Math.abs(Number(sourceCanvas.dataset.carrierAngle))>1e-12)
@@ -108,7 +108,7 @@ try{
    label:"KISSsoft planetary",semester:5,courseCode:"TMR4182",section:"Gear design"
  };
  const adapter=await loadAdapter(courseResource);
- if(adapter.kind!=="kisssoft")throw Error("KISSsoft file not registered in Courses");
+ if(adapter.kind!=="kisssoft")throw Error("KISSsoft-fil not registered in Courses");
  const originalFetch=window.fetch.bind(window);
  window.fetch=async path=>String(path).endsWith(".Z14")?new Response(bytes,{status:200}):originalFetch(path);
  try{
@@ -141,7 +141,7 @@ try{
  if(!pairCanvas)throw Error("Nonplanetary helical two-shaft model was not displayed");
  const pairPause=pairHost.querySelector("[data-gear-play]");
  if(!pairPause)throw Error("Pair motion button missing");
- if(pairPause.textContent.includes("Play"))pairPause.click();
+ if(pairPause.textContent.includes("Start"))pairPause.click();
  const pairStart=Number(pairCanvas.dataset.driverAngle||0);
  for(let tries=0;tries<30&&!document.hidden&&!(Number(pairCanvas.dataset.driverAngle||0)>pairStart);tries++)
    await new Promise(resolve=>setTimeout(resolve,100));
@@ -158,19 +158,19 @@ try{
  document.body.append(internalHost);
  const stopInternal=await mountKisssoftVisual(internalHost,internal);
  const internalCanvas=internalHost.querySelector("[data-kisssoft-3d] canvas");
- if(!internalCanvas)throw Error("Internal ring/pinion 3D concept failed to mount");
+ if(!internalCanvas)throw Error("Tannkrans/pinion 3D concept failed to mount");
  if(Math.abs(Number(internalCanvas.dataset.helixBeta)-15)>1e-8)
-   throw Error("Internal ring uses file β=15°");
+   throw Error("Tannkrans uses file β=15°");
  if(internalCanvas.dataset.meshKind!=="internal")
    throw Error("Signed negative ring teeth did not produce an internal gear");
  const cameraDistance=Number(internalCanvas.dataset.cameraDistance);
  const cameraFar=Number(internalCanvas.dataset.cameraFar);
  if(!(cameraDistance>0&&cameraFar>cameraDistance*1.5))
-   throw Error("Internal ring+pinion outside camera clipping planes: "+cameraDistance+" / "+cameraFar);
+   throw Error("Tannkrans+pinion outside camera clipping planes: "+cameraDistance+" / "+cameraFar);
  if(!Number.isFinite(cameraDistance)||cameraDistance>cameraFar*.65)
    throw Error("Ring gear view is too zoomed out or far-clipped");
  const internalPlay=internalHost.querySelector("[data-gear-play]");
- if(internalPlay.textContent.includes("Play"))internalPlay.click();
+ if(internalPlay.textContent.includes("Start"))internalPlay.click();
  for(let tries=0;tries<30&&!document.hidden&&!(Number(internalCanvas.dataset.driverAngle)>0);tries++)
    await new Promise(resolve=>setTimeout(resolve,100));
  const internalDriver=Number(internalCanvas.dataset.driverAngle);

@@ -2,7 +2,7 @@
 const supported=new Set(["z12","z14","z012","z014","z012rs","z014rs","w10","ksys"]);
 export function decodeKisssoft(buffer){
  const bytes=new Uint8Array(buffer);
- if(bytes.byteLength>12_000_000)throw Error("KISSsoft file exceeds the 12 MB preview limit");
+ if(bytes.byteLength>12_000_000)throw Error("Filen er større enn 12 MB");
  if(bytes[0]===0xff&&bytes[1]===0xfe)return new TextDecoder("utf-16le",{fatal:true}).decode(bytes.subarray(2));
  if(bytes[0]===0xfe&&bytes[1]===0xff)return new TextDecoder("utf-16be",{fatal:true}).decode(bytes.subarray(2));
  const sample=bytes.subarray(0,Math.min(100,bytes.length));
@@ -12,7 +12,7 @@ export function decodeKisssoft(buffer){
 }
 export function parseKisssoft(text,name="model.z14"){
  const ext=String(name).split(/[\\/]/).pop().replace(/\(\d+\)$/,"").split(".").pop().toLowerCase();
- if(!supported.has(ext))throw Error("Unsupported KISSsoft extension");
+ if(!supported.has(ext))throw Error("Filtypen støttes ikke");
  const fields=Object.create(null);
  const lines=text.replace(/\r/g,"\n").replace(/¶/g,"\n").split("\n");
  for(const line of lines){
@@ -22,7 +22,7 @@ export function parseKisssoft(text,name="model.z14"){
    if(!/^[A-Za-z][A-Za-z0-9_.\[\]-]{0,140}$/.test(key))continue;
    if(!(key in fields))fields[key]=line.slice(i+1).replace(/;$/,"").trim().slice(0,300);
  }
- if(!fields.MODULE&&!fields.KSOFTVERSION&&!fields.VERSION)throw Error("Not a recognized KISSsoft parameter file");
+ if(!fields.MODULE&&!fields.KSOFTVERSION&&!fields.VERSION)throw Error("Filen er ikke en KISSsoft-fil");
  const number=key=>{const value=fields[key];if(value===undefined||value==="")return null;const n=Number(value);return Number.isFinite(n)?n:null};
  const gears=[0,1,2].map(i=>({
    teeth:number(`ZR[${i}].z`),width:number(`ZR[${i}].b`),

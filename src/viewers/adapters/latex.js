@@ -27,23 +27,23 @@ export function latexPreviewHTML(source,katex=null){
          })+"</span>");
        continue;
      }catch(error){
-       nodes.push('<p class="muted">Equation could not be rendered. Original LaTeX:</p>');
+       nodes.push('<p class="muted">Ligningen kunne ikke vises. LaTeX-koden:</p>');
      }
    }
    // Readable, safe fallback if a CDN is blocked/offline or TeX uses an
    // unsupported package. Never show an empty preview.
    nodes.push('<span class="latex-math-fallback">'+simpleLatexMathHTML(block.source)+"</span>");
  }
- return nodes.join("")||'<p>No LaTeX document content found.</p>';
+ return nodes.join("")||'<p>Fant ikke noe innhold i LaTeX-dokumentet.</p>';
 }
 export async function render(container,resource){
  const source=await fetchText(publicCodePreviewURL(resource));
  let renderer=null,warning="";
  try{renderer=await getKaTeX()}catch{
-   warning="KaTeX is unavailable (offline or CDN blocked). Using a limited built-in math preview; use Show LaTeX source for the complete document.";
+   warning="Full formelvisning er ikke tilgjengelig. Ligningene vises forenklet; bruk «Vis LaTeX-kode» for hele dokumentet.";
  }
  container.innerHTML='<article class="latex-view">'+
-   '<div class="latex-viewer-toolbar"><button class="btn latex-formula-toggle" type="button" aria-pressed="false">Show LaTeX source</button></div>'+
+   '<div class="latex-viewer-toolbar"><button class="btn latex-formula-toggle" type="button" aria-pressed="false">Vis LaTeX-kode</button></div>'+
    (warning?'<p class="muted latex-preview-warning" role="status">'+escapeHTML(warning)+'</p>':"")+
    '<div class="latex-rendered" data-latex-preview><h2>'+escapeHTML(resource.label||resource.name||"LaTeX document")+
      '</h2>'+latexPreviewHTML(source,renderer)+'</div>'+
@@ -52,10 +52,10 @@ export async function render(container,resource){
  toggle.addEventListener("click",()=>{
    const show=toggle.getAttribute("aria-pressed")!=="true";
    toggle.setAttribute("aria-pressed",String(show));
-   toggle.textContent=show?"Show rendered equations":"Show LaTeX source";
+   toggle.textContent=show?"Vis ligningene":"Vis LaTeX-kode";
    container.querySelector("[data-latex-preview]").hidden=show;
    container.querySelector("[data-latex-source]").hidden=!show;
  });
- return {info:renderer?"LaTeX math preview · source switch":"LaTeX source preview · math CDN unavailable",
+ return {info:renderer?"LaTeX":"LaTeX · forenklet formelvisning",
    actions:{find:createDomFinder(container)}};
 }

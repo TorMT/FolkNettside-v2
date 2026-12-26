@@ -6,5 +6,5 @@
   "kinematicViscosity": 0.00000119,
   "speedKnots": 10,
   "maxSpeedKnots": 14,
-  "notes": "Frictional resistance only. No form factor, appendage, wave-making, air or correlation allowance."
+  "notes": "Bare friksjon. Formfaktor, bølger, luft og tillegg er ikke med."
 }

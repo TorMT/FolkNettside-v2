@@ -13,13 +13,13 @@ export function renderNotebookOutput(output={}){
   const {text:stdout,truncated}=limitedNotebookText(candidate);
   const {data:image,omitted:imageOmitted}=notebookPNGData(output?.data?.["image/png"]);
   let html=stdout?`<pre class="notebook-saved-output">${escapeHTML(stdout)}</pre>`:"";
-  if(truncated)html+='<p class="muted notebook-output-truncated" role="note">Saved text shortened in preview; open the original notebook for full output.</p>';
-  if(image)html+=`<img class="notebook-saved-plot" src="data:image/png;base64,${image}" alt="Saved notebook plot">`;
-  else if(imageOmitted)html+='<p class="muted notebook-output-truncated" role="note">Large saved plot omitted from preview; open the original notebook.</p>';
+  if(truncated)html+='<p class="muted notebook-output-truncated" role="note">Lagret tekst er forkortet; åpne originalfilen for å se alt.</p>';
+  if(image)html+=`<img class="notebook-saved-plot" src="data:image/png;base64,${image}" alt="Lagret figur">`;
+  else if(imageOmitted)html+='<p class="muted notebook-output-truncated" role="note">En stor figur er utelatt; åpne originalfilen.</p>';
   if(output?.ename||output?.evalue){
-    const detail=limitedNotebookText(String(output.ename||"Error")+": "+String(output.evalue||""));
+    const detail=limitedNotebookText(String(output.ename||"Feil")+": "+String(output.evalue||""));
     html+=`<pre class="notebook-saved-error">${escapeHTML(detail.text)}</pre>`;
-    if(detail.truncated)html+='<p class="muted notebook-output-truncated" role="note">Saved error shortened in preview.</p>';
+    if(detail.truncated)html+='<p class="muted notebook-output-truncated" role="note">Lagret feilmelding er forkortet.</p>';
   }
   return html;
 }
@@ -35,20 +35,20 @@ export async function render(container,resource,{sessionFactory=createPythonSess
   let stopped=false,busy=false,disposed=false;
   container.innerHTML=`<section class="python-workbench notebook-workbench">
     <div class="python-workbench-head">
-      <div><strong>Jupyter notebook</strong><p>${preview.total} cells · preview ${cells.length} · edit and rerun visible code cells</p></div>
+      <div><strong>Jupyter notebook</strong><p>${preview.total} celler · viser ${cells.length} · du kan endre og kjøre kodecellene</p></div>
       <div class="python-workbench-actions">
-        <button type="button" data-nb-run-all>Run all</button>
-        <button type="button" data-nb-stop>Stop</button>
-        <button type="button" data-nb-reset>Reset Python</button>
-        <button type="button" data-nb-collapse aria-expanded="true">Collapse code</button>
+        <button type="button" data-nb-run-all>Kjør alle</button>
+        <button type="button" data-nb-stop>Stopp</button>
+        <button type="button" data-nb-reset>Start Python på nytt</button>
+        <button type="button" data-nb-collapse aria-expanded="true">Skjul kode</button>
       </div>
     </div>
-    <label class="python-stdin-label">Input lines for Python input() (one response per line)
-      <textarea data-nb-stdin spellcheck="false" rows="2" placeholder="Optional stdin for the next code cell"></textarea>
+    <label class="python-stdin-label">Svar til input() (ett svar per linje)
+      <textarea data-nb-stdin spellcheck="false" rows="2" placeholder="Valgfritt, til neste kodecelle"></textarea>
     </label>
-    ${preview.omitted?'<p class="python-runtime-notice notebook-output-truncated" role="status">Preview limited to the first '+cells.length+' cells ('+preview.omitted+' omitted). Open original for the complete notebook.</p>':""}
+    ${preview.omitted?'<p class="python-runtime-notice notebook-output-truncated" role="status">Viser bare de første '+cells.length+' cellene ('+preview.omitted+' utelatt). Åpne originalfilen for å se alt.</p>':""}
     <div class="notebook-cells"></div>
-    <p class="python-runtime-notice">Execution uses Pyodide in a disposable Web Worker and only starts when requested. Run trusted code only.</p>
+    <p class="python-runtime-notice">Koden kjører i nettleseren, og bare når du ber om det. Kjør bare kode du stoler på.</p>
   </section>`;
   const wrap=container.querySelector(".notebook-cells");
   const runAll=container.querySelector("[data-nb-run-all]");
@@ -60,7 +60,7 @@ export async function render(container,resource,{sessionFactory=createPythonSess
   }
   async function execute(entry){
     if(disposed||stopped)return;
-    entry.cell.setStatus("Executing…");
+    entry.cell.setStatus("Kjører …");
     try{
       const result=await session.run(entry.cell.getSource(),{
         status:s=>entry.cell.setStatus(s),
@@ -80,7 +80,7 @@ export async function render(container,resource,{sessionFactory=createPythonSess
     const data=cells[i]&&typeof cells[i]==="object"?cells[i]:{},section=document.createElement("section");
     section.className="notebook-entry nb-cell";section.dataset.cellIndex=String(i);
     const title=document.createElement("div");title.className="nb-kind";
-    title.textContent=(data.cell_type||"cell")+" · cell "+(i+1);
+    title.textContent=({code:"Kode",markdown:"Tekst"}[data.cell_type]||"Celle")+" · celle "+(i+1);
     section.append(title);
     const body=document.createElement("div");body.className="notebook-entry-body";
     section.append(body);wrap.append(section);
@@ -100,9 +100,9 @@ export async function render(container,resource,{sessionFactory=createPythonSess
       if(Array.isArray(data.outputs)&&data.outputs.length){
         const previewOutputs=notebookSavedOutputs(data.outputs);
         const saved=document.createElement("section");saved.className="notebook-saved";
-        saved.innerHTML='<div class="python-output-label">Saved notebook output</div>'+
+        saved.innerHTML='<div class="python-output-label">Lagret resultat</div>'+
           previewOutputs.items.map(renderNotebookOutput).join("")+
-          (previewOutputs.omitted?'<p class="muted notebook-output-truncated" role="note">'+previewOutputs.omitted+' additional saved outputs omitted from preview. Open original for all outputs.</p>':"");
+          (previewOutputs.omitted?'<p class="muted notebook-output-truncated" role="note">'+previewOutputs.omitted+' lagrede resultater er utelatt. Åpne originalfilen for å se alle.</p>':"");
         body.append(saved);
       }
       editable.push({cell,index:i});
@@ -116,7 +116,7 @@ export async function render(container,resource,{sessionFactory=createPythonSess
   collapse?.addEventListener("click",()=>{
     const collapsed=collapse.getAttribute("aria-expanded")==="true";
     collapse.setAttribute("aria-expanded",String(!collapsed));
-    collapse.textContent=collapsed?"Expand code":"Collapse code";
+    collapse.textContent=collapsed?"Vis kode":"Skjul kode";
     wrap.classList.toggle("notebook-code-collapsed",collapsed);
   });
   runAll.addEventListener("click",async()=>{
@@ -132,10 +132,10 @@ export async function render(container,resource,{sessionFactory=createPythonSess
   stop.addEventListener("click",()=>{stopped=true;session.stop();toggle(false)});
   container.querySelector("[data-nb-reset]").addEventListener("click",()=>{
     stopped=true;session.stop();toggle(false);
-    for(const {cell} of editable)cell.setStatus("Python reset");
+    for(const {cell} of editable)cell.setStatus("Python er startet på nytt");
   });
-  return {info:preview.total+" cells · "+editable.length+" executable in preview"+
-      (preview.omitted?" · "+preview.omitted+" omitted":""),
+  return {info:preview.total+" celler · "+editable.length+" kan kjøres"+
+      (preview.omitted?" · "+preview.omitted+" utelatt":""),
     cleanup:()=>{disposed=true;stopped=true;editable.forEach(x=>x.cell.dispose());session.dispose()},
     actions:{find:createDomFinder(container)}
   };

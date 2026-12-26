@@ -36,7 +36,7 @@ test("draw area box reversed direction preserves validated density, mass and z",
  assert.ok(Math.abs(summary.centerOfGravity[2]-2.5*1.5/22.5)<1e-12);
 });
 
-test("placing point mass adds correct height and supports signed removal",()=>{
+test("placing punktlast adds correct height and supports signed removal",()=>{
  const load=sketchPointMass({x:450,y:225},bounds,-2,3);
  assert.deepEqual(load,{massTonnes:-2,x:2.5,y:-1,z:3});
  const line=pointMassLine(load);

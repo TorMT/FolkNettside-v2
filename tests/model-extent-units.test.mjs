@@ -52,7 +52,7 @@ test("a millimetre STL read as metres is flagged but not blocked by the prefligh
 
 test("preflight panel shows the unit advisory and stays unchanged otherwise",()=>{
   const wrong=validateHydroModel(model(scaled(boxMesh({L:10,B:3,H:2}),1000)));
-  assert.match(hydroPreflightHTML(wrong),/hydro-preflight-advisory[^>]*>.*Check units:.*10 km/s);
+  assert.match(hydroPreflightHTML(wrong),/hydro-preflight-advisory[^>]*>.*Sjekk enheten:.*10 km/s);
   const fine=validateHydroModel(model(boxMesh({L:10,B:3,H:2})));
   assert.doesNotMatch(hydroPreflightHTML(fine),/Check units/);
   assert.doesNotMatch(hydroPreflightHTML({passed:true,components:[],errors:[],warnings:[]}),/advisory/);
@@ -74,11 +74,11 @@ function binaryBox(scale){
 
 test("CAD import status reports unit and size and prompts when the unit looks wrong",()=>{
   const metres=importSummary(parseSTL(binaryBox(1),"hull.stl",{unit:"meter"}));
-  assert.match(metres,/Imported 1 mesh components · meter · size 10\.0 m × 3\.00 m × 2\.00 m\./);
+  assert.match(metres,/Åpnet 1 deler · meter · 10\.0 m × 3\.00 m × 2\.00 m\./);
   assert.doesNotMatch(metres,/Check units/);
   const millimetres=importSummary(parseSTL(binaryBox(1000),"hull.stl",{unit:"millimeter"}));
-  assert.match(millimetres,/millimeter · size 10\.0 m × 3\.00 m × 2\.00 m/);
+  assert.match(millimetres,/millimeter · 10\.0 m × 3\.00 m × 2\.00 m/);
   assert.doesNotMatch(millimetres,/Check units/);
   const wrong=importSummary(parseSTL(binaryBox(1000),"hull.stl",{unit:"meter"}));
-  assert.match(wrong,/size 10 km × 3\.0 km × 2\.0 km.*Check units: .*millimetres/);
+  assert.match(wrong,/10 km × 3\.0 km × 2\.0 km.*Sjekk enheten: Modellen blir 10 km lang/);
 });

@@ -7,11 +7,11 @@ test("NTNU preview errors explain missing files, access control and CORS separat
     assert.match(remoteViewerErrorMessage(Error(`HTTP ${status} while loading file preview.`)),/ikke funnet/);
   for(const status of [401,403])
     assert.match(remoteViewerErrorMessage(Error(`HTTP ${status} while loading file preview.`)),/krever tilgang/);
-  assert.match(remoteViewerErrorMessage(new TypeError("Failed to fetch")),/CORS/);
-  assert.match(remoteViewerErrorMessage(Error("HTTP 500 while loading file preview.")),/CORS/);
-  assert.match(remoteViewerErrorMessage(null),/CORS/);
+  assert.match(remoteViewerErrorMessage(new TypeError("Failed to fetch")),/deling mellom nettsteder/);
+  assert.match(remoteViewerErrorMessage(Error("HTTP 500 while loading file preview.")),/deling mellom nettsteder/);
+  assert.match(remoteViewerErrorMessage(null),/deling mellom nettsteder/);
   // "HTTP 4040" is not a 404.
-  assert.match(remoteViewerErrorMessage(Error("HTTP 4040")),/CORS/);
+  assert.match(remoteViewerErrorMessage(Error("HTTP 4040")),/deling mellom nettsteder/);
 });
 
 test("the raw error text never reaches the message",()=>{

@@ -125,8 +125,8 @@ test("Hydro UI shows GM/GZ only for same displacement and symmetric transverse l
  const ui=hydroPanelHTML(options);
  assert.equal(ui.qualityAudit.status,"pass");
  assert.equal(ui.gmCrossCheck.status,"pass",JSON.stringify(ui.gmCrossCheck));
- assert.match(ui.results,/Numerical consistency/);
- assert.match(ui.results,/Small-angle GZ\/GM/);
+ assert.match(ui.results,/Kontroll av beregningen: stemmer/);
+ assert.match(ui.results,/GZ mot GM ved små vinkler: stemmer/);
  const mismatch=hydroPanelHTML({...options,result:executeHydroRequest(ship,"analyze",{waterline:1.5})});
  assert.equal(mismatch.gmCrossCheck,null);
  const offsetCG=hydroPanelHTML({...options,tcg:1});

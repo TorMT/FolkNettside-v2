@@ -4,9 +4,9 @@
 <link rel="stylesheet" href="../../assets/engineering.css">
 <style>#host{width:650px;max-width:95vw}</style></head>
 <body data-status="running">
-  <textarea id="area"># original area load
+  <textarea id="area"># original dekkslast
 0.05, -5, -4, -2, -1, 0</textarea>
-  <textarea id="point"># original point mass
+  <textarea id="point"># original punktlast
 1, -4, 0, 1</textarea>
   <div id="host"></div><pre id="result">Checking…</pre>
 <script type="module">
@@ -33,19 +33,19 @@ try{
  let inputs=0;area.addEventListener("input",()=>inputs++);
  draw({x:150,y:75},{x:450,y:225});
  const areas=areaLoadsFromLines(area.value);
- check(areas.length===2,"Drawing did not append a second area load");
- check(area.value.startsWith("# original area load"),"Existing area input overwritten");
+ check(areas.length===2,"Drawing did not append a second dekkslast");
+ check(area.value.startsWith("# original dekkslast"),"Existing area input overwritten");
  check(Math.abs(areas[1].x0+2.5)<1e-6&&Math.abs(areas[1].y1-1)<1e-6,"Coordinates mapped incorrectly");
  check(areas[1].z===1.5&&areas[1].densityTonnesPerM2===.25,"Drawn elevation or density lost");
  check(inputs===1,"Area change did not emit an input event");
- check(svg.querySelectorAll("[data-sketch-area]").length===2,"Old+new area load preview missing");
+ check(svg.querySelectorAll("[data-sketch-area]").length===2,"Old+new dekkslast preview missing");
  host.querySelector('[data-sketch-mode="point"]').click();
  host.querySelector("[data-sketch-mass]").value="-2";
  host.querySelector("[data-sketch-z]").value="2.5";
  draw({x:400,y:150},{x:400,y:150});
  const points=pointWeightsFromLines(point.value);
  check(points.length===2,"Point drawing did not append a mass load");
- check(points[1].massTonnes===-2&&points[1].z===2.5,"Signed point mass height lost");
+ check(points[1].massTonnes===-2&&points[1].z===2.5,"Signed punktlast height lost");
  check(svg.querySelectorAll("[data-sketch-point]").length===2,"Point preview missing");
  const combined=combineHullLoading({hullMassTonnes:20,hullCG:[0,0,1],pointWeights:points,areaLoads:areas});
  check(Number.isFinite(combined.totalMassTonnes)&&
@@ -54,7 +54,7 @@ try{
  host.querySelector('[data-sketch-mode="edit"]').click();
  draw({x:300,y:150},{x:300,y:150},'[data-sketch-area="1"]');
  check(host.querySelector("[data-sketch-selection]").hidden===false,"Load selection did not open");
- check(host.querySelector("[data-sketch-selection-label]").textContent==="Area load 2","Selected wrong load");
+ check(host.querySelector("[data-sketch-selection-label]").textContent==="Dekkslast 2","Selected wrong load");
  check(host.querySelector("[data-sketch-z]").value==="1.5","Selected load Z not populated");
  host.querySelector("[data-sketch-density]").value=".5";
  host.querySelector("[data-sketch-z]").value="2.75";
@@ -71,24 +71,24 @@ try{
  check(host.querySelectorAll("[data-sketch-area]").length===2,"Area disappeared after movement");
  host.querySelector("[data-sketch-delete]").click();
  check(areaLoadsFromLines(area.value).length===1,"Selected area was not removed");
- check(area.value.startsWith("# original area load"),"Remove deleted comments or first area");
+ check(area.value.startsWith("# original dekkslast"),"Remove deleted comments or first area");
  host.querySelector("[data-sketch-undo]").click();
  check(areaLoadsFromLines(area.value).length===2,"Undo did not restore removed load");
  check(area.value!==beforeEdit,"Editing and dragging did not persist the selected mass");
- // Point mass: select from SVG, move and remove without affecting other rows.
+ // Punktlast: select from SVG, move and remove without affecting other rows.
  const pointBefore=point.value;
  const selectedPoint=svg.querySelector('[data-sketch-point="1"]');
  const selectedPointX=Number(selectedPoint.getAttribute("cx"));
  const selectedPointY=Number(selectedPoint.getAttribute("cy"));
  draw({x:selectedPointX,y:selectedPointY},{x:selectedPointX,y:selectedPointY},'[data-sketch-point="1"]');
- check(host.querySelector("[data-sketch-selection-label]").textContent==="Point mass 2","Point selection failed");
+ check(host.querySelector("[data-sketch-selection-label]").textContent==="Punktlast 2","Point selection failed");
  host.querySelector("[data-sketch-mass]").value="-1.25";
  host.querySelector("[data-sketch-z]").value="4";
  host.querySelector("[data-sketch-save]").click();
- check(pointWeightsFromLines(point.value)[1].massTonnes===-1.25,"Point mass edit failed");
+ check(pointWeightsFromLines(point.value)[1].massTonnes===-1.25,"Punktlast edit failed");
  check(pointWeightsFromLines(point.value)[1].z===4,"Point elevation edit failed");
  host.querySelector("[data-sketch-undo]").click();
- check(point.value===pointBefore,"Point mass undo did not restore original rows");
+ check(point.value===pointBefore,"Punktlast undo did not restore original rows");
  end();
  // Real 3D triangle projection: test explicit deck metadata, Z snapping,
  // accepted footprints and rejection over unmeshed bounding-box territory.
@@ -128,7 +128,7 @@ try{
  const validText=surfaceArea.value;
  sketch({x:80,y:120},{x:290,y:180});
  check(surfaceArea.value===validText,"Partly unsupported rectangle was incorrectly accepted");
- check(surfaceHost.querySelector("[data-sketch-status]").textContent.includes("surface"),
+ check(surfaceHost.querySelector("[data-sketch-status]").textContent.includes("utenfor flaten"),
    "Unsupported area should report selected surface coverage error");
  surfaceHost.querySelector('[data-sketch-mode="point"]').click();
  sketch({x:300,y:150},{x:300,y:150});

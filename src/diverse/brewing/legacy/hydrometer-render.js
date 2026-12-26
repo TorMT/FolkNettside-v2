@@ -12,7 +12,7 @@
   }
 
   function fmtTemp(value) {
-    return Number.isFinite(value) ? value.toFixed(1) + ' C' : '--';
+    return Number.isFinite(value) ? value.toFixed(1) + ' °C' : '--';
   }
 
   function fmtPct(value) {
@@ -292,9 +292,11 @@
   }
 
   function renderChart(title, subtitle, rows, field, color, formatter) {
-    const width = 640;
+    // Narrow screens get a narrower drawing, so the axis text stays readable.
+    const narrow = !!(global.matchMedia && global.matchMedia('(max-width: 760px)').matches);
+    const width = narrow ? 360 : 640;
     const height = 260;
-    const paddingX = 52;
+    const paddingX = 64;
     const paddingTop = 18;
     const paddingBottom = 34;
     const points = rows.map((row) => ({ value: Number(row[field]), createdOn: row.createdOn }));
@@ -314,24 +316,19 @@
     return ''
       + '<article class="chart-card">'
       + '<header><strong>' + escapeHtml(title) + '</strong><span>' + escapeHtml(subtitle) + '</span></header>'
-      + '<svg class="chart-svg" viewBox="0 0 ' + width + ' ' + height + '" preserveAspectRatio="none" aria-label="' + escapeHtml(title) + '">'
-      + '<defs><linearGradient id="grad-' + field + '" x1="0" x2="0" y1="0" y2="1">'
-      + '<stop offset="0%" stop-color="' + color + '" stop-opacity="0.26"></stop>'
-      + '<stop offset="100%" stop-color="' + color + '" stop-opacity="0.03"></stop>'
-      + '</linearGradient></defs>'
+      + '<svg class="chart-svg" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' + escapeHtml(title) + '">'
       + yTicks.map(function (tick) {
         const y = paddingTop + innerHeight - (((tick - min) / spreadValue) * innerHeight);
+        if (y < 0 || y > height - paddingBottom + 1) return '';
         return ''
-          + '<line x1="' + paddingX + '" y1="' + y.toFixed(2) + '" x2="' + (width - paddingX) + '" y2="' + y.toFixed(2) + '" stroke="rgba(23,51,68,0.10)" />'
-          + '<text x="' + (paddingX - 10) + '" y="' + (y + 4).toFixed(2) + '" text-anchor="end" font-size="12" fill="#567082">' + escapeHtml(formatter(tick)) + '</text>';
+          + '<line class="chart-gridline" x1="' + paddingX + '" y1="' + y.toFixed(2) + '" x2="' + (width - 8) + '" y2="' + y.toFixed(2) + '" />'
+          + '<text x="' + (paddingX - 8) + '" y="' + (y + 5).toFixed(2) + '" text-anchor="end">' + escapeHtml(formatter(tick)) + '</text>';
       }).join('')
-      + '<line x1="' + paddingX + '" y1="' + (height - paddingBottom) + '" x2="' + (width - paddingX) + '" y2="' + (height - paddingBottom) + '" stroke="rgba(23,51,68,0.16)" />'
-      + '<line x1="' + paddingX + '" y1="' + paddingTop + '" x2="' + paddingX + '" y2="' + (height - paddingBottom) + '" stroke="rgba(23,51,68,0.16)" />'
-      + '<path d="' + chart.area + '" fill="url(#grad-' + field + ')"></path>'
-      + '<path d="' + chart.path + '" fill="none" stroke="' + color + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>'
-      + '<text x="' + paddingX + '" y="' + (height - 8) + '" text-anchor="start" font-size="12" fill="#567082">' + escapeHtml(startLabel) + '</text>'
-      + '<text x="' + (width / 2) + '" y="' + (height - 8) + '" text-anchor="middle" font-size="12" fill="#567082">' + escapeHtml(midLabel) + '</text>'
-      + '<text x="' + (width - paddingX) + '" y="' + (height - 8) + '" text-anchor="end" font-size="12" fill="#567082">' + escapeHtml(endLabel) + '</text>'
+      + '<line class="chart-axis" x1="' + paddingX + '" y1="' + (height - paddingBottom) + '" x2="' + (width - 8) + '" y2="' + (height - paddingBottom) + '" />'
+      + '<path d="' + chart.path + '" fill="none" style="stroke:' + color + '" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>'
+      + '<text x="' + paddingX + '" y="' + (height - 8) + '" text-anchor="start">' + escapeHtml(narrow ? startLabel.slice(0, 5) : startLabel) + '</text>'
+      + (narrow ? '' : '<text x="' + (width / 2) + '" y="' + (height - 8) + '" text-anchor="middle">' + escapeHtml(midLabel) + '</text>')
+      + '<text x="' + (width - 8) + '" y="' + (height - 8) + '" text-anchor="end">' + escapeHtml(narrow ? endLabel.slice(0, 5) : endLabel) + '</text>'
       + '</svg>'
       + '<div class="chart-footer">Siste: <strong>' + escapeHtml(formatter(latest)) + '</strong>. Endring i valgt periode: <strong>'
       + escapeHtml(Number.isFinite(delta) ? formatter(delta) : '--') + '</strong>. Min/maks: ' + escapeHtml(formatter(chart.min))
@@ -526,18 +523,18 @@
       + (state.linkedRecipe ? '<div class="info-pill subtle">Oppskrift: ' + escapeHtml(state.linkedRecipe.name || 'Koblet oppskrift') + '</div>' : '')
       + ((device.activeProfileName) ? '<div class="info-pill subtle">Profil: ' + escapeHtml(device.activeProfileName) + '</div>' : '')
       + '<div class="info-pill">MAC: ' + escapeHtml(device.macAddress || '--') + '</div>'
-      + '<div class="info-pill">RSSI: ' + fmtNumber(Number(device.rssi), 0) + '</div>'
-      + '<div class="info-pill">' + (device.isLatestFirmware ? 'Siste firmware' : 'Firmware kan oppdateres') + '</div>'
+      + '<div class="info-pill">Signalstyrke (RSSI): ' + fmtNumber(Number(device.rssi), 0) + '</div>'
+      + '<div class="info-pill">' + (device.isLatestFirmware ? 'Nyeste fastvare' : 'Fastvaren kan oppdateres') + '</div>'
       + '<div class="info-pill">Filtrert bort: ' + Number(device.filteredOutCount || 0) + ' + ' + Number(analysis.displayFilteredOutCount || 0) + '</div>';
 
     els.metricsGrid.innerHTML = ''
       + '<article class="metric-card"><strong>Gravity</strong><span>' + fmtGravity(Number(analysis.currentGravity)) + '</span><small>Siste filtrerte tetthet i valgt visning.</small></article>'
       + '<article class="metric-card"><strong>Temperatur</strong><span>' + fmtTemp(Number(analysis.currentTemp)) + '</span><small>Siste filtrerte temperatur i valgt visning.</small></article>'
-      + '<article class="metric-card"><strong>Gravity Velocity</strong><span>' + fmtSigned(Number(analysis.currentGravityVelocity), 3) + '</span><small>Rapportert SG-trend fra siste punkt i visningen.</small></article>'
+      + '<article class="metric-card"><strong>Gravity-endring</strong><span>' + fmtSigned(Number(analysis.currentGravityVelocity), 3) + '</span><small>Rapportert SG-trend fra siste punkt i visningen.</small></article>'
       + '<article class="metric-card"><strong>Batteri</strong><span>' + fmtPct(Number(analysis.currentBattery)) + '</span><small>Sist aktivitet ' + escapeHtml(fmtTime(device.lastActivityTime)) + '.</small></article>'
       + '<article class="metric-card"><strong>Estimert alkohol</strong><span>' + fmtAbv(analysis.abvEstimate) + '</span><small>Beregnet fra første og siste filtrerte gravity i valgt periode.</small></article>'
       + '<article class="metric-card"><strong>OG / FG</strong><span>' + fmtSg(analysis.ogEstimate) + ' / ' + fmtSg(analysis.fgEstimate) + '</span><small>Første og siste filtrerte gravity i perioden.</small></article>'
-      + '<article class="metric-card"><strong>Attenuation</strong><span>' + fmtAttenuation(analysis.attenuationEstimate) + '</span><small>Apparent attenuation basert på filtrert kurve.</small></article>'
+      + '<article class="metric-card"><strong>Utgjæringsgrad</strong><span>' + fmtAttenuation(analysis.attenuationEstimate) + '</span><small>Tilsynelatende utgjæring, beregnet fra filtrert kurve.</small></article>'
       + '<article class="metric-card"><strong>Stiltreff</strong><span>' + escapeHtml((analysis.styleMatch && analysis.styleMatch.name) || 'Ukjent') + '</span><small>'
       + escapeHtml(analysis.styleMatch ? ('Tolket fra navn/profil med ' + analysis.styleMatch.confidenceLabel.toLowerCase() + ' sikkerhet.') : 'Ingen tydelige stilord funnet i navn eller aktiv profil.')
       + '</small></article>';
@@ -558,9 +555,9 @@
 
     els.chartGrid.innerHTML = [
       renderChart('Gravity', analysis.windowMeta.label, rows, 'gravity', 'var(--chart-gravity)', function (value) { return fmtGravity(Number(value)); }),
-      renderChart('Temperatur', 'Utvikling over tid', rows, 'temperature', 'var(--chart-temp)', function (value) { return fmtTemp(Number(value)).replace(' C', ''); }),
-      renderChart('Battery', 'Batterinivå', rows, 'battery', 'var(--chart-battery)', function (value) { return fmtPct(Number(value)).replace('%', ''); }),
-      renderChart('Gravity Velocity', 'Fermenteringstrend', rows, 'gravityVelocity', '#8959b8', function (value) { return fmtSigned(Number(value), 3); })
+      renderChart('Temperatur', 'Utvikling over tid', rows, 'temperature', 'var(--chart-temp)', function (value) { return fmtTemp(Number(value)).replace(' °C', ''); }),
+      renderChart('Batteri', 'Batterinivå', rows, 'battery', 'var(--chart-battery)', function (value) { return fmtPct(Number(value)).replace('%', ''); }),
+      renderChart('Gravity-endring', 'Gjæringstrend', rows, 'gravityVelocity', 'var(--ink-2)', function (value) { return fmtSigned(Number(value), 3); })
     ].join('');
 
     els.fermentationLog.innerHTML = ''
@@ -601,7 +598,7 @@
         'Stilvurdering': analysis.styleAssessment,
         'Modellprognose': analysis.forecast,
         'Tidsvindu': analysis.windowMeta.label + ' · ' + fmtTime(analysis.windowMeta.fromIso) + ' - ' + fmtTime(analysis.windowMeta.toIso),
-        'Filtrering': 'Backend ' + Number(analysis.device.filteredOutCount || 0) + ' · Visning ' + Number(analysis.displayFilteredOutCount || 0)
+        'Filtrering': 'Server ' + Number(analysis.device.filteredOutCount || 0) + ' · Visning ' + Number(analysis.displayFilteredOutCount || 0)
       },
       metrics: {
         'Gravity': fmtGravity(Number(analysis.currentGravity)),
@@ -609,7 +606,7 @@
         'ABV': fmtAbv(analysis.abvEstimate),
         'OG': fmtSg(analysis.ogEstimate),
         'FG': fmtSg(analysis.fgEstimate),
-        'Attenuation': fmtAttenuation(analysis.attenuationEstimate),
+        'Utgjæringsgrad': fmtAttenuation(analysis.attenuationEstimate),
         'Kcal / 0.4': fmtNumber(Number(analysis.beerOverview.kcalPer400ml), 0),
         'Karbohydrat / 0.4': fmtNumber(Number(analysis.beerOverview.carbsGPer400ml), 1) + ' g'
       },

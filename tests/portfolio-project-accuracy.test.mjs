@@ -19,11 +19,11 @@ test("public engineering portfolio contains no sample project posing as complete
 test("dive-computer project uses documented, appropriately scoped engineering results",()=>{
  const mount=projects.find(p=>p.slug==="equipment-mount-fixture");
  assert.ok(mount);
- assert.match(mount.title,/dive computer/i);
- assert.match(mount.summary,/drysuit compression/i);
- assert.ok(mount.process.some(x=>/support/i.test(x)));
- assert.ok(mount.results.some(x=>/11 minutes/.test(x)));
- assert.ok(mount.results.some(x=>/49 NOK/.test(x)));
+ assert.match(mount.title,/dykkecomputer/i);
+ assert.match(mount.summary,/tørrdrakten trykkes sammen/i);
+ assert.ok(mount.process.some(x=>/uten støtte/i.test(x)));
+ assert.ok(mount.results.some(x=>/11 minutter/.test(x)));
+ assert.ok(mount.results.some(x=>/49 kr/.test(x)));
  assert.ok(mount.materials.every(x=>x!== "PETG"),
    "Do not assert printer material before material is verified");
  assert.ok(cv.projects.some(x=>x.id==="dive-mount"));

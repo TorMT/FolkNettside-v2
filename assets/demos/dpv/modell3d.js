@@ -1,17 +1,13 @@
 /* Light 3D viewer for the DPV page: rev A2 GLB with explode, groups and picking.
- * Same three.js build as the site's CAD tool (esm.sh three@0.180.0). */
+ * Same three.js build as the site's CAD tool (src/vendor/three). */
 import {DPV_PARTS} from "../../../src/engineering/dpv-parts.js";
 
-const THREE_URL = "https://esm.sh/three@0.180.0";
+const THREE_URL = "../../../src/vendor/three/three-full.min.js";
 const GLB_URL = "../../models/dpv-reva2.glb";
 
 export async function mount({stage, msg, pick, explode, groups, views}) {
   msg.textContent = "Laster 3D-modellen …";
-  const [THREE, {OrbitControls}, {GLTFLoader}] = await Promise.all([
-    import(THREE_URL),
-    import(THREE_URL + "/examples/jsm/controls/OrbitControls.js"),
-    import(THREE_URL + "/examples/jsm/loaders/GLTFLoader.js")
-  ]);
+  const THREE = await import(THREE_URL), {OrbitControls, GLTFLoader} = THREE;
   const gltf = await new GLTFLoader().loadAsync(GLB_URL);
 
   const byNode = new Map(DPV_PARTS.map(p => [p.node, p]));

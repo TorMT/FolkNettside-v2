@@ -6,6 +6,6 @@ export function remoteViewerErrorMessage(error){
   if(/\bHTTP (?:404|410)\b/.test(detail))
     return "Filen ble ikke funnet på NTNU. Katalogen kan være utdatert eller filen flyttet. Prøv originaladressen.";
   if(/\bHTTP (?:401|403)\b/.test(detail))
-    return "NTNU krever tilgang til denne filen. V2 omgår aldri adgangskontroll. Åpne originalen og logg inn hvis du har tilgang.";
-  return "Forhåndsvisning på GitHub Pages kan være blokkert av NTNUs CORS-regler. Originalfilen kan åpnes direkte på NTNU.";
+    return "NTNU krever tilgang til denne filen. Nettsiden omgår aldri adgangskontroll. Åpne originalen og logg inn hvis du har tilgang.";
+  return "Forhåndsvisningen kan være blokkert av NTNUs regler for deling mellom nettsteder. Originalfilen kan åpnes direkte på NTNU.";
 }

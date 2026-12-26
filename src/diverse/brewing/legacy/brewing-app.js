@@ -335,12 +335,12 @@
     }
 
     els.refreshBtn.disabled = true;
-    els.refreshBtn.textContent = 'Henter live...';
+    els.refreshBtn.textContent = 'Henter …';
     els.deviceList.innerHTML = '<div class="loading">Henter hydrometerdata...</div>';
 
     try {
       const endpoint = global.FolkBrewingEndpoint && global.FolkBrewingEndpoint('rapt', 'dashboard.php');
-      if (!endpoint) throw new Error('RAPT backend is not configured for V2');
+      if (!endpoint) throw new Error('Bryggeserveren er ikke satt opp her');
       const response = await (global.FolkBrewingFetch || fetch)(endpoint + '?days=' + encodeURIComponent(state.maxDaysLoaded), { cache: 'no-store' });
       const payload = await response.json();
       if (!response.ok) throw new Error((payload && payload.error) || ('HTTP ' + response.status));
@@ -361,7 +361,7 @@
       els.fermentationLog.innerHTML = '<h3>Gjæringslogg</h3><p>Dashboardet kunne ikke hente data, så ingen logg ble generert.</p>';
     } finally {
       els.refreshBtn.disabled = false;
-      els.refreshBtn.textContent = 'Tving ny henting';
+      els.refreshBtn.textContent = 'Hent på nytt';
     }
   }
 

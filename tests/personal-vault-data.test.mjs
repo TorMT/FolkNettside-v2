@@ -19,14 +19,14 @@ test("inventory migrates legacy schema 1 and merges independent edits and tombst
  const removed=deleteInventory(merged,ingredientId(ingredient),"2026-10-10T09:02:00Z");
  assert.equal(visibleInventory(mergeInventory(old,removed)).length,1);
  assert.equal(visibleInventory(mergeInventory(removed,old)).length,1);
- assert.throws(()=>validateInventory({schemaVersion:2,entries:[...old.entries,...old.entries]}),/duplicate/);
+ assert.throws(()=>validateInventory({schemaVersion:2,entries:[...old.entries,...old.entries]}),/dobbel/);
 });
 test("inventory validates quantities and restores deleted rows only with later edits",()=>{
  const old=upsertInventory(newInventory(),ingredient,"2026-10-10T10:00:00Z");
  const deleted=deleteInventory(old,ingredientId(ingredient),"2026-10-10T11:00:00Z");
  const edited=upsertInventory(old,{...ingredient,quantity:7},"2026-10-10T12:00:00Z");
  assert.equal(visibleInventory(mergeInventory(deleted,edited))[0].quantity,7);
- assert.throws(()=>upsertInventory(old,{...ingredient,quantity:-1}),/Quantity/);
+ assert.throws(()=>upsertInventory(old,{...ingredient,quantity:-1}),/Mengde/);
 });
 const dive={siteName:"Korsvika",siteId:"P1",divedAt:"2026-09-23T12:00:00Z",maxDepthM:16,durationMinutes:42,notes:"Synthetic test record"};
 test("dive log imports, merges and preserves deletion tombstones",()=>{

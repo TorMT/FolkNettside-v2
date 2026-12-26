@@ -14,7 +14,7 @@ test("Spill tab is in the primary navigation and marks itself active",()=>{
 test("Siving-Mon is the featured game and links to a file that exists",()=>{
   assert.equal(GAMES[0].id,"siving-mon");
   const html=gamesPageHTML();
-  assert.match(html,/class="games-featured" data-game="siving-mon"/);
+  assert.match(html,/class="game-hero" data-game="siving-mon"/);
   assert.match(html,/href="\.\/games\/siving-mon\/index\.html"/);
   assert.ok(existsSync(new URL("../games/siving-mon/index.html",import.meta.url)));
 });

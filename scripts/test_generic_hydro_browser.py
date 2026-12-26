@@ -62,7 +62,7 @@ def main(url):
         if step!="file-selected":raise RuntimeError(str(step))
         wait(sid,"return document.querySelectorAll('[data-hydro-import-part]').length===2",
              "two disconnected surfaces after import")
-        initial=js(sid,"return document.body.innerText.includes('Confirm source units and Z-up')")
+        initial=js(sid,"return document.body.innerText.includes('Bekreft enhet og akse')")
         if not initial:raise RuntimeError("Unit/axis acknowledgement not enforced")
         js(sid,"document.querySelector('[data-hydro-import-part]').click();return true")
         wait(sid,"return document.querySelector('[data-hydro-import-part]')?.checked===true",
@@ -79,23 +79,23 @@ def main(url):
         wait(sid,"return !!document.querySelector('.gz-curve svg')&&!document.querySelector('#hydro-export-gz')?.disabled",
              "GZ button creates computed plot and downloadable table",seconds=60)
         js(sid,"const t=document.querySelector('#hydro-target');t.value='30.75';document.querySelector('#hydro-solve').click();return true")
-        wait(sid,"return document.querySelector('.hydro-solve-result')?.innerText.includes('volume residual')",
+        wait(sid,"return document.querySelector('.hydro-solve-result')?.innerText.includes('avvik i volum')",
              "Solve draft updates Hydro result with volume residual",seconds=45)
         js(sid,"document.querySelector('#hydro-attitude').click();return true")
         wait(sid,"return !!document.querySelector('.hydro-attitude-result')",
              "Attitude analysis action returns numerical result",seconds=60)
         js(sid,"document.querySelector('#hydro-equilibrium-heel').click();return true")
-        wait(sid,"return !!document.querySelector('.hydro-attitude-result')&&document.querySelector('.hydro-attitude-result').innerText.includes('Heel equilibrium')",
+        wait(sid,"return !!document.querySelector('.hydro-attitude-result')&&document.querySelector('.hydro-attitude-result').innerText.includes('Likevekt i krengning')",
              "Heel equilibrium button updates Hydro inspector",seconds=60)
         js(sid,"document.querySelector('#hydro-equilibrium-trim').click();return true")
-        wait(sid,"return !!document.querySelector('.hydro-attitude-result')&&document.querySelector('.hydro-attitude-result').innerText.includes('Trim equilibrium')",
+        wait(sid,"return !!document.querySelector('.hydro-attitude-result')&&document.querySelector('.hydro-attitude-result').innerText.includes('Likevekt i trim')",
              "Trim equilibrium button updates Hydro inspector",seconds=60)
         assert_exports=js(sid,"return !!document.querySelector('#hydro-export-table')&&!document.querySelector('#hydro-export-table').disabled")
         if not assert_exports:raise RuntimeError("Hydrostatic CSV export is disabled")
         # Actual point-weight UI integration: mass added at (x=1, y=.5, z=2)
         # must increase displacement and produce BOTH updated GM directions.
         js(sid,"const w=document.querySelector('#hydro-point-weights');w.value='1,1,0.5,2';w.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('#hydro-point-apply').click();return true")
-        wait(sid,"return !!document.querySelector('.hydro-point-summary')&&document.querySelector('.hydro-point-summary').innerText.includes('GM transverse')&&document.querySelector('.hydro-point-summary').innerText.includes('GM longitudinal')",
+        wait(sid,"return !!document.querySelector('.hydro-point-summary')&&document.querySelector('.hydro-point-summary').innerText.includes('GM tverrskips')&&document.querySelector('.hydro-point-summary').innerText.includes('GM langskips')",
             "Point weight recalculates loaded displacement and both initial GM axes",seconds=60)
         loaded=js(sid,"return document.querySelector('.hydro-point-summary')?.innerText||''")
         if "31.750" not in loaded:raise RuntimeError("Point-weight mass balance failed: "+repr(loaded))

@@ -97,3 +97,16 @@ When a project with a 3D model is finished and marked "Klar til prototype", also
 ## "Sist oppdatert" on the front page
 
 The list is built from the newest `log` entry of each project and from `data/updates.json`. When a change visitors will notice is not in a project log, add one line first in `data/updates.json` (date, title, a short Norwegian text, route), and remove entries older than about two months.
+
+## Look of the site (every new page and project)
+
+- The common look is in `assets/pages.css`: black ground, white text, one warm accent, one large thin heading, a short sentence, then what
+  the visitor came for. Lines and space instead of boxes in boxes. No kicker labels, badges, gradients or decorative animation.
+- Colours only from the CSS variables, never hard-coded, so light mode, the other accents and high contrast keep working. Text on the
+  accent is `var(--on-accent)`. Text is 16 px, never under 13 px; touch targets are 44 px.
+- Rarely used controls go in `<details>`. Results are large. Fields have their label above.
+- Norwegian in all sections, plain words for a visitor. No text about how the site is built.
+- A project with a 3D model gets a `scene` in `data/projects.json` (`src/projects/scene-config.js`): the model is the background of its page.
+  A project without one still gets the same calm page, with its pictures large.
+- Page styles: `pages-study.css`, `pages-tools.css`, `pages-chem.css`, `pages-diverse.css`, `pages-about.css`; Engineering is `workspace.css`.
+- Libraries are served from `src/vendor/`. Do not add new scripts from other servers.

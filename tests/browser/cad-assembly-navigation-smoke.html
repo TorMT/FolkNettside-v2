@@ -34,7 +34,7 @@ try{
  check(thruster,"Thruster front and rear not merged into common group");
  thruster.click();
  const selectedIds=["thr-f","thr-b"];
- check($("[data-cad-selected]").textContent.includes("2 component"),"Thruster group selection did not include two parts");
+ check($("[data-cad-selected]").textContent.includes("2 deler"),"Thruster group selection did not include two parts");
  const slider=$("[data-cad-group-explode]");
  slider.value="1";slider.dispatchEvent(new Event("input",{bubbles:true}));
  check(view.actions.getExplodeState().selected===1,"Selected-group explosion slider is disconnected");
@@ -54,11 +54,11 @@ try{
  const hullChild=[...group.querySelectorAll("button")].find(item=>item.textContent.includes("Fremre (2)"));
  check(hullChild,"Hierarchy did not retain two nested fore hull panels");
  hullChild.click();
- check($("[data-cad-selected]").textContent.includes("2 component"),"Nested subgroup selection failed");
+ check($("[data-cad-selected]").textContent.includes("2 deler"),"Nested subgroup selection failed");
  $("[data-cad-hydro-run]").click();
- check($("[data-cad-hydro-result]").textContent.includes("Hydro blocked"),
+ check($("[data-cad-hydro-result]").textContent.includes("Kan ikke regne"),
   "Open CAD panels must fail Hydro mesh validation, not invent buoyancy");
- check(!$("[data-cad-hydro-result]").textContent.includes("volume="),
+ check(!$("[data-cad-hydro-result]").textContent.includes("volum "),
   "Hydro displayed numeric results for invalid CAD geometry");
  const old=view.actions.cameraState();
  canvas.focus();

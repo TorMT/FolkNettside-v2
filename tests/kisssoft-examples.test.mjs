@@ -34,7 +34,7 @@ test("both internal ring examples have consistent native geometry and Z012RS sup
     assert.ok(Math.abs(pair.velocityRatio-20/225)<1e-12);
     assert.ok(Math.abs(pair.centerDistance-model.sourceCenterDistance)<.0001,
       name+" source center distance does not match unshifted helical nominal pitch");
-    assert.match(kisssoftDiagram(model),/Conceptual internal ring/);
+    assert.match(kisssoftDiagram(model),/Innvendig tannkrans/);
   }
 });
 test("external helical example has correct center distance, sign and native beta",async()=>{

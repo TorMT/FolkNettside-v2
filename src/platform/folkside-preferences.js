@@ -8,7 +8,7 @@ import {getFolkAccessToken,getFolkAccountSnapshot,validateFolkAuthConfig}
   from "./folkside-auth.js";
 export const APPEARANCE_FIELDS=Object.freeze({
   mode:["system","light","dark"],
-  accent:["magenta","teal","blue","amber","graphite"],
+  accent:["sunset","magenta","teal","blue","amber","graphite"],
   density:["comfortable","compact"],
   motion:["system","reduced"],
   contrast:["standard","high"]

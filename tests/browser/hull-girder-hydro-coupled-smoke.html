@@ -84,9 +84,9 @@ try{
   check(document.querySelector(".hull-fem-load-chart"),"Signed buoyancy and gravity chart missing");
   check(document.querySelectorAll(".hull-fem-diagram").length===2,
     "Coupled result missing bending stress/deflection diagrams");
-  check(document.querySelector("#panel").textContent.includes("Integrated buoyancy"),
+  check(document.querySelector("#panel").textContent.includes("Samlet oppdrift"),
     "Transferred buoyancy summary missing");
-  check(document.querySelector("#panel").textContent.includes("Support reactions"),
+  check(document.querySelector("#panel").textContent.includes("Krefter i opplagrene"),
     "Explicit support reactions missing");
   check(document.querySelectorAll(".hull-fem-action-chart").length===2,
     "Shear and bending-moment charts missing from combined result");
@@ -105,18 +105,18 @@ try{
     "Longitudinal EI and mass station preview missing");
   check(document.querySelector("#girder-export-sections"),
     "Section stiffness and mass CSV export action missing");
-  check(document.querySelector("#panel").textContent.includes("Pitch-moment equilibrium error"),
+  check(document.querySelector("#panel").textContent.includes("Avvik i momentbalansen"),
     "Independent pitch-moment residual missing");
-  check(document.querySelector("#panel").textContent.includes("Maximum deflection location"),
+  check(document.querySelector("#panel").textContent.includes("Sted for største nedbøyning"),
     "Continuous FEM deflection maximum location missing");
   const derivedPanel=hullGirderPanelHTML({caseInput:{sectionText,
     sectionMassMode:"independent"},result:sectionBeam});
   const preview=document.createElement("div");
   preview.innerHTML=derivedPanel.summary+derivedPanel.results;
   check(preview.querySelector(".hull-fem-section-sketch"),"Derived section Y/Z sketch missing");
-  check(preview.textContent.includes("Gross structural member mass"),
+  check(preview.textContent.includes("Masse av platene og stiverne"),
     "Calculated structural material mass not reported");
-  check(preview.textContent.includes("Elastic NA"),"Section neutral-axis preview missing");
+  check(preview.textContent.includes("Nøytralakse"),"Section neutral-axis preview missing");
   document.body.dataset.status="pass";
   document.querySelector("#result").textContent=
     "PASS: actual Hydro pressure -> X stations -> beam reactions, floating guard and combined signed-load UI";

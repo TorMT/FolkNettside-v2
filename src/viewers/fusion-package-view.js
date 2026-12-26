@@ -5,7 +5,7 @@ import {downloadFusionScriptPackage} from "../engineering/fusion-installer.js";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>
  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const label=name=>String(name||"Untitled").split("/").pop();
+const label=name=>String(name||"Uten navn").split("/").pop();
 
 /** Archive-level preview, never a fake representation of proprietary B-rep. */
 export async function renderFusionPackage(container,buffer,name){
@@ -19,30 +19,30 @@ export async function renderFusionPackage(container,buffer,name){
    entries.reduce((sum,doc)=>sum+(doc.neutral?.length||0),0);
  const savedPreviewCount=entries.filter(doc=>doc.preview).length;
  container.innerHTML='<section class="fusion-inspector">'+
-  '<header class="fusion-inspector-heading"><div><span class="project-kicker">Autodesk Fusion archive</span>'+
-  '<h2>'+esc(archive.name)+'</h2><p>'+esc(archive.format)+' · '+archive.entries+' archive entries · '+
-  archive.designsTotal+' embedded design(s)</p></div>'+
-  (hasGeometry?'<button class="btn primary" type="button" data-fusion-model>Open available 3D geometry</button>':'')+
+  '<header class="fusion-inspector-heading"><div>'+
+  '<h2>'+esc(archive.name)+'</h2><p>'+esc(archive.format)+' · '+archive.entries+' filer i arkivet · '+
+  archive.designsTotal+' design</p></div>'+
+  (hasGeometry?'<button class="btn primary" type="button" data-fusion-model>Åpne tilgjengelig 3D-geometri</button>':'')+
   '</header>'+
-  '<section class="fusion-geometry-state" aria-label="3D import capability">'+
-  '<strong>'+(hasGeometry?'Some real 3D geometry is available':'Native Fusion solids are not directly viewable')+'</strong>'+
-  '<p>'+esc(archive.designsTotal)+' embedded Fusion designs · '+
-    esc(savedPreviewCount)+' saved 2D previews · '+
-    esc(neutralCount)+' neutral geometry file(s). '+
+  '<section class="fusion-geometry-state" aria-label="Om 3D-visning">'+
+  '<strong>'+(hasGeometry?'Noe 3D-geometri kan vises':'Fusion-legemene kan ikke vises direkte')+'</strong>'+
+  '<p>'+esc(archive.designsTotal)+' Fusion-design · '+
+    esc(savedPreviewCount)+' lagrede 2D-bilder · '+
+    esc(neutralCount)+' nøytrale geometrifiler. '+
     (hasGeometry?
-      'The 3D button opens the first supported embedded mesh or CAD file; this may be only part of the assembly.':
-      'An F3Z contains native F3D designs. Saved pictures are not rotatable solids, and FolkNet cannot reconstruct their proprietary geometry on its own.')+
+      '3D-knappen åpner den første støttede mesh- eller CAD-filen; det kan være bare en del av sammenstillingen.':
+      'En F3Z inneholder F3D-design i Fusions eget format. Lagrede bilder kan ikke roteres.')+
   '</p>'+
-  '<p>For a complete interactive assembly, open the top-level design in Autodesk Fusion, run the FolkNetFusion export script and import its resulting Engineering ZIP here. The original F3Z stays unchanged.</p>'+
-  '<button class="btn" type="button" data-fusion-export-script>Get Fusion export script (.zip)</button>'+
+  '<p>Vil du se hele sammenstillingen, åpne toppdesignet i Autodesk Fusion, kjør eksportskriptet FolkNetFusion og importer ZIP-filen i Engineering. F3Z-filen endres ikke.</p>'+
+  '<button class="btn" type="button" data-fusion-export-script>Last ned eksportskriptet (.zip)</button>'+
   '</section>'+
   '<div class="fusion-inspector-layout">'+
-  '<aside class="fusion-design-list" aria-label="Archive designs">'+
-  '<h3>Designs / documents</h3>'+
+  '<aside class="fusion-design-list" aria-label="Design i arkivet">'+
+  '<h3>Design og dokumenter</h3>'+
   entries.map((entry,i)=>'<button type="button" data-fusion-design="'+i+'" '+
    (i===0?'aria-pressed="true"':'aria-pressed="false"')+'>'+
    '<span>'+esc(label(entry.path))+'</span>'+
-   '<small>'+esc(entry.preview?"Saved preview":entry.error?"Cannot inspect":"Archive document")+'</small>'+
+   '<small>'+esc(entry.preview?"Lagret bilde":entry.error?"Kan ikke leses":"Dokument")+'</small>'+
    '</button>').join("")+
   '</aside>'+
   '<div class="fusion-design-content" data-fusion-content></div></div>'+
@@ -66,26 +66,26 @@ export async function renderFusionPackage(container,buffer,name){
      urls.push(url);
      const picture=document.createElement("img");
      picture.className="fusion-native-thumbnail";
-     picture.alt="Original Fusion archive thumbnail (flat image, not interactive 3D geometry)";
+     picture.alt="Miniatyrbilde fra Fusion-filen (flatt bilde, ikke 3D)";
      picture.src=url;picture.decoding="async";
      slot.append(picture);
      const caption=document.createElement("p");caption.className="muted";
-     caption.textContent="Saved 2D preview · "+preview.path;
+     caption.textContent="Lagret 2D-bilde · "+preview.path;
      slot.append(caption);
    }else{
      const notice=document.createElement("p");notice.className="muted";
      notice.textContent=chosen.error?
-       "Embedded document cannot be inspected: "+chosen.error:
-       "No saved preview found in this design. The original native CAD model is retained in the archive.";
+       "Dokumentet kan ikke leses: "+chosen.error:
+       "Dette designet har ikke noe lagret bilde. Selve CAD-modellen ligger i arkivet.";
      slot.append(notice);
    }
    const details=document.createElement("p");
-   details.textContent=(chosen.entries||0)+" document entries"+
-     (chosen.neutral?.length?" · "+chosen.neutral.length+" neutral geometry file(s)":"");
+   details.textContent=(chosen.entries||0)+" filer i dokumentet"+
+     (chosen.neutral?.length?" · "+chosen.neutral.length+" nøytrale geometrifiler":"");
    slot.append(details);
    if(chosen.neutral?.length){
      const p=document.createElement("p");p.className="muted";
-     p.textContent="Previewable geometry: "+chosen.neutral.slice(0,8).map(label).join(", ");
+     p.textContent="Geometri som kan vises: "+chosen.neutral.slice(0,8).map(label).join(", ");
      slot.append(p);
    }
  }
@@ -95,19 +95,19 @@ export async function renderFusionPackage(container,buffer,name){
  const exportScript=$("[data-fusion-export-script]");
  exportScript?.addEventListener("click",async()=>{
    exportScript.disabled=true;
-   status.textContent="Preparing local Fusion STEP export helper…";
+   status.textContent="Lager eksportskriptet …";
    try{
      await downloadFusionScriptPackage();
-     if(!disposed)status.textContent="Fusion script downloaded. Extract it, add FolkNetFusion in Fusion Scripts and Add-ins, run it on the open top-level assembly and import the generated Engineering ZIP.";
+     if(!disposed)status.textContent="Skriptet er lastet ned. Pakk det ut, legg til FolkNetFusion under Scripts and Add-ins i Fusion, kjør det på sammenstillingen og importer ZIP-filen i Engineering.";
    }catch(error){
-     if(!disposed)status.textContent="Script download failed: "+String(error?.message||error)+
-       ". Open Engineering / CAD for the direct Python script link.";
+     if(!disposed)status.textContent="Kunne ikke laste ned skriptet: "+String(error?.message||error)+
+       ". Åpne Engineering / CAD for en direkte lenke.";
    }finally{if(!disposed)exportScript.disabled=false}
  });
  const open3D=$("[data-fusion-model]");
  open3D?.addEventListener("click",async()=>{
    open3D.disabled=true;
-   status.textContent="Reading real embedded neutral geometry locally…";
+   status.textContent="Leser geometrien i nettleseren …";
    try{
      const model=await parseFusionArchive(buffer.slice(0),name);
      if(disposed)return;
@@ -116,22 +116,22 @@ export async function renderFusionPackage(container,buffer,name){
      const rendered=await renderModelWorkbench(three,model);
      if(disposed){rendered?.cleanup?.();return}
      modelCleanup=rendered?.cleanup||(()=>{});
-     status.textContent="Interactive 3D · "+model.components.filter(part=>part.geometry).length+
-       " visible mesh component(s) from "+(model.source.archiveEntries?
-         model.source.archiveEntries.length+" "+model.source.embeddedFormat+" bodies"+
-         (model.source.omittedBodies?" (+"+model.source.omittedBodies+" not loaded)":""):
+     status.textContent="3D · "+model.components.filter(part=>part.geometry).length+
+       " synlige deler fra "+(model.source.archiveEntries?
+         model.source.archiveEntries.length+" "+model.source.embeddedFormat+" legemer"+
+         (model.source.omittedBodies?" (+"+model.source.omittedBodies+" ikke lastet)":""):
          model.source.archiveEntry+" ("+model.source.embeddedFormat+")")+
-       ". This is the embedded neutral geometry, not necessarily the entire Fusion assembly.";
+       ". Dette er geometrien som ligger i filen, ikke nødvendigvis hele sammenstillingen.";
      three.scrollIntoView?.({block:"nearest"});
    }catch(error){
      if(disposed)return;
      three.hidden=true;
-     status.textContent="Could not load 3D geometry: "+String(error?.message||error)+
-       ". The archive and any original thumbnail remain available.";
+     status.textContent="Kunne ikke vise 3D-geometrien: "+String(error?.message||error)+
+       ". Arkivet og eventuelle bilder kan fortsatt brukes.";
    }finally{if(!disposed)open3D.disabled=false}
  });
- return {info:archive.format+" · "+archive.designsTotal+" nested design(s) · "+
-   (hasGeometry?"neutral 3D available":"native archive/thumbnail only"),
+ return {info:archive.format+" · "+archive.designsTotal+" design · "+
+   (hasGeometry?"3D tilgjengelig":"bare arkiv og bilder"),
    cleanup(){
      disposed=true;modelCleanup();
      for(const url of urls)URL.revokeObjectURL(url);

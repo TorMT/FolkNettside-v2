@@ -44,7 +44,7 @@ test("Google session and FolkNet session remain separate in account settings",()
    folkAccount:{status:"signed-in",user:{email:"cloud@example.org"}}});
  assert.match(html,/Google \/ Drive/);
  assert.match(html,/drive@example.org/);
- assert.match(html,/FolkNet private cloud \/ Supabase/);
+ assert.match(html,/FolkNet-konto/);
  assert.match(html,/cloud@example.org/);
  assert.match(html,/data-folk-signout/);
  assert.match(html,/data-folk-probe/);

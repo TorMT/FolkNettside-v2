@@ -11,7 +11,7 @@ test("failed text and binary previews never print URL tokens in UI-visible error
    for(const fn of [fetchText,fetchBoundedBuffer]){
      await assert.rejects(fn(target),error=>{
        assert.match(error.message,/HTTP 403/);
-       assert.match(error.message,/file preview/);
+       assert.match(error.message,/Kunne ikke hente filen/);
        assert.doesNotMatch(error.message,/password|private123|token|abc|untrusted\.example/);
        return true;
      });

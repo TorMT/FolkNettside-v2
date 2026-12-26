@@ -18,16 +18,16 @@ test("beam equilibrium moment residual and shear/moment diagrams render with uni
  assert.ok(Math.abs(r.equilibriumAudit.momentResidualNm)<.01);
  const shear=hullGirderActionDiagram(r,{metric:"shear"});
  const moment=hullGirderActionDiagram(r,{metric:"moment"});
- assert.match(shear,/beam shear force V/);
- assert.match(moment,/bending moment M/);
+ assert.match(shear,/Skjærkraft V/);
+ assert.match(moment,/Bøyemoment M/);
  assert.match(shear,/kN/);
  assert.match(moment,/kN·m/);
  assert.match(moment,/<path d="M/);
  assert.equal(hullGirderActionDiagram(r,{metric:"invalid"}),"");
  const panel=hullGirderPanelHTML({result:r});
  assert.equal((panel.results.match(/class="hull-fem-action-chart"/g)||[]).length,2);
- assert.match(panel.summary,/Pitch-moment equilibrium error/);
- assert.match(panel.summary,/Maximum deflection location/);
+ assert.match(panel.summary,/Avvik i momentbalansen/);
+ assert.match(panel.summary,/Sted for største nedbøyning/);
 });
 
 test("response CSV preserves each element-side X and SI force/stress units",()=>{

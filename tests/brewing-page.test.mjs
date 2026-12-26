@@ -5,21 +5,21 @@ import {brewingPageHTML,LEGACY_BREWING_URL} from "../src/diverse/brewing-page.js
 test("signed-out Brewing stays local and never renders a module OAuth control",()=>{
   const html=brewingPageHTML({account:{status:"signed-out"}});
   assert.match(html,/Hydrometer/);
-  assert.match(html,/Brew logs/);
-  assert.match(html,/Recipes/);
+  assert.match(html,/>Logger</);
+  assert.match(html,/>Oppskrifter</);
   assert.match(html,/value="local"/);
   assert.doesNotMatch(html,/connectGoogleDriveBtn/);
   assert.doesNotMatch(html,/syncSelectedDriveBtn/);
-  assert.doesNotMatch(html,/Default Drive folder/);
+  assert.doesNotMatch(html,/Standardmappe i Drive/);
   assert.ok(html.includes(LEGACY_BREWING_URL));
 });
 
 test("signed-in Brewing exposes Drive sync but still has no second login button",()=>{
   const html=brewingPageHTML({account:{status:"signed-in",profile:{name:"Test User"}}});
-  assert.match(html,/Signed in · Test User/);
+  assert.match(html,/Innlogget som Test User/);
   assert.match(html,/syncSelectedDriveBtn/);
   assert.match(html,/driveRootUrlInput/);
-  assert.match(html,/site account connected/);
+  assert.match(html,/konto koblet/);
   assert.doesNotMatch(html,/connectGoogleDriveBtn/);
 });
 

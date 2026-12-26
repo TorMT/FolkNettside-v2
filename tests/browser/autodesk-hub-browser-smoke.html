@@ -60,7 +60,7 @@ try{
  stop();
  const unavailable=document.querySelector("#unconfigured");
  const stop2=mountAutodeskHubBrowser(unavailable,{configLoader:async()=>null});
- await wait(()=>unavailable.textContent.includes("not connected"));
+ await wait(()=>unavailable.textContent.includes("ikke koblet til"));
  check(!unavailable.querySelector('[data-aps-open]'),
    "Unconfigured hub browser must never fake a signed-in hub");
  stop2();

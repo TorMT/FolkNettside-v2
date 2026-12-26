@@ -1656,7 +1656,7 @@
   },
   {
     "slug": "pitch-drive-wind-turbine",
-    "title": "Wind turbine pitch drive",
+    "title": "Pitch-drev til vindturbin",
     "type": "design",
     "status": "Designprosjekt / konseptmodell",
     "year": 2025,
@@ -1696,43 +1696,48 @@
   },
   {
     "slug": "equipment-mount-fixture",
-    "title": "3D-printed dive computer mount",
+    "title": "Feste til dykkecomputer",
     "type": "physical",
-    "status": "fabricated prototype",
+    "status": "Bygget prototype",
     "year": 2026,
-    "summary": "Parametric Fusion 360 replacement for a dive computer strap, using elastic loops to accommodate drysuit compression.",
-    "problem": "A conventional strap can become loose as a drysuit compresses during descent. A replacement strap assembly was costly.",
-    "solution": "Designed a hinged attachment to fit the existing computer and 3D-printed a support-free part with loops for elastic straps.",
+    "summary": "Et 3D-printet feste som erstatter klokkeremmen. Elastiske stropper følger med når tørrdrakten trykkes sammen.",
+    "problem": "En vanlig rem blir løs når tørrdrakten trykkes sammen på vei ned. En ny original rem var dyr.",
+    "solution": "Et hengslet feste som passer på computeren jeg har, printet uten støtte og med løkker til elastiske stropper.",
     "skills": [
       "Fusion 360",
-      "Parametric CAD",
-      "Design for additive manufacturing",
+      "Parametrisk CAD",
+      "Design for 3D-printing",
       "Prototyping",
-      "Fit and tolerance"
+      "Passform og toleranser"
     ],
     "tools": [
       "Fusion 360",
-      "3D printer",
-      "Elastic straps"
+      "3D-printer",
+      "Elastiske stropper"
     ],
     "materials": [],
     "process": [
-      "Document dimensions and attachment constraints on the existing dive computer",
-      "Model a hinge and attachment loops for an elastic bungee-style strap",
-      "Orient geometry so it can print without support structures",
-      "Prototype and fit the hinged attachment",
-      "Attach inexpensive elastic straps through the printed loops"
+      "Målte computeren og festepunktene",
+      "Modellerte hengsel og løkker til en elastisk stropp",
+      "Snudde delen slik at den kan printes uten støtte",
+      "Printet og prøvde passformen",
+      "Festet rimelige elastiske stropper i løkkene"
     ],
     "results": [
-      "Working printed attachment replacing the original strap arrangement",
-      "Approximately 11 minutes per print, including setup",
-      "Reported total cost: 49 NOK, versus more than 400 NOK for the replacement strap"
+      "Et feste som virker og erstatter den originale remmen",
+      "Omtrent 11 minutter per print, med oppsett",
+      "Totalpris 49 kr, mot over 400 kr for ny rem"
     ],
     "gallery": [
       {
-        "src": "./assets/demos/equipment-mount-fixture/img/dive-computer-mount.webp",
-        "alt": "Dykkecomputerfeste fra den eksisterende engineering-porteføljen",
-        "caption": "Dokumentert design og montering av 3D-printet dykkecomputerfeste"
+        "src": "./assets/demos/equipment-mount-fixture/img/feste-for.webp",
+        "alt": "Dykkecomputeren på armen",
+        "caption": "Sett fra siden, med de elastiske stroppene rundt armen"
+      },
+      {
+        "src": "./assets/demos/equipment-mount-fixture/img/feste-etter.webp",
+        "alt": "Dykkecomputeren på armen med det blå 3D-printede festet synlig",
+        "caption": "Det blå festet er 3D-printet og holder stroppene"
       }
     ],
     "files": [
@@ -1741,7 +1746,7 @@
         "url": "./assets/demos/equipment-mount-fixture/dive-computer-mount.pdf"
       }
     ],
-    "coverImage": "./assets/demos/equipment-mount-fixture/img/dive-computer-mount.webp"
+    "coverImage": "./assets/demos/equipment-mount-fixture/img/feste-etter.webp"
   },
   {
     "slug": "hydro-tool",
@@ -1785,18 +1790,18 @@
   },
   {
     "slug": "dive-explorer",
-    "title": "Dive Explorer / Dykkekart",
+    "title": "Dykkekart",
     "type": "software",
-    "status": "first release",
+    "status": "I bruk",
     "year": 2026,
-    "summary": "Map-based catalogue for dive sites, wrecks and marine observations in Trondheimsfjorden.",
-    "problem": "Dive sites and observations are spread across separate lists and maps.",
-    "solution": "A source-aware geographic interface for exploring public sites, wrecks and observed wildlife.",
+    "summary": "Kart over dykkesteder, vrak og marine observasjoner i Trondheimsfjorden.",
+    "problem": "Dykkesteder og observasjoner er spredt på mange lister og kart.",
+    "solution": "Ett kart der du kan utforske dykkesteder, vrak og dyreliv, og se hvor opplysningene kommer fra.",
     "skills": [
-      "GIS / Leaflet",
-      "Data modelling",
+      "GIS og Leaflet",
+      "Datamodellering",
       "JavaScript",
-      "Mapping"
+      "Kart"
     ],
     "tools": [
       "Leaflet",
@@ -1805,19 +1810,19 @@
     ],
     "materials": [],
     "process": [
-      "Organize site and wreck references into structured location data",
-      "Build a searchable map with separate site categories and information panels",
-      "Support private dive-log workflows separately from public map data"
+      "Samlet steder og vrak i strukturerte stedsdata",
+      "Bygde et søkbart kart med egne kategorier og informasjon om hvert sted",
+      "Holdt den private dykkeloggen adskilt fra det offentlige kartet"
     ],
     "results": [
-      "Working dive-site explorer with curated geographic data",
-      "Public maps and personal data remain separate"
+      "Et kart som virker, med utvalgte stedsdata",
+      "Offentlig kart og private data er adskilt"
     ],
     "gallery": [
       {
         "src": "./assets/demos/dive-explorer/img/dive-explorer.webp",
-        "alt": "Kartgrensesnitt fra det eksisterende Dive Explorer-prosjektet",
-        "caption": "Dive Explorer: kart og filtrering av dykkesteder"
+        "alt": "Kart med dykkesteder og filtre",
+        "caption": "Kart og filtrering av dykkesteder"
       }
     ],
     "files": [],
@@ -1826,18 +1831,18 @@
   },
   {
     "slug": "code-file-viewers",
-    "title": "Engineering code and file viewers",
+    "title": "Visning av kode og filer",
     "type": "software",
-    "status": "active development",
+    "status": "Under utvikling",
     "year": 2026,
-    "summary": "In-browser previews for code, Jupyter notebooks, documents and engineering files.",
-    "problem": "Technical files frequently require different desktop tools for quick inspection.",
-    "solution": "Route supported file types to specialized viewers and offer the original source as a fallback.",
+    "summary": "Viser kode, Jupyter-notatbøker, dokumenter og tekniske filer rett i nettleseren.",
+    "problem": "Tekniske filer krever ofte hvert sitt program bare for å se på dem.",
+    "solution": "Hver filtype åpnes i en egen visning, med lenke til originalen når den ikke kan vises.",
     "skills": [
       "JavaScript",
-      "Code viewing",
-      "Jupyter notebooks",
-      "File formats"
+      "Kodevisning",
+      "Jupyter-notatbøker",
+      "Filformater"
     ],
     "tools": [
       "JavaScript",
@@ -1845,19 +1850,19 @@
     ],
     "materials": [],
     "process": [
-      "Identify file formats and safe preview limits",
-      "Build dedicated viewers for code and document types",
-      "Test source highlighting, notebook rendering and fallback links"
+      "Fant ut hvilke filtyper som trygt kan vises, og hvor store de kan være",
+      "Bygde egne visninger for kode og dokumenter",
+      "Testet fargelegging av kode, notatbøker og lenker til originalen"
     ],
     "results": [
-      "Reusable file-preview components integrated into FolkNet",
-      "Direct original-file fallback when browser security blocks remote fetches"
+      "Filvisning som brukes på hele nettsiden",
+      "Direkte lenke til originalen når nettleseren ikke får hente filen"
     ],
     "gallery": [
       {
         "src": "./assets/demos/code-file-viewers/img/code-viewer.webp",
-        "alt": "Kodeviser fra den opprinnelige engineering-porteføljen",
-        "caption": "Kode- og filvisning i nettleseren"
+        "alt": "Python-kode med fargemerking og knapper for å kjøre den",
+        "caption": "Python kan endres og kjøres i nettleseren"
       }
     ],
     "files": [],
@@ -1866,17 +1871,17 @@
   },
   {
     "slug": "coolprop-workbench",
-    "title": "CoolProp thermodynamics workbench",
+    "title": "Termodynamikk med CoolProp",
     "type": "software",
-    "status": "prototype / active development",
+    "status": "Under utvikling",
     "year": 2026,
-    "summary": "Thermodynamic property calculation and reference tools in the browser.",
-    "problem": "Repeated lookup of fluid properties and unit conversions interrupts technical calculations.",
-    "solution": "Bring common fluid properties, conversions and reference tables into one engineering workspace.",
+    "summary": "Stoffdata og termodynamiske beregninger i nettleseren.",
+    "problem": "Å slå opp stoffdata og regne om enheter bryter opp arbeidet med en beregning.",
+    "solution": "Stoffdata, omregning og tabeller samlet på ett sted.",
     "skills": [
-      "Thermodynamics",
+      "Termodynamikk",
       "CoolProp",
-      "Numerical tools",
+      "Numeriske verktøy",
       "WebAssembly"
     ],
     "tools": [
@@ -1885,19 +1890,19 @@
     ],
     "materials": [],
     "process": [
-      "Implement property inputs and fluid selection",
-      "Integrate thermodynamic engine and reference tables",
-      "Add validation for physically invalid states and computed results"
+      "Laget valg av stoff og tilstand",
+      "Koblet til beregningsmotoren og tabellene",
+      "La til kontroll av tilstander som ikke er fysisk mulige"
     ],
     "results": [
-      "Interactive property calculation workspace",
-      "Reference and table tools for engineering study"
+      "Et verktøy for stoffdata og tilstander",
+      "Tabeller til bruk i studiet"
     ],
     "gallery": [
       {
         "src": "./assets/demos/coolprop-workbench/img/coolprop-workbench.webp",
-        "alt": "CoolProp-grensesnitt hentet fra den eksisterende engineering-porteføljen",
-        "caption": "CoolProp: fluiddata og termodynamiske egenskaper"
+        "alt": "Trykk mot entalpi for vann, med metningskurven og et beregnet punkt",
+        "caption": "Diagram for vann med det beregnede punktet"
       }
     ],
     "files": [],
@@ -1906,17 +1911,17 @@
   },
   {
     "slug": "crystal-viewer",
-    "title": "Crystal structures 3D viewer",
+    "title": "Krystallstrukturer i 3D",
     "type": "software",
-    "status": "active",
+    "status": "I bruk",
     "year": 2026,
-    "summary": "Interactive 3D visualization of common crystal structures and geometric relationships.",
-    "problem": "Crystal structures are hard to inspect from static textbook illustrations.",
-    "solution": "Interactive views with configurable structures and geometric inspections.",
+    "summary": "Vanlige krystallstrukturer i 3D, med mål og geometri.",
+    "problem": "Krystallstrukturer er vanskelige å se for seg fra tegninger i en lærebok.",
+    "solution": "En 3D-visning der strukturen kan endres, snus og måles.",
     "skills": [
-      "3D visualization",
-      "Materials",
-      "Chemistry",
+      "3D-visualisering",
+      "Materialer",
+      "Kjemi",
       "JavaScript"
     ],
     "tools": [
@@ -1925,18 +1930,18 @@
     ],
     "materials": [],
     "process": [
-      "Represent lattice arrangements parametrically",
-      "Build an interactive scene with camera controls",
-      "Add geometry and coordination tools"
+      "Beskrev gitterne med parametere",
+      "Bygde en 3D-scene som kan snus",
+      "La til verktøy for geometri og koordinasjon"
     ],
     "results": [
-      "Interactive educational crystal-structure viewer"
+      "En 3D-visning til bruk i undervisning og studier"
     ],
     "gallery": [
       {
         "src": "./assets/demos/crystal-viewer/img/krystall-viewer.webp",
-        "alt": "3D-krystallstrukturviewer fra engineering-porteføljen",
-        "caption": "Krystallstruktur: interaktiv tredimensjonal visualisering"
+        "alt": "Krystallstruktur i 3D med to slags atomer",
+        "caption": "Strukturen kan snus og måles"
       }
     ],
     "files": [],
@@ -1945,17 +1950,17 @@
   },
   {
     "slug": "periodic-table",
-    "title": "Interactive periodic table",
+    "title": "Periodesystemet",
     "type": "software",
-    "status": "active",
+    "status": "I bruk",
     "year": 2026,
-    "summary": "Responsive periodic table and element properties for engineering study.",
-    "problem": "Comparing elemental properties across sources is inefficient.",
-    "solution": "A filterable materials and chemistry reference interface with property lookups.",
+    "summary": "Periodesystem med egenskapene til grunnstoffene.",
+    "problem": "Det tar tid å sammenligne egenskaper fra flere kilder.",
+    "solution": "Et oppslagsverk der grunnstoffene kan filtreres og sammenlignes.",
     "skills": [
-      "Chemistry",
-      "Materials",
-      "Data visualization",
+      "Kjemi",
+      "Materialer",
+      "Datavisualisering",
       "Frontend"
     ],
     "tools": [
@@ -1964,18 +1969,18 @@
     ],
     "materials": [],
     "process": [
-      "Build a data-driven periodic table",
-      "Add filters and element detail views",
-      "Integrate reference properties into a responsive layout"
+      "Bygde tabellen fra data",
+      "La til filtre og en side for hvert grunnstoff",
+      "Tilpasset oppsettet til mobil"
     ],
     "results": [
-      "Interactive periodic-table reference"
+      "Et periodesystem til oppslag"
     ],
     "gallery": [
       {
         "src": "./assets/demos/periodic-table/img/periodic-table-viewer.webp",
-        "alt": "Periodisk tabell fra engineering-porteføljen",
-        "caption": "Filtrerbar periodisk tabell"
+        "alt": "Periodesystem med symbol, navn og atommasse",
+        "caption": "Velg selv hvilken verdi som vises i rutene"
       }
     ],
     "files": [],
@@ -1984,17 +1989,17 @@
   },
   {
     "slug": "quiz-module",
-    "title": "Quiz and study module",
+    "title": "Quiz",
     "type": "software",
-    "status": "active development",
+    "status": "Under utvikling",
     "year": 2026,
-    "summary": "Reusable quiz interface for course material, chapters and targeted review.",
-    "problem": "Students need to focus revision on the questions they have not mastered.",
-    "solution": "Study and practice modes with chapter filtering and wrong-answer review.",
+    "summary": "Quiz til fagene, med kapitler og repetisjon.",
+    "problem": "Studenter bør bruke tiden på spørsmålene de ikke kan ennå.",
+    "solution": "Øving med valg av kapittel og egen repetisjon av det du svarte feil på.",
     "skills": [
       "JavaScript",
-      "Data modelling",
-      "Educational tooling"
+      "Datamodellering",
+      "Læringsverktøy"
     ],
     "tools": [
       "JavaScript",
@@ -2002,12 +2007,12 @@
     ],
     "materials": [],
     "process": [
-      "Design reusable question data format",
-      "Build answer and chapter selection components",
-      "Add revision and wrong-answer workflows"
+      "Laget et format for spørsmål som kan brukes i alle fag",
+      "Bygde svar og valg av kapittel",
+      "La til repetisjon av feil svar"
     ],
     "results": [
-      "Reusable quiz interface integrated into course workflows"
+      "Quiz som brukes inne i fagene"
     ],
     "gallery": [
       {

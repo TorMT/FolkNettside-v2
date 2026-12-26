@@ -43,9 +43,9 @@ test("Hydro panel renders attitude and solved-equilibrium diagnostics",()=>{
       equilibriumAngle:-1.2345,residual:2e-8
     }
   }).inspector;
-  assert.match(html,/Trim equilibrium/);
-  assert.match(html,/equilibrium -1\.2345°/);
-  assert.match(html,/residual 2\.00e-8 m/);
+  assert.match(html,/Likevekt i trim/);
+  assert.match(html,/likevekt -1\.2345°/);
+  assert.match(html,/avvik 2\.00e-8 m/);
 });
 
 
@@ -60,9 +60,9 @@ test("Hydro panel renders standard hydrostatic particulars and curve table",()=>
   const rendered=panel({curve,kg:.6});
   assert.match(rendered.summary,/TPC/);
   assert.match(rendered.results,/LCF/);
-  assert.match(rendered.results,/Hydrostatic table/);
-  assert.match(rendered.results,/Displacement/);
-  assert.match(rendered.results,/GM transverse/);
+  assert.match(rendered.results,/Hydrostatisk tabell/);
+  assert.match(rendered.results,/Deplasement/);
+  assert.match(rendered.results,/GM tverrskips/);
   assert.equal(rendered.curveRows.length,3);
   assert.ok(rendered.particulars.tonnesPerCm>0);
 });
@@ -82,8 +82,8 @@ test("Hydro panel exposes CSV exports and GZ summary when stability curve exists
   const rendered=panel({curve,kg:.6,gz});
   assert.match(rendered.results,/id="hydro-export-table"/);
   assert.match(rendered.results,/id="hydro-export-gz"/);
-  assert.match(rendered.results,/Max GZ/);
-  assert.match(rendered.results,/Area \+heel/);
+  assert.match(rendered.results,/Største GZ/);
+  assert.match(rendered.results,/Areal ved positiv krengning/);
   assert.equal(rendered.gzSummary.valid,true);
   assert.equal(rendered.gzSummary.angleAtMaxGz,10);
 });

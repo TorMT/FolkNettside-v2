@@ -12,20 +12,20 @@ export async function render(container,resource){
   const count=Math.max(0,rows.length-1);
   const maxColumns=rows.reduce((largest,row)=>Math.max(largest,row.length),headers.length);
   const visibleColumns=csvTableDisplayLimits(count,maxColumns).columns;
-  const header=Array.from({length:visibleColumns},(_,i)=>headers[i]||"Column "+(i+1));
+  const header=Array.from({length:visibleColumns},(_,i)=>headers[i]||"Kolonne "+(i+1));
   const rowNumbers=new Map(rows.map((row,index)=>[row,index]));
   container.innerHTML=`<div class="csv-workbench">
     <div class="csv-workbench-toolbar">
-      <strong>Delimited data</strong>
-      <span class="csv-workbench-count" aria-live="polite">${count} rows · ${maxColumns} columns · separator ${delimiter==="\t"?"tab":escapeHTML(delimiter)}</span>
-      <label>Filter rows <input type="search" class="csv-filter" placeholder="Search visible cells"></label>
-      <button type="button" class="csv-toggle-raw" aria-pressed="false">Raw text</button>
+      <strong>Tabell</strong>
+      <span class="csv-workbench-count" aria-live="polite">${count} rader · ${maxColumns} kolonner · skilletegn ${delimiter==="\t"?"tabulator":escapeHTML(delimiter)}</span>
+      <label>Filtrer rader <input type="search" class="csv-filter" placeholder="Søk i cellene"></label>
+      <button type="button" class="csv-toggle-raw" aria-pressed="false">Råtekst</button>
     </div>
     <div class="table-wrap csv-workbench-scroll">
       <table class="data-table"><thead><tr><th>#</th>${header.map(col=>`<th>${escapeHTML(col)}</th>`).join("")}</tr></thead>
       <tbody></tbody></table>
       <pre class="csv-source-raw" hidden></pre>
-      <p class="csv-no-results" hidden>No matching rows</p>
+      <p class="csv-no-results" hidden>Ingen rader passer</p>
     </div>
   </div>`;
   const table=container.querySelector("table");
@@ -45,18 +45,18 @@ export async function render(container,resource){
       return `<tr><td>${number}</td>${header.map((_,j)=>`<td>${escapeHTML(row[j]??"")}</td>`).join("")}</tr>`;
     }).join("");
     empty.hidden=raw.hidden===false||match.length!==0;
-    countLabel.textContent=`${match.length} / ${count} rows · ${maxColumns} columns · separator ${delimiter==="\t"?"tab":delimiter}`+
-      (match.length>shown?" · first "+shown+" rows shown":"")+
-      (maxColumns>visibleColumns?" · first "+visibleColumns+" columns shown (raw text has all)":"");
+    countLabel.textContent=`${match.length} / ${count} rader · ${maxColumns} kolonner · skilletegn ${delimiter==="\t"?"tabulator":delimiter}`+
+      (match.length>shown?" · viser de første "+shown+" radene":"")+
+      (maxColumns>visibleColumns?" · viser de første "+visibleColumns+" kolonnene (råtekst har alle)":"");
   }
   input.addEventListener("input",update);
   toggle.addEventListener("click",()=>{
     const showing=raw.hidden;
     raw.hidden=!showing;table.hidden=showing;empty.hidden=showing||tbody.children.length!==0;
-    toggle.textContent=showing?"Table":"Raw text";
+    toggle.textContent=showing?"Tabell":"Råtekst";
     toggle.setAttribute("aria-pressed",String(showing));
   });
   update();
-  return {info:`${count} rows · ${maxColumns} columns · filter/raw view`,
+  return {info:`${count} rader · ${maxColumns} kolonner`,
     actions:{find:createDomFinder(container)}};
 }

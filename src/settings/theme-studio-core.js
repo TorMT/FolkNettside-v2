@@ -187,21 +187,21 @@ export function themeContrastReport(input={}){
   const border=ensureTextContrast("#9aaab5",c.background,3);
   const hoverBorder=ensureTextContrast("#778b9a",c.background,3);
   const checks=[
-    {label:"Navbar (start)",foreground:gradient.text,background:gradient.start},
-    {label:"Navbar (end)",foreground:gradient.text,background:gradient.end},
-    {label:"Sidebar",foreground:sidebarText,background:c.sidebar},
-    {label:"Primary action",foreground:actionText,background:c.primary},
-    {label:"Heading/link",foreground:heading,background:c.background},
-    {label:"Main text",foreground:mainText,background:c.background},
-    {label:"Secondary text",foreground:secondaryText,background:c.background},
-    {label:"Muted text",foreground:mutedText,background:c.background}
+    {label:"Toppmeny, start",foreground:gradient.text,background:gradient.start},
+    {label:"Toppmeny, slutt",foreground:gradient.text,background:gradient.end},
+    {label:"Sidemeny",foreground:sidebarText,background:c.sidebar},
+    {label:"Hovedknapp",foreground:actionText,background:c.primary},
+    {label:"Overskrift og lenke",foreground:heading,background:c.background},
+    {label:"Brødtekst",foreground:mainText,background:c.background},
+    {label:"Sekundær tekst",foreground:secondaryText,background:c.background},
+    {label:"Dempet tekst",foreground:mutedText,background:c.background}
   ].map(item=>({...item,ratio:contrastRatio(item.foreground,item.background)}));
   const adjustments=[];
   if(gradient.start!==c.navbar1||gradient.end!==c.navbar2){
-    adjustments.push("Navbar display gradient was adjusted for readable text.");
+    adjustments.push("Fargene i toppmenyen er justert så teksten kan leses.");
   }
   if(heading!==c.primary){
-    adjustments.push("Heading/link color was adjusted against the background.");
+    adjustments.push("Fargen på overskrifter og lenker er justert mot bakgrunnen.");
   }
   return {colors:{
     navbar1:gradient.start,navbar2:gradient.end,navbarText:gradient.text,

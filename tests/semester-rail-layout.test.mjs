@@ -7,7 +7,7 @@ const css=readFileSync(new URL("../assets/style.css",import.meta.url),"utf8");
 
 test("document head never leaks literal escaped newline into body",()=>{
   assert.doesNotMatch(html,/>\\n</);
-  assert.match(html,/<link rel="stylesheet" href="\.\/assets\/diverse\.css">\n<link rel="stylesheet" href="\.\/assets\/brewing\.css">/);
+  assert.match(html,/<link rel="stylesheet" href="\.\/assets\/engineering\.css">\n<link rel="stylesheet" href="\.\/assets\/diverse\.css">/);
 });
 
 test("semester rail hides scrollbar across all viewport widths without disabling scrolling",()=>{

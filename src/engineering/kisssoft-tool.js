@@ -22,7 +22,7 @@ export function kisssoftDiagram(model,{rotation=0}={}){
      const cxRing=210,cy=180;
      const cxPinion=cxRing+pair.centerDistance*scale;
      const rRing=pair.b.pitchRadius*scale,rPinion=pair.a.pitchRadius*scale;
-     return `<svg viewBox="0 0 420 360" role="img" aria-label="Conceptual internal ring and pinion gearing; both shafts turn in the same direction" style="width:min(100%,520px);height:auto;display:block;margin:auto;background:#102d40;border-radius:12px">
+     return `<svg viewBox="0 0 420 360" role="img" aria-label="Innvendig tannkrans og drev. Begge akslene går samme vei." style="width:min(100%,520px);height:auto;display:block;margin:auto;background:#102d40;border-radius:12px">
        <circle cx="${cxRing}" cy="${cy}" r="${rRing+9}" fill="#607e94"/>
        ${gearShape(cxRing,cy,rRing,pair.b.teeth,{internal:true,fill:"#a8bacb",phase:rotation*pair.velocityRatio})}
        <circle cx="${cxRing}" cy="${cy}" r="${rRing*.922}" fill="#102d40"/>
@@ -33,7 +33,7 @@ export function kisssoftDiagram(model,{rotation=0}={}){
    const total=pair.a.pitchRadius+pair.b.pitchRadius;
    const scale=180/Math.max(total,pair.a.pitchRadius*2,pair.b.pitchRadius*2);
    const cx1=210-pair.b.pitchRadius*scale,cx2=210+pair.a.pitchRadius*scale;
-   return `<svg viewBox="0 0 420 360" role="img" aria-label="Approximate two external gears with ${pair.a.teeth} and ${pair.b.teeth} teeth" style="width:min(100%,520px);height:auto;display:block;margin:auto;background:#102d40;border-radius:12px">
+   return `<svg viewBox="0 0 420 360" role="img" aria-label="To tannhjul med ${pair.a.teeth} og ${pair.b.teeth} tenner" style="width:min(100%,520px);height:auto;display:block;margin:auto;background:#102d40;border-radius:12px">
     ${gearShape(cx1,180,pair.a.pitchRadius*scale,pair.a.teeth,{fill:"#6cc5bc",phase:rotation})}
     ${gearShape(cx2,180,pair.b.pitchRadius*scale,pair.b.teeth,{fill:"#c6a164",phase:rotation*pair.velocityRatio})}
     <circle cx="${cx1}" cy="180" r="6" fill="#153245"/><circle cx="${cx2}" cy="180" r="6" fill="#153245"/>
@@ -53,7 +53,7 @@ export function kisssoftDiagram(model,{rotation=0}={}){
     <circle cx="${x}" cy="${y}" r="9" fill="#1b3d55" stroke="#eff7fa" stroke-width="2"/></g>`;
  }).join("");
  const center=gearShape(210,210,rs,sun,{fill:"#6cc5bc",phase:rotation});
- return `<svg viewBox="0 0 420 420" role="img" aria-label="Conceptual planetary gearing: sun ${sun}, planet ${planet}, ring ${ring}. Not an exact KISSsoft tooth profile" style="width:min(100%,520px);height:auto;display:block;margin:auto;background:#102d40;border-radius:12px">
+ return `<svg viewBox="0 0 420 420" role="img" aria-label="Planetgir: sol ${sun}, planet ${planet}, krans ${ring}" style="width:min(100%,520px);height:auto;display:block;margin:auto;background:#102d40;border-radius:12px">
  ${ringMarkup}${planets}${center}
  <circle cx="210" cy="210" r="8" fill="#173448" stroke="#fff" stroke-width="2"/>
  </svg>`;
@@ -80,31 +80,31 @@ export function bindKisssoftParameterSearch(container,model){
 export function kisssoftSummary(model,rotation=0){
  const pair=externalGearPair(model);
  const check=model.planetary?checkPlanetaryPitch(model):null;
- const gearNames=model.planetary?["Sun","Planet","Internal ring"]:pair?.internal?(pair.pinionIndex===0?["Pinion","Internal ring"]:["Internal ring","Pinion"]):["Gear 1","Gear 2","Gear 3"];
+ const gearNames=model.planetary?["Sun","Planet","Tannkrans"]:pair?.internal?(pair.pinionIndex===0?["Pinion","Tannkrans"]:["Tannkrans","Pinion"]):["Tannhjul 1","Tannhjul 2","Tannhjul 3"];
  const gearRows=(pair?model.gears.slice(0,2):model.gears).map((g,i)=>`<tr><td>${gearNames[i]}</td><td>${esc(g.teeth)}</td><td>${mm(g.width)}</td><td>${esc(g.material)}</td></tr>`).join("");
- const status=model.planetary?(model.consistent?"Tooth-count geometry consistent":"Tooth-count mismatch; verify source values"):pair?(pair.internal?"Internal ring/pinion: nominal pitch geometry":"External gear pair: nominal pitch geometry"):"No validated gear geometry";
+ const status=model.planetary?(model.consistent?"Tanntallene stemmer":"Tanntallene stemmer ikke, sjekk filen"):pair?(pair.internal?"Tannkrans og drev":"Utvendig tannhjulspar"):"Fant ingen tannhjul som kan vises";
  return `<section class="kisssoft-summary"><h2>${esc(model.name)}</h2>
   <p><strong>${esc(model.moduleCode)}</strong> · KISSsoft ${esc(model.version)} · ${esc(status)}</p>
-  <div class="kisssoft-layout"><div><div class="kisssoft-3d-slot" data-kisssoft-3d aria-label="Interactive concept model"></div>${kisssoftDiagram(model,{rotation})}<p class="muted">Concept sketch using pitch proportions and schematic teeth; not a manufacturable tooth profile or validated CAD model. ${model.planetary?"Three planets are shown illustratively: planet count is not inferred from this file.":"The two gear shafts are a conceptual visualization of source parameters; no actual bearing or housing geometry is inferred."}</p></div>
-  <div><h3>Imported parameters</h3><p>Normal module: ${mm(model.module)} · Helix β: ${Number.isFinite(model.beta)?model.beta.toFixed(3)+"°":"unknown"} ${Number.isFinite(model.betaRad)?`(file ${model.betaRad.toFixed(6)} rad)`:""}</p>
-  ${Number.isFinite(model.pressureAngleNormalDeg)?`<p>Normal pressure angle αₙ: ${model.pressureAngleNormalDeg.toFixed(3)}°</p>`:""}
-  ${Number.isFinite(pair?.a?.pressureAngleTransverseDeg??check?.sun?.pressureAngleTransverseDeg)?`<p>Transverse pressure angle αₜ: ${(pair?.a?.pressureAngleTransverseDeg??check?.sun?.pressureAngleTransverseDeg).toFixed(3)}°
-   · Reference base circle radius: ${mm(pair?.a?.baseRadius??check?.sun?.baseRadius)}</p>`:""}
-  <p>Nominal center distance: ${mm(check?.sunPlanetCenterDistance??pair?.centerDistance??model.centerDistance)}</p>
-  ${Number.isFinite(model.sourceCenterDistance)?`<p>KISSsoft reported center distance (ZP[0].a): ${mm(model.sourceCenterDistance)}
+  <div class="kisssoft-layout"><div><div class="kisssoft-3d-slot" data-kisssoft-3d aria-label="3D-modell"></div>${kisssoftDiagram(model,{rotation})}<p class="muted">Tennene er tegnet forenklet og kan ikke brukes til produksjon. ${model.planetary?"Antall planeter står ikke i filen, så tre vises som eksempel.":"Opplagring og hus er ikke med i filen."}</p></div>
+  <div><h3>Verdier fra filen</h3><p>Normalmodul: ${mm(model.module)} · Helix β: ${Number.isFinite(model.beta)?model.beta.toFixed(3)+"°":"ukjent"} ${Number.isFinite(model.betaRad)?`(i filen ${model.betaRad.toFixed(6)} rad)`:""}</p>
+  ${Number.isFinite(model.pressureAngleNormalDeg)?`<p>Trykkvinkel αₙ: ${model.pressureAngleNormalDeg.toFixed(3)}°</p>`:""}
+  ${Number.isFinite(pair?.a?.pressureAngleTransverseDeg??check?.sun?.pressureAngleTransverseDeg)?`<p>Trykkvinkel i tverrsnittet αₜ: ${(pair?.a?.pressureAngleTransverseDeg??check?.sun?.pressureAngleTransverseDeg).toFixed(3)}°
+   · Grunnsirkelens radius: ${mm(pair?.a?.baseRadius??check?.sun?.baseRadius)}</p>`:""}
+  <p>Akselavstand: ${mm(check?.sunPlanetCenterDistance??pair?.centerDistance??model.centerDistance)}</p>
+  ${Number.isFinite(model.sourceCenterDistance)?`<p>Akselavstand fra KISSsoft (ZP[0].a): ${mm(model.sourceCenterDistance)}
     ${Number.isFinite(check?.sunPlanetCenterDistance??pair?.centerDistance??model.centerDistance)?
-    ` · Nominal minus reported: ${mm((check?.sunPlanetCenterDistance??pair?.centerDistance??model.centerDistance)-model.sourceCenterDistance)}`:""}
-    <small class="muted">(profile shifts and working center distance may explain differences)</small></p>`:""}
-  ${check?`<p>Planetary pitch closure: ${Math.abs(check.residual)<1e-7?"consistent":mm(check.residual)+" mismatch"}</p>`:""}
-  ${pair?`<p>Mesh: ${pair.internal?"internal":"external"} · Nominal speed ratio ω₂/ω₁: ${pair.velocityRatio.toFixed(4)} · Pitch tangency residual: ${pair.tangencyResidual.toExponential(1)} mm</p>`:""}
-  <table><thead><tr><th>Gear</th><th>Teeth</th><th>Face width</th><th>Material</th></tr></thead><tbody>${gearRows}</tbody></table>
-  <details><summary>Search recognized parameters (${Object.keys(model.fields).length})</summary><input type="search" data-kisssoft-filter placeholder="Search by parameter name or value" aria-label="Search KISSsoft parameters"><p data-kisssoft-count>Showing up to 150 records</p><div style="max-height:280px;overflow:auto"><table><tbody data-kisssoft-records>${parameterRows(filterKisssoftFields(model.fields))}</tbody></table></div></details></div></div></section>`;
+    ` · forskjell: ${mm((check?.sunPlanetCenterDistance??pair?.centerDistance??model.centerDistance)-model.sourceCenterDistance)}`:""}
+    <small class="muted">(profilforskyvning kan gi avvik)</small></p>`:""}
+  ${check?`<p>Avvik i planetgiret: ${Math.abs(check.residual)<1e-7?"ingen":mm(check.residual)}</p>`:""}
+  ${pair?`<p>Utveksling ω₂/ω₁: ${pair.velocityRatio.toFixed(4)}</p>`:""}
+  <table><thead><tr><th>Tannhjul</th><th>Tenner</th><th>Bredde</th><th>Materiale</th></tr></thead><tbody>${gearRows}</tbody></table>
+  <details><summary>Alle verdiene i filen (${Object.keys(model.fields).length})</summary><input type="search" data-kisssoft-filter placeholder="Søk på navn eller verdi" aria-label="Søk i verdiene"><p data-kisssoft-count>Viser opptil 150 verdier</p><div style="max-height:280px;overflow:auto"><table><tbody data-kisssoft-records>${parameterRows(filterKisssoftFields(model.fields))}</tbody></table></div></details></div></div></section>`;
 }
 export async function mountKisssoftVisual(target,model){
  if(!(model.planetary&&model.consistent)&&!externalGearPair(model))return ()=>{};
  const stage=target.querySelector("[data-kisssoft-3d]");
  if(!stage)return ()=>{};
- stage.textContent="Loading interactive 3D concept…";
+ stage.textContent="Lager 3D-modellen…";
  try{
   let cleanup;
   if(model.planetary&&model.consistent){
@@ -118,20 +118,20 @@ export async function mountKisssoftVisual(target,model){
   }
   return cleanup;
  }catch(error){
-  if(stage.isConnected)stage.textContent="3D rendering unavailable. The 2D gear diagram remains available.";
+  if(stage.isConnected)stage.textContent="3D-visningen virker ikke her. Du kan bruke tegningen.";
   return ()=>{};
  }
 }
 export function kisssoftPageHTML(){
- return `<main class="section kisssoft-page"><p class="crumbs">Engineering / KISSsoft</p><h1>KISSsoft gear inspector</h1>
- <p>Open a local .Z14, .Z12, .Z012RS, .Z014RS, .W10 or .KSYS file. Z014 planetary datasets and compatible two-shaft external pairs support conceptual rotating 3D gears and approximate helix. Other formats show available parameter information.</p>
- <label class="form-field">KISSsoft file <input id="kisssoft-file" type="file" accept=".z12,.z14,.z012,.z014,.z012rs,.z014rs,.w10,.ksys"></label>
- <div class="kisssoft-example" aria-label="KISSsoft demonstration files">
-  <div><button class="btn" type="button" data-kisssoft-example>Open planetary · Z014</button> <a href="./examples/kisssoft/PlanetaryExample.Z14" download="PlanetaryExample.Z14">Download Z14</a></div>
-  <div><button class="btn" type="button" data-kisssoft-ring-example>Open internal ring + pinion · Z012RS</button> <a href="./examples/kisssoft/InternalRingAndPinion.Z012RS" download="InternalRingAndPinion.Z012RS">Download Z012RS</a></div>
-  <div><button class="btn" type="button" data-kisssoft-external-example>Open external helical pair · Z012</button> <a href="./examples/kisssoft/HelicalExternalPair.Z12" download="HelicalExternalPair.Z12">Download Z12</a></div>
-  <small>Three synthetic parameter files for testing the viewer, not manufacturer-generated KISSsoft calculations or certified designs. Original imported angles are displayed without modification.</small></div>
- <div id="kisssoft-output" role="status" aria-live="polite"><p>No file loaded. Your file stays in your browser.</p></div></main>`;
+ return `<main class="section kisssoft-page"><p class="crumbs"><a href="#/engineering">Engineering</a></p><h1>Tannhjul</h1>
+ <p>Åpne en fil fra KISSsoft (.Z14, .Z12, .Z012RS, .Z014RS, .W10 eller .KSYS) og se giret i 3D med riktig antall tenner og helix.</p>
+ <label class="form-field">KISSsoft-fil <input id="kisssoft-file" type="file" accept=".z12,.z14,.z012,.z014,.z012rs,.z014rs,.w10,.ksys"></label>
+ <div class="kisssoft-example" aria-label="Eksempler">
+  <div><button class="btn" type="button" data-kisssoft-example>Planetgir</button> <a href="./examples/kisssoft/PlanetaryExample.Z14" download="PlanetaryExample.Z14">Last ned Z14</a></div>
+  <div><button class="btn" type="button" data-kisssoft-ring-example>Tannkrans og drev</button> <a href="./examples/kisssoft/InternalRingAndPinion.Z012RS" download="InternalRingAndPinion.Z012RS">Last ned Z012RS</a></div>
+  <div><button class="btn" type="button" data-kisssoft-external-example>Skrått tannhjulspar</button> <a href="./examples/kisssoft/HelicalExternalPair.Z12" download="HelicalExternalPair.Z12">Last ned Z12</a></div>
+  <small>Eksemplene er laget for å prøve visningen og er ikke beregnet i KISSsoft.</small></div>
+ <div id="kisssoft-output" role="status" aria-live="polite"><p>Ingen fil er åpnet. Filen blir i nettleseren din.</p></div></main>`;
 }
 export function mountKisssoft(root){
  const input=root.querySelector("#kisssoft-file"),output=root.querySelector("#kisssoft-output");
@@ -144,7 +144,7 @@ export function mountKisssoft(root){
    let rotation=0;
    const show=()=>{
      output.innerHTML=kisssoftSummary(model,rotation)+
-       '<label>Concept rotation <input id="kisssoft-rotation" type="range" min="0" max="360" value="'+Math.round(rotation*180/Math.PI)+'"></label>';
+       '<label>Snu tannhjulene <input id="kisssoft-rotation" type="range" min="0" max="360" value="'+Math.round(rotation*180/Math.PI)+'"></label>';
      output.querySelector("#kisssoft-rotation").oninput=e=>{
        rotation=Number(e.target.value)*Math.PI/180;
        const visual=output.querySelector("svg");
@@ -160,14 +160,14 @@ export function mountKisssoft(root){
  async function openBuffer(read,name){
    const current=++generation;
    dispose3D();dispose3D=()=>{};
-   output.textContent="Reading KISSsoft parameters…";
+   output.textContent="Leser filen…";
    try{
      const buffer=await read();
      if(current!==generation||disposed)return;
-     if(buffer.byteLength>12_000_000)throw Error("File exceeds 12 MB safe preview limit");
+     if(buffer.byteLength>12_000_000)throw Error("Filen er større enn 12 MB");
      await showModel(buffer,name,current);
    }catch(error){
-     if(current===generation&&!disposed)output.textContent="Unable to import file: "+String(error?.message||error);
+     if(current===generation&&!disposed)output.textContent="Filen kunne ikke åpnes: "+String(error?.message||error);
    }
  }
  const onFile=()=>{
@@ -177,7 +177,7 @@ export function mountKisssoft(root){
  const onExample=()=>{
    void openBuffer(async()=>{
      const response=await fetch(new URL("../../examples/kisssoft/PlanetaryExample.Z14",import.meta.url),{cache:"no-cache"});
-     if(!response.ok)throw Error("Example unavailable (HTTP "+response.status+")");
+     if(!response.ok)throw Error("Eksempelet kunne ikke hentes (HTTP "+response.status+")");
      return response.arrayBuffer();
    },"PlanetaryExample.Z14");
  };
@@ -186,7 +186,7 @@ export function mountKisssoft(root){
  const openExample=(fileName)=>{
    void openBuffer(async()=>{
      const response=await fetch(new URL("../../examples/kisssoft/"+fileName,import.meta.url),{cache:"no-cache"});
-     if(!response.ok)throw Error("Example unavailable (HTTP "+response.status+")");
+     if(!response.ok)throw Error("Eksempelet kunne ikke hentes (HTTP "+response.status+")");
      return response.arrayBuffer();
    },fileName);
  };
@@ -196,6 +196,7 @@ export function mountKisssoft(root){
  example?.addEventListener("click",onExample);
  ringExample?.addEventListener("click",onRingExample);
  externalExample?.addEventListener("click",onExternalExample);
+ onExample(); // the planetary example is on the page from the start
  return ()=>{
    disposed=true;generation++;dispose3D();
    input.removeEventListener("change",onFile);

@@ -21,7 +21,7 @@
 import {mountWorkspaceResultsResize} from "../../src/shell/workspace-resizer.js";
 const tree=document.querySelector("#tree");
 const inspector=document.querySelector("#inspector");
-for(let i=0;i<90;i++) tree.insertAdjacentHTML("beforeend", `<div class="tree-row"><span>○</span>Component ${i+1}</div>`);
+for(let i=0;i<90;i++) tree.insertAdjacentHTML("beforeend", `<div class="tree-row"><span>○</span>Del ${i+1}</div>`);
 for(let i=0;i<30;i++) inspector.insertAdjacentHTML("beforeend", `<div class="readout"><span>Field ${i+1}</span><strong>Value</strong></div>`);
 const results=document.querySelector("#results");
 for(let i=0;i<100;i++)document.querySelector("#results-body").insertAdjacentHTML("beforeend",`<p>Calculated result ${i+1}: 123.456</p>`);

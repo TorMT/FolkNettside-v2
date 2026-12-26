@@ -1,7 +1,7 @@
 let runtimePromise;
 
-const CSS_URL="https://unpkg.com/kekule@1.0.4/dist/themes/default/kekule.css";
-const JS_URL="https://unpkg.com/kekule@1.0.4/dist/kekule.min.js";
+const CSS_URL=new URL("./kekule/kekule.css",import.meta.url).href;
+const JS_URL=new URL("./kekule/kekule.min.js",import.meta.url).href; // Kekule.js 1.0.4, MIT
 
 function loadCss(){
   if(document.querySelector('link[data-v2-kekule]'))return Promise.resolve();
@@ -46,10 +46,10 @@ export function getKekule(){
         return Kekule;
       }),
       new Promise((_,reject)=>{
-        timeout=setTimeout(()=>reject(new Error("Kekule runtime timed out after 12 seconds")),12000);
+        timeout=setTimeout(()=>reject(new Error("Kekule runtime timed out after 30 seconds")),12000);
       })
     ]).catch(error=>{
-      // Do not poison the entire ChemDraw route after a temporary CDN error.
+      // Do not poison the entire ChemDraw route after a temporary network error.
       // A subsequent visit/retry may load successfully without reloading V2.
       document.querySelector('script[data-v2-kekule]')?.remove();
       if(!document.querySelector('link[data-v2-kekule]')?.sheet)

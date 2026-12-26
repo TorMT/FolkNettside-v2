@@ -25,7 +25,7 @@ try{
  chooser.value="hydrostatics";chooser.dispatchEvent(new Event("change",{bubbles:true}));
  assert(root.querySelector(".quiz-question-counter")?.textContent.trim()==="1/1","Chapter selection did not filter quiz");
  root.querySelector('[data-choice="2"]')?.click();
- assert(root.querySelector("#viewer-info")?.textContent.includes("1 answered"),"Quiz status bar not updated");
+ assert(root.querySelector("#viewer-info")?.textContent.includes("1 besvart"),"Quiz status bar not updated");
  const nextChapter=root.querySelector("#quiz-chapter-select");
  nextChapter.value="section-properties";nextChapter.dispatchEvent(new Event("change",{bubbles:true}));
  assert(root.querySelector(".quiz-question-counter")?.textContent.trim()==="1/1","Second chapter did not load");

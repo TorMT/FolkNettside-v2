@@ -55,7 +55,7 @@ test("Three mesh import applies world matrix and disallows empty/nontriangular f
 });
 test("CAD conversion notices do not claim true geometry from non-mesh data",()=>{
   assert.equal(viewerKind({path:"part.step"}),"cad");
-  assert.match(formatGuidance("sldprt"),/tessellation/);
+  assert.match(formatGuidance("sldprt"),/eksporteres/);
   assert.match(formatGuidance("xls"),/PDF/);
   assert.match(formatGuidance("heic"),/JPEG/);
 });

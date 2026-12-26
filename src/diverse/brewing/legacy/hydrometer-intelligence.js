@@ -536,7 +536,7 @@
     }
 
     const abvText = Number.isFinite(currentAbv)
-      ? 'Den forelopige alkoholdannelsen ligger rundt ' + formatAbv(currentAbv) + ', mens et typisk sluttomraade for stilen ofte ender rundt ' + formatRange(styleMatch.abvRange, 1, '%') + '.'
+      ? 'Den foreløpige alkoholdannelsen ligger rundt ' + formatAbv(currentAbv) + ', mens et typisk sluttområde for stilen ofte ender rundt ' + formatRange(styleMatch.abvRange, 1, '%') + '.'
       : 'Stilreferansen som brukes her er omtrent OG ' + formatRange(styleMatch.ogRange, 3, '') + ', FG ' + formatRange(styleMatch.fgRange, 3, '') + ' og ABV ' + formatRange(styleMatch.abvRange, 1, '%') + '.';
 
     return [

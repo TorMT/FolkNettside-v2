@@ -13,7 +13,7 @@ test("KISSsoft Z014 parses planetary dimensions without hardcoding file name",()
  assert.match(kisssoftSummary(model),/ZP\[0\]\.a/);
  assert.equal(model.consistent,true);
  assert.match(kisssoftDiagram(model),/<svg/);
- assert.match(kisssoftSummary(model),/Concept sketch/);
+ assert.match(kisssoftSummary(model),/tegnet forenklet/);
 });
 test("UTF-16LE BOM import and guarded non-planetary files",()=>{
  const utf16=new Uint8Array([255,254,...Array.from(sample).flatMap(c=>[c.charCodeAt(0)&255,c.charCodeAt(0)>>8])]);
@@ -28,8 +28,8 @@ test("KISSsoft parser does not execute embedded text or render unescaped HTML",(
  const model=parseKisssoft(sample+"calculation.description=<script>alert(1)</script>¶","Stage3PlanetaryGear.Z14");
  assert.equal(model.fields["calculation.description"],"<script>alert(1)</script>");
  assert.doesNotMatch(kisssoftSummary(model),/<script>/);
- assert.throws(()=>parseKisssoft("MODULE=Z014", "file.exe"),/Unsupported/);
- assert.throws(()=>parseKisssoft("arbitrary","test.z14"),/recognized/);
+ assert.throws(()=>parseKisssoft("MODULE=Z014", "file.exe"),/støttes ikke/);
+ assert.throws(()=>parseKisssoft("arbitrary","test.z14"),/ikke en KISSsoft-fil/);
 });
 
 test("large parameter lists render in bounded, searchable batches",()=>{
@@ -41,7 +41,7 @@ test("large parameter lists render in bounded, searchable batches",()=>{
  assert.equal(selected.total,1);
  assert.equal(selected.shown[0][1],"123");
  const html=kisssoftSummary({...parseKisssoft(sample,"gear.z14"),fields});
- assert.match(html,/Search recognized parameters/);
+ assert.match(html,/Alle verdiene i filen/);
  assert.ok(html.length<60_000,"do not render all 6300 rows");
 });
 

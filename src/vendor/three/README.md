@@ -7,3 +7,7 @@
     npm i three@0.180.0 esbuild
     npx esbuild entry.js --bundle --minify --format=esm --legal-comments=inline \
       --outfile=three-scene.min.js --alias:three/addons=./node_modules/three/examples/jsm
+
+`three-full.min.js` is the whole library with `OrbitControls`, `GLTFLoader`, `OBJLoader` and `MeshoptDecoder`. The model
+viewers, KISSsoft, the crystal editor and the Build it / Try it player use it. Its entry file is `export * from "three"`
+plus those four exports.

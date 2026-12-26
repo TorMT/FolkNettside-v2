@@ -131,11 +131,11 @@ try{
     if(spec.id==="video"){
       assert(typeof rendered.actions?.resetProgress==="function","Video missing resetProgress action");
       rendered.actions.resetProgress();
-      assert(host.querySelector(".video-resume")?.textContent==="Progress reset","Video progress reset feedback missing");
+      assert(host.querySelector(".video-resume")?.textContent==="Fremdriften er nullstilt","Video progress reset feedback missing");
     }
     if(spec.id==="stl"||spec.id==="3mf"){
       assert(typeof rendered.actions?.fit==="function",spec.id+" missing Fit action");
-      assert(typeof rendered.actions?.resetZoom==="function",spec.id+" missing Reset view action");
+      assert(typeof rendered.actions?.resetZoom==="function",spec.id+" missing Tilbakestill visningen action");
       const bounds=rendered.actions.getBounds?.();
       assert(bounds&&bounds.size.every(value=>Number.isFinite(value)&&value>=0),spec.id+" invalid model bounds");
       rendered.actions.fit();
@@ -226,7 +226,7 @@ try{
       for(let i=0;i<60&&!imageRoot.querySelector(".image-viewer img[src^='blob:']");i++)
         await new Promise(resolve=>setTimeout(resolve,20));
       assert(imageRoot.querySelector(".image-viewer img[src^='blob:']"),
-        "Image was not opened from the selected local file");
+        "Image was not opened from the selected egen fil");
       assert(imageRoot.querySelector(".viewer-status")?.textContent.includes(imageURL),
         "Original image URL was lost");
     }finally{imageRoot.__viewerCleanup?.();imageRoot.remove()}
@@ -274,7 +274,7 @@ try{
       assert(gearRoot.querySelector(".kisssoft-summary"),
         "KISSsoft local retry still fetched remote NTNU URL");
       assert(gearRoot.querySelector("#viewer-canvas")?.textContent.includes("CORS.Z14"),
-        "KISSsoft preview missing selected local file name");
+        "KISSsoft preview missing selected egen fil name");
       assert(gearRoot.querySelector(".viewer-status")?.textContent.includes(gearURL),
         "Original KISSsoft NTNU URL was lost after local preview");
     }finally{gearRoot.__viewerCleanup?.();gearRoot.remove()}

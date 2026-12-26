@@ -39,7 +39,7 @@ async function renderDocx(container,zip){
       ${rows.length?`<table class="data-table office-table"><tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td>${escapeHTML(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table>`:""}
     </div>
   </article>`;
-  return {info:`DOCX · ${paragraphs.length} paragraph(s)`};
+  return {info:`DOCX · ${paragraphs.length} avsnitt`};
 }
 
 function colIndex(reference){
@@ -110,13 +110,13 @@ async function renderXlsx(container,zip){
   }
 
   container.innerHTML=`<div class="office-workbook">
-    <div class="office-workbook-toolbar"><strong>Excel workbook</strong><span>${sheets.length} sheet(s)</span>
-      ${formulaCount?`<button type="button" class="btn office-formula-toggle" aria-pressed="false">Show formulas (${formulaCount})</button>`
-        :'<span class="muted">No formulas found</span>'}
+    <div class="office-workbook-toolbar"><strong>Excel-arbeidsbok</strong><span>${sheets.length} ark</span>
+      ${formulaCount?`<button type="button" class="btn office-formula-toggle" aria-pressed="false">Vis formler (${formulaCount})</button>`
+        :'<span class="muted">Ingen formler</span>'}
     </div>
     ${sheets.map((sheet,index)=>{
       const width=Math.max(0,...sheet.rows.map(r=>r.length));
-      return `<section class="office-sheet"><h2>Sheet ${index+1}</h2><div class="table-wrap"><table class="data-table"><tbody>
+      return `<section class="office-sheet"><h2>Ark ${index+1}</h2><div class="table-wrap"><table class="data-table"><tbody>
         ${sheet.rows.map((row,rowIndex)=>`<tr>${Array.from({length:width},(_,i)=>rowIndex===0?`<th>${spreadsheetCellHTML(row[i])}</th>`:`<td>${spreadsheetCellHTML(row[i])}</td>`).join("")}</tr>`).join("")}
       </tbody></table></div></section>`;
     }).join("")}
@@ -125,14 +125,14 @@ async function renderXlsx(container,zip){
   toggle?.addEventListener("click",()=>{
     const show=toggle.getAttribute("aria-pressed")!=="true";
     toggle.setAttribute("aria-pressed",String(show));
-    toggle.textContent=show?"Show values":"Show formulas ("+formulaCount+")";
+    toggle.textContent=show?"Vis verdier":"Vis formler ("+formulaCount+")";
     for(const span of container.querySelectorAll(".office-cell-value")){
       const hasFormula=span.nextElementSibling?.classList.contains("office-cell-formula");
       span.hidden=show&&hasFormula;
     }
     for(const span of container.querySelectorAll(".office-cell-formula"))span.hidden=!show;
   });
-  return {info:`XLSX · ${sheets.length} sheet(s) · ${formulaCount} formula cells (not recalculated)`};
+  return {info:`XLSX · ${sheets.length} ark · ${formulaCount} formelceller (ikke beregnet på nytt)`};
 }
 
 async function renderPptx(container,zip){
@@ -158,7 +158,7 @@ async function renderPptx(container,zip){
       ${lines.map((line,i)=>i===0?`<h2>${escapeHTML(line)}</h2>`:`<p>${escapeHTML(line)}</p>`).join("")}
     </section>`).join("")}
   </div>`;
-  return {info:`PPTX · ${slides.length} slide(s)`};
+  return {info:`PPTX · ${slides.length} lysbilder`};
 }
 
 export async function render(container,resource){

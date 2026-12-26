@@ -1,4 +1,6 @@
 [
+  {"date": "2026-12-26", "title": "Engineering", "text": "Ny startside med Munin og Gunnerus, og alt på norsk", "route": "/engineering"},
+  {"date": "2026-12-26", "title": "Hele siden", "text": "Nytt utseende på alle sider", "route": "/projects"},
   {"date": "2026-12-26", "title": "Dykking", "text": "Utstyret i 3D, animerte øvelser og øving til eksamen", "route": "/dykking"},
   {"date": "2026-12-26", "title": "Dykking", "text": "Ny samleside, og 35 nye steder i kartet", "route": "/dykking"},
   {"date": "2026-12-26", "title": "Dykkekart", "text": "Nye steder, dybder og parkering", "route": "/diverse/diving"},

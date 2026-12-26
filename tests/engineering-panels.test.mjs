@@ -13,7 +13,7 @@ test("Structure panel renders solved cantilever values",()=>{
     loads:[{node:"tip",fy:-20000}]
   };
   const panel=structurePanelHTML(fixture,{loadFy:-20000});
-  assert.match(panel.summary,/Tip uy/);
+  assert.match(panel.summary,/Nedbøyning i enden/);
   assert.match(panel.summary,/-107\.143 mm/);
   assert.match(panel.results,/60\.000 kNm/);
 });
@@ -27,7 +27,7 @@ test("Resistance panel explicitly labels friction-only scope",()=>{
   };
   const panel=resistancePanelHTML(fixture,{speedKnots:10});
   assert.match(panel.summary,/12\.675 kN/);
-  assert.match(panel.results,/not a total-resistance or CFD result/i);
+  assert.match(panel.results,/dette er bare friksjon/i);
 });
 
 test("Propulsion panel renders actuator-disk reference values",()=>{
@@ -39,5 +39,5 @@ test("Propulsion panel renders actuator-disk reference values",()=>{
   assert.match(panel.summary,/1\.288 m\/s/);
   assert.match(panel.summary,/85\.75 kW/);
   assert.match(panel.results,/11\.318 kN\/m²/);
-  assert.match(panel.viewport,/Ideal actuator disk flow estimate/);
+  assert.match(panel.viewport,/Strøm gjennom en ideell propellskive/);
 });

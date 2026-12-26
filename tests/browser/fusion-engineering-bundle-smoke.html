@@ -72,8 +72,8 @@ try{
    "Engineering ZIP not accepted in CAD workbench");
  const report=fusionEngineeringReportHTML(model.fusionEngineering);
  check(report.includes("212 kg"),"Measured CAD mass missing");
- check(report.includes("NOT the"),"Unsafe solid/water displacement conflation");
- check(report.includes("do not sum nested aggregates"),"Nested occurrence hazard not disclosed");
+ check(report.includes("ikke det samme som volumet under vann"),"Unsafe solid/water displacement conflation");
+ check(report.includes("undersammenstillinger er alt med i summen"),"Nested occurrence hazard not disclosed");
  document.body.dataset.status="pass";
  document.querySelector("#result").textContent=
    "PASS: Fusion ZIP manifest + STEP bytes, converter boundary, source mass/COM and Hydro unqualified";

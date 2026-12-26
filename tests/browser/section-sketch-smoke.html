@@ -29,9 +29,9 @@ try{
    "Default first structural station not shown");
  assert(svg.querySelectorAll("[data-section-member]").length===2,
    "Expected two member shapes in first station");
- assert(host.querySelector("[data-section-live]").textContent.includes("Section bending stiffness EI"),
+ assert(host.querySelector("[data-section-live]").textContent.includes("Bøyestivhet EI"),
    "Live sectional EI preview missing");
- assert(host.querySelector("[data-section-live]").textContent.includes("Gross member mass per metre"),
+ assert(host.querySelector("[data-section-live]").textContent.includes("Masse per meter"),
    "Live structural mass preview missing");
  assert(svg.querySelector("[data-section-neutral-axis]"),
    "Live elastic neutral axis line absent from actual Y/Z drawing");
@@ -109,7 +109,7 @@ try{
  drag(mid,mid);
  assert(host.querySelector("[data-section-warning]").hidden===false,
    "Overlapping structural metal should be prominently flagged");
- assert(host.querySelector("[data-section-live]").textContent.includes("preview blocked"),
+ assert(host.querySelector("[data-section-live]").textContent.includes("Delene overlapper"),
    "Unsafe overlapping metal must disable real-time EI preview");
  let overlapBlocked=false;
  try{

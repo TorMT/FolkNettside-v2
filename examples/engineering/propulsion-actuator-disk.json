@@ -5,5 +5,5 @@
   "thrust": 20000,
   "inflowSpeed": 3,
   "maxThrust": 30000,
-  "notes": "Ideal actuator-disk estimate only. No blade geometry, RPM map, cavitation, swirl, hull interaction or CFD."
+  "notes": "Et ideelt overslag. Blader, turtall, kavitasjon og samspill med skroget er ikke med."
 }

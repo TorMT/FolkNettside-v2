@@ -32,8 +32,8 @@ test("diagram state transforms cover all legacy diagram types",()=>{
 test("diagram metadata preserves four legacy diagram choices",()=>{
   assert.equal(diagramType("log-ph").logY,true);
   assert.equal(diagramType("ph").logY,false);
-  assert.equal(diagramType("ts").xLabel.includes("entropy"),true);
-  assert.equal(diagramType("pv").xLabel.includes("volume"),true);
+  assert.equal(diagramType("ts").xLabel.includes("entropi"),true);
+  assert.equal(diagramType("pv").xLabel.includes("volum"),true);
 });
 
 test("saturation and quality curves are generated from the engine",()=>{

@@ -1,0 +1,116 @@
+/* Om meg, CV, contact, settings, theme pages. Colours come from the variables in pages.css. */
+
+/* Om meg and Kontakt */
+.profile-lead{margin:0;font-size:19px;color:var(--ink-2)}
+.profile-columns{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px clamp(32px,6vw,96px);margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+main.section.profile-page .profile-text{margin:0;max-width:60ch;font-size:18px;line-height:1.65}
+.profile-page .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.profile-page .hero-actions a{display:inline-flex;align-items:center}
+.profile-facts{margin:0;align-self:start}
+.profile-facts>div{padding:14px 0;border-bottom:1px solid var(--line)}
+.profile-facts>div:first-child{padding-top:0}
+.profile-facts dt{font-size:14px;color:var(--ink-3)}
+.profile-facts dd{margin:4px 0 0}
+.contact-list{margin-top:32px;border-top:1px solid var(--line)}
+.contact-row{display:grid;grid-template-columns:180px minmax(0,1fr);gap:4px 32px;align-items:center;min-height:76px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.contact-row span{color:var(--ink-3);font-size:15px}
+.contact-row strong{font-size:clamp(18px,2.4vw,28px);font-weight:400;overflow-wrap:anywhere}
+.contact-row:hover strong{color:var(--accent)}
+
+@media(max-width:760px){
+  .profile-columns{grid-template-columns:minmax(0,1fr)}
+  .contact-row{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Settings. The old rules in style.css lay the page out as a sidebar, so that is undone here. */
+main.section.settings{display:block;min-height:0}
+.settings .settings-side{display:flex;flex-wrap:wrap;gap:0 26px;margin:18px 0 0;padding:0;border:0;border-bottom:1px solid var(--line);background:none;overflow:visible;position:static;width:auto}
+.settings .settings-side button{flex:0 0 auto;width:auto;min-height:48px;margin:0;padding:0;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--ink-2);font:inherit;cursor:pointer}
+.settings .settings-side button:hover{color:var(--ink)}
+.settings .settings-side button.active{color:var(--ink);border-bottom-color:var(--accent);background:none}
+.settings .settings-main{max-width:none;min-width:0;padding:30px 0 0!important}
+.settings .settings-main h2{margin:0 0 6px;font-size:28px;font-weight:400;letter-spacing:-.02em}
+.settings .settings-main>p.muted{margin:0;max-width:70ch;color:var(--ink-2);line-height:1.55}
+.settings .settings-card{margin:22px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;overflow:visible}
+.settings .setting-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:14px 48px;align-items:center;min-width:0;padding:20px 0;border-bottom:1px solid var(--line)}
+.settings .setting-row>*{min-width:0}
+.settings .setting-row:last-child{border-bottom:1px solid var(--line)}
+.settings .setting-row.has-form{align-items:start}
+.settings .setting-row strong{font-weight:600}
+.settings .setting-row small{display:block;max-width:64ch;margin-top:4px;font-size:15px;line-height:1.55;color:var(--ink-2);overflow-wrap:anywhere}
+.settings .setting-control,.settings .settings-connection-actions,.settings .settings-shortcuts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-start;min-width:0}
+.settings .settings-shortcuts .btn{flex:0 0 auto}
+.settings .btn{display:inline-flex;align-items:center;justify-content:center;max-width:100%;white-space:normal;text-align:center}
+.settings .segment{display:flex;flex-wrap:wrap;gap:8px;width:auto;min-width:0;padding:0;border:0;background:none}
+.settings .segment button{flex:0 1 auto;min-height:44px;padding:0 18px;border:1px solid var(--line-strong);border-radius:22px;background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.settings .segment button.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.settings .swatches{display:flex;flex-wrap:wrap;gap:12px}
+.settings .swatches .swatch{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:var(--swatch);cursor:pointer}
+.settings .swatches .swatch.active{outline:2px solid var(--ink);outline-offset:3px}
+.settings .settings-status{padding:0;border:0;background:none;font-size:15px;font-weight:600;color:var(--ink-3)}
+.settings .settings-status.ready{color:var(--ok);background:none}
+.settings .folk-auth-form{display:grid;gap:12px;width:100%;max-width:420px;min-width:0}
+.settings .folk-auth-form label{display:grid;gap:6px;font-size:15px}
+.settings .folk-auth-form input:not([type=checkbox]){width:100%;min-width:0;min-height:44px}
+.settings .folk-auth-form .folk-auth-check{display:flex;gap:10px;align-items:center;min-height:44px}
+.settings .folk-auth-form small{margin:0}
+.settings details summary{display:list-item;min-height:44px;line-height:44px;cursor:pointer}
+.settings .setting-row:has(>details){align-items:start}
+.settings details summary.btn{display:inline-flex;line-height:normal}
+.settings .folk-password-change form{margin-top:14px}
+.settings .settings-more{border-bottom:1px solid var(--line)}
+.settings .settings-more .setting-row:last-of-type{border-bottom:0}
+.settings .settings-feedback{min-height:0;font-size:15px;color:var(--ink-2);overflow-wrap:anywhere}
+.settings .settings-feedback:not(:empty){padding:12px 0}
+.settings .settings-note{margin:16px 0;padding:0 0 0 16px;border:0;border-left:3px solid var(--accent);border-radius:0;background:none;font-size:15px;max-width:80ch}
+.settings .settings-note span{font-size:15px}
+.settings [data-analytics-choice][aria-pressed="true"]{background:var(--accent-soft);border:2px solid var(--accent);color:var(--accent-ink);font-weight:800}
+.settings [data-analytics-choice][aria-pressed="true"]::before{content:"✓";margin-right:6px}
+@media (forced-colors:active){
+  .settings [data-analytics-choice][aria-pressed="true"],.settings .segment button.active{background:Highlight;border-color:Highlight;color:HighlightText}
+}
+.settings .spacemouse-settings-card{margin-top:0;padding-top:20px;border-top:0}
+.settings .spacemouse-settings-title{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin:0}
+.settings .spacemouse-settings-title small{display:block;margin-top:4px;color:var(--ink-2);font-size:15px}
+.settings .spacemouse-settings-card>p{max-width:75ch;margin:12px 0;padding:0;font-size:15px;line-height:1.55}
+.settings .spacemouse-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:4px 32px;margin:0;padding:0}
+.settings .spacemouse-pref{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;min-width:0;min-height:44px;padding:6px 0;margin:0;border:0;background:none;font-size:15px}
+.settings .spacemouse-pref>span{grid-column:1}
+.settings .spacemouse-pref>output{grid-column:2;grid-row:1;font-variant-numeric:tabular-nums}
+.settings .spacemouse-pref>input[type=range]{grid-column:1/-1;width:100%;min-width:0;min-height:44px;margin:0;accent-color:var(--accent)}
+.settings .spacemouse-settings-card .spacemouse-pref>select{grid-column:1/-1;width:100%;max-width:100%;min-width:0;min-height:44px}
+.settings .spacemouse-toggle{display:flex;gap:12px}
+@media(max-width:760px){
+  .settings .setting-row{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+  .settings .settings-side{gap:0 18px}
+}
+
+/* Theme Studio */
+main.section.theme-studio-page>p.muted{margin:0 0 20px}
+.theme-studio-page .theme-mode-tabs{display:flex;gap:26px;margin:0 0 24px;border-bottom:1px solid var(--line)}
+.theme-studio-page .theme-mode-tabs button{min-height:48px;padding:0;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--ink-2);font:inherit}
+.theme-studio-page .theme-mode-tabs button.active{background:none;color:var(--ink);border-bottom-color:var(--accent)}
+.theme-studio-page .theme-studio-layout{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px}
+.theme-studio-page .theme-studio-layout>*{min-width:0}
+.theme-studio-page .theme-studio-controls{display:grid;gap:12px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.theme-studio-page .field{display:grid;gap:6px;font-size:15px}
+.theme-studio-page .field input{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink)}
+.theme-studio-page .theme-role-row label{min-height:44px;font-size:15px}
+.theme-studio-page .theme-role-row input[type=color]{width:64px;height:44px;cursor:pointer}
+.theme-studio-page .theme-palette-mini button{width:44px;height:44px}
+.theme-studio-page .theme-palette-grid button{width:76px}
+.theme-studio-page .theme-upload{background:none;font-size:15px}
+.theme-studio-page .crystal-toggle-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.theme-studio-page .theme-copy-status{margin:0;min-height:20px;font-size:15px;color:var(--ink-2)}
+.theme-studio-page .theme-preview-main h2{margin:0 0 14px;line-height:1.2}
+.theme-studio-page .theme-studio-main{gap:28px;align-content:start}
+.theme-studio-page .theme-contrast-audit{padding:0;border:0;border-radius:0;background:none}
+.theme-studio-page .theme-contrast-audit h2{font-size:22px;font-weight:400}
+.theme-studio-page .theme-contrast-check{border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}
+.theme-studio-page .theme-output-grid{gap:24px}
+.theme-studio-page .theme-output-grid section{min-width:0;padding:0;border:0;background:none}
+.theme-studio-page .theme-output-grid .title-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.theme-studio-page .theme-output-grid .tool-action{min-height:44px;padding:0 16px;border:1px solid var(--line-strong);border-radius:22px;background:none;color:var(--ink);cursor:pointer}
+.theme-studio-page .theme-output-grid pre{padding:14px;border-radius:8px;background:var(--surface-sunk);max-height:300px;overflow-wrap:anywhere}
+@media(max-width:900px){.theme-studio-page .theme-studio-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.theme-studio-page .theme-output-grid{grid-template-columns:minmax(0,1fr)}}

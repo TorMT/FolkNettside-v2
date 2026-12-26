@@ -33,7 +33,7 @@ test("native reference is clearly distinguished from anchored textbook compariso
   )};
   const water=courseCalibrationSummary(engine,"Water");
   assert.equal(water.status,"native-only");
-  assert.match(water.note,/No independently sourced/);
+  assert.match(water.note,/ikke kontrollert mot læreboktabeller/);
   const r134a=courseCalibrationSummary(engine,"R134a");
   assert.equal(r134a.status,"native-only");
   const air=courseCalibrationSummary(engine,"Air");

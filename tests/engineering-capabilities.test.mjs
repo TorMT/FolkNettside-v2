@@ -7,7 +7,7 @@ test("analysis capabilities are opt-in except model viewing",()=>{
   const hydro=analysisCapability({},"hydro");
   assert.equal(hydro.enabled,false);
   assert.equal(hydro.status,"not declared");
-  assert.match(hydro.reason,/does not declare/i);
+  assert.match(hydro.reason,/mangler det som trengs/);
 });
 
 test("capability contract supports explicit ready and blocked states",()=>{
@@ -17,11 +17,11 @@ test("capability contract supports explicit ready and blocked states",()=>{
   }};
   const hydro=analysisCapability(config,"hydro");
   assert.equal(hydro.enabled,true);
-  assert.equal(capabilityLabel(hydro),"Validated");
+  assert.equal(capabilityLabel(hydro),"Klar");
 
   const resistance=analysisCapability(config,"resistance");
   assert.equal(resistance.enabled,false);
-  assert.equal(capabilityLabel(resistance),"Blocked · Not Configured");
+  assert.equal(capabilityLabel(resistance),"Mangler data");
   assert.deepEqual(resistance.requirements,["surface","draft"]);
 });
 

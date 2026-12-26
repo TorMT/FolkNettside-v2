@@ -47,22 +47,22 @@ try{
 
  // 10 m x 3 m x 2 m hull drawn in millimetres.
  choose(host,new File([binaryBox(10000,3000,2000)],"hull-mm.stl"));
- await wait(()=>status().startsWith("Imported"),"STL import did not finish: "+status());
- if(!status().includes("millimeter · size 10.0 m × 3.00 m × 2.00 m"))throw Error("Wrong size line: "+status());
- if(status().includes("Check units"))throw Error("Correct unit must not warn: "+status());
+ await wait(()=>status().startsWith("Åpnet"),"STL import did not finish: "+status());
+ if(!status().includes("millimeter · 10.0 m × 3.00 m × 2.00 m"))throw Error("Wrong size line: "+status());
+ if(status().includes("Sjekk enheten"))throw Error("Correct unit must not warn: "+status());
  await wait(()=>host.querySelector(".three-canvas"),"3D canvas did not mount for the STL");
 
  // Same file, wrong unit: the tool re-reads it without another file pick.
  units.value="meter";units.dispatchEvent(new Event("change",{bubbles:true}));
- await wait(()=>status().includes("Check units"),"Unit change did not re-read the file: "+status());
- if(!status().includes("size 10 km × 3.0 km × 2.0 km"))throw Error("Wrong-unit size missing: "+status());
+ await wait(()=>status().includes("Sjekk enheten"),"Unit change did not re-read the file: "+status());
+ if(!status().includes("10 km × 3.0 km × 2.0 km"))throw Error("Wrong-unit size missing: "+status());
  units.value="millimeter";units.dispatchEvent(new Event("change",{bubbles:true}));
- await wait(()=>!status().includes("Check units")&&status().includes("size 10.0 m"),"Switching back did not restore: "+status());
+ await wait(()=>!status().includes("Sjekk enheten")&&status().includes("10.0 m"),"Switching back did not restore: "+status());
 
  // A truncated file must say so; it must not become an empty model.
  const broken=binaryBox(10000,3000,2000).slice(0,84+50*5);
  choose(host,new File([broken],"truncated.stl"));
- await wait(()=>status().includes("CAD import failed"),"Truncated STL was not rejected: "+status());
+ await wait(()=>status().includes("Filen kunne ikke åpnes"),"Truncated STL was not rejected: "+status());
  if(!/truncated or corrupt/.test(status()))throw Error("Unhelpful truncation message: "+status());
 
  document.body.dataset.status="pass";

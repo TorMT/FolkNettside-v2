@@ -12,21 +12,23 @@ export async function render(container,resource,{sessionFactory=createPythonSess
   const session=sessionFactory();
   const siblingRelayURL=publicCodeRelayURL(resource);
   container.innerHTML=`<section class="python-workbench">
-    <div class="python-workbench-head"><div><strong>Python workbench</strong>
-      <p>Python Worker · imports nearby .py files automatically · plt.show() displays inline · Run/Stop</p></div>
+    <div class="python-workbench-head">
       <div class="python-workbench-actions">
+        <label class="python-upload-label">Legg til filer<input id="python-local-files" type="file" multiple hidden></label>
+        <label class="python-upload-label">Legg til mappe<input id="python-local-folder" type="file" webkitdirectory directory multiple hidden></label>
+        <button type="button" id="python-download">Lagre .py</button>
         <button type="button" id="python-open-vscode">VS Code</button>
-        <button type="button" id="python-download">Save .py</button>
-        <label class="python-upload-label">Add data / .py modules<input id="python-local-files" type="file" multiple hidden></label>
-        <label class="python-upload-label">Add folder (include nested packages)<input id="python-local-folder" type="file" webkitdirectory directory multiple hidden></label>
-        <button type="button" id="python-restart">Reset Python</button>
+        <button type="button" id="python-restart">Start Python på nytt</button>
       </div>
     </div>
     <div id="python-script-cell"></div>
-    <label class="python-stdin-label">Input lines for Python input() (one response per line)
-      <textarea id="python-stdin" spellcheck="false" rows="2" placeholder="Optional stdin lines"></textarea>
+    <label class="python-stdin-label">Svar til input() (ett per linje)
+      <textarea id="python-stdin" spellcheck="false" rows="2" placeholder="Valgfritt"></textarea>
     </label>
-    <p class="python-runtime-notice">Use only code you trust. Sibling Python modules and data load from this file’s folder on the same site, or via the allowlisted public NTNU relay when available. Other files can be added manually. A Worker is not a security sandbox. Pyodide packages may need internet access.</p>
+    <details class="python-runtime-notice"><summary>Om kjøringen</summary>
+      <p>Koden kjører i nettleseren med Pyodide og lastes ikke opp. Kjør bare kode du stoler på, for dette er ikke en sikkerhetssandkasse.
+      Python-filer og data i samme mappe lastes automatisk (fra NTNU bare når den offentlige videresendingen er tilgjengelig). Andre filer og mapper med pakker kan du legge til selv.
+      plt.show() vises rett under koden. Noen pakker krever nettilgang.</p></details>
   </section>`;
   const host=container.querySelector("#python-script-cell");
   const cell=mountPythonCodeCell(host,{
@@ -47,7 +49,7 @@ export async function render(container,resource,{sessionFactory=createPythonSess
       finally{api.setRunning(false)}
     },
     onStop:api=>{
-      session.stop();api.setRunning(false);api.setStatus("Stopped · Python session reset");
+      session.stop();api.setRunning(false);api.setStatus("Stoppet. Python er startet på nytt.");
     }
   });
   container.querySelector("#python-open-vscode").addEventListener("click",()=>{
@@ -74,24 +76,24 @@ export async function render(container,resource,{sessionFactory=createPythonSess
     try{
       if(selected.length>40||selected.some(file=>file.size>8_000_000)||
          selected.reduce((size,file)=>size+file.size,0)>25_000_000)
-        throw new Error("Choose at most 40 files, 8 MB per file, 25 MB total");
+        throw new Error("Velg høyst 40 filer, 8 MB per fil og 25 MB til sammen");
       const files=[];
       for(const item of pythonUploadPaths(selected,{folder}))files.push({
         name:item.name,data:new Uint8Array(await item.file.arrayBuffer())
       });
       const result=await session.mount(files);
-      fileStatus.textContent=result.mounted+" file(s) mounted";
-      cell.setStatus("Data and module files ready");
+      fileStatus.textContent=result.mounted+" filer lagt til";
+      cell.setStatus("Filene er klare");
     }catch(error){
       fileStatus.textContent=String(error?.message||error);
-      cell.setStatus("File import error");
+      cell.setStatus("Kunne ikke lese filene");
     }
     input.value="";
   };
   localFiles.addEventListener("change",()=>addFiles(localFiles));
   localFolder.addEventListener("change",()=>addFiles(localFolder,{folder:true}));
   container.querySelector("#python-restart").addEventListener("click",()=>{
-    session.stop();cell.setStatus("Runtime reset");cell.setRunning(false);
+    session.stop();cell.setStatus("Python er startet på nytt");cell.setRunning(false);
   });
   return {info:"Python · "+source.split("\n").length+" lines · editable, Run / Stop",
     cleanup:()=>{cell.dispose();session.dispose()},

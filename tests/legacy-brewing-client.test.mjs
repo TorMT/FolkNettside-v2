@@ -49,12 +49,12 @@ test("signed-out requests, writes and changed account fail without network",asyn
   const fetchImpl=async()=>{calls++;return new Response("{}",{status:200})};
   const context={fetchImpl,configLoader:async()=>fakeAuth(),tokenProvider:async()=>token,
     snapshotProvider:()=>({...account,status:"signed-out"})};
-  await assert.rejects(folkBrewingFetch(url,{},context),/Sign in/);
-  await assert.rejects(folkBrewingFetch(url,{method:"POST"},context),/read-only/);
+  await assert.rejects(folkBrewingFetch(url,{},context),/Logg inn/);
+  await assert.rejects(folkBrewingFetch(url,{method:"POST"},context),/bare lese/);
   let switches=0;
   await assert.rejects(folkBrewingFetch(url,{},{
     ...context,
     snapshotProvider:()=>switches++===0?account:{...account,user:{id:"other-id"}}
-  }),/account changed/);
+  }),/Kontoen ble byttet/);
   assert.equal(calls,0);
 });

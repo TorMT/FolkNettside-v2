@@ -15,7 +15,7 @@ export async function parseModelBuffer(buffer,name="model.stl"){
   const kind=modelFileKind(name);
   if(kind==="STL")return parseSTL(buffer,name);
   if(kind==="3MF")return parse3MF(buffer,name);
-  throw new Error("Only STL and 3MF are supported by the v2 model inspector");
+  throw new Error("Bare STL- og 3MF-filer kan åpnes her");
 }
 
 export function modelHydroSummary(modelDocument,waterline=0,density=1025){

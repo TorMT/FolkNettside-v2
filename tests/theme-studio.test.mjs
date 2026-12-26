@@ -100,8 +100,8 @@ test("contrast correction preserves user palette but marks preview modifications
   const report=themeContrastReport(original);
   assert.equal(original.colors.primary,"#ffffff");
   assert.equal(original.colors.navbar2,"#ffffff");
-  assert.ok(report.adjustments.some(x=>x.includes("gradient")));
-  assert.ok(report.adjustments.some(x=>x.includes("Heading")));
+  assert.ok(report.adjustments.some(x=>x.includes("toppmenyen")));
+  assert.ok(report.adjustments.some(x=>x.includes("overskrifter")));
   assert.notEqual(report.colors.heading,original.colors.primary);
   assert.ok(contrastRatio(report.colors.navbarText,report.colors.navbar1)>=4.5);
   assert.ok(contrastRatio(report.colors.navbarText,report.colors.navbar2)>=4.5);

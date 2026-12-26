@@ -40,7 +40,7 @@ try{
     "V2 must never expose the legacy public statistics dashboard");
   const controls=[...consent.querySelectorAll(".analytics-consent-actions button")];
   assert(controls.length===3,"The notice must offer full, limited and no-statistics options");
-  assert(consent.textContent.includes("cookie-free")&&consent.textContent.includes("network/device"),
+  assert(consent.textContent.includes("uten informasjonskapsler")&&consent.textContent.includes("nettverk og enhet"),
     "The limited measurement must disclose Google network metadata");
   controls[2].click(); // No statistics, not just no cookies.
   assert(win.localStorage.getItem("folk.analytics.consent.v1")==="denied",
@@ -51,7 +51,7 @@ try{
   doc.querySelector('[data-settings-section="privacy"]').click();
   await waitFor(()=>frame.contentDocument?.querySelector('[data-settings-panel="privacy"]'),"Privacy panel");
   const privacy=frame.contentDocument;
-  assert(privacy.querySelector("[data-analytics-status]")?.textContent.includes("No statistics"),
+  assert(privacy.querySelector("[data-analytics-status]")?.textContent.includes("ingen statistikk"),
     "Privacy Settings must show actual no-statistics choice");
   assert(privacy.querySelectorAll("[data-analytics-choice]").length===3,
     "Privacy Settings must let visitors move between three measurement tiers");
@@ -93,7 +93,7 @@ try{
     "Medical/private page names must not appear in analytic events");
   privacy.querySelector('[data-analytics-choice="denied"]').click();
   assertChoiceHighlighted("denied");
-  assert(privacy.querySelector("[data-analytics-status]").textContent.includes("No statistics"),
+  assert(privacy.querySelector("[data-analytics-status]").textContent.includes("ingen statistikk"),
     "Full refusal after limited measurement must visibly stop manual tracking");
 
   // Restoring an approved local JSON backup works without OAuth, cloud
@@ -145,7 +145,7 @@ try{
       "Older imported video state must not overwrite newer local progress");
     assert(JSON.parse(win.localStorage.getItem("folknet:quiz:smoke")).completed===true,
       "Newer quiz attempt should be imported");
-    assert(privacy.querySelector("#settings-feedback")?.textContent.includes("Restored 2 records"),
+    assert(privacy.querySelector("#settings-feedback")?.textContent.includes("Hentet inn 2 oppføringer"),
       "Import result must report merged and preserved records");
     await waitFor(()=>!importInput.disabled,"Import file picker enabled after completion");
     const beforeInvalid=win.localStorage.getItem("folknet:quiz:smoke");
@@ -153,7 +153,7 @@ try{
       ...backupPayload.records,
       {key:"folk-v2-dive-log-v1",value:"{}"}
     ]},"invalid.json");
-    await waitFor(()=>privacy.querySelector("#settings-feedback")?.textContent.includes("Import failed"),
+    await waitFor(()=>privacy.querySelector("#settings-feedback")?.textContent.includes("Importen mislyktes"),
       "Malformed backup feedback");
     assert(win.localStorage.getItem("folknet:quiz:smoke")===beforeInvalid,
       "Invalid import must not partially modify quiz records");
@@ -168,7 +168,7 @@ try{
     // An accidental click or explicit Cancel must not destroy the data.
     win.confirm=message=>{
       clearConfirmations++;
-      assert(message.includes("cannot be undone")&&message.includes("backup"),
+      assert(message.includes("kan ikke angres")&&message.includes("sikkerhetskopi"),
         "Destructive clear must warn about lost progress and backup");
       return false;
     };
@@ -180,9 +180,9 @@ try{
       "Cancel must preserve imported video progress");
     assert(win.localStorage.getItem("folknet:quiz:smoke")!==null,
       "Cancel must preserve quiz attempts");
-    assert(privacy.querySelector("#settings-feedback").textContent.includes("cancelled"),
+    assert(privacy.querySelector("#settings-feedback").textContent.includes("avbrutt"),
       "Clear cancellation must give visible feedback");
-    assert(clearProgress.textContent==="Clear progress",
+    assert(clearProgress.textContent==="Slett fremdrift",
       "Cancel must not relabel the button as Cleared");
     win.confirm=()=>{clearConfirmations++;return true};
     clearProgress.click();

@@ -17,7 +17,7 @@ test("help content derives only from the fixed format map, not untrusted metadat
   const untrusted="<img src=x onerror=alert(1)>";
   const html=viewerHelpHTML({kind:"FILE",name:untrusted,path:"./notes.pdf",label:untrusted});
   assert.match(html,/Hjelp med filvisning/);
-  assert.match(html,/Open original/);
+  assert.match(html,/Åpne originalen/);
   assert.match(html,/Åpne nedlastet fil/);
   assert.doesNotMatch(html,/<img|onerror|alert\(1\)/);
   assert.match(html,/<dialog[^>]*aria-labelledby=/);

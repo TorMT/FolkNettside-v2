@@ -15,11 +15,11 @@ export function decodeSpaceMouseReport(reportId,data,{deadzone=12/350}={}){
 }
 export async function connectSpaceMouse({hid=globalThis.navigator?.hid,
  onVector=()=>{},onStatus=()=>{},isActive=()=>true}={}){
- if(!hid?.requestDevice)throw Error("WebHID is unavailable. Use desktop Chrome/Edge over HTTPS.");
+ if(!hid?.requestDevice)throw Error("WebHID er ikke tilgjengelig. Bruk Chrome eller Edge på PC over HTTPS.");
  const devices=await hid.requestDevice({filters:SPACE_MOUSE_FILTERS});
  const device=devices.find(item=>SPACE_MOUSE_VENDORS.includes(item.vendorId)&&
    (item.vendorId===0x256f||/3dconnexion|spacemouse|spacenavigator|spacepilot|spaceball|spaceexplorer/i.test(item.productName||"")));
- if(!device)throw Error("No supported SpaceMouse selected");
+ if(!device)throw Error("Ingen støttet SpaceMouse ble valgt");
  const openedByUs=!device.opened;
  if(openedByUs)await device.open();
  let disposed=false;
@@ -29,11 +29,11 @@ export async function connectSpaceMouse({hid=globalThis.navigator?.hid,
    if(value&&value.values.some(Math.abs))onVector(value);
  };
  const onDisconnect=event=>{
-   if(event.device===device)onStatus("SpaceMouse disconnected");
+   if(event.device===device)onStatus("SpaceMouse er koblet fra");
  };
  device.addEventListener("inputreport",onReport);
  hid.addEventListener?.("disconnect",onDisconnect);
- onStatus("Connected: "+String(device.productName||"3Dconnexion SpaceMouse"));
+ onStatus("Koblet til: "+String(device.productName||"3Dconnexion SpaceMouse"));
  return {
    device,
    async disconnect(){
@@ -42,7 +42,7 @@ export async function connectSpaceMouse({hid=globalThis.navigator?.hid,
      device.removeEventListener("inputreport",onReport);
      hid.removeEventListener?.("disconnect",onDisconnect);
      if(openedByUs&&device.opened)try{await device.close()}catch{}
-     onStatus("SpaceMouse disconnected");
+     onStatus("SpaceMouse er koblet fra");
    }
  };
 }

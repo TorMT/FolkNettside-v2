@@ -14,26 +14,40 @@ function resultCard(label,value,unit=""){
 }
 
 export function modelInspectorHTML(){
+  const group=(title,body,open="")=>'<details class="crystal-subpanel mi-group"'+open+'><summary>'+title+'</summary>'+body+'</details>';
+  const check=(id,text,checked="")=>'<label class="mi-check"><input id="'+id+'" type="checkbox"'+checked+'> '+text+'</label>';
+  const field=(text,control)=>'<label class="field"><span>'+text+'</span>'+control+'</label>';
+  const button=(attributes,text)=>'<button class="btn" type="button" '+attributes+'>'+text+'</button>';
   return '<main class="tool-page model-inspector-page">'+
-    '<div class="crumbs">Tools / Advanced model inspector</div>'+
-    '<header class="tool-header"><div><span class="project-kicker">Engineering tool</span><h1>Advanced model inspector</h1><p>Shared STL/3MF scene for alignment, measurement, model inspection and hydro checks.</p></div><div id="model-inspector-status" class="coolprop-engine-status" role="status" aria-live="polite">No model loaded</div></header>'+
+    '<p class="crumbs"><a href="#/tools">Verktøy</a></p>'+
+    '<header class="tool-intro"><div><h1>Modellinspektør</h1><p>Se, rett opp og mål STL- og 3MF-modeller, og sjekk vannlinjen. Filen blir i nettleseren.</p></div></header>'+
+    '<div class="mi-open">'+
+      '<input id="model-inspector-file" aria-label="Velg en STL- eller 3MF-fil" type="file" accept=".stl,.3mf" hidden>'+
+      '<button class="btn primary" id="model-load-file">Åpne STL eller 3MF</button><button class="btn" id="model-load-example">Vis eksempel</button>'+
+      '<div id="model-inspector-status" class="coolprop-engine-status" role="status" aria-live="polite">Ingen modell er åpnet</div>'+
+    '</div>'+
     '<section class="model-inspector-layout">'+
-      '<aside class="tool-inputs model-inspector-controls">'+
-        '<input id="model-inspector-file" aria-label="Choose local STL or 3MF model" type="file" accept=".stl,.3mf" hidden>'+
-        '<div class="crystal-toggle-grid"><button class="btn primary" id="model-load-file">Open STL/3MF</button><button class="btn" id="model-load-example">Load wedge example</button></div>'+
-        '<div class="crystal-subpanel"><strong>Camera</strong><div class="crystal-toggle-grid"><button class="btn" data-model-action="fit">Fit</button><button class="btn" data-model-action="reset">Reset</button><button class="btn" data-model-action="zoomIn">Zoom +</button><button class="btn" data-model-action="zoomOut">Zoom −</button></div><label class="field"><span>View</span><select id="model-view"><option value="iso">Iso</option><option value="front">Front</option><option value="rear">Rear</option><option value="port">Port</option><option value="starboard">Starboard</option><option value="top">Top</option></select></label></div>'+
-        '<div class="crystal-subpanel"><strong>Alignment</strong><div class="crystal-toggle-grid"><button class="btn" data-model-action="autoAlign">Auto boat</button><button class="btn" data-model-action="alignReset">Reset align</button><button class="btn" data-model-swap="yz">Swap Y/Z</button><button class="btn" data-model-swap="xz">Swap X/Z</button><button class="btn" data-model-swap="xy">Swap X/Y</button></div></div>'+
-        '<div class="crystal-subpanel"><strong>Rotation / attitude</strong><div class="crystal-coordinate-grid"><label><span>Heel X°</span><input id="model-rot-x" type="number" step="1" value="0"></label><label><span>Trim Y°</span><input id="model-rot-y" type="number" step="1" value="0"></label><label><span>Yaw Z°</span><input id="model-rot-z" type="number" step="1" value="0"></label></div><button class="btn" id="model-rotation-reset">Reset attitude</button><p class="muted hydro-note">Hydro below uses the same heel/trim/yaw attitude values as the 3D view.</p></div>'+
-        '<div class="crystal-subpanel"><strong>Appearance</strong><label class="field"><span>Opacity</span><input id="model-opacity" type="range" min="0.1" max="1" step="0.05" value="1"></label><label class="field"><span>Model color</span><input id="model-color" type="color" value="#8aa7b5"></label><label class="field"><span>Background</span><input id="model-background" type="color" value="#081820"></label><label class="field"><span><input id="model-wireframe" type="checkbox"> Wireframe</span></label></div>'+
-        '<div class="crystal-subpanel"><strong>Measure</strong><div class="crystal-toggle-grid"><button class="btn" id="model-measure" type="button" aria-pressed="false">Measure</button><button class="btn" id="model-measure-undo">Undo</button><button class="btn" id="model-measure-clear">Clear</button></div><label class="field"><span>Snap</span><select id="model-snap-mode"><option value="none">None</option><option value="vertex">Vertex</option><option value="edge">Edge</option><option value="both">Vertex + edge</option></select></label><label class="field"><span>Snap tolerance (m)</span><input id="model-snap-tolerance" type="number" min="0" step="0.001" value="0.01"></label><div id="model-measure-list" class="muted">No measurements.</div></div>'+
-        '<div class="crystal-subpanel"><strong>Clipping</strong><label class="field"><span><input id="model-clip-enabled" type="checkbox"> Enable clip</span></label><label class="field"><span>Axis</span><select id="model-clip-axis"><option value="x">X</option><option value="y">Y</option><option value="z">Z</option></select></label><label class="field"><span>Offset (m)</span><input id="model-clip-offset" type="number" step="0.05" value="0"></label><label class="field"><span><input id="model-clip-invert" type="checkbox"> Invert</span></label></div>'+
-        '<div class="crystal-subpanel"><strong>Hydro / waterline</strong><label class="field"><span>Waterline Z (m)</span><input id="model-waterline" type="number" step="0.05" value="0"></label><label class="field"><span><input id="model-waterline-visible" type="checkbox" checked> Show waterline</span></label><button class="btn primary" id="model-hydro-run">Validate hull + calculate</button></div>'+
+      '<section class="model-inspector-main"><div id="model-inspector-stage" class="model-inspector-stage" aria-label="3D-visning av modellen med liste over deler"></div>'+
+        '<p id="model-inspector-keyboard-help" class="model-inspector-keyboard-help">Klikk i modellen: F tilpasser, I gir isometrisk visning, piltastene flytter, Shift + piltaster roterer og +/− zoomer.</p>'+
+        '<section id="model-inspector-results" class="model-inspector-results" aria-label="Hydrostatiske resultater" tabindex="-1"></section></section>'+
+      '<aside class="tool-inputs model-inspector-controls" aria-label="Verktøy for modellen">'+
+        group("Visning",'<div class="crystal-toggle-grid">'+button('data-model-action="fit"',"Tilpass")+button('data-model-action="reset"',"Nullstill zoom")+button('data-model-action="zoomIn"',"Zoom inn")+button('data-model-action="zoomOut"',"Zoom ut")+'</div>'+
+          field("Retning",'<select id="model-view"><option value="iso">Isometrisk</option><option value="front">Forfra</option><option value="rear">Bakfra</option><option value="port">Babord</option><option value="starboard">Styrbord</option><option value="top">Ovenfra</option></select>'),' open')+
+        group("Vannlinje og hydrostatikk",field("Vannlinje Z (m)",'<input id="model-waterline" type="number" step="0.05" value="0">')+check("model-waterline-visible","Vis vannlinjen"," checked")+'<button class="btn primary" id="model-hydro-run">Kontroller skroget og regn ut</button>',' open')+
+        group("Mål og snitt",'<div class="crystal-toggle-grid">'+button('id="model-measure" aria-pressed="false"',"Mål")+button('id="model-measure-undo"',"Angre")+button('id="model-measure-clear"',"Fjern mål")+'</div>'+
+          field("Fest til",'<select id="model-snap-mode"><option value="none">Ingenting</option><option value="vertex">Hjørner</option><option value="edge">Kanter</option><option value="both">Hjørner og kanter</option></select>')+
+          field("Festeavstand (m)",'<input id="model-snap-tolerance" type="number" min="0" step="0.001" value="0.01">')+
+          '<div id="model-measure-list" class="muted">Ingen mål ennå. Trykk Mål og velg to punkter.</div>'+
+          check("model-clip-enabled","Skjær modellen")+field("Snittakse",'<select id="model-clip-axis"><option value="x">X</option><option value="y">Y</option><option value="z">Z</option></select>')+
+          field("Snittets plassering (m)",'<input id="model-clip-offset" type="number" step="0.05" value="0">')+check("model-clip-invert","Vis den andre siden"))+
+        group("Retning på modellen",'<div class="crystal-toggle-grid">'+button('data-model-action="autoAlign"',"Rett opp båten")+button('data-model-action="alignReset"',"Filens retning")+button('data-model-swap="yz"',"Bytt Y og Z")+button('data-model-swap="xz"',"Bytt X og Z")+button('data-model-swap="xy"',"Bytt X og Y")+'</div>')+
+        group("Krengning og trim",'<div class="crystal-coordinate-grid"><label><span>Krengning X°</span><input id="model-rot-x" type="number" step="1" value="0"></label><label><span>Trim Y°</span><input id="model-rot-y" type="number" step="1" value="0"></label><label><span>Gir Z°</span><input id="model-rot-z" type="number" step="1" value="0"></label></div>'+button('id="model-rotation-reset"',"Nullstill")+'<p class="muted hydro-note">Hydrostatikken bruker de samme vinklene som 3D-visningen.</p>')+
+        group("Utseende",field("Gjennomsiktighet",'<input id="model-opacity" type="range" min="0.1" max="1" step="0.05" value="1">')+field("Modellfarge",'<input id="model-color" type="color" value="#8aa7b5">')+field("Bakgrunn",'<input id="model-background" type="color" value="#07090c">')+check("model-wireframe","Trådmodell"))+
         '<div id="model-inspector-wave-host"></div>'+
-        '<div class="crystal-toggle-grid"><button class="btn" id="model-png">Save PNG</button><button class="btn" id="model-help">Help</button></div>'+
+        '<div class="crystal-toggle-grid mi-foot">'+button('id="model-png"',"Lagre bilde")+button('id="model-help"',"Hjelp")+'</div>'+
       '</aside>'+
-      '<section class="model-inspector-main"><p id="model-inspector-keyboard-help" class="model-inspector-keyboard-help">3D-visning: Klikk i modellen og bruk F for å tilpasse, I for isometrisk visning, piltastene for panorering, Shift + piltaster for rotasjon og +/− for zoom. Velg deler i komponentlisten under eller ved siden av modellen.</p><div id="model-inspector-stage" class="model-inspector-stage" aria-label="3D model view and selectable component list"></div><section id="model-inspector-results" class="model-inspector-results" aria-label="Hydrostatic model results" tabindex="-1"></section></section>'+
     '</section>'+
-    '<dialog id="model-help-dialog" class="chem-tips"><form method="dialog"><h3>Model inspector</h3><p><b>Auto boat</b> aligns the longest extent to X, next to Y and shortest to Z. Axis swaps and rotation are visual scene transforms. <b>Measure</b> uses two surface clicks. Hydro uses the original ModelDocument geometry and the selected horizontal waterline.</p><p>For full stability workflows, use Engineering → Hydro.</p><button class="btn primary">Close</button></form></dialog>'+
+    '<dialog id="model-help-dialog" class="chem-tips"><form method="dialog"><h3>Modellinspektør</h3><p><b>Rett opp båten</b> legger den lengste utstrekningen langs X, den nest lengste langs Y og den korteste langs Z. Bytte av akser og rotasjon endrer bare visningen. <b>Mål</b> bruker to trykk på overflaten. Hydrostatikken regnes på den opprinnelige geometrien og den valgte horisontale vannlinjen.</p><p>For full stabilitetsberegning, bruk <a href="#/engineering/hydro">Hydrostatikk</a>.</p><button class="btn primary">Lukk</button></form></dialog>'+
   '</main>';
 }
 
@@ -53,7 +67,7 @@ export async function bindModelInspector(root){
   function renderMeasurements(items){
     if(!measureList)return;
     measureList.replaceChildren();
-    if(!items.length){measureList.textContent="No measurements.";return}
+    if(!items.length){measureList.textContent="Ingen mål ennå. Trykk Mål og velg to punkter.";return}
     items.forEach((item,index)=>{
       const row=document.createElement("div");
       row.textContent="#"+(index+1)+" · "+fmt(item.distance,4)+" m";
@@ -66,7 +80,7 @@ export async function bindModelInspector(root){
     const gate=validateHydroModel(documentModel);
     if(!gate.passed){
       results.innerHTML=hydroPreflightHTML(gate);
-      setStatus(documentModel.name+" · geometry preflight failed; no hydro results");
+      setStatus(documentModel.name+" · geometrien har feil, ingen hydrostatikk");
       return;
     }
     try{
@@ -78,20 +92,20 @@ export async function bindModelInspector(root){
       const cb=summary.centerOfBuoyancy;
       const cg=summary.solidCentroid;
       results.innerHTML=hydroPreflightHTML(summary.geometryValidation)+'<div class="tool-result-grid">'+
-        resultCard("Topology",summary.diagnostics.watertight?"Watertight":"Check geometry",summary.diagnostics.triangles+" triangles")+
-        resultCard("Solid volume",fmt(summary.solidVolume,4),"m³")+
-        resultCard("Geometric centroid",cg.map(v=>fmt(v,3)).join(", "),"x, y, z m")+
-        resultCard("Submerged volume",fmt(summary.volume,4),"m³")+
-        resultCard("Displacement",fmt(summary.displacementKg/1000,3),"tonnes @ 1025 kg/m³")+
-        resultCard("Center of buoyancy",cb.map(v=>fmt(v,3)).join(", "),"x, y, z m")+
-        resultCard("Waterplane area",fmt(summary.waterplane.area,4),"m²")+
-        resultCard("Model size",summary.diagnostics.bounds.size.map(v=>fmt(v,3)).join(" × "),"m")+
+        resultCard("Geometri",summary.diagnostics.watertight?"Vanntett":"Må sjekkes",summary.diagnostics.triangles+" trekanter")+
+        resultCard("Totalt volum",fmt(summary.solidVolume,4),"m³")+
+        resultCard("Geometrisk tyngdepunkt",cg.map(v=>fmt(v,3)).join(", "),"x, y, z m")+
+        resultCard("Neddykket volum",fmt(summary.volume,4),"m³")+
+        resultCard("Deplasement",fmt(summary.displacementKg/1000,3),"tonn ved 1025 kg/m³")+
+        resultCard("Oppdriftssenter",cb.map(v=>fmt(v,3)).join(", "),"x, y, z m")+
+        resultCard("Vannlinjeareal",fmt(summary.waterplane.area,4),"m²")+
+        resultCard("Størrelse",summary.diagnostics.bounds.size.map(v=>fmt(v,3)).join(" × "),"m")+
         '</div>';
       setStatus(documentModel.name+" · "+documentModel.format);
     }catch(error){
       results.replaceChildren();
       const warning=document.createElement("div");warning.className="geometry-warning";
-      const heading=document.createElement("strong");heading.textContent="Hydro warning";
+      const heading=document.createElement("strong");heading.textContent="Kunne ikke regne ut hydrostatikken";
       const message=document.createElement("span");message.textContent=String(error?.message||error);
       warning.append(heading,message);results.append(warning);
     }
@@ -114,9 +128,9 @@ export async function bindModelInspector(root){
   }
 
   async function loadExample(){
-    setStatus("Loading example…");
+    setStatus("Laster eksempelet …");
     const response=await fetch("./examples/models/wedge.stl");
-    if(!response.ok)throw new Error("Could not load wedge example");
+    if(!response.ok)throw new Error("Kunne ikke laste eksempelet");
     await mount(await parseModelBuffer(await response.arrayBuffer(),"wedge.stl"));
   }
 
@@ -125,7 +139,7 @@ export async function bindModelInspector(root){
   fileInput.addEventListener("change",async()=>{
     const file=fileInput.files?.[0];
     if(!file)return;
-    try{setStatus("Parsing "+file.name+"…");await mount(await parseModelBuffer(await file.arrayBuffer(),file.name))}catch(error){setStatus(String(error?.message||error))}
+    try{setStatus("Leser "+file.name+" …");await mount(await parseModelBuffer(await file.arrayBuffer(),file.name))}catch(error){setStatus(String(error?.message||error))}
     fileInput.value="";
   });
 
@@ -156,7 +170,7 @@ export async function bindModelInspector(root){
     wireframe:root.querySelector("#model-wireframe")?.checked||false,
     opacity:Number(root.querySelector("#model-opacity")?.value)||1,
     modelColor:root.querySelector("#model-color")?.value||"#8aa7b5",
-    background:root.querySelector("#model-background")?.value||"#081820"
+    background:root.querySelector("#model-background")?.value||"#07090c"
   });
   for(const id of ["#model-wireframe","#model-opacity","#model-color","#model-background"])root.querySelector(id)?.addEventListener("input",applyAppearance);
 

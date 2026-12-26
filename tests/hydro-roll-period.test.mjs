@@ -24,7 +24,7 @@ test("off-centre added mass changes CG and actual roll inertia, not only GM",()=
   near(result.periodSeconds,2*Math.PI*Math.sqrt(25/(12*9.80665*.5)));
 });
 
-test("deck area load integrates exact transverse inertia width²/12",()=>{
+test("deck dekkslast integrates exact transverse inertia width²/12",()=>{
   const load=combineHullLoading({hullMassTonnes:10,hullCG:[0,0,0],
     areaLoads:[{densityTonnesPerM2:1,x0:0,x1:2,y0:-1,y1:1,z:0}]});
   const result=estimateSmallAngleRollPeriod({gmTransverse:.5,hullRollRadiusM:1,loading:load});
@@ -73,7 +73,7 @@ test("Hydro inspector exposes period and uses recalculated loaded GM, never stal
     draft:1,kg:.5,rollRadiusM:"1",config:{minDraft:0,maxDraft:3,density:1025}});
   assert.match(reference.inspector,/id="hydro-roll-radius"/);
   near(reference.rollPeriod.massTonnes,41);
-  assert.match(reference.inspector,/Reference small-angle period/);
+  assert.match(reference.inspector,/Uten last, periode/);
 
   const loading=combineHullLoading({hullMassTonnes:41,hullCG:[0,0,.5],
     pointWeights:[{massTonnes:1,x:0,y:1,z:2}]});
@@ -86,11 +86,11 @@ test("Hydro inspector exposes period and uses recalculated loaded GM, never stal
     loadedGM,rollRadiusM:"1",config:{minDraft:0,maxDraft:3,density:1025}});
   near(loaded.rollPeriod.massTonnes,42);
   near(loaded.rollPeriod.gmTransverse,loadedGM.gmTransverse);
-  assert.match(loaded.inspector,/Loaded small-angle period/);
+  assert.match(loaded.inspector,/Med last, periode/);
 
   const unsolved=hydroPanelHTML({modelDocument:hull,result:initial,curve,
     draft:1,kg:loading.centerOfGravity[2],pointWeightSummary:loading,
     rollRadiusM:"1",config:{minDraft:0,maxDraft:3,density:1025}});
   assert.equal(unsolved.rollPeriod,null);
-  assert.match(unsolved.inspector,/Loaded GM must be solved/);
+  assert.match(unsolved.inspector,/Finn dypgangen med last/);
 });
