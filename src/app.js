@@ -2538,6 +2538,8 @@ async function engineeringPage(){
     if(role)role.textContent=roleLabel(semantic.subtype||semantic.role||component.type);
     if(subsystem)subsystem.textContent=roleLabel(semantic.subsystem);
     if(source)source.textContent=component.sourceObjectId||"—";
+    const hud=app.querySelector(".viewport .hud");
+    if(hud&&engineeringMode!=="Hydro")hud.textContent="Valgt: "+component.name;
   };
 
   mountModelScene(app.querySelector("#engineering-scene"),documentModel,{
