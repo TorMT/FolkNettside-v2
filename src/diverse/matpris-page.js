@@ -102,7 +102,8 @@ export function mountMatpris(root,options={}){
       const response=await searchMatpris(q,{sort:sort.value,signal:activeController.signal,fetchImpl:options.fetchImpl,endpoint:options.endpoint});
       const groups=groupProductsByEan(response.products,sort.value);
       results.innerHTML=renderGroups(groups);
-      setStatus(`${response.products.length} prisoppføringer · ${groups.length} produktgrupper`,"ok");
+      const count=groups.length+(groups.length===1?" produkt":" produkter");
+      setStatus(response.recentOnly?`${count} med nylig oppdatert pris, billigst først`:count,"ok");
       if(globalThis.history&&globalThis.location){
         const url=new URL(location.href);url.searchParams.set("q",q);history.replaceState(null,"",url);
       }

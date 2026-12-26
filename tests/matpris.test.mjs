@@ -85,3 +85,21 @@ test("the search words are removed from the address outside Matpris",async()=>{
   const app=readFileSync(new URL("../src/app.js",import.meta.url),"utf8");
   assert.match(app,/dropSearchWords\(currentPath\)/);
 });
+
+test("lowest price finds products with a price when the service lists those without one first",async()=>{
+  const {searchMatpris}=await import("../src/diverse/matpris-api.js");
+  const make=(count,price,tag)=>Array.from({length:count},(_,i)=>({id:tag+i,ean:tag+i,name:tag+i,current_price:price?price+i:null}));
+  const answers=pages=>{const asked=[];return {asked,fetchImpl:async url=>{
+    const query=new URL(url,"https://x.no").searchParams,key=query.get("sort")+query.get("page");asked.push(key);
+    return {ok:true,status:200,text:async()=>JSON.stringify({data:pages[key]||[]})};
+  }}};
+  const common=answers({price_asc1:make(50,0,"a"),date_desc1:make(50,20,"b"),date_desc2:make(10,5,"c")});
+  const milk=await searchMatpris("melk",{fetchImpl:common.fetchImpl,endpoint:"https://x.no/p.php"});
+  assert.equal(milk.recentOnly,true);assert.equal(milk.products.length,60);assert.ok(milk.products.every(item=>item.price>0));
+  const some=answers({price_asc1:[...make(40,0,"a"),...make(10,8,"b")],price_asc2:make(50,20,"c")});
+  const pizza=await searchMatpris("pizza",{fetchImpl:some.fetchImpl,endpoint:"https://x.no/p.php"});
+  assert.equal(pizza.recentOnly,false);assert.equal(pizza.products.length,60);assert.deepEqual(some.asked,["price_asc1","price_asc2"]);
+  const named=answers({name_asc1:make(50,0,"a")});
+  await searchMatpris("melk",{sort:"name_asc",fetchImpl:named.fetchImpl,endpoint:"https://x.no/p.php"});
+  assert.deepEqual(named.asked,["name_asc1"]);
+});
