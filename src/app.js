@@ -2601,23 +2601,26 @@ async function engineeringPage(){
       const explicitHullMass=hullMassText.trim()!==""?Number(hullMassText):null;
       if(hullMassText.trim()===""&&!weights.length&&!areas.length)
         throw new Error("Skriv inn en skrogmasse eller minst én last");
-      if(!hydroPointBaseline){
+      let baseline=hydroPointBaseline;
+      if(!baseline){
         if(!hydro?.particulars?.displacementTonnes&&!Number.isFinite(explicitHullMass))
           throw new Error("Deplasementet er ikke regnet ut");
         if(hydroKg===""||!Number.isFinite(Number(hydroKg)))
           throw new Error("Fyll inn KG før du bruker lastene");
-        hydroPointBaseline={
-          massTonnes:explicitHullMass??hydro.particulars.displacementTonnes,
+        baseline={
+          referenceMassTonnes:hydro?.particulars?.displacementTonnes,
           draft:hydroDraft,
-          cg:[Number(hydroLcg)||0,Number(hydroTcg)||0,Number(hydroKg)],
-          source:explicitHullMass===null?"reference draft":"entered hull mass"
+          cg:[Number(hydroLcg)||0,Number(hydroTcg)||0,Number(hydroKg)]
         };
       }
+      baseline={...baseline,massTonnes:explicitHullMass??baseline.referenceMassTonnes};
       const summary=combineHullLoading({
-        hullMassTonnes:hydroPointBaseline.massTonnes,
-        hullCG:hydroPointBaseline.cg,
+        hullMassTonnes:baseline.massTonnes,
+        hullCG:baseline.cg,
         pointWeights:weights,areaLoads:areas
       });
+      // Kept only after the loads are accepted, so a rejected line leaves no hidden baseline.
+      hydroPointBaseline=baseline;
       hydroPointWeightSummary=summary;
       hydroPointError=null;
       hydroTargetTonnes=String(summary.totalMassTonnes);

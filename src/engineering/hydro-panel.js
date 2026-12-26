@@ -14,7 +14,7 @@ export function hydroPreflightHTML(validation){
   const heading=validation.passed?"Skroget er lukket og klart":"Skroget må repareres før hydrostatikken kan regnes";
   const entries=(validation.components||[]).map(item=>{
     const m=item.metrics;
-    const counts=m?`<span>${m.triangleCount} triangles · ${m.boundaryEdges} open edges · ${m.nonManifoldEdges} non-manifold · ${m.windingConflicts} winding conflicts${m.selfIntersections!==null&&m.selfIntersections!==undefined?` · ${m.selfIntersections} triangle collisions`:""}${m.edgeConnectedShells!==null&&m.edgeConnectedShells!==undefined?` · ${m.edgeConnectedShells} edge-connected shells`:""}</span>`:"";
+    const counts=m?`<span>${m.triangleCount} trekanter · ${m.boundaryEdges} åpne kanter · ${m.nonManifoldEdges} kanter med mer enn to flater · ${m.windingConflicts} kanter med motsatt retning${m.selfIntersections!==null&&m.selfIntersections!==undefined?` · ${m.selfIntersections} kollisjoner`:""}${m.edgeConnectedShells!==null&&m.edgeConnectedShells!==undefined?` · ${m.edgeConnectedShells} sammenhengende flater`:""}</span>`:"";
     return `<li><strong>${esc(item.name||item.componentId)}</strong>
       ${counts}
       ${item.errors.length?`<ul>${item.errors.map(error=>`<li>${esc(norwegianMessage(error))}</li>`).join("")}</ul>`:""}</li>`;

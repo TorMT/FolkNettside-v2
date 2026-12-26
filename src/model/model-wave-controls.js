@@ -76,7 +76,7 @@ export function mountWaveControls(host,scene,{open=false}={}){
         Positiv fase er foran bølgen, med exp(−iωt). Retningen er dit bølgen går.
         Referansepunktet må være midten av skipet.
       </p>
-      <p class="model-wave-note">Only supplied headings are usable. Frequency is interpolated in complex RAO coordinates, never extrapolated. Imported files stay local to this tab; the synthetic example is not measured or validated response data.</p>
+      <p class="model-wave-note">Bare retningene i filen kan brukes. Det regnes mellom frekvensene i filen, aldri utenfor. Filen blir i denne fanen. Eksempelfilen er oppdiktet og ikke målt.</p>
     </div>
     <p class="model-wave-status" role="status">Bølgene er bare til å se på. Hydrostatikken regnes i stille vann.</p>
     <div class="model-wave-library">
@@ -99,8 +99,8 @@ export function mountWaveControls(host,scene,{open=false}={}){
       <button type="button" data-wave-estimate>Regn ut anslaget</button>
       <pre data-wave-estimate-output role="status">Ikke regnet ut ennå.</pre>
     </details>
-    <p class="model-wave-note">Wave heading is the direction of propagation (+X is following seas); Mot bølgene = 180°, port beam = 90° and starboard beam = 270°. The labels refer to a vessel with forward along +X and port along +Y.</p>
-    <p class="model-wave-note">Movement is relative to the model's geometric centre. Follow adds illustrative heave; Surface tilt aligns with the local wave tangent (limited to ±12°). Neither is a vessel response calculation. Imported RAO mode instead animates the 6-DOF complex linear response supplied by an external solver, with no artificial scaling or damping. RAO accuracy and phase conventions depend entirely on the imported data, its reference point, and its heading/frequency coverage. Hydro remains still-water.</p>
+    <p class="model-wave-note">Retningen er dit bølgen går, med baugen mot +X og babord mot +Y: mot bølgene 180°, med bølgene 0°, fra babord 90° og fra styrbord 270°.</p>
+    <p class="model-wave-note">«Følg bølgene» og «Følg bølgeflaten» (høyst 12°) er bare illustrasjoner rundt midten av modellen, ikke skipets respons. Med RAO-fil vises responsen fra filen i alle seks frihetsgrader, uten skalering eller demping. Hydrostatikken regnes fortsatt i stille vann.</p>
     <p class="model-wave-note">Kolonner i CSV: time_s,eta_m. Seriene blir i denne nettleseren til du laster dem ned eller sletter dem.</p>`;
   host.append(root);
   const $=query=>root.querySelector(query);
@@ -123,14 +123,14 @@ export function mountWaveControls(host,scene,{open=false}={}){
       const title=document.createElement("strong");title.textContent=entry.name;
       const note=document.createElement("span");
       note.textContent=(entry.source==="imported"?"Åpnet CSV":"Laget bølge")+
-        " · "+entry.points.length+" samples";
+        " · "+entry.points.length+" punkter";
       article.append(title,note);
       const graph=document.createElement("div");graph.innerHTML=waveTraceSVG(entry.points);article.append(graph);
       const actions=document.createElement("div");actions.className="model-wave-actions";
       const csv=document.createElement("button");csv.textContent="CSV";csv.type="button";
       csv.addEventListener("click",()=>downloadText(waveObservationsCSV(entry.points),
         entry.id+".csv","text/csv;charset=utf-8"));
-      const remove=document.createElement("button");remove.type="button";remove.textContent="Remove";
+      const remove=document.createElement("button");remove.type="button";remove.textContent="Fjern";
       remove.addEventListener("click",()=>{records=records.filter(x=>x.id!==entry.id);persist();renderRecords()});
       if(entry.source==="synthetic"&&entry.wave){
         const show=document.createElement("button");show.type="button";
@@ -169,7 +169,7 @@ export function mountWaveControls(host,scene,{open=false}={}){
         motionMode==="follow"?"skipet følger bølgene opp og ned":
         motionMode==="follow-slope"?"skipet følger bølgeflaten, høyst 12°":
         "bevegelse fra RAO ("+result?.raoSource+")";
-      status.textContent=active?`Airy wave: λ=${wave.wavelengthM.toFixed(2)} m, c=${wave.phaseSpeedMs.toFixed(2)} m/s · ${motionLabel}.`:
+      status.textContent=active?`Lineær bølge: λ=${wave.wavelengthM.toFixed(2)} m, c=${wave.phaseSpeedMs.toFixed(2)} m/s · ${motionLabel}.`:
         "Bølgene er skjult. Hydrostatikken er den samme.";
     }catch(error){
       active=false;scene.actions.setWave({enabled:false});
@@ -247,14 +247,14 @@ export function mountWaveControls(host,scene,{open=false}={}){
       if(state&&Number.isFinite(state.timeS))
         phaseInput.value=String(Math.round((state.timeS%T)/T*360));
     }
-    animate=!animate;event.currentTarget.textContent=animate?"Pause":"Play";
+    animate=!animate;event.currentTarget.textContent=animate?"Pause":"Spill av";
     phaseValue.textContent=phaseInput.value+"°";
     updateWave();
   });
   phaseInput.addEventListener("input",()=>{
     if(animate){
       animate=false;
-      $("[data-wave-play]").textContent="Play";
+      $("[data-wave-play]").textContent="Spill av";
     }
     phaseValue.textContent=phaseInput.value+"°";
     showWave();
