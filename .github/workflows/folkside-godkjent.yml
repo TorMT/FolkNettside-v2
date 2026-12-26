@@ -1,0 +1,52 @@
+name: add-approved-folkside
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  actions: write
+  issues: write
+
+concurrency:
+  group: folk-v2-folkside
+  cancel-in-progress: false
+
+jobs:
+  add:
+    # Only the repository owner can approve a page.
+    if: github.event.label.name == 'folkside-godkjent' && github.event.sender.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test before using the issue
+        run: python -m unittest discover -s tests -p test_add_folkside.py -v
+      - name: Add the page to the register
+        run: python scripts/add_folkside.py
+      - name: Check the register with the site's own code
+        run: node --test tests/kok-register.test.mjs
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data/diverse/kok-ntnu.json
+          git commit -m "chore(koksider): add approved folk page [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Publish and close the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/dispatches" -f ref=main
+          gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --comment "Siden er lagt til på Andre koksider."
