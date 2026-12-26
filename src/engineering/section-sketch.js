@@ -1,10 +1,10 @@
 import {parseStructuralMembers,sectionProperties}
-  from "../structure/girder-section-properties.js?v=5ff41de6f891ce65fea22ff38c215cbccee9e0de";
+  from "../structure/girder-section-properties.js?v=15316aaee0b5368d8d0361832a0eba92893b45db";
 import {structuralOverlapAudit,memberFootprint}
-  from "../structure/girder-section-geometry.js?v=5ff41de6f891ce65fea22ff38c215cbccee9e0de";
+  from "../structure/girder-section-geometry.js?v=15316aaee0b5368d8d0361832a0eba92893b45db";
 import {insertSectionMember,updateSectionRow,translateSectionMember,
   sectionDrawBounds,sectionPixelToMeters,sectionMetersToPixel}
-  from "./section-sketch-core.js?v=5ff41de6f891ce65fea22ff38c215cbccee9e0de";
+  from "./section-sketch-core.js?v=15316aaee0b5368d8d0361832a0eba92893b45db";
 
 /**
  * An optional visual Y/Z editor for the authoritative human-readable member

@@ -22,11 +22,10 @@ export function detectProff({location,referrer="",storage=null}={}){
 
 export function proffAllows(path){return ALLOWED.test(String(path||"/"))}
 
-/** Projects for the view: school hand-ins and course modules out, links to the old site out. */
+/** Projects for the view: school hand-ins and course modules out. */
 export function proffProjects(projects){
   return projects.filter(project=>project.proff!==false).map(project=>({
     ...project,
-    sourceUrl:"",
     demoRoute:proffAllows(project.demoRoute||"/courses")?project.demoRoute:""
   }));
 }

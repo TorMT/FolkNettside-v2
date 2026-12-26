@@ -1,7 +1,7 @@
 import {
   THEME_ROLES,autoAssignTheme,kMeansPalette,normalizeTheme,
   themeContrastReport,themeCss,themeJSON,themeRegistrySnippet
-} from "./theme-studio-core.js?v=5ff41de6f891ce65fea22ff38c215cbccee9e0de";
+} from "./theme-studio-core.js?v=15316aaee0b5368d8d0361832a0eba92893b45db";
 
 const ROLE_LABELS={
   primary:"Primary",

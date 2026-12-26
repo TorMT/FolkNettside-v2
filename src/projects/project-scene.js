@@ -1,8 +1,8 @@
 // The top of a project page: the 3D model fills the background, and overview, functions, log and files lie over it.
 import {
-  projectLocalFileURL,projectModelRoute,projectModelURL,projectLogURL,projectNtnuURL,projectTypeLabel,scrappedReasons,currentProjectLabel
-} from "../components/project-card.js?v=5ff41de6f891ce65fea22ff38c215cbccee9e0de";
-import {projectScene} from "./scene-config.js?v=5ff41de6f891ce65fea22ff38c215cbccee9e0de";
+  projectLocalFileURL,projectModelRoute,projectModelURL,projectLogURL,projectTypeLabel,scrappedReasons,currentProjectLabel
+} from "../components/project-card.js?v=15316aaee0b5368d8d0361832a0eba92893b45db";
+import {projectScene} from "./scene-config.js?v=15316aaee0b5368d8d0361832a0eba92893b45db";
 
 const LOG_START=4;
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
@@ -17,11 +17,9 @@ export function projectFiles(project){
     const local=projectLocalFileURL(item?.url);
     add(projectModelRoute(item?.url),item?.label||"Åpne i 3D");
     add(local,item?.label||"Åpne",/\.(?:zip|stl|step)$/.test(local)?"download":'target="_blank" rel="noopener"');
-    add(projectNtnuURL(item?.url),item?.label||"Åpne på NTNU",'target="_blank" rel="noopener noreferrer"');
   }
   add(projectModelURL(project.modelURL),"Full modell",'target="_blank" rel="noopener noreferrer"');
-  add(projectNtnuURL(project.sourceUrl),"Engineering Portfolio",'target="_blank" rel="noopener noreferrer"');
-  for(const item of project.files||[])add(projectNtnuURL(item?.url),item?.label||"Prosjektfil",'target="_blank" rel="noopener noreferrer"');
+  for(const item of project.files||[])add(projectLocalFileURL(item?.url),item?.label||"Prosjektfil",'target="_blank" rel="noopener"');
   return files;
 }
 
@@ -135,7 +133,7 @@ export function mountProjectScene(root,project){
   for(const type of ["pointerup","pointercancel","lostpointercapture"])stage.addEventListener(type,()=>engine?.release());
 
   status.textContent="Laster 3D-modellen …";
-  import("./scene-engine.js?v=5ff41de6f891ce65fea22ff38c215cbccee9e0de").then(module=>disposed?null:module.createProjectScene(canvas,config,{reduced,
+  import("./scene-engine.js?v=15316aaee0b5368d8d0361832a0eba92893b45db").then(module=>disposed?null:module.createProjectScene(canvas,config,{reduced,
     offset:narrow=>narrow?{x:0,y:0}:{x:.18,y:.03},
     // Labels stay to the right of the text on wide screens.
     textEdge:()=>matchMedia("(max-width: 760px)").matches?0:body.getBoundingClientRect().right-section.getBoundingClientRect().left+16})).then(created=>{

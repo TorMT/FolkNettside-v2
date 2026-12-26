@@ -3,26 +3,10 @@ function esc(value){
 }
 
 const LOCAL_DEMO_IMAGE=/^\.\/assets\/demos\/[a-z0-9][a-z0-9-]*\/img\/[a-z0-9][a-z0-9-]*\.(?:png|jpe?g|webp)$/;
-const LOCAL_DEMO_FILE=/^\.\/assets\/demos\/[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*\.(?:html|zip)$/;
-/** Images from the owner's public engineering portfolio, or checked-in demo images in this repository. */
+const LOCAL_DEMO_FILE=/^\.\/assets\/demos\/[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*\.(?:html|zip|pdf)$/;
+/** Images checked in with the project. */
 export function projectImageURL(value){
-  if(typeof value!=="string")return "";
-  if(LOCAL_DEMO_IMAGE.test(value))return value;
-  try{
-    const url=new URL(value);
-    return url.origin==="https://tormt.folk.ntnu.no"&&
-      /^\/diverse\/portfolio\/screenshots\/[a-z0-9][a-z0-9-]*\.(?:png|jpe?g|webp)$/i.test(url.pathname)&&
-      !url.search&&!url.hash?url.href:"";
-  }catch{return ""}
-}
-/** The Engineering Portfolio on NTNU, or a PDF in it. */
-export function projectNtnuURL(value){
-  try{
-    const url=new URL(value);
-    return url.origin==="https://tormt.folk.ntnu.no"&&
-      /^\/diverse\/portfolio\/(?:files\/[a-z0-9][a-z0-9-]*\.pdf)?$/i.test(url.pathname)?
-      url.href:"";
-  }catch{return ""}
+  return typeof value==="string"&&LOCAL_DEMO_IMAGE.test(value)?value:"";
 }
 /** The Build it / Try it page for a model imported from Claude (docs/CLAUDE_3D_BUILDS.md). */
 const LOCAL_BUILD_PAGE=/^\.\/assets\/builds\/index\.html\?modell=[a-z0-9][a-z0-9-]*$/;
@@ -191,7 +175,7 @@ export function renderProjectDetail(project,{scene=""}={}){
      </figure>`:"";
   }).filter(Boolean).join("");
   const files=(project.files||[]).map(item=>{
-    const href=projectNtnuURL(item.url);
+    const href=projectLocalFileURL(item?.url);
     return href?`<a class="btn" href="${esc(href)}" target="_blank"
         rel="noopener noreferrer">${esc(item.label||"Prosjektfil")} ↗</a>`:"";
   }).filter(Boolean).join("");
@@ -222,7 +206,6 @@ export function renderProjectDetail(project,{scene=""}={}){
       <h2>Dette gjenstår</h2>${list(project.next)}
     </section>`:"";
   const modelURL=projectModelURL(project.modelURL);
-  const source=projectNtnuURL(project.sourceUrl);
   const demo=typeof project.demoRoute==="string"&&
     /^\/(?:tools|courses|diverse)(?:\/[a-z0-9-]+)*$/.test(project.demoRoute)
     ?project.demoRoute:null;
@@ -235,7 +218,6 @@ export function renderProjectDetail(project,{scene=""}={}){
         <div class="tags">${(project.skills||[]).map(skill=>`<span class="tag">${esc(skill)}</span>`).join("")}</div>
         <div class="project-detail-links">
           ${demo?`<a class="btn primary" href="#${esc(demo)}">Prøv verktøyet →</a>`:""}
-          ${source?`<a class="btn" href="${esc(source)}" target="_blank" rel="noopener noreferrer">Engineering Portfolio ↗</a>`:""}
           ${links}
           ${files}
           ${modelURL?`<a class="btn primary" href="${esc(modelURL)}" target="_blank" rel="noopener noreferrer">Full modell ↗</a>`:""}
@@ -254,7 +236,6 @@ export function renderProjectDetail(project,{scene=""}={}){
     ${renderModels(project.models,{tabs:project.modelTabs===true,groupText:project.modelGroupText,slug:project.slug})}
     ${gallery?`<section class="project-gallery" aria-label="Bilder fra prosjektet">
        <h2>Prosjektbilder</h2><div class="project-gallery-grid">${gallery}</div>
-       ${(project.gallery||[]).some(item=>/^https:/.test(item?.src||""))?'<p class="muted">Originalbilder fra Engineering Portfolio på NTNU.</p>':""}
      </section>`:""}
     ${modelURL?`<section class="project-model" aria-label="Interaktiv pitch drive-modell">
       <h2>Full modell</h2>

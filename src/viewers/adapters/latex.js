@@ -1,9 +1,9 @@
-import {escapeHTML,fetchText} from "../utils.js?v=5ff41de6f891ce65fea22ff38c215cbccee9e0de";
-import {publicCodePreviewURL} from "../ntnu-public-code.js?v=5ff41de6f891ce65fea22ff38c215cbccee9e0de";
-import {getKaTeX} from "../../vendor/katex.js?v=5ff41de6f891ce65fea22ff38c215cbccee9e0de";
-import {createDomFinder} from "../dom-search.js?v=5ff41de6f891ce65fea22ff38c215cbccee9e0de";
-import {latexBlocks,latexSectionTitle} from "../latex-core.js?v=5ff41de6f891ce65fea22ff38c215cbccee9e0de";
-import {simpleLatexMathHTML} from "../latex-native.js?v=5ff41de6f891ce65fea22ff38c215cbccee9e0de";
+import {escapeHTML,fetchText} from "../utils.js?v=15316aaee0b5368d8d0361832a0eba92893b45db";
+import {publicCodePreviewURL} from "../ntnu-public-code.js?v=15316aaee0b5368d8d0361832a0eba92893b45db";
+import {getKaTeX} from "../../vendor/katex.js?v=15316aaee0b5368d8d0361832a0eba92893b45db";
+import {createDomFinder} from "../dom-search.js?v=15316aaee0b5368d8d0361832a0eba92893b45db";
+import {latexBlocks,latexSectionTitle} from "../latex-core.js?v=15316aaee0b5368d8d0361832a0eba92893b45db";
+import {simpleLatexMathHTML} from "../latex-native.js?v=15316aaee0b5368d8d0361832a0eba92893b45db";
 
 function textNodes(input){
  return input.split(/\n/).map(line=>{
