@@ -6,6 +6,7 @@ import {
   moveSketchAreaLoad,moveSketchPointMass,editSketchAreaProperties,
   editSketchPointProperties
 } from "./load-sketch-core.js";
+import {norwegianMessage} from "./messages.js";
 import {extractDeckSurfaceCandidates,deckSurfaceAt,sampledDeckFootprint} from "./deck-surface-projection.js";
 
 /**
@@ -15,7 +16,7 @@ import {extractDeckSurfaceCandidates,deckSurfaceAt,sampledDeckFootprint} from ".
  */
 export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=null}={}){
   if(!host||!areaInput||!pointInput)return()=>{};
-  try{planBounds(bounds)}catch(error){host.textContent=error.message;return()=>{}}
+  try{planBounds(bounds)}catch(error){host.textContent=norwegianMessage(error);return()=>{}}
   const width=600,height=300,size={width,height};
   const surfaces=modelDocument?extractDeckSurfaceCandidates(modelDocument):[];
   let activeSurface=surfaces.find(item=>item.declaredDeck)||null;
@@ -42,10 +43,9 @@ export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=
     '<button type="button" class="btn" data-sketch-save>Endre masse og høyde</button>'+
     '<button type="button" class="btn" data-sketch-delete>Fjern valgt last</button>'+
     '<button type="button" class="btn" data-sketch-clear>Opphev valget</button></div>'+
-    '<p class="load-sketch-status" data-sketch-status aria-live="polite">Drag to draw an area. X rightwards, Y upwards; enter Z above.</p>'+
-    '<small>Projected plan rectangle, not an exact deck surface. Loads are masses, not forces. '+
-    'The text fields remain editable. Velg og flytt lets you drag existing loads; '+
-    'Apply/Calculate runs the actual mass and CG solver.</small>';
+    '<p class="load-sketch-status" data-sketch-status aria-live="polite">Dra for å tegne en flate. X går mot høyre og Y opp. Høyden Z skriver du over.</p>'+
+    '<small>Skroget sett ovenfra. Lastene er masser i tonn, ikke krefter. Du kan også redigere tekstfeltene, '+
+    'og ingenting regnes før du trykker Bruk lastene eller Regn ut.</small>';
   const svg=host.querySelector("svg");
   const status=host.querySelector("[data-sketch-status]");
   const density=host.querySelector("[data-sketch-density]");
@@ -126,7 +126,7 @@ export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=
     let loads={areas:[],points:[]};
     try{loads=readInputs()}
     catch(error){
-      status.textContent="Feil i lastene: "+error.message+". Correct the text before editing; no data was changed.";
+      status.textContent="Feil i lastene: "+norwegianMessage(error)+" Rett teksten først. Ingenting er endret.";
       selected=null;
     }
     const b=planBounds(bounds);
@@ -176,7 +176,7 @@ export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=
     else mass.value=String(load.massTonnes);
     render();
     status.textContent="Valgt "+(kind==="area"?"dekkslast ":"punktlast ")+(index+1)+
-      ". Drag to move, update mass / height, or remove. Click Apply/Calculate afterwards.";
+      ". Dra for å flytte, eller endre masse og høyde. Trykk Bruk lastene eller Regn ut etterpå.";
   }
   function mutate(kind,index,updated,previousText){
     const input=inputFor(kind);
@@ -243,7 +243,7 @@ export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=
           '" width="'+n(Math.abs(to.x-start.x))+'" height="'+n(Math.abs(to.y-start.y))+
           '" fill="var(--accent)" fill-opacity=".30" stroke="var(--accent)" stroke-dasharray="5 4" stroke-width="2"/>';
       }
-    }catch(error){status.textContent=error.message}
+    }catch(error){status.textContent=norwegianMessage(error)}
   }
   function onDown(event){
     if(event.button!==0||disposed)return;
@@ -266,11 +266,11 @@ export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=
       }else drag={kind:mode,start};
       svg.setPointerCapture?.(event.pointerId);
       if(mode==="area")preview(start);
-    }catch(error){drag=null;status.textContent=error.message}
+    }catch(error){drag=null;status.textContent=norwegianMessage(error)}
   }
   function onMove(event){
     if(!drag)return;
-    try{preview(at(event))}catch(error){status.textContent=error.message}
+    try{preview(at(event))}catch(error){status.textContent=norwegianMessage(error)}
   }
   function onUp(event){
     if(!drag||disposed)return;
@@ -288,7 +288,7 @@ export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=
         enforceSurface(kind,relocated);
         mutate(kind,index,relocated,inputFor(kind).value);
         status.textContent="Flyttet "+(kind==="area"?"dekkslast ":"punktlast ")+(index+1)+
-          " . Trykk Bruk lastene eller Regn ut.";
+          ". Trykk Bruk lastene eller Regn ut.";
       }else if(current.kind==="area"){
         const area=enforceSurface("area",sketchAreaLoad(current.start,end,bounds,density.value,z.value,size));
         readInputs();
@@ -297,7 +297,7 @@ export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=
         areaInput.value=undo.after;
         areaInput.dispatchEvent(new Event("input",{bubbles:true}));
         status.textContent="La til "+area.areaM2.toFixed(2)+" m², "+
-          area.massTonnes.toFixed(3)+" t at Z="+area.z+" m. Click Apply/Calculate.";
+          area.massTonnes.toFixed(3)+" t i Z="+area.z+" m. Trykk Bruk lastene eller Regn ut.";
       }else if(current.kind==="point"){
         const added=enforceSurface("point",sketchPointMass(end,bounds,mass.value,z.value,size));
         readInputs();
@@ -306,9 +306,9 @@ export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=
         pointInput.value=undo.after;
         pointInput.dispatchEvent(new Event("input",{bubbles:true}));
         status.textContent="La til "+added.massTonnes+" t ved X="+added.x.toFixed(2)+
-          ", Y="+added.y.toFixed(2)+", Z="+added.z+" m. Click Apply/Calculate.";
+          ", Y="+added.y.toFixed(2)+", Z="+added.z+" m. Trykk Bruk lastene eller Regn ut.";
       }
-    }catch(error){status.textContent="Lasten er ikke endret: "+error.message}
+    }catch(error){status.textContent="Lasten er ikke endret: "+norwegianMessage(error)}
     render();
   }
   function onAction(event){
@@ -333,7 +333,7 @@ export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=
         mutate(kind,index,updated,original);
         status.textContent="Lasten er endret. Trykk Bruk lastene eller Regn ut.";
       }
-    }catch(error){status.textContent="Lasten er ikke endret: "+error.message}
+    }catch(error){status.textContent="Lasten er ikke endret: "+norwegianMessage(error)}
     render();
   }
   function onCancel(){drag=null;render()}

@@ -3,26 +3,26 @@ const AAD="FolkNettside-v2-vault-v1";
 const encoder=new TextEncoder();
 function decodeB64(value,max=36_000_000){
  if(typeof value!=="string"||value.length>Math.ceil(max*4/3)+16||!/^[A-Za-z0-9+/]*={0,2}$/.test(value))
-   throw new Error("Invalid or oversized encrypted resource");
+   throw new Error("Ikke en gyldig kryptert fil (skadet eller for stor)");
  const bytes=atob(value);
- if(bytes.length>max)throw new Error("Encrypted resource exceeds size limit");
+ if(bytes.length>max)throw new Error("Den krypterte filen er for stor");
  return Uint8Array.from(bytes,c=>c.charCodeAt(0));
 }
 export function assertVaultEnvelope(vault){
  if(!vault||vault.format!=="folk-vault-v1"||vault.kdf!=="PBKDF2-SHA256"||vault.cipher!=="AES-256-GCM")
-   throw new Error("Unsupported encrypted resource format");
+   throw new Error("Dette er ikke en kryptert fil av riktig type");
  if(!Number.isSafeInteger(vault.iterations)||vault.iterations<600_000||vault.iterations>2_000_000)
-   throw new Error("Unsupported PBKDF2 work factor");
+   throw new Error("Den krypterte filen har ugyldige innstillinger");
  const salt=decodeB64(vault.salt,64),iv=decodeB64(vault.iv,32);
  const data=decodeB64(vault.data,27_000_000);
  if(salt.length!==16||iv.length!==12||data.length<17)
-   throw new Error("Malformed encrypted resource");
+   throw new Error("Den krypterte filen er skadet");
  return {salt,iv,data};
 }
 export async function decryptVault(vault,passphrase,{subtle=globalThis.crypto?.subtle}={}){
  const {salt,iv,data}=assertVaultEnvelope(vault);
- if(typeof passphrase!=="string"||!passphrase)throw new Error("Passphrase required");
- if(!subtle)throw new Error("Secure browser context required (HTTPS or localhost)");
+ if(typeof passphrase!=="string"||!passphrase)throw new Error("Skriv inn passordet");
+ if(!subtle)throw new Error("Kryptering krever HTTPS");
  const keyMaterial=await subtle.importKey("raw",encoder.encode(passphrase),
    "PBKDF2",false,["deriveKey"]);
  const key=await subtle.deriveKey({name:"PBKDF2",salt,
@@ -33,7 +33,7 @@ export async function decryptVault(vault,passphrase,{subtle=globalThis.crypto?.s
      name:"AES-GCM",iv,additionalData:encoder.encode(AAD)
    },key,data));
  }catch{
-   throw new Error("Unable to unlock: incorrect passphrase or damaged encrypted data");
+   throw new Error("Kunne ikke låse opp: feil passord eller skadet fil");
  }
 }
 export function safeVaultMime(vault){
@@ -50,10 +50,10 @@ const b64=bytes=>{
  return btoa(value);
 };
 export async function encryptVault(bytes,passphrase,{mime="application/octet-stream",subtle=globalThis.crypto?.subtle,random=globalThis.crypto}={}){
- if(!subtle||!random?.getRandomValues)throw new Error("HTTPS secure context required");
- if(typeof passphrase!=="string"||passphrase.length<20)throw new Error("Use a long, randomly generated passphrase (20+ characters)");
+ if(!subtle||!random?.getRandomValues)throw new Error("Kryptering krever HTTPS");
+ if(typeof passphrase!=="string"||passphrase.length<20)throw new Error("Passordet må ha minst 20 tegn");
  const content=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes);
- if(!content.byteLength||content.byteLength>25*1024*1024)throw new Error("Choose a nonempty file under 25 MiB");
+ if(!content.byteLength||content.byteLength>25*1024*1024)throw new Error("Velg en fil som ikke er tom og er under 25 MiB");
  const salt=random.getRandomValues(new Uint8Array(16)),iv=random.getRandomValues(new Uint8Array(12));
  const keyMaterial=await subtle.importKey("raw",encoder.encode(passphrase),"PBKDF2",false,["deriveKey"]);
  const key=await subtle.deriveKey({name:"PBKDF2",salt,iterations:600_000,hash:"SHA-256"},keyMaterial,{name:"AES-GCM",length:256},false,["encrypt"]);

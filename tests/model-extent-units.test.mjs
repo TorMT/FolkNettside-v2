@@ -74,7 +74,7 @@ function binaryBox(scale){
 
 test("CAD import status reports unit and size and prompts when the unit looks wrong",()=>{
   const metres=importSummary(parseSTL(binaryBox(1),"hull.stl",{unit:"meter"}));
-  assert.match(metres,/Åpnet 1 deler · meter · 10\.0 m × 3\.00 m × 2\.00 m\./);
+  assert.match(metres,/Åpnet 1 del · meter · 10\.0 m × 3\.00 m × 2\.00 m\./);
   assert.doesNotMatch(metres,/Check units/);
   const millimetres=importSummary(parseSTL(binaryBox(1000),"hull.stl",{unit:"millimeter"}));
   assert.match(millimetres,/millimeter · 10\.0 m × 3\.00 m × 2\.00 m/);

@@ -1,6 +1,10 @@
 (function (global) {
   'use strict';
 
+  function plain(error) {
+    return global.FolkPlainError ? global.FolkPlainError(error) : 'Noe gikk galt.';
+  }
+
   // This script binds to the Brewing page's elements as soon as it runs. If the visitor
   // left the page while it was downloading, there is nothing to bind to: do nothing.
   if (!document.getElementById('refreshBtn')) return;
@@ -299,12 +303,12 @@
     els.accountPill.textContent = 'Konto: ' + (state.username || '--');
     if (state.usedCache && Number.isFinite(state.cacheAgeMs)) {
       const cacheMinutes = Math.max(1, Math.round(state.cacheAgeMs / 60000));
-      els.updatedPill.textContent = 'Cache: ' + cacheMinutes + ' min gammel';
-      els.sourcePill.textContent = 'Datakilde: lokal cache';
+      els.updatedPill.textContent = 'Oppdatert for ' + cacheMinutes + ' min siden';
+      els.sourcePill.textContent = 'Datakilde: lagret i nettleseren';
       els.sourcePill.classList.add('offline');
     } else {
       els.updatedPill.textContent = 'Oppdatert: ' + (analysis ? renderApi.fmtTime(state.generatedAt) : '--');
-      els.sourcePill.textContent = 'Datakilde: live henting';
+      els.sourcePill.textContent = 'Datakilde: hentet nå';
       els.sourcePill.classList.remove('offline');
     }
   }
@@ -350,15 +354,15 @@
         cacheAgeMs: 0
       });
     } catch (error) {
-      els.deviceList.innerHTML = '<div class="empty-state">Klarte ikke hente hydrometerdata: ' + renderApi.escapeHtml(error.message) + '</div>';
-      els.deviceTitle.textContent = 'Kunne ikke laste dashboard';
-      els.deviceSubtitle.textContent = 'Sjekk RAPT-oppsettet eller prøv igjen.';
+      els.deviceList.innerHTML = '<div class="empty-state">Klarte ikke hente hydrometerdata: ' + renderApi.escapeHtml(plain(error)) + '</div>';
+      els.deviceTitle.textContent = 'Kunne ikke hente hydrometerdata';
+      els.deviceSubtitle.textContent = 'Prøv igjen om litt.';
       els.metricsGrid.innerHTML = '';
       els.beerOverviewGrid.innerHTML = '';
       els.chartGrid.innerHTML = '';
       els.alertStack.innerHTML = '<div class="empty-state">Ingen varsler kunne genereres.</div>';
       els.sourcePill.textContent = 'Datakilde: utilgjengelig';
-      els.fermentationLog.innerHTML = '<h3>Gjæringslogg</h3><p>Dashboardet kunne ikke hente data, så ingen logg ble generert.</p>';
+      els.fermentationLog.innerHTML = '<h3>Gjæringslogg</h3><p>Målingene kunne ikke hentes, så det er ingen logg å vise.</p>';
     } finally {
       els.refreshBtn.disabled = false;
       els.refreshBtn.textContent = 'Hent på nytt';

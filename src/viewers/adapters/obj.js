@@ -4,11 +4,11 @@ import {escapeHTML} from "../utils.js";
 export async function render(container,resource){
   const url=resource.path||resource.url;
   const response=await fetch(url);
-  if(!response.ok)throw new Error("OBJ HTTP "+response.status);
+  if(!response.ok)throw new Error("Kunne ikke hente OBJ-filen (HTTP "+response.status+").");
   if(Number(response.headers.get("content-length"))>30_000_000)
-    throw new Error("OBJ preview exceeds 30 MB");
+    throw new Error("OBJ-filen er større enn 30 MB og kan ikke vises her.");
   const text=await response.text();
-  if(text.length>30_000_000)throw new Error("OBJ preview exceeds 30 MB");
+  if(text.length>30_000_000)throw new Error("OBJ-filen er større enn 30 MB og kan ikke vises her.");
   const {OBJLoader}=await import("../../vendor/three/three-full.min.js");
   const obj=new OBJLoader().parse(text);
   container.innerHTML=`<section class="obj-viewer">
@@ -41,7 +41,7 @@ export async function render(container,resource){
     if(token!==generation){view.cleanup?.();return}
     current=view;
     container.querySelector(".obj-viewer-units [role=status]").textContent=
-      model.components.length+" deler · enhet: "+picker.selectedOptions[0].textContent+
+      model.components.length+(model.components.length===1?" del":" deler")+" · enhet: "+picker.selectedOptions[0].textContent+
       ". Kun visning, ikke kontrollert for styrke eller Hydro.";
   }
   await reload();

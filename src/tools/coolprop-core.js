@@ -200,7 +200,7 @@ export function courseTableConfig(fluid){
         id:"Native-TP",
         label:"Egenskaper etter temperatur og trykk",
         mode:"native-tp",
-        defaultRows:lowT?"-100,1\n-50,5\n0,10":"0,1\n25,1\n100,5\n200,10",
+        defaultRows:lowT?"-50,1\n0,5\n50,10":"0,1\n25,1\n100,5\n200,10",
         inputHint:"Temperature, pressure per line"
       },
       ...(phaseChange?[
@@ -504,6 +504,7 @@ export function phaseDescription(raw){
   const normalized=Number.isFinite(numeric)&&String(raw).trim()!==""?
     (COOLPROP_PHASE_INDEX[Math.round(numeric)]||"unknown"):
     String(raw||"").toLowerCase();
+  if(!Number.isFinite(numeric)&&/^-?(inf|nan)/.test(normalized))return "Ukjent";
   if(normalized.includes("twophase"))return "Tofase";
   if(normalized.includes("critical_point"))return "Kritisk punkt";
   if(normalized.includes("supercritical_gas"))return "Superkritisk gass";
@@ -607,6 +608,16 @@ export function verifyTableReference(engine,fluid="Air"){
   });
 }
 
+// Pairs CoolProp has no solver for.
+const UNSUPPORTED_PAIRS=new Set(["H+T","T+U","H+U","S+U","H+Q","Q+U","Q+S"]);
+
+function unsolvedMessage(input1,input2){
+  const names=[input1,input2].map(key=>(INPUTS[key]?.label||key).toLowerCase()).join(" og ");
+  return UNSUPPORTED_PAIRS.has([input1,input2].sort().join("+"))
+    ?`CoolProp kan ikke regne ut en tilstand fra ${names}. Bytt ut én av dem, for eksempel med trykk.`
+    :`Fant ingen tilstand med disse verdiene av ${names}. Sjekk enhetene, og at verdiene er innenfor det stoffet kan ha (over trippelpunktet, dampkvalitet mellom 0 og 1).`;
+}
+
 export function computeStateSI(engine,{
   fluid,
   input1,
@@ -653,6 +664,10 @@ export function computeStateSI(engine,{
       phase=phaseDescription(phaseRaw);
     }catch{}
   }
+
+  // CoolProp answers an impossible state with Infinity and only echoes the inputs.
+  const solved=OUTPUTS.some(([key])=>key!==input1&&key!==input2&&key!=="Q"&&Number.isFinite(values[key]));
+  if(!solved)throw new Error(unsolvedMessage(input1,input2));
 
   return {
     fluid,input1,input2,value1SI,value2SI,

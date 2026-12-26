@@ -132,7 +132,7 @@ export async function mountModelScene(container,documentModel,options={}){
       clearContours();
       contourGroup.visible=false;waterlineMesh.visible=false;
       waterlineInfo={status:"visual-only",loops:[],segments:0,
-        reason:"Exploded/isolated view is visual only. Reset assembly for original-hull Hydro."};
+        reason:"Snittet vises ikke mens delene er trukket fra hverandre eller skjult."};
     }else{
       contourGroup.visible=!waveMesh.visible;
       waterlineMesh.visible=waterlineState.visible&&!waveMesh.visible;
@@ -432,7 +432,7 @@ export async function mountModelScene(container,documentModel,options={}){
       Math.floor((m.geometry.index?.count||m.geometry.getAttribute("position").count)/3),0);
     if(count>350000){
       waterlineInfo={status:"too-large",loops:[],segments:0,triangles:count,
-        reason:"Mesh too large for interactive contour overlay; use Hydro Worker for calculations"};
+        reason:"Modellen har for mange trekanter til å tegne snittet."};
       return waterlineInfo;
     }
     try{
@@ -584,7 +584,7 @@ export async function mountModelScene(container,documentModel,options={}){
       waterlineMesh.visible=false;contourGroup.visible=false;
       draw();
       return {status:"exploded",loops:[],segments:0,
-        reason:"Reset assembly explode/isolation before viewing waterline contours."};
+        reason:"Samle delene og vis alle igjen for å se snittet i vannlinjen."};
     }
     const info=refreshWaterlineContours();
     if(waveMesh.visible)contourGroup.visible=false;

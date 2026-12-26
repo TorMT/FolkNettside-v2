@@ -1,3 +1,4 @@
+import {norwegianMessage} from "../engineering/messages.js";
 import {mountModelScene} from "../model/model-scene.js";
 import {mountWaveControls} from "../model/model-wave-controls.js";
 import {validateHydroModel} from "../model/hull-surface-validator.js";
@@ -106,7 +107,7 @@ export async function bindModelInspector(root){
       results.replaceChildren();
       const warning=document.createElement("div");warning.className="geometry-warning";
       const heading=document.createElement("strong");heading.textContent="Kunne ikke regne ut hydrostatikken";
-      const message=document.createElement("span");message.textContent=String(error?.message||error);
+      const message=document.createElement("span");message.textContent=norwegianMessage(error);
       warning.append(heading,message);results.append(warning);
     }
   }
@@ -135,11 +136,11 @@ export async function bindModelInspector(root){
   }
 
   root.querySelector("#model-load-file")?.addEventListener("click",()=>fileInput.click());
-  root.querySelector("#model-load-example")?.addEventListener("click",()=>loadExample().catch(error=>setStatus(String(error?.message||error))));
+  root.querySelector("#model-load-example")?.addEventListener("click",()=>loadExample().catch(error=>setStatus(norwegianMessage(error))));
   fileInput.addEventListener("change",async()=>{
     const file=fileInput.files?.[0];
     if(!file)return;
-    try{setStatus("Leser "+file.name+" …");await mount(await parseModelBuffer(await file.arrayBuffer(),file.name))}catch(error){setStatus(String(error?.message||error))}
+    try{setStatus("Leser "+file.name+" …");await mount(await parseModelBuffer(await file.arrayBuffer(),file.name))}catch(error){setStatus(norwegianMessage(error))}
     fileInput.value="";
   });
 
@@ -206,7 +207,7 @@ export async function bindModelInspector(root){
   root.querySelector("#model-png")?.addEventListener("click",()=>sceneHandle?.actions.screenshot("model-inspector.png"));
   root.querySelector("#model-help")?.addEventListener("click",()=>root.querySelector("#model-help-dialog")?.showModal?.());
 
-  loadExample().catch(error=>setStatus(String(error?.message||error)));
+  loadExample().catch(error=>setStatus(norwegianMessage(error)));
 
   return {cleanup(){disposed=true;waveControls?.dispose?.();sceneHandle?.cleanup?.();sceneHandle=null}};
 }

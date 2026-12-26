@@ -47,7 +47,9 @@ export function auditHydroCurve(curve,{
     const areaScale=Math.max(1e-10,Math.abs(areaSecant),Math.abs(meanArea));
     const relativeError=areaDifference/areaScale;
     maxDerivativeRelativeError=Math.max(maxDerivativeRelativeError,relativeError);
-    if(areaDifference>derivativeAbsTolerance&&relativeError>derivativeRelativeTolerance){
+    // At the keel of a flat bottom the area jumps from zero, so the mean area says nothing there.
+    const fromKeel=a.volume===0&&a.area===0;
+    if(!fromKeel&&areaDifference>derivativeAbsTolerance&&relativeError>derivativeRelativeTolerance){
       warnings.push("Finite-difference dV/dT differs from average waterplane area over "+
         a.waterline+"–"+b.waterline+" m; refine the draft sampling near chines or discontinuities");
     }

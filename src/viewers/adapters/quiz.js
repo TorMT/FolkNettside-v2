@@ -4,6 +4,8 @@ import {
 } from "../quiz-core.js";
 import {mistakeQuestions,recordQuizChoice,clearMistakeBank} from "../quiz-mistake-bank.js";
 import {mountQuizLeaderboard} from "../quiz-leaderboard.js";
+import {mathTextHTML,hasMath} from "../math-text.js";
+import {getKaTeX} from "../../vendor/katex.js";
 
 function loadAttempt(key,quiz){
   try{
@@ -19,6 +21,10 @@ function saveAttempt(key,attempt){
 
 export async function render(container,resource){
   const catalogQuiz=normalizeQuiz(await fetchJSON(resource.path));
+  // Questions may contain LaTeX; the renderer is only fetched when they do.
+  const katex=catalogQuiz.questions.some(q=>[q.prompt,q.explanation,...q.choices].some(hasMath))
+    ?await getKaTeX().catch(()=>null):null;
+  const text=value=>mathTextHTML(value,katex);
   let wholeQuiz=selectQuizQuestions(catalogQuiz,resource);
   let selectedChapter="all";
   let quiz=wholeQuiz;
@@ -126,7 +132,7 @@ export async function render(container,resource){
         }).join("")}
       </div>
       <div class="muted">Spørsmål ${index+1} av ${quiz.questions.length}${q.multiple?" · Velg alle riktige svar":""}</div>
-      <h3 class="quiz-prompt">${escapeHTML(q.prompt)}</h3>
+      <h3 class="quiz-prompt">${text(q.prompt)}</h3>
       ${illustration?`<figure class="quiz-illustration"><img src="${escapeHTML(illustration)}" alt="Illustrasjon til spørsmål ${index+1}" loading="lazy"></figure>`:""}
       <div class="quiz-options">
         ${q.choices.map((choice,i)=>{
@@ -136,14 +142,14 @@ export async function render(container,resource){
           if(answered&&chosen&&!q.correctAnswers.includes(i))classes.push('data-wrong="true"');
           return `<button class="quiz-option" data-choice="${i}" ${answered?"disabled":""}
             ${q.multiple?`aria-pressed="${chosen}"`:""} ${classes.join(" ")}>
-            <span class="quiz-choice-key">${i+1}</span><span>${escapeHTML(choice)}</span></button>`;
+            <span class="quiz-choice-key">${i+1}</span><span>${text(choice)}</span></button>`;
         }).join("")}
       </div>
       ${q.multiple&&!answered&&!review?`<div class="quiz-nav-actions">
         <button class="btn primary" id="quiz-submit-multiple" type="button" ${!draft.length?"disabled":""}>Sjekk svaret</button>
       </div>`:""}
       <div id="quiz-feedback">
-        ${answered?`<div class="quiz-feedback ${correct?"correct":"wrong"}"><strong>${correct?"Riktig":"Ikke helt"}</strong><p>${escapeHTML(q.explanation||"")}</p></div>`:""}
+        ${answered?`<div class="quiz-feedback ${correct?"correct":"wrong"}"><strong>${correct?"Riktig":"Ikke helt"}</strong><p>${text(q.explanation||"")}</p></div>`:""}
       </div>
       <div class="quiz-nav-actions">
         <button class="btn" id="quiz-prev" ${index===0?"disabled":""}>Forrige</button>

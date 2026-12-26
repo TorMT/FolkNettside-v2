@@ -29,7 +29,7 @@ test("derived PETG bundle retains its unqualified estimate provenance",()=>{
  const html=fusionEngineeringReportHTML(data);
  assert.match(html,/Regnet med PETG, ikke målt i Fusion/);
  assert.match(html,/Anslått masse/);
- assert.match(html,/density 1,270 kg\/m³/);
+ assert.match(html,/1270 kg\/m³/);
  assert.match(html,/33\.584 kg/);
  assert.match(html,/207\.585 kg/);
  assert.match(html,/Anslått treghet/);

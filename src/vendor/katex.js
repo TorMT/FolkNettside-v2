@@ -1,7 +1,8 @@
 // KaTeX 0.16.11, served from this site. The style sheet loads together with the renderer.
 let promise;
 async function load(){
- const module=await import("./katex/katex.min.mjs");
+ // The ES module has only a default export.
+ const module=(await import("./katex/katex.min.mjs")).default;
  if(!document.querySelector("link[data-v2-katex]")){
    const link=document.createElement("link");
    link.rel="stylesheet";link.href=new URL("./katex/katex.min.css",import.meta.url).href;

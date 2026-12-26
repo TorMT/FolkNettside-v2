@@ -24,7 +24,9 @@ test("Miller plane keeps legacy normalized normal and representative point",()=>
   const plane=millerPlane(1,1,0);
   assert.equal(plane.label,"(1 1 0)");
   assert.ok(Math.abs(plane.normal[0]-1/Math.sqrt(2))<1e-12);
-  assert.deepEqual(plane.point,[1,1,.5]);
+  // (110) runs through the intercepts at x=1 and y=1, not along the far edge.
+  plane.point.forEach((value,i)=>assert.ok(Math.abs(value-[.5,.5,0][i])<1e-12));
+  millerPlane(1,1,1).point.forEach(value=>assert.ok(Math.abs(value-1/3)<1e-12));
   assert.throws(()=>millerPlane(0,0,0),/cannot all be zero/);
 });
 
@@ -305,4 +307,20 @@ test("close-packed contact network exposes triangular tessellation",()=>{
   const triangles=contactTriangles(network);
   assert.equal(triangles.length,2);
   assert.deepEqual(triangles,[ [0,1,2], [1,2,3] ]);
+});
+
+test("coordination is counted in the endless lattice, also with an added atom",()=>{
+  const cell=[[1,0,0],[0,1,0],[0,0,1]];
+  const expected={sc:{A:6},bcc:{A:8},fcc:{A:12},diamond:{A:4},nacl:{A:6,B:6},cscl:{A:8,B:8},zns:{A:4,B:4},caf2:{A:8,B:4}};
+  for(const [id,bySpecies] of Object.entries(expected)){
+    const result=analyzeCrystal({structureId:id,baseSites:replicateCrystal(id),latticeVectors:cell});
+    assert.deepEqual(result.lattice.bySpecies,bySpecies,id);
+  }
+  const hcp=analyzeCrystal({structureId:"hcp",baseSites:replicateCrystal("hcp"),
+    latticeVectors:[[1.5,Math.sqrt(3)/2,0],[0,Math.sqrt(3),0],[0,0,Math.sqrt(8/3)]]});
+  assert.deepEqual(hcp.lattice.bySpecies,{A:12});
+  const withCarbon=analyzeCrystal({structureId:"bcc",preset:"Fe",baseSites:replicateCrystal("bcc",{preset:"Fe"}),
+    edits:[{type:"manual",pos:[.5,.5,0],atomType:"c"}],latticeVectors:cell});
+  assert.deepEqual(withCarbon.lattice.bySpecies,{Fe:8});
+  assert.deepEqual(withCarbon.lattice.added,[{species:"C",neighbours:2}]);
 });

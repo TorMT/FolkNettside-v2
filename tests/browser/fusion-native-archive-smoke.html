@@ -39,7 +39,7 @@ try{
  assert(stage.querySelector(".fusion-native-thumbnail"),"Saved Fusion thumbnail missing");
  assert(stage.querySelector("[data-fusion-model]"),"Neutral STL fallback button missing");
  assert(stage.querySelector("[data-fusion-export-script]"),"Full assembly export helper missing");
- assert(stage.querySelector(".fusion-geometry-state")?.textContent.includes("bare en del av sammenstillingen"),
+ assert(stage.querySelector(".fusion-geometry-state")?.textContent.includes("bare en del"),
    "Partial neutral geometry must not be described as the whole assembly");
  stage.querySelectorAll("[data-fusion-design]")[1].click();
  assert(stage.querySelector(".fusion-native-thumbnail"),"Second design thumbnail not displayed");

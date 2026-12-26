@@ -75,3 +75,11 @@ test("Diverse modules share the global search index",()=>{
   assert.equal(result[0].type,"diverse");
   assert.equal(result[0].route,"/diverse/diving");
 });
+
+test("menu pages are found by name and by common words",async()=>{
+  const {searchablePages,PRIMARY_NAV,SECONDARY_NAV}=await import("../src/shell/navigation.js");
+  const index=buildSearchIndex({pages:searchablePages()});
+  assert.equal(index.length,PRIMARY_NAV.length+SECONDARY_NAV.length);
+  for(const [query,route] of [["cv","/cv"],["om meg","/about"],["kontakt","/contact"],["innstillinger","/settings"],["siving","/spill"],["e-post","/contact"],["prosjekter","/projects"]])
+    assert.equal(searchIndex(index,query)[0]?.route,route,query);
+});

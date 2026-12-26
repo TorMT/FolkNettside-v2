@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {albumsFromFolders,filterPhotoAlbums,photoFromDrive,publishedAlbums,photoCarouselWindow} from "../src/diverse/photo-feed-model.js";
+import {albumDisplayName,albumsFromFolders,filterPhotoAlbums,photoFromDrive,publishedAlbums,photoCarouselWindow} from "../src/diverse/photo-feed-model.js";
 
 const A="1ZAOVPYckueXZiHhjbjjYz873rJr2p5RN";
 const B="1r_K_GWX2r-Kx6ZPfisAWzWCqIgWcPBzZ";
@@ -16,7 +16,8 @@ test("folder name becomes album category; filename sorting numeric and empty fol
   ];
   const out=albumsFromFolders(folders);
   assert.equal(out.length,1);
-  assert.equal(out[0].category,"DykkeTur08112026K2");
+  assert.equal(out[0].category,"Dykketur 08.11.2026 K2");
+  assert.equal(out[0].folderName,"DykkeTur08112026K2");
   assert.deepEqual(out[0].photos.map(x=>x.name),["Panorama_v2_02.jpg","Panorama_v2_10.jpg"]);
 });
 
@@ -58,4 +59,14 @@ test("four-up carousel keeps every visible row on one line of four images",()=>{
   assert.deepEqual(photoCarouselWindow(10,-9),{page:0,pages:3,start:0,end:4});
   assert.deepEqual(photoCarouselWindow(2,0),{page:0,pages:1,start:0,end:2});
   assert.deepEqual(photoCarouselWindow(0,0),{page:0,pages:1,start:0,end:0});
+});
+
+test("an album named with a date is shown readably and still found by its folder name",()=>{
+  assert.equal(albumDisplayName("JaktTur20122026"),"Jakttur 20.12.2026");
+  assert.equal(albumDisplayName("Dykk i Flakk 01022026"),"Dykk i Flakk 01.02.2026");
+  assert.equal(albumDisplayName("Tur 99992026"),"Tur 99992026");
+  assert.equal(albumDisplayName("DykkeTur08112026K2"),"Dykketur 08.11.2026 K2");
+  const [album]=publishedAlbums({schema:1,albums:[{id:"a".repeat(12),title:"JaktTur20122026",images:[{id:"b".repeat(12),name:"x.jpg"}]}]});
+  assert.equal(album.folderName,"JaktTur20122026");
+  assert.equal(filterPhotoAlbums([album],{query:"jakttur20"}).length,1);
 });

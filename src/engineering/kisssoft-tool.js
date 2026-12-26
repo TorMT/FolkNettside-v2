@@ -1,7 +1,8 @@
 import {parseKisssoftBuffer} from "./kisssoft-core.js";
 import {externalGearPair,checkPlanetaryPitch} from "./gear-pitch-checks.js";
+import {norwegianMessage} from "./messages.js";
 const esc=x=>String(x??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const mm=n=>Number.isFinite(n)?n.toFixed(2)+" mm":"unknown";
+const mm=n=>Number.isFinite(n)?n.toFixed(2)+" mm":"ukjent";
 function gearShape(cx,cy,r,z,{internal=false,fill="#75b9e0",phase=0}={}){
  const teeth=Math.abs(z||0),n=Math.min(teeth,240);
  if(n<3)return "";
@@ -16,7 +17,7 @@ function gearShape(cx,cy,r,z,{internal=false,fill="#75b9e0",phase=0}={}){
 export function kisssoftDiagram(model,{rotation=0}={}){
  if(!model.planetary){
    const pair=externalGearPair(model);
-   if(!pair)return '<p>Parameter inspection only. Insufficient tooth/module data for a gear preview; export STL/3MF from KISSsoft for actual geometry.</p>';
+   if(!pair)return '<p>Filen mangler tanntall eller modul, så giret kan ikke tegnes. Verdiene i filen vises fortsatt, og STL eller 3MF fra KISSsoft gir den riktige formen.</p>';
    if(pair.internal){
      const scale=160/pair.b.pitchRadius;
      const cxRing=210,cy=180;
@@ -74,17 +75,17 @@ export function bindKisssoftParameterSearch(container,model){
  input.addEventListener("input",()=>{
    const filtered=filterKisssoftFields(model.fields,input.value);
    body.innerHTML=parameterRows(filtered);
-   count.textContent=`Showing ${filtered.shown.length} of ${filtered.total} matching records`;
+   count.textContent=`Viser ${filtered.shown.length} av ${filtered.total} treff`;
  });
 }
 export function kisssoftSummary(model,rotation=0){
  const pair=externalGearPair(model);
  const check=model.planetary?checkPlanetaryPitch(model):null;
- const gearNames=model.planetary?["Sun","Planet","Tannkrans"]:pair?.internal?(pair.pinionIndex===0?["Pinion","Tannkrans"]:["Tannkrans","Pinion"]):["Tannhjul 1","Tannhjul 2","Tannhjul 3"];
+ const gearNames=model.planetary?["Sol","Planet","Tannkrans"]:pair?.internal?(pair.pinionIndex===0?["Drev","Tannkrans"]:["Tannkrans","Drev"]):["Tannhjul 1","Tannhjul 2","Tannhjul 3"];
  const gearRows=(pair?model.gears.slice(0,2):model.gears).map((g,i)=>`<tr><td>${gearNames[i]}</td><td>${esc(g.teeth)}</td><td>${mm(g.width)}</td><td>${esc(g.material)}</td></tr>`).join("");
  const status=model.planetary?(model.consistent?"Tanntallene stemmer":"Tanntallene stemmer ikke, sjekk filen"):pair?(pair.internal?"Tannkrans og drev":"Utvendig tannhjulspar"):"Fant ingen tannhjul som kan vises";
  return `<section class="kisssoft-summary"><h2>${esc(model.name)}</h2>
-  <p><strong>${esc(model.moduleCode)}</strong> · KISSsoft ${esc(model.version)} · ${esc(status)}</p>
+  <p><strong>${esc(model.moduleCode)}</strong> · KISSsoft ${esc(model.version==="unknown"?"(ukjent versjon)":model.version)} · ${esc(status)}</p>
   <div class="kisssoft-layout"><div><div class="kisssoft-3d-slot" data-kisssoft-3d aria-label="3D-modell"></div>${kisssoftDiagram(model,{rotation})}<p class="muted">Tennene er tegnet forenklet og kan ikke brukes til produksjon. ${model.planetary?"Antall planeter står ikke i filen, så tre vises som eksempel.":"Opplagring og hus er ikke med i filen."}</p></div>
   <div><h3>Verdier fra filen</h3><p>Normalmodul: ${mm(model.module)} · Helix β: ${Number.isFinite(model.beta)?model.beta.toFixed(3)+"°":"ukjent"} ${Number.isFinite(model.betaRad)?`(i filen ${model.betaRad.toFixed(6)} rad)`:""}</p>
   ${Number.isFinite(model.pressureAngleNormalDeg)?`<p>Trykkvinkel αₙ: ${model.pressureAngleNormalDeg.toFixed(3)}°</p>`:""}
@@ -167,7 +168,7 @@ export function mountKisssoft(root){
      if(buffer.byteLength>12_000_000)throw Error("Filen er større enn 12 MB");
      await showModel(buffer,name,current);
    }catch(error){
-     if(current===generation&&!disposed)output.textContent="Filen kunne ikke åpnes: "+String(error?.message||error);
+     if(current===generation&&!disposed)output.textContent="Filen kunne ikke åpnes: "+norwegianMessage(error);
    }
  }
  const onFile=()=>{

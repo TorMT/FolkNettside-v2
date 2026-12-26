@@ -36,6 +36,8 @@
 /* Over a 3D scene the header lies on the scene. It gets a ground of its own, so text below stays readable. */
 #app:has(>.home,.ps)>.topbar{background:color-mix(in srgb,#07090c 62%,transparent);border-bottom-color:transparent;backdrop-filter:blur(14px)}
 #app:has(>.home)>.topbar{background:none;backdrop-filter:none}
+/* The open phone menu starts below the header, so the front page must not show through it. */
+#app:has(>.home):has(>.site-menu:not([hidden]))>.topbar{background:#080c10}
 
 .home{position:relative;isolation:isolate;overflow:clip;display:grid;grid-template:1fr auto/minmax(0,1fr) auto;gap:26px 40px;box-sizing:border-box;
   min-height:max(640px,100vh);min-height:max(640px,100svh);margin-top:-58px;padding:92px max(24px,calc((100vw - 1320px)/2)) 28px;
@@ -57,7 +59,7 @@
 .home-model{align-self:end;display:flex;align-items:center;gap:10px}
 .home-model button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid rgb(255 255 255/.45);border-radius:50%;background:rgb(255 255 255/.04);color:#fff;cursor:pointer}
 .home-model button:hover{border-color:#fff}
-.home-model p{margin:0 0 0 6px}.home-model strong{display:block;font-size:17px;font-weight:650}.home-model span{color:#cbd3da}
+.home-model p{margin:0 0 0 6px}.home-model a{display:block;min-height:44px;color:inherit;text-decoration:none}.home-model a:hover strong{color:var(--ps-accent)}.home-model strong{display:block;font-size:17px;font-weight:650}.home-model span{color:#cbd3da}
 .home-updates{align-self:end;width:min(370px,34vw);padding:16px 20px 8px;border:1px solid rgb(255 255 255/.2);border-radius:14px;background:rgb(10 13 17/.78)}
 .home-updates h2{margin:0 0 4px;font-size:16px;font-weight:650}
 .home-updates ul{list-style:none;margin:0;padding:0}

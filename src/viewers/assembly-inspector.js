@@ -137,7 +137,7 @@ export function mountAssemblyInspector(host,model,scene,{updateWaterline=()=>{}}
    const path=$("[data-cad-group-path]").value.trim();
    if(!selected.size||!path){summary.textContent="Velg deler og skriv inn et gruppenavn";return}
    for(const id of selected)overrides[id]=path;
-   renderTree();summary.textContent=selected.size+" deler lagt i "+path;
+   renderTree();summary.textContent=selected.size+(selected.size===1?" del":" deler")+" lagt i "+path;
  });
   $("[data-cad-hydro-run]").addEventListener("click",()=>{
     const report=$("[data-cad-hydro-result]");

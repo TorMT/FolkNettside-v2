@@ -3,16 +3,23 @@
 
   const filterApi = global.BrewingHydrometerFilter;
 
-  function fmtNumber(value, digits) {
-    return Number.isFinite(value) ? value.toFixed(Number.isFinite(digits) ? digits : 2) : '--';
+  function decimals(value, digits) {
+    const text = value.toFixed(digits).replace('.', ',');
+    return /^-0(,0+)?$/.test(text) ? text.slice(1) : text;
   }
 
+  function fmtNumber(value, digits) {
+    return Number.isFinite(value) ? decimals(value, Number.isFinite(digits) ? digits : 2) : '--';
+  }
+
+  // Hydrometers report 1018.43; everybody reads SG 1,018.
   function fmtGravity(value) {
-    return Number.isFinite(value) ? value.toFixed(2) : '--';
+    const sg = filterApi.parseGravityToSpecific(value);
+    return Number.isFinite(sg) ? decimals(sg, 3) : '--';
   }
 
   function fmtTemp(value) {
-    return Number.isFinite(value) ? value.toFixed(1) + ' °C' : '--';
+    return Number.isFinite(value) ? decimals(value, 1) + ' °C' : '--';
   }
 
   function fmtPct(value) {
@@ -20,32 +27,34 @@
   }
 
   function fmtSigned(value, digits) {
-    return Number.isFinite(value) ? (value > 0 ? '+' : '') + value.toFixed(Number.isFinite(digits) ? digits : 3) : '--';
+    return Number.isFinite(value) ? (value > 0 ? '+' : '') + decimals(value, Number.isFinite(digits) ? digits : 3) : '--';
   }
 
   function fmtAbv(value) {
-    return Number.isFinite(value) ? value.toFixed(2) + '%' : '--';
+    return Number.isFinite(value) ? decimals(value, 2) + '%' : '--';
   }
 
   function fmtSg(value) {
-    return Number.isFinite(value) ? value.toFixed(3) : '--';
+    return Number.isFinite(value) ? decimals(value, 3) : '--';
   }
 
   function fmtAttenuation(value) {
-    return Number.isFinite(value) ? value.toFixed(1) + '%' : '--';
+    return Number.isFinite(value) ? decimals(value, 1) + '%' : '--';
   }
 
+  let timeFormat = null;
   function fmtTime(value) {
     if (!value) return '--';
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return '--';
-    return new Intl.DateTimeFormat('nb-NO', {
+    timeFormat = timeFormat || new Intl.DateTimeFormat('nb-NO', {
       day: '2-digit',
       month: '2-digit',
       year: 'numeric',
       hour: '2-digit',
       minute: '2-digit'
-    }).format(date);
+    });
+    return timeFormat.format(date);
   }
 
   function fmtRelative(value) {
@@ -118,7 +127,7 @@
     const gravities = rows.map((row) => Number(row.gravity)).filter(Number.isFinite);
     const temperatures = rows.map((row) => Number(row.temperature)).filter(Number.isFinite);
     if (gravities.length < 2 || temperatures.length < 2) {
-      return 'For lite gravity- eller temperaturdata til å lage en trygg oppsummering.';
+      return 'For lite SG- eller temperaturdata til å lage en trygg oppsummering.';
     }
 
     const gravityDrop = gravities[0] - gravities[gravities.length - 1];
@@ -176,7 +185,7 @@
     }
 
     if (Number.isFinite(gravitySlope) && gravitySlope > -0.015 && Number.isFinite(currentGravity) && currentGravity > 1.012 && Number.isFinite(attenuation) && attenuation < 70) {
-      notes.push('Gravitykurven peker mot treghet eller tidlig tendens til stall.');
+      notes.push('SG-kurven peker mot treghet eller tidlig tendens til stall.');
     }
 
     if (Number.isFinite(tempSlope) && tempSlope > 0.08) {
@@ -272,15 +281,34 @@
     return ticks;
   }
 
+  const CHART_POINTS = 600;
+  function thinPoints(points) {
+    if (points.length <= CHART_POINTS) return points.map((point, index) => ({ value: point.value, index: index }));
+    const size = points.length / (CHART_POINTS / 2 - 1);
+    const kept = [0];
+    for (let start = 0; start < points.length; start += size) {
+      let low = Math.floor(start);
+      let high = low;
+      for (let i = low + 1; i < Math.min(points.length, Math.floor(start + size)); i += 1) {
+        if (points[i].value < points[low].value) low = i;
+        if (points[i].value > points[high].value) high = i;
+      }
+      kept.push(Math.min(low, high), Math.max(low, high));
+    }
+    kept.push(points.length - 1);
+    return kept.filter((index, i) => !i || index !== kept[i - 1]).map((index) => ({ value: points[index].value, index: index }));
+  }
+
   function buildLinePath(points, width, height, paddingX, paddingTop, paddingBottom) {
     const valid = points.filter((point) => Number.isFinite(point.value));
     if (!valid.length) return { path: '', area: '', min: 0, max: 1 };
     const min = Math.min.apply(null, valid.map((point) => point.value));
     const max = Math.max.apply(null, valid.map((point) => point.value));
     const spreadValue = max - min || Math.max(1, Math.abs(max) * 0.02);
-    const innerWidth = width - (paddingX * 2);
+    const innerWidth = width - paddingX - 8;
     const innerHeight = height - paddingTop - paddingBottom;
-    const pathPoints = valid.map((point, index) => {
+    const pathPoints = thinPoints(valid).map((point) => {
+      const index = point.index;
       const x = paddingX + ((valid.length === 1 ? 0.5 : index / (valid.length - 1)) * innerWidth);
       const y = paddingTop + innerHeight - (((point.value - min) / spreadValue) * innerHeight);
       return { x: x, y: y };
@@ -299,10 +327,11 @@
     const paddingX = 64;
     const paddingTop = 18;
     const paddingBottom = 34;
-    const points = rows.map((row) => ({ value: Number(row[field]), createdOn: row.createdOn }));
+    const read = field === 'gravity' ? (row) => parseGravityToSpecific(row[field]) : (row) => Number(row[field]);
+    const points = rows.map((row) => ({ value: read(row), createdOn: row.createdOn }));
     const chart = buildLinePath(points, width, height, paddingX, paddingTop, paddingBottom);
-    const latest = rows.length ? Number(rows[rows.length - 1][field]) : NaN;
-    const first = rows.length ? Number(rows[0][field]) : NaN;
+    const latest = rows.length ? read(rows[rows.length - 1]) : NaN;
+    const first = rows.length ? read(rows[0]) : NaN;
     const delta = Number.isFinite(latest) && Number.isFinite(first) ? latest - first : NaN;
     const yTicks = niceTicks(chart.min, chart.max, 5);
     const min = chart.min;
@@ -331,7 +360,7 @@
       + '<text x="' + (width - 8) + '" y="' + (height - 8) + '" text-anchor="end">' + escapeHtml(narrow ? endLabel.slice(0, 5) : endLabel) + '</text>'
       + '</svg>'
       + '<div class="chart-footer">Siste: <strong>' + escapeHtml(formatter(latest)) + '</strong>. Endring i valgt periode: <strong>'
-      + escapeHtml(Number.isFinite(delta) ? formatter(delta) : '--') + '</strong>. Min/maks: ' + escapeHtml(formatter(chart.min))
+      + escapeHtml(!Number.isFinite(delta) ? '--' : field === 'gravity' ? fmtSigned(delta, 3) : formatter(delta)) + '</strong>. Min/maks: ' + escapeHtml(formatter(chart.min))
       + ' / ' + escapeHtml(formatter(chart.max)) + '.</div>'
       + '</article>';
   }
@@ -464,13 +493,27 @@
     };
   }
 
+  // The page redraws when recipes or logs arrive; the measurements only need to be analysed once.
+  const analyses = new WeakMap();
+  function analyse(device, state) {
+    if (!device) return null;
+    const recipe = selectedRecipe(state);
+    const key = JSON.stringify([state.days, state.fromDate, state.toDate, state.batchNameTouched ? state.batchName : '',
+      recipe && recipe.id, recipe && recipe.name, recipe && recipe.nutritionOverrides]);
+    const known = analyses.get(device);
+    if (known && known.key === key) return known.analysis;
+    const analysis = buildAnalysis(device, state);
+    analyses.set(device, { key: key, analysis: analysis });
+    return analysis;
+  }
+
   function renderTopStats(els, state, analysis) {
     const total = Array.isArray(state.devices) ? state.devices.length : 0;
     const device = analysis && analysis.device;
     els.topStats.innerHTML = ''
       + '<article class="brew-card stat-card"><strong>Hydrometere</strong><span>' + total + '</span><small>Enheter funnet i RAPT-kontoen din.</small></article>'
       + '<article class="brew-card stat-card"><strong>Aktiv enhet</strong><span>' + escapeHtml(device ? device.name : '--') + '</span><small>' + escapeHtml((device && device.activeProfileName) || 'Ingen aktiv profil registrert') + '</small></article>'
-      + '<article class="brew-card stat-card"><strong>Siste gravity</strong><span>' + fmtGravity(Number(analysis && analysis.currentGravity)) + '</span><small>' + escapeHtml(fmtRelative(device && device.lastActivityTime)) + '</small></article>'
+      + '<article class="brew-card stat-card"><strong>Siste SG</strong><span>' + fmtGravity(Number(analysis && analysis.currentGravity)) + '</span><small>' + escapeHtml(fmtRelative(device && device.lastActivityTime)) + '</small></article>'
       + '<article class="brew-card stat-card"><strong>Siste temperatur</strong><span>' + fmtTemp(Number(analysis && analysis.currentTemp)) + '</span><small>Batteri ' + fmtPct(Number(analysis && analysis.currentBattery)) + '</small></article>';
   }
 
@@ -484,7 +527,7 @@
       return ''
         + '<button class="device-tab ' + (device.id === state.selectedId ? 'active' : '') + '" type="button" data-id="' + escapeHtml(device.id) + '">'
         + '<strong>' + escapeHtml(device.name || 'Uten navn') + '</strong>'
-        + '<span>Gravity ' + fmtGravity(Number(device.gravity)) + ' · ' + fmtTemp(Number(device.temperature)) + '</span>'
+        + '<span>SG ' + fmtGravity(Number(device.gravity)) + ' · ' + fmtTemp(Number(device.temperature)) + '</span>'
         + '<small>' + escapeHtml(device.activeProfileName || 'Ingen aktiv profil') + '</small>'
         + '</button>';
     }).join('');
@@ -493,8 +536,8 @@
   function renderBeerOverview(els, analysis) {
     const beer = analysis && analysis.beerOverview ? analysis.beerOverview : {};
     els.beerOverviewGrid.innerHTML = ''
-      + '<article class="overview-card"><strong>Kcal</strong><span>' + fmtNumber(Number(beer.kcalPer400ml), 0) + '</span><small>Estimert energi per 0.4 glass.</small></article>'
-      + '<article class="overview-card"><strong>Karbohydrat</strong><span>' + fmtNumber(Number(beer.carbsGPer400ml), 1) + ' g</span><small>Grovt anslag fra filtrert sluttgravity.</small></article>'
+      + '<article class="overview-card"><strong>Kcal</strong><span>' + fmtNumber(Number(beer.kcalPer400ml), 0) + '</span><small>Estimert energi per glass på 0,4 liter.</small></article>'
+      + '<article class="overview-card"><strong>Karbohydrat</strong><span>' + fmtNumber(Number(beer.carbsGPer400ml), 1) + ' g</span><small>Grovt anslag fra filtrert sluttverdi for SG.</small></article>'
       + '<article class="overview-card"><strong>Protein</strong><span>' + fmtNumber(Number(beer.proteinGPer400ml), 1) + ' g</span><small>Stilbasert standardestimat.</small></article>'
       + '<article class="overview-card"><strong>Fett</strong><span>' + fmtNumber(Number(beer.fatGPer400ml), 1) + ' g</span><small>Nesten alltid nær null i øl og sats.</small></article>';
   }
@@ -507,7 +550,7 @@
       els.metricsGrid.innerHTML = '';
       els.beerOverviewGrid.innerHTML = '';
       els.alertStack.innerHTML = '<div class="empty-state">Ingen varsler å vise.</div>';
-      els.chartGrid.innerHTML = '<div class="empty-state">Ingen telemetridata å vise.</div>';
+      els.chartGrid.innerHTML = '<div class="empty-state">Ingen målinger å vise.</div>';
       els.fermentationLog.innerHTML = '<h3>Gjæringslogg</h3><p>Ingen data tilgjengelig for å lage en oppsummering ennå.</p>';
       return;
     }
@@ -516,8 +559,8 @@
     const rows = analysis.rows;
     els.deviceTitle.textContent = device.name || 'Uten navn';
     els.deviceSubtitle.textContent = rows.length
-      ? 'Viser ' + rows.length + ' filtrerte av ' + analysis.windowRows.length + ' telemetripunkter i aktivt tidsvindu.'
-      : 'Ingen filtrerte telemetripunkter i aktivt tidsvindu.';
+      ? 'Viser ' + rows.length + ' av ' + analysis.windowRows.length + ' målinger i valgt periode, uten utliggere.'
+      : 'Ingen målinger i valgt periode.';
     els.devicePills.innerHTML = ''
       + (analysis.styleMatch ? '<div class="info-pill subtle">Stil: ' + escapeHtml(analysis.styleMatch.name) + '</div>' : '')
       + (state.linkedRecipe ? '<div class="info-pill subtle">Oppskrift: ' + escapeHtml(state.linkedRecipe.name || 'Koblet oppskrift') + '</div>' : '')
@@ -528,12 +571,12 @@
       + '<div class="info-pill">Filtrert bort: ' + Number(device.filteredOutCount || 0) + ' + ' + Number(analysis.displayFilteredOutCount || 0) + '</div>';
 
     els.metricsGrid.innerHTML = ''
-      + '<article class="metric-card"><strong>Gravity</strong><span>' + fmtGravity(Number(analysis.currentGravity)) + '</span><small>Siste filtrerte tetthet i valgt visning.</small></article>'
+      + '<article class="metric-card"><strong>SG</strong><span>' + fmtGravity(Number(analysis.currentGravity)) + '</span><small>Siste filtrerte tetthet i valgt visning.</small></article>'
       + '<article class="metric-card"><strong>Temperatur</strong><span>' + fmtTemp(Number(analysis.currentTemp)) + '</span><small>Siste filtrerte temperatur i valgt visning.</small></article>'
-      + '<article class="metric-card"><strong>Gravity-endring</strong><span>' + fmtSigned(Number(analysis.currentGravityVelocity), 3) + '</span><small>Rapportert SG-trend fra siste punkt i visningen.</small></article>'
+      + '<article class="metric-card"><strong>SG-endring</strong><span>' + fmtSigned(Number(analysis.currentGravityVelocity), 3) + '</span><small>Rapportert SG-trend fra siste punkt i visningen.</small></article>'
       + '<article class="metric-card"><strong>Batteri</strong><span>' + fmtPct(Number(analysis.currentBattery)) + '</span><small>Sist aktivitet ' + escapeHtml(fmtTime(device.lastActivityTime)) + '.</small></article>'
-      + '<article class="metric-card"><strong>Estimert alkohol</strong><span>' + fmtAbv(analysis.abvEstimate) + '</span><small>Beregnet fra første og siste filtrerte gravity i valgt periode.</small></article>'
-      + '<article class="metric-card"><strong>OG / FG</strong><span>' + fmtSg(analysis.ogEstimate) + ' / ' + fmtSg(analysis.fgEstimate) + '</span><small>Første og siste filtrerte gravity i perioden.</small></article>'
+      + '<article class="metric-card"><strong>Estimert alkohol</strong><span>' + fmtAbv(analysis.abvEstimate) + '</span><small>Beregnet fra første og siste filtrerte SG i valgt periode.</small></article>'
+      + '<article class="metric-card"><strong>OG / FG</strong><span>' + fmtSg(analysis.ogEstimate) + ' / ' + fmtSg(analysis.fgEstimate) + '</span><small>Første og siste filtrerte SG i perioden.</small></article>'
       + '<article class="metric-card"><strong>Utgjæringsgrad</strong><span>' + fmtAttenuation(analysis.attenuationEstimate) + '</span><small>Tilsynelatende utgjæring, beregnet fra filtrert kurve.</small></article>'
       + '<article class="metric-card"><strong>Stiltreff</strong><span>' + escapeHtml((analysis.styleMatch && analysis.styleMatch.name) || 'Ukjent') + '</span><small>'
       + escapeHtml(analysis.styleMatch ? ('Tolket fra navn/profil med ' + analysis.styleMatch.confidenceLabel.toLowerCase() + ' sikkerhet.') : 'Ingen tydelige stilord funnet i navn eller aktiv profil.')
@@ -543,7 +586,7 @@
     els.alertStack.innerHTML = renderAlertCards(analysis.alerts);
 
     if (!rows.length) {
-      els.chartGrid.innerHTML = '<div class="empty-state">Ingen historiske telemetripunkter i valgt periode.</div>';
+      els.chartGrid.innerHTML = '<div class="empty-state">Ingen målinger i valgt periode.</div>';
       els.fermentationLog.innerHTML = ''
         + '<h3>Gjæringslogg</h3>'
         + '<p><span class="log-label">Prosessbilde</span>Det finnes foreløpig ingen filtrerte punkter i valgt periode.</p>'
@@ -554,10 +597,10 @@
     }
 
     els.chartGrid.innerHTML = [
-      renderChart('Gravity', analysis.windowMeta.label, rows, 'gravity', 'var(--chart-gravity)', function (value) { return fmtGravity(Number(value)); }),
+      renderChart('SG (tetthet)', analysis.windowMeta.label, rows, 'gravity', 'var(--chart-gravity)', function (value) { return fmtGravity(Number(value)); }),
       renderChart('Temperatur', 'Utvikling over tid', rows, 'temperature', 'var(--chart-temp)', function (value) { return fmtTemp(Number(value)).replace(' °C', ''); }),
       renderChart('Batteri', 'Batterinivå', rows, 'battery', 'var(--chart-battery)', function (value) { return fmtPct(Number(value)).replace('%', ''); }),
-      renderChart('Gravity-endring', 'Gjæringstrend', rows, 'gravityVelocity', 'var(--ink-2)', function (value) { return fmtSigned(Number(value), 3); })
+      renderChart('SG-endring', 'Gjæringstrend', rows, 'gravityVelocity', 'var(--ink-2)', function (value) { return fmtSigned(Number(value), 3); })
     ].join('');
 
     els.fermentationLog.innerHTML = ''
@@ -570,7 +613,7 @@
   }
 
   function renderHydrometerView(els, state) {
-    const analysis = buildAnalysis(selectedDevice(state), state);
+    const analysis = analyse(selectedDevice(state), state);
     renderTopStats(els, state, analysis);
     renderDeviceList(els, state);
     renderDetails(els, state, analysis);
@@ -601,21 +644,21 @@
         'Filtrering': 'Server ' + Number(analysis.device.filteredOutCount || 0) + ' · Visning ' + Number(analysis.displayFilteredOutCount || 0)
       },
       metrics: {
-        'Gravity': fmtGravity(Number(analysis.currentGravity)),
+        'SG': fmtGravity(Number(analysis.currentGravity)),
         'Temperatur': fmtTemp(Number(analysis.currentTemp)),
         'ABV': fmtAbv(analysis.abvEstimate),
         'OG': fmtSg(analysis.ogEstimate),
         'FG': fmtSg(analysis.fgEstimate),
         'Utgjæringsgrad': fmtAttenuation(analysis.attenuationEstimate),
-        'Kcal / 0.4': fmtNumber(Number(analysis.beerOverview.kcalPer400ml), 0),
-        'Karbohydrat / 0.4': fmtNumber(Number(analysis.beerOverview.carbsGPer400ml), 1) + ' g'
+        'Kcal / 0,4 l': fmtNumber(Number(analysis.beerOverview.kcalPer400ml), 0),
+        'Karbohydrat / 0,4 l': fmtNumber(Number(analysis.beerOverview.carbsGPer400ml), 1) + ' g'
       },
       alerts: analysis.alerts,
       history: analysis.rows,
       source: {
         usedCache: !!state.usedCache,
         generatedAt: state.generatedAt || null,
-        datakilde: state.usedCache ? 'lokal cache' : 'live henting'
+        datakilde: state.usedCache ? 'lagret i nettleseren' : 'hentet nå'
       }
     };
   }

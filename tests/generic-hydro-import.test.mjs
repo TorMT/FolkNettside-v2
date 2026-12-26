@@ -154,3 +154,13 @@ test("every supported source axis produces a proper rotation (finite, determinan
    assert.ok(Math.abs(det-1)<1e-12,upAxis+" determinant "+det);
  }
 });
+
+test("an imported hull gets its keel at z = 0, so draft and KB are heights above the keel",()=>{
+ const source=createModelDocument({name:"centred",format:"STL",
+   components:[{id:"b",geometry:boxMesh({L:20,B:5,H:3,origin:[0,0,-1.5]})}]});
+ const prepared=prepareGenericHydroImport(source);
+ const hull=withHydroSurfaceSelection(prepared,[prepared.components[0].id]);
+ const result=executeHydroRequest(hull,"analyze",{waterline:1.5});
+ assert.ok(Math.abs(result.volume-150)<1e-8);
+ assert.ok(Math.abs(result.centerOfBuoyancy[2]-.75)<1e-8);
+});

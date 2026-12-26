@@ -1,5 +1,7 @@
 import {getKekule} from "../vendor/kekule-runtime.js";
-import {CHEM_IMPORT_EXTENSIONS,chemActionForEvent} from "./chem-editor-core.js";
+import {CHEM_IMPORT_EXTENSIONS,acceptedChemFile,chemActionForEvent,chemImportFormat} from "./chem-editor-core.js";
+import {relayoutMolfile,smilesToMolfile} from "./chem-smiles.js";
+import {translateHints,translateKekule} from "./chem-editor-nb.js";
 
 function downloadText(filename,text){
   const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
@@ -48,6 +50,8 @@ export async function bindChemEditor(root){
 
   let composer=null;
   let disposed=false;
+  // Pop-up tool menus can be placed directly under body.
+  const hints=translateHints(root.ownerDocument?.body||document.body);
 
   function setStatus(left,right=""){
     if(status)status.textContent=left;
@@ -74,6 +78,7 @@ export async function bindChemEditor(root){
     host.classList.add("ready");
     // Kekule takes over the size of its own element, so it gets one inside the frame.
     const board=document.createElement("div");host.append(board);
+    translateKekule(Kekule);
     composer=new Kekule.Editor.Composer(board);
     composer.setEnableOperHistory(true);
     composer.setChemObj(new Kekule.StructureFragment());
@@ -88,21 +93,39 @@ export async function bindChemEditor(root){
   }
   const observer=new ResizeObserver(fit);observer.observe(host);
 
+  // The whole drawing as text, or "" when there are no atoms in it.
+  function drawingAs(active,format){
+    const {IO}=globalThis.Kekule,current=active.getChemObj();
+    // Kekule throws when asked to write a drawing without atoms.
+    const hasAtoms=object=>object?.getNodeCount?.()>0||
+      Array.from({length:object?.getChildCount?.()||0},(_,i)=>object.getChildAt(i)).some(hasAtoms);
+    if(!hasAtoms(current))return "";
+    const molfile=IO.saveFormatData(current,"mol");
+    return format==="mol"?molfile:IO.saveFormatData(current,format);
+  }
+
   async function save(format,filename){
-    const active=await ensureComposer();
-    const Kekule=globalThis.Kekule;
-    const text=Kekule.IO.saveFormatData(active.getChemObj(),format);
+    const text=drawingAs(await ensureComposer(),format);
+    if(!text){setStatus("Ingenting å lagre","Tegn eller hent inn et molekyl først.");return}
     downloadText(filename,text);
     setStatus("Lagret "+filename,text.length+" tegn");
-    return text;
   }
 
   async function copySmiles(){
-    const active=await ensureComposer();
-    const text=globalThis.Kekule.IO.saveFormatData(active.getChemObj(),"smi");
-    await navigator.clipboard.writeText(text);
+    const text=drawingAs(await ensureComposer(),"smi");
+    if(!text){setStatus("Ingenting å kopiere","Tegn eller hent inn et molekyl først.");return}
+    try{await navigator.clipboard.writeText(text)}
+    catch(error){console.warn(error);setStatus("Kunne ikke kopiere","Nettleseren tillot det ikke. Bruk «Lagre SMILES».");return}
     setStatus("SMILES kopiert",text.slice(0,120));
-    return text;
+  }
+
+  function clean(active){
+    const {IO}=globalThis.Kekule,molfile=drawingAs(active,"mol");
+    const result=molfile&&relayoutMolfile(molfile);
+    if(!result){setStatus("Ingenting å rydde opp i");return}
+    if(result.stereo){setStatus("Ikke ryddet","Tegningen har kilebindinger, og de kan bli feil hvis atomene flyttes.");return}
+    active.setChemObj(IO.loadFormatData(result.molfile,"mol"));
+    setStatus("Ryddet opp i tegningen","Angre henter tilbake slik den var.");
   }
 
   async function action(name){
@@ -113,7 +136,7 @@ export async function bindChemEditor(root){
       if(name==="new"){active.setChemObj(new globalThis.Kekule.StructureFragment());setStatus("Ny tegning");return}
       if(name==="undo"){active.undo();setStatus("Angret");return}
       if(name==="redo"){active.redo();setStatus("Gjort om");return}
-      if(name==="clean"){active.execCommand?.("clean");setStatus("Ryddet opp i tegningen");return}
+      if(name==="clean"){clean(active);return}
       if(name==="exportMol"){await save("mol","structure.mol");return}
       if(name==="exportSmiles"){await save("smi","structure.smi");return}
       if(name==="copySmiles"){await copySmiles();return}
@@ -134,15 +157,24 @@ export async function bindChemEditor(root){
     const file=fileInput.files?.[0];
     if(!file)return;
     try{
+      if(!acceptedChemFile(file.name))throw new Error("Velg en MOL-, SDF-, RXN-, CML-, JSON-, KCX- eller SMILES-fil.");
       const active=await ensureComposer();
       const text=await file.text();
-      const obj=globalThis.Kekule.IO.loadFormatData(text,null);
-      if(!obj)throw new Error("Format not recognized");
+      let format=chemImportFormat(file.name,text),data=text,note="";
+      if(format==="smi"){
+        const result=smilesToMolfile(text);
+        format="mol";data=result.molfile;
+        if(result.stereo)note="Romlig form (@, / og \\) er ikke tatt med.";
+      }
+      let obj=null;
+      try{obj=globalThis.Kekule.IO.loadFormatData(data,format)}
+      catch(error){console.warn(error)}
+      if(!obj)throw new Error("Innholdet kunne ikke leses. Sjekk at filen ikke er skadet.");
       active.setChemObj(obj);
-      setStatus("Hentet inn "+file.name);
+      setStatus("Hentet inn "+file.name,note);
     }catch(error){
-      console.error(error);
-      setStatus("Kunne ikke hente inn filen","Filformatet ble ikke gjenkjent.");
+      console.warn(error);
+      setStatus("Kunne ikke hente inn filen",error.message);
     }finally{
       fileInput.value="";
     }
@@ -168,7 +200,7 @@ export async function bindChemEditor(root){
 
   return {
     cleanup(){
-      disposed=true;observer.disconnect();
+      disposed=true;observer.disconnect();hints.disconnect();
       document.removeEventListener("keydown",keyHandler,true);
       window.removeEventListener("resize",resize);
       clickHandlers.forEach(([button,handler])=>button.removeEventListener("click",handler));

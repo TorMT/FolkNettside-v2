@@ -1,6 +1,18 @@
 const IMAGE_TYPES=new Set(["image/jpeg","image/png","image/webp","image/gif","image/avif"]);
 const ID=/^[A-Za-z0-9_-]{10,160}$/;
 
+/** "JaktTur20122026" is shown as "Jakttur 20.12.2026". The folder keeps its name. */
+export function albumDisplayName(name){
+  const found=String(name).match(/^(.*?)[ _-]*(?<!\d)(\d{2})(\d{2})((?:19|20)\d{2})(?!\d)[ _-]*(.*)$/);
+  if(!found)return String(name);
+  const [,prefix,day,month,year,rest]=found;
+  const date=new Date(Date.UTC(+year,month-1,+day));
+  if(date.getUTCDate()!==+day||date.getUTCMonth()!==month-1)return String(name);
+  const words=prefix.replace(/_/g," ").trim();
+  const text=words.includes(" ")?words:words.charAt(0)+words.slice(1).toLocaleLowerCase("nb");
+  return [text,day+"."+month+"."+year,rest.replace(/_/g," ").trim()].filter(Boolean).join(" ");
+}
+
 export function photoFromDrive(file){
   if(!file||!ID.test(String(file.id||""))||!IMAGE_TYPES.has(file.mimeType))return null;
   if(file.size!==undefined&&file.size!==null&&Number(file.size)>25_000_000)return null;
@@ -21,7 +33,7 @@ export function albumsFromFolders(folders){
     if(!photos.length)return null;
     const title=String(folder.name||"Bilder").trim().slice(0,160)||"Bilder";
     const modifiedTime=photos.map(p=>p.modifiedTime).sort().at(-1)||"";
-    return {id:folder.id,title,category:title,photos,modifiedTime,source:"drive"};
+    return {id:folder.id,title:albumDisplayName(title),folderName:title,category:albumDisplayName(title),photos,modifiedTime,source:"drive"};
   }).filter(Boolean).sort((a,b)=>b.modifiedTime.localeCompare(a.modifiedTime)||a.title.localeCompare(b.title,"nb"));
 }
 
@@ -40,7 +52,7 @@ export function publishedAlbums(payload){
         source:"drive-public"
       };
     }).filter(Boolean);
-    return photos.length?{id:ID.test(String(album?.id||""))?album.id:"album-"+index,title,category:title,
+    return photos.length?{id:ID.test(String(album?.id||""))?album.id:"album-"+index,title:albumDisplayName(title),folderName:title,category:albumDisplayName(title),
       photos,source:"drive-public",modifiedTime:String(album.date||"")} :null;
   }).filter(Boolean).sort((a,b)=>b.modifiedTime.localeCompare(a.modifiedTime)||a.title.localeCompare(b.title,"nb"));
 }
@@ -49,6 +61,7 @@ export function filterPhotoAlbums(albums,{category="",query="",sort="new"}={}){
   const q=String(query).trim().toLocaleLowerCase("nb");
   const result=(Array.isArray(albums)?albums:[]).filter(a=>
     (!category||a.category===category)&&(!q||a.title.toLocaleLowerCase("nb").includes(q)||
+      String(a.folderName||"").toLocaleLowerCase("nb").includes(q)||
       a.photos.some(p=>p.name.toLocaleLowerCase("nb").includes(q))));
   return [...result].sort((a,b)=>sort==="alpha"?a.title.localeCompare(b.title,"nb"):
     b.modifiedTime.localeCompare(a.modifiedTime)||a.title.localeCompare(b.title,"nb"));

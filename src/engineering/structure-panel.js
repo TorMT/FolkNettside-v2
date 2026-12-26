@@ -38,16 +38,22 @@ export function evaluateStructureCase(baseCase,{loadFy,loadPosition}={}){
 }
 
 function frameSVG(model,result,width=760,height=340){
-  const xs=model.nodes.map(n=>n.x),ys=model.nodes.map(n=>n.y);
-  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
-  const span=Math.max(maxX-minX,maxY-minY,1);
-  const pad=42,scale=Math.min((width-2*pad)/Math.max(maxX-minX,.2),(height-2*pad)/Math.max(maxY-minY,.2));
+  const span=Math.max(1,...model.nodes.map(n=>n.x))-Math.min(0,...model.nodes.map(n=>n.x));
+  const pad=42;
   const maxDisp=Math.max(...result.nodes.map(n=>Math.hypot(n.ux,n.uy)),1e-12);
   const deformScale=Math.min(span*.24/maxDisp,500);
-  const point=(node,deformed=false)=>{
+  const world=(node,deformed)=>{
     const r=result.nodes.find(item=>String(item.id)===String(node.id));
-    const x=node.x+(deformed?(r?.ux||0)*deformScale:0),y=node.y+(deformed?(r?.uy||0)*deformScale:0);
-    return [pad+(x-minX)*scale,height-pad-(y-minY)*scale];
+    return [node.x+(deformed?(r?.ux||0)*deformScale:0),node.y+(deformed?(r?.uy||0)*deformScale:0)];
+  };
+  // Fit the deflected shape too, so it is never drawn outside the picture.
+  const all=model.nodes.flatMap(node=>[world(node,false),world(node,true)]);
+  const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+  const scale=Math.min((width-2*pad)/Math.max(maxX-minX,.2),(height-2*pad)/Math.max(maxY-minY,.2));
+  const point=(node,deformed=false)=>{
+    const [x,y]=world(node,deformed);
+    return [pad+(x-minX)*scale,height/2-(y-(minY+maxY)/2)*scale];
   };
   const original=model.elements.map(element=>{
     const a=model.nodes.find(n=>String(n.id)===String(element.n1)),b=model.nodes.find(n=>String(n.id)===String(element.n2));
@@ -89,7 +95,7 @@ export function structurePanelHTML(baseCase,{loadFy,loadPosition}={}){
     inspector:`
       <h3>2D-ramme</h3>
       <label class="field"><span>Punktkraft Fy</span><div><input id="structure-load" type="number" step="1" value="${fy/1000}"><span> kN</span></div></label>
-      <label class="field"><span>Avstand fra enden av bjelken</span><div><input id="structure-load-position" type="number" min="0" max="${er.length}" step="0.1" value="${position}"><span> m</span></div></label>
+      <label class="field"><span>Avstand fra innspenningen</span><div><input id="structure-load-position" type="number" min="0" max="${er.length}" step="0.1" value="${position}"><span> m</span></div></label>
       <div class="readout"><span>E</span><strong>${(element.E/1e9).toFixed(1)} GPa</strong></div>
       <div class="readout"><span>A</span><strong>${element.A.toExponential(3)} m²</strong></div>
       <div class="readout"><span>I</span><strong>${element.I.toExponential(3)} m⁴</strong></div>
@@ -111,13 +117,13 @@ export function structurePanelHTML(baseCase,{loadFy,loadPosition}={}){
       </div>
       <div id="structure-3d-stage" class="structure-3d-stage" aria-label="3D-visning av bjelken. Dra for å snu, høyredra for å flytte og rull for å zoome.">Laster rammen…</div>
       <div id="structure-2d-stage" class="structure-2d-stage" hidden>${frameSVG(model,result,760,420)}</div>
-      <p class="muted structure-view-hint">Left drag: orbit · Right drag or two fingers: pan · Wheel or pinch: zoom. 3D beam thickness and deformation scaling are illustrative; FEM remains 2D.</p>
+      <p class="muted structure-view-hint">Dra for å snu, høyredra eller to fingre for å flytte, rull eller knip for å zoome. Tykkelse og nedbøyning i 3D er overdrevet for å synes, og selve beregningen er i 2D.</p>
     </div>`,
     results:`<div class="structure-results"><div class="structure-diagram">${frameSVG(model,result,620,220)}</div>
       <div class="resource-list">
-        <div class="resource-row"><span class="file-icon">N</span><div><strong>Aksialkraft i enden</strong><div class="muted">node 1</div></div><span>${(er.localEndForces[0]/1000).toFixed(3)} kN</span></div>
-        <div class="resource-row"><span class="file-icon">V</span><div><strong>Skjærkraft i enden</strong><div class="muted">node 1</div></div><span>${(er.localEndForces[1]/1000).toFixed(3)} kN</span></div>
-        <div class="resource-row"><span class="file-icon">M</span><div><strong>Moment i enden</strong><div class="muted">node 1</div></div><span>${(er.localEndForces[2]/1000).toFixed(3)} kNm</span></div>
+        <div class="resource-row"><span class="file-icon">N</span><div><strong>Aksialkraft</strong><div class="muted">ved innspenningen</div></div><span>${(er.localEndForces[0]/1000).toFixed(3)} kN</span></div>
+        <div class="resource-row"><span class="file-icon">V</span><div><strong>Skjærkraft</strong><div class="muted">ved innspenningen</div></div><span>${(er.localEndForces[1]/1000).toFixed(3)} kN</span></div>
+        <div class="resource-row"><span class="file-icon">M</span><div><strong>Moment</strong><div class="muted">ved innspenningen</div></div><span>${(er.localEndForces[2]/1000).toFixed(3)} kNm</span></div>
       </div></div>`,
     model,result
   };

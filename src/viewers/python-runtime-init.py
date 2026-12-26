@@ -176,6 +176,11 @@ def _viewer_patch_pyplot():
 
 def _viewer_import(name, globals=None, locals=None, fromlist=(), level=0):
     result = _viewer_original_import(name, globals, locals, fromlist, level)
+    if name.split(".")[0] == "matplotlib" and not _viewer_patching:
+        # A script written for a desktop may ask for a window (TkAgg, QtAgg). There is none here.
+        package = _sys.modules.get("matplotlib")
+        if callable(getattr(package, "use", None)):
+            package.use = lambda *args, **kwargs: None
     if not _viewer_patching and (
         name in ("matplotlib.pyplot", "pylab") or
         (name == "matplotlib" and "pyplot" in (fromlist or ()))
@@ -183,6 +188,11 @@ def _viewer_import(name, globals=None, locals=None, fromlist=(), level=0):
         _viewer_patch_pyplot()
     return result
 
+# Pyodide's own matplotlib backend draws in the page and fails in a worker.
+import logging as _viewer_logging
+import os as _viewer_os
+_viewer_os.environ["MPLBACKEND"] = "agg"
+_viewer_logging.getLogger("matplotlib.font_manager").setLevel(_viewer_logging.ERROR)
 _builtins.__import__ = _viewer_import
 
 def _viewer_complete_figures():
