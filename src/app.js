@@ -2676,6 +2676,15 @@ if(path==="/engineering/kisssoft"){document.documentElement.dataset.lens="worksp
   if(isStartRoute(path))return portfolioPage();
   return notFoundPage("There is no page at "+path.slice(0,120)+".",{route:"/portfolio",label:"Go to the start page"})}
 window.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();globalSearch.open()}});window.addEventListener("hashchange",render);
+// No dialog outlives the page it was opened on, and a click beside one closes it.
+const closeDialogs=()=>document.querySelectorAll("dialog[open]").forEach(dialog=>dialog.close());
+window.addEventListener("hashchange",closeDialogs);window.addEventListener("popstate",closeDialogs);
+document.addEventListener("click",event=>{
+  const dialog=event.target;
+  if(dialog?.tagName!=="DIALOG"||!dialog.open||!event.detail)return;
+  const box=dialog.getBoundingClientRect();
+  if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close();
+});
 // Chrome sends no hashchange when a step in the history also differs before the
 // "#", as links to one dive site (?dive=ID) do.
 window.addEventListener("popstate",()=>setTimeout(()=>{if(location.hash!==renderedHash)render()},0));render();

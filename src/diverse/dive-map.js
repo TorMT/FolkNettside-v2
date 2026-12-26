@@ -1,7 +1,7 @@
 import {fetchDiveBathymetry} from "./dive-bathymetry.js";
 import {loadDiveCatalog} from "./dive-catalog.js";
 import {mountDiveLog} from "./dive-log.js";
-import {diveCoordinateAssessment,diveCountryLabel,diveCountryLabels,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureWildlife,diveNeighbours,divePlaceLabel,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js";
+import {diveCoordinateAssessment,diveCountryLabel,diveCountryLabels,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureRegions,diveFeatureWildlife,diveNeighbours,diveNorwayDistricts,diveNorwayParts,divePartLabel,divePlaceLabel,divePlaceSuggestions,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js";
 import {diveFeaturesCSV,diveFeaturesGPX,diveFeaturesGeoJSON,downloadDiveText} from "./dive-export.js";
 import {addDiveSpot,readDiveSpots,removeDiveSpot} from "./dive-own-spots.js";
 import {divePhotoSearchLinks,fetchDivePhotos} from "./dive-photos.js";
@@ -141,13 +141,13 @@ const SEA_CHART_URL="https://cache.kartverket.no/v1/wmts/1.0.0/sjokartraster/def
 const SEA_CHART_BOUNDS=[[57.6,3.7],[71.6,32]];
 
 const EMPTY_DETAIL=`<div class="dive-empty"><strong>${t("Velg et sted","Select a site")}</strong><span>${t("Trykk på en markør i kartet eller et navn i listen.","Tap a marker on the map or a name in the list.")}</span></div>`;
-const ICONS={back:'<path d="m15 5-7 7 7 7"/>',filter:'<path d="M4 7h16M7 12h10M10 17h4"/>'};
+const ICONS={back:'<path d="m15 5-7 7 7 7"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',place:'<path d="M12 21s-7-6.2-7-11.2a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.4"/>',filter:'<path d="M4 7h16M7 12h10M10 17h4"/>'};
 const icon=name=>`<svg class="dive-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
 export function diveMapHTML(){
   return `<main class="dive-page dive-app" lang="${diveLanguage}" data-view="list" data-sheet="half">
     <section class="dive-top" aria-label="${t("Søk","Search")}">
       <div class="dive-title"><button class="dive-icon-button" type="button" data-go-diverse aria-label="${t("Tilbake til Diverse","Back to Diverse")}">${icon("back")}</button><h1>${t("Dykkekart","Dive map")}</h1></div>
-      <div class="dive-search"><label><span class="dive-sr">${t("Søk etter dykkesteder","Search dive sites")}</span><input id="dive-query" type="search" placeholder="${t("Søk etter dykkesteder","Search dive sites")}" autocomplete="off" enterkeyhint="search"></label>
+      <div class="dive-search"><label><span class="dive-sr">${t("Søk etter dykkesteder","Search dive sites")}</span><input id="dive-query" type="search" placeholder="${t("Søk etter sted eller region","Search for a site or region")}" autocomplete="off" enterkeyhint="search"></label>
         <button class="dive-filter-toggle" id="dive-filter-toggle" type="button" aria-expanded="false" aria-controls="dive-filters">${icon("filter")}<span>${t("Filtre","Filters")}</span><b id="dive-more-count" hidden></b></button></div>
       <div class="dive-chips" role="group" aria-label="${t("Hurtigfiltre","Quick filters")}">
         <button class="dive-chip" id="dive-locate" type="button" aria-describedby="dive-location-status">${t("Nær meg","Near me")}</button>
@@ -161,6 +161,7 @@ export function diveMapHTML(){
       <p class="dive-location-status" id="dive-location-status" role="status" aria-live="polite">${t("Valgfritt: Kartet spør om posisjonen din bare når du trykker på knappen. Den brukes til avstand i luftlinje og blir ikke lagret.","Optional: location is requested only if you tap the button. Used locally for straight-line distances; not saved or exported.")}</p>
     </section>
     <section class="dive-filters" id="dive-filters" aria-label="${t("Filtre","Filters")}" hidden>
+      <div class="dive-filters-head"><h2>${t("Filtre","Filters")}</h2><button class="dive-icon-button" id="dive-filter-close" type="button" aria-label="${t("Lukk filtre","Close filters")}">${icon("close")}</button></div>
       <div class="dive-filter-grid">
         <label><span>${t("Land","Country")}</span><select id="dive-country"><option value="all">${t("Alle land","All countries")}</option></select></label>
         <label><span>${t("Fylke eller område","County or area")}</span><select id="dive-region"><option value="all">${t("Alle områder","All regions")}</option></select></label>
@@ -185,6 +186,7 @@ export function diveMapHTML(){
       <button class="dive-sheet-handle" id="dive-sheet-handle" type="button" aria-label="${t("Endre størrelse på panelet","Resize the panel")}"><i aria-hidden="true"></i><span id="dive-sheet-label">${t("Dykkesteder","Dive sites")}</span></button>
       <div class="dive-list-panel">
         <div class="dive-list-head"><div class="dive-stats" id="dive-stats" aria-live="polite">${t("Laster dykkesteder…","Loading dive sites…")}</div><label class="dive-sort"><span class="dive-sr">${t("Sorter etter","Sort by")}</span><select id="dive-sort"><option value="name">${t("Sorter: Navn","Sort: Name")}</option><option value="depth">${t("Dybde","Depth")}</option><option value="level">${t("Nivå","Level")}</option><option value="quality">${t("Datakvalitet","Evidence quality")}</option><option value="nearest">${t("Nærmest meg","Nearest me")}</option><option value="global">${t("Verdensrangering","World ranking")}</option></select></label></div>
+        <div id="dive-places" class="dive-places"></div>
         <div id="dive-list" class="dive-list"></div>
       </div>
       <aside class="dive-side" aria-label="${t("Om stedet","Site details")}"><button class="dive-back" type="button" data-dive-close>${icon("back")}${t("Alle steder","All sites")}</button><div class="dive-inspector" id="dive-inspector">${EMPTY_DETAIL}</div></aside>
@@ -304,8 +306,9 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
       }else if(app.dataset.view!=="list")closeDetail();
     }finally{replaying=false}
   };
-  const openLog=()=>{setFilters(false);remember("log",state.selected);setView("log",t("Min dykkelogg","My dive log"));setSheet("full")};
+  const openLog=()=>{map?.closePopup?.();setFilters(false);remember("log",state.selected);setView("log",t("Min dykkelogg","My dive log"));setSheet("full")};
   const closeDetail=()=>{
+    map?.closePopup?.();
     forget();
     const last=state.selected;
     state.selected=null;
@@ -318,6 +321,12 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     row?.focus({preventScroll:compact()});
   };
   filterToggle?.addEventListener("click",()=>setFilters(filters.hidden));
+  root.querySelector("#dive-filter-close")?.addEventListener("click",()=>{setFilters(false);filterToggle?.focus()});
+  // On a computer the filters cover only the list, so a click beside them closes them.
+  const closeBeside=event=>{
+    if(filters&&!filters.hidden&&!compact()&&!event.target.closest?.(".dive-filters,.dive-top"))setFilters(false);
+  };
+  document.addEventListener("pointerdown",closeBeside);
   filterDone?.addEventListener("click",()=>{setFilters(false);filterToggle?.focus()});
   root.querySelectorAll("[data-dive-close]").forEach(button=>button.addEventListener("click",closeDetail));
   root.querySelector("#dive-log-open")?.addEventListener("click",openLog);
@@ -383,6 +392,7 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     countryNames.map(name=>`<option value="${esc(name)}">${esc(diveCountryLabel(name))} (${countryCounts.get(name)})</option>`).join(""));
   if(elements.country)elements.country.value=countryCounts.has("Norge")?"Norge":"all";
   state.country=elements.country?.value||"all";
+  const homeCountry=state.country;
   const refreshRegions=()=>{
     if(!elements.region)return;
     const relevant=features.filter(f=>state.country==="all"||diveFeatureCountry(f)===state.country);
@@ -395,7 +405,10 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
         counties.set(county,row);
       }
       const byName=([a],[b])=>!a-!b||a.localeCompare(b,"no");
-      elements.region.innerHTML=`<option value="all">${t("Alle fylker","All counties")}</option>`+[...counties].sort(byName).map(([county,row])=>
+      elements.region.innerHTML=`<option value="all">${t("Alle fylker","All counties")}</option>`+
+        `<optgroup label="${t("Landsdeler","Parts of Norway")}">${diveNorwayParts.map(part=>[part,relevant.filter(f=>diveFeatureRegions(f).includes(`l:${part}`)).length]).filter(([,count])=>count).map(([part,count])=>`<option value="l:${esc(part)}">${esc(divePartLabel(part))} (${count})</option>`).join("")}</optgroup>`+
+        `<optgroup label="${t("Regioner","Districts")}">${diveNorwayDistricts.map(name=>[name,relevant.filter(f=>diveFeatureRegions(f).includes(`d:${name}`)).length]).filter(([,count])=>count).map(([name,count])=>`<option value="d:${esc(name)}">${esc(name)} (${count})</option>`).join("")}</optgroup>`+
+        [...counties].sort(byName).map(([county,row])=>
         `<optgroup label="${esc(county||t("Annet","Other"))}"><option value="f:${esc(county)}">${county?`${t(`Hele ${esc(county)}`,`All of ${esc(county)}`)}`:t("Ukjent fylke","County not known")} (${row.total})</option>${
           [...row.towns].sort(byName).map(([town,count])=>`<option value="k:${esc(county)}|${esc(town)}">${esc(town)} (${count})</option>`).join("")}</optgroup>`).join("");
       elements.region.value="all";
@@ -442,16 +455,17 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     const label=()=>{save.textContent=saved.has(id)?t("★ Lagret","★ Saved"):t("☆ Lagre","☆ Save");save.setAttribute("aria-pressed",String(saved.has(id)))};
     label();
     save.addEventListener("click",()=>{
-      try{saved=toggleDiveFavourite(storage,id);applySaved();label();if(state.savedOnly)render({fit:false})}catch{save.textContent=t("Nettleseren blokkerer lagring","This browser blocks saving")}
+      try{saved=toggleDiveFavourite(storage,id);applySaved();label();if(state.savedOnly)render({fit:false})}catch{save.textContent=t("Nettleseren blokkerer lagring","This browser blocks saving");setTimeout(label,3500)}
     });
     share.addEventListener("click",async()=>{
       const url=diveShareUrl(id,location.href);
-      try{await navigator.clipboard.writeText(url);share.textContent=t("Lenken er kopiert","Link copied")}catch{prompt(t("Kopier denne lenken","Copy this link"),url)}
+      try{await navigator.clipboard.writeText(url);share.textContent=t("Lenken er kopiert","Link copied");setTimeout(()=>{share.textContent=t("Kopier lenke","Copy link")},2500)}catch{prompt(t("Kopier denne lenken","Copy this link"),url)}
     });
     elements.inspector.querySelector(".dive-depth-scale,.dive-depth-none")?.after(bar);
   };
   const selectFeature=(feature,{zoom=true}={})=>{
     state.selected=feature?.properties?.ID==null?null:String(feature.properties.ID);
+    map?.closePopup?.();
     diveLog.selectSite(feature);
     elements.inspector.innerHTML=featureDetail(feature,{origin:state.origin});
     const gallery=document.createElement("section");
@@ -598,6 +612,7 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
   elements.depthToggle?.addEventListener("click",()=>{
     if(!map||!seaChart)return;
     chartOn=!chartOn;
+    if(!chartOn)map.closePopup?.();
     if(chartOn)seaChart.addTo(map);else map.removeLayer(seaChart);
     elements.depthToggle.setAttribute("aria-pressed",String(chartOn));
     elements.depthToggle.title=chartOn?t("Trykk i kartet for å lese av en dybde og lagre et eget punkt","Tap the map to read a depth and save your own spot"):"";
@@ -665,6 +680,28 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     }
   };
   let quiet=false;
+  // Typing a place offers it as an area; the chosen area stays visible with a way out.
+  const KINDS={country:t("Land","Country"),part:t("Landsdel","Part of Norway"),county:t("Fylke","County"),district:t("Region","District"),town:t("Kommune","Municipality"),area:t("Område","Area")};
+  const setPlace=(country,region)=>{
+    quiet=true;
+    elements.country.value=country;state.country=country;refreshRegions();
+    elements.region.value=region;state.region=region;
+    elements.query.value="";state.query="";state.pageSize=200;
+    quiet=false;
+    elements.query.blur();setView("list");setSheet("half");
+    render();
+    elements.list.scrollTop=0;
+  };
+  const drawPlaces=()=>{
+    const box=root.querySelector("#dive-places");
+    if(!box)return;
+    const found=divePlaceSuggestions(features,state.query),region=state.region.split("|").pop().replace(/^[ldfk]:/,"");
+    const chosen=state.region!=="all"?(state.region.startsWith("l:")?divePartLabel(region):region||t("Ukjent fylke","County not known")):state.country==="all"?t("Alle land","All countries"):state.country!==homeCountry?diveCountryLabel(state.country):"";
+    box.innerHTML=(chosen?`<button class="dive-place-chosen" type="button" data-place-clear aria-label="${t("Fjern området","Clear the area")} ${esc(chosen)}">${esc(chosen)}${icon("close")}</button>`:"")+
+      found.map((row,index)=>`<button class="dive-place" type="button" data-place="${index}">${icon("place")}<span><strong>${esc(row.name)}</strong><small>${KINDS[row.kind]}${row.within&&row.within!==row.name?`, ${esc(row.within)}`:""}${row.country==="Norge"||row.kind==="country"?"":`, ${esc(diveCountryLabel(row.country))}`}</small></span><span>${row.count} ${row.count===1?t("sted","site"):t("steder","sites")}</span></button>`).join("");
+    box.querySelector("[data-place-clear]")?.addEventListener("click",()=>setPlace(homeCountry,"all"));
+    box.querySelectorAll("[data-place]").forEach(button=>button.addEventListener("click",()=>{const row=found[Number(button.dataset.place)];setPlace(row.country,row.region)}));
+  };
   const render=({fit=true}={})=>{
     if(quiet)return;
     const visible=sortDiveFeatures(filterDiveFeatures(features,state),state.sort,{origin:state.origin});
@@ -685,6 +722,7 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     if(more)more.textContent=`${t(`Utvalget har ${stats.nature} naturdykk og ${stats.wrecks} vrak. ${stats.withDepth} har kjent dybde, og ${stats.withWildlife} har opplysninger om dyreliv.${stats.unverifiedCoordinates?` ${stats.unverifiedCoordinates} med ubekreftet posisjon er holdt utenfor kartet.`:""}`,`This selection: ${stats.nature} nature dives and ${stats.wrecks} wrecks. ${stats.withDepth} have a documented depth and ${stats.withWildlife} list wildlife.${stats.unverifiedCoordinates?` ${stats.unverifiedCoordinates} unverified pins withheld from the map.`:""}`)}`;
     listLabel=stats.total===1?t("1 sted","1 site"):`${t(`${stats.total} steder`,`${stats.total} sites`)}`;
     if(app?.dataset.view==="list")setView("list");
+    drawPlaces();
     elements.list.innerHTML=visible.slice(0,state.pageSize).map(feature=>{
       const p=feature.properties||{},max=diveFeatureMaxDepth(feature),point=diveFeaturePoint(feature),level=diveFeatureLevel(feature);
       const distance=state.origin&&point?diveDistanceKm(state.origin,point):null;
@@ -754,9 +792,17 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
       state.origin?t("Fjern posisjonen","Clear my location"):t("Nær meg","Near me");
     elements.locate.setAttribute("aria-pressed",String(Boolean(state.origin)));
   };
+  // The message lies over the map on a phone: it leaves by itself or at a tap.
+  let messageTimer=null;
+  const hideMessage=()=>elements.locationStatus?.classList.remove("is-active");
   const locationMessage=message=>{
-    if(elements.locationStatus){elements.locationStatus.textContent=message;elements.locationStatus.classList.add("is-active")}
+    clearTimeout(messageTimer);
+    if(!elements.locationStatus)return;
+    elements.locationStatus.textContent=message;
+    elements.locationStatus.classList.add("is-active");
+    if(!locating)messageTimer=setTimeout(hideMessage,6000);
   };
+  elements.locationStatus?.addEventListener("click",hideMessage);
   elements.locate?.addEventListener("click",()=>{
     if(disposed||locating)return;
     if(state.origin){
@@ -886,6 +932,7 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
 
   return ()=>{
     disposed=true;
+    clearTimeout(messageTimer);document.removeEventListener("pointerdown",closeBeside);
     globalThis.removeEventListener?.("popstate",onHistory);
     if(browser?.replaceState&&location.search.includes("dive="))browser.replaceState(null,"",siteUrl(null));
     locationRequestId++; // discard a delayed browser permission result

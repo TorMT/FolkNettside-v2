@@ -89,6 +89,7 @@ export function bindShellNavigation(root,{navigate,openSearch,onHome}){
     document.removeEventListener("pointerdown",closeOnOutside);
     document.removeEventListener("focusin",closeOnOutside);
     window.removeEventListener("hashchange",closeOnRoute);
+    window.removeEventListener("popstate",closeOnRoute);
     if(restoreFocus)moreButton?.focus();
   };
   function closeOnOutside(event){
@@ -109,6 +110,7 @@ export function bindShellNavigation(root,{navigate,openSearch,onHome}){
     document.addEventListener("pointerdown",closeOnOutside);
     document.addEventListener("focusin",closeOnOutside);
     window.addEventListener("hashchange",closeOnRoute);
+    window.addEventListener("popstate",closeOnRoute);
     if(event.detail===0)moreMenu.querySelector("button")?.focus();
   });
   moreButton?.addEventListener("keydown",closeOnEscape);

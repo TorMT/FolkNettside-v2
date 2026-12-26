@@ -186,6 +186,7 @@
 
 .dive-filters{grid-area:2/1;z-index:4;overflow:auto;overscroll-behavior:contain;padding:16px 16px 0;background:var(--surface);border-right:1px solid var(--line)}
 .dive-filters[hidden]{display:none}
+.dive-filters-head{display:none}
 .dive-filter-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
 .dive-filter-grid label{display:grid;gap:5px;min-width:0;align-content:end}
 .dive-filter-grid label>span{font-size:13px;font-weight:600;color:var(--ink-2)}
@@ -197,10 +198,15 @@
 /* Computer: the sheet's parts are grid columns of the page itself. */
 .dive-sheet{display:contents}
 .dive-sheet-handle{display:none}
-.dive-list-panel{grid-area:2/1;display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;border-right:1px solid var(--line)}
+.dive-list-panel{grid-area:2/1;display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0;border-right:1px solid var(--line)}
 .dive-list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 10px}
 .dive-stats{display:grid;min-width:0;line-height:1.35}.dive-stats strong{font-size:16px}.dive-stats span{font-size:13px;color:var(--ink-2)}
 .dive-sort select{height:36px;max-width:142px;padding:0 6px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font-size:13.5px}
+.dive-places{min-width:0}
+.dive-place{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:52px;padding:6px 16px;border:0;border-top:1px solid var(--line);background:var(--surface-sunk);color:var(--ink);text-align:left;cursor:pointer}
+.dive-place .dive-icon{justify-self:center}.dive-place>span{font-size:13px;color:var(--ink-2)}.dive-place strong{display:block;color:var(--ink);font-size:15px}.dive-place small{font-size:13px}
+.dive-app :is(.dive-place):focus-visible{outline-offset:-3px}
+.dive-place-chosen{display:inline-flex;align-items:center;gap:4px;min-height:34px;margin:0 16px 10px;padding:4px 8px 4px 14px;border:1px solid var(--accent);border-radius:17px;background:var(--accent);color:#fff;font-size:13.5px;font-weight:600;cursor:pointer}.dive-place-chosen .dive-icon{width:18px;height:18px}
 .dive-list{overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
 .dive-list>.btn{margin:14px 16px 20px}
 .dive-list-item{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:10px 16px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 84px}
@@ -317,7 +323,9 @@
   .dive-chip{min-height:38px;flex:none;border-color:transparent;box-shadow:0 1px 4px rgb(2 16 25 / .35)}
   .dive-chip-link{background:var(--surface)}
   .dive-location-status.is-active{margin:0 10px;padding:8px 12px;border-radius:6px;background:var(--surface);box-shadow:0 1px 4px rgb(2 16 25 / .35)}
-  .dive-filters{position:absolute;inset:0;z-index:30;border:0}
+  .dive-filters{position:absolute;inset:0;z-index:30;border:0;padding-top:0}
+  .dive-filters-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;margin:0 -16px 12px;padding:6px 6px 6px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
+  .dive-filters-head h2{margin:0;font-size:19px;letter-spacing:-.02em}
   .dive-filter-grid :is(input,select){height:46px;font-size:16px}
   .dive-filter-actions .btn{min-height:48px}
   .dive-map-panel .leaflet-control-zoom,.dive-map-note,.dive-map-legend{display:none}
