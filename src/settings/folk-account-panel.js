@@ -1,11 +1,33 @@
-import {folkRequestPasswordReset,folkUpdatePassword,getFolkAccountSnapshot} from "../platform/folkside-auth.js";
+import {folkRequestPasswordReset,folkSignInWithGoogle,folkUpdatePassword,getFolkAccountSnapshot} from "../platform/folkside-auth.js";
+import {forgetGoogleIdentity,showGoogleIdentityButton} from "../platform/google-identity.js";
 import {checkCourseAdmin} from "../platform/folk-course-admin.js";
 
-/** Password reset, password change and rights for the FolkNet account in Settings. */
-export function bindFolkAccountPanel(root,{rerender=()=>{},
+/** Google sign-in, password reset, password change and rights for the FolkNet account in Settings. */
+export function bindFolkAccountPanel(root,{rerender=()=>{},googleEmail="",promptGoogle=false,
+  signInWithGoogle=folkSignInWithGoogle,showGoogleButton=showGoogleIdentityButton,
   requestReset=folkRequestPasswordReset,updatePassword=folkUpdatePassword,
   checkAdmin=checkCourseAdmin,snapshot=getFolkAccountSnapshot}={}){
   const signIn=root.querySelector("[data-folk-auth-form]");
+  const google=signIn?.querySelector("[data-folk-google]");
+  if(google){
+    const feedback=signIn.querySelector("[data-folk-auth-error]");
+    const show=prompt=>showGoogleButton(google,{loginHint:googleEmail,prompt,
+      onCredential:async proof=>{
+        feedback.textContent="Signing in…";
+        try{
+          await signInWithGoogle({...proof,
+            remember:signIn.querySelector('[name="folk-remember"]')?.checked===true});
+          rerender();
+        }catch(error){
+          if(!signIn.isConnected)return;
+          feedback.textContent=String(error?.message||"Google sign-in failed.");
+          // Each attempt needs a new one-time code.
+          show(false).catch(()=>{});
+        }
+      }}).then(shown=>{google.hidden=!shown;return shown});
+    show(promptGoogle).catch(()=>{google.hidden=true});
+  }
+  root.querySelector("[data-folk-signout]")?.addEventListener("click",forgetGoogleIdentity);
   signIn?.querySelector("[data-folk-forgot]")?.addEventListener("click",async event=>{
     const button=event.currentTarget;
     const feedback=signIn.querySelector("[data-folk-auth-error]");

@@ -464,6 +464,7 @@ function bindBlockedEngineeringWorkspace(documentModel,renderId,mode,capability)
 
 const route=()=>location.hash.slice(1)||"/portfolio";
 const go=path=>{location.hash=path};
+let offerFolkGoogle=false;
 const connectionsOpen=()=>/^\/settings(?:\/connections)?$/.test(route())&&settingsSection==="connections";
 const globalSearch=createSearchController({index:buildSearchIndex(proff?{projects,tools:searchableTools(proffAllows)}:{semesters,projects,tools:searchableTools(),diverse:DIVERSE_GROUPS.flatMap(group=>group.items.filter(item=>item.route).map(item=>({...item,category:"Diverse",summary:item.text})))}),onNavigate:go});
 function parseCourseRoute(path){const m=path.match(/^\/(?:courses|study)\/(\d+)\/([^/]+)(?:\/section\/(\d+))?$/i);return m?{semester:Number(m[1]),code:decodeURIComponent(m[2]),sectionIndex:m[3]===undefined?null:Number(m[3])}:null}
@@ -1087,7 +1088,7 @@ function settingsPage(){
 
   app.querySelector("[data-google-connect]")?.addEventListener("click",async event=>{
     event.currentTarget.disabled=true;
-    try{await connectGoogleSession()}catch{}
+    try{await connectGoogleSession();offerFolkGoogle=true}catch{}
     settingsPage();
   });
   app.querySelector("[data-google-disconnect]")?.addEventListener("click",()=>{
@@ -1130,7 +1131,11 @@ function settingsPage(){
     await folkSignOut();
     if(connectionsOpen())settingsPage();
   });
-  bindFolkAccountPanel(app,{rerender:()=>{if(connectionsOpen())settingsPage()}});
+  // Right after a Google Drive sign-in, offer the FolkNet account for the same email.
+  const googleAccount=getGoogleSessionSnapshot();
+  bindFolkAccountPanel(app,{rerender:()=>{if(connectionsOpen())settingsPage()},
+    googleEmail:googleAccount.profile?.email||"",promptGoogle:offerFolkGoogle});
+  offerFolkGoogle=false;
   async function appearanceCloud(action,button){
     const feedback=app.querySelector("[data-folk-backup-status]");
     if(!feedback)return;

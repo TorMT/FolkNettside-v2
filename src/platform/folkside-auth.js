@@ -266,6 +266,21 @@ export async function folkSignIn({email,password,remember=false}={}){
  if(!auth)throw Error("FolkNet account is unavailable");
  if(!emailValid(email)||typeof password!=="string"||password.length<6)
    throw Error("Enter a valid email and password.");
+ return startSession("password",{email:email.trim(),password},remember);
+}
+/**
+ * Sign in with an ID token from Google's button. The server checks Google's
+ * signature, the client ID and the nonce, and uses the account that already
+ * has the verified email, with the rights that account has.
+ */
+export async function folkSignInWithGoogle({credential,nonce,remember=false}={}){
+ if(!auth)await initializeFolkAccount();
+ if(!auth)throw Error("FolkNet account is unavailable");
+ if(typeof credential!=="string"||credential.split(".").length!==3||!nonce)
+   throw Error("Google returned no usable sign-in. Try again.");
+ return startSession("id_token",{provider:"google",id_token:credential,nonce},remember);
+}
+async function startSession(grant,body,remember){
  // Reject all previous in-flight refreshes and remove prior credentials
  // before a deliberate account switch. Failed logins must not leave a
  // different user's bearer token available to private cloud callers.
@@ -274,8 +289,7 @@ export async function folkSignIn({email,password,remember=false}={}){
  if(auth.session)clearLocal();
  patch({status:"connecting",error:""});
  try{
-   const result=await request("token?grant_type=password",{
-     method:"POST",body:{email:email.trim(),password}});
+   const result=await request("token?grant_type="+grant,{method:"POST",body});
    if(myRevision!==revision)throw Error("Sign-in cancelled");
    persistent=remember===true;
    setSession(normalizeAuthSession(result));
