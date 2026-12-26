@@ -1,0 +1,47 @@
+<!doctype html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>/proff smoke</title></head>
+<body data-status="running"><pre id="result">running</pre>
+<script type="module">
+const check=(condition,message)=>{if(!condition)throw Error(message)};
+const wait=async(fn,message)=>{for(let i=0;i<250;i++){let result;try{result=fn()}catch{}if(result)return result;await new Promise(done=>setTimeout(done,100))}throw Error(message)};
+try{
+ const frame=document.createElement("iframe");
+ frame.src="../../proff/index.html";
+ frame.style.cssText="width:100%;height:780px;border:0";
+ document.body.append(frame);
+ const doc=()=>frame.contentDocument,win=()=>frame.contentWindow,$=q=>doc()?.querySelector(q);
+ const clean=where=>{
+  check(win().location.search.includes("proff")&&$(".proff-topbar"),"Left the view at "+where);
+  const text=doc().getElementById("app").textContent;
+  check(!/Courses|Diverse|Andre koksider|Pitch drive/i.test(text),"School work visible at "+where);
+  for(const item of doc().querySelectorAll('#app [data-go],#app a[href^="#/"]')){
+   const route=item.dataset.go||item.getAttribute("href").slice(1);
+   check(!/^\/(courses|study|viewer|diverse|spill|admin)/.test(route),"Way out at "+where+": "+route);
+  }
+  check(doc().documentElement.scrollWidth<=frame.clientWidth,"Horizontal overflow at "+where);
+ };
+ await wait(()=>doc()?.querySelectorAll(".project-row-link").length>10,"/proff did not open the projects");clean("start");
+ for(const route of ["/courses","/viewer/5/Marin-Dynamikk/0","/diverse/laos","/spill","/projects/pitch-drive-wind-turbine"]){
+  win().location.hash=route;
+  await wait(()=>win().location.hash==="#/portfolio"&&$(".proff-hero")||$("[data-not-found]"),"Blocked address stayed open: "+route);
+  clean(route);
+ }
+ for(const [route,ready] of [["/tools",".proff-tools a"],["/tools/fluid",".tool-page"],["/about","article"],["/cv",".cv-page"],["/contact","article"],["/projects/dpv","[data-project-scene]"],["/settings/privacy",".setting-row"]]){
+  win().location.hash=route;await wait(()=>$(ready),"Missing page "+route);
+  await new Promise(done=>setTimeout(done,150));clean(route);
+ }
+ win().location.hash="/projects/dpv";
+ const demo=await wait(()=>$('.ps-files a[href*="assets/demos/dpv/index.html"]'),"Demo link missing");
+ check(!demo.target&&demo.href.includes("proff"),"Local pages must stay in the tab");
+ demo.click();
+ const back=await wait(()=>doc()?.querySelector('a[href="../../../#/diverse"]'),"Demo page did not open");
+ back.click();
+ await wait(()=>$(".proff-topbar")&&doc().querySelectorAll(".project-row-link").length>10,"Back from the demo page must land in the same view");
+ clean("back from demo");
+ document.body.dataset.status="pass";
+ document.getElementById("result").textContent="/proff PASS";
+}catch(error){
+ document.body.dataset.status="fail";
+ document.getElementById("result").textContent=String(error?.stack||error);
+}
+</script></body></html>

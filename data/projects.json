@@ -1639,7 +1639,8 @@
     "gallery": [],
     "files": [],
     "modelURL": "./assets/pitch-drive/planetgirdrift-3d.html",
-    "modelNote": "Modellen er en skjematisk visualisering, ikke produksjonsklar tanngeometri. Ringgir/pinjong har tannforhold 125/25 = 5:1; et annet forhold (12,48:1) er oppgitt i modellteksten og må avklares før videre dimensjonering."
+    "modelNote": "Modellen er en skjematisk visualisering, ikke produksjonsklar tanngeometri. Ringgir/pinjong har tannforhold 125/25 = 5:1; et annet forhold (12,48:1) er oppgitt i modellteksten og må avklares før videre dimensjonering.",
+    "proff": false
   },
   {
     "slug": "equipment-mount-fixture",
@@ -1972,6 +1973,7 @@
     ],
     "files": [],
     "coverImage": "https://tormt.folk.ntnu.no/diverse/portfolio/screenshots/quiz-module-demo.png",
-    "sourceUrl": "https://tormt.folk.ntnu.no/diverse/portfolio/#panel-projects"
+    "sourceUrl": "https://tormt.folk.ntnu.no/diverse/portfolio/#panel-projects",
+    "proff": false
   }
 ]
