@@ -31,6 +31,33 @@
   .dy-part{grid-template-columns:minmax(0,1fr);gap:22px;min-height:0;padding:64px 0 40px 22px}.dy-mark{top:20px}.dy-mark span{margin-left:28px}
   .dy-plan{grid-column:1;padding:26px 20px}
 }
+/* The front page: the 3D diver stays in view behind the text while the water gets deeper. */
+.dy-hub{position:relative;background:linear-gradient(#137595,#0f6382 9%,#0c4a66 40%,#08324a 70%,#041624);color:#fff}
+.dy-hub .dy-top,.dy-hub .dy-water{position:relative;z-index:1;pointer-events:none}
+.dy-hub button,.dy-hub a{pointer-events:auto}
+.dy-hub .dy-water{background:none}.dy-hub .dy-water::before{display:none}
+.dy-hub .dy-top{display:grid;align-content:center;min-height:min(74vh,640px)}
+.dy-hub .dy-top p{max-width:23em}
+@media(min-width:761px){
+  .dy-hub .dy-top,.dy-hub .dy-water{padding-left:max(24px,calc((100vw - 1320px)/2));padding-right:max(24px,calc((100vw - 1320px)/2))}
+  .dy-hub .dy-water{grid-template-columns:140px minmax(0,1fr);column-gap:34px}
+  .dy-hub .dy-gauge svg{width:112px}.dy-hub .dy-gauge span{font-size:14px;text-wrap:balance}
+  .dy-hub .dy-top p{max-width:21em}
+}
+.dy-scene{position:absolute;inset:0;pointer-events:none}
+.dy-scene canvas,.dy-scene img{position:sticky;top:58px;display:block;width:100%;height:calc(100vh - 58px)}
+.dy-scene canvas+canvas{margin-top:calc(58px - 100vh)}
+.dy-scene img{box-sizing:border-box;padding-left:38%;object-fit:contain;margin-bottom:calc(58px - 100vh);transition:opacity .5s}
+.dy-scene canvas{opacity:0;transition:opacity .5s}.dy-scene.is-live canvas{opacity:1}.dy-scene.is-live img{opacity:0}
+.dy-hub .dy-part{grid-template-columns:minmax(0,min(100%,max(300px,31vw)));gap:18px;min-height:min(84vh,700px)}
+.dy-hub .dy-plan{margin:0;color:#d5e8f0;font-size:15px}
+@media(max-width:760px){
+  .dy-hub .dy-top{min-height:0;padding:26px 20px 14px}
+  .dy-scene{position:sticky;inset:auto;top:51px;z-index:2;height:33vh;background:linear-gradient(#0f6382,#0c4a66)}
+  .dy-scene canvas,.dy-scene img{position:absolute;inset:0;height:100%;margin:0!important;padding:0}
+  .dy-hub .dy-gauge{top:calc(51px + 33vh)}
+  .dy-hub .dy-part{grid-template-columns:minmax(0,1fr);min-height:58vh;scroll-margin-top:calc(110px + 33vh)}
+}
 /* The pages under #/dykking: frame, drawings and controls. Air is orange, water blue, oxygen green (#7fe0a8). */
 .dy-page{min-height:100vh;padding:26px max(20px,calc((100vw - 1080px)/2)) 90px;background:linear-gradient(#0f6382,#0c4a66 700px,#08324a 1700px,#051c2c);color:#fff}
 .dy-back{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}

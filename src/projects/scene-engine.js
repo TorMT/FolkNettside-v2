@@ -14,6 +14,7 @@ const clamp=(value,low,high)=>Math.min(high,Math.max(low,value));
 const pause=()=>new Promise(resolve=>setTimeout(resolve));
 
 // alwaysLabels: callouts also while the model is whole. keepParts: a lit part does not turn the others into an x-ray.
+// follow: how far a lit part moves to the middle, 0 to 1. narrowFit: the share of the height a model may fill on phones.
 // sway: the model rocks this many radians to each side instead of turning all the way round.
 /** Reads the GLB into one mesh per part, centred and scaled to a longest side of 2. */
 async function loadParts(scene){
@@ -71,7 +72,7 @@ async function loadParts(scene){
   return parts;
 }
 
-export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>({x:0,y:0}),textEdge=()=>0,alwaysLabels=false,keepParts=false,sway=0}={}){
+export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>({x:0,y:0}),textEdge=()=>0,alwaysLabels=false,keepParts=false,sway=0,follow=.85,narrowFit=.42}={}){
   // Fails here, before any download, when the browser has no WebGL.
   const renderer=new WebGLRenderer({canvas,antialias:true,alpha:true});
   let parts;
@@ -146,7 +147,7 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
       data.swell=mix(data.swell??1,data.swellTo,reduced?1:.045);
       mesh.scale.setScalar(data.swell);mesh.position.addScaledVector(data.centre,1-data.swell);
     }
-    const base=narrow?Math.min(wide*.5*scene.view.mobileScale,tall*.42):Math.min(tall*.5,wide*.29)*scene.view.scale;
+    const base=narrow?Math.min(wide*.5*scene.view.mobileScale,tall*narrowFit):Math.min(tall*.5,wide*.29)*scene.view.scale;
     model.scale.setScalar(base*(1-.45*enter)*(1-apart*(narrow?.4:.46)));
     model.position.set(shift.x*wide,shift.y*tall-enter*tall*.45,0);
     model.rotation.set(scene.view.pitch+tilt,scene.view.yaw+yaw+enter*2.4,0);
@@ -158,9 +159,9 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
       focusPoint.lerp(point,reduced?1:.09);
     }
     if(zoom>.002){
-      const by=mix(1,zoomTo,zoom);
+      const by=follow?mix(1,zoomTo,zoom):1;
       model.scale.multiplyScalar(by);
-      model.position.x-=focusPoint.x*by*zoom*.85;model.position.y-=focusPoint.y*by*zoom*.85;
+      model.position.x-=focusPoint.x*by*zoom*follow;model.position.y-=focusPoint.y*by*zoom*follow;
     }
     model.updateMatrixWorld(true);
   }

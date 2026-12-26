@@ -1,6 +1,7 @@
 // The top of the equipment page: one piece of gear in 3D fills the background, with a line to every part.
 // Uses the scene engine of the project pages. The page is complete without WebGL.
 import {esc,reducedMotion} from "./dive-part.js";
+import {startBubbles} from "./bubbles.js";
 import {GEAR_SCENES,gearScene} from "./gear-scenes.js";
 
 const ACCENT="#ffb35c",GROUND="#06202c";
@@ -32,12 +33,13 @@ export function gearStageHTML(id){
 /** onJump gets the id of a drawing further down the page. Returns a function that stops everything. */
 export function mountGearStage(root,{onJump=()=>{}}={}){
   const section=root.querySelector("[data-dg]"),reduced=reducedMotion();
-  let scene=gearScene(),engine=null,run=0,picked=-1,frame=0,bubbles=[],from="";
+  let scene=gearScene(),engine=null,run=0,picked=-1,stopBubbles=null,from="";
   const one=name=>section.querySelector(`[data-dg-${name}]`);
 
   function apart(value){
     one("apart").value=Math.round(value*100);one("apart-value").textContent=`${Math.round(value*100)} %`;engine?.explode(value);
   }
+  const fill=size=>{for(const name of ["Vinge","Vingesøm"])engine?.swell(name,size)};
   function pick(index){
     picked=index===picked?-1:index;
     const part=scene.parts[picked];
@@ -47,33 +49,15 @@ export function mountGearStage(root,{onJump=()=>{}}={}){
     from=part?.bubbles||"";
     if(!engine)return;
     engine.focus(part?.part||"");
-    const angle=part&&(part.turn??engine.facing(part.part));
+    const facing=part&&!scene.still?engine.facing(part.part):null;
     // Parts at the back are shown a little from the side, so the shape around them can be read.
-    engine.turnTo(angle===undefined||angle===null?null:angle*.85);
+    engine.turnTo(!part?null:scene.still?scene.view.yaw:facing===null?null:facing*.85);
     if(scene.id==="vest"){
       // Start from the opposite, so the change is easy to see.
-      engine.swell("Vinge",part?.swell?(part.swell>1?.85:1.18):1);
-      if(part?.swell)setTimeout(()=>{if(scene.parts[picked]===part)engine?.swell("Vinge",part.swell)},reduced?0:650);
+      fill(part?.swell?(part.swell>1?.85:1.18):1);
+      if(part?.swell)setTimeout(()=>{if(scene.parts[picked]===part)fill(part.swell)},reduced?0:650);
     }
     if(!scene.keep)apart(part?Math.max(.3,scene.apart||0):scene.apart||0);
-  }
-  /** Bubbles rise from the vent that is open. */
-  function drawBubbles(now){
-    frame=requestAnimationFrame(drawBubbles);
-    const canvas=one("bubbles"),width=canvas.clientWidth,height=canvas.clientHeight,context=canvas.getContext("2d");
-    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
-    context.clearRect(0,0,width,height);
-    const at=from&&engine?.anchor(from);
-    if(at&&bubbles.length<46&&Math.random()<.45)bubbles.push({x:at[0],y:at[1],r:2+Math.random()*6,born:now,phase:Math.random()*6});
-    bubbles=bubbles.filter(item=>now-item.born<3200&&item.y>-20);
-    for(const item of bubbles){
-      const age=(now-item.born)/3200;
-      item.y-=1.1+item.r*.16;
-      const x=item.x+Math.sin(age*9+item.phase)*9,r=item.r*(1+age*.8);
-      context.globalAlpha=Math.min(1,(1-age)*1.6)*.8;
-      context.strokeStyle="#d9f4ff";context.lineWidth=1.3;context.beginPath();context.arc(x,item.y,r,0,7);context.stroke();
-      context.fillStyle="#fff";context.beginPath();context.arc(x-r*.35,item.y-r*.35,r*.2,0,7);context.fill();
-    }
   }
   async function load(){
     const mine=++run,status=one("status");
@@ -83,7 +67,7 @@ export function mountGearStage(root,{onJump=()=>{}}={}){
       if(mine!==run)return;
       const body=section.querySelector(".ps-body");
       const created=await createProjectScene(one("canvas"),{model:modelOf(scene),details:"",accent:ACCENT,up:"y",hide:[],view:scene.view,
-        labels:scene.parts.map(item=>({part:item.part,label:item.name}))},{reduced,alwaysLabels:true,keepParts:Boolean(scene.keep),sway:1,
+        labels:scene.parts.map(item=>({part:item.part,label:item.name}))},{reduced,alwaysLabels:true,keepParts:Boolean(scene.keep),sway:.45,
         offset:narrow=>narrow?{x:0,y:0}:{x:.18,y:.02},
         textEdge:()=>matchMedia("(max-width: 760px)").matches?0:body.getBoundingClientRect().right-section.getBoundingClientRect().left+16});
       if(mine!==run){created.dispose();return}
@@ -95,14 +79,14 @@ export function mountGearStage(root,{onJump=()=>{}}={}){
       engine.setCallouts([...holder.querySelectorAll("span")].map((element,i)=>({element,line:lines[i]})));
       if(scene.apart)setTimeout(()=>{if(mine===run&&picked<0)apart(scene.apart)},reduced?0:1500);
       if(picked>=0){const again=picked;picked=-1;pick(again)}
-      if(!reduced&&!frame)frame=requestAnimationFrame(drawBubbles);
+      if(!reduced)stopBubbles=startBubbles(one("bubbles"),()=>from&&engine?.anchor(from));
     }catch(error){
       if(mine!==run)return;
       console.warn("3D scene unavailable",error);
       section.classList.add("no-3d");status.textContent="3D-modellen kan ikke vises i denne nettleseren. Teksten og tegningene virker som før.";
     }
   }
-  function stop(){run++;cancelAnimationFrame(frame);frame=0;engine?.dispose();engine=null;bubbles=[];from=""}
+  function stop(){run++;stopBubbles?.();stopBubbles=null;engine?.dispose();engine=null;from=""}
   function show(id,focus){
     stop();scene=gearScene(id);picked=-1;
     section.classList.remove("has-3d","no-3d");

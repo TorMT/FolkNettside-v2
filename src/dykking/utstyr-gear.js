@@ -6,20 +6,7 @@ import {pressureAt} from "./dive-physics.js";
 import {smbState,courseError,gaugeAfter} from "./utstyr-logic.js";
 
 const art=(box,body,cls="",label="")=>`<svg${cls?` class="${cls}"`:""} viewBox="${box}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true" focusable="false"'}>${body}</svg>`;
-const icon=body=>art("0 0 80 60",body);
 const G='class="dy-utstyr-gear"',L='class="dy-utstyr-line"',K='class="dy-utstyr-key"';
-
-export const LIBRARY=[
-  {to:"vest",name:"Vest",icon:icon(`<path ${G} d="M24 8C12 10 10 26 14 44C18 56 30 56 34 50H46C50 56 62 56 66 44C70 26 68 10 56 8C50 8 50 20 40 20S30 8 24 8Z"/><path ${L} d="M56 14C74 14 72 30 70 36"/><circle ${K} cx="70" cy="40" r="4"/>`)},
-  {to:"reg",name:"Pusteventil",icon:icon(`<circle ${G} cx="44" cy="30" r="21"/><circle ${L} cx="44" cy="30" r="10"/><path ${G} d="M23 22H12V40H24"/><path ${L} d="M44 51C40 60 20 58 6 52"/>`)},
-  {to:"suit",name:"Tørrdrakt",icon:icon(`<circle ${G} cx="40" cy="9" r="7"/><path ${G} d="M30 18H50L62 36L56 40L50 30V42L54 58H44L40 44L36 58H26L30 42V30L24 40L18 36Z"/><circle ${K} cx="40" cy="28" r="4"/>`)},
-  {to:"twin",name:"Flaske og kraner",icon:icon(`<rect ${G} x="17" y="16" width="19" height="42" rx="8"/><rect ${G} x="44" y="16" width="19" height="42" rx="8"/><path ${L} d="M26 16V8H54V16"/><rect ${K} x="35" y="4" width="10" height="9" rx="3"/>`)},
-  {to:"mask",name:"Maske og føtter",icon:icon(`<path ${G} d="M6 10H38C40 22 34 28 28 26L22 20L16 26C8 28 4 22 6 10Z"/><path ${G} d="M44 24C50 18 58 22 60 30L76 52C68 58 54 58 48 54Z"/><path ${L} d="M52 34L60 50"/>`)},
-  {to:"smb",name:"Bøye og spole",icon:icon(`<path ${K} d="M32 20C28 2 52 2 48 20C46 26 34 26 32 20Z"/><path ${L} d="M40 25C36 34 44 38 40 45"/><ellipse ${G} cx="40" cy="51" rx="13" ry="7"/>`)},
-  {to:"torch",name:"Lykt",icon:icon(`<path class="dy-utstyr-beam" d="M46 24L78 8V52L46 36Z"/><path ${G} d="M8 24H30L38 19H46V41H38L30 36H8C4 36 4 24 8 24Z"/>`)},
-  {to:"instruments",name:"Instrumenter",icon:icon(`<circle ${G} cx="24" cy="30" r="18"/><path ${L} d="M24 30L32 22"/><rect ${G} x="50" y="12" width="24" height="36" rx="6"/><path ${L} d="M56 24H68M56 36H64"/>`)},
-  {to:"lead",name:"Bly",icon:icon(`<path ${L} d="M4 30H76"/><rect ${G} x="14" y="20" width="18" height="24" rx="4"/><rect ${G} x="48" y="20" width="18" height="24" rx="4"/><rect ${K} x="36" y="24" width="8" height="12" rx="2"/>`)}
-];
 
 export const steps=(id,list)=>`<ol class="dy-utstyr-steps" data-dy-steps="${id}">${list.map(text=>`<li>${text}</li>`).join("")}</ol>`;
 /** Lights the steps up to `step` (all earlier ones stay lit), or only that one. */

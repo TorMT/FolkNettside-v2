@@ -470,3 +470,7 @@ Branch `feat/korkemater-stempel`: second model `korkemagasin-stempel` under the 
 ## Dykking: fem deler ute — 2026-12-26
 
 Branch `feat/dykking-sider`: `#/dykking/utstyr`, `teknikk`, `planlegg`, `eksamen` and `gass` are open from the front page. `#/dykking/ovelser` is built, but stays closed on the front page until `src/dykking/driller.js` (animated drills, `mountDrills(root)`) is merged. The diver in `src/dykking/teknikk-dykker.js` is shared; do not draw another one. All 116 questions were answered blind by a second model and compared with the key: 114 agreed, and the key was right in the other two. First aid was checked against the 2024 diving injury poster from Haukeland and nhi.no. The kick motions and the trim model are simplified, and an instructor should look at them. Unit and Chrome tested at 320, 390 and 1440 px.
+
+## Dykking i 3D og øvelsene — 2026-12-26
+
+Branch `feat/dykking-3d`: the diving front page has a 3D diver that turns and lights up a part per section, `#/dykking/utstyr` opens with a 3D stage (vest, regulator, twinset, buoy, mask and fins, instruments) with a line to every part, and `#/dykking/ovelser` is open with ten animated drills. `src/projects/scene-engine.js` got options for this (`alwaysLabels`, `keepParts`, `sway`, `follow`, `narrowFit`) and `turnTo`, `swell`, `anchor`, `facing`; project pages do not use them and look the same. Models are our own, made by `scripts/dive-models/`. The drill movements should be looked at by a diving instructor. Unit and Chrome tested at 390 and 1440 px.

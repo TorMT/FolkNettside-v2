@@ -1,10 +1,11 @@
 // The 3D scenes on the equipment page: which model, what each part does, and how to show it.
-// part: the start of a mesh name in the GLB. turn: the angle that shows the part, when facing it is not enough.
+// part: the start of a mesh name in the GLB. The model turns the part towards the reader; still keeps the angle of the view.
+// keep: the other parts stay as they are when one is lit; without it they turn into an x-ray.
 // swell: how full the wing gets. bubbles: the part the gas leaves from. try: the drawing further down the page.
 const view=(yaw,scale=.95,extra={})=>({pitch:.12,yaw,scale,mobileScale:.95,light:.95,...extra});
 
 export const GEAR_SCENES=[
-  {id:"vest",name:"Vest",title:"Vesten",model:"dykking-vest",view:view(-.5),keep:true,to:"valve",toText:"Finn ventilen som ligger høyest",
+  {id:"vest",name:"Vest",title:"Vesten",model:"dykking-vest",view:view(.5,.86,{pitch:.2}),keep:true,to:"valve",toText:"Finn ventilen som ligger høyest",
     lead:"Vesten bærer flasken og holder deg flytende eller nøytral. Trykk på en del og se hva som skjer.",
     parts:[
       {part:"Inflatorknapp",name:"Inflatorknappen",swell:1.22,
@@ -26,7 +27,7 @@ export const GEAR_SCENES=[
       {part:"Vektlommer",name:"Vektlommene",
         text:"Bly som kan slippes med ett drag i håndtaket. Vis makkeren hvordan det virker før dere går i vannet."}
     ]},
-  {id:"pusteventil",name:"Pusteventil",title:"Pusteventilen",model:"dykking-pusteventil",view:view(.6),apart:.55,to:"reg",toText:"Se ventilen åpne og lukke",
+  {id:"pusteventil",name:"Pusteventil",title:"Pusteventilen",model:"dykking-pusteventil",view:view(1.15,.86,{pitch:.15}),apart:.55,to:"reg",toText:"Se ventilen åpne og lukke",
     lead:"To trinn senker trykket fra flasken til det trykket du trenger på dybden.",
     parts:[
       {part:"Førstetrinn",name:"Førstetrinnet",text:"Senker flasketrykket til et mellomtrykk, omtrent 6 til 12 bar over trykket rundt deg."},
@@ -38,7 +39,7 @@ export const GEAR_SCENES=[
       {part:"Utåndingsventil",name:"Utåndingsventilen",text:"En myk flapp som slipper utpusten ut og holder vannet ute."},
       {part:"Manometer",name:"Manometeret",text:"Viser trykket i flasken. Les av ofte, og si fra til makkeren når du når snutrykket."}
     ]},
-  {id:"dobbeltsett",name:"Dobbeltsett",title:"Dobbeltsettet",model:"dykking-dobbeltsett",view:view(.35),to:"twin",toText:"Steng kraner og prøv en lekkasje",
+  {id:"dobbeltsett",name:"Dobbeltsett",title:"Dobbeltsettet",model:"dykking-dobbeltsett",view:view(3.45,.8,{pitch:.25}),keep:true,to:"twin",toText:"Steng kraner og prøv en lekkasje",
     lead:"To flasker med felles gass og en kran som kan skille dem. Krever egen opplæring.",
     parts:[
       {part:"Isolator",name:"Isolatoren",text:"Er åpen under dykket, så begge flaskene tømmes likt. Stenges den, mister du bare gassen på den siden som lekker."},
@@ -47,7 +48,7 @@ export const GEAR_SCENES=[
       {part:"Manifold",name:"Manifolden",text:"Røret som binder flaskene sammen. Trykket blir likt i begge så lenge isolatoren er åpen."},
       {part:"Flaskebånd",name:"Flaskebåndene",text:"Holder flaskene parallelle, så manifolden ikke blir utsatt for vridning."}
     ]},
-  {id:"boye",name:"Bøye",title:"Bøye og spole",model:"dykking-boye",view:view(.4),keep:true,to:"smb",toText:"Skyt opp bøya",
+  {id:"boye",name:"Bøye",title:"Bøye og spole",model:"dykking-boye",view:view(.6,.84,{pitch:.2}),keep:true,to:"smb",toText:"Skyt opp bøya",
     lead:"Overflatebøyen (SMB) viser båter hvor du er, og gir deg en snor å holde dybden etter.",
     parts:[
       {part:"Bøye",name:"Bøya",text:"Sendes opp fra dybden med litt luft i. Lufta utvider seg på vei opp, så du trenger ikke fylle den helt."},
@@ -56,7 +57,7 @@ export const GEAR_SCENES=[
       {part:"Spole",name:"Spolen",text:"Skal løpe fritt når bøya går opp. Hold i spolen, aldri i snora, og fest den ikke i deg selv mens den løper."},
       {part:"Dobbeltkrok",name:"Dobbeltkroken",text:"Låser snora på spolen når bøya er oppe."}
     ]},
-  {id:"maske",name:"Maske og finner",title:"Maske og finner",model:"dykking-maske-finner",view:view(.35),to:"mask",toText:"Tøm masken",
+  {id:"maske",name:"Maske og finner",title:"Maske og finner",model:"dykking-maske-finner",view:view(.25,.86,{pitch:.1}),keep:true,still:true,to:"mask",toText:"Tøm masken",
     lead:"Masken gir luft foran øynene. Finnene gjør beina til motor.",
     parts:[
       {part:"Glass",name:"Glasset",text:"Herdet glass. En ny maske må renses for silikonfilm før første dykk, ellers dugger den."},
@@ -64,11 +65,13 @@ export const GEAR_SCENES=[
       {part:"Finneblad",name:"Finnebladet",text:"Bøyer seg i sparket og skyver vannet bakover."},
       {part:"Fjærstropp",name:"Fjærstroppen",text:"Holder hælen på plass, og er lett å ta av med hansker."}
     ]},
-  {id:"instrumenter",name:"Instrumenter",title:"Computer, kompass og lykt",model:"dykking-instrumenter",view:view(.3),to:"instruments",toText:"Dra i dybden og les av",
+  {id:"instrumenter",name:"Instrumenter",title:"Computer, kompass og lykt",model:"dykking-instrumenter",view:view(.3,1,{pitch:.2}),keep:true,still:true,to:"instruments",toText:"Dra i dybden og les av",
     lead:"Instrumentene viser hvor dypt, hvor lenge og hvilken vei. Lykta gir farger og signaler.",
     parts:[
       {part:"Computer",name:"Computeren",text:"Måler dybde og tid, og regner ut hvor lenge du kan bli. Hver dykker har sin egen, og dere følger den strengeste."},
       {part:"Kompassrose",name:"Kompassrosen",text:"Dreies til kursen du skal holde. Hold kompasset vannrett og unna magneter og metall."},
+      {part:"Nål",name:"Kompassnåla",text:"Peker mot magnetisk nord. Hold kroppen på linje med kompasset, og sikt mot noe foran deg."},
+      {part:"Bryter",name:"Bryteren",text:"Skal kunne brukes med tykke hansker. Slå på lykta før du går ned, og ha en i reserve når det er mørkt."},
       {part:"Lyktehode",name:"Lyktehodet",text:"Smal stråle når langt og egner seg til signaler. Bred stråle lyser opp det nære."}
     ]}
 ];

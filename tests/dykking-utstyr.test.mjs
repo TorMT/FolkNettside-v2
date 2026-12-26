@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {airPlace,valveWorks,twinset,smbState,courseError,gaugeAfter,VALVES,LEAKS} from "../src/dykking/utstyr-logic.js";
 import {VEST_PARTS,VEST_BOX,VALVE_TEXT,AIR_TEXT,vestPoint} from "../src/dykking/utstyr-data.js";
-import {LIBRARY} from "../src/dykking/utstyr-gear.js";
+import {readFileSync,existsSync} from "node:fs";
+import {DIVE_SECTIONS} from "../src/dykking/dykking-sections.js";
+import {GEAR_SCENES} from "../src/dykking/gear-scenes.js";
 import {pageHTML} from "../src/dykking/utstyr.js";
 
 test("every vest point is complete, drawn and apart from the others in both vest types",()=>{
@@ -48,13 +50,25 @@ test("the twin set in every combination of valves and leaks",()=>{
   assert.deepEqual(twinset({left:true,iso:true,right:false},"post-right").gas,{left:true,right:false});
 });
 
-test("every library entry leads to a part of the page",()=>{
+/** The mesh names in a GLB, as the scene engine reads them. */
+function partNames(file){
+  const data=readFileSync(new URL(`../assets/models/${file}.glb`,import.meta.url)),gltf=JSON.parse(data.subarray(20,20+data.readUInt32LE(12)).toString());
+  return gltf.nodes.filter(node=>node.mesh!==undefined).map(node=>node.extras?.body||node.name);
+}
+test("every 3D scene has its model, its picture and its parts, and leads to a drawing",()=>{
   const html=pageHTML();
-  assert.equal(LIBRARY.length,9);
-  for(const item of LIBRARY){
-    assert.match(html,new RegExp(`id="dy-utstyr-${item.to}"`));
-    assert.match(html,new RegExp(`data-dy-jump="${item.to}"`));
+  for(const scene of GEAR_SCENES){
+    const names=partNames(scene.model);
+    assert.ok(existsSync(new URL(`../assets/scenes/${scene.model}.webp`,import.meta.url)),scene.model);
+    assert.match(html,new RegExp(`data-dg-gear="${scene.id}"`));
+    assert.match(html,new RegExp(`id="dy-utstyr-${scene.to}"`),scene.to);
+    for(const part of scene.parts)for(const name of [part.part,part.bubbles].filter(Boolean))
+      assert.ok(names.some(item=>item.startsWith(name)),`${scene.id}: ${name}`);
   }
+});
+test("the diver on the front page has the parts that light up",()=>{
+  const names=partNames("dykking-dykker");
+  for(const item of DIVE_SECTIONS)if(item.show)assert.ok(names.includes(item.show),item.show);
 });
 
 test("buoy, compass and gauge follow the rules they show",()=>{
