@@ -23,7 +23,12 @@ off. `folk_course_labels` is empty. The public Google client ID from V1 is now i
 course admin; `https://tormt.github.io` is an authorized origin on the Google client, the consent
 screen is in production, and Google shows the account chooser for this site. Public sign-up stays
 on by the owner's choice; new accounts get no editing rights. Left: open the invitation and choose
-a password, then one real FolkNet sign-in and one real Google sign-in. The steps below are kept
+a password, then one real FolkNet sign-in and one real Google sign-in. Later the same day the
+owner signed in with Google (Drive) with a real account. Google is now also a sign-in method for
+FolkNet: Supabase has the Google provider on with V1's public client ID, no client secret, and
+nonce checks on. `src/platform/google-identity.js` shows Google's button and
+`folkSignInWithGoogle` sends the ID token; the account with the same email keeps its rights.
+The steps below are kept
 for reference.
 
 **Owner steps, in order:**

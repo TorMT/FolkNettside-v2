@@ -1,0 +1,44 @@
+/* Technique page: the drawings and their controls. The diver paints itself (teknikk-dykker.js). */
+.dy-teknikk-lab{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px 36px;align-items:start;margin:14px 0 24px}
+.dy-teknikk-stick{position:sticky;top:64px}
+.dy-teknikk-scene{display:block;width:100%;height:auto;border-radius:14px;background:rgb(3 24 36/.3);overflow:hidden}
+.dy-teknikk-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.dy-teknikk-row[hidden]{display:none}
+.dy-teknikk-state{margin:10px 0 0;font-size:21px;font-weight:700}
+.dy-teknikk-phase{min-height:4.7em}
+.dy-page p.dy-teknikk-small{color:#d5e8f0;font-size:15px}
+.dy-teknikk-swing div{display:grid;grid-template-columns:8.5em minmax(0,22em) auto;gap:12px;align-items:center;margin:6px 0;font-variant-numeric:tabular-nums}
+.dy-teknikk-swing i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,#ffb35c var(--w),rgb(255 255 255/.14) 0)}
+.dy-teknikk-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0 0}
+.dy-teknikk-key span::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;border:2px solid #fff;border-radius:50%;vertical-align:-2px}
+.dy-teknikk-key .is-b::before{background:#ffb35c}.dy-teknikk-key .is-g::before{background:#062230}
+.dy-teknikk-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 36px}
+.dy-teknikk-cards h3{margin-top:14px}.dy-teknikk-cards ul{margin:0;padding-left:20px}.dy-teknikk-cards li{margin:5px 0}
+
+/* Around the diver */
+.dy-teknikk-water,.dy-teknikk-net,.dy-teknikk-scale,.dy-teknikk-level,.dy-teknikk-rope,.dy-teknikk-rail,.dy-teknikk-arrow,.dy-teknikk-push,.dy-teknikk-plumb{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dy-teknikk-water{stroke:rgb(150 215 240/.35);stroke-width:3}
+.dy-teknikk-scale{stroke:rgb(255 255 255/.55);stroke-width:2}
+.dy-teknikk-num{fill:#d5e8f0;font-size:24px;text-anchor:end}
+.dy-teknikk-here{fill:#fff}
+.dy-teknikk-arrow{stroke:#fff;stroke-width:6}
+.dy-teknikk-push{stroke:#8fdcf5;stroke-width:4}
+.dy-teknikk-floor{fill:#5b6f6c;stroke:#a9bcb4;stroke-width:2}
+.dy-teknikk-silt{fill:#a9bcb4}
+.dy-teknikk-level{stroke:rgb(255 255 255/.3);stroke-width:2;stroke-dasharray:4 10}
+.dy-teknikk-plumb{stroke:#fff;stroke-width:3}
+.dy-teknikk-g circle{fill:#062230;stroke:#fff;stroke-width:3}.dy-teknikk-g path{stroke:#fff;stroke-width:2}
+.dy-teknikk-b circle{fill:#ffb35c;stroke:#fff;stroke-width:3}.dy-teknikk-b path{fill:none;stroke:#23150a;stroke-width:2.5}
+.dy-teknikk-rope{stroke:#d5e8f0;stroke-width:3}
+.dy-teknikk-bubble{fill:none;stroke:#d5e8f0;stroke-width:2}
+.dy-teknikk-buoy{fill:#ffb35c;stroke:#fff;stroke-width:2}
+.dy-teknikk-dark{fill:#020f18}.dy-teknikk-beam{fill:rgb(255 244 200/.28)}.dy-teknikk-lamp{fill:#fff4c8;stroke:#fff;stroke-width:2}
+.dy-teknikk-wreck{fill:#21485a;stroke:#9fbccb;stroke-width:2;stroke-linejoin:round}.dy-teknikk-rail{stroke:#9fbccb;stroke-width:4}
+.dy-teknikk-hole{fill:#082333;stroke:#9fbccb;stroke-width:3}.dy-teknikk-net{stroke:rgb(213 232 240/.55);stroke-width:2}
+
+@media(max-width:760px){
+  .dy-teknikk-lab,.dy-teknikk-cards{grid-template-columns:minmax(0,1fr)}
+  .dy-teknikk-stick{position:static}
+  .dy-teknikk-swing div{grid-template-columns:7.6em minmax(0,1fr) auto;gap:8px}
+  .dy-teknikk-num{font-size:30px}
+}
+.dy-teknikk-lab label[hidden]{display:none}

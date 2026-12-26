@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
- initializeFolkAccount,getFolkAccountSnapshot,folkSignIn,folkSignOut,getFolkAccessToken,
+ initializeFolkAccount,folkSignInWithGoogle,getFolkAccountSnapshot,folkSignIn,folkSignOut,getFolkAccessToken,
  parseFolkAuthCallback,consumeFolkAuthCallback,folkRequestPasswordReset,folkUpdatePassword,
  resetFolkAccountForTests
 } from "../src/platform/folkside-auth.js";
@@ -141,4 +141,19 @@ test("fetch is called the way browsers require, never as an object method",()=>r
    return Promise.resolve(reply([]));
  }});
  assert.deepEqual(rows,[]);
+}));
+test("Google sign-in sends Google's proof and the original one-time code",()=>run(async({device})=>{
+ let sent;
+ await start(async(url,options)=>{sent={url,body:JSON.parse(options.body)};return reply(session)});
+ await assert.rejects(folkSignInWithGoogle({credential:"not-a-token",nonce:"n"}),/no usable/);
+ await assert.rejects(folkSignInWithGoogle({credential:"a.b.c"}),/no usable/);
+ const state=await folkSignInWithGoogle({credential:"a.b.c",nonce:"raw-code",remember:true});
+ assert.equal(state.user.id,user.id);
+ assert.match(sent.url,/token\?grant_type=id_token$/);
+ assert.deepEqual(sent.body,{provider:"google",id_token:"a.b.c",nonce:"raw-code"});
+ assert.equal(device.map.size,1);
+ const {createNoncePair}=await import("../src/platform/google-identity.js");
+ const {createHash}=await import("node:crypto");
+ const pair=await createNoncePair();
+ assert.equal(pair.hashed,createHash("sha256").update(pair.nonce).digest("hex"));
 }));

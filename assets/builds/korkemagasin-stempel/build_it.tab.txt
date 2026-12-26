@@ -1,0 +1,2418 @@
+{
+ "title": "Build it",
+ "about": "Kjøp, kapp og sett sammen korkemateren",
+ "show": "build",
+ "format": "4.159",
+ "buy": [
+  {
+   "name": "Aluminiumsprofil 40×40, spor 8, 3 m",
+   "size": [
+    "3 m",
+    "40 mm",
+    "40 mm"
+   ],
+   "color": "#cfd3d6",
+   "holdable": [
+    "0 mm",
+    "0 mm"
+   ],
+   "pieces": [
+    "profile.part",
+    "base_profile.part",
+    "rail_profile.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Merk opp 40×40-profilen",
+     "note": "Mål hver bit fra en rettskåret ende.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "Kapp 40×40-profilen",
+    "note": "Kapp vinkelrett. Fil bort grader i endene.\nMerk hver bit med lengden, for flere er nesten like.",
+    "do": {
+     "tool": "hacksaw",
+     "in": "vise"
+    }
+   }
+  },
+  {
+   "name": "Aluminiumsvinkel 10×10×1, 2 m",
+   "size": [
+    "2 m",
+    "10 mm",
+    "10 mm"
+   ],
+   "color": "#dfe2e4",
+   "holdable": [
+    "0 mm",
+    "0 mm"
+   ],
+   "pieces": [
+    "wall.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Merk opp 10×10-vinklene",
+     "note": "Mål hver bit fra en rettskåret ende.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "Kapp 10×10-vinklene",
+    "note": "Bruk fint blad.\nFil endene helt glatte, for korkene skal gli forbi.",
+    "do": {
+     "tool": "hacksaw",
+     "in": "vise"
+    }
+   },
+   "spare": 1
+  },
+  {
+   "name": "Aluminiumsvinkel 50×50×3, 2 m",
+   "size": [
+    "2 m",
+    "50 mm",
+    "50 mm"
+   ],
+   "color": "#d9dcde",
+   "holdable": [
+    "0 mm",
+    "0 mm"
+   ],
+   "pieces": [
+    "hopper_rim.part",
+    "plain_rim.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Merk opp 50×50-vinklene",
+     "note": "Mål hver bit fra en rettskåret ende.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "Kapp 50×50-vinklene",
+    "note": "Kapp vinkelrett og fil av grader.",
+    "do": {
+     "tool": "hacksaw",
+     "in": "vise"
+    }
+   }
+  },
+  {
+   "name": "Aluminiumsvinkel 30×30×3, 2 m",
+   "size": [
+    "2 m",
+    "30 mm",
+    "30 mm"
+   ],
+   "color": "#d9dcde",
+   "holdable": [
+    "0 mm",
+    "0 mm"
+   ],
+   "pieces": [
+    "sensor_bar.part",
+    "gate_bracket.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Merk opp 30×30-vinkelen",
+     "note": "Mål hver bit fra en rettskåret ende.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "Kapp 30×30-vinkelen",
+    "note": "Kapp vinkelrett og fil av grader.",
+    "do": {
+     "tool": "hacksaw",
+     "in": "vise"
+    }
+   }
+  },
+  {
+   "name": "Aluminiumsvinkel 25×25×3, 1 m",
+   "size": [
+    "1 m",
+    "25 mm",
+    "25 mm"
+   ],
+   "color": "#d9dcde",
+   "holdable": [
+    "0 mm",
+    "0 mm"
+   ],
+   "pieces": [
+    "top_strip.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Merk opp vernelisten",
+     "note": "Mål fra en rettskåret ende.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "Kapp vernelisten",
+    "note": "Kapp vinkelrett og fil av grader.",
+    "do": {
+     "tool": "hacksaw",
+     "in": "vise"
+    }
+   }
+  },
+  {
+   "name": "Flatt aluminium 40×15, 1 m",
+   "size": [
+    "1 m",
+    "40 mm",
+    "15 mm"
+   ],
+   "color": "#cfd3d6",
+   "holdable": [
+    "0 mm",
+    "0 mm"
+   ],
+   "pieces": [
+    "lift_bar.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Merk opp løftebjelken",
+     "note": "Mål hver bit fra en rettskåret ende.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "Kapp løftebjelken",
+    "note": "Kapp vinkelrett og fil av grader.",
+    "do": {
+     "tool": "hacksaw",
+     "in": "vise"
+    }
+   }
+  },
+  {
+   "name": "Rustfritt flattstål 30×3, 1 m",
+   "size": [
+    "1 m",
+    "30 mm",
+    "3 mm"
+   ],
+   "color": "#b4b9bd",
+   "holdable": [
+    "0 mm",
+    "0 mm"
+   ],
+   "pieces": [
+    "gate.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Merk opp sorteringslisten",
+     "note": "Mål hver bit fra en rettskåret ende.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "Kapp sorteringslisten",
+    "note": "Kapp vinkelrett. Fil av grader.",
+    "do": {
+     "tool": "hacksaw",
+     "in": "vise"
+    }
+   }
+  },
+  {
+   "name": "Rustfritt flattstål 40×10, 0,5 m",
+   "size": [
+    "500 mm",
+    "40 mm",
+    "10 mm"
+   ],
+   "color": "#aab0b5",
+   "holdable": [
+    "0 mm",
+    "0 mm"
+   ],
+   "pieces": [
+    "clamp_strip.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Merk opp klemmestripene",
+     "note": "Mål hver bit fra en rettskåret ende.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "Kapp klemmestripene",
+    "note": "Kapp to like. Fil av skarpe hjørner.",
+    "do": {
+     "tool": "hacksaw",
+     "in": "vise"
+    }
+   }
+  },
+  {
+   "name": "Aluminiumsvinkel 100×100×10, 0,3 m",
+   "size": [
+    "300 mm",
+    "100 mm",
+    "100 mm"
+   ],
+   "color": "#c4c9cd",
+   "holdable": [
+    "0 mm",
+    "0 mm"
+   ],
+   "pieces": [
+    "bracket.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Merk opp den tykke vinkelen",
+     "note": "Mål hver bit fra en rettskåret ende.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "Kapp den tykke vinkelen",
+    "note": "Spenn den godt fast. Kapp 200 mm og fil av grader.",
+    "do": {
+     "tool": "hacksaw",
+     "in": "vise"
+    }
+   }
+  },
+  {
+   "name": "Aluminiumsplate 3 mm, 1000×1000",
+   "size": [
+    "1000 mm",
+    "1000 mm",
+    "3 mm"
+   ],
+   "color": "#e3e6e8",
+   "holdable": [
+    "0 mm",
+    "0 mm"
+   ],
+   "pieces": [
+    {
+     "part": "tray_sheet.part",
+     "size": [
+      "925 mm",
+      "682 mm"
+     ],
+     "count": 1
+    }
+   ],
+   "step": {
+    "mark": {
+     "title": "Merk opp baneplaten",
+     "note": "Mål hver bit fra en rettskåret ende.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "Kapp baneplaten",
+    "note": "Bruk metallblad og en rett list som anlegg. Støtt begge sider av kuttet.\nVernebriller og hørselvern.",
+    "do": {
+     "tool": "jigsaw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "Klar polykarbonatplate 3 mm, 1000×500",
+   "size": [
+    "1000 mm",
+    "500 mm",
+    "3 mm"
+   ],
+   "color": "#bfe3f2",
+   "holdable": [
+    "0 mm",
+    "0 mm"
+   ],
+   "pieces": [
+    "lid.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Merk opp lokket",
+     "note": "Mål hver bit fra en rettskåret ende.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "Kapp lokket",
+    "note": "La beskyttelsesfilmen sitte på. Bruk fint blad og lav fart.",
+    "do": {
+     "tool": "jigsaw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "Klar polykarbonatplate 4 mm, 1000×600",
+   "size": [
+    "1000 mm",
+    "600 mm",
+    "4 mm"
+   ],
+   "color": "#bfe3f2",
+   "holdable": [
+    "0 mm",
+    "0 mm"
+   ],
+   "pieces": [
+    {
+     "part": "rear_panel.part",
+     "size": [
+      "945 mm",
+      "438 mm"
+     ],
+     "count": 1
+    },
+    {
+     "part": "side_panel.part",
+     "size": [
+      "404 mm",
+      "478 mm"
+     ],
+     "count": 2
+    },
+    "side_top.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Merk opp vernepanelene",
+     "note": "Mål hver bit fra en rettskåret ende.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "Kapp vernepanelene",
+    "note": "La beskyttelsesfilmen sitte på. Bruk fint blad og lav fart.",
+    "do": {
+     "tool": "jigsaw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "Blindnagler aluminium 3,2×8",
+   "count": 100,
+   "note": "Til banevegger og traktvegger"
+  },
+  {
+   "name": "Settskruer M4×12 rustfri med låsemutter",
+   "count": 20,
+   "note": "Stopper den første korken i hver bane"
+  },
+  {
+   "name": "Senkeskruer M4×16 rustfri med låsemutter",
+   "count": 20,
+   "note": "Til skuffekantene"
+  },
+  {
+   "name": "Skruer M4×25 med låsemutter og 10 mm hylse",
+   "count": 9,
+   "note": "Til lokket"
+  },
+  {
+   "name": "Senkeskruer M5×12 rustfri",
+   "count": 12,
+   "note": "Baneplaten til tverrbjelkene"
+  },
+  {
+   "name": "Skruer M6×16 med skive",
+   "count": 45,
+   "note": "Avstandsstykker, vern, vibrator og løftebjelke"
+  },
+  {
+   "name": "Skruer M8×16 til vinkelbeslag",
+   "count": 28
+  },
+  {
+   "name": "Skruer M8×55 med skive",
+   "count": 4,
+   "note": "Skrå skinner til stolpene, i spormutter"
+  },
+  {
+   "name": "Sporkuler for spor 8: 15 stk. M5, 45 stk. M6, 28 stk. M8",
+   "count": 1,
+   "note": "Heter ofte T-spormutter"
+  },
+  {
+   "name": "Skruer til sylindrene",
+   "count": 1,
+   "note": "Størrelse og hullavstand fra målbladet til MGPM25 og MGPM32"
+  },
+  {
+   "name": "Sylindersensorer for MGP, 24 V PNP",
+   "count": 6,
+   "note": "Én i hver ende av hver sylinder"
+  },
+  {
+   "name": "Trykkregulator 0–4 bar med låsbart ratt",
+   "count": 2,
+   "note": "Én for sylindrene, én for vibratoren"
+  },
+  {
+   "name": "Myk start- og avluftingsventil 24 V",
+   "count": 1,
+   "note": "Faller strømmen, nødstoppen er ute eller døren er åpen, skal den stenge og tømme luften med en gang"
+  },
+  {
+   "name": "Strupetilbakeslagsventiler til sylindrene",
+   "count": 6
+  },
+  {
+   "name": "Stengbar tilbakeslagsventil med manuell avlufting, til løftesylindrene",
+   "count": 2,
+   "note": "Skal holde bjelken oppe hvis luften faller bort. Slipp ut trykket for hånd før noen rekker inn"
+  },
+  {
+   "name": "Luftslange, innstikkskoblinger og lyddempere",
+   "count": 1
+  },
+  {
+   "name": "Skruelås, middels",
+   "count": 1
+  },
+  {
+   "name": "Skruer M4×12 med låsemutter til sorteringslisten",
+   "count": 9,
+   "note": "Tre vinkler, og avlangt hull så høyden kan stilles"
+  },
+  {
+   "name": "Sikkerhetsrelé med to kanaler",
+   "count": 1,
+   "note": "Skal sperre luften til korkestemplene når bæreren ikke er hjemme"
+  },
+  {
+   "name": "Resetknapp med blått lys",
+   "count": 1,
+   "note": "Bæreren skal bare gå hjem når noen trykker her etter en stopp"
+  }
+ ],
+ "tools": [
+  "Baufil med fint blad",
+  "Skrustikke",
+  "Stikksag med metallblad",
+  "Drill og helst søylebor",
+  "Metallbor 3–10,5 mm og forsenker",
+  "28 mm hullsag",
+  "Gjengetapper M4 og M6",
+  "Vinkelsliper med tynn skive",
+  "Filer",
+  "Naglepistol",
+  "Unbrakonøkler og skiftenøkler",
+  "Vinkel, vater og målebånd",
+  "Vernebriller, hørselvern og hansker"
+ ],
+ "inputs": [
+  "main.pitch = 95 mm",
+  "main.mouth_z = 300 mm",
+  "main.fall = 15 deg"
+ ],
+ "before": [
+  {
+   "title": "Ikke bygg denne ennå",
+   "note": "Utkastet har kjente farer som ikke er løst:\nHender kan nå bevegelige deler fra endene. Løftet kan holde trykket etter nødstopp. Materen kan kjøre inn i flasker som står igjen.\nEn fagperson på maskinsikkerhet må godkjenne en endret løsning først."
+  },
+  {
+   "title": "Test at korkene sklir",
+   "note": "Legg en aluminiumsplate med 15° fall og en bit UHMW-glidetape. Slipp ti korker med åpningen ned.\n15° glir bare når friksjonstallet er under ca. 0,27. Stopper korkene på ren tape, vent med å bygge."
+  },
+  {
+   "title": "Test magneten i stempelet",
+   "note": "Slå av maskinen og steng luften. Løft en kork opp i et stempel med en 25 mm gummibuffer.\nMagneten skal ta korken og holde den når du trekker bufferen ned. Prøv alle ti."
+  },
+  {
+   "title": "Mål maskinen",
+   "note": "Mål avstanden mellom stemplene, høyden fra bordet til flasketoppen og til stempelet, bordkanten bak og bjelken over.\nTallene i modellen er lest av et bilde. Rett dem før du kapper noe."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "tray_sheet.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Merk de ti sporene",
+     "note": "Midten av sporene skal ha nøyaktig samme avstand som stemplene.\nMål fra midten av platen og utover, så feilen ikke vokser.",
+     "do": {
+      "tool": "scriber",
+      "along": [
+       [
+        [
+         "-427.5 mm",
+         "-18 mm",
+         "0 mm"
+        ],
+        [
+         "-427.5 mm",
+         "3 mm",
+         "0 mm"
+        ]
+       ],
+       [
+        [
+         "-332.5 mm",
+         "-18 mm",
+         "0 mm"
+        ],
+        [
+         "-332.5 mm",
+         "3 mm",
+         "0 mm"
+        ]
+       ],
+       [
+        [
+         "-237.5 mm",
+         "-18 mm",
+         "0 mm"
+        ],
+        [
+         "-237.5 mm",
+         "3 mm",
+         "0 mm"
+        ]
+       ],
+       [
+        [
+         "-142.5 mm",
+         "-18 mm",
+         "0 mm"
+        ],
+        [
+         "-142.5 mm",
+         "3 mm",
+         "0 mm"
+        ]
+       ],
+       [
+        [
+         "-47.5 mm",
+         "-18 mm",
+         "0 mm"
+        ],
+        [
+         "-47.5 mm",
+         "3 mm",
+         "0 mm"
+        ]
+       ],
+       [
+        [
+         "47.5 mm",
+         "-18 mm",
+         "0 mm"
+        ],
+        [
+         "47.5 mm",
+         "3 mm",
+         "0 mm"
+        ]
+       ],
+       [
+        [
+         "142.5 mm",
+         "-18 mm",
+         "0 mm"
+        ],
+        [
+         "142.5 mm",
+         "3 mm",
+         "0 mm"
+        ]
+       ],
+       [
+        [
+         "237.5 mm",
+         "-18 mm",
+         "0 mm"
+        ],
+        [
+         "237.5 mm",
+         "3 mm",
+         "0 mm"
+        ]
+       ],
+       [
+        [
+         "332.5 mm",
+         "-18 mm",
+         "0 mm"
+        ],
+        [
+         "332.5 mm",
+         "3 mm",
+         "0 mm"
+        ]
+       ],
+       [
+        [
+         "427.5 mm",
+         "-18 mm",
+         "0 mm"
+        ],
+        [
+         "427.5 mm",
+         "3 mm",
+         "0 mm"
+        ]
+       ]
+      ],
+      "d": "28 mm"
+     }
+    },
+    {
+     "title": "Bor enden av hvert spor",
+     "note": "Bruk 28 mm hullsag. Sentrum skal ligge 21 mm inn fra forkanten.\nSpenn platen fast mot et trestykke.",
+     "do": {
+      "tool": "hole_saw",
+      "at": [
+       [
+        "-427.5 mm",
+        "3 mm",
+        "0 mm"
+       ],
+       [
+        "-332.5 mm",
+        "3 mm",
+        "0 mm"
+       ],
+       [
+        "-237.5 mm",
+        "3 mm",
+        "0 mm"
+       ],
+       [
+        "-142.5 mm",
+        "3 mm",
+        "0 mm"
+       ],
+       [
+        "-47.5 mm",
+        "3 mm",
+        "0 mm"
+       ],
+       [
+        "47.5 mm",
+        "3 mm",
+        "0 mm"
+       ],
+       [
+        "142.5 mm",
+        "3 mm",
+        "0 mm"
+       ],
+       [
+        "237.5 mm",
+        "3 mm",
+        "0 mm"
+       ],
+       [
+        "332.5 mm",
+        "3 mm",
+        "0 mm"
+       ],
+       [
+        "427.5 mm",
+        "3 mm",
+        "0 mm"
+       ]
+      ],
+      "d": "28 mm",
+      "in": "clamps"
+     }
+    },
+    {
+     "title": "Sag sporene ut og fil dem",
+     "note": "Sag to rette kutt fra forkanten inn til hvert hull.\nFil kantene helt glatte, særlig oversiden.",
+     "do": [
+      {
+       "tool": "jigsaw",
+       "along": [
+        [
+         [
+          "-441.5 mm",
+          "-18 mm",
+          "0 mm"
+         ],
+         [
+          "-441.5 mm",
+          "3 mm",
+          "0 mm"
+         ]
+        ],
+        [
+         [
+          "-413.5 mm",
+          "-18 mm",
+          "0 mm"
+         ],
+         [
+          "-413.5 mm",
+          "3 mm",
+          "0 mm"
+         ]
+        ],
+        [
+         [
+          "-346.5 mm",
+          "-18 mm",
+          "0 mm"
+         ],
+         [
+          "-346.5 mm",
+          "3 mm",
+          "0 mm"
+         ]
+        ],
+        [
+         [
+          "-318.5 mm",
+          "-18 mm",
+          "0 mm"
+         ],
+         [
+          "-318.5 mm",
+          "3 mm",
+          "0 mm"
+         ]
+        ],
+        [
+         [
+          "-251.5 mm",
+          "-18 mm",
+          "0 mm"
+         ],
+         [
+          "-251.5 mm",
+          "3 mm",
+          "0 mm"
+         ]
+        ],
+        [
+         [
+          "-223.5 mm",
+          "-18 mm",
+          "0 mm"
+         ],
+         [
+          "-223.5 mm",
+          "3 mm",
+          "0 mm"
+         ]
+        ],
+        [
+         [
+          "-156.5 mm",
+          "-18 mm",
+          "0 mm"
+         ],
+         [
+          "-156.5 mm",
+          "3 mm",
+          "0 mm"
+         ]
+        ],
+        [
+         [
+          "-128.5 mm",
+          "-18 mm",
+          "0 mm"
+         ],
+         [
+          "-128.5 mm",
+          "3 mm",
+          "0 mm"
+         ]
+        ],
+        [
+         [
+          "-61.5 mm",
+          "-18 mm",
+          "0 mm"
+         ],
+         [
+          "-61.5 mm",
+          "3 mm",
+          "0 mm"
+         ]
+        ],
+        [
+         [
+          "-33.5 mm",
+          "-18 mm",
+          "0 mm"
+         ],
+         [
+          "-33.5 mm",
+          "3 mm",
+          "0 mm"
+         ]
+        ],
+        [
+         [
+          "33.5 mm",
+          "-18 mm",
+          "0 mm"
+         ],
+         [
+          "33.5 mm",
+          "3 mm",
+          "0 mm"
+         ]
+        ],
+        [
+         [
+          "61.5 mm",
+          "-18 mm",
+          "0 mm"
+         ],
+         [
+          "61.5 mm",
+          "3 mm",
+          "0 mm"
+         ]
+        ],
+        [
+         [
+          "128.5 mm",
+          "-18 mm",
+          "0 mm"
+         ],
+         [
+          "128.5 mm",
+          "3 mm",
+          "0 mm"
+         ]
+        ],
+        [
+         [
+          "156.5 mm",
+          "-18 mm",
+          "0 mm"
+         ],
+         [
+          "156.5 mm",
+          "3 mm",
+          "0 mm"
+         ]
+        ],
+        [
+         [
+          "223.5 mm",
+          "-18 mm",
+          "0 mm"
+         ],
+         [
+          "223.5 mm",
+          "3 mm",
+          "0 mm"
+         ]
+        ],
+        [
+         [
+          "251.5 mm",
+          "-18 mm",
+          "0 mm"
+         ],
+         [
+          "251.5 mm",
+          "3 mm",
+          "0 mm"
+         ]
+        ],
+        [
+         [
+          "318.5 mm",
+          "-18 mm",
+          "0 mm"
+         ],
+         [
+          "318.5 mm",
+          "3 mm",
+          "0 mm"
+         ]
+        ],
+        [
+         [
+          "346.5 mm",
+          "-18 mm",
+          "0 mm"
+         ],
+         [
+          "346.5 mm",
+          "3 mm",
+          "0 mm"
+         ]
+        ],
+        [
+         [
+          "413.5 mm",
+          "-18 mm",
+          "0 mm"
+         ],
+         [
+          "413.5 mm",
+          "3 mm",
+          "0 mm"
+         ]
+        ],
+        [
+         [
+          "441.5 mm",
+          "-18 mm",
+          "0 mm"
+         ],
+         [
+          "441.5 mm",
+          "3 mm",
+          "0 mm"
+         ]
+        ]
+       ],
+       "up": "+z",
+       "in": "clamps"
+      },
+      {
+       "tool": "file",
+       "on": "sheet.side(round_ends[0].rim) + sheet.side(round_ends[1].rim) + sheet.side(round_ends[2].rim) + sheet.side(round_ends[3].rim) + sheet.side(round_ends[4].rim) + sheet.side(round_ends[5].rim) + sheet.side(round_ends[6].rim) + sheet.side(round_ends[7].rim) + sheet.side(round_ends[8].rim) + sheet.side(round_ends[9].rim)",
+       "in": "clamps"
+      }
+     ]
+    },
+    {
+     "title": "Bor og gjeng for stoppskruene",
+     "note": "To M4 foran hver bane, 36 mm fra hverandre. Bor 3,3 mm og gjeng.\nPrøv én bane med en ekte kork først: Korken skal ligge midt over sporet.",
+     "do": [
+      {
+       "tool": "drill",
+       "at": [
+        [
+         "-445.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "-409.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "-350.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "-314.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "-255.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "-219.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "-160.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "-124.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "-65.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "-29.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "29.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "65.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "124.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "160.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "219.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "255.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "314.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "350.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "409.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "445.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ]
+       ],
+       "d": "3.3 mm",
+       "in": "clamps"
+      },
+      {
+       "tool": "tap",
+       "at": [
+        [
+         "-445.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "-409.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "-350.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "-314.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "-255.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "-219.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "-160.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "-124.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "-65.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "-29.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "29.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "65.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "124.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "160.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "219.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "255.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "314.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "350.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "409.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ],
+        [
+         "445.5 mm",
+         "-8.1 mm",
+         "0 mm"
+        ]
+       ],
+       "d": "4 mm",
+       "size": "M4",
+       "in": "clamps"
+      }
+     ]
+    },
+    {
+     "title": "Bor festehullene mot tverrbjelkene",
+     "note": "Fire 5,5 mm hull over hver tverrbjelke, midt mellom banene. Senk dem, så hodene ligger under flaten.",
+     "do": [
+      {
+       "tool": "drill",
+       "at": [
+        [
+         "-380 mm",
+         "57 mm",
+         "0 mm"
+        ],
+        [
+         "-95 mm",
+         "57 mm",
+         "0 mm"
+        ],
+        [
+         "95 mm",
+         "57 mm",
+         "0 mm"
+        ],
+        [
+         "380 mm",
+         "57 mm",
+         "0 mm"
+        ],
+        [
+         "-380 mm",
+         "350 mm",
+         "0 mm"
+        ],
+        [
+         "-95 mm",
+         "350 mm",
+         "0 mm"
+        ],
+        [
+         "95 mm",
+         "350 mm",
+         "0 mm"
+        ],
+        [
+         "380 mm",
+         "350 mm",
+         "0 mm"
+        ],
+        [
+         "-380 mm",
+         "590 mm",
+         "0 mm"
+        ],
+        [
+         "-95 mm",
+         "590 mm",
+         "0 mm"
+        ],
+        [
+         "95 mm",
+         "590 mm",
+         "0 mm"
+        ],
+        [
+         "380 mm",
+         "590 mm",
+         "0 mm"
+        ]
+       ],
+       "d": "5.5 mm",
+       "in": "clamps"
+      },
+      {
+       "tool": "countersink",
+       "at": [
+        [
+         "-380 mm",
+         "57 mm",
+         "0 mm"
+        ],
+        [
+         "-95 mm",
+         "57 mm",
+         "0 mm"
+        ],
+        [
+         "95 mm",
+         "57 mm",
+         "0 mm"
+        ],
+        [
+         "380 mm",
+         "57 mm",
+         "0 mm"
+        ],
+        [
+         "-380 mm",
+         "350 mm",
+         "0 mm"
+        ],
+        [
+         "-95 mm",
+         "350 mm",
+         "0 mm"
+        ],
+        [
+         "95 mm",
+         "350 mm",
+         "0 mm"
+        ],
+        [
+         "380 mm",
+         "350 mm",
+         "0 mm"
+        ],
+        [
+         "-380 mm",
+         "590 mm",
+         "0 mm"
+        ],
+        [
+         "-95 mm",
+         "590 mm",
+         "0 mm"
+        ],
+        [
+         "95 mm",
+         "590 mm",
+         "0 mm"
+        ],
+        [
+         "380 mm",
+         "590 mm",
+         "0 mm"
+        ]
+       ],
+       "d": "10 mm",
+       "in": "clamps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "gate.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Merk og sag de ti hakkene",
+     "note": "33 mm brede og 8 mm høye. Sag sidene, og skjær bunnen med stikksag eller vinkelsliper.",
+     "do": [
+      {
+       "tool": "ruler",
+       "on": "all - ends"
+      },
+      {
+       "tool": "cutoff_wheel",
+       "on": "all",
+       "in": "vise"
+      }
+     ]
+    },
+    {
+     "title": "Fil hakkene til en ekte kork passer",
+     "note": "En kork med åpningen ned skal gli rett gjennom.\nEn kork som ligger opp ned, skal stoppe. Prøv mange korker i hvert hakk.",
+     "do": {
+      "tool": "file",
+      "on": "all",
+      "in": "vise"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "lift_bar.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Bor og gjeng løftebjelken",
+     "note": "Ti M6-hull med samme avstand som stemplene. Bor 5 mm og gjeng.\nBor de to hullene i midten etter sylinderplaten.",
+     "do": [
+      {
+       "tool": "drill_press",
+       "on": "holes",
+       "up": "+z",
+       "in": "clamps"
+      },
+      {
+       "tool": "tap",
+       "on": "pad_threads",
+       "in": "vise"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "bracket.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Bor den tykke vinkelen",
+     "note": "Hullbildet i modellen er ikke bekreftet. Hold hver sylinder mot vinkelen og merk gjennom hullene.\nBor først 5 mm, så full størrelse.",
+     "do": [
+      {
+       "tool": "center_punch",
+       "at": [
+        [
+         "26 mm",
+         "0 mm",
+         "50 mm"
+        ],
+        [
+         "86 mm",
+         "0 mm",
+         "50 mm"
+        ]
+       ],
+       "from": "-y"
+      },
+      {
+       "tool": "drill_press",
+       "at": [
+        [
+         "26 mm",
+         "0 mm",
+         "50 mm"
+        ],
+        [
+         "86 mm",
+         "0 mm",
+         "50 mm"
+        ]
+       ],
+       "d": "8.5 mm",
+       "from": "-y",
+       "in": "vise"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "hopper_rim.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Lag hakk for tverrbjelken",
+     "note": "44 mm bredt hakk i den flate siden. De to vinklene er speilvendte.",
+     "do": {
+      "tool": "hacksaw",
+      "on": "notch",
+      "in": "vise"
+     }
+    },
+    {
+     "title": "Bor skuffekantene på siden",
+     "note": "4,5 mm hull hver 100 mm i den flate siden.",
+     "do": {
+      "tool": "drill",
+      "at": [
+       [
+        "20 mm",
+        "38 mm",
+        "3 mm"
+       ],
+       [
+        "130 mm",
+        "38 mm",
+        "3 mm"
+       ],
+       [
+        "240 mm",
+        "38 mm",
+        "3 mm"
+       ]
+      ],
+      "d": "4.5 mm",
+      "in": "vise"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "plain_rim.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Bor skuffekanten bak",
+     "note": "4,5 mm hull hver 150 mm i den flate siden.",
+     "do": {
+      "tool": "drill",
+      "at": [
+       [
+        "20 mm",
+        "38 mm",
+        "3 mm"
+       ],
+       [
+        "168 mm",
+        "38 mm",
+        "3 mm"
+       ],
+       [
+        "316 mm",
+        "38 mm",
+        "3 mm"
+       ],
+       [
+        "464 mm",
+        "38 mm",
+        "3 mm"
+       ],
+       [
+        "612 mm",
+        "38 mm",
+        "3 mm"
+       ],
+       [
+        "760 mm",
+        "38 mm",
+        "3 mm"
+       ],
+       [
+        "908 mm",
+        "38 mm",
+        "3 mm"
+       ]
+      ],
+      "d": "4.5 mm",
+      "in": "vise"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "wall.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Bor nagleshull i baneveggene",
+     "note": "3,3 mm hull. Tre i hver lange vinkel, ett i hver korte.\nNaglene skal sitte på utsiden av banen.",
+     "do": {
+      "tool": "drill",
+      "at": [
+       [
+        "20 mm",
+        "6 mm",
+        "1 mm"
+       ],
+       [
+        "198 mm",
+        "6 mm",
+        "1 mm"
+       ],
+       [
+        "377 mm",
+        "6 mm",
+        "1 mm"
+       ]
+      ],
+      "d": "3.3 mm",
+      "in": "vise"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "sensor_bar.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Bor sensorbjelken",
+     "note": "Ti hull på 8,2 mm med samme avstand som stemplene, og tre på 6,5 mm til avstandsstykkene.",
+     "do": {
+      "tool": "drill",
+      "on": "sensor_holes",
+      "in": "vise"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "clamp_strip.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Bor klemmestripene",
+     "note": "10,5 mm hull. Bor først 5 mm, med skjæreolje.",
+     "do": {
+      "tool": "drill_press",
+      "on": "rod_hole",
+      "up": "+z",
+      "in": "vise"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "base_profile.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Bor bunnprofilene for gjengestangen",
+     "note": "10,5 mm hull rett gjennom, ett i hver profil.",
+     "do": {
+      "tool": "drill_press",
+      "on": "rod_hole",
+      "up": "+z",
+      "in": "vise"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "lid.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Bor lokket",
+     "note": "Ni 5 mm hull midt mellom banene. Bor sakte mot et trestykke, så platen ikke sprekker.",
+     "do": {
+      "tool": "drill",
+      "at": [
+       [
+        "-380 mm",
+        "40 mm",
+        "3 mm"
+       ],
+       [
+        "0 mm",
+        "40 mm",
+        "3 mm"
+       ],
+       [
+        "380 mm",
+        "40 mm",
+        "3 mm"
+       ],
+       [
+        "-380 mm",
+        "210 mm",
+        "3 mm"
+       ],
+       [
+        "0 mm",
+        "210 mm",
+        "3 mm"
+       ],
+       [
+        "380 mm",
+        "210 mm",
+        "3 mm"
+       ],
+       [
+        "-380 mm",
+        "315 mm",
+        "3 mm"
+       ],
+       [
+        "0 mm",
+        "315 mm",
+        "3 mm"
+       ],
+       [
+        "380 mm",
+        "315 mm",
+        "3 mm"
+       ]
+      ],
+      "d": "5 mm",
+      "in": "clamps"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rear_panel.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Sag ut hjørnene og sporene",
+     "note": "To spor til de skrå skinnene, og hakk nederst til bunnprofilene.\nBor 8 mm i innerhjørnene først, så platen ikke sprekker.",
+     "do": {
+      "tool": "jigsaw",
+      "on": "all",
+      "in": "clamps"
+     }
+    },
+    {
+     "title": "Bor det bakre vernet",
+     "note": "Seks 6,5 mm hull. Bor sakte mot et trestykke.",
+     "do": {
+      "tool": "drill",
+      "on": "bolts",
+      "in": "clamps"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "side_panel.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Bor sidevernene",
+     "note": "Seks 6,5 mm hull i hver. Bor sakte mot et trestykke.",
+     "do": {
+      "tool": "drill",
+      "on": "bolts",
+      "in": "clamps"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "side_top.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Bor toppstykket",
+     "note": "Tre 6,5 mm hull. Bor gjennom venstre vern etter dette stykket.",
+     "do": {
+      "tool": "drill",
+      "at": [
+       [
+        "20 mm",
+        "0 mm",
+        "15 mm"
+       ],
+       [
+        "158 mm",
+        "0 mm",
+        "15 mm"
+       ],
+       [
+        "296 mm",
+        "0 mm",
+        "15 mm"
+       ]
+      ],
+      "d": "6.5 mm",
+      "from": "-y",
+      "in": "clamps"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "top_strip.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Bor vernelisten",
+     "note": "Fire 4,5 mm hull i den flate siden, midt mellom banene.",
+     "do": {
+      "tool": "drill",
+      "at": [
+       [
+        "82.5 mm",
+        "15 mm",
+        "3 mm"
+       ],
+       [
+        "367.5 mm",
+        "15 mm",
+        "3 mm"
+       ],
+       [
+        "557.5 mm",
+        "15 mm",
+        "3 mm"
+       ],
+       [
+        "842.5 mm",
+        "15 mm",
+        "3 mm"
+       ]
+      ],
+      "d": "4.5 mm",
+      "in": "vise"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rail_profile.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Bor skinnene for stolpene",
+     "note": "To hull på 8,5 mm rett gjennom hver skinne.",
+     "do": {
+      "tool": "drill",
+      "at": [
+       [
+        "45.9 mm",
+        "-20 mm",
+        0
+       ],
+       [
+        "304.7 mm",
+        "-20 mm",
+        0
+       ]
+      ],
+      "d": "8.5 mm",
+      "in": "vise"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Skru sammen bunnrammen",
+   "note": "Gjør dette på et flatt bord. Fire vinkelbeslag holder de to tverrbjelkene.\nMål begge diagonalene. De skal være like.",
+   "moves": [
+    {
+     "on": "base[0]",
+     "up": "+z"
+    },
+    {
+     "add": "beams",
+     "on": "base[0]",
+     "from": "+x"
+    },
+    {
+     "add": "base[1]",
+     "on": "beams",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "corners[6]",
+      "corners[7]",
+      "corners[8]",
+      "corners[9]"
+     ],
+     "on": "base[0]",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Skru på ventilblokken",
+   "note": "Bak på venstre side, med to M6 i spormuttere.",
+   "moves": [
+    {
+     "add": "valves",
+     "on": "beams",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Reis de fire stolpene",
+   "note": "De korte står foran. Ett eller to vinkelbeslag på hver, med M8×16.\nSjekk med vinkel før du strammer.",
+   "moves": [
+    {
+     "add": "front_posts",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "rear_posts",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "corners[0]",
+      "corners[1]",
+      "corners[2]",
+      "corners[3]",
+      "corners[4]",
+      "corners[5]"
+     ],
+     "on": "base",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Fest de skrå skinnene",
+   "note": "Én M8×55 gjennom skinnen ved hver stolpe, inn i en spormutter. Still 15° fall med vinkelmåler.\nBegge skinner må ha helt likt fall.",
+   "moves": [
+    {
+     "add": "rails[0]",
+     "on": "front_posts[0]",
+     "from": "+x"
+    },
+    {
+     "add": "rails[1]",
+     "on": "front_posts[1]",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Skru hovedsylinderen på bjelkene",
+   "note": "Sylinderen skal stå midt på og helt i vinkel med rammen. Skruer og hull etter målbladet.\nIkke koble til luft ennå.",
+   "moves": [
+    {
+     "add": "slide_body",
+     "on": "beams",
+     "from": "+z"
+    },
+    {
+     "add": "slide_plate",
+     "on": "slide_body",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Bygg løfteenheten",
+   "note": "Vinkelen foran, så de to små sylindrene oppå hverandre. Skruelås på alle skruer.\nDen med 30 mm slag står nederst.",
+   "moves": [
+    {
+     "add": "bracket",
+     "on": "slide_plate",
+     "from": "-y"
+    },
+    {
+     "add": "lift_body",
+     "on": "bracket",
+     "from": "+z"
+    },
+    {
+     "add": "lift_plate",
+     "on": "lift_body",
+     "from": "+z"
+    },
+    {
+     "add": "press_body",
+     "on": "lift_plate",
+     "from": "+z"
+    },
+    {
+     "add": "press_plate",
+     "on": "press_body",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Sett på hjemmebryterne",
+   "note": "Vinkelen skal trykke inn begge når bæreren står helt bak.\nBruk tvangsåpnende kontakter, og koble dem som to uavhengige kanaler.",
+   "moves": [
+    {
+     "add": "home_switches",
+     "on": "beams",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Sett på løftebjelken og putene",
+   "note": "Bjelken må ligge i vater og parallelt med rammen.\nSkru de ti putene inn med skruelås. Alle toppene skal ha samme høyde.",
+   "moves": [
+    {
+     "add": "lift_bar",
+     "on": "press_plate",
+     "from": "+z"
+    },
+    {
+     "add": "pads",
+     "on": "lift_bar",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Skyv bevegelsen for hånd",
+   "note": "Uten luft skal alt gå lett, helt fram og helt opp.\nTar det imot et sted, løsne skruene, rett opp og stram på nytt.",
+   "show": [
+    "slide_plate",
+    "lift_bar"
+   ]
+  },
+  {
+   "title": "Sett på dempere og tverrbjelker",
+   "note": "Seks gummidempere i spormuttere, så de tre bjelkene.\nDemperne lar brettet riste uten at stativet gjør det.",
+   "moves": [
+    {
+     "add": "mounts",
+     "on": "rails",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "cross",
+     "on": "mounts",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Nagl banene på baneplaten",
+   "note": "Legg to korker og en rett list i banen som mal. Vinklene skal stå 37 mm fra hverandre.\nFlat side vender ut fra banen. Prøv med en kork før hver nagle.",
+   "moves": [
+    {
+     "on": "sheet",
+     "up": "+z"
+    },
+    {
+     "add": "walls_l",
+     "on": "sheet",
+     "from": "+z",
+     "with": "rivet_gun"
+    },
+    {
+     "add": "walls_r",
+     "on": "sheet",
+     "from": "+z",
+     "with": "rivet_gun"
+    },
+    {
+     "add": "funnel_a",
+     "on": "sheet",
+     "from": "+z",
+     "with": "rivet_gun"
+    },
+    {
+     "add": "funnel_b",
+     "on": "sheet",
+     "from": "+z",
+     "with": "rivet_gun"
+    }
+   ]
+  },
+  {
+   "title": "Legg glidetape i banene",
+   "note": "Fett- og støvfri plate først. Tapen går fra like bak sporet og ut av banen. Ingen skjøter, og ingen bobler.",
+   "moves": [
+    {
+     "add": "tapes",
+     "on": "sheet",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Fest sorteringslisten",
+   "note": "Tre vinkler foran listen, midt mellom banene. Still den 4,5 mm over platen med avlange hull.\nHakkene skal stå midt over banene.",
+   "moves": [
+    {
+     "add": "gate",
+     "on": "sheet",
+     "from": "+z"
+    },
+    {
+     "add": "gate_brackets",
+     "on": "sheet",
+     "from": [
+      0,
+      -0.2588,
+      0.9659
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Skru på skuffekantene",
+   "note": "Kantene ligger under platen. Merk og bor gjennom begge, med senkeskruer M4×16 fra oversiden.",
+   "moves": [
+    {
+     "add": "rim_left",
+     "on": "sheet",
+     "from": "-x"
+    },
+    {
+     "add": "rim_right",
+     "on": "sheet",
+     "from": "+x"
+    },
+    {
+     "add": "rim_back",
+     "on": "sheet",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Skru inn stoppskruene",
+   "note": "To i hver bane, seks millimeter over platen. Lås med mutter på undersiden.",
+   "show": [
+    "sheet"
+   ]
+  },
+  {
+   "title": "Sett på lokket",
+   "note": "M4×25 med 10 mm hylser mellom banene.\nEn kork skal gli fritt under, men ikke kunne klatre oppå en annen.\nSkru vernelisten på bakkanten av lokket med fire M4.",
+   "moves": [
+    {
+     "add": "lid",
+     "on": "sheet",
+     "from": "+z"
+    },
+    {
+     "add": "top_strip",
+     "on": "lid",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Monter korksensorene",
+   "note": "Tre avstandsstykker, så bjelken, så én sensor over hver bane. Avstand til korken etter sensorens datablad.\nTest hver sensor med og uten kork.",
+   "moves": [
+    {
+     "add": "standoffs",
+     "on": "sheet",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "sensor_bar",
+     "on": "standoffs",
+     "from": "+z"
+    },
+    {
+     "add": "sensors",
+     "on": "sensor_bar",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Skru vibratoren under skuffen",
+   "note": "Gjennomgående skruer med låsemutter. Senkehoder på oversiden.",
+   "moves": [
+    {
+     "add": "vib",
+     "on": "sheet",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Legg brettet på stativet",
+   "note": "To personer. Fest med tolv M5-skruer i spormuttere.\nHvert spor skal stå rett over sin gummipute. Skyv brettet til det stemmer, før du strammer.",
+   "moves": [
+    {
+     "add": "sheet",
+     "on": "cross",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Sett på sidevernene",
+   "note": "Ett panel på hver side, med M6 i spormuttere. Bruk skruelås.\nDe skal gå klar av den bakre bjelken på maskinen med ca. 8 mm.",
+   "moves": [
+    {
+     "add": "side_guards[0]",
+     "on": "base[0]",
+     "from": "-x"
+    },
+    {
+     "add": "side_guards[1]",
+     "on": "base[1]",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Gjør tappemaskinen trygg",
+   "note": "Slå av og lås hovedbryteren. Steng trykkluft og gass, og slipp ut trykket.\nTøm maskinen for flasker.",
+   "moves": [
+    {
+     "on": "frame_body",
+     "up": "+z"
+    },
+    {
+     "add": [
+      "tank",
+      "panel"
+     ],
+     "on": "frame_body",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "heads",
+      "filler",
+      "infeed"
+     ],
+     "on": "frame_body",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "pressers",
+      "capper"
+     ],
+     "on": "frame_body",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Sett materen bak stemplene",
+   "note": "To personer. Løft den inn bakfra, under den øvre bjelken.\nPutene skal treffe midt under stemplene når løfteenheten skyves helt fram.",
+   "moves": [
+    {
+     "add": "base",
+     "on": "frame_body",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Klem stativet fast til bordet",
+   "note": "Kloss, flattstål og M10-stang på hver side, rundt bordkanten. Du borer ikke i maskinen.\nStram til stativet ikke flytter seg når du drar hardt i det.\nKapp gjengestangen like over mutteren, så det bakre vernet går forbi.",
+   "moves": [
+    {
+     "add": "strips",
+     "on": "frame_body",
+     "from": "+y"
+    },
+    {
+     "add": "heels",
+     "on": "base",
+     "from": "+y"
+    },
+    {
+     "add": "rods",
+     "on": "strips",
+     "from": "-z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Tett over venstre vern",
+   "note": "Sett det inn forfra og skru det utenpå venstre vern, foran den bakre bjelken.\nMellomrommet opp til maskinen skal være under 10 mm.",
+   "moves": [
+    {
+     "add": "side_top",
+     "on": "side_guards[0]",
+     "from": "-y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Prøv full bevegelse for hånd",
+   "note": "Fortsatt uten luft. Skyv fram og opp med ti korker på putene.\nIngenting skal ta i flasker, fyllehoder eller deksel. Korkene skal feste seg i magnetene, og putene skal gå fri igjen.",
+   "show": [
+    "lift_bar",
+    "capper"
+   ]
+  },
+  {
+   "title": "Legg opp luftslangene",
+   "note": "Lufttilførselen skal være stengt og låst. Myk start- og avluftingsventil først, så regulator, så ventilene. Strupeventiler på alle sylindre, og stengbar tilbakeslagsventil rett på løftesylindrene.\nFest slangene så de ikke kan komme i klem.",
+   "show": [
+    "valves"
+   ]
+  },
+  {
+   "title": "Sett på vernet bak",
+   "note": "Med M6 i spormuttere. Det skal bare kunne tas av med verktøy.\nMål alle åpninger inn til bæreren, også fra fyllesiden og høyre ende. Der er det ikke tegnet noe vern. Er noen over 20 mm, må de sikres før luften settes på.",
+   "moves": [
+    {
+     "add": "rear_guard",
+     "on": "rear_posts",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "La en fagperson koble den til",
+   "note": "Hjemmebryterne skal sperre korkestemplene, uavhengig av PLS-en. Nødstopp og dør skal tømme luften med en gang, så bæreren stopper der den er.\nDen skal bare gå hjem etter resetknappen, med lukket dør.\nEt relé kan ikke stenge luft alene. Fagpersonen må velge en overvåket sikkerhetsventil.",
+   "show": [
+    "valves"
+   ]
+  },
+  {
+   "title": "Vask materen",
+   "note": "Fjern alt metallspon, særlig i banene, og vask alt korkene tar i.\nSe over med lys. Spon i en kork havner i flasken."
+  },
+  {
+   "title": "Slipp på luften",
+   "note": "Først når vernene, nødstoppen og dørbryteren er montert og prøvd.\nIngen flasker i maskinen, og ingen hender innenfor vernet."
+  },
+  {
+   "title": "Første prøve med lavt trykk",
+   "note": "Ingen flasker i maskinen, og alle vern på. Start på ca. 1,5 bar og steng strupeventilene nesten helt.\nPrøv nødstopp midt i hver bevegelse. Bæreren skal stoppe og bli stående.",
+   "show": [
+    "slide_body",
+    "lift_body",
+    "press_body"
+   ]
+  },
+  {
+   "title": "Hell i korker og still inn",
+   "note": "Begynn med ca. 200 korker. Juster vibratoren til alle ti baner fylles.\nKjør 20 runder uten flasker og tell korker i stemplene hver gang. Prøv så med tomme flasker før du tapper.",
+   "moves": [
+    {
+     "add": "caps",
+     "on": "sheet",
+     "from": [
+      0,
+      0.9659,
+      0.2588
+     ]
+    },
+    {
+     "add": "bottles",
+     "on": "frame_body",
+     "from": "-x"
+    }
+   ]
+  }
+ ],
+ "web": true
+}

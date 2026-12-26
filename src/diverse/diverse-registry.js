@@ -12,6 +12,19 @@ export const DIVERSE_MODULES=[
     sync:"scheduled-index"
   },
   {
+    id:"dykking",
+    title:"Dykking",
+    short:"DYKK",
+    route:"/dykking",
+    status:"native",
+    access:"public",
+    category:"Outdoor",
+    summary:"Samlesiden for dykking: kartet er ute, og utstyr, teknikk, øvelser og øving til eksamen er under arbeid.",
+    legacyUrl:null,
+    storage:"none",
+    sync:"none"
+  },
+  {
     id:"diving",
     title:"Dykkekart",
     short:"DIVE",

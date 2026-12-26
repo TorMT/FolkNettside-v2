@@ -1,0 +1,1590 @@
+{
+ "title": "CMAS P2, teoriøving",
+ "version": 1,
+ "chapters": [
+  {
+   "id": "utstyr",
+   "title": "Utstyr"
+  },
+  {
+   "id": "teknikk",
+   "title": "Teknikk"
+  },
+  {
+   "id": "luft",
+   "title": "Luft og gass"
+  },
+  {
+   "id": "tabell",
+   "title": "Tabellbegreper"
+  },
+  {
+   "id": "praktisk",
+   "title": "Praktisk og dykkeledelse"
+  },
+  {
+   "id": "forstehjelp",
+   "title": "Førstehjelp"
+  }
+ ],
+ "questions": [
+  {
+   "id": "p2-utstyr-01",
+   "chapter": "utstyr",
+   "prompt": "Du ligger vannrett og vil slippe litt gass ut av vesten. Hvilken ventil bruker du?",
+   "choices": [
+    "Inflatorslangen, holdt langs hoften",
+    "Den som nå ligger høyest på vesten",
+    "Den som nå ligger lavest på vesten",
+    "Den ventilen som er nærmest hånden"
+   ],
+   "answer": 1,
+   "explanation": "Gass stiger. Bare en ventil som ligger høyest, har gass innenfor seg å slippe ut.",
+   "optionExplanations": [
+    "Holdes munnstykket lavt, kommer gassen ikke opp til åpningen.",
+    "Dette er riktig.",
+    "Ved den laveste ventilen er det vann eller ingenting, så gassen blir værende.",
+    "Det er plasseringen i forhold til gassen som avgjør, ikke hva som er lett å nå."
+   ]
+  },
+  {
+   "id": "p2-utstyr-02",
+   "chapter": "utstyr",
+   "prompt": "Inflatorknappen henger seg opp og vesten fylles av seg selv. Hva er det beste tiltaket?",
+   "choices": [
+    "Holde tømmeknappen inne og avvente",
+    "Stenge flaskekranen og holde pusten",
+    "Koble fra slangen og slippe ut gass",
+    "Puste dypt ut og svømme hardt nedover"
+   ],
+   "answer": 2,
+   "explanation": "Frakoblingen stopper tilførselen, og ventilene tar ut gassen som allerede er kommet inn.",
+   "optionExplanations": [
+    "Ventilen rekker kanskje ikke unna, og tilførselen er ikke stoppet.",
+    "Da mister du pustegassen, og å holde pusten under oppstigning kan skade lungene.",
+    "Dette er riktig.",
+    "Vesten fylles fortsatt, så oppdriften vinner og du mister kontrollen."
+   ]
+  },
+  {
+   "id": "p2-utstyr-03",
+   "chapter": "utstyr",
+   "prompt": "Hva er forskjellen på oppgavene til første og andre trinn i en pusteventil?",
+   "choices": [
+    "Første filtrerer gassen for fukt, andre senker hele flasketrykket i ett steg",
+    "Første senker flasketrykket til et mellomtrykk, andre til trykket rundt deg",
+    "Første måler hvor mye som er igjen, andre øker trykket når du går dypere",
+    "Første gir gass ved trykket rundt deg, andre senker det til overflatetrykk"
+   ],
+   "answer": 1,
+   "explanation": "Trykket tas ned i to steg. Andre trinn gir gass ved omtrent samme trykk som vannet rundt deg.",
+   "optionExplanations": [
+    "Trykket senkes i begge trinn, og ingen av dem tørker gassen.",
+    "Dette er riktig.",
+    "Måling gjøres av manometeret, og trinnene reduserer trykk.",
+    "Gassen du puster må ha samme trykk som omgivelsene, ikke overflatetrykk."
+   ]
+  },
+  {
+   "id": "p2-utstyr-04",
+   "chapter": "utstyr",
+   "prompt": "Hva merker du når et balansert førstetrinn gjør jobben sin og flasketrykket synker?",
+   "choices": [
+    "Ventilen begynner å fritt strømme",
+    "Pustemotstanden holder seg omtrent lik",
+    "Pustemotstanden øker jevnt hele veien",
+    "Gassen i flaska varer merkbart lenger"
+   ],
+   "answer": 1,
+   "explanation": "Et balansert trinn gir nesten samme mellomtrykk selv om flasketrykket faller.",
+   "optionExplanations": [
+    "Lavt flasketrykk skal ikke gi fri strømming i en ventil som virker.",
+    "Dette er riktig.",
+    "Det er nettopp dette balanseringen skal motvirke.",
+    "Forbruket styres av pusten din og dybden, ikke av balanseringen."
+   ]
+  },
+  {
+   "id": "p2-utstyr-05",
+   "chapter": "utstyr",
+   "prompt": "Hva er poenget med et medstrøms andretrinn hvis mellomtrykket blir altfor høyt?",
+   "choices": [
+    "Ventilen senker mellomtrykket tilbake til riktig verdi",
+    "Ventilen kobler over til den andre flaska på ryggen din",
+    "Ventilen lukker seg tett, så du sparer resten av gassen din",
+    "Ventilen åpner og slipper ut gass, så du fortsatt kan puste"
+   ],
+   "answer": 3,
+   "explanation": "Medstrøms betyr at trykket hjelper til med å åpne. Feilen merkes som fri strømming.",
+   "optionExplanations": [
+    "Mellomtrykket stilles i førstetrinnet, ikke i andretrinnet.",
+    "Et andretrinn kan ikke velge flaske.",
+    "Det beskriver motstrøms, som trenger en egen overtrykksventil.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "p2-utstyr-06",
+   "chapter": "utstyr",
+   "prompt": "Hvorfor settes støvhetten på førstetrinnet før settet skylles?",
+   "choices": [
+    "For å hindre vann i å komme inn i førstetrinnet",
+    "For å holde på mellomtrykket til neste dykk",
+    "For å beskytte membranen mot kaldt skyllevann",
+    "For å kunne hoppe over den jevnlige servicen"
+   ],
+   "answer": 0,
+   "explanation": "Vann og salt inne i trinnet gir korrosjon og kan gi feil.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Settet skal ikke stå under trykk på grunn av en hette.",
+    "Hetten skal stenge inntaket, temperaturen er ikke grunnen.",
+    "Skylling og hette erstatter aldri service."
+   ]
+  },
+  {
+   "id": "p2-utstyr-07",
+   "chapter": "utstyr",
+   "prompt": "Hva bestemmer hvor ofte pusteventilen bør på service?",
+   "choices": [
+    "Antall meter du har dykket siden sist",
+    "Om du merker at den er blitt tung å puste i",
+    "Produsentens anbefaling og tegn på feil",
+    "Fargen på slangene og hvor stive de er"
+   ],
+   "answer": 2,
+   "explanation": "Intervallet varierer mellom modeller, og feil skal rettes uansett når sist service var.",
+   "optionExplanations": [
+    "Dybden summert opp brukes ikke som mål for service.",
+    "Da er det allerede gått for langt. Service skal forebygge.",
+    "Dette er riktig.",
+    "Slitte slanger skal byttes, men sier ikke når ventilene trenger service."
+   ]
+  },
+  {
+   "id": "p2-utstyr-08",
+   "chapter": "utstyr",
+   "prompt": "Hvorfor løfter du gjerne venstre arm under oppstigning i tørrdrakt?",
+   "choices": [
+    "Så gassen samler seg i beina og holder deg godt vannrett",
+    "Så utventilen på overarmen blir høyest og slipper ut gass",
+    "Så blodet i armen får mindre trykk og du holder varmen",
+    "Så innventilen på brystet kan fylle på gass mens du stiger"
+   ],
+   "answer": 1,
+   "explanation": "Gassen utvider seg på vei opp og må ut. Ventilen virker best når den er høyest.",
+   "optionExplanations": [
+    "Gass i beina gir dårlig kontroll og kan snu deg på hodet.",
+    "Dette er riktig.",
+    "Armstillingen har med utventilen å gjøre.",
+    "Under oppstigning har du for mye gass, ikke for lite."
+   ]
+  },
+  {
+   "id": "p2-utstyr-09",
+   "chapter": "utstyr",
+   "prompt": "Hva skjer med en drakt av neopren når du går dypere?",
+   "choices": [
+    "Den presses sammen og gir mindre oppdrift og isolasjon",
+    "Selve materialet endrer seg ikke, bare underdrakten blir flat",
+    "Den trekker vann inn i boblene og blir varmere",
+    "Den utvider seg og gir mer oppdrift og isolasjon"
+   ],
+   "answer": 0,
+   "explanation": "Gassboblene i materialet blir mindre når trykket øker.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Selve neoprenen inneholder gass og presses sammen.",
+    "Boblene er lukkede og fylles ikke med vann.",
+    "Økt trykk gjør gassboblene mindre, ikke større."
+   ]
+  },
+  {
+   "id": "p2-utstyr-10",
+   "chapter": "utstyr",
+   "prompt": "Du bytter fra neoprendrakt til skalldrakt til vinterdykking. Hva må du regne med?",
+   "choices": [
+    "Du kan droppe underbekledningen under skallet",
+    "Du trenger aldri å tilføre gass til drakten",
+    "Du kan dykke uten vest så lenge drakten er tett",
+    "Du trenger mer underbekledning for å holde varmen"
+   ],
+   "answer": 3,
+   "explanation": "Skallet isolerer lite i seg selv, så underdrakten og gassen i den må gjøre jobben.",
+   "optionExplanations": [
+    "Uten underdrakt blir det svært kaldt i et skall.",
+    "Uten tilførsel klemmer drakten hardt når du går ned.",
+    "Drakten erstatter ikke vesten som oppdriftsmiddel og reserve.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "p2-utstyr-11",
+   "chapter": "utstyr",
+   "prompt": "Du har dobbeltsett med manifold, og ett førstetrinn begynner å lekke. Du stenger kranen til det trinnet, med isolatoren åpen. Hva har du igjen?",
+   "choices": [
+    "Bare gassen i den ene flaska, på siden du ikke har stengt av",
+    "Bare gassen som allerede står i slangene",
+    "Ingen gass før du har åpnet kranen igjen",
+    "Gassen i begge flaskene gjennom det andre førstetrinnet"
+   ],
+   "answer": 3,
+   "explanation": "Kranen stenger bare uttaket. Manifolden holder flaskene forbundet.",
+   "optionExplanations": [
+    "Det skjer først hvis isolatoren mellom flaskene stenges.",
+    "Flaskene mater fortsatt det andre førstetrinnet.",
+    "Det andre settet er uavhengig av kranen du stengte.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "p2-utstyr-12",
+   "chapter": "utstyr",
+   "prompt": "Hva oppnår du ved å stenge isolatoren på en manifold?",
+   "choices": [
+    "De to flaskene skilles, så en lekkasje bare tømmer den ene siden",
+    "Flaskene kobles sammen, så du får mer gass å puste av",
+    "Trykket i flaskene utjevnes, så du kan lese begge på ett manometer",
+    "Begge pusteventilene stenges, så all gassen i settet spares"
+   ],
+   "answer": 0,
+   "explanation": "Da kan ikke gass gå fra den ene flaska til den andre.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Å stenge bryter forbindelsen og gir ikke mer gass.",
+    "Utjevning krever åpen forbindelse.",
+    "Ventilene får fortsatt gass fra hver sin flaske."
+   ]
+  },
+  {
+   "id": "p2-utstyr-13",
+   "chapter": "utstyr",
+   "prompt": "Hva viser manometeret på førstetrinnet?",
+   "choices": [
+    "Hvor høyt trykk det er igjen i flaska",
+    "Hvor mange liter gass du har brukt opp",
+    "Hvor mange minutter du kan bli nede",
+    "Hvor høyt trykk vannet har der du er"
+   ],
+   "answer": 0,
+   "explanation": "Kombinert med flaskestørrelsen forteller trykket hvor mye gass du har.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Liter må du regne ut fra trykkfall og flaskevolum.",
+    "Tiden avhenger av dybde og forbruk, som manometeret ikke kjenner.",
+    "Dybdemåleren eller computeren viser dette."
+   ]
+  },
+  {
+   "id": "p2-utstyr-14",
+   "chapter": "utstyr",
+   "prompt": "Hva bruker du først og fremst en liten overflatebøye (SMB) til?",
+   "choices": [
+    "Å trekke deg opp mot overflaten når vesten har sluttet å virke",
+    "Å vise båter og mannskap hvor du er under oppstigningen",
+    "Å bære ekstra bly som du ikke trenger på bunnen",
+    "Å vise makkeren hvor mye gass du har igjen"
+   ],
+   "answer": 1,
+   "explanation": "Bøyen varsler trafikk og følgebåt, og linen gir en referanse i fritt vann.",
+   "optionExplanations": [
+    "SMB er en markering, ikke en heis. Den skal ikke dra deg opp.",
+    "Dette er riktig.",
+    "Den er ikke laget for å bære vekter.",
+    "Det sier du med håndsignaler."
+   ]
+  },
+  {
+   "id": "p2-utstyr-15",
+   "chapter": "utstyr",
+   "prompt": "Hvordan skiller bruken av smal og bred lysstråle seg på en dykkelykt?",
+   "choices": [
+    "Smal stråle brukes bare i overflaten, bred bare under vann",
+    "Smal stråle sparer alltid batteri, bred brukes bare i nødstilfeller",
+    "Bred stråle når langt og egner seg til signaler, smal lyser opp det nære",
+    "Smal stråle når langt og egner seg til signaler, bred lyser opp det nære"
+   ],
+   "answer": 3,
+   "explanation": "Et samlet punkt synes godt for makkeren, mens strølyset gir oversikt tett på.",
+   "optionExplanations": [
+    "Begge brukes under vann.",
+    "Strålevinkelen avgjør ikke dette.",
+    "Bred stråle sprer lyset og når kortere.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "p2-teknikk-01",
+   "chapter": "teknikk",
+   "prompt": "Du har to kilo mer bly enn du trenger. Hva følger av det under vann?",
+   "choices": [
+    "Du får lavere gassforbruk fordi du synker lettere",
+    "Du må ha rundt to liter mer gass i vest eller drakt",
+    "Du får jevnere oppdrift når du skifter dybde",
+    "Du kan klare deg med rundt to liter mindre gass"
+   ],
+   "answer": 1,
+   "explanation": "Hver kilo ekstra må motvirkes av omtrent en liter gass, som så endrer volum med dybden.",
+   "optionExplanations": [
+    "Ekstra gass og dårligere trim øker heller arbeidet.",
+    "Dette er riktig.",
+    "Mer gass gir større endringer i volum og ujevnere oppdrift.",
+    "Mer bly gjør deg tyngre og krever mer gass, ikke mindre."
+   ]
+  },
+  {
+   "id": "p2-teknikk-02",
+   "chapter": "teknikk",
+   "prompt": "Når bør avveiningen være god nok til at du holder et grunt stopp uten å slite?",
+   "choices": [
+    "Bare i overflaten, før gassen i vesten slippes ut",
+    "Bare i starten av dykket, mens flaska er helt full",
+    "Bare på bunnen, der drakten er presset mest sammen",
+    "Også på slutten av dykket, når flaska er nesten tom"
+   ],
+   "answer": 3,
+   "explanation": "Flaska blir lettere når gassen brukes, så slutten av dykket er den vanskeligste.",
+   "optionExplanations": [
+    "Det sier lite om hva som skjer på stoppet.",
+    "Full flaske er tyngst og avslører ikke at du har for lite bly.",
+    "På grunt vann har drakten utvidet seg og gir mest oppdrift.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "p2-teknikk-03",
+   "chapter": "teknikk",
+   "prompt": "Du puster rolig og dypt inn mens du henger nøytralt. Hva skjer?",
+   "choices": [
+    "Du merker ingenting så dypt under overflaten",
+    "Du stiger bare hvis du samtidig sparker",
+    "Du begynner etter et øyeblikk å synke litt",
+    "Du begynner etter et øyeblikk å stige litt"
+   ],
+   "answer": 3,
+   "explanation": "Fylte lunger fortrenger mer vann. Kroppen reagerer litt forsinket.",
+   "optionExplanations": [
+    "Lungevolumet påvirker oppdriften på alle dybder.",
+    "Volumet i lungene endrer oppdriften uansett.",
+    "Det skjer når du puster ut.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "p2-teknikk-04",
+   "chapter": "teknikk",
+   "prompt": "Du skal starte en kontrollert nedstigning fra overflaten. Hva hjelper mest?",
+   "choices": [
+    "Fylle vesten litt ekstra så farten blir lavere fra start",
+    "Fylle lungene helt, holde pusten og sparke deg nedover",
+    "Tømme vesten, puste rolig ut og utligne tidlig og ofte",
+    "Vente med å utligne til du kjenner smerte i ørene"
+   ],
+   "answer": 2,
+   "explanation": "Da får du begynne å synke uten å slite, og ørene henger med.",
+   "optionExplanations": [
+    "Med ekstra gass kommer du ikke ned.",
+    "Fulle lunger holder deg oppe, og å holde pusten er farlig.",
+    "Dette er riktig.",
+    "Utligning skal gjøres før det gjør vondt."
+   ]
+  },
+  {
+   "id": "p2-teknikk-05",
+   "chapter": "teknikk",
+   "prompt": "Makkeren din henger med beina rett ned og sparker for å holde dybden. Hva er den mest sannsynlige gevinsten av bedre trim?",
+   "choices": [
+    "Raskere nedstigning og kortere bunntid",
+    "Mindre motstand, mindre arbeid og mindre oppvirvling",
+    "Større oppdrift, så blyet kan fjernes helt",
+    "Lavere trykk på kroppen og mindre nitrogenopptak"
+   ],
+   "answer": 1,
+   "explanation": "Vannrett stilling gir liten flate i fartsretningen og sender vannet bakover, ikke mot bunnen.",
+   "optionExplanations": [
+    "Vannrett stilling bremser heller nedstigningen.",
+    "Dette er riktig.",
+    "Trim flytter ikke mye på den samlede oppdriften.",
+    "Trykket bestemmes av dybden."
+   ]
+  },
+  {
+   "id": "p2-teknikk-06",
+   "chapter": "teknikk",
+   "prompt": "Beina dine synker stadig mens du svømmer. Hvilken endring er det fornuftig å prøve først?",
+   "choices": [
+    "Trekke begge armene tett bakover langs siden av kroppen",
+    "Legge mer bly i det samme vektbeltet",
+    "Flytte noe vekt eller flaska høyere opp mot hodet",
+    "Flytte vektbeltet nedover mot lårene"
+   ],
+   "answer": 2,
+   "explanation": "Når tyngden flyttes mot overkroppen, vipper beina lettere opp.",
+   "optionExplanations": [
+    "Armer bakover flytter tyngden mot beina.",
+    "Mer bly retter ikke opp fordelingen.",
+    "Dette er riktig.",
+    "Det gjør beina enda tyngre."
+   ]
+  },
+  {
+   "id": "p2-teknikk-07",
+   "chapter": "teknikk",
+   "prompt": "Du skal filme nær en bunn med fint slam. Hvilket spark passer best?",
+   "choices": [
+    "Stort flutterspark fra hoften",
+    "Sykkelspark med beina hengende",
+    "Vanlig froskespark med helt utstrakte bein",
+    "Modifisert froskespark med bøyde knær"
+   ],
+   "answer": 3,
+   "explanation": "Bevegelsen er liten og holder vannet bak deg, høyt over bunnen.",
+   "optionExplanations": [
+    "Sparket skyver vann nedover og virvler opp slam.",
+    "Beina jobber rett mot bunnen.",
+    "Det går ofte bra i fritt vann, men beina kommer lavere og bredere enn med bøyde knær.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "p2-teknikk-08",
+   "chapter": "teknikk",
+   "prompt": "Hva kjennetegner et froskespark som gir god fart for innsatsen?",
+   "choices": [
+    "Kraftig tramping nedover med vristene strukket",
+    "Raske, små bevegelser uten opphold mellom sparkene",
+    "Et samlende skyv etterfulgt av en rolig glidefase",
+    "Beina føres raskt frem og sakte tilbake"
+   ],
+   "answer": 2,
+   "explanation": "Glidet utnytter farten fra skyvet før beina føres tilbake.",
+   "optionExplanations": [
+    "Det presser vannet nedover og løfter deg.",
+    "Uten glid brukes mye energi på å motvirke seg selv.",
+    "Dette er riktig.",
+    "Det bremser deg, fordi det raske draget går feil vei."
+   ]
+  },
+  {
+   "id": "p2-teknikk-09",
+   "chapter": "teknikk",
+   "prompt": "Du har kommet for tett på en vrakvegg og vil rett bakover uten å bruke hendene. Hva bruker du?",
+   "choices": [
+    "Flutterspark",
+    "Baklengsspark",
+    "Skyv fra bunnen",
+    "Froskespark"
+   ],
+   "answer": 1,
+   "explanation": "Det skyver vannet forover og flytter deg bakover uten å snu.",
+   "optionExplanations": [
+    "Det driver deg fremover.",
+    "Dette er riktig.",
+    "Det virvler opp bunn og kan skade vrak og utstyr.",
+    "Det driver deg fremover med glid."
+   ]
+  },
+  {
+   "id": "p2-teknikk-10",
+   "chapter": "teknikk",
+   "prompt": "Hva gjør det lettest å holde balansen når du henger stille?",
+   "choices": [
+    "Mest mulig bly samlet på den ene siden av beltet",
+    "Kroppen krøllet sammen som en ball midt i vannet",
+    "Rolige bevegelser, med armer og bein litt ut fra kroppen",
+    "Raske korreksjoner med hendene, med beina helt samlet"
+   ],
+   "answer": 2,
+   "explanation": "En bredere stilling demper rulling, og små bevegelser skaper lite uro.",
+   "optionExplanations": [
+    "Skjev vekt får deg til å rulle.",
+    "En smal, samlet form ruller lettere.",
+    "Dette er riktig.",
+    "Raske bevegelser skaper mer ubalanse enn de retter."
+   ]
+  },
+  {
+   "id": "p2-teknikk-11",
+   "chapter": "teknikk",
+   "prompt": "Du skal dykke der det går strøm langs land. Hvordan legger du helst opp turen?",
+   "choices": [
+    "Slik at du slipper å svømme mot strømmen på slutten",
+    "Slik at dere går så dypt som mulig for å komme under den",
+    "Slik at dere ligger stille og venter til den snur dypt nede",
+    "Slik at du svømmer med strømmen ut og mot den hjem"
+   ],
+   "answer": 0,
+   "explanation": "Da er retur og oppstigning lettest når du har minst gass og krefter.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Strømmen kan ha en annen retning dypt nede, og dybden koster gass og tid.",
+    "Å vente ubestemt på dybden tar gass og bunntid.",
+    "Da kommer det tyngste arbeidet til slutt."
+   ]
+  },
+  {
+   "id": "p2-teknikk-12",
+   "chapter": "teknikk",
+   "prompt": "Du vil ha makkerens oppmerksomhet på et nattdykk. Hva gjør du?",
+   "choices": [
+    "Beveger lysflekken rolig der makkeren kan se den",
+    "Slår lykta av og på flere ganger tett ved hodet",
+    "Lyser makkeren rett i masken til du får svar",
+    "Svinger lykta så raskt du kan i store sirkler"
+   ],
+   "answer": 0,
+   "explanation": "Lyset synes godt i mørket uten å blende.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Det blender og kan tolkes feil.",
+    "Det blender og ødelegger nattsynet.",
+    "Voldsomme bevegelser brukes til å varsle nød og bør ikke brukes til småting."
+   ]
+  },
+  {
+   "id": "p2-teknikk-13",
+   "chapter": "teknikk",
+   "prompt": "Hvorfor krever dykk nær og inni vrak ekstra planlegging?",
+   "choices": [
+    "Trykket er høyere inni et vrak enn utenfor på samme dybde",
+    "Gassforbruket går ned, så man lett blir nede for lenge",
+    "Kompasset virker bedre nær stål, så man kan stole blindt på det",
+    "Liner, garn og ustabile deler kan fange eller stenge deg inne"
+   ],
+   "answer": 3,
+   "explanation": "Faren for å sette seg fast og for dårlig sikt gjør at plan, rutiner og opplæring teller mer.",
+   "optionExplanations": [
+    "Trykket følger dybden, ikke omgivelsene.",
+    "Spenning og arbeid øker ofte forbruket.",
+    "Stål kan tvert imot forstyrre kompasset.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "p2-teknikk-14",
+   "chapter": "teknikk",
+   "prompt": "Du skal gå etter kompass frem og tilbake. Hva er viktig for at nålen skal vise riktig?",
+   "choices": [
+    "Holde kompasset vannrett og unna metall og magneter",
+    "Holde kompasset ved siden av lykta og batteriet",
+    "Holde kompasset loddrett og tett inntil flaska",
+    "Holde kompasset på skrå ned mot bunnen hele tiden"
+   ],
+   "answer": 0,
+   "explanation": "Skjevt kompass kan låse nålen, og metall trekker den ut av retning.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Strøm og magneter kan forstyrre nålen.",
+    "Loddrett kan ikke nålen svinge, og stålflaske forstyrrer.",
+    "Skråstilling får nålen til å ta borti og henge seg."
+   ]
+  },
+  {
+   "id": "p2-teknikk-15",
+   "chapter": "teknikk",
+   "prompt": "Du skal sende opp en SMB fra stoppet. Hva er den viktigste forholdsregelen?",
+   "choices": [
+    "Fylle bøyen helt full på bunnen, så den kommer fortest mulig opp",
+    "Knyte linen fast til vesten før du fyller bøyen",
+    "Ha linen fri, så den ikke fester seg i deg eller utstyret",
+    "Holde hardt i spolen uansett hva som skjer"
+   ],
+   "answer": 2,
+   "explanation": "Henger linen fast, kan bøyen dra deg med opp.",
+   "optionExplanations": [
+    "Gassen utvider seg på vei opp, så litt er nok, og full bøye er vanskelig å styre.",
+    "Da kan bøyen rive deg oppover hvis noe låser seg.",
+    "Dette er riktig.",
+    "Låser linen, må du kunne slippe."
+   ]
+  },
+  {
+   "id": "p2-luft-01",
+   "chapter": "luft",
+   "prompt": "En oppblåst ballong tas fra overflaten ned til 10 meter. Hva skjer med volumet?",
+   "choices": [
+    "Det blir omtrent dobbelt",
+    "Det blir omtrent det samme",
+    "Det blir omtrent halvparten",
+    "Det blir omtrent en tidel"
+   ],
+   "answer": 2,
+   "explanation": "Trykket går fra 1 til 2 bar, og volumet blir halvert.",
+   "optionExplanations": [
+    "Økt trykk presser gassen sammen.",
+    "Gass presses sammen når trykket øker.",
+    "Dette er riktig.",
+    "Trykket dobles, det tidobles ikke."
+   ]
+  },
+  {
+   "id": "p2-luft-02",
+   "chapter": "luft",
+   "prompt": "Hvor endrer et gassvolum seg mest for hver meter du beveger deg?",
+   "choices": [
+    "Nær overflaten",
+    "Likt på alle dybder",
+    "På den største dybden",
+    "Midt i vannsøylen"
+   ],
+   "answer": 0,
+   "explanation": "Der utgjør én meter en større del av det totale trykket.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Trykket øker jevnt, men volumet følger forholdet mellom trykkene.",
+    "Dypt nede er den relative endringen minst.",
+    "Endringen der er mindre enn øverst."
+   ]
+  },
+  {
+   "id": "p2-luft-03",
+   "chapter": "luft",
+   "prompt": "Hvorfor skal du aldri holde pusten mens du stiger med trykkluftutstyr?",
+   "choices": [
+    "Ventilen mister mellomtrykket når du slutter å puste",
+    "Gassen i lungene utvider seg og kan skade lungevevet",
+    "Oksygenet tar slutt før du har nådd overflaten",
+    "Gassen i lungene krymper og gir sug mot trommehinnen"
+   ],
+   "answer": 1,
+   "explanation": "Selv en kort oppstigning på grunt vann gir nok volumøkning til skade.",
+   "optionExplanations": [
+    "Ventilen påvirkes ikke slik av at du holder pusten.",
+    "Dette er riktig.",
+    "Faren er først og fremst overtrykk i lungene.",
+    "Under oppstigning utvider gassen seg."
+   ]
+  },
+  {
+   "id": "p2-luft-04",
+   "chapter": "luft",
+   "prompt": "Du puster like rolig på 30 meter som i overflaten. Hvorfor går flaska likevel fortere tom?",
+   "choices": [
+    "Hvert pust inneholder flere gassmolekyler",
+    "Flaska rommer færre liter når vannet presser",
+    "Lungene blir større og rommer flere liter",
+    "Kroppen bruker fire ganger så mye oksygen"
+   ],
+   "answer": 0,
+   "explanation": "Gassen må ha samme trykk som omgivelsene, så den er tettere.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "En dykkeflaske er stiv og beholder volumet.",
+    "Lungevolumet ved hvert pust er omtrent det samme.",
+    "Oksygenbehovet styres av arbeidet, ikke dybden."
+   ]
+  },
+  {
+   "id": "p2-luft-05",
+   "chapter": "luft",
+   "prompt": "Hvilken opplysning trengs sammen med trykkfall, tid og dybde for å regne ut forbruket ditt på overflaten?",
+   "choices": [
+    "Flaskens volum",
+    "Ventilens alder",
+    "Vanntemperatur",
+    "Draktens type"
+   ],
+   "answer": 0,
+   "explanation": "Trykkfall ganger volum gir liter brukt.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Den inngår ikke i utregningen.",
+    "Temperaturen inngår ikke i den enkle utregningen.",
+    "Den kan påvirke forbruket, men trengs ikke i regnestykket."
+   ]
+  },
+  {
+   "id": "p2-luft-06",
+   "chapter": "luft",
+   "prompt": "Hva skal minimumstrykket dekke?",
+   "choices": [
+    "At flaska har nok trykk til å hindre fukt ved fylling",
+    "At du alene kan bli liggende på bunnen en stund til",
+    "At to dykkere kan komme opp fra dypeste punkt på din gass",
+    "At begge kan svømme tilbake langs bunnen før oppstigningen"
+   ],
+   "answer": 2,
+   "explanation": "Planen må tåle at makkeren mister gassen i det verst tenkelige øyeblikket.",
+   "optionExplanations": [
+    "Det kan være en grunn til ikke å tømme flaska, men er ikke formålet.",
+    "Det er en reserve for oppstigning, ikke ekstra bunntid.",
+    "Dette er riktig.",
+    "Når minimumstrykket er nådd, skal oppstigningen begynne. Forflytning må planlegges i tillegg."
+   ]
+  },
+  {
+   "id": "p2-luft-07",
+   "chapter": "luft",
+   "prompt": "Du når minimumstrykket før den planlagte bunntiden er ute. Hva gjør dere?",
+   "choices": [
+    "Fortsetter til tiden er ute",
+    "Bytter til å puste av makkeren",
+    "Går grunnere og fortsetter turen",
+    "Starter oppstigningen nå"
+   ],
+   "answer": 3,
+   "explanation": "Trykket er en grense i seg selv. Det som kommer først, tid eller trykk, avgjør.",
+   "optionExplanations": [
+    "Da spiser dere av gassen som skal dekke et problem.",
+    "Makkerens gass er ikke en forlengelse av din.",
+    "Planen sier at oppstigningen skal begynne.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "p2-luft-08",
+   "chapter": "luft",
+   "prompt": "Hvorfor planlegges det sjelden med lavere minimumstrykk enn 50 bar, selv om regnestykket gir mindre?",
+   "choices": [
+    "Gassen nederst i flaska inneholder lite oksygen",
+    "Flaska kan ta skade og klappe sammen hvis trykket kommer under 50 bar",
+    "Manometeret kan være unøyaktig og marginen ved forsinkelser liten",
+    "Pusteventilen slutter alltid å gi gass under 50 bar"
+   ],
+   "answer": 2,
+   "explanation": "Et lavt tall gir lite å gå på når noe tar lengre tid.",
+   "optionExplanations": [
+    "Sammensetningen er den samme hele veien.",
+    "En flaske tåler å være tom.",
+    "Dette er riktig.",
+    "Ventiler gir normalt gass lenge etter dette."
+   ]
+  },
+  {
+   "id": "p2-luft-09",
+   "chapter": "luft",
+   "prompt": "Turen går ut langs en vegg og tilbake til samme sted. Hva brukes et snutrykk til?",
+   "choices": [
+    "Å bestemme når dere må skifte til reserveventilen",
+    "Å bestemme når sikkerhetsstoppet er ferdig",
+    "Å bestemme hvor dypt dere får lov til å gå",
+    "Å bestemme når dere må begynne på veien tilbake"
+   ],
+   "answer": 3,
+   "explanation": "Da har dere gass til hjemturen uten å bruke av minimumstrykket.",
+   "optionExplanations": [
+    "Snutrykket handler om retning, ikke ventilbytte.",
+    "Stoppet styres av tid.",
+    "Dybden settes av planen og sertifikatet.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "p2-luft-10",
+   "chapter": "luft",
+   "prompt": "Hvorfor kan dere velge å snu etter en tredel av tilgjengelig gass i stedet for halvparten?",
+   "choices": [
+    "Det halverer forbruket per minutt",
+    "Det gjør at dere ikke lenger trenger et minimumstrykk",
+    "Det gir lengre utstrekning på turen ut",
+    "Det gir mer margin når returen må gå til samme sted"
+   ],
+   "answer": 3,
+   "explanation": "Hjemturen kan bli tyngre enn utturen, for eksempel på grunn av strøm.",
+   "optionExplanations": [
+    "Regelen endrer planen, ikke pusten din.",
+    "Minimumstrykket holdes utenfor uansett.",
+    "Å snu tidligere gir kortere tur ut.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "p2-luft-11",
+   "chapter": "luft",
+   "prompt": "Hva er vanligvis det riktige når du merker tegn til dybderus?",
+   "choices": [
+    "Stige til grunnere vann under kontroll og si fra",
+    "Bli på dybden til kroppen har vent seg til det",
+    "Puste så fort du kan for å lufte ut nitrogenet",
+    "Gå litt dypere for å se om det går over"
+   ],
+   "answer": 0,
+   "explanation": "Virkningen avtar raskt når deltrykket synker.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Vurderingsevnen er nedsatt, og å vente hjelper ikke.",
+    "Rask pust gir dårlig ventilering og lufter ikke ut rusen.",
+    "Virkningen blir sterkere dypere."
+   ]
+  },
+  {
+   "id": "p2-luft-12",
+   "chapter": "luft",
+   "prompt": "Du har svømt hardt mot strømmen og puster raskt og grunt. Hva bør du gjøre?",
+   "choices": [
+    "Øke farten for å bli ferdig med strekningen",
+    "Stoppe, holde deg fast om mulig og puste rolig og helt ut",
+    "Trykke på purgeknappen og puste av boblene",
+    "Holde pusten litt etter hvert innpust, så du sparer på gassen"
+   ],
+   "answer": 1,
+   "explanation": "Hvile og fulle utpust får ut karbondioksid og bryter en ond sirkel.",
+   "optionExplanations": [
+    "Mer arbeid gir mer karbondioksid og kan ende i panikk.",
+    "Dette er riktig.",
+    "Det sløser gass og løser ikke årsaken.",
+    "Da hoper karbondioksid seg opp enda mer."
+   ]
+  },
+  {
+   "id": "p2-luft-13",
+   "chapter": "luft",
+   "prompt": "Hva kan øke gassforbruket mest under et vanlig dykk?",
+   "choices": [
+    "Å bruke nitrox i stedet for luft",
+    "God trim og rolige spark",
+    "Kulde, stress og hardt arbeid",
+    "Lang erfaring og gode rutiner"
+   ],
+   "answer": 2,
+   "explanation": "Alle tre får deg til å puste mer enn planlagt.",
+   "optionExplanations": [
+    "Gassblandingen endrer lite på hvor mye du puster.",
+    "Dette senker forbruket.",
+    "Dette er riktig.",
+    "Ro og teknikk pleier å senke forbruket."
+   ]
+  },
+  {
+   "id": "p2-luft-14",
+   "chapter": "luft",
+   "prompt": "Lufta i flaska smaker eksos, og du får hodepine på land etter en test. Hva er den alvorligste muligheten?",
+   "choices": [
+    "Flaska ble fylt for sakte",
+    "Ventilen har frosset på innsiden",
+    "Flaska inneholder for mye nitrogen",
+    "Lufta kan inneholde karbonmonoksid"
+   ],
+   "answer": 3,
+   "explanation": "Gassen kan komme fra feil plassert inntak eller feil i kompressoren. Flaska skal ikke brukes og fylleren må varsles.",
+   "optionExplanations": [
+    "Sakte fylling gir ikke lukt.",
+    "Frost gir gjerne fri strømming, ikke eksoslukt.",
+    "Ekstra nitrogen lukter og smaker ikke.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "p2-luft-15",
+   "chapter": "luft",
+   "prompt": "Hvorfor er en realistisk verdi for ditt eget forbruk viktig i gassplanen?",
+   "choices": [
+    "Alle voksne bruker det samme, så tallet hentes fra en tabell",
+    "Tallet bestemmer hvor mye nitrogen du tar opp i vevene",
+    "Forbruket varierer mellom personer og dykk, og planen står på tallet",
+    "Computeren virker ikke før verdien er lagt inn av deg"
+   ],
+   "answer": 2,
+   "explanation": "For lavt tall gir en plan som lover mer tid enn du har.",
+   "optionExplanations": [
+    "Forbruket er svært individuelt.",
+    "Nitrogenopptaket følger dybde og tid.",
+    "Dette er riktig.",
+    "Computeren regner dekompresjon uten dette."
+   ]
+  },
+  {
+   "id": "p2-tabell-01",
+   "chapter": "tabell",
+   "prompt": "Hva regnes normalt som bunntiden når du bruker tabell?",
+   "choices": [
+    "Fra du forlater overflaten til oppstigningen starter",
+    "Fra du forlater overflaten til du er oppe igjen",
+    "Fra du når største dybde til oppstigningen starter",
+    "Fra du når største dybde til du er oppe igjen"
+   ],
+   "answer": 0,
+   "explanation": "Nedstigningen tas med, fordi du tar opp nitrogen også da.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Oppstigningen regnes ikke som bunntid.",
+    "Da mangler nedstigningen, og tiden blir for kort.",
+    "Både start og slutt er feil."
+   ]
+  },
+  {
+   "id": "p2-tabell-02",
+   "chapter": "tabell",
+   "prompt": "Hva skiller et dekompresjonsstopp fra et sikkerhetsstopp?",
+   "choices": [
+    "Sikkerhetsstoppet er påkrevd, dekompresjonsstoppet en ekstra margin",
+    "Dekompresjonsstoppet er påkrevd, sikkerhetsstoppet en ekstra margin",
+    "Sikkerhetsstoppet gjelder bare nitrox, dekompresjonsstoppet bare luft",
+    "Dekompresjonsstoppet tas i overflaten, sikkerhetsstoppet på bunnen"
+   ],
+   "answer": 1,
+   "explanation": "Hopper du over et påkrevd stopp, øker risikoen for trykkfallssyke betydelig.",
+   "optionExplanations": [
+    "Det er omvendt.",
+    "Dette er riktig.",
+    "Begge gjelder uansett gass.",
+    "Begge tas i vannet under oppstigningen."
+   ]
+  },
+  {
+   "id": "p2-tabell-03",
+   "chapter": "tabell",
+   "prompt": "Dybden din ligger mellom to dybder i tabellen. Hvilken bruker du?",
+   "choices": [
+    "Gjennomsnittet av de to",
+    "Den som gir lengst tid",
+    "Den grunneste av de to",
+    "Den dypeste av de to"
+   ],
+   "answer": 3,
+   "explanation": "Å runde mot større dybde gir en mer forsiktig plan.",
+   "optionExplanations": [
+    "Tabellen er ikke laget for å regne mellomverdier.",
+    "Det velger bort sikkerhetsmarginen.",
+    "Da regner tabellen med for lite nitrogen.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "p2-tabell-04",
+   "chapter": "tabell",
+   "prompt": "Hva forteller nitrogengruppen (bokstaven) etter et dykk?",
+   "choices": [
+    "Omtrent hvor mye ekstra nitrogen du har igjen i kroppen",
+    "Hvilket sertifikat du må ha for å gjøre det neste dykket",
+    "Hvor mye gass som er igjen i flaska",
+    "Hvor mange dykk du kan ta samme dag"
+   ],
+   "answer": 0,
+   "explanation": "Den brukes til å finne hvordan neste dykk må planlegges.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Gruppen har ingenting med kursnivå å gjøre.",
+    "Det leser du på manometeret.",
+    "Antallet følger ikke direkte av bokstaven."
+   ]
+  },
+  {
+   "id": "p2-tabell-05",
+   "chapter": "tabell",
+   "prompt": "Hva skjer med nitrogengruppen under et langt overflateintervall?",
+   "choices": [
+    "Den nullstilles etter få minutter",
+    "Den flyttes mot en lavere belastning",
+    "Den blir stående til neste døgn",
+    "Den flyttes mot en høyere belastning"
+   ],
+   "answer": 1,
+   "explanation": "Du avgasser i overflaten, så restmengden minker.",
+   "optionExplanations": [
+    "Avgassing tar mange timer.",
+    "Dette er riktig.",
+    "Avgassingen går hele tiden.",
+    "Uten nytt dykk tar du ikke opp ekstra."
+   ]
+  },
+  {
+   "id": "p2-tabell-06",
+   "chapter": "tabell",
+   "prompt": "Hvorfor får et gjentatt dykk kortere tillatt tid enn det samme dykket ville fått som første?",
+   "choices": [
+    "Vannet har høyere trykk senere på dagen",
+    "Du starter med nitrogen igjen fra forrige dykk",
+    "Flaska kan ikke fylles helt full to ganger",
+    "Kroppen slutter å ta opp gass etter ett dykk"
+   ],
+   "answer": 1,
+   "explanation": "Det gamle og det nye legges sammen, så grensen nås tidligere.",
+   "optionExplanations": [
+    "Trykket på en dybde er det samme.",
+    "Dette er riktig.",
+    "Tabellen handler om nitrogen, ikke gass i flaska.",
+    "Da ville tiden blitt lengre, ikke kortere."
+   ]
+  },
+  {
+   "id": "p2-tabell-07",
+   "chapter": "tabell",
+   "prompt": "Hvorfor anbefales ventetid før du flyr etter dykking?",
+   "choices": [
+    "Lavere kabintrykk kan få overskuddsgass til å danne bobler",
+    "Høyere kabintrykk presser nitrogen tilbake i vevene",
+    "Vibrasjoner i flyet frigjør oksygen fra blodet",
+    "Tørr kabinluft gjør at lungene tar skade av gammel gass"
+   ],
+   "answer": 0,
+   "explanation": "Trykkfallet virker som en videre oppstigning.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Trykket i kabinen er lavere enn ved havnivå.",
+    "Det er trykket som betyr noe.",
+    "Tørr luft kan bidra til væsketap, men er ikke hovedgrunnen."
+   ]
+  },
+  {
+   "id": "p2-tabell-08",
+   "chapter": "tabell",
+   "prompt": "Du skal dykke i et vann høyt til fjells. Hvorfor kan du ikke bruke vanlig sjøtabell direkte?",
+   "choices": [
+    "Kaldt fjellvann gjør at kroppen nesten ikke tar opp noe nitrogen",
+    "Vanntrykket øker mye raskere per meter enn i havet",
+    "Oksygenandelen i lufta er halvert så høyt oppe",
+    "Lufttrykket ved overflaten er lavere enn tabellen forutsetter"
+   ],
+   "answer": 3,
+   "explanation": "Trykkforholdet mellom dybde og overflate blir større, så avgassingen må justeres.",
+   "optionExplanations": [
+    "Nitrogen tas opp uansett temperatur.",
+    "Ferskvann gir litt mindre trykkøkning per meter, ikke mye mer.",
+    "Andelen er den samme, det er trykket som er lavere.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "p2-tabell-09",
+   "chapter": "tabell",
+   "prompt": "To computere på samme dykk viser ulik tid igjen uten stopp. Hva er mest sannsynlig og klokest?",
+   "choices": [
+    "Ulik masketype, så hver dykker følger bare sin egen tid",
+    "Ulike batterinivåer, så dere tar gjennomsnittet av tidene",
+    "Ulike modeller eller innstillinger, så dere følger den strengeste",
+    "Den ene er ødelagt, så dere følger den med lengst tid"
+   ],
+   "answer": 2,
+   "explanation": "Algoritmer og konservativitet varierer. Laget bør holde seg til den forsiktigste.",
+   "optionExplanations": [
+    "Masken påvirker ikke beregningen, og makkere skal holde sammen.",
+    "Batteriet styrer ikke regnemodellen.",
+    "Dette er riktig.",
+    "Forskjell er normalt, og lengst tid gir minst margin."
+   ]
+  },
+  {
+   "id": "p2-tabell-10",
+   "chapter": "tabell",
+   "prompt": "Dere ble liggende lenger på bunnen enn planlagt. Hva bør ha vært klart på forhånd?",
+   "choices": [
+    "Ingenting, for tabellen har alltid god nok margin",
+    "En avtale om å stige raskere for å hente inn tiden",
+    "En reserveplan for lengre tid, med stopp og gass",
+    "En avtale om å sløyfe sikkerhetsstoppet denne gangen"
+   ],
+   "answer": 2,
+   "explanation": "Når alternativet er regnet ut før dykket, slipper dere å gjette under vann.",
+   "optionExplanations": [
+    "Marginen er ikke ubegrenset.",
+    "Rask oppstigning øker risikoen betydelig.",
+    "Dette er riktig.",
+    "Lengre tid gir mer behov for stopp, ikke mindre."
+   ]
+  },
+  {
+   "id": "p2-praktisk-01",
+   "chapter": "praktisk",
+   "prompt": "Makkerparet består av en svært erfaren dykker og en nybegynner. Hva styrer planen?",
+   "choices": [
+    "Grensene til den med mest gass",
+    "Grensene til den minst erfarne",
+    "Grensene til den mest erfarne",
+    "Gjennomsnittet av de to"
+   ],
+   "answer": 1,
+   "explanation": "Dykket må være forsvarlig for begge.",
+   "optionExplanations": [
+    "Gass er bare én av flere begrensninger.",
+    "Dette er riktig.",
+    "Da kan den andre havne utenfor det de mestrer.",
+    "Et gjennomsnitt kan fortsatt være for krevende for nybegynneren."
+   ]
+  },
+  {
+   "id": "p2-praktisk-02",
+   "chapter": "praktisk",
+   "prompt": "Du mister makkeren av syne. Hva er den vanlige avtalen?",
+   "choices": [
+    "Fortsette dykket hver for dere og møtes der bunntauet er festet",
+    "Stige raskest mulig direkte til overflaten",
+    "Bli liggende stille til makkeren kommer tilbake",
+    "Søke i omtrent ett minutt, så gjøre en vanlig oppstigning"
+   ],
+   "answer": 3,
+   "explanation": "Da finner dere hverandre igjen i overflaten uten at noen dykker lenge alene.",
+   "optionExplanations": [
+    "Da dykker begge alene uten å vite noe om den andre.",
+    "En for rask oppstigning kan gi alvorlig skade.",
+    "Ubegrenset venting tar gass og bunntid.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "p2-praktisk-03",
+   "chapter": "praktisk",
+   "prompt": "Du kjenner deg urolig og lite opplagt like før dykket. Hva er riktig?",
+   "choices": [
+    "Si ingenting, og se om det går over på dybden",
+    "Bli med, men ta ekstra bly så du kommer raskt ned",
+    "Si fra, og la være å dykke hvis det ikke går over",
+    "Bli med, men gå foran så de andre slipper å vente"
+   ],
+   "answer": 2,
+   "explanation": "Det skal alltid være greit å avstå.",
+   "optionExplanations": [
+    "Uro øker ofte under vann.",
+    "Mer bly løser ikke problemet og gjør kontrollen vanskeligere.",
+    "Dette er riktig.",
+    "Å lede når du er urolig øker risikoen."
+   ]
+  },
+  {
+   "id": "p2-praktisk-04",
+   "chapter": "praktisk",
+   "prompt": "Under dykket oppstår tre små avvik etter hverandre. Hva tilsier god praksis?",
+   "choices": [
+    "Gå dypere for å få ro",
+    "Fortsette, siden ingen er alvorlig",
+    "Vurdere å avbryte dykket",
+    "Vente til en fjerde oppstår"
+   ],
+   "answer": 2,
+   "explanation": "Småting kan bygge seg opp til et stort problem.",
+   "optionExplanations": [
+    "Dypere vann gir mindre margin.",
+    "Summen av dem er det som gjør dem farlige.",
+    "Dette er riktig.",
+    "Det er ingen grunn til å samle flere."
+   ]
+  },
+  {
+   "id": "p2-praktisk-05",
+   "chapter": "praktisk",
+   "prompt": "Noe uventet skjer under vann. Hvilken rekkefølge hjelper deg å unngå å gjøre det verre?",
+   "choices": [
+    "Signaliser, handle, tenk, stopp og pust",
+    "Handle, stopp, signaliser, pust og tenk",
+    "Stig, pust, stopp, tenk og signaliser",
+    "Stopp, signaliser, pust, tenk og handle"
+   ],
+   "answer": 3,
+   "explanation": "Et øyeblikks ro gir et bedre valg og gjør at makkeren vet hva som skjer.",
+   "optionExplanations": [
+    "Du bør stoppe og puste før du handler.",
+    "Å handle først kan skape et nytt problem.",
+    "Å stige før du har oversikt kan være farlig.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "p2-praktisk-06",
+   "chapter": "praktisk",
+   "prompt": "Hva er dykkelederens hovedoppgave på overflaten?",
+   "choices": [
+    "Fylle flaskene mens de andre er i vannet",
+    "Dykke først og vise de andre veien ned",
+    "Ha oversikt over planer, tider og beredskap",
+    "Overta ansvaret for hver dykkers egen sjekk"
+   ],
+   "answer": 2,
+   "explanation": "Lederen må vite hvem som er nede, når de ventes opp og hva som skal skje ved en hendelse.",
+   "optionExplanations": [
+    "Andre oppgaver må ikke ta oppmerksomheten.",
+    "En leder i vannet har dårlig oversikt over resten.",
+    "Dette er riktig.",
+    "Hver dykker har fortsatt ansvar for seg og makkeren."
+   ]
+  },
+  {
+   "id": "p2-praktisk-07",
+   "chapter": "praktisk",
+   "prompt": "Hva hører hjemme i en enkel alarmplan?",
+   "choices": [
+    "Hvor mye bly hver enkelt dykker i gruppen pleier å bruke",
+    "Hvem som ringer hvem, posisjon og hvor oksygenet er",
+    "Når utstyret sist ble brukt i basseng",
+    "Hvilke arter dere venter å se på dykket"
+   ],
+   "answer": 1,
+   "explanation": "I en hendelse må man slippe å lete etter det grunnleggende.",
+   "optionExplanations": [
+    "Det er ikke en del av varslingen.",
+    "Dette er riktig.",
+    "Det hjelper ikke den som skal varsle.",
+    "Det hjelper ikke ved en hendelse."
+   ]
+  },
+  {
+   "id": "p2-praktisk-08",
+   "chapter": "praktisk",
+   "prompt": "Hvorfor gjør dere en makkersjekk rett før vannet?",
+   "choices": [
+    "For å flytte ansvaret for utstyret over til makkeren",
+    "For å regne ut hvor mye nitrogen dere har fra før",
+    "For å slippe å kontrollere eget utstyr tidligere på dagen",
+    "For å fange feil og lære hvordan makkerens utstyr løses ut"
+   ],
+   "answer": 3,
+   "explanation": "Stengt kran eller løs slange oppdages på land, og du vet hvor ting sitter.",
+   "optionExplanations": [
+    "Du har fortsatt ansvar for ditt eget.",
+    "Det finner dere i tabell eller computer.",
+    "Sjekken kommer i tillegg til egen kontroll.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "p2-praktisk-09",
+   "chapter": "praktisk",
+   "prompt": "Dere skal ha signal for at dykkerne må komme opp. Når bør det avtales?",
+   "choices": [
+    "Når det blir behov, fra båtføreren",
+    "Før dykket, slik at alle vet hva det betyr",
+    "Etter det første dykket på dagen",
+    "Det trengs ikke når alle har computer"
+   ],
+   "answer": 1,
+   "explanation": "Et signal virker bare når betydningen er kjent.",
+   "optionExplanations": [
+    "Dykkerne kan ikke få forklaringen da.",
+    "Dette er riktig.",
+    "Behovet kan oppstå allerede på første dykk.",
+    "Computeren varsler ikke om noe som skjer på overflaten."
+   ]
+  },
+  {
+   "id": "p2-praktisk-10",
+   "chapter": "praktisk",
+   "prompt": "Hva er en ulempe ved å ha en ferdig påkledd beredskapsdykker?",
+   "choices": [
+    "Det koster mye å holde dem klare, og de kan selv bli utsatt",
+    "De gjør dykkelederen og alarmplanen overflødig",
+    "De kan ikke hjelpe noen som er under vann",
+    "De gjør det umulig for overflaten å få kontakt med dykkerne"
+   ],
+   "answer": 0,
+   "explanation": "Nytten må veies mot belastningen og risikoen for den som går ned.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Ledelse og plan trengs fortsatt.",
+    "Å hjelpe under vann er nettopp fordelen.",
+    "De kan tvert imot bringe beskjeder ned."
+   ]
+  },
+  {
+   "id": "p2-praktisk-11",
+   "chapter": "praktisk",
+   "prompt": "Hva er en god grunn til å gå gjennom dykket etterpå, også når det gikk bra?",
+   "choices": [
+    "Lære av småting før de blir til hendelser",
+    "Finne ut hvem som skal få skylden neste gang",
+    "Slippe å lage plan for neste dykk",
+    "Nullstille nitrogenet før neste dykk"
+   ],
+   "answer": 0,
+   "explanation": "Erfaring blir til sikkerhet når man tenker over den.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Skyld gjør at folk slutter å si fra.",
+    "Evaluering erstatter ikke planlegging.",
+    "Bare tid gjør det."
+   ]
+  },
+  {
+   "id": "p2-praktisk-12",
+   "chapter": "praktisk",
+   "prompt": "Du skal knyte en fast løkke i enden av et tau, som ikke skal strammes rundt det du legger den over. Hvilken knute?",
+   "choices": [
+    "Dobbelt halvstikk",
+    "Flaggstikk",
+    "Pålestikk",
+    "Båtmannsknop"
+   ],
+   "answer": 2,
+   "explanation": "Pålestikk gir en løkke som holder størrelsen og er lett å løse etterpå.",
+   "optionExplanations": [
+    "Den strammer seg rundt det den er festet til.",
+    "Den brukes til å knyte sammen line og flagg eller to tauender.",
+    "Dette er riktig.",
+    "Den er laget for å holde fast rundt noe, ikke for å være en fast løkke."
+   ]
+  },
+  {
+   "id": "p2-praktisk-13",
+   "chapter": "praktisk",
+   "prompt": "Hva er hensikten med dykkeflagget ved dykkeplassen?",
+   "choices": [
+    "Å vise dykkerne hvor dypt det er under båten",
+    "Å signalisere til dykkerne at de må stige opp",
+    "Å vise at dykkestedet er reservert for fiske",
+    "Å varsle båter om at det er dykkere i vannet"
+   ],
+   "answer": 3,
+   "explanation": "Flagget ber trafikken holde avstand. På nattdykk må det også være belyst.",
+   "optionExplanations": [
+    "Flagget sier ingenting om dybden.",
+    "Oppkalling har egne avtalte signaler.",
+    "Det er ikke flaggets betydning.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "p2-praktisk-14",
+   "chapter": "praktisk",
+   "prompt": "Du finner en bevisstløs dykker på bunnen. Hva er det overordnede målet?",
+   "choices": [
+    "Få dykkeren til overflaten med kontroll på deg selv",
+    "Vente til dykkeren våkner før oppstigningen",
+    "Fylle begge vester helt og la dem skyte opp",
+    "Hente flere dykkere før noe gjøres med dykkeren"
+   ],
+   "answer": 0,
+   "explanation": "Hjelp kan først gis ordentlig på overflaten, og to skadde hjelper ingen.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Å vente forsinker livreddende hjelp.",
+    "Ukontrollert oppstigning kan skade begge.",
+    "Tiden er kritisk."
+   ]
+  },
+  {
+   "id": "p2-praktisk-15",
+   "chapter": "praktisk",
+   "prompt": "En i klubben presser på for et dypere dykk enn du har lyst til. Hva er riktig?",
+   "choices": [
+    "Si nei, og foreslå en plan du er trygg på",
+    "Bli med, men la computeren ta alle valgene",
+    "Bli med første del og snu alene underveis",
+    "Bli med, siden de andre kjenner stedet godt"
+   ],
+   "answer": 0,
+   "explanation": "Du skal ville og være klar. Et godt miljø tar imot et nei.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Computeren erstatter ikke din vurdering.",
+    "Da forlater du makkeren og planen.",
+    "Stedskunnskap gir ikke deg ferdigheten."
+   ]
+  },
+  {
+   "id": "p2-forstehjelp-01",
+   "chapter": "forstehjelp",
+   "prompt": "En dykker er hentet opp og ligger urørlig i båten. Hva sikrer du først?",
+   "choices": [
+    "At dykkeren får noe varmt å drikke",
+    "At du og de andre kan hjelpe uten fare",
+    "At alt dykkeutstyret blir skylt og ryddet",
+    "At dykkerens loggbok blir funnet og lest"
+   ],
+   "answer": 1,
+   "explanation": "Egen sikkerhet kommer først, så det ikke blir flere skadde.",
+   "optionExplanations": [
+    "En som ikke reagerer skal aldri få drikke.",
+    "Dette er riktig.",
+    "Utstyret kan vente.",
+    "Opplysninger kan hentes etter at hjelpen er i gang."
+   ]
+  },
+  {
+   "id": "p2-forstehjelp-02",
+   "chapter": "forstehjelp",
+   "prompt": "Hvilket nummer ringer du i Norge ved mistanke om alvorlig dykkeskade?",
+   "choices": [
+    "110",
+    "113",
+    "116 117",
+    "112"
+   ],
+   "answer": 1,
+   "explanation": "Det er medisinsk nødnummer.",
+   "optionExplanations": [
+    "Det er brann.",
+    "Dette er riktig.",
+    "Det er legevakten, som ikke er for akutte nødstilfeller.",
+    "Det er politiet."
+   ]
+  },
+  {
+   "id": "p2-forstehjelp-03",
+   "chapter": "forstehjelp",
+   "prompt": "Personen reagerer ikke og puster ikke normalt. Hva er forholdet mellom kompresjoner og innblåsninger videre i HLR?",
+   "choices": [
+    "15 kompresjoner og 5 innblåsninger",
+    "30 kompresjoner og 2 innblåsninger",
+    "50 kompresjoner og 10 innblåsninger",
+    "5 kompresjoner og 1 innblåsning"
+   ],
+   "answer": 1,
+   "explanation": "Det er det vanlige forholdet for voksne. Ved drukning starter du med fem innblåsninger før du går over til 30 og 2.",
+   "optionExplanations": [
+    "Dette er ikke anbefalt forhold for voksne.",
+    "Dette er riktig.",
+    "Det gir for lange opphold mellom innblåsningene.",
+    "Det gir for korte serier med kompresjoner."
+   ]
+  },
+  {
+   "id": "p2-forstehjelp-04",
+   "chapter": "forstehjelp",
+   "prompt": "Hva gjør du for å gi en bevisstløs person frie luftveier?",
+   "choices": [
+    "Bøyer hodet forsiktig bakover og løfter haken",
+    "Trekker tunga ut og holder den med fingrene",
+    "Bøyer haken ned mot brystet og støtter nakken",
+    "Legger noe høyt og mykt under bakhodet"
+   ],
+   "answer": 0,
+   "explanation": "Da flyttes tunga bort fra svelget.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Det er ikke anbefalt og kan skade.",
+    "Det kan stenge luftveien.",
+    "Hodet bøyes fremover og kan stenge."
+   ]
+  },
+  {
+   "id": "p2-forstehjelp-05",
+   "chapter": "forstehjelp",
+   "prompt": "En dykker får prikking og nummenhet i beina en halvtime etter dykket. Hva gjør du?",
+   "choices": [
+    "Gir oksygen, legger dykkeren flatt og ringer 113",
+    "Tar dykkeren med ned igjen på et grunt dykk",
+    "Venter til neste dag og ser om det går over",
+    "Ber dykkeren gå en tur for å få i gang blodet"
+   ],
+   "answer": 0,
+   "explanation": "Det kan være trykkfallssyke, som haster selv om plagene virker små.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Ny nedstigning i vannet skal ikke brukes som behandling.",
+    "Forsinket behandling kan gi varig skade.",
+    "Anstrengelse kan forverre tilstanden."
+   ]
+  },
+  {
+   "id": "p2-forstehjelp-06",
+   "chapter": "forstehjelp",
+   "prompt": "Symptomene gir seg etter en stund med oksygen. Hva nå?",
+   "choices": [
+    "Ta av oksygenet og la dykkeren kjøre hjem",
+    "Planlegge et nytt dykk senere samme dag",
+    "Fortsette oksygen og få medisinsk vurdering",
+    "Avlyse varslingen og notere det i loggen"
+   ],
+   "answer": 2,
+   "explanation": "Bedring betyr ikke at skaden er borte, og plagene kan komme tilbake.",
+   "optionExplanations": [
+    "Plagene kan komme tilbake, og dykkeren bør ikke være alene.",
+    "Nytt dykk kan gi alvorlig forverring.",
+    "Dette er riktig.",
+    "Lege bør vurdere selv om det går bedre."
+   ]
+  },
+  {
+   "id": "p2-forstehjelp-07",
+   "chapter": "forstehjelp",
+   "prompt": "Hvilken gass gir du helst ved mistanke om trykkfallssyke?",
+   "choices": [
+    "Vanlig trykkluft fra en flaske",
+    "Nitrox fra flaska, pustet i båten",
+    "Helium fra en blandeflaske",
+    "Så ren oksygen som utstyret gir"
+   ],
+   "answer": 3,
+   "explanation": "Høy oksygenandel hjelper kroppen å kvitte seg med nitrogen og forsyner skadet vev.",
+   "optionExplanations": [
+    "Lufta inneholder mye nitrogen.",
+    "Det gir langt mindre oksygen enn oksygenutstyr.",
+    "Uten oksygen er det livsfarlig.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "p2-forstehjelp-08",
+   "chapter": "forstehjelp",
+   "prompt": "En skadd dykker er ved bevissthet og puster. Hvilken stilling er normalt riktig ved mistanke om trykkfallssyke?",
+   "choices": [
+    "Flatt og i ro",
+    "Stående med støtte",
+    "Med hodet langt under beina",
+    "Sittende og i arbeid"
+   ],
+   "answer": 0,
+   "explanation": "Det er det enkle og anbefalte, så lenge dykkeren puster greit.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Det øker faren for å falle om.",
+    "Sterk helling anbefales ikke og gjør det tyngre å puste.",
+    "Aktivitet kan forverre tilstanden."
+   ]
+  },
+  {
+   "id": "p2-forstehjelp-09",
+   "chapter": "forstehjelp",
+   "prompt": "Hvorfor skal en dykker med mistanke om trykkfallssyke ikke ned i vannet igjen for å behandle seg selv?",
+   "choices": [
+    "Computeren må stå i ro et døgn først",
+    "Boblene forsvinner raskere i båten uten tiltak",
+    "Tilstanden kan forverres langt fra hjelp",
+    "Trykket i vannet har ingen virkning på bobler"
+   ],
+   "answer": 2,
+   "explanation": "Kulde, gassmangel og bevisstløshet i vannet kan bli livsfarlig, og mer nitrogen kan tas opp.",
+   "optionExplanations": [
+    "Computeren er ikke grunnen.",
+    "Uten behandling er det ingen grunn til å vente at det går over.",
+    "Dette er riktig.",
+    "Trykk virker på bobler, men behandlingen må skje kontrollert i trykkammer."
+   ]
+  },
+  {
+   "id": "p2-forstehjelp-10",
+   "chapter": "forstehjelp",
+   "prompt": "Hva bør følge med den skadde videre til behandling?",
+   "choices": [
+    "Vekter, finner og drakten",
+    "Dykkeprofilene, tidene og computeren",
+    "Sertifikatet og kursbevisene deres",
+    "En full flaske fra klubben"
+   ],
+   "answer": 1,
+   "explanation": "Legen kan lettere vurdere skaden når dybder, tider og gass er kjent.",
+   "optionExplanations": [
+    "Utstyret hjelper ikke legen med å velge behandling.",
+    "Dette er riktig.",
+    "Kursnivået sier lite om hva som skjedde.",
+    "Dykkeflasker trengs ikke i behandlingen."
+   ]
+  },
+  {
+   "id": "p2-forstehjelp-11",
+   "chapter": "forstehjelp",
+   "prompt": "Den reddede dykkeren er om bord og får hjelp. Hva mer må passes på?",
+   "choices": [
+    "At dykkeren får en varm dusj med en gang",
+    "At dykkeren ikke blir kald",
+    "At dykkeren blir aktiv for å holde varmen",
+    "At drakten blir på så lenge som mulig uansett"
+   ],
+   "answer": 1,
+   "explanation": "Nedkjøling forverrer tilstanden. Fjern vått og dekk til når det ikke hindrer førstehjelpen.",
+   "optionExplanations": [
+    "Rask oppvarming og ståing kan være uheldig.",
+    "Dette er riktig.",
+    "Aktivitet bør unngås.",
+    "Utstyr som hindrer hjelp skal av."
+   ]
+  },
+  {
+   "id": "p2-forstehjelp-12",
+   "chapter": "forstehjelp",
+   "prompt": "Makkeren har vondt i brystet og hoster rett etter en rask oppstigning. Hva er riktig vurdering?",
+   "choices": [
+    "Det er trolig dybderus som slipper taket sakte",
+    "Det bør behandles med et nytt, langsomt dykk",
+    "Det er trolig bare kulde i halsen og går over av seg selv",
+    "Det kan være lungeskade, så det haster med 113 og oksygen"
+   ],
+   "answer": 3,
+   "explanation": "Utvidet gass kan ha skadet lungevevet.",
+   "optionExplanations": [
+    "Dybderus går raskt over og gir ikke brystsmerter.",
+    "Ny nedstigning skal ikke gjøres.",
+    "Det kan være alvorlig og må ikke avskrives.",
+    "Dette er riktig."
+   ]
+  }
+ ]
+}

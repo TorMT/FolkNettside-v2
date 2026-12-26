@@ -453,4 +453,20 @@ Same PR: `diveSiteParking` reads what the sources say about parking for sites yo
 
 ## Innlogging: feil rettet og flyten fullført — 2026-12-26
 
+Branch `fix/innlogging-komplett`: `fetch` was called as an object method in `folkside-auth.js` and `folk-course-admin.js`, so FolkNet sign-in and public course labels failed in every browser. Added invitation/reset links (`consumeFolkAuthCallback`, runs before routing and analytics), password setup and change (`src/settings/folk-account-panel.js`), opt-in persistent sign-in, and V1's public Google client ID. Tested with unit tests and Chrome at 320/390/1280 px against a simulated server; no real account exists yet. Next: the owner's five steps at the top of `docs/LOGIN_ACCEPTANCE_2026-11-01.md` (site URL, sign-up off, invite, admin row, Google origin), then a real sign-in.
+
+## Dykking: samleside og plan — 2026-12-26
+
+Branch `feat/dykke-plan`: new front page `#/dykking` (`src/dykking/`, `assets/dykking.css`) with one part per depth and a gauge for pressure and air volume. Only the map is live; the other parts are planned in `docs/DYKKING_PLAN.md`, with work packages for separate agents. It has its own entry in the main menu, and the map goes back to it. Also 35 dive sites from the Diversnight 2009 list.
+
 Branch `fix/innlogging-komplett`: `fetch` was called as an object method in `folkside-auth.js` and `folk-course-admin.js`, so FolkNet sign-in and public course labels failed in every browser. Added invitation/reset links (`consumeFolkAuthCallback`, runs before routing and analytics), password setup and change (`src/settings/folk-account-panel.js`), opt-in persistent sign-in, and V1's public Google client ID. Tested with unit tests and Chrome at 320/390/1280 px against a simulated server; no real account exists yet. Supabase and Google are now set up (status at the top of `docs/LOGIN_ACCEPTANCE_2026-11-01.md`; sign-up stays open by the owner's choice). Next: the owner opens the invitation, chooses a password and tries both sign-ins.
+
+Google as a FolkNet sign-in (branch `feat/google-folknet`, 2026-12-26): the settings form has a `data-folk-google` container that `bindFolkAccountPanel` fills with Google's button. Keep it when rebuilding the UI. Drive access is still a separate Google consent. Next: a real sign-in by the owner, checking that the course rights follow.
+
+## Korkemater med stempel, tentativt alternativ — 2026-12-26
+
+Branch `feat/korkemater-stempel`: second model `korkemagasin-stempel` under the existing project `korkemagasin`, imported from 3D Builds version 1798295404-8f35. It is shown as a tentative alternative with a "do not build yet" first step, because three hazards are open: reach from the machine's ends, trapped pressure after an emergency stop, and the carrier meeting leftover bottles. `scripts/import_3d_build.mjs` now reads amounts with units (partdown 3, tab format 4), copies of props, and keeps `web`/`jointNames` away from the newer tool. Tested in Chrome at 320/390/1280 px with three.js served locally; not on a physical phone. Next: resolve the hazards and measure the machine, then re-import to the same slug.
+
+## Dykking: fem deler ute — 2026-12-26
+
+Branch `feat/dykking-sider`: `#/dykking/utstyr`, `teknikk`, `planlegg`, `eksamen` and `gass` are open from the front page. `#/dykking/ovelser` is built, but stays closed on the front page until `src/dykking/driller.js` (animated drills, `mountDrills(root)`) is merged. The diver in `src/dykking/teknikk-dykker.js` is shared; do not draw another one. All 116 questions were answered blind by a second model and compared with the key: 114 agreed, and the key was right in the other two. First aid was checked against the 2024 diving injury poster from Haukeland and nhi.no. The kick motions and the trim model are simplified, and an instructor should look at them. Unit and Chrome tested at 320, 390 and 1440 px.

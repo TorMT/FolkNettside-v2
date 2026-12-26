@@ -1,4 +1,4 @@
-const GOOGLE_GIS_SRC="https://accounts.google.com/gsi/client";
+export const GOOGLE_GIS_SRC="https://accounts.google.com/gsi/client";
 const USERINFO_URL="https://openidconnect.googleapis.com/v1/userinfo";
 const STATIC_CONFIG="./data/google-auth.json";
 const DRIVE_SCOPE="https://www.googleapis.com/auth/drive.file";
@@ -63,7 +63,7 @@ function normalizedConfig(value){
   };
 }
 
-async function loadScriptOnce(src,ready){
+export async function loadScriptOnce(src,ready){
   if(ready?.())return;
   const existing=document.querySelector(`script[data-folk-google-gis="${src}"]`);
   if(existing){

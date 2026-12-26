@@ -22,7 +22,7 @@ try{
  const more=()=>btn("[data-mobile-more-toggle]");
  await wait(()=>more());
  check(more().getBoundingClientRect().height>=44&&more().getBoundingClientRect().right<=frame.contentWindow.innerWidth,"Menu button too small or outside the viewport");
- check(dom().querySelectorAll(".site-menu-main button").length>=6,"The phone menu lacks main entries");
+ check(dom().querySelectorAll(".site-menu-main button").length===7,"The phone menu must have seven main entries");
  more().click();
  check(btn("#mobile-more-menu")&&!btn("#mobile-more-menu").hidden,"Mobile More menu did not open");
  const menu=btn("#mobile-more-menu");

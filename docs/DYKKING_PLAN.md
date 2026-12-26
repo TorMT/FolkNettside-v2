@@ -1,0 +1,120 @@
+# Plan for Dykking
+
+Samlesiden `#/dykking` er ute med kartet og fem av seks deler. Resten bygges som egne pakker, slik at flere agenter kan jobbe samtidig uten å røre de samme filene.
+
+## Mål
+
+En dykker på CMAS P1–P2 skal kunne se hvordan utstyret virker, øve på teknikk og forberede seg til teoriprøven, på mobil og PC. Alt på siden er på norsk. Kartet beholder norsk og engelsk.
+
+## Sidene
+
+| Del | Adresse | Pakke | Status |
+|---|---|---|---|
+| Samleside | `/dykking` | – | Ute |
+| Dykkekart | `/diverse/diving` | – | Ute |
+| Utstyret | `/dykking/utstyr` | A | Ute |
+| Teknikk | `/dykking/teknikk` | B | Ute |
+| Øvelser | `/dykking/ovelser` | C | Bygget, venter på animasjonene |
+| Planlegg dykket | `/dykking/planlegg` | D | Ute |
+| Øv til eksamen | `/dykking/eksamen` | E | Ute |
+| Nitrox og gassblanding | `/dykking/gass` | F | Ute |
+
+Når en del er ferdig, får den `route` i `src/dykking/dykking-sections.js`. Da bytter samlesiden «Under arbeid» med en knapp.
+
+«Dykking» er et eget punkt i hovedmenyen, og tilbakeknappen i kartet går til samlesiden.
+
+## Regler som gjelder alle pakkene
+
+1. **Skriv og tegn selv.** Kursfilene, slidesettet og boka er opphavsrettslig vernet. Bruk fakta, ikke setninger, figurer, bilder eller oppgaver. Ingen kildefiler legges i repoet.
+2. **Eksamensprøvene er fasit for tema, ikke for innhold.** CMAS P2 prøve B og blenderprøve A kan fortsatt være i bruk. Ikke gjengi, omskriv lett eller lenk til spørsmålene. Lag nye spørsmål om samme kunnskap, med andre tall og situasjoner.
+3. **Ingen filmer lastes ned.** Lenk til originalen eller bygg inn med rettighetshaverens egen avspiller. Slidesettet viser til filmer, men har ingen lenker vi kan lese; fant ingen av dem på forbundets YouTube-kanal 26. desember. Lag egne animasjoner.
+4. **Sikkerhet.** Hver side sier at den er repetisjon og ikke erstatter kurs. Ingen side gir klarsignal til et dykk. Tabelltider vises ikke: be leseren bruke sin egen tabell.
+5. **Kontroller før du skriver.** Fysikk regnes ut i kode med test. Førstehjelp kontrolleres mot gjeldende råd fra Norsk Resuscitasjonsråd. Er kildene uenige, si det.
+6. **Tekst.** Klare, korte setninger på bokmål. Ingen navn på personer.
+
+## Felles design
+
+Samme vann som samlesiden: `#0f6382` øverst til `#051c2c` nederst, luft og alt som kan trykkes på i `#ffb35c`, hvit tekst. Luft er alltid oransje, vann alltid blått, også i tegningene. Deler med oksygen er grønne (`#7fe0a8`).
+
+- Tegninger er SVG skrevet i kode, med navn på hver del (`data-part`). Ingen bilder av kjente merker eller modeller.
+- Trykkpunkter: en ring på delen, og en strek til en forklaring som på prosjektsidene (`src/projects/project-scene.js`). På mobil vises forklaringen under tegningen. Hvert punkt er en `button` på minst 44 px.
+- Bevegelse starter når leseren gjør noe. Med `prefers-reduced-motion` vises sluttbildet i stedet.
+- Alt virker med tastatur, og hver tegning har en tekst som sier det samme.
+- Egen CSS-fil per pakke, med prefikset `.dy-`, og filen lastes bare av sin side.
+
+Felles kode finnes allerede og skal brukes:
+
+- `src/dykking/dive-part.js`: `partHTML` (rammen), `figureHTML` og `mountFigure` (tegning med punkter), `animate` (stanser utenfor skjermen og ved redusert bevegelse), `num` og `esc`.
+- `src/dykking/dive-physics.js`: trykk, forbruk, minimumstrykk, snutrykk, maksdybde og blanding. Regn aldri slikt på nytt i en side.
+- `assets/dykking.css`: `.dy-page`, `.dy-figure`, `.dy-control`, `.dy-button`.
+
+En side er `src/dykking/<del>.js` med `pageHTML()` og `mount(root)`, som gir tilbake en funksjon som rydder opp, og `assets/dykking-<del>.css`. Adressene virker allerede, men samlesiden viser ikke delen før den får `route`.
+
+## Pakkene
+
+### A. Utstyret
+
+**Vest (BCD).** Tegning forfra og fra siden med bryter mellom vinge og jakkevest. Punkter: inflatorknapp, tømmeknapp, munnstykke, skulderventil, bunnventil, lavtrykksslange, D-ringer, crotch-stropp og vekter. Et trykk viser luften som går inn eller ut, og hva dykkeren merker. «Prøv selv»: vipp dykkeren og finn ventilen som ligger høyest; bare den slipper ut luft.
+
+**Pusteventil.** Snitt gjennom første og andre trinn. Dra i «pust inn», og se membran, ventilsete og trykk. Bryter for balansert og ubalansert, og for medstrøms og motstrøms ved feil (den ene åpner, den andre stenger).
+
+**Tørrdrakt.** Innventil og utventil, og hvorfor armen løftes. Neopren og skall side om side fra 0 til 30 m.
+
+**Flaske, dobbeltsett, SMB, lykt og instrumenter.** Enkle figurer med to til fem punkter hver. Dobbeltsett: steng en kran og se hva som fortsatt gir gass.
+
+### B. Teknikk
+
+En dykker sett fra siden, bygd av ledd (hode, armer, hofte, knær, ankler).
+
+- **Oppdrift:** skyvere for bly, dybde og pust. Viser luft i vesten og om dykkeren stiger eller synker. Ett kilo for mye bly krever omtrent én liter mer gass.
+- **Trim:** flytt armer, bein og hode. Tyngdepunkt og oppdriftspunkt vises, og dykkeren vipper til de står over hverandre.
+- **Beinspark:** froskespark, modifisert froskespark, flutter og baklengs i sløyfe, med hvor vannet går og om bunnen virvles opp. Hastighet kan senkes.
+- **Dypdykk, strøm, natt og vrak:** kort tekst og én figur hver.
+
+### C. Øvelser
+
+Åtte økter med samme rekkefølge som forbundets øktplaner for nivå 1, i egne ord og med lenke til originalen: pust og ventiler, opp- og nedstigning, sideveis balanse, trim, flutterspark, froskespark, fem grunnferdigheter, og gassdeling med signaler. Hver økt har mål, forkunnskap, oppvarming, øvelse, vanlige feil og tre spørsmål. Utskrift på én side til wetnotes. «Øvd på» lagres i nettleseren, med `try/catch`.
+
+### D. Planlegg dykket
+
+Fire regnere med skyvere, mellomregning og en flaske som tømmes: forbruk per minutt på overflaten, tid på en dybde, minimumstrykk for to, og snutrykk (halvparten og tredjedel). Standardverdier er eksempler, og leseren legger inn sitt eget forbruk. Minimumstrykk vises aldri under 50 bar. Under regnerne: alarmplan, dykkeleder og sjekk av makker.
+
+### E. Øv til eksamen
+
+Bruk quizmotoren som finnes (`src/viewers/quiz-core.js`, `quiz-mistake-bank.js`); ikke lag en ny. Data i `data/dykking/quiz-p2.json` i samme format, med `chapter`, `explanation` og `optionExplanations` på alle spørsmål.
+
+- Minst 80 egne spørsmål: utstyr 15, teknikk 15, luft 15, tabellbegreper 10, praktisk og dykkeledelse 15, førstehjelp 10.
+- Regneoppgaver lages av `dive-physics.js` med nye, runde tall, og svaralternativer fra typiske feil: glemt trykket på overflaten, eller blandet bar og liter.
+- Øvemodus gir svar med en gang. Prøvemodus gir resultat til slutt.
+- En agent skriver, en annen løser alle spørsmålene uten fasit. Uenighet rettes før de legges ut.
+
+### F. Nitrox og gassblanding
+
+For blenderkurs. Maksdybde, oksygentrykk og ekvivalent luftdybde med figur. Deltrykksblanding på papiret, med tom flaske og med rest, og kontroll mot tommelfingerreglene (14 % av sluttrykket for EAN32, 37 % for EAN50). Brannfare, rent utstyr og analyse. Siden forklarer regnestykket, men er ikke en framgangsmåte for å fylle: øverst står det at blanding krever kurs, godkjent anlegg og analyse. Egen quiz, minst 30 spørsmål.
+
+## Feil i kildene som ikke skal kopieres
+
+- Modul 4, tredjedelsregelen: 45 bar × 12 l / (20 l/min × 3,5 bar) er **7,7 minutter**. Lysbildet skriver 11,5.
+- Modul 4, tilgjengelig gass: 135 bar × 12 l / (20 × 3,5) er **23 minutter**. Lysbildet skriver 16 l/min.
+- Minimumstrykk bruker 40 l/min for to dykkere og 2,5 bar i snitt. Begge er antakelser og skal kunne endres.
+- «Fem innblåsninger» ved drukning: kontroller mot nyeste råd for voksne før det blir et spørsmål.
+- Grensen på 30 m gjelder P2. Skriv hvilket sertifikat en grense gjelder for.
+
+## Rekkefølge
+
+1. Felles kode (ferdig).
+2. Alle pakkene samtidig, hver i sin egen arbeidskopi. D og F gjøres av samme agent.
+3. Kontroll: spørsmålene løses av en annen agent, og alle sidene ses gjennom før de flettes.
+4. Søk i `buildSearchIndex` og siste gjennomgang.
+
+Hver pakke er én PR og eier bare egne filer: `src/dykking/<del>.js`, `assets/dykking-<del>.css`, `data/dykking/<del>*.json` og `tests/dykking-<del>.test.mjs`. Endringer i `src/app.js`, `lazy-routes.js` og `dykking-sections.js` gjøres av den som fletter.
+
+## Til agentene
+
+Sonnet bygger. Les `AGENTS.md`, denne planen og `src/dykking/` først. Kursfilene ligger som tekst i arbeidsområdet, ikke i repoet; les bare modulen pakken trenger. Lever med grønn `npm test`, skjermbilder på 390 og 1440 px, tastatur prøvd, og en liste over fakta med hvor de er kontrollert.
+
+En pakke er ferdig når den virker på 320 px uten vannrett rulling, uten mus, med redusert bevegelse og uten nett etter første lasting.
+
+## Kilder
+
+Forbundets P2-moduler 1–6, øktplaner nivå 1 på slides.com, blenderkurs fra forbundet og boka fra Dansk Sportsdykker Forbund. Bare fakta brukes.
