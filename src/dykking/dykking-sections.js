@@ -1,0 +1,42 @@
+// The parts of the diving section, from the surface and down. A part without a
+// route is planned: docs/DYKKING_PLAN.md says what it will hold.
+export const DIVE_SECTIONS=[
+  {id:"kart",depth:0,title:"Dykkekart",route:"/diverse/diving",action:"Åpne kartet",
+    lead:"Finn et sted, se dybde, parkering, vær og tidevann, og loggfør dykket etterpå.",
+    points:["Steder i hele Norge og ute i verden","Landdykk med parkering er merket P","Egen dykkelogg i nettleseren"]},
+  {id:"utstyr",depth:5,title:"Utstyret",route:null,
+    lead:"Trykk på en vest, en ventil eller en drakt og se hva hver del gjør mens gassen strømmer.",
+    points:["BCD: inflator, dump, skulderventil og hurtigtømming","Pusteventilen: første og andre trinn","Tørrdrakt, flaske, SMB og spole"]},
+  {id:"teknikk",depth:10,title:"Teknikk",route:null,
+    lead:"Pust, balanse, trim og beinspark forklart med en dykker du kan styre selv.",
+    points:["Oppdrift: endre bly, dybde og pust","Trim: flytt armer, bein og hode","Froskespark, flutterspark og baklengs"]},
+  {id:"ovelser",depth:15,title:"Øvelser",route:null,
+    lead:"Åtte korte økter å ta med i vannet, fra oppdrift på bunnen til gassdeling.",
+    points:["Mål, oppvarming, øvelse og spørsmål etterpå","Lag for wetnotes og utskrift","Kryss av det du har øvd på"]},
+  {id:"planlegging",depth:20,title:"Planlegg dykket",route:null,
+    lead:"Regn ut luftforbruk, minimumstrykk og snutrykk, og se hvorfor svaret blir som det blir.",
+    points:["Forbruk på overflaten og i dybden","Når dere må snu, og når dere må opp","Alarmplan og dykkeleder"]},
+  {id:"eksamen",depth:25,title:"Øv til eksamen",route:null,
+    lead:"Egne spørsmål med forklaring på hvert svar, sortert etter tema.",
+    points:["CMAS P2: utstyr, teknikk, luft, tabell og redning","Regneoppgaver med nye tall hver gang","Feil du gjør, kommer igjen til de sitter"]},
+  {id:"gass",depth:30,title:"Nitrox og gassblanding",route:null,
+    lead:"Gassene, grensene og regnestykkene bak nitrox, for deg som går blenderkurs.",
+    points:["Maksdybde og oksygentrykk","Deltrykksblanding, trinn for trinn på papiret","Brannfare, rent utstyr og analyse"]}
+];
+
+/** Pressure in bar and what is left of one litre of surface air at a depth in metres. */
+export function waterAt(depth){
+  const metres=Math.max(0,Number(depth)||0),pressure=1+metres/10;
+  return {pressure,litres:1/pressure};
+}
+
+/** The depth between two section positions, from how far down the page the reader is. */
+export function depthAtScroll(line,stops){
+  if(!stops.length)return 0;
+  if(line<=stops[0].top)return stops[0].depth;
+  for(let i=1;i<stops.length;i++){
+    const from=stops[i-1],to=stops[i];
+    if(line<to.top)return from.depth+(to.depth-from.depth)*(line-from.top)/Math.max(1,to.top-from.top);
+  }
+  return stops.at(-1).depth;
+}

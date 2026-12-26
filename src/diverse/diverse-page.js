@@ -1,8 +1,9 @@
-import {hubHTML} from "../shell/hub-page.js?v=7cd85943fc0f42d3ed24e1898ef89acd1ad42648";
+import {hubHTML} from "../shell/hub-page.js?v=db63f5cc3d97cbf5ed61d8a09d6b07ada2cbb3ea";
 
 /** The Diverse page. A module in DIVERSE_MODULES must be in one of the groups. */
 export const DIVERSE_GROUPS=[
   {name:"Ute",items:[
+    {id:"dykking",title:"Dykking",text:"Kart, utstyr, teknikk og øving til eksamen på ett sted.",route:"/dykking"},
     {id:"diving",title:"Dykkekart",text:"Dykkesteder med dybde, vind og arter, og egen dykkelogg.",route:"/diverse/diving"},
     {id:"bilder",title:"Bilder",text:"Album fra turer, jakt og dykking.",route:"/diverse/bilder"}]},
   {name:"Mat og gård",items:[

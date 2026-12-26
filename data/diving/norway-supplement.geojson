@@ -2,7 +2,7 @@
  "type": "FeatureCollection",
  "metadata": {
   "title": "Norge – nye steder desember 2026",
-  "records": 364,
+  "records": 399,
   "source_kind": "Selected facts from cited public sources; own wording",
   "created": "2026-12-21"
  },
@@ -14654,6 +14654,1104 @@
     "verified_date": "2026-12-26",
     "Fylke": "Østfold",
     "Kommune": "Fredrikstad"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.03839,
+     59.04473
+    ]
+   },
+   "properties": {
+    "ID": "LC406",
+    "Navn": "Vadskjæret",
+    "Land": "Norge",
+    "Område": "Sørlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": 59.04473,
+    "Lon": 10.03839,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Omtrentlig kartpunkt fra Kartverkets stedsnavn (CC BY 4.0).",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Vestfold",
+    "Kommune": "Larvik"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.55952,
+     67.27766
+    ]
+   },
+   "properties": {
+    "ID": "LC407",
+    "Navn": "Mørkvedbukta",
+    "Land": "Norge",
+    "Område": "Nord-Norge",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": 67.27766,
+    "Lon": 14.55952,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Omtrentlig kartpunkt fra Kartverkets stedsnavn (CC BY 4.0).",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Nordland",
+    "Kommune": "Bodø"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.06581,
+     61.59199
+    ]
+   },
+   "properties": {
+    "ID": "LC408",
+    "Navn": "Furuholmen, Florø",
+    "Land": "Norge",
+    "Område": "Vestlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": 61.59199,
+    "Lon": 5.06581,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Omtrentlig kartpunkt fra Kartverkets stedsnavn (CC BY 4.0).",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Vestland",
+    "Kommune": "Kinn"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.24059,
+     59.43442
+    ]
+   },
+   "properties": {
+    "ID": "LC409",
+    "Navn": "Kvalsvik",
+    "Land": "Norge",
+    "Område": "Vestlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": 59.43442,
+    "Lon": 5.24059,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Omtrentlig kartpunkt fra Kartverkets stedsnavn (CC BY 4.0).",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Rogaland",
+    "Kommune": "Haugesund"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.96516,
+     62.24825
+    ]
+   },
+   "properties": {
+    "ID": "LC410",
+    "Navn": "Rjåneset",
+    "Land": "Norge",
+    "Område": "Vestlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": 62.24825,
+    "Lon": 5.96516,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Omtrentlig kartpunkt fra Kartverkets stedsnavn (CC BY 4.0).",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Møre og Romsdal",
+    "Kommune": "Ørsta"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.07937,
+     61.21088
+    ]
+   },
+   "properties": {
+    "ID": "LC411",
+    "Navn": "Skjeggestranda",
+    "Land": "Norge",
+    "Område": "Vestlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": 61.21088,
+    "Lon": 6.07937,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Omtrentlig kartpunkt fra Kartverkets stedsnavn (CC BY 4.0).",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Vestland",
+    "Kommune": "Høyanger"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.70131,
+     59.90369
+    ]
+   },
+   "properties": {
+    "ID": "LC412",
+    "Navn": "Bygdøynes",
+    "Land": "Norge",
+    "Område": "Østlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": 59.90369,
+    "Lon": 10.70131,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Omtrentlig kartpunkt fra Kartverkets stedsnavn (CC BY 4.0).",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Oslo",
+    "Kommune": "Oslo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.42511,
+     68.44651
+    ]
+   },
+   "properties": {
+    "ID": "LC413",
+    "Navn": "Vassvika",
+    "Land": "Norge",
+    "Område": "Nord-Norge",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": 68.44651,
+    "Lon": 17.42511,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Omtrentlig kartpunkt fra Kartverkets stedsnavn (CC BY 4.0).",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Nordland",
+    "Kommune": "Narvik"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC414",
+    "Navn": "Fagertun",
+    "Land": "Norge",
+    "Område": "Østlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Akershus",
+    "Kommune": "Asker"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC415",
+    "Navn": "Lyktvor",
+    "Land": "Norge",
+    "Område": "Vestlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Vestland",
+    "Kommune": "Vik"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC416",
+    "Navn": "Dagsvika",
+    "Land": "Norge",
+    "Område": "Nord-Norge",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Nordland",
+    "Kommune": "Vefsn"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC417",
+    "Navn": "Ikornnes havn",
+    "Land": "Norge",
+    "Område": "Vestlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Møre og Romsdal",
+    "Kommune": "Sykkylven"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC418",
+    "Navn": "Måge, Sørfjorden",
+    "Land": "Norge",
+    "Område": "Vestlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Vestland",
+    "Kommune": "Ullensvang"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC419",
+    "Navn": "Tronvik",
+    "Land": "Norge",
+    "Område": "Østlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Østfold",
+    "Kommune": "Moss"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC420",
+    "Navn": "Jakobsnes kai",
+    "Land": "Norge",
+    "Område": "Nord-Norge",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Finnmark",
+    "Kommune": "Sør-Varanger"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC421",
+    "Navn": "Ytrebyfjæra",
+    "Land": "Norge",
+    "Område": "Nord-Norge",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Finnmark",
+    "Kommune": "Vadsø"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC422",
+    "Navn": "Kalkbrenneriet, Mjøsa",
+    "Land": "Norge",
+    "Område": "Østlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Innlandet",
+    "Kommune": "Hamar"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC423",
+    "Navn": "Hellandsberg",
+    "Land": "Norge",
+    "Område": "Nord-Norge",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Nordland",
+    "Kommune": "Hamarøy"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC424",
+    "Navn": "Skolebukt",
+    "Land": "Norge",
+    "Område": "Nord-Norge",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Finnmark",
+    "Kommune": "Alta"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC425",
+    "Navn": "Ylvisåker",
+    "Land": "Norge",
+    "Område": "Vestlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Vestland",
+    "Kommune": "Sogndal"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC426",
+    "Navn": "Croftholmen",
+    "Land": "Norge",
+    "Område": "Sørlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Telemark",
+    "Kommune": "Bamble"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC427",
+    "Navn": "Renna",
+    "Land": "Norge",
+    "Område": "Sørlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Agder",
+    "Kommune": "Tvedestrand"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC428",
+    "Navn": "Steinbrygga, Høysand",
+    "Land": "Norge",
+    "Område": "Østlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Østfold",
+    "Kommune": "Sarpsborg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC429",
+    "Navn": "Ekkilsøya",
+    "Land": "Norge",
+    "Område": "Vestlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Møre og Romsdal",
+    "Kommune": "Averøy"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC430",
+    "Navn": "Steinvik lager",
+    "Land": "Norge",
+    "Område": "Trøndelag",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Trøndelag",
+    "Kommune": "Stjørdal"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC431",
+    "Navn": "Badelagunen i Aurland",
+    "Land": "Norge",
+    "Område": "Vestlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Vestland",
+    "Kommune": "Aurland"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC432",
+    "Navn": "Sanviken",
+    "Land": "Norge",
+    "Område": "Østlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Telemark",
+    "Kommune": "Tinn"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC433",
+    "Navn": "Kongebrygga",
+    "Land": "Norge",
+    "Område": "Nord-Norge",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Nordland",
+    "Kommune": "Brønnøy"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC434",
+    "Navn": "Røyrvik",
+    "Land": "Norge",
+    "Område": "Vestlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Vestland",
+    "Kommune": "Kvinnherad"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC435",
+    "Navn": "Lundkaia, Finnsnes",
+    "Land": "Norge",
+    "Område": "Nord-Norge",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Troms",
+    "Kommune": "Senja"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC436",
+    "Navn": "Saltkjelen",
+    "Land": "Norge",
+    "Område": "Vestlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Møre og Romsdal",
+    "Kommune": "Kristiansund"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC437",
+    "Navn": "Hydrostranda, Bamble",
+    "Land": "Norge",
+    "Område": "Sørlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Telemark",
+    "Kommune": "Bamble"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC438",
+    "Navn": "Hydrostranda, Porsgrunn",
+    "Land": "Norge",
+    "Område": "Sørlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Telemark",
+    "Kommune": "Porsgrunn"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC439",
+    "Navn": "Engelsviken molo",
+    "Land": "Norge",
+    "Område": "Østlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Østfold",
+    "Kommune": "Fredrikstad"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC440",
+    "Navn": "Røyra",
+    "Land": "Norge",
+    "Område": "Vestlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpent forum; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Dykkeklubber brukte stedet til nattdykket Diversnight i 2009. Dybde og adkomst er ikke oppgitt. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/forum-for-alt-mulig/30109-diversnight-2009"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Møre og Romsdal",
+    "Kommune": "Herøy"
    }
   }
  ]

@@ -1,8 +1,8 @@
-import {escapeHTML,extension,fetchBoundedBuffer,previewContentURL} from "../utils.js?v=7cd85943fc0f42d3ed24e1898ef89acd1ad42648";
-import {OFFICE_LIMITS,validateOfficeArchive,limitedOfficeXML,assertOfficeWorksheetBounds} from "../office-safety.js?v=7cd85943fc0f42d3ed24e1898ef89acd1ad42648";
-import {getJSZip} from "../../vendor/jszip.js?v=7cd85943fc0f42d3ed24e1898ef89acd1ad42648";
-import {spreadsheetCellHTML} from "../xlsx-formulas.js?v=7cd85943fc0f42d3ed24e1898ef89acd1ad42648";
-import {createDomFinder} from "../dom-search.js?v=7cd85943fc0f42d3ed24e1898ef89acd1ad42648";
+import {escapeHTML,extension,fetchBoundedBuffer,previewContentURL} from "../utils.js?v=db63f5cc3d97cbf5ed61d8a09d6b07ada2cbb3ea";
+import {OFFICE_LIMITS,validateOfficeArchive,limitedOfficeXML,assertOfficeWorksheetBounds} from "../office-safety.js?v=db63f5cc3d97cbf5ed61d8a09d6b07ada2cbb3ea";
+import {getJSZip} from "../../vendor/jszip.js?v=db63f5cc3d97cbf5ed61d8a09d6b07ada2cbb3ea";
+import {spreadsheetCellHTML} from "../xlsx-formulas.js?v=db63f5cc3d97cbf5ed61d8a09d6b07ada2cbb3ea";
+import {createDomFinder} from "../dom-search.js?v=db63f5cc3d97cbf5ed61d8a09d6b07ada2cbb3ea";
 
 function parseXML(text){
   const doc=new DOMParser().parseFromString(text,"application/xml");

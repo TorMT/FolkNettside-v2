@@ -1,0 +1,8570 @@
+{
+ "v": 1,
+ "slug": "korkemagasin-stempel",
+ "project": "korkemagasin",
+ "title": "Korkemater med stempel (tentativt)",
+ "imported": "2026-12-26",
+ "sourceVersion": "1798295404-8f35",
+ "up": "z",
+ "model": "model.glb?v=6b0dc45972",
+ "bodies": [
+  {
+   "name": "sheet",
+   "file": "tray_sheet",
+   "label": "Baneplate",
+   "color": "#e3e6e8",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "designation": "Aluminiumsplate 3 mm, 925 x 682 mm",
+   "bounds": [
+    35,
+    82.613,
+    334.443,
+    960,
+    742.151,
+    513.856
+   ]
+  },
+  {
+   "name": "walls_l[0]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    41.5,
+    95.48,
+    341.482,
+    51.5,
+    481.541,
+    453.893
+   ]
+  },
+  {
+   "name": "walls_l[1]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    136.5,
+    95.48,
+    341.482,
+    146.5,
+    481.541,
+    453.893
+   ]
+  },
+  {
+   "name": "walls_l[2]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    231.5,
+    95.48,
+    341.482,
+    241.5,
+    481.541,
+    453.893
+   ]
+  },
+  {
+   "name": "walls_l[3]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    326.5,
+    95.48,
+    341.482,
+    336.5,
+    481.541,
+    453.893
+   ]
+  },
+  {
+   "name": "walls_l[4]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    421.5,
+    95.48,
+    341.482,
+    431.5,
+    481.541,
+    453.893
+   ]
+  },
+  {
+   "name": "walls_l[5]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    516.5,
+    95.48,
+    341.482,
+    526.5,
+    481.541,
+    453.893
+   ]
+  },
+  {
+   "name": "walls_l[6]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    611.5,
+    95.48,
+    341.482,
+    621.5,
+    481.541,
+    453.893
+   ]
+  },
+  {
+   "name": "walls_l[7]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    706.5,
+    95.48,
+    341.482,
+    716.5,
+    481.541,
+    453.893
+   ]
+  },
+  {
+   "name": "walls_l[8]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    801.5,
+    95.48,
+    341.482,
+    811.5,
+    481.541,
+    453.893
+   ]
+  },
+  {
+   "name": "walls_l[9]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    896.5,
+    95.48,
+    341.482,
+    906.5,
+    481.541,
+    453.893
+   ]
+  },
+  {
+   "name": "walls_r[0]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    88.5,
+    95.48,
+    341.482,
+    98.5,
+    481.541,
+    453.893
+   ]
+  },
+  {
+   "name": "walls_r[1]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    183.5,
+    95.48,
+    341.482,
+    193.5,
+    481.541,
+    453.893
+   ]
+  },
+  {
+   "name": "walls_r[2]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    278.5,
+    95.48,
+    341.482,
+    288.5,
+    481.541,
+    453.893
+   ]
+  },
+  {
+   "name": "walls_r[3]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    373.5,
+    95.48,
+    341.482,
+    383.5,
+    481.541,
+    453.893
+   ]
+  },
+  {
+   "name": "walls_r[4]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    468.5,
+    95.48,
+    341.482,
+    478.5,
+    481.541,
+    453.893
+   ]
+  },
+  {
+   "name": "walls_r[5]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    563.5,
+    95.48,
+    341.482,
+    573.5,
+    481.541,
+    453.893
+   ]
+  },
+  {
+   "name": "walls_r[6]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    658.5,
+    95.48,
+    341.482,
+    668.5,
+    481.541,
+    453.893
+   ]
+  },
+  {
+   "name": "walls_r[7]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    753.5,
+    95.48,
+    341.482,
+    763.5,
+    481.541,
+    453.893
+   ]
+  },
+  {
+   "name": "walls_r[8]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    848.5,
+    95.48,
+    341.482,
+    858.5,
+    481.541,
+    453.893
+   ]
+  },
+  {
+   "name": "walls_r[9]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    943.5,
+    95.48,
+    341.482,
+    953.5,
+    481.541,
+    453.893
+   ]
+  },
+  {
+   "name": "lid",
+   "file": "lid",
+   "label": "Klart lokk over banene",
+   "color": "#bfe3f2",
+   "material": "Polycarbonate",
+   "made": "saw then drill",
+   "bought": false,
+   "designation": "Polykarbonatplate 3 mm klar, 925 x 338 mm",
+   "bounds": [
+    35,
+    121.749,
+    358.389,
+    960,
+    449.009,
+    448.767
+   ]
+  },
+  {
+   "name": "gate",
+   "file": "gate",
+   "label": "Sorteringslist",
+   "color": "#e07b39",
+   "material": "304 stainless",
+   "made": "saw then drill then grind",
+   "bought": false,
+   "designation": "Flattstål rustfritt 30x3, 925 mm",
+   "bounds": [
+    35,
+    474.06,
+    448.968,
+    960,
+    484.723,
+    478.723
+   ]
+  },
+  {
+   "name": "funnel_a[0]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    119.81,
+    481.892,
+    444.397,
+    146.5,
+    515.043,
+    462.87
+   ]
+  },
+  {
+   "name": "funnel_a[1]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    214.81,
+    481.892,
+    444.397,
+    241.5,
+    515.043,
+    462.87
+   ]
+  },
+  {
+   "name": "funnel_a[2]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    309.81,
+    481.892,
+    444.397,
+    336.5,
+    515.043,
+    462.87
+   ]
+  },
+  {
+   "name": "funnel_a[3]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    404.81,
+    481.892,
+    444.397,
+    431.5,
+    515.043,
+    462.87
+   ]
+  },
+  {
+   "name": "funnel_a[4]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    499.81,
+    481.892,
+    444.397,
+    526.5,
+    515.043,
+    462.87
+   ]
+  },
+  {
+   "name": "funnel_a[5]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    594.81,
+    481.892,
+    444.397,
+    621.5,
+    515.043,
+    462.87
+   ]
+  },
+  {
+   "name": "funnel_a[6]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    689.81,
+    481.892,
+    444.397,
+    716.5,
+    515.043,
+    462.87
+   ]
+  },
+  {
+   "name": "funnel_a[7]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    784.81,
+    481.892,
+    444.397,
+    811.5,
+    515.043,
+    462.87
+   ]
+  },
+  {
+   "name": "funnel_a[8]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    879.81,
+    481.892,
+    444.397,
+    906.5,
+    515.043,
+    462.87
+   ]
+  },
+  {
+   "name": "funnel_b[0]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    88.5,
+    481.891,
+    444.397,
+    115.191,
+    515.043,
+    462.87
+   ]
+  },
+  {
+   "name": "funnel_b[1]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    183.5,
+    481.891,
+    444.397,
+    210.191,
+    515.043,
+    462.87
+   ]
+  },
+  {
+   "name": "funnel_b[2]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    278.5,
+    481.891,
+    444.397,
+    305.191,
+    515.043,
+    462.87
+   ]
+  },
+  {
+   "name": "funnel_b[3]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    373.5,
+    481.891,
+    444.397,
+    400.191,
+    515.043,
+    462.87
+   ]
+  },
+  {
+   "name": "funnel_b[4]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    468.5,
+    481.891,
+    444.397,
+    495.191,
+    515.043,
+    462.87
+   ]
+  },
+  {
+   "name": "funnel_b[5]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    563.5,
+    481.891,
+    444.397,
+    590.191,
+    515.043,
+    462.87
+   ]
+  },
+  {
+   "name": "funnel_b[6]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    658.5,
+    481.891,
+    444.397,
+    685.191,
+    515.043,
+    462.87
+   ]
+  },
+  {
+   "name": "funnel_b[7]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    753.5,
+    481.891,
+    444.397,
+    780.191,
+    515.043,
+    462.87
+   ]
+  },
+  {
+   "name": "funnel_b[8]",
+   "file": "wall",
+   "label": "Banevegg, vinkel 10x10",
+   "color": "#dfe2e4",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    848.5,
+    481.891,
+    444.397,
+    875.191,
+    515.043,
+    462.87
+   ]
+  },
+  {
+   "name": "rim_left",
+   "file": "hopper_rim",
+   "label": "Skuffekant, vinkel 50x50",
+   "color": "#d9dcde",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    32,
+    476.914,
+    440.25,
+    82,
+    742.928,
+    556.357
+   ]
+  },
+  {
+   "name": "rim_right",
+   "file": "hopper_rim",
+   "label": "Skuffekant, vinkel 50x50",
+   "color": "#d9dcde",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    913,
+    476.914,
+    440.25,
+    963,
+    742.928,
+    556.357
+   ]
+  },
+  {
+   "name": "rim_back",
+   "file": "plain_rim",
+   "label": "Skuffekant bak, vinkel 50x50",
+   "color": "#d9dcde",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    32,
+    697.529,
+    492.998,
+    963,
+    746.602,
+    554.235
+   ]
+  },
+  {
+   "name": "cross[0]",
+   "file": "profile",
+   "label": "Aluminiumsprofil 40x40",
+   "color": "#cfd3d6",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    66,
+    136.965,
+    310.491,
+    929,
+    185.056,
+    358.582
+   ]
+  },
+  {
+   "name": "cross[1]",
+   "file": "profile",
+   "label": "Aluminiumsprofil 40x40",
+   "color": "#cfd3d6",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    66,
+    419.981,
+    386.325,
+    929,
+    468.072,
+    434.416
+   ]
+  },
+  {
+   "name": "cross[2]",
+   "file": "profile",
+   "label": "Aluminiumsprofil 40x40",
+   "color": "#cfd3d6",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    66,
+    651.804,
+    448.442,
+    929,
+    699.894,
+    496.532
+   ]
+  },
+  {
+   "name": "mounts[0]",
+   "file": "mount",
+   "label": "Vibrasjonsdempere",
+   "color": "#2b2e33",
+   "material": "Natural rubber",
+   "made": null,
+   "bought": true,
+   "designation": "Gummidemper 25x20, M6 skrue i begge ender",
+   "bounds": [
+    72.51,
+    154.115,
+    292.665,
+    97.5,
+    183.435,
+    318.452
+   ]
+  },
+  {
+   "name": "mounts[1]",
+   "file": "mount",
+   "label": "Vibrasjonsdempere",
+   "color": "#2b2e33",
+   "material": "Natural rubber",
+   "made": null,
+   "bought": true,
+   "designation": "Gummidemper 25x20, M6 skrue i begge ender",
+   "bounds": [
+    897.51,
+    154.115,
+    292.665,
+    922.5,
+    183.435,
+    318.452
+   ]
+  },
+  {
+   "name": "mounts[2]",
+   "file": "mount",
+   "label": "Vibrasjonsdempere",
+   "color": "#2b2e33",
+   "material": "Natural rubber",
+   "made": null,
+   "bought": true,
+   "designation": "Gummidemper 25x20, M6 skrue i begge ender",
+   "bounds": [
+    72.51,
+    437.132,
+    368.499,
+    97.5,
+    466.451,
+    394.286
+   ]
+  },
+  {
+   "name": "mounts[3]",
+   "file": "mount",
+   "label": "Vibrasjonsdempere",
+   "color": "#2b2e33",
+   "material": "Natural rubber",
+   "made": null,
+   "bought": true,
+   "designation": "Gummidemper 25x20, M6 skrue i begge ender",
+   "bounds": [
+    897.51,
+    437.132,
+    368.499,
+    922.5,
+    466.451,
+    394.286
+   ]
+  },
+  {
+   "name": "mounts[4]",
+   "file": "mount",
+   "label": "Vibrasjonsdempere",
+   "color": "#2b2e33",
+   "material": "Natural rubber",
+   "made": null,
+   "bought": true,
+   "designation": "Gummidemper 25x20, M6 skrue i begge ender",
+   "bounds": [
+    72.51,
+    668.954,
+    430.615,
+    97.5,
+    698.273,
+    456.403
+   ]
+  },
+  {
+   "name": "mounts[5]",
+   "file": "mount",
+   "label": "Vibrasjonsdempere",
+   "color": "#2b2e33",
+   "material": "Natural rubber",
+   "made": null,
+   "bought": true,
+   "designation": "Gummidemper 25x20, M6 skrue i begge ender",
+   "bounds": [
+    897.51,
+    668.954,
+    430.615,
+    922.5,
+    698.273,
+    456.403
+   ]
+  },
+  {
+   "name": "rails[0]",
+   "file": "rail_profile",
+   "label": "Skråskinne 40x40",
+   "color": "#cfd3d6",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "designation": "Aluminiumsprofil 40x40, spor 8, 605 mm",
+   "bounds": [
+    65,
+    140.454,
+    248.98,
+    105,
+    735.192,
+    444.203
+   ]
+  },
+  {
+   "name": "rails[1]",
+   "file": "rail_profile",
+   "label": "Skråskinne 40x40",
+   "color": "#cfd3d6",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "designation": "Aluminiumsprofil 40x40, spor 8, 605 mm",
+   "bounds": [
+    890,
+    140.454,
+    248.98,
+    930,
+    735.192,
+    444.203
+   ]
+  },
+  {
+   "name": "vib",
+   "file": "vibrator",
+   "label": "Kulevibrator",
+   "color": "#c9762f",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Vibtec K 13 kulevibrator",
+   "bounds": [
+    457.5,
+    548,
+    397.126,
+    537.5,
+    597.403,
+    467.735
+   ]
+  },
+  {
+   "name": "sensor_bar",
+   "file": "sensor_bar",
+   "label": "Sensorbjelke, vinkel 30x30",
+   "color": "#d9dcde",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    35,
+    70.871,
+    377.686,
+    960,
+    107.613,
+    407.441
+   ]
+  },
+  {
+   "name": "sensors[0]",
+   "file": "sensor",
+   "label": "Induktive sensorer M8",
+   "color": "#c8ccd0",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Induktiv sensor M8, PNP NO, 4 mm (f.eks. ifm IE5367)",
+   "bounds": [
+    66.01,
+    83.569,
+    357.966,
+    74,
+    102.939,
+    403.854
+   ]
+  },
+  {
+   "name": "sensors[1]",
+   "file": "sensor",
+   "label": "Induktive sensorer M8",
+   "color": "#c8ccd0",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Induktiv sensor M8, PNP NO, 4 mm (f.eks. ifm IE5367)",
+   "bounds": [
+    161.01,
+    83.569,
+    357.966,
+    169,
+    102.939,
+    403.854
+   ]
+  },
+  {
+   "name": "sensors[2]",
+   "file": "sensor",
+   "label": "Induktive sensorer M8",
+   "color": "#c8ccd0",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Induktiv sensor M8, PNP NO, 4 mm (f.eks. ifm IE5367)",
+   "bounds": [
+    256.01,
+    83.569,
+    357.966,
+    264,
+    102.939,
+    403.854
+   ]
+  },
+  {
+   "name": "sensors[3]",
+   "file": "sensor",
+   "label": "Induktive sensorer M8",
+   "color": "#c8ccd0",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Induktiv sensor M8, PNP NO, 4 mm (f.eks. ifm IE5367)",
+   "bounds": [
+    351.01,
+    83.569,
+    357.966,
+    359,
+    102.939,
+    403.854
+   ]
+  },
+  {
+   "name": "sensors[4]",
+   "file": "sensor",
+   "label": "Induktive sensorer M8",
+   "color": "#c8ccd0",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Induktiv sensor M8, PNP NO, 4 mm (f.eks. ifm IE5367)",
+   "bounds": [
+    446.01,
+    83.569,
+    357.966,
+    454,
+    102.939,
+    403.854
+   ]
+  },
+  {
+   "name": "sensors[5]",
+   "file": "sensor",
+   "label": "Induktive sensorer M8",
+   "color": "#c8ccd0",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Induktiv sensor M8, PNP NO, 4 mm (f.eks. ifm IE5367)",
+   "bounds": [
+    541.01,
+    83.569,
+    357.966,
+    549,
+    102.939,
+    403.854
+   ]
+  },
+  {
+   "name": "sensors[6]",
+   "file": "sensor",
+   "label": "Induktive sensorer M8",
+   "color": "#c8ccd0",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Induktiv sensor M8, PNP NO, 4 mm (f.eks. ifm IE5367)",
+   "bounds": [
+    636.01,
+    83.569,
+    357.966,
+    644,
+    102.939,
+    403.854
+   ]
+  },
+  {
+   "name": "sensors[7]",
+   "file": "sensor",
+   "label": "Induktive sensorer M8",
+   "color": "#c8ccd0",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Induktiv sensor M8, PNP NO, 4 mm (f.eks. ifm IE5367)",
+   "bounds": [
+    731.01,
+    83.569,
+    357.966,
+    739,
+    102.939,
+    403.854
+   ]
+  },
+  {
+   "name": "sensors[8]",
+   "file": "sensor",
+   "label": "Induktive sensorer M8",
+   "color": "#c8ccd0",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Induktiv sensor M8, PNP NO, 4 mm (f.eks. ifm IE5367)",
+   "bounds": [
+    826.01,
+    83.569,
+    357.966,
+    834,
+    102.939,
+    403.854
+   ]
+  },
+  {
+   "name": "sensors[9]",
+   "file": "sensor",
+   "label": "Induktive sensorer M8",
+   "color": "#c8ccd0",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Induktiv sensor M8, PNP NO, 4 mm (f.eks. ifm IE5367)",
+   "bounds": [
+    921.01,
+    83.569,
+    357.966,
+    929,
+    102.939,
+    403.854
+   ]
+  },
+  {
+   "name": "standoffs[0]",
+   "file": "standoff",
+   "label": "Avstandsstykker M6x40",
+   "color": "#b9bec2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Sekskant avstandsstykke M6x40",
+   "bounds": [
+    111.726,
+    90.613,
+    342.259,
+    123.274,
+    110.625,
+    383.484
+   ]
+  },
+  {
+   "name": "standoffs[1]",
+   "file": "standoff",
+   "label": "Avstandsstykker M6x40",
+   "color": "#b9bec2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Sekskant avstandsstykke M6x40",
+   "bounds": [
+    491.727,
+    90.613,
+    342.259,
+    503.273,
+    110.625,
+    383.484
+   ]
+  },
+  {
+   "name": "standoffs[2]",
+   "file": "standoff",
+   "label": "Avstandsstykker M6x40",
+   "color": "#b9bec2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Sekskant avstandsstykke M6x40",
+   "bounds": [
+    871.727,
+    90.613,
+    342.259,
+    883.273,
+    110.625,
+    383.484
+   ]
+  },
+  {
+   "name": "base[0]",
+   "file": "base_profile",
+   "label": "Bunnprofil 40x40",
+   "color": "#cfd3d6",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "designation": "Aluminiumsprofil 40x40, spor 8, 415 mm",
+   "bounds": [
+    25,
+    130,
+    -10,
+    65,
+    545,
+    30
+   ]
+  },
+  {
+   "name": "base[1]",
+   "file": "base_profile",
+   "label": "Bunnprofil 40x40",
+   "color": "#cfd3d6",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "designation": "Aluminiumsprofil 40x40, spor 8, 415 mm",
+   "bounds": [
+    930,
+    130,
+    -10,
+    970,
+    545,
+    30
+   ]
+  },
+  {
+   "name": "front_posts[0]",
+   "file": "profile",
+   "label": "Aluminiumsprofil 40x40",
+   "color": "#cfd3d6",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    25,
+    170,
+    30,
+    65,
+    210,
+    310
+   ]
+  },
+  {
+   "name": "front_posts[1]",
+   "file": "profile",
+   "label": "Aluminiumsprofil 40x40",
+   "color": "#cfd3d6",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    930,
+    170,
+    30,
+    970,
+    210,
+    310
+   ]
+  },
+  {
+   "name": "rear_posts[0]",
+   "file": "profile",
+   "label": "Aluminiumsprofil 40x40",
+   "color": "#cfd3d6",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    25,
+    420,
+    30,
+    65,
+    460,
+    377
+   ]
+  },
+  {
+   "name": "rear_posts[1]",
+   "file": "profile",
+   "label": "Aluminiumsprofil 40x40",
+   "color": "#cfd3d6",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    930,
+    420,
+    30,
+    970,
+    460,
+    377
+   ]
+  },
+  {
+   "name": "beams[0]",
+   "file": "profile",
+   "label": "Aluminiumsprofil 40x40",
+   "color": "#cfd3d6",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    65,
+    195,
+    -10,
+    930,
+    235,
+    30
+   ]
+  },
+  {
+   "name": "beams[1]",
+   "file": "profile",
+   "label": "Aluminiumsprofil 40x40",
+   "color": "#cfd3d6",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    65,
+    270,
+    -10,
+    930,
+    310,
+    30
+   ]
+  },
+  {
+   "name": "heels[0]",
+   "file": "profile",
+   "label": "Aluminiumsprofil 40x40",
+   "color": "#cfd3d6",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    25,
+    502,
+    -98,
+    65,
+    542,
+    -10
+   ]
+  },
+  {
+   "name": "heels[1]",
+   "file": "profile",
+   "label": "Aluminiumsprofil 40x40",
+   "color": "#cfd3d6",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    930,
+    502,
+    -98,
+    970,
+    542,
+    -10
+   ]
+  },
+  {
+   "name": "strips[0]",
+   "file": "clamp_strip",
+   "label": "Klemmestripe under bordet",
+   "color": "#aab0b5",
+   "material": "304 stainless",
+   "made": "saw then drill",
+   "bought": false,
+   "designation": "Flattstål rustfritt 40x10, 140 mm",
+   "bounds": [
+    25,
+    405,
+    -108,
+    65,
+    545,
+    -98
+   ]
+  },
+  {
+   "name": "strips[1]",
+   "file": "clamp_strip",
+   "label": "Klemmestripe under bordet",
+   "color": "#aab0b5",
+   "material": "304 stainless",
+   "made": "saw then drill",
+   "bought": false,
+   "designation": "Flattstål rustfritt 40x10, 140 mm",
+   "bounds": [
+    930,
+    405,
+    -108,
+    970,
+    545,
+    -98
+   ]
+  },
+  {
+   "name": "rods[0]",
+   "file": "clamp_rod",
+   "label": "Gjengestang M10",
+   "color": "#969da2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Gjengestang M10 A2, kappet til 168 mm, med muttere",
+   "bounds": [
+    35.185,
+    481.5,
+    -124,
+    54.815,
+    498.5,
+    44
+   ]
+  },
+  {
+   "name": "rods[1]",
+   "file": "clamp_rod",
+   "label": "Gjengestang M10",
+   "color": "#969da2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "Gjengestang M10 A2, kappet til 168 mm, med muttere",
+   "bounds": [
+    940.185,
+    481.5,
+    -124,
+    959.815,
+    498.5,
+    44
+   ]
+  },
+  {
+   "name": "corners[0]",
+   "file": "corner",
+   "label": "Hjørnevinkel 40x40",
+   "color": "#b9bec2",
+   "material": "6061-T6",
+   "made": null,
+   "bought": true,
+   "designation": "Vinkelbeslag 40x40 for spor 8",
+   "bounds": [
+    27,
+    210,
+    30,
+    63,
+    248,
+    68
+   ]
+  },
+  {
+   "name": "corners[1]",
+   "file": "corner",
+   "label": "Hjørnevinkel 40x40",
+   "color": "#b9bec2",
+   "material": "6061-T6",
+   "made": null,
+   "bought": true,
+   "designation": "Vinkelbeslag 40x40 for spor 8",
+   "bounds": [
+    27,
+    382,
+    30,
+    63,
+    420,
+    68
+   ]
+  },
+  {
+   "name": "corners[2]",
+   "file": "corner",
+   "label": "Hjørnevinkel 40x40",
+   "color": "#b9bec2",
+   "material": "6061-T6",
+   "made": null,
+   "bought": true,
+   "designation": "Vinkelbeslag 40x40 for spor 8",
+   "bounds": [
+    27,
+    132,
+    30,
+    63,
+    170,
+    68
+   ]
+  },
+  {
+   "name": "corners[3]",
+   "file": "corner",
+   "label": "Hjørnevinkel 40x40",
+   "color": "#b9bec2",
+   "material": "6061-T6",
+   "made": null,
+   "bought": true,
+   "designation": "Vinkelbeslag 40x40 for spor 8",
+   "bounds": [
+    932,
+    210,
+    30,
+    968,
+    248,
+    68
+   ]
+  },
+  {
+   "name": "corners[4]",
+   "file": "corner",
+   "label": "Hjørnevinkel 40x40",
+   "color": "#b9bec2",
+   "material": "6061-T6",
+   "made": null,
+   "bought": true,
+   "designation": "Vinkelbeslag 40x40 for spor 8",
+   "bounds": [
+    932,
+    382,
+    30,
+    968,
+    420,
+    68
+   ]
+  },
+  {
+   "name": "corners[5]",
+   "file": "corner",
+   "label": "Hjørnevinkel 40x40",
+   "color": "#b9bec2",
+   "material": "6061-T6",
+   "made": null,
+   "bought": true,
+   "designation": "Vinkelbeslag 40x40 for spor 8",
+   "bounds": [
+    932,
+    132,
+    30,
+    968,
+    170,
+    68
+   ]
+  },
+  {
+   "name": "corners[6]",
+   "file": "corner",
+   "label": "Hjørnevinkel 40x40",
+   "color": "#b9bec2",
+   "material": "6061-T6",
+   "made": null,
+   "bought": true,
+   "designation": "Vinkelbeslag 40x40 for spor 8",
+   "bounds": [
+    65,
+    157,
+    -8,
+    103,
+    195,
+    28
+   ]
+  },
+  {
+   "name": "corners[7]",
+   "file": "corner",
+   "label": "Hjørnevinkel 40x40",
+   "color": "#b9bec2",
+   "material": "6061-T6",
+   "made": null,
+   "bought": true,
+   "designation": "Vinkelbeslag 40x40 for spor 8",
+   "bounds": [
+    65,
+    310,
+    -8,
+    103,
+    348,
+    28
+   ]
+  },
+  {
+   "name": "corners[8]",
+   "file": "corner",
+   "label": "Hjørnevinkel 40x40",
+   "color": "#b9bec2",
+   "material": "6061-T6",
+   "made": null,
+   "bought": true,
+   "designation": "Vinkelbeslag 40x40 for spor 8",
+   "bounds": [
+    892,
+    157,
+    -8,
+    930,
+    195,
+    28
+   ]
+  },
+  {
+   "name": "corners[9]",
+   "file": "corner",
+   "label": "Hjørnevinkel 40x40",
+   "color": "#b9bec2",
+   "material": "6061-T6",
+   "made": null,
+   "bought": true,
+   "designation": "Vinkelbeslag 40x40 for spor 8",
+   "bounds": [
+    892,
+    310,
+    -8,
+    930,
+    348,
+    28
+   ]
+  },
+  {
+   "name": "gate_brackets[0]",
+   "file": "gate_bracket",
+   "label": "Vinkler for sorteringslisten",
+   "color": "#b9bec2",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "designation": "Vinkelprofil aluminium 30x30x3, 20 mm",
+   "bounds": [
+    107.5,
+    453.235,
+    436.857,
+    127.5,
+    482.99,
+    473.6
+   ]
+  },
+  {
+   "name": "gate_brackets[1]",
+   "file": "gate_bracket",
+   "label": "Vinkler for sorteringslisten",
+   "color": "#b9bec2",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "designation": "Vinkelprofil aluminium 30x30x3, 20 mm",
+   "bounds": [
+    487.5,
+    453.235,
+    436.857,
+    507.5,
+    482.99,
+    473.6
+   ]
+  },
+  {
+   "name": "gate_brackets[2]",
+   "file": "gate_bracket",
+   "label": "Vinkler for sorteringslisten",
+   "color": "#b9bec2",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "designation": "Vinkelprofil aluminium 30x30x3, 20 mm",
+   "bounds": [
+    867.5,
+    453.235,
+    436.857,
+    887.5,
+    482.99,
+    473.6
+   ]
+  },
+  {
+   "name": "tapes[0]",
+   "file": "tape",
+   "label": "Glidetape i banene",
+   "color": "#f4f5f3",
+   "material": "UHMW-PE",
+   "made": null,
+   "bought": true,
+   "designation": "UHMW-PE glidetape, 36 mm bred",
+   "bounds": [
+    52,
+    119.241,
+    347.176,
+    88,
+    482.507,
+    444.782
+   ]
+  },
+  {
+   "name": "tapes[1]",
+   "file": "tape",
+   "label": "Glidetape i banene",
+   "color": "#f4f5f3",
+   "material": "UHMW-PE",
+   "made": null,
+   "bought": true,
+   "designation": "UHMW-PE glidetape, 36 mm bred",
+   "bounds": [
+    147,
+    119.241,
+    347.176,
+    183,
+    482.507,
+    444.782
+   ]
+  },
+  {
+   "name": "tapes[2]",
+   "file": "tape",
+   "label": "Glidetape i banene",
+   "color": "#f4f5f3",
+   "material": "UHMW-PE",
+   "made": null,
+   "bought": true,
+   "designation": "UHMW-PE glidetape, 36 mm bred",
+   "bounds": [
+    242,
+    119.241,
+    347.176,
+    278,
+    482.507,
+    444.782
+   ]
+  },
+  {
+   "name": "tapes[3]",
+   "file": "tape",
+   "label": "Glidetape i banene",
+   "color": "#f4f5f3",
+   "material": "UHMW-PE",
+   "made": null,
+   "bought": true,
+   "designation": "UHMW-PE glidetape, 36 mm bred",
+   "bounds": [
+    337,
+    119.241,
+    347.176,
+    373,
+    482.507,
+    444.782
+   ]
+  },
+  {
+   "name": "tapes[4]",
+   "file": "tape",
+   "label": "Glidetape i banene",
+   "color": "#f4f5f3",
+   "material": "UHMW-PE",
+   "made": null,
+   "bought": true,
+   "designation": "UHMW-PE glidetape, 36 mm bred",
+   "bounds": [
+    432,
+    119.241,
+    347.176,
+    468,
+    482.507,
+    444.782
+   ]
+  },
+  {
+   "name": "tapes[5]",
+   "file": "tape",
+   "label": "Glidetape i banene",
+   "color": "#f4f5f3",
+   "material": "UHMW-PE",
+   "made": null,
+   "bought": true,
+   "designation": "UHMW-PE glidetape, 36 mm bred",
+   "bounds": [
+    527,
+    119.241,
+    347.176,
+    563,
+    482.507,
+    444.782
+   ]
+  },
+  {
+   "name": "tapes[6]",
+   "file": "tape",
+   "label": "Glidetape i banene",
+   "color": "#f4f5f3",
+   "material": "UHMW-PE",
+   "made": null,
+   "bought": true,
+   "designation": "UHMW-PE glidetape, 36 mm bred",
+   "bounds": [
+    622,
+    119.241,
+    347.176,
+    658,
+    482.507,
+    444.782
+   ]
+  },
+  {
+   "name": "tapes[7]",
+   "file": "tape",
+   "label": "Glidetape i banene",
+   "color": "#f4f5f3",
+   "material": "UHMW-PE",
+   "made": null,
+   "bought": true,
+   "designation": "UHMW-PE glidetape, 36 mm bred",
+   "bounds": [
+    717,
+    119.241,
+    347.176,
+    753,
+    482.507,
+    444.782
+   ]
+  },
+  {
+   "name": "tapes[8]",
+   "file": "tape",
+   "label": "Glidetape i banene",
+   "color": "#f4f5f3",
+   "material": "UHMW-PE",
+   "made": null,
+   "bought": true,
+   "designation": "UHMW-PE glidetape, 36 mm bred",
+   "bounds": [
+    812,
+    119.241,
+    347.176,
+    848,
+    482.507,
+    444.782
+   ]
+  },
+  {
+   "name": "tapes[9]",
+   "file": "tape",
+   "label": "Glidetape i banene",
+   "color": "#f4f5f3",
+   "material": "UHMW-PE",
+   "made": null,
+   "bought": true,
+   "designation": "UHMW-PE glidetape, 36 mm bred",
+   "bounds": [
+    907,
+    119.241,
+    347.176,
+    943,
+    482.507,
+    444.782
+   ]
+  },
+  {
+   "name": "home_switches[0]",
+   "file": "home_switch",
+   "label": "Endebrytere for hjemmestilling",
+   "color": "#e8b93c",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Endebryter med tvangsåpnende kontakt",
+   "bounds": [
+    400.5,
+    160,
+    30,
+    430.5,
+    212,
+    115
+   ]
+  },
+  {
+   "name": "home_switches[1]",
+   "file": "home_switch",
+   "label": "Endebrytere for hjemmestilling",
+   "color": "#e8b93c",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Endebryter med tvangsåpnende kontakt",
+   "bounds": [
+    564.5,
+    160,
+    30,
+    594.5,
+    212,
+    115
+   ]
+  },
+  {
+   "name": "slide_body",
+   "file": "cyl32_body",
+   "label": "Styrt sylinder Ø32, hus",
+   "color": "#aeb4b9",
+   "material": "6061-T6",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    441.5,
+    182,
+    30,
+    553.5,
+    319.5,
+    78
+   ]
+  },
+  {
+   "name": "slide_plate",
+   "file": "cyl32_plate",
+   "label": "Styrt sylinder Ø32, plate og stenger",
+   "color": "#d3d7da",
+   "material": "6061-T6",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    442.5,
+    160,
+    31,
+    552.5,
+    319.5,
+    77
+   ]
+  },
+  {
+   "name": "bracket",
+   "file": "bracket",
+   "label": "Vinkel mellom sylindrene, 100x100x10",
+   "color": "#c4c9cd",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    397.5,
+    60,
+    28,
+    597.5,
+    160,
+    128
+   ]
+  },
+  {
+   "name": "lift_body",
+   "file": "cyl25_body",
+   "label": "Styrt sylinder Ø25, hus",
+   "color": "#aeb4b9",
+   "material": "6061-T6",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    451,
+    79,
+    128,
+    544,
+    121,
+    195.5
+   ]
+  },
+  {
+   "name": "lift_plate",
+   "file": "cyl25_plate",
+   "label": "Styrt sylinder Ø25, plate og stenger",
+   "color": "#d3d7da",
+   "material": "6061-T6",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    452,
+    80,
+    128,
+    543,
+    120,
+    211.5
+   ]
+  },
+  {
+   "name": "press_body",
+   "file": "cyl25_body",
+   "label": "Styrt sylinder Ø25, hus",
+   "color": "#aeb4b9",
+   "material": "6061-T6",
+   "made": null,
+   "bought": true,
+   "bounds": [
+    451,
+    79,
+    211.5,
+    544,
+    121,
+    269
+   ]
+  },
+  {
+   "name": "press_plate",
+   "file": "cyl25_plate",
+   "label": "Styrt sylinder Ø25, plate og stenger",
+   "color": "#d3d7da",
+   "material": "6061-T6",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    452,
+    80,
+    211.5,
+    543,
+    120,
+    285
+   ]
+  },
+  {
+   "name": "lift_bar",
+   "file": "lift_bar",
+   "label": "Løftebjelke",
+   "color": "#e07b39",
+   "material": "6061-T6",
+   "made": "saw then drill then thread",
+   "bought": false,
+   "designation": "Flatt aluminium 40x15, 895 mm",
+   "bounds": [
+    50,
+    80,
+    285,
+    945,
+    120,
+    300
+   ]
+  },
+  {
+   "name": "pads[0]",
+   "file": "pad",
+   "label": "Løfteputer",
+   "color": "#2b2e33",
+   "material": "Natural rubber",
+   "made": null,
+   "bought": true,
+   "designation": "Gummibuffer type D 25x25, M6x18",
+   "bounds": [
+    57.25,
+    87.25,
+    286,
+    82.75,
+    112.75,
+    325
+   ]
+  },
+  {
+   "name": "pads[1]",
+   "file": "pad",
+   "label": "Løfteputer",
+   "color": "#2b2e33",
+   "material": "Natural rubber",
+   "made": null,
+   "bought": true,
+   "designation": "Gummibuffer type D 25x25, M6x18",
+   "bounds": [
+    152.25,
+    87.25,
+    286,
+    177.75,
+    112.75,
+    325
+   ]
+  },
+  {
+   "name": "pads[2]",
+   "file": "pad",
+   "label": "Løfteputer",
+   "color": "#2b2e33",
+   "material": "Natural rubber",
+   "made": null,
+   "bought": true,
+   "designation": "Gummibuffer type D 25x25, M6x18",
+   "bounds": [
+    247.25,
+    87.25,
+    286,
+    272.75,
+    112.75,
+    325
+   ]
+  },
+  {
+   "name": "pads[3]",
+   "file": "pad",
+   "label": "Løfteputer",
+   "color": "#2b2e33",
+   "material": "Natural rubber",
+   "made": null,
+   "bought": true,
+   "designation": "Gummibuffer type D 25x25, M6x18",
+   "bounds": [
+    342.25,
+    87.25,
+    286,
+    367.75,
+    112.75,
+    325
+   ]
+  },
+  {
+   "name": "pads[4]",
+   "file": "pad",
+   "label": "Løfteputer",
+   "color": "#2b2e33",
+   "material": "Natural rubber",
+   "made": null,
+   "bought": true,
+   "designation": "Gummibuffer type D 25x25, M6x18",
+   "bounds": [
+    437.25,
+    87.25,
+    286,
+    462.75,
+    112.75,
+    325
+   ]
+  },
+  {
+   "name": "pads[5]",
+   "file": "pad",
+   "label": "Løfteputer",
+   "color": "#2b2e33",
+   "material": "Natural rubber",
+   "made": null,
+   "bought": true,
+   "designation": "Gummibuffer type D 25x25, M6x18",
+   "bounds": [
+    532.25,
+    87.25,
+    286,
+    557.75,
+    112.75,
+    325
+   ]
+  },
+  {
+   "name": "pads[6]",
+   "file": "pad",
+   "label": "Løfteputer",
+   "color": "#2b2e33",
+   "material": "Natural rubber",
+   "made": null,
+   "bought": true,
+   "designation": "Gummibuffer type D 25x25, M6x18",
+   "bounds": [
+    627.25,
+    87.25,
+    286,
+    652.75,
+    112.75,
+    325
+   ]
+  },
+  {
+   "name": "pads[7]",
+   "file": "pad",
+   "label": "Løfteputer",
+   "color": "#2b2e33",
+   "material": "Natural rubber",
+   "made": null,
+   "bought": true,
+   "designation": "Gummibuffer type D 25x25, M6x18",
+   "bounds": [
+    722.25,
+    87.25,
+    286,
+    747.75,
+    112.75,
+    325
+   ]
+  },
+  {
+   "name": "pads[8]",
+   "file": "pad",
+   "label": "Løfteputer",
+   "color": "#2b2e33",
+   "material": "Natural rubber",
+   "made": null,
+   "bought": true,
+   "designation": "Gummibuffer type D 25x25, M6x18",
+   "bounds": [
+    817.25,
+    87.25,
+    286,
+    842.75,
+    112.75,
+    325
+   ]
+  },
+  {
+   "name": "pads[9]",
+   "file": "pad",
+   "label": "Løfteputer",
+   "color": "#2b2e33",
+   "material": "Natural rubber",
+   "made": null,
+   "bought": true,
+   "designation": "Gummibuffer type D 25x25, M6x18",
+   "bounds": [
+    912.25,
+    87.25,
+    286,
+    937.75,
+    112.75,
+    325
+   ]
+  },
+  {
+   "name": "valves",
+   "file": "valves",
+   "label": "Ventilblokk",
+   "color": "#dfe3e6",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Ventiler 24 V DC: tre 5/2 og én 3/2",
+   "bounds": [
+    132.5,
+    268,
+    30,
+    262.5,
+    312,
+    104
+   ]
+  },
+  {
+   "name": "rear_guard",
+   "file": "rear_panel",
+   "label": "Vernepanel bak",
+   "color": "#bfe3f2",
+   "material": "Polycarbonate",
+   "made": "saw then drill",
+   "bought": false,
+   "designation": "Polykarbonatplate 4 mm klar, 945 x 438 mm, med utskjæringer",
+   "bounds": [
+    25,
+    460,
+    -8,
+    970,
+    464,
+    429.892
+   ]
+  },
+  {
+   "name": "side_guards[0]",
+   "file": "side_panel",
+   "label": "Vernepaneler på sidene",
+   "color": "#bfe3f2",
+   "material": "Polycarbonate",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    21,
+    60,
+    -8,
+    25,
+    464,
+    470
+   ]
+  },
+  {
+   "name": "side_guards[1]",
+   "file": "side_panel",
+   "label": "Vernepaneler på sidene",
+   "color": "#bfe3f2",
+   "material": "Polycarbonate",
+   "made": "saw then drill",
+   "bought": false,
+   "bounds": [
+    970,
+    60,
+    -8,
+    974,
+    464,
+    470
+   ]
+  },
+  {
+   "name": "side_top",
+   "file": "side_top",
+   "label": "Toppstykke på venstre vern",
+   "color": "#bfe3f2",
+   "material": "Polycarbonate",
+   "made": "saw then drill",
+   "bought": false,
+   "designation": "Polykarbonatplate 4 mm klar, 316 x 88 mm",
+   "bounds": [
+    17,
+    60,
+    440,
+    21,
+    376,
+    528
+   ]
+  },
+  {
+   "name": "top_strip",
+   "file": "top_strip",
+   "label": "Vernelist over lokket",
+   "color": "#d9dcde",
+   "material": "6061-T6",
+   "made": "saw then drill",
+   "bought": false,
+   "designation": "Vinkelprofil aluminium 25x25x3, 925 mm",
+   "bounds": [
+    35,
+    416.648,
+    442.038,
+    960,
+    447.266,
+    466.962
+   ]
+  },
+  {
+   "name": "caps[0]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    52.325,
+    82.913,
+    337.421,
+    87.675,
+    117.087,
+    352.139
+   ]
+  },
+  {
+   "name": "caps[1]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    147.325,
+    82.913,
+    337.421,
+    182.675,
+    117.087,
+    352.139
+   ]
+  },
+  {
+   "name": "caps[2]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    242.325,
+    82.913,
+    337.421,
+    277.675,
+    117.087,
+    352.139
+   ]
+  },
+  {
+   "name": "caps[3]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    337.325,
+    82.913,
+    337.421,
+    372.675,
+    117.087,
+    352.139
+   ]
+  },
+  {
+   "name": "caps[4]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    432.325,
+    82.913,
+    337.421,
+    467.675,
+    117.087,
+    352.139
+   ]
+  },
+  {
+   "name": "caps[5]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    527.325,
+    82.913,
+    337.421,
+    562.675,
+    117.087,
+    352.139
+   ]
+  },
+  {
+   "name": "caps[6]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    622.325,
+    82.913,
+    337.421,
+    657.675,
+    117.087,
+    352.139
+   ]
+  },
+  {
+   "name": "caps[7]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    717.325,
+    82.913,
+    337.421,
+    752.675,
+    117.087,
+    352.139
+   ]
+  },
+  {
+   "name": "caps[8]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    812.325,
+    82.913,
+    337.421,
+    847.675,
+    117.087,
+    352.139
+   ]
+  },
+  {
+   "name": "caps[9]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    907.325,
+    82.913,
+    337.421,
+    942.675,
+    117.087,
+    352.139
+   ]
+  },
+  {
+   "name": "caps[10]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    52.325,
+    117.029,
+    346.873,
+    87.675,
+    151.203,
+    361.591
+   ]
+  },
+  {
+   "name": "caps[11]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    147.325,
+    117.029,
+    346.873,
+    182.675,
+    151.203,
+    361.591
+   ]
+  },
+  {
+   "name": "caps[12]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    242.325,
+    117.029,
+    346.873,
+    277.675,
+    151.203,
+    361.591
+   ]
+  },
+  {
+   "name": "caps[13]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    337.325,
+    117.029,
+    346.873,
+    372.675,
+    151.203,
+    361.591
+   ]
+  },
+  {
+   "name": "caps[14]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    432.325,
+    117.029,
+    346.873,
+    467.675,
+    151.203,
+    361.591
+   ]
+  },
+  {
+   "name": "caps[15]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    527.325,
+    117.029,
+    346.873,
+    562.675,
+    151.203,
+    361.591
+   ]
+  },
+  {
+   "name": "caps[16]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    622.325,
+    117.029,
+    346.873,
+    657.675,
+    151.203,
+    361.591
+   ]
+  },
+  {
+   "name": "caps[17]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    717.325,
+    117.029,
+    346.873,
+    752.675,
+    151.203,
+    361.591
+   ]
+  },
+  {
+   "name": "caps[18]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    812.325,
+    117.029,
+    346.873,
+    847.675,
+    151.203,
+    361.591
+   ]
+  },
+  {
+   "name": "caps[19]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    907.325,
+    117.029,
+    346.873,
+    942.675,
+    151.203,
+    361.591
+   ]
+  },
+  {
+   "name": "caps[20]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    52.325,
+    151.223,
+    356.036,
+    87.675,
+    185.397,
+    370.754
+   ]
+  },
+  {
+   "name": "caps[21]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    147.325,
+    151.223,
+    356.036,
+    182.675,
+    185.397,
+    370.754
+   ]
+  },
+  {
+   "name": "caps[22]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    242.325,
+    151.223,
+    356.036,
+    277.675,
+    185.397,
+    370.754
+   ]
+  },
+  {
+   "name": "caps[23]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    337.325,
+    151.223,
+    356.036,
+    372.675,
+    185.397,
+    370.754
+   ]
+  },
+  {
+   "name": "caps[24]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    432.325,
+    151.223,
+    356.036,
+    467.675,
+    185.397,
+    370.754
+   ]
+  },
+  {
+   "name": "caps[25]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    527.325,
+    151.223,
+    356.036,
+    562.675,
+    185.397,
+    370.754
+   ]
+  },
+  {
+   "name": "caps[26]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    622.325,
+    151.223,
+    356.036,
+    657.675,
+    185.397,
+    370.754
+   ]
+  },
+  {
+   "name": "caps[27]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    717.325,
+    151.223,
+    356.036,
+    752.675,
+    185.397,
+    370.754
+   ]
+  },
+  {
+   "name": "caps[28]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    812.325,
+    151.223,
+    356.036,
+    847.675,
+    185.397,
+    370.754
+   ]
+  },
+  {
+   "name": "caps[29]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    907.325,
+    151.223,
+    356.036,
+    942.675,
+    185.397,
+    370.754
+   ]
+  },
+  {
+   "name": "caps[30]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    52.325,
+    185.416,
+    365.198,
+    87.675,
+    219.591,
+    379.916
+   ]
+  },
+  {
+   "name": "caps[31]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    147.325,
+    185.416,
+    365.198,
+    182.675,
+    219.591,
+    379.916
+   ]
+  },
+  {
+   "name": "caps[32]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    242.325,
+    185.416,
+    365.198,
+    277.675,
+    219.591,
+    379.916
+   ]
+  },
+  {
+   "name": "caps[33]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    337.325,
+    185.416,
+    365.198,
+    372.675,
+    219.591,
+    379.916
+   ]
+  },
+  {
+   "name": "caps[34]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    432.325,
+    185.416,
+    365.198,
+    467.675,
+    219.591,
+    379.916
+   ]
+  },
+  {
+   "name": "caps[35]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    527.325,
+    185.416,
+    365.198,
+    562.675,
+    219.591,
+    379.916
+   ]
+  },
+  {
+   "name": "caps[36]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    622.325,
+    185.416,
+    365.198,
+    657.675,
+    219.591,
+    379.916
+   ]
+  },
+  {
+   "name": "caps[37]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    717.325,
+    185.416,
+    365.198,
+    752.675,
+    219.591,
+    379.916
+   ]
+  },
+  {
+   "name": "caps[38]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    812.325,
+    185.416,
+    365.198,
+    847.675,
+    219.591,
+    379.916
+   ]
+  },
+  {
+   "name": "caps[39]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    907.325,
+    185.416,
+    365.198,
+    942.675,
+    219.591,
+    379.916
+   ]
+  },
+  {
+   "name": "caps[40]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    52.325,
+    219.61,
+    374.36,
+    87.675,
+    253.785,
+    389.078
+   ]
+  },
+  {
+   "name": "caps[41]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    147.325,
+    219.61,
+    374.36,
+    182.675,
+    253.785,
+    389.078
+   ]
+  },
+  {
+   "name": "caps[42]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    337.325,
+    219.61,
+    374.36,
+    372.675,
+    253.785,
+    389.078
+   ]
+  },
+  {
+   "name": "caps[43]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    432.325,
+    219.61,
+    374.36,
+    467.675,
+    253.785,
+    389.078
+   ]
+  },
+  {
+   "name": "caps[44]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    622.325,
+    219.61,
+    374.36,
+    657.675,
+    253.785,
+    389.078
+   ]
+  },
+  {
+   "name": "caps[45]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    717.325,
+    219.61,
+    374.36,
+    752.675,
+    253.785,
+    389.078
+   ]
+  },
+  {
+   "name": "caps[46]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    907.325,
+    219.61,
+    374.36,
+    942.675,
+    253.785,
+    389.078
+   ]
+  },
+  {
+   "name": "caps[47]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    52.325,
+    253.804,
+    383.522,
+    87.675,
+    287.979,
+    398.24
+   ]
+  },
+  {
+   "name": "caps[48]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    242.325,
+    253.804,
+    383.522,
+    277.675,
+    287.979,
+    398.24
+   ]
+  },
+  {
+   "name": "caps[49]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    337.325,
+    253.804,
+    383.522,
+    372.675,
+    287.979,
+    398.24
+   ]
+  },
+  {
+   "name": "caps[50]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    527.325,
+    253.804,
+    383.522,
+    562.675,
+    287.979,
+    398.24
+   ]
+  },
+  {
+   "name": "caps[51]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    622.325,
+    253.804,
+    383.522,
+    657.675,
+    287.979,
+    398.24
+   ]
+  },
+  {
+   "name": "caps[52]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    812.325,
+    253.804,
+    383.522,
+    847.675,
+    287.979,
+    398.24
+   ]
+  },
+  {
+   "name": "caps[53]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    907.325,
+    253.804,
+    383.522,
+    942.675,
+    287.979,
+    398.24
+   ]
+  },
+  {
+   "name": "caps[54]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    147.325,
+    287.998,
+    392.684,
+    182.675,
+    322.172,
+    407.402
+   ]
+  },
+  {
+   "name": "caps[55]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    242.325,
+    287.998,
+    392.684,
+    277.675,
+    322.172,
+    407.402
+   ]
+  },
+  {
+   "name": "caps[56]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    432.325,
+    287.998,
+    392.684,
+    467.675,
+    322.172,
+    407.402
+   ]
+  },
+  {
+   "name": "caps[57]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    527.325,
+    287.998,
+    392.684,
+    562.675,
+    322.172,
+    407.402
+   ]
+  },
+  {
+   "name": "caps[58]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    717.325,
+    287.998,
+    392.684,
+    752.675,
+    322.172,
+    407.402
+   ]
+  },
+  {
+   "name": "caps[59]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    812.325,
+    287.998,
+    392.684,
+    847.675,
+    322.172,
+    407.402
+   ]
+  },
+  {
+   "name": "caps[60]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    52.325,
+    322.191,
+    401.847,
+    87.675,
+    356.366,
+    416.564
+   ]
+  },
+  {
+   "name": "caps[61]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    147.325,
+    322.191,
+    401.847,
+    182.675,
+    356.366,
+    416.564
+   ]
+  },
+  {
+   "name": "caps[62]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    337.325,
+    322.191,
+    401.847,
+    372.675,
+    356.366,
+    416.564
+   ]
+  },
+  {
+   "name": "caps[63]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    432.325,
+    322.191,
+    401.847,
+    467.675,
+    356.366,
+    416.564
+   ]
+  },
+  {
+   "name": "caps[64]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    622.325,
+    322.191,
+    401.847,
+    657.675,
+    356.366,
+    416.564
+   ]
+  },
+  {
+   "name": "caps[65]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    717.325,
+    322.191,
+    401.847,
+    752.675,
+    356.366,
+    416.564
+   ]
+  },
+  {
+   "name": "caps[66]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    907.325,
+    322.191,
+    401.847,
+    942.675,
+    356.366,
+    416.564
+   ]
+  },
+  {
+   "name": "caps[67]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    52.325,
+    356.385,
+    411.009,
+    87.675,
+    390.56,
+    425.727
+   ]
+  },
+  {
+   "name": "caps[68]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    242.325,
+    356.385,
+    411.009,
+    277.675,
+    390.56,
+    425.727
+   ]
+  },
+  {
+   "name": "caps[69]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    337.325,
+    356.385,
+    411.009,
+    372.675,
+    390.56,
+    425.727
+   ]
+  },
+  {
+   "name": "caps[70]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    527.325,
+    356.385,
+    411.009,
+    562.675,
+    390.56,
+    425.727
+   ]
+  },
+  {
+   "name": "caps[71]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    622.325,
+    356.385,
+    411.009,
+    657.675,
+    390.56,
+    425.727
+   ]
+  },
+  {
+   "name": "caps[72]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    812.325,
+    356.385,
+    411.009,
+    847.675,
+    390.56,
+    425.727
+   ]
+  },
+  {
+   "name": "caps[73]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    907.325,
+    356.385,
+    411.009,
+    942.675,
+    390.56,
+    425.727
+   ]
+  },
+  {
+   "name": "caps[74]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    52.425,
+    542.21,
+    460.49,
+    87.775,
+    576.385,
+    475.208
+   ]
+  },
+  {
+   "name": "caps[75]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    132.925,
+    543.37,
+    460.801,
+    168.275,
+    577.544,
+    475.518
+   ]
+  },
+  {
+   "name": "caps[76]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    199.725,
+    549.068,
+    462.328,
+    235.075,
+    583.243,
+    477.045
+   ]
+  },
+  {
+   "name": "caps[77]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    299.525,
+    558.341,
+    464.812,
+    334.875,
+    592.516,
+    479.53
+   ]
+  },
+  {
+   "name": "caps[78]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    371.225,
+    544.915,
+    461.215,
+    406.575,
+    579.09,
+    475.932
+   ]
+  },
+  {
+   "name": "caps[79]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    440.825,
+    546.171,
+    461.551,
+    476.175,
+    580.345,
+    476.269
+   ]
+  },
+  {
+   "name": "caps[80]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    506.625,
+    542.21,
+    460.49,
+    541.975,
+    576.385,
+    475.208
+   ]
+  },
+  {
+   "name": "caps[81]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    583.825,
+    561.336,
+    465.615,
+    619.175,
+    595.51,
+    480.332
+   ]
+  },
+  {
+   "name": "caps[82]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    677.025,
+    558.535,
+    464.864,
+    712.375,
+    592.709,
+    479.582
+   ]
+  },
+  {
+   "name": "caps[83]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    752.225,
+    544.239,
+    461.033,
+    787.575,
+    578.414,
+    475.751
+   ]
+  },
+  {
+   "name": "caps[84]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    814.525,
+    554.284,
+    463.725,
+    849.875,
+    588.459,
+    478.443
+   ]
+  },
+  {
+   "name": "caps[85]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    902.325,
+    559.597,
+    465.149,
+    937.675,
+    593.772,
+    479.867
+   ]
+  },
+  {
+   "name": "caps[86]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    70.425,
+    609.439,
+    478.504,
+    105.775,
+    643.614,
+    493.222
+   ]
+  },
+  {
+   "name": "caps[87]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    138.825,
+    622.962,
+    482.127,
+    174.175,
+    657.136,
+    496.845
+   ]
+  },
+  {
+   "name": "caps[88]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    212.025,
+    611.564,
+    479.073,
+    247.375,
+    645.739,
+    493.791
+   ]
+  },
+  {
+   "name": "caps[89]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    287.125,
+    609.439,
+    478.504,
+    322.475,
+    643.614,
+    493.222
+   ]
+  },
+  {
+   "name": "caps[90]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    376.025,
+    627.502,
+    483.344,
+    411.375,
+    661.676,
+    498.062
+   ]
+  },
+  {
+   "name": "caps[91]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    441.125,
+    614.365,
+    479.824,
+    476.475,
+    648.54,
+    494.542
+   ]
+  },
+  {
+   "name": "caps[92]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    527.225,
+    620.644,
+    481.506,
+    562.575,
+    654.818,
+    496.224
+   ]
+  },
+  {
+   "name": "caps[93]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    602.525,
+    627.115,
+    483.24,
+    637.875,
+    661.29,
+    497.958
+   ]
+  },
+  {
+   "name": "caps[94]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    668.025,
+    616.973,
+    480.523,
+    703.375,
+    651.148,
+    495.24
+   ]
+  },
+  {
+   "name": "caps[95]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    746.625,
+    617.359,
+    480.626,
+    781.975,
+    651.534,
+    495.344
+   ]
+  },
+  {
+   "name": "caps[96]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    810.325,
+    614.462,
+    479.85,
+    845.675,
+    648.636,
+    494.567
+   ]
+  },
+  {
+   "name": "caps[97]",
+   "file": "cap",
+   "label": "Kronekork 29 mm",
+   "color": "#c9a227",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "Kronekork 29 mm, 6,8 mm høy, magnetisk stål",
+   "bounds": [
+    904.625,
+    608.376,
+    478.219,
+    939.975,
+    642.551,
+    492.937
+   ]
+  },
+  {
+   "name": "frame_body",
+   "file": "machine_frame",
+   "label": "Maskinramme",
+   "color": "#c3c7c9",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -1173,
+    -335,
+    -806,
+    1085,
+    475,
+    560
+   ]
+  },
+  {
+   "name": "tank",
+   "file": "machine_tank",
+   "label": "Tank og rør på maskinen",
+   "color": "#d3d6d8",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -1204,
+    54.018,
+    559,
+    330,
+    378,
+    1323
+   ]
+  },
+  {
+   "name": "panel",
+   "file": "machine_panel",
+   "label": "Styreskap på maskinen",
+   "color": "#c9ccce",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -643,
+    -339,
+    562,
+    -341,
+    -180,
+    962
+   ]
+  },
+  {
+   "name": "heads",
+   "file": "machine_heads",
+   "label": "Sylindere og hoder på maskinen",
+   "color": "#c6c9cb",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -965,
+    -46,
+    335,
+    971,
+    46,
+    823
+   ]
+  },
+  {
+   "name": "pressers",
+   "file": "machine_pressers",
+   "label": "Korkestempler på maskinen",
+   "color": "#b9bdbf",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    142.016,
+    -22.996,
+    366,
+    948,
+    22.996,
+    477
+   ]
+  },
+  {
+   "name": "infeed",
+   "file": "machine_infeed",
+   "label": "Innmating og dør på maskinen",
+   "color": "#bcc0c2",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -2256,
+    -379,
+    -345.396,
+    1040,
+    75,
+    476
+   ]
+  },
+  {
+   "name": "filler",
+   "file": "filler_head",
+   "label": "Fyllehode på maskinen",
+   "color": "#b9bdbf",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -100,
+    -29.99,
+    335,
+    -40,
+    29.99,
+    464
+   ]
+  },
+  {
+   "name": "capper",
+   "file": "capper_head",
+   "label": "Korkestempel på maskinen",
+   "color": "#b9bdbf",
+   "material": "304 stainless",
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    47.01,
+    -22.998,
+    366,
+    93,
+    22.998,
+    477
+   ]
+  },
+  {
+   "name": "bottles[0]",
+   "file": "bottle",
+   "label": "Flaske 0,75 l",
+   "color": "#1f7a3d",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -112.997,
+    -42.999,
+    0,
+    -27,
+    42.999,
+    300
+   ]
+  },
+  {
+   "name": "bottles[1]",
+   "file": "bottle",
+   "label": "Flaske 0,75 l",
+   "color": "#1f7a3d",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -207.997,
+    -42.999,
+    0,
+    -122,
+    42.999,
+    300
+   ]
+  },
+  {
+   "name": "bottles[2]",
+   "file": "bottle",
+   "label": "Flaske 0,75 l",
+   "color": "#1f7a3d",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -302.997,
+    -42.999,
+    0,
+    -217,
+    42.999,
+    300
+   ]
+  },
+  {
+   "name": "bottles[3]",
+   "file": "bottle",
+   "label": "Flaske 0,75 l",
+   "color": "#1f7a3d",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -397.997,
+    -42.999,
+    0,
+    -312,
+    42.999,
+    300
+   ]
+  },
+  {
+   "name": "bottles[4]",
+   "file": "bottle",
+   "label": "Flaske 0,75 l",
+   "color": "#1f7a3d",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -492.997,
+    -42.999,
+    0,
+    -407,
+    42.999,
+    300
+   ]
+  },
+  {
+   "name": "bottles[5]",
+   "file": "bottle",
+   "label": "Flaske 0,75 l",
+   "color": "#1f7a3d",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -587.997,
+    -42.999,
+    0,
+    -502,
+    42.999,
+    300
+   ]
+  },
+  {
+   "name": "bottles[6]",
+   "file": "bottle",
+   "label": "Flaske 0,75 l",
+   "color": "#1f7a3d",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -682.997,
+    -42.999,
+    0,
+    -597,
+    42.999,
+    300
+   ]
+  },
+  {
+   "name": "bottles[7]",
+   "file": "bottle",
+   "label": "Flaske 0,75 l",
+   "color": "#1f7a3d",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -777.997,
+    -42.999,
+    0,
+    -692,
+    42.999,
+    300
+   ]
+  },
+  {
+   "name": "bottles[8]",
+   "file": "bottle",
+   "label": "Flaske 0,75 l",
+   "color": "#1f7a3d",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -872.997,
+    -42.999,
+    0,
+    -787,
+    42.999,
+    300
+   ]
+  },
+  {
+   "name": "bottles[9]",
+   "file": "bottle",
+   "label": "Flaske 0,75 l",
+   "color": "#1f7a3d",
+   "material": null,
+   "made": null,
+   "bought": true,
+   "designation": "",
+   "bounds": [
+    -967.997,
+    -42.999,
+    0,
+    -882,
+    42.999,
+    300
+   ]
+  }
+ ],
+ "params": {
+  "main": {
+   "mouth_z": 300,
+   "gap": 140,
+   "pitch": 95,
+   "fall": 15,
+   "beam": 478,
+   "s": 0.25881904510252074,
+   "c": 0.9659258262890683,
+   "cx": 497.5,
+   "zs": 342,
+   "up": 0,
+   "pick_y": 100,
+   "back": 96.99760766006641
+  },
+  "base_profile": {
+   "length": 415
+  },
+  "bottle": {
+   "tall": 300
+  },
+  "bracket": {
+   "length": 200
+  },
+  "cap": {
+   "cap_d": 35.4,
+   "cap_h": 6.8,
+   "slope": 17.5,
+   "play": 0.75,
+   "r": 17.7,
+   "half": 18.45,
+   "outer": 20.849999999999998,
+   "k": 1.0485291251408106,
+   "t": 0.3152987888789835,
+   "ft": 2.5164699003379454,
+   "lip1": 4.064098889045781,
+   "lip2": 8.258215389609024,
+   "top": 9.935861989834322
+  },
+  "cyl25_body": {
+   "stroke": 30,
+   "body_len": 67.5
+  },
+  "cyl25_plate": {
+   "stroke": 30,
+   "body_len": 67.5
+  },
+  "cyl32_body": {
+   "stroke": 100,
+   "body_len": 137.5
+  },
+  "cyl32_plate": {
+   "stroke": 100,
+   "body_len": 137.5
+  },
+  "gate": {
+   "pitch": 95,
+   "notch": 33,
+   "first": -427.5
+  },
+  "gate_bracket": {
+   "length": 20
+  },
+  "hopper_rim": {
+   "length": 400,
+   "notch_at": 74
+  },
+  "lift_bar": {
+   "pitch": 95
+  },
+  "machine_heads": {
+   "gap": 140,
+   "pitch": 95,
+   "mouth_z": 300
+  },
+  "machine_pressers": {
+   "gap": 140,
+   "pitch": 95,
+   "mouth_z": 300
+  },
+  "plain_rim": {
+   "length": 400
+  },
+  "profile": {
+   "length": 400
+  },
+  "rail_profile": {
+   "length": 605
+  },
+  "rear_panel": {
+   "mid_h": 396,
+   "ear_h": 438,
+   "rail_h": 336
+  },
+  "sensor_bar": {
+   "length": 920,
+   "pitch": 95,
+   "first": 27.5
+  },
+  "side_panel": {
+   "height": 478
+  },
+  "tray_sheet": {
+   "pitch": 95,
+   "cap_d": 35.4,
+   "slot": 28,
+   "first": -427.5,
+   "reach": 8.005623023850172
+  },
+  "wall": {
+   "length": 400
+  }
+ },
+ "joints": [
+  {
+   "name": "forward",
+   "kind": "prismatic",
+   "range": [
+    0,
+    100
+   ],
+   "start": 0,
+   "screws": {
+    "slide_plate": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "bracket": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "lift_body": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "lift_plate": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "press_body": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "press_plate": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "lift_bar": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[0]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[1]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[2]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[3]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[4]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[5]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[6]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[7]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[8]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[9]": {
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    }
+   }
+  },
+  {
+   "name": "lift",
+   "kind": "prismatic",
+   "range": [
+    0,
+    30
+   ],
+   "start": 0,
+   "screws": {
+    "lift_plate": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "press_body": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "press_plate": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "lift_bar": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[0]": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[1]": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[2]": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[3]": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[4]": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[5]": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[6]": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[7]": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[8]": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[9]": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    }
+   }
+  },
+  {
+   "name": "press",
+   "kind": "prismatic",
+   "range": [
+    0,
+    20
+   ],
+   "start": 0,
+   "screws": {
+    "press_plate": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "lift_bar": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[0]": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[1]": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[2]": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[3]": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[4]": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[5]": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[6]": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[7]": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[8]": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    },
+    "pads[9]": {
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "point": [
+      0,
+      0,
+      0
+     ],
+     "turn": 0,
+     "slide": 1
+    }
+   }
+  }
+ ],
+ "build": {
+  "title": "Build it",
+  "about": "Kjøp, kapp og sett sammen korkemateren",
+  "before": [
+   {
+    "title": "Ikke bygg denne ennå",
+    "note": "Utkastet har kjente farer som ikke er løst:\nHender kan nå bevegelige deler fra endene. Løftet kan holde trykket etter nødstopp. Materen kan kjøre inn i flasker som står igjen.\nEn fagperson på maskinsikkerhet må godkjenne en endret løsning først."
+   },
+   {
+    "title": "Test at korkene sklir",
+    "note": "Legg en aluminiumsplate med 15° fall og en bit UHMW-glidetape. Slipp ti korker med åpningen ned.\n15° glir bare når friksjonstallet er under ca. 0,27. Stopper korkene på ren tape, vent med å bygge."
+   },
+   {
+    "title": "Test magneten i stempelet",
+    "note": "Slå av maskinen og steng luften. Løft en kork opp i et stempel med en 25 mm gummibuffer.\nMagneten skal ta korken og holde den når du trekker bufferen ned. Prøv alle ti."
+   },
+   {
+    "title": "Mål maskinen",
+    "note": "Mål avstanden mellom stemplene, høyden fra bordet til flasketoppen og til stempelet, bordkanten bak og bjelken over.\nTallene i modellen er lest av et bilde. Rett dem før du kapper noe."
+   }
+  ],
+  "making": [
+   {
+    "bodies": [
+     "sheet"
+    ],
+    "steps": [
+     {
+      "title": "Merk de ti sporene",
+      "note": "Midten av sporene skal ha nøyaktig samme avstand som stemplene.\nMål fra midten av platen og utover, så feilen ikke vokser."
+     },
+     {
+      "title": "Bor enden av hvert spor",
+      "note": "Bruk 28 mm hullsag. Sentrum skal ligge 21 mm inn fra forkanten.\nSpenn platen fast mot et trestykke."
+     },
+     {
+      "title": "Sag sporene ut og fil dem",
+      "note": "Sag to rette kutt fra forkanten inn til hvert hull.\nFil kantene helt glatte, særlig oversiden."
+     },
+     {
+      "title": "Bor og gjeng for stoppskruene",
+      "note": "To M4 foran hver bane, 36 mm fra hverandre. Bor 3,3 mm og gjeng.\nPrøv én bane med en ekte kork først: Korken skal ligge midt over sporet."
+     },
+     {
+      "title": "Bor festehullene mot tverrbjelkene",
+      "note": "Fire 5,5 mm hull over hver tverrbjelke, midt mellom banene. Senk dem, så hodene ligger under flaten."
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "gate"
+    ],
+    "steps": [
+     {
+      "title": "Merk og sag de ti hakkene",
+      "note": "33 mm brede og 8 mm høye. Sag sidene, og skjær bunnen med stikksag eller vinkelsliper."
+     },
+     {
+      "title": "Fil hakkene til en ekte kork passer",
+      "note": "En kork med åpningen ned skal gli rett gjennom.\nEn kork som ligger opp ned, skal stoppe. Prøv mange korker i hvert hakk."
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "lift_bar"
+    ],
+    "steps": [
+     {
+      "title": "Bor og gjeng løftebjelken",
+      "note": "Ti M6-hull med samme avstand som stemplene. Bor 5 mm og gjeng.\nBor de to hullene i midten etter sylinderplaten."
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "bracket"
+    ],
+    "steps": [
+     {
+      "title": "Bor den tykke vinkelen",
+      "note": "Hullbildet i modellen er ikke bekreftet. Hold hver sylinder mot vinkelen og merk gjennom hullene.\nBor først 5 mm, så full størrelse."
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "rim_left"
+    ],
+    "steps": [
+     {
+      "title": "Lag hakk for tverrbjelken",
+      "note": "44 mm bredt hakk i den flate siden. De to vinklene er speilvendte."
+     },
+     {
+      "title": "Bor skuffekantene på siden",
+      "note": "4,5 mm hull hver 100 mm i den flate siden."
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "rim_back"
+    ],
+    "steps": [
+     {
+      "title": "Bor skuffekanten bak",
+      "note": "4,5 mm hull hver 150 mm i den flate siden."
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "walls_l[0]"
+    ],
+    "steps": [
+     {
+      "title": "Bor nagleshull i baneveggene",
+      "note": "3,3 mm hull. Tre i hver lange vinkel, ett i hver korte.\nNaglene skal sitte på utsiden av banen."
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "sensor_bar"
+    ],
+    "steps": [
+     {
+      "title": "Bor sensorbjelken",
+      "note": "Ti hull på 8,2 mm med samme avstand som stemplene, og tre på 6,5 mm til avstandsstykkene."
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "strips[0]"
+    ],
+    "steps": [
+     {
+      "title": "Bor klemmestripene",
+      "note": "10,5 mm hull. Bor først 5 mm, med skjæreolje."
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "base[0]"
+    ],
+    "steps": [
+     {
+      "title": "Bor bunnprofilene for gjengestangen",
+      "note": "10,5 mm hull rett gjennom, ett i hver profil."
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "lid"
+    ],
+    "steps": [
+     {
+      "title": "Bor lokket",
+      "note": "Ni 5 mm hull midt mellom banene. Bor sakte mot et trestykke, så platen ikke sprekker."
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "rear_guard"
+    ],
+    "steps": [
+     {
+      "title": "Sag ut hjørnene og sporene",
+      "note": "To spor til de skrå skinnene, og hakk nederst til bunnprofilene.\nBor 8 mm i innerhjørnene først, så platen ikke sprekker."
+     },
+     {
+      "title": "Bor det bakre vernet",
+      "note": "Seks 6,5 mm hull. Bor sakte mot et trestykke."
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "side_guards[0]"
+    ],
+    "steps": [
+     {
+      "title": "Bor sidevernene",
+      "note": "Seks 6,5 mm hull i hver. Bor sakte mot et trestykke."
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "side_top"
+    ],
+    "steps": [
+     {
+      "title": "Bor toppstykket",
+      "note": "Tre 6,5 mm hull. Bor gjennom venstre vern etter dette stykket."
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "top_strip"
+    ],
+    "steps": [
+     {
+      "title": "Bor vernelisten",
+      "note": "Fire 4,5 mm hull i den flate siden, midt mellom banene."
+     }
+    ]
+   },
+   {
+    "bodies": [
+     "rails[0]"
+    ],
+    "steps": [
+     {
+      "title": "Bor skinnene for stolpene",
+      "note": "To hull på 8,5 mm rett gjennom hver skinne."
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "title": "Skru sammen bunnrammen",
+    "note": "Gjør dette på et flatt bord. Fire vinkelbeslag holder de to tverrbjelkene.\nMål begge diagonalene. De skal være like.",
+    "moves": [
+     {
+      "up": "+z",
+      "on": [
+       "base[0]"
+      ]
+     },
+     {
+      "from": "+x",
+      "add": [
+       "beams[0]",
+       "beams[1]"
+      ],
+      "on": [
+       "base[0]"
+      ]
+     },
+     {
+      "from": "+x",
+      "add": [
+       "base[1]"
+      ],
+      "on": [
+       "beams[0]",
+       "beams[1]"
+      ]
+     },
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "corners[6]",
+       "corners[7]",
+       "corners[8]",
+       "corners[9]"
+      ],
+      "on": [
+       "base[0]"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru på ventilblokken",
+    "note": "Bak på venstre side, med to M6 i spormuttere.",
+    "moves": [
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "valves"
+      ],
+      "on": [
+       "beams[0]",
+       "beams[1]"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Reis de fire stolpene",
+    "note": "De korte står foran. Ett eller to vinkelbeslag på hver, med M8×16.\nSjekk med vinkel før du strammer.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "front_posts[0]",
+       "front_posts[1]"
+      ],
+      "on": [
+       "base[0]",
+       "base[1]"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "rear_posts[0]",
+       "rear_posts[1]"
+      ],
+      "on": [
+       "base[0]",
+       "base[1]"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "corners[0]",
+       "corners[1]",
+       "corners[2]",
+       "corners[3]",
+       "corners[4]",
+       "corners[5]"
+      ],
+      "on": [
+       "base[0]",
+       "base[1]"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Fest de skrå skinnene",
+    "note": "Én M8×55 gjennom skinnen ved hver stolpe, inn i en spormutter. Still 15° fall med vinkelmåler.\nBegge skinner må ha helt likt fall.",
+    "moves": [
+     {
+      "from": "+x",
+      "add": [
+       "rails[0]"
+      ],
+      "on": [
+       "front_posts[0]"
+      ]
+     },
+     {
+      "from": "-x",
+      "add": [
+       "rails[1]"
+      ],
+      "on": [
+       "front_posts[1]"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru hovedsylinderen på bjelkene",
+    "note": "Sylinderen skal stå midt på og helt i vinkel med rammen. Skruer og hull etter målbladet.\nIkke koble til luft ennå.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "slide_body"
+      ],
+      "on": [
+       "beams[0]",
+       "beams[1]"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "slide_plate"
+      ],
+      "on": [
+       "slide_body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Bygg løfteenheten",
+    "note": "Vinkelen foran, så de to små sylindrene oppå hverandre. Skruelås på alle skruer.\nDen med 30 mm slag står nederst.",
+    "moves": [
+     {
+      "from": "-y",
+      "add": [
+       "bracket"
+      ],
+      "on": [
+       "slide_plate"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "lift_body"
+      ],
+      "on": [
+       "bracket"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "lift_plate"
+      ],
+      "on": [
+       "lift_body"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "press_body"
+      ],
+      "on": [
+       "lift_plate"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "press_plate"
+      ],
+      "on": [
+       "press_body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett på hjemmebryterne",
+    "note": "Vinkelen skal trykke inn begge når bæreren står helt bak.\nBruk tvangsåpnende kontakter, og koble dem som to uavhengige kanaler.",
+    "moves": [
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "home_switches[0]",
+       "home_switches[1]"
+      ],
+      "on": [
+       "beams[0]",
+       "beams[1]"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett på løftebjelken og putene",
+    "note": "Bjelken må ligge i vater og parallelt med rammen.\nSkru de ti putene inn med skruelås. Alle toppene skal ha samme høyde.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "lift_bar"
+      ],
+      "on": [
+       "press_plate"
+      ]
+     },
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "pads[0]",
+       "pads[1]",
+       "pads[2]",
+       "pads[3]",
+       "pads[4]",
+       "pads[5]",
+       "pads[6]",
+       "pads[7]",
+       "pads[8]",
+       "pads[9]"
+      ],
+      "on": [
+       "lift_bar"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skyv bevegelsen for hånd",
+    "note": "Uten luft skal alt gå lett, helt fram og helt opp.\nTar det imot et sted, løsne skruene, rett opp og stram på nytt.",
+    "show": [
+     "slide_plate",
+     "lift_bar"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Sett på dempere og tverrbjelker",
+    "note": "Seks gummidempere i spormuttere, så de tre bjelkene.\nDemperne lar brettet riste uten at stativet gjør det.",
+    "moves": [
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "mounts[0]",
+       "mounts[1]",
+       "mounts[2]",
+       "mounts[3]",
+       "mounts[4]",
+       "mounts[5]"
+      ],
+      "on": [
+       "rails[0]",
+       "rails[1]"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "cross[0]",
+       "cross[1]",
+       "cross[2]"
+      ],
+      "on": [
+       "mounts[0]",
+       "mounts[1]",
+       "mounts[2]",
+       "mounts[3]",
+       "mounts[4]",
+       "mounts[5]"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Nagl banene på baneplaten",
+    "note": "Legg to korker og en rett list i banen som mal. Vinklene skal stå 37 mm fra hverandre.\nFlat side vender ut fra banen. Prøv med en kork før hver nagle.",
+    "moves": [
+     {
+      "up": "+z",
+      "on": [
+       "sheet"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "walls_l[0]",
+       "walls_l[1]",
+       "walls_l[2]",
+       "walls_l[3]",
+       "walls_l[4]",
+       "walls_l[5]",
+       "walls_l[6]",
+       "walls_l[7]",
+       "walls_l[8]",
+       "walls_l[9]"
+      ],
+      "on": [
+       "sheet"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "walls_r[0]",
+       "walls_r[1]",
+       "walls_r[2]",
+       "walls_r[3]",
+       "walls_r[4]",
+       "walls_r[5]",
+       "walls_r[6]",
+       "walls_r[7]",
+       "walls_r[8]",
+       "walls_r[9]"
+      ],
+      "on": [
+       "sheet"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "funnel_a[0]",
+       "funnel_a[1]",
+       "funnel_a[2]",
+       "funnel_a[3]",
+       "funnel_a[4]",
+       "funnel_a[5]",
+       "funnel_a[6]",
+       "funnel_a[7]",
+       "funnel_a[8]"
+      ],
+      "on": [
+       "sheet"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "funnel_b[0]",
+       "funnel_b[1]",
+       "funnel_b[2]",
+       "funnel_b[3]",
+       "funnel_b[4]",
+       "funnel_b[5]",
+       "funnel_b[6]",
+       "funnel_b[7]",
+       "funnel_b[8]"
+      ],
+      "on": [
+       "sheet"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Legg glidetape i banene",
+    "note": "Fett- og støvfri plate først. Tapen går fra like bak sporet og ut av banen. Ingen skjøter, og ingen bobler.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "tapes[0]",
+       "tapes[1]",
+       "tapes[2]",
+       "tapes[3]",
+       "tapes[4]",
+       "tapes[5]",
+       "tapes[6]",
+       "tapes[7]",
+       "tapes[8]",
+       "tapes[9]"
+      ],
+      "on": [
+       "sheet"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Fest sorteringslisten",
+    "note": "Tre vinkler foran listen, midt mellom banene. Still den 4,5 mm over platen med avlange hull.\nHakkene skal stå midt over banene.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "gate"
+      ],
+      "on": [
+       "sheet"
+      ]
+     },
+     {
+      "from": [
+       0,
+       -0.2588,
+       0.9659
+      ],
+      "add": [
+       "gate_brackets[0]",
+       "gate_brackets[1]",
+       "gate_brackets[2]"
+      ],
+      "on": [
+       "sheet"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru på skuffekantene",
+    "note": "Kantene ligger under platen. Merk og bor gjennom begge, med senkeskruer M4×16 fra oversiden.",
+    "moves": [
+     {
+      "from": "-x",
+      "add": [
+       "rim_left"
+      ],
+      "on": [
+       "sheet"
+      ]
+     },
+     {
+      "from": "+x",
+      "add": [
+       "rim_right"
+      ],
+      "on": [
+       "sheet"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "rim_back"
+      ],
+      "on": [
+       "sheet"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru inn stoppskruene",
+    "note": "To i hver bane, seks millimeter over platen. Lås med mutter på undersiden.",
+    "show": [
+     "sheet"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Sett på lokket",
+    "note": "M4×25 med 10 mm hylser mellom banene.\nEn kork skal gli fritt under, men ikke kunne klatre oppå en annen.\nSkru vernelisten på bakkanten av lokket med fire M4.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "lid"
+      ],
+      "on": [
+       "sheet"
+      ]
+     },
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "top_strip"
+      ],
+      "on": [
+       "lid"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Monter korksensorene",
+    "note": "Tre avstandsstykker, så bjelken, så én sensor over hver bane. Avstand til korken etter sensorens datablad.\nTest hver sensor med og uten kork.",
+    "moves": [
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "standoffs[0]",
+       "standoffs[1]",
+       "standoffs[2]"
+      ],
+      "on": [
+       "sheet"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "sensor_bar"
+      ],
+      "on": [
+       "standoffs[0]",
+       "standoffs[1]",
+       "standoffs[2]"
+      ]
+     },
+     {
+      "from": "+z",
+      "by": "screw",
+      "add": [
+       "sensors[0]",
+       "sensors[1]",
+       "sensors[2]",
+       "sensors[3]",
+       "sensors[4]",
+       "sensors[5]",
+       "sensors[6]",
+       "sensors[7]",
+       "sensors[8]",
+       "sensors[9]"
+      ],
+      "on": [
+       "sensor_bar"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skru vibratoren under skuffen",
+    "note": "Gjennomgående skruer med låsemutter. Senkehoder på oversiden.",
+    "moves": [
+     {
+      "from": "-z",
+      "add": [
+       "vib"
+      ],
+      "on": [
+       "sheet"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Legg brettet på stativet",
+    "note": "To personer. Fest med tolv M5-skruer i spormuttere.\nHvert spor skal stå rett over sin gummipute. Skyv brettet til det stemmer, før du strammer.",
+    "moves": [
+     {
+      "from": "+z",
+      "add": [
+       "sheet"
+      ],
+      "on": [
+       "cross[0]",
+       "cross[1]",
+       "cross[2]"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett på sidevernene",
+    "note": "Ett panel på hver side, med M6 i spormuttere. Bruk skruelås.\nDe skal gå klar av den bakre bjelken på maskinen med ca. 8 mm.",
+    "moves": [
+     {
+      "from": "-x",
+      "add": [
+       "side_guards[0]"
+      ],
+      "on": [
+       "base[0]"
+      ]
+     },
+     {
+      "from": "+x",
+      "add": [
+       "side_guards[1]"
+      ],
+      "on": [
+       "base[1]"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Gjør tappemaskinen trygg",
+    "note": "Slå av og lås hovedbryteren. Steng trykkluft og gass, og slipp ut trykket.\nTøm maskinen for flasker.",
+    "moves": [
+     {
+      "up": "+z",
+      "on": [
+       "frame_body"
+      ]
+     },
+     {
+      "from": "+z",
+      "add": [
+       "tank",
+       "panel"
+      ],
+      "on": [
+       "frame_body"
+      ]
+     },
+     {
+      "from": "-y",
+      "add": [
+       "heads",
+       "filler",
+       "infeed"
+      ],
+      "on": [
+       "frame_body"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "pressers",
+       "capper"
+      ],
+      "on": [
+       "frame_body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Sett materen bak stemplene",
+    "note": "To personer. Løft den inn bakfra, under den øvre bjelken.\nPutene skal treffe midt under stemplene når løfteenheten skyves helt fram.",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "base[0]",
+       "base[1]"
+      ],
+      "on": [
+       "frame_body"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Klem stativet fast til bordet",
+    "note": "Kloss, flattstål og M10-stang på hver side, rundt bordkanten. Du borer ikke i maskinen.\nStram til stativet ikke flytter seg når du drar hardt i det.\nKapp gjengestangen like over mutteren, så det bakre vernet går forbi.",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "strips[0]",
+       "strips[1]"
+      ],
+      "on": [
+       "frame_body"
+      ]
+     },
+     {
+      "from": "+y",
+      "add": [
+       "heels[0]",
+       "heels[1]"
+      ],
+      "on": [
+       "base[0]",
+       "base[1]"
+      ]
+     },
+     {
+      "from": "-z",
+      "by": "screw",
+      "add": [
+       "rods[0]",
+       "rods[1]"
+      ],
+      "on": [
+       "strips[0]",
+       "strips[1]"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Tett over venstre vern",
+    "note": "Sett det inn forfra og skru det utenpå venstre vern, foran den bakre bjelken.\nMellomrommet opp til maskinen skal være under 10 mm.",
+    "moves": [
+     {
+      "from": "-y",
+      "by": "screw",
+      "add": [
+       "side_top"
+      ],
+      "on": [
+       "side_guards[0]"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Prøv full bevegelse for hånd",
+    "note": "Fortsatt uten luft. Skyv fram og opp med ti korker på putene.\nIngenting skal ta i flasker, fyllehoder eller deksel. Korkene skal feste seg i magnetene, og putene skal gå fri igjen.",
+    "show": [
+     "lift_bar",
+     "capper"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Legg opp luftslangene",
+    "note": "Lufttilførselen skal være stengt og låst. Myk start- og avluftingsventil først, så regulator, så ventilene. Strupeventiler på alle sylindre, og stengbar tilbakeslagsventil rett på løftesylindrene.\nFest slangene så de ikke kan komme i klem.",
+    "show": [
+     "valves"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Sett på vernet bak",
+    "note": "Med M6 i spormuttere. Det skal bare kunne tas av med verktøy.\nMål alle åpninger inn til bæreren, også fra fyllesiden og høyre ende. Der er det ikke tegnet noe vern. Er noen over 20 mm, må de sikres før luften settes på.",
+    "moves": [
+     {
+      "from": "+y",
+      "add": [
+       "rear_guard"
+      ],
+      "on": [
+       "rear_posts[0]",
+       "rear_posts[1]"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "La en fagperson koble den til",
+    "note": "Hjemmebryterne skal sperre korkestemplene, uavhengig av PLS-en. Nødstopp og dør skal tømme luften med en gang, så bæreren stopper der den er.\nDen skal bare gå hjem etter resetknappen, med lukket dør.\nEt relé kan ikke stenge luft alene. Fagpersonen må velge en overvåket sikkerhetsventil.",
+    "show": [
+     "valves"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Vask materen",
+    "note": "Fjern alt metallspon, særlig i banene, og vask alt korkene tar i.\nSe over med lys. Spon i en kork havner i flasken.",
+    "moves": []
+   },
+   {
+    "title": "Slipp på luften",
+    "note": "Først når vernene, nødstoppen og dørbryteren er montert og prøvd.\nIngen flasker i maskinen, og ingen hender innenfor vernet.",
+    "moves": []
+   },
+   {
+    "title": "Første prøve med lavt trykk",
+    "note": "Ingen flasker i maskinen, og alle vern på. Start på ca. 1,5 bar og steng strupeventilene nesten helt.\nPrøv nødstopp midt i hver bevegelse. Bæreren skal stoppe og bli stående.",
+    "show": [
+     "slide_body",
+     "lift_body",
+     "press_body"
+    ],
+    "moves": []
+   },
+   {
+    "title": "Hell i korker og still inn",
+    "note": "Begynn med ca. 200 korker. Juster vibratoren til alle ti baner fylles.\nKjør 20 runder uten flasker og tell korker i stemplene hver gang. Prøv så med tomme flasker før du tapper.",
+    "moves": [
+     {
+      "from": [
+       0,
+       0.9659,
+       0.2588
+      ],
+      "add": [
+       "caps[0]",
+       "caps[1]",
+       "caps[2]",
+       "caps[3]",
+       "caps[4]",
+       "caps[5]",
+       "caps[6]",
+       "caps[7]",
+       "caps[8]",
+       "caps[9]",
+       "caps[10]",
+       "caps[11]",
+       "caps[12]",
+       "caps[13]",
+       "caps[14]",
+       "caps[15]",
+       "caps[16]",
+       "caps[17]",
+       "caps[18]",
+       "caps[19]",
+       "caps[20]",
+       "caps[21]",
+       "caps[22]",
+       "caps[23]",
+       "caps[24]",
+       "caps[25]",
+       "caps[26]",
+       "caps[27]",
+       "caps[28]",
+       "caps[29]",
+       "caps[30]",
+       "caps[31]",
+       "caps[32]",
+       "caps[33]",
+       "caps[34]",
+       "caps[35]",
+       "caps[36]",
+       "caps[37]",
+       "caps[38]",
+       "caps[39]",
+       "caps[40]",
+       "caps[41]",
+       "caps[42]",
+       "caps[43]",
+       "caps[44]",
+       "caps[45]",
+       "caps[46]",
+       "caps[47]",
+       "caps[48]",
+       "caps[49]",
+       "caps[50]",
+       "caps[51]",
+       "caps[52]",
+       "caps[53]",
+       "caps[54]",
+       "caps[55]",
+       "caps[56]",
+       "caps[57]",
+       "caps[58]",
+       "caps[59]",
+       "caps[60]",
+       "caps[61]",
+       "caps[62]",
+       "caps[63]",
+       "caps[64]",
+       "caps[65]",
+       "caps[66]",
+       "caps[67]",
+       "caps[68]",
+       "caps[69]",
+       "caps[70]",
+       "caps[71]",
+       "caps[72]",
+       "caps[73]",
+       "caps[74]",
+       "caps[75]",
+       "caps[76]",
+       "caps[77]",
+       "caps[78]",
+       "caps[79]",
+       "caps[80]",
+       "caps[81]",
+       "caps[82]",
+       "caps[83]",
+       "caps[84]",
+       "caps[85]",
+       "caps[86]",
+       "caps[87]",
+       "caps[88]",
+       "caps[89]",
+       "caps[90]",
+       "caps[91]",
+       "caps[92]",
+       "caps[93]",
+       "caps[94]",
+       "caps[95]",
+       "caps[96]",
+       "caps[97]"
+      ],
+      "on": [
+       "sheet"
+      ]
+     },
+     {
+      "from": "-x",
+      "add": [
+       "bottles[0]",
+       "bottles[1]",
+       "bottles[2]",
+       "bottles[3]",
+       "bottles[4]",
+       "bottles[5]",
+       "bottles[6]",
+       "bottles[7]",
+       "bottles[8]",
+       "bottles[9]"
+      ],
+      "on": [
+       "frame_body"
+      ]
+     }
+    ]
+   }
+  ],
+  "buy": [
+   {
+    "name": "Aluminiumsprofil 40×40, spor 8, 3 m"
+   },
+   {
+    "name": "Aluminiumsvinkel 10×10×1, 2 m"
+   },
+   {
+    "name": "Aluminiumsvinkel 50×50×3, 2 m"
+   },
+   {
+    "name": "Aluminiumsvinkel 30×30×3, 2 m"
+   },
+   {
+    "name": "Aluminiumsvinkel 25×25×3, 1 m"
+   },
+   {
+    "name": "Flatt aluminium 40×15, 1 m"
+   },
+   {
+    "name": "Rustfritt flattstål 30×3, 1 m"
+   },
+   {
+    "name": "Rustfritt flattstål 40×10, 0,5 m"
+   },
+   {
+    "name": "Aluminiumsvinkel 100×100×10, 0,3 m"
+   },
+   {
+    "name": "Aluminiumsplate 3 mm, 1000×1000"
+   },
+   {
+    "name": "Klar polykarbonatplate 3 mm, 1000×500"
+   },
+   {
+    "name": "Klar polykarbonatplate 4 mm, 1000×600"
+   },
+   {
+    "count": 100,
+    "name": "Blindnagler aluminium 3,2×8",
+    "note": "Til banevegger og traktvegger"
+   },
+   {
+    "count": 20,
+    "name": "Settskruer M4×12 rustfri med låsemutter",
+    "note": "Stopper den første korken i hver bane"
+   },
+   {
+    "count": 20,
+    "name": "Senkeskruer M4×16 rustfri med låsemutter",
+    "note": "Til skuffekantene"
+   },
+   {
+    "count": 9,
+    "name": "Skruer M4×25 med låsemutter og 10 mm hylse",
+    "note": "Til lokket"
+   },
+   {
+    "count": 12,
+    "name": "Senkeskruer M5×12 rustfri",
+    "note": "Baneplaten til tverrbjelkene"
+   },
+   {
+    "count": 45,
+    "name": "Skruer M6×16 med skive",
+    "note": "Avstandsstykker, vern, vibrator og løftebjelke"
+   },
+   {
+    "count": 28,
+    "name": "Skruer M8×16 til vinkelbeslag"
+   },
+   {
+    "count": 4,
+    "name": "Skruer M8×55 med skive",
+    "note": "Skrå skinner til stolpene, i spormutter"
+   },
+   {
+    "count": 1,
+    "name": "Sporkuler for spor 8: 15 stk. M5, 45 stk. M6, 28 stk. M8",
+    "note": "Heter ofte T-spormutter"
+   },
+   {
+    "count": 1,
+    "name": "Skruer til sylindrene",
+    "note": "Størrelse og hullavstand fra målbladet til MGPM25 og MGPM32"
+   },
+   {
+    "count": 6,
+    "name": "Sylindersensorer for MGP, 24 V PNP",
+    "note": "Én i hver ende av hver sylinder"
+   },
+   {
+    "count": 2,
+    "name": "Trykkregulator 0–4 bar med låsbart ratt",
+    "note": "Én for sylindrene, én for vibratoren"
+   },
+   {
+    "count": 1,
+    "name": "Myk start- og avluftingsventil 24 V",
+    "note": "Faller strømmen, nødstoppen er ute eller døren er åpen, skal den stenge og tømme luften med en gang"
+   },
+   {
+    "count": 6,
+    "name": "Strupetilbakeslagsventiler til sylindrene"
+   },
+   {
+    "count": 2,
+    "name": "Stengbar tilbakeslagsventil med manuell avlufting, til løftesylindrene",
+    "note": "Skal holde bjelken oppe hvis luften faller bort. Slipp ut trykket for hånd før noen rekker inn"
+   },
+   {
+    "count": 1,
+    "name": "Luftslange, innstikkskoblinger og lyddempere"
+   },
+   {
+    "count": 1,
+    "name": "Skruelås, middels"
+   },
+   {
+    "count": 9,
+    "name": "Skruer M4×12 med låsemutter til sorteringslisten",
+    "note": "Tre vinkler, og avlangt hull så høyden kan stilles"
+   },
+   {
+    "count": 1,
+    "name": "Sikkerhetsrelé med to kanaler",
+    "note": "Skal sperre luften til korkestemplene når bæreren ikke er hjemme"
+   },
+   {
+    "count": 1,
+    "name": "Resetknapp med blått lys",
+    "note": "Bæreren skal bare gå hjem når noen trykker her etter en stopp"
+   }
+  ],
+  "tools": [
+   {
+    "name": "Baufil med fint blad"
+   },
+   {
+    "name": "Skrustikke"
+   },
+   {
+    "name": "Stikksag med metallblad"
+   },
+   {
+    "name": "Drill og helst søylebor"
+   },
+   {
+    "name": "Metallbor 3–10,5 mm og forsenker"
+   },
+   {
+    "name": "28 mm hullsag"
+   },
+   {
+    "name": "Gjengetapper M4 og M6"
+   },
+   {
+    "name": "Vinkelsliper med tynn skive"
+   },
+   {
+    "name": "Filer"
+   },
+   {
+    "name": "Naglepistol"
+   },
+   {
+    "name": "Unbrakonøkler og skiftenøkler"
+   },
+   {
+    "name": "Vinkel, vater og målebånd"
+   },
+   {
+    "name": "Vernebriller, hørselvern og hansker"
+   }
+  ]
+ },
+ "try": {
+  "title": "Try it",
+  "about": "Tegnet bevegelse. Korkene, flaskene og stemplene er ikke simulert.",
+  "result": "illustrated",
+  "camera": {
+   "from": [
+    24,
+    6
+   ],
+   "at": [
+    "heads.gap/2 + 5.6*lift_bar.pitch",
+    70,
+    "heads.mouth_z + 20 mm"
+   ],
+   "span": 820
+  },
+  "dark": false,
+  "jointNames": {
+   "forward": "Fram",
+   "lift": "Løft",
+   "press": "Trykk opp"
+  },
+  "let": {},
+  "lights": {},
+  "taps": {},
+  "joints": {},
+  "design": {},
+  "floor": 0,
+  "electronics": null,
+  "props": {
+   "carried": {
+    "on": "lift_bar",
+    "opacity": 0,
+    "shapes": [
+     {
+      "lathe": [
+       [
+        12,
+        6.8
+       ],
+       [
+        13.8,
+        6.8
+       ],
+       [
+        15.6,
+        3.4
+       ],
+       [
+        17.7,
+        0
+       ],
+       [
+        17,
+        0
+       ],
+       [
+        14.6,
+        3.4
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        6.8
+       ]
+      ],
+      "color": "#c9a227",
+      "finish": "metal",
+      "at": [
+       "-4.5*lift_bar.pitch",
+       0,
+       33.8
+      ]
+     },
+     {
+      "lathe": [
+       [
+        12,
+        6.8
+       ],
+       [
+        13.8,
+        6.8
+       ],
+       [
+        15.6,
+        3.4
+       ],
+       [
+        17.7,
+        0
+       ],
+       [
+        17,
+        0
+       ],
+       [
+        14.6,
+        3.4
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        6.8
+       ]
+      ],
+      "color": "#c9a227",
+      "finish": "metal",
+      "at": [
+       "-3.5*lift_bar.pitch",
+       0,
+       33.8
+      ]
+     },
+     {
+      "lathe": [
+       [
+        12,
+        6.8
+       ],
+       [
+        13.8,
+        6.8
+       ],
+       [
+        15.6,
+        3.4
+       ],
+       [
+        17.7,
+        0
+       ],
+       [
+        17,
+        0
+       ],
+       [
+        14.6,
+        3.4
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        6.8
+       ]
+      ],
+      "color": "#c9a227",
+      "finish": "metal",
+      "at": [
+       "-2.5*lift_bar.pitch",
+       0,
+       33.8
+      ]
+     },
+     {
+      "lathe": [
+       [
+        12,
+        6.8
+       ],
+       [
+        13.8,
+        6.8
+       ],
+       [
+        15.6,
+        3.4
+       ],
+       [
+        17.7,
+        0
+       ],
+       [
+        17,
+        0
+       ],
+       [
+        14.6,
+        3.4
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        6.8
+       ]
+      ],
+      "color": "#c9a227",
+      "finish": "metal",
+      "at": [
+       "-1.5*lift_bar.pitch",
+       0,
+       33.8
+      ]
+     },
+     {
+      "lathe": [
+       [
+        12,
+        6.8
+       ],
+       [
+        13.8,
+        6.8
+       ],
+       [
+        15.6,
+        3.4
+       ],
+       [
+        17.7,
+        0
+       ],
+       [
+        17,
+        0
+       ],
+       [
+        14.6,
+        3.4
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        6.8
+       ]
+      ],
+      "color": "#c9a227",
+      "finish": "metal",
+      "at": [
+       "-0.5*lift_bar.pitch",
+       0,
+       33.8
+      ]
+     },
+     {
+      "lathe": [
+       [
+        12,
+        6.8
+       ],
+       [
+        13.8,
+        6.8
+       ],
+       [
+        15.6,
+        3.4
+       ],
+       [
+        17.7,
+        0
+       ],
+       [
+        17,
+        0
+       ],
+       [
+        14.6,
+        3.4
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        6.8
+       ]
+      ],
+      "color": "#c9a227",
+      "finish": "metal",
+      "at": [
+       "0.5*lift_bar.pitch",
+       0,
+       33.8
+      ]
+     },
+     {
+      "lathe": [
+       [
+        12,
+        6.8
+       ],
+       [
+        13.8,
+        6.8
+       ],
+       [
+        15.6,
+        3.4
+       ],
+       [
+        17.7,
+        0
+       ],
+       [
+        17,
+        0
+       ],
+       [
+        14.6,
+        3.4
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        6.8
+       ]
+      ],
+      "color": "#c9a227",
+      "finish": "metal",
+      "at": [
+       "1.5*lift_bar.pitch",
+       0,
+       33.8
+      ]
+     },
+     {
+      "lathe": [
+       [
+        12,
+        6.8
+       ],
+       [
+        13.8,
+        6.8
+       ],
+       [
+        15.6,
+        3.4
+       ],
+       [
+        17.7,
+        0
+       ],
+       [
+        17,
+        0
+       ],
+       [
+        14.6,
+        3.4
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        6.8
+       ]
+      ],
+      "color": "#c9a227",
+      "finish": "metal",
+      "at": [
+       "2.5*lift_bar.pitch",
+       0,
+       33.8
+      ]
+     },
+     {
+      "lathe": [
+       [
+        12,
+        6.8
+       ],
+       [
+        13.8,
+        6.8
+       ],
+       [
+        15.6,
+        3.4
+       ],
+       [
+        17.7,
+        0
+       ],
+       [
+        17,
+        0
+       ],
+       [
+        14.6,
+        3.4
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        6.8
+       ]
+      ],
+      "color": "#c9a227",
+      "finish": "metal",
+      "at": [
+       "3.5*lift_bar.pitch",
+       0,
+       33.8
+      ]
+     },
+     {
+      "lathe": [
+       [
+        12,
+        6.8
+       ],
+       [
+        13.8,
+        6.8
+       ],
+       [
+        15.6,
+        3.4
+       ],
+       [
+        17.7,
+        0
+       ],
+       [
+        17,
+        0
+       ],
+       [
+        14.6,
+        3.4
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        6.8
+       ]
+      ],
+      "color": "#c9a227",
+      "finish": "metal",
+      "at": [
+       "4.5*lift_bar.pitch",
+       0,
+       33.8
+      ]
+     }
+    ]
+   },
+   "seated": {
+    "opacity": 0,
+    "shapes": [
+     {
+      "lathe": [
+       [
+        12,
+        6.8
+       ],
+       [
+        13.8,
+        6.8
+       ],
+       [
+        15.6,
+        3.4
+       ],
+       [
+        17.7,
+        0
+       ],
+       [
+        17,
+        0
+       ],
+       [
+        14.6,
+        3.4
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        6.8
+       ]
+      ],
+      "color": "#c9a227",
+      "finish": "metal",
+      "at": [
+       "heads.gap/2 + 0*lift_bar.pitch",
+       0,
+       "pads[0].zmax + 50 mm - 6.2 mm"
+      ]
+     },
+     {
+      "lathe": [
+       [
+        12,
+        6.8
+       ],
+       [
+        13.8,
+        6.8
+       ],
+       [
+        15.6,
+        3.4
+       ],
+       [
+        17.7,
+        0
+       ],
+       [
+        17,
+        0
+       ],
+       [
+        14.6,
+        3.4
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        6.8
+       ]
+      ],
+      "color": "#c9a227",
+      "finish": "metal",
+      "at": [
+       "heads.gap/2 + 1*lift_bar.pitch",
+       0,
+       "pads[0].zmax + 50 mm - 6.2 mm"
+      ]
+     },
+     {
+      "lathe": [
+       [
+        12,
+        6.8
+       ],
+       [
+        13.8,
+        6.8
+       ],
+       [
+        15.6,
+        3.4
+       ],
+       [
+        17.7,
+        0
+       ],
+       [
+        17,
+        0
+       ],
+       [
+        14.6,
+        3.4
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        6.8
+       ]
+      ],
+      "color": "#c9a227",
+      "finish": "metal",
+      "at": [
+       "heads.gap/2 + 2*lift_bar.pitch",
+       0,
+       "pads[0].zmax + 50 mm - 6.2 mm"
+      ]
+     },
+     {
+      "lathe": [
+       [
+        12,
+        6.8
+       ],
+       [
+        13.8,
+        6.8
+       ],
+       [
+        15.6,
+        3.4
+       ],
+       [
+        17.7,
+        0
+       ],
+       [
+        17,
+        0
+       ],
+       [
+        14.6,
+        3.4
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        6.8
+       ]
+      ],
+      "color": "#c9a227",
+      "finish": "metal",
+      "at": [
+       "heads.gap/2 + 3*lift_bar.pitch",
+       0,
+       "pads[0].zmax + 50 mm - 6.2 mm"
+      ]
+     },
+     {
+      "lathe": [
+       [
+        12,
+        6.8
+       ],
+       [
+        13.8,
+        6.8
+       ],
+       [
+        15.6,
+        3.4
+       ],
+       [
+        17.7,
+        0
+       ],
+       [
+        17,
+        0
+       ],
+       [
+        14.6,
+        3.4
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        6.8
+       ]
+      ],
+      "color": "#c9a227",
+      "finish": "metal",
+      "at": [
+       "heads.gap/2 + 4*lift_bar.pitch",
+       0,
+       "pads[0].zmax + 50 mm - 6.2 mm"
+      ]
+     },
+     {
+      "lathe": [
+       [
+        12,
+        6.8
+       ],
+       [
+        13.8,
+        6.8
+       ],
+       [
+        15.6,
+        3.4
+       ],
+       [
+        17.7,
+        0
+       ],
+       [
+        17,
+        0
+       ],
+       [
+        14.6,
+        3.4
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        6.8
+       ]
+      ],
+      "color": "#c9a227",
+      "finish": "metal",
+      "at": [
+       "heads.gap/2 + 5*lift_bar.pitch",
+       0,
+       "pads[0].zmax + 50 mm - 6.2 mm"
+      ]
+     },
+     {
+      "lathe": [
+       [
+        12,
+        6.8
+       ],
+       [
+        13.8,
+        6.8
+       ],
+       [
+        15.6,
+        3.4
+       ],
+       [
+        17.7,
+        0
+       ],
+       [
+        17,
+        0
+       ],
+       [
+        14.6,
+        3.4
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        6.8
+       ]
+      ],
+      "color": "#c9a227",
+      "finish": "metal",
+      "at": [
+       "heads.gap/2 + 6*lift_bar.pitch",
+       0,
+       "pads[0].zmax + 50 mm - 6.2 mm"
+      ]
+     },
+     {
+      "lathe": [
+       [
+        12,
+        6.8
+       ],
+       [
+        13.8,
+        6.8
+       ],
+       [
+        15.6,
+        3.4
+       ],
+       [
+        17.7,
+        0
+       ],
+       [
+        17,
+        0
+       ],
+       [
+        14.6,
+        3.4
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        6.8
+       ]
+      ],
+      "color": "#c9a227",
+      "finish": "metal",
+      "at": [
+       "heads.gap/2 + 7*lift_bar.pitch",
+       0,
+       "pads[0].zmax + 50 mm - 6.2 mm"
+      ]
+     },
+     {
+      "lathe": [
+       [
+        12,
+        6.8
+       ],
+       [
+        13.8,
+        6.8
+       ],
+       [
+        15.6,
+        3.4
+       ],
+       [
+        17.7,
+        0
+       ],
+       [
+        17,
+        0
+       ],
+       [
+        14.6,
+        3.4
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        6.8
+       ]
+      ],
+      "color": "#c9a227",
+      "finish": "metal",
+      "at": [
+       "heads.gap/2 + 8*lift_bar.pitch",
+       0,
+       "pads[0].zmax + 50 mm - 6.2 mm"
+      ]
+     },
+     {
+      "lathe": [
+       [
+        12,
+        6.8
+       ],
+       [
+        13.8,
+        6.8
+       ],
+       [
+        15.6,
+        3.4
+       ],
+       [
+        17.7,
+        0
+       ],
+       [
+        17,
+        0
+       ],
+       [
+        14.6,
+        3.4
+       ],
+       [
+        13,
+        6
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        0,
+        6.8
+       ]
+      ],
+      "color": "#c9a227",
+      "finish": "metal",
+      "at": [
+       "heads.gap/2 + 9*lift_bar.pitch",
+       0,
+       "pads[0].zmax + 50 mm - 6.2 mm"
+      ]
+     }
+    ]
+   }
+  },
+  "sliders": [],
+  "scenes": [
+   {
+    "title": "Hent korker",
+    "let": {},
+    "lights": {},
+    "taps": {},
+    "joints": {},
+    "electronics": null,
+    "props": {},
+    "sliders": [],
+    "steps": [
+     {
+      "t": 0,
+      "button": "Hent og kork",
+      "restarts": true,
+      "for": 0.7,
+      "drive": "lift",
+      "to": 30
+     },
+     {
+      "t": 0.62,
+      "for": 0.05,
+      "change": "carried",
+      "opacity": 1
+     },
+     {
+      "t": 0.62,
+      "for": 0.05,
+      "change": "caps[0]",
+      "bodies": [
+       "caps[0]"
+      ],
+      "opacity": 0
+     },
+     {
+      "t": 0.62,
+      "for": 0.05,
+      "change": "caps[1]",
+      "bodies": [
+       "caps[1]"
+      ],
+      "opacity": 0
+     },
+     {
+      "t": 0.62,
+      "for": 0.05,
+      "change": "caps[2]",
+      "bodies": [
+       "caps[2]"
+      ],
+      "opacity": 0
+     },
+     {
+      "t": 0.62,
+      "for": 0.05,
+      "change": "caps[3]",
+      "bodies": [
+       "caps[3]"
+      ],
+      "opacity": 0
+     },
+     {
+      "t": 0.62,
+      "for": 0.05,
+      "change": "caps[4]",
+      "bodies": [
+       "caps[4]"
+      ],
+      "opacity": 0
+     },
+     {
+      "t": 0.62,
+      "for": 0.05,
+      "change": "caps[5]",
+      "bodies": [
+       "caps[5]"
+      ],
+      "opacity": 0
+     },
+     {
+      "t": 0.62,
+      "for": 0.05,
+      "change": "caps[6]",
+      "bodies": [
+       "caps[6]"
+      ],
+      "opacity": 0
+     },
+     {
+      "t": 0.62,
+      "for": 0.05,
+      "change": "caps[7]",
+      "bodies": [
+       "caps[7]"
+      ],
+      "opacity": 0
+     },
+     {
+      "t": 0.62,
+      "for": 0.05,
+      "change": "caps[8]",
+      "bodies": [
+       "caps[8]"
+      ],
+      "opacity": 0
+     },
+     {
+      "t": 0.62,
+      "for": 0.05,
+      "change": "caps[9]",
+      "bodies": [
+       "caps[9]"
+      ],
+      "opacity": 0
+     },
+     {
+      "t": 1,
+      "for": 1.1,
+      "drive": "forward",
+      "to": 100
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[10]",
+      "bodies": [
+       "caps[10]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[11]",
+      "bodies": [
+       "caps[11]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[12]",
+      "bodies": [
+       "caps[12]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[13]",
+      "bodies": [
+       "caps[13]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[14]",
+      "bodies": [
+       "caps[14]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[15]",
+      "bodies": [
+       "caps[15]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[16]",
+      "bodies": [
+       "caps[16]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[17]",
+      "bodies": [
+       "caps[17]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[18]",
+      "bodies": [
+       "caps[18]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[19]",
+      "bodies": [
+       "caps[19]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[20]",
+      "bodies": [
+       "caps[20]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[21]",
+      "bodies": [
+       "caps[21]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[22]",
+      "bodies": [
+       "caps[22]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[23]",
+      "bodies": [
+       "caps[23]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[24]",
+      "bodies": [
+       "caps[24]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[25]",
+      "bodies": [
+       "caps[25]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[26]",
+      "bodies": [
+       "caps[26]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[27]",
+      "bodies": [
+       "caps[27]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[28]",
+      "bodies": [
+       "caps[28]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[29]",
+      "bodies": [
+       "caps[29]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[30]",
+      "bodies": [
+       "caps[30]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[31]",
+      "bodies": [
+       "caps[31]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[32]",
+      "bodies": [
+       "caps[32]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[33]",
+      "bodies": [
+       "caps[33]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[34]",
+      "bodies": [
+       "caps[34]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[35]",
+      "bodies": [
+       "caps[35]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[36]",
+      "bodies": [
+       "caps[36]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[37]",
+      "bodies": [
+       "caps[37]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[38]",
+      "bodies": [
+       "caps[38]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[39]",
+      "bodies": [
+       "caps[39]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[40]",
+      "bodies": [
+       "caps[40]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[41]",
+      "bodies": [
+       "caps[41]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[42]",
+      "bodies": [
+       "caps[42]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[43]",
+      "bodies": [
+       "caps[43]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[44]",
+      "bodies": [
+       "caps[44]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[45]",
+      "bodies": [
+       "caps[45]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[46]",
+      "bodies": [
+       "caps[46]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[47]",
+      "bodies": [
+       "caps[47]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[48]",
+      "bodies": [
+       "caps[48]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[49]",
+      "bodies": [
+       "caps[49]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[50]",
+      "bodies": [
+       "caps[50]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[51]",
+      "bodies": [
+       "caps[51]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[52]",
+      "bodies": [
+       "caps[52]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[53]",
+      "bodies": [
+       "caps[53]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[54]",
+      "bodies": [
+       "caps[54]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[55]",
+      "bodies": [
+       "caps[55]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[56]",
+      "bodies": [
+       "caps[56]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[57]",
+      "bodies": [
+       "caps[57]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[58]",
+      "bodies": [
+       "caps[58]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[59]",
+      "bodies": [
+       "caps[59]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[60]",
+      "bodies": [
+       "caps[60]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[61]",
+      "bodies": [
+       "caps[61]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[62]",
+      "bodies": [
+       "caps[62]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[63]",
+      "bodies": [
+       "caps[63]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[64]",
+      "bodies": [
+       "caps[64]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[65]",
+      "bodies": [
+       "caps[65]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[66]",
+      "bodies": [
+       "caps[66]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[67]",
+      "bodies": [
+       "caps[67]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[68]",
+      "bodies": [
+       "caps[68]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[69]",
+      "bodies": [
+       "caps[69]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[70]",
+      "bodies": [
+       "caps[70]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[71]",
+      "bodies": [
+       "caps[71]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[72]",
+      "bodies": [
+       "caps[72]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.1,
+      "for": 0.4,
+      "change": "caps[73]",
+      "bodies": [
+       "caps[73]"
+      ],
+      "shift": [
+       0,
+       -35.4,
+       0
+      ]
+     },
+     {
+      "t": 2.3,
+      "for": 0.6,
+      "drive": "press",
+      "to": 20
+     },
+     {
+      "t": 3,
+      "for": 0.05,
+      "change": "seated",
+      "opacity": 1
+     },
+     {
+      "t": 3,
+      "for": 0.05,
+      "change": "carried",
+      "opacity": 0
+     },
+     {
+      "t": 3.2,
+      "for": 0.5,
+      "drive": "press",
+      "to": 0
+     },
+     {
+      "t": 3.7,
+      "for": 0.6,
+      "drive": "lift",
+      "to": 0
+     },
+     {
+      "t": 4.4,
+      "for": 1,
+      "drive": "forward",
+      "to": 0
+     },
+     {
+      "t": 5.2,
+      "for": 1.8,
+      "change": "bottles",
+      "bodies": [
+       "bottles[0]",
+       "bottles[1]",
+       "bottles[2]",
+       "bottles[3]",
+       "bottles[4]",
+       "bottles[5]",
+       "bottles[6]",
+       "bottles[7]",
+       "bottles[8]",
+       "bottles[9]"
+      ],
+      "shift": [
+       "heads.gap + 9*lift_bar.pitch",
+       0,
+       0
+      ]
+     },
+     {
+      "t": 7.4,
+      "for": 0.6,
+      "change": "capper",
+      "bodies": [
+       "capper"
+      ],
+      "shift": [
+       0,
+       0,
+       "-(pads[0].zmax + 50 mm - heads.mouth_z - 0.6 mm)"
+      ]
+     },
+     {
+      "t": 7.4,
+      "for": 0.6,
+      "change": "pressers",
+      "bodies": [
+       "pressers"
+      ],
+      "shift": [
+       0,
+       0,
+       "-(pads[0].zmax + 50 mm - heads.mouth_z - 0.6 mm)"
+      ]
+     },
+     {
+      "t": 7.4,
+      "for": 0.6,
+      "change": "seated",
+      "shift": [
+       0,
+       0,
+       "-(pads[0].zmax + 50 mm - heads.mouth_z - 0.6 mm)"
+      ]
+     },
+     {
+      "t": 8.5,
+      "for": 0.6,
+      "change": "capper",
+      "bodies": [
+       "capper"
+      ],
+      "shift": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "t": 8.5,
+      "for": 0.6,
+      "change": "pressers",
+      "bodies": [
+       "pressers"
+      ],
+      "shift": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ],
+  "omitted": []
+ }
+}

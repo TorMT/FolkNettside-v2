@@ -1331,6 +1331,11 @@
         "date": "24.12.2026",
         "title": "Første utkast",
         "result": "Modellert med maskinen rundt og tilpasset 29 mm bruskork; ikke bygget eller testet"
+      },
+      {
+        "date": "26.12.2026",
+        "title": "Alternativ med stempel",
+        "result": "Tentativt utkast av kjøpbare deler. En sikkerhetsgjennomgang fant tre farer som ikke er løst"
       }
     ],
     "coverImage": "./assets/demos/korkemagasin/img/bakfra.jpg",
@@ -1392,7 +1397,54 @@
           "part": "Maskinramme"
         }
       ]
-    }
+    },
+    "models": [
+      {
+        "title": "Korkemagasin uten motor",
+        "group": "To løsninger",
+        "image": "./assets/demos/korkemagasin/img/bakfra.jpg",
+        "alt": "3D-modell av tappemaskinen bakfra, med korkemagasinet på et rør klemt til rammen",
+        "text": "Korkene sklir ned en spiral, og hver flaske skal selv dra ut én kork.",
+        "facts": [
+          "3D-printet, plass til 32 korker",
+          "Ikke bygget eller testet"
+        ],
+        "pros": [
+          "Ingen motor, luft eller endring av styringen",
+          "Alle delene utenom rør, skruer og glidetape kan printes"
+        ],
+        "cons": [
+          "Avhenger av at stemplene kan ta en kork som ligger på flasken",
+          "Bare ca. 1,5 mm klaring mellom utløp og korkestempel i modellen"
+        ],
+        "url": "./assets/builds/index.html?modell=korkemagasin"
+      },
+      {
+        "title": "Alternativ: korkemater med stempel (tentativ)",
+        "group": "To løsninger",
+        "image": "./assets/demos/korkemagasin/img/stempel.jpg",
+        "alt": "3D-modell av en oransje bjelke med ti gummiputer som løfter korker mot korkestemplene",
+        "text": "Luftsylindere løfter ti korker om gangen rett opp i de magnetiske stemplene. Ikke bygg den ennå: kjente farer er ikke løst.",
+        "facts": [
+          "Bygges av kjøpbare deler",
+          "Tegnet animasjon, ikke en simulering",
+          "Ikke bygget eller testet"
+        ],
+        "pros": [
+          "Korkene settes i stemplene, slik maskinen brukes i dag",
+          "Alt kan kjøpes, kappes og bores uten 3D-printing"
+        ],
+        "cons": [
+          "Hender kan nå bevegelige deler fra endene av maskinen",
+          "Løftet kan holde trykket etter nødstopp",
+          "Materen kan kjøre inn i flasker som står igjen",
+          "Krever endret PLS-program og sikkerhetskobling av en fagperson",
+          "Sortering og 15° fall er ikke prøvd",
+          "De prisede delene koster rundt 28 000 kr eks. mva., og resten kommer i tillegg"
+        ],
+        "url": "./assets/builds/index.html?modell=korkemagasin-stempel"
+      }
+    ]
   },
   {
     "slug": "siderkjoler",

@@ -1,10 +1,11 @@
-import {escapeHTML} from "../viewers/utils.js?v=7cd85943fc0f42d3ed24e1898ef89acd1ad42648";
+import {escapeHTML} from "../viewers/utils.js?v=db63f5cc3d97cbf5ed61d8a09d6b07ada2cbb3ea";
 
 /** The main menu. The same entries are used in the header, in the phone menu and on the front page. */
 export const PRIMARY_NAV=[
   {id:"projects",label:"Prosjekter",route:"/projects"},
   {id:"tools",label:"Verktøy",route:"/tools"},
   {id:"courses",label:"Studier",route:"/courses"},
+  {id:"dykking",label:"Dykking",route:"/dykking"},
   {id:"diverse",label:"Diverse",route:"/diverse"},
   {id:"spill",label:"Spill",route:"/spill"},
   {id:"about",label:"Om meg",route:"/about"}
