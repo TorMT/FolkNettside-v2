@@ -5,6 +5,7 @@ export const PRIMARY_NAV=[
   {id:"projects",label:"Prosjekter",route:"/projects"},
   {id:"tools",label:"Verktøy",route:"/tools"},
   {id:"courses",label:"Studier",route:"/courses"},
+  {id:"dykking",label:"Dykking",route:"/dykking"},
   {id:"diverse",label:"Diverse",route:"/diverse"},
   {id:"spill",label:"Spill",route:"/spill"},
   {id:"about",label:"Om meg",route:"/about"}
