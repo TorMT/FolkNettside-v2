@@ -3,8 +3,8 @@
  * Public read; only allowlisted Supabase Auth users can write, enforced by Postgres RLS.
  * NTNU files/paths are never modified by this module.
  */
-import {validateNTNUDisplayNames} from "../courses/ntnu-display-names.js?v=61db6b4e44080475c81d111fb53f283497f3edf9";
-import {validateFolkAuthConfig,getFolkAccessToken,getFolkAccountSnapshot} from "./folkside-auth.js?v=61db6b4e44080475c81d111fb53f283497f3edf9";
+import {validateNTNUDisplayNames} from "../courses/ntnu-display-names.js?v=53616971b1960c1e6ff7679e38e54f69140e939a";
+import {validateFolkAuthConfig,getFolkAccessToken,getFolkAccountSnapshot} from "./folkside-auth.js?v=53616971b1960c1e6ff7679e38e54f69140e939a";
 
 const KINDS=new Set(["course-title","course-description","section","file"]);
 const MAX_ROWS=5000;
@@ -50,7 +50,9 @@ async function setup({fetchImpl=fetch,configLoader=null}={}){
   return {fetchImpl,config};
 }
 async function request(env,path,{token,method="GET",body,headers={}}={}){
-  const response=await env.fetchImpl(env.config.url+"/rest/v1/"+path,{
+  // Called bare: browsers reject fetch when it is invoked as an object method.
+  const {fetchImpl}=env;
+  const response=await fetchImpl(env.config.url+"/rest/v1/"+path,{
     method,cache:"no-store",redirect:"error",
     // Cloud metadata is optional; stalled connections must not lock the editor.
     signal:globalThis.AbortSignal?.timeout?.(10000),

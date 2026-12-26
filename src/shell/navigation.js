@@ -1,4 +1,4 @@
-import {escapeHTML} from "../viewers/utils.js?v=61db6b4e44080475c81d111fb53f283497f3edf9";
+import {escapeHTML} from "../viewers/utils.js?v=53616971b1960c1e6ff7679e38e54f69140e939a";
 export const PRIMARY_NAV=[
   {id:"portfolio",label:"Projects",route:"/portfolio"},
   {id:"engineering",label:"Engineering",route:"/engineering"},
@@ -41,17 +41,34 @@ function navButton(item,active,{mobile=false,coursesLabel="Courses",courseUpdate
   return `<button data-go="${item.route}" class="${activeClass}"${current}>${label}${news}</button>`;
 }
 
-export function renderTopShell(active,{coursesLabel="Courses",account={},folkAccount={},courseUpdates=0}={}){
-  const desktopPrimary=PRIMARY_NAV.map(item=>navButton(item,active,{coursesLabel})).join("");
-  const mobile=MOBILE_NAV.map(item=>navButton(item,active,{mobile:true,coursesLabel,courseUpdates})).join("");
+function accountChip(account,folkAccount){
   const googleConnected=account?.status==="signed-in";
   const folkConnected=folkAccount?.status==="signed-in";
-  const signedIn=googleConnected||folkConnected;
   const text=googleConnected&&folkConnected?"FolkNet + Drive":
     folkConnected?(folkAccount.user?.email||"FolkNet account"):
     googleConnected?(account?.profile?.name||account?.profile?.email||"Google"):"Sign in";
+  const signedIn=googleConnected||folkConnected;
+  return {signedIn,text,initial:signedIn?String(text).trim().slice(0,1).toUpperCase():"○"};
+}
+
+/** Sessions are restored after the first render, so the chip is updated in place. */
+export function updateAccountChip(root,{account={},folkAccount={}}={}){
+  const chip=root?.querySelector(".account-chip");
+  if(!chip)return;
+  const {signedIn,text,initial}=accountChip(account,folkAccount);
+  chip.classList.toggle("signed-in",signedIn);
+  chip.setAttribute("aria-label",signedIn?"Account: "+text:"Sign in");
+  const mark=chip.querySelector("span"),name=chip.querySelector("em");
+  if(mark)mark.textContent=initial;
+  if(name)name.textContent=text;
+}
+
+export function renderTopShell(active,{coursesLabel="Courses",account={},folkAccount={},courseUpdates=0}={}){
+  const desktopPrimary=PRIMARY_NAV.map(item=>navButton(item,active,{coursesLabel})).join("");
+  const mobile=MOBILE_NAV.map(item=>navButton(item,active,{mobile:true,coursesLabel,courseUpdates})).join("");
+  const {signedIn,text,initial}=accountChip(account,folkAccount);
   const accountName=escapeHTML(text);
-  const accountInitial=signedIn?escapeHTML(String(text).trim().slice(0,1).toUpperCase()):"○";
+  const accountInitial=escapeHTML(initial);
 
   return `<button type="button" class="skip-to-content" data-skip-content>Skip to content</button>
   <header class="topbar">
