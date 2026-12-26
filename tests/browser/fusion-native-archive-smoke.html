@@ -39,7 +39,7 @@ try{
  assert(stage.querySelector(".fusion-native-thumbnail"),"Saved Fusion thumbnail missing");
  assert(stage.querySelector("[data-fusion-model]"),"Neutral STL fallback button missing");
  assert(stage.querySelector("[data-fusion-export-script]"),"Full assembly export helper missing");
- assert(stage.querySelector(".fusion-geometry-state")?.textContent.includes("may be only part"),
+ assert(stage.querySelector(".fusion-geometry-state")?.textContent.includes("bare en del av sammenstillingen"),
    "Partial neutral geometry must not be described as the whole assembly");
  stage.querySelectorAll("[data-fusion-design]")[1].click();
  assert(stage.querySelector(".fusion-native-thumbnail"),"Second design thumbnail not displayed");
@@ -52,7 +52,7 @@ try{
  viewer=await renderFusionPackage(single,secondBytes,"native-image-only.f3d");
  assert(single.querySelector(".fusion-native-thumbnail"),"Native F3D thumbnail unavailable");
  assert(!single.querySelector("[data-fusion-model]"),"F3D image-only archive invented a 3D model");
- assert(single.querySelector(".fusion-geometry-state")?.textContent.includes("not directly viewable"),
+ assert(single.querySelector(".fusion-geometry-state")?.textContent.includes("kan ikke vises direkte"),
    "Native F3D missing explicit no-solid-rendering explanation");
  const cadStage=document.createElement("section");
  cadStage.className="cad-geometry-stage is-fusion-archive";document.body.append(cadStage);
