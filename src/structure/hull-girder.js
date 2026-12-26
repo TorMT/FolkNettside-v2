@@ -81,7 +81,8 @@ export function solveHullGirder({
     Math.abs(qFirstMoment+nodeFirstMoment-buoyancyTransfer.totalFirstMomentXN)>
       Math.max(.01,Math.abs(buoyancyTransfer.totalForceN)*span*1e-7)))
     throw new Error("Structural station projection has lost vertical force or first moment");
-  const gravityN=-loading.totalMassTonnes*1000*G;
+  // Sum the hull mass as it is actually applied: a mass table may differ from the typed mass within its tolerance.
+  const gravityN=-(loading.totalMassTonnes-loading.hullMassTonnes+baselineAudit.totalMassTonnes)*1000*G;
   const gravityFirstMomentXN=-G*1000*(
     baselineAudit.firstMomentTonnesM+
     loading.areaLoads.reduce((sum,w)=>sum+w.massTonnes*w.x,0)+

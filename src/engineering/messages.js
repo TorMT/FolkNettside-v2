@@ -34,7 +34,7 @@ const RULES=[
   [/^Area (\d+): density.*/,"Dekkslast $1: t/m² må være positiv, og x1 og y1 større enn x0 og y0."],
   [/^Maximum 100.*/,"Du kan ha høyst 100 punktlaster og 100 dekkslaster."],
   [/^(stiffness|mass) row (\d+) needs x1 > x0/,(all,kind,row)=>"Linje "+row+" i tabellen for "+(kind==="mass"?"skrogmasse":"EI")+": x1 må være større enn x0."],
-  [/^(?:stiffness|mass|Stiffness|Mass)\b.*?\brow (\d+).*(?:columns|enter|needs|expected).*/s,"Feil antall tall på linje $1 i tabellen."],
+  [/^(?:stiffness|mass) row (\d+) requires (\d+).*/s,"Linje $1 i tabellen må ha $2 tall med komma mellom."],
   [/^(stiffness|mass) stations must cover X.*row (\d+)/,(all,kind,row)=>"Tabellen for "+(kind==="mass"?"skrogmasse":"EI")+" må dekke hele skipet uten hull, i stigende rekkefølge. Se linje "+row+"."],
   [/^(stiffness|mass) (?:final station|stations must span).*/,(all,kind)=>"Tabellen for "+(kind==="mass"?"skrogmasse":"EI")+" må gå helt fra akter til baug."],
   [/^(?:stiffness|mass) station (\d+) lies beyond.*/,"Linje $1 i tabellen ligger utenfor skipet."],
