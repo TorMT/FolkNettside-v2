@@ -1,0 +1,195 @@
+// The jointed diver (assets/models/dykking-dykker-rigg.glb) and the code that moves it. No renderer here,
+// so the tests can pose every frame in Node. All positions given to and from a diver are world positions.
+export const RIG_URL=new URL("../../assets/models/dykking-dykker-rigg.glb",import.meta.url).href;
+
+let three=null,bytes=null;
+export const loadThree=()=>three||=import("../vendor/three/three-full.min.js").catch(error=>{three=null;throw error});
+const loadBytes=()=>bytes||=fetch(RIG_URL).then(r=>{if(!r.ok)throw new Error(`Fant ikke modellen (${r.status})`);return r.arrayBuffer()}).catch(error=>{bytes=null;throw error});
+
+export const SHAPES=["apen","grep","flat","ok","peker"];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)};
+
+/** One diver: {group, valves, pose(state)}. `data` is the GLB as an ArrayBuffer (tests). */
+export async function createDiver({suit,panel,fins,data,T}={}){
+  T||=await loadThree();
+  data||=await loadBytes();
+  const loader=new T.GLTFLoader();
+  loader.setMeshoptDecoder(T.MeshoptDecoder);
+  // Parsed once for each diver: a skinned model cannot simply be cloned.
+  const gltf=await loader.parseAsync(data.slice(0),"");
+  return new Diver(T,gltf.scene,{suit,panel,fins});
+}
+
+const nameOf=o=>String(o.userData?.body||o.userData?.name||o.name).replace(/_/g," ");
+
+class Diver{
+  constructor(T,scene,{suit,panel,fins}){
+    this.T=T;this.group=new T.Group();this.group.add(scene);
+    const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),Q=()=>new T.Quaternion();
+    this.V=V;this.Q=Q;
+    scene.updateMatrixWorld(true);
+    const bones={},nodes={},meshes={};
+    scene.traverse(o=>{
+      const name=nameOf(o);
+      if(o.isBone)bones[name]=o;
+      else if(o.isMesh)(meshes[name]||=[]).push(o);
+      nodes[name]||=o;
+    });
+    this.bones=bones;this.nodes=nodes;this.meshes=meshes;
+    // Rest positions in the model's own frame; every bone starts with no rotation.
+    this.rest={};
+    for(const [name,o] of Object.entries(nodes))this.rest[name]=o.getWorldPosition(V());
+    for(const [name,o] of Object.entries(bones))this.rest[name]=o.getWorldPosition(V());
+    // The loose second stages are taken out of the model; the scene places them itself.
+    this.valves=["Hovedventil","Reserve"].map(name=>{
+      const node=nodes[name],holder=new T.Group();
+      if(node){node.position.set(0,0,0);node.quaternion.identity();holder.add(node)}
+      return holder;
+    });
+    for(const [name,list] of Object.entries(meshes)){
+      const colour=name==="Drakt"?suit:name==="Draktpanel"?panel:name.startsWith("Finne")?fins:null;
+      for(const mesh of list){
+        mesh.frustumCulled=false;
+        if(colour){mesh.material=mesh.material.clone();mesh.material.color.set(colour)}
+      }
+    }
+    this.shape={V:"",H:""};
+    this.setShape("V","apen");this.setShape("H","apen");
+    this.handFrame={};this.palm={};
+    for(const s of ["V","H"]){
+      const hand=this.rest[`Hand${s}`],palm=this.rest[`Feste handflate ${s}`];
+      const fingers=hand.clone().sub(this.rest[`Underarm${s}`]).normalize();
+      const offset=palm.clone().sub(hand);
+      const out=offset.clone().addScaledVector(fingers,-offset.dot(fingers));
+      if(out.length()<.008)out.set(0,-1,0).addScaledVector(fingers,fingers.y);
+      this.palm[s]=offset;this.handFrame[s]=this.basis(fingers,out.normalize());
+    }
+    this.chest=Q();
+  }
+  /** Rotation taking the x axis to `x` and the y axis as near `y` as it can go. */
+  basis(x,y){
+    const {T}=this,a=x.clone().normalize(),b=y.clone().addScaledVector(a,-y.dot(a));
+    if(b.lengthSq()<1e-8)b.set(0,1,0).addScaledVector(a,-a.y);
+    b.normalize();
+    return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(a,b,a.clone().cross(b)));
+  }
+  /** World rotation of a hand whose fingers point along `fingers` with the palm facing `palm`. */
+  handQuat(side,fingers,palm){return this.basis(fingers,palm).multiply(this.handFrame[side].clone().invert())}
+  setShape(side,shape){
+    if(this.shape[side]===shape)return;
+    this.shape[side]=shape;
+    for(const s of SHAPES)for(const mesh of this.meshes[`Hand ${s} ${side}`]||[])mesh.visible=s===shape;
+  }
+
+  /** Position in the water, breathing, legs and head. Call before asking for anchors. */
+  body({position=[0,0,0],yaw=0,pitch=0,roll=0,clock=0,breath=0,kick=1,look=null,twist=0,phase=0}={}){
+    const {T,group,bones,rest,V,Q}=this,DEG=Math.PI/180;
+    group.position.set(position[0],position[1]+breath*.014,position[2]);
+    group.rotation.set(-(pitch+breath*.8)*DEG,yaw*DEG,roll*DEG,"YXZ");
+    group.updateMatrixWorld(true);
+    this.inverse=group.matrixWorld.clone().invert();
+    this.q=group.quaternion.clone();
+    const spin=(axis,angle)=>Q().setFromAxisAngle(axis,angle);
+    const X=V(1,0,0),Y=V(0,1,0);
+    // The chest turns a little with a reaching arm and lifts with the breath.
+    const chest=spin(Y,twist*DEG).multiply(spin(X,-(1.2+breath*1.1)*DEG));
+    bones.Bryst.quaternion.copy(chest);
+    this.chest=chest;
+    // Neck and head share the turn toward the point the diver looks at.
+    bones.Hals.quaternion.identity();bones.Hode.quaternion.identity();
+    let yawTo=0,pitchTo=0;
+    group.updateMatrixWorld(true);
+    if(look){
+      const eye=rest["Feste nese"]||rest.Hode;
+      const from=this.from("Hode",eye.x,eye.y,eye.z).applyMatrix4(this.inverse);
+      const to=look.clone().applyMatrix4(this.inverse).sub(from).applyQuaternion(chest.clone().invert());
+      yawTo=clamp(Math.atan2(to.x,to.z),-1,1);
+      pitchTo=clamp(Math.atan2(to.y,Math.hypot(to.x,to.z)),-1.1,1.25);
+    }
+    const share=k=>spin(Y,yawTo*k).multiply(spin(X,-pitchTo*k));
+    bones.Hals.quaternion.copy(share(.45));bones.Hode.quaternion.copy(share(.55));
+    group.updateMatrixWorld(true);
+    // A slow, small frog kick holds the diver in place; the fin blades lag behind the feet.
+    for(const [i,s] of ["V","H"].entries()){
+      const side=i?-1:1,t=clock*1.5+phase+i*.5;
+      const hip=rest[`Lar${s}`],knee=rest[`Legg${s}`],ankle=rest[`Fot${s}`];
+      const target=ankle.clone().add(V(side*Math.sin(t*.5)*.022*kick,Math.sin(t)*.035*kick,Math.cos(t)*.03*kick));
+      const pole=knee.clone().sub(hip.clone().add(ankle).multiplyScalar(.5));
+      if(pole.lengthSq()<1e-6)pole.set(0,-1,0);
+      const [,lower]=this.limb(`Lar${s}`,`Legg${s}`,`Fot${s}`,hip,target,pole,Q(),false);
+      bones[`Fot${s}`].quaternion.copy(lower.invert().multiply(spin(X,Math.sin(t-.6)*.2*kick)));
+      bones[`Finne${s}`]?.quaternion.copy(spin(X,Math.sin(t-1.5)*.28*kick));
+    }
+    group.updateMatrixWorld(true);
+    return this;
+  }
+  /** Two bone chain in the model frame. Returns the model-frame rotations of both bones. */
+  limb(a,b,c,root,target,hint,parent,follow){
+    const {bones,rest,V}=this;
+    const s0=rest[a],e0=rest[b],w0=rest[c],l1=s0.distanceTo(e0),l2=e0.distanceTo(w0);
+    const start=root.clone();
+    let line=target.clone().sub(start);
+    if(follow){
+      // The shoulder comes along when the hand reaches far.
+      const lift=smooth((l1+l2)*.82,(l1+l2)*1.12,line.length())*.07;
+      start.addScaledVector(line.clone().normalize(),lift);
+      line=target.clone().sub(start);
+    }
+    const d=clamp(line.length(),Math.abs(l1-l2)+.002,l1+l2-.0005),dir=line.normalize();
+    const pole=hint.clone().addScaledVector(dir,-hint.dot(dir));
+    if(pole.lengthSq()<1e-8)pole.set(0,-1,0).addScaledVector(dir,dir.y);
+    pole.normalize();
+    const cos=clamp((l1*l1+d*d-l2*l2)/(2*l1*d),-1,1);
+    const elbow=start.clone().addScaledVector(dir,l1*cos).addScaledVector(pole,l1*Math.sqrt(1-cos*cos));
+    const end=start.clone().addScaledVector(dir,d);
+    const restDir=w0.clone().sub(s0).normalize(),mid=e0.clone().sub(s0);
+    let restPole=mid.addScaledVector(restDir,-mid.dot(restDir));
+    if(restPole.lengthSq()<1e-6)restPole=V(0,-1,0).addScaledVector(restDir,restDir.y);
+    restPole.normalize();
+    const n0=restPole.clone().cross(restDir),n=pole.clone().cross(dir);
+    const turn=(from,to)=>this.basis(to,n).multiply(this.basis(from,n0).invert());
+    const upper=turn(e0.clone().sub(s0),elbow.clone().sub(start)),lower=turn(w0.clone().sub(e0),end.clone().sub(elbow));
+    const bone=bones[a];
+    bone.quaternion.copy(parent.clone().invert().multiply(upper));
+    // Moving the joint itself keeps the hand exactly where it was asked to be.
+    if(follow){
+      bone.parent.updateWorldMatrix(true,false);
+      bone.position.copy(bone.parent.worldToLocal(start.clone().applyMatrix4(this.group.matrixWorld)));
+    }
+    bones[b].quaternion.copy(upper.clone().invert().multiply(lower));
+    return [upper,lower];
+  }
+  /** Puts the palm of one hand at `p` with world rotation `q`. `elbow` points where the elbow should go. */
+  arm(side,{p,q,shape="apen",elbow}){
+    const {bones,rest,V}=this,sign=side==="V"?1:-1;
+    const model=this.q.clone().invert().multiply(q);
+    const wrist=p.clone().applyMatrix4(this.inverse).sub(this.palm[side].clone().applyQuaternion(model));
+    const bone=bones[`Overarm${side}`];
+    bone.position.copy(rest[`Overarm${side}`]).sub(rest.Bryst);
+    this.group.updateMatrixWorld(true);
+    const shoulder=bone.getWorldPosition(V()).applyMatrix4(this.inverse);
+    const hint=elbow?elbow.clone().applyQuaternion(this.q.clone().invert()):V(sign*.8,-.75,-.25);
+    const [,lower]=this.limb(`Overarm${side}`,`Underarm${side}`,`Hand${side}`,shoulder,wrist,hint,this.chest,true);
+    bones[`Hand${side}`].quaternion.copy(lower.invert().multiply(model));
+    this.setShape(side,shape);
+    bone.updateMatrixWorld(true);
+  }
+  /** World position of a named node or bone. */
+  at(name){return (this.bones[name]||this.nodes[name]).getWorldPosition(this.V())}
+  quat(name){return (this.bones[name]||this.nodes[name]).getWorldQuaternion(this.Q())}
+  /** A point given in the frame of a bone as it was at rest (model coordinates), in the world. */
+  from(bone,x,y,z){
+    const b=this.bones[bone],r=this.rest[bone];
+    return this.V(x-r.x,y-r.y,z-r.z).applyMatrix4(b.matrixWorld);
+  }
+  /** Whole pose in one go: body first, then {hands:{V,H}}. */
+  pose(state){
+    this.body(state);
+    for(const [side,hand] of Object.entries(state.hands||{}))this.arm(side,hand);
+    return this;
+  }
+  dispose(){
+    for(const root of [this.group,...this.valves])root.traverse(o=>{o.geometry?.dispose();o.material?.dispose?.();o.skeleton?.dispose()});
+  }
+}
