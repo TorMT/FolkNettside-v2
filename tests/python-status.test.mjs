@@ -29,3 +29,8 @@ test("ending a run keeps the result status of a code cell",()=>{
   // Only a passing status (ending in "…") may be replaced when a run ends.
   assert.match(source,/else if\(status\.textContent\.endsWith\("…"\)\)status\.textContent="Klar"/);
 });
+
+test("Pyodide's package progress is kept out of the script output",()=>{
+  const source=readFileSync(new URL("../src/viewers/python-worker.js",import.meta.url),"utf8");
+  assert.match(source,/loadPackagesFromImports\(\[code,\.\.\.sources\]\.join\("\\n"\),\{\s*messageCallback:\(\)=>\{\}/);
+});

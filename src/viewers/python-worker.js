@@ -224,7 +224,13 @@ builtins.input = _viewer_input
     moduleList=py.runPython("_viewer_import_sources(_viewer_source_for_imports)");
     sources=moduleList.toJs();
   }finally{moduleList?.destroy?.()}
-  await py.loadPackagesFromImports([code,...sources].join("\n"));
+  // Pyodide's own progress lines would otherwise appear as the script's output.
+  let packageFailed=false;
+  await py.loadPackagesFromImports([code,...sources].join("\n"),{
+    messageCallback:()=>{},
+    errorCallback:()=>{packageFailed=true}
+  });
+  if(packageFailed)stderr=append(stderr,"Kunne ikke laste alle Python-pakkene. Sjekk nettet og prøv igjen.");
   let result=null;
   try{
     const value=await py.runPythonAsync(code);
