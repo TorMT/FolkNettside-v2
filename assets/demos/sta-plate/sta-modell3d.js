@@ -1,10 +1,9 @@
 /* 3D viewer for the STA plate v0.4 page: six printable parts, shown as one
  * assembled plate, exploded, or laid out one by one. Same three.js build as
- * the rest of the site (esm.sh three@0.180.0). The GLB is in millimetres, z-up
+ * the rest of the site (src/vendor/three). The GLB is in millimetres, z-up
  * (x = width, y = along the spine, z = towards the tank). */
 
-const THREE_URL = globalThis.STA_THREE_URL || "https://esm.sh/three@0.180.0";
-const ADDONS_URL = globalThis.STA_THREE_ADDONS || THREE_URL + "/examples/jsm";
+const THREE_URL = "../../../src/vendor/three/three-full.min.js";
 const GLB_URL = new URL("./sta-plate-v04.glb", import.meta.url).href;
 
 export const STA_PARTS = [
@@ -28,11 +27,7 @@ function layoutOffset(mode, node, center) {
 
 export async function mount({stage, msg, pick, list, modes, views}) {
   msg.textContent = "Laster 3D-modellen …";
-  const [THREE, {OrbitControls}, {GLTFLoader}] = await Promise.all([
-    import(THREE_URL),
-    import(ADDONS_URL + "/controls/OrbitControls.js"),
-    import(ADDONS_URL + "/loaders/GLTFLoader.js")
-  ]);
+  const THREE = await import(THREE_URL), {OrbitControls, GLTFLoader} = THREE;
   const gltf = await new GLTFLoader().loadAsync(GLB_URL);
 
   const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});

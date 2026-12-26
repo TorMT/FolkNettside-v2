@@ -4,16 +4,12 @@ import {createLoop} from "./electronics.js";
 import {measure} from "./measure.js";
 import {buttonGroups, direction, flattenSteps, planSteps} from "./timeline.js";
 
-const THREE_URL = "https://esm.sh/three@0.180.0";
 const SECONDS = {place: 1.1, press: 1.3, snap: 1.2, screw: 2, turn: 0.8};
 const ease = u => { const x = Math.min(1, Math.max(0, u)); return x * x * (3 - 2 * x); };
 const clamp01 = u => Math.min(1, Math.max(0, u));
 
 export async function createPlayer(stage, data, base) {
-  const [THREE, {OrbitControls}, {GLTFLoader}, {toCreasedNormals}] = await Promise.all([
-    import(THREE_URL), import(`${THREE_URL}/examples/jsm/controls/OrbitControls.js`),
-    import(`${THREE_URL}/examples/jsm/loaders/GLTFLoader.js`), import(`${THREE_URL}/examples/jsm/utils/BufferGeometryUtils.js`)
-  ]);
+  const THREE = await import("../vendor/three/three-full.min.js"), {OrbitControls, GLTFLoader, toCreasedNormals} = THREE;
   const gltf = await new GLTFLoader().loadAsync(new URL(data.model, base).href);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const V = (...a) => new THREE.Vector3(...a), M = () => new THREE.Matrix4();

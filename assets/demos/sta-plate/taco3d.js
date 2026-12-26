@@ -3,8 +3,7 @@
  * Geometry in millimetres; the GLB keeps the simulation's own axes
  * (x across, y towards the tank/end view, z along the spine). */
 
-const THREE_URL = globalThis.STA_THREE_URL || "https://esm.sh/three@0.180.0";
-const ADDONS_URL = globalThis.STA_THREE_ADDONS || THREE_URL + "/examples/jsm";
+const THREE_URL = "../../../src/vendor/three/three-full.min.js";
 const GLB_URL = new URL("./taco-oppsett.glb", import.meta.url).href;
 
 export const TACO_SETUPS = {
@@ -25,11 +24,7 @@ const looks = k =>
 
 export async function mount({stage, msg, cap, tabs, toggles, views, onSetup}) {
   msg.textContent = "Laster simuleringene …";
-  const [THREE, {OrbitControls}, {GLTFLoader}] = await Promise.all([
-    import(THREE_URL),
-    import(ADDONS_URL + "/controls/OrbitControls.js"),
-    import(ADDONS_URL + "/loaders/GLTFLoader.js")
-  ]);
+  const THREE = await import(THREE_URL), {OrbitControls, GLTFLoader} = THREE;
   const gltf = await new GLTFLoader().loadAsync(GLB_URL);
 
   const meshes = new Map();

@@ -1,8 +1,12 @@
 import {executeHydroRequest} from "./hydro-service.js";
 
 let worker=null;
-let currentModel=null;
 let requestId=0;
+// Every request names the model it is about. The worker keeps a few models, so an answer always belongs
+// to the model that was asked about, also when the visitor switches model during a calculation.
+const MODELS_IN_WORKER=3;
+const modelKeys=new WeakMap();
+let nextKey=0,sent=[];
 const pending=new Map();
 
 function ensureWorker(){
@@ -20,95 +24,49 @@ function ensureWorker(){
     pending.clear();
     worker?.terminate();
     worker=null;
-    currentModel=null;
+    sent=[];
   };
   return worker;
 }
 
-function request(type,payload){
+function request(type,payload,model){
   const active=ensureWorker();
   if(!active)return null;
   const id=++requestId;
   return new Promise((resolve,reject)=>{
     pending.set(id,{resolve,reject});
-    active.postMessage({id,type,payload});
+    active.postMessage({id,type,payload,model});
   });
 }
 
-async function ensureModel(modelDocument){
-  if(currentModel===modelDocument)return;
-  const active=ensureWorker();
-  if(!active){currentModel=modelDocument;return}
-  await request("setModel",{modelDocument});
-  currentModel=modelDocument;
+/** Runs one request for one model, in the worker when there is one. */
+async function run(modelDocument,type,payload){
+  if(!ensureWorker())return executeHydroRequest(modelDocument,type,payload);
+  if(!modelKeys.has(modelDocument))modelKeys.set(modelDocument,++nextKey);
+  const key=modelKeys.get(modelDocument);
+  if(sent.includes(key))sent=[...sent.filter(item=>item!==key),key];
+  else{
+    sent.push(key);
+    // Messages arrive in order, so the model is in place before the request below.
+    request("setModel",{modelDocument},key).catch(()=>{sent=sent.filter(item=>item!==key)});
+    if(sent.length>MODELS_IN_WORKER)request("dropModel",{},sent.shift()).catch(()=>{});
+  }
+  return request(type,payload,key);
 }
 
-export async function analyzeHydroAsync(modelDocument,waterline){
-  await ensureModel(modelDocument);
-  const queued=request("analyze",{waterline});
-  if(queued)return queued;
-  return executeHydroRequest(modelDocument,"analyze",{waterline});
-}
-
-export async function integrateHullPressureAsync(modelDocument,options){
-  await ensureModel(modelDocument);
-  const queued=request("pressure",options);
-  if(queued)return queued;
-  return executeHydroRequest(modelDocument,"pressure",options);
-}
-
-export async function hydroCurveAsync(modelDocument,options){
-  await ensureModel(modelDocument);
-  const queued=request("curve",options);
-  if(queued)return queued;
-  return executeHydroRequest(modelDocument,"curve",options);
-}
-
-export async function solveHydroDraftAsync(modelDocument,targetVolume,options){
-  await ensureModel(modelDocument);
-  const queued=request("solve",{targetVolume,...options});
-  if(queued)return queued;
-  return executeHydroRequest(modelDocument,"solve",{targetVolume,...options});
-}
-
-export async function attitudeHydroAsync(modelDocument,options){
-  await ensureModel(modelDocument);
-  const queued=request("attitude",options);
-  if(queued)return queued;
-  return executeHydroRequest(modelDocument,"attitude",options);
-}
-
-export async function attitudeCurveAsync(modelDocument,options){
-  await ensureModel(modelDocument);
-  const queued=request("attitudeCurve",options);
-  if(queued)return queued;
-  return executeHydroRequest(modelDocument,"attitudeCurve",options);
-}
-
-export async function solveAttitudeEquilibriumAsync(modelDocument,options){
-  await ensureModel(modelDocument);
-  const queued=request("equilibrium",options);
-  if(queued)return queued;
-  return executeHydroRequest(modelDocument,"equilibrium",options);
-}
-
-export async function gzCurveAsync(modelDocument,options){
-  await ensureModel(modelDocument);
-  const queued=request("gz",options);
-  if(queued)return queued;
-  return executeHydroRequest(modelDocument,"gz",options);
-}
+export const analyzeHydroAsync=(model,waterline)=>run(model,"analyze",{waterline});
+export const integrateHullPressureAsync=(model,options)=>run(model,"pressure",options);
+export const hydroCurveAsync=(model,options)=>run(model,"curve",options);
+export const solveHydroDraftAsync=(model,targetVolume,options)=>run(model,"solve",{targetVolume,...options});
+export const attitudeHydroAsync=(model,options)=>run(model,"attitude",options);
+export const attitudeCurveAsync=(model,options)=>run(model,"attitudeCurve",options);
+export const solveAttitudeEquilibriumAsync=(model,options)=>run(model,"equilibrium",options);
+export const gzCurveAsync=(model,options)=>run(model,"gz",options);
+export const validateHydroAsync=model=>run(model,"validate",{});
 
 export function disposeHydroWorker(){
   worker?.terminate();
   worker=null;
-  currentModel=null;
+  sent=[];
   pending.clear();
-}
-
-export async function validateHydroAsync(modelDocument){
-  await ensureModel(modelDocument);
-  const queued=request("validate",{});
-  if(queued)return queued;
-  return executeHydroRequest(modelDocument,"validate",{});
 }
