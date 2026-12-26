@@ -76,3 +76,10 @@
 - Søkt uten treff på «dykkeplass»: Dykking i Trondheim og Dykking i Bergen. Smøla, Hitra, Moss og Vesterålen er bare delvis lest.
 - Ikke lest: private grupper, blant annet Dykkeprat, Dykking på Vestlandet og Fridykkerforumet.
 - Kartet «Vrakdykking i Norge» som deles i gruppene, er allerede grunnlaget for Dykkekart-vrakene.
+
+## Diversnight-listen og flere grupper, 26. desember 2026
+
+- 35 steder (LC406–LC440) fra tråden «Diversnight 2009» på Dykkesiden: steder klubbene meldte på til nattdykk. Kilden har bare navn og kommune, så dybde og adkomst står tomme. Åtte har kartpunkt fra Kartverkets stedsnavn der navnet er en vik, et nes, et skjær eller en strand; 27 mangler kartpunkt.
+- Utelatt: havnebasseng i byer (dykking i havn krever som regel tillatelse), navn som bare er en hel øy eller by, Kuviga (ligger ved Barsk, NO0041) og Skorsundet (samme sted som Turøy lille bro, NO0728).
+- Rykte som ikke er lagt inn: et vrak på ca. 10 m utenfor en strand ved Skjærhalden.
+- Nasjonalbiblioteket: «Den store dykkeguiden» er bare åpen for vitenskapelig ansatte. Studenter må søke om tilgang.

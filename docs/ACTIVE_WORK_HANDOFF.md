@@ -452,3 +452,7 @@ Same PR: `diveSiteParking` reads what the sources say about parking for sites yo
 ## Innlogging: feil rettet og flyten fullført — 2026-12-26
 
 Branch `fix/innlogging-komplett`: `fetch` was called as an object method in `folkside-auth.js` and `folk-course-admin.js`, so FolkNet sign-in and public course labels failed in every browser. Added invitation/reset links (`consumeFolkAuthCallback`, runs before routing and analytics), password setup and change (`src/settings/folk-account-panel.js`), opt-in persistent sign-in, and V1's public Google client ID. Tested with unit tests and Chrome at 320/390/1280 px against a simulated server; no real account exists yet. Next: the owner's five steps at the top of `docs/LOGIN_ACCEPTANCE_2026-11-01.md` (site URL, sign-up off, invite, admin row, Google origin), then a real sign-in.
+
+## Dykking: samleside og plan — 2026-12-26
+
+Branch `feat/dykke-plan`: new front page `#/dykking` (`src/dykking/`, `assets/dykking.css`) with one part per depth and a gauge for pressure and air volume. Only the map is live; the other parts are planned in `docs/DYKKING_PLAN.md`, with work packages for separate agents. Not in the main menu yet: PR #358 rewrites the menu, so the entry is added after it is merged. Also 35 dive sites from the Diversnight 2009 list.

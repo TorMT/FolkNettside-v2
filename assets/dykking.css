@@ -1,0 +1,33 @@
+/* The diving section (src/dykking). The page goes from the surface to 30 m; the colours are its own in light and dark mode. */
+.dy{overflow-x:clip;background:#d8ecf3;color:#0b2a38;font-size:17px;line-height:1.55}
+.dy-top{padding:clamp(36px,7vh,84px) max(20px,calc((100vw - 1080px)/2)) clamp(44px,9vh,100px)}
+.dy-top h1{margin:0;font-size:clamp(46px,9vw,104px);font-weight:600;line-height:.95;letter-spacing:-.05em}
+.dy-top p{max-width:34em;margin:18px 0 0;font-size:clamp(17px,2vw,20px)}
+.dy-water{position:relative;display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:56px;padding:0 max(20px,calc((100vw - 1080px)/2)) 80px;
+  background:linear-gradient(#0f6382,#0c4a66 30%,#08324a 62%,#051c2c);color:#fff}
+.dy-water::before{content:"";position:absolute;left:0;right:0;top:-13px;height:14px;background:radial-gradient(circle at 24px -8px,transparent 20px,#0f6382 21px) 0 0/48px 14px repeat-x}
+.dy-gauge{position:sticky;top:calc(50vh - 130px);align-self:start;margin-top:90px;text-align:center}
+.dy-gauge svg{display:block;width:150px;margin:0 auto}
+.dy-full{fill:none;stroke:rgb(255 255 255/.35);stroke-dasharray:3 6}.dy-air{fill:#ffb35c}
+.dy-gauge p{display:grid;margin:10px 0 0;font-variant-numeric:tabular-nums}
+.dy-gauge strong{font-size:34px;line-height:1.1;letter-spacing:-.03em}.dy-gauge span{font-size:15px;color:#d5e8f0}
+.dy-parts{min-width:0}
+.dy-part{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 44px;align-content:center;min-height:min(62vh,520px);padding:56px 0 56px 34px;border-left:2px solid rgb(255 255 255/.4);scroll-margin-top:70px}
+.dy-mark{position:absolute;left:0;top:24px;margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.dy-mark::before{content:"";position:absolute;left:0;top:50%;width:20px;border-top:2px solid rgb(255 255 255/.7)}.dy-mark span{margin-left:34px}
+.dy-part h2,.dy-plan h2{margin:0 0 10px;font-size:clamp(30px,4.4vw,50px);font-weight:600;line-height:1.05;letter-spacing:-.035em;overflow-wrap:break-word;hyphens:auto}
+.dy-text p{max-width:30em;margin:0}
+.dy-part ul{align-self:end;margin:0;padding:0;list-style:none}.dy-part li{padding:10px 0;border-top:1px solid rgb(255 255 255/.28)}
+.dy-open{min-height:48px;margin-top:20px;padding:10px 24px;border:0;border-radius:24px;background:#ffb35c;color:#23150a;font-weight:700;cursor:pointer}
+.dy-open:hover{background:#ffc684}.dy .dy-soon{margin-top:18px;color:#ffd7a6;font-weight:600}
+.dy :focus-visible{outline:3px solid #fff;outline-offset:3px}
+.dy-plan{grid-column:2;margin-top:40px;padding:34px;border-radius:14px;background:rgb(255 255 255/.09)}
+.dy-plan ol{margin:16px 0 22px;padding:0;list-style:none;counter-reset:dy}.dy-plan li{display:grid;grid-template-columns:34px minmax(0,1fr);padding:10px 0;counter-increment:dy}
+.dy-plan li::before{content:counter(dy);grid-row:span 2;font-weight:700;color:#ffb35c}.dy-plan p{max-width:40em;margin:0;color:#d5e8f0}
+@media(max-width:760px){
+  .dy-water{grid-template-columns:minmax(0,1fr);padding-bottom:110px}
+  .dy-gauge{position:sticky;top:51px;z-index:2;display:flex;align-items:center;gap:14px;margin:0 -20px;padding:8px 20px;background:#0a3d55;text-align:left}
+  .dy-gauge svg{width:44px;margin:0}.dy-gauge p{grid-template-columns:auto 1fr;gap:0 12px;align-items:baseline;margin:0}.dy-gauge strong{min-width:2.3em;font-size:22px}.dy-gauge span:last-child{grid-column:1/-1;font-size:14px}
+  .dy-part{grid-template-columns:minmax(0,1fr);gap:22px;min-height:0;padding:64px 0 40px 22px}.dy-mark{top:20px}.dy-mark span{margin-left:28px}
+  .dy-plan{grid-column:1;padding:26px 20px}
+}
