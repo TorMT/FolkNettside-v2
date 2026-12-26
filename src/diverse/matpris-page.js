@@ -1,4 +1,4 @@
-import {compareMatprisEan,groupProductsByEan,searchMatpris,matprisBackendAvailable} from "./matpris-api.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
+import {compareMatprisEan,groupProductsByEan,searchMatpris,matprisBackendAvailable} from "./matpris-api.js?v=15ff45ea217f45537b182451c3a263971802f14c";
 
 const money=value=>value>0
   ?new Intl.NumberFormat("nb-NO",{style:"currency",currency:"NOK"}).format(value)
@@ -102,7 +102,8 @@ export function mountMatpris(root,options={}){
       const response=await searchMatpris(q,{sort:sort.value,signal:activeController.signal,fetchImpl:options.fetchImpl,endpoint:options.endpoint});
       const groups=groupProductsByEan(response.products,sort.value);
       results.innerHTML=renderGroups(groups);
-      setStatus(`${response.products.length} prisoppføringer · ${groups.length} produktgrupper`,"ok");
+      const count=groups.length+(groups.length===1?" produkt":" produkter");
+      setStatus(response.recentOnly?`${count} med nylig oppdatert pris, billigst først`:count,"ok");
       if(globalThis.history&&globalThis.location){
         const url=new URL(location.href);url.searchParams.set("q",q);history.replaceState(null,"",url);
       }

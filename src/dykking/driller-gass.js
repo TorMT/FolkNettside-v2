@@ -1,7 +1,7 @@
 // Gas sharing between two divers who face each other. The giver hands over the regulator that is known
 // to work (the one in their own mouth), then changes to the backup.
-import {rig,breathe,breath,label,line,circle,PARK} from "./driller-core.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
-import {anchors} from "./teknikk-dykker.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
+import {rig,breathe,breath,label,line,circle,PARK} from "./driller-core.js?v=15ff45ea217f45537b182451c3a263971802f14c";
+import {anchors} from "./teknikk-dykker.js?v=15ff45ea217f45537b182451c3a263971802f14c";
 
 const MOUTH=anchors({head:38}).mouth;
 const REST=[172,48],FAR_REST=[182,36],THROAT=[142,26],HANG=[112,66],INFLATE=[150,-52];

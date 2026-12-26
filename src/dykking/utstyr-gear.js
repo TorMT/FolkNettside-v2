@@ -1,9 +1,9 @@
 // Mask and fins, marker buoy, torch, instruments and lead: small drawings that show what happens.
-import {num} from "./dive-part.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
-import {diverSVG,anchors,reachTo,toWorld} from "./teknikk-dykker.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
-import {sea} from "./utstyr-diver.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
-import {pressureAt} from "./dive-physics.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
-import {smbState,courseError,gaugeAfter} from "./utstyr-logic.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
+import {num} from "./dive-part.js?v=15ff45ea217f45537b182451c3a263971802f14c";
+import {diverSVG,anchors,reachTo,toWorld} from "./teknikk-dykker.js?v=15ff45ea217f45537b182451c3a263971802f14c";
+import {sea} from "./utstyr-diver.js?v=15ff45ea217f45537b182451c3a263971802f14c";
+import {pressureAt} from "./dive-physics.js?v=15ff45ea217f45537b182451c3a263971802f14c";
+import {smbState,courseError,gaugeAfter} from "./utstyr-logic.js?v=15ff45ea217f45537b182451c3a263971802f14c";
 
 const art=(box,body,cls="",label="")=>`<svg${cls?` class="${cls}"`:""} viewBox="${box}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true" focusable="false"'}>${body}</svg>`;
 const G='class="dy-utstyr-gear"',L='class="dy-utstyr-line"',K='class="dy-utstyr-key"';

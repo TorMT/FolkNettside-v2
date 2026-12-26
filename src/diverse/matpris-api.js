@@ -123,13 +123,21 @@ async function request(action,params,options={}){
 export async function searchMatpris(query,options={}){
   const q=String(query||"").trim();
   if(q.length<2)throw new Error("Skriv minst to tegn");
-  const payload=await request("search",{
-    q,
-    page:options.page||1,
-    size:options.size||50,
-    sort:options.sort||"price_asc"
-  },options);
-  return {payload,products:unwrapProducts(payload)};
+  const load=async(sort,page)=>{
+    const payload=await request("search",{q,page,size:options.size||50,sort},options);
+    return {payload,products:unwrapProducts(payload)};
+  };
+  const sort=options.sort||"price_asc",first=await load(sort,options.page||1);
+  if(sort!=="price_asc"||options.page)return first;
+  // The price service lists every product without a price before the cheapest one. For a common
+  // word that is hundreds of products, so the lowest prices are never on the first page.
+  const priced=list=>list.filter(item=>item.price!==null);
+  const full=first.products.length>=(options.size||50);
+  if(!full||priced(first.products).length>=25)return first;
+  const found=priced(first.products).length>0;
+  const more=found?[await load("price_asc",2)]:await Promise.all([load("date_desc",1),load("date_desc",2)]);
+  const products=priced([...first.products,...more.flatMap(answer=>answer.products)]);
+  return products.length?{payload:first.payload,products,recentOnly:!found}:first;
 }
 
 export async function compareMatprisEan(ean,options={}){

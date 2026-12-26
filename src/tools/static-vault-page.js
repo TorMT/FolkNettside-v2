@@ -1,4 +1,4 @@
-import {decryptVault,encryptVault,safeVaultMime} from "../viewers/vault-core.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
+import {decryptVault,encryptVault,safeVaultMime} from "../viewers/vault-core.js?v=15ff45ea217f45537b182451c3a263971802f14c";
 function downloadBlob(blob,filename){
  const url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download=filename;a.click();
