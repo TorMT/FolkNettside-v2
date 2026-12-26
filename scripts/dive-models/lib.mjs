@@ -73,7 +73,7 @@ export const curve=(points,closed=false)=>
   new THREE.CatmullRomCurve3(points.map(p=>Array.isArray(p)?V(...p):p),closed,"centripetal");
 /** A hose or cord along a smooth line, closed at both ends. */
 export function tube(points,radius,{seg=64,side=12,closed=false}={}){
-  const path=points.isCurve?points:curve(points,closed);
+  const path=points instanceof THREE.Curve?points:curve(points,closed);
   const list=[clean(new THREE.TubeGeometry(path,seg,radius,side,closed))];
   if(!closed)for(const t of [0,1])list.push(at(ball(radius,side),{p:path.getPointAt(t).toArray()}));
   return join(list);
@@ -151,6 +151,19 @@ export function warp(geometry,fn){
   return g;
 }
 
+/** Gives a piece the bounding box of another with two invisible triangles, so that the viewer moves
+ *  the two by the same amount when it pulls the model apart. */
+export function follow(geometry,other){
+  const box=new THREE.Box3();
+  for(const g of [geometry,other]){const c=clean(g);c.computeBoundingBox();box.union(c.boundingBox)}
+  const ends=[box.min,box.max].map(p=>{
+    const g=new THREE.BufferGeometry();
+    g.setAttribute("position",new THREE.Float32BufferAttribute([...p.toArray(),...p.toArray(),...p.toArray()],3));
+    g.setIndex([0,1,2]);
+    return g;
+  });
+  return mergeGeometries([clean(geometry),...ends],false);
+}
 export const look={
   fabric:{color:"#26343e",roughness:.85},rubber:{color:"#1d252b",roughness:.75},
   plastic:{color:"#20272c",roughness:.55},shell:{color:"#35434d",roughness:.45},
@@ -168,7 +181,7 @@ export async function write(path,parts){
   for(const [name,geometry,style] of parts){
     if(names.has(name))throw new Error(`To deler heter ${name}`);
     names.add(name);
-    const g=join(geometry),id=JSON.stringify(style);
+    const g=Array.isArray(geometry)?join(geometry):geometry,id=JSON.stringify(style);
     if(!materials.has(id)){
       const c=new THREE.Color(style.color),alpha=style.opacity??1;
       materials.set(id,doc.createMaterial().setBaseColorFactor([c.r,c.g,c.b,alpha])
