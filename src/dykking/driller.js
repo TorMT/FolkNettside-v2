@@ -1,11 +1,11 @@
 // Animated drills for the training sessions: mountDrills(root) fills every [data-dy-drill] with a scene,
 // a row of steps and controls. The drills themselves are pure and live in the other driller files.
-import {animate,reducedMotion,esc} from "./dive-part.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {compile,stateAt,moveSeconds,ease,water,bed,n1} from "./driller-core.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {gass} from "./driller-gass.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {smb} from "./driller-smb.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {maske} from "./driller-maske.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {pust,linje,stjerne,trim,flutter,frosk,ventil} from "./driller-andre.js?v=15ff45ea217f45537b182451c3a263971802f14c";
+import {animate,reducedMotion,esc} from "./dive-part.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {compile,stateAt,moveSeconds,ease,water,bed,n1} from "./driller-core.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {gass} from "./driller-gass.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {smb} from "./driller-smb.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {maske} from "./driller-maske.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {pust,linje,stjerne,trim,flutter,frosk,ventil} from "./driller-andre.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
 
 export const DRILLS=[pust,linje,smb,stjerne,trim,flutter,frosk,ventil,maske,gass].map(drill=>({...drill,
   variants:(drill.variants||[{id:"riktig",name:"Riktig",base:drill.base,steps:drill.steps}])
@@ -15,6 +15,11 @@ export const SESSION_DRILLS={pust:["pust"],"opp-ned":["linje","smb"],balanse:["s
   frosk:["frosk"],grunnferdigheter:["ventil","maske","gassdeling"],gass:["gassdeling","ventil"]};
 const drillOf=id=>DRILLS.find(d=>d.id===id);
 const drillsFor=id=>(SESSION_DRILLS[id]||(drillOf(id)?[id]:[])).map(drillOf);
+
+/** Drills that can also be shown in 3D. The code for it, and three.js, is fetched when one comes into view. */
+export const HAS_3D=["gassdeling","maske","ventil"];
+let prefer3d=true,broken3d=false;
+const webgl=()=>!broken3d&&typeof globalThis.WebGLRenderingContext==="function";
 
 const FADE=.45;
 /** The timeline of one drill variant: which step, how far into it, and whether it moves on by itself. */
@@ -39,6 +44,8 @@ export function createTimeline(steps){
       return index;
     },
     setPlaying(value){playing=value},
+    /** Stands still a fraction u into one step. */
+    seek(to,u){index=to;step=steps[to];from=steps[(to+steps.length-1)%steps.length].end;time=u*moveSeconds(step);fade=1},
     finish(){time=moveSeconds(step);fade=1},
     advance(delta){
       time+=delta;fade=Math.min(1,fade+delta/FADE);
@@ -100,7 +107,8 @@ const sceneMarkup=(drill,variant,uid)=>{
 };
 const stepText=step=>`<p><strong>${esc(step.gjor)}</strong></p><p>${esc(step.skjer)}</p>`;
 function playerHTML(drill,variant,uid,playing){
-  return `<div class="dy-driller-stage" role="img" aria-label="Animasjon: ${esc(drill.title)}. Stegene står som tekst under.">${sceneMarkup(drill,variant,uid)}</div>
+  const mode=HAS_3D.includes(drill.id)&&webgl()?`<div class="dy-driller-mode" role="group" aria-label="Visning">${[["3d","3D"],["2d","Tegning"]].map(([id,name])=>`<button type="button" data-dr-mode="${id}" aria-pressed="${(id==="3d")===prefer3d}">${name}</button>`).join("")}<span ${prefer3d?"":"hidden"}>Dra i bildet for å snu det.</span></div>`:"";
+  return `${mode}<div class="dy-driller-stage" role="img" aria-label="Animasjon: ${esc(drill.title)}. Stegene står som tekst under.">${sceneMarkup(drill,variant,uid)}</div>
     ${drill.variants.length>1?`<div class="dy-driller-variants" role="group" aria-label="Utførelse">${drill.variants.map(v=>`<button type="button" data-dr-variant="${v.id}" aria-pressed="${v===variant}">${esc(v.name)}</button>`).join("")}</div>`:""}
     <ol class="dy-driller-steps">${variant.steps.map((s,i)=>`<li><button type="button" data-dr-step="${i}" ${i?"":'aria-current="step"'}><span>${i+1}</span> ${esc(s.name)}</button></li>`).join("")}</ol>
     <div class="dy-driller-text">${stepText(variant.steps[0])}</div>
@@ -125,7 +133,7 @@ function mountPlayer(host){
   host.innerHTML=drillHTML(id,uid);
   const player=host.querySelector(".dy-driller-player");
   if(!player)return ()=>{};
-  let drill,variant,line,particles,anim,speed=1,clock=0,walk=0,paused=calm,stage,svg,hud,text,buttons,play,narrow=false,ratio=.625,width=-1;
+  let drill,variant,line,view=null,canvas=null,watcher=null,resizer=null,visible=false,loading=0,particles,anim,speed=1,clock=0,walk=0,paused=calm,stage,svg,hud,text,buttons,play,narrow=false,ratio=.625,width=-1;
 
   const measure=()=>{
     // A closed session has no width yet; the window says which camera it will need.
@@ -133,7 +141,14 @@ function mountPlayer(host){
     if(w===width)return;
     width=w;narrow=w<560;ratio=narrow?1:.625;
   };
-  const render=()=>{
+  const render=(delta=0)=>{
+    if(view){
+      const state=line.state();
+      // Standing still, the picture gets the bubbles it would have had.
+      const pose=!delta&&paused&&line.settled?view.still(state,clock,line.index):view.render(state,{clock,delta,index:line.index});
+      if(pose&&hud.textContent!==pose.hud)hud.textContent=pose.hud;
+      return;
+    }
     measure();
     const scene=sceneSVG(drill,line.state(),{clock,narrow,ratio,uid,step:line.index,particles:particles.svg(),walk,fade:line.fade});
     svg.setAttribute("viewBox",scene.view);svg.innerHTML=scene.body;
@@ -148,6 +163,7 @@ function mountPlayer(host){
   const settle=()=>{
     line.finish();particles.clear();
     clock=1.6;
+    if(view)return;
     for(let i=0;i<40;i++){const t=clock-2+i*.05;particles.step(.05,drill.draw(line.state(),{clock:t,narrow,uid}).emit||[])}
   };
   const frame=(_,delta)=>{
@@ -155,10 +171,14 @@ function mountPlayer(host){
     if(d){
       clock+=d;walk+=(drill.speed||0)*d;
       if(line.advance(d))showStep();
-      const out=drill.draw(line.state(),{clock,narrow,uid});
-      particles.step(d,out.emit||[],drill.speed||0);
+      if(!view){
+        const out=drill.draw(line.state(),{clock,narrow,uid});
+        particles.step(d,out.emit||[],drill.speed||0);
+      }
     }
-    render();
+    // A redraw without time passing must not empty the 3D picture of its bubbles.
+    if(view&&!d&&!(paused&&line.settled))view.render(line.state(),{clock,delta:0,index:line.index});
+    else render(d);
     // Paused: finish the movement that was asked for, then stand still.
     if(paused&&line.settled)anim?.setPaused(true);
   };
@@ -168,8 +188,55 @@ function mountPlayer(host){
     text.setAttribute("aria-live",value?"polite":"off");
     anim?.setPaused(value&&line.settled);
   };
+  // ---- 3D ----
+  // The same step goes on in the other picture, with its own movements.
+  const retime=steps=>{
+    const index=line.index;
+    line=createTimeline(steps);line.setPlaying(!paused);
+    if(index)line.seek(index,0);
+    if(paused||calm)line.finish();
+  };
+  const drop3d=()=>{
+    loading++;
+    resizer?.disconnect();resizer=null;
+    const old=view;view=null;
+    if(old){old.dispose();retime(variant.steps)}
+    canvas?.remove();canvas=null;
+    if(stage){delete stage.dataset.three;delete stage.dy3d}
+  };
+  const load3d=async()=>{
+    if(view||canvas||!visible||!prefer3d||!HAS_3D.includes(drill.id)||!webgl())return;
+    const turn=++loading,host3d=stage;
+    canvas=Object.assign(document.createElement("canvas"),{tabIndex:0});
+    canvas.setAttribute("aria-label",`${drill.title} i 3D. Piltastene snur bildet.`);
+    stage.prepend(canvas);stage.dataset.three="loading";
+    const fail=()=>{
+      broken3d=true;drop3d();render();
+      player.querySelector(".dy-driller-mode")?.remove();
+    };
+    try{
+      const module=await import("./driller3d.js?v=b1777c12a4823fdb3995601441498f1b2acf4246");
+      const made=await module.createView(canvas,drill.id,{lost:failed=>{
+        if(failed){fail();anim?.setPaused(paused&&line.settled)}
+        else {drop3d();render()}
+      }});
+      if(turn!==loading||host3d!==stage){made.dispose();return}
+      view=made;view.claim();
+      retime(module.compile3d(module.DRILLS_3D[drill.id],variant.steps));
+      stage.dataset.three="on";stage.setAttribute("role","group");
+      view.onDrag=()=>{if(paused&&line.settled)view?.render(line.state(),{clock,delta:0,index:line.index})};
+      resizer=new ResizeObserver(()=>{if(paused&&line.settled&&view)render()});resizer.observe(stage);
+      // For screenshots: stand still a fraction u into a step.
+      stage.dy3d={seek(index,u=1,at=1.6){setPaused(true);anim.setPaused(true);line.seek(index,u);clock=at;showStep();const pose=view.still(line.state(),clock,index);if(pose)hud.textContent=pose.hud},get view(){return view}};
+      if(calm||paused){settle();render()}
+    }catch(error){
+      if(turn!==loading||host3d!==stage)return;
+      console.warn("3D-drillen kunne ikke vises, så tegningen brukes.",error);
+      fail();
+    }
+  };
   const start=(which,variantId)=>{
-    anim?.stop();
+    anim?.stop();drop3d();watcher?.disconnect();
     drill=drillOf(which);variant=drill.variants.find(v=>v.id===variantId)||drill.variants[0];
     player.dataset.drDrill=drill.id;
     player.innerHTML=playerHTML(drill,variant,uid,!paused);
@@ -183,6 +250,17 @@ function mountPlayer(host){
     if(paused){settle();render();anim.setPaused(true)}
     // Nothing runs with reduced motion, so there is nothing to play or to slow down.
     if(calm){play.remove();player.querySelector(".dy-driller-speed").remove()}
+    if(HAS_3D.includes(drill.id)&&typeof IntersectionObserver==="function"){
+      watcher=new IntersectionObserver(entries=>{visible=entries.at(-1).isIntersecting;if(visible)load3d()});
+      watcher.observe(stage);
+    }
+  };
+  const mode=three=>{
+    prefer3d=three;
+    for(const b of player.querySelectorAll("[data-dr-mode]"))b.setAttribute("aria-pressed",String((b.dataset.drMode==="3d")===three));
+    player.querySelector(".dy-driller-mode span").hidden=!three;
+    if(three)load3d();
+    else {drop3d();if(paused||calm)settle();render();anim.setPaused(paused&&line.settled)}
   };
   const choose=run=>{
     run();showStep();
@@ -194,6 +272,7 @@ function mountPlayer(host){
     if(!b||!host.contains(b))return;
     const d=b.dataset;
     if(d.drTab){for(const t of host.querySelectorAll("[data-dr-tab]"))t.setAttribute("aria-pressed",String(t===b));start(d.drTab)}
+    else if(d.drMode)mode(d.drMode==="3d");
     else if(d.drVariant){start(drill.id,d.drVariant);player.querySelector(`[data-dr-variant="${d.drVariant}"]`).focus()}
     else if(d.drStep!==undefined)choose(()=>line.select(Number(d.drStep)));
     else if(d.dr==="next")choose(()=>line.select(line.index+1));
@@ -203,7 +282,7 @@ function mountPlayer(host){
   };
   host.addEventListener("click",click);
   start(player.dataset.drDrill);
-  return ()=>{anim?.stop();host.removeEventListener("click",click);host.innerHTML=""};
+  return ()=>{anim?.stop();drop3d();watcher?.disconnect();host.removeEventListener("click",click);host.innerHTML=""};
 }
 
 function loadStyle(){

@@ -1,12 +1,12 @@
-import {pythonSourceURL} from "../python-source.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {escapeHTML,fetchJSON} from "../utils.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {publicCodePreviewURL,publicCodeRelayURL} from "../ntnu-public-code.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {createDomFinder} from "../dom-search.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {mountPythonCodeCell} from "../python-code-cell.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {createPythonSession} from "../python-session.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {notebookMarkdownHTML,markdownImageURL} from "../notebook-markdown.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {getKaTeX} from "../../vendor/katex.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {notebookPreviewCells,notebookSavedOutputs,limitedNotebookText,notebookPNGData} from "../notebook-preview-limits.js?v=15ff45ea217f45537b182451c3a263971802f14c";
+import {pythonSourceURL} from "../python-source.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {escapeHTML,fetchJSON} from "../utils.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {publicCodePreviewURL,publicCodeRelayURL} from "../ntnu-public-code.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {createDomFinder} from "../dom-search.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {mountPythonCodeCell} from "../python-code-cell.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {createPythonSession} from "../python-session.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {notebookMarkdownHTML,markdownImageURL} from "../notebook-markdown.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {getKaTeX} from "../../vendor/katex.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {notebookPreviewCells,notebookSavedOutputs,limitedNotebookText,notebookPNGData} from "../notebook-preview-limits.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
 
 export const cellText=value=>Array.isArray(value)?value.join(""):String(value||"");
 export function renderNotebookOutput(output={}){

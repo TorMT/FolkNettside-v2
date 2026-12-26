@@ -1,13 +1,13 @@
-import {plainError} from "../platform/plain-error.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {getGoogleSessionSnapshot,subscribeGoogleSession} from "../platform/google-session.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {mergeMedisinBackups,newMedisinBackup,validateMedisinBackup} from "../platform/medisin-drive.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {readEncryptedMedisinDriveBackup,writeEncryptedMedisinDriveBackup} from "../platform/medisin-encrypted-drive.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {encryptMedisinVault,decryptMedisinVault,isEncryptedMedisinVault} from "../platform/medisin-vault.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {medisinDriveFolder,setMedisinDriveFolder} from "../platform/medisin-folder.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {medisinCloudSyncAllowed,setMedisinCloudSyncAllowed} from "../platform/medisin-cloud-consent.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {CONCENTRATION_UNITS,medisinConcentrations,medisinSolutionVolume} from "./medisin-concentration.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {medisinStorageKey,medisinTimers,medisinDoses,medisinNextAt,medisinRemainingLevel,medisinChart,medisinApply,medisinCreateTimer,medisinCreateDose,medisinDelete} from "./medisin-model.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {reconcileMedisinLocalWrite} from "./medisin-local-sync.js?v=15ff45ea217f45537b182451c3a263971802f14c";
+import {plainError} from "../platform/plain-error.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {getGoogleSessionSnapshot,subscribeGoogleSession} from "../platform/google-session.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {mergeMedisinBackups,newMedisinBackup,validateMedisinBackup} from "../platform/medisin-drive.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {readEncryptedMedisinDriveBackup,writeEncryptedMedisinDriveBackup} from "../platform/medisin-encrypted-drive.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {encryptMedisinVault,decryptMedisinVault,isEncryptedMedisinVault} from "../platform/medisin-vault.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {medisinDriveFolder,setMedisinDriveFolder} from "../platform/medisin-folder.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {medisinCloudSyncAllowed,setMedisinCloudSyncAllowed} from "../platform/medisin-cloud-consent.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {CONCENTRATION_UNITS,medisinConcentrations,medisinSolutionVolume} from "./medisin-concentration.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {medisinStorageKey,medisinTimers,medisinDoses,medisinNextAt,medisinRemainingLevel,medisinChart,medisinApply,medisinCreateTimer,medisinCreateDose,medisinDelete} from "./medisin-model.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {reconcileMedisinLocalWrite} from "./medisin-local-sync.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
 
 const LEGACY_URL="https://tormt.folk.ntnu.no/diverse/MedisinTimer/";
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));

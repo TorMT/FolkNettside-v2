@@ -1,8 +1,8 @@
 // The training sessions under #/dykking/ovelser: one open at a time, a drawing that moves while it is open,
 // a local record of when each session was practised, and a print of one session on an A5 page.
-import {partHTML,esc,animate} from "./dive-part.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {SESSIONS,SOURCE,SAFETY} from "./ovelser-data.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {figureFor} from "./ovelser-figures.js?v=15ff45ea217f45537b182451c3a263971802f14c";
+import {partHTML,esc,animate} from "./dive-part.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {SESSIONS,SOURCE,SAFETY} from "./ovelser-data.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {figureFor} from "./ovelser-figures.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
 
 const KEY="folknettside.dykking-ovelser";
 const DATE=/^\d{4}-\d{2}-\d{2}$/;
@@ -159,7 +159,7 @@ export function mount(root){
 
   // The animated drills come from another module. Without it, the small drawing stays in view.
   let alive=true,stopDrills=null;
-  import("./driller.js?v=15ff45ea217f45537b182451c3a263971802f14c").then(module=>{
+  import("./driller.js?v=b1777c12a4823fdb3995601441498f1b2acf4246").then(module=>{
     if(!alive||typeof module.mountDrills!=="function")return;
     const stop=module.mountDrills(root);
     if(alive){stopDrills=typeof stop==="function"?stop:null;root.dataset.drills="yes"}

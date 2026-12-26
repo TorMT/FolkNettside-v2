@@ -1,4 +1,4 @@
-import {MUNIN_PARTS} from "./munin-parts.js?v=15ff45ea217f45537b182451c3a263971802f14c";
+import {MUNIN_PARTS} from "./munin-parts.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
 
 const hydroReason="Prøveberegning på to lukkede skrog. Modellen har 15 mm oppløsning, så tallene er omtrentlige.";
 

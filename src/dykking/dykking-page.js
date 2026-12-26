@@ -1,7 +1,7 @@
 // The front page of the diving section: one part per depth, with a gauge that
 // follows the reader down.
-import {createDiverScene} from "./hub-scene.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {DIVE_SECTIONS,depthAtScroll,waterAt} from "./dykking-sections.js?v=15ff45ea217f45537b182451c3a263971802f14c";
+import {createDiverScene} from "./hub-scene.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {DIVE_SECTIONS,depthAtScroll,waterAt} from "./dykking-sections.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const num=(value,digits)=>value.toLocaleString("nb-NO",{minimumFractionDigits:digits,maximumFractionDigits:digits});

@@ -1,8 +1,8 @@
 // Planning the dive: one plan from the cylinder to the surface, own use, terms and lists.
-import {partHTML,esc,num} from "./dive-part.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {pressureAt} from "./dive-physics.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {slider,setSlider,cylinderSVG,drawLayers} from "./planlegg-felles.js?v=15ff45ea217f45537b182451c3a263971802f14c";
-import {plan,sample,ownRate,START_PLAN,STOP_DEPTH,STOP_MINUTES} from "./planlegg-model.js?v=15ff45ea217f45537b182451c3a263971802f14c";
+import {partHTML,esc,num} from "./dive-part.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {pressureAt} from "./dive-physics.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {slider,setSlider,cylinderSVG,drawLayers} from "./planlegg-felles.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {plan,sample,ownRate,START_PLAN,STOP_DEPTH,STOP_MINUTES} from "./planlegg-model.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
 
 const CYLINDERS=[[10,"10 l"],[12,"12 l"],[15,"15 l"],[14,"2 × 7 l"],[24,"2 × 12 l"]];
 const WHEN={2:"Halvparten brukes når dere kan gå opp hvor som helst underveis og likevel komme trygt i land eller til båten.",
