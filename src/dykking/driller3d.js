@@ -281,7 +281,7 @@ function createMaskWater(T,diver){
   const meshes=[skin("#35c4ff",.56),skin("#bff2ff",.72),skin("#ffffff",1),skin("#ffffff",.13)].map((material,i)=>{
     const mesh=new T.Mesh(new T.BufferGeometry(),material);mesh.frustumCulled=false;mesh.renderOrder=[1.1,1.2,1.3,1][i];group.add(mesh);return mesh;
   });
-  const drops=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),skin("#7fdcff",.9),70),dummy=new T.Object3D();
+  const drops=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),skin("#8fe2ff",.55),70),dummy=new T.Object3D();
   drops.frustumCulled=false;drops.renderOrder=4;drops.count=0;group.add(drops);
   const fill=(mesh,list)=>{mesh.geometry.dispose();mesh.geometry=new T.BufferGeometry().setFromPoints(list.map(p=>new T.Vector3(...p)))};
   const fan=polygons=>polygons.flatMap(f=>f.slice(2).flatMap((p,i)=>[f[0],f[i+1],p]));
@@ -313,7 +313,7 @@ function createMaskWater(T,diver){
           const x=i%2?1:-1,u=(clock*1.7+i/70)%1;
           dummy.position.copy(lips[i%2]).addScaledVector(ahead,.008+u*.03+Math.sin(i*7.1)*.004).addScaledVector(across,x*u*.055+Math.sin(i*12.9)*.005);
           dummy.position.y-=.002+u*u*.07+u*.014;
-          dummy.scale.setScalar(.0054*(1-u*.6)*(.6+Math.abs(Math.sin(i*3.3))*.6));
+          dummy.scale.setScalar(.0044*(1-u*.6)*(.6+Math.abs(Math.sin(i*3.3))*.6));
           dummy.updateMatrix();drops.setMatrixAt(i,dummy.matrix);
         }
         drops.instanceMatrix.needsUpdate=true;
