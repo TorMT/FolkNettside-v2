@@ -95,7 +95,7 @@ async function ensurePython(){
     loaded.runPython('import os; os.chdir("/home/pyodide/workspace")');
     // Runtime helper installs local import/pathlib shims and an inline
     // matplotlib renderer. It is local static code, not an external library.
-    const response=await fetch(new URL("./python-runtime-init.py",self.location.href));
+    const response=await fetch(new URL("./python-runtime-init.py"+self.location.search,self.location.href));
     if(!response.ok)throw new Error("Python viewer initialization HTTP "+response.status);
     loaded.globals.set("_viewer_fetch_file",path=>loadSiblingFile(String(path)));
     loaded.globals.set("_viewer_emit_image",src=>self._viewerEmitImage(String(src)));
