@@ -11,7 +11,7 @@ import {maske3d,maskSpace,waterUnder} from "./driller3d-maske.js";
 
 export const DRILLS_3D={gassdeling:gass3d,maske:maske3d,ventil:ventil3d};
 /** Hose lengths in metres: the giver's long one, an ordinary primary and the reserve. They never change. */
-export const HOSE={long:1.5,main:1.05,short:.66};
+export const HOSE={long:1.6,main:1.05,short:.66};
 const SEGMENTS=44,HOSE_RADIUS=.011;
 /** The steps of a drawn variant with the 3D movements in place of the drawn ones. */
 export function compile3d(drill,steps){
@@ -24,80 +24,55 @@ const SIDES={R:["H",-1],L:["V",1]};
 const SHAPE={rest:"apen",main:"grep",give:"grep",their:"grep",back:"grep",throat:"flat",clasp:"grep",ok:"ok",infl:"grep",maskTop:"flat",low:"apen"};
 const GRIPS=["main","give","their","back"];
 
-/** A smooth line through the route, bent out along `sag` until it has the wanted length. */
-function guess(T,route,length,sag){
-  const build=amount=>new T.CatmullRomCurve3(route.map((p,i)=>
-    p.clone().addScaledVector(sag,i>1&&i<route.length-2?amount*Math.sin(Math.PI*i/(route.length-1)):0)),false,"centripetal").getPoints(SEGMENTS);
-  const measure=list=>list.reduce((sum,p,i)=>i?sum+p.distanceTo(list[i-1]):0,0);
-  let low=0,high=length,best=build(0);
-  if(measure(best)>=length)return best;
-  for(let i=0;i<16;i++){
-    const mid=(low+high)/2,list=build(mid),long=measure(list);
-    if(long>length)high=mid;else low=mid;
-    best=list;
-    if(Math.abs(long-length)<.004)break;
-  }
-  return best;
-}
 /**
- * The hose itself: the guess relaxed until it keeps its length, bends softly and lies outside the bodies.
- * A fixed number of passes, so the same pose always gives the same hose. `solids` are [from,to,radius].
+ * One hose: a smooth line through the route that is pushed out of the bodies, then bowed out along `sag`
+ * until it has its length. Only the size of that one bow changes, so it can never crumple or jump.
+ * `solids` are [from,to,radius]. Plain numbers inside: this runs for every hose in every frame.
  */
 export function hosePath(T,route,length,sag,solids=[]){
-  const points=guess(T,route,length,sag),n=points.length-1,rest=length/n,PIN=2;
-  // The hose leaves its fittings straight, in steps of the same length as the rest of it.
-  for(const [end,step,toward] of [[0,1,route[1]],[n,-1,route.at(-2)]]){
-    const out=toward.clone().sub(points[end]).normalize();
-    for(let k=1;k<=PIN;k++)points[end+step*k].copy(points[end]).addScaledVector(out,rest*k);
-  }
-  // Plain numbers from here: this runs for every hose in every frame.
-  const P=new Float64Array(points.length*3),Q=new Float64Array(points.length*3);
-  points.forEach((p,i)=>p.toArray(P,i*3));
-  const lo=PIN+1,hi=n-PIN-1;
-  const walls=solids.map(([a,b,r])=>[a.x,a.y,a.z,b.x-a.x,b.y-a.y,b.z-a.z,r+HOSE_RADIUS,1/(a.distanceToSquared(b)||1)]);
-  const clear=()=>{
-    for(let i=5;i<n-4;i++){
-      const k=i*3;
-      for(const [ax,ay,az,bx,by,bz,want,inverse] of walls){
-        const px=P[k]-ax,py=P[k+1]-ay,pz=P[k+2]-az,t=Math.max(0,Math.min(1,(px*bx+py*by+pz*bz)*inverse));
-        const dx=px-bx*t,dy=py-by*t,dz=pz-bz*t,square=dx*dx+dy*dy+dz*dz;
-        if(square<want*want&&square>1e-10){
-          const out=want/Math.sqrt(square)-1;
-          P[k]+=dx*out;P[k+1]+=dy*out;P[k+2]+=dz*out;
+  const n=SEGMENTS,base=new T.CatmullRomCurve3(route,false,"centripetal").getSpacedPoints(n);
+  // Only the parts near enough to matter.
+  const middle=base[n>>1],walls=solids.filter(([a,b])=>Math.min(a.distanceTo(middle),b.distanceTo(middle))<length*.75+.2)
+    .map(([a,b,r])=>[a.x,a.y,a.z,b.x-a.x,b.y-a.y,b.z-a.z,r+HOSE_RADIUS,1/(a.distanceToSquared(b)||1)]);
+  const P=new Float64Array((n+1)*3),Q=new Float64Array((n+1)*3);
+  // The fittings themselves sit close to the body, so the ends are left as they are.
+  const loose=i=>Math.min(1,Math.max(0,(Math.min(i,n-i)-1)/6));
+  const build=amount=>{
+    for(let i=0;i<=n;i++){
+      const bow=amount*Math.sin(Math.PI*i/n)**2;
+      P[i*3]=base[i].x+sag.x*bow;P[i*3+1]=base[i].y+sag.y*bow;P[i*3+2]=base[i].z+sag.z*bow;
+    }
+    for(let pass=0;pass<9;pass++){
+      if(pass<6)for(let i=2;i<n-1;i++){
+        const k=i*3,weight=loose(i);
+        for(const [ax,ay,az,bx,by,bz,want,inverse] of walls){
+          const px=P[k]-ax,py=P[k+1]-ay,pz=P[k+2]-az,t=Math.max(0,Math.min(1,(px*bx+py*by+pz*bz)*inverse));
+          const dx=px-bx*t,dy=py-by*t,dz=pz-bz*t,square=dx*dx+dy*dy+dz*dz;
+          if(square<want*want&&square>1e-10){
+            const out=(want/Math.sqrt(square)-1)*weight;
+            P[k]+=dx*out;P[k+1]+=dy*out;P[k+2]+=dz*out;
+          }
         }
       }
+      // Stiffness.
+      Q.set(P);
+      for(let i=2;i<n-1;i++)for(let c=0,k=i*3;c<3;c++,k++)P[k]=Q[k]*.4+(Q[k-3]+Q[k+3])*.2+(Q[k-6]+Q[k+6])*.1;
     }
+    let sum=0;
+    for(let k=3;k<P.length;k+=3)sum+=Math.hypot(P[k]-P[k-3],P[k+1]-P[k-2],P[k+2]-P[k-1]);
+    return sum;
   };
-  const link=i=>{
-    const a=i*3,b=a+3,wa=i>=lo&&i<=hi?1:0,wb=i+1>=lo&&i+1<=hi?1:0;
-    if(!(wa+wb))return;
-    const dx=P[b]-P[a],dy=P[b+1]-P[a+1],dz=P[b+2]-P[a+2],far=Math.sqrt(dx*dx+dy*dy+dz*dz)||1e-6,k=(far-rest)/far/(wa+wb);
-    P[a]+=dx*k*wa;P[a+1]+=dy*k*wa;P[a+2]+=dz*k*wa;P[b]-=dx*k*wb;P[b+1]-=dy*k*wb;P[b+2]-=dz*k*wb;
-  };
-  const stretch=()=>{for(let i=0;i<n;i++)link(i);for(let i=n-1;i>=0;i--)link(i)};
-  // Stiffness: each point moves toward the middle of those two steps away.
-  const soften=(amount,reach)=>{
-    Q.set(P);
-    for(let i=lo;i<=hi;i++){
-      const r=Math.min(reach,i,n-i);
-      for(let c=0;c<3;c++)P[i*3+c]+=((Q[(i-r)*3+c]+Q[(i+r)*3+c])/2-Q[i*3+c])*amount;
+  // Find the bow that gives the length: a few steps of regula falsi, since the length grows evenly with it.
+  let low=0,short=build(0)-length;
+  if(short<0){
+    let high=length*.6,long=build(high)-length;
+    for(let i=0;i<6&&long>0;i++){
+      const mid=low+(high-low)*Math.min(.9,Math.max(.1,short/(short-long))),miss=build(mid)-length;
+      if(Math.abs(miss)<.006)break;
+      if(miss>0){high=mid;long=miss;short*=.5}else {low=mid;short=miss;long*=.5}
     }
-  };
-  const slack=[sag.x*.0026,sag.y*.0026,sag.z*.0026];
-  for(let pass=0;pass<40;pass++){
-    soften(.3,2);
-    // What is slack hangs.
-    for(let i=lo;i<=hi;i++)for(let c=0;c<3;c++)P[i*3+c]+=slack[c];
-    stretch();stretch();
-    if(pass%2)clear();
   }
-  for(let pass=0;pass<90;pass++){
-    if(pass%2===0)soften(.35,pass<60?4:2);
-    stretch();
-    if(pass<80&&pass%5===0)clear();
-  }
-  points.forEach((p,i)=>p.fromArray(P,i*3));
-  return points;
+  return base.map((p,i)=>new T.Vector3().fromArray(P,i*3));
 }
 /** What a hose may not pass through: head, neck, trunk, tank and arms of one diver. */
 function solidsOf(d){
@@ -178,7 +153,7 @@ export async function createCast(T,drill,{data}={}){
       // A point on the second stage and how the hand lies there, in the valve's own frame.
       const [p,fingers,palm]=kind==="give"
         ?[V(-side*.03,-.022,.05),V(side*.55,.2,-.8),V(side*.8,.55,0)]
-        :[V(side*.024,-.037,.036),V(-side,.25,.2),V(0,1,-.2)];
+        :[V(side*.02,-.042,.034),V(-side,.25,.2),V(0,1,-.2)];
       return {p:p.applyQuaternion(valve.quaternion).add(valve.position),
         fingers:fingers.applyQuaternion(valve.quaternion),palm:palm.applyQuaternion(valve.quaternion)};
     };
@@ -203,8 +178,8 @@ export async function createCast(T,drill,{data}={}){
             const g=grip(valve,x,name);
             places[name]=make(g.p,g.fingers,g.palm);
           }else if(name==="throat"){
-            const sway=(s.slice||0)*Math.sin(clock*5.2)*.085;
-            places[name]=make(chest(sway,-.082,.705),dir(-x,0,.3),dir(0,-1,0),V(x,-.5,0).applyQuaternion(d.q));
+            const sway=(s.slice||0)*Math.sin(clock*5.2)*.1;
+            places[name]=make(chest(sway,-.13,.73),dir(-x,0,.3),dir(0,-1,0),V(x,-.5,0).applyQuaternion(d.q));
           }else if(name==="clasp"){
             const own=V(-1,0,0).applyQuaternion(d.group.quaternion).setY(0).normalize();
             places[name]=make(between.clone().addScaledVector(forward,.125).addScaledVector(own,.008),

@@ -7,6 +7,8 @@ export const loadThree=()=>three||=import("../vendor/three/three-full.min.js").c
 const loadBytes=()=>bytes||=fetch(RIG_URL).then(r=>{if(!r.ok)throw new Error(`Fant ikke modellen (${r.status})`);return r.arrayBuffer()}).catch(error=>{bytes=null;throw error});
 
 export const SHAPES=["apen","grep","flat","ok","peker"];
+/** Radians between forearm and fingers. */
+const WRIST=.75;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)};
 
@@ -164,13 +166,25 @@ class Diver{
   arm(side,{p,q,shape="apen",elbow}){
     const {bones,rest,V}=this,sign=side==="V"?1:-1;
     const model=this.q.clone().invert().multiply(q);
-    const wrist=p.clone().applyMatrix4(this.inverse).sub(this.palm[side].clone().applyQuaternion(model));
+    const palm=p.clone().applyMatrix4(this.inverse);
     const bone=bones[`Overarm${side}`];
     bone.position.copy(rest[`Overarm${side}`]).sub(rest.Bryst);
     this.group.updateMatrixWorld(true);
     const shoulder=bone.getWorldPosition(V()).applyMatrix4(this.inverse);
     const hint=elbow?elbow.clone().applyQuaternion(this.q.clone().invert()):V(sign*.8,-.75,-.25);
-    const [,lower]=this.limb(`Overarm${side}`,`Underarm${side}`,`Hand${side}`,shoulder,wrist,hint,this.chest,true);
+    const along=rest[`Hand${side}`].clone().sub(rest[`Underarm${side}`]).normalize();
+    let lower;
+    // A wrist only bends so far: past that the hand turns toward the forearm, with the palm still in place.
+    for(let pass=0;pass<4;pass++){
+      const wrist=palm.clone().sub(this.palm[side].clone().applyQuaternion(model));
+      bone.position.copy(rest[`Overarm${side}`]).sub(rest.Bryst);
+      [,lower]=this.limb(`Overarm${side}`,`Underarm${side}`,`Hand${side}`,shoulder,wrist,hint,this.chest,true);
+      if(pass===3)break;
+      const hand=along.clone().applyQuaternion(model),arm=along.clone().applyQuaternion(lower),bend=hand.angleTo(arm);
+      if(bend<=WRIST)continue;
+      const turn=new this.T.Quaternion().setFromUnitVectors(hand,arm);
+      model.premultiply(this.Q().slerp(turn,(bend-WRIST)/bend));
+    }
     bones[`Hand${side}`].quaternion.copy(lower.invert().multiply(model));
     this.setShape(side,shape);
     bone.updateMatrixWorld(true);

@@ -16,5 +16,5 @@ export const cam=(target,az,el,d)=>({t:aim(target),az,el,d});
 export const diver=(p,{x=0,y=0,z=0,yaw=0,pitch=8}={})=>({[`${p}Pos`]:[x,y,z],[`${p}Yaw`]:yaw,[`${p}Pitch`]:pitch,
   [`${p}Look`]:look("ahead"),[`${p}Main`]:at("mouth"),[`${p}Back`]:at("reserve"),[`${p}R`]:hand("rest"),[`${p}L`]:hand("rest")});
 
-export const SUITS=[{suit:"#1f5a78",panel:"#ffb35c",fins:"#ffb35c"},{suit:"#7a3d52",panel:"#e8f4fa",fins:"#5fb8c9"}];
+export const SUITS=[{suit:"#1f5a78",panel:"#ffb35c",fins:"#ffb35c"},{suit:"#8a3d55",panel:"#4d2a3a",fins:"#5fb8c9"}];
 export const comma=v=>v.toFixed(1).replace(".",",");

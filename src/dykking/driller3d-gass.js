@@ -14,7 +14,7 @@ export const gass3d={
     cam:cam("mid",180,9,3.5),slice:0,ok:0,vent:0,water:0,purge:0},
   steps:[
     {see:["mouth:0","mouth:1"],keys:[{}]},
-    {see:["hand:1:R"],keys:[{...where(1.06),bR:hand("throat"),slice:1,cam:cam({bThroat:.8,aMouth:.2},-24,0,1.9)}],move:1.6},
+    {see:["hand:1:R"],keys:[{...where(1.06),bR:hand("throat"),slice:1,cam:cam({bThroat:.8,aMouth:.2},222,4,1.9)}],move:1.6},
     {see:["valve:0:0"],keys:[
       {...where(NEAR),slice:0,bR:hand("rest"),aR:hand("main"),cam:cam({aMain:.8,bMouth:.2},182,9,1.9)},
       {aMain:at("out")},
