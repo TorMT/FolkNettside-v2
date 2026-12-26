@@ -1,0 +1,236 @@
+// The sea around the 3D drills: water that darkens downward, the surface seen from below, shafts of light,
+// a sand bottom with stones and weed, drifting specks and bubbles. The net of light is water-light.js.
+import {underWater} from "./water-light.js";
+
+export const FLOOR=-2.6,SURFACE=4.6;
+// Written straight to the screen (no colour conversion), so these are the colours that are seen.
+const GLSL=`
+vec3 seaColour(vec3 d){
+  vec3 deep=vec3(.020,.110,.173),mid=vec3(.040,.250,.350),top=vec3(.059,.388,.510);
+  vec3 c=mix(deep,mid,smoothstep(-.55,.02,d.y));
+  c=mix(c,top,smoothstep(.0,.55,d.y));
+  return c+vec3(.16,.34,.38)*pow(max(d.y,0.),6.);
+}`;
+
+export function createSea(T,{seed=7}={}){
+  const group=new T.Group(),time={value:0},own=[];
+  const keep=x=>{own.push(x);return x};
+  let s=seed;const random=()=>(s=(s*16807)%2147483647)/2147483647;
+  const V=(x,y,z)=>new T.Vector3(x,y,z);
+  const fog={value:.085};
+
+  /** Cloth, light and water haze for one standard material. */
+  function patch(material,light=.55,cloth=true){
+    if(material.userData.dySea)return material;
+    material.userData.dySea=true;
+    underWater(material,{unit:1,light,cloth});
+    const before=material.onBeforeCompile;
+    material.onBeforeCompile=shader=>{
+      before(shader);
+      shader.uniforms.dyFog=fog;
+      shader.vertexShader=shader.vertexShader.replace("#include <common>","#include <common>\nvarying vec3 vSea;")
+        .replace("#include <fog_vertex>","#include <fog_vertex>\nvSea=(modelMatrix*vec4(transformed,1.)).xyz-cameraPosition;");
+      shader.fragmentShader=shader.fragmentShader.replace("#include <common>","#include <common>\nvarying vec3 vSea;uniform float dyFog;\n"+GLSL)
+        .replace("#include <fog_fragment>",`{float far=max(length(vSea)-1.4,0.);
+          gl_FragColor.rgb=mix(gl_FragColor.rgb,seaColour(normalize(vSea)),1.-exp(-far*far*dyFog*dyFog-far*dyFog*.35));}`);
+    };
+    material.customProgramCacheKey=()=>"dy-water-sea";
+    return material;
+  }
+  const shader=(vertex,fragment,more={})=>keep(new T.ShaderMaterial({uniforms:{time},vertexShader:vertex,fragmentShader:`uniform float time;\n${GLSL}\n${fragment}`,...more}));
+  const add=(geometry,material)=>{const mesh=new T.Mesh(keep(geometry),material);mesh.frustumCulled=false;group.add(mesh);return mesh};
+  const vertex=`varying vec3 vP;void main(){vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
+
+  // Open water all round.
+  const sky=add(new T.SphereGeometry(40,32,20),shader(vertex,`varying vec3 vP;void main(){vec3 d=normalize(vP-cameraPosition);
+    vec3 c=seaColour(d);float h=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);
+    gl_FragColor=vec4(c+(h-.5)/255.,1.);}`,{side:T.BackSide,depthWrite:false}));
+  sky.renderOrder=-2;
+
+  // The underside of the waves.
+  const top=add(new T.PlaneGeometry(70,70).rotateX(Math.PI/2),shader(vertex,`varying vec3 vP;
+    float wave(vec2 p){return sin(p.x*1.7+time*.9+sin(p.y*1.1+time*.6)*1.6)*sin(p.y*1.9-time*.7+sin(p.x*.8)*1.4);}
+    void main(){vec3 d=normalize(vP-cameraPosition);float l=length(vP.xz-cameraPosition.xz);
+      float w=wave(vP.xz)*.6+wave(vP.xz*2.3+4.)*.4;
+      vec3 c=mix(seaColour(d),vec3(.56,.83,.89),smoothstep(.05,.75,w)*exp(-l*.11));
+      gl_FragColor=vec4(c,1.);}`,{side:T.DoubleSide}));
+  top.position.y=SURFACE;
+
+  // Shafts of light: flat sheets that turn toward the camera and sway.
+  const rayMaterial=shader(`varying vec2 vU;varying vec3 vP;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+    `varying vec2 vU;varying vec3 vP;void main(){
+      float across=pow(sin(vU.x*3.14159),2.),down=smoothstep(0.,.75,vU.y);
+      float flicker=.65+.35*sin(time*.55+vP.x*2.3)*sin(time*.31+vP.z*1.7);
+      float near=smoothstep(.8,3.,length(vP-cameraPosition));
+      gl_FragColor=vec4(.55,.86,.95,across*down*flicker*near*.085);}`,
+    {transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide});
+  const rays=[...Array(9)].map((_,i)=>{
+    const wide=.35+random()*.8,mesh=add(new T.PlaneGeometry(wide,9),rayMaterial);
+    mesh.userData={x:(i-4)*1.5+random(),z:-2.5-random()*4.5,phase:random()*6};
+    mesh.position.set(mesh.userData.x,SURFACE-4.4,mesh.userData.z);
+    return mesh;
+  });
+
+  // Sand with low ripples.
+  const height=(x,z)=>FLOOR+Math.sin(x*.55+1)*Math.sin(z*.47)*.16+Math.sin(x*5.2+Math.sin(z*1.3)*2)*.018+Math.sin(z*.21+x*.13)*.2;
+  const sand=new T.PlaneGeometry(40,40,200,200).rotateX(-Math.PI/2);
+  {
+    const p=sand.getAttribute("position"),colours=new Float32Array(p.count*3),a=new T.Color("#8d8a6c"),b=new T.Color("#5f6a55"),c=new T.Color();
+    for(let i=0;i<p.count;i++){
+      const x=p.getX(i),z=p.getZ(i);p.setY(i,height(x,z));
+      c.copy(a).lerp(b,Math.min(1,Math.max(0,.5+Math.sin(x*1.9)*Math.sin(z*2.3)*.5+(random()-.5)*.6)));
+      colours.set([c.r,c.g,c.b],i*3);
+    }
+    sand.setAttribute("color",new T.BufferAttribute(colours,3));sand.computeVertexNormals();
+  }
+  add(sand,keep(patch(new T.MeshStandardMaterial({vertexColors:true,roughness:.95,metalness:0}),.5)));
+
+  // Stones, in clumps.
+  const dummy=new T.Object3D();
+  const stone=new T.IcosahedronGeometry(1,3);
+  {
+    const p=stone.getAttribute("position"),v=V(0,0,0);
+    for(let i=0;i<p.count;i++){
+      v.fromBufferAttribute(p,i);
+      const k=1+Math.sin(v.x*4.1+v.y*2.3)*.16+Math.sin(v.z*5.3-v.x*3.1)*.12+Math.sin(v.y*9+v.z*7)*.05;
+      p.setXYZ(i,v.x*k,v.y*k*.62,v.z*k);
+    }
+    stone.computeVertexNormals();
+  }
+  const clumps=[[-2.6,-1.8],[2.9,-2.4],[.4,-4.6],[-4.6,-4],[5.2,-5],[-1.4,1.9],[3.6,1.2],[-6,.5],[1.8,-7.5],[-3.2,-7]];
+  const stones=new T.InstancedMesh(keep(stone),keep(patch(new T.MeshStandardMaterial({color:"#46636a",roughness:.9,metalness:0}),.6)),clumps.length*6);
+  clumps.forEach(([cx,cz],i)=>{for(let j=0;j<6;j++){
+    const r=j?.07+random()*.22:.34+random()*.3,x=cx+(j?(random()-.5)*1.8:0),z=cz+(j?(random()-.5)*1.4:0);
+    dummy.position.set(x,height(x,z)+r*.15,z);dummy.rotation.set(random()*.4,random()*6,random()*.4);dummy.scale.set(r*(1+random()*.5),r,r);
+    dummy.updateMatrix();stones.setMatrixAt(i*6+j,dummy.matrix);
+  }});
+  group.add(stones);
+
+  // Weed: long blades that sway, more the higher up.
+  const blade=new T.PlaneGeometry(1,1,2,16).translate(0,.5,0);
+  {
+    const p=blade.getAttribute("position");
+    for(let i=0;i<p.count;i++){
+      const y=p.getY(i),x=p.getX(i);
+      p.setX(i,x*Math.sin(Math.PI*(.12+y*.86))*(.085+Math.sin(y*23)*.012));
+      p.setZ(i,Math.sin(y*11+x*3)*.022+x*x*.06);
+    }
+    blade.computeVertexNormals();
+  }
+  const weedMaterial=keep(new T.MeshStandardMaterial({color:"#ffffff",roughness:.7,metalness:0,side:T.DoubleSide}));
+  patch(weedMaterial,.35);
+  {
+    const before=weedMaterial.onBeforeCompile;
+    weedMaterial.onBeforeCompile=shaderCode=>{
+      before(shaderCode);shaderCode.uniforms.weedTime=time;
+      shaderCode.vertexShader=shaderCode.vertexShader.replace("#include <common>","#include <common>\nuniform float weedTime;")
+        .replace("#include <begin_vertex>",`#include <begin_vertex>
+          float at=instanceMatrix[3].x*1.7+instanceMatrix[3].z*2.3;
+          transformed.x+=(sin(weedTime*.9+at+position.y*2.4)*.16+sin(weedTime*1.7+at*2.+position.y*5.)*.04)*position.y*position.y;
+          transformed.z+=sin(weedTime*.7+at*1.3+position.y*3.)*.08*position.y;`);
+    };
+    weedMaterial.customProgramCacheKey=()=>"dy-weed";
+  }
+  const weed=new T.InstancedMesh(keep(blade),weedMaterial,150);
+  {
+    const tone=new T.Color();
+    for(let i=0;i<150;i++){
+      const [cx,cz]=clumps[i%clumps.length],x=cx+.55+(random()-.5)*1.1,z=cz-.3+(random()-.5)*.9,tall=.35+random()*random()*1.5;
+      dummy.position.set(x,height(x,z)-.03,z);dummy.rotation.set(0,random()*6,0);dummy.scale.set(.7+random()*.8,tall,1);
+      dummy.updateMatrix();weed.setMatrixAt(i,dummy.matrix);
+      weed.setColorAt(i,tone.set(["#2d6b4a","#3f7a45","#5c7236","#1f5c50"][i%4]));
+    }
+  }
+  weed.frustumCulled=false;group.add(weed);
+
+  // Specks that drift, in a box that repeats round the camera.
+  const COUNT=900,specks=new Float32Array(COUNT*3);
+  for(let i=0;i<COUNT*3;i++)specks[i]=random()*8;
+  const dust=keep(new T.BufferGeometry());dust.setAttribute("position",new T.BufferAttribute(specks,3));
+  const points=new T.Points(dust,shader(`uniform float time,size;varying float vA;
+    void main(){vec3 drift=vec3(time*.035,-time*.012+sin(time*.4+position.x*3.)*.05,sin(time*.23+position.y*2.)*.07);
+      vec3 p=mod(position+drift-cameraPosition+4.,8.)-4.+cameraPosition;
+      vec4 v=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;float d=-v.z;
+      vA=smoothstep(.25,.9,d)*smoothstep(4.5,2.,d)*(.35+.65*fract(position.x*7.3));
+      gl_PointSize=min(7.,size*(.6+fract(position.y*3.7))/max(d,.2));}`,
+    `varying float vA;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(.78,.92,.95,smoothstep(.5,.1,r)*vA*.5);}`,
+    {transparent:true,depthWrite:false}));
+  points.material.uniforms.size={value:9};points.frustumCulled=false;group.add(points);
+
+  // Light on everything that is not drawn by a shader of its own.
+  const hemi=new T.HemisphereLight("#cdf0fb","#1c4658",2.4);
+  const sun=new T.DirectionalLight("#e8faff",2.9);sun.position.set(1.2,4,1.6);
+  const fill=new T.DirectionalLight("#b5dcee",1);fill.position.set(-2,.6,3);
+  const warm=new T.DirectionalLight("#ffb35c",1.4);warm.position.set(-3,.4,-3);
+  group.add(hemi,sun,fill,warm);
+
+  return {group,patch,fog,time,floor:height,
+    update(clock,camera){
+      time.value=clock;sky.position.copy(camera.position);
+      for(const ray of rays){
+        const d=ray.userData;
+        ray.position.x=d.x+Math.sin(clock*.13+d.phase)*.45;
+        ray.rotation.set(0,Math.atan2(camera.position.x-ray.position.x,camera.position.z-ray.position.z),.2+Math.sin(clock*.17+d.phase)*.04,"YXZ");
+      }
+    },
+    dispose(){stones.dispose();weed.dispose();for(const x of own)x.dispose?.()},
+  };
+}
+
+// ---- Bubbles ----
+/** Where each bubble is, without any drawing. They grow as they rise and wobble on the way. */
+export function createBubbleModel(limit=420){
+  let list=[],seed=11;const owed=new Map();
+  const random=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  return {
+    get list(){return list},
+    step(delta,emitters){
+      for(const e of emitters){
+        let n=(owed.get(e.id)||0)+e.rate*delta;
+        for(;n>=1;n--){
+          const spread=e.spread??.012;
+          list.push({x:e.p.x+(random()-.5)*spread*2,y:e.p.y+(random()-.5)*spread,z:e.p.z+(random()-.5)*spread*2,
+            r:e.size*(.35+random()*random()*1.1),age:0,life:e.life??6,phase:random()*6.28,rise:.8+random()*.4});
+        }
+        owed.set(e.id,n);
+      }
+      for(const b of list){
+        b.age+=delta;
+        const speed=Math.min(.55,.12+b.r*11)*b.rise*Math.min(1,.35+b.age*1.6);
+        b.y+=speed*delta;
+        const wobble=Math.min(1,b.r*60)*.09;
+        b.x+=Math.sin(b.age*7+b.phase)*wobble*delta*(1+b.age*.3);
+        b.z+=Math.cos(b.age*6.1+b.phase)*wobble*delta*(1+b.age*.3);
+        b.r*=1+delta*.09;
+      }
+      list=list.filter(b=>b.age<b.life&&b.y<SURFACE).slice(-limit);
+    },
+    clear(){list=[];owed.clear()},
+  };
+}
+export function createBubbleMesh(T,limit=420){
+  const geometry=new T.IcosahedronGeometry(1,3);
+  const material=new T.ShaderMaterial({transparent:true,depthWrite:false,
+    vertexShader:`varying vec3 vN,vV;void main(){vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);
+      vN=normalize(mat3(modelMatrix*instanceMatrix)*normal);vV=cameraPosition-w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+    fragmentShader:`varying vec3 vN,vV;void main(){vec3 n=normalize(vN),v=normalize(vV);
+      float rim=pow(1.-abs(dot(n,v)),2.2);
+      float spot=pow(max(dot(reflect(-v,n),normalize(vec3(.25,.9,.35))),0.),28.);
+      float low=pow(max(dot(reflect(-v,n),vec3(0,-1,0)),0.),10.);
+      vec3 c=mix(vec3(.45,.75,.86),vec3(.95,1.,1.),min(1.,rim+spot));
+      gl_FragColor=vec4(c,min(.95,.07+rim*.8+spot*.9+low*.22));}`});
+  const mesh=new T.InstancedMesh(geometry,material,limit),dummy=new T.Object3D();
+  mesh.frustumCulled=false;mesh.count=0;mesh.renderOrder=3;
+  return {mesh,
+    draw(list){
+      mesh.count=Math.min(limit,list.length);
+      for(let i=0;i<mesh.count;i++){
+        const b=list[i],squash=1+Math.sin(b.age*11+b.phase)*Math.min(.22,b.r*14),fade=Math.min(1,(b.life-b.age)*3);
+        dummy.position.set(b.x,b.y,b.z);dummy.scale.set(b.r*squash*fade,b.r/squash*fade,b.r*squash*fade);
+        dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
+      }
+      mesh.instanceMatrix.needsUpdate=true;
+    },
+    dispose(){geometry.dispose();material.dispose();mesh.dispose()},
+  };
+}

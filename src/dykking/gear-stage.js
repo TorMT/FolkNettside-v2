@@ -1,6 +1,7 @@
 // The top of the equipment page: one piece of gear in 3D fills the background, with a line to every part.
 // Uses the scene engine of the project pages. The page is complete without WebGL.
 import {esc,reducedMotion} from "./dive-part.js";
+import {underWater,moveWaterLight} from "./water-light.js";
 import {startBubbles} from "./bubbles.js";
 import {GEAR_SCENES,gearScene} from "./gear-scenes.js";
 
@@ -70,7 +71,7 @@ export function mountGearStage(root,{onJump=()=>{}}={}){
       if(mine!==run)return;
       const body=section.querySelector(".ps-body");
       const created=await createProjectScene(one("canvas"),{model:modelOf(scene),details:"",accent:ACCENT,up:"y",hide:[],view:scene.view,
-        labels:scene.parts.map(item=>({part:item.part,label:item.name}))},{reduced,alwaysLabels:true,keepParts:Boolean(scene.keep),sway:.45,follow:scene.follow??(scene.still?.35:.85),narrowFit:scene.fit||.42,labelRows:Boolean(scene.rows),
+        labels:scene.parts.map(item=>({part:item.part,label:item.name}))},{reduced,surface:{material:underWater,frame:reduced?null:moveWaterLight},alwaysLabels:true,keepParts:Boolean(scene.keep),sway:.45,follow:scene.follow??(scene.still?.35:.85),narrowFit:scene.fit||.42,labelRows:Boolean(scene.rows),
         offset:narrow=>narrow?{x:0,y:0}:{x:.18,y:.02},
         textEdge:()=>matchMedia("(max-width: 760px)").matches?0:body.getBoundingClientRect().right-section.getBoundingClientRect().left+16});
       if(mine!==run){created.dispose();return}

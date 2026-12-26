@@ -16,6 +16,7 @@ const pause=()=>new Promise(resolve=>setTimeout(resolve));
 // alwaysLabels: callouts also while the model is whole. keepParts: a lit part does not turn the others into an x-ray.
 // follow: how far a lit part moves to the middle, 0 to 1. narrowFit: the share of the height a model may fill on phones.
 // labelRows: callouts stand in a row over and under a long model instead of at its sides.
+// surface: {material(material,{unit}),frame(seconds)} lets a page give the materials its own finish.
 // sway: the model rocks this many radians to each side instead of turning all the way round.
 /** Reads the GLB into one mesh per part, centred and scaled to a longest side of 2. */
 async function loadParts(scene){
@@ -70,10 +71,11 @@ async function loadParts(scene){
     const sides=part.geometry.boundingBox.getSize(new Vector3()).toArray().sort((a,b)=>b-a);
     part.size=sides[0]*sides[1];
   }
+  parts.unit=scale;
   return parts;
 }
 
-export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>({x:0,y:0}),textEdge=()=>0,alwaysLabels=false,keepParts=false,sway=0,follow=.85,narrowFit=.42,labelRows=false}={}){
+export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>({x:0,y:0}),textEdge=()=>0,alwaysLabels=false,keepParts=false,sway=0,follow=.85,narrowFit=.42,labelRows=false,surface=null}={}){
   // Fails here, before any download, when the browser has no WebGL.
   const renderer=new WebGLRenderer({canvas,antialias:true,alpha:true});
   let parts;
@@ -89,6 +91,11 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
 
   const materials=new Map(),accent=new Color(scene.accent);
   const ghost=new MeshStandardMaterial({color:0x8fa3b0,transparent:true,opacity:.075,roughness:.8,depthWrite:false,side:DoubleSide});
+  const lit=(base)=>{
+    const copy=Object.assign(base.clone(),{transparent:false,opacity:1,depthWrite:true,emissive:accent.clone(),emissiveIntensity:keepParts?.5:.22});
+    copy.userData={};surface?.material(copy,{unit:parts.unit});
+    return copy;
+  };
   const meshes=parts.map((part,index)=>{
     const id=[part.color,part.metalness,part.roughness,part.opacity].join();
     if(!materials.has(id))materials.set(id,new MeshStandardMaterial({color:part.color,metalness:part.metalness,roughness:part.roughness,
@@ -101,6 +108,7 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     model.add(mesh);
     return mesh;
   });
+  if(surface)for(const material of materials.values())surface.material(material,{unit:parts.unit});
   const labels=sceneLabels(parts,scene.labels);
   // The line of a callout ends on the part itself: the point of its surface nearest its middle.
   if(alwaysLabels)for(const {index} of labels){
@@ -122,7 +130,7 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
   const paint=()=>meshes.forEach((mesh,index)=>{
     const data=mesh.userData;
     if(index===focused){
-      data.lit??=Object.assign(data.base.clone(),{transparent:false,opacity:1,depthWrite:true,emissive:accent.clone(),emissiveIntensity:keepParts?.5:.22});
+      data.lit??=lit(data.base);
       mesh.material=data.lit;mesh.renderOrder=1;
     }else{mesh.material=focused<0||keepParts?data.base:ghost;mesh.renderOrder=0}
   });
@@ -234,6 +242,7 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     if(goal!==null&&!dragging){yaw=mix(yaw,goal,reduced?1:.07);tilt*=reduced?0:.93}
     else if(sway&&!dragging&&!reduced){swayAge+=step;yaw+=Math.cos(swayAge*.35)*.35*sway*step+spin;spin*=.94;tilt*=.985}
     else if(!dragging&&!reduced){yaw+=.14*(1-apart*.8)*step+spin;spin*=.94;tilt*=.985}
+    surface?.frame?.(now/1000);
     placeModel();
     renderer.render(world,camera);
     placeCallouts();

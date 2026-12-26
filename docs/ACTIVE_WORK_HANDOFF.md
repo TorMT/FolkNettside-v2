@@ -494,3 +494,7 @@ Every function on the site was tried in a browser, in four areas (courses and vi
 - New: `src/viewers/latex-html.js` (whole LaTeX documents), `src/tools/chem-smiles.js`, `src/platform/plain-error.js`.
 - Not tested: real Autodesk login, a real SpaceMouse, FolkNet password sign-in, saving a brewing log, printed CV layout.
 - Next: check NTNU pages and redirects after the owner has run `Rydd_NTNU.cmd`; CV details from the owner.
+
+## Dykking: driller i 3D og nye modeller — 2026-12-26
+
+Branch `feat/dykking-3d-driller`: gas sharing, mask clearing and regulator recovery play in 3D with two jointed divers (`assets/models/dykking-dykker-rigg.glb`), a sea scene and a camera per step; a switch goes back to the drawing, which is also used without WebGL. The diver and all six equipment models are rebuilt with more detail. `scene-engine.js` got an optional `surface` for the material finish; project pages do not use it. A diving instructor should look at the movements. Known limits: hoses can bend tightly at the fitting, and frame rate is not measured on a phone.
