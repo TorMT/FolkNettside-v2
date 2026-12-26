@@ -20,26 +20,28 @@ export function mountBrewingIngredients(root){
  if(!root)return()=>{};
  let disposed=false,sub=accountId(),key=storageKey(sub),backup=newInventory(),passphrase=null;
  let busy=false,pending=false,timer=null;
- root.innerHTML='<h2>Raw material inventory</h2>'+
- '<p>Own local inventory (not legacy server stock). Signed-in accounts have separate storage. Cloud backup is encrypted before upload; legacy brewing logs still use their separate service.</p>'+
- '<form id="brew-ingredient-form" class="toolbar-row">'+
- '<input required maxlength="100" name="name" placeholder="Ingredient name">'+
- '<input required min="0" step="any" type="number" name="quantity" placeholder="Amount">'+
- '<select name="unit"><option>kg</option><option>g</option><option>L</option><option>mL</option><option>pcs</option></select>'+
- '<button class="btn" type="submit">Save / update</button></form>'+
+ root.innerHTML='<h2>Råvarelager</h2>'+
+ '<p class="muted">Lagres i denne nettleseren, og holdes adskilt for hver konto du logger inn med.</p>'+
+ '<form id="brew-ingredient-form" class="dv-fields">'+
+ '<label class="form-field">Råvare<input required maxlength="100" name="name" placeholder="f.eks. pilsnermalt"></label>'+
+ '<label class="form-field">Mengde<input required min="0" step="any" type="number" name="quantity"></label>'+
+ '<label class="form-field">Enhet<select name="unit"><option>kg</option><option>g</option><option>L</option><option>mL</option><option value="pcs">stk</option></select></label>'+
+ '<button class="btn primary" type="submit">Lagre</button></form>'+
+ '<p id="brew-inventory-message" class="dv-note" aria-live="polite"></p>'+
  '<div id="brew-inventory-list"></div>'+
- '<div class="toolbar-row"><button class="btn" type="button" id="brew-inventory-export">Export JSON (not encrypted)</button>'+
- '<button class="btn" type="button" id="brew-inventory-export-secure">Export encrypted</button>'+
- '<label class="btn">Import JSON or encrypted<input id="brew-inventory-import" type="file" accept=".json" hidden></label></div>'+
- '<section class="medisin-sync-panel" aria-label="Encrypted inventory sync">'+
- '<div><strong>Inventory · Google Drive</strong><p id="brew-inventory-cloud-state"></p>'+
- '<small>Cloud sync is optional. Use the same folder and passphrase on each device. Passwords are never stored. This only syncs this inventory, not old PHP brewing records.</small></div>'+
- '<div class="medisin-buttons"><label>Passphrase<input type="password" id="brew-inventory-password" minlength="12" autocomplete="new-password" placeholder="At least 12 characters"></label>'+
- '<label>Drive folder ID (optional)<input type="text" id="brew-inventory-folder" autocomplete="off" spellcheck="false" placeholder="Empty = My Drive"></label>'+
- '<button class="btn" type="button" id="brew-inventory-folder-save">Save folder</button>'+
- '<button class="btn" type="button" id="brew-inventory-cloud">Unlock / sync</button>'+
- '<button class="btn" type="button" id="brew-inventory-cloud-disable">Lock and stop sync</button></div></section>'+
- '<p id="brew-inventory-message" aria-live="polite"></p>';
+ '<details class="dv-more"><summary>Sikkerhetskopi</summary><div class="dv-row">'+
+ '<button class="btn" type="button" id="brew-inventory-export">Last ned JSON (ukryptert)</button>'+
+ '<button class="btn" type="button" id="brew-inventory-export-secure">Last ned kryptert</button>'+
+ '<label class="btn">Importer fil<input id="brew-inventory-import" type="file" accept=".json" hidden></label></div>'+
+ '<p class="dv-note">Kryptert nedlasting og import bruker passfrasen under Google Drive.</p></details>'+
+ '<details class="dv-more medisin-sync-panel"><summary>Synkroniser med Google Drive</summary>'+
+ '<p id="brew-inventory-cloud-state"></p>'+
+ '<p class="dv-note">Valgfritt. Listen krypteres før opplasting. Bruk samme mappe og passfrase på alle enheter. Passfrasen lagres ikke. Bare råvarelisten synkroniseres, ikke bryggeloggene.</p>'+
+ '<div class="dv-fields"><label class="form-field">Passfrase<input type="password" id="brew-inventory-password" minlength="12" autocomplete="new-password" placeholder="Minst 12 tegn"></label>'+
+ '<label class="form-field">Drive-mappe-ID (valgfritt)<input type="text" id="brew-inventory-folder" autocomplete="off" spellcheck="false" placeholder="Tomt = Min disk"></label></div>'+
+ '<div class="dv-row"><button class="btn" type="button" id="brew-inventory-folder-save">Lagre mappe</button>'+
+ '<button class="btn" type="button" id="brew-inventory-cloud">Lås opp og synkroniser</button>'+
+ '<button class="btn" type="button" id="brew-inventory-cloud-disable">Lås og stopp synk</button></div></details>';
  const msg=root.querySelector("#brew-inventory-message");
  const state=root.querySelector("#brew-inventory-cloud-state");
  const passInput=root.querySelector("#brew-inventory-password");
@@ -54,7 +56,7 @@ export function mountBrewingIngredients(root){
      const raw=localStorage.getItem(key);
      return raw?importInventory(JSON.parse(raw)):newInventory();
    }catch(error){
-     notify("Stored inventory is invalid: "+error.message+". It has NOT been overwritten.");
+     notify("Det lagrede lageret kan ikke leses: "+error.message+". Det er ikke overskrevet.");
      return null;
    }
  };
@@ -65,15 +67,15 @@ export function mountBrewingIngredients(root){
  };
  const render=()=>{
    const list=root.querySelector("#brew-inventory-list");
-   if(!backup){list.textContent="Cannot load this local inventory. Export or restore the original data before editing.";return}
+   if(!backup){list.textContent="Kan ikke lese lageret. Gjenopprett de opprinnelige dataene før du endrer noe.";return}
    const rows=visibleInventory(backup);
-   list.innerHTML=rows.length?'<table><thead><tr><th>Ingredient</th><th>Amount</th><th></th></tr></thead><tbody>'+
-     rows.map(item=>'<tr><td>'+html(item.name)+'</td><td>'+html(item.quantity)+' '+html(item.unit)+
-       '</td><td><button type="button" class="btn" data-ingredient-remove="'+html(item.id)+'">Remove</button></td></tr>').join("")+
-     '</tbody></table>':"<p>No materials recorded for this account.</p>";
+   list.innerHTML=rows.length?'<table><thead><tr><th>Råvare</th><th>Mengde</th><th></th></tr></thead><tbody>'+
+     rows.map(item=>'<tr><td>'+html(item.name)+'</td><td>'+html(item.quantity)+' '+html(item.unit==="pcs"?"stk":item.unit)+
+       '</td><td><button type="button" class="btn" data-ingredient-remove="'+html(item.id)+'">Fjern</button></td></tr>').join("")+
+     '</tbody></table>':"<p class=\"muted\">Ingen råvarer er registrert ennå.</p>";
    const signedIn=Boolean(sub);
-   state.textContent=signedIn?(passphrase?"Unlocked for this tab · "+getGoogleSessionSnapshot().profile?.email:
-     "Signed in · encrypted sync locked until explicitly activated."):"Local guest inventory · sign in through Settings to use Drive.";
+   state.textContent=signedIn?(passphrase?"Låst opp i denne fanen · "+getGoogleSessionSnapshot().profile?.email:
+     "Innlogget. Synkronisering er av til du slår den på."):"Logg inn under Innstillinger for å bruke Drive.";
    root.querySelector("#brew-inventory-cloud").disabled=!signedIn||busy||!backup;
    root.querySelector("#brew-inventory-folder-save").disabled=!signedIn||busy;
    root.querySelector("#brew-inventory-cloud-disable").disabled=!passphrase;
@@ -85,28 +87,28 @@ export function mountBrewingIngredients(root){
    timer=setTimeout(()=>{void syncCloud()},900);
  }
  function apply(next){
-   try{saveLocal(next);notify("Saved locally.");schedule()}
-   catch(error){notify("Save failed: "+error.message)}
+   try{saveLocal(next);notify("Lagret på denne enheten.");schedule()}
+   catch(error){notify("Kunne ikke lagre: "+error.message)}
  }
  async function syncCloud(){
    if(busy){pending=true;return}
    if(!sub||!passphrase||!backup||disposed)return;
    const currentSub=sub,currentPass=passphrase,folderId=getFolder();
-   busy=true;render();state.textContent="Reading and merging encrypted Drive inventory…";
+   busy=true;render();state.textContent="Leser og slår sammen lageret i Drive …";
    try{
      const remote=await readAccountVault(currentSub,PURPOSE,currentPass,{folderId});
      if(disposed||sub!==currentSub||passphrase!==currentPass)return;
      const local=readLocal();
-     if(!local)throw new Error("Local data invalid; cannot merge safely");
+     if(!local)throw new Error("Lokale data kan ikke leses, så de kan ikke slås sammen trygt");
      const merged=remote?mergeInventory(local,validateInventory(remote.data)):local;
      saveLocal(merged);
      if(merged.entries.length&&(!remote||JSON.stringify(merged.entries)!==JSON.stringify(remote.data.entries))){
        await writeAccountVault(currentSub,PURPOSE,currentPass,merged,{
          folderId,expectedRevision:remote?.revision||null});
      }
-     notify("Encrypted Drive inventory synchronized.");
+     notify("Lageret er synkronisert med Drive.");
    }catch(error){
-     notify("Cloud sync failed: "+error.message+". Local data retained; no blind overwrite.");
+     notify("Synkroniseringen feilet: "+error.message+". Dataene på enheten er beholdt, og ingenting ble overskrevet.");
      if(/Cannot unlock|Unsupported or mismatched/.test(error.message)){passphrase=null;passInput.value=""}
    }finally{
      busy=false;
@@ -125,34 +127,34 @@ export function mountBrewingIngredients(root){
  });
  root.querySelector("#brew-inventory-list").addEventListener("click",e=>{
    const button=e.target.closest("[data-ingredient-remove]");
-   if(!button||!backup||!confirm("Remove this material?"))return;
+   if(!button||!backup||!confirm("Fjerne denne råvaren?"))return;
    try{apply(deleteInventory(backup,button.dataset.ingredientRemove))}
    catch(error){notify(error.message)}
  });
  root.querySelector("#brew-inventory-export").addEventListener("click",()=>{
-   if(!backup)return;download(backup,"brewing-ingredients.json");notify("Unencrypted JSON downloaded; store it privately.");
+   if(!backup)return;download(backup,"brewing-ingredients.json");notify("Ukryptert JSON lastet ned. Oppbevar den trygt.");
  });
  root.querySelector("#brew-inventory-export-secure").addEventListener("click",async()=>{
    if(!backup)return;
    const password=passphrase||passInput.value;
    try{
      download(await encryptAccountVault(PURPOSE,backup,password),"brewing-ingredients.enc.json");
-     notify("Encrypted offline backup saved. Retain the passphrase separately.");
-   }catch(error){notify("Encryption failed: "+error.message)}
+     notify("Kryptert kopi lastet ned. Ta vare på passfrasen et annet sted.");
+   }catch(error){notify("Kryptering feilet: "+error.message)}
  });
  const importInput=root.querySelector("#brew-inventory-import");
  importInput.addEventListener("change",async()=>{
    const file=importInput.files?.[0];if(!file)return;
    try{
-     if(!backup)throw Error("Existing inventory unreadable; fix local storage first");
-     if(file.size>750_000)throw Error("Import exceeds 750 KB");
+     if(!backup)throw Error("Lageret på enheten kan ikke leses");
+     if(file.size>750_000)throw Error("Filen er større enn 750 KB");
      const value=JSON.parse(await file.text());
      const decrypted=value?.format==="folk-v2-private-vault"?
        await decryptAccountVault(PURPOSE,value,passphrase||passInput.value):value;
      const imported=importInventory(decrypted);
-     if(!confirm("Merge this imported inventory into your current account? Newer entries win."))return;
-     apply(mergeInventory(backup,imported));notify("Inventory merged; existing items retained unless a newer deletion applies.");
-   }catch(error){notify("Import failed: "+error.message)}
+     if(!confirm("Slå filen sammen med lageret ditt? Nyeste oppføring gjelder."))return;
+     apply(mergeInventory(backup,imported));notify("Lageret er slått sammen. Ingenting fjernes med mindre det er slettet senere.");
+   }catch(error){notify("Import feilet: "+error.message)}
    finally{importInput.value=""}
  });
  root.querySelector("#brew-inventory-folder-save").addEventListener("click",()=>{
@@ -161,29 +163,29 @@ export function mountBrewingIngredients(root){
      const folder=validateAccountVaultFolder(folderInput.value.trim());
      if(folder)localStorage.setItem(folderKey(sub),folder);
      else localStorage.removeItem(folderKey(sub));
-     notify("Drive folder saved for this account on this device.");
+     notify("Drive-mappen er lagret for denne kontoen på denne enheten.");
    }catch(error){notify(error.message)}
  });
  root.querySelector("#brew-inventory-cloud").addEventListener("click",()=>{
    if(!sub||busy||!backup)return;
    if(!passphrase){
      const password=passInput.value;
-     if(password.length<12||password.length>1024){notify("Passphrase must have 12–1024 characters.");return}
-     if(!confirm("Enable encrypted Google Drive inventory synchronization for this account? Old brewing server records will not be changed."))return;
+     if(password.length<12||password.length>1024){notify("Passfrasen må ha 12–1024 tegn.");return}
+     if(!confirm("Slå på kryptert synkronisering av råvarelageret til Google Drive for denne kontoen?"))return;
      passphrase=password;passInput.value="";
    }
    void syncCloud();
  });
  root.querySelector("#brew-inventory-cloud-disable").addEventListener("click",()=>{
    clearTimeout(timer);pending=false;passphrase=null;passInput.value="";
-   notify("Inventory cloud sync locked for this tab. Drive files were not deleted.");render();
+   notify("Synkroniseringen er låst i denne fanen. Filer i Drive er ikke slettet.");render();
  });
  const unsubscribe=subscribeGoogleSession(()=>{
    const next=accountId();
    if(next===sub)return;
    clearTimeout(timer);pending=false;passphrase=null;passInput.value="";
    sub=next;key=storageKey(sub);backup=readLocal();
-   folderInput.value=getFolder()||"";notify("Inventory changed to the current account storage.");render();
+   folderInput.value=getFolder()||"";notify("Viser lageret for kontoen du bruker nå.");render();
  });
  backup=readLocal();folderInput.value=getFolder()||"";render();
  return ()=>{disposed=true;passphrase=null;clearTimeout(timer);unsubscribe()};

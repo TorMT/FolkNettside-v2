@@ -3,7 +3,7 @@
 
   function backend(file) {
     const url = global.FolkBrewingEndpoint && global.FolkBrewingEndpoint('brewing', file);
-    if (!url) throw new Error('Brewing backend is not configured for V2');
+    if (!url) throw new Error('Bryggeserveren er ikke satt opp her');
     return url;
   }
 

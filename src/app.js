@@ -579,7 +579,7 @@ function matprisPage(){
   const form=app.querySelector("#matpris-search-form");
   if(form)form.querySelector('button[type="submit"]').disabled=true;
   const status=app.querySelector("#matpris-status");
-  if(status)status.textContent="Kontrollerer om en autorisert serverproxy er tilgjengelig…";
+  if(status)status.textContent="Kobler til prissøket …";
   fetch("./data/service-endpoints.json",{cache:"no-store"})
     .then(async response=>response.ok?response.json():null)
     .catch(()=>null)

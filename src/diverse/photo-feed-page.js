@@ -6,19 +6,17 @@ const SOURCE="https://drive.google.com/drive/folders/1lBkBhTHl7CkVoAaUgWn2RAtKZX
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 export function photoFeedPageHTML(){
-  return '<main class="diverse-page photo-page">'+
-    '<header class="diverse-hero photo-hero"><div><span class="project-kicker">Diverse / Galleri</span><h1>Bilder</h1>'+
-    '<p>Fotofeed med ett innlegg per Google Drive-mappe. Se fire bilder ved siden av hverandre, og bla videre når albumet har flere bilder.</p></div>'+
-    '<div class="legacy-diverse-actions"><button class="btn" type="button" data-photo-back>Til Diverse</button>'+
-    '<a class="btn" href="'+SOURCE+'" target="_blank" rel="noopener noreferrer">Åpne Bilder i Drive ↗</a></div></header>'+
-    '<section class="photo-shell" aria-label="Fotofeed"><div class="photo-toolbar">'+
-    '<label>Søk<input id="photo-search" type="search" autocomplete="off" placeholder="Søk i mapper og bildetitler …"></label>'+
-    '<label>Kategori<select id="photo-category"><option value="">Alle mapper</option></select></label>'+
+  return '<main class="section dv diverse-page photo-page" id="main" tabindex="-1">'+
+    '<p class="crumbs"><a href="#/diverse" data-photo-back>Diverse</a></p><h1>Bilder</h1>'+
+    '<p class="muted">Album fra turer, jakt og dykking. Trykk på et bilde for å se det stort.</p>'+
+    '<section class="photo-shell" aria-label="Bildealbum"><div class="photo-toolbar dv-fields">'+
+    '<label>Søk<input id="photo-search" type="search" autocomplete="off" placeholder="Album eller bildenavn"></label>'+
+    '<label>Album<select id="photo-category"><option value="">Alle album</option></select></label>'+
     '<label>Sortering<select id="photo-sort"><option value="new">Nyeste først</option><option value="alpha">Alfabetisk</option></select></label>'+
     '<button class="btn" type="button" data-photo-refresh>Oppdater</button></div>'+
-    '<p class="photo-info" id="photo-info" role="status" aria-live="polite">Leser album fra Google Drive …</p>'+
+    '<p class="photo-info" id="photo-info" role="status" aria-live="polite">Leser album …</p>'+
     '<div class="photo-feed" id="photo-feed"></div>'+
-    '<p class="photo-source">Kilde: <a href="'+SOURCE+'" target="_blank" rel="noopener noreferrer">FolkNettside / Bilder</a>. Kun offentlig tilgjengelige bilder kan vises. Nye offentlige bilder vises automatisk når live-synkronisering er aktivert.</p>'+
+    '<p class="dv-note dv-foot">Bildene hentes fra <a href="'+SOURCE+'" target="_blank" rel="noopener noreferrer">mappen Bilder i Google Drive</a>.</p>'+
     '</section><dialog class="photo-lightbox" id="photo-lightbox" aria-label="Bilde i fullskjerm">'+
     '<div id="photo-lightbox-body"></div></dialog></main>';
 }
@@ -37,7 +35,7 @@ export function mountPhotoFeed(root,{onBack=()=>{}}={}){
   function refreshCategory(){
     const prev=category.value;
     const categories=[...new Set(albums.map(a=>a.category))].sort((a,b)=>a.localeCompare(b,"nb"));
-    category.replaceChildren(new Option("Alle mapper",""),...categories.map(name=>new Option(name,name)));
+    category.replaceChildren(new Option("Alle album",""),...categories.map(name=>new Option(name,name)));
     category.value=categories.includes(prev)?prev:"";
   }
   function figure(photo){
@@ -49,9 +47,9 @@ export function mountPhotoFeed(root,{onBack=()=>{}}={}){
     const visible=album.photos.slice(window.start,window.end),many=window.pages>1;
     const folder="https://drive.google.com/drive/folders/"+encodeURIComponent(album.id);
     return '<article class="photo-post" data-photo-album="'+esc(album.id)+'" tabindex="0" aria-label="Album '+esc(album.title)+'">'+
-      '<div class="photo-post-head"><div class="photo-post-avatar" aria-hidden="true">▧</div>'+
-      '<div class="photo-post-heading"><h2>'+esc(album.title)+'</h2><span>'+album.photos.length+' '+(album.photos.length===1?'bilde':'bilder')+' · Google Drive</span></div>'+
-      '<a href="'+esc(folder)+'" target="_blank" rel="noopener noreferrer" class="photo-post-source">Drive ↗</a></div>'+
+      '<div class="photo-post-head">'+
+      '<div class="photo-post-heading"><h2>'+esc(album.title)+'</h2><span>'+album.photos.length+' '+(album.photos.length===1?'bilde':'bilder')+'</span></div>'+
+      '<a href="'+esc(folder)+'" target="_blank" rel="noopener noreferrer" class="photo-post-source">Åpne i Drive</a></div>'+
       '<div class="photo-stage"><div class="photo-strip" style="--photo-cols:'+visible.length+'" role="group" aria-label="Bilder '+(window.start+1)+' til '+window.end+'">'+
       visible.map((photo,offset)=>'<button type="button" class="photo-open" data-photo-open="'+(window.start+offset)+'" aria-label="Vis '+esc(photo.name)+' i fullskjerm">'+figure(photo)+'</button>').join('')+'</div>'+
       (many?'<button class="photo-arrow previous" type="button" data-photo-step="-1" aria-label="Forrige fire bilder" '+(window.page===0?'disabled':'')+'>‹</button>'+
@@ -59,16 +57,14 @@ export function mountPhotoFeed(root,{onBack=()=>{}}={}){
       '<span class="photo-counter" aria-live="polite">'+(window.start+1)+'–'+window.end+' / '+album.photos.length+'</span></div>'+
       '<div class="photo-post-footer"><div class="photo-dots" aria-label="Velg bilderekke">'+
       (many?Array.from({length:window.pages},(_,k)=>'<button class="photo-dot '+(k===window.page?'active':'')+'" type="button" data-photo-index="'+k+'" aria-label="Bilderekke '+(k+1)+' av '+window.pages+'" aria-current="'+(k===window.page)+'"></button>').join(''):'')+
-      '</div><strong>'+esc(album.title)+'</strong>'+
-      '<span class="photo-file-name">Trykk på et bilde for å se det i fullskjerm.</span>'+
-      '<a class="photo-original" href="'+esc(folder)+'" target="_blank" rel="noopener noreferrer">Åpne album i Drive ↗</a></div></article>';
+      '</div></div></article>';
   }
   function render(){
     if(disposed)return;
     const visible=filterPhotoAlbums(albums,{category:category.value,query:search.value,sort:sort.value});
     info.textContent=visible.length+' album · '+visible.reduce((n,a)=>n+a.photos.length,0)+' bilder';
     feed.innerHTML=visible.length?visible.map(albumHTML).join(''):
-      '<div class="photo-empty"><strong>Ingen bilder funnet</strong><p>Legg bilder i undermapper under Bilder på Google Drive, eller prøv et annet filter. Tomme mapper skjules.</p></div>';
+      '<div class="photo-empty"><strong>Ingen bilder funnet</strong><p>Prøv et annet søk eller album.</p></div>';
   }
   function findAlbum(id){return albums.find(a=>a.id===id);}
   function updateAlbumCard(album){
@@ -100,14 +96,14 @@ export function mountPhotoFeed(root,{onBack=()=>{}}={}){
       (index>0?'<button class="photo-modal-arrow left" type="button" data-photo-modal-step="-1" aria-label="Forrige bilde">‹</button>':'')+
       (index<album.photos.length-1?'<button class="photo-modal-arrow right" type="button" data-photo-modal-step="1" aria-label="Neste bilde">›</button>':'')+'</div>'+
       '<div class="photo-modal-footer"><span>'+esc(photo.name)+' · '+(index+1)+'/'+album.photos.length+'</span>'+
-      '<a href="'+esc(photo.original)+'" target="_blank" rel="noopener noreferrer">Original i Drive ↗</a></div>';
+      '<a href="'+esc(photo.original)+'" target="_blank" rel="noopener noreferrer">Original i Drive</a></div>';
     if(!dialog.open)dialog.showModal();
     modal.querySelector("[data-photo-close]")?.focus({preventScroll:true});
   }
   async function load(){
     loadController?.abort();
     const ctl=new AbortController();loadController=ctl;
-    info.textContent="Oppdaterer bildegalleriet …";
+    info.textContent="Henter bilder …";
     try{
       let endpoint=MANIFEST;
       try{
@@ -134,8 +130,8 @@ export function mountPhotoFeed(root,{onBack=()=>{}}={}){
       refreshCategory();render();
     }catch(error){
       if(disposed||ctl.signal.aborted)return;
-      info.textContent="Kunne ikke laste bildegalleriet: "+String(error.message||error);
-      feed.innerHTML='<div class="photo-empty"><strong>Galleriet er midlertidig utilgjengelig.</strong><p>Prøv Oppdater eller åpne mappen i Google Drive.</p></div>';
+      info.textContent="Kunne ikke laste bildene.";
+      feed.innerHTML='<div class="photo-empty"><strong>Bildene er ikke tilgjengelige akkurat nå.</strong><p>Trykk Oppdater, eller åpne mappen i Google Drive.</p></div>';
     }
   }
   page.querySelector("[data-photo-back]")?.addEventListener("click",onBack,{signal});

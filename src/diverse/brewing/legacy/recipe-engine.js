@@ -9,7 +9,7 @@
 
   function backend(file) {
     const url = global.FolkBrewingEndpoint && global.FolkBrewingEndpoint('brewing', file);
-    if (!url) throw new Error('Brewing backend is not configured for V2');
+    if (!url) throw new Error('Bryggeserveren er ikke satt opp her');
     return url;
   }
   function fetchJson(url) {
@@ -599,7 +599,7 @@
     });
 
     if (!activeFits.length) {
-      els.recipeSearchMeta.textContent = 'Viser oppskrifter fra den lokale basen, med eksterne stil- og bryggerireferanser i høyre kolonne.';
+      els.recipeSearchMeta.textContent = 'Viser oppskrifter fra den lokale basen, med eksterne stil- og bryggerireferanser under.';
       return;
     }
 
@@ -953,10 +953,10 @@
     if (meta.mashTemp != null || meta.fermentationTemp != null) {
       const processBits = [];
       if (meta.mashTemp != null) {
-        processBits.push('Mesk ' + meta.mashTemp + ' C' + (meta.mashDuration != null ? (' i ' + meta.mashDuration + ' min') : ''));
+        processBits.push('Mesk ' + meta.mashTemp + ' °C' + (meta.mashDuration != null ? (' i ' + meta.mashDuration + ' min') : ''));
       }
       if (meta.fermentationTemp != null) {
-        processBits.push('Gjæring rundt ' + meta.fermentationTemp + ' C');
+        processBits.push('Gjæring rundt ' + meta.fermentationTemp + ' °C');
       }
       bits.push(renderReferenceTextSection('Prosess', processBits.join(' · ')));
     }

@@ -12,7 +12,7 @@ export function studyCatalogPageHTML(kind){
   const kok=kind==="kok";
   if(!URLS[kind])throw new Error("Unknown catalog module");
   const title=kok?"Andre koksider":"LAOS";
-  const subtitle=kok?"Folk-sider ved NTNU med øvinger, notater og eksamener, rangert etter mengde fagstoff fra 0 til 10. Kjemisidene hentes fra perrur sin liste hver måned.":"Øvinger og obligatoriske ressurser samlet på ett sted.";
+  const subtitle=kok?"Folk-sider ved NTNU med øvinger, notater og eksamener, rangert fra 0 til 10 etter mengde fagstoff.":"Øvinger og obligatoriske ressurser samlet på ett sted.";
   const filterFields=kok?`
     <label>Studie<select id="catalog-study"><option value="all">Alle studier</option></select></label>
     <label>Spesialisering<select id="catalog-specialization"><option value="all">Alle spesialiseringer</option></select></label>
@@ -21,34 +21,31 @@ export function studyCatalogPageHTML(kind){
     <label>Nedlagte<select id="catalog-status-filter"><option value="all">Vis</option><option value="active">Skjul</option></select></label>
     <label>Sorter<select id="catalog-sort"><option value="rating">Mengde fagstoff</option><option value="name">Alfabetisk</option><option value="cohort">Årskull</option></select></label>`:
     `<label>Emne<select id="catalog-course"><option value="all">Alle emner</option></select></label>`;
-  return `<main class="diverse-page study-catalog-page" data-study-catalog="${kind}">
-    <header class="diverse-hero">
-      <div><h1>${title}</h1><p>${subtitle}</p></div>
-      <div class="legacy-diverse-actions">
-        ${btn("Til Diverse",'data-study-catalog-back')}
-        ${kok?`<a class="btn primary" href="${SUBMIT_URL}" target="_blank" rel="noopener noreferrer">Meld inn en side ↗</a>`:""}
-        ${URLS[kind].legacy?`<a class="btn" href="${URLS[kind].legacy}" target="_blank" rel="noopener noreferrer">Opprinnelig kilde ↗</a>`:""}
-      </div>
-    </header>
+  return `<main class="section dv diverse-page study-catalog-page" data-study-catalog="${kind}" id="main" tabindex="-1">
+    <p class="crumbs"><a href="#/diverse" data-study-catalog-back>Diverse</a></p>
+    <h1>${title}</h1>
+    <p class="muted">${subtitle}</p>
+    ${kok?`<div class="dv-row"><a class="btn primary" href="${SUBMIT_URL}" target="_blank" rel="noopener noreferrer">Meld inn en side</a>
+      <a class="dv-link" href="${URLS[kind].legacy}" target="_blank" rel="noopener noreferrer">Opprinnelig kilde</a></div>`:""}
     <section class="study-catalog-shell">
       <div class="study-catalog-toolbar">
         <label class="catalog-search">Søk<input id="catalog-search" type="search" placeholder="${kok?"Søk etter side eller studie …":"Søk etter øving eller emne …"}" autocomplete="off"></label>
         ${kok?`<details class="catalog-filters" id="catalog-filters"><summary>Filtre <span data-filter-count></span></summary><div>${filterFields}</div></details>`:filterFields}
       </div>
-      ${kok?`<div class="study-catalog-info">Registeret er ikke komplett, for NTNU har ingen offentlig oversikt over folk-sider. Sider som meldes inn, vises når de er godkjent. Har du ikke GitHub, eller vil du ha siden din fjernet? <a href="#/contact">Si fra her</a>.</div>`:""}
-      <details class="study-catalog-import-tools"><summary>Katalogverktøy (JSON)</summary>
-      <div class="study-catalog-toolbar study-catalog-import">
-        <div><strong>Importer lokalt utdrag</strong><small>Vis en alternativ JSON-katalog i denne nettleseren. Dette endrer ikke den publiserte listen.</small></div>
-        ${btn("Åpne JSON-uttrekk",'data-catalog-upload')}
-        ${btn("Gjenopprett publisert katalog",'data-catalog-reset')}
+      ${kok?`<p class="dv-note">NTNU har ingen offentlig oversikt over folk-sider, så listen er ikke komplett. Innmeldte sider vises når de er godkjent. Har du ikke GitHub, eller vil du fjerne siden din? <a href="#/contact">Si fra her</a>.</p>`:""}
+      <details class="study-catalog-import-tools"><summary>Vis en egen liste (JSON-fil)</summary>
+      <div class="study-catalog-import">
+        <p class="dv-note">Listen vises bare i denne nettleseren. Den publiserte listen endres ikke.</p>
+        ${btn("Åpne JSON-fil",'data-catalog-upload')}
+        ${btn("Vis publisert liste",'data-catalog-reset')}
         <input id="catalog-import-file" type="file" accept=".json,application/json" hidden>
       </div></details>
       <div class="study-catalog-result-head"><strong id="catalog-count">—</strong><span id="catalog-status"></span></div>
       <div class="study-catalog-results" id="catalog-results" aria-live="polite"></div>
-      <div class="study-catalog-info" id="catalog-provenance" role="status">Leser listen …</div>
-      ${!kok?`<details class="study-catalog-welcome" id="catalog-welcome" hidden><summary>Vis originalt LAOS-velkomstbilde</summary><img id="catalog-welcome-image" loading="lazy" alt="Originalt LAOS-velkomstbilde"></details>`:""}
+      <p class="dv-note" id="catalog-provenance" role="status">Leser listen …</p>
+      ${!kok?`<details class="study-catalog-welcome" id="catalog-welcome" hidden><summary>Velkomstbildet fra LAOS</summary><img id="catalog-welcome-image" loading="lazy" alt="Velkomstbildet fra LAOS"></details>`:""}
       ${!kok?`<section class="study-catalog-course-section"><h2>Øvingsfiler i Studier</h2>
-       <p class="muted">Viser øvings- og obligatoriske ressurser fra fagene på siden. Dette er ikke nødvendigvis den gamle LAOS-samlingen.</p>
+       <p class="dv-note">Øvinger og obligatoriske oppgaver fra fagene under Studier. Dette er ikke nødvendigvis den gamle LAOS-samlingen.</p>
        <div id="catalog-course-resources" class="study-catalog-results"></div></section>`:""}
     </section>
   </main>`;
@@ -74,7 +71,7 @@ function renderCards(entries,{kind,onNavigate,linkAudit=null}){
       (onNavigate&&item.route?`<button type="button" class="btn" data-catalog-route="${esc(item.route)}">Åpne</button>`:"");
     return `<article class="study-catalog-card"><div class="study-catalog-card-main">
       <h3>${esc(item.name)}</h3>${item.description?`<p class="study-catalog-description">${esc(item.description)}</p>`:""}${note?`<p class="study-catalog-link-caveat">${esc(note)}</p>`:""}<div class="study-catalog-chips">${metadata.filter(Boolean).map(value=>`<span>${esc(value)}</span>`).join("")}</div>
-      ${item.source?`<small>Kilde: ${esc(item.source)}</small>`:""}</div>
+      ${item.source&&!/^https?:/.test(item.source)?`<small>Kilde: ${esc(item.source)}</small>`:""}</div>
       <div class="study-catalog-card-actions">${link}</div></article>`;
   }).join("");
 }
@@ -115,15 +112,15 @@ export async function mountStudyCatalog(root,{kind,semesters=[],onBack=()=>{},on
       if(current.welcomeImage&&image&&image.getAttribute("src")!==current.welcomeImage)image.setAttribute("src",current.welcomeImage);
     }
     provenance.textContent=(!current.items.length?
-      "Ingen katalogoppføringer tilgjengelig. Sjekk kildefilen og prøv på nytt.":
+      "Ingen oppføringer er tilgjengelige akkurat nå.":
       kok&&current.verified&&!localPreview?"Satt sammen av den opprinnelige listen"+
         (current.perrurChanged?", perrur sin liste (sist endret "+current.perrurChanged+")":"")+
         (current.registerChecked?" og eget register (kartlagt "+current.registerChecked+")":"")+".":
-      current.verified&&!localPreview?"Katalog fra verifisert kilde: "+(current.source||"publisert uttrekk"):
-        "Dette er et ikke-verifisert lokalt eller foreløpig uttrekk. Kontroller lenkene før du bruker dem.")+
+      current.verified&&!localPreview?(kok?"Kilde: "+(current.source||"publisert liste"):"Filene er kopiert fra den gamle LAOS-siden."):
+        "Listen er ikke kontrollert. Sjekk lenkene før du bruker dem.")+
       (kok&&!localPreview&&linkAudit?" "+studyLinkAuditSummary(linkAudit):"");
-    list.innerHTML=items.length?renderCards(items,{kind,onNavigate,linkAudit:kok&&!localPreview?linkAudit:null}):`<div class="study-catalog-empty"><strong>${current.items.length?"Ingen treff.":"Katalogen er tom eller ikke tilgjengelig."}</strong>
-      <p>${current.items.length?"Endre søk eller filtre.":"Sjekk datakilden eller prøv igjen senere."}</p></div>`;
+    list.innerHTML=items.length?renderCards(items,{kind,onNavigate,linkAudit:kok&&!localPreview?linkAudit:null}):`<div class="study-catalog-empty"><strong>${current.items.length?"Ingen treff.":"Listen er tom eller ikke tilgjengelig."}</strong>
+      <p>${current.items.length?"Endre søk eller filtre.":"Prøv igjen senere."}</p></div>`;
     if(kok){
       options(root.querySelector("#catalog-study"),distinctValues(current.items,"study"),"Alle studier",studyLabel);
       options(root.querySelector("#catalog-specialization"),distinctValues(current.items.filter(item=>filters.study==="all"||item.study===filters.study),"specialization"),"Alle spesialiseringer");
@@ -150,7 +147,7 @@ export async function mountStudyCatalog(root,{kind,semesters=[],onBack=()=>{},on
   root.querySelector("[data-study-catalog-back]")?.addEventListener("click",onBack,{signal:ac.signal});
   root.querySelector("[data-catalog-upload]")?.addEventListener("click",()=>fileInput.click(),{signal:ac.signal});
   root.querySelector("[data-catalog-reset]")?.addEventListener("click",()=>{
-    if(published){current=published;localPreview=false;status.textContent="Publisert katalog gjenopprettet.";refresh();}
+    if(published){current=published;localPreview=false;status.textContent="Viser publisert liste igjen.";refresh();}
   },{signal:ac.signal});
   root.addEventListener("click",event=>{
     const button=event.target.closest("[data-catalog-route]");
@@ -159,10 +156,10 @@ export async function mountStudyCatalog(root,{kind,semesters=[],onBack=()=>{},on
   fileInput.addEventListener("change",async()=>{
     const file=fileInput.files?.[0];if(!file)return;
     try{
-      if(file.size>1024*1024)throw new Error("Maks 1 MB per katalog.");
+      if(file.size>1024*1024)throw new Error("Filen kan være maks 1 MB.");
       current=validateDiverseCatalog(JSON.parse(await file.text()),kind);
       localPreview=true;
-      status.textContent="Lokalt importert "+current.items.length+" oppføringer, ingen endringer er publisert.";
+      status.textContent="Viser "+current.items.length+" oppføringer fra filen din. Ingenting er publisert.";
       refresh();
     }catch(error){status.textContent="Importfeil: "+String(error?.message||error);}
     fileInput.value="";
@@ -198,7 +195,7 @@ export async function mountStudyCatalog(root,{kind,semesters=[],onBack=()=>{},on
       }
     }
   }catch(error){
-    if(!disposed){status.textContent="Kunne ikke lese katalogfilen: "+String(error.message||error);refresh();}
+    if(!disposed){status.textContent="Kunne ikke lese listen. Prøv å laste siden på nytt.";refresh();}
   }
   return {cleanup(){disposed=true;ac.abort();}};
 }
