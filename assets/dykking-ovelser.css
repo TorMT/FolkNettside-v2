@@ -78,3 +78,5 @@
   .dy-ov-sheet .dy-ov-print-only{display:block}
   .dy-ov-sheet .dy-ov-print-foot{font-size:8pt;margin-top:4px}
 }
+/* On phones a session fills the width, so the line between the numbers would cross it. */
+@media(max-width:760px){.dy-ov-list::before{display:none}}
