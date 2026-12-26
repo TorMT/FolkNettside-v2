@@ -4,11 +4,11 @@ import {
 } from "./theme-studio-core.js";
 
 const ROLE_LABELS={
-  primary:"Primary",
-  navbar1:"Navbar start",
-  navbar2:"Navbar end",
-  sidebar:"Sidebar",
-  background:"Background"
+  primary:"Hovedfarge",
+  navbar1:"Toppmeny, fra",
+  navbar2:"Toppmeny, til",
+  sidebar:"Sidemeny",
+  background:"Bakgrunn"
 };
 
 function esc(value){
@@ -21,7 +21,7 @@ function roleControls(theme,palette){
     return '<div class="theme-role-row">'+
       '<label><span>'+ROLE_LABELS[role]+'</span><input type="color" data-theme-role="'+role+'" value="'+selected+'"></label>'+
       (palette.length?'<div class="theme-palette-mini">'+palette.map(color=>
-        '<button type="button" data-theme-assign="'+role+'" data-theme-color="'+color+'" style="background:'+color+'" class="'+(color===selected?"selected":"")+'" aria-label="Assign '+color+' to '+ROLE_LABELS[role]+'" title="'+color+'"></button>'
+        '<button type="button" data-theme-assign="'+role+'" data-theme-color="'+color+'" style="background:'+color+'" class="'+(color===selected?"selected":"")+'" aria-label="Bruk '+color+' som '+ROLE_LABELS[role].toLowerCase()+'" title="'+color+'"></button>'
       ).join("")+'</div>':"")+
     '</div>';
   }).join("");
@@ -31,31 +31,31 @@ function preview(theme){
   const report=themeContrastReport(theme);
   const c=report.colors;
   const issueText=report.adjustments.length
-    ? '<p class="theme-contrast-note"><strong>Auto-adjusted for readability:</strong> '+
+    ? '<p class="theme-contrast-note"><strong>Justert for lesbarhet:</strong> '+
       report.adjustments.map(esc).join(" ") +
-      ' Original source palette is preserved for editing/JSON; preview and generated CSS use the safe display colors.</p>'
-    : '<p class="theme-contrast-note">All sampled preview text uses a calculated readable foreground.</p>';
+      ' Fargene du valgte beholdes i feltene og i JSON; forhåndsvisningen og CSS-en bruker de justerte.</p>'
+    : '<p class="theme-contrast-note">All tekst i forhåndsvisningen har en lesbar farge.</p>';
   return '<div class="theme-live-preview" aria-hidden="true">'+
     '<div class="theme-preview-navbar" style="color:'+c.navbarText+
       ';background:linear-gradient(135deg,'+c.navbar1+','+c.navbar2+')">'+
-      '<strong>FolkNettside</strong><span>Projects · Engineering · Courses</span>'+
+      '<strong>FolkNettside</strong><span>Prosjekter · Verktøy · Studier</span>'+
     '</div>'+
     '<div class="theme-preview-body">'+
-      '<aside style="background:'+c.sidebar+';color:'+c.sidebarText+'"><strong>Sidebar</strong><span>Overview</span><span>Resources</span><span>Tools</span></aside>'+
+      '<aside style="background:'+c.sidebar+';color:'+c.sidebarText+'"><strong>Sidemeny</strong><span>Oversikt</span><span>Filer</span><span>Verktøy</span></aside>'+
       '<div class="theme-preview-main" style="background:'+theme.colors.background+';color:'+c.mainText+'">'+
-        '<h2 style="color:'+c.heading+'">Theme preview</h2>'+
-        '<div class="theme-preview-card" style="border-left-color:'+theme.colors.primary+'"><strong>Engineering card</strong><p>Preview of the generated theme palette.</p>'+
+        '<h2 style="color:'+c.heading+'">Forhåndsvisning</h2>'+
+        '<div class="theme-preview-card" style="border-left-color:'+theme.colors.primary+'"><strong>Et kort</strong><p>Slik ser fargene ut sammen.</p>'+
           '<span class="theme-preview-action" style="background:'+theme.colors.primary+
-            ';color:'+c.actionText+'">Action</span></div>'+
+            ';color:'+c.actionText+'">Knapp</span></div>'+
       '</div>'+
     '</div>'+
   '</div>'+
-  '<section class="theme-contrast-audit" aria-label="Preview text contrast audit">'+
-    '<h2>Text contrast audit</h2>'+
-    '<p>Computed WCAG contrast ratios for the preview. Each sampled text pair must reach 4.5:1.</p>'+
+  '<section class="theme-contrast-audit" aria-label="Kontrast i forhåndsvisningen">'+
+    '<h2>Kontrast på tekst</h2>'+
+    '<p>Beregnet etter WCAG. Hvert par av tekst og bakgrunn skal ha minst 4.5:1.</p>'+
     '<div class="theme-contrast-checks">'+report.checks.map(item=>
       '<div class="theme-contrast-check"><span>'+esc(item.label)+'</span><strong>'+
-      item.ratio.toFixed(2)+':1 '+(item.ratio>=4.5?'PASS':'CHECK')+'</strong></div>'
+      item.ratio.toFixed(2)+':1 '+(item.ratio>=4.5?'OK':'FOR LAV')+'</strong></div>'
     ).join("")+'</div>'+issueText+
   '</section>';
 }
@@ -65,37 +65,37 @@ export function themeStudioHTML(state={}){
   const theme=normalizeTheme({name:state.name||"custom-theme",colors:state.colors||{}});
   const palette=state.palette||[];
 
-  return '<main class="tool-page theme-studio-page">'+
-    '<div class="crumbs">Settings / Developer / Theme Studio</div>'+
-    '<header class="tool-header"><div><span class="project-kicker">Appearance</span><h1>Theme Studio</h1>'+
-      '<p>Pick colors or take them from an image, and export the theme.</p>'+
-    '</div></header>'+
+  return '<main class="section theme-studio-page">'+
+    '<p class="crumbs"><a href="#/settings">Innstillinger</a></p>'+
+    '<h1>Temaverksted</h1>'+
+    '<p class="muted">Velg farger, eller hent dem fra et bilde, og eksporter temaet.</p>'+
     '<div class="theme-mode-tabs">'+
-      '<button type="button" data-theme-mode="manual" aria-pressed="'+(mode==="manual"? "true":"false")+'" class="'+(mode==="manual"?"active":"")+'">Manual theme</button>'+
-      '<button type="button" data-theme-mode="image" aria-pressed="'+(mode==="image"?"true":"false")+'" class="'+(mode==="image"?"active":"")+'">Image → theme</button>'+
+      '<button type="button" data-theme-mode="manual" aria-pressed="'+(mode==="manual"? "true":"false")+'" class="'+(mode==="manual"?"active":"")+'">Velg farger</button>'+
+      '<button type="button" data-theme-mode="image" aria-pressed="'+(mode==="image"?"true":"false")+'" class="'+(mode==="image"?"active":"")+'">Fra bilde</button>'+
     '</div>'+
     '<section class="theme-studio-layout">'+
       '<aside class="tool-inputs theme-studio-controls">'+
-        '<label class="field"><span>Theme name</span><input id="theme-studio-name" value="'+esc(theme.name)+'"></label>'+
-        (mode==="image"?'<div class="theme-upload" id="theme-upload" tabindex="0">'+
-          '<strong>Drop an image here</strong><span>or click to choose JPG/PNG/WebP</span>'+
+        '<label class="field"><span>Navn på temaet</span><input id="theme-studio-name" value="'+esc(theme.name)+'"></label>'+
+        (mode==="image"?'<div class="theme-upload" id="theme-upload" role="button" tabindex="0">'+
+          '<strong>Slipp et bilde her</strong><span>eller trykk for å velge JPG, PNG eller WebP</span>'+
           '<input id="theme-image-input" type="file" accept="image/*" hidden>'+
-        '</div><button class="btn" id="theme-sample-image">Load sample image</button>'+
-        (state.imageSrc?'<img class="theme-image-preview" src="'+esc(state.imageSrc)+'" alt="Theme source preview">':"")+
+        '</div><button class="btn" id="theme-sample-image">Bruk et eksempelbilde</button>'+
+        (state.imageSrc?'<img class="theme-image-preview" src="'+esc(state.imageSrc)+'" alt="Bildet fargene hentes fra">':"")+
         '<div class="theme-palette-grid">'+palette.map(color=>'<button type="button" data-theme-color-only="'+color+'" style="background:'+color+'" title="'+color+'"><span>'+color+'</span></button>').join("")+'</div>'+
-        '<button class="btn" id="theme-auto-assign" '+(palette.length?"":"disabled")+'>Auto-assign palette</button>':"")+
+        '<button class="btn" id="theme-auto-assign" '+(palette.length?"":"disabled")+'>Fordel fargene automatisk</button>':"")+
         '<div id="theme-role-controls">'+roleControls(theme,palette)+'</div>'+
         '<div class="crystal-toggle-grid">'+
-          '<button class="btn" id="theme-reset">Reset</button>'+
-          '<button class="btn primary" id="theme-copy-css">Copy CSS</button>'+
-          '<button class="btn" id="theme-copy-js">Copy JS</button>'+
-          '<button class="btn" id="theme-download-json">Download JSON</button>'+
+          '<button class="btn" id="theme-reset">Nullstill</button>'+
+          '<button class="btn primary" id="theme-copy-css">Kopier CSS</button>'+
+          '<button class="btn" id="theme-copy-js">Kopier JS</button>'+
+          '<button class="btn" id="theme-download-json">Last ned JSON</button>'+
         '</div>'+
+      '<p class="theme-copy-status" id="theme-copy-status" role="status"></p>'+
       '</aside>'+
       '<section class="theme-studio-main">'+preview(theme)+
         '<div class="theme-output-grid">'+
-          '<section><div class="title-row"><strong>CSS</strong><button class="tool-action" id="theme-copy-css-2">Copy</button></div><pre id="theme-css-output"></pre></section>'+
-          '<section><div class="title-row"><strong>Registry JS</strong><button class="tool-action" id="theme-copy-js-2">Copy</button></div><pre id="theme-js-output"></pre></section>'+
+          '<section><div class="title-row"><strong>CSS</strong><button class="tool-action" id="theme-copy-css-2">Kopier</button></div><pre id="theme-css-output"></pre></section>'+
+          '<section><div class="title-row"><strong>JavaScript</strong><button class="tool-action" id="theme-copy-js-2">Kopier</button></div><pre id="theme-js-output"></pre></section>'+
         '</div>'+
       '</section>'+
     '</section>'+
@@ -122,13 +122,13 @@ function pixelsFromImage(img){
 }
 
 export async function imageFileToPalette(file){
-  if(!file?.type?.startsWith("image/"))throw new Error("Choose an image file");
+  if(!file?.type?.startsWith("image/"))throw new Error("Velg en bildefil.");
   const url=URL.createObjectURL(file);
   try{
     const img=new Image();
     await new Promise((resolve,reject)=>{
       img.onload=resolve;
-      img.onerror=()=>reject(new Error("Could not decode image"));
+      img.onerror=()=>reject(new Error("Kunne ikke lese bildet."));
       img.src=url;
     });
     const palette=kMeansPalette(pixelsFromImage(img),5);
@@ -207,7 +207,13 @@ export function bindThemeStudio(root,state,onState){
   const copy=async(kind)=>{
     const output=syncOutputs();
     const text=kind==="css"?output.css:output.js;
-    await navigator.clipboard.writeText(text);
+    const status=root.querySelector("#theme-copy-status");
+    try{
+      await navigator.clipboard.writeText(text);
+      if(status)status.textContent=(kind==="css"?"CSS":"JavaScript")+" er kopiert.";
+    }catch{
+      if(status)status.textContent="Kunne ikke kopiere. Merk teksten og kopier den selv.";
+    }
   };
   root.querySelector("#theme-copy-css")?.addEventListener("click",()=>copy("css"));
   root.querySelector("#theme-copy-css-2")?.addEventListener("click",()=>copy("css"));
@@ -251,7 +257,7 @@ export function bindThemeStudio(root,state,onState){
     });
     const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
     if(!blob){
-      upload?.setAttribute("data-error","Could not create sample image");
+      upload?.setAttribute("data-error","Kunne ikke lage eksempelbildet.");
       return;
     }
     await useFile(new File([blob],"theme-sample.png",{type:"image/png"}));

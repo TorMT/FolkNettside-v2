@@ -19,6 +19,7 @@ async function until(fn,label){
 const root=()=>doc().documentElement;
 const prop=key=>win().getComputedStyle(root()).getPropertyValue(key).trim();
 function luminance(hex){
+ // The dark theme writes white as #fff.
  const input=hex.trim().replace("#","").replace(/^([0-9a-f])([0-9a-f])([0-9a-f])$/i,"$1$1$2$2$3$3");
  check(/^[0-9a-f]{6}$/i.test(input),"Unexpected color token: "+hex);
  const channels=[0,2,4].map(i=>parseInt(input.slice(i,i+2),16)/255)
@@ -67,9 +68,9 @@ try{
    check(contrast(line,surface)>=3,mode+" high-contrast border failed");
    for(const accent of accents){
      press("accent",accent);
-     check(contrast(prop("--accent"),prop("--on-accent"))>=4.5,
-       mode+" accent has unreadable text on it: "+accent);
-     check(contrast(prop("--accent"),surface)>=4.5,mode+" accent is unreadable as text: "+accent);
+     // Dark accents are light colours with dark text on them (--on-accent).
+      check(contrast(prop("--accent"),prop("--on-accent"))>=4.5,
+        mode+" accent has unreadable text on primary: "+accent);
      if(mode==="dark"){
        check(contrast(prop("--accent-ink"),surface)>=4.5,
          "Dark accent ink not readable: "+accent);

@@ -1,14 +1,48 @@
-.cv-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);align-items:start;gap:22px}
-.cv-layout>.panel-card{min-width:0}
-.cv-main>h2:not(:first-child),.cv-side>h2:not(:first-child){margin-top:26px}
-.cv-entries{display:grid;gap:14px}
-.cv-entry{padding:12px 0;border-bottom:1px solid var(--line)}
-.cv-entry:last-child{border-bottom:0}
-.cv-entry-head{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between}
-.cv-entry-head h3{margin:0;font-size:1.03rem}
-.cv-entry-head .muted{font-size:.82rem}
-.cv-entry p{margin:6px 0}
-.cv-entry-org{font-weight:600;color:var(--ink-2)}
-.cv-side .tags{display:flex;flex-wrap:wrap;gap:7px}
-.cv-side a{overflow-wrap:anywhere}
-@media(max-width:780px){.cv-layout{grid-template-columns:minmax(0,1fr)}}
+.cv-header{padding-bottom:12px;border-bottom:1px solid var(--line-strong)}
+main.section .cv-header h1{margin:0 0 8px}
+.cv-tagline{margin:0;font-size:18px;color:var(--ink-2)}
+.cv-contact{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;margin-top:8px;font-style:normal;color:var(--ink-2);overflow-wrap:anywhere}
+.cv-contact>a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-underline-offset:4px}
+.cv-print-url{display:none}
+.cv-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.cv-profile{margin:30px 0 0 212px;max-width:66ch;font-size:19px;line-height:1.55}
+.cv-section{margin-top:44px}
+.cv-section h2{margin:0;padding-bottom:10px;border-bottom:1px solid var(--line-strong);font-size:26px;font-weight:400;letter-spacing:-.02em}
+.cv-entry{display:grid;grid-template-columns:180px minmax(0,1fr);gap:0 32px;padding:18px 0;border-bottom:1px solid var(--line)}
+.cv-entry:last-child{border-bottom:0;padding-bottom:0}
+.cv-date{margin:1px 0 0;color:var(--ink-3);font-size:15px;font-variant-numeric:tabular-nums}
+.cv-entry h3{margin:0;font-size:18px}
+.cv-entry div>p{margin:6px 0 0;max-width:66ch;line-height:1.55;color:var(--ink-2)}
+.cv-entry div>.cv-entry-org{margin-top:2px;color:var(--ink);font-weight:600}
+.cv-link{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.cv-skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 32px;margin:8px 0 0 212px;padding:0;list-style:none}
+.cv-skills li{padding:10px 0;border-bottom:1px solid var(--line)}
+@media screen and (max-width:760px){
+  .cv-profile,.cv-skills{margin-left:0}
+  .cv-entry{grid-template-columns:minmax(0,1fr);gap:6px}
+}
+@media print{
+  @page{margin:11mm 13mm}
+  /* White paper and black text, whatever theme the screen uses. */
+  :root:has(main.cv-page){color-scheme:light!important;--ink:#000!important;--ink-2:#222!important;--ink-3:#444!important;--line:#ccc!important;--line-strong:#666!important;--accent:#000!important;--surface:#fff!important;--ground-workspace:#fff!important;--ground-study:#fff!important;--ground-portfolio:#fff!important}
+  html:has(main.cv-page),body:has(main.cv-page),body:has(main.cv-page) #app{background:#fff!important;color:#000!important;min-width:0}
+  body:has(main.cv-page) :is(header.topbar,.topbar,.skip-link,.analytics-consent-notice,.cv-actions,.mobile-nav,footer){display:none!important}
+  main.section.cv-page{max-width:none;margin:0;padding:0;font-size:10pt}
+  .cv-page p{line-height:1.4!important}
+  main.section.cv-page h1{font-size:28pt;color:#000}
+  .cv-page a{color:#000;text-decoration:none;min-height:0!important}
+  .cv-contact{gap:0 14pt;margin-top:4pt}
+  .cv-print-url{display:inline}
+  .cv-tagline{font-size:12pt}
+  .cv-header{padding-bottom:8pt}
+  .cv-profile{margin:10pt 0 0 34mm;font-size:11pt}
+  .cv-section{margin-top:9pt}
+  .cv-section h2{font-size:14pt;padding-bottom:3pt;break-after:avoid}
+  .cv-entry{grid-template-columns:30mm minmax(0,1fr);gap:0 4mm;padding:4.5pt 0;break-inside:avoid}
+  .cv-date{font-size:9.5pt}
+  .cv-entry h3{font-size:11.5pt}
+  .cv-entry div>p{margin-top:2pt}
+  .cv-link{display:none}
+  .cv-skills{margin:4pt 0 0 34mm;grid-template-columns:repeat(3,1fr);gap:0 4mm}
+  .cv-skills li{padding:2pt 0;border:0}
+}

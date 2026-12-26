@@ -73,6 +73,7 @@ import {configuredMatprisEndpoint} from "./diverse/matpris-api.js";
 import {connectGoogleSession,disconnectGoogleSession,getGoogleSessionSnapshot,initGoogleSession,loadGoogleSessionConfig} from "./platform/google-session.js";
 import {initializeFolkAccount,getFolkAccountSnapshot,folkSignIn,folkSignOut,getFolkLinkedProviders,consumeFolkAuthCallback} from "./platform/folkside-auth.js";
 import {bindFolkAccountPanel} from "./settings/folk-account-panel.js";
+import {accountMessage} from "./settings/messages.js";
 import {probeFolkCoreBackend} from "./platform/folkside-cloud.js";
 import {createFolkAppearanceBackup} from "./platform/folkside-preferences.js";
 import {PROFF_NAV,detectProff,proffAllows,proffCV,proffProjects,renderProffShell,watchProff} from "./shell/proff.js";
@@ -1179,7 +1180,7 @@ function settingsPage(){
       if(folkAuthForm.isConnected){
         const password=folkAuthForm.querySelector('[name="folk-password"]');
         if(password)password.value="";
-        if(feedback)feedback.textContent=String(error?.message||"Sign-in failed.");
+        if(feedback)feedback.textContent=accountMessage(error?.message||"Sign-in failed.");
         buttons.forEach(button=>button.disabled=false);
       }
     }finally{folkLoginPending=false}
@@ -1201,7 +1202,7 @@ function settingsPage(){
     const feedback=app.querySelector("[data-folk-backup-status]");
     if(!feedback)return;
     button.disabled=true;
-    feedback.textContent="Checking private cloud backup…";
+    feedback.textContent="Sjekker kopien i skyen …";
     try{
       const response=await fetch("./data/folkside-auth.json",{cache:"no-store"});
       if(!response.ok)throw Error("FolkNet cloud is not configured");
@@ -1209,25 +1210,25 @@ function settingsPage(){
       const existing=await backup.read();
       if(action==="restore"){
         if(!existing){
-          feedback.textContent="No saved cloud appearance backup was found.";
+          feedback.textContent="Fant ingen lagret kopi av utseendet i skyen.";
           return;
         }
-        if(!window.confirm("Replace this browser's Appearance settings with the cloud backup?"))
-          {feedback.textContent="Restore cancelled.";return}
+        if(!window.confirm("Erstatte utseendet i denne nettleseren med kopien fra skyen?"))
+          {feedback.textContent="Hentingen ble avbrutt.";return}
         for(const [key,value] of Object.entries(existing.settings))setSetting(key,value);
         settingsPage();
         const restored=app.querySelector("[data-folk-backup-status]");
-        if(restored)restored.textContent="Appearance restored from private cloud.";
+        if(restored)restored.textContent="Utseendet er hentet fra skyen.";
         return;
       }
       if(existing&&!window.confirm(
-        "Replace the existing private cloud Appearance backup with this browser's current settings?"))
-        {feedback.textContent="Backup cancelled.";return}
+        "Erstatte kopien i skyen med utseendet i denne nettleseren?"))
+        {feedback.textContent="Lagringen ble avbrutt.";return}
       const result=await backup.save(getSettings(),{
         expectedRevision:existing?.revision??null
       });
-      feedback.textContent="Saved Appearance to private cloud (revision "+result.revision+").";
-    }catch(error){feedback.textContent=String(error?.message||"Cloud backup failed")}
+      feedback.textContent="Utseendet er lagret i skyen (versjon "+result.revision+").";
+    }catch(error){feedback.textContent=accountMessage(error?.message||"Lagringen i skyen mislyktes.")}
     finally{if(button.isConnected)button.disabled=false}
   }
   for(const [selector,action] of [
@@ -1240,13 +1241,13 @@ function settingsPage(){
     const button=event.currentTarget;
     const feedback=app.querySelector("[data-folk-probe-result]");
     button.disabled=true;
-    if(feedback)feedback.textContent="Checking your Supabase account and private backend…";
+    if(feedback)feedback.textContent="Tester kontoen og den private lagringen …";
     try{
       const result=await probeFolkCoreBackend();
-      if(feedback)feedback.textContent="Verified: Supabase backend identity matches this account. Private bucket is configured; actual upload/download is not yet tested. "+
-        (result.autodeskConnected?"Autodesk connected.":"Autodesk authorization is not connected yet.");
+      if(feedback)feedback.textContent="Tjeneren kjenner igjen kontoen, og den private lagringen er satt opp. Opplasting og nedlasting er ikke testet. "+
+        (result.autodeskConnected?"Autodesk er koblet til.":"Autodesk er ikke koblet til.");
     }catch(error){
-      if(feedback)feedback.textContent=String(error?.message||"Backend verification failed");
+      if(feedback)feedback.textContent=accountMessage(error?.message||"Testen mislyktes.");
     }finally{if(button.isConnected)button.disabled=false}
   });
 
@@ -1254,16 +1255,16 @@ function settingsPage(){
     const button=event.currentTarget;
     const feedback=app.querySelector("[data-folk-identities-result]");
     button.disabled=true;
-    if(feedback)feedback.textContent="Checking linked providers in FolkNet…";
+    if(feedback)feedback.textContent="Henter innloggingsmetoder …";
     try{
       const linked=await getFolkLinkedProviders();
       if(feedback)feedback.textContent=!linked.available?
-        "Provider details are not available from this account session.":
+        "Denne innloggingen har ingen opplysninger om metoder.":
         linked.googleLinked?
-        "Google is linked as a FolkNet sign-in method. Google Drive storage is a separate permission.":
-        "No Google sign-in identity is currently linked to this FolkNet account. Google Drive sign-in does not automatically link it.";
+        "Google kan brukes til å logge inn på FolkNet. Tilgang til Google Drive gis for seg.":
+        "Google er ikke koblet til denne FolkNet-kontoen. Innlogging i Google Drive kobler dem ikke sammen.";
     }catch(error){
-      if(feedback)feedback.textContent=String(error?.message||"Could not verify account providers.");
+      if(feedback)feedback.textContent=accountMessage(error?.message||"Kunne ikke hente innloggingsmetodene.");
     }finally{if(button.isConnected)button.disabled=false}
   });
 
@@ -1276,7 +1277,7 @@ function settingsPage(){
       const output=app.querySelector('[data-spacemouse-output="'+key+'"]');
       if(output)output.textContent=String(value);
       const feedback=app.querySelector("[data-spacemouse-feedback]");
-      if(feedback)feedback.textContent="SpaceMouse preferences saved locally. Connected 3D views use these values immediately.";
+      if(feedback)feedback.textContent="Lagret i nettleseren. 3D-visningene bruker de nye verdiene med en gang.";
     };
     input.addEventListener(input.type==="range"?"input":"change",update);
   });
@@ -1294,11 +1295,11 @@ function settingsPage(){
         button.setAttribute("aria-pressed",String(button.dataset.analyticsChoice===choice));
       }
       const state=app.querySelector("[data-analytics-status]");
-      if(state)state.textContent=!analyticsConfigured()?"Not configured":
-        choice==="granted"?"Full GA4 measurement (analytics cookies permitted)":
-        choice==="limited"?"Limited Google measurement (analytics cookies denied)":
-        choice==="denied"?"No statistics (manual page views off)":
-        "No analytics connection until you choose";
+      if(state)state.textContent=!analyticsConfigured()?"Ikke satt opp":
+        choice==="granted"?"Nå: full statistikk med informasjonskapsler":
+        choice==="limited"?"Nå: begrenset statistikk uten informasjonskapsler":
+        choice==="denied"?"Nå: ingen statistikk":
+        "Ingen kontakt med Google før du velger";
     };
     label();
     for(const button of analyticsButtons){
@@ -1313,7 +1314,7 @@ function settingsPage(){
     try{
       const backup=createStudyProgressBackup();
       if(!backup.records.length){
-        if(feedback)feedback.textContent="No local study progress to export.";
+        if(feedback)feedback.textContent="Du har ingen lagret fremdrift å laste ned.";
         return;
       }
       const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
@@ -1323,10 +1324,10 @@ function settingsPage(){
       link.download="folk-v2-study-progress.json";
       link.click();
       setTimeout(()=>URL.revokeObjectURL(href),1000);
-      if(feedback)feedback.textContent="Downloaded "+backup.records.length+
-        " progress records. Keep the unencrypted file private.";
+      if(feedback)feedback.textContent="Lastet ned "+backup.records.length+
+        " oppføringer. Filen er ukryptert, så ta godt vare på den.";
     }catch(error){
-      if(feedback)feedback.textContent="Backup failed: "+String(error?.message||error);
+      if(feedback)feedback.textContent="Kunne ikke lage kopien: "+accountMessage(error?.message||error);
     }
   });
   app.querySelector("#settings-choose-study-import")?.addEventListener("click",()=>{
@@ -1341,13 +1342,13 @@ function settingsPage(){
     try{
       if(file.size>2_500_000)throw Error("Backup exceeds 2.5 MB file limit.");
       const backup=JSON.parse(await file.text());
-      if(!window.confirm("Import this local quiz/video progress backup? Newer dated records will be merged. Other local data will not be removed."))return;
+      if(!window.confirm("Hente inn denne kopien av quiz- og videofremdriften? Nyere oppføringer slås sammen. Andre lokale data fjernes ikke."))return;
       const result=importStudyProgressBackup(backup);
-      if(feedback)feedback.textContent="Restored "+result.imported+
-        " records; preserved "+result.skipped+
-        " local conflicts; "+result.unchanged+" unchanged. Refresh an open quiz/video viewer to see restored progress.";
+      if(feedback)feedback.textContent="Hentet inn "+result.imported+
+        " oppføringer. Beholdt "+result.skipped+
+        " lokale ved konflikt, "+result.unchanged+" var like fra før. Last en åpen quiz eller video på nytt for å se fremdriften.";
     }catch(error){
-      if(feedback)feedback.textContent="Import failed: "+String(error?.message||error);
+      if(feedback)feedback.textContent="Importen mislyktes: "+accountMessage(String(error?.message||error).replace(/^Study progress import failed: /,""));
     }finally{
       input.value="";
       if(input.isConnected)input.disabled=false;
@@ -1358,16 +1359,16 @@ function settingsPage(){
     // Local quiz and video progress cannot be recovered after this operation
     // unless the visitor has exported a backup. Never clear on an accidental tap.
     if(!window.confirm(
-      "Delete all quiz attempts, question selections and video resume progress saved in this browser? This cannot be undone. Export a study progress backup first if you want to keep it."
+      "Slette alle quizforsøk, spørsmålsvalg og videoposisjoner som er lagret i denne nettleseren? Dette kan ikke angres. Last ned en sikkerhetskopi først hvis du vil beholde dem."
     )){
-      if(feedback)feedback.textContent="Clear cancelled. Your study progress was not deleted.";
+      if(feedback)feedback.textContent="Slettingen ble avbrutt. Ingenting er slettet.";
       return;
     }
     const removed=clearLocalStudyProgress();
-    if(feedback)feedback.textContent=removed?`Cleared ${removed} local progress record${removed===1?"":"s"}.`:"No local study progress was stored.";
+    if(feedback)feedback.textContent=removed?`Slettet ${removed} ${removed===1?"oppføring":"oppføringer"}.`:"Det var ingen lagret fremdrift.";
     const button=event.currentTarget; // null inside the timer below
-    button.textContent="Cleared";
-    setTimeout(()=>{if(button.isConnected)button.textContent="Clear progress"},1200);
+    button.textContent="Slettet";
+    setTimeout(()=>{if(button.isConnected)button.textContent="Slett fremdrift"},1200);
   });
 }
 
@@ -2728,7 +2729,7 @@ async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSce
     }
     if(route()!==path)return;
   }
-  if(["/about","/cv","/contact"].includes(path)){document.documentElement.dataset.lens="portfolio";const page=path.slice(1);app.innerHTML=top(page)+'<main class="section"><p>Loading profile…</p></main>';bindNav();loadCV().then(cv=>{if(route()!==path)return;app.innerHTML=top(page)+portfolioInfoPageHTML(page,proff?proffCV(cv):cv);bindNav();}).catch(error=>{if(route()!==path)return;app.innerHTML=top(page)+`<main class="section"><h1>Profile unavailable</h1><p>${String(error.message||error).replace(/[&<>"]/g,"")}</p></main>`;bindNav();});return;}if(path.startsWith("/projects/"))return projectPage(decodeURIComponent(path.split("/")[2]||""));if(viewer)return viewerPage(viewer);const course=parseCourseRoute(path);if(course)return coursePage(course.semester,course.code,course.sectionIndex);const sem=path.match(/^\/(?:courses|study)\/(\d+)$/i);if(sem)return coursesPage(Number(sem[1]));if(path==="/admin/courses")return courseAdminPage();if(path==="/courses"||path==="/study")return coursesPage();if(path==="/spill")return gamesPage();if(path==="/dykking")return dykkingPage();if(path==="/dykking/utstyr"||path==="/dykking/teknikk"||path==="/dykking/ovelser"||path==="/dykking/planlegg"||path==="/dykking/eksamen"||path==="/dykking/gass")return divePartPage(path);if(path==="/diverse")return diversePage();if(path==="/diverse/bilder")return photoFeedPage();if(path==="/diverse/diving"||path==="/diverse/dive-map")return diveMapPage();if(path==="/diverse/sandalen")return sandalenPage();if(path==="/diverse/matpris")return matprisPage();if(path==="/diverse/brewing")return brewingPage();if(path==="/diverse/medisin")return medisinPage();if(path==="/diverse/laos")return studyCatalogPage("laos");if(path==="/diverse/andrekok")return studyCatalogPage("kok");if(path==="/engineering/gerber"||path==="/engineering/gerber/dykkecomputer"){
+  if(["/about","/cv","/contact"].includes(path)){document.documentElement.dataset.lens="portfolio";const page=path.slice(1);app.innerHTML=top(page)+'<main class="section"><p>Laster …</p></main>';bindNav();loadCV().then(cv=>{if(route()!==path)return;app.innerHTML=top(page)+portfolioInfoPageHTML(page,proff?proffCV(cv):cv);bindNav();app.querySelector("[data-cv-print]")?.addEventListener("click",()=>window.print());}).catch(error=>{if(route()!==path)return;app.innerHTML=top(page)+`<main class="section"><h1>Kunne ikke vise siden</h1><p>Prøv å laste siden på nytt. ${String(error.message||error).replace(/[&<>"]/g,"")}</p></main>`;bindNav();});return;}if(path.startsWith("/projects/"))return projectPage(decodeURIComponent(path.split("/")[2]||""));if(viewer)return viewerPage(viewer);const course=parseCourseRoute(path);if(course)return coursePage(course.semester,course.code,course.sectionIndex);const sem=path.match(/^\/(?:courses|study)\/(\d+)$/i);if(sem)return coursesPage(Number(sem[1]));if(path==="/admin/courses")return courseAdminPage();if(path==="/courses"||path==="/study")return coursesPage();if(path==="/spill")return gamesPage();if(path==="/dykking")return dykkingPage();if(path==="/dykking/utstyr"||path==="/dykking/teknikk"||path==="/dykking/ovelser"||path==="/dykking/planlegg"||path==="/dykking/eksamen"||path==="/dykking/gass")return divePartPage(path);if(path==="/diverse")return diversePage();if(path==="/diverse/bilder")return photoFeedPage();if(path==="/diverse/diving"||path==="/diverse/dive-map")return diveMapPage();if(path==="/diverse/sandalen")return sandalenPage();if(path==="/diverse/matpris")return matprisPage();if(path==="/diverse/brewing")return brewingPage();if(path==="/diverse/medisin")return medisinPage();if(path==="/diverse/laos")return studyCatalogPage("laos");if(path==="/diverse/andrekok")return studyCatalogPage("kok");if(path==="/engineering/gerber"||path==="/engineering/gerber/dykkecomputer"){
   document.documentElement.dataset.lens="workspace";
   gerberCleanup?.();
   app.innerHTML=top("engineering")+gerberPageHTML();
