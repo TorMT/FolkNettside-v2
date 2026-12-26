@@ -42,7 +42,13 @@ Samme vann som samlesiden: `#0f6382` øverst til `#051c2c` nederst, luft og alt 
 - Alt virker med tastatur, og hver tegning har en tekst som sier det samme.
 - Egen CSS-fil per pakke, med prefikset `.dy-`, og filen lastes bare av sin side.
 
-Felles kode lages først, av pakke A: `src/dykking/dive-figure.js` med `mountFigure(root,{parts,onSelect})` for punkter, streker og tastatur, og `src/dykking/dive-physics.js` med trykk, volum, forbruk, minimumstrykk, snutrykk, maksdybde og deltrykksblanding.
+Felles kode finnes allerede og skal brukes:
+
+- `src/dykking/dive-part.js`: `partHTML` (rammen), `figureHTML` og `mountFigure` (tegning med punkter), `animate` (stanser utenfor skjermen og ved redusert bevegelse), `num` og `esc`.
+- `src/dykking/dive-physics.js`: trykk, forbruk, minimumstrykk, snutrykk, maksdybde og blanding. Regn aldri slikt på nytt i en side.
+- `assets/dykking.css`: `.dy-page`, `.dy-figure`, `.dy-control`, `.dy-button`.
+
+En side er `src/dykking/<del>.js` med `pageHTML()` og `mount(root)`, som gir tilbake en funksjon som rydder opp, og `assets/dykking-<del>.css`. Adressene virker allerede, men samlesiden viser ikke delen før den får `route`.
 
 ## Pakkene
 
@@ -96,9 +102,9 @@ For blenderkurs. Maksdybde, oksygentrykk og ekvivalent luftdybde med figur. Delt
 
 ## Rekkefølge
 
-1. **A** lager felles kode og vesten. Den vises fram før resten bygges, så stilen er avklart.
-2. **B**, **C** og **D** samtidig.
-3. **E** og **F** samtidig, når `dive-physics.js` er testet.
+1. Felles kode (ferdig).
+2. Alle pakkene samtidig, hver i sin egen arbeidskopi. D og F gjøres av samme agent.
+3. Kontroll: spørsmålene løses av en annen agent, og alle sidene ses gjennom før de flettes.
 4. Søk i `buildSearchIndex` og siste gjennomgang.
 
 Hver pakke er én PR og eier bare egne filer: `src/dykking/<del>.js`, `assets/dykking-<del>.css`, `data/dykking/<del>*.json` og `tests/dykking-<del>.test.mjs`. Endringer i `src/app.js`, `lazy-routes.js` og `dykking-sections.js` gjøres av den som fletter.
