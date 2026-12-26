@@ -438,6 +438,14 @@ Branch `feat/koksider-uten-tekst`: perrur's descriptions removed from the data, 
 
 Branch `feat/meld-inn-folkside`: button and issue form for submitting folk pages, added automatically after the owner's label. See `docs/STUDY_CATALOG_MIGRATION.md`.
 
+## Dykkerkart: åpne Facebook-grupper — 2026-12-26
+
+Branch `feat/dive-facebook-groups`: 14 sites (LC392–LC405) and facts on ten known sites from five public groups, read in the owner's own browser. Facts only, no names of people. `assign_norwegian_places.py` now keeps a municipality set by hand on sites without a map point, so region search finds them. Read and unread groups are listed in `data/diving/norway-supplement-notes.md`. Next: Nasjonalbiblioteket once the owner has signed in with Feide, then the rest of the groups and Dykkesiden.
+
+## Dykkerkart: parkering ved landdykk — 2026-12-26
+
+Same PR: `diveSiteParking` reads what the sources say about parking for sites you can enter from land. Known parking gives a P on the pin, in the list and in the legend, plus a chip and a filter; bans, private land and "ask first" show as limited and get no P. A line under the depth also shows the closest registered area from NVDB. It is a text reading, not a verified parking right.
+
 ## Innlogging: feil rettet og flyten fullført — 2026-12-26
 
 Branch `fix/innlogging-komplett`: `fetch` was called as an object method in `folkside-auth.js` and `folk-course-admin.js`, so FolkNet sign-in and public course labels failed in every browser. Added invitation/reset links (`consumeFolkAuthCallback`, runs before routing and analytics), password setup and change (`src/settings/folk-account-panel.js`), opt-in persistent sign-in, and V1's public Google client ID. Tested with unit tests and Chrome at 320/390/1280 px against a simulated server; no real account exists yet. Next: the owner's five steps at the top of `docs/LOGIN_ACCEPTANCE_2026-11-01.md` (site URL, sign-up off, invite, admin row, Google origin), then a real sign-in.

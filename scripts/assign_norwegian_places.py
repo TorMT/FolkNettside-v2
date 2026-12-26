@@ -80,6 +80,7 @@ def main(municipality_path, county_path):
             p = feature["properties"]
             if not re.fullmatch("norge|norway", str(p.get("Land") or "Norge").strip(), re.I):
                 continue
+            kept = p.get("Fylke"), p.get("Kommune")
             p.pop("Fylke", None)
             p.pop("Kommune", None)
             p.pop("Innland_km", None)
@@ -87,6 +88,8 @@ def main(municipality_path, county_path):
             if feature.get("geometry"):
                 lon, lat = feature["geometry"]["coordinates"][:2]
                 county, name, inland = nearest(lat, lon)
+            elif kept[0] in by_name.get(kept[1], ()):
+                county, name = kept  # No map point: a municipality set by hand is kept.
             else:
                 county, name = from_text(p.get("Område")), None
             if county:
