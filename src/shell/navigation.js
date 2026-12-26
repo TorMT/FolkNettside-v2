@@ -28,7 +28,7 @@ const icon=name=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" st
 
 function courseUpdateCounter(value){
   const count=Math.max(0,Math.min(999,Math.floor(Number(value)||0)));
-  return count?'<span class="course-update-count" aria-label="'+count+' nye filer">'+count+'</span>':"";
+  return count?'<span class="course-update-count" aria-label="'+count+(count===1?' ny fil':' nye filer')+'">'+count+'</span>':"";
 }
 
 function accountChip(account,folkAccount){
