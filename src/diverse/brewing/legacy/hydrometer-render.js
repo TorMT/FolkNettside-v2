@@ -305,7 +305,7 @@
     const min = Math.min.apply(null, valid.map((point) => point.value));
     const max = Math.max.apply(null, valid.map((point) => point.value));
     const spreadValue = max - min || Math.max(1, Math.abs(max) * 0.02);
-    const innerWidth = width - (paddingX * 2);
+    const innerWidth = width - paddingX - 8;
     const innerHeight = height - paddingTop - paddingBottom;
     const pathPoints = thinPoints(valid).map((point) => {
       const index = point.index;
