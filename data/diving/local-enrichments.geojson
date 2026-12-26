@@ -785,7 +785,13 @@
     {
       "type": "Feature",
       "id": "LC021",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.562245,
+          58.246067
+        ]
+      },
       "properties": {
         "ID": "LC021",
         "Navn": "Katedralen (Flekkefjord)",
@@ -793,8 +799,8 @@
         "Område": "Hidra / Flekkefjord",
         "Kategori": "Hule",
         "Status": "Ubekreftet; fra nettkilder, må verifiseres lokalt",
-        "Lat": null,
-        "Lon": null,
+        "Lat": 58.246067,
+        "Lon": 6.562245,
         "Dybde_min_m": 15,
         "Dybde_max_m": 35,
         "Kilde_nivå": "Ukjent",
@@ -808,14 +814,16 @@
         "Vern_kulturminne": null,
         "Datakvalitet": "C – ubekreftede nettkilder; posisjon og dybde kan være feil",
         "Kilde_IDer": "Nettkilder 2026-12",
-        "Notater": "Inngang på ca. 15 m, utgang på 30–35 m. Posisjon ikke oppgitt i kilden.",
+        "Notater": "Inngang på ca. 15 m, utgang på 30–35 m. Kartpunkt fra Pickadive, ikke kontrollert.",
         "source_urls": [
           "https://www.ansk.dk/aktiviteter/turberetninger/588-flekkefjord-2022",
           "https://www.ansk.dk/aktiviteter/turberetninger/151-gudrun-penetreret-i-flekkefjord",
-          "https://www.visitnorway.com/listings/flekkefjord-diving-club/24320/"
+          "https://www.visitnorway.com/listings/flekkefjord-diving-club/24320/",
+          "https://pickadive.com/dive-sites/norway"
         ],
         "verified_date": "2026-12-21",
-        "Fylke": "Agder"
+        "Fylke": "Agder",
+        "Kommune": "Flekkefjord"
       }
     },
     {

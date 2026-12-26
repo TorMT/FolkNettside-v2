@@ -57,3 +57,12 @@
 - Nesten alle stedene i trådene fantes fra før. Rognesundet i Bergen-tråden er Rongesundet (NO0559).
 - Dybder merket som usikre i innleggene er ikke brukt.
 - Prøvd uten hell: Arctic Shift (Reddit-arkiv) og Nasjonalbibliotekets søk svarte ikke herfra.
+
+## Bredt søk i åpne kilder, 26. desember 2026
+
+- Lagt inn: 15 steder (LC377–LC391), dybde på fem kjente landdykk i Oslofjorden og kartpunkt for Katedralen (LC021).
+- Kilder: turrapportene til Sjøtrollet Dykkerklubb (2026), offbeatenwaves.com, pickadive.com og dykking.no. Bare fakta med egne ord, ingen navn på personer. Punkter fra Kartverkets stedsnavn er omtrentlige.
+- Trøndelag-siden til offbeatenwaves.com og de fleste av Pickadives 31 steder fantes fra før. «Øya I» er utelatt fordi navnet er uklart. Knatvoldstranda og ProDykk har samme posisjon hos offbeatenwaves.com, så den er ikke brukt.
+- Nasjonalbiblioteket: 276 treff på «dykkeplasser», blant annet «Den store dykkeguiden» (2006 og 2010) og bladet «Dykking». Tilgangen er begrenset, men åpen for Feide-brukere ved norske universiteter.
+- Ikke tilgjengelig: Reddit-arkivet Arctic Shift (teknisk feil), Common Crawl, og søk avgrenset til Facebook, Instagram og YouTube. Pingvins egne stedsguider lastet ikke.
+- Dykkesiden har 260 emnesider. Bare seks tråder er lest.
