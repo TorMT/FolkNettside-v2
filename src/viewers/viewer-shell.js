@@ -57,7 +57,7 @@ export async function mountViewer(root,resource,onBack){
       <button data-action="resetZoom" hidden>Nullstill visning</button>
       <button data-action="resetProgress" hidden>Nullstill fremdrift</button>
       <span class="top-spacer"></span>
-      ${isQuiz?"":`<button type="button" id="viewer-source-info" ${isSource?"":'class="viewer-info-mobile"'} aria-controls="viewer-side-panel" aria-expanded="false">Om filen</button>`}
+      ${isQuiz?"":`<button type="button" ${isSource?"":'class="viewer-info-mobile" '}id="viewer-source-info" aria-controls="viewer-side-panel" aria-expanded="false">Om filen</button>`}
       <button type="button" id="viewer-help-button" aria-haspopup="dialog" aria-controls="viewer-help-dialog" aria-expanded="false">Hjelp</button>
       <button type="button" id="viewer-full" ${document.fullscreenEnabled===false||!document.documentElement.requestFullscreen?"hidden":""}>Fullskjerm</button>
     </div>
