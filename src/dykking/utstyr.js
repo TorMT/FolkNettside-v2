@@ -4,7 +4,7 @@ import {pressureAt,volumeAt} from "./dive-physics.js";
 import {airPlace,valveWorks,twinset,VALVES} from "./utstyr-logic.js";
 import {VEST_PARTS,vestPoint,VALVE_TEXT,AIR_TEXT} from "./utstyr-data.js";
 import {vestSVG,wingPath,jacketPath,leadPath,FLOW} from "./utstyr-vest.js";
-import {diverSVG,pocket,turn,VALVE_AT} from "./utstyr-diver.js";
+import {diverSceneSVG,diverMarkup,badgeMarkup,valveAt} from "./utstyr-diver.js";
 import {LIBRARY,steps,mark,gearHTML,mountGear} from "./utstyr-gear.js";
 import {secondStageSVG,firstStageSVG,drysuitSVG,suitPath,twinsetSVG} from "./utstyr-art.js";
 
@@ -28,8 +28,8 @@ export function pageHTML(){
       figureHTML({id:"utstyr-vest",label:"Delene på vesten",svg:vestSVG(),points})+
       row("Vis igjen",button("replay","1","Vis bevegelsen igjen")))+
     section("valve","Finn ventilen som ligger høyest","Luft stiger. Vipp dykkeren, og prøv ventilene. Bare en ventil som ligger ved luften kan slippe den ut.",
-      split(diverSVG(),`<label class="dy-control">Stilling <output data-dy-angle-out></output><input type="range" min="-60" max="90" step="5" value="90" data-dy-angle></label>
-        <p data-dy-air-text></p>${row("Prøv en ventil",VALVES.map(id=>button("try",id,VALVE_TEXT[id].name)).join(""))}
+      split(diverSceneSVG(),`<label class="dy-control">Stilling <output data-dy-angle-out></output><input type="range" min="-60" max="90" step="5" value="90" data-dy-angle></label>
+        <p data-dy-air-text></p>${row("Prøv en ventil",VALVES.map(id=>button("try",id,`${VALVES.indexOf(id)+1}. ${VALVE_TEXT[id].name}`)).join(""))}
         <p class="dy-utstyr-answer" data-dy-answer aria-live="polite">Velg en ventil.</p>`))+
     section("reg","Pusteventilen","Førstetrinnet på flasken senker trykket til et mellomtrykk. Andretrinnet i munnen gir deg luft med samme trykk som vannet rundt deg, når du trenger den.",
       `<h3>Andretrinnet</h3>${split(secondStageSVG(),`${row("Pust",button("breath","in","Pust inn")+button("breath","out","Pust ut"))}
@@ -125,12 +125,14 @@ export function mount(root){
 
   function valves(){
     const drawing=one(".dy-utstyr-diver"),slider=one("[data-dy-angle]"),answer=one("[data-dy-answer]");
-    let angle=90,amount=1,target=1,venting="",left=0,player;
+    let angle=90,shown=90,amount=1,target=1,venting="",left=0,player;
+    // The body and the pocket swing towards the slider, so the gas is seen to travel.
     const draw=(time,delta)=>{
+      shown=calm?angle:towards(shown,angle,delta*(30+Math.abs(angle-shown)*4));
       amount=towards(amount,target,delta*.45);left=Math.max(0,left-delta);
-      drawing.querySelector("[data-dy-body]").setAttribute("transform",`rotate(${-angle})`);
-      drawing.querySelector("[data-dy-pocket]").setAttribute("d",pocket(angle,amount));
-      drawing.querySelector("[data-dy-bubbles]").innerHTML=left>0?bubbles(turn(VALVE_AT[venting],angle),time,6,100):"";
+      drawing.querySelector("[data-dy-body]").innerHTML=diverMarkup(shown,amount,venting);
+      drawing.querySelector("[data-dy-badges]").innerHTML=badgeMarkup(shown,venting);
+      drawing.querySelector("[data-dy-bubbles]").innerHTML=left>0?bubbles(valveAt(shown,venting),time,8,150):"";
     };
     const set=()=>{
       angle=Number(slider.value);amount=target=1;left=0;venting="";choose("try","");
@@ -141,7 +143,7 @@ export function mount(root){
     player=loop(drawing,draw);set();
     listen(slider,"input",set);
     press("try",id=>{
-      const works=valveWorks(id,angle);
+      const works=valveWorks(id,angle);shown=angle;
       choose("try",id);venting=id;amount=1;left=works?2.6:0;target=works?.15:1;
       if(calm)amount=target;
       answer.textContent=VALVE_TEXT[id][works?"yes":"no"];answer.dataset.state=works?"yes":"no";
