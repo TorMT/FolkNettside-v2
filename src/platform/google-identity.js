@@ -1,4 +1,4 @@
-import {loadGoogleSessionConfig,loadScriptOnce,GOOGLE_GIS_SRC} from "./google-session.js?v=db63f5cc3d97cbf5ed61d8a09d6b07ada2cbb3ea";
+import {loadGoogleSessionConfig,loadScriptOnce,GOOGLE_GIS_SRC} from "./google-session.js?v=5462d28c2f9431d2e413a0ef7429e77c61d6239e";
 
 const hex=bytes=>[...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,"0")).join("");
 

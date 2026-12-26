@@ -1,6 +1,6 @@
 // The front page of the diving section: one part per depth, with a gauge that
 // follows the reader down.
-import {DIVE_SECTIONS,depthAtScroll,waterAt} from "./dykking-sections.js?v=db63f5cc3d97cbf5ed61d8a09d6b07ada2cbb3ea";
+import {DIVE_SECTIONS,depthAtScroll,waterAt} from "./dykking-sections.js?v=5462d28c2f9431d2e413a0ef7429e77c61d6239e";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const num=(value,digits)=>value.toLocaleString("nb-NO",{minimumFractionDigits:digits,maximumFractionDigits:digits});
@@ -57,4 +57,14 @@ export function mountDykkingPage(root){
   const queue=()=>{frame||=requestAnimationFrame(draw)};
   addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue);draw();
   return ()=>{removeEventListener("scroll",queue);removeEventListener("resize",queue);cancelAnimationFrame(frame)};
+}
+
+/** Loads one page under /dykking with its style. */
+export async function loadDivePart(part){
+  const page=await import(`./${part}.js`),href=`./assets/dykking-${part}.css`;
+  if(!document.querySelector(`link[href="${href}"]`)){
+    const link=Object.assign(document.createElement("link"),{rel:"stylesheet",href});
+    await new Promise(done=>{link.onload=link.onerror=done;document.head.append(link)});
+  }
+  return page;
 }

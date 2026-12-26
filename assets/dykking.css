@@ -31,3 +31,23 @@
   .dy-part{grid-template-columns:minmax(0,1fr);gap:22px;min-height:0;padding:64px 0 40px 22px}.dy-mark{top:20px}.dy-mark span{margin-left:28px}
   .dy-plan{grid-column:1;padding:26px 20px}
 }
+/* The pages under #/dykking: frame, drawings and controls. Air is orange, water blue, oxygen green (#7fe0a8). */
+.dy-page{min-height:100vh;padding:26px max(20px,calc((100vw - 1080px)/2)) 90px;background:linear-gradient(#0f6382,#0c4a66 700px,#08324a 1700px,#051c2c);color:#fff}
+.dy-back{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.dy-page h1{margin:14px 0 10px;font-size:clamp(38px,7vw,76px);font-weight:600;line-height:1;letter-spacing:-.045em;overflow-wrap:break-word}
+.dy-page h2{margin:0 0 10px;font-size:clamp(27px,3.8vw,42px);font-weight:600;line-height:1.1;letter-spacing:-.03em}
+.dy-page h3{margin:0 0 6px;font-size:21px;font-weight:650}
+.dy-page p{max-width:38em;margin:0 0 14px}.dy-page-top p{font-size:19px}
+.dy-page-body>section{padding:54px 0;border-bottom:1px solid rgb(255 255 255/.22)}
+.dy-page-note{padding-top:30px;color:#d5e8f0;font-size:15px}
+.dy-figure{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 40px;align-items:center}
+.dy-drawing{position:relative}.dy-drawing svg{display:block;width:100%;height:auto}
+.dy-point{position:absolute;display:grid;place-items:center;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;cursor:pointer}
+.dy-point span{display:grid;place-items:center;width:28px;height:28px;border:2px solid #fff;border-radius:50%;background:#062230;color:#fff;font-size:14px;font-weight:700}
+.dy-point[aria-pressed=true] span{border-color:#ffb35c;background:#ffb35c;color:#23150a}
+.dy-explain{min-height:9em}
+.dy-control{display:grid;gap:4px;margin:0 0 16px;font-weight:600}.dy-control output{color:#ffd7a6;font-variant-numeric:tabular-nums}
+.dy-control input[type=range]{width:100%;min-height:36px;accent-color:#ffb35c}
+.dy-button{min-height:44px;padding:8px 20px;border:1px solid rgb(255 255 255/.6);border-radius:22px;background:none;color:#fff;font-weight:650;cursor:pointer}
+.dy-button:hover{background:rgb(255 255 255/.12)}.dy-button[aria-pressed=true],.dy-button.is-main{border-color:#ffb35c;background:#ffb35c;color:#23150a}
+@media(max-width:760px){.dy-figure{grid-template-columns:minmax(0,1fr)}.dy-page-body>section{padding:38px 0}}

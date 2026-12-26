@@ -1,6 +1,6 @@
-import {diveFeatureKind,diveFeatureLevel,diveFeatureQuality,diveSiteParking} from "./dive-core.js?v=db63f5cc3d97cbf5ed61d8a09d6b07ada2cbb3ea";
+import {diveFeatureKind,diveFeatureLevel,diveFeatureQuality,diveSiteParking} from "./dive-core.js?v=5462d28c2f9431d2e413a0ef7429e77c61d6239e";
 
-import {t} from "./dive-i18n.js?v=db63f5cc3d97cbf5ed61d8a09d6b07ada2cbb3ea";
+import {t} from "./dive-i18n.js?v=5462d28c2f9431d2e413a0ef7429e77c61d6239e";
 
 // Bundled vector artwork: unlike the Leaflet default PNG marker icons, these
 // do not depend on assets loading from the external Leaflet stylesheet/CDN.
