@@ -54,10 +54,10 @@ export const SESSIONS=[
       "Hva gjør dere hvis en av dere mister linen?"
     ]},
 
-  {id:"balanse",title:"Balanse sidelengs",depth:"3 til 5 m",
+  {id:"balanse",title:"Balanse sidelengs",depth:"Grunt vann",
     goal:"Ligge stille på siden i vannet med små bevegelser, og holde balansen.",
     before:"Økt 1 og 2. Du må være nøytral og kunne holde høyden.",
-    place:"Stille vann på 3 til 5 m, der du ser bunnen godt. Hold god avstand til sjøgress og line.",
+    place:"Stille, grunt vann, der du ser bunnen godt. Hold god avstand til sjøgress og line.",
     warmup:"Gjør noen rolige pust på 3 m. Kjenn at du ligger jevnt i vannet før du prøver stillingene.",
     picture:"Dykkeren går fra en bred stilling med armer og bein ut til en smal stilling med armer og bein samlet, og tilbake.",
     steps:[
@@ -77,10 +77,10 @@ export const SESSIONS=[
       "Hva gjør du hvis armene eller beina tar fatt i sjøgress eller line?"
     ]},
 
-  {id:"trim",title:"Trim",depth:"3 til 5 m",
+  {id:"trim",title:"Trim",depth:"Grunt vann",
     goal:"Ligge vannrett og finne ut hva som vipper kroppen.",
     before:"Økt 3. Du må kunne holde ro i en stilling og bytte mellom to uten å miste kontrollen.",
-    place:"Stille vann på 3 til 5 m. Makkeren bør kunne se hode og føtter dine fra siden.",
+    place:"Stille, grunt vann. Makkeren bør kunne se hode og føtter dine fra siden.",
     warmup:"Ligg flatt i vannet med armene fram. Kjenn hvor hodet vil vippe, og hvor hoften vil synke.",
     picture:"Dykkeren ligger flatt. Armer, bein og hode beveger seg hver for seg. En hvit prikk viser tyngdepunktet og en oransje prikk viser oppdriften.",
     steps:[
@@ -100,7 +100,7 @@ export const SESSIONS=[
       "Hvor vil du bruke dette neste gang du svømmer langs bunnen?"
     ]},
 
-  {id:"flutter",title:"Flutterspark",depth:"0,5 m over bunnen, 20 m",
+  {id:"flutter",title:"Flutterspark",depth:"0,5 m over bunnen, 20 m bortover",
     goal:"Svømme langs bunnen med flutterspark uten å virvle opp sand.",
     before:"Økt 4. Du må kunne holde en vannrett stilling og stoppe uten å miste høyden.",
     place:"Fritt vann, en halv meter over bunnen, 20 m langs bunnen. Makkeren svømmer ved siden av deg.",
@@ -123,7 +123,7 @@ export const SESSIONS=[
       "Hva gjør dere hvis sikten forsvinner helt?"
     ]},
 
-  {id:"frosk",title:"Froskespark",depth:"0,5 m over bunnen, 20 m",
+  {id:"frosk",title:"Froskespark",depth:"0,5 m over bunnen, 20 m bortover",
     goal:"Gli framover med froskespark, med lite bevegelse i lårene og sålene mot hverandre.",
     before:"Økt 5. Du må kunne holde høyden og svømme rett langs bunnen.",
     place:"Samme sted som økt 5: fritt vann, en halv meter over bunnen, 20 m. Gjør det først på 3 m hvis du er usikker.",
@@ -146,10 +146,10 @@ export const SESSIONS=[
       "Hva gjør du hvis du går for fort og ikke kontrollerer farten?"
     ]},
 
-  {id:"grunnferdigheter",title:"Fem grunnferdigheter",depth:"3 til 5 m",
+  {id:"grunnferdigheter",title:"Fem grunnferdigheter",depth:"Grunt vann",
     goal:"Mestre fem grunnferdigheter med utstyret, og holde høyden hele tiden.",
     before:"Økt 1 til 3. Du må være nøytral og kunne holde ro. Du må kjenne utstyret og vite hvor ventilene sitter.",
-    place:"Gjør de fem øvelsene tørt først, på land. Gjør dem så i vann på 3 til 5 m, med makkeren tett ved.",
+    place:"Gjør de fem øvelsene tørt først, på land. Gjør dem så i grunt vann, med makkeren tett ved.",
     warmup:"Gjør alle fem tørt, med utstyret på, mens du sitter på kanten eller står. Gjør dem langsomt til du kan dem uten å se på.",
     picture:"Dykkeren står over bunnen og gjør fem øvelser etter hverandre: pusteventil, reserve, ventil til makkeren, maske og masketømming.",
     steps:[
@@ -169,10 +169,10 @@ export const SESSIONS=[
       "Hvordan holdt du høyden da du tømte masken?"
     ]},
 
-  {id:"gass",title:"Gassdeling og signaler",depth:"3 til 5 m",
+  {id:"gass",title:"Gassdeling og signaler",depth:"Grunt vann",
     goal:"Dele gass med makkeren trygt, og bytte til reserve selv, med håndsignaler for trykk og tid.",
     before:"Økt 7. Du må kunne alle fem grunnferdighetene uten å miste høyden, og kunne vise hva du gjør før du gjør det.",
-    place:"Stille vann på 3 til 5 m, nær bunnen. Makkeren er tett ved og kan se deg hele tiden.",
+    place:"Stille, grunt vann, nær bunnen. Makkeren er tett ved og kan se deg hele tiden.",
     warmup:"Gå gjennom signalene på land først: trykk, tid, ok og stopp. Bli enige om hvem som gir fra seg ventilen før dere går i vannet.",
     picture:"Den ene dykkeren gir ventilen til den andre over en slange. Ventilen flyttes fram og tilbake, mens begge holder høyden.",
     steps:[
