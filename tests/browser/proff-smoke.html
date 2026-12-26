@@ -26,7 +26,7 @@ try{
   await wait(()=>win().location.hash==="#/portfolio"&&$(".home")||$("[data-not-found]"),"Blocked address stayed open: "+route);
   clean(route);
  }
- for(const [route,ready] of [["/projects",".project-row-link"],["/tools",".proff-tools a"],["/tools/fluid",".tool-page"],["/about","article"],["/cv",".cv-page"],["/contact","article"],["/projects/dpv","[data-project-scene]"],["/settings/privacy",".setting-row"]]){
+ for(const [route,ready] of [["/projects",".project-row-link"],["/tools",".tools-hub a"],["/tools/fluid",".tool-page"],["/about",".profile-page"],["/cv",".cv-page"],["/contact",".profile-page"],["/projects/dpv","[data-project-scene]"],["/settings/privacy",".setting-row"]]){
   win().location.hash=route;await wait(()=>$(ready),"Missing page "+route);
   await new Promise(done=>setTimeout(done,150));clean(route);
  }

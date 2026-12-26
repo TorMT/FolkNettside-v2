@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {detectProff,proffAllows,proffCV,proffLink,proffProjects,proffTools,proffToolsHTML,renderProffShell} from "../src/shell/proff.js";
-import {activeTools} from "../src/tools/tool-registry.js";
+import {detectProff,proffAllows,proffCV,proffLink,proffProjects,renderProffShell} from "../src/shell/proff.js";
+import {searchableTools,toolsPageHTML} from "../src/tools/tools-index.js";
 import {buildSearchIndex} from "../src/search/search-index.js";
 
 const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
@@ -32,9 +32,9 @@ test("projects, tools and search leave school work out",()=>{
   assert.ok(!shown.some(p=>["pitch-drive-wind-turbine","quiz-module"].includes(p.slug)));
   assert.equal(shown.length,projects.length-2);
   assert.ok(shown.every(p=>!p.demoRoute||proffAllows(p.demoRoute)));
-  const index=buildSearchIndex({projects:shown,tools:proffTools(activeTools())});
+  const index=buildSearchIndex({projects:shown,tools:searchableTools(proffAllows)});
   assert.ok(index.length>20&&index.every(item=>proffAllows(item.route)));
-  for(const html of [proffToolsHTML(),renderProffShell("courses")])
+  for(const html of [toolsPageHTML({allows:proffAllows}),renderProffShell("courses")])
     for(const [,route] of html.matchAll(/(?:href="#|data-go=")(\/[^"]*)"/g))assert.ok(proffAllows(route),route);
 });
 

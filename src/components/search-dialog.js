@@ -23,9 +23,9 @@ export function createSearchController({index,onNavigate}){
     inputRow.append(make("span","",String.fromCharCode(8981)));
     input=make("input");
     input.type="search";
-    input.placeholder="Search projects, courses, tools and Diverse";
+    input.placeholder="Søk etter verktøy, prosjekt eller emne";
     input.autocomplete="off";
-    const closeButton=make("button","search-close","Close");
+    const closeButton=make("button","search-close","Lukk");
     closeButton.type="button";
     closeButton.setAttribute("data-search-close","");
     closeButton.addEventListener("click",close);
@@ -34,9 +34,9 @@ export function createSearchController({index,onNavigate}){
     results=make("div","search-results");
     const help=make("div","search-help");
     help.append(
-      make("span","","Up/Down navigate"),
-      make("span","","Enter open"),
-      make("span","","Esc close"),
+      make("span","","Pil opp og ned velger"),
+      make("span","","Enter åpner"),
+      make("span","","Esc lukker"),
       make("span","","Ctrl/Cmd K")
     );
     box.append(inputRow,results,help);
@@ -77,11 +77,11 @@ export function createSearchController({index,onNavigate}){
     current=searchIndex(index,query,{limit:14});
 
     if(!query){
-      results.append(make("div","search-empty","Search across projects, courses, tools and Diverse."));
+      results.append(make("div","search-empty","Skriv for å søke i hele siden."));
       return;
     }
     if(!current.length){
-      results.append(make("div","search-empty","No matching results."));
+      results.append(make("div","search-empty","Ingen treff."));
       return;
     }
 
@@ -89,11 +89,10 @@ export function createSearchController({index,onNavigate}){
       const button=make("button","search-result"+(indexValue===active?" active":""));
       button.type="button";
 
-      const icon=make("span","search-result-icon",item.type==="project"?"P":item.type==="course"?"C":item.type==="tool"?"T":item.type==="diverse"?"D":"F");
       const textWrap=make("span");
       textWrap.append(make("strong","",item.title),make("small","",item.subtitle));
-      const type=make("span","search-result-type",item.type);
-      button.append(icon,textWrap,type);
+      const type=make("span","search-result-type",{project:"Prosjekt",course:"Emne",tool:"Verktøy",diverse:"Diverse",resource:"Fil"}[item.type]||"");
+      button.append(textWrap,type);
       button.addEventListener("click",()=>openEntry(item));
       results.append(button);
     });

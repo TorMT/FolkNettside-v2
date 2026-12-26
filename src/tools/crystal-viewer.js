@@ -23,11 +23,10 @@ export function crystalToolHTML(state={}){
   const nx=Number(state.nx)||1,ny=Number(state.ny)||1,nz=Number(state.nz)||1;
 
   return `<main class="tool-page">
-    <div class="crumbs">Courses / Tools / Crystal structures</div>
+    <div class="crumbs">Tools / Crystal structures</div>
     <header class="tool-header">
       <div><span class="project-kicker">Materials tool</span><h1>Crystal structures</h1>
-      <p>Shared Three.js crystallography editor with structures, defects, planes, holes, measurement and analysis.</p>
-      <div class="tool-parity-banner"><strong>Legacy parity verified:</strong> the v2 tool preserves the full interactive legacy workflow and now adds real coordination polyhedra plus geometric close-packed plane layers.</div></div>
+      <p>Crystal editor with structures, defects, planes, holes, measurement and analysis.</p></div>
     </header>
 
     <section class="crystal-tool-layout">
