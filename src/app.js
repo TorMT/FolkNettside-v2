@@ -48,6 +48,7 @@ import {girderResponseCSV,girderLoadsCSV,girderReactionsCSV,girderSectionsCSV} f
 import {projectPressureToBeam} from "./structure/hydro-beam-transfer.js";
 import {hullGirderPanelHTML} from "./engineering/hull-girder-panel.js";
 import {mountLoadSketch} from "./engineering/load-sketch.js";
+import {engineeringStartHTML,engineeringBarHTML as barHTML,partsTableHTML} from "./engineering/workspace-shell.js";
 import {analysisCapability,capabilityLabel} from "./engineering/capabilities.js";
 import {downloadEngineeringCase,engineeringCaseReport} from "./engineering/case-report.js";
 import {loadResistanceFixture,resistancePanelHTML} from "./engineering/resistance-panel.js";
@@ -165,6 +166,7 @@ let engineeringDocumentPromise=null;
 let engineeringCleanup=null;
 let engineeringRenderId=0;
 let selectedComponentId=null;
+let pickedComponentId=null; // the part the visitor chose; nothing is highlighted before that
 let engineeringMode="Model";
 let hydroDraft=Number(model.hydro?.defaultDraft??1.20);
 let hydroTargetTonnes="";
@@ -239,32 +241,13 @@ function getEngineeringDocument(){
   return engineeringDocumentPromise;
 }
 
-function engineeringModelReadinessLabel(item){
-  const names=["hydro","structure","resistance","propulsion"];
-  const ready=names.filter(name=>analysisCapability(item,name).enabled).length;
-  if(ready===names.length)return "all analyses ready";
-  if(ready===0)return "visual only";
-  return `${ready}/${names.length} analyses ready`;
-}
-
-function engineeringModelSelectHTML(){
-  const capability=engineeringMode==="Model"
-    ?analysisCapability(model,"model")
-    :analysisCapability(model,engineeringMode.toLowerCase());
+function engineeringBarHTML(exportEnabled=null){
   const uploaded=model?.id===LOCAL_HYDRO_MODEL_ID;
-  return `<div class="engineering-model-control">
-    <label class="engineering-model-select"><span>Model</span><select id="engineering-model-select">${engineeringModels.map(item=>`<option value="${item.id}" ${item.id===engineeringModelId?"selected":""}>${item.label||item.name} · ${engineeringModelReadinessLabel(item)}</option>`).join("")}</select></label>
-    <button type="button" class="btn" id="engineering-import-hull">Import STL/3MF</button><button type="button" class="btn" data-go="/engineering/cad">CAD</button><button type="button" class="btn" data-go="/engineering/gerber">Gerber</button><button type="button" class="btn" data-go="/engineering/kisssoft">KISSsoft</button>
-    <input type="file" id="engineering-hull-file" accept=".stl,.3mf" hidden>
-    ${uploaded&&importedHydroOriginal?.format==="STL"
-      ?`<label class="engineering-model-select"><span>STL source units</span><select id="engineering-hull-unit">${Object.keys(UNIT_SCALE_TO_METERS).map(unit=>`<option value="${unit}" ${unit===importedHydroUnit?"selected":""}>${unit}</option>`).join("")}</select></label>`:""}
-    ${uploaded?`<label class="engineering-model-select"><span>Source up axis</span><select id="engineering-hull-axis">
-      <option value="z-up" ${importedHydroAxis==="z-up"?"selected":""}>Z-up (as stored)</option>
-      <option value="y-up" ${importedHydroAxis==="y-up"?"selected":""}>Y-up → Z-up</option>
-      <option value="x-up" ${importedHydroAxis==="x-up"?"selected":""}>X-up → Z-up</option>
-    </select></label>`:""}
-    <span class="engineering-mode-capability ${capability.enabled?"ready":"blocked"}">${capabilityLabel(capability)}</span>
-  </div>`;
+  const axis=(value,label)=>`<option value="${value}" ${importedHydroAxis===value?"selected":""}>${label}</option>`;
+  const extra=uploaded?`${importedHydroOriginal?.format==="STL"
+      ?`<label class="engineering-model-select"><span>Enhet i filen</span><select id="engineering-hull-unit">${Object.keys(UNIT_SCALE_TO_METERS).map(unit=>`<option value="${unit}" ${unit===importedHydroUnit?"selected":""}>${unit}</option>`).join("")}</select></label>`:""}
+    <label class="engineering-model-select"><span>Opp i filen</span><select id="engineering-hull-axis">${axis("z-up","Z")}${axis("y-up","Y")}${axis("x-up","X")}</select></label>`:"";
+  return barHTML({models:engineeringModels,modelId:engineeringModelId,mode:engineeringMode,extra,exportEnabled});
 }
 
 function selectEngineeringModel(id){
@@ -275,7 +258,7 @@ function selectEngineeringModel(id){
   configuredComponents=model.components||[];
   engineeringDocument=null;
   engineeringDocumentPromise=null;
-  selectedComponentId=null;
+  selectedComponentId=null;pickedComponentId=null;
   hydroDraft=Number(model.hydro?.defaultDraft??1.2);
   hydroTargetTonnes="";
   hydroKg="";
@@ -352,11 +335,10 @@ function bindEngineeringModelSelector(){
       localConfig.hydro.minDraft=bounds.min[2];localConfig.hydro.maxDraft=bounds.max[2];
       localConfig.hydro.defaultDraft=(bounds.min[2]+bounds.max[2])/2;
       hydroDraft=localConfig.hydro.defaultDraft;
-      engineeringMode="Hydro";
-      engineeringPage();
+      go("/engineering/hydro");
     }catch(error){
-      const button=app.querySelector("#engineering-import-hull");
-      if(button)button.textContent="Import failed: "+String(error?.message||error).slice(0,110);
+      const status=app.querySelector("#engineering-import-status");
+      if(status)status.textContent="Kunne ikke åpne filen: "+String(error?.message||error).slice(0,160);
     }
   });
   function applyImportedSettings(){
@@ -391,10 +373,6 @@ function bindEngineeringModelSelector(){
   });
 }
 
-function engineeringExportButtonHTML(enabled=true){
-  return `<button class="engineering-export-case" id="engineering-export-case" ${enabled?"":"disabled"}>Export case</button>`;
-}
-
 function bindEngineeringCaseExport(report){
   const button=app.querySelector("#engineering-export-case");
   if(!button||!report)return;
@@ -420,16 +398,8 @@ function blockedEngineeringWorkspaceHTML(documentModel,mode,capability){
   const requirements=capability.requirements?.length
     ?`<div class="engineering-requirements"><strong>Required before analysis</strong><ul>${capability.requirements.map(item=>`<li>${item}</li>`).join("")}</ul></div>`
     :"";
-  return `<main class="workspace">
-    <div class="workspace-bar"><strong>${documentModel.name}</strong>${engineeringModelSelectHTML()}${engineeringExportButtonHTML()}<div class="mode-tabs">
-      ${["Model","Hydro","Structure","Resistance","Propulsion"].map(item=>`<button data-engineering-mode="${item}" class="${mode===item?"active":""}">${item}</button>`).join("")}
-    </div></div>
-    <aside class="tree">
-      <div class="tree-label">Analysis capability</div>
-      <div class="tree-row selected"><span>!</span><span class="tree-row-copy">${mode}<small>${capabilityLabel(capability)}</small></span></div>
-      <div class="tree-label">Model source</div>
-      <div class="tree-row"><span>◇</span><span class="tree-row-copy">${model.name}<small>${model.source?.datasetVersion?"dataset "+model.source.datasetVersion:"configured model"}</small></span></div>
-    </aside>
+  return `<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+    ${engineeringBarHTML(true)}
     <section class="viewport"><div id="engineering-scene" class="engineering-scene"></div><div class="hud">${mode} · sourced geometry only</div></section>
     <aside class="inspector">
       <h3>${mode} unavailable</h3>
@@ -441,7 +411,6 @@ function blockedEngineeringWorkspaceHTML(documentModel,mode,capability){
       <div class="results-summary"><strong>No fabricated result</strong><div class="readout"><span>Model</span><strong>${documentModel.name}</strong></div></div>
       <div class="engineering-empty-analysis"><strong>${mode} is capability-gated</strong><p>${capability.reason||"Required analysis inputs are not available."}</p></div>
     </section>
-    <footer class="statusbar"><span>Units SI</span><span>${capabilityLabel(capability)}</span><span>Mode ${mode}</span><span class="top-spacer"></span><span>Sourced geometry</span></footer>
   </main>`;
 }
 
@@ -451,7 +420,7 @@ function bindBlockedEngineeringWorkspace(documentModel,renderId,mode,capability)
   bindEngineeringCaseExport(blockedEngineeringReport(documentModel,mode,capability));
   app.querySelectorAll("[data-engineering-mode]").forEach(button=>button.onclick=()=>go(engineeringModeRoute(button.dataset.engineeringMode)));
   mountModelScene(app.querySelector("#engineering-scene"),documentModel,{
-    showSidebar:false,selectedComponentId
+    showSidebar:false,selectedComponentId:pickedComponentId
   }).then(handle=>{
     if(renderId!==engineeringRenderId){handle.cleanup();return}
     engineeringCleanup=handle.cleanup;
@@ -1321,12 +1290,22 @@ function engineeringRoleIcon(component){
   return component.geometry?"○":"▾";
 }
 
+function engineeringStartPage(){
+  engineeringRenderId++;engineeringCleanup?.();engineeringCleanup=null;
+  document.documentElement.dataset.lens="workspace";
+  app.innerHTML=top("engineering")+engineeringStartHTML(engineeringModels);
+  bindNav();bindEngineeringModelSelector();
+  app.querySelectorAll("[data-engineering-open]").forEach(button=>button.onclick=()=>{
+    selectEngineeringModel(button.dataset.engineeringOpen);
+    go("/engineering/"+button.dataset.view);
+  });
+}
+
 async function engineeringPage(){
   const renderId=++engineeringRenderId;
   engineeringCleanup?.();
   engineeringCleanup=null;
   document.documentElement.dataset.lens="workspace";
-  const modes=["Model","Hydro","Structure","Resistance","Propulsion"];
 
   if(engineeringMode==="Structure"&&structureMode==="girder"){
     try{
@@ -1408,24 +1387,8 @@ async function engineeringPage(){
       }
       const panel=hullGirderPanelHTML({caseInput:derived,result:girder,
         error:girderComputeError,modelName:documentModel.name,bounds});
-      app.innerHTML=top("engineering")+`<main class="workspace">
-        <div class="workspace-bar"><strong>${documentModel.name}</strong>
-          ${engineeringModelSelectHTML()}${engineeringExportButtonHTML(Boolean(girder))}
-          <div class="mode-tabs">${modes.map(mode=>
-            `<button data-engineering-mode="${mode}" class="${engineeringMode===mode?"active":""}">${mode}</button>`
-          ).join("")}</div>
-        </div>
-        <aside class="tree">
-          <div class="tree-label">Global structure model</div>
-          <div class="tree-row selected"><span>⌗</span>Euler–Bernoulli beam approximation</div>
-          <div class="tree-label">Geometry</div>
-          <div class="tree-row">World X: ${bounds.min[0].toFixed(2)}–${bounds.max[0].toFixed(2)} m</div>
-          <div class="tree-row">World Z: ${bounds.min[2].toFixed(2)}–${bounds.max[2].toFixed(2)} m</div>
-          <div class="tree-label">Support idealisation</div>
-          <div class="tree-row">${girder?.buoyancyTransfer?(girder.supportModel==="floating-equilibrium"?"Numerical pin/roller, zero reaction required":"Explicit pin/roller fixture with reactions"):"Pinned/roller fixture · gravity only"}</div>
-          <div class="tree-label">Approval</div>
-          <div class="tree-row"><strong>Uncertified structural preview</strong></div>
-        </aside>
+      app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+        ${engineeringBarHTML(Boolean(girder))}
         <section class="viewport"><div id="engineering-scene"></div>
           <div class="hud">Global beam stress colors · not shell FEM</div>
           ${girder?`<div class="hull-fem-3d-legend" id="girder-3d-legend">
@@ -1440,12 +1403,20 @@ async function engineeringPage(){
             type="checkbox" ${girderForm.axisConfirmed?"checked":""}>
             World X is the ship's longitudinal direction, and mass coordinates are in metres.</label>
           ${panel.inspector}
-        </aside>
+        
+          <details class="about-case"><summary>Om modellen</summary>
+          <div class="tree-label">Global structure model</div>
+          <div class="tree-row selected"><span>⌗</span>Euler–Bernoulli beam approximation</div>
+          <div class="tree-label">Geometry</div>
+          <div class="tree-row">World X: ${bounds.min[0].toFixed(2)}–${bounds.max[0].toFixed(2)} m</div>
+          <div class="tree-row">World Z: ${bounds.min[2].toFixed(2)}–${bounds.max[2].toFixed(2)} m</div>
+          <div class="tree-label">Support idealisation</div>
+          <div class="tree-row">${girder?.buoyancyTransfer?(girder.supportModel==="floating-equilibrium"?"Numerical pin/roller, zero reaction required":"Explicit pin/roller fixture with reactions"):"Pinned/roller fixture · gravity only"}</div>
+          <div class="tree-label">Approval</div>
+          <div class="tree-row"><strong>Uncertified structural preview</strong></div>
+        </details></aside>
         <section class="results"><div class="results-summary">${panel.summary}</div>
           ${panel.results}</section>
-        <footer class="statusbar"><span>Global beam FEM · linear static</span>
-          <span>Manual E, I and support assumptions</span>
-          <span>${girder?.buoyancyTransfer?(girder.supportModel==="floating-equilibrium"?"Force-balanced floating beam reference":"Hydro pressure + mass · fixture supports"):"No hydro pressure; gravity-only fixture"}</span></footer>
       </main>`;
       bindNav();bindEngineeringModelSelector();
       mountWorkspaceResultsResize(app.querySelector(".workspace"));
@@ -1572,22 +1543,19 @@ async function engineeringPage(){
       if(renderId!==engineeringRenderId)return;
       const structure=structurePanelHTML(fixture,{loadFy:structureLoadKn*1000,loadPosition:structureLoadPosition});
       const caseModel=structure.model;
-      app.innerHTML=top("engineering")+`<main class="workspace">
-        <div class="workspace-bar"><strong>${caseModel.name}</strong>${engineeringModelSelectHTML()}${engineeringExportButtonHTML()}<div class="mode-tabs">
-          ${modes.map(mode=>`<button data-engineering-mode="${mode}" class="${engineeringMode===mode?"active":""}">${mode}</button>`).join("")}
-        </div></div>
-        <aside class="tree">
+      app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+        ${engineeringBarHTML(true)}
+        <section class="viewport">${structure.viewport}<div class="hud">2D frame FEM · Euler–Bernoulli</div></section>
+        <aside class="inspector">${structure.inspector}
+          <details class="about-case"><summary>Om modellen</summary>
           <div class="tree-label">Frame nodes</div>
           ${caseModel.nodes.map(node=>`<div class="tree-row"><span>○</span>${node.id} <span class="muted">(${node.x}, ${node.y})</span></div>`).join("")}
           <div class="tree-label">Elements</div>
           ${caseModel.elements.map(element=>`<div class="tree-row"><span>─</span>${element.id} <span class="muted">${element.n1}→${element.n2}</span></div>`).join("")}
           <div class="tree-label">Capability</div>
           <div class="tree-row selected"><span>✓</span><span class="tree-row-copy">Structure<small>${capabilityLabel(capability)}</small></span></div>
-        </aside>
-        <section class="viewport">${structure.viewport}<div class="hud">2D frame FEM · Euler–Bernoulli</div></section>
-        <aside class="inspector">${structure.inspector}</aside>
+        </details></aside>
         <section class="results"><div class="results-summary">${structure.summary}</div>${structure.results}</section>
-        <footer class="statusbar"><span>Units SI</span><span>2D frame</span><span>${capabilityLabel(capability)}</span><span class="top-spacer"></span><span>Linear static</span></footer>
       </main>`;
       bindNav();
       bindEngineeringModelSelector();
@@ -1662,11 +1630,11 @@ async function engineeringPage(){
       const fixture=await loadResistanceFixture();
       if(renderId!==engineeringRenderId)return;
       const resistance=resistancePanelHTML(fixture,{speedKnots:resistanceSpeedKn});
-      app.innerHTML=top("engineering")+`<main class="workspace">
-        <div class="workspace-bar"><strong>${fixture.name}</strong>${engineeringModelSelectHTML()}${engineeringExportButtonHTML()}<div class="mode-tabs">
-          ${modes.map(mode=>`<button data-engineering-mode="${mode}" class="${engineeringMode===mode?"active":""}">${mode}</button>`).join("")}
-        </div></div>
-        <aside class="tree">
+      app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+        ${engineeringBarHTML(true)}
+        <section class="viewport">${resistance.viewport}<div class="hud">Resistance · friction baseline</div></section>
+        <aside class="inspector">${resistance.inspector}
+          <details class="about-case"><summary>Om modellen</summary>
           <div class="tree-label">Method</div>
           <div class="tree-row selected"><span>≈</span>ITTC-1957 friction line</div>
           <div class="tree-label">Inputs</div>
@@ -1674,11 +1642,8 @@ async function engineeringPage(){
           <div class="tree-row"><span>S</span>Wetted surface <span class="muted">${fixture.wettedSurface} m²</span></div>
           <div class="tree-label">Capability</div>
           <div class="tree-row selected"><span>✓</span><span class="tree-row-copy">Resistance<small>${capabilityLabel(capability)}</small></span></div>
-        </aside>
-        <section class="viewport">${resistance.viewport}<div class="hud">Resistance · friction baseline</div></section>
-        <aside class="inspector">${resistance.inspector}</aside>
+        </details></aside>
         <section class="results"><div class="results-summary">${resistance.summary}</div>${resistance.results}</section>
-        <footer class="statusbar"><span>Units SI</span><span>ITTC-1957</span><span>${capabilityLabel(capability)}</span><span class="top-spacer"></span><span>Not total resistance</span></footer>
       </main>`;
       bindNav();
       bindEngineeringModelSelector();
@@ -1732,14 +1697,8 @@ async function engineeringPage(){
 
       if(!capability.enabled||sourceThruster&&!hasForceModel){
         const ratedPower=Number(sourceCase.ratedPowerKw);
-        app.innerHTML=top("engineering")+`<main class="workspace">
-          <div class="workspace-bar"><strong>${documentModel.name}</strong>${engineeringModelSelectHTML()}${engineeringExportButtonHTML()}<div class="mode-tabs">
-            ${modes.map(mode=>`<button data-engineering-mode="${mode}" class="${engineeringMode===mode?"active":""}">${mode}</button>`).join("")}
-          </div></div>
-          <aside class="tree">
-            <div class="tree-label">Sourced thruster components</div>
-            ${thrusters.map(component=>{const semantic=componentSemantic(component);return `<div class="tree-row ${component.id===sourceThruster.id?"selected":""}" data-propulsion-component="${component.id}"><span>◎</span><span class="tree-row-copy">${component.name}<small>${semantic.subtype||semantic.role}</small></span></div>`}).join("")}
-          </aside>
+        app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+          ${engineeringBarHTML(true)}
           <section class="viewport"><div id="engineering-scene" class="engineering-scene"></div><div class="hud">Propulsion · sourced geometry</div></section>
           <aside class="inspector">
             <h3>${sourceThruster?.name||"Propulsion capability"}</h3>
@@ -1750,11 +1709,14 @@ async function engineeringPage(){
             <div class="readout"><span>Force model</span><strong class="status-warn">${hasForceModel?"Configured":"Not configured"}</strong></div>
             <p class="muted hydro-note">${capability.reason||"Geometry and component identity are sourced. Thrust, actuator diameter and local thrust axis are intentionally not inferred from rated power or appearance."}</p>
             ${capability.requirements?.length?`<div class="engineering-requirements"><strong>Required before analysis</strong><ul>${capability.requirements.map(item=>`<li>${item}</li>`).join("")}</ul></div>`:""}
-          </aside>
+          
+          <details class="about-case" open><summary>Om modellen</summary>
+            <div class="tree-label">Sourced thruster components</div>
+            ${thrusters.map(component=>{const semantic=componentSemantic(component);return `<div class="tree-row ${component.id===sourceThruster.id?"selected":""}" data-propulsion-component="${component.id}"><span>◎</span><span class="tree-row-copy">${component.name}<small>${semantic.subtype||semantic.role}</small></span></div>`}).join("")}
+          </details></aside>
           <section class="results"><div class="results-summary"><strong>Propulsion analysis blocked</strong><div class="readout"><span>Reason</span><strong>Missing force model</strong></div></div>
             <div class="engineering-empty-analysis"><strong>No fabricated thrust result</strong><p>Add sourced or explicitly assumed thrust/diameter/axis metadata before actuator-disk and rigid-body force/moment analysis is enabled.</p></div>
           </section>
-          <footer class="statusbar"><span>Units SI</span><span>${capabilityLabel(capability)}</span><span>No thrust assumption</span><span class="top-spacer"></span><span>ModelDocument</span></footer>
         </main>`;
 
         bindNav();
@@ -1831,11 +1793,11 @@ async function engineeringPage(){
         }
       );
 
-      app.innerHTML=top("engineering")+`<main class="workspace">
-        <div class="workspace-bar"><strong>${sourceThruster?.name||fixture.name}</strong>${engineeringModelSelectHTML()}${engineeringExportButtonHTML()}<div class="mode-tabs">
-          ${modes.map(mode=>`<button data-engineering-mode="${mode}" class="${engineeringMode===mode?"active":""}">${mode}</button>`).join("")}
-        </div></div>
-        <aside class="tree">
+      app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+        ${engineeringBarHTML(true)}
+        <section class="viewport">${propulsion.viewport}<div class="hud">Propulsion · ${sourceThruster?.name||"fixture"}</div></section>
+        <aside class="inspector">${propulsion.inspector}
+          <details class="about-case" open><summary>Om modellen</summary>
           <div class="tree-label">Thruster components</div>
           ${thrusters.length?thrusters.map(component=>{const semantic=componentSemantic(component);return `<div class="tree-row ${component.id===sourceThruster?.id?"selected":""}" data-propulsion-component="${component.id}"><span>◎</span><span class="tree-row-copy">${component.name}<small>${semantic.subtype||semantic.role}</small></span></div>`}).join(""):'<div class="tree-row"><span>○</span>No tagged thruster</div>'}
           <div class="tree-label">Method</div>
@@ -1845,11 +1807,8 @@ async function engineeringPage(){
           <div class="tree-row"><span>D</span>Diameter <span class="muted">${sourceCase.diameter??"fixture"} m</span></div>
           <div class="tree-row"><span>→</span>Axis <span class="muted">${Array.isArray(sourceCase.axis)?sourceCase.axis.join(", "):"not set"}</span></div>
           <div class="tree-row"><span>↝</span>OpenFOAM body force <span class="muted">later</span></div>
-        </aside>
-        <section class="viewport">${propulsion.viewport}<div class="hud">Propulsion · ${sourceThruster?.name||"fixture"}</div></section>
-        <aside class="inspector">${propulsion.inspector}</aside>
+        </details></aside>
         <section class="results"><div class="results-summary">${propulsion.summary}</div>${propulsion.results}</section>
-        <footer class="statusbar"><span>Units SI</span><span>Momentum theory</span><span>Source ${sourceThruster?"ModelDocument":"fixture"}</span><span class="top-spacer"></span><span>Ideal estimate</span></footer>
       </main>`;
 
       bindNav();
@@ -1902,17 +1861,11 @@ async function engineeringPage(){
 
   if(!engineeringDocument){
     const fallback=configuredComponents||[];
-    app.innerHTML=top("engineering")+`<main class="workspace">
-      <div class="workspace-bar"><strong>${model.name}</strong>${engineeringModelSelectHTML()}<div class="mode-tabs">
-        ${modes.map(mode=>`<button data-engineering-mode="${mode}" class="${engineeringMode===mode?"active":""}">${mode}</button>`).join("")}
-      </div></div>
-      <aside class="tree"><div class="tree-label">Components</div>
-        ${fallback.map(c=>`<div class="tree-row" style="padding-left:${8+depthFor(c,fallback)*16}px">${c.type==="assembly"?"▾":"○"} ${c.name}</div>`).join("")}
-      </aside>
+    app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+      ${engineeringBarHTML(null)}
       <section class="viewport"><div class="engineering-loading"><strong>Loading ${model.format}</strong><span>${model.sourcePath}</span></div></section>
       <aside class="inspector"><h3>Model</h3><p class="muted">Parsing component hierarchy and geometry…</p></aside>
       <section class="results"><div class="results-summary"><strong>Preparing workspace</strong></div><div class="chart"></div></section>
-      <footer class="statusbar"><span>Units SI</span><span class="top-spacer"></span><span>Loading model…</span></footer>
     </main>`;
     bindNav();
     bindEngineeringModelSelector();
@@ -2262,21 +2215,20 @@ async function engineeringPage(){
     <div class="readout"><span>Topology</span><strong class="${diagnostics.watertight?"status-ok":"status-warn"}">${diagnostics.watertight?"Watertight":"Check geometry"}</strong></div>
     <div class="readout"><span>Size</span><strong>${diagnostics.bounds.size.map(v=>v.toFixed(3)).join(" × ")} m</strong></div>
     <div class="readout"><span>Format</span><strong>${documentModel.format}</strong></div>`;
-  const resultContent=hydro?hydro.results:`<div class="chart"><svg viewBox="0 0 700 170"><path d="M20 135 C90 132 122 80 190 92 S315 60 372 82 S502 35 675 46" fill="none" stroke="var(--accent)" stroke-width="3"/><path d="M20 145H680M20 20V145" stroke="var(--line-strong)"/></svg></div>`;
+  const resultContent=hydro?hydro.results:partsTableHTML(diagnostics);
   // Waterline is now an actual 3D surface/mesh contour, never a viewport-positioned CSS line.
 
-  app.innerHTML=top("engineering")+`<main class="workspace ${model.id==="munin"?"munin-workspace":""}">
-    <div class="workspace-bar"><strong>${documentModel.name}</strong>${engineeringModelSelectHTML()}${engineeringExportButtonHTML()}<div class="mode-tabs">
-      ${modes.map(mode=>`<button data-engineering-mode="${mode}" class="${engineeringMode===mode?"active":""}">${mode}</button>`).join("")}
-    </div></div>
-    <aside class="tree"><input id="component-filter" aria-label="Filter components by name, role or subsystem" placeholder="Filter name, role or subsystem"><div class="tree-label">Semantic assembly</div>
+  const tree=`<input id="component-filter" aria-label="Filter components by name, role or subsystem" placeholder="Filter name, role or subsystem"><div class="tree-label">Semantic assembly</div>
       <div id="component-tree">${uiComponents.map(component=>{
         const semantic=componentSemantic(component);
         const semanticLabel=semantic.subtype||semantic.role||component.type;
         const searchable=[component.name,semantic.role,semantic.subtype,semantic.subsystem,...semantic.tags].filter(Boolean).join(" ").toLowerCase();
         return `<div class="tree-row ${component.id===selectedComponentId?"selected":""}" data-component="${component.id}" data-component-name="${searchable}" style="padding-left:${8+depthFor(component,uiComponents)*16}px"><span class="tree-role-icon">${engineeringRoleIcon(component)}</span><span class="tree-row-copy">${component.name}<small>${semanticLabel}${semantic.subsystem?` · ${semantic.subsystem}`:""}</small></span></div>`;
       }).join("")}</div>
-    </aside>
+    `;
+  app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+    ${engineeringBarHTML(true)}
+    ${engineeringMode==="Model"?`<aside class="tree">${tree}</aside>`:""}
     <section class="viewport"><div id="engineering-scene" class="engineering-scene"></div><div class="hud">${engineeringMode==="Hydro"?"Hydro · 3D waterline and hull intersection":"Selected: "+(selected?.name||"—")}</div></section>
     <aside class="inspector">${inspector}
       ${engineeringMode==="Hydro"||engineeringMode==="Model"?
@@ -2287,9 +2239,9 @@ async function engineeringPage(){
           <span id="engineering-water-status" role="status">Loading 3D hull intersection…</span>
           <small>Geometric preview only. Still-water Hydro and imported wave records are separate calculations.</small>
         </section><div id="engineering-wave-tools"></div>`:""}
-    </aside>
+    
+          ${engineeringMode==="Model"?"":`<details class="about-case"><summary>Deler</summary>${tree}</details>`}</aside>
     <section class="results"><div class="results-summary">${summary}</div>${resultContent}</section>
-    <footer class="statusbar"><span>Units SI</span><span>Source ${documentModel.unit}</span><span>Mode ${engineeringMode}</span><span>Semantic ModelDocument</span><span class="top-spacer"></span><span>Ready</span></footer>
   </main>`;
 
   bindNav();
@@ -2437,7 +2389,7 @@ async function engineeringPage(){
   let sceneHandle=null;
   const updateSelection=component=>{
     if(!component)return;
-    selectedComponentId=component.id;
+    selectedComponentId=pickedComponentId=component.id;
     app.querySelectorAll("[data-component]").forEach(row=>row.classList.toggle("selected",row.dataset.component===component.id));
     const semantic=componentSemantic(component);
     const name=app.querySelector("#prop-component");
@@ -2451,7 +2403,7 @@ async function engineeringPage(){
   };
 
   mountModelScene(app.querySelector("#engineering-scene"),documentModel,{
-    showSidebar:false,selectedComponentId,onSelect:updateSelection
+    showSidebar:false,selectedComponentId:pickedComponentId,onSelect:updateSelection
   }).then(handle=>{
     if(renderId!==engineeringRenderId){handle.cleanup();return}
     sceneHandle=handle;
@@ -2495,6 +2447,10 @@ async function engineeringPage(){
     const component=uiComponents.find(c=>c.id===row.dataset.component);
     if(!component)return;
     updateSelection(component);sceneHandle?.selectById(component.id);
+  });
+  app.querySelectorAll("[data-part-select]").forEach(button=>button.onclick=()=>{
+    const component=uiComponents.find(c=>c.id===button.dataset.partSelect);
+    if(component){updateSelection(component);sceneHandle?.selectById(component.id)}
   });
   app.querySelector("#component-filter")?.addEventListener("input",event=>{
     const query=event.target.value.trim().toLowerCase();
@@ -2658,7 +2614,7 @@ async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSce
   // Invalidate pending async engineering model loads when navigating to a
   // different route. Otherwise a slow WebGL/model promise may overwrite CAD,
   // KISSsoft, Tools or a document viewer after its page has already mounted.
-  const isEngineeringWorkspace=/^\/engineering(?:\/(?:model|hydro|structure|resistance|propulsion))?$/i.test(path);
+  const isEngineeringWorkspace=/^\/engineering\/(?:model|hydro|structure|resistance|propulsion)$/i.test(path);
   if(!isEngineeringWorkspace){
     engineeringRenderId++;
     engineeringCleanup?.();
@@ -2690,7 +2646,7 @@ async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSce
   app.innerHTML=top("engineering")+cadToolHTML();
   bindNav();cadToolCleanup=mountCADTool(app,{open:path.split("/")[3]||""});return;
 }
-if(path==="/engineering/kisssoft"){document.documentElement.dataset.lens="workspace";app.innerHTML=top("engineering")+kisssoftPageHTML();bindNav();kisssoftCleanup=mountKisssoft(app);return;}if(path==="/projects"||path==="/projects/")return projectsPage();if(path==="/tools")return toolsPage();if(path==="/tools/vault")return vaultToolPage();if(path==="/tools/python")return pythonToolPage();if(path==="/tools/fluid")return fluidToolPage();if(path==="/tools/model-inspector")return modelInspectorPage();if(path==="/tools/chemistry-editor")return chemEditorPage();if(path==="/tools/coolprop")return coolPropToolPage();if(path==="/tools/periodic")return periodicToolPage();if(path==="/tools/crystal")return crystalToolPage();if(path==="/mobile-preview")return mobilePreviewPage();if(path==="/settings/theme-studio/manual")return themeStudioPage("manual");if(path==="/settings/theme-studio/image")return themeStudioPage("image");const settingsMatch=path.match(/^\/settings(?:\/(appearance|connections|courses|engineering|privacy|advanced))?$/);if(settingsMatch){settingsSection=settingsMatch[1]||"appearance";return settingsPage();}const engineering=path.match(/^\/engineering(?:\/(model|hydro|structure|resistance|propulsion))?$/i);if(engineering){const requested=engineering[1]||"model";engineeringMode=requested.charAt(0).toUpperCase()+requested.slice(1).toLowerCase();return engineeringPage()}
+if(path==="/engineering/kisssoft"){document.documentElement.dataset.lens="workspace";app.innerHTML=top("engineering")+kisssoftPageHTML();bindNav();kisssoftCleanup=mountKisssoft(app);return;}if(path==="/projects"||path==="/projects/")return projectsPage();if(path==="/tools")return toolsPage();if(path==="/tools/vault")return vaultToolPage();if(path==="/tools/python")return pythonToolPage();if(path==="/tools/fluid")return fluidToolPage();if(path==="/tools/model-inspector")return modelInspectorPage();if(path==="/tools/chemistry-editor")return chemEditorPage();if(path==="/tools/coolprop")return coolPropToolPage();if(path==="/tools/periodic")return periodicToolPage();if(path==="/tools/crystal")return crystalToolPage();if(path==="/mobile-preview")return mobilePreviewPage();if(path==="/settings/theme-studio/manual")return themeStudioPage("manual");if(path==="/settings/theme-studio/image")return themeStudioPage("image");const settingsMatch=path.match(/^\/settings(?:\/(appearance|connections|courses|engineering|privacy|advanced))?$/);if(settingsMatch){settingsSection=settingsMatch[1]||"appearance";return settingsPage();}const engineering=path.match(/^\/engineering(?:\/(model|hydro|structure|resistance|propulsion))?$/i);if(engineering){if(!engineering[1])return engineeringStartPage();const requested=engineering[1];engineeringMode=requested.charAt(0).toUpperCase()+requested.slice(1).toLowerCase();return engineeringPage()}
   // Only the start page falls through to the portfolio. A mistyped or outdated
   // link gets an explicit Not found page instead of silently showing the start page.
   if(isStartRoute(path))return portfolioPage();

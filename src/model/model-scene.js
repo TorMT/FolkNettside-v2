@@ -32,7 +32,7 @@ export async function mountModelScene(container,documentModel,options={}){
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.localClippingEnabled=true;
   const scene=new THREE.Scene();
-  scene.background=new THREE.Color(0x081820);
+  scene.background=new THREE.Color(0x07090c);
   scene.up.set(0,0,1);
   const camera=new THREE.PerspectiveCamera(45,1,0.001,100000);
   camera.up.set(0,0,1);
@@ -41,10 +41,11 @@ export async function mountModelScene(container,documentModel,options={}){
   controls.screenSpacePanning=true;
   // Fusion-style navigation preset: middle mouse pans, Shift + middle orbits.
   controls.mouseButtons.MIDDLE=THREE.MOUSE.PAN;
-  scene.add(new THREE.HemisphereLight(0xd8edf5,0x24313a,2.2));
-  const key=new THREE.DirectionalLight(0xffffff,2.4);
-  key.position.set(4,6,8);
-  scene.add(key);
+  // A warm key from the front, a cool rim from behind and a little light from below, so edges read on black.
+  scene.add(new THREE.HemisphereLight(0xe6eef5,0x2a333c,1.15));
+  for(const [color,power,x,y,z] of [[0xfff3e6,2.3,5,-4,9],[0xa9cdf2,1.7,-6,5,3],[0xffffff,.7,1,-8,1]]){
+    const light=new THREE.DirectionalLight(color,power);light.position.set(x,y,z);scene.add(light);
+  }
 
   const alignmentGroup=new THREE.Group();
   const waveMotionGroup=new THREE.Group();
@@ -56,7 +57,7 @@ export async function mountModelScene(container,documentModel,options={}){
   attitudeGroup.add(root);
   const meshes=[];
   const scale=documentModel.unitScaleToMeters||1;
-  const baseColor=new THREE.Color(0x8aa7b5);
+  const baseColor=new THREE.Color(0xb4bec6);
   let appearanceOpacity=1;
   let selectedMesh=null;
   let hullContourOn=false;
@@ -69,7 +70,9 @@ export async function mountModelScene(container,documentModel,options={}){
     geometry.computeVertexNormals();
     geometry.computeBoundingBox();
     geometry.computeBoundingSphere();
-    const material=new THREE.MeshStandardMaterial({color:baseColor.clone(),roughness:.72,metalness:.06});
+    const material=new THREE.MeshStandardMaterial({color:baseColor.clone(),roughness:.58,metalness:.12,
+      // Shared corners on a coarse mesh give smeared shading; a box should look like a box.
+      flatShading:(component.geometry.indices?.length||component.geometry.positions.length)/3<200});
     const mesh=new THREE.Mesh(geometry,material);
     mesh.userData.component=component;
     if(component.transform){
@@ -302,7 +305,7 @@ export async function mountModelScene(container,documentModel,options={}){
     selectedMesh=mesh||null;
     for(const item of meshes){
       const isOther=Boolean(mesh)&&item!==mesh;
-      item.material.color.copy(hullContourOn?new THREE.Color(0xffffff):item===mesh?new THREE.Color(0xb3157a):baseColor);
+      item.material.color.copy(hullContourOn?new THREE.Color(0xffffff):item===mesh?new THREE.Color(0xff9a4d):baseColor);
       item.material.opacity=isOther?Math.min(appearanceOpacity,.32):appearanceOpacity;
       item.material.transparent=item.material.opacity<1;
     }
@@ -859,8 +862,9 @@ export async function mountModelScene(container,documentModel,options={}){
   controls.addEventListener("change",draw);
   const observer=new ResizeObserver(resize);
   observer.observe(canvas);
-  resetView();
+  // The fit depends on the shape of the view, so the size comes first.
   resize();
+  resetView();
 
   if(selectedComponentId){
     const initial=meshes.find(mesh=>mesh.userData.component.id===selectedComponentId);

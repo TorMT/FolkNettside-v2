@@ -123,7 +123,7 @@ export async function mountCrystalViewer(container,state={}){
   renderer.outputColorSpace=THREE.SRGBColorSpace;
 
   const scene=new THREE.Scene();
-  scene.background=new THREE.Color(0x081820);
+  scene.background=new THREE.Color(0x07090c);
   const camera=new THREE.PerspectiveCamera(42,1,.01,1000);
   scene.add(new THREE.HemisphereLight(0xd8edf5,0x24313a,2.4));
   const key=new THREE.DirectionalLight(0xffffff,2.2);

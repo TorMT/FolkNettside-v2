@@ -12,7 +12,7 @@ export async function mountKisssoftPair3D(target,model){
  if(!target.isConnected)return ()=>{};
  const canvas=document.createElement("canvas");
  canvas.dataset.helixBeta=String(Number(model.beta||0));
- canvas.style.cssText="display:block;width:100%;height:400px;border-radius:10px;background:#081820";
+ canvas.style.cssText="display:block;width:100%;height:400px;border-radius:10px;background:#07090c";
  const panel=document.createElement("div");
  panel.className="kisssoft-assembly-controls";
  panel.innerHTML='<button type="button" class="btn" data-gear-play>Pause motion</button>'+
@@ -22,7 +22,7 @@ export async function mountKisssoftPair3D(target,model){
  target.replaceChildren(canvas,panel);
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
- const scene=new THREE.Scene();scene.background=new THREE.Color(0x081820);
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x07090c);
  scene.add(new THREE.HemisphereLight(0xd8ecf7,0x243e52,2.1));
  const sunLight=new THREE.DirectionalLight(0xffffff,2.5);
  sunLight.position.set(100,130,240);scene.add(sunLight);

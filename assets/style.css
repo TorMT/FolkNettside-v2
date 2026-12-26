@@ -90,7 +90,7 @@
 .hljs-keyword,.hljs-selector-tag,.hljs-literal{color:#ff8ac5}.hljs-string,.hljs-attr{color:#b7d97a}.hljs-number,.hljs-symbol{color:#edbf69}.hljs-comment,.hljs-quote{color:#6f8d9f}.hljs-title,.hljs-function{color:#8ac8ff}.hljs-built_in,.hljs-type{color:#79d8d3}
 .video-shell{min-height:100%;display:grid;place-items:center;background:#000;position:relative}.video-resume{position:absolute;left:14px;bottom:14px;background:rgb(0 0 0 / .65);color:#dce9ef;padding:6px 9px;border-radius:6px;font-size:12px}
 
-.three-stage{height:100%;min-height:520px;display:grid;grid-template-columns:minmax(0,1fr) 220px;background:#081820}.three-canvas{display:block;width:100%;height:100%;min-height:520px}.three-components{background:var(--surface);border-left:1px solid var(--line);padding:10px;overflow:auto}.three-components-title{font-size:12px;font-weight:800;color:var(--ink-2);padding:5px 7px 9px}.three-components button{width:100%;border:0;background:none;color:var(--ink);display:flex;gap:8px;padding:8px;border-radius:6px;text-align:left;cursor:pointer}.three-components button.active{background:var(--accent-soft);color:var(--accent-ink);font-weight:750}
+.three-stage{height:100%;min-height:520px;display:grid;grid-template-columns:minmax(0,1fr) 220px;background:#07090c}.three-canvas{display:block;width:100%;height:100%;min-height:520px}.three-components{background:var(--surface);border-left:1px solid var(--line);padding:10px;overflow:auto}.three-components-title{font-size:12px;font-weight:800;color:var(--ink-2);padding:5px 7px 9px}.three-components button{width:100%;border:0;background:none;color:var(--ink);display:flex;gap:8px;padding:8px;border-radius:6px;text-align:left;cursor:pointer}.three-components button.active{background:var(--accent-soft);color:var(--accent-ink);font-weight:750}
 @media(max-width:760px){.three-stage{grid-template-columns:1fr}.three-components{display:none}}
 
 .field{display:block;margin:14px 0 18px}.field>span{display:block;font-size:12px;color:var(--ink-2);margin-bottom:6px}.field input{width:110px;border:1px solid var(--line);background:var(--surface-sunk);color:var(--ink);padding:8px 10px;border-radius:7px}
@@ -167,7 +167,7 @@
 .periodic-controls{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}.periodic-controls .field{margin:0}.periodic-controls input,.periodic-controls select{width:100%;border:1px solid var(--line);background:var(--surface-sunk);color:var(--ink);padding:8px 9px;border-radius:7px}.periodic-controls .field>div{display:flex;gap:6px;align-items:center}.periodic-meta{margin:12px 0;color:var(--ink-2);font-size:12px}.periodic-table-wrap{overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}.periodic-table{display:grid;grid-template-columns:repeat(18,minmax(54px,1fr));grid-template-rows:repeat(7,76px);gap:5px;min-width:1080px}.periodic-element{position:relative;border:1px solid var(--line);background:var(--surface-sunk);color:var(--ink);border-radius:7px;padding:6px;cursor:pointer;text-align:left}.periodic-element:hover,.periodic-element.selected{border-color:var(--accent);background:var(--accent-soft)}.periodic-element.filtered{opacity:.12}.periodic-number{position:absolute;top:4px;right:6px;font-size:9px;color:var(--ink-3)}.periodic-element strong{display:block;font-size:20px}.periodic-element small{display:block;font-size:9px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.periodic-phase{display:inline-block;margin-top:5px;font-size:8px;text-transform:uppercase;letter-spacing:.05em}.phase-solid{color:var(--ink-2)}.phase-liquid{color:var(--accent)}.phase-gas{color:#4aa2d8}.periodic-detail{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;grid-template-columns:90px 1fr;gap:18px}.periodic-detail .hydro-grid{grid-column:1/-1}.periodic-detail-symbol{width:82px;height:82px;border:2px solid var(--accent);border-radius:12px;display:grid;place-items:center;font-size:36px;font-weight:800}.periodic-detail h2{margin:4px 0 5px}
 @media(max-width:900px){.periodic-controls{grid-template-columns:1fr 1fr}.periodic-detail{grid-template-columns:70px 1fr}.periodic-detail-symbol{width:64px;height:64px;font-size:28px}}
 
-.crystal-tool-layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px}.crystal-stage-wrap{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}.crystal-stage{height:min(66vh,650px);min-height:480px;background:#081820}.crystal-stage .three-canvas{width:100%;height:100%;min-height:480px}.crystal-stage-wrap .model-meta{border-top:1px solid var(--line)}
+.crystal-tool-layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px}.crystal-stage-wrap{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}.crystal-stage{height:min(66vh,650px);min-height:480px;background:#07090c}.crystal-stage .three-canvas{width:100%;height:100%;min-height:480px}.crystal-stage-wrap .model-meta{border-top:1px solid var(--line)}
 @media(max-width:900px){.crystal-tool-layout{grid-template-columns:1fr}.crystal-stage{height:480px}}
 
 .periodic-controls{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -763,7 +763,7 @@
 .model-inspector-layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:14px}
 .model-inspector-controls{max-height:calc(100vh - 128px);overflow:auto}
 .model-inspector-main{min-width:0;display:grid;grid-template-rows:minmax(520px,68vh) auto;gap:12px}
-.model-inspector-stage{min-height:520px;background:#081820;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.model-inspector-stage{min-height:520px;background:#07090c;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .model-inspector-stage .three-stage{height:100%;min-height:520px}
 .model-inspector-stage .three-canvas{height:100%;min-height:520px}
 .model-inspector-results{min-width:0}
@@ -975,7 +975,7 @@
 /* One ModelScene and one set of controls for STL, 3MF and convertible Fusion
    assemblies. Keep the 3D viewport responsive independently of long tools. */
 .model-viewer-workbench{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,285px);height:100%;min-height:0;min-width:0;background:var(--surface)}
-.model-viewer-stage{min-height:0;min-width:0;overflow:hidden;background:#081820}
+.model-viewer-stage{min-height:0;min-width:0;overflow:hidden;background:#07090c}
 .model-viewer-stage .three-stage,.model-viewer-stage .three-canvas{height:100%;min-height:0}
 .model-viewer-inspector{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;background:var(--surface);border-left:1px solid var(--line);color:var(--ink)}
 .model-viewer-section{padding:12px;border-bottom:1px solid var(--line);display:grid;gap:10px}

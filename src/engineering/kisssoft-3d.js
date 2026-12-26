@@ -9,7 +9,7 @@ export async function mountKisssoft3D(target,model){
  const {THREE,OrbitControls}=await getThreeRuntime();
  if(!target.isConnected)return ()=>{};
  const canvas=document.createElement("canvas");
- canvas.style.cssText="display:block;width:100%;height:400px;border-radius:12px;background:#081820";
+ canvas.style.cssText="display:block;width:100%;height:400px;border-radius:12px;background:#07090c";
  const controlsUI=document.createElement("div");
  controlsUI.className="kisssoft-assembly-controls";
  controlsUI.innerHTML='<label><input type="checkbox" data-gear-housing checked> Show housing</label>'+
@@ -26,7 +26,7 @@ export async function mountKisssoft3D(target,model){
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
  const scene=new THREE.Scene();
- scene.background=new THREE.Color(0x081820);
+ scene.background=new THREE.Color(0x07090c);
  scene.add(new THREE.HemisphereLight(0xe4f5ff,0x284a64,2.2));
  const directional=new THREE.DirectionalLight(0xffffff,2.5);
  directional.position.set(100,100,160);scene.add(directional);
