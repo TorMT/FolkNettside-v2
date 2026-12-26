@@ -57,7 +57,7 @@ export async function mountViewer(root,resource,onBack){
       <button data-action="resetZoom" hidden>Nullstill visning</button>
       <button data-action="resetProgress" hidden>Nullstill fremdrift</button>
       <span class="top-spacer"></span>
-      ${isSource?'<button type="button" id="viewer-source-info" aria-controls="viewer-side-panel" aria-expanded="false">Om filen</button>':""}
+      ${isQuiz?"":`<button type="button" id="viewer-source-info" ${isSource?"":'class="viewer-info-mobile"'} aria-controls="viewer-side-panel" aria-expanded="false">Om filen</button>`}
       <button type="button" id="viewer-help-button" aria-haspopup="dialog" aria-controls="viewer-help-dialog" aria-expanded="false">Hjelp</button>
       <button type="button" id="viewer-full" ${document.fullscreenEnabled===false||!document.documentElement.requestFullscreen?"hidden":""}>Fullskjerm</button>
     </div>
@@ -147,7 +147,7 @@ export async function mountViewer(root,resource,onBack){
     if(expanded)detailsPanel?.querySelector("[data-viewer-panel]")?.focus();
   });
   detailsPanel?.addEventListener("keydown",event=>{
-    if(isSource&&event.key==="Escape"){
+    if(event.key==="Escape"&&root.querySelector(".viewer--source-info")){
       closeSourceDetails();detailsToggle?.focus();event.stopPropagation();
     }
   });

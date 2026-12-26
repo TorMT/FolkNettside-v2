@@ -231,3 +231,31 @@ main.study-catalog-page .study-catalog-course-section h2{font-size:26px;font-wei
 .office-page td p{margin:0}
 .office-page td{vertical-align:top}
 .office-slide .office-picture{max-height:340px}
+
+/* 3D previews fill the canvas and only their side panel scrolls */
+.viewer-canvas>.obj-viewer{height:100%;min-height:0;display:flex;flex-direction:column}
+.obj-viewer>.obj-viewer-scene{flex:1;min-height:0}
+.model-cad-shortcuts summary{cursor:pointer;min-height:32px}
+.viewer-canvas .archive-viewer td button{min-height:44px}
+.viewer-canvas>:is(.fusion-inspector){padding:18px clamp(12px,2vw,24px)}
+.viewer-canvas>.audio-viewer>a.btn{justify-self:start}
+@media(max-width:900px){.viewer-canvas>.obj-viewer{height:auto}}
+
+/* KaTeX equation numbers use the class "tag", which is also a pill elsewhere */
+.katex .tag{padding:0;margin:0;border:0;border-radius:0;background:none;color:inherit;font:inherit}
+.code-shell.is-formatted{background:var(--surface-sunk)}
+.code-shell.is-formatted .md-view>*{max-width:760px}
+.viewer-error-detail{font-size:14px;color:var(--ink-2)}
+.viewer-error-detail p{overflow-wrap:anywhere}
+
+/* Phones: the file details lie over the view when asked for */
+@media(min-width:761px){.viewer-toolbar .viewer-info-mobile{display:none}}
+@media(max-width:760px){
+  .viewer .viewer-main{position:relative}
+  .viewer.viewer--source-info .viewer-panel,.viewer.viewer--quiz-info .viewer-panel{display:block!important;position:absolute;z-index:9;inset:0 0 0 auto;width:min(320px,100%);max-height:100%;overflow:auto;box-sizing:border-box;background:var(--ground-study);box-shadow:-12px 0 28px rgba(0,0,0,.25)}
+  .viewer-toolbar{gap:4px}
+  .viewer-canvas .archive-viewer .data-table{min-width:0;width:100%}
+  .viewer-canvas .archive-viewer .data-table :is(td,th){padding:6px 8px}
+}
+.viewer-canvas :is(.python-workbench,.python-workbench-head,.python-cell,.python-cell-toolbar){min-width:0;max-width:100%}
+.viewer-canvas .python-workbench{grid-template-columns:minmax(0,1fr)}
