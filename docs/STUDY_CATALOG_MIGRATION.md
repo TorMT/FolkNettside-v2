@@ -34,3 +34,9 @@ The v2 directory offers search, study/specialization/cohort filtering and alphab
 - Regression fixtures check original record count/IDs, metadata, sorting/filtering, the copied local PDFs/JPEG, and the absence of legacy iframes. Browser smoke tests exercise both native catalogs and Viewer integration.
 - `LeseRavnen` remains a direct independent link to `https://tormt.github.io/LeseRavnen/`; no demo code or test-data collection was touched.
 - Temporary GitHub Actions source-inspection and migration workflows were deleted after the one-time import. Content changes must go through a normal reviewed repository update.
+
+## AndreKokSider: three sources (2026-12-26)
+
+The page joins `kok-sites.json` (the owner's original list, unchanged), `kok-perrur.json` (perrur's public list) and `kok-ntnu.json` (the owner's wider register). `mergeKokSources` lets perrur's rating, class and text win for pages he lists. He only lists chemistry, so his rows are MTKJ unless `studies` in `kok-ntnu.json` says otherwise. `closed` there marks pages that are gone.
+
+`.github/workflows/koksider-monthly.yml` runs `scripts/sync_perrur_koksider.py` on the first of each month. It fetches two fixed public files, parses them as text, refuses a list that has shrunk by more than 30 percent, and commits only on change. Do not edit `kok-perrur.json` by hand; add pages from other studies to `kok-ntnu.json`. The rating scale is written in that file.

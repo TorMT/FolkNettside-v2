@@ -16,6 +16,7 @@ globalThis.fetch=async url=>{
      ]
    }),{status:200,headers:{"Content-Type":"application/json"}});
  }
+ if(/kok-(?:perrur|ntnu)/.test(String(url)))return new Response("",{status:404});
  const isKok=String(url).includes("kok-sites");
  return new Response(JSON.stringify({
    schemaVersion:1,verified:true,source:"deterministic browser fixture",items:isKok?[

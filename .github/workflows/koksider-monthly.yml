@@ -1,0 +1,54 @@
+name: monthly-perrur-koksider
+on:
+  schedule:
+    # First day of each month. GitHub schedules are approximate.
+    - cron: '23 5 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: folk-v2-perrur-koksider
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test the parser before any network use
+        run: python -m unittest discover -s tests -p test_sync_perrur_koksider.py -v
+      - name: Read the public list
+        run: python scripts/sync_perrur_koksider.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Check the result with the site's own code
+        run: node --test tests/kok-register.test.mjs
+      - name: Commit only when the list has changed
+        id: list
+        run: |
+          set -euo pipefail
+          git add -- data/diverse/kok-perrur.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(koksider): sync perrur's list [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Publish the new list
+        if: steps.list.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/dispatches" -f ref=main

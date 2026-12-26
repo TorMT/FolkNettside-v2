@@ -152,10 +152,10 @@ export const DIVERSE_MODULES=[
     status:"native",
     access:"public",
     category:"Study",
-    summary:"29 studentnettsider fra originalkatalogen med studie, spesialisering, årskull, rating, søk og sortering.",
+    summary:"Folk-sider ved NTNU med studie, årskull og rating. Kjemisidene synkes fra perrur hver måned.",
     legacyUrl:null,
     storage:"versioned-catalog",
-    sync:"none"
+    sync:"monthly"
   }
 ];
 

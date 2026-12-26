@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "source": "perrur.folk.ntnu.no",
+  "sourceUrl": "https://perrur.folk.ntnu.no/",
+  "changedOn": "2026-12-26",
+  "items": [
+    {
+      "name": "Aleksaci",
+      "username": "aleksaci",
+      "status": "active",
+      "specialization": "Organisk",
+      "cohort": "26",
+      "rating": 5,
+      "description": "Her finner du haugevis av labrapporter og lite annet. Nyttige saker, så absolutt. Det er også en link til en veldig god Youtubevideo om hvordan man kan effektivisere rapportskriving."
+    },
+    {
+      "name": "Andreoto",
+      "username": "andreoto",
+      "status": "active",
+      "specialization": "Ingen",
+      "cohort": "29",
+      "rating": 3,
+      "description": ""
+    },
+    {
+      "name": "Andrhska",
+      "username": "andrhska",
+      "status": "active",
+      "specialization": "Ingen",
+      "cohort": "29",
+      "rating": 6,
+      "description": "Dette var første og største folksiden fra klasse 29. Her har han slått på stortromma hva grafisk angår, og det er kommet inn kok! STACK-kok er sjelden vare (min egen er en kaotisk pdf på 60 sider, derav at den ikke ligger ute). Det er masse ulike spill, og topptavle på Yatzy"
+    },
+    {
+      "name": "Annikemu",
+      "username": "annikemu",
+      "status": "active",
+      "specialization": "Irrelevant",
+      "cohort": "28",
+      "rating": 0,
+      "description": "Webkom, webkom, webkom. Her finner du fint lite kok, men bittelitt informasjon om et spekkhoggerangrep. Hvis du derimot skulle være nysgjerrig på reker får du vite lite."
+    },
+    {
+      "name": "Astrimys",
+      "username": "astrimys",
+      "status": "active",
+      "specialization": "Ingen",
+      "cohort": "27",
+      "rating": 4,
+      "description": "Astrid er riktignok fysmatter og ikke chemiker, men for oss i klasse 28 vet vi hvor mye nyttig kok/oppgaver som finnes her. Kjekt til eksamensøving. Stort sett gode LF."
+    },
+    {
+      "name": "Benjamli",
+      "username": "benjamli",
+      "status": "active",
+      "specialization": "Irrelevant",
+      "cohort": "28",
+      "rating": 0,
+      "description": "For øyeblikket er det kun levninger fra universitetsquizen her, men som webkom-medlem kan det fort dukke opp spennende greier her. Når han ikke lenger er pHormand da."
+    },
+    {
+      "name": "Danieabr",
+      "username": "danieabr",
+      "status": "active",
+      "specialization": "Anvendt teoretisk",
+      "cohort": "25",
+      "rating": 3,
+      "description": "Ba noen om flere gamlinger? Her er det faktisk ganske mye kok, om enn litt gammel. Nå driver han med PPU, så denne siden vil nok eksistere en stund til."
+    },
+    {
+      "name": "Datthind",
+      "username": "datthind",
+      "status": "active",
+      "specialization": "Ingen",
+      "cohort": "29",
+      "rating": 5,
+      "description": "Her har du litt konkrete tips til hvordan hvert fag funker, som er kjekt, i tillegg til selve koken. Mengden kok har faktisk kommet seg, men fyren fortsetter smørekampanjen mot meg, heller enn å ta til vettet og slutte på et av de to tunge studiene han går på i tillegg til å ha et kjent - og stort - antall verv."
+    },
+    {
+      "name": "Elineke",
+      "username": "elineke",
+      "status": "active",
+      "specialization": "Prosess",
+      "cohort": "28",
+      "rating": 4,
+      "description": "Webkom er jo som kjent pålagt å ha folksider. Her finner du pen grønn bakgrunn, dysfunksjonelt horoskop, motivasjon, og labrapportkok. Det kommer nok mer her etterhvert."
+    },
+    {
+      "name": "Erlesorl",
+      "username": "erlesorl",
+      "status": "closed",
+      "specialization": "Prosess",
+      "cohort": "24",
+      "rating": 9,
+      "description": ""
+    },
+    {
+      "name": "Evenble",
+      "username": "evenble",
+      "status": "active",
+      "specialization": "Irrelevant",
+      "cohort": "27",
+      "rating": 4,
+      "description": "Her er det en tidligere mattestudass med kok i binding, og noen koder i matte"
+    },
+    {
+      "name": "Gavinmk",
+      "username": "gavinmk",
+      "status": "active",
+      "specialization": "Ingen",
+      "cohort": "29",
+      "rating": 6,
+      "description": "Her er det greie mengder kok, morsom bakgrunn, gode vibes, og kanskje litt underholdning, memes og musikk etterhvert."
+    },
+    {
+      "name": "Haakoul",
+      "username": "haakoul",
+      "status": "active",
+      "specialization": "Mattek",
+      "cohort": "26",
+      "rating": 9,
+      "description": "Her er en til ganske omfattende side. Redactionen i pumpa mente designet er noe manglende, men det fungerer."
+    },
+    {
+      "name": "Hannaae",
+      "username": "hannaae",
+      "status": "active",
+      "specialization": "Ingen",
+      "cohort": "29",
+      "rating": 2,
+      "description": "Nå begynner klasse 29 å merke seg på banen! Her finner du litt mattekok, litt memes, og fete bakgrunner da. I tillegg er det en tekst jeg kun kan beskrive som forstyrrende. Også hvis du skulle ha glemt hvordan du kommer deg inn på HC-siden så har du linken her:)"
+    },
+    {
+      "name": "Heidifal",
+      "username": "heidifal",
+      "status": "active",
+      "specialization": "Ingen",
+      "cohort": "29",
+      "rating": 6,
+      "description": ""
+    },
+    {
+      "name": "Helleopd",
+      "username": "helleopd",
+      "status": "active",
+      "specialization": "Prosess",
+      "cohort": "27",
+      "rating": 4,
+      "description": "Har du noen gang følt behovet for en kokside som gir deg comic sans-vibe uten å bruke comic sans? Da er Helleopd siden for deg. Det finnes litt kok her, du må bare lete. Helle er også klasse 27, så det er relevant kok å finne i termo og strømning."
+    },
+    {
+      "name": "Ingriksa",
+      "username": "ingriksa",
+      "status": "active",
+      "specialization": "Mattek",
+      "cohort": "28",
+      "rating": 6,
+      "description": "Her finner du ikke så mye gossip som lovet, men du finner guide rundt i byen, og kok/hjelp i både Nome sin matte 4 og elektrokjemi"
+    },
+    {
+      "name": "Ingrisut",
+      "username": "ingrisut",
+      "status": "active",
+      "specialization": "Irrelevant",
+      "cohort": "26",
+      "rating": 0,
+      "description": "Her finner du lite kok. Det du derimot finner er gode drinkoppskrifter, drikkeleker, planter, samt en meget visuelt gjennomført side."
+    },
+    {
+      "name": "Jacobsr",
+      "username": "jacobsr",
+      "status": "closed",
+      "specialization": "Organisk",
+      "cohort": "24",
+      "rating": 4,
+      "description": ""
+    },
+    {
+      "name": "Jakobra",
+      "username": "jakobra",
+      "status": "closed",
+      "specialization": "Biotek",
+      "cohort": "25",
+      "rating": 7,
+      "description": "Her må man være litt oppi semestrene for å få nytte, og helst gå biotek. Men hvis man først gjør det, er det visstnok mye bra kok her. I tillegg finner du en haug med prokrastineringsmuligheter."
+    },
+    {
+      "name": "Jakobwh",
+      "username": "jakobwh",
+      "status": "active",
+      "specialization": "Organisk",
+      "cohort": "28",
+      "rating": 2,
+      "description": ""
+    },
+    {
+      "name": "Kaiabjo",
+      "username": "kaiabjo",
+      "status": "active",
+      "specialization": "Prosess",
+      "cohort": "28",
+      "rating": 3,
+      "description": ""
+    },
+    {
+      "name": "Kristbys",
+      "username": "kristbys",
+      "status": "active",
+      "specialization": "Organisk",
+      "cohort": "27",
+      "rating": 8,
+      "description": "Her også finner man en god del kok. Denne kan fort se ut som en rosa versjon av Haakoul, men dette er kanskje ikke så unaturlig for de som kjenner HC-folk."
+    },
+    {
+      "name": "Lasseihi",
+      "username": "lasseihi",
+      "status": "active",
+      "specialization": "Ingen",
+      "cohort": "29",
+      "rating": 3,
+      "description": "pHilip har fått seg kokside, og naturlig nok er det litt Chemikalen involvert, selv om det er en liten skrivefeil i tittelen på musikkdelen. Litt kok finner du også, men foreløpig er stort sett matteprosjekter og denslags."
+    },
+    {
+      "name": "Madshart",
+      "username": "madshart",
+      "status": "active",
+      "specialization": "Mattek",
+      "cohort": "28",
+      "rating": 0,
+      "description": "Her finner du fint lite kok, men litt oversikt over brygging kan du få. Men du må gjette passordet først da, lykke til!"
+    },
+    {
+      "name": "Marikist",
+      "username": "marikist",
+      "status": "active",
+      "specialization": "Prosess",
+      "cohort": "28",
+      "rating": 8,
+      "description": "Det første jeg så etter folksidekurset til webkom. En gammel teuse med en lilla kokside! Her finner du store mengder kok i oversiktlig format, samt... fanpage for Håkon og litt twilight-greier?"
+    },
+    {
+      "name": "Mayate",
+      "username": "mayate",
+      "status": "active",
+      "specialization": "Ingen",
+      "cohort": "29",
+      "rating": 3,
+      "description": "Her er det en side under utvikling, med kok i både uorganisk og labfaget."
+    },
+    {
+      "name": "Olaask",
+      "username": "olaask",
+      "status": "active",
+      "specialization": "Irrelevant",
+      "cohort": "27",
+      "rating": 0,
+      "description": "Denne er litt annerledes. Eid av en avdanket websjef, er det litt semifancy ting på gang bakom her, blant annet passordbeskyttet kok. Ikke at koken er faglig da, her finner du mer tips og triks som HC-medlem. Og masse bra memes."
+    },
+    {
+      "name": "Pauljg",
+      "username": "pauljg",
+      "status": "closed",
+      "specialization": "Prosess",
+      "cohort": "25",
+      "rating": 5,
+      "description": ""
+    },
+    {
+      "name": "Sihathas",
+      "username": "sihathas",
+      "status": "active",
+      "specialization": "Mattek",
+      "cohort": "26",
+      "rating": 3,
+      "description": "En ... innovativ .. måte å skrive disclaimer på. Men kok i rektek finner du, samt gamle eksamensoppgaver."
+    },
+    {
+      "name": "Thushara",
+      "username": "thushara",
+      "status": "active",
+      "specialization": "Irrelevant",
+      "cohort": "28",
+      "rating": 0,
+      "description": "Webkom også her. Sida er for øyeblikket ganske tom med unntak av en nedtellingsfunksjon, men den er i hvertfall pen."
+    },
+    {
+      "name": "Tormt",
+      "username": "tormt",
+      "status": "active",
+      "specialization": "Ingen",
+      "cohort": "29",
+      "rating": 6,
+      "description": ""
+    },
+    {
+      "name": "Vegargje",
+      "username": "vegargje",
+      "status": "active",
+      "specialization": "Mattek",
+      "cohort": "22",
+      "rating": 3,
+      "description": "Nå skraper du virkelig bånn av bøtta her, Vegard er godt i gang med PhD, så sannsynligheten for at du finner en øving som er identisk med den du sitter med er vel heller lav. Det du derimot kan finne er hjelp til å laste ned og sette opp programvare (om enn med litt suspekte filnavn..)"
+    },
+    {
+      "name": "Williada",
+      "username": "williada",
+      "status": "closed",
+      "specialization": "Prosess",
+      "cohort": "25",
+      "rating": 9,
+      "description": ""
+    },
+    {
+      "name": "Williaft",
+      "username": "williaft",
+      "status": "active",
+      "specialization": "Mattek",
+      "cohort": "25",
+      "rating": 0,
+      "description": "Dette er også noe... koken her er vel ikke så mye kok som det er låst fast på en utgått Arrkom-skattejakt, men..."
+    }
+  ]
+}
