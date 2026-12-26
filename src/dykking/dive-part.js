@@ -2,12 +2,13 @@
 export const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 export const num=(value,digits=0)=>Number(value).toLocaleString("nb-NO",{minimumFractionDigits:digits,maximumFractionDigits:digits});
 
+export const PART_NOTE="Siden er laget for repetisjon og erstatter ikke kurs eller instruktør. Følg det du har lært, og dykk innenfor sertifikatet ditt.";
 /** The frame of a page. `body` is trusted HTML written in the code. */
 export function partHTML({id,title,lead,body}){
   return `<main class="dy dy-page dy-page-${esc(id)}" id="main" tabindex="-1" lang="nb">
     <header class="dy-page-top"><a class="dy-back" href="#/dykking">Dykking</a><h1>${esc(title)}</h1><p>${esc(lead)}</p></header>
     <div class="dy-page-body">${body}</div>
-    <p class="dy-page-note">Siden er laget for repetisjon og erstatter ikke kurs eller instruktør. Følg det du har lært, og dykk innenfor sertifikatet ditt.</p>
+    <p class="dy-page-note">${PART_NOTE}</p>
   </main>`;
 }
 

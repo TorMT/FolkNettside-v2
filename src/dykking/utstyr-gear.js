@@ -1,23 +1,12 @@
 // Mask and fins, marker buoy, torch, instruments and lead: small drawings that show what happens.
-import {num} from "./dive-part.js?v=1a73e904d26d864eac57cc3a4d9d838027633a23";
-import {pressureAt} from "./dive-physics.js?v=1a73e904d26d864eac57cc3a4d9d838027633a23";
-import {smbState,courseError,gaugeAfter} from "./utstyr-logic.js?v=1a73e904d26d864eac57cc3a4d9d838027633a23";
+import {num} from "./dive-part.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {diverSVG,anchors,reachTo,toWorld} from "./teknikk-dykker.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {sea} from "./utstyr-diver.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {pressureAt} from "./dive-physics.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {smbState,courseError,gaugeAfter} from "./utstyr-logic.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
 
 const art=(box,body,cls="",label="")=>`<svg${cls?` class="${cls}"`:""} viewBox="${box}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true" focusable="false"'}>${body}</svg>`;
-const icon=body=>art("0 0 80 60",body);
 const G='class="dy-utstyr-gear"',L='class="dy-utstyr-line"',K='class="dy-utstyr-key"';
-
-export const LIBRARY=[
-  {to:"vest",name:"Vest",icon:icon(`<path ${G} d="M24 8C12 10 10 26 14 44C18 56 30 56 34 50H46C50 56 62 56 66 44C70 26 68 10 56 8C50 8 50 20 40 20S30 8 24 8Z"/><path ${L} d="M56 14C74 14 72 30 70 36"/><circle ${K} cx="70" cy="40" r="4"/>`)},
-  {to:"reg",name:"Pusteventil",icon:icon(`<circle ${G} cx="44" cy="30" r="21"/><circle ${L} cx="44" cy="30" r="10"/><path ${G} d="M23 22H12V40H24"/><path ${L} d="M44 51C40 60 20 58 6 52"/>`)},
-  {to:"suit",name:"Tørrdrakt",icon:icon(`<circle ${G} cx="40" cy="9" r="7"/><path ${G} d="M30 18H50L62 36L56 40L50 30V42L54 58H44L40 44L36 58H26L30 42V30L24 40L18 36Z"/><circle ${K} cx="40" cy="28" r="4"/>`)},
-  {to:"twin",name:"Flaske og kraner",icon:icon(`<rect ${G} x="17" y="16" width="19" height="42" rx="8"/><rect ${G} x="44" y="16" width="19" height="42" rx="8"/><path ${L} d="M26 16V8H54V16"/><rect ${K} x="35" y="4" width="10" height="9" rx="3"/>`)},
-  {to:"mask",name:"Maske og føtter",icon:icon(`<path ${G} d="M6 10H38C40 22 34 28 28 26L22 20L16 26C8 28 4 22 6 10Z"/><path ${G} d="M44 24C50 18 58 22 60 30L76 52C68 58 54 58 48 54Z"/><path ${L} d="M52 34L60 50"/>`)},
-  {to:"smb",name:"Bøye og spole",icon:icon(`<path ${K} d="M32 20C28 2 52 2 48 20C46 26 34 26 32 20Z"/><path ${L} d="M40 25C36 34 44 38 40 45"/><ellipse ${G} cx="40" cy="51" rx="13" ry="7"/>`)},
-  {to:"torch",name:"Lykt",icon:icon(`<path class="dy-utstyr-beam" d="M46 24L78 8V52L46 36Z"/><path ${G} d="M8 24H30L38 19H46V41H38L30 36H8C4 36 4 24 8 24Z"/>`)},
-  {to:"instruments",name:"Instrumenter",icon:icon(`<circle ${G} cx="24" cy="30" r="18"/><path ${L} d="M24 30L32 22"/><rect ${G} x="50" y="12" width="24" height="36" rx="6"/><path ${L} d="M56 24H68M56 36H64"/>`)},
-  {to:"lead",name:"Bly",icon:icon(`<path ${L} d="M4 30H76"/><rect ${G} x="14" y="20" width="18" height="24" rx="4"/><rect ${G} x="48" y="20" width="18" height="24" rx="4"/><rect ${K} x="36" y="24" width="8" height="12" rx="2"/>`)}
-];
 
 export const steps=(id,list)=>`<ol class="dy-utstyr-steps" data-dy-steps="${id}">${list.map(text=>`<li>${text}</li>`).join("")}</ol>`;
 /** Lights the steps up to `step` (all earlier ones stay lit), or only that one. */
@@ -27,7 +16,7 @@ export function mark(root,id,step,only=false){
 
 const button=(name,value,text,pressed)=>`<button type="button" class="dy-button" data-dy-${name}="${value}"${pressed===undefined?"":` aria-pressed="${pressed}"`}>${text}</button>`;
 const row=(label,buttons)=>`<div class="dy-utstyr-row" role="group" aria-label="${label}">${buttons}</div>`;
-const item=(id,title,lead,drawing,side)=>`<article id="dy-utstyr-${id}"><h3 tabindex="-1">${title}</h3><p>${lead}</p><div class="dy-utstyr-split"><div class="dy-utstyr-stage">${drawing}</div><div>${side}</div></div></article>`;
+const item=(id,title,lead,drawing,side,wide="")=>`<article id="dy-utstyr-${id}"><h3 tabindex="-1">${title}</h3><p>${lead}</p><div class="dy-utstyr-split${wide}"><div class="dy-utstyr-stage">${drawing}</div><div>${side}</div></div></article>`;
 const scene=(name,box,label,body)=>art(box,body,`dy-utstyr-scene dy-utstyr-${name}`,label);
 
 const MASK_STEPS=["Vann har kommet inn i masken.","Hold øverst på rammen mot panna.","Se litt opp.","Blås rolig ut gjennom nesa. Luften fyller masken ovenfra og skyver vannet ut nederst."];
@@ -35,22 +24,33 @@ const SMB_TEXT=["Slipp litt luft inn i bøya mens snora kan løpe fritt.","Slipp
 const LEAD_STEPS=["Grip spennen eller håndtaket med én hånd.","Trekk ut, og hold blyet klar av kroppen.","Slipp. Uten blyet får du mye oppdrift og kan stige fort."];
 const COMPASS_STEPS=["Pek med streken på kompasset mot målet.","Trykk på Sett kurs. Da dreier du ringen så merkene står over nåla.","Svøm så nåla blir liggende mellom merkene."];
 
-const maskSVG=()=>scene("mask","0 0 320 260","Ansikt i profil med dykkermaske som tømmes for vann",`
-  <path class="dy-utstyr-face" d="M40 260C46 200 40 60 120 36C180 20 214 56 214 98C214 112 210 118 214 128L236 158C238 164 232 168 218 168C220 178 214 182 214 186C220 192 216 200 208 202C210 224 196 232 170 230C160 232 160 246 162 260Z"/>
-  <clipPath id="dy-utstyr-maskclip"><path d="M206 84H250C270 92 272 150 254 172L212 176C202 150 202 110 206 84Z"/></clipPath>
-  <g clip-path="url(#dy-utstyr-maskclip)"><rect class="dy-utstyr-wet" data-dy-water x="190" y="120" width="90" height="70"/></g>
-  <path class="dy-utstyr-glass" d="M206 84H250C270 92 272 150 254 172L212 176C202 150 202 110 206 84Z"/>
-  <path class="dy-utstyr-rim" style="stroke-width:12" d="M206 110C170 104 120 106 62 118"/><path class="dy-utstyr-core" style="stroke-width:7" d="M206 110C170 104 120 106 62 118"/>
-  <g data-dy-hand><path class="dy-utstyr-rim" style="stroke-width:25;fill:none" d="M316 250C312 180 300 110 270 88"/><path class="dy-utstyr-limb" style="stroke-width:20;fill:none" d="M316 250C312 180 300 110 270 88"/><path class="dy-utstyr-rim" style="stroke-width:12;fill:none" d="M272 86C262 76 252 74 238 80"/><path class="dy-utstyr-limb" style="stroke-width:7;fill:none" d="M272 86C262 76 252 74 238 80"/></g>
-  <g data-dy-bubbles></g>`);
+// Forearm, palm on the front of the frame, fingers over its top to the forehead and the thumb down the glass.
+const HAND=`<path class="dy-utstyr-skin" d="M284 264C280 208 272 160 264 126C254 112 254 100 258 90L218 92C206 92 206 77 218 74C234 66 254 62 270 66C290 72 298 90 296 110C306 154 322 204 338 258Z"/>
+    <path class="dy-utstyr-skin" d="M262 94C274 100 282 118 278 134C276 144 264 142 264 132C266 120 260 112 254 104Z"/><path class="dy-utstyr-line" d="M222 80C238 76 254 74 268 79"/>`;
+const maskSVG=()=>scene("mask","0 0 340 260","Ansikt i profil. En hånd holder øverst på dykkermasken mens vannet tømmes ut nederst",`
+  <g data-dy-head>
+    <path class="dy-utstyr-face" d="M40 290C46 200 40 60 120 36C180 20 214 56 214 98C214 112 210 118 214 128L236 158C238 164 232 168 218 168C220 178 214 182 214 186C220 192 216 200 208 202C210 224 196 232 170 230C160 232 160 246 164 290Z"/>
+    <clipPath id="dy-utstyr-maskclip"><path d="M206 84H250C270 92 272 150 254 172L212 176C202 150 202 110 206 84Z"/></clipPath>
+    <g clip-path="url(#dy-utstyr-maskclip)"><rect class="dy-utstyr-wet" data-dy-water x="190" y="120" width="90" height="90"/></g>
+    <path class="dy-utstyr-glass" d="M206 84H250C270 92 272 150 254 172L212 176C202 150 202 110 206 84Z"/>
+    <path class="dy-utstyr-rim" style="stroke-width:12" d="M206 112C170 106 120 108 58 120"/><path class="dy-utstyr-core" style="stroke-width:7" d="M206 112C170 106 120 108 58 120"/>
+    <g data-dy-hand>${HAND}</g>
+  </g><g data-dy-bubbles></g>`);
 const finSVG=()=>scene("fin","0 0 320 160","Svømmefot som bøyer seg i sparket og skyver vann bakover",`
   <path class="dy-utstyr-face" d="M320 44C290 46 262 58 240 62C228 66 230 92 244 94C268 92 296 92 320 96Z"/>
   <path class="dy-utstyr-gear" data-dy-blade d=""/><g data-dy-heel></g><g data-dy-wake></g>`);
-const smbSVG=()=>scene("buoy","0 0 320 360","Overflatebøye som slippes fra dykkeren, stiger og reiser seg i overflata",`
-  <path class="dy-utstyr-water" d="M0 112H320V360H0Z"/><path class="dy-utstyr-line" d="M0 112C40 106 60 118 100 112S160 106 200 112S280 118 320 112"/>
-  <path class="dy-utstyr-rope" data-dy-line d=""/>
-  <path class="dy-utstyr-rim" style="stroke-width:15;fill:none" d="M40 330C26 334 18 328 10 314"/><path class="dy-utstyr-limb" style="stroke-width:10;fill:none" d="M40 330C26 334 18 328 10 314"/><path class="dy-utstyr-gear" d="M12 316L0 288C10 284 20 290 22 300L16 316Z"/><circle class="dy-utstyr-face" cx="74" cy="304" r="17"/><path class="dy-utstyr-face" d="M26 330C50 312 96 316 116 332C104 350 50 352 26 330Z"/><path class="dy-utstyr-rim" style="stroke-width:14;fill:none" d="M100 330C128 336 140 330 154 318"/><path class="dy-utstyr-limb" style="stroke-width:9;fill:none" d="M100 330C128 336 140 330 154 318"/>
-  <circle class="dy-utstyr-gear" cx="160" cy="316" r="15"/><circle class="dy-utstyr-line" cx="160" cy="316" r="5"/>
+// 15 m is at the diver's hand, so the scale beside the water reads the buoy's depth directly.
+const SURFACE=130,HOLD=384;
+const depthY=depth=>SURFACE+(HOLD-SURFACE)*depth/15;
+const HAND_AT=[186,40],BUOY_DIVER={x:232,y:370,scale:.9};
+const buoyAngles=()=>({head:30,arms:[reachTo(...HAND_AT),{arm:70,elbow:60}]});
+const smbSVG=()=>scene("buoy","0 0 640 440","Dykkeren holder spolen mens overflatebøya stiger på snora og reiser seg i overflata",`
+  ${sea("dy-utstyr-sea-buoy",0,SURFACE,640,440-SURFACE)}
+  <path class="dy-utstyr-line" d="M0 ${SURFACE}C50 ${SURFACE-8} 80 ${SURFACE+8} 130 ${SURFACE}S210 ${SURFACE-8} 260 ${SURFACE}S340 ${SURFACE+8} 390 ${SURFACE}S470 ${SURFACE-8} 520 ${SURFACE}S600 ${SURFACE+8} 640 ${SURFACE}"/>
+  ${[0,5,10,15].map(m=>`<path class="dy-utstyr-line" opacity=".6" d="M530 ${depthY(m)}H548"/><text class="dy-utstyr-depth" x="556" y="${depthY(m)+10}">${m} m</text>`).join("")}
+  <path class="dy-utstyr-arrow" data-dy-level d="M504 0L520 0M512-8L522 0L512 8"/>
+  ${diverSVG(buoyAngles(),BUOY_DIVER)}
+  <path class="dy-utstyr-rope" data-dy-line d=""/><g data-dy-spool></g>
   <g data-dy-buoy><path class="dy-utstyr-bladder" data-dy-bag d=""/></g><g data-dy-bubbles></g>`);
 const torchSVG=()=>scene("torch","0 0 360 220","Dykkelykt som lyser på en bergvegg",`
   <path class="dy-utstyr-face" d="M306 0C292 40 320 70 302 108C290 140 316 180 300 220H360V0Z"/>
@@ -69,11 +69,22 @@ const gaugeSVG=()=>{
   <path class="dy-utstyr-metal" data-dy-needle d="M90 100H148"/><circle ${K} cx="90" cy="100" r="7"/><text class="dy-utstyr-readout is-small" data-dy-bar x="90" y="148"></text>
   <rect ${G} x="200" y="26" width="140" height="148" rx="24"/><text class="dy-utstyr-readout" data-dy-metres x="270" y="76"></text><text class="dy-utstyr-readout" data-dy-absolute x="270" y="116"></text><text class="dy-utstyr-readout" x="270" y="156">10 min</text>`);
 };
-const leadSVG=()=>scene("lead","0 0 320 260","Dykker med blybelte som løses ut",`
-  <path class="dy-utstyr-line" d="M0 24C40 18 60 30 100 24S160 18 200 24S280 30 320 24"/><path class="dy-utstyr-water" d="M0 24H320V260H0Z"/>
-  <g data-dy-diver><path class="dy-utstyr-face" d="M160 56C174 56 184 66 184 80S174 104 160 104S136 94 136 80S146 56 160 56ZM134 108C146 104 174 104 186 108C194 130 186 154 182 170L190 222H170L160 184L150 222H130L138 170C134 154 126 130 134 108Z"/>
-  <path class="dy-utstyr-rim" style="stroke-width:17;fill:none" d="M136 116C116 132 112 154 114 176M184 116C204 132 208 154 206 176"/><path class="dy-utstyr-limb" style="stroke-width:12;fill:none" d="M136 116C116 132 112 154 114 176M184 116C204 132 208 154 206 176"/></g><g data-dy-belt><path class="dy-utstyr-rim" style="stroke-width:14;fill:none" d="M136 158C150 166 170 166 184 158"/><path class="dy-utstyr-core" style="stroke-width:9;fill:none" d="M136 158C150 166 170 166 184 158"/><rect ${G} x="132" y="150" width="17" height="24" rx="4"/><rect ${G} x="171" y="150" width="17" height="24" rx="4"/><rect ${K} x="154" y="156" width="12" height="13" rx="3"/></g>`);
-
+const LEAD_DIVER={x:330,y:190};
+const leadSVG=()=>scene("weights","0 0 600 400","Dykkeren tar tak i blybeltet, trekker det klar og slipper det, og stiger",`
+  ${sea("dy-utstyr-sea-lead",0,0,600,400)}
+  <path class="dy-utstyr-line" d="M0 30C50 22 80 38 130 30S210 22 260 30S340 38 390 30S470 22 520 30S580 38 600 30"/><g data-dy-diver></g>`);
+/** The diver and the belt at p: grip, pull clear, let go. */
+function leadMarkup(p){
+  const pull=Math.min(1,Math.max(0,(p-.15)/.25)),fall=Math.max(0,(p-.45)/.55),rise=-fall*80;
+  const grip=Math.min(1,p/.15),hand=[20+70*(1-grip)+10*pull,24+16*(1-grip)+44*pull];
+  const at={...LEAD_DIVER,y:LEAD_DIVER.y+rise},angles={head:30,arms:[reachTo(...(fall>.1?[50,70]:hand)),{arm:50,elbow:50}]};
+  const [bx,by]=toWorld([10*pull,44*pull],LEAD_DIVER);
+  const belt=`<g transform="translate(${bx} ${by+(p<.45?0:fall*fall*260)}) rotate(${fall*50} 20 0)"><path class="dy-utstyr-rim" style="stroke-width:11;fill:none" d="M20 -22V26"/><path class="dy-utstyr-core" style="stroke-width:6;fill:none" d="M20 -22V26"/><rect class="dy-utstyr-key" x="6" y="-22" width="30" height="21" rx="5"/><rect class="dy-utstyr-key" x="6" y="6" width="30" height="21" rx="5"/><rect class="dy-utstyr-key" x="12" y="26" width="17" height="11" rx="2"/></g>`;
+  // The belt is drawn here, so the diver's own is taken out.
+  const body=diverSVG(angles,at).replace(/<g data-part="weights">.*?<\/g>/,"");
+  const near=body.lastIndexOf('<g data-part="arm">');
+  return body.slice(0,near)+`</g>${belt}<g transform="translate(${at.x} ${at.y})">`+body.slice(near);
+}
 export function gearHTML(section){
   return section("more","Annet utstyr","Prøv hver figur. Ferdighetene læres i vann med instruktør.",
     item("mask","Maske","Masken gir luft foran øynene så du ser klart. Vann i den tømmer du med luft fra nesa.",maskSVG(),
@@ -81,14 +92,14 @@ export function gearHTML(section){
     item("fins","Svømmeføtter","Bladet bøyer seg i sparket og skyver vann bakover, så du går framover. Sparkene finner du under Teknikk.",finSVG(),
       `${row("Type svømmefot",button("fin","open","Åpen hæl",true)+button("fin","full","Helfot",false))}${row("Spark",button("kick","1","Spark"))}<p data-dy-fin-text></p>`)+
     item("smb","Bøye og spole","Overflatebøyen (SMB) viser båten hvor du er og gir en referanse på vei opp i åpent vann.",smbSVG(),
-      `${row("Bøye",button("launch","1","Skyt opp bøya"))}<p class="dy-utstyr-answer" data-dy-smb-text></p>${steps("smb",SMB_TEXT)}<p>Eksemplet starter på 15 m. Oppskyting øves med instruktør, så snora ikke henger seg i deg.</p>`)+
+      `${row("Bøye",button("launch","1","Skyt opp bøya"))}<p class="dy-utstyr-answer" data-dy-smb-text></p>${steps("smb",SMB_TEXT)}<p>Eksemplet starter på 15 m. Oppskyting øves med instruktør, så snora ikke henger seg i deg.</p>`," is-wide")+
     item("torch","Lykt","Lykta viser farger og sprekker, og du kan gi signaler med den. Unngå å lyse makkeren i øynene. Ved nattdykk har du med reservelykt.",torchSVG(),
       `${row("Stråle",button("beam","narrow","Smal stråle",true)+button("beam","wide","Bred stråle",false))}${row("Signal",button("signal","1","Gi OK-signal"))}<p data-dy-torch-text aria-live="polite"></p>`)+
     item("instruments","Instrumenter","Manometeret viser gassen som er igjen. Computeren, eller en bunntidsmåler med tabell, viser dybde og tid. Kompasset holder retningen.",gaugeSVG(),
       `<label class="dy-control">Dybde <output data-dy-gauge-out></output><input type="range" min="0" max="30" value="10" data-dy-gauge></label><p data-dy-gauge-text></p>`)+
     `<div class="dy-utstyr-split"><div class="dy-utstyr-stage">${compassSVG()}</div><div><label class="dy-control">Du peker mot <output data-dy-heading-out></output><input type="range" min="0" max="355" step="5" value="40" data-dy-heading></label>${row("Kompass",button("course","1","Sett kurs"))}<p class="dy-utstyr-answer" data-dy-compass-text aria-live="polite"></p>${steps("compass",COMPASS_STEPS)}</div></div>`+
     item("lead","Bly","Blyet skal oppveie oppdriften fra deg og drakten. Det bæres på belte eller i lommer og må kunne løses ut raskt. Både du og makkeren skal vite hvordan.",leadSVG(),
-      `${row("Blybelte",button("drop","1","Løs ut beltet")+button("drop","0","Sett på igjen"))}${steps("lead",LEAD_STEPS)}<p>Å kaste blyet er en nødløsning, for eksempel for å holde deg flytende i overflata.</p>`));
+      `${row("Blybelte",button("drop","1","Løs ut beltet")+button("drop","0","Sett på igjen"))}${steps("lead",LEAD_STEPS)}<p>Å kaste blyet er en nødløsning, for eksempel for å holde deg flytende i overflata.</p>`," is-wide"));
 }
 
 export function mountGear({one,listen,press,choose,loop,calm}){
@@ -101,17 +112,19 @@ export function mountGear({one,listen,press,choose,loop,calm}){
     return {play(){p=calm?1:0;running=!calm;player.redraw()},reset(){p=0;running=false;player.redraw()}};
   };
 
-  // Mask: the water line drops from the top as air takes its place.
-
-  const mask=sequence(one(".dy-utstyr-mask"),4,(p,time,running)=>{
-    const out=Math.max(0,(p-.5)/.5);
+  // Mask: the hand takes hold, the head tips back, and air from the nose pushes the water out at the bottom.
+  const mask=sequence(one(".dy-utstyr-mask"),5,(p,time,running)=>{
+    const out=Math.min(1,Math.max(0,(p-.5)/.45)),hold=Math.min(1,p/.2),tip=Math.min(1,Math.max(0,(p-.3)/.2));
     find("water").setAttribute("y",String(120+out*60));
-    find("hand").style.opacity=p>.2?"1":"0";
-    one(".dy-utstyr-mask [data-dy-bubbles]").innerHTML=running&&out>0?Array.from({length:6},(_,i)=>{const t=(time+i/6)%1;return bubble(236+Math.sin(i*2)*8+t*26,176-t*120,3+t*4)}).join(""):"";
+    find("hand").setAttribute("transform",`translate(${(1-hold)*60} ${(1-hold)*40})`);
+    find("hand").style.opacity=String(Math.min(1,p*10));
+    find("head").setAttribute("transform",`rotate(${-9*tip} 150 220)`);
+    one(".dy-utstyr-mask [data-dy-bubbles]").innerHTML=running&&out>0&&out<1?
+      Array.from({length:7},(_,i)=>{const t=(time*.9+i/7)%1;return bubble(222+t*62+Math.sin(i*2)*6,166+Math.sin(t*Math.PI)*34-t*t*150,3+t*5)}).join("")+
+      Array.from({length:3},(_,i)=>{const t=(time*1.3+i/3)%1;return `<circle class="dy-utstyr-drop" cx="${214+i*9}" cy="${168+t*t*70}" r="${4-t*2}"/>`}).join(""):"";
     mark(root,"mask",p===0?0:p<.3?1:p<.5?2:3);
   });
-  press("mask",value=>{value==="clear"?mask.play():mask.reset()});
-
+  press("mask",value=>value==="clear"?mask.play():mask.reset());
   // Fin: the blade lags behind the foot, which is what pushes the water.
   let kind="open";
   const fin=sequence(one(".dy-utstyr-fin"),2.4,(p,time,running)=>{
@@ -128,16 +141,20 @@ export function mountGear({one,listen,press,choose,loop,calm}){
   setFin("open");press("fin",setFin);press("kick",()=>fin.play());
 
   // Marker buoy.
-  const smb=sequence(one(".dy-utstyr-buoy"),8,(p,time,running)=>{
+  const hand=toWorld(anchors(buoyAngles()).hands[0],BUOY_DIVER);
+  const smb=sequence(one(".dy-utstyr-buoy"),9,(p,time,running)=>{
     const state=smbState(p),lying=1-state.upright,size=Math.sqrt(state.size/2);
-    const x=186+state.rise*30,y=296-state.rise*180,wide=8+20*size,tall=34+58*size;
+    const x=hand[0]+14+state.rise*60,start=hand[1]-22,y=start-state.rise*(start-SURFACE-8),wide=9+22*size,tall=40+66*size;
     find("bag").setAttribute("d",`M${-wide*.6} 0C${-wide*1.3} ${-tall*.4} ${-wide} ${-tall} 0 ${-tall}S${wide*1.3} ${-tall*.4} ${wide*.6} 0C${wide*.2} 5 ${-wide*.2} 5 ${-wide*.6} 0Z`);
     find("bag").classList.toggle("is-orange",state.fill>.2);
     // Under way the buoy trails a little; on a tight line at the surface it stands.
-    const lean=state.rise>.98?lying*55:state.rise*14;
-    find("buoy").setAttribute("transform",`translate(${x} ${y+(state.rise>.98?state.upright*6:0)}) rotate(${lean})`);
-    find("line").setAttribute("d",`M160 302C${150+lying*30} ${(302+y)/2+40*lying} ${x-24*lying} ${(302+y)/2} ${x} ${y+4}`);
-    one(".dy-utstyr-buoy [data-dy-bubbles]").innerHTML=running&&state.spills&&state.rise<1?Array.from({length:4},(_,i)=>{const t=(time*1.3+i/4)%1;return bubble(x-12+i*6,y+14+t*30,3)}).join(""):running&&p<.2?bubble(x-6,y+18-(time*40%18),4):"";
+    find("buoy").setAttribute("transform",`translate(${x} ${y}) rotate(${state.rise>.98?lying*55:state.rise*12})`);
+    find("line").setAttribute("d",`M${hand[0]} ${hand[1]}Q${(hand[0]+x)/2-36*lying*state.rise} ${(hand[1]+y)/2+30*lying*state.rise} ${x} ${y+4}`);
+    // The spool turns as the line runs off it.
+    find("spool").innerHTML=`<g transform="translate(${hand[0]} ${hand[1]}) rotate(${state.rise*900})"><circle class="dy-utstyr-gear" r="14"/><path class="dy-utstyr-line" d="M-8 0H8M0-8V8"/></g>`;
+    find("level").setAttribute("transform",`translate(0 ${depthY(state.depth)})`);
+    one(".dy-utstyr-buoy [data-dy-bubbles]").innerHTML=running&&state.spills&&state.rise<1?Array.from({length:5},(_,i)=>{const t=(time*1.3+i/5)%1;return bubble(x-14+i*7,y+12+t*36,4)}).join("")
+      :running&&p<.2?Array.from({length:3},(_,i)=>{const t=(time*1.8+i/3)%1;return bubble(x-4+Math.sin(i*3)*5,y+34-t*32,4)}).join(""):"";
     find("smb-text").textContent=p===0?"Trykk på knappen og følg bøya.":`Dybde ${num(state.depth)} m. Luften tar ${num(state.gas,1)} ganger så stor plass som på 15 m.`;
     mark(root,"smb",p===0?-1:state.step);
   });
@@ -182,11 +199,9 @@ export function mountGear({one,listen,press,choose,loop,calm}){
   compass();listen(heading,"input",compass);press("course",()=>{course=Number(heading.value);compass()});
 
   // Weight belt.
-  const lead=sequence(one(".dy-utstyr-lead"),3,p=>{
-    const fall=Math.max(0,(p-.3)/.7);
-    find("belt").setAttribute("transform",`translate(${Math.min(1,p/.3)*36} ${fall*fall*120})`);
-    find("diver").setAttribute("transform",`translate(0 ${-fall*34})`);
-    mark(root,"lead",p===0?-1:p<.15?0:p<.4?1:2);
+  const lead=sequence(one(".dy-utstyr-weights"),4,p=>{
+    find("diver").innerHTML=leadMarkup(p);
+    mark(root,"lead",p===0?-1:p<.15?0:p<.45?1:2);
   });
   press("drop",value=>value==="1"?lead.play():lead.reset());
 }

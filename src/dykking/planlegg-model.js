@@ -1,5 +1,5 @@
 // The dive plan: pressures from dive-physics, and the drawn dive as straight legs.
-import {minimumPressure,turnPressure,minutesFor,surfaceRate} from "./dive-physics.js?v=1a73e904d26d864eac57cc3a4d9d838027633a23";
+import {minimumPressure,turnPressure,minutesFor,surfaceRate} from "./dive-physics.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
 
 export const DESCENT=18,ASCENT=9,STOP_DEPTH=5,STOP_MINUTES=3;
 export const START_PLAN={cylinder:12,start:200,rate:20,depth:20,divers:2,ascentDepth:10,minutes:10,share:2};

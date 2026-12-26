@@ -1,5 +1,5 @@
-import {componentSemantic} from "./semantic-assembly.js?v=1a73e904d26d864eac57cc3a4d9d838027633a23";
-import {transformPoint,transformDirection} from "../propulsion/thruster-system.js?v=1a73e904d26d864eac57cc3a4d9d838027633a23";
+import {componentSemantic} from "./semantic-assembly.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {transformPoint,transformDirection} from "../propulsion/thruster-system.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
 
 const finite3=v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite);
 function normalized(v){

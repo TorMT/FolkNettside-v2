@@ -1,8 +1,8 @@
 // Practice for the theory test: choose a set, answer one question at a time, see what is left to learn.
-import {partHTML,esc} from "./dive-part.js?v=1a73e904d26d864eac57cc3a4d9d838027633a23";
-import {normalizeQuiz,createQuizAttempt,answerQuestion,answerMatches,quizScore} from "../viewers/quiz-core.js?v=1a73e904d26d864eac57cc3a4d9d838027633a23";
-import {recordQuizChoice,clearMistakeBank} from "../viewers/quiz-mistake-bank.js?v=1a73e904d26d864eac57cc3a4d9d838027633a23";
-import {SETS,CALC,EXAM_SIZE,GOAL,resourceFor,themesOf,practiceRound,examRound,mistakeRound,themeResults,readProgress,noteAnswer,clearProgress} from "./eksamen-runde.js?v=1a73e904d26d864eac57cc3a4d9d838027633a23";
+import {partHTML,esc} from "./dive-part.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {normalizeQuiz,createQuizAttempt,answerQuestion,answerMatches,quizScore} from "../viewers/quiz-core.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {recordQuizChoice,clearMistakeBank} from "../viewers/quiz-mistake-bank.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {SETS,CALC,EXAM_SIZE,GOAL,resourceFor,themesOf,practiceRound,examRound,mistakeRound,themeResults,readProgress,noteAnswer,clearProgress} from "./eksamen-runde.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
 
 const MODES={ove:["Øving","Svar og forklaring med en gang."],prove:["Prøve",`${EXAM_SIZE} spørsmål fra alle tema. Resultatet kommer til slutt.`]};
 

@@ -1,12 +1,13 @@
 // The equipment page: what each part does, shown in drawings the reader can work.
-import {partHTML,figureHTML,mountFigure,animate,reducedMotion,num,esc} from "./dive-part.js?v=1a73e904d26d864eac57cc3a4d9d838027633a23";
-import {pressureAt,volumeAt} from "./dive-physics.js?v=1a73e904d26d864eac57cc3a4d9d838027633a23";
-import {airPlace,valveWorks,twinset,VALVES} from "./utstyr-logic.js?v=1a73e904d26d864eac57cc3a4d9d838027633a23";
-import {VEST_PARTS,vestPoint,VALVE_TEXT,AIR_TEXT} from "./utstyr-data.js?v=1a73e904d26d864eac57cc3a4d9d838027633a23";
-import {vestSVG,wingPath,jacketPath,leadPath,FLOW} from "./utstyr-vest.js?v=1a73e904d26d864eac57cc3a4d9d838027633a23";
-import {diverSVG,pocket,turn,VALVE_AT} from "./utstyr-diver.js?v=1a73e904d26d864eac57cc3a4d9d838027633a23";
-import {LIBRARY,steps,mark,gearHTML,mountGear} from "./utstyr-gear.js?v=1a73e904d26d864eac57cc3a4d9d838027633a23";
-import {secondStageSVG,firstStageSVG,drysuitSVG,suitPath,twinsetSVG} from "./utstyr-art.js?v=1a73e904d26d864eac57cc3a4d9d838027633a23";
+import {PART_NOTE,figureHTML,mountFigure,animate,reducedMotion,num,esc} from "./dive-part.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {gearStageHTML,mountGearStage} from "./gear-stage.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {pressureAt,volumeAt} from "./dive-physics.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {airPlace,valveWorks,twinset,VALVES} from "./utstyr-logic.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {VEST_PARTS,vestPoint,VALVE_TEXT,AIR_TEXT} from "./utstyr-data.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {vestSVG,wingPath,jacketPath,leadPath,FLOW} from "./utstyr-vest.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {diverSceneSVG,diverMarkup,badgeMarkup,valveAt} from "./utstyr-diver.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {steps,mark,gearHTML,mountGear} from "./utstyr-gear.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {secondStageSVG,firstStageSVG,drysuitSVG,suitPath,twinsetSVG} from "./utstyr-art.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
 
 const button=(name,value,text,pressed)=>`<button type="button" class="dy-button" data-dy-${name}="${value}"${pressed===undefined?"":` aria-pressed="${pressed}"`}>${text}</button>`;
 const row=(label,buttons)=>`<div class="dy-utstyr-row" role="group" aria-label="${label}">${buttons}</div>`;
@@ -22,14 +23,13 @@ const BREATH={
 export function pageHTML(){
   const points=VEST_PARTS.map(part=>vestPoint(part,"wing"));
   const body=
-    `<nav class="dy-utstyr-library" aria-label="Velg utstyr">${LIBRARY.map(item=>`<button type="button" data-dy-jump="${item.to}">${item.icon}<span>${item.name}</span></button>`).join("")}</nav>`+
-    section("vest","Vesten","Trykk på et tall for å se hva delen gjør. Dykkeren vises forfra, så dykkerens venstre side er til høyre.",
+    section("vest","Vingevest eller jakkevest","Bytt vest, og trykk på et tall for å se lufta gå inn og ut. Dykkeren vises forfra, så dykkerens venstre side er til høyre.",
       row("Type vest",button("vest","wing","Vingevest",true)+button("vest","jacket","Jakkevest",false))+
       figureHTML({id:"utstyr-vest",label:"Delene på vesten",svg:vestSVG(),points})+
       row("Vis igjen",button("replay","1","Vis bevegelsen igjen")))+
     section("valve","Finn ventilen som ligger høyest","Luft stiger. Vipp dykkeren, og prøv ventilene. Bare en ventil som ligger ved luften kan slippe den ut.",
-      split(diverSVG(),`<label class="dy-control">Stilling <output data-dy-angle-out></output><input type="range" min="-60" max="90" step="5" value="90" data-dy-angle></label>
-        <p data-dy-air-text></p>${row("Prøv en ventil",VALVES.map(id=>button("try",id,VALVE_TEXT[id].name)).join(""))}
+      split(diverSceneSVG(),`<label class="dy-control">Stilling <output data-dy-angle-out></output><input type="range" min="-60" max="90" step="5" value="90" data-dy-angle></label>
+        <p data-dy-air-text></p>${row("Prøv en ventil",VALVES.map(id=>button("try",id,`${VALVES.indexOf(id)+1}. ${VALVE_TEXT[id].name}`)).join(""))}
         <p class="dy-utstyr-answer" data-dy-answer aria-live="polite">Velg en ventil.</p>`))+
     section("reg","Pusteventilen","Førstetrinnet på flasken senker trykket til et mellomtrykk. Andretrinnet i munnen gir deg luft med samme trykk som vannet rundt deg, når du trenger den.",
       `<h3>Andretrinnet</h3>${split(secondStageSVG(),`${row("Pust",button("breath","in","Pust inn")+button("breath","out","Pust ut"))}
@@ -56,7 +56,8 @@ export function pageHTML(){
         <p class="dy-utstyr-answer" data-dy-twin-text aria-live="polite"></p>
         <p>Her går høyre side til hovedpusteventilen og venstre til reserven. Slanger til vest, drakt og manometer er utelatt.</p>`))+
     gearHTML(section);
-  return partHTML({id:"utstyr",title:"Utstyret",lead:"Velg utstyr, trykk og prøv deg fram, så ser du hva knappene og ventilene gjør.",body});
+  return `<main class="dy dy-page dy-page-utstyr" id="main" tabindex="-1" lang="nb">${gearStageHTML()}
+    <div class="dy-page-body">${body}</div><p class="dy-page-note">${PART_NOTE}</p></main>`;
 }
 
 const bubbles=(at,time,count=7,rise=110)=>Array.from({length:count},(_,i)=>{
@@ -74,10 +75,10 @@ export function mount(root){
 
   vest();valves();regulator();suit();twin();
   mountGear({one,listen,press,choose,loop,calm});
-  press("jump",id=>{
+  cleanups.push(mountGearStage(root,{onJump:id=>{
     const target=one(`#dy-utstyr-${id}`);
     target.scrollIntoView({behavior:calm?"auto":"smooth",block:"start"});target.querySelector("h2,h3").focus({preventScroll:true});
-  });
+  }}));
   return ()=>cleanups.splice(0).forEach(done=>done());
 
   function vest(){
@@ -125,12 +126,14 @@ export function mount(root){
 
   function valves(){
     const drawing=one(".dy-utstyr-diver"),slider=one("[data-dy-angle]"),answer=one("[data-dy-answer]");
-    let angle=90,amount=1,target=1,venting="",left=0,player;
+    let angle=90,shown=90,amount=1,target=1,venting="",left=0,player;
+    // The body and the pocket swing towards the slider, so the gas is seen to travel.
     const draw=(time,delta)=>{
+      shown=calm?angle:towards(shown,angle,delta*(30+Math.abs(angle-shown)*4));
       amount=towards(amount,target,delta*.45);left=Math.max(0,left-delta);
-      drawing.querySelector("[data-dy-body]").setAttribute("transform",`rotate(${-angle})`);
-      drawing.querySelector("[data-dy-pocket]").setAttribute("d",pocket(angle,amount));
-      drawing.querySelector("[data-dy-bubbles]").innerHTML=left>0?bubbles(turn(VALVE_AT[venting],angle),time,6,100):"";
+      drawing.querySelector("[data-dy-body]").innerHTML=diverMarkup(shown,amount,venting);
+      drawing.querySelector("[data-dy-badges]").innerHTML=badgeMarkup(shown,venting);
+      drawing.querySelector("[data-dy-bubbles]").innerHTML=left>0?bubbles(valveAt(shown,venting),time,8,150):"";
     };
     const set=()=>{
       angle=Number(slider.value);amount=target=1;left=0;venting="";choose("try","");
@@ -141,7 +144,7 @@ export function mount(root){
     player=loop(drawing,draw);set();
     listen(slider,"input",set);
     press("try",id=>{
-      const works=valveWorks(id,angle);
+      const works=valveWorks(id,angle);shown=angle;
       choose("try",id);venting=id;amount=1;left=works?2.6:0;target=works?.15:1;
       if(calm)amount=target;
       answer.textContent=VALVE_TEXT[id][works?"yes":"no"];answer.dataset.state=works?"yes":"no";
