@@ -1,3 +1,5 @@
+import {projectScene} from "../projects/scene-config.js";
+
 function esc(value){
   return String(value??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 }
@@ -136,11 +138,13 @@ function currentProjectBadge(project){
 }
 
 export function renderProjectCard(project){
-  const image=projectImageURL(project.coverImage||project.gallery?.[0]?.src);
+  // A project with a 3D page shows the same model on the same background in the list.
+  const scene=projectScene(project),poster=scene?.poster||"";
+  const image=poster||projectImageURL(project.coverImage||project.gallery?.[0]?.src);
   const alt=project.coverAlt||project.gallery?.[0]?.alt||project.title+" project image";
   return `<a class="project-row project-row-link${project.current===true?" project-row-current":""}" data-project="${esc(project.slug)}"
       href="${esc(projectRoute(project.slug))}" aria-label="Åpne prosjekt: ${esc(project.title)}">
-    <div class="project-art project-art-${esc(project.type)}">
+    <div class="project-art project-art-${esc(project.type)}${poster?" project-art-scene":""}"${poster?` style="--ps-ground:${scene.background};--ps-accent:${scene.accent}"`:""}>
       ${image?`<img class="project-card-image" data-project-image="card" src="${esc(image)}" alt="${esc(alt)}"
            loading="lazy" decoding="async" referrerpolicy="no-referrer">
         <span class="project-image-fallback" data-project-image-fallback hidden role="img"
@@ -154,7 +158,7 @@ export function renderProjectCard(project){
       <p>${esc(project.summary)}</p>
       <div class="tags">${(project.skills||[]).slice(0,4).map(skill=>`<span class="tag">${esc(skill)}</span>`).join("")}</div>
     </div>
-    <div class="project-meta">${esc(project.year)}<br>${esc(project.status)}<span class="project-open">Se prosjekt →</span></div>
+    <div class="project-meta">${esc(project.year)} · ${esc(String(project.status||"").split("·")[0].trim())}</div>
   </a>`;
 }
 
@@ -209,7 +213,7 @@ export function renderProjectDetail(project,{scene=""}={}){
   const demo=typeof project.demoRoute==="string"&&
     /^\/(?:tools|courses|diverse)(?:\/[a-z0-9-]+)*$/.test(project.demoRoute)
     ?project.demoRoute:null;
-  const hero=scene||`<nav class="crumbs"><a href="#/portfolio">← Alle prosjekter</a> / ${esc(project.title)}</nav>
+  const hero=scene||`<nav class="crumbs"><a href="#/projects">← Alle prosjekter</a> / ${esc(project.title)}</nav>
     <header class="project-detail-hero">
       <div>
         <span class="project-kicker">${esc(projectTypeLabel(project.type))}${project.current===true?" · "+esc(currentProjectLabel(project).replace(/^Pågående$/,"Pågående prosjekt")):""}</span>

@@ -11,7 +11,7 @@ const doc=()=>frame.contentDocument,win=()=>frame.contentWindow;
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const check=(condition,message)=>{if(!condition)throw Error(message)};
 const routes=[
- ["/portfolio",".hero"],["/about","main"],["/cv","main.cv-page"],["/contact","main"],
+ ["/portfolio",".home"],["/about","main"],["/cv","main.cv-page"],["/contact","main"],
  ["/courses",".course-grid"],["/courses/5",".course-card"],
  ["/courses/5/TMR4182",".course-header"],["/viewer/5/TMR4182/0",".viewer"],
  ["/engineering",".workspace"],["/engineering/hydro",".workspace"],
@@ -73,7 +73,7 @@ async function waitFor(route,selector){
   throw Error("route load "+route);
 }
 try{
-  await waitFor("/portfolio",".hero");
+  await waitFor("/portfolio",".home");
   check(doc().documentElement.lang==="no","Site language must be declared");
   for(const [route,selector] of routes){
     win().location.hash="#"+route;

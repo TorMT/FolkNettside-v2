@@ -20,7 +20,8 @@ frame.addEventListener("load",()=>{
   frame.contentWindow?.addEventListener("unhandledrejection",e=>failures.push(String(e?.reason||e)));
 });
 const routes=[
- ["/portfolio",".hero"],
+ ["/portfolio",".home"],
+ ["/projects",".project-row-link"],
  ["/about","main"],
  ["/cv","main.cv-page"],
  ["/contact","main"],
@@ -73,14 +74,14 @@ function auditLayout(route){
  check(viewWidth>0&&Math.abs(viewWidth-width)<=4,route+" incorrect viewport "+viewWidth+"/"+width);
  const contentWidth=Math.max(d.documentElement.scrollWidth,d.body.scrollWidth);
  check(contentWidth<=viewWidth+9,route+" document horizontal overflow "+contentWidth+"/"+viewWidth);
- const nav=d.querySelector(".mobile-nav");
+ const nav=d.querySelector(".top-actions");
  if(width<760){
    check(nav&&getComputedStyle(nav).display!=="none",route+" mobile navigation unavailable");
    const buttons=[...nav.querySelectorAll("button")].filter(el=>el.getBoundingClientRect().width>0);
-   check(buttons.length>=4,route+" too few navigable buttons");
+   check(buttons.length>=3,route+" too few navigable buttons");
    for(const button of buttons){
      const box=button.getBoundingClientRect();
-     check(box.width>=36&&box.height>=36,route+" small mobile-nav target "+box.width+"x"+box.height);
+     check(box.width>=36&&box.height>=36,route+" small header target "+box.width+"x"+box.height);
    }
  }
  const main=d.querySelector("#app main, #app .workspace, #app .viewer, #app .layout");

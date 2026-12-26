@@ -220,7 +220,7 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
       document.removeEventListener("visibilitychange",wake);
       for(const mesh of meshes){mesh.geometry.dispose();mesh.userData.lit?.dispose()}
       for(const material of materials.values())material.dispose();
-      ghost.dispose();world.environment.dispose();renderer.dispose();
+      ghost.dispose();world.environment.dispose();renderer.dispose();renderer.forceContextLoss();
     }
   };
 }

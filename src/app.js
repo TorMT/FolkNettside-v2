@@ -54,12 +54,15 @@ import {downloadEngineeringCase,engineeringCaseReport} from "./engineering/case-
 import {loadResistanceFixture,resistancePanelHTML} from "./engineering/resistance-panel.js";
 import {loadPropulsionFixture,propulsionPanelHTML} from "./engineering/propulsion-panel.js";
 import {analyzeThrusterSystem,thrustersFromModelDocument} from "./propulsion/thruster-system.js";
-import {renderTopShell,bindShellNavigation,updateAccountChip} from "./shell/navigation.js";
+import {PRIMARY_NAV,renderTopShell,bindShellNavigation,updateAccountChip} from "./shell/navigation.js";
 import {portfolioInfoPageHTML,loadCV} from "./portfolio/profile-pages.js";
 import {analyticsConsentChoice,analyticsConfigured,setAnalyticsConsent,registerAnalyticsCourses} from "./platform/analytics.js";
 import {mountAnalyticsNotice} from "./platform/analytics-notice.js";
 import {bindWorkspaceDrawers} from "./shell/workspace-drawers.js";
 import {mountWorkspaceResultsResize} from "./shell/workspace-resizer.js";
+import {homePageHTML,mountHome} from "./home/home-page.js";
+import {loadUpdates} from "./home/updates.js";
+import {projectsPageHTML} from "./projects/projects-page.js";
 import {diversePageHTML} from "./diverse/diverse-page.js";
 import {gamesPageHTML} from "./games/games-page.js";
 import {DIVERSE_MODULES} from "./diverse/diverse-registry.js";
@@ -69,7 +72,7 @@ import {initializeFolkAccount,getFolkAccountSnapshot,folkSignIn,folkSignOut,getF
 import {bindFolkAccountPanel} from "./settings/folk-account-panel.js";
 import {probeFolkCoreBackend} from "./platform/folkside-cloud.js";
 import {createFolkAppearanceBackup} from "./platform/folkside-preferences.js";
-import {detectProff,proffAllows,proffCV,proffHeroHTML,proffProjects,proffTools,proffToolsHTML,renderProffShell,watchProff} from "./shell/proff.js";
+import {PROFF_NAV,detectProff,proffAllows,proffCV,proffProjects,proffTools,proffToolsHTML,renderProffShell,watchProff} from "./shell/proff.js";
 import {isStartRoute} from "./shell/start-route.js";
 import {lazyRouteKeys} from "./shell/lazy-routes.js";
 
@@ -130,7 +133,7 @@ const app=document.querySelector("#app");
 bindProjectImageFallback(app);
 mountAnalyticsNotice();
 const content=await loadContent();
-const {site,semesters,navLabels,courseSource}=content;
+const {site,semesters,courseSource}=content;
 // /proff shows the same site without school work (src/shell/proff.js).
 const proff=detectProff({location,referrer:document.referrer,storage:(()=>{try{return sessionStorage}catch{return null}})()});
 const projects=proff?proffProjects(content.projects):content.projects;
@@ -438,7 +441,7 @@ function blockedEngineeringWorkspaceHTML(documentModel,mode,capability){
       <div class="engineering-empty-analysis"><strong>${mode} is capability-gated</strong><p>${capability.reason||"Required analysis inputs are not available."}</p></div>
     </section>
     <footer class="statusbar"><span>Units SI</span><span>${capabilityLabel(capability)}</span><span>Mode ${mode}</span><span class="top-spacer"></span><span>Sourced geometry</span></footer>
-  </main><div class="preview-badge">${mode} · capability gated</div>`;
+  </main>`;
 }
 
 function bindBlockedEngineeringWorkspace(documentModel,renderId,mode,capability){
@@ -457,7 +460,6 @@ function bindBlockedEngineeringWorkspace(documentModel,renderId,mode,capability)
   });
 }
 
-const vessel='<svg viewBox="0 0 760 380"><path d="M120 236 L560 236 L642 265 L603 305 L184 306 L104 268 Z" fill="#bccbd2" stroke="#eff7fa" stroke-width="3"/><path d="M250 151 L486 151 L541 230 L196 230 Z" fill="#dbe7ec" stroke="#eff7fa" stroke-width="3"/><rect x="292" y="109" width="165" height="39" rx="4" fill="#dbe7ec"/><path d="M326 109V45" stroke="#eff7fa" stroke-width="4"/><g fill="#17384c"><rect x="276" y="168" width="35" height="17" rx="3"/><rect x="321" y="168" width="35" height="17" rx="3"/><rect x="366" y="168" width="35" height="17" rx="3"/><rect x="411" y="168" width="35" height="17" rx="3"/></g><path d="M160 273 Q370 325 615 274" fill="none" stroke="#6dc6eb" stroke-width="3"/></svg>';
 
 const route=()=>location.hash.slice(1)||"/portfolio";
 const go=path=>{location.hash=path};
@@ -479,7 +481,7 @@ function engineeringModeRoute(mode){return `/engineering/${String(mode).toLowerC
 
 function top(active){
   if(proff)return renderProffShell(active);
-  return renderTopShell(active,{coursesLabel:navLabels.courses,account:getGoogleSessionSnapshot(),folkAccount:getFolkAccountSnapshot(),courseUpdates:courseNotices.total});
+  return renderTopShell(active==="courses"&&route().startsWith("/tools")?"tools":active,{account:getGoogleSessionSnapshot(),folkAccount:getFolkAccountSnapshot(),courseUpdates:courseNotices.total});
 }
 
 function bindNav(){
@@ -493,13 +495,18 @@ function bindNav(){
   workspaceDrawerCleanup=bindWorkspaceDrawers(app);
 }
 
+let updatesLoad=null;
 function portfolioPage(){
   document.documentElement.dataset.lens="portfolio";
-  app.innerHTML=top("portfolio")+(proff?"<main>"+proffHeroHTML():
-    '<main><section class="hero"><div><h1>Engineering for real-world challenges</h1><p>Marine technology, CAD, analysis, practical fabrication and repair projects — presented without the course archive clutter.</p><div class="hero-actions"><button class="btn primary" data-go="/engineering">Explore engineering</button><button class="btn dark" data-go="/courses">Open Courses</button></div></div><div class="vessel-card">'+vessel+'<div class="waterline"></div></div></section>')+
-    '<section class="section">'+(proff?"":'<div class="section-head"><div><h2>Selected projects</h2><p class="muted">Design, analysis, software and hands-on engineering work. Ongoing projects come first and are marked.</p></div></div>')+'<div class="project-list">'+[...projects.filter(item=>item.current===true),...projects.filter(item=>item.current!==true)].map(renderProjectCard).join("")+'</div></section></main>';
+  app.innerHTML=top("portfolio")+homePageHTML({areas:proff?PROFF_NAV:PRIMARY_NAV});
   bindNav();
-  // Project cards are real links, supporting keyboard, new tab and deep links.
+  updatesLoad??=loadUpdates();
+  projectSceneCleanup=mountHome(app,{projects,updates:updatesLoad,allows:proff?proffAllows:undefined});
+}
+function projectsPage(){
+  document.documentElement.dataset.lens="portfolio";
+  app.innerHTML=top("projects")+projectsPageHTML(projects);
+  bindNav();
 }
 
 function projectPage(slug){
@@ -507,7 +514,7 @@ function projectPage(slug){
   if(!project)return notFoundPage("Project was not found.");
   if(project.slug!==slug)history.replaceState(null,"","#/projects/"+encodeURIComponent(project.slug));
   document.documentElement.dataset.lens="portfolio";
-  app.innerHTML=top("portfolio")+renderProjectDetail(project,{scene:renderProjectSceneSection(project,{projects})});
+  app.innerHTML=top("projects")+renderProjectDetail(project,{scene:renderProjectSceneSection(project,{projects})});
   bindNav();
   bindProjectTabs(app);
   projectSceneCleanup=mountProjectScene(app,project);
@@ -521,7 +528,7 @@ function gamesPage(){
 
 function diversePage(){
   document.documentElement.dataset.lens="portfolio";
-  app.innerHTML=top("diverse")+diversePageHTML()+'<div class="preview-badge">Diverse · shared v2 shell</div>';
+  app.innerHTML=top("diverse")+diversePageHTML();
   bindNav();
 }
 
@@ -550,7 +557,7 @@ async function brewingPage(){
   const mountId=++brewingMountId;
   document.documentElement.dataset.lens="study";
   const account=getGoogleSessionSnapshot();
-  app.innerHTML=top("diverse")+brewingPageHTML({account})+'<div class="preview-badge">Brewing · native v2 UI</div>';
+  app.innerHTML=top("diverse")+brewingPageHTML({account});
   bindNav();
   const cleanup=await mountBrewing(app,{account,onBack:()=>go("/diverse")});
   if(mountId!==brewingMountId||route()!=="/diverse/brewing"){
@@ -588,7 +595,7 @@ async function studyCatalogPage(kind){
 
 function matprisPage(){
   document.documentElement.dataset.lens="study";
-  app.innerHTML=top("diverse")+matprisPageHTML()+'<div class="preview-badge">Matpris · server-key architecture</div>';
+  app.innerHTML=top("diverse")+matprisPageHTML();
   bindNav();
   const form=app.querySelector("#matpris-search-form");
   if(form)form.querySelector('button[type="submit"]').disabled=true;
@@ -606,7 +613,7 @@ function matprisPage(){
 
 function sandalenPage(){
   document.documentElement.dataset.lens="portfolio";
-  app.innerHTML=top("diverse")+sandalenPageHTML()+'<div class="preview-badge">Sandalen Gård · migration bridge</div>';
+  app.innerHTML=top("diverse")+sandalenPageHTML();
   bindNav();
 }
 
@@ -667,7 +674,7 @@ function coursesPage(requestedSemester){
         ?`<div class="course-grid">${courseCards}</div>`
         :emptySemesterHTML(semester,courseSource)}
     </section>
-  </main><div class="preview-badge">Courses exposes Kok; Portfolio does not</div>`;
+  </main>`;
 
   bindNav();
   app.querySelector("#course-updates-ack")?.addEventListener("click",()=>{
@@ -747,7 +754,7 @@ function coursePage(semesterId,code,focusSectionIndex=null){
         </div>
       </section>`:""}
     </section>
-  </main><div class="preview-badge">Manifest-driven course workspace</div>`;
+  </main>`;
 
   bindNav();
   app.querySelectorAll("[data-resource]").forEach(element=>{
@@ -1589,7 +1596,7 @@ async function engineeringPage(){
         <aside class="inspector">${structure.inspector}</aside>
         <section class="results"><div class="results-summary">${structure.summary}</div>${structure.results}</section>
         <footer class="statusbar"><span>Units SI</span><span>2D frame</span><span>${capabilityLabel(capability)}</span><span class="top-spacer"></span><span>Linear static</span></footer>
-      </main><div class="preview-badge">Structure · tested frame FEM</div>`;
+      </main>`;
       bindNav();
       bindEngineeringModelSelector();
       const frameStage=app.querySelector("#structure-3d-stage");
@@ -1680,7 +1687,7 @@ async function engineeringPage(){
         <aside class="inspector">${resistance.inspector}</aside>
         <section class="results"><div class="results-summary">${resistance.summary}</div>${resistance.results}</section>
         <footer class="statusbar"><span>Units SI</span><span>ITTC-1957</span><span>${capabilityLabel(capability)}</span><span class="top-spacer"></span><span>Not total resistance</span></footer>
-      </main><div class="preview-badge">Resistance · ITTC friction baseline</div>`;
+      </main>`;
       bindNav();
       bindEngineeringModelSelector();
       bindEngineeringCaseExport(engineeringCaseReport({
@@ -1756,7 +1763,7 @@ async function engineeringPage(){
             <div class="engineering-empty-analysis"><strong>No fabricated thrust result</strong><p>Add sourced or explicitly assumed thrust/diameter/axis metadata before actuator-disk and rigid-body force/moment analysis is enabled.</p></div>
           </section>
           <footer class="statusbar"><span>Units SI</span><span>${capabilityLabel(capability)}</span><span>No thrust assumption</span><span class="top-spacer"></span><span>ModelDocument</span></footer>
-        </main><div class="preview-badge">Propulsion · sourced identity only</div>`;
+        </main>`;
 
         bindNav();
         bindEngineeringModelSelector();
@@ -1851,7 +1858,7 @@ async function engineeringPage(){
         <aside class="inspector">${propulsion.inspector}</aside>
         <section class="results"><div class="results-summary">${propulsion.summary}</div>${propulsion.results}</section>
         <footer class="statusbar"><span>Units SI</span><span>Momentum theory</span><span>Source ${sourceThruster?"ModelDocument":"fixture"}</span><span class="top-spacer"></span><span>Ideal estimate</span></footer>
-      </main><div class="preview-badge">Propulsion · component-linked actuator disk</div>`;
+      </main>`;
 
       bindNav();
       bindEngineeringModelSelector();
@@ -2291,7 +2298,7 @@ async function engineeringPage(){
     </aside>
     <section class="results"><div class="results-summary">${summary}</div>${resultContent}</section>
     <footer class="statusbar"><span>Units SI</span><span>Source ${documentModel.unit}</span><span>Mode ${engineeringMode}</span><span>Semantic ModelDocument</span><span class="top-spacer"></span><span>Ready</span></footer>
-  </main><div class="preview-badge">${engineeringMode==="Hydro"?"Hydro · stability workspace":"Semantic ModelDocument"}</div>`;
+  </main>`;
 
   bindNav();
   mountWorkspaceResultsResize(app.querySelector(".workspace"));
@@ -2691,7 +2698,7 @@ async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSce
   app.innerHTML=top("engineering")+cadToolHTML();
   bindNav();cadToolCleanup=mountCADTool(app,{open:path.split("/")[3]||""});return;
 }
-if(path==="/engineering/kisssoft"){document.documentElement.dataset.lens="workspace";app.innerHTML=top("engineering")+kisssoftPageHTML();bindNav();kisssoftCleanup=mountKisssoft(app);return;}if(path==="/tools")return toolsPage();if(path==="/tools/vault")return vaultToolPage();if(path==="/tools/python")return pythonToolPage();if(path==="/tools/fluid")return fluidToolPage();if(path==="/tools/model-inspector")return modelInspectorPage();if(path==="/tools/chemistry-editor")return chemEditorPage();if(path==="/tools/coolprop")return coolPropToolPage();if(path==="/tools/periodic")return periodicToolPage();if(path==="/tools/crystal")return crystalToolPage();if(path==="/mobile-preview")return mobilePreviewPage();if(path==="/settings/theme-studio/manual")return themeStudioPage("manual");if(path==="/settings/theme-studio/image")return themeStudioPage("image");const settingsMatch=path.match(/^\/settings(?:\/(appearance|connections|courses|engineering|privacy|advanced))?$/);if(settingsMatch){settingsSection=settingsMatch[1]||"appearance";return settingsPage();}const engineering=path.match(/^\/engineering(?:\/(model|hydro|structure|resistance|propulsion))?$/i);if(engineering){const requested=engineering[1]||"model";engineeringMode=requested.charAt(0).toUpperCase()+requested.slice(1).toLowerCase();return engineeringPage()}
+if(path==="/engineering/kisssoft"){document.documentElement.dataset.lens="workspace";app.innerHTML=top("engineering")+kisssoftPageHTML();bindNav();kisssoftCleanup=mountKisssoft(app);return;}if(path==="/projects"||path==="/projects/")return projectsPage();if(path==="/tools")return toolsPage();if(path==="/tools/vault")return vaultToolPage();if(path==="/tools/python")return pythonToolPage();if(path==="/tools/fluid")return fluidToolPage();if(path==="/tools/model-inspector")return modelInspectorPage();if(path==="/tools/chemistry-editor")return chemEditorPage();if(path==="/tools/coolprop")return coolPropToolPage();if(path==="/tools/periodic")return periodicToolPage();if(path==="/tools/crystal")return crystalToolPage();if(path==="/mobile-preview")return mobilePreviewPage();if(path==="/settings/theme-studio/manual")return themeStudioPage("manual");if(path==="/settings/theme-studio/image")return themeStudioPage("image");const settingsMatch=path.match(/^\/settings(?:\/(appearance|connections|courses|engineering|privacy|advanced))?$/);if(settingsMatch){settingsSection=settingsMatch[1]||"appearance";return settingsPage();}const engineering=path.match(/^\/engineering(?:\/(model|hydro|structure|resistance|propulsion))?$/i);if(engineering){const requested=engineering[1]||"model";engineeringMode=requested.charAt(0).toUpperCase()+requested.slice(1).toLowerCase();return engineeringPage()}
   // Only the start page falls through to the portfolio. A mistyped or outdated
   // link gets an explicit Not found page instead of silently showing the start page.
   if(isStartRoute(path))return portfolioPage();
