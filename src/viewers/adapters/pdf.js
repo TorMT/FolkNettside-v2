@@ -1,7 +1,7 @@
 // Continuous multi-page PDF reader. The native fallback remains available if
 // PDF.js, CORS or a browser-specific PDF implementation is unavailable.
-const PDFJS="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.mjs";
-const WORKER="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.mjs";
+const PDFJS="../../vendor/pdfjs/pdf.min.mjs"; // PDF.js 4.10.38, Apache-2.0
+const WORKER=new URL("../../vendor/pdfjs/pdf.worker.min.mjs",import.meta.url).href;
 
 function nativeFallback(container,resource,message){
   const notice=document.createElement("p");

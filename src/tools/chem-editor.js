@@ -56,7 +56,7 @@ export async function bindChemEditor(root){
 
   function showLoadError(error){
     console.error(error);
-    host.innerHTML='<div class="chem-placeholder error"><h2>Tegneverktøyet kunne ikke lastes</h2><p>Det hentes fra unpkg.com. Sjekk nettforbindelsen og eventuell annonseblokkering.</p><button class="btn primary" type="button">Prøv igjen</button></div>';
+    host.innerHTML='<div class="chem-placeholder error"><h2>Tegneverktøyet kunne ikke lastes</h2><p>Sjekk nettforbindelsen og prøv igjen.</p><button class="btn primary" type="button">Prøv igjen</button></div>';
     host.querySelector("button").addEventListener("click",()=>ensureComposer().catch(()=>{}));
     setStatus("Ikke lastet");
   }
@@ -72,13 +72,21 @@ export async function bindChemEditor(root){
     if(disposed)throw new Error("Editor was disposed during load");
     host.replaceChildren();
     host.classList.add("ready");
-    composer=new Kekule.Editor.Composer(host);
+    // Kekule takes over the size of its own element, so it gets one inside the frame.
+    const board=document.createElement("div");host.append(board);
+    composer=new Kekule.Editor.Composer(board);
     composer.setEnableOperHistory(true);
     composer.setChemObj(new Kekule.StructureFragment());
-    try{composer.setSize?.("100%","100%")}catch{}
+    fit();
     setStatus("Klar til tegning");
     return composer;
   }
+
+  // Kekule sizes its canvas in pixels, so it follows the frame.
+  function fit(){
+    if(composer&&host.clientWidth>0)composer.setDimension(host.clientWidth+"px",host.clientHeight+"px");
+  }
+  const observer=new ResizeObserver(fit);observer.observe(host);
 
   async function save(format,filename){
     const active=await ensureComposer();
@@ -160,7 +168,7 @@ export async function bindChemEditor(root){
 
   return {
     cleanup(){
-      disposed=true;
+      disposed=true;observer.disconnect();
       document.removeEventListener("keydown",keyHandler,true);
       window.removeEventListener("resize",resize);
       clickHandlers.forEach(([button,handler])=>button.removeEventListener("click",handler));
