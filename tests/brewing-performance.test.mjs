@@ -42,3 +42,9 @@ test("two months of readings are analysed in well under the time that froze the 
   // The old code took about 40 seconds. The limit is generous so that a busy machine does not fail.
   assert.ok(performance.now()-started<8000);
 });
+
+test("the date filter uses date fields, which is the format the filter reads",()=>{
+  const page=readFileSync(new URL("../src/diverse/brewing-page.js",import.meta.url),"utf8");
+  assert.match(page,/id="fromDateInput" type="date"/);
+  assert.match(page,/id="toDateInput" type="date"/);
+});

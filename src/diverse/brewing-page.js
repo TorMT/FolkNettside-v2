@@ -64,8 +64,8 @@ export function brewingPageHTML({account={}}={}){
           </div>
           <details class="dv-more"><summary>Velg datoer</summary>
             <div class="dv-fields date-filter-group">
-              <label class="form-field"><span>Fra</span><input id="fromDateInput" type="datetime-local"></label>
-              <label class="form-field"><span>Til</span><input id="toDateInput" type="datetime-local"></label>
+              <label class="form-field"><span>Fra</span><input id="fromDateInput" type="date"></label>
+              <label class="form-field"><span>Til</span><input id="toDateInput" type="date"></label>
               <button class="btn action-btn" id="clearDateBtn" type="button">Nullstill datoer</button>
             </div>
           </details>
