@@ -1,4 +1,4 @@
-import {stressRGB,interpolateGirderAt} from "../structure/hull-contours.js?v=15316aaee0b5368d8d0361832a0eba92893b45db";
+import {stressRGB,interpolateGirderAt} from "../structure/hull-contours.js?v=aca31e87803ef277839b47837ab4424c08278944";
 
 const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"

@@ -1,8 +1,8 @@
 // The top of a project page: the 3D model fills the background, and overview, functions, log and files lie over it.
 import {
   projectLocalFileURL,projectModelRoute,projectModelURL,projectLogURL,projectTypeLabel,scrappedReasons,currentProjectLabel
-} from "../components/project-card.js?v=15316aaee0b5368d8d0361832a0eba92893b45db";
-import {projectScene} from "./scene-config.js?v=15316aaee0b5368d8d0361832a0eba92893b45db";
+} from "../components/project-card.js?v=aca31e87803ef277839b47837ab4424c08278944";
+import {projectScene} from "./scene-config.js?v=aca31e87803ef277839b47837ab4424c08278944";
 
 const LOG_START=4;
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
@@ -60,7 +60,7 @@ export function renderProjectSceneSection(project,{projects=[]}={}){
       <div class="ps-callouts" data-ps-callouts aria-hidden="true"></div>
       <p class="ps-status" data-ps-status role="status"></p>
     </div>
-    <div class="ps-head"><a class="ps-back" href="#/portfolio">Alle prosjekter</a><p class="ps-badge">${esc(badge)}</p>
+    <div class="ps-head"><a class="ps-back" href="#/projects">Alle prosjekter</a><p class="ps-badge">${esc(badge)}</p>
       <h1 id="ps-title">${esc(project.shortTitle||project.title)}</h1><p class="ps-lead">${esc(scene.lead||project.summary)}</p></div>
     <div class="ps-body">
       <div class="ps-tabs" role="tablist" aria-label="Om prosjektet">${tabs.map(([id,label],i)=>`<button type="button" role="tab" id="ps-tab-${id}" aria-controls="ps-panel-${id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${label}</button>`).join("")}</div>
@@ -133,7 +133,7 @@ export function mountProjectScene(root,project){
   for(const type of ["pointerup","pointercancel","lostpointercapture"])stage.addEventListener(type,()=>engine?.release());
 
   status.textContent="Laster 3D-modellen …";
-  import("./scene-engine.js?v=15316aaee0b5368d8d0361832a0eba92893b45db").then(module=>disposed?null:module.createProjectScene(canvas,config,{reduced,
+  import("./scene-engine.js?v=aca31e87803ef277839b47837ab4424c08278944").then(module=>disposed?null:module.createProjectScene(canvas,config,{reduced,
     offset:narrow=>narrow?{x:0,y:0}:{x:.18,y:.03},
     // Labels stay to the right of the text on wide screens.
     textEdge:()=>matchMedia("(max-width: 760px)").matches?0:body.getBoundingClientRect().right-section.getBoundingClientRect().left+16})).then(created=>{

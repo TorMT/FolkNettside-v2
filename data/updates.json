@@ -1,0 +1,6 @@
+[
+  {"date": "2026-12-26", "title": "Dykkekart", "text": "Nye steder, dybder og parkering", "route": "/diverse/diving"},
+  {"date": "2026-12-26", "title": "Andre koksider", "text": "Større register, og du kan foreslå en side", "route": "/diverse/andrekok"},
+  {"date": "2026-12-24", "title": "Nattoptikk", "text": "Klar til prototype", "route": "/projects/nattoptikk"},
+  {"date": "2026-12-24", "title": "Bilder", "text": "Nytt jaktalbum", "route": "/diverse/bilder"}
+]

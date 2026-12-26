@@ -4,8 +4,8 @@ import {
   WebGLRenderer,Scene,PerspectiveCamera,PMREMGenerator,DirectionalLight,Color,Group,Mesh,MeshStandardMaterial,
   BufferGeometry,BufferAttribute,Vector3,Box3,DoubleSide,ACESFilmicToneMapping,RoomEnvironment,GLTFLoader,
   MeshoptDecoder,toCreasedNormals,mergeVertices
-} from "../vendor/three/three-scene.min.js?v=15316aaee0b5368d8d0361832a0eba92893b45db";
-import {sceneLabels,findPart} from "./scene-config.js?v=15316aaee0b5368d8d0361832a0eba92893b45db";
+} from "../vendor/three/three-scene.min.js?v=aca31e87803ef277839b47837ab4424c08278944";
+import {sceneLabels,findPart} from "./scene-config.js?v=aca31e87803ef277839b47837ab4424c08278944";
 
 const FOV=26,DISTANCE=9,HALF=Math.tan(FOV/2*Math.PI/180)*DISTANCE;
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -220,7 +220,7 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
       document.removeEventListener("visibilitychange",wake);
       for(const mesh of meshes){mesh.geometry.dispose();mesh.userData.lit?.dispose()}
       for(const material of materials.values())material.dispose();
-      ghost.dispose();world.environment.dispose();renderer.dispose();
+      ghost.dispose();world.environment.dispose();renderer.dispose();renderer.forceContextLoss();
     }
   };
 }

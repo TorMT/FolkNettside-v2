@@ -1,8 +1,8 @@
-import {getThreeRuntime} from "../model/three-runtime.js?v=15316aaee0b5368d8d0361832a0eba92893b45db";
-import {mountStandaloneCADNavigation} from "../model/standalone-cad-navigation.js?v=15316aaee0b5368d8d0361832a0eba92893b45db";
-import {externalGearPair} from "./gear-pitch-checks.js?v=15316aaee0b5368d8d0361832a0eba92893b45db";
-import {conceptualHelicalToothGeometry} from "./gear-visual-shape.js?v=15316aaee0b5368d8d0361832a0eba92893b45db";
-import {gearPairFraming} from "./gear-pair-camera.js?v=15316aaee0b5368d8d0361832a0eba92893b45db";
+import {getThreeRuntime} from "../model/three-runtime.js?v=aca31e87803ef277839b47837ab4424c08278944";
+import {mountStandaloneCADNavigation} from "../model/standalone-cad-navigation.js?v=aca31e87803ef277839b47837ab4424c08278944";
+import {externalGearPair} from "./gear-pitch-checks.js?v=aca31e87803ef277839b47837ab4424c08278944";
+import {conceptualHelicalToothGeometry} from "./gear-visual-shape.js?v=aca31e87803ef277839b47837ab4424c08278944";
+import {gearPairFraming} from "./gear-pair-camera.js?v=aca31e87803ef277839b47837ab4424c08278944";
 
 /** Visual approximation for a non-planetary external pair; not KISSsoft CAD. */
 export async function mountKisssoftPair3D(target,model){
