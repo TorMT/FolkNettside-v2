@@ -1,5 +1,5 @@
-import {courseExerciseResources,distinctValues,filterKokSites,filterLAOSAssignments,mergeKokSources,safeCatalogUrl,studyLabel,validateDiverseCatalog} from "./study-catalog-core.js?v=e57535714457ed1556d6ca784afb8391c54f3628";
-import {studyLinkAuditSummary,studyLinkObservation,validateStudyLinkAudit} from "./catalog-link-audit.js?v=e57535714457ed1556d6ca784afb8391c54f3628";
+import {courseExerciseResources,distinctValues,filterKokSites,filterLAOSAssignments,mergeKokSources,safeCatalogUrl,studyLabel,validateDiverseCatalog} from "./study-catalog-core.js?v=7cd85943fc0f42d3ed24e1898ef89acd1ad42648";
+import {studyLinkAuditSummary,studyLinkObservation,validateStudyLinkAudit} from "./catalog-link-audit.js?v=7cd85943fc0f42d3ed24e1898ef89acd1ad42648";
 const URLS={
   laos:{data:"./data/diverse/laos-assignments.json"},
   kok:{data:"./data/diverse/kok-sites.json",perrur:"./data/diverse/kok-perrur.json",register:"./data/diverse/kok-ntnu.json",audit:"./data/diverse/kok-link-audit-2026-10-26.json",legacy:"https://tormt.folk.ntnu.no/diverse/AndreKokSider/"}

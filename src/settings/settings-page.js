@@ -1,4 +1,4 @@
-import {readSpaceMouseSettings} from "../model/spacemouse-settings.js?v=e57535714457ed1556d6ca784afb8391c54f3628";
+import {readSpaceMouseSettings} from "../model/spacemouse-settings.js?v=7cd85943fc0f42d3ed24e1898ef89acd1ad42648";
 const SECTIONS=[
   ["appearance","Appearance"],
   ["connections","Account & connections"],
@@ -85,6 +85,7 @@ function connectionsHTML(account={},folkAccount={}){
         <a class="btn" href="#/admin/courses">Manage courses</a>
         <button type="button" class="btn" data-folk-signout>Sign out of FolkNet</button></div>`
     : `<form data-folk-auth-form class="folk-auth-form" autocomplete="on">
+         <div class="folk-auth-google" data-folk-google></div>
          <label>Email <input type="email" name="folk-email" required maxlength="254"
            autocomplete="email" placeholder="name@example.com"></label>
          <label>Password <input type="password" name="folk-password" required minlength="6"
@@ -96,7 +97,8 @@ function connectionsHTML(account={},folkAccount={}){
           <button class="btn" type="button" data-folk-forgot>Forgot password?</button>
          </div>
          <div class="settings-feedback" data-folk-auth-error role="alert" aria-live="assertive"></div>
-         <small>Invited accounts only. There is no public sign-up.</small>
+         <small>Google uses the FolkNet account with the same email, or makes one. New accounts
+           cannot edit courses. The Google button is loaded from Google when this page opens.</small>
        </form>`;
   const googleDescription=signedIn
     ? `${esc(accountLabel)}${profile.email&&profile.email!==accountLabel?` · ${esc(profile.email)}`:""}. This one site-level session is reused by Brewing and Dive log.`
@@ -111,7 +113,7 @@ function connectionsHTML(account={},folkAccount={}){
       ${folkSigned&&!folkSetup?`<div class="setting-row"><div><strong>Course editing rights</strong>
         <small data-folk-role role="status">Checking…</small></div></div>
         <div class="setting-row"><div><strong>Password</strong>
-        <small>Changing it signs out your other devices.</small></div>
+        <small>Changing it signs out your other devices. No password yet? Sign out and use Forgot password.</small></div>
         <details class="folk-password-change"><summary class="btn">Change password</summary>
         <form data-folk-password-form class="folk-auth-form" autocomplete="on">
           <label>Current password <input type="password" name="folk-current-password" required

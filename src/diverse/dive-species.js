@@ -1,4 +1,4 @@
-import {diveFeaturePoint} from "./dive-core.js?v=e57535714457ed1556d6ca784afb8391c54f3628";
+import {diveFeaturePoint} from "./dive-core.js?v=7cd85943fc0f42d3ed24e1898ef89acd1ad42648";
 
 // Species records near a site, read live from GBIF (which includes Norwegian
 // Artsobservasjoner). Records are often trawl, shore or museum finds, not dives.
