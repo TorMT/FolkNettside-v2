@@ -297,7 +297,7 @@ export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=
         areaInput.value=undo.after;
         areaInput.dispatchEvent(new Event("input",{bubbles:true}));
         status.textContent="La til "+area.areaM2.toFixed(2)+" m², "+
-          area.massTonnes.toFixed(3)+" t at Z="+area.z+" m. Trykk Bruk lastene eller Regn ut.";
+          area.massTonnes.toFixed(3)+" t i Z="+area.z+" m. Trykk Bruk lastene eller Regn ut.";
       }else if(current.kind==="point"){
         const added=enforceSurface("point",sketchPointMass(end,bounds,mass.value,z.value,size));
         readInputs();

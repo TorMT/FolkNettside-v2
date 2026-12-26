@@ -89,7 +89,7 @@ export function structurePanelHTML(baseCase,{loadFy,loadPosition}={}){
     inspector:`
       <h3>2D-ramme</h3>
       <label class="field"><span>Punktkraft Fy</span><div><input id="structure-load" type="number" step="1" value="${fy/1000}"><span> kN</span></div></label>
-      <label class="field"><span>Avstand fra enden av bjelken</span><div><input id="structure-load-position" type="number" min="0" max="${er.length}" step="0.1" value="${position}"><span> m</span></div></label>
+      <label class="field"><span>Avstand fra innspenningen</span><div><input id="structure-load-position" type="number" min="0" max="${er.length}" step="0.1" value="${position}"><span> m</span></div></label>
       <div class="readout"><span>E</span><strong>${(element.E/1e9).toFixed(1)} GPa</strong></div>
       <div class="readout"><span>A</span><strong>${element.A.toExponential(3)} m²</strong></div>
       <div class="readout"><span>I</span><strong>${element.I.toExponential(3)} m⁴</strong></div>
@@ -111,13 +111,13 @@ export function structurePanelHTML(baseCase,{loadFy,loadPosition}={}){
       </div>
       <div id="structure-3d-stage" class="structure-3d-stage" aria-label="3D-visning av bjelken. Dra for å snu, høyredra for å flytte og rull for å zoome.">Laster rammen…</div>
       <div id="structure-2d-stage" class="structure-2d-stage" hidden>${frameSVG(model,result,760,420)}</div>
-      <p class="muted structure-view-hint">Left drag: orbit · Right drag or two fingers: pan · Wheel or pinch: zoom. 3D beam thickness and deformation scaling are illustrative; FEM remains 2D.</p>
+      <p class="muted structure-view-hint">Dra for å snu, høyredra eller to fingre for å flytte, rull eller knip for å zoome. Tykkelse og nedbøyning i 3D er overdrevet for å synes, og selve beregningen er i 2D.</p>
     </div>`,
     results:`<div class="structure-results"><div class="structure-diagram">${frameSVG(model,result,620,220)}</div>
       <div class="resource-list">
-        <div class="resource-row"><span class="file-icon">N</span><div><strong>Aksialkraft i enden</strong><div class="muted">node 1</div></div><span>${(er.localEndForces[0]/1000).toFixed(3)} kN</span></div>
-        <div class="resource-row"><span class="file-icon">V</span><div><strong>Skjærkraft i enden</strong><div class="muted">node 1</div></div><span>${(er.localEndForces[1]/1000).toFixed(3)} kN</span></div>
-        <div class="resource-row"><span class="file-icon">M</span><div><strong>Moment i enden</strong><div class="muted">node 1</div></div><span>${(er.localEndForces[2]/1000).toFixed(3)} kNm</span></div>
+        <div class="resource-row"><span class="file-icon">N</span><div><strong>Aksialkraft i enden</strong><div class="muted">ved innspenningen</div></div><span>${(er.localEndForces[0]/1000).toFixed(3)} kN</span></div>
+        <div class="resource-row"><span class="file-icon">V</span><div><strong>Skjærkraft i enden</strong><div class="muted">ved innspenningen</div></div><span>${(er.localEndForces[1]/1000).toFixed(3)} kN</span></div>
+        <div class="resource-row"><span class="file-icon">M</span><div><strong>Moment i enden</strong><div class="muted">ved innspenningen</div></div><span>${(er.localEndForces[2]/1000).toFixed(3)} kNm</span></div>
       </div></div>`,
     model,result
   };

@@ -1432,6 +1432,15 @@ function renderWorkspace(html){
   if(focused)document.getElementById(focused)?.focus({preventScroll:true});
 }
 
+function engineeringErrorHTML(title,error){
+  return `${engineeringBarHTML(null)}<main class="study" id="main" tabindex="-1"><section class="study-main"><h1>${title}</h1><p>${escCourse(norwegianMessage(error))}</p></section></main>`;
+}
+function bindEngineeringErrorView(){
+  bindNav();bindEngineeringModelSelector();
+  app.querySelectorAll("[data-engineering-mode]").forEach(button=>button.onclick=()=>
+    button.dataset.engineeringMode===engineeringMode?engineeringPage():go(engineeringModeRoute(button.dataset.engineeringMode)));
+}
+
 async function engineeringPage(){
   const renderId=++engineeringRenderId;
   engineeringCleanup?.();
@@ -1733,14 +1742,16 @@ async function engineeringPage(){
       for(const id of ["#structure-load","#structure-load-position"]){
         app.querySelector(id)?.addEventListener("change",()=>{
           structureLoadKn=Number(app.querySelector("#structure-load")?.value)||0;
-          structureLoadPosition=Number(app.querySelector("#structure-load-position")?.value);
+          // Keep the load on the beam: a typed value outside it must not replace the view with an error.
+          const field=app.querySelector("#structure-load-position");
+          structureLoadPosition=Math.min(Number(field?.max)||0,Math.max(0,Number(field?.value)||0));
           engineeringPage();
         });
       }
     }catch(error){
       if(renderId!==engineeringRenderId)return;
-      renderWorkspace(`<main class="study"><section class="study-main"><div class="course-header"><h1>Noe gikk galt i styrkeberegningen</h1><p>${norwegianMessage(error)}</p></div></section></main>`);
-      bindNav();
+      renderWorkspace(engineeringErrorHTML("Noe gikk galt i styrkeberegningen",error));
+      bindEngineeringErrorView();
     }
     return;
   }
@@ -1791,13 +1802,13 @@ async function engineeringPage(){
       }));
       app.querySelectorAll("[data-engineering-mode]").forEach(button=>button.onclick=()=>go(engineeringModeRoute(button.dataset.engineeringMode)));
       app.querySelector("#resistance-speed")?.addEventListener("change",event=>{
-        resistanceSpeedKn=Number(event.target.value)||0;
+        resistanceSpeedKn=Math.max(0,Number(event.target.value)||0);
         engineeringPage();
       });
     }catch(error){
       if(renderId!==engineeringRenderId)return;
-      renderWorkspace(`<main class="study"><section class="study-main"><div class="course-header"><h1>Noe gikk galt i motstandsberegningen</h1><p>${norwegianMessage(error)}</p></div></section></main>`);
-      bindNav();
+      renderWorkspace(engineeringErrorHTML("Noe gikk galt i motstandsberegningen",error));
+      bindEngineeringErrorView();
     }
     return;
   }
@@ -1969,9 +1980,10 @@ async function engineeringPage(){
         engineeringPage();
       });
       const rerun=()=>{
-        propulsionThrustKn=Number(app.querySelector("#propulsion-thrust")?.value)||0;
-        propulsionInflow=Number(app.querySelector("#propulsion-inflow")?.value)||0;
-        propulsionDiameter=Number(app.querySelector("#propulsion-diameter")?.value)||Number(sourceCase.diameter??fixture.diameter);
+        propulsionThrustKn=Math.max(0,Number(app.querySelector("#propulsion-thrust")?.value)||0);
+        propulsionInflow=Math.max(0,Number(app.querySelector("#propulsion-inflow")?.value)||0);
+        const typed=Number(app.querySelector("#propulsion-diameter")?.value);
+        propulsionDiameter=typed>0?typed:Number(sourceCase.diameter??fixture.diameter);
         engineeringPage();
       };
       app.querySelector("#propulsion-thrust")?.addEventListener("change",rerun);
@@ -1979,8 +1991,8 @@ async function engineeringPage(){
       app.querySelector("#propulsion-diameter")?.addEventListener("change",rerun);
     }catch(error){
       if(renderId!==engineeringRenderId)return;
-      renderWorkspace(`<main class="study"><section class="study-main"><div class="course-header"><h1>Noe gikk galt i propulsjonsberegningen</h1><p>${norwegianMessage(error)}</p></div></section></main>`);
-      bindNav();
+      renderWorkspace(engineeringErrorHTML("Noe gikk galt i propulsjonsberegningen",error));
+      bindEngineeringErrorView();
     }
     return;
   }
