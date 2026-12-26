@@ -68,3 +68,20 @@ test("Matpris staged relative PHP URL stays inside V2 folder",()=>{
     else Object.defineProperty(globalThis,"document",{value:priorDocument,configurable:true});
   }
 });
+test("products without a price or shop come last and are not shown as free",async()=>{
+  const {groupProductsByEan,normalizeProduct}=await import("../src/diverse/matpris-api.js");
+  const products=[{ean:"1",name:"A uten",current_price:null},{ean:"2",name:"B null",current_price:{price:0}},
+    {ean:"3",name:"C dyr",current_price:{price:30},store:{name:"Meny"}},{ean:"4",name:"D billig",current_price:{price:"12.50"},store:{name:"Kiwi"}}].map(normalizeProduct);
+  assert.deepEqual(products.map(item=>item.price),[null,null,30,12.5]);
+  assert.equal(products[0].store.name,"");
+  const groups=groupProductsByEan(products);
+  assert.deepEqual(groups.map(group=>group.name),["D billig","C dyr","A uten","B null"]);
+  assert.equal(groups[2].storeCount,0);
+  assert.deepEqual(groupProductsByEan(products,"name_asc").map(group=>group.name),["A uten","B null","C dyr","D billig"]);
+});
+
+test("the search words are removed from the address outside Matpris",async()=>{
+  const {readFileSync}=await import("node:fs");
+  const app=readFileSync(new URL("../src/app.js",import.meta.url),"utf8");
+  assert.match(app,/dropSearchWords\(currentPath\)/);
+});

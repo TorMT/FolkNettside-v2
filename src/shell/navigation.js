@@ -16,6 +16,22 @@ export const SECONDARY_NAV=[
   {id:"contact",label:"Kontakt",route:"/contact"},
   {id:"settings",label:"Innstillinger",route:"/settings"}
 ];
+const PAGE_SEARCH={
+  projects:["Ting jeg har laget","prosjekt portefølje"],
+  tools:["Beregninger og filvisere","verktøy kalkulator"],
+  courses:["Fag, øvinger og quiz","studier emner"],
+  dykking:["Kart, utstyr og øving","dykk"],
+  diverse:["Sideprosjekter","annet"],
+  spill:["Siving-Mon","spill game siving mon sivingmon"],
+  about:["Hvem jeg er","om meg tor markus"],
+  cv:["Utdanning og erfaring","cv curriculum vitae jobb"],
+  contact:["E-post og LinkedIn","kontakt epost e-post mail linkedin github"],
+  settings:["Utseende, konto og personvern","innstillinger tema mørk lys farge personvern logg inn"]
+};
+/** The menu entries as search results, so that "cv" or "kontakt" is found as well. */
+export function searchablePages(entries=[...PRIMARY_NAV,...SECONDARY_NAV]){
+  return entries.map(item=>{const [text,keywords]=PAGE_SEARCH[item.id]||[];return {...item,text,keywords:[keywords]}});
+}
 /** Pages that belong under another entry. */
 const PARENT={portfolio:"home",engineering:"tools",cv:"about",contact:"about"};
 

@@ -1,3 +1,4 @@
+import {plainError} from "../platform/plain-error.js";
 import {courseExerciseResources,distinctValues,filterKokSites,filterLAOSAssignments,mergeKokSources,safeCatalogUrl,studyLabel,validateDiverseCatalog} from "./study-catalog-core.js";
 import {studyLinkAuditSummary,studyLinkObservation,validateStudyLinkAudit} from "./catalog-link-audit.js";
 const URLS={
@@ -198,7 +199,7 @@ export async function mountStudyCatalog(root,{kind,semesters=[],onBack=()=>{},on
       }
     }
   }catch(error){
-    if(!disposed){status.textContent="Kunne ikke lese listen. Sjekk nettet og last siden på nytt.";refresh();}
+    if(!disposed){status.textContent="Kunne ikke lese listen. "+plainError(error);refresh();}
   }
   return {cleanup(){disposed=true;ac.abort();}};
 }

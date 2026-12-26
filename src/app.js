@@ -1,3 +1,4 @@
+import {plainError} from "./platform/plain-error.js";
 import {initSettings,getSettings,setSetting} from "./settings.js";
 import {clearLocalStudyProgress,settingsPageHTML} from "./settings/settings-page.js";
 import {createStudyProgressBackup,importStudyProgressBackup} from "./settings/study-progress-backup.js";
@@ -56,7 +57,7 @@ import {downloadEngineeringCase,engineeringCaseReport} from "./engineering/case-
 import {loadResistanceFixture,resistancePanelHTML} from "./engineering/resistance-panel.js";
 import {loadPropulsionFixture,propulsionPanelHTML} from "./engineering/propulsion-panel.js";
 import {analyzeThrusterSystem,thrustersFromModelDocument} from "./propulsion/thruster-system.js";
-import {PRIMARY_NAV,renderTopShell,bindShellNavigation,updateAccountChip} from "./shell/navigation.js";
+import {PRIMARY_NAV,searchablePages,renderTopShell,bindShellNavigation,updateAccountChip} from "./shell/navigation.js";
 import {portfolioInfoPageHTML,loadCV} from "./portfolio/profile-pages.js";
 import {analyticsConsentChoice,analyticsConfigured,setAnalyticsConsent,registerAnalyticsCourses} from "./platform/analytics.js";
 import {mountAnalyticsNotice} from "./platform/analytics-notice.js";
@@ -449,7 +450,7 @@ const route=()=>location.hash.slice(1)||"/portfolio";
 const go=path=>{location.hash=path};
 let offerFolkGoogle=false;
 const connectionsOpen=()=>/^\/settings(?:\/connections)?$/.test(route())&&settingsSection==="connections";
-const globalSearch=createSearchController({index:buildSearchIndex(proff?{projects,tools:searchableTools(proffAllows)}:{semesters,projects,tools:searchableTools(),diverse:DIVERSE_GROUPS.flatMap(group=>group.items.filter(item=>item.route).map(item=>({...item,category:"Diverse",summary:item.text})))}),onNavigate:go});
+const globalSearch=createSearchController({index:buildSearchIndex(proff?{projects,tools:searchableTools(proffAllows),pages:searchablePages(PROFF_NAV)}:{pages:searchablePages(),semesters,projects,tools:searchableTools(),diverse:DIVERSE_GROUPS.flatMap(group=>group.items.filter(item=>item.route).map(item=>({...item,category:"Diverse",summary:item.text})))}),onNavigate:go});
 function parseCourseRoute(path){const m=path.match(/^\/(?:courses|study)\/(\d+)\/([^/]+)(?:\/section\/(\d+))?$/i);return m?{semester:Number(m[1]),code:decodeURIComponent(m[2]),sectionIndex:m[3]===undefined?null:Number(m[3])}:null}
 function parseViewerRoute(path){const m=path.match(/^\/viewer\/(\d+)\/([^/]+)\/(\d+)$/i);return m?{semester:Number(m[1]),code:decodeURIComponent(m[2]),resourceIndex:Number(m[3])}:null}
 function getSemester(id){return semesters.find(s=>Number(s.id)===Number(id))}
@@ -556,7 +557,7 @@ async function diveMapPage(){
   }catch(error){
     if(mountId!==diveMapMountId)return;
     const note=app.querySelector("#dive-map-note");
-    if(note)note.textContent=`Dykkekartet kunne ikke lastes / The dive map could not load: ${String(error?.message||error)}`;
+    if(note)note.textContent=`Dykkekartet kunne ikke lastes / The dive map could not load. ${plainError(error)}`;
     const list=app.querySelector("#dive-list");
     if(list)list.innerHTML='<div class="dive-empty"><strong>Fikk ikke lastet dykkestedene</strong><span>Sjekk nettforbindelsen og last siden på nytt. / Check your connection and reload.</span></div>';
   }
@@ -855,7 +856,7 @@ async function pythonToolPage(){
     });
     pythonToolCleanup=result?.cleanup||null;
   }catch(error){
-    app.querySelector("#python-tool-host").textContent="Kunne ikke starte Python-verktøyet: "+String(error?.message||error);
+    app.querySelector("#python-tool-host").textContent="Python-visningen virker ikke. "+plainError(error);
   }
 }
 function fluidToolPage(){
@@ -886,7 +887,7 @@ async function modelInspectorPage(){
     modelInspectorCleanup=handle?.cleanup||null;
   }catch(error){
     const target=app.querySelector("#model-inspector-status");
-    if(target)target.textContent="Kunne ikke starte modellinspektøren: "+String(error?.message||error);
+    if(target)target.textContent="Kunne ikke åpne modellen. "+plainError(error);
   }
 }
 
@@ -1739,7 +1740,7 @@ async function engineeringPage(){
           engineeringCleanup=()=>frameView?.cleanup?.();
         }catch(error){
           if(renderId!==engineeringRenderId)return;
-          frameStage.textContent="3D-visningen virker ikke: "+String(error.message||error)+". Use the 2D diagram.";
+          frameStage.textContent="3D-visningen virker ikke. "+plainError(error)+" Bruk 2D-tegningen.";
           onView(false);
         }
       }
@@ -2772,7 +2773,12 @@ function disposeActiveViewer(){
 async function viewerPage(info){const course=getCourse(info.semester,info.code),resource=course?.resources[info.resourceIndex];if(!course||!resource)return notFoundPage("Fant ikke filen. Den kan være flyttet eller fjernet.");app.innerHTML=top("courses");bindNav();const holder=document.createElement("div");app.append(holder);app.__viewerHolder=holder;await mountViewer(holder,{...resource,semester:info.semester,courseCode:course.code,courseTitle:course.title,sectionIndex:course.sections.indexOf(resource.section),fileNavigation:courseViewerNeighbors({...course,semester:info.semester},info.resourceIndex)},()=>go(courseRoute(info.semester,course.code)))}
 
 let renderedHash="";
-async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSceneCleanup=null;renderedHash=location.hash;const currentPath=route();if(currentPath!=="/tools/python"){pythonToolCleanup?.();pythonToolCleanup=null;}if(currentPath!=="/tools/vault"){vaultToolCleanup?.();vaultToolCleanup=null;}app.__courseObserver?.disconnect();app.__courseObserver=null;const path=route();
+// Matpris keeps its search words in the address. They must not follow to other pages.
+function dropSearchWords(path){
+  if(path.startsWith("/diverse/matpris")||!new URLSearchParams(location.search).has("q"))return;
+  const url=new URL(location.href);url.searchParams.delete("q");history.replaceState(history.state,"",url);
+}
+async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSceneCleanup=null;renderedHash=location.hash;const currentPath=route();dropSearchWords(currentPath);if(currentPath!=="/tools/python"){pythonToolCleanup?.();pythonToolCleanup=null;}if(currentPath!=="/tools/vault"){vaultToolCleanup?.();vaultToolCleanup=null;}app.__courseObserver?.disconnect();app.__courseObserver=null;const path=route();
   if(proff&&!proffAllows(path)&&!isStartRoute(path)){history.replaceState(null,"","#/portfolio");return render()}
   // Invalidate pending async engineering model loads when navigating to a
   // different route. Otherwise a slow WebGL/model promise may overwrite CAD,
@@ -2799,7 +2805,7 @@ async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSce
     }
     if(route()!==path)return;
   }
-  if(["/about","/cv","/contact"].includes(path)){document.documentElement.dataset.lens="portfolio";const page=path.slice(1);app.innerHTML=top(page)+'<main class="section"><p>Laster …</p></main>';bindNav();loadCV().then(cv=>{if(route()!==path)return;app.innerHTML=top(page)+portfolioInfoPageHTML(page,proff?proffCV(cv):cv);bindNav();app.querySelector("[data-cv-print]")?.addEventListener("click",()=>window.print());}).catch(error=>{if(route()!==path)return;app.innerHTML=top(page)+`<main class="section"><h1>Kunne ikke vise siden</h1><p>Prøv å laste siden på nytt. ${String(error.message||error).replace(/[&<>"]/g,"")}</p></main>`;bindNav();});return;}if(path.startsWith("/projects/"))return projectPage(decodeURIComponent(path.split("/")[2]||""));if(viewer)return viewerPage(viewer);const course=parseCourseRoute(path);if(course)return coursePage(course.semester,course.code,course.sectionIndex);const sem=path.match(/^\/(?:courses|study)\/(\d+)$/i);if(sem)return coursesPage(Number(sem[1]));if(path==="/admin/courses")return courseAdminPage();if(path==="/courses"||path==="/study")return coursesPage();if(path==="/spill")return gamesPage();if(path==="/dykking")return dykkingPage();if(path==="/dykking/utstyr"||path==="/dykking/teknikk"||path==="/dykking/ovelser"||path==="/dykking/planlegg"||path==="/dykking/eksamen"||path==="/dykking/gass")return divePartPage(path);if(path==="/diverse")return diversePage();if(path==="/diverse/bilder")return photoFeedPage();if(path==="/diverse/diving"||path==="/diverse/dive-map")return diveMapPage();if(path==="/diverse/sandalen")return sandalenPage();if(path==="/diverse/matpris")return matprisPage();if(path==="/diverse/brewing")return brewingPage();if(path==="/diverse/medisin")return medisinPage();if(path==="/diverse/laos")return studyCatalogPage("laos");if(path==="/diverse/andrekok")return studyCatalogPage("kok");if(path==="/engineering/gerber"||path==="/engineering/gerber/dykkecomputer"){
+  if(["/about","/cv","/contact"].includes(path)){document.documentElement.dataset.lens="portfolio";const page=path.slice(1);app.innerHTML=top(page)+'<main class="section"><p>Laster …</p></main>';bindNav();loadCV().then(cv=>{if(route()!==path)return;app.innerHTML=top(page)+portfolioInfoPageHTML(page,proff?proffCV(cv):cv);bindNav();app.querySelector("[data-cv-print]")?.addEventListener("click",()=>window.print());}).catch(error=>{if(route()!==path)return;app.innerHTML=top(page)+`<main class="section"><h1>Kunne ikke vise siden</h1><p>Prøv å laste siden på nytt. ${plainError(error).replace(/[&<>"]/g,"")}</p></main>`;bindNav();});return;}if(path.startsWith("/projects/"))return projectPage(decodeURIComponent(path.split("/")[2]||""));if(viewer)return viewerPage(viewer);const course=parseCourseRoute(path);if(course)return coursePage(course.semester,course.code,course.sectionIndex);const sem=path.match(/^\/(?:courses|study)\/(\d+)$/i);if(sem)return coursesPage(Number(sem[1]));if(path==="/admin/courses")return courseAdminPage();if(path==="/courses"||path==="/study")return coursesPage();if(path==="/spill")return gamesPage();if(path==="/dykking")return dykkingPage();if(path==="/dykking/utstyr"||path==="/dykking/teknikk"||path==="/dykking/ovelser"||path==="/dykking/planlegg"||path==="/dykking/eksamen"||path==="/dykking/gass")return divePartPage(path);if(path==="/diverse")return diversePage();if(path==="/diverse/bilder")return photoFeedPage();if(path==="/diverse/diving"||path==="/diverse/dive-map")return diveMapPage();if(path==="/diverse/sandalen")return sandalenPage();if(path==="/diverse/matpris")return matprisPage();if(path==="/diverse/brewing")return brewingPage();if(path==="/diverse/medisin")return medisinPage();if(path==="/diverse/laos")return studyCatalogPage("laos");if(path==="/diverse/andrekok")return studyCatalogPage("kok");if(path==="/engineering/gerber"||path==="/engineering/gerber/dykkecomputer"){
   document.documentElement.dataset.lens="workspace";
   gerberCleanup?.();
   app.innerHTML=top("engineering")+gerberPageHTML();

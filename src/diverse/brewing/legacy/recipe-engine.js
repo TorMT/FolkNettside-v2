@@ -1,6 +1,10 @@
 (function (global) {
   'use strict';
 
+  function plain(error) {
+    return global.FolkPlainError ? global.FolkPlainError(error) : 'Noe gikk galt.';
+  }
+
   const renderApi = global.BrewingHydrometerRender;
 
   function escapeHtml(value) {
@@ -547,7 +551,7 @@
           ? 'Passer etter skalering'
           : 'Passer med lageret ditt';
       } else if (matchedCount > 0) {
-        label = 'Nærmest tilgjengelige match';
+        label = 'Nærmeste treff';
       } else {
         label = 'Krever innkjøp eller erstatninger';
       }
@@ -580,7 +584,7 @@
     container.innerHTML = (Array.isArray(providers) ? providers : []).map(function (provider) {
       let suffix = provider.active ? 'aktiv' : 'ikke konfigurert';
       if (provider.id === 'olbrygging' && counts.total) {
-        suffix += ' · ' + counts.malts + ' malter / ' + counts.hops + ' humler';
+        suffix += ' · ' + counts.malts + ' malt / ' + counts.hops + ' humle';
       }
       if (provider.id === 'hopdatabase' && hopCount) {
         suffix += ' · ' + hopCount + ' humleprofiler';
@@ -620,7 +624,7 @@
     const recipes = Array.isArray(state.recipeResults) ? state.recipeResults : (Array.isArray(state.recipes) ? state.recipes : []);
     if (!recipes.length) {
       renderRecipeSearchMeta(els, recipes);
-      els.recipeList.innerHTML = '<div class="empty-state">Ingen oppskrifter fant match ennå.</div>';
+      els.recipeList.innerHTML = '<div class="empty-state">Ingen oppskrifter ga treff ennå.</div>';
       return;
     }
 
@@ -646,8 +650,8 @@
       return ''
         + '<button class="list-tab ' + (recipe.id === state.selectedRecipeId ? 'active' : '') + '" type="button" data-id="' + escapeHtml(recipe.id) + '">'
         + '<strong>' + escapeHtml(recipe.name || 'Oppskrift') + '</strong>'
-        + '<span>' + escapeHtml(recipe.style || 'Ukjent stil') + ' · rating ' + escapeHtml(String(recipe.rating || 0)) + escapeHtml(volumeText) + '</span>'
-        + '<small>' + escapeHtml(inventoryFit && inventoryFit.active ? (inventoryFit.label + ' · ' + fitPct) : ('Match ' + String(Math.round((recipe.matchRatio || 0) * 100)) + '%'))
+        + '<span>' + escapeHtml(recipe.style || 'Ukjent stil') + (recipe.rating ? ' · vurdering ' + escapeHtml(String(recipe.rating)) : '') + escapeHtml(volumeText) + '</span>'
+        + '<small>' + escapeHtml(inventoryFit && inventoryFit.active ? (inventoryFit.label + ' · ' + fitPct) : ('Treff ' + String(Math.round((recipe.matchRatio || 0) * 100)) + '%'))
         + (missingCount ? (' · mangler ' + missingCount) : '')
         + ' · ' + escapeHtml(recipe.providerLabel || recipe.source || '') + '</small>'
         + '</button>';
@@ -663,7 +667,9 @@
     }
 
     return '<div class="metric-mini-grid">' + entries.map(function (entry) {
-      return '<article class="metric-mini"><strong>' + escapeHtml(entry[0]) + '</strong><span>' + escapeHtml(String(entry[1])) + '</span></article>';
+      const name = /^(og|fg|sg|abv|ibu|ebc|srm)$/i.test(entry[0]) ? entry[0].toUpperCase() : entry[0];
+      const value = String(entry[1]).replace(/(\d)\.(\d)/g, '$1,$2');
+      return '<article class="metric-mini"><strong>' + escapeHtml(name) + '</strong><span>' + escapeHtml(value) + '</span></article>';
     }).join('') + '</div>';
   }
 
@@ -687,7 +693,7 @@
       + '<div class="metric-mini-grid">'
       + (hasRecipeVolume ? '<article class="metric-mini"><strong>Laget for</strong><span>' + escapeHtml(formatBaseAmount(recipeVolume, 'volume')) + '</span></article>' : '')
       + (hasDesiredVolume ? '<article class="metric-mini"><strong>Vises som</strong><span>' + escapeHtml(formatBaseAmount(desiredVolume, 'volume')) + '</span></article>' : '')
-      + '<article class="metric-mini"><strong>Skalering</strong><span>' + escapeHtml(formatNumberCompact(scaleFactor, 2) + 'x') + '</span></article>'
+      + '<article class="metric-mini"><strong>Skalering</strong><span>' + escapeHtml(formatNumberCompact(scaleFactor, 2).replace('.', ',') + '×') + '</span></article>'
       + '</div>'
       + '<p>' + escapeHtml(
         isScaled
@@ -730,7 +736,8 @@
       return '<div class="empty-state">Ingen steg er lagret i oppskriften.</div>';
     }
 
-    return '<div class="recipe-steps">' + safeSteps.map(function (step, index) {
+    return '<div class="recipe-steps">' + safeSteps.map(function (entry, index) {
+      const step = typeof entry === 'string' ? { details: entry } : (entry || {});
       return '<article class="recipe-step"><strong>' + escapeHtml(step.title || ('Steg ' + (index + 1))) + '</strong><p>' + escapeHtml(step.details || '') + '</p></article>';
     }).join('') + '</div>';
   }
@@ -813,7 +820,7 @@
   function renderInventoryFitSection(recipe) {
     const fit = recipe && recipe.inventoryFit ? recipe.inventoryFit : null;
     if (!fit || !fit.active) {
-      return '<section class="detail-section"><h3>Lagerfit</h3><div class="empty-state">Legg inn malter, humler og ønsket batchstørrelse for å se hvilke oppskrifter som faktisk passer lageret ditt.</div></section>';
+      return '<section class="detail-section"><h3>Mot lageret ditt</h3><div class="empty-state">Legg inn malt, humle og ønsket batchstørrelse for å se hvilke oppskrifter som faktisk passer lageret ditt.</div></section>';
     }
 
     const volumeLine = Number.isFinite(fit.desiredVolumeLiters)
@@ -824,10 +831,10 @@
       : (Number.isFinite(fit.matchRatio) ? Math.round(fit.matchRatio * 100) : null);
 
     return ''
-      + '<section class="detail-section"><h3>Lagerfit</h3>'
+      + '<section class="detail-section"><h3>Mot lageret ditt</h3>'
       + '<p><span class="log-label">Status</span>' + escapeHtml(fit.label + (overallRatio === null ? '' : (' (' + overallRatio + '%)'))) + '</p>'
       + volumeLine
-      + renderInventorySummaryLine('Malter', fit.maltFit)
+      + renderInventorySummaryLine('Malt', fit.maltFit)
       + renderInventorySummaryLine('Humle', fit.hopFit)
       + '<div class="detail-section"><h3>Mangler, innkjøp og erstatninger</h3>' + renderMissingInventoryList(fit.missing) + '</div>'
       + '</section>';
@@ -872,20 +879,20 @@
     els.recipeTitle.textContent = recipe.name || 'Oppskrift';
     els.recipeSubtitle.textContent = (recipe.style || 'Ukjent stil') + ' · ' + (recipe.providerLabel || recipe.source || 'Lokal kilde');
     els.recipePills.innerHTML = ''
-      + '<div class="info-pill subtle">Rating: ' + escapeHtml(String(recipe.rating || 0)) + '</div>'
-      + '<div class="info-pill subtle">Match: ' + escapeHtml(String(Math.round((recipe.matchRatio || 0) * 100))) + '%</div>'
+      + (recipe.rating ? '<div class="info-pill subtle">Vurdering: ' + escapeHtml(String(recipe.rating)) + '</div>' : '')
+      + '<div class="info-pill subtle">Treff: ' + escapeHtml(String(Math.round((recipe.matchRatio || 0) * 100))) + '%</div>'
       + (Number.isFinite(recipeVolume) ? '<div class="info-pill subtle">Laget for: ' + escapeHtml(formatBaseAmount(recipeVolume, "volume")) + '</div>' : (recipe.batchVolume ? '<div class="info-pill subtle">Batch: ' + escapeHtml(String(recipe.batchVolume)) + '</div>' : ''))
       + (scaled ? '<div class="info-pill subtle">Skalert til: ' + escapeHtml(formatBaseAmount(desiredVolume, "volume")) + '</div>' : '')
-      + '<div class="info-pill subtle">Skala: ' + escapeHtml(formatNumberCompact(scaleFactor, 2) + 'x') + '</div>'
+      + '<div class="info-pill subtle">Skala: ' + escapeHtml(formatNumberCompact(scaleFactor, 2).replace('.', ',') + '×') + '</div>'
       + (isLinkedSelection ? '<div class="info-pill subtle">Brukes for neste logg</div>' : '')
-      + (inventoryFit && inventoryFit.active ? '<div class="info-pill subtle">Lagerfit: ' + escapeHtml(String(inventoryFitPct)) + '%</div>' : '')
+      + (inventoryFit && inventoryFit.active ? '<div class="info-pill subtle">Dekket av lageret: ' + escapeHtml(String(inventoryFitPct)) + '%</div>' : '')
       + '<div class="info-pill subtle">Brygget som: ' + escapeHtml(String((linkedLogs || []).length)) + ' logg(er)</div>';
     els.recipeText.innerHTML = ''
       + '<section class="detail-section"><h3>Knyttede bryggelogger</h3>' + renderLinkedLogCards(linkedLogs) + '</section>'
       + renderScalingSection(recipe)
       + renderInventoryFitSection(recipe)
       + '<section class="detail-section"><h3>Målverdier</h3>' + renderTargets(recipe.targets) + '</section>'
-      + renderIngredientGroup('Malter', recipe.ingredients && recipe.ingredients.malts, recipe)
+      + renderIngredientGroup('Malt', recipe.ingredients && recipe.ingredients.malts, recipe)
       + renderIngredientGroup('Humle', recipe.ingredients && recipe.ingredients.hops, recipe)
       + renderIngredientGroup('Gjær', recipe.ingredients && recipe.ingredients.yeast, recipe)
       + renderIngredientGroup('Annet', recipe.ingredients && recipe.ingredients.misc, recipe)
@@ -1197,7 +1204,7 @@
         if (els.recipeSearchMeta) {
           els.recipeSearchMeta.textContent = 'Oppskriftsvisningen kunne ikke lastes akkurat nå.';
         }
-        els.recipeList.innerHTML = '<div class="empty-state">Klarte ikke lese oppskrifter: ' + escapeHtml(error.message) + '</div>';
+        els.recipeList.innerHTML = '<div class="empty-state">Klarte ikke lese oppskrifter: ' + escapeHtml(plain(error)) + '</div>';
       }
     }
 
@@ -1238,7 +1245,7 @@
           ? ('Eksterne treff for ' + query + ' vises under som innebygde kort.')
           : 'Ingen eksterne treff ennå.';
       } catch (error) {
-        els.referenceMeta.textContent = 'Klarte ikke laste eksterne treff: ' + error.message;
+        els.referenceMeta.textContent = 'Klarte ikke laste eksterne treff. ' + plain(error);
         els.referenceList.innerHTML = '<div class="empty-state">Ingen eksterne treff ennå.</div>';
       }
     }

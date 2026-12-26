@@ -230,3 +230,10 @@ test("the badge of a current project follows a status that opens with Klar til",
  const unsafe={...projects[0],current:true,status:"Klar til <script>alert(1)</script>"};
  assert.doesNotMatch(renderProjectCard(unsafe)+renderProjectDetail(unsafe),/<script>/);
 });
+
+test("the pitch drive model is one file that needs no outside host",async()=>{
+ const {readFile}=await import("node:fs/promises");
+ const page=await readFile(new URL("../assets/pitch-drive/planetgirdrift-3d.html",import.meta.url),"utf8");
+ assert.doesNotMatch(page,/<script[^>]+src=/);
+ assert.match(page,/THREE\.OrbitControls\s*=/);
+});

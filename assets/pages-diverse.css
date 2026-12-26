@@ -260,7 +260,7 @@ main.dv{display:block;width:100%;min-height:calc(100vh - 58px);box-sizing:border
 .photo-lightbox .photo-modal-close{min-width:44px;min-height:44px;border:0;background:none;color:var(--ink);font-size:28px;cursor:pointer}
 .photo-lightbox .photo-modal-image{position:relative;display:grid;place-items:center;min-height:100px;background:#000}
 .photo-lightbox .photo-modal-image img{display:block;max-width:100%;max-height:calc(96dvh - 116px);object-fit:contain}
-@media(max-width:600px){.photo-page .photo-toolbar>label,.photo-page .photo-toolbar .btn{flex:1 1 100%}.photo-page .photo-strip{gap:2px}.photo-page .photo-arrow{width:36px;height:44px;border-radius:22px}.photo-page .previous{left:4px}.photo-page .next{right:4px}}
+@media(max-width:600px){.photo-page .photo-toolbar>label,.photo-page .photo-toolbar .btn{flex:1 1 100%}.photo-page .photo-strip{gap:2px;grid-template-columns:repeat(2,minmax(0,1fr))}.photo-page .photo-open{aspect-ratio:1}.photo-page .photo-arrow{width:36px;height:44px;border-radius:22px}.photo-page .previous{left:4px}.photo-page .next{right:4px}}
 
 /* ---------- Student lists (Andre koksider, LAOS) ---------- */
 .study-catalog-page .study-catalog-shell{max-width:none;margin:0;padding:0;display:block}
@@ -292,3 +292,4 @@ main.dv{display:block;width:100%;min-height:calc(100vh - 58px);box-sizing:border
   .study-catalog-page .study-catalog-card{display:grid;gap:8px}
   .study-catalog-page .study-catalog-card-actions{justify-self:start}
 }
+.matpris-page .matpris-product-price .matpris-no-price{font-size:15px}

@@ -192,6 +192,8 @@
   function normalizeText(value) {
     return String(value || '')
       .toLowerCase()
+      .replace(/æ/g, 'ae')
+      .replace(/ø/g, 'o')
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .replace(/[^a-z0-9]+/g, ' ')
@@ -252,22 +254,22 @@
   }
 
   function formatSg(value) {
-    return Number.isFinite(value) ? value.toFixed(3) : '--';
+    return Number.isFinite(value) ? value.toFixed(3).replace('.', ',') : '--';
   }
 
   function formatAbv(value) {
-    return Number.isFinite(value) ? value.toFixed(2) + '%' : '--';
+    return Number.isFinite(value) ? value.toFixed(2).replace('.', ',') + '%' : '--';
   }
 
   function formatTemp(value) {
-    return Number.isFinite(value) ? value.toFixed(1) + ' C' : '--';
+    return Number.isFinite(value) ? value.toFixed(1).replace('.', ',') + ' °C' : '--';
   }
 
   function formatRange(range, digits, suffix) {
     if (!Array.isArray(range) || range.length < 2) return '--';
     const useDigits = Number.isFinite(digits) ? digits : 3;
     const end = suffix || '';
-    return range[0].toFixed(useDigits) + '–' + range[1].toFixed(useDigits) + end;
+    return (range[0].toFixed(useDigits) + '–' + range[1].toFixed(useDigits)).replace(/\./g, ',') + end;
   }
 
   function classifyRangeFit(value, range, tolerance) {
@@ -395,11 +397,11 @@
       if (Number.isFinite(currentGravity) && Number.isFinite(ogMid) && Number.isFinite(fgMid) && ogMid > fgMid) {
         const progress = clamp(1 - ((currentGravity - fgMid) / (ogMid - fgMid)), 0, 1);
         if (progress < 0.25) {
-          phaseText = 'Den observerte gravityen på ' + formatSg(currentGravity) + ' plasserer batchen tidlig i et typisk forløp for denne stilen.';
+          phaseText = 'Målt SG på ' + formatSg(currentGravity) + ' plasserer batchen tidlig i et typisk forløp for denne stilen.';
         } else if (progress < 0.8) {
-          phaseText = 'Nåværende gravity på ' + formatSg(currentGravity) + ' ligger mellom stilens vanlige start- og sluttområde, noe som peker mot en arbeidende mellomfase.';
+          phaseText = 'SG nå på ' + formatSg(currentGravity) + ' ligger mellom stilens vanlige start- og sluttområde, noe som peker mot en arbeidende mellomfase.';
         } else {
-          phaseText = 'Gravityen på ' + formatSg(currentGravity) + ' ligger nær et vanlig sluttområde for denne stilen og tyder på sen fase eller nær stabilisering.';
+          phaseText = 'SG på ' + formatSg(currentGravity) + ' ligger nær et vanlig sluttområde for denne stilen og tyder på sen fase eller nær stabilisering.';
         }
       }
 
@@ -420,12 +422,12 @@
     };
 
     const fgTextMap = {
-      within: 'Sluttgravityen som vises nå, ' + formatSg(fg) + ', stemmer godt med et stilriktig sluttpunkt.',
-      'near-low': 'Sluttgravityen på ' + formatSg(fg) + ' ligger litt tørrere enn kjernen, men fortsatt innenfor et troverdig utfall.',
-      'near-high': 'Sluttgravityen på ' + formatSg(fg) + ' ligger litt fyldigere enn kjernen, men fortsatt innenfor et forsvarlig spenn.',
-      low: 'Sluttgravityen på ' + formatSg(fg) + ' peker mot et tørrere og mer utgjæret resultat enn det som vanligvis forbindes med stilen.',
-      high: 'Sluttgravityen på ' + formatSg(fg) + ' peker mot mer restsødme og mer kropp enn det stilen normalt tilsier.',
-      unknown: 'Sluttgravityen kan ikke vurderes sikkert mot stilvinduet.'
+      within: 'SG ved slutten nå, ' + formatSg(fg) + ', stemmer godt med et stilriktig sluttpunkt.',
+      'near-low': 'Slutt-SG på ' + formatSg(fg) + ' ligger litt tørrere enn kjernen, men fortsatt innenfor et troverdig utfall.',
+      'near-high': 'Slutt-SG på ' + formatSg(fg) + ' ligger litt fyldigere enn kjernen, men fortsatt innenfor et forsvarlig spenn.',
+      low: 'Slutt-SG på ' + formatSg(fg) + ' peker mot et tørrere og mer utgjæret resultat enn det som vanligvis forbindes med stilen.',
+      high: 'Slutt-SG på ' + formatSg(fg) + ' peker mot mer restsødme og mer kropp enn det stilen normalt tilsier.',
+      unknown: 'Slutt-SG kan ikke vurderes sikkert mot stilvinduet.'
     };
 
     const abvTextMap = {
@@ -508,11 +510,11 @@
     if (Number.isFinite(currentGravity) && Number.isFinite(typicalOg) && Number.isFinite(typicalFg) && typicalOg > typicalFg) {
       const progress = clamp(1 - ((currentGravity - typicalFg) / (typicalOg - typicalFg)), 0, 1);
       if (progress < 0.2) {
-        stageText = 'Dagens gravity på ' + formatSg(currentGravity) + ' ligner en tidlig fase i et typisk ' + styleMatch.name + '-forløp.';
+        stageText = 'Dagens SG på ' + formatSg(currentGravity) + ' ligner en tidlig fase i et typisk ' + styleMatch.name + '-forløp.';
       } else if (progress < 0.75) {
-        stageText = 'Dagens gravity på ' + formatSg(currentGravity) + ' peker mot en arbeidende mellomfase der det fortsatt er meningsfull fremdrift igjen.';
+        stageText = 'Dagens SG på ' + formatSg(currentGravity) + ' peker mot en arbeidende mellomfase der det fortsatt er meningsfull fremdrift igjen.';
       } else {
-        stageText = 'Dagens gravity på ' + formatSg(currentGravity) + ' ligger nær et normalt sluttområde for stilen, så batchen ser ut til å være sent i forløpet.';
+        stageText = 'Dagens SG på ' + formatSg(currentGravity) + ' ligger nær et normalt sluttområde for stilen, så batchen ser ut til å være sent i forløpet.';
       }
       remainingDays = Math.max(0.5, typicalDays * (1 - progress));
     }
@@ -544,7 +546,7 @@
       stageText,
       tempText,
       abvText,
-      'Som arbeidsanslag ligger det igjen omtrent ' + remainingDays.toFixed(1) + ' døgn til et sannsynlig sluttområde rundt ' + formatSg(typicalFg) + ', gitt at utviklingen fortsetter uten et nytt prosesskifte.'
+      'Som arbeidsanslag ligger det igjen omtrent ' + remainingDays.toFixed(1).replace('.', ',') + ' døgn til et sannsynlig sluttområde rundt ' + formatSg(typicalFg) + ', gitt at utviklingen fortsetter uten et nytt prosesskifte.'
     ].filter(Boolean).join(' ');
   }
 
@@ -608,11 +610,11 @@
     const sg = typeof fmtSg === 'function' ? fmtSg : formatSg;
     const date = plateau.observedAt ? new Date(plateau.observedAt).toLocaleDateString('nb-NO') : 'siste måling';
     const intro = 'Siste tilgjengelige måleserie (' + date +
-      ') viser omtrent uendret gravity over ' +
+      ') viser omtrent uendret SG over ' +
       plateau.spanHours.toFixed(0) + ' timer, rundt ' +
       sg(plateau.currentSg) + '. ';
     if (plateau.status === 'stalled-above-target') {
-      return intro + 'Gravity ligger fortsatt over forventet sluttområde for ' +
+      return intro + 'SG ligger fortsatt over forventet sluttområde for ' +
         styleMatch.name + '. Dette kan tyde på stoppet eller treg gjæring, ' +
         'ikke ferdig gjæring. Kontroller ny måling, temperatur og gjærforhold før videre tiltak.';
     }
@@ -620,7 +622,7 @@
       return intro + 'Dette er forenlig med at hovedgjæringen kan være ferdig, ' +
         'men bekreft med en ny, uavhengig SG-måling. Ingen ny sluttdato legges til etter at kurven flatet ut.';
     }
-    return intro + 'Det finnes ikke en pålitelig målverdi for sluttgravity, ' +
+    return intro + 'Det finnes ikke en pålitelig målverdi for slutt-SG, ' +
       'så en flat kurve alene kan ikke avgjøre om gjæringen er ferdig eller har stoppet for tidlig.';
   }
 
@@ -671,7 +673,7 @@
     // threshold; the 36h plateau test above is the primary completion gate.
     if (!Number.isFinite(recentSlopeSgPerHour) || recentSlopeSgPerHour >= -0.00002) {
       if (styleMatch && Number.isFinite(styleFgMid) && currentGravity <= styleFgRange[1] + 0.002) {
-        return 'Den modulare fermenteringsmodellen leser forløpet som nær praktisk stabilt. Gravityen ligger allerede tett på et normalt sluttområde for ' + styleMatch.name + ', så videre endring ventes å bli beskjeden uten et nytt temperatur- eller gjærskifte.';
+        return 'Den modulare fermenteringsmodellen leser forløpet som nær praktisk stabilt. SG ligger allerede tett på et normalt sluttområde for ' + styleMatch.name + ', så videre endring ventes å bli beskjeden uten et nytt temperatur- eller gjærskifte.';
       }
       return 'Den modulare fermenteringsmodellen leser forløpet som nær praktisk stabilt. Videre endring ventes å bli liten uten et nytt temperatur- eller gjærskifte.';
     }
@@ -711,17 +713,17 @@
       } else if (fgFit === 'low') {
         styleTail = ' Prognosen peker mot et tørrere sluttpunkt enn stilens kjerne tilsier.';
       } else if (fgFit === 'high') {
-        styleTail = ' Prognosen peker mot mer restsodme enn stilens kjerne normalt tilsier.';
+        styleTail = ' Prognosen peker mot mer restsødme enn stilens kjerne normalt tilsier.';
       }
     }
 
     if (days <= 1.2) {
-      return 'Den modulare prognosen, bygget videre på Monod-inspirert vekstlogikk og enkel midtpunktsintegrasjon, antyder at batchen kan være nær praktisk slutt innen omtrent ' + hours.toFixed(0) + ' timer med estimert sluttgravity rundt ' + fmtSg(predictedGravity) + ' dersom dagens trend holder seg.' + styleTail;
+      return 'Den modulare prognosen, bygget videre på Monod-inspirert vekstlogikk og enkel midtpunktsintegrasjon, antyder at batchen kan være nær praktisk slutt innen omtrent ' + hours.toFixed(0) + ' timer med estimert slutt-SG rundt ' + fmtSg(predictedGravity) + ' dersom dagens trend holder seg.' + styleTail;
     }
     if (days <= 7) {
-      return 'Den modulare fermenteringsmodellen antyder cirka ' + days.toFixed(1) + ' døgn til tilnærmet stabil gravity, med mulig sluttpunkt rundt ' + fmtSg(predictedGravity) + ' dersom temperaturbildet og gjæraktiviteten fortsetter omtrent som nå.' + styleTail;
+      return 'Den modulare fermenteringsmodellen antyder cirka ' + days.toFixed(1).replace('.', ',') + ' døgn til tilnærmet stabil SG, med mulig sluttpunkt rundt ' + fmtSg(predictedGravity) + ' dersom temperaturbildet og gjæraktiviteten fortsetter omtrent som nå.' + styleTail;
     }
-    return 'Modellprognosen peker mot et roligere og seigere sluttforløp, med omtrent ' + days.toFixed(1) + ' døgn til nær stabil gravity og beregnet sluttpunkt rundt ' + fmtSg(predictedGravity) + '. Dette bør fortsatt leses som prosessindikasjon, ikke som eksakt sluttdato.' + styleTail;
+    return 'Modellprognosen peker mot et roligere og seigere sluttforløp, med omtrent ' + days.toFixed(1).replace('.', ',') + ' døgn til nær stabil SG og beregnet sluttpunkt rundt ' + fmtSg(predictedGravity) + '. Dette bør fortsatt leses som prosessindikasjon, ikke som eksakt sluttdato.' + styleTail;
   }
 
   function buildAlerts(options) {
@@ -776,11 +778,11 @@
     if (Number(device && device.filteredOutCount) >= 3) {
       alerts.push({
         severity: 'info',
-        title: 'Stoy i maaleserien',
-        summary: 'Flere maaleutliggere er filtrert bort i perioden. Det styrker trenden, men tilsier at enkelthopp ikke boer tolkes som prosessendring.',
+        title: 'Støy i måleserien',
+        summary: 'Flere utliggere er filtrert bort i perioden. Det styrker trenden, men tilsier at enkelthopp ikke bør tolkes som prosessendring.',
         actionSummary: 'Bruk filtrerte trendlinjer som hovedgrunnlag.',
-        proActions: ['Kontroller kalibrering og fysisk plassering av Pillen.'],
-        hobbyActions: ['Vaer forsiktig med enkeltspikes som ikke gjenfinnes i nabomaalingene.'],
+        proActions: ['Kontroller kalibreringen og plasseringen av hydrometeret.'],
+        hobbyActions: ['Vær forsiktig med enkelthopp som ikke finnes igjen i målingene rundt.'],
         links: []
       });
     }
@@ -789,10 +791,10 @@
       alerts.push({
         severity: 'warning',
         title: 'Tegn til treg eller stoppende gjæring',
-        summary: 'Gravitykurven har flatet merkbart ut mens det fortsatt ser ut til å være gjærbart ekstrakt igjen. Dette ligner en treg eller delvis stuck fermentering.',
-        actionSummary: 'Bekreft temperatur og gravity, resuspender gjær forsiktig og vurder restart eller næring ut fra batchtype.',
+        summary: 'SG-kurven har flatet merkbart ut mens det fortsatt ser ut til å være gjærbart ekstrakt igjen. Dette ligner en treg eller delvis stuck fermentering.',
+        actionSummary: 'Bekreft temperatur og SG, resuspender gjær forsiktig og vurder restart eller næring ut fra batchtype.',
         proActions: [
-          'Verifiser med en ny gravitymaaling og bygg en kontrollert restartstarter dersom batchen faktisk har stoppet.',
+          'Verifiser med en ny SG-måling og bygg en kontrollert restartstarter dersom batchen faktisk har stoppet.',
           'Ved sen stuck fermentering: bruk acclimatisert restartgjær fremfor å pitche tørr gjær direkte.'
         ],
         hobbyActions: [
@@ -807,14 +809,14 @@
       alerts.push({
         severity: 'warning',
         title: context.isSats ? 'Satsen kan mangle nitrogen og mikronæring' : 'Sukkerbasen kan mangle nitrogen og mikronæring',
-        summary: 'Lav-nærings sukkerfermenter er næringsfattige sammenlignet med maltbasert vørter. Hvis gravity stanser før forventet sluttpunkt, er nitrogenmangel og generell gjærstress en av de mest sannsynlige forklaringene.',
+        summary: 'Lav-nærings sukkerfermenter er næringsfattige sammenlignet med maltbasert vørter. Hvis SG stanser før forventet sluttpunkt, er nitrogenmangel og generell gjærstress en av de mest sannsynlige forklaringene.',
         actionSummary: 'Proff: organisk gjærnæring eller styrt DAP-tilførsel. Hobby: restartstarter med enkel næringskilde som tomatpure, heller enn å la batchen sulte videre.',
         proActions: [
           'Fermaid O er en kontrollert organisk næringskilde for treg eller krevende fermentering.',
-          'DAP kan brukes som direkte nitrogenkilde naar du faktisk mistenker nitrogenunderskudd og vil korrigere mer maalrettet.'
+          'DAP kan brukes som direkte nitrogenkilde når du faktisk mistenker nitrogenunderskudd og vil korrigere mer målrettet.'
         ],
         hobbyActions: [
-          'Tomatpure er en kjent husholdningsløsning i sukkerfermenter fordi den bidrar med næring i en ellers næringsfattig base.',
+          'Tomatpuré er en kjent husholdningsløsning i sukkerfermenter fordi den bidrar med næring i en ellers næringsfattig base.',
           'I en enkel ginger-batch nevnes hakkede rosiner som en nødløsning dersom du ikke har kommersiell gjærnæring.'
         ],
         links: [
@@ -835,7 +837,7 @@
         severity: 'warning',
         title: 'Høy gjæringstemperatur',
         summary: 'Temperaturen ligger klart over et komfortabelt arbeidsvindu. Høy varme kan gi stresset gjær, rask men ujevn drift og tidligere stopp.',
-        actionSummary: 'Senk temperaturen gradvis og unnga at batchen fortsetter oppover.',
+        actionSummary: 'Senk temperaturen gradvis og unngå at batchen fortsetter oppover.',
         proActions: ['Bruk aktiv temperaturstyring eller kjølt vannbad for å få batchen tilbake i et smalere vindu.'],
         hobbyActions: ['Flytt karet kaldere eller bruk vannbad og vått håndkle for å bremse varmeutviklingen.'],
         links: [SOURCE_LIBRARY.stillSpiritsRange, SOURCE_LIBRARY.stillSpiritsStuck]
@@ -846,9 +848,9 @@
       alerts.push({
         severity: 'warning',
         title: 'For lav temperatur til å holde gjæren i arbeid',
-        summary: 'Temperaturen ligger lavt samtidig som gravity nesten ikke beveger seg. Dette ligner mer en passiv batch enn en naturlig sluttfase.',
+        summary: 'Temperaturen ligger lavt samtidig som SG nesten ikke beveger seg. Dette ligner mer en passiv batch enn en naturlig sluttfase.',
         actionSummary: 'Varm opp gradvis og få gjæren i bevegelse igjen før sterkere tiltak vurderes.',
-        proActions: ['Hev temperaturen kontrollert i små steg og følg med på om gravity begynner å røre på seg.'],
+        proActions: ['Hev temperaturen kontrollert i små steg og følg med på om SG begynner å røre på seg.'],
         hobbyActions: ['Sett karet lunere eller bruk varmebelte forsiktig etter den mest intense startfasen.'],
         links: [SOURCE_LIBRARY.stillSpiritsStuck]
       });
@@ -859,7 +861,7 @@
         severity: 'info',
         title: 'Urolig temperaturhistorikk',
         summary: 'Temperaturkurven har flyttet seg mye gjennom perioden. Slike svingninger gjør både gjærtempo og diagnose mindre forutsigbar.',
-        actionSummary: 'Les alltid gravity sammen med temperatur, ikke alene.',
+        actionSummary: 'Les alltid SG sammen med temperatur, ikke alene.',
         proActions: ['Hold fermentoren tettere rundt et definert temperaturvindu.'],
         hobbyActions: ['Unngå trekk, direkte sol og raske romskifter.'],
         links: [SOURCE_LIBRARY.scottTroubleshooting]

@@ -484,3 +484,13 @@ Branch `feat/dykking-sider`: `#/dykking/utstyr`, `teknikk`, `planlegg`, `eksamen
 ## Dykking i 3D og øvelsene — 2026-12-26
 
 Branch `feat/dykking-3d`: the diving front page has a 3D diver that turns and lights up a part per section, `#/dykking/utstyr` opens with a 3D stage (the whole diver, vest, regulator, twinset, buoy, mask and fins, instruments) with a line to every part, and `#/dykking/ovelser` is open with ten animated drills. `src/projects/scene-engine.js` got options for this (`alwaysLabels`, `keepParts`, `sway`, `follow`, `narrowFit`) and `turnTo`, `swell`, `anchor`, `facing`; project pages do not use them and look the same. Models are our own, made by `scripts/dive-models/`. The drill movements should be looked at by a diving instructor. Unit and Chrome tested at 390 and 1440 px.
+
+## Function sweep — 2026-12-26
+
+Every function on the site was tried in a browser, in four areas (courses and viewer, Engineering/CAD, tools, the rest), and the live site was tried with the real servers.
+
+- Found only on the live site: brewing analysis took 2 x 16 s with 4246 readings (now linear, once); matplotlib figures failed in every Python exercise (Pyodide's page backend in a worker, now `MPLBACKEND=agg`); price search listed missing prices as 0 kr; NTNU PDFs opened with a false warning; exercises were not in number order.
+- Python itself is served from `src/vendor/pyodide`; packages still come from jsdelivr.
+- New: `src/viewers/latex-html.js` (whole LaTeX documents), `src/tools/chem-smiles.js`, `src/platform/plain-error.js`.
+- Not tested: real Autodesk login, a real SpaceMouse, FolkNet password sign-in, saving a brewing log, printed CV layout.
+- Next: check NTNU pages and redirects after the owner has run `Rydd_NTNU.cmd`; CV details from the owner.
