@@ -22,7 +22,7 @@ Source of truth: the `const pages = [...]` array embedded in
 
 The original directory has **29 distinct records**, including exact title, site ID, study, specialization, cohort, password-protection boolean and 0–10 rating. All 29 are in `data/diverse/kok-sites.json`. The source page constructs destination links as `https://folk.ntnu.no/${page.title.toLowerCase()}/`; the v2 URLs use the same rule. This is source-derived URL construction rather than proof each destination is currently online.
 
-**26 descriptions** are supplemented from `https://perrur.folk.ntnu.no/script.js` where the titles match. These have `descriptionSource` pointing to the secondary origin and **never override original ratings, study, cohorts or site membership**. Perrur's list is different; the original TorMT directory determines membership.
+Descriptions from perrur's page were used earlier and were removed on the owner's request (2026-12-26). Do not add them back.
 
 The v2 directory offers search, study/specialization/cohort filtering and alphabetical, cohort and rating sorts, all against the local versioned catalog.
 
@@ -37,6 +37,6 @@ The v2 directory offers search, study/specialization/cohort filtering and alphab
 
 ## AndreKokSider: three sources (2026-12-26)
 
-The page joins `kok-sites.json` (the owner's original list, unchanged), `kok-perrur.json` (perrur's public list) and `kok-ntnu.json` (the owner's wider register). `mergeKokSources` lets perrur's rating, class and text win for pages he lists. He only lists chemistry, so his rows are MTKJ unless `studies` in `kok-ntnu.json` says otherwise. `closed` there marks pages that are gone.
+The page joins `kok-sites.json` (the owner's original list, unchanged), `kok-perrur.json` (perrur's public list) and `kok-ntnu.json` (the owner's wider register). `mergeKokSources` lets perrur's rating and class win for pages he lists. He only lists chemistry, so his rows are MTKJ unless `studies` in `kok-ntnu.json` says otherwise. `closed` there marks pages that are gone.
 
 `.github/workflows/koksider-monthly.yml` runs `scripts/sync_perrur_koksider.py` on the first of each month. It fetches two fixed public files, parses them as text, refuses a list that has shrunk by more than 30 percent, and commits only on change. Do not edit `kok-perrur.json` by hand; add pages from other studies to `kok-ntnu.json`. The rating scale is written in that file.
