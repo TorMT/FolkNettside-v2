@@ -12,6 +12,9 @@ export const CRYSTAL_STRUCTURES={
   Br:"orthorhombic",I:"orthorhombic",He:"hcp",Ne:"fcc",Ar:"fcc",Kr:"fcc",Xe:"fcc",Rn:"fcc"
 };
 
+// Norwegian names, indexed by atomic number - 1.
+export const NORWEGIAN_NAMES=("Hydrogen Helium Litium Beryllium Bor Karbon Nitrogen Oksygen Fluor Neon Natrium Magnesium Aluminium Silisium Fosfor Svovel Klor Argon Kalium Kalsium Scandium Titan Vanadium Krom Mangan Jern Kobolt Nikkel Kobber Sink Gallium Germanium Arsen Selen Brom Krypton Rubidium Strontium Yttrium Zirkonium Niob Molybden Technetium Ruthenium Rhodium Palladium Sølv Kadmium Indium Tinn Antimon Tellur Jod Xenon Cesium Barium Lantan Cerium Praseodym Neodym Promethium Samarium Europium Gadolinium Terbium Dysprosium Holmium Erbium Thulium Ytterbium Lutetium Hafnium Tantal Wolfram Rhenium Osmium Iridium Platina Gull Kvikksølv Thallium Bly Vismut Polonium Astat Radon Francium Radium Actinium Thorium Protactinium Uran Neptunium Plutonium Americium Curium Berkelium Californium Einsteinium Fermium Mendelevium Nobelium Lawrencium Rutherfordium Dubnium Seaborgium Bohrium Hassium Meitnerium Darmstadtium Røntgenium Copernicium Nihonium Flerovium Moscovium Livermorium Tenness Oganesson Ununennium").split(" ");
+
 export const PROPERTY_DEFINITIONS={
   atomic_mass:{label:"Atomic mass",unit:"u",digits:3},
   density:{label:"Density",unit:"g/cm³",digits:3},
@@ -19,8 +22,8 @@ export const PROPERTY_DEFINITIONS={
   boil:{label:"Boiling point",unit:"K",digits:1},
   electronegativity_pauling:{label:"Electronegativity",unit:"Pauling",digits:2},
   atomic_radius:{label:"Atomic radius",unit:"pm",digits:0},
-  first_ionization:{label:"1st ionization energy",unit:"eV",digits:2},
-  electron_affinity:{label:"Electron affinity",unit:"eV",digits:2}
+  first_ionization:{label:"1st ionization energy",unit:"kJ/mol",digits:1},
+  electron_affinity:{label:"Electron affinity",unit:"kJ/mol",digits:1}
 };
 
 export function stateAtTemperature(element,temperatureK){
@@ -53,12 +56,13 @@ export function enrichElement(element){
     :category.includes("metal")
       ?"metal"
       :"nonmetal";
+  const name_no=NORWEGIAN_NAMES[Number(element.number)-1]||element.name;
   const searchable=[
-    element.name,element.symbol,element.number,category,element.phase,
+    name_no,element.name,element.symbol,element.number,category,element.phase,
     element.period,element.group,element.electron_configuration,
     crystal,material
   ].filter(value=>value!==null&&value!==undefined).join(" ").toLowerCase();
-  return {...element,category,crystal_structure:crystal,material_tag:material,searchable};
+  return {...element,name_no,category,crystal_structure:crystal,material_tag:material,searchable};
 }
 
 export function filterElements(elements,{

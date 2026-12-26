@@ -204,7 +204,7 @@ let propulsionInitialized=false;
 let fluidToolState={fluid:"air",temperature:20,unit:"C"};
 let coolPropState={fluid:"Air",input1:"P",value1:1,input2:"T",value2:25};
 let periodicToolState={search:"",phase:"all",category:"all",material:"all",period:"all",group:"all",crystal:"all",property:"atomic_mass",quick:"",temperature:298,selected:null};
-let crystalToolState={type:"bcc",preset:"",nx:1,ny:1,nz:1,a:1,c:"",showTetra:false,showOcta:false,measure:false,showBonds:false,visibility:"both",editMode:"none",manualAtom:"fe",manualRadius:.14,manualColor:"#9aa6ad",placeX:.5,placeY:.5,placeZ:.5,planeFamily:"none",h:1,k:0,l:0,edits:[]};
+let crystalToolState={type:"bcc",preset:"",nx:1,ny:1,nz:1,a:1,c:"",showTetra:false,showOcta:false,measure:false,showBonds:false,visibility:"both",editMode:"none",manualAtom:"fe",manualRadius:.14,manualColor:"#ff9a5c",placeX:.5,placeY:.5,placeZ:.5,planeFamily:"none",h:1,k:0,l:0,edits:[]};
 let crystalCleanup=null;
 let coolPropCleanup=null;
 let chemEditorCleanup=null;
@@ -832,7 +832,8 @@ async function chemEditorPage(){
     chemEditorCleanup=handle?.cleanup||null;
   }catch(error){
     const target=app.querySelector("#chem-message");
-    if(target)target.textContent="Editor error: "+String(error?.message||error);
+    console.error(error);
+    if(target)target.textContent="Tegneverktøyet kunne ikke startes.";
   }
 }
 
@@ -853,8 +854,17 @@ async function periodicToolPage(){
   document.documentElement.dataset.lens="study";
   try{
     const elements=await loadPeriodicFixture();
+    // The whole page is redrawn on every change, so keep focus, open filters and table scroll.
+    const focused=document.activeElement;
+    const focusKey=focused?.id?"#"+focused.id:focused?.dataset?.element?`[data-element="${focused.dataset.element}"]`:focused?.dataset?.periodicQuick?`[data-periodic-quick="${focused.dataset.periodicQuick}"]`:"";
+    const scrollLeft=app.querySelector(".periodic-table-wrap")?.scrollLeft||0;
+    const filters=app.querySelector(".periodic-filters");
+    if(filters)periodicToolState.filtersOpen=filters.open;
     app.innerHTML=top("courses")+periodicTableHTML(elements,periodicToolState);
     bindNav();
+    const wrap=app.querySelector(".periodic-table-wrap");
+    if(wrap)wrap.scrollLeft=scrollLeft;
+    if(focusKey)app.querySelector(focusKey)?.focus({preventScroll:true});
 
     const rerender=()=>{
       periodicToolState={
@@ -891,15 +901,20 @@ async function periodicToolPage(){
       periodicToolPage();
     });
     app.querySelector("#periodic-clear-selection")?.addEventListener("click",()=>{
+      const number=periodicToolState.selected;
       periodicToolState={...periodicToolState,selected:null};
-      periodicToolPage();
+      periodicToolPage().then(()=>app.querySelector(`[data-element="${number}"]`)?.focus({preventScroll:true}));
     });
     app.querySelectorAll("[data-element]").forEach(button=>button.onclick=()=>{
       periodicToolState={...periodicToolState,selected:Number(button.dataset.element)};
-      periodicToolPage();
+      periodicToolPage().then(()=>{
+        const detail=app.querySelector(".periodic-detail");
+        detail?.focus({preventScroll:true});
+        detail?.scrollIntoView({block:"nearest"});
+      });
     });
   }catch(error){
-    app.innerHTML=top("courses")+`<main class="tool-page"><div class="course-header"><h1>Periodic table error</h1><p>${String(error?.message||error)}</p></div></main>`;
+    app.innerHTML=top("courses")+`<main class="section tool-page periodic-page" id="main" tabindex="-1"><p class="crumbs"><a href="#/tools">Verktøy</a></p><h1>Periodesystemet</h1><p class="muted">Grunnstoffdataene kunne ikke lastes. Last siden på nytt for å prøve igjen.</p></main>`;
     bindNav();
   }
 }
@@ -908,8 +923,13 @@ async function crystalToolPage(){
   document.documentElement.dataset.lens="study";
   crystalCleanup?.();
   crystalCleanup=null;
+  // Redrawn on every change: keep the opened sections and the focused control.
+  const open=[...app.querySelectorAll(".cx-group")].map(item=>item.open);
+  const focusId=app.querySelector(".crystal-tool-layout")?.contains(document.activeElement)?document.activeElement.id:"";
   app.innerHTML=top("courses")+crystalToolHTML(crystalToolState);
   bindNav();
+  app.querySelectorAll(".cx-group").forEach((item,index)=>{if(open.length)item.open=open[index]});
+  if(focusId)app.querySelector("#"+focusId)?.focus({preventScroll:true});
 
   const readState=()=>{
     const base={
@@ -959,7 +979,12 @@ async function crystalToolPage(){
   for(const id of ["#crystal-visibility","#crystal-edit-mode","#crystal-plane-family"]){
     app.querySelector(id)?.addEventListener("change",rerender);
   }
-  for(const id of ["#crystal-manual-atom","#crystal-x","#crystal-y","#crystal-z","#crystal-radius","#crystal-color","#crystal-h","#crystal-k","#crystal-l"]){
+  app.querySelector("#crystal-manual-atom")?.addEventListener("change",()=>{
+    // Empty values make the form show the new atom type's own radius and colour.
+    crystalToolState={...readState(),manualRadius:0,manualColor:""};
+    crystalToolPage();
+  });
+  for(const id of ["#crystal-x","#crystal-y","#crystal-z","#crystal-radius","#crystal-color","#crystal-h","#crystal-k","#crystal-l"]){
     app.querySelector(id)?.addEventListener("change",()=>{crystalToolState=readState()});
   }
   app.querySelector("#crystal-add-edit")?.addEventListener("click",()=>{
@@ -992,7 +1017,8 @@ async function crystalToolPage(){
     crystalCleanup=handle.cleanup;
   }catch(error){
     const target=app.querySelector("#crystal-stage");
-    if(target)target.textContent="3D render error: "+String(error?.message||error);
+    console.error(error);
+    if(target)target.innerHTML='<p class="cx-error">3D-visningen kunne ikke startes. Nettleseren må støtte WebGL.</p>';
   }
 }
 

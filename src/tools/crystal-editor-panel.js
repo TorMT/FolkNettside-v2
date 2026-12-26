@@ -4,45 +4,44 @@ function option(value,label,current){
   return "<option value=\""+value+"\""+(String(value)===String(current)?" selected":"")+">"+label+"</option>";
 }
 
+function group(title,body){
+  return '<details class="cx-group"><summary>'+title+'</summary><div class="cx-group-body">'+body+'</div></details>';
+}
+function select(id,label,options,current){
+  return '<label class="field"><span>'+label+'</span><select id="'+id+'">'+options.map(function(item){return option(item[0],item[1],current)}).join("")+'</select></label>';
+}
+function number(id,label,value,step,min){
+  return '<label class="field"><span>'+label+'</span><input id="'+id+'" type="number" step="'+step+'"'+(min?' min="'+min+'"':'')+' value="'+value+'"></label>';
+}
+
 export function crystalEditorPanelHTML(state={}){
-  const visibility=state.visibility||"both";
-  const editMode=state.editMode||"none";
   const manualAtom=state.manualAtom||"fe";
-  const planeFamily=state.planeFamily||"none";
   const atom=MANUAL_ATOMS[manualAtom]||MANUAL_ATOMS.custom;
-  const modes=[
-    ["none","None / rotate"],["dopant","Dopant substitution"],["vacancy","Vacancy"],
-    ["interstitial","Interstitial atom"],["electron","Electron marker"],["hole","Hole marker"],["manual","Manual atom"]
-  ];
-  return '<div class="crystal-subpanel"><strong>Visibility & bonds</strong>'+
-    '<label class="field"><span>Visibility</span><select id="crystal-visibility">'+
-      option("both","Atoms + holes",visibility)+option("atoms","Atoms only",visibility)+option("holes","Holes only",visibility)+
-    '</select></label>'+
-    '<button class="btn '+(state.showBonds?"primary":"")+'" id="crystal-bonds">Bonds</button>'+
-  '</div>'+
-  '<div class="crystal-subpanel"><strong>Defects & manual atoms</strong>'+
-    '<label class="field"><span>Edit mode</span><select id="crystal-edit-mode">'+modes.map(function(item){return option(item[0],item[1],editMode)}).join("")+'</select></label>'+
-    '<label class="field"><span>Atom type</span><select id="crystal-manual-atom">'+Object.entries(MANUAL_ATOMS).map(function(entry){return option(entry[0],entry[1].label,manualAtom)}).join("")+'</select></label>'+
-    '<div class="crystal-coordinate-grid">'+
-      '<label><span>X</span><input id="crystal-x" type="number" step="0.05" value="'+Number(state.placeX??.5)+'"></label>'+
-      '<label><span>Y</span><input id="crystal-y" type="number" step="0.05" value="'+Number(state.placeY??.5)+'"></label>'+
-      '<label><span>Z</span><input id="crystal-z" type="number" step="0.05" value="'+Number(state.placeZ??.5)+'"></label>'+
-    '</div>'+
-    '<label class="field"><span>Manual radius</span><input id="crystal-radius" type="number" min="0.02" step="0.01" value="'+Number(state.manualRadius||atom.radius)+'"></label>'+
-    '<label class="field"><span>Manual color</span><input id="crystal-color" type="color" value="'+(state.manualColor||atom.color)+'"></label>'+
-    '<div class="crystal-toggle-grid"><button class="btn primary" id="crystal-add-edit">Apply / place</button><button class="btn" id="crystal-undo-edit">Undo edit</button><button class="btn" id="crystal-clear-edits">Clear edits</button></div>'+
-    '<p class="muted hydro-note">Vacancy/dopant can also be applied by clicking an atom. Position-based edits use X/Y/Z.</p>'+
-  '</div>'+
-  '<div class="crystal-subpanel"><strong>Planes & analysis</strong>'+
-    '<label class="field"><span>Plane family</span><select id="crystal-plane-family">'+option("none","None",planeFamily)+option("close","Close-packed family",planeFamily)+option("miller","Custom Miller (h k l)",planeFamily)+'</select></label>'+
-    '<div class="crystal-coordinate-grid">'+
-      '<label><span>h</span><input id="crystal-h" type="number" step="1" value="'+Number(state.h??1)+'"></label>'+
-      '<label><span>k</span><input id="crystal-k" type="number" step="1" value="'+Number(state.k??0)+'"></label>'+
-      '<label><span>l</span><input id="crystal-l" type="number" step="1" value="'+Number(state.l??0)+'"></label>'+
-    '</div>'+
-    '<button class="btn" id="crystal-reset-view">Reset view</button>'+
-    '<div id="crystal-analysis" class="crystal-analysis"></div>'+
-  '</div>';
+  return group("Feil og egne atomer",
+      select("crystal-edit-mode","Hva vil du gjøre?",[
+        ["none","Bare rotere"],["dopant","Bytte ut et atom (doping)"],["vacancy","Fjerne et atom (vakans)"],
+        ["interstitial","Sette inn interstitielt atom"],["electron","Markere et elektron"],["hole","Markere et elektronhull"],["manual","Sette inn eget atom"]
+      ],state.editMode||"none")+
+      select("crystal-manual-atom","Atomtype",Object.entries(MANUAL_ATOMS).map(function(entry){return [entry[0],entry[1].label]}),manualAtom)+
+      '<p class="cx-label">Posisjon</p><div class="cx-three">'+
+        number("crystal-x","X",Number(state.placeX??.5),"0.05")+
+        number("crystal-y","Y",Number(state.placeY??.5),"0.05")+
+        number("crystal-z","Z",Number(state.placeZ??.5),"0.05")+
+      '</div>'+
+      '<div class="cx-two">'+
+        number("crystal-radius","Radius",Number(state.manualRadius||atom.radius),"0.01","0.02")+
+        '<label class="field"><span>Farge</span><input id="crystal-color" type="color" value="'+(state.manualColor||atom.color)+'"></label>'+
+      '</div>'+
+      '<div class="cx-actions"><button class="btn primary" id="crystal-add-edit">Utfør</button><button class="btn" id="crystal-undo-edit">Angre siste</button><button class="btn" id="crystal-clear-edits">Fjern alle endringer</button></div>'+
+      '<p class="cx-note">Ved doping og vakans kan du også trykke rett på et atom i figuren. Ellers brukes posisjonen over.</p>')+
+    group("Plan og Miller-indekser",
+      select("crystal-plane-family","Vis plan",[["none","Ingen"],["close","Tettpakkede plan"],["miller","Eget plan (h k l)"]],state.planeFamily||"none")+
+      '<div class="cx-three">'+
+        number("crystal-h","h",Number(state.h??1),"1")+
+        number("crystal-k","k",Number(state.k??0),"1")+
+        number("crystal-l","l",Number(state.l??0),"1")+
+      '</div>')+
+    group("Analyse",'<div id="crystal-analysis" class="crystal-analysis"></div>');
 }
 
 export function readCrystalEditorState(root,state={}){
@@ -55,7 +54,7 @@ export function readCrystalEditorState(root,state={}){
     placeY:Number(root.querySelector("#crystal-y")?.value)||0,
     placeZ:Number(root.querySelector("#crystal-z")?.value)||0,
     manualRadius:Number(root.querySelector("#crystal-radius")?.value)||.12,
-    manualColor:root.querySelector("#crystal-color")?.value||"#b3157a",
+    manualColor:root.querySelector("#crystal-color")?.value||"#e58ad8",
     planeFamily:root.querySelector("#crystal-plane-family")?.value||"none",
     h:Number(root.querySelector("#crystal-h")?.value)||0,
     k:Number(root.querySelector("#crystal-k")?.value)||0,
