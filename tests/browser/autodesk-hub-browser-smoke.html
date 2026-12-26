@@ -51,7 +51,7 @@ try{
  check(host.querySelector('a[href^="https://fusionteam.autodesk.com/"]'),
    "Allowed Autodesk web view missing");
  click('[data-aps-open="item"]');
- await wait(()=>host.textContent.includes("Version 3"));
+ await wait(()=>host.textContent.includes("Versjon 3"));
  check(requests.some(r=>r.level==="versions"&&r.ids.itemId==="item-1"),
    "CAD item versions request lacked item ID");
  click('[data-aps-back="2"]');
