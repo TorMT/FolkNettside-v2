@@ -79,7 +79,7 @@ class PagesBuildTests(unittest.TestCase):
                 path, _, query = href.partition("?")
                 self.assertEqual(query, "v=" + version, href)
                 self.assertTrue((target / path).is_file(), href)
-            self.assertIn("./src/diverse/diverse-registry.js?v=" + version, hrefs)
+            self.assertIn("./src/diverse/diverse-page.js?v=" + version, hrefs)
             # A lazily imported route module must not be preloaded on every page.
             self.assertNotIn("./src/engineering/kisssoft-tool.js?v=" + version, hrefs)
             # On-demand modules must stay on demand.
