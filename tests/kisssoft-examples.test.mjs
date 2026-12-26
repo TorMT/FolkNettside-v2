@@ -59,5 +59,5 @@ test("gear page messages are Norwegian", async () => {
   const {decodeSpaceMouseReport, connectSpaceMouse} = await import("../src/model/spacemouse-webhid.js");
   assert.equal(norwegianMessage("Failed to execute 'decode' on 'TextDecoder': The encoded data was not valid."), "Filen er ikke en tekstfil fra KISSsoft.");
   await assert.rejects(connectSpaceMouse({hid: {requestDevice: async () => []}}), /^Error: Ingen støttet SpaceMouse/);
-  await assert.rejects(connectSpaceMouse({hid: null}), /virker ikke i denne nettleseren/);
+  await assert.rejects(connectSpaceMouse({hid: null}), /WebHID er ikke tilgjengelig/);
 });

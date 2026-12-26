@@ -21,7 +21,7 @@ export async function renderFusionPackage(container,buffer,name){
  const savedPreviewCount=entries.filter(doc=>doc.preview).length;
  container.innerHTML='<section class="fusion-inspector">'+
   '<header class="fusion-inspector-heading"><div>'+
-  '<h2>'+esc(archive.name)+'</h2><p>'+esc(archive.format)+' · '+archive.entries+' filer i arkivet'+
+  '<h2>'+esc(archive.name)+'</h2><p>'+esc(archive.format)+' · '+archive.entries+(archive.entries===1?' fil':' filer')+' i arkivet'+
   (archive.designsTotal?' · '+archive.designsTotal+' design':'')+'</p></div>'+
   (hasGeometry?'<button class="btn primary" type="button" data-fusion-model>Åpne tilgjengelig 3D-geometri</button>':'')+
   '</header>'+
