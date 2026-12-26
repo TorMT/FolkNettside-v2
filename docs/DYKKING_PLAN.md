@@ -127,3 +127,5 @@ Forsiden og «Utstyret» bruker samme motor som prosjektsidene (`src/projects/sc
 - `src/dykking/gear-stage.js`: scenen øverst på «Utstyret».
 - `src/dykking/hub-scene.js`: dykkeren bak forsiden. `show` og `turn` i `dykking-sections.js` sier hva som lyser opp.
 - `src/dykking/driller*.js`: de animerte øvelsene.
+- `src/dykking/driller3d*.js`, `dykker3d.js`, `hav3d.js`: gassdeling, maske og ventil i 3D. Dykkeren med ledd er `assets/models/dykking-dykker-rigg.glb` (`scripts/dive-models/dykker-rigg.mjs`). Stegene og tekstene hentes fra de samme filene som tegningene, og tegningen brukes når 3D ikke kan vises.
+- `src/dykking/water-light.js`: stoffstruktur og lysnettet fra overflata, felles for alle modellene.
