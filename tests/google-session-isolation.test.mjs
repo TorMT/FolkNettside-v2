@@ -1,3 +1,4 @@
+import {readFileSync} from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 
@@ -200,4 +201,11 @@ test("refresh of a different Google subject rejects credentials and signs out",a
     assert.equal(session.getGoogleSessionSnapshot().hasFreshToken,false);
     await assert.rejects(session.getGoogleAccessToken(),/Sign in from Account/);
   }finally{restore()}
+});
+
+test("a closed or blocked Google window ends the sign-in at once",()=>{
+  const source=readFileSync(new URL("../src/platform/google-session.js",import.meta.url),"utf8");
+  assert.match(source,/error_callback:error=>failPendingToken\?\.\(/);
+  assert.match(source,/popup_closed/);
+  assert.match(source,/popup_failed_to_open/);
 });

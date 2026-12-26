@@ -53,7 +53,7 @@ import {downloadEngineeringCase,engineeringCaseReport} from "./engineering/case-
 import {loadResistanceFixture,resistancePanelHTML} from "./engineering/resistance-panel.js";
 import {loadPropulsionFixture,propulsionPanelHTML} from "./engineering/propulsion-panel.js";
 import {analyzeThrusterSystem,thrustersFromModelDocument} from "./propulsion/thruster-system.js";
-import {renderTopShell,bindShellNavigation} from "./shell/navigation.js";
+import {renderTopShell,bindShellNavigation,updateAccountChip} from "./shell/navigation.js";
 import {portfolioInfoPageHTML,loadCV} from "./portfolio/profile-pages.js";
 import {analyticsConsentChoice,analyticsConfigured,setAnalyticsConsent,registerAnalyticsCourses} from "./platform/analytics.js";
 import {mountAnalyticsNotice} from "./platform/analytics-notice.js";
@@ -63,8 +63,9 @@ import {diversePageHTML} from "./diverse/diverse-page.js";
 import {gamesPageHTML} from "./games/games-page.js";
 import {DIVERSE_MODULES} from "./diverse/diverse-registry.js";
 import {configuredMatprisEndpoint} from "./diverse/matpris-api.js";
-import {connectGoogleSession,disconnectGoogleSession,getGoogleSessionSnapshot,initGoogleSession} from "./platform/google-session.js";
-import {initializeFolkAccount,getFolkAccountSnapshot,folkSignIn,folkSignOut,getFolkLinkedProviders} from "./platform/folkside-auth.js";
+import {connectGoogleSession,disconnectGoogleSession,getGoogleSessionSnapshot,initGoogleSession,loadGoogleSessionConfig} from "./platform/google-session.js";
+import {initializeFolkAccount,getFolkAccountSnapshot,folkSignIn,folkSignOut,getFolkLinkedProviders,consumeFolkAuthCallback} from "./platform/folkside-auth.js";
+import {bindFolkAccountPanel} from "./settings/folk-account-panel.js";
 import {probeFolkCoreBackend} from "./platform/folkside-cloud.js";
 import {createFolkAppearanceBackup} from "./platform/folkside-preferences.js";
 import {isStartRoute} from "./shell/start-route.js";
@@ -117,6 +118,8 @@ function loadLazyRouteModules(path){
   }));
 }
 
+// Before anything reads the address: links in account emails carry tokens in it.
+consumeFolkAuthCallback();
 initSettings();
 initGoogleSession();
 
@@ -446,6 +449,7 @@ const vessel='<svg viewBox="0 0 760 380"><path d="M120 236 L560 236 L642 265 L60
 
 const route=()=>location.hash.slice(1)||"/portfolio";
 const go=path=>{location.hash=path};
+const connectionsOpen=()=>/^\/settings(?:\/connections)?$/.test(route())&&settingsSection==="connections";
 const globalSearch=createSearchController({index:buildSearchIndex({semesters,projects,tools:activeTools(),diverse:DIVERSE_MODULES}),onNavigate:go});
 function parseCourseRoute(path){const m=path.match(/^\/(?:courses|study)\/(\d+)\/([^/]+)(?:\/section\/(\d+))?$/i);return m?{semester:Number(m[1]),code:decodeURIComponent(m[2]),sectionIndex:m[3]===undefined?null:Number(m[3])}:null}
 function parseViewerRoute(path){const m=path.match(/^\/viewer\/(\d+)\/([^/]+)\/(\d+)$/i);return m?{semester:Number(m[1]),code:decodeURIComponent(m[2]),resourceIndex:Number(m[3])}:null}
@@ -1080,7 +1084,8 @@ function settingsPage(){
   const folkAuthForm=app.querySelector("[data-folk-auth-form]");
   const folkCredentials=()=>({
     email:folkAuthForm?.querySelector('[name="folk-email"]')?.value||"",
-    password:folkAuthForm?.querySelector('[name="folk-password"]')?.value||""
+    password:folkAuthForm?.querySelector('[name="folk-password"]')?.value||"",
+    remember:folkAuthForm?.querySelector('[name="folk-remember"]')?.checked===true
   });
   let folkLoginPending=false;
   const folkAction=async ()=>{
@@ -1092,7 +1097,7 @@ function settingsPage(){
     if(feedback)feedback.textContent="";
     try{
       await folkSignIn(folkCredentials());
-      if(route().startsWith("/settings")&&settingsSection==="connections")settingsPage();
+      if(connectionsOpen())settingsPage();
     }catch(error){
       // Keep email for retry, remove the rejected password, and show errors
       // as text instead of injecting untrusted provider messages as markup.
@@ -1110,8 +1115,9 @@ function settingsPage(){
   });
   app.querySelector("[data-folk-signout]")?.addEventListener("click",async()=>{
     await folkSignOut();
-    if(route().startsWith("/settings")&&settingsSection==="connections")settingsPage();
+    if(connectionsOpen())settingsPage();
   });
+  bindFolkAccountPanel(app,{rerender:()=>{if(connectionsOpen())settingsPage()}});
   async function appearanceCloud(action,button){
     const feedback=app.querySelector("[data-folk-backup-status]");
     if(!feedback)return;
@@ -2688,7 +2694,13 @@ document.addEventListener("click",event=>{
 // Chrome sends no hashchange when a step in the history also differs before the
 // "#", as links to one dive site (?dive=ID) do.
 window.addEventListener("popstate",()=>setTimeout(()=>{if(location.hash!==renderedHash)render()},0));render();
-initializeFolkAccount().then(()=>{
-  if(route()==="/settings/connections"&&settingsSection==="connections")settingsPage();
-}).catch(()=>{});
+const refreshAccountChip=()=>updateAccountChip(app,{account:getGoogleSessionSnapshot(),folkAccount:getFolkAccountSnapshot()});
+window.addEventListener("folk:account",refreshAccountChip);
+window.addEventListener("folk-google-session",refreshAccountChip);
+Promise.allSettled([initializeFolkAccount(),loadGoogleSessionConfig()]).then(()=>{
+  refreshAccountChip();
+  // Never redraw over something the visitor has already typed.
+  const typed=[...app.querySelectorAll("[data-folk-auth-form] input")].some(input=>input.type!=="checkbox"&&input.value);
+  if(connectionsOpen()&&(!typed||getFolkAccountSnapshot().status==="signed-in"))settingsPage();
+});
 

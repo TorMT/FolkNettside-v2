@@ -50,7 +50,9 @@ async function setup({fetchImpl=fetch,configLoader=null}={}){
   return {fetchImpl,config};
 }
 async function request(env,path,{token,method="GET",body,headers={}}={}){
-  const response=await env.fetchImpl(env.config.url+"/rest/v1/"+path,{
+  // Called bare: browsers reject fetch when it is invoked as an object method.
+  const {fetchImpl}=env;
+  const response=await fetchImpl(env.config.url+"/rest/v1/"+path,{
     method,cache:"no-store",redirect:"error",
     // Cloud metadata is optional; stalled connections must not lock the editor.
     signal:globalThis.AbortSignal?.timeout?.(10000),

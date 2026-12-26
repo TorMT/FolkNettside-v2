@@ -1,6 +1,6 @@
 import {escapeHTML as esc} from "../viewers/utils.js";
 import {checkCourseAdmin,saveCourseLabel,deleteCourseLabel} from "../platform/folk-course-admin.js";
-import {getFolkAccountSnapshot} from "../platform/folkside-auth.js";
+import {getFolkAccountSnapshot,initializeFolkAccount} from "../platform/folkside-auth.js";
 
 export function courseAdminTargets(course){
   if(!course||!Number.isInteger(Number(course.semester))||!course.code)return [];
@@ -28,6 +28,12 @@ export function courseAdminTargets(course){
 
 export async function mountCourseAdmin(host,{semesters=[]}={}){
   if(!host)return;
+  // On a reload the saved session is restored after the page is first drawn.
+  if(["loading","connecting"].includes(getFolkAccountSnapshot().status)){
+    host.textContent="Kontrollerer innlogging …";
+    await initializeFolkAccount();
+    if(!host.isConnected)return;
+  }
   const account=getFolkAccountSnapshot();
   if(account.status!=="signed-in"){
     host.innerHTML='<p>Logg inn med FolkNet-kontoen under <a href="#/settings/connections">Innstillinger → Konto og tilkoblinger</a> for å redigere kurs.</p>';
