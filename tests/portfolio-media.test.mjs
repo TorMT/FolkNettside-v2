@@ -6,12 +6,7 @@ import {projectImageURL,projectModelURL,renderProjectCard,renderProjectDetail}
 
 const projects=JSON.parse(readFileSync(new URL("../data/projects.json",import.meta.url),"utf8"));
 
-test("V2 projects reuse actual screenshot filenames from the NTNU engineering portfolio",()=>{
- const images=new Set(["dive-explorer.png","dive-computer-mount.png",
-   "platform-home.png","code-viewer.png","quiz-module-demo.png",
-   "krystall-viewer.png","coolprop-workbench.png",
-   "fluid-property-calculator.png","periodic-table-viewer.png",
-   "brygging-dashboard.png","medisintimer-viewer.png"]);
+test("every project image and file is checked in, so the retired NTNU portfolio is not needed",()=>{
  assert.ok(projects.length>=7);
  assert.equal(new Set(projects.map(p=>p.slug)).size,projects.length);
  let sourceBacked=0,unillustrated=0;
@@ -24,16 +19,16 @@ test("V2 projects reuse actual screenshot filenames from the NTNU engineering po
      continue;
    }
    const url=projectImageURL(src);
-   assert.ok(url,p.slug+" has an image source that is neither NTNU portfolio nor a checked-in demo image");
-   if(url.startsWith("./assets/demos/"))
-     assert.ok(existsSync(new URL("../"+url.slice(2),import.meta.url)),p.slug+" demo image must be checked in: "+url);
-   else assert.ok(images.has(new URL(url).pathname.split("/").at(-1)));
+   assert.ok(url,p.slug+" has an image that is not checked in");
+   assert.ok(existsSync(new URL("../"+url.slice(2),import.meta.url)),p.slug+" image must be checked in: "+url);
    assert.ok(p.coverAlt||p.gallery?.[0]?.alt);
    assert.ok(p.coverAlt||p.gallery?.[0]?.caption);
    sourceBacked++;
  }
  assert.ok(sourceBacked>=7,"Must retain original source-backed project media");
  assert.ok(unillustrated>=0);
+ assert.doesNotMatch(JSON.stringify(projects),/diverse\/portfolio/);
+ for(const file of projects.flatMap(p=>p.files||[]))assert.ok(existsSync(new URL("../"+file.url.slice(2),import.meta.url)),"missing "+file.url);
 });
 
 test("project cards are accessible native anchors with real image and navigable route",()=>{
@@ -56,7 +51,6 @@ test("project cards are accessible native anchors with real image and navigable 
  assert.match(detail,/Prosjektbildet kunne ikke lastes/);
  assert.match(detail,/Project log|Prosjektrapport/);
  assert.match(detail,/dive-computer-mount\.pdf/);
- assert.match(detail,/Engineering Portfolio/);
 });
 
 test("pitch-drive full model is local, present, sandboxed and isolated from remote-image fallback",()=>{
@@ -85,11 +79,11 @@ test("pitch-drive full model is local, present, sandboxed and isolated from remo
 
 test("untrusted image URLs and project links cannot inject HTML or link schemes",()=>{
  for(const value of ["javascript:alert(1)","https://evil.example/x.png",
-   "https://tormt.folk.ntnu.no/private/example.png",
+   "https://tormt.folk.ntnu.no/private/example.png","https://tormt.folk.ntnu.no/diverse/portfolio/screenshots/code-viewer.png",
    "https://tormt.folk.ntnu.no/diverse/portfolio/screenshots/../secret.png"])
   assert.equal(projectImageURL(value),"",value);
  const bad={...projects[0],title:"<script>alert(1)</script>",
-   coverImage:"javascript:alert(1)",sourceUrl:"javascript:alert(1)",
+   coverImage:"javascript:alert(1)",
    gallery:[{src:"javascript:alert(1)",alt:"<img>"}],files:[]};
  assert.doesNotMatch(renderProjectCard(bad),/<script>|href="javascript:|src="javascript:/);
  assert.doesNotMatch(renderProjectDetail(bad),/<script>|href="javascript:|src="javascript:/);

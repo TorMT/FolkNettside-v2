@@ -15,7 +15,8 @@ existence of an implementation or an outdated summary.
 
 ## Production and privacy invariants
 
-- **Do not edit V1 production or the existing Engineering Portfolio.** The
+- **Do not edit V1 production.** The old Engineering Portfolio on NTNU is no
+  longer protected (owner, 2026-12-26): V2 and `/proff/` replace it. The
   original website is frozen until at least **2027-01-01** and the owner
   separately approves an exact production cutover.
 - The NTNU webedit directory, any backups, private folders, password files,

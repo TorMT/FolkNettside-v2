@@ -26,10 +26,8 @@ try{
    card.querySelector("[data-project-image-fallback]:not([hidden])")),
    "Every project requires its source image, intentional illustration-free placeholder, or error fallback");
  const remainingImages=[...cards].flatMap(card=>[...card.querySelectorAll("img.project-card-image")]);
- // Same two sources projectImageURL() allows: NTNU portfolio screenshots, or an
- // image checked in under ./assets/demos/<slug>/img/ (dive computer project, #218).
- check(remainingImages.every(img=>img.src.startsWith(
-   "https://tormt.folk.ntnu.no/diverse/portfolio/screenshots/")||
+ // The only source projectImageURL() allows: an image checked in under ./assets/demos/<slug>/img/.
+ check(remainingImages.every(img=>
    /^\.\/assets\/demos\/[a-z0-9][a-z0-9-]*\/img\/[a-z0-9][a-z0-9-]*\.(?:png|jpe?g|webp)$/.test(img.getAttribute("src"))),
    "Any remaining project image must have an allowlisted portfolio source");
  const first=doc().querySelector('.project-row[data-project="equipment-mount-fixture"]');
@@ -54,7 +52,7 @@ try{
  // Do not depend on NTNU network timing: either reproduce or inspect an
  // already-fired image failure.
  if(galleryImage)galleryImage.dispatchEvent(new Event("error"));
- check(!gallery.querySelector('a[href$="dive-computer-mount.png"]'),
+ check(!gallery.querySelector('a[href$="dive-computer-mount.webp"]'),
    "Unreachable original screenshot must not remain a dead gallery link");
  const galleryFallback=gallery.querySelector("[data-project-image-fallback]");
  check(galleryFallback&&!galleryFallback.hidden&&galleryFallback.textContent.includes("kunne ikke lastes"),
@@ -63,8 +61,6 @@ try{
    "Original source caption must remain after media failure");
  check(doc().querySelector('.project-detail a[href$="dive-computer-mount.pdf"]'),
    "Existing project PDF unavailable");
- check(doc().querySelector('.project-detail a[href^="https://tormt.folk.ntnu.no/diverse/portfolio/"]'),
-   "Source Engineering Portfolio link unavailable");
  const back=doc().querySelector('.project-detail .crumbs a[href="#/portfolio"]');
  check(back,"Project detail has no native Portfolio back link");
  back.click();
