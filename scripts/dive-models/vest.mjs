@@ -3,6 +3,7 @@
 import {join} from "node:path";
 import {THREE, REPO, V, merge, strapFrame, colour, writeGlb} from "./body-lib.mjs";
 import {rig, STRAPS} from "./rig.mjs";
+import {arrange} from "./arrange.mjs";
 
 /** A raised woven edge along both sides of each strap, with a line of stitches inside it. */
 function trim(straps) {
@@ -40,11 +41,6 @@ const companions = [["Skulderkant", "Skulderstropper", STRAPS.shoulder], ["Belte
   .map(([name, host, straps]) => ({name, host, material: thread, geometry: follow(merge(trim(straps())), by.get(host).geometry)}));
 companions.push({name: "Lommekant", host: "Vektlommer", material: by.get("Lommekant").material, geometry: follow(by.get("Lommekant").geometry, by.get("Vektlommer").geometry)});
 
-// The viewer's extra spread depends on the place in the list, five apart moving alike: keep each edge with its strap.
-const free = parts.filter(part => part.name !== "Lommekant"), order = [], waiting = [...companions];
-while (free.length || waiting.length) {
-  const slot = order.length % 5;
-  const i = waiting.findIndex(item => { const host = order.findIndex(part => part.name === item.host); return host >= 0 && (host % 5 === slot || !free.length); });
-  order.push(i >= 0 ? waiting.splice(i, 1)[0] : free.length ? free.shift() : waiting.shift());
-}
+const free = parts.filter(part => part.name !== "Lommekant");
+const order = arrange([...free,...companions],Object.fromEntries(companions.map(part => [part.name,part.host])),part => part.name);
 await writeGlb(join(REPO, "assets/models/dykking-vest.glb"), order, {normals: false});

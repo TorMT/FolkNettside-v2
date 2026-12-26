@@ -1,6 +1,6 @@
 // Regulator set: DIN first stage, hoses, pressure gauge and a second stage that pulls apart.
 // node scripts/dive-models/pusteventil.mjs
-import {THREE,V,join,at,aim,clean,lathe,cyl,torus,ball,rbox,tube,spring,sweep,section,slab,warp,curve,follow,look,write,fillet} from "./lib.mjs";
+import {THREE,V,join,at,aim,clean,lathe,cyl,torus,ball,rbox,tube,spring,sweep,section,slab,warp,curve,follow,look,write,arrange,fillet} from "./lib.mjs";
 
 const TAU=Math.PI*2,PI=Math.PI;
 const circle=(n,fn)=>Array.from({length:n},(_,i)=>fn(i/n*TAU,i));
@@ -284,18 +284,10 @@ const parts=[
 const sleeve={color:"#c3ccd2",metalness:.6,roughness:.35};
 parts.push(["O-ring",nudge(f(oring),[0,-.014,0]),{color:"#141a1f",roughness:.6}]);
 parts.push(["Stempel",nudge(s(piston),[.022,.11,.034]),look.dark]);
-// The viewer's extra spread depends on the place in the list, five apart moving alike: keep each companion with its host.
-const waiting=[
-  ["Urskive",["Viser",follow(g(marks),g(dial)),{color:"#141a1f",roughness:.6}]],
-  ["Urskive",["Reservefelt",follow(g(reserve),g(dial)),{color:"#e0553d",roughness:.6}]],
-  ["Urskive",["Skalatall",follow(g(numbers),g(dial)),{color:"#141a1f",roughness:.6}]],
-  ["Membran",["Membranplate",nudge(s(plate),[0,0,.03]),look.metal]],
-  ["Mellomtrykksslange",["Slangehylser",follow(lpSleeves,lpHose),sleeve]],
-  ["Manometerslange",["Høytrykkshylser",follow(hpSleeves,hp),sleeve]]
-];
-const order=[];
-while(parts.length||waiting.length){
-  const i=waiting.findIndex(([host])=>{const h=order.findIndex(part=>part[0]===host);return h>=0&&(h%5===order.length%5||!parts.length)});
-  order.push(i>=0?waiting.splice(i,1)[0][1]:parts.length?parts.shift():waiting.shift()[1]);
-}
-await write(new URL("../../assets/models/dykking-pusteventil.glb",import.meta.url).pathname,order);
+parts.push(["Viser",follow(g(marks),g(dial)),{color:"#141a1f",roughness:.6}]);
+parts.push(["Reservefelt",follow(g(reserve),g(dial)),{color:"#e0553d",roughness:.6}]);
+parts.push(["Skalatall",follow(g(numbers),g(dial)),{color:"#141a1f",roughness:.6}]);
+parts.push(["Membranplate",nudge(s(plate),[0,0,.03]),look.metal]);
+parts.push(["Slangehylser",follow(lpSleeves,lpHose),sleeve]);
+parts.push(["Høytrykkshylser",follow(hpSleeves,hp),sleeve]);
+await write(new URL("../../assets/models/dykking-pusteventil.glb",import.meta.url).pathname,arrange(parts,{"Viser":"Urskive","Reservefelt":"Urskive","Skalatall":"Urskive","Membranplate":"Membran","Slangehylser":"Mellomtrykksslange","Høytrykkshylser":"Manometerslange"}));

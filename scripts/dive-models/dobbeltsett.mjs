@@ -1,7 +1,7 @@
 // Twinset: two cylinders with isolation manifold, bands, two first stages and the hoses.
 // The diver looks towards +Z, so the diver's left is +X and the valve outlets face -Z.
 // node scripts/dive-models/dobbeltsett.mjs
-import {THREE,V,join,at,aim,clean,lathe,cyl,torus,rbox,tube,sweep,section,slab,curve,follow,look,write} from "./lib.mjs";
+import {THREE,V,join,at,aim,clean,lathe,cyl,torus,rbox,tube,sweep,section,slab,curve,follow,look,write,arrange} from "./lib.mjs";
 
 const TAU=Math.PI*2,PI=Math.PI;
 const R=.0855,X=.108,VY=.622;
@@ -203,14 +203,6 @@ const parts=[
   ["Flaskeføtter",boots,{color:"#1b2228",roughness:.75}],
   ["Halsringer",necks,look.metal]
 ];
-// Companions go five places apart from their host, so the viewer moves the two alike.
-const waiting=[
-  ["Slanger",["Slangehylser",follow(sleeves,hoses),{color:"#c3ccd2",metalness:.6,roughness:.35}]],
-  ["Urskive",["Viser",follow(needle,dial),{color:"#141a1f",roughness:.6}]]
-];
-const order=[];
-while(parts.length||waiting.length){
-  const i=waiting.findIndex(([host])=>{const h=order.findIndex(part=>part[0]===host);return h>=0&&(h%5===order.length%5||!parts.length)});
-  order.push(i>=0?waiting.splice(i,1)[0][1]:parts.length?parts.shift():waiting.shift()[1]);
-}
-await write(new URL("../../assets/models/dykking-dobbeltsett.glb",import.meta.url).pathname,order);
+parts.push(["Slangehylser",follow(sleeves,hoses),{color:"#c3ccd2",metalness:.6,roughness:.35}]);
+parts.push(["Viser",follow(needle,dial),{color:"#141a1f",roughness:.6}]);
+await write(new URL("../../assets/models/dykking-dobbeltsett.glb",import.meta.url).pathname,arrange(parts,{"Slangehylser":"Slanger","Viser":"Urskive"}));
