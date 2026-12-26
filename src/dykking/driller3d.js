@@ -269,7 +269,7 @@ export async function createView(canvas,id,{lost=()=>{},data}={}){
   const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
   let cast;
   try{cast=await createCast(T,drill,{data})}catch(error){renderer.dispose();throw error}
-  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(32,1.6,.06,90),sea=createSea(T);
   scene.add(sea.group);
   const hoseMaterial=sea.patch(new T.MeshStandardMaterial({color:"#14181c",roughness:.5,metalness:.1}),.3);
@@ -301,10 +301,17 @@ export async function createView(canvas,id,{lost=()=>{},data}={}){
     drag.held=[e.clientX,e.clientY];view.onDrag?.();
   };
   const up=()=>{drag.held=null};
-  const gone=e=>{e.preventDefault();lost()};
+  const gone=e=>{e.preventDefault();lost(true)};
   canvas.addEventListener("pointerdown",down);canvas.addEventListener("pointermove",move);
   canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",up);
   canvas.addEventListener("webglcontextlost",gone);
+  // The arrow keys turn the picture for those who do not drag.
+  const keys=e=>{
+    const step={ArrowLeft:[.2,0],ArrowRight:[-.2,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];
+    if(!step)return;
+    e.preventDefault();drag.az+=step[0];drag.el=Math.max(-.7,Math.min(.9,drag.el+step[1]));drag.back=false;view.onDrag?.();
+  };
+  canvas.addEventListener("keydown",keys);
 
   function resize(){
     const w=canvas.clientWidth,h=canvas.clientHeight;
@@ -362,6 +369,8 @@ export async function createView(canvas,id,{lost=()=>{},data}={}){
 
   const view={
     canvas,cast,sea,
+    /** Takes over as the one live picture; the one that was live is thrown away. */
+    claim(){const old=owner;owner=view;if(old&&old!==view){old.dispose();old.lost()}},
     get camera(){return camera},get pose(){return pose},
     render(state,{clock=0,delta=0,index=0}={}){
       if(disposed)return null;
@@ -384,14 +393,12 @@ export async function createView(canvas,id,{lost=()=>{},data}={}){
       disposed=true;release(view);
       canvas.removeEventListener("pointerdown",down);canvas.removeEventListener("pointermove",move);
       canvas.removeEventListener("pointerup",up);canvas.removeEventListener("pointercancel",up);
-      canvas.removeEventListener("webglcontextlost",gone);
+      canvas.removeEventListener("webglcontextlost",gone);canvas.removeEventListener("keydown",keys);
       cast.dispose();sea.dispose();bubbleMesh.dispose();airMesh?.dispose();water?.dispose();
       tubes.forEach(t=>t.mesh.geometry.dispose());hoseMaterial.dispose();
       renderer.dispose();renderer.forceContextLoss();
     },
   };
-  const old=owner;owner=view;
-  if(old){old.dispose();old.lost?.()}
   view.lost=lost;
   return view;
 }

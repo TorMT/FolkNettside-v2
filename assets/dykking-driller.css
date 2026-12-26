@@ -28,3 +28,12 @@
 .dy-driller ol.dy-driller-steps{margin:14px 0;padding:0}
 .dy-driller ol.dy-driller-steps li{margin:0}
 .dy-driller-variants{margin:14px 0}
+.dy-driller-mode{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.dy-driller-mode span{margin-left:auto;color:#b9d3df;font-size:14px}
+.dy-driller-stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .5s}
+.dy-driller-stage canvas:active{cursor:grabbing}
+.dy-driller-stage canvas:focus-visible{outline:2px solid #ffb35c;outline-offset:-4px}
+.dy-driller-stage[data-three=on] canvas{opacity:1}
+.dy-driller-stage[data-three=on] svg{visibility:hidden}
+.dy-driller-stage .dy-driller-hud{z-index:1;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.dy-driller-stage canvas{transition:none}}

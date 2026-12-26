@@ -158,10 +158,10 @@ export function createSea(T,{seed=7}={}){
   points.material.uniforms.size={value:9};points.frustumCulled=false;group.add(points);
 
   // Light on everything that is not drawn by a shader of its own.
-  const hemi=new T.HemisphereLight("#bfe9f7","#123040",1.5);
-  const sun=new T.DirectionalLight("#e4f8ff",2.1);sun.position.set(1.2,4,1.6);
-  const fill=new T.DirectionalLight("#9fd0e6",.55);fill.position.set(-2,.6,3);
-  const warm=new T.DirectionalLight("#ffb35c",.9);warm.position.set(-3,.4,-3);
+  const hemi=new T.HemisphereLight("#cdf0fb","#1c4658",2.4);
+  const sun=new T.DirectionalLight("#e8faff",2.9);sun.position.set(1.2,4,1.6);
+  const fill=new T.DirectionalLight("#b5dcee",1);fill.position.set(-2,.6,3);
+  const warm=new T.DirectionalLight("#ffb35c",1.4);warm.position.set(-3,.4,-3);
   group.add(hemi,sun,fill,warm);
 
   return {group,patch,fog,time,floor:height,
