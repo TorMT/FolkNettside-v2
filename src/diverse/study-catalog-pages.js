@@ -1,9 +1,10 @@
-import {courseExerciseResources,distinctValues,filterKokSites,filterLAOSAssignments,mergeKokSources,safeCatalogUrl,studyLabel,validateDiverseCatalog} from "./study-catalog-core.js?v=c857da2f84fb258fd7cbe6790879d2ddc7255659";
-import {studyLinkAuditSummary,studyLinkObservation,validateStudyLinkAudit} from "./catalog-link-audit.js?v=c857da2f84fb258fd7cbe6790879d2ddc7255659";
+import {courseExerciseResources,distinctValues,filterKokSites,filterLAOSAssignments,mergeKokSources,safeCatalogUrl,studyLabel,validateDiverseCatalog} from "./study-catalog-core.js?v=4469898b29f663c710f3109f358abde490c95161";
+import {studyLinkAuditSummary,studyLinkObservation,validateStudyLinkAudit} from "./catalog-link-audit.js?v=4469898b29f663c710f3109f358abde490c95161";
 const URLS={
   laos:{data:"./data/diverse/laos-assignments.json",legacy:"https://tormt.folk.ntnu.no/diverse/LAOS/"},
   kok:{data:"./data/diverse/kok-sites.json",perrur:"./data/diverse/kok-perrur.json",register:"./data/diverse/kok-ntnu.json",audit:"./data/diverse/kok-link-audit-2026-10-26.json",legacy:"https://tormt.folk.ntnu.no/diverse/AndreKokSider/"}
 };
+const SUBMIT_URL="https://github.com/TorMT/FolkNettside-v2/issues/new?template=folkside.yml";
 const escapeHTML=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const esc=escapeHTML;
 const btn=(label,attr)=>`<button type="button" class="btn" ${attr}>${esc(label)}</button>`;
@@ -25,6 +26,7 @@ export function studyCatalogPageHTML(kind){
       <div><span class="project-kicker">Diverse / Study</span><h1>${title}</h1><p>${subtitle}</p></div>
       <div class="legacy-diverse-actions">
         ${btn("Til Diverse",'data-study-catalog-back')}
+        ${kok?`<a class="btn primary" href="${SUBMIT_URL}" target="_blank" rel="noopener noreferrer">Meld inn en side ↗</a>`:""}
         <a class="btn" href="${URLS[kind].legacy}" target="_blank" rel="noopener noreferrer">Opprinnelig kilde ↗</a>
       </div>
     </header>
@@ -34,7 +36,7 @@ export function studyCatalogPageHTML(kind){
         <label class="catalog-search">Søk<input id="catalog-search" type="search" placeholder="${kok?"Søk etter side eller studie …":"Søk etter øving eller emne …"}" autocomplete="off"></label>
         ${filterFields}
       </div>
-      ${kok?`<div class="study-catalog-info">Registeret er ikke komplett, for NTNU har ingen offentlig oversikt over folk-sider. Mangler en side, eller vil du ha din egen fjernet? <a href="#/contact">Si fra</a>.</div>`:""}
+      ${kok?`<div class="study-catalog-info">Registeret er ikke komplett, for NTNU har ingen offentlig oversikt over folk-sider. Sider som meldes inn, vises når de er godkjent. Har du ikke GitHub, eller vil du ha siden din fjernet? <a href="#/contact">Si fra her</a>.</div>`:""}
       <details class="study-catalog-import-tools"><summary>Katalogverktøy (JSON)</summary>
       <div class="study-catalog-toolbar study-catalog-import">
         <div><strong>Importer lokalt utdrag</strong><small>Vis en alternativ JSON-katalog i denne nettleseren. Dette endrer ikke den publiserte listen.</small></div>

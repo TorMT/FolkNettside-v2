@@ -1,15 +1,15 @@
-import {fetchDiveBathymetry} from "./dive-bathymetry.js?v=c857da2f84fb258fd7cbe6790879d2ddc7255659";
-import {loadDiveCatalog} from "./dive-catalog.js?v=c857da2f84fb258fd7cbe6790879d2ddc7255659";
-import {mountDiveLog} from "./dive-log.js?v=c857da2f84fb258fd7cbe6790879d2ddc7255659";
-import {diveCoordinateAssessment,diveCountryLabel,diveCountryLabels,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureRegions,diveFeatureWildlife,diveNeighbours,diveNorwayDistricts,diveNorwayParts,divePartLabel,divePlaceLabel,divePlaceSuggestions,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js?v=c857da2f84fb258fd7cbe6790879d2ddc7255659";
-import {diveFeaturesCSV,diveFeaturesGPX,diveFeaturesGeoJSON,downloadDiveText} from "./dive-export.js?v=c857da2f84fb258fd7cbe6790879d2ddc7255659";
-import {addDiveSpot,readDiveSpots,removeDiveSpot} from "./dive-own-spots.js?v=c857da2f84fb258fd7cbe6790879d2ddc7255659";
-import {divePhotoSearchLinks,fetchDivePhotos} from "./dive-photos.js?v=c857da2f84fb258fd7cbe6790879d2ddc7255659";
-import {fetchDiveSpecies} from "./dive-species.js?v=c857da2f84fb258fd7cbe6790879d2ddc7255659";
-import {RESTRICTION_DISTANCE_M,calmestDiveWindow,diveConditionsUrl,diveForecastHours,diveRestrictionUrl,fetchDiveConditions,fetchDiveRestrictions,fetchDiveWind} from "./dive-conditions.js?v=c857da2f84fb258fd7cbe6790879d2ddc7255659";
-import {PARKING_RADIUS_M,directionsUrl,diveCorrectionUrl,diveDaylight,diveParkingRequests,divePositionText,diveShareUrl,diveShopSearchUrl,diveTideUrl,fetchDiveParking,fetchDiveTide,parkingSearchUrl,readDiveFavourites,toggleDiveFavourite} from "./dive-logistics.js?v=c857da2f84fb258fd7cbe6790879d2ddc7255659";
-import {diveLanguage,diveLocale,num,saveDiveLanguage,t} from "./dive-i18n.js?v=c857da2f84fb258fd7cbe6790879d2ddc7255659";
-import {diveMapLegendHTML,diveMarkerClass,diveMarkerHTML} from "./dive-marker-icons.js?v=c857da2f84fb258fd7cbe6790879d2ddc7255659";
+import {fetchDiveBathymetry} from "./dive-bathymetry.js?v=4469898b29f663c710f3109f358abde490c95161";
+import {loadDiveCatalog} from "./dive-catalog.js?v=4469898b29f663c710f3109f358abde490c95161";
+import {mountDiveLog} from "./dive-log.js?v=4469898b29f663c710f3109f358abde490c95161";
+import {diveCoordinateAssessment,diveCountryLabel,diveCountryLabels,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureRegions,diveFeatureWildlife,diveNeighbours,diveNorwayDistricts,diveNorwayParts,divePartLabel,divePlaceLabel,divePlaceSuggestions,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js?v=4469898b29f663c710f3109f358abde490c95161";
+import {diveFeaturesCSV,diveFeaturesGPX,diveFeaturesGeoJSON,downloadDiveText} from "./dive-export.js?v=4469898b29f663c710f3109f358abde490c95161";
+import {addDiveSpot,readDiveSpots,removeDiveSpot} from "./dive-own-spots.js?v=4469898b29f663c710f3109f358abde490c95161";
+import {divePhotoSearchLinks,fetchDivePhotos} from "./dive-photos.js?v=4469898b29f663c710f3109f358abde490c95161";
+import {fetchDiveSpecies} from "./dive-species.js?v=4469898b29f663c710f3109f358abde490c95161";
+import {RESTRICTION_DISTANCE_M,calmestDiveWindow,diveConditionsUrl,diveForecastHours,diveRestrictionUrl,fetchDiveConditions,fetchDiveRestrictions,fetchDiveWind} from "./dive-conditions.js?v=4469898b29f663c710f3109f358abde490c95161";
+import {PARKING_RADIUS_M,directionsUrl,diveCorrectionUrl,diveDaylight,diveParkingRequests,divePositionText,diveShareUrl,diveShopSearchUrl,diveTideUrl,fetchDiveParking,fetchDiveTide,parkingSearchUrl,readDiveFavourites,toggleDiveFavourite} from "./dive-logistics.js?v=4469898b29f663c710f3109f358abde490c95161";
+import {diveLanguage,diveLocale,num,saveDiveLanguage,t} from "./dive-i18n.js?v=4469898b29f663c710f3109f358abde490c95161";
+import {diveMapLegendHTML,diveMarkerClass,diveMarkerHTML} from "./dive-marker-icons.js?v=4469898b29f663c710f3109f358abde490c95161";
 
 function esc(value){
   return String(value??"").replace(/[&<>"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[char]));
