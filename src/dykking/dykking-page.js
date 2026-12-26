@@ -58,3 +58,13 @@ export function mountDykkingPage(root){
   addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue);draw();
   return ()=>{removeEventListener("scroll",queue);removeEventListener("resize",queue);cancelAnimationFrame(frame)};
 }
+
+/** Loads one page under /dykking with its style. */
+export async function loadDivePart(part){
+  const page=await import(`./${part}.js`),href=`./assets/dykking-${part}.css`;
+  if(!document.querySelector(`link[href="${href}"]`)){
+    const link=Object.assign(document.createElement("link"),{rel:"stylesheet",href});
+    await new Promise(done=>{link.onload=link.onerror=done;document.head.append(link)});
+  }
+  return page;
+}
