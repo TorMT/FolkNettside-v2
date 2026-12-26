@@ -86,16 +86,16 @@ export function kisssoftSummary(model,rotation=0){
  return `<section class="kisssoft-summary"><h2>${esc(model.name)}</h2>
   <p><strong>${esc(model.moduleCode)}</strong> · KISSsoft ${esc(model.version)} · ${esc(status)}</p>
   <div class="kisssoft-layout"><div><div class="kisssoft-3d-slot" data-kisssoft-3d aria-label="3D-modell"></div>${kisssoftDiagram(model,{rotation})}<p class="muted">Tennene er tegnet forenklet og kan ikke brukes til produksjon. ${model.planetary?"Antall planeter står ikke i filen, så tre vises som eksempel.":"Opplagring og hus er ikke med i filen."}</p></div>
-  <div><h3>Verdier fra filen</h3><p>Normal module: ${mm(model.module)} · Helix β: ${Number.isFinite(model.beta)?model.beta.toFixed(3)+"°":"unknown"} ${Number.isFinite(model.betaRad)?`(file ${model.betaRad.toFixed(6)} rad)`:""}</p>
+  <div><h3>Verdier fra filen</h3><p>Normalmodul: ${mm(model.module)} · Helix β: ${Number.isFinite(model.beta)?model.beta.toFixed(3)+"°":"ukjent"} ${Number.isFinite(model.betaRad)?`(i filen ${model.betaRad.toFixed(6)} rad)`:""}</p>
   ${Number.isFinite(model.pressureAngleNormalDeg)?`<p>Trykkvinkel αₙ: ${model.pressureAngleNormalDeg.toFixed(3)}°</p>`:""}
   ${Number.isFinite(pair?.a?.pressureAngleTransverseDeg??check?.sun?.pressureAngleTransverseDeg)?`<p>Trykkvinkel i tverrsnittet αₜ: ${(pair?.a?.pressureAngleTransverseDeg??check?.sun?.pressureAngleTransverseDeg).toFixed(3)}°
    · Grunnsirkelens radius: ${mm(pair?.a?.baseRadius??check?.sun?.baseRadius)}</p>`:""}
   <p>Akselavstand: ${mm(check?.sunPlanetCenterDistance??pair?.centerDistance??model.centerDistance)}</p>
-  ${Number.isFinite(model.sourceCenterDistance)?`<p>KISSsoft reported center distance (ZP[0].a): ${mm(model.sourceCenterDistance)}
+  ${Number.isFinite(model.sourceCenterDistance)?`<p>Akselavstand fra KISSsoft (ZP[0].a): ${mm(model.sourceCenterDistance)}
     ${Number.isFinite(check?.sunPlanetCenterDistance??pair?.centerDistance??model.centerDistance)?
-    ` · Nominal minus reported: ${mm((check?.sunPlanetCenterDistance??pair?.centerDistance??model.centerDistance)-model.sourceCenterDistance)}`:""}
+    ` · forskjell: ${mm((check?.sunPlanetCenterDistance??pair?.centerDistance??model.centerDistance)-model.sourceCenterDistance)}`:""}
     <small class="muted">(profilforskyvning kan gi avvik)</small></p>`:""}
-  ${check?`<p>Avvik i planetgiret: ${Math.abs(check.residual)<1e-7?"consistent":mm(check.residual)+" mismatch"}</p>`:""}
+  ${check?`<p>Avvik i planetgiret: ${Math.abs(check.residual)<1e-7?"ingen":mm(check.residual)}</p>`:""}
   ${pair?`<p>Utveksling ω₂/ω₁: ${pair.velocityRatio.toFixed(4)}</p>`:""}
   <table><thead><tr><th>Tannhjul</th><th>Tenner</th><th>Bredde</th><th>Materiale</th></tr></thead><tbody>${gearRows}</tbody></table>
   <details><summary>Alle verdiene i filen (${Object.keys(model.fields).length})</summary><input type="search" data-kisssoft-filter placeholder="Søk på navn eller verdi" aria-label="Søk i verdiene"><p data-kisssoft-count>Viser opptil 150 verdier</p><div style="max-height:280px;overflow:auto"><table><tbody data-kisssoft-records>${parameterRows(filterKisssoftFields(model.fields))}</tbody></table></div></details></div></div></section>`;

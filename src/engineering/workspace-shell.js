@@ -74,5 +74,5 @@ export function partsTableHTML(diagnostics,{limit=200}={}){
   }</tbody></table>${parts.length>limit?`<p>Viser de ${limit} største av ${parts.length} deler.</p>`:""}</div>`;
 }
 
-const ROLES={assembly:"Sammenstilling",component:"Del",hull:"Skrog",thruster:"Thruster",deck:"Dekk",structure:"Struktur",battery:"Batteri",sensor:"Sensor",electronics:"Elektronikk",propulsion:"Fremdrift",equipment:"Utstyr",fastener:"Feste",superstructure:"Overbygg",unknown:"Ukjent"};
+const ROLES={assembly:"Sammenstilling",component:"Del",hull:"Skrog",hydro:"Hydrostatikk",azimuth:"Azimuth",tunnel:"Tunnelthruster",thruster:"Thruster",deck:"Dekk",structure:"Struktur",battery:"Batteri",sensor:"Sensor",electronics:"Elektronikk",propulsion:"Fremdrift",equipment:"Utstyr",fastener:"Feste",superstructure:"Overbygg",vessel:"Fartøy",electrical:"Elektrisk",sensors:"Sensorer",unknown:"Ukjent",enclosure:"Boks",frame:"Ramme",power:"Strøm"};
 export const roleLabel=role=>ROLES[String(role||"").toLowerCase()]||String(role||"—");

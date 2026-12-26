@@ -140,7 +140,7 @@ export async function mountKisssoft3D(target,model){
  const boundary=controlsUI.querySelector("[data-gear-boundary]");
  const motionHint=controlsUI.querySelector("[data-gear-motion-hint]");
  const updateHint=()=>{
-   motionHint.textContent=`Illustrative ${boundary.value} · sun ${rates.sun.toFixed(3)}× · ring ${rates.ring.toFixed(3)}× · carrier ${rates.carrier.toFixed(3)}× · planet ${rates.planet.toFixed(3)}× · Willis residual ${rates.closureResidual.toExponential(1)}`;
+   motionHint.textContent=`Sol ${rates.sun.toFixed(3)}× · Krans ${rates.ring.toFixed(3)}× · Bærer ${rates.carrier.toFixed(3)}× · Planet ${rates.planet.toFixed(3)}×`;
  };
  updateHint();
  const updateAssembly=()=>{

@@ -230,6 +230,10 @@ function getEngineeringDocument(){
     engineeringDocumentPromise=(model.id===LOCAL_HYDRO_MODEL_ID
       ?Promise.resolve(importedHydroDocument)
       :loadModelDocument(model)).then(documentModel=>{
+      if(model.id==="fixture"){
+        documentModel.name="Eksempellekter";
+        for(const part of documentModel.components)part.name={Vessel:"Lekter",Hull:"Skrog","Main Thruster":"Hovedthruster"}[part.name]||part.name;
+      }
       engineeringDocument=documentModel;
       selectedComponentId=selectedComponentId
         || documentModel.components.find(component=>componentSemantic(component).role==="hull"&&component.geometry)?.id
@@ -1393,7 +1397,7 @@ async function engineeringPage(){
         error:girderComputeError,modelName:documentModel.name,bounds});
       app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
         ${engineeringBarHTML(Boolean(girder))}
-        <section class="viewport"><div id="engineering-scene"></div>
+        <section class="viewport"><div id="engineering-scene" class="engineering-scene"></div>
           <div class="hud">Bøyespenning i skroget</div>
           ${girder?`<div class="hull-fem-3d-legend" id="girder-3d-legend">
             <strong>Bøyespenning langs skipet</strong>
@@ -1505,7 +1509,7 @@ async function engineeringPage(){
             });
             const note=app.querySelector("#girder-3d-legend span");
             if(note)note.textContent=
-              "−"+(legend.maxMPa).toFixed(2)+" MPa to +"+(legend.maxMPa).toFixed(2)+" MPa"+
+              "−"+(legend.maxMPa).toFixed(2)+" MPa til +"+(legend.maxMPa).toFixed(2)+" MPa"+
               "";
           }
           app.querySelector("#girder-color-mode")?.addEventListener("change",event=>{
@@ -2195,7 +2199,7 @@ async function engineeringPage(){
     <h3>Valgt del</h3>
     <div class="readout"><span>Del</span><strong id="prop-component">${selected?.name||"—"}</strong></div>
     <div class="readout"><span>Rolle</span><strong id="prop-role">${roleLabel(selectedSemantic?.subtype||selectedSemantic?.role||selected?.type)}</strong></div>
-    <div class="readout"><span>System</span><strong id="prop-subsystem">${selectedSemantic?.subsystem||"—"}</strong></div>
+    <div class="readout"><span>System</span><strong id="prop-subsystem">${roleLabel(selectedSemantic?.subsystem)}</strong></div>
     <div class="readout"><span>ID i filen</span><strong id="prop-source">${selected?.sourceObjectId||"—"}</strong></div>
     <div class="readout"><span>Enhet i filen</span><strong>${documentModel.unit}</strong></div>
     ${selectedDiagnostics?`
@@ -2222,7 +2226,7 @@ async function engineeringPage(){
         const semantic=componentSemantic(component);
         const semanticLabel=semantic.subtype||semantic.role||component.type;
         const searchable=[component.name,semantic.role,semantic.subtype,semantic.subsystem,...semantic.tags].filter(Boolean).join(" ").toLowerCase();
-        return `<div class="tree-row ${component.id===selectedComponentId?"selected":""}" data-component="${component.id}" data-component-name="${searchable}" style="padding-left:${8+depthFor(component,uiComponents)*16}px"><span class="tree-role-icon">${engineeringRoleIcon(component)}</span><span class="tree-row-copy">${component.name}<small>${roleLabel(semanticLabel)}${semantic.subsystem?` · ${semantic.subsystem}`:""}</small></span></div>`;
+        return `<div class="tree-row ${component.id===selectedComponentId?"selected":""}" data-component="${component.id}" data-component-name="${searchable}" style="padding-left:${8+depthFor(component,uiComponents)*16}px"><span class="tree-role-icon">${engineeringRoleIcon(component)}</span><span class="tree-row-copy">${component.name}<small>${roleLabel(semanticLabel)}${semantic.subsystem?` · ${roleLabel(semantic.subsystem)}`:""}</small></span></div>`;
       }).join("")}</div>
     `;
   app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
@@ -2397,7 +2401,7 @@ async function engineeringPage(){
     const source=app.querySelector("#prop-source");
     if(name)name.textContent=component.name;
     if(role)role.textContent=roleLabel(semantic.subtype||semantic.role||component.type);
-    if(subsystem)subsystem.textContent=semantic.subsystem||"—";
+    if(subsystem)subsystem.textContent=roleLabel(semantic.subsystem);
     if(source)source.textContent=component.sourceObjectId||"—";
   };
 

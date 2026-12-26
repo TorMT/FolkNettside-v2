@@ -41,6 +41,7 @@ const RULES=[
   [/^thrust must be non-negative/,"Skyvekraften kan ikke være negativ."],
   [/^inflowSpeed must be non-negative/,"Innstrømningen kan ikke være negativ."],
   [/^speed must be non-negative/,"Farten kan ikke være negativ."],
+  [/.*truncated or corrupt.*/s,"Filen er avkuttet eller ødelagt (truncated or corrupt)."],
   [/^Longest dimension reads as (.+) with units set to (\w+)\..*$/s,"Modellen blir $1 lang med enheten $2. Prøv en annen enhet hvis det er feil."]
 ];
 export function norwegianMessage(value){

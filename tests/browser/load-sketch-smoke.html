@@ -128,7 +128,7 @@ try{
  const validText=surfaceArea.value;
  sketch({x:80,y:120},{x:290,y:180});
  check(surfaceArea.value===validText,"Partly unsupported rectangle was incorrectly accepted");
- check(surfaceHost.querySelector("[data-sketch-status]").textContent.includes("surface"),
+ check(surfaceHost.querySelector("[data-sketch-status]").textContent.includes("utenfor flaten"),
    "Unsupported area should report selected surface coverage error");
  surfaceHost.querySelector('[data-sketch-mode="point"]').click();
  sketch({x:300,y:150},{x:300,y:150});

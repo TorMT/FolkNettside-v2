@@ -168,3 +168,14 @@ html:root[data-lens="workspace"][data-lens]{color-scheme:dark;
   .parts-table{padding:4px 16px 16px}.parts-table :is(th,td){padding-right:9px}
   [data-lens="workspace"] main.section{padding:20px 16px 44px}
 }
+.workspace .readout{flex-wrap:wrap}.workspace .readout strong{margin-left:auto;overflow-wrap:normal}
+.workspace .gz-metrics span{font-size:14px;text-transform:none;letter-spacing:0}
+.workspace .hydro-solver{border:0;padding:0;margin:0}
+.workspace .viewport>.engineering-scene{position:absolute;inset:0;height:100%}
+.engineering-cad-page .cad-geometry-stage:has(.cad-empty-state){height:320px;min-height:0;border-color:var(--line);background:#0d1116}
+.engineering-cad-page .cad-empty-state{min-height:318px!important;background:none}
+#cad-import-cancel:disabled{display:none}
+.cad-geometry-stage+.cad-heading{margin-top:52px}
+.kisssoft-page .cad-view-presets{display:flex;flex-wrap:wrap;gap:8px}.kisssoft-page .cad-view-presets .btn{min-height:44px;font-size:15px}
+.kisssoft-page .kisssoft-assembly-controls{border:0;background:none;justify-content:flex-start;padding:16px 0}
+.kisssoft-page .kisssoft-assembly-controls select{min-height:44px;padding:0 10px;border:1px solid var(--line-strong);background:#161c23;color:#fff}

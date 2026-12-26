@@ -16,7 +16,7 @@ try{
  document.body.dataset.phase="worker-validated";
  assert(accepted.passed,"Fixture hull should pass topology preflight");
  assert(accepted.requiresIndependentReview,"Pass must not certify vessel source");
- assert(hydroPreflightHTML(accepted).includes("not validation of real hull"),"Preflight caution missing");
+ assert(hydroPreflightHTML(accepted).includes("sier ikke om modellen stemmer med det virkelige skroget"),"Preflight caution missing");
  document.body.dataset.phase="worker-validated-good";
  const result=await analyzeHydroAsync(good,1);
  assert(Math.abs(result.volume-30)<1e-8,"Worker displacement is incorrect");
@@ -40,14 +40,14 @@ try{
    solved,draft:1,kg:.5,hydroValidation:accepted,
    config:{density:1025,minDraft:0,maxDraft:2}
  });
- assert(screen.results.includes("Numerical consistency"),
+ assert(screen.results.includes("Kontroll av beregningen"),
    "Hydro UI does not display curve numerical self-check");
- assert(screen.inspector.includes("volume residual"),
+ assert(screen.inspector.includes("avvik i volum"),
    "Hydro UI does not expose solve volume residual");
  const invalid=model(reverseWinding(boxMesh({L:10,B:3,H:2})),"bad");
  const rejected=await validateHydroAsync(invalid);
  assert(!rejected.passed,"Inverted hull incorrectly passed");
- assert(hydroPreflightHTML(rejected).includes("Hydro blocked"),"UI block diagnostics missing");
+ assert(hydroPreflightHTML(rejected).includes("Skroget må repareres"),"UI block diagnostics missing");
  let blocked=false;
  try{await analyzeHydroAsync(invalid,1)}catch(error){blocked=/Hydro preflight blocked/.test(String(error))}
  assert(blocked,"Hydro worker did not block inverted hull analysis");

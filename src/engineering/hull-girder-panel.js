@@ -290,7 +290,7 @@ export function hullGirderPanelHTML({caseInput={},result=null,error="",modelName
       <span>${fmt(-result.maxStressPa/1e6,2)} MPa</span><div class="hull-fem-gradient"></div>
       <span>${fmt(result.maxStressPa/1e6,2)} MPa</span>
     </div>
-    <p class="muted">Blue and red represent opposite signed longitudinal fibre stress. Colors are projected onto actual 3D mesh vertices; this is NOT a shell-element von Mises plot.</p>
+    <p class="muted">Blått og rødt viser spenning med motsatt fortegn. Fargene viser bøyning av hele skroget, ikke spenning i platene.</p>
     <p class="muted">Brå hopp i diagrammene kommer fra punktlaster. Største nedbøyning kan ligge inne i et element.</p>
     ${result.sectionModel?`<details class="hull-fem-section-results" open>
       <summary>Beregnede tverrsnitt</summary>

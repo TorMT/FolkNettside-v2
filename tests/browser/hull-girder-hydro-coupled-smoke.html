@@ -86,7 +86,7 @@ try{
     "Coupled result missing bending stress/deflection diagrams");
   check(document.querySelector("#panel").textContent.includes("Samlet oppdrift"),
     "Transferred buoyancy summary missing");
-  check(document.querySelector("#panel").textContent.includes("Support reactions"),
+  check(document.querySelector("#panel").textContent.includes("Krefter i opplagrene"),
     "Explicit support reactions missing");
   check(document.querySelectorAll(".hull-fem-action-chart").length===2,
     "Shear and bending-moment charts missing from combined result");
@@ -116,7 +116,7 @@ try{
   check(preview.querySelector(".hull-fem-section-sketch"),"Derived section Y/Z sketch missing");
   check(preview.textContent.includes("Masse av platene og stiverne"),
     "Calculated structural material mass not reported");
-  check(preview.textContent.includes("Elastic NA"),"Section neutral-axis preview missing");
+  check(preview.textContent.includes("Nøytralakse"),"Section neutral-axis preview missing");
   document.body.dataset.status="pass";
   document.querySelector("#result").textContent=
     "PASS: actual Hydro pressure -> X stations -> beam reactions, floating guard and combined signed-load UI";
