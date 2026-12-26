@@ -215,6 +215,15 @@ export function convertBuild(tab, bodies, uses, parts, lookup) {
   };
 }
 
+/** Newer tabs write every amount with its unit ("30 mm", "0.7 s"). Plain amounts become numbers in the player's base units; formulas and texts stay. */
+const PLAIN_AMOUNT = /^\s*[-+]?\d+(?:\.\d+)?\s*[A-Za-z°%µ][\w°%/^]*\s*$/, TEXT_KEYS = new Set(["title", "about", "name", "note", "button", "label", "color", "unit", "shownAs", "drive", "change", "set", "push", "carry", "on", "expect", "inputs", "jointNames"]);
+export function plainAmounts(value, key = "") {
+  if (Array.isArray(value)) return TEXT_KEYS.has(key) ? value : value.map(x => plainAmounts(x));
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, plainAmounts(v, k)]));
+  if (typeof value !== "string" || TEXT_KEYS.has(key) || !PLAIN_AMOUNT.test(value)) return value;
+  try { return Number(evaluate(value.replace(/\s*(?:lm|K)\s*$/, "")).toPrecision(12)); } catch { return value; }
+}
+
 const SHAPES = ["box", "cylinder", "ball", "tube", "lathe", "prism"];
 export function convertTry(tab, bodies, uses) {
   const omitted = new Set(), known = n => { try { return resolveNames(n, bodies, uses); } catch { return null; } };
@@ -223,7 +232,9 @@ export function convertTry(tab, bodies, uses) {
     if (p.grams !== undefined) omitted.add("fysikk (fall og kontakt)");
     if (p.model) { omitted.add(`gjenstanden «${name}»`); return []; }
     const shapes = (p.shapes || []).filter(s => SHAPES.some(k => s[k] !== undefined));
-    return [[name, {...pick(p, ["on", "at", "turn", "opacity", "scale"]), shapes: shapes.map(s => pick(s, [...SHAPES, "width", "d", "at", "turn", "color", "finish", "flow"]))}]];
+    /* Copies of a prop that only differ in place become shapes of the same prop, so one step still changes them all. */
+    const spots = (p.copies || [null]).map(c => c?.at || null), apart = (a, b) => (a && b ? a.map((x, i) => (x === 0 ? b[i] : b[i] === 0 ? x : `(${x}) + (${b[i]})`)) : a || b);
+    return [[name, {...pick(p, ["on", "at", "turn", "opacity", "scale"]), shapes: spots.flatMap(spot => shapes.map(s => { const at = apart(spot, s.at); return {...pick(s, [...SHAPES, "width", "d", "turn", "color", "finish", "flow"]), ...(at ? {at} : {})}; }))}]];
   }));
   const steps = list => (list || []).flatMap(s => {
     const b = pick(s, ["t", "button", "restarts", "camera"]), d = s.for ?? 0;
@@ -282,10 +293,13 @@ async function main(argv) {
   /* A tab saved beside the import (assets/builds/<slug>/build_it.tab.txt) stands in while the design has none of that kind.
    * One with "web": true replaces the design's own, for scenes that need the physics this page lacks. */
   const beside = join(resolve(opt.out), opt.slug), kinds = dir => (existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith(".tab.txt")) : []).map(f => { const t = JSON.parse(readFileSync(join(dir, f), "utf8")); return {f, show: t.show, web: t.web === true}; });
-  const has = new Set(kinds(source).map(k => k.show));
+  const webNames = {}, has = new Set(kinds(source).map(k => k.show));
   for (const k of kinds(beside).filter(k => k.web)) {
     for (const own of kinds(project).filter(o => o.show === k.show)) rmSync(join(project, own.f));
-    cpSync(join(beside, k.f), join(project, k.f)); console.log(`Bruker nettutgaven ${k.f}`);
+    /* The tool refuses keys that only this page knows, so they are kept aside. */
+    const {web, jointNames, ...tab} = JSON.parse(readFileSync(join(beside, k.f), "utf8"));
+    if (jointNames) webNames[k.show] = jointNames;
+    writeFileSync(join(project, k.f), JSON.stringify(tab)); console.log(`Bruker nettutgaven ${k.f}`);
   }
   for (const k of kinds(beside)) if (!k.web && !has.has(k.show)) { cpSync(join(beside, k.f), join(project, k.f)); console.log(`Bruker ${k.f} fra nettsiden, siden designet mangler den`); }
   const cad = async (...args) => (await run(process.execPath, [cli, project, ...args], {maxBuffer: 64e6, cwd: tmp})).stdout;
@@ -338,10 +352,10 @@ async function main(argv) {
     if (offset !== whole.v.length) throw new Error("Delene stemmer ikke med hele modellen");
 
     /* Joints: move each one a little and measure what that does to every body. */
-    const joints = [];
+    const joints = [], withUnits = /^\s*partdown\s+(\d+)/m.exec(files.includes("main.asm.txt") ? read("main.asm.txt") : "")?.[1] >= 3; // from partdown 3 on, the tool wants a unit
     for (const j of tree.joints) {
       const d = j.kind === "revolute" ? 10 : 1, hi = j.range?.[1] ?? Infinity, q = j.start + d <= hi ? j.start + d : j.start - d;
-      const moved = (await stl("pose.stl", "--pose", `${j.name}=${q}`)).v;
+      const moved = (await stl("pose.stl", "--pose", `${j.name}=${q}${withUnits ? (j.kind === "revolute" ? "deg" : "mm") : ""}`)).v;
       let o = 0;
       const screws = {};
       for (const b of bodies) {
@@ -385,7 +399,7 @@ async function main(argv) {
     const data = {
       v: 1, slug: opt.slug, ...(opt.project ? {project: opt.project} : {}), title: opt.title || meta.title || opt.slug, imported: new Date().toISOString().slice(0, 10), ...(opt["source-version"] ? {sourceVersion: opt["source-version"]} : {}),
       up: meta.up === "y" ? "y" : "z", model: `model.glb?v=${createHash("sha256").update(glb).digest("hex").slice(0, 10)}`, bodies: bodyInfo, params, joints,
-      build: buildTab ? convertBuild(buildTab, names, uses, parts, lookup) : null, try: tryTab ? convertTry(tryTab, names, uses) : null
+      build: buildTab ? convertBuild(buildTab, names, uses, parts, lookup) : null, try: tryTab ? convertTry(plainAmounts({...tryTab, ...(webNames.world ? {jointNames: webNames.world} : {})}), names, uses) : null
     };
     const out = join(resolve(opt.out), opt.slug);
     mkdirSync(out, {recursive: true});

@@ -6,7 +6,7 @@ import {createLoop} from "../src/builds/electronics.js";
 import {measure} from "../src/builds/measure.js";
 import {buttonGroups, direction, flattenSteps, planSteps} from "../src/builds/timeline.js";
 import {findProject, projectLocalFileURL, renderProjectDetail} from "../src/components/project-card.js";
-import {convertBuild, convertTry, parseJoints, parsePart, parseUses, readAssemblies, readStl, resolveNames, rigidBetween, screwOf, weld, writeGlb} from "../scripts/import_3d_build.mjs";
+import {convertBuild, convertTry, parseJoints, parsePart, parseUses, plainAmounts, readAssemblies, readStl, resolveNames, rigidBetween, screwOf, weld, writeGlb} from "../scripts/import_3d_build.mjs";
 
 const near = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} ≠ ${b}`);
 
@@ -165,4 +165,14 @@ test("the DPV project shows two designs with pros and cons, and imported STEP bo
   }
   assert.ok(renderProjectDetail({...project, models: [{...project.models[0], pros: ["<b>x</b>"]}]}).includes("&lt;b&gt;x"));
   assert.deepEqual(resolveNames("main.asm#a", ["a", "b"], new Map()), ["a"]);
+});
+
+test("newer tabs with units on every amount become plain numbers, and copies of a prop become shapes", () => {
+  const tab = plainAmounts({title: "3 m", camera: {from: ["24 deg", "6 deg"], span: "82 cm"}, scenes: [{title: "S", steps: [{t: "0.7 s", for: "500 ms", drive: "lift", to: "30 mm", button: "2 s"}]}], props: {cap: {at: ["a.x + 5 mm", 0, 0], copies: [{at: ["1 mm", 0, 0]}, {at: ["b.x", 0, "2 mm"]}], shapes: [{ball: "3 mm", at: ["4 mm", 0, 0]}]}}});
+  assert.equal(tab.title, "3 m"); assert.deepEqual(tab.camera, {from: [24, 6], span: 820});
+  assert.deepEqual(tab.scenes[0].steps[0], {t: 0.7, for: 0.5, drive: "lift", to: 30, button: "2 s"});
+  assert.equal(tab.props.cap.at[0], "a.x + 5 mm");
+  const {shapes} = convertTry(tab, ["lift"], new Map()).props.cap;
+  assert.equal(shapes.length, 2); assert.equal(evaluate(shapes[0].at[0]), 5); assert.equal(evaluate(shapes[1].at[0], n => (n === "b.x" ? 6 : undefined)), 10);
+  assert.equal(shapes[1].at[2], 2);
 });
