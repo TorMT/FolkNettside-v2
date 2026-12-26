@@ -3,6 +3,7 @@ import {hubHTML} from "../shell/hub-page.js";
 /** The Diverse page. A module in DIVERSE_MODULES must be in one of the groups. */
 export const DIVERSE_GROUPS=[
   {name:"Ute",items:[
+    {id:"dykking",title:"Dykking",text:"Kart nå, utstyr, teknikk og øving til eksamen etter hvert.",route:"/dykking"},
     {id:"diving",title:"Dykkekart",text:"Dykkesteder med dybde, vind og arter, og egen dykkelogg.",route:"/diverse/diving"},
     {id:"bilder",title:"Bilder",text:"Album fra turer, jakt og dykking.",route:"/diverse/bilder"}]},
   {name:"Mat og gård",items:[
