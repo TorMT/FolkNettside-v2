@@ -1,4 +1,4 @@
-import {componentSemantic} from "../model/semantic-assembly.js?v=0f72fd757d7071649bc13fafc1f37e9228d350d3";
+import {componentSemantic} from "../model/semantic-assembly.js?v=6f6839f57758a9629067a904905d2bdb865f7436";
 export function createHydroInclude(modelDocument){
   const components=modelDocument?.components||[];
   const hasExplicitHydro=components.some(component=>{

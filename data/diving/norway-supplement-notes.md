@@ -49,3 +49,11 @@
 - 34 steder uten kartpunkt har fått navnepunktet fra https://ws.geonorge.no/stedsnavn/v1/ (CC BY 4.0), og D010 har punkt fra Draugen. Punktene er omtrentlige, og det står i notatet.
 - Bare brukt når navnet var entydig i riktig område. Marholmen, Mehjortholmen, Rotset, Bordvika og Varden er utelatt fordi flere steder passer eller ingen gjør det.
 - Stokkbekken er en bekk i Trondheim; det rette dykkestedet er fortsatt ukjent.
+
+## Forumet Dykkesiden, 26. desember 2026
+
+- Kilde: https://www.dykkesiden.com/forum/forum/diverse/reisebrev-og-dykkesteder (2 598 emner, åpent for alle). Seks tråder er lest: Trondheim (3), Bergen, Vestfold og Drøbak.
+- 13 steder fikk opplysninger i tomme felt eller notat, og to nye steder uten kartpunkt er lagt inn (LC375–LC376). Bare fakta med egne ord, ingen navn på personer. Året står i notatet, for innleggene er fra 2003–2009.
+- Nesten alle stedene i trådene fantes fra før. Rognesundet i Bergen-tråden er Rongesundet (NO0559).
+- Dybder merket som usikre i innleggene er ikke brukt.
+- Prøvd uten hell: Arctic Shift (Reddit-arkiv) og Nasjonalbibliotekets søk svarte ikke herfra.

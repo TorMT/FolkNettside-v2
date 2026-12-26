@@ -160,11 +160,12 @@
         "Vrak_historie": "gammelt bilvrak omtalt",
         "Vern_kulturminne": null,
         "Datakvalitet": "B – detaljert eldre guide",
-        "Kilde_IDer": "S06;S01",
-        "Notater": null,
+        "Kilde_IDer": "S06;S01;Dykkesiden-forum",
+        "Notater": "Lite platå ved Sollåtneset med mye liv. Fra innlegg på forumet Dykkesiden, 2007; kan være utdatert.",
         "source_urls": [
           "https://dykkepedia.com/wiki/Ingdalen",
-          "https://dykkepedia.com/wiki/Kategori%3ATr%C3%B8ndelag"
+          "https://dykkepedia.com/wiki/Kategori%3ATr%C3%B8ndelag",
+          "https://www.dykkesiden.com/forum/forum/diverse/reisebrev-og-dykkesteder/20414-listing-av-gode-steder-i-og-rundt-trondheim-tilgjengelig-med-bil"
         ],
         "verified_date": "2026-10-04",
         "Fylke": "Trøndelag",
@@ -323,13 +324,14 @@
         "Vrak_historie": null,
         "Vern_kulturminne": "Nær Gaulosen/Børsa; korallhensyn viktig",
         "Datakvalitet": "A – flerårig overvåking + guide",
-        "Kilde_IDer": "S09;S36;S37;S41",
-        "Notater": "Skille mellom historiske og nyere observasjoner er viktig.",
+        "Kilde_IDer": "S09;S36;S37;S41;Dykkesiden-forum",
+        "Notater": "Skille mellom historiske og nyere observasjoner er viktig. Ofte ganske sterk strøm. Fra innlegg på forumet Dykkesiden, 2007; kan være utdatert.",
         "source_urls": [
           "https://dykkepedia.com/wiki/Nykorallene",
           "https://projectbaseline.no/",
           "https://www.havaksjonen.no/project-baseline-trondheim/",
-          "https://prod.statsforvalteren.no/nb/trondelag/privatperson/natur-og-friluftsliv/nyheter/2026/09/nye-info-tavler-skal-gjere-det-enklare-a-ta-omsyn-til-korallane2/"
+          "https://prod.statsforvalteren.no/nb/trondelag/privatperson/natur-og-friluftsliv/nyheter/2026/09/nye-info-tavler-skal-gjere-det-enklare-a-ta-omsyn-til-korallane2/",
+          "https://www.dykkesiden.com/forum/forum/diverse/reisebrev-og-dykkesteder/22826-dykkesteder-trondheim"
         ],
         "verified_date": "2026-10-04",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
@@ -406,11 +408,13 @@
         "Vrak_historie": null,
         "Vern_kulturminne": null,
         "Datakvalitet": "B – detaljert eldre guide uten sikker koordinat",
-        "Kilde_IDer": "S13;S02",
-        "Notater": "Retning mot Trondheim omtales som mer interessant. Kartpunkt fra Draugen Froskemannsklubbs registreringer (Artsobservasjoner, CC BY 4.0).",
+        "Kilde_IDer": "S13;S02;Dykkesiden-forum",
+        "Notater": "Retning mot Trondheim omtales som mer interessant. Kartpunkt fra Draugen Froskemannsklubbs registreringer (Artsobservasjoner, CC BY 4.0). Steinstranden er tung å gå på med utstyr, så høyvann er enklest. Parkering på sjøsiden av veien. Steinbit, breiflabb og hummer er omtalt. Fra innlegg på forumet Dykkesiden, 2007; kan være utdatert.",
         "source_urls": [
           "https://dykkepedia.com/wiki/Storsteinan",
-          "https://dykkepedia.com/wiki/Tr%C3%B8ndelag"
+          "https://dykkepedia.com/wiki/Tr%C3%B8ndelag",
+          "https://www.dykkesiden.com/forum/forum/diverse/reisebrev-og-dykkesteder/20414-listing-av-gode-steder-i-og-rundt-trondheim-tilgjengelig-med-bil",
+          "https://www.dykkesiden.com/forum/forum/diverse/reisebrev-og-dykkesteder/22826-dykkesteder-trondheim"
         ],
         "verified_date": "2026-10-04",
         "Fylke": "Trøndelag",
@@ -488,11 +492,12 @@
         "Vrak_historie": "bilvrak rundt 25 m omtalt",
         "Vern_kulturminne": null,
         "Datakvalitet": "B – detaljert eldre guide + lokal omtale",
-        "Kilde_IDer": "S12;S52",
-        "Notater": null,
+        "Kilde_IDer": "S12;S52;Dykkesiden-forum",
+        "Notater": "En liten vegg er omtalt ved fiskebrygga, langs land mot byen. Fra innlegg på forumet Dykkesiden, 2007; kan være utdatert.",
         "source_urls": [
           "https://dykkepedia.com/wiki/Trolla",
-          "https://www.reddit.com/r/trondheim/comments/1ghsc11"
+          "https://www.reddit.com/r/trondheim/comments/1ghsc11",
+          "https://www.dykkesiden.com/forum/forum/diverse/reisebrev-og-dykkesteder/20414-listing-av-gode-steder-i-og-rundt-trondheim-tilgjengelig-med-bil"
         ],
         "verified_date": "2026-10-04",
         "Lisens": "Dykkepedia og bidragsyterne, CC BY-NC-SA 3.0",
@@ -970,11 +975,12 @@
         "Vrak_historie": "Ukjent lekteridentitet",
         "Vern_kulturminne": null,
         "Datakvalitet": "A/B – detaljert vrakside",
-        "Kilde_IDer": "S22;S08",
-        "Notater": "Sterkt kandidatsted for biologisk fotologg pga. grunn dybde.",
+        "Kilde_IDer": "S22;S08;Dykkesiden-forum",
+        "Notater": "Sterkt kandidatsted for biologisk fotologg pga. grunn dybde. En annen lekter er omtalt på rundt 30 m. Fra innlegg på forumet Dykkesiden, 2009; kan være utdatert.",
         "source_urls": [
           "https://dykkepedia.com/wiki/Korsvika_Lekteren",
-          "https://dykkepedia.com/wiki/Korsvika"
+          "https://dykkepedia.com/wiki/Korsvika",
+          "https://www.dykkesiden.com/forum/forum/diverse/vrakdykking/27834-vrak-rundt-trondheim"
         ],
         "verified_date": "2026-10-04",
         "Fylke": "Trøndelag",
@@ -2230,15 +2236,16 @@
         "Adkomst": "Landdykk; eget parkeringspunkt finnes i DG-kartet.",
         "Bunn_terreng": null,
         "Strøm_fare_forbehold": null,
-        "Observert_dyreliv": null,
+        "Observert_dyreliv": "mye liv",
         "Mulig_rapportert_dyreliv": null,
         "Vrak_historie": null,
         "Vern_kulturminne": null,
         "Datakvalitet": "B – DG Google My Maps",
-        "Kilde_IDer": "S58",
-        "Notater": null,
+        "Kilde_IDer": "S58;Dykkesiden-forum",
+        "Notater": "Enkel tilgang og variert dykking. Fra innlegg på forumet Dykkesiden, 2007; kan være utdatert.",
         "source_urls": [
-          "https://www.google.com/maps/d/u/0/edit?mid=1F7U2rljSB1tNf20KoI_oEmQc423_KZs&ll=63.68144799902454%2C9.740210450000006&z=9"
+          "https://www.google.com/maps/d/u/0/edit?mid=1F7U2rljSB1tNf20KoI_oEmQc423_KZs&ll=63.68144799902454%2C9.740210450000006&z=9",
+          "https://www.dykkesiden.com/forum/forum/diverse/reisebrev-og-dykkesteder/20414-listing-av-gode-steder-i-og-rundt-trondheim-tilgjengelig-med-bil"
         ],
         "verified_date": "2026-10-04",
         "Fylke": "Trøndelag",

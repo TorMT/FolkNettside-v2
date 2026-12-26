@@ -1,4 +1,4 @@
-import {diveLocale,t} from "./dive-i18n.js?v=0f72fd757d7071649bc13fafc1f37e9228d350d3";
+import {diveLocale,t} from "./dive-i18n.js?v=6f6839f57758a9629067a904905d2bdb865f7436";
 // Only these IDs belong to the original, locally curated Trondheim master.
 // DKxxxx is a different external source, not an original record.
 export function diveOriginalId(value){return /^(?:[DWXA]\d{3})$/.test(String(value||""));}
@@ -258,7 +258,7 @@ export function filterDiveFeatures(features,{query="",level="all",kind="all",qua
     if(source!=="all"){
       const ids=String(p.Kilde_IDer||"").toLowerCase(),id=String(p.ID||feature?.id||"");
       if(source==="original"&&!diveOriginalId(id))return false;
-      if(source==="local"&&!/pingvin|scarsbrook|dykkekart|reefradar/.test(ids))return false;
+      if(source==="local"&&!/pingvin|scarsbrook|dykkekart|reefradar|dykkesiden/.test(ids))return false;
       if(source==="gbif"&&!/(^|;)gbif(;|$)/.test(ids))return false;
       if(source==="opendivemap"&&!ids.includes("opendivemap")&&!id.startsWith("OD"))return false;
       if(source==="osm"&&!ids.includes("openstreetmap")&&!id.startsWith("OS"))return false;
