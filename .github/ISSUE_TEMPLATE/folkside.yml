@@ -1,0 +1,61 @@
+name: Meld inn en folk-side
+description: Foreslå en side til registeret på Andre koksider
+title: "Folk-side: "
+body:
+  - type: markdown
+    attributes:
+      value: Dette skjemaet er offentlig. Siden vises på Andre koksider først når Tor har godkjent den.
+  - type: input
+    id: username
+    attributes:
+      label: Brukernavn
+      description: Det som står foran .folk.ntnu.no
+      placeholder: tormt
+    validations:
+      required: true
+  - type: dropdown
+    id: study
+    attributes:
+      label: Studie
+      options:
+        - Marin teknikk
+        - Maskin- og energiteknologi
+        - Bygg- og miljøteknikk
+        - Datateknologi
+        - Elektronisk systemdesign
+        - Energi og miljø
+        - Fysikk og matematikk
+        - Industriell økonomi
+        - Kjemi og bioteknologi
+        - Kjemi, realfag
+        - Kybernetikk og robotikk
+        - Materialteknologi
+        - Nanoteknologi
+        - Annet
+    validations:
+      required: true
+  - type: input
+    id: cohort
+    attributes:
+      label: Klasse
+      description: Året du er ferdig, for eksempel 29. Kan stå tomt.
+  - type: dropdown
+    id: rating
+    attributes:
+      label: Mengde fagstoff
+      description: 0 er ingenting, 3–4 er ett eller noen få emner, 7–8 er mange emner, 10 er nesten alt.
+      options: ["Vet ikke", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: Hva finnes på siden?
+      description: Én setning. Kan stå tomt.
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Er det din egen side?
+      options: ["Ja", "Nei, men eieren er enig i at den meldes inn"]
+    validations:
+      required: true
