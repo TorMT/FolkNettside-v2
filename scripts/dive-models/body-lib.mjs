@@ -130,10 +130,33 @@ export function ball(radius, at, scale = [1, 1, 1], w = 24, h = 16) {
   return g;
 }
 
+/** The frame of a strap at share u of its length, the same frame that sweep() gives it. */
+export function strapFrame(path) {
+  const line = curve(path.map(p => p[0])), ups = path.map(p => p[1].clone().normalize());
+  return u => {
+    const x = line.getUtoTmapping(u) * (ups.length - 1), i = Math.min(ups.length - 2, Math.floor(x));
+    const t = line.getTangentAt(u).normalize(), side = ups[i].clone().lerp(ups[i + 1], x - i).cross(t).normalize();
+    return {p: line.getPointAt(u), t, side, over: t.clone().cross(side).normalize(), length: line.getLength()};
+  };
+}
+/** A wheel or knob with grooves along its axis. */
+export function knurled(radius, height, teeth, depth, at, axis) {
+  const shape = new THREE.Shape();
+  for (let i = 0; i <= teeth * 8; i++) {
+    const a = i / (teeth * 8) * Math.PI * 2, r = radius + depth * .5 * Math.max(-1, Math.min(1, Math.cos(a * teeth) * 1.25));
+    shape[i ? "lineTo" : "moveTo"](Math.cos(a) * r, Math.sin(a) * r);
+  }
+  const bevel = Math.min(.0022, height * .25);
+  const g = new THREE.ExtrudeGeometry(shape, {depth: height - 2 * bevel, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelOffset: -bevel, bevelSegments: 2, curveSegments: 4});
+  g.translate(0, 0, -(height - 2 * bevel) / 2);
+  g.applyQuaternion(new Quaternion().setFromUnitVectors(V(0, 0, 1), vec(axis).normalize()));
+  return g.translate(...vec(at).toArray());
+}
+
 export const colour = (color, metalness = 0, roughness = .7, opacity = 1) => ({color, metalness, roughness, opacity});
 
 /** Writes one mesh per part. The body name is also put in the node extras, which keeps spaces intact. */
-export async function writeGlb(file, parts) {
+export async function writeGlb(file, parts, {normals = true} = {}) {
   await MeshoptEncoder.ready;
   const doc = new Document(), buffer = doc.createBuffer(), scene = doc.createScene("modell");
   const materials = new Map();
@@ -155,8 +178,9 @@ export async function writeGlb(file, parts) {
     const accessor = (array, type) => doc.createAccessor().setType(type).setArray(array).setBuffer(buffer);
     const prim = doc.createPrimitive().setMaterial(materials.get(id))
       .setAttribute("POSITION", accessor(new Float32Array(g.getAttribute("position").array), "VEC3"))
-      .setAttribute("NORMAL", accessor(new Float32Array(g.getAttribute("normal").array), "VEC3"))
       .setIndices(accessor(new Uint32Array(kept), "SCALAR"));
+    // The viewer makes its own normals, so a model can leave them out and spend the bytes on detail.
+    if (normals) prim.setAttribute("NORMAL", accessor(new Float32Array(g.getAttribute("normal").array), "VEC3"));
     scene.addChild(doc.createNode(name).setExtras({body: name}).setMesh(doc.createMesh(name).addPrimitive(prim)));
   }
   await doc.transform(dedup(), weld(), meshopt({encoder: MeshoptEncoder, level: "high"}));
