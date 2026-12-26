@@ -92,6 +92,7 @@ const RULES=[
   [/^inflowSpeed must be non-negative/,"Innstrømningen kan ikke være negativ."],
   [/^speed must be non-negative/,"Farten kan ikke være negativ."],
   [/^File is not a readable STL.*/s,"Filen er ikke en lesbar STL-fil."],
+  [/.*The encoded data was not valid.*/s,"Filen er ikke en tekstfil fra KISSsoft."],
   [/^STL contains no triangles.*/s,"STL-filen har ingen trekanter."],
   [/^(?:ASCII STL|STL triangle).*/s,"STL-filen har ufullstendige eller ugyldige punkter."],
   [/^(?:End of data reached|Can't find end of central directory|Corrupted zip).*/s,"ZIP-filen er ødelagt eller ufullstendig."],

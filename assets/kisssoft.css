@@ -31,3 +31,11 @@
  .kisssoft-summary td,.kisssoft-summary th{overflow-wrap:anywhere;word-break:break-word}
  .kisssoft-assembly-controls{min-width:0}
 }
+
+/* Pointer targets: links, sliders, checkboxes and the value list are at least 44 px high. */
+.kisssoft-example a,.kisssoft-summary summary{display:inline-flex;align-items:center;min-height:44px}
+.kisssoft-summary summary{display:list-item;line-height:44px}
+.kisssoft-page input:is([type=range],[type=search]){min-height:44px}
+.kisssoft-page input[type=search]{width:100%;box-sizing:border-box;padding:8px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.kisssoft-assembly-controls label,.model-spacemouse-settings a{min-height:44px;display:inline-flex;align-items:center}
+.kisssoft-assembly-controls input[type=checkbox]{width:22px;height:22px}

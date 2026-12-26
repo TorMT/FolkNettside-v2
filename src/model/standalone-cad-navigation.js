@@ -131,7 +131,7 @@ export function mountStandaloneCADNavigation({
      if(disposed){await selected.disconnect();return}
      session=selected;disconnect.disabled=false;
      canvas.focus({preventScroll:true});
-   }catch(e){if(!disposed)status.textContent=String(e?.message||e)}
+   }catch(e){if(!disposed)status.textContent=/^(?:3D-mus|Fant ingen 3D-mus)/.test(e?.message)?e.message:"Kunne ikke koble til 3D-musen."}
    finally{connecting=false;if(!disposed&&!session)connect.disabled=!globalThis.navigator?.hid}
  });
  disconnect.addEventListener("click",()=>void stop());
