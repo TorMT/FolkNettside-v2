@@ -10,6 +10,8 @@ Parity states:
 
 While parity is neither `full` nor `retired`, the v2 Tools page must retain a working HTTPS link to the full legacy tool. Retired tools are excluded from the v2 Tools surface and from parity-review work.
 
+**2026-12-26:** The owner approved retiring the old NTNU pages of every tool with status `full`. V2 no longer links to them, so the "fallback remains" notes below are history. Python workbench is still `partial` and keeps its link. The old Engineering Portfolio links to four of them (fluid, periodic table, CoolProp, crystal): leave a redirect at those addresses.
+
 ## CoolProp
 
 Legacy: `Tools/Coolprop/CoolPropForbedretKanksje2.html`
