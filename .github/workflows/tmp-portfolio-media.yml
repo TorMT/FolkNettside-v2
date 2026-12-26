@@ -1,0 +1,21 @@
+name: tmp-portfolio-media
+on:
+  push:
+    branches: [feat/portefolje-inn-i-v2]
+    paths: [".github/workflows/tmp-portfolio-media.yml"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          B=https://tormt.folk.ntnu.no/diverse/portfolio
+          mkdir -p tmp-media; cd tmp-media
+          for f in dive-computer-mount platform-home dive-explorer code-viewer coolprop-workbench krystall-viewer periodic-table-viewer quiz-module-demo; do curl -fsSL --retry 3 -O $B/screenshots/$f.png; done
+          curl -fsSL --retry 3 -O $B/files/dive-computer-mount.pdf
+          cd ..; git config user.name Claude; git config user.email noreply@anthropic.com
+          git add tmp-media; git commit -m "Hent egne bilder fra den gamle porteføljen"; git push
