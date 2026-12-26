@@ -1,14 +1,14 @@
 // The top of a project page: the 3D model fills the background, and overview, functions, log and files lie over it.
 import {
   projectLocalFileURL,projectModelRoute,projectModelURL,projectLogURL,projectNtnuURL,projectTypeLabel,scrappedReasons,currentProjectLabel
-} from "../components/project-card.js?v=4fbfa683efc84aaf85a814ffbf46df9584fee0bd";
-import {projectScene} from "./scene-config.js?v=4fbfa683efc84aaf85a814ffbf46df9584fee0bd";
+} from "../components/project-card.js?v=5bf68d5cae274d23b481bd585e0f648d713d21a7";
+import {projectScene} from "./scene-config.js?v=5bf68d5cae274d23b481bd585e0f648d713d21a7";
 
 const LOG_START=4;
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 
 /** Every file and link of a project, checked and without repeats. */
-export function projectFiles(project,{external=true}={}){
+export function projectFiles(project){
   const seen=new Set(),files=[];
   const add=(href,label,attributes="")=>{if(href&&!seen.has(href)){seen.add(href);files.push({href,label,attributes})}};
   const demo=typeof project.demoRoute==="string"&&/^\/(?:tools|courses|diverse)(?:\/[a-z0-9-]+)*$/.test(project.demoRoute)?project.demoRoute:"";
@@ -17,11 +17,11 @@ export function projectFiles(project,{external=true}={}){
     const local=projectLocalFileURL(item?.url);
     add(projectModelRoute(item?.url),item?.label||"Åpne i 3D");
     add(local,item?.label||"Åpne",/\.(?:zip|stl|step)$/.test(local)?"download":'target="_blank" rel="noopener"');
-    if(external)add(projectNtnuURL(item?.url),item?.label||"Åpne på NTNU",'target="_blank" rel="noopener noreferrer"');
+    add(projectNtnuURL(item?.url),item?.label||"Åpne på NTNU",'target="_blank" rel="noopener noreferrer"');
   }
   add(projectModelURL(project.modelURL),"Full modell",'target="_blank" rel="noopener noreferrer"');
-  if(external)add(projectNtnuURL(project.sourceUrl),"Engineering Portfolio",'target="_blank" rel="noopener noreferrer"');
-  if(external)for(const item of project.files||[])add(projectNtnuURL(item?.url),item?.label||"Prosjektfil",'target="_blank" rel="noopener noreferrer"');
+  add(projectNtnuURL(project.sourceUrl),"Engineering Portfolio",'target="_blank" rel="noopener noreferrer"');
+  for(const item of project.files||[])add(projectNtnuURL(item?.url),item?.label||"Prosjektfil",'target="_blank" rel="noopener noreferrer"');
   return files;
 }
 
@@ -38,10 +38,10 @@ function logPanel(project){
     ${href?`<p><a class="ps-text-link" href="${esc(href)}" target="_blank" rel="noopener">Loggen med utregninger</a></p>`:""}`;
 }
 
-export function renderProjectSceneSection(project,{projects=[],files={}}={}){
+export function renderProjectSceneSection(project,{projects=[]}={}){
   const scene=projectScene(project);
   if(!scene)return "";
-  const fileList=projectFiles(project,files),log=logPanel(project);
+  const fileList=projectFiles(project),log=logPanel(project);
   const facts=[["Status",project.status],["Materialer",(project.materials||[]).join(", ")],["Verktøy",(project.tools||[]).join(", ")]].filter(([,value])=>value);
   const tabs=[
     ["oversikt","Oversikt",`<dl class="ps-facts">${facts.map(([name,value])=>`<div><dt>${name}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
@@ -135,7 +135,7 @@ export function mountProjectScene(root,project){
   for(const type of ["pointerup","pointercancel","lostpointercapture"])stage.addEventListener(type,()=>engine?.release());
 
   status.textContent="Laster 3D-modellen …";
-  import("./scene-engine.js?v=4fbfa683efc84aaf85a814ffbf46df9584fee0bd").then(module=>disposed?null:module.createProjectScene(canvas,config,{reduced,
+  import("./scene-engine.js?v=5bf68d5cae274d23b481bd585e0f648d713d21a7").then(module=>disposed?null:module.createProjectScene(canvas,config,{reduced,
     offset:narrow=>narrow?{x:0,y:0}:{x:.18,y:.03},
     // Labels stay to the right of the text on wide screens.
     textEdge:()=>matchMedia("(max-width: 760px)").matches?0:body.getBoundingClientRect().right-section.getBoundingClientRect().left+16})).then(created=>{

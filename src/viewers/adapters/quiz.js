@@ -1,9 +1,9 @@
-import {escapeHTML,fetchJSON} from "../utils.js?v=4fbfa683efc84aaf85a814ffbf46df9584fee0bd";
+import {escapeHTML,fetchJSON} from "../utils.js?v=5bf68d5cae274d23b481bd585e0f648d713d21a7";
 import {
   answerQuestion,answerMatches,quizImageURL,selectQuizQuestions,createQuizAttempt,normalizeQuiz,quizScore,quizChapterView,quizChapterStorageKey,sanitizeQuizAttempt
-} from "../quiz-core.js?v=4fbfa683efc84aaf85a814ffbf46df9584fee0bd";
-import {mistakeQuestions,recordQuizChoice,clearMistakeBank} from "../quiz-mistake-bank.js?v=4fbfa683efc84aaf85a814ffbf46df9584fee0bd";
-import {mountQuizLeaderboard} from "../quiz-leaderboard.js?v=4fbfa683efc84aaf85a814ffbf46df9584fee0bd";
+} from "../quiz-core.js?v=5bf68d5cae274d23b481bd585e0f648d713d21a7";
+import {mistakeQuestions,recordQuizChoice,clearMistakeBank} from "../quiz-mistake-bank.js?v=5bf68d5cae274d23b481bd585e0f648d713d21a7";
+import {mountQuizLeaderboard} from "../quiz-leaderboard.js?v=5bf68d5cae274d23b481bd585e0f648d713d21a7";
 
 function loadAttempt(key,quiz){
   try{
