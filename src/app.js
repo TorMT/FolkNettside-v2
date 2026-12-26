@@ -68,6 +68,7 @@ import {connectGoogleSession,disconnectGoogleSession,getGoogleSessionSnapshot,in
 import {initializeFolkAccount,getFolkAccountSnapshot,folkSignIn,folkSignOut,getFolkLinkedProviders} from "./platform/folkside-auth.js";
 import {probeFolkCoreBackend} from "./platform/folkside-cloud.js";
 import {createFolkAppearanceBackup} from "./platform/folkside-preferences.js";
+import {detectProff,proffAllows,proffCV,proffHeroHTML,proffProjects,proffTools,proffToolsHTML,renderProffShell,watchProff} from "./shell/proff.js";
 import {isStartRoute} from "./shell/start-route.js";
 import {lazyRouteKeys} from "./shell/lazy-routes.js";
 
@@ -126,7 +127,16 @@ const app=document.querySelector("#app");
 bindProjectImageFallback(app);
 mountAnalyticsNotice();
 const content=await loadContent();
-const {site,semesters,navLabels,projects,courseSource}=content;
+const {site,semesters,navLabels,courseSource}=content;
+// /proff shows the same site without school work (src/shell/proff.js).
+const proff=detectProff({location,referrer:document.referrer,storage:(()=>{try{return sessionStorage}catch{return null}})()});
+const projects=proff?proffProjects(content.projects):content.projects;
+if(proff){
+  document.title="Tor Markus Tønnessen";
+  // Keeps the view when the page is reloaded or its address is copied.
+  if(!new URLSearchParams(location.search).has("proff"))history.replaceState(history.state,"","?proff"+location.hash);
+  watchProff(app,location.href);
+}
 const courseNotices=createResourceNotices(semesters);
 registerAnalyticsCourses(semesters);
 const engineeringModels=content.models?.length?content.models:[content.model];
@@ -448,7 +458,7 @@ const vessel='<svg viewBox="0 0 760 380"><path d="M120 236 L560 236 L642 265 L60
 
 const route=()=>location.hash.slice(1)||"/portfolio";
 const go=path=>{location.hash=path};
-const globalSearch=createSearchController({index:buildSearchIndex({semesters,projects,tools:activeTools(),diverse:DIVERSE_MODULES}),onNavigate:go});
+const globalSearch=createSearchController({index:buildSearchIndex(proff?{projects,tools:proffTools(activeTools())}:{semesters,projects,tools:activeTools(),diverse:DIVERSE_MODULES}),onNavigate:go});
 function parseCourseRoute(path){const m=path.match(/^\/(?:courses|study)\/(\d+)\/([^/]+)(?:\/section\/(\d+))?$/i);return m?{semester:Number(m[1]),code:decodeURIComponent(m[2]),sectionIndex:m[3]===undefined?null:Number(m[3])}:null}
 function parseViewerRoute(path){const m=path.match(/^\/viewer\/(\d+)\/([^/]+)\/(\d+)$/i);return m?{semester:Number(m[1]),code:decodeURIComponent(m[2]),resourceIndex:Number(m[3])}:null}
 function getSemester(id){return semesters.find(s=>Number(s.id)===Number(id))}
@@ -464,6 +474,7 @@ function originalNTNUCourseURL(semester,code){
 function engineeringModeRoute(mode){return `/engineering/${String(mode).toLowerCase()}`}
 
 function top(active){
+  if(proff)return renderProffShell(active);
   return renderTopShell(active,{coursesLabel:navLabels.courses,account:getGoogleSessionSnapshot(),folkAccount:getFolkAccountSnapshot(),courseUpdates:courseNotices.total});
 }
 
@@ -480,9 +491,9 @@ function bindNav(){
 
 function portfolioPage(){
   document.documentElement.dataset.lens="portfolio";
-  app.innerHTML=top("portfolio")+
-    '<main><section class="hero"><div><h1>Engineering for real-world challenges</h1><p>Marine technology, CAD, analysis, practical fabrication and repair projects — presented without the course archive clutter.</p><div class="hero-actions"><button class="btn primary" data-go="/engineering">Explore engineering</button><button class="btn dark" data-go="/courses">Open Courses</button></div></div><div class="vessel-card">'+vessel+'<div class="waterline"></div></div></section>'+
-    '<section class="section"><div class="section-head"><div><h2>Selected projects</h2><p class="muted">Design, analysis, software and hands-on engineering work. Ongoing projects come first and are marked.</p></div></div><div class="project-list">'+[...projects.filter(item=>item.current===true),...projects.filter(item=>item.current!==true)].map(renderProjectCard).join("")+'</div></section></main><div class="preview-badge">v2 preview · separate repo</div>';
+  app.innerHTML=top("portfolio")+(proff?"<main>"+proffHeroHTML():
+    '<main><section class="hero"><div><h1>Engineering for real-world challenges</h1><p>Marine technology, CAD, analysis, practical fabrication and repair projects — presented without the course archive clutter.</p><div class="hero-actions"><button class="btn primary" data-go="/engineering">Explore engineering</button><button class="btn dark" data-go="/courses">Open Courses</button></div></div><div class="vessel-card">'+vessel+'<div class="waterline"></div></div></section>')+
+    '<section class="section">'+(proff?"":'<div class="section-head"><div><h2>Selected projects</h2><p class="muted">Design, analysis, software and hands-on engineering work. Ongoing projects come first and are marked.</p></div></div>')+'<div class="project-list">'+[...projects.filter(item=>item.current===true),...projects.filter(item=>item.current!==true)].map(renderProjectCard).join("")+'</div></section></main>';
   bindNav();
   // Project cards are real links, supporting keyboard, new tab and deep links.
 }
@@ -766,7 +777,7 @@ function coursePage(semesterId,code,focusSectionIndex=null){
 }
 function toolsPage(){
   document.documentElement.dataset.lens="study";
-  app.innerHTML=top("courses")+toolsIndexHTML();
+  app.innerHTML=top("courses")+(proff?proffToolsHTML():toolsIndexHTML());
   bindNav();
   app.querySelectorAll("[data-tool-route]").forEach(button=>button.onclick=()=>go(button.dataset.toolRoute));
   app.querySelectorAll("[data-tool-legacy]").forEach(button=>button.onclick=()=>{
@@ -2638,6 +2649,7 @@ async function viewerPage(info){const course=getCourse(info.semester,info.code),
 
 let renderedHash="";
 async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSceneCleanup=null;renderedHash=location.hash;const currentPath=route();if(currentPath!=="/tools/python"){pythonToolCleanup?.();pythonToolCleanup=null;}if(currentPath!=="/tools/vault"){vaultToolCleanup?.();vaultToolCleanup=null;}app.__courseObserver?.disconnect();app.__courseObserver=null;const path=route();
+  if(proff&&!proffAllows(path)&&!isStartRoute(path)){history.replaceState(null,"","#/portfolio");return render()}
   // Invalidate pending async engineering model loads when navigating to a
   // different route. Otherwise a slow WebGL/model promise may overwrite CAD,
   // KISSsoft, Tools or a document viewer after its page has already mounted.
@@ -2663,7 +2675,7 @@ async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSce
     }
     if(route()!==path)return;
   }
-  if(["/about","/cv","/contact"].includes(path)){document.documentElement.dataset.lens="portfolio";const page=path.slice(1);app.innerHTML=top(page)+'<main class="section"><p>Loading profile…</p></main>';bindNav();loadCV().then(cv=>{if(route()!==path)return;app.innerHTML=top(page)+portfolioInfoPageHTML(page,cv);bindNav();}).catch(error=>{if(route()!==path)return;app.innerHTML=top(page)+`<main class="section"><h1>Profile unavailable</h1><p>${String(error.message||error).replace(/[&<>"]/g,"")}</p></main>`;bindNav();});return;}if(path.startsWith("/projects/"))return projectPage(decodeURIComponent(path.split("/")[2]||""));if(viewer)return viewerPage(viewer);const course=parseCourseRoute(path);if(course)return coursePage(course.semester,course.code,course.sectionIndex);const sem=path.match(/^\/(?:courses|study)\/(\d+)$/i);if(sem)return coursesPage(Number(sem[1]));if(path==="/admin/courses")return courseAdminPage();if(path==="/courses"||path==="/study")return coursesPage();if(path==="/spill")return gamesPage();if(path==="/diverse")return diversePage();if(path==="/diverse/bilder")return photoFeedPage();if(path==="/diverse/diving"||path==="/diverse/dive-map")return diveMapPage();if(path==="/diverse/sandalen")return sandalenPage();if(path==="/diverse/matpris")return matprisPage();if(path==="/diverse/brewing")return brewingPage();if(path==="/diverse/medisin")return medisinPage();if(path==="/diverse/laos")return studyCatalogPage("laos");if(path==="/diverse/andrekok")return studyCatalogPage("kok");if(path==="/engineering/gerber"||path==="/engineering/gerber/dykkecomputer"){
+  if(["/about","/cv","/contact"].includes(path)){document.documentElement.dataset.lens="portfolio";const page=path.slice(1);app.innerHTML=top(page)+'<main class="section"><p>Loading profile…</p></main>';bindNav();loadCV().then(cv=>{if(route()!==path)return;app.innerHTML=top(page)+portfolioInfoPageHTML(page,proff?proffCV(cv):cv);bindNav();}).catch(error=>{if(route()!==path)return;app.innerHTML=top(page)+`<main class="section"><h1>Profile unavailable</h1><p>${String(error.message||error).replace(/[&<>"]/g,"")}</p></main>`;bindNav();});return;}if(path.startsWith("/projects/"))return projectPage(decodeURIComponent(path.split("/")[2]||""));if(viewer)return viewerPage(viewer);const course=parseCourseRoute(path);if(course)return coursePage(course.semester,course.code,course.sectionIndex);const sem=path.match(/^\/(?:courses|study)\/(\d+)$/i);if(sem)return coursesPage(Number(sem[1]));if(path==="/admin/courses")return courseAdminPage();if(path==="/courses"||path==="/study")return coursesPage();if(path==="/spill")return gamesPage();if(path==="/diverse")return diversePage();if(path==="/diverse/bilder")return photoFeedPage();if(path==="/diverse/diving"||path==="/diverse/dive-map")return diveMapPage();if(path==="/diverse/sandalen")return sandalenPage();if(path==="/diverse/matpris")return matprisPage();if(path==="/diverse/brewing")return brewingPage();if(path==="/diverse/medisin")return medisinPage();if(path==="/diverse/laos")return studyCatalogPage("laos");if(path==="/diverse/andrekok")return studyCatalogPage("kok");if(path==="/engineering/gerber"||path==="/engineering/gerber/dykkecomputer"){
   document.documentElement.dataset.lens="workspace";
   gerberCleanup?.();
   app.innerHTML=top("engineering")+gerberPageHTML();

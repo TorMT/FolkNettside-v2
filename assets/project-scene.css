@@ -77,3 +77,13 @@
   .ps-panel[data-ps-panel="logg"],.ps-panel[data-ps-panel="filer"]{max-height:none;overflow:visible;padding-right:0}
 }
 @media(forced-colors:active){.ps-tabs button[aria-selected="true"]{border-color:Highlight}}
+
+/* /proff (src/shell/proff.js) */
+.proff-hero h1,.proff-tools h1{margin:0 0 10px;font-size:clamp(32px,5vw,56px);font-weight:600;line-height:1.05;letter-spacing:-.04em;text-wrap:balance}
+.proff-hero{padding-bottom:0}.proff-hero p,.proff-tools>p{max-width:60ch;margin:0;font-size:17px;line-height:1.55}
+.proff-tools ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));column-gap:40px}
+.proff-tools li{border-top:1px solid var(--line)}
+.proff-tools a{display:grid;gap:2px;min-height:64px;align-content:center;padding:10px 0;color:inherit;text-decoration:none}
+.proff-tools a:hover strong{text-decoration:underline;text-underline-offset:4px}
+.proff-tools strong{font-size:18px}
+@media(max-width:760px){.proff-topbar .brand{max-width:none}}

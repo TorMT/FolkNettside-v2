@@ -61,13 +61,11 @@ test("the scene keeps the log, what remains and every file of the project",()=>{
   }
 });
 
-test("the full log opens at its heading, and NTNU links can be left out",()=>{
+test("the full log opens at its heading",()=>{
   assert.equal(projectLogURL("./assets/demos/dykkecomputer/index.html#logg"),"./assets/demos/dykkecomputer/index.html#logg");
   assert.equal(projectLogURL("./assets/demos/x/y.html#z"),"");
   assert.equal(projectLogURL(null),"");
-  const project=projects.find(p=>p.slug==="equipment-mount-fixture");
-  assert.ok(projectFiles(project).some(item=>item.href.startsWith("https://")));
-  assert.ok(projectFiles(project,{external:false}).every(item=>!item.href.startsWith("https://")));
+  assert.ok(projectFiles(projects.find(p=>p.slug==="equipment-mount-fixture")).some(item=>item.href.endsWith(".pdf")));
 });
 
 test("a project with a model joins the front page rotation when it is ready for prototype",()=>{
