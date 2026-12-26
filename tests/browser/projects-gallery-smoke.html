@@ -52,7 +52,7 @@ try{
  // Do not depend on NTNU network timing: either reproduce or inspect an
  // already-fired image failure.
  if(galleryImage)galleryImage.dispatchEvent(new Event("error"));
- check(!gallery.querySelector('a[href$="dive-computer-mount.webp"]'),
+ check(!gallery.querySelector('a[href$="feste-for.webp"]'),
    "Unreachable original screenshot must not remain a dead gallery link");
  const galleryFallback=gallery.querySelector("[data-project-image-fallback]");
  check(galleryFallback&&!galleryFallback.hidden&&galleryFallback.textContent.includes("kunne ikke lastes"),
