@@ -945,7 +945,19 @@ async function periodicToolPage(){
       periodicToolPage();
     };
 
-    app.querySelector("#periodic-search")?.addEventListener("change",rerender);
+    // Filter while typing. The redraw replaces the field, so the cursor is put back.
+    const searchField=app.querySelector("#periodic-search");
+    let searchTimer=0;
+    searchField?.addEventListener("input",()=>{
+      clearTimeout(searchTimer);
+      searchTimer=setTimeout(()=>{
+        if(!searchField.isConnected)return;
+        const caret=searchField.selectionStart;
+        rerender();
+        requestAnimationFrame(()=>app.querySelector("#periodic-search")?.setSelectionRange(caret,caret));
+      },250);
+    });
+    searchField?.addEventListener("change",rerender);
     app.querySelector("#periodic-property")?.addEventListener("change",rerender);
     app.querySelector("#periodic-category")?.addEventListener("change",rerender);
     app.querySelector("#periodic-material")?.addEventListener("change",rerender);
