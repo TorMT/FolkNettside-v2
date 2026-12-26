@@ -80,7 +80,7 @@
 .dg .ps-glow{opacity:.3;background:radial-gradient(closest-side,#58c4e6,transparent)}
 .dg-bubbles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .dg .ps-callouts span{pointer-events:auto;cursor:pointer}
-.dg .ps-features button{min-height:46px;padding:6px 0;font-size:17px}
+.dg .ps-features li>button{min-height:46px;padding:6px 0;font-size:17px}
 .dg .ps-others button{display:flex;align-items:center;min-height:50px;padding:0;border:0;border-radius:0;background:none;color:#d5e8f0;font-weight:600;white-space:nowrap}
 .dg .ps-others button[aria-current]{color:var(--ps-accent);box-shadow:inset 0 -2px var(--ps-accent)}
 @media(max-width:760px){
@@ -90,3 +90,7 @@
 }
 @media(max-width:760px){.dg .ps-others{align-self:stretch;min-width:0}}
 .dg h1{font-size:clamp(32px,3.2vw,46px);overflow-wrap:normal}
+.dg .dg-closer{display:block;min-height:44px;padding:0;border:0;background:none;color:var(--ps-accent);font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:4px}
+.dg .ps-apart{margin-top:10px}
+@media(min-width:761px){.dg .ps-features{max-height:max(300px,calc(100vh - 520px));overflow-y:auto;padding-right:12px;scrollbar-width:thin;scrollbar-color:rgb(255 255 255/.4) transparent}}
+#dg-title:focus{outline:none}

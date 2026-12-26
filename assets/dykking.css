@@ -34,7 +34,7 @@
 /* The front page: the 3D diver stays in view behind the text while the water gets deeper. */
 .dy-hub{position:relative;background:linear-gradient(#137595,#0f6382 9%,#0c4a66 40%,#08324a 70%,#041624);color:#fff}
 .dy-hub .dy-top,.dy-hub .dy-water{position:relative;z-index:1;pointer-events:none}
-.dy-hub button,.dy-hub a{pointer-events:auto}
+.dy-hub button,.dy-hub a,.dy-hub .dy-text,.dy-hub .dy-part ul{pointer-events:auto}
 .dy-hub .dy-water{background:none}.dy-hub .dy-water::before{display:none}
 .dy-hub .dy-top{display:grid;align-content:center;min-height:min(74vh,640px)}
 .dy-hub .dy-top p{max-width:23em}
@@ -48,6 +48,7 @@
 .dy-scene canvas,.dy-scene img{position:sticky;top:58px;display:block;width:100%;height:calc(100vh - 58px)}
 .dy-scene canvas+canvas{margin-top:calc(58px - 100vh)}
 .dy-scene img{box-sizing:border-box;padding-left:38%;object-fit:contain;margin-bottom:calc(58px - 100vh);transition:opacity .5s}
+.dy-scene.is-live canvas[data-dy-diver]{pointer-events:auto;cursor:grab;touch-action:pan-y}
 .dy-scene canvas{opacity:0;transition:opacity .5s}.dy-scene.is-live canvas{opacity:1}.dy-scene.is-live img{opacity:0}
 .dy-hub .dy-part{grid-template-columns:minmax(0,min(100%,max(300px,31vw)));gap:18px;min-height:min(84vh,700px)}
 .dy-hub .dy-plan{margin:0;color:#d5e8f0;font-size:15px}

@@ -15,6 +15,7 @@ const pause=()=>new Promise(resolve=>setTimeout(resolve));
 
 // alwaysLabels: callouts also while the model is whole. keepParts: a lit part does not turn the others into an x-ray.
 // follow: how far a lit part moves to the middle, 0 to 1. narrowFit: the share of the height a model may fill on phones.
+// labelRows: callouts stand in a row over and under a long model instead of at its sides.
 // sway: the model rocks this many radians to each side instead of turning all the way round.
 /** Reads the GLB into one mesh per part, centred and scaled to a longest side of 2. */
 async function loadParts(scene){
@@ -72,7 +73,7 @@ async function loadParts(scene){
   return parts;
 }
 
-export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>({x:0,y:0}),textEdge=()=>0,alwaysLabels=false,keepParts=false,sway=0,follow=.85,narrowFit=.42}={}){
+export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>({x:0,y:0}),textEdge=()=>0,alwaysLabels=false,keepParts=false,sway=0,follow=.85,narrowFit=.42,labelRows=false}={}){
   // Fails here, before any download, when the browser has no WebGL.
   const renderer=new WebGLRenderer({canvas,antialias:true,alpha:true});
   let parts;
@@ -165,20 +166,38 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     }
     model.updateMatrixWorld(true);
   }
+  function placeRows(shown){
+    const edge=Math.max(8,textEdge()),ys=shown.map(item=>item.y),middle=shown.length>1?ys.slice().sort((a,b)=>a-b)[shown.length>>1]:ys[0]+1,gap=width>760?54:34;
+    for(const over of [true,false]){
+      const row=shown.filter(item=>(item.y<middle)===over).sort((a,b)=>a.x-b.x);
+      if(!row.length)continue;
+      const reach=Math.min(...ys),low=Math.max(...ys),line=over?Math.max(24,reach-gap*1.5):Math.min(height-24,low+gap*1.5);
+      let from=edge;
+      for(const item of row){item.left=Math.max(from,item.x-item.w/2);from=item.left+item.w+8}
+      let to=width-8;
+      for(const item of row.slice().reverse()){item.left=Math.min(item.left,to-item.w);to=item.left-8}
+      for(const item of row){
+        const x=item.left+item.w/2,end=line+(over?14:-14);
+        item.element.style.transform=`translate(${item.left.toFixed(1)}px,${(line-13).toFixed(1)}px)`;
+        item.line.setAttribute("points",`${x.toFixed(1)},${end} ${x.toFixed(1)},${end+(over?10:-10)} ${item.x},${item.y}`);
+      }
+    }
+  }
   /** Callouts stand in a column on each side of the model, sorted so the lines do not cross. */
   function placeCallouts(){
     const shown=[];
     callouts.forEach(({element,line},i)=>{
       const label=labels[i];
-      let on=label&&age>=1&&(alwaysLabels||apart>.12)&&(focused<0||focused===label.index)&&(width>760||focused>=0||(alwaysLabels?shown.length<5:i<5));
+      let on=label&&age>=1&&(alwaysLabels||apart>.12)&&(focused<0||focused===label.index)&&(width>760||focused>=0||(alwaysLabels?shown.length<(labelRows?6:5):i<5));
       // A part on the far side of a whole model is hidden by it, and so is its label.
-      if(on&&alwaysLabels&&focused<0&&apart<.12)on=spotOf(meshes[label.index]).z>-.06*model.scale.x;
+      if(on&&alwaysLabels&&focused<0&&apart<.12)on=spotOf(meshes[label.index]).z>(labelRows?-.3:-.06)*model.scale.x;
       element.style.opacity=line.style.opacity=on?1:0;
       if(!on)return;
       const mesh=meshes[label.index],[x,y]=project(spotOf(mesh));
       shown.push({i,x,y,w:element.offsetWidth,element,line});
     });
     if(!shown.length)return;
+    if(labelRows){placeRows(shown);return}
     const [middle]=project(model.position),reach=width>760?Math.min(width*.36,model.scale.x*height/(2*HALF)*1.12):width*.5-8,gap=width>760?42:32,edge=Math.max(8,textEdge());
     for(const left of [true,false]){
       const column=shown.filter(item=>(item.x<middle)===left).sort((a,b)=>a.y-b.y);

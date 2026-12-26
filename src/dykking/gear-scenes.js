@@ -1,10 +1,27 @@
 // The 3D scenes on the equipment page: which model, what each part does, and how to show it.
 // part: the start of a mesh name in the GLB. The model turns the part towards the reader; still keeps the angle of the view.
 // keep: the other parts stay as they are when one is lit; without it they turn into an x-ray.
+// go: another scene that shows the part closer. jump: a drawing further down the page.
 // swell: how full the wing gets. bubbles: the part the gas leaves from. try: the drawing further down the page.
 const view=(yaw,scale=.95,extra={})=>({pitch:.12,yaw,scale,mobileScale:.95,light:.95,...extra});
 
 export const GEAR_SCENES=[
+  {id:"dykker",name:"Hele dykkeren",title:"Hele dykkeren",model:"dykking-dykker",view:view(.9,1,{pitch:.3,mobileScale:.94}),keep:true,rows:true,follow:.3,fit:.62,to:"valve",toText:"Finn ventilen som ligger høyest",
+    lead:"Dra i dykkeren for å snu ham rundt. Trykk på en del for å se hva den gjør.",
+    parts:[
+      {part:"Maske",name:"Masken",go:"maske",text:"Gir luft foran øynene, så du ser skarpt. Nesa er med, så du kan blåse vann ut og trykkutjevne."},
+      {part:"Pusteventil",name:"Pusteventilen",go:"pusteventil",text:"Gir deg luft med samme trykk som vannet rundt deg, når du puster inn."},
+      {part:"Førstetrinn",name:"Førstetrinnet",go:"pusteventil",text:"Sitter på flaskekranen og senker trykket før gassen går ut i slangene."},
+      {part:"Flaske",name:"Flasken",go:"dobbeltsett",text:"Gassen du puster. Flasken sitter midt på ryggen, og høyden påvirker hvordan du ligger i vannet."},
+      {part:"Vinge",name:"Vingen",go:"vest",text:"Den oppblåsbare delen av vesten. Luft inn gir oppdrift, luft ut gjør deg tyngre."},
+      {part:"Inflator",name:"Inflatoren",go:"vest",text:"Fyller og tømmer vingen. Henger på venstre side av brystet."},
+      {part:"Drakt",name:"Tørrdrakten",jump:"suit",jumpText:"Prøv ventilene på drakten",text:"Holder deg tørr. Gassen inni varmer og hindrer at drakten klemmer, men må ut igjen på vei opp."},
+      {part:"Innventil",name:"Innventilen",jump:"suit",jumpText:"Prøv ventilene på drakten",text:"På brystet. Slipper gass inn i drakten når du går dypere."},
+      {part:"Utventil",name:"Utventilen",jump:"suit",jumpText:"Prøv ventilene på drakten",text:"På venstre overarm. Løft armen så ventilen ligger høyest, og gassen går ut."},
+      {part:"Computer",name:"Computeren",go:"instrumenter",text:"På armen, der du kan se den mens du ligger flatt. Viser dybde, tid og hvor lenge du kan bli."},
+      {part:"Lykt",name:"Lykta",go:"instrumenter",text:"Gir fargene tilbake nede i dypet, og brukes til signaler til makkeren."},
+      {part:"Finner",name:"Finnene",go:"maske",text:"Bøyde knær holder finnene over kroppen, så du ikke virvler opp bunnen."}
+    ]},
   {id:"vest",name:"Vest",title:"Vesten",model:"dykking-vest",view:view(.5,.86,{pitch:.2}),keep:true,to:"valve",toText:"Finn ventilen som ligger høyest",
     lead:"Vesten bærer flasken og holder deg flytende eller nøytral. Trykk på en del og se hva som skjer.",
     parts:[

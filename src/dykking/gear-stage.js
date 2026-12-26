@@ -8,6 +8,8 @@ const ACCENT="#ffb35c",GROUND="#06202c";
 const modelOf=scene=>`./assets/models/${scene.model}.glb`;
 const posterOf=scene=>`./assets/scenes/${scene.model}.webp`;
 
+const closer=item=>item.go?` <button type="button" class="dg-closer" data-dg-gear="${esc(item.go)}">Se nærmere i 3D</button>`:
+  item.jump?` <button type="button" class="dg-closer" data-dy-jump="${esc(item.jump)}">${esc(item.jumpText)}</button>`:"";
 function innerHTML(scene){
   return `<div class="ps-stage" data-dg-stage>
       <span class="ps-glow" aria-hidden="true"></span>
@@ -20,7 +22,8 @@ function innerHTML(scene){
     <div class="ps-head"><a class="ps-back" href="#/dykking">Dykking</a><p class="ps-badge">Utstyret</p>
       <h1 id="dg-title" tabindex="-1">${esc(scene.title)}</h1><p class="ps-lead">${esc(scene.lead)}</p></div>
     <div class="ps-body">
-      <ul class="ps-features">${scene.parts.map((item,i)=>`<li><button type="button" data-dg-part="${i}" aria-expanded="false" aria-controls="dg-part-${i}">${esc(item.name)}</button><p id="dg-part-${i}" hidden>${esc(item.text)}</p></li>`).join("")}</ul>
+      <ul class="ps-features">${scene.parts.map((item,i)=>`<li><button type="button" data-dg-part="${i}" aria-expanded="false" aria-controls="dg-part-${i}">${esc(item.name)}</button><p id="dg-part-${i}" hidden>${esc(item.text)}${closer(item)}</p></li>`).join("")}</ul>
+      <label class="ps-apart" data-dg-3d hidden><span>Snu rundt <output data-dg-spin-value>0°</output></span><input type="range" min="-180" max="180" step="5" value="0" data-dg-spin></label>
       <label class="ps-apart" data-dg-3d hidden><span>Ta fra hverandre <output data-dg-apart-value>0 %</output></span><input type="range" min="0" max="100" value="0" data-dg-apart></label>
       <button type="button" class="ps-button" data-dy-jump="${esc(scene.to)}">${esc(scene.toText)}</button>
     </div>
@@ -67,12 +70,12 @@ export function mountGearStage(root,{onJump=()=>{}}={}){
       if(mine!==run)return;
       const body=section.querySelector(".ps-body");
       const created=await createProjectScene(one("canvas"),{model:modelOf(scene),details:"",accent:ACCENT,up:"y",hide:[],view:scene.view,
-        labels:scene.parts.map(item=>({part:item.part,label:item.name}))},{reduced,alwaysLabels:true,keepParts:Boolean(scene.keep),sway:.45,
+        labels:scene.parts.map(item=>({part:item.part,label:item.name}))},{reduced,alwaysLabels:true,keepParts:Boolean(scene.keep),sway:.45,follow:scene.follow??(scene.still?.35:.85),narrowFit:scene.fit||.42,labelRows:Boolean(scene.rows),
         offset:narrow=>narrow?{x:0,y:0}:{x:.18,y:.02},
         textEdge:()=>matchMedia("(max-width: 760px)").matches?0:body.getBoundingClientRect().right-section.getBoundingClientRect().left+16});
       if(mine!==run){created.dispose();return}
       engine=created;section.classList.add("has-3d");status.textContent="";
-      one("3d").hidden=false;
+      for(const item of section.querySelectorAll("[data-dg-3d]"))item.hidden=false;
       const holder=one("callouts");
       holder.innerHTML=`<svg>${engine.labels.map(()=>"<polyline></polyline>").join("")}</svg>${engine.labels.map(label=>`<span>${esc(label)}</span>`).join("")}`;
       const lines=[...holder.querySelectorAll("polyline")];
@@ -87,27 +90,34 @@ export function mountGearStage(root,{onJump=()=>{}}={}){
     }
   }
   function stop(){run++;stopBubbles?.();stopBubbles=null;engine?.dispose();engine=null;from=""}
-  function show(id,focus){
+  function show(id,focus,top){
     stop();scene=gearScene(id);picked=-1;
     section.classList.remove("has-3d","no-3d");
     const scrolled=section.querySelector(".ps-others ul").scrollLeft;
     section.innerHTML=innerHTML(scene);
     section.querySelector(".ps-others ul").scrollLeft=scrolled;
     if(focus)section.querySelector(`[data-dg-gear="${scene.id}"]`).focus({preventScroll:true});
+    if(top){section.querySelector("#dg-title").focus({preventScroll:true});section.scrollIntoView({block:"start",behavior:reduced?"auto":"smooth"})}
     load();
   }
   const click=event=>{
     const button=event.target.closest?.("button");
     if(!button)return pickLabel(event);
     if(button.dataset.dgPart)pick(Number(button.dataset.dgPart));
-    else if(button.dataset.dgGear)show(button.dataset.dgGear,true);
+    else if(button.dataset.dgGear)show(button.dataset.dgGear,true,button.matches(".dg-closer"));
     else if(button.dataset.dyJump)onJump(button.dataset.dyJump);
   };
   function pickLabel(event){
     const label=event.target.closest?.(".ps-callouts span");
     if(label)pick(scene.parts.findIndex(item=>item.name===label.textContent));
   }
-  const input=event=>{if(event.target.matches("[data-dg-apart]"))apart(Number(event.target.value)/100)};
+  const input=event=>{
+    if(event.target.matches("[data-dg-spin]")){
+      const degrees=Number(event.target.value);
+      one("spin-value").textContent=`${degrees}°`;engine?.turnTo(scene.view.yaw+degrees*Math.PI/180);
+    }
+    if(event.target.matches("[data-dg-apart]"))apart(Number(event.target.value)/100);
+  };
   const down=event=>{
     const stage=event.target.closest?.("[data-dg-stage]");
     if(event.button||!engine||!stage||event.target.closest("span"))return;

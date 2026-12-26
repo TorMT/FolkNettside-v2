@@ -62,6 +62,10 @@ test("every 3D scene has its model, its picture and its parts, and leads to a dr
     assert.ok(existsSync(new URL(`../assets/scenes/${scene.model}.webp`,import.meta.url)),scene.model);
     assert.match(html,new RegExp(`data-dg-gear="${scene.id}"`));
     assert.match(html,new RegExp(`id="dy-utstyr-${scene.to}"`),scene.to);
+    for(const part of scene.parts){
+      if(part.go)assert.ok(GEAR_SCENES.some(item=>item.id===part.go),part.go);
+      if(part.jump)assert.match(html,new RegExp(`id="dy-utstyr-${part.jump}"`));
+    }
     for(const part of scene.parts)for(const name of [part.part,part.bubbles].filter(Boolean))
       assert.ok(names.some(item=>item.startsWith(name)),`${scene.id}: ${name}`);
   }
