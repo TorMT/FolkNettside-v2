@@ -1,7 +1,7 @@
-import {plainError} from "../platform/plain-error.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
-import {mountBrewingIngredients} from "./brewing/inventory.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
-import {brewingEndpoint,loadBrewingServiceConfig} from "./brewing/backend-config.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
-import {folkBrewingFetch,LEGACY_READ_BASE,NTNU_READ_BASE} from "./brewing/legacy-read-client.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {plainError} from "../platform/plain-error.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
+import {mountBrewingIngredients} from "./brewing/inventory.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
+import {brewingEndpoint,loadBrewingServiceConfig} from "./brewing/backend-config.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
+import {folkBrewingFetch,LEGACY_READ_BASE,NTNU_READ_BASE} from "./brewing/legacy-read-client.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
 const LEGACY_BREWING_URL="https://tormt.folk.ntnu.no/diverse/Brygging/";
 const MODULES=[
   "./src/diverse/brewing/legacy/hydrometer-filter.js",
@@ -165,7 +165,12 @@ export function brewingPageHTML({account={}}={}){
   </main>`;
 }
 
-function loadScript(src){
+// The deploy stamps this module with ?v=<build>. The plain scripts get the same stamp, so a
+// visitor never runs last week's analysis under today's page.
+export const versioned=(src,own=import.meta.url)=>src+new URL(own).search;
+
+function loadScript(file){
+  const src=versioned(file);
   return new Promise((resolve,reject)=>{
     const script=document.createElement("script");
     script.src=src;

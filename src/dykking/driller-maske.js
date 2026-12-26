@@ -1,7 +1,7 @@
 // Clearing a half full mask. The body shows the posture; a round window shows the face, where the water
 // stays level while the head tips, and leaves under the lower edge.
-import {rig,breathe,breath,inset,line,circle,n1} from "./driller-core.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
-import {anchors} from "./teknikk-dykker.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {rig,breathe,breath,inset,line,circle,n1} from "./driller-core.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
+import {anchors} from "./teknikk-dykker.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
 
 // Where the fingers meet the top of the mask, in the diver's own frame, for a head lifted `head` degrees.
 const topOfMask=head=>{const [x,y]=anchors({head}).mask,t=-head*Math.PI/180;return [x+9*Math.cos(t)+2*Math.sin(t),y+9*Math.sin(t)-2*Math.cos(t)]};

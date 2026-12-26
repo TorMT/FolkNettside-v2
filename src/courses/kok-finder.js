@@ -1,5 +1,5 @@
 // "Finn kok i emnet" on the Studier page: own courses first, then folk pages that mention the course.
-import {folkUsername,mergeKokSources,safeCatalogUrl,studyLabel,validateDiverseCatalog} from "../diverse/study-catalog-core.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {folkUsername,mergeKokSources,safeCatalogUrl,studyLabel,validateDiverseCatalog} from "../diverse/study-catalog-core.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
 
 const SOURCES=["kok-sites","kok-perrur","kok-ntnu"];
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));

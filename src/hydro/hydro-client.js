@@ -1,4 +1,4 @@
-import {executeHydroRequest} from "./hydro-service.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {executeHydroRequest} from "./hydro-service.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
 
 let worker=null;
 let requestId=0;
@@ -11,7 +11,7 @@ const pending=new Map();
 
 function ensureWorker(){
   if(worker||typeof Worker==="undefined")return worker;
-  worker=new Worker(new URL("./hydro-worker.js?v=fe880fc9931b46c7c047d6471d94838b381189c7",import.meta.url),{type:"module"});
+  worker=new Worker(new URL("./hydro-worker.js?v=86f8c52779f99236819a5fc60aa09a44211a233b",import.meta.url),{type:"module"});
   worker.onmessage=event=>{
     const {id,ok,result,error}=event.data||{};
     const entry=pending.get(id);

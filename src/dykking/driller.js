@@ -1,11 +1,11 @@
 // Animated drills for the training sessions: mountDrills(root) fills every [data-dy-drill] with a scene,
 // a row of steps and controls. The drills themselves are pure and live in the other driller files.
-import {animate,reducedMotion,esc} from "./dive-part.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
-import {compile,stateAt,moveSeconds,ease,water,bed,n1} from "./driller-core.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
-import {gass} from "./driller-gass.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
-import {smb} from "./driller-smb.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
-import {maske} from "./driller-maske.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
-import {pust,linje,stjerne,trim,flutter,frosk,ventil} from "./driller-andre.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {animate,reducedMotion,esc} from "./dive-part.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
+import {compile,stateAt,moveSeconds,ease,water,bed,n1} from "./driller-core.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
+import {gass} from "./driller-gass.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
+import {smb} from "./driller-smb.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
+import {maske} from "./driller-maske.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
+import {pust,linje,stjerne,trim,flutter,frosk,ventil} from "./driller-andre.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
 
 export const DRILLS=[pust,linje,smb,stjerne,trim,flutter,frosk,ventil,maske,gass].map(drill=>({...drill,
   variants:(drill.variants||[{id:"riktig",name:"Riktig",base:drill.base,steps:drill.steps}])

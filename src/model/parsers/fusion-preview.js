@@ -1,6 +1,6 @@
-import {getJSZip} from "../../vendor/jszip.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
-import {toArrayBuffer} from "../binary-input.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
-import {isArchiveJunk} from "./archive-paths.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {getJSZip} from "../../vendor/jszip.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
+import {toArrayBuffer} from "../binary-input.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
+import {isArchiveJunk} from "./archive-paths.js?v=86f8c52779f99236819a5fc60aa09a44211a233b";
 
 /** Native Fusion archives are packages, not triangulated CAD meshes.
  * This inspector reads ZIP entry names and original embedded preview images.
