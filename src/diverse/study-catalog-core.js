@@ -59,7 +59,7 @@ export function folkUsername(url){
 /**
  * Join the owner's original list, perrur's synced list and the owner's wider
  * register. perrur only lists chemistry pages, so his rows are MTKJ unless the
- * register says otherwise. His rating, class and text win for pages he lists;
+ * register says otherwise. His rating and class win for pages he lists;
  * everything else in the owner's list is kept.
  */
 export function mergeKokSources(base,perrur=null,register=null){
@@ -74,8 +74,7 @@ export function mergeKokSources(base,perrur=null,register=null){
     for(const item of synced){
       const key=folkUsername(item.url),own=byKey.get(key);
       byKey.set(key,own?{...own,rating:item.rating,ratingScale:10,status:item.status,source:item.source,
-        cohort:item.cohort||own.cohort,specialization:item.specialization||own.specialization,
-        description:item.description||own.description}:item);
+        cohort:item.cohort||own.cohort,specialization:item.specialization||own.specialization}:item);
     }
   }
   if(register?.schemaVersion===1&&Array.isArray(register.items)){

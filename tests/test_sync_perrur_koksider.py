@@ -21,7 +21,7 @@ class SyncTest(unittest.TestCase):
         items = {i["username"]: i for i in sync.build(ACTIVE, CLOSED)}
         self.assertEqual(sorted(items), ["erlesorl", "haakoul", "olaask"])
         self.assertEqual(items["olaask"]["rating"], 0)
-        self.assertIn('med "sitat", rating: 3', items["olaask"]["description"])
+        self.assertTrue(all("description" not in item for item in items.values()))
         self.assertEqual(items["erlesorl"]["status"], "closed")
         self.assertEqual(items["haakoul"]["cohort"], "26")
 

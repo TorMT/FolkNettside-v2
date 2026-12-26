@@ -23,9 +23,8 @@ test("original study/rating/cohort data outrank the secondary directory",()=>{
   assert.ok(!cat.items.some(item=>item.name==="Tormt"));
   assert.deepEqual(filterKokSites(cat.items,{cohort:"22"}).map(x=>x.name),["Vegargje"]);
 });
-test("secondary descriptions keep attribution while catalog entries remain primary",()=>{
-  const withDescription=source.items.filter(x=>x.description);
-  assert.equal(withDescription.length,26);
-  assert.ok(withDescription.every(x=>x.descriptionSource==="https://perrur.folk.ntnu.no/script.js"));
-  assert.match(source.items.find(x=>x.name==="Jakobra").description,/biotek/);
+test("no descriptions written by others are stored",()=>{
+  const synced=JSON.parse(readFileSync(new URL("../data/diverse/kok-perrur.json",import.meta.url),"utf8"));
+  assert.ok(source.items.every(x=>!x.description&&!x.descriptionSource));
+  assert.ok(synced.items.every(x=>!("description" in x)));
 });

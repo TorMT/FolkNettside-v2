@@ -431,3 +431,5 @@ Branch `fix/popups-close`: every menu, dialog and message was checked on phone a
 ## AndreKokSider: synk og register — 2026-12-26
 
 Branch `feat/koksider-synk`: monthly sync of perrur's list, 15 more folk pages in `data/diverse/kok-ntnu.json`, filters for type and closed pages, sorted by rating. See `docs/STUDY_CATALOG_MIGRATION.md`. The register was found by web search and links between pages; NTNU has no public index, so it is not complete.
+
+Branch `feat/koksider-uten-tekst`: perrur's descriptions removed from the data, the page and the monthly sync. His ratings and classes still sync.

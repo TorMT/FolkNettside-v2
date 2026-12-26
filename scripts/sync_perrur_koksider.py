@@ -2,8 +2,8 @@
 """Read perrur's public list of study sites and store it as reviewed-shape JSON.
 
 Only two fixed public files are fetched. The JavaScript is parsed as text and
-never executed. Descriptions, ratings and classes are perrur's own; the V2 page
-credits him. The file is rewritten only when the list itself has changed.
+never executed. Only names, specialization, class and rating are kept; his
+descriptions are left out on purpose. The V2 page credits him. The file is rewritten only when the list itself has changed.
 """
 from __future__ import annotations
 
@@ -89,7 +89,6 @@ def parse_list(source, variable, status):
             "name": title, "username": username, "status": status,
             "specialization": text_field(block, "specialization", False)[:100],
             "cohort": str(year), "rating": rating,
-            "description": text_field(block, "description", False)[:1500],
         })
     return result
 
