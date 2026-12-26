@@ -191,7 +191,7 @@
 
       if (session) {
         if (!(session.isSignedIn && session.isSignedIn())) {
-          throw new Error('Logg inn via Account & connections før Google Drive brukes.');
+          throw new Error('Logg inn under Innstillinger før Google Drive brukes.');
         }
         const token = await session.getAccessToken({ interactive: false });
         setStatus('Google Drive: bruker sidens innlogging', true);

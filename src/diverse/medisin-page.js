@@ -18,87 +18,88 @@ function accountId(){
   return a.status==="signed-in"&&a.profile?.sub?a.profile.sub:"";
 }
 export function medisinPageHTML(){
-  return `<main class="diverse-page medisin-page">
-    <header class="diverse-hero">
-      <div><span class="project-kicker">Diverse / Utility</span><h1>MedisinTimer</h1>
-      <p>Registrer egne timere og dosehistorikk, med valgfri synkronisering via sidens Google-innlogging.</p></div>
-      <div class="legacy-diverse-actions"><button class="btn" data-medisin-back type="button">Til Diverse</button>
-        <a class="btn" href="${LEGACY_URL}" target="_blank" rel="noopener">Gammel versjon ↗</a></div>
-    </header>
-    <div class="medisin-sync-panel" aria-live="polite"><div>
-      <strong>Lagring</strong><p id="medisin-sync-status">Laster lokal historikk …</p>
-      <small>Lokale oppføringer ligger på denne enheten. Drive-backuper krypteres i nettleseren (AES-256-GCM) før opplasting. Passfrasen lagres ikke. Delte Drive-brukere kan se den krypterte filen og metadata, men ikke åpne innholdet uten passfrasen. Gamle ukrypterte Drive-filer slettes ikke automatisk.</small>
-    </div><div class="medisin-buttons">
-      <label>Passfrase for kryptert backup<input type="password" id="medisin-vault-passphrase" minlength="12" maxlength="1024" autocomplete="new-password" placeholder="Minst 12 tegn, oppbevares av deg"></label>
-      <label>Google Drive-mappe-ID (valgfritt, også delt mappe)<input type="text" id="medisin-drive-folder" autocomplete="off" spellcheck="false" placeholder="Tomt = Min disk"></label>
-      <button class="btn" type="button" id="medisin-folder-save">Bruk valgt mappe</button>
-      <button class="btn" type="button" id="medisin-sync">Aktiver kryptert Drive-synk</button>
-      <button class="btn" type="button" id="medisin-cloud-disable" hidden>Slå av sky-synk</button>
-      <button class="btn" type="button" id="medisin-export">Eksporter JSON (ukryptert)</button>
-      <button class="btn" type="button" id="medisin-export-encrypted">Eksporter kryptert sikkerhetskopi</button>
-      <button class="btn" type="button" id="medisin-import">Importer JSON eller kryptert backup</button>
-      <input type="file" accept=".json,application/json" id="medisin-import-file" hidden>
-    </div></div>
-    <section id="medisin-corrupt-recovery" class="medisin-panel" hidden role="alert">
+  return `<main class="section dv diverse-page medisin-page" id="main" tabindex="-1">
+    <p class="crumbs"><a href="#/diverse" data-medisin-back>Diverse</a></p>
+    <h1>MedisinTimer</h1>
+    <p class="muted">Egne timere og dosehistorikk, lagret på denne enheten. Ingen varsler sendes når siden er lukket.</p>
+    <p class="medisin-feedback" id="medisin-feedback" role="status"></p>
+    <section id="medisin-corrupt-recovery" class="medisin-recovery" hidden role="alert">
       <h2>Lokale data kan ikke leses</h2>
-      <p>MedisinTimer har stoppet skriving og synkronisering for denne profilen for å unngå å overskrive den eksisterende historikken. Ingen data er nullstilt automatisk.</p>
-      <p>Last ned den opprinnelige, uleselige JSON-teksten først, og kontroller at kopien er lagret. Deretter kan du velge å starte med en tom lokal profil eller kontakte noen som kan reparere filen. Eksporten er ukryptert og kan inneholde sensitive opplysninger.</p>
-      <div class="medisin-buttons">
-        <button class="btn" id="medisin-recovery-export" type="button">Last ned original lokaltekst (ukryptert)</button>
-        <button class="btn" id="medisin-recovery-reset" type="button" disabled>Start tom lokal profil etter sikkerhetskopi</button>
+      <p>Lagring og synkronisering er stoppet for denne profilen, så historikken ikke blir overskrevet. Ingenting er slettet.</p>
+      <p>Last ned den opprinnelige teksten først, og sjekk at filen er lagret. Deretter kan du starte en tom profil, eller få noen til å reparere filen. Filen er ukryptert og kan inneholde sensitive opplysninger.</p>
+      <div class="dv-row">
+        <button class="btn" id="medisin-recovery-export" type="button">Last ned original tekst (ukryptert)</button>
+        <button class="btn" id="medisin-recovery-reset" type="button" disabled>Start tom profil etter sikkerhetskopi</button>
       </div>
     </section>
     <div class="medisin-layout">
-      <section class="medisin-panel">
+      <section class="medisin-mine">
+        <div class="panel-top"><h2>Mine timere</h2><span id="medisin-count"></span></div>
+        <div id="medisin-timers" class="medisin-timers"><p class="muted">Ingen timere ennå.</p></div>
+      </section>
+      <section class="medisin-new">
         <h2>Ny timer</h2>
         <form id="medisin-add-form" class="medisin-form">
-          <label>Navn<input name="name" type="text" maxlength="160" required placeholder="Navn på timer"></label>
+          <label>Navn<input name="name" type="text" maxlength="160" required></label>
           <div class="medisin-form-grid">
             <label>Intervall (timer)<input name="interval" type="number" min="0.01" max="8760" step="any" value="24" required></label>
             <label>Halveringstid (timer)<input name="halflife" type="number" min="0" max="8760" step="any" value="0"></label>
-            <label>Mengde per registrering<input name="amount" type="number" min="0.000001" step="any" value="1" required></label>
+            <label>Mengde per gang<input name="amount" type="number" min="0.000001" step="any" value="1" required></label>
             <label>Enhet<select name="unit"><option value="mg">mg</option><option value="mcg">mcg</option><option value="g">g</option><option value="IU">IU</option><option value="enheter">enheter</option></select></label>
           </div><button class="btn primary" type="submit">Legg til timer</button>
         </form>
-        <p class="medisin-disclaimer">Tider, mengder og halveringstid legges inn av deg. Nivåkurver er kun en forenklet eksponentialmodell, ikke grunnlag for medisinske beslutninger. Ingen varsler sendes når siden er lukket.</p>
-        <h3>Funksjoner under overføring</h3>
-        <p class="muted">Den eldre komplette peptide-kalkulatoren, FARE-galleriet og gammel delingskode er foreløpig tilgjengelig i <a href="${LEGACY_URL}" target="_blank" rel="noopener">den bevarte appen</a>. Gammel historikk importeres ikke automatisk.</p>
-      </section>
-      <section class="medisin-panel">
-        <div class="medisin-section-top"><h2>Mine timere</h2><span id="medisin-count"></span></div>
-        <div id="medisin-timers" class="medisin-timers"><p class="muted">Ingen timere ennå.</p></div>
+        <p class="dv-note">Du legger selv inn tider, mengder og halveringstid. Nivåkurven er en forenklet modell og ikke grunnlag for medisinske valg.</p>
       </section>
     </div>
-    <section class="medisin-panel medisin-calculator">
-      <h2>Konsentrasjon og enhetsomregning</h2>
-      <p class="muted">Ren masse-/mol-/volumregning, ikke veiledning om preparering eller dosering.</p>
+    <details class="dv-more medisin-storage"><summary>Lagring og sikkerhetskopi</summary>
+      <p id="medisin-sync-status" aria-live="polite">Laster historikk …</p>
+      <p class="dv-note">Oppføringene ligger i denne nettleseren. Drive-kopier krypteres her (AES-256-GCM) før opplasting, og passfrasen lagres ikke. De du deler Drive-mappen med kan se filen og metadata, men ikke innholdet uten passfrasen. Gamle ukrypterte Drive-filer slettes ikke automatisk.</p>
+      <h3>Sikkerhetskopi som fil</h3>
+      <div class="dv-row">
+        <button class="btn" type="button" id="medisin-export-encrypted">Last ned kryptert</button>
+        <button class="btn" type="button" id="medisin-export">Last ned JSON (ukryptert)</button>
+        <button class="btn" type="button" id="medisin-import">Importer fil</button>
+        <input type="file" accept=".json,application/json" id="medisin-import-file" hidden>
+      </div>
+      <h3>Google Drive (valgfritt)</h3>
+      <div class="medisin-form dv-fields">
+        <label>Passfrase for kryptering<input type="password" id="medisin-vault-passphrase" minlength="12" maxlength="1024" autocomplete="new-password" placeholder="Minst 12 tegn"></label>
+        <label>Drive-mappe-ID (kan være delt mappe)<input type="text" id="medisin-drive-folder" autocomplete="off" spellcheck="false" placeholder="Tomt = Min disk"></label>
+      </div>
+      <div class="dv-row">
+        <button class="btn" type="button" id="medisin-folder-save">Bruk valgt mappe</button>
+        <button class="btn" type="button" id="medisin-sync">Aktiver kryptert Drive-synk</button>
+        <button class="btn" type="button" id="medisin-cloud-disable" hidden>Slå av sky-synk</button>
+      </div>
+    </details>
+    <details class="dv-more medisin-calculator"><summary>Konsentrasjon og enhetsomregning</summary>
+      <p class="dv-note">Ren regning med masse, mol og volum. Dette er ikke råd om preparering eller dosering.</p>
       <form id="medisin-calc-form" class="medisin-form">
         <div class="medisin-form-grid">
           <label>Stoffmengde<input name="amount" type="number" step="any" min="0.0000001" value="10" required></label>
           <label>Mengdeenhet<select name="amountUnit"><option value="mg">mg</option><option value="mcg">mcg</option><option value="g">g</option><option value="nmol">nmol</option><option value="umol">µmol</option><option value="mmol">mmol</option><option value="mol">mol</option></select></label>
           <label>Sluttvolum<input name="volume" type="number" step="any" min="0.0000001" value="1" required></label>
           <label>Volumenhet<select name="volumeUnit"><option value="mL">mL</option><option value="uL">µL</option><option value="L">L</option></select></label>
-          <label>Molekylvekt (g/mol), valgfritt<input name="molecularWeight" type="number" min="0.0000001" step="any" placeholder="Kun ved masse ↔ mol"></label>
-          <label>Valgfri mål-mengde<input name="targetAmount" type="number" min="0.0000001" step="any" placeholder="For volumberegning"></label>
+          <label>Molekylvekt (g/mol)<input name="molecularWeight" type="number" min="0.0000001" step="any" placeholder="Ved masse ↔ mol"></label>
+          <label>Mål-mengde (valgfritt)<input name="targetAmount" type="number" min="0.0000001" step="any" placeholder="For volum"></label>
           <label>Enhet for mål-mengde<select name="targetUnit"><option value="mg">mg</option><option value="mcg">mcg</option><option value="g">g</option><option value="nmol">nmol</option><option value="umol">µmol</option><option value="mmol">mmol</option><option value="mol">mol</option></select></label>
         </div><button class="btn primary" type="submit">Regn om</button>
       </form>
       <div id="medisin-calc-result" class="medisin-calc-result" aria-live="polite"></div>
-    </section>
-    <p class="medisin-feedback" id="medisin-feedback" role="status"></p>
+    </details>
+    <p class="dv-note dv-foot">Peptidkalkulatoren, FARE-galleriet og delingskoder finnes foreløpig bare i <a href="${LEGACY_URL}" target="_blank" rel="noopener">Gammel versjon</a> av appen. Historikk derfra hentes ikke automatisk.</p>
   </main>`;
 }
 function curveSVG(points,unit){
   if(points.length<2)return "";
   const levels=points.map(p=>p.level||0),max=Math.max(1e-6,...levels),minT=points[0].time,maxT=points.at(-1).time;
-  const coords=points.map(p=>[12+(p.time-minT)/(maxT-minT||1)*456,102-(p.level||0)/max*87]);
+  const coords=points.map(p=>[1+(p.time-minT)/(maxT-minT||1)*478,105-(p.level||0)/max*98]);
   const poly=coords.map(p=>p.map(n=>n.toFixed(2)).join(",")).join(" ");
-  return `<svg class="medisin-curve" viewBox="0 0 480 126" role="img" aria-label="Forenklet nivåestimat over tid i ${esc(unit)}">
-    <path d="M12 10V102H468" stroke="currentColor" fill="none" opacity=".45"/>
-    <polyline points="${poly}" fill="none" stroke="currentColor" stroke-width="2.5"/>
-    <text x="12" y="120" font-size="12" fill="currentColor">${esc(date(minT))}</text>
-    <text x="468" y="120" text-anchor="end" font-size="12" fill="currentColor">${esc(date(maxT))}</text>
-    <text x="16" y="19" font-size="12" fill="currentColor">Est. ${esc(num(max))} ${esc(unit)}</text></svg>`;
+  return `<figure class="medisin-chart"><figcaption><span>Restnivå, høyest ca. ${esc(num(max))} ${esc(unit)}</span></figcaption>
+    <svg class="medisin-curve" viewBox="0 0 480 106" preserveAspectRatio="none" role="img" aria-label="Forenklet nivåestimat over tid i ${esc(unit)}">
+    <path d="M1 1V105H479" stroke="currentColor" fill="none" opacity=".35" vector-effect="non-scaling-stroke"/>
+    <polyline points="${poly}" fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
+    <figcaption><span>${esc(date(minT))}</span><span>${esc(date(maxT))}</span></figcaption></figure>`;
 }
 function card(backup,timer,now){
   const doses=medisinDoses(backup,timer.id);
@@ -109,9 +110,9 @@ function card(backup,timer,now){
   return `<article class="medisin-timer" data-medisin-timer="${esc(timer.id)}">
     <header class="medisin-timer-head"><div><h3>${esc(timer.name)}</h3><span>${esc(num(timer.amount))} ${esc(timer.unit)} · ${esc(num(timer.durationSeconds/3600))} t intervall</span></div>
     <button type="button" class="btn" data-medisin-delete="${esc(timer.id)}">Fjern</button></header>
-    <div class="medisin-metrics"><div><small>Siste registrering</small><strong>${doses.length?esc(date(doses[0].takenAt)):"Ingen"}</strong></div>
-    <div><small>Neste tidspunkt (egen innstilling)</small><strong class="${due?"medisin-due":""}">${next?esc(date(next)):"Ikke satt"}</strong></div>
-    <div><small>Modellert restnivå</small><strong>${level!==null?esc(num(level))+" "+esc(timer.unit):"Ingen modell"}</strong></div></div>
+    <div class="medisin-metrics"><div class="medisin-next"><small>Neste (etter ditt intervall)</small><strong class="${due?"medisin-due":""}">${next?esc(date(next)):"Ikke satt"}</strong></div>
+    <div><small>Siste registrering</small><strong>${doses.length?esc(date(doses[0].takenAt)):"Ingen"}</strong></div>
+    <div><small>Restnivå (modell)</small><strong>${level!==null?esc(num(level))+" "+esc(timer.unit):"Ingen modell"}</strong></div></div>
     <div class="medisin-buttons"><button class="btn primary" type="button" data-medisin-dose="${esc(timer.id)}">Registrer nå</button></div>
     ${level!==null&&doses.length?curveSVG(medisinChart(backup,timer.id,now),timer.unit):""}
     <details><summary>Dosehistorikk (${doses.length})</summary><ul class="medisin-history">${history||"<li>Ingen registreringer</li>"}</ul></details></article>`;
@@ -183,8 +184,8 @@ export function mountMedisin(root,{onBack=()=>{}}={}){
       return;
     }
     const timers=medisinTimers(backup),now=Date.now();
-    count.textContent=timers.length+" timere";
-    list.innerHTML=timers.map(t=>card(backup,t,now)).join("")||'<p class="muted">Ingen timere ennå. Legg til en timer til venstre.</p>';
+    count.textContent=timers.length+(timers.length===1?" timer":" timere");
+    list.innerHTML=timers.map(t=>card(backup,t,now)).join("")||'<p class="muted">Ingen timere ennå. Legg til en under «Ny timer».</p>';
   }
   function updateStatus(label=""){
     const a=getGoogleSessionSnapshot();
@@ -208,7 +209,7 @@ export function mountMedisin(root,{onBack=()=>{}}={}){
         ?"Google: "+(a.profile?.email||"tilkoblet")+" · kryptert Drive-synk er låst. Oppgi passfrasen for å synkronisere."
         :"Google: "+(a.profile?.email||"tilkoblet")+" · kun lokal lagring. Kryptert sky-synk krever aktivt valg."
       :a.status==="signed-in"?"Google-profilen kunne ikke bekreftes. Lokal lagring brukes."
-      :"Lokal lagring · logg inn under Innstillinger → Connections for valgfri synk.");
+      :"Lagres bare på denne enheten. Logg inn under Innstillinger for valgfri synk.");
   }
   async function syncCloud(){
     if(disposed||!backup||!signedIn()||!vaultPassphrase||!medisinCloudSyncAllowed(profile))return;

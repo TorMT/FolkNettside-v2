@@ -7,7 +7,7 @@ const money=value=>Number.isFinite(Number(value))
 const esc=value=>String(value??"").replace(/[&<>"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[char]));
 
 function offerLine(item){
-  const unit=Number.isFinite(Number(item.unitPrice))?` · ${money(item.unitPrice)} / ${esc(item.weightUnit||"enhet")}`:"";
+  const unit=Number.isFinite(Number(item.unitPrice))?`${money(item.unitPrice)} / ${esc(item.weightUnit||"enhet")}`:"";
   return `<div class="matpris-offer">
     <span><strong>${esc(item.store.name)}</strong>${item.store.code?`<small>${esc(item.store.code)}</small>`:""}</span>
     <span><strong>${money(item.price)}</strong><small>${unit||"Pris per vare"}</small></span>
@@ -20,7 +20,7 @@ function renderGroups(groups){
     const cheapest=group.cheapest;
     return `<article class="matpris-product">
       <div class="matpris-product-main">
-        <span class="project-kicker">${esc(group.brand||group.vendor||"Produkt")}</span>
+        <small>${esc(group.brand||group.vendor||"")}</small>
         <h3>${esc(group.name)}</h3>
         <p>${group.ean?`EAN ${esc(group.ean)} · `:""}${group.storeCount} butikk${group.storeCount===1?"":"er"} i søkeresultatet</p>
       </div>
@@ -44,26 +44,23 @@ function renderList(root,list){
 }
 
 export function matprisPageHTML(){
-  return `<main class="diverse-page matpris-page">
-    <header class="diverse-hero matpris-hero">
-      <div><span class="project-kicker">Diverse / Utility</span><h1>Matprissøk</h1><p>Søk i norske dagligvarer og sammenlign reelle butikkpriser på samme EAN. API-nøkkelen ligger kun på serveren.</p></div>
-      <button class="btn" data-go="/diverse">Back to Diverse</button>
-    </header>
-    <section class="matpris-workspace">
-      <div class="matpris-main">
-        <form id="matpris-search-form" class="matpris-search">
-          <label><span>Produkt eller EAN</span><input id="matpris-query" type="search" autocomplete="off" placeholder="f.eks. Pepsi Max 1,5l"></label>
-          <label><span>Sorter</span><select id="matpris-sort"><option value="price_asc">Laveste pris</option><option value="name_asc">Navn A–Å</option><option value="date_desc">Nyest oppdatert</option></select></label>
-          <button class="btn primary" type="submit">Søk</button>
-        </form>
-        <div id="matpris-status" class="matpris-status">Klar. Søk sendes via serverproxy; ingen API-nøkkel legges i nettleseren.</div>
-        <div id="matpris-results" class="matpris-results"></div>
-      </div>
+  return `<main class="section dv diverse-page matpris-page" id="main" tabindex="-1">
+    <p class="crumbs"><a href="#/diverse" data-go="/diverse">Diverse</a></p>
+    <h1>Matprissøk</h1>
+    <p class="muted">Sammenlign priser i norske dagligvarebutikker og lag en handleliste.</p>
+    <form id="matpris-search-form" class="dv-fields matpris-search">
+      <label>Produkt eller EAN<input id="matpris-query" type="search" autocomplete="off" placeholder="f.eks. Pepsi Max 1,5 l"></label>
+      <label>Sorter<select id="matpris-sort"><option value="price_asc">Laveste pris</option><option value="name_asc">Navn A–Å</option><option value="date_desc">Nyest oppdatert</option></select></label>
+      <button class="btn primary" type="submit">Søk</button>
+    </form>
+    <div id="matpris-status" class="matpris-status" role="status">Skriv et produktnavn og trykk Søk.</div>
+    <div class="matpris-workspace">
+      <div id="matpris-results" class="matpris-results"></div>
       <aside class="matpris-side">
-        <section class="matpris-compare-card"><div class="hydro-curve-head"><span>Butikkpriser</span><span class="muted">EAN-match</span></div><div id="matpris-compare"><div class="matpris-empty"><span>Velg et produkt for å sammenligne butikker.</span></div></div></section>
-        <section class="matpris-list-card"><div class="hydro-curve-head"><span>Handleliste</span><button class="btn" id="matpris-clear-list" type="button">Tøm</button></div><div id="matpris-list"></div></section>
+        <section><h2>Butikkpriser</h2><div id="matpris-compare"><p class="dv-note">Velg et produkt for å sammenligne butikkene.</p></div></section>
+        <section><div class="panel-top"><h2>Handleliste</h2><button class="btn" id="matpris-clear-list" type="button">Tøm</button></div><div id="matpris-list"></div><p class="dv-note">Lagres bare i denne nettleseren.</p></section>
       </aside>
-    </section>
+    </div>
   </main>`;
 }
 
@@ -81,11 +78,15 @@ export function mountMatpris(root,options={}){
   const backendAvailable=matprisBackendAvailable({
     hostname:globalThis.location?.hostname,endpoint:options.endpoint
   });
+  // The page is drawn with the button off until the endpoint is known.
+  const submit=form.querySelector('button[type="submit"]');
+  if(submit)submit.disabled=!backendAvailable;
+  if(backendAvailable)status.textContent="Skriv et produktnavn og trykk Søk.";
   if(!backendAvailable){
-    status.textContent="Prissøk er ikke tilgjengelig på GitHub Pages. Ingen API-nøkkel eksponeres; åpne den server-hostede versjonen når PHP-backenden er konfigurert.";
+    status.textContent="Prissøket er ikke tilgjengelig akkurat nå. Handlelisten din beholdes.";
     status.dataset.kind="error";
     form.querySelector('button[type="submit"]').disabled=true;
-    form.querySelector('button[type="submit"]').title="Matpris krever serverproxy";
+    form.querySelector('button[type="submit"]').title="Prissøket er ikke tilgjengelig";
   }
 
   const setStatus=(message,kind="")=>{status.textContent=message;status.dataset.kind=kind};
@@ -107,17 +108,19 @@ export function mountMatpris(root,options={}){
       }
     }catch(error){
       if(error?.name==="AbortError")return;
-      results.innerHTML='<div class="matpris-empty"><strong>Kunne ikke hente priser</strong><span>'+esc(error?.message||error)+'</span></div>';
-      setStatus("Backend ikke tilgjengelig. På GitHub Pages-preview er dette forventet til serverproxyen er deployet.","error");
+      results.innerHTML="";
+      setStatus("Fikk ikke hentet priser. Sjekk nettforbindelsen og prøv igjen om litt.","error");
     }
   }
 
   async function runCompare(ean){
     if(!backendAvailable){
-      compare.textContent="Butikkpriser krever en aktiv serverproxy; handlelisten din beholdes lokalt.";
+      compare.textContent="Butikkpriser er ikke tilgjengelige akkurat nå.";
       return;
     }
     compare.innerHTML='<div class="matpris-empty"><span>Henter butikker…</span></div>';
+    // On narrow screens the prices are below a long result list.
+    compare.parentElement?.scrollIntoView?.({block:"nearest"});
     try{
       const response=await compareMatprisEan(ean,{fetchImpl:options.fetchImpl,endpoint:options.endpoint});
       const items=response.products.filter(item=>item.price!==null).sort((a,b)=>a.price-b.price);
@@ -125,7 +128,7 @@ export function mountMatpris(root,options={}){
         ?`<div class="matpris-compare-head"><strong>${esc(items[0].name)}</strong><span>EAN ${esc(ean)} · billigst først</span></div>${items.map(offerLine).join("")}`
         :'<div class="matpris-empty"><span>Ingen butikkpriser funnet for denne EAN-en.</span></div>';
     }catch(error){
-      compare.innerHTML='<div class="matpris-empty"><strong>Sammenligning feilet</strong><span>'+esc(error?.message||error)+'</span></div>';
+      compare.innerHTML='<div class="matpris-empty"><span>Fikk ikke hentet butikkprisene. Prøv igjen om litt.</span></div>';
     }
   }
 

@@ -7,6 +7,8 @@
 <link rel="stylesheet" href="./assets/style.css">
 <link rel="stylesheet" href="./assets/diverse.css">
 <link rel="stylesheet" href="./assets/brewing.css">
+<link rel="stylesheet" href="./assets/pages.css">
+<link rel="stylesheet" href="./assets/pages-diverse.css">
 </head>
 <body data-status="running">
 <div id="app"></div>
@@ -82,8 +84,8 @@ try{
   }
   assert(backendNote&&(
     ntnuPublicRead||
-    backendNote.textContent.includes("Sign in to your FolkNet owner account")||
-    backendNote.textContent.includes("not configured")
+    backendNote.textContent.includes("logge inn som eier")||
+    backendNote.textContent.includes("ikke tilgjengelige")
   ),"Signed-out Brewing must explain owner login or unavailable API");
   assert(ntnuPublicRead||backendNote.dataset.kind!=="ready",
     "Signed-out user must never see an authenticated backend success state");
