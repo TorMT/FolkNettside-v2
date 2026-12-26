@@ -2,7 +2,7 @@
 import {diver,at,hand,look,cam,SUITS,comma} from "./driller3d-felles.js";
 
 // Distance from the middle to each diver's hips: apart at the start, an arm's length when handing over.
-const FAR=1.22,NEAR=.967;
+const FAR=1.11,NEAR=.967;
 const where=d=>({aPos:[-d,0,.03],bPos:[d,0,-.03]});
 // Holding each other, the two right shoulders are in line.
 const lined=(d,y)=>({aPos:[-d,y,-.11],bPos:[d,y,.11]});
@@ -11,7 +11,7 @@ const lined=(d,y)=>({aPos:[-d,y,-.11],bPos:[d,y,.11]});
 export const gass3d={
   id:"gassdeling",crew:SUITS,long:0,
   base:{...diver("a",{x:-FAR,yaw:90,pitch:20}),...diver("b",{x:FAR,yaw:-90,pitch:20}),aLook:look("other"),bLook:look("other"),
-    cam:cam("mid",180,9,3.5),slice:0,ok:0,vent:0,water:0,purge:0},
+    cam:cam("mid",180,9,2.95),slice:0,ok:0,vent:0,water:0,purge:0},
   steps:[
     {see:["mouth:0","mouth:1"],keys:[{}]},
     {see:["hand:1:R"],keys:[{...where(1.06),bR:hand("throat"),slice:1,cam:cam({bThroat:.8,aMouth:.2},222,4,1.9)}],move:1.6},
@@ -27,7 +27,7 @@ export const gass3d={
       {aR:hand("back"),aBack:at("out")},
       {aBack:at("mouth"),cam:cam({aMouth:.75,bMouth:.25},158,8,1.8)},
     ],move:.95},
-    {see:["hand:0:L","hand:1:L","hand:1:R"],keys:[
+    {see:["hand:0:L","hand:1:L","hand:1:R","face:0","face:1"],keys:[
       {aR:hand("rest"),bR:hand("rest"),...lined(NEAR,0),cam:cam("mid",180,16,2.7)},
       {aR:hand("clasp"),bR:hand("clasp")},
       {ok:1,aL:hand("ok"),bL:hand("ok"),cam:cam("mid",180,22,2.6)},

@@ -95,7 +95,7 @@ function blockers(cast,pose,what,aspect){
   const [kind,n,sub]=what.split(":"),diver=pose.divers[n||0];
   const point=kind==="valve"?new T.Vector3(0,0,.05).applyQuaternion(pose.valves[n][sub].quaternion).add(pose.valves[n][sub].position)
     :kind==="hand"?diver.at(`Feste handflate ${sub==="R"?"H":"V"}`)
-    :kind==="mouth"?diver.at("Feste munn"):diver.at("Feste maske topp").add(new T.Vector3(0,-.035,0).applyQuaternion(diver.quat("Hode")));
+    :kind==="mouth"||kind==="face"?diver.at("Feste munn"):diver.at("Feste maske topp").add(new T.Vector3(0,-.035,0).applyQuaternion(diver.quat("Hode")));
   const eye=cameraPosition(T,pose.camera,aspect),direction=point.clone().sub(eye),far=direction.length();
   const ray=new T.Raycaster(eye,direction.normalize(),0,far-(kind==="mask"?.05:.07));
   const own=/^(Hovedventil|Reserve|Maske|Ansikt|Lepper|Oyne|Iris)/,hits=[];
@@ -105,6 +105,8 @@ function blockers(cast,pose,what,aspect){
     for(let o=mesh;o&&o!==root.parent;o=o.parent){const at=String(o.userData?.body||o.userData?.name||o.name).replace(/_/g," ");name||=own.test(at)?at:"";hand||=/^Hand /.test(at)?at:""}
     if(kind==="valve"&&(/^(Hovedventil|Reserve)/.test(name)||hand))return;
     if(kind==="hand"&&hand)return;
+    // A face may be turned away a little, but no hand may cover it.
+    if(kind==="face"&&!hand)return;
     if(kind!=="hand"&&/^(Hovedventil|Reserve)/.test(name))return;
     if(kind==="mask"&&/^(Maske|Ansikt|Lepper|Oyne|Iris)/.test(name))return;
     if(mesh.isSkinnedMesh){mesh.boundingSphere=null;mesh.boundingBox=null}
@@ -152,6 +154,22 @@ test("forearm grip: each hand is at the other diver's forearm",()=>{
     const other=pose.divers[1-i],line=new T.Line3(other.at("UnderarmH"),other.at("HandH")),p=pose.divers[i].at("Feste handflate H");
     const off=line.closestPointToPoint(p,true,new T.Vector3()).distanceTo(p);
     assert.ok(off<.085,`diver ${i}: ${(off*100).toFixed(1)} cm`);
+  }
+});
+
+test("mask: the fingertips press on the upper edge of the frame, the wrist lower and out to the side",()=>{
+  const cast=casts.maske,steps=stepsOf(DRILLS_3D.maske);
+  for(const i of [1,2,3]){
+    const d=cast.apply(steps[i].end,1.6).divers[0];d.group.updateMatrixWorld(true);
+    const wrist=d.at("HandV"),tip=d.tip.V.clone().applyQuaternion(d.quat("HandV")).add(wrist);
+    let near=Infinity;const v=new T.Vector3();
+    for(const mesh of d.meshes.Maske){
+      const p=mesh.geometry.attributes.position;
+      for(let k=0;k<p.count;k++){mesh.getVertexPosition(k,v).applyMatrix4(mesh.matrixWorld);near=Math.min(near,v.distanceTo(tip))}
+    }
+    assert.ok(near<.01,`step ${i+1}: ${(near*100).toFixed(1)} cm`);
+    const q=d.quat("Hode").invert(),a=wrist.clone().applyQuaternion(q),b=tip.clone().applyQuaternion(q);
+    assert.ok(a.y<b.y-.03&&a.x>b.x+.08,`step ${i+1}: wrist lower and out`);
   }
 });
 

@@ -130,7 +130,9 @@ export async function createCast(T,drill,{data}={}){
       const mouth={p:d.at("Feste munn"),q:d.quat("Hode")},chest=d.quat("Bryst");
       return {mouth,chest,
         out:{p:V(-.015,-.035,.15).applyQuaternion(mouth.q).add(mouth.p),q:mouth.q},
-        hang:{p:d.from("Bryst",-.22,-.34,.76),q:chest.clone().multiply(turnX(-62))},
+        // Hanging by its own weight: straight below the shoulder, with the hose coming down into it.
+        hang:{p:d.from("Bryst",-.31,0,.7).add(V(0,-.36,0)),
+          q:Q().setFromAxisAngle(V(0,1,0),d.group.rotation.y).multiply(Q().setFromAxisAngle(V(0,0,1),-Math.PI/2))},
         reserve:{p:d.at("Feste reserve"),q:chest},
         away:{p:d.from("Bryst",-.19,-.11,1.01),q:mouth.q.clone().multiply(turnX(-68))}};
     });
@@ -187,15 +189,15 @@ export async function createCast(T,drill,{data}={}){
             const own=V(-1,0,0).applyQuaternion(d.group.quaternion).setY(0).normalize();
             places[name]=make(between.clone().addScaledVector(forward,.125).addScaledVector(own,.008),
               forward.clone().add(V(0,-.1,0)),own.clone().negate(),V(x,-.35,0).applyQuaternion(d.q));
-          }else if(name==="ok")places[name]=make(chest(x*.21,.03,.93),dir(0,1,.25),dir(0,0,1),V(x,-.8,0).applyQuaternion(d.q));
+          }else if(name==="ok")places[name]=make(chest(x*.17,-.15,.89),dir(0,1,.25),dir(0,0,1),V(x,-.8,0).applyQuaternion(d.q));
           else if(name==="infl")places[name]=make(chest(x*.13,-.2,.54),dir(-x*.2,.3,1),dir(-x,0,0));
-          // Fingertips flat on the upper edge of the frame, the elbow out and down.
-          else if(name==="maskTop")places[name]=make(d.at("Feste maske topp").add(V(x*.062,.012,.004).applyQuaternion(headQ)),
-            V(-x,.12,.05).applyQuaternion(headQ),V(0,-.35,-1).applyQuaternion(headQ),V(x,-.8,-.15).applyQuaternion(d.q));
+          // Fingertips on the upper edge of the frame, the wrist lower and out to the side, the palm to the face.
+          else if(name==="maskTop")places[name]=make(d.at("Feste maske topp").add(V(x*.04,.004,.008).applyQuaternion(headQ)),
+            V(-x,.5,0).applyQuaternion(headQ),V(0,0,-1).applyQuaternion(headQ),V(x,-.8,-.15).applyQuaternion(d.q));
           else places[name]=make(chest(x*.17,-.33,.68),dir(-x*.3,-.2,.9),dir(-x,0,0));
         }
         const target=blendPoint(w,places,"p"),best=Object.keys(w).reduce((a,b)=>w[b]>w[a]?b:a);
-        d.arm(side,{p:target,q:blendQuat(w,places),elbow:blendPoint(w,places,"elbow"),shape:w[best]>.8?SHAPE[best]:"apen"});
+        d.arm(side,{p:target,q:blendQuat(w,places),elbow:blendPoint(w,places,"elbow"),shape:w[best]>.8?SHAPE[best]:"apen",tip:w.maskTop||0});
         palms[i][key]=target;
         const gripping=Math.max(w.back||0,(w.main||0)+(w.give||0)+(w.their||0));
         if(gripping>.999)held.push({diver:i,side,target,valve:w.their>.5?valves[1-i][0]:valves[i][w.back>.5?1:0]});
@@ -212,10 +214,12 @@ export async function createCast(T,drill,{data}={}){
         const length=k?HOSE.short:drill.long===i?HOSE.long:HOSE.main;
         const first=start.clone().add(dir(k?.035:-.055,.005,-.01));
         // The reserve comes over the right shoulder; the primary runs under the right arm, a long one with a turn by the waist.
+        // A hanging one takes the hose further out, clear of the arm above it.
+        const clear=k?0:.08*(s[`${letters[i]}Main`].hang||0);
         const middle=k?[chest(-.1,.1,.61),chest(-.18,-.02,.62)]
-          :length>1.2?[chest(-.2,.11,.45),chest(-.23,0,.22),chest(-.24,-.17,.28),chest(-.22,-.19,.5)]
-          :[chest(-.19,.11,.5),chest(-.23,-.07,.4),chest(-.2,-.16,.6)];
-        const points=hosePath(T,[start,first,...middle,inlet,end],length,(k?dir(-1,-.15,.2):dir(-.45,-1,0)).normalize(),solids);
+          :length>1.2?[chest(-.2-clear,.11,.45),chest(-.23-clear,0,.22),chest(-.24-clear,-.17,.28),chest(-.22-clear,-.19,.5)]
+          :[chest(-.19-clear,.11,.5),chest(-.23-clear,-.07,.4),chest(-.2-clear,-.16,.6)];
+        const points=hosePath(T,[start,first,...middle,inlet,end],length,(k?dir(-1,-.15,.2):dir(-.45,-1,0).lerp(dir(-1,0,-.6),s[`${letters[i]}Main`].hang||0)).normalize(),solids);
         hoses.push({points,start,end,length,solids});
       });
     });
@@ -281,7 +285,7 @@ function createMaskWater(T,diver){
   const parts=maskSpace(),group=new T.Group(),rest=diver.rest.Hode,V=()=>new T.Vector3();
   const skin=(color,opacity)=>new T.MeshBasicMaterial({color,transparent:true,opacity,depthWrite:false,side:T.DoubleSide});
   // Water, its surface, the bright line where it meets the mask, and the air above it.
-  const meshes=[skin("#35c4ff",.56),skin("#bff2ff",.72),skin("#ffffff",1),skin("#ffffff",.13)].map((material,i)=>{
+  const meshes=[skin("#1697f5",.68),skin("#bff2ff",.72),skin("#ffffff",1),skin("#ffffff",.13)].map((material,i)=>{
     const mesh=new T.Mesh(new T.BufferGeometry(),material);mesh.frustumCulled=false;mesh.renderOrder=[1.1,1.2,1.3,1][i];group.add(mesh);return mesh;
   });
   const drops=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),skin("#8fe2ff",.55),70),dummy=new T.Object3D();

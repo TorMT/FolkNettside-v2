@@ -58,7 +58,7 @@ class Diver{
     }
     this.shape={V:"",H:""};
     this.setShape("V","apen");this.setShape("H","apen");
-    this.handFrame={};this.palm={};
+    this.handFrame={};this.palm={};this.tip={};
     for(const s of ["V","H"]){
       const hand=this.rest[`Hand${s}`],palm=this.rest[`Feste handflate ${s}`];
       const fingers=hand.clone().sub(this.rest[`Underarm${s}`]).normalize();
@@ -66,6 +66,14 @@ class Diver{
       const out=offset.clone().addScaledVector(fingers,-offset.dot(fingers));
       if(out.length()<.008)out.set(0,-1,0).addScaledVector(fingers,fingers.y);
       this.palm[s]=offset;this.handFrame[s]=this.basis(fingers,out.normalize());
+      // The middle of the outermost centimetre of the flat hand: where the fingertips are, from the wrist.
+      const ends=[];
+      for(const mesh of meshes[`Hand flat ${s}`]||[]){
+        const p=mesh.geometry.attributes.position;
+        for(let i=0;i<p.count;i++)ends.push(V().fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld).sub(hand));
+      }
+      const far=ends.reduce((m,v)=>Math.max(m,v.dot(fingers)),0),outer=ends.filter(v=>v.dot(fingers)>far-.012);
+      this.tip[s]=outer.reduce((sum,v)=>sum.add(v),V()).multiplyScalar(1/(outer.length||1));
     }
     this.chest=Q();
   }
@@ -162,11 +170,12 @@ class Diver{
     bones[b].quaternion.copy(upper.clone().invert().multiply(lower));
     return [upper,lower];
   }
-  /** Puts the palm of one hand at `p` with world rotation `q`. `elbow` points where the elbow should go. */
-  arm(side,{p,q,shape="apen",elbow}){
+  /** Puts the palm of one hand (or, as `tip` goes to 1, its fingertips) at `p` with world rotation `q`. `elbow` points where the elbow should go. */
+  arm(side,{p,q,shape="apen",elbow,tip=0}){
     const {bones,rest,V}=this,sign=side==="V"?1:-1;
     const model=this.q.clone().invert().multiply(q);
     const palm=p.clone().applyMatrix4(this.inverse);
+    const held=this.palm[side].clone().lerp(this.tip[side],tip);
     const bone=bones[`Overarm${side}`];
     bone.position.copy(rest[`Overarm${side}`]).sub(rest.Bryst);
     this.group.updateMatrixWorld(true);
@@ -176,7 +185,7 @@ class Diver{
     let lower;
     // A wrist only bends so far: past that the hand turns toward the forearm, with the palm still in place.
     for(let pass=0;pass<4;pass++){
-      const wrist=palm.clone().sub(this.palm[side].clone().applyQuaternion(model));
+      const wrist=palm.clone().sub(held.clone().applyQuaternion(model));
       bone.position.copy(rest[`Overarm${side}`]).sub(rest.Bryst);
       [,lower]=this.limb(`Overarm${side}`,`Underarm${side}`,`Hand${side}`,shoulder,wrist,hint,this.chest,true);
       if(pass===3)break;
