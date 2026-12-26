@@ -1,8 +1,6 @@
 import {MUNIN_PARTS,annotateMunin} from "./munin-parts.js";
-import {ASV_MODEL} from "./asv-model.js";
 import {DIVE_PARTS,annotateDive} from "./dive-parts.js";
 import {DPV_PARTS,annotateDpv} from "./dpv-parts.js";
-import {loadModelDocument} from "../model/load-model.js";
 import {parseCADBuffer,isCADFile} from "../model/parsers/cad-runtime.js";
 import {parseGLB} from "../model/parsers/gltf.js";
 import {parseSTL} from "../model/parsers/stl.js";
@@ -73,7 +71,7 @@ export function cadToolHTML(){
   <h2 id="cad-dive-heading">Dykkecomputer – hybridhus med all innmat</h2>
   <p>120 deler: aluminium topp og bunn, POM-midtring, linse, skjerm, kretskort med komponenter, batteri, spoler, O-ringer, skruer og innsatser.
   Bruk komponenttreet og «Explode» for å ta modellen fra hverandre gruppe for gruppe.</p>
-  <div class="cad-asv-actions">
+  <div class="cad-example-actions">
    <button class="btn primary" data-cad-dive-preview type="button">Vis dykkecomputeren i 3D</button>
    <button class="btn" data-cad-dive-step type="button">Åpne full STEP fra NTNU (19 MB)</button>
    <a class="btn" href="${DIVE_STEP_DOWNLOAD}" target="_blank" rel="noopener noreferrer">Hent STEP-sammenstilling ↗</a>
@@ -88,7 +86,7 @@ export function cadToolHTML(){
   <h2 id="cad-dpv-heading">DPV – undervannsscooter med innmat</h2>
   <p>32 deler med typiske mål: PVC-trykkrør 110×6,6, limt frontkappe, POM-plugg med O-ringer, batteri 6S2P (12 × 21700),
   BMS, ESC, ESP32, våt motor, propell i printet dyse, håndtak med magnettrigger og trimbly. Startmodell – mål erstattes når delene er veid og målt.</p>
-  <div class="cad-asv-actions">
+  <div class="cad-example-actions">
    <button class="btn primary" data-cad-dpv-preview type="button">Vis DPV-en i 3D</button>
    <a class="btn" href="./assets/models/dpv-reva2.glb" download>Hent GLB (0,6 MB)</a>
    <a class="btn" href="./assets/demos/dpv/dpv-reva2-step.zip" download>Hent STEP-deler (zip)</a>
@@ -96,22 +94,6 @@ export function cadToolHTML(){
    <a class="btn" href="#/projects/dpv">Om prosjektet</a>
   </div>
   <p class="muted">Visningsmodellen bruker meter og er tessellert fra CadQuery-modellen. Prototype – ikke sertifisert dykkeutstyr.</p>
- </section>
- <section class="cad-example-munin" aria-labelledby="cad-asv-heading">
-  <span class="project-kicker">ASV Tollak · forenklet visningsmodell</span>
-  <h2 id="cad-asv-heading">ASV Tollak — skrog og propulsjon</h2>
-  <p>Åpne direkte i CAD-viseren uten lokal import. GitHub inneholder foreløpig en
-  <strong>forenklet modell</strong> basert på originalskrog og thrusterplasseringer;
-  den opprinnelige Fusion STEP-assemblyen og den eksakte 3MF-skrogmeshen
-  er ennå ikke publisert. Modellen er derfor ikke gyldig som hydrostatisk inndata.</p>
-  <div class="cad-asv-actions">
-    <button class="btn primary" data-cad-asv-preview type="button">Vis ASV Tollak i CAD 3D</button>
-    <a class="btn" href="./examples/engineering/asv-hydro.html">GM, GZ og SAC (forutsetninger)</a>
-    <a class="btn" href="./examples/models/asv-tollak-visual-preview.obj" download>Hent forenklet OBJ</a>
-  </div>
-  <p class="muted">Den separate Hydro-rapporten bruker det opplastede skroggrunnlaget
-  med antakelser om PETG, tetthet og KG; kurvene er ikke beregnet fra forenklet OBJ.
-  For faktiske skrogsnitt og kontroll, importer original 3MF i Hydro.</p>
  </section>
  <section class="cad-local-import" aria-labelledby="cad-import-heading">
   <header><div><h2 id="cad-import-heading">Open a model</h2>
@@ -158,7 +140,6 @@ export function mountCADTool(root,{open=""}={}){
  const installer=root.querySelector("#cad-fusion-install");
  const muninChoose=root.querySelector("[data-cad-munin-choose]");
  const muninPreview=root.querySelector("[data-cad-munin-preview]");
- const asvPreview=root.querySelector("[data-cad-asv-preview]");
  const divePreview=root.querySelector("[data-cad-dive-preview]");
  const diveStep=root.querySelector("[data-cad-dive-step]");
  const dpvPreview=root.querySelector("[data-cad-dpv-preview]");
@@ -326,53 +307,6 @@ export function mountCADTool(root,{open=""}={}){
      }
    }finally{clearTimeout(timeout);if(current===request&&!disposed){cancel.disabled=true;controller=null}}
  }
- async function loadASV(){
-   const current=++request;stop();stage.replaceChildren();
-   status.textContent="Laster kildebasert, forenklet ASV-visualisering…";
-   stage.scrollIntoView({block:"start",behavior:"instant"});
-   try{
-     // The published Fusion engineering bundle is authoritative for the
-     // entire assembly when present; the simplified visual is only fallback.
-     let originalBundle=null;
-     try{
-       const response=await fetch(ASV_MODEL.originalAssemblyPath);
-       if(response.ok)originalBundle=await response.arrayBuffer();
-     }catch{ /* Binary original not uploaded yet. */ }
-     if(current!==request||disposed)return;
-     if(originalBundle){
-       stage.classList.add("is-fusion-bundle");
-       status.textContent="Importerer original Fusion STEP-assembly og masseegenskaper…";
-       const doc=await parseFusionEngineeringBundle(
-         originalBundle,"ASV Tollak – original Fusion assembly");
-       if(current!==request||disposed)return;
-       const report=document.createElement("div");
-       report.className="cad-fusion-report";
-       report.innerHTML=fusionEngineeringReportHTML(doc.fusionEngineering);
-       const viewer=document.createElement("div");viewer.className="cad-fusion-model";
-       stage.replaceChildren(report,viewer);
-       const rendered=await renderModelWorkbench(viewer,doc,{mobileCompact:true});
-       if(current!==request||disposed){rendered?.cleanup?.();return}
-       cleanup=rendered?.cleanup||(()=>{});
-       status.textContent="ASV Tollak · original Fusion STEP lastet · "+
-         doc.components.filter(c=>c.geometry).length+
-         " CAD-komponenter. CAD-masse reflekterer materialtilordningen i eksporten; bruk PETG-analysen for antatt plastmasse.";
-       return;
-     }
-     const doc=await loadModelDocument(ASV_MODEL);
-     if(current!==request||disposed)return;
-     await presentModel(doc,current);
-     if(current===request&&!disposed)status.textContent="ASV Tollak lastet · "+
-       doc.components.filter(c=>c.geometry).length+
-       (doc.originalGeometryLoaded
-         ?" originale 3MF-komponenter · 3MF-skroget er åpent og ikke automatisk Hydro-validert."
-         :" forenklede OBJ-komponenter · visning, ikke original CAD eller validert Hydro-geometri.");
-   }catch(error){
-     if(current===request&&!disposed){
-       status.textContent="Kunne ikke åpne ASV-forhåndsvisning: "+String(error?.message||error);
-       showEmpty("Kunne ikke åpne ASV. Hydro-rapport og nedlastbar forenklet OBJ ligger over.");
-     }
-   }
- }
  const onCancel=()=>{request++;stop();showEmpty();status.textContent="Import cancelled"};
  cancel.addEventListener("click",onCancel);
  const loadFile=async file=>{
@@ -473,7 +407,6 @@ export function mountCADTool(root,{open=""}={}){
  const onMuninChoose=()=>picker.click();
  muninChoose?.addEventListener("click",onMuninChoose);
  muninPreview?.addEventListener("click",loadMunin);
- asvPreview?.addEventListener("click",loadASV);
  divePreview?.addEventListener("click",loadDive);
  diveStep?.addEventListener("click",loadDiveStep);
  dpvPreview?.addEventListener("click",loadDpv);
@@ -495,7 +428,6 @@ export function mountCADTool(root,{open=""}={}){
    installer?.removeEventListener("click",onInstall);
    muninChoose?.removeEventListener("click",onMuninChoose);
    muninPreview?.removeEventListener("click",loadMunin);
-  asvPreview?.removeEventListener("click",loadASV);
   divePreview?.removeEventListener("click",loadDive);
   diveStep?.removeEventListener("click",loadDiveStep);
   dpvPreview?.removeEventListener("click",loadDpv);
