@@ -1,4 +1,4 @@
-import {t} from "./dive-i18n.js?v=163eb268571a32dc376f15582409c4ccf3c58b59";
+import {t} from "./dive-i18n.js?v=5ff41de6f891ce65fea22ff38c215cbccee9e0de";
 
 // The visitor's own candidate spots. Stored only in this browser: never
 // published, exported with the catalog or sent anywhere.

@@ -1,4 +1,4 @@
-import {ittc1957,resistanceCurve,knots} from "../resistance/ittc1957.js?v=163eb268571a32dc376f15582409c4ccf3c58b59";
+import {ittc1957,resistanceCurve,knots} from "../resistance/ittc1957.js?v=5ff41de6f891ce65fea22ff38c215cbccee9e0de";
 
 let fixturePromise;
 function esc(value){

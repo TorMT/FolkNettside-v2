@@ -1,5 +1,5 @@
 import {getFolkAccessToken,getFolkAccountSnapshot,validateFolkAuthConfig}
-  from "./folkside-auth.js?v=163eb268571a32dc376f15582409c4ccf3c58b59";
+  from "./folkside-auth.js?v=5ff41de6f891ce65fea22ff38c215cbccee9e0de";
 
 /**
  * Check a Supabase-authenticated account against our deployed folk-core

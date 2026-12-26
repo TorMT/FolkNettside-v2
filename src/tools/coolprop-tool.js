@@ -2,10 +2,10 @@ import {
   DEFAULT_FLUIDS,DEFAULT_UNITS,INPUTS,OUTPUTS,PROCESS_TYPES,TABLE4_PRESETS,
   computeBatch,computeCourseReferenceTable,computeProcess,computeState,computeTable4,convertCoolPropDraftUnits,courseCalibrationSummary,courseTableConfig,courseTableDefaultRows,courseTableLabel,processTargetOptions,
   rowsToCSV,rowsToJSON,saturationWarning,tableReferenceProfile,unitLabel
-} from "./coolprop-core.js?v=163eb268571a32dc376f15582409c4ccf3c58b59";
-import {getCoolProp} from "../vendor/coolprop-runtime.js?v=163eb268571a32dc376f15582409c4ccf3c58b59";
-import {mountCoolPropDiagram} from "./coolprop-diagram-view.js?v=163eb268571a32dc376f15582409c4ccf3c58b59";
-import {COOLPROP_HELP,searchCoolPropHelp} from "./coolprop-help.js?v=163eb268571a32dc376f15582409c4ccf3c58b59";
+} from "./coolprop-core.js?v=5ff41de6f891ce65fea22ff38c215cbccee9e0de";
+import {getCoolProp} from "../vendor/coolprop-runtime.js?v=5ff41de6f891ce65fea22ff38c215cbccee9e0de";
+import {mountCoolPropDiagram} from "./coolprop-diagram-view.js?v=5ff41de6f891ce65fea22ff38c215cbccee9e0de";
+import {COOLPROP_HELP,searchCoolPropHelp} from "./coolprop-help.js?v=5ff41de6f891ce65fea22ff38c215cbccee9e0de";
 
 function esc(value){
   return String(value??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -249,7 +249,7 @@ export function coolPropToolHTML(state={}){
         <p>Thermophysical states, processes and diagrams from the local CoolProp engine.</p>
         <details class="coolprop-verification">
           <summary>Numerical verification</summary>
-          <span>Air A-22 is CI-checked at 300 / 400 / 1000 / 1200 K with inverse P-h. Ammonia A-13/A-14/A-15 is mapped and calibrated; Water A-2/A-3/A-4/A-5 is mapped, with native CoolProp retained until its reference shift is separately verified. <a href="https://tormt.folk.ntnu.no/Tools/Coolprop/CoolPropForbedretKanksje2.html" target="_blank" rel="noopener">Legacy reference ↗</a></span>
+          <span>Air A-22 is CI-checked at 300 / 400 / 1000 / 1200 K with inverse P-h. Ammonia A-13/A-14/A-15 is mapped and calibrated; Water A-2/A-3/A-4/A-5 is mapped, with native CoolProp retained until its reference shift is separately verified.</span>
         </details>
       </div>
       <div class="coolprop-header-actions"><div class="coolprop-engine-status" id="coolprop-status">Engine offline</div><button class="btn coolprop-help-button" id="cp-help-open">Help</button></div>
