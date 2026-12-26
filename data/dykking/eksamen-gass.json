@@ -1,0 +1,670 @@
+{
+ "title": "Nitrox og gassblanding, øving",
+ "version": 1,
+ "chapters": [
+  {
+   "id": "dykk",
+   "title": "Dykking med nitrox"
+  },
+  {
+   "id": "kompatibel",
+   "title": "Oksygen og utstyr"
+  },
+  {
+   "id": "blanding",
+   "title": "Blanding"
+  },
+  {
+   "id": "analyse",
+   "title": "Analyse og kontroll"
+  }
+ ],
+ "questions": [
+  {
+   "id": "gass-dykk-01",
+   "chapter": "dykk",
+   "prompt": "Hva er hovedgevinsten med nitrox sammenlignet med luft innenfor dybdegrensen?",
+   "choices": [
+    "Mindre nitrogen tas opp i kroppen",
+    "Mindre dybderus på alle dybder",
+    "Mindre gass brukes for hvert pust",
+    "Større dybder blir tilgjengelige"
+   ],
+   "answer": 0,
+   "explanation": "Lavere nitrogenandel gir lengre tid uten stopp eller større margin.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Oksygen regnes som narkotisk omtrent som nitrogen.",
+    "Du puster omtrent like mange liter uansett blanding.",
+    "Mer oksygen gjør tvert imot maksdybden mindre."
+   ]
+  },
+  {
+   "id": "gass-dykk-02",
+   "chapter": "dykk",
+   "prompt": "Hva begrenser hvor dypt du kan bruke en bestemt nitroxblanding?",
+   "choices": [
+    "Deltrykket av oksygen",
+    "Fylletrykket i flaska",
+    "Temperaturen i vannet",
+    "Andelen nitrogen i flaska"
+   ],
+   "answer": 0,
+   "explanation": "For høyt deltrykk kan gi oksygenforgiftning med kramper.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Fylletrykket bestemmer mengden gass, ikke maksdybden.",
+    "Temperaturen endrer ikke deltrykket du puster.",
+    "Mer oksygen gir mindre nitrogen, så dette setter ikke grensen."
+   ]
+  },
+  {
+   "id": "gass-dykk-03",
+   "chapter": "dykk",
+   "prompt": "Hvorfor brukes ofte 1,4 bar oksygen som grense i arbeidsfasen, men 1,6 bar under rolig dekompresjon?",
+   "choices": [
+    "Nitrogen beskytter mot kramper under arbeid",
+    "Flaska leverer mindre oksygen når du hviler",
+    "Oksygen blir ufarlig når du slutter å svømme",
+    "Arbeid øker faren for oksygenforgiftning"
+   ],
+   "answer": 3,
+   "explanation": "Under anstrengelse tåles mindre, så marginen settes større.",
+   "optionExplanations": [
+    "Nitrogen gir ikke slik beskyttelse.",
+    "Blandingen i flaska er uendret.",
+    "Det er fortsatt farlig ved høye deltrykk.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "gass-dykk-04",
+   "chapter": "dykk",
+   "prompt": "Du har EAN36 og følger en plan laget for luft. Hva er sant om dybden?",
+   "choices": [
+    "Maksdybden er mindre enn med luft, og må kontrolleres",
+    "Maksdybden er større fordi det er mindre nitrogen",
+    "Maksdybden er den samme som med luft",
+    "Maksdybden spiller ingen rolle med luftplan"
+   ],
+   "answer": 0,
+   "explanation": "Oksygendeltrykket stiger raskere med mer oksygen i blandingen.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Oksygenet, ikke nitrogenet, setter grensen.",
+    "Oksygenandelen er høyere og gir en annen grense.",
+    "Grensen gjelder gassen du faktisk puster."
+   ]
+  },
+  {
+   "id": "gass-dykk-05",
+   "chapter": "dykk",
+   "prompt": "Hva betyr ekvivalent luftdybde?",
+   "choices": [
+    "Dybden der luft og nitrox brukes opp like fort av en dykker",
+    "Luftdybden som gir samme nitrogentrykk som nitroxen på din dybde",
+    "Den største dybden der nitroxen fortsatt kan pustes trygt",
+    "Luftdybden som gir samme oksygentrykk som nitroxen på din dybde"
+   ],
+   "answer": 1,
+   "explanation": "Den gjør det mulig å bruke lufttabell for nitrox.",
+   "optionExplanations": [
+    "Forbruket er omtrent likt på samme dybde.",
+    "Dette er riktig.",
+    "Det er maksdybden.",
+    "Det er nitrogenet tabellen handler om."
+   ]
+  },
+  {
+   "id": "gass-dykk-06",
+   "chapter": "dykk",
+   "prompt": "Flaska di er merket med en annen oksygenprosent enn du bestilte. Hva gjør du?",
+   "choices": [
+    "Tar middelverdien av bestilt og merket og bruker den",
+    "Planlegger etter det du bestilte, siden blenderen vet hva de gjør",
+    "Analyserer selv og planlegger etter det målte, eller avviser flaska",
+    "Slipper ut litt gass så prosenten retter seg"
+   ],
+   "answer": 2,
+   "explanation": "Planen må bygge på det som faktisk er i flaska.",
+   "optionExplanations": [
+    "Et gjettet tall gir en plan uten grunnlag.",
+    "Da kan både dybde og tid bli feil.",
+    "Dette er riktig.",
+    "Å slippe ut gass endrer ikke sammensetningen."
+   ]
+  },
+  {
+   "id": "gass-dykk-07",
+   "chapter": "dykk",
+   "prompt": "Hva skjer hvis computeren står på luft mens du puster EAN32 innenfor maksdybden?",
+   "choices": [
+    "Den gir riktige tall for både nitrogen og oksygen",
+    "Den regner med mer nitrogen enn du får",
+    "Den måler selv blandingen og retter opp",
+    "Den regner med mindre nitrogen enn du får"
+   ],
+   "answer": 1,
+   "explanation": "Beregningen blir forsiktig for nitrogen, men oksygenvarslene blir feil.",
+   "optionExplanations": [
+    "Feil innstilling gir feil oksygenberegning.",
+    "Dette er riktig.",
+    "En vanlig computer analyserer ikke gassen.",
+    "Det motsatte skjer når den står på rikere gass enn du har."
+   ]
+  },
+  {
+   "id": "gass-kompatibel-01",
+   "chapter": "kompatibel",
+   "prompt": "Hvilke tre ting må være til stede for at det skal begynne å brenne?",
+   "choices": [
+    "Oksygen, nitrogen og svært høyt trykk",
+    "Brennbart stoff, vann og gnist",
+    "Oksygen, brennbart stoff og nok varme",
+    "Trykk, fukt og metall"
+   ],
+   "answer": 2,
+   "explanation": "Fjernes én av dem, blir det ingen brann. Ved blanding må alle tre holdes i sjakk.",
+   "optionExplanations": [
+    "Nitrogen brenner ikke, og trykk alene er ikke nok.",
+    "Vann er ikke en del av forutsetningene.",
+    "Dette er riktig.",
+    "Listen mangler oksygen og brennbart stoff som krav."
+   ]
+  },
+  {
+   "id": "gass-kompatibel-02",
+   "chapter": "kompatibel",
+   "prompt": "Hvorfor åpnes kranen på en oksygenflaske sakte?",
+   "choices": [
+    "Sakte åpning gir høyere sluttrykk i flaska",
+    "Brå åpning gjør oksygenet om til en annen gass",
+    "Brå trykkøkning gir varme som kan antenne rester",
+    "Brå åpning gir for lav temperatur til å fylle"
+   ],
+   "answer": 2,
+   "explanation": "Gassen presses sammen raskt i koblingen og temperaturen stiger.",
+   "optionExplanations": [
+    "Sluttrykket bestemmes av hvor mye som fylles.",
+    "Gassen endrer ikke stoff.",
+    "Dette er riktig.",
+    "Problemet er varmen som oppstår ved rask trykkøkning."
+   ]
+  },
+  {
+   "id": "gass-kompatibel-03",
+   "chapter": "kompatibel",
+   "prompt": "Hvorfor kan vanlig silikonfett ikke brukes på deler som møter rent oksygen under trykk?",
+   "choices": [
+    "Det løses opp og blir til nitrogen",
+    "Det gjør at analysatoren viser null",
+    "Det kan lett antennes i slike forhold",
+    "Det tetter for dårlig mot høyt trykk"
+   ],
+   "answer": 2,
+   "explanation": "Bare smøremidler godkjent for oksygen skal brukes.",
+   "optionExplanations": [
+    "Fett blir ikke til nitrogen.",
+    "Problemet er brannfaren.",
+    "Dette er riktig.",
+    "Tetting er ikke hovedproblemet."
+   ]
+  },
+  {
+   "id": "gass-kompatibel-04",
+   "chapter": "kompatibel",
+   "prompt": "Hva går oksygenservice på en flaske og kran ut på?",
+   "choices": [
+    "Bytte nitroxmerket og føre ny dato i loggen",
+    "Demontere, rense for fett og partikler og montere med egnede deler",
+    "Trykkteste flaska, pusse bort rust og lakkere den på nytt utvendig",
+    "Fylle den med rent oksygen og la den stå en stund"
+   ],
+   "answer": 1,
+   "explanation": "Forurensning og feil materialer er det som kan ta fyr.",
+   "optionExplanations": [
+    "Merking renser ikke utstyret.",
+    "Dette er riktig.",
+    "Trykktest er en egen kontroll og fjerner ikke forurensning innvendig.",
+    "Det renser ingenting og kan være farlig."
+   ]
+  },
+  {
+   "id": "gass-kompatibel-05",
+   "chapter": "kompatibel",
+   "prompt": "Hvorfor kan vanlig godkjent pusteluft fra kompressor være et problem på et deltrykksanlegg?",
+   "choices": [
+    "Lufta inneholder for lite oksygen til å kunne blandes",
+    "Små oljerester kan samle seg i utstyr som siden får oksygen",
+    "Lufta er for tørr til å blande seg med rent oksygen",
+    "Lufta har for lavt trykk til å komme oppå oksygenet"
+   ],
+   "answer": 1,
+   "explanation": "Luft til blanding må derfor filtreres strengere enn vanlig pusteluft.",
+   "optionExplanations": [
+    "Luft har alltid omtrent samme oksygenandel.",
+    "Dette er riktig.",
+    "Tørr luft er ønskelig.",
+    "Kompressoren gir høyt trykk."
+   ]
+  },
+  {
+   "id": "gass-kompatibel-06",
+   "chapter": "kompatibel",
+   "prompt": "Hvordan bør 40 %-regelen forstås?",
+   "choices": [
+    "Alt under 40 % er helt uten brannfare",
+    "Flaska kan aldri inneholde mer enn 40 % av trykket som oksygen",
+    "Alt over 40 % er forbudt å puste for dykkere",
+    "En grov bransjegrense, mens risikoen øker lenge før"
+   ],
+   "answer": 3,
+   "explanation": "Noen behandler alt over luft som rent oksygen. Følg utstyrsleverandøren.",
+   "optionExplanations": [
+    "Brannfaren øker gradvis med andel og trykk.",
+    "Regelen gjelder andel i pustegass og krav til utstyr, ikke et forbud.",
+    "Rikere blandinger brukes til dekompresjon med riktig opplæring.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "gass-kompatibel-07",
+   "chapter": "kompatibel",
+   "prompt": "Hva er fordelen med få krappe bend i et oksygenrør?",
+   "choices": [
+    "Gassen blandes bedre med luft før fylling",
+    "Trykket i banken blir høyere enn før",
+    "Manometeret viser mer stabil temperatur",
+    "Partikler treffer veggen med mindre kraft"
+   ],
+   "answer": 3,
+   "explanation": "Treff fra partikler kan gi nok varme til antenning.",
+   "optionExplanations": [
+    "Blandingen skjer ikke ved hjelp av bend.",
+    "Rørformen øker ikke trykket.",
+    "Manometeret måler trykk.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "gass-kompatibel-08",
+   "chapter": "kompatibel",
+   "prompt": "Hva avgjør hvor kraftig det brenner når oksygenet først er antent?",
+   "choices": [
+    "Fargen og størrelsen på flaska",
+    "Bare oksygenandelen i gassen",
+    "Både oksygenandelen og trykket",
+    "Bare trykket i slangene"
+   ],
+   "answer": 2,
+   "explanation": "Sammen bestemmer de hvor mye oksygen som er tilgjengelig.",
+   "optionExplanations": [
+    "Det har ingen betydning.",
+    "Trykket teller også.",
+    "Dette er riktig.",
+    "Andelen teller også."
+   ]
+  },
+  {
+   "id": "gass-blanding-01",
+   "chapter": "blanding",
+   "prompt": "I deltrykksmetoden for nitrox, hva fylles vanligvis først i en tom flaske?",
+   "choices": [
+    "Luft, og deretter oksygen til sluttrykket",
+    "Oksygen, og deretter luft til sluttrykket",
+    "Oksygen og luft samtidig fra hver sin slange",
+    "Nitrogen, og deretter oksygen til sluttrykket"
+   ],
+   "answer": 1,
+   "explanation": "Oksygen måles mest nøyaktig og håndteres ved lavt trykk når det fylles først.",
+   "optionExplanations": [
+    "Da må oksygen fylles mot høyt trykk, som øker risikoen.",
+    "Dette er riktig.",
+    "Det er ikke deltrykksmetoden.",
+    "Luft brukes til topping, ikke rent nitrogen."
+   ]
+  },
+  {
+   "id": "gass-blanding-02",
+   "chapter": "blanding",
+   "prompt": "Du blander trimix med deltrykk. Hva fylles vanligvis først?",
+   "choices": [
+    "Luft",
+    "Nitrox fra bank",
+    "Helium",
+    "Argon"
+   ],
+   "answer": 2,
+   "explanation": "Helium fylles først, så oksygen, og luft til slutt.",
+   "optionExplanations": [
+    "Luft brukes til å toppe til slutt.",
+    "Metoden bygger på rene gasser først og luft sist.",
+    "Dette er riktig.",
+    "Argon er draktgass og skal ikke i pustegassen."
+   ]
+  },
+  {
+   "id": "gass-blanding-03",
+   "chapter": "blanding",
+   "prompt": "Hvorfor bør fyllingen gå sakte?",
+   "choices": [
+    "Mindre oppvarming gir lavere brannfare og riktigere trykk",
+    "Sakte fylling gjør at oksygenandelen øker av seg selv",
+    "Sakte fylling fjerner olje og fukt fra gassen",
+    "Sakte fylling gjør at flaska rommer flere liter vann"
+   ],
+   "answer": 0,
+   "explanation": "Rask fylling varmer gassen, og manometeret viser da mer enn det blir når den er kald.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Andelen bestemmes av hva som fylles.",
+    "Filtrene gjør det, ikke farten.",
+    "Flaskevolumet er uendret."
+   ]
+  },
+  {
+   "id": "gass-blanding-04",
+   "chapter": "blanding",
+   "prompt": "En varm, nylig fylt flaske viser 210 bar. Hva skjer når den kjøles ned?",
+   "choices": [
+    "Trykket er uendret så lenge kranen er stengt",
+    "Trykket synker, men blandingen er den samme",
+    "Trykket stiger, og oksygenandelen øker",
+    "Trykket synker fordi oksygenet skiller seg ut"
+   ],
+   "answer": 1,
+   "explanation": "Trykket følger temperaturen når volumet er fast.",
+   "optionExplanations": [
+    "Temperaturen endrer trykket også i en stengt flaske.",
+    "Dette er riktig.",
+    "Kaldere gass gir lavere trykk.",
+    "Gassene skiller seg ikke ved vanlig nedkjøling."
+   ]
+  },
+  {
+   "id": "gass-blanding-05",
+   "chapter": "blanding",
+   "prompt": "Hva er feilen hvis du regner oksygenpåfyllet for en flaske med restgass som om den var tom?",
+   "choices": [
+    "Du tar ikke med oksygenet som allerede finnes",
+    "Du får alltid for lavt sluttrykk i flaska",
+    "Du får mer helium enn planlagt i blandingen",
+    "Du får alltid for lite oksygen i ferdig blanding"
+   ],
+   "answer": 0,
+   "explanation": "Resten har sin egen andel, og den må trekkes inn i regnestykket.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Du topper fortsatt med luft til ønsket trykk.",
+    "Det er ikke helium i en nitroxfylling.",
+    "Resultatet avhenger av om resten er rikere eller fattigere enn luft."
+   ]
+  },
+  {
+   "id": "gass-blanding-06",
+   "chapter": "blanding",
+   "prompt": "Målt oksygen er litt for høyt etter fylling til fullt trykk. Hva er det riktige?",
+   "choices": [
+    "Merke flaska med den bestilte verdien og levere den ut",
+    "Fyll mer oksygen for å få en jevnere blanding",
+    "Slippe ut noe gass, topp med luft og analyser på nytt",
+    "La flaska stå til neste dag så andelen synker"
+   ],
+   "answer": 2,
+   "explanation": "Luft senker andelen. Ny beregning og måling må til.",
+   "optionExplanations": [
+    "Merkingen skal vise det som er målt.",
+    "Det øker andelen enda mer.",
+    "Dette er riktig.",
+    "Andelen synker ikke av seg selv."
+   ]
+  },
+  {
+   "id": "gass-blanding-07",
+   "chapter": "blanding",
+   "prompt": "Hva kjennetegner kontinuerlig blanding?",
+   "choices": [
+    "Oksygen blandes inn i lufta før kompressoren",
+    "Oksygen fylles i flaska før luft tilsettes",
+    "Lufta presses gjennom en membran uten oksygen",
+    "Trykket i oksygenflasken økes med en booster"
+   ],
+   "answer": 0,
+   "explanation": "Gassen komprimeres ferdig blandet, og andelen følges med analysator.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Det er deltrykksmetoden.",
+    "Det er et membransystem.",
+    "Det er bruk av gassforsterker."
+   ]
+  },
+  {
+   "id": "gass-blanding-08",
+   "chapter": "blanding",
+   "prompt": "Hva gjør et membransystem?",
+   "choices": [
+    "Tilsetter rent oksygen direkte i dykkerens egen flaske",
+    "Øker oksygentrykket så flasker kan toppes helt",
+    "Fjerner karbonmonoksid fra flasker etter fylling",
+    "Skiller ut noe nitrogen, så gassen blir rikere på oksygen"
+   ],
+   "answer": 3,
+   "explanation": "Ingen oksygenflasker trengs, men utstyret er dyrt og andelen begrenset.",
+   "optionExplanations": [
+    "Membranen arbeider med luft.",
+    "Det er en booster.",
+    "Filtrering er en annen oppgave.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "gass-blanding-09",
+   "chapter": "blanding",
+   "prompt": "Hvorfor må en kompressor brukt til kontinuerlig blanding være egnet for det?",
+   "choices": [
+    "Den må kunne måle dykkerens forbruk",
+    "Den må kjøle gassen så den blir flytende",
+    "Den må kunne fylle rent oksygen i alle flasker",
+    "Den komprimerer gass med mer oksygen enn luft"
+   ],
+   "answer": 3,
+   "explanation": "Smøring, materialer og temperatur må tåle den rikere gassen.",
+   "optionExplanations": [
+    "Det har ikke kompressoren noe med.",
+    "Gassen skal ikke bli flytende.",
+    "Kontinuerlig blanding komprimerer ikke rent oksygen.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "gass-blanding-10",
+   "chapter": "blanding",
+   "prompt": "Hva er en viktig ulempe ved å bruke booster med stor forskjell mellom inn- og uttrykk?",
+   "choices": [
+    "Den blir lite effektiv og gir mer varme",
+    "Den kan ikke tømme forrådsflasker i det hele tatt",
+    "Den gir lavere trykk ut enn den får inn",
+    "Den gjør oksygen om til vanlig luft"
+   ],
+   "answer": 0,
+   "explanation": "Forsterkningen har praktiske grenser, og varmen gir risiko med oksygen.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Å utnytte forrådet er nettopp en fordel.",
+    "Den skal øke trykket.",
+    "En booster endrer bare trykket."
+   ]
+  },
+  {
+   "id": "gass-analyse-01",
+   "chapter": "analyse",
+   "prompt": "Hvorfor kalibreres en oksygenanalysator ofte mot vanlig luft før måling?",
+   "choices": [
+    "Lufta har en kjent og stabil oksygenandel",
+    "Lufta fjerner fukt fra flaska di",
+    "Lufta nullstiller alderen på cellen",
+    "Lufta er den eneste gassen cellen tåler"
+   ],
+   "answer": 0,
+   "explanation": "Analysatoren trenger et kjent punkt å regne fra.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Kalibrering gjør ingenting med flaska.",
+    "Cellen eldes uansett.",
+    "Cellen måler også rikere gass."
+   ]
+  },
+  {
+   "id": "gass-analyse-02",
+   "chapter": "analyse",
+   "prompt": "Hva kan skje når en oksygencelle blir gammel og ikke lenger følger med ved høy andel?",
+   "choices": [
+    "Den viser høyere oksygen enn det faktisk er",
+    "Den viser alltid nøyaktig null i all gass",
+    "Den slutter å virke i luft, men ikke i rikere gass",
+    "Den viser lavere oksygen enn det faktisk er"
+   ],
+   "answer": 3,
+   "explanation": "Da kan du tro at gassen tåler større dybde enn den gjør.",
+   "optionExplanations": [
+    "Den typiske feilen er at utslaget flater ut.",
+    "Feilen kan være skjult og gi troverdige tall.",
+    "Feilen viser seg gjerne først ved høy andel.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "gass-analyse-03",
+   "chapter": "analyse",
+   "prompt": "Hvem bør analysere flaska før den tas i bruk?",
+   "choices": [
+    "Bare dykkelederen, rett før oppstigningen",
+    "Den som fyller, og dykkeren som skal bruke den",
+    "Ingen, hvis beregningen er kontrollert to ganger",
+    "Bare den som fyller, siden de kjenner anlegget"
+   ],
+   "answer": 1,
+   "explanation": "To uavhengige kontroller fanger feil, og dykkeren tar eierskap til gassen.",
+   "optionExplanations": [
+    "Analysen må være gjort før dykket.",
+    "Dette er riktig.",
+    "Regning erstatter ikke måling.",
+    "Dykkeren må vite selv hva flaska inneholder."
+   ]
+  },
+  {
+   "id": "gass-analyse-04",
+   "chapter": "analyse",
+   "prompt": "Hvilke opplysninger er viktigst på merkelappen til en nitroxflaske?",
+   "choices": [
+    "Fylletrykk og antall tidligere dykk",
+    "Flaskens farge, eier og kjøpsdato",
+    "Målt oksygen, maksdybde, dato og signatur",
+    "Bestilt oksygen og navnet på kompressoren"
+   ],
+   "answer": 2,
+   "explanation": "Da vet man hva som er i flaska, hvor dypt den kan brukes og hvem som målte.",
+   "optionExplanations": [
+    "Trykk alene sier ikke hva du puster.",
+    "Det sier ikke noe om innholdet.",
+    "Dette er riktig.",
+    "Bestilt verdi er ikke det samme som målt."
+   ]
+  },
+  {
+   "id": "gass-analyse-05",
+   "chapter": "analyse",
+   "prompt": "Hva er formålet med en fyllelogg?",
+   "choices": [
+    "Gi grunnlag for å sløyfe analysen neste gang samme flaske fylles",
+    "Regne ut nitrogengruppen til den som dykker",
+    "Erstatte merkelappen på flaska til medlemmet",
+    "Spore fyllingene og vise at mottakeren har kontrollert gassen"
+   ],
+   "answer": 3,
+   "explanation": "Den gir sporbarhet og tydelig ansvar.",
+   "optionExplanations": [
+    "Hver fylling må analyseres.",
+    "Det gjøres med tabell eller computer.",
+    "Flaska skal fortsatt merkes.",
+    "Dette er riktig."
+   ]
+  },
+  {
+   "id": "gass-analyse-06",
+   "chapter": "analyse",
+   "prompt": "Du analyserer og får et tall langt fra det beregnede. Hva sjekker du før du går videre?",
+   "choices": [
+    "At merkelappen har riktig farge og størrelse",
+    "Kalibrering, celle og at gassen er godt blandet",
+    "At flaska står rett opp mens den brukes",
+    "Ingenting, beregningen gjelder foran målingen"
+   ],
+   "answer": 1,
+   "explanation": "Både måleren og fyllingen kan være feil, og flaska skal ikke ut før avviket er forklart.",
+   "optionExplanations": [
+    "Merkelappen påvirker ikke målingen.",
+    "Dette er riktig.",
+    "Stillingen forklarer ikke avviket.",
+    "Målingen skal aldri overses."
+   ]
+  },
+  {
+   "id": "gass-analyse-07",
+   "chapter": "analyse",
+   "prompt": "Hvorfor kontrolleres pustelufta fra et fylleanlegg jevnlig med prøve?",
+   "choices": [
+    "For å finne ut hvor mye helium lufta har",
+    "For å avdekke forurensning som CO, CO2 og olje",
+    "For å kontrollere volumet på flaskene",
+    "For å bestemme maksdybden for trykkluft"
+   ],
+   "answer": 1,
+   "explanation": "Slikt kan ikke luktes sikkert og kan være farlig under trykk.",
+   "optionExplanations": [
+    "Vanlig luft har nesten ikke helium.",
+    "Dette er riktig.",
+    "Volumet er stemplet på flaska.",
+    "Den følger av oksygenandelen og anbefalinger."
+   ]
+  },
+  {
+   "id": "gass-analyse-08",
+   "chapter": "analyse",
+   "prompt": "Hva er karbonmonoksid farlig for i pustegassen?",
+   "choices": [
+    "Det hindrer blodet i å frakte oksygen",
+    "Det øker oppdriften i flaska",
+    "Det gir bare ubehagelig smak uten skade",
+    "Det gjør blandingen brannfarlig i vannet"
+   ],
+   "answer": 0,
+   "explanation": "Det binder seg til de røde blodcellene, og virkningen øker med trykket.",
+   "optionExplanations": [
+    "Dette er riktig.",
+    "Små mengder endrer ikke oppdriften merkbart.",
+    "Det har verken lukt eller smak og kan drepe.",
+    "Faren er forgiftning."
+   ]
+  },
+  {
+   "id": "gass-analyse-09",
+   "chapter": "analyse",
+   "prompt": "Hva er risikoen hvis en argonflaske til drakten forveksles med pustegass?",
+   "choices": [
+    "Du bruker flaska litt raskere enn vanlig",
+    "Du får bare litt dårligere varme i drakten",
+    "Du får oksygenforgiftning på grunt vann",
+    "Du kan miste bevisstheten av oksygenmangel"
+   ],
+   "answer": 3,
+   "explanation": "Ren argon inneholder ikke oksygen. Merking og egne koblinger er viktig.",
+   "optionExplanations": [
+    "Forbruket er ikke problemet.",
+    "Faren er langt større enn varmetapet.",
+    "Argon har ikke oksygen.",
+    "Dette er riktig."
+   ]
+  }
+ ]
+}

@@ -1,15 +1,13 @@
 // The front page of the diving section: one part per depth, with a gauge that
 // follows the reader down.
-import {DIVE_SECTIONS,depthAtScroll,waterAt} from "./dykking-sections.js?v=5462d28c2f9431d2e413a0ef7429e77c61d6239e";
+import {DIVE_SECTIONS,depthAtScroll,waterAt} from "./dykking-sections.js?v=1a73e904d26d864eac57cc3a4d9d838027633a23";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const num=(value,digits)=>value.toLocaleString("nb-NO",{minimumFractionDigits:digits,maximumFractionDigits:digits});
 
 const STEPS=[
-  ["Kartet","Ute nå, og fylles på med nye steder."],
-  ["Utstyret og teknikk","Bygges først, med tegninger du kan trykke på."],
-  ["Øvelser og planlegging","Kommer etterpå, så teknikken er på plass."],
-  ["Eksamen og gass","Kommer til slutt. Alle spørsmål skrives på nytt og kontrolleres."]
+  ["Ute nå","Kart, utstyr, teknikk, planlegging, øving til eksamen og nitrox."],
+  ["Snart","Øvelsene, med animasjoner av hvert grep."]
 ];
 
 function sectionHTML(item){

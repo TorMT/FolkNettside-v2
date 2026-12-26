@@ -1,5 +1,5 @@
 /* The "electronics" loop of a Try it scene: sensors in, remembered values, outputs out, 100 times a second. */
-import {evaluate} from "./formula.js?v=5462d28c2f9431d2e413a0ef7429e77c61d6239e";
+import {evaluate} from "./formula.js?v=1a73e904d26d864eac57cc3a4d9d838027633a23";
 
 const STEP = 0.01;
 
