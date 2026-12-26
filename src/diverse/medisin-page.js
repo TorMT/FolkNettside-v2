@@ -22,7 +22,7 @@ export function medisinPageHTML(){
   return `<main class="section dv diverse-page medisin-page" id="main" tabindex="-1">
     <p class="crumbs"><a href="#/diverse" data-medisin-back>Diverse</a></p>
     <h1>MedisinTimer</h1>
-    <p class="muted">Egne timere og dosehistorikk, lagret på denne enheten. Ingen varsler sendes når siden er lukket.</p>
+    <p class="muted">Egne timere og dosehistorikk, lagret på denne enheten. Ingen varsler sendes når siden er lukket. Logger du inn, får kontoen sin egen liste.</p>
     <p class="medisin-feedback" id="medisin-feedback" role="status"></p>
     <section id="medisin-corrupt-recovery" class="medisin-recovery" hidden role="alert">
       <h2>Lokale data kan ikke leses</h2>
@@ -243,7 +243,7 @@ export function mountMedisin(root,{onBack=()=>{}}={}){
         vaultPassphrase=null;
         root.querySelector("#medisin-vault-passphrase").value="";
       }
-      message("Kryptert synk feilet: "+detail+". Lokale data er ikke tapt; ingen gammel Drive-backup ble overskrevet.");
+      message("Kryptert synk feilet. "+plainError(error)+" Lokale data er ikke tapt; ingen gammel Drive-backup ble overskrevet.");
     }
     finally{
       syncPromise=null;
