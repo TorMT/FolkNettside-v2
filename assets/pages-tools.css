@@ -237,3 +237,9 @@
   .model-inspector-stage .three-components{max-height:180px}
 }
 @media(max-width:360px){.tool-page .tool-intro h1{font-size:33px}.tool-page .tool-intro{flex-wrap:wrap}}
+
+/* OBJ preview: give the workbench a fixed height so its panel scrolls instead of stretching the drawing. */
+@media(min-width:901px){
+  .viewer-canvas>.obj-viewer{height:100%;min-height:0;overflow:hidden}
+  .viewer-canvas .obj-viewer-scene{min-height:0;height:100%}
+}

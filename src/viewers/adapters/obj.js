@@ -41,7 +41,7 @@ export async function render(container,resource){
     if(token!==generation){view.cleanup?.();return}
     current=view;
     container.querySelector(".obj-viewer-units [role=status]").textContent=
-      model.components.length+" deler · enhet: "+picker.selectedOptions[0].textContent+
+      model.components.length+(model.components.length===1?" del":" deler")+" · enhet: "+picker.selectedOptions[0].textContent+
       ". Kun visning, ikke kontrollert for styrke eller Hydro.";
   }
   await reload();
