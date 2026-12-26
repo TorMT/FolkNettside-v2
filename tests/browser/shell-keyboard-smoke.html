@@ -25,17 +25,17 @@ try{
   await until(()=>get("#home")&&get(".topbar"),"initial site shell");
   check(get("#home").tagName==="BUTTON"&&get("#home").type==="button",
     "Brand is not a native button");
-  check(get("#home").getAttribute("aria-label")==="Go to Projects",
+  check(get("#home").getAttribute("aria-label")==="FolkNettside, til forsiden",
     "Brand lacks destination label");
   await visit("/about","main");
   get("#home").focus();
   check(doc().activeElement===get("#home"),"Brand cannot receive keyboard focus");
   get("#home").click();
-  await until(()=>win().location.hash==="#/portfolio"&&get(".hero"),"brand navigation");
+  await until(()=>win().location.hash==="#/portfolio"&&get(".home"),"brand navigation");
   await visit("/courses",".course-grid");
   check(doc().querySelectorAll('[data-go="/courses"][aria-current="page"]').length>=1,
     "Active Courses route not announced");
-  if(width<=760){
+  if(width<=1000){
     const more=()=>get("[data-mobile-more-toggle]");
     const menu=()=>get("#mobile-more-menu");
     more().click();

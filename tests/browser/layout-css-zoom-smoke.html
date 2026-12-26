@@ -59,7 +59,7 @@ try{
    const main=doc().querySelector(selector);
    check(visible(main),route+" main area disappeared at "+factor+"x");
    overflowDiagnostics(route,factor);
-   const navigation=doc().querySelector(".mobile-nav");
+   const navigation=doc().querySelector("[data-mobile-more-toggle]");
    check(visible(navigation),"Zoom layout missing mobile navigation at "+factor+"x");
    const allVisibleControls=[...doc().querySelectorAll("button,a[href],input:not([type=hidden]),select")]
      .filter(visible);

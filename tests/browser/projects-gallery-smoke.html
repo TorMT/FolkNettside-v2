@@ -9,7 +9,7 @@ const wait=async(fn,message)=>{for(let i=0;i<180;i++){
 }throw Error(message)};
 try{
  const frame=document.createElement("iframe");
- frame.src="../../index.html#/portfolio";
+ frame.src="../../index.html#/projects";
  frame.style.cssText="width:100%;height:780px;border:0";
  document.body.append(frame);
  const doc=()=>frame.contentDocument;
@@ -26,9 +26,9 @@ try{
    card.querySelector("[data-project-image-fallback]:not([hidden])")),
    "Every project requires its source image, intentional illustration-free placeholder, or error fallback");
  const remainingImages=[...cards].flatMap(card=>[...card.querySelectorAll("img.project-card-image")]);
- // The only source projectImageURL() allows: an image checked in under ./assets/demos/<slug>/img/.
+ // Images are checked in: the picture of a 3D scene, or one under ./assets/demos/<slug>/img/.
  check(remainingImages.every(img=>
-   /^\.\/assets\/demos\/[a-z0-9][a-z0-9-]*\/img\/[a-z0-9][a-z0-9-]*\.(?:png|jpe?g|webp)$/.test(img.getAttribute("src"))),
+   /^\.\/assets\/scenes\/[a-z0-9-]+\.webp$|^\.\/assets\/demos\/[a-z0-9][a-z0-9-]*\/img\/[a-z0-9][a-z0-9-]*\.(?:png|jpe?g|webp)$/.test(img.getAttribute("src"))),
    "Any remaining project image must have an allowlisted portfolio source");
  const first=doc().querySelector('.project-row[data-project="equipment-mount-fixture"]');
  check(first,"Dive computer project not found");
@@ -61,7 +61,7 @@ try{
    "Original source caption must remain after media failure");
  check(doc().querySelector('.project-detail a[href$="dive-computer-mount.pdf"]'),
    "Existing project PDF unavailable");
- const back=doc().querySelector('.project-detail .crumbs a[href="#/portfolio"]');
+ const back=doc().querySelector('.project-detail .crumbs a[href="#/projects"]');
  check(back,"Project detail has no native Portfolio back link");
  back.click();
  await wait(()=>doc()?.querySelectorAll(".project-row-link").length>=7,

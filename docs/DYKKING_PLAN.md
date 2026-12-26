@@ -21,7 +21,7 @@ En dykker på CMAS P1–P2 skal kunne se hvordan utstyret virker, øve på tekni
 
 Når en del er ferdig, får den `route` i `src/dykking/dykking-sections.js`. Da bytter samlesiden «Under arbeid» med en knapp.
 
-Hovedmenyen: legg «Dykking» i `PRIMARY_NAV` etter at PR #358 er flettet, og la tilbakeknappen i kartet gå til `/dykking`. PR #358 bestemmer menyen, så det gjøres ikke før.
+«Dykking» er et eget punkt i hovedmenyen, og tilbakeknappen i kartet går til samlesiden.
 
 ## Regler som gjelder alle pakkene
 
@@ -99,7 +99,7 @@ For blenderkurs. Maksdybde, oksygentrykk og ekvivalent luftdybde med figur. Delt
 1. **A** lager felles kode og vesten. Den vises fram før resten bygges, så stilen er avklart.
 2. **B**, **C** og **D** samtidig.
 3. **E** og **F** samtidig, når `dive-physics.js` er testet.
-4. Menypunkt, søk i `buildSearchIndex` og siste gjennomgang.
+4. Søk i `buildSearchIndex` og siste gjennomgang.
 
 Hver pakke er én PR og eier bare egne filer: `src/dykking/<del>.js`, `assets/dykking-<del>.css`, `data/dykking/<del>*.json` og `tests/dykking-<del>.test.mjs`. Endringer i `src/app.js`, `lazy-routes.js` og `dykking-sections.js` gjøres av den som fletter.
 

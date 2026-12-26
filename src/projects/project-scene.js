@@ -60,7 +60,7 @@ export function renderProjectSceneSection(project,{projects=[]}={}){
       <div class="ps-callouts" data-ps-callouts aria-hidden="true"></div>
       <p class="ps-status" data-ps-status role="status"></p>
     </div>
-    <div class="ps-head"><a class="ps-back" href="#/portfolio">Alle prosjekter</a><p class="ps-badge">${esc(badge)}</p>
+    <div class="ps-head"><a class="ps-back" href="#/projects">Alle prosjekter</a><p class="ps-badge">${esc(badge)}</p>
       <h1 id="ps-title">${esc(project.shortTitle||project.title)}</h1><p class="ps-lead">${esc(scene.lead||project.summary)}</p></div>
     <div class="ps-body">
       <div class="ps-tabs" role="tablist" aria-label="Om prosjektet">${tabs.map(([id,label],i)=>`<button type="button" role="tab" id="ps-tab-${id}" aria-controls="ps-panel-${id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${label}</button>`).join("")}</div>

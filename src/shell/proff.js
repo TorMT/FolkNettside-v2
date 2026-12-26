@@ -1,9 +1,11 @@
 // The professional view behind /proff: the same site with projects, tools, CV and contact, and without
 // school work. Hidden, not protected: nothing in this view leads to courses, hand-ins, quizzes or Diverse.
 // The address is <site>/?proff#/route, so ordinary "#/route" links stay inside the view.
+import {renderTopShell} from "./navigation.js";
+
 const KEY="folk.proff";
 const TOOLS=["python","fluid","periodic","coolprop","crystal","chemistry-editor","model-inspector"];
-const ALLOWED=new RegExp("^/(?:$|portfolio/?$|about$|cv$|contact$|settings/privacy$|projects/[^/]+$|engineering(?:/|$)|tools$|tools/(?:"+TOOLS.join("|")+")$)");
+const ALLOWED=new RegExp("^/(?:$|portfolio/?$|projects$|about$|cv$|contact$|settings/privacy$|projects/[^/]+$|engineering(?:/|$)|tools$|tools/(?:"+TOOLS.join("|")+")$)");
 const HOSTED_FILE=/\.(?:pdf|zip|step|stl|3mf|f3z)$/i;
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 
@@ -37,18 +39,16 @@ export function proffCV(cv){
   return {...cv,projects:clean(cv.projects),updates:clean(cv.updates)};
 }
 
-const NAV=[["portfolio","Prosjekter","/portfolio","◇"],["tools","Verktøy","/tools","⌁"],["about","Om meg","/about","○"],["cv","CV","/cv","▤"],["contact","Kontakt","/contact","✉"]];
+export const PROFF_NAV=[
+  {id:"projects",label:"Prosjekter",route:"/projects"},
+  {id:"tools",label:"Verktøy",route:"/tools"},
+  {id:"about",label:"Om meg",route:"/about"},
+  {id:"cv",label:"CV",route:"/cv"},
+  {id:"contact",label:"Kontakt",route:"/contact"}
+];
 export function renderProffShell(active){
-  const current=active==="courses"||active==="engineering"?"tools":active;
-  const buttons=icons=>NAV.map(([id,label,route,icon])=>`<button type="button" data-go="${route}"${id===current?' class="active" aria-current="page"':""}>${icons?`<span aria-hidden="true">${icon}</span>`:""}${label}</button>`).join("");
-  return `<button type="button" class="skip-to-content" data-skip-content>Hopp til innholdet</button>
-  <header class="topbar proff-topbar">
-    <button type="button" class="brand" id="home"><span class="brand-mark" aria-hidden="true"></span>Tor Markus Tønnessen</button>
-    <span class="top-spacer"></span>
-    <nav class="nav" aria-label="Hovedmeny">${buttons(false)}</nav>
-    <div class="top-actions"><button type="button" class="icon-btn" data-search-open aria-label="Søk">⌕</button></div>
-  </header>
-  <nav class="mobile-nav" aria-label="Hovedmeny">${buttons(true)}</nav>`;
+  return renderTopShell(active,{brand:"Tor Markus Tønnessen",primary:PROFF_NAV,secondary:[],signIn:false})
+    .replace('class="topbar"','class="topbar proff-topbar"');
 }
 
 const WORK=[
@@ -68,10 +68,6 @@ export function proffToolsHTML(){
   return `<main class="section proff-tools"><h1>Verktøy</h1><p>Beregnings- og modellverktøy jeg har laget for nettleseren.</p>
     <ul>${WORK.map(([route,title,text])=>`<li><a href="#${route}"><strong>${esc(title)}</strong><span>${esc(text)}</span></a></li>`).join("")}</ul></main>`;
 }
-export function proffHeroHTML(){
-  return `<section class="section proff-hero"><h1>Marin teknikk, fra beregning til bygg</h1><p>Prosjektene mine innen design, beregning og programvare. De pågående kommer først.</p></section>`;
-}
-
 /** Where a link may lead: "keep", "remove", or "local" for pages of this site outside the app. */
 export function proffLink(href,site){
   if(!href)return "keep";

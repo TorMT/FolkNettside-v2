@@ -22,7 +22,6 @@
 @media(max-width:760px){.diverse-page{min-height:calc(100vh - 52px)}.diverse-hero{display:grid;gap:14px;padding:24px 16px 20px}.diverse-hero h1{font-size:32px}.diverse-hero p{font-size:12.5px;line-height:1.5}.diverse-session-card{min-width:0;max-width:none}.diverse-grid{grid-template-columns:1fr;gap:10px;padding:16px 12px 20px}.diverse-card{min-height:0;padding:15px}.diverse-architecture-note{margin:0 12px 28px}}
 
 /* Bunnmenyen på mobil: én kolonne per knapp, uansett hvor mange det er (ellers havner «More» på en usynlig rad nr. to) */
-@media(max-width:760px){.mobile-nav{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}
 
 /* Sandalen Gård migration bridge */
 .sandalen-hero .btn{flex:0 0 auto}
