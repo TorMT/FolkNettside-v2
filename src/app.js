@@ -1008,10 +1008,10 @@ async function crystalToolPage(){
   };
   const rerender=()=>{crystalToolState=readState();crystalToolPage()};
   app.querySelector("#crystal-type")?.addEventListener("change",()=>{crystalToolState={...readState(),edits:[]};crystalToolPage()});
-  app.querySelector("#crystal-preset")?.addEventListener("change",event=>{
+  app.querySelector("#crystal-preset")?.addEventListener("change",async event=>{
     const value=event.target.value;
     if(value){
-      const preset={Na:"sc",Fe:"bcc",Cu:"fcc",Al:"fcc",Ni:"fcc",Si:"diamond",C:"diamond",MgAl2O4:"spinel",Fe3O4:"spinel"}[value];
+      const preset=(await import("./tools/crystal-structures-core.js")).crystalPreset(value)?.structure;
       crystalToolState={...readState(),preset:value,type:preset||crystalToolState.type,edits:[]};
       crystalToolPage();
     }else{
@@ -1046,7 +1046,10 @@ async function crystalToolPage(){
     crystalToolState={...readState(),manualRadius:0,manualColor:""};
     crystalToolPage();
   });
-  for(const id of ["#crystal-x","#crystal-y","#crystal-z","#crystal-radius","#crystal-color","#crystal-h","#crystal-k","#crystal-l"]){
+  for(const id of ["#crystal-h","#crystal-k","#crystal-l"]){
+    app.querySelector(id)?.addEventListener("change",rerender);
+  }
+  for(const id of ["#crystal-x","#crystal-y","#crystal-z","#crystal-radius","#crystal-color"]){
     app.querySelector(id)?.addEventListener("change",()=>{crystalToolState=readState()});
   }
   app.querySelector("#crystal-add-edit")?.addEventListener("click",()=>{

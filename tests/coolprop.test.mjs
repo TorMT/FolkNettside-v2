@@ -465,3 +465,10 @@ test("superheated course table generator accepts T,P rows",()=>{
   assert.equal(row.H,300);
   assert.equal(row.Phase,"Gass / overhetet damp");
 });
+
+test("a state CoolProp cannot solve is an error, not a page of empty values",()=>{
+  // CoolProp answers impossible input with Infinity and only echoes what was given.
+  const engine={propsSI:(out,a,av,b,bv)=>out===a?av:out===b?bv:Infinity,phaseSI:()=>Infinity};
+  assert.throws(()=>computeState(engine,{fluid:"Water",input1:"T",value1:-100,input2:"P",value2:1}),/Fant ingen tilstand/);
+  assert.throws(()=>computeState(engine,{fluid:"Water",input1:"T",value1:20,input2:"H",value2:100}),/kan ikke regne ut/);
+});
