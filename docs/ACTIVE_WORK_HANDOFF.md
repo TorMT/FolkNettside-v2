@@ -470,3 +470,13 @@ Branch `feat/korkemater-stempel`: second model `korkemagasin-stempel` under the 
 ## Dykking: fem deler ute — 2026-12-26
 
 Branch `feat/dykking-sider`: `#/dykking/utstyr`, `teknikk`, `planlegg`, `eksamen` and `gass` are open from the front page. `#/dykking/ovelser` is built, but stays closed on the front page until `src/dykking/driller.js` (animated drills, `mountDrills(root)`) is merged. The diver in `src/dykking/teknikk-dykker.js` is shared; do not draw another one. All 116 questions were answered blind by a second model and compared with the key: 114 agreed, and the key was right in the other two. First aid was checked against the 2024 diving injury poster from Haukeland and nhi.no. The kick motions and the trim model are simplified, and an instructor should look at them. Unit and Chrome tested at 320, 390 and 1440 px.
+
+## New look and Engineering — 2026-12-26 (PR #367)
+
+- Every page uses `assets/pages.css` (rules in AGENTS.md, "Look of the site"). Dark is the default mode; `sunset` is the default accent.
+- Engineering: start page at `/engineering`, views at `/engineering/{model,hydro,structure,resistance,propulsion}`, shared parts in
+  `src/engineering/workspace-shell.js`, Norwegian messages in `src/engineering/messages.js` (the core still reports in English).
+- `src/hydro/hydro-client.js` ties each answer to the model it was asked for; the worker keeps the last three models.
+- Served from `src/vendor/`: three.js, JSZip, Kekule, KaTeX, highlight.js, PDF.js. Still external: Leaflet, the STEP reader, CoolProp helpers and
+  Google sign-in where used.
+- After the redesign every function was tried in a browser and repaired, area by area.

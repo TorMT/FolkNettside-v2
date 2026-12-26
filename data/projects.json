@@ -1821,8 +1821,8 @@
     "gallery": [
       {
         "src": "./assets/demos/dive-explorer/img/dive-explorer.webp",
-        "alt": "Kartgrensesnitt fra det eksisterende Dive Explorer-prosjektet",
-        "caption": "Dive Explorer: kart og filtrering av dykkesteder"
+        "alt": "Kart med dykkesteder og filtre",
+        "caption": "Kart og filtrering av dykkesteder"
       }
     ],
     "files": [],
@@ -1861,8 +1861,8 @@
     "gallery": [
       {
         "src": "./assets/demos/code-file-viewers/img/code-viewer.webp",
-        "alt": "Kodeviser fra den opprinnelige engineering-porteføljen",
-        "caption": "Kode- og filvisning i nettleseren"
+        "alt": "Python-kode med fargemerking og knapper for å kjøre den",
+        "caption": "Python kan endres og kjøres i nettleseren"
       }
     ],
     "files": [],
@@ -1901,8 +1901,8 @@
     "gallery": [
       {
         "src": "./assets/demos/coolprop-workbench/img/coolprop-workbench.webp",
-        "alt": "CoolProp-grensesnitt hentet fra den eksisterende engineering-porteføljen",
-        "caption": "CoolProp: fluiddata og termodynamiske egenskaper"
+        "alt": "Trykk mot entalpi for vann, med metningskurven og et beregnet punkt",
+        "caption": "Diagram for vann med det beregnede punktet"
       }
     ],
     "files": [],
@@ -1940,8 +1940,8 @@
     "gallery": [
       {
         "src": "./assets/demos/crystal-viewer/img/krystall-viewer.webp",
-        "alt": "3D-krystallstrukturviewer fra engineering-porteføljen",
-        "caption": "Krystallstruktur: interaktiv tredimensjonal visualisering"
+        "alt": "Krystallstruktur i 3D med to slags atomer",
+        "caption": "Strukturen kan snus og måles"
       }
     ],
     "files": [],
@@ -1979,8 +1979,8 @@
     "gallery": [
       {
         "src": "./assets/demos/periodic-table/img/periodic-table-viewer.webp",
-        "alt": "Periodisk tabell fra engineering-porteføljen",
-        "caption": "Filtrerbar periodisk tabell"
+        "alt": "Periodesystem med symbol, navn og atommasse",
+        "caption": "Velg selv hvilken verdi som vises i rutene"
       }
     ],
     "files": [],
