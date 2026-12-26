@@ -165,7 +165,12 @@ export function brewingPageHTML({account={}}={}){
   </main>`;
 }
 
-function loadScript(src){
+// The deploy stamps this module with ?v=<build>. The plain scripts get the same stamp, so a
+// visitor never runs last week's analysis under today's page.
+export const versioned=(src,own=import.meta.url)=>src+new URL(own).search;
+
+function loadScript(file){
+  const src=versioned(file);
   return new Promise((resolve,reject)=>{
     const script=document.createElement("script");
     script.src=src;
