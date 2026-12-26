@@ -21,6 +21,7 @@ import {sacCurvePanelHTML} from "./engineering/sac-panel.js";
 import {combinePointWeights,pointWeightsFromLines} from "./hydro/point-loads.js";
 import {areaLoadsFromLines,combineHullLoading} from "./hydro/hull-loading.js";
 import {bindProjectTabs,findProject,renderProjectCard,renderProjectDetail} from "./components/project-card.js";
+import {mountProjectScene,renderProjectSceneSection} from "./projects/project-scene.js";
 import {bindProjectImageFallback} from "./components/project-image-fallback.js";
 import {buildSearchIndex} from "./search/search-index.js";
 import {createSearchController} from "./components/search-dialog.js";
@@ -193,6 +194,7 @@ let themeStudioState={mode:"manual",name:"custom-theme",colors:{},palette:[],ima
 let settingsSection="appearance";
 let diveMapCleanup=null;
 let diveMapMountId=0;
+let projectSceneCleanup=null;
 let kisssoftCleanup=null;
 let cadToolCleanup=null;
 let gerberCleanup=null;
@@ -490,9 +492,10 @@ function projectPage(slug){
   if(!project)return notFoundPage("Project was not found.");
   if(project.slug!==slug)history.replaceState(null,"","#/projects/"+encodeURIComponent(project.slug));
   document.documentElement.dataset.lens="portfolio";
-  app.innerHTML=top("portfolio")+renderProjectDetail(project)+'<div class="preview-badge">Physical + digital engineering portfolio</div>';
+  app.innerHTML=top("portfolio")+renderProjectDetail(project,{scene:renderProjectSceneSection(project,{projects})});
   bindNav();
   bindProjectTabs(app);
+  projectSceneCleanup=mountProjectScene(app,project);
 }
 
 function gamesPage(){
@@ -2634,7 +2637,7 @@ function disposeActiveViewer(){
 async function viewerPage(info){const course=getCourse(info.semester,info.code),resource=course?.resources[info.resourceIndex];if(!course||!resource)return notFoundPage("Viewer resource was not found.");app.innerHTML=top("courses");bindNav();const holder=document.createElement("div");app.append(holder);app.__viewerHolder=holder;await mountViewer(holder,{...resource,semester:info.semester,courseCode:course.code,courseTitle:course.title,sectionIndex:course.sections.indexOf(resource.section),fileNavigation:courseViewerNeighbors({...course,semester:info.semester},info.resourceIndex)},()=>go(courseRoute(info.semester,course.code)))}
 
 let renderedHash="";
-async function render(){disposeActiveViewer();renderedHash=location.hash;const currentPath=route();if(currentPath!=="/tools/python"){pythonToolCleanup?.();pythonToolCleanup=null;}if(currentPath!=="/tools/vault"){vaultToolCleanup?.();vaultToolCleanup=null;}app.__courseObserver?.disconnect();app.__courseObserver=null;const path=route();
+async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSceneCleanup=null;renderedHash=location.hash;const currentPath=route();if(currentPath!=="/tools/python"){pythonToolCleanup?.();pythonToolCleanup=null;}if(currentPath!=="/tools/vault"){vaultToolCleanup?.();vaultToolCleanup=null;}app.__courseObserver?.disconnect();app.__courseObserver=null;const path=route();
   // Invalidate pending async engineering model loads when navigating to a
   // different route. Otherwise a slow WebGL/model promise may overwrite CAD,
   // KISSsoft, Tools or a document viewer after its page has already mounted.

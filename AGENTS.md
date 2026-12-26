@@ -88,3 +88,7 @@ To move the Build it and Try it tabs of a Claude 3D design to this site, follow
 - Use targeted PRs, unit and browser regression tests, green CI, and report
   remaining limitations. A passing unit test is not proof of live NTNU or
   third-party service support.
+
+## 3D projects ready for prototype
+
+When a project with a 3D model is finished and marked "Klar til prototype", also add its model to the rotation of random models on the front page. Follow "Når prosjektet er klart til prototype" in `docs/CLAUDE_3D_BUILDS.md`. This is a standing instruction from the owner.
