@@ -7168,15 +7168,17 @@
     "Adkomst": "Landdykk",
     "Bunn_terreng": "Sand og vegg",
     "Strøm_fare_forbehold": "Mange badende.",
-    "Observert_dyreliv": null,
+    "Observert_dyreliv": "gylter; torsk; krabbe; flyndre; sjøørret; ål",
     "Mulig_rapportert_dyreliv": null,
     "Vrak_historie": null,
     "Vern_kulturminne": null,
     "Datakvalitet": "B – klubbens egen beskrivelse; posisjon og dybde kan være omtrentlige",
-    "Kilde_IDer": "Klubbliste",
-    "Notater": null,
+    "Kilde_IDer": "Klubbliste;Dykkesiden-forum",
+    "Notater": "Gå ut fra den lille steinstranden, ikke sandstranden. Sikten er omtalt fra 2 til 20 m. Fra innlegg på forumet Dykkesiden, 2003–2004; kan være utdatert.",
     "source_urls": [
-     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf"
+     "https://www.tbgdykk.no/wp-content/uploads/2018/04/TDK_dykkesteder_Tj%C3%B8me.pdf",
+     "https://www.dykkesiden.com/forum/forum/diverse/reisebrev-og-dykkesteder/1914-m%C3%B8kkalasset-v-dr%C3%B8bak",
+     "https://www.dykkesiden.com/forum/forum/diverse/reisebrev-og-dykkesteder/4107-fine-dykkesteder-i-vestfold"
     ],
     "verified_date": "2026-12-21",
     "Fylke": "Vestfold",
@@ -13583,6 +13585,62 @@
     ],
     "verified_date": "2026-12-24",
     "Fylke": "Vestland"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC375",
+    "Navn": "Sletten kai",
+    "Land": "Norge",
+    "Område": "Vestlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Ubekreftet, fra forum",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": 20,
+    "Dybde_max_m": 25,
+    "Adkomst": "Landdykk fra kaia",
+    "Bunn_terreng": "Dekk og steinrøys",
+    "Observert_dyreliv": "mye fisk",
+    "Datakvalitet": "C – gammelt foruminnlegg, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Ved Flesland. Fra innlegg på forumet Dykkesiden, 2007; kan være utdatert. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/reisebrev-og-dykkesteder/22991-fine-dykkesteder-i-bergen-for-nybegynner"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Vestland",
+    "Kommune": "Bergen"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC376",
+    "Navn": "Hjellestad kai",
+    "Land": "Norge",
+    "Område": "Vestlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Ubekreftet, fra forum",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Adkomst": "Landdykk, steintrapp ved kaia",
+    "Strøm_fare_forbehold": "Ferje- og båttrafikk på dagtid.",
+    "Observert_dyreliv": "hummer; krabbe; sjøstjerner",
+    "Datakvalitet": "C – gammelt foruminnlegg, krever stedskontroll",
+    "Kilde_IDer": "Dykkesiden-forum",
+    "Notater": "Fra innlegg på forumet Dykkesiden, 2007; kan være utdatert. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykkesiden.com/forum/forum/diverse/reisebrev-og-dykkesteder/22991-fine-dykkesteder-i-bergen-for-nybegynner"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Vestland",
+    "Kommune": "Bergen"
    }
   }
  ]
