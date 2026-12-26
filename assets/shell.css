@@ -1,0 +1,107 @@
+/* Header, phone menu, front page and project list. */
+.topbar{gap:18px;padding:0 max(20px,calc((100vw - 1320px)/2))}
+.topbar .brand{flex:none;display:inline-flex;align-items:center;gap:11px;min-height:44px;font-size:17px;font-weight:650;letter-spacing:-.02em;white-space:nowrap}
+.topbar .nav{flex:1;display:flex;justify-content:center;gap:4px;min-width:0;height:100%}
+.topbar .nav button{position:relative;min-height:44px;padding:0 13px;font-size:16px;font-weight:500;color:#e6eef2;white-space:nowrap}
+.topbar .nav button:hover{color:#fff}
+.topbar .nav button.active{color:#fff;font-weight:600}
+.top-actions{display:flex;align-items:center;gap:4px;flex:none}
+.topbar .top-actions .icon-btn{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:#fff}
+.topbar .top-actions :is(.icon-btn,.account-chip,.menu-toggle):hover{background:rgb(255 255 255/.12)}
+.topbar .account-chip{height:44px;max-width:190px;padding:0 16px 0 11px;border:1px solid rgb(255 255 255/.4);border-radius:22px;background:none;color:#fff}
+.topbar .account-chip em{max-width:130px;font-size:15px;font-weight:500}
+.topbar .account-chip svg{flex:none}
+.topbar .account-chip.signed-in svg{color:#8fe3b4}
+.menu-toggle{position:relative;display:none;min-height:44px;padding:0 17px;border:1px solid rgb(255 255 255/.45);border-radius:22px;background:none;color:#fff;font-weight:600;cursor:pointer}
+.menu-dot{position:absolute;top:1px;right:3px;width:11px;height:11px;border-radius:50%;background:#ff9a4d}
+.site-menu{display:none}
+.topbar .menu-toggle:focus-visible,.site-menu button:focus-visible{outline:3px solid #f0d380;outline-offset:2px}
+
+@media(max-width:1000px){
+  .topbar .nav{display:none!important}
+  .topbar{gap:8px}.topbar .brand{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .menu-toggle{display:block}.top-settings{display:none!important}
+  .topbar .account-chip{width:44px;padding:0;justify-content:center;border:0}.topbar .account-chip em{display:none}
+  .site-menu:not([hidden]){display:flex;flex-direction:column;position:fixed;z-index:89;inset:58px 0 0;overflow-y:auto;overscroll-behavior:contain;
+    padding:10px 20px calc(24px + env(safe-area-inset-bottom,0px));background:#080c10;color:#fff}
+  :root:has(.site-menu:not([hidden])){overflow:hidden}
+  .site-menu button{display:flex;align-items:center;gap:12px;width:100%;border:0;border-bottom:1px solid rgb(255 255 255/.2);background:none;color:#fff;text-align:left;cursor:pointer}
+  .site-menu-main button{min-height:clamp(52px,9.4vh,72px);padding:0;font-size:clamp(27px,5vh,36px);font-weight:450;letter-spacing:-.04em}
+  .site-menu button.active{color:#ffb27a}
+  .site-menu-more{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:14px}
+  .site-menu-more button{width:auto;min-height:48px;padding:0;border:0;font-size:17px;font-weight:500}
+}
+@media(max-width:760px){.topbar{padding:0 10px 0 16px}.site-menu:not([hidden]){inset:52px 0 0}}
+
+/* Over a 3D scene the header lies on the scene. It gets a ground of its own, so text below stays readable. */
+#app:has(>.home,.ps)>.topbar{background:color-mix(in srgb,#07090c 62%,transparent);border-bottom-color:transparent;backdrop-filter:blur(14px)}
+#app:has(>.home)>.topbar{background:none;backdrop-filter:none}
+
+.home{position:relative;isolation:isolate;overflow:clip;display:grid;grid-template:1fr auto/minmax(0,1fr) auto;gap:26px 40px;box-sizing:border-box;
+  min-height:max(640px,100vh);min-height:max(640px,100svh);margin-top:-58px;padding:92px max(24px,calc((100vw - 1320px)/2)) 28px;
+  background:var(--ps-ground,#07090c);color:#fff;font-size:16px;color-scheme:dark;transition:background .6s}
+.home:focus{outline:none}
+.home :is(a,button):focus-visible{outline:3px solid var(--ps-accent,#ffb27a);outline-offset:4px}
+.home [hidden]{display:none!important}
+.home .ps-stage::after{width:40%}
+.home .ps-glow,.home .ps-poster{left:60%;top:50%}
+.home>:not(.ps-stage){pointer-events:none}.home>:not(.ps-stage) :is(a,button){pointer-events:auto}
+.home-intro{align-self:center;max-width:560px}
+.home h1{margin:0;font-size:clamp(40px,5.1vw,74px);font-weight:400;line-height:1.03;letter-spacing:-.05em;text-wrap:balance}
+.home-lead{max-width:390px;min-height:3.1em;margin:22px 0 26px;color:#d5dce2;font-size:18px;line-height:1.55}
+.home-open{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border:1px solid #fff;border-radius:25px;color:#fff;font-weight:600;text-decoration:none}
+.home-open:hover{background:#fff;color:#07090c}
+.home-areas{align-self:center;display:flex;flex-direction:column;align-items:flex-end}
+.home-areas a{display:flex;align-items:center;min-height:52px;color:#fff;font-size:25px;font-weight:500;letter-spacing:-.03em;text-decoration:none;transition:color .2s,transform .25s}
+.home-areas a:hover,.home-areas a:focus-visible{color:var(--ps-accent);transform:translateX(-8px)}
+.home-model{align-self:end;display:flex;align-items:center;gap:10px}
+.home-model button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid rgb(255 255 255/.45);border-radius:50%;background:rgb(255 255 255/.04);color:#fff;cursor:pointer}
+.home-model button:hover{border-color:#fff}
+.home-model p{margin:0 0 0 6px}.home-model strong{display:block;font-size:17px;font-weight:650}.home-model span{color:#cbd3da}
+.home-updates{align-self:end;width:min(370px,34vw);padding:16px 20px 8px;border:1px solid rgb(255 255 255/.2);border-radius:14px;background:rgb(10 13 17/.78)}
+.home-updates h2{margin:0 0 4px;font-size:16px;font-weight:650}
+.home-updates ul{list-style:none;margin:0;padding:0}
+.home-updates li+li{border-top:1px solid rgb(255 255 255/.13)}
+.home-updates a{display:grid;grid-template-columns:1fr auto;gap:1px 14px;padding:9px 0;color:#fff;font-size:15px;text-decoration:none}
+.home-updates a:hover strong{color:var(--ps-accent)}
+.home-updates strong{font-weight:600}.home-updates time,.home-updates span{color:#b9c3cb}
+.home-updates span{grid-column:1/-1;font-size:14px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+@media(max-width:1000px){
+  .home{grid-template-columns:minmax(0,1fr)}
+  .home-areas{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:stretch;grid-row:3;border-top:1px solid rgb(255 255 255/.25)}
+  .home-areas a{border-bottom:1px solid rgb(255 255 255/.16);font-size:20px}
+  .home-areas a:hover{transform:none}
+  .home-updates{grid-row:4;width:auto}
+}
+@media(max-width:760px){
+  .home{display:flex;flex-direction:column;gap:0;min-height:0;margin-top:-52px;padding:72px 18px 28px}
+  .home .ps-stage{position:relative;inset:auto;order:1;flex:none;z-index:0;margin:0 -18px;height:max(230px,calc(100svh - 510px))}
+  .home .ps-glow,.home .ps-poster{left:50%}
+  .home-intro{align-self:auto}
+  .home h1{font-size:clamp(34px,10.4vw,44px)}
+  .home-lead,.home-open{display:none!important}
+  .home-model{order:2;align-self:auto}.home-areas{order:3;align-self:auto;margin-top:16px}.home-updates{order:4;align-self:auto;margin-top:22px}
+}
+
+/* Project list */
+.projects-page>h1{margin:0;font-size:clamp(36px,5vw,60px);font-weight:500;letter-spacing:-.045em}
+.projects-page section{margin-top:30px}
+.projects-page h2{margin:0 0 14px;font-size:20px;font-weight:650}
+.project-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:22px}
+.project-list .project-row{display:flex!important;flex-direction:column;gap:0;padding:0!important;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-decoration:none;outline:0}
+.project-list .project-row:hover{border-color:var(--accent)}
+.project-list .project-row:focus-visible{outline:3px solid var(--accent-strong);outline-offset:2px}
+.project-list .project-art{width:100%;height:auto;min-height:0;aspect-ratio:3/2;border-radius:0}
+.project-list .project-card-image{width:100%;height:100%;object-fit:cover}
+.project-list .project-art-scene{background:radial-gradient(circle,color-mix(in srgb,var(--ps-accent) 26%,var(--ps-ground)),var(--ps-ground) 72%)}
+.project-list .project-art-scene .project-card-image{object-fit:contain;transform:scale(1.4)}
+.project-list .project-row:is(:hover,:focus-visible) .project-art-scene .project-card-image{transform:scale(1.48)}
+.project-list .project-art-scene .project-current-badge{background:var(--ps-accent);color:#07090c}
+.project-list .project-type-badge{display:none}
+.project-list .project-copy{flex:1;padding:16px 18px 6px}
+.project-list .project-copy h3{margin:0 0 6px;font-size:19px;line-height:1.25;letter-spacing:-.02em}
+.project-list .project-copy p{margin:0;font-size:15px;line-height:1.5;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.project-list .project-copy .tags{display:none}
+.project-list .project-meta{display:block!important;align-self:stretch;padding:6px 18px 16px;font-size:14px;text-align:left!important;color:var(--ink-2)}
+.project-list :is(.project-current-badge,.project-scrapped-badge){top:12px;right:12px;padding:5px 11px;font-size:13px;letter-spacing:0;text-transform:none}
+@media(prefers-reduced-motion:reduce){.home,.home-areas a{transition:none}}

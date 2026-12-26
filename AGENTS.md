@@ -93,3 +93,7 @@ To move the Build it and Try it tabs of a Claude 3D design to this site, follow
 ## 3D projects ready for prototype
 
 When a project with a 3D model is finished and marked "Klar til prototype", also add its model to the rotation of random models on the front page. Follow "Når prosjektet er klart til prototype" in `docs/CLAUDE_3D_BUILDS.md`. This is a standing instruction from the owner.
+
+## "Sist oppdatert" on the front page
+
+The list is built from the newest `log` entry of each project and from `data/updates.json`. When a change visitors will notice is not in a project log, add one line first in `data/updates.json` (date, title, a short Norwegian text, route), and remove entries older than about two months.

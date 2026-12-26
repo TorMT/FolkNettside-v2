@@ -19,18 +19,14 @@ const overflow=()=>{
  if(contentWidth>width+6)throw Error("Horizontal overflow at "+frame.contentWindow.location.hash+": "+contentWidth+"/"+width);
 };
 try{
- const more=()=>btn(".mobile-nav [data-mobile-more-toggle]");
- await wait(()=>btn(".mobile-nav [data-mobile-more-toggle]"));
- check(dom().querySelectorAll(".mobile-nav button").length===7,"Mobile navigation count not seven");
- check(btn('.mobile-nav [data-go="/spill"]'),"Spill missing from mobile navigation");
- // Alle knappene må ligge på én synlig rad (ellers havner «More» utenfor skjermen)
- {const tops=[...dom().querySelectorAll(".mobile-nav button")].map(b=>Math.round(b.getBoundingClientRect().top));
-  check(Math.max(...tops)-Math.min(...tops)<=2,"Mobile navigation wraps onto more than one row");
-  check(more().getBoundingClientRect().bottom<=frame.contentWindow.innerHeight+1,"Mobile More button is outside the viewport");}
+ const more=()=>btn("[data-mobile-more-toggle]");
+ await wait(()=>more());
+ check(more().getBoundingClientRect().height>=44&&more().getBoundingClientRect().right<=frame.contentWindow.innerWidth,"Menu button too small or outside the viewport");
+ check(dom().querySelectorAll(".site-menu-main button").length===6,"The phone menu must have six main entries");
  more().click();
  check(btn("#mobile-more-menu")&&!btn("#mobile-more-menu").hidden,"Mobile More menu did not open");
  const menu=btn("#mobile-more-menu");
- for(const route of ["/about","/cv","/contact","/settings"]){
+ for(const route of ["/projects","/tools","/courses","/diverse","/spill","/about","/cv","/contact","/settings"]){
    check(menu.querySelector('[data-go="'+route+'"]'),"Missing mobile menu route "+route);
  }
  btn('#mobile-more-menu [data-go="/cv"]').click();
@@ -45,10 +41,6 @@ try{
  more().click();btn('#mobile-more-menu [data-go="/contact"]').click();
  await wait(()=>btn("main .project-kicker")?.textContent==="Contact");
  check(btn("main a[href^='mailto:']"),"Contact mail link missing");overflow();
- const mobileNav=btn(".mobile-nav");
- for(const route of ["/portfolio","/courses","/engineering","/diverse"]){
-   check(mobileNav.querySelector('[data-go="'+route+'"]'),"Mobile nav route missing "+route);
- }
  result.textContent="Mobile CV, About, Contact and navigation verified";
  document.body.dataset.status="pass";
 }catch(e){result.textContent=String(e?.stack||e);document.body.dataset.status="fail"}

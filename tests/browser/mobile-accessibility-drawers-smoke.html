@@ -35,7 +35,7 @@ function skipAndVerify(selector){
     "Focused landmark must be programmatically focusable");
 }
 try{
-  await wait(()=>get(".topbar")&&get(".hero"),"initial portfolio");
+  await wait(()=>get(".topbar")&&get(".home"),"initial portfolio");
   assert(doc().documentElement.lang==="no","Site HTML language is not Norwegian");
   skipAndVerify("main");
   await visit("/courses",".course-grid");
