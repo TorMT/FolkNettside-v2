@@ -1,10 +1,13 @@
 import {loadAdapter,viewerKind} from "./registry.js";
-import {escapeHTML,safeViewerOriginalURL} from "./utils.js";
+import {escapeHTML,extension,safeViewerOriginalURL} from "./utils.js";
 import {viewerHelpHTML,bindViewerHelp} from "./viewer-help.js";
 import {viewerBreadcrumbHTML} from "./viewer-breadcrumb.js";
 import {remoteReadOnlyFallbackURL} from "./remote-readonly-fallback.js";
 import {canRetryNTNUWithLocalFile,createNTNULocalPreview} from "./local-ntnu-preview.js";
-import {remoteViewerErrorMessage} from "./remote-error-message.js";
+import {localViewerErrorHTML,remoteViewerErrorMessage} from "./remote-error-message.js";
+
+const typeLabel=resource=>String(resource.kind||"").toUpperCase().replace(/^FILE?$/,"")||
+  extension(resource.name||resource.path||resource.url||"").toUpperCase()||"Fil";
 
 export async function mountViewer(root,resource,onBack){
   // A previous asynchronous adapter may finish after navigation. Only the
@@ -56,7 +59,7 @@ export async function mountViewer(root,resource,onBack){
       <span class="top-spacer"></span>
       ${isSource?'<button type="button" id="viewer-source-info" aria-controls="viewer-side-panel" aria-expanded="false">Om filen</button>':""}
       <button type="button" id="viewer-help-button" aria-haspopup="dialog" aria-controls="viewer-help-dialog" aria-expanded="false">Hjelp</button>
-      <button id="viewer-full">Fullskjerm</button>
+      <button type="button" id="viewer-full" ${document.fullscreenEnabled===false||!document.documentElement.requestFullscreen?"hidden":""}>Fullskjerm</button>
     </div>
     <div class="viewer-main">
       <section class="viewer-canvas" id="viewer-canvas"><div class="viewer-loading">Laster …</div></section>
@@ -64,7 +67,7 @@ export async function mountViewer(root,resource,onBack){
         <div class="panel-tabs"><button class="active" data-viewer-panel="file">Fil</button><button data-viewer-panel="info">Detaljer</button></div>
         <div data-viewer-panel-content="file">
           <strong>${escapeHTML(resource.name)}</strong>
-          <p class="muted">${escapeHTML(resource.kind||"Fil")}${resource.source==="ntnu"?" · fra NTNU":""}</p>
+          <p class="muted">${escapeHTML(typeLabel(resource))}${resource.source==="ntnu"?" · fra NTNU":""}</p>
           ${Array.isArray(resource.folders)&&resource.folders.length?`<p class="viewer-path">${resource.folders.map(escapeHTML).join(" / ")}</p>`:""}
         </div>
         <div data-viewer-panel-content="info" hidden>
@@ -72,7 +75,7 @@ export async function mountViewer(root,resource,onBack){
             <div><span>Emne</span><strong>${escapeHTML(resource.courseCode||"—")}</strong></div>
             <div><span>Semester</span><strong>${escapeHTML(resource.semester||"—")}</strong></div>
             <div><span>Del</span><strong>${escapeHTML(resource.section||"—")}</strong></div>
-            <div><span>Type</span><strong>${escapeHTML(resource.kind||"Fil")}</strong></div>
+            <div><span>Type</span><strong>${escapeHTML(typeLabel(resource))}</strong></div>
             <div><span>Kilde</span><strong>${escapeHTML(resource.source==="ntnu"?"NTNU":resource.source||"Nettsiden")}</strong></div>
           </div>
           <div class="viewer-info-path"><span>Sti</span><code>${escapeHTML(resource.relativePath||resource.path||resource.url||"—")}</code></div>
@@ -175,7 +178,7 @@ export async function mountViewer(root,resource,onBack){
     onBack();
   };
   if(originalURL)root.querySelector("#open-original").onclick=()=>window.open(originalURL,"_blank","noopener,noreferrer");
-  root.querySelector("#viewer-full").onclick=()=>canvas.requestFullscreen?.();
+  root.querySelector("#viewer-full").onclick=()=>canvas.requestFullscreen?.()?.catch?.(()=>{});
 
   try{
     const adapter=await loadAdapter(resource);
@@ -262,11 +265,11 @@ export async function mountViewer(root,resource,onBack){
     const remote=resource.remoteArchive===true&&typeof resource.url==="string"&&
       resource.url.startsWith("https://tormt.folk.ntnu.no/semestre/");
     const message=remote
-      ?escapeHTML(remoteViewerErrorMessage(error))
-      :escapeHTML(error?.message||error);
+      ?"<p>"+escapeHTML(remoteViewerErrorMessage(error))+"</p>"
+      :localViewerErrorHTML(error,escapeHTML);
     canvas.innerHTML=`<div class="viewer-error">
       <h2>Kunne ikke vise filen</h2>
-      <p>${message}</p>
+      ${message}
       ${canRetryNTNUWithLocalFile(resource)?'<p>Du kan åpne en nedlastet kopi via «Åpne nedlastet fil» øverst.</p>':""}
       <div class="viewer-error-actions">
         <button class="btn primary" id="viewer-retry">Prøv igjen</button>

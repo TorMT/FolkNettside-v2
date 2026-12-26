@@ -22,7 +22,7 @@ function watchedState(position,duration){
 
 export async function render(container,resource){
   const videoId=resource.videoId||youtubeVideoId(resource.url||resource.path);
-  if(!videoId)throw new Error("Could not determine YouTube video id");
+  if(!videoId)throw new Error("Lenken har ingen gyldig YouTube-video.");
 
   const shell=document.createElement("div");
   shell.className="video-shell youtube-shell";
@@ -69,7 +69,7 @@ export async function render(container,resource){
             resume.textContent="Sett";
           }
         },
-        onError:event=>reject(new Error(`YouTube player error ${event.data}`))
+        onError:event=>reject(new Error(`YouTube kunne ikke spille videoen (feil ${event.data}). Åpne den hos YouTube.`))
       }
     });
   });

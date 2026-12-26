@@ -3,12 +3,12 @@
  * Accept only highlight.js span tags; source text must already be escaped.
  */
 export function splitHighlightedLines(html){
- const tokens=String(html).split(/(<span class="hljs-[a-zA-Z_-]+">|<\/span>)/g);
+ const tokens=String(html).split(/(<span class="[a-zA-Z0-9_ -]+">|<\/span>)/g);
  const lines=[""],opened=[];
  const append=text=>{lines[lines.length-1]+=text};
  for(const part of tokens){
    if(!part)continue;
-   if(/^<span class="hljs-[a-zA-Z_-]+">$/.test(part)){
+   if(/^<span class="[a-zA-Z0-9_ -]+">$/.test(part)){
      opened.push(part);append(part);
    }else if(part==="</span>"){
      if(opened.length){opened.pop();append("</span>")}

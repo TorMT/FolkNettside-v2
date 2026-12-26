@@ -2,108 +2,110 @@ import {mountModelScene} from "../model/model-scene.js";
 import {mountWaveControls} from "../model/model-wave-controls.js";
 import {mountAssemblyInspector} from "./assembly-inspector.js";
 import {connectSpaceMouse} from "../model/spacemouse-webhid.js";
+import {norwegianMessage} from "../engineering/messages.js";
 import {spaceMouseMovement} from "../model/spacemouse-motion.js";
 import {readSpaceMouseSettings,writeSpaceMouseSettings} from "../model/spacemouse-settings.js";
 
 export async function renderModelWorkbench(container,model,{showSidebar=false,mobileCompact=false}={}){
   container.innerHTML=`<div class="model-viewer-workbench ${mobileCompact?"model-viewer-mobile-compact":""}">
     <div class="model-viewer-stage" data-model-stage></div>
-    ${mobileCompact?'<button class="btn model-viewer-mobile-toggle" type="button" data-model-mobile-toggle aria-expanded="false" aria-controls="cad-mobile-inspector">Vis CAD-verktøy og komponenter <span aria-hidden="true">▾</span></button>':""}
+    ${mobileCompact?'<button class="btn model-viewer-mobile-toggle" type="button" data-model-mobile-toggle aria-expanded="false" aria-controls="cad-mobile-inspector">Vis verktøy og deler <span aria-hidden="true">▾</span></button>':""}
     <aside class="model-viewer-inspector" ${mobileCompact?'id="cad-mobile-inspector"':""}>
       <div class="model-viewer-section">
-        <strong>3D model</strong>
-        <p class="model-cad-shortcuts">Mouse: left drag orbit, middle drag pan, Shift + middle drag orbit, wheel zoom.
-          Focus 3D canvas: F fit · I iso · T top · 1–5 standard views · arrows pan · Shift+arrows orbit · +/- zoom · X explode · Esc reset.</p>
+        <strong>3D-modell</strong>
+        <details class="model-cad-shortcuts"><summary>Mus og hurtigtaster</summary>
+          <p>Dra med venstre knapp for å snu, med midtknappen for å flytte (Shift + midtknapp snur). Rull for å zoome.
+          Klikk i 3D-vinduet og bruk F tilpass · I isometrisk · T ovenfra · 1–5 faste visninger · piltaster flytter · Shift + piltaster snur · +/− zoomer · X sprenger delene fra hverandre · Esc nullstiller.</p></details>
         <div class="model-viewer-actions">
-          <button type="button" data-model-spacemouse>Connect 3D mouse</button>
-          <button type="button" data-model-spacemouse-stop disabled>Disconnect</button>
+          <button type="button" data-model-spacemouse>Koble til 3D-mus</button>
+          <button type="button" data-model-spacemouse-stop disabled>Koble fra</button>
         </div>
-        <p class="muted" data-model-spacemouse-status role="status">SpaceMouse: optional WebHID in desktop Chrome/Edge over HTTPS. Permission required.</p>
-        <div class="model-spacemouse-settings"><label>Sensitivity <input type="range" data-model-spacemouse-gain min=".2" max="2" step=".1" value=".6"></label><output data-model-spacemouse-gain-value>0.6×</output><label><input type="checkbox" data-model-spacemouse-invert> Invert zoom</label><a href="#/settings/engineering" data-spacemouse-settings-link>All 6-axis settings</a></div>
+        <p class="muted" data-model-spacemouse-status role="status">SpaceMouse virker i Chrome eller Edge på PC, etter at du har gitt tillatelse.</p>
+        <div class="model-spacemouse-settings"><label>Følsomhet <input type="range" data-model-spacemouse-gain min=".2" max="2" step=".1" value=".6"></label><output data-model-spacemouse-gain-value>0.6×</output><label><input type="checkbox" data-model-spacemouse-invert> Snu zoom</label><a href="#/settings/engineering" data-spacemouse-settings-link>Alle innstillinger for 3D-mus</a></div>
         <div class="model-viewer-actions">
-          <button type="button" data-model-fit>Fit</button>
-          <button type="button" data-model-iso>Iso</button>
-          <button type="button" data-model-top>Top</button>
-          <button type="button" data-model-side="front">Front</button>
-          <button type="button" data-model-side="rear">Rear</button>
-          <button type="button" data-model-side="port">Port</button>
-          <button type="button" data-model-side="starboard">Starboard</button>
-          <button type="button" data-model-auto>Auto align</button>
-          <button type="button" data-model-align-reset>Reset align</button>
-          <button type="button" data-model-png>PNG</button>
+          <button type="button" data-model-fit>Tilpass</button>
+          <button type="button" data-model-iso>Isometrisk</button>
+          <button type="button" data-model-top>Ovenfra</button>
+          <button type="button" data-model-side="front">Forfra</button>
+          <button type="button" data-model-side="rear">Bakfra</button>
+          <button type="button" data-model-side="port">Babord</button>
+          <button type="button" data-model-side="starboard">Styrbord</button>
+          <button type="button" data-model-auto>Rett opp</button>
+          <button type="button" data-model-align-reset>Angre oppretting</button>
+          <button type="button" data-model-png>Lagre PNG</button>
         </div>
-        <label class="model-viewer-label">Camera
+        <label class="model-viewer-label">Kamera
           <select data-model-view>
-            <option value="iso">Isometric</option><option value="front">Front</option>
-            <option value="rear">Rear</option><option value="port">Port</option>
-            <option value="starboard">Starboard</option><option value="top">Top</option>
+            <option value="iso">Isometrisk</option><option value="front">Forfra</option>
+            <option value="rear">Bakfra</option><option value="port">Babord</option>
+            <option value="starboard">Styrbord</option><option value="top">Ovenfra</option>
           </select>
         </label>
-        <label class="model-viewer-label">Appearance
+        <label class="model-viewer-label">Utseende
           <select data-model-appearance>
-            <option value="solid">Solid</option>
-            <option value="wireframe">Wireframe</option>
+            <option value="solid">Hel flate</option>
+            <option value="wireframe">Trådmodell</option>
           </select>
         </label>
-        <label class="model-viewer-label">Opacity
+        <label class="model-viewer-label">Dekkevne
           <input data-model-opacity type="range" min=".1" max="1" step=".05" value="1">
         </label>
-        <label class="model-viewer-label">Shading
-          <select data-model-shading><option value="smooth">Smooth</option><option value="flat">Flat</option></select>
+        <label class="model-viewer-label">Skyggelegging
+          <select data-model-shading><option value="smooth">Jevn</option><option value="flat">Flat</option></select>
         </label>
-        <div class="model-viewer-checkbox"><label><input data-model-axes type="checkbox"> Axes</label>
-          <label><input data-model-bbox type="checkbox"> Bounds</label>
-          <label><input data-model-edges type="checkbox"> Edges</label></div>
-        <label class="model-viewer-label">Explode assembly (visual only)
+        <div class="model-viewer-checkbox"><label><input data-model-axes type="checkbox"> Akser</label>
+          <label><input data-model-bbox type="checkbox"> Ytterboks</label>
+          <label><input data-model-edges type="checkbox"> Kanter</label></div>
+        <label class="model-viewer-label">Trekk delene fra hverandre (bare visning)
           <input data-model-explode type="range" min="0" max="2" step=".05" value="0">
         </label>
       </div>
       <div class="model-viewer-section">
-        <strong>Visual heel / trim / yaw</strong>
+        <strong>Krenging, trim og gir (bare visning)</strong>
         <div class="model-wave-fields">
-          <label>Heel X (°)<input data-model-roll type="number" step="1" value="0"></label>
+          <label>Krenging X (°)<input data-model-roll type="number" step="1" value="0"></label>
           <label>Trim Y (°)<input data-model-trim type="number" step="1" value="0"></label>
-          <label>Yaw Z (°)<input data-model-yaw type="number" step="1" value="0"></label>
+          <label>Gir Z (°)<input data-model-yaw type="number" step="1" value="0"></label>
         </div>
         <div class="model-viewer-actions" data-model-attitude-actions>
-          <button type="button" data-model-tilt="roll:-5">Heel −5°</button>
-          <button type="button" data-model-tilt="roll:5">Heel +5°</button>
+          <button type="button" data-model-tilt="roll:-5">Krenging −5°</button>
+          <button type="button" data-model-tilt="roll:5">Krenging +5°</button>
           <button type="button" data-model-tilt="trim:-5">Trim −5°</button>
           <button type="button" data-model-tilt="trim:5">Trim +5°</button>
         </div>
-        <button type="button" data-model-reset-rotation>Reset attitude</button>
+        <button type="button" data-model-reset-rotation>Nullstill stillingen</button>
       </div>
       <div class="model-viewer-section">
-        <strong>Still-waterline (3D)</strong>
-        <label class="model-viewer-label">Elevation Z (m)
+        <strong>Vannlinje i stille vann</strong>
+        <label class="model-viewer-label">Høyde Z (m)
           <input data-model-water-z type="number" step=".1" value="0">
         </label>
         <label class="model-viewer-checkbox">
-          <input data-model-water-show type="checkbox" checked> Show waterplane and hull intersection
+          <input data-model-water-show type="checkbox" checked> Vis vannplanet og skjæringen med skroget
         </label>
-        <p data-model-water-report role="status">Computing hull intersection…</p>
+        <p data-model-water-report role="status">Regner ut skjæringen …</p>
       </div>
       <div class="model-viewer-section">
-        <strong>Section &amp; measurement</strong>
-        <label class="model-viewer-checkbox"><input data-model-clip type="checkbox"> Clip model</label>
-        <label class="model-viewer-label">Clip axis
+        <strong>Snitt og måling</strong>
+        <label class="model-viewer-checkbox"><input data-model-clip type="checkbox"> Skjær modellen</label>
+        <label class="model-viewer-label">Snittakse
           <select data-model-clip-axis><option value="x">X</option><option value="y">Y</option><option value="z">Z</option></select>
         </label>
-        <label class="model-viewer-label">Clip offset (m)<input data-model-clip-offset type="number" step=".1" value="0"></label>
+        <label class="model-viewer-label">Snittets plassering (m)<input data-model-clip-offset type="number" step=".1" value="0"></label>
         <div class="model-viewer-actions">
-          <button type="button" data-model-measure>Measure: Off</button>
-          <button type="button" data-model-undo>Undo measure</button>
-          <button type="button" data-model-clear>Clear</button>
+          <button type="button" data-model-measure>Mål: av</button>
+          <button type="button" data-model-undo>Angre måling</button>
+          <button type="button" data-model-clear>Fjern målinger</button>
         </div>
-        <label class="model-viewer-label">Snap mode
-          <select data-model-snap><option value="none">None</option>
-            <option value="vertex">Vertex</option><option value="edge">Edge</option><option value="both">Both</option>
+        <label class="model-viewer-label">Fest målepunkt til
+          <select data-model-snap><option value="none">Ingenting</option>
+            <option value="vertex">Hjørner</option><option value="edge">Kanter</option><option value="both">Hjørner og kanter</option>
           </select>
         </label>
-        <label class="model-viewer-label">Snap tolerance (m)
+        <label class="model-viewer-label">Festeavstand (m)
           <input data-model-snap-tol type="number" min="0" step=".001" value=".01">
         </label>
-        <div class="model-viewer-measurements" aria-live="polite">Click two points on the 3D surface to measure.</div>
+        <div class="model-viewer-measurements" aria-live="polite">Klikk på to punkter på modellen for å måle.</div>
       </div>
       <div data-model-assembly></div>
       <div data-model-waves></div>
@@ -125,8 +127,8 @@ export async function renderModelWorkbench(container,model,{showSidebar=false,mo
     mobileToggle.setAttribute("aria-expanded",String(expanded));
     shell?.classList.toggle("model-viewer-mobile-open",expanded);
     mobileToggle.innerHTML=expanded
-      ?'Skjul CAD-verktøy <span aria-hidden="true">▴</span>'
-      :'Vis CAD-verktøy og komponenter <span aria-hidden="true">▾</span>';
+      ?'Skjul verktøyene <span aria-hidden="true">▴</span>'
+      :'Vis verktøy og deler <span aria-hidden="true">▾</span>';
   };
   const toggleMobileInspector=()=>{
     if(!mobileLayout.matches)return;
@@ -165,7 +167,7 @@ export async function renderModelWorkbench(container,model,{showSidebar=false,mo
   const scene=await mountModelScene(stage,model,{showSidebar,onMeasurements:measurements=>{
     measurementList.textContent=measurements.length?
       measurements.map((item,i)=>`#${i+1}: ${item.distance.toFixed(4)} m`).join(" · "):
-      "Click two points on the 3D surface to measure.";
+      "Klikk på to punkter på modellen for å måle.";
   }});
   const $=selector=>container.querySelector(selector);
   const bounds=scene.actions.getBounds();
@@ -177,9 +179,9 @@ export async function renderModelWorkbench(container,model,{showSidebar=false,mo
         visible:$("[data-model-water-show]").checked,z:Number(waterInput.value)
       });
       report.textContent=result.status==="ok"?
-        `${result.loops.length} closed hull intersection contour(s) · ${result.segments} triangle cuts`:
-        result.reason||"Waterline hidden.";
-    }catch(error){report.textContent=String(error?.message||error)}
+        `${result.loops.length} lukkede skjæringslinjer med skroget · ${result.segments} trekanter skåret`:
+        result.reason?norwegianMessage(result.reason):"Vannlinjen er skjult.";
+    }catch(error){report.textContent=norwegianMessage(error)}
   }
   waterInput.addEventListener("change",updateWaterline);
   $("[data-model-water-show]").addEventListener("change",updateWaterline);
@@ -258,7 +260,7 @@ export async function renderModelWorkbench(container,model,{showSidebar=false,mo
   $("[data-model-measure]").addEventListener("click",event=>{
     measureEnabled=!measureEnabled;
     scene.actions.setMeasurement(measureEnabled);
-    event.currentTarget.textContent=measureEnabled?"Measure: On":"Measure: Off";
+    event.currentTarget.textContent=measureEnabled?"Mål: på":"Mål: av";
   });
   updateWaterline();
   const assembly=mountAssemblyInspector($("[data-model-assembly]"),model,scene,{updateWaterline});
@@ -280,7 +282,7 @@ export async function renderModelWorkbench(container,model,{showSidebar=false,mo
   inverted.addEventListener("change",()=>writeSpaceMouseSettings({invertZoom:inverted.checked}));
   if(!globalThis.navigator?.hid){
     connectButton.disabled=true;
-    connectionStatus.textContent="WebHID unavailable. Use desktop Chrome or Edge over HTTPS; ordinary mouse/touch controls remain supported.";
+    connectionStatus.textContent="3D-mus virker ikke i denne nettleseren (krever Chrome eller Edge på PC). Mus og berøring virker som vanlig.";
   }
   const setConnectionStatus=message=>{if(!disposed)connectionStatus.textContent=message};
   const disconnect=async()=>{
@@ -307,12 +309,12 @@ export async function renderModelWorkbench(container,model,{showSidebar=false,mo
       if(disposed){await selected.disconnect();return}
       session=selected;disconnectButton.disabled=false;
       stage.querySelector("canvas")?.focus({preventScroll:true});
-    }catch(error){setConnectionStatus(String(error?.message||error))}
+    }catch(error){setConnectionStatus("Fikk ikke koblet til 3D-musen: "+String(error?.message||error))}
     finally{connecting=false;if(!disposed&&!session)connectButton.disabled=!globalThis.navigator?.hid}
   });
   disconnectButton.addEventListener("click",()=>disconnect());
   const waveControls=mountWaveControls($("[data-model-waves]"),scene);
-  return {...scene,info:scene.info+" · interactive 3D, hydro-waterline and wave collection",
+  return {...scene,info:scene.info+" · 3D, vannlinje og bølger",
     cleanup(){
       mobileToggle?.removeEventListener("click",toggleMobileInspector);
       mobileInspector?.removeEventListener("keydown",escapeMobileInspector);

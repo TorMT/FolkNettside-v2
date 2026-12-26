@@ -1,7 +1,7 @@
 import {escapeHTML,previewContentURL} from "../utils.js";
 export async function render(container,resource){
   const path=previewContentURL(resource);
-  if(!path)throw new Error("Image file has no source URL");
+  if(!path)throw new Error("Bildet mangler adresse.");
   container.innerHTML=`<div class="media-viewer image-viewer">
     <div class="media-viewer-actions">
       <button type="button" data-image-fit aria-pressed="true">Tilpass vinduet</button>
@@ -9,7 +9,7 @@ export async function render(container,resource){
       <button type="button" data-image-rotate>Roter 90°</button>
       <a href="${escapeHTML(path)}" download>Lagre bildet</a>
     </div>
-    <div class="image-viewer-stage"><img alt="${escapeHTML(resource.label||resource.name||"Image")}" src="${escapeHTML(path)}"></div>
+    <div class="image-viewer-stage"><img alt="${escapeHTML(resource.label||resource.name||"Bilde")}" src="${escapeHTML(path)}"></div>
     <p class="media-viewer-note" role="status"></p>
   </div>`;
   const image=container.querySelector("img"),status=container.querySelector(".media-viewer-note");

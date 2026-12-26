@@ -12,5 +12,5 @@ export async function render(container,resource){
   });
   const viewer=await renderModelWorkbench(container,documentModel);
   return {...viewer,info:"glTF/GLB · "+documentModel.components.length+
-    " deler · kun visning, ikke kontrollert for Hydro"};
+    (documentModel.components.length===1?" del":" deler")+" · bare visning"};
 }

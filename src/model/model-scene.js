@@ -317,7 +317,7 @@ export async function mountModelScene(container,documentModel,options={}){
   if(sidebar){
     const title=document.createElement("div");
     title.className="three-components-title";
-    title.textContent="Components";
+    title.textContent="Deler";
     sidebar.append(title);
     for(const component of documentModel.components){
       const button=document.createElement("button");
@@ -959,6 +959,6 @@ export async function mountModelScene(container,documentModel,options={}){
         return {min:value.box.min.toArray(),max:value.box.max.toArray(),size:value.size.toArray(),center:value.center.toArray()};
       }
     },
-    info:documentModel.format+" · "+documentModel.components.length+" component(s) · "+documentModel.unit
+    info:documentModel.format+" · "+documentModel.components.length+" deler · "+documentModel.unit
   };
 }

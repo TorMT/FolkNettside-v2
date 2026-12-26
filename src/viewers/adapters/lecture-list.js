@@ -8,7 +8,7 @@ export async function render(container,resource){
   const file=(resource.path||resource.name||"").toLowerCase();
   const data=file.endsWith(".json")?JSON.parse(raw):parseLectureText(raw);
   const videos=normalizeLectureList(data);
-  if(!videos.length)throw new Error("No valid HTTPS lecture links in this catalog");
+  if(!videos.length)throw new Error("Lista har ingen gyldige videolenker.");
 
   const el=(tag,cls,text)=>{
     const node=document.createElement(tag);

@@ -211,3 +211,23 @@ main.study-catalog-page .study-catalog-course-section h2{font-size:26px;font-wei
   .viewer .viewer-head .viewer-file-actions{order:1;flex:none;flex-wrap:wrap}
   .viewer .viewer-head{height:auto;flex-direction:column;align-items:stretch}
 }
+
+/* Formatted Markdown: the source is one button away */
+.code-shell .md-view{display:none}
+.code-shell.is-formatted .md-view{display:block;flex:1;min-height:0;overflow:auto;padding:24px clamp(14px,3vw,40px) 48px;background:var(--surface-sunk);color:var(--ink);font-size:16px;line-height:1.65}
+.code-shell.is-formatted .md-view>*{max-width:80ch;margin-inline:auto}
+.code-shell.is-formatted .code-view,.code-shell.is-formatted .code-wrap,.code-shell.is-formatted .code-lines{display:none}
+.md-view h1,.notebook-markdown h1{font-size:30px;font-weight:400;letter-spacing:-.02em}
+.md-view a,.notebook-markdown a{color:var(--accent-ink)}
+.notebook-markdown img{max-width:100%;height:auto}
+.md-table{overflow-x:auto;margin:14px auto}
+.md-table th,.md-table td{padding:6px 14px;border:1px solid var(--line);text-align:left}
+.notebook-markdown .katex-display,.latex-view .katex-display,.quiz-view .katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0}
+
+/* Word, Excel and PowerPoint previews */
+.office-picture{display:block;max-width:100%;height:auto;margin:14px auto}
+.office-page ul{padding-left:22px;line-height:1.65}
+.office-page .table-wrap{margin:14px 0}
+.office-page td p{margin:0}
+.office-page td{vertical-align:top}
+.office-slide .office-picture{max-height:340px}

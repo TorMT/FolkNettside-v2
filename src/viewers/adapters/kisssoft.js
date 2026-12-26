@@ -12,5 +12,5 @@ export async function render(container,resource){
  container.innerHTML=kisssoftSummary(model);
  bindKisssoftParameterSearch(container,model);
  const cleanup=await mountKisssoftVisual(container,model);
- return {info:model.format+" · "+model.moduleCode+" · imported parameter preview",cleanup};
+ return {info:model.format+" · "+model.moduleCode+" · forhåndsvisning av verdiene i filen",cleanup};
 }

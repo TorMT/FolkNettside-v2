@@ -1,13 +1,18 @@
 import {decryptVault,safeVaultMime,assertVaultEnvelope} from "../vault-core.js";
 import {escapeHTML} from "../utils.js";
 
+const VAULT_ERRORS=[[/Unable to unlock/,"Kunne ikke låse opp: feil passfrase, eller filen er skadet."],
+  [/Secure browser context/,"Låsen virker bare over en sikker tilkobling (HTTPS)."],
+  [/Passphrase required/,"Skriv inn passfrasen."],[/./,"Filen er skadet eller i et format som ikke støttes."]];
+const norwegianVaultError=error=>VAULT_ERRORS.find(([pattern])=>pattern.test(String(error?.message||error)))[1];
+
 /** Static host vault: even knowing this URL reveals ciphertext only. */
 export async function render(container,resource){
  const uri=resource.url||resource.path;
  const parsed=new URL(uri,location.href);
- if(parsed.origin!==location.origin)throw Error("Encrypted resources must be same-origin");
+ if(parsed.origin!==location.origin)throw Error("Krypterte filer må ligge på dette nettstedet.");
  const response=await fetch(parsed,{cache:"no-store"});
- if(!response.ok)throw Error("Encrypted file unavailable (HTTP "+response.status+")");
+ if(!response.ok)throw Error("Kunne ikke hente den krypterte filen (HTTP "+response.status+").");
  const vault=await response.json();
  assertVaultEnvelope(vault);
  const status=document.createElement("p");status.setAttribute("role","status");
@@ -55,7 +60,7 @@ export async function render(container,resource){
      dl.href=activeURL;dl.download="unlocked-resource";
      dl.textContent="Lagre den dekrypterte filen";
      preview.append(dl);
-   }catch(error){if(!disposed)status.textContent=String(error.message||error)}
+   }catch(error){if(!disposed)status.textContent=norwegianVaultError(error)}
    finally{submit.disabled=false}
  });
  return {info:"Kryptert fil",cleanup:()=>{disposed=true;secret.value="";clear()}};

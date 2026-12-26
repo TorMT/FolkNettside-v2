@@ -4,7 +4,8 @@ import {publicCodePreviewURL,publicCodeRelayURL} from "../ntnu-public-code.js";
 import {createDomFinder} from "../dom-search.js";
 import {mountPythonCodeCell} from "../python-code-cell.js";
 import {createPythonSession} from "../python-session.js";
-import {notebookMarkdownHTML} from "../notebook-markdown.js";
+import {notebookMarkdownHTML,markdownImageURL} from "../notebook-markdown.js";
+import {getKaTeX} from "../../vendor/katex.js";
 import {notebookPreviewCells,notebookSavedOutputs,limitedNotebookText,notebookPNGData} from "../notebook-preview-limits.js";
 
 export const cellText=value=>Array.isArray(value)?value.join(""):String(value||"");
@@ -23,11 +24,13 @@ export function renderNotebookOutput(output={}){
   }
   return html;
 }
-export function renderMarkdownCell(source){
-  return notebookMarkdownHTML(cellText(source));
+export function renderMarkdownCell(source,options){
+  return notebookMarkdownHTML(cellText(source),options);
 }
 export async function render(container,resource,{sessionFactory=createPythonSession}={}){
   const notebook=await fetchJSON(publicCodePreviewURL(resource));
+  // Formulas stay readable as source if the renderer cannot be loaded.
+  const katex=await getKaTeX().catch(()=>null);
   const preview=notebookPreviewCells(notebook.cells);
   const cells=preview.items;
   const session=sessionFactory(),editable=[];
@@ -108,7 +111,7 @@ export async function render(container,resource,{sessionFactory=createPythonSess
       editable.push({cell,index:i});
     }else if(data.cell_type==="markdown"){
       body.className+=" notebook-markdown";
-      body.innerHTML=renderMarkdownCell(data.source);
+      body.innerHTML=renderMarkdownCell(data.source,{katex,imageURL:markdownImageURL(publicCodePreviewURL(resource),data.attachments)});
     }else{
       const pre=document.createElement("pre");pre.textContent=cellText(data.source);body.append(pre);
     }
