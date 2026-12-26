@@ -35,16 +35,16 @@ test("Appearance exposes all persisted global preferences",()=>{
 test("Connections use one optional site-level Google session",()=>{
   const html=settingsPageHTML({settings,section:"connections",account:{status:"signed-out"}});
   assert.match(html,/Google \/ Drive/);
-  assert.match(html,/Fusion CAD import/);
-  assert.match(html,/Local mode available/);
+  assert.match(html,/CAD-import fra Fusion/);
+  assert.match(html,/virker uten Autodesk-innlogging/);
   assert.match(html,/data-go="\/engineering\/cad"/);
   assert.match(html,/data-google-connect/);
-  assert.match(html,/Brewing and Dive log stay local/);
+  assert.match(html,/Brygging og dykkeloggen lagrer lokalt/);
 });
 
 test("Connections render signed-in Google identity without a second module login",()=>{
   const html=settingsPageHTML({settings,section:"connections",account:{status:"signed-in",profile:{name:"Test User",email:"test@example.com"}}});
-  assert.match(html,/Connected/);
+  assert.match(html,/Tilkoblet/);
   assert.match(html,/Test User/);
   assert.match(html,/data-google-disconnect/);
   assert.doesNotMatch(html,/data-google-connect/);
@@ -71,7 +71,7 @@ test("FolkNet admin login is invite-only in V2 and available on narrow screens",
   assert.match(signedOut,/data-folk-login/);
   assert.match(signedOut,/data-folk-auth-error/);
   assert.match(signedOut,/role="alert" aria-live="assertive"/);
-  assert.match(signedOut,/Invited accounts only\. There is no public sign-up/);
+  assert.match(signedOut,/Kun for inviterte\. Det er ikke mulig å registrere seg selv/);
   assert.doesNotMatch(signedOut,/data-folk-signup/);
   const signedIn=settingsPageHTML({settings,section:"connections",
     folkAccount:{status:"signed-in",user:{id:"owner-id",email:"owner@example.org"}}});
@@ -85,7 +85,7 @@ test("FolkNet admin login is invite-only in V2 and available on narrow screens",
 test("sign-in errors are shown inline and passwords cleared on retry",()=>{
  const app=readFileSync(new URL("../src/app.js",import.meta.url),"utf8");
  assert.match(app,/folkLoginPending/);
- assert.match(app,/feedback\.textContent=String\(error\?\.message/);
+ assert.match(app,/feedback\.textContent=accountMessage\(error\?\.message/);
  assert.match(app,/password\.value=""/);
  assert.match(app,/buttons\.forEach\(button=>button\.disabled=false\)/);
 });
@@ -95,12 +95,12 @@ test("Privacy & data exposes keyboard-accessible local progress backup controls"
  assert.match(html,/id="settings-export-study-progress"/);
  assert.match(html,/<button[^>]*id="settings-choose-study-import"/);
  assert.match(html,/id="settings-import-study-progress"[^>]*type="file"/);
- assert.match(html,/unencrypted JSON backup/);
+ assert.match(html,/ukryptert JSON-fil/);
  const app=readFileSync(new URL("../src/app.js",import.meta.url),"utf8");
  assert.match(app,/createStudyProgressBackup\(\)/);
  assert.match(app,/importStudyProgressBackup\(backup\)/);
  assert.match(app,/file\.size>2_500_000/);
- assert.match(app,/window\.confirm\("Import this local quiz\/video progress backup/);
+ assert.match(app,/window\.confirm\("Hente inn denne kopien av quiz- og videofremdriften/);
 });
 
 test("FolkNet panel offers reset, remember-me, password change and invitation setup",()=>{

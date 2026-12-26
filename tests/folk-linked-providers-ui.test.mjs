@@ -7,8 +7,8 @@ test("FolkNet account settings expose a read-only identity check to signed-in us
   folkAccount:{status:"signed-in",user:{id:"u",email:"safe@example.test"}},
   account:{status:"signed-out"}});
  assert.match(signed,/data-folk-identities/);
- assert.match(signed,/Check providers/);
- assert.match(signed,/not your Google Drive connection/);
+ assert.match(signed,/Vis metoder/);
+ assert.match(signed,/ikke tilkoblingen til Google Drive/);
  assert.match(signed,/data-folk-identities-result/);
  assert.doesNotMatch(signed,/data-folk-link-google/);
 });

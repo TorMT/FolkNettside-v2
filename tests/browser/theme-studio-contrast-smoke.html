@@ -66,10 +66,10 @@ try{
    "Muted text unreadable");
  check(css.includes("--primary: #ffffff;"),"Source primary palette was overwritten");
  const audit=get(".theme-contrast-audit");
- check(audit?.textContent.includes("Auto-adjusted for readability"),
+ check(audit?.textContent.includes("Justert for lesbarhet"),
    "Missing notification about auto corrections");
  const rows=[...audit.querySelectorAll(".theme-contrast-check")];
- check(rows.length===8&&rows.every(row=>row.textContent.includes("PASS")),
+ check(rows.length===8&&rows.every(row=>row.textContent.endsWith("OK")),
    "Theme audit must have eight passing entries");
  check(get(".theme-live-preview")?.getAttribute("aria-hidden")==="true",
    "Decorative preview should be hidden from screen-reader landmarks");

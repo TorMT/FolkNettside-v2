@@ -18,8 +18,8 @@ test("CV HTML escapes untrusted text and validates links",()=>{
  assert.ok(html.includes("&lt;img"));
  assert.ok(!html.includes('<img src=x'));
  assert.ok(!html.includes('href="javascript:'));
- assert.ok(html.includes("Recent updates"));
- assert.ok(html.includes("Experience"));
+ assert.ok(html.includes("Nytt"));
+ assert.ok(html.includes("Erfaring"));
 });
 test("About and Contact reuse CV data",()=>{
  assert.ok(portfolioInfoPageHTML("about",cv).includes(cv.name));
