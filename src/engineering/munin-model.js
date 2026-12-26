@@ -1,4 +1,4 @@
-import {MUNIN_PARTS} from "./munin-parts.js?v=53616971b1960c1e6ff7679e38e54f69140e939a";
+import {MUNIN_PARTS} from "./munin-parts.js?v=4fbfa683efc84aaf85a814ffbf46df9584fee0bd";
 
 const hydroReason="Exploratory hydrostatics on two repaired, closed hull meshes. The 15 mm preview is approximate; vessel loading and stability are not certified.";
 

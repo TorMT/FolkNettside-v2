@@ -66,3 +66,13 @@
 - Nasjonalbiblioteket: 276 treff på «dykkeplasser», blant annet «Den store dykkeguiden» (2006 og 2010) og bladet «Dykking». Tilgangen er begrenset, men åpen for Feide-brukere ved norske universiteter.
 - Ikke tilgjengelig: Reddit-arkivet Arctic Shift (teknisk feil), Common Crawl, og søk avgrenset til Facebook, Instagram og YouTube. Pingvins egne stedsguider lastet ikke.
 - Dykkesiden har 260 emnesider. Bare seks tråder er lest.
+
+## Åpne Facebook-grupper, 26. desember 2026
+
+- Lest med eierens egen innlogging i nettleseren. Bare grupper merket «Offentlig» er brukt: Dykking i Kristiansand, Lofoten, Oslofjorden, Troms og på Helgeland. Ingen grupper er meldt på, og ingenting er postet.
+- Lagt inn: 14 steder (LC392–LC405) og opplysninger på ti kjente steder. Bare fakta med egne ord, ingen navn på personer og ingen bilder. Året for innlegget står i notatet.
+- Kristiansand-tråden er fra 2008–2009. Adkomsten ved Varoddbrua kan være endret.
+- Utelatt: rykter om flyvrak, et vrak utenfor Tomma (kan være DK0280), Deco Devil i Vesterålen og Hokleppan på Herøy (posisjon ukjent), og leteaksjoner.
+- Søkt uten treff på «dykkeplass»: Dykking i Trondheim og Dykking i Bergen. Smøla, Hitra, Moss og Vesterålen er bare delvis lest.
+- Ikke lest: private grupper, blant annet Dykkeprat, Dykking på Vestlandet og Fridykkerforumet.
+- Kartet «Vrakdykking i Norge» som deles i gruppene, er allerede grunnlaget for Dykkekart-vrakene.

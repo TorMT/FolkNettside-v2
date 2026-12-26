@@ -15,7 +15,8 @@ export function projectImageURL(value){
       !url.search&&!url.hash?url.href:"";
   }catch{return ""}
 }
-function portfolioLink(value){
+/** The Engineering Portfolio on NTNU, or a PDF in it. */
+export function projectNtnuURL(value){
   try{
     const url=new URL(value);
     return url.origin==="https://tormt.folk.ntnu.no"&&
@@ -28,6 +29,10 @@ const LOCAL_BUILD_PAGE=/^\.\/assets\/builds\/index\.html\?modell=[a-z0-9][a-z0-9
 /** A checked-in demo page, build page or download in this repository (no other query, fragment or parent paths). */
 export function projectLocalFileURL(value){
   return typeof value==="string"&&(LOCAL_DEMO_FILE.test(value)||LOCAL_BUILD_PAGE.test(value))?value:"";
+}
+/** The full log of a project: a checked-in page, possibly at its #logg heading. */
+export function projectLogURL(value){
+  return typeof value==="string"&&projectLocalFileURL(value.replace(/#logg$/,""))?value:"";
 }
 /** In-site route that opens a checked-in example model in the CAD workbench. */
 export function projectModelRoute(value){
@@ -46,10 +51,10 @@ function projectRoute(slug){
 }
 export function projectTypeLabel(type){
   return ({
-    physical:"Physical engineering",
+    physical:"Bygget",
     design:"Design",
-    analysis:"Analysis",
-    software:"Software"
+    analysis:"Analyse",
+    software:"Programvare"
   })[type] || type;
 }
 
@@ -169,7 +174,9 @@ export function renderProjectCard(project){
   </a>`;
 }
 
-export function renderProjectDetail(project){
+/** The page of one project. `scene` is the 3D section from src/projects/project-scene.js: it takes the
+ * place of the heading, the links, the log and what remains, which it shows itself. */
+export function renderProjectDetail(project,{scene=""}={}){
   const list=(items)=>`<ul>${(items||[]).map(item=>`<li>${esc(item)}</li>`).join("")}</ul>`;
   const gallery=(project.gallery||[]).map(item=>{
     const src=projectImageURL(item?.src);
@@ -184,7 +191,7 @@ export function renderProjectDetail(project){
      </figure>`:"";
   }).filter(Boolean).join("");
   const files=(project.files||[]).map(item=>{
-    const href=portfolioLink(item.url);
+    const href=projectNtnuURL(item.url);
     return href?`<a class="btn" href="${esc(href)}" target="_blank"
         rel="noopener noreferrer">${esc(item.label||"Prosjektfil")} ↗</a>`:"";
   }).filter(Boolean).join("");
@@ -205,7 +212,7 @@ export function renderProjectDetail(project){
     </section>`:"";
   }).filter(Boolean).join("");
   const logRows=(project.log||[]).filter(item=>item&&item.title).map(item=>`<tr><td>${esc(item.date)}</td><td>${esc(item.title)}</td><td>${esc(item.result||"")}</td></tr>`).join("");
-  const logHref=projectLocalFileURL(project.logUrl);
+  const logHref=projectLogURL(project.logUrl);
   const log=logRows?`<section class="project-model project-log" aria-label="Prosjektlogg">
       <h2>Prosjektlogg</h2>
       <div class="project-log-wrap"><table class="project-log-table"><thead><tr><th>Dato</th><th>Hva</th><th>Resultat</th></tr></thead><tbody>${logRows}</tbody></table></div>
@@ -215,12 +222,11 @@ export function renderProjectDetail(project){
       <h2>Dette gjenstår</h2>${list(project.next)}
     </section>`:"";
   const modelURL=projectModelURL(project.modelURL);
-  const source=portfolioLink(project.sourceUrl);
+  const source=projectNtnuURL(project.sourceUrl);
   const demo=typeof project.demoRoute==="string"&&
     /^\/(?:tools|courses|diverse)(?:\/[a-z0-9-]+)*$/.test(project.demoRoute)
     ?project.demoRoute:null;
-  return `<main class="project-detail">
-    <nav class="crumbs"><a href="#/portfolio">← Portfolio</a> / Projects / ${esc(project.title)}</nav>
+  const hero=scene||`<nav class="crumbs"><a href="#/portfolio">← Alle prosjekter</a> / ${esc(project.title)}</nav>
     <header class="project-detail-hero">
       <div>
         <span class="project-kicker">${esc(projectTypeLabel(project.type))}${project.current===true?" · "+esc(currentProjectLabel(project).replace(/^Pågående$/,"Pågående prosjekt")):""}</span>
@@ -228,7 +234,7 @@ export function renderProjectDetail(project){
         <p>${esc(project.summary)}</p>
         <div class="tags">${(project.skills||[]).map(skill=>`<span class="tag">${esc(skill)}</span>`).join("")}</div>
         <div class="project-detail-links">
-          ${demo?`<a class="btn primary" href="#${esc(demo)}">Prøv verktøy i V2 →</a>`:""}
+          ${demo?`<a class="btn primary" href="#${esc(demo)}">Prøv verktøyet →</a>`:""}
           ${source?`<a class="btn" href="${esc(source)}" target="_blank" rel="noopener noreferrer">Engineering Portfolio ↗</a>`:""}
           ${links}
           ${files}
@@ -236,12 +242,14 @@ export function renderProjectDetail(project){
         </div>
       </div>
       <aside class="project-facts">
-        <div><span>Year</span><strong>${esc(project.year)}</strong></div>
+        <div><span>År</span><strong>${esc(project.year)}</strong></div>
         <div><span>Status</span><strong>${esc(project.status)}</strong></div>
-        <div><span>Tools</span><strong>${esc((project.tools||[]).join(", ")||"—")}</strong></div>
-        <div><span>Materials</span><strong>${esc((project.materials||[]).join(", ")||"—")}</strong></div>
+        <div><span>Verktøy</span><strong>${esc((project.tools||[]).join(", ")||"—")}</strong></div>
+        <div><span>Materialer</span><strong>${esc((project.materials||[]).join(", ")||"—")}</strong></div>
       </aside>
-    </header>
+    </header>`;
+  return `<main class="project-detail${scene?" has-scene":""}" id="main" tabindex="-1">
+    ${hero}
     ${renderScrapped(project)}
     ${renderModels(project.models,{tabs:project.modelTabs===true,groupText:project.modelGroupText,slug:project.slug})}
     ${gallery?`<section class="project-gallery" aria-label="Bilder fra prosjektet">
@@ -256,13 +264,14 @@ export function renderProjectDetail(project){
       ${project.modelNote?`<p class="project-model-note">${esc(project.modelNote)}</p>`:""}
     </section>`:""}
     ${embeds}
-    ${log}
+    ${scene?"":log}
     <section class="project-detail-grid">
       <article><h2>Problem</h2><p>${esc(project.problem||"Teknisk problem og bruksområde er dokumentert i prosjektbeskrivelsen.")}</p></article>
-      <article><h2>Solution</h2><p>${esc(project.solution||"Se prosjektbeskrivelsen for teknisk løsning.")}</p></article>
-      <article><h2>Process</h2>${list(project.process)}</article>
-      <article><h2>Result</h2>${list(project.results)}</article>
+      <article><h2>Løsning</h2><p>${esc(project.solution||"Se prosjektbeskrivelsen for teknisk løsning.")}</p></article>
+      <article><h2>Prosess</h2>${list(project.process)}</article>
+      <article><h2>Resultat</h2>${list(project.results)}</article>
     </section>
-    ${next}
+    ${scene?"":next}
+    ${scene&&(project.skills||[]).length?`<div class="tags project-detail-skills">${project.skills.map(skill=>`<span class="tag">${esc(skill)}</span>`).join("")}</div>`:""}
   </main>`;
 }
