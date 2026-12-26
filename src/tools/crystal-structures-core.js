@@ -45,10 +45,10 @@ export const CRYSTAL_TYPES={
     equivalentAtoms:6,coordinationNumber:12,idealCA:Math.sqrt(8/3),
     description:"Representative conventional HCP prism with ideal c/a by default.",
     sites:sites([
-      [1,0,0],[.5,.8660254,0],[-.5,.8660254,0],[-1,0,0],[-.5,-.8660254,0],[.5,-.8660254,0],
-      [1,0,1],[.5,.8660254,1],[-.5,.8660254,1],[-1,0,1],[-.5,-.8660254,1],[.5,-.8660254,1],
+      [1,0,0],[.5,SQRT3/2,0],[-.5,SQRT3/2,0],[-1,0,0],[-.5,-SQRT3/2,0],[.5,-SQRT3/2,0],
+      [1,0,1],[.5,SQRT3/2,1],[-.5,SQRT3/2,1],[-1,0,1],[-.5,-SQRT3/2,1],[.5,-SQRT3/2,1],
       [0,0,0],[0,0,1],
-      [.5,.2886751,.5],[-.5,.2886751,.5],[0,-.5773503,.5]
+      [.5,SQRT3/6,.5],[-.5,SQRT3/6,.5],[0,-SQRT3/3,.5]
     ])
   },
   nacl:{
@@ -100,7 +100,7 @@ export const CRYSTAL_TYPES={
 };
 
 export const CRYSTAL_PRESETS={
-  Na:{label:"Na",structure:"sc",species:{A:"Na"}},
+  Na:{label:"Na",structure:"bcc",species:{A:"Na"}},
   Fe:{label:"Fe",structure:"bcc",species:{A:"Fe"}},
   Cu:{label:"Cu",structure:"fcc",species:{A:"Cu"}},
   Al:{label:"Al",structure:"fcc",species:{A:"Al"}},
@@ -153,6 +153,39 @@ function key(site,tolerance=1e-7){
   return site.species+"|"+p.join(",");
 }
 
+/** The basis positions plus their copies on the opposite faces, edges and corners of a cubic cell. */
+export function completeCell(sites){
+  return sites.flatMap(site=>site.pos.reduce(
+    (positions,value,axis)=>value===0||value===1
+      ?positions.flatMap(pos=>[pos,pos.map((v,i)=>i===axis?1-value:v)])
+      :positions,
+    [site.pos]
+  ).map(pos=>({...site,pos})));
+}
+
+/** Atoms belonging to one cell, per species: a corner counts 1/8, an edge 1/4, a face 1/2. */
+export function atomsPerCell(id){
+  const crystal=crystalType(id);
+  if(!crystal)return {};
+  const counts={},seen=new Set();
+  if(crystal.cell==="hexagonal"){
+    // Prism corners are shared by six cells, the two face centres by two.
+    for(const {pos:[x,y,z],species} of crystal.sites){
+      const share=z===.5?1:Math.hypot(x,y)<1e-6?1/2:1/6;
+      counts[species]=(counts[species]||0)+share;
+    }
+  }else{
+    for(const site of completeCell(crystal.sites)){
+      const k=site.species+"|"+site.pos.join(",");
+      if(seen.has(k))continue;
+      seen.add(k);
+      const share=site.pos.reduce((value,v)=>v===0||v===1?value/2:value,1);
+      counts[site.species]=(counts[site.species]||0)+share;
+    }
+  }
+  return Object.fromEntries(Object.entries(counts).map(([name,value])=>[name,Math.round(value*1000)/1000]));
+}
+
 export function replicateCrystal(id,{nx=1,ny=1,nz=1,a=1,c=null,preset=null}={}){
   const crystal=crystalType(id);
   if(!crystal)throw new Error(`Unknown crystal structure: ${id}`);
@@ -167,7 +200,7 @@ export function replicateCrystal(id,{nx=1,ny=1,nz=1,a=1,c=null,preset=null}={}){
   if(crystal.cell==="hexagonal"){
     const cz=c??a*(crystal.idealCA||1);
     for(let ix=0;ix<nx;ix++)for(let iy=0;iy<ny;iy++)for(let iz=0;iz<nz;iz++){
-      const offset=[ix*1.5*a,iz*SQRT3*a+(ix%2)*(SQRT3*a/2),iy*cz];
+      const offset=[ix*1.5*a,iy*SQRT3*a+(ix%2)*(SQRT3*a/2),iz*cz];
       for(const site of crystal.sites){
         const pos=[site.pos[0]*a+offset[0],site.pos[1]*a+offset[1],site.pos[2]*cz+offset[2]];
         const item={pos,species:speciesMap[site.species]||site.species};
@@ -178,8 +211,9 @@ export function replicateCrystal(id,{nx=1,ny=1,nz=1,a=1,c=null,preset=null}={}){
     return output;
   }
 
+  const cellSites=completeCell(crystal.sites);
   for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)for(let k=0;k<nz;k++){
-    for(const site of crystal.sites){
+    for(const site of cellSites){
       const item={
         pos:[(i+site.pos[0])*a,(j+site.pos[1])*a,(k+site.pos[2])*a],
         species:speciesMap[site.species]||site.species
@@ -216,7 +250,13 @@ export function idealHoleCenters(id){
       [.5,.25,1],[.5,.75,1],[.25,.5,1],[.75,.5,1],
       [0,.5,.25],[0,.5,.75],[1,.5,.25],[1,.5,.75]
     ],
-    octa:[]
+    // Face centres and edge midpoints.
+    octa:[
+      [.5,.5,0],[.5,.5,1],[.5,0,.5],[.5,1,.5],[0,.5,.5],[1,.5,.5],
+      [.5,0,0],[.5,1,0],[.5,0,1],[.5,1,1],
+      [0,.5,0],[1,.5,0],[0,.5,1],[1,.5,1],
+      [0,0,.5],[1,0,.5],[0,1,.5],[1,1,.5]
+    ]
   };
   if(id==="hcp"){
     return {

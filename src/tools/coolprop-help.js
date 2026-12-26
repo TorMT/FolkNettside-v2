@@ -37,7 +37,7 @@ export const COOLPROP_HELP=[
   {
     id:"errors",
     title:"Vanlige feil",
-    description:"Hvorfor du får N/A eller feilmelding",
+    description:"Hvorfor du får – eller feilmelding",
     body:"Vanlige årsaker er feil valgt enhet, en tilstand utenfor stoffets gyldige område, temperatur under trippelpunktet, en egenskap som ikke finnes for tilstanden, eller P og T akkurat på metning.",
     extra:"Sjekk enhetene først, og bruk deretter to uavhengige størrelser som er fysisk mulige."
   }

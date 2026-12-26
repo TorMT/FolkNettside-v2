@@ -861,10 +861,13 @@ function fluidToolPage(){
   app.querySelector("#fluid-calculate")?.addEventListener("click",()=>{
     fluidToolState={
       fluid:app.querySelector("#fluid-id")?.value||"air",
-      temperature:Number(app.querySelector("#fluid-temperature")?.value)||0,
+      temperature:app.querySelector("#fluid-temperature")?.value??"",
       unit:app.querySelector("#fluid-unit")?.value||"C"
     };
     fluidToolPage();
+  });
+  app.querySelector("#fluid-temperature")?.addEventListener("keydown",event=>{
+    if(event.key==="Enter")app.querySelector("#fluid-calculate")?.click();
   });
 }
 
@@ -945,7 +948,19 @@ async function periodicToolPage(){
       periodicToolPage();
     };
 
-    app.querySelector("#periodic-search")?.addEventListener("change",rerender);
+    // Filter while typing. The redraw replaces the field, so the cursor is put back.
+    const searchField=app.querySelector("#periodic-search");
+    let searchTimer=0;
+    searchField?.addEventListener("input",()=>{
+      clearTimeout(searchTimer);
+      searchTimer=setTimeout(()=>{
+        if(!searchField.isConnected)return;
+        const caret=searchField.selectionStart;
+        rerender();
+        requestAnimationFrame(()=>app.querySelector("#periodic-search")?.setSelectionRange(caret,caret));
+      },250);
+    });
+    searchField?.addEventListener("change",rerender);
     app.querySelector("#periodic-property")?.addEventListener("change",rerender);
     app.querySelector("#periodic-category")?.addEventListener("change",rerender);
     app.querySelector("#periodic-material")?.addEventListener("change",rerender);
@@ -1007,11 +1022,11 @@ async function crystalToolPage(){
     return readCrystalEditorState(app,base);
   };
   const rerender=()=>{crystalToolState=readState();crystalToolPage()};
-  app.querySelector("#crystal-type")?.addEventListener("change",()=>{crystalToolState={...readState(),edits:[]};crystalToolPage()});
-  app.querySelector("#crystal-preset")?.addEventListener("change",event=>{
+  app.querySelector("#crystal-type")?.addEventListener("change",()=>{crystalToolState={...readState(),preset:"",edits:[]};crystalToolPage()});
+  app.querySelector("#crystal-preset")?.addEventListener("change",async event=>{
     const value=event.target.value;
     if(value){
-      const preset={Na:"sc",Fe:"bcc",Cu:"fcc",Al:"fcc",Ni:"fcc",Si:"diamond",C:"diamond",MgAl2O4:"spinel",Fe3O4:"spinel"}[value];
+      const preset=(await import("./tools/crystal-structures-core.js")).crystalPreset(value)?.structure;
       crystalToolState={...readState(),preset:value,type:preset||crystalToolState.type,edits:[]};
       crystalToolPage();
     }else{
@@ -1046,7 +1061,10 @@ async function crystalToolPage(){
     crystalToolState={...readState(),manualRadius:0,manualColor:""};
     crystalToolPage();
   });
-  for(const id of ["#crystal-x","#crystal-y","#crystal-z","#crystal-radius","#crystal-color","#crystal-h","#crystal-k","#crystal-l"]){
+  for(const id of ["#crystal-h","#crystal-k","#crystal-l"]){
+    app.querySelector(id)?.addEventListener("change",rerender);
+  }
+  for(const id of ["#crystal-x","#crystal-y","#crystal-z","#crystal-radius","#crystal-color"]){
     app.querySelector(id)?.addEventListener("change",()=>{crystalToolState=readState()});
   }
   app.querySelector("#crystal-add-edit")?.addEventListener("click",()=>{

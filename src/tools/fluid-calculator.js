@@ -15,7 +15,7 @@ export function fluidCalculatorHTML({fluid="air",temperature=20,unit="C"}={}){
       <p>Raske overslag. Bruk <a href="#/tools/coolprop">Termodynamikk</a> når du trenger nøyaktige verdier.</p></div></header>
     <section class="tool-inputs fluid-inputs">
       <label class="field"><span>Stoff</span><select id="fluid-id">${Object.entries(FLUIDS).map(([id,item])=>`<option value="${id}" ${id===fluid?"selected":""}>${item.name}</option>`).join("")}</select></label>
-      <label class="field"><span>Temperatur</span><input id="fluid-temperature" type="number" step="0.1" value="${temperature}"></label>
+      <label class="field"><span>Temperatur</span><input id="fluid-temperature" type="number" step="0.1" value="${String(temperature).replace(/[^0-9eE.+-]/g,"")}"></label>
       <label class="field"><span>Enhet</span><select id="fluid-unit">${["C","F","K"].map(value=>`<option value="${value}" ${value===unit?"selected":""}>${unitName[value]}</option>`).join("")}</select></label>
       <button class="btn primary" id="fluid-calculate">Regn ut</button>
     </section>
@@ -25,17 +25,17 @@ export function fluidCalculatorHTML({fluid="air",temperature=20,unit="C"}={}){
         ${result.warnings.map(w=>`<div class="geometry-warning"><strong>Obs</strong><span>${w}</span></div>`).join("")}
         <div class="tool-result-grid">
           ${card("Tetthet",result.density.toFixed(4),"kg/m³","Masse per volum")}
-          ${card("Dynamisk viskositet",(result.dynamicViscosity*1000).toExponential(4),"mPa·s","Motstand mot skjær")}
+          ${card("Dynamisk viskositet",(result.dynamicViscosity*1000).toPrecision(4),"mPa·s","Motstand mot skjær")}
           ${card("Kinematisk viskositet",(result.kinematicViscosity*1e6).toFixed(4),"mm²/s","μ / ρ")}
           ${card("Spesifikk varmekapasitet cp",result.cp.toFixed(2),"J/(kg·K)","Ved konstant trykk")}
           ${card("Varmeledningsevne",result.conductivity.toFixed(5),"W/(m·K)","Varmeledning")}
           ${card("Prandtls tall",result.prandtl.toFixed(4),"","Impuls mot varmediffusjon")}
           ${card("Termisk diffusivitet",(result.thermalDiffusivity*1e6).toFixed(4),"mm²/s","k / (ρ cp)")}
-          ${card("Termisk utvidelse",(result.thermalExpansion*1000).toFixed(4),"×10⁻³ K⁻¹","1 / T (absolutt)")}
+          ${card("Termisk utvidelse",(result.thermalExpansion*1000).toFixed(4),"×10⁻³ K⁻¹",FLUIDS[fluid]?.liquid?"Fra tetheten, −(1/ρ) dρ/dT":"1 / T (absolutt)")}
         </div>
         <p class="muted tool-source-note">${result.note}</p>
       `:""}
-      <p class="muted tool-source-note">Verdiene er polynomtilpasninger. De tar ikke hensyn til trykk eller faseoverganger.</p>
+      <p class="muted tool-source-note">Verdiene er tilnærminger ved 1 atm. De tar ikke hensyn til andre trykk eller faseoverganger.</p>
     </section>
   </main>`;
 }

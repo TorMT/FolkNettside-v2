@@ -62,8 +62,8 @@ try{
  assert(host.querySelector(".model-viewer-workbench"),"glTF workbench absent");
  assert(host.querySelector(".three-canvas"),"Embedded glTF model was not rendered");
  const bounds=gltf.actions.getBounds?.();
- assert(bounds&&Math.abs(bounds.size[0]-1)<1e-6&&Math.abs(bounds.size[1]-1)<1e-6,
-   "glTF triangle geometry incorrect");
+ assert(bounds&&Math.abs(bounds.size[0]-1)<1e-6&&Math.abs(bounds.size[2]-1)<1e-6,
+   "glTF triangle geometry incorrect: Y-up must stand upright");
  gltf.cleanup?.();
  const all=await Promise.all(["glb","gltf","obj","png","zip","wav","step","7z"].map(async ext=>
    (await loadAdapter({kind:"FILE",path:"test."+ext})).kind));
