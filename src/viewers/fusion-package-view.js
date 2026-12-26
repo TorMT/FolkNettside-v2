@@ -2,6 +2,7 @@ import {inspectFusionPackage} from "../model/parsers/fusion-preview.js";
 import {parseFusionArchive} from "../model/parsers/fusion-archive.js";
 import {renderModelWorkbench} from "./model-workbench.js";
 import {downloadFusionScriptPackage} from "../engineering/fusion-installer.js";
+import {norwegianMessage} from "../engineering/messages.js";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>
  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -75,7 +76,7 @@ export async function renderFusionPackage(container,buffer,name){
    }else{
      const notice=document.createElement("p");notice.className="muted";
      notice.textContent=chosen.error?
-       "Dokumentet kan ikke leses: "+chosen.error:
+       "Dokumentet kan ikke leses: "+norwegianMessage(chosen.error):
        "Dette designet har ikke noe lagret bilde. Selve CAD-modellen ligger i arkivet.";
      slot.append(notice);
    }
@@ -100,7 +101,7 @@ export async function renderFusionPackage(container,buffer,name){
      await downloadFusionScriptPackage();
      if(!disposed)status.textContent="Skriptet er lastet ned. Pakk det ut, legg til FolkNetFusion under Scripts and Add-ins i Fusion, kjør det på sammenstillingen og importer ZIP-filen i Engineering.";
    }catch(error){
-     if(!disposed)status.textContent="Kunne ikke laste ned skriptet: "+String(error?.message||error)+
+     if(!disposed)status.textContent="Kunne ikke laste ned skriptet: "+norwegianMessage(error)+
        ". Åpne Engineering / CAD for en direkte lenke.";
    }finally{if(!disposed)exportScript.disabled=false}
  });
@@ -126,7 +127,7 @@ export async function renderFusionPackage(container,buffer,name){
    }catch(error){
      if(disposed)return;
      three.hidden=true;
-     status.textContent="Kunne ikke vise 3D-geometrien: "+String(error?.message||error)+
+     status.textContent="Kunne ikke vise 3D-geometrien: "+norwegianMessage(error)+
        ". Arkivet og eventuelle bilder kan fortsatt brukes.";
    }finally{if(!disposed)open3D.disabled=false}
  });

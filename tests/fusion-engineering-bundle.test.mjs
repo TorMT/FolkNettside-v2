@@ -119,7 +119,7 @@ test("SI world moments and principal moments survive import and are shown with p
  assert.match(html,/40 \/ 50 \/ 60/);
  assert.match(html,/-5 \/ 2 \/ -3/);
  assert.match(html,/30 \/ 50 \/ 70/);
- assert.match(html,/tensor off-diagonal signs depend on convention/);
+ assert.match(html,/fortegnet deres avhenger av konvensjonen/);
 });
 
 test("Fusion inertia is optional for pre-existing bundles but strict if present",()=>{
