@@ -48,9 +48,7 @@
 [data-drills=yes] .dy-ov-svg{display:none}
 .dy-ovelser-drill:empty{display:none}
 @media(max-width:760px){
-  .dy-ov-list{padding-left:26px}
-  .dy-ov-list::before{left:10px}
-    .dy-ov-panel{padding-left:4px}
+  .dy-ov-panel{padding-left:4px}
 }
 
 /* A5 sheet: one session, black on white. The page is hidden only while this runs. */

@@ -1,4 +1,5 @@
 [
+  {"date": "2026-12-26", "title": "Dykking", "text": "Planlegg dykket, øv til eksamen og regn på nitrox", "route": "/dykking"},
   {"date": "2026-12-26", "title": "Dykking", "text": "Ny samleside, og 35 nye steder i kartet", "route": "/dykking"},
   {"date": "2026-12-26", "title": "Dykkekart", "text": "Nye steder, dybder og parkering", "route": "/diverse/diving"},
   {"date": "2026-12-26", "title": "Andre koksider", "text": "Større register, og du kan foreslå en side", "route": "/diverse/andrekok"},

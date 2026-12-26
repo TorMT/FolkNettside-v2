@@ -13,13 +13,13 @@ export const DIVE_SECTIONS=[
   {id:"ovelser",depth:15,title:"Øvelser",part:"ovelser",route:null,
     lead:"Åtte korte økter å ta med i vannet, fra oppdrift på bunnen til gassdeling.",
     points:["Mål, oppvarming, øvelse og spørsmål etterpå","Lag for wetnotes og utskrift","Kryss av det du har øvd på"]},
-  {id:"planlegging",depth:20,title:"Planlegg dykket",part:"planlegg",route:null,
+  {id:"planlegging",depth:20,title:"Planlegg dykket",part:"planlegg",route:"/dykking/planlegg",action:"Planlegg et dykk",
     lead:"Regn ut luftforbruk, minimumstrykk og snutrykk, og se hvorfor svaret blir som det blir.",
     points:["Forbruk på overflaten og i dybden","Når dere må snu, og når dere må opp","Alarmplan og dykkeleder"]},
-  {id:"eksamen",depth:25,title:"Øv til eksamen",part:"eksamen",route:null,
+  {id:"eksamen",depth:25,title:"Øv til eksamen",part:"eksamen",route:"/dykking/eksamen",action:"Start øvingen",
     lead:"Egne spørsmål med forklaring på hvert svar, sortert etter tema.",
     points:["CMAS P2: utstyr, teknikk, luft, tabell og redning","Regneoppgaver med nye tall hver gang","Feil du gjør, kommer igjen til de sitter"]},
-  {id:"gass",depth:30,title:"Nitrox og gassblanding",part:"gass",route:null,
+  {id:"gass",depth:30,title:"Nitrox og gassblanding",part:"gass",route:"/dykking/gass",action:"Åpne nitrox",
     lead:"Gassene, grensene og regnestykkene bak nitrox, for deg som går blenderkurs.",
     points:["Maksdybde og oksygentrykk","Deltrykksblanding, trinn for trinn på papiret","Brannfare, rent utstyr og analyse"]}
 ];
