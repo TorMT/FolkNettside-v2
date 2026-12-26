@@ -42,7 +42,7 @@ const BINARY_IDLE_TIMEOUT_MS=60_000;
 function sizeLimit(maxBytes){
   if(!Number.isSafeInteger(maxBytes)||maxBytes<1||maxBytes>128*1024*1024)
     throw new RangeError("Invalid preview size limit.");
-  return (maxBytes/(1024*1024)).toLocaleString("en-US",{maximumFractionDigits:2})+" MiB";
+  return (maxBytes/(1024*1024)).toLocaleString("nb-NO",{maximumFractionDigits:2})+" MiB";
 }
 
 function checkIdleTimeout(idleTimeoutMs){
@@ -58,7 +58,7 @@ async function timedPreviewIO(operation,controller,idleTimeoutMs){
       new Promise((_,reject)=>{
         timer=setTimeout(()=>{
           controller.abort();
-          reject(new Error("Preview timed out waiting for file data; open the original or retry."));
+          reject(new Error("Tidsavbrudd mens filen ble hentet. Prøv igjen eller åpne originalen."));
         },idleTimeoutMs);
       })
     ]);
@@ -74,13 +74,13 @@ export async function fetchText(path,{maxBytes=DEFAULT_MAX_TEXT_BYTES,idleTimeou
   const controller=new AbortController();
   const io=operation=>timedPreviewIO(operation,controller,idleTimeoutMs);
   const response=await io(()=>fetch(path,{signal:controller.signal}));
-  if(!response.ok)throw new Error(`HTTP ${response.status} while loading file preview.`);
+  if(!response.ok)throw new Error(`Kunne ikke hente filen (HTTP ${response.status}).`);
   const size=Number(response.headers.get("content-length")||0);
   if(size>maxBytes){controller.abort();
-    try{void response.body?.cancel?.().catch(()=>{});}catch{}throw new Error(`Preview exceeds the ${label} limit; download the original instead.`);}
+    try{void response.body?.cancel?.().catch(()=>{});}catch{}throw new Error(`Filen er større enn ${label} og kan ikke forhåndsvises. Last ned originalen.`);}
   if(!response.body?.getReader){
     const text=await io(()=>response.text());
-    if(new TextEncoder().encode(text).byteLength>maxBytes)throw new Error(`Preview exceeds the ${label} limit.`);
+    if(new TextEncoder().encode(text).byteLength>maxBytes)throw new Error(`Filen er større enn ${label} og kan ikke forhåndsvises.`);
     return text;
   }
   const reader=response.body.getReader(),chunks=[];
@@ -90,7 +90,7 @@ export async function fetchText(path,{maxBytes=DEFAULT_MAX_TEXT_BYTES,idleTimeou
       const {done,value}=await io(()=>reader.read());
       if(done)break;
       used+=value.byteLength;
-      if(used>maxBytes)throw new Error(`Preview exceeds the ${label} limit; download the original instead.`);
+      if(used>maxBytes)throw new Error(`Filen er større enn ${label} og kan ikke forhåndsvises. Last ned originalen.`);
       chunks.push(value);
     }
   }catch(error){controller.abort();cancelPreviewReader(reader);throw error}
@@ -110,16 +110,16 @@ export async function fetchBoundedBuffer(path,{maxBytes=80_000_000,idleTimeoutMs
   const controller=new AbortController();
   const io=operation=>timedPreviewIO(operation,controller,idleTimeoutMs);
   const response=await io(()=>fetch(path,{signal:controller.signal}));
-  if(!response.ok)throw new Error(`HTTP ${response.status} while loading file preview.`);
+  if(!response.ok)throw new Error(`Kunne ikke hente filen (HTTP ${response.status}).`);
   const declared=Number(response.headers.get("content-length")||0);
   if(declared>maxBytes){
     controller.abort();
     try{void response.body?.cancel?.().catch(()=>{});}catch{}
-    throw new Error(`Archive exceeds ${label} preview limit; download the original.`);
+    throw new Error(`Arkivet er større enn ${label} og kan ikke forhåndsvises. Last ned originalen.`);
   }
   if(!response.body?.getReader){
     const buffer=await io(()=>response.arrayBuffer());
-    if(buffer.byteLength>maxBytes)throw new Error(`Archive exceeds ${label} preview limit; download the original.`);
+    if(buffer.byteLength>maxBytes)throw new Error(`Arkivet er større enn ${label} og kan ikke forhåndsvises. Last ned originalen.`);
     return buffer;
   }
   const reader=response.body.getReader();
@@ -129,7 +129,7 @@ export async function fetchBoundedBuffer(path,{maxBytes=80_000_000,idleTimeoutMs
       const {done,value}=await io(()=>reader.read());
       if(done)break;
       used+=value.byteLength;
-      if(used>maxBytes)throw new Error(`Archive exceeds ${label} preview limit; download the original.`);
+      if(used>maxBytes)throw new Error(`Arkivet er større enn ${label} og kan ikke forhåndsvises. Last ned originalen.`);
       chunks.push(value);
     }
   }catch(error){controller.abort();cancelPreviewReader(reader);throw error}

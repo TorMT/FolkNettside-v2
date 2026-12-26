@@ -5,7 +5,7 @@ export async function render(container,resource){
  const source=previewContentURL(resource);
  const kind=extension(resource.localPreview===true?resource.name:(source||resource.name));
  if(kind!=="f3d"&&kind!=="f3z")throw Error("Not a Fusion archive");
- container.textContent="Reading Fusion archive locally…";
+ container.textContent="Leser Fusion-arkivet …";
  const response=await fetch(source);
  if(!response.ok)throw Error("Fusion archive HTTP "+response.status);
  const reported=Number(response.headers.get("content-length"));

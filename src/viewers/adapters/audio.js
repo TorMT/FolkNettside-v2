@@ -5,12 +5,12 @@ export async function render(container,resource){
   container.innerHTML=`<section class="media-viewer audio-viewer">
     <strong>${escapeHTML(resource.label||resource.name||"Audio")}</strong>
     <audio controls preload="metadata" src="${escapeHTML(path)}"></audio>
-    <p class="media-viewer-note" role="status">Play, pause and seek using the audio controls. Browser codec support varies.</p>
-    <a href="${escapeHTML(path)}" download>Save audio</a>
+    <p class="media-viewer-note" role="status">Nettlesere støtter ulike lydformater.</p>
+    <a href="${escapeHTML(path)}" download>Lagre lydfilen</a>
   </section>`;
   const audio=container.querySelector("audio");
   audio.addEventListener("error",()=>container.querySelector(".media-viewer-note").textContent=
-    "This audio codec could not be decoded by your browser. Download the original file.");
-  return {info:"Audio · playback and download",
+    "Nettleseren kan ikke spille dette lydformatet. Last ned originalfilen.");
+  return {info:"Lyd",
     cleanup(){audio.pause();audio.removeAttribute("src");audio.load()}};
 }

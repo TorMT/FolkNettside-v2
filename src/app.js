@@ -605,19 +605,18 @@ function coursesPage(requestedSemester){
   const semesterTabs=semesterTabsHTML(semesters,semester.id,courseSource);
   const courseCards=semester.courses.map(course=>{
     const resourceCount=course.resources?.length||0;
-    const sectionCount=course.sections?.length||0;
     const newCount=courseNotices.count(semester.id,course.code);
+    // The automatic catalogue gives every course the same text and tag; they say nothing.
+    const description=course.description==="Originalfiler på NTNU"?"":course.description;
+    const tags=(course.tags||[]).filter(tag=>tag!=="NTNU").slice(0,3);
     return `<a class="course-card" href="#${courseRoute(semester.id,course.code)}" data-course="${escCourse(course.code)}" aria-label="Åpne ${escCourse(course.title)}">
       <div class="course-card-top">
         <span class="course-code">${escCourse(course.code)}</span>${newCount?`<span class="course-update-pill">${newCount} nye</span>`:""}
-        <span class="course-count">${resourceCount} ressurs${resourceCount===1?"":"er"}</span>
+        <span class="course-count">${resourceCount} fil${resourceCount===1?"":"er"}</span>
       </div>
       <h3>${escCourse(course.title)}</h3>
-      <p>${escCourse(course.description)}</p>
-      <div class="course-card-bottom">
-        <div class="tags">${(course.tags||[]).slice(0,3).map(tag=>`<span class="tag">${escCourse(tag)}</span>`).join("")}</div>
-        <span class="course-sections">${sectionCount} seksjon${sectionCount===1?"":"er"} <span aria-hidden="true">→</span></span>
-      </div>
+      ${description?`<p>${escCourse(description)}</p>`:""}
+      ${tags.length?`<div class="tags">${tags.map(tag=>`<span class="tag">${escCourse(tag)}</span>`).join("")}</div>`:""}
     </a>`;
   }).join("");
 
@@ -631,11 +630,11 @@ function coursesPage(requestedSemester){
     </div>
 
     <section class="study-main courses-main">
-      ${courseNotices.total?'<div class="course-updates-banner" role="status"><strong>'+courseNotices.total+' nye ressurser</strong><span>Filer lagt til siden du sist markerte kursoversikten som oppdatert.</span><button type="button" class="btn" id="course-updates-ack">Merk alle som sett</button></div>':""}
+      ${courseNotices.total?'<div class="course-updates-banner" role="status"><strong>'+courseNotices.total+' nye filer</strong><span>Filer lagt til siden du sist markerte kursoversikten som oppdatert.</span><button type="button" class="btn" id="course-updates-ack">Merk alle som sett</button></div>':""}
       <div class="title-row courses-title-row">
         <div>
           <h2>${escCourse(semester.label)}</h2>
-          <div class="muted">${semester.courses.length} fag · ${semester.courses.reduce((sum,course)=>sum+(course.resources?.length||0),0)} ressurser</div>
+          <div class="muted">${semester.courses.length} fag · ${semester.courses.reduce((sum,course)=>sum+(course.resources?.length||0),0)} filer</div>
         </div>
       </div>
       ${semester.courses.length
@@ -654,15 +653,49 @@ function coursesPage(requestedSemester){
   activeSemester?.scrollIntoView?.({behavior:"instant",block:"nearest",inline:"center"});
 }
 
+/** Narrows the course files by name, type or folder; folders open while searching. */
+function bindCourseFileFilter(root){
+  const input=root.querySelector("#course-filter");
+  if(!input)return;
+  const fold=value=>String(value).toLocaleLowerCase("nb-NO").replace(/[-_]+/g," ");
+  const sections=[...root.querySelectorAll(".resource-section:not(#course-karakterweb)")];
+  const folders=sections.flatMap(section=>[...section.querySelectorAll(".resource-folder")]);
+  const rows=sections.flatMap(section=>[...section.querySelectorAll(".resource-row")].map(row=>{
+    let text=row.textContent+" "+section.querySelector("h2").textContent;
+    for(let node=row.closest(".resource-folder");node;node=node.parentElement.closest(".resource-folder"))
+      text+=" "+node.querySelector("summary strong").textContent;
+    return {row,text:fold(text)};
+  }));
+  const status=root.querySelector(".course-filter-status");
+  let openBefore=null;
+  input.addEventListener("input",()=>{
+    const words=fold(input.value).split(/\s+/).filter(Boolean);
+    if(words.length)openBefore??=folders.map(folder=>folder.open);
+    let hits=0;
+    for(const {row,text} of rows){
+      row.hidden=!words.every(word=>text.includes(word));
+      if(!row.hidden)hits++;
+    }
+    const visible=node=>Boolean(node.querySelector(".resource-row:not([hidden])"));
+    folders.forEach((folder,index)=>{
+      folder.hidden=!visible(folder);
+      if(words.length)folder.open=true;
+      else if(openBefore)folder.open=openBefore[index];
+    });
+    for(const section of sections)section.hidden=!visible(section);
+    if(!words.length)openBefore=null;
+    status.textContent=words.length?(hits?hits+" treff":"Ingen filer passer til søket."):"";
+  });
+}
 function courseAdminPage(){
   document.documentElement.dataset.lens="study";
-  app.innerHTML=top("courses")+'<main class="study course-admin-page"><nav class="crumbs"><a href="#/courses">← Kurs</a></nav><section class="study-main"><h1>Rediger kursinnhold</h1><div id="course-admin-host"></div></section></main>';
+  app.innerHTML=top("courses")+'<main class="section course-admin-page" id="main" tabindex="-1"><p class="crumbs"><a href="#/courses">Studier</a></p><h1>Rediger fag og filer</h1><p class="muted">Endre navnene og beskrivelsene som vises her på nettsiden.</p><div id="course-admin-host"></div></main>';
   bindNav();
   void mountCourseAdmin(app.querySelector("#course-admin-host"),{semesters});
 }
 function coursePage(semesterId,code,focusSectionIndex=null){
   const course=getCourse(semesterId,code);
-  if(!course)return notFoundPage("Course "+code+" was not found in semester "+semesterId);
+  if(!course)return notFoundPage("Fant ikke faget "+code+" i semester "+semesterId+".");
   document.documentElement.dataset.lens="study";
 
   const grouped=course.resources.reduce((groups,resource)=>{
@@ -679,28 +712,30 @@ function coursePage(semesterId,code,focusSectionIndex=null){
     ?originalNTNUCourseURL(semesterId,course.code):null;
   const newResources=courseNotices.newResources(semesterId,course.code);
   const newResourcesHTML=newResources.length?`<aside class="course-updates-banner" role="status">
-    <strong>${newResources.length} nye ressurser i dette faget</strong>
-    <div class="course-updates-list">${newResources.slice(0,15).map(resource=>`<button class="btn" data-resource="${course.resources.indexOf(resource)}" type="button">${escCourse(resource.label||resource.name||"Ressurs")}</button>`).join("")}</div>
+    <strong>${newResources.length} nye filer i dette faget</strong>
+    <div class="course-updates-list">${newResources.slice(0,15).map(resource=>`<button class="btn" data-resource="${course.resources.indexOf(resource)}" type="button">${escCourse(resource.label||resource.name||"Fil")}</button>`).join("")}</div>
     <button class="btn" type="button" id="course-updates-ack">Merk alle nye filer som sett</button>
   </aside>`:"";
 
-  app.innerHTML=top("courses")+`<main class="layout">
-    <aside class="side course-side">
+  const description=course.description==="Originalfiler på NTNU"?"":course.description;
+  app.innerHTML=top("courses")+`<main class="layout course-page" id="main" tabindex="-1">
+    <aside class="side course-side" aria-label="Deler av faget">
       <div class="side-title">${escCourse(course.code)}</div>
       <button class="active" data-course-nav="overview"><span>Oversikt</span><small>${resourceCount} filer</small></button>
       ${sections.map(section=>`<button data-course-nav="section-${section.index}"><span>${escCourse(section.label)}</span><small>${section.items.length}</small></button>`).join("")}
       ${karakterwebHref?'<button data-course-nav="karakterweb"><span>Karakterweb</span><small>ekstern ↗</small></button>':""}
     </aside>
     <section class="content">
-      <nav class="crumbs" aria-label="Brødsmulesti"><a href="#/courses/${Number(semesterId)}">← ${escCourse(getSemester(semesterId).label)}</a> <span aria-hidden="true">/</span> ${escCourse(course.code)}</nav>
       <header class="course-header" id="course-overview">
-        <div class="course-header-meta"><span class="course-code">${escCourse(course.code)}</span><span>${resourceCount} filer · ${sections.length} deler</span></div>
+        <nav class="crumbs" aria-label="Brødsmulesti"><a href="#/courses/${Number(semesterId)}">${escCourse(getSemester(semesterId).label)}</a></nav>
         <h1>${escCourse(course.title)}</h1>
-        <p>${escCourse(course.description)}</p>
-        ${originalCourseURL?`<div class="course-action-links">
-          <a class="btn primary" href="${escCourse(originalCourseURL)}" target="_blank" rel="noopener noreferrer">Åpne original fagside på NTNU ↗</a>
-          <span class="muted">Ressursene vises nedenfor. Noen filer åpnes direkte på NTNU.</span>
-        </div>`:""}
+        <p class="course-header-meta">${course.code===course.title?"":`<span class="course-code">${escCourse(course.code)}</span> · `}${resourceCount} fil${resourceCount===1?"":"er"}${description?` · ${escCourse(description)}`:""}</p>
+        <div class="course-tools">
+          ${resourceCount>5?`<div class="course-filter"><label for="course-filter">Søk i filene</label>
+            <input id="course-filter" type="search" autocomplete="off" placeholder="For eksempel eksamen eller øving 3"></div>`:""}
+          ${originalCourseURL?`<a class="btn" href="${escCourse(originalCourseURL)}" target="_blank" rel="noopener noreferrer">Åpne original fagside på NTNU ↗</a>`:""}
+        </div>
+        <p class="course-filter-status muted" role="status" aria-live="polite"></p>
       </header>
       ${resourceCount===0?`<section class="course-empty-resources"><h2>Ingen offentlige filer registrert</h2>
           <p>Faget finnes i NTNUs kursoversikt, men har foreløpig ingen indekserte filer her.
@@ -736,6 +771,7 @@ function coursePage(semesterId,code,focusSectionIndex=null){
     courseNotices.acknowledge();
     coursePage(semesterId,course.code);
   });
+  bindCourseFileFilter(app);
   app.querySelector("#karakterweb")?.addEventListener("click",()=>{
     window.open(karakterwebHref,"_blank","noopener");
   });
@@ -2592,7 +2628,7 @@ async function engineeringPage(){
     if(gzCurve.length)downloadTextFile(gzCurveCSV(gzCurve),"gz-curve.csv");
   });
 }
-function notFoundPage(message,back={route:"/courses",label:"Back to Courses"}){app.innerHTML=top("")+'<main class="study" id="main" tabindex="-1"><section class="study-main"><div class="course-header" data-not-found><h1>Not found</h1><p>'+escCourse(message)+'</p><button class="btn" data-go="'+escCourse(back.route)+'">'+escCourse(back.label)+'</button></div></section></main>';bindNav()}
+function notFoundPage(message,back={route:"/courses",label:"Til Studier"}){app.innerHTML=top("")+'<main class="section not-found" id="main" tabindex="-1"><div class="course-header" data-not-found><h1>Fant ikke siden</h1><p>'+escCourse(message)+'</p><button class="btn primary" data-go="'+escCourse(back.route)+'">'+escCourse(back.label)+'</button></div></main>';bindNav()}
 function disposeActiveViewer(){
   const holder=app.__viewerHolder;
   if(!holder)return;
@@ -2605,7 +2641,7 @@ function disposeActiveViewer(){
   holder.__viewerCleanup=null;
   cleanup?.();
 }
-async function viewerPage(info){const course=getCourse(info.semester,info.code),resource=course?.resources[info.resourceIndex];if(!course||!resource)return notFoundPage("Viewer resource was not found.");app.innerHTML=top("courses");bindNav();const holder=document.createElement("div");app.append(holder);app.__viewerHolder=holder;await mountViewer(holder,{...resource,semester:info.semester,courseCode:course.code,courseTitle:course.title,sectionIndex:course.sections.indexOf(resource.section),fileNavigation:courseViewerNeighbors({...course,semester:info.semester},info.resourceIndex)},()=>go(courseRoute(info.semester,course.code)))}
+async function viewerPage(info){const course=getCourse(info.semester,info.code),resource=course?.resources[info.resourceIndex];if(!course||!resource)return notFoundPage("Fant ikke filen. Den kan være flyttet eller fjernet.");app.innerHTML=top("courses");bindNav();const holder=document.createElement("div");app.append(holder);app.__viewerHolder=holder;await mountViewer(holder,{...resource,semester:info.semester,courseCode:course.code,courseTitle:course.title,sectionIndex:course.sections.indexOf(resource.section),fileNavigation:courseViewerNeighbors({...course,semester:info.semester},info.resourceIndex)},()=>go(courseRoute(info.semester,course.code)))}
 
 let renderedHash="";
 async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSceneCleanup=null;renderedHash=location.hash;const currentPath=route();if(currentPath!=="/tools/python"){pythonToolCleanup?.();pythonToolCleanup=null;}if(currentPath!=="/tools/vault"){vaultToolCleanup?.();vaultToolCleanup=null;}app.__courseObserver?.disconnect();app.__courseObserver=null;const path=route();
@@ -2626,7 +2662,7 @@ async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSce
     try{await loadLazyRouteModules(path)}
     catch(error){
       if(route()!==path)return;
-      app.innerHTML=top("")+'<main class="study" id="main" tabindex="-1"><section class="study-main"><div class="course-header" data-lazy-route-error><h1>Could not load this page</h1><p>Part of the site did not download. Check the connection and try again.</p><button class="btn primary" id="lazy-route-retry">Try again</button></div></section></main>';
+      app.innerHTML=top("")+'<main class="section not-found" id="main" tabindex="-1"><div class="course-header" data-lazy-route-error><h1>Kunne ikke laste siden</h1><p>En del av nettsiden ble ikke lastet ned. Sjekk nettforbindelsen og prøv igjen.</p><button class="btn primary" id="lazy-route-retry">Prøv igjen</button></div></main>';
       bindNav();
       // A module that failed to download stays failed in this document's module map,
       // so trying again needs a fresh page load.
@@ -2649,7 +2685,7 @@ if(path==="/engineering/kisssoft"){document.documentElement.dataset.lens="worksp
   // Only the start page falls through to the portfolio. A mistyped or outdated
   // link gets an explicit Not found page instead of silently showing the start page.
   if(isStartRoute(path))return portfolioPage();
-  return notFoundPage("There is no page at "+path.slice(0,120)+".",{route:"/portfolio",label:"Go to the start page"})}
+  return notFoundPage("Det finnes ingen side på "+path.slice(0,120)+".",{route:"/portfolio",label:"Til forsiden"})}
 window.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();globalSearch.open()}});window.addEventListener("hashchange",render);
 // No dialog outlives the page it was opened on, and a click beside one closes it.
 const closeDialogs=()=>document.querySelectorAll("dialog[open]").forEach(dialog=>dialog.close());

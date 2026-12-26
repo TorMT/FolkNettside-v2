@@ -14,7 +14,7 @@ test("text request times out and aborts when headers never arrive",async()=>{
     signal.addEventListener("abort",()=>{aborted=true});
     return new Promise(()=>{});
   },async()=>{
-    await assert.rejects(fetchText("/stalled.py",{idleTimeoutMs:15}),/timed out/);
+    await assert.rejects(fetchText("/stalled.py",{idleTimeoutMs:15}),/Tidsavbrudd/);
   });
   assert.equal(aborted,true);
 });
@@ -29,7 +29,7 @@ test("JSON read times out on a stalled stream after a first chunk",async()=>{
     signal.addEventListener("abort",()=>{aborted=true});
     return Promise.resolve(new Response(stream,{status:200}));
   },async()=>{
-    await assert.rejects(fetchJSON("/stalled.ipynb",{idleTimeoutMs:15}),/timed out/);
+    await assert.rejects(fetchJSON("/stalled.ipynb",{idleTimeoutMs:15}),/Tidsavbrudd/);
   });
   assert.equal(aborted,true);
   assert.equal(cancelled,true);
@@ -42,7 +42,7 @@ test("binary preview times out when a streaming read hangs",async()=>{
     signal.addEventListener("abort",()=>{aborted=true});
     return Promise.resolve(new Response(stream,{status:200}));
   },async()=>{
-    await assert.rejects(fetchBoundedBuffer("/stalled.f3z",{idleTimeoutMs:15}),/timed out/);
+    await assert.rejects(fetchBoundedBuffer("/stalled.f3z",{idleTimeoutMs:15}),/Tidsavbrudd/);
   });
   assert.equal(aborted,true);
   assert.equal(cancelled,true);
@@ -51,7 +51,7 @@ test("binary preview times out when a streaming read hangs",async()=>{
 test("binary fallback arrayBuffer is also bounded when no stream reader is available",async()=>{
   await withFetch(async()=>({ok:true,headers:new Headers(),body:null,
     arrayBuffer:()=>new Promise(()=>{})}),async()=>{
-    await assert.rejects(fetchBoundedBuffer("/stalled.docx",{idleTimeoutMs:15}),/timed out/);
+    await assert.rejects(fetchBoundedBuffer("/stalled.docx",{idleTimeoutMs:15}),/Tidsavbrudd/);
   });
 });
 

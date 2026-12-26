@@ -39,6 +39,6 @@ test("code adapter maintains raw Copy and presents clear limited Find/original n
  assert.match(code,/hljs\.highlight\(preview\.text,/);
  assert.match(code,/codeRows\(highlighted\)/);
  assert.match(code,/navigator\.clipboard\.writeText\(text\)/);
- assert.match(code,/Find searches the preview; Copy includes the whole file/);
- assert.match(code,/Use Open original/);
+ assert.match(code,/Søk gjelder bare det som vises; Kopier tar med hele filen/);
+ assert.match(code,/Bruk «Åpne originalen»/);
 });

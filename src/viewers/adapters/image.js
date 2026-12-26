@@ -4,10 +4,10 @@ export async function render(container,resource){
   if(!path)throw new Error("Image file has no source URL");
   container.innerHTML=`<div class="media-viewer image-viewer">
     <div class="media-viewer-actions">
-      <button type="button" data-image-fit aria-pressed="true">Fit to view</button>
+      <button type="button" data-image-fit aria-pressed="true">Tilpass vinduet</button>
       <button type="button" data-image-native>100%</button>
-      <button type="button" data-image-rotate>Rotate 90°</button>
-      <a href="${escapeHTML(path)}" download>Save image</a>
+      <button type="button" data-image-rotate>Roter 90°</button>
+      <a href="${escapeHTML(path)}" download>Lagre bildet</a>
     </div>
     <div class="image-viewer-stage"><img alt="${escapeHTML(resource.label||resource.name||"Image")}" src="${escapeHTML(path)}"></div>
     <p class="media-viewer-note" role="status"></p>
@@ -18,7 +18,7 @@ export async function render(container,resource){
   image.addEventListener("load",()=>{
     status.textContent=`${image.naturalWidth} × ${image.naturalHeight} px`;
   });
-  image.addEventListener("error",()=>{status.textContent="This browser could not decode the image. Use Open original or Save image."});
+  image.addEventListener("error",()=>{status.textContent="Nettleseren kan ikke vise bildet. Bruk «Åpne originalen» eller «Lagre bildet»."});
   fit.addEventListener("click",()=>{
     image.classList.remove("is-native");fit.setAttribute("aria-pressed","true");
   });
@@ -28,7 +28,7 @@ export async function render(container,resource){
   container.querySelector("[data-image-rotate]").addEventListener("click",()=>{
     rotation=(rotation+90)%360;image.style.transform=`rotate(${rotation}deg)`;
   });
-  return {info:"Image · fit, original size and rotation",actions:{
+  return {info:"Bilde",actions:{
     fit(){image.classList.remove("is-native")},
     resetZoom(){image.classList.remove("is-native");image.style.transform="";rotation=0}
   }};

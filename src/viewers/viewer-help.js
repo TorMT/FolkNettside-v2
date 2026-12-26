@@ -4,7 +4,7 @@ import {viewerKind} from "./registry.js";
 // fetched. Keep format-specific limitations explicit and provide a safe exit.
 const GUIDANCE=Object.freeze({
   pdf:["Bla gjennom PDF-sider med scrolling eller sidetall når den innebygde visningen virker.","Nettleser og filserver kan hindre innebygd visning, særlig på mobil."],
-  python:["Les og kjør Python lokalt i en isolert Pyodide-økt.","Ikke alle Python-pakker eller lokale hjelpefiler kan lastes automatisk."],
+  python:["Les og kjør Python lokalt i nettleseren.","Ikke alle Python-pakker eller lokale hjelpefiler kan lastes automatisk."],
   notebook:["Se lagrede Jupyter-celler og kjør støttede Python-celler.","Ikke en full Jupyter-server; enkelte widgets, pakker og store utdata støttes ikke."],
   office:["Forhåndsvis DOCX, XLSX og PPTX, med ark/lysbilder når formatet tillater det.","Kompleks formatering, formler, makroer og animasjoner er ikke fullt støttet."],
   csv:["Vis tabeller, søk og undersøk data fra CSV/TSV/PSV.","Dette er datavisning, ikke et fullverdig regneark med formler."],
@@ -50,7 +50,7 @@ export function viewerHelpHTML(resource){
       <h3>Begrensninger</h3><p>${limit}</p>
       <h3>Hvis filen ikke åpnes</h3>
       <ol>
-        <li>Prøv <strong>Open original</strong> for å åpne filen direkte i nettleseren eller laste den ned.</li>
+        <li>Prøv <strong>Åpne originalen</strong> for å åpne filen direkte i nettleseren eller laste den ned.</li>
         <li>Hvis <strong>Åpne nedlastet fil</strong> vises, velg en lokal kopi av akkurat denne filen. Den åpnes bare i denne nettleserfanen.</li>
         <li>På mobil: bruk vanlig scrolling i visningen. Dersom nettleseren blokkerer forhåndsvisningen, åpne originalen i en egen fane.</li>
       </ol>

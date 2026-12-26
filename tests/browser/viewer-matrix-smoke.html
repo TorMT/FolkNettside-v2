@@ -131,7 +131,7 @@ try{
     if(spec.id==="video"){
       assert(typeof rendered.actions?.resetProgress==="function","Video missing resetProgress action");
       rendered.actions.resetProgress();
-      assert(host.querySelector(".video-resume")?.textContent==="Progress reset","Video progress reset feedback missing");
+      assert(host.querySelector(".video-resume")?.textContent==="Fremdriften er nullstilt","Video progress reset feedback missing");
     }
     if(spec.id==="stl"||spec.id==="3mf"){
       assert(typeof rendered.actions?.fit==="function",spec.id+" missing Fit action");

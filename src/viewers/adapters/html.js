@@ -10,5 +10,5 @@ export async function render(container,resource){
   frame.srcdoc=source;
   frame.title=resource.label || resource.name;
   container.replaceChildren(frame);
-  return {info:"Sandboxed HTML preview"};
+  return {info:"HTML i isolert visning"};
 }

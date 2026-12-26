@@ -26,19 +26,19 @@ export async function render(container,resource){
   let attempt=loadAttempt(storageKey,quiz);
   let review=false;
   let mistakeMode=false;
-  // Unsaved multi-select drafts live only in memory until "Check answers".
+  // Unsaved multi-select drafts live only in memory until the answer is checked.
   const drafts=new Map();
 
   const persist=()=>saveAttempt(storageKey,attempt);
   const score=()=>quizScore(quiz,attempt);
 
   function chaptersHTML(){
-    if(mistakeMode)return '<div class="quiz-chapter-picker"><button class="btn" id="quiz-mistake-exit" type="button">Back to full quiz</button></div>';
+    if(mistakeMode)return '<div class="quiz-chapter-picker"><button class="btn" id="quiz-mistake-exit" type="button">Tilbake til hele quizen</button></div>';
     if(!wholeQuiz.chapters?.length)return "";
     return `<div class="quiz-chapter-picker">
-      <label for="quiz-chapter-select">Chapter</label>
-      <select id="quiz-chapter-select" aria-label="Select quiz chapter">
-        <option value="all" ${selectedChapter==="all"?"selected":""}>All chapters (${wholeQuiz.questions.length})</option>
+      <label for="quiz-chapter-select">Kapittel</label>
+      <select id="quiz-chapter-select">
+        <option value="all" ${selectedChapter==="all"?"selected":""}>Alle kapitler (${wholeQuiz.questions.length})</option>
         ${wholeQuiz.chapters.map(chapter=>`<option value="${escapeHTML(chapter.id)}" ${selectedChapter===chapter.id?"selected":""}>${escapeHTML(chapter.label)} (${chapter.count})</option>`).join("")}
       </select>
     </div>`;
@@ -81,7 +81,7 @@ export async function render(container,resource){
   function progressHTML(){
     const s=score();
     return `<div class="quiz-progress">
-      <div class="quiz-progress-meta"><span>${s.answered}/${s.total} answered</span><span>${s.percent}% correct</span></div>
+      <div class="quiz-progress-meta"><span>${s.answered}/${s.total} besvart</span><span>${s.percent} % riktig</span></div>
       <div class="quiz-progress-track"><span style="width:${s.total?s.answered/s.total*100:0}%"></span></div>
     </div>`;
   }
@@ -89,13 +89,13 @@ export async function render(container,resource){
   function resultHTML(){
     const s=score();
     return `<div class="quiz-view">
-      <div class="quiz-topline"><div><span class="project-kicker">Quiz complete</span><h2>${escapeHTML(quiz.title)}</h2></div><span class="quiz-score-pill">${s.correct}/${s.total}</span></div>
+      <div class="quiz-topline"><div><h2>${escapeHTML(quiz.title)}</h2></div><span class="quiz-score-pill">${s.correct}/${s.total}</span></div>
       ${chaptersHTML()}
       ${progressHTML()}
-      <div class="quiz-result"><strong>${s.percent}%</strong><span>${s.correct} correct of ${s.total}</span></div>
+      <div class="quiz-result"><strong>${s.percent}%</strong><span>${s.correct} riktige av ${s.total}</span></div>
       <div class="quiz-result-actions">
-        <button class="btn primary" id="quiz-review">Review answers</button>
-        <button class="btn" id="quiz-restart">Start new attempt</button>
+        <button class="btn primary" id="quiz-review">Se gjennom svarene</button>
+        <button class="btn" id="quiz-restart">Start på nytt</button>
         ${!mistakeMode&&mistakeQuestions(wholeQuiz,resource).length?'<button class="btn" id="quiz-mistake-start" type="button">Øv på feil-svar ('+mistakeQuestions(wholeQuiz,resource).length+')</button>':""}
         ${mistakeMode?'<button class="btn" id="quiz-mistake-clear" type="button">Tøm feil-svar-bank</button>':""}
       </div>
@@ -113,21 +113,21 @@ export async function render(container,resource){
     const illustration=quizImageURL(resource,q.image);
     return `<div class="quiz-view">
       <div class="quiz-topline">
-        <div><span class="project-kicker">${review?"Review":"Course quiz"}</span><h2>${escapeHTML(quiz.title)}</h2></div>
+        <div>${review?'<span class="muted">Gjennomgang</span>':""}<h2>${escapeHTML(quiz.title)}</h2></div>
         <span class="quiz-question-counter">${index+1}/${quiz.questions.length}</span>
       </div>
       ${chaptersHTML()}
       ${progressHTML()}
-      <div class="quiz-question-nav" aria-label="Quiz questions">
+      <div class="quiz-question-nav" aria-label="Spørsmål i quizen">
         ${quiz.questions.map((question,i)=>{
           const a=attempt.answers[i];
           const state=a===null?"pending":answerMatches(question,a)?"correct":"wrong";
-          return `<button data-quiz-jump="${i}" data-state="${state}" class="${i===index?"active":""}" aria-label="Question ${i+1}">${i+1}</button>`;
+          return `<button data-quiz-jump="${i}" data-state="${state}" class="${i===index?"active":""}" aria-label="Spørsmål ${i+1}">${i+1}</button>`;
         }).join("")}
       </div>
-      <div class="muted">Question ${index+1} of ${quiz.questions.length}${q.multiple?" · Select all correct options":""}</div>
+      <div class="muted">Spørsmål ${index+1} av ${quiz.questions.length}${q.multiple?" · Velg alle riktige svar":""}</div>
       <h3 class="quiz-prompt">${escapeHTML(q.prompt)}</h3>
-      ${illustration?`<figure class="quiz-illustration"><img src="${escapeHTML(illustration)}" alt="Illustration for question ${index+1}" loading="lazy"></figure>`:""}
+      ${illustration?`<figure class="quiz-illustration"><img src="${escapeHTML(illustration)}" alt="Illustrasjon til spørsmål ${index+1}" loading="lazy"></figure>`:""}
       <div class="quiz-options">
         ${q.choices.map((choice,i)=>{
           const classes=[];
@@ -140,24 +140,24 @@ export async function render(container,resource){
         }).join("")}
       </div>
       ${q.multiple&&!answered&&!review?`<div class="quiz-nav-actions">
-        <button class="btn primary" id="quiz-submit-multiple" type="button" ${!draft.length?"disabled":""}>Check answers</button>
+        <button class="btn primary" id="quiz-submit-multiple" type="button" ${!draft.length?"disabled":""}>Sjekk svaret</button>
       </div>`:""}
       <div id="quiz-feedback">
-        ${answered?`<div class="quiz-feedback ${correct?"correct":"wrong"}"><strong>${correct?"Correct":"Not quite"}</strong><p>${escapeHTML(q.explanation||"")}</p></div>`:""}
+        ${answered?`<div class="quiz-feedback ${correct?"correct":"wrong"}"><strong>${correct?"Riktig":"Ikke helt"}</strong><p>${escapeHTML(q.explanation||"")}</p></div>`:""}
       </div>
       <div class="quiz-nav-actions">
-        <button class="btn" id="quiz-prev" ${index===0?"disabled":""}>Previous</button>
+        <button class="btn" id="quiz-prev" ${index===0?"disabled":""}>Forrige</button>
         <div class="top-spacer"></div>
-        ${answered&&index+1<quiz.questions.length?`<button class="btn primary" id="quiz-next">Next</button>`:""}
-        ${answered&&index+1===quiz.questions.length?`<button class="btn primary" id="quiz-finish">Results</button>`:""}
+        ${answered&&index+1<quiz.questions.length?`<button class="btn primary" id="quiz-next">Neste</button>`:""}
+        ${answered&&index+1===quiz.questions.length?`<button class="btn primary" id="quiz-finish">Resultat</button>`:""}
       </div>
-      <p class="quiz-shortcuts muted">Keys 1–9 answer or toggle · ←/→ navigate · Enter submits/continues</p>
+      <p class="quiz-shortcuts muted">Tastene 1–9 svarer · piltastene blar · Enter sender inn og går videre</p>
     </div>`;
   }
 
   function draw(){
     const s=score();
-    container.dispatchEvent(new CustomEvent("viewer-info-update",{detail:`${s.total} questions · ${s.answered} answered · ${s.correct} correct`}));
+    container.dispatchEvent(new CustomEvent("viewer-info-update",{detail:`${s.total} spørsmål · ${s.answered} besvart · ${s.correct} riktige`}));
     if(attempt.completed&&!review){
      container.innerHTML=resultHTML();
       bindChapters();
@@ -244,7 +244,7 @@ export async function render(container,resource){
 
     if(review&&answered&&index+1===quiz.questions.length){
       const finish=container.querySelector("#quiz-finish");
-      if(finish)finish.textContent="Back to results";
+      if(finish)finish.textContent="Tilbake til resultatet";
     }
   }
 
@@ -292,7 +292,7 @@ export async function render(container,resource){
 
   const s=score();
   return {
-    info:`${quiz.questions.length} questions · ${s.answered} answered`,
+    info:`${quiz.questions.length} spørsmål · ${s.answered} besvart`,
     cleanup:()=>window.removeEventListener("keydown",onKey)
   };
 }
