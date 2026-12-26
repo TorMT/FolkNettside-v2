@@ -1,4 +1,4 @@
-import {PROPERTY_DEFINITIONS,categories,enrichElement,filterElements,formattedProperty,propertyValue,stateAtTemperature,uniqueValues} from "./periodic-table-core.js?v=8668fe6b5b1ca62165e2bdead556f5e6cb34cf97";
+import {PROPERTY_DEFINITIONS,categories,enrichElement,filterElements,formattedProperty,propertyValue,stateAtTemperature,uniqueValues} from "./periodic-table-core.js?v=e57535714457ed1556d6ca784afb8391c54f3628";
 
 let fixturePromise;
 export function loadPeriodicFixture(path="./data/periodic-table.json"){
@@ -73,9 +73,9 @@ export function periodicTableHTML(elements,state={}){
     </aside>`:"";
 
   return `<main class="tool-page">
-    <div class="crumbs">Courses / Tools / Periodic table</div>
+    <div class="crumbs">Tools / Periodic table</div>
     <header class="tool-header">
-      <div><span class="project-kicker">Chemistry tool</span><h1>Periodic table</h1><p>Data-driven table with local fixture data, filtering and temperature-dependent phase indication.</p></div>
+      <div><span class="project-kicker">Chemistry tool</span><h1>Periodic table</h1><p>Search and filter the elements, and see their phase at a given temperature.</p></div>
     </header>
     <section class="periodic-quickbar" aria-label="Quick filters">
       ${[

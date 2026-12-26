@@ -1,10 +1,10 @@
-import {getThreeRuntime} from "../model/three-runtime.js?v=8668fe6b5b1ca62165e2bdead556f5e6cb34cf97";
-import {crystalEditorPanelHTML} from "./crystal-editor-panel.js?v=8668fe6b5b1ca62165e2bdead556f5e6cb34cf97";
+import {getThreeRuntime} from "../model/three-runtime.js?v=e57535714457ed1556d6ca784afb8391c54f3628";
+import {crystalEditorPanelHTML} from "./crystal-editor-panel.js?v=e57535714457ed1556d6ca784afb8391c54f3628";
 import {
   cellEdges,crystalPreset,crystalType,distance3,idealHoleCenters,
   listCrystalPresets,listCrystalTypes,replicateCrystal
-} from "./crystal-structures-core.js?v=8668fe6b5b1ca62165e2bdead556f5e6cb34cf97";
-import {analyzeCrystal,applyCrystalEdits,bondPairs,closePackedPlaneSpecs,contactTriangles,coordinationPolyhedron,interstitialVoidPolyhedron,millerPlane,periodicImageSites,planeBoxPolygon,planeContactNetwork,polyhedronEdges,sitesNearPlane} from "./crystal-analysis.js?v=8668fe6b5b1ca62165e2bdead556f5e6cb34cf97";
+} from "./crystal-structures-core.js?v=e57535714457ed1556d6ca784afb8391c54f3628";
+import {analyzeCrystal,applyCrystalEdits,bondPairs,closePackedPlaneSpecs,contactTriangles,coordinationPolyhedron,interstitialVoidPolyhedron,millerPlane,periodicImageSites,planeBoxPolygon,planeContactNetwork,polyhedronEdges,sitesNearPlane} from "./crystal-analysis.js?v=e57535714457ed1556d6ca784afb8391c54f3628";
 
 const SPECIES_COLORS={
   A:0xb3157a,B:0x2f7fa4,O:0xd9e7ed,
@@ -23,11 +23,10 @@ export function crystalToolHTML(state={}){
   const nx=Number(state.nx)||1,ny=Number(state.ny)||1,nz=Number(state.nz)||1;
 
   return `<main class="tool-page">
-    <div class="crumbs">Courses / Tools / Crystal structures</div>
+    <div class="crumbs">Tools / Crystal structures</div>
     <header class="tool-header">
       <div><span class="project-kicker">Materials tool</span><h1>Crystal structures</h1>
-      <p>Shared Three.js crystallography editor with structures, defects, planes, holes, measurement and analysis.</p>
-      <div class="tool-parity-banner"><strong>Legacy parity verified:</strong> the v2 tool preserves the full interactive legacy workflow and now adds real coordination polyhedra plus geometric close-packed plane layers.</div></div>
+      <p>Crystal editor with structures, defects, planes, holes, measurement and analysis.</p></div>
     </header>
 
     <section class="crystal-tool-layout">

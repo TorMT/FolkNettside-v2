@@ -1,7 +1,7 @@
 import {
   THEME_ROLES,autoAssignTheme,kMeansPalette,normalizeTheme,
   themeContrastReport,themeCss,themeJSON,themeRegistrySnippet
-} from "./theme-studio-core.js?v=8668fe6b5b1ca62165e2bdead556f5e6cb34cf97";
+} from "./theme-studio-core.js?v=e57535714457ed1556d6ca784afb8391c54f3628";
 
 const ROLE_LABELS={
   primary:"Primary",
@@ -67,9 +67,8 @@ export function themeStudioHTML(state={}){
 
   return '<main class="tool-page theme-studio-page">'+
     '<div class="crumbs">Settings / Developer / Theme Studio</div>'+
-    '<header class="tool-header"><div><span class="project-kicker">Developer appearance tool</span><h1>Theme Studio</h1>'+
-      '<p>One Settings-owned replacement for the old Theme Creator and Image→Theme tools. It generates theme assets without creating a second runtime theme system.</p>'+
-      '<div class="tool-parity-banner"><strong>No-loss migration:</strong> manual authoring, image palette extraction, auto-assign, preview and CSS/JS/JSON outputs are preserved. Legacy links remain available during review.</div>'+
+    '<header class="tool-header"><div><span class="project-kicker">Appearance</span><h1>Theme Studio</h1>'+
+      '<p>Pick colors or take them from an image, and export the theme.</p>'+
     '</div></header>'+
     '<div class="theme-mode-tabs">'+
       '<button type="button" data-theme-mode="manual" aria-pressed="'+(mode==="manual"? "true":"false")+'" class="'+(mode==="manual"?"active":"")+'">Manual theme</button>'+

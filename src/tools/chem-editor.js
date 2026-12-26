@@ -1,5 +1,5 @@
-import {getKekule} from "../vendor/kekule-runtime.js?v=8668fe6b5b1ca62165e2bdead556f5e6cb34cf97";
-import {CHEM_IMPORT_EXTENSIONS,chemActionForEvent} from "./chem-editor-core.js?v=8668fe6b5b1ca62165e2bdead556f5e6cb34cf97";
+import {getKekule} from "../vendor/kekule-runtime.js?v=e57535714457ed1556d6ca784afb8391c54f3628";
+import {CHEM_IMPORT_EXTENSIONS,chemActionForEvent} from "./chem-editor-core.js?v=e57535714457ed1556d6ca784afb8391c54f3628";
 
 function downloadText(filename,text){
   const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
@@ -15,8 +15,8 @@ function downloadText(filename,text){
 
 export function chemEditorHTML(){
   return '<main class="tool-page chem-tool">'+
-    '<div class="crumbs">Courses / Tools / Chemical structure editor</div>'+
-    '<header class="tool-header"><div><span class="project-kicker">Chemistry tool</span><h1>Chemical structure editor</h1><p>Kekule-based molecule editor with legacy import/export and editing actions, loaded only when opened.</p><div class="tool-parity-banner"><strong>Parity review:</strong> the working legacy actions are migrated. Full legacy remains available until side-by-side verification is complete.</div></div><div id="chem-status" class="coolprop-engine-status">Editor not loaded</div></header>'+
+    '<div class="crumbs">Tools / Chemical structure editor</div>'+
+    '<header class="tool-header"><div><span class="project-kicker">Chemistry tool</span><h1>Chemical structure editor</h1><p>Draw, import and export molecules.</p></div><div id="chem-status" class="coolprop-engine-status">Editor not loaded</div></header>'+
     '<section class="chem-toolbar">'+
       '<button class="btn" data-chem-action="new">New</button>'+
       '<button class="btn" data-chem-action="import">Import</button>'+
@@ -31,7 +31,7 @@ export function chemEditorHTML(){
     '<section class="chem-editor-card">'+
       '<div class="chem-editor-note"><strong>Drawing tools</strong><span>Use the editor toolbar inside the canvas.</span></div>'+
       '<div id="chem-composer" class="chem-composer"><div class="viewer-loading">Load editor to begin…</div></div>'+
-      '<footer id="chem-message" class="chem-message muted">Kekule loads from CDN on demand, matching the legacy implementation.</footer>'+
+      '<footer id="chem-message" class="chem-message muted">The editor loads the first time it is opened.</footer>'+
     '</section>'+
     '<dialog id="chem-tips" class="chem-tips"><form method="dialog"><h3>Shortcuts</h3><p>Ctrl/Cmd+Z undo · Ctrl/Cmd+Shift+Z or Ctrl/Cmd+Y redo · Ctrl/Cmd+L Clean 2D · Ctrl/Cmd+M MOL · Ctrl/Cmd+E SMILES · Ctrl/Cmd+K copy SMILES · Ctrl/Cmd+N new · Ctrl/Cmd+I import.</p><p>If the editor does not load, a network/CSP/ad-blocker may be blocking unpkg.com.</p><button class="btn primary">Close</button></form></dialog>'+
   '</main>';

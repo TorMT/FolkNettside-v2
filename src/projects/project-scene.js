@@ -1,8 +1,8 @@
 // The top of a project page: the 3D model fills the background, and overview, functions, log and files lie over it.
 import {
   projectLocalFileURL,projectModelRoute,projectModelURL,projectLogURL,projectTypeLabel,scrappedReasons,currentProjectLabel
-} from "../components/project-card.js?v=8668fe6b5b1ca62165e2bdead556f5e6cb34cf97";
-import {projectScene} from "./scene-config.js?v=8668fe6b5b1ca62165e2bdead556f5e6cb34cf97";
+} from "../components/project-card.js?v=e57535714457ed1556d6ca784afb8391c54f3628";
+import {projectScene} from "./scene-config.js?v=e57535714457ed1556d6ca784afb8391c54f3628";
 
 const LOG_START=4;
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
@@ -133,7 +133,7 @@ export function mountProjectScene(root,project){
   for(const type of ["pointerup","pointercancel","lostpointercapture"])stage.addEventListener(type,()=>engine?.release());
 
   status.textContent="Laster 3D-modellen …";
-  import("./scene-engine.js?v=8668fe6b5b1ca62165e2bdead556f5e6cb34cf97").then(module=>disposed?null:module.createProjectScene(canvas,config,{reduced,
+  import("./scene-engine.js?v=e57535714457ed1556d6ca784afb8391c54f3628").then(module=>disposed?null:module.createProjectScene(canvas,config,{reduced,
     offset:narrow=>narrow?{x:0,y:0}:{x:.18,y:.03},
     // Labels stay to the right of the text on wide screens.
     textEdge:()=>matchMedia("(max-width: 760px)").matches?0:body.getBoundingClientRect().right-section.getBoundingClientRect().left+16})).then(created=>{

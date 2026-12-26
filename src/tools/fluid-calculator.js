@@ -1,4 +1,4 @@
-import {FLUIDS,fluidProperties} from "./fluid-properties.js?v=8668fe6b5b1ca62165e2bdead556f5e6cb34cf97";
+import {FLUIDS,fluidProperties} from "./fluid-properties.js?v=e57535714457ed1556d6ca784afb8391c54f3628";
 
 function card(label,value,unit,description){
   return `<div class="tool-result-card"><span>${label}</span><strong>${value}</strong><small>${unit}</small><p>${description}</p></div>`;
@@ -9,17 +9,17 @@ export function fluidCalculatorHTML({fluid="air",temperature=20,unit="C"}={}){
   try{result=fluidProperties(fluid,temperature,unit)}catch(e){error=String(e?.message||e)}
 
   return `<main class="tool-page">
-    <div class="crumbs">Courses / Tools / Fluid properties</div>
+    <div class="crumbs">Tools / Fluid properties</div>
     <header class="tool-header">
       <div><span class="project-kicker">Engineering tool</span><h1>Fluid properties</h1>
-      <p>Fast polynomial estimates migrated from the legacy calculator. Use CoolProp later for reference-grade thermophysical properties.</p></div>
+      <p>Fast polynomial estimates. Use CoolProp for reference-grade properties.</p></div>
     </header>
     <section class="tool-layout">
       <aside class="tool-inputs">
         <label class="field"><span>Fluid</span><select id="fluid-id">${Object.entries(FLUIDS).map(([id,item])=>`<option value="${id}" ${id===fluid?"selected":""}>${item.name}</option>`).join("")}</select></label>
         <label class="field"><span>Temperature</span><div><input id="fluid-temperature" type="number" step="0.1" value="${temperature}"><select id="fluid-unit">${["C","F","K"].map(value=>`<option value="${value}" ${value===unit?"selected":""}>${value}</option>`).join("")}</select></div></label>
         <button class="btn primary" id="fluid-calculate">Calculate</button>
-        <div class="resistance-warning"><strong>Scope:</strong> legacy polynomial fits. Pressure dependence and phase boundaries are not modelled.</div>
+        <div class="resistance-warning"><strong>Scope:</strong> polynomial fits. Pressure dependence and phase boundaries are not modelled.</div>
       </aside>
       <section class="tool-results">
         ${error?`<div class="geometry-warning"><strong>Calculation error</strong><span>${error}</span></div>`:""}
@@ -28,7 +28,7 @@ export function fluidCalculatorHTML({fluid="air",temperature=20,unit="C"}={}){
             ${card("Density",result.density.toFixed(4),"kg/m³","Mass per unit volume")}
             ${card("Dynamic viscosity",(result.dynamicViscosity*1000).toExponential(4),"mPa·s","Resistance to shear")}
             ${card("Kinematic viscosity",(result.kinematicViscosity*1e6).toFixed(4),"mm²/s","μ / ρ")}
-            ${card("Specific heat cp",result.cp.toFixed(2),"J/(kg·K)","Legacy cp fit")}
+            ${card("Specific heat cp",result.cp.toFixed(2),"J/(kg·K)","Polynomial fit")}
             ${card("Thermal conductivity",result.conductivity.toFixed(5),"W/(m·K)","Heat conduction")}
             ${card("Prandtl number",result.prandtl.toFixed(4),"—","Momentum / thermal diffusivity")}
             ${card("Thermal diffusivity",(result.thermalDiffusivity*1e6).toFixed(4),"mm²/s","k / (ρ cp)")}

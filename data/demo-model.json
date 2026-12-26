@@ -1,7 +1,7 @@
 {
   "id": "fixture",
-  "label": "Analytic fixture",
-  "name": "Hydro Assembly Fixture",
+  "label": "Example hull",
+  "name": "Example hull",
   "format": "3MF",
   "sourcePath": "./examples/models/assembly-demo.3mf",
   "components": [
