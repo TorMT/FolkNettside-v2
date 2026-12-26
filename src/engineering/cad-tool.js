@@ -160,6 +160,15 @@ export function mountCADTool(root,{open=""}={}){
    stage.append(box);
    box.querySelector("[data-cad-demo]").addEventListener("click",()=>void loadDemo());
  }
+ // On a phone the view is scrolled into sight, so it must say what is loading and offer to stop.
+ function showBusy(){
+   const box=document.createElement("div");
+   box.className="cad-empty-state";
+   box.innerHTML='<strong></strong><button class="btn" type="button" data-cad-busy-cancel>Avbryt</button>';
+   box.querySelector("strong").textContent=status.textContent;
+   box.querySelector("button").addEventListener("click",()=>onCancel());
+   stage.replaceChildren(box);
+ }
  async function presentModel(documentModel,current){
    if(current!==request||disposed)return;
    const rendered=await renderModelWorkbench(stage,documentModel,{mobileCompact:true});
@@ -195,6 +204,7 @@ export function mountCADTool(root,{open=""}={}){
    const current=++request;stop();stage.replaceChildren();
    controller=new AbortController();cancel.disabled=false;
    status.textContent="Laster dykkecomputeren…";
+   showBusy();
    stage.scrollIntoView({block:"start",behavior:"instant"});
    const activeController=controller;
    const timeout=setTimeout(()=>activeController.abort(),30000);
@@ -222,6 +232,7 @@ export function mountCADTool(root,{open=""}={}){
    const current=++request;stop();stage.replaceChildren();
    controller=new AbortController();cancel.disabled=false;
    status.textContent="Laster DPV-en…";
+   showBusy();
    stage.scrollIntoView({block:"start",behavior:"instant"});
    const activeController=controller;
    const timeout=setTimeout(()=>activeController.abort(),30000);
@@ -249,6 +260,7 @@ export function mountCADTool(root,{open=""}={}){
    const current=++request;stop();stage.replaceChildren();
    controller=new AbortController();cancel.disabled=false;
    status.textContent="Henter full STEP fra NTNU (19 MB)…";
+   showBusy();
    stage.scrollIntoView({block:"start",behavior:"instant"});
    const activeController=controller;
    const timeout=setTimeout(()=>activeController.abort(),120000);
@@ -258,6 +270,7 @@ export function mountCADTool(root,{open=""}={}){
      const buffer=await response.arrayBuffer();
      if(current!==request||disposed)return;
      status.textContent="Tesselerer STEP med OpenCascade…";
+     showBusy();
      const documentModel=await parseCADBuffer(buffer,"dykkecomputer-revB3-sammenstilling.step",{format:"step",signal:controller.signal});
      if(current!==request||disposed)return;
      await presentModel(documentModel,current);
@@ -273,6 +286,7 @@ export function mountCADTool(root,{open=""}={}){
    const current=++request;stop();stage.replaceChildren();
    controller=new AbortController();cancel.disabled=false;
    status.textContent="Laster Munin…";
+   showBusy();
    stage.scrollIntoView({block:"start",behavior:"instant"});
    const activeController=controller;
    const timeout=setTimeout(()=>activeController.abort(),30000);
