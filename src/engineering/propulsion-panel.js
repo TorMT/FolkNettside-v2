@@ -62,7 +62,7 @@ export function propulsionPanelHTML(fixture,{thrustKn,inflowSpeed,diameter,syste
       <div><span class="muted">Skiveareal</span><strong>${result.area.toFixed(3)} m²</strong></div>
       <div><span class="muted">Skivebelastning</span><strong>${(result.diskLoading/1000).toFixed(3)} kN/m²</strong></div>
       <div><span class="muted">Fart i skiven</span><strong>${result.diskVelocity.toFixed(3)} m/s</strong></div>
-      <div><span class="muted">Ideell virkningsgrad</span><strong>${result.idealEfficiency==null?"n/a":(result.idealEfficiency*100).toFixed(1)+"%"}</strong></div>
+      <div><span class="muted">Ideell virkningsgrad</span><strong>${result.idealEfficiency==null?"—":(result.idealEfficiency*100).toFixed(1)+"%"}</strong></div>
     </div>
     ${system?`<div class="thruster-system-results">
       <h3>Alle thrusterne samlet</h3>
