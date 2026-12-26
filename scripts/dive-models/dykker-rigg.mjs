@@ -5,7 +5,7 @@ import {join} from "node:path";
 import {pathToFileURL} from "node:url";
 import {writeFileSync} from "node:fs";
 import {THREE, V, REPO, colour, clean, mergeVertices, mergeGeometries} from "./body-lib.mjs";
-import {parts, JOINTS, ANCHORS, FOREARM} from "./dykker-deler.mjs";
+import {parts, JOINTS, GROUPS, ANCHORS, FOREARM, C} from "./dykker-deler.mjs";
 import {hand, HAND_SHAPES, PALM} from "./hender.mjs";
 import {secondStage} from "./ventil.mjs";
 
@@ -56,8 +56,28 @@ function chain(kind, p, side) {
   return out;
 }
 function weights(group, p) {
+  if (group === "auto") return blend(p);
   const side = group.at(-1) === "H" ? "H" : "V", kind = group === "torso" ? "torso" : group.slice(0, -1);
   return chain(kind, V(group === "torso" ? p.x : Math.abs(p.x), p.y, p.z), side);
+}
+
+const memo = new Map();
+/** Weights read from the body: the nearer a limb is, the more it decides. */
+function blend(p) {
+  const key = p.x.toFixed(4) + p.y.toFixed(4) + p.z.toFixed(4);
+  if (memo.has(key)) return memo.get(key).map(x => [...x]);
+  const found = Object.entries(GROUPS).map(([group, f]) => [group, f(p.x, p.y, p.z)]);
+  const near = Math.min(...found.map(x => x[1])), sum = new Map();
+  let total = 0;
+  for (const [group, d] of found) {
+    const g = Math.exp(-(d - near) / .011);
+    if (g < .02) continue;
+    total += g;
+    for (const [b, v] of weights(group, p)) sum.set(b, (sum.get(b) || 0) + v * g);
+  }
+  const out = [...sum].map(([b, v]) => [b, v / total]);
+  memo.set(key, out);
+  return out.map(x => [...x]);
 }
 
 /* ---------- writer ---------- */
@@ -105,7 +125,7 @@ function primitive(geometry, mat, shift, skin) {
 }
 /** Geometry with normals: those it brings, or smooth ones computed here. */
 function ready(geometry) {
-  if (geometry.getAttribute("normal")) return geometry;
+  if (geometry.getAttribute("normal") && geometry.index) return geometry;
   const g = mergeVertices(clean(geometry), 2e-4), index = g.index.array, kept = [];
   for (let i = 0; i < index.length; i += 3) if (index[i] !== index[i + 1] && index[i + 1] !== index[i + 2] && index[i] !== index[i + 2]) kept.push(index[i], index[i + 1], index[i + 2]);
   g.setIndex(kept); g.computeVertexNormals();
@@ -119,39 +139,51 @@ BONES.forEach(([, , p], i) => new THREE.Matrix4().makeTranslation(...at(p).negat
 const skin = doc.createSkin("skjelett").setSkeleton(boneNodes[0]).setInverseBindMatrices(accessor(inverse, "MAT4"));
 boneNodes.forEach(n => skin.addJoint(n));
 
-function skinned(name, mat, pieces, meshName = name) {
-  const geometries = pieces.map(piece => ({g: ready(piece.geometry), group: piece.group, skin: piece.weights}));
+function skinned({name, material: mat, pieces, mesh}) {
   // One primitive per mesh, so three gets one SkinnedMesh with the part's name.
-  const merged = mergeGeometries(geometries.map(x => x.g));
+  const geometries = pieces.map(piece => ({g: ready(piece.geometry), group: piece.group}));
+  const merged = mergeGeometries(geometries.map(x => withNormals(x.g)));
   let start = 0;
-  const ranges = geometries.map(x => { const r = [start, start += x.g.getAttribute("position").count, x.group]; return r; });
+  const ranges = geometries.map(x => [start, start += x.g.getAttribute("position").count, x.group]);
   const prim = primitive(merged, mat, HIP.clone().negate(), (p, i) => weights(ranges.find(r => i >= r[0] && i < r[1])[2], p));
-  scene.addChild(node(meshName).setExtras({body: name}).setMesh(doc.createMesh(meshName).addPrimitive(prim)).setSkin(skin));
+  return node(mesh || name).setExtras({body: name}).setMesh(doc.createMesh(mesh || name).addPrimitive(prim)).setSkin(skin);
+}
+/** Only position, normal and index, so that pieces can be merged. */
+function withNormals(g) {
+  const out = clean(g);
+  out.setAttribute("normal", g.getAttribute("normal").clone());
+  return out;
 }
 
 /** A stiff mesh in the coordinates of its bone. */
-function fixed(name, mat, boneName, geometry) {
+function fixed({name, material: mat, bone: boneName, geometry}) {
   const i = bone(boneName), prim = primitive(ready(geometry), mat, V(...BONES[i][2]).negate());
-  boneNodes[i].addChild(node(name).setMesh(doc.createMesh(name).addPrimitive(prim)));
+  return node(name).setMesh(doc.createMesh(name).addPrimitive(prim));
+}
+/** A part with its details as child meshes, in the scene (skinned) or on its bone. */
+function add(part) {
+  const build = p => p.bone ? fixed(p) : skinned(p);
+  const main = build(part);
+  for (const child of part.children || []) main.addChild(build(child));
+  part.bone ? boneNodes[bone(part.bone)].addChild(main) : scene.addChild(main);
 }
 function anchor(name, boneName, p) {
   const i = bone(boneName);
   boneNodes[i].addChild(node(name, V(...p).sub(V(...BONES[i][2])).toArray()));
 }
 
-for (const part of parts()) part.bone ? fixed(part.name, part.material, part.bone, part.geometry) : skinned(part.name, part.material, part.pieces, part.mesh);
+for (const part of parts()) add(part);
 for (const [name, boneName, p] of ANCHORS) anchor(name, boneName, p);
 
 /* ---------- hands ---------- */
-const glove = colour("#171d22", .05, .7);
 const w = V(...FOREARM), v = V(0, -1, 0).addScaledVector(w, w.y).normalize(), u = v.clone().cross(w);
 const turn = new THREE.Matrix4().makeBasis(u, v, w).setPosition(V(...JOINTS.Hand));
 for (const shape of HAND_SHAPES) {
   const left = hand(shape).applyMatrix4(turn), right = left.clone().scale(-1, 1, 1);
   const index = right.index.array;
   for (let i = 0; i < index.length; i += 3) [index[i + 1], index[i + 2]] = [index[i + 2], index[i + 1]];
-  fixed(`Hand ${shape} V`, glove, "HandV", left);
-  fixed(`Hand ${shape} H`, glove, "HandH", right);
+  add({name: `Hand ${shape} V`, material: C.glove, bone: "HandV", geometry: left});
+  add({name: `Hand ${shape} H`, material: C.glove, bone: "HandH", geometry: right});
 }
 const palm = V(...PALM).applyMatrix4(turn).toArray();
 anchor("Feste handflate V", "HandV", palm);
