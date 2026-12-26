@@ -529,3 +529,11 @@
 
 
 [data-wave-estimate-output]{font:inherit;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.model-wave-controls pre[data-wave-estimate-output]{font:inherit;font-size:14px}
+@media (max-width:820px),(pointer:coarse){
+ .workspace :is(button,.btn,summary,input[type=range],input[type=search],#component-filter,.model-wave-actions a){min-height:44px}
+ .workspace :is(summary){line-height:44px}
+ .workspace .model-wave-actions a{display:inline-flex;align-items:center}
+ .workspace :is(.engineering-waterline-controls label,.engineering-girder-axis){min-height:44px;align-items:center}
+ .workspace th button,.workspace td button{min-width:44px}
+}

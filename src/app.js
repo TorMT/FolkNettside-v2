@@ -119,6 +119,7 @@ const lazyRouteLoaders={
   "course-admin":async()=>{({mountCourseAdmin}=await import("./courses/admin-page.js"))}
 };
 const lazyRouteLoads=new Map();
+const UNIT_LABELS={micron:"mikrometer",micrometer:"mikrometer",millimeter:"millimeter",centimeter:"centimeter",meter:"meter",inch:"tomme",foot:"fot"};
 function loadLazyRouteModules(path){
   return Promise.all(lazyRouteKeys(path).map(key=>{
     if(!lazyRouteLoads.has(key)){
@@ -254,7 +255,7 @@ function engineeringBarHTML(exportEnabled=null){
   const uploaded=model?.id===LOCAL_HYDRO_MODEL_ID;
   const axis=(value,label)=>`<option value="${value}" ${importedHydroAxis===value?"selected":""}>${label}</option>`;
   const extra=uploaded?`${importedHydroOriginal?.format==="STL"
-      ?`<label class="engineering-model-select"><span>Enhet i filen</span><select id="engineering-hull-unit">${Object.keys(UNIT_SCALE_TO_METERS).map(unit=>`<option value="${unit}" ${unit===importedHydroUnit?"selected":""}>${unit}</option>`).join("")}</select></label>`:""}
+      ?`<label class="engineering-model-select"><span>Enhet i filen</span><select id="engineering-hull-unit">${Object.keys(UNIT_SCALE_TO_METERS).filter(unit=>unit!=="micrometer").map(unit=>`<option value="${unit}" ${unit===importedHydroUnit?"selected":""}>${UNIT_LABELS[unit]||unit}</option>`).join("")}</select></label>`:""}
     <label class="engineering-model-select"><span>Opp i filen</span><select id="engineering-hull-axis">${axis("z-up","Z")}${axis("y-up","Y")}${axis("x-up","X")}</select></label>`:"";
   return barHTML({models:engineeringModels,modelId:engineeringModelId,mode:engineeringMode,extra,exportEnabled});
 }
@@ -2336,7 +2337,7 @@ async function engineeringPage(){
     <div class="readout"><span>Rolle</span><strong id="prop-role">${roleLabel(selectedSemantic?.subtype||selectedSemantic?.role||selected?.type)}</strong></div>
     <div class="readout"><span>System</span><strong id="prop-subsystem">${roleLabel(selectedSemantic?.subsystem)}</strong></div>
     <div class="readout"><span>ID i filen</span><strong id="prop-source">${selected?.sourceObjectId||"—"}</strong></div>
-    <div class="readout"><span>Enhet i filen</span><strong>${documentModel.unit}</strong></div>
+    <div class="readout"><span>Enhet i filen</span><strong>${UNIT_LABELS[documentModel.unit]||documentModel.unit}</strong></div>
     ${selectedDiagnostics?`
       <div class="readout"><span>Trekanter</span><strong>${selectedDiagnostics.triangleCount}</strong></div>
       <div class="readout"><span>Lukket flate</span><strong class="${selectedDiagnostics.watertight?"status-ok":"status-warn"}">${selectedDiagnostics.watertight?"Ja":"Nei"}</strong></div>
