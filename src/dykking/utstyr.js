@@ -1,11 +1,12 @@
 // The equipment page: what each part does, shown in drawings the reader can work.
-import {partHTML,figureHTML,mountFigure,animate,reducedMotion,num,esc} from "./dive-part.js";
+import {PART_NOTE,figureHTML,mountFigure,animate,reducedMotion,num,esc} from "./dive-part.js";
+import {gearStageHTML,mountGearStage} from "./gear-stage.js";
 import {pressureAt,volumeAt} from "./dive-physics.js";
 import {airPlace,valveWorks,twinset,VALVES} from "./utstyr-logic.js";
 import {VEST_PARTS,vestPoint,VALVE_TEXT,AIR_TEXT} from "./utstyr-data.js";
 import {vestSVG,wingPath,jacketPath,leadPath,FLOW} from "./utstyr-vest.js";
 import {diverSceneSVG,diverMarkup,badgeMarkup,valveAt} from "./utstyr-diver.js";
-import {LIBRARY,steps,mark,gearHTML,mountGear} from "./utstyr-gear.js";
+import {steps,mark,gearHTML,mountGear} from "./utstyr-gear.js";
 import {secondStageSVG,firstStageSVG,drysuitSVG,suitPath,twinsetSVG} from "./utstyr-art.js";
 
 const button=(name,value,text,pressed)=>`<button type="button" class="dy-button" data-dy-${name}="${value}"${pressed===undefined?"":` aria-pressed="${pressed}"`}>${text}</button>`;
@@ -22,8 +23,7 @@ const BREATH={
 export function pageHTML(){
   const points=VEST_PARTS.map(part=>vestPoint(part,"wing"));
   const body=
-    `<nav class="dy-utstyr-library" aria-label="Velg utstyr">${LIBRARY.map(item=>`<button type="button" data-dy-jump="${item.to}">${item.icon}<span>${item.name}</span></button>`).join("")}</nav>`+
-    section("vest","Vesten","Trykk på et tall for å se hva delen gjør. Dykkeren vises forfra, så dykkerens venstre side er til høyre.",
+    section("vest","Vingevest eller jakkevest","Bytt vest, og trykk på et tall for å se lufta gå inn og ut. Dykkeren vises forfra, så dykkerens venstre side er til høyre.",
       row("Type vest",button("vest","wing","Vingevest",true)+button("vest","jacket","Jakkevest",false))+
       figureHTML({id:"utstyr-vest",label:"Delene på vesten",svg:vestSVG(),points})+
       row("Vis igjen",button("replay","1","Vis bevegelsen igjen")))+
@@ -56,7 +56,8 @@ export function pageHTML(){
         <p class="dy-utstyr-answer" data-dy-twin-text aria-live="polite"></p>
         <p>Her går høyre side til hovedpusteventilen og venstre til reserven. Slanger til vest, drakt og manometer er utelatt.</p>`))+
     gearHTML(section);
-  return partHTML({id:"utstyr",title:"Utstyret",lead:"Velg utstyr, trykk og prøv deg fram, så ser du hva knappene og ventilene gjør.",body});
+  return `<main class="dy dy-page dy-page-utstyr" id="main" tabindex="-1" lang="nb">${gearStageHTML()}
+    <div class="dy-page-body">${body}</div><p class="dy-page-note">${PART_NOTE}</p></main>`;
 }
 
 const bubbles=(at,time,count=7,rise=110)=>Array.from({length:count},(_,i)=>{
@@ -74,10 +75,10 @@ export function mount(root){
 
   vest();valves();regulator();suit();twin();
   mountGear({one,listen,press,choose,loop,calm});
-  press("jump",id=>{
+  cleanups.push(mountGearStage(root,{onJump:id=>{
     const target=one(`#dy-utstyr-${id}`);
     target.scrollIntoView({behavior:calm?"auto":"smooth",block:"start"});target.querySelector("h2,h3").focus({preventScroll:true});
-  });
+  }}));
   return ()=>cleanups.splice(0).forEach(done=>done());
 
   function vest(){

@@ -77,3 +77,18 @@
 .dy-utstyr-skin{fill:#1b5d78;stroke:#e8f4fa;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 .dy-utstyr-drop{fill:#8fdcf5}
 .dy-utstyr-readout.is-small{font-size:19px}
+/* The 3D stage at the top (src/dykking/gear-stage.js). The frame comes from project-scene.css. */
+.dy-page-utstyr{padding-top:0;overflow-x:clip}
+.dg{margin-bottom:0;background:linear-gradient(#0f5d78,#07303f 46%,var(--ps-ground))}
+.dg .ps-stage::after{width:46%;background:linear-gradient(90deg,rgb(6 32 44/.72) 50%,transparent)}
+.dg .ps-glow{opacity:.3;background:radial-gradient(closest-side,#58c4e6,transparent)}
+.dg-bubbles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dg .ps-callouts span{pointer-events:auto;cursor:pointer}
+.dg .ps-features button{min-height:46px;padding:6px 0;font-size:17px}
+.dg .ps-others button{display:flex;align-items:center;min-height:50px;padding:0;border:0;border-radius:0;background:none;color:#d5e8f0;font-weight:600;white-space:nowrap}
+.dg .ps-others button[aria-current]{color:var(--ps-accent);box-shadow:inset 0 -2px var(--ps-accent)}
+@media(max-width:760px){
+  .dg{overflow:clip}
+  .dg .ps-stage{position:sticky;top:56px;z-index:2;height:48vh;background:linear-gradient(#0c4d64,#07303f)}
+  .dg .ps-others{order:0;margin:8px -18px 0;padding:0 18px;border:0}
+}
