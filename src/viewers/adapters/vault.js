@@ -16,7 +16,7 @@ export async function render(container,resource){
    <p>Filen er kryptert før den ble lagt ut, og låses opp bare i din nettleser.
    Et svakt passord kan likevel gjettes; ikke bruk dette til svært sensitive opplysninger.</p>
    <form class="vault-form">
-     <label>Passfrase <input type="password" required autocomplete="off" minlength="20" maxlength="512"></label>
+     <label>Passord <input type="password" required autocomplete="off" minlength="20" maxlength="512"></label>
      <button class="btn primary" type="submit">Lås opp</button>
    </form><div class="vault-preview"></div>`;
  section.insertBefore(status,section.querySelector(".vault-preview"));
@@ -52,7 +52,8 @@ export async function render(container,resource){
        preview.append(frame);
      }
      const dl=document.createElement("a");dl.className="btn";
-     dl.href=activeURL;dl.download="unlocked-resource";
+     dl.href=activeURL;// "rapport.pdf.vault.json" unlocks to "rapport.pdf".
+     dl.download=String(resource.name||"").replace(/\.vault\.json$/i,"")+(vault.ext?"."+String(vault.ext).replace(/[^a-z0-9]/gi,""):"")||"opplast-fil";
      dl.textContent="Lagre den dekrypterte filen";
      preview.append(dl);
    }catch(error){if(!disposed)status.textContent=String(error.message||error)}

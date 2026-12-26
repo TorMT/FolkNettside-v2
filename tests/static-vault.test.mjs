@@ -15,13 +15,13 @@ test("offline encrypted vault can only be opened with its passphrase",async()=>{
  assert.equal(viewerKind({kind:"VAULT",path:"secret.json"}),"vault");
  const decoded=await decryptVault(packet,passphrase,{subtle:webcrypto.subtle});
  assert.deepEqual(decoded,plaintext);
- await assert.rejects(()=>decryptVault(packet,"incorrect password",{subtle:webcrypto.subtle}),/Unable to unlock/);
+ await assert.rejects(()=>decryptVault(packet,"incorrect password",{subtle:webcrypto.subtle}),/Kunne ikke låse opp/);
 });
 test("encrypted resource envelope refuses downgrade and ciphertext alterations",async()=>{
  const packet=await sealBytes(new Uint8Array([1,2,3]),passphrase);
  assert.equal(safeVaultMime({...packet,mime:"text/html"}),"application/octet-stream");
- assert.throws(()=>assertVaultEnvelope({...packet,iterations:1000}),/work factor/);
- assert.throws(()=>assertVaultEnvelope({...packet,cipher:"AES-CBC"}),/Unsupported/);
+ assert.throws(()=>assertVaultEnvelope({...packet,iterations:1000}),/ugyldige innstillinger/);
+ assert.throws(()=>assertVaultEnvelope({...packet,cipher:"AES-CBC"}),/ikke en kryptert fil/);
  const tampered={...packet,data:packet.data.slice(0,-4)+"AAAA"};
- await assert.rejects(()=>decryptVault(tampered,passphrase,{subtle:webcrypto.subtle}),/Unable to unlock|Malformed/);
+ await assert.rejects(()=>decryptVault(tampered,passphrase,{subtle:webcrypto.subtle}),/Kunne ikke låse opp|skadet/);
 });
