@@ -24,3 +24,7 @@
   .dy-driller-text{min-height:11em}
   .dy-driller-speed{margin-left:0}
 }
+/* The lists on the page around have their own indent; the steps line up with the text here. */
+.dy-driller ol.dy-driller-steps{margin:14px 0;padding:0}
+.dy-driller ol.dy-driller-steps li{margin:0}
+.dy-driller-variants{margin:14px 0}

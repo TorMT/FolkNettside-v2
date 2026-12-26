@@ -169,7 +169,7 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     const shown=[];
     callouts.forEach(({element,line},i)=>{
       const label=labels[i];
-      let on=label&&age>=1&&(alwaysLabels||apart>.12)&&(focused<0||focused===label.index)&&(width>760||i<5);
+      let on=label&&age>=1&&(alwaysLabels||apart>.12)&&(focused<0||focused===label.index)&&(width>760||focused>=0||(alwaysLabels?shown.length<5:i<5));
       // A part on the far side of a whole model is hidden by it, and so is its label.
       if(on&&alwaysLabels&&focused<0&&apart<.12)on=spotOf(meshes[label.index]).z>-.06*model.scale.x;
       element.style.opacity=line.style.opacity=on?1:0;
