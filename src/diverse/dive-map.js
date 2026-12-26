@@ -1,7 +1,7 @@
 import {fetchDiveBathymetry} from "./dive-bathymetry.js";
 import {loadDiveCatalog} from "./dive-catalog.js";
 import {mountDiveLog} from "./dive-log.js";
-import {diveCoordinateAssessment,diveCountryLabel,diveCountryLabels,diveDistanceKm,diveFeatureCountry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureRegions,diveFeatureWildlife,diveNeighbours,diveNorwayDistricts,diveNorwayParts,divePartLabel,divePlaceLabel,divePlaceSuggestions,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js";
+import {diveCoordinateAssessment,diveCountryLabel,diveCountryLabels,diveDistanceKm,diveFeatureCountry,diveFeatureEntry,diveFeatureKind,diveFeatureLevel,diveFeatureMaxDepth,diveFeaturePoint,diveFeatureQuality,diveFeatureRegions,diveFeatureWildlife,diveNeighbours,diveNorwayDistricts,diveNorwayParts,diveSiteParking,divePartLabel,divePlaceLabel,divePlaceSuggestions,diveSourceUrls,diveStats,diveWildlifeIndex,filterDiveFeatures,sortDiveFeatures} from "./dive-core.js";
 import {diveFeaturesCSV,diveFeaturesGPX,diveFeaturesGeoJSON,downloadDiveText} from "./dive-export.js";
 import {addDiveSpot,readDiveSpots,removeDiveSpot} from "./dive-own-spots.js";
 import {divePhotoSearchLinks,fetchDivePhotos} from "./dive-photos.js";
@@ -153,6 +153,7 @@ export function diveMapHTML(){
         <button class="dive-chip" id="dive-locate" type="button" aria-describedby="dive-location-status">${t("Nær meg","Near me")}</button>
         <button class="dive-chip" type="button" data-chip="dive-kind" data-value="wreck">${t("Vrak","Wrecks")}</button>
         <button class="dive-chip" type="button" data-chip="dive-entry" data-value="shore">${t("Fra land","Shore")}</button>
+        <button class="dive-chip" type="button" data-chip="dive-parking-filter" data-value="known">${t("Parkering","Parking")}</button>
         <button class="dive-chip" type="button" data-chip="dive-entry" data-value="boat">${t("Båt","Boat")}</button>
         <button class="dive-chip" type="button" data-chip="dive-saved" data-value="saved">${t("Lagret","Saved")}</button>
         <button class="dive-chip dive-chip-link" id="dive-log-open" type="button">${t("Min dykkelogg","My dive log")}</button>
@@ -167,6 +168,7 @@ export function diveMapHTML(){
         <label><span>${t("Fylke eller område","County or area")}</span><select id="dive-region"><option value="all">${t("Alle områder","All regions")}</option></select></label>
         <label><span>Type</span><select id="dive-kind"><option value="all">${t("Alle","Any")}</option><option value="nature">${t("Natur","Nature")}</option><option value="wreck">${t("Vrak","Wreck")}</option></select></label>
         <label><span>${t("Fra land eller båt","Entry")}</span><select id="dive-entry"><option value="all">${t("Begge","Shore or boat")}</option><option value="shore">${t("Dykk fra land","Shore dive")}</option><option value="boat">${t("Dykk fra båt","Boat dive")}</option></select></label>
+        <label><span>${t("Parkering","Parking")}</span><select id="dive-parking-filter"><option value="all">${t("Alle steder","All sites")}</option><option value="known">${t("Landdykk med omtalt parkering","Shore dives with known parking")}</option></select></label>
         <label><span>${t("Nivå","Level")}</span><select id="dive-level"><option value="all">${t("Alle","All")}</option>${Object.entries(LEVEL_NAMES).map(([value,name])=>`<option value="${value}">${name}</option>`).join("")}</select></label>
         <label><span>${t("Dypeste punkt, høyst (m)","Deepest point, up to (m)")}</span><input id="dive-depth" type="number" min="0" step="1" placeholder="m"></label>
         <label><span>${t("Dyreliv","Wildlife")}</span><select id="dive-wildlife"><option value="all">${t("Alle arter","All species")}</option></select></label>
@@ -213,7 +215,7 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
   let mappedVisible=[];
   let locating=false;
   let locationRequestId=0;
-  const state={query:"",level:"all",kind:"all",quality:"all",maxDepth:"",wildlife:"all",excludeWildlife:false,sort:"name",country:"Norge",region:"all",source:"all",pageSize:200,selected:null,origin:null,entry:"all",savedOnly:false,saved};
+  const state={query:"",level:"all",kind:"all",quality:"all",maxDepth:"",wildlife:"all",excludeWildlife:false,sort:"name",country:"Norge",region:"all",source:"all",pageSize:200,selected:null,origin:null,entry:"all",parking:"all",savedOnly:false,saved};
   // "Saved" filters on the favourites or on the sites in the visitor's own log.
   let dived=new Map(),logReady=false;
   const applySaved=()=>{
@@ -240,7 +242,7 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
   let currentVisible=features;
   const elements={
     query:root.querySelector("#dive-query"),country:root.querySelector("#dive-country"),region:root.querySelector("#dive-region"),source:root.querySelector("#dive-source"),level:root.querySelector("#dive-level"),kind:root.querySelector("#dive-kind"),quality:root.querySelector("#dive-quality"),
-    depth:root.querySelector("#dive-depth"),wildlife:root.querySelector("#dive-wildlife"),wildlifeMode:root.querySelector("#dive-wildlife-mode"),sort:root.querySelector("#dive-sort"),entry:root.querySelector("#dive-entry"),saved:root.querySelector("#dive-saved"),locate:root.querySelector("#dive-locate"),stats:root.querySelector("#dive-stats"),
+    depth:root.querySelector("#dive-depth"),wildlife:root.querySelector("#dive-wildlife"),wildlifeMode:root.querySelector("#dive-wildlife-mode"),sort:root.querySelector("#dive-sort"),entry:root.querySelector("#dive-entry"),parking:root.querySelector("#dive-parking-filter"),saved:root.querySelector("#dive-saved"),locate:root.querySelector("#dive-locate"),stats:root.querySelector("#dive-stats"),
     list:root.querySelector("#dive-list"),inspector:root.querySelector("#dive-inspector"),map:root.querySelector("#dive-map-canvas"),
     note:root.querySelector("#dive-map-note"),depthToggle:root.querySelector("#dive-depth-toggle"),locationStatus:root.querySelector("#dive-location-status"),csv:root.querySelector("#dive-export-csv"),geojson:root.querySelector("#dive-export-geojson")
   };
@@ -443,6 +445,22 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
         .bindPopup(`<strong>${esc(item.kind)}</strong><br>${item.name?`${esc(item.name)}<br>`:""}${item.distance} ${t("m fra dykkestedet","m from the dive site")}${item.spaces?` · ${t(`${item.spaces} plasser`,`${item.spaces} spaces`)}`:""}<br><a href="${esc(directionsUrl(item))}" target="_blank" rel="noopener noreferrer">${t("Kjør hit","Drive here")}</a>`).addTo(parkLayer);
     }
   };
+  // The parking answer comes right under the depth: first what the sources say,
+  // then the closest registered area once the road register has answered.
+  const showParking=(feature,list=null)=>{
+    const entry=diveFeatureEntry(feature),told=diveSiteParking(feature),head=elements.inspector.querySelector(".dive-site-tools");
+    if(!head||(entry.boat&&!entry.shore)||(!entry.shore&&!told))return;
+    const near=list?.[0],lines=[];
+    if(told){
+      const label=told.status==="known"?t("Parkering","Parking"):t("Begrenset parkering","Limited parking");
+      lines.push(`<span>${told.text?`${label}: ${esc(told.text)}`:told.status==="known"?t("Parkering ved stedet","Parking at the site"):label}</span>`);
+    }
+    if(near)lines.push(`<a href="${esc(directionsUrl(near))}" target="_blank" rel="noopener noreferrer">${t(`Nærmeste registrerte plass er ${near.distance} m unna`,`Closest registered parking is ${near.distance} m away`)}</a>`);
+    else if(!told&&list)lines.push(`<span>${t("Parkering er ikke omtalt eller registrert. Sjekk før du drar.","No parking is mentioned or registered. Check before you go.")}</span>`);
+    if(!lines.length)return;
+    elements.inspector.querySelector(".dive-park-line")?.remove();
+    head.insertAdjacentHTML("afterend",`<div class="dive-park-line"><b class="dive-pin-park" aria-hidden="true">P</b><div>${lines.join("")}</div></div>`);
+  };
   const addSiteTools=feature=>{
     const id=String(feature?.properties?.ID??""),bar=document.createElement("div");
     if(!id)return;
@@ -498,6 +516,7 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     }
     addSiteTools(feature);
     showDived();
+    showParking(feature);
     drawParking([]);
     if(diveParkingRequests(feature).length){
       const section=document.createElement("section"),id=state.selected;
@@ -505,7 +524,7 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
       section.innerHTML=`<h3>${t("Parkering og luft","Parking and air")}</h3><div role="status">${t("Leter etter parkering…","Looking for parking…")}</div>`;
       elements.inspector.querySelector(".dive-species")?.before(section);
       const box=section.lastElementChild,point=diveFeaturePoint(feature);
-      fetchDiveParking(feature,conditionsFetch).then(list=>{if(!disposed){box.innerHTML=parkingHTML(list,point);if(state.selected===id)drawParking(list)}})
+      fetchDiveParking(feature,conditionsFetch).then(list=>{if(!disposed){box.innerHTML=parkingHTML(list,point);if(state.selected===id){drawParking(list);showParking(feature,list)}}})
         .catch(()=>{if(!disposed)box.innerHTML=`<p>${t("Parkeringsregisteret er ikke tilgjengelig nå.","The parking register is unavailable right now.")} <a href="${esc(parkingSearchUrl(point))}" target="_blank" rel="noopener noreferrer">${t("Søk i Google Maps","Search in Google Maps")}</a></p>`});
     }
     if(diveRestrictionUrl(feature)){
@@ -726,7 +745,7 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
     elements.list.innerHTML=visible.slice(0,state.pageSize).map(feature=>{
       const p=feature.properties||{},max=diveFeatureMaxDepth(feature),point=diveFeaturePoint(feature),level=diveFeatureLevel(feature);
       const distance=state.origin&&point?diveDistanceKm(state.origin,point):null;
-      const facts=[diveMarkerClass(feature).endsWith("wreck")?t("Vrak","Wreck"):t("Natur","Nature"),level==="UNKNOWN"?"":LEVEL_NAMES[level]||level,distance===null?"":`${num(distance)} km`,dived.has(String(p.ID))?t("Logget","Logged"):"",p.Global_rangering?`${t(`Nr. ${p.Global_rangering} i verden`,`World #${p.Global_rangering}`)}`:"",
+      const facts=[diveMarkerClass(feature).endsWith("wreck")?t("Vrak","Wreck"):t("Natur","Nature"),level==="UNKNOWN"?"":LEVEL_NAMES[level]||level,diveSiteParking(feature)?.status==="known"?t("P Parkering","P Parking"):"",distance===null?"":`${num(distance)} km`,dived.has(String(p.ID))?t("Logget","Logged"):"",p.Global_rangering?`${t(`Nr. ${p.Global_rangering} i verden`,`World #${p.Global_rangering}`)}`:"",
         point?"":diveCoordinateAssessment(feature).status==="unverified"?t("posisjon ikke bekreftet","position unverified"):t("ikke på kartet","not on the map")].filter(Boolean);
       const band=max===null?"none":max<=10?"10":max<=20?"20":max<=30?"30":"deep";
       return `<button class="dive-list-item ${state.selected===p.ID?"selected":""}" type="button" data-dive-id="${esc(p.ID)}">
@@ -763,7 +782,7 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
 
   for(const [element,key,event] of [
     [elements.query,"query","input"],[elements.level,"level","change"],[elements.kind,"kind","change"],[elements.quality,"quality","change"],
-    [elements.depth,"maxDepth","input"],[elements.sort,"sort","change"],[elements.entry,"entry","change"],
+    [elements.depth,"maxDepth","input"],[elements.sort,"sort","change"],[elements.entry,"entry","change"],[elements.parking,"parking","change"],
     [elements.wildlife,"wildlife","change"]
   ]){
     element?.addEventListener(event,ev=>{state[key]=ev.currentTarget.value;render()});
@@ -771,7 +790,7 @@ export async function mountDiveMap(root,{dataUrl="./data/diving/trondheim-sites.
   elements.saved?.addEventListener("change",event=>{applySaved();render()});
   root.querySelector("#dive-reset")?.addEventListener("click",()=>{
     quiet=true;
-    for(const [name,value] of [["query",""],["depth",""],["source","all"],["level","all"],["kind","all"],["quality","all"],["wildlife","all"],["entry","all"],["saved","all"],["wildlifeMode","include"],["region","all"]]){
+    for(const [name,value] of [["query",""],["depth",""],["source","all"],["level","all"],["kind","all"],["quality","all"],["wildlife","all"],["entry","all"],["parking","all"],["saved","all"],["wildlifeMode","include"],["region","all"]]){
       const field=elements[name];
       if(!field||field.value===value)continue;
       field.value=value;

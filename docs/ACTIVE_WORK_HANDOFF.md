@@ -440,3 +440,7 @@ Branch `feat/meld-inn-folkside`: button and issue form for submitting folk pages
 ## Dykkerkart: åpne Facebook-grupper — 2026-12-26
 
 Branch `feat/dive-facebook-groups`: 14 sites (LC392–LC405) and facts on ten known sites from five public groups, read in the owner's own browser. Facts only, no names of people. `assign_norwegian_places.py` now keeps a municipality set by hand on sites without a map point, so region search finds them. Read and unread groups are listed in `data/diving/norway-supplement-notes.md`. Next: Nasjonalbiblioteket once the owner has signed in with Feide, then the rest of the groups and Dykkesiden.
+
+## Dykkerkart: parkering ved landdykk — 2026-12-26
+
+Branch `feat/dive-parking-marks`: `diveSiteParking` reads what the sources say about parking for sites you can enter from land. Known parking gives a P on the pin, in the list and in the legend, plus a chip and a filter; bans, private land and "ask first" show as limited and get no P. A line under the depth also shows the closest registered area from NVDB. It is a text reading, not a verified parking right.
