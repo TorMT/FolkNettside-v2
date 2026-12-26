@@ -123,5 +123,5 @@ export async function inspectFusionPackage(buffer,name="Fusion archive",{JSZip=n
  }
  return {name:readableName(name),format:extension.toUpperCase(),
    entries:summary.entries,neutral:summary.neutral.map(readableName),
-   designsTotal:summary.designs.length,documents,preview:await readPreview(archive,paths)};
+   designsTotal:extension==="f3d"?1:summary.designs.length,documents,preview:await readPreview(archive,paths)};
 }

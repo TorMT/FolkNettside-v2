@@ -44,3 +44,7 @@ test("Navigation does not render untrusted account display name as HTML",()=>{
   assert.match(html,/&lt;svg onload/);
   assert.match(html,/3 nye filer/);
 });
+
+test("one new file is counted in the singular",()=>{
+  assert.match(renderTopShell("courses",{courseUpdates:1}),/aria-label="1 ny fil"/);
+});

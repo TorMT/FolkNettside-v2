@@ -24,7 +24,7 @@ function selectOptions(values,current){
 }
 
 function formatValue(value){
-  if(value===null||value===undefined||!Number.isFinite(Number(value)))return "N/A";
+  if(value===null||value===undefined||!Number.isFinite(Number(value)))return "–";
   const number=Number(value),abs=Math.abs(number);
   if(abs!==0&&(abs<1e-3||abs>=1e6))return number.toExponential(5);
   return number.toFixed(5).replace(/\.?0+$/,"");
@@ -592,18 +592,19 @@ export function bindCoolPropTool(root,state,onState){
     };
     const target=root.querySelector("#cp-single-results");
     target.innerHTML='<div class="viewer-loading">Regner …</div>';
+    let warningHtml="";
     try{
       const engine=await getEngine();
       const fluid=root.querySelector("#cp-fluid").value;
       const warning=saturationWarning(engine,{fluid,...next,units});
+      warningHtml=warning?`<div class="geometry-warning coolprop-saturation-warning ${warning.severity}"><strong>${warning.severity==="critical"?"Tvetydig tofaseområde":"Nær metning"}</strong><span>${esc(warning.message)} ΔT = ${warning.deltaK.toFixed(3)} K.</span></div>`:"";
       const result=computeState(engine,{fluid,...next,units,bookBasis:root.querySelector("#cp-book-basis").checked});
-      const warningHtml=warning?`<div class="geometry-warning coolprop-saturation-warning ${warning.severity}"><strong>${warning.severity==="critical"?"Tvetydig tofaseområde":"Nær metning"}</strong><span>${esc(warning.message)} ΔT = ${warning.deltaK.toFixed(3)} K.</span></div>`:"";
       target.innerHTML=warningHtml+resultGrid(result,units);
       save({...syncGlobal(),single:next,exportRows:stateRowsForExport(result),exportName:"coolprop-single"},false);
       setDiagramStates([result],"Ett punkt");
     }catch(error){
       status.textContent="";
-      target.innerHTML=`<div class="geometry-warning"><strong>Kunne ikke regne ut</strong><span>${esc(error?.message||error)}</span></div>`;
+      target.innerHTML=warningHtml+`<div class="geometry-warning"><strong>Kunne ikke regne ut</strong><span>${esc(error?.message||error)}</span></div>`;
     }
   });
 

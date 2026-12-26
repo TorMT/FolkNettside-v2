@@ -9,9 +9,17 @@
     return numeric >= 10 ? numeric / 1000 : numeric;
   }
 
+  // The same rows are read many times; parse each time stamp once.
+  const timestampCache = new Map();
   function toTimestamp(value) {
-    const ts = new Date(value || '').getTime();
-    return Number.isFinite(ts) ? ts : NaN;
+    let ts = timestampCache.get(value);
+    if (ts === undefined) {
+      ts = new Date(value || '').getTime();
+      if (!Number.isFinite(ts)) ts = NaN;
+      if (timestampCache.size > 50000) timestampCache.clear();
+      timestampCache.set(value, ts);
+    }
+    return ts;
   }
 
   function clamp(value, min, max) {
@@ -38,12 +46,25 @@
     return Math.max.apply(null, valid) - Math.min.apply(null, valid);
   }
 
-  function nearestNeighbor(rows, index, direction, maxMs) {
-    const currentTs = toTimestamp(rows[index] && rows[index].createdOn);
+  /** One pass over the rows: time stamps, and whether they never run backwards. */
+  function indexRows(rows) {
+    const times = rows.map((row) => toTimestamp(row && row.createdOn));
+    let ordered = true;
+    for (let i = 1; i < times.length; i += 1) {
+      if (!(times[i] >= times[i - 1])) { ordered = false; break; }
+    }
+    return { rows: rows, times: times, ordered: ordered, start: 0, sg: rows.map(gravityValue),
+      temps: rows.map((row) => Number(row && row.temperature)) };
+  }
+
+  function nearestNeighbor(index_, index, direction, maxMs) {
+    const rows = index_.rows;
+    const times = index_.times;
+    const currentTs = times[index];
     if (!Number.isFinite(currentTs)) return null;
 
     for (let i = index + direction; i >= 0 && i < rows.length; i += direction) {
-      const ts = toTimestamp(rows[i] && rows[i].createdOn);
+      const ts = times[i];
       if (!Number.isFinite(ts)) continue;
       if (Math.abs(ts - currentTs) > maxMs) break;
       return rows[i];
@@ -52,14 +73,26 @@
     return null;
   }
 
-  function collectNeighbors(rows, index, maxMs) {
-    const currentTs = toTimestamp(rows[index] && rows[index].createdOn);
+  /**
+   * The six first rows within maxMs of this one. With rows in time order the window only
+   * moves forward, so the whole series takes one pass. Call with rising indexes.
+   */
+  function collectNeighbors(index_, index, maxMs) {
+    const rows = index_.rows;
+    const times = index_.times;
+    const currentTs = times[index];
     if (!Number.isFinite(currentTs)) return [];
-    return rows.filter((row, rowIndex) => {
-      if (rowIndex === index) return false;
-      const ts = toTimestamp(row && row.createdOn);
-      return Number.isFinite(ts) && Math.abs(ts - currentTs) <= maxMs;
-    }).slice(0, 6);
+    let from = 0;
+    if (index_.ordered) {
+      while (times[index_.start] < currentTs - maxMs) index_.start += 1;
+      from = index_.start;
+    }
+    const found = [];
+    for (let i = from; i < rows.length && found.length < 6; i += 1) {
+      if (i !== index && Math.abs(times[i] - currentTs) <= maxMs) found.push(i);
+      else if (index_.ordered && times[i] > currentTs + maxMs) break;
+    }
+    return found;
   }
 
   function gravityValue(row) {
@@ -72,10 +105,13 @@
   }
 
   function normalizeHistory(rows) {
-    return (Array.isArray(rows) ? rows : [])
-      .filter((row) => row && row.createdOn)
-      .slice()
-      .sort((a, b) => String(a.createdOn || '').localeCompare(String(b.createdOn || '')));
+    const present = (Array.isArray(rows) ? rows : []).filter((row) => row && row.createdOn);
+    const order = (a, b) => String(a.createdOn).localeCompare(String(b.createdOn));
+    for (let i = 1; i < present.length; i += 1) {
+      if (present[i - 1].createdOn < present[i].createdOn) continue;
+      if (order(present[i - 1], present[i]) > 0) return present.sort(order);
+    }
+    return present;
   }
 
   function summarizeRows(rows) {
@@ -152,45 +188,54 @@
     return [];
   }
 
+  /** What the test for a short outlying cluster needs from the rows on either side of it. */
+  function sideStats(rows) {
+    const gravities = rows.map(gravityValue).filter(Number.isFinite);
+    const temps = rows.map(temperatureValue).filter(Number.isFinite);
+    return {
+      median: median(gravities),
+      spread: spread(gravities),
+      tempMin: temps.length ? Math.min.apply(null, temps) : Infinity,
+      tempMax: temps.length ? Math.max.apply(null, temps) : -Infinity,
+    };
+  }
+
   function detectShortTransientClusters(rows) {
     const safeRows = normalizeHistory(rows);
     if (safeRows.length < 12) return [];
 
-    const drops = [];
+    // Every window of five rows is summarised once, however many clusters it borders.
+    const cache = new Map();
+    const side = (from) => {
+      let stats = cache.get(from);
+      if (!stats) cache.set(from, stats = sideStats(safeRows.slice(from, from + 5)));
+      return stats;
+    };
+
+    const drops = new Set();
     for (let start = 2; start < safeRows.length - 4; start += 1) {
+      // Fewer than five rows are left of the first ones, so that window is its own.
+      const left = start >= 5 ? side(start - 5) : sideStats(safeRows.slice(0, start));
+      if (start < 3 || !(left.spread <= 0.022)) continue;
       for (let clusterSize = 2; clusterSize <= 4; clusterSize += 1) {
         const end = start + clusterSize;
         if (end >= safeRows.length - 2) break;
-
-        const clusterRows = safeRows.slice(start, end);
-        const leftRows = safeRows.slice(Math.max(0, start - 5), start);
-        const rightRows = safeRows.slice(end, Math.min(safeRows.length, end + 5));
-        if (leftRows.length < 3 || rightRows.length < 3) continue;
-
-        const clusterSummary = summarizeRows(clusterRows);
-        const leftSummary = summarizeRows(leftRows);
-        const rightSummary = summarizeRows(rightRows);
-        const baselineGap = Math.abs(leftSummary.gravityMedian - rightSummary.gravityMedian);
-        const clusterGap = Math.min(
-          Math.abs(clusterSummary.gravityMedian - leftSummary.gravityMedian),
-          Math.abs(clusterSummary.gravityMedian - rightSummary.gravityMedian)
-        );
-        const baselineStable = Number.isFinite(leftSummary.gravitySpread) && leftSummary.gravitySpread <= 0.022
-          && Number.isFinite(rightSummary.gravitySpread) && rightSummary.gravitySpread <= 0.022;
-        const clusterShort = Number.isFinite(clusterSummary.durationMs) && clusterSummary.durationMs <= (4 * 60 * 60 * 1000);
-        const edgeTemps = leftRows.concat(rightRows).map(temperatureValue).filter(Number.isFinite);
-        const edgeTempSpread = spread(edgeTemps);
-        const tempStable = !Number.isFinite(edgeTempSpread) || edgeTempSpread <= 2.4;
-
-        if (baselineStable && clusterShort && tempStable && Number.isFinite(baselineGap) && baselineGap <= 0.03 && Number.isFinite(clusterGap) && clusterGap >= 0.05) {
-          buildIndexRange(start, clusterSize).forEach(function (index) {
-            drops.push(index);
-          });
+        const right = side(end);
+        if (!(right.spread <= 0.022) || safeRows.length - end < 3) continue;
+        if (!(Math.abs(left.median - right.median) <= 0.03)) continue;
+        const tempMin = Math.min(left.tempMin, right.tempMin);
+        const tempMax = Math.max(left.tempMax, right.tempMax);
+        if (tempMax - tempMin > 2.4) continue;
+        const duration = Math.max(0, toTimestamp(safeRows[end - 1].createdOn) - toTimestamp(safeRows[start].createdOn));
+        if (!(duration <= 4 * 60 * 60 * 1000)) continue;
+        const clusterMedian = median(safeRows.slice(start, end).map(gravityValue));
+        if (Math.min(Math.abs(clusterMedian - left.median), Math.abs(clusterMedian - right.median)) >= 0.05) {
+          for (let index = start; index < end; index += 1) drops.add(index);
         }
       }
     }
 
-    return Array.from(new Set(drops)).sort(function (a, b) { return a - b; });
+    return Array.from(drops).sort(function (a, b) { return a - b; });
   }
 
   function detectExtendedEdgePlateau(rows, direction) {
@@ -222,20 +267,36 @@
     return [];
   }
 
-  function shouldDropGravitySpike(rows, index) {
-    const row = rows[index] || {};
-    const sg = parseGravityToSpecific(row.gravity);
+  /** Smallest, largest and median of the finite values, without a new array for each step. */
+  function smallStats(source, indexes, sorted) {
+    let n = 0;
+    for (let k = 0; k < indexes.length; k += 1) {
+      const value = source[indexes[k]];
+      if (!Number.isFinite(value)) continue;
+      let at = n;
+      while (at > 0 && sorted[at - 1] > value) { sorted[at] = sorted[at - 1]; at -= 1; }
+      sorted[at] = value;
+      n += 1;
+    }
+    if (!n) return { median: NaN, spread: NaN };
+    const mid = n >> 1;
+    return { median: n % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2, spread: sorted[n - 1] - sorted[0] };
+  }
+
+  const scratch = [0, 0, 0, 0, 0, 0];
+
+  function shouldDropGravitySpike(index_, index) {
+    const sg = index_.sg[index];
     if (!Number.isFinite(sg)) return false;
     if (sg < 0.85 || sg > 1.35) return true;
 
-    const prev = nearestNeighbor(rows, index, -1, WINDOW_MS);
-    const next = nearestNeighbor(rows, index, 1, WINDOW_MS);
-    const neighbors = collectNeighbors(rows, index, WINDOW_MS);
-    const neighborSg = neighbors.map((neighbor) => parseGravityToSpecific(neighbor.gravity)).filter(Number.isFinite);
-    const neighborTemps = neighbors.map((neighbor) => Number(neighbor.temperature)).filter(Number.isFinite);
-    const medianSg = median(neighborSg);
-    const sgSpread = spread(neighborSg);
-    const tempSpread = spread(neighborTemps);
+    const prev = nearestNeighbor(index_, index, -1, WINDOW_MS);
+    const next = nearestNeighbor(index_, index, 1, WINDOW_MS);
+    const neighbors = collectNeighbors(index_, index, WINDOW_MS);
+    const gravity = smallStats(index_.sg, neighbors, scratch);
+    const medianSg = gravity.median;
+    const sgSpread = gravity.spread;
+    const tempSpread = smallStats(index_.temps, neighbors, scratch).spread;
     const tempStable = !Number.isFinite(tempSpread) || tempSpread <= 2.5;
 
     if (Number.isFinite(medianSg) && Math.abs(sg - medianSg) >= 0.12) {
@@ -265,7 +326,8 @@
     if (working.length < 3) return working;
 
     for (let pass = 0; pass < 4; pass += 1) {
-      const filtered = working.filter((row, index) => !shouldDropGravitySpike(working, index));
+      const index_ = indexRows(working);
+      const filtered = working.filter((row, index) => !shouldDropGravitySpike(index_, index));
       if (filtered.length === working.length) break;
       working = filtered;
       if (working.length < 3) break;

@@ -1,3 +1,4 @@
+import {norwegianMessage} from "../engineering/messages.js";
 import {normaliseWaveCase,waveObservationsCSV} from "./wave-core.js";
 import {parseMotionRAOCSV} from "./motion-rao.js";
 import {legacyAddedWaveResistance,legacyMorisonWaveForce} from "./wave-concept-estimates.js";
@@ -113,7 +114,7 @@ export function mountWaveControls(host,scene,{open=false}={}){
       waterDepthM:depth?Number(depth):Infinity
     });
   };
-  function persist(){try{writeWaveCollection(records)}catch(e){status.textContent=e.message}}
+  function persist(){try{writeWaveCollection(records)}catch(e){status.textContent=norwegianMessage(e)}}
   function renderRecords(){
     const listing=$(".model-wave-entries");listing.replaceChildren();
     if(!records.length){listing.textContent="Ingen måleserier ennå.";return}
@@ -149,7 +150,7 @@ export function mountWaveControls(host,scene,{open=false}={}){
               String(wave.waterDepthM):"";
             $("[data-wave-show]").textContent="Skjul bølgene";
             updateWave();
-          }catch(error){status.textContent=String(error?.message||error)}
+          }catch(error){status.textContent=norwegianMessage(error)}
         });
         actions.prepend(show);
       }
@@ -174,7 +175,7 @@ export function mountWaveControls(host,scene,{open=false}={}){
     }catch(error){
       active=false;scene.actions.setWave({enabled:false});
       $("[data-wave-show]").textContent="Vis bølger";
-      status.textContent="Ingen bølgebevegelse: "+String(error?.message||error);
+      status.textContent="Ingen bølgebevegelse: "+norwegianMessage(error);
     }
   }
   const raoStatus=$("[data-wave-rao-status]");
@@ -208,7 +209,7 @@ export function mountWaveControls(host,scene,{open=false}={}){
       active=true;$("[data-wave-show]").textContent="Skjul bølgene";
       updateWave();
     }catch(error){
-      if(!disposed)raoStatus.textContent="Kunne ikke åpne RAO-filen: "+String(error?.message||error);
+      if(!disposed)raoStatus.textContent="Kunne ikke åpne RAO-filen: "+norwegianMessage(error);
     }
     event.target.value="";
   });
@@ -264,7 +265,7 @@ export function mountWaveControls(host,scene,{open=false}={}){
       const record=sampleWaveRecord(options(),{x:val("x"),y:val("y")});
       records=appendWaveRecord(records,record);persist();renderRecords();
       status.textContent="Lagret måleserien ("+record.points.length+" punkter). Den er laget her, ikke målt til sjøs.";
-    }catch(error){status.textContent=String(error?.message||error)}
+    }catch(error){status.textContent=norwegianMessage(error)}
   });
   $("[data-wave-import]").addEventListener("change",async event=>{
     const file=event.target.files?.[0];if(!file)return;
@@ -274,7 +275,7 @@ export function mountWaveControls(host,scene,{open=false}={}){
       if(disposed)return;
       records=appendWaveRecord(records,record);persist();renderRecords();
       status.textContent="Åpnet "+record.points.length+" målinger fra "+file.name;
-    }catch(error){status.textContent=String(error?.message||error)}
+    }catch(error){status.textContent=norwegianMessage(error)}
     event.target.value="";
   });
   $("[data-wave-estimate]").addEventListener("click",()=>{
@@ -293,7 +294,7 @@ export function mountWaveControls(host,scene,{open=false}={}){
       output.textContent="Tillegg i motstand: "+added.addedResistanceN.toFixed(1)+
         " N\nStørste Morison-kraft: "+morison.forcePeakN.toFixed(1)+
         " N\nEt grovt anslag, uten skipsbevegelser og diffraksjon.";
-    }catch(error){output.textContent="Ingen resultat: "+String(error?.message||error)}
+    }catch(error){output.textContent="Ingen resultat: "+norwegianMessage(error)}
   });
   $("[data-wave-json]").addEventListener("change",async event=>{
     const file=event.target.files?.[0];if(!file)return;
@@ -303,15 +304,19 @@ export function mountWaveControls(host,scene,{open=false}={}){
       if(disposed)return;
       for(const entry of incoming)records=appendWaveRecord(records,entry);
       persist();renderRecords();
-      status.textContent="Hentet "+incoming.length+" måleserier";
-    }catch(error){status.textContent=String(error?.message||error)}
+      status.textContent="Hentet "+incoming.length+(incoming.length===1?" måleserie":" måleserier");
+    }catch(error){status.textContent=norwegianMessage(error)}
     event.target.value="";
   });
   $("[data-wave-export]").addEventListener("click",()=>downloadText(
     JSON.stringify({schemaVersion:1,kind:"wave-collection",records},null,2),
     "folknet-wave-collection.json","application/json"));
   for(const input of root.querySelectorAll("input[type=number]"))
-    input.addEventListener("change",()=>{if(active)updateWave()});
+    input.addEventListener("change",()=>{
+      if(active){updateWave();return}
+      if(!input.closest(".model-wave-fields")||input.closest(".model-wave-estimates"))return;
+      try{options();showWave()}catch(error){status.textContent="Ingen bølgebevegelse: "+norwegianMessage(error)}
+    });
   renderRecords();
   return {dispose(){disposed=true;root.remove();scene.actions.setWave({enabled:false})}};
 }

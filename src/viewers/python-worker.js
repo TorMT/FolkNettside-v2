@@ -3,8 +3,8 @@
  * security boundary for untrusted Python (Pyodide can access JS APIs).
  * Nothing runs until the user explicitly selects Run.
  */
-const PYODIDE_VERSION="0.27.7";
-const PYODIDE_BASE="https://cdn.jsdelivr.net/pyodide/v"+PYODIDE_VERSION+"/full/";
+// Pyodide itself comes from this site; only the packages a script imports come from the CDN.
+const PYODIDE_BASE=new URL("../vendor/pyodide/",self.location.href).href;
 let runtime=null,bootstrap=null;
 const WORKSPACE="/home/pyodide/workspace";
 const uploadedFiles=new Set();
@@ -95,7 +95,7 @@ async function ensurePython(){
     loaded.runPython('import os; os.chdir("/home/pyodide/workspace")');
     // Runtime helper installs local import/pathlib shims and an inline
     // matplotlib renderer. It is local static code, not an external library.
-    const response=await fetch(new URL("./python-runtime-init.py",self.location.href));
+    const response=await fetch(new URL("./python-runtime-init.py"+self.location.search,self.location.href));
     if(!response.ok)throw new Error("Python viewer initialization HTTP "+response.status);
     loaded.globals.set("_viewer_fetch_file",path=>loadSiblingFile(String(path)));
     loaded.globals.set("_viewer_emit_image",src=>self._viewerEmitImage(String(src)));
@@ -178,7 +178,24 @@ function generatedFiles(py){
   }
   return outputs;
 }
-async function run(code,stdin="",sourceURL="",siblingRelayURL=""){
+// Keep the traceback to the visitor's own code: drop the frames of Pyodide and of the helpers here.
+function readableTraceback(text){
+  const lines=String(text).split("\n"),kept=[];
+  let skipping=false;
+  for(const line of lines){
+    if(line.startsWith('  File "'))
+      skipping=/\/_pyodide\/|in _viewer_/.test(line);
+    else if(!line.startsWith("    "))skipping=false;
+    if(!skipping)kept.push(line);
+  }
+  const clean=kept.join("\n");
+  const missing=/ModuleNotFoundError: The module '([^']+)' is included in the Pyodide distribution|The module '([^']+)' is included in the Pyodide distribution/.exec(clean);
+  if(!missing)return clean;
+  const name=missing[1]||missing[2];
+  return clean.slice(0,clean.indexOf("The module '")).trimEnd()+
+    "\nPakken "+name+" kunne ikke lastes ned. Sjekk nettforbindelsen og kjør på nytt.";
+}
+async function run(code,stdin="",sourceURL="",siblingRelayURL="",onStart=()=>{}){
   const py=await ensurePython();
   if(typeof code!=="string"||code.length>500000)
     throw new Error("Python source must be text under 500 KB");
@@ -212,7 +229,7 @@ def _viewer_input(prompt=""):
     try:
         return next(_viewer_input_lines)
     except StopIteration:
-        raise EOFError("No more supplied Python input lines")
+        raise EOFError("input() mangler svar. Skriv ett svar per linje i feltet «Svar til input()».") from None
 builtins.input = _viewer_input
 `);
   // loadPackagesFromImports(code) misses imports made by nearby modules.
@@ -224,7 +241,12 @@ builtins.input = _viewer_input
     moduleList=py.runPython("_viewer_import_sources(_viewer_source_for_imports)");
     sources=moduleList.toJs();
   }finally{moduleList?.destroy?.()}
-  await py.loadPackagesFromImports([code,...sources].join("\n"));
+  // The loader's progress lines do not belong in the script's output.
+  let packageFailed=false;
+  await py.loadPackagesFromImports([code,...sources].join("\n"),
+    {messageCallback:()=>{},errorCallback:()=>{packageFailed=true}});
+  if(packageFailed)stderr=append(stderr,"Kunne ikke laste alle Python-pakkene. Sjekk nettet og prøv igjen.");
+  onStart();
   let result=null;
   try{
     const value=await py.runPythonAsync(code);
@@ -233,8 +255,9 @@ builtins.input = _viewer_input
       value?.destroy?.();
     }
   }catch(error){
-    stderr=append(stderr,String(error?.message||error));
-    throw {message:String(error?.message||error),stdout,stderr};
+    const message=readableTraceback(error?.message||error);
+    stderr=append(stderr,message);
+    throw {message,stdout,stderr};
   }
   // Every plt.show()/Figure.show() already emitted a figure into the UI feed.
   // Capture still-open figures only, so scripts without show() retain previews.
@@ -253,7 +276,8 @@ self.onmessage=async({data})=>{
       send({id,phase:"loading"});
       activeRunId=id;
       try{
-        const result=await run(data.code,data.stdin||"",data.sourceURL||"",data.siblingRelayURL||"");
+        const result=await run(data.code,data.stdin||"",data.sourceURL||"",data.siblingRelayURL||"",
+          ()=>send({id,phase:"running"}));
         send({id,phase:"done",ok:true,...result});
       }finally{activeRunId=null}
     }else if(command==="mount"){

@@ -1750,18 +1750,18 @@
   },
   {
     "slug": "hydro-tool",
-    "title": "Hull analysis tool",
+    "title": "Skroganalyse",
     "type": "software",
-    "status": "prototype / active development",
+    "status": "prototype · under utvikling",
     "year": 2026,
-    "summary": "Component-aware 3D model viewer and hydrostatic analysis workspace.",
-    "problem": "Engineering model viewers and analysis tools are often fragmented.",
-    "solution": "Use one semantic model for rendering, hydrostatics and future structural/CFD modules.",
+    "summary": "3D-visning av modeller med navngitte deler, og hydrostatikk i samme arbeidsflate.",
+    "problem": "Visning av modeller og beregning på dem ligger ofte i hver sine programmer.",
+    "solution": "Én felles modell brukes til visning og hydrostatikk, og kan senere brukes til styrke- og strømningsberegning.",
     "skills": [
       "JavaScript",
-      "3D graphics",
-      "Numerical methods",
-      "Marine engineering"
+      "3D-grafikk",
+      "Numeriske metoder",
+      "Marin teknikk"
     ],
     "tools": [
       "Three.js",
@@ -1769,14 +1769,14 @@
     ],
     "materials": [],
     "process": [
-      "Model import",
-      "Component identity",
-      "Hydro regression tests",
-      "Workspace integration"
+      "Import av modell",
+      "Navngitte deler",
+      "Tester av hydrostatikken",
+      "Samlet arbeidsflate"
     ],
     "results": [
-      "Shared ModelDocument",
-      "Analytic hydrostatics core"
+      "Samme modell i visning og beregning",
+      "Hydrostatikk kontrollert mot analytiske fasitsvar"
     ],
     "gallery": [
       {

@@ -108,3 +108,12 @@ test("different section moduli require local stress calculation even when global
    Math.abs(x.stressPa)===result.maxStressPa)?.elementId);
  assert.ok(result.maxStressX>=0&&result.maxStressX<=10);
 });
+
+test("a mass table that differs from the typed mass within tolerance still solves",async()=>{
+  const {solveHullGirder}=await import("../src/structure/hull-girder.js");
+  const result=solveHullGirder({xMin:-5,xMax:5,hullMassTonnes:10.0005,hullCG:[0,0,0],
+    E:210e9,I:.01,extremeFiberM:1,segments:12,
+    massStations:[{x0:-5,x1:5,tonnesPerM:1}]});
+  assert.ok(result.equilibriumAudit.passed);
+  assert.ok(Math.abs(result.reactionN-98066.5)<.01);
+});

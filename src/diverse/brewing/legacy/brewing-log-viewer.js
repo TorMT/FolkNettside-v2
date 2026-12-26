@@ -1,6 +1,10 @@
 (function (global) {
   'use strict';
 
+  function plain(error) {
+    return global.FolkPlainError ? global.FolkPlainError(error) : 'Noe gikk galt.';
+  }
+
   const tools = global.BrewingLogTools;
   const renderApi = global.BrewingHydrometerRender;
   const driveApi = global.BrewingGoogleDrive;
@@ -349,7 +353,7 @@
         });
         await loadSelectedLog();
       } catch (error) {
-        els.brewLogList.innerHTML = '<div class="empty-state">Klarte ikke lese bryggelogger: ' + escapeHtml(error.message) + '</div>';
+        els.brewLogList.innerHTML = '<div class="empty-state">Klarte ikke lese bryggelogger: ' + escapeHtml(plain(error)) + '</div>';
       }
     }
 
@@ -372,7 +376,7 @@
         wireRelationActions(detail && detail.log ? detail.log.recipeRef : null);
         return detail;
       } catch (error) {
-        els.brewLogText.innerHTML = '<div class="empty-state">Klarte ikke åpne loggen: ' + escapeHtml(error.message) + '</div>';
+        els.brewLogText.innerHTML = '<div class="empty-state">Klarte ikke åpne loggen: ' + escapeHtml(plain(error)) + '</div>';
         return null;
       }
     }
@@ -428,7 +432,7 @@
         applyDriveConfig(payload, payload.config || null);
         updateExportHint();
       } catch (error) {
-        els.storageHintPill.textContent = 'Lagringsmodus: kunne ikke lagre (' + error.message + ')';
+        els.storageHintPill.textContent = 'Lagringsmodus: kunne ikke lagre (' + plain(error) + ')';
       } finally {
         els.saveStorageConfigBtn.disabled = false;
         els.saveStorageConfigBtn.textContent = 'Lagre lagringsoppsett';
@@ -458,7 +462,7 @@
         await refreshList();
         await selectLog(state.selectedLogSlug);
       } catch (error) {
-        els.storageHintPill.textContent = 'Lagringsmodus: kunne ikke koble loggen (' + error.message + ')';
+        els.storageHintPill.textContent = 'Lagringsmodus: kunne ikke koble loggen (' + plain(error) + ')';
       } finally {
         els.saveLogDriveBtn.disabled = false;
         els.saveLogDriveBtn.textContent = 'Koble valgt logg til Drive';
@@ -477,7 +481,7 @@
         await driveModule.connect(true);
       } catch (error) {
         if (els.driveAuthPill) {
-          els.driveAuthPill.textContent = 'Google Drive: kunne ikke koble (' + error.message + ')';
+          els.driveAuthPill.textContent = 'Google Drive: kunne ikke koble (' + plain(error) + ')';
         }
       }
     }
@@ -504,7 +508,7 @@
         await selectLog(state.selectedLogSlug);
       } catch (error) {
         if (els.driveAuthPill) {
-          els.driveAuthPill.textContent = 'Google Drive: synk feilet (' + error.message + ')';
+          els.driveAuthPill.textContent = 'Google Drive: synk feilet (' + plain(error) + ')';
         }
       }
     }
@@ -537,7 +541,7 @@
           await selectLog(state.selectedLogSlug);
         }
       } catch (error) {
-        els.exportHintPill.textContent = 'Eksport feilet: ' + error.message;
+        els.exportHintPill.textContent = 'Eksport feilet. ' + plain(error);
       } finally {
         els.downloadLogBtn.disabled = false;
         els.downloadLogBtn.textContent = 'Lagre bryggelogg';

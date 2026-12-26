@@ -67,3 +67,24 @@ test("atomic radius falls back to bundled atomic_radii data",()=>{
   assert.equal(propertyValue(element,"atomic_radius"),125);
   assert.equal(formattedProperty(element,"atomic_radius"),"125 pm");
 });
+
+test("an unmeasured melting point is unknown, not gas",()=>{
+  assert.equal(stateAtTemperature({melt:null,boil:null},298),"unknown");
+  assert.equal(stateAtTemperature({melt:null,boil:630},298),"unknown");
+});
+
+test("the real data: materials, lattices, densities and Norwegian summaries",async()=>{
+  const {readFile}=await import("node:fs/promises");
+  const list=JSON.parse(await readFile(new URL("../data/periodic-table.json",import.meta.url),"utf8")).elements.map(enrichElement);
+  const by=Object.fromEntries(list.map(item=>[item.symbol,item]));
+  for(const symbol of ["H","C","N","O","F","P","S","Cl","Se","Br","I","He","Ne","Ar"])
+    assert.equal(by[symbol].material_tag,"nonmetal",symbol);
+  assert.equal(by.Si.material_tag,"metalloid");
+  assert.equal(by.Fe.material_tag,"metal");
+  for(const [symbol,lattice] of Object.entries({Na:"bcc",K:"bcc",Fe:"bcc",W:"bcc",Cu:"fcc",Al:"fcc",Ni:"fcc",Au:"fcc",Pb:"fcc",Mg:"hcp",Zn:"hcp",Ti:"hcp"}))
+    assert.equal(by[symbol].crystal_structure,lattice,symbol);
+  assert.equal(formattedProperty(by.H,"density"),"0.0000899 g/cm³");
+  assert.equal(formattedProperty(by.Fe,"density"),"7.874 g/cm³");
+  assert.equal(matchesQuickFilter(by.Tc,"radioactive"),true);
+  for(const element of list)assert.match(element.summary,/ (er|og) /,element.symbol);
+});

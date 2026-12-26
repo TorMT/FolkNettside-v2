@@ -1,4 +1,4 @@
-import {encryptVault} from "../viewers/vault-core.js";
+import {decryptVault,encryptVault,safeVaultMime} from "../viewers/vault-core.js";
 function downloadBlob(blob,filename){
  const url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download=filename;a.click();
@@ -17,6 +17,13 @@ export function staticVaultPageHTML(){
  <button type="submit" class="btn primary">Krypter filen</button>
  <p id="vault-encrypt-status" role="status" aria-live="polite"></p>
  </form>
+ <section class="vault-open"><h2>Åpne en kryptert fil</h2>
+ <form id="vault-decrypt-form" class="vault-form">
+ <label>Kryptert fil (.vault.json)<input id="vault-locked" type="file" accept=".json,application/json" required></label>
+ <label>Passord<input id="vault-unlock-passphrase" type="password" autocomplete="current-password" maxlength="512" required></label>
+ <button type="submit" class="btn">Lås opp og last ned</button>
+ <p id="vault-decrypt-status" role="status" aria-live="polite"></p>
+ </form></section>
  <section class="vault-notes"><h2>Når du deler filen</h2>
  <p>Du får lastet ned en <code>.vault.json</code>-fil. Legg bare den i den offentlige fagmappen og kjør SiteUpdater.
  Behold originalen for deg selv og send passordet en annen vei. De som får det, åpner filen i fagvisningen.</p>
@@ -42,11 +49,35 @@ export function bindStaticVaultPage(root){
   try{
     const result=await encryptVault(await file.arrayBuffer(),phrase,{mime:file.type});
     if(disposed)return;
+    // Only the extension is kept, so the opened file gets its type back without revealing its name.
+    const extension=/\.([a-z0-9]{1,8})$/i.exec(file.name||"")?.[1];
+    if(extension)result.ext=extension.toLowerCase();
     downloadBlob(new Blob([JSON.stringify(result)+"\n"],{type:"application/json"}),"protected-resource.vault.json");
     status.textContent="Den krypterte filen er lastet ned. Ikke legg originalen ut.";
   }catch(error){if(!disposed)status.textContent="Kunne ikke kryptere filen ("+String(error?.message||error)+")"}
   finally{button.disabled=false}
  };
  form.addEventListener("submit",onSubmit);
- return ()=>{disposed=true;form.removeEventListener("submit",onSubmit);form.reset()};
+ const unlockForm=root.querySelector("#vault-decrypt-form"),unlockStatus=root.querySelector("#vault-decrypt-status");
+ const onUnlock=async event=>{
+  event.preventDefault();
+  const button=unlockForm.querySelector('[type="submit"]'),file=unlockForm.querySelector("#vault-locked").files?.[0];
+  const field=unlockForm.querySelector("#vault-unlock-passphrase");
+  const phrase=field.value;field.value="";
+  if(!file){unlockStatus.textContent="Velg en fil først";return}
+  if(file.size>37*1024*1024){unlockStatus.textContent="Filen er for stor";return}
+  button.disabled=true;unlockStatus.textContent="Låser opp …";
+  try{
+    let envelope;
+    try{envelope=JSON.parse(await file.text())}catch{throw new Error("Dette er ikke en kryptert fil av riktig type")}
+    const bytes=await decryptVault(envelope,phrase);
+    if(disposed)return;
+    const extension=String(envelope.ext||"").replace(/[^a-z0-9]/gi,"").slice(0,8);
+    downloadBlob(new Blob([bytes],{type:safeVaultMime(envelope)}),"opplast-fil"+(extension?"."+extension:""));
+    unlockStatus.textContent="Låst opp og lastet ned.";
+  }catch(error){if(!disposed)unlockStatus.textContent=String(error?.message||error)}
+  finally{button.disabled=false}
+ };
+ unlockForm?.addEventListener("submit",onUnlock);
+ return ()=>{disposed=true;form.removeEventListener("submit",onSubmit);unlockForm?.removeEventListener("submit",onUnlock);form.reset();unlockForm?.reset()};
 }

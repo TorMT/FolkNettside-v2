@@ -1,3 +1,4 @@
+import {norwegianMessage} from "../engineering/messages.js";
 import {mountModelScene} from "../model/model-scene.js";
 import {mountWaveControls} from "../model/model-wave-controls.js";
 import {mountAssemblyInspector} from "./assembly-inspector.js";
@@ -185,10 +186,13 @@ export async function renderModelWorkbench(container,model,{showSidebar=false,mo
       const result=scene.actions.setWaterline({
         visible:$("[data-model-water-show]").checked,z:Number(waterInput.value)
       });
-      report.textContent=result.status==="ok"?
-        `${result.loops.length} lukkede snittkurver i vannlinjen`:
+      const count=result.loops?.length;
+      report.textContent=model.visualPreviewOnly?
+        "GLB- og OBJ-filer er bare for visning: vannflaten vises, men ingen snittkurve.":
+        result.status==="ok"?
+        `${count} ${count===1?"lukket snittkurve":"lukkede snittkurver"} i vannlinjen`:
         result.reason||"Vannlinjen er skjult.";
-    }catch(error){report.textContent=String(error?.message||error)}
+    }catch(error){report.textContent=norwegianMessage(error)}
   }
   waterInput.addEventListener("change",updateWaterline);
   $("[data-model-water-show]").addEventListener("change",updateWaterline);

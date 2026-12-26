@@ -52,6 +52,13 @@ export function semesterTabsHTML(semesters,activeId,source){
 }
 
 export function courseCatalogWarningHTML(source){
+  // The public copy falls back to sample data; without a note it looks real.
+  if(source?.mode==="preview"&&source.catalogSource==="example"){
+    return `<div class="course-source-warning" role="status" aria-live="polite">
+      <strong>NTNUs kursoversikt kunne ikke lastes.</strong>
+      <p>Fagene under er bare eksempler. Prøv å åpne siden på nytt senere.</p>
+    </div>`;
+  }
   if(source?.mode!=="ntnu")return "";
   if(source.status==="partial"){
     const failed=failedNTNUSemesters(source);

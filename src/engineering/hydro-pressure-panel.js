@@ -57,14 +57,13 @@ export function hydroPressureResultHTML(pressure){
         format(maxMoment,3)+' N·m</strong></div>'+
     '</div>'+
     '<div class="hydro-pressure-histogram">'+svg+'</div>'+
-    '<p class="muted">Forces are integrated analytically on every submerged planar mesh triangle. '+
-    'Bars integrate wetted faces clipped at their exact longitudinal station boundaries; each shows a signed vertical force per section, not a continuous pressure law. '+
-    'This is NOT a longitudinal hull-girder FEM, structural stress result or surface certification.</p>'+
+    '<p class="muted">Trykket summeres nøyaktig over alle flatene under vann. Søylene viser loddrett kraft i hvert snitt langs skroget. '+
+    'Dette er ikke en styrkeberegning og ikke en godkjenning av flaten.</p>'+
     '<details><summary>Detaljer og bidrag per del</summary>'+
-    '<p>Force tolerance ±'+format(check.forceToleranceN,4)+' N; moment tolerance ±'+
+    '<p>Toleranse for kraft ±'+format(check.forceToleranceN,4)+' N, for moment ±'+
     format(check.momentToleranceNm,3)+' N·m. '+
-    'Integrated F = ('+pressure.forceN.map(v=>format(v/1000,4)).join(', ')+') kN. '+
-    'Integrated M = ('+pressure.momentNm.map(v=>format(v/1000,4)).join(', ')+') kN·m.</p>'+
+    'Summert kraft F = ('+pressure.forceN.map(v=>format(v/1000,4)).join(', ')+') kN. '+
+    'Summert moment M = ('+pressure.momentNm.map(v=>format(v/1000,4)).join(', ')+') kN·m.</p>'+
     '<p>Brukte '+format(pressure.sourceTriangleCount,0)+' trekanter, '+
       format(pressure.wetTriangles,0)+' av dem våte.</p>'+
     '<table><thead><tr><th>Del</th><th>Fz (kN)</th><th>Våt flate (m²)</th></tr></thead><tbody>'+

@@ -9,7 +9,10 @@ export const CRYSTAL_STRUCTURES={
   Si:"cubic",Ge:"cubic",C:"hexagonal",B:"rhombohedral",P:"molecular",S:"orthorhombic",
   Se:"hexagonal",Te:"hexagonal",As:"rhombohedral",Sb:"rhombohedral",Bi:"rhombohedral",
   H:"molecular",N:"molecular",O:"molecular",F:"molecular",Cl:"orthorhombic",
-  Br:"orthorhombic",I:"orthorhombic",He:"hcp",Ne:"fcc",Ar:"fcc",Kr:"fcc",Xe:"fcc",Rn:"fcc"
+  Br:"orthorhombic",I:"orthorhombic",He:"hcp",Ne:"fcc",Ar:"fcc",Kr:"fcc",Xe:"fcc",Rn:"fcc",
+  La:"hexagonal",Ce:"fcc",Pr:"hexagonal",Nd:"hexagonal",Pm:"hexagonal",Sm:"rhombohedral",Eu:"bcc",
+  Gd:"hcp",Tb:"hcp",Dy:"hcp",Ho:"hcp",Er:"hcp",Tm:"hcp",Yb:"fcc",Lu:"hcp",
+  Ac:"fcc",Th:"fcc",Pa:"tetragonal",U:"orthorhombic",Np:"orthorhombic",Pu:"monoclinic",Am:"hexagonal",Po:"cubic"
 };
 
 // Norwegian names, indexed by atomic number - 1.
@@ -29,7 +32,9 @@ export const PROPERTY_DEFINITIONS={
 export function stateAtTemperature(element,temperatureK){
   const t=Number(temperatureK);
   if(!Number.isFinite(t))return "unknown";
-  const melt=Number(element.melt),boil=Number(element.boil);
+  // Number(null) is 0, which would turn an unmeasured melting point into "gas".
+  const known=value=>value===null||value===undefined||value===""?NaN:Number(value);
+  const melt=known(element.melt),boil=known(element.boil);
   const hasMelt=Number.isFinite(melt),hasBoil=Number.isFinite(boil);
   if(!hasMelt)return "unknown";
   if(t<melt)return "solid";
@@ -51,11 +56,12 @@ function inferCrystal(element){
 export function enrichElement(element){
   const category=String(element.category||"unknown").toLowerCase();
   const crystal=element.crystal_structure||inferCrystal(element);
+  // "nonmetal" contains "metal", so it is checked first.
   const material=category.includes("metalloid")
     ?"metalloid"
-    :category.includes("metal")
-      ?"metal"
-      :"nonmetal";
+    :/nonmetal|noble gas/.test(category)
+      ?"nonmetal"
+      :"metal";
   const name_no=NORWEGIAN_NAMES[Number(element.number)-1]||element.name;
   const searchable=[
     name_no,element.name,element.symbol,element.number,category,element.phase,
@@ -80,7 +86,8 @@ export function filterElements(elements,{
     const e=element.searchable?element:enrichElement(element);
     return (!q||e.searchable.includes(q))
       &&(category==="all"||e.category===category)
-      &&(phase==="all"||String(e.phase||"unknown").toLowerCase()===phase)
+      // An element without a melting point has no known phase, whatever the data set guesses.
+      &&(phase==="all"||(e.melt===null?"unknown":String(e.phase||"unknown").toLowerCase())===phase)
       &&(crystal==="all"||e.crystal_structure===crystal)
       &&(material==="all"||e.material_tag===material)
       &&(period==="all"||String(e.period||"")===String(period))
@@ -91,6 +98,8 @@ export function filterElements(elements,{
 
 export function propertyValue(element,key){
   if(key==="first_ionization")return element.ionization_energies?.[0]??null;
+  // "density" is g/L for the gases; density_g_cm3 has one unit for all.
+  if(key==="density")return element.density_g_cm3??element.density??null;
   if(key==="atomic_radius"){
     return element.atomic_radius
       ?? element.atomic_radii?.empirical?.[0]
@@ -108,7 +117,8 @@ export function matchesQuickFilter(element,quick){
   if(quick==="stp-gas")return String(e.phase||"").toLowerCase()==="gas";
   if(quick==="bcc")return e.crystal_structure==="bcc";
   if(quick==="fcc")return e.crystal_structure==="fcc";
-  if(quick==="radioactive")return Number(e.number)>=84;
+  // Technetium and promethium have no stable isotope either.
+  if(quick==="radioactive")return Number(e.number)>=84||[43,61].includes(Number(e.number));
   return true;
 }
 
@@ -118,7 +128,9 @@ export function formattedProperty(element,key){
   const raw=propertyValue(element,key);
   const number=Number(raw);
   if(raw===null||raw===undefined||!Number.isFinite(number))return "—";
-  return `${number.toFixed(definition.digits)}${definition.unit?` ${definition.unit}`:""}`;
+  // Gas densities are far below what three decimals can show.
+  const text=number>0&&number<.01?number.toPrecision(3):number.toFixed(definition.digits);
+  return `${text}${definition.unit?` ${definition.unit}`:""}`;
 }
 
 export function uniqueValues(elements,key,{numeric=false}={}){
