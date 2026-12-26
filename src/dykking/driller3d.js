@@ -11,7 +11,7 @@ import {maske3d,maskSpace,waterUnder} from "./driller3d-maske.js";
 
 export const DRILLS_3D={gassdeling:gass3d,maske:maske3d,ventil:ventil3d};
 /** Hose lengths in metres: the giver's long one, an ordinary primary and the reserve. They never change. */
-export const HOSE={long:1.6,main:1.05,short:.66};
+export const HOSE={long:1.6,main:1.05,short:.7};
 const SEGMENTS=44,HOSE_RADIUS=.011;
 /** The steps of a drawn variant with the 3D movements in place of the drawn ones. */
 export function compile3d(drill,steps){
@@ -86,7 +86,7 @@ function solidsOf(d){
 
 /** Where the camera stands for a pose, in a picture of this shape. A narrow one stands further off. */
 export function cameraPosition(T,{target,az,el,distance},aspect=1.6,turn={az:0,el:0}){
-  const far=distance*Math.max(1,Math.pow(1.45/aspect,.62)),a=az+turn.az,e=Math.max(-.9,Math.min(1.35,el+turn.el));
+  const far=distance*Math.max(1,Math.pow(1.45/aspect,.72)),a=az+turn.az,e=Math.max(-.9,Math.min(1.35,el+turn.el));
   return new T.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)).multiplyScalar(far).add(target);
 }
 
