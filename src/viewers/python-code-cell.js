@@ -99,7 +99,13 @@ export function mountPythonCodeCell(container,{
     runButton.disabled=running;
     stopButton.disabled=false;
     // Ending a run keeps "Ferdig", "Feil" or the stop message that is already shown.
-    if(running)status.textContent="Kjører …";
+    if(running){
+      // The previous run's output must not look like this run's.
+      status.textContent="Kjører …";
+      $(".python-output-text").textContent="";
+      $(".python-output-text").classList.remove("has-error");
+      $(".python-output-figures").replaceChildren();
+    }
     else if(/^(Kjører|Laster)/.test(status.textContent))status.textContent="Klar";
   }
   function pushOutput(output){
