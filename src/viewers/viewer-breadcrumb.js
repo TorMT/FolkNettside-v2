@@ -1,3 +1,4 @@
+import {readableSection} from "../courses/ntnu-catalog.js";
 import {escapeHTML} from "./utils.js";
 
 /** Links are derived exclusively from an already loaded/validated course. */
@@ -6,7 +7,7 @@ export function viewerBreadcrumbHTML(resource={}){
   const code=String(resource.courseCode||"");
   const valid=Number.isInteger(semester)&&semester>=1&&semester<=20&&
     Boolean(code)&&code.length<=210&&!/[\\/%?#\u0000-\u001f]/.test(code);
-  const section=String(resource.section||"");
+  const section=readableSection(resource.section||"");
   const index=Number(resource.sectionIndex);
   const base=valid?`#/courses/${semester}/${encodeURIComponent(code)}`:null;
   const link=(href,label)=>`<a href="${escapeHTML(href)}">${escapeHTML(label)}</a>`;

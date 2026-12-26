@@ -218,3 +218,10 @@ test("public legacy NTNU metadata preserves engineering/media files supported by
  }
  assert.ok(!resources.some(file=>file.name==="private-gear.Z12"||file.name===".env"));
 });
+
+test("exercises are listed in number order whatever the folder is called",async()=>{
+ const {parseNTNUSemesterIndex,readableSection}=await import("../src/courses/ntnu-catalog.js");
+ const files=["filer/Øving 10/a.pdf","filer/Øving4/b.pdf","filer/Øving 1/c.pdf","filer/Øving12/d.pdf"];
+ const result=parseNTNUSemesterIndex(5,{"Marin-Dynamikk":{dir:"Marin-Dynamikk",beskyttet:false,files}});
+ assert.deepEqual(result.courses[0].sections.map(readableSection),["Øving 1","Øving 4","Øving 10","Øving 12"]);
+});

@@ -7,6 +7,7 @@ import {courseViewerNeighbors} from "./viewers/course-file-navigation.js";
 import {loadContent} from "./content.js";
 import {renderResourceTree} from "./components/resource-tree.js";
 import {optionalKarakterwebUrl} from "./courses/external-links.js";
+import {readableSection} from "./courses/ntnu-catalog.js";
 import {bindCourseNavigation} from "./courses/course-navigation.js";
 import {createResourceNotices} from "./courses/resource-updates.js";
 import {initialCourseSemester,semesterTabsHTML,courseCatalogWarningHTML,emptySemesterHTML} from "./courses/course-catalog-availability.js";
@@ -624,6 +625,8 @@ function sandalenPage(){
   bindNav();
 }
 
+// Folders on NTNU without a course code have the folder name there, which repeats the title.
+const realCourseCode=code=>/^[A-ZÆØÅ]{2,}[A-ZÆØÅ-]*\d/.test(String(code));
 function coursesPage(requestedSemester){
   document.documentElement.dataset.lens="study";
   const semesterId=initialCourseSemester(semesters,courseSource,{
@@ -639,7 +642,7 @@ function coursesPage(requestedSemester){
     const tags=(course.tags||[]).filter(tag=>tag!=="NTNU").slice(0,3);
     return `<a class="course-card" href="#${courseRoute(semester.id,course.code)}" data-course="${escCourse(course.code)}" aria-label="Åpne ${escCourse(course.title)}">
       <div class="course-card-top">
-        <span class="course-code">${escCourse(course.code)}</span>${newCount?`<span class="course-update-pill">${newCount} nye</span>`:""}
+        <span class="course-code">${realCourseCode(course.code)?escCourse(course.code):""}</span>${newCount?`<span class="course-update-pill">${newCount} nye</span>`:""}
         <span class="course-count">${resourceCount} fil${resourceCount===1?"":"er"}</span>
       </div>
       <h3>${escCourse(course.title)}</h3>
@@ -748,16 +751,16 @@ function coursePage(semesterId,code,focusSectionIndex=null){
   const description=course.description==="Originalfiler på NTNU"?"":course.description;
   app.innerHTML=top("courses")+`<main class="layout course-page" id="main" tabindex="-1">
     <aside class="side course-side" aria-label="Deler av faget">
-      <div class="side-title">${escCourse(course.code)}</div>
+      <div class="side-title">${escCourse(realCourseCode(course.code)?course.code:course.title)}</div>
       <button class="active" data-course-nav="overview"><span>Oversikt</span><small>${resourceCount} filer</small></button>
-      ${sections.map(section=>`<button data-course-nav="section-${section.index}"><span>${escCourse(section.label)}</span><small>${section.items.length}</small></button>`).join("")}
+      ${sections.map(section=>`<button data-course-nav="section-${section.index}"><span>${escCourse(readableSection(section.label))}</span><small>${section.items.length}</small></button>`).join("")}
       ${karakterwebHref?'<button data-course-nav="karakterweb"><span>Karakterweb</span><small>ekstern ↗</small></button>':""}
     </aside>
     <section class="content">
       <header class="course-header" id="course-overview">
         <nav class="crumbs" aria-label="Brødsmulesti"><a href="#/courses/${Number(semesterId)}">${escCourse(getSemester(semesterId).label)}</a></nav>
         <h1>${escCourse(course.title)}</h1>
-        <p class="course-header-meta">${course.code===course.title?"":`<span class="course-code">${escCourse(course.code)}</span> · `}${resourceCount} fil${resourceCount===1?"":"er"}${description?` · ${escCourse(description)}`:""}</p>
+        <p class="course-header-meta">${!realCourseCode(course.code)?"":`<span class="course-code">${escCourse(course.code)}</span> · `}${resourceCount} fil${resourceCount===1?"":"er"}${description?` · ${escCourse(description)}`:""}</p>
         <div class="course-tools">
           ${resourceCount>5?`<div class="course-filter"><label for="course-filter">Søk i filene</label>
             <input id="course-filter" type="search" autocomplete="off" placeholder="For eksempel eksamen eller øving 3"></div>`:""}
@@ -770,7 +773,7 @@ function coursePage(semesterId,code,focusSectionIndex=null){
           ${originalCourseURL?"Originalfagsiden kan fortsatt ha innhold.":""}</p></section>`:""}
       ${newResourcesHTML}
       ${sections.map(section=>`<section class="resource-section" id="course-section-${section.index}" data-course-section="section-${section.index}">
-        <div class="resource-section-head"><h2>${escCourse(section.label)}</h2>${section.originalLabel!==section.label?`<small class="muted">NTNU: ${escCourse(section.originalLabel)}</small>`:""}<span>${section.items.length} fil${section.items.length===1?"":"er"}</span></div>
+        <div class="resource-section-head"><h2>${escCourse(readableSection(section.label))}</h2>${section.originalLabel!==section.label?`<small class="muted">NTNU: ${escCourse(section.originalLabel)}</small>`:""}<span>${section.items.length} fil${section.items.length===1?"":"er"}</span></div>
         <div class="resource-list">${renderResourceTree(section.items,item=>course.resources.indexOf(item),{
           routeForResource:index=>"#"+viewerRoute(semesterId,course.code,index)
         })}</div>
