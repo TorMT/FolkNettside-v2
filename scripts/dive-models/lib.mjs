@@ -181,7 +181,8 @@ export async function write(path,parts){
     const index=doc.createAccessor().setType("SCALAR").setArray(new Index(g.index.array)).setBuffer(buffer);
     triangles+=g.index.count/3;
     const primitive=doc.createPrimitive().setAttribute("POSITION",position).setIndices(index).setMaterial(materials.get(id));
-    scene.addChild(doc.createNode(name).setMesh(doc.createMesh(name).addPrimitive(primitive)));
+    // GLTFLoader turns spaces in node names into "_"; the viewer reads the exact name from extras.body.
+    scene.addChild(doc.createNode(name).setExtras({body:name}).setMesh(doc.createMesh(name).addPrimitive(primitive)));
   }
   await doc.transform(dedup(),meshopt({encoder:MeshoptEncoder,level:"medium"}));
   const io=new NodeIO().registerExtensions([EXTMeshoptCompression,KHRMeshQuantization])
