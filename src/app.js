@@ -861,10 +861,13 @@ function fluidToolPage(){
   app.querySelector("#fluid-calculate")?.addEventListener("click",()=>{
     fluidToolState={
       fluid:app.querySelector("#fluid-id")?.value||"air",
-      temperature:Number(app.querySelector("#fluid-temperature")?.value)||0,
+      temperature:app.querySelector("#fluid-temperature")?.value??"",
       unit:app.querySelector("#fluid-unit")?.value||"C"
     };
     fluidToolPage();
+  });
+  app.querySelector("#fluid-temperature")?.addEventListener("keydown",event=>{
+    if(event.key==="Enter")app.querySelector("#fluid-calculate")?.click();
   });
 }
 
