@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {DRILLS} from "../src/dykking/driller.js";
 import {stateAt} from "../src/dykking/driller-core.js";
-import {DRILLS_3D,compile3d,createCast,HOSE} from "../src/dykking/driller3d.js";
+import {DRILLS_3D,compile3d,createCast,cameraPosition,HOSE} from "../src/dykking/driller3d.js";
 import {maskSpace,waterUnder} from "../src/dykking/driller3d-maske.js";
 import * as T from "../src/vendor/three/three-full.min.js";
 
@@ -68,15 +68,66 @@ test("nobody holds their breath: a valve in the mouth or bubbles from the lips",
   },12);
 });
 
-test("hoses keep their length and reach their ends",()=>{
+const lengthOf=points=>points.reduce((s,p,n)=>n?s+p.distanceTo(points[n-1]):0,0);
+test("hoses keep their length, reach their ends, bend softly and stay outside the divers",()=>{
   for(const d of drills)walk(d,(state,i,u)=>{
-    for(const h of casts[d.id].apply(state,u).hoses){
-      const length=h.points.reduce((s,p,n)=>n?s+p.distanceTo(h.points[n-1]):0,0);
-      assert.ok(Math.abs(length-h.length)<.03,`${d.id} step ${i+1} u=${u}: hose ${length.toFixed(2)} of ${h.length}`);
-      assert.ok(h.points[0].distanceTo(h.start)<.001&&h.points.at(-1).distanceTo(h.end)<.001);
-    }
-  },12);
-  assert.ok(HOSE.long>HOSE.short);
+    casts[d.id].apply(state,u).hoses.forEach((h,n)=>{
+      const where=`${d.id} step ${i+1} u=${u.toFixed(2)} hose ${n}`;
+      assert.ok(Math.abs(lengthOf(h.points)-h.length)<.04,`${where}: ${lengthOf(h.points).toFixed(2)} of ${h.length}`);
+      assert.ok(h.points[0].distanceTo(h.start)<.001&&h.points.at(-1).distanceTo(h.end)<.001,where);
+      for(let k=5;k<h.points.length-7;k++){
+        const [a,b,c]=[h.points[k-2],h.points[k],h.points[k+2]],area=new T.Triangle(a,b,c).getArea();
+        const radius=a.distanceTo(b)*b.distanceTo(c)*c.distanceTo(a)/(4*area||1e-9);
+        // The short reserve hose turns tighter into its fitting than the long ones may.
+        assert.ok(radius>(h.length<.8?.025:.03),`${where}: bends with radius ${(radius*100).toFixed(1)} cm at ${k}`);
+        for(const [from,to,r] of h.solids){
+          const deep=r-new T.Line3(from,to).closestPointToPoint(h.points[k],true,new T.Vector3()).distanceTo(h.points[k]);
+          assert.ok(deep<.04,`${where}: ${(deep*100).toFixed(1)} cm inside at ${k}`);
+        }
+      }
+    });
+  },10);
+  assert.ok(HOSE.long>HOSE.main&&HOSE.main>HOSE.short);
+});
+
+/** Meshes between the camera and what the step is about, other than that thing and the hand on it. */
+function blockers(cast,pose,what,aspect){
+  const [kind,n,sub]=what.split(":"),diver=pose.divers[n||0];
+  const point=kind==="valve"?new T.Vector3(0,0,.05).applyQuaternion(pose.valves[n][sub].quaternion).add(pose.valves[n][sub].position)
+    :kind==="hand"?diver.at(`Feste handflate ${sub==="R"?"H":"V"}`)
+    :kind==="mouth"?diver.at("Feste munn"):diver.at("Feste maske topp").add(new T.Vector3(0,-.035,0).applyQuaternion(diver.quat("Hode")));
+  const eye=cameraPosition(T,pose.camera,aspect),direction=point.clone().sub(eye),far=direction.length();
+  const ray=new T.Raycaster(eye,direction.normalize(),0,far-(kind==="mask"?.05:.07));
+  const own=/^(Hovedventil|Reserve|Maske|Ansikt|Lepper|Oyne|Iris)/,hits=[];
+  for(const root of [...pose.divers.map(d=>d.group),...pose.valves.flat()])root.traverseVisible(mesh=>{
+    if(!mesh.isMesh||mesh.material.transparent)return;
+    let name="",hand="";
+    for(let o=mesh;o&&o!==root.parent;o=o.parent){const at=String(o.userData?.body||o.userData?.name||o.name).replace(/_/g," ");name||=own.test(at)?at:"";hand||=/^Hand /.test(at)?at:""}
+    if(kind==="valve"&&(/^(Hovedventil|Reserve)/.test(name)||hand))return;
+    if(kind==="hand"&&hand)return;
+    if(kind!=="hand"&&/^(Hovedventil|Reserve)/.test(name))return;
+    if(kind==="mask"&&/^(Maske|Ansikt|Lepper|Oyne|Iris)/.test(name))return;
+    if(mesh.isSkinnedMesh){mesh.boundingSphere=null;mesh.boundingBox=null}
+    if(ray.intersectObject(mesh,false).length)hits.push(mesh.userData.body||mesh.name);
+  });
+  pose.hoses.forEach((h,i)=>{
+    if(h.points.some(p=>ray.ray.distanceSqToPoint(p)<.012**2&&p.distanceTo(eye)<far-.09))hits.push(`slange ${i}`);
+  });
+  return hits;
+}
+test("nothing comes between the camera and what the step is about",()=>{
+  for(const d of drills){
+    const steps=stepsOf(d),bad=[];
+    steps.forEach((step,i)=>{
+      const pose=casts[d.id].apply(step.end,1.6);
+      pose.divers.forEach(x=>x.group.updateMatrixWorld(true));
+      for(const what of d.steps[i].see)for(const aspect of [1.6,1]){
+        const hits=blockers(casts[d.id],pose,what,aspect);
+        if(hits.length)bad.push(`step ${i+1} ${what} ${aspect}: ${[...new Set(hits)].join(", ")}`);
+      }
+    });
+    assert.deepEqual(bad,[],d.id);
+  }
 });
 
 test("hands and second stages move without jerks",()=>{

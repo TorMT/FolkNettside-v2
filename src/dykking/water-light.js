@@ -21,10 +21,10 @@ float dyCaustic(vec2 p){
 }`;
 
 /** unit: scene units per metre. light: how strong the net of light is, 0 turns it off. */
-export function underWater(material,{unit=1,light=.55}={}){
+export function underWater(material,{unit=1,light=.55,cloth:woven=true}={}){
   if(material.userData.dyWater)return material;
   material.userData.dyWater=true;
-  const cloth=material.metalness<.2&&material.roughness>.68&&!material.transparent;
+  const cloth=woven&&material.metalness<.2&&material.roughness>.68&&!material.transparent;
   const uniforms={dyTime:time,dyUnit:{value:unit},dyCloth:{value:cloth?1:0},dyLight:{value:material.transparent?0:light}};
   material.onBeforeCompile=shader=>{
     Object.assign(shader.uniforms,uniforms);

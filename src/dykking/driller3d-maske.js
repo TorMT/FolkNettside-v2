@@ -4,13 +4,14 @@ import {diver,hand,look,cam,SUITS} from "./driller3d-felles.js";
 
 export const maske3d={
   id:"maske",crew:[SUITS[0]],
-  base:{...diver("a",{yaw:0,pitch:30}),cam:cam("face",18,13,.74),slice:0,ok:0,vent:0,water:0,purge:0,blow:0},
+  base:{...diver("a",{yaw:0,pitch:30}),cam:cam("face",-28,12,.62),slice:0,ok:0,vent:0,water:0,purge:0,blow:0},
+  // The left hand holds the mask, and the camera stands to the right, so the arm never comes in front.
   steps:[
-    {keys:[{water:.55}],move:2.2},
-    {keys:[{aR:hand("maskTop"),cam:cam("face",36,12,.8)}],move:1.6},
-    {keys:[{aLook:look("up"),cam:cam("face",56,-4,.78)}],move:1.8},
-    {keys:[{blow:1},{water:.22},{water:0}],move:1.6,hold:2},
-    {keys:[{blow:0,aLook:look("ahead"),cam:cam("face",24,12,.75)},{aR:hand("rest"),cam:cam("face",32,10,1.5)}],move:1.3},
+    {see:["mask"],keys:[{water:.55}],move:2.2},
+    {see:["mask"],keys:[{aL:hand("maskTop"),cam:cam("face",-34,8,.8)}],move:1.6},
+    {see:["mask"],keys:[{aLook:look("up"),cam:cam("face",-56,-6,.72)}],move:1.8},
+    {see:["mask"],keys:[{blow:1,cam:cam("face",-44,-4,.62)},{water:.22},{water:0}],move:1.7,hold:2},
+    {see:["mask"],keys:[{blow:0,aLook:look("ahead"),cam:cam("face",-28,12,.66)},{aL:hand("rest"),cam:cam("face",-34,10,1.5)}],move:1.3},
   ],
   hud:s=>s.water>.01?`Vann i maska: ${s.water>.4?"halvfull":"på vei ut"}`:"Maska er tom",
 };

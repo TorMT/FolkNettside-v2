@@ -10,9 +10,9 @@ import {ventil3d} from "./driller3d-ventil.js";
 import {maske3d,maskSpace,waterUnder} from "./driller3d-maske.js";
 
 export const DRILLS_3D={gassdeling:gass3d,maske:maske3d,ventil:ventil3d};
-/** Lengths of the two hoses in metres. They never change; what is not needed hangs in a bend. */
-export const HOSE={long:1.9,short:.9};
-
+/** Hose lengths in metres: the giver's long one, an ordinary primary and the reserve. They never change. */
+export const HOSE={long:1.5,main:1.05,short:.66};
+const SEGMENTS=44,HOSE_RADIUS=.011;
 /** The steps of a drawn variant with the 3D movements in place of the drawn ones. */
 export function compile3d(drill,steps){
   if(steps.length!==drill.steps.length)throw new Error(`${drill.id}: ${steps.length} steg i tegningen, ${drill.steps.length} i 3D`);
@@ -24,25 +24,95 @@ const SIDES={R:["H",-1],L:["V",1]};
 const SHAPE={rest:"apen",main:"grep",give:"grep",their:"grep",back:"grep",throat:"flat",clasp:"grep",ok:"ok",infl:"grep",maskTop:"flat",low:"apen"};
 const GRIPS=["main","give","their","back"];
 
-/** A smooth line through the route with exactly the wanted length (or straight and longer if it cannot reach). */
-export function hosePath(T,route,length,sag,samples=44){
-  const build=amount=>{
-    const points=route.map((p,i)=>{
-      const t=i/(route.length-1),free=i>1&&i<route.length-2?Math.sin(Math.PI*t):i===0||i===route.length-1?0:Math.sin(Math.PI*t)*.3;
-      return p.clone().addScaledVector(sag,amount*free);
-    });
-    return new T.CatmullRomCurve3(points,false,"centripetal").getPoints(samples);
-  };
+/** A smooth line through the route, bent out along `sag` until it has the wanted length. */
+function guess(T,route,length,sag){
+  const build=amount=>new T.CatmullRomCurve3(route.map((p,i)=>
+    p.clone().addScaledVector(sag,i>1&&i<route.length-2?amount*Math.sin(Math.PI*i/(route.length-1)):0)),false,"centripetal").getPoints(SEGMENTS);
   const measure=list=>list.reduce((sum,p,i)=>i?sum+p.distanceTo(list[i-1]):0,0);
   let low=0,high=length,best=build(0);
   if(measure(best)>=length)return best;
-  for(let i=0;i<18;i++){
+  for(let i=0;i<16;i++){
     const mid=(low+high)/2,list=build(mid),long=measure(list);
     if(long>length)high=mid;else low=mid;
     best=list;
     if(Math.abs(long-length)<.004)break;
   }
   return best;
+}
+/**
+ * The hose itself: the guess relaxed until it keeps its length, bends softly and lies outside the bodies.
+ * A fixed number of passes, so the same pose always gives the same hose. `solids` are [from,to,radius].
+ */
+export function hosePath(T,route,length,sag,solids=[]){
+  const points=guess(T,route,length,sag),n=points.length-1,rest=length/n,PIN=2;
+  // The hose leaves its fittings straight, in steps of the same length as the rest of it.
+  for(const [end,step,toward] of [[0,1,route[1]],[n,-1,route.at(-2)]]){
+    const out=toward.clone().sub(points[end]).normalize();
+    for(let k=1;k<=PIN;k++)points[end+step*k].copy(points[end]).addScaledVector(out,rest*k);
+  }
+  // Plain numbers from here: this runs for every hose in every frame.
+  const P=new Float64Array(points.length*3),Q=new Float64Array(points.length*3);
+  points.forEach((p,i)=>p.toArray(P,i*3));
+  const lo=PIN+1,hi=n-PIN-1;
+  const walls=solids.map(([a,b,r])=>[a.x,a.y,a.z,b.x-a.x,b.y-a.y,b.z-a.z,r+HOSE_RADIUS,1/(a.distanceToSquared(b)||1)]);
+  const clear=()=>{
+    for(let i=5;i<n-4;i++){
+      const k=i*3;
+      for(const [ax,ay,az,bx,by,bz,want,inverse] of walls){
+        const px=P[k]-ax,py=P[k+1]-ay,pz=P[k+2]-az,t=Math.max(0,Math.min(1,(px*bx+py*by+pz*bz)*inverse));
+        const dx=px-bx*t,dy=py-by*t,dz=pz-bz*t,square=dx*dx+dy*dy+dz*dz;
+        if(square<want*want&&square>1e-10){
+          const out=want/Math.sqrt(square)-1;
+          P[k]+=dx*out;P[k+1]+=dy*out;P[k+2]+=dz*out;
+        }
+      }
+    }
+  };
+  const link=i=>{
+    const a=i*3,b=a+3,wa=i>=lo&&i<=hi?1:0,wb=i+1>=lo&&i+1<=hi?1:0;
+    if(!(wa+wb))return;
+    const dx=P[b]-P[a],dy=P[b+1]-P[a+1],dz=P[b+2]-P[a+2],far=Math.sqrt(dx*dx+dy*dy+dz*dz)||1e-6,k=(far-rest)/far/(wa+wb);
+    P[a]+=dx*k*wa;P[a+1]+=dy*k*wa;P[a+2]+=dz*k*wa;P[b]-=dx*k*wb;P[b+1]-=dy*k*wb;P[b+2]-=dz*k*wb;
+  };
+  const stretch=()=>{for(let i=0;i<n;i++)link(i);for(let i=n-1;i>=0;i--)link(i)};
+  // Stiffness: each point moves toward the middle of those two steps away.
+  const soften=(amount,reach)=>{
+    Q.set(P);
+    for(let i=lo;i<=hi;i++){
+      const r=Math.min(reach,i,n-i);
+      for(let c=0;c<3;c++)P[i*3+c]+=((Q[(i-r)*3+c]+Q[(i+r)*3+c])/2-Q[i*3+c])*amount;
+    }
+  };
+  const slack=[sag.x*.0026,sag.y*.0026,sag.z*.0026];
+  for(let pass=0;pass<40;pass++){
+    soften(.3,2);
+    // What is slack hangs.
+    for(let i=lo;i<=hi;i++)for(let c=0;c<3;c++)P[i*3+c]+=slack[c];
+    stretch();stretch();
+    if(pass%2)clear();
+  }
+  for(let pass=0;pass<90;pass++){
+    if(pass%2===0)soften(.35,pass<60?4:2);
+    stretch();
+    if(pass<80&&pass%5===0)clear();
+  }
+  points.forEach((p,i)=>p.fromArray(P,i*3));
+  return points;
+}
+/** What a hose may not pass through: head, neck, trunk, tank and arms of one diver. */
+function solidsOf(d){
+  const at=(bone,x,y,z)=>d.from(bone,x,y,z),list=[
+    [at("Hode",0,.07,.75),at("Hode",0,.07,.77),.11],[at("Hals",0,.015,.56),at("Hode",0,.05,.69),.065],
+    [at("Bryst",.065,0,.02),at("Bryst",.065,0,.46),.11],[at("Bryst",-.065,0,.02),at("Bryst",-.065,0,.46),.11],
+    [at("Bryst",0,.28,.02),at("Bryst",0,.28,.58),.095]];
+  for(const s of ["V","H"])list.push([d.at(`Overarm${s}`),d.at(`Underarm${s}`),.062],[d.at(`Underarm${s}`),d.at(`Hand${s}`),.05]);
+  return list;
+}
+
+/** Where the camera stands for a pose, in a picture of this shape. A narrow one stands further off. */
+export function cameraPosition(T,{target,az,el,distance},aspect=1.6,turn={az:0,el:0}){
+  const far=distance*Math.max(1,Math.pow(1.45/aspect,.62)),a=az+turn.az,e=Math.max(-.9,Math.min(1.35,el+turn.el));
+  return new T.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)).multiplyScalar(far).add(target);
 }
 
 /** Everyone in one drill. `apply` poses them for a state and says where everything is. */
@@ -68,7 +138,7 @@ export async function createCast(T,drill,{data}={}){
 
   function apply(state,clock=0){
     const s=state,bodies=letters.map((p,i)=>({position:s[`${p}Pos`],yaw:s[`${p}Yaw`],pitch:s[`${p}Pitch`],
-      clock,breath:breath(clock+i*2.2),phase:i*2.3,twist:24*(s[`${p}R`].give||0)+9*(s[`${p}R`].clasp||0)}));
+      clock,breath:breath(clock+i*2.2),phase:i*2.3,twist:24*(s[`${p}R`].give||0)+9*(s[`${p}Main`].other||0)+9*(s[`${p}R`].clasp||0)}));
     divers.forEach((d,i)=>d.body(bodies[i]));
     // Where each diver looks, then the body once more with the head turned there.
     const eyes=divers.map((d,i)=>{
@@ -85,7 +155,7 @@ export async function createCast(T,drill,{data}={}){
       const mouth={p:d.at("Feste munn"),q:d.quat("Hode")},chest=d.quat("Bryst");
       return {mouth,chest,
         out:{p:V(-.015,-.035,.15).applyQuaternion(mouth.q).add(mouth.p),q:mouth.q},
-        hang:{p:d.from("Bryst",-.2,-.19,.55),q:chest.clone().multiply(turnX(-62))},
+        hang:{p:d.from("Bryst",-.22,-.34,.76),q:chest.clone().multiply(turnX(-62))},
         reserve:{p:d.at("Feste reserve"),q:chest},
         away:{p:d.from("Bryst",-.19,-.11,1.01),q:mouth.q.clone().multiply(turnX(-68))}};
     });
@@ -141,8 +211,9 @@ export async function createCast(T,drill,{data}={}){
               forward.clone().add(V(0,-.1,0)),own.clone().negate(),V(x,-.35,0).applyQuaternion(d.q));
           }else if(name==="ok")places[name]=make(chest(x*.21,.03,.93),dir(0,1,.25),dir(0,0,1),V(x,-.8,0).applyQuaternion(d.q));
           else if(name==="infl")places[name]=make(chest(x*.13,-.2,.54),dir(-x*.2,.3,1),dir(-x,0,0));
-          else if(name==="maskTop")places[name]=make(d.at("Feste maske topp").add(V(x*.012,.012,.008).applyQuaternion(headQ)),
-            V(-x*.55,.8,-.1).applyQuaternion(headQ),V(-x*.5,0,-1).applyQuaternion(headQ),V(x,-.7,.1).applyQuaternion(d.q));
+          // Fingertips flat on the upper edge of the frame, the elbow out and down.
+          else if(name==="maskTop")places[name]=make(d.at("Feste maske topp").add(V(x*.062,.012,.004).applyQuaternion(headQ)),
+            V(-x,.12,.05).applyQuaternion(headQ),V(0,-.35,-1).applyQuaternion(headQ),V(x,-.8,-.15).applyQuaternion(d.q));
           else places[name]=make(chest(x*.17,-.33,.68),dir(-x*.3,-.2,.9),dir(-x,0,0));
         }
         const target=blendPoint(w,places,"p"),best=Object.keys(w).reduce((a,b)=>w[b]>w[a]?b:a);
@@ -153,28 +224,21 @@ export async function createCast(T,drill,{data}={}){
       }
     });
 
-    const hoses=[];
+    const hoses=[],solids=divers.flatMap(solidsOf);
     divers.forEach((d,i)=>{
       const chestQ=spots[i].chest,dir=(a,b,c)=>V(a,b,c).applyQuaternion(chestQ),chest=(x,y,z)=>d.from("Bryst",x,y,z);
       valves[i].forEach((valve,k)=>{
         const start=d.at(k?"Feste slange V":"Feste slange H");
         const end=V(-.058,-.002,.04).applyQuaternion(valve.quaternion).add(valve.position);
-        const inlet=end.clone().add(V(-.07,0,-.01).applyQuaternion(valve.quaternion));
-        const first=start.clone().add(dir(k?.02:-.06,.02,0));
-        let middle;
-        if(k)middle=[chest(.02,.13,.58),chest(-.12,.06,.62),chest(-.135,-.03,.68)];
-        else{
-          // Stowed: down the right side, across the chest, up on the left, behind the neck and in from the right.
-          middle=[chest(-.2,.11,.48),chest(-.2,-.08,.36),chest(-.04,-.17,.42),chest(.14,-.11,.53),chest(.13,.04,.63),chest(-.02,.17,.62),chest(-.18,.06,.73)];
-          // Handing over pulls it out into one long bend on the right side.
-          const free=1-(s[`${letters[i]}Main`].mouth||0);
-          if(free>0)middle=middle.map((p,n)=>{
-            const t=(n+1)/(middle.length+1);
-            return p.lerp(first.clone().lerp(inlet,t).add(dir(-.24*Math.sin(Math.PI*t),-.05*Math.sin(Math.PI*t),0)),free);
-          });
-        }
-        const points=hosePath(T,[start,first,...middle,inlet,end],k?HOSE.short:HOSE.long,dir(-.35,-1,0).normalize());
-        hoses.push({points,start,end,length:k?HOSE.short:HOSE.long});
+        const inlet=end.clone().add(V(-.055,0,0).applyQuaternion(valve.quaternion));
+        const length=k?HOSE.short:drill.long===i?HOSE.long:HOSE.main;
+        const first=start.clone().add(dir(k?.035:-.055,.005,-.01));
+        // The reserve comes over the right shoulder; the primary runs under the right arm, a long one with a turn by the waist.
+        const middle=k?[chest(-.1,.1,.61),chest(-.18,-.02,.62)]
+          :length>1.2?[chest(-.2,.11,.45),chest(-.23,0,.22),chest(-.24,-.17,.28),chest(-.22,-.19,.5)]
+          :[chest(-.19,.11,.5),chest(-.23,-.07,.4),chest(-.2,-.16,.6)];
+        const points=hosePath(T,[start,first,...middle,inlet,end],length,(k?dir(-1,-.15,.2):dir(-.45,-1,0)).normalize(),solids);
+        hoses.push({points,start,end,length,solids});
       });
     });
 
@@ -191,7 +255,9 @@ export async function createCast(T,drill,{data}={}){
       if(s.vent>.5&&s[`${letters[i]}L`].infl>.9)emit.push({id:`vest${i}`,p:palms[i].L.clone().add(V(0,.07,0)),rate:14,size:.012,spread:.02});
     });
 
-    const places={mid:{p:spots[0].mouth.p.clone().add((spots[1]||spots[0]).mouth.p).multiplyScalar(.5).add(V(0,-.12,0))},
+    const body=valve=>V(0,0,.045).applyQuaternion(valve.quaternion).add(valve.position);
+    const places={aMain:{p:body(valves[0][0])},aBack:{p:body(valves[0][1])},
+      mid:{p:spots[0].mouth.p.clone().add((spots[1]||spots[0]).mouth.p).multiplyScalar(.5).add(V(0,-.12,0))},
       aMouth:{p:spots[0].mouth.p},bMouth:{p:(spots[1]||spots[0]).mouth.p},aR:{p:palms[0].R},bR:{p:(palms[1]||palms[0]).R},
       bThroat:{p:(divers[1]||divers[0]).from("Bryst",0,-.05,.73)},face:{p:divers[0].at("Feste nese").add(V(0,.022,-.02).applyQuaternion(spots[0].mouth.q))},
       chest:{p:divers[0].from("Bryst",0,-.1,.78)},bChest:{p:(divers[1]||divers[0]).from("Bryst",0,-.1,.78)}};
@@ -232,29 +298,53 @@ function createTube(T,material,radius,samples=44,sides=9){
   }};
 }
 
+/** The water and the air inside the mask, and the water that is driven out under the lower edge. */
 function createMaskWater(T,diver){
-  const parts=maskSpace(),group=new T.Group(),rest=diver.rest.Hode;
-  const body=new T.MeshBasicMaterial({color:"#1f9be0",transparent:true,opacity:.6,depthWrite:false,side:T.DoubleSide});
-  const top=new T.MeshBasicMaterial({color:"#bdf0ff",transparent:true,opacity:.85,depthWrite:false,side:T.DoubleSide});
-  const edge=new T.LineBasicMaterial({color:"#ffffff",transparent:true,opacity:.95});
-  const meshes=[new T.Mesh(new T.BufferGeometry(),body),new T.Mesh(new T.BufferGeometry(),top),new T.LineSegments(new T.BufferGeometry(),edge)];
-  meshes.forEach((m,i)=>{m.frustumCulled=false;m.renderOrder=1+i*.1;group.add(m)});
+  const parts=maskSpace(),group=new T.Group(),rest=diver.rest.Hode,V=()=>new T.Vector3();
+  const skin=(color,opacity)=>new T.MeshBasicMaterial({color,transparent:true,opacity,depthWrite:false,side:T.DoubleSide});
+  // Water, its surface, the bright line where it meets the mask, and the air above it.
+  const meshes=[skin("#35c4ff",.56),skin("#bff2ff",.72),skin("#ffffff",1),skin("#ffffff",.13)].map((material,i)=>{
+    const mesh=new T.Mesh(new T.BufferGeometry(),material);mesh.frustumCulled=false;mesh.renderOrder=[1.1,1.2,1.3,1][i];group.add(mesh);return mesh;
+  });
+  const drops=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),skin("#7fdcff",.9),70),dummy=new T.Object3D();
+  drops.frustumCulled=false;drops.renderOrder=4;drops.count=0;group.add(drops);
   const fill=(mesh,list)=>{mesh.geometry.dispose();mesh.geometry=new T.BufferGeometry().setFromPoints(list.map(p=>new T.Vector3(...p)))};
   const fan=polygons=>polygons.flatMap(f=>f.slice(2).flatMap((p,i)=>[f[0],f[i+1],p]));
+  const flip=list=>list.map(part=>part.map(face=>face.map(([x,y,z])=>[x,-y,z])));
   return {group,
-    update(fraction,clock){
-      group.visible=fraction>.004;
-      if(!group.visible)return;
-      const bone=diver.bones.Hode,v=new T.Vector3();
-      const world=parts.map(part=>part.map(face=>face.map(([x,y,z])=>v.set(x-rest.x,y-rest.y,z-rest.z).applyMatrix4(bone.matrixWorld).toArray())));
+    update(fraction,clock,blow){
+      group.visible=fraction>.004||blow>.05;
+      const bone=diver.bones.Hode,v=V(),at=(x,y,z)=>v.set(x-rest.x,y-rest.y,z-rest.z).applyMatrix4(bone.matrixWorld);
+      const world=parts.map(part=>part.map(face=>face.map(p=>at(...p).toArray())));
       const ys=world.flat(2).map(p=>p[1]),low=Math.min(...ys),high=Math.max(...ys);
-      // Half full reaches half way up the glass, with a small tremble.
-      const level=low+(high-low)*fraction+Math.sin(clock*3.1)*.0006;
-      const {faces,tops}=waterUnder(world,level);
+      // Half full reaches half way up the glass, with a small tremble that grows while air is blown in.
+      const level=low+(high-low)*fraction+Math.sin(clock*(3+blow*9))*(.0005+blow*.0006);
+      const wet=fraction>.004,{faces,tops}=wet?waterUnder(world,level):{faces:[],tops:[]};
       fill(meshes[0],fan(faces));fill(meshes[1],fan(tops));
-      fill(meshes[2],tops.flatMap(f=>f.flatMap((p,i)=>[p,f[(i+1)%f.length]])));
+      fill(meshes[2],tops.flatMap(f=>f.flatMap((a,i)=>{
+        const b=f[(i+1)%f.length],up=p=>[p[0],p[1]+.0022,p[2]];
+        return [a,b,up(b),a,up(b),up(a)];
+      })));
+      const dry=waterUnder(flip(world),-level);
+      fill(meshes[3],blow>.05?fan(flip([dry.faces]).flat()):[]);
+      // A stream of water out under the lower edge.
+      const out=wet&&blow>.6;
+      drops.count=out?70:0;
+      if(out){
+        const lip=at(0,.064,.85).clone(),ahead=V().set(0,0,1).applyQuaternion(diver.quat("Hode"));
+        for(let i=0;i<70;i++){
+          const u=(clock*2.1+i/70)%1,side=Math.sin(i*12.9)*.022*(1+u);
+          dummy.position.copy(lip).addScaledVector(ahead,.012+u*.035+Math.sin(i*7.1)*.004);
+          dummy.position.y-=.004+u*u*.085+u*.012;
+          dummy.position.addScaledVector(V().set(1,0,0).applyQuaternion(diver.quat("Hode")),side);
+          dummy.scale.setScalar(.0036*(1-u*.55)*(.6+Math.abs(Math.sin(i*3.3))*.6));
+          dummy.updateMatrix();drops.setMatrixAt(i,dummy.matrix);
+        }
+        drops.instanceMatrix.needsUpdate=true;
+      }
+      return high;
     },
-    dispose(){meshes.forEach(m=>{m.geometry.dispose();m.material.dispose()})},
+    dispose(){meshes.forEach(m=>{m.geometry.dispose();m.material.dispose()});drops.geometry.dispose();drops.material.dispose();drops.dispose()},
   };
 }
 
@@ -279,11 +369,14 @@ export async function createView(canvas,id,{lost=()=>{},data}={}){
     for(const root of [d.group,...d.valves])root.traverse(o=>{
       if(!o.isMesh)return;
       // The drawing colours of the masks and the glass, so the face shows through.
-      if(o.material.transparent){o.material.opacity=Math.min(o.material.opacity,id==="maske"?.13:.3);o.material.depthWrite=false;o.renderOrder=2}
-      sea.patch(o.material,.42);
+      if(o.material.transparent){o.material.opacity=Math.min(o.material.opacity,id==="maske"?.04:.22);o.material.depthWrite=false;o.renderOrder=2}
+      // Skin, lips and eyes are not woven.
+      let part=o;
+      while(part&&!/^Ansikt/.test(part.userData?.body||part.name))part=part.parent;
+      sea.patch(o.material,.42,!part);
     });
     for(let k=0;k<2;k++){
-      const tube=createTube(T,hoseMaterial,k?.0085:.0098);tubes.push(tube);scene.add(tube.mesh);
+      const tube=createTube(T,hoseMaterial,k?.0085:.0098,SEGMENTS);tubes.push(tube);scene.add(tube.mesh);
     }
   });
   const bubbles=createBubbleModel(),bubbleMesh=createBubbleMesh(T);scene.add(bubbleMesh.mesh);
@@ -337,30 +430,23 @@ export async function createView(canvas,id,{lost=()=>{},data}={}){
   let pose=null;
   function paint(state,clock){
     if(disposed||!resize())return null;
-    const {target,az,el,distance}=pose.camera;
-    // A square picture keeps the same width in view as far as it can.
-    const far=distance*Math.max(1,Math.pow(1.45/camera.aspect,.62));
-    const a=az+drag.az,e=Math.max(-.9,Math.min(1.35,el+drag.el));
-    camera.position.set(target.x+Math.sin(a)*Math.cos(e)*far,target.y+Math.sin(e)*far,target.z+Math.cos(a)*Math.cos(e)*far);
-    camera.lookAt(target);camera.updateMatrixWorld();
+    camera.position.copy(cameraPosition(T,pose.camera,camera.aspect,drag));
+    camera.lookAt(pose.camera.target);camera.updateMatrixWorld();
     sea.update(clock,camera);moveWaterLight(clock);
     bubbleMesh.draw(bubbles.list);airMesh?.draw(air.list);
     renderer.render(scene,camera);
     return pose;
   }
-  // Air from the nose rises inside the mask, and water is pushed out under the lower edge.
-  function maskAir(state,delta){
-    if(!airMesh)return;
-    const d=cast.divers[0],head=pose.spots[0].mouth.q,at=(x,y,z)=>d.at("Feste nese").add(new T.Vector3(x,y,z).applyQuaternion(head));
-    const on=state.blow>.6;
-    air.step(delta,on?[{id:"nose",p:at(0,.006,-.012),rate:30,size:.0028,spread:.012,life:.34}]:[]);
-    for(const b of air.list)b.y-=delta*.03;
-    if(on&&state.water>.005)bubbles.step(delta,[{id:"drain",p:at(0,-.004,-.03),rate:55,size:.0046,spread:.025,life:1.6}]);
+  // Air from the nose rises inside the mask and collects at the top.
+  function maskAir(state,clock,delta){
+    const top=water.update(state.water,clock,state.blow||0),d=cast.divers[0],head=pose.spots[0].mouth.q;
+    const nose=d.at("Feste nese").add(new T.Vector3(0,.012,-.014).applyQuaternion(head));
+    air.step(delta,state.blow>.6?[{id:"nose",p:nose,rate:46,size:.0032,spread:.014,life:.7}]:[]);
+    for(const b of air.list)b.y=Math.min(b.y,top-.006-b.r);
   }
   const advance=(state,clock,delta)=>{
     bubbles.step(delta,pose.emit);
-    maskAir(state,delta);
-    water?.update(state.water,clock);
+    if(water)maskAir(state,clock,delta);
   };
   function set(state,clock){
     pose=cast.apply(state,clock);

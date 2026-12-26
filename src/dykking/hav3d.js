@@ -20,10 +20,10 @@ export function createSea(T,{seed=7}={}){
   const fog={value:.085};
 
   /** Cloth, light and water haze for one standard material. */
-  function patch(material,light=.55){
+  function patch(material,light=.55,cloth=true){
     if(material.userData.dySea)return material;
     material.userData.dySea=true;
-    underWater(material,{unit:1,light});
+    underWater(material,{unit:1,light,cloth});
     const before=material.onBeforeCompile;
     material.onBeforeCompile=shader=>{
       before(shader);
