@@ -1,5 +1,5 @@
-import {escapeHTML} from "./utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {renderPythonLines,pythonHighlightedLines,changeIndent,insertPythonNewline} from "./python-syntax.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {escapeHTML} from "./utils.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {renderPythonLines,pythonHighlightedLines,changeIndent,insertPythonNewline} from "./python-syntax.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 export function mountPythonCodeCell(container,{
   source="",title="Python",onRun=async()=>{},onStop=()=>{},output="",maxEditorHeight=520
@@ -98,7 +98,15 @@ export function mountPythonCodeCell(container,{
   function setRunning(running){
     runButton.disabled=running;
     stopButton.disabled=false;
-    status.textContent=running?"Kjører …":"Klar";
+    // Ending a run keeps "Ferdig", "Feil" or the stop message that is already shown.
+    if(running){
+      // The previous run's output must not look like this run's.
+      status.textContent="Kjører …";
+      $(".python-output-text").textContent="";
+      $(".python-output-text").classList.remove("has-error");
+      $(".python-output-figures").replaceChildren();
+    }
+    else if(status.textContent.endsWith("…"))status.textContent="Klar";
   }
   function pushOutput(output){
     if(disposed||output?.type!=="image")return;

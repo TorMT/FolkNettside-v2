@@ -1,15 +1,15 @@
-import {createHydroInclude} from "../hydro/hydro-selection.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {attitudeMatrix} from "./transforms.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {getThreeRuntime} from "./three-runtime.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {modelWaterlineContours} from "./waterline-preview.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {normaliseWaveCase,waveElevation} from "./wave-core.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {waveModelPose} from "./wave-model-motion.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {interpolateMotionRAO,motionFromRAO} from "./motion-rao.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {stressAtHullPoint,stressRGB,stressLegend} from "../structure/hull-contours.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {createThrusterFlowRings} from "./thruster-flow-rings.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {explodeOffsets} from "./explode-layout.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {connectCADKeyboard} from "./cad-navigation.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {fitDistanceForBox} from "./cad-camera-fit.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {createHydroInclude} from "../hydro/hydro-selection.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {attitudeMatrix} from "./transforms.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {getThreeRuntime} from "./three-runtime.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {modelWaterlineContours} from "./waterline-preview.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {normaliseWaveCase,waveElevation} from "./wave-core.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {waveModelPose} from "./wave-model-motion.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {interpolateMotionRAO,motionFromRAO} from "./motion-rao.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {stressAtHullPoint,stressRGB,stressLegend} from "../structure/hull-contours.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {createThrusterFlowRings} from "./thruster-flow-rings.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {explodeOffsets} from "./explode-layout.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {connectCADKeyboard} from "./cad-navigation.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {fitDistanceForBox} from "./cad-camera-fit.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 export async function mountModelScene(container,documentModel,options={}){
   const {showSidebar=true,onSelect=null,onMeasurements=null,selectedComponentId=null}=options;
@@ -132,7 +132,7 @@ export async function mountModelScene(container,documentModel,options={}){
       clearContours();
       contourGroup.visible=false;waterlineMesh.visible=false;
       waterlineInfo={status:"visual-only",loops:[],segments:0,
-        reason:"Exploded/isolated view is visual only. Reset assembly for original-hull Hydro."};
+        reason:"Snittet vises ikke mens delene er trukket fra hverandre eller skjult."};
     }else{
       contourGroup.visible=!waveMesh.visible;
       waterlineMesh.visible=waterlineState.visible&&!waveMesh.visible;
@@ -432,7 +432,7 @@ export async function mountModelScene(container,documentModel,options={}){
       Math.floor((m.geometry.index?.count||m.geometry.getAttribute("position").count)/3),0);
     if(count>350000){
       waterlineInfo={status:"too-large",loops:[],segments:0,triangles:count,
-        reason:"Mesh too large for interactive contour overlay; use Hydro Worker for calculations"};
+        reason:"Modellen har for mange trekanter til å tegne snittet."};
       return waterlineInfo;
     }
     try{
@@ -584,7 +584,7 @@ export async function mountModelScene(container,documentModel,options={}){
       waterlineMesh.visible=false;contourGroup.visible=false;
       draw();
       return {status:"exploded",loops:[],segments:0,
-        reason:"Reset assembly explode/isolation before viewing waterline contours."};
+        reason:"Samle delene og vis alle igjen for å se snittet i vannlinjen."};
     }
     const info=refreshWaterlineContours();
     if(waveMesh.visible)contourGroup.visible=false;

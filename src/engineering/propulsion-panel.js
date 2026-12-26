@@ -1,4 +1,4 @@
-import {actuatorDisk,actuatorDiskCurve} from "../propulsion/actuator-disk.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {actuatorDisk,actuatorDiskCurve} from "../propulsion/actuator-disk.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 let fixturePromise;
 function esc(value){
@@ -62,7 +62,7 @@ export function propulsionPanelHTML(fixture,{thrustKn,inflowSpeed,diameter,syste
       <div><span class="muted">Skiveareal</span><strong>${result.area.toFixed(3)} m²</strong></div>
       <div><span class="muted">Skivebelastning</span><strong>${(result.diskLoading/1000).toFixed(3)} kN/m²</strong></div>
       <div><span class="muted">Fart i skiven</span><strong>${result.diskVelocity.toFixed(3)} m/s</strong></div>
-      <div><span class="muted">Ideell virkningsgrad</span><strong>${result.idealEfficiency==null?"n/a":(result.idealEfficiency*100).toFixed(1)+"%"}</strong></div>
+      <div><span class="muted">Ideell virkningsgrad</span><strong>${result.idealEfficiency==null?"—":(result.idealEfficiency*100).toFixed(1)+"%"}</strong></div>
     </div>
     ${system?`<div class="thruster-system-results">
       <h3>Alle thrusterne samlet</h3>

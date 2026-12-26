@@ -1,6 +1,6 @@
-import {getJSZip} from "../../vendor/jszip.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {toArrayBuffer} from "../binary-input.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {isArchiveJunk} from "./archive-paths.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {getJSZip} from "../../vendor/jszip.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {toArrayBuffer} from "../binary-input.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {isArchiveJunk} from "./archive-paths.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 /** Native Fusion archives are packages, not triangulated CAD meshes.
  * This inspector reads ZIP entry names and original embedded preview images.
@@ -123,5 +123,5 @@ export async function inspectFusionPackage(buffer,name="Fusion archive",{JSZip=n
  }
  return {name:readableName(name),format:extension.toUpperCase(),
    entries:summary.entries,neutral:summary.neutral.map(readableName),
-   designsTotal:summary.designs.length,documents,preview:await readPreview(archive,paths)};
+   designsTotal:extension==="f3d"?1:summary.designs.length,documents,preview:await readPreview(archive,paths)};
 }

@@ -1,4 +1,4 @@
-import {escapeHTML} from "../viewers/utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {escapeHTML} from "../viewers/utils.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 /** The main menu. The same entries are used in the header, in the phone menu and on the front page. */
 export const PRIMARY_NAV=[
@@ -16,6 +16,22 @@ export const SECONDARY_NAV=[
   {id:"contact",label:"Kontakt",route:"/contact"},
   {id:"settings",label:"Innstillinger",route:"/settings"}
 ];
+const PAGE_SEARCH={
+  projects:["Ting jeg har laget","prosjekt portefølje"],
+  tools:["Beregninger og filvisere","verktøy kalkulator"],
+  courses:["Fag, øvinger og quiz","studier emner"],
+  dykking:["Kart, utstyr og øving","dykk"],
+  diverse:["Sideprosjekter","annet"],
+  spill:["Siving-Mon","spill game siving mon sivingmon"],
+  about:["Hvem jeg er","om meg tor markus"],
+  cv:["Utdanning og erfaring","cv curriculum vitae jobb"],
+  contact:["E-post og LinkedIn","kontakt epost e-post mail linkedin github"],
+  settings:["Utseende, konto og personvern","innstillinger tema mørk lys farge personvern logg inn"]
+};
+/** The menu entries as search results, so that "cv" or "kontakt" is found as well. */
+export function searchablePages(entries=[...PRIMARY_NAV,...SECONDARY_NAV]){
+  return entries.map(item=>{const [text,keywords]=PAGE_SEARCH[item.id]||[];return {...item,text,keywords:[keywords]}});
+}
 /** Pages that belong under another entry. */
 const PARENT={portfolio:"home",engineering:"tools",cv:"about",contact:"about"};
 
@@ -28,7 +44,7 @@ const icon=name=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" st
 
 function courseUpdateCounter(value){
   const count=Math.max(0,Math.min(999,Math.floor(Number(value)||0)));
-  return count?'<span class="course-update-count" aria-label="'+count+' nye filer">'+count+'</span>':"";
+  return count?'<span class="course-update-count" aria-label="'+count+(count===1?' ny fil':' nye filer')+'">'+count+'</span>':"";
 }
 
 function accountChip(account,folkAccount){

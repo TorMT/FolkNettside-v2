@@ -1,15 +1,15 @@
-import {renderFusionPackage} from "../fusion-package-view.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {extension,previewContentURL} from "../utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {renderFusionPackage} from "../fusion-package-view.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {extension,previewContentURL} from "../utils.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 export async function render(container,resource){
  const source=previewContentURL(resource);
  const kind=extension(resource.localPreview===true?resource.name:(source||resource.name));
- if(kind!=="f3d"&&kind!=="f3z")throw Error("Not a Fusion archive");
- container.textContent="Leser Fusion-arkivet …";
+ if(kind!=="f3d"&&kind!=="f3z")throw Error("Filen er ikke et Fusion-arkiv.");
+ container.innerHTML='<div class="viewer-loading">Leser Fusion-arkivet …</div>';
  const response=await fetch(source);
- if(!response.ok)throw Error("Fusion archive HTTP "+response.status);
+ if(!response.ok)throw Error("Kunne ikke hente Fusion-filen (HTTP "+response.status+").");
  const reported=Number(response.headers.get("content-length"));
- if(reported>55*1024*1024)throw Error("Fusion archive exceeds 55 MiB safe preview limit");
+ if(reported>55*1024*1024)throw Error("Fusion-filen er større enn 55 MiB og kan ikke vises her.");
  const buffer=await response.arrayBuffer();
  return renderFusionPackage(container,buffer,resource.label||resource.name||"model."+kind);
 }

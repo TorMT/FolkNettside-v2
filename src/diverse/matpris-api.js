@@ -17,21 +17,25 @@ export function configuredMatprisEndpoint(config){
 }
 
 
+// Number(null) and Number("") are 0, which is not the same as missing.
 const finite=value=>{
+  if(value===null||value===undefined||value===""||typeof value==="boolean")return null;
   const n=Number(value);
   return Number.isFinite(n)?n:null;
 };
+/** A price of 0 means the shop sent none. */
+const positive=value=>value>0?value:null;
 
 function priceValue(raw){
-  if(raw&&typeof raw==="object")return finite(raw.price??raw.amount??raw.value);
-  return finite(raw);
+  if(raw&&typeof raw==="object")return positive(finite(raw.price??raw.amount??raw.value));
+  return positive(finite(raw));
 }
 
 function storeFrom(raw){
   const nested=raw?.current_price&&typeof raw.current_price==="object"?raw.current_price.store:null;
   const store=raw?.store||nested||{};
   return {
-    name:String(store.name||raw?.store_name||"Ukjent butikk"),
+    name:String(store.name||raw?.store_name||""),
     code:String(store.code||raw?.store_code||""),
     url:String(store.url||"")
   };
@@ -67,7 +71,10 @@ export function unwrapProducts(payload){
   return [];
 }
 
-export function groupProductsByEan(products=[]){
+// Cheapest first, and everything without a price at the end.
+const byPrice=(a,b)=>a===b?0:a===null?1:b===null?-1:a-b;
+
+export function groupProductsByEan(products=[],sort="price_asc"){
   const groups=new Map();
   for(const itemRaw of products){
     const item=itemRaw?.name!==undefined&&itemRaw?.store!==undefined?itemRaw:normalizeProduct(itemRaw);
@@ -76,11 +83,14 @@ export function groupProductsByEan(products=[]){
     groups.get(key).offers.push(item);
   }
   return [...groups.values()].map(group=>{
-    group.offers.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));
+    group.offers.sort((a,b)=>byPrice(a.price,b.price));
     group.cheapest=group.offers.find(item=>item.price!==null)||group.offers[0]||null;
-    group.storeCount=new Set(group.offers.map(item=>item.store.code||item.store.name)).size;
+    group.storeCount=new Set(group.offers.map(item=>item.store.code||item.store.name).filter(Boolean)).size;
+    group.updatedAt=group.offers.reduce((latest,item)=>item.updatedAt>latest?item.updatedAt:latest,"");
     return group;
-  }).sort((a,b)=>(a.cheapest?.price??Infinity)-(b.cheapest?.price??Infinity));
+  }).sort((a,b)=>sort==="name_asc"?a.name.localeCompare(b.name,"nb")
+    :sort==="date_desc"?b.updatedAt.localeCompare(a.updatedAt)
+    :byPrice(a.cheapest?.price??null,b.cheapest?.price??null));
 }
 
 export function matprisProxyUrl(action,params={},endpoint=MATPRIS_ENDPOINT){

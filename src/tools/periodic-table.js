@@ -1,4 +1,4 @@
-import {PROPERTY_DEFINITIONS,categories,enrichElement,filterElements,formattedProperty,propertyValue,stateAtTemperature,uniqueValues} from "./periodic-table-core.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {PROPERTY_DEFINITIONS,categories,enrichElement,filterElements,formattedProperty,propertyValue,stateAtTemperature,uniqueValues} from "./periodic-table-core.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 let fixturePromise;
 export function loadPeriodicFixture(path="./data/periodic-table.json"){
@@ -42,7 +42,7 @@ const PHASE_NAMES={solid:"Fast stoff",liquid:"Væske",gas:"Gass",unknown:"Ukjent
 const CRYSTAL_NAMES={
   bcc:"BCC (romsentrert kubisk)",fcc:"FCC (flatesentrert kubisk)",hcp:"HCP (tettpakket heksagonal)",
   cubic:"Kubisk",hexagonal:"Heksagonal",rhombohedral:"Romboedrisk",orthorhombic:"Ortorombisk",
-  tetragonal:"Tetragonal",molecular:"Molekylær",unknown:"Ukjent"
+  tetragonal:"Tetragonal",monoclinic:"Monoklin",molecular:"Molekylær",unknown:"Ukjent"
 };
 // Soft hyphens so long names break cleanly inside a narrow cell.
 const BREAKS={Beryllium:"Beryl|lium",Germanium:"Germa|nium",Magnesium:"Magne|sium",Aluminium:"Alumi|nium",Strontium:"Stron|tium",Zirkonium:"Zirko|nium",Technetium:"Techne|tium",Ruthenium:"Ruthe|nium",Palladium:"Palla|dium",Molybden:"Molyb|den",Kvikksølv:"Kvikk|sølv",Praseodym:"Praseo|dym",Promethium:"Prome|thium",Gadolinium:"Gadoli|nium",Dysprosium:"Dyspro|sium",Ytterbium:"Ytter|bium",Lutetium:"Lute|tium",Protactinium:"Prot|actinium",Neptunium:"Nep|tunium",Plutonium:"Pluto|nium",Americium:"Ameri|cium",Berkelium:"Berke|lium",Californium:"Califor|nium",Einsteinium:"Einstei|nium",Mendelevium:"Mende|levium",Lawrencium:"Lawren|cium",Rutherfordium:"Ruther|fordium",Seaborgium:"Sea|borgium",Meitnerium:"Meit|nerium",Darmstadtium:"Darm|stadtium",Røntgenium:"Rønt|genium",Copernicium:"Coper|nicium",Flerovium:"Flero|vium",Moscovium:"Mosco|vium",Livermorium:"Liver|morium",Oganesson:"Oga|nesson",Ununennium:"Unun|ennium",Lantanoide:"Lanta|noide",Samarium:"Sama|rium",Europium:"Euro|pium",Actinium:"Acti|nium",Francium:"Fran|cium",Scandium:"Scan|dium",Vanadium:"Vana|dium",Rubidium:"Rubi|dium",Polonium:"Polo|nium",Thallium:"Thal|lium",Nihonium:"Niho|nium",Hydrogen:"Hydro|gen",Nitrogen:"Nitro|gen"};
@@ -66,7 +66,7 @@ function detailHTML(element,temperature){
       <div><dt>Krystallstruktur</dt><dd>${esc(CRYSTAL_NAMES[element.crystal_structure]||element.crystal_structure)}</dd></div>
       <div class="wide"><dt>Elektronkonfigurasjon</dt><dd>${esc(element.electron_configuration||"—")}</dd></div>
     </dl>
-    ${element.summary?`<details class="periodic-summary"><summary>Om grunnstoffet (engelsk tekst)</summary><p lang="en">${esc(element.summary)}</p></details>`:""}
+    ${element.summary?`<details class="periodic-summary"><summary>Om grunnstoffet</summary><p>${esc(element.summary)}</p><p class="muted">Oversatt fra engelsk Wikipedia (CC BY-SA).</p></details>`:""}
     ${element.source?`<a class="periodic-source" href="${esc(element.source)}" target="_blank" rel="noopener">Les på engelsk Wikipedia ↗</a>`:""}
   </aside>`;
 }
@@ -128,7 +128,7 @@ export function periodicTableHTML(elements,state={}){
         ${select("periodic-material","Materialtype",material,uniqueValues(elements,"material_tag").map(value=>[value,MATERIAL_NAMES[value]||value]))}
         ${select("periodic-period","Periode",period,numbers("period"))}
         ${select("periodic-group","Gruppe",group,numbers("group"))}
-        ${select("periodic-phase","Fase ved romtemperatur",phase,["solid","liquid","gas"].map(value=>[value,PHASE_NAMES[value]]))}
+        ${select("periodic-phase","Fase ved romtemperatur",phase,["solid","liquid","gas","unknown"].map(value=>[value,PHASE_NAMES[value]]))}
         ${select("periodic-crystal","Krystallstruktur",crystal,uniqueValues(elements,"crystal_structure").map(value=>[value,CRYSTAL_NAMES[value]||value]))}
       </div>
     </details>

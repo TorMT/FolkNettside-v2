@@ -1,11 +1,11 @@
-import {projectScene} from "../projects/scene-config.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {projectScene} from "../projects/scene-config.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 function esc(value){
   return String(value??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 }
 
 const LOCAL_DEMO_IMAGE=/^\.\/assets\/demos\/[a-z0-9][a-z0-9-]*\/img\/[a-z0-9][a-z0-9-]*\.(?:png|jpe?g|webp)$/;
-const LOCAL_DEMO_FILE=/^\.\/assets\/demos\/[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*\.(?:html|zip|pdf)$/;
+const LOCAL_DEMO_FILE=/^\.\/assets\/demos\/[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*\.(?:html|zip|pdf|svg)$/;
 /** Images checked in with the project. */
 export function projectImageURL(value){
   return typeof value==="string"&&LOCAL_DEMO_IMAGE.test(value)?value:"";
@@ -15,6 +15,11 @@ const LOCAL_BUILD_PAGE=/^\.\/assets\/builds\/index\.html\?modell=[a-z0-9][a-z0-9
 /** A checked-in demo page, build page or download in this repository (no other query, fragment or parent paths). */
 export function projectLocalFileURL(value){
   return typeof value==="string"&&(LOCAL_DEMO_FILE.test(value)||LOCAL_BUILD_PAGE.test(value))?value:"";
+}
+/** A file or folder on the owner's NTNU area, for what is too large for the repository. */
+const HOSTED_URL=/^https:\/\/tormt\.folk\.ntnu\.no(?:\/[a-z0-9_-][a-z0-9_.-]*)+\/?$/i;
+export function projectHostedURL(value){
+  return typeof value==="string"&&HOSTED_URL.test(value)?value:"";
 }
 /** The full log of a project: a checked-in page, possibly at its #logg heading. */
 export function projectLogURL(value){
@@ -186,7 +191,7 @@ export function renderProjectDetail(project,{scene=""}={}){
   const links=(project.links||[]).map(item=>{
     const route=projectModelRoute(item?.url);
     if(route)return `<a class="btn${item.primary?" primary":""}" href="${esc(route)}">${esc(item.label||"Åpne 3D")}</a>`;
-    const href=projectLocalFileURL(item?.url);
+    const href=projectLocalFileURL(item?.url)||projectHostedURL(item?.url);
     return href?`<a class="btn${item.primary?" primary":""}" href="${esc(href)}"${href.endsWith(".zip")?" download":' target="_blank" rel="noopener"'}>${esc(item.label||"Åpne")}${href.endsWith(".zip")?"":" ↗"}</a>`:"";
   }).filter(Boolean).join("");
   const embeds=(project.embeds||[]).map(item=>{

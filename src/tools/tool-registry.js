@@ -8,7 +8,7 @@ export const TOOL_REGISTRY=[
     parity:"partial",
     legacyUrl:"https://tormt.folk.ntnu.no/includes/kodeLesere/pyview.html",
     category:"Developer",
-    summary:"Edit and run Python in an isolated Worker, with printed output, plots, Stop, Reset and script export.",
+    summary:"Skriv og kjør Python i nettleseren, med utskrift, figurer og nedlasting av koden.",
     keywords:["python","pyodide","notebook","code","run","editor","plot"]
   },
   {
@@ -19,7 +19,7 @@ export const TOOL_REGISTRY=[
     status:"full",
     parity:"full",
     category:"Engineering",
-    summary:"Legacy polynomial estimates with density, viscosity, heat capacity, conductivity and derived properties.",
+    summary:"Raske overslag av tetthet, viskositet og varmeledning for vann og vanlige gasser.",
     keywords:["fluid","properties","density","viscosity","Prandtl","thermal","air","water"]
   },
   {
@@ -30,7 +30,7 @@ export const TOOL_REGISTRY=[
     status:"full",
     parity:"full",
     category:"Chemistry",
-    summary:"Local periodic-table data with search, filtering, crystal metadata and temperature-dependent phase.",
+    summary:"Periodesystemet med søk, filtre og fase ved valgt temperatur.",
     keywords:["periodic","elements","chemistry","crystal","atomic","material"]
   },
   {
@@ -41,7 +41,7 @@ export const TOOL_REGISTRY=[
     status:"full",
     parity:"full",
     category:"Engineering",
-    summary:"Reference-grade thermophysical properties with local CoolProp WASM, fluid-specific course tables, Air/Ammonia reference handling, process tools and verified thermodynamic diagrams.",
+    summary:"Stoffdata, prosesser, tabeller og diagrammer med CoolProp.",
     keywords:["coolprop","thermodynamics","fluid","properties","process","batch","diagram"]
   },
   {
@@ -52,7 +52,7 @@ export const TOOL_REGISTRY=[
     status:"full",
     parity:"full",
     category:"Chemistry",
-    summary:"Shared Three.js crystal editor with browser-verified legacy parity plus coordination polyhedra, planes and analysis.",
+    summary:"Bygg og mål krystaller i 3D, med hull, plan og gitterfeil.",
     keywords:["crystal","bcc","fcc","hcp","diamond","nacl","measurement","polyhedra","dopant","vacancy"]
   },
   {
@@ -63,7 +63,7 @@ export const TOOL_REGISTRY=[
     status:"full",
     parity:"full",
     category:"Chemistry",
-    summary:"Lazy Kekule molecule editor with New/Import, MOL/SMILES export, Undo/Redo, Clean 2D and Copy SMILES.",
+    summary:"Tegn molekyler, og hent inn eller lagre MOL og SMILES.",
     keywords:["chemistry","molecule","mol","smiles","structure","editor"]
   },
   {
@@ -74,7 +74,7 @@ export const TOOL_REGISTRY=[
     status:"full",
     parity:"full",
     category:"Engineering",
-    summary:"Shared STL/3MF inspector with camera, alignment, measurement, CG/CB, waterline hydro checks and PNG export.",
+    summary:"Mål, finn tyngdepunkt og legg vannlinje på STL- og 3MF-modeller.",
     keywords:["stl","3d","hydro","measure","cg","cb","waterline","trim","heel","alignment"]
   },
   {
@@ -86,7 +86,7 @@ export const TOOL_REGISTRY=[
     status:"prototype",
     parity:"partial",
     category:"Privacy",
-    summary:"Encrypt files locally with a strong passphrase before adding ciphertext to static course folders. No password in HTML.",
+    summary:"Lås en fil med passord før den legges ut, og åpne den igjen.",
     keywords:["encrypt","vault","protected","password","static","files","privacy"]
   },
   {
@@ -97,7 +97,7 @@ export const TOOL_REGISTRY=[
     status:"full",
     parity:"full",
     category:"Developer",
-    summary:"Manual theme authoring migrated into Settings-owned Theme Studio with CSS/JS export and live preview.",
+    summary:"Lag et fargetema selv og eksporter det.",
     keywords:["theme","css","colors","settings","developer"]
   },
   {
@@ -108,7 +108,7 @@ export const TOOL_REGISTRY=[
     status:"full",
     parity:"full",
     category:"Developer",
-    summary:"Browser-verified image palette extraction, role assignment, auto-assign, live preview and JSON/CSS/JS export in Theme Studio.",
+    summary:"Hent fargene fra et bilde og lag et tema av dem.",
     keywords:["image","theme","palette","colors","json","css","export"]
   }
 ];

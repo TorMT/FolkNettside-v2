@@ -1,7 +1,7 @@
-import {validateHydroModel} from "../model/hull-surface-validator.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {analyzeModelDocument} from "../hydro/hydrostatics.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {componentGroupTree} from "../model/component-groups.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {identifiedThrusterIntakes,manualThrusterAtComponent,modelThrusterCandidates} from "../model/thruster-intake.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {validateHydroModel} from "../model/hull-surface-validator.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {analyzeModelDocument} from "../hydro/hydrostatics.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {componentGroupTree} from "../model/component-groups.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {identifiedThrusterIntakes,manualThrusterAtComponent,modelThrusterCandidates} from "../model/thruster-intake.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 const AXES=[
  ["1,0,0","+X"],["-1,0,0","−X"],["0,1,0","+Y"],["0,-1,0","−Y"],["0,0,1","+Z"],["0,0,-1","−Z"]
@@ -137,7 +137,7 @@ export function mountAssemblyInspector(host,model,scene,{updateWaterline=()=>{}}
    const path=$("[data-cad-group-path]").value.trim();
    if(!selected.size||!path){summary.textContent="Velg deler og skriv inn et gruppenavn";return}
    for(const id of selected)overrides[id]=path;
-   renderTree();summary.textContent=selected.size+" deler lagt i "+path;
+   renderTree();summary.textContent=selected.size+(selected.size===1?" del":" deler")+" lagt i "+path;
  });
   $("[data-cad-hydro-run]").addEventListener("click",()=>{
     const report=$("[data-cad-hydro-result]");

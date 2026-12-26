@@ -1,10 +1,11 @@
 import {parseStructuralMembers,sectionProperties}
-  from "../structure/girder-section-properties.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+  from "../structure/girder-section-properties.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 import {structuralOverlapAudit,memberFootprint}
-  from "../structure/girder-section-geometry.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+  from "../structure/girder-section-geometry.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 import {insertSectionMember,updateSectionRow,translateSectionMember,
   sectionDrawBounds,sectionPixelToMeters,sectionMetersToPixel}
-  from "./section-sketch-core.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+  from "./section-sketch-core.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {norwegianMessage} from "./messages.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 /**
  * An optional visual Y/Z editor for the authoritative human-readable member
@@ -44,13 +45,12 @@ export function mountSectionSketch(host,{textInput,modelBounds}={}){
     '<strong data-section-selected-name></strong>'+
     '<div data-section-fields class="section-sketch-fields"></div>'+
     '<button type="button" class="btn" data-section-update>Endre valgt del</button>'+
-    '<button type="button" class="btn" data-section-delete>Fjern valgt last</button>'+
+    '<button type="button" class="btn" data-section-delete>Fjern valgt del</button>'+
     '<button type="button" class="btn" data-section-clear>Opphev valget</button></div>'+
     '<p data-section-warning class="section-sketch-warning" hidden role="status"></p>'+
     '<p data-section-status class="section-sketch-status" aria-live="polite">Velg Tegn plate og dra i tverrsnittet. Trykk så Regn ut.</p>'+
-    '<small>Positions are in metres. Plate width on screen represents entered thickness, not a hull surface. '+
-    'Physical member intersections are checked and must be corrected before calculating EI and mass. '+
-    'Manual CSV remains authoritative; Apply/Calculate still runs the solver.</small></section>';
+    '<small>Målene er i meter. Bredden på en plate i tegningen er tykkelsen du har skrevet inn. '+
+    'Deler som overlapper må rettes før stivhet og masse kan regnes. Ingenting regnes før du trykker Regn ut.</small></section>';
   const svg=host.querySelector("svg");
   const live=host.querySelector("[data-section-live]");
   const stationSelect=host.querySelector("[data-section-station]");
@@ -115,7 +115,7 @@ export function mountSectionSketch(host,{textInput,modelBounds}={}){
     let members;
     try{members=read()}catch(err){
       selected=null;details.hidden=true;
-      warning.hidden=false;warning.textContent="Feil i teksten: "+err.message;
+      warning.hidden=false;warning.textContent="Feil i teksten: "+norwegianMessage(err);
       live.textContent="Rett linjene med feil for å se verdiene.";
       svg.innerHTML="";return;
     }
@@ -124,13 +124,13 @@ export function mountSectionSketch(host,{textInput,modelBounds}={}){
     bounds=sectionDrawBounds(subset,modelBounds);
     const overlap=structuralOverlapAudit(members);
     warning.hidden=overlap.passed;
-    warning.textContent=overlap.passed?"":overlap.warnings[0].description+
+    warning.textContent=overlap.passed?"":norwegianMessage(overlap.warnings[0].description)+
       " Overlappende stål må rettes før det kan regnes.";
     let section=null;
     const localAudit=structuralOverlapAudit(subset);
     if(subset.length&&localAudit.passed){
       try{section=sectionProperties(subset)}
-      catch(err){live.textContent="Kan ikke regne ut tverrsnittet: "+err.message}
+      catch(err){live.textContent="Kan ikke regne ut tverrsnittet: "+norwegianMessage(err)}
     }
     if(section){
       live.innerHTML=
@@ -187,7 +187,7 @@ export function mountSectionSketch(host,{textInput,modelBounds}={}){
     }else{
       details.hidden=false;
       name.textContent=(current.kind==="plate"?"Plate":"Rektangulær stiver")+
-        " · member "+(selected+1);
+        " · del "+(selected+1);
       const vals=current.kind==="plate"?[
         ["y0","Y0 (m)",current.y0],["z0","Z0 (m)",current.z0],
         ["y1","Y1 (m)",current.y1],["z1","Z1 (m)",current.z1],
@@ -265,7 +265,7 @@ export function mountSectionSketch(host,{textInput,modelBounds}={}){
         drag={start,index,kind:"move",original:read()[index],source:textInput.value};
       }else drag={start,kind:mode,source:textInput.value};
       svg.setPointerCapture?.(e.pointerId);
-    }catch(err){drag=null;status.textContent=err.message}
+    }catch(err){drag=null;status.textContent=norwegianMessage(err)}
   }
   function onPointerMove(e){
     if(!drag)return;
@@ -292,7 +292,7 @@ export function mountSectionSketch(host,{textInput,modelBounds}={}){
             '" r="10" fill="none" stroke="var(--danger)" stroke-width="3"/>';
         }
       }
-    }catch(err){status.textContent=err.message}
+    }catch(err){status.textContent=norwegianMessage(err)}
   }
   function onPointerUp(e){
     if(!drag)return;
@@ -334,7 +334,7 @@ export function mountSectionSketch(host,{textInput,modelBounds}={}){
           "La til "+member.kind+" ved X "+xStart+" til "+xEnd+" m.");
         stationKey=stationOf(member);
       }
-    }catch(err){status.textContent="Ikke endret: "+err.message}
+    }catch(err){status.textContent="Ikke endret: "+norwegianMessage(err)}
     render();
   }
   function onSelection(e){
@@ -361,7 +361,7 @@ export function mountSectionSketch(host,{textInput,modelBounds}={}){
         save(updateSectionRow(textInput.value,selected,edited),
           "Endret del "+(selected+1)+", mål og materiale");
       }
-    }catch(err){status.textContent="Ikke endret: "+err.message}
+    }catch(err){status.textContent="Ikke endret: "+norwegianMessage(err)}
     render();
   }
   function onInput(){render()}

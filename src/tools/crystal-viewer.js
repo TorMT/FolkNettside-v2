@@ -1,10 +1,10 @@
-import {getThreeRuntime} from "../model/three-runtime.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {crystalEditorPanelHTML} from "./crystal-editor-panel.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {getThreeRuntime} from "../model/three-runtime.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {crystalEditorPanelHTML} from "./crystal-editor-panel.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 import {
-  cellEdges,crystalPreset,crystalType,distance3,idealHoleCenters,
+  atomsPerCell,cellEdges,crystalPreset,crystalType,distance3,idealHoleCenters,
   listCrystalPresets,listCrystalTypes,replicateCrystal
-} from "./crystal-structures-core.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {analyzeCrystal,applyCrystalEdits,bondPairs,closePackedPlaneSpecs,contactTriangles,coordinationPolyhedron,interstitialVoidPolyhedron,millerPlane,periodicImageSites,planeBoxPolygon,planeContactNetwork,polyhedronEdges,sitesNearPlane} from "./crystal-analysis.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+} from "./crystal-structures-core.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {analyzeCrystal,applyCrystalEdits,bondPairs,closePackedPlaneSpecs,contactTriangles,coordinationPolyhedron,interstitialVoidPolyhedron,millerPlane,periodicImageSites,planeBoxPolygon,planeContactNetwork,polyhedronEdges,sitesNearPlane} from "./crystal-analysis.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 // Data colours, chosen to stay apart on the dark 3D background.
 const SPECIES_COLORS={
@@ -31,13 +31,26 @@ function option(value,label,current){
   return `<option value="${value}" ${String(value)===String(current)?"selected":""}>${label}</option>`;
 }
 
+// Share of the cell filled by equal spheres that touch.
+const PACKING={sc:52,bcc:68,fcc:74,hcp:74,diamond:34};
+
+function perCellText(crystal,preset){
+  if(!crystal.equivalentAtoms)return "—";
+  const names=crystalPreset(preset)?.species||{};
+  const parts=Object.entries(atomsPerCell(crystal.id));
+  return parts.length>1
+    ?`${crystal.equivalentAtoms} (${parts.map(([name,count])=>`${count} ${names[name]||name}`).join(" + ")})`
+    :String(crystal.equivalentAtoms);
+}
+
 export function crystalToolHTML(state={}){
   const type=state.type||"bcc";
   const crystal=crystalType(type)||crystalType("bcc");
   const preset=state.preset||"";
   const nx=Number(state.nx)||1,ny=Number(state.ny)||1,nz=Number(state.nz)||1;
   const [,short,description]=STRUCTURE_NAMES[crystal.id];
-  const toggle=(id,label,on)=>`<button class="cx-toggle" id="${id}" aria-pressed="${Boolean(on)}">${label}</button>`;
+  const toggle=(id,label,on,missing=false)=>`<button class="cx-toggle" id="${id}" aria-pressed="${Boolean(on)&&!missing}"${missing?' disabled title="Strukturen har ingen slike hull"':""}>${label}</button>`;
+  const holes=idealHoleCenters(crystal.id);
   const cellInput=(axis,value)=>`<input id="crystal-n${axis}" aria-label="Antall celler langs ${axis.toUpperCase()}" type="number" min="1" max="8" step="1" value="${value}">`;
 
   return `<main class="section tool-page crystal-page" id="main" tabindex="-1">
@@ -48,8 +61,8 @@ export function crystalToolHTML(state={}){
     <section class="crystal-tool-layout">
       <div class="cx-main">
         <div class="cx-toolbar" role="group" aria-label="Visning">
-          ${toggle("crystal-tetra","Tetraederhull",state.showTetra)}
-          ${toggle("crystal-octa","Oktaederhull",state.showOcta)}
+          ${toggle("crystal-tetra","Tetraederhull",state.showTetra,!holes.tetra.length)}
+          ${toggle("crystal-octa","Oktaederhull",state.showOcta,!holes.octa.length)}
           ${toggle("crystal-bonds","Bindinger",state.showBonds)}
           ${toggle("crystal-measure","Mål avstand",state.measure)}
           <button class="cx-toggle" id="crystal-reset-view">Nullstill visning</button>
@@ -87,8 +100,9 @@ export function crystalToolHTML(state={}){
 
         <p class="cx-about"><strong>${short}.</strong> ${description}</p>
         <dl class="cx-facts">
-          <div><dt>Atomer per celle</dt><dd>${crystal.equivalentAtoms??"—"}</dd></div>
-          <div><dt>Koordinasjonstall</dt><dd>${crystal.coordinationNumber??"—"}</dd></div>
+          <div><dt>Atomer per celle</dt><dd>${perCellText(crystal,preset)}</dd></div>
+          <div><dt>Koordinasjonstall</dt><dd>${crystal.id==="caf2"?"8 og 4":crystal.coordinationNumber??"—"}${crystal.cell==="hexagonal"&&state.c?" (ved ideelt c/a)":""}</dd></div>
+          ${PACKING[crystal.id]&&!(crystal.cell==="hexagonal"&&state.c)?`<div><dt>Pakningsgrad</dt><dd>${PACKING[crystal.id]} %</dd></div>`:""}
           ${crystal.idealCA?`<div><dt>Ideelt c/a</dt><dd>${crystal.idealCA.toFixed(4).replace(".",",")}</dd></div>`:""}
           <div><dt>Atomer i figuren</dt><dd id="crystal-atom-count">—</dd></div>
         </dl>
@@ -108,6 +122,14 @@ function addLine(THREE,scene,a,b,material){
   const line=new THREE.Line(geometry,material);
   scene.add(line);
   return line;
+}
+
+function coordinationText(analysis){
+  const list=Object.entries(analysis.lattice.bySpecies);
+  if(!list.length)return "—";
+  return list.every(([,count])=>count===list[0][1])
+    ?String(list[0][1])
+    :list.map(([name,count])=>`${esc(name)}: ${count}`).join(", ");
 }
 
 function speciesColor(species,index){
@@ -173,8 +195,8 @@ export async function mountCrystalViewer(container,state={}){
   const periodicVectors=crystal?.cell==="hexagonal"
     ?[
       [1.5*nx*a,(nx%2)*Math.sqrt(3)*a/2,0],
-      [0,nz*Math.sqrt(3)*a,0],
-      [0,0,ny*cScale]
+      [0,ny*Math.sqrt(3)*a,0],
+      [0,0,nz*cScale]
     ]
     :[[nx*a,0,0],[0,ny*a,0],[0,0,nz*a]];
   const holeNeighbourSites=periodicImageSites(holeHostSites,periodicVectors,{range:1});
@@ -241,7 +263,7 @@ export async function mountCrystalViewer(container,state={}){
   }else{
     const cScale=c||a*(crystal?.idealCA||1);
     for(let ix=0;ix<nx;ix++)for(let iy=0;iy<ny;iy++)for(let iz=0;iz<nz;iz++){
-      const offset=[ix*1.5*a,iz*Math.sqrt(3)*a+(ix%2)*(Math.sqrt(3)*a/2),iy*cScale];
+      const offset=[ix*1.5*a,iy*Math.sqrt(3)*a+(ix%2)*(Math.sqrt(3)*a/2),iz*cScale];
       for(const [p,q] of baseEdges){
         lines.push(addLine(THREE,group,
           [p[0]*a+offset[0],p[1]*a+offset[1],p[2]*cScale+offset[2]],
@@ -329,7 +351,7 @@ export async function mountCrystalViewer(container,state={}){
   }else if(crystal?.cell==="hexagonal"){
     const cScale=c||a*(crystal.idealCA||1);
     for(let ix=0;ix<nx;ix++)for(let iy=0;iy<ny;iy++)for(let iz=0;iz<nz;iz++){
-      const offset=[ix*1.5*a,iz*Math.sqrt(3)*a+(ix%2)*(Math.sqrt(3)*a/2),iy*cScale];
+      const offset=[ix*1.5*a,iy*Math.sqrt(3)*a+(ix%2)*(Math.sqrt(3)*a/2),iz*cScale];
       const transform=p=>[p[0]*a+offset[0],p[1]*a+offset[1],p[2]*cScale+offset[2]];
       if(state.showTetra)for(const p of holes.tetra)addHole(transform(p),"tetra");
       if(state.showOcta)for(const p of holes.octa)addHole(transform(p),"octa");
@@ -337,7 +359,10 @@ export async function mountCrystalViewer(container,state={}){
   }
 
   const bondObjects=[];
-  const bonds=state.showBonds?bondPairs(edited.sites,Number(state.bondThreshold)||1.15*a):[];
+  // Bonds join nearest neighbours in the lattice.
+  let nearest=Infinity;
+  baseSites.forEach((site,i)=>baseSites.slice(i+1).forEach(other=>{nearest=Math.min(nearest,distance3(site.pos,other.pos))}));
+  const bonds=state.showBonds?bondPairs(edited.sites,Number(state.bondThreshold)||nearest*1.1):[];
   if(state.showBonds){
     const bondMaterial=new THREE.LineBasicMaterial({color:0x8fb1c2,transparent:true,opacity:.45});
     for(const bond of bonds){
@@ -570,7 +595,7 @@ export async function mountCrystalViewer(container,state={}){
   if(count)count.textContent=String(atomSites.length);
   const measurementList=root?.querySelector("#crystal-measurements");
   const analysisTarget=root?.querySelector("#crystal-analysis");
-  const analysis=analyzeCrystal({structureId:type,preset,baseSites,edits:state.edits||[]});
+  const analysis=analyzeCrystal({structureId:type,preset,baseSites,edits:state.edits||[],latticeVectors:periodicVectors});
   if(analysisTarget){
     const words={vacancy:"vakans",vacancies:"vakanser",dopant:"doping",dopants:"doping",interstitial:"interstitielle",interstitials:"interstitielle",manual:"egne atomer",electron:"elektroner",electrons:"elektroner",hole:"elektronhull",holes:"elektronhull"};
     const composition=Object.entries(analysis.composition).map(([name,value])=>esc(name)+": "+value).join(", ")||"—";
@@ -589,12 +614,13 @@ export async function mountCrystalViewer(container,state={}){
     analysisTarget.innerHTML='<dl class="cx-facts">'+
       row("Gjenkjent som",alloys[found]||(named?named[0]:esc(found)))+
       row("Sikkerhet",(identification.confidence??0)+" %")+
-      row("Koordinasjon",identification.coordination?.mode??analysis.coordinationNumber??"—")+
-      row("Sammensetning",composition)+
+      row("Koordinasjon",coordinationText(analysis))+
+      analysis.lattice.added.map(item=>row("Naboer til innsatt "+esc(item.species),item.neighbours)).join("")+
+      row("Atomer i figuren",composition)+
       row("Aktive atomer",analysis.activeAtoms)+
       row("Feil",defects)+
       row("Bindinger",bonds.length)+
-      row("Plan",planeSpecs.length)+
+      row("Plan",state.planeFamily==="miller"&&!planeSpecs.length?"h, k og l kan ikke alle være 0":planeSpecs.length)+
       (planeMetrics.length?row("Atomer i planene",planeMetrics.reduce((sum,item)=>sum+item.atoms,0)):"")+
       (state.planeFamily==="close"&&planeMetrics.length?row("Kontakter i planene",planeMetrics.reduce((sum,item)=>sum+item.contacts,0)):"")+
       "</dl>";

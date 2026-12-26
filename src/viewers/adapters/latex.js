@@ -1,40 +1,46 @@
-import {escapeHTML,fetchText} from "../utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {publicCodePreviewURL} from "../ntnu-public-code.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {getKaTeX} from "../../vendor/katex.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {createDomFinder} from "../dom-search.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {latexBlocks,latexSectionTitle} from "../latex-core.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {simpleLatexMathHTML} from "../latex-native.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {escapeHTML,fetchText} from "../utils.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {publicCodePreviewURL} from "../ntnu-public-code.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {getKaTeX} from "../../vendor/katex.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {createDomFinder} from "../dom-search.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {latexBlocks} from "../latex-core.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {latexTextHTML,latexArgument,stripLatexComments} from "../latex-html.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {simpleLatexMathHTML} from "../latex-native.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
-function textNodes(input){
- return input.split(/\n/).map(line=>{
-   const section=latexSectionTitle(line);
-   if(section)return "<h"+section.level+">"+escapeHTML(section.title)+"</h"+section.level+">";
-   const trimmed=line.trim();
-   if(!trimmed)return "";
-   return "<p>"+escapeHTML(trimmed)+"</p>";
- }).join("");
-}
 export function latexPreviewHTML(source,katex=null){
- const nodes=[];
- for(const block of latexBlocks(source)){
-   if(block.kind==="text"){nodes.push(textNodes(block.source));continue}
+ const parts=[];
+ // Formulas are swapped for placeholders, so an inline formula stays on its own text line.
+ let text="";
+// Listings are set aside first, so that "%", "$" and commands in them stay as written.
+ const clean=String(source).replace(/[\u0001-\u0004]/g,"")
+   .replace(/\\begin\s*\{(verbatim|lstlisting|minted)\*?\}(?:\[[^\]]*\])?(?:\{[^}]*\})?\n?([\s\S]*?)\\end\s*\{\1\*?\}/g,
+     (all,env,code)=>"\n\n\u0001"+(parts.push("<pre>"+escapeHTML(code)+"</pre>")-1)+"\u0001\n\n");
+ const bare=stripLatexComments(clean);
+ for(const block of latexBlocks(bare)){
+   if(block.kind==="text"){text+=block.source;continue}
+   let html=null,note="";
    if(katex){
      try{
-       nodes.push('<span class="latex-math '+(block.display?"latex-math-display":"latex-math-inline")+
+       html='<span class="latex-math '+(block.display?"latex-math-display":"latex-math-inline")+
          '">'+katex.renderToString(block.source,{
            displayMode:block.display,throwOnError:true,
            trust:false,maxExpand:1000,strict:"ignore"
-         })+"</span>");
-       continue;
+         })+"</span>";
      }catch(error){
-       nodes.push('<p class="muted">Ligningen kunne ikke vises. LaTeX-koden:</p>');
+       note='<span class="muted">Ligningen kunne ikke vises. LaTeX-koden: </span>';
      }
    }
-   // Readable, safe fallback if a CDN is blocked/offline or TeX uses an
+   // Readable, safe fallback if the renderer is unavailable or TeX uses an
    // unsupported package. Never show an empty preview.
-   nodes.push('<span class="latex-math-fallback">'+simpleLatexMathHTML(block.source)+"</span>");
+   html??=note+'<span class="latex-math-fallback">'+simpleLatexMathHTML(block.source)+"</span>";
+   const mark="\u0001"+(parts.push(html)-1)+"\u0001";
+   text+=block.display?"\n"+mark+"\n":mark;
  }
- return nodes.join("")||'<p>Fant ikke noe innhold i LaTeX-dokumentet.</p>';
+ const out=latexTextHTML(text,{title:latexArgument(bare,"title"),
+   author:latexArgument(bare,"author"),date:latexArgument(bare,"date")});
+ return out.replace(/(?:<p[^>]*>)?\u0001(\d+)\u0001(?:<\/p>)?/g,(all,n)=>{
+   const html=parts[Number(n)]??"";
+   return html.startsWith("<pre>")?html:all.replace("\u0001"+n+"\u0001",()=>html);
+ })||'<p>Fant ikke noe innhold i LaTeX-dokumentet.</p>';
 }
 export async function render(container,resource){
  const source=await fetchText(publicCodePreviewURL(resource));

@@ -67,3 +67,6 @@ main.section>p.muted{max-width:62ch;font-size:17px;line-height:1.5;color:var(--i
 .project-detail-grid article{padding:22px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
 .project-detail-grid article h2{font-size:21px;font-weight:550;letter-spacing:-.02em}
 .project-detail-grid article :is(p,li){font-size:16px;line-height:1.55}
+
+/* Scroll bars follow the colours of the page (they are always visible in Windows). */
+:root{scrollbar-color:var(--line-strong) transparent;scrollbar-width:thin}

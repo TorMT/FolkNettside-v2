@@ -1,26 +1,27 @@
-import {getJSZip} from "../../vendor/jszip.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {escapeHTML,fetchBoundedBuffer,previewContentURL} from "../utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {getJSZip} from "../../vendor/jszip.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {escapeHTML,fetchBoundedBuffer,previewContentURL} from "../utils.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 export async function render(container,resource){
  const path=previewContentURL(resource);
  const buffer=await fetchBoundedBuffer(path,{maxBytes:80_000_000});
  const JSZip=await getJSZip();
  let zip;
  try{zip=await JSZip.loadAsync(buffer)}
- catch{throw new Error("Could not read ZIP archive. Download to inspect with a desktop application.")}
+ catch{throw new Error("Kunne ikke lese ZIP-arkivet. Last det ned og åpne det på maskinen.")}
  const all=Object.values(zip.files);
- if(all.length>10000)throw new Error("Archive contains too many entries for browser preview (10,000). Download it instead.");
+ if(all.length>10000)throw new Error("Arkivet har over 10 000 filer og kan ikke vises her. Last det ned.");
  const entries=all.filter(entry=>!entry.dir);
  const list=entries.slice(0,3000);
  container.innerHTML=`<section class="archive-viewer">
    <div class="archive-viewer-head"><strong>Innhold i arkivet</strong>
-     <span>${entries.length} filer${entries.length>list.length?" · viser de første 3000":""}</span></div>
+     <span>${entries.length} ${entries.length===1?"fil":"filer"}${entries.length>list.length?" · viser de første 3000":""}</span></div>
    <input class="archive-viewer-search" type="search" placeholder="Filtrer på filnavn" aria-label="Filtrer på filnavn">
    <div class="archive-viewer-scroll"><table class="data-table"><thead><tr><th>Fil</th><th>Størrelse</th><th>Handling</th></tr></thead><tbody></tbody></table></div>
    <p class="muted">Filer pakkes bare ut når du klikker. Ikke kjør kode fra ukjente arkiver.</p>
  </section>`;
  const tbody=container.querySelector("tbody"),filter=container.querySelector("input");
  const blobUrls=new Set();
- const fmt=size=>size!=null?(size/1024).toFixed(1)+" KiB":"—";
+ const decimal=value=>value.toLocaleString("nb-NO",{maximumFractionDigits:1});
+ const fmt=size=>size==null?"—":size<1024?size+" B":size<1048576?decimal(size/1024)+" KiB":decimal(size/1048576)+" MiB";
  function draw(){
    const term=filter.value.toLocaleLowerCase();
    const visible=list.map((entry,index)=>({entry,index})).filter(
@@ -41,7 +42,7 @@ export async function render(container,resource){
    btn.disabled=true;btn.textContent="Pakker ut …";
    try{
      const blob=await entry.async("blob");
-     if(blob.size>12_000_000)throw new Error("Too large");
+     if(blob.size>12_000_000)throw new Error("for stor");
      const url=URL.createObjectURL(blob);blobUrls.add(url);
      const link=document.createElement("a");link.href=url;
      link.download=entry.name.split("/").pop()||"archive-file";
@@ -50,6 +51,6 @@ export async function render(container,resource){
    finally{btn.disabled=false}
  };
  tbody.addEventListener("click",extract);draw();
- return {info:`ZIP-arkiv · ${entries.length} filer`,
+ return {info:`ZIP-arkiv · ${entries.length} ${entries.length===1?"fil":"filer"}`,
    cleanup:()=>{tbody.removeEventListener("click",extract);for(const url of blobUrls)URL.revokeObjectURL(url)}};
 }

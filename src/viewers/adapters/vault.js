@@ -1,13 +1,18 @@
-import {decryptVault,safeVaultMime,assertVaultEnvelope} from "../vault-core.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {escapeHTML} from "../utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {decryptVault,safeVaultMime,assertVaultEnvelope} from "../vault-core.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {escapeHTML} from "../utils.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+
+const VAULT_ERRORS=[[/Unable to unlock/,"Kunne ikke låse opp: feil passfrase, eller filen er skadet."],
+  [/Secure browser context/,"Låsen virker bare over en sikker tilkobling (HTTPS)."],
+  [/Passphrase required/,"Skriv inn passfrasen."],[/./,"Filen er skadet eller i et format som ikke støttes."]];
+const norwegianVaultError=error=>VAULT_ERRORS.find(([pattern])=>pattern.test(String(error?.message||error)))[1];
 
 /** Static host vault: even knowing this URL reveals ciphertext only. */
 export async function render(container,resource){
  const uri=resource.url||resource.path;
  const parsed=new URL(uri,location.href);
- if(parsed.origin!==location.origin)throw Error("Encrypted resources must be same-origin");
+ if(parsed.origin!==location.origin)throw Error("Krypterte filer må ligge på dette nettstedet.");
  const response=await fetch(parsed,{cache:"no-store"});
- if(!response.ok)throw Error("Encrypted file unavailable (HTTP "+response.status+")");
+ if(!response.ok)throw Error("Kunne ikke hente den krypterte filen (HTTP "+response.status+").");
  const vault=await response.json();
  assertVaultEnvelope(vault);
  const status=document.createElement("p");status.setAttribute("role","status");
@@ -16,7 +21,7 @@ export async function render(container,resource){
    <p>Filen er kryptert før den ble lagt ut, og låses opp bare i din nettleser.
    Et svakt passord kan likevel gjettes; ikke bruk dette til svært sensitive opplysninger.</p>
    <form class="vault-form">
-     <label>Passfrase <input type="password" required autocomplete="off" minlength="20" maxlength="512"></label>
+     <label>Passord <input type="password" required autocomplete="off" minlength="20" maxlength="512"></label>
      <button class="btn primary" type="submit">Lås opp</button>
    </form><div class="vault-preview"></div>`;
  section.insertBefore(status,section.querySelector(".vault-preview"));
@@ -52,10 +57,11 @@ export async function render(container,resource){
        preview.append(frame);
      }
      const dl=document.createElement("a");dl.className="btn";
-     dl.href=activeURL;dl.download="unlocked-resource";
+     dl.href=activeURL;// "rapport.pdf.vault.json" unlocks to "rapport.pdf".
+     dl.download=String(resource.name||"").replace(/\.vault\.json$/i,"")+(vault.ext?"."+String(vault.ext).replace(/[^a-z0-9]/gi,""):"")||"opplast-fil";
      dl.textContent="Lagre den dekrypterte filen";
      preview.append(dl);
-   }catch(error){if(!disposed)status.textContent=String(error.message||error)}
+   }catch(error){if(!disposed)status.textContent=norwegianVaultError(error)}
    finally{submit.disabled=false}
  });
  return {info:"Kryptert fil",cleanup:()=>{disposed=true;secret.value="";clear()}};

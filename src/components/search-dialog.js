@@ -1,4 +1,4 @@
-import {searchIndex} from "../search/search-index.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {searchIndex} from "../search/search-index.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 function make(tag,className,text){
   const node=document.createElement(tag);
@@ -91,7 +91,7 @@ export function createSearchController({index,onNavigate}){
 
       const textWrap=make("span");
       textWrap.append(make("strong","",item.title),make("small","",item.subtitle));
-      const type=make("span","search-result-type",{project:"Prosjekt",course:"Emne",tool:"Verktøy",diverse:"Diverse",resource:"Fil"}[item.type]||"");
+      const type=make("span","search-result-type",{page:"Side",project:"Prosjekt",course:"Emne",tool:"Verktøy",diverse:"Diverse",resource:"Fil"}[item.type]||"");
       button.append(textWrap,type);
       button.addEventListener("click",()=>openEntry(item));
       results.append(button);

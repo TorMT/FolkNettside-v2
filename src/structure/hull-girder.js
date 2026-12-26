@@ -1,8 +1,8 @@
-import {solveFrame2D} from "./frame2d.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {combineHullLoading} from "../hydro/hull-loading.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {auditGirderReactions,hermiteDeflectionExtrema} from "./girder-equilibrium.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {validateGirderProfile,girderProfileAt,baselineMassAudit} from "./girder-profiles.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {stressFromSectionMoment} from "./girder-section-properties.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {solveFrame2D} from "./frame2d.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {combineHullLoading} from "../hydro/hull-loading.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {auditGirderReactions,hermiteDeflectionExtrema} from "./girder-equilibrium.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {validateGirderProfile,girderProfileAt,baselineMassAudit} from "./girder-profiles.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {stressFromSectionMoment} from "./girder-section-properties.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 const G=9.80665;
 const number=(value,name)=>{
@@ -81,7 +81,8 @@ export function solveHullGirder({
     Math.abs(qFirstMoment+nodeFirstMoment-buoyancyTransfer.totalFirstMomentXN)>
       Math.max(.01,Math.abs(buoyancyTransfer.totalForceN)*span*1e-7)))
     throw new Error("Structural station projection has lost vertical force or first moment");
-  const gravityN=-loading.totalMassTonnes*1000*G;
+  // Sum the hull mass as it is actually applied: a mass table may differ from the typed mass within its tolerance.
+  const gravityN=-(loading.totalMassTonnes-loading.hullMassTonnes+baselineAudit.totalMassTonnes)*1000*G;
   const gravityFirstMomentXN=-G*1000*(
     baselineAudit.firstMomentTonnesM+
     loading.areaLoads.reduce((sum,w)=>sum+w.massTonnes*w.x,0)+

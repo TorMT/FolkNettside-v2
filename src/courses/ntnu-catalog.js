@@ -126,12 +126,12 @@ export function parseNTNUSemesterIndex(semesterId,raw,{titles=new Map(),origin=N
        path:url.pathname,url:url.toString(),kind:isQuiz?"QUIZ":readKind(filename)
      });
    }
-   resources.sort((a,b)=>a.section.localeCompare(b.section,"no")||
+   resources.sort((a,b)=>readableSection(a.section).localeCompare(readableSection(b.section),"no",{numeric:true})||
       a.relativePath.localeCompare(b.relativePath,"no",{numeric:true}));
    const title=titles.get(sid+":"+slug)||pretty(slug);
    courses.push({
      semester:sid,code:slug,title,
-     description:"Originalfiler på NTNU-serveren · ingen GitHub-kopier",
+     description:"Originalfiler på NTNU",
      tags:["NTNU"],
      sections:uniqueList(resources.map(x=>x.section)),
      resources
@@ -240,3 +240,7 @@ export async function loadNTNUCatalog({fetchImpl=fetch,origin=NTNU_ORIGIN,
  return {schemaVersion:2,source:"ntnu-same-origin",semesters,
    status:failed.length?"partial":"live",failedSemesters:failed};
 }
+
+/** "Øving4" and "Øving 4" read the same; the raw name stays the key for renaming. */
+export const readableSection=label=>String(label)
+  .replace(/^(?:øving|oving)[\s._-]*0*(\d{1,3})$/iu,"Øving $1");

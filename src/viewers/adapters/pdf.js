@@ -12,12 +12,24 @@ function nativeFallback(container,resource,message){
   frame.className="pdf-frame";
   frame.src=resource.path;
   frame.title=resource.label||resource.name||"PDF";
-  frame.style.cssText="width:100%;height:calc(100% - 48px);min-height:60vh;border:0";
-  container.replaceChildren(notice,frame);
+  frame.style.cssText="width:100%;height:"+(message?"calc(100% - 48px)":"100%")+";min-height:60vh;border:0";
+  // Phones show only the first page of a PDF inside a page, or nothing at all.
+  if(globalThis.matchMedia?.("(pointer:coarse)").matches){
+    const open=document.createElement("a");
+    open.className="btn primary";open.href=resource.path;open.target="_blank";open.rel="noopener noreferrer";
+    open.textContent="Åpne PDF-en";open.style.cssText="display:inline-flex;align-items:center;margin:14px";
+    container.replaceChildren(open,frame);
+  }else container.replaceChildren(...(message?[notice]:[]),frame);
   return {info:"PDF · nettleserens visning"};
 }
 
+/** Files on the NTNU server cannot be read by a page on another server, only shown in a frame. */
+const onlyInFrame=resource=>{
+  try{return new URL(resource.path,location.href).origin==="https://tormt.folk.ntnu.no"&&location.origin!=="https://tormt.folk.ntnu.no"}
+  catch{return false}
+};
 export async function render(container,resource){
+  if(onlyInFrame(resource))return nativeFallback(container,resource,"");
   let pdf=null,observer=null,resizeObserver=null,disposed=false;
   const tasks=new Map(),loaded=new Map(),pages=new Map();
   const stop=()=>{

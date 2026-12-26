@@ -1,12 +1,13 @@
-import {getGoogleSessionSnapshot,subscribeGoogleSession} from "../platform/google-session.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {mergeMedisinBackups,newMedisinBackup,validateMedisinBackup} from "../platform/medisin-drive.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {readEncryptedMedisinDriveBackup,writeEncryptedMedisinDriveBackup} from "../platform/medisin-encrypted-drive.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {encryptMedisinVault,decryptMedisinVault,isEncryptedMedisinVault} from "../platform/medisin-vault.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {medisinDriveFolder,setMedisinDriveFolder} from "../platform/medisin-folder.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {medisinCloudSyncAllowed,setMedisinCloudSyncAllowed} from "../platform/medisin-cloud-consent.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {CONCENTRATION_UNITS,medisinConcentrations,medisinSolutionVolume} from "./medisin-concentration.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {medisinStorageKey,medisinTimers,medisinDoses,medisinNextAt,medisinRemainingLevel,medisinChart,medisinApply,medisinCreateTimer,medisinCreateDose,medisinDelete} from "./medisin-model.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {reconcileMedisinLocalWrite} from "./medisin-local-sync.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {plainError} from "../platform/plain-error.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {getGoogleSessionSnapshot,subscribeGoogleSession} from "../platform/google-session.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {mergeMedisinBackups,newMedisinBackup,validateMedisinBackup} from "../platform/medisin-drive.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {readEncryptedMedisinDriveBackup,writeEncryptedMedisinDriveBackup} from "../platform/medisin-encrypted-drive.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {encryptMedisinVault,decryptMedisinVault,isEncryptedMedisinVault} from "../platform/medisin-vault.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {medisinDriveFolder,setMedisinDriveFolder} from "../platform/medisin-folder.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {medisinCloudSyncAllowed,setMedisinCloudSyncAllowed} from "../platform/medisin-cloud-consent.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {CONCENTRATION_UNITS,medisinConcentrations,medisinSolutionVolume} from "./medisin-concentration.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {medisinStorageKey,medisinTimers,medisinDoses,medisinNextAt,medisinRemainingLevel,medisinChart,medisinApply,medisinCreateTimer,medisinCreateDose,medisinDelete} from "./medisin-model.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {reconcileMedisinLocalWrite} from "./medisin-local-sync.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 const LEGACY_URL="https://tormt.folk.ntnu.no/diverse/MedisinTimer/";
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
@@ -21,7 +22,7 @@ export function medisinPageHTML(){
   return `<main class="section dv diverse-page medisin-page" id="main" tabindex="-1">
     <p class="crumbs"><a href="#/diverse" data-medisin-back>Diverse</a></p>
     <h1>MedisinTimer</h1>
-    <p class="muted">Egne timere og dosehistorikk, lagret på denne enheten. Ingen varsler sendes når siden er lukket.</p>
+    <p class="muted">Egne timere og dosehistorikk, lagret på denne enheten. Ingen varsler sendes når siden er lukket. Logger du inn, får kontoen sin egen liste.</p>
     <p class="medisin-feedback" id="medisin-feedback" role="status"></p>
     <section id="medisin-corrupt-recovery" class="medisin-recovery" hidden role="alert">
       <h2>Lokale data kan ikke leses</h2>
@@ -242,7 +243,7 @@ export function mountMedisin(root,{onBack=()=>{}}={}){
         vaultPassphrase=null;
         root.querySelector("#medisin-vault-passphrase").value="";
       }
-      message("Kryptert synk feilet: "+detail+". Lokale data er ikke tapt; ingen gammel Drive-backup ble overskrevet.");
+      message("Kryptert synk feilet. "+plainError(error)+" Lokale data er ikke tapt; ingen gammel Drive-backup ble overskrevet.");
     }
     finally{
       syncPromise=null;
@@ -259,7 +260,7 @@ export function mountMedisin(root,{onBack=()=>{}}={}){
     try{
       if(!backup)throw new Error("Historikken kan ikke leses. Last ned den gamle lokalteksten først.");
       saveLocal(medisinApply(backup,record));message("Lagret lokalt.");scheduleSync();}
-    catch(error){message("Lagring feilet: "+error.message);}
+    catch(error){message("Lagring feilet. "+plainError(error));}
   }
   root.querySelector("[data-medisin-back]")?.addEventListener("click",onBack);
   root.querySelector("#medisin-add-form")?.addEventListener("submit",event=>{
@@ -269,7 +270,7 @@ export function mountMedisin(root,{onBack=()=>{}}={}){
       const item=medisinCreateTimer({id:uuid(),name:data.get("name"),intervalHours:data.get("interval"),
         halfLifeHours:data.get("halflife"),amount:data.get("amount"),unit:data.get("unit")});
       apply(item);form.reset();
-    }catch(error){message(error.message);}
+    }catch(error){message(plainError(error));}
   });
   list.addEventListener("click",event=>{
     if(!backup)return;
@@ -282,7 +283,7 @@ export function mountMedisin(root,{onBack=()=>{}}={}){
     const del=event.target.closest("[data-medisin-delete]");
     if(del&&globalThis.confirm("Slette denne registreringen?")){
       try{saveLocal(medisinDelete(backup,del.dataset.medisinDelete));message("Slettet lokalt.");scheduleSync();}
-      catch(error){message(error.message);}
+      catch(error){message(plainError(error));}
     }
   });
   root.querySelector("#medisin-calc-form")?.addEventListener("submit",event=>{
@@ -303,7 +304,7 @@ export function mountMedisin(root,{onBack=()=>{}}={}){
           ${target.withinMix?"":"Valgt mengde overstiger total mengde i løsningen."}</p>`;
       }
       output.innerHTML=`<div class="medisin-calc-grid">${rows}</div>${detail}`;
-    }catch(error){output.textContent="Kan ikke beregne: "+String(error.message||error);}
+    }catch(error){output.textContent="Kan ikke beregne. "+plainError(error);}
   });
   root.querySelector("#medisin-folder-save")?.addEventListener("click",()=>{
     if(!signedIn())return;
@@ -312,7 +313,7 @@ export function mountMedisin(root,{onBack=()=>{}}={}){
       setMedisinDriveFolder(profile,root.querySelector("#medisin-drive-folder").value.trim());
       message("Valgt Drive-mappe er lagret på denne enheten. Tom mappe-ID betyr din private Min disk. Bytt mappe kun hvis du vet hvor eksisterende kryptert backup ligger.");
       updateStatus();
-    }catch(error){message(error.message)}
+    }catch(error){message(plainError(error))}
   });
   root.querySelector("#medisin-sync")?.addEventListener("click",()=>{
     if(!signedIn())return;
@@ -329,7 +330,7 @@ export function mountMedisin(root,{onBack=()=>{}}={}){
         );
         if(accepted!==true){message("Ingen data ble lastet opp. Lokal lagring fortsetter.");return}
         try{setMedisinCloudSyncAllowed(profile,true)}
-        catch(error){message(error.message);return}
+        catch(error){message(plainError(error));return}
       }
       vaultPassphrase=entered;
       input.value="";
@@ -340,7 +341,7 @@ export function mountMedisin(root,{onBack=()=>{}}={}){
   root.querySelector("#medisin-cloud-disable")?.addEventListener("click",()=>{
     if(!profile)return;
     try{setMedisinCloudSyncAllowed(profile,false)}
-    catch(error){message(error.message);return}
+    catch(error){message(plainError(error));return}
     clearTimeout(syncTimer);pendingSync=false;
     vaultPassphrase=null;
     root.querySelector("#medisin-vault-passphrase").value="";
@@ -359,7 +360,7 @@ export function mountMedisin(root,{onBack=()=>{}}={}){
     if(!passphrase||passphrase.length<12){message("Lås opp med passfrasen eller skriv en ny passfrase på minst 12 tegn før kryptert eksport.");return}
     try{downloadBackup(await encryptMedisinVault(backup,passphrase),"medisintimer-v2-kryptert.enc.json");
       message("Kryptert lokal sikkerhetskopi eksportert. Oppbevar passfrasen separat; den kan ikke gjenopprettes.");}
-    catch(error){message("Kryptert eksport feilet: "+error.message)}
+    catch(error){message("Kryptert eksport feilet. "+plainError(error))}
   });
   root.querySelector("#medisin-export")?.addEventListener("click",()=>{
     if(!backup){message("Historikken er sperret. Eksporter den opprinnelige lokalteksten.");return}
@@ -380,7 +381,7 @@ export function mountMedisin(root,{onBack=()=>{}}={}){
       if(!backup)throw new Error("Lokal historikk er sperret. Eksporter originalen og velg ny lokal profil før import.");
       const merged=mergeMedisinBackups(backup,imported);
       saveLocal(merged);scheduleSync();message("Importert "+imported.entries.length+" oppføringer (sammenslått uten å slette eksisterende).");
-    }catch(error){message("Import mislyktes: "+error.message);}
+    }catch(error){message("Import mislyktes. "+plainError(error));}
     fileInput.value="";
   });
   // Recovery is explicit and profile-local. No invalid bytes are discarded

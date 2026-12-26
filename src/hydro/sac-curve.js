@@ -1,5 +1,5 @@
-import {trianglePlaneSegment} from "./hydrostatics.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {integrateWaterplaneContours} from "./waterplane-contours.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {trianglePlaneSegment} from "./hydrostatics.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {integrateWaterplaneContours} from "./waterplane-contours.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 // Sectional Area Curve (SAC), exploratory geometry from already transformed
 // selected hull triangles. Like Hydro, must be gated by mesh validation first.

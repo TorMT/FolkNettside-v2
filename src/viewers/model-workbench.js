@@ -1,9 +1,10 @@
-import {mountModelScene} from "../model/model-scene.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {mountWaveControls} from "../model/model-wave-controls.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {mountAssemblyInspector} from "./assembly-inspector.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {connectSpaceMouse} from "../model/spacemouse-webhid.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {spaceMouseMovement} from "../model/spacemouse-motion.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {readSpaceMouseSettings,writeSpaceMouseSettings} from "../model/spacemouse-settings.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {norwegianMessage} from "../engineering/messages.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {mountModelScene} from "../model/model-scene.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {mountWaveControls} from "../model/model-wave-controls.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {mountAssemblyInspector} from "./assembly-inspector.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {connectSpaceMouse} from "../model/spacemouse-webhid.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {spaceMouseMovement} from "../model/spacemouse-motion.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {readSpaceMouseSettings,writeSpaceMouseSettings} from "../model/spacemouse-settings.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 export async function renderModelWorkbench(container,model,{showSidebar=false,mobileCompact=false}={}){
   container.innerHTML=`<div class="model-viewer-workbench ${mobileCompact?"model-viewer-mobile-compact":""}">
@@ -185,10 +186,13 @@ export async function renderModelWorkbench(container,model,{showSidebar=false,mo
       const result=scene.actions.setWaterline({
         visible:$("[data-model-water-show]").checked,z:Number(waterInput.value)
       });
-      report.textContent=result.status==="ok"?
-        `${result.loops.length} lukkede snittkurver i vannlinjen`:
+      const count=result.loops?.length;
+      report.textContent=model.visualPreviewOnly?
+        "GLB- og OBJ-filer er bare for visning: vannflaten vises, men ingen snittkurve.":
+        result.status==="ok"?
+        `${count} ${count===1?"lukket snittkurve":"lukkede snittkurver"} i vannlinjen`:
         result.reason||"Vannlinjen er skjult.";
-    }catch(error){report.textContent=String(error?.message||error)}
+    }catch(error){report.textContent=norwegianMessage(error)}
   }
   waterInput.addEventListener("change",updateWaterline);
   $("[data-model-water-show]").addEventListener("change",updateWaterline);

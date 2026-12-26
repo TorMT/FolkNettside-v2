@@ -1,4 +1,4 @@
-import {escapeHTML} from "../viewers/utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {escapeHTML} from "../viewers/utils.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 /**
  * A partial NTNU index read is not the same as an empty public semester.
@@ -52,6 +52,13 @@ export function semesterTabsHTML(semesters,activeId,source){
 }
 
 export function courseCatalogWarningHTML(source){
+  // The public copy falls back to sample data; without a note it looks real.
+  if(source?.mode==="preview"&&source.catalogSource==="example"){
+    return `<div class="course-source-warning" role="status" aria-live="polite">
+      <strong>NTNUs kursoversikt kunne ikke lastes.</strong>
+      <p>Fagene under er bare eksempler. Prøv å åpne siden på nytt senere.</p>
+    </div>`;
+  }
   if(source?.mode!=="ntnu")return "";
   if(source.status==="partial"){
     const failed=failedNTNUSemesters(source);

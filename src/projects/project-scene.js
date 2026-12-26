@@ -1,8 +1,8 @@
 // The top of a project page: the 3D model fills the background, and overview, functions, log and files lie over it.
 import {
-  projectLocalFileURL,projectModelRoute,projectModelURL,projectLogURL,projectTypeLabel,scrappedReasons,currentProjectLabel
-} from "../components/project-card.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {projectScene} from "./scene-config.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+  projectLocalFileURL,projectModelRoute,projectModelURL,projectLogURL,projectHostedURL,projectTypeLabel,scrappedReasons,currentProjectLabel
+} from "../components/project-card.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {projectScene} from "./scene-config.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 const LOG_START=4;
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
@@ -14,7 +14,7 @@ export function projectFiles(project){
   const demo=typeof project.demoRoute==="string"&&/^\/(?:tools|courses|diverse)(?:\/[a-z0-9-]+)*$/.test(project.demoRoute)?project.demoRoute:"";
   if(demo)add("#"+demo,"Prøv verktøyet");
   for(const item of project.links||[]){
-    const local=projectLocalFileURL(item?.url);
+    const local=projectLocalFileURL(item?.url)||projectHostedURL(item?.url);
     add(projectModelRoute(item?.url),item?.label||"Åpne i 3D");
     add(local,item?.label||"Åpne",/\.(?:zip|stl|step)$/.test(local)?"download":'target="_blank" rel="noopener"');
   }
@@ -133,7 +133,7 @@ export function mountProjectScene(root,project){
   for(const type of ["pointerup","pointercancel","lostpointercapture"])stage.addEventListener(type,()=>engine?.release());
 
   status.textContent="Laster 3D-modellen …";
-  import("./scene-engine.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a").then(module=>disposed?null:module.createProjectScene(canvas,config,{reduced,
+  import("./scene-engine.js?v=fe880fc9931b46c7c047d6471d94838b381189c7").then(module=>disposed?null:module.createProjectScene(canvas,config,{reduced,
     offset:narrow=>narrow?{x:0,y:0}:{x:.18,y:.03},
     // Labels stay to the right of the text on wide screens.
     textEdge:()=>matchMedia("(max-width: 760px)").matches?0:body.getBoundingClientRect().right-section.getBoundingClientRect().left+16})).then(created=>{

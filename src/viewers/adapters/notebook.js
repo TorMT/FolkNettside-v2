@@ -1,11 +1,12 @@
-import {pythonSourceURL} from "../python-source.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {escapeHTML,fetchJSON} from "../utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {publicCodePreviewURL,publicCodeRelayURL} from "../ntnu-public-code.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {createDomFinder} from "../dom-search.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {mountPythonCodeCell} from "../python-code-cell.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {createPythonSession} from "../python-session.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {notebookMarkdownHTML} from "../notebook-markdown.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {notebookPreviewCells,notebookSavedOutputs,limitedNotebookText,notebookPNGData} from "../notebook-preview-limits.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {pythonSourceURL} from "../python-source.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {escapeHTML,fetchJSON} from "../utils.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {publicCodePreviewURL,publicCodeRelayURL} from "../ntnu-public-code.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {createDomFinder} from "../dom-search.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {mountPythonCodeCell} from "../python-code-cell.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {createPythonSession} from "../python-session.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {notebookMarkdownHTML,markdownImageURL} from "../notebook-markdown.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {getKaTeX} from "../../vendor/katex.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {notebookPreviewCells,notebookSavedOutputs,limitedNotebookText,notebookPNGData} from "../notebook-preview-limits.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 export const cellText=value=>Array.isArray(value)?value.join(""):String(value||"");
 export function renderNotebookOutput(output={}){
@@ -23,11 +24,13 @@ export function renderNotebookOutput(output={}){
   }
   return html;
 }
-export function renderMarkdownCell(source){
-  return notebookMarkdownHTML(cellText(source));
+export function renderMarkdownCell(source,options){
+  return notebookMarkdownHTML(cellText(source),options);
 }
 export async function render(container,resource,{sessionFactory=createPythonSession}={}){
   const notebook=await fetchJSON(publicCodePreviewURL(resource));
+  // Formulas stay readable as source if the renderer cannot be loaded.
+  const katex=await getKaTeX().catch(()=>null);
   const preview=notebookPreviewCells(notebook.cells);
   const cells=preview.items;
   const session=sessionFactory(),editable=[];
@@ -58,8 +61,15 @@ export async function render(container,resource,{sessionFactory=createPythonSess
     busy=running;runAll.disabled=running;
     for(const {cell} of editable)cell.setRunning(running);
   }
+  let current=null;
+  function halt(){
+    const running=busy?current:null;
+    stopped=true;session.stop();toggle(false);
+    running?.setStatus("Stoppet · Python er startet på nytt");
+  }
   async function execute(entry){
     if(disposed||stopped)return;
+    current=entry.cell;
     entry.cell.setStatus("Kjører …");
     try{
       const result=await session.run(entry.cell.getSource(),{
@@ -72,7 +82,7 @@ export async function render(container,resource,{sessionFactory=createPythonSess
       if(!disposed&&!stopped)entry.cell.showOutput(result);
     }catch(error){
       if(!stopped&&!disposed)entry.cell.showOutput({error:String(error?.message||error),
-        stdout:error.stdout,stderr:error.stderr||String(error)});
+        stdout:error.stdout,stderr:error.stderr||String(error?.message||error)});
       if(!stopped)throw error;
     }
   }
@@ -95,7 +105,7 @@ export async function render(container,resource,{sessionFactory=createPythonSess
           catch{/* output already reported to this cell */}
           finally{toggle(false)}
         },
-        onStop:()=>{stopped=true;session.stop();toggle(false)}
+        onStop:halt
       });
       if(Array.isArray(data.outputs)&&data.outputs.length){
         const previewOutputs=notebookSavedOutputs(data.outputs);
@@ -108,7 +118,7 @@ export async function render(container,resource,{sessionFactory=createPythonSess
       editable.push({cell,index:i});
     }else if(data.cell_type==="markdown"){
       body.className+=" notebook-markdown";
-      body.innerHTML=renderMarkdownCell(data.source);
+      body.innerHTML=renderMarkdownCell(data.source,{katex,imageURL:markdownImageURL(publicCodePreviewURL(resource),data.attachments)});
     }else{
       const pre=document.createElement("pre");pre.textContent=cellText(data.source);body.append(pre);
     }
@@ -129,7 +139,7 @@ export async function render(container,resource,{sessionFactory=createPythonSess
     }catch{/* stop at failed cell; preserve traceback and previous output */}
     finally{toggle(false)}
   });
-  stop.addEventListener("click",()=>{stopped=true;session.stop();toggle(false)});
+  stop.addEventListener("click",halt);
   container.querySelector("[data-nb-reset]").addEventListener("click",()=>{
     stopped=true;session.stop();toggle(false);
     for(const {cell} of editable)cell.setStatus("Python er startet på nytt");

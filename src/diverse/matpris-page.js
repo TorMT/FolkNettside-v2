@@ -1,15 +1,15 @@
-import {compareMatprisEan,groupProductsByEan,searchMatpris,matprisBackendAvailable} from "./matpris-api.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {compareMatprisEan,groupProductsByEan,searchMatpris,matprisBackendAvailable} from "./matpris-api.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
-const money=value=>Number.isFinite(Number(value))
-  ?new Intl.NumberFormat("nb-NO",{style:"currency",currency:"NOK"}).format(Number(value))
-  :"—";
+const money=value=>value>0
+  ?new Intl.NumberFormat("nb-NO",{style:"currency",currency:"NOK"}).format(value)
+  :"Pris mangler";
 
 const esc=value=>String(value??"").replace(/[&<>"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[char]));
 
 function offerLine(item){
-  const unit=Number.isFinite(Number(item.unitPrice))?`${money(item.unitPrice)} / ${esc(item.weightUnit||"enhet")}`:"";
+  const unit=item.unitPrice>0?`${money(item.unitPrice)} / ${esc(item.weightUnit||"enhet")}`:"";
   return `<div class="matpris-offer">
-    <span><strong>${esc(item.store.name)}</strong>${item.store.code?`<small>${esc(item.store.code)}</small>`:""}</span>
+    <span>${item.store.name?`<strong>${esc(item.store.name)}</strong>${item.store.code?`<small>${esc(item.store.code)}</small>`:""}`:""}</span>
     <span><strong>${money(item.price)}</strong><small>${unit||"Pris per vare"}</small></span>
   </div>`;
 }
@@ -22,9 +22,9 @@ function renderGroups(groups){
       <div class="matpris-product-main">
         <small>${esc(group.brand||group.vendor||"")}</small>
         <h3>${esc(group.name)}</h3>
-        <p>${group.ean?`EAN ${esc(group.ean)} · `:""}${group.storeCount} butikk${group.storeCount===1?"":"er"} i søkeresultatet</p>
+        <p>${[group.ean?`EAN ${esc(group.ean)}`:"",group.storeCount?`${group.storeCount} butikk${group.storeCount===1?"":"er"} i søkeresultatet`:""].filter(Boolean).join(" · ")}</p>
       </div>
-      <div class="matpris-product-price"><span>Fra</span><strong>${money(cheapest?.price)}</strong><small>${esc(cheapest?.store?.name||"")}</small></div>
+      <div class="matpris-product-price">${cheapest?.price>0?`<span>Fra</span><strong>${money(cheapest.price)}</strong><small>${esc(cheapest.store.name)}</small>`:'<span class="matpris-no-price">Pris mangler</span>'}</div>
       <div class="matpris-product-actions">
         ${group.ean?`<button class="btn" data-matpris-compare="${esc(group.ean)}">Sammenlign butikker</button><button class="btn" data-matpris-add="${esc(group.ean)}" data-name="${esc(group.name)}">Legg i liste</button>`:""}
       </div>
@@ -100,7 +100,7 @@ export function mountMatpris(root,options={}){
     setStatus("Henter produktdata…","loading");
     try{
       const response=await searchMatpris(q,{sort:sort.value,signal:activeController.signal,fetchImpl:options.fetchImpl,endpoint:options.endpoint});
-      const groups=groupProductsByEan(response.products);
+      const groups=groupProductsByEan(response.products,sort.value);
       results.innerHTML=renderGroups(groups);
       setStatus(`${response.products.length} prisoppføringer · ${groups.length} produktgrupper`,"ok");
       if(globalThis.history&&globalThis.location){
@@ -133,6 +133,8 @@ export function mountMatpris(root,options={}){
   }
 
   form.addEventListener("submit",event=>{event.preventDefault();runSearch()});
+  // A new order applies at once when there is something to sort.
+  sort.addEventListener("change",()=>{if(results.querySelector(".matpris-product"))runSearch()});
   root.addEventListener("click",event=>{
     const compareButton=event.target.closest("[data-matpris-compare]");
     if(compareButton){runCompare(compareButton.dataset.matprisCompare);return}

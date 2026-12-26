@@ -1,7 +1,7 @@
-import {connectCADKeyboard} from "./cad-navigation.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {connectSpaceMouse} from "./spacemouse-webhid.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {spaceMouseMovement} from "./spacemouse-motion.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {readSpaceMouseSettings,writeSpaceMouseSettings} from "./spacemouse-settings.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {connectCADKeyboard} from "./cad-navigation.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {connectSpaceMouse} from "./spacemouse-webhid.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {spaceMouseMovement} from "./spacemouse-motion.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {readSpaceMouseSettings,writeSpaceMouseSettings} from "./spacemouse-settings.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 /** Attach the same desktop CAD navigation to standalone WebGL gear views.
  * This does not rotate actual design objects, only the display camera.
@@ -131,7 +131,7 @@ export function mountStandaloneCADNavigation({
      if(disposed){await selected.disconnect();return}
      session=selected;disconnect.disabled=false;
      canvas.focus({preventScroll:true});
-   }catch(e){if(!disposed)status.textContent=String(e?.message||e)}
+   }catch(e){if(!disposed)status.textContent=/^(?:3D-mus|Fant ingen 3D-mus)/.test(e?.message)?e.message:"Kunne ikke koble til 3D-musen."}
    finally{connecting=false;if(!disposed&&!session)connect.disabled=!globalThis.navigator?.hid}
  });
  disconnect.addEventListener("click",()=>void stop());

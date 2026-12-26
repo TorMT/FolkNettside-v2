@@ -1,9 +1,9 @@
-import {norwegianMessage} from "./messages.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {hydrostaticCurveRows,hydrostaticParticulars} from "../hydro/stability.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {gzMetrics} from "../hydro/gz.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {estimateSmallAngleRollPeriod} from "../hydro/roll-period.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {auditHydroCurve,auditSmallAngleGz} from "../hydro/numerical-audit.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {hydroForcesHTML} from "./hydro-force-diagram.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {norwegianMessage} from "./messages.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {hydrostaticCurveRows,hydrostaticParticulars} from "../hydro/stability.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {gzMetrics} from "../hydro/gz.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {estimateSmallAngleRollPeriod} from "../hydro/roll-period.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {auditHydroCurve,auditSmallAngleGz} from "../hydro/numerical-audit.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {hydroForcesHTML} from "./hydro-force-diagram.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 function esc(value){
   return String(value??"").replace(/[&<>"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[char]));
@@ -14,7 +14,7 @@ export function hydroPreflightHTML(validation){
   const heading=validation.passed?"Skroget er lukket og klart":"Skroget må repareres før hydrostatikken kan regnes";
   const entries=(validation.components||[]).map(item=>{
     const m=item.metrics;
-    const counts=m?`<span>${m.triangleCount} triangles · ${m.boundaryEdges} open edges · ${m.nonManifoldEdges} non-manifold · ${m.windingConflicts} winding conflicts${m.selfIntersections!==null&&m.selfIntersections!==undefined?` · ${m.selfIntersections} triangle collisions`:""}${m.edgeConnectedShells!==null&&m.edgeConnectedShells!==undefined?` · ${m.edgeConnectedShells} edge-connected shells`:""}</span>`:"";
+    const counts=m?`<span>${m.triangleCount} trekanter · ${m.boundaryEdges} åpne kanter · ${m.nonManifoldEdges} kanter med mer enn to flater · ${m.windingConflicts} kanter der flatene vender hver sin vei${m.selfIntersections!==null&&m.selfIntersections!==undefined?` · ${m.selfIntersections} trekanter som krysser hverandre`:""}${m.edgeConnectedShells!==null&&m.edgeConnectedShells!==undefined?` · ${m.edgeConnectedShells} sammenhengende skall`:""}</span>`:"";
     return `<li><strong>${esc(item.name||item.componentId)}</strong>
       ${counts}
       ${item.errors.length?`<ul>${item.errors.map(error=>`<li>${esc(norwegianMessage(error))}</li>`).join("")}</ul>`:""}</li>`;

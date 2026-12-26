@@ -1,6 +1,7 @@
-import {mountBrewingIngredients} from "./brewing/inventory.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {brewingEndpoint,loadBrewingServiceConfig} from "./brewing/backend-config.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {folkBrewingFetch,LEGACY_READ_BASE,NTNU_READ_BASE} from "./brewing/legacy-read-client.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {plainError} from "../platform/plain-error.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {mountBrewingIngredients} from "./brewing/inventory.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {brewingEndpoint,loadBrewingServiceConfig} from "./brewing/backend-config.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {folkBrewingFetch,LEGACY_READ_BASE,NTNU_READ_BASE} from "./brewing/legacy-read-client.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 const LEGACY_BREWING_URL="https://tormt.folk.ntnu.no/diverse/Brygging/";
 const MODULES=[
   "./src/diverse/brewing/legacy/hydrometer-filter.js",
@@ -64,8 +65,8 @@ export function brewingPageHTML({account={}}={}){
           </div>
           <details class="dv-more"><summary>Velg datoer</summary>
             <div class="dv-fields date-filter-group">
-              <label class="form-field"><span>Fra</span><input id="fromDateInput" type="datetime-local"></label>
-              <label class="form-field"><span>Til</span><input id="toDateInput" type="datetime-local"></label>
+              <label class="form-field"><span>Fra</span><input id="fromDateInput" type="date"></label>
+              <label class="form-field"><span>Til</span><input id="toDateInput" type="date"></label>
               <button class="btn action-btn" id="clearDateBtn" type="button">Nullstill datoer</button>
             </div>
           </details>
@@ -196,9 +197,24 @@ export async function mountBrewing(root,{account={},onBack=()=>{}}={}){
     settings.ntnuReadProxy.base===NTNU_READ_BASE;
   const legacyRead=!ntnuRead&&settings?.legacyReadProxy?.enabled===true&&
     settings.legacyReadProxy.base===LEGACY_READ_BASE;
-  const backendFetch=(url,options)=>folkBrewingFetch(url,options);
+  // Anything that arrives proves the server is there, also if the first check timed out.
+  let arrived=false;
+  const readyNote=()=>{
+    if(disposed||!note)return;
+    note.textContent=ntnuRead||legacyRead?"Bare lesing: du kan se dataene, men ikke lagre herfra.":"";
+    note.dataset.kind="ready";
+  };
+  const backendFetch=async(url,options)=>{
+    const response=await folkBrewingFetch(url,options);
+    if(response.ok&&(response.headers.get("content-type")||"").includes("json")){
+      arrived=true;
+      if(note?.dataset.kind==="preview")readyNote();
+    }
+    return response;
+  };
   globalThis.FolkBrewingEndpoint=endpoint;
   globalThis.FolkBrewingFetch=backendFetch;
+  globalThis.FolkPlainError=plainError;
   globalThis.FolkBrewingPrivateProxy=legacyRead;
   if(legacyRead||ntnuRead){
     for(const id of ["downloadLogBtn","saveStorageConfigBtn","saveLogDriveBtn",
@@ -231,14 +247,15 @@ export async function mountBrewing(root,{account={},onBack=()=>{}}={}){
       note.textContent="Kobler til bryggeserveren …";
       note.dataset.kind="loading";
       try{
-        const response=await backendFetch(raptEndpoint+"?days=1",{method:"GET",cache:"no-store",signal:AbortSignal.timeout(7000)});
+        const response=await backendFetch(raptEndpoint+"?days=1",{method:"GET",cache:"no-store",signal:AbortSignal.timeout(20000)});
         const type=response.headers.get("content-type")||"";
         if(!response.ok||!type.includes("json"))throw new Error("Uventet svar");
         const payload=await response.json();
         if(!payload||typeof payload!=="object"||Array.isArray(payload))throw new Error("Uventet svar");
-        if(!disposed){note.textContent=ntnuRead||legacyRead?"Bare lesing: du kan se dataene, men ikke lagre herfra.":"";note.dataset.kind="ready";}
+        readyNote();
       }catch(error){
-        if(!disposed){note.textContent="Får ikke kontakt med bryggeserveren akkurat nå. Råvarelageret virker fortsatt."+(/logg inn/i.test(String(error.message))?" Du må logge inn som eier for å lese bryggedata.":"");note.dataset.kind="preview";}
+        if(arrived)readyNote();
+        else if(!disposed){note.textContent="Får ikke kontakt med bryggeserveren akkurat nå. Råvarelageret virker fortsatt."+(/logg inn/i.test(String(error.message))?" Du må logge inn som eier for å lese bryggedata.":"");note.dataset.kind="preview";}
       }
     }
   }catch(error){
@@ -255,7 +272,7 @@ export async function mountBrewing(root,{account={},onBack=()=>{}}={}){
     if(globalThis.FolkBrewingEndpoint===endpoint)delete globalThis.FolkBrewingEndpoint;
     if(globalThis.FolkBrewingFetch===backendFetch)delete globalThis.FolkBrewingFetch;
     if(legacyRead)delete globalThis.FolkBrewingPrivateProxy;
-    for(const key of ["BrewingApp","BrewingHydrometerFilter","HydrometerIntelligence","BrewingHydrometerRender","BrewingGoogleDrive","BrewingLogTools","BrewingLogViewer","BrewingRecipeEngine","BrewingSandalenTools"]){
+    for(const key of ["FolkPlainError","BrewingApp","BrewingHydrometerFilter","HydrometerIntelligence","BrewingHydrometerRender","BrewingGoogleDrive","BrewingLogTools","BrewingLogViewer","BrewingRecipeEngine","BrewingSandalenTools"]){
       try{delete window[key]}catch{}
     }
   };

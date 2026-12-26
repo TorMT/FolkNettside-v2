@@ -1,4 +1,4 @@
-import {stressRGB,interpolateGirderAt} from "../structure/hull-contours.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {stressRGB,interpolateGirderAt} from "../structure/hull-contours.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -58,7 +58,7 @@ export function hullGirderActionDiagram(girder,{metric="moment",width=880,height
     'aria-label="'+esc(label)+" langs skipet, "+unit+'. Hopp fra punktlaster vises.">'+
     '<path d="M'+pad+" "+axis+"H"+(width-pad)+'" stroke="var(--line-strong)" stroke-dasharray="5 5"/>'+
     '<text x="'+pad+'" y="19" font-size="12" fill="var(--ink-2)">'+esc(label)+" · "+unit+'</text>'+
-    '<text x="'+pad+'" y="36" font-size="11" fill="var(--ink-3)">peak ±'+fmt(range/1000,3)+" "+unit+'</text>'+
+    '<text x="'+pad+'" y="36" font-size="11" fill="var(--ink-3)">størst ±'+fmt(range/1000,3)+" "+unit+'</text>'+
     '<path d="'+path+'" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>'+
     '<text x="'+pad+'" y="'+(height-8)+'" font-size="11" fill="var(--ink-2)">X '+fmt(x0,2)+'</text>'+
     '<text x="'+(width-pad)+'" y="'+(height-8)+'" text-anchor="end" font-size="11" fill="var(--ink-2)">X '+fmt(x1,2)+'</text>'+
@@ -239,7 +239,7 @@ export function hullGirderPanelHTML({caseInput={},result=null,error="",modelName
         <label><span>Vannets tetthet (kg/m³)</span><input id="girder-pressure-density" type="number" min="1" step="any" value="${esc(values.pressureDensity)}"></label>
         <label><span>Snitt langs skipet, 2–24</span><input id="girder-pressure-sections" type="number" min="2" max="24" step="1" value="${esc(values.pressureSections)}"></label>
       </div>
-      <p class="muted">Only validated outward hull triangles are pressure-integrated. The same vertical force and its X first moment are transferred to the beam; pressure strips are exact X slices with additional moment-preserving nodal force pairs. Structural E/I and baseline uniform hull mass remain assumptions.</p>
+      <p class="muted">Vanntrykket summeres over skroget og overføres til bjelken, slik at loddrett kraft og moment langs skipet bevares. Stivheten og en jevnt fordelt skrogmasse er fortsatt antakelser.</p>
       <p class="muted">Et flytende skip regnes bare når krefter og momenter er i balanse. Ellers får du beskjed i stedet for et galt svar.</p>
     </section>
     <div class="hydro-cg-grid">
@@ -251,29 +251,29 @@ export function hullGirderPanelHTML({caseInput={},result=null,error="",modelName
     </div>
     <details class="hull-girder-section-editor">
       <summary>Tverrsnitt med plater og stivere</summary>
-      <p class="muted">Define the actual longitudinal structural cross-section per X interval. Y/Z coordinates, dimensions and thicknesses are in metres. Repeat X interval for each member; intervals must cover the full beam.</p>
+      <p class="muted">Skriv platene og stiverne som går langs skipet, per X-intervall. Mål og tykkelser er i meter. Gjenta intervallet for hver del. Intervallene må dekke hele bjelken.</p>
       <label class="field"><span>Plater og stivere, én per linje</span>
         <textarea id="girder-section-members" spellcheck="false" rows="8" placeholder="plate,0,5,-2,1,2,1,.012,210,7850&#10;plate,0,5,-2,-1,-2,1,.01,210,7850&#10;stiffener,0,5,0,-.8,.12,.15,210,7850">${esc(values.sectionText)}</textarea></label>
       <div id="girder-section-sketch"></div>
-      <small>Plate: <code>plate, x0, x1, y0, z0, y1, z1, thickness, E_GPa, density_kg_m3</code></small>
-      <small>Rektangulær stiver: <code>stiffener, x0, x1, y_c, z_c, width_y, height_z, E_GPa, density_kg_m3</code></small>
+      <small>Plate: <code>plate, x0, x1, y0, z0, y1, z1, tykkelse, E (GPa), tetthet (kg/m³)</code></small>
+      <small>Rektangulær stiver: <code>stiffener, x0, x1, y, z, bredde, høyde, E (GPa), tetthet (kg/m³)</code></small>
       <label class="field"><span>Bruk av den beregnede stålvekten</span>
         <select id="girder-section-mass-mode">
           <option value="independent" ${values.sectionMassMode==="independent"?"selected":""}>Bare stivhet, behold skrogmassen jeg har skrevet inn</option>
           <option value="derived" ${values.sectionMassMode==="derived"?"selected":""}>Bruk stålvekten som skrogmasse når masse og LCG stemmer</option>
         </select></label>
-      <p class="muted">Nonempty structural members replace the manual EI station table. The general E input defines the equivalent-I reference modulus; each member retains its own E for bending stresses. General I and c become fallback values.</p>
+      <p class="muted">Når du har lagt inn deler her, brukes de i stedet for tabellen for EI. E over er referansen for ekvivalent I, mens hver del beholder sin egen E i spenningene. I og c over brukes da ikke.</p>
       <p class="muted">Overlappende stål blir funnet og må rettes først. Kanter kan møtes. Åpninger, korrosjon, effektiv bredde og knekking er ikke med. Maskineri og utstyr er ikke med i stålvekten.</p>
     </details>
     <details class="hull-girder-profiles">
       <summary>Stivhet og masse langs skipet</summary>
       <p class="muted">Valgfrie tabeller med ett intervall per linje. Uten tabell brukes samme stivhet og masse langs hele skipet. En tabell må dekke hele lengden uten hull eller overlapp.</p>
       <label class="field"><span>Tverrsnitt: x0 [m], x1 [m], E [GPa], I [m⁴]</span>
-        <textarea id="girder-stiffness-profile" spellcheck="false" rows="4" placeholder="e.g. 0, 5, 210, 0.10&#10;5, 10, 210, 0.15">${esc(values.stiffnessText)}</textarea></label>
+        <textarea id="girder-stiffness-profile" spellcheck="false" rows="4" placeholder="0, 5, 210, 0.10&#10;5, 10, 210, 0.15">${esc(values.stiffnessText)}</textarea></label>
       <p class="muted">Bruk målte eller beregnede verdier. Skallet i modellen sier ikke noe om platetykkelse eller skott.</p>
       <label class="field"><span>Skrogmasse: x0 [m], x1 [m], masse [t/m]</span>
-        <textarea id="girder-mass-profile" spellcheck="false" rows="4" placeholder="e.g. 0, 5, 2&#10;5, 10, 8">${esc(values.massProfileText)}</textarea></label>
-      <p class="muted">The mass integral must equal baseline hull mass above; the profile LCG must equal hull CG X. Added masses stay separate, including graphical area loads. Profiles are never normalized to fit input automatically.</p>
+        <textarea id="girder-mass-profile" spellcheck="false" rows="4" placeholder="0, 5, 2&#10;5, 10, 8">${esc(values.massProfileText)}</textarea></label>
+      <p class="muted">Summen i tabellen må være lik skrogmassen over, og tyngdepunktet må stemme med tyngdepunkt x. Laster du legger til kommer i tillegg. Tabellen skaleres aldri automatisk.</p>
     </details>
     <button class="btn" id="girder-run" type="button">Regn ut</button>
     <button class="btn" id="girder-frame-example" type="button">Vis 2D-ramme</button>
@@ -281,7 +281,7 @@ export function hullGirderPanelHTML({caseInput={},result=null,error="",modelName
        <option value="stress">Bøyespenning (MPa)</option>
        <option value="off">Vanlig farge</option>
     </select></label>
-    ${error?`<p class="hydro-solve-error" role="alert">${esc(error)}</p>`:""}
+    ${error?`<p class="hydro-solve-error">${esc(error)}</p>`:""}
     <p class="muted">Tabellene må dekke hele skipet og stemme med masse og LCG.</p>
     <p class="muted">E, I, opplagring og vekt er dine tall. Styrken kan ikke leses ut av 3D-modellen alene.</p>`;
   const results=result?`<div class="hull-fem-results">
@@ -300,7 +300,7 @@ export function hullGirderPanelHTML({caseInput={},result=null,error="",modelName
         <thead><tr><th>X-intervall (m)</th><th>Nøytralakse Z (m)</th><th>EI (N·m²)</th><th>Masse (t/m)</th></tr></thead>
         <tbody>${result.sectionModel.sections.map(sec=>`<tr><td>${fmt(sec.x0,2)} – ${fmt(sec.x1,2)}</td><td>${fmt(sec.zNeutral,3)}</td><td>${fmt(sec.EI,0)}</td><td>${fmt(sec.tonnesPerM,4)}</td></tr>`).join("")}</tbody>
       </table></div>
-      <p class="muted">Bending fibre stress uses each member's E and distance to the composite elastic NA. The equivalent I is referenced to the entered general E; mixed-material section inertia differs from purely geometric I.</p>
+      <p class="muted">Spenningen regnes med E for hver del og avstanden til den felles nøytralaksen. Ekvivalent I gjelder E over, så med flere materialer er den ikke den rent geometriske.</p>
     </details>`:""}
     ${hullGirderProfileDiagram(result)}
     ${result.buoyancyTransfer?hullGirderLoadDiagram(result):""}
@@ -319,6 +319,6 @@ export function hullGirderPanelHTML({caseInput={},result=null,error="",modelName
        Modell: ${esc(modelName)}.</p>
     <div class="readout"><span>Sum av opplagerkrefter</span><strong>${fmt(result.reactionN/1000,3)} kN</strong></div>
     <div class="readout"><span>Tyngde</span><strong>${fmt(result.gravityForceN/1000,3)} kN</strong></div>
-    </div>`:`<div class="engineering-empty-analysis"><strong>Ikke regnet ut ennå</strong><p>Fyll inn masse, E, I og avstand til ytterste fiber, og trykk Regn ut.</p></div>`;
+    </div>`:`<div class="engineering-empty-analysis">${error?`<strong>Kunne ikke regne ut</strong><p role="alert">${esc(error)}</p>`:`<strong>Ikke regnet ut ennå</strong><p>Fyll inn masse, E, I og avstand til ytterste fiber, og trykk Regn ut.</p>`}</div>`;
   return {inspector,summary,results,bounds};
 }

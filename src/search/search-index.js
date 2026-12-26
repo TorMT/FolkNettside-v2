@@ -14,8 +14,12 @@ function entry({type,title,subtitle="",keywords=[],route,meta={}}){
   };
 }
 
-export function buildSearchIndex({semesters=[],projects=[],tools=[],diverse=[]}={}){
+export function buildSearchIndex({semesters=[],projects=[],tools=[],diverse=[],pages=[]}={}){
   const entries=[];
+
+  for(const page of pages){
+    entries.push(entry({type:"page",title:page.label,subtitle:page.text||"",keywords:page.keywords||[],route:page.route}));
+  }
 
   for(const module of diverse){
     entries.push(entry({
@@ -99,7 +103,7 @@ function scoreEntry(item,tokens,query){
     else if(subtitle.includes(token))score+=4;
     else score+=2;
   }
-  score+=item.type==="course"?3:item.type==="project"?2:item.type==="tool"?2:item.type==="diverse"?2:0;
+  score+=item.type==="course"?3:item.type==="project"?2:item.type==="tool"?2:item.type==="diverse"?2:item.type==="page"?2:0;
   return score;
 }
 

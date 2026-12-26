@@ -1,20 +1,20 @@
-import {norwegianMessage} from "./messages.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {MUNIN_PARTS,annotateMunin} from "./munin-parts.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {DIVE_PARTS,annotateDive} from "./dive-parts.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {DPV_PARTS,annotateDpv} from "./dpv-parts.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {parseCADBuffer,isCADFile} from "../model/parsers/cad-runtime.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {parseGLB} from "../model/parsers/gltf.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {parseSTL} from "../model/parsers/stl.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {formatMeters,modelExtentMeters,unitPlausibilityAdvisory} from "../model/model-extent.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {parse3MF} from "../model/parsers/three-mf.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {renderModelWorkbench} from "../viewers/model-workbench.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {renderFusionPackage} from "../viewers/fusion-package-view.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {parseFusionEngineeringBundle} from "../model/parsers/fusion-engineering-bundle.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {fusionEngineeringReportHTML} from "./fusion-engineering-report.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {downloadFusionScriptPackage} from "./fusion-installer.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {mountAutodeskHubBrowser} from "./fusion-hub-browser.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {createModelDocument} from "../model/model-document.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {boxMesh} from "../hydro/fixtures.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {norwegianMessage} from "./messages.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {MUNIN_PARTS,annotateMunin} from "./munin-parts.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {DIVE_PARTS,annotateDive} from "./dive-parts.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {DPV_PARTS,annotateDpv} from "./dpv-parts.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {parseCADBuffer,isCADFile} from "../model/parsers/cad-runtime.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {parseGLB} from "../model/parsers/gltf.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {parseSTL} from "../model/parsers/stl.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {formatMeters,modelExtentMeters,unitPlausibilityAdvisory} from "../model/model-extent.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {parse3MF} from "../model/parsers/three-mf.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {renderModelWorkbench} from "../viewers/model-workbench.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {renderFusionPackage} from "../viewers/fusion-package-view.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {parseFusionEngineeringBundle} from "../model/parsers/fusion-engineering-bundle.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {fusionEngineeringReportHTML} from "./fusion-engineering-report.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {downloadFusionScriptPackage} from "./fusion-installer.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {mountAutodeskHubBrowser} from "./fusion-hub-browser.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {createModelDocument} from "../model/model-document.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {boxMesh} from "../hydro/fixtures.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 /** Verified public originals on the NTNU file server; never mirrored to GitHub. */
 export const MUNIN_CAD_SOURCES=Object.freeze({
@@ -43,7 +43,7 @@ export function cadToolHTML(){
    <label>Modellfil <input id="cad-import-file" type="file"
      accept=".step,.stp,.iges,.igs,.brep,.stl,.3mf,.f3d,.f3z,.zip"></label>
    <label>Enhet i filen (STL og BREP)
-    <select id="cad-brep-units"><option value="millimeter">mm</option><option value="meter">m</option><option value="inch">in</option><option value="centimeter">cm</option></select>
+    <select id="cad-brep-units"><option value="millimeter">mm</option><option value="meter">m</option><option value="inch">tommer</option><option value="centimeter">cm</option></select>
    </label>
    <button class="btn" id="cad-import-cancel" type="button" disabled>Avbryt</button>
   </div>
@@ -89,7 +89,6 @@ export function cadToolHTML(){
  </div>
  <section class="cad-fusion-quickstart" aria-labelledby="cad-fusion-heading">
    <header class="cad-fusion-quickstart-head"><div>
-     <span class="project-kicker">Fra Fusion 360</span>
      <h2 id="cad-fusion-heading">Få med masse og treghet fra Fusion</h2>
      <p>Skriptet henter form, masse, volum, tyngdepunkt og treghet fra modellen du har åpen i Fusion. <strong>Det virker med studentlisens, og ingenting lastes opp.</strong></p>
    </div><button class="btn primary" id="cad-fusion-install" type="button">Last ned skriptet</button></header>
@@ -118,7 +117,8 @@ export function importSummary(documentModel){
   const extent=modelExtentMeters(documentModel);
   const size=extent?" · "+extent.size.map(formatMeters).join(" × "):"";
   const advisory=unitPlausibilityAdvisory(extent,documentModel.unit);
-  return "Åpnet "+parts+" deler · "+documentModel.unit+size+
+  const unit={inch:"tommer"}[documentModel.unit]||documentModel.unit;
+  return "Åpnet "+parts+(parts===1?" del · ":" deler · ")+unit+size+
     "."+(advisory?" Sjekk enheten: "+norwegianMessage(advisory):"");
 }
 /** `open:"dykkecomputer"` or `open:"dpv"` loads that example straight away (route /engineering/cad/<name>). */
@@ -160,6 +160,15 @@ export function mountCADTool(root,{open=""}={}){
    stage.append(box);
    box.querySelector("[data-cad-demo]").addEventListener("click",()=>void loadDemo());
  }
+ // On a phone the view is scrolled into sight, so it must say what is loading and offer to stop.
+ function showBusy(){
+   const box=document.createElement("div");
+   box.className="cad-empty-state";
+   box.innerHTML='<strong></strong><button class="btn" type="button" data-cad-busy-cancel>Avbryt</button>';
+   box.querySelector("strong").textContent=status.textContent;
+   box.querySelector("button").addEventListener("click",()=>onCancel());
+   stage.replaceChildren(box);
+ }
  async function presentModel(documentModel,current){
    if(current!==request||disposed)return;
    const rendered=await renderModelWorkbench(stage,documentModel,{mobileCompact:true});
@@ -195,6 +204,7 @@ export function mountCADTool(root,{open=""}={}){
    const current=++request;stop();stage.replaceChildren();
    controller=new AbortController();cancel.disabled=false;
    status.textContent="Laster dykkecomputeren…";
+   showBusy();
    stage.scrollIntoView({block:"start",behavior:"instant"});
    const activeController=controller;
    const timeout=setTimeout(()=>activeController.abort(),30000);
@@ -222,6 +232,7 @@ export function mountCADTool(root,{open=""}={}){
    const current=++request;stop();stage.replaceChildren();
    controller=new AbortController();cancel.disabled=false;
    status.textContent="Laster DPV-en…";
+   showBusy();
    stage.scrollIntoView({block:"start",behavior:"instant"});
    const activeController=controller;
    const timeout=setTimeout(()=>activeController.abort(),30000);
@@ -249,6 +260,7 @@ export function mountCADTool(root,{open=""}={}){
    const current=++request;stop();stage.replaceChildren();
    controller=new AbortController();cancel.disabled=false;
    status.textContent="Henter full STEP fra NTNU (19 MB)…";
+   showBusy();
    stage.scrollIntoView({block:"start",behavior:"instant"});
    const activeController=controller;
    const timeout=setTimeout(()=>activeController.abort(),120000);
@@ -258,6 +270,7 @@ export function mountCADTool(root,{open=""}={}){
      const buffer=await response.arrayBuffer();
      if(current!==request||disposed)return;
      status.textContent="Tesselerer STEP med OpenCascade…";
+     showBusy();
      const documentModel=await parseCADBuffer(buffer,"dykkecomputer-revB3-sammenstilling.step",{format:"step",signal:controller.signal});
      if(current!==request||disposed)return;
      await presentModel(documentModel,current);
@@ -273,6 +286,7 @@ export function mountCADTool(root,{open=""}={}){
    const current=++request;stop();stage.replaceChildren();
    controller=new AbortController();cancel.disabled=false;
    status.textContent="Laster Munin…";
+   showBusy();
    stage.scrollIntoView({block:"start",behavior:"instant"});
    const activeController=controller;
    const timeout=setTimeout(()=>activeController.abort(),30000);
@@ -288,7 +302,7 @@ export function mountCADTool(root,{open=""}={}){
      if(current!==request||disposed)return;
      await presentModel(annotateMunin(model),current);
      if(current===request&&!disposed)status.textContent="Munin lastet · "+
-       model.components.filter(c=>c.geometry).length+" deler · meter. Dra for å rotere, bruk Fit for å vise hele modellen.";
+       model.components.filter(c=>c.geometry).length+" deler · meter. Dra for å rotere, og tilpass visningen for å se hele modellen.";
    }catch(error){
      if(current===request&&!disposed){
        status.textContent="Kunne ikke åpne Munin: "+norwegianMessage(error)+". Prøv igjen eller bruk originaltegningen og lokal import.";
@@ -305,7 +319,7 @@ export function mountCADTool(root,{open=""}={}){
    const ext=file.name.split(".").pop().toLowerCase();
    lastUnitlessFile=/^(stl|step|stp|iges|igs|brep)$/.test(ext)?file:null;
    controller=new AbortController();cancel.disabled=false;
-   status.textContent="Reading "+file.name+" locally…";
+   status.textContent="Leser "+file.name+" i nettleseren…";
    try{
      const fusion=ext==="f3d"||ext==="f3z"||ext==="zip";
      if(file.size>((fusion||isCADFile(file.name))?55:25)*1024*1024)throw Error("Filen er for stor");
@@ -327,9 +341,9 @@ export function mountCADTool(root,{open=""}={}){
        const result=await renderModelWorkbench(viewer,documentModel,{mobileCompact:true});
        if(current!==request||disposed){result?.cleanup?.();return}
        cleanup=result?.cleanup||(()=>{});
-       status.textContent="Egenskaper fra Fusion er åpnet · "+
-         documentModel.components.filter(c=>c.geometry).length+
-         " deler vises.";
+       const shown=documentModel.components.filter(c=>c.geometry).length;
+       status.textContent="Egenskaper fra Fusion er åpnet · "+shown+
+         (shown===1?" del vises.":" deler vises.");
        return;
      }
      if(fusion){
@@ -387,7 +401,7 @@ export function mountCADTool(root,{open=""}={}){
      if(!disposed)installerStatus.textContent="Lastet ned. Pakk ut mappen FolkNetFusion, legg den til i Fusion og kjør den.";
    }catch(error){
      if(!disposed)installerStatus.textContent="Skriptet kunne ikke lages: "+
-       norwegianMessage(error)+". Use the Python script link instead.";
+       norwegianMessage(error)+". Bruk heller lenken til Python-skriptet.";
    }finally{if(!disposed)installer.disabled=false}
  };
  showEmpty();

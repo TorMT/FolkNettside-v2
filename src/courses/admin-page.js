@@ -1,6 +1,22 @@
-import {escapeHTML as esc} from "../viewers/utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {checkCourseAdmin,saveCourseLabel,deleteCourseLabel} from "../platform/folk-course-admin.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
-import {getFolkAccountSnapshot,initializeFolkAccount} from "../platform/folkside-auth.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {escapeHTML as esc} from "../viewers/utils.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {checkCourseAdmin,saveCourseLabel,deleteCourseLabel} from "../platform/folk-course-admin.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {getFolkAccountSnapshot,initializeFolkAccount} from "../platform/folkside-auth.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+import {accountMessage} from "../settings/messages.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
+
+const ERRORS=[
+  [/^FolkNet metadata HTTP (\d+)/,"Tjeneren svarte med en feil (HTTP $1)."],
+  [/^Admin access denied/,"Kontoen har ikke administratorrettigheter."],
+  [/^Account changed/,"Kontoen ble byttet underveis. Ingenting mer ble gjort."],
+  [/^Change not confirmed/,"Tjeneren bekreftet ikke endringen. Last siden på nytt og sjekk."],
+  [/^No matching course-label override/,"Det er ikke lagret noe eget navn her, så det er ingenting å tilbakestille."],
+  [/^Invalid course label/,"Teksten kan ikke lagres. Sjekk at den ikke er tom eller for lang."],
+  [/aborted|timed out|timeout/i,"Tjeneren svarte ikke i tide. Prøv igjen."]
+];
+export function courseAdminMessage(error){
+  const text=String(error?.message||error);
+  const found=ERRORS.find(([pattern])=>pattern.test(text));
+  return found?found[1].replace("$1",text.match(found[0])[1]??""):accountMessage(text);
+}
 
 export function courseAdminTargets(course){
   if(!course||!Number.isInteger(Number(course.semester))||!course.code)return [];
@@ -42,7 +58,7 @@ export async function mountCourseAdmin(host,{semesters=[]}={}){
   host.textContent="Kontrollerer administratorrettigheter …";
   let admin;
   try{admin=await checkCourseAdmin()}catch(error){
-    if(host.isConnected)host.textContent="Kan ikke kontrollere adminrettigheter: "+String(error.message||error);
+    if(host.isConnected)host.textContent="Kan ikke kontrollere adminrettigheter. "+courseAdminMessage(error);
     return;
   }
   if(!host.isConnected)return;
@@ -102,7 +118,7 @@ export async function mountCourseAdmin(host,{semesters=[]}={}){
       status.textContent="Endringen er lagret. Oppdaterer kursoversikten …";
       window.location.reload();
     }catch(error){
-      if(host.isConnected)status.textContent=String(error.message||error);
+      if(host.isConnected)status.textContent=courseAdminMessage(error);
       busy(false);
     }
   };

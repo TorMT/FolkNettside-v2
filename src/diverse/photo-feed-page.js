@@ -1,4 +1,4 @@
-import {filterPhotoAlbums,publishedAlbums,photoCarouselWindow} from "./photo-feed-model.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {filterPhotoAlbums,publishedAlbums,photoCarouselWindow} from "./photo-feed-model.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 const MANIFEST="./data/diverse/photo-feed.json";
 const CONFIG="./data/diverse/photo-feed-config.json";
@@ -172,6 +172,19 @@ export function mountPhotoFeed(root,{onBack=()=>{}}={}){
     if(button&&selected){const album=findAlbum(selected);if(album)moveModal(album,Number(button.dataset.photoModalStep));}
   },{signal});
   dialog.addEventListener("close",()=>{selected=null;},{signal});
+  let modalStart=null;
+  dialog.addEventListener("touchstart",event=>{
+    modalStart=event.touches.length===1?{x:event.touches[0].clientX,y:event.touches[0].clientY}:null;
+  },{passive:true,signal});
+  dialog.addEventListener("touchend",event=>{
+    const begin=modalStart;modalStart=null;
+    if(!begin||!selected||!event.changedTouches.length)return;
+    const dx=event.changedTouches[0].clientX-begin.x,dy=event.changedTouches[0].clientY-begin.y;
+    if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.3){
+      const album=findAlbum(selected);
+      if(album)moveModal(album,dx<0?1:-1);
+    }
+  },{passive:true,signal});
   dialog.addEventListener("keydown",event=>{
     if(!selected)return;
     const album=findAlbum(selected);

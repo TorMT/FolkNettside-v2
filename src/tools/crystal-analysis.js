@@ -1,4 +1,4 @@
-import {crystalPreset,crystalType,distance3} from "./crystal-structures-core.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {crystalPreset,crystalType,distance3} from "./crystal-structures-core.js?v=fe880fc9931b46c7c047d6471d94838b381189c7";
 
 export const MANUAL_ATOMS={
   fe:{label:"Fe",species:"Fe",radius:.14,color:"#ff9a5c"},
@@ -31,7 +31,9 @@ export function millerPlane(h,k,l){
   const length=Math.hypot(...raw);
   if(length<1e-12)throw new Error("Miller indices cannot all be zero");
   const normal=raw.map(value=>value/length);
-  const point=raw.map(value=>value===0?.5:Math.min(1,Math.max(0,1/value)));
+  // The plane h·x + k·y + l·z = 1 in cell units; a negative index counts from the far side of the cell.
+  const offset=1+raw.reduce((sum,value)=>sum+Math.min(0,value),0);
+  const point=raw.map(value=>value*offset/(length*length));
   return {label:`(${raw.join(" ")})`,indices:raw,normal,point};
 }
 
@@ -148,7 +150,36 @@ function composition(sites){
   return Object.fromEntries([...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0])));
 }
 
-export function analyzeCrystal({structureId,preset=null,baseSites=[],edits=[]}){
+/** Neighbours in the closest shell around a position, in a list that already holds the periodic images. */
+export function shellSize(pool,pos,tolerance=.1){
+  const distances=pool.filter(site=>site.active!==false).map(site=>distance3(site.pos,pos)).filter(value=>value>1e-6);
+  if(!distances.length)return 0;
+  const limit=Math.min(...distances)*(1+tolerance);
+  return distances.filter(value=>value<=limit).length;
+}
+
+/**
+ * Coordination number per species in the endless crystal: the shown block repeats along
+ * latticeVectors. Added atoms are not part of the lattice and are counted on their own.
+ */
+export function latticeCoordination(sites,latticeVectors){
+  const isAdded=site=>site.source==="manual"||site.source==="interstitial";
+  const host=sites.filter(site=>!isAdded(site)&&site.active!==false);
+  const pool=periodicImageSites(host,latticeVectors,{range:1,tolerance:1e-6});
+  const found={};
+  for(const site of host){
+    const count=shellSize(pool,site.pos);
+    const list=(found[site.species]||={});
+    list[count]=(list[count]||0)+1;
+  }
+  const bySpecies=Object.fromEntries(Object.entries(found).sort().map(([species,list])=>
+    [species,Number(Object.entries(list).sort((a,b)=>b[1]-a[1]||b[0]-a[0])[0][0])]));
+  const added=sites.filter(site=>isAdded(site)&&site.active!==false)
+    .map(site=>({species:site.species,neighbours:shellSize(pool,site.pos)}));
+  return {bySpecies,added};
+}
+
+export function analyzeCrystal({structureId,preset=null,baseSites=[],edits=[],latticeVectors=null}){
   const structure=crystalType(structureId);
   const presetData=preset?crystalPreset(preset):null;
   const edited=applyCrystalEdits(baseSites,edits);
@@ -166,6 +197,7 @@ export function analyzeCrystal({structureId,preset=null,baseSites=[],edits=[]}){
     markers:edited.markers.length,
     defects:defectCounts,
     description:structure?.description||"",
+    lattice:latticeVectors?latticeCoordination(edited.sites,latticeVectors):null,
     identification:identifyCrystal({structureId,sites:edited.sites,edits})
   };
 }
@@ -199,6 +231,7 @@ const COMMON_CRYSTALS=[
   {key:"fcc",name:"FCC (Face-Centered Cubic)",cn:12,speciesCounts:[1]},
   {key:"bcc",name:"BCC (Body-Centered Cubic)",cn:8,speciesCounts:[1]},
   {key:"sc",name:"SC (Simple Cubic)",cn:6,speciesCounts:[1]},
+  {key:"hcp",name:"HCP (Hexagonal Close-Packed)",cn:12,speciesCounts:[1]},
   {key:"diamond",name:"Diamond / tetrahedral",cn:4,speciesCounts:[1,2]},
   {key:"nacl",name:"NaCl (Rock Salt)",cn:6,speciesCounts:[2],ratio:[1,1]},
   {key:"cscl",name:"CsCl",cn:8,speciesCounts:[2],ratio:[1,1]},
