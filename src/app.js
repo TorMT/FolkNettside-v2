@@ -420,7 +420,7 @@ function blockedEngineeringWorkspaceHTML(documentModel,mode,capability){
       ${requirements}
     </aside>
     <section class="results">
-      <div class="results-summary"><strong>Ingen resultat</strong><div class="readout"><span>Model</span><strong>${documentModel.name}</strong></div></div>
+      <div class="results-summary"><strong>Ingen resultat</strong><div class="readout"><span>Modell</span><strong>${documentModel.name}</strong></div></div>
       <div class="engineering-empty-analysis"><strong>Kan ikke regnes ut for denne modellen</strong><p>${capability.reason||"Modellen mangler det som trengs."}</p></div>
     </section>
   </main>`;
@@ -1399,6 +1399,22 @@ function engineeringStartPage(){
   });
 }
 
+/** Thrusters built from many small parts (T200) get one row per group, not one per part. */
+function thrusterRowsHTML(thrusters,current){
+  const groups=new Map();
+  for(const component of thrusters){
+    const group=component.metadata?.viewerGroup;
+    const key=group||component.id;
+    if(!groups.has(key))groups.set(key,{component,name:group?group.split(" / ").pop():component.name,parts:0,selected:false});
+    const row=groups.get(key);
+    row.parts++;row.selected||=component.id===current?.id;
+  }
+  return [...groups.values()].map(row=>{
+    const semantic=componentSemantic(row.component);
+    return `<div class="tree-row ${row.selected?"selected":""}" data-propulsion-component="${row.component.id}"><span>◎</span><span class="tree-row-copy">${row.name}<small>${row.parts>1?row.parts+" deler":semantic.subtype||semantic.role}</small></span></div>`;
+  }).join("");
+}
+
 async function engineeringPage(){
   const renderId=++engineeringRenderId;
   engineeringCleanup?.();
@@ -1795,17 +1811,17 @@ async function engineeringPage(){
           ${engineeringBarHTML(true)}
           <section class="viewport"><div id="engineering-scene" class="engineering-scene"></div><div class="hud">Propulsjon</div></section>
           <aside class="inspector">
-            <h3>${sourceThruster?.name||"Propulsjon"}</h3>
+            <h3>${sourceThruster?.metadata?.viewerGroup?.split(" / ").pop()||sourceThruster?.name||"Propulsjon"}</h3>
             <div class="readout"><span>Type</span><strong>${sourceSemantic?.subtype||"thruster"}</strong></div>
             <div class="readout"><span>Merkeeffekt</span><strong>${Number.isFinite(ratedPower)?ratedPower+" kW":"—"}</strong></div>
-            <div class="readout"><span>Node i modellen</span><strong>${sourceThruster.sourceObjectId||"—"}</strong></div>
+            <div class="readout"><span>ID i filen</span><strong>${sourceThruster.sourceObjectId||"—"}</strong></div>
             <div class="readout"><span>Skyvekraft</span><strong class="status-warn">${hasForceModel?"Configured":"Mangler"}</strong></div>
             <p class="muted hydro-note">${capability.reason||"Modellen viser hvor thrusteren står, men ikke hvor stor skyvekraften er."}</p>
             ${capability.requirements?.length?`<div class="engineering-requirements"><strong>Dette trengs først</strong><ul>${capability.requirements.map(item=>`<li>${item}</li>`).join("")}</ul></div>`:""}
           
           <details class="about-case" open><summary>Om modellen</summary>
             <div class="tree-label">Thrustere</div>
-            ${thrusters.map(component=>{const semantic=componentSemantic(component);return `<div class="tree-row ${component.id===sourceThruster.id?"selected":""}" data-propulsion-component="${component.id}"><span>◎</span><span class="tree-row-copy">${component.name}<small>${semantic.subtype||semantic.role}</small></span></div>`}).join("")}
+            ${thrusterRowsHTML(thrusters,sourceThruster)}
           </details></aside>
           <section class="results"><div class="results-summary"><strong>Kan ikke regnes ut ennå</strong><div class="readout"><span>Årsak</span><strong>Skyvekraften mangler</strong></div></div>
             <div class="engineering-empty-analysis"><strong>Ingen skyvekraft å vise</strong><p>Modellen må ha skyvekraft, diameter og retning for hver thruster før dette kan regnes.</p></div>
@@ -1957,7 +1973,7 @@ async function engineeringPage(){
     app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
       ${engineeringBarHTML(null)}
       <section class="viewport"><div class="engineering-loading"><strong>Henter modellen</strong><span>${model.sourcePath}</span></div></section>
-      <aside class="inspector"><h3>Model</h3><p class="muted">Leser delene i modellen…</p></aside>
+      <aside class="inspector"><h3>Modell</h3><p class="muted">Leser delene i modellen…</p></aside>
       <section class="results"><div class="results-summary"><strong>Henter modellen</strong></div><div class="chart"></div></section>
     </main>`;
     bindNav();
@@ -2005,7 +2021,7 @@ async function engineeringPage(){
       hydro={
         inspector:`<h3>Hydrostatikk er ikke klar</h3>
           <div class="geometry-warning"><strong>${capabilityLabel(capability)}</strong><span>${reason}</span></div>
-          <div class="readout"><span>Model</span><strong>${documentModel.name}</strong></div>
+          <div class="readout"><span>Modell</span><strong>${documentModel.name}</strong></div>
           <div class="readout"><span>Mål</span><strong>Bare til visning</strong></div>
           <p class="muted hydro-note">Du kan se på modellen, men hydrostatikken mangler det som står under.</p>
           ${requirements}`,
@@ -2254,7 +2270,7 @@ async function engineeringPage(){
     .map(([role,count])=>`${roleLabel(role)} ${count}`).join(", ")||"ingen";
   const importedControls=model.id===LOCAL_HYDRO_MODEL_ID?`<section class="hydro-import-controls">
     <h3>Skroget du åpnet</h3>
-    <p class="muted">Velg flatene som ligger i vannet. Ta ikke med utstyr, tanker eller flater inne i skroget. Sjekk også enheten og hvilken akse som er opp, øverst på siden.</p>
+    <p class="muted">Velg flatene som ligger i vannet. Ta ikke med utstyr, tanker eller flater inne i skroget. Sjekk også enheten og hvilken akse som er opp, øverst på siden. Høyden z = 0 settes i bunnen av modellen, så dypgang og KG måles derfra.</p>
     <div class="hydro-import-surfaces">${uiComponents.filter(c=>c.geometry).map(c=>`<label>
       <input type="checkbox" data-hydro-import-part="${c.id}" ${c.metadata?.hydro===true?"checked":""}>
       <span>${c.name}</span>
@@ -2262,7 +2278,7 @@ async function engineeringPage(){
     <button type="button" class="btn" id="engineering-confirm-import" ${model.analysisCapabilities.hydro.enabled?"disabled":""}>${model.analysisCapabilities.hydro.enabled?"Enhet og akse er bekreftet":"Bekreft enhet og akse"}</button>
     <div class="hydro-import-repair">
       <strong>Reparer skroget</strong>
-      <p class="muted">Siden kan snu trekanter som krysser hverandre eller vender feil vei. Punktene flyttes ikke, og du kan angre.</p>
+      <p class="muted">Siden kan rette trekanter som krysser hverandre, og snu et skrog der alle flatene vender innover. Punktene flyttes ikke, og du kan angre.</p>
       <button type="button" class="btn" id="engineering-preview-mesh-repair">Prøv å reparere</button>
       ${importedHydroRepairPreview?.status==="ready"?`<div class="hydro-repair-preview">
         <strong>Reparasjonen virker</strong>
@@ -2279,13 +2295,13 @@ async function engineeringPage(){
     </div>
     <small>Kontrollen sier at flaten er lukket, ikke at skroget er riktig eller stabilt.</small>
   </section>`:"";
-  const inspector=importedControls+(hydro?hydro.inspector+`
+  const inspector=importedControls+(hydro?hydro.inspector+(hydro.particulars?`
     <section class="hydro-sac-tools">
       <h3>Snittarealkurve (SAC)</h3>
       <p class="muted">Areal under vannlinjen, snitt for snitt langs skroget.</p>
       <button type="button" class="btn" id="engineering-sac-run">Lag kurven</button>
       <div id="engineering-sac-result" role="status" aria-live="polite"></div>
-    </section>`:`
+    </section>`:""):`
     <h3>Valgt del</h3>
     <div class="readout"><span>Del</span><strong id="prop-component">${selected?.name||"—"}</strong></div>
     <div class="readout"><span>Rolle</span><strong id="prop-role">${roleLabel(selectedSemantic?.subtype||selectedSemantic?.role||selected?.type)}</strong></div>
@@ -2520,7 +2536,7 @@ async function engineeringPage(){
             visible:waterToggle.checked,z:Number(waterInput.value)
           });
           waterStatus.textContent=info.status==="ok"?
-            (hydro?.sceneSource?hydro.sceneSource+": ":"")+info.loops.length+" vannlinje(r) på skroget":
+            (hydro?.sceneSource?hydro.sceneSource+": ":"")+(info.loops.length===0?"Ingen lukket vannlinje i denne høyden":info.loops.length===1?"Én vannlinje på skroget":info.loops.length+" vannlinjer på skroget"):
             info.reason||"Vannlinjen er skjult";
         }catch(error){waterStatus.textContent=norwegianMessage(error)}
       }
