@@ -13610,9 +13610,7 @@
     "source_urls": [
      "https://www.dykkesiden.com/forum/forum/diverse/reisebrev-og-dykkesteder/22991-fine-dykkesteder-i-bergen-for-nybegynner"
     ],
-    "verified_date": "2026-12-26",
-    "Fylke": "Vestland",
-    "Kommune": "Bergen"
+    "verified_date": "2026-12-26"
    }
   },
   {
@@ -13638,9 +13636,541 @@
     "source_urls": [
      "https://www.dykkesiden.com/forum/forum/diverse/reisebrev-og-dykkesteder/22991-fine-dykkesteder-i-bergen-for-nybegynner"
     ],
+    "verified_date": "2026-12-26"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.58838,
+     59.67468
+    ]
+   },
+   "properties": {
+    "ID": "LC377",
+    "Navn": "Bergholmen (Drøbaksundet)",
+    "Land": "Norge",
+    "Område": "Østlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpen nettside; ikke kontrollert på stedet",
+    "Lat": 59.67468,
+    "Lon": 10.58838,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "hummer; krinakrabbe",
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Sjøtrollet",
+    "Notater": "Dykkes av Sjøtrollet Dykkerklubb, 2026. Omtrentlig kartpunkt fra Kartverkets stedsnavn (CC BY 4.0).",
+    "source_urls": [
+     "https://sjotrollet.no/wordpress/category/turrapporter/"
+    ],
     "verified_date": "2026-12-26",
-    "Fylke": "Vestland",
-    "Kommune": "Bergen"
+    "Fylke": "Akershus",
+    "Kommune": "Frogn"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.59227,
+     59.70309
+    ]
+   },
+   "properties": {
+    "ID": "LC378",
+    "Navn": "Askholmene nord",
+    "Land": "Norge",
+    "Område": "Østlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpen nettside; ikke kontrollert på stedet",
+    "Lat": 59.70309,
+    "Lon": 10.59227,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "hummer; krabbe; busksnegl; fisk; sel",
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Sjøtrollet",
+    "Notater": "Dykkes av Sjøtrollet Dykkerklubb, 2026. Omtrentlig kartpunkt fra Kartverkets stedsnavn (CC BY 4.0).",
+    "source_urls": [
+     "https://sjotrollet.no/wordpress/category/turrapporter/page/2/"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Akershus",
+    "Kommune": "Frogn"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.56906,
+     59.68269
+    ]
+   },
+   "properties": {
+    "ID": "LC379",
+    "Navn": "Parisbukta",
+    "Land": "Norge",
+    "Område": "Østlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpen nettside; ikke kontrollert på stedet",
+    "Lat": 59.68269,
+    "Lon": 10.56906,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Sjøtrollet",
+    "Notater": "Dykkes av Sjøtrollet Dykkerklubb, 2026. Sikten kan være dårlig øverst og god under 10 m. Omtrentlig kartpunkt fra Kartverkets stedsnavn (CC BY 4.0).",
+    "source_urls": [
+     "https://sjotrollet.no/wordpress/category/turrapporter/",
+     "https://sjotrollet.no/wordpress/category/turrapporter/page/2/"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Akershus",
+    "Kommune": "Frogn"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.56309,
+     59.71374
+    ]
+   },
+   "properties": {
+    "ID": "LC380",
+    "Navn": "Selskjærbukta nord",
+    "Land": "Norge",
+    "Område": "Østlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpen nettside; ikke kontrollert på stedet",
+    "Lat": 59.71374,
+    "Lon": 10.56309,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "krinakrabbe; hummer; taskekrabbe; langfingerkreps; torsk; flyndre",
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Sjøtrollet",
+    "Notater": "Dykkes av Sjøtrollet Dykkerklubb, 2026. Omtrentlig kartpunkt fra Kartverkets stedsnavn (CC BY 4.0).",
+    "source_urls": [
+     "https://sjotrollet.no/wordpress/category/turrapporter/"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Akershus",
+    "Kommune": "Frogn"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.58351,
+     59.67865
+    ]
+   },
+   "properties": {
+    "ID": "LC381",
+    "Navn": "Munkehatten nord",
+    "Land": "Norge",
+    "Område": "Østlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpen nettside; ikke kontrollert på stedet",
+    "Lat": 59.67865,
+    "Lon": 10.58351,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Sjøtrollet",
+    "Notater": "Dykkes av Sjøtrollet Dykkerklubb, 2026. Omtalt som ganske kjedelig. Omtrentlig kartpunkt fra Kartverkets stedsnavn (CC BY 4.0).",
+    "source_urls": [
+     "https://sjotrollet.no/wordpress/category/turrapporter/page/2/"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Akershus",
+    "Kommune": "Frogn"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.60666,
+     59.67843
+    ]
+   },
+   "properties": {
+    "ID": "LC382",
+    "Navn": "Nordre Kaholmen",
+    "Land": "Norge",
+    "Område": "Østlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpen nettside; ikke kontrollert på stedet",
+    "Lat": 59.67843,
+    "Lon": 10.60666,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": "Båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": "Sterk strøm nordover og nedover er meldt rundt neset.",
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Sjøtrollet",
+    "Notater": "Dykkes av Sjøtrollet Dykkerklubb, 2026. Omtrentlig kartpunkt fra Kartverkets stedsnavn (CC BY 4.0).",
+    "source_urls": [
+     "https://sjotrollet.no/wordpress/category/turrapporter/page/2/"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Akershus",
+    "Kommune": "Frogn"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.72694,
+     59.97028
+    ]
+   },
+   "properties": {
+    "ID": "LC383",
+    "Navn": "Songsvann",
+    "Land": "Norge",
+    "Område": "Østlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpen nettside; ikke kontrollert på stedet",
+    "Lat": 59.97028,
+    "Lon": 10.72694,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 5,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": "Slam",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Offbeatenwaves",
+    "Notater": "Ferskvann. Treningssted med lite å se. Fakta fra Offbeaten Waves.",
+    "source_urls": [
+     "https://www.offbeatenwaves.com/dr-oslofjord"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Oslo",
+    "Kommune": "Oslo",
+    "Innland_km": 6.2
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.653552,
+     58.200866
+    ]
+   },
+   "properties": {
+    "ID": "LC384",
+    "Navn": "Austgavlen",
+    "Land": "Norge",
+    "Område": "Sørlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpen nettside; ikke kontrollert på stedet",
+    "Lat": 58.200866,
+    "Lon": 6.653552,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Pickadive",
+    "Notater": "Navn og posisjon fra Pickadive, uten beskrivelse. Stedsnavnet er bekreftet hos Kartverket.",
+    "source_urls": [
+     "https://pickadive.com/dive-sites/norway"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Agder",
+    "Kommune": "Flekkefjord"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.681198,
+     58.214871
+    ]
+   },
+   "properties": {
+    "ID": "LC385",
+    "Navn": "Hunden",
+    "Land": "Norge",
+    "Område": "Sørlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpen nettside; ikke kontrollert på stedet",
+    "Lat": 58.214871,
+    "Lon": 6.681198,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": "Landdykk eller båt",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Pickadive",
+    "Notater": "Navn og posisjon fra Pickadive, uten beskrivelse. Stedsnavnet er bekreftet hos Kartverket.",
+    "source_urls": [
+     "https://pickadive.com/dive-sites/norway"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Agder",
+    "Kommune": "Flekkefjord"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.636171,
+     58.215143
+    ]
+   },
+   "properties": {
+    "ID": "LC386",
+    "Navn": "Mekjervågen",
+    "Land": "Norge",
+    "Område": "Sørlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpen nettside; ikke kontrollert på stedet",
+    "Lat": 58.215143,
+    "Lon": 6.636171,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Pickadive",
+    "Notater": "Navn og posisjon fra Pickadive, uten beskrivelse. Stedsnavnet er bekreftet hos Kartverket.",
+    "source_urls": [
+     "https://pickadive.com/dive-sites/norway"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Agder",
+    "Kommune": "Flekkefjord"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.62631,
+     58.228663
+    ]
+   },
+   "properties": {
+    "ID": "LC387",
+    "Navn": "Støytland",
+    "Land": "Norge",
+    "Område": "Sørlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpen nettside; ikke kontrollert på stedet",
+    "Lat": 58.228663,
+    "Lon": 6.62631,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Pickadive",
+    "Notater": "Navn og posisjon fra Pickadive, uten beskrivelse. Stedsnavnet er bekreftet hos Kartverket.",
+    "source_urls": [
+     "https://pickadive.com/dive-sites/norway?page=2"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Agder",
+    "Kommune": "Flekkefjord"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.63041,
+     58.204498
+    ]
+   },
+   "properties": {
+    "ID": "LC388",
+    "Navn": "Indre Kalven",
+    "Land": "Norge",
+    "Område": "Sørlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpen nettside; ikke kontrollert på stedet",
+    "Lat": 58.204498,
+    "Lon": 6.63041,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Pickadive",
+    "Notater": "Navn og posisjon fra Pickadive, uten beskrivelse. Ikke bekreftet.",
+    "source_urls": [
+     "https://pickadive.com/dive-sites/norway"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Agder",
+    "Kommune": "Flekkefjord"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.614427,
+     58.199953
+    ]
+   },
+   "properties": {
+    "ID": "LC389",
+    "Navn": "Ytre Kalven",
+    "Land": "Norge",
+    "Område": "Sørlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpen nettside; ikke kontrollert på stedet",
+    "Lat": 58.199953,
+    "Lon": 6.614427,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Pickadive",
+    "Notater": "Navn og posisjon fra Pickadive, uten beskrivelse. Ikke bekreftet.",
+    "source_urls": [
+     "https://pickadive.com/dive-sites/norway?page=2"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Agder",
+    "Kommune": "Flekkefjord"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.650183,
+     58.202633
+    ]
+   },
+   "properties": {
+    "ID": "LC390",
+    "Navn": "Katterauva",
+    "Land": "Norge",
+    "Område": "Sørlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpen nettside; ikke kontrollert på stedet",
+    "Lat": 58.202633,
+    "Lon": 6.650183,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Pickadive",
+    "Notater": "Navn og posisjon fra Pickadive, uten beskrivelse. Ikke bekreftet.",
+    "source_urls": [
+     "https://pickadive.com/dive-sites/norway"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Agder",
+    "Kommune": "Flekkefjord"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC391",
+    "Navn": "Sjømuskløfta",
+    "Land": "Norge",
+    "Område": "Vestlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt på åpen nettside; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": 7,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Kløft med skjellsand mellom tare",
+    "Strøm_fare_forbehold": "Værutsatt.",
+    "Observert_dyreliv": "breiflabb; kråkeboller; dødmannshånd",
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Dykking.no",
+    "Notater": "Sørøst for Veiholmen, omtalt i bladet Dykking. Kartpunkt mangler.",
+    "source_urls": [
+     "https://www.dykking.no/magasin/5490-smola-blant-tare-og-skjellsand"
+    ],
+    "verified_date": "2026-12-26"
    }
   }
  ]
