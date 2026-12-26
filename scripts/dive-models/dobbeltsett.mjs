@@ -1,14 +1,14 @@
 // Twinset: two cylinders with isolation manifold, bands, two first stages and the hoses.
 // The diver looks towards +Z, so the diver's left is +X and the valve outlets face -Z.
 // node scripts/dive-models/dobbeltsett.mjs
-import {THREE,V,join,at,aim,clean,lathe,cyl,torus,rbox,tube,sweep,section,slab,curve,look,write} from "./lib.mjs";
+import {THREE,V,join,at,aim,clean,lathe,cyl,torus,rbox,tube,sweep,section,slab,curve,follow,look,write} from "./lib.mjs";
 
 const TAU=Math.PI*2,PI=Math.PI;
 const R=.0855,X=.108,VY=.622;
 function knurled(radius,height,teeth,depth){
   const shape=new THREE.Shape();
   for(let i=0;i<=teeth*8;i++){
-    const a=i/(teeth*8)*TAU,r=radius+depth*(Math.cos(a*teeth)*.5);
+    const a=i/(teeth*8)*TAU,r=radius+depth*.5*Math.max(-1,Math.min(1,Math.cos(a*teeth)*1.25));
     shape[i?"lineTo":"moveTo"](Math.cos(a)*r,Math.sin(a)*r);
   }
   return at(slab(shape,height,Math.min(.004,height*.3),{seg:4}),{r:[PI/2,0,0]});
@@ -26,12 +26,28 @@ const tank=x=>at(lathe([[0,.016],[.045,.010],[.068,0],[.081,.006],[R,.028],[R,.4
 const bandY=[.14,.40];
 const circle=(x,r,y)=>new THREE.CatmullRomCurve3(Array.from({length:48},(_,i)=>V(x+Math.cos(i/48*TAU)*r,y,Math.sin(i/48*TAU)*r)),true);
 const bands=join(bandY.map(y=>[
-  [-X,X].map(x=>sweep(circle(x,R+.0022,y),section(.048,.0048,.0022),()=>V(0,1,0),{seg:96,closed:true})),
+  [-X,X].map(x=>[
+    sweep(circle(x,R+.0024,y),section(.05,.005,.0022),()=>V(0,1,0),{seg:96,closed:true}),
+    [-.0225,.0225].map(dy=>sweep(circle(x,R+.005,y+dy),section(.004,.003,.0014),()=>V(0,1,0),{seg:96,closed:true}))
+  ]),
   [-1,1].map(z=>at(rbox(.064,.046,.008,.0035),{p:[0,y,z*.047]})),
-  aim(cyl(.0055,.150,{seg:16}),[0,0,1],[0,y,0]),
-  aim(hex(.013,.009),[0,0,1],[0,y,-.056]),
-  aim(cyl(.017,.004,{seg:32}),[0,0,1],[0,y,-.052]),
-  aim(hex(.012,.008),[0,0,1],[0,y,.066])
+  // Tightening lugs on the outside of each band, with a bolt through them.
+  [-1,1].map(side=>[
+    [-1,1].map(k=>at(rbox(.018,.044,.0065,.0025),{p:[side*(X+R+.010),y,k*.0085]})),
+    aim(cyl(.0042,.036,{seg:14}),[0,0,1],[side*(X+R+.012),y,0]),
+    aim(hex(.0085,.0075),[0,0,1],[side*(X+R+.012),y,-.0165]),
+    aim(hex(.0085,.0075),[0,0,1],[side*(X+R+.012),y,.0165])
+  ])
+]));
+/* the long bolts that carry the backplate */
+const bolts=join(bandY.map(y=>[
+  aim(cyl(.0058,.162,{seg:16}),[0,0,1],[0,y,.006]),
+  Array.from({length:7},(_,i)=>at(torus(.0058,.0009,{seg:20,side:6}),{p:[0,y,.064+i*.0032]})),
+  [-.0525,.0525].map(z=>aim(cyl(.0165,.0035,{seg:32}),[0,0,1],[0,y,z])),
+  aim(hex(.013,.009),[0,0,1],[0,y,-.059]),
+  // Wing nut on the side towards the diver.
+  aim(cyl(.0105,.012,{seg:20}),[0,0,1],[0,y,.061]),
+  [-1,1].map(k=>at(rbox(.022,.012,.0055,.0026),{p:[k*.018,y+k*.004,.061],r:[0,0,k*.4]}))
 ]));
 
 /* valves: body in the neck, knob outwards, outlet backwards */
@@ -42,7 +58,8 @@ const valve=side=>join(
   aim(lathe([[0,0],[.0185,0],[.0185,.026],[.015,.029],[0,.029]],{seg:32}),[0,0,-1],[side*X,VY,-.016])
 );
 const knob=side=>join(
-  aim(knurled(.031,.032,12,.0065),[side,0,0],[side*(X+.070),VY,0]),
+  aim(knurled(.031,.032,18,.0034),[side,0,0],[side*(X+.070),VY,0]),
+  [-.012,.012].map(d=>aim(torus(.0318,.0016,{seg:48,side:8}).rotateX(PI/2),[side,0,0],[side*(X+.070+d),VY,0])),
   aim(lathe([[0,0],[.015,0],[.012,.006],[0,.007]],{seg:32}),[side,0,0],[side*(X+.085),VY,0])
 );
 const manifold=join(
@@ -52,11 +69,14 @@ const manifold=join(
     aim(cyl(.0145,.012,{seg:32}),[1,0,0],[s*(X-.047),VY,0])
   ]),
   aim(cyl(.0185,.046,{seg:32,round:.003}),[1,0,0],[0,VY,0]),
+  [-.030,-.0245,.0245,.030].map(x=>at(torus(.0128,.0016,{seg:32,side:8}),{p:[x,VY,0],r:[0,PI/2,0]})),
+  [-.06,.06].map(x=>aim(knurled(.0155,.008,16,.0014),[1,0,0],[x,VY,0])),
   at(cyl(.012,.030,{seg:24}),{p:[0,VY+.020,0]}),
   at(hex(.0155,.010),{p:[0,VY+.020,0]})
 );
 const isolator=join(
-  at(knurled(.033,.024,12,.007),{p:[0,VY+.048,0]}),
+  at(knurled(.033,.024,18,.0036),{p:[0,VY+.048,0]}),
+  at(torus(.026,.0018,{seg:48,side:8}),{p:[0,VY+.0605,0],r:[PI/2,0,0]}),
   at(lathe([[0,0],[.016,0],[.013,.006],[0,.007]],{seg:32}),{p:[0,VY+.059,0]})
 );
 
@@ -70,7 +90,7 @@ const first=side=>{
       aim(cyl(.0056,plug,{seg:16}),d.toArray(),[x+d.x*(.0345+plug/2),y,FZ+d.z*(.0345+plug/2)])];
   };
   return join(
-    aim(knurled(.0285,.020,11,.005),[0,0,1],[x,VY,-.055]),
+    aim(knurled(.0285,.020,18,.0028),[0,0,1],[x,VY,-.055]),
     aim(cyl(.0145,.030,{seg:32}),[0,0,1],[x,VY,-.066]),
     at(lathe([[0,-.066],[.019,-.064],[.023,-.058],[.023,-.044],[.018,-.040],[.030,-.034],[.031,-.026],[.031,.014],[.026,.022],[0,.024]],{seg:56,round:.003}),{p:[x,VY,FZ]}),
     at(torus(.0236,.0018,{seg:48,side:8}),{p:[x,VY-.051,FZ],r:[PI/2,0,0]}),
@@ -105,12 +125,47 @@ const fittings=join(
 /** A small second stage facing outwards from the cylinder. */
 const out=(o,shape,offset=0)=>aim(shape,o.n,o.p.clone().add(V(...o.n).normalize().multiplyScalar(offset)).toArray());
 const stages=join(seconds.map(o=>[
-  out(o,torus(.033,.0026,{seg:56,side:8}).rotateX(PI/2),.0175),
-  out(o,lathe([[0,-.019],[.026,-.018],[.039,-.010],[.041,.006],[.037,.014],[.028,.019],[0,.019]],{seg:56,round:.004})),
+  // Housing, a ring round the cover, and spokes between slots on the front.
+  out(o,lathe([[0,-.019],[.026,-.018],[.039,-.010],[.0405,.004],[.043,.006],[.043,.009],[.040,.011],[.039,.015],[.033,.019],[.024,.0205],[.022,.017],[0,.017]],{seg:56,round:.0016})),
+  out(o,torus(.0418,.0022,{seg:56,side:8}).rotateX(PI/2),.0078),
+  Array.from({length:10},(_,i)=>{const a=i/10*TAU;return out(o,tube([[Math.cos(a)*.0235,.0205,Math.sin(a)*.0235],[Math.cos(a+.2)*.030,.0212,Math.sin(a+.2)*.030],[Math.cos(a+.34)*.036,.0178,Math.sin(a+.34)*.036]],.0019,{seg:10,side:8}))}),
+  out(o,torus(.0225,.002,{seg:40,side:8}).rotateX(PI/2),.0208),
   aim(lathe([[0,0],[.012,0],[.012,.016],[.009,.018],[0,.018]],{seg:24}),[1,0,0],[o.p.x+.030,o.p.y,o.p.z]),
-  at(rbox(.050,.018,.022,.008),{p:[o.p.x,o.p.y-.040,o.p.z+.003]})
+  // Exhaust deflector under the housing.
+  sweep(curve([[o.p.x-.033,o.p.y-.030,o.p.z+.002],[o.p.x-.018,o.p.y-.043,o.p.z-.004],[o.p.x,o.p.y-.047,o.p.z-.005],[o.p.x+.018,o.p.y-.043,o.p.z-.004],[o.p.x+.033,o.p.y-.030,o.p.z+.002]]),section(.022,.010,.0045),()=>V(0,0,1),{seg:32})
 ]));
-const purges=join(seconds.map(o=>out(o,lathe([[0,0],[.021,0],[.019,.006],[.011,.0095],[0,.0105]],{seg:40,round:.002}),.018)));
+const purges=join(seconds.map(o=>[
+  out(o,lathe([[0,0],[.020,0],[.0195,.005],[.012,.009],[0,.0102]],{seg:40,round:.002}),.019),
+  [-.006,0,.006].map(y=>tube([V(-.009,y,0),V(0,y,0),V(.009,y,0)].map((q,i)=>o.p.clone().addScaledVector(V(...o.n).normalize(),i===1?.0298:.0278).add(V(q.x*Math.abs(o.n[2]),y,q.x*o.n[0]))),.0012,{seg:12,side:8}))
+]));
+const mouths=join(seconds.map((o,i)=>{
+  const dir=V(i?.62:-.62,-.68,-.42).normalize(),from=o.p.clone().add(V(i?.022:-.022,-.028,-.006));
+  const at_=k=>from.clone().addScaledVector(dir,k);
+  return [
+    aim(lathe([[0,0],[.0135,0],[.0135,.004],[.0112,.006],[.0112,.018],[.0135,.020],[0,.020]],{seg:32,round:.001}),dir.toArray(),from.toArray()),
+    sweep(curve([at_(.019),at_(.021),at_(.024)]),section(.052,.03,.0145),()=>V(1,0,0),{seg:4}),
+    [-1,1].map(k=>sweep(curve([at_(.022).add(V(k*.012,0,0)),at_(.038).add(V(k*.015,0,0))]),section(.012,.005,.0024),()=>V(1,0,0),{seg:4}))
+  ];
+}));
+/* bungee necklace for the backup, on the diver's left */
+const neckAt=seconds[1].p;
+const necklace=tube([neckAt.clone().add(V(-.014,-.036,0)),neckAt.clone().add(V(-.052,.01,-.004)),neckAt.clone().add(V(-.047,.066,0)),V(.052,.575,-.085),V(.038,.60,-.04),V(.05,.585,-.018)],.0032,{seg:80,side:8});
+/* rubber rings that hold the stowed long hose */
+const keepers=join([.19,.33].map(y=>tube(Array.from({length:64},(_,i)=>{
+  const a=i/64*TAU,lift=.0045+.013*Math.exp(-(((Math.atan2(Math.sin(a+.6),Math.cos(a+.6)))/.22)**2));
+  return on(-1,a,y,lift);
+}),.0042,{seg:128,side:8,closed:true})));
+/* crimped sleeves on the hoses */
+function ferrule(points,radius,from,flip){
+  const path=curve(points),u=flip?1-from/path.getLength():from/path.getLength(),h=radius+.0024;
+  const dir=path.getTangentAt(u).multiplyScalar(flip?-1:1);
+  return aim(lathe([[0,-.013],[radius+.0012,-.013],[h,-.010],[h,-.004],[h-.0012,-.0026],[h,-.0012],[h,.004],[h-.0012,.0054],[h,.0068],[h,.010],[radius+.0004,.013],[0,.013]],{seg:24,round:.0005}),dir.toArray(),path.getPointAt(u).toArray());
+}
+const sleeves=join([long,short,spg].map((path,i)=>[ferrule(path,i<2?.0068:.0062,.022,false),ferrule(path,i<2?.0068:.0062,.026,true)]));
+const boots=join([-X,X].map(x=>at(lathe([[0,.008],[.06,-.004],[.084,-.004],[R+.0045,.014],[R+.006,.05],[R+.004,.074],[R+.0006,.078],[R-.002,.068]],{seg:72,round:.003}),{p:[x,0,0]})));
+const necks=join([-X,X].map(x=>[
+  at(lathe([[.02,.562],[.032,.562],[.033,.568],[.030,.571],[.033,.574],[.031,.580],[.02,.580]],{seg:40,round:.001}),{p:[x,0,0]})
+]));
 /* gauge */
 const gn=[Math.sin(.55),0,-Math.cos(.55)];
 const gauge=aim(lathe([[0,-.017],[.028,-.016],[.033,-.008],[.033,.008],[.030,.012],[.027,.008],[0,.008]],{seg:48,round:.003}),gn,gaugeAt.toArray());
@@ -123,13 +178,12 @@ const needle=join(
   Array.from({length:11},(_,i)=>{const a=PI*1.25-i/10*PI*1.5;return tube([face(a,.020),face(a,.025)],.0007,{seg:2,side:6})})
 );
 
-// The order decides the small spread the viewer adds: parts five apart move together.
-await write(new URL("../../assets/models/dykking-dobbeltsett.glb",import.meta.url).pathname,[
+const parts=[
   ["Venstre flaske",tank(X),{color:"#93a7b3",metalness:.5,roughness:.4}],
   ["Manifold",manifold,look.metal],
   ["Høyre flaske",tank(-X),{color:"#93a7b3",metalness:.5,roughness:.4}],
   ["Isolator",isolator,look.accent],
-  ["Flaskebånd",bands,{color:"#3d4a53",metalness:.6,roughness:.35}],
+  ["Flaskebånd",bands,{color:"#9aa6ae",metalness:.6,roughness:.38}],
   ["Slanger",hoses,{color:"#141a1f",roughness:.7}],
   ["Venstre kran",valve(1),look.metal],
   ["Manometer",gauge,look.plastic],
@@ -142,5 +196,21 @@ await write(new URL("../../assets/models/dykking-dobbeltsett.glb",import.meta.ur
   ["Venstre førstetrinn",first(1),look.dark],
   ["Luftedusjer",purges,look.accent],
   ["Høyre førstetrinn",first(-1),look.dark],
-  ["Viser",needle,{color:"#141a1f",roughness:.6}]
-]);
+  ["Bolter",bolts,{color:"#c3ccd2",metalness:.6,roughness:.35}],
+  ["Munnstykker",mouths,{color:"#3c4c58",roughness:.75}],
+  ["Halsstrikk",necklace,look.accent],
+  ["Slangestrikk",keepers,{color:"#2e3b45",roughness:.8}],
+  ["Flaskeføtter",boots,{color:"#1b2228",roughness:.75}],
+  ["Halsringer",necks,look.metal]
+];
+// Companions go five places apart from their host, so the viewer moves the two alike.
+const waiting=[
+  ["Slanger",["Slangehylser",follow(sleeves,hoses),{color:"#c3ccd2",metalness:.6,roughness:.35}]],
+  ["Urskive",["Viser",follow(needle,dial),{color:"#141a1f",roughness:.6}]]
+];
+const order=[];
+while(parts.length||waiting.length){
+  const i=waiting.findIndex(([host])=>{const h=order.findIndex(part=>part[0]===host);return h>=0&&(h%5===order.length%5||!parts.length)});
+  order.push(i>=0?waiting.splice(i,1)[0][1]:parts.length?parts.shift():waiting.shift()[1]);
+}
+await write(new URL("../../assets/models/dykking-dobbeltsett.glb",import.meta.url).pathname,order);
