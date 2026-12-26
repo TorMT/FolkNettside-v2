@@ -1,6 +1,6 @@
 // Wrist computer, compass and torch standing side by side. The diver looks towards +Z.
 // node scripts/dive-models/instrumenter.mjs
-import {THREE,V,join,at,aim,clean,lathe,cyl,torus,ball,rbox,tube,sweep,section,slab,curve,follow,look,write} from "./lib.mjs";
+import {THREE,V,join,at,aim,clean,lathe,cyl,torus,ball,rbox,tube,sweep,section,slab,curve,follow,look,write,arrange} from "./lib.mjs";
 
 const TAU=Math.PI*2,PI=Math.PI;
 const latheZ=(points,options)=>at(lathe(points,options),{r:[PI/2,0,0]});
@@ -39,12 +39,34 @@ function number(text,x,y,h){
   }
   return join(pieces);
 }
+// A small stroke alphabet for the labels on the screen and the compass; each letter is a list of lines on a 2 by 4 grid.
+const FONT={
+  D:"00-04 04-14 14-23 23-21 21-10 10-00",Y:"04-12 24-12 12-10",P:"00-04 04-24 24-22 22-02",T:"04-24 14-10",I:"14-10",
+  M:"00-04 04-12 12-24 24-20",N:"00-04 04-20 20-24",L:"04-00 00-20",S:"24-04 04-02 02-22 22-20 20-00",E:"24-04 04-00 00-20 02-12",
+  V:"04-10 10-24",O:"00-04 04-24 24-20 20-00","Ø":"00-04 04-24 24-20 20-00",X:"00-24 04-20",m:"00-02 02-12 12-10 12-22 22-20",
+  0:"00-04 04-24 24-20 20-00",1:"03-14 14-10",2:"04-24 24-22 22-02 02-00 00-20",3:"04-24 24-20 20-00 02-22",4:"04-02 02-22 24-20",
+  5:"24-04 04-02 02-22 22-20 20-00",6:"24-04 04-00 00-20 20-22 22-02",7:"04-24 24-10",8:"00-04 04-24 24-20 20-00 02-22",9:"20-24 24-04 04-02 02-22","%":"00-24 04-13 11-20"
+};
+/** Lines of text centred on x,y in the plane, h high. */
+function text(word,x,y,h,weight=h*.14){
+  const w=h*.52,step=w+h*.3,left=x-(word.length*step-h*.3)/2;
+  return join([...word].flatMap((c,i)=>(FONT[c]||"").split(" ").filter(Boolean).map(line=>{
+    const [p,q]=line.split("-").map(pair=>[left+i*step+Number(pair[0])/2*w,y-h/2+Number(pair[1])/4*h]);
+    const dx=q[0]-p[0],dy=q[1]-p[1];
+    return at(rbox(Math.hypot(dx,dy)+weight,weight,.0006,weight*.25,1),{p:[(p[0]+q[0])/2,(p[1]+q[1])/2,0],r:[0,0,Math.atan2(dy,dx)]});
+  })));
+}
 const digits=at(join(
-  number("18.4",-.003,.004,.019),
-  number("12",-.015,-.017,.0085),number("32",.015,-.017,.0085),
-  number("0:47",0,.0205,.0065),
-  at(rbox(.046,.0007,.0006,.0002,1),{p:[0,-.0085,0]})
+  // Depth on top, dive time and the no-stop limit underneath, with a line between.
+  text("DYP",-.0165,.0208,.0048),text("m",.0185,.0208,.0048),
+  number("18.4",-.0015,.0075,.0185),
+  text("TID",-.0135,-.0085,.0044),text("NDL",.0115,-.0085,.0044),
+  number("12",-.0135,-.0182,.0094),number("32",.0115,-.0182,.0094),
+  at(rbox(.050,.0007,.0006,.0002,1),{p:[-.001,-.0038,0]}),
+  at(rbox(.0007,.0185,.0006,.0002,1),{p:[-.001,-.0142,0]})
 ),{p:[0,0,.0130]});
+// The bar at the side shows how close the limit is.
+const bar=(from,to)=>at(join(Array.from({length:to-from},(_,i)=>at(rbox(.0036,.0036,.0006,.0006,1),{p:[.0253,-.019+(from+i)*.0049,0]}))),{p:[0,0,.0130]});
 const buttons=join([-1,1].map(s=>[-.015,.015].map(y=>[
   aim(lathe([[0,0],[.0062,0],[.0062,.0065],[.0048,.0085],[0,.0085]],{seg:24}),[s,0,0],[s*.0345,y,-.001]),
   aim(torus(.0062,.0012,{seg:24,side:6}).rotateX(PI/2),[s,0,0],[s*.0368,y,-.001])
@@ -75,9 +97,16 @@ const rose=latheZ([[0,.0012],[.0322,.0012],[.0322,.0032],[0,.0032]],{seg:72,roun
 const radial=(a,r,length,width,z)=>at(rbox(length,width,.0006,.0002,1),{p:[Math.cos(a)*r,Math.sin(a)*r,z],r:[0,0,a]});
 const marks=join(
   Array.from({length:36},(_,i)=>{const a=i/36*TAU,big=i%9===0;return radial(a,big?.0255:.028,big?.008:.0035,big?.0022:.0008,.0036)}),
-  // The letter N.
-  tube([[-.0032,.0140,.0038],[-.0032,.0212,.0038],[.0032,.0140,.0038],[.0032,.0212,.0038]].map(p=>V(...p)).reduce((path,p,i,all)=>{if(i)path.add(new THREE.LineCurve3(all[i-1],p));return path},new THREE.CurvePath()),.0008,{seg:48,side:6})
+  // North, east, south and west, with the headings between them in tens of degrees.
+  at(join(text("N",0,.0182,.0075),text("S",0,-.0182,.0062),text("Ø",.0182,0,.0062),text("V",-.0182,0,.0062)),{p:[0,0,.0036]}),
+  at(rbox(.0062,.0009,.0006,.0002,1),{p:[.0182,0,.0036],r:[0,0,.92]}),
+  at(join([3,6,12,15,21,24,30,33].map(n=>{const a=PI/2-n*10/180*PI;return text(String(n),Math.cos(a)*.0212,Math.sin(a)*.0212,.0038)})),{p:[0,0,.0036]}),
+  at(torus(.0243,.0003,{seg:72,side:4}),{p:[0,0,.0036]})
 );
+// Eight pointed star in the middle of the rose.
+const star=new THREE.Shape();
+for(let i=0;i<=16;i++){const a=PI/2+i/16*TAU,r=i%2?.0038:i%4?.0095:.0148;star[i?"lineTo":"moveTo"](Math.cos(a)*r,Math.sin(a)*r)}
+const rosette=at(slab(star,.0008,.0002),{p:[0,0,.0037]});
 function half(sign){
   const s=new THREE.Shape();s.moveTo(-.0045,0);s.lineTo(0,sign*.0245);s.lineTo(.0045,0);s.closePath();
   return at(slab(s,.0022,.0006),{p:[0,0,.0078],r:[0,0,-.55]});
@@ -89,7 +118,8 @@ for(let i=0;i<=36*6;i++){const a=i/(36*6)*TAU,r=.0408+.0011*Math.cos(a*36);teeth
 const inside=new THREE.Path();inside.absarc(0,0,.0335,0,TAU,true);teeth.holes.push(inside);
 const bezel=join(
   at(slab(teeth,.0085,.0022,{seg:64}),{p:[0,0,.0095]}),
-  [-.20,.20].map(a=>radial(PI/2+a,.0372,.0062,.0024,.0141))
+  [-.20,.20].map(a=>radial(PI/2+a,.0372,.0062,.0024,.0141)),
+  Array.from({length:24},(_,i)=>i%6===0?[]:radial(i/24*TAU,.0374,.0042,.0009,.0141))
 );
 const cover=latheZ([[0,.0128],[.018,.0122],[.028,.0110],[.0338,.0092]],{seg:72,round:.003});
 
@@ -98,12 +128,16 @@ const L={p:[.112,-.006,0],r:[.62,0,-.16]};
 const torch=g=>at(g,L);
 const head=join(
   lathe([[0,.030],[.024,.030],[.026,.040],[.036,.054],[.037,.086],[.0345,.090],[.031,.090],[.030,.086],[.012,.060],[0,.060]],{seg:64,round:.0022}),
-  [.064,.0715,.079].map(y=>at(torus(.0372,.0016,{seg:64,side:8}),{p:[0,y,0],r:[PI/2,0,0]}))
+  [.079,.0855].map(y=>at(torus(.0372,.0014,{seg:64,side:8}),{p:[0,y,0],r:[PI/2,0,0]})),
+  // Cooling fins behind the lamp.
+  [.040,.0468,.0536,.0604,.0672].map((y,i)=>lathe([[.022,y],[.0405-(i?0:.006),y],[.0425-(i?0:.006),y+.0014],[.0405-(i?0:.006),y+.0028],[.022,y+.0028]],{seg:64,round:.0008}))
 );
 const reflector=join(
-  lathe([[.008,.0605],[.016,.066],[.0245,.075],[.0295,.0855]],{seg:64,round:.004}),
-  at(ball(.0075),{p:[0,.062,0],s:[1,.6,1]})
+  lathe([[.006,.0615],[.0125,.0635],[.019,.0685],[.0248,.0762],[.0295,.0855],[.0305,.0868]],{seg:72,round:.004}),
+  [[.0158,.0662],[.022,.0722],[.0272,.0806]].map(([r,y])=>at(torus(r,.0006,{seg:64,side:6}),{p:[0,y,0],r:[PI/2,0,0]}))
 );
+const led=join(at(rbox(.0062,.003,.0062,.001),{p:[0,.0632,0]}),at(ball(.0031),{p:[0,.0642,0],s:[1,.7,1]}));
+const collar=at(torus(.0066,.0016,{seg:32,side:8}),{p:[0,.0625,0],r:[PI/2,0,0]});
 const glassDisc=lathe([[0,.0875],[.0305,.0875],[.0305,.0895],[0,.0895]],{seg:64,round:.0008});
 const barrel=join(
   lathe([[0,-.088],[.020,-.088],[.0235,-.084],[.0235,-.066],[.0205,-.063],[.0205,.022],[.0245,.026],[.0245,.033],[0,.033]],{seg:56,round:.0025}),
@@ -114,6 +148,10 @@ const toggle=join(
   at(rbox(.015,.030,.008,.0036),{p:[0,.012,.0232]}),
   [-.006,0,.006].map(y=>at(rbox(.012,.0028,.004,.0013),{p:[0,.012+y,.0272]}))
 );
+const guard=join(
+  [-1,1].map(k=>sweep(curve([[k*.0105,-.008,.020],[k*.0105,.000,.028],[k*.0105,.024,.028],[k*.0105,.032,.020]]),section(.004,.004,.0018),()=>V(1,0,0),{seg:24})),
+  at(rbox(.019,.038,.005,.002),{p:[0,.012,.0198]})
+);
 // Soft hand mount: two clamps round the barrel and a webbing loop for the back of the hand.
 const grip=join(
   [-.064,.020].map(y=>sweep(new THREE.CatmullRomCurve3(Array.from({length:32},(_,i)=>V(Math.cos(i/32*TAU)*.0228,y,Math.sin(i/32*TAU)*.0228)),true),section(.012,.005),()=>V(0,1,0),{seg:64,closed:true})),
@@ -121,7 +159,7 @@ const grip=join(
 );
 
 const shown=torch(glassDisc);
-await write(new URL("../../assets/models/dykking-instrumenter.glb",import.meta.url).pathname,[
+const parts=[
   // The order decides the small spread the viewer adds: parts five places apart move together.
   ["Computer",computer(shell),{color:"#46555f",metalness:.45,roughness:.42}],
   ["Kompassrose",compass(rose),look.white],
@@ -131,14 +169,21 @@ await write(new URL("../../assets/models/dykking-instrumenter.glb",import.meta.u
   ["Kompass",compass(housing),{color:"#33424c",roughness:.55}],
   ["Gradering",follow(compass(marks),compass(rose)),{color:"#141a1f",roughness:.6}],
   ["Håndstropp",torch(grip),{color:"#3a4e59",roughness:.85}],
-  ["Tall",follow(computer(digits),computer(screen)),{color:"#9fe8ff",roughness:.5}],
+  ["Tall",follow(computer(digits),computer(screen)),{color:"#c8f4ff",roughness:.5}],
   ["Reflektor",torch(reflector),{color:"#e3e9ec",metalness:.55,roughness:.35}],
   ["Lyktehode",torch(head),look.metal],
   ["Nål",compass(north),{color:"#e0453a",roughness:.5}],
   ["Bryter",torch(toggle),look.accent],
   ["Siktering",compass(bezel),{color:"#8d9aa2",metalness:.6,roughness:.4}],
-  ["Kompassglass",compass(cover),{...look.glass,opacity:.14}],
+  ["Kompassglass",compass(cover),{...look.glass,opacity:.1}],
   ["Lyktekropp",torch(barrel),{color:"#56656f",metalness:.55,roughness:.4}],
   ["Nålhale",compass(south),{color:"#3a4a55",roughness:.5}],
-  ["Lykteglass",shown,{...look.glass,opacity:.2}]
-]);
+  ["Lykteglass",shown,{...look.glass,opacity:.14}]
+];
+parts.push(["Grensefelt",follow(computer(bar(0,3)),computer(screen)),{color:"#59e08a",roughness:.5}]);
+parts.push(["Varselfelt",follow(computer(bar(3,5)),computer(screen)),{color:"#ff9f43",roughness:.5}]);
+parts.push(["Rosestjerne",follow(compass(rosette),compass(rose)),{color:"#a9bcc7",roughness:.6}]);
+parts.push(["Lysdiode",follow(torch(led),torch(reflector)),{color:"#ffd66b",roughness:.4}]);
+parts.push(["Lyskrage",follow(torch(collar),torch(reflector)),{color:"#2c363d",roughness:.5}]);
+parts.push(["Brytervern",follow(torch(guard),torch(toggle)),{color:"#2c363d",roughness:.5}]);
+await write(new URL("../../assets/models/dykking-instrumenter.glb",import.meta.url).pathname,arrange(parts,{"Skjerm":"Computer","Grensefelt":"Computer","Varselfelt":"Computer","Rosestjerne":"Kompassrose","Lysdiode":"Reflektor","Lyskrage":"Reflektor","Brytervern":"Bryter","Gradering":"Kompassrose","Tall":"Computer"}));

@@ -204,3 +204,4 @@ export async function write(path,parts){
   const {statSync}=await import("node:fs");
   console.log(path.split("/").pop(),(statSync(path).size/1024).toFixed(0)+" kB",triangles+" trekanter",parts.length+" deler");
 }
+export {arrange} from "./arrange.mjs";

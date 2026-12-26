@@ -1,6 +1,6 @@
 // A twin-lens mask next to a pair of open-heel fins with spring straps. The diver looks towards +Z.
 // node scripts/dive-models/maske-finner.mjs
-import {THREE,V,join,at,aim,clean,lathe,cyl,torus,ball,rbox,tube,sweep,section,slab,warp,curve,follow,look,write} from "./lib.mjs";
+import {THREE,V,join,at,aim,clean,lathe,cyl,torus,ball,rbox,tube,sweep,section,slab,warp,curve,follow,look,write,arrange} from "./lib.mjs";
 
 const TAU=Math.PI*2,PI=Math.PI;
 const smooth=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
@@ -52,10 +52,19 @@ const nose=warp(ball(1,40),p=>{
 });
 const skirt=join(
   grid(20,96,seal),
-  tube(Array.from({length:64},(_,i)=>seal(1,i/64)),.0038,{seg:128,side:10,closed:true}),
   tube(Array.from({length:64},(_,i)=>seal(.04,i/64)),.0028,{seg:128,side:8,closed:true}),
   nose
 );
+/** The inner lip of the double seal, folding in from the edge. */
+const lip=(u,v)=>{const p=seal(1,v);return V(p.x*mix(1,.84,u),p.y*mix(1,.82,u),p.z+.008*Math.sin(u*PI*.75))};
+const skirtEdge=join(
+  grid(8,96,lip),
+  tube(Array.from({length:64},(_,i)=>lip(1,i/64)),.0017,{seg:128,side:8,closed:true}),
+  tube(Array.from({length:64},(_,i)=>seal(1,i/64)),.0041,{seg:128,side:10,closed:true})
+);
+const screws=join([-1,1].map(s=>[
+  [.079,.004],[0,.024]
+].map(([x,y],i)=>i?(s>0?at(ball(.0026,10),{p:[0,.0245,.0075],s:[1.4,1,.6]}):[]):at(ball(.0038,12),{p:[s*.079,y,wrap(.079)+.0048],s:[1,1,.55]}))));
 const strapPath=curve([[-.093,.002,-.046],[-.096,.004,-.095],[-.078,.008,-.150],[-.040,.010,-.180],[0,.010,-.188],[.040,.010,-.180],[.078,.008,-.150],[.096,.004,-.095],[.093,.002,-.046]]);
 const strap=join(
   sweep(strapPath,t=>section(.016+.026*smooth(.22,.5,t)*smooth(.22,.5,1-t),.0042),()=>V(0,1,0),{seg:96}),
@@ -77,20 +86,39 @@ const halfWidth=t=>mix(.060,.108,smooth(0,.95,t));
 const bend=y=>-.55*Math.max(0,y-.22)**2;
 const bladePoint=(t,x,lift=0)=>{
   // The tip is swallow tailed: shorter in the middle than at the corners.
-  const k=x/halfWidth(1),y=mix(Y0,Y1-.035*(1-k*k),t);
-  return V(x,y,bend(y)+lift);
+  const k=x/halfWidth(1),y=mix(Y0,Y1-.035*(1-k*k),t),across=x/halfWidth(t);
+  // Two channels along the blade lead the water straight back.
+  const channel=-.011*Math.exp(-(((Math.abs(across)-.5)/.2)**2))*smooth(.2,.45,t)*(1-.6*smooth(.75,1,t));
+  return V(x,y,bend(y)+channel+lift);
 };
-function sheet(rows,cols,point,thick){
+function sheet(rows,cols,point,thick,open=()=>false){
+  const face=side=>{
+    const g=grid(rows,cols,(u,v)=>point(u,v*2-1,side?thick/2:-thick/2),false),index=g.index.array,kept=[];
+    for(let i=0;i<index.length;i+=6){
+      const cell=i/6,row=Math.floor(cell/cols),col=cell%cols;
+      if(!open((row+.5)/rows,(col+.5)/cols*2-1))kept.push(...index.slice(i,i+6));
+    }
+    g.setIndex(kept);return g;
+  };
   return join(
-    [0,1].map(side=>grid(rows,cols,(u,v)=>point(u,v*2-1,side?thick/2:-thick/2),false)),
+    face(0),face(1),
     [-1,1].map(e=>grid(rows,4,(u,v)=>point(u,e,(v-.5)*thick),false)),
     [0,1].map(e=>grid(cols,4,(u,v)=>point(e,u*2-1,(v-.5)*thick),false))
   );
 }
+const VENTS=[-.5,0,.5],V0=13/48,V1=19/48,VW=5/32;
+const vent=(t,k)=>t>V0&&t<V1&&VENTS.some(c=>Math.abs(k-c)<VW);
+const rimOf=c=>{
+  const at_=(t,k)=>bladePoint(t,k*halfWidth(t));
+  return tube([[V0,-.6],[V0,.6],[V0+.02,1],[(V0+V1)/2,1],[V1-.02,1],[V1,.6],[V1,-.6],[V1-.02,-1],[(V0+V1)/2,-1],[V0+.02,-1]].map(([t,k])=>at_(t,c+k*VW)),.0038,{seg:64,side:10,closed:true});
+};
 const blade=join(
-  sheet(48,32,(t,k,z)=>bladePoint(t,k*halfWidth(t),z),.0075),
+  sheet(48,32,(t,k,z)=>bladePoint(t,k*halfWidth(t),z),.0075,vent),
+  VENTS.map(rimOf),
   tube(Array.from({length:21},(_,i)=>bladePoint(1,(i/10-1)*halfWidth(1))),.0052,{seg:48,side:10})
 );
+/* a soft bead outside each side rail */
+const beads=join([-1,1].map(s=>tube(Array.from({length:16},(_,i)=>bladePoint(i/15,s*(halfWidth(i/15)+.0095))),.0042,{seg:64,side:8})));
 const rails=join(
   [-1,1].map(s=>tube(Array.from({length:16},(_,i)=>bladePoint(i/15,s*halfWidth(i/15))),.0095,{seg:64,side:14})),
   [-1,1].map(s=>tube(Array.from({length:12},(_,i)=>bladePoint(.22+i/11*.68,s*(.016+.020*i/11),.0042)),.0036,{seg:40,side:10}))
@@ -125,7 +153,7 @@ function coil(path,radius,wire,turns){
   return tube(points,wire,{seg:turns*16,side:6});
 }
 const springs=join(
-  coil(heel,.0078,.0021,44),
+  coil(heel,.0098,.0019,32),
   [0,1].map(t=>{const p=heel.getPointAt(t);return [at(cyl(.011,.016,{seg:20}),{p:[p.x*1.04,p.y,p.z],r:[0,0,PI/2]}),at(rbox(.012,.030,.012,.004),{p:[p.x*1.02,p.y+.012,p.z]})]})
 );
 const grip=join(
@@ -133,8 +161,12 @@ const grip=join(
   tube([[-.020,.020,-.064],[-.014,-.012,-.076],[0,-.022,-.079],[.014,-.012,-.076],[.020,.020,-.064]],.0052,{seg:32,side:10})
 );
 
+const release=join([-1,1].map(s=>[
+  at(rbox(.009,.026,.017,.0035),{p:[s*.0665,.150,-.004]}),
+  [-.007,0,.007].map(y=>at(rbox(.004,.0032,.018,.0012),{p:[s*.0712,.150+y,-.004]}))
+]));
 const bladeAll=pair(blade);
-await write(new URL("../../assets/models/dykking-maske-finner.glb",import.meta.url).pathname,[
+const parts=[
   ["Ramme",mask(frame),{color:"#6f93a5",metalness:.35,roughness:.4}],
   ["Glass",mask(glass),{...look.glass,opacity:.3}],
   ["Skjørt",mask(skirt),{color:"#24313a",roughness:.6}],
@@ -144,5 +176,11 @@ await write(new URL("../../assets/models/dykking-maske-finner.glb",import.meta.u
   ["Sidelister",follow(pair(rails),bladeAll),{color:"#62808f",roughness:.55}],
   ["Fotlomme",pair(pocket),{color:"#34444f",roughness:.7}],
   ["Fjærstropp",pair(springs),look.metal],
-  ["Helgrep",pair(grip),look.accent]
-]);
+  ["Helgrep",pair(grip),look.accent],
+  ["Skjørtekant",follow(mask(skirtEdge),mask(skirt)),{color:"#4e6674",roughness:.55}],
+  ["Kantlist",follow(pair(beads),bladeAll),{color:"#1b252c",roughness:.7}],
+  ["Skruer",follow(mask(screws),mask(frame)),look.metal],
+  ["Hurtigfeste",follow(pair(release),pair(springs)),{color:"#1f282e",roughness:.55}]
+];
+await write(new URL("../../assets/models/dykking-maske-finner.glb",import.meta.url).pathname,
+  arrange(parts,{"Skjørtekant":"Skjørt",Sidelister:"Finneblad",Kantlist:"Finneblad",Skruer:"Ramme",Hurtigfeste:"Fjærstropp"}));
