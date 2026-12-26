@@ -12,7 +12,7 @@ export function analysisCapability(modelConfig={},name){
     return {
       enabled:false,
       status:"not declared",
-      reason:"This model does not declare the inputs or validation required for this analysis.",
+      reason:"Denne modellen mangler det som trengs for beregningen.",
       requirements:[],
       source:"implicit"
     };
@@ -52,8 +52,5 @@ export function modelCapabilitySummary(modelConfig={}){
 }
 
 export function capabilityLabel(capability){
-  const status=String(capability?.status||"configured")
-    .replace(/[-_]+/g," ")
-    .replace(/\b\w/g,match=>match.toUpperCase());
-  return capability?.enabled?status:`Blocked · ${status}`;
+  return capability?.enabled?"Klar":"Mangler data";
 }

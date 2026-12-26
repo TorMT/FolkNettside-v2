@@ -1,5 +1,5 @@
-import {escapeHTML} from "./utils.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {renderPythonLines,pythonHighlightedLines,changeIndent,insertPythonNewline} from "./python-syntax.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {escapeHTML} from "./utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {renderPythonLines,pythonHighlightedLines,changeIndent,insertPythonNewline} from "./python-syntax.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 export function mountPythonCodeCell(container,{
   source="",title="Python",onRun=async()=>{},onStop=()=>{},output="",maxEditorHeight=520
@@ -7,30 +7,30 @@ export function mountPythonCodeCell(container,{
   container.innerHTML='<div class="python-cell vscode-python-cell">'+
     '<div class="python-cell-toolbar">'+
       '<strong>'+escapeHTML(title)+'</strong>'+
-      '<button type="button" data-py-run>Run</button>'+
-      '<button type="button" data-py-stop>Stop</button>'+
-      '<button type="button" data-py-edit aria-pressed="false">Edit</button>'+
-      '<button type="button" data-py-wrap aria-pressed="false">Wrap</button>'+
-      '<button type="button" data-py-lines aria-pressed="true">Lines</button>'+
-      '<button type="button" data-py-copy>Copy</button>'+
-      '<span class="python-cell-status" role="status">Ready</span>'+
+      '<button type="button" data-py-run>Kjør</button>'+
+      '<button type="button" data-py-stop>Stopp</button>'+
+      '<button type="button" data-py-edit aria-pressed="false">Rediger</button>'+
+      '<button type="button" data-py-wrap aria-pressed="false">Bryt linjer</button>'+
+      '<button type="button" data-py-lines aria-pressed="true">Linjenummer</button>'+
+      '<button type="button" data-py-copy>Kopier</button>'+
+      '<span class="python-cell-status" role="status">Klar</span>'+
     '</div>'+
     '<div class="python-code-stats" aria-live="off"></div>'+
     '<div class="python-cell-body">'+
-      '<pre class="python-code-preview" tabindex="0" aria-label="Syntax-highlighted Python preview"><code></code></pre>'+
+      '<pre class="python-code-preview" tabindex="0" aria-label="Python-kode med fargemerking"><code></code></pre>'+
       '<div class="python-editor-stage" hidden>'+
         '<div class="python-edit-gutter" aria-hidden="true"></div>'+
         '<div class="python-editor-surface">'+
           '<pre class="python-code-edit-highlight" aria-hidden="true"><code></code></pre>'+
-          '<textarea class="python-code-edit" aria-label="Editable Python source" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" wrap="off"></textarea>'+
+          '<textarea class="python-code-edit" aria-label="Rediger Python-koden" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" wrap="off"></textarea>'+
         '</div>'+
       '</div>'+
     '</div>'+
-    '<section class="python-cell-output" aria-label="Python output">'+
-      '<div class="python-output-label">Output</div>'+
+    '<section class="python-cell-output" aria-label="Utdata fra Python">'+
+      '<div class="python-output-label">Utdata</div>'+
       '<pre class="python-output-text"></pre>'+
       '<div class="python-output-figures"></div>'+
-      '<div class="python-output-files" aria-label="Generated Python files"></div>'+
+      '<div class="python-output-files" aria-label="Filer laget av koden"></div>'+
     '</section>'+
   '</div>';
   const $=query=>container.querySelector(query);
@@ -83,7 +83,7 @@ export function mountPythonCodeCell(container,{
     const line=leading.split(/\r\n|\n|\r/).length;
     const col=leading.length-(Math.max(leading.lastIndexOf("\n"),leading.lastIndexOf("\r"))+1)+1;
     const count=editor.value.split(/\r\n|\n|\r/).length;
-    stats.textContent="Ln "+line+", Col "+col+" · "+count+" lines · Python · UTF-8 · Spaces: 4";
+    stats.textContent="Linje "+line+", kolonne "+col+" · "+count+(count===1?" linje":" linjer");
   }
   function updateSource(){
     if(!editing)renderPreview();
@@ -98,21 +98,21 @@ export function mountPythonCodeCell(container,{
   function setRunning(running){
     runButton.disabled=running;
     stopButton.disabled=false;
-    status.textContent=running?"Running…":"Ready";
+    status.textContent=running?"Kjører …":"Klar";
   }
   function pushOutput(output){
     if(disposed||output?.type!=="image")return;
     const src=output.src;
     if(typeof src!=="string"||!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(src))return;
-    const img=document.createElement("img");img.src=src;img.alt="Python plot from show()";
+    const img=document.createElement("img");img.src=src;img.alt="Figur fra plt.show()";
     $(".python-output-figures").append(img);
-    $(".python-output-text").textContent="Figure displayed below";
+    $(".python-output-text").textContent="Figuren vises under";
   }
   function showOutput(result={}){
     const stdout=String(result.stdout||""),stderr=String(result.stderr||"");
     const tail=result.result==null?"":String(result.result);
     const raw=[stdout,tail,stderr].filter(Boolean).join("\n");
-    $(".python-output-text").textContent=raw||"No text output";
+    $(".python-output-text").textContent=raw||"Ingen tekst skrevet ut";
     $(".python-output-text").classList.toggle("has-error",Boolean(stderr||result.error));
     $(".python-output-figures").replaceChildren();
     const fileHost=$(".python-output-files");
@@ -126,15 +126,15 @@ export function mountPythonCodeCell(container,{
       const link=document.createElement("a");
       link.href=url;link.download=String(file.name).replace(/[\\/]+/g,"_");
       link.dataset.pythonDownload="true";link.dataset.blobUrl=url;
-      link.textContent="Download "+String(file.name);
+      link.textContent="Last ned "+String(file.name);
       fileHost.append(link);
     }
     for(const src of result.figures||[]){
       if(typeof src!=="string"||!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(src))continue;
-      const img=document.createElement("img");img.src=src;img.alt="Python chart output";
+      const img=document.createElement("img");img.src=src;img.alt="Figur fra koden";
       $(".python-output-figures").append(img);
     }
-    status.textContent=result.error?"Error":"Finished";
+    status.textContent=result.error?"Feil":"Ferdig";
   }
   runButton.addEventListener("click",()=>onRun(api));
   stopButton.addEventListener("click",()=>onStop(api));
@@ -144,7 +144,7 @@ export function mountPythonCodeCell(container,{
     stage.hidden=!editing;
     preview.hidden=editing;
     editButton.setAttribute("aria-pressed",String(editing));
-    editButton.textContent=editing?"Preview":"Edit";
+    editButton.textContent=editing?"Forhåndsvis":"Rediger";
     if(editing){renderEditor();editor.focus()}
     else renderPreview();
     updateStatistics();
@@ -167,11 +167,11 @@ export function mountPythonCodeCell(container,{
     // event.currentTarget is null after the first await: keep the button.
     const button=event.currentTarget;
     try{
-      if(!navigator.clipboard?.writeText)throw Error("Clipboard unavailable");
+      if(!navigator.clipboard?.writeText)throw Error("Utklippstavlen er ikke tilgjengelig");
       await navigator.clipboard.writeText(editor.value);
-      button.textContent="Copied";
-    }catch{button.textContent="Unavailable"}
-    setTimeout(()=>{if(button.isConnected)button.textContent="Copy"},1200);
+      button.textContent="Kopiert";
+    }catch{button.textContent="Gikk ikke"}
+    setTimeout(()=>{if(button.isConnected)button.textContent="Kopier"},1200);
   });
   editor.addEventListener("input",updateSource);
   editor.addEventListener("scroll",syncScroll,{passive:true});

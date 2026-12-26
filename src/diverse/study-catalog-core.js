@@ -115,7 +115,7 @@ export function courseExerciseResources(semesters=[]){
         const key=[name,resource.path,resource.url,resource.section,resource.category].map(norm).join(" ");
         if(!EXERCISE_WORDS.test(key))return;
         result.push({name:name||"Øvingsressurs",courseCode:norm(course.code),semester:String(semester.id),
-          category:norm(resource.category)||"Fra Courses",
+          category:norm(resource.category)||"Fra Studier",
           route:`/viewer/${encodeURIComponent(semester.id)}/${encodeURIComponent(course.code)}/${index}`,
           origin:"courses-manifest"});
       });

@@ -1,10 +1,10 @@
-import {getThreeRuntime} from "../model/three-runtime.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {getThreeRuntime} from "../model/three-runtime.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 /** Orbitable 3D visualisation of a *2D* Euler-Bernoulli frame.
  * Depth is purely illustrative; 2D FEM values are unchanged.
  */
 export async function mountFrame3D(host,frame,result){
- if(!host)throw new Error("Frame viewport is missing");
+ if(!host)throw new Error("Visningen av rammen mangler");
  const {THREE,OrbitControls}=await getThreeRuntime();
  if(!host.isConnected)return ()=>{};
  const canvas=document.createElement("canvas");
@@ -18,7 +18,7 @@ export async function mountFrame3D(host,frame,result){
  const sun=new THREE.DirectionalLight(0xffffff,2.5);
  sun.position.set(8,-7,13);scene.add(sun);
  const nodes=frame.nodes,elems=frame.elements;
- if(!nodes?.length||!elems?.length)throw Error("Frame geometry is empty");
+ if(!nodes?.length||!elems?.length)throw Error("Rammen er tom");
  const xmin=Math.min(...nodes.map(n=>n.x)),xmax=Math.max(...nodes.map(n=>n.x));
  const ymin=Math.min(...nodes.map(n=>n.y)),ymax=Math.max(...nodes.map(n=>n.y));
  const length=Math.max(xmax-xmin,ymax-ymin,1);

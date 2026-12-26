@@ -1,7 +1,7 @@
-import {connectCADKeyboard} from "./cad-navigation.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {connectSpaceMouse} from "./spacemouse-webhid.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {spaceMouseMovement} from "./spacemouse-motion.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {readSpaceMouseSettings,writeSpaceMouseSettings} from "./spacemouse-settings.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {connectCADKeyboard} from "./cad-navigation.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {connectSpaceMouse} from "./spacemouse-webhid.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {spaceMouseMovement} from "./spacemouse-motion.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {readSpaceMouseSettings,writeSpaceMouseSettings} from "./spacemouse-settings.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 /** Attach the same desktop CAD navigation to standalone WebGL gear views.
  * This does not rotate actual design objects, only the display camera.
@@ -11,7 +11,7 @@ export function mountStandaloneCADNavigation({
 }){
  canvas.tabIndex=0;
  canvas.style.touchAction="none";
- canvas.setAttribute("aria-label","3D gearbox: left drag orbit; middle drag pan; Shift-middle drag orbit; Fusion keyboard controls and optional 3D mouse");
+ canvas.setAttribute("aria-label","3D-visning av giret. Dra for å snu, og rull for å zoome.");
  controls.mouseButtons.MIDDLE=THREE.MOUSE.PAN;
  const originalPosition=camera.position.clone(),originalTarget=controls.target.clone(),originalUp=camera.up.clone();
  let disposed=false,session=null,connecting=false;
@@ -49,8 +49,8 @@ export function mountStandaloneCADNavigation({
  };
  const views=document.createElement("div");
  views.className="cad-view-presets";
- for(const [name,title] of [["iso","Iso"],["top","Top"],["front","Front"],
-   ["rear","Rear"],["port","Port"],["starboard","Starboard"]]){
+ for(const [name,title] of [["iso","Skrått"],["top","Ovenfra"],["front","Forfra"],
+   ["rear","Bakfra"],["port","Babord"],["starboard","Styrbord"]]){
    const button=document.createElement("button");
    button.type="button";button.className="btn";button.textContent=title;
    button.dataset.gearView=name;
@@ -59,7 +59,7 @@ export function mountStandaloneCADNavigation({
    });
    views.append(button);
  }
- for(const [title,direction] of [["Tilt −",[.13,0,0]],["Tilt +",[-.13,0,0]]]){
+ for(const [title,direction] of [["Vipp ned",[.13,0,0]],["Vipp opp",[-.13,0,0]]]){
    const button=document.createElement("button");button.type="button";
    button.className="btn";button.textContent=title;
    button.dataset.gearTilt=String(direction[0]);
@@ -80,19 +80,19 @@ export function mountStandaloneCADNavigation({
  canvas.addEventListener("pointerup",up);
  canvas.addEventListener("pointercancel",up);
  const connect=document.createElement("button");
- connect.className="btn";connect.type="button";connect.textContent="Connect 3D mouse";
+ connect.className="btn";connect.type="button";connect.textContent="Koble til 3D-mus";
  connect.dataset.gearSpacemouse="";
  const disconnect=document.createElement("button");
- disconnect.className="btn";disconnect.type="button";disconnect.textContent="Disconnect";disconnect.disabled=true;
+ disconnect.className="btn";disconnect.type="button";disconnect.textContent="Koble fra";disconnect.disabled=true;
  const status=document.createElement("span");
  status.className="muted";status.dataset.gearSpacemouseStatus="";
- status.textContent="Optional WebHID · desktop Chrome/Edge";
+ status.textContent="Virker i Chrome og Edge på PC";
  const options=document.createElement("label");
  options.className="model-spacemouse-settings";
- options.textContent="3D mouse sensitivity ";
+ options.textContent="Følsomhet for 3D-mus ";
  const gain=document.createElement("input");
  gain.type="range";gain.min=".2";gain.max="2";gain.step=".1";gain.value=String(readSpaceMouseSettings().sensitivity);
- gain.setAttribute("aria-label","3D mouse sensitivity");
+ gain.setAttribute("aria-label","Følsomhet for 3D-mus");
  const gainValue=document.createElement("output");
  gainValue.textContent=gain.value+"×";
  const sync3DMouse=()=>{
@@ -104,7 +104,7 @@ export function mountStandaloneCADNavigation({
  gain.addEventListener("input",()=>writeSpaceMouseSettings({sensitivity:Number(gain.value)}));
  options.append(gain,gainValue);
  const details=document.createElement("a");details.href="#/settings/engineering";
- details.textContent="All SpaceMouse axes";options.append(details);
+ details.textContent="Flere valg";options.append(details);
  toolbar.append(connect,disconnect,status,options);
  if(!globalThis.navigator?.hid)connect.disabled=true;
  const stop=async()=>{

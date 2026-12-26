@@ -5,8 +5,8 @@ export function mountWorkspaceResultsResize(workspace){
   const results=workspace.querySelector(".results");
   const handle=document.createElement("button");
   handle.type="button";handle.className="workspace-results-handle";
-  handle.setAttribute("aria-label","Resize Engineering result area");
-  handle.title="Drag to resize results · arrow keys adjust height · Home resets";
+  handle.setAttribute("aria-label","Endre høyden på resultatet");
+  handle.title="Dra for å endre høyden. Piltastene virker også, og Home tilbakestiller.";
   results.prepend(handle);
   const computeSize=()=>{
     const rows=window.getComputedStyle(workspace).gridTemplateRows.split(" ").map(parseFloat);

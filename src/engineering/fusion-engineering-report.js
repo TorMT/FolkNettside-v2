@@ -8,7 +8,7 @@ const fmt=(value,d=3)=>Number.isFinite(value)?value.toLocaleString("en-US",{
 /** Display physical properties with strictly labeled CAD-data provenance. */
 export function fusionEngineeringReportHTML(info){
  if(!info?.total||!Array.isArray(info.occurrences))
-   throw Error("Fusion physical-property report is missing");
+   throw Error("Rapporten fra Fusion mangler");
  const t=info.total,com=t.centerOfMassM;
  const derived=info.materialEstimate?.kind==="uniform-density-estimate";
  const estimate=info.materialEstimate;
@@ -16,7 +16,7 @@ export function fusionEngineeringReportHTML(info){
  const worldDiagonals=world?[world.xx,world.yy,world.zz]:null;
  const worldProducts=world?[world.xy,world.yz,world.xz]:null;
  const inertiaDetails=(world||principal)?
-   '<details><summary>'+(derived?"Estimated, density-scaled mass moments of inertia":"Fusion mass moments of inertia")+' (kg·m²)</summary>'+
+   '<details><summary>'+(derived?"Anslått treghet":"Treghet fra Fusion")+' (kg·m²)</summary>'+
    '<p class="muted">'+(derived?
      'Derived estimate: uniformly density-scaled Fusion inertia values, NOT independently measured moments. ':
      'Source-reported values, not approximations from the STEP mesh. ')+
@@ -25,11 +25,11 @@ export function fusionEngineeringReportHTML(info){
      'Fusion-reported products of inertia. ')+
    '(tensor off-diagonal signs depend on convention). '+
    'Check axis origin and orientation before use in dynamics.</p>'+
-   (world?'<p><strong>World moments xx / yy / zz:</strong> '+
+   (world?'<p><strong>Om globale akser xx / yy / zz:</strong> '+
      worldDiagonals.map(v=>fmt(v,6)).join(' / ')+' kg·m²</p>'+
-     '<p><strong>World products xy / yz / xz:</strong> '+
+     '<p><strong>Produkter xy / yz / xz:</strong> '+
      worldProducts.map(v=>fmt(v,6)).join(' / ')+' kg·m²</p>':'')+
-   (principal?'<p><strong>Principal moments 1 / 2 / 3:</strong> '+
+   (principal?'<p><strong>Hovedmomenter 1 / 2 / 3:</strong> '+
      principal.map(v=>fmt(v,6)).join(' / ')+' kg·m²</p>':'')+
    '</details>':'';
  const rows=info.occurrences.slice(0,80).map(o=>
@@ -37,22 +37,22 @@ export function fusionEngineeringReportHTML(info){
    '<td>'+fmt(o.massKg,3)+'</td><td>'+fmt(o.solidVolumeM3,6)+
    '</td><td>'+o.centerOfMassM.map(c=>fmt(c,3)).join(" / ")+'</td></tr>').join("");
  return '<section class="fusion-engineering-report" aria-label="'+
-  (derived?'Derived uniform plastic mass estimate':'Fusion source physical properties')+'">'+
+  (derived?'Anslag med jevn plast':'Egenskaper fra Fusion')+'">'+
   '<header><strong>'+(derived?
-    'Derived PETG material estimate · not Fusion-measured mass':
-    'Fusion API · physical measurements')+'</strong>'+
-  '<span>Source: '+esc(info.sourceFile)+' · '+esc(info.exportedAt||"date unavailable")+'</span></header>'+
+    'Regnet med PETG, ikke målt i Fusion':
+    'Målt i Fusion')+'</strong>'+
+  '<span>Source: '+esc(info.sourceFile)+' · '+esc(info.exportedAt||"dato mangler")+'</span></header>'+
   '<div class="fusion-engineering-numbers">'+
-  '<div><span>'+(derived?'Estimated assembly mass (uniform PETG)':
-    'Assembly mass (Fusion materials)')+'</span><strong>'+fmt(t.massKg,3)+' kg</strong></div>'+
-  '<div><span>Solid material volume</span><strong>'+fmt(t.solidVolumeM3,6)+' m³</strong></div>'+
+  '<div><span>'+(derived?'Anslått masse (PETG)':
+    'Masse (materialer i Fusion)')+'</span><strong>'+fmt(t.massKg,3)+' kg</strong></div>'+
+  '<div><span>Volum av materialet</span><strong>'+fmt(t.solidVolumeM3,6)+' m³</strong></div>'+
   (Number.isFinite(t.surfaceAreaM2)?
-    '<div><span>CAD body surface area</span><strong>'+fmt(t.surfaceAreaM2,3)+' m²</strong></div>':"")+
-  (t.boundsM?'<div><span>Model XYZ envelope (axis-aligned)</span><strong>'+
+    '<div><span>Overflate</span><strong>'+fmt(t.surfaceAreaM2,3)+' m²</strong></div>':"")+
+  (t.boundsM?'<div><span>Største mål X × Y × Z</span><strong>'+
     t.boundsM.min.map((n,i)=>fmt(t.boundsM.max[i]-n,3)).join(' × ')+
     ' m</strong></div>':"")+
-  '<div><span>Center of mass X / Y / Z</span><strong>'+com.map(c=>fmt(c,3)).join(' / ')+' m</strong></div>'+
-  '<div><span>Assembly occurrences</span><strong>'+info.occurrences.length+'</strong></div></div>'+
+  '<div><span>Tyngdepunkt X / Y / Z</span><strong>'+com.map(c=>fmt(c,3)).join(' / ')+' m</strong></div>'+
+  '<div><span>Deler i sammenstillingen</span><strong>'+info.occurrences.length+'</strong></div></div>'+
   inertiaDetails+
   (derived?'<p class="fusion-data-scope"><strong>Derived mass; NOT a Fusion API mass measurement.</strong> '+
       'Assumed uniform '+esc(estimate.material)+' density '+fmt(estimate.densityKgPerM3,0)+
@@ -61,15 +61,15 @@ export function fusionEngineeringReportHTML(info){
       fmt(estimate.estimatedMassKg,3)+' kg. Estimated inertia is uniformly scaled; '+ 
       'the CG is unchanged only under uniform density substitution. Actual thrust motors, batteries, '+ 
       'infill and other equipment loads are not validated. ':
-    '<p class="fusion-data-scope"><strong>Measured in Fusion, not calculated from STEP triangles.</strong> ')+
-  (derived?'Solid CAD volume is NOT the displaced hull volume.':
-     'Assembly mass depends on correctly assigned material density. Solid volume is NOT the displaced hull volume.')+
-  ' The model is NOT yet a verified pressure hull or structural EI model.</p>'+
-  (info.occurrences.length?'<details><summary>Occurrence breakdown (do not sum nested aggregates)</summary>'+
-    '<div class="fusion-engineering-table"><table><thead><tr><th>Occurrence path</th>'+
-    '<th>Mass (kg)</th><th>Solid volume (m³)</th><th>COM X / Y / Z (m)</th></tr></thead>'+
+    '<p class="fusion-data-scope"><strong>Målt i Fusion.</strong> ')+
+  (derived?'Volumet av materialet er ikke det samme som volumet under vann.':
+     'Massen stemmer bare når materialene er satt riktig i Fusion. Volumet av materialet er ikke det samme som volumet under vann.')+
+  ' Styrken er ikke beregnet.</p>'+
+  (info.occurrences.length?'<details><summary>Deler (undersammenstillinger er alt med i summen)</summary>'+
+    '<div class="fusion-engineering-table"><table><thead><tr><th>Del</th>'+
+    '<th>Masse (kg)</th><th>Volum (m³)</th><th>COM X / Y / Z (m)</th></tr></thead>'+
     '<tbody>'+rows+'</tbody></table></div>'+
-    (info.occurrences.length>80?'<small>Showing first 80 occurrences.</small>':'')+
+    (info.occurrences.length>80?'<small>Viser de 80 første delene.</small>':'')+
     '</details>':'')+
   '<small>The STEP assembly is tessellated for 3D viewing. Verify units, component references, '+ 
   'orientation and hull watertightness before engineering calculations. If occurrences '+ 

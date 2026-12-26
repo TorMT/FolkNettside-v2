@@ -1,15 +1,30 @@
-import {getThreeRuntime} from "../model/three-runtime.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {crystalEditorPanelHTML} from "./crystal-editor-panel.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {getThreeRuntime} from "../model/three-runtime.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {crystalEditorPanelHTML} from "./crystal-editor-panel.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 import {
   cellEdges,crystalPreset,crystalType,distance3,idealHoleCenters,
   listCrystalPresets,listCrystalTypes,replicateCrystal
-} from "./crystal-structures-core.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {analyzeCrystal,applyCrystalEdits,bondPairs,closePackedPlaneSpecs,contactTriangles,coordinationPolyhedron,interstitialVoidPolyhedron,millerPlane,periodicImageSites,planeBoxPolygon,planeContactNetwork,polyhedronEdges,sitesNearPlane} from "./crystal-analysis.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+} from "./crystal-structures-core.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {analyzeCrystal,applyCrystalEdits,bondPairs,closePackedPlaneSpecs,contactTriangles,coordinationPolyhedron,interstitialVoidPolyhedron,millerPlane,periodicImageSites,planeBoxPolygon,planeContactNetwork,polyhedronEdges,sitesNearPlane} from "./crystal-analysis.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
+// Data colours, chosen to stay apart on the dark 3D background.
 const SPECIES_COLORS={
-  A:0xb3157a,B:0x2f7fa4,O:0xd9e7ed,
-  Fe:0x9aa6ad,C:0x3e4850,Cr:0x8097a5,Ni:0x8ca0ad,Cu:0xc67d42,
-  Al:0xb9c6cc,Si:0x7c8fa0,Na:0x8a70cf,Mg:0x7aa86e
+  A:0xffb27a,B:0x6fb6e8,O:0xe06a5a,
+  Fe:0xff9a5c,C:0x8b97a3,Cr:0x8fa6e0,Ni:0x77c8a0,Cu:0xd9844a,
+  Al:0xc3d0da,Si:0xd9c07a,Na:0xa98be8,Mg:0x9fd06a,X:0xe58ad8
+};
+const TETRA_COLOR=0xb694f6,OCTA_COLOR=0x4fd0b0;
+
+const STRUCTURE_NAMES={
+  sc:["Enkel kubisk","SC","Åtte hjørneatomer i en kubisk enhetscelle."],
+  bcc:["Romsentrert kubisk","BCC","Åtte hjørneatomer og ett atom i midten av kuben."],
+  fcc:["Flatesentrert kubisk","FCC","Åtte hjørneatomer og seks atomer midt på flatene."],
+  diamond:["Diamantstruktur","Diamant","FCC-gitter med atomer i halvparten av tetraederhullene."],
+  hcp:["Tettpakket heksagonal","HCP","Heksagonalt prisme, med ideelt c/a-forhold hvis du ikke velger noe annet."],
+  nacl:["Steinsalt","NaCl","To FCC-gitre skjøvet inn i hverandre."],
+  cscl:["Cesiumklorid","CsCl","Enkelt kubisk gitter av A, med B i midten."],
+  zns:["Sinkblende","ZnS","FCC-gitter av A, med B i halvparten av tetraederhullene."],
+  caf2:["Fluoritt","CaF₂","FCC-gitter av A, med B i alle åtte tetraederhull."],
+  spinel:["Spinell (forenklet)","Spinell","Forenklet modell for undervisning, ikke en full krystallografisk spinellcelle."]
 };
 
 function option(value,label,current){
@@ -21,62 +36,71 @@ export function crystalToolHTML(state={}){
   const crystal=crystalType(type)||crystalType("bcc");
   const preset=state.preset||"";
   const nx=Number(state.nx)||1,ny=Number(state.ny)||1,nz=Number(state.nz)||1;
+  const [,short,description]=STRUCTURE_NAMES[crystal.id];
+  const toggle=(id,label,on)=>`<button class="cx-toggle" id="${id}" aria-pressed="${Boolean(on)}">${label}</button>`;
+  const cellInput=(axis,value)=>`<input id="crystal-n${axis}" aria-label="Antall celler langs ${axis.toUpperCase()}" type="number" min="1" max="8" step="1" value="${value}">`;
 
-  return `<main class="tool-page">
-    <div class="crumbs">Tools / Crystal structures</div>
-    <header class="tool-header">
-      <div><span class="project-kicker">Materials tool</span><h1>Crystal structures</h1>
-      <p>Crystal editor with structures, defects, planes, holes, measurement and analysis.</p></div>
-    </header>
+  return `<main class="section tool-page crystal-page" id="main" tabindex="-1">
+    <p class="crumbs"><a href="#/tools">Verktøy</a></p>
+    <h1>Krystallstrukturer</h1>
+    <p class="muted">Velg en struktur og drei på den. Du kan vise hull og plan, måle avstander og lage feil i gitteret.</p>
 
     <section class="crystal-tool-layout">
-      <aside class="tool-inputs crystal-controls">
-        <label class="field"><span>Structure</span>
-          <select id="crystal-type">${listCrystalTypes().map(item=>option(item.id,`${item.short} · ${item.name}`,crystal.id)).join("")}</select>
+      <div class="cx-main">
+        <div class="cx-toolbar" role="group" aria-label="Visning">
+          ${toggle("crystal-tetra","Tetraederhull",state.showTetra)}
+          ${toggle("crystal-octa","Oktaederhull",state.showOcta)}
+          ${toggle("crystal-bonds","Bindinger",state.showBonds)}
+          ${toggle("crystal-measure","Mål avstand",state.measure)}
+          <button class="cx-toggle" id="crystal-reset-view">Nullstill visning</button>
+        </div>
+        <div id="crystal-stage" class="crystal-stage"></div>
+        <ul class="cx-legend" id="crystal-legend" aria-label="Fargeforklaring"></ul>
+        <div class="cx-measure" ${state.measure?"":"hidden"}>
+          <div id="crystal-measurements" class="crystal-measurements" aria-live="polite">Trykk på to atomer for å måle avstanden.</div>
+          <button class="btn" id="crystal-undo-measure">Angre måling</button>
+          <button class="btn" id="crystal-clear-measure">Fjern målinger</button>
+        </div>
+      </div>
+
+      <aside class="crystal-controls">
+        <label class="field"><span>Struktur</span>
+          <select id="crystal-type">${listCrystalTypes().map(item=>option(item.id,item.id==="spinel"?STRUCTURE_NAMES[item.id][0]:`${STRUCTURE_NAMES[item.id][0]} (${STRUCTURE_NAMES[item.id][1]})`,crystal.id)).join("")}</select>
         </label>
-        <label class="field"><span>Material preset</span>
+        <label class="field"><span>Materiale</span>
           <select id="crystal-preset">
-            <option value="">None</option>
-            ${listCrystalPresets().map(item=>option(item.id,`${item.label} · ${crystalType(item.structure)?.short||item.structure}`,preset)).join("")}
+            <option value="">Generelt (A, B)</option>
+            ${listCrystalPresets().map(item=>option(item.id,`${item.label} (${item.structure==="spinel"?"spinell":STRUCTURE_NAMES[item.structure][1]})`,preset)).join("")}
+          </select>
+        </label>
+        <div class="field"><span>Antall celler (x, y, z)</span><div class="cx-three">${cellInput("x",nx)}${cellInput("y",ny)}${cellInput("z",nz)}</div></div>
+        <div class="cx-two">
+          <label class="field"><span>Gitterparameter a</span><input id="crystal-a" type="number" min="0.01" step="0.1" value="${Number(state.a)||1}"></label>
+          ${crystal.cell==="hexagonal"?`<label class="field"><span>Høyde c</span><input id="crystal-c" type="number" min="0.01" step="0.1" value="${state.c||""}" placeholder="ideell"></label>`:""}
+        </div>
+        <p class="cx-note">Lengdene er relative, uten enhet.</p>
+        <label class="field"><span>Vis</span>
+          <select id="crystal-visibility">
+            ${option("both","Atomer og hull",state.visibility||"both")}${option("atoms","Bare atomer",state.visibility||"both")}${option("holes","Bare hull",state.visibility||"both")}
           </select>
         </label>
 
-        <div class="field">
-          <span>Replication Nx × Ny × Nz</span>
-          <div class="crystal-replication">
-            <input id="crystal-nx" aria-label="Replication along X (Nx)" type="number" min="1" max="8" step="1" value="${nx}">
-            <input id="crystal-ny" aria-label="Replication along Y (Ny)" type="number" min="1" max="8" step="1" value="${ny}">
-            <input id="crystal-nz" aria-label="Replication along Z (Nz)" type="number" min="1" max="8" step="1" value="${nz}">
-          </div>
-        </div>
-
-        <label class="field"><span>Lattice parameter a</span><div><input id="crystal-a" type="number" min="0.01" step="0.1" value="${Number(state.a)||1}"><span>relative</span></div></label>
-        ${crystal.cell==="hexagonal"?`<label class="field"><span>c parameter</span><div><input id="crystal-c" type="number" min="0.01" step="0.1" value="${state.c||""}" placeholder="ideal c/a"><span>relative</span></div></label>`:""}
-
-        <div class="crystal-toggle-grid">
-          <button class="btn ${state.showTetra?"primary":""}" id="crystal-tetra">Tetra holes</button>
-          <button class="btn ${state.showOcta?"primary":""}" id="crystal-octa">Octa holes</button>
-          <button class="btn ${state.measure?"primary":""}" id="crystal-measure">Measure</button>
-          <button class="btn" id="crystal-undo-measure">Undo measurement</button>
-          <button class="btn" id="crystal-clear-measure">Clear measurements</button>
-        </div>
+        <p class="cx-about"><strong>${short}.</strong> ${description}</p>
+        <dl class="cx-facts">
+          <div><dt>Atomer per celle</dt><dd>${crystal.equivalentAtoms??"—"}</dd></div>
+          <div><dt>Koordinasjonstall</dt><dd>${crystal.coordinationNumber??"—"}</dd></div>
+          ${crystal.idealCA?`<div><dt>Ideelt c/a</dt><dd>${crystal.idealCA.toFixed(4).replace(".",",")}</dd></div>`:""}
+          <div><dt>Atomer i figuren</dt><dd id="crystal-atom-count">—</dd></div>
+        </dl>
 
         ${crystalEditorPanelHTML(state)}
-
-        <div class="readout"><span>Equivalent atoms/cell</span><strong>${crystal.equivalentAtoms??"—"}</strong></div>
-        <div class="readout"><span>Coordination number</span><strong>${crystal.coordinationNumber??"—"}</strong></div>
-        ${crystal.idealCA?`<div class="readout"><span>Ideal c/a</span><strong>${crystal.idealCA.toFixed(4)}</strong></div>`:""}
-        <div class="readout"><span>Rendered atoms</span><strong id="crystal-atom-count">—</strong></div>
-        <p class="muted hydro-note">${crystal.description}</p>
-        <div id="crystal-measurements" class="crystal-measurements muted">No measurements.</div>
       </aside>
-
-      <section class="crystal-stage-wrap">
-        <div id="crystal-stage" class="crystal-stage"></div>
-        <div class="model-meta"><span>${crystal.short}</span><span>Render on demand</span><span>Shared Three.js runtime</span></div>
-      </section>
     </section>
   </main>`;
+}
+
+function esc(value){
+  return String(value??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 }
 
 function addLine(THREE,scene,a,b,material){
@@ -88,7 +112,7 @@ function addLine(THREE,scene,a,b,material){
 
 function speciesColor(species,index){
   if(SPECIES_COLORS[species]!==undefined)return SPECIES_COLORS[species];
-  const palette=[0xb3157a,0x2f7fa4,0xd08a3e,0x729d61,0x8170ba,0x9f657f];
+  const palette=[0xffb27a,0x6fb6e8,0x9fd06a,0xa98be8,0xd9c07a,0xe58ad8];
   return palette[index%palette.length];
 }
 
@@ -123,8 +147,10 @@ export async function mountCrystalViewer(container,state={}){
   renderer.outputColorSpace=THREE.SRGBColorSpace;
 
   const scene=new THREE.Scene();
-  scene.background=new THREE.Color(0x081820);
+  scene.background=new THREE.Color(0x07090c);
   const camera=new THREE.PerspectiveCamera(42,1,.01,1000);
+  // Lattice z is the c axis, so show it upright.
+  camera.up.set(0,0,1);
   scene.add(new THREE.HemisphereLight(0xd8edf5,0x24313a,2.4));
   const key=new THREE.DirectionalLight(0xffffff,2.2);
   key.position.set(4,-3,6);
@@ -249,8 +275,8 @@ export async function mountCrystalViewer(container,state={}){
       if(voidPolyhedron.valid){
         const geometry=polyhedronGeometry(voidPolyhedron);
         const material=new THREE.MeshStandardMaterial({
-          color:kind==="tetra"?0xd36b59:0x4b88c6,
-          emissive:kind==="tetra"?0x3b120d:0x0c2c3a,
+          color:kind==="tetra"?TETRA_COLOR:OCTA_COLOR,
+          emissive:kind==="tetra"?0x24143f:0x0a2f27,
           emissiveIntensity:.22,
           transparent:true,opacity:.62,wireframe:false,roughness:.38,metalness:.02,
           side:THREE.DoubleSide,depthWrite:false
@@ -267,7 +293,7 @@ export async function mountCrystalViewer(container,state={}){
         holeObjects.push(mesh);
 
         const edgeMaterial=new THREE.LineBasicMaterial({
-          color:kind==="tetra"?0xffb4a8:0x8ed7f5,
+          color:kind==="tetra"?0xd8c4ff:0x9ff0da,
           transparent:true,opacity:.98
         });
         for(const [left,right] of polyhedronEdges(voidPolyhedron.faces)){
@@ -283,7 +309,7 @@ export async function mountCrystalViewer(container,state={}){
     // have the requested tetra/octa coordination (for example SC body centre).
     const centerGeometry=new THREE.SphereGeometry(.028*Math.max(.55,Math.min(1.4,a)),12,8);
     const centerMaterial=new THREE.MeshBasicMaterial({
-      color:kind==="tetra"?0xffd0c7:0xb7e7fb,
+      color:kind==="tetra"?0xe2d4ff:0xc4f7e8,
       transparent:true,opacity:polyhedron.valid?.72:.35
     });
     const centerMarker=new THREE.Mesh(centerGeometry,centerMaterial);
@@ -362,7 +388,7 @@ export async function mountCrystalViewer(container,state={}){
     geometry.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
     geometry.computeVertexNormals();
     const material=new THREE.MeshBasicMaterial({
-      color:index%2?0x2f7fa4:0xb3157a,
+      color:index%2?0x2f7fa4:0xd97a3f,
       transparent:true,opacity:.18,side:THREE.DoubleSide,depthWrite:false
     });
     const mesh=new THREE.Mesh(geometry,material);
@@ -372,7 +398,7 @@ export async function mountCrystalViewer(container,state={}){
     planeObjects.push(mesh);
 
     const outlineMaterial=new THREE.LineBasicMaterial({
-      color:index%2?0x69b6d9:0xe062b3,transparent:true,opacity:.8
+      color:index%2?0x69b6d9:0xffb27a,transparent:true,opacity:.8
     });
     const outlineGeometry=new THREE.BufferGeometry().setFromPoints(
       [...polygon,polygon[0]].map(p=>new THREE.Vector3(...p))
@@ -392,7 +418,7 @@ export async function mountCrystalViewer(container,state={}){
       n,
       new THREE.Vector3(...center),
       span*.22,
-      index%2?0x69b6d9:0xe062b3,
+      index%2?0x69b6d9:0xffb27a,
       span*.07,
       span*.035
     );
@@ -420,7 +446,7 @@ export async function mountCrystalViewer(container,state={}){
       if(!site)continue;
       const diskGeometry=new THREE.CircleGeometry(diskRadius,32);
       const diskMaterial=new THREE.MeshBasicMaterial({
-        color:index%2?0x69b6d9:0xe062b3,
+        color:index%2?0x69b6d9:0xffb27a,
         transparent:true,
         opacity:state.planeFamily==="close"?.25:.12,
         side:THREE.DoubleSide,
@@ -436,7 +462,7 @@ export async function mountCrystalViewer(container,state={}){
 
       const ringGeometry=new THREE.RingGeometry(diskRadius*.92,diskRadius,32);
       const ringMaterial=new THREE.MeshBasicMaterial({
-        color:index%2?0x69b6d9:0xe062b3,
+        color:index%2?0x69b6d9:0xffb27a,
         transparent:true,opacity:.92,
         side:THREE.DoubleSide,
         depthTest:false
@@ -452,7 +478,7 @@ export async function mountCrystalViewer(container,state={}){
 
     if(state.planeFamily==="close"&&network.contacts.length){
       const contactMaterial=new THREE.LineBasicMaterial({
-        color:index%2?0xa9e2fa:0xffa6dd,
+        color:index%2?0xa9e2fa:0xffd2b0,
         transparent:true,opacity:.95,
         depthTest:false
       });
@@ -478,7 +504,7 @@ export async function mountCrystalViewer(container,state={}){
           const triangleGeometry=new THREE.BufferGeometry();
           triangleGeometry.setAttribute("position",new THREE.Float32BufferAttribute(trianglePositions,3));
           const triangleMaterial=new THREE.MeshBasicMaterial({
-            color:index%2?0x69b6d9:0xe062b3,
+            color:index%2?0x69b6d9:0xffb27a,
             transparent:true,opacity:.12,
             side:THREE.DoubleSide,depthWrite:false,depthTest:false
           });
@@ -511,10 +537,11 @@ export async function mountCrystalViewer(container,state={}){
   const controls=new OrbitControls(camera,canvas);
   controls.enableDamping=false;
   const canonicalDirection=new THREE.Vector3(1.9,-2.2,1.6).normalize();
-  const canonicalDistance=radius*3.35;
   function resetView(){
     controls.target.copy(center);
-    camera.position.copy(center).add(canonicalDirection.clone().multiplyScalar(canonicalDistance));
+    // Narrow views need more distance to fit the width.
+    const distance=radius*2.9/Math.min(1,(canvas.clientWidth||1)/(canvas.clientHeight||1));
+    camera.position.copy(center).add(canonicalDirection.clone().multiplyScalar(distance));
     controls.update();
     draw();
   }
@@ -545,30 +572,54 @@ export async function mountCrystalViewer(container,state={}){
   const analysisTarget=root?.querySelector("#crystal-analysis");
   const analysis=analyzeCrystal({structureId:type,preset,baseSites,edits:state.edits||[]});
   if(analysisTarget){
-    const composition=Object.entries(analysis.composition).map(([name,value])=>name+":"+value).join(" · ")||"—";
-    const defects=Object.entries(analysis.defects).filter(([,value])=>value>0).map(([name,value])=>name+":"+value).join(" · ")||"none";
+    const words={vacancy:"vakans",vacancies:"vakanser",dopant:"doping",dopants:"doping",interstitial:"interstitielle",interstitials:"interstitielle",manual:"egne atomer",electron:"elektroner",electrons:"elektroner",hole:"elektronhull",holes:"elektronhull"};
+    const composition=Object.entries(analysis.composition).map(([name,value])=>esc(name)+": "+value).join(", ")||"—";
+    const defects=Object.entries(analysis.defects).filter(([,value])=>value>0).map(([name,value])=>(words[name]||esc(name))+": "+value).join(", ")||"ingen";
     const identification=analysis.identification||{};
-    analysisTarget.innerHTML=
-      '<div class="readout"><span>Identification</span><strong>'+String(identification.type||analysis.structureName)+'</strong></div>'+
-      '<div class="readout"><span>Confidence</span><strong>'+String(identification.confidence??0)+'%</strong></div>'+
-      '<div class="readout"><span>Coordination</span><strong>'+String(identification.coordination?.mode??analysis.coordinationNumber??"—")+'</strong></div>'+
-      '<div class="readout"><span>Composition</span><strong>'+composition+'</strong></div>'+
-      '<div class="readout"><span>Active atoms</span><strong>'+analysis.activeAtoms+'</strong></div>'+
-      '<div class="readout"><span>Defects</span><strong>'+defects+'</strong></div>'+
-      '<div class="readout"><span>Bonds</span><strong>'+bonds.length+'</strong></div>'+
-      '<div class="readout"><span>Planes</span><strong>'+planeSpecs.length+'</strong></div>'+
-      (planeMetrics.length?'<div class="readout"><span>Plane atoms</span><strong>'+planeMetrics.reduce((sum,item)=>sum+item.atoms,0)+'</strong></div>':'')+
-      (state.planeFamily==="close"&&planeMetrics.length?'<div class="readout"><span>In-plane contacts</span><strong>'+planeMetrics.reduce((sum,item)=>sum+item.contacts,0)+'</strong></div>':'');
+    const found=String(identification.type||analysis.structureName);
+    const alloys={
+      "Iron carbide / cementite-like Fe3C":"Jernkarbid (ligner sementitt, Fe₃C)","Nearly pure iron":"Nesten rent jern",
+      "Carbon steel-like Fe-C":"Ligner karbonstål (Fe-C)","High-carbon / cast-iron-like Fe-C":"Ligner støpejern (mye karbon)",
+      "Stainless-steel-like Fe-Cr-Ni":"Ligner rustfritt stål (Fe-Cr-Ni)","Stainless-steel-like Fe-Cr":"Ligner rustfritt stål (Fe-Cr)",Unknown:"Ukjent"
+    };
+    // The analysis names start with the short form, e.g. "FCC (Face-Centered Cubic)".
+    const first=found.split(/[ -]/)[0].toLowerCase();
+    const named=STRUCTURE_NAMES[first];
+    const row=(label,value)=>"<div><dt>"+label+"</dt><dd>"+value+"</dd></div>";
+    analysisTarget.innerHTML='<dl class="cx-facts">'+
+      row("Gjenkjent som",alloys[found]||(named?named[0]:esc(found)))+
+      row("Sikkerhet",(identification.confidence??0)+" %")+
+      row("Koordinasjon",identification.coordination?.mode??analysis.coordinationNumber??"—")+
+      row("Sammensetning",composition)+
+      row("Aktive atomer",analysis.activeAtoms)+
+      row("Feil",defects)+
+      row("Bindinger",bonds.length)+
+      row("Plan",planeSpecs.length)+
+      (planeMetrics.length?row("Atomer i planene",planeMetrics.reduce((sum,item)=>sum+item.atoms,0)):"")+
+      (state.planeFamily==="close"&&planeMetrics.length?row("Kontakter i planene",planeMetrics.reduce((sum,item)=>sum+item.contacts,0)):"")+
+      "</dl>";
+  }
+
+  // Legend for what is actually drawn.
+  const legend=root?.querySelector("#crystal-legend");
+  if(legend){
+    const items=new Map();
+    for(const mesh of atoms)if(mesh.visible)items.set(mesh.userData.site.species,mesh.material.color.getHexString());
+    if(visibility!=="atoms")for(const object of holeObjects){
+      const kind=object.userData.holeKind;
+      if(kind)items.set(kind==="tetra"?"Tetraederhull":"Oktaederhull",(kind==="tetra"?TETRA_COLOR:OCTA_COLOR).toString(16).padStart(6,"0"));
+    }
+    legend.innerHTML=[...items].map(([name,color])=>`<li><i style="background:#${color}"></i>${esc(name)}</li>`).join("");
   }
 
   function updateMeasurementUI(){
     if(!measurementList)return;
     if(!measurements.length){
-      measurementList.textContent=firstSite?"Select second atom.":"No measurements.";
+      measurementList.textContent=firstSite?"Trykk på atom nummer to.":"Trykk på to atomer for å måle avstanden.";
       return;
     }
     measurementList.innerHTML=measurements.map((item,index)=>
-      `<div><strong>#${index+1}</strong> ${item.distance.toFixed(4)} relative units</div>`
+      `<div><span>Måling ${index+1}</span> <strong>${item.distance.toFixed(4).replace(".",",")}</strong></div>`
     ).join("");
   }
 

@@ -1,10 +1,10 @@
-import {analyzeModelDocument} from "../hydro/hydrostatics.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {createHydroInclude} from "../hydro/hydro-selection.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {validateHydroModel} from "../model/hull-surface-validator.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {analyzeModelDiagnostics} from "../model/mesh-diagnostics.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {parseSTL} from "../model/parsers/stl.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {parse3MF} from "../model/parsers/three-mf.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {attitudeMatrix,transformedModelDocument} from "../model/transforms.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {analyzeModelDocument} from "../hydro/hydrostatics.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {createHydroInclude} from "../hydro/hydro-selection.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {validateHydroModel} from "../model/hull-surface-validator.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {analyzeModelDiagnostics} from "../model/mesh-diagnostics.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {parseSTL} from "../model/parsers/stl.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {parse3MF} from "../model/parsers/three-mf.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {attitudeMatrix,transformedModelDocument} from "../model/transforms.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 export function modelFileKind(name){
   const ext=String(name||"").split(".").pop()?.toLowerCase();
@@ -15,7 +15,7 @@ export async function parseModelBuffer(buffer,name="model.stl"){
   const kind=modelFileKind(name);
   if(kind==="STL")return parseSTL(buffer,name);
   if(kind==="3MF")return parse3MF(buffer,name);
-  throw new Error("Only STL and 3MF are supported by the v2 model inspector");
+  throw new Error("Bare STL- og 3MF-filer kan åpnes her");
 }
 
 export function modelHydroSummary(modelDocument,waterline=0,density=1025){

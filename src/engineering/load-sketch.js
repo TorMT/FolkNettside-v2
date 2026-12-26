@@ -1,12 +1,12 @@
-import {areaLoadsFromLines,normaliseAreaLoad} from "../hydro/hull-loading.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {pointWeightsFromLines} from "../hydro/point-loads.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {areaLoadsFromLines,normaliseAreaLoad} from "../hydro/hull-loading.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {pointWeightsFromLines} from "../hydro/point-loads.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 import {
   planBounds,planMetersToPixel,sketchAreaLoad,sketchPointMass,
   areaLoadLine,pointMassLine,appendSketchLine,updateSketchDataRow,
   moveSketchAreaLoad,moveSketchPointMass,editSketchAreaProperties,
   editSketchPointProperties
-} from "./load-sketch-core.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {extractDeckSurfaceCandidates,deckSurfaceAt,sampledDeckFootprint} from "./deck-surface-projection.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+} from "./load-sketch-core.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {extractDeckSurfaceCandidates,deckSurfaceAt,sampledDeckFootprint} from "./deck-surface-projection.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 /**
  * The validated text fields remain authoritative. Editing changes only the
@@ -20,31 +20,31 @@ export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=
   const surfaces=modelDocument?extractDeckSurfaceCandidates(modelDocument):[];
   let activeSurface=surfaces.find(item=>item.declaredDeck)||null;
   host.innerHTML=
-    '<div class="load-sketch-toolbar" role="group" aria-label="Load editing tools">'+
-    '<button type="button" class="btn" data-sketch-mode="area" aria-pressed="true">Draw area load</button>'+
-    '<button type="button" class="btn" data-sketch-mode="point" aria-pressed="false">Place point mass</button>'+
-    '<button type="button" class="btn" data-sketch-mode="edit" aria-pressed="false">Select / move</button>'+
-    '<button type="button" class="btn" data-sketch-undo disabled title="Undo the latest sketch change">Undo</button></div>'+
-    '<label class="load-sketch-surface-control">Placement basis <select data-sketch-surface>'+ 
-      '<option value="manual">Manual X/Y rectangle · not surface-validated</option>'+
+    '<div class="load-sketch-toolbar" role="group" aria-label="Verktøy for laster">'+
+    '<button type="button" class="btn" data-sketch-mode="area" aria-pressed="true">Tegn dekkslast</button>'+
+    '<button type="button" class="btn" data-sketch-mode="point" aria-pressed="false">Sett ut punktlast</button>'+
+    '<button type="button" class="btn" data-sketch-mode="edit" aria-pressed="false">Velg og flytt</button>'+
+    '<button type="button" class="btn" data-sketch-undo disabled title="Angre siste endring i skissen">Angre</button></div>'+
+    '<label class="load-sketch-surface-control">Plassering <select data-sketch-surface>'+ 
+      '<option value="manual">Fritt i X og Y</option>'+
       surfaces.map((item,i)=>'<option value="'+i+'" '+(item===activeSurface?'selected':'')+'>'+
-        (item.declaredDeck?'Tagged deck':'Candidate horizontal mesh')+' · '+String(item.name).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))+
+        (item.declaredDeck?'Dekk':'Vannrett flate')+' · '+String(item.name).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))+
         ' · Z='+item.z.toFixed(2)+' m</option>').join('')+
       '</select></label>'+
     '<div class="load-sketch-settings">'+
-    '<label>Area density · t/m² <input type="number" step="any" min=".000001" data-sketch-density value=".10"></label>'+
-    '<label>Point mass · t <input type="number" step="any" data-sketch-mass value="1"></label>'+
-    '<label>Height Z · m <input type="number" step="any" data-sketch-z value="0"></label></div>'+
+    '<label>Dekkslast (t/m²) <input type="number" step="any" min=".000001" data-sketch-density value=".10"></label>'+
+    '<label>Punktlast (t) <input type="number" step="any" data-sketch-mass value="1"></label>'+
+    '<label>Høyde Z (m) <input type="number" step="any" data-sketch-z value="0"></label></div>'+
     '<div class="load-sketch-frame"><svg viewBox="0 0 600 300" preserveAspectRatio="none" class="load-sketch-svg"'+
-    ' aria-label="Hull plan: X right, Y up. Draw an area, place a mass, or select and drag an existing load" role="img"></svg></div>'+
+    ' aria-label="Skroget ovenfra med X mot høyre og Y opp. Tegn en flate, sett ut en masse, eller velg og dra en last." role="img"></svg></div>'+
     '<div class="load-sketch-selection" data-sketch-selection hidden>'+
     '<span data-sketch-selection-label></span>'+
-    '<button type="button" class="btn" data-sketch-save>Update mass / height</button>'+
-    '<button type="button" class="btn" data-sketch-delete>Remove selected</button>'+
-    '<button type="button" class="btn" data-sketch-clear>Clear selection</button></div>'+
+    '<button type="button" class="btn" data-sketch-save>Endre masse og høyde</button>'+
+    '<button type="button" class="btn" data-sketch-delete>Fjern valgt last</button>'+
+    '<button type="button" class="btn" data-sketch-clear>Opphev valget</button></div>'+
     '<p class="load-sketch-status" data-sketch-status aria-live="polite">Drag to draw an area. X rightwards, Y upwards; enter Z above.</p>'+
     '<small>Projected plan rectangle, not an exact deck surface. Loads are masses, not forces. '+
-    'The text fields remain editable. Select / move lets you drag existing loads; '+
+    'The text fields remain editable. Velg og flytt lets you drag existing loads; '+
     'Apply/Calculate runs the actual mass and CG solver.</small>';
   const svg=host.querySelector("svg");
   const status=host.querySelector("[data-sketch-status]");
@@ -53,9 +53,9 @@ export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=
   const z=host.querySelector("[data-sketch-z]");
   const surfaceInput=host.querySelector("[data-sketch-surface]");
   const surfaceNote=activeSurface?activeSurface.declaredDeck?
-    "Tagged mesh surface: verify deck loading suitability independently.":
-    "Unverified upward-facing mesh candidate; not a certified loading deck.":
-    "Manual bounds; no actual deck coverage check.";
+    "Flaten er merket som dekk. Sjekk selv at dekket tåler lasten.":
+    "Vannrett flate i modellen. Sjekk at den er et dekk som tåler last.":
+    "Fri plassering. Siden sjekker ikke om det er et dekk der.";
   const note=document.createElement("small");
   note.setAttribute("data-sketch-surface-note","");
   host.querySelector(".load-sketch-frame").after(note);
@@ -66,21 +66,21 @@ export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=
     z.readOnly=Boolean(activeSurface);
     if(activeSurface)z.value=String(activeSurface.z);
     note.textContent=activeSurface?(activeSurface.declaredDeck?
-      "Tagged horizontal mesh surface. Density and structural capacity are not verified.":
-      "Unverified candidate horizontal mesh surface: confirm it is a load-bearing deck."):
-      "Manual bounding-box placement: loads are not checked against the actual mesh.";
+      "Flaten er merket som dekk. Om den tåler lasten, er ikke sjekket.":
+      "Vannrett flate i modellen. Sjekk at den er et bærende dekk."):
+      "Fri plassering. Lasten sjekkes ikke mot modellen.";
     selected=null;drag=null;render();
   });
   function enforceSurface(kind,load){
     if(!activeSurface)return load;
     if(kind==="area"){
-      if(Math.abs(load.z-activeSurface.z)>.001)throw Error("Z must equal selected surface height");
+      if(Math.abs(load.z-activeSurface.z)>.001)throw Error("Z må være lik høyden på flaten");
       const check=sampledDeckFootprint(activeSurface,load);
-      if(!check.accepted)throw Error("Area extends beyond the selected mesh surface (sampled coverage "+Math.round(check.coverage*100)+"%). Choose a smaller rectangle or manual mode.");
+      if(!check.accepted)throw Error("Lasten går utenfor flaten (dekket "+Math.round(check.coverage*100)+" %). Velg et mindre rektangel eller fri plassering.");
     }else{
-      if(Math.abs(load.z-activeSurface.z)>.001)throw Error("Z must equal selected surface height");
+      if(Math.abs(load.z-activeSurface.z)>.001)throw Error("Z må være lik høyden på flaten");
       if(!deckSurfaceAt(activeSurface,load.x,load.y))
-        throw Error("Point lies outside the selected mesh surface; move onto a highlighted triangle.");
+        throw Error("Punktet ligger utenfor flaten. Flytt det inn på det markerte området.");
     }
     return load;
   }
@@ -97,14 +97,14 @@ export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=
     return {
       areas:areaLoadsFromLines(areaInput.value).map((a,index)=>normaliseAreaLoad(a,index)),
       points:pointWeightsFromLines(pointInput.value).map((p,index)=>{
-        if(p.massTonnes===0)throw Error("Point mass line "+(index+1)+" cannot be zero");
+        if(p.massTonnes===0)throw Error("Punktlast på linje "+(index+1)+" kan ikke være null");
         return p;
       })
     };
   }
   function at(event){
     const rect=svg.getBoundingClientRect();
-    if(rect.width<=0||rect.height<=0)throw Error("Drawing is not visible");
+    if(rect.width<=0||rect.height<=0)throw Error("Tegningen er ikke synlig");
     return {
       x:Math.max(0,Math.min(width,(event.clientX-rect.left)/rect.width*width)),
       y:Math.max(0,Math.min(height,(event.clientY-rect.top)/rect.height*height))
@@ -119,14 +119,14 @@ export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=
     const load=currentSelection(loads);
     if(!load){selected=null;selectionBar.hidden=true;return}
     selectionBar.hidden=false;
-    selectionLabel.textContent=(selected.kind==="area"?"Area load ":"Point mass ")+(selected.index+1);
+    selectionLabel.textContent=(selected.kind==="area"?"Dekkslast ":"Punktlast ")+(selected.index+1);
   }
   function render(){
     if(disposed)return;
     let loads={areas:[],points:[]};
     try{loads=readInputs()}
     catch(error){
-      status.textContent="Invalid load rows: "+error.message+". Correct the text before editing; no data was changed.";
+      status.textContent="Feil i lastene: "+error.message+". Correct the text before editing; no data was changed.";
       selected=null;
     }
     const b=planBounds(bounds);
@@ -170,23 +170,23 @@ export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=
   function select(kind,index,loads){
     selected={kind,index};
     const load=currentSelection(loads);
-    if(!load)throw Error("Selected load no longer exists");
+    if(!load)throw Error("Lasten finnes ikke lenger");
     z.value=String(load.z);
     if(kind==="area")density.value=String(load.densityTonnesPerM2);
     else mass.value=String(load.massTonnes);
     render();
-    status.textContent="Selected "+(kind==="area"?"area load ":"point mass ")+(index+1)+
+    status.textContent="Valgt "+(kind==="area"?"dekkslast ":"punktlast ")+(index+1)+
       ". Drag to move, update mass / height, or remove. Click Apply/Calculate afterwards.";
   }
   function mutate(kind,index,updated,previousText){
     const input=inputFor(kind);
-    if(input.value!==previousText)throw Error("Load text changed while editing. Select again.");
+    if(input.value!==previousText)throw Error("Teksten er endret. Velg lasten på nytt.");
     const next=updateSketchDataRow(previousText,index,updated===null?null:lineFor(kind,updated));
     // Validate the entire resulting field before committing.
     if(kind==="area")areaLoadsFromLines(next).map((a,i)=>normaliseAreaLoad(a,i));
     else{
       const rows=pointWeightsFromLines(next);
-      if(rows.some(p=>p.massTonnes===0))throw Error("A point mass cannot be zero");
+      if(rows.some(p=>p.massTonnes===0))throw Error("En punktlast kan ikke være null");
     }
     if(next===previousText)return;
     undo={input,before:previousText,after:next};
@@ -201,15 +201,15 @@ export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=
       host.querySelectorAll("[data-sketch-mode]").forEach(b=>
         b.setAttribute("aria-pressed",String(b.dataset.sketchMode===mode)));
       render();
-      status.textContent=mode==="area"?"Drag a rectangle to add an area mass at Z.":
-        mode==="point"?"Click to place a point mass. Negative tonnes remove mass.":
-        "Click an existing area or point to select; drag it to change X/Y.";
+      status.textContent=mode==="area"?"Dra et rektangel for å legge en last på dekket.":
+        mode==="point"?"Trykk der punktlasten skal stå. Negative tonn fjerner masse.":
+        "Trykk på en last for å velge den, og dra for å flytte.";
       return;
     }
     if(!event.target.closest("[data-sketch-undo]"))return;
     if(!undo)return;
     if(undo.input.value!==undo.after){
-      status.textContent="Cannot undo: the load rows were edited since the last sketch change.";
+      status.textContent="Kan ikke angre, fordi teksten er endret siden.";
       undo=null;render();return;
     }
     const saved=undo;
@@ -217,7 +217,7 @@ export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=
     saved.input.value=saved.before;
     saved.input.dispatchEvent(new Event("input",{bubbles:true}));
     selected=null;render();
-    status.textContent="Last sketch change undone. Recalculate to update the analysis.";
+    status.textContent="Endringen er angret. Trykk Bruk lastene for å regne på nytt.";
   }
   function preview(to){
     const target=svg.querySelector("[data-sketch-preview]");
@@ -255,7 +255,7 @@ export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=
         const dot=event.target.closest("[data-sketch-point]");
         if(!rect&&!dot){
           selected=null;render();
-          status.textContent="Choose an existing colored rectangle or red mass point.";
+          status.textContent="Velg et farget rektangel eller et rødt punkt.";
           return;
         }
         const kind=rect?"area":"point",index=Number((rect||dot).dataset[rect?"sketchArea":"sketchPoint"]);
@@ -281,14 +281,14 @@ export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=
         if(distance<3){render();return}
         const {kind,index}=current.selected;
         if(areaInput.value!==current.areaText||pointInput.value!==current.pointText)
-          throw Error("Load rows changed during dragging; please select the load again");
+          throw Error("Teksten ble endret mens du dro. Velg lasten på nytt.");
         const relocated=kind==="area"?
           moveSketchAreaLoad(current.load,current.start,end,bounds,size):
           moveSketchPointMass(current.load,end,bounds,size);
         enforceSurface(kind,relocated);
         mutate(kind,index,relocated,inputFor(kind).value);
-        status.textContent="Moved "+(kind==="area"?"area load ":"point mass ")+(index+1)+
-          " without changing mass or Z. Click Apply/Calculate to solve.";
+        status.textContent="Flyttet "+(kind==="area"?"dekkslast ":"punktlast ")+(index+1)+
+          " . Trykk Bruk lastene eller Regn ut.";
       }else if(current.kind==="area"){
         const area=enforceSurface("area",sketchAreaLoad(current.start,end,bounds,density.value,z.value,size));
         readInputs();
@@ -296,7 +296,7 @@ export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=
         undo={input:areaInput,before,after:appendSketchLine(before,areaLoadLine(area))};
         areaInput.value=undo.after;
         areaInput.dispatchEvent(new Event("input",{bubbles:true}));
-        status.textContent="Added "+area.areaM2.toFixed(2)+" m², "+
+        status.textContent="La til "+area.areaM2.toFixed(2)+" m², "+
           area.massTonnes.toFixed(3)+" t at Z="+area.z+" m. Click Apply/Calculate.";
       }else if(current.kind==="point"){
         const added=enforceSurface("point",sketchPointMass(end,bounds,mass.value,z.value,size));
@@ -305,35 +305,35 @@ export function mountLoadSketch(host,{bounds,areaInput,pointInput,modelDocument=
         undo={input:pointInput,before,after:appendSketchLine(before,pointMassLine(added))};
         pointInput.value=undo.after;
         pointInput.dispatchEvent(new Event("input",{bubbles:true}));
-        status.textContent="Added "+added.massTonnes+" t at X="+added.x.toFixed(2)+
+        status.textContent="La til "+added.massTonnes+" t ved X="+added.x.toFixed(2)+
           ", Y="+added.y.toFixed(2)+", Z="+added.z+" m. Click Apply/Calculate.";
       }
-    }catch(error){status.textContent="Load unchanged: "+error.message}
+    }catch(error){status.textContent="Lasten er ikke endret: "+error.message}
     render();
   }
   function onAction(event){
     if(event.target.closest("[data-sketch-clear]")){
-      selected=null;render();status.textContent="Selection cleared.";return;
+      selected=null;render();status.textContent="Ingenting er valgt.";return;
     }
     if(!selected)return;
     if(!event.target.closest("[data-sketch-save],[data-sketch-delete]"))return;
     try{
       const loads=readInputs(),load=currentSelection(loads);
-      if(!load)throw Error("The selected load no longer exists");
+      if(!load)throw Error("Lasten finnes ikke lenger");
       const {kind,index}=selected,original=inputFor(kind).value;
       if(event.target.closest("[data-sketch-delete]")){
         mutate(kind,index,null,original);
         selected=null;
-        status.textContent="Selected load removed; click Apply/Calculate to recalculate.";
+        status.textContent="Lasten er fjernet. Trykk Bruk lastene eller Regn ut.";
       }else{
         const updated=kind==="area"?
           editSketchAreaProperties(load,density.value,z.value):
           editSketchPointProperties(load,mass.value,z.value);
         enforceSurface(kind,updated);
         mutate(kind,index,updated,original);
-        status.textContent="Mass / elevation updated. Click Apply/Calculate.";
+        status.textContent="Lasten er endret. Trykk Bruk lastene eller Regn ut.";
       }
-    }catch(error){status.textContent="Load unchanged: "+error.message}
+    }catch(error){status.textContent="Lasten er ikke endret: "+error.message}
     render();
   }
   function onCancel(){drag=null;render()}

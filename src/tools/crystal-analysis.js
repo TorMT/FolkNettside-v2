@@ -1,14 +1,14 @@
-import {crystalPreset,crystalType,distance3} from "./crystal-structures-core.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {crystalPreset,crystalType,distance3} from "./crystal-structures-core.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 export const MANUAL_ATOMS={
-  fe:{label:"Fe",species:"Fe",radius:.14,color:"#9aa6ad"},
-  c:{label:"C",species:"C",radius:.11,color:"#3e4850"},
-  cr:{label:"Cr",species:"Cr",radius:.14,color:"#8097a5"},
-  ni:{label:"Ni",species:"Ni",radius:.14,color:"#8ca0ad"},
-  cu:{label:"Cu",species:"Cu",radius:.14,color:"#c67d42"},
-  al:{label:"Al",species:"Al",radius:.15,color:"#b9c6cc"},
-  o:{label:"O",species:"O",radius:.10,color:"#d95c5c"},
-  custom:{label:"Custom",species:"X",radius:.12,color:"#b3157a"}
+  fe:{label:"Fe",species:"Fe",radius:.14,color:"#ff9a5c"},
+  c:{label:"C",species:"C",radius:.11,color:"#8b97a3"},
+  cr:{label:"Cr",species:"Cr",radius:.14,color:"#8fa6e0"},
+  ni:{label:"Ni",species:"Ni",radius:.14,color:"#77c8a0"},
+  cu:{label:"Cu",species:"Cu",radius:.14,color:"#d9844a"},
+  al:{label:"Al",species:"Al",radius:.15,color:"#c3d0da"},
+  o:{label:"O",species:"O",radius:.10,color:"#e06a5a"},
+  custom:{label:"Egendefinert",species:"X",radius:.12,color:"#e58ad8"}
 };
 
 export function bondPairs(sites,threshold=1.15){

@@ -1,5 +1,5 @@
-import {dataBounds,diagramDatasets,diagramType} from "./coolprop-diagram-core.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {zoomDiagramViewport} from "./coolprop-diagram-viewport.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {dataBounds,diagramDatasets,diagramType} from "./coolprop-diagram-core.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {zoomDiagramViewport} from "./coolprop-diagram-viewport.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 function css(name,fallback){
   const value=getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -33,7 +33,7 @@ export function mountCoolPropDiagram(container,{engine,fluid,type="log-ph",state
   canvas.className="coolprop-diagram-canvas";
   canvas.tabIndex=0;
   canvas.setAttribute("role","img");
-  canvas.setAttribute("aria-label",`${fluid} ${diagramType(type).label} diagram; drag to pan, wheel or plus/minus to zoom, 0 to reset`);
+  canvas.setAttribute("aria-label",`${diagramType(type).label}-diagram for ${fluid}. Dra for å flytte, rull eller bruk pluss og minus for å zoome, 0 nullstiller`);
   const overlay=document.createElement("div");
   overlay.className="coolprop-diagram-overlay";
   const legend=document.createElement("div");
@@ -79,7 +79,7 @@ export function mountCoolPropDiagram(container,{engine,fluid,type="log-ph",state
     context.strokeStyle=line;
     context.fillStyle=muted;
     context.lineWidth=1;
-    context.font="11px system-ui,sans-serif";
+    context.font="13px system-ui,sans-serif";
     context.textAlign="center";
     context.textBaseline="top";
 
@@ -113,7 +113,7 @@ export function mountCoolPropDiagram(container,{engine,fluid,type="log-ph",state
     context.fillStyle=ink;
     context.textAlign="center";
     context.textBaseline="bottom";
-    context.font="12px system-ui,sans-serif";
+    context.font="13px system-ui,sans-serif";
     context.fillText(meta.xLabel,(pad.left+w-pad.right)/2,h-5);
 
     context.save();
@@ -144,7 +144,7 @@ export function mountCoolPropDiagram(container,{engine,fluid,type="log-ph",state
       context.setLineDash([]);
       const point=points[0],x=sx(point.x,w),y=sy(point.y,h);
       context.beginPath();context.arc(x,y,5.5,0,Math.PI*2);context.fill();
-      context.font="10px system-ui,sans-serif";context.textAlign="left";context.textBaseline="bottom";context.fillText("Critical",x+7,y-5);
+      context.font="12px system-ui,sans-serif";context.textAlign="left";context.textBaseline="bottom";context.fillText("Kritisk",x+7,y-5);
     }
 
     if(dataset.kind==="states"){
@@ -157,7 +157,7 @@ export function mountCoolPropDiagram(container,{engine,fluid,type="log-ph",state
         });
         context.stroke();
       }
-      context.font="11px system-ui,sans-serif";
+      context.font="13px system-ui,sans-serif";
       context.textAlign="left";
       context.textBaseline="bottom";
       points.forEach((point,index)=>{
@@ -181,9 +181,9 @@ export function mountCoolPropDiagram(container,{engine,fluid,type="log-ph",state
     if(x<pad.left+6||x>w-pad.right-6||y<pad.top+6||y>h-pad.bottom-6)return;
     const label=dataset.label;
     context.save();
-    context.font="9px system-ui,sans-serif";
+    context.font="11px system-ui,sans-serif";
     const metrics=context.measureText(label);
-    const width=metrics.width+8,height=15;
+    const width=metrics.width+8,height=17;
     const left=Math.min(w-pad.right-width-2,Math.max(pad.left+2,x+4));
     const top=Math.min(h-pad.bottom-height-2,Math.max(pad.top+2,y-height/2));
     context.fillStyle=css("--surface","#fff");
@@ -272,7 +272,7 @@ export function mountCoolPropDiagram(container,{engine,fluid,type="log-ph",state
   canvas.addEventListener("pointercancel",onPointerUp);
 
   const legendKinds=[
-    ["saturation","Saturation"],["quality","Quality"],["isotherm","Isotherms"],["isobar","Isobars"],["states","States"],["critical","Critical"]
+    ["saturation","Metning"],["quality","Dampkvalitet"],["isotherm","Isotermer"],["isobar","Isobarer"],["states","Dine punkter"],["critical","Kritisk punkt"]
   ].filter(([kind])=>datasets.some(dataset=>dataset.kind===kind));
   legend.innerHTML=legendKinds.map(([kind,label])=>`<span data-kind="${kind}"><i></i>${label}</span>`).join("");
 
@@ -295,7 +295,7 @@ export function mountCoolPropDiagram(container,{engine,fluid,type="log-ph",state
       if(!nearest||distance<nearest.distance)nearest={point,distance};
     }
     if(nearest&&nearest.distance<=18){
-      readout.textContent=`State ${nearest.point.label||""} · ${meta.xLabel.split(" (")[0]} ${formatTick(nearest.point.x)} · ${meta.yLabel.split(" (")[0]} ${formatTick(nearest.point.y)}`;
+      readout.textContent=`Punkt ${nearest.point.label||""} · ${meta.xLabel.split(" (")[0]} ${formatTick(nearest.point.x)} · ${meta.yLabel.split(" (")[0]} ${formatTick(nearest.point.y)}`;
       return;
     }
     readout.textContent=`${meta.xLabel.split(" (")[0]} ${formatTick(x)} · ${meta.yLabel.split(" (")[0]} ${formatTick(y)}`;

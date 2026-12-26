@@ -1,6 +1,6 @@
-import {mountBrewingIngredients} from "./brewing/inventory.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {brewingEndpoint,loadBrewingServiceConfig} from "./brewing/backend-config.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {folkBrewingFetch,LEGACY_READ_BASE,NTNU_READ_BASE} from "./brewing/legacy-read-client.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {mountBrewingIngredients} from "./brewing/inventory.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {brewingEndpoint,loadBrewingServiceConfig} from "./brewing/backend-config.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {folkBrewingFetch,LEGACY_READ_BASE,NTNU_READ_BASE} from "./brewing/legacy-read-client.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 const LEGACY_BREWING_URL="https://tormt.folk.ntnu.no/diverse/Brygging/";
 const MODULES=[
   "./src/diverse/brewing/legacy/hydrometer-filter.js",
@@ -20,164 +20,147 @@ function esc(value){
 
 function driveControls(account){
   if(account?.status!=="signed-in")return "";
-  return `<div class="brewing-drive-panel" data-google-auth-only>
-    <div class="brewing-drive-head">
-      <div><strong>Google Drive</strong><span>Uses the account already signed in to FolkNettside. No second OAuth prompt here.</span></div>
-      <span class="info-pill" id="driveAuthPill">Google Drive: site account connected</span>
+  return `<details class="dv-more brewing-drive-panel" data-google-auth-only>
+    <summary>Google Drive</summary>
+    <p class="muted">Bruker Google-kontoen du allerede er logget inn med her.</p>
+    <span class="info-pill" id="driveAuthPill">Google Drive: konto koblet</span>
+    <div class="dv-fields">
+      <label class="form-field"><span>Standardmappe i Drive</span><input id="driveRootUrlInput" type="url" placeholder="Lenke til Drive-mappe"></label>
+      <button class="btn action-btn" id="saveStorageConfigBtn" type="button">Lagre lagringsoppsett</button>
+      <button class="btn action-btn" id="openDriveLibraryBtn" type="button">Åpne Drive-biblioteket</button>
     </div>
-    <div class="content-grid brewing-drive-grid">
-      <label class="form-field"><span>Default Drive folder</span><input id="driveRootUrlInput" type="url" placeholder="Drive folder URL"></label>
-      <div class="action-stack">
-        <button class="action-btn" id="saveStorageConfigBtn" type="button">Save storage setup</button>
-        <button class="action-btn subtle-action" id="openDriveLibraryBtn" type="button">Open Drive library</button>
-      </div>
-    </div>
-  </div>`;
+  </details>`;
 }
 
 export function brewingPageHTML({account={}}={}){
   const signedIn=account?.status==="signed-in";
-  const accountName=signedIn?(account?.profile?.name||account?.profile?.email||"Google account"):"";
-  return `<main class="brewing-page">
-    <header class="dive-hero brewing-page-hero">
-      <div>
-        <span class="project-kicker">Diverse / Brewing</span>
-        <h1>Brewing</h1>
-        <p>Hydrometer telemetry, fermentation analysis, brew logs, recipes and Sandalen tools in the shared v2 interface.</p>
-      </div>
-      <div class="brewing-hero-actions">
-        ${signedIn?`<span class="brewing-account-pill">Signed in · ${esc(accountName)}</span>`:""}
-        <button class="btn" data-brewing-back type="button">Back to Diverse</button>
-        <a class="btn" href="${LEGACY_BREWING_URL}" target="_blank" rel="noopener">Legacy fallback ↗</a>
-      </div>
-    </header>
+  const accountName=signedIn?(account?.profile?.name||account?.profile?.email||"Google-konto"):"";
+  return `<main class="section dv brewing-page" id="main" tabindex="-1">
+    <p class="crumbs"><a href="#/diverse" data-brewing-back>Diverse</a></p>
+    <h1>Brygging</h1>
+    <p class="muted">Følg gjæringen med hydrometer, og finn logger, oppskrifter og råvarer.</p>
+    ${signedIn?`<p class="dv-note">Innlogget som ${esc(accountName)}</p>`:""}
 
     <div class="brew-shell">
-      <div class="brewing-runtime-note" id="brewing-backend-note">Loading Brewing modules…</div>
-
-      <section class="brew-card brew-toolbar-card">
-        <div class="view-row" id="viewTabs" role="tablist" aria-label="Brewing views">
-          <button class="view-tab active" data-view="hydrometer" type="button">Hydrometer</button>
-          <button class="view-tab" data-view="logs" type="button">Brew logs</button>
-          <button class="view-tab" data-view="recipes" type="button">Recipes</button>
-          <button class="view-tab" data-view="raw-materials" type="button">Raw materials</button>
-          <button class="view-tab" data-view="tools" type="button">Tools</button>
-        </div>
-
-        <div class="hydrometer-controls" id="hydrometerControls">
-          <div class="toolbar-row" id="rangeRow">
-            ${["1","3","7","14","30","60","max"].map(days=>`<button class="range-btn ${days==="max"?"active":""}" data-days="${days}" type="button">${days==="max"?"Max":days+" d"}</button>`).join("")}
-            <button class="action-btn" id="refreshBtn" type="button">Force refresh</button>
-          </div>
-          <div class="date-filter-group">
-            <label class="field-inline"><span>From</span><input id="fromDateInput" type="datetime-local"></label>
-            <label class="field-inline"><span>To</span><input id="toDateInput" type="datetime-local"></label>
-            <button class="action-btn subtle-action" id="clearDateBtn" type="button">Clear dates</button>
-          </div>
-        </div>
-
-        <div class="meta-row">
-          <span class="meta-chip" id="accountPill">Account: --</span>
-          <span class="meta-chip" id="updatedPill">Updated: --</span>
-          <span class="meta-chip" id="sourcePill">Data source: --</span>
-          <span class="meta-chip" id="windowPill">Window: --</span>
-        </div>
-      </section>
+      <div class="view-row dv-tabs" id="viewTabs" role="tablist" aria-label="Deler av bryggesiden">
+        <button class="view-tab active" data-view="hydrometer" type="button">Hydrometer</button>
+        <button class="view-tab" data-view="logs" type="button">Logger</button>
+        <button class="view-tab" data-view="recipes" type="button">Oppskrifter</button>
+        <button class="view-tab" data-view="raw-materials" type="button">Råvarer</button>
+        <button class="view-tab" data-view="tools" type="button">Verktøy</button>
+      </div>
+      <div class="brewing-runtime-note" id="brewing-backend-note" role="status">Laster …</div>
 
       <section class="view-panel active" data-view="hydrometer">
-        <div class="stat-grid" id="topStats"></div>
-        <div class="split-shell">
-          <aside class="brew-card sidebar-card">
-            <div class="panel-top"><div><span class="brew-kicker">Devices</span><strong>Hydrometers</strong></div></div>
-            <div class="device-list" id="deviceList"><div class="loading">Loading hydrometer data…</div></div>
-          </aside>
-          <section class="content-grid">
-            <article class="brew-card panel-card">
-              <div class="panel-top"><div><span class="brew-kicker">Selected fermentation</span><h2 id="deviceTitle">Hydrometer</h2><p id="deviceSubtitle">Choose a device to inspect telemetry and fermentation state.</p></div><div class="pill-row" id="devicePills"></div></div>
-              <div class="metrics-grid" id="metricsGrid"></div>
-              <div class="beer-overview-grid" id="beerOverviewGrid"></div>
-              <div class="alert-stack" id="alertStack"></div>
-            </article>
-            <div class="chart-grid" id="chartGrid"></div>
-            <article class="brew-card panel-card" id="fermentationLog"><h3>Fermentation log</h3><p>Waiting for telemetry.</p></article>
-          </section>
+        <div class="device-list" id="deviceList" aria-label="Hydrometere"><div class="loading">Henter hydrometerdata …</div></div>
+        <div class="panel-top"><div><h2 id="deviceTitle">Hydrometer</h2><p id="deviceSubtitle">Velg et hydrometer for å se gjæringen.</p></div></div>
+        <div class="alert-stack" id="alertStack"></div>
+        <div class="metrics-grid" id="metricsGrid"></div>
+
+        <div class="hydrometer-controls" id="hydrometerControls">
+          <div class="toolbar-row dv-chips" id="rangeRow" role="group" aria-label="Tidsvindu">
+            ${["1","3","7","14","30","60","max"].map(days=>`<button class="range-btn ${days==="max"?"active":""}" data-days="${days}" type="button">${days==="max"?"Alt":days+" d"}</button>`).join("")}
+            <button class="btn action-btn" id="refreshBtn" type="button">Hent på nytt</button>
+          </div>
+          <details class="dv-more"><summary>Velg datoer</summary>
+            <div class="dv-fields date-filter-group">
+              <label class="form-field"><span>Fra</span><input id="fromDateInput" type="datetime-local"></label>
+              <label class="form-field"><span>Til</span><input id="toDateInput" type="datetime-local"></label>
+              <button class="btn action-btn" id="clearDateBtn" type="button">Nullstill datoer</button>
+            </div>
+          </details>
         </div>
+
+        <div class="chart-grid" id="chartGrid"></div>
+        <article class="fermentation-log" id="fermentationLog"><h3>Gjæringslogg</h3><p>Venter på målinger.</p></article>
+        <details class="dv-more"><summary>Næringsinnhold (anslag)</summary><div class="beer-overview-grid" id="beerOverviewGrid"></div></details>
+        <details class="dv-more"><summary>Om hydrometeret og dataene</summary>
+          <div class="pill-row" id="devicePills"></div>
+          <div class="meta-row">
+            <span class="meta-chip" id="accountPill">Konto: --</span>
+            <span class="meta-chip" id="updatedPill">Oppdatert: --</span>
+            <span class="meta-chip" id="sourcePill">Datakilde: --</span>
+            <span class="meta-chip" id="windowPill">Tidsvindu: --</span>
+          </div>
+          <div class="stat-grid" id="topStats"></div>
+        </details>
       </section>
 
       <section class="view-panel" data-view="logs">
         <div class="split-shell">
-          <aside class="brew-card sidebar-card">
-            <div class="panel-top"><div><span class="brew-kicker">Archive</span><strong>Brew logs</strong></div><button class="action-btn subtle-action" id="refreshLogsBtn" type="button">Refresh</button></div>
-            <div class="stack-list" id="brewLogList"><div class="loading">Loading logs…</div></div>
+          <aside class="sidebar-card">
+            <div class="panel-top"><h2>Bryggelogger</h2><button class="btn action-btn" id="refreshLogsBtn" type="button">Oppdater</button></div>
+            <div class="stack-list" id="brewLogList"><div class="loading">Laster logger …</div></div>
           </aside>
           <section class="content-grid">
-            <article class="brew-card panel-card">
-              <div class="panel-top"><div><span class="brew-kicker">Export current fermentation</span><h2>Save brew log</h2></div><span class="info-pill" id="exportHintPill">Export: --</span></div>
-              <div class="content-grid brewing-export-grid">
-                <label class="form-field"><span>Hydrometer</span><select id="exportDeviceSelect"><option>Loading…</option></select></label>
-                <label class="form-field"><span>Batch name</span><input id="batchNameInput" type="text" placeholder="Batch name"></label>
-                <label class="form-field"><span>Storage</span><select id="storageModeSelect"><option value="local">Local</option>${signedIn?'<option value="hybrid">Local + Drive</option><option value="google-drive">Google Drive</option>':""}</select></label>
-                <button class="action-btn primary" id="downloadLogBtn" type="button">Save brew log</button>
-              </div>
-              <div class="meta-row"><span class="info-pill subtle" id="storageHintPill">Storage: Local</span><span class="sidebar-note" id="logStorageOptions">Local storage is always available.</span></div>
-              ${driveControls(account)}
-            </article>
-
-            <article class="brew-card panel-card">
-              <div class="panel-top"><div><span class="brew-kicker">Selected log</span><h2 id="brewLogTitle">Choose a brew log</h2><p id="brewLogSubtitle">Log details appear here.</p></div><div class="pill-row" id="brewLogPills"></div></div>
-              ${signedIn?`<div class="brewing-log-drive" data-google-auth-only>
-                <label class="form-field"><span>Log-specific Drive folder</span><input id="logDriveUrlInput" type="url" placeholder="Optional Drive folder URL"></label>
-                <div class="toolbar-row">
-                  <button class="action-btn subtle-action" id="saveLogDriveBtn" type="button">Connect selected log to Drive</button>
-                  <button class="action-btn" id="syncSelectedDriveBtn" type="button">Sync selected log</button>
+            <article class="panel-card">
+              <div class="panel-top"><div><h2 id="brewLogTitle">Velg en bryggelogg</h2><p id="brewLogSubtitle">Innholdet i loggen vises her.</p></div></div>
+              <div class="pill-row" id="brewLogPills"></div>
+              ${signedIn?`<details class="dv-more brewing-log-drive" data-google-auth-only><summary>Drive-mappe for denne loggen</summary>
+                <div class="dv-fields">
+                  <label class="form-field"><span>Mappe for loggen (valgfritt)</span><input id="logDriveUrlInput" type="url" placeholder="Lenke til Drive-mappe"></label>
+                  <button class="btn action-btn" id="saveLogDriveBtn" type="button">Koble valgt logg til Drive</button>
+                  <button class="btn action-btn" id="syncSelectedDriveBtn" type="button">Synkroniser valgt logg</button>
                 </div>
-              </div>`:""}
-              <div class="detail-text" id="brewLogText"><div class="empty-state">No brew log selected.</div></div>
-              <div class="gallery-head"><strong>Images</strong><span id="brewLogImageMeta">No images loaded.</span></div>
+              </details>`:""}
+              <div class="detail-text" id="brewLogText"><div class="empty-state">Ingen logg er valgt.</div></div>
+              <div class="gallery-head"><h3>Bilder</h3><span id="brewLogImageMeta">Ingen bilder lastet.</span></div>
               <div class="image-grid" id="brewLogImages"></div>
             </article>
+            <details class="dv-more"><summary>Lagre gjæringen som ny logg</summary>
+              <div class="dv-fields brewing-export-grid">
+                <label class="form-field"><span>Hydrometer</span><select id="exportDeviceSelect"><option>Laster …</option></select></label>
+                <label class="form-field"><span>Navn på brygget</span><input id="batchNameInput" type="text"></label>
+                <label class="form-field"><span>Lagres</span><select id="storageModeSelect"><option value="local">Lokalt</option>${signedIn?'<option value="hybrid">Lokalt og Drive</option><option value="google-drive">Google Drive</option>':""}</select></label>
+                <button class="btn action-btn primary" id="downloadLogBtn" type="button">Lagre bryggelogg</button>
+              </div>
+              <p class="dv-note" id="exportHintPill">Eksportmappe: --</p>
+              <p class="dv-note" id="storageHintPill">Lagringsmodus: Lokal</p>
+              <p class="dv-note" id="logStorageOptions">Lagring på bryggeserveren er alltid tilgjengelig.</p>
+            </details>
+            ${driveControls(account)}
           </section>
         </div>
       </section>
 
       <section class="view-panel" data-view="recipes">
+        <form class="dv-fields brewing-recipe-search" onsubmit="return false">
+          <label class="form-field"><span>Malt du har</span><input id="recipeMaltInput" type="text" placeholder="f.eks. pilsnermalt 5 kg"></label>
+          <label class="form-field"><span>Humle du har</span><input id="recipeHopInput" type="text" placeholder="f.eks. Saaz 100 g"></label>
+          <label class="form-field"><span>Annen ingrediens</span><input id="recipeIngredientInput" type="text" placeholder="gjær, tilsetning …"></label>
+          <label class="form-field"><span>Volum (L)</span><input id="recipeVolumeInput" type="number" min="1" step="1" value="20"></label>
+          <button class="btn action-btn primary" id="searchRecipesBtn" type="button">Søk oppskrifter</button>
+        </form>
+        <p class="dv-note" id="recipeSearchMeta"></p>
         <div class="split-shell">
-          <aside class="brew-card sidebar-card">
-            <div class="panel-top"><div><span class="brew-kicker">Recipe library</span><strong>Recipes</strong></div><button class="action-btn subtle-action" id="refreshRecipesBtn" type="button">Refresh</button></div>
-            <div class="provider-pills" id="recipeProviderPills"></div>
-            <div class="stack-list" id="recipeList"><div class="loading">Loading recipes…</div></div>
+          <aside class="sidebar-card">
+            <div class="panel-top"><h2>Oppskrifter</h2><button class="btn action-btn" id="refreshRecipesBtn" type="button">Oppdater</button></div>
+            <div class="stack-list" id="recipeList"><div class="loading">Laster oppskrifter …</div></div>
           </aside>
           <section class="content-grid">
-            <article class="brew-card panel-card">
-              <div class="panel-top"><div><span class="brew-kicker">Find / compose</span><h2>Recipe search</h2></div><button class="action-btn subtle-action" id="downloadRecipeTemplateBtn" type="button">Template</button></div>
-              <div class="content-grid brewing-recipe-search">
-                <label class="form-field"><span>Malt</span><input id="recipeMaltInput" type="text" placeholder="e.g. pilsner malt"></label>
-                <label class="form-field"><span>Hops</span><input id="recipeHopInput" type="text" placeholder="e.g. Saaz"></label>
-                <label class="form-field"><span>Other ingredient</span><input id="recipeIngredientInput" type="text" placeholder="yeast, adjunct…"></label>
-                <label class="form-field"><span>Volume (L)</span><input id="recipeVolumeInput" type="number" min="1" step="1" value="20"></label>
-                <button class="action-btn primary" id="searchRecipesBtn" type="button">Search recipes</button>
-              </div>
-              <div class="sidebar-note" id="recipeSearchMeta"></div>
-            </article>
-            <article class="brew-card panel-card">
-              <div class="panel-top"><div><span class="brew-kicker">Selected recipe</span><h2 id="recipeTitle">Choose a recipe</h2><p id="recipeSubtitle">Recipe detail and source references.</p></div><div class="pill-row" id="recipePills"></div></div>
-              <div class="recipe-detail" id="recipeText"><div class="empty-state">No recipe selected.</div></div>
+            <article class="panel-card">
+              <div class="panel-top"><div><h2 id="recipeTitle">Velg en oppskrift</h2><p id="recipeSubtitle">Ingredienser og steg vises her.</p></div></div>
+              <div class="pill-row" id="recipePills"></div>
+              <div class="recipe-detail" id="recipeText"><div class="empty-state">Ingen oppskrift er valgt.</div></div>
               <div class="reference-grid" id="referenceList"></div>
-              <div class="sidebar-note" id="referenceMeta"></div>
+              <p class="dv-note" id="referenceMeta"></p>
             </article>
+            <details class="dv-more"><summary>Kilder og mal</summary>
+              <div class="provider-pills" id="recipeProviderPills"></div>
+              <button class="btn action-btn" id="downloadRecipeTemplateBtn" type="button">Last ned oppskriftsmal</button>
+            </details>
           </section>
         </div>
       </section>
 
-      <section class="view-panel" data-view="raw-materials"><article class="brew-card panel-card" id="brew-local-inventory"></article></section>
+      <section class="view-panel" data-view="raw-materials"><article id="brew-local-inventory"></article></section>
 
       <section class="view-panel" data-view="tools">
-        <article class="brew-card panel-card">
-          <div class="panel-top"><div><span class="brew-kicker">Sandalen</span><h2>Brewing tools</h2></div><button class="action-btn primary" id="openToolsBtn" type="button">Open tools</button></div>
-          <div class="tools-slot" id="toolsViewerSlot"></div>
-        </article>
+        <div class="panel-top"><div><h2>SandalenTools</h2><p>Bryggekalkulatorene fra Sandalen Gård.</p></div><button class="btn action-btn primary" id="openToolsBtn" type="button">Åpne verktøy</button></div>
+        <div class="tools-slot" id="toolsViewerSlot"></div>
       </section>
     </div>
+    <p class="dv-note dv-foot"><a href="${LEGACY_BREWING_URL}" target="_blank" rel="noopener">Den gamle bryggesiden</a></p>
   </main>`;
 }
 
@@ -188,7 +171,7 @@ function loadScript(src){
     script.async=false;
     script.dataset.brewingModule="1";
     script.onload=()=>resolve(script);
-    script.onerror=()=>reject(new Error("Could not load "+src));
+    script.onerror=()=>reject(new Error("Kunne ikke laste "+src));
     document.head.append(script);
   });
 }
@@ -221,16 +204,16 @@ export async function mountBrewing(root,{account={},onBack=()=>{}}={}){
     for(const id of ["downloadLogBtn","saveStorageConfigBtn","saveLogDriveBtn",
       "syncSelectedDriveBtn"]){
       const button=root.querySelector("#"+id);
-      if(button){button.disabled=true;button.title=ntnuRead?"Read-only data from the NTNU site":"V1 bridge provides read-only access";}
+      if(button){button.disabled=true;button.title="Her kan du bare lese, ikke lagre";}
     }
     const maxButton=root.querySelector('[data-days="max"]');
-    if(maxButton)maxButton.textContent="60 d max";
+    if(maxButton)maxButton.textContent="60 d (maks)";
   }
   const raptEndpoint=endpoint("rapt","dashboard.php");
   if(note){
     note.textContent=raptEndpoint
-      ?(ntnuRead?"Read-only live data from the NTNU site.":legacyRead?"Read-only V1 bridge selected; FolkNet owner login is required.":"Brewing modules loaded; verifying this V2 deployment's RAPT backend…")
-      :"V2 server APIs are not configured. Local inventory works; live RAPT, recipes and logs are unavailable here. Legacy fallback is preserved.";
+      ?(ntnuRead?"Her kan du lese data fra NTNU, men ikke lagre.":legacyRead?"Du må logge inn som eier for å lese bryggedata. Du kan ikke lagre herfra.":"Kobler til bryggeserveren …")
+      :"Hydrometer, logger og oppskrifter er ikke tilgjengelige her. Råvarelageret virker som vanlig.";
     note.dataset.kind=raptEndpoint?"loading":"preview";
   }
 
@@ -245,22 +228,22 @@ export async function mountBrewing(root,{account={},onBack=()=>{}}={}){
       return()=>{};
     }
     if(note&&raptEndpoint){
-      note.textContent="Checking the V2 RAPT backend; module loading does not prove API availability.";
-      note.dataset.kind="preview";
+      note.textContent="Kobler til bryggeserveren …";
+      note.dataset.kind="loading";
       try{
         const response=await backendFetch(raptEndpoint+"?days=1",{method:"GET",cache:"no-store",signal:AbortSignal.timeout(7000)});
         const type=response.headers.get("content-type")||"";
-        if(!response.ok||!type.includes("json"))throw new Error("Unexpected API status or response format");
+        if(!response.ok||!type.includes("json"))throw new Error("Uventet svar");
         const payload=await response.json();
-        if(!payload||typeof payload!=="object"||Array.isArray(payload))throw new Error("Invalid API response");
-        if(!disposed){note.textContent="RAPT dashboard endpoint responded. Recipes, logs and Google Drive still need independent checks.";note.dataset.kind="ready";}
+        if(!payload||typeof payload!=="object"||Array.isArray(payload))throw new Error("Uventet svar");
+        if(!disposed){note.textContent=ntnuRead||legacyRead?"Bare lesing: du kan se dataene, men ikke lagre herfra.":"";note.dataset.kind="ready";}
       }catch(error){
-        if(!disposed){note.textContent="Brewing backend not verified: "+String(error.message||error)+". Legacy fallback is available.";note.dataset.kind="preview";}
+        if(!disposed){note.textContent="Får ikke kontakt med bryggeserveren akkurat nå. Råvarelageret virker fortsatt."+(/logg inn/i.test(String(error.message))?" Du må logge inn som eier for å lese bryggedata.":"");note.dataset.kind="preview";}
       }
     }
   }catch(error){
     if(note){
-      note.textContent="Brewing module load failed: "+String(error?.message||error);
+      note.textContent="Kunne ikke laste bryggesiden. Last siden på nytt.";
       note.dataset.kind="error";
     }
   }

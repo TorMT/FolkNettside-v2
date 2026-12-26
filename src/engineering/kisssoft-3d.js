@@ -1,32 +1,32 @@
-import {getThreeRuntime} from "../model/three-runtime.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {mountStandaloneCADNavigation} from "../model/standalone-cad-navigation.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {conceptualHelicalToothGeometry} from "./gear-visual-shape.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {checkPlanetaryPitch} from "./gear-pitch-checks.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {planetaryRates} from "./kisssoft-motion.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {getThreeRuntime} from "../model/three-runtime.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {mountStandaloneCADNavigation} from "../model/standalone-cad-navigation.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {conceptualHelicalToothGeometry} from "./gear-visual-shape.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {checkPlanetaryPitch} from "./gear-pitch-checks.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {planetaryRates} from "./kisssoft-motion.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 /** Concept-only mesh. Tooth blocks are schematic, not involute teeth. */
 export async function mountKisssoft3D(target,model){
  if(!model.planetary||!model.consistent)return ()=>{};
  const {THREE,OrbitControls}=await getThreeRuntime();
  if(!target.isConnected)return ()=>{};
  const canvas=document.createElement("canvas");
- canvas.style.cssText="display:block;width:100%;height:400px;border-radius:12px;background:#081820";
+ canvas.style.cssText="display:block;width:100%;height:400px;border-radius:12px;background:#07090c";
  const controlsUI=document.createElement("div");
  controlsUI.className="kisssoft-assembly-controls";
- controlsUI.innerHTML='<label><input type="checkbox" data-gear-housing checked> Show housing</label>'+
-  '<label><input type="checkbox" data-gear-carrier checked> Show carrier / shafts</label>'+
-  '<label>Explode assembly <input type="range" data-gear-explode min="0" max="100" value="0"></label>'+
-  '<label>Boundary condition <select data-gear-boundary aria-label="Ideal planetary boundary condition">'+
-  '<option value="ring-fixed" selected>Ring fixed · sun drives</option>'+
-  '<option value="sun-fixed">Sun fixed · ring drives</option>'+
-  '<option value="carrier-fixed">Carrier fixed · sun drives</option></select></label>'+
-  '<button class="btn" type="button" data-gear-play aria-pressed="true">Pause motion</button>'+
-  '<label>Speed <input type="range" data-gear-speed min="0.25" max="2" step="0.25" value="0.75"></label>'+
-  '<span data-gear-motion-hint>Sun 1× · Ring fixed · Carrier zₛ/(zₛ+zᵣ)×</span>';
+ controlsUI.innerHTML='<label><input type="checkbox" data-gear-housing checked> Vis hus</label>'+
+  '<label><input type="checkbox" data-gear-carrier checked> Vis bærer og aksler</label>'+
+  '<label>Ta fra hverandre <input type="range" data-gear-explode min="0" max="100" value="0"></label>'+
+  '<label>Drift <select data-gear-boundary aria-label="Hva som står stille i giret">'+
+  '<option value="ring-fixed" selected>Kransen står, solen driver</option>'+
+  '<option value="sun-fixed">Solen står, kransen driver</option>'+
+  '<option value="carrier-fixed">Bæreren står, solen driver</option></select></label>'+
+  '<button class="btn" type="button" data-gear-play aria-pressed="true">Stopp</button>'+
+  '<label>Fart <input type="range" data-gear-speed min="0.25" max="2" step="0.25" value="0.75"></label>'+
+  '<span data-gear-motion-hint>Sol 1× · Krans står · Bærer zₛ/(zₛ+zᵣ)×</span>';
  target.replaceChildren(canvas,controlsUI);
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
  const scene=new THREE.Scene();
- scene.background=new THREE.Color(0x081820);
+ scene.background=new THREE.Color(0x07090c);
  scene.add(new THREE.HemisphereLight(0xe4f5ff,0x284a64,2.2));
  const directional=new THREE.DirectionalLight(0xffffff,2.5);
  directional.position.set(100,100,160);scene.add(directional);
@@ -140,7 +140,7 @@ export async function mountKisssoft3D(target,model){
  const boundary=controlsUI.querySelector("[data-gear-boundary]");
  const motionHint=controlsUI.querySelector("[data-gear-motion-hint]");
  const updateHint=()=>{
-   motionHint.textContent=`Illustrative ${boundary.value} · sun ${rates.sun.toFixed(3)}× · ring ${rates.ring.toFixed(3)}× · carrier ${rates.carrier.toFixed(3)}× · planet ${rates.planet.toFixed(3)}× · Willis residual ${rates.closureResidual.toExponential(1)}`;
+   motionHint.textContent=`Sol ${rates.sun.toFixed(3)}× · Krans ${rates.ring.toFixed(3)}× · Bærer ${rates.carrier.toFixed(3)}× · Planet ${rates.planet.toFixed(3)}×`;
  };
  updateHint();
  const updateAssembly=()=>{
@@ -219,7 +219,7 @@ export async function mountKisssoft3D(target,model){
  const setPlaying=value=>{
    playing=Boolean(value);
    playButton.setAttribute("aria-pressed",String(playing));
-   playButton.textContent=playing?"Pause motion":"Play motion";
+   playButton.textContent=playing?"Stopp":"Start";
    if(playing)startLoop();else stopLoop();
  };
  playButton.addEventListener("click",()=>setPlaying(!playing));

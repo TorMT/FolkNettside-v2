@@ -1,7 +1,7 @@
-import {validateHydroModel} from "../model/hull-surface-validator.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {analyzeModelDocument} from "../hydro/hydrostatics.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {componentGroupTree} from "../model/component-groups.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {identifiedThrusterIntakes,manualThrusterAtComponent,modelThrusterCandidates} from "../model/thruster-intake.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {validateHydroModel} from "../model/hull-surface-validator.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {analyzeModelDocument} from "../hydro/hydrostatics.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {componentGroupTree} from "../model/component-groups.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {identifiedThrusterIntakes,manualThrusterAtComponent,modelThrusterCandidates} from "../model/thruster-intake.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 const AXES=[
  ["1,0,0","+X"],["-1,0,0","−X"],["0,1,0","+Y"],["0,-1,0","−Y"],["0,0,1","+Z"],["0,0,-1","−Z"]
@@ -22,42 +22,39 @@ function button(text,handler,cls="btn"){
 export function mountAssemblyInspector(host,model,scene,{updateWaterline=()=>{}}={}){
  const overrides={},selected=new Set(),manualFlow=new Map();
  let solo=false,playing=false;
- host.innerHTML='<section class="assembly-inspector">'+
-   '<h3>Components and groups</h3>'+
-   '<p class="muted">Shared names are grouped automatically (e.g. Skrog → Fremre/Bakre, Thruster → Fremre/Bakre). Open groups to select individual parts.</p>'+
-   '<div data-cad-group-tree class="cad-group-tree" role="tree" aria-label="CAD component hierarchy"></div>'+
-   '<p data-cad-selected class="muted" aria-live="polite">Select a group or component</p>'+
+ host.innerHTML='<details class="assembly-inspector model-viewer-group"><summary>Deler og grupper</summary>'+
+   '<p class="muted">Deler med like navn er samlet i grupper (f.eks. Skrog → Fremre/Bakre). Åpne en gruppe for å velge enkeltdeler.</p>'+
+   '<div data-cad-group-tree class="cad-group-tree" role="tree" aria-label="Deler i modellen"></div>'+
+   '<p data-cad-selected class="muted" aria-live="polite">Velg en gruppe eller del</p>'+
    '<div class="model-viewer-actions cad-group-actions">'+
-     '<button type="button" data-cad-focus>Focus selected</button>'+
-     '<button type="button" data-cad-solo>Isolate selected</button>'+
-     '<button type="button" data-cad-show>Show all</button>'+
+     '<button type="button" data-cad-focus>Vis valgte</button>'+
+     '<button type="button" data-cad-solo>Bare valgte</button>'+
+     '<button type="button" data-cad-show>Vis alle</button>'+
    '</div>'+
-   '<label class="model-viewer-label">Explode selected group/component (visual only)'+
+   '<label class="model-viewer-label">Trekk valgte deler fra hverandre (bare visning)'+
      '<input data-cad-group-explode type="range" min="0" max="3" step=".05" value="0"></label>'+
-   '<label class="model-viewer-label">Group path (e.g. Skrog / Fremre)'+
+   '<label class="model-viewer-label">Gruppe (f.eks. Skrog / Fremre)'+
      '<input type="text" data-cad-group-path maxlength="140" placeholder="Thruster / Fremre"></label>'+
-   '<button type="button" data-cad-assign class="btn">Assign selected to group</button>'+
-   '<p class="muted">Manual grouping changes only this visual session, never the source CAD file.</p>'+
-   '</section><section class="assembly-inspector">'+
-   '<h3>Hydro preflight (original geometry)</h3>'+
-   '<p class="muted">Select closed hull components, not entire CAD machinery. Hydro is calculated from the original unmodified mesh, never the exploded display.</p>'+
-   '<label class="model-viewer-label">Still-water elevation Z (m)'+
+   '<button type="button" data-cad-assign class="btn">Legg valgte i gruppen</button>'+
+   '<p class="muted">Egne grupper gjelder bare denne visningen. CAD-filen endres ikke.</p>'+
+   '</details><details class="assembly-inspector model-viewer-group"><summary>Hydrostatikk for valgte deler</summary>'+
+   '<p class="muted">Velg lukkede skrogdeler, ikke hele maskineriet. Det regnes på den opprinnelige geometrien, ikke på visningen med delene trukket fra hverandre.</p>'+
+   '<label class="model-viewer-label">Vannlinje Z (m), stille vann'+
      '<input data-cad-hydro-z type="number" step=".1" value="0"></label>'+
-   '<button class="btn" type="button" data-cad-hydro-run>Validate and compute selected hull</button>'+
-   '<p data-cad-hydro-result role="status" aria-live="polite">Select hull meshes and run preflight.</p>'+
-   '</section><section class="assembly-inspector">'+
-   '<h3>Thruster intake direction</h3>'+
-   '<p class="muted">Select a thruster component or group. Rings flow toward the intake, then the arrow points through the propeller and out. This is directional illustration, not CFD.</p>'+
-   '<label class="model-viewer-label">Thrust axis'+
+   '<button class="btn" type="button" data-cad-hydro-run>Kontroller og regn ut</button>'+
+   '<p data-cad-hydro-result role="status" aria-live="polite">Velg skrogdeler og trykk Kontroller og regn ut.</p>'+
+   '</details><details class="assembly-inspector model-viewer-group"><summary>Thrustere</summary>'+
+   '<p class="muted">Velg en thruster eller gruppe. Ringene går mot innløpet, og pilen går gjennom propellen og ut. Dette viser bare retningen, det er ingen strømningsberegning.</p>'+
+   '<label class="model-viewer-label">Skyveretning'+
      '<select data-cad-thrust-axis></select></label>'+
-   '<label class="model-viewer-label">Propeller disk diameter (m)'+
+   '<label class="model-viewer-label">Propelldiameter (m)'+
      '<input data-cad-thrust-dia type="number" value="1" min=".01" max="200" step=".1"></label>'+
    '<div class="model-viewer-actions">'+
-     '<button type="button" data-cad-thrust-mark>Mark selected as thruster(s)</button>'+
-     '<button type="button" data-cad-thrust-play>Play intake rings</button>'+
-     '<button type="button" data-cad-thrust-clear>Clear markers</button>'+
-   '</div><p data-cad-thrust-status role="status" aria-live="polite">Select component(s) to mark.</p>'+
-   '</section>';
+     '<button type="button" data-cad-thrust-mark>Merk valgte som thruster</button>'+
+     '<button type="button" data-cad-thrust-play>Start ringene</button>'+
+     '<button type="button" data-cad-thrust-clear>Fjern merker</button>'+
+   '</div><p data-cad-thrust-status role="status" aria-live="polite">Velg deler som skal merkes.</p>'+
+   '</details>';
  const $=selector=>host.querySelector(selector);
  const tree=$("[data-cad-group-tree]"),summary=$("[data-cad-selected]");
  const status=$("[data-cad-thrust-status]");
@@ -72,12 +69,12 @@ export function mountAssemblyInspector(host,model,scene,{updateWaterline=()=>{}}
    for(const item of manualFlow.values())descriptors.set(item.id,item);
    const count=scene.actions.setThrusterFlows([...descriptors.values()]);
    scene.actions.playThrusterFlows(playing);
-   status.textContent=count+" thruster intake marker(s) · arrows show assumed water direction.";
+   status.textContent=count+" thrustere merket. Pilene viser antatt vannretning.";
  }
  function choose(ids,label,{componentId=null}={}){
    selected.clear();
    for(const id of ids)selected.add(id);
-   summary.textContent=label+" · "+selected.size+" component(s)";
+   summary.textContent=label+" · "+selected.size+(selected.size===1?" del":" deler");
    $("[data-cad-group-explode]").value="0";
    scene.actions.setScopedExplode({ids:[],amount:0});
    if(componentId)scene.selectById(componentId);
@@ -112,14 +109,14 @@ export function mountAssemblyInspector(host,model,scene,{updateWaterline=()=>{}}
    };
    for(const group of assembly.groups)renderGroup(group,tree);
    for(const component of assembly.components)renderLeaf(component,tree);
-   if(!assembly.total)tree.append(elem("p","muted","No mesh components were found in this CAD document."));
+   if(!assembly.total)tree.append(elem("p","muted","Fant ingen 3D-deler i denne filen."));
  }
  function resetScene(){
    solo=false;scene.actions.setIsolation(null);
    scene.actions.setScopedExplode({ids:[],amount:0});
    $("[data-cad-group-explode]").value="0";
    selected.clear();
-   summary.textContent="All components visible";
+   summary.textContent="Alle deler vises";
    updateWaterline();
  }
  renderTree();
@@ -127,7 +124,7 @@ export function mountAssemblyInspector(host,model,scene,{updateWaterline=()=>{}}
    if(selected.size)scene.actions.focusComponents([...selected]);
  });
  $("[data-cad-solo]").addEventListener("click",()=>{
-   if(!selected.size){summary.textContent="Select a part or group first";return}
+   if(!selected.size){summary.textContent="Velg en del eller gruppe først";return}
    solo=true;scene.actions.setIsolation([...selected]);
    scene.actions.focusComponents([...selected]);updateWaterline();
  });
@@ -138,13 +135,13 @@ export function mountAssemblyInspector(host,model,scene,{updateWaterline=()=>{}}
  });
  $("[data-cad-assign]").addEventListener("click",()=>{
    const path=$("[data-cad-group-path]").value.trim();
-   if(!selected.size||!path){summary.textContent="Select CAD parts and enter a group path";return}
+   if(!selected.size||!path){summary.textContent="Velg deler og skriv inn et gruppenavn";return}
    for(const id of selected)overrides[id]=path;
-   renderTree();summary.textContent=selected.size+" component(s) assigned to "+path;
+   renderTree();summary.textContent=selected.size+" deler lagt i "+path;
  });
   $("[data-cad-hydro-run]").addEventListener("click",()=>{
     const report=$("[data-cad-hydro-result]");
-    if(!selected.size){report.textContent="Select hull components first";return}
+    if(!selected.size){report.textContent="Velg skrogdeler først";return}
     const included=new Set(selected);
     const chosen=model.components.filter(component=>included.has(component.id)&&component.geometry);
     const triangles=chosen.reduce((sum,component)=>{
@@ -152,33 +149,33 @@ export function mountAssemblyInspector(host,model,scene,{updateWaterline=()=>{}}
       return sum+((g.indices?.length??g.positions.length/3)/3);
     },0);
     if(triangles>100000){
-      report.textContent="Large mesh ("+Math.round(triangles)+" triangles). Run the dedicated Hydro tool to avoid blocking the browser.";
+      report.textContent="Stor modell ("+Math.round(triangles)+" trekanter). Bruk Hydrostatikk under Engineering, så nettleseren ikke henger.";
       return;
     }
     try{
       const include=component=>included.has(component.id);
       const preflight=validateHydroModel(model,{include});
       if(!preflight.passed){
-        report.textContent="Hydro blocked by mesh validation: "+preflight.errors.slice(0,4).join("; ")+
-          (preflight.errors.length>4?" (additional errors omitted)":"");
+        report.textContent="Kan ikke regne, geometrien har feil: "+preflight.errors.slice(0,4).join("; ")+
+          (preflight.errors.length>4?" (flere feil ikke vist)":"");
         return;
       }
       const waterline=Number($("[data-cad-hydro-z]").value);
-      if(!Number.isFinite(waterline))throw Error("Enter a finite waterline");
+      if(!Number.isFinite(waterline))throw Error("Skriv inn en vannlinje");
       const result=analyzeModelDocument(model,waterline,{include});
-      report.textContent="Geometry-only Hydro preview: volume="+result.volume.toFixed(5)+
-        " m³; CB=("+result.centerOfBuoyancy.map(n=>n.toFixed(3)).join(", ")+
-        ") m; waterplane="+result.waterplane.area.toFixed(4)+
-        " m². External verification and complete watertight hull still required.";
+      report.textContent="Fra geometrien alene: volum "+result.volume.toFixed(5)+
+        " m³, oppdriftssenter ("+result.centerOfBuoyancy.map(n=>n.toFixed(3)).join(", ")+
+        ") m, vannlinjeareal "+result.waterplane.area.toFixed(4)+
+        " m². Krever et komplett, vanntett skrog og må kontrolleres på annen måte.";
     }catch(error){
-      report.textContent="Hydro unavailable: "+String(error?.message||error);
+      report.textContent="Kunne ikke regne ut: "+String(error?.message||error);
     }
   });
  $("[data-cad-thrust-mark]").addEventListener("click",()=>{
-   if(!selected.size){status.textContent="Select a group or part first";return}
+   if(!selected.size){status.textContent="Velg en gruppe eller del først";return}
    const axis=selectAxis.value.split(",").map(Number);
    const diameter=Number($("[data-cad-thrust-dia]").value);
-   if(!(diameter>0&&diameter<=200)){status.textContent="Enter valid propeller diameter in metres";return}
+   if(!(diameter>0&&diameter<=200)){status.textContent="Skriv inn en gyldig propelldiameter i meter";return}
    let count=0;
    for(const id of selected){
      try{
@@ -187,20 +184,20 @@ export function mountAssemblyInspector(host,model,scene,{updateWaterline=()=>{}}
      }catch(error){status.textContent=String(error.message||error)}
    }
    syncFlow();
-   status.textContent=count+" selected "+(count===1?"part":"parts")+" marked · original CAD unchanged.";
+   status.textContent=count+(count===1?" del":" deler")+" merket. CAD-filen er ikke endret.";
  });
  $("[data-cad-thrust-play]").addEventListener("click",event=>{
    playing=!playing;
    const actual=scene.actions.playThrusterFlows(playing);
    playing=actual;
-   event.currentTarget.textContent=playing?"Pause intake rings":"Play intake rings";
+   event.currentTarget.textContent=playing?"Stopp ringene":"Start ringene";
  });
  $("[data-cad-thrust-clear]").addEventListener("click",()=>{
    manualFlow.clear();playing=false;
    scene.actions.playThrusterFlows(false);
-   $("[data-cad-thrust-play]").textContent="Play intake rings";
+   $("[data-cad-thrust-play]").textContent="Start ringene";
    scene.actions.setThrusterFlows([]);
-   status.textContent="Manual thruster markers cleared.";
+   status.textContent="Merkene er fjernet.";
  });
  // Metadata is used only when the source defines an unambiguous orientation.
  if(synced.length)syncFlow();

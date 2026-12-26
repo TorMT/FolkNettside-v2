@@ -1,6 +1,6 @@
 import {
   getFolkAccessToken,getFolkAccountSnapshot,validateFolkAuthConfig
-} from "../../platform/folkside-auth.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+} from "../../platform/folkside-auth.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 export const LEGACY_READ_BASE=
   "https://aeuouzkiyddfjtjfdosp.supabase.co/functions/v1/legacy-brewing/";
@@ -38,15 +38,15 @@ export async function folkBrewingFetch(input,init={},{
 }={}){
   if(!isLegacyProxyUrl(input))return fetchImpl(input,init);
   if((init.method||"GET").toUpperCase()!=="GET")
-    throw Error("Legacy connection is read-only");
+    throw Error("Denne tilkoblingen kan bare lese");
   const initial=snapshotProvider();
   if(initial.status!=="signed-in"||!initial.user?.id)
-    throw Error("Sign in to your FolkNet owner account to read legacy Brewing data.");
+    throw Error("Logg inn som eier av FolkNettside for å lese bryggedata.");
   const config=validateFolkAuthConfig(await configLoader());
-  if(!config)throw Error("FolkNet Auth backend is not configured");
+  if(!config)throw Error("Innlogging er ikke satt opp");
   const token=await tokenProvider();
   if(snapshotProvider().user?.id!==initial.user.id)
-    throw Error("FolkNet account changed while preparing the request");
+    throw Error("Kontoen ble byttet underveis");
   const headers=new Headers(init.headers||{});
   headers.set("apikey",config.publishableKey);
   headers.set("Authorization","Bearer "+token);
@@ -56,6 +56,6 @@ export async function folkBrewingFetch(input,init={},{
     signal:init.signal||AbortSignal.timeout(18000)});
   if(snapshotProvider().status!=="signed-in"||
       snapshotProvider().user?.id!==initial.user.id)
-    throw Error("FolkNet account changed during the request");
+    throw Error("Kontoen ble byttet underveis");
   return response;
 }

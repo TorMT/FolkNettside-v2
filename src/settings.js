@@ -1,5 +1,5 @@
 const KEY="folk-v2-settings";
-const DEFAULTS={mode:"system",accent:"magenta",density:"comfortable",motion:"system",contrast:"standard"};
+const DEFAULTS={mode:"dark",accent:"sunset",density:"comfortable",motion:"system",contrast:"standard"};
 let state=load();
 function load(){try{return {...DEFAULTS,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch{return {...DEFAULTS}}}
 function resolvedMode(){if(state.mode!=="system")return state.mode;return matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}

@@ -1,4 +1,4 @@
-import {escapeHTML} from "./utils.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {escapeHTML} from "./utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 /** Links are derived exclusively from an already loaded/validated course. */
 export function viewerBreadcrumbHTML(resource={}){
@@ -10,7 +10,7 @@ export function viewerBreadcrumbHTML(resource={}){
   const index=Number(resource.sectionIndex);
   const base=valid?`#/courses/${semester}/${encodeURIComponent(code)}`:null;
   const link=(href,label)=>`<a href="${escapeHTML(href)}">${escapeHTML(label)}</a>`;
-  const items=[link("#/courses","Courses")];
+  const items=[link("#/courses","Studier")];
   if(valid){
     items.push(link(`#/courses/${semester}`,`Semester ${semester}`));
     items.push(link(base,resource.courseTitle||code));

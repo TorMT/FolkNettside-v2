@@ -1,9 +1,9 @@
-import {escapeHTML,fetchText,extension} from "../utils.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {publicCodePreviewURL} from "../ntnu-public-code.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {getHighlighter} from "../../vendor/highlight.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {createDomFinder} from "../dom-search.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {codeRows} from "../highlighted-lines.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {codePreview} from "../code-preview-limits.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {escapeHTML,fetchText,extension} from "../utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {publicCodePreviewURL} from "../ntnu-public-code.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {getHighlighter} from "../../vendor/highlight.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {createDomFinder} from "../dom-search.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {codeRows} from "../highlighted-lines.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {codePreview} from "../code-preview-limits.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 const languageByExtension={
   py:"python",js:"javascript",mjs:"javascript",ts:"typescript",tsx:"typescript",jsx:"javascript",
@@ -35,13 +35,13 @@ export async function render(container,resource){
 
   container.innerHTML=`<div class="code-shell">
     <div class="code-meta"><span>${escapeHTML(labelByExtension[ext]||ext.toUpperCase())}</span>
-      <div class="code-view-actions" role="group" aria-label="Code view options">
-        <button type="button" class="code-wrap" aria-pressed="false">Wrap</button>
-        <button type="button" class="code-lines" aria-pressed="true">Lines</button>
-        <button type="button" class="code-copy">Copy</button>
+      <div class="code-view-actions" role="group" aria-label="Visning av koden">
+        <button type="button" class="code-wrap" aria-pressed="false">Bryt linjer</button>
+        <button type="button" class="code-lines" aria-pressed="true">Linjenummer</button>
+        <button type="button" class="code-copy">Kopier</button>
       </div>
     </div>
-    ${preview.truncated?'<p class="muted code-preview-notice" role="status">Large file: showing only the first '+preview.displayedLines+' lines ('+preview.displayedChars.toLocaleString()+' of '+preview.totalChars.toLocaleString()+' characters). Find searches the preview; Copy includes the whole file. Use Open original to see everything.</p>':""}
+    ${preview.truncated?'<p class="muted code-preview-notice" role="status">Stor fil: viser bare de første '+preview.displayedLines+' linjene ('+preview.displayedChars.toLocaleString("nb-NO")+' av '+preview.totalChars.toLocaleString("nb-NO")+' tegn). Søk gjelder bare det som vises; Kopier tar med hele filen. Bruk «Åpne originalen» for å se alt.</p>':""}
     <pre class="code-view"><code>${codeRows(highlighted)}</code></pre>
   </div>`;
 
@@ -60,13 +60,13 @@ export async function render(container,resource){
   container.querySelector(".code-copy").onclick=async event=>{
     // event.currentTarget is null after the first await: keep the button.
     const button=event.currentTarget;
-    try{if(!navigator.clipboard?.writeText)throw Error("Clipboard unavailable");
+    try{if(!navigator.clipboard?.writeText)throw Error("Utklippstavlen er ikke tilgjengelig");
       await navigator.clipboard.writeText(text);
-      button.textContent="Copied";
-    }catch{button.textContent="Copy unavailable"}
-    setTimeout(()=>{if(button.isConnected)button.textContent="Copy"},1200);
+      button.textContent="Kopiert";
+    }catch{button.textContent="Kunne ikke kopiere"}
+    setTimeout(()=>{if(button.isConnected)button.textContent="Kopier"},1200);
   };
 
-  return {info:`${labelByExtension[ext]||"Text"} · ${preview.displayedLines} preview lines · ${text.length.toLocaleString()} total chars`+
-    (preview.truncated?" · preview shortened":""),actions:{find:createDomFinder(container)}};
+  return {info:`${labelByExtension[ext]||"Tekst"} · ${preview.displayedLines} linjer vist · ${text.length.toLocaleString("nb-NO")} tegn totalt`+
+    (preview.truncated?" · forkortet":""),actions:{find:createDomFinder(container)}};
 }

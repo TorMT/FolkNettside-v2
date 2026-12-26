@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "name": "Tor Markus Tønnessen",
-  "tagline": "Marine Technology · Naval Architecture · NTNU",
-  "profile": "Marine engineering student at NTNU, combining ship design, CAD and hydrostatics with practical logistics and technical work. Interested in developing engineering tools and taking ideas from early calculations to working designs.",
+  "tagline": "Marin teknikk · Skipsdesign · NTNU",
+  "profile": "Student i marin teknikk ved NTNU som kombinerer skipsdesign, CAD og hydrostatikk med praktisk logistikk- og teknisk arbeid. Interessert i å utvikle ingeniørverktøy og å ta ideer fra tidlige beregninger til konstruksjoner som virker.",
   "about": "Jeg studerer marin teknikk ved NTNU og kombinerer skipsdesign, CAD og hydrostatikk med praktisk erfaring fra logistikk og teknisk arbeid. Jeg liker å lage ingeniørverktøy og å ta ideer fra de første beregningene til noe som virker.",
   "location": "Trondheim / Stavanger",
   "email": "tormtonnessen@gmail.com",
@@ -12,33 +12,33 @@
   "education": [
     {
       "id": "ntnu-marine",
-      "title": "MSc in Marine Technology",
+      "title": "Master i marin teknikk",
       "organization": "NTNU",
       "period": "2024–2029",
-      "description": "Five-year engineering programme covering ship design, marine dynamics, machinery and engineering calculations."
+      "description": "Femårig sivilingeniørutdanning med skipsdesign, marin dynamikk, maskineri og ingeniørberegninger."
     }
   ],
   "experience": [
     {
       "id": "njord",
-      "title": "Naval Architect",
+      "title": "Skipsdesigner",
       "organization": "Njord NTNU",
-      "period": "Feb 2026–present",
-      "description": "Ship design, CAD, hydrostatics and technical calculations, including work for AutoDrone 2026."
+      "period": "feb. 2026–nå",
+      "description": "Skipsdesign, CAD, hydrostatikk og tekniske beregninger, blant annet for AutoDrone 2026."
     },
     {
       "id": "subsea7",
-      "title": "Summer Worker — Logistics & Goods Receiving",
+      "title": "Sommervikar, logistikk og varemottak",
       "organization": "Subsea7, Dusavik",
-      "period": "Summers 2024–2026",
-      "description": "Inspection and documentation of offshore equipment, goods receiving, vessel loading/unloading and forklift work."
+      "period": "Somrene 2024–2026",
+      "description": "Inspeksjon og dokumentasjon av offshoreutstyr, varemottak, lasting og lossing av fartøy og truckkjøring."
     },
     {
       "id": "fsan",
-      "title": "Ambulance Driver",
-      "organization": "Norwegian Armed Forces — Medical Services",
-      "period": "Aug 2023–Jun 2024",
-      "description": "Navigation, vehicle checks and medical training emphasizing readiness and teamwork."
+      "title": "Ambulansesjåfør",
+      "organization": "Forsvaret, Forsvarets sanitet",
+      "period": "aug. 2023–juni 2024",
+      "description": "Navigasjon, kjøretøykontroll og medisinsk trening med vekt på beredskap og samarbeid."
     }
   ],
   "projects": [
@@ -46,20 +46,20 @@
       "id": "lereravnen",
       "title": "LeseRavnen",
       "period": "2026",
-      "description": "React/TypeScript demo, user insights, structured testing and product-development work.",
+      "description": "Demo i React/TypeScript, brukerinnsikt, strukturert testing og produktutvikling.",
       "url": "https://github.com/TorMT/LeseRavnen"
     },
     {
       "id": "dive-mount",
-      "title": "Dive Computer Mount",
+      "title": "Feste til dykkecomputer",
       "period": "2026",
-      "description": "Designed and 3D-printed a support-free Fusion 360 dive-computer bungee mount that accommodates drysuit compression; approximately 11 minutes per print and 49 NOK in materials."
+      "description": "Tegnet i Fusion 360 og 3D-printet et strikkfeste til dykkecomputer uten støttemateriale, som tar opp at tørrdrakten presses sammen. Omtrent 11 minutter per print og 49 kr i materialer."
     },
     {
       "id": "folk-v2",
       "title": "FolkNettside V2",
       "period": "2026",
-      "description": "Engineering portfolio and open-source technical tools.",
+      "description": "Ingeniørportefølje og tekniske verktøy med åpen kildekode.",
       "url": "https://github.com/TorMT/FolkNettside-v2"
     }
   ],
@@ -72,8 +72,8 @@
     "Git / GitHub",
     "React / TypeScript",
     "LaTeX",
-    "Hydrostatics",
-    "Technical documentation"
+    "Hydrostatikk",
+    "Teknisk dokumentasjon"
   ],
   "certifications": [],
   "updates": []

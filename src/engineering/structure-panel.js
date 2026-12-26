@@ -1,4 +1,4 @@
-import {solveFrame2D} from "../structure/frame2d.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {solveFrame2D} from "../structure/frame2d.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 const fixturePromises=new Map();
 
@@ -23,15 +23,15 @@ export function loadStructureFixture(path="./examples/engineering/cantilever-fra
 export function evaluateStructureCase(baseCase,{loadFy,loadPosition}={}){
   const model=JSON.parse(JSON.stringify(baseCase));
   const element=model.elements?.[0];
-  if(!element)throw new Error("Reference frame has no element");
+  if(!element)throw new Error("Rammen har ingen elementer");
   const n1=model.nodes.find(n=>String(n.id)===String(element.n1));
   const n2=model.nodes.find(n=>String(n.id)===String(element.n2));
-  if(!n1||!n2)throw new Error("Reference frame nodes missing");
+  if(!n1||!n2)throw new Error("Rammen mangler noder");
   const length=Math.hypot(n2.x-n1.x,n2.y-n1.y);
   const position=loadPosition===undefined?length:Number(loadPosition);
   const fy=loadFy===undefined?Number(model.loads?.[0]?.fy||0):Number(loadFy);
   if(!Number.isFinite(position)||position<0||position>length||!Number.isFinite(fy))
-    throw new Error("Point load position must be inside the element and Fy must be finite");
+    throw new Error("Lasten må ligge på bjelken, og kraften må være et tall");
   model.loads=(model.loads||[]).slice(1);
   model.pointLoads=[{element:element.id,position,fx:0,fy,mz:0}];
   return {model,result:solveFrame2D(model)};
@@ -68,7 +68,7 @@ function frameSVG(model,result,width=760,height=340){
     const p=point({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
     const fy=Number(load.fy)||0,from=p[1]+(fy<0?-36:36),to=p[1]+(fy<0?-8:8);
     const direction=fy<0?-1:1;
-    return `<g class="structure-point-load-marker" role="img" aria-label="Point force at ${load.position} metres">
+    return `<g class="structure-point-load-marker" role="img" aria-label="Punktkraft ved ${load.position} meter">
       <line x1="${p[0]}" y1="${from}" x2="${p[0]}" y2="${to}" stroke="var(--danger)" stroke-width="3"/>
       <path d="M${p[0]-6} ${to+direction*6} L${p[0]} ${to} L${p[0]+6} ${to+direction*6}"
         fill="none" stroke="var(--danger)" stroke-width="2.5"/>
@@ -77,7 +77,7 @@ function frameSVG(model,result,width=760,height=340){
     </g>`;
   }).join("");
   const nodes=model.nodes.map(node=>{const p=point(node,true);return `<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>`}).join("");
-  return `<svg class="structure-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Frame deformation">${original}${deformed}${pointLoadMarkers}${nodes}<text x="${pad}" y="24" fill="var(--ink-2)" font-size="12">deformation scale ×${deformScale.toFixed(1)}</text></svg>`;
+  return `<svg class="structure-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Deformasjon av rammen">${original}${deformed}${pointLoadMarkers}${nodes}<text x="${pad}" y="24" fill="var(--ink-2)" font-size="12">deformasjon ×${deformScale.toFixed(1)}</text></svg>`;
 }
 
 export function structurePanelHTML(baseCase,{loadFy,loadPosition}={}){
@@ -87,37 +87,37 @@ export function structurePanelHTML(baseCase,{loadFy,loadPosition}={}){
   const position=Number(model.pointLoads?.[0]?.position)||0;
   return {
     inspector:`
-      <h3>2D frame case</h3>
-      <label class="field"><span>Point force Fy (global)</span><div><input id="structure-load" type="number" step="1" value="${fy/1000}"><span> kN</span></div></label>
-      <label class="field"><span>Load position from element start</span><div><input id="structure-load-position" type="number" min="0" max="${er.length}" step="0.1" value="${position}"><span> m</span></div></label>
+      <h3>2D-ramme</h3>
+      <label class="field"><span>Punktkraft Fy</span><div><input id="structure-load" type="number" step="1" value="${fy/1000}"><span> kN</span></div></label>
+      <label class="field"><span>Avstand fra enden av bjelken</span><div><input id="structure-load-position" type="number" min="0" max="${er.length}" step="0.1" value="${position}"><span> m</span></div></label>
       <div class="readout"><span>E</span><strong>${(element.E/1e9).toFixed(1)} GPa</strong></div>
       <div class="readout"><span>A</span><strong>${element.A.toExponential(3)} m²</strong></div>
       <div class="readout"><span>I</span><strong>${element.I.toExponential(3)} m⁴</strong></div>
-      <div class="readout"><span>Length</span><strong>${er.length.toFixed(3)} m</strong></div>
-      <p class="muted hydro-note">Euler–Bernoulli 2D frame, with an exactly integrated interior point force. This is a static structural force, not a mass contribution to Hydro GM.</p>
+      <div class="readout"><span>Lengde</span><strong>${er.length.toFixed(3)} m</strong></div>
+      <p class="muted hydro-note">Euler–Bernoulli-bjelke i 2D med en statisk punktkraft. Kraften endrer ikke hydrostatikken.</p>
     `,
     summary:`
-      <strong>Structure summary</strong>
-      <div class="readout"><span>Tip uy</span><strong>${(tip.uy*1000).toFixed(3)} mm</strong></div>
-      <div class="readout"><span>Tip rotation</span><strong>${(tip.rz*180/Math.PI).toFixed(4)}°</strong></div>
-      <div class="readout"><span>Root Fy</span><strong>${(root.ry/1000).toFixed(3)} kN</strong></div>
-      <div class="readout"><span>Root Mz</span><strong>${(root.rm/1000).toFixed(3)} kNm</strong></div>
+      <strong>Resultat</strong>
+      <div class="readout"><span>Nedbøyning i enden</span><strong>${(tip.uy*1000).toFixed(3)} mm</strong></div>
+      <div class="readout"><span>Rotasjon i enden</span><strong>${(tip.rz*180/Math.PI).toFixed(4)}°</strong></div>
+      <div class="readout"><span>Kraft Fy i innspenningen</span><strong>${(root.ry/1000).toFixed(3)} kN</strong></div>
+      <div class="readout"><span>Moment Mz i innspenningen</span><strong>${(root.rm/1000).toFixed(3)} kNm</strong></div>
     `,
     viewport:`<div class="structure-stage">
-      <div class="structure-view-actions" role="group" aria-label="Beam model view">
-        <button type="button" class="btn" id="structure-show-3d" aria-pressed="true">3D model</button>
-        <button type="button" class="btn" id="structure-show-2d" aria-pressed="false">2D diagram</button>
-        <button type="button" class="btn" id="structure-view-reset">Reset view</button>
+      <div class="structure-view-actions" role="group" aria-label="Visning av bjelken">
+        <button type="button" class="btn" id="structure-show-3d" aria-pressed="true">3D-modell</button>
+        <button type="button" class="btn" id="structure-show-2d" aria-pressed="false">2D-diagram</button>
+        <button type="button" class="btn" id="structure-view-reset">Tilbakestill visningen</button>
       </div>
-      <div id="structure-3d-stage" class="structure-3d-stage" aria-label="Interactive beam model: drag to orbit, right-drag to move and wheel to zoom">Loading interactive frame…</div>
+      <div id="structure-3d-stage" class="structure-3d-stage" aria-label="3D-visning av bjelken. Dra for å snu, høyredra for å flytte og rull for å zoome.">Laster rammen…</div>
       <div id="structure-2d-stage" class="structure-2d-stage" hidden>${frameSVG(model,result,760,420)}</div>
       <p class="muted structure-view-hint">Left drag: orbit · Right drag or two fingers: pan · Wheel or pinch: zoom. 3D beam thickness and deformation scaling are illustrative; FEM remains 2D.</p>
     </div>`,
     results:`<div class="structure-results"><div class="structure-diagram">${frameSVG(model,result,620,220)}</div>
       <div class="resource-list">
-        <div class="resource-row"><span class="file-icon">N</span><div><strong>End axial force</strong><div class="muted">local node 1</div></div><span>${(er.localEndForces[0]/1000).toFixed(3)} kN</span></div>
-        <div class="resource-row"><span class="file-icon">V</span><div><strong>End shear</strong><div class="muted">local node 1</div></div><span>${(er.localEndForces[1]/1000).toFixed(3)} kN</span></div>
-        <div class="resource-row"><span class="file-icon">M</span><div><strong>End moment</strong><div class="muted">local node 1</div></div><span>${(er.localEndForces[2]/1000).toFixed(3)} kNm</span></div>
+        <div class="resource-row"><span class="file-icon">N</span><div><strong>Aksialkraft i enden</strong><div class="muted">node 1</div></div><span>${(er.localEndForces[0]/1000).toFixed(3)} kN</span></div>
+        <div class="resource-row"><span class="file-icon">V</span><div><strong>Skjærkraft i enden</strong><div class="muted">node 1</div></div><span>${(er.localEndForces[1]/1000).toFixed(3)} kN</span></div>
+        <div class="resource-row"><span class="file-icon">M</span><div><strong>Moment i enden</strong><div class="muted">node 1</div></div><span>${(er.localEndForces[2]/1000).toFixed(3)} kNm</span></div>
       </div></div>`,
     model,result
   };

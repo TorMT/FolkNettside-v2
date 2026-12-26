@@ -1,5 +1,5 @@
-import {decryptVault,safeVaultMime,assertVaultEnvelope} from "../vault-core.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {escapeHTML} from "../utils.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {decryptVault,safeVaultMime,assertVaultEnvelope} from "../vault-core.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {escapeHTML} from "../utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 /** Static host vault: even knowing this URL reveals ciphertext only. */
 export async function render(container,resource){
@@ -12,12 +12,12 @@ export async function render(container,resource){
  assertVaultEnvelope(vault);
  const status=document.createElement("p");status.setAttribute("role","status");
  const section=document.createElement("section");section.className="vault-view";
- section.innerHTML=`<h2>Encrypted resource</h2>
-   <p>The stored file is encrypted before publishing. Unlocking happens only in your browser.
-   A weak password can still be guessed offline; never use this for highly sensitive records.</p>
+ section.innerHTML=`<h2>Kryptert fil</h2>
+   <p>Filen er kryptert før den ble lagt ut, og låses opp bare i din nettleser.
+   Et svakt passord kan likevel gjettes; ikke bruk dette til svært sensitive opplysninger.</p>
    <form class="vault-form">
-     <label>Passphrase <input type="password" required autocomplete="off" minlength="20" maxlength="512"></label>
-     <button class="btn primary" type="submit">Unlock in browser</button>
+     <label>Passfrase <input type="password" required autocomplete="off" minlength="20" maxlength="512"></label>
+     <button class="btn primary" type="submit">Lås opp</button>
    </form><div class="vault-preview"></div>`;
  section.insertBefore(status,section.querySelector(".vault-preview"));
  container.replaceChildren(section);
@@ -28,17 +28,17 @@ export async function render(container,resource){
    event.preventDefault();
    const phrase=secret.value;secret.value=""; // Never keep submitted phrase in the DOM.
    const submit=form.querySelector("button");submit.disabled=true;
-   clear();status.textContent="Deriving decryption key locally…";
+   clear();status.textContent="Lager nøkkelen i nettleseren …";
    try{
      const bytes=await decryptVault(vault,phrase);
      if(disposed)return;
      const mime=safeVaultMime(vault);
      const blob=new Blob([bytes],{type:mime});
      activeURL=URL.createObjectURL(blob);
-     status.textContent="Unlocked locally. Contents are not uploaded.";
+     status.textContent="Låst opp. Innholdet lastes ikke opp noe sted.";
      if(mime.startsWith("image/")){
        const img=document.createElement("img");
-       img.src=activeURL;img.alt="Decrypted local preview";
+       img.src=activeURL;img.alt="Dekryptert forhåndsvisning";
        img.style.cssText="display:block;max-width:100%;max-height:78vh;margin:12px auto";
        preview.append(img);
      }else if(mime.startsWith("text/")||mime==="application/json"){
@@ -47,16 +47,16 @@ export async function render(container,resource){
        preview.append(pre);
      }else if(mime==="application/pdf"){
        const frame=document.createElement("iframe");
-       frame.title="Decrypted PDF";frame.src=activeURL;
+       frame.title="Dekryptert PDF";frame.src=activeURL;
        frame.style.cssText="width:100%;height:70vh;border:0";
        preview.append(frame);
      }
      const dl=document.createElement("a");dl.className="btn";
      dl.href=activeURL;dl.download="unlocked-resource";
-     dl.textContent="Save decrypted file locally";
+     dl.textContent="Lagre den dekrypterte filen";
      preview.append(dl);
    }catch(error){if(!disposed)status.textContent=String(error.message||error)}
    finally{submit.disabled=false}
  });
- return {info:"Encrypted static file · unlock locally",cleanup:()=>{disposed=true;secret.value="";clear()}};
+ return {info:"Kryptert fil",cleanup:()=>{disposed=true;secret.value="";clear()}};
 }

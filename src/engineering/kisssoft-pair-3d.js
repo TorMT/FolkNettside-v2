@@ -1,8 +1,8 @@
-import {getThreeRuntime} from "../model/three-runtime.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {mountStandaloneCADNavigation} from "../model/standalone-cad-navigation.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {externalGearPair} from "./gear-pitch-checks.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {conceptualHelicalToothGeometry} from "./gear-visual-shape.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {gearPairFraming} from "./gear-pair-camera.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {getThreeRuntime} from "../model/three-runtime.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {mountStandaloneCADNavigation} from "../model/standalone-cad-navigation.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {externalGearPair} from "./gear-pitch-checks.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {conceptualHelicalToothGeometry} from "./gear-visual-shape.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {gearPairFraming} from "./gear-pair-camera.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 /** Visual approximation for a non-planetary external pair; not KISSsoft CAD. */
 export async function mountKisssoftPair3D(target,model){
@@ -12,17 +12,17 @@ export async function mountKisssoftPair3D(target,model){
  if(!target.isConnected)return ()=>{};
  const canvas=document.createElement("canvas");
  canvas.dataset.helixBeta=String(Number(model.beta||0));
- canvas.style.cssText="display:block;width:100%;height:400px;border-radius:10px;background:#081820";
+ canvas.style.cssText="display:block;width:100%;height:400px;border-radius:10px;background:#07090c";
  const panel=document.createElement("div");
  panel.className="kisssoft-assembly-controls";
- panel.innerHTML='<button type="button" class="btn" data-gear-play>Pause motion</button>'+
-   '<label>Speed <input data-gear-speed type="range" min=".25" max="2" step=".25" value=".75"></label>'+
-   '<label>Explode pair <input data-pair-explode type="range" min="0" max="100" value="0"></label>'+
-   '<span>'+(pair.internal?'Internal ring/pinion':'External pair')+' · Driver +1× · Driven '+pair.velocityRatio.toFixed(3)+'× · schematic teeth</span>';
+ panel.innerHTML='<button type="button" class="btn" data-gear-play>Stopp</button>'+
+   '<label>Fart <input data-gear-speed type="range" min=".25" max="2" step=".25" value=".75"></label>'+
+   '<label>Ta fra hverandre <input data-pair-explode type="range" min="0" max="100" value="0"></label>'+
+   '<span>'+(pair.internal?'Tannkrans og drev':'Tannhjulspar')+' · Drivende 1× · Drevet '+pair.velocityRatio.toFixed(3)+'×</span>';
  target.replaceChildren(canvas,panel);
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
- const scene=new THREE.Scene();scene.background=new THREE.Color(0x081820);
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x07090c);
  scene.add(new THREE.HemisphereLight(0xd8ecf7,0x243e52,2.1));
  const sunLight=new THREE.DirectionalLight(0xffffff,2.5);
  sunLight.position.set(100,130,240);scene.add(sunLight);
@@ -150,7 +150,7 @@ export async function mountKisssoftPair3D(target,model){
  };
  const stop=()=>{if(frame)cancelAnimationFrame(frame);frame=0;previous=null};
  const start=()=>{if(!disposed&&playing&&!document.hidden&&!frame)frame=requestAnimationFrame(spin)};
- const sync=()=>{play.textContent=playing?"Pause motion":"Play motion";play.setAttribute("aria-pressed",String(playing));if(playing)start();else stop()};
+ const sync=()=>{play.textContent=playing?"Stopp":"Start";play.setAttribute("aria-pressed",String(playing));if(playing)start();else stop()};
  const onClick=()=>{playing=!playing;sync()};
  const visibility=()=>{if(document.hidden)stop();else start()};
  play.addEventListener("click",onClick);

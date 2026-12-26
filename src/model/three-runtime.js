@@ -1,27 +1,12 @@
+// three.js for every viewer except the project scenes, served from this site (src/vendor/three/README.md).
 let promise;
-export function getThreeRuntime(){
-  if(!promise){
-    promise=Promise.all([
-      import("https://esm.sh/three@0.180.0"),
-      import("https://esm.sh/three@0.180.0/examples/jsm/controls/OrbitControls.js")
-    ]).then(([THREE,controls])=>({THREE,OrbitControls:controls.OrbitControls}));
-  }
-  return promise;
+const load=()=>promise??=import("../vendor/three/three-full.min.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a").catch(error=>{promise=undefined;throw error});
+
+export async function getThreeRuntime(){
+  const THREE=await load();
+  return {THREE,OrbitControls:THREE.OrbitControls};
 }
-
-
-let gltfPromise;
-export function getGLTFRuntime(){
-  if(!gltfPromise){
-    gltfPromise=Promise.all([
-      getThreeRuntime(),
-      import("https://esm.sh/three@0.180.0/examples/jsm/loaders/GLTFLoader.js"),
-      import("https://esm.sh/three@0.180.0/examples/jsm/libs/meshopt_decoder.module.js")
-    ]).then(([runtime,loader,meshopt])=>({
-      ...runtime,
-      GLTFLoader:loader.GLTFLoader,
-      MeshoptDecoder:meshopt.MeshoptDecoder
-    }));
-  }
-  return gltfPromise;
+export async function getGLTFRuntime(){
+  const THREE=await load();
+  return {THREE,OrbitControls:THREE.OrbitControls,GLTFLoader:THREE.GLTFLoader,MeshoptDecoder:THREE.MeshoptDecoder};
 }

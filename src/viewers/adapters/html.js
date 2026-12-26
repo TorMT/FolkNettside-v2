@@ -1,5 +1,5 @@
-import {fetchText} from "../utils.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {publicCodePreviewURL} from "../ntnu-public-code.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {fetchText} from "../utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {publicCodePreviewURL} from "../ntnu-public-code.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 export async function render(container,resource){
   const source=await fetchText(publicCodePreviewURL(resource));
@@ -10,5 +10,5 @@ export async function render(container,resource){
   frame.srcdoc=source;
   frame.title=resource.label || resource.name;
   container.replaceChildren(frame);
-  return {info:"Sandboxed HTML preview"};
+  return {info:"HTML i isolert visning"};
 }

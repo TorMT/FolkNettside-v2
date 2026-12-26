@@ -1,81 +1,84 @@
-import {initSettings,getSettings,setSetting} from "./settings.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {clearLocalStudyProgress,settingsPageHTML} from "./settings/settings-page.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {createStudyProgressBackup,importStudyProgressBackup} from "./settings/study-progress-backup.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {writeSpaceMouseSettings,resetSpaceMouseSettings} from "./model/spacemouse-settings.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {mountViewer} from "./viewer.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {courseViewerNeighbors} from "./viewers/course-file-navigation.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {loadContent} from "./content.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {renderResourceTree} from "./components/resource-tree.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {optionalKarakterwebUrl} from "./courses/external-links.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {bindCourseNavigation} from "./courses/course-navigation.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {createResourceNotices} from "./courses/resource-updates.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {initialCourseSemester,semesterTabsHTML,courseCatalogWarningHTML,emptySemesterHTML} from "./courses/course-catalog-availability.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {escapeHTML as escCourse} from "./viewers/utils.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {hydroPanelHTML,hydroPreflightHTML} from "./engineering/hydro-panel.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {hydroPressureResultHTML} from "./engineering/hydro-pressure-panel.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {hydrostaticParticulars} from "./hydro/stability.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {createHydroInclude} from "./hydro/hydro-selection.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {prepareHydroModel} from "./hydro/hydrostatics.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {sectionalAreaCurve,sacCSV} from "./hydro/sac-curve.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {sacCurvePanelHTML} from "./engineering/sac-panel.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {combinePointWeights,pointWeightsFromLines} from "./hydro/point-loads.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {areaLoadsFromLines,combineHullLoading} from "./hydro/hull-loading.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {bindProjectTabs,findProject,renderProjectCard,renderProjectDetail} from "./components/project-card.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {mountProjectScene,renderProjectSceneSection} from "./projects/project-scene.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {bindProjectImageFallback} from "./components/project-image-fallback.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {buildSearchIndex} from "./search/search-index.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {createSearchController} from "./components/search-dialog.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {searchableTools,toolsPageHTML} from "./tools/tools-index.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {loadModelDocument} from "./model/load-model.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {parseModelBuffer} from "./tools/model-inspector-core.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {prepareGenericHydroImport,withHydroSurfaceSelection,selectedHydroSurfaceIds} from "./model/generic-hydro-import.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {UNIT_SCALE_TO_METERS} from "./model/model-document.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {validateHydroModel} from "./model/hull-surface-validator.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {repairedHullSTL} from "./model/mesh-repair.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {mountModelScene} from "./model/model-scene.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {mountWaveControls} from "./model/model-wave-controls.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {analyzeModelDiagnostics} from "./model/mesh-diagnostics.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {componentSemantic,semanticComponents,semanticSummary} from "./model/semantic-assembly.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {integrateHullPressureAsync,analyzeHydroAsync,attitudeHydroAsync,gzCurveAsync,hydroCurveAsync,solveAttitudeEquilibriumAsync,solveHydroDraftAsync,validateHydroAsync} from "./hydro/hydro-client.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {downloadTextFile,gzCurveCSV,hydrostaticRowsCSV} from "./hydro/export.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {loadStructureFixture,structurePanelHTML} from "./engineering/structure-panel.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {mountFrame3D} from "./engineering/frame-3d.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {solveHullGirder} from "./structure/hull-girder.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {parseGirderStations} from "./structure/girder-profiles.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {parseStructuralMembers,deriveLongitudinalSections} from "./structure/girder-section-properties.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {mountSectionSketch} from "./engineering/section-sketch.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {girderResponseCSV,girderLoadsCSV,girderReactionsCSV,girderSectionsCSV} from "./structure/girder-export.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {projectPressureToBeam} from "./structure/hydro-beam-transfer.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {hullGirderPanelHTML} from "./engineering/hull-girder-panel.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {mountLoadSketch} from "./engineering/load-sketch.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {analysisCapability,capabilityLabel} from "./engineering/capabilities.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {downloadEngineeringCase,engineeringCaseReport} from "./engineering/case-report.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {loadResistanceFixture,resistancePanelHTML} from "./engineering/resistance-panel.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {loadPropulsionFixture,propulsionPanelHTML} from "./engineering/propulsion-panel.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {analyzeThrusterSystem,thrustersFromModelDocument} from "./propulsion/thruster-system.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {PRIMARY_NAV,renderTopShell,bindShellNavigation,updateAccountChip} from "./shell/navigation.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {portfolioInfoPageHTML,loadCV} from "./portfolio/profile-pages.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {analyticsConsentChoice,analyticsConfigured,setAnalyticsConsent,registerAnalyticsCourses} from "./platform/analytics.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {mountAnalyticsNotice} from "./platform/analytics-notice.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {bindWorkspaceDrawers} from "./shell/workspace-drawers.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {mountWorkspaceResultsResize} from "./shell/workspace-resizer.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {homePageHTML,modelOfTheDay,mountHome} from "./home/home-page.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {loadUpdates} from "./home/updates.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {projectsPageHTML} from "./projects/projects-page.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {kokFinderHTML,mountKokFinder} from "./courses/kok-finder.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {hubHTML} from "./shell/hub-page.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {projectScene,sceneRotation} from "./projects/scene-config.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {DIVERSE_GROUPS,diversePageHTML} from "./diverse/diverse-page.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {gamesPageHTML} from "./games/games-page.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {configuredMatprisEndpoint} from "./diverse/matpris-api.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {connectGoogleSession,disconnectGoogleSession,getGoogleSessionSnapshot,initGoogleSession,loadGoogleSessionConfig} from "./platform/google-session.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {initializeFolkAccount,getFolkAccountSnapshot,folkSignIn,folkSignOut,getFolkLinkedProviders,consumeFolkAuthCallback} from "./platform/folkside-auth.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {bindFolkAccountPanel} from "./settings/folk-account-panel.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {probeFolkCoreBackend} from "./platform/folkside-cloud.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {createFolkAppearanceBackup} from "./platform/folkside-preferences.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {PROFF_NAV,detectProff,proffAllows,proffCV,proffProjects,renderProffShell,watchProff} from "./shell/proff.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {isStartRoute} from "./shell/start-route.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {lazyRouteKeys} from "./shell/lazy-routes.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {initSettings,getSettings,setSetting} from "./settings.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {clearLocalStudyProgress,settingsPageHTML} from "./settings/settings-page.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {createStudyProgressBackup,importStudyProgressBackup} from "./settings/study-progress-backup.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {writeSpaceMouseSettings,resetSpaceMouseSettings} from "./model/spacemouse-settings.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {mountViewer} from "./viewer.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {courseViewerNeighbors} from "./viewers/course-file-navigation.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {loadContent} from "./content.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {renderResourceTree} from "./components/resource-tree.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {optionalKarakterwebUrl} from "./courses/external-links.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {bindCourseNavigation} from "./courses/course-navigation.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {createResourceNotices} from "./courses/resource-updates.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {initialCourseSemester,semesterTabsHTML,courseCatalogWarningHTML,emptySemesterHTML} from "./courses/course-catalog-availability.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {escapeHTML as escCourse} from "./viewers/utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {hydroPanelHTML,hydroPreflightHTML} from "./engineering/hydro-panel.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {hydroPressureResultHTML} from "./engineering/hydro-pressure-panel.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {hydrostaticParticulars} from "./hydro/stability.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {createHydroInclude} from "./hydro/hydro-selection.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {prepareHydroModel} from "./hydro/hydrostatics.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {sectionalAreaCurve,sacCSV} from "./hydro/sac-curve.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {sacCurvePanelHTML} from "./engineering/sac-panel.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {combinePointWeights,pointWeightsFromLines} from "./hydro/point-loads.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {areaLoadsFromLines,combineHullLoading} from "./hydro/hull-loading.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {bindProjectTabs,findProject,renderProjectCard,renderProjectDetail} from "./components/project-card.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {mountProjectScene,renderProjectSceneSection} from "./projects/project-scene.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {bindProjectImageFallback} from "./components/project-image-fallback.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {buildSearchIndex} from "./search/search-index.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {createSearchController} from "./components/search-dialog.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {searchableTools,toolsPageHTML} from "./tools/tools-index.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {loadModelDocument} from "./model/load-model.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {parseModelBuffer} from "./tools/model-inspector-core.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {prepareGenericHydroImport,withHydroSurfaceSelection,selectedHydroSurfaceIds} from "./model/generic-hydro-import.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {UNIT_SCALE_TO_METERS} from "./model/model-document.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {validateHydroModel} from "./model/hull-surface-validator.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {repairedHullSTL} from "./model/mesh-repair.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {mountModelScene} from "./model/model-scene.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {mountWaveControls} from "./model/model-wave-controls.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {analyzeModelDiagnostics} from "./model/mesh-diagnostics.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {componentSemantic,semanticComponents,semanticSummary} from "./model/semantic-assembly.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {integrateHullPressureAsync,analyzeHydroAsync,attitudeHydroAsync,gzCurveAsync,hydroCurveAsync,solveAttitudeEquilibriumAsync,solveHydroDraftAsync,validateHydroAsync} from "./hydro/hydro-client.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {downloadTextFile,gzCurveCSV,hydrostaticRowsCSV} from "./hydro/export.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {loadStructureFixture,structurePanelHTML} from "./engineering/structure-panel.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {mountFrame3D} from "./engineering/frame-3d.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {solveHullGirder} from "./structure/hull-girder.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {parseGirderStations} from "./structure/girder-profiles.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {parseStructuralMembers,deriveLongitudinalSections} from "./structure/girder-section-properties.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {mountSectionSketch} from "./engineering/section-sketch.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {girderResponseCSV,girderLoadsCSV,girderReactionsCSV,girderSectionsCSV} from "./structure/girder-export.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {projectPressureToBeam} from "./structure/hydro-beam-transfer.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {hullGirderPanelHTML} from "./engineering/hull-girder-panel.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {mountLoadSketch} from "./engineering/load-sketch.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {engineeringStartHTML,engineeringBarHTML as barHTML,partsTableHTML,roleLabel} from "./engineering/workspace-shell.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {norwegianMessage} from "./engineering/messages.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {analysisCapability,capabilityLabel} from "./engineering/capabilities.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {downloadEngineeringCase,engineeringCaseReport} from "./engineering/case-report.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {loadResistanceFixture,resistancePanelHTML} from "./engineering/resistance-panel.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {loadPropulsionFixture,propulsionPanelHTML} from "./engineering/propulsion-panel.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {analyzeThrusterSystem,thrustersFromModelDocument} from "./propulsion/thruster-system.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {PRIMARY_NAV,renderTopShell,bindShellNavigation,updateAccountChip} from "./shell/navigation.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {portfolioInfoPageHTML,loadCV} from "./portfolio/profile-pages.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {analyticsConsentChoice,analyticsConfigured,setAnalyticsConsent,registerAnalyticsCourses} from "./platform/analytics.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {mountAnalyticsNotice} from "./platform/analytics-notice.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {bindWorkspaceDrawers} from "./shell/workspace-drawers.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {mountWorkspaceResultsResize} from "./shell/workspace-resizer.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {homePageHTML,modelOfTheDay,mountHome} from "./home/home-page.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {loadUpdates} from "./home/updates.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {projectsPageHTML} from "./projects/projects-page.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {kokFinderHTML,mountKokFinder} from "./courses/kok-finder.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {hubHTML} from "./shell/hub-page.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {projectScene,sceneRotation} from "./projects/scene-config.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {DIVERSE_GROUPS,diversePageHTML} from "./diverse/diverse-page.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {gamesPageHTML} from "./games/games-page.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {configuredMatprisEndpoint} from "./diverse/matpris-api.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {connectGoogleSession,disconnectGoogleSession,getGoogleSessionSnapshot,initGoogleSession,loadGoogleSessionConfig} from "./platform/google-session.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {initializeFolkAccount,getFolkAccountSnapshot,folkSignIn,folkSignOut,getFolkLinkedProviders,consumeFolkAuthCallback} from "./platform/folkside-auth.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {bindFolkAccountPanel} from "./settings/folk-account-panel.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {accountMessage} from "./settings/messages.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {probeFolkCoreBackend} from "./platform/folkside-cloud.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {createFolkAppearanceBackup} from "./platform/folkside-preferences.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {PROFF_NAV,detectProff,proffAllows,proffCV,proffProjects,renderProffShell,watchProff} from "./shell/proff.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {isStartRoute} from "./shell/start-route.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {lazyRouteKeys} from "./shell/lazy-routes.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 // Route-level code splitting. These page modules (and everything only they import,
 // about 80 files) are loaded the first time their route is opened instead of on every
@@ -92,28 +95,28 @@ let kisssoftPageHTML, mountKisssoft, cadToolHTML, mountCADTool, gerberPageHTML, 
     mountBrewing, medisinPageHTML, mountMedisin, mountCourseAdmin,
     dykkingPageHTML, mountDykkingPage, loadDivePart;
 const lazyRouteLoaders={
-  "kisssoft":async()=>{({kisssoftPageHTML,mountKisssoft}=await import("./engineering/kisssoft-tool.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c"))},
-  "cad":async()=>{({cadToolHTML,mountCADTool}=await import("./engineering/cad-tool.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c"))},
-  "gerber":async()=>{({gerberPageHTML,mountGerberPage}=await import("./engineering/gerber-viewer.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c"))},
-  "vault":async()=>{({staticVaultPageHTML,bindStaticVaultPage}=await import("./tools/static-vault-page.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c"))},
-  "python":async()=>{({render:renderPythonWorkbench}=await import("./viewers/adapters/python.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c"))},
-  "fluid":async()=>{({fluidCalculatorHTML}=await import("./tools/fluid-calculator.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c"))},
-  "model-inspector":async()=>{({modelInspectorHTML,bindModelInspector}=await import("./tools/model-inspector.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c"))},
-  "chem":async()=>{({chemEditorHTML,bindChemEditor}=await import("./tools/chem-editor.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c"))},
-  "coolprop":async()=>{({coolPropToolHTML,bindCoolPropTool}=await import("./tools/coolprop-tool.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c"))},
-  "periodic":async()=>{({loadPeriodicFixture,periodicTableHTML}=await import("./tools/periodic-table.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c"))},
-  "crystal":async()=>{({crystalToolHTML,mountCrystalViewer}=await import("./tools/crystal-viewer.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c"))},
-  "crystal-editor":async()=>{({editFromState,readCrystalEditorState}=await import("./tools/crystal-editor-panel.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c"))},
-  "theme-studio":async()=>{({themeStudioHTML,bindThemeStudio}=await import("./settings/theme-studio.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c"))},
-  "dykking":async()=>{({dykkingPageHTML,mountDykkingPage,loadDivePart}=await import("./dykking/dykking-page.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c"))},
-  "photo-feed":async()=>{({photoFeedPageHTML,mountPhotoFeed}=await import("./diverse/photo-feed-page.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c"))},
-  "dive-map":async()=>{({diveMapHTML,mountDiveMap}=await import("./diverse/dive-map.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c"))},
-  "sandalen":async()=>{({sandalenPageHTML}=await import("./diverse/sandalen-page.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c"))},
-  "study-catalog":async()=>{({studyCatalogPageHTML,mountStudyCatalog}=await import("./diverse/study-catalog-pages.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c"))},
-  "matpris":async()=>{({matprisPageHTML,mountMatpris}=await import("./diverse/matpris-page.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c"))},
-  "brewing":async()=>{({brewingPageHTML,mountBrewing}=await import("./diverse/brewing-page.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c"))},
-  "medisin":async()=>{({medisinPageHTML,mountMedisin}=await import("./diverse/medisin-page.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c"))},
-  "course-admin":async()=>{({mountCourseAdmin}=await import("./courses/admin-page.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c"))}
+  "kisssoft":async()=>{({kisssoftPageHTML,mountKisssoft}=await import("./engineering/kisssoft-tool.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a"))},
+  "cad":async()=>{({cadToolHTML,mountCADTool}=await import("./engineering/cad-tool.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a"))},
+  "gerber":async()=>{({gerberPageHTML,mountGerberPage}=await import("./engineering/gerber-viewer.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a"))},
+  "vault":async()=>{({staticVaultPageHTML,bindStaticVaultPage}=await import("./tools/static-vault-page.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a"))},
+  "python":async()=>{({render:renderPythonWorkbench}=await import("./viewers/adapters/python.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a"))},
+  "fluid":async()=>{({fluidCalculatorHTML}=await import("./tools/fluid-calculator.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a"))},
+  "model-inspector":async()=>{({modelInspectorHTML,bindModelInspector}=await import("./tools/model-inspector.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a"))},
+  "chem":async()=>{({chemEditorHTML,bindChemEditor}=await import("./tools/chem-editor.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a"))},
+  "coolprop":async()=>{({coolPropToolHTML,bindCoolPropTool}=await import("./tools/coolprop-tool.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a"))},
+  "periodic":async()=>{({loadPeriodicFixture,periodicTableHTML}=await import("./tools/periodic-table.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a"))},
+  "crystal":async()=>{({crystalToolHTML,mountCrystalViewer}=await import("./tools/crystal-viewer.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a"))},
+  "crystal-editor":async()=>{({editFromState,readCrystalEditorState}=await import("./tools/crystal-editor-panel.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a"))},
+  "theme-studio":async()=>{({themeStudioHTML,bindThemeStudio}=await import("./settings/theme-studio.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a"))},
+  "dykking":async()=>{({dykkingPageHTML,mountDykkingPage,loadDivePart}=await import("./dykking/dykking-page.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a"))},
+  "photo-feed":async()=>{({photoFeedPageHTML,mountPhotoFeed}=await import("./diverse/photo-feed-page.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a"))},
+  "dive-map":async()=>{({diveMapHTML,mountDiveMap}=await import("./diverse/dive-map.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a"))},
+  "sandalen":async()=>{({sandalenPageHTML}=await import("./diverse/sandalen-page.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a"))},
+  "study-catalog":async()=>{({studyCatalogPageHTML,mountStudyCatalog}=await import("./diverse/study-catalog-pages.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a"))},
+  "matpris":async()=>{({matprisPageHTML,mountMatpris}=await import("./diverse/matpris-page.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a"))},
+  "brewing":async()=>{({brewingPageHTML,mountBrewing}=await import("./diverse/brewing-page.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a"))},
+  "medisin":async()=>{({medisinPageHTML,mountMedisin}=await import("./diverse/medisin-page.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a"))},
+  "course-admin":async()=>{({mountCourseAdmin}=await import("./courses/admin-page.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a"))}
 };
 const lazyRouteLoads=new Map();
 function loadLazyRouteModules(path){
@@ -167,6 +170,7 @@ let engineeringDocumentPromise=null;
 let engineeringCleanup=null;
 let engineeringRenderId=0;
 let selectedComponentId=null;
+let pickedComponentId=null; // the part the visitor chose; nothing is highlighted before that
 let engineeringMode="Model";
 let hydroDraft=Number(model.hydro?.defaultDraft??1.20);
 let hydroTargetTonnes="";
@@ -203,7 +207,7 @@ let propulsionInitialized=false;
 let fluidToolState={fluid:"air",temperature:20,unit:"C"};
 let coolPropState={fluid:"Air",input1:"P",value1:1,input2:"T",value2:25};
 let periodicToolState={search:"",phase:"all",category:"all",material:"all",period:"all",group:"all",crystal:"all",property:"atomic_mass",quick:"",temperature:298,selected:null};
-let crystalToolState={type:"bcc",preset:"",nx:1,ny:1,nz:1,a:1,c:"",showTetra:false,showOcta:false,measure:false,showBonds:false,visibility:"both",editMode:"none",manualAtom:"fe",manualRadius:.14,manualColor:"#9aa6ad",placeX:.5,placeY:.5,placeZ:.5,planeFamily:"none",h:1,k:0,l:0,edits:[]};
+let crystalToolState={type:"bcc",preset:"",nx:1,ny:1,nz:1,a:1,c:"",showTetra:false,showOcta:false,measure:false,showBonds:false,visibility:"both",editMode:"none",manualAtom:"fe",manualRadius:.14,manualColor:"#ff9a5c",placeX:.5,placeY:.5,placeZ:.5,planeFamily:"none",h:1,k:0,l:0,edits:[]};
 let crystalCleanup=null;
 let coolPropCleanup=null;
 let chemEditorCleanup=null;
@@ -230,6 +234,10 @@ function getEngineeringDocument(){
     engineeringDocumentPromise=(model.id===LOCAL_HYDRO_MODEL_ID
       ?Promise.resolve(importedHydroDocument)
       :loadModelDocument(model)).then(documentModel=>{
+      if(model.id==="fixture"){
+        documentModel.name="Eksempellekter";
+        for(const part of documentModel.components)part.name={Vessel:"Lekter",Hull:"Skrog","Main Thruster":"Hovedthruster"}[part.name]||part.name;
+      }
       engineeringDocument=documentModel;
       selectedComponentId=selectedComponentId
         || documentModel.components.find(component=>componentSemantic(component).role==="hull"&&component.geometry)?.id
@@ -242,32 +250,13 @@ function getEngineeringDocument(){
   return engineeringDocumentPromise;
 }
 
-function engineeringModelReadinessLabel(item){
-  const names=["hydro","structure","resistance","propulsion"];
-  const ready=names.filter(name=>analysisCapability(item,name).enabled).length;
-  if(ready===names.length)return "all analyses ready";
-  if(ready===0)return "visual only";
-  return `${ready}/${names.length} analyses ready`;
-}
-
-function engineeringModelSelectHTML(){
-  const capability=engineeringMode==="Model"
-    ?analysisCapability(model,"model")
-    :analysisCapability(model,engineeringMode.toLowerCase());
+function engineeringBarHTML(exportEnabled=null){
   const uploaded=model?.id===LOCAL_HYDRO_MODEL_ID;
-  return `<div class="engineering-model-control">
-    <label class="engineering-model-select"><span>Model</span><select id="engineering-model-select">${engineeringModels.map(item=>`<option value="${item.id}" ${item.id===engineeringModelId?"selected":""}>${item.label||item.name} · ${engineeringModelReadinessLabel(item)}</option>`).join("")}</select></label>
-    <button type="button" class="btn" id="engineering-import-hull">Import STL/3MF</button><button type="button" class="btn" data-go="/engineering/cad">CAD</button><button type="button" class="btn" data-go="/engineering/gerber">Gerber</button><button type="button" class="btn" data-go="/engineering/kisssoft">KISSsoft</button>
-    <input type="file" id="engineering-hull-file" accept=".stl,.3mf" hidden>
-    ${uploaded&&importedHydroOriginal?.format==="STL"
-      ?`<label class="engineering-model-select"><span>STL source units</span><select id="engineering-hull-unit">${Object.keys(UNIT_SCALE_TO_METERS).map(unit=>`<option value="${unit}" ${unit===importedHydroUnit?"selected":""}>${unit}</option>`).join("")}</select></label>`:""}
-    ${uploaded?`<label class="engineering-model-select"><span>Source up axis</span><select id="engineering-hull-axis">
-      <option value="z-up" ${importedHydroAxis==="z-up"?"selected":""}>Z-up (as stored)</option>
-      <option value="y-up" ${importedHydroAxis==="y-up"?"selected":""}>Y-up → Z-up</option>
-      <option value="x-up" ${importedHydroAxis==="x-up"?"selected":""}>X-up → Z-up</option>
-    </select></label>`:""}
-    <span class="engineering-mode-capability ${capability.enabled?"ready":"blocked"}">${capabilityLabel(capability)}</span>
-  </div>`;
+  const axis=(value,label)=>`<option value="${value}" ${importedHydroAxis===value?"selected":""}>${label}</option>`;
+  const extra=uploaded?`${importedHydroOriginal?.format==="STL"
+      ?`<label class="engineering-model-select"><span>Enhet i filen</span><select id="engineering-hull-unit">${Object.keys(UNIT_SCALE_TO_METERS).map(unit=>`<option value="${unit}" ${unit===importedHydroUnit?"selected":""}>${unit}</option>`).join("")}</select></label>`:""}
+    <label class="engineering-model-select"><span>Opp i filen</span><select id="engineering-hull-axis">${axis("z-up","Z")}${axis("y-up","Y")}${axis("x-up","X")}</select></label>`:"";
+  return barHTML({models:engineeringModels,modelId:engineeringModelId,mode:engineeringMode,extra,exportEnabled});
 }
 
 function selectEngineeringModel(id){
@@ -278,7 +267,7 @@ function selectEngineeringModel(id){
   configuredComponents=model.components||[];
   engineeringDocument=null;
   engineeringDocumentPromise=null;
-  selectedComponentId=null;
+  selectedComponentId=null;pickedComponentId=null;
   hydroDraft=Number(model.hydro?.defaultDraft??1.2);
   hydroTargetTonnes="";
   hydroKg="";
@@ -310,12 +299,15 @@ function bindEngineeringModelSelector(){
   app.querySelector("#engineering-model-select")?.addEventListener("change",event=>{
     if(selectEngineeringModel(event.currentTarget.value))engineeringPage();
   });
+  // On a phone the chosen calculation can lie outside the row of tabs.
+  const tabs=app.querySelector(".mode-tabs"),active=tabs?.querySelector(".active");
+  if(active)tabs.scrollLeft=active.offsetLeft-(tabs.clientWidth-active.offsetWidth)/2;
   const fileInput=app.querySelector("#engineering-hull-file");
   app.querySelector("#engineering-import-hull")?.addEventListener("click",()=>fileInput?.click());
   fileInput?.addEventListener("change",async()=>{
     const file=fileInput.files?.[0];if(!file)return;
     try{
-      if(file.size>40_000_000)throw new Error("File exceeds 40 MB safe import limit");
+      if(file.size>40_000_000)throw new Error("Filen er større enn 40 MB");
       const parsed=await parseModelBuffer(await file.arrayBuffer(),file.name);
       parsed.name=safeImportName(file.name);
       const ids=new Map(parsed.components.map((component,index)=>[component.id,"uploaded-component-"+(index+1)]));
@@ -326,7 +318,7 @@ function bindEngineeringModelSelector(){
         component.sourceObjectId=safeImportName(component.sourceObjectId||"");
       }
       if(parsed.components.filter(c=>c.geometry).reduce((sum,c)=>sum+(c.geometry.indices?.length||c.geometry.positions.length/3)/3,0)>350000)
-        throw new Error("Model exceeds 350,000 triangle safety limit");
+        throw new Error("Modellen har mer enn 350 000 trekanter");
       importedHydroOriginal=parsed;
       importedHydroUnit=parsed.format==="STL"?"meter":parsed.unit;
       importedHydroAxis="z-up";
@@ -340,9 +332,9 @@ function bindEngineeringModelSelector(){
         components:importedHydroDocument.components.map(c=>({id:c.id,name:c.name,type:c.type})),
         hydro:{enabled:true,minDraft:0,maxDraft:1,defaultDraft:.5,density:1025},
         analysisCapabilities:{
-          model:{enabled:true,status:"local file"},
-          hydro:{enabled:false,status:"confirm units/axes",
-            reason:"Confirm source units and Z-up orientation, then explicitly select the external displacement surface."},
+          model:{enabled:true,status:"egen fil"},
+          hydro:{enabled:false,status:"velg enhet og akse",
+            reason:"Sjekk enheten og hvilken akse som er opp, og velg flatene som ligger i vannet."},
           structure:{enabled:false,status:"not configured"},
           resistance:{enabled:false,status:"not configured"},
           propulsion:{enabled:false,status:"not configured"}
@@ -355,25 +347,24 @@ function bindEngineeringModelSelector(){
       localConfig.hydro.minDraft=bounds.min[2];localConfig.hydro.maxDraft=bounds.max[2];
       localConfig.hydro.defaultDraft=(bounds.min[2]+bounds.max[2])/2;
       hydroDraft=localConfig.hydro.defaultDraft;
-      engineeringMode="Hydro";
-      engineeringPage();
+      go("/engineering/hydro");
     }catch(error){
-      const button=app.querySelector("#engineering-import-hull");
-      if(button)button.textContent="Import failed: "+String(error?.message||error).slice(0,110);
+      const status=app.querySelector("#engineering-import-status");
+      if(status)status.textContent="Kunne ikke åpne filen: "+norwegianMessage(error).slice(0,160);
     }
   });
   function applyImportedSettings(){
     if(!importedHydroOriginal||model.id!==LOCAL_HYDRO_MODEL_ID)return;
     importedHydroRepairPreview=null;
     importedHydroBeforeRepair=null;
-    importedHydroRepairNotice="Repair reset after source units or axis change.";
+    importedHydroRepairNotice="Reparasjonen er fjernet fordi enhet eller akse ble endret.";
     const selected=selectedHydroSurfaceIds(importedHydroDocument);
     importedHydroDocument=withHydroSurfaceSelection(
       prepareGenericHydroImport(importedHydroOriginal,{
         unit:importedHydroUnit,upAxis:importedHydroAxis
       }),selected);
     model.analysisCapabilities.hydro.enabled=false;
-    model.analysisCapabilities.hydro.status="confirm units/axes";
+    model.analysisCapabilities.hydro.status="velg enhet og akse";
     engineeringDocument=importedHydroDocument;
     engineeringDocumentPromise=Promise.resolve(importedHydroDocument);
     hydroCurveCache={model:null,data:null};
@@ -392,10 +383,6 @@ function bindEngineeringModelSelector(){
     importedHydroAxis=event.currentTarget.value;
     applyImportedSettings();
   });
-}
-
-function engineeringExportButtonHTML(enabled=true){
-  return `<button class="engineering-export-case" id="engineering-export-case" ${enabled?"":"disabled"}>Export case</button>`;
 }
 
 function bindEngineeringCaseExport(report){
@@ -421,30 +408,21 @@ function blockedEngineeringReport(documentModel,mode,capability){
 
 function blockedEngineeringWorkspaceHTML(documentModel,mode,capability){
   const requirements=capability.requirements?.length
-    ?`<div class="engineering-requirements"><strong>Required before analysis</strong><ul>${capability.requirements.map(item=>`<li>${item}</li>`).join("")}</ul></div>`
+    ?`<div class="engineering-requirements"><strong>Dette trengs først</strong><ul>${capability.requirements.map(item=>`<li>${item}</li>`).join("")}</ul></div>`
     :"";
-  return `<main class="workspace">
-    <div class="workspace-bar"><strong>${documentModel.name}</strong>${engineeringModelSelectHTML()}${engineeringExportButtonHTML()}<div class="mode-tabs">
-      ${["Model","Hydro","Structure","Resistance","Propulsion"].map(item=>`<button data-engineering-mode="${item}" class="${mode===item?"active":""}">${item}</button>`).join("")}
-    </div></div>
-    <aside class="tree">
-      <div class="tree-label">Analysis capability</div>
-      <div class="tree-row selected"><span>!</span><span class="tree-row-copy">${mode}<small>${capabilityLabel(capability)}</small></span></div>
-      <div class="tree-label">Model source</div>
-      <div class="tree-row"><span>◇</span><span class="tree-row-copy">${model.name}<small>${model.source?.datasetVersion?"dataset "+model.source.datasetVersion:"configured model"}</small></span></div>
-    </aside>
-    <section class="viewport"><div id="engineering-scene" class="engineering-scene"></div><div class="hud">${mode} · sourced geometry only</div></section>
+  return `<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+    ${engineeringBarHTML(true)}
+    <section class="viewport"><div id="engineering-scene" class="engineering-scene"></div><div class="hud">Modellen</div></section>
     <aside class="inspector">
-      <h3>${mode} unavailable</h3>
+      <h3>${ENGINEERING_VIEWS.find(view=>view.mode===mode)?.label||mode} er ikke klar</h3>
       <div class="readout"><span>Status</span><strong class="status-warn">${capabilityLabel(capability)}</strong></div>
-      <p class="muted hydro-note">${capability.reason||"This analysis is not configured for the selected model."}</p>
+      <p class="muted hydro-note">${capability.reason||"Beregningen er ikke satt opp for denne modellen."}</p>
       ${requirements}
     </aside>
     <section class="results">
-      <div class="results-summary"><strong>No fabricated result</strong><div class="readout"><span>Model</span><strong>${documentModel.name}</strong></div></div>
-      <div class="engineering-empty-analysis"><strong>${mode} is capability-gated</strong><p>${capability.reason||"Required analysis inputs are not available."}</p></div>
+      <div class="results-summary"><strong>Ingen resultat</strong><div class="readout"><span>Model</span><strong>${documentModel.name}</strong></div></div>
+      <div class="engineering-empty-analysis"><strong>Kan ikke regnes ut for denne modellen</strong><p>${capability.reason||"Modellen mangler det som trengs."}</p></div>
     </section>
-    <footer class="statusbar"><span>Units SI</span><span>${capabilityLabel(capability)}</span><span>Mode ${mode}</span><span class="top-spacer"></span><span>Sourced geometry</span></footer>
   </main>`;
 }
 
@@ -454,13 +432,13 @@ function bindBlockedEngineeringWorkspace(documentModel,renderId,mode,capability)
   bindEngineeringCaseExport(blockedEngineeringReport(documentModel,mode,capability));
   app.querySelectorAll("[data-engineering-mode]").forEach(button=>button.onclick=()=>go(engineeringModeRoute(button.dataset.engineeringMode)));
   mountModelScene(app.querySelector("#engineering-scene"),documentModel,{
-    showSidebar:false,selectedComponentId
+    showSidebar:false,selectedComponentId:pickedComponentId
   }).then(handle=>{
     if(renderId!==engineeringRenderId){handle.cleanup();return}
     engineeringCleanup=handle.cleanup;
   }).catch(error=>{
     const target=app.querySelector("#engineering-scene");
-    if(target)target.innerHTML=`<pre class="code-view">3D render error: ${String(error?.message||error)}</pre>`;
+    if(target)target.innerHTML=`<pre class="code-view">3D-visningen virker ikke: ${norwegianMessage(error)}</pre>`;
   });
 }
 
@@ -629,7 +607,7 @@ function matprisPage(){
   const form=app.querySelector("#matpris-search-form");
   if(form)form.querySelector('button[type="submit"]').disabled=true;
   const status=app.querySelector("#matpris-status");
-  if(status)status.textContent="Kontrollerer om en autorisert serverproxy er tilgjengelig…";
+  if(status)status.textContent="Kobler til prissøket …";
   fetch("./data/service-endpoints.json",{cache:"no-store"})
     .then(async response=>response.ok?response.json():null)
     .catch(()=>null)
@@ -655,19 +633,18 @@ function coursesPage(requestedSemester){
   const semesterTabs=semesterTabsHTML(semesters,semester.id,courseSource);
   const courseCards=semester.courses.map(course=>{
     const resourceCount=course.resources?.length||0;
-    const sectionCount=course.sections?.length||0;
     const newCount=courseNotices.count(semester.id,course.code);
+    // The automatic catalogue gives every course the same text and tag; they say nothing.
+    const description=course.description==="Originalfiler på NTNU"?"":course.description;
+    const tags=(course.tags||[]).filter(tag=>tag!=="NTNU").slice(0,3);
     return `<a class="course-card" href="#${courseRoute(semester.id,course.code)}" data-course="${escCourse(course.code)}" aria-label="Åpne ${escCourse(course.title)}">
       <div class="course-card-top">
         <span class="course-code">${escCourse(course.code)}</span>${newCount?`<span class="course-update-pill">${newCount} nye</span>`:""}
-        <span class="course-count">${resourceCount} ressurs${resourceCount===1?"":"er"}</span>
+        <span class="course-count">${resourceCount} fil${resourceCount===1?"":"er"}</span>
       </div>
       <h3>${escCourse(course.title)}</h3>
-      <p>${escCourse(course.description)}</p>
-      <div class="course-card-bottom">
-        <div class="tags">${(course.tags||[]).slice(0,3).map(tag=>`<span class="tag">${escCourse(tag)}</span>`).join("")}</div>
-        <span class="course-sections">${sectionCount} seksjon${sectionCount===1?"":"er"} <span aria-hidden="true">→</span></span>
-      </div>
+      ${description?`<p>${escCourse(description)}</p>`:""}
+      ${tags.length?`<div class="tags">${tags.map(tag=>`<span class="tag">${escCourse(tag)}</span>`).join("")}</div>`:""}
     </a>`;
   }).join("");
 
@@ -681,11 +658,11 @@ function coursesPage(requestedSemester){
     </div>
 
     <section class="study-main courses-main">
-      ${courseNotices.total?'<div class="course-updates-banner" role="status"><strong>'+courseNotices.total+' nye ressurser</strong><span>Filer lagt til siden du sist markerte kursoversikten som oppdatert.</span><button type="button" class="btn" id="course-updates-ack">Merk alle som sett</button></div>':""}
+      ${courseNotices.total?'<div class="course-updates-banner" role="status"><strong>'+courseNotices.total+' nye filer</strong><span>Filer lagt til siden du sist markerte kursoversikten som oppdatert.</span><button type="button" class="btn" id="course-updates-ack">Merk alle som sett</button></div>':""}
       <div class="title-row courses-title-row">
         <div>
           <h2>${escCourse(semester.label)}</h2>
-          <div class="muted">${semester.courses.length} fag · ${semester.courses.reduce((sum,course)=>sum+(course.resources?.length||0),0)} ressurser</div>
+          <div class="muted">${semester.courses.length} fag · ${semester.courses.reduce((sum,course)=>sum+(course.resources?.length||0),0)} filer</div>
         </div>
       </div>
       ${semester.courses.length
@@ -704,15 +681,49 @@ function coursesPage(requestedSemester){
   activeSemester?.scrollIntoView?.({behavior:"instant",block:"nearest",inline:"center"});
 }
 
+/** Narrows the course files by name, type or folder; folders open while searching. */
+function bindCourseFileFilter(root){
+  const input=root.querySelector("#course-filter");
+  if(!input)return;
+  const fold=value=>String(value).toLocaleLowerCase("nb-NO").replace(/[-_]+/g," ");
+  const sections=[...root.querySelectorAll(".resource-section:not(#course-karakterweb)")];
+  const folders=sections.flatMap(section=>[...section.querySelectorAll(".resource-folder")]);
+  const rows=sections.flatMap(section=>[...section.querySelectorAll(".resource-row")].map(row=>{
+    let text=row.textContent+" "+section.querySelector("h2").textContent;
+    for(let node=row.closest(".resource-folder");node;node=node.parentElement.closest(".resource-folder"))
+      text+=" "+node.querySelector("summary strong").textContent;
+    return {row,text:fold(text)};
+  }));
+  const status=root.querySelector(".course-filter-status");
+  let openBefore=null;
+  input.addEventListener("input",()=>{
+    const words=fold(input.value).split(/\s+/).filter(Boolean);
+    if(words.length)openBefore??=folders.map(folder=>folder.open);
+    let hits=0;
+    for(const {row,text} of rows){
+      row.hidden=!words.every(word=>text.includes(word));
+      if(!row.hidden)hits++;
+    }
+    const visible=node=>Boolean(node.querySelector(".resource-row:not([hidden])"));
+    folders.forEach((folder,index)=>{
+      folder.hidden=!visible(folder);
+      if(words.length)folder.open=true;
+      else if(openBefore)folder.open=openBefore[index];
+    });
+    for(const section of sections)section.hidden=!visible(section);
+    if(!words.length)openBefore=null;
+    status.textContent=words.length?(hits?hits+" treff":"Ingen filer passer til søket."):"";
+  });
+}
 function courseAdminPage(){
   document.documentElement.dataset.lens="study";
-  app.innerHTML=top("courses")+'<main class="study course-admin-page"><nav class="crumbs"><a href="#/courses">← Kurs</a></nav><section class="study-main"><h1>Rediger kursinnhold</h1><div id="course-admin-host"></div></section></main>';
+  app.innerHTML=top("courses")+'<main class="section course-admin-page" id="main" tabindex="-1"><p class="crumbs"><a href="#/courses">Studier</a></p><h1>Rediger fag og filer</h1><p class="muted">Endre navnene og beskrivelsene som vises her på nettsiden.</p><div id="course-admin-host"></div></main>';
   bindNav();
   void mountCourseAdmin(app.querySelector("#course-admin-host"),{semesters});
 }
 function coursePage(semesterId,code,focusSectionIndex=null){
   const course=getCourse(semesterId,code);
-  if(!course)return notFoundPage("Course "+code+" was not found in semester "+semesterId);
+  if(!course)return notFoundPage("Fant ikke faget "+code+" i semester "+semesterId+".");
   document.documentElement.dataset.lens="study";
 
   const grouped=course.resources.reduce((groups,resource)=>{
@@ -729,28 +740,30 @@ function coursePage(semesterId,code,focusSectionIndex=null){
     ?originalNTNUCourseURL(semesterId,course.code):null;
   const newResources=courseNotices.newResources(semesterId,course.code);
   const newResourcesHTML=newResources.length?`<aside class="course-updates-banner" role="status">
-    <strong>${newResources.length} nye ressurser i dette faget</strong>
-    <div class="course-updates-list">${newResources.slice(0,15).map(resource=>`<button class="btn" data-resource="${course.resources.indexOf(resource)}" type="button">${escCourse(resource.label||resource.name||"Ressurs")}</button>`).join("")}</div>
+    <strong>${newResources.length} nye filer i dette faget</strong>
+    <div class="course-updates-list">${newResources.slice(0,15).map(resource=>`<button class="btn" data-resource="${course.resources.indexOf(resource)}" type="button">${escCourse(resource.label||resource.name||"Fil")}</button>`).join("")}</div>
     <button class="btn" type="button" id="course-updates-ack">Merk alle nye filer som sett</button>
   </aside>`:"";
 
-  app.innerHTML=top("courses")+`<main class="layout">
-    <aside class="side course-side">
+  const description=course.description==="Originalfiler på NTNU"?"":course.description;
+  app.innerHTML=top("courses")+`<main class="layout course-page" id="main" tabindex="-1">
+    <aside class="side course-side" aria-label="Deler av faget">
       <div class="side-title">${escCourse(course.code)}</div>
       <button class="active" data-course-nav="overview"><span>Oversikt</span><small>${resourceCount} filer</small></button>
       ${sections.map(section=>`<button data-course-nav="section-${section.index}"><span>${escCourse(section.label)}</span><small>${section.items.length}</small></button>`).join("")}
       ${karakterwebHref?'<button data-course-nav="karakterweb"><span>Karakterweb</span><small>ekstern ↗</small></button>':""}
     </aside>
     <section class="content">
-      <nav class="crumbs" aria-label="Brødsmulesti"><a href="#/courses/${Number(semesterId)}">← ${escCourse(getSemester(semesterId).label)}</a> <span aria-hidden="true">/</span> ${escCourse(course.code)}</nav>
       <header class="course-header" id="course-overview">
-        <div class="course-header-meta"><span class="course-code">${escCourse(course.code)}</span><span>${resourceCount} filer · ${sections.length} deler</span></div>
+        <nav class="crumbs" aria-label="Brødsmulesti"><a href="#/courses/${Number(semesterId)}">${escCourse(getSemester(semesterId).label)}</a></nav>
         <h1>${escCourse(course.title)}</h1>
-        <p>${escCourse(course.description)}</p>
-        ${originalCourseURL?`<div class="course-action-links">
-          <a class="btn primary" href="${escCourse(originalCourseURL)}" target="_blank" rel="noopener noreferrer">Åpne original fagside på NTNU ↗</a>
-          <span class="muted">Ressursene vises nedenfor. Noen filer åpnes direkte på NTNU.</span>
-        </div>`:""}
+        <p class="course-header-meta">${course.code===course.title?"":`<span class="course-code">${escCourse(course.code)}</span> · `}${resourceCount} fil${resourceCount===1?"":"er"}${description?` · ${escCourse(description)}`:""}</p>
+        <div class="course-tools">
+          ${resourceCount>5?`<div class="course-filter"><label for="course-filter">Søk i filene</label>
+            <input id="course-filter" type="search" autocomplete="off" placeholder="For eksempel eksamen eller øving 3"></div>`:""}
+          ${originalCourseURL?`<a class="btn" href="${escCourse(originalCourseURL)}" target="_blank" rel="noopener noreferrer">Åpne original fagside på NTNU ↗</a>`:""}
+        </div>
+        <p class="course-filter-status muted" role="status" aria-live="polite"></p>
       </header>
       ${resourceCount===0?`<section class="course-empty-resources"><h2>Ingen offentlige filer registrert</h2>
           <p>Faget finnes i NTNUs kursoversikt, men har foreløpig ingen indekserte filer her.
@@ -786,6 +799,7 @@ function coursePage(semesterId,code,focusSectionIndex=null){
     courseNotices.acknowledge();
     coursePage(semesterId,course.code);
   });
+  bindCourseFileFilter(app);
   app.querySelector("#karakterweb")?.addEventListener("click",()=>{
     window.open(karakterwebHref,"_blank","noopener");
   });
@@ -824,22 +838,20 @@ async function pythonToolPage(){
   document.documentElement.dataset.lens="study";
   pythonToolCleanup?.();pythonToolCleanup=null;
   app.innerHTML=top("courses")+`<main class="tool-page python-tool-page">
-    <div class="crumbs">Tools / Python</div>
-    <header class="tool-header"><div><span class="project-kicker">Developer tools</span>
-      <h1>Python workbench</h1>
-      <p>Run a local scratch script in Pyodide. Code is not uploaded to FolkNettside. Use only code you trust.</p>
-    </div></header>
-    <section id="python-tool-host" aria-label="Python source and output"></section>
+    <p class="crumbs"><a href="#/tools">Verktøy</a></p>
+    <header class="tool-intro"><div><h1>Python</h1>
+      <p>Skriv og kjør Python i nettleseren. Ingenting lastes opp.</p></div></header>
+    <section id="python-tool-host" aria-label="Python-kode og utdata"><p class="muted">Laster …</p></section>
   </main>`;
   bindNav();
   try{
     const result=await renderPythonWorkbench(app.querySelector("#python-tool-host"),{
-      kind:"FILE",name:"scratch.py",label:"Scratch Python",sourceText:"print('Hello from Python')",
+      kind:"FILE",name:"scratch.py",label:"scratch.py",sourceText:"print('Hei fra Python')",
       initialEdit:true
     });
     pythonToolCleanup=result?.cleanup||null;
   }catch(error){
-    app.querySelector("#python-tool-host").textContent="Python viewer: "+String(error?.message||error);
+    app.querySelector("#python-tool-host").textContent="Kunne ikke starte Python-verktøyet: "+String(error?.message||error);
   }
 }
 function fluidToolPage(){
@@ -867,7 +879,7 @@ async function modelInspectorPage(){
     modelInspectorCleanup=handle?.cleanup||null;
   }catch(error){
     const target=app.querySelector("#model-inspector-status");
-    if(target)target.textContent="Inspector error: "+String(error?.message||error);
+    if(target)target.textContent="Kunne ikke starte modellinspektøren: "+String(error?.message||error);
   }
 }
 
@@ -882,7 +894,8 @@ async function chemEditorPage(){
     chemEditorCleanup=handle?.cleanup||null;
   }catch(error){
     const target=app.querySelector("#chem-message");
-    if(target)target.textContent="Editor error: "+String(error?.message||error);
+    console.error(error);
+    if(target)target.textContent="Tegneverktøyet kunne ikke startes.";
   }
 }
 
@@ -903,8 +916,17 @@ async function periodicToolPage(){
   document.documentElement.dataset.lens="study";
   try{
     const elements=await loadPeriodicFixture();
+    // The whole page is redrawn on every change, so keep focus, open filters and table scroll.
+    const focused=document.activeElement;
+    const focusKey=focused?.id?"#"+focused.id:focused?.dataset?.element?`[data-element="${focused.dataset.element}"]`:focused?.dataset?.periodicQuick?`[data-periodic-quick="${focused.dataset.periodicQuick}"]`:"";
+    const scrollLeft=app.querySelector(".periodic-table-wrap")?.scrollLeft||0;
+    const filters=app.querySelector(".periodic-filters");
+    if(filters)periodicToolState.filtersOpen=filters.open;
     app.innerHTML=top("courses")+periodicTableHTML(elements,periodicToolState);
     bindNav();
+    const wrap=app.querySelector(".periodic-table-wrap");
+    if(wrap)wrap.scrollLeft=scrollLeft;
+    if(focusKey)app.querySelector(focusKey)?.focus({preventScroll:true});
 
     const rerender=()=>{
       periodicToolState={
@@ -941,15 +963,20 @@ async function periodicToolPage(){
       periodicToolPage();
     });
     app.querySelector("#periodic-clear-selection")?.addEventListener("click",()=>{
+      const number=periodicToolState.selected;
       periodicToolState={...periodicToolState,selected:null};
-      periodicToolPage();
+      periodicToolPage().then(()=>app.querySelector(`[data-element="${number}"]`)?.focus({preventScroll:true}));
     });
     app.querySelectorAll("[data-element]").forEach(button=>button.onclick=()=>{
       periodicToolState={...periodicToolState,selected:Number(button.dataset.element)};
-      periodicToolPage();
+      periodicToolPage().then(()=>{
+        const detail=app.querySelector(".periodic-detail");
+        detail?.focus({preventScroll:true});
+        detail?.scrollIntoView({block:"nearest"});
+      });
     });
   }catch(error){
-    app.innerHTML=top("courses")+`<main class="tool-page"><div class="course-header"><h1>Periodic table error</h1><p>${String(error?.message||error)}</p></div></main>`;
+    app.innerHTML=top("courses")+`<main class="section tool-page periodic-page" id="main" tabindex="-1"><p class="crumbs"><a href="#/tools">Verktøy</a></p><h1>Periodesystemet</h1><p class="muted">Grunnstoffdataene kunne ikke lastes. Last siden på nytt for å prøve igjen.</p></main>`;
     bindNav();
   }
 }
@@ -958,8 +985,13 @@ async function crystalToolPage(){
   document.documentElement.dataset.lens="study";
   crystalCleanup?.();
   crystalCleanup=null;
+  // Redrawn on every change: keep the opened sections and the focused control.
+  const open=[...app.querySelectorAll(".cx-group")].map(item=>item.open);
+  const focusId=app.querySelector(".crystal-tool-layout")?.contains(document.activeElement)?document.activeElement.id:"";
   app.innerHTML=top("courses")+crystalToolHTML(crystalToolState);
   bindNav();
+  app.querySelectorAll(".cx-group").forEach((item,index)=>{if(open.length)item.open=open[index]});
+  if(focusId)app.querySelector("#"+focusId)?.focus({preventScroll:true});
 
   const readState=()=>{
     const base={
@@ -1009,7 +1041,12 @@ async function crystalToolPage(){
   for(const id of ["#crystal-visibility","#crystal-edit-mode","#crystal-plane-family"]){
     app.querySelector(id)?.addEventListener("change",rerender);
   }
-  for(const id of ["#crystal-manual-atom","#crystal-x","#crystal-y","#crystal-z","#crystal-radius","#crystal-color","#crystal-h","#crystal-k","#crystal-l"]){
+  app.querySelector("#crystal-manual-atom")?.addEventListener("change",()=>{
+    // Empty values make the form show the new atom type's own radius and colour.
+    crystalToolState={...readState(),manualRadius:0,manualColor:""};
+    crystalToolPage();
+  });
+  for(const id of ["#crystal-x","#crystal-y","#crystal-z","#crystal-radius","#crystal-color","#crystal-h","#crystal-k","#crystal-l"]){
     app.querySelector(id)?.addEventListener("change",()=>{crystalToolState=readState()});
   }
   app.querySelector("#crystal-add-edit")?.addEventListener("click",()=>{
@@ -1042,7 +1079,8 @@ async function crystalToolPage(){
     crystalCleanup=handle.cleanup;
   }catch(error){
     const target=app.querySelector("#crystal-stage");
-    if(target)target.textContent="3D render error: "+String(error?.message||error);
+    console.error(error);
+    if(target)target.innerHTML='<p class="cx-error">3D-visningen kunne ikke startes. Nettleseren må støtte WebGL.</p>';
   }
 }
 
@@ -1140,7 +1178,7 @@ function settingsPage(){
       if(folkAuthForm.isConnected){
         const password=folkAuthForm.querySelector('[name="folk-password"]');
         if(password)password.value="";
-        if(feedback)feedback.textContent=String(error?.message||"Sign-in failed.");
+        if(feedback)feedback.textContent=accountMessage(error?.message||"Sign-in failed.");
         buttons.forEach(button=>button.disabled=false);
       }
     }finally{folkLoginPending=false}
@@ -1162,7 +1200,7 @@ function settingsPage(){
     const feedback=app.querySelector("[data-folk-backup-status]");
     if(!feedback)return;
     button.disabled=true;
-    feedback.textContent="Checking private cloud backup…";
+    feedback.textContent="Sjekker kopien i skyen …";
     try{
       const response=await fetch("./data/folkside-auth.json",{cache:"no-store"});
       if(!response.ok)throw Error("FolkNet cloud is not configured");
@@ -1170,25 +1208,25 @@ function settingsPage(){
       const existing=await backup.read();
       if(action==="restore"){
         if(!existing){
-          feedback.textContent="No saved cloud appearance backup was found.";
+          feedback.textContent="Fant ingen lagret kopi av utseendet i skyen.";
           return;
         }
-        if(!window.confirm("Replace this browser's Appearance settings with the cloud backup?"))
-          {feedback.textContent="Restore cancelled.";return}
+        if(!window.confirm("Erstatte utseendet i denne nettleseren med kopien fra skyen?"))
+          {feedback.textContent="Hentingen ble avbrutt.";return}
         for(const [key,value] of Object.entries(existing.settings))setSetting(key,value);
         settingsPage();
         const restored=app.querySelector("[data-folk-backup-status]");
-        if(restored)restored.textContent="Appearance restored from private cloud.";
+        if(restored)restored.textContent="Utseendet er hentet fra skyen.";
         return;
       }
       if(existing&&!window.confirm(
-        "Replace the existing private cloud Appearance backup with this browser's current settings?"))
-        {feedback.textContent="Backup cancelled.";return}
+        "Erstatte kopien i skyen med utseendet i denne nettleseren?"))
+        {feedback.textContent="Lagringen ble avbrutt.";return}
       const result=await backup.save(getSettings(),{
         expectedRevision:existing?.revision??null
       });
-      feedback.textContent="Saved Appearance to private cloud (revision "+result.revision+").";
-    }catch(error){feedback.textContent=String(error?.message||"Cloud backup failed")}
+      feedback.textContent="Utseendet er lagret i skyen (versjon "+result.revision+").";
+    }catch(error){feedback.textContent=accountMessage(error?.message||"Lagringen i skyen mislyktes.")}
     finally{if(button.isConnected)button.disabled=false}
   }
   for(const [selector,action] of [
@@ -1201,13 +1239,13 @@ function settingsPage(){
     const button=event.currentTarget;
     const feedback=app.querySelector("[data-folk-probe-result]");
     button.disabled=true;
-    if(feedback)feedback.textContent="Checking your Supabase account and private backend…";
+    if(feedback)feedback.textContent="Tester kontoen og den private lagringen …";
     try{
       const result=await probeFolkCoreBackend();
-      if(feedback)feedback.textContent="Verified: Supabase backend identity matches this account. Private bucket is configured; actual upload/download is not yet tested. "+
-        (result.autodeskConnected?"Autodesk connected.":"Autodesk authorization is not connected yet.");
+      if(feedback)feedback.textContent="Tjeneren kjenner igjen kontoen, og den private lagringen er satt opp. Opplasting og nedlasting er ikke testet. "+
+        (result.autodeskConnected?"Autodesk er koblet til.":"Autodesk er ikke koblet til.");
     }catch(error){
-      if(feedback)feedback.textContent=String(error?.message||"Backend verification failed");
+      if(feedback)feedback.textContent=accountMessage(error?.message||"Testen mislyktes.");
     }finally{if(button.isConnected)button.disabled=false}
   });
 
@@ -1215,16 +1253,16 @@ function settingsPage(){
     const button=event.currentTarget;
     const feedback=app.querySelector("[data-folk-identities-result]");
     button.disabled=true;
-    if(feedback)feedback.textContent="Checking linked providers in FolkNet…";
+    if(feedback)feedback.textContent="Henter innloggingsmetoder …";
     try{
       const linked=await getFolkLinkedProviders();
       if(feedback)feedback.textContent=!linked.available?
-        "Provider details are not available from this account session.":
+        "Denne innloggingen har ingen opplysninger om metoder.":
         linked.googleLinked?
-        "Google is linked as a FolkNet sign-in method. Google Drive storage is a separate permission.":
-        "No Google sign-in identity is currently linked to this FolkNet account. Google Drive sign-in does not automatically link it.";
+        "Google kan brukes til å logge inn på FolkNet. Tilgang til Google Drive gis for seg.":
+        "Google er ikke koblet til denne FolkNet-kontoen. Innlogging i Google Drive kobler dem ikke sammen.";
     }catch(error){
-      if(feedback)feedback.textContent=String(error?.message||"Could not verify account providers.");
+      if(feedback)feedback.textContent=accountMessage(error?.message||"Kunne ikke hente innloggingsmetodene.");
     }finally{if(button.isConnected)button.disabled=false}
   });
 
@@ -1237,7 +1275,7 @@ function settingsPage(){
       const output=app.querySelector('[data-spacemouse-output="'+key+'"]');
       if(output)output.textContent=String(value);
       const feedback=app.querySelector("[data-spacemouse-feedback]");
-      if(feedback)feedback.textContent="SpaceMouse preferences saved locally. Connected 3D views use these values immediately.";
+      if(feedback)feedback.textContent="Lagret i nettleseren. 3D-visningene bruker de nye verdiene med en gang.";
     };
     input.addEventListener(input.type==="range"?"input":"change",update);
   });
@@ -1255,11 +1293,11 @@ function settingsPage(){
         button.setAttribute("aria-pressed",String(button.dataset.analyticsChoice===choice));
       }
       const state=app.querySelector("[data-analytics-status]");
-      if(state)state.textContent=!analyticsConfigured()?"Not configured":
-        choice==="granted"?"Full GA4 measurement (analytics cookies permitted)":
-        choice==="limited"?"Limited Google measurement (analytics cookies denied)":
-        choice==="denied"?"No statistics (manual page views off)":
-        "No analytics connection until you choose";
+      if(state)state.textContent=!analyticsConfigured()?"Ikke satt opp":
+        choice==="granted"?"Nå: full statistikk med informasjonskapsler":
+        choice==="limited"?"Nå: begrenset statistikk uten informasjonskapsler":
+        choice==="denied"?"Nå: ingen statistikk":
+        "Ingen kontakt med Google før du velger";
     };
     label();
     for(const button of analyticsButtons){
@@ -1274,7 +1312,7 @@ function settingsPage(){
     try{
       const backup=createStudyProgressBackup();
       if(!backup.records.length){
-        if(feedback)feedback.textContent="No local study progress to export.";
+        if(feedback)feedback.textContent="Du har ingen lagret fremdrift å laste ned.";
         return;
       }
       const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
@@ -1284,10 +1322,10 @@ function settingsPage(){
       link.download="folk-v2-study-progress.json";
       link.click();
       setTimeout(()=>URL.revokeObjectURL(href),1000);
-      if(feedback)feedback.textContent="Downloaded "+backup.records.length+
-        " progress records. Keep the unencrypted file private.";
+      if(feedback)feedback.textContent="Lastet ned "+backup.records.length+
+        " oppføringer. Filen er ukryptert, så ta godt vare på den.";
     }catch(error){
-      if(feedback)feedback.textContent="Backup failed: "+String(error?.message||error);
+      if(feedback)feedback.textContent="Kunne ikke lage kopien: "+accountMessage(error?.message||error);
     }
   });
   app.querySelector("#settings-choose-study-import")?.addEventListener("click",()=>{
@@ -1302,13 +1340,13 @@ function settingsPage(){
     try{
       if(file.size>2_500_000)throw Error("Backup exceeds 2.5 MB file limit.");
       const backup=JSON.parse(await file.text());
-      if(!window.confirm("Import this local quiz/video progress backup? Newer dated records will be merged. Other local data will not be removed."))return;
+      if(!window.confirm("Hente inn denne kopien av quiz- og videofremdriften? Nyere oppføringer slås sammen. Andre lokale data fjernes ikke."))return;
       const result=importStudyProgressBackup(backup);
-      if(feedback)feedback.textContent="Restored "+result.imported+
-        " records; preserved "+result.skipped+
-        " local conflicts; "+result.unchanged+" unchanged. Refresh an open quiz/video viewer to see restored progress.";
+      if(feedback)feedback.textContent="Hentet inn "+result.imported+
+        " oppføringer. Beholdt "+result.skipped+
+        " lokale ved konflikt, "+result.unchanged+" var like fra før. Last en åpen quiz eller video på nytt for å se fremdriften.";
     }catch(error){
-      if(feedback)feedback.textContent="Import failed: "+String(error?.message||error);
+      if(feedback)feedback.textContent="Importen mislyktes: "+accountMessage(String(error?.message||error).replace(/^Study progress import failed: /,""));
     }finally{
       input.value="";
       if(input.isConnected)input.disabled=false;
@@ -1319,16 +1357,16 @@ function settingsPage(){
     // Local quiz and video progress cannot be recovered after this operation
     // unless the visitor has exported a backup. Never clear on an accidental tap.
     if(!window.confirm(
-      "Delete all quiz attempts, question selections and video resume progress saved in this browser? This cannot be undone. Export a study progress backup first if you want to keep it."
+      "Slette alle quizforsøk, spørsmålsvalg og videoposisjoner som er lagret i denne nettleseren? Dette kan ikke angres. Last ned en sikkerhetskopi først hvis du vil beholde dem."
     )){
-      if(feedback)feedback.textContent="Clear cancelled. Your study progress was not deleted.";
+      if(feedback)feedback.textContent="Slettingen ble avbrutt. Ingenting er slettet.";
       return;
     }
     const removed=clearLocalStudyProgress();
-    if(feedback)feedback.textContent=removed?`Cleared ${removed} local progress record${removed===1?"":"s"}.`:"No local study progress was stored.";
+    if(feedback)feedback.textContent=removed?`Slettet ${removed} ${removed===1?"oppføring":"oppføringer"}.`:"Det var ingen lagret fremdrift.";
     const button=event.currentTarget; // null inside the timer below
-    button.textContent="Cleared";
-    setTimeout(()=>{if(button.isConnected)button.textContent="Clear progress"},1200);
+    button.textContent="Slettet";
+    setTimeout(()=>{if(button.isConnected)button.textContent="Slett fremdrift"},1200);
   });
 }
 
@@ -1348,12 +1386,22 @@ function engineeringRoleIcon(component){
   return component.geometry?"○":"▾";
 }
 
+function engineeringStartPage(){
+  engineeringRenderId++;engineeringCleanup?.();engineeringCleanup=null;
+  document.documentElement.dataset.lens="workspace";
+  app.innerHTML=top("engineering")+engineeringStartHTML(engineeringModels);
+  bindNav();bindEngineeringModelSelector();
+  app.querySelectorAll("[data-engineering-open]").forEach(button=>button.onclick=()=>{
+    selectEngineeringModel(button.dataset.engineeringOpen);
+    go("/engineering/"+button.dataset.view);
+  });
+}
+
 async function engineeringPage(){
   const renderId=++engineeringRenderId;
   engineeringCleanup?.();
   engineeringCleanup=null;
   document.documentElement.dataset.lens="workspace";
-  const modes=["Model","Hydro","Structure","Resistance","Propulsion"];
 
   if(engineeringMode==="Structure"&&structureMode==="girder"){
     try{
@@ -1362,7 +1410,7 @@ async function engineeringPage(){
       const diagnostics=analyzeModelDiagnostics(documentModel);
       const bounds=diagnostics.bounds;
       if(!(bounds.size[0]>0)||diagnostics.geometryComponents===0)
-        throw new Error("Hull girder preview requires geometry with positive longitudinal X length");
+        throw new Error("Bjelken trenger en modell med lengde langs X");
       const derived={
         ...girderForm,
         pressureDraft:girderForm.pressureDraft??hydroDraft,
@@ -1382,15 +1430,15 @@ async function engineeringPage(){
       if(girderRunRequested){
         try{
           if(!girderForm.axisConfirmed)
-            throw new Error("Confirm the imported model longitudinal axis is world X before running the beam calculation");
+            throw new Error("Bekreft at X går langs skipet før du regner");
           let buoyancyTransfer=null;
           if(derived.loadingMode==="pressure-gravity"){
             const hydroCapability=analysisCapability(model,"hydro");
             if(!hydroCapability.enabled||model.hydro?.enabled===false)
-              throw new Error("Hydrostatic pressure is not enabled for this model. Select independently qualified external hull geometry first.");
+              throw new Error("Hydrostatikken er ikke klar for denne modellen, så vanntrykket kan ikke brukes.");
             const sections=Number(derived.pressureSections);
             if(!Number.isSafeInteger(sections)||sections<2||sections>24)
-              throw new Error("Structure pressure transfer requires 2–24 stations");
+              throw new Error("Velg mellom 2 og 24 snitt");
             const pressure=await integrateHullPressureAsync(documentModel,{
               waterline:Number(derived.pressureDraft),
               densityKgM3:Number(derived.pressureDensity),
@@ -1407,11 +1455,11 @@ async function engineeringPage(){
             referenceE:Number(derived.eGpa)*1e9
           });
           if(sectionModel&&String(derived.stiffnessText).trim())
-            throw new Error("Choose structural cross-section members OR the manual EI table, not both");
+            throw new Error("Bruk enten tegnede tverrsnitt eller tabellen for EI, ikke begge");
           if(derived.sectionMassMode==="derived"&&!sectionModel)
-            throw new Error("Derived structural baseline mass requires entered plate/stiffener members");
+            throw new Error("Stålvekten trenger plater eller stivere");
           if(derived.sectionMassMode==="derived"&&String(derived.massProfileText).trim())
-            throw new Error("Choose derived structural baseline mass OR manual baseline mass stations, not both");
+            throw new Error("Bruk enten stålvekten eller tabellen for skrogmasse, ikke begge");
           const sectionMass=derived.sectionMassMode==="derived"?sectionModel?.massStations:null;
           girder=solveHullGirder({
             buoyancyTransfer,
@@ -1430,49 +1478,41 @@ async function engineeringPage(){
           });
           girderComputeError="";
         }catch(error){
-          girderComputeError=String(error?.message||error);
+          girderComputeError=norwegianMessage(error);
         }
       }
       const panel=hullGirderPanelHTML({caseInput:derived,result:girder,
         error:girderComputeError,modelName:documentModel.name,bounds});
-      app.innerHTML=top("engineering")+`<main class="workspace">
-        <div class="workspace-bar"><strong>${documentModel.name}</strong>
-          ${engineeringModelSelectHTML()}${engineeringExportButtonHTML(Boolean(girder))}
-          <div class="mode-tabs">${modes.map(mode=>
-            `<button data-engineering-mode="${mode}" class="${engineeringMode===mode?"active":""}">${mode}</button>`
-          ).join("")}</div>
-        </div>
-        <aside class="tree">
-          <div class="tree-label">Global structure model</div>
-          <div class="tree-row selected"><span>⌗</span>Euler–Bernoulli beam approximation</div>
-          <div class="tree-label">Geometry</div>
-          <div class="tree-row">World X: ${bounds.min[0].toFixed(2)}–${bounds.max[0].toFixed(2)} m</div>
-          <div class="tree-row">World Z: ${bounds.min[2].toFixed(2)}–${bounds.max[2].toFixed(2)} m</div>
-          <div class="tree-label">Support idealisation</div>
-          <div class="tree-row">${girder?.buoyancyTransfer?(girder.supportModel==="floating-equilibrium"?"Numerical pin/roller, zero reaction required":"Explicit pin/roller fixture with reactions"):"Pinned/roller fixture · gravity only"}</div>
-          <div class="tree-label">Approval</div>
-          <div class="tree-row"><strong>Uncertified structural preview</strong></div>
-        </aside>
-        <section class="viewport"><div id="engineering-scene"></div>
-          <div class="hud">Global beam stress colors · not shell FEM</div>
+      app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+        ${engineeringBarHTML(Boolean(girder))}
+        <section class="viewport"><div id="engineering-scene" class="engineering-scene"></div>
+          <div class="hud">Bøyespenning i skroget</div>
           ${girder?`<div class="hull-fem-3d-legend" id="girder-3d-legend">
-            <strong>Signed longitudinal bending</strong>
+            <strong>Bøyespenning langs skipet</strong>
             <div class="hull-fem-gradient"></div>
-            <span>Blue −${(girder.maxStressPa/1e6).toFixed(2)} MPa ·
-              red +${(girder.maxStressPa/1e6).toFixed(2)} MPa</span>
+            <span>Blå −${(girder.maxStressPa/1e6).toFixed(2)} MPa ·
+              rød +${(girder.maxStressPa/1e6).toFixed(2)} MPa</span>
           </div>`:""}
         </section>
         <aside class="inspector">
           <label class="engineering-girder-axis"><input id="girder-axis-confirm"
             type="checkbox" ${girderForm.axisConfirmed?"checked":""}>
-            World X is the ship's longitudinal direction, and mass coordinates are in metres.</label>
+            X går langs skipet, og målene er i meter.</label>
           ${panel.inspector}
-        </aside>
+        
+          <details class="about-case"><summary>Om modellen</summary>
+          <div class="tree-label">Metode</div>
+          <div class="tree-row selected"><span>⌗</span>Euler–Bernoulli-bjelke</div>
+          <div class="tree-label">Mål</div>
+          <div class="tree-row">X: ${bounds.min[0].toFixed(2)}–${bounds.max[0].toFixed(2)} m</div>
+          <div class="tree-row">Z: ${bounds.min[2].toFixed(2)}–${bounds.max[2].toFixed(2)} m</div>
+          <div class="tree-label">Opplagring</div>
+          <div class="tree-row">${girder?.buoyancyTransfer?(girder.supportModel==="floating-equilibrium"?"Flytende, uten krefter i opplagrene":"Fast og glidende opplager"):"To opplagere, bare tyngde"}</div>
+          <div class="tree-label">Bruk</div>
+          <div class="tree-row"><strong>Til læring og overslag, ikke godkjent for dimensjonering</strong></div>
+        </details></aside>
         <section class="results"><div class="results-summary">${panel.summary}</div>
           ${panel.results}</section>
-        <footer class="statusbar"><span>Global beam FEM · linear static</span>
-          <span>Manual E, I and support assumptions</span>
-          <span>${girder?.buoyancyTransfer?(girder.supportModel==="floating-equilibrium"?"Force-balanced floating beam reference":"Hydro pressure + mass · fixture supports"):"No hydro pressure; gravity-only fixture"}</span></footer>
       </main>`;
       bindNav();bindEngineeringModelSelector();
       mountWorkspaceResultsResize(app.querySelector(".workspace"));
@@ -1557,8 +1597,8 @@ async function engineeringPage(){
             });
             const note=app.querySelector("#girder-3d-legend span");
             if(note)note.textContent=
-              "−"+(legend.maxMPa).toFixed(2)+" MPa to +"+(legend.maxMPa).toFixed(2)+" MPa"+
-              " · global beam projection";
+              "−"+(legend.maxMPa).toFixed(2)+" MPa til +"+(legend.maxMPa).toFixed(2)+" MPa"+
+              "";
           }
           app.querySelector("#girder-color-mode")?.addEventListener("change",event=>{
             const visible=event.target.value==="stress"&&Boolean(girder);
@@ -1571,13 +1611,13 @@ async function engineeringPage(){
           engineeringCleanup=()=>handle.cleanup();
         }).catch(error=>{
           const viewport=app.querySelector("#engineering-scene");
-          if(viewport)viewport.textContent="3D rendering unavailable: "+String(error?.message||error);
+          if(viewport)viewport.textContent="3D-visningen virker ikke: "+norwegianMessage(error);
         });
     }catch(error){
       if(renderId!==engineeringRenderId)return;
       app.innerHTML=top("engineering")+`<main class="study">
-        <section class="study-main"><h1>Global hull-girder preview unavailable</h1>
-          <p>${String(error?.message||error).replace(/[&<>]/g,"")}</p></section>
+        <section class="study-main"><h1>Bjelken kan ikke vises</h1>
+          <p>${norwegianMessage(error).replace(/[&<>]/g,"")}</p></section>
         </main>`;
       bindNav();
     }
@@ -1599,22 +1639,17 @@ async function engineeringPage(){
       if(renderId!==engineeringRenderId)return;
       const structure=structurePanelHTML(fixture,{loadFy:structureLoadKn*1000,loadPosition:structureLoadPosition});
       const caseModel=structure.model;
-      app.innerHTML=top("engineering")+`<main class="workspace">
-        <div class="workspace-bar"><strong>${caseModel.name}</strong>${engineeringModelSelectHTML()}${engineeringExportButtonHTML()}<div class="mode-tabs">
-          ${modes.map(mode=>`<button data-engineering-mode="${mode}" class="${engineeringMode===mode?"active":""}">${mode}</button>`).join("")}
-        </div></div>
-        <aside class="tree">
-          <div class="tree-label">Frame nodes</div>
+      app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+        ${engineeringBarHTML(true)}
+        <section class="viewport">${structure.viewport}<div class="hud">2D-ramme</div></section>
+        <aside class="inspector">${structure.inspector}
+          <details class="about-case"><summary>Om modellen</summary>
+          <div class="tree-label">Noder</div>
           ${caseModel.nodes.map(node=>`<div class="tree-row"><span>○</span>${node.id} <span class="muted">(${node.x}, ${node.y})</span></div>`).join("")}
-          <div class="tree-label">Elements</div>
+          <div class="tree-label">Elementer</div>
           ${caseModel.elements.map(element=>`<div class="tree-row"><span>─</span>${element.id} <span class="muted">${element.n1}→${element.n2}</span></div>`).join("")}
-          <div class="tree-label">Capability</div>
-          <div class="tree-row selected"><span>✓</span><span class="tree-row-copy">Structure<small>${capabilityLabel(capability)}</small></span></div>
-        </aside>
-        <section class="viewport">${structure.viewport}<div class="hud">2D frame FEM · Euler–Bernoulli</div></section>
-        <aside class="inspector">${structure.inspector}</aside>
+        </details></aside>
         <section class="results"><div class="results-summary">${structure.summary}</div>${structure.results}</section>
-        <footer class="statusbar"><span>Units SI</span><span>2D frame</span><span>${capabilityLabel(capability)}</span><span class="top-spacer"></span><span>Linear static</span></footer>
       </main>`;
       bindNav();
       bindEngineeringModelSelector();
@@ -1640,7 +1675,7 @@ async function engineeringPage(){
           engineeringCleanup=()=>frameView?.cleanup?.();
         }catch(error){
           if(renderId!==engineeringRenderId)return;
-          frameStage.textContent="3D beam unavailable: "+String(error.message||error)+". Use the 2D diagram.";
+          frameStage.textContent="3D-visningen virker ikke: "+String(error.message||error)+". Use the 2D diagram.";
           onView(false);
         }
       }
@@ -1655,7 +1690,7 @@ async function engineeringPage(){
         assumptions:["2D frame idealisation","linear elastic response","small displacements"]
       }));
       app.querySelector(".inspector")?.insertAdjacentHTML("afterbegin",
-        '<button type="button" class="btn" id="structure-show-girder">Use hull-girder FEM</button>');
+        '<button type="button" class="btn" id="structure-show-girder">Regn på hele skroget</button>');
       app.querySelector("#structure-show-girder")?.addEventListener("click",()=>{
         structureMode="girder";girderRunRequested=false;engineeringPage();
       });
@@ -1669,7 +1704,7 @@ async function engineeringPage(){
       }
     }catch(error){
       if(renderId!==engineeringRenderId)return;
-      app.innerHTML=top("engineering")+`<main class="study"><section class="study-main"><div class="course-header"><h1>Structure error</h1><p>${String(error?.message||error)}</p></div></section></main>`;
+      app.innerHTML=top("engineering")+`<main class="study"><section class="study-main"><div class="course-header"><h1>Noe gikk galt i styrkeberegningen</h1><p>${norwegianMessage(error)}</p></div></section></main>`;
       bindNav();
     }
     return;
@@ -1689,23 +1724,18 @@ async function engineeringPage(){
       const fixture=await loadResistanceFixture();
       if(renderId!==engineeringRenderId)return;
       const resistance=resistancePanelHTML(fixture,{speedKnots:resistanceSpeedKn});
-      app.innerHTML=top("engineering")+`<main class="workspace">
-        <div class="workspace-bar"><strong>${fixture.name}</strong>${engineeringModelSelectHTML()}${engineeringExportButtonHTML()}<div class="mode-tabs">
-          ${modes.map(mode=>`<button data-engineering-mode="${mode}" class="${engineeringMode===mode?"active":""}">${mode}</button>`).join("")}
-        </div></div>
-        <aside class="tree">
-          <div class="tree-label">Method</div>
-          <div class="tree-row selected"><span>≈</span>ITTC-1957 friction line</div>
-          <div class="tree-label">Inputs</div>
-          <div class="tree-row"><span>L</span>Length <span class="muted">${fixture.length} m</span></div>
-          <div class="tree-row"><span>S</span>Wetted surface <span class="muted">${fixture.wettedSurface} m²</span></div>
-          <div class="tree-label">Capability</div>
-          <div class="tree-row selected"><span>✓</span><span class="tree-row-copy">Resistance<small>${capabilityLabel(capability)}</small></span></div>
-        </aside>
-        <section class="viewport">${resistance.viewport}<div class="hud">Resistance · friction baseline</div></section>
-        <aside class="inspector">${resistance.inspector}</aside>
+      app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+        ${engineeringBarHTML(true)}
+        <section class="viewport">${resistance.viewport}<div class="hud">Friksjonsmotstand</div></section>
+        <aside class="inspector">${resistance.inspector}
+          <details class="about-case"><summary>Om modellen</summary>
+          <div class="tree-label">Metode</div>
+          <div class="tree-row selected"><span>≈</span>Friksjonslinjen ITTC-1957</div>
+          <div class="tree-label">Tall inn</div>
+          <div class="tree-row"><span>L</span>Lengde <span class="muted">${fixture.length} m</span></div>
+          <div class="tree-row"><span>S</span>Våt flate <span class="muted">${fixture.wettedSurface} m²</span></div>
+        </details></aside>
         <section class="results"><div class="results-summary">${resistance.summary}</div>${resistance.results}</section>
-        <footer class="statusbar"><span>Units SI</span><span>ITTC-1957</span><span>${capabilityLabel(capability)}</span><span class="top-spacer"></span><span>Not total resistance</span></footer>
       </main>`;
       bindNav();
       bindEngineeringModelSelector();
@@ -1713,7 +1743,7 @@ async function engineeringPage(){
         modelConfig:model,
         mode:"Resistance",
         capability,
-        method:{name:"ITTC-1957 friction line",scope:"frictional resistance only"},
+        method:{name:"Friksjonslinjen ITTC-1957",scope:"frictional resistance only"},
         inputs:{
           speedKnots:resistance.speedKnots,
           length:fixture.length,
@@ -1731,7 +1761,7 @@ async function engineeringPage(){
       });
     }catch(error){
       if(renderId!==engineeringRenderId)return;
-      app.innerHTML=top("engineering")+`<main class="study"><section class="study-main"><div class="course-header"><h1>Resistance error</h1><p>${String(error?.message||error)}</p></div></section></main>`;
+      app.innerHTML=top("engineering")+`<main class="study"><section class="study-main"><div class="course-header"><h1>Noe gikk galt i motstandsberegningen</h1><p>${norwegianMessage(error)}</p></div></section></main>`;
       bindNav();
     }
     return;
@@ -1759,29 +1789,25 @@ async function engineeringPage(){
 
       if(!capability.enabled||sourceThruster&&!hasForceModel){
         const ratedPower=Number(sourceCase.ratedPowerKw);
-        app.innerHTML=top("engineering")+`<main class="workspace">
-          <div class="workspace-bar"><strong>${documentModel.name}</strong>${engineeringModelSelectHTML()}${engineeringExportButtonHTML()}<div class="mode-tabs">
-            ${modes.map(mode=>`<button data-engineering-mode="${mode}" class="${engineeringMode===mode?"active":""}">${mode}</button>`).join("")}
-          </div></div>
-          <aside class="tree">
-            <div class="tree-label">Sourced thruster components</div>
-            ${thrusters.map(component=>{const semantic=componentSemantic(component);return `<div class="tree-row ${component.id===sourceThruster.id?"selected":""}" data-propulsion-component="${component.id}"><span>◎</span><span class="tree-row-copy">${component.name}<small>${semantic.subtype||semantic.role}</small></span></div>`}).join("")}
-          </aside>
-          <section class="viewport"><div id="engineering-scene" class="engineering-scene"></div><div class="hud">Propulsion · sourced geometry</div></section>
+        app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+          ${engineeringBarHTML(true)}
+          <section class="viewport"><div id="engineering-scene" class="engineering-scene"></div><div class="hud">Propulsjon</div></section>
           <aside class="inspector">
-            <h3>${sourceThruster?.name||"Propulsion capability"}</h3>
+            <h3>${sourceThruster?.name||"Propulsjon"}</h3>
             <div class="readout"><span>Type</span><strong>${sourceSemantic?.subtype||"thruster"}</strong></div>
-            <div class="readout"><span>Rated power</span><strong>${Number.isFinite(ratedPower)?ratedPower+" kW":"—"}</strong></div>
-            <div class="readout"><span>Source node</span><strong>${sourceThruster.sourceObjectId||"—"}</strong></div>
-            <div class="readout"><span>Capability</span><strong class="status-warn">${capabilityLabel(capability)}</strong></div>
-            <div class="readout"><span>Force model</span><strong class="status-warn">${hasForceModel?"Configured":"Not configured"}</strong></div>
-            <p class="muted hydro-note">${capability.reason||"Geometry and component identity are sourced. Thrust, actuator diameter and local thrust axis are intentionally not inferred from rated power or appearance."}</p>
-            ${capability.requirements?.length?`<div class="engineering-requirements"><strong>Required before analysis</strong><ul>${capability.requirements.map(item=>`<li>${item}</li>`).join("")}</ul></div>`:""}
-          </aside>
-          <section class="results"><div class="results-summary"><strong>Propulsion analysis blocked</strong><div class="readout"><span>Reason</span><strong>Missing force model</strong></div></div>
-            <div class="engineering-empty-analysis"><strong>No fabricated thrust result</strong><p>Add sourced or explicitly assumed thrust/diameter/axis metadata before actuator-disk and rigid-body force/moment analysis is enabled.</p></div>
+            <div class="readout"><span>Merkeeffekt</span><strong>${Number.isFinite(ratedPower)?ratedPower+" kW":"—"}</strong></div>
+            <div class="readout"><span>Node i modellen</span><strong>${sourceThruster.sourceObjectId||"—"}</strong></div>
+            <div class="readout"><span>Skyvekraft</span><strong class="status-warn">${hasForceModel?"Configured":"Mangler"}</strong></div>
+            <p class="muted hydro-note">${capability.reason||"Modellen viser hvor thrusteren står, men ikke hvor stor skyvekraften er."}</p>
+            ${capability.requirements?.length?`<div class="engineering-requirements"><strong>Dette trengs først</strong><ul>${capability.requirements.map(item=>`<li>${item}</li>`).join("")}</ul></div>`:""}
+          
+          <details class="about-case" open><summary>Om modellen</summary>
+            <div class="tree-label">Thrustere</div>
+            ${thrusters.map(component=>{const semantic=componentSemantic(component);return `<div class="tree-row ${component.id===sourceThruster.id?"selected":""}" data-propulsion-component="${component.id}"><span>◎</span><span class="tree-row-copy">${component.name}<small>${semantic.subtype||semantic.role}</small></span></div>`}).join("")}
+          </details></aside>
+          <section class="results"><div class="results-summary"><strong>Kan ikke regnes ut ennå</strong><div class="readout"><span>Årsak</span><strong>Skyvekraften mangler</strong></div></div>
+            <div class="engineering-empty-analysis"><strong>Ingen skyvekraft å vise</strong><p>Modellen må ha skyvekraft, diameter og retning for hver thruster før dette kan regnes.</p></div>
           </section>
-          <footer class="statusbar"><span>Units SI</span><span>${capabilityLabel(capability)}</span><span>No thrust assumption</span><span class="top-spacer"></span><span>ModelDocument</span></footer>
         </main>`;
 
         bindNav();
@@ -1797,7 +1823,7 @@ async function engineeringPage(){
             ratedPowerKw:Number.isFinite(ratedPower)?ratedPower:null
           },
           results:{status:"blocked",forceModelConfigured:hasForceModel},
-          warnings:[capability.reason||"Thruster force model is not configured."]
+          warnings:[capability.reason||"Thrusteren mangler skyvekraft."]
         }));
         app.querySelectorAll("[data-engineering-mode]").forEach(button=>button.onclick=()=>go(engineeringModeRoute(button.dataset.engineeringMode)));
         app.querySelectorAll("[data-propulsion-component]").forEach(row=>row.onclick=()=>{
@@ -1819,7 +1845,7 @@ async function engineeringPage(){
           engineeringCleanup=handle.cleanup;
         }).catch(error=>{
           const target=app.querySelector("#engineering-scene");
-          if(target)target.innerHTML=`<pre class="code-view">3D render error: ${String(error?.message||error)}</pre>`;
+          if(target)target.innerHTML=`<pre class="code-view">3D-visningen virker ikke: ${norwegianMessage(error)}</pre>`;
         });
         return;
       }
@@ -1858,25 +1884,22 @@ async function engineeringPage(){
         }
       );
 
-      app.innerHTML=top("engineering")+`<main class="workspace">
-        <div class="workspace-bar"><strong>${sourceThruster?.name||fixture.name}</strong>${engineeringModelSelectHTML()}${engineeringExportButtonHTML()}<div class="mode-tabs">
-          ${modes.map(mode=>`<button data-engineering-mode="${mode}" class="${engineeringMode===mode?"active":""}">${mode}</button>`).join("")}
-        </div></div>
-        <aside class="tree">
-          <div class="tree-label">Thruster components</div>
-          ${thrusters.length?thrusters.map(component=>{const semantic=componentSemantic(component);return `<div class="tree-row ${component.id===sourceThruster?.id?"selected":""}" data-propulsion-component="${component.id}"><span>◎</span><span class="tree-row-copy">${component.name}<small>${semantic.subtype||semantic.role}</small></span></div>`}).join(""):'<div class="tree-row"><span>○</span>No tagged thruster</div>'}
-          <div class="tree-label">Method</div>
-          <div class="tree-row selected"><span>≈</span>Ideal actuator disk</div>
-          <div class="tree-row"><span>Σ</span>Rigid-body force/moment <span class="muted">${system?.thrusters.length||0} thruster(s)</span></div>
-          <div class="tree-label">Source metadata</div>
-          <div class="tree-row"><span>D</span>Diameter <span class="muted">${sourceCase.diameter??"fixture"} m</span></div>
-          <div class="tree-row"><span>→</span>Axis <span class="muted">${Array.isArray(sourceCase.axis)?sourceCase.axis.join(", "):"not set"}</span></div>
-          <div class="tree-row"><span>↝</span>OpenFOAM body force <span class="muted">later</span></div>
-        </aside>
-        <section class="viewport">${propulsion.viewport}<div class="hud">Propulsion · ${sourceThruster?.name||"fixture"}</div></section>
-        <aside class="inspector">${propulsion.inspector}</aside>
+      app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+        ${engineeringBarHTML(true)}
+        <section class="viewport">${propulsion.viewport}<div class="hud">${sourceThruster?.name||"Propulsjon"}</div></section>
+        <aside class="inspector">${propulsion.inspector}
+          <details class="about-case" open><summary>Om modellen</summary>
+          <div class="tree-label">Thrustere</div>
+          ${thrusters.length?thrusters.map(component=>{const semantic=componentSemantic(component);return `<div class="tree-row ${component.id===sourceThruster?.id?"selected":""}" data-propulsion-component="${component.id}"><span>◎</span><span class="tree-row-copy">${component.name}<small>${semantic.subtype||semantic.role}</small></span></div>`}).join(""):'<div class="tree-row"><span>○</span>Ingen thruster i modellen</div>'}
+          <div class="tree-label">Metode</div>
+          <div class="tree-row selected"><span>≈</span>Ideell propellskive</div>
+          <div class="tree-row"><span>Σ</span>Kraft og moment på skroget <span class="muted">${system?.thrusters.length||0} thruster(e)</span></div>
+          <div class="tree-label">Fra modellen</div>
+          <div class="tree-row"><span>D</span>Diameter <span class="muted">${sourceCase.diameter??"–"} m</span></div>
+          <div class="tree-row"><span>→</span>Retning <span class="muted">${Array.isArray(sourceCase.axis)?sourceCase.axis.join(", "):"ikke satt"}</span></div>
+          
+        </details></aside>
         <section class="results"><div class="results-summary">${propulsion.summary}</div>${propulsion.results}</section>
-        <footer class="statusbar"><span>Units SI</span><span>Momentum theory</span><span>Source ${sourceThruster?"ModelDocument":"fixture"}</span><span class="top-spacer"></span><span>Ideal estimate</span></footer>
       </main>`;
 
       bindNav();
@@ -1921,7 +1944,7 @@ async function engineeringPage(){
       app.querySelector("#propulsion-diameter")?.addEventListener("change",rerun);
     }catch(error){
       if(renderId!==engineeringRenderId)return;
-      app.innerHTML=top("engineering")+`<main class="study"><section class="study-main"><div class="course-header"><h1>Propulsion error</h1><p>${String(error?.message||error)}</p></div></section></main>`;
+      app.innerHTML=top("engineering")+`<main class="study"><section class="study-main"><div class="course-header"><h1>Noe gikk galt i propulsjonsberegningen</h1><p>${norwegianMessage(error)}</p></div></section></main>`;
       bindNav();
     }
     return;
@@ -1929,17 +1952,11 @@ async function engineeringPage(){
 
   if(!engineeringDocument){
     const fallback=configuredComponents||[];
-    app.innerHTML=top("engineering")+`<main class="workspace">
-      <div class="workspace-bar"><strong>${model.name}</strong>${engineeringModelSelectHTML()}<div class="mode-tabs">
-        ${modes.map(mode=>`<button data-engineering-mode="${mode}" class="${engineeringMode===mode?"active":""}">${mode}</button>`).join("")}
-      </div></div>
-      <aside class="tree"><div class="tree-label">Components</div>
-        ${fallback.map(c=>`<div class="tree-row" style="padding-left:${8+depthFor(c,fallback)*16}px">${c.type==="assembly"?"▾":"○"} ${c.name}</div>`).join("")}
-      </aside>
-      <section class="viewport"><div class="engineering-loading"><strong>Loading ${model.format}</strong><span>${model.sourcePath}</span></div></section>
-      <aside class="inspector"><h3>Model</h3><p class="muted">Parsing component hierarchy and geometry…</p></aside>
-      <section class="results"><div class="results-summary"><strong>Preparing workspace</strong></div><div class="chart"></div></section>
-      <footer class="statusbar"><span>Units SI</span><span class="top-spacer"></span><span>Loading model…</span></footer>
+    app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+      ${engineeringBarHTML(null)}
+      <section class="viewport"><div class="engineering-loading"><strong>Henter modellen</strong><span>${model.sourcePath}</span></div></section>
+      <aside class="inspector"><h3>Model</h3><p class="muted">Leser delene i modellen…</p></aside>
+      <section class="results"><div class="results-summary"><strong>Henter modellen</strong></div><div class="chart"></div></section>
     </main>`;
     bindNav();
     bindEngineeringModelSelector();
@@ -1949,7 +1966,7 @@ async function engineeringPage(){
       .catch(error=>{
         if(renderId!==engineeringRenderId)return;
         const viewport=app.querySelector(".viewport");
-        if(viewport)viewport.innerHTML=`<pre class="code-view">Model load error: ${String(error?.message||error)}</pre>`;
+        if(viewport)viewport.innerHTML=`<pre class="code-view">Modellen kunne ikke hentes: ${norwegianMessage(error)}</pre>`;
       });
     return;
   }
@@ -1969,9 +1986,9 @@ async function engineeringPage(){
     const config=model.hydro||{};
     const capability=analysisCapability(model,"hydro");
     if(!capability.enabled||config.enabled===false){
-      const reason=capability.reason||config.reason||"Hydro analysis is not enabled for this model.";
+      const reason=capability.reason||config.reason||"Hydrostatikk er ikke satt opp for denne modellen.";
       const requirements=capability.requirements?.length
-        ?`<div class="engineering-requirements"><strong>Required before analysis</strong><ul>${capability.requirements.map(item=>`<li>${item}</li>`).join("")}</ul></div>`
+        ?`<div class="engineering-requirements"><strong>Dette trengs først</strong><ul>${capability.requirements.map(item=>`<li>${item}</li>`).join("")}</ul></div>`
         :"";
       engineeringReport=engineeringCaseReport({
         modelConfig:model,
@@ -1984,14 +2001,14 @@ async function engineeringPage(){
         warnings:[reason]
       });
       hydro={
-        inspector:`<h3>Hydro validation required</h3>
+        inspector:`<h3>Hydrostatikk er ikke klar</h3>
           <div class="geometry-warning"><strong>${capabilityLabel(capability)}</strong><span>${reason}</span></div>
           <div class="readout"><span>Model</span><strong>${documentModel.name}</strong></div>
-          <div class="readout"><span>Geometry</span><strong>Sourced visual assembly</strong></div>
-          <p class="muted hydro-note">The 3D model remains available for inspection. Hydrostatic results stay disabled until the capability requirements are met.</p>
+          <div class="readout"><span>Mål</span><strong>Bare til visning</strong></div>
+          <p class="muted hydro-note">Du kan se på modellen, men hydrostatikken mangler det som står under.</p>
           ${requirements}`,
-        summary:`<strong>Hydro not yet validated</strong><div class="readout"><span>Status</span><strong class="status-warn">${capabilityLabel(capability)}</strong></div>`,
-        results:`<div class="engineering-empty-analysis"><strong>No hydrostatic result shown</strong><p>${reason}</p></div>`,
+        summary:`<strong>Ikke klar ennå</strong><div class="readout"><span>Status</span><strong class="status-warn">${capabilityLabel(capability)}</strong></div>`,
+        results:`<div class="engineering-empty-analysis"><strong>Ingen resultat å vise</strong><p>${reason}</p></div>`,
         draft:Number(config.defaultDraft)||0,
         density:Number(config.density)||1025,
         waterlinePercent:0
@@ -2006,7 +2023,7 @@ async function engineeringPage(){
     try{
       hydroValidation=await validateHydroAsync(documentModel);
       if(renderId!==engineeringRenderId)return;
-      if(!hydroValidation.passed)throw new Error("Selected hull surface failed geometry preflight");
+      if(!hydroValidation.passed)throw new Error("Skroget besto ikke kontrollen");
       const analysisPromise=analyzeHydroAsync(documentModel,hydroDraft);
       const curvePromise=hydroCurveCache.model===documentModel&&hydroCurveCache.data
         ? Promise.resolve(hydroCurveCache.data)
@@ -2040,7 +2057,7 @@ async function engineeringPage(){
             });
             return {value,error:null};
           }catch(error){
-            return {value:null,error:String(error?.message||error)};
+            return {value:null,error:norwegianMessage(error)};
           }
         })();
       }
@@ -2078,7 +2095,7 @@ async function engineeringPage(){
             }
             return {value,error:null};
           }catch(error){
-            return {value:null,error:String(error?.message||error)};
+            return {value:null,error:norwegianMessage(error)};
           }
         })();
       }
@@ -2086,7 +2103,7 @@ async function engineeringPage(){
       if(targetVolume){
         solvePromise=solveHydroDraftAsync(documentModel,targetVolume,{
           minWaterline,maxWaterline,tolerance:1e-7,maxIterations:60
-        }).then(value=>({value,error:null})).catch(error=>({value:null,error:String(error?.message||error)}));
+        }).then(value=>({value,error:null})).catch(error=>({value:null,error:norwegianMessage(error)}));
       }
 
       const [result,curve,solvedState,gzState,attitudeState]=await Promise.all([
@@ -2103,7 +2120,7 @@ async function engineeringPage(){
           loadedGM={draft:solvedDraft,gmTransverse:p.gmTransverse,
             gmLongitudinal:p.gmLongitudinal,displacementTonnes:p.displacementTonnes};
         }catch(error){
-          hydroPointError="Loaded GM evaluation failed: "+String(error?.message||error);
+          hydroPointError="GM med last kunne ikke regnes ut: "+norwegianMessage(error);
         }
       }
       hydroCurveCache={model:documentModel,data:curve};
@@ -2137,7 +2154,7 @@ async function engineeringPage(){
         config
       });
       hydro.sceneState=attitudeState?.value||solvedState?.value||{waterline:hydroDraft};
-      hydro.sceneSource=attitudeState?.value?"Attitude solution":solvedState?.value?"Displacement solution":"Reference waterline";
+      hydro.sceneSource=attitudeState?.value?"Beregnet stilling":solvedState?.value?"Beregnet dypgang":"Vannlinje";
       engineeringReport=engineeringCaseReport({
         modelConfig:model,
         modelDocument:documentModel,
@@ -2187,15 +2204,15 @@ async function engineeringPage(){
     }catch(error){
       if(renderId!==engineeringRenderId)return;
       const invalidHull=hydroValidation&&!hydroValidation.passed;
-      const safeMessage=String(error?.message||error).replace(/[&<>"]/g,char=>({
+      const safeMessage=norwegianMessage(error).replace(/[&<>"]/g,char=>({
         "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"
       }[char]));
       hydro={
         inspector:invalidHull
-          ?`<h3>Hull surface validation</h3>${hydroPreflightHTML(hydroValidation)}`
-          :`<h3>Hydro error</h3><p class="hydro-solve-error">${safeMessage}</p>`,
-        summary:invalidHull?"<strong>Hydro blocked · invalid geometry</strong>":"<strong>Hydro unavailable</strong>",
-        results:invalidHull?`<div class="engineering-empty-analysis"><strong>No hydro results computed</strong><p>Repair the indicated hull geometry and reimport it before continuing.</p></div>`:"",
+          ?`<h3>Kontroll av skroget</h3>${hydroPreflightHTML(hydroValidation)}`
+          :`<h3>Noe gikk galt</h3><p class="hydro-solve-error">${safeMessage}</p>`,
+        summary:invalidHull?"<strong>Skroget må repareres</strong>":"<strong>Kan ikke regnes ut</strong>",
+        results:invalidHull?`<div class="engineering-empty-analysis"><strong>Ingen resultat</strong><p>Reparer skroget og åpne filen på nytt.</p></div>`:"",
         draft:hydroDraft,density:Number(model.hydro?.density)||1025,waterlinePercent:0
       };
       engineeringReport=engineeringCaseReport({
@@ -2204,7 +2221,7 @@ async function engineeringPage(){
         inputs:{draft:hydroDraft,density},
         results:{status:invalidHull?"blocked-invalid-hull":"error",
           geometryValidation:hydroValidation},
-        warnings:invalidHull?hydroValidation.errors:[String(error?.message||error)]
+        warnings:invalidHull?hydroValidation.errors:[norwegianMessage(error)]
       });
     }
     }
@@ -2232,91 +2249,90 @@ async function engineeringPage(){
   }
 
   const semanticRoleText=Object.entries(semanticInfo.roles)
-    .map(([role,count])=>`${role} ${count}`).join(" · ")||"unclassified";
+    .map(([role,count])=>`${roleLabel(role)} ${count}`).join(", ")||"ingen";
   const importedControls=model.id===LOCAL_HYDRO_MODEL_ID?`<section class="hydro-import-controls">
-    <h3>Imported hull selection</h3>
-    <p class="muted">Temporary local file. Choose which surfaces displace water. Do not include equipment, enclosed tanks or interior shells. Verify source units and select the correct up-axis in the toolbar before confirming.</p>
+    <h3>Skroget du åpnet</h3>
+    <p class="muted">Velg flatene som ligger i vannet. Ta ikke med utstyr, tanker eller flater inne i skroget. Sjekk også enheten og hvilken akse som er opp, øverst på siden.</p>
     <div class="hydro-import-surfaces">${uiComponents.filter(c=>c.geometry).map(c=>`<label>
       <input type="checkbox" data-hydro-import-part="${c.id}" ${c.metadata?.hydro===true?"checked":""}>
       <span>${c.name}</span>
     </label>`).join("")}</div>
-    <button type="button" class="btn" id="engineering-confirm-import" ${model.analysisCapabilities.hydro.enabled?"disabled":""}>${model.analysisCapabilities.hydro.enabled?"Axes + units acknowledged":"Confirm units and up-axis"}</button>
+    <button type="button" class="btn" id="engineering-confirm-import" ${model.analysisCapabilities.hydro.enabled?"disabled":""}>${model.analysisCapabilities.hydro.enabled?"Enhet og akse er bekreftet":"Bekreft enhet og akse"}</button>
     <div class="hydro-import-repair">
-      <strong>Local mesh repair (optional)</strong>
-      <p class="muted">Test reversible repairs on selected hull surfaces: triangle-edge flips for local collisions, or reversing all triangles when a closed hull is inside-out. Original vertices and 3MF assembly stay unchanged. Hydro remains blocked unless the entire repaired surface passes validation.</p>
-      <button type="button" class="btn" id="engineering-preview-mesh-repair">Preview mesh repair</button>
+      <strong>Reparer skroget</strong>
+      <p class="muted">Siden kan snu trekanter som krysser hverandre eller vender feil vei. Punktene flyttes ikke, og du kan angre.</p>
+      <button type="button" class="btn" id="engineering-preview-mesh-repair">Prøv å reparere</button>
       ${importedHydroRepairPreview?.status==="ready"?`<div class="hydro-repair-preview">
-        <strong>Repair preview · full preflight passed</strong>
+        <strong>Reparasjonen virker</strong>
         ${importedHydroRepairPreview.changes.filter(change=>change.status==="repaired").map(change=>
           change.method==="reverse-orientation"
-            ?`<p>${escCourse(change.name)}: all ${change.reversedTriangles} triangles were oriented inward; their orientation is reversed so normals point outward. No vertex moves; enclosed-volume change ${(change.relativeDelta*100).toFixed(6)}%</p>`
-            :`<p>${escCourse(change.name)}: ${change.before.metrics.selfIntersections} → ${change.after.metrics.selfIntersections} detected triangle collisions; ${change.flips} edge flips; enclosed-volume change ${(change.relativeDelta*100).toFixed(6)}%</p>`).join("")}
-        <button type="button" class="btn primary" id="engineering-apply-mesh-repair">Apply repaired geometry</button>
-        <button type="button" class="btn" id="engineering-dismiss-mesh-repair">Discard preview</button>
+            ?`<p>${escCourse(change.name)}: ${change.reversedTriangles} trekanter vendte innover og blir snudd. Volumet endres ${(change.relativeDelta*100).toFixed(6)}%</p>`
+            :`<p>${escCourse(change.name)}: ${change.before.metrics.selfIntersections} → ${change.after.metrics.selfIntersections} kollisjoner mellom trekanter, ${change.flips} snudde kanter. Volumet endres ${(change.relativeDelta*100).toFixed(6)}%</p>`).join("")}
+        <button type="button" class="btn primary" id="engineering-apply-mesh-repair">Bruk reparasjonen</button>
+        <button type="button" class="btn" id="engineering-dismiss-mesh-repair">Forkast</button>
       </div>`:""}
-      ${importedHydroBeforeRepair?`<button type="button" class="btn" id="engineering-undo-mesh-repair">Undo repair</button>
-        <button type="button" class="btn" id="engineering-export-mesh-repair">Export selected hull as STL (metres)</button>`:""}
+      ${importedHydroBeforeRepair?`<button type="button" class="btn" id="engineering-undo-mesh-repair">Angre reparasjonen</button>
+        <button type="button" class="btn" id="engineering-export-mesh-repair">Last ned skroget som STL (meter)</button>`:""}
       <p id="engineering-mesh-repair-status" class="muted" role="status" aria-live="polite">${escCourse(importedHydroRepairNotice)}</p>
     </div>
-    <small>Exploratory geometry only. Mesh closure does not prove external-hull isolation, self-intersection freedom, true datum or certified stability.</small>
+    <small>Kontrollen sier at flaten er lukket, ikke at skroget er riktig eller stabilt.</small>
   </section>`:"";
   const inspector=importedControls+(hydro?hydro.inspector+`
     <section class="hydro-sac-tools">
-      <h3>Sectional Area Curve (SAC)</h3>
-      <p class="muted">Generate area A(x) below the selected waterline from validated hull slices (exploratory, not class-approved).</p>
-      <button type="button" class="btn" id="engineering-sac-run">Generate SAC</button>
+      <h3>Snittarealkurve (SAC)</h3>
+      <p class="muted">Areal under vannlinjen, snitt for snitt langs skroget.</p>
+      <button type="button" class="btn" id="engineering-sac-run">Lag kurven</button>
       <div id="engineering-sac-result" role="status" aria-live="polite"></div>
     </section>`:`
-    <h3>Properties</h3>
-    <div class="readout"><span>Component</span><strong id="prop-component">${selected?.name||"—"}</strong></div>
-    <div class="readout"><span>Semantic role</span><strong id="prop-role">${selectedSemantic?.subtype||selectedSemantic?.role||selected?.type||"—"}</strong></div>
-    <div class="readout"><span>Subsystem</span><strong id="prop-subsystem">${selectedSemantic?.subsystem||"—"}</strong></div>
-    <div class="readout"><span>Source ID</span><strong id="prop-source">${selected?.sourceObjectId||"—"}</strong></div>
-    <div class="readout"><span>Units</span><strong>${documentModel.unit}</strong></div>
+    <h3>Valgt del</h3>
+    <div class="readout"><span>Del</span><strong id="prop-component">${selected?.name||"—"}</strong></div>
+    <div class="readout"><span>Rolle</span><strong id="prop-role">${roleLabel(selectedSemantic?.subtype||selectedSemantic?.role||selected?.type)}</strong></div>
+    <div class="readout"><span>System</span><strong id="prop-subsystem">${roleLabel(selectedSemantic?.subsystem)}</strong></div>
+    <div class="readout"><span>ID i filen</span><strong id="prop-source">${selected?.sourceObjectId||"—"}</strong></div>
+    <div class="readout"><span>Enhet i filen</span><strong>${documentModel.unit}</strong></div>
     ${selectedDiagnostics?`
-      <div class="readout"><span>Triangles</span><strong>${selectedDiagnostics.triangleCount}</strong></div>
-      <div class="readout"><span>Watertight</span><strong class="${selectedDiagnostics.watertight?"status-ok":"status-warn"}">${selectedDiagnostics.watertight?"Yes":"No"}</strong></div>
-      <div class="readout"><span>Boundary edges</span><strong>${selectedDiagnostics.boundaryEdges}</strong></div>
-      <div class="readout"><span>Non-manifold</span><strong>${selectedDiagnostics.nonManifoldEdges}</strong></div>
-      <div class="readout"><span>Degenerate</span><strong>${selectedDiagnostics.degenerateTriangles}</strong></div>
+      <div class="readout"><span>Trekanter</span><strong>${selectedDiagnostics.triangleCount}</strong></div>
+      <div class="readout"><span>Lukket flate</span><strong class="${selectedDiagnostics.watertight?"status-ok":"status-warn"}">${selectedDiagnostics.watertight?"Ja":"Nei"}</strong></div>
+      <div class="readout"><span>Åpne kanter</span><strong>${selectedDiagnostics.boundaryEdges}</strong></div>
+      <div class="readout"><span>Kanter med feil</span><strong>${selectedDiagnostics.nonManifoldEdges}</strong></div>
+      <div class="readout"><span>Trekanter uten areal</span><strong>${selectedDiagnostics.degenerateTriangles}</strong></div>
     `:""}`);
   const summary=hydro?hydro.summary:`
-    <strong>Model summary</strong>
-    <div class="readout"><span>Components</span><strong>${semanticInfo.components}</strong></div>
-    <div class="readout"><span>Geometry nodes</span><strong>${semanticInfo.geometryComponents}</strong></div>
-    <div class="readout"><span>Roles</span><strong class="semantic-summary">${semanticRoleText}</strong></div>
-    <div class="readout"><span>Triangles</span><strong>${diagnostics.triangles}</strong></div>
-    <div class="readout"><span>Topology</span><strong class="${diagnostics.watertight?"status-ok":"status-warn"}">${diagnostics.watertight?"Watertight":"Check geometry"}</strong></div>
-    <div class="readout"><span>Size</span><strong>${diagnostics.bounds.size.map(v=>v.toFixed(3)).join(" × ")} m</strong></div>
-    <div class="readout"><span>Format</span><strong>${documentModel.format}</strong></div>`;
-  const resultContent=hydro?hydro.results:`<div class="chart"><svg viewBox="0 0 700 170"><path d="M20 135 C90 132 122 80 190 92 S315 60 372 82 S502 35 675 46" fill="none" stroke="var(--accent)" stroke-width="3"/><path d="M20 145H680M20 20V145" stroke="var(--line-strong)"/></svg></div>`;
+    <strong>Modellen</strong>
+    <div class="readout"><span>Deler</span><strong>${semanticInfo.components}</strong></div>
+    <div class="readout"><span>Deler med form</span><strong>${semanticInfo.geometryComponents}</strong></div>
+    <div class="readout"><span>Roller</span><strong class="semantic-summary">${semanticRoleText}</strong></div>
+    <div class="readout"><span>Trekanter</span><strong>${diagnostics.triangles}</strong></div>
+    <div class="readout"><span>Flate</span><strong class="${diagnostics.watertight?"status-ok":"status-warn"}">${diagnostics.watertight?"Lukket":"Har åpninger"}</strong></div>
+    <div class="readout"><span>Mål</span><strong>${diagnostics.bounds.size.map(v=>v.toFixed(3)).join(" × ")} m</strong></div>
+    <div class="readout"><span>Filtype</span><strong>${documentModel.format}</strong></div>`;
+  const resultContent=hydro?hydro.results:partsTableHTML(diagnostics);
   // Waterline is now an actual 3D surface/mesh contour, never a viewport-positioned CSS line.
 
-  app.innerHTML=top("engineering")+`<main class="workspace ${model.id==="munin"?"munin-workspace":""}">
-    <div class="workspace-bar"><strong>${documentModel.name}</strong>${engineeringModelSelectHTML()}${engineeringExportButtonHTML()}<div class="mode-tabs">
-      ${modes.map(mode=>`<button data-engineering-mode="${mode}" class="${engineeringMode===mode?"active":""}">${mode}</button>`).join("")}
-    </div></div>
-    <aside class="tree"><input id="component-filter" aria-label="Filter components by name, role or subsystem" placeholder="Filter name, role or subsystem"><div class="tree-label">Semantic assembly</div>
+  const tree=`<input id="component-filter" aria-label="Søk etter en del" placeholder="Søk etter en del"><div class="tree-label">Deler</div>
       <div id="component-tree">${uiComponents.map(component=>{
         const semantic=componentSemantic(component);
         const semanticLabel=semantic.subtype||semantic.role||component.type;
         const searchable=[component.name,semantic.role,semantic.subtype,semantic.subsystem,...semantic.tags].filter(Boolean).join(" ").toLowerCase();
-        return `<div class="tree-row ${component.id===selectedComponentId?"selected":""}" data-component="${component.id}" data-component-name="${searchable}" style="padding-left:${8+depthFor(component,uiComponents)*16}px"><span class="tree-role-icon">${engineeringRoleIcon(component)}</span><span class="tree-row-copy">${component.name}<small>${semanticLabel}${semantic.subsystem?` · ${semantic.subsystem}`:""}</small></span></div>`;
+        return `<div class="tree-row ${component.id===selectedComponentId?"selected":""}" data-component="${component.id}" data-component-name="${searchable}" style="padding-left:${8+depthFor(component,uiComponents)*16}px"><span class="tree-role-icon">${engineeringRoleIcon(component)}</span><span class="tree-row-copy">${component.name}<small>${roleLabel(semanticLabel)}${semantic.subsystem?` · ${roleLabel(semantic.subsystem)}`:""}</small></span></div>`;
       }).join("")}</div>
-    </aside>
-    <section class="viewport"><div id="engineering-scene" class="engineering-scene"></div><div class="hud">${engineeringMode==="Hydro"?"Hydro · 3D waterline and hull intersection":"Selected: "+(selected?.name||"—")}</div></section>
+    `;
+  app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+    ${engineeringBarHTML(true)}
+    ${engineeringMode==="Model"?`<aside class="tree">${tree}</aside>`:""}
+    <section class="viewport"><div id="engineering-scene" class="engineering-scene"></div><div class="hud">${engineeringMode==="Hydro"?"Vannlinje":pickedComponentId?"Valgt: "+(selected?.name||"—"):"Trykk på en del for å velge den"}</div></section>
     <aside class="inspector">${inspector}
       ${engineeringMode==="Hydro"||engineeringMode==="Model"?
         `<section class="engineering-waterline-controls">
-          <strong>3D waterline</strong>
-          <label>Water surface elevation Z (m) <input id="engineering-water-z" type="number" step=".1" value="0"></label>
-          <label><input id="engineering-water-show" type="checkbox" checked> Show hull intersection and still-water plane</label>
-          <span id="engineering-water-status" role="status">Loading 3D hull intersection…</span>
-          <small>Geometric preview only. Still-water Hydro and imported wave records are separate calculations.</small>
+          <strong>Vannlinje</strong>
+          <label>Høyde Z (m) <input id="engineering-water-z" type="number" step=".1" value="0"></label>
+          <label><input id="engineering-water-show" type="checkbox" checked> Vis vannflaten</label>
+          <span id="engineering-water-status" role="status">Henter 3D hull intersection…</span>
+          <small>Vannflaten her er bare til å se på.</small>
         </section><div id="engineering-wave-tools"></div>`:""}
-    </aside>
+    
+          ${engineeringMode==="Model"?"":`<details class="about-case"><summary>Deler</summary>${tree}</details>`}</aside>
     <section class="results"><div class="results-summary">${summary}</div>${resultContent}</section>
-    <footer class="statusbar"><span>Units SI</span><span>Source ${documentModel.unit}</span><span>Mode ${engineeringMode}</span><span>Semantic ModelDocument</span><span class="top-spacer"></span><span>Ready</span></footer>
   </main>`;
 
   bindNav();
@@ -2328,7 +2344,7 @@ async function engineeringPage(){
     const target=app.querySelector("#hydro-pressure-result");
     if(!target)return;
     button.disabled=true;
-    target.textContent="Integrating wetted-surface pressure and checking moments…";
+    target.textContent="Regner ut trykket…";
     try{
       const integration=await integrateHullPressureAsync(documentModel,{
         waterline:Number(hydro.draft),densityKgM3:Number(hydro.density),
@@ -2338,7 +2354,7 @@ async function engineeringPage(){
       target.innerHTML=hydroPressureResultHTML(integration);
     }catch(error){
       if(renderId===engineeringRenderId&&target.isConnected){
-        target.textContent="Pressure integration unavailable: "+String(error?.message||error);
+        target.textContent="Trykket kunne ikke regnes ut: "+norwegianMessage(error);
       }
     }finally{
       if(button.isConnected)button.disabled=false;
@@ -2349,13 +2365,13 @@ async function engineeringPage(){
     const button=event.currentTarget;
     const result=app.querySelector("#engineering-sac-result");
     if(!result)return;
-    button.disabled=true;result.textContent="Computing underwater sectional areas…";
+    button.disabled=true;result.textContent="Regner ut snittene…";
     try{
       const documentModel=await getEngineeringDocument();
       if(!button.isConnected)return;
       const include=createHydroInclude(documentModel);
       const validation=validateHydroModel(documentModel,{include});
-      if(!validation.passed)throw new Error("Hull mesh preflight required before calculating SAC");
+      if(!validation.passed)throw new Error("Skroget må være kontrollert først");
       const prepared=prepareHydroModel(documentModel,{include});
       const sac=sectionalAreaCurve(prepared,{draft:Number(hydroDraft),stations:31});
       result.innerHTML=sacCurvePanelHTML(sac);
@@ -2363,7 +2379,7 @@ async function engineeringPage(){
         downloadTextFile(sacCSV(sac),"sectional-area-curve.csv");
       });
     }catch(error){
-      if(result.isConnected)result.textContent="SAC unavailable: "+String(error?.message||error);
+      if(result.isConnected)result.textContent="Kurven kunne ikke lages: "+norwegianMessage(error);
     }finally{if(button.isConnected)button.disabled=false}
   });
 
@@ -2386,37 +2402,37 @@ async function engineeringPage(){
     const button=app.querySelector("#engineering-preview-mesh-repair");
     const status=app.querySelector("#engineering-mesh-repair-status");
     if(!selectedIds.length){
-      if(status)status.textContent="Select at least one external hull surface first.";
+      if(status)status.textContent="Velg minst én flate av skroget først.";
       return;
     }
     if(button)button.disabled=true;
-    if(status)status.textContent="Checking local triangulation repair…";
+    if(status)status.textContent="Prøver å reparere…";
     try{
       const preview=await new Promise((resolve,reject)=>{
-        const worker=new Worker(new URL("./model/mesh-repair-worker.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c",import.meta.url),{type:"module"});
+        const worker=new Worker(new URL("./model/mesh-repair-worker.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a",import.meta.url),{type:"module"});
         let settled=false;
         const finish=(error,value)=>{
           if(settled)return;
           settled=true;clearTimeout(timeout);worker.terminate();
           if(error)reject(error);else resolve(value);
         };
-        const timeout=setTimeout(()=>finish(new Error("Repair exceeded the 90-second safety limit.")),90000);
+        const timeout=setTimeout(()=>finish(new Error("Reparasjonen tok mer enn 90 sekunder og ble stoppet.")),90000);
         worker.onmessage=event=>event.data.error
           ?finish(new Error(event.data.error))
           :finish(null,event.data.result);
-        worker.onerror=event=>finish(new Error(event.message||"Repair worker could not start"));
+        worker.onerror=event=>finish(new Error(event.message||"Reparasjonen kunne ikke starte"));
         worker.postMessage({model:original,selectedIds});
       });
       // Ignore results if a different model or selection was loaded meanwhile.
       if(importedHydroDocument!==original||model.id!==LOCAL_HYDRO_MODEL_ID)return;
       importedHydroRepairPreview=preview.status==="ready"?preview:null;
       importedHydroRepairNotice=preview.status==="ready"
-        ?"Preview ready. Original geometry has not been modified."
-        :"No safe automatic repair: "+preview.reason;
+        ?"Klar. Skroget er ikke endret ennå."
+        :"Kan ikke repareres trygt: "+preview.reason;
       engineeringPage();
     }catch(error){
       if(importedHydroDocument!==original)return;
-      importedHydroRepairNotice="Repair unavailable: "+String(error?.message||error);
+      importedHydroRepairNotice="Kan ikke repareres: "+norwegianMessage(error);
       importedHydroRepairPreview=null;
       engineeringPage();
     }finally{if(button?.isConnected)button.disabled=false}
@@ -2426,27 +2442,27 @@ async function engineeringPage(){
     importedHydroBeforeRepair=importedHydroDocument;
     importedHydroDocument=importedHydroRepairPreview.model;
     importedHydroRepairPreview=null;
-    importedHydroRepairNotice="Applied to this local session. Confirm units and up-axis again before Hydro.";
+    importedHydroRepairNotice="Reparasjonen er tatt i bruk. Bekreft enhet og akse på nytt.";
     engineeringDocument=importedHydroDocument;
     engineeringDocumentPromise=Promise.resolve(importedHydroDocument);
     model.analysisCapabilities.hydro.enabled=false;
-    model.analysisCapabilities.hydro.status="confirm units/axes";
+    model.analysisCapabilities.hydro.status="velg enhet og akse";
     hydroCurveCache={model:null,data:null};hydroGzRequested=false;hydroAttitudeAction="";
     engineeringPage();
   });
   app.querySelector("#engineering-dismiss-mesh-repair")?.addEventListener("click",()=>{
-    importedHydroRepairPreview=null;importedHydroRepairNotice="Preview discarded; original unchanged.";
+    importedHydroRepairPreview=null;importedHydroRepairNotice="Forkastet. Skroget er som før.";
     engineeringPage();
   });
   app.querySelector("#engineering-undo-mesh-repair")?.addEventListener("click",()=>{
     if(!importedHydroBeforeRepair)return;
     importedHydroDocument=importedHydroBeforeRepair;
     importedHydroBeforeRepair=null;importedHydroRepairPreview=null;
-    importedHydroRepairNotice="Original imported geometry restored.";
+    importedHydroRepairNotice="Skroget er tilbake slik det var.";
     engineeringDocument=importedHydroDocument;
     engineeringDocumentPromise=Promise.resolve(importedHydroDocument);
     model.analysisCapabilities.hydro.enabled=false;
-    model.analysisCapabilities.hydro.status="confirm units/axes";
+    model.analysisCapabilities.hydro.status="velg enhet og akse";
     hydroCurveCache={model:null,data:null};hydroGzRequested=false;hydroAttitudeAction="";
     engineeringPage();
   });
@@ -2464,7 +2480,7 @@ async function engineeringPage(){
   let sceneHandle=null;
   const updateSelection=component=>{
     if(!component)return;
-    selectedComponentId=component.id;
+    selectedComponentId=pickedComponentId=component.id;
     app.querySelectorAll("[data-component]").forEach(row=>row.classList.toggle("selected",row.dataset.component===component.id));
     const semantic=componentSemantic(component);
     const name=app.querySelector("#prop-component");
@@ -2472,13 +2488,13 @@ async function engineeringPage(){
     const subsystem=app.querySelector("#prop-subsystem");
     const source=app.querySelector("#prop-source");
     if(name)name.textContent=component.name;
-    if(role)role.textContent=semantic.subtype||semantic.role||component.type;
-    if(subsystem)subsystem.textContent=semantic.subsystem||"—";
+    if(role)role.textContent=roleLabel(semantic.subtype||semantic.role||component.type);
+    if(subsystem)subsystem.textContent=roleLabel(semantic.subsystem);
     if(source)source.textContent=component.sourceObjectId||"—";
   };
 
   mountModelScene(app.querySelector("#engineering-scene"),documentModel,{
-    showSidebar:false,selectedComponentId,onSelect:updateSelection
+    showSidebar:false,selectedComponentId:pickedComponentId,onSelect:updateSelection
   }).then(handle=>{
     if(renderId!==engineeringRenderId){handle.cleanup();return}
     sceneHandle=handle;
@@ -2495,16 +2511,16 @@ async function engineeringPage(){
       const waterStatus=app.querySelector("#engineering-water-status");
       waterInput.value=String(initialZ);
       waterInput.readOnly=engineeringMode==="Hydro";
-      waterInput.title=engineeringMode==="Hydro"?"Calculated elevation. Edit Draft / waterline or the load and attitude inputs.":"";
+      waterInput.title=engineeringMode==="Hydro"?"Regnet ut. Endre dypgangen eller lasten for å flytte vannlinjen.":"";
       function updateSceneWaterline(){
         try{
           const info=handle.actions.setWaterline({
             visible:waterToggle.checked,z:Number(waterInput.value)
           });
           waterStatus.textContent=info.status==="ok"?
-            (hydro?.sceneSource?hydro.sceneSource+": ":"")+info.loops.length+" actual 3D hull intersection contour(s)":
-            info.reason||"Waterline hidden";
-        }catch(error){waterStatus.textContent=String(error?.message||error)}
+            (hydro?.sceneSource?hydro.sceneSource+": ":"")+info.loops.length+" vannlinje(r) på skroget":
+            info.reason||"Vannlinjen er skjult";
+        }catch(error){waterStatus.textContent=norwegianMessage(error)}
       }
       waterInput.addEventListener("change",updateSceneWaterline);
       waterToggle.addEventListener("change",updateSceneWaterline);
@@ -2515,13 +2531,17 @@ async function engineeringPage(){
     engineeringCleanup=()=>{waves?.dispose();handle.cleanup()};
   }).catch(error=>{
     const target=app.querySelector("#engineering-scene");
-    if(target)target.innerHTML=`<pre class="code-view">3D render error: ${String(error?.message||error)}</pre>`;
+    if(target)target.innerHTML=`<pre class="code-view">3D-visningen virker ikke: ${norwegianMessage(error)}</pre>`;
   });
 
   app.querySelectorAll("[data-component]").forEach(row=>row.onclick=()=>{
     const component=uiComponents.find(c=>c.id===row.dataset.component);
     if(!component)return;
     updateSelection(component);sceneHandle?.selectById(component.id);
+  });
+  app.querySelectorAll("[data-part-select]").forEach(button=>button.onclick=()=>{
+    const component=uiComponents.find(c=>c.id===button.dataset.partSelect);
+    if(component){updateSelection(component);sceneHandle?.selectById(component.id)}
   });
   app.querySelector("#component-filter")?.addEventListener("input",event=>{
     const query=event.target.value.trim().toLowerCase();
@@ -2562,12 +2582,12 @@ async function engineeringPage(){
       const areas=areaLoadsFromLines(hullAreaLoadsText);
       const explicitHullMass=hullMassText.trim()!==""?Number(hullMassText):null;
       if(hullMassText.trim()===""&&!weights.length&&!areas.length)
-        throw new Error("Enter a hull mass or at least one additional mass load");
+        throw new Error("Skriv inn en skrogmasse eller minst én last");
       if(!hydroPointBaseline){
         if(!hydro?.particulars?.displacementTonnes&&!Number.isFinite(explicitHullMass))
-          throw new Error("Reference displacement is not calculated");
+          throw new Error("Deplasementet er ikke regnet ut");
         if(hydroKg===""||!Number.isFinite(Number(hydroKg)))
-          throw new Error("Enter hull/reference KG before applying loads");
+          throw new Error("Fyll inn KG før du bruker lastene");
         hydroPointBaseline={
           massTonnes:explicitHullMass??hydro.particulars.displacementTonnes,
           draft:hydroDraft,
@@ -2586,7 +2606,7 @@ async function engineeringPage(){
       [hydroLcg,hydroTcg,hydroKg]=summary.centerOfGravity.map(value=>String(value));
       hydroGzRequested=false;hydroAttitudeAction="";
     }catch(error){
-      hydroPointError=String(error?.message||error);
+      hydroPointError=norwegianMessage(error);
       hydroPointWeightSummary=null;
     }
     engineeringPage();
@@ -2664,7 +2684,7 @@ async function engineeringPage(){
     if(gzCurve.length)downloadTextFile(gzCurveCSV(gzCurve),"gz-curve.csv");
   });
 }
-function notFoundPage(message,back={route:"/courses",label:"Back to Courses"}){app.innerHTML=top("")+'<main class="study" id="main" tabindex="-1"><section class="study-main"><div class="course-header" data-not-found><h1>Not found</h1><p>'+escCourse(message)+'</p><button class="btn" data-go="'+escCourse(back.route)+'">'+escCourse(back.label)+'</button></div></section></main>';bindNav()}
+function notFoundPage(message,back={route:"/courses",label:"Til Studier"}){app.innerHTML=top("")+'<main class="section not-found" id="main" tabindex="-1"><div class="course-header" data-not-found><h1>Fant ikke siden</h1><p>'+escCourse(message)+'</p><button class="btn primary" data-go="'+escCourse(back.route)+'">'+escCourse(back.label)+'</button></div></main>';bindNav()}
 function disposeActiveViewer(){
   const holder=app.__viewerHolder;
   if(!holder)return;
@@ -2677,7 +2697,7 @@ function disposeActiveViewer(){
   holder.__viewerCleanup=null;
   cleanup?.();
 }
-async function viewerPage(info){const course=getCourse(info.semester,info.code),resource=course?.resources[info.resourceIndex];if(!course||!resource)return notFoundPage("Viewer resource was not found.");app.innerHTML=top("courses");bindNav();const holder=document.createElement("div");app.append(holder);app.__viewerHolder=holder;await mountViewer(holder,{...resource,semester:info.semester,courseCode:course.code,courseTitle:course.title,sectionIndex:course.sections.indexOf(resource.section),fileNavigation:courseViewerNeighbors({...course,semester:info.semester},info.resourceIndex)},()=>go(courseRoute(info.semester,course.code)))}
+async function viewerPage(info){const course=getCourse(info.semester,info.code),resource=course?.resources[info.resourceIndex];if(!course||!resource)return notFoundPage("Fant ikke filen. Den kan være flyttet eller fjernet.");app.innerHTML=top("courses");bindNav();const holder=document.createElement("div");app.append(holder);app.__viewerHolder=holder;await mountViewer(holder,{...resource,semester:info.semester,courseCode:course.code,courseTitle:course.title,sectionIndex:course.sections.indexOf(resource.section),fileNavigation:courseViewerNeighbors({...course,semester:info.semester},info.resourceIndex)},()=>go(courseRoute(info.semester,course.code)))}
 
 let renderedHash="";
 async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSceneCleanup=null;renderedHash=location.hash;const currentPath=route();if(currentPath!=="/tools/python"){pythonToolCleanup?.();pythonToolCleanup=null;}if(currentPath!=="/tools/vault"){vaultToolCleanup?.();vaultToolCleanup=null;}app.__courseObserver?.disconnect();app.__courseObserver=null;const path=route();
@@ -2685,7 +2705,7 @@ async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSce
   // Invalidate pending async engineering model loads when navigating to a
   // different route. Otherwise a slow WebGL/model promise may overwrite CAD,
   // KISSsoft, Tools or a document viewer after its page has already mounted.
-  const isEngineeringWorkspace=/^\/engineering(?:\/(?:model|hydro|structure|resistance|propulsion))?$/i.test(path);
+  const isEngineeringWorkspace=/^\/engineering\/(?:model|hydro|structure|resistance|propulsion)$/i.test(path);
   if(!isEngineeringWorkspace){
     engineeringRenderId++;
     engineeringCleanup?.();
@@ -2698,7 +2718,7 @@ async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSce
     try{await loadLazyRouteModules(path)}
     catch(error){
       if(route()!==path)return;
-      app.innerHTML=top("")+'<main class="study" id="main" tabindex="-1"><section class="study-main"><div class="course-header" data-lazy-route-error><h1>Could not load this page</h1><p>Part of the site did not download. Check the connection and try again.</p><button class="btn primary" id="lazy-route-retry">Try again</button></div></section></main>';
+      app.innerHTML=top("")+'<main class="section not-found" id="main" tabindex="-1"><div class="course-header" data-lazy-route-error><h1>Kunne ikke laste siden</h1><p>En del av nettsiden ble ikke lastet ned. Sjekk nettforbindelsen og prøv igjen.</p><button class="btn primary" id="lazy-route-retry">Prøv igjen</button></div></main>';
       bindNav();
       // A module that failed to download stays failed in this document's module map,
       // so trying again needs a fresh page load.
@@ -2707,7 +2727,7 @@ async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSce
     }
     if(route()!==path)return;
   }
-  if(["/about","/cv","/contact"].includes(path)){document.documentElement.dataset.lens="portfolio";const page=path.slice(1);app.innerHTML=top(page)+'<main class="section"><p>Loading profile…</p></main>';bindNav();loadCV().then(cv=>{if(route()!==path)return;app.innerHTML=top(page)+portfolioInfoPageHTML(page,proff?proffCV(cv):cv);bindNav();}).catch(error=>{if(route()!==path)return;app.innerHTML=top(page)+`<main class="section"><h1>Profile unavailable</h1><p>${String(error.message||error).replace(/[&<>"]/g,"")}</p></main>`;bindNav();});return;}if(path.startsWith("/projects/"))return projectPage(decodeURIComponent(path.split("/")[2]||""));if(viewer)return viewerPage(viewer);const course=parseCourseRoute(path);if(course)return coursePage(course.semester,course.code,course.sectionIndex);const sem=path.match(/^\/(?:courses|study)\/(\d+)$/i);if(sem)return coursesPage(Number(sem[1]));if(path==="/admin/courses")return courseAdminPage();if(path==="/courses"||path==="/study")return coursesPage();if(path==="/spill")return gamesPage();if(path==="/dykking")return dykkingPage();if(path==="/dykking/utstyr"||path==="/dykking/teknikk"||path==="/dykking/ovelser"||path==="/dykking/planlegg"||path==="/dykking/eksamen"||path==="/dykking/gass")return divePartPage(path);if(path==="/diverse")return diversePage();if(path==="/diverse/bilder")return photoFeedPage();if(path==="/diverse/diving"||path==="/diverse/dive-map")return diveMapPage();if(path==="/diverse/sandalen")return sandalenPage();if(path==="/diverse/matpris")return matprisPage();if(path==="/diverse/brewing")return brewingPage();if(path==="/diverse/medisin")return medisinPage();if(path==="/diverse/laos")return studyCatalogPage("laos");if(path==="/diverse/andrekok")return studyCatalogPage("kok");if(path==="/engineering/gerber"||path==="/engineering/gerber/dykkecomputer"){
+  if(["/about","/cv","/contact"].includes(path)){document.documentElement.dataset.lens="portfolio";const page=path.slice(1);app.innerHTML=top(page)+'<main class="section"><p>Laster …</p></main>';bindNav();loadCV().then(cv=>{if(route()!==path)return;app.innerHTML=top(page)+portfolioInfoPageHTML(page,proff?proffCV(cv):cv);bindNav();app.querySelector("[data-cv-print]")?.addEventListener("click",()=>window.print());}).catch(error=>{if(route()!==path)return;app.innerHTML=top(page)+`<main class="section"><h1>Kunne ikke vise siden</h1><p>Prøv å laste siden på nytt. ${String(error.message||error).replace(/[&<>"]/g,"")}</p></main>`;bindNav();});return;}if(path.startsWith("/projects/"))return projectPage(decodeURIComponent(path.split("/")[2]||""));if(viewer)return viewerPage(viewer);const course=parseCourseRoute(path);if(course)return coursePage(course.semester,course.code,course.sectionIndex);const sem=path.match(/^\/(?:courses|study)\/(\d+)$/i);if(sem)return coursesPage(Number(sem[1]));if(path==="/admin/courses")return courseAdminPage();if(path==="/courses"||path==="/study")return coursesPage();if(path==="/spill")return gamesPage();if(path==="/dykking")return dykkingPage();if(path==="/dykking/utstyr"||path==="/dykking/teknikk"||path==="/dykking/ovelser"||path==="/dykking/planlegg"||path==="/dykking/eksamen"||path==="/dykking/gass")return divePartPage(path);if(path==="/diverse")return diversePage();if(path==="/diverse/bilder")return photoFeedPage();if(path==="/diverse/diving"||path==="/diverse/dive-map")return diveMapPage();if(path==="/diverse/sandalen")return sandalenPage();if(path==="/diverse/matpris")return matprisPage();if(path==="/diverse/brewing")return brewingPage();if(path==="/diverse/medisin")return medisinPage();if(path==="/diverse/laos")return studyCatalogPage("laos");if(path==="/diverse/andrekok")return studyCatalogPage("kok");if(path==="/engineering/gerber"||path==="/engineering/gerber/dykkecomputer"){
   document.documentElement.dataset.lens="workspace";
   gerberCleanup?.();
   app.innerHTML=top("engineering")+gerberPageHTML();
@@ -2717,11 +2737,11 @@ async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSce
   app.innerHTML=top("engineering")+cadToolHTML();
   bindNav();cadToolCleanup=mountCADTool(app,{open:path.split("/")[3]||""});return;
 }
-if(path==="/engineering/kisssoft"){document.documentElement.dataset.lens="workspace";app.innerHTML=top("engineering")+kisssoftPageHTML();bindNav();kisssoftCleanup=mountKisssoft(app);return;}if(path==="/projects"||path==="/projects/")return projectsPage();if(path==="/tools")return toolsPage();if(path==="/tools/vault")return vaultToolPage();if(path==="/tools/python")return pythonToolPage();if(path==="/tools/fluid")return fluidToolPage();if(path==="/tools/model-inspector")return modelInspectorPage();if(path==="/tools/chemistry-editor")return chemEditorPage();if(path==="/tools/coolprop")return coolPropToolPage();if(path==="/tools/periodic")return periodicToolPage();if(path==="/tools/crystal")return crystalToolPage();if(path==="/mobile-preview")return mobilePreviewPage();if(path==="/settings/theme-studio/manual")return themeStudioPage("manual");if(path==="/settings/theme-studio/image")return themeStudioPage("image");const settingsMatch=path.match(/^\/settings(?:\/(appearance|connections|courses|engineering|privacy|advanced))?$/);if(settingsMatch){settingsSection=settingsMatch[1]||"appearance";return settingsPage();}const engineering=path.match(/^\/engineering(?:\/(model|hydro|structure|resistance|propulsion))?$/i);if(engineering){const requested=engineering[1]||"model";engineeringMode=requested.charAt(0).toUpperCase()+requested.slice(1).toLowerCase();return engineeringPage()}
+if(path==="/engineering/kisssoft"){document.documentElement.dataset.lens="workspace";app.innerHTML=top("engineering")+kisssoftPageHTML();bindNav();kisssoftCleanup=mountKisssoft(app);return;}if(path==="/projects"||path==="/projects/")return projectsPage();if(path==="/tools")return toolsPage();if(path==="/tools/vault")return vaultToolPage();if(path==="/tools/python")return pythonToolPage();if(path==="/tools/fluid")return fluidToolPage();if(path==="/tools/model-inspector")return modelInspectorPage();if(path==="/tools/chemistry-editor")return chemEditorPage();if(path==="/tools/coolprop")return coolPropToolPage();if(path==="/tools/periodic")return periodicToolPage();if(path==="/tools/crystal")return crystalToolPage();if(path==="/mobile-preview")return mobilePreviewPage();if(path==="/settings/theme-studio/manual")return themeStudioPage("manual");if(path==="/settings/theme-studio/image")return themeStudioPage("image");const settingsMatch=path.match(/^\/settings(?:\/(appearance|connections|courses|engineering|privacy|advanced))?$/);if(settingsMatch){settingsSection=settingsMatch[1]||"appearance";return settingsPage();}const engineering=path.match(/^\/engineering(?:\/(model|hydro|structure|resistance|propulsion))?$/i);if(engineering){if(!engineering[1])return engineeringStartPage();const requested=engineering[1];engineeringMode=requested.charAt(0).toUpperCase()+requested.slice(1).toLowerCase();return engineeringPage()}
   // Only the start page falls through to the portfolio. A mistyped or outdated
   // link gets an explicit Not found page instead of silently showing the start page.
   if(isStartRoute(path))return portfolioPage();
-  return notFoundPage("There is no page at "+path.slice(0,120)+".",{route:"/portfolio",label:"Go to the start page"})}
+  return notFoundPage("Det finnes ingen side på "+path.slice(0,120)+".",{route:"/portfolio",label:"Til forsiden"})}
 window.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();globalSearch.open()}});window.addEventListener("hashchange",render);
 // No dialog outlives the page it was opened on, and a click beside one closes it.
 const closeDialogs=()=>document.querySelectorAll("dialog[open]").forEach(dialog=>dialog.close());

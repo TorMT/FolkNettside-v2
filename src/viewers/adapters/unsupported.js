@@ -1,13 +1,12 @@
-import {escapeHTML,extension} from "../utils.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {escapeHTML,extension} from "../utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 export async function render(container,resource){
   const ext=extension(resource.path||resource.url||resource.name||"");
   const path=resource.url||resource.path;
   container.innerHTML=`<section class="viewer-conversion-required">
-    <h2>${escapeHTML(ext?ext.toUpperCase():"Unknown file type")}</h2>
-    <p>No safe native browser preview is registered for this format.
-    The original bytes have not been interpreted as text or geometry.</p>
-    ${path?`<a class="btn" href="${escapeHTML(path)}" download>Download original file</a>`:""}
-    <p class="muted">You can open the original in an appropriate desktop application.</p>
+    <h2>${escapeHTML(ext?ext.toUpperCase():"Ukjent filtype")}</h2>
+    <p>Denne filtypen kan ikke forhåndsvises i nettleseren.</p>
+    ${path?`<a class="btn" href="${escapeHTML(path)}" download>Last ned originalfilen</a>`:""}
+    <p class="muted">Åpne filen i et program som støtter formatet.</p>
   </section>`;
-  return {info:`Unsupported preview · ${ext||"unknown type"} · download available`};
+  return {info:`Ingen forhåndsvisning · ${ext||"ukjent type"}`};
 }

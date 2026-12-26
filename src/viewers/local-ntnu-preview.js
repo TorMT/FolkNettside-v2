@@ -3,8 +3,8 @@
  * preview cannot fetch cross-origin content from GitHub Pages.
  * No upload, proxy or external account is involved.
  */
-import {extension} from "./utils.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {viewerKind} from "./registry.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {extension} from "./utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {viewerKind} from "./registry.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 const ORIGIN="https://tormt.folk.ntnu.no";
 const MAX_SIZE=55*1024*1024;
@@ -37,11 +37,11 @@ export function createNTNULocalPreview(resource,file,{makeURL=URL.createObjectUR
   if(!canRetryNTNUWithLocalFile(resource))throw Error("Unapproved NTNU preview");
   if(!file||typeof file.name!=="string"||!Number.isSafeInteger(file.size)||
      file.size<0||file.size>MAX_SIZE)
-    throw Error("Local file is missing or exceeds 55 MiB");
+    throw Error("Filen mangler eller er større enn 55 MiB");
   if(extension(file.name)!==extension(resource.name))
-    throw Error("Choose a file with the same extension as the NTNU resource");
+    throw Error("Velg en fil med samme filtype som hos NTNU");
   const path=makeURL(file);
   if(typeof path!=="string"||!path.startsWith("blob:"))
-    throw Error("Local browser preview URL unavailable");
+    throw Error("Nettleseren kunne ikke åpne den lokale filen");
   return {...resource,path,localPreview:true,remoteArchive:false};
 }

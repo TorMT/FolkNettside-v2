@@ -11,8 +11,8 @@ export function bindWorkspaceDrawers(root){
   if(!workspace||workspace.querySelector(".mobile-workspace-actions"))return ()=>{};
 
   const panels=[
-    {label:"Components",node:workspace.querySelector(".tree")},
-    {label:"Properties",node:workspace.querySelector(".inspector")}
+    {label:"Deler",node:workspace.querySelector(".tree")},
+    {label:workspace.dataset.view==="model"?"Valgt del":"Endre verdier",node:workspace.querySelector(".inspector")}
   ].filter(item=>item.node);
 
   if(!panels.length)return ()=>{};
@@ -46,7 +46,7 @@ export function bindWorkspaceDrawers(root){
   for(const [index,panel] of panels.entries()){
     const {label,node}=panel;
     const action=makeButton(label);
-    const close=makeButton("Close "+label,"mobile-panel-close");
+    const close=makeButton("Lukk "+label.toLowerCase(),"mobile-panel-close");
     const previousId=node.id;
     const generatedId=previousId||"mobile-workspace-drawer-"+index;
     if(!previousId)node.id=generatedId;

@@ -13,7 +13,7 @@
 .quiz-chapter-picker label{font-weight:700;font-size:13px}
 .quiz-chapter-picker select{min-width:220px;max-width:100%;padding:9px 12px;background:var(--surface-sunk);color:var(--ink);border:1px solid var(--line);border-radius:7px}
 .office-workbook-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 14px;margin-bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:9px}
-.office-workbook-toolbar .muted{font-size:12px}
+.office-workbook-toolbar .muted{font-size:14px}
 .office-workbook-toolbar .btn{margin-left:auto}
 .office-cell-formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;white-space:pre-wrap;overflow-wrap:anywhere}
 .office-cell-value[hidden],.office-cell-formula[hidden]{display:none!important}
@@ -56,11 +56,11 @@
 @media(max-width:600px){.vault-tool-page .panel-card{padding:14px}}
 
 /* Nested CAD parts/groups + Fusion-like keyboard and SpaceMouse controls. */
-.model-cad-shortcuts{font-size:12px;line-height:1.5;margin:8px 0;opacity:.85}
+.model-cad-shortcuts{font-size:14px;line-height:1.5;margin:8px 0;opacity:.85}
 .three-canvas:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .assembly-inspector{min-width:0;padding:12px 0;border-top:1px solid var(--line)}
 .assembly-inspector h3{margin:0 0 8px;font-size:15px}
-.assembly-inspector .muted{font-size:12px;line-height:1.55}
+.assembly-inspector .muted{font-size:14px;line-height:1.55}
 .cad-group-tree{display:grid;gap:2px;max-height:36vh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;padding:5px}
 .cad-group-tree .cad-group-node{min-width:0}
 .cad-group-tree .cad-group-header{cursor:pointer;list-style:none;position:relative;padding:0 0 0 16px}
@@ -68,7 +68,7 @@
 .cad-group-tree details[open]>.cad-group-header::before{transform:rotate(90deg)}
 .cad-group-tree .cad-group-header::-webkit-details-marker{display:none}
 .cad-group-tree .cad-group-children{display:grid;gap:2px;margin-left:13px;padding-left:5px;border-left:1px solid var(--line)}
-.cad-group-tree .cad-group-select,.cad-group-tree .cad-component-leaf{width:100%;box-sizing:border-box;min-height:34px;padding:7px 8px;border:0;border-radius:6px;text-align:left;display:block;background:transparent;color:var(--ink);cursor:pointer;font-size:12px}
+.cad-group-tree .cad-group-select,.cad-group-tree .cad-component-leaf{width:100%;box-sizing:border-box;min-height:34px;padding:7px 8px;border:0;border-radius:6px;text-align:left;display:block;background:transparent;color:var(--ink);cursor:pointer;font-size:14px}
 .cad-group-tree .cad-component-leaf{font-weight:400}
 .cad-group-tree .cad-group-select{font-weight:650}
 .cad-group-tree button:hover,.cad-group-tree button:focus-visible{background:var(--accent-soft)}
@@ -89,11 +89,11 @@
 .cad-import-bar{display:flex;align-items:end;flex-wrap:wrap;gap:12px;padding:15px;
   margin:16px 0 10px;background:var(--surface);border:1px solid var(--line);
   border-radius:12px}
-.cad-import-bar>label{display:grid;gap:6px;color:var(--ink-2);font-size:12px;min-width:170px}
+.cad-import-bar>label{display:grid;gap:6px;color:var(--ink-2);font-size:14px;min-width:170px}
 .cad-import-bar input[type="file"],.cad-import-bar select{max-width:100%;padding:8px;
   border:1px solid var(--line);border-radius:8px;background:var(--surface-sunk);color:var(--ink)}
 .cad-import-bar .btn{min-height:36px}
-#cad-import-status{margin:10px 2px;color:var(--ink-2);font-size:12px}
+#cad-import-status{margin:10px 2px;color:var(--ink-2);font-size:14px}
 .cad-geometry-stage{height:clamp(560px,72dvh,900px);min-height:560px;min-width:0;
   overflow:hidden;border:1px solid var(--line);border-radius:14px;
   background:var(--surface-sunk)}
@@ -102,18 +102,18 @@
   grid-template-columns:minmax(0,1fr) minmax(265px,315px)}
 .cad-geometry-stage .model-viewer-stage,.cad-geometry-stage .three-stage,
 .cad-geometry-stage .three-canvas{height:100%;min-height:0}
-.cad-geometry-stage .model-viewer-inspector{font-size:12px}
+.cad-geometry-stage .model-viewer-inspector{font-size:14px}
 .cad-geometry-stage .model-viewer-section{padding:14px;gap:9px}
 .cad-geometry-stage .model-viewer-section>strong{font-size:13px}
-.cad-geometry-stage .model-cad-shortcuts{font-size:11px;line-height:1.55}
-.cad-geometry-stage .model-viewer-actions button{font-size:11px;min-height:32px}
+.cad-geometry-stage .model-cad-shortcuts{font-size:13px;line-height:1.55}
+.cad-geometry-stage .model-viewer-actions button{font-size:13px;min-height:32px}
 .cad-geometry-stage .cad-group-tree{max-height:31vh}
 .cad-empty-state{height:100%;display:grid;place-content:center;text-align:center;
   justify-items:center;gap:12px;padding:25px;color:var(--ink-2)}
 .cad-empty-state strong{font-size:17px;color:var(--ink)}
 .cad-empty-state p{max-width:500px;margin:0;line-height:1.5}
 .cad-empty-state button{min-height:36px}
-.model-spacemouse-settings{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:11px}
+.model-spacemouse-settings{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px}
 .model-spacemouse-settings>label{display:flex;align-items:center;gap:5px}
 .model-spacemouse-settings input[type="range"]{width:112px}
 @media(max-width:900px){
@@ -134,7 +134,7 @@
 /* Explore regular-wave phase without claiming a six-DOF seakeeping solution. */
 .model-wave-actions .wave-phase-scrub{
   display:flex;align-items:center;flex-wrap:wrap;gap:7px;
-  min-width:190px;font-size:11px;color:var(--ink-2)
+  min-width:190px;font-size:13px;color:var(--ink-2)
 }
 .model-wave-actions .wave-phase-scrub input{width:min(150px,32vw);accent-color:var(--accent)}
 .model-wave-actions .wave-phase-scrub output{min-width:34px;text-align:right;
@@ -147,12 +147,12 @@
 .spacemouse-settings-title{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .spacemouse-settings-title>div{display:grid;gap:5px}
 .spacemouse-settings-title strong{font-size:15px}
-.spacemouse-settings-title small{font-size:11px;color:var(--ink-2)}
-.spacemouse-settings-card>.muted{font-size:11px;line-height:1.55;max-width:820px;margin:0}
+.spacemouse-settings-title small{font-size:13px;color:var(--ink-2)}
+.spacemouse-settings-card>.muted{font-size:13px;line-height:1.55;max-width:820px;margin:0}
 .spacemouse-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px}
 .spacemouse-pref{display:flex;align-items:center;justify-content:space-between;gap:9px;
   min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;
-  background:var(--surface-sunk);font-size:11px;color:var(--ink);min-width:0}
+  background:var(--surface-sunk);font-size:13px;color:var(--ink);min-width:0}
 .spacemouse-pref>span{flex:1;min-width:0}
 .spacemouse-pref input[type=range]{width:90px;min-width:65px;accent-color:var(--accent)}
 .spacemouse-pref output{min-width:28px;text-align:right;font-variant-numeric:tabular-nums}
@@ -160,12 +160,12 @@
   border:1px solid var(--line);color:var(--ink);background:var(--surface)}
 .spacemouse-toggle{justify-content:flex-start}
 .spacemouse-toggle input{accent-color:var(--accent)}
-.spacemouse-settings-card .settings-feedback{font-size:11px;color:var(--ink-2);min-height:0}
+.spacemouse-settings-card .settings-feedback{font-size:13px;color:var(--ink-2);min-height:0}
 .cad-view-presets{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
-.cad-view-presets .btn{font-size:11px;min-height:32px;padding:6px 10px}
+.cad-view-presets .btn{font-size:13px;min-height:32px;padding:6px 10px}
 [data-model-attitude-actions]{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-[data-model-attitude-actions] button{min-height:34px;padding:6px 9px;font-size:11px}
-.model-spacemouse-settings a{color:var(--accent);text-decoration:underline;font-size:11px}
+[data-model-attitude-actions] button{min-height:34px;padding:6px 9px;font-size:13px}
+.model-spacemouse-settings a{color:var(--accent);text-decoration:underline;font-size:13px}
 @media(max-width:660px){
  .spacemouse-fields{grid-template-columns:minmax(0,1fr)}
  .spacemouse-pref input[type=range]{width:110px}
@@ -176,14 +176,14 @@
 .model-wave-rao{margin:12px 0;padding:13px 14px;border:1px solid var(--line);
   border-radius:10px;background:var(--surface-sunk);display:grid;gap:9px}
 .model-wave-rao .model-wave-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.model-wave-rao .model-wave-actions strong{font-size:12px;color:var(--ink)}
-.model-wave-rao [data-wave-rao-status]{font-size:11px;line-height:1.6;margin:0;color:var(--ink-2);overflow-wrap:anywhere}
-.model-wave-rao code{font-size:10px;padding:2px 4px;border-radius:4px;
+.model-wave-rao .model-wave-actions strong{font-size:14px;color:var(--ink)}
+.model-wave-rao [data-wave-rao-status]{font-size:13px;line-height:1.6;margin:0;color:var(--ink-2);overflow-wrap:anywhere}
+.model-wave-rao code{font-size:13px;padding:2px 4px;border-radius:4px;
   background:var(--surface);word-break:break-word}
-.model-wave-rao [data-wave-rao-example]{font-size:11px;color:var(--accent);
+.model-wave-rao [data-wave-rao-example]{font-size:13px;color:var(--accent);
   text-decoration:underline;text-underline-offset:2px}
-.model-wave-rao .model-wave-note{margin:0;font-size:11px;line-height:1.5}
-.model-wave-rao [data-wave-rao-remove]{min-height:32px;font-size:11px}
+.model-wave-rao .model-wave-note{margin:0;font-size:13px;line-height:1.5}
+.model-wave-rao [data-wave-rao-remove]{min-height:32px;font-size:13px}
 
 
 /* Unobtrusive first-visit analytics opt-in: no dashboard or counters. */
@@ -193,10 +193,10 @@
   padding:14px 16px;border:1px solid var(--line);border-radius:12px;
   background:var(--surface);color:var(--ink);
   box-shadow:0 12px 32px rgb(0 0 0 / .16)}
-.analytics-consent-notice p{flex:1 1 260px;margin:0;font-size:12px;line-height:1.55}
+.analytics-consent-notice p{flex:1 1 260px;margin:0;font-size:14px;line-height:1.55}
 .analytics-consent-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
-.analytics-consent-actions .btn{min-height:34px;padding:7px 11px;font-size:12px}
-.analytics-consent-actions a{font-size:11px;text-decoration:underline;color:var(--accent)}
+.analytics-consent-actions .btn{min-height:34px;padding:7px 11px;font-size:14px}
+.analytics-consent-actions a{font-size:13px;text-decoration:underline;color:var(--accent)}
 @media(max-width:590px){
  .analytics-consent-notice{bottom:max(6px,env(safe-area-inset-bottom));
    padding:11px 12px;gap:10px}
@@ -212,26 +212,26 @@
 .lecture-controls>select{flex:0 1 220px}
 .lecture-controls>input,.lecture-controls>select{padding:9px 11px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:var(--surface)}
 .lecture-only-unwatched{display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
-.lecture-count{font-size:12px}
+.lecture-count{font-size:14px}
 .lecture-groups{display:grid;gap:10px}
 .lecture-group{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
 .lecture-group>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;cursor:pointer}
 .lecture-group>summary strong{min-width:0;overflow-wrap:anywhere}
 .lecture-group-description{margin:0;padding:5px 14px 12px;line-height:1.5;font-size:13px}
-.lecture-group-complete{margin:0 14px 8px;font-size:12px}
+.lecture-group-complete{margin:0 14px 8px;font-size:14px}
 .lecture-list{display:grid;gap:2px;padding:0 9px 10px}
 .lecture-entry{display:flex;align-items:center;gap:10px;padding:8px 5px;border-top:1px solid var(--line)}
 .lecture-entry.is-active{outline:1px solid var(--accent);border-radius:8px}
 .lecture-open{flex:1 1 auto;min-width:0;display:grid;gap:4px;padding:5px 4px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
 .lecture-open strong{font-size:13px;overflow-wrap:anywhere}
-.lecture-open small{font-size:11px;overflow-wrap:anywhere}
-.lecture-watch{flex:0 0 auto;font-size:12px}
+.lecture-open small{font-size:13px;overflow-wrap:anywhere}
+.lecture-watch{flex:0 0 auto;font-size:14px}
 .lecture-player{display:grid;gap:10px;min-width:0}
 .lecture-player:empty{display:none}
 .lecture-player h3,.lecture-player p{margin:0}
 .lecture-embed{width:100%;aspect-ratio:16/9;min-height:220px;border:0;border-radius:12px;background:#101827}
 .lecture-player .btn{justify-self:start}
-@media(max-width:600px){.lecture-library{padding:10px 8px;gap:12px}.lecture-controls>input,.lecture-controls>select{flex-basis:100%;width:100%}.lecture-entry{align-items:start}.lecture-watch{font-size:11px}}
+@media(max-width:600px){.lecture-library{padding:10px 8px;gap:12px}.lecture-controls>input,.lecture-controls>select{flex-basis:100%;width:100%}.lecture-entry{align-items:start}.lecture-watch{font-size:13px}}
 
 /* Optional, opt-in NTNU PHP quiz leaderboard. */
 .quiz-leaderboard{margin-top:1.5rem;border-top:1px solid var(--border,rgba(120,140,160,.25));padding-top:1rem}
@@ -314,8 +314,8 @@
  .viewer-head{align-items:stretch;flex-direction:column;gap:6px;padding:7px 11px}
  .viewer-head>div:first-child{min-width:0;max-width:100%}
  .viewer-head>div:first-child>strong{display:block;max-width:100%;
-   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
- .viewer-breadcrumb{min-width:0;max-width:100%;font-size:11px;gap:4px}
+   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+ .viewer-breadcrumb{min-width:0;max-width:100%;font-size:13px;gap:4px}
  .viewer-head-actions{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%}
  .viewer-file-actions{order:1;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
  .viewer-head #open-original{display:inline-flex!important}
@@ -325,17 +325,17 @@
    justify-content:space-between;gap:5px;border:0;padding:0;min-width:0}
  .viewer-siblings a{min-width:0;max-width:42%;overflow:hidden;text-overflow:ellipsis;
    white-space:nowrap}
- .viewer-sibling-count{flex:0 0 auto;font-size:11px}
+ .viewer-sibling-count{flex:0 0 auto;font-size:13px}
  .viewer-sibling-placeholder{flex:0 0 8px}
 }
 @media(max-width:360px){
  .viewer-head{padding:6px 8px}
- .viewer-head-actions .btn{font-size:11px;padding:7px 8px}
+ .viewer-head-actions .btn{font-size:13px;padding:7px 8px}
  .viewer-toolbar{gap:5px}
 }
 
 /* No-upload recovery after NTNU CORS errors, mobile-first touch area. */
-.viewer-local-status{font-size:12px;max-width:100%;overflow-wrap:anywhere}
+.viewer-local-status{font-size:14px;max-width:100%;overflow-wrap:anywhere}
 .viewer-error-actions #viewer-choose-local,
 .viewer-readonly-fallback #viewer-choose-local{min-height:44px;white-space:normal}
 @media(max-width:390px){

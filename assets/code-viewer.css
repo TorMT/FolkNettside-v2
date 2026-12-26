@@ -54,7 +54,7 @@
 .notebook-workbench .notebook-markdown blockquote{padding:4px 14px;border-left:3px solid var(--accent);margin:10px 0;color:var(--ink-2)}
 .notebook-workbench .notebook-markdown ul,.notebook-workbench .notebook-markdown ol{padding-left:1.6rem;margin:9px 0}
 @media(max-width:760px){
- .vscode-python-cell .python-code-preview,.vscode-python-cell .python-code-edit,.vscode-python-cell .python-code-edit-highlight,.vscode-python-cell .python-edit-gutter{font-size:12px}
+ .vscode-python-cell .python-code-preview,.vscode-python-cell .python-code-edit,.vscode-python-cell .python-code-edit-highlight,.vscode-python-cell .python-edit-gutter{font-size:14px}
  .vscode-python-cell .python-code-line,.vscode-python-cell .python-editor-stage{grid-template-columns:36px minmax(0,1fr)}
  .vscode-python-cell .python-code-content{padding:0 10px}
  .vscode-python-cell .python-code-number{padding-right:6px}
@@ -85,7 +85,7 @@
 .notebook-workbench .notebook-code-collapsed .python-cell-body{display:none}
 .notebook-workbench .notebook-code-collapsed .python-code-stats{display:none}
 @media(max-width:760px){
- .code-shell .code-view{font-size:12px}
+ .code-shell .code-view{font-size:14px}
  .code-shell .code-line{grid-template-columns:36px minmax(0,1fr)}
  .code-shell .code-line-text{padding:0 9px}
 }
@@ -97,7 +97,7 @@
 .viewer--source.viewer--source-info .viewer-main{grid-template-columns:minmax(0,1fr) minmax(220px,260px)}
 .viewer--source.viewer--source-info .viewer-panel{display:block}
 .viewer--source .viewer-status span:last-child{display:none}
-.viewer--source .viewer-status{font-size:11px}
+.viewer--source .viewer-status{font-size:13px}
 .viewer--source #viewer-source-info[aria-expanded="true"]{
  background:var(--surface-sunk);border-color:var(--accent);color:var(--ink)
 }
@@ -110,8 +110,8 @@
 .vscode-python-cell .python-editor-line{display:block;min-height:1.5em;line-height:1.5}
 .vscode-python-cell .python-edit-gutter span{min-height:1.5em;line-height:1.5}
 .vscode-python-cell .python-cell-toolbar{gap:6px;padding:7px 10px}
-.vscode-python-cell .python-cell-toolbar strong{font-size:12px;overflow-wrap:anywhere}
-.vscode-python-cell .python-code-stats{font-size:11px}
+.vscode-python-cell .python-cell-toolbar strong{font-size:14px;overflow-wrap:anywhere}
+.vscode-python-cell .python-code-stats{font-size:13px}
 .code-shell .code-view{line-height:1.5}
 .code-shell .code-line{min-height:1.5em;line-height:1.5}
 @media(max-width:760px){
@@ -122,7 +122,7 @@
    box-sizing:border-box;width:min(320px,100%);max-height:100%;
    overflow:auto;box-shadow:-12px 0 28px rgba(0,0,0,.25)
  }
- .vscode-python-cell .python-code-preview{font-size:12px;line-height:1.5}
+ .vscode-python-cell .python-code-preview{font-size:14px;line-height:1.5}
  .vscode-python-cell .python-code-line{grid-template-columns:36px minmax(0,1fr)}
  .vscode-python-cell .python-code-number{padding-right:6px}
  .vscode-python-cell .python-code-content{padding:0 9px}

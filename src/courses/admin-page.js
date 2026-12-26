@@ -1,6 +1,6 @@
-import {escapeHTML as esc} from "../viewers/utils.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {checkCourseAdmin,saveCourseLabel,deleteCourseLabel} from "../platform/folk-course-admin.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {getFolkAccountSnapshot,initializeFolkAccount} from "../platform/folkside-auth.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {escapeHTML as esc} from "../viewers/utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {checkCourseAdmin,saveCourseLabel,deleteCourseLabel} from "../platform/folk-course-admin.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {getFolkAccountSnapshot,initializeFolkAccount} from "../platform/folkside-auth.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 export function courseAdminTargets(course){
   if(!course||!Number.isInteger(Number(course.semester))||!course.code)return [];
@@ -47,14 +47,14 @@ export async function mountCourseAdmin(host,{semesters=[]}={}){
   }
   if(!host.isConnected)return;
   if(!admin){
-    host.innerHTML='<p>Denne kontoen har ikke administratorrettigheter. Bare en konto som er gitt tilgang i Supabase kan endre fagdata.</p>';
+    host.innerHTML='<p>Denne kontoen har ikke administratorrettigheter. Bare kontoer som har fått tilgang, kan endre fagene.</p>';
     return;
   }
   const courses=semesters.flatMap(semester=>(semester.courses||[])
     .map(course=>({...course,semester:Number(semester.id)})));
   if(!courses.length){host.textContent="Ingen fag er tilgjengelige.";return}
   host.innerHTML='<div class="course-admin">'+
-    '<p>Her endres bare navn og beskrivelser som vises på FolkNettside. Originalfiler og stier på NTNU forblir urørt.</p>'+
+    '<p>Filene og mappene hos NTNU endres ikke.</p>'+
     '<label for="admin-course-select">Fag</label>'+
     '<select id="admin-course-select">'+courses.map((course,index)=>
       '<option value="'+index+'">'+esc(course.semester+" · "+course.title)+'</option>').join("")+'</select>'+
@@ -63,7 +63,7 @@ export async function mountCourseAdmin(host,{semesters=[]}={}){
     '<label for="admin-label-value">Nytt visningsnavn / beskrivelse</label>'+
     '<textarea rows="3" id="admin-label-value" maxlength="300" spellcheck="true"></textarea>'+
     '<div class="course-admin-actions">'+
-      '<button class="btn primary" id="admin-save-label" type="button">Lagre i Supabase</button>'+
+      '<button class="btn primary" id="admin-save-label" type="button">Lagre</button>'+
       '<button class="btn" id="admin-delete-label" type="button">Tilbakestill til standardnavn</button>'+
     '</div><p id="admin-status" role="status"></p></div>';
   const courseSelect=host.querySelector("#admin-course-select");
@@ -91,8 +91,8 @@ export async function mountCourseAdmin(host,{semesters=[]}={}){
     const item=selected();
     if(!item)return;
     const value=input.value.trim();
-    if(!remove&&(!value||value.length>input.maxLength)){status.textContent="Ugyldig eller tom verdi.";return}
-    if(remove&&!window.confirm("Fjerne denne overstyringen? Standardnavnet blir brukt igjen."))return;
+    if(!remove&&(!value||value.length>input.maxLength)){status.textContent="Feltet er tomt eller teksten er for lang.";return}
+    if(remove&&!window.confirm("Gå tilbake til standardnavnet?"))return;
     busy(true);
     status.textContent=remove?"Tilbakestiller …":"Lagrer …";
     try{

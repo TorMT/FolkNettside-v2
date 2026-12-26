@@ -1,5 +1,5 @@
-import {localVideoProgress} from "../../video/progress-store.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {previewContentURL} from "../utils.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {localVideoProgress} from "../../video/progress-store.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {previewContentURL} from "../utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 export async function render(container,resource){
   const wrap=document.createElement("div");
@@ -29,9 +29,9 @@ export async function render(container,resource){
     const onMetadata=()=>{
       if(saved.position>0&&saved.position<video.duration-2){
         video.currentTime=Math.min(saved.position,Math.max(0,video.duration-1));
-        resume.textContent=`Resumed at ${formatTime(video.currentTime)}`;
+        resume.textContent=`Fortsetter fra ${formatTime(video.currentTime)}`;
       }else if(saved.watched){
-        resume.textContent="Watched";
+        resume.textContent="Sett";
       }
       finish(Number.isFinite(video.duration)?video.duration:null);
     };
@@ -57,17 +57,17 @@ export async function render(container,resource){
   });
   video.addEventListener("ended",()=>{
     localVideoProgress.write(resource,{position:0,duration:video.duration,watched:true,updatedAt:Date.now()});
-    resume.textContent="Watched";
+    resume.textContent="Sett";
   });
 
   return {
-    info:duration?`Video · ${formatTime(duration)} · local progress enabled`:"Video · local progress enabled",
+    info:duration?`Video · ${formatTime(duration)} · fremdriften lagres i nettleseren`:"Video · fremdriften lagres i nettleseren",
     actions:{
       resetProgress(){
         localVideoProgress.clear(resource);
         saved={};
         try{video.currentTime=0}catch{}
-        resume.textContent="Progress reset";
+        resume.textContent="Fremdriften er nullstilt";
       }
     }
   };

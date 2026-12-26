@@ -1,11 +1,11 @@
-import {renderFusionPackage} from "../fusion-package-view.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {extension,previewContentURL} from "../utils.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {renderFusionPackage} from "../fusion-package-view.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {extension,previewContentURL} from "../utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 export async function render(container,resource){
  const source=previewContentURL(resource);
  const kind=extension(resource.localPreview===true?resource.name:(source||resource.name));
  if(kind!=="f3d"&&kind!=="f3z")throw Error("Not a Fusion archive");
- container.textContent="Reading Fusion archive locally…";
+ container.textContent="Leser Fusion-arkivet …";
  const response=await fetch(source);
  if(!response.ok)throw Error("Fusion archive HTTP "+response.status);
  const reported=Number(response.headers.get("content-length"));

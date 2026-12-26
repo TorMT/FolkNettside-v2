@@ -1,5 +1,5 @@
-import {getJSZip} from "../../vendor/jszip.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {escapeHTML,fetchBoundedBuffer,previewContentURL} from "../utils.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {getJSZip} from "../../vendor/jszip.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {escapeHTML,fetchBoundedBuffer,previewContentURL} from "../utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 export async function render(container,resource){
  const path=previewContentURL(resource);
  const buffer=await fetchBoundedBuffer(path,{maxBytes:80_000_000});
@@ -12,11 +12,11 @@ export async function render(container,resource){
  const entries=all.filter(entry=>!entry.dir);
  const list=entries.slice(0,3000);
  container.innerHTML=`<section class="archive-viewer">
-   <div class="archive-viewer-head"><strong>Archive contents</strong>
-     <span>${entries.length} files${entries.length>list.length?" · showing first 3000":""}</span></div>
-   <input class="archive-viewer-search" type="search" placeholder="Filter filenames" aria-label="Filter archive">
-   <div class="archive-viewer-scroll"><table class="data-table"><thead><tr><th>File</th><th>Size</th><th>Action</th></tr></thead><tbody></tbody></table></div>
-   <p class="muted">Files are only extracted when clicked. Do not run code from unknown archives.</p>
+   <div class="archive-viewer-head"><strong>Innhold i arkivet</strong>
+     <span>${entries.length} filer${entries.length>list.length?" · viser de første 3000":""}</span></div>
+   <input class="archive-viewer-search" type="search" placeholder="Filtrer på filnavn" aria-label="Filtrer på filnavn">
+   <div class="archive-viewer-scroll"><table class="data-table"><thead><tr><th>Fil</th><th>Størrelse</th><th>Handling</th></tr></thead><tbody></tbody></table></div>
+   <p class="muted">Filer pakkes bare ut når du klikker. Ikke kjør kode fra ukjente arkiver.</p>
  </section>`;
  const tbody=container.querySelector("tbody"),filter=container.querySelector("input");
  const blobUrls=new Set();
@@ -27,8 +27,8 @@ export async function render(container,resource){
      row=>row.entry.name.toLocaleLowerCase().includes(term)).slice(0,500);
    tbody.innerHTML=visible.map(({entry,index})=>`<tr>
       <td>${escapeHTML(entry.name)}</td><td>${fmt(entry._data?.uncompressedSize)}</td>
-      <td><button data-archive-index="${index}" type="button">Extract</button></td></tr>`).join("");
-   if(!visible.length)tbody.innerHTML='<tr><td colspan="3">No matching files</td></tr>';
+      <td><button data-archive-index="${index}" type="button">Pakk ut</button></td></tr>`).join("");
+   if(!visible.length)tbody.innerHTML='<tr><td colspan="3">Ingen filer passer</td></tr>';
  }
  filter.addEventListener("input",draw);
  const extract=async event=>{
@@ -37,19 +37,19 @@ export async function render(container,resource){
    const entry=list[Number(btn.dataset.archiveIndex)];
    if(!entry)return;
    const size=entry._data?.uncompressedSize;
-   if(!Number.isFinite(size)||size<0||size>12_000_000){btn.textContent="Too large or unknown size";return}
-   btn.disabled=true;btn.textContent="Extracting…";
+   if(!Number.isFinite(size)||size<0||size>12_000_000){btn.textContent="For stor eller ukjent størrelse";return}
+   btn.disabled=true;btn.textContent="Pakker ut …";
    try{
      const blob=await entry.async("blob");
      if(blob.size>12_000_000)throw new Error("Too large");
      const url=URL.createObjectURL(blob);blobUrls.add(url);
      const link=document.createElement("a");link.href=url;
      link.download=entry.name.split("/").pop()||"archive-file";
-     link.click();btn.textContent="Downloaded";
-   }catch{btn.textContent="Could not extract"}
+     link.click();btn.textContent="Lastet ned";
+   }catch{btn.textContent="Kunne ikke pakke ut"}
    finally{btn.disabled=false}
  };
  tbody.addEventListener("click",extract);draw();
- return {info:`ZIP archive · ${entries.length} files · searchable inventory`,
+ return {info:`ZIP-arkiv · ${entries.length} filer`,
    cleanup:()=>{tbody.removeEventListener("click",extract);for(const url of blobUrls)URL.revokeObjectURL(url)}};
 }

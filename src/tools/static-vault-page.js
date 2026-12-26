@@ -1,32 +1,28 @@
-import {encryptVault} from "../viewers/vault-core.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {encryptVault} from "../viewers/vault-core.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 function downloadBlob(blob,filename){
  const url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download=filename;a.click();
  setTimeout(()=>URL.revokeObjectURL(url),800);
 }
 export function staticVaultPageHTML(){
- return `<main class="tool-page vault-tool-page"><div class="crumbs">Tools / Encrypted resources</div>
- <header class="tool-header"><div><span class="project-kicker">Privacy on a static site</span>
- <h1>Encrypt a resource</h1><p>Encrypt locally before including the result in a public GitHub Pages course folder.
- The original file and passphrase never leave this browser. No Google login or backend required.</p></div></header>
- <section class="panel-card brew-card"><h2>Create .vault.json</h2>
+ return `<main class="tool-page vault-tool-page"><p class="crumbs"><a href="#/tools">Verktøy</a></p>
+ <header class="tool-intro"><div><h1>Krypter en fil</h1>
+ <p>Lås en fil med passord før du legger den ut. Krypteringen skjer i nettleseren, og verken filen eller passordet sendes noe sted.</p></div></header>
  <form id="vault-encrypt-form" class="vault-form">
- <label>File to encrypt (up to 25 MiB)<input id="vault-source" type="file" required></label>
- <label>Strong passphrase (20+ characters)<input id="vault-passphrase" type="password"
+ <label>Fil (høyst 25 MiB)<input id="vault-source" type="file" required></label>
+ <label>Passord (minst 20 tegn)<input id="vault-passphrase" type="password"
  autocomplete="new-password" minlength="20" maxlength="512" required></label>
- <label>Repeat passphrase<input id="vault-confirm" type="password"
+ <label>Gjenta passordet<input id="vault-confirm" type="password"
  autocomplete="new-password" minlength="20" maxlength="512" required></label>
- <button type="submit" class="btn primary">Encrypt locally</button>
- </form><p id="vault-encrypt-status" role="status" aria-live="polite"></p>
- </section>
- <section class="panel-card brew-card"><h2>Publish securely</h2>
- <p>Download the generated encrypted file. Only add that <code>.vault.json</code> file
- to a public course folder and run SiteUpdater. Keep the original private and
- share its passphrase separately. Students can open the file in the Courses viewer
- and unlock it locally.</p>
- <p><strong>Limit:</strong> Because ciphertext is public, weak passphrases can be attacked offline.
- Encryption cannot revoke a shared key, distinguish individual users or prevent redistribution
- after decryption. Highly sensitive documents must stay outside GitHub Pages.</p></section></main>`;
+ <button type="submit" class="btn primary">Krypter filen</button>
+ <p id="vault-encrypt-status" role="status" aria-live="polite"></p>
+ </form>
+ <section class="vault-notes"><h2>Når du deler filen</h2>
+ <p>Du får lastet ned en <code>.vault.json</code>-fil. Legg bare den i den offentlige fagmappen og kjør SiteUpdater.
+ Behold originalen for deg selv og send passordet en annen vei. De som får det, åpner filen i fagvisningen.</p>
+ <p><strong>Begrensninger:</strong> Den krypterte filen er offentlig, så svake passord kan gjettes uten at noen merker det.
+ Du kan ikke trekke tilbake et passord du har delt, se hvem som har åpnet filen eller hindre at innholdet kopieres videre.
+ Svært sensitive dokumenter skal ikke legges ut.</p></section></main>`;
 }
 export function bindStaticVaultPage(root){
  const form=root.querySelector("#vault-encrypt-form"),status=root.querySelector("#vault-encrypt-status");
@@ -38,16 +34,17 @@ export function bindStaticVaultPage(root){
   const password=form.querySelector("#vault-passphrase"),confirm=form.querySelector("#vault-confirm");
   const phrase=password.value;
   password.value="";const match=confirm.value;confirm.value="";
-  if(!file){status.textContent="Choose a local file";return}
-  if(phrase!==match){status.textContent="Passphrases do not match";return}
-  if(file.size>25*1024*1024){status.textContent="File exceeds 25 MiB";return}
-  button.disabled=true;status.textContent="Deriving key and encrypting on this device…";
+  if(!file){status.textContent="Velg en fil først";return}
+  if(!file.size){status.textContent="Filen er tom";return}
+  if(phrase!==match){status.textContent="Passordene er ikke like";return}
+  if(file.size>25*1024*1024){status.textContent="Filen er større enn 25 MiB";return}
+  button.disabled=true;status.textContent="Krypterer …";
   try{
     const result=await encryptVault(await file.arrayBuffer(),phrase,{mime:file.type});
     if(disposed)return;
     downloadBlob(new Blob([JSON.stringify(result)+"\n"],{type:"application/json"}),"protected-resource.vault.json");
-    status.textContent="Encrypted archive downloaded. Keep the original file off the public site.";
-  }catch(error){if(!disposed)status.textContent=String(error?.message||error)}
+    status.textContent="Den krypterte filen er lastet ned. Ikke legg originalen ut.";
+  }catch(error){if(!disposed)status.textContent="Kunne ikke kryptere filen ("+String(error?.message||error)+")"}
   finally{button.disabled=false}
  };
  form.addEventListener("submit",onSubmit);

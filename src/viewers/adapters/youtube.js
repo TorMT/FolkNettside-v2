@@ -1,5 +1,5 @@
-import {getYouTubeAPI} from "../../vendor/youtube.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {localVideoProgress} from "../../video/progress-store.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {getYouTubeAPI} from "../../vendor/youtube.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {localVideoProgress} from "../../video/progress-store.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 export function youtubeVideoId(value){
   const raw=String(value||"").trim();
@@ -46,9 +46,9 @@ export async function render(container,resource){
           const duration=Number(event.target.getDuration())||0;
           if(saved.position>0&&saved.position<duration-2){
             event.target.seekTo(Math.min(saved.position,Math.max(0,duration-1)),true);
-            resume.textContent=`Resumed at ${formatTime(saved.position)}`;
+            resume.textContent=`Fortsetter fra ${formatTime(saved.position)}`;
           }else if(saved.watched){
-            resume.textContent="Watched";
+            resume.textContent="Sett";
           }
           timer=setInterval(()=>{
             const position=Number(event.target.getCurrentTime())||0;
@@ -66,7 +66,7 @@ export async function render(container,resource){
           if(event.data===YT.PlayerState.ENDED){
             const duration=Number(event.target.getDuration())||0;
             localVideoProgress.write(resource,{position:0,duration,watched:true,updatedAt:Date.now()});
-            resume.textContent="Watched";
+            resume.textContent="Sett";
           }
         },
         onError:event=>reject(new Error(`YouTube player error ${event.data}`))
@@ -76,13 +76,13 @@ export async function render(container,resource){
 
   const duration=await ready;
   return {
-    info:`YouTube · ${formatTime(duration)} · local progress enabled`,
+    info:`YouTube · ${formatTime(duration)} · fremdriften lagres i nettleseren`,
     actions:{
       resetProgress(){
         localVideoProgress.clear(resource);
         saved={};
         try{player?.seekTo(0,true)}catch{}
-        resume.textContent="Progress reset";
+        resume.textContent="Fremdriften er nullstilt";
       }
     },
     cleanup(){

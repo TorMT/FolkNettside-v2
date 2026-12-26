@@ -1,10 +1,10 @@
-import {PROPERTY_DEFINITIONS,categories,enrichElement,filterElements,formattedProperty,propertyValue,stateAtTemperature,uniqueValues} from "./periodic-table-core.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {PROPERTY_DEFINITIONS,categories,enrichElement,filterElements,formattedProperty,propertyValue,stateAtTemperature,uniqueValues} from "./periodic-table-core.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 let fixturePromise;
 export function loadPeriodicFixture(path="./data/periodic-table.json"){
   if(!fixturePromise){
     fixturePromise=fetch(path).then(async response=>{
-      if(!response.ok)throw new Error(`HTTP ${response.status} while loading ${path}`);
+      if(!response.ok)throw new Error(`HTTP ${response.status} ved lasting av ${path}`);
       const payload=await response.json();
       const list=Array.isArray(payload)?payload:(payload.elements||[]);
       return list.map(enrichElement);
@@ -15,6 +15,60 @@ export function loadPeriodicFixture(path="./data/periodic-table.json"){
 
 function esc(value){
   return String(value??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+}
+
+const PROPERTY_NAMES={
+  atomic_mass:"Atommasse",density:"Tetthet",melt:"Smeltepunkt",boil:"Kokepunkt",
+  electronegativity_pauling:"Elektronegativitet",atomic_radius:"Atomradius",
+  first_ionization:"1. ioniseringsenergi",electron_affinity:"Elektronaffinitet"
+};
+// Category key, label and colour class. The "unknown, ..." categories share one.
+const CATEGORY_NAMES={
+  "alkali metal":["Alkalimetall","alkali"],"alkaline earth metal":["Jordalkalimetall","earth"],
+  "transition metal":["Innskuddsmetall","transition"],"post-transition metal":["Annet metall","post"],
+  metalloid:["Halvmetall","metalloid"],"diatomic nonmetal":["Toatomig ikke-metall","diatomic"],
+  "polyatomic nonmetal":["Fleratomig ikke-metall","poly"],"noble gas":["Edelgass","noble"],
+  lanthanide:["Lantanoide","lanthanide"],actinide:["Aktinoide","actinide"]
+};
+const UNKNOWN_CATEGORIES={
+  "unknown, but predicted to be an alkali metal":"Ukjent, ventet alkalimetall",
+  "unknown, predicted to be noble gas":"Ukjent, ventet edelgass",
+  "unknown, probably metalloid":"Ukjent, trolig halvmetall",
+  "unknown, probably post-transition metal":"Ukjent, trolig annet metall",
+  "unknown, probably transition metal":"Ukjent, trolig innskuddsmetall"
+};
+const MATERIAL_NAMES={metal:"Metall",nonmetal:"Ikke-metall",metalloid:"Halvmetall"};
+const PHASE_NAMES={solid:"Fast stoff",liquid:"Væske",gas:"Gass",unknown:"Ukjent"};
+const CRYSTAL_NAMES={
+  bcc:"BCC (romsentrert kubisk)",fcc:"FCC (flatesentrert kubisk)",hcp:"HCP (tettpakket heksagonal)",
+  cubic:"Kubisk",hexagonal:"Heksagonal",rhombohedral:"Romboedrisk",orthorhombic:"Ortorombisk",
+  tetragonal:"Tetragonal",molecular:"Molekylær",unknown:"Ukjent"
+};
+// Soft hyphens so long names break cleanly inside a narrow cell.
+const BREAKS={Beryllium:"Beryl|lium",Germanium:"Germa|nium",Magnesium:"Magne|sium",Aluminium:"Alumi|nium",Strontium:"Stron|tium",Zirkonium:"Zirko|nium",Technetium:"Techne|tium",Ruthenium:"Ruthe|nium",Palladium:"Palla|dium",Molybden:"Molyb|den",Kvikksølv:"Kvikk|sølv",Praseodym:"Praseo|dym",Promethium:"Prome|thium",Gadolinium:"Gadoli|nium",Dysprosium:"Dyspro|sium",Ytterbium:"Ytter|bium",Lutetium:"Lute|tium",Protactinium:"Prot|actinium",Neptunium:"Nep|tunium",Plutonium:"Pluto|nium",Americium:"Ameri|cium",Berkelium:"Berke|lium",Californium:"Califor|nium",Einsteinium:"Einstei|nium",Mendelevium:"Mende|levium",Lawrencium:"Lawren|cium",Rutherfordium:"Ruther|fordium",Seaborgium:"Sea|borgium",Meitnerium:"Meit|nerium",Darmstadtium:"Darm|stadtium",Røntgenium:"Rønt|genium",Copernicium:"Coper|nicium",Flerovium:"Flero|vium",Moscovium:"Mosco|vium",Livermorium:"Liver|morium",Oganesson:"Oga|nesson",Ununennium:"Unun|ennium",Lantanoide:"Lanta|noide",Samarium:"Sama|rium",Europium:"Euro|pium",Actinium:"Acti|nium",Francium:"Fran|cium",Scandium:"Scan|dium",Vanadium:"Vana|dium",Rubidium:"Rubi|dium",Polonium:"Polo|nium",Thallium:"Thal|lium",Nihonium:"Niho|nium",Hydrogen:"Hydro|gen",Nitrogen:"Nitro|gen"};
+
+const decimal=text=>String(text).replace(".",",");
+const nameOf=element=>element.name_no||element.name;
+const categoryName=value=>CATEGORY_NAMES[value]?.[0]||UNKNOWN_CATEGORIES[value]||"Ukjent";
+const categoryClass=value=>CATEGORY_NAMES[value]?.[1]||"unknown";
+
+function detailHTML(element,temperature){
+  const value=key=>esc(decimal(formattedProperty(element,key)));
+  const phase=stateAtTemperature(element,temperature);
+  return `<aside class="periodic-detail" tabindex="-1" aria-label="${esc(nameOf(element))}">
+    <header>
+      <div class="periodic-detail-symbol"><span>${element.number}</span>${esc(element.symbol)}</div>
+      <div><h2>${esc(nameOf(element))}</h2><p>${esc(categoryName(element.category))} · ${PHASE_NAMES[phase]} ved ${temperature} K</p></div>
+      <button class="btn" id="periodic-clear-selection">Lukk</button>
+    </header>
+    <dl>
+      ${Object.keys(PROPERTY_NAMES).map(key=>`<div><dt>${PROPERTY_NAMES[key]}</dt><dd>${value(key)}</dd></div>`).join("")}
+      <div><dt>Krystallstruktur</dt><dd>${esc(CRYSTAL_NAMES[element.crystal_structure]||element.crystal_structure)}</dd></div>
+      <div class="wide"><dt>Elektronkonfigurasjon</dt><dd>${esc(element.electron_configuration||"—")}</dd></div>
+    </dl>
+    ${element.summary?`<details class="periodic-summary"><summary>Om grunnstoffet (engelsk tekst)</summary><p lang="en">${esc(element.summary)}</p></details>`:""}
+    ${element.source?`<a class="periodic-source" href="${esc(element.source)}" target="_blank" rel="noopener">Les på engelsk Wikipedia ↗</a>`:""}
+  </aside>`;
 }
 
 export function periodicTableHTML(elements,state={}){
@@ -32,75 +86,58 @@ export function periodicTableHTML(elements,state={}){
   const filtered=filterElements(elements,{search,phase,category,material,period,group,crystal,quick});
   const visible=new Set(filtered.map(item=>item.number));
   const selected=elements.find(item=>item.number===selectedNumber)||null;
-  const cats=categories(elements);
-  const materials=uniqueValues(elements,"material_tag");
-  const periods=uniqueValues(elements,"period",{numeric:true});
-  const groups=uniqueValues(elements,"group",{numeric:true});
-  const crystals=uniqueValues(elements,"crystal_structure");
+  const definition=PROPERTY_DEFINITIONS[property]||PROPERTY_DEFINITIONS.atomic_mass;
+  const unit=definition.unit==="Pauling"?"Paulings skala":definition.unit;
 
   const cells=elements.map(element=>{
-    const isVisible=visible.has(element.number);
     const phaseAtTemp=stateAtTemperature(element,temperature);
-    return `<button class="periodic-element ${isVisible?"":"filtered"} ${selected?.number===element.number?"selected":""}" data-element="${element.number}" style="grid-column:${element.group};grid-row:${element.period}">
+    const shown=formattedProperty(element,property);
+    const number=shown==="—"?shown:decimal(shown.split(" ")[0]);
+    const name=nameOf(element);
+    const label=`${element.number} ${name} (${element.symbol}), ${PROPERTY_NAMES[property].toLowerCase()} ${decimal(shown)}, ${PHASE_NAMES[phaseAtTemp].toLowerCase()}`;
+    return `<button class="periodic-element cat-${categoryClass(element.category)} phase-${phaseAtTemp} ${visible.has(element.number)?"":"filtered"} ${selected?.number===element.number?"selected":""}" data-element="${element.number}" title="${esc(label)}" aria-label="${esc(label)}" aria-pressed="${selected?.number===element.number}" style="grid-column:${element.xpos||element.group};grid-row:${element.ypos||element.period}">
       <span class="periodic-number">${element.number}</span>
       <strong>${esc(element.symbol)}</strong>
-      <small>${esc(element.name)}</small>
-      <span class="periodic-property">${esc(formattedProperty(element,property))}</span>
-      <span class="periodic-phase phase-${phaseAtTemp}">${phaseAtTemp}</span>
+      <small>${esc((BREAKS[name]||name).replace("|","\u00ad"))}</small>
+      <span class="periodic-property">${esc(number)}</span>
     </button>`;
   }).join("");
 
-  const detail=selected?`
-    <aside class="periodic-detail">
-      <div class="periodic-detail-symbol">${esc(selected.symbol)}</div>
-      <div><h2>${esc(selected.name)}</h2><p class="muted">Atomic number ${selected.number} · ${esc(selected.category)} · ${esc(selected.crystal_structure)}</p></div>
-      <div class="hydro-grid">
-        <div><span class="muted">Atomic mass</span><strong>${esc(formattedProperty(selected,"atomic_mass"))}</strong></div>
-        <div><span class="muted">Density</span><strong>${esc(formattedProperty(selected,"density"))}</strong></div>
-        <div><span class="muted">Atomic radius</span><strong>${esc(formattedProperty(selected,"atomic_radius"))}</strong></div>
-        <div><span class="muted">Melting point</span><strong>${esc(formattedProperty(selected,"melt"))}</strong></div>
-        <div><span class="muted">Boiling point</span><strong>${esc(formattedProperty(selected,"boil"))}</strong></div>
-        <div><span class="muted">Electronegativity</span><strong>${esc(formattedProperty(selected,"electronegativity_pauling"))}</strong></div>
-        <div><span class="muted">1st ionization</span><strong>${esc(formattedProperty(selected,"first_ionization"))}</strong></div>
-        <div><span class="muted">Electron affinity</span><strong>${esc(formattedProperty(selected,"electron_affinity"))}</strong></div>
-        <div><span class="muted">Electron configuration</span><strong>${esc(selected.electron_configuration||"—")}</strong></div>
-      </div>
-      ${selected.summary?`<p class="periodic-summary">${esc(selected.summary)}</p>`:""}
-      <div class="periodic-detail-actions">
-        <button class="btn" id="periodic-clear-selection">Clear selection</button>
-        ${selected.source?`<a class="btn" href="${esc(selected.source)}" target="_blank" rel="noopener">Source / Wikipedia ↗</a>`:""}
-      </div>
-    </aside>`:"";
+  const select=(id,label,current,options,all=true)=>`<label class="field"><span>${label}</span><select id="${id}">${all?'<option value="all">Alle</option>':""}${options.map(([value,text])=>`<option value="${esc(value)}" ${String(value)===String(current)?"selected":""}>${esc(text)}</option>`).join("")}</select></label>`;
+  const numbers=key=>uniqueValues(elements,key,{numeric:true}).map(value=>[value,value]);
+  const active=[category,material,period,group,phase,crystal].filter(value=>value!=="all").length+(quick?1:0);
+  const legend=Object.values(CATEGORY_NAMES).concat([["Ukjent","unknown"]]).map(([text,key])=>`<li class="cat-${key}">${text}</li>`).join("");
 
-  return `<main class="tool-page">
-    <div class="crumbs">Tools / Periodic table</div>
-    <header class="tool-header">
-      <div><span class="project-kicker">Chemistry tool</span><h1>Periodic table</h1><p>Search and filter the elements, and see their phase at a given temperature.</p></div>
-    </header>
-    <section class="periodic-quickbar" aria-label="Quick filters">
-      ${[
-        ["metal","Metals"],
-        ["nonmetal","Non-metals"],
-        ["stp-gas","STP gases"],
-        ["bcc","BCC"],
-        ["fcc","FCC"],
-        ["radioactive","Radioactive"]
-      ].map(([value,label])=>`<button data-periodic-quick="${value}" class="${quick===value?"active":""}">${label}</button>`).join("")}
-      <button id="periodic-reset">Reset filters</button>
+  return `<main class="section tool-page periodic-page" id="main" tabindex="-1">
+    <p class="crumbs"><a href="#/tools">Verktøy</a></p>
+    <h1>Periodesystemet</h1>
+    <p class="muted">Søk og filtrer grunnstoffene, og trykk på et for å se alle verdiene.</p>
+    <section class="periodic-controls" aria-label="Søk og visning">
+      <label class="field periodic-search"><span>Søk</span><input id="periodic-search" type="search" value="${esc(search)}" placeholder="Navn, symbol eller nummer"></label>
+      ${select("periodic-property","Vis i rutene",property,Object.keys(PROPERTY_DEFINITIONS).map(key=>[key,PROPERTY_NAMES[key]]),false)}
+      <label class="field periodic-temperature"><span>Temperatur (K)</span><input id="periodic-temperature" type="number" min="1" step="1" value="${temperature}"></label>
     </section>
-    <section class="periodic-controls">
-      <label class="field"><span>Search</span><input id="periodic-search" value="${esc(search)}" placeholder="Name, symbol, category..."></label>
-      <label class="field"><span>Property</span><select id="periodic-property">${Object.entries(PROPERTY_DEFINITIONS).map(([key,definition])=>`<option value="${key}" ${key===property?"selected":""}>${esc(definition.label)}</option>`).join("")}</select></label>
-      <label class="field"><span>Category</span><select id="periodic-category"><option value="all">All</option>${cats.map(value=>`<option value="${esc(value)}" ${value===category?"selected":""}>${esc(value)}</option>`).join("")}</select></label>
-      <label class="field"><span>Material</span><select id="periodic-material"><option value="all">All</option>${materials.map(value=>`<option value="${esc(value)}" ${value===material?"selected":""}>${esc(value)}</option>`).join("")}</select></label>
-      <label class="field"><span>Period</span><select id="periodic-period"><option value="all">All</option>${periods.map(value=>`<option value="${value}" ${String(value)===String(period)?"selected":""}>${value}</option>`).join("")}</select></label>
-      <label class="field"><span>Group</span><select id="periodic-group"><option value="all">All</option>${groups.map(value=>`<option value="${value}" ${String(value)===String(group)?"selected":""}>${value}</option>`).join("")}</select></label>
-      <label class="field"><span>Phase</span><select id="periodic-phase"><option value="all">All</option>${["solid","liquid","gas"].map(value=>`<option value="${value}" ${value===phase?"selected":""}>${value}</option>`).join("")}</select></label>
-      <label class="field"><span>Crystal</span><select id="periodic-crystal"><option value="all">All</option>${crystals.map(value=>`<option value="${esc(value)}" ${value===crystal?"selected":""}>${esc(value)}</option>`).join("")}</select></label>
-      <label class="field"><span>Temperature</span><div><input id="periodic-temperature" type="number" min="1" step="1" value="${temperature}"><span>K</span></div></label>
-    </section>
-    <div class="periodic-meta">${filtered.length} / ${elements.length} elements visible · ${esc(PROPERTY_DEFINITIONS[property]?.label||property)}</div>
-    <section class="periodic-table-wrap"><div class="periodic-table">${cells}</div></section>
-    ${detail}
+    <details class="periodic-filters" ${state.filtersOpen?"open":""}>
+      <summary>Filtre${active?` (${active} på)`:""}</summary>
+      <div class="periodic-quickbar" aria-label="Hurtigfiltre">
+        ${[["metal","Metaller"],["nonmetal","Ikke-metaller"],["stp-gas","Gasser"],["bcc","BCC"],["fcc","FCC"],["radioactive","Radioaktive"]]
+          .map(([value,label])=>`<button data-periodic-quick="${value}" aria-pressed="${quick===value}" class="${quick===value?"active":""}">${label}</button>`).join("")}
+      </div>
+      <div class="periodic-selects">
+        ${select("periodic-category","Kategori",category,categories(elements).map(value=>[value,categoryName(value)]))}
+        ${select("periodic-material","Materialtype",material,uniqueValues(elements,"material_tag").map(value=>[value,MATERIAL_NAMES[value]||value]))}
+        ${select("periodic-period","Periode",period,numbers("period"))}
+        ${select("periodic-group","Gruppe",group,numbers("group"))}
+        ${select("periodic-phase","Fase ved romtemperatur",phase,["solid","liquid","gas"].map(value=>[value,PHASE_NAMES[value]]))}
+        ${select("periodic-crystal","Krystallstruktur",crystal,uniqueValues(elements,"crystal_structure").map(value=>[value,CRYSTAL_NAMES[value]||value]))}
+      </div>
+    </details>
+    <div class="periodic-meta">
+      <p><strong>${filtered.length}</strong> av ${elements.length} grunnstoffer · ${PROPERTY_NAMES[property]}${unit?` i ${esc(unit)}`:""}</p>
+      <button id="periodic-reset" type="button">Nullstill</button>
+    </div>
+    <section class="periodic-table-wrap" aria-label="Periodesystemet"><div class="periodic-table">${cells}${selected?detailHTML(selected,temperature):""}</div></section>
+    <ul class="periodic-legend" aria-label="Fargeforklaring">${legend}</ul>
+    <p class="periodic-phases">Symbolfargen viser fasen ved ${temperature} K: <span class="phase-solid">fast stoff</span>, <span class="phase-liquid">væske</span>, <span class="phase-gas">gass</span>, <span class="phase-unknown">ukjent</span>.</p>
   </main>`;
 }

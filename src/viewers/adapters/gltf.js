@@ -1,6 +1,6 @@
-import {getGLTFRuntime} from "../../model/three-runtime.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {modelDocumentFromThree} from "../three-model-import.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {renderModelWorkbench} from "../model-workbench.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {getGLTFRuntime} from "../../model/three-runtime.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {modelDocumentFromThree} from "../three-model-import.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {renderModelWorkbench} from "../model-workbench.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 export async function render(container,resource){
   const url=resource.path||resource.url;
   const {GLTFLoader,MeshoptDecoder}=await getGLTFRuntime();
@@ -12,5 +12,5 @@ export async function render(container,resource){
   });
   const viewer=await renderModelWorkbench(container,documentModel);
   return {...viewer,info:"glTF/GLB · "+documentModel.components.length+
-    " mesh objects · visual preview, not validated for Hydro"};
+    " deler · kun visning, ikke kontrollert for Hydro"};
 }

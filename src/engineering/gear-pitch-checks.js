@@ -5,16 +5,16 @@
  */
 export function gearPitchGeometry({module,normalModule,beta=0,teeth,normalPressureAngleDeg=null}){
  const mn=Number(module??normalModule),b=Number(beta),z=Number(teeth);
- if(!(mn>0&&Number.isFinite(mn)))throw Error("Positive normal module required");
- if(!Number.isFinite(b)||Math.abs(b)>=75)throw Error("Helix angle outside the preview range (-75°, 75°)");
- if(!Number.isInteger(z)||z<=2||z>2000)throw Error("Gear tooth count must be an integer between 3 and 2000");
+ if(!(mn>0&&Number.isFinite(mn)))throw Error("Modulen må være større enn null");
+ if(!Number.isFinite(b)||Math.abs(b)>=75)throw Error("Helixvinkelen må være mellom −75° og 75°");
+ if(!Number.isInteger(z)||z<=2||z>2000)throw Error("Antall tenner må være et helt tall mellom 3 og 2000");
  const mt=mn/Math.cos(b*Math.PI/180),pitchDiameter=mt*z;
  const pitchRadius=pitchDiameter/2,pressure=normalPressureAngleDeg;
  const pressureAngleTransverseDeg=pressure===null||pressure===undefined?null:
     Math.atan(Math.tan(Number(pressure)*Math.PI/180)/Math.cos(b*Math.PI/180))*180/Math.PI;
  if(pressureAngleTransverseDeg!==null &&
     (!Number.isFinite(pressureAngleTransverseDeg)||pressureAngleTransverseDeg<=0||pressureAngleTransverseDeg>=50))
-   throw Error("Invalid normal pressure angle for gear preview");
+   throw Error("Trykkvinkelen er ugyldig");
  return {normalModule:mn,transverseModule:mt,helixAngleDeg:b,teeth:z,
    pitchDiameter,pitchRadius,normalPressureAngleDeg:pressure,
    pressureAngleTransverseDeg,

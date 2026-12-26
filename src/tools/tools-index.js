@@ -1,10 +1,10 @@
-import {TOOL_REGISTRY} from "./tool-registry.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {hubHTML} from "../shell/hub-page.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {TOOL_REGISTRY} from "./tool-registry.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {hubHTML} from "../shell/hub-page.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 /** Everything on the Verktøy page, in Norwegian. A tool in TOOL_REGISTRY must be in one of the groups. */
 export const TOOL_GROUPS=[
   {name:"Skip og konstruksjon",items:[
-    {title:"Skipsmodell",text:"Se modellen med deler, masser og egenskaper.",route:"/engineering",keywords:["engineering","model"]},
+    {title:"Engineering",text:"Velg et fartøy eller åpne ditt eget skrog.",route:"/engineering",keywords:["engineering","model"]},
     {title:"Hydrostatikk",text:"Oppdrift, stabilitet og GZ-kurve.",route:"/engineering/hydro",keywords:["hydro","stability","munin","gunnerus","dypgang"]},
     {title:"Styrke",text:"Rammer, bøyning og global bjelke.",route:"/engineering/structure",keywords:["structure","fem","girder"]},
     {title:"Motstand",text:"Friksjon og motstand mot fart.",route:"/engineering/resistance",keywords:["resistance","ittc"]},

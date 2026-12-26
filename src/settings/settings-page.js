@@ -1,164 +1,160 @@
-import {readSpaceMouseSettings} from "../model/spacemouse-settings.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {readSpaceMouseSettings} from "../model/spacemouse-settings.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {accountMessage} from "./messages.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 const SECTIONS=[
-  ["appearance","Appearance"],
-  ["connections","Account & connections"],
-  ["courses","Courses"],
+  ["appearance","Utseende"],
+  ["connections","Konto og tilkoblinger"],
+  ["courses","Fag"],
   ["engineering","Engineering"],
-  ["privacy","Privacy & data"],
-  ["advanced","Advanced"]
+  ["privacy","Personvern og data"],
+  ["advanced","Avansert"]
 ];
 
+// Swatch colours show the accents themselves, so they are not theme variables.
 const ACCENTS={
-  magenta:"#b3157a",
-  teal:"#0b6e72",
-  blue:"#1f57c9",
-  amber:"#8f5a00",
-  graphite:"#394d5b"
+  sunset:["#e07a2f","Oransje"],
+  magenta:["#b3157a","Rosa"],
+  teal:["#0b6e72","Turkis"],
+  blue:["#1f57c9","Blå"],
+  amber:["#8f5a00","Rav"],
+  graphite:["#394d5b","Grafitt"]
+};
+
+const CHOICES={
+  mode:[["system","Følg systemet"],["light","Lyst"],["dark","Mørkt"]],
+  density:[["comfortable","Luftig"],["compact","Tett"]],
+  motion:[["system","Følg systemet"],["reduced","Redusert"]],
+  contrast:[["standard","Vanlig"],["high","Høy"]]
 };
 
 function esc(value){
   return String(value??"").replace(/[&<>"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[char]));
 }
 
-function segment(key,values,current){
-  return `<div class="segment">${values.map(value=>`<button data-setting="${key}" data-value="${value}" class="${current===value?"active":""}">${esc(value)}</button>`).join("")}</div>`;
+function segment(key,current,label){
+  return `<div class="segment" role="group" aria-label="${label}">${CHOICES[key].map(([value,text])=>`<button type="button" data-setting="${key}" data-value="${value}" class="${current===value?"active":""}" aria-pressed="${current===value}">${text}</button>`).join("")}</div>`;
 }
 
-function settingRow(title,description,control){
-  return `<div class="setting-row"><div><strong>${title}</strong><small>${description}</small></div><div>${control}</div></div>`;
+function settingRow(title,description,control,attributes=""){
+  return `<div class="setting-row"${attributes}><div><strong>${title}</strong>${description?`<small>${description}</small>`:""}</div><div class="setting-control">${control}</div></div>`;
 }
 
 function appearanceHTML(settings){
+  const swatches=`<div class="swatches" role="group" aria-label="Aksentfarge">${Object.entries(ACCENTS).map(([key,[color,name]])=>`<button type="button" class="swatch ${settings.accent===key?"active":""}" data-setting="accent" data-value="${key}" style="--swatch:${color}" title="${name}" aria-label="${name}" aria-pressed="${settings.accent===key}"></button>`).join("")}</div>`;
   return `
-    <h1>Appearance</h1>
-    <p class="muted">One global appearance state. Viewers, courses and Engineering inherit it; analysis colours remain independent.</p>
+    <h2>Utseende</h2>
+    <p class="muted">Gjelder hele siden og lagres i denne nettleseren.</p>
     <div class="settings-card">
-      ${settingRow("Mode","Follow system, or force light/dark.",segment("mode",["system","light","dark"],settings.mode))}
-      ${settingRow("Accent","Shared interface accent.",`<div class="swatches">${Object.entries(ACCENTS).map(([key,color])=>`<button class="swatch ${settings.accent===key?"active":""}" data-setting="accent" data-value="${key}" style="background:${color}" title="${key}" aria-label="${key}"></button>`).join("")}</div>`)}
-      ${settingRow("Density","Comfortable is the default; compact reduces workspace spacing.",segment("density",["comfortable","compact"],settings.density))}
-      ${settingRow("Motion","Respect system preference or reduce non-essential motion.",segment("motion",["system","reduced"],settings.motion))}
-      ${settingRow("Contrast","Standard theme contrast or stronger UI borders/text.",segment("contrast",["standard","high"],settings.contrast))}
-    </div>
-    <div class="settings-card">
-      ${settingRow("Theme Studio","Manual authoring and Image → Theme live under Settings.",'<div class="settings-shortcuts"><button class="btn" data-go="/settings/theme-studio/manual">Manual</button><button class="btn" data-go="/settings/theme-studio/image">Image → theme</button></div>')}
+      ${settingRow("Fargemodus","Lys eller mørk bakgrunn.",segment("mode",settings.mode,"Fargemodus"))}
+      ${settingRow("Aksentfarge","Fargen på knapper og lenker.",swatches)}
+      ${settingRow("Tetthet","Hvor mye luft det er i arbeidsflatene.",segment("density",settings.density,"Tetthet"))}
+      ${settingRow("Bevegelse","Redusert slår av animasjoner som ikke trengs.",segment("motion",settings.motion,"Bevegelse"))}
+      ${settingRow("Kontrast","Høy gir tydeligere tekst og kanter.",segment("contrast",settings.contrast,"Kontrast"))}
+      ${settingRow("Temaverksted","Lag et fargetema selv, eller hent fargene fra et bilde.",'<div class="settings-shortcuts"><button type="button" class="btn" data-go="/settings/theme-studio/manual">Velg farger</button><button type="button" class="btn" data-go="/settings/theme-studio/image">Fra bilde</button></div>')}
     </div>`;
 }
 
 function passwordFields(email){
   // The hidden address lets password managers save the password for the right account.
   return `<input type="email" autocomplete="username" value="${esc(email)}" readonly hidden>
-    <label>New password <input type="password" name="folk-new-password" required minlength="10"
+    <label>Nytt passord <input type="password" name="folk-new-password" required minlength="10"
       autocomplete="new-password"></label>
-    <label>Repeat new password <input type="password" name="folk-new-password-2" required minlength="10"
+    <label>Gjenta nytt passord <input type="password" name="folk-new-password-2" required minlength="10"
       autocomplete="new-password"></label>
-    <small>At least 10 characters.</small>`;
+    <small>Minst 10 tegn.</small>`;
 }
 
 function connectionsHTML(account={},folkAccount={}){
   const signedIn=account?.status==="signed-in";
   const connecting=account?.status==="connecting"||account?.status==="loading";
+  const unavailable=account?.status==="unavailable";
   const profile=account?.profile||{};
-  const accountLabel=profile.name||profile.email||"Google account";
+  const accountLabel=profile.name||profile.email||"Google-konto";
   const googleControl=signedIn
-    ? `<div class="settings-connection-actions"><span class="settings-status ready">Connected</span><button class="btn" data-google-disconnect>Sign out</button></div>`
-    : `<div class="settings-connection-actions"><span class="settings-status ${account?.status==="unavailable"?"planned":"ready"}">${connecting?"Loading":account?.status==="unavailable"?"Unavailable":"Signed out"}</span><button class="btn" data-google-connect ${connecting?"disabled":""}>Sign in with Google</button></div>`;
+    ? `<span class="settings-status ready">Tilkoblet</span><button type="button" class="btn" data-google-disconnect>Logg ut</button>`
+    : `<span class="settings-status ${unavailable?"planned":""}">${connecting?"Laster …":unavailable?"Ikke tilgjengelig":"Ikke innlogget"}</span><button type="button" class="btn" data-google-connect ${connecting?"disabled":""}>Logg inn med Google</button>`;
   const folkSigned=folkAccount?.status==="signed-in";
   const folkBusy=folkAccount?.status==="loading"||folkAccount?.status==="connecting";
   const folkSetup=folkSigned&&folkAccount.passwordSetup;
   const folkDescription=folkSetup
-    ? "You followed a link for "+esc(folkAccount.user?.email||"this account")+
-      ". Choose a password to finish."
+    ? "Du har fulgt en lenke for "+esc(folkAccount.user?.email||"denne kontoen")+
+      ". Velg et passord for å fullføre."
     : folkSigned
-    ? "Private cloud identity: "+esc(folkAccount.user?.email||"Authenticated user")+
-      ". This is separate from the existing Google Drive session."
-    : "Optional private account for FolkNettside. Google Drive retains its own connection; nothing is migrated automatically.";
+    ? "Innlogget som "+esc(folkAccount.user?.email||"bruker")+
+      ". Dette er en egen konto, atskilt fra Google Drive."
+    : "Valgfri privat konto med lagring i Supabase. Google Drive kobles til for seg, og ingenting flyttes automatisk.";
   const folkControl=folkSetup
     ? `<form data-folk-password-form class="folk-auth-form" autocomplete="on">
          ${passwordFields(folkAccount.user?.email)}
          <div class="settings-connection-actions">
-           <button class="btn primary" type="submit">Save password</button>
-           <button type="button" class="btn" data-folk-signout>Cancel</button></div>
+           <button class="btn primary" type="submit">Lagre passord</button>
+           <button type="button" class="btn" data-folk-signout>Avbryt</button></div>
          <div class="settings-feedback" data-folk-password-status role="alert"></div>
        </form>`
     : folkSigned
-    ? `<div class="settings-connection-actions"><span class="settings-status ready">Connected</span>
-        <a class="btn" href="#/admin/courses">Manage courses</a>
-        <button type="button" class="btn" data-folk-signout>Sign out of FolkNet</button></div>`
+    ? `<span class="settings-status ready">Tilkoblet</span>
+        <a class="btn" href="#/admin/courses">Administrer fag</a>
+        <button type="button" class="btn" data-folk-signout>Logg ut av FolkNet</button>`
     : `<form data-folk-auth-form class="folk-auth-form" autocomplete="on">
          <div class="folk-auth-google" data-folk-google></div>
-         <label>Email <input type="email" name="folk-email" required maxlength="254"
-           autocomplete="email" placeholder="name@example.com"></label>
-         <label>Password <input type="password" name="folk-password" required minlength="6"
-           autocomplete="current-password" placeholder="FolkNet password"></label>
+         <label>E-post <input type="email" name="folk-email" required maxlength="254"
+           autocomplete="email" placeholder="navn@eksempel.no"></label>
+         <label>Passord <input type="password" name="folk-password" required minlength="6"
+           autocomplete="current-password"></label>
          <label class="folk-auth-check"><input type="checkbox" name="folk-remember">
-           <span>Keep me signed in on this device</span></label>
+           <span>Forbli innlogget på denne enheten</span></label>
          <div class="settings-connection-actions">
-          <button class="btn" type="submit" data-folk-login ${folkBusy?"disabled":""}>Sign in</button>
-          <button class="btn" type="button" data-folk-forgot>Forgot password?</button>
+          <button class="btn primary" type="submit" data-folk-login ${folkBusy?"disabled":""}>Logg inn</button>
+          <button class="btn" type="button" data-folk-forgot>Glemt passord?</button>
          </div>
          <div class="settings-feedback" data-folk-auth-error role="alert" aria-live="assertive"></div>
-         <small>Google uses the FolkNet account with the same email, or makes one. New accounts
-           cannot edit courses. The Google button is loaded from Google when this page opens.</small>
+         <small>Med Google brukes FolkNet-kontoen med samme e-post, eller det lages en ny. Nye kontoer kan ikke redigere fag. Google-knappen hentes fra Google når denne siden åpnes.</small>
        </form>`;
   const googleDescription=signedIn
-    ? `${esc(accountLabel)}${profile.email&&profile.email!==accountLabel?` · ${esc(profile.email)}`:""}. This one site-level session is reused by Brewing and Dive log.`
-    : "Optional site-level sign-in. Brewing and Dive log stay local and never open their own Google prompt while you are signed out.";
-  return `
-    <h1>Account & connections</h1>
-    <p class="muted">The public site and local engineering/study tools do not require authentication. Sign-in is only used for account-backed features.</p>
-    <div class="settings-card">
-      <div class="setting-row"><div><strong>Google / Drive</strong><small>${googleDescription}</small></div>${googleControl}</div>
-      <div class="setting-row"><div><strong>FolkNet private cloud / Supabase</strong>
-        <small>${folkDescription}</small></div><div>${folkControl}</div></div>
-      ${folkSigned&&!folkSetup?`<div class="setting-row"><div><strong>Course editing rights</strong>
-        <small data-folk-role role="status">Checking…</small></div></div>
-        <div class="setting-row"><div><strong>Password</strong>
-        <small>Changing it signs out your other devices. No password yet? Sign out and use Forgot password.</small></div>
-        <details class="folk-password-change"><summary class="btn">Change password</summary>
+    ? `${esc(accountLabel)}${profile.email&&profile.email!==accountLabel?` · ${esc(profile.email)}`:""}. Den samme innloggingen brukes i Brygging og dykkeloggen.`
+    : "Valgfri innlogging. Brygging og dykkeloggen lagrer lokalt og ber aldri om Google-innlogging på egen hånd.";
+  const signedRows=folkSigned?`
+      ${!folkSetup?`${settingRow("Redigering av fag",'<span data-folk-role role="status">Sjekker …</span>',"")}
+        <div class="setting-row"><div><strong>Passord</strong>
+        <small>Når du bytter passord, logges de andre enhetene dine ut. Har du ikke passord ennå? Logg ut og velg Glemt passord.</small></div>
+        <details class="folk-password-change"><summary class="btn">Bytt passord</summary>
         <form data-folk-password-form class="folk-auth-form" autocomplete="on">
-          <label>Current password <input type="password" name="folk-current-password" required
+          <label>Nåværende passord <input type="password" name="folk-current-password" required
             autocomplete="current-password"></label>
           ${passwordFields(folkAccount.user?.email)}
-          <div class="settings-connection-actions"><button class="btn" type="submit">Save password</button></div>
+          <div class="settings-connection-actions"><button class="btn" type="submit">Lagre passord</button></div>
           <div class="settings-feedback" data-folk-password-status role="alert"></div>
         </form></details></div>`:""}
-      ${folkSigned?`<div class="setting-row"><div><strong>Appearance backup</strong>
-        <small>Only light/dark mode, colours, density and contrast. Save and restore manually.
-        Existing cloud backup changes are confirmed before overwrite.</small></div>
-        <div class="settings-connection-actions">
-          <button class="btn" type="button" data-folk-backup>Back up appearance</button>
-          <button class="btn" type="button" data-folk-restore>Restore appearance</button>
-        </div></div>
-        <div class="settings-feedback" data-folk-backup-status role="status" aria-live="polite"></div>`:""}
-      ${folkSigned?`<div class="setting-row"><div><strong>Verify private cloud</strong>
-        <small>Check the deployed Supabase backend against your current FolkNet identity.
-        This test does not upload files or change account data.</small></div>
-        <button class="btn" type="button" data-folk-probe>Check backend</button></div>
-        <div class="settings-feedback" data-folk-probe-result role="status" aria-live="polite"></div>`:""}
-      ${folkSigned?`<div class="setting-row"><div><strong>Linked sign-in methods</strong>
-        <small>Read verified providers from your FolkNet account. This is not your Google Drive connection, and checking does not link or merge accounts.</small></div>
-        <button class="btn" type="button" data-folk-identities>Check providers</button></div>
-        <div class="settings-feedback" data-folk-identities-result role="status" aria-live="polite"></div>`:""}
-      <div class="setting-row"><div><strong>Fusion CAD import</strong><small>Local Fusion export needs no APS login. Install the script once, then import the engineering ZIP in CAD. Optional cloud Hub browsing requires a separately configured Autodesk account.</small></div><div class="settings-connection-actions"><span class="settings-status ready">Local mode available</span><button type="button" class="btn" data-go="/engineering/cad">Open CAD</button></div></div>
+      ${settingRow("Kopi av utseendet","Bare fargemodus, farger, tetthet og kontrast. Du lagrer og henter selv, og blir spurt før noe overskrives.",
+        '<button class="btn" type="button" data-folk-backup>Lagre i skyen</button><button class="btn" type="button" data-folk-restore>Hent fra skyen</button>')}
+      <div class="settings-feedback" data-folk-backup-status role="status" aria-live="polite"></div>
+      <details class="settings-more"><summary>Sjekk kontoen</summary>
+      ${settingRow("Test den private lagringen","Kontrollerer at tjeneren kjenner igjen kontoen din. Ingen filer lastes opp, og ingenting endres.",
+        '<button class="btn" type="button" data-folk-probe>Test tilkoblingen</button>')}
+      <div class="settings-feedback" data-folk-probe-result role="status" aria-live="polite"></div>
+      ${settingRow("Innloggingsmetoder","Viser om Google er koblet til FolkNet-kontoen. Dette er ikke tilkoblingen til Google Drive, og ingen kontoer slås sammen.",
+        '<button class="btn" type="button" data-folk-identities>Vis metoder</button>')}
+      <div class="settings-feedback" data-folk-identities-result role="status" aria-live="polite"></div>
+      </details>`:"";
+  return `
+    <h2>Konto og tilkoblinger</h2>
+    <p class="muted">Du kan bruke siden, verktøyene og fagene uten å logge inn. Innlogging trengs bare for funksjoner som lagrer på en konto.</p>
+    ${account?.error?`<div class="settings-note"><strong>Google</strong><span>${esc(accountMessage(account.error))}</span></div>`:""}
+    ${folkAccount?.error?`<div class="settings-note"><strong>FolkNet-konto</strong><span>${esc(accountMessage(folkAccount.error))}</span></div>`:""}
+    <div class="settings-card">
+      ${settingRow("Google / Drive",googleDescription,googleControl)}
+      <div class="setting-row${folkSigned&&!folkSetup?"":" has-form"}"><div><strong>FolkNet-konto</strong>
+        <small>${folkDescription}</small></div><div class="setting-control">${folkControl}</div></div>
+      ${signedRows}
+      ${settingRow("CAD-import fra Fusion","Eksport fra Fusion virker uten Autodesk-innlogging: installer skriptet én gang, og hent så inn ZIP-filen i CAD. Vil du bla i Autodesk-skyen, må en Autodesk-konto settes opp for seg.",'<button type="button" class="btn" data-go="/engineering/cad">Åpne CAD</button>')}
     </div>
-    ${account?.error?`<div class="settings-note"><strong>Google status</strong><span>${esc(account.error)}</span></div>`:""}
-    ${folkAccount?.error?`<div class="settings-note"><strong>FolkNet account</strong><span>${esc(folkAccount.error)}</span></div>`:""}
-    <div class="settings-note"><strong>Private account scope</strong><span>Signing in prepares access to private storage; it does not import previous Drive data or connect Autodesk automatically. The sign-in ends when you close the tab, unless you chose to stay signed in on this device.</span></div>
-    <div class="settings-note"><strong>Local-first rule</strong><span>Features remain usable without an account whenever the underlying format can be handled locally.</span></div>`;
+    <div class="settings-note"><strong>Hva innloggingen gjør</strong><span>Innlogging gir tilgang til privat lagring. Den henter ikke inn gamle data fra Drive og kobler ikke til Autodesk av seg selv. Du logges ut når du lukker fanen, med mindre du har valgt å forbli innlogget på enheten.</span></div>`;
 }
 function coursesHTML(stats){
   return `
-    <h1>Courses</h1>
-    <p class="muted">Course navigation is generated from one manifest, not hand-maintained HTML.</p>
-    <div class="settings-metrics">
-      <div><strong>${Number(stats.courses)||0}</strong><span>courses</span></div>
-      <div><strong>${Number(stats.resources)||0}</strong><span>resources</span></div>
-      <div><strong>${Number(stats.semesters)||0}</strong><span>semesters</span></div>
-    </div>
+    <h2>Fag</h2>
+    <p class="muted">${Number(stats.courses)||0} fag og ${Number(stats.resources)||0} filer fordelt på ${Number(stats.semesters)||0} semestre.</p>
     <div class="settings-card">
-      <div class="setting-row"><div><strong>Administrer fagnavn og filer</strong><small>Én verifisert FolkNet-administrator kan endre visningsnavn uten å flytte NTNU-filer. Krever Supabase-innlogging og servergodkjente rettigheter.</small></div><a class="btn" href="#/admin/courses">Åpne adminredigering</a></div>
-      <div class="setting-row"><div><strong>Manifest freshness</strong><small>CI rebuilds and checks the manifest on every deploy.</small></div><span class="settings-status ready">CI gated</span></div>
-      <div class="setting-row"><div><strong>Large resources</strong><small>Indexed from filesystem metadata; ordinary course files are not read during indexing.</small></div><span class="settings-status ready">Metadata only</span></div>
+      ${settingRow("Fagnavn og filer","En godkjent FolkNet-administrator kan endre visningsnavn uten å flytte NTNU-filer. Krever innlogging og rettigheter.",'<a class="btn" href="#/admin/courses">Rediger fag</a>')}
     </div>`;
 }
 
@@ -170,71 +166,64 @@ function spaceMousePreferencesHTML(){
     '<label class="spacemouse-pref spacemouse-toggle"><input type="checkbox" data-spacemouse-setting="'+key+'" '+(config[key]?"checked":"")+'><span>'+label+'</span></label>';
   return `<div class="settings-card spacemouse-settings-card">
     <div class="spacemouse-settings-title"><div><strong>3Dconnexion SpaceMouse</strong>
-      <small>Shared by CAD, KISSsoft and the model viewer. Saved only in this browser.</small></div>
-      <button class="btn" type="button" data-spacemouse-reset>Reset to Fusion-like defaults</button></div>
-    <p class="muted">Fusion / 3Dconnexion-inspired object mode. This website uses WebHID and cannot read Fusion's driver profile; speeds and axis signs are local approximations. Device drivers can also invert an axis.</p>
+      <small>Gjelder CAD, KISSsoft og modellvisningen. Lagres bare i denne nettleseren.</small></div>
+      <button class="btn" type="button" data-spacemouse-reset>Tilbake til standard</button></div>
+    <p class="muted">Oppfører seg omtrent som i Fusion. Nettsiden bruker WebHID og kan ikke lese driverprofilen fra Fusion, så fart og retning på aksene er tilnærminger. Driveren kan også snu en akse.</p>
     <div class="spacemouse-fields">
-      <label class="spacemouse-pref"><span>Navigation</span>
-        <select data-spacemouse-setting="navigation"><option value="object" ${config.navigation==="object"?"selected":""}>Object (Fusion-like)</option><option value="camera" ${config.navigation==="camera"?"selected":""}>Camera (reversed)</option></select>
+      <label class="spacemouse-pref"><span>Navigasjon</span>
+        <select data-spacemouse-setting="navigation"><option value="object" ${config.navigation==="object"?"selected":""}>Modellen (som Fusion)</option><option value="camera" ${config.navigation==="camera"?"selected":""}>Kameraet (motsatt)</option></select>
       </label>
-      ${number("sensitivity","Overall sensitivity",.2,2,.1)}
-      ${number("panSpeed","Pan / zoom speed",.2,2,.1)}
-      ${number("rotationSpeed","Tilt / spin speed",.2,2,.1)}
-      ${number("deadzone","HID deadzone",0,.35,.01)}
-      ${check("panZoom","Enable pan / zoom")}
-      ${check("rotation","Enable tilt / spin")}
-      ${check("roll","Enable camera roll")}
-      ${check("invertPanX","Reverse left / right")}
-      ${check("invertPanY","Reverse up / down")}
-      ${check("invertZoom","Reverse push / pull zoom")}
-      ${check("invertTilt","Reverse tilt")}
-      ${check("invertSpin","Reverse spin")}
-      ${check("invertRoll","Reverse roll")}
-    </div>
-    <p class="settings-feedback" data-spacemouse-feedback role="status">Changes take effect immediately in connected viewers. HID access still requires your Connect click.</p>
+      ${number("sensitivity","Følsomhet",.2,2,.1)}
+      ${number("panSpeed","Fart for panorering og zoom",.2,2,.1)}
+      ${number("rotationSpeed","Fart for rotasjon",.2,2,.1)}
+      ${number("deadzone","Dødsone",0,.35,.01)}
+      ${check("panZoom","Panorering og zoom")}
+      ${check("rotation","Rotasjon")}
+      ${check("roll","Rulling av kameraet")}
+      </div><details class="settings-more"><summary>Snu akser</summary><div class="spacemouse-fields">
+      ${check("invertPanX","Snu venstre og høyre")}
+      ${check("invertPanY","Snu opp og ned")}
+      ${check("invertZoom","Snu zoom (skyv og trekk)")}
+      ${check("invertTilt","Snu vipping")}
+      ${check("invertSpin","Snu spinn")}
+      ${check("invertRoll","Snu rulling")}
+    </div></details>
+    <p class="settings-feedback" data-spacemouse-feedback role="status">Endringene virker med en gang. Du må fortsatt trykke «Koble til» i visningen for å gi tilgang.</p>
   </div>`;
 }
-function engineeringHTML(stats){
+function engineeringHTML(){
   return `
-    <h1>Engineering</h1>
-    <p class="muted">Analysis is capability-gated per model. Missing validation or inputs block numerical output rather than silently falling back to fixture assumptions.</p>
-    <div class="settings-metrics">
-      <div><strong>${Number(stats.models)||0}</strong><span>model configs</span></div>
-      <div><strong>SI</strong><span>analysis units</span></div>
-      <div><strong>JSON</strong><span>case export</span></div>
-    </div>
+    <h2>Engineering</h2>
+    <p class="muted">Tall vises bare når modellen har det beregningen krever. Mangler det data eller kontroll, stoppes beregningen i stedet for å gjette.</p>
     <div class="settings-card">
-      <div class="setting-row"><div><strong>Provenance</strong><small>Engineering case exports retain model source, capability status, method, inputs, results and assumptions.</small></div><span class="settings-status ready">Enabled</span></div>
-      <div class="setting-row"><div><strong>Unvalidated geometry</strong><small>Hydro/Structure/Resistance/Propulsion stay blocked until their declared requirements are met.</small></div><span class="settings-status ready">Fail closed</span></div>
+      ${settingRow("Enheter og eksport","Analysene bruker SI-enheter. En eksportert sak (JSON) tar med modellkilde, status, metode, inndata, resultater og forutsetninger.","")}
     </div>
     ${spaceMousePreferencesHTML()}`;
 }
 
 function privacyHTML(){
   return `
-    <h1>Privacy & data</h1>
-    <p class="muted">Study progress and UI preferences are stored locally in this browser. No course login is required.</p>
+    <h2>Personvern og data</h2>
+    <p class="muted">Valgene dine lagres lokalt i denne nettleseren. Du trenger ingen konto.</p>
     <div class="settings-card">
-      <div class="setting-row"><div><strong>Google Analytics (optional)</strong><small>Choose full analytics with cookies, or limited cookie-free Google measurement signals. Even limited statistics contacts Google and may transmit device/network metadata. Selecting no statistics prevents future page measurements. Private and health-related routes are excluded from manual tracking.</small><small data-analytics-status role="status">Off by default</small></div><div class="settings-connection-actions" role="group" aria-label="Analytics preferences"><button class="btn" data-analytics-choice="granted" type="button">Full analytics</button><button class="btn" data-analytics-choice="limited" type="button">Limited — no cookies</button><button class="btn" data-analytics-choice="denied" type="button">No statistics</button></div></div>
-      <div class="setting-row"><div><strong>Study progress</strong><small>Quiz attempts and video resume/watched state. Download an unencrypted JSON backup before changing browsers. Import merges newer dated records without erasing existing progress; undated conflicts keep the local copy.</small></div><div class="settings-connection-actions">
-        <button class="btn" type="button" id="settings-export-study-progress">Export backup</button>
-        <button class="btn" type="button" id="settings-choose-study-import">Import backup</button>
-        <input id="settings-import-study-progress" type="file" accept=".json,application/json" aria-label="Select study progress backup JSON" hidden>
-        <button class="btn" type="button" id="settings-clear-study-progress">Clear progress</button>
+      <div class="setting-row"><div><strong>Statistikk med Google Analytics (valgfritt)</strong><small>Velg full statistikk med informasjonskapsler, eller begrensede målesignaler til Google uten informasjonskapsler. Også begrenset statistikk kontakter Google og kan sende opplysninger om enheten og nettverket. «Ingen statistikk» stopper videre måling av sidevisninger. Private sider og helserelaterte sider holdes utenfor målingen.</small><small data-analytics-status role="status">Av som standard</small></div><div class="settings-connection-actions setting-control" role="group" aria-label="Valg for statistikk"><button class="btn" data-analytics-choice="granted" type="button">Full statistikk</button><button class="btn" data-analytics-choice="limited" type="button">Begrenset, uten kapsler</button><button class="btn" data-analytics-choice="denied" type="button">Ingen statistikk</button></div></div>
+      <!-- data-tool-legacy: the employer view (?proff) removes this school row -->
+      <div class="setting-row" data-tool-legacy><div><strong>Studiefremdrift</strong><small>Quizforsøk og hvor langt du har sett i videoer. Last ned en sikkerhetskopi (ukryptert JSON-fil) før du bytter nettleser. Import slår sammen nyere oppføringer uten å slette det du har. Mangler en oppføring dato, beholdes den lokale.</small></div><div class="settings-connection-actions setting-control">
+        <button class="btn" type="button" id="settings-export-study-progress">Last ned kopi</button>
+        <button class="btn" type="button" id="settings-choose-study-import">Hent inn kopi</button>
+        <input id="settings-import-study-progress" type="file" accept=".json,application/json" aria-label="Velg sikkerhetskopi av studiefremdrift (JSON)" hidden>
+        <button class="btn" type="button" id="settings-clear-study-progress">Slett fremdrift</button>
       </div></div>
-      <div class="setting-row"><div><strong>Appearance preferences</strong><small>Stored locally so the interface remains consistent between visits.</small></div><span class="settings-status ready">Local</span></div>
+      ${settingRow("Utseende","Lagres lokalt, så siden ser lik ut neste gang du kommer.",'<span class="settings-status ready">Lokalt</span>')}
     </div>
     <div class="settings-feedback" id="settings-feedback" aria-live="polite"></div>`;
 }
 
 function advancedHTML(){
   return `
-    <h1>Advanced</h1>
-    <p class="muted">Developer-facing controls and architectural status, kept separate from ordinary study workflows.</p>
+    <h2>Avansert</h2>
     <div class="settings-card">
-      ${settingRow("Theme Studio","Generate theme CSS/registry/JSON while preserving the single Settings-owned runtime.",'<div class="settings-shortcuts"><button class="btn" data-go="/settings/theme-studio/manual">Open Theme Studio</button></div>')}
-      <div class="setting-row"><div><strong>Viewer architecture</strong><small>ViewerShell adapters expose only supported actions; browser matrix gates migrated file types.</small></div><span class="settings-status ready">Verified</span></div>
-      <div class="setting-row"><div><strong>Legacy policy</strong><small>Legacy is a read-only reference. New implementation work belongs in v2.</small></div><span class="settings-status ready">Read only</span></div>
+      ${settingRow("Temaverksted","Lag et fargetema og eksporter det som CSS, JavaScript eller JSON.",'<button type="button" class="btn" data-go="/settings/theme-studio/manual">Åpne temaverkstedet</button>')}
     </div>`;
 }
 
@@ -244,17 +233,17 @@ export function settingsPageHTML({settings,section="appearance",stats={},account
     appearance:()=>appearanceHTML(settings||{}),
     connections:()=>connectionsHTML(account||{},folkAccount||{}),
     courses:()=>coursesHTML(stats),
-    engineering:()=>engineeringHTML(stats),
+    engineering:engineeringHTML,
     privacy:privacyHTML,
     advanced:advancedHTML
   };
-  return `<main class="settings">
-    <aside class="side settings-side">
-      <div class="side-title">Settings</div>
-      ${SECTIONS.map(([id,label])=>`<button data-settings-section="${id}" class="${id===active?"active":""}">${label}</button>`).join("")}
-    </aside>
+  return `<main class="section settings">
+    <h1>Innstillinger</h1>
+    <nav class="settings-side" aria-label="Innstillinger">
+      ${SECTIONS.map(([id,label])=>`<button type="button" data-settings-section="${id}" class="${id===active?"active":""}"${id===active?' aria-current="page"':""}>${label}</button>`).join("")}
+    </nav>
     <section class="settings-main" data-settings-panel="${active}">${bodies[active]()}</section>
-  </main><div class="preview-badge">Public by default · auth optional</div>`;
+  </main>`;
 }
 
 export function clearLocalStudyProgress(storage=globalThis.localStorage){

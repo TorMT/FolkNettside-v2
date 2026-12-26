@@ -1,17 +1,17 @@
 import {parseStructuralMembers,sectionProperties}
-  from "../structure/girder-section-properties.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+  from "../structure/girder-section-properties.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 import {structuralOverlapAudit,memberFootprint}
-  from "../structure/girder-section-geometry.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+  from "../structure/girder-section-geometry.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 import {insertSectionMember,updateSectionRow,translateSectionMember,
   sectionDrawBounds,sectionPixelToMeters,sectionMetersToPixel}
-  from "./section-sketch-core.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+  from "./section-sketch-core.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 /**
  * An optional visual Y/Z editor for the authoritative human-readable member
  * CSV. It never alters loading, reruns FEM, or rewrites other rows silently.
  *
  * Modes: select+move, draw plate, place rectangular stiffener.
- * All member dimensions and material properties remain editable numerically,
+ * All member, mål og materiale properties remain editable numerically,
  * so touch/keyboard users do not need accurate dragging.
  */
 export function mountSectionSketch(host,{textInput,modelBounds}={}){
@@ -21,33 +21,33 @@ export function mountSectionSketch(host,{textInput,modelBounds}={}){
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[c]));
   host.innerHTML=
-    '<section class="section-sketch" aria-label="Visual structural cross-section editor">'+
-    '<div class="section-sketch-toolbar" role="group" aria-label="Structural member tools">'+
-    '<button class="btn" type="button" data-section-mode="select" aria-pressed="true">Select / drag</button>'+
-    '<button class="btn" type="button" data-section-mode="plate" aria-pressed="false">Draw plate</button>'+
-    '<button class="btn" type="button" data-section-mode="stiffener" aria-pressed="false">Place stiffener</button>'+
-    '<button class="btn" type="button" data-section-undo disabled>Undo</button></div>'+
+    '<section class="section-sketch" aria-label="Tegn tverrsnittet">'+
+    '<div class="section-sketch-toolbar" role="group" aria-label="Verktøy for tverrsnitt">'+
+    '<button class="btn" type="button" data-section-mode="select" aria-pressed="true">Velg og dra</button>'+
+    '<button class="btn" type="button" data-section-mode="plate" aria-pressed="false">Tegn plate</button>'+
+    '<button class="btn" type="button" data-section-mode="stiffener" aria-pressed="false">Sett ut stiver</button>'+
+    '<button class="btn" type="button" data-section-undo disabled>Angre</button></div>'+
     '<div class="section-sketch-settings">'+
-    '<label>Section <select data-section-station></select></label>'+
-    '<label>X start (m) <input type="number" step="any" data-section-x0></label>'+
-    '<label>X end (m) <input type="number" step="any" data-section-x1></label></div>'+
+    '<label>Snitt <select data-section-station></select></label>'+
+    '<label>X fra (m) <input type="number" step="any" data-section-x0></label>'+
+    '<label>X til (m) <input type="number" step="any" data-section-x1></label></div>'+
     '<div class="section-sketch-settings">'+
-    '<label>Plate thickness (m) <input data-section-thickness type="number" step="any" min=".000001" value=".012"></label>'+
-    '<label>Stiffener width Y (m) <input data-section-width type="number" step="any" min=".000001" value=".12"></label>'+
-    '<label>Stiffener height Z (m) <input data-section-height type="number" step="any" min=".000001" value=".15"></label>'+
+    '<label>Platetykkelse (m) <input data-section-thickness type="number" step="any" min=".000001" value=".012"></label>'+
+    '<label>Stiverens bredde Y (m) <input data-section-width type="number" step="any" min=".000001" value=".12"></label>'+
+    '<label>Stiverens høyde Z (m) <input data-section-height type="number" step="any" min=".000001" value=".15"></label>'+
     '<label>E (GPa) <input data-section-E type="number" step="any" min=".001" value="210"></label>'+
-    '<label>Density (kg/m³) <input data-section-rho type="number" step="any" min=".001" value="7850"></label></div>'+
+    '<label>Tetthet (kg/m³) <input data-section-rho type="number" step="any" min=".001" value="7850"></label></div>'+
     '<div class="section-sketch-canvas"><svg viewBox="0 0 640 340" preserveAspectRatio="none" '+
-    'aria-label="Transverse Y horizontal, vertical Z upwards; edit structural members" role="img"></svg></div>'+
+    'aria-label="Tverrsnitt med Y vannrett og Z opp" role="img"></svg></div>'+
     '<div data-section-live class="section-sketch-live" aria-live="polite"></div>'+
     '<div data-section-selected hidden class="section-sketch-selected">'+
     '<strong data-section-selected-name></strong>'+
     '<div data-section-fields class="section-sketch-fields"></div>'+
-    '<button type="button" class="btn" data-section-update>Update selected member</button>'+
-    '<button type="button" class="btn" data-section-delete>Remove selected</button>'+
-    '<button type="button" class="btn" data-section-clear>Clear selection</button></div>'+
+    '<button type="button" class="btn" data-section-update>Endre valgt del</button>'+
+    '<button type="button" class="btn" data-section-delete>Fjern valgt last</button>'+
+    '<button type="button" class="btn" data-section-clear>Opphev valget</button></div>'+
     '<p data-section-warning class="section-sketch-warning" hidden role="status"></p>'+
-    '<p data-section-status class="section-sketch-status" aria-live="polite">Choose Draw plate, drag in the Y/Z plane, then calculate the structural beam.</p>'+
+    '<p data-section-status class="section-sketch-status" aria-live="polite">Velg Tegn plate og dra i tverrsnittet. Trykk så Regn ut.</p>'+
     '<small>Positions are in metres. Plate width on screen represents entered thickness, not a hull surface. '+
     'Physical member intersections are checked and must be corrected before calculating EI and mass. '+
     'Manual CSV remains authoritative; Apply/Calculate still runs the solver.</small></section>';
@@ -84,8 +84,8 @@ export function mountSectionSketch(host,{textInput,modelBounds}={}){
     const old=stationKey;
     stationSelect.innerHTML=unique.map(key=>{
       const [a,b]=key.split("|");
-      return '<option value="'+esc(key)+'">'+esc(a)+" to "+esc(b)+' m</option>';
-    }).join("")+'<option value="custom">New interval (enter X start/end)</option>';
+      return '<option value="'+esc(key)+'">'+esc(a)+" til "+esc(b)+' m</option>';
+    }).join("")+'<option value="custom">Nytt intervall (skriv X fra og til)</option>';
     stationKey=old&&unique.includes(old)?old:(old==="custom"?"custom":unique[0]||"custom");
     stationSelect.value=stationKey;
     if(stationKey!=="custom"){
@@ -101,7 +101,7 @@ export function mountSectionSketch(host,{textInput,modelBounds}={}){
   }
   function readAt(e){
     const box=svg.getBoundingClientRect();
-    if(!box.width||!box.height)throw Error("Open the section sketch before drawing");
+    if(!box.width||!box.height)throw Error("Åpne tverrsnittet før du tegner");
     const x=Math.max(0,Math.min(size.width,(e.clientX-box.left)/box.width*size.width));
     const y=Math.max(0,Math.min(size.height,(e.clientY-box.top)/box.height*size.height));
     return {x,y};
@@ -115,8 +115,8 @@ export function mountSectionSketch(host,{textInput,modelBounds}={}){
     let members;
     try{members=read()}catch(err){
       selected=null;details.hidden=true;
-      warning.hidden=false;warning.textContent="Invalid CSV: "+err.message;
-      live.textContent="Correct invalid member rows to restore section properties.";
+      warning.hidden=false;warning.textContent="Feil i teksten: "+err.message;
+      live.textContent="Rett linjene med feil for å se verdiene.";
       svg.innerHTML="";return;
     }
     updateStations(members);
@@ -125,27 +125,27 @@ export function mountSectionSketch(host,{textInput,modelBounds}={}){
     const overlap=structuralOverlapAudit(members);
     warning.hidden=overlap.passed;
     warning.textContent=overlap.passed?"":overlap.warnings[0].description+
-      " Calculation is blocked until physical metal intersections are corrected.";
+      " Overlappende stål må rettes før det kan regnes.";
     let section=null;
     const localAudit=structuralOverlapAudit(subset);
     if(subset.length&&localAudit.passed){
       try{section=sectionProperties(subset)}
-      catch(err){live.textContent="Section properties unavailable: "+err.message}
+      catch(err){live.textContent="Kan ikke regne ut tverrsnittet: "+err.message}
     }
     if(section){
       live.innerHTML=
-        '<div><span>Elastic neutral axis Z</span><strong>'+
+        '<div><span>Nøytralakse Z</span><strong>'+
         section.zNeutral.toFixed(4)+' m</strong></div>'+
-        '<div><span>Section bending stiffness EI</span><strong>'+
+        '<div><span>Bøyestivhet EI</span><strong>'+
         section.EI.toExponential(4)+' N·m²</strong></div>'+
-        '<div><span>Gross member mass per metre</span><strong>'+
+        '<div><span>Masse per meter</span><strong>'+
         section.tonnesPerM.toFixed(4)+' t/m</strong></div>'+
-        '<div><span>Gross structural cross-section area</span><strong>'+
+        '<div><span>Stålareal</span><strong>'+
         section.areaM2.toFixed(5)+' m²</strong></div>';
     }else if(!subset.length){
-      live.textContent="Draw at least one member in this X station to preview its EI, elastic neutral axis and mass.";
+      live.textContent="Tegn minst én del i dette snittet for å se stivhet, nøytralakse og masse.";
     }else if(!localAudit.passed){
-      live.textContent="Section preview blocked by overlapping structural members; correct the marked geometry first.";
+      live.textContent="Delene overlapper. Rett det markerte området først.";
     }
     const b=bounds;
     const grid=[];
@@ -186,17 +186,17 @@ export function mountSectionSketch(host,{textInput,modelBounds}={}){
       selected=null;details.hidden=true;
     }else{
       details.hidden=false;
-      name.textContent=(current.kind==="plate"?"Plate":"Rectangular stiffener")+
+      name.textContent=(current.kind==="plate"?"Plate":"Rektangulær stiver")+
         " · member "+(selected+1);
       const vals=current.kind==="plate"?[
         ["y0","Y0 (m)",current.y0],["z0","Z0 (m)",current.z0],
         ["y1","Y1 (m)",current.y1],["z1","Z1 (m)",current.z1],
-        ["t","Thickness (m)",current.t]
+        ["t","Tykkelse (m)",current.t]
       ]:[
-        ["y","Y center (m)",current.y],["z","Z center (m)",current.z],
-        ["width","Width Y (m)",current.width],["height","Height Z (m)",current.height]
+        ["y","Midtpunkt Y (m)",current.y],["z","Midtpunkt Z (m)",current.z],
+        ["width","Bredde Y (m)",current.width],["height","Høyde Z (m)",current.height]
       ];
-      vals.push(["E","Material E (GPa)",current.E/1e9],["rho","Density (kg/m³)",current.rho]);
+      vals.push(["E","Materialets E (GPa)",current.E/1e9],["rho","Tetthet (kg/m³)",current.rho]);
       fields.innerHTML=vals.map(([key,label,value])=>
         '<label>'+label+' <input data-section-prop="'+key+
           '" type="number" step="any" value="'+value+'"></label>').join("");
@@ -210,28 +210,28 @@ export function mountSectionSketch(host,{textInput,modelBounds}={}){
     undo={previous,next};
     textInput.value=next;
     textInput.dispatchEvent(new Event("input",{bubbles:true}));
-    status.textContent=message+" Recalculate to update EI, stress and mass.";
+    status.textContent=message+" Trykk Regn ut for å oppdatere resultatet.";
   }
   function select(index){
     const members=read();
-    if(!members[index])throw Error("Selected member no longer exists");
+    if(!members[index])throw Error("Delen finnes ikke lenger");
     selected=index;
     mode="select";
     host.querySelectorAll("[data-section-mode]").forEach(button=>
       button.setAttribute("aria-pressed",String(button.dataset.sectionMode==="select")));
     render();
-    status.textContent="Member "+(index+1)+" selected; drag to move or edit its numeric dimensions.";
+    status.textContent="Del "+(index+1)+" er valgt. Dra for å flytte, eller endre målene.";
   }
   function onMode(event){
     if(event.target.closest("[data-section-undo]")){
       if(!undo)return;
       if(textInput.value!==undo.next){
-        status.textContent="Cannot undo; the CSV was edited since this sketch action.";
+        status.textContent="Kan ikke angre, fordi teksten er endret siden.";
         undo=null;render();return;
       }
       const previous=undo.previous;undo=null;selected=null;
       textInput.value=previous;textInput.dispatchEvent(new Event("input",{bubbles:true}));
-      status.textContent="The last visual edit was undone.";return;
+      status.textContent="Endringen er angret.";return;
     }
     const button=event.target.closest("[data-section-mode]");
     if(!button)return;
@@ -239,9 +239,9 @@ export function mountSectionSketch(host,{textInput,modelBounds}={}){
     host.querySelectorAll("[data-section-mode]").forEach(b=>
       b.setAttribute("aria-pressed",String(b.dataset.sectionMode===mode)));
     render();
-    status.textContent=mode==="select"?"Choose a member, then drag to move or edit dimensions.":
-      mode==="plate"?"Drag from one endpoint to another in the Y/Z plane.":
-      "Click to place a rectangular stiffener with the chosen width/height.";
+    status.textContent=mode==="select"?"Velg en del og dra den, eller endre målene.":
+      mode==="plate"?"Dra fra den ene enden av platen til den andre.":
+      "Trykk der stiveren skal stå.";
   }
   function onStation(){
     stationKey=stationSelect.value;selected=null;
@@ -250,8 +250,8 @@ export function mountSectionSketch(host,{textInput,modelBounds}={}){
       x0.value=a;x1.value=b;
     }
     render();
-    status.textContent=stationKey==="custom"?"Enter the start and end X for a new station.":
-      "Showing section "+stationKey.replace("|"," → ")+" m.";
+    status.textContent=stationKey==="custom"?"Skriv X fra og til for et nytt snitt.":
+      "Viser snittet "+stationKey.replace("|"," → ")+" m.";
   }
   function onPointerDown(e){
     if(e.button!==0)return;
@@ -299,27 +299,27 @@ export function mountSectionSketch(host,{textInput,modelBounds}={}){
     const d=drag;drag=null;
     try{
       const end=readAt(e),dist=Math.hypot(end.x-d.start.x,end.y-d.start.y);
-      if(d.source!==textInput.value)throw Error("CSV changed during drawing; retry");
+      if(d.source!==textInput.value)throw Error("Teksten ble endret mens du tegnet. Prøv igjen.");
       if(d.kind==="move"){
         if(dist<3){render();return}
         const a=sectionPixelToMeters(d.start,bounds,size),
           b=sectionPixelToMeters(end,bounds,size);
         save(updateSectionRow(textInput.value,d.index,
           translateSectionMember(d.original,b.y-a.y,b.z-a.z)),
-          "Moved member "+(d.index+1)+" on its existing longitudinal station.");
+          "Flyttet del "+(d.index+1)+" i samme snitt.");
       }else{
         const xStart=Number(x0.value),xEnd=Number(x1.value);
         if(!finite(xStart)||!finite(xEnd)||!(xEnd>xStart))
-          throw Error("Enter valid X start/end for the selected station");
+          throw Error("Skriv gyldig X fra og til for snittet");
         const value=name=>{
           const element={thickness,memberWidth,memberHeight,E,rho}[name];
           if(!element.value.trim()||!(Number(element.value)>0))
-            throw Error("Thickness, stiffener size, E and density must be positive");
+            throw Error("Tykkelse, stivermål, E og tetthet må være større enn null");
           return Number(element.value);
         };
         let member;
         if(d.kind==="plate"){
-          if(dist<5)throw Error("Drag a longer plate segment between two Y/Z points");
+          if(dist<5)throw Error("Dra en lengre plate mellom to punkter");
           const a=sectionPixelToMeters(d.start,bounds,size),
             b=sectionPixelToMeters(end,bounds,size);
           member={kind:"plate",x0:xStart,x1:xEnd,y0:a.y,z0:a.z,y1:b.y,z1:b.z,
@@ -331,10 +331,10 @@ export function mountSectionSketch(host,{textInput,modelBounds}={}){
             E:value("E")*1e9,rho:value("rho")};
         }
         save(insertSectionMember(textInput.value,member),
-          "Added "+member.kind+" on X "+xStart+" to "+xEnd+" m.");
+          "La til "+member.kind+" ved X "+xStart+" til "+xEnd+" m.");
         stationKey=stationOf(member);
       }
-    }catch(err){status.textContent="Unchanged: "+err.message}
+    }catch(err){status.textContent="Ikke endret: "+err.message}
     render();
   }
   function onSelection(e){
@@ -346,22 +346,22 @@ export function mountSectionSketch(host,{textInput,modelBounds}={}){
     if(!deleting&&!updating||selected===null)return;
     try{
       const member=read()[selected];
-      if(!member)throw Error("Member no longer exists");
+      if(!member)throw Error("Delen finnes ikke lenger");
       if(deleting){
-        save(updateSectionRow(textInput.value,selected,null),"Removed member "+(selected+1));
+        save(updateSectionRow(textInput.value,selected,null),"Fjernet del "+(selected+1));
         selected=null;
       }else{
         const edited={...member};
         for(const input of fields.querySelectorAll("[data-section-prop]")){
           if(!input.value.trim()||!finite(Number(input.value)))
-            throw Error("Every member property requires a finite numeric value");
+            throw Error("Alle feltene må ha et tall");
           const name=input.dataset.sectionProp;
           edited[name]=name==="E"?Number(input.value)*1e9:Number(input.value);
         }
         save(updateSectionRow(textInput.value,selected,edited),
-          "Updated member "+(selected+1)+" dimensions and material");
+          "Endret del "+(selected+1)+", mål og materiale");
       }
-    }catch(err){status.textContent="Unchanged: "+err.message}
+    }catch(err){status.textContent="Ikke endret: "+err.message}
     render();
   }
   function onInput(){render()}

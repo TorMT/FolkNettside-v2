@@ -1,8 +1,8 @@
 // Gerber viewer: loads a fabrication ZIP (nested ZIPs allowed) or loose Gerber/drill files and draws them on a canvas.
 // Views: realistic top, realistic bottom (mirrored as seen from below) and single layers. Wheel/pinch zoom, drag to pan.
 // Everything runs in the browser; local files are never uploaded.
-import {parseGerber, parseExcellon, classifyLayer, outlineLoops} from "./gerber.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {getJSZip} from "../vendor/jszip.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {parseGerber, parseExcellon, classifyLayer, outlineLoops} from "./gerber.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {getJSZip} from "../vendor/jszip.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 const T = {
   en: {top: "Top", bottom: "Bottom", layers: "Layers", fit: "Fit", board: "Board", loading: "Loading Gerber files…",
@@ -351,17 +351,15 @@ export const GERBER_PRESETS = Object.freeze({
   dykkecomputer: {label: "Dive computer, PCB rev D (main board and sensor board)", src: "./assets/demos/dykkecomputer/dykkecomputer-kretskort-revd.zip"}
 });
 export function gerberPageHTML() {
-  return `<main class="section engineering-gerber-page">
- <p class="crumbs">Engineering / Gerber</p><h1>Gerber viewer</h1>
- <p class="muted">Open the fabrication files of a circuit board (a ZIP from KiCad, Fusion/EAGLE or Altium, or loose Gerber and
- Excellon files) and see the board as it will be made: top, bottom, or one layer at a time. Files are read in your browser
- and are not uploaded.</p>
- <p><a class="btn" href="#/engineering/gerber/dykkecomputer">Example: dive computer PCB rev D</a></p>
+  return `<main class="section engineering-gerber-page" id="main" tabindex="-1">
+ <p class="crumbs"><a href="#/engineering">Engineering</a></p><h1>Kretskort</h1>
+ <p class="muted">Åpne produksjonsfilene fra KiCad, Fusion eller Altium og se kortet slik det blir laget, fra begge sider eller lag for lag. Filene blir i nettleseren din.</p>
+ <p><a class="btn" href="#/engineering/gerber/dykkecomputer">Vis kretskortet i dykkecomputeren</a></p>
  <div data-gerber-root></div>
 </main>`;
 }
 export function mountGerberPage(app, {preset = ""} = {}) {
   const root = app.querySelector("[data-gerber-root]");
   const p = Object.hasOwn(GERBER_PRESETS, preset) ? GERBER_PRESETS[preset] : null;
-  return mountGerberViewer(root, {src: p ? p.src : "", title: p ? p.label : "Gerber", lang: "en"});
+  return mountGerberViewer(root, {src: p ? p.src : "", title: p ? p.label : "Gerber", lang: "no"});
 }

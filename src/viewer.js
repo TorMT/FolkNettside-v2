@@ -1,1 +1,1 @@
-export {mountViewer} from "./viewers/viewer-shell.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+export {mountViewer} from "./viewers/viewer-shell.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";

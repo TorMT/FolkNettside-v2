@@ -159,3 +159,4 @@ main.hub{min-height:calc(100vh - 58px)}
 .kok-finder input:focus-visible{outline:none;border-color:var(--ps-accent,#ffb27a);box-shadow:0 2px 0 var(--ps-accent,#ffb27a)}
 #app:has(>.hub,>.study .hub)>.topbar{background:#07090c;border-bottom-color:transparent}
 main.hub .hub-model{opacity:.28}
+@media(max-width:350px){.topbar .brand{font-size:15px;gap:7px}.menu-toggle{padding:0 11px}.topbar{padding:0 4px 0 12px;gap:0}}

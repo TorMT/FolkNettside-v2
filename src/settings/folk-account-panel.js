@@ -1,6 +1,7 @@
-import {folkRequestPasswordReset,folkSignInWithGoogle,folkUpdatePassword,getFolkAccountSnapshot} from "../platform/folkside-auth.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {forgetGoogleIdentity,showGoogleIdentityButton} from "../platform/google-identity.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {checkCourseAdmin} from "../platform/folk-course-admin.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {folkRequestPasswordReset,folkSignInWithGoogle,folkUpdatePassword,getFolkAccountSnapshot} from "../platform/folkside-auth.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {forgetGoogleIdentity,showGoogleIdentityButton} from "../platform/google-identity.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {checkCourseAdmin} from "../platform/folk-course-admin.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {accountMessage} from "./messages.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 /** Google sign-in, password reset, password change and rights for the FolkNet account in Settings. */
 export function bindFolkAccountPanel(root,{rerender=()=>{},googleEmail="",promptGoogle=false,
@@ -13,14 +14,14 @@ export function bindFolkAccountPanel(root,{rerender=()=>{},googleEmail="",prompt
     const feedback=signIn.querySelector("[data-folk-auth-error]");
     const show=prompt=>showGoogleButton(google,{loginHint:googleEmail,prompt,
       onCredential:async proof=>{
-        feedback.textContent="Signing in…";
+        feedback.textContent="Logger inn …";
         try{
           await signInWithGoogle({...proof,
             remember:signIn.querySelector('[name="folk-remember"]')?.checked===true});
           rerender();
         }catch(error){
           if(!signIn.isConnected)return;
-          feedback.textContent=String(error?.message||"Google sign-in failed.");
+          feedback.textContent=accountMessage(error?.message||"Kunne ikke logge inn med Google.");
           // Each attempt needs a new one-time code.
           show(false).catch(()=>{});
         }
@@ -33,14 +34,14 @@ export function bindFolkAccountPanel(root,{rerender=()=>{},googleEmail="",prompt
     const feedback=signIn.querySelector("[data-folk-auth-error]");
     const email=signIn.querySelector('[name="folk-email"]');
     if(!email.value.trim()||!email.checkValidity()){
-      feedback.textContent="Enter your email above, then press Forgot password.";
+      feedback.textContent="Skriv inn e-postadressen over, og trykk så «Glemt passord?».";
       email.focus();
       return;
     }
     button.disabled=true;
-    feedback.textContent="Sending…";
-    try{feedback.textContent=await requestReset({email:email.value})}
-    catch(error){feedback.textContent=String(error?.message||"Could not send the link.")}
+    feedback.textContent="Sender …";
+    try{feedback.textContent=accountMessage(await requestReset({email:email.value}))}
+    catch(error){feedback.textContent=accountMessage(error?.message||"Kunne ikke sende lenken.")}
     finally{button.disabled=false}
   });
 
@@ -53,19 +54,19 @@ export function bindFolkAccountPanel(root,{rerender=()=>{},googleEmail="",prompt
     if(button.disabled)return;
     const password=field("folk-new-password").value;
     if(password!==field("folk-new-password-2").value){
-      feedback.textContent="The two new passwords are not the same.";
+      feedback.textContent="De to nye passordene er ikke like.";
       return;
     }
     button.disabled=true;
-    feedback.textContent="Saving…";
+    feedback.textContent="Lagrer …";
     try{
       await updatePassword({password,currentPassword:field("folk-current-password")?.value||""});
       form.reset();
-      feedback.textContent="Password saved.";
+      feedback.textContent="Passordet er lagret.";
       // The page after an invitation or reset only asks for the password.
       if(!field("folk-current-password"))rerender();
     }catch(error){
-      feedback.textContent=String(error?.message||"The password was not saved.");
+      feedback.textContent=accountMessage(error?.message||"Passordet ble ikke lagret.");
       if(snapshot().status!=="signed-in")rerender();
     }finally{button.disabled=false}
   });
@@ -74,11 +75,11 @@ export function bindFolkAccountPanel(root,{rerender=()=>{},googleEmail="",prompt
   if(role){
     checkAdmin().then(admin=>{
       if(!role.isConnected)return;
-      if(admin){role.textContent="This account can edit course names and descriptions.";return}
-      role.textContent="This account cannot edit courses. The site owner gives access in Supabase with this user ID: ";
+      if(admin){role.textContent="Kontoen kan endre fagnavn og beskrivelser.";return}
+      role.textContent="Kontoen kan ikke redigere fag. Eieren av siden kan gi tilgang i Supabase med denne bruker-ID-en: ";
       const id=role.ownerDocument.createElement("code");
       id.textContent=snapshot().user?.id||"";
       role.append(id);
-    }).catch(()=>{if(role.isConnected)role.textContent="Could not check the rights right now."});
+    }).catch(()=>{if(role.isConnected)role.textContent="Kunne ikke sjekke rettighetene akkurat nå."});
   }
 }

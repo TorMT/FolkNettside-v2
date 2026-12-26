@@ -1,0 +1,181 @@
+/* Engineering: the same black ground, white text and warm accent as the front page and the projects,
+   for the start page, the workspace, CAD, circuit boards and gears. Independent of the light/dark setting. */
+html:root[data-lens="workspace"][data-lens]{color-scheme:dark;
+  --accent:#ffb27a;--accent-strong:#ff9a4d;--accent-soft:#2c1f15;--accent-ink:#ffc79c;--on-accent:#1c0f04;
+  --ground-workspace:#07090c;--ground-study:#07090c;--ground-portfolio:#07090c;--viewport:#07090c;--nav:#07090c;
+  --surface:#0d1116;--surface-sunk:#161c23;--ink:#fff;--ink-2:#d0d8de;--ink-3:#aeb9c1;
+  --line:#28313a;--line-strong:#5b6872;--ok:#8fe3b4;--warn:#f3c36b;--danger:#ff9d8f;--shadow:none}
+[data-lens="workspace"] body{background:#07090c}
+[data-lens="workspace"] .topbar{background:#07090c;border-bottom-color:transparent}
+/* Start page */
+.vessels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:34px 28px;margin-top:38px!important}
+.vessel{display:flex;flex-direction:column;min-width:0}
+.vessel-open{display:block;width:100%;padding:0;border:0;background:none;color:#fff;text-align:left;cursor:pointer}
+.vessel-open img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.vessel-open:hover img{transform:scale(1.045)}
+.vessel-open strong{display:block;margin-top:8px;font-size:27px;font-weight:500;letter-spacing:-.03em;overflow-wrap:anywhere}
+.vessel-open:hover strong{color:var(--accent)}
+.vessel p{margin:5px 0 12px;color:#d0d8de;font-size:16px;line-height:1.45}
+.vessel-views{display:flex;flex-wrap:wrap;gap:0 20px}
+.vessel-views button{min-height:44px;padding:0;border:0;background:none;color:var(--accent);font-size:16px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer}
+.vessel-views button:hover{color:#fff}
+.engineering-start .hub-groups{max-width:none;margin-top:52px}
+.engineering-start section p{max-width:52ch;margin:14px 0 16px;color:#d0d8de;line-height:1.5}
+.engineering-start section p:empty{display:none}
+#engineering-import-status{color:var(--danger)!important}
+@media(prefers-reduced-motion:reduce){.vessel-open img{transition:none}.vessel-open:hover img{transform:none}}
+
+/* Bar: start page, vessel, calculation, download */
+.workspace .workspace-bar{display:flex;align-items:center;gap:0 26px;min-height:56px;padding:0 max(20px,calc((100vw - 1800px)/2));background:none;border-bottom:1px solid var(--line);overflow:visible}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.workspace-back{color:var(--ink-2);font-size:15px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.workspace-back:hover{color:#fff;text-decoration:underline}
+.workspace .engineering-model-control{margin:0;gap:6px 14px;flex:none}
+.workspace .engineering-model-select{gap:9px;color:var(--ink-2);font-size:15px}
+.workspace .engineering-model-select span{text-transform:none;letter-spacing:0}
+.workspace .engineering-model-select select{min-height:40px;max-width:220px;padding:0 10px;border:1px solid var(--line-strong);background:#0d1116;color:#fff;font-size:16px;font-weight:600}
+.workspace .mode-tabs{display:flex;gap:4px;height:56px;margin:0 auto}
+.workspace .mode-tabs button{height:100%;padding:0 13px;border-bottom:3px solid transparent;color:var(--ink-2);font-size:16px;font-weight:500;white-space:nowrap}
+.workspace .mode-tabs button:hover{color:#fff}
+.workspace .mode-tabs button.active{color:#fff;border-bottom-color:var(--accent);font-weight:600}
+.workspace .engineering-export-case{min-height:40px;padding:0 16px;border:1px solid var(--line-strong);border-radius:20px;background:none;color:#fff;font-size:15px;font-weight:600}
+.workspace .engineering-export-case:hover:not(:disabled){border-color:#fff}
+
+/* What you enter at the left, the model large at the right, the answers below it. */
+.workspace{background:#07090c}
+.workspace:focus{outline:none!important}
+.workspace .viewport{background:#07090c}.workspace .viewport:before{display:none}
+.workspace .hud{top:14px;left:18px;padding:0;border:0;background:none;color:var(--ink-2);font-size:15px;pointer-events:none}
+.workspace :is(.tree,.inspector){border:0;padding:18px 20px;background:#0d1116;font-size:15px;line-height:1.45}
+.workspace .inspector h3{margin:0 0 10px;font-size:21px;font-weight:550;letter-spacing:-.02em}
+.workspace .inspector :is(p,.muted){font-size:15px;line-height:1.5}
+.workspace .tree-label{font-size:15px}.workspace .tree-row{font-size:15px;min-height:40px}.workspace .tree-row small{font-size:13px}
+.workspace .tree-row.selected{border-left-width:2px}
+.workspace .readout{gap:14px;padding:9px 0;font-size:15px}.workspace .readout strong{text-align:right;overflow-wrap:anywhere}
+.workspace .field>span{font-size:15px;color:var(--ink-2)}.workspace .field input{min-height:44px;width:130px}
+.workspace .results{background:#07090c;border-top:1px solid var(--line);font-size:15px}
+.workspace .results-summary{border-right-color:transparent;padding:18px 20px;font-size:15px}
+.workspace .results-summary>strong:first-child{font-size:18px;font-weight:550}
+.about-case{margin-top:18px;border-top:1px solid var(--line)}
+.about-case summary{min-height:48px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600}
+.about-case summary::before{content:"+";width:14px;color:var(--accent);font-size:20px;font-weight:400}.about-case[open] summary::before{content:"–"}
+.parts-table{padding:8px 20px 20px;overflow-x:auto}
+.parts-table table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+.parts-table :is(th,td){padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-weight:400}
+.parts-table :is(th,td):first-child{text-align:left;white-space:normal}.parts-table :is(th,td):last-child{padding-right:0}
+.parts-table thead th{color:var(--ink-3)}
+.parts-table button{padding:0;border:0;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.parts-table button:hover{color:var(--accent);text-decoration:underline}
+
+@media(min-width:761px){
+  .workspace{grid-template-columns:clamp(300px,27vw,400px) minmax(0,1fr);grid-template-rows:auto minmax(120px,1fr) minmax(190px,var(--workspace-results-size,clamp(230px,38dvh,480px))) auto}
+  .workspace>.inspector{grid-column:1;grid-row:2/4}
+  .workspace>.tree{grid-column:1;grid-row:2}
+  .workspace:has(>.tree)>.inspector{grid-row:3;border-top:1px solid var(--line)}
+  .workspace>.viewport{grid-column:2;grid-row:2}
+  .workspace>.results{grid-column:2;grid-row:3}
+}
+@media(min-width:761px) and (max-width:1240px){
+  .workspace .workspace-bar{flex-wrap:wrap;padding-top:6px}
+  .workspace .mode-tabs{order:5;width:100%;margin:0;height:48px;overflow-x:auto}
+  .workspace .engineering-export-case{margin-left:auto}
+}
+@media(max-width:760px){
+  .workspace{grid-template-rows:auto minmax(200px,1fr) 44dvh auto!important}
+  .workspace .workspace-bar{flex-wrap:wrap;gap:0 12px;padding:6px 14px 0}
+  .workspace-back{display:none}
+  .workspace .engineering-model-control{flex:1;min-width:0}.workspace .engineering-model-select{flex:1;min-width:0}
+  .workspace .engineering-model-select span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .workspace .engineering-model-select select{width:100%;max-width:none;min-height:44px}
+  .workspace .engineering-export-case{min-height:44px}
+  .workspace .mode-tabs{order:5;flex:none;width:calc(100% + 28px);margin:0 -14px;padding:0 6px;height:48px}
+  .workspace .mode-tabs button{padding:0 10px}
+  .workspace .hud{top:8px;left:14px}
+  .workspace .results-summary{display:block!important;padding:14px 16px 4px}
+  .workspace .results{padding-bottom:12px}
+  .mobile-workspace-actions{bottom:calc(44dvh + 10px)}
+  .mobile-workspace-actions button{min-height:44px;padding:0 18px;border:0;background:#fff;color:#0d1116;font-size:16px;font-weight:600}
+  .mobile-panel-close{font-size:16px;background:#161c23}
+  .workspace>.tree,.workspace>.inspector{width:min(94vw,420px)}
+}
+
+/* Results: the main numbers first, then curves, forces and the check of the calculation. */
+.workspace .hydro-results-wrap{display:flex;flex-direction:column;gap:26px;padding:18px 20px 28px}
+.workspace .hydro-particular-grid{order:-3}.workspace .hydro-loaded-gm{order:-4}.workspace .hydro-curves-column{order:-2}
+.workspace .hydro-numerical-audit{order:9}
+.workspace :is(.hydro-grid,.hydro-particular-grid){display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 26px;padding:0;border:0;background:none}
+.workspace :is(.hydro-grid,.hydro-force-numbers,.gz-metrics)>div{padding:10px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+.workspace .hydro-grid strong{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.workspace .hydro-grid .muted{font-size:14px}
+.workspace :is(.hydro-force-section,.hydro-loaded-gm,.hydro-numerical-audit,.hydro-pressure-workspace,.hydro-preflight){border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:16px 0 0;margin:0}
+.workspace .hydro-preflight{margin-top:18px}
+.workspace :is(.hydro-numerical-audit,.hydro-force-section,.hydro-preflight,.hydro-loaded-gm)>:is(strong,header>strong){font-size:17px}
+.workspace .results h3{font-size:18px;font-weight:550}
+.workspace :is(.resistance-results,.propulsion-results,.structure-results){padding:18px 20px}
+.workspace :is(.structure-stage,.resistance-stage,.propulsion-stage){background:#07090c}
+.workspace .engineering-empty-analysis{place-content:start;text-align:left;padding:18px 20px}
+.workspace .engineering-empty-analysis :is(strong,p){font-size:16px;max-width:60ch}
+/* Form */
+.workspace .hydro-section-label{margin:22px 0 10px;padding-top:16px;color:#fff;font-size:17px;font-weight:550;letter-spacing:-.01em;text-transform:none}
+.workspace :is(.hydro-cg-grid,.hydro-attitude-grid){gap:10px}
+.workspace :is(.hydro-cg-grid,.hydro-attitude-grid) :is(label,span){font-size:14px}
+.workspace .inspector :is(textarea,select){display:block;box-sizing:border-box;width:100%;padding:10px 12px;border:1px solid var(--line-strong);background:#161c23;color:#fff}
+.workspace .inspector textarea{font:15px/1.5 ui-monospace,Consolas,monospace}
+.workspace .inspector input:not([type=checkbox],[type=radio],[type=range]){box-sizing:border-box;min-height:44px;border:1px solid var(--line-strong);background:#161c23;color:#fff}
+.workspace .inspector ::placeholder{color:#a3afb8;opacity:1}
+.workspace #hydro-hull-mass,.workspace #hydro-roll-radius,.workspace #girder-hull-mass{width:100%}
+.workspace .inspector small{font-size:14px;line-height:1.5;color:var(--ink-2)}
+.workspace .inspector details>summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.workspace .engineering-girder-axis{display:flex;gap:12px;align-items:flex-start;padding:0 0 14px;font-size:15px}
+.workspace .inspector .btn{margin-top:8px}.workspace .hydro-action-grid{gap:0 8px}
+.semantic-summary{font-size:15px!important;line-height:1.4}
+/* CAD, circuit boards, gears */
+.cad-heading{margin:52px 0 20px;font-size:27px;font-weight:500;letter-spacing:-.03em}
+.engineering-cad-page .cad-local-import{padding:0;margin:24px 0 18px;border:0;background:none}
+.engineering-cad-page .cad-import-bar{padding:0;border:0;background:none}
+.engineering-cad-page .cad-import-bar>label{font-size:15px}
+.engineering-cad-page .cad-drop-zone{padding:26px 22px;border:1px dashed var(--line-strong);border-radius:12px;background:#0d1116}
+.engineering-cad-page .cad-drop-zone strong{font-size:20px;font-weight:550}
+.cad-examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:34px 28px}
+.engineering-cad-page .cad-example-munin{display:flex;flex-direction:column;align-items:flex-start;margin:0;padding:0;border:0;background:none}
+.cad-example-munin img{width:100%;aspect-ratio:16/10;object-fit:contain}
+.cad-example-munin h3{margin:10px 0 0;font-size:24px;font-weight:500;letter-spacing:-.03em}
+.engineering-cad-page .cad-example-munin p{margin:6px 0 14px;color:var(--ink-2);line-height:1.45}
+.cad-example-munin details{width:100%;margin-top:6px}
+.cad-example-munin summary{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;cursor:pointer}
+.engineering-cad-page :is(.cad-munin-actions,.cad-example-actions){display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0}
+.cad-example-munin details :is(a,button){min-height:44px;display:flex;align-items:center;padding:0;border:0;border-bottom:1px solid var(--line);background:none;color:#fff;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.cad-example-munin details :is(a,button):hover{color:var(--accent)}
+.engineering-cad-page .cad-fusion-quickstart{margin:56px 0 0;padding:26px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.engineering-cad-page .cad-fusion-quickstart h2{font-size:27px;font-weight:500;letter-spacing:-.03em}
+.engineering-cad-page .cad-fusion-steps>li{border:0;background:none;padding:12px 0}
+.engineering-cad-page .project-kicker{display:none}
+.engineering-cad-page .cad-hub-advanced{margin-top:22px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:6px 0}
+.engineering-cad-page .cad-hub-advanced summary{min-height:48px;display:flex;align-items:center;font-size:16px}
+.engineering-gerber-page .gv{margin-top:20px}.engineering-gerber-page .gv-stage{background:#07090c}
+.engineering-gerber-page :is(.gv-seg button,.gv-btn){min-height:44px;padding:0 16px;font-size:15px}
+.engineering-gerber-page .gv-seg button[aria-pressed="true"]{color:#1c0f04}
+.engineering-gerber-page :is(.gv-info,.gv-file,.gv-layers,.gv-panel select){font-size:15px}
+.engineering-gerber-page .gv-panel select{min-height:44px;width:100%}.engineering-gerber-page .gv-layers label{min-height:36px}
+.kisssoft-page .kisssoft-example{border:0;padding:0;margin:18px 0;background:none}
+.kisssoft-page .kisssoft-summary{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:22px 0 0}
+.kisssoft-page :is(.kisssoft-assembly-controls,.kisssoft-assembly-controls label,td,th,small){font-size:15px}
+@media(max-width:760px){
+  .workspace .engineering-export-case{order:3;padding:0 14px}.workspace .engineering-export-case span{display:none}
+  .workspace :is(.resistance-svg,.propulsion-svg,.structure-svg) text{font-size:20px}
+  .workspace :is(.hydro-results-wrap,.resistance-results,.propulsion-results,.structure-results){padding:12px 16px 24px}
+  .workspace :is(.hydro-grid,.hydro-particular-grid){grid-template-columns:1fr 1fr;gap:0 18px}
+  .parts-table{padding:4px 16px 16px}.parts-table :is(th,td){padding-right:9px}
+  [data-lens="workspace"] main.section{padding:20px 16px 44px}
+}
+.workspace .readout{flex-wrap:wrap}.workspace .readout strong{margin-left:auto;overflow-wrap:normal}
+.workspace .gz-metrics span{font-size:14px;text-transform:none;letter-spacing:0}
+.workspace .hydro-solver{border:0;padding:0;margin:0}
+.workspace .viewport>.engineering-scene{position:absolute;inset:0;height:100%}
+.engineering-cad-page .cad-geometry-stage:has(.cad-empty-state){height:320px;min-height:0;border-color:var(--line);background:#0d1116}
+.engineering-cad-page .cad-empty-state{min-height:318px!important;background:none}
+#cad-import-cancel:disabled{display:none}
+.cad-geometry-stage+.cad-heading{margin-top:52px}
+.kisssoft-page .cad-view-presets{display:flex;flex-wrap:wrap;gap:8px}.kisssoft-page .cad-view-presets .btn{min-height:44px;font-size:15px}
+.kisssoft-page .kisssoft-assembly-controls{border:0;background:none;justify-content:flex-start;padding:16px 0}
+.kisssoft-page .kisssoft-assembly-controls select{min-height:44px;padding:0 10px;border:1px solid var(--line-strong);background:#161c23;color:#fff}

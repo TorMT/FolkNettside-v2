@@ -1,11 +1,11 @@
-import {parseCADBuffer} from "../../model/parsers/cad-runtime.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {renderModelWorkbench} from "../model-workbench.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {extension} from "../utils.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {parseCADBuffer} from "../../model/parsers/cad-runtime.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {renderModelWorkbench} from "../model-workbench.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {extension} from "../utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 export async function render(container,resource){
  const source=resource.path||resource.url;
  const kind=extension(source||resource.name);
  const label=resource.label||resource.name||"CAD model";
- container.textContent="Loading OpenCascade for STEP/IGES/BREP tessellation (locally in browser)…";
+ container.textContent="Laster CAD-leseren for STEP, IGES og BREP …";
  const resp=await fetch(source);
  if(!resp.ok)throw Error("CAD file HTTP "+resp.status);
  const declared=Number(resp.headers.get("content-length"));
@@ -14,6 +14,6 @@ export async function render(container,resource){
  const bytes=await resp.arrayBuffer();
  const model=await parseCADBuffer(bytes,label,{format:kind});
  const viewer=await renderModelWorkbench(container,model);
- return {...viewer,info:kind.toUpperCase()+" · OpenCascade tessellation · "+model.source.triangles+
-   " triangles · "+model.components.filter(c=>c.geometry).length+" mesh parts (not native B-Rep)"};
+ return {...viewer,info:kind.toUpperCase()+" · forenklet til mesh · "+model.source.triangles+
+   " trekanter · "+model.components.filter(c=>c.geometry).length+" deler (ikke eksakt geometri)"};
 }

@@ -1,6 +1,6 @@
-import {MUNIN_PARTS} from "./munin-parts.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {MUNIN_PARTS} from "./munin-parts.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
-const hydroReason="Exploratory hydrostatics on two repaired, closed hull meshes. The 15 mm preview is approximate; vessel loading and stability are not certified.";
+const hydroReason="Prøveberegning på to lukkede skrog. Modellen har 15 mm oppløsning, så tallene er omtrentlige.";
 
 /** Shared engineering selector entry; reuses the approved CAD preview bytes. */
 export const MUNIN_MODEL={
@@ -15,11 +15,11 @@ export const MUNIN_MODEL={
   analysisCapabilities:{
     model:{enabled:true,status:"sourced",reason:"Approved Munin STEP-derived preview with 130 source-grouped components."},
     hydro:{enabled:true,status:"exploratory · geometry checked",reason:hydroReason},
-    structure:{enabled:false,status:"visual only",reason:"No structural idealisation or material properties configured."},
-    resistance:{enabled:false,status:"not configured",reason:"Requires validated wetted surfaces and a declared resistance method."},
-    propulsion:{enabled:false,status:"identity only",reason:"T200 components are grouped; thrust maps and local thrust axes are not configured."}
+    structure:{enabled:false,status:"visual only",reason:"Modellen har ikke tverrsnitt eller materialer, så styrken kan ikke regnes ut."},
+    resistance:{enabled:false,status:"not configured",reason:"Modellen mangler kontrollert våt flate og metode for motstand."},
+    propulsion:{enabled:false,status:"identity only",reason:"T200-thrusterne er med i modellen, men ikke skyvekraften deres."}
   },
   // These are preview-coordinate waterline limits, not a vessel draft datum.
   hydro:{enabled:true,reason:hydroReason,
-    note:"Approximate 15 mm tessellation. Waterline and all CG coordinates use the centered GLB frame (hull bottom Z = −0.4032562 m), not a keel datum. Enter actual mass and CG for stability. Only the two hulls contribute to buoyancy.",density:1025,defaultDraft:-.22,minDraft:-.404,maxDraft:-.027}
+    note:"Omtrentlig modell med 15 mm oppløsning. Z = 0 ligger midt i modellen, og bunnen av skroget er på Z = −0,403 m. Fyll inn masse og tyngdepunkt for stabilitet. Bare de to skrogene gir oppdrift.",density:1025,defaultDraft:-.22,minDraft:-.404,maxDraft:-.027}
 };

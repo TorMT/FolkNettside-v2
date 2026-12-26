@@ -1,4 +1,4 @@
-import {analyticsConfigured,analyticsConsentChoice,setAnalyticsConsent} from "./analytics.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {analyticsConfigured,analyticsConsentChoice,setAnalyticsConsent} from "./analytics.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 /**
  * Compact opt-in choice. No Google Analytics network request occurs before opt-in.
@@ -9,25 +9,25 @@ export function mountAnalyticsNotice(doc=globalThis.document){
     return ()=>{};
   const notice=doc.createElement("aside");
   notice.className="analytics-consent-notice";
-  notice.setAttribute("aria-label","Optional website statistics");
+  notice.setAttribute("aria-label","Valgfri statistikk");
   notice.setAttribute("role","region");
   const message=doc.createElement("p");
-  message.textContent="Website statistics are optional. "+
-    "Full analytics uses Google Analytics cookies. "+
-    "Limited statistics sends Google cookie-free measurement signals (which may include network/device metadata), "+
-    "even though analytics cookies remain denied. You can also refuse all statistics. "+
-    "Nothing is sent to Google Analytics until you choose.";
+  message.textContent="Statistikk er valgfritt. "+
+    "Full statistikk bruker informasjonskapsler fra Google Analytics. "+
+    "Begrenset statistikk sender målesignaler til Google uten informasjonskapsler (kan ta med opplysninger om nettverk og enhet). "+
+    "Du kan også si nei til all statistikk. "+
+    "Ingenting sendes til Google Analytics før du velger.";
   const actions=doc.createElement("div");
   actions.className="analytics-consent-actions";
   const limited=doc.createElement("button");
-  limited.className="btn";limited.type="button";limited.textContent="Limited — no analytics cookies";
+  limited.className="btn";limited.type="button";limited.textContent="Begrenset, uten kapsler";
   const accept=doc.createElement("button");
-  accept.className="btn primary";accept.type="button";accept.textContent="Full analytics";
+  accept.className="btn primary";accept.type="button";accept.textContent="Full statistikk";
   const reject=doc.createElement("button");
-  reject.className="btn";reject.type="button";reject.textContent="No statistics";
+  reject.className="btn";reject.type="button";reject.textContent="Ingen statistikk";
   const preferences=doc.createElement("a");
   preferences.href="#/settings/privacy";
-  preferences.textContent="Privacy settings";
+  preferences.textContent="Personvern";
   function choose(value){setAnalyticsConsent(value);notice.remove()}
   limited.addEventListener("click",()=>choose("limited"));
   accept.addEventListener("click",()=>choose("granted"));

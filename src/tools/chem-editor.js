@@ -1,5 +1,5 @@
-import {getKekule} from "../vendor/kekule-runtime.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {CHEM_IMPORT_EXTENSIONS,chemActionForEvent} from "./chem-editor-core.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {getKekule} from "../vendor/kekule-runtime.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {CHEM_IMPORT_EXTENSIONS,chemActionForEvent} from "./chem-editor-core.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 
 function downloadText(filename,text){
   const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
@@ -14,26 +14,24 @@ function downloadText(filename,text){
 }
 
 export function chemEditorHTML(){
-  return '<main class="tool-page chem-tool">'+
-    '<div class="crumbs">Tools / Chemical structure editor</div>'+
-    '<header class="tool-header"><div><span class="project-kicker">Chemistry tool</span><h1>Chemical structure editor</h1><p>Draw, import and export molecules.</p></div><div id="chem-status" class="coolprop-engine-status">Editor not loaded</div></header>'+
-    '<section class="chem-toolbar">'+
-      '<button class="btn" data-chem-action="new">New</button>'+
-      '<button class="btn" data-chem-action="import">Import</button>'+
-      '<button class="btn" data-chem-action="exportMol">MOL</button>'+
-      '<button class="btn primary" data-chem-action="exportSmiles">SMILES</button>'+
-      '<button class="btn" data-chem-action="undo">Undo</button>'+
-      '<button class="btn" data-chem-action="redo">Redo</button>'+
-      '<button class="btn" data-chem-action="clean">Clean 2D</button>'+
-      '<button class="btn" data-chem-action="copySmiles">Copy SMILES</button>'+
-      '<button class="btn" data-chem-action="tips">Tips</button>'+
+  const button=(action,label,primary)=>'<button class="btn'+(primary?" primary":"")+'" data-chem-action="'+action+'">'+label+'</button>';
+  const group=(label,buttons)=>'<div class="chem-group" role="group" aria-label="'+label+'">'+buttons+'</div>';
+  const keys=[["Ny","N"],["Importer","I"],["Angre","Z"],["Gjør om","Y"],["Rydd opp","L"],["Lagre MOL","M"],["Lagre SMILES","E"],["Kopier SMILES","K"]];
+  return '<main class="section tool-page chem-tool" id="main" tabindex="-1">'+
+    '<p class="crumbs"><a href="#/tools">Verktøy</a></p>'+
+    '<h1>Molekyltegner</h1>'+
+    '<p class="muted">Tegn molekyler, hent inn filer og lagre som MOL eller SMILES.</p>'+
+    '<section class="chem-toolbar" aria-label="Verktøylinje">'+
+      group("Fil",button("new","Ny")+button("import","Importer"))+
+      group("Rediger",button("undo","Angre")+button("redo","Gjør om")+button("clean","Rydd opp"))+
+      group("Eksporter",button("exportSmiles","Lagre SMILES",true)+button("exportMol","Lagre MOL")+button("copySmiles","Kopier SMILES"))+
+      group("Hjelp",button("tips","Snarveier"))+
     '</section>'+
-    '<section class="chem-editor-card">'+
-      '<div class="chem-editor-note"><strong>Drawing tools</strong><span>Use the editor toolbar inside the canvas.</span></div>'+
-      '<div id="chem-composer" class="chem-composer"><div class="viewer-loading">Load editor to begin…</div></div>'+
-      '<footer id="chem-message" class="chem-message muted">The editor loads the first time it is opened.</footer>'+
-    '</section>'+
-    '<dialog id="chem-tips" class="chem-tips"><form method="dialog"><h3>Shortcuts</h3><p>Ctrl/Cmd+Z undo · Ctrl/Cmd+Shift+Z or Ctrl/Cmd+Y redo · Ctrl/Cmd+L Clean 2D · Ctrl/Cmd+M MOL · Ctrl/Cmd+E SMILES · Ctrl/Cmd+K copy SMILES · Ctrl/Cmd+N new · Ctrl/Cmd+I import.</p><p>If the editor does not load, a network/CSP/ad-blocker may be blocking unpkg.com.</p><button class="btn primary">Close</button></form></dialog>'+
+    '<div class="chem-state"><strong id="chem-status" role="status">Laster tegneverktøyet …</strong><span id="chem-message"></span></div>'+
+    '<div id="chem-composer" class="chem-composer"><div class="chem-placeholder">Laster tegneverktøyet …</div></div>'+
+    '<dialog id="chem-tips" class="chem-tips"><form method="dialog"><h2>Snarveier</h2><p>Hold Ctrl (Cmd på Mac) og trykk:</p><dl>'+
+      keys.map(([label,key])=>'<div><dt>'+label+'</dt><dd><kbd>'+key+'</kbd></dd></div>').join("")+
+    '</dl><p>Tegneverktøyene ligger i menyene inne i selve tegneflaten.</p><button class="btn primary">Lukk</button></form></dialog>'+
   '</main>';
 }
 
@@ -53,29 +51,49 @@ export async function bindChemEditor(root){
 
   function setStatus(left,right=""){
     if(status)status.textContent=left;
-    if(message)message.textContent=right||left;
+    if(message)message.textContent=right;
+  }
+
+  function showLoadError(error){
+    console.error(error);
+    host.innerHTML='<div class="chem-placeholder error"><h2>Tegneverktøyet kunne ikke lastes</h2><p>Sjekk nettforbindelsen og prøv igjen.</p><button class="btn primary" type="button">Prøv igjen</button></div>';
+    host.querySelector("button").addEventListener("click",()=>ensureComposer().catch(()=>{}));
+    setStatus("Ikke lastet");
   }
 
   async function ensureComposer(){
     if(composer)return composer;
-    setStatus("Loading editor…","Loading Kekule from CDN…");
-    const Kekule=await getKekule();
+    setStatus("Laster tegneverktøyet …");
+    host.classList.remove("ready");
+    host.innerHTML='<div class="chem-placeholder">Laster tegneverktøyet …</div>';
+    let Kekule;
+    try{Kekule=await getKekule()}
+    catch(error){if(!disposed)showLoadError(error);throw error}
     if(disposed)throw new Error("Editor was disposed during load");
     host.replaceChildren();
-    composer=new Kekule.Editor.Composer(host);
+    host.classList.add("ready");
+    // Kekule takes over the size of its own element, so it gets one inside the frame.
+    const board=document.createElement("div");host.append(board);
+    composer=new Kekule.Editor.Composer(board);
     composer.setEnableOperHistory(true);
     composer.setChemObj(new Kekule.StructureFragment());
-    try{composer.setSize?.("100%","100%")}catch{}
-    setStatus("Ready","Kekule editor ready");
+    fit();
+    setStatus("Klar til tegning");
     return composer;
   }
+
+  // Kekule sizes its canvas in pixels, so it follows the frame.
+  function fit(){
+    if(composer&&host.clientWidth>0)composer.setDimension(host.clientWidth+"px",host.clientHeight+"px");
+  }
+  const observer=new ResizeObserver(fit);observer.observe(host);
 
   async function save(format,filename){
     const active=await ensureComposer();
     const Kekule=globalThis.Kekule;
     const text=Kekule.IO.saveFormatData(active.getChemObj(),format);
     downloadText(filename,text);
-    setStatus("Exported "+filename,String(text.length)+" chars");
+    setStatus("Lagret "+filename,text.length+" tegn");
     return text;
   }
 
@@ -83,7 +101,7 @@ export async function bindChemEditor(root){
     const active=await ensureComposer();
     const text=globalThis.Kekule.IO.saveFormatData(active.getChemObj(),"smi");
     await navigator.clipboard.writeText(text);
-    setStatus("Copied SMILES",text.slice(0,120));
+    setStatus("SMILES kopiert",text.slice(0,120));
     return text;
   }
 
@@ -92,15 +110,16 @@ export async function bindChemEditor(root){
       if(name==="tips"){tips?.showModal?.();return}
       if(name==="import"){await ensureComposer();fileInput.click();return}
       const active=await ensureComposer();
-      if(name==="new"){active.setChemObj(new globalThis.Kekule.StructureFragment());setStatus("New document");return}
-      if(name==="undo"){active.undo();setStatus("Undo");return}
-      if(name==="redo"){active.redo();setStatus("Redo");return}
-      if(name==="clean"){active.execCommand?.("clean");setStatus("Clean 2D applied");return}
+      if(name==="new"){active.setChemObj(new globalThis.Kekule.StructureFragment());setStatus("Ny tegning");return}
+      if(name==="undo"){active.undo();setStatus("Angret");return}
+      if(name==="redo"){active.redo();setStatus("Gjort om");return}
+      if(name==="clean"){active.execCommand?.("clean");setStatus("Ryddet opp i tegningen");return}
       if(name==="exportMol"){await save("mol","structure.mol");return}
       if(name==="exportSmiles"){await save("smi","structure.smi");return}
       if(name==="copySmiles"){await copySmiles();return}
     }catch(error){
-      setStatus("Editor error",String(error?.message||error));
+      // A load failure already has its own message in the drawing area.
+      if(composer){console.error(error);setStatus("Noe gikk galt","Handlingen kunne ikke utføres.")}
     }
   }
 
@@ -120,9 +139,10 @@ export async function bindChemEditor(root){
       const obj=globalThis.Kekule.IO.loadFormatData(text,null);
       if(!obj)throw new Error("Format not recognized");
       active.setChemObj(obj);
-      setStatus("Imported "+file.name);
+      setStatus("Hentet inn "+file.name);
     }catch(error){
-      setStatus("Import failed",String(error?.message||error));
+      console.error(error);
+      setStatus("Kunne ikke hente inn filen","Filformatet ble ikke gjenkjent.");
     }finally{
       fileInput.value="";
     }
@@ -144,11 +164,11 @@ export async function bindChemEditor(root){
   };
   window.addEventListener("resize",resize);
 
-  ensureComposer().catch(error=>setStatus("Could not load editor",String(error?.message||error)));
+  ensureComposer().catch(()=>{});
 
   return {
     cleanup(){
-      disposed=true;
+      disposed=true;observer.disconnect();
       document.removeEventListener("keydown",keyHandler,true);
       window.removeEventListener("resize",resize);
       clickHandlers.forEach(([button,handler])=>button.removeEventListener("click",handler));

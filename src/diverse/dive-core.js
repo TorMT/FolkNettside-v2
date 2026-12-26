@@ -1,4 +1,4 @@
-import {diveLocale,t} from "./dive-i18n.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {diveLocale,t} from "./dive-i18n.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 // Only these IDs belong to the original, locally curated Trondheim master.
 // DKxxxx is a different external source, not an original record.
 export function diveOriginalId(value){return /^(?:[DWXA]\d{3})$/.test(String(value||""));}

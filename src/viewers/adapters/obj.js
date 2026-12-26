@@ -1,6 +1,6 @@
-import {modelDocumentFromThree} from "../three-model-import.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {renderModelWorkbench} from "../model-workbench.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
-import {escapeHTML} from "../utils.js?v=0aa33ca1115eb8a868630745187e73baf9b93a4c";
+import {modelDocumentFromThree} from "../three-model-import.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {renderModelWorkbench} from "../model-workbench.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
+import {escapeHTML} from "../utils.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a";
 export async function render(container,resource){
   const url=resource.path||resource.url;
   const response=await fetch(url);
@@ -9,21 +9,21 @@ export async function render(container,resource){
     throw new Error("OBJ preview exceeds 30 MB");
   const text=await response.text();
   if(text.length>30_000_000)throw new Error("OBJ preview exceeds 30 MB");
-  const {OBJLoader}=await import("https://esm.sh/three@0.180.0/examples/jsm/loaders/OBJLoader.js");
+  const {OBJLoader}=await import("../../vendor/three/three-full.min.js?v=d60c400d3eee21ba06e076188593bbeab8b23f9a");
   const obj=new OBJLoader().parse(text);
   container.innerHTML=`<section class="obj-viewer">
     <div class="obj-viewer-units">
-      <strong>OBJ has no physical unit declaration</strong>
-      <label>Interpret source coordinates as
+      <strong>OBJ-filer har ingen måleenhet</strong>
+      <label>Tolk tallene som
         <select data-obj-unit>
-          <option value="millimeter">millimetres</option>
-          <option value="centimeter">centimetres</option>
-          <option value="meter" selected>metres (assumed for preview)</option>
-          <option value="inch">inches</option>
-          <option value="foot">feet</option>
+          <option value="millimeter">millimeter</option>
+          <option value="centimeter">centimeter</option>
+          <option value="meter" selected>meter (antatt)</option>
+          <option value="inch">tommer</option>
+          <option value="foot">fot</option>
         </select>
       </label>
-      <span role="status">Visual inspection only. Confirm units before any engineering analysis.</span>
+      <span role="status">Kun visning. Kontroller enheten før du regner på modellen.</span>
     </div>
     <div class="obj-viewer-scene" data-obj-scene></div>
   </section>`;
@@ -41,15 +41,15 @@ export async function render(container,resource){
     if(token!==generation){view.cleanup?.();return}
     current=view;
     container.querySelector(".obj-viewer-units [role=status]").textContent=
-      "Preview: "+model.components.length+" mesh parts · "+picker.value+
-      " source units. Not structural/Hydro-certified.";
+      model.components.length+" deler · enhet: "+picker.selectedOptions[0].textContent+
+      ". Kun visning, ikke kontrollert for styrke eller Hydro.";
   }
   await reload();
   picker.addEventListener("change",()=>reload().catch(error=>{
-    host.innerHTML="OBJ rendering error: "+escapeHTML(error?.message||error);
+    host.innerHTML="Kunne ikke vise OBJ-filen: "+escapeHTML(error?.message||error);
   }));
   return {
-    info:"OBJ · interpreted units selectable · 3D, waterline and waves",
+    info:"OBJ",
     actions:{
       fit(){current?.actions?.fit?.()},
       resetZoom(){current?.actions?.resetZoom?.()}

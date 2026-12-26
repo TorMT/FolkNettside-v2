@@ -4,13 +4,13 @@
  */
 export const INVENTORY_MAX_ROWS=500;
 export function validateIngredient(value){
- if(!value||typeof value!=="object")throw Error("Ingredient must be an object");
+ if(!value||typeof value!=="object")throw Error("Ugyldig råvare");
  const name=String(value.name||"").trim(),unit=String(value.unit||"").trim();
  const quantity=Number(value.quantity);
- if(value.quantity===null||value.quantity===undefined||value.quantity==="")throw Error("Quantity is required");
- if(!name||name.length>100)throw Error("Ingredient name is required (max 100 chars)");
- if(!["kg","g","L","mL","pcs"].includes(unit))throw Error("Choose a valid unit");
- if(!Number.isFinite(quantity)||quantity<0||quantity>1e8)throw Error("Quantity must be a nonnegative number");
+ if(value.quantity===null||value.quantity===undefined||value.quantity==="")throw Error("Mengde mangler");
+ if(!name||name.length>100)throw Error("Navn på råvaren mangler (maks 100 tegn)");
+ if(!["kg","g","L","mL","pcs"].includes(unit))throw Error("Velg en gyldig enhet");
+ if(!Number.isFinite(quantity)||quantity<0||quantity>1e8)throw Error("Mengde må være null eller mer");
  return {name,quantity,unit};
 }
 export function ingredientId(value){
@@ -19,7 +19,7 @@ export function ingredientId(value){
 }
 export function parseIngredientArchive(input){
  if(!input||input.schemaVersion!==1||!Array.isArray(input.items)||input.items.length>INVENTORY_MAX_ROWS)
-  throw Error("Invalid ingredients archive");
+  throw Error("Ugyldig råvarefil");
  return input.items.map(validateIngredient);
 }
 export function newInventory(entries=[]){
@@ -27,19 +27,19 @@ export function newInventory(entries=[]){
 }
 export function validateInventory(input){
  if(!input||input.schemaVersion!==2||!Array.isArray(input.entries)||input.entries.length>INVENTORY_MAX_ROWS)
-  throw Error("Invalid inventory version");
+  throw Error("Ugyldig lagerversjon");
  const ids=new Set();
  for(const row of input.entries){
   if(!row||typeof row.id!=="string"||!row.id.startsWith("ingredient:")||ids.has(row.id)||
     !Number.isFinite(Date.parse(row.updatedAt))||typeof row.deleted!=="boolean")
-   throw Error("Invalid or duplicate inventory entry");
-  if(!row.deleted&&ingredientId(row)!==row.id)throw Error("Inventory ID mismatch");
+   throw Error("Ugyldig eller dobbel lageroppføring");
+  if(!row.deleted&&ingredientId(row)!==row.id)throw Error("Lageroppføringen har feil ID");
   if(row.deleted&&("name" in row||"quantity" in row||"unit" in row))
-   throw Error("Inventory tombstone must not retain ingredient values");
+   throw Error("En slettet oppføring kan ikke ha verdier");
   if(!row.deleted)validateIngredient(row);
   ids.add(row.id);
  }
- if(JSON.stringify(input).length>500_000)throw Error("Inventory exceeds 500 KB");
+ if(JSON.stringify(input).length>500_000)throw Error("Lageret er større enn 500 KB");
  return input;
 }
 export function importInventory(input,at=new Date().toISOString()){
@@ -58,7 +58,7 @@ export function upsertInventory(backup,value,at=new Date().toISOString()){
 export function deleteInventory(backup,id,at=new Date().toISOString()){
  validateInventory(backup);
  const existing=backup.entries.find(row=>row.id===id);
- if(!existing)throw Error("Unknown inventory entry");
+ if(!existing)throw Error("Ukjent lageroppføring");
  const entries=backup.entries.filter(row=>row.id!==id);
  entries.push({id,updatedAt:at,deleted:true});
  return newInventory(entries.sort((a,b)=>a.id.localeCompare(b.id)));
