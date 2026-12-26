@@ -153,6 +153,9 @@ export async function createCast(T,drill,{data}={}){
       // A point on the second stage and how the hand lies there, in the valve's own frame.
       const [p,fingers,palm]=kind==="give"
         ?[V(-side*.03,-.022,.05),V(side*.55,.2,-.8),V(side*.8,.55,0)]
+        :kind==="back"
+        // Lower on the reserve, so its coloured cover is seen.
+        ?[V(side*.028,-.048,.022),V(-side,.3,.1),V(0,1,-.1)]
         :[V(side*.02,-.042,.034),V(-side,.25,.2),V(0,1,-.2)];
       return {p:p.applyQuaternion(valve.quaternion).add(valve.position),
         fingers:fingers.applyQuaternion(valve.quaternion),palm:palm.applyQuaternion(valve.quaternion)};

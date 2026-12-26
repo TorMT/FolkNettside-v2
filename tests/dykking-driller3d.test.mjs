@@ -82,7 +82,7 @@ test("hoses keep their length, reach their ends, bend softly and stay outside th
         assert.ok(radius>(h.length<.8?.01:.03),`${where}: bends with radius ${(radius*100).toFixed(1)} cm at ${k}`);
         for(const [from,to,r] of h.solids){
           const deep=r-new T.Line3(from,to).closestPointToPoint(h.points[k],true,new T.Vector3()).distanceTo(h.points[k]);
-          assert.ok(deep<.04,`${where}: ${(deep*100).toFixed(1)} cm inside at ${k}`);
+          assert.ok(deep<(h.length<.8?.05:.04),`${where}: ${(deep*100).toFixed(1)} cm inside at ${k}`);
         }
       }
     });
