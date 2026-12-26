@@ -36,10 +36,10 @@ try{
  check(btn("main.cv-page a[href*='linkedin.com']"),"CV LinkedIn link missing");
  overflow();
  more().click();btn('#mobile-more-menu [data-go="/about"]').click();
- await wait(()=>btn("main .project-kicker")?.textContent==="About");
+ await wait(()=>btn("main.profile-page .profile-text")&&frame.contentWindow.location.hash==="#/about");
  overflow();
  more().click();btn('#mobile-more-menu [data-go="/contact"]').click();
- await wait(()=>btn("main .project-kicker")?.textContent==="Contact");
+ await wait(()=>btn("main.profile-page h1")?.textContent==="Kontakt");
  check(btn("main a[href^='mailto:']"),"Contact mail link missing");overflow();
  result.textContent="Mobile CV, About, Contact and navigation verified";
  document.body.dataset.status="pass";

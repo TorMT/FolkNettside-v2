@@ -1,0 +1,42 @@
+<!doctype html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Front and overview pages smoke</title></head>
+<body data-status="running"><pre id="result">running</pre>
+<script type="module">
+const check=(condition,message)=>{if(!condition)throw Error(message)};
+const wait=async(fn,message)=>{for(let i=0;i<250;i++){let result;try{result=fn()}catch{}if(result)return result;await new Promise(done=>setTimeout(done,100))}throw Error(message)};
+try{
+ const frame=document.createElement("iframe");
+ frame.src="../../index.html";
+ frame.style.cssText="width:100%;height:780px;border:0";
+ document.body.append(frame);
+ const doc=()=>frame.contentDocument,win=()=>frame.contentWindow,$=q=>doc()?.querySelector(q);
+ const fits=where=>check(doc().documentElement.scrollWidth<=frame.clientWidth,"Horizontal overflow at "+where);
+ const open=async(route,ready)=>{win().location.hash=route;const node=await wait(()=>$(ready),"Missing "+route);fits(route);return node};
+ await wait(()=>$("[data-home-updates]:not([hidden]) li"),"Front page or its updates missing");fits("front page");
+ const name=$("[data-home-name]").textContent;
+ check(name,"No model on the front page");
+ $('[data-home-step="1"]').click();
+ check($("[data-home-name]").textContent!==name,"Next model does not change the model");
+ check(doc().querySelectorAll(".home canvas").length<=1,"Old canvas left behind");
+ for(const link of doc().querySelectorAll(".home-areas a"))check(link.getBoundingClientRect().height>=44,"Small link "+link.textContent);
+ await open("/tools",'.tools-hub a[href="#/tools/coolprop"]');
+ await open("/diverse",'.diverse-page a[href="#/diverse/diving"]');
+ const input=await open("/courses","#kok-query");
+ check($(".course-grid"),"Courses missing below the search");
+ input.focus();input.value="KJ2222";input.dispatchEvent(new (win().Event)("input",{bubbles:true}));
+ await wait(()=>$('[data-kok-results] a[href*="eivinhub"]'),"Finn kok i emnet found nothing");
+ await open("/diverse/andrekok",".study-catalog-card");
+ const filters=$("#catalog-filters"),wide=frame.clientWidth>=851;
+ check(filters.open===wide,"Filters must be folded on a phone only");
+ filters.open=true;
+ const type=$("#catalog-type"),before=doc().querySelectorAll(".study-catalog-card").length;
+ type.value="fagressurs";type.dispatchEvent(new (win().Event)("change",{bubbles:true}));
+ check(doc().querySelectorAll(".study-catalog-card").length<before,"Filter had no effect");
+ check($("[data-filter-count]").textContent.includes("1"),"The button must show how many filters are on");
+ document.body.dataset.status="pass";
+ document.getElementById("result").textContent="Front and overview pages PASS";
+}catch(error){
+ document.body.dataset.status="fail";
+ document.getElementById("result").textContent=String(error?.stack||error);
+}
+</script></body></html>

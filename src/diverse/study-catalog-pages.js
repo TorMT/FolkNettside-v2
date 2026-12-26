@@ -11,8 +11,8 @@ const btn=(label,attr)=>`<button type="button" class="btn" ${attr}>${esc(label)}
 export function studyCatalogPageHTML(kind){
   const kok=kind==="kok";
   if(!URLS[kind])throw new Error("Unknown catalog module");
-  const title=kok?"AndreKokSider":"LAOS";
-  const subtitle=kok?"Folk-sider ved NTNU med øvinger, notater og eksamener, rangert etter mengde fagstoff fra 0 til 10. Kjemisidene hentes fra perrur sin liste hver måned.":"Øvinger og obligatoriske ressurser samlet i den vanlige v2-studieflaten.";
+  const title=kok?"Andre koksider":"LAOS";
+  const subtitle=kok?"Folk-sider ved NTNU med øvinger, notater og eksamener, rangert etter mengde fagstoff fra 0 til 10. Kjemisidene hentes fra perrur sin liste hver måned.":"Øvinger og obligatoriske ressurser samlet på ett sted.";
   const filterFields=kok?`
     <label>Studie<select id="catalog-study"><option value="all">Alle studier</option></select></label>
     <label>Spesialisering<select id="catalog-specialization"><option value="all">Alle spesialiseringer</option></select></label>
@@ -23,7 +23,7 @@ export function studyCatalogPageHTML(kind){
     `<label>Emne<select id="catalog-course"><option value="all">Alle emner</option></select></label>`;
   return `<main class="diverse-page study-catalog-page" data-study-catalog="${kind}">
     <header class="diverse-hero">
-      <div><span class="project-kicker">Diverse / Study</span><h1>${title}</h1><p>${subtitle}</p></div>
+      <div><h1>${title}</h1><p>${subtitle}</p></div>
       <div class="legacy-diverse-actions">
         ${btn("Til Diverse",'data-study-catalog-back')}
         ${kok?`<a class="btn primary" href="${SUBMIT_URL}" target="_blank" rel="noopener noreferrer">Meld inn en side ↗</a>`:""}
@@ -31,10 +31,9 @@ export function studyCatalogPageHTML(kind){
       </div>
     </header>
     <section class="study-catalog-shell">
-      <div class="study-catalog-info" id="catalog-provenance" role="status">Leser tilgjengelige katalogdata …</div>
       <div class="study-catalog-toolbar">
         <label class="catalog-search">Søk<input id="catalog-search" type="search" placeholder="${kok?"Søk etter side eller studie …":"Søk etter øving eller emne …"}" autocomplete="off"></label>
-        ${filterFields}
+        ${kok?`<details class="catalog-filters" id="catalog-filters"><summary>Filtre <span data-filter-count></span></summary><div>${filterFields}</div></details>`:filterFields}
       </div>
       ${kok?`<div class="study-catalog-info">Registeret er ikke komplett, for NTNU har ingen offentlig oversikt over folk-sider. Sider som meldes inn, vises når de er godkjent. Har du ikke GitHub, eller vil du ha siden din fjernet? <a href="#/contact">Si fra her</a>.</div>`:""}
       <details class="study-catalog-import-tools"><summary>Katalogverktøy (JSON)</summary>
@@ -46,9 +45,10 @@ export function studyCatalogPageHTML(kind){
       </div></details>
       <div class="study-catalog-result-head"><strong id="catalog-count">—</strong><span id="catalog-status"></span></div>
       <div class="study-catalog-results" id="catalog-results" aria-live="polite"></div>
+      <div class="study-catalog-info" id="catalog-provenance" role="status">Leser listen …</div>
       ${!kok?`<details class="study-catalog-welcome" id="catalog-welcome" hidden><summary>Vis originalt LAOS-velkomstbilde</summary><img id="catalog-welcome-image" loading="lazy" alt="Originalt LAOS-velkomstbilde"></details>`:""}
-      ${!kok?`<section class="study-catalog-course-section"><h2>Øvingsfiler i Courses</h2>
-       <p class="muted">Viser øvings- og obligatoriske ressurser som allerede finnes i v2-manifestet. Dette er ikke nødvendigvis den gamle LAOS-samlingen.</p>
+      ${!kok?`<section class="study-catalog-course-section"><h2>Øvingsfiler i Studier</h2>
+       <p class="muted">Viser øvings- og obligatoriske ressurser fra fagene på siden. Dette er ikke nødvendigvis den gamle LAOS-samlingen.</p>
        <div id="catalog-course-resources" class="study-catalog-results"></div></section>`:""}
     </section>
   </main>`;
@@ -71,7 +71,7 @@ function renderCards(entries,{kind,onNavigate,linkAudit=null}){
       item.type==="fagressurs"?"Fagressurs":"",studyLabel(item.study),
       ["Ingen","Irrelevant"].includes(item.specialization)?"":item.specialization,item.cohort?("Klasse "+item.cohort):""]:[item.courseCode,item.semester?("Semester "+item.semester):"",item.category];
     const link=external?`<a class="btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Åpne side ↗</a>`:
-      (onNavigate&&item.route?`<button type="button" class="btn" data-catalog-route="${esc(item.route)}">Åpne i Viewer</button>`:"");
+      (onNavigate&&item.route?`<button type="button" class="btn" data-catalog-route="${esc(item.route)}">Åpne</button>`:"");
     return `<article class="study-catalog-card"><div class="study-catalog-card-main">
       <h3>${esc(item.name)}</h3>${item.description?`<p class="study-catalog-description">${esc(item.description)}</p>`:""}${note?`<p class="study-catalog-link-caveat">${esc(note)}</p>`:""}<div class="study-catalog-chips">${metadata.filter(Boolean).map(value=>`<span>${esc(value)}</span>`).join("")}</div>
       ${item.source?`<small>Kilde: ${esc(item.source)}</small>`:""}</div>
@@ -96,11 +96,18 @@ export async function mountStudyCatalog(root,{kind,semesters=[],onBack=()=>{},on
     sort:root.querySelector("#catalog-sort")?.value??"name",
     course:root.querySelector("#catalog-course")?.value??"all"
   });
+  const filterBox=root.querySelector("#catalog-filters");
+  // Folded on a phone, open where there is room.
+  if(filterBox)filterBox.open=globalThis.matchMedia?.("(min-width: 851px)").matches??true;
   function render(){
     if(disposed)return;
+    if(filterBox){
+      const active=["study","specialization","cohort","type","status-filter"].filter(key=>(root.querySelector("#catalog-"+key)?.value||"all")!=="all").length;
+      filterBox.querySelector("[data-filter-count]").textContent=active?`(${active} valgt)`:"";
+    }
     const filters=values(),kok=kind==="kok";
     const items=kok?filterKokSites(current.items,filters):filterLAOSAssignments(current.items,filters);
-    count.textContent=items.length+" av "+current.items.length+" katalogoppføringer";
+    count.textContent=items.length+" av "+current.items.length+(kind==="kok"?" sider":" filer");
     const welcome=root.querySelector("#catalog-welcome");
     if(welcome){
       welcome.hidden=!current.welcomeImage;
@@ -131,7 +138,7 @@ export async function mountStudyCatalog(root,{kind,semesters=[],onBack=()=>{},on
     });
     courseList.innerHTML=entries.length?
       renderCards(entries,{kind:"laos",onNavigate}):
-      '<div class="study-catalog-empty"><strong>Ingen tilsvarende ressurser funnet i Courses.</strong><p>Det betyr ikke at det gamle LAOS-arkivet er tomt.</p></div>';
+      '<div class="study-catalog-empty"><strong>Ingen tilsvarende ressurser funnet i Studier.</strong><p>Det betyr ikke at det gamle LAOS-arkivet er tomt.</p></div>';
   }
   async function optionalJSON(url){
     try{

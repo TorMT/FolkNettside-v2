@@ -33,7 +33,7 @@ export function buildSearchIndex({semesters=[],projects=[],tools=[],diverse=[]}=
     entries.push(entry({
       type:"tool",
       title:tool.title,
-      subtitle:tool.category||"Tool",
+      subtitle:tool.category||"Verktøy",
       keywords:[tool.summary,...(tool.keywords||[])],
       route:tool.route,
       meta:{toolId:tool.id}
@@ -44,7 +44,7 @@ export function buildSearchIndex({semesters=[],projects=[],tools=[],diverse=[]}=
     entries.push(entry({
       type:"project",
       title:project.title,
-      subtitle:project.type==="physical"?"Physical engineering project":"Project",
+      subtitle:project.type==="physical"?"Bygget prosjekt":"Prosjekt",
       keywords:[project.summary,...(project.skills||[]),...(project.tools||[])],
       route:`/projects/${encodeURIComponent(project.slug)}`,
       meta:{slug:project.slug,projectType:project.type}

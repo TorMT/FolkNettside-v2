@@ -1,5 +1,4 @@
 const GH="https://github.com/TorMT/FolkNettside-v2";
-const OLD="https://github.com/TorMT/FolkNettside";
 const FALLBACK_LINKEDIN="https://www.linkedin.com/in/tor-t%C3%B8nnessen-b9589a210";
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 function safeURL(value){
@@ -7,7 +6,7 @@ function safeURL(value){
 }
 function links(cv={}){
  const linkedin=safeURL(cv.linkedin)||FALLBACK_LINKEDIN;
- return `<div class="hero-actions"><a class="btn primary" target="_blank" rel="noopener noreferrer" href="${GH}">V2 source on GitHub ↗</a><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(linkedin)}">LinkedIn ↗</a></div>`;
+ return `<div class="hero-actions"><a class="btn primary" target="_blank" rel="noopener noreferrer" href="${GH}">Kildekoden på GitHub ↗</a><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(linkedin)}">LinkedIn ↗</a></div>`;
 }
 function entries(items=[]){
  return `<div class="cv-entries">${items.map(item=>`<section class="cv-entry">
@@ -19,7 +18,7 @@ function entries(items=[]){
 }
 export function renderCV(cv){
  const mail=String(cv.email||"").trim(),phone=String(cv.phone||"").trim();
- return `<main class="section cv-page"><div class="section-head"><div><span class="project-kicker">Curriculum vitae · maintained as data</span><h1>${esc(cv.name)}</h1><p>${esc(cv.tagline)}</p></div></div>
+ return `<main class="section cv-page"><div class="section-head"><div><span class="project-kicker">Curriculum vitae</span><h1>${esc(cv.name)}</h1><p>${esc(cv.tagline)}</p></div></div>
  <div class="cv-layout"><article class="brew-card panel-card cv-main">
  <h2>Profile</h2><p>${esc(cv.profile)}</p>
  <h2>Education</h2>${entries(cv.education||[])}
@@ -33,7 +32,6 @@ export function renderCV(cv){
  ${mail?`<p><a href="mailto:${esc(mail)}">${esc(mail)}</a></p>`:""}
  ${phone?`<p><a href="tel:${esc(phone.replace(/[^+0-9]/g,""))}">${esc(phone)}</a></p>`:""}
  ${links(cv)}
- <p class="muted">Updated through the versioned <code>data/cv.json</code> file. LinkedIn posts can be added as reviewed entries with their original URL.</p>
  </aside></div></main>`;
 }
 export async function loadCV(fetcher=fetch){
@@ -45,7 +43,10 @@ export async function loadCV(fetcher=fetch){
 }
 export function portfolioInfoPageHTML(page,cv={}){
  if(page==="cv")return renderCV(cv);
- if(page==="about")return `<main class="section"><div class="section-head"><div><span class="project-kicker">About</span><h1>${esc(cv.name||"Tor Markus Tønnessen")}</h1><p>Marine technology student at NTNU</p></div></div><article class="brew-card panel-card"><h2>About me</h2><p>${esc(cv.profile||"Marine engineering student interested in practical design, CAD and engineering software.")}</p>${links(cv)}<p><a target="_blank" rel="noopener noreferrer" href="${OLD}">Older FolkNettside repository (legacy) ↗</a></p></article></main>`;
- if(page==="contact")return `<main class="section"><div class="section-head"><div><span class="project-kicker">Contact</span><h1>Get in touch</h1></div></div><article class="brew-card panel-card"><p>For professional enquiries, contact me at <a href="mailto:${esc(cv.email||"tormtonnessen@gmail.com")}">${esc(cv.email||"tormtonnessen@gmail.com")}</a> or through LinkedIn. For code issues and contributions, use GitHub.</p>${links(cv)}<p><a target="_blank" rel="noopener noreferrer" href="${GH}/issues">Open an issue ↗</a></p></article></main>`;
+ const mail=esc(cv.email||"tormtonnessen@gmail.com"),name=esc(cv.name||"Tor Markus Tønnessen");
+ if(page==="about")return `<main class="section profile-page"><h1>${name}</h1><p>Student i marin teknikk ved NTNU</p>
+ <p class="profile-text">${esc(cv.about||"Jeg studerer marin teknikk og liker å ta ideer fra de første beregningene til noe som virker.")}</p>
+ <div class="hero-actions"><a class="btn primary" href="#/cv">Les CV-en</a><a class="btn" href="#/contact">Kontakt</a></div></main>`;
+ if(page==="contact")return `<main class="section profile-page"><h1>Kontakt</h1><p class="profile-text">Send meg en e-post på <a href="mailto:${mail}">${mail}</a>, eller skriv til meg på LinkedIn.</p>${links(cv)}<p><a target="_blank" rel="noopener noreferrer" href="${GH}/issues">Meld fra om en feil på siden ↗</a></p></main>`;
  return "";
 }

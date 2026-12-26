@@ -31,7 +31,6 @@ export function proffProjects(projects){
     demoRoute:proffAllows(project.demoRoute||"/courses")?project.demoRoute:""
   }));
 }
-export function proffTools(tools){return tools.filter(tool=>TOOLS.some(id=>tool.route==="/tools/"+id))}
 
 /** Links in the CV that open the site's own repository would lead straight back to the full site. */
 export function proffCV(cv){
@@ -51,23 +50,6 @@ export function renderProffShell(active){
     .replace('class="topbar"','class="topbar proff-topbar"');
 }
 
-const WORK=[
-  ["/engineering","Skipsmodell","Hydrostatikk, styrke, motstand og propulsjon på samme modell."],
-  ["/engineering/cad","CAD","Åpne STEP, STL og Fusion-filer i nettleseren."],
-  ["/engineering/kisssoft","Tannhjul","Les og kontroller tannhjulsberegninger."],
-  ["/engineering/gerber","Kretskort","Se Gerber-filer lag for lag."],
-  ["/tools/coolprop","Termodynamikk","Stoffdata og diagrammer med CoolProp."],
-  ["/tools/fluid","Fluidegenskaper","Tetthet, viskositet og varmeledning ved valgt temperatur."],
-  ["/tools/python","Python","Skriv og kjør Python i nettleseren."],
-  ["/tools/model-inspector","Modellinspektør","Mål, tyngdepunkt og vannlinje på STL og 3MF."],
-  ["/tools/crystal","Krystallstrukturer","Bygg og mål krystaller i 3D."],
-  ["/tools/periodic","Periodesystem","Søk og filtrer på egenskaper."],
-  ["/tools/chemistry-editor","Molekyler","Tegn strukturer og eksporter dem."]
-];
-export function proffToolsHTML(){
-  return `<main class="section proff-tools"><h1>Verktøy</h1><p>Beregnings- og modellverktøy jeg har laget for nettleseren.</p>
-    <ul>${WORK.map(([route,title,text])=>`<li><a href="#${route}"><strong>${esc(title)}</strong><span>${esc(text)}</span></a></li>`).join("")}</ul></main>`;
-}
 /** Where a link may lead: "keep", "remove", or "local" for pages of this site outside the app. */
 export function proffLink(href,site){
   if(!href)return "keep";
@@ -91,10 +73,6 @@ export function applyProff(root,site){
       const url=new URL(link.getAttribute("href"),site);
       url.searchParams.set("proff","");link.href=url.href;link.removeAttribute("target");
     }
-  }
-  for(const crumbs of root.querySelectorAll(".crumbs")){
-    const first=crumbs.firstChild;
-    if(first?.nodeType===3)first.data=first.data.replace(/^\s*Courses \/ /,"");
   }
 }
 /** Pages also add content after they are drawn, so the view follows changes. Returns a stop function. */
