@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "source": "Eget register, kartlagt 2026-12-26",
+  "checkedOn": "2026-12-26",
+  "ratingRule": "Mengde fagstoff: 0 ingenting, 1-2 litt, 3-4 ett eller noen få emner, 5-6 mye i få emner eller flere emner, 7-8 mange emner, 9-10 nesten alt.",
+  "studies": {
+    "astrimys": "MTFYMA",
+    "tormt": "MTMART"
+  },
+  "items": [
+    {
+      "name": "Eivinhub",
+      "username": "eivinhub",
+      "type": "student",
+      "url": "https://eivinhub.folk.ntnu.no/",
+      "study": "KJEMI",
+      "specialization": "",
+      "cohort": "",
+      "rating": 4,
+      "ratingScale": 10,
+      "description": "Eivinds Kok-Krok. Kok i dataanalyse (KJ2222), organisk lab (KJ1024) og organisk grunnkurs (KJ4103), pluss en egen del om programmering."
+    },
+    {
+      "name": "Mariusce",
+      "username": "mariusce",
+      "type": "student",
+      "url": "https://mariusce.folk.ntnu.no/",
+      "study": "KJEMI",
+      "specialization": "",
+      "cohort": "",
+      "rating": 3,
+      "ratingScale": 10,
+      "description": "Ni rapporter fra organisk lab, og litt om programmering i Julia."
+    },
+    {
+      "name": "Danirost",
+      "username": "danirost",
+      "type": "student",
+      "url": "https://danirost.folk.ntnu.no/",
+      "study": "KJEMI",
+      "specialization": "",
+      "cohort": "",
+      "rating": 4,
+      "ratingScale": 10,
+      "description": "Daniels koke hull. Rapporter fra organisk lab og dataanalyse, semesteroppgave i analytisk, og guider til ChemDraw og egen folkside."
+    },
+    {
+      "name": "Aasmunru",
+      "username": "aasmunru",
+      "type": "student",
+      "url": "https://aasmunru.folk.ntnu.no/",
+      "study": "",
+      "specialization": "Matematikk",
+      "cohort": "",
+      "rating": 4,
+      "ratingScale": 10,
+      "description": "Filmapper for TMA4101, TMA4106 og TMA4121, og oppgaver med løsningsforslag fra forkurset i matematikk. Studiet står ikke på siden."
+    },
+    {
+      "name": "Leola",
+      "username": "leola",
+      "type": "student",
+      "url": "https://leola.folk.ntnu.no/",
+      "study": "",
+      "specialization": "Matematikk",
+      "cohort": "",
+      "rating": 2,
+      "ratingScale": 10,
+      "description": "Oppgaver med løsningsforslag fra forkurset i matematikk i 2024 og 2026, på nynorsk. Studiet står ikke på siden."
+    },
+    {
+      "name": "Birkds",
+      "username": "birkds",
+      "type": "student",
+      "url": "https://birkds.folk.ntnu.no/",
+      "study": "MTMASKIN",
+      "specialization": "",
+      "cohort": "",
+      "rating": 0,
+      "ratingScale": 10,
+      "description": "Ingen kok, men lager Karakterportalen, som regner ut snitt og viser karakterfordeling i emner."
+    },
+    {
+      "name": "Stovneng",
+      "username": "stovneng",
+      "type": "fagressurs",
+      "url": "https://stovneng.folk.ntnu.no/EKSAMENSARKIV/",
+      "study": "Fysikk",
+      "specialization": "",
+      "cohort": "",
+      "rating": 10,
+      "ratingScale": 10,
+      "description": "Eksamensarkivet til Institutt for fysikk: 65 emnekoder, som regel med løsningsforslag."
+    },
+    {
+      "name": "Mortano",
+      "username": "mortano",
+      "type": "fagressurs",
+      "url": "https://mortano.folk.ntnu.no/",
+      "study": "Matematikk",
+      "specialization": "",
+      "cohort": "",
+      "rating": 7,
+      "ratingScale": 10,
+      "description": "Notater, eksamener og regnedrill i matte for elsys, kyb og kjemi (blant annet TMA4106, TMA4111 og TMA4121)."
+    },
+    {
+      "name": "Jvatn",
+      "username": "jvatn",
+      "type": "fagressurs",
+      "url": "https://jvatn.folk.ntnu.no/eLearning/",
+      "study": "Maskin",
+      "specialization": "Pålitelighet og vedlikehold",
+      "cohort": "",
+      "rating": 7,
+      "ratingScale": 10,
+      "description": "Materiell til en lang rekke emner i RAMS, vedlikehold og risiko, med eksamener og løsninger."
+    },
+    {
+      "name": "Ivarse",
+      "username": "ivarse",
+      "type": "fagressurs",
+      "url": "https://ivarse.folk.ntnu.no/fag/tep4125/innhald/eksopg/",
+      "study": "Maskin",
+      "specialization": "TEP4125",
+      "cohort": "",
+      "rating": 5,
+      "ratingScale": 10,
+      "description": "Termodynamikk 2: eksamener fra 2002 til 2026, de fleste med løsningsforslag eller tallsvar."
+    },
+    {
+      "name": "Leifh",
+      "username": "leifh",
+      "type": "fagressurs",
+      "url": "https://leifh.folk.ntnu.no/teaching/tkt4140/",
+      "study": "Bygg",
+      "specialization": "TKT4140",
+      "cohort": "",
+      "rating": 4,
+      "ratingScale": 10,
+      "description": "Numeriske beregninger: hele kompendiet på nett, med Python-eksempler og oppgaver."
+    },
+    {
+      "name": "Nilspv",
+      "username": "nilspv",
+      "type": "fagressurs",
+      "url": "https://nilspv.folk.ntnu.no/TMM4100/",
+      "study": "Maskin",
+      "specialization": "TMM4100",
+      "cohort": "",
+      "rating": 4,
+      "ratingScale": 10,
+      "description": "Materialteknikk: nettsider for alle temaene i emnet, formelsamling og kode."
+    },
+    {
+      "name": "Tronda",
+      "username": "tronda",
+      "type": "fagressurs",
+      "url": "https://tronda.folk.ntnu.no/regtek-kurs/",
+      "study": "Kybernetikk",
+      "specialization": "TTK4105",
+      "cohort": "",
+      "rating": 4,
+      "ratingScale": 10,
+      "description": "Reguleringsteknikk: lærebok og 52 forelesningsopptak."
+    },
+    {
+      "name": "Christfs",
+      "username": "christfs",
+      "type": "fagressurs",
+      "url": "https://christfs.folk.ntnu.no/AIST1001/index.html",
+      "study": "Kybernetikk",
+      "specialization": "AIST1001",
+      "cohort": "",
+      "rating": 4,
+      "ratingScale": 10,
+      "description": "Automatisering, introduksjon: kompendium, videoer, oppgavebank med fasit og gamle eksamener."
+    },
+    {
+      "name": "Ystenes",
+      "username": "ystenes",
+      "type": "fagressurs",
+      "url": "https://ystenes.folk.ntnu.no/pedagogikk/forkurs/",
+      "study": "Kjemi",
+      "specialization": "Forkurs",
+      "cohort": "",
+      "rating": 2,
+      "ratingScale": 10,
+      "description": "Forkurset i kjemi: fem øvinger med løsningsforslag."
+    }
+  ],
+  "closed": [
+    "aleksaci"
+  ]
+}
