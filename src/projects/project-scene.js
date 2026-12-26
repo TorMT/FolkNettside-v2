@@ -1,6 +1,6 @@
 // The top of a project page: the 3D model fills the background, and overview, functions, log and files lie over it.
 import {
-  projectLocalFileURL,projectModelRoute,projectModelURL,projectLogURL,projectTypeLabel,scrappedReasons,currentProjectLabel
+  projectLocalFileURL,projectModelRoute,projectModelURL,projectLogURL,projectHostedURL,projectTypeLabel,scrappedReasons,currentProjectLabel
 } from "../components/project-card.js";
 import {projectScene} from "./scene-config.js";
 
@@ -14,7 +14,7 @@ export function projectFiles(project){
   const demo=typeof project.demoRoute==="string"&&/^\/(?:tools|courses|diverse)(?:\/[a-z0-9-]+)*$/.test(project.demoRoute)?project.demoRoute:"";
   if(demo)add("#"+demo,"Prøv verktøyet");
   for(const item of project.links||[]){
-    const local=projectLocalFileURL(item?.url);
+    const local=projectLocalFileURL(item?.url)||projectHostedURL(item?.url);
     add(projectModelRoute(item?.url),item?.label||"Åpne i 3D");
     add(local,item?.label||"Åpne",/\.(?:zip|stl|step)$/.test(local)?"download":'target="_blank" rel="noopener"');
   }
