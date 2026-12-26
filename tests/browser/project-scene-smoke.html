@@ -1,0 +1,46 @@
+<!doctype html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D project page smoke</title></head>
+<body data-status="running"><pre id="result">running</pre>
+<script type="module">
+// Passes with and without WebGL: without it the page must still be complete, with a picture instead of the model.
+const check=(condition,message)=>{if(!condition)throw Error(message)};
+const wait=async(fn,message)=>{for(let i=0;i<300;i++){const result=fn();if(result)return result;await new Promise(done=>setTimeout(done,100))}throw Error(message)};
+try{
+ const frame=document.createElement("iframe");
+ frame.src="../../index.html#/projects/dykkelykt";
+ frame.style.cssText="width:100%;height:780px;border:0";
+ document.body.append(frame);
+ const doc=()=>frame.contentDocument,$=q=>doc()?.querySelector(q);
+ const scene=await wait(()=>$('[data-project-scene="dykkelykt"]'),"3D section missing");
+ await wait(()=>scene.matches(".has-3d,.no-3d"),"Model neither loaded nor failed cleanly");
+ const has3d=scene.classList.contains("has-3d");
+ check($(".ps-poster")?.complete!==undefined,"Poster missing");
+ check($("[data-ps-3d]").hidden===!has3d,"The slider must only show when the model can be pulled apart");
+ if(!has3d)check($("[data-ps-status]").textContent.length>10,"Missing explanation without WebGL");
+ const tab=id=>$("#ps-tab-"+id),panel=id=>$("#ps-panel-"+id);
+ tab("oversikt").focus();
+ tab("oversikt").dispatchEvent(new frame.contentWindow.KeyboardEvent("keydown",{key:"ArrowRight",bubbles:true}));
+ check(tab("funksjoner").getAttribute("aria-selected")==="true"&&!panel("funksjoner").hidden&&panel("oversikt").hidden,"Arrow keys must change tab");
+ check(doc().activeElement===tab("funksjoner"),"Focus must follow the tab");
+ const buttons=doc().querySelectorAll("[data-ps-feature]");
+ buttons[1].click();
+ check(buttons[1].getAttribute("aria-expanded")==="true"&&buttons[0].getAttribute("aria-expanded")==="false","One function open at a time");
+ tab("logg").click();
+ check(panel("logg").querySelectorAll("li").length>1,"Log missing");
+ $("[data-ps-log-more]")?.click();
+ check(!panel("logg").querySelector("li[hidden]"),"The whole log must open");
+ tab("filer").click();
+ check(panel("filer").querySelectorAll("a[href]").length>=2,"Files missing");
+ for(const button of scene.querySelectorAll("button"))if(button.offsetParent)check(button.getBoundingClientRect().height>=44,"Small button: "+button.textContent);
+ check(doc().documentElement.scrollWidth<=frame.clientWidth,"Horizontal overflow");
+ check($(".project-detail-grid"),"Project description missing below the scene");
+ $('.ps-others a[href="#/projects/korkemagasin"]').click();
+ await wait(()=>$('[data-project-scene="korkemagasin"]'),"Switching project failed");
+ check(doc().querySelectorAll("[data-project-scene]").length===1,"Old scene left behind");
+ document.body.dataset.status="pass";
+ document.getElementById("result").textContent="3D project page PASS ("+(has3d?"WebGL":"no WebGL")+")";
+}catch(error){
+ document.body.dataset.status="fail";
+ document.getElementById("result").textContent=String(error?.stack||error);
+}
+</script></body></html>

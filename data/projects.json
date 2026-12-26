@@ -216,7 +216,83 @@
       "Gjennomgå kretskort rev D og bestill det hos JLCPCB med montering.",
       "Trekktest av en innsats i POM, sjekk lagerstatus og be om tilbud på fresing (rev B3).",
       "Pleksiglass-prototype for 60 m med trykktest til 0,90 MPa."
-    ]
+    ],
+    "scene": {
+      "model": "./assets/models/dykkecomputer-revb3.glb",
+      "poster": "./assets/scenes/dykkecomputer.webp",
+      "accent": "#b3aeff",
+      "background": "#08080f",
+      "lead": "Stor skjerm på armen, flasketrykk fra tanksender og egen dekoberegning. Ikke til ekte dykking ennå.",
+      "view": {
+        "pitch": 0.72,
+        "yaw": 0.5,
+        "scale": 0.95,
+        "light": 0.4,
+        "mobileScale": 0.76
+      },
+      "labels": [
+        {
+          "part": "dc-top-ring-al",
+          "label": "Topp i aluminium"
+        },
+        {
+          "part": "dc-lens",
+          "label": "Herdet glass"
+        },
+        {
+          "part": "dc-main-pcb",
+          "label": "Hovedkort"
+        },
+        {
+          "part": "dc-lipo-battery",
+          "label": "Batteri"
+        },
+        {
+          "part": "dc-back-plate",
+          "label": "Bakplate"
+        },
+        {
+          "part": "dc-mid-ring-pom",
+          "label": "Midtring i POM"
+        },
+        {
+          "part": "dc-qi-coil",
+          "label": "Trådløs lading"
+        },
+        {
+          "part": "dc-depth-sensor",
+          "label": "Dybdesensor"
+        }
+      ],
+      "features": [
+        {
+          "title": "Deko på armen",
+          "text": "Bühlmann ZHL-16C med gradientfaktorer. 191 enhetstester, og innen ett minutt av decotengu.",
+          "part": "dc-main-pcb"
+        },
+        {
+          "title": "Slipper signalene gjennom",
+          "text": "Aluminium stopper tanksignal, Bluetooth og GPS. Derfor er midtringen laget i POM.",
+          "part": "dc-mid-ring-pom"
+        },
+        {
+          "title": "To dybdesensorer",
+          "text": "Hver sensor har sin egen databuss, så de kan måle hver for seg.",
+          "part": "dc-depth-sensor"
+        },
+        {
+          "title": "Trådløs lading",
+          "text": "Spolen ligger bak et eget vindu i huset.",
+          "part": "dc-qi-coil"
+        },
+        {
+          "title": "Hus for 100 meter",
+          "text": "Dimensjonert i aluminium og herdet glass. Ikke trykktestet ennå.",
+          "part": "dc-top-ring-al"
+        }
+      ],
+      "rotation": true
+    }
   },
   {
     "slug": "dpv",
@@ -435,7 +511,72 @@
         ],
         "url": "./assets/builds/index.html?modell=dpv"
       }
-    ]
+    ],
+    "shortTitle": "DPV",
+    "scene": {
+      "build": "dpv-linje",
+      "poster": "./assets/scenes/dpv.webp",
+      "accent": "#ff9a4d",
+      "background": "#0b0908",
+      "lead": "Undervannsscooter tegnet for 40 meter, bygget mest mulig av 3D-print og butikkdeler.",
+      "view": {
+        "pitch": 0.3,
+        "yaw": -0.62,
+        "scale": 1.12
+      },
+      "labels": [
+        {
+          "part": "Nese",
+          "label": "Nese"
+        },
+        {
+          "part": "PP-rør 110",
+          "label": "PP-rør 110 mm"
+        },
+        {
+          "part": "Frontplugg",
+          "label": "Frontplugg"
+        },
+        {
+          "part": "Elektronikkbur",
+          "label": "Elektronikkbur"
+        },
+        {
+          "part": "Krage",
+          "label": "Krage med håndtak"
+        },
+        {
+          "part": "Hale",
+          "label": "Hale med motorstyring"
+        },
+        {
+          "part": "Dyse",
+          "label": "Dyse med motorkurv"
+        }
+      ],
+      "features": [
+        {
+          "title": "Stopper når du slipper",
+          "text": "Avtrekker og nødstopp bryter strømmen direkte, uten å gå via programvare.",
+          "part": "Krage"
+        },
+        {
+          "title": "Ruller ikke rundt",
+          "text": "Sju vridde ledeskovler gir vannet motsatt rotasjon av propellen.",
+          "part": "Dyse"
+        },
+        {
+          "title": "Rør fra butikken",
+          "text": "Et avløpsrør på 110 mm er trykkhus, stivet av med printede skott.",
+          "part": "PP-rør 110"
+        },
+        {
+          "title": "Én strømlinjeformet akse",
+          "text": "Motor, dyse og grep ligger på linje. Frontarealet er 195 cm², mot 417 i den andre varianten.",
+          "part": "Nese"
+        }
+      ]
+    }
   },
   {
     "slug": "dykkelykt",
@@ -539,7 +680,63 @@
         "title": "Kravspesifikasjon",
         "result": "Mål: bedre og billigere enn en tilsvarende kanisterlykt"
       }
-    ]
+    ],
+    "scene": {
+      "build": "dykkelykt",
+      "poster": "./assets/scenes/dykkelykt.webp",
+      "accent": "#ffd76a",
+      "background": "#090805",
+      "lead": "Kanisterlykt med batteri på hofta og lyktehode på hånden. Målet er maks 800 kroner.",
+      "view": {
+        "pitch": 0.2,
+        "yaw": 0.55,
+        "scale": 0.72
+      },
+      "labels": [
+        {
+          "part": "Lamp head",
+          "label": "Lyktehode"
+        },
+        {
+          "part": "PVC pipe",
+          "label": "Batterikanister"
+        },
+        {
+          "part": "Goodman",
+          "label": "Goodman-håndtak"
+        },
+        {
+          "part": "Canister belt",
+          "label": "Beltefeste"
+        },
+        {
+          "part": "PVC end cap",
+          "label": "Endelokk"
+        }
+      ],
+      "features": [
+        {
+          "title": "Lyset",
+          "text": "Luminus SST-40 i et dreid aluminiumshode, med magnetbryter på eget kretskort.",
+          "part": "Lamp head"
+        },
+        {
+          "title": "Batteriet på hofta",
+          "text": "Tre 21700-celler i et trykkrør av PVC.",
+          "part": "PVC pipe"
+        },
+        {
+          "title": "Lyset på hånden",
+          "text": "Goodman-håndtaket holder lyktehodet på hånden.",
+          "part": "Goodman"
+        },
+        {
+          "title": "Tetningen",
+          "text": "Dimensjonert mot 10 bar. Ikke trykktestet ennå.",
+          "part": "PVC end cap"
+        }
+      ]
+    }
   },
   {
     "slug": "vanningsanlegg",
@@ -658,7 +855,62 @@
         "title": "Tilpasset det eksisterende anlegget",
         "result": "Motorventiler på dagens plass, Dosatron uendret, skap på ledig vegg"
       }
-    ]
+    ],
+    "scene": {
+      "build": "dryppvanning-trykkventil",
+      "poster": "./assets/scenes/vanningsanlegg.webp",
+      "accent": "#6be0a4",
+      "background": "#050a08",
+      "lead": "Vanner tre linjer på gården automatisk og tømmer dryppslangene etterpå.",
+      "view": {
+        "pitch": 0.34,
+        "yaw": 0.55,
+        "scale": 0.95
+      },
+      "labels": [
+        {
+          "part": "Ventilhus",
+          "label": "Ventilhus"
+        },
+        {
+          "part": "Overdel",
+          "label": "Overdel"
+        },
+        {
+          "part": "Membran",
+          "label": "Membran"
+        },
+        {
+          "part": "Justeringslokk",
+          "label": "Justeringslokk"
+        },
+        {
+          "part": "Spyleventil",
+          "label": "Spyleventil"
+        },
+        {
+          "part": "Trykkfjær",
+          "label": "Trykkfjær"
+        }
+      ],
+      "features": [
+        {
+          "title": "Tømmer slangen selv",
+          "text": "Når trykket faller, åpner ventilen og vannet renner ut. Dette er et av alternativene.",
+          "part": "Membran"
+        },
+        {
+          "title": "Kan stilles",
+          "text": "Den printede varianten kan stilles for omtrent 1 til 4 meter fall.",
+          "part": "Justeringslokk"
+        },
+        {
+          "title": "Trenger ikke strøm",
+          "text": "En fjær gjør jobben, så ventilen har verken batteri eller kabel.",
+          "part": "Trykkfjær"
+        }
+      ]
+    }
   },
   {
     "slug": "nattoptikk",
@@ -795,7 +1047,77 @@
       "Mål magnetfeltet ved kompasset med og uten moduler, og kalibrer per oppsett.",
       "Sjekk avstandsmålerens paritet, stoppbiter og knappepolaritet mot den ekte modulen.",
       "Hele enheten i 30 min med temperaturlogg før bruk ute."
-    ]
+    ],
+    "shortTitle": "Nattoptikk",
+    "scene": {
+      "build": "nattoptikk-fusjon",
+      "poster": "./assets/scenes/nattoptikk.webp",
+      "accent": "#c3d86c",
+      "background": "#070a06",
+      "lead": "Én felles kjerne med skjerm og batteri. Termisk eller lavlys klikkes på foran.",
+      "view": {
+        "pitch": 0.34,
+        "yaw": 2.45,
+        "scale": 0.92,
+        "mobileScale": 0.82
+      },
+      "labels": [
+        {
+          "part": "Core body",
+          "label": "Felles kjerne"
+        },
+        {
+          "part": "Thermal pod",
+          "label": "Termisk modul"
+        },
+        {
+          "part": "NVG pod",
+          "label": "Lavlysmodul"
+        },
+        {
+          "part": "Rangefinder clip-on",
+          "label": "Avstandsmåler"
+        },
+        {
+          "part": "Eyecup",
+          "label": "Øyekopp"
+        },
+        {
+          "part": "Binocular hinge - left",
+          "label": "Hengsel"
+        }
+      ],
+      "features": [
+        {
+          "title": "Én kjerne til alt",
+          "text": "Skjerm, okular, batteri og datamaskin sitter i samme enhet.",
+          "part": "Core body"
+        },
+        {
+          "title": "Termisk eller lavlys",
+          "text": "Modulene klikkes på foran, og en ID-brikke forteller kjernen hva som er koblet til.",
+          "part": "Thermal pod"
+        },
+        {
+          "title": "Lavlys på budsjett",
+          "text": "NVG-varianten havner rundt 2 100 kroner i rimelig utgave.",
+          "part": "NVG pod"
+        },
+        {
+          "title": "Måler avstand",
+          "text": "Avstandsmåleren er en egen modul som klipses på.",
+          "part": "Rangefinder clip-on"
+        },
+        {
+          "title": "Blir en kikkert",
+          "text": "Et hengsel kobler to enheter sammen.",
+          "part": "Binocular hinge - left"
+        }
+      ],
+      "hide": [
+        "coupon"
+      ]
+    }
   },
   {
     "slug": "sta-plate",
@@ -900,7 +1222,53 @@
         "title": "Start",
         "result": "Mål: enkeltflaske som D12 på Donut 22, printbar på Bambu P2S"
       }
-    ]
+    ],
+    "shortTitle": "STA-plate",
+    "scene": {
+      "model": "./assets/demos/sta-plate/sta-plate-v04.glb",
+      "poster": "./assets/scenes/sta-plate.webp",
+      "accent": "#86baff",
+      "background": "#06090e",
+      "lead": "Får en enkeltflaske til å oppføre seg som et dobbeltsett, uten at vinga bretter seg.",
+      "view": {
+        "pitch": 0.72,
+        "yaw": 0.6,
+        "scale": 0.95,
+        "light": 0.75,
+        "mobileScale": 0.82
+      },
+      "labels": [
+        {
+          "part": "nedre_V",
+          "label": "Nedre del"
+        },
+        {
+          "part": "midt_V",
+          "label": "Midtdel"
+        },
+        {
+          "part": "ovre_V",
+          "label": "Øvre del"
+        }
+      ],
+      "features": [
+        {
+          "title": "Stopper taco",
+          "text": "I simulering løfter vingetuppen seg 24 mm med plate, mot 104 mm uten.",
+          "part": "midt_V"
+        },
+        {
+          "title": "Passer i printeren",
+          "text": "Seks deler på maks 173 × 200 × 42 mm.",
+          "part": "nedre_V"
+        },
+        {
+          "title": "Skrus sammen",
+          "text": "20 M4-skruer og 6 styrepinner, ingen lim.",
+          "part": "ovre_V"
+        }
+      ]
+    }
   },
   {
     "slug": "korkemagasin",
@@ -966,7 +1334,65 @@
       }
     ],
     "coverImage": "./assets/demos/korkemagasin/img/bakfra.jpg",
-    "coverAlt": "3D-modell av tappemaskinen bakfra, med korkemagasinet på et rør klemt til rammen"
+    "coverAlt": "3D-modell av tappemaskinen bakfra, med korkemagasinet på et rør klemt til rammen",
+    "shortTitle": "Korkemagasin",
+    "scene": {
+      "build": "korkemagasin",
+      "poster": "./assets/scenes/korkemagasin.webp",
+      "accent": "#ff8f7f",
+      "background": "#0c0707",
+      "lead": "Gir hver flaske sin kork på vei fra fylling til korking, uten motor.",
+      "view": {
+        "pitch": 0.24,
+        "yaw": 0.55,
+        "scale": 1.0,
+        "light": 0.55
+      },
+      "labels": [
+        {
+          "part": "Spiraltårn",
+          "label": "Spiraltårn"
+        },
+        {
+          "part": "Sorteringsbrett",
+          "label": "Sorteringsbrett"
+        },
+        {
+          "part": "Maskinramme",
+          "label": "Maskinramme"
+        },
+        {
+          "part": "Rett renne",
+          "label": "Rett renne"
+        },
+        {
+          "part": "Avløpsrør",
+          "label": "Rør 110 mm"
+        }
+      ],
+      "features": [
+        {
+          "title": "Plass til 32 korker",
+          "text": "De ligger i en spiral og sklir ned av seg selv.",
+          "part": "Spiraltårn"
+        },
+        {
+          "title": "Fylles i bunt",
+          "text": "Korkene helles i et sorteringsbrett på toppen.",
+          "part": "Sorteringsbrett"
+        },
+        {
+          "title": "Uten motor",
+          "text": "Hver flaske skal selv dra ut én kork på vei forbi.",
+          "part": "Rett renne"
+        },
+        {
+          "title": "Uten boring",
+          "text": "Magasinet klemmes på et rør bak maskinen.",
+          "part": "Maskinramme"
+        }
+      ]
+    }
   },
   {
     "slug": "siderkjoler",
@@ -1050,7 +1476,59 @@
       }
     ],
     "coverImage": "./assets/demos/siderkjoler/img/siderkjoler.jpg",
-    "coverAlt": "Åpen trådhylle med to stablede stålspiraler, to koblinger foran og et isolert kar med grønt lokk ved siden av"
+    "coverAlt": "Åpen trådhylle med to stablede stålspiraler, to koblinger foran og et isolert kar med grønt lokk ved siden av",
+    "scene": {
+      "build": "siderkjoler",
+      "poster": "./assets/scenes/siderkjoler.webp",
+      "accent": "#5fe0d0",
+      "background": "#050a0a",
+      "lead": "Skulle kjøle sideren i linje før karbonering. Vraket fordi tanken gjør jobben bedre.",
+      "view": {
+        "pitch": 0.2,
+        "yaw": 0.55,
+        "scale": 0.76,
+        "light": 0.5
+      },
+      "labels": [
+        {
+          "part": "Motstrøms",
+          "label": "Motstrømsspiral"
+        },
+        {
+          "part": "Isolert iskar",
+          "label": "Iskar 70 liter"
+        },
+        {
+          "part": "Dryppbrett",
+          "label": "Dryppbrett"
+        },
+        {
+          "part": "Nedsenkbar",
+          "label": "Pumpe 12 V"
+        },
+        {
+          "part": "Trådhylle",
+          "label": "Trådhylle"
+        }
+      ],
+      "features": [
+        {
+          "title": "Motstrøm",
+          "text": "Isvannet går motsatt vei av sideren i en lukket krets.",
+          "part": "Motstrøms"
+        },
+        {
+          "title": "Kulden",
+          "text": "Isvannet kommer fra et isolert kar på 70 liter.",
+          "part": "Isolert iskar"
+        },
+        {
+          "title": "Derfor ble den vraket",
+          "text": "Kjøling i tanken krever ca. 170 W per 1000 liter over et døgn, mot ca. 1,3 kW i linje.",
+          "part": "Nedsenkbar"
+        }
+      ]
+    }
   },
   {
     "slug": "festeplate-dor",

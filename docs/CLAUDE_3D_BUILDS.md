@@ -32,6 +32,39 @@ Flere modeller kan høre til ett prosjekt: legg til `--project <slug i projects.
 
 Bygger Try it på fysikk (vann, trykk, kontakt), blir scenen tom her. Lag da en nettutgave i `assets/builds/<slug>/try_it.tab.txt` med `"web": true` og `"result": "illustrated"`. Den erstatter designets egen fane bare på nettsiden. `"jointNames": [["ledd", "Lesbart navn"]]` gir leddene lesbare navn, og `"dark": false` gir lys bakgrunn.
 
+## Prosjektsiden i 3D
+
+Et prosjekt som lenker til en importert modell (`links` eller `models`), får automatisk 3D-siden: modellen i bakgrunnen, «Ta fra hverandre», logg og filer. Uten mer oppsett brukes de største delene som merkelapper. For å gjøre den like god som de andre, legg `scene` på prosjektet i `data/projects.json`:
+
+```json
+"scene": {
+  "build": "<slug>",
+  "poster": "./assets/scenes/<prosjekt>.webp",
+  "accent": "#ffd76a", "background": "#090805",
+  "lead": "En eller to setninger under tittelen.",
+  "view": {"pitch": 0.2, "yaw": 0.55, "scale": 0.86, "mobileScale": 1, "light": 0.75},
+  "labels": [{"part": "Lamp head", "label": "Lyktehode"}],
+  "features": [{"title": "Lyset", "text": "Hva den gjør, med tall fra prosjektet.", "part": "Lamp head"}]
+}
+```
+
+- `part` er starten på navnet eller etiketten til en del i `build.json`. `npm test` stopper hvis delen ikke finnes.
+- `features` er kjernefunksjonene. Delen lyser opp når funksjonen er valgt. Ta bare med påstander som står i prosjektet.
+- `"model": "./assets/models/<fil>.glb"` i stedet for `build` brukes for modeller som ikke er importert. `hide` utelater deler, `"up": "y"` er for modeller med y opp, og `"scene": false` slår av 3D-siden.
+- `poster` er et kvadratisk, gjennomsiktig bilde som vises mens modellen lastes og i nettlesere uten WebGL.
+- Nye prosjekter med `scene` legges også til i lista i `tests/project-scene.test.mjs`.
+
+### Når prosjektet er klart til prototype
+
+Fast regel fra eieren: når et prosjekt med 3D-modell er ferdig og merkes «Klar til prototype», skal modellen også inn i rotasjonen av tilfeldige modeller på forsiden.
+
+1. Sett `status` i `data/projects.json` til noe som begynner med «Klar til prototype».
+2. Sørg for at `scene` er komplett: `poster`, `lead`, `labels` og minst tre `features`.
+3. Legg prosjektet inn i begge listene i `tests/project-scene.test.mjs` og kjør `npm test`.
+4. Se på 3D-siden på mobil og PC, og åpne en PR.
+
+`sceneRotation()` i `src/projects/scene-config.js` tar da med modellen av seg selv. `"rotation": true` eller `false` i `scene` overstyrer statusen. Vrakede prosjekter er aldri med.
+
 ## Hva som blir med
 
 | Fane | Med | Ikke med |
