@@ -142,7 +142,7 @@ export async function createCast(T,drill,{data}={}){
           }else if(name==="ok")places[name]=make(chest(x*.21,.03,.93),dir(0,1,.25),dir(0,0,1),V(x,-.8,0).applyQuaternion(d.q));
           else if(name==="infl")places[name]=make(chest(x*.13,-.2,.54),dir(-x*.2,.3,1),dir(-x,0,0));
           else if(name==="maskTop")places[name]=make(d.at("Feste maske topp").add(V(x*.012,.012,.008).applyQuaternion(headQ)),
-            V(-x,.2,0).applyQuaternion(headQ),V(0,-.45,-1).applyQuaternion(headQ),V(x,-.55,.1).applyQuaternion(d.q));
+            V(-x*.55,.8,-.1).applyQuaternion(headQ),V(-x*.5,0,-1).applyQuaternion(headQ),V(x,-.7,.1).applyQuaternion(d.q));
           else places[name]=make(chest(x*.17,-.33,.68),dir(-x*.3,-.2,.9),dir(-x,0,0));
         }
         const target=blendPoint(w,places,"p"),best=Object.keys(w).reduce((a,b)=>w[b]>w[a]?b:a);
@@ -187,13 +187,13 @@ export async function createCast(T,drill,{data}={}){
       if(inMouth){
         if(exhaling(clock+i*2.4))emit.push({id:`out${i}`,p:V(0,-.045,.045).applyQuaternion(inMouth.quaternion).add(inMouth.position),rate:46,size:.011,spread:.03});
       }else emit.push({id:`lips${i}`,p:V(0,0,.012).applyQuaternion(spots[i].mouth.q).add(mouth),rate:16,size:.0055,spread:.008});
-      if(s.purge>.5)emit.push({id:`purge${i}`,p:V(0,-.02,.07).applyQuaternion(valves[i][1].quaternion).add(valves[i][1].position),rate:110,size:.012,spread:.035});
+      if(s.purge>.5)emit.push({id:`purge${i}`,p:V(0,-.02,.07).applyQuaternion(valves[i][1].quaternion).add(valves[i][1].position),rate:60,size:.01,spread:.03});
       if(s.vent>.5&&s[`${letters[i]}L`].infl>.9)emit.push({id:`vest${i}`,p:palms[i].L.clone().add(V(0,.07,0)),rate:14,size:.012,spread:.02});
     });
 
     const places={mid:{p:spots[0].mouth.p.clone().add((spots[1]||spots[0]).mouth.p).multiplyScalar(.5).add(V(0,-.12,0))},
       aMouth:{p:spots[0].mouth.p},bMouth:{p:(spots[1]||spots[0]).mouth.p},aR:{p:palms[0].R},bR:{p:(palms[1]||palms[0]).R},
-      bThroat:{p:(divers[1]||divers[0]).from("Bryst",0,-.05,.73)},face:{p:divers[0].at("Feste nese").add(V(0,.012,-.02).applyQuaternion(spots[0].mouth.q))},
+      bThroat:{p:(divers[1]||divers[0]).from("Bryst",0,-.05,.73)},face:{p:divers[0].at("Feste nese").add(V(0,.022,-.02).applyQuaternion(spots[0].mouth.q))},
       chest:{p:divers[0].from("Bryst",0,-.1,.78)},bChest:{p:(divers[1]||divers[0]).from("Bryst",0,-.1,.78)}};
     const cam=s.cam,target=blendPoint(cam.t,places,"p"),az=cam.az*Math.PI/180,el=cam.el*Math.PI/180;
     return {divers,valves,spots,palms,held,hoses,emit,breathing,hud:drill.hud(s,{breathing}),

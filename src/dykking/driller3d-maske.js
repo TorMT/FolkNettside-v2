@@ -4,13 +4,13 @@ import {diver,hand,look,cam,SUITS} from "./driller3d-felles.js";
 
 export const maske3d={
   id:"maske",crew:[SUITS[0]],
-  base:{...diver("a",{yaw:0,pitch:38}),cam:cam("face",-24,3,.78),slice:0,ok:0,vent:0,water:0,purge:0,blow:0},
+  base:{...diver("a",{yaw:0,pitch:30}),cam:cam("face",18,13,.74),slice:0,ok:0,vent:0,water:0,purge:0,blow:0},
   steps:[
     {keys:[{water:.55}],move:2.2},
-    {keys:[{aR:hand("maskTop"),cam:cam("face",-42,10,.9)}],move:1.6},
-    {keys:[{aLook:look("up"),cam:cam("face",-58,-2,.82)}],move:1.8},
+    {keys:[{aR:hand("maskTop"),cam:cam("face",36,12,.8)}],move:1.6},
+    {keys:[{aLook:look("up"),cam:cam("face",56,-4,.78)}],move:1.8},
     {keys:[{blow:1},{water:.22},{water:0}],move:1.6,hold:2},
-    {keys:[{blow:0,aLook:look("ahead"),cam:cam("face",-24,3,.78)},{aR:hand("rest"),cam:cam("face",-30,8,1.5)}],move:1.3},
+    {keys:[{blow:0,aLook:look("ahead"),cam:cam("face",24,12,.75)},{aR:hand("rest"),cam:cam("face",32,10,1.5)}],move:1.3},
   ],
   hud:s=>s.water>.01?`Vann i maska: ${s.water>.4?"halvfull":"på vei ut"}`:"Maska er tom",
 };
