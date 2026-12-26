@@ -14,7 +14,7 @@ const START={lead:9,depth:10,breath:0};
 const CONDITIONS=[
   {id:"deep",name:"Dypdykk",label:"Dykker som holder dybden ved en line",points:[
     "Gassen går fortere. Ha nok til at to kommer opp, og avtal trykket før dykket.",
-    "Dybderus: på 30 m merker alle noe til det. Du husker og tenker dårligere.",
+    "Dybderus: på 30 m merker de fleste noe til det. Du husker og tenker dårligere.",
     "Det er mindre å gå på for tid og dybde. Lag en plan, også for om dykket blir lengre.",
     "Øv på å holde dybden i fritt vann før du trenger det."]},
   {id:"current",name:"Strøm",label:"Dykker som flutrer i strøm med markeringsbøye",points:[

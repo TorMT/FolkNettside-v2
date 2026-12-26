@@ -1,6 +1,6 @@
 # Plan for Dykking
 
-Samlesiden `#/dykking` er ute med kartet. Resten bygges som egne pakker, slik at flere agenter kan jobbe samtidig uten å røre de samme filene.
+Samlesiden `#/dykking` er ute med kartet og fem av seks deler. Resten bygges som egne pakker, slik at flere agenter kan jobbe samtidig uten å røre de samme filene.
 
 ## Mål
 
@@ -12,12 +12,12 @@ En dykker på CMAS P1–P2 skal kunne se hvordan utstyret virker, øve på tekni
 |---|---|---|---|
 | Samleside | `/dykking` | – | Ute |
 | Dykkekart | `/diverse/diving` | – | Ute |
-| Utstyret | `/dykking/utstyr` | A | Planlagt |
-| Teknikk | `/dykking/teknikk` | B | Planlagt |
-| Øvelser | `/dykking/ovelser` | C | Planlagt |
-| Planlegg dykket | `/dykking/planlegg` | D | Planlagt |
-| Øv til eksamen | `/dykking/eksamen` | E | Planlagt |
-| Nitrox og gassblanding | `/dykking/gass` | F | Planlagt |
+| Utstyret | `/dykking/utstyr` | A | Ute |
+| Teknikk | `/dykking/teknikk` | B | Ute |
+| Øvelser | `/dykking/ovelser` | C | Bygget, venter på animasjonene |
+| Planlegg dykket | `/dykking/planlegg` | D | Ute |
+| Øv til eksamen | `/dykking/eksamen` | E | Ute |
+| Nitrox og gassblanding | `/dykking/gass` | F | Ute |
 
 Når en del er ferdig, får den `route` i `src/dykking/dykking-sections.js`. Da bytter samlesiden «Under arbeid» med en knapp.
 

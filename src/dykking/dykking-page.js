@@ -6,8 +6,8 @@ const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&
 const num=(value,digits)=>value.toLocaleString("nb-NO",{minimumFractionDigits:digits,maximumFractionDigits:digits});
 
 const STEPS=[
-  ["Ute nå","Kart, planlegging, øving til eksamen og nitrox."],
-  ["Snart","Utstyret, teknikken og øvelsene, med animasjoner av hvert grep."]
+  ["Ute nå","Kart, utstyr, teknikk, planlegging, øving til eksamen og nitrox."],
+  ["Snart","Øvelsene, med animasjoner av hvert grep."]
 ];
 
 function sectionHTML(item){
