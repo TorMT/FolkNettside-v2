@@ -2,9 +2,10 @@
 import {diver,at,hand,look,cam,SUITS,comma} from "./driller3d-felles.js";
 
 // Distance from the middle to each diver's hips: apart at the start, close enough to hand over.
-const FAR=1.22,NEAR=.95;
+const FAR=1.22,NEAR=.93;
 const where=d=>({aPos:[-d,0,.03],bPos:[d,0,-.03]});
-const up=(d,y)=>({aPos:[-d,y,.03],bPos:[d,y,-.03]});
+// Holding each other, the two right shoulders are in line.
+const lined=(d,y)=>({aPos:[-d,y,-.11],bPos:[d,y,.11]});
 
 export const gass3d={
   id:"gassdeling",crew:SUITS,
@@ -26,14 +27,14 @@ export const gass3d={
       {aBack:at("mouth")},
     ],move:.95},
     {keys:[
-      {aR:hand("rest"),bR:hand("rest"),cam:cam("mid",0,16,2.4)},
+      {aR:hand("rest"),bR:hand("rest"),...lined(NEAR,0),cam:cam("mid",0,16,2.4)},
       {aR:hand("clasp"),bR:hand("clasp")},
       {ok:1,aL:hand("ok"),bL:hand("ok"),cam:cam("mid",-4,20,2.35)},
     ],move:1.2,hold:3.4},
     {keys:[
       {ok:0,aL:hand("infl"),bL:hand("infl"),vent:1,cam:cam("mid",12,2,3.1)},
-      {...up(NEAR,.7)},
-      {...up(NEAR,1.45),cam:cam("mid",18,-7,3.3)},
+      {...lined(NEAR,.7)},
+      {...lined(NEAR,1.45),cam:cam("mid",18,-7,3.3)},
     ],move:2},
   ],
   hud:s=>`Dybde ${comma(5-s.aPos[1]*.95)} m`,
