@@ -185,12 +185,12 @@ try{
  assert(Math.abs(beamPose.yawRad)>.001,"Beam-sea RAO yaw not displayed");
  const heading=details.querySelector("[data-wave-heading]");
  heading.value="45";heading.dispatchEvent(new Event("change",{bubbles:true}));
- assert(details.querySelector(".model-wave-status").textContent.includes("No RAO data"),
+ assert(details.querySelector(".model-wave-status").textContent.includes("ingen data for retning"),
    "Missing RAO heading should fail closed");
  heading.value="90";details.querySelector('[data-wave-heading-preset="90"]').click();
  const period=details.querySelector("[data-wave-period]");
  period.value="20";period.dispatchEvent(new Event("change",{bubbles:true}));
- assert(details.querySelector(".model-wave-status").textContent.includes("outside RAO data"),
+ assert(details.querySelector(".model-wave-status").textContent.includes("utenfor RAO-filen"),
    "RAO frequency extrapolation must be blocked");
  details.querySelector("[data-wave-rao-remove]").click();
  assert(raoMode.disabled,"Removing RAO must disable RAO mode");
