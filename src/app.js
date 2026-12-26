@@ -1415,6 +1415,23 @@ function thrusterRowsHTML(thrusters,current){
   }).join("");
 }
 
+/** Every change redraws the view. Keep open sections, scroll positions and the focused field. */
+function renderWorkspace(html){
+  const old=app.querySelector("main[data-view]"),view=engineeringMode.toLowerCase();
+  const keep=old?.dataset.view===view;
+  const key=details=>details.querySelector("summary")?.textContent.trim();
+  const opened=new Map(keep?[...old.querySelectorAll("details")].map(d=>[key(d),d.open]):[]);
+  const panes=[".inspector",".results",".tree"];
+  const scroll=keep?panes.map(sel=>old.querySelector(sel)?.scrollTop||0):[];
+  const pageY=window.scrollY,focused=keep&&old.contains(document.activeElement)?document.activeElement.id:"";
+  app.innerHTML=top("engineering")+html;
+  if(!keep)return;
+  app.querySelectorAll("main details").forEach(d=>{if(opened.has(key(d)))d.open=opened.get(key(d))});
+  panes.forEach((sel,i)=>{const pane=app.querySelector("main "+sel);if(pane)pane.scrollTop=scroll[i]});
+  window.scrollTo(0,pageY);
+  if(focused)document.getElementById(focused)?.focus({preventScroll:true});
+}
+
 async function engineeringPage(){
   const renderId=++engineeringRenderId;
   engineeringCleanup?.();
@@ -1501,7 +1518,7 @@ async function engineeringPage(){
       }
       const panel=hullGirderPanelHTML({caseInput:derived,result:girder,
         error:girderComputeError,modelName:documentModel.name,bounds});
-      app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+      renderWorkspace(`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
         ${engineeringBarHTML(Boolean(girder))}
         <section class="viewport"><div id="engineering-scene" class="engineering-scene"></div>
           <div class="hud">Bøyespenning i skroget</div>
@@ -1531,7 +1548,7 @@ async function engineeringPage(){
         </details></aside>
         <section class="results"><div class="results-summary">${panel.summary}</div>
           ${panel.results}</section>
-      </main>`;
+      </main>`);
       bindNav();bindEngineeringModelSelector();
       mountWorkspaceResultsResize(app.querySelector(".workspace"));
       const report=girder?engineeringCaseReport({
@@ -1633,10 +1650,10 @@ async function engineeringPage(){
         });
     }catch(error){
       if(renderId!==engineeringRenderId)return;
-      app.innerHTML=top("engineering")+`<main class="study">
+      renderWorkspace(`<main class="study">
         <section class="study-main"><h1>Bjelken kan ikke vises</h1>
           <p>${norwegianMessage(error).replace(/[&<>]/g,"")}</p></section>
-        </main>`;
+        </main>`);
       bindNav();
     }
     return;
@@ -1648,7 +1665,7 @@ async function engineeringPage(){
       if(!capability.enabled){
         const documentModel=await getEngineeringDocument();
         if(renderId!==engineeringRenderId)return;
-        app.innerHTML=top("engineering")+blockedEngineeringWorkspaceHTML(documentModel,"Structure",capability);
+        renderWorkspace(blockedEngineeringWorkspaceHTML(documentModel,"Structure",capability));
         bindBlockedEngineeringWorkspace(documentModel,renderId,"Structure",capability);
         return;
       }
@@ -1657,7 +1674,7 @@ async function engineeringPage(){
       if(renderId!==engineeringRenderId)return;
       const structure=structurePanelHTML(fixture,{loadFy:structureLoadKn*1000,loadPosition:structureLoadPosition});
       const caseModel=structure.model;
-      app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+      renderWorkspace(`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
         ${engineeringBarHTML(true)}
         <section class="viewport">${structure.viewport}<div class="hud">2D-ramme</div></section>
         <aside class="inspector">${structure.inspector}
@@ -1668,7 +1685,7 @@ async function engineeringPage(){
           ${caseModel.elements.map(element=>`<div class="tree-row"><span>─</span>${element.id} <span class="muted">${element.n1}→${element.n2}</span></div>`).join("")}
         </details></aside>
         <section class="results"><div class="results-summary">${structure.summary}</div>${structure.results}</section>
-      </main>`;
+      </main>`);
       bindNav();
       bindEngineeringModelSelector();
       const frameStage=app.querySelector("#structure-3d-stage");
@@ -1722,7 +1739,7 @@ async function engineeringPage(){
       }
     }catch(error){
       if(renderId!==engineeringRenderId)return;
-      app.innerHTML=top("engineering")+`<main class="study"><section class="study-main"><div class="course-header"><h1>Noe gikk galt i styrkeberegningen</h1><p>${norwegianMessage(error)}</p></div></section></main>`;
+      renderWorkspace(`<main class="study"><section class="study-main"><div class="course-header"><h1>Noe gikk galt i styrkeberegningen</h1><p>${norwegianMessage(error)}</p></div></section></main>`);
       bindNav();
     }
     return;
@@ -1734,7 +1751,7 @@ async function engineeringPage(){
       if(!capability.enabled){
         const documentModel=await getEngineeringDocument();
         if(renderId!==engineeringRenderId)return;
-        app.innerHTML=top("engineering")+blockedEngineeringWorkspaceHTML(documentModel,"Resistance",capability);
+        renderWorkspace(blockedEngineeringWorkspaceHTML(documentModel,"Resistance",capability));
         bindBlockedEngineeringWorkspace(documentModel,renderId,"Resistance",capability);
         return;
       }
@@ -1742,7 +1759,7 @@ async function engineeringPage(){
       const fixture=await loadResistanceFixture();
       if(renderId!==engineeringRenderId)return;
       const resistance=resistancePanelHTML(fixture,{speedKnots:resistanceSpeedKn});
-      app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+      renderWorkspace(`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
         ${engineeringBarHTML(true)}
         <section class="viewport">${resistance.viewport}<div class="hud">Friksjonsmotstand</div></section>
         <aside class="inspector">${resistance.inspector}
@@ -1754,7 +1771,7 @@ async function engineeringPage(){
           <div class="tree-row"><span>S</span>Våt flate <span class="muted">${fixture.wettedSurface} m²</span></div>
         </details></aside>
         <section class="results"><div class="results-summary">${resistance.summary}</div>${resistance.results}</section>
-      </main>`;
+      </main>`);
       bindNav();
       bindEngineeringModelSelector();
       bindEngineeringCaseExport(engineeringCaseReport({
@@ -1779,7 +1796,7 @@ async function engineeringPage(){
       });
     }catch(error){
       if(renderId!==engineeringRenderId)return;
-      app.innerHTML=top("engineering")+`<main class="study"><section class="study-main"><div class="course-header"><h1>Noe gikk galt i motstandsberegningen</h1><p>${norwegianMessage(error)}</p></div></section></main>`;
+      renderWorkspace(`<main class="study"><section class="study-main"><div class="course-header"><h1>Noe gikk galt i motstandsberegningen</h1><p>${norwegianMessage(error)}</p></div></section></main>`);
       bindNav();
     }
     return;
@@ -1807,7 +1824,7 @@ async function engineeringPage(){
 
       if(!capability.enabled||sourceThruster&&!hasForceModel){
         const ratedPower=Number(sourceCase.ratedPowerKw);
-        app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+        renderWorkspace(`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
           ${engineeringBarHTML(true)}
           <section class="viewport"><div id="engineering-scene" class="engineering-scene"></div><div class="hud">Propulsjon</div></section>
           <aside class="inspector">
@@ -1826,7 +1843,7 @@ async function engineeringPage(){
           <section class="results"><div class="results-summary"><strong>Kan ikke regnes ut ennå</strong><div class="readout"><span>Årsak</span><strong>Skyvekraften mangler</strong></div></div>
             <div class="engineering-empty-analysis"><strong>Ingen skyvekraft å vise</strong><p>Modellen må ha skyvekraft, diameter og retning for hver thruster før dette kan regnes.</p></div>
           </section>
-        </main>`;
+        </main>`);
 
         bindNav();
         bindEngineeringModelSelector();
@@ -1902,7 +1919,7 @@ async function engineeringPage(){
         }
       );
 
-      app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+      renderWorkspace(`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
         ${engineeringBarHTML(true)}
         <section class="viewport">${propulsion.viewport}<div class="hud">${sourceThruster?.name||"Propulsjon"}</div></section>
         <aside class="inspector">${propulsion.inspector}
@@ -1918,7 +1935,7 @@ async function engineeringPage(){
           
         </details></aside>
         <section class="results"><div class="results-summary">${propulsion.summary}</div>${propulsion.results}</section>
-      </main>`;
+      </main>`);
 
       bindNav();
       bindEngineeringModelSelector();
@@ -1962,7 +1979,7 @@ async function engineeringPage(){
       app.querySelector("#propulsion-diameter")?.addEventListener("change",rerun);
     }catch(error){
       if(renderId!==engineeringRenderId)return;
-      app.innerHTML=top("engineering")+`<main class="study"><section class="study-main"><div class="course-header"><h1>Noe gikk galt i propulsjonsberegningen</h1><p>${norwegianMessage(error)}</p></div></section></main>`;
+      renderWorkspace(`<main class="study"><section class="study-main"><div class="course-header"><h1>Noe gikk galt i propulsjonsberegningen</h1><p>${norwegianMessage(error)}</p></div></section></main>`);
       bindNav();
     }
     return;
@@ -1970,12 +1987,12 @@ async function engineeringPage(){
 
   if(!engineeringDocument){
     const fallback=configuredComponents||[];
-    app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+    renderWorkspace(`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
       ${engineeringBarHTML(null)}
       <section class="viewport"><div class="engineering-loading"><strong>Henter modellen</strong><span>${model.sourcePath}</span></div></section>
       <aside class="inspector"><h3>Modell</h3><p class="muted">Leser delene i modellen…</p></aside>
       <section class="results"><div class="results-summary"><strong>Henter modellen</strong></div><div class="chart"></div></section>
-    </main>`;
+    </main>`);
     bindNav();
     bindEngineeringModelSelector();
     app.querySelectorAll("[data-engineering-mode]").forEach(button=>button.onclick=()=>go(engineeringModeRoute(button.dataset.engineeringMode)));
@@ -2335,7 +2352,7 @@ async function engineeringPage(){
         return `<div class="tree-row ${component.id===selectedComponentId?"selected":""}" data-component="${component.id}" data-component-name="${searchable}" style="padding-left:${8+depthFor(component,uiComponents)*16}px"><span class="tree-role-icon">${engineeringRoleIcon(component)}</span><span class="tree-row-copy">${component.name}<small>${roleLabel(semanticLabel)}${semantic.subsystem?` · ${roleLabel(semantic.subsystem)}`:""}</small></span></div>`;
       }).join("")}</div>
     `;
-  app.innerHTML=top("engineering")+`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
+  renderWorkspace(`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
     ${engineeringBarHTML(true)}
     ${engineeringMode==="Model"?`<aside class="tree">${tree}</aside>`:""}
     <section class="viewport"><div id="engineering-scene" class="engineering-scene"></div><div class="hud">${engineeringMode==="Hydro"?"Vannlinje":pickedComponentId?"Valgt: "+(selected?.name||"—"):"Trykk på en del for å velge den"}</div></section>
@@ -2351,7 +2368,7 @@ async function engineeringPage(){
     
           ${engineeringMode==="Model"?"":`<details class="about-case"><summary>Deler</summary>${tree}</details>`}</aside>
     <section class="results"><div class="results-summary">${summary}</div>${resultContent}</section>
-  </main>`;
+  </main>`);
 
   bindNav();
   mountWorkspaceResultsResize(app.querySelector(".workspace"));
