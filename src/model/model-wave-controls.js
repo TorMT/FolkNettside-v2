@@ -312,7 +312,11 @@ export function mountWaveControls(host,scene,{open=false}={}){
     JSON.stringify({schemaVersion:1,kind:"wave-collection",records},null,2),
     "folknet-wave-collection.json","application/json"));
   for(const input of root.querySelectorAll("input[type=number]"))
-    input.addEventListener("change",()=>{if(active)updateWave()});
+    input.addEventListener("change",()=>{
+      if(active){updateWave();return}
+      if(!input.closest(".model-wave-fields")||input.closest(".model-wave-estimates"))return;
+      try{options();showWave()}catch(error){status.textContent="Ingen bølgebevegelse: "+norwegianMessage(error)}
+    });
   renderRecords();
   return {dispose(){disposed=true;root.remove();scene.actions.setWave({enabled:false})}};
 }

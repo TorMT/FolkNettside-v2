@@ -53,3 +53,11 @@ test("all three example actions and download links remain discoverable",()=>{
   for(const name of ["PlanetaryExample.Z14","InternalRingAndPinion.Z012RS","HelicalExternalPair.Z12"])
     assert.ok(html.includes("./examples/kisssoft/"+name),name+" download missing");
 });
+
+test("gear page messages are Norwegian", async () => {
+  const {norwegianMessage} = await import("../src/engineering/messages.js");
+  const {decodeSpaceMouseReport, connectSpaceMouse} = await import("../src/model/spacemouse-webhid.js");
+  assert.equal(norwegianMessage("Failed to execute 'decode' on 'TextDecoder': The encoded data was not valid."), "Filen er ikke en tekstfil fra KISSsoft.");
+  await assert.rejects(connectSpaceMouse({hid: {requestDevice: async () => []}}), /^Error: Ingen støttet SpaceMouse/);
+  await assert.rejects(connectSpaceMouse({hid: null}), /virker ikke i denne nettleseren/);
+});

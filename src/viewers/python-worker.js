@@ -242,8 +242,10 @@ builtins.input = _viewer_input
     sources=moduleList.toJs();
   }finally{moduleList?.destroy?.()}
   // The loader's progress lines do not belong in the script's output.
+  let packageFailed=false;
   await py.loadPackagesFromImports([code,...sources].join("\n"),
-    {messageCallback:()=>{},errorCallback:()=>{}});
+    {messageCallback:()=>{},errorCallback:()=>{packageFailed=true}});
+  if(packageFailed)stderr=append(stderr,"Kunne ikke laste alle Python-pakkene. Sjekk nettet og prøv igjen.");
   onStart();
   let result=null;
   try{

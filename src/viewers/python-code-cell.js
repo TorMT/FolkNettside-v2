@@ -106,7 +106,7 @@ export function mountPythonCodeCell(container,{
       $(".python-output-text").classList.remove("has-error");
       $(".python-output-figures").replaceChildren();
     }
-    else if(/^(Kjører|Laster)/.test(status.textContent))status.textContent="Klar";
+    else if(status.textContent.endsWith("…"))status.textContent="Klar";
   }
   function pushOutput(output){
     if(disposed||output?.type!=="image")return;

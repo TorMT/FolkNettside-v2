@@ -6,7 +6,7 @@ import {norwegianMessage} from "../src/engineering/messages.js";
 const source=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
 
 test("viewer errors reach visitors in Norwegian",()=>{
-  assert.equal(norwegianMessage(new Error("LWL is required")),"Fyll inn lengden i vannlinjen.");
+  assert.equal(norwegianMessage(new Error("LWL is required")),"Skriv inn lengden i vannlinjen (større enn null).");
   assert.equal(norwegianMessage(new Error("File is not a readable STL (neither ASCII nor binary STL)")),"Filen er ikke en lesbar STL-fil.");
   assert.match(norwegianMessage(new Error("RAO CSV columns must be: a,b")),/kolonnene a,b/);
 });

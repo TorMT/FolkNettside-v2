@@ -8,11 +8,13 @@ const T = {
   en: {top: "Top", bottom: "Bottom", layers: "Layers", fit: "Fit", board: "Board", loading: "Loading Gerber files…",
        none: "No Gerber layers found.", size: "Board", holes: "holes", layer: "layers", open: "Open Gerber ZIP or files",
        hint: "Drag to pan, scroll or pinch to zoom, double-click to fit.", cursor: "Cursor", from: "from the lower-left corner",
+       badFile: "Could not read the file. Check that it is a complete ZIP or Gerber file.", noFetch: "Could not download the file", view: "View",
        roles: {copper: "Copper", mask: "Solder mask", silk: "Silkscreen", paste: "Paste", outline: "Outline", drill: "Drills", other: "Other"},
        sides: {top: "top", bottom: "bottom", inner: "inner", all: ""}},
   no: {top: "Topp", bottom: "Bunn", layers: "Lag", fit: "Tilpass", board: "Kort", loading: "Laster Gerber-filene …",
        none: "Fant ingen Gerber-lag.", size: "Kortet", holes: "hull", layer: "lag", open: "Åpne Gerber-ZIP eller filer",
        hint: "Dra for å flytte, scroll eller knip for å zoome, dobbeltklikk for å tilpasse.", cursor: "Markør", from: "fra nedre venstre hjørne",
+       badFile: "Kunne ikke lese filen. Sjekk at det er en hel ZIP- eller Gerber-fil.", noFetch: "Kunne ikke hente filen", view: "Visning",
        roles: {copper: "Kobber", mask: "Loddemaske", silk: "Silketrykk", paste: "Pasta", outline: "Kontur", drill: "Hull", other: "Annet"},
        sides: {top: "topp", bottom: "bunn", inner: "indre", all: ""}}
 };
@@ -36,7 +38,7 @@ function injectStyle() {
 .gv-stage.drag{cursor:grabbing}
 .gv-stage canvas{display:block;width:100%;height:100%}
 .gv-msg{position:absolute;inset:0;display:grid;place-items:center;color:#c9d2dc;font-size:.95rem;padding:16px;text-align:center}
-.gv-read{position:absolute;left:10px;bottom:10px;right:10px;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#e6edf3;pointer-events:none;text-shadow:0 1px 2px #000}
+.gv-read{position:absolute;left:10px;bottom:10px;right:10px;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#e6edf3;pointer-events:none;text-shadow:0 1px 2px #000}
 .gv-panel{border-left:1px solid var(--gv-line);padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0;max-height:640px;overflow:auto}
 @media (max-width:820px){.gv-panel{border-left:0;border-top:1px solid var(--gv-line);max-height:none}}
 .gv-seg{display:flex;gap:4px;flex-wrap:wrap}
@@ -45,10 +47,13 @@ function injectStyle() {
 .gv-btn:focus-visible,.gv-seg button:focus-visible{outline:3px solid var(--gv-acc);outline-offset:2px}
 .gv-layers{display:grid;gap:2px;font-size:.85rem}
 .gv-layers label{display:flex;gap:8px;align-items:center;padding:2px 4px;border-radius:6px;cursor:pointer}
+@media (pointer:coarse),(max-width:820px){.gv-layers label{min-height:44px}}
 .gv-layers i{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none;border:1px solid rgba(0,0,0,.2)}
-.gv-info{font-size:.82rem;color:var(--gv-muted);line-height:1.45}
+.gv-info{font-size:.875rem;color:var(--gv-muted);line-height:1.45}
 .gv-panel select{font:inherit;font-size:.88rem;padding:4px 6px;border:1px solid var(--gv-line);border-radius:6px;background:var(--gv-bg);color:var(--gv-ink);max-width:100%}
-.gv-file{font-size:.82rem}
+.gv-file{font-size:.875rem}
+.gv-file input{width:100%}
+.gv-file input::file-selector-button{display:block;margin:6px 0}
 .gv [hidden]{display:none!important}`;
   document.head.appendChild(s);
 }
@@ -285,13 +290,21 @@ export function mountGerberViewer(root, {src = "", files = null, lang = "en", ti
     if (!cur || !cur.layers.length) { msg.hidden = false; msg.textContent = t.none; return; }
     msg.hidden = true; renderPanel(); fit();
   }
+  // Removes the board on screen, so a failed load never leaves the previous board's numbers behind.
+  function reset() {
+    sets = []; cur = null; info.textContent = ""; read.textContent = ""; layersEl.innerHTML = ""; setSel.innerHTML = ""; setLabel.hidden = true;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  let loadId = 0;
   async function load(source) {
+    const id = ++loadId;
+    reset();
     msg.hidden = false; msg.textContent = t.loading;
     const got = [];
     try {
       if (source.url) {
         const res = await fetch(source.url);
-        if (!res.ok) throw new Error("HTTP " + res.status);
+        if (!res.ok) throw Object.assign(new Error("HTTP " + res.status), {status: res.status});
         const buf = await res.arrayBuffer();
         if (/\.zip(\?|$)/i.test(source.url)) await collectFromZip(buf, "", got);
         else { const c = classifyLayer(source.url); if (c) got.push({name: source.url.split("/").pop(), text: new TextDecoder().decode(buf), ...c}); }
@@ -299,8 +312,12 @@ export function mountGerberViewer(root, {src = "", files = null, lang = "en", ti
         if (/\.zip$/i.test(f.name)) await collectFromZip(await f.arrayBuffer(), f.name.replace(/\.zip$/i, "") + "/", got);
         else { const c = classifyLayer(f.name); if (c) got.push({name: f.name, text: await f.text(), ...c}); }
       }
-    } catch (e) { msg.textContent = String(e.message || e); return; }
-    if (disposed) return;
+    } catch (e) {
+      if (disposed || id !== loadId) return;
+      msg.textContent = e.status ? `${t.noFetch} (HTTP ${e.status}).` : source.url && e instanceof TypeError ? `${t.noFetch}.` : t.badFile;
+      return;
+    }
+    if (disposed || id !== loadId) return;
     sets = groupSets(got).map(([name, fs]) => ({name: name.split("/").pop() || name, data: prepareSet(fs, t)}));
     if (!sets.length) { msg.textContent = t.none; return; }
     setSel.innerHTML = sets.map((s, i) => `<option value="${i}">${s.name.replace(/[<>&"]/g, "")}</option>`).join("");
@@ -357,7 +374,7 @@ export function mountGerberViewer(root, {src = "", files = null, lang = "en", ti
 
 // ---------------------------------------------------------------- page for #/engineering/gerber
 export const GERBER_PRESETS = Object.freeze({
-  dykkecomputer: {label: "Dive computer, PCB rev D (main board and sensor board)", src: "./assets/demos/dykkecomputer/dykkecomputer-kretskort-revd.zip"}
+  dykkecomputer: {label: "Dykkecomputer, kretskort rev. D (hovedkort og sensorkort)", src: "./assets/demos/dykkecomputer/dykkecomputer-kretskort-revd.zip"}
 });
 export function gerberPageHTML() {
   return `<main class="section engineering-gerber-page" id="main" tabindex="-1">

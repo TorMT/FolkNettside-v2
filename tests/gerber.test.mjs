@@ -121,3 +121,12 @@ test("gerber files open in the Gerber viewer and the route is lazy loaded", () =
   const page = readFileSync(new URL("../assets/demos/dykkecomputer/index.html", import.meta.url), "utf8");
   assert.match(page, /#\/engineering\/gerber\/dykkecomputer/);
 });
+
+test("the Gerber page preset is in Norwegian and a failed load shows no raw library error", async () => {
+  const {GERBER_PRESETS} = await import("../src/engineering/gerber-viewer.js");
+  const {readFile} = await import("node:fs/promises");
+  assert.match(GERBER_PRESETS.dykkecomputer.label, /^Dykkecomputer, kretskort/);
+  const source = await readFile(new URL("../src/engineering/gerber-viewer.js", import.meta.url), "utf8");
+  assert.doesNotMatch(source, /msg\.textContent = String\(e\.message/);
+  assert.match(source, /Kunne ikke lese filen/);
+});

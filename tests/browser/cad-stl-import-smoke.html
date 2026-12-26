@@ -63,7 +63,7 @@ try{
  const broken=binaryBox(10000,3000,2000).slice(0,84+50*5);
  choose(host,new File([broken],"truncated.stl"));
  await wait(()=>status().includes("Filen kunne ikke åpnes"),"Truncated STL was not rejected: "+status());
- if(!/truncated or corrupt/.test(status()))throw Error("Unhelpful truncation message: "+status());
+ if(!/avkuttet eller ødelagt/.test(status()))throw Error("Unhelpful truncation message: "+status());
 
  document.body.dataset.status="pass";
  document.querySelector("#result").textContent="STL import size, unit re-read and truncated-file error verified";

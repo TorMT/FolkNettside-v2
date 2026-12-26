@@ -1,16 +1,18 @@
 import {createAutodeskHubClient,validateHubConfig}
   from "../platform/autodesk-hub-client.js";
+import {norwegianMessage} from "./messages.js";
 
 const escapeHTML=text=>String(text??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
-const KIND_LABEL={hubs:"Hubs",projects:"Projects",topFolders:"Mapper",
+const KIND_LABEL={hubs:"Huber",projects:"Prosjekter",topFolders:"Mapper",
  contents:"Innhold",versions:"Versjoner"};
+const TYPE_LABEL={hub:"Hub",project:"Prosjekt",folder:"Mappe",item:"Fil",version:"Versjon"};
 const NEXT={hub:"projects",project:"topFolders",folder:"contents",item:"versions"};
 const crumb=(text)=>String(text).slice(0,100);
 
 export function autodeskHubBrowserHTML(){
- return '<section class="autodesk-hub-browser" aria-label="Fusion Hub read-only catalog">'+
+ return '<section class="autodesk-hub-browser" aria-label="Fusion Hub, bare lesing">'+
    '<header><div><h2>Fusion Hub</h2>'+
    '<p class="muted">Se filene i dine Autodesk-prosjekter.</p></div>'+
    '<button type="button" class="btn" data-aps-refresh>Koble til</button></header>'+
@@ -60,14 +62,14 @@ export function mountAutodeskHubBrowser(root,{config=null,client=null,configLoad
      const strong=document.createElement("strong");
      strong.textContent=item.name;main.append(strong);
      const info=document.createElement("span");info.className="muted";
-     info.textContent=item.type+(item.versionNumber===null?"":" · Version "+item.versionNumber)+
+     info.textContent=(TYPE_LABEL[item.type]||item.type)+(item.versionNumber===null?"":" · Versjon "+item.versionNumber)+
        (item.modifiedAt?" · "+item.modifiedAt:"");
      main.append(info);article.append(main);
      const controls=document.createElement("div");
      if(NEXT[item.type]){
        const button=document.createElement("button");
        button.type="button";button.className="btn";
-       button.textContent=item.type==="item"?"Versions":"Open";
+       button.textContent=item.type==="item"?"Versjoner":"Åpne";
        button.dataset.apsOpen=item.type;button.dataset.apsId=item.id;
        button.dataset.apsName=item.name;controls.append(button);
      }
@@ -89,7 +91,7 @@ export function mountAutodeskHubBrowser(root,{config=null,client=null,configLoad
      renderTrail();entries.replaceChildren();
    }
    more.hidden=true;
-   announce("Loading "+label+" from Autodesk…");
+   announce("Henter "+String(label).toLowerCase()+" fra Autodesk…");
    try{
      const result=await activeClient.catalog(level,ids,{
        cursor:requestCursor,signal:controller.signal
@@ -98,11 +100,11 @@ export function mountAutodeskHubBrowser(root,{config=null,client=null,configLoad
      renderItems(result.entries,{append:loadMore});
      cursor=result.nextCursor;
      more.hidden=!cursor;
-     announce(result.entries.length+" item(s) loaded"+
-       (cursor?" · det finnes flere":"")+". Read-only.");
+     announce("Viser "+result.entries.length+(result.entries.length===1?" oppføring":" oppføringer")+
+       (cursor?" · det finnes flere":"")+". Bare lesing.");
    }catch(error){
      if(ticket!==seq||disposed)return;
-     announce("Kunne ikke hente filene: "+String(error?.message||error));
+     announce("Kunne ikke hente filene: "+norwegianMessage(error));
      if(!loadMore)entries.textContent="Kunne ikke hente filene. Sjekk kontoen din.";
    }
  }
@@ -142,7 +144,7 @@ export function mountAutodeskHubBrowser(root,{config=null,client=null,configLoad
              if(!disposed)window.location.assign(url);
            }catch(error){
              if(!disposed){login.disabled=false;
-               announce("Kunne ikke koble til: "+String(error?.message||error));}
+               announce("Kunne ikke koble til: "+norwegianMessage(error));}
            }
          });
          entries.append(login);
@@ -156,10 +158,10 @@ export function mountAutodeskHubBrowser(root,{config=null,client=null,configLoad
        return;
      }
      announce("Logget inn som "+(session.displayName||"Autodesk-bruker"));
-     await load("hubs",{},"Hubs");
+     await load("hubs",{},KIND_LABEL.hubs);
    }catch(error){
      if(ticket!==seq||disposed)return;
-     announce("Autodesk svarer ikke: "+String(error?.message||error));
+     announce("Autodesk svarer ikke: "+norwegianMessage(error));
    }
  }
  const click=event=>{

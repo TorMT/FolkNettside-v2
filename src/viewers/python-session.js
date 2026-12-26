@@ -30,7 +30,7 @@ export function createPythonSession({workerFactory=()=>new Worker(
     };
     return worker;
   };
-  const reset=(reason=new Error("Kjøringen ble stoppet"))=>{
+  const reset=(reason=Object.assign(new Error("Kjøringen ble stoppet"),{stopped:true}))=>{
     for(const entry of pending.values())entry.reject(reason);
     pending.clear();worker?.terminate();worker=null;
   };
@@ -48,7 +48,7 @@ export function createPythonSession({workerFactory=()=>new Worker(
     },
     mount(files,{status}={}){return request("mount",{files},status)},
     stop(){reset()},
-    dispose(){disposed=true;reset(new Error("Python-vinduet ble lukket"))},
+    dispose(){disposed=true;reset(Object.assign(new Error("Python-vinduet ble lukket"),{stopped:true}))},
     get running(){return pending.size>0}
   };
 }

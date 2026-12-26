@@ -69,6 +69,20 @@ function multiplyTransform(a,b){
     for(let k=0;k<4;k++)m[column*4+row]+=a[k*4+row]*b[column*4+k];
   return m;
 }
+// Draft, KB and KG are heights above the keel, so the lowest point of the model is put at z = 0.
+function keelAtZero(components){
+  let low=Infinity;
+  for(const {geometry,transform} of components){
+    const p=geometry?.positions,m=transform||AXIS_TRANSFORMS["z-up"];
+    if(p)for(let i=0;i<p.length;i+=3)low=Math.min(low,m[2]*p[i]+m[6]*p[i+1]+m[10]*p[i+2]+m[14]);
+  }
+  if(!Number.isFinite(low)||Math.abs(low)<1e-9)return components;
+  return components.map(component=>{
+    const transform=[...(component.transform||AXIS_TRANSFORMS["z-up"])];
+    transform[14]-=low;
+    return {...component,transform};
+  });
+}
 export function prepareGenericHydroImport(original,{unit=null,splitSTL=true,upAxis="z-up"}={}){
   if(!original||!Array.isArray(original.components)||!original.components.some(c=>c.geometry))
     throw new Error("No model surface geometry is available");
@@ -100,6 +114,7 @@ export function prepareGenericHydroImport(original,{unit=null,splitSTL=true,upAx
         AXIS_TRANSFORMS["z-up"])
     }));
   }
+  components=keelAtZero(components);
   const actualUnit=unit||original.unit;
   return {
     ...original,
