@@ -301,7 +301,7 @@ function pockets() {
 
 /** All the fabric parts: {suit, panels, seams, black, teeth, pads, pockets}. */
 export function drysuit() {
-  const whole = solid(body, [-.32, -.27, -.66], [.32, .34, .96], .0046, .00055);
+  const whole = solid(body, [-.36, -.31, -.75], [.36, .36, .96], .0046, .00055);
   const [notBoots, boots] = cut(whole, bootsAt);
   const [inSight] = cut(notBoots, insideGloves);
   const [suit, panels] = cut(inSight, panel);
