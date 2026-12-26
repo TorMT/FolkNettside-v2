@@ -71,7 +71,7 @@ test("FolkNet admin login is invite-only in V2 and available on narrow screens",
   assert.match(signedOut,/data-folk-login/);
   assert.match(signedOut,/data-folk-auth-error/);
   assert.match(signedOut,/role="alert" aria-live="assertive"/);
-  assert.match(signedOut,/Invited accounts only\. There is no public sign-up/);
+  assert.match(signedOut,/New accounts\s+cannot edit courses/);
   assert.doesNotMatch(signedOut,/data-folk-signup/);
   const signedIn=settingsPageHTML({settings,section:"connections",
     folkAccount:{status:"signed-in",user:{id:"owner-id",email:"owner@example.org"}}});
@@ -106,6 +106,7 @@ test("Privacy & data exposes keyboard-accessible local progress backup controls"
 test("FolkNet panel offers reset, remember-me, password change and invitation setup",()=>{
  const out=settingsPageHTML({settings,section:"connections",folkAccount:{status:"signed-out"}});
  assert.match(out,/data-folk-forgot/);
+ assert.match(out,/data-folk-google/);
  assert.match(out,/type="checkbox" name="folk-remember">/,"staying signed in is opt-in");
  const user={id:"owner-id",email:"o<b>@example.org"};
  const signedIn=settingsPageHTML({settings,section:"connections",folkAccount:{status:"signed-in",user}});

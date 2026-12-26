@@ -241,7 +241,7 @@ function exploreHTML(s){
 export function coolPropToolHTML(state={}){
   const s=normalizedState(state);
   return `<main class="tool-page coolprop-page">
-    <div class="crumbs">Courses / Tools / CoolProp</div>
+    <div class="crumbs">Tools / CoolProp</div>
     <header class="tool-header coolprop-header">
       <div class="coolprop-title-copy">
         <div class="coolprop-title-meta"><span class="project-kicker">Thermodynamics</span><span class="coolprop-verified-badge">Real-WASM verified</span></div>

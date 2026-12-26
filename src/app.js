@@ -25,8 +25,7 @@ import {mountProjectScene,renderProjectSceneSection} from "./projects/project-sc
 import {bindProjectImageFallback} from "./components/project-image-fallback.js";
 import {buildSearchIndex} from "./search/search-index.js";
 import {createSearchController} from "./components/search-dialog.js";
-import {toolsIndexHTML} from "./tools/tools-index.js";
-import {activeTools} from "./tools/tool-registry.js";
+import {searchableTools,toolsPageHTML} from "./tools/tools-index.js";
 import {loadModelDocument} from "./model/load-model.js";
 import {parseModelBuffer} from "./tools/model-inspector-core.js";
 import {prepareGenericHydroImport,withHydroSurfaceSelection,selectedHydroSurfaceIds} from "./model/generic-hydro-import.js";
@@ -60,19 +59,21 @@ import {analyticsConsentChoice,analyticsConfigured,setAnalyticsConsent,registerA
 import {mountAnalyticsNotice} from "./platform/analytics-notice.js";
 import {bindWorkspaceDrawers} from "./shell/workspace-drawers.js";
 import {mountWorkspaceResultsResize} from "./shell/workspace-resizer.js";
-import {homePageHTML,mountHome} from "./home/home-page.js";
+import {homePageHTML,modelOfTheDay,mountHome} from "./home/home-page.js";
 import {loadUpdates} from "./home/updates.js";
 import {projectsPageHTML} from "./projects/projects-page.js";
-import {diversePageHTML} from "./diverse/diverse-page.js";
+import {kokFinderHTML,mountKokFinder} from "./courses/kok-finder.js";
+import {hubHTML} from "./shell/hub-page.js";
+import {projectScene,sceneRotation} from "./projects/scene-config.js";
+import {DIVERSE_GROUPS,diversePageHTML} from "./diverse/diverse-page.js";
 import {gamesPageHTML} from "./games/games-page.js";
-import {DIVERSE_MODULES} from "./diverse/diverse-registry.js";
 import {configuredMatprisEndpoint} from "./diverse/matpris-api.js";
 import {connectGoogleSession,disconnectGoogleSession,getGoogleSessionSnapshot,initGoogleSession,loadGoogleSessionConfig} from "./platform/google-session.js";
 import {initializeFolkAccount,getFolkAccountSnapshot,folkSignIn,folkSignOut,getFolkLinkedProviders,consumeFolkAuthCallback} from "./platform/folkside-auth.js";
 import {bindFolkAccountPanel} from "./settings/folk-account-panel.js";
 import {probeFolkCoreBackend} from "./platform/folkside-cloud.js";
 import {createFolkAppearanceBackup} from "./platform/folkside-preferences.js";
-import {PROFF_NAV,detectProff,proffAllows,proffCV,proffProjects,proffTools,proffToolsHTML,renderProffShell,watchProff} from "./shell/proff.js";
+import {PROFF_NAV,detectProff,proffAllows,proffCV,proffProjects,renderProffShell,watchProff} from "./shell/proff.js";
 import {isStartRoute} from "./shell/start-route.js";
 import {lazyRouteKeys} from "./shell/lazy-routes.js";
 
@@ -253,7 +254,7 @@ function engineeringModelSelectHTML(){
   const uploaded=model?.id===LOCAL_HYDRO_MODEL_ID;
   return `<div class="engineering-model-control">
     <label class="engineering-model-select"><span>Model</span><select id="engineering-model-select">${engineeringModels.map(item=>`<option value="${item.id}" ${item.id===engineeringModelId?"selected":""}>${item.label||item.name} · ${engineeringModelReadinessLabel(item)}</option>`).join("")}</select></label>
-    <button type="button" class="btn" id="engineering-import-hull">Import STL/3MF</button><button type="button" class="btn" data-go="/engineering/cad">CAD workbench</button><button type="button" class="btn" data-go="/engineering/gerber">Gerber viewer</button><button type="button" class="btn" data-go="/engineering/kisssoft">KISSsoft</button>
+    <button type="button" class="btn" id="engineering-import-hull">Import STL/3MF</button><button type="button" class="btn" data-go="/engineering/cad">CAD</button><button type="button" class="btn" data-go="/engineering/gerber">Gerber</button><button type="button" class="btn" data-go="/engineering/kisssoft">KISSsoft</button>
     <input type="file" id="engineering-hull-file" accept=".stl,.3mf" hidden>
     ${uploaded&&importedHydroOriginal?.format==="STL"
       ?`<label class="engineering-model-select"><span>STL source units</span><select id="engineering-hull-unit">${Object.keys(UNIT_SCALE_TO_METERS).map(unit=>`<option value="${unit}" ${unit===importedHydroUnit?"selected":""}>${unit}</option>`).join("")}</select></label>`:""}
@@ -463,8 +464,9 @@ function bindBlockedEngineeringWorkspace(documentModel,renderId,mode,capability)
 
 const route=()=>location.hash.slice(1)||"/portfolio";
 const go=path=>{location.hash=path};
+let offerFolkGoogle=false;
 const connectionsOpen=()=>/^\/settings(?:\/connections)?$/.test(route())&&settingsSection==="connections";
-const globalSearch=createSearchController({index:buildSearchIndex(proff?{projects,tools:proffTools(activeTools())}:{semesters,projects,tools:activeTools(),diverse:DIVERSE_MODULES}),onNavigate:go});
+const globalSearch=createSearchController({index:buildSearchIndex(proff?{projects,tools:searchableTools(proffAllows)}:{semesters,projects,tools:searchableTools(),diverse:DIVERSE_GROUPS.flatMap(group=>group.items.filter(item=>item.route).map(item=>({...item,category:"Diverse",summary:item.text})))}),onNavigate:go});
 function parseCourseRoute(path){const m=path.match(/^\/(?:courses|study)\/(\d+)\/([^/]+)(?:\/section\/(\d+))?$/i);return m?{semester:Number(m[1]),code:decodeURIComponent(m[2]),sectionIndex:m[3]===undefined?null:Number(m[3])}:null}
 function parseViewerRoute(path){const m=path.match(/^\/viewer\/(\d+)\/([^/]+)\/(\d+)$/i);return m?{semester:Number(m[1]),code:decodeURIComponent(m[2]),resourceIndex:Number(m[3])}:null}
 function getSemester(id){return semesters.find(s=>Number(s.id)===Number(id))}
@@ -495,6 +497,11 @@ function bindNav(){
   workspaceDrawerCleanup=bindWorkspaceDrawers(app);
 }
 
+/** The model of the day, as a still picture behind the overview pages. */
+function sceneOfTheDay(){
+  const models=sceneRotation(projects);
+  return models.length?projectScene(models[modelOfTheDay(models.length)]):null;
+}
 let updatesLoad=null;
 function portfolioPage(){
   document.documentElement.dataset.lens="portfolio";
@@ -528,7 +535,7 @@ function gamesPage(){
 
 function diversePage(){
   document.documentElement.dataset.lens="portfolio";
-  app.innerHTML=top("diverse")+diversePageHTML();
+  app.innerHTML=top("diverse")+diversePageHTML({scene:sceneOfTheDay()});
   bindNav();
 }
 
@@ -644,28 +651,17 @@ function coursesPage(requestedSemester){
 
   app.innerHTML=top("courses")+`<main class="study courses-overview">
     ${courseCatalogWarningHTML(courseSource)}
-    <section class="study-hero courses-hero">
-      <div>
-        <span class="project-kicker">Study archive</span>
-        <h1>Courses</h1>
-        <p>Fag, ressurser, Kok, øvinger, videoer, quiz og verktøy — organisert per semester.</p>
-      </div>
-      <div class="courses-hero-actions">
-        ${courseSource?.mode==="github-ntnu"||courseSource?.mode==="ntnu"?
-          '<a class="btn courses-name-editor" href="#/admin/courses" title="Logg inn som administrator for å endre visningsnavn">Rediger fag og filer (admin) ↗</a>':""}
-        <button class="btn dark courses-tools-button" data-go="/tools">Open Tools</button>
-      </div>
-    </section>
+    ${hubHTML({title:"Studier",note:"Øvinger, notater, videoer og quiz fra fagene mine.",scene:sceneOfTheDay(),className:"study-hub",extra:kokFinderHTML()+`<ul class="hub-links"><li><a href="#/diverse/andrekok">Andre koksider</a></li><li><a href="#/diverse/laos">LAOS</a></li>${courseSource?.mode==="github-ntnu"||courseSource?.mode==="ntnu"?
+          '<li><a class="courses-name-editor" href="#/admin/courses" title="Logg inn som administrator for å endre visningsnavn">Rediger fag og filer</a></li>':""}</ul>`}).replace("<main ","<div ").replace(' id="main" tabindex="-1"',"").replace("</main>","</div>")}
 
     <div class="semester-navigation">
-      <div class="semester-tabs" aria-label="Semester navigation">${semesterTabs}</div>
+      <div class="semester-tabs" aria-label="Semestre">${semesterTabs}</div>
     </div>
 
     <section class="study-main courses-main">
       ${courseNotices.total?'<div class="course-updates-banner" role="status"><strong>'+courseNotices.total+' nye ressurser</strong><span>Filer lagt til siden du sist markerte kursoversikten som oppdatert.</span><button type="button" class="btn" id="course-updates-ack">Merk alle som sett</button></div>':""}
       <div class="title-row courses-title-row">
         <div>
-          <span class="project-kicker">Selected semester</span>
           <h2>${escCourse(semester.label)}</h2>
           <div class="muted">${semester.courses.length} fag · ${semester.courses.reduce((sum,course)=>sum+(course.resources?.length||0),0)} ressurser</div>
         </div>
@@ -677,6 +673,7 @@ function coursesPage(requestedSemester){
   </main>`;
 
   bindNav();
+  mountKokFinder(app,{semesters});
   app.querySelector("#course-updates-ack")?.addEventListener("click",()=>{
     courseNotices.acknowledge();
     coursesPage(semester.id);
@@ -718,38 +715,38 @@ function coursePage(semesterId,code,focusSectionIndex=null){
   app.innerHTML=top("courses")+`<main class="layout">
     <aside class="side course-side">
       <div class="side-title">${escCourse(course.code)}</div>
-      <button class="active" data-course-nav="overview"><span>Overview</span><small>${resourceCount} resources</small></button>
+      <button class="active" data-course-nav="overview"><span>Oversikt</span><small>${resourceCount} filer</small></button>
       ${sections.map(section=>`<button data-course-nav="section-${section.index}"><span>${escCourse(section.label)}</span><small>${section.items.length}</small></button>`).join("")}
-      ${karakterwebHref?'<button data-course-nav="karakterweb"><span>Karakterweb</span><small>external ↗</small></button>':""}
+      ${karakterwebHref?'<button data-course-nav="karakterweb"><span>Karakterweb</span><small>ekstern ↗</small></button>':""}
     </aside>
     <section class="content">
       <nav class="crumbs" aria-label="Brødsmulesti"><a href="#/courses/${Number(semesterId)}">← ${escCourse(getSemester(semesterId).label)}</a> <span aria-hidden="true">/</span> ${escCourse(course.code)}</nav>
       <header class="course-header" id="course-overview">
-        <div class="course-header-meta"><span class="course-code">${escCourse(course.code)}</span><span>${resourceCount} resources · ${sections.length} sections</span></div>
+        <div class="course-header-meta"><span class="course-code">${escCourse(course.code)}</span><span>${resourceCount} filer · ${sections.length} deler</span></div>
         <h1>${escCourse(course.title)}</h1>
         <p>${escCourse(course.description)}</p>
         ${originalCourseURL?`<div class="course-action-links">
           <a class="btn primary" href="${escCourse(originalCourseURL)}" target="_blank" rel="noopener noreferrer">Åpne original fagside på NTNU ↗</a>
-          <span class="muted">Ressursene vises nedenfor. Filer som krever CORS åpnes direkte på NTNU.</span>
+          <span class="muted">Ressursene vises nedenfor. Noen filer åpnes direkte på NTNU.</span>
         </div>`:""}
       </header>
       ${resourceCount===0?`<section class="course-empty-resources"><h2>Ingen offentlige filer registrert</h2>
-          <p>Faget finnes i NTNUs kursoversikt, men har foreløpig ingen indekserte filer i V2.
+          <p>Faget finnes i NTNUs kursoversikt, men har foreløpig ingen indekserte filer her.
           ${originalCourseURL?"Originalfagsiden kan fortsatt ha innhold.":""}</p></section>`:""}
       ${newResourcesHTML}
       ${sections.map(section=>`<section class="resource-section" id="course-section-${section.index}" data-course-section="section-${section.index}">
-        <div class="resource-section-head"><h2>${escCourse(section.label)}</h2>${section.originalLabel!==section.label?`<small class="muted">NTNU: ${escCourse(section.originalLabel)}</small>`:""}<span>${section.items.length} item${section.items.length===1?"":"s"}</span></div>
+        <div class="resource-section-head"><h2>${escCourse(section.label)}</h2>${section.originalLabel!==section.label?`<small class="muted">NTNU: ${escCourse(section.originalLabel)}</small>`:""}<span>${section.items.length} fil${section.items.length===1?"":"er"}</span></div>
         <div class="resource-list">${renderResourceTree(section.items,item=>course.resources.indexOf(item),{
           routeForResource:index=>"#"+viewerRoute(semesterId,course.code,index)
         })}</div>
       </section>`).join("")}
       ${karakterwebHref?`<section class="resource-section" id="course-karakterweb" data-course-section="karakterweb">
-        <div class="resource-section-head"><h2>Karakterweb</h2><span>external course statistics</span></div>
+        <div class="resource-section-head"><h2>Karakterweb</h2><span>karakterstatistikk</span></div>
         <div class="resource-list">
           <button class="resource-row resource-row-button" id="karakterweb">
             <span class="file-icon">KW</span>
-            <div><strong>Open ${escCourse(course.code)} on Karakterweb</strong><div class="muted">karakterweb.no/ntnu/${escCourse(course.code)}</div></div>
-            <span class="muted">Open ↗</span>
+            <div><strong>Åpne ${escCourse(course.code)} på Karakterweb</strong><div class="muted">karakterweb.no/ntnu/${escCourse(course.code)}</div></div>
+            <span class="muted">Åpne ↗</span>
           </button>
         </div>
       </section>`:""}
@@ -788,12 +785,8 @@ function coursePage(semesterId,code,focusSectionIndex=null){
 }
 function toolsPage(){
   document.documentElement.dataset.lens="study";
-  app.innerHTML=top("courses")+(proff?proffToolsHTML():toolsIndexHTML());
+  app.innerHTML=top("tools")+toolsPageHTML({allows:proff?proffAllows:undefined,scene:sceneOfTheDay()});
   bindNav();
-  app.querySelectorAll("[data-tool-route]").forEach(button=>button.onclick=()=>go(button.dataset.toolRoute));
-  app.querySelectorAll("[data-tool-legacy]").forEach(button=>button.onclick=()=>{
-    window.open(button.dataset.toolLegacy,"_blank","noopener");
-  });
 }
 
 let vaultToolCleanup=null;
@@ -1041,7 +1034,7 @@ function mobilePreviewPage(){
   ];
   app.innerHTML=top("")+`<main class="mobile-preview-page">
     <section class="mobile-preview-copy">
-      <div class="crumbs">Developer preview / Mobile</div>
+      <div class="crumbs">Mobilvisning</div>
       <h1>Mobile preview</h1>
       <p class="muted">This is the real v2 site rendered inside a 390 × 844 CSS-pixel viewport.</p>
       <div class="mobile-preview-tabs">${targets.map(([label,path],index)=>`<button data-preview-route="${path}" class="${index===0?"active":""}">${label}</button>`).join("")}</div>
@@ -1095,7 +1088,7 @@ function settingsPage(){
 
   app.querySelector("[data-google-connect]")?.addEventListener("click",async event=>{
     event.currentTarget.disabled=true;
-    try{await connectGoogleSession()}catch{}
+    try{await connectGoogleSession();offerFolkGoogle=true}catch{}
     settingsPage();
   });
   app.querySelector("[data-google-disconnect]")?.addEventListener("click",()=>{
@@ -1138,7 +1131,11 @@ function settingsPage(){
     await folkSignOut();
     if(connectionsOpen())settingsPage();
   });
-  bindFolkAccountPanel(app,{rerender:()=>{if(connectionsOpen())settingsPage()}});
+  // Right after a Google Drive sign-in, offer the FolkNet account for the same email.
+  const googleAccount=getGoogleSessionSnapshot();
+  bindFolkAccountPanel(app,{rerender:()=>{if(connectionsOpen())settingsPage()},
+    googleEmail:googleAccount.profile?.email||"",promptGoogle:offerFolkGoogle});
+  offerFolkGoogle=false;
   async function appearanceCloud(action,button){
     const feedback=app.querySelector("[data-folk-backup-status]");
     if(!feedback)return;
