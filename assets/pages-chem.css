@@ -1,1 +1,133 @@
 /* Kjemi: crystals, periodic table, molecules. Colours come from the variables in pages.css. */
+
+.periodic-page,.crystal-page,.chem-tool{min-height:0}
+main.section.periodic-page,main.section.crystal-page{max-width:1760px}
+:is(.periodic-page,.crystal-page,.chem-tool) .field{margin:0;min-width:0}
+:is(.periodic-page,.crystal-page) .field>span{display:block;margin-bottom:6px;font-size:14px;color:var(--ink-2)}
+:is(.periodic-page,.crystal-page) :is(input,select){box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink)}
+
+/* Periodic table */
+.periodic-page{
+  --cat-alkali:#e5705f;--cat-earth:#e39a45;--cat-transition:#c9ad3f;--cat-post:#77b05a;--cat-metalloid:#35a98d;
+  --cat-diatomic:#3a9fd1;--cat-poly:#6b86e0;--cat-noble:#9d75d9;--cat-lanthanide:#d06bb4;--cat-actinide:#c75f7c;--cat-unknown:var(--line-strong)}
+.cat-alkali{--cat:var(--cat-alkali)}.cat-earth{--cat:var(--cat-earth)}.cat-transition{--cat:var(--cat-transition)}.cat-post{--cat:var(--cat-post)}
+.cat-metalloid{--cat:var(--cat-metalloid)}.cat-diatomic{--cat:var(--cat-diatomic)}.cat-poly{--cat:var(--cat-poly)}.cat-noble{--cat:var(--cat-noble)}
+.cat-lanthanide{--cat:var(--cat-lanthanide)}.cat-actinide{--cat:var(--cat-actinide)}.cat-unknown{--cat:var(--cat-unknown)}
+.periodic-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) 160px;gap:14px;max-width:860px;margin-top:22px}
+.periodic-filters{margin-top:8px}
+.periodic-filters>summary,.periodic-summary>summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:600}
+.periodic-filters>summary::before,.periodic-summary>summary::before{content:"+";width:20px;color:var(--accent);font-size:20px;font-weight:400}
+:is(.periodic-filters,.periodic-summary)[open]>summary::before{content:"–"}
+.periodic-quickbar{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.periodic-quickbar button{min-height:44px;padding:0 16px;border:1px solid var(--line-strong);border-radius:22px;background:none;color:var(--ink);font-size:15px;cursor:pointer}
+.periodic-quickbar button.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.periodic-selects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;padding-bottom:14px}
+.periodic-meta{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;margin:8px 0;border-top:1px solid var(--line)}
+.periodic-meta p{margin:0;padding:12px 0 0;color:var(--ink-2);font-size:15px}.periodic-meta strong{color:var(--ink);font-size:22px;font-weight:500}
+.periodic-meta button{min-height:44px;margin-top:8px;padding:0;border:0;background:none;color:var(--accent);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.periodic-table-wrap{overflow-x:auto;padding:4px 0 10px}
+.periodic-table{display:grid;grid-template-columns:repeat(18,minmax(66px,1fr));grid-auto-rows:minmax(104px,auto);gap:3px}
+.periodic-element{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;padding:4px 1px 6px;border:0;border-top:3px solid var(--cat);border-radius:4px;
+  background:var(--surface-sunk);background:color-mix(in srgb,var(--cat) 13%,var(--surface));color:var(--ink);text-align:center;cursor:pointer}
+.periodic-element:hover{background:color-mix(in srgb,var(--cat) 30%,var(--surface))}
+.periodic-element.selected{outline:3px solid var(--accent);outline-offset:0;z-index:1}
+.periodic-element.filtered{opacity:.16}
+.periodic-element[data-element="119"]{margin-bottom:12px}
+.periodic-number{align-self:flex-start;padding-left:4px;font-size:13px;line-height:1.2;color:var(--ink-2)}
+.periodic-element strong{font-size:27px;font-weight:500;line-height:1.1;letter-spacing:-.02em}
+.periodic-element small{max-width:100%;font-size:13px;line-height:1.15;color:var(--ink-2);hyphens:manual;overflow-wrap:anywhere}
+.periodic-property{margin-top:auto;padding-top:3px;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.periodic-page .phase-solid{--phase:var(--ink)}.periodic-page .phase-liquid{--phase:var(--warn)}.periodic-page .phase-gas{--phase:var(--ok)}.periodic-page .phase-unknown{--phase:var(--ink-3)}
+.periodic-element strong{color:var(--phase)}
+.periodic-phases span{color:var(--phase);font-weight:600}
+.periodic-legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:16px 0 0;padding:0;list-style:none;font-size:14px;color:var(--ink-2)}
+.periodic-legend li{display:flex;align-items:center;gap:8px}.periodic-legend li::before{content:"";width:14px;height:14px;border-radius:3px;background:var(--cat)}
+.periodic-phases{margin:10px 0 0;font-size:14px;color:var(--ink-2)}
+
+/* The chosen element: a sheet at the bottom on small screens, inside the table's empty upper area on wide ones. */
+.periodic-detail{position:fixed;z-index:30;inset:auto 0 0 0;max-height:72dvh;overflow:auto;box-sizing:border-box;padding:16px 18px calc(20px + env(safe-area-inset-bottom));background:var(--surface);border-top:2px solid var(--accent)}
+.periodic-detail:focus{outline:none}
+.periodic-detail{scroll-margin-top:90px}
+.periodic-detail header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.periodic-detail header>div:nth-child(2){flex:1;min-width:150px}
+.periodic-detail-symbol{display:grid;place-items:center;width:84px;height:84px;border:1px solid var(--line-strong);border-radius:8px;font-size:40px;font-weight:400;line-height:1}
+.periodic-detail-symbol span{align-self:end;font-size:13px;color:var(--ink-2)}
+.periodic-detail h2{margin:0;font-size:32px;font-weight:400;letter-spacing:-.03em;line-height:1.1}
+.periodic-detail header p{margin:4px 0 0;color:var(--ink-2);font-size:15px}
+.periodic-detail dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 18px;margin:12px 0 0}
+.periodic-detail dl>div{padding:6px 0;border-top:1px solid var(--line)}
+.periodic-detail dl .wide{grid-column:span 2}
+.periodic-detail dt{font-size:13px;color:var(--ink-3)}
+.periodic-detail dd{margin:1px 0 0;font-size:17px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.periodic-summary p{margin:0 0 10px;font-size:15px;line-height:1.55;color:var(--ink-2)}
+.periodic-source{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:15px}
+@media(min-width:1200px){
+  .periodic-detail{position:relative;inset:auto;z-index:2;grid-column:3/13;grid-row:1/4;height:0;min-height:100%;max-height:none;margin:0 14px 8px;padding:0 16px 8px;background:var(--ground-study);background:var(--page-bg,var(--ground-workspace));border-top:0}
+  .periodic-detail dl{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+:root[data-mode="light"] .periodic-detail{background:var(--surface)}
+@media(max-width:700px){
+  .periodic-controls{grid-template-columns:minmax(0,1fr) 112px}
+  .periodic-search{grid-column:1/-1}
+  .periodic-table{grid-template-columns:repeat(18,82px)}
+}
+
+/* Crystal structures */
+.crystal-tool-layout{display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-areas:"controls main";gap:28px;margin-top:22px;align-items:start}
+.cx-main{grid-area:main;min-width:0;position:sticky;top:12px}
+.crystal-controls{grid-area:controls;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+.cx-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.cx-toggle{min-height:44px;padding:0 16px;border:1px solid var(--line-strong);border-radius:22px;background:none;color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}
+.cx-toggle:hover{border-color:var(--ink)}
+.cx-toggle[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.crystal-stage{position:relative;height:clamp(460px,calc(100dvh - 190px),900px);border-radius:8px;overflow:hidden;background:#07090c}
+.crystal-stage .three-canvas{display:block;width:100%;height:100%;touch-action:none}
+.cx-error{margin:0;padding:40px 24px;color:#fff;text-align:center}
+.cx-legend{display:flex;flex-wrap:wrap;gap:6px 20px;min-height:24px;margin:10px 0 0;padding:0;list-style:none;font-size:15px}
+.cx-legend li{display:flex;align-items:center;gap:8px}.cx-legend i{width:14px;height:14px;border-radius:50%}
+.cx-measure{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.cx-measure[hidden]{display:none}
+.crystal-measurements{flex:1;min-width:220px;display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;color:var(--ink-2)}
+.crystal-measurements strong{color:var(--ink);font-size:22px;font-weight:500}
+.cx-two,.cx-three{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cx-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.crystal-page input[type=color]{padding:4px;height:44px}
+.cx-note,.cx-label{margin:0;font-size:14px;color:var(--ink-3);line-height:1.45}
+.cx-label{color:var(--ink-2);margin-bottom:-8px}
+.cx-about{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.cx-facts{margin:0}
+.cx-facts>div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cx-facts dt{color:var(--ink-2)}.cx-facts dd{margin:0;text-align:right;font-size:18px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
+.cx-group{border-top:1px solid var(--line)}
+.cx-group+.cx-group{margin-top:-14px}
+.cx-group>summary{display:flex;align-items:center;min-height:52px;cursor:pointer;font-weight:600}
+.cx-group>summary::before{content:"+";width:20px;color:var(--accent);font-size:20px;font-weight:400}.cx-group[open]>summary::before{content:"–"}
+.cx-group-body{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:4px 0 18px}
+.cx-actions{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:900px){
+  .crystal-tool-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "controls"}
+  .cx-main{position:static;display:flex;flex-direction:column}
+  .cx-toolbar{order:2;margin:10px 0 0}
+  .crystal-stage{height:56dvh;min-height:340px}
+}
+
+/* Molecule editor */
+.chem-toolbar{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;padding:14px 0;border-top:1px solid var(--line)}
+.chem-group{display:flex;flex-wrap:wrap;gap:8px}
+.chem-state{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;min-height:24px;margin-bottom:10px;font-size:15px}
+.chem-state strong{font-weight:600}.chem-state span{color:var(--ink-2);overflow-wrap:anywhere;min-width:0}
+.chem-composer{height:clamp(520px,72dvh,820px);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+/* The editor's own theme is light. */
+.chem-composer.ready{background:#fff;color:#111;color-scheme:light}
+.chem-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;height:100%;box-sizing:border-box;padding:24px;text-align:center;color:var(--ink-2)}
+.chem-placeholder h2{margin:0;font-size:26px;font-weight:400;color:var(--ink)}.chem-placeholder p{max-width:46ch;margin:0;line-height:1.5}
+.chem-tips{width:min(460px,calc(100vw - 28px));box-sizing:border-box;padding:24px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--ink)}
+.chem-tips::backdrop{background:rgb(0 0 0 / .65)}
+.chem-tips h2{margin:0 0 6px;font-weight:400}.chem-tips p{font-size:15px;color:var(--ink-2)}
+.chem-tips dl{margin:0}.chem-tips dl>div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}.chem-tips dd{margin:0}
+.chem-tips kbd{font:600 14px ui-monospace,monospace}
+@media(max-width:700px){
+  .chem-toolbar{gap:14px}
+  .chem-group{width:100%}.chem-group .btn{flex:1 1 40%}
+  .chem-composer{height:62dvh;min-height:420px}
+}
