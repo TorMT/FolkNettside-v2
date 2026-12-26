@@ -98,7 +98,9 @@ export function mountPythonCodeCell(container,{
   function setRunning(running){
     runButton.disabled=running;
     stopButton.disabled=false;
-    status.textContent=running?"Kjører …":"Klar";
+    // Ending a run keeps "Ferdig", "Feil" or the stop message that is already shown.
+    if(running)status.textContent="Kjører …";
+    else if(/^(Kjører|Laster)/.test(status.textContent))status.textContent="Klar";
   }
   function pushOutput(output){
     if(disposed||output?.type!=="image")return;

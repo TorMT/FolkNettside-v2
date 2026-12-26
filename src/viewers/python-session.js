@@ -18,10 +18,11 @@ export function createPythonSession({workerFactory=()=>new Worker(
       const entry=pending.get(msg.id);
       if(!entry)return;
       if(msg.phase==="loading"){entry.status?.("Laster Python og pakker …");return}
+      if(msg.phase==="running"){entry.status?.("Kjører …");return}
       if(msg.phase==="output"){entry.onOutput?.(msg.output);return}
       pending.delete(msg.id);
       msg.ok?entry.resolve(msg):entry.reject(Object.assign(new Error(
-        msg.error||"Python execution error"),{stdout:msg.stdout,stderr:msg.stderr}));
+        msg.error||"Python-kjøringen feilet"),{stdout:msg.stdout,stderr:msg.stderr}));
     };
     current.onerror=event=>{
       if(worker!==current)return;
