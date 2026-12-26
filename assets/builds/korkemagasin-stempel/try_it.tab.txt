@@ -1,0 +1,1124 @@
+{
+ "title": "Try it",
+ "about": "Tegnet bevegelse. Korkene, flaskene og stemplene er ikke simulert.",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "illustrated",
+ "place": "factory",
+ "design": {
+  "fixed": true,
+  "flexible": [
+   "caps"
+  ]
+ },
+ "props": {
+  "carried": {
+   "on": "lift_bar",
+   "opacity": 0,
+   "copies": [
+    {
+     "at": [
+      "-4.5*lift_bar.pitch",
+      0,
+      "33.8 mm"
+     ]
+    },
+    {
+     "at": [
+      "-3.5*lift_bar.pitch",
+      0,
+      "33.8 mm"
+     ]
+    },
+    {
+     "at": [
+      "-2.5*lift_bar.pitch",
+      0,
+      "33.8 mm"
+     ]
+    },
+    {
+     "at": [
+      "-1.5*lift_bar.pitch",
+      0,
+      "33.8 mm"
+     ]
+    },
+    {
+     "at": [
+      "-0.5*lift_bar.pitch",
+      0,
+      "33.8 mm"
+     ]
+    },
+    {
+     "at": [
+      "0.5*lift_bar.pitch",
+      0,
+      "33.8 mm"
+     ]
+    },
+    {
+     "at": [
+      "1.5*lift_bar.pitch",
+      0,
+      "33.8 mm"
+     ]
+    },
+    {
+     "at": [
+      "2.5*lift_bar.pitch",
+      0,
+      "33.8 mm"
+     ]
+    },
+    {
+     "at": [
+      "3.5*lift_bar.pitch",
+      0,
+      "33.8 mm"
+     ]
+    },
+    {
+     "at": [
+      "4.5*lift_bar.pitch",
+      0,
+      "33.8 mm"
+     ]
+    }
+   ],
+   "shapes": [
+    {
+     "lathe": [
+      [
+       "12 mm",
+       "6.8 mm"
+      ],
+      [
+       "13.8 mm",
+       "6.8 mm"
+      ],
+      [
+       "15.6 mm",
+       "3.4 mm"
+      ],
+      [
+       "17.7 mm",
+       0
+      ],
+      [
+       "17 mm",
+       0
+      ],
+      [
+       "14.6 mm",
+       "3.4 mm"
+      ],
+      [
+       "13 mm",
+       "6 mm"
+      ],
+      [
+       0,
+       "6 mm"
+      ],
+      [
+       0,
+       "6.8 mm"
+      ]
+     ],
+     "color": "#c9a227",
+     "finish": "metal",
+     "ghost": true
+    }
+   ]
+  },
+  "seated": {
+   "opacity": 0,
+   "copies": [
+    {
+     "at": [
+      "heads.gap/2 + 0*lift_bar.pitch",
+      0,
+      "pads[0].zmax + 50 mm - 6.2 mm"
+     ]
+    },
+    {
+     "at": [
+      "heads.gap/2 + 1*lift_bar.pitch",
+      0,
+      "pads[0].zmax + 50 mm - 6.2 mm"
+     ]
+    },
+    {
+     "at": [
+      "heads.gap/2 + 2*lift_bar.pitch",
+      0,
+      "pads[0].zmax + 50 mm - 6.2 mm"
+     ]
+    },
+    {
+     "at": [
+      "heads.gap/2 + 3*lift_bar.pitch",
+      0,
+      "pads[0].zmax + 50 mm - 6.2 mm"
+     ]
+    },
+    {
+     "at": [
+      "heads.gap/2 + 4*lift_bar.pitch",
+      0,
+      "pads[0].zmax + 50 mm - 6.2 mm"
+     ]
+    },
+    {
+     "at": [
+      "heads.gap/2 + 5*lift_bar.pitch",
+      0,
+      "pads[0].zmax + 50 mm - 6.2 mm"
+     ]
+    },
+    {
+     "at": [
+      "heads.gap/2 + 6*lift_bar.pitch",
+      0,
+      "pads[0].zmax + 50 mm - 6.2 mm"
+     ]
+    },
+    {
+     "at": [
+      "heads.gap/2 + 7*lift_bar.pitch",
+      0,
+      "pads[0].zmax + 50 mm - 6.2 mm"
+     ]
+    },
+    {
+     "at": [
+      "heads.gap/2 + 8*lift_bar.pitch",
+      0,
+      "pads[0].zmax + 50 mm - 6.2 mm"
+     ]
+    },
+    {
+     "at": [
+      "heads.gap/2 + 9*lift_bar.pitch",
+      0,
+      "pads[0].zmax + 50 mm - 6.2 mm"
+     ]
+    }
+   ],
+   "shapes": [
+    {
+     "lathe": [
+      [
+       "12 mm",
+       "6.8 mm"
+      ],
+      [
+       "13.8 mm",
+       "6.8 mm"
+      ],
+      [
+       "15.6 mm",
+       "3.4 mm"
+      ],
+      [
+       "17.7 mm",
+       0
+      ],
+      [
+       "17 mm",
+       0
+      ],
+      [
+       "14.6 mm",
+       "3.4 mm"
+      ],
+      [
+       "13 mm",
+       "6 mm"
+      ],
+      [
+       0,
+       "6 mm"
+      ],
+      [
+       0,
+       "6.8 mm"
+      ]
+     ],
+     "color": "#c9a227",
+     "finish": "metal",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "24 deg",
+   "6 deg"
+  ],
+  "at": [
+   "heads.gap/2 + 5.6*lift_bar.pitch",
+   "70 mm",
+   "heads.mouth_z + 20 mm"
+  ],
+  "span": "820 mm"
+ },
+ "scenes": [
+  {
+   "title": "Hent korker",
+   "duration": "9.6 s",
+   "expect": [
+    "joint of forward under 2 mm",
+    "joint of lift under 2 mm"
+   ],
+   "inputs": [
+    "295 mm <= heads.mouth_z <= 305 mm",
+    "94 mm <= lift_bar.pitch <= 96 mm"
+   ],
+   "steps": [
+    {
+     "t": "0 s",
+     "for": "0.7 s",
+     "drive": "lift",
+     "to": "30 mm",
+     "most": "300 N",
+     "button": "Hent og kork",
+     "restarts": true
+    },
+    {
+     "t": "0.62 s",
+     "for": "0.05 s",
+     "change": "carried",
+     "opacity": 1
+    },
+    {
+     "t": "0.62 s",
+     "for": "0.05 s",
+     "change": "caps[0]",
+     "opacity": 0
+    },
+    {
+     "t": "0.62 s",
+     "for": "0.05 s",
+     "change": "caps[1]",
+     "opacity": 0
+    },
+    {
+     "t": "0.62 s",
+     "for": "0.05 s",
+     "change": "caps[2]",
+     "opacity": 0
+    },
+    {
+     "t": "0.62 s",
+     "for": "0.05 s",
+     "change": "caps[3]",
+     "opacity": 0
+    },
+    {
+     "t": "0.62 s",
+     "for": "0.05 s",
+     "change": "caps[4]",
+     "opacity": 0
+    },
+    {
+     "t": "0.62 s",
+     "for": "0.05 s",
+     "change": "caps[5]",
+     "opacity": 0
+    },
+    {
+     "t": "0.62 s",
+     "for": "0.05 s",
+     "change": "caps[6]",
+     "opacity": 0
+    },
+    {
+     "t": "0.62 s",
+     "for": "0.05 s",
+     "change": "caps[7]",
+     "opacity": 0
+    },
+    {
+     "t": "0.62 s",
+     "for": "0.05 s",
+     "change": "caps[8]",
+     "opacity": 0
+    },
+    {
+     "t": "0.62 s",
+     "for": "0.05 s",
+     "change": "caps[9]",
+     "opacity": 0
+    },
+    {
+     "t": "1.0 s",
+     "for": "1.1 s",
+     "drive": "forward",
+     "to": "100 mm",
+     "most": "400 N"
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[10]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[11]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[12]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[13]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[14]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[15]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[16]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[17]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[18]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[19]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[20]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[21]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[22]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[23]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[24]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[25]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[26]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[27]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[28]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[29]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[30]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[31]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[32]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[33]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[34]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[35]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[36]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[37]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[38]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[39]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[40]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[41]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[42]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[43]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[44]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[45]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[46]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[47]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[48]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[49]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[50]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[51]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[52]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[53]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[54]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[55]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[56]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[57]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[58]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[59]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[60]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[61]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[62]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[63]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[64]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[65]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[66]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[67]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[68]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[69]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[70]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[71]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[72]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.1 s",
+     "for": "0.4 s",
+     "change": "caps[73]",
+     "shift": [
+      0,
+      "-35.4 mm",
+      0
+     ]
+    },
+    {
+     "t": "2.3 s",
+     "for": "0.6 s",
+     "drive": "press",
+     "to": "20 mm",
+     "most": "300 N"
+    },
+    {
+     "t": "3.0 s",
+     "for": "0.05 s",
+     "change": "seated",
+     "opacity": 1
+    },
+    {
+     "t": "3.0 s",
+     "for": "0.05 s",
+     "change": "carried",
+     "opacity": 0
+    },
+    {
+     "t": "3.2 s",
+     "for": "0.5 s",
+     "drive": "press",
+     "to": 0,
+     "most": "300 N"
+    },
+    {
+     "t": "3.7 s",
+     "for": "0.6 s",
+     "drive": "lift",
+     "to": 0,
+     "most": "300 N"
+    },
+    {
+     "t": "4.4 s",
+     "for": "1.0 s",
+     "drive": "forward",
+     "to": 0,
+     "most": "400 N"
+    },
+    {
+     "t": "5.2 s",
+     "for": "1.8 s",
+     "change": "bottles",
+     "shift": [
+      "heads.gap + 9*lift_bar.pitch",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "7.4 s",
+     "for": "0.6 s",
+     "change": "capper",
+     "shift": [
+      0,
+      0,
+      "-(pads[0].zmax + 50 mm - heads.mouth_z - 0.6 mm)"
+     ]
+    },
+    {
+     "t": "7.4 s",
+     "for": "0.6 s",
+     "change": "pressers",
+     "shift": [
+      0,
+      0,
+      "-(pads[0].zmax + 50 mm - heads.mouth_z - 0.6 mm)"
+     ]
+    },
+    {
+     "t": "7.4 s",
+     "for": "0.6 s",
+     "change": "seated",
+     "shift": [
+      0,
+      0,
+      "-(pads[0].zmax + 50 mm - heads.mouth_z - 0.6 mm)"
+     ]
+    },
+    {
+     "t": "8.5 s",
+     "for": "0.6 s",
+     "change": "capper",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "8.5 s",
+     "for": "0.6 s",
+     "change": "pressers",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "web": true,
+ "dark": false,
+ "jointNames": [
+  [
+   "forward",
+   "Fram"
+  ],
+  [
+   "lift",
+   "Løft"
+  ],
+  [
+   "press",
+   "Trykk opp"
+  ]
+ ]
+}
