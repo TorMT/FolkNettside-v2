@@ -20,7 +20,7 @@ export async function mountModelScene(container,documentModel,options={}){
   const canvas=document.createElement("canvas");
   canvas.className="three-canvas";
   canvas.tabIndex=0;
-  canvas.setAttribute("aria-label","3D CAD viewer. Left drag orbit, middle drag pan, Shift-middle drag orbit; press F to fit and I for isometric view.");
+  canvas.setAttribute("aria-label","3D-visning av modellen. Dra for å rotere, midtknappen flytter. F tilpasser og I gir isometrisk visning.");
   const sidebar=showSidebar?document.createElement("div"):null;
   if(sidebar)sidebar.className="three-components";
   stage.append(canvas);
@@ -317,7 +317,7 @@ export async function mountModelScene(container,documentModel,options={}){
   if(sidebar){
     const title=document.createElement("div");
     title.className="three-components-title";
-    title.textContent="Components";
+    title.textContent="Deler";
     sidebar.append(title);
     for(const component of documentModel.components){
       const button=document.createElement("button");
@@ -959,6 +959,6 @@ export async function mountModelScene(container,documentModel,options={}){
         return {min:value.box.min.toArray(),max:value.box.max.toArray(),size:value.size.toArray(),center:value.center.toArray()};
       }
     },
-    info:documentModel.format+" · "+documentModel.components.length+" component(s) · "+documentModel.unit
+    info:documentModel.format+" · "+documentModel.components.length+(documentModel.components.length===1?" del · ":" deler · ")+documentModel.unit
   };
 }

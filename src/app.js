@@ -774,22 +774,20 @@ async function pythonToolPage(){
   document.documentElement.dataset.lens="study";
   pythonToolCleanup?.();pythonToolCleanup=null;
   app.innerHTML=top("courses")+`<main class="tool-page python-tool-page">
-    <div class="crumbs">Tools / Python</div>
-    <header class="tool-header"><div><span class="project-kicker">Developer tools</span>
-      <h1>Python workbench</h1>
-      <p>Run a local scratch script in Pyodide. Code is not uploaded to FolkNettside. Use only code you trust.</p>
-    </div></header>
-    <section id="python-tool-host" aria-label="Python source and output"></section>
+    <p class="crumbs"><a href="#/tools">Verktøy</a></p>
+    <header class="tool-intro"><div><h1>Python</h1>
+      <p>Skriv og kjør Python i nettleseren. Ingenting lastes opp.</p></div></header>
+    <section id="python-tool-host" aria-label="Python-kode og utdata"><p class="muted">Laster …</p></section>
   </main>`;
   bindNav();
   try{
     const result=await renderPythonWorkbench(app.querySelector("#python-tool-host"),{
-      kind:"FILE",name:"scratch.py",label:"Scratch Python",sourceText:"print('Hello from Python')",
+      kind:"FILE",name:"scratch.py",label:"scratch.py",sourceText:"print('Hei fra Python')",
       initialEdit:true
     });
     pythonToolCleanup=result?.cleanup||null;
   }catch(error){
-    app.querySelector("#python-tool-host").textContent="Python viewer: "+String(error?.message||error);
+    app.querySelector("#python-tool-host").textContent="Kunne ikke starte Python-verktøyet: "+String(error?.message||error);
   }
 }
 function fluidToolPage(){
@@ -817,7 +815,7 @@ async function modelInspectorPage(){
     modelInspectorCleanup=handle?.cleanup||null;
   }catch(error){
     const target=app.querySelector("#model-inspector-status");
-    if(target)target.textContent="Inspector error: "+String(error?.message||error);
+    if(target)target.textContent="Kunne ikke starte modellinspektøren: "+String(error?.message||error);
   }
 }
 
