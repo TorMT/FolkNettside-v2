@@ -1,3 +1,4 @@
+import {plainError} from "../../platform/plain-error.js";
 import {getGoogleSessionSnapshot,subscribeGoogleSession} from "../../platform/google-session.js";
 import {
   readAccountVault,writeAccountVault,encryptAccountVault,decryptAccountVault,
@@ -56,7 +57,7 @@ export function mountBrewingIngredients(root){
      const raw=localStorage.getItem(key);
      return raw?importInventory(JSON.parse(raw)):newInventory();
    }catch(error){
-     notify("Det lagrede lageret kan ikke leses: "+error.message+". Det er ikke overskrevet.");
+     notify("Det lagrede lageret kan ikke leses. "+plainError(error)+" Det er ikke overskrevet.");
      return null;
    }
  };
@@ -88,7 +89,7 @@ export function mountBrewingIngredients(root){
  }
  function apply(next){
    try{saveLocal(next);notify("Lagret på denne enheten.");schedule()}
-   catch(error){notify("Kunne ikke lagre: "+error.message)}
+   catch(error){notify("Kunne ikke lagre. "+plainError(error))}
  }
  async function syncCloud(){
    if(busy){pending=true;return}
@@ -108,7 +109,7 @@ export function mountBrewingIngredients(root){
      }
      notify("Lageret er synkronisert med Drive.");
    }catch(error){
-     notify("Synkroniseringen feilet: "+error.message+". Dataene på enheten er beholdt, og ingenting ble overskrevet.");
+     notify("Synkroniseringen feilet. "+plainError(error)+" Dataene på enheten er beholdt, og ingenting ble overskrevet.");
      if(/Cannot unlock|Unsupported or mismatched/.test(error.message)){passphrase=null;passInput.value=""}
    }finally{
      busy=false;
@@ -123,13 +124,13 @@ export function mountBrewingIngredients(root){
  root.querySelector("#brew-ingredient-form").addEventListener("submit",e=>{
    e.preventDefault();if(!backup)return;
    try{apply(upsertInventory(backup,Object.fromEntries(new FormData(e.currentTarget))));e.currentTarget.reset()}
-   catch(error){notify(error.message)}
+   catch(error){notify(plainError(error))}
  });
  root.querySelector("#brew-inventory-list").addEventListener("click",e=>{
    const button=e.target.closest("[data-ingredient-remove]");
    if(!button||!backup||!confirm("Fjerne denne råvaren?"))return;
    try{apply(deleteInventory(backup,button.dataset.ingredientRemove))}
-   catch(error){notify(error.message)}
+   catch(error){notify(plainError(error))}
  });
  root.querySelector("#brew-inventory-export").addEventListener("click",()=>{
    if(!backup)return;download(backup,"brewing-ingredients.json");notify("Ukryptert JSON lastet ned. Oppbevar den trygt.");
@@ -140,7 +141,7 @@ export function mountBrewingIngredients(root){
    try{
      download(await encryptAccountVault(PURPOSE,backup,password),"brewing-ingredients.enc.json");
      notify("Kryptert kopi lastet ned. Ta vare på passfrasen et annet sted.");
-   }catch(error){notify("Kryptering feilet: "+error.message)}
+   }catch(error){notify("Kryptering feilet. "+plainError(error))}
  });
  const importInput=root.querySelector("#brew-inventory-import");
  importInput.addEventListener("change",async()=>{
@@ -154,7 +155,7 @@ export function mountBrewingIngredients(root){
      const imported=importInventory(decrypted);
      if(!confirm("Slå filen sammen med lageret ditt? Nyeste oppføring gjelder."))return;
      apply(mergeInventory(backup,imported));notify("Lageret er slått sammen. Ingenting fjernes med mindre det er slettet senere.");
-   }catch(error){notify("Import feilet: "+error.message)}
+   }catch(error){notify("Import feilet. "+plainError(error))}
    finally{importInput.value=""}
  });
  root.querySelector("#brew-inventory-folder-save").addEventListener("click",()=>{
@@ -164,7 +165,7 @@ export function mountBrewingIngredients(root){
      if(folder)localStorage.setItem(folderKey(sub),folder);
      else localStorage.removeItem(folderKey(sub));
      notify("Drive-mappen er lagret for denne kontoen på denne enheten.");
-   }catch(error){notify(error.message)}
+   }catch(error){notify(plainError(error))}
  });
  root.querySelector("#brew-inventory-cloud").addEventListener("click",()=>{
    if(!sub||busy||!backup)return;

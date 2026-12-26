@@ -1,3 +1,4 @@
+import {plainError} from "./platform/plain-error.js";
 import {initSettings,getSettings,setSetting} from "./settings.js";
 import {clearLocalStudyProgress,settingsPageHTML} from "./settings/settings-page.js";
 import {createStudyProgressBackup,importStudyProgressBackup} from "./settings/study-progress-backup.js";
@@ -554,7 +555,7 @@ async function diveMapPage(){
   }catch(error){
     if(mountId!==diveMapMountId)return;
     const note=app.querySelector("#dive-map-note");
-    if(note)note.textContent=`Dykkekartet kunne ikke lastes / The dive map could not load: ${String(error?.message||error)}`;
+    if(note)note.textContent=`Dykkekartet kunne ikke lastes / The dive map could not load. ${plainError(error)}`;
     const list=app.querySelector("#dive-list");
     if(list)list.innerHTML='<div class="dive-empty"><strong>Fikk ikke lastet dykkestedene</strong><span>Sjekk nettforbindelsen og last siden på nytt. / Check your connection and reload.</span></div>';
   }
@@ -853,7 +854,7 @@ async function pythonToolPage(){
     });
     pythonToolCleanup=result?.cleanup||null;
   }catch(error){
-    app.querySelector("#python-tool-host").textContent="Python viewer: "+String(error?.message||error);
+    app.querySelector("#python-tool-host").textContent="Python-visningen virker ikke. "+plainError(error);
   }
 }
 function fluidToolPage(){
@@ -881,7 +882,7 @@ async function modelInspectorPage(){
     modelInspectorCleanup=handle?.cleanup||null;
   }catch(error){
     const target=app.querySelector("#model-inspector-status");
-    if(target)target.textContent="Inspector error: "+String(error?.message||error);
+    if(target)target.textContent="Kunne ikke åpne modellen. "+plainError(error);
   }
 }
 
@@ -1677,7 +1678,7 @@ async function engineeringPage(){
           engineeringCleanup=()=>frameView?.cleanup?.();
         }catch(error){
           if(renderId!==engineeringRenderId)return;
-          frameStage.textContent="3D-visningen virker ikke: "+String(error.message||error)+". Use the 2D diagram.";
+          frameStage.textContent="3D-visningen virker ikke. "+plainError(error)+" Bruk 2D-tegningen.";
           onView(false);
         }
       }
@@ -2729,7 +2730,7 @@ async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSce
     }
     if(route()!==path)return;
   }
-  if(["/about","/cv","/contact"].includes(path)){document.documentElement.dataset.lens="portfolio";const page=path.slice(1);app.innerHTML=top(page)+'<main class="section"><p>Laster …</p></main>';bindNav();loadCV().then(cv=>{if(route()!==path)return;app.innerHTML=top(page)+portfolioInfoPageHTML(page,proff?proffCV(cv):cv);bindNav();app.querySelector("[data-cv-print]")?.addEventListener("click",()=>window.print());}).catch(error=>{if(route()!==path)return;app.innerHTML=top(page)+`<main class="section"><h1>Kunne ikke vise siden</h1><p>Prøv å laste siden på nytt. ${String(error.message||error).replace(/[&<>"]/g,"")}</p></main>`;bindNav();});return;}if(path.startsWith("/projects/"))return projectPage(decodeURIComponent(path.split("/")[2]||""));if(viewer)return viewerPage(viewer);const course=parseCourseRoute(path);if(course)return coursePage(course.semester,course.code,course.sectionIndex);const sem=path.match(/^\/(?:courses|study)\/(\d+)$/i);if(sem)return coursesPage(Number(sem[1]));if(path==="/admin/courses")return courseAdminPage();if(path==="/courses"||path==="/study")return coursesPage();if(path==="/spill")return gamesPage();if(path==="/dykking")return dykkingPage();if(path==="/dykking/utstyr"||path==="/dykking/teknikk"||path==="/dykking/ovelser"||path==="/dykking/planlegg"||path==="/dykking/eksamen"||path==="/dykking/gass")return divePartPage(path);if(path==="/diverse")return diversePage();if(path==="/diverse/bilder")return photoFeedPage();if(path==="/diverse/diving"||path==="/diverse/dive-map")return diveMapPage();if(path==="/diverse/sandalen")return sandalenPage();if(path==="/diverse/matpris")return matprisPage();if(path==="/diverse/brewing")return brewingPage();if(path==="/diverse/medisin")return medisinPage();if(path==="/diverse/laos")return studyCatalogPage("laos");if(path==="/diverse/andrekok")return studyCatalogPage("kok");if(path==="/engineering/gerber"||path==="/engineering/gerber/dykkecomputer"){
+  if(["/about","/cv","/contact"].includes(path)){document.documentElement.dataset.lens="portfolio";const page=path.slice(1);app.innerHTML=top(page)+'<main class="section"><p>Laster …</p></main>';bindNav();loadCV().then(cv=>{if(route()!==path)return;app.innerHTML=top(page)+portfolioInfoPageHTML(page,proff?proffCV(cv):cv);bindNav();app.querySelector("[data-cv-print]")?.addEventListener("click",()=>window.print());}).catch(error=>{if(route()!==path)return;app.innerHTML=top(page)+`<main class="section"><h1>Kunne ikke vise siden</h1><p>Prøv å laste siden på nytt. ${plainError(error).replace(/[&<>"]/g,"")}</p></main>`;bindNav();});return;}if(path.startsWith("/projects/"))return projectPage(decodeURIComponent(path.split("/")[2]||""));if(viewer)return viewerPage(viewer);const course=parseCourseRoute(path);if(course)return coursePage(course.semester,course.code,course.sectionIndex);const sem=path.match(/^\/(?:courses|study)\/(\d+)$/i);if(sem)return coursesPage(Number(sem[1]));if(path==="/admin/courses")return courseAdminPage();if(path==="/courses"||path==="/study")return coursesPage();if(path==="/spill")return gamesPage();if(path==="/dykking")return dykkingPage();if(path==="/dykking/utstyr"||path==="/dykking/teknikk"||path==="/dykking/ovelser"||path==="/dykking/planlegg"||path==="/dykking/eksamen"||path==="/dykking/gass")return divePartPage(path);if(path==="/diverse")return diversePage();if(path==="/diverse/bilder")return photoFeedPage();if(path==="/diverse/diving"||path==="/diverse/dive-map")return diveMapPage();if(path==="/diverse/sandalen")return sandalenPage();if(path==="/diverse/matpris")return matprisPage();if(path==="/diverse/brewing")return brewingPage();if(path==="/diverse/medisin")return medisinPage();if(path==="/diverse/laos")return studyCatalogPage("laos");if(path==="/diverse/andrekok")return studyCatalogPage("kok");if(path==="/engineering/gerber"||path==="/engineering/gerber/dykkecomputer"){
   document.documentElement.dataset.lens="workspace";
   gerberCleanup?.();
   app.innerHTML=top("engineering")+gerberPageHTML();

@@ -1,3 +1,4 @@
+import {plainError} from "../platform/plain-error.js";
 import {mountBrewingIngredients} from "./brewing/inventory.js";
 import {brewingEndpoint,loadBrewingServiceConfig} from "./brewing/backend-config.js";
 import {folkBrewingFetch,LEGACY_READ_BASE,NTNU_READ_BASE} from "./brewing/legacy-read-client.js";
@@ -213,6 +214,7 @@ export async function mountBrewing(root,{account={},onBack=()=>{}}={}){
   };
   globalThis.FolkBrewingEndpoint=endpoint;
   globalThis.FolkBrewingFetch=backendFetch;
+  globalThis.FolkPlainError=plainError;
   globalThis.FolkBrewingPrivateProxy=legacyRead;
   if(legacyRead||ntnuRead){
     for(const id of ["downloadLogBtn","saveStorageConfigBtn","saveLogDriveBtn",
@@ -270,7 +272,7 @@ export async function mountBrewing(root,{account={},onBack=()=>{}}={}){
     if(globalThis.FolkBrewingEndpoint===endpoint)delete globalThis.FolkBrewingEndpoint;
     if(globalThis.FolkBrewingFetch===backendFetch)delete globalThis.FolkBrewingFetch;
     if(legacyRead)delete globalThis.FolkBrewingPrivateProxy;
-    for(const key of ["BrewingApp","BrewingHydrometerFilter","HydrometerIntelligence","BrewingHydrometerRender","BrewingGoogleDrive","BrewingLogTools","BrewingLogViewer","BrewingRecipeEngine","BrewingSandalenTools"]){
+    for(const key of ["FolkPlainError","BrewingApp","BrewingHydrometerFilter","HydrometerIntelligence","BrewingHydrometerRender","BrewingGoogleDrive","BrewingLogTools","BrewingLogViewer","BrewingRecipeEngine","BrewingSandalenTools"]){
       try{delete window[key]}catch{}
     }
   };

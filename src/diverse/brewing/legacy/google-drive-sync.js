@@ -1,6 +1,10 @@
 (function (global) {
   'use strict';
 
+  function plain(error) {
+    return global.FolkPlainError ? global.FolkPlainError(error) : 'Noe gikk galt.';
+  }
+
   const GOOGLE_GIS_SRC = 'https://accounts.google.com/gsi/client';
   const DRIVE_FILE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
   const DRIVE_API_BASE = 'https://www.googleapis.com/drive/v3';
@@ -465,7 +469,7 @@
         setStatus('Google Drive: konto koblet', true);
         return true;
       } catch (error) {
-        setStatus('Google Drive: tilkobling feilet (' + error.message + ')', false);
+        setStatus('Google Drive: tilkobling feilet (' + plain(error) + ')', false);
         throw error;
       } finally {
         setBusy(false);
@@ -532,7 +536,7 @@
           files: fileRecords
         };
       } catch (error) {
-        setStatus('Google Drive: synk feilet (' + error.message + ')', moduleState.connected);
+        setStatus('Google Drive: synk feilet (' + plain(error) + ')', moduleState.connected);
         throw error;
       } finally {
         setBusy(false);

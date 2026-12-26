@@ -1,6 +1,10 @@
 (function (global) {
   'use strict';
 
+  function plain(error) {
+    return global.FolkPlainError ? global.FolkPlainError(error) : 'Noe gikk galt.';
+  }
+
   const renderApi = global.BrewingHydrometerRender;
 
   function escapeHtml(value) {
@@ -1200,7 +1204,7 @@
         if (els.recipeSearchMeta) {
           els.recipeSearchMeta.textContent = 'Oppskriftsvisningen kunne ikke lastes akkurat nå.';
         }
-        els.recipeList.innerHTML = '<div class="empty-state">Klarte ikke lese oppskrifter: ' + escapeHtml(error.message) + '</div>';
+        els.recipeList.innerHTML = '<div class="empty-state">Klarte ikke lese oppskrifter: ' + escapeHtml(plain(error)) + '</div>';
       }
     }
 
@@ -1241,7 +1245,7 @@
           ? ('Eksterne treff for ' + query + ' vises under som innebygde kort.')
           : 'Ingen eksterne treff ennå.';
       } catch (error) {
-        els.referenceMeta.textContent = 'Klarte ikke laste eksterne treff: ' + error.message;
+        els.referenceMeta.textContent = 'Klarte ikke laste eksterne treff. ' + plain(error);
         els.referenceList.innerHTML = '<div class="empty-state">Ingen eksterne treff ennå.</div>';
       }
     }

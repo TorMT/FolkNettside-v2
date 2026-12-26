@@ -1,6 +1,10 @@
 (function (global) {
   'use strict';
 
+  function plain(error) {
+    return global.FolkPlainError ? global.FolkPlainError(error) : 'Noe gikk galt.';
+  }
+
   // This script binds to the Brewing page's elements as soon as it runs. If the visitor
   // left the page while it was downloading, there is nothing to bind to: do nothing.
   if (!document.getElementById('refreshBtn')) return;
@@ -350,7 +354,7 @@
         cacheAgeMs: 0
       });
     } catch (error) {
-      els.deviceList.innerHTML = '<div class="empty-state">Klarte ikke hente hydrometerdata: ' + renderApi.escapeHtml(error.message) + '</div>';
+      els.deviceList.innerHTML = '<div class="empty-state">Klarte ikke hente hydrometerdata: ' + renderApi.escapeHtml(plain(error)) + '</div>';
       els.deviceTitle.textContent = 'Kunne ikke hente hydrometerdata';
       els.deviceSubtitle.textContent = 'Prøv igjen om litt.';
       els.metricsGrid.innerHTML = '';
