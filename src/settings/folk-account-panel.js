@@ -1,5 +1,5 @@
-import {folkRequestPasswordReset,folkUpdatePassword,getFolkAccountSnapshot} from "../platform/folkside-auth.js?v=aca31e87803ef277839b47837ab4424c08278944";
-import {checkCourseAdmin} from "../platform/folk-course-admin.js?v=aca31e87803ef277839b47837ab4424c08278944";
+import {folkRequestPasswordReset,folkUpdatePassword,getFolkAccountSnapshot} from "../platform/folkside-auth.js?v=8668fe6b5b1ca62165e2bdead556f5e6cb34cf97";
+import {checkCourseAdmin} from "../platform/folk-course-admin.js?v=8668fe6b5b1ca62165e2bdead556f5e6cb34cf97";
 
 /** Password reset, password change and rights for the FolkNet account in Settings. */
 export function bindFolkAccountPanel(root,{rerender=()=>{},
