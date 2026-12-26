@@ -14,7 +14,8 @@ test("the router ends in an explicit Not found page, not a silent start page",()
   assert.doesNotMatch(app,/return engineeringPage\(\)\}return portfolioPage\(\)\}/);
 });
 
-test("the optional Google config placeholder exists and leaves sign-in unconfigured",()=>{
+test("the Google config holds only a public browser client ID",()=>{
   const config=JSON.parse(readFileSync(new URL("../data/google-auth.json",import.meta.url),"utf8"));
-  assert.equal(config.googleDriveAuth.clientId,"");
+  assert.match(config.googleDriveAuth.clientId,/^\d+-[a-z0-9]+\.apps\.googleusercontent\.com$/);
+  assert.deepEqual(Object.keys(config.googleDriveAuth),["clientId"]);
 });

@@ -1,5 +1,38 @@
 # FolkNettside V2 — login acceptance and remaining setup (2026-11-01)
 
+## Update 2026-12-26: what works and what the owner must do
+
+**Fixed in code.** `auth.fetchImpl(...)` and `env.fetchImpl(...)` called the browser's
+`fetch` as an object method, which browsers reject ("Illegal invocation"). FolkNet sign-in
+and the public course labels could therefore never work outside the unit tests. Also added:
+invitation, reset and confirmation links; choosing and changing a password; opt-in
+"Keep me signed in on this device"; sessions that survive a network failure; the admin page
+after a reload; an account chip that follows the session; and an immediate message when the
+Google window is closed or blocked.
+
+**Tested.** Unit tests, and Chrome at 320/390/1280 px against a simulated Supabase server.
+**Not tested** with a real account or real Google consent.
+
+**Read from the live services 2026-12-26:** the Supabase project answers, email sign-in is on,
+public sign-up is **still on** (`disable_signup: false`) and Google as a Supabase provider is
+off. `folk_course_labels` is empty. The public Google client ID from V1 is now in
+`data/google-auth.json`, but Google rejects `https://tormt.github.io` for it
+(`redirect_uri_mismatch`).
+
+**Owner steps, in order:**
+
+1. Supabase → Authentication → URL Configuration: Site URL
+   `https://tormt.github.io/FolkNettside-v2/`. The links in account emails go there.
+2. Supabase → Authentication → sign-in settings: turn off new user sign-ups.
+3. Supabase → Authentication → Users: invite the owner's email. Open the link in the email and
+   choose a password on the site.
+4. Settings → Account & connections shows the user ID. In the SQL Editor run
+   `insert into public.folk_site_admins(user_id) values ('<user ID>');`
+5. Google Cloud → the V1 OAuth client (`363078473530-…`) → Authorized JavaScript origins: add
+   `https://tormt.github.io`. If the consent screen is in testing, add the users as test users.
+
+The findings below are from 2026-11-01.
+
 This is a **code/architecture and read-only backend check**, not a declaration
 that real-account login is operational. V1/NTNU production has not been changed.
 
@@ -32,7 +65,8 @@ notices for **private**, non-client-exposed `folk_oauth_connections` and
 
 ## Remaining architecture limitations
 
-- Browser Supabase session is intentionally scoped to `sessionStorage` for a tab;
+- Browser Supabase session is scoped to `sessionStorage` for a tab, unless the user ticks
+  "Keep me signed in on this device" (`localStorage`);
   Google access tokens are memory-only. Do not equate independent tabs with
   a verified single cross-device identity.
 - Neither PR provisions user accounts, modifies auth-provider settings,
