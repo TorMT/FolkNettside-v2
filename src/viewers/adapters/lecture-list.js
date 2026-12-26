@@ -1,6 +1,6 @@
-import {fetchText} from "../utils.js?v=6f6839f57758a9629067a904905d2bdb865f7436";
-import {groupedLectures,normalizeLectureList,parseLectureText} from "../../video/lecture-list.js?v=6f6839f57758a9629067a904905d2bdb865f7436";
-import {localVideoProgress} from "../../video/progress-store.js?v=6f6839f57758a9629067a904905d2bdb865f7436";
+import {fetchText} from "../utils.js?v=7bda34799bc3bbf533a3fe3cf02f6203369b2e36";
+import {groupedLectures,normalizeLectureList,parseLectureText} from "../../video/lecture-list.js?v=7bda34799bc3bbf533a3fe3cf02f6203369b2e36";
+import {localVideoProgress} from "../../video/progress-store.js?v=7bda34799bc3bbf533a3fe3cf02f6203369b2e36";
 
 /** Interactive, metadata-only V1 lecture playlist. Never executes file content. */
 export async function render(container,resource){

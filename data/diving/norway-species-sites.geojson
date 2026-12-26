@@ -1713,16 +1713,17 @@
     "Adkomst": null,
     "Bunn_terreng": null,
     "Strøm_fare_forbehold": null,
-    "Observert_dyreliv": null,
+    "Observert_dyreliv": "hummer; krabbe; torsk; kamskjell; sekkdyr; kråkeboller",
     "Mulig_rapportert_dyreliv": null,
     "Vrak_historie": null,
     "Vern_kulturminne": null,
     "Datakvalitet": "C – utledet av dykkeres registreringer; adkomst og posisjon må bekreftes",
-    "Kilde_IDer": "GBIF;Diveboard",
-    "Notater": "Logget av dykkere på Diveboard: 8 arter, 2013. Dypeste registrering: 12,6 m.",
+    "Kilde_IDer": "GBIF;Diveboard;Sjøtrollet",
+    "Notater": "Logget av dykkere på Diveboard: 8 arter, 2013. Dypeste registrering: 12,6 m. Sjøtrollet Dykkerklubb dykker ved Håøytangen her, 2026.",
     "Lisens": "CC BY-NC 4.0",
     "source_urls": [
-     "https://www.gbif.org/occurrence/857010593"
+     "https://www.gbif.org/occurrence/857010593",
+     "https://sjotrollet.no/wordpress/category/turrapporter/page/2/"
     ],
     "verified_date": "2026-12-25",
     "Fylke": "Akershus",

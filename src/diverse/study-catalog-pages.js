@@ -1,8 +1,8 @@
-import {courseExerciseResources,distinctValues,filterKokSites,filterLAOSAssignments,safeCatalogUrl,validateDiverseCatalog} from "./study-catalog-core.js?v=6f6839f57758a9629067a904905d2bdb865f7436";
-import {studyLinkAuditSummary,studyLinkObservation,validateStudyLinkAudit} from "./catalog-link-audit.js?v=6f6839f57758a9629067a904905d2bdb865f7436";
+import {courseExerciseResources,distinctValues,filterKokSites,filterLAOSAssignments,mergeKokSources,safeCatalogUrl,studyLabel,validateDiverseCatalog} from "./study-catalog-core.js?v=7bda34799bc3bbf533a3fe3cf02f6203369b2e36";
+import {studyLinkAuditSummary,studyLinkObservation,validateStudyLinkAudit} from "./catalog-link-audit.js?v=7bda34799bc3bbf533a3fe3cf02f6203369b2e36";
 const URLS={
   laos:{data:"./data/diverse/laos-assignments.json",legacy:"https://tormt.folk.ntnu.no/diverse/LAOS/"},
-  kok:{data:"./data/diverse/kok-sites.json",audit:"./data/diverse/kok-link-audit-2026-10-26.json",legacy:"https://tormt.folk.ntnu.no/diverse/AndreKokSider/"}
+  kok:{data:"./data/diverse/kok-sites.json",perrur:"./data/diverse/kok-perrur.json",register:"./data/diverse/kok-ntnu.json",audit:"./data/diverse/kok-link-audit-2026-10-26.json",legacy:"https://tormt.folk.ntnu.no/diverse/AndreKokSider/"}
 };
 const escapeHTML=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const esc=escapeHTML;
@@ -11,12 +11,14 @@ export function studyCatalogPageHTML(kind){
   const kok=kind==="kok";
   if(!URLS[kind])throw new Error("Unknown catalog module");
   const title=kok?"AndreKokSider":"LAOS";
-  const subtitle=kok?"Historisk oversikt over studentenes koksider, med filtrering etter studie, spesialisering og årskull. Eksterne lenker kan ha flyttet seg eller kreve tilgang.":"Øvinger og obligatoriske ressurser samlet i den vanlige v2-studieflaten.";
+  const subtitle=kok?"Folk-sider ved NTNU med øvinger, notater og eksamener, rangert etter mengde fagstoff fra 0 til 10. Kjemisidene hentes fra perrur sin liste hver måned.":"Øvinger og obligatoriske ressurser samlet i den vanlige v2-studieflaten.";
   const filterFields=kok?`
     <label>Studie<select id="catalog-study"><option value="all">Alle studier</option></select></label>
     <label>Spesialisering<select id="catalog-specialization"><option value="all">Alle spesialiseringer</option></select></label>
     <label>Årskull<select id="catalog-cohort"><option value="all">Alle årskull</option></select></label>
-    <label>Sorter<select id="catalog-sort"><option value="name">Alfabetisk</option><option value="cohort">Årskull</option><option value="rating">Rating</option></select></label>`:
+    <label>Type<select id="catalog-type"><option value="all">Alle typer</option><option value="student">Studentsider</option><option value="fagressurs">Fagressurser fra ansatte</option></select></label>
+    <label>Nedlagte<select id="catalog-status-filter"><option value="all">Vis</option><option value="active">Skjul</option></select></label>
+    <label>Sorter<select id="catalog-sort"><option value="rating">Mengde fagstoff</option><option value="name">Alfabetisk</option><option value="cohort">Årskull</option></select></label>`:
     `<label>Emne<select id="catalog-course"><option value="all">Alle emner</option></select></label>`;
   return `<main class="diverse-page study-catalog-page" data-study-catalog="${kind}">
     <header class="diverse-hero">
@@ -32,6 +34,7 @@ export function studyCatalogPageHTML(kind){
         <label class="catalog-search">Søk<input id="catalog-search" type="search" placeholder="${kok?"Søk etter side eller studie …":"Søk etter øving eller emne …"}" autocomplete="off"></label>
         ${filterFields}
       </div>
+      ${kok?`<div class="study-catalog-info">Registeret er ikke komplett, for NTNU har ingen offentlig oversikt over folk-sider. Mangler en side, eller vil du ha din egen fjernet? <a href="#/contact">Si fra</a>.</div>`:""}
       <details class="study-catalog-import-tools"><summary>Katalogverktøy (JSON)</summary>
       <div class="study-catalog-toolbar study-catalog-import">
         <div><strong>Importer lokalt utdrag</strong><small>Vis en alternativ JSON-katalog i denne nettleseren. Dette endrer ikke den publiserte listen.</small></div>
@@ -48,11 +51,11 @@ export function studyCatalogPageHTML(kind){
     </section>
   </main>`;
 }
-function options(select,values,label){
+function options(select,values,label,text=value=>value){
   if(!select)return;
   const previous=select.value;
   select.replaceChildren(new Option(label,"all"));
-  values.forEach(value=>select.add(new Option(value,value)));
+  values.forEach(value=>select.add(new Option(text(value),value)));
   if([...select.options].some(option=>option.value===previous))select.value=previous;
 }
 function renderCards(entries,{kind,onNavigate,linkAudit=null}){
@@ -61,8 +64,10 @@ function renderCards(entries,{kind,onNavigate,linkAudit=null}){
     const href=external?safeCatalogUrl(item.url,{allowRelative:kind==="laos"}):"";
     if(external&&!href)return "";
     const note=kind==="kok"?studyLinkObservation(linkAudit,item.url):null;
-    const metadata=kind==="kok"?[item.study,item.specialization,item.cohort?("Klasse "+item.cohort):"",
-      item.rating===null?"":("Rating "+item.rating+"/"+(item.ratingScale||5))]:[item.courseCode,item.semester?("Semester "+item.semester):"",item.category];
+    const metadata=kind==="kok"?[
+      item.rating===null?"":("★ "+item.rating+"/"+(item.ratingScale||5)),item.status==="closed"?"Nedlagt":"",
+      item.type==="fagressurs"?"Fagressurs":"",studyLabel(item.study),
+      ["Ingen","Irrelevant"].includes(item.specialization)?"":item.specialization,item.cohort?("Klasse "+item.cohort):""]:[item.courseCode,item.semester?("Semester "+item.semester):"",item.category];
     const link=external?`<a class="btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Åpne side ↗</a>`:
       (onNavigate&&item.route?`<button type="button" class="btn" data-catalog-route="${esc(item.route)}">Åpne i Viewer</button>`:"");
     return `<article class="study-catalog-card"><div class="study-catalog-card-main">
@@ -84,6 +89,8 @@ export async function mountStudyCatalog(root,{kind,semesters=[],onBack=()=>{},on
     study:root.querySelector("#catalog-study")?.value??"all",
     specialization:root.querySelector("#catalog-specialization")?.value??"all",
     cohort:root.querySelector("#catalog-cohort")?.value??"all",
+    type:root.querySelector("#catalog-type")?.value??"all",
+    status:root.querySelector("#catalog-status-filter")?.value??"all",
     sort:root.querySelector("#catalog-sort")?.value??"name",
     course:root.querySelector("#catalog-course")?.value??"all"
   });
@@ -100,13 +107,16 @@ export async function mountStudyCatalog(root,{kind,semesters=[],onBack=()=>{},on
     }
     provenance.textContent=(!current.items.length?
       "Ingen katalogoppføringer tilgjengelig. Sjekk kildefilen og prøv på nytt.":
+      kok&&current.verified&&!localPreview?"Satt sammen av den opprinnelige listen"+
+        (current.perrurChanged?", perrur sin liste (sist endret "+current.perrurChanged+")":"")+
+        (current.registerChecked?" og eget register (kartlagt "+current.registerChecked+")":"")+".":
       current.verified&&!localPreview?"Katalog fra verifisert kilde: "+(current.source||"publisert uttrekk"):
         "Dette er et ikke-verifisert lokalt eller foreløpig uttrekk. Kontroller lenkene før du bruker dem.")+
       (kok&&!localPreview&&linkAudit?" "+studyLinkAuditSummary(linkAudit):"");
     list.innerHTML=items.length?renderCards(items,{kind,onNavigate,linkAudit:kok&&!localPreview?linkAudit:null}):`<div class="study-catalog-empty"><strong>${current.items.length?"Ingen treff.":"Katalogen er tom eller ikke tilgjengelig."}</strong>
       <p>${current.items.length?"Endre søk eller filtre.":"Sjekk datakilden eller prøv igjen senere."}</p></div>`;
     if(kok){
-      options(root.querySelector("#catalog-study"),distinctValues(current.items,"study"),"Alle studier");
+      options(root.querySelector("#catalog-study"),distinctValues(current.items,"study"),"Alle studier",studyLabel);
       options(root.querySelector("#catalog-specialization"),distinctValues(current.items.filter(item=>filters.study==="all"||item.study===filters.study),"specialization"),"Alle spesialiseringer");
       options(root.querySelector("#catalog-cohort"),distinctValues(current.items,"cohort"),"Alle årskull");
     }else options(root.querySelector("#catalog-course"),distinctValues(current.items,"courseCode"),"Alle emner");
@@ -120,6 +130,12 @@ export async function mountStudyCatalog(root,{kind,semesters=[],onBack=()=>{},on
     courseList.innerHTML=entries.length?
       renderCards(entries,{kind:"laos",onNavigate}):
       '<div class="study-catalog-empty"><strong>Ingen tilsvarende ressurser funnet i Courses.</strong><p>Det betyr ikke at det gamle LAOS-arkivet er tomt.</p></div>';
+  }
+  async function optionalJSON(url){
+    try{
+      const response=await fetch(url,{cache:"no-store",signal:ac.signal});
+      return response.ok?await response.json():null;
+    }catch{return null}
   }
   function refresh(){render();renderExercises();}
   root.querySelector("[data-study-catalog-back]")?.addEventListener("click",onBack,{signal:ac.signal});
@@ -143,22 +159,28 @@ export async function mountStudyCatalog(root,{kind,semesters=[],onBack=()=>{},on
     fileInput.value="";
   },{signal:ac.signal});
   input.addEventListener("input",refresh,{signal:ac.signal});
-  ["study","specialization","cohort","sort","course"].forEach(key=>{
+  ["study","specialization","cohort","type","status-filter","sort","course"].forEach(key=>{
     root.querySelector("#catalog-"+key)?.addEventListener("change",refresh,{signal:ac.signal});
   });
   try{
     const response=await fetch(URLS[kind].data,{cache:"no-store",signal:ac.signal});
     if(!response.ok)throw new Error("HTTP "+response.status);
     published=validateDiverseCatalog(await response.json(),kind);
+    const original=published;
+    if(kind==="kok"){
+      const [perrur,register]=await Promise.all([URLS.kok.perrur,URLS.kok.register].map(optionalJSON));
+      try{published=mergeKokSources(published,perrur,register);}
+      catch{published=original;status.dataset.partial="true";}
+    }
     if(!disposed){
-      current=published;localPreview=false;status.textContent="V2-katalogen er lest.";refresh();
+      current=published;localPreview=false;status.textContent=status.dataset.partial?"Tilleggslistene kunne ikke leses. Viser den opprinnelige listen.":"";refresh();
     }
     if(kind==="kok"&&!disposed){
       try{
         const auditResponse=await fetch(URLS[kind].audit,{cache:"no-store",signal:ac.signal});
         if(auditResponse.ok){
           const auditData=await auditResponse.json();
-          linkAudit=validateStudyLinkAudit(auditData,published.items);
+          linkAudit=validateStudyLinkAudit(auditData,original.items);
           if(!disposed)refresh();
         }
       }catch{

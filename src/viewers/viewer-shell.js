@@ -1,10 +1,10 @@
-import {loadAdapter,viewerKind} from "./registry.js?v=6f6839f57758a9629067a904905d2bdb865f7436";
-import {escapeHTML,safeViewerOriginalURL} from "./utils.js?v=6f6839f57758a9629067a904905d2bdb865f7436";
-import {viewerHelpHTML,bindViewerHelp} from "./viewer-help.js?v=6f6839f57758a9629067a904905d2bdb865f7436";
-import {viewerBreadcrumbHTML} from "./viewer-breadcrumb.js?v=6f6839f57758a9629067a904905d2bdb865f7436";
-import {remoteReadOnlyFallbackURL} from "./remote-readonly-fallback.js?v=6f6839f57758a9629067a904905d2bdb865f7436";
-import {canRetryNTNUWithLocalFile,createNTNULocalPreview} from "./local-ntnu-preview.js?v=6f6839f57758a9629067a904905d2bdb865f7436";
-import {remoteViewerErrorMessage} from "./remote-error-message.js?v=6f6839f57758a9629067a904905d2bdb865f7436";
+import {loadAdapter,viewerKind} from "./registry.js?v=7bda34799bc3bbf533a3fe3cf02f6203369b2e36";
+import {escapeHTML,safeViewerOriginalURL} from "./utils.js?v=7bda34799bc3bbf533a3fe3cf02f6203369b2e36";
+import {viewerHelpHTML,bindViewerHelp} from "./viewer-help.js?v=7bda34799bc3bbf533a3fe3cf02f6203369b2e36";
+import {viewerBreadcrumbHTML} from "./viewer-breadcrumb.js?v=7bda34799bc3bbf533a3fe3cf02f6203369b2e36";
+import {remoteReadOnlyFallbackURL} from "./remote-readonly-fallback.js?v=7bda34799bc3bbf533a3fe3cf02f6203369b2e36";
+import {canRetryNTNUWithLocalFile,createNTNULocalPreview} from "./local-ntnu-preview.js?v=7bda34799bc3bbf533a3fe3cf02f6203369b2e36";
+import {remoteViewerErrorMessage} from "./remote-error-message.js?v=7bda34799bc3bbf533a3fe3cf02f6203369b2e36";
 
 export async function mountViewer(root,resource,onBack){
   // A previous asynchronous adapter may finish after navigation. Only the

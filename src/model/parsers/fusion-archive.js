@@ -1,10 +1,10 @@
-import {getJSZip} from "../../vendor/jszip.js?v=6f6839f57758a9629067a904905d2bdb865f7436";
-import {parse3MF} from "./three-mf.js?v=6f6839f57758a9629067a904905d2bdb865f7436";
-import {parseSTL} from "./stl.js?v=6f6839f57758a9629067a904905d2bdb865f7436";
-import {parseCADBuffer} from "./cad-runtime.js?v=6f6839f57758a9629067a904905d2bdb865f7436";
-import {createModelDocument} from "../model-document.js?v=6f6839f57758a9629067a904905d2bdb865f7436";
-import {toArrayBuffer} from "../binary-input.js?v=6f6839f57758a9629067a904905d2bdb865f7436";
-import {isArchiveJunk,withoutArchiveJunk} from "./archive-paths.js?v=6f6839f57758a9629067a904905d2bdb865f7436";
+import {getJSZip} from "../../vendor/jszip.js?v=7bda34799bc3bbf533a3fe3cf02f6203369b2e36";
+import {parse3MF} from "./three-mf.js?v=7bda34799bc3bbf533a3fe3cf02f6203369b2e36";
+import {parseSTL} from "./stl.js?v=7bda34799bc3bbf533a3fe3cf02f6203369b2e36";
+import {parseCADBuffer} from "./cad-runtime.js?v=7bda34799bc3bbf533a3fe3cf02f6203369b2e36";
+import {createModelDocument} from "../model-document.js?v=7bda34799bc3bbf533a3fe3cf02f6203369b2e36";
+import {toArrayBuffer} from "../binary-input.js?v=7bda34799bc3bbf533a3fe3cf02f6203369b2e36";
+import {isArchiveJunk,withoutArchiveJunk} from "./archive-paths.js?v=7bda34799bc3bbf533a3fe3cf02f6203369b2e36";
 
 const MAX_ARCHIVE_BYTES=55*1024*1024;
 const MAX_NESTED_BYTES=38*1024*1024;

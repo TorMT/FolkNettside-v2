@@ -32,6 +32,8 @@ export function validateDiverseCatalog(value,kind){
         throw new Error("Ugyldig rating "+index);
       item.description=norm(entry.description).slice(0,1500);
       item.sourceId=entry.sourceId===undefined?null:Number(entry.sourceId);
+      item.type=entry.type==="fagressurs"?"fagressurs":"student";
+      item.status=entry.status==="closed"?"closed":"active";
     }else{
       item.courseCode=norm(entry.courseCode).slice(0,40);
       item.semester=norm(entry.semester).slice(0,30);
@@ -43,14 +45,60 @@ export function validateDiverseCatalog(value,kind){
     source:norm(value.source),kind:expected,
     welcomeImage:expected==="laos"?safeCatalogUrl(value.welcomeImage,{allowRelative:true}):""};
 }
-export function filterKokSites(items,{query="",study="all",specialization="all",cohort="all",sort="name"}={}){
+const STUDY_NAMES={MTKJ:"Kjemi og bioteknologi (MTKJ)",KJEMI:"Kjemi, realfag",MTMART:"Marin teknikk (MTMART)",
+  MTFYMA:"Fysikk og matematikk (MTFYMA)",MTMASKIN:"Maskin- og energiteknologi (MTMASKIN)"};
+export const studyLabel=study=>STUDY_NAMES[study]||study;
+const USERNAME=/^[a-z][a-z0-9_-]{1,19}$/;
+export function folkUsername(url){
+  try{
+    const {hostname,pathname}=new URL(url);
+    const name=hostname==="folk.ntnu.no"?pathname.split("/")[1]:/^([^.]+)\.folk\.ntnu\.no$/.exec(hostname)?.[1];
+    return USERNAME.test(name||"")?name:"";
+  }catch{return ""}
+}
+/**
+ * Join the owner's original list, perrur's synced list and the owner's wider
+ * register. perrur only lists chemistry pages, so his rows are MTKJ unless the
+ * register says otherwise. His rating, class and text win for pages he lists;
+ * everything else in the owner's list is kept.
+ */
+export function mergeKokSources(base,perrur=null,register=null){
+  const byKey=new Map(base.items.map(item=>[folkUsername(item.url)||item.url,item]));
+  const studies=register?.studies||{};
+  if(perrur?.schemaVersion===1&&Array.isArray(perrur.items)){
+    const rows=perrur.items.filter(row=>USERNAME.test(row?.username||""));
+    const synced=validateDiverseCatalog({schemaVersion:1,items:rows.map(row=>({
+      ...row,study:"MTKJ",ratingScale:10,source:"perrur.folk.ntnu.no",
+      url:`https://folk.ntnu.no/${row.username}/`
+    }))},"kok").items;
+    for(const item of synced){
+      const key=folkUsername(item.url),own=byKey.get(key);
+      byKey.set(key,own?{...own,rating:item.rating,ratingScale:10,status:item.status,source:item.source,
+        cohort:item.cohort||own.cohort,specialization:item.specialization||own.specialization,
+        description:item.description||own.description}:item);
+    }
+  }
+  if(register?.schemaVersion===1&&Array.isArray(register.items)){
+    for(const item of validateDiverseCatalog(register,"kok").items){
+      const key=folkUsername(item.url);
+      if(key&&!byKey.has(key))byKey.set(key,item);
+    }
+  }
+  for(const [key,study] of Object.entries(studies))
+    if(byKey.has(key))byKey.set(key,{...byKey.get(key),study:norm(study).slice(0,100)});
+  for(const key of Array.isArray(register?.closed)?register.closed:[])
+    if(byKey.has(key))byKey.set(key,{...byKey.get(key),status:"closed"});
+  return {...base,items:[...byKey.values()],perrurChanged:norm(perrur?.changedOn).slice(0,10),
+    registerChecked:norm(register?.checkedOn).slice(0,10)};
+}
+export function filterKokSites(items,{query="",study="all",specialization="all",cohort="all",type="all",status="all",sort="name"}={}){
   const q=searchValue(query);
-  const filtered=items.filter(x=>(!q||[x.name,x.study,x.specialization,x.cohort].some(s=>searchValue(s).includes(q)))&&
+  const filtered=items.filter(x=>(!q||[x.name,x.study,studyLabel(x.study),x.specialization,x.cohort,x.description].some(s=>searchValue(s).includes(q)))&&
     (study==="all"||x.study===study)&&(specialization==="all"||x.specialization===specialization)&&
-    (cohort==="all"||x.cohort===cohort));
+    (cohort==="all"||x.cohort===cohort)&&(type==="all"||x.type===type)&&(status==="all"||x.status!=="closed"));
   const alphabetical=(a,b)=>a.name.localeCompare(b.name,"nb",{numeric:true});
   if(sort==="cohort")return filtered.sort((a,b)=>b.cohort.localeCompare(a.cohort,"nb",{numeric:true})||alphabetical(a,b));
-  if(sort==="rating")return filtered.sort((a,b)=>(b.rating??-1)-(a.rating??-1)||alphabetical(a,b));
+  if(sort==="rating")return filtered.sort((a,b)=>(a.status==="closed")-(b.status==="closed")||(b.rating??-1)-(a.rating??-1)||alphabetical(a,b));
   return filtered.sort(alphabetical);
 }
 export function filterLAOSAssignments(items,{query="",course="all"}={}){
