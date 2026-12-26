@@ -3,7 +3,8 @@
  * Drive's existing OAuth token. The public publishable key has no privileges
  * on its own: all personal data remains protected by database/storage RLS.
  *
- * Session tokens are stored only in sessionStorage for this browser tab.
+ * Session tokens are stored in sessionStorage for this browser tab. Only when
+ * the user ticks "Keep me signed in" are they kept in localStorage instead.
  * The site does not store passwords, expose a service-role key, or interpret
  * a Google access token as a Supabase Auth identity.
  */
@@ -12,7 +13,11 @@ const SESSION_KEY="folk:v2:supabase:session";
 const authTimeout=()=>globalThis.AbortSignal?.timeout?.(10000);
 const listeners=new Set();
 const copyUser=user=>user?{id:String(user.id||""),email:String(user.email||"")}:null;
-let state={status:"loading",configured:null,user:null,error:""};
+const CALLBACK_TYPES=new Set(["invite","recovery","signup","magiclink","email_change"]);
+const SETUP_TYPES=new Set(["invite","recovery"]);
+const MIN_NEW_PASSWORD=10;
+let state={status:"loading",configured:null,user:null,error:"",passwordSetup:null};
+let persistent=false,pendingCallback=null;
 let auth=null,initPromise=null,refreshPromise=null,refreshRevision=-1,revision=0;
 
 function publish(){
@@ -22,22 +27,36 @@ function publish(){
    new CustomEvent("folk:account",{detail:snapshot}));
 }
 function patch(next){state={...state,...next};publish()}
-function store(){
+function tabStore(){
  try{return globalThis.sessionStorage||null}catch{return null}
 }
-function fromStorage(){
+function deviceStore(){
+ try{return globalThis.localStorage||null}catch{return null}
+}
+function parseStored(raw){
  try{
-   const raw=store()?.getItem(SESSION_KEY);
-   if(!raw)return null;
-   const x=JSON.parse(raw);
+   const x=raw?JSON.parse(raw):null;
    return validSession(x)?x:null;
  }catch{return null}
 }
+function readStore(target){
+ try{return parseStored(target?.getItem(SESSION_KEY))}catch{return null}
+}
+function fromStorage(){
+ const tab=readStore(tabStore());
+ if(tab){persistent=false;return tab}
+ const device=readStore(deviceStore());
+ persistent=!!device;
+ return device;
+}
 function saveSession(session){
+ const [use,other]=persistent?[deviceStore(),tabStore()]:[tabStore(),deviceStore()];
+ // Each store may be disabled on its own; memory is the fallback.
+ try{other?.removeItem(SESSION_KEY)}catch{}
  try{
-   if(session)store()?.setItem(SESSION_KEY,JSON.stringify(session));
-   else store()?.removeItem(SESSION_KEY);
- }catch{/* Memory-only fallback if storage is disabled. */}
+   if(session)use?.setItem(SESSION_KEY,JSON.stringify(session));
+   else use?.removeItem(SESSION_KEY);
+ }catch{}
 }
 function validSession(session){
  return session&&typeof session.access_token==="string"&&
@@ -70,13 +89,15 @@ function normalizeAuthSession(response,prior=null){
    access_token:response.access_token,
    refresh_token:response.refresh_token,
    expires_at:Math.floor(Date.now()/1000)+response.expires_in,
-   user:copyUser(response.user)
+   user:copyUser(response.user),
+   // An unfinished invitation or reset survives a refresh of the same account.
+   ...(prior?.setup&&prior.user?.id===String(response.user.id)?{setup:prior.setup}:{})
  };
 }
 function clearLocal(){
  auth&& (auth.session=null);
  saveSession(null);
- patch({status:auth?"signed-out":"unavailable",user:null,error:""});
+ patch({status:auth?"signed-out":"unavailable",user:null,error:"",passwordSetup:null});
 }
 function requestPath(path,{method="GET",body,token,signal}={}){
  if(!auth)throw Error("FolkNet account is not configured.");
@@ -93,11 +114,15 @@ function requestPath(path,{method="GET",body,token,signal}={}){
 async function request(path,args={}){
  const {url,options}=requestPath(path,args);
  let response;
- try{response=await auth.fetchImpl(url,options)}
+ // Called bare: browsers reject fetch when it is invoked as an object method.
+ const {fetchImpl}=auth;
+ try{response=await fetchImpl(url,options)}
  catch(error){
-   if(error?.name==="TimeoutError"||error?.name==="AbortError")
-     throw Error("FolkNet connection timed out. Please try again.");
-   throw error;
+   const failure=error?.name==="TimeoutError"||error?.name==="AbortError"?
+     Error("FolkNet connection timed out. Please try again."):
+     Error("Could not reach FolkNet. Check the connection and try again.");
+   failure.transient=true;
+   throw failure;
  }
  const result=await response.json().catch(()=>null);
  if(!response.ok){
@@ -106,6 +131,8 @@ async function request(path,args={}){
      String(result?.msg||result?.error_description||result?.message||
        result?.error||"Supabase authentication failed").slice(0,240));
    error.status=response.status;
+   error.code=String(result?.error_code||"");
+   error.transient=response.status===429||response.status>=500;
    throw error;
  }
  return result;
@@ -113,7 +140,8 @@ async function request(path,args={}){
 function setSession(session){
  if(!validSession(session))throw Error("Invalid Supabase session");
  auth.session=session;saveSession(session);
- patch({status:"signed-in",user:copyUser(session.user),error:""});
+ patch({status:"signed-in",user:copyUser(session.user),error:"",
+   passwordSetup:SETUP_TYPES.has(session.setup)?session.setup:null});
 }
 function rememberError(e){patch({error:String(e?.message||e).slice(0,240)})}
 export function getFolkAccountSnapshot(){
@@ -122,6 +150,64 @@ export function getFolkAccountSnapshot(){
 export function subscribeFolkAccount(listener){
  if(typeof listener!=="function")return()=>{};
  listeners.add(listener);return()=>listeners.delete(listener);
+}
+/**
+ * Read the tokens or the error that Supabase puts in the address after an
+ * invitation, password-reset or confirmation link. Ordinary routes give null.
+ */
+export function parseFolkAuthCallback(hash="",search=""){
+ const fragment=new URLSearchParams(String(hash).replace(/^#\/?/,""));
+ if(fragment.has("access_token")||fragment.has("refresh_token")){
+   const type=fragment.get("type")||"";
+   const access_token=fragment.get("access_token")||"";
+   const refresh_token=fragment.get("refresh_token")||"";
+   const expires=Number(fragment.get("expires_in"));
+   if(!CALLBACK_TYPES.has(type)||access_token.length<20||refresh_token.length<10)
+     return {kind:"error",message:"This sign-in link is incomplete. Ask for a new one."};
+   return {kind:"session",type,access_token,refresh_token,
+     expires_in:Number.isFinite(expires)&&expires>0?Math.min(expires,86400):3600};
+ }
+ for(const params of [fragment,new URLSearchParams(String(search))]){
+   if(!params.has("error")||!(params.has("error_code")||params.has("error_description")))continue;
+   return {kind:"error",message:params.get("error_code")==="otp_expired"?
+     "This link has expired or has already been used. Ask for a new one below.":
+     "The sign-in link was rejected. Ask for a new one below."};
+ }
+ return null;
+}
+/** Must run before routing and analytics, so tokens never stay in the address. */
+export function consumeFolkAuthCallback({location=globalThis.location,history=globalThis.history}={}){
+ const found=parseFolkAuthCallback(location?.hash,location?.search);
+ if(!found)return false;
+ pendingCallback=found;
+ const query=new URLSearchParams(location.search||"");
+ for(const key of ["error","error_code","error_description"])query.delete(key);
+ const rest=query.toString();
+ history.replaceState(null,"",location.pathname+(rest?"?"+rest:"")+"#/settings/connections");
+ return true;
+}
+async function acceptCallback(callback,myRevision){
+ // The address is untrusted: only an identity confirmed by the server counts.
+ const user=await request("user",{token:callback.access_token});
+ if(myRevision!==revision)return;
+ persistent=false;
+ setSession({...normalizeAuthSession({...callback,user}),
+   ...(SETUP_TYPES.has(callback.type)?{setup:callback.type}:{})});
+}
+let watchingDevice=false;
+/** Tabs that share a "keep me signed in" session follow each other. */
+function watchDeviceSession(){
+ if(watchingDevice||typeof window==="undefined"||!window.addEventListener)return;
+ watchingDevice=true;
+ window.addEventListener("storage",event=>{
+   if(event.key!==SESSION_KEY||!persistent||!auth?.session)return;
+   const next=parseStored(event.newValue);
+   if(!next||next.user?.id!==auth.session.user?.id){
+     revision++;refreshPromise=null;refreshRevision=-1;
+     auth.session=null;
+     patch({status:"signed-out",user:null,error:"",passwordSetup:null});
+   }else auth.session=next;
+ });
 }
 export async function initializeFolkAccount({configLoader=null,fetchImpl=fetch}={}){
  if(initPromise)return initPromise;
@@ -137,12 +223,29 @@ export async function initializeFolkAccount({configLoader=null,fetchImpl=fetch}=
      const config=normalizeConfig(raw);
      if(!config)throw Error("FolkNet account configuration unavailable.");
      auth={config,fetchImpl,session:fromStorage()};
+     watchDeviceSession();
+     const callback=pendingCallback;pendingCallback=null;
+     if(callback?.kind==="session"){
+       patch({configured:true,status:"connecting",error:"",user:null});
+       try{await acceptCallback(callback,startedAtRevision);return getFolkAccountSnapshot()}
+       catch(e){
+         if(startedAtRevision!==revision)return getFolkAccountSnapshot();
+         if(!auth.session){
+           patch({status:"signed-out",error:e.transient?
+             "Could not check the link. Open it again from the email.":
+             "This link has expired or has already been used. Ask for a new one below."});
+           return getFolkAccountSnapshot();
+         }
+       }
+     }
      patch({configured:true,status:auth.session?"connecting":"signed-out",
        error:"",user:null});
      if(auth.session){
-       try{await getFolkAccessToken({forceRefresh:true})}
-       catch(e){clearLocal();rememberError(e)}
+       // Rejected sessions are cleared and network failures are reported there.
+       try{await getFolkAccessToken({forceRefresh:true})}catch{}
      }
+     if(callback?.kind==="error"&&startedAtRevision===revision)
+       patch({error:callback.message});
      return getFolkAccountSnapshot();
    }catch(e){
      if(startedAtRevision!==revision)return getFolkAccountSnapshot();
@@ -158,7 +261,7 @@ export async function initializeFolkAccount({configLoader=null,fetchImpl=fetch}=
    if(initPromise===pending&&!auth)initPromise=null;
  }
 }
-export async function folkSignIn({email,password}={}){
+export async function folkSignIn({email,password,remember=false}={}){
  if(!auth)await initializeFolkAccount();
  if(!auth)throw Error("FolkNet account is unavailable");
  if(!emailValid(email)||typeof password!=="string"||password.length<6)
@@ -174,6 +277,7 @@ export async function folkSignIn({email,password}={}){
    const result=await request("token?grant_type=password",{
      method:"POST",body:{email:email.trim(),password}});
    if(myRevision!==revision)throw Error("Sign-in cancelled");
+   persistent=remember===true;
    setSession(normalizeAuthSession(result));
    return getFolkAccountSnapshot();
  }catch(error){
@@ -196,26 +300,101 @@ export async function folkSignUp({email,password}={}){
    return getFolkAccountSnapshot();
  }catch(error){rememberError(error);throw error}
 }
+/** Always gives the same answer, so it cannot reveal which addresses have accounts. */
+export async function folkRequestPasswordReset({email,redirectTo}={}){
+ if(!auth)await initializeFolkAccount();
+ if(!auth)throw Error("FolkNet account is unavailable");
+ if(!emailValid(email))throw Error("Enter your email first.");
+ const target=redirectTo||(globalThis.location?
+   location.origin+location.pathname:"");
+ await request("recover"+(target?"?redirect_to="+encodeURIComponent(target):""),
+   {method:"POST",body:{email:email.trim()}});
+ return "If there is an account for this address, a link to choose a new password is on its way.";
+}
+/**
+ * Set a new password. After an invitation or reset link the link itself is the
+ * proof; otherwise the current password is checked by the server first.
+ */
+export async function folkUpdatePassword({password,currentPassword=""}={}){
+ const session=auth?.session;
+ if(!session)throw Error("Sign in to your FolkNet account first.");
+ if(typeof password!=="string"||password.length<MIN_NEW_PASSWORD)
+   throw Error("Use at least "+MIN_NEW_PASSWORD+" characters in the new password.");
+ const myRevision=revision;
+ const unchanged=()=>{if(myRevision!==revision)throw Error("Account changed. The password was not updated here.")};
+ if(!SETUP_TYPES.has(session.setup)){
+   if(!currentPassword)throw Error("Enter your current password.");
+   let verified;
+   try{
+     verified=await request("token?grant_type=password",{method:"POST",
+       body:{email:session.user.email,password:currentPassword}});
+   }catch(error){
+     if(error.status===400)throw Error("The current password is wrong.");
+     throw error;
+   }
+   unchanged();
+   if(verified?.user?.id!==session.user.id)throw Error("Account identity verification failed.");
+   setSession(normalizeAuthSession(verified));
+ }
+ const token=await getFolkAccessToken();
+ unchanged();
+ await request("user",{method:"PUT",token,body:{password}});
+ unchanged();
+ const {setup,...finished}=auth.session;
+ setSession(finished);
+ // A changed password should also end sessions on other devices.
+ try{await request("logout?scope=others",{method:"POST",token})}catch{}
+ return getFolkAccountSnapshot();
+}
+/** Refresh tokens are single-use, so tabs sharing one must take turns. */
+function withDeviceLock(work){
+ const locks=globalThis.navigator?.locks;
+ return persistent&&locks?.request?locks.request(SESSION_KEY,work):work();
+}
 export async function getFolkAccessToken({forceRefresh=false}={}){
  if(!auth?.session)throw Error("Sign in to your FolkNet account first.");
- const session=auth.session;
+ let session=auth.session;
  if(!forceRefresh&&Date.now()/1000<session.expires_at-90)
    return session.access_token;
  const myRevision=revision;
  if(refreshPromise&&refreshRevision===myRevision)return refreshPromise;
  const pending=(async()=>{
-   try{
+   const refresh=async()=>{
+     if(persistent){
+       // Another tab may have renewed the shared session while this one waited.
+       const latest=readStore(deviceStore());
+       if(latest?.user?.id===session.user?.id&&latest.refresh_token!==session.refresh_token){
+         session=latest;
+         if(Date.now()/1000<latest.expires_at-90){
+           if(myRevision!==revision)throw Error("Session changed during refresh");
+           setSession(latest);
+           return latest.access_token;
+         }
+       }
+     }
      const result=await request("token?grant_type=refresh_token",{
        method:"POST",body:{refresh_token:session.refresh_token}});
      if(myRevision!==revision)throw Error("Session changed during refresh");
      const updated=normalizeAuthSession(result,session);
      setSession(updated);
      return updated.access_token;
-   }catch(error){
-     if(myRevision===revision){
-       // Never keep an expired or possibly revoked bearer session.
-       clearLocal();rememberError(error);
+   };
+   try{return await withDeviceLock(refresh)}
+   catch(error){
+     if(myRevision!==revision)throw error;
+     if(error.transient){
+       // Offline or a server fault says nothing about the session. Keep it, but
+       // use the old token only while it is still valid; the server decides.
+       if(Date.now()/1000<session.expires_at-5){
+         if(state.status!=="signed-in")setSession(session);
+         return session.access_token;
+       }
+       if(state.status!=="signed-in")patch({status:"signed-out",user:null,
+         error:"Could not reach FolkNet. Your sign-in is kept; reload the page to try again."});
+       throw error;
      }
+     // Never keep a rejected or revoked bearer session.
+     clearLocal();rememberError(error);
      throw error;
    }
  })();
@@ -260,6 +439,7 @@ export async function folkSignOut(){
 export function resetFolkAccountForTests(){
  revision++;auth=null;initPromise=null;refreshPromise=null;refreshRevision=-1;
  saveSession(null);
- state={status:"loading",configured:null,user:null,error:""};
+ persistent=false;pendingCallback=null;
+ state={status:"loading",configured:null,user:null,error:"",passwordSetup:null};
  listeners.clear();
 }
