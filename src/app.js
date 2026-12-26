@@ -2703,7 +2703,12 @@ function disposeActiveViewer(){
 async function viewerPage(info){const course=getCourse(info.semester,info.code),resource=course?.resources[info.resourceIndex];if(!course||!resource)return notFoundPage("Fant ikke filen. Den kan være flyttet eller fjernet.");app.innerHTML=top("courses");bindNav();const holder=document.createElement("div");app.append(holder);app.__viewerHolder=holder;await mountViewer(holder,{...resource,semester:info.semester,courseCode:course.code,courseTitle:course.title,sectionIndex:course.sections.indexOf(resource.section),fileNavigation:courseViewerNeighbors({...course,semester:info.semester},info.resourceIndex)},()=>go(courseRoute(info.semester,course.code)))}
 
 let renderedHash="";
-async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSceneCleanup=null;renderedHash=location.hash;const currentPath=route();if(currentPath!=="/tools/python"){pythonToolCleanup?.();pythonToolCleanup=null;}if(currentPath!=="/tools/vault"){vaultToolCleanup?.();vaultToolCleanup=null;}app.__courseObserver?.disconnect();app.__courseObserver=null;const path=route();
+// Matpris keeps its search words in the address. They must not follow to other pages.
+function dropSearchWords(path){
+  if(path.startsWith("/diverse/matpris")||!new URLSearchParams(location.search).has("q"))return;
+  const url=new URL(location.href);url.searchParams.delete("q");history.replaceState(history.state,"",url);
+}
+async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSceneCleanup=null;renderedHash=location.hash;const currentPath=route();dropSearchWords(currentPath);if(currentPath!=="/tools/python"){pythonToolCleanup?.();pythonToolCleanup=null;}if(currentPath!=="/tools/vault"){vaultToolCleanup?.();vaultToolCleanup=null;}app.__courseObserver?.disconnect();app.__courseObserver=null;const path=route();
   if(proff&&!proffAllows(path)&&!isStartRoute(path)){history.replaceState(null,"","#/portfolio");return render()}
   // Invalidate pending async engineering model loads when navigating to a
   // different route. Otherwise a slow WebGL/model promise may overwrite CAD,

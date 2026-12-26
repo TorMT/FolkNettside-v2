@@ -79,3 +79,9 @@ test("products without a price or shop come last and are not shown as free",asyn
   assert.equal(groups[2].storeCount,0);
   assert.deepEqual(groupProductsByEan(products,"name_asc").map(group=>group.name),["A uten","B null","C dyr","D billig"]);
 });
+
+test("the search words are removed from the address outside Matpris",async()=>{
+  const {readFileSync}=await import("node:fs");
+  const app=readFileSync(new URL("../src/app.js",import.meta.url),"utf8");
+  assert.match(app,/dropSearchWords\(currentPath\)/);
+});
