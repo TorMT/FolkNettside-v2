@@ -12,21 +12,23 @@ export async function render(container,resource,{sessionFactory=createPythonSess
   const session=sessionFactory();
   const siblingRelayURL=publicCodeRelayURL(resource);
   container.innerHTML=`<section class="python-workbench">
-    <div class="python-workbench-head"><div><strong>Python</strong>
-      <p>Kjører i nettleseren. .py-filer i samme mappe hentes automatisk, og plt.show() vises under koden.</p></div>
+    <div class="python-workbench-head">
       <div class="python-workbench-actions">
-        <button type="button" id="python-open-vscode">VS Code</button>
+        <label class="python-upload-label">Legg til filer<input id="python-local-files" type="file" multiple hidden></label>
+        <label class="python-upload-label">Legg til mappe<input id="python-local-folder" type="file" webkitdirectory directory multiple hidden></label>
         <button type="button" id="python-download">Lagre .py</button>
-        <label class="python-upload-label">Legg til data eller .py-filer<input id="python-local-files" type="file" multiple hidden></label>
-        <label class="python-upload-label">Legg til mappe (med undermapper)<input id="python-local-folder" type="file" webkitdirectory directory multiple hidden></label>
+        <button type="button" id="python-open-vscode">VS Code</button>
         <button type="button" id="python-restart">Start Python på nytt</button>
       </div>
     </div>
     <div id="python-script-cell"></div>
-    <label class="python-stdin-label">Svar til input() (ett svar per linje)
+    <label class="python-stdin-label">Svar til input() (ett per linje)
       <textarea id="python-stdin" spellcheck="false" rows="2" placeholder="Valgfritt"></textarea>
     </label>
-    <p class="python-runtime-notice">Kjør bare kode du stoler på; kjøringen er ikke en sikkerhetssandkasse. Moduler og data hentes fra mappen til denne filen når det går, ellers kan du legge dem til selv. Noen pakker krever nettforbindelse.</p>
+    <details class="python-runtime-notice"><summary>Om kjøringen</summary>
+      <p>Koden kjører i nettleseren med Pyodide og lastes ikke opp. Kjør bare kode du stoler på, for dette er ikke en sikkerhetssandkasse.
+      Python-filer og data i samme mappe lastes automatisk (fra NTNU bare når den offentlige videresendingen er tilgjengelig). Andre filer og mapper med pakker kan du legge til selv.
+      plt.show() vises rett under koden. Noen pakker krever nettilgang.</p></details>
   </section>`;
   const host=container.querySelector("#python-script-cell");
   const cell=mountPythonCodeCell(host,{
@@ -47,7 +49,7 @@ export async function render(container,resource,{sessionFactory=createPythonSess
       finally{api.setRunning(false)}
     },
     onStop:api=>{
-      session.stop();api.setRunning(false);api.setStatus("Stoppet · Python er startet på nytt");
+      session.stop();api.setRunning(false);api.setStatus("Stoppet. Python er startet på nytt.");
     }
   });
   container.querySelector("#python-open-vscode").addEventListener("click",()=>{
@@ -74,17 +76,17 @@ export async function render(container,resource,{sessionFactory=createPythonSess
     try{
       if(selected.length>40||selected.some(file=>file.size>8_000_000)||
          selected.reduce((size,file)=>size+file.size,0)>25_000_000)
-        throw new Error("Velg høyst 40 filer, 8 MB per fil og 25 MB totalt");
+        throw new Error("Velg høyst 40 filer, 8 MB per fil og 25 MB til sammen");
       const files=[];
       for(const item of pythonUploadPaths(selected,{folder}))files.push({
         name:item.name,data:new Uint8Array(await item.file.arrayBuffer())
       });
       const result=await session.mount(files);
       fileStatus.textContent=result.mounted+" filer lagt til";
-      cell.setStatus("Data og moduler er klare");
+      cell.setStatus("Filene er klare");
     }catch(error){
       fileStatus.textContent=String(error?.message||error);
-      cell.setStatus("Kunne ikke legge til filene");
+      cell.setStatus("Kunne ikke lese filene");
     }
     input.value="";
   };
@@ -93,7 +95,7 @@ export async function render(container,resource,{sessionFactory=createPythonSess
   container.querySelector("#python-restart").addEventListener("click",()=>{
     session.stop();cell.setStatus("Python er startet på nytt");cell.setRunning(false);
   });
-  return {info:"Python · "+source.split("\n").length+" linjer · kan endres og kjøres",
+  return {info:"Python · "+source.split("\n").length+" lines · editable, Run / Stop",
     cleanup:()=>{cell.dispose();session.dispose()},
     actions:{find:createDomFinder(container)}
   };

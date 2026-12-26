@@ -29,7 +29,7 @@ test("Stop aborts pending work and Run after Stop starts a fresh interpreter",as
  const a=session.run("while True: pass");
  const old=FakeWorker.instances.at(-1);
  session.stop();
- await assert.rejects(a,/stopped/);
+ await assert.rejects(a,/stoppet/);
  assert.equal(old.terminated,true);
  const b=session.run("print(99)");
  const current=FakeWorker.instances.at(-1);
@@ -37,7 +37,7 @@ test("Stop aborts pending work and Run after Stop starts a fresh interpreter",as
  current.reply({id:current.sent[0].id,phase:"done",ok:true,stdout:"99"});
  assert.equal((await b).stdout,"99");
  session.dispose();
- assert.throws(()=>session.run("pass"),/closed/);
+ assert.throws(()=>session.run("pass"),/avsluttet/);
 });
 test("Markdown and notebook output are escaped, graphics only PNG data",()=>{
  assert.equal(cellText(["a","b"]),"ab");

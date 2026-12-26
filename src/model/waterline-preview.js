@@ -12,7 +12,7 @@ export function modelWaterlineContours(geometries,z,{
     Math.floor((g.indices?.length||g.positions?.length/3||0)/3),0);
   if(totalTriangles>maxTriangles)return {
     status:"too-large",loops:[],segments:0,triangles:totalTriangles,
-    reason:"Waterline contour preview limited to "+maxTriangles+" triangles; the Hydro Worker can still calculate analysis."
+    reason:"Snittet vises ikke for modeller over "+maxTriangles+" trekanter. Hydrostatikken kan fortsatt regnes ut."
   };
   const segments=[];
   for(const geometry of geometries){
@@ -33,6 +33,6 @@ export function modelWaterlineContours(geometries,z,{
   }
   const loops=stitchWaterplaneContours(segments,{tolerance});
   return {status:"ok",loops,segments:segments.length,triangles:totalTriangles,
-    reason:loops.length?"Closed hull-waterline contour extracted from mesh faces":
-      "No hull intersection at this waterline"};
+    reason:loops.length?"Snittet i vannlinjen er funnet":
+      "Vannlinjen treffer ikke skroget"};
 }

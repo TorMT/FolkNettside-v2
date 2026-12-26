@@ -17,7 +17,7 @@ export function mountPythonCodeCell(container,{
     '</div>'+
     '<div class="python-code-stats" aria-live="off"></div>'+
     '<div class="python-cell-body">'+
-      '<pre class="python-code-preview" tabindex="0" aria-label="Python-kode med fargemarkering"><code></code></pre>'+
+      '<pre class="python-code-preview" tabindex="0" aria-label="Python-kode med fargemerking"><code></code></pre>'+
       '<div class="python-editor-stage" hidden>'+
         '<div class="python-edit-gutter" aria-hidden="true"></div>'+
         '<div class="python-editor-surface">'+
@@ -26,11 +26,11 @@ export function mountPythonCodeCell(container,{
         '</div>'+
       '</div>'+
     '</div>'+
-    '<section class="python-cell-output" aria-label="Resultat fra Python">'+
-      '<div class="python-output-label">Resultat</div>'+
+    '<section class="python-cell-output" aria-label="Utdata fra Python">'+
+      '<div class="python-output-label">Utdata</div>'+
       '<pre class="python-output-text"></pre>'+
       '<div class="python-output-figures"></div>'+
-      '<div class="python-output-files" aria-label="Filer laget av Python"></div>'+
+      '<div class="python-output-files" aria-label="Filer laget av koden"></div>'+
     '</section>'+
   '</div>';
   const $=query=>container.querySelector(query);
@@ -83,7 +83,7 @@ export function mountPythonCodeCell(container,{
     const line=leading.split(/\r\n|\n|\r/).length;
     const col=leading.length-(Math.max(leading.lastIndexOf("\n"),leading.lastIndexOf("\r"))+1)+1;
     const count=editor.value.split(/\r\n|\n|\r/).length;
-    stats.textContent="Linje "+line+", kolonne "+col+" · "+count+" linjer · Python · UTF-8 · innrykk 4";
+    stats.textContent="Linje "+line+", kolonne "+col+" · "+count+(count===1?" linje":" linjer");
   }
   function updateSource(){
     if(!editing)renderPreview();
@@ -112,7 +112,7 @@ export function mountPythonCodeCell(container,{
     const stdout=String(result.stdout||""),stderr=String(result.stderr||"");
     const tail=result.result==null?"":String(result.result);
     const raw=[stdout,tail,stderr].filter(Boolean).join("\n");
-    $(".python-output-text").textContent=raw||"Ingen tekstutskrift";
+    $(".python-output-text").textContent=raw||"Ingen tekst skrevet ut";
     $(".python-output-text").classList.toggle("has-error",Boolean(stderr||result.error));
     $(".python-output-figures").replaceChildren();
     const fileHost=$(".python-output-files");
@@ -131,7 +131,7 @@ export function mountPythonCodeCell(container,{
     }
     for(const src of result.figures||[]){
       if(typeof src!=="string"||!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(src))continue;
-      const img=document.createElement("img");img.src=src;img.alt="Figur fra Python";
+      const img=document.createElement("img");img.src=src;img.alt="Figur fra koden";
       $(".python-output-figures").append(img);
     }
     status.textContent=result.error?"Feil":"Ferdig";
@@ -170,7 +170,7 @@ export function mountPythonCodeCell(container,{
       if(!navigator.clipboard?.writeText)throw Error("Utklippstavlen er ikke tilgjengelig");
       await navigator.clipboard.writeText(editor.value);
       button.textContent="Kopiert";
-    }catch{button.textContent="Kunne ikke kopiere"}
+    }catch{button.textContent="Gikk ikke"}
     setTimeout(()=>{if(button.isConnected)button.textContent="Kopier"},1200);
   });
   editor.addEventListener("input",updateSource);

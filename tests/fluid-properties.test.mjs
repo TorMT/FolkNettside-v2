@@ -25,9 +25,9 @@ test("water fit warns outside documented range while still physical",()=>{
 });
 
 test("non-physical legacy polynomial output is rejected",()=>{
-  assert.throws(()=>fluidProperties("water",80,"C"),/non-physical property/);
+  assert.throws(()=>fluidProperties("water",80,"C"),/ufysiske verdier/);
 });
 
 test("invalid absolute temperature is rejected",()=>{
-  assert.throws(()=>fluidProperties("air",0,"K"),/absolute zero/);
+  assert.throws(()=>fluidProperties("air",0,"K"),/absolutte nullpunktet/);
 });

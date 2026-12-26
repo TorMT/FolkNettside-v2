@@ -210,7 +210,7 @@ export function mountCADTool(root,{open=""}={}){
      if(current!==request||disposed)return;
      await presentModel(annotateDive(model),current);
      if(current===request&&!disposed)status.textContent="Dykkecomputer lastet · "+
-       model.components.filter(c=>c.geometry).length+" deler · meter. Velg en gruppe i treet og dra «Explode» for å ta den fra hverandre.";
+       model.components.filter(c=>c.geometry).length+" deler · meter. Velg en gruppe i treet og dra «Trekk delene fra hverandre» for å ta den fra hverandre.";
    }catch(error){
      if(current===request&&!disposed){
        status.textContent="Kunne ikke åpne dykkecomputeren: "+norwegianMessage(error)+". STEP-filene kan lastes ned over.";
@@ -237,7 +237,7 @@ export function mountCADTool(root,{open=""}={}){
      if(current!==request||disposed)return;
      await presentModel(annotateDpv(model),current);
      if(current===request&&!disposed)status.textContent="DPV lastet · "+
-       model.components.filter(c=>c.geometry).length+" deler · meter. Velg en gruppe i treet og dra «Explode» for å ta den fra hverandre.";
+       model.components.filter(c=>c.geometry).length+" deler · meter. Velg en gruppe i treet og dra «Trekk delene fra hverandre» for å ta den fra hverandre.";
    }catch(error){
      if(current===request&&!disposed){
        status.textContent="Kunne ikke åpne DPV-en: "+norwegianMessage(error)+". STEP-filene kan lastes ned over.";

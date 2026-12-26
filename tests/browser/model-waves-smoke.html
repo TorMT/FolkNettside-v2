@@ -37,7 +37,7 @@ try{
  root.querySelector("[data-model-clip]").click();
  assert(root.querySelector("[data-model-clip]").checked,"Section clipping toggle disabled");
  root.querySelector("[data-model-measure]").click();
- assert(root.querySelector("[data-model-measure]").textContent.includes("On"),"Measurement mode missing");
+ assert(root.querySelector("[data-model-measure]").textContent.includes("på"),"Measurement mode missing");
  const wave=workbench.actions.setWave({enabled:true,heightM:1.2,periodS:5,
    headingDeg:0,animate:false});
  near(wave.amplitudeM,.6);
@@ -102,7 +102,7 @@ try{
  phase.value="90";phase.dispatchEvent(new Event("input",{bubbles:true}));
  const scrubbed=workbench.actions.getWaveMotionPose();
  assert(Math.abs(scrubbed.pitchRad)>1e-6,"Scrubbing should reveal pitch at 90°");
- assert(details.querySelector("[data-wave-play]").textContent==="Play",
+ assert(details.querySelector("[data-wave-play]").textContent==="Spill av",
    "Phase scrub should pause wave animation");
  details.querySelector("[data-wave-show]").click();
  details.querySelector("[data-wave-capture]").click();
@@ -131,7 +131,7 @@ try{
  const waveJSON=JSON.stringify({schemaVersion:1,kind:"wave-collection",records:collection});
  for(let i=0;i<2;i++){
    const remove=[...details.querySelectorAll(".model-wave-entry button")].find(btn=>
-     btn.textContent==="Remove");
+     btn.textContent==="Slett");
    remove.click();
  }
  assert(readWaveCollection().length===0,"Wave library removal did not persist");

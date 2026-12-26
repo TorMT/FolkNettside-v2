@@ -1,10 +1,10 @@
 import {applyBookBasis} from "./coolprop-core.js";
 
 export const DIAGRAM_TYPES={
-  "log-ph":{id:"log-ph",label:"log P-h",xLabel:"Specific enthalpy h (kJ/kg)",yLabel:"Pressure P (bar)",logY:true},
-  "ph":{id:"ph",label:"P-h",xLabel:"Specific enthalpy h (kJ/kg)",yLabel:"Pressure P (bar)",logY:false},
-  "ts":{id:"ts",label:"T-s",xLabel:"Specific entropy s (kJ/(kg·K))",yLabel:"Temperature T (°C)",logY:false},
-  "pv":{id:"pv",label:"P-v",xLabel:"Specific volume v (m³/kg)",yLabel:"Pressure P (bar)",logY:true}
+  "log-ph":{id:"log-ph",label:"log P-h",xLabel:"Spesifikk entalpi h (kJ/kg)",yLabel:"Trykk P (bar)",logY:true},
+  "ph":{id:"ph",label:"P-h",xLabel:"Spesifikk entalpi h (kJ/kg)",yLabel:"Trykk P (bar)",logY:false},
+  "ts":{id:"ts",label:"T-s",xLabel:"Spesifikk entropi s (kJ/(kg·K))",yLabel:"Temperatur T (°C)",logY:false},
+  "pv":{id:"pv",label:"P-v",xLabel:"Spesifikt volum v (m³/kg)",yLabel:"Trykk P (bar)",logY:true}
 };
 
 export function diagramType(id){
@@ -176,8 +176,8 @@ export function diagramDatasets(engine,fluid,type,states=[],options={}){
   let saturation={liquid:[],vapor:[]};
   try{saturation=generateSaturationCurve(engine,fluid,type,{points:options.saturationPoints||60,bookBasis})}
   catch{/* No saturation EOS for this fluid; state points still plot. */}
-  if(saturation.liquid.length)datasets.push({kind:"saturation",label:"Saturated liquid",points:saturation.liquid,affectsBounds:true});
-  if(saturation.vapor.length)datasets.push({kind:"saturation",label:"Saturated vapour",points:saturation.vapor,affectsBounds:true});
+  if(saturation.liquid.length)datasets.push({kind:"saturation",label:"Mettet væske",points:saturation.liquid,affectsBounds:true});
+  if(saturation.vapor.length)datasets.push({kind:"saturation",label:"Mettet damp",points:saturation.vapor,affectsBounds:true});
   if(saturation.liquid.length&&saturation.vapor.length){
     const liquid=saturation.liquid[saturation.liquid.length-1];
     const vapor=saturation.vapor[saturation.vapor.length-1];

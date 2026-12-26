@@ -41,5 +41,5 @@ test("diagram controls expose zoom buttons independently of pointer controls",()
  for(const id of ["cp-diagram-zoom-in","cp-diagram-zoom-out","cp-diagram-reset"]){
    assert.match(html,new RegExp(`id="${id}"`));
  }
- assert.match(html,/aria-label="Zoom into diagram"/);
+ assert.match(html,/aria-label="Zoom inn i diagrammet"/);
 });

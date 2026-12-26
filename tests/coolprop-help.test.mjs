@@ -7,7 +7,7 @@ test("legacy CoolProp help topics are represented",()=>{
 });
 
 test("CoolProp help is locally searchable",()=>{
-  assert.equal(searchCoolPropHelp("saturation")[0].id,"diagram");
+  assert.equal(searchCoolPropHelp("metningskurve")[0].id,"diagram");
   assert.ok(searchCoolPropHelp("PropsSI").length>=2);
-  assert.equal(searchCoolPropHelp("no such phrase").length,0);
+  assert.equal(searchCoolPropHelp("ingen slik tekst").length,0);
 });

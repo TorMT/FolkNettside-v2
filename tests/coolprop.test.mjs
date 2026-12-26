@@ -59,24 +59,24 @@ test("state calculator delegates SI inputs and converts outputs",()=>{
   assert.ok(Math.abs(engine.calls[0][4]-298.15)<1e-12);
   assert.equal(result.values.H,300);
   assert.equal(result.values.P,1);
-  assert.equal(result.phase,"Gas / superheated vapour");
+  assert.equal(result.phase,"Gass / overhetet damp");
   assert.equal(result.valuesSI.H,300000);
 });
 
 test("duplicate independent variables are rejected",()=>{
-  assert.throws(()=>computeState(fakeEngine(),{fluid:"Air",input1:"P",value1:1,input2:"P",value2:2}),/different independent/);
+  assert.throws(()=>computeState(fakeEngine(),{fluid:"Air",input1:"P",value1:1,input2:"P",value2:2}),/uavhengige/);
 });
 
 test("phase descriptions are stable",()=>{
-  assert.equal(phaseDescription("twophase"),"Two-phase");
-  assert.equal(phaseDescription("supercritical_gas"),"Supercritical gas");
-  assert.equal(phaseDescription("supercritical_liquid"),"Supercritical liquid");
-  assert.equal(phaseDescription("gas"),"Gas / superheated vapour");
-  assert.equal(phaseDescription("liquid"),"Liquid / subcooled");
-  assert.equal(phaseDescription(4),"Critical point");
-  assert.equal(phaseDescription(5),"Gas / superheated vapour");
-  assert.equal(phaseDescription(6),"Two-phase");
-  assert.equal(phaseDescription(7),"Unknown");
+  assert.equal(phaseDescription("twophase"),"Tofase");
+  assert.equal(phaseDescription("supercritical_gas"),"Superkritisk gass");
+  assert.equal(phaseDescription("supercritical_liquid"),"Superkritisk væske");
+  assert.equal(phaseDescription("gas"),"Gass / overhetet damp");
+  assert.equal(phaseDescription("liquid"),"Væske / underkjølt");
+  assert.equal(phaseDescription(4),"Kritisk punkt");
+  assert.equal(phaseDescription(5),"Gass / overhetet damp");
+  assert.equal(phaseDescription(6),"Tofase");
+  assert.equal(phaseDescription(7),"Ukjent");
   assert.equal(COOLPROP_PHASE_INDEX[0],"liquid");
 });
 
@@ -86,7 +86,7 @@ test("phase falls back to PropsSI Phase index when PhaseSI is unavailable",()=>{
   const original=base.propsSI;
   base.propsSI=(out,...args)=>out==="Phase"?5:original(out,...args);
   const result=computeState(base,{fluid:"Water",input1:"P",value1:1,input2:"T",value2:120});
-  assert.equal(result.phase,"Gas / superheated vapour");
+  assert.equal(result.phase,"Gass / overhetet damp");
   assert.equal(result.phaseRaw,5);
 });
 
@@ -160,14 +160,14 @@ test("Table A-22 fixture includes course reference values and diagnostic checkpo
 });
 
 test("course table labels and profiles follow the selected working fluid",()=>{
-  assert.equal(courseTableLabel("Air"),"Air · Table A-22");
-  assert.equal(courseTableLabel("Ammonia"),"Ammonia · Tables A-13 / A-14 / A-15");
-  assert.equal(courseTableLabel("Water"),"Water · Tables A-2 / A-3 / A-4 / A-5");
-  assert.equal(courseTableLabel("Propane"),"Propane · native CoolProp basis");
+  assert.equal(courseTableLabel("Air"),"Luft · tabell A-22");
+  assert.equal(courseTableLabel("Ammonia"),"Ammoniakk · tabell A-13 / A-14 / A-15");
+  assert.equal(courseTableLabel("Water"),"Vann · tabell A-2 / A-3 / A-4 / A-5");
+  assert.equal(courseTableLabel("Propane"),"Propan · CoolProps egen referanse");
   assert.equal(tableReferenceProfile("Air"),TABLE_REFERENCE_PROFILES.Air);
   assert.equal(tableReferenceProfile("Ammonia"),TABLE_REFERENCE_PROFILES.Ammonia);
   assert.equal(tableReferenceProfile("Water"),null);
-  assert.equal(COURSE_TABLE_LABELS.Ammonia,"Ammonia · Tables A-13 / A-14 / A-15");
+  assert.equal(COURSE_TABLE_LABELS.Ammonia,"Ammoniakk · tabell A-13 / A-14 / A-15");
 });
 
 test("course table presets follow selected display units",()=>{
@@ -198,7 +198,7 @@ test("Air A-22 reference rows are temperature-only and evaluated at 1 bar",()=>{
 
 test("unmapped course fluids get an explicitly native TP table",()=>{
   const config=courseTableConfig("Propane");
-  assert.equal(config.label,"Propane · native CoolProp basis");
+  assert.equal(config.label,"Propan · CoolProps egen referanse");
   assert.equal(courseTableDefaultRows("Propane","Native-TP",{temperature:"K",pressure:"kPa"}).split("\n")[1],"298.15,100");
   const rows=computeCourseReferenceTable(fakeEngine(),{
     fluid:"Propane",tableId:"Native-TP",rows:"25,1",units:DEFAULT_UNITS
@@ -245,7 +245,7 @@ test("batch multi-output returns requested fields and preserves failed rows",()=
   assert.equal(rows.length,3);
   assert.equal(rows[0].status,"OK");
   assert.equal(rows[0].values.H,300);
-  assert.equal(rows[0].values.Phase,"Gas / superheated vapour");
+  assert.equal(rows[0].values.Phase,"Gass / overhetet damp");
   assert.equal(rows[2].status,"FAIL");
 });
 
@@ -355,12 +355,12 @@ test("Table 4 supports PT ordering and rejects unsupported legacy fluids",()=>{
   const engine={propsSI(){return 2}};
   const [row]=computeTable4(engine,{fluid:"Nitrogen",format:"PT",rows:"1,25"});
   assert.equal(row.status,"OK");
-  assert.throws(()=>computeTable4(engine,{fluid:"Propane",format:"TP",rows:"25,1"}),/Missing legacy R_spec/);
+  assert.throws(()=>computeTable4(engine,{fluid:"Propane",format:"TP",rows:"25,1"}),/Mangler gasskonstant R/);
 });
 
 test("Table 4 rejects PH and PU because legacy equation needs T and P",()=>{
   const engine={propsSI(){return 1}};
-  assert.throws(()=>computeTable4(engine,{fluid:"Air",format:"PH",rows:"1,100"}),/requires T\/P/);
+  assert.throws(()=>computeTable4(engine,{fluid:"Air",format:"PH",rows:"1,100"}),/krever T\/P/);
 });
 
 
@@ -463,5 +463,5 @@ test("superheated course table generator accepts T,P rows",()=>{
   assert.equal(row.T,100);
   assert.equal(row.P,5);
   assert.equal(row.H,300);
-  assert.equal(row.Phase,"Gas / superheated vapour");
+  assert.equal(row.Phase,"Gass / overhetet damp");
 });

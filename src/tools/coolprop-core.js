@@ -1,27 +1,27 @@
 export const INPUTS={
-  P:{label:"Pressure"},
-  T:{label:"Temperature"},
-  H:{label:"Enthalpy"},
-  U:{label:"Internal energy"},
-  S:{label:"Entropy"},
-  D:{label:"Density"},
-  Q:{label:"Quality"}
+  P:{label:"Trykk"},
+  T:{label:"Temperatur"},
+  H:{label:"Entalpi"},
+  U:{label:"Indre energi"},
+  S:{label:"Entropi"},
+  D:{label:"Tetthet"},
+  Q:{label:"Dampkvalitet"}
 };
 
 export const OUTPUTS=[
-  ["T","Temperature"],
-  ["P","Pressure"],
-  ["D","Density"],
-  ["H","Enthalpy"],
-  ["S","Entropy"],
-  ["U","Internal energy"],
+  ["T","Temperatur"],
+  ["P","Trykk"],
+  ["D","Tetthet"],
+  ["H","Entalpi"],
+  ["S","Entropi"],
+  ["U","Indre energi"],
   ["Cp","Cp"],
   ["Cv","Cv"],
-  ["viscosity","Viscosity"],
-  ["conductivity","Conductivity"],
-  ["speed_sound","Speed of sound"],
-  ["Prandtl","Prandtl"],
-  ["Q","Quality"]
+  ["viscosity","Viskositet"],
+  ["conductivity","Varmeledningsevne"],
+  ["speed_sound","Lydhastighet"],
+  ["Prandtl","Prandtls tall"],
+  ["Q","Dampkvalitet"]
 ];
 
 export const COOLPROP_OUTPUT_ALIASES={
@@ -40,15 +40,17 @@ export function propsSIOutput(engine,key,input1,value1SI,input2,value2SI,fluid){
     try{
       const value=engine.propsSI(candidate,input1,value1SI,input2,value2SI,fluid);
       if(Number.isFinite(Number(value)))return {value:Number(value),key:candidate};
-      lastError=new Error(`${candidate} returned a non-finite value`);
+      lastError=new Error(`${candidate} ga ingen endelig verdi`);
     }catch(error){
       lastError=error;
     }
   }
-  throw lastError||new Error(`CoolProp output unavailable: ${key}`);
+  throw lastError||new Error(`CoolProp har ingen verdi for ${key}`);
 }
 
 export const DEFAULT_FLUIDS=["Air","Water","Ammonia","Propane","CO2","Nitrogen","Oxygen","Helium","Methane","R134a"];
+
+export const FLUID_NAMES={Air:"Luft",Water:"Vann",Ammonia:"Ammoniakk",Propane:"Propan",CO2:"CO₂",Nitrogen:"Nitrogen",Oxygen:"Oksygen",Helium:"Helium",Methane:"Metan",R134a:"R134a"};
 
 export const TABLE4_R_SPEC={
   Air:287.058,
@@ -60,14 +62,14 @@ export const TABLE4_R_SPEC={
 
 export const TABLE4_PRESETS={
   Air:{
-    label:"Legacy Air Table 4",
+    label:"Tabell 4, luft",
     fluid:"Air",
     format:"TP",
     units:{pressure:"bar",temperature:"C"},
     rows:"25,1\n790,1\n30,12\n810,12\n-120,40\n390,40"
   },
   Water:{
-    label:"Legacy Water-vapour Table 4",
+    label:"Tabell 4, vanndamp",
     fluid:"Water",
     format:"TP",
     units:{pressure:"bar",temperature:"C"},
@@ -83,20 +85,20 @@ export const DEFAULT_UNITS={
 };
 
 export const PROCESS_TYPES={
-  isobaric:{label:"Isobaric",constant:"P",targets:["T","H","S","Q","D"]},
-  isothermal:{label:"Isothermal",constant:"T",targets:["P","H","S","Q","D"]},
-  isentropic:{label:"Isentropic",constant:"S",targets:["P","T","H","Q","D"]},
-  isochoric:{label:"Isochoric",constant:"D",targets:["P","T","H","S"]},
-  isenthalpic:{label:"Isenthalpic",constant:"H",targets:["P","T","S","Q"]}
+  isobaric:{label:"Isobar (konstant trykk)",constant:"P",targets:["T","H","S","Q","D"]},
+  isothermal:{label:"Isoterm (konstant temperatur)",constant:"T",targets:["P","H","S","Q","D"]},
+  isentropic:{label:"Isentrop (konstant entropi)",constant:"S",targets:["P","T","H","Q","D"]},
+  isochoric:{label:"Isokor (konstant volum)",constant:"D",targets:["P","T","H","S"]},
+  isenthalpic:{label:"Isentalp (konstant entalpi)",constant:"H",targets:["P","T","S","Q"]}
 };
 
 export const TABLE_REFERENCE_PROFILES={
   Air:{
     id:"air-table-a22",
     fluid:"Air",
-    label:"Air · Table A-22",
-    shortLabel:"Air A-22",
-    source:"Course Table A-22 · Ideal Gas Properties of Air",
+    label:"Luft · tabell A-22",
+    shortLabel:"Luft A-22",
+    source:"Tabell A-22 · Luft som ideell gass",
     calibration:{
       T:1000,
       P:1e5,
@@ -115,9 +117,9 @@ export const TABLE_REFERENCE_PROFILES={
   Ammonia:{
     id:"ammonia-tables-a13-a15",
     fluid:"Ammonia",
-    label:"Ammonia · Tables A-13 / A-14 / A-15",
-    shortLabel:"Ammonia A-13–A-15",
-    source:"Course Tables A-13 to A-15 · Saturated and Superheated Ammonia",
+    label:"Ammoniakk · tabell A-13 / A-14 / A-15",
+    shortLabel:"Ammoniakk A-13–A-15",
+    source:"Tabell A-13 til A-15 · Mettet og overhetet ammoniakk",
     calibration:{
       T:243.15,
       P:1e5,
@@ -137,34 +139,34 @@ export const TABLE_REFERENCE_PROFILES={
 
 export const COURSE_TABLE_CONFIGS={
   Air:{
-    label:"Air · Table A-22",
+    label:"Luft · tabell A-22",
     tables:[
-      {id:"A-22",label:"Ideal-gas properties of air",mode:"ideal-gas",defaultRows:"300\n400\n600\n800\n1000\n1200",inputHint:"One temperature per line",temperatureBasis:"K",pressurePa:1e5}
+      {id:"A-22",label:"Luft som ideell gass",mode:"ideal-gas",defaultRows:"300\n400\n600\n800\n1000\n1200",inputHint:"One temperature per line",temperatureBasis:"K",pressurePa:1e5}
     ]
   },
   Water:{
-    label:"Water · Tables A-2 / A-3 / A-4 / A-5",
+    label:"Vann · tabell A-2 / A-3 / A-4 / A-5",
     tables:[
-      {id:"A-2",label:"Saturated water · temperature table",mode:"sat-T",defaultRows:"1\n20\n50\n100",inputHint:"One temperature per line"},
-      {id:"A-3",label:"Saturated water · pressure table",mode:"sat-P",defaultRows:"0.5\n1\n5\n10",inputHint:"One pressure per line"},
-      {id:"A-4",label:"Superheated water vapour",mode:"superheated",defaultRows:"150,1\n200,5\n400,10",inputHint:"Temperature, pressure per line"},
-      {id:"A-5",label:"Compressed liquid water",mode:"compressed",defaultRows:"25,50\n100,100\n200,200",inputHint:"Temperature, pressure per line"}
+      {id:"A-2",label:"Mettet vann · etter temperatur",mode:"sat-T",defaultRows:"1\n20\n50\n100",inputHint:"One temperature per line"},
+      {id:"A-3",label:"Mettet vann · etter trykk",mode:"sat-P",defaultRows:"0.5\n1\n5\n10",inputHint:"One pressure per line"},
+      {id:"A-4",label:"Overhetet vanndamp",mode:"superheated",defaultRows:"150,1\n200,5\n400,10",inputHint:"Temperature, pressure per line"},
+      {id:"A-5",label:"Underkjølt vann",mode:"compressed",defaultRows:"25,50\n100,100\n200,200",inputHint:"Temperature, pressure per line"}
     ]
   },
   Ammonia:{
-    label:"Ammonia · Tables A-13 / A-14 / A-15",
+    label:"Ammoniakk · tabell A-13 / A-14 / A-15",
     tables:[
-      {id:"A-13",label:"Saturated ammonia · temperature table",mode:"sat-T",defaultRows:"-40\n-20\n0\n20",inputHint:"One temperature per line"},
-      {id:"A-14",label:"Saturated ammonia · pressure table",mode:"sat-P",defaultRows:"1\n5\n10\n15",inputHint:"One pressure per line"},
-      {id:"A-15",label:"Superheated ammonia vapour",mode:"superheated",defaultRows:"-20,1\n20,5\n100,10",inputHint:"Temperature, pressure per line"}
+      {id:"A-13",label:"Mettet ammoniakk · etter temperatur",mode:"sat-T",defaultRows:"-40\n-20\n0\n20",inputHint:"One temperature per line"},
+      {id:"A-14",label:"Mettet ammoniakk · etter trykk",mode:"sat-P",defaultRows:"1\n5\n10\n15",inputHint:"One pressure per line"},
+      {id:"A-15",label:"Overhetet ammoniakk",mode:"superheated",defaultRows:"-20,1\n20,5\n100,10",inputHint:"Temperature, pressure per line"}
     ]
   },
   R134a:{
-    label:"R134a · Tables A-10 / A-11 / A-12",
+    label:"R134a · tabell A-10 / A-11 / A-12",
     tables:[
-      {id:"A-10",label:"Saturated R134a · temperature table",mode:"sat-T",defaultRows:"-30\n-10\n10\n30",inputHint:"One temperature per line"},
-      {id:"A-11",label:"Saturated R134a · pressure table",mode:"sat-P",defaultRows:"1\n3\n6\n10",inputHint:"One pressure per line"},
-      {id:"A-12",label:"Superheated R134a vapour",mode:"superheated",defaultRows:"-10,2\n20,5\n60,10",inputHint:"Temperature, pressure per line"}
+      {id:"A-10",label:"Mettet R134a · etter temperatur",mode:"sat-T",defaultRows:"-30\n-10\n10\n30",inputHint:"One temperature per line"},
+      {id:"A-11",label:"Mettet R134a · etter trykk",mode:"sat-P",defaultRows:"1\n3\n6\n10",inputHint:"One pressure per line"},
+      {id:"A-12",label:"Overhetet R134a",mode:"superheated",defaultRows:"-10,2\n20,5\n60,10",inputHint:"Temperature, pressure per line"}
     ]
   }
 };
@@ -191,22 +193,22 @@ export function courseTableConfig(fluid){
     Propane:"-40\n-20\n0\n20"
   };
   return {
-    label:`${fluid} · native CoolProp basis`,
+    label:`${FLUID_NAMES[fluid]||fluid} · CoolProps egen referanse`,
     native:true,
     tables:[
       {
         id:"Native-TP",
-        label:"Native T-P property table",
+        label:"Egenskaper etter temperatur og trykk",
         mode:"native-tp",
         defaultRows:lowT?"-100,1\n-50,5\n0,10":"0,1\n25,1\n100,5\n200,10",
         inputHint:"Temperature, pressure per line"
       },
       ...(phaseChange?[
-        {id:"Native-sat-T",label:"Saturation · temperature",
+        {id:"Native-sat-T",label:"Metning · etter temperatur",
           mode:"sat-T",defaultRows:saturationTemperatures[fluid]},
-        {id:"Native-sat-P",label:"Saturation · pressure",
+        {id:"Native-sat-P",label:"Metning · etter trykk",
           mode:"sat-P",defaultRows:fluid==="CO2"?"6\n10\n20\n40":"1\n2\n5\n10"},
-        {id:"Native-vapour",label:"Vapour · T/P property table",
+        {id:"Native-vapour",label:"Damp · etter temperatur og trykk",
           mode:"superheated",defaultRows:lowT?"-50,1\n0,3\n50,5":"25,1\n60,2\n100,5"}
       ]:[])
     ]
@@ -214,7 +216,7 @@ export function courseTableConfig(fluid){
 }
 
 export function courseTableLabel(fluid){
-  return courseTableConfig(fluid)?.label||`${fluid||"Fluid"} · native CoolProp basis`;
+  return courseTableConfig(fluid)?.label||`${fluid||"Stoff"} · CoolProps egen referanse`;
 }
 
 export function courseTableById(fluid,tableId){
@@ -262,13 +264,13 @@ function parseReferenceScalars(text){
     const value=Number(line.split(/[,;\s]+/)[0]);
     return Number.isFinite(value)
       ?{index:index+1,status:"OK",value}
-      :{index:index+1,status:"FAIL",raw:line,error:"Need one numeric value"};
+      :{index:index+1,status:"FAIL",raw:line,error:"Trenger ett tall"};
   });
 }
 
 function referenceValue(engine,fluid,prop,input1,value1,input2,value2,bookBasis){
   const raw=Number(engine.propsSI(prop,input1,value1,input2,value2,fluid));
-  if(!Number.isFinite(raw))throw new Error(`${prop} returned a non-finite value`);
+  if(!Number.isFinite(raw))throw new Error(`${prop} ga ingen endelig verdi`);
   return applyBookBasis(engine,fluid,prop,raw,bookBasis);
 }
 
@@ -276,7 +278,7 @@ function saturatedReferenceRow(engine,{fluid,inputKey,inputValueSI,units,bookBas
   const other=inputKey==="T"?"P":"T";
   const q=(quality,prop)=>referenceValue(engine,fluid,prop,inputKey,inputValueSI,"Q",quality,bookBasis);
   const rawOther=Number(engine.propsSI(other,inputKey,inputValueSI,"Q",0,fluid));
-  if(!Number.isFinite(rawOther))throw new Error(`${other} returned a non-finite value`);
+  if(!Number.isFinite(rawOther))throw new Error(`${other} ga ingen endelig verdi`);
   const densityF=q(0,"D"),densityG=q(1,"D");
   return {
     Row:index,
@@ -301,9 +303,9 @@ export function computeCourseReferenceTable(engine,{
   units=DEFAULT_UNITS,
   bookBasis=false
 }={}){
-  if(!engine?.propsSI)throw new Error("CoolProp engine is not ready");
+  if(!engine?.propsSI)throw new Error("CoolProp er ikke lastet ennå");
   const table=courseTableById(fluid,tableId);
-  if(!table)throw new Error(`Reference table ${tableId||""} is not configured for ${fluid||"this fluid"}`);
+  if(!table)throw new Error(`Tabell ${tableId||""} finnes ikke for ${fluid||"dette stoffet"}`);
 
   if(table.mode==="ideal-gas"){
     return parseReferenceScalars(rows).map(parsed=>{
@@ -312,7 +314,7 @@ export function computeCourseReferenceTable(engine,{
         const temperatureK=table.temperatureBasis==="K"
           ?Number(parsed.value)
           :inputToSI("T",parsed.value,units);
-        if(!(temperatureK>0))throw new Error("Temperature must be above 0 K");
+        if(!(temperatureK>0))throw new Error("Temperaturen må være over 0 K");
         const pressurePa=Number(table.pressurePa||1e5);
         const state=computeStateSI(engine,{
           fluid,input1:"T",value1SI:temperatureK,input2:"P",value2SI:pressurePa,units,bookBasis
@@ -395,7 +397,7 @@ export function unitLabel(param,units={}){
 
 export function inputToSI(param,value,units={}){
   const v=Number(value);
-  if(!Number.isFinite(v))throw new Error(`Invalid ${param} input`);
+  if(!Number.isFinite(v))throw new Error(`Ugyldig verdi for ${param}`);
   const u=unitsWithDefaults(units);
   if(param==="P"){
     if(u.pressure==="bar")return v*1e5;
@@ -502,14 +504,14 @@ export function phaseDescription(raw){
   const normalized=Number.isFinite(numeric)&&String(raw).trim()!==""?
     (COOLPROP_PHASE_INDEX[Math.round(numeric)]||"unknown"):
     String(raw||"").toLowerCase();
-  if(normalized.includes("twophase"))return "Two-phase";
-  if(normalized.includes("critical_point"))return "Critical point";
-  if(normalized.includes("supercritical_gas"))return "Supercritical gas";
-  if(normalized.includes("supercritical_liquid"))return "Supercritical liquid";
-  if(normalized.includes("supercritical"))return "Supercritical";
-  if(normalized.includes("gas"))return "Gas / superheated vapour";
-  if(normalized.includes("liquid"))return "Liquid / subcooled";
-  return normalized&&normalized!=="unknown"&&normalized!=="not_imposed"?String(raw):"Unknown";
+  if(normalized.includes("twophase"))return "Tofase";
+  if(normalized.includes("critical_point"))return "Kritisk punkt";
+  if(normalized.includes("supercritical_gas"))return "Superkritisk gass";
+  if(normalized.includes("supercritical_liquid"))return "Superkritisk væske";
+  if(normalized.includes("supercritical"))return "Superkritisk";
+  if(normalized.includes("gas"))return "Gass / overhetet damp";
+  if(normalized.includes("liquid"))return "Væske / underkjølt";
+  return normalized&&normalized!=="unknown"&&normalized!=="not_imposed"?String(raw):"Ukjent";
 }
 
 export function tableReferenceProfile(fluid){
@@ -565,7 +567,7 @@ export function courseCalibrationSummary(engine,fluid,{energyTolerance=500,entro
   if(!config)return {fluid,status:"unavailable",tables:[]};
   const profile=tableReferenceProfile(fluid);
   if(!profile)return {fluid,status:"native-only",tables:config.tables,
-    note:"No independently sourced course-table checkpoint calibration. Values use native CoolProp thermodynamic reference."};
+    note:"Tabellverdiene er ikke kontrollert mot læreboktabeller. Verdiene bruker CoolProps egen referanse."};
   const rows=verifyTableReference(engine,fluid).map(point=>{
     const dH=Number(point.errors.H),dU=Number(point.errors.U),dS=Number(point.errors.S);
     const valid=[point.errors.H,point.errors.U,point.errors.S].every(
@@ -580,12 +582,12 @@ export function courseCalibrationSummary(engine,fluid,{energyTolerance=500,entro
     profileId:profile.id,profileLabel:profile.label,source:profile.source,
     calibration:profile.calibration,tables:config.tables,rows,
     energyTolerance,entropyTolerance,
-    note:"A constant H/U/S reference shift is aligned at one anchor state. This does not transform a real-fluid EOS into an ideal-gas textbook table."};
+    note:"H, U og S er flyttet med en konstant slik at ett tilstandspunkt stemmer med tabellen. Det gjør ikke CoolProps reelle gass om til lærebokens ideelle gass."};
 }
 
 export function verifyTableReference(engine,fluid="Air"){
   const profile=tableReferenceProfile(fluid);
-  if(!profile)throw new Error(`No table reference profile for ${fluid}`);
+  if(!profile)throw new Error(`Ingen tabellreferanse for ${fluid}`);
   return profile.checkpoints.map(reference=>{
     const values={},errors={};
     const inputs=reference.inputs||profile.calibration.inputs||["T",reference.T,"P",profile.calibration.P];
@@ -614,8 +616,8 @@ export function computeStateSI(engine,{
   units=DEFAULT_UNITS,
   bookBasis=false
 }){
-  if(!engine?.propsSI)throw new Error("CoolProp engine is not ready");
-  if(input1===input2)throw new Error("Choose two different independent properties");
+  if(!engine?.propsSI)throw new Error("CoolProp er ikke lastet ennå");
+  if(input1===input2)throw new Error("Velg to forskjellige, uavhengige størrelser");
 
   const engineValuesSI={};
   const valuesSI={};
@@ -687,8 +689,8 @@ export function saturationWarning(engine,{
       pressure:pressureInput,
       temperature:temperatureInput,
       message:deltaK<.5
-        ?"P and T are at or extremely close to saturation. P and T alone do not determine vapour quality in the two-phase region; use Q, H, S or D as an independent property."
-        :"P and T are close to saturation. If the state is two-phase, add Q, H, S or D to determine the state unambiguously."
+        ?"P og T ligger på eller svært nær metning. I tofaseområdet bestemmer ikke P og T dampkvaliteten; bruk Q, H, S eller D i stedet for den ene."
+        :"P og T ligger nær metning. Er tilstanden tofase, må du bruke Q, H, S eller D for å bestemme den entydig."
     };
   }catch{
     return null;
@@ -722,7 +724,7 @@ export function parseBatchRows(text){
   return String(text||"").split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map((line,index)=>{
     const values=line.split(/[,;\s]+/).filter(Boolean).map(Number);
     if(values.length<2||!Number.isFinite(values[0])||!Number.isFinite(values[1])){
-      return {index:index+1,status:"FAIL",error:"Need two valid numeric values",raw:line};
+      return {index:index+1,status:"FAIL",error:"Trenger to gyldige tall",raw:line};
     }
     return {index:index+1,status:"OK",value1:values[0],value2:values[1],raw:line};
   });
@@ -737,7 +739,7 @@ export function computeBatch(engine,{
   bookBasis=false
 }){
   const pair=batchFormat(format);
-  if(!pair)throw new Error(`Unsupported batch format: ${format}`);
+  if(!pair)throw new Error(`Formatet ${format} støttes ikke`);
   const [input1,input2]=pair;
   return parseBatchRows(rows).map(parsed=>{
     if(parsed.status!=="OK")return parsed;
@@ -770,10 +772,10 @@ export function computeTable4(engine,{
   rows="",
   units=DEFAULT_UNITS
 }){
-  if(!engine?.propsSI)throw new Error("CoolProp engine is not ready");
-  if(!["TP","PT"].includes(format))throw new Error("Table 4 requires T/P or P/T input");
+  if(!engine?.propsSI)throw new Error("CoolProp er ikke lastet ennå");
+  if(!["TP","PT"].includes(format))throw new Error("Tabell 4 krever T/P eller P/T");
   const R=TABLE4_R_SPEC[fluid];
-  if(!Number.isFinite(R))throw new Error(`Missing legacy R_spec for ${fluid}`);
+  if(!Number.isFinite(R))throw new Error(`Mangler gasskonstant R for ${fluid}. Tabell 4 finnes for luft, vann, nitrogen og CO₂.`);
 
   return parseBatchRows(rows).map(parsed=>{
     if(parsed.status!=="OK")return parsed;
@@ -782,10 +784,10 @@ export function computeTable4(engine,{
     try{
       const temperatureK=inputToSI("T",temperatureRaw,units);
       const pressurePa=inputToSI("P",pressureRaw,units);
-      if(!(temperatureK>0)||!(pressurePa>0))throw new Error("Invalid T/P");
+      if(!(temperatureK>0)||!(pressurePa>0))throw new Error("Ugyldig T/P");
       const vIdeal=R*temperatureK/pressurePa;
       const density=engine.propsSI("D","T",temperatureK,"P",pressurePa,fluid);
-      if(!(Number.isFinite(density)&&density>0))throw new Error("Invalid density");
+      if(!(Number.isFinite(density)&&density>0))throw new Error("Ugyldig tetthet");
       const vReal=1/density;
       const diffPercent=Math.abs(vReal-vIdeal)/vIdeal*100;
       const Z=vReal/vIdeal;
@@ -826,25 +828,25 @@ export function computeProcess(engine,{
   try{
     const state=computeState(engine,{...start,fluid,units,bookBasis});
     previous=state;
-    results.push({step:1,description:start.description||"Point 1",status:"OK",state});
+    results.push({step:1,description:start.description||"Punkt 1",status:"OK",state});
   }catch(error){
-    return [{step:1,description:start.description||"Point 1",status:"FAIL",error:String(error?.message||error)}];
+    return [{step:1,description:start.description||"Punkt 1",status:"FAIL",error:String(error?.message||error)}];
   }
 
   for(let index=0;index<steps.length;index++){
     const step=steps[index];
     const rule=PROCESS_TYPES[step.processType];
     if(!rule){
-      results.push({step:index+2,description:step.description||`Point ${index+2}`,status:"FAIL",error:"Unsupported process type"});
+      results.push({step:index+2,description:step.description||`Punkt ${index+2}`,status:"FAIL",error:"Ukjent prosesstype"});
       previous=null;
       continue;
     }
     if(!previous){
-      results.push({step:index+2,description:step.description||`Point ${index+2}`,status:"FAIL",error:"Previous point is unavailable"});
+      results.push({step:index+2,description:step.description||`Punkt ${index+2}`,status:"FAIL",error:"Forrige punkt mangler"});
       continue;
     }
     if(!rule.targets.includes(step.targetType)){
-      results.push({step:index+2,description:step.description||`Point ${index+2}`,status:"FAIL",error:`${step.targetType} is not valid for ${step.processType}`});
+      results.push({step:index+2,description:step.description||`Punkt ${index+2}`,status:"FAIL",error:`${step.targetType} kan ikke brukes i denne prosessen`});
       previous=null;
       continue;
     }
@@ -853,7 +855,7 @@ export function computeProcess(engine,{
       engine,fluid,rule.constant,previous.valuesSI[rule.constant],bookBasis
     );
     if(!Number.isFinite(constantValue)){
-      results.push({step:index+2,description:step.description||`Point ${index+2}`,status:"FAIL",error:`Previous ${rule.constant} is unavailable`});
+      results.push({step:index+2,description:step.description||`Punkt ${index+2}`,status:"FAIL",error:`Forrige punkt mangler ${rule.constant}`});
       previous=null;
       continue;
     }
@@ -870,9 +872,9 @@ export function computeProcess(engine,{
         units,bookBasis
       });
       previous=state;
-      results.push({step:index+2,description:step.description||`Point ${index+2}`,status:"OK",processType:step.processType,state});
+      results.push({step:index+2,description:step.description||`Punkt ${index+2}`,status:"OK",processType:step.processType,state});
     }catch(error){
-      results.push({step:index+2,description:step.description||`Point ${index+2}`,status:"FAIL",error:String(error?.message||error)});
+      results.push({step:index+2,description:step.description||`Punkt ${index+2}`,status:"FAIL",error:String(error?.message||error)});
       previous=null;
     }
   }
