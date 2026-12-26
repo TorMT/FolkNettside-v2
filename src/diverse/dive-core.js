@@ -258,7 +258,7 @@ export function filterDiveFeatures(features,{query="",level="all",kind="all",qua
     if(source!=="all"){
       const ids=String(p.Kilde_IDer||"").toLowerCase(),id=String(p.ID||feature?.id||"");
       if(source==="original"&&!diveOriginalId(id))return false;
-      if(source==="local"&&!/pingvin|scarsbrook|dykkekart|reefradar/.test(ids))return false;
+      if(source==="local"&&!/pingvin|scarsbrook|dykkekart|reefradar|dykkesiden/.test(ids))return false;
       if(source==="gbif"&&!/(^|;)gbif(;|$)/.test(ids))return false;
       if(source==="opendivemap"&&!ids.includes("opendivemap")&&!id.startsWith("OD"))return false;
       if(source==="osm"&&!ids.includes("openstreetmap")&&!id.startsWith("OS"))return false;
