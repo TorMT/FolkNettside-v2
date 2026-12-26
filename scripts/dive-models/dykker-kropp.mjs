@@ -124,7 +124,10 @@ export function base(x, y, z) {
   if (z > .34) d = smin(d, deltoid(a, y, z), .04);
   return d;
 }
-export function body(x, y, z) {
+export const body = (x, y, z) => smoothBody(x, y, z) + folds(x, y, z);
+/** The outside of the suit without its creases, and the harness's own bed: what webbing lies on. */
+export const harnessBed = (x, y, z) => Math.min(base(x, y, z), smoothBody(x, y, z) + .4 * folds(x, y, z));
+function smoothBody(x, y, z) {
   const a = Math.abs(x);
   let d = torso(x, y, z);
   // Legs join each other only at the crotch.
@@ -132,7 +135,7 @@ export function body(x, y, z) {
   legs = smin(legs, boot(a, y, z), .012);
   d = smin(d, legs, .034);
   d = smin(d, armOnly(a, y, z) - armLoose(a, y, z), .034);
-  return d + folds(x, y, z);
+  return d;
 }
 
 /* ---------- panels ---------- */
@@ -153,6 +156,12 @@ function panel(x, y, z) {
   return Math.max(yoke, forearm, sides, seat);
 }
 const bootsAt = (x, y, z) => Math.min(y - .128, -.4 - z);
+
+/** The forearm ends inside the glove, so it can never show through it. */
+const insideGloves = (x, y, z) => {
+  const [d, t] = segment(V(Math.abs(x), y, z), E, W);
+  return d < .075 && z > .78 ? t - .855 : -1;
+};
 
 /* ---------- surface tools ---------- */
 /** Webbing or tape lying on the surface f, following it across its width. */
@@ -294,7 +303,8 @@ function pockets() {
 export function drysuit() {
   const whole = solid(body, [-.32, -.27, -.66], [.32, .34, .96], .0046, .00055);
   const [notBoots, boots] = cut(whole, bootsAt);
-  const [suit, panels] = cut(notBoots, panel);
+  const [inSight] = cut(notBoots, insideGloves);
+  const [suit, panels] = cut(inSight, panel);
   const zip = zipper();
   return {
     suit, panels, seams: piping(panels), boots: merge([boots, ...trim()]), zipTape: zip.tape, zipTeeth: zip.teeth,
