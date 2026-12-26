@@ -25,7 +25,7 @@
 .dy-utstyr-bubble{fill:rgb(255 179 92/.85);stroke:#ffe4c2;stroke-width:1.5}
 .dy-utstyr-water{fill:#1481ad;opacity:.45}
 .dy-utstyr-diaphragm,.dy-utstyr-flap{stroke:#ffd7a6;stroke-width:6}
-.dy-utstyr-valve{fill:#062230;stroke:#fff}
+.dy-utstyr-valve{fill:#062230;stroke:#fff}.dy-utstyr-valve.is-on{fill:#ffb35c;stroke:#ffb35c}
 .dy-utstyr-pulse{stroke:#ffb35c}
 .dy-utstyr-cell{fill:#ffb35c;stroke:none;opacity:.85}
 .dy-utstyr-beam{fill:rgb(255 255 255/.18)}
@@ -51,11 +51,6 @@
 
 .dy-page-utstyr section[id],.dy-page-utstyr article[id]{scroll-margin-top:70px}
 .dy-page-utstyr h2:focus,.dy-page-utstyr h3:focus{outline:none}
-.dy-utstyr-library{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;padding:8px 0 4px}
-.dy-utstyr-library button{display:grid;justify-items:center;align-content:start;gap:6px;min-height:112px;padding:12px 8px;border:1px solid rgb(255 255 255/.22);border-radius:14px;background:rgb(255 255 255/.07);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
-.dy-utstyr-library button:hover{background:rgb(255 255 255/.15);border-color:#ffb35c}
-.dy-utstyr-library svg{width:84px;height:63px}
-.dy-utstyr-far{opacity:.6}
 .dy-utstyr-mark circle{fill:#062230;stroke:#fff;stroke-width:2.5}.dy-utstyr-mark text{fill:#fff;font-size:26px;font-weight:700;text-anchor:middle}
 .dy-utstyr-mark.is-on circle{fill:#ffb35c;stroke:#ffb35c}.dy-utstyr-mark.is-on text{fill:#23150a}
 .dy-utstyr-steps{margin:0 0 16px;padding:0;list-style:none;counter-reset:step}
@@ -72,6 +67,30 @@
 .dy-utstyr-north{fill:#ffb35c}.dy-utstyr-south{fill:#fff}
 .dy-utstyr-readout{fill:#fff;font-size:24px;font-weight:700;text-anchor:middle;font-variant-numeric:tabular-nums}
 .dy-utstyr-low{fill:none;stroke:#ffb35c;stroke-width:9}
-.dy-utstyr-stage>svg.dy-utstyr-compass,.dy-utstyr-stage>svg.dy-utstyr-mask,.dy-utstyr-stage>svg.dy-utstyr-lead{max-width:340px}
-.dy-utstyr-stage>svg.dy-utstyr-buoy{max-width:380px}
+.dy-utstyr-stage>svg.dy-utstyr-compass{max-width:340px}.dy-utstyr-stage>svg.dy-utstyr-mask{max-width:420px}
+.dy-utstyr-split.is-wide{grid-template-columns:minmax(0,1fr)}.dy-utstyr-stage>svg.dy-utstyr-buoy,.dy-utstyr-stage>svg.dy-utstyr-weights{max-width:760px}
+.dy-utstyr-depth{fill:#fff;font-size:32px;font-weight:700;font-variant-numeric:tabular-nums}
+.dy-utstyr-skin{fill:#1b5d78;stroke:#e8f4fa;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.dy-utstyr-drop{fill:#8fdcf5}
 .dy-utstyr-readout.is-small{font-size:19px}
+/* The 3D stage at the top (src/dykking/gear-stage.js). The frame comes from project-scene.css. */
+.dy-page-utstyr{padding-top:0;overflow-x:clip}
+.dg{margin-bottom:0;background:linear-gradient(#0f5d78,#07303f 46%,var(--ps-ground))}
+.dg .ps-stage::after{width:46%;background:linear-gradient(90deg,rgb(6 32 44/.72) 50%,transparent)}
+.dg .ps-glow{opacity:.3;background:radial-gradient(closest-side,#58c4e6,transparent)}
+.dg-bubbles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dg .ps-callouts span{pointer-events:auto;cursor:pointer}
+.dg .ps-features li>button{min-height:46px;padding:6px 0;font-size:17px}
+.dg .ps-others button{display:flex;align-items:center;min-height:50px;padding:0;border:0;border-radius:0;background:none;color:#d5e8f0;font-weight:600;white-space:nowrap}
+.dg .ps-others button[aria-current]{color:var(--ps-accent);box-shadow:inset 0 -2px var(--ps-accent)}
+@media(max-width:760px){
+  .dg{overflow:clip}
+  .dg .ps-stage{position:sticky;top:56px;z-index:2;height:48vh;background:linear-gradient(#0c4d64,#07303f)}
+  .dg .ps-others{order:0;margin:8px -18px 0;padding:0 18px;border:0}
+}
+@media(max-width:760px){.dg .ps-others{align-self:stretch;min-width:0}}
+.dg h1{font-size:clamp(32px,3.2vw,46px);overflow-wrap:normal}
+.dg .dg-closer{display:block;min-height:44px;padding:0;border:0;background:none;color:var(--ps-accent);font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:4px}
+.dg .ps-apart{margin-top:10px}
+@media(min-width:761px){.dg .ps-features{max-height:max(300px,calc(100vh - 520px));overflow-y:auto;padding-right:12px;scrollbar-width:thin;scrollbar-color:rgb(255 255 255/.4) transparent}}
+#dg-title:focus{outline:none}

@@ -1,6 +1,6 @@
 # Plan for Dykking
 
-Samlesiden `#/dykking` er ute med kartet og fem av seks deler. Resten bygges som egne pakker, slik at flere agenter kan jobbe samtidig uten å røre de samme filene.
+Samlesiden `#/dykking` er ute med kartet og alle seks deler. Resten bygges som egne pakker, slik at flere agenter kan jobbe samtidig uten å røre de samme filene.
 
 ## Mål
 
@@ -14,7 +14,7 @@ En dykker på CMAS P1–P2 skal kunne se hvordan utstyret virker, øve på tekni
 | Dykkekart | `/diverse/diving` | – | Ute |
 | Utstyret | `/dykking/utstyr` | A | Ute |
 | Teknikk | `/dykking/teknikk` | B | Ute |
-| Øvelser | `/dykking/ovelser` | C | Bygget, venter på animasjonene |
+| Øvelser | `/dykking/ovelser` | C | Ute |
 | Planlegg dykket | `/dykking/planlegg` | D | Ute |
 | Øv til eksamen | `/dykking/eksamen` | E | Ute |
 | Nitrox og gassblanding | `/dykking/gass` | F | Ute |
@@ -118,3 +118,12 @@ En pakke er ferdig når den virker på 320 px uten vannrett rulling, uten mus, m
 ## Kilder
 
 Forbundets P2-moduler 1–6, øktplaner nivå 1 på slides.com, blenderkurs fra forbundet og boka fra Dansk Sportsdykker Forbund. Bare fakta brukes.
+
+## 3D-modellene
+
+Forsiden og «Utstyret» bruker samme motor som prosjektsidene (`src/projects/scene-engine.js`). Modellene er egne og lages med skriptene i `scripts/dive-models/`, for eksempel `DIVE_MODULES=<mappe med node_modules> node scripts/dive-models/vest.mjs`. Mappen må ha three, @gltf-transform og meshoptimizer. Resultatet ligger i `assets/models/dykking-*.glb`, og bildet som vises uten WebGL, ligger i `assets/scenes/`.
+
+- `src/dykking/gear-scenes.js`: tekst, vinkel og bevegelse for hver del. Nye deler trenger bare en linje her. Testen stopper hvis delen ikke finnes i modellen.
+- `src/dykking/gear-stage.js`: scenen øverst på «Utstyret».
+- `src/dykking/hub-scene.js`: dykkeren bak forsiden. `show` og `turn` i `dykking-sections.js` sier hva som lyser opp.
+- `src/dykking/driller*.js`: de animerte øvelsene.

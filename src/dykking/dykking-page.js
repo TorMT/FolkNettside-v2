@@ -1,14 +1,11 @@
 // The front page of the diving section: one part per depth, with a gauge that
 // follows the reader down.
+import {createDiverScene} from "./hub-scene.js";
 import {DIVE_SECTIONS,depthAtScroll,waterAt} from "./dykking-sections.js";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const num=(value,digits)=>value.toLocaleString("nb-NO",{minimumFractionDigits:digits,maximumFractionDigits:digits});
 
-const STEPS=[
-  ["Ute nå","Kart, utstyr, teknikk, planlegging, øving til eksamen og nitrox."],
-  ["Snart","Øvelsene, med animasjoner av hvert grep."]
-];
 
 function sectionHTML(item){
   return `<section class="dy-part" id="dy-${esc(item.id)}" data-dy-depth="${item.depth}" aria-labelledby="dy-${esc(item.id)}-title">
@@ -23,19 +20,17 @@ function sectionHTML(item){
 }
 
 export function dykkingPageHTML(){
-  return `<main class="dy" id="main" tabindex="-1" lang="nb">
+  return `<main class="dy dy-hub" id="main" tabindex="-1" lang="nb">
     <header class="dy-top"><h1>Dykking</h1>
-      <p>Kart, utstyr, teknikk og øving til eksamen på ett sted. Bla nedover, så følger måleren dybden.</p></header>
+      <p>Kart, utstyr, teknikk og øving til eksamen på ett sted. Bla nedover, så følger dykkeren og måleren dybden.</p></header>
+    <div class="dy-scene" data-dy-scene aria-hidden="true"><img src="./assets/scenes/dykking-dykker.webp" alt="" decoding="async"><canvas data-dy-diver></canvas><canvas data-dy-breath></canvas></div>
     <div class="dy-water">
       <div class="dy-gauge" aria-hidden="true">
         <svg viewBox="0 0 120 120"><circle class="dy-full" cx="60" cy="60" r="52"/><circle class="dy-air" cx="60" cy="60" r="52" data-dy-air/></svg>
         <p><strong data-dy-now>0 m</strong><span data-dy-bar>1,0 bar</span><span data-dy-litre>1 liter luft blir 1,00 liter</span></p>
       </div>
       <div class="dy-parts">${DIVE_SECTIONS.map(sectionHTML).join("")}</div>
-      <section class="dy-plan" aria-labelledby="dy-plan-title"><h2 id="dy-plan-title">Slik bygges siden</h2>
-        <ol>${STEPS.map(([name,text])=>`<li><strong>${esc(name)}</strong><span>${esc(text)}</span></li>`).join("")}</ol>
-        <p>Siden er laget for repetisjon og erstatter ikke kurs eller instruktør. Følg det du har lært, og dykk innenfor sertifikatet ditt.</p>
-      </section>
+      <p class="dy-plan">Siden er laget for repetisjon og erstatter ikke kurs eller instruktør. Følg det du har lært, og dykk innenfor sertifikatet ditt.</p>
     </div>
   </main>`;
 }
@@ -43,6 +38,7 @@ export function dykkingPageHTML(){
 export function mountDykkingPage(root){
   const parts=[...root.querySelectorAll("[data-dy-depth]")],find=name=>root.querySelector(`[data-dy-${name}]`);
   const air=find("air"),now=find("now"),bar=find("bar"),litre=find("litre");
+  const diver=createDiverScene(find("scene"));
   let frame=0;
   const draw=()=>{
     frame=0;
@@ -50,11 +46,12 @@ export function mountDykkingPage(root){
     const depth=depthAtScroll(line,stops),{pressure,litres}=waterAt(depth);
     // The area of a ball follows its radius, its volume the cube of it.
     air.setAttribute("r",(52*Math.cbrt(litres)).toFixed(1));
+    diver.show(DIVE_SECTIONS[parts.findLastIndex(part=>part.getBoundingClientRect().top<line+60)]);
     now.textContent=`${Math.round(depth)} m`;bar.textContent=`${num(pressure,1)} bar`;litre.textContent=`1 liter luft blir ${num(litres,2)} liter`;
   };
   const queue=()=>{frame||=requestAnimationFrame(draw)};
   addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue);draw();
-  return ()=>{removeEventListener("scroll",queue);removeEventListener("resize",queue);cancelAnimationFrame(frame)};
+  return ()=>{removeEventListener("scroll",queue);removeEventListener("resize",queue);cancelAnimationFrame(frame);diver.stop()};
 }
 
 /** Loads one page under /dykking with its style. */

@@ -480,3 +480,7 @@ Branch `feat/dykking-sider`: `#/dykking/utstyr`, `teknikk`, `planlegg`, `eksamen
 - Served from `src/vendor/`: three.js, JSZip, Kekule, KaTeX, highlight.js, PDF.js. Still external: Leaflet, the STEP reader, CoolProp helpers and
   Google sign-in where used.
 - After the redesign every function was tried in a browser and repaired, area by area.
+
+## Dykking i 3D og øvelsene — 2026-12-26
+
+Branch `feat/dykking-3d`: the diving front page has a 3D diver that turns and lights up a part per section, `#/dykking/utstyr` opens with a 3D stage (the whole diver, vest, regulator, twinset, buoy, mask and fins, instruments) with a line to every part, and `#/dykking/ovelser` is open with ten animated drills. `src/projects/scene-engine.js` got options for this (`alwaysLabels`, `keepParts`, `sway`, `follow`, `narrowFit`) and `turnTo`, `swell`, `anchor`, `facing`; project pages do not use them and look the same. Models are our own, made by `scripts/dive-models/`. The drill movements should be looked at by a diving instructor. Unit and Chrome tested at 390 and 1440 px.
