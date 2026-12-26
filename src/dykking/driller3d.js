@@ -297,7 +297,7 @@ function createMaskWater(T,diver){
       const wet=fraction>.004,{faces,tops}=wet?waterUnder(world,level):{faces:[],tops:[]};
       fill(meshes[0],fan(faces));fill(meshes[1],fan(tops));
       fill(meshes[2],tops.flatMap(f=>f.flatMap((a,i)=>{
-        const b=f[(i+1)%f.length],up=p=>[p[0],p[1]+.0022,p[2]];
+        const b=f[(i+1)%f.length],up=p=>[p[0],p[1]+.0028,p[2]];
         return [a,b,up(b),a,up(b),up(a)];
       })));
       const dry=waterUnder(flip(world),-level);
@@ -306,13 +306,14 @@ function createMaskWater(T,diver){
       const out=wet&&blow>.6;
       drops.count=out?70:0;
       if(out){
-        const lip=at(0,.064,.85).clone(),ahead=V().set(0,0,1).applyQuaternion(diver.quat("Hode"));
+        const turn=diver.quat("Hode"),ahead=V().set(0,0,1).applyQuaternion(turn),across=V().set(1,0,0).applyQuaternion(turn);
+        // Two streams, from the lower corners of the skirt and out past the mouthpiece.
+        const lips=[-1,1].map(x=>at(x*.046,.066,.858).clone());
         for(let i=0;i<70;i++){
-          const u=(clock*2.1+i/70)%1,side=Math.sin(i*12.9)*.022*(1+u);
-          dummy.position.copy(lip).addScaledVector(ahead,.012+u*.035+Math.sin(i*7.1)*.004);
-          dummy.position.y-=.004+u*u*.085+u*.012;
-          dummy.position.addScaledVector(V().set(1,0,0).applyQuaternion(diver.quat("Hode")),side);
-          dummy.scale.setScalar(.0036*(1-u*.55)*(.6+Math.abs(Math.sin(i*3.3))*.6));
+          const x=i%2?1:-1,u=(clock*1.7+i/70)%1;
+          dummy.position.copy(lips[i%2]).addScaledVector(ahead,.008+u*.03+Math.sin(i*7.1)*.004).addScaledVector(across,x*u*.055+Math.sin(i*12.9)*.005);
+          dummy.position.y-=.002+u*u*.07+u*.014;
+          dummy.scale.setScalar(.0054*(1-u*.6)*(.6+Math.abs(Math.sin(i*3.3))*.6));
           dummy.updateMatrix();drops.setMatrixAt(i,dummy.matrix);
         }
         drops.instanceMatrix.needsUpdate=true;
@@ -416,7 +417,7 @@ export async function createView(canvas,id,{lost=()=>{},data}={}){
   function maskAir(state,clock,delta){
     const top=water.update(state.water,clock,state.blow||0),d=cast.divers[0],head=pose.spots[0].mouth.q;
     const nose=d.at("Feste nese").add(new T.Vector3(0,.012,-.014).applyQuaternion(head));
-    air.step(delta,state.blow>.6?[{id:"nose",p:nose,rate:46,size:.0032,spread:.014,life:.7}]:[]);
+    air.step(delta,state.blow>.6?[{id:"nose",p:nose,rate:60,size:.0046,spread:.02,life:.9}]:[]);
     for(const b of air.list)b.y=Math.min(b.y,top-.006-b.r);
   }
   const advance=(state,clock,delta)=>{

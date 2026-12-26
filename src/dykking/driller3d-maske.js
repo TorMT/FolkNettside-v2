@@ -8,12 +8,12 @@ export const maske3d={
   // The left hand holds the mask, and the camera stands to the right, so the arm never comes in front.
   steps:[
     {see:["mask"],keys:[{water:.55}],move:2.2},
-    {see:["mask"],keys:[{aL:hand("maskTop"),cam:cam("face",-34,8,.8)}],move:1.6},
-    {see:["mask"],keys:[{aLook:look("up"),cam:cam("face",-56,-6,.72)}],move:1.8},
-    {see:["mask"],keys:[{blow:1,cam:cam("face",-44,-4,.62)},{water:.22},{water:0}],move:1.7,hold:2},
+    {see:["mask"],keys:[{aL:hand("maskTop"),cam:cam("face",-36,15,.75)}],move:1.6},
+    {see:["mask"],keys:[{aLook:look("up"),cam:cam("face",-30,34,.66)}],move:1.8},
+    {see:["mask"],keys:[{blow:1,cam:cam("face",-20,30,.5)},{water:.22},{water:0}],move:1.7,hold:2},
     {see:["mask"],keys:[{blow:0,aLook:look("ahead"),cam:cam("face",-28,12,.66)},{aL:hand("rest"),cam:cam("face",-34,10,1.5)}],move:1.3},
   ],
-  hud:s=>s.water>.01?`Vann i maska: ${s.water>.4?"halvfull":"på vei ut"}`:"Maska er tom",
+  hud:s=>s.water>.01?`Vann i maska: ${s.blow>.5?"på vei ut":s.water>.4?"halvfull":"renner inn"}`:"Maska er tom",
 };
 
 // ---- The water inside the mask ----
