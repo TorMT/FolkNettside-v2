@@ -259,3 +259,9 @@ main.study-catalog-page .study-catalog-course-section h2{font-size:26px;font-wei
 }
 .viewer-canvas :is(.python-workbench,.python-workbench-head,.python-cell,.python-cell-toolbar){min-width:0;max-width:100%}
 .viewer-canvas .python-workbench{grid-template-columns:minmax(0,1fr)}
+
+/* Touch targets in the 3D and circuit board tools on phones. */
+@media(max-width:760px){
+  .viewer .model-viewer-workbench :is(button,select,summary,input:not([type=checkbox],[type=range])),
+  .viewer .gv-seg button,.viewer .gv-btn{min-height:44px}
+}

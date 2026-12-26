@@ -116,8 +116,9 @@ export async function renderFusionPackage(container,buffer,name){
      const rendered=await renderModelWorkbench(three,model);
      if(disposed){rendered?.cleanup?.();return}
      modelCleanup=rendered?.cleanup||(()=>{});
-     status.textContent="3D · "+model.components.filter(part=>part.geometry).length+
-       " synlige deler fra "+(model.source.archiveEntries?
+     const shown=model.components.filter(part=>part.geometry).length;
+     status.textContent="3D · "+shown+
+       (shown===1?" synlig del fra ":" synlige deler fra ")+(model.source.archiveEntries?
          model.source.archiveEntries.length+" "+model.source.embeddedFormat+" legemer"+
          (model.source.omittedBodies?" (+"+model.source.omittedBodies+" ikke lastet)":""):
          model.source.archiveEntry+" ("+model.source.embeddedFormat+")")+

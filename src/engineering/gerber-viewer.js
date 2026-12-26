@@ -184,7 +184,7 @@ export function mountGerberViewer(root, {src = "", files = null, lang = "en", ti
     <div class="gv-stage"><canvas aria-label="${title ? title + ": " : ""}Gerber"></canvas><div class="gv-msg">${t.loading}</div><div class="gv-read"></div></div>
     <div class="gv-panel">
       <label class="gv-set" hidden>${t.board}<br><select></select></label>
-      <div class="gv-seg" role="group" aria-label="View"><button type="button" data-view="top" aria-pressed="true">${t.top}</button><button type="button" data-view="bottom" aria-pressed="false">${t.bottom}</button><button type="button" data-view="layers" aria-pressed="false">${t.layers}</button></div>
+      <div class="gv-seg" role="group" aria-label="Visning"><button type="button" data-view="top" aria-pressed="true">${t.top}</button><button type="button" data-view="bottom" aria-pressed="false">${t.bottom}</button><button type="button" data-view="layers" aria-pressed="false">${t.layers}</button></div>
       <div class="gv-layers"></div>
       <div><button type="button" class="gv-btn" data-fit>${t.fit}</button></div>
       <div class="gv-info"></div>
