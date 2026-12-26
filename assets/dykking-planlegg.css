@@ -1,0 +1,28 @@
+/* Planning the dive: the cylinder in zones, the drawn dive and the lists. */
+.dy-planlegg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;align-items:start;margin:20px 0}
+.dy-planlegg-grid.is-dive{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
+.dy-planlegg-row{display:flex;flex-wrap:wrap;gap:8px}
+.dy-planlegg-more{margin:0 0 16px}.dy-planlegg-more summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:600}
+.dy-planlegg-bottle{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:18px;align-items:center}
+.dy-tank{display:block;width:100%;height:auto;max-width:220px;margin:0 auto}
+.dy-planlegg-zones{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.dy-planlegg-zones li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px}.dy-planlegg-zones i{width:18px;height:18px;margin-top:4px;border-radius:5px}
+.dy-planlegg-zones span{display:grid;font-size:15px;color:#d5e8f0}.dy-planlegg-zones strong{font-size:17px;color:#fff}
+.dy-page .dy-planlegg-problem{color:#ffd7a6;font-weight:650}.dy-planlegg-problem:empty{display:none}
+.dy-planlegg-sums{max-width:46em;margin:0 0 18px;padding-left:22px;font-variant-numeric:tabular-nums}.dy-planlegg-sums li{margin-bottom:8px}
+.dy-planlegg-profile svg{display:block;width:100%;height:auto;margin-bottom:10px}
+.dy-planlegg-now{min-height:3.2em;font-variant-numeric:tabular-nums}
+.dy-planlegg-meters{display:grid;gap:18px;justify-items:center}.dy-planlegg-meters .dy-tank{max-width:120px}
+.dy-planlegg-gauge{width:160px;text-align:center}.dy-planlegg-gauge svg{display:block;width:100%}
+.dy-page .dy-planlegg-gauge p{margin:8px 0 0;font-size:28px;font-variant-numeric:tabular-nums}
+.dy-planlegg-points{margin:0;padding-left:22px}.dy-planlegg-points li{margin-bottom:6px}
+.dy-page .dy-planlegg-big{font-size:28px;font-weight:650;line-height:1.2}
+.dy-button:disabled{opacity:.5;cursor:default}
+.dy-planlegg-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin:0}
+.dy-planlegg-terms div{padding:14px 0;border-top:1px solid rgb(255 255 255/.22)}.dy-planlegg-terms dt{font-weight:700}.dy-planlegg-terms dd{margin:4px 0 0}
+.dy-planlegg-list{margin:0;padding:0;list-style:none}.dy-planlegg-list li{padding:10px 0;border-top:1px solid rgb(255 255 255/.22)}
+@media(max-width:760px){
+  .dy-planlegg-grid,.dy-planlegg-grid.is-dive,.dy-planlegg-terms{grid-template-columns:minmax(0,1fr)}
+  .dy-planlegg-meters{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}.dy-planlegg-gauge{width:100%;max-width:160px}
+}
+@media(max-width:380px){.dy-planlegg-bottle{grid-template-columns:96px minmax(0,1fr)}}

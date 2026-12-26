@@ -6,10 +6,8 @@ const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&
 const num=(value,digits)=>value.toLocaleString("nb-NO",{minimumFractionDigits:digits,maximumFractionDigits:digits});
 
 const STEPS=[
-  ["Kartet","Ute nå, og fylles på med nye steder."],
-  ["Utstyret og teknikk","Bygges først, med tegninger du kan trykke på."],
-  ["Øvelser og planlegging","Kommer etterpå, så teknikken er på plass."],
-  ["Eksamen og gass","Kommer til slutt. Alle spørsmål skrives på nytt og kontrolleres."]
+  ["Ute nå","Kart, utstyr, teknikk, planlegging, øving til eksamen og nitrox."],
+  ["Snart","Øvelsene, med animasjoner av hvert grep."]
 ];
 
 function sectionHTML(item){
