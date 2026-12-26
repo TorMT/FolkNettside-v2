@@ -29,7 +29,7 @@ try{
   expect(stored.keys?.length>=1,"New baseline was not saved");
 
   frame.contentWindow.location.hash="#/courses/5/%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E";
-  await wait(()=>doc()?.querySelector(".course-header h1")?.textContent==="Not found",
+  await wait(()=>doc()?.querySelector(".course-header h1")?.textContent==="Fant ikke siden",
     "Not-found route did not render");
   expect(!doc().querySelector(".course-header img"),"Malformed course route injected untrusted HTML");
   localStorage.removeItem(key);

@@ -10,7 +10,7 @@ export function viewerBreadcrumbHTML(resource={}){
   const index=Number(resource.sectionIndex);
   const base=valid?`#/courses/${semester}/${encodeURIComponent(code)}`:null;
   const link=(href,label)=>`<a href="${escapeHTML(href)}">${escapeHTML(label)}</a>`;
-  const items=[link("#/courses","Courses")];
+  const items=[link("#/courses","Studier")];
   if(valid){
     items.push(link(`#/courses/${semester}`,`Semester ${semester}`));
     items.push(link(base,resource.courseTitle||code));

@@ -35,54 +35,53 @@ export async function mountViewer(root,resource,onBack){
           ${resource.fileNavigation.next?`<a class="btn" href="${escapeHTML(resource.fileNavigation.next.href)}" aria-label="Neste fil: ${escapeHTML(resource.fileNavigation.next.label)}">Neste fil →</a>`:'<span class="viewer-sibling-placeholder" aria-hidden="true"></span>'}
         </nav>`:""}
         <div class="viewer-file-actions">
-          ${isQuiz?'<button class="btn" id="viewer-quiz-info" aria-pressed="false">File info</button>':""}
+          ${isQuiz?'<button class="btn" id="viewer-quiz-info" aria-pressed="false">Filinfo</button>':""}
           ${canRetryNTNUWithLocalFile(resource)?`<button class="btn" type="button" id="viewer-choose-local" aria-controls="viewer-local-file">Åpne nedlastet fil</button>
             <input id="viewer-local-file" type="file" aria-label="Velg nedlastet lokal kopi av filen" accept=".${escapeHTML(String(resource.name).split(".").at(-1).toLowerCase())}" hidden>
             <span class="viewer-local-status" id="viewer-local-status" role="status" aria-live="polite"></span>`:""}
-          <button class="btn" id="open-original" ${originalURL?"":'disabled aria-label="No safe original file URL available"'}>Open original</button>
-          <button class="btn" id="viewer-back">Back</button>
+          <button class="btn" id="open-original" ${originalURL?"":'disabled aria-label="Ingen trygg adresse til originalfilen"'}>Åpne originalen</button>
+          <button class="btn" id="viewer-back">Tilbake</button>
         </div>
       </div>
     </header>
     <div class="viewer-toolbar">
-      <button data-action="find" hidden>Find</button>
+      <button data-action="find" hidden>Søk</button>
       <div class="viewer-find" hidden>
-        <input type="search" placeholder="Find in file" aria-label="Find in file">
+        <input type="search" placeholder="Søk i filen" aria-label="Søk i filen">
         <span class="viewer-find-count"></span>
       </div>
-      <button data-action="fit" hidden>Fit</button>
-      <button data-action="resetZoom" hidden>Reset view</button>
-      <button data-action="resetProgress" hidden>Reset progress</button>
+      <button data-action="fit" hidden>Tilpass</button>
+      <button data-action="resetZoom" hidden>Nullstill visning</button>
+      <button data-action="resetProgress" hidden>Nullstill fremdrift</button>
       <span class="top-spacer"></span>
-      ${isSource?'<button type="button" id="viewer-source-info" aria-controls="viewer-side-panel" aria-expanded="false">File details</button>':""}
+      ${isSource?'<button type="button" id="viewer-source-info" aria-controls="viewer-side-panel" aria-expanded="false">Om filen</button>':""}
       <button type="button" id="viewer-help-button" aria-haspopup="dialog" aria-controls="viewer-help-dialog" aria-expanded="false">Hjelp</button>
-      <button id="viewer-full">Fullscreen</button>
+      <button id="viewer-full">Fullskjerm</button>
     </div>
     <div class="viewer-main">
-      <section class="viewer-canvas" id="viewer-canvas"><div class="viewer-loading">Loading…</div></section>
+      <section class="viewer-canvas" id="viewer-canvas"><div class="viewer-loading">Laster …</div></section>
       <aside class="viewer-panel" id="viewer-side-panel">
-        <div class="panel-tabs"><button class="active" data-viewer-panel="file">File</button><button data-viewer-panel="info">Info</button></div>
+        <div class="panel-tabs"><button class="active" data-viewer-panel="file">Fil</button><button data-viewer-panel="info">Detaljer</button></div>
         <div data-viewer-panel-content="file">
           <strong>${escapeHTML(resource.name)}</strong>
-          <p class="muted">${escapeHTML(resource.kind)} · ${escapeHTML(resource.source||"site")}</p>
+          <p class="muted">${escapeHTML(resource.kind||"Fil")}${resource.source==="ntnu"?" · fra NTNU":""}</p>
           ${Array.isArray(resource.folders)&&resource.folders.length?`<p class="viewer-path">${resource.folders.map(escapeHTML).join(" / ")}</p>`:""}
-          <p class="muted">Viewer controls are enabled only when supported by this file type.</p>
         </div>
         <div data-viewer-panel-content="info" hidden>
           <div class="viewer-info-list">
-            <div><span>Course</span><strong>${escapeHTML(resource.courseCode||"—")}</strong></div>
+            <div><span>Emne</span><strong>${escapeHTML(resource.courseCode||"—")}</strong></div>
             <div><span>Semester</span><strong>${escapeHTML(resource.semester||"—")}</strong></div>
-            <div><span>Section</span><strong>${escapeHTML(resource.section||"—")}</strong></div>
-            <div><span>Type</span><strong>${escapeHTML(resource.kind||"FILE")}</strong></div>
-            <div><span>Source</span><strong>${escapeHTML(resource.source||"site")}</strong></div>
+            <div><span>Del</span><strong>${escapeHTML(resource.section||"—")}</strong></div>
+            <div><span>Type</span><strong>${escapeHTML(resource.kind||"Fil")}</strong></div>
+            <div><span>Kilde</span><strong>${escapeHTML(resource.source==="ntnu"?"NTNU":resource.source||"Nettsiden")}</strong></div>
           </div>
-          <div class="viewer-info-path"><span>Path</span><code>${escapeHTML(resource.relativePath||resource.path||resource.url||"—")}</code></div>
-          <button class="btn" id="viewer-copy-path">Copy path</button>
+          <div class="viewer-info-path"><span>Sti</span><code>${escapeHTML(resource.relativePath||resource.path||resource.url||"—")}</code></div>
+          <button class="btn" id="viewer-copy-path">Kopier sti</button>
         </div>
       </aside>
     </div>
     <footer class="viewer-status">
-      <span id="viewer-info">Loading…</span>
+      <span id="viewer-info">Laster …</span>
       <span>${escapeHTML(resource.url||resource.path)}</span>
     </footer>
     ${viewerHelpHTML(resource)}
@@ -112,7 +111,7 @@ export async function mountViewer(root,resource,onBack){
       if(!file||!active())return;
       try{
         const local=createNTNULocalPreview(resource,file);
-        // The selected data never leaves this browser tab. Open original still
+        // The selected data never leaves this browser tab. The original button still
         // uses the unchanged NTNU resource.url.
         void mountViewer(root,local,onBack);
       }catch(error){
@@ -136,12 +135,12 @@ export async function mountViewer(root,resource,onBack){
   const detailsPanel=root.querySelector("#viewer-side-panel");
   const closeSourceDetails=()=>{
     root.querySelector(".viewer")?.classList.remove("viewer--source-info");
-    if(detailsToggle){detailsToggle.setAttribute("aria-expanded","false");detailsToggle.textContent="File details"}
+    if(detailsToggle){detailsToggle.setAttribute("aria-expanded","false");detailsToggle.textContent="Om filen"}
   };
   detailsToggle?.addEventListener("click",()=>{
     const expanded=root.querySelector(".viewer")?.classList.toggle("viewer--source-info");
     detailsToggle.setAttribute("aria-expanded",String(Boolean(expanded)));
-    detailsToggle.textContent=expanded?"Hide details":"File details";
+    detailsToggle.textContent=expanded?"Skjul detaljer":"Om filen";
     if(expanded)detailsPanel?.querySelector("[data-viewer-panel]")?.focus();
   });
   detailsPanel?.addEventListener("keydown",event=>{
@@ -154,19 +153,19 @@ export async function mountViewer(root,resource,onBack){
     // event.currentTarget is null after the first await: keep the button.
     const button=event.currentTarget;
     try{
-      if(!navigator.clipboard?.writeText)throw Error("Clipboard unavailable");
+      if(!navigator.clipboard?.writeText)throw Error("Utklippstavlen er ikke tilgjengelig");
       await navigator.clipboard.writeText(value);
-      button.textContent="Copied";
+      button.textContent="Kopiert";
     }catch{
-      button.textContent="Copy unavailable";
+      button.textContent="Kunne ikke kopiere";
     }
-    setTimeout(()=>{if(button.isConnected)button.textContent="Copy path"},1200);
+    setTimeout(()=>{if(button.isConnected)button.textContent="Kopier sti"},1200);
   });
 
   root.querySelector("#viewer-quiz-info")?.addEventListener("click",event=>{
     const toggled=root.querySelector(".viewer")?.classList.toggle("viewer--quiz-info");
     event.currentTarget.setAttribute("aria-pressed",String(Boolean(toggled)));
-    event.currentTarget.textContent=toggled?"Hide file info":"File info";
+    event.currentTarget.textContent=toggled?"Skjul filinfo":"Filinfo";
   });
 
   root.querySelector("#viewer-back").onclick=()=>{
@@ -247,8 +246,8 @@ export async function mountViewer(root,resource,onBack){
     if(publicOriginal){
       canvas.innerHTML=`<div class="viewer-readonly-fallback">
         <strong>Viser originalfilen fra NTNU (skrivebeskyttet)</strong>
-        <p>Den interaktive forhåndsvisningen er utilgjengelig fra GitHub Pages. Under vises NTNUs egen råfil-visning dersom nettleseren tillater det. Dette krever ikke CORS.</p>
-        <p>Du kan åpne en nedlastet kopi via knappen «Åpne nedlastet fil» i toppmenyen.</p>
+        <p>Filen kan ikke forhåndsvises her. Under vises filen slik den ligger hos NTNU, hvis nettleseren tillater det.</p>
+        <p>Du kan åpne en nedlastet kopi via knappen «Åpne nedlastet fil» øverst.</p>
         <div class="viewer-error-actions">
           <button class="btn" id="viewer-retry">Prøv interaktiv viser på nytt</button>
                     <a class="btn primary" href="${escapeHTML(publicOriginal)}" target="_blank" rel="noopener noreferrer">Åpne originalfil på NTNU ↗</a>
@@ -266,16 +265,15 @@ export async function mountViewer(root,resource,onBack){
       ?escapeHTML(remoteViewerErrorMessage(error))
       :escapeHTML(error?.message||error);
     canvas.innerHTML=`<div class="viewer-error">
-      <span class="project-kicker">Viewer error</span>
-      <h2>Could not render this resource</h2>
+      <h2>Kunne ikke vise filen</h2>
       <p>${message}</p>
-      ${canRetryNTNUWithLocalFile(resource)?'<p>Du kan åpne en nedlastet kopi via «Åpne nedlastet fil» i toppmenyen.</p>':""}
+      ${canRetryNTNUWithLocalFile(resource)?'<p>Du kan åpne en nedlastet kopi via «Åpne nedlastet fil» øverst.</p>':""}
       <div class="viewer-error-actions">
-        <button class="btn primary" id="viewer-retry">Retry</button>
+        <button class="btn primary" id="viewer-retry">Prøv igjen</button>
         ${originalURL?`<a class="btn" id="viewer-error-original" target="_blank" rel="noopener noreferrer" href="${escapeHTML(originalURL)}">Åpne originalfil ↗</a>`:'<span class="muted">Ingen sikker originaladresse er tilgjengelig.</span>'}
       </div>
     </div>`;
-    status.textContent="Error";
+    status.textContent="Feil";
     canvas.querySelector("#viewer-retry")?.addEventListener("click",()=>mountViewer(root,resource,onBack));
 
   }

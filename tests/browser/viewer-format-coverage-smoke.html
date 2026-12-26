@@ -27,9 +27,9 @@ try{
  assert(host.querySelector("audio[controls]"),"Audio controls missing");
  const conversion=await conversionViewer.render(host,{path:"model.sldprt"});
  assert(host.querySelector(".viewer-conversion-required"),"Proprietary CAD conversion explanation missing");
- assert(conversion.info.includes("conversion"),"Proprietary CAD conversion guidance missing");
+ assert(conversion.info.includes("må konverteres"),"Proprietary CAD conversion guidance missing");
  await unsupportedViewer.render(host,{path:"unknown.7z"});
- assert(host.textContent.includes("Download original file"),"Unsupported viewer lacks recovery");
+ assert(host.textContent.includes("Last ned originalfilen"),"Unsupported viewer lacks recovery");
  const JSZip=await getJSZip(),zip=new JSZip();
  zip.file("notes/readme.txt","test");
  zip.file("data/table.csv","a,b\n1,2");

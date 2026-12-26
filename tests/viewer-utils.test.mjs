@@ -18,7 +18,7 @@ test("streamed text preview handles chunk boundaries and enforces byte limit",as
    globalThis.fetch=async()=>makeResponse(["one\n","two\n"]);
    assert.equal(await fetchText("/lecture.txt"),"one\ntwo\n");
    globalThis.fetch=async()=>makeResponse(["ok","too long"]);
-   await assert.rejects(()=>fetchText("/lecture.txt",{maxBytes:3}),/limit/);
+   await assert.rejects(()=>fetchText("/lecture.txt",{maxBytes:3}),/større enn/);
    globalThis.fetch=async()=>new Response("missing",{status:404});
    await assert.rejects(()=>fetchText("/missing.txt"),/HTTP 404/);
  }finally{globalThis.fetch=original}

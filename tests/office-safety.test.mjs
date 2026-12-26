@@ -42,11 +42,11 @@ test("binary ZIP preview checks content-length and aborts unknown-length oversiz
  let cancelled=false;
  await withFetch(async()=>new Response(new ReadableStream({cancel(){cancelled=true}}),{
   status:200,headers:{"content-length":"1000000"}
- }),async()=>await assert.rejects(fetchBoundedBuffer("./document.docx",{maxBytes:256}),/limit/));
+ }),async()=>await assert.rejects(fetchBoundedBuffer("./document.docx",{maxBytes:256}),/større enn/));
  assert.equal(cancelled,true);
  await withFetch(async()=>new Response(new ReadableStream({
   start(ctrl){ctrl.enqueue(new Uint8Array(200));ctrl.enqueue(new Uint8Array(200));ctrl.close()}
- }),{status:200}),async()=>await assert.rejects(fetchBoundedBuffer("./unknown.zip",{maxBytes:256}),/limit/));
+ }),{status:200}),async()=>await assert.rejects(fetchBoundedBuffer("./unknown.zip",{maxBytes:256}),/større enn/));
  await withFetch(async()=>new Response(new Uint8Array([1,2,3,4]),{status:200}),async()=>{
    assert.deepEqual([...new Uint8Array(await fetchBoundedBuffer("./ok.docx",{maxBytes:256}))],[1,2,3,4]);
  });

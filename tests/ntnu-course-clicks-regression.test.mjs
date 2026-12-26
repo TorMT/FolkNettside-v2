@@ -42,7 +42,7 @@ test("viewer provides an actual original-file link when remote preview cannot fe
  const text=readFileSync(new URL("../src/viewers/viewer-shell.js",import.meta.url),"utf8");
  assert.match(text,/escapeHTML\(remoteViewerErrorMessage\(error\)\)/);
  const messages=readFileSync(new URL("../src/viewers/remote-error-message.js",import.meta.url),"utf8");
- assert.match(messages,/Forhåndsvisning på GitHub Pages kan være blokkert/);
+ assert.match(messages,/Forhåndsvisningen kan være blokkert/);
  assert.match(text,/id="viewer-error-original" target="_blank" rel="noopener noreferrer" href=/);
  assert.doesNotMatch(text,/id="viewer-error-original"\)\?\.addEventListener/);
 });

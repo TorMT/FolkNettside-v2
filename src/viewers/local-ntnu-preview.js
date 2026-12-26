@@ -37,11 +37,11 @@ export function createNTNULocalPreview(resource,file,{makeURL=URL.createObjectUR
   if(!canRetryNTNUWithLocalFile(resource))throw Error("Unapproved NTNU preview");
   if(!file||typeof file.name!=="string"||!Number.isSafeInteger(file.size)||
      file.size<0||file.size>MAX_SIZE)
-    throw Error("Local file is missing or exceeds 55 MiB");
+    throw Error("Filen mangler eller er større enn 55 MiB");
   if(extension(file.name)!==extension(resource.name))
-    throw Error("Choose a file with the same extension as the NTNU resource");
+    throw Error("Velg en fil med samme filtype som hos NTNU");
   const path=makeURL(file);
   if(typeof path!=="string"||!path.startsWith("blob:"))
-    throw Error("Local browser preview URL unavailable");
+    throw Error("Nettleseren kunne ikke åpne den lokale filen");
   return {...resource,path,localPreview:true,remoteArchive:false};
 }

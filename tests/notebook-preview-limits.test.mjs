@@ -31,14 +31,14 @@ test("long streamed-style text arrays are shortened before joining entire payloa
  assert.equal(value.text.length,MAX_NOTEBOOK_OUTPUT_CHARS);
  assert.equal(value.truncated,true);
  assert.deepEqual(limitedNotebookText(["a","b"]),{text:"ab",truncated:false});
- assert.match(renderNotebookOutput({text:chunks}),/Saved text shortened in preview/);
+ assert.match(renderNotebookOutput({text:chunks}),/Lagret tekst er forkortet/);
  assert.ok(renderNotebookOutput({text:chunks}).length<MAX_NOTEBOOK_OUTPUT_CHARS+2000);
 });
 test("oversized image/png base64 is omitted; small valid PNG data remains visible",()=>{
  const huge="A".repeat(MAX_NOTEBOOK_PNG_BASE64+1);
  assert.deepEqual(notebookPNGData(huge),{data:"",omitted:true});
  assert.deepEqual(notebookPNGData(["aGVs","bG8="]),{data:"aGVsbG8=",omitted:false});
- assert.match(renderNotebookOutput({data:{"image/png":huge}}),/Large saved plot omitted/);
+ assert.match(renderNotebookOutput({data:{"image/png":huge}}),/En stor figur er utelatt/);
  assert.doesNotMatch(renderNotebookOutput({data:{"image/png":huge}}),/<img/);
  assert.match(renderNotebookOutput({data:{"image/png":["aGVs","bG8="]}}),/data:image\/png;base64,aGVsbG8=/);
  assert.doesNotMatch(renderNotebookOutput({data:{"image/png":'abc" onerror="x'}}),/<img/);
@@ -47,14 +47,14 @@ test("long untrusted saved errors are escaped and shortened",()=>{
  const html=renderNotebookOutput({ename:"<script>",evalue:"X".repeat(200000)});
  assert.match(html,/&lt;script&gt;/);
  assert.doesNotMatch(html,/<script>/);
- assert.match(html,/Saved error shortened/);
+ assert.match(html,/Lagret feilmelding er forkortet/);
  assert.ok(html.length<MAX_NOTEBOOK_OUTPUT_CHARS+2000);
 });
 test("notebook UI keeps an explicit original-file escape hatch for truncated previews",()=>{
  const code=readFileSync(new URL("../src/viewers/adapters/notebook.js",import.meta.url),"utf8");
  const shell=readFileSync(new URL("../src/viewers/viewer-shell.js",import.meta.url),"utf8");
- assert.match(code,/Preview limited to the first/);
- assert.match(code,/additional saved outputs omitted/);
+ assert.match(code,/Viser bare de første/);
+ assert.match(code,/lagrede resultater er utelatt/);
  assert.match(code,/notebookPreviewCells\(notebook\.cells\)/);
  assert.match(shell,/id="open-original"/);
 });
