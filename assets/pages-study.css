@@ -265,3 +265,14 @@ main.study-catalog-page .study-catalog-course-section h2{font-size:26px;font-wei
   .viewer .model-viewer-workbench :is(button,select,summary,input:not([type=checkbox],[type=range])),
   .viewer .gv-seg button,.viewer .gv-btn{min-height:44px}
 }
+
+/* LaTeX preview. */
+.latex-rendered .latex-center{text-align:center}
+.latex-size-small{font-size:13px}.latex-size-large{font-size:1.15em}.latex-size-xlarge{font-size:1.3em}
+.latex-size-xxlarge{font-size:1.55em}.latex-size-huge{font-size:clamp(1.5rem,6vw,2rem);line-height:1.3}
+.latex-table{overflow-x:auto}.latex-table td{border:1px solid var(--line);padding:5px 10px}
+.latex-table table{border-collapse:collapse;margin:8px auto}
+.latex-contents-3{margin-left:18px}
+.latex-rendered hr{border:0;border-top:1px dashed var(--line);margin:24px 0}
+.viewer .viewer-sibling-count{font-size:13px}
+.viewer [data-wave-estimate-output]{font-size:13px}
