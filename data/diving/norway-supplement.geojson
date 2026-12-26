@@ -2,7 +2,7 @@
  "type": "FeatureCollection",
  "metadata": {
   "title": "Norge – nye steder desember 2026",
-  "records": 333,
+  "records": 364,
   "source_kind": "Selected facts from cited public sources; own wording",
   "created": "2026-12-21"
  },
@@ -2540,7 +2540,8 @@
      "https://sites.google.com/site/sutdykk/dykking/dykke-plasser/andre-plasser/dynamittholmen"
     ],
     "verified_date": "2026-12-21",
-    "Fylke": "Troms"
+    "Fylke": "Troms",
+    "Kommune": "Tromsø"
    }
   },
   {
@@ -2574,7 +2575,8 @@
      "https://sites.google.com/site/sutdykk/dykking/dykke-plasser/kvaloeya/flyet-i-buvika"
     ],
     "verified_date": "2026-12-21",
-    "Fylke": "Troms"
+    "Fylke": "Troms",
+    "Kommune": "Tromsø"
    }
   },
   {
@@ -2608,7 +2610,8 @@
      "https://sites.google.com/site/sutdykk/dykking/dykke-plasser/andre-plasser/elise-schuelte"
     ],
     "verified_date": "2026-12-21",
-    "Fylke": "Troms"
+    "Fylke": "Troms",
+    "Kommune": "Dyrøy"
    }
   },
   {
@@ -2765,7 +2768,8 @@
      "http://fuklogg.blogspot.com/2015/"
     ],
     "verified_date": "2026-12-21",
-    "Fylke": "Agder"
+    "Fylke": "Agder",
+    "Kommune": "Lyngdal"
    }
   },
   {
@@ -3906,7 +3910,8 @@
      "https://www.sdk.no/wp-content/uploads/Dokumenter/Dykkesteder.pdf"
     ],
     "verified_date": "2026-12-21",
-    "Fylke": "Vestfold"
+    "Fylke": "Vestfold",
+    "Kommune": "Sandefjord"
    }
   },
   {
@@ -7257,7 +7262,8 @@
      "https://www.uvktriton.no/dykkesteder-2/"
     ],
     "verified_date": "2026-12-21",
-    "Fylke": "Agder"
+    "Fylke": "Agder",
+    "Kommune": "Grimstad"
    }
   },
   {
@@ -13475,7 +13481,8 @@
      "https://www.facebook.com/askoysportsdykk/"
     ],
     "verified_date": "2026-12-24",
-    "Fylke": "Vestland"
+    "Fylke": "Vestland",
+    "Kommune": "Askøy"
    }
   },
   {
@@ -13550,7 +13557,8 @@
      "https://www.visitnorway.no/aktiviteter-og-attraksjoner/utendorsaktiviteter/dykking/"
     ],
     "verified_date": "2026-12-24",
-    "Fylke": "Møre og Romsdal"
+    "Fylke": "Møre og Romsdal",
+    "Kommune": "Hustadvika"
    }
   },
   {
@@ -13584,7 +13592,8 @@
      "https://www.facebook.com/fonnamedia/videos/vrakdykking-p%C3%A5-hidle/687793021718238/"
     ],
     "verified_date": "2026-12-24",
-    "Fylke": "Vestland"
+    "Fylke": "Vestland",
+    "Kommune": "Kvinnherad"
    }
   },
   {
@@ -13610,7 +13619,9 @@
     "source_urls": [
      "https://www.dykkesiden.com/forum/forum/diverse/reisebrev-og-dykkesteder/22991-fine-dykkesteder-i-bergen-for-nybegynner"
     ],
-    "verified_date": "2026-12-26"
+    "verified_date": "2026-12-26",
+    "Fylke": "Vestland",
+    "Kommune": "Bergen"
    }
   },
   {
@@ -13636,7 +13647,9 @@
     "source_urls": [
      "https://www.dykkesiden.com/forum/forum/diverse/reisebrev-og-dykkesteder/22991-fine-dykkesteder-i-bergen-for-nybegynner"
     ],
-    "verified_date": "2026-12-26"
+    "verified_date": "2026-12-26",
+    "Fylke": "Vestland",
+    "Kommune": "Bergen"
    }
   },
   {
@@ -14170,7 +14183,477 @@
     "source_urls": [
      "https://www.dykking.no/magasin/5490-smola-blant-tare-og-skjellsand"
     ],
-    "verified_date": "2026-12-26"
+    "verified_date": "2026-12-26",
+    "Fylke": "Møre og Romsdal",
+    "Kommune": "Smøla"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.04986,
+     58.16242
+    ]
+   },
+   "properties": {
+    "ID": "LC392",
+    "Navn": "Varoddbrua, bysiden",
+    "Land": "Norge",
+    "Område": "Sørlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt i åpen Facebook-gruppe; ikke kontrollert på stedet",
+    "Lat": 58.16242,
+    "Lon": 8.04986,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": "Landdykk. Parkering ved vannet, steintrapp på den ene siden",
+    "Bunn_terreng": "Sand, vegger og steinrøyser",
+    "Strøm_fare_forbehold": "Mye båttrafikk; ha med bøye. Ofte dårlig sikt de første meterne.",
+    "Observert_dyreliv": "anemoner; torsk; hummer",
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Facebook-aapen-gruppe",
+    "Notater": "Kan dykkes på begge sider av brua. Veiene kan være endret etter byggingen av ny bru. Omtrentlig kartpunkt fra Kartverkets stedsnavn (CC BY 4.0). Fra den åpne Facebook-gruppen «Dykking i Kristiansand», 2008–2009; kan være utdatert.",
+    "source_urls": [
+     "https://www.facebook.com/groups/dykkingkristiansand/permalink/10150227289466848/"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Agder",
+    "Kommune": "Kristiansand"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC393",
+    "Navn": "Varoddbrua, Sømsida",
+    "Land": "Norge",
+    "Område": "Sørlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt i åpen Facebook-gruppe; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": "Landdykk fra brygge under brua, med parkering",
+    "Bunn_terreng": "Vegg",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "anemoner; fisk",
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Facebook-aapen-gruppe",
+    "Notater": "Følg to rør ut til veggen på ca. 20 m. Veiene kan være endret etter byggingen av ny bru. Kartpunkt mangler. Fra den åpne Facebook-gruppen «Dykking i Kristiansand», 2008–2009; kan være utdatert.",
+    "source_urls": [
+     "https://www.facebook.com/groups/dykkingkristiansand/permalink/10150227289466848/"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Agder",
+    "Kommune": "Kristiansand"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.069863,
+     58.201304
+    ]
+   },
+   "properties": {
+    "ID": "LC394",
+    "Navn": "Veggen på Kjevik",
+    "Land": "Norge",
+    "Område": "Sørlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt i åpen Facebook-gruppe; ikke kontrollert på stedet",
+    "Lat": 58.201304,
+    "Lon": 8.069863,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 40,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": "Bratt vegg med overheng og steinrøyser",
+    "Strøm_fare_forbehold": "Veggen går dypere enn 40 m. Brakkvann, og ofte rundt 6 °C under 20 m også om sommeren.",
+    "Observert_dyreliv": "krabber; trollkrabbe; nålefisk; hummer; flatormer",
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Facebook-aapen-gruppe",
+    "Notater": "Samme parkering og utgangspunkt som Dornier DO 24, svøm mot høyre. Kartpunktet er flyvrakets. Fra den åpne Facebook-gruppen «Dykking i Kristiansand», 2008–2009; kan være utdatert.",
+    "source_urls": [
+     "https://www.facebook.com/groups/dykkingkristiansand/permalink/10150227289466848/"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Agder",
+    "Kommune": "Kristiansand"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC395",
+    "Navn": "Moloen i Svolvær",
+    "Land": "Norge",
+    "Område": "Nord-Norge",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt i åpen Facebook-gruppe; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": "Landdykk fra midten av moloen",
+    "Bunn_terreng": "Molo ned til sandbunn 50–70 m fra land",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Facebook-aapen-gruppe",
+    "Notater": "Både naturdykk og vrak. Kartpunkt mangler. Fra den åpne Facebook-gruppen «Dykking i Lofoten», 2024.",
+    "source_urls": [
+     "https://www.facebook.com/groups/475007775861810/permalink/8614535998575573/"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Nordland",
+    "Kommune": "Vågan"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.22444,
+     68.18874
+    ]
+   },
+   "properties": {
+    "ID": "LC396",
+    "Navn": "Djupfjorden ved Presten",
+    "Land": "Norge",
+    "Område": "Nord-Norge",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt i åpen Facebook-gruppe; ikke kontrollert på stedet",
+    "Lat": 68.18874,
+    "Lon": 14.22444,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Facebook-aapen-gruppe",
+    "Notater": "På yttersiden, langs veien til Henningsvær. Omtrentlig kartpunkt fra Kartverkets stedsnavn (CC BY 4.0). Fra den åpne Facebook-gruppen «Dykking i Lofoten», 2024.",
+    "source_urls": [
+     "https://www.facebook.com/groups/475007775861810/permalink/8614535998575573/"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Nordland",
+    "Kommune": "Vågan"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.2872,
+     68.00418
+    ]
+   },
+   "properties": {
+    "ID": "LC397",
+    "Navn": "Nesland",
+    "Land": "Norge",
+    "Område": "Nord-Norge",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt i åpen Facebook-gruppe; ikke kontrollert på stedet",
+    "Lat": 68.00418,
+    "Lon": 13.2872,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": "Landdykk",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Facebook-aapen-gruppe",
+    "Notater": "Omtrentlig kartpunkt fra Kartverkets stedsnavn (CC BY 4.0). Fra den åpne Facebook-gruppen «Dykking i Lofoten», 2021.",
+    "source_urls": [
+     "https://www.facebook.com/groups/475007775861810/"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Nordland",
+    "Kommune": "Flakstad"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC398",
+    "Navn": "MS Vågamøy",
+    "Land": "Norge",
+    "Område": "Nord-Norge",
+    "Kategori": "Vrak",
+    "Status": "Omtalt i åpen Facebook-gruppe; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": 45,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": "Båt fra Ballstad",
+    "Bunn_terreng": null,
+    "Strøm_fare_forbehold": "Åpent og værutsatt. Dypt dykk som krever teknisk utdanning.",
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Facebook-aapen-gruppe",
+    "Notater": "Hekktråler på ca. 140 fot, senket i 1995. Dekket er på ca. 45 m og bunnen på ca. 50 m. Kartpunkt mangler. Fra den åpne Facebook-gruppen «Dykking i Lofoten», 2023.",
+    "source_urls": [
+     "https://www.facebook.com/groups/475007775861810/"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Nordland",
+    "Kommune": "Vestvågøy"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC399",
+    "Navn": "Berlevågfisk (ex Andenesfisk)",
+    "Land": "Norge",
+    "Område": "Nord-Norge",
+    "Kategori": "Vrak",
+    "Status": "Omtalt i åpen Facebook-gruppe; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Sandbunn mellom to fjellrygger",
+    "Strøm_fare_forbehold": "Dypt dykk som krever teknisk utdanning.",
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Facebook-aapen-gruppe",
+    "Notater": "Hekktråler utenfor Ballstad, senket med vilje på 1980-tallet. Kildene er uenige om det er Berlevågfisk I eller II. Kartpunkt mangler. Fra den åpne Facebook-gruppen «Dykking i Lofoten», 2024.",
+    "source_urls": [
+     "https://www.facebook.com/groups/475007775861810/permalink/8651415361554303/"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Nordland",
+    "Kommune": "Vestvågøy"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.46525,
+     68.03702
+    ]
+   },
+   "properties": {
+    "ID": "LC400",
+    "Navn": "Fiskeskøyte ved Eggeløysa",
+    "Land": "Norge",
+    "Område": "Nord-Norge",
+    "Kategori": "Vrak",
+    "Status": "Omtalt i åpen Facebook-gruppe; ikke kontrollert på stedet",
+    "Lat": 68.03702,
+    "Lon": 13.46525,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 45,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": "Båt fra Ballstad",
+    "Bunn_terreng": "Sandbunn ved skjær",
+    "Strøm_fare_forbehold": "Dypt dykk som krever teknisk utdanning.",
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Facebook-aapen-gruppe",
+    "Notater": "Ukjent skøyte på 60–70 fot. Punktet er skjæret, ikke vraket. Omtrentlig kartpunkt fra Kartverkets stedsnavn (CC BY 4.0). Fra den åpne Facebook-gruppen «Dykking i Lofoten», 2024.",
+    "source_urls": [
+     "https://www.facebook.com/groups/475007775861810/"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Nordland",
+    "Kommune": "Vestvågøy"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC401",
+    "Navn": "Ukjent vrak i Nappstraumen",
+    "Land": "Norge",
+    "Område": "Nord-Norge",
+    "Kategori": "Vrak",
+    "Status": "Omtalt i åpen Facebook-gruppe; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 50,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": "Båt",
+    "Bunn_terreng": "Mellom to fjellrygger",
+    "Strøm_fare_forbehold": "Dypt dykk som krever teknisk utdanning. Sjekk strømmen i sundet.",
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Facebook-aapen-gruppe",
+    "Notater": "Ca. 20 m langt og 8–9 m høyt, funnet med ekkolodd i 2023. Kartpunkt mangler. Fra den åpne Facebook-gruppen «Dykking i Lofoten», 2023.",
+    "source_urls": [
+     "https://www.facebook.com/groups/475007775861810/"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Nordland",
+    "Kommune": "Vestvågøy"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.641517,
+     59.908494
+    ]
+   },
+   "properties": {
+    "ID": "LC402",
+    "Navn": "Godthaab, moloen ved Lysaker",
+    "Land": "Norge",
+    "Område": "Østlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt i åpen Facebook-gruppe; ikke kontrollert på stedet",
+    "Lat": 59.908494,
+    "Lon": 10.641517,
+    "Dybde_min_m": null,
+    "Dybde_max_m": 30,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": "Steinfylling, mudder utenfor",
+    "Strøm_fare_forbehold": "Svært dårlig sikt etter regn, for stedet ligger ved et elveutløp.",
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Facebook-aapen-gruppe",
+    "Notater": "Dykk på utsiden av moloen. Punktet er adressen Strandveien 50, fra Kartverket (CC BY 4.0). Fra den åpne Facebook-gruppen «Dykking i Oslofjorden», 2025.",
+    "source_urls": [
+     "https://www.facebook.com/groups/402498303121747/"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Akershus",
+    "Kommune": "Bærum"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "ID": "LC403",
+    "Navn": "Sollerud",
+    "Land": "Norge",
+    "Område": "Østlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt i åpen Facebook-gruppe; ikke kontrollert på stedet",
+    "Lat": null,
+    "Lon": null,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": null,
+    "Bunn_terreng": "Vegg",
+    "Strøm_fare_forbehold": "Hurtigbåt i området. Dårlig sikt etter mye nedbør.",
+    "Observert_dyreliv": "hummer",
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Facebook-aapen-gruppe",
+    "Notater": "Vegg på Sollerudsiden av Lysakerfjorden. Kartpunkt mangler. Fra den åpne Facebook-gruppen «Dykking i Oslofjorden», 2025.",
+    "source_urls": [
+     "https://www.facebook.com/groups/402498303121747/"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Oslo",
+    "Kommune": "Oslo"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.741,
+     59.11802
+    ]
+   },
+   "properties": {
+    "ID": "LC404",
+    "Navn": "Struten fyr",
+    "Land": "Norge",
+    "Område": "Østlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt i åpen Facebook-gruppe; ikke kontrollert på stedet",
+    "Lat": 59.11802,
+    "Lon": 10.741,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": "Båt til brygga",
+    "Bunn_terreng": "Vegg",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": "mye liv",
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Facebook-aapen-gruppe",
+    "Notater": "Svøm ut sundet fra brygga og følg veggen ned. Det er også vegg på vestsiden. Omtrentlig kartpunkt fra Kartverkets stedsnavn (CC BY 4.0). Fra den åpne Facebook-gruppen «Dykking i Oslofjorden», 2026.",
+    "source_urls": [
+     "https://www.facebook.com/groups/402498303121747/permalink/27781788304766044/"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Østfold",
+    "Kommune": "Fredrikstad"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.76516,
+     59.11073
+    ]
+   },
+   "properties": {
+    "ID": "LC405",
+    "Navn": "Nordre Søster",
+    "Land": "Norge",
+    "Område": "Østlandet",
+    "Kategori": "Naturdykk",
+    "Status": "Omtalt i åpen Facebook-gruppe; ikke kontrollert på stedet",
+    "Lat": 59.11073,
+    "Lon": 10.76516,
+    "Dybde_min_m": null,
+    "Dybde_max_m": null,
+    "Kilde_nivå": "Ukjent",
+    "Adkomst": "Båt; fra stranda må du svømme et stykke",
+    "Bunn_terreng": "Vegg og sandbunn",
+    "Strøm_fare_forbehold": null,
+    "Observert_dyreliv": null,
+    "Datakvalitet": "C – kort omtale, krever stedskontroll",
+    "Kilde_IDer": "Facebook-aapen-gruppe",
+    "Notater": "Best ved sørspissen. Omtrentlig kartpunkt fra Kartverkets stedsnavn (CC BY 4.0). Fra den åpne Facebook-gruppen «Dykking i Oslofjorden», 2026.",
+    "source_urls": [
+     "https://www.facebook.com/groups/402498303121747/permalink/27781788304766044/"
+    ],
+    "verified_date": "2026-12-26",
+    "Fylke": "Østfold",
+    "Kommune": "Fredrikstad"
    }
   }
  ]

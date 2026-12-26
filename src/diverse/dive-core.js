@@ -239,6 +239,17 @@ export function diveFeatureEntry(feature){
   const p=feature?.properties||{},hay=` ${String(p.Adkomst??"").replace(/parkering:.*/i,"")} ${p.Kategori??""} `.toLowerCase();
   return {shore:/landdykk|fra land|\bland\b|\bbil\b|strand|\bkai\b|brygge|shore|beach/.test(hay),boat:/(?<![a-zæøå])båt(?!hav|ramp)|\bboat\b/.test(hay)};
 }
+// What the sources say about parking, for sites you can enter from land. A
+// "limited" answer (not allowed, ask first, private) wins over a "yes".
+export function diveSiteParking(feature){
+  const p=feature?.properties||{},entry=diveFeatureEntry(feature);
+  if(entry.boat&&!entry.shore)return null;
+  const parts=`${p.Adkomst??""}. ${p.Notater??""}`.split(/(?<!\bca)[.;]\s+|[.;]$/).map(part=>part.trim()).filter(part=>/parker/i.test(part)&&!/^parkering:\s*(nei|ingen|ukjent)\b/i.test(part));
+  if(!parts.length)return null;
+  const limits=parts.filter(part=>/\bikke\b.{0,40}parker|parkeringspunkt:.*\bikke\b|parkering.*\b(spør|privat)|ingen parkering|parkering:\s*(nja|variabel)/i.test(part));
+  const words=(limits[0]||parts[0]).replace(/^parkering:\s*/i,"");
+  return {status:limits.length?"limited":"known",text:/^(ja|jepp|god|nja)$/i.test(words)?"":words.charAt(0).toUpperCase()+words.slice(1)};
+}
 // The closest other mapped sites, for a second dive or a plan B.
 export function diveNeighbours(feature,features,{maxKm=10,limit=5}={}){
   const origin=diveFeaturePoint(feature);
@@ -247,7 +258,7 @@ export function diveNeighbours(feature,features,{maxKm=10,limit=5}={}){
     .map(other=>({feature:other,km:diveDistanceKm(origin,diveFeaturePoint(other))}))
     .filter(item=>item.km!==null&&item.km<=maxKm).sort((a,b)=>a.km-b.km).slice(0,limit);
 }
-export function filterDiveFeatures(features,{query="",level="all",kind="all",quality="all",maxDepth="",wildlife="all",excludeWildlife=false,country="all",region="all",source="all",entry="all",savedOnly=false,saved=null}={}){
+export function filterDiveFeatures(features,{query="",level="all",kind="all",quality="all",maxDepth="",wildlife="all",excludeWildlife=false,country="all",region="all",source="all",entry="all",parking="all",savedOnly=false,saved=null}={}){
   const words=text(query).split(/[\s,]+/).filter(Boolean);
   const depthLimit=maxDepth===""?null:Number(maxDepth);
   const wildlifeKey=text(wildlife);
@@ -267,6 +278,7 @@ export function filterDiveFeatures(features,{query="",level="all",kind="all",qua
     }
     if(savedOnly&&!saved?.has(String(p.ID)))return false;
     if(entry!=="all"&&!diveFeatureEntry(feature)[entry])return false;
+    if(parking==="known"&&diveSiteParking(feature)?.status!=="known")return false;
     if(level!=="all"&&diveFeatureLevel(feature)!==level)return false;
     if(kind!=="all"&&diveFeatureKind(feature)!==kind)return false;
     if(quality!=="all"&&diveFeatureQuality(feature)!==quality)return false;

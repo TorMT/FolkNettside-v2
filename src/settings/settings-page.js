@@ -44,6 +44,16 @@ function appearanceHTML(settings){
     </div>`;
 }
 
+function passwordFields(email){
+  // The hidden address lets password managers save the password for the right account.
+  return `<input type="email" autocomplete="username" value="${esc(email)}" readonly hidden>
+    <label>New password <input type="password" name="folk-new-password" required minlength="10"
+      autocomplete="new-password"></label>
+    <label>Repeat new password <input type="password" name="folk-new-password-2" required minlength="10"
+      autocomplete="new-password"></label>
+    <small>At least 10 characters.</small>`;
+}
+
 function connectionsHTML(account={},folkAccount={}){
   const signedIn=account?.status==="signed-in";
   const connecting=account?.status==="connecting"||account?.status==="loading";
@@ -54,25 +64,39 @@ function connectionsHTML(account={},folkAccount={}){
     : `<div class="settings-connection-actions"><span class="settings-status ${account?.status==="unavailable"?"planned":"ready"}">${connecting?"Loading":account?.status==="unavailable"?"Unavailable":"Signed out"}</span><button class="btn" data-google-connect ${connecting?"disabled":""}>Sign in with Google</button></div>`;
   const folkSigned=folkAccount?.status==="signed-in";
   const folkBusy=folkAccount?.status==="loading"||folkAccount?.status==="connecting";
-  const folkDescription=folkSigned
+  const folkSetup=folkSigned&&folkAccount.passwordSetup;
+  const folkDescription=folkSetup
+    ? "You followed a link for "+esc(folkAccount.user?.email||"this account")+
+      ". Choose a password to finish."
+    : folkSigned
     ? "Private cloud identity: "+esc(folkAccount.user?.email||"Authenticated user")+
       ". This is separate from the existing Google Drive session."
     : "Optional private account for FolkNettside. Google Drive retains its own connection; nothing is migrated automatically.";
-  const folkControl=folkSigned
+  const folkControl=folkSetup
+    ? `<form data-folk-password-form class="folk-auth-form" autocomplete="on">
+         ${passwordFields(folkAccount.user?.email)}
+         <div class="settings-connection-actions">
+           <button class="btn primary" type="submit">Save password</button>
+           <button type="button" class="btn" data-folk-signout>Cancel</button></div>
+         <div class="settings-feedback" data-folk-password-status role="alert"></div>
+       </form>`
+    : folkSigned
     ? `<div class="settings-connection-actions"><span class="settings-status ready">Connected</span>
-        <a class="btn" href="#/admin/courses">Administrer kurs</a>
+        <a class="btn" href="#/admin/courses">Manage courses</a>
         <button type="button" class="btn" data-folk-signout>Sign out of FolkNet</button></div>`
     : `<form data-folk-auth-form class="folk-auth-form" autocomplete="on">
          <label>Email <input type="email" name="folk-email" required maxlength="254"
            autocomplete="email" placeholder="name@example.com"></label>
          <label>Password <input type="password" name="folk-password" required minlength="6"
            autocomplete="current-password" placeholder="FolkNet password"></label>
+         <label class="folk-auth-check"><input type="checkbox" name="folk-remember">
+           <span>Keep me signed in on this device</span></label>
          <div class="settings-connection-actions">
           <button class="btn" type="submit" data-folk-login ${folkBusy?"disabled":""}>Sign in</button>
+          <button class="btn" type="button" data-folk-forgot>Forgot password?</button>
          </div>
          <div class="settings-feedback" data-folk-auth-error role="alert" aria-live="assertive"></div>
-         <small>Kun forhåndsopprettede FolkNet-kontoer. Administratorkontoen må
-           opprettes og gis tilgang i riktig Supabase-prosjekt.</small>
+         <small>Invited accounts only. There is no public sign-up.</small>
        </form>`;
   const googleDescription=signedIn
     ? `${esc(accountLabel)}${profile.email&&profile.email!==accountLabel?` · ${esc(profile.email)}`:""}. This one site-level session is reused by Brewing and Dive log.`
@@ -84,6 +108,18 @@ function connectionsHTML(account={},folkAccount={}){
       <div class="setting-row"><div><strong>Google / Drive</strong><small>${googleDescription}</small></div>${googleControl}</div>
       <div class="setting-row"><div><strong>FolkNet private cloud / Supabase</strong>
         <small>${folkDescription}</small></div><div>${folkControl}</div></div>
+      ${folkSigned&&!folkSetup?`<div class="setting-row"><div><strong>Course editing rights</strong>
+        <small data-folk-role role="status">Checking…</small></div></div>
+        <div class="setting-row"><div><strong>Password</strong>
+        <small>Changing it signs out your other devices.</small></div>
+        <details class="folk-password-change"><summary class="btn">Change password</summary>
+        <form data-folk-password-form class="folk-auth-form" autocomplete="on">
+          <label>Current password <input type="password" name="folk-current-password" required
+            autocomplete="current-password"></label>
+          ${passwordFields(folkAccount.user?.email)}
+          <div class="settings-connection-actions"><button class="btn" type="submit">Save password</button></div>
+          <div class="settings-feedback" data-folk-password-status role="alert"></div>
+        </form></details></div>`:""}
       ${folkSigned?`<div class="setting-row"><div><strong>Appearance backup</strong>
         <small>Only light/dark mode, colours, density and contrast. Save and restore manually.
         Existing cloud backup changes are confirmed before overwrite.</small></div>
@@ -105,7 +141,7 @@ function connectionsHTML(account={},folkAccount={}){
     </div>
     ${account?.error?`<div class="settings-note"><strong>Google status</strong><span>${esc(account.error)}</span></div>`:""}
     ${folkAccount?.error?`<div class="settings-note"><strong>FolkNet account</strong><span>${esc(folkAccount.error)}</span></div>`:""}
-    <div class="settings-note"><strong>Private account scope</strong><span>Signing in prepares access to private storage; it does not import previous Drive data or connect Autodesk automatically. Account tokens are held in this tab only.</span></div>
+    <div class="settings-note"><strong>Private account scope</strong><span>Signing in prepares access to private storage; it does not import previous Drive data or connect Autodesk automatically. The sign-in ends when you close the tab, unless you chose to stay signed in on this device.</span></div>
     <div class="settings-note"><strong>Local-first rule</strong><span>Features remain usable without an account whenever the underlying format can be handled locally.</span></div>`;
 }
 function coursesHTML(stats){

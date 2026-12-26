@@ -11,6 +11,7 @@ let accessPromise=null;
 let identityRefreshPromise=null;
 let sessionRevision=0;
 let rejectPendingToken=null;
+let failPendingToken=null;
 let state={
   status:"signed-out",
   configured:null,
@@ -132,7 +133,12 @@ async function ensureGoogleIdentity(){
     tokenClient=globalThis.google.accounts.oauth2.initTokenClient({
       client_id:config.clientId,
       scope:config.scope,
-      callback:()=>{}
+      callback:()=>{},
+      // Without this, a closed or blocked window left the page waiting 90 seconds.
+      error_callback:error=>failPendingToken?.(new Error(
+        error?.type==="popup_closed"?"The Google window was closed before sign-in finished.":
+        error?.type==="popup_failed_to_open"?"The browser blocked the Google window. Allow pop-ups for this site and try again.":
+        "Google sign-in failed. Try again."))
     });
   }
   return config;
@@ -151,11 +157,13 @@ async function requestToken(prompt){
         settled=true;
         clearTimeout(timeout);
         if(rejectPendingToken===cancel)rejectPendingToken=null;
+        if(failPendingToken===finish)failPendingToken=null;
         if(error)reject(error);
         else resolve(token);
       };
       const cancel=()=>finish(new Error("Google authentication was cancelled."));
       rejectPendingToken=cancel;
+      failPendingToken=finish;
       const timeout=setTimeout(()=>finish(new Error("Google authentication timed out. Try signing in again.")),90000);
       tokenClient.callback=response=>{
         if(revision!==sessionRevision){
@@ -208,7 +216,7 @@ export async function connectGoogleSession(){
   setState({status:"connecting",error:""});
   try{
     await loadGoogleSessionConfig({force:state.configured===false});
-    const issued=await requestToken("consent");
+    const issued=await requestToken("select_account");
     const profile=await loadProfile(issued.accessToken);
     if(revision!==sessionRevision)throw new Error("Google sign-in was cancelled.");
     setState({status:"signed-in",profile,error:"",configured:true,
