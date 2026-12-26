@@ -18,7 +18,7 @@ test("late crash from stopped Worker cannot cancel a newer Python run",async()=>
  const first=session.run("while True: pass");
  const old=workers[0];const oldId=old.messages[0].id;
  session.stop();
- await assert.rejects(first,/stopped/);
+ await assert.rejects(first,/ble stoppet/);
  const next=session.run("print(42)");
  const current=workers[1],nextId=current.messages[0].id;
  old.reply({id:oldId,phase:"done",ok:false,error:"stale"});

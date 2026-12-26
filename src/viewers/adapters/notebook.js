@@ -61,8 +61,15 @@ export async function render(container,resource,{sessionFactory=createPythonSess
     busy=running;runAll.disabled=running;
     for(const {cell} of editable)cell.setRunning(running);
   }
+  let current=null;
+  function halt(){
+    const running=busy?current:null;
+    stopped=true;session.stop();toggle(false);
+    running?.setStatus("Stoppet · Python er startet på nytt");
+  }
   async function execute(entry){
     if(disposed||stopped)return;
+    current=entry.cell;
     entry.cell.setStatus("Kjører …");
     try{
       const result=await session.run(entry.cell.getSource(),{
@@ -75,7 +82,7 @@ export async function render(container,resource,{sessionFactory=createPythonSess
       if(!disposed&&!stopped)entry.cell.showOutput(result);
     }catch(error){
       if(!stopped&&!disposed)entry.cell.showOutput({error:String(error?.message||error),
-        stdout:error.stdout,stderr:error.stderr||String(error)});
+        stdout:error.stdout,stderr:error.stderr||String(error?.message||error)});
       if(!stopped)throw error;
     }
   }
@@ -98,7 +105,7 @@ export async function render(container,resource,{sessionFactory=createPythonSess
           catch{/* output already reported to this cell */}
           finally{toggle(false)}
         },
-        onStop:()=>{stopped=true;session.stop();toggle(false)}
+        onStop:halt
       });
       if(Array.isArray(data.outputs)&&data.outputs.length){
         const previewOutputs=notebookSavedOutputs(data.outputs);
@@ -132,7 +139,7 @@ export async function render(container,resource,{sessionFactory=createPythonSess
     }catch{/* stop at failed cell; preserve traceback and previous output */}
     finally{toggle(false)}
   });
-  stop.addEventListener("click",()=>{stopped=true;session.stop();toggle(false)});
+  stop.addEventListener("click",halt);
   container.querySelector("[data-nb-reset]").addEventListener("click",()=>{
     stopped=true;session.stop();toggle(false);
     for(const {cell} of editable)cell.setStatus("Python er startet på nytt");

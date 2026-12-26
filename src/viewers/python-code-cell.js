@@ -98,7 +98,9 @@ export function mountPythonCodeCell(container,{
   function setRunning(running){
     runButton.disabled=running;
     stopButton.disabled=false;
-    status.textContent=running?"Kjører …":"Klar";
+    // "…" marks a passing status. A result such as "Feil" or "Stoppet" stays.
+    if(running)status.textContent="Kjører …";
+    else if(status.textContent.endsWith("…"))status.textContent="Klar";
   }
   function pushOutput(output){
     if(disposed||output?.type!=="image")return;

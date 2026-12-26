@@ -7,7 +7,7 @@ export function createPythonSession({workerFactory=()=>new Worker(
 )}={}){
   let worker=null,seq=0,pending=new Map(),disposed=false;
   const init=()=>{
-    if(disposed)throw new Error("Python session closed");
+    if(disposed)throw new Error("Python er lukket");
     if(worker)return worker;
     worker=workerFactory();
     const current=worker;
@@ -17,19 +17,19 @@ export function createPythonSession({workerFactory=()=>new Worker(
       const msg=event?.data||{};
       const entry=pending.get(msg.id);
       if(!entry)return;
-      if(msg.phase==="loading"){entry.status?.("Loading Python runtime and packages…");return}
+      if(msg.phase==="loading"){entry.status?.("Laster Python og pakker …");return}
       if(msg.phase==="output"){entry.onOutput?.(msg.output);return}
       pending.delete(msg.id);
       msg.ok?entry.resolve(msg):entry.reject(Object.assign(new Error(
-        msg.error||"Python execution error"),{stdout:msg.stdout,stderr:msg.stderr}));
+        msg.error||"Python-feil"),{stdout:msg.stdout,stderr:msg.stderr}));
     };
     current.onerror=event=>{
       if(worker!==current)return;
-      reset(new Error(event.message||"Python Worker crashed"));
+      reset(new Error(event.message||"Python stoppet uventet"));
     };
     return worker;
   };
-  const reset=(reason=new Error("Python execution stopped"))=>{
+  const reset=(reason=Object.assign(new Error("Kjøringen ble stoppet"),{stopped:true}))=>{
     for(const entry of pending.values())entry.reject(reason);
     pending.clear();worker?.terminate();worker=null;
   };
@@ -47,7 +47,7 @@ export function createPythonSession({workerFactory=()=>new Worker(
     },
     mount(files,{status}={}){return request("mount",{files},status)},
     stop(){reset()},
-    dispose(){disposed=true;reset(new Error("Python viewer closed"))},
+    dispose(){disposed=true;reset(Object.assign(new Error("Visningen ble lukket"),{stopped:true}))},
     get running(){return pending.size>0}
   };
 }

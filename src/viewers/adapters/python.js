@@ -42,8 +42,11 @@ export async function render(container,resource,{sessionFactory=createPythonSess
           onOutput:output=>api.pushOutput(output)
         });
         api.showOutput(value);
-      }catch(error){api.showOutput({error:String(error?.message||error),
-        stdout:error.stdout||"",stderr:error.stderr||String(error)})}
+      }catch(error){
+        // Stopping rejects the run; the stop status must not turn into "Feil".
+        if(!error?.stopped)api.showOutput({error:String(error?.message||error),
+          stdout:error.stdout||"",stderr:error.stderr||String(error?.message||error)});
+      }
       finally{api.setRunning(false)}
     },
     onStop:api=>{
@@ -80,7 +83,7 @@ export async function render(container,resource,{sessionFactory=createPythonSess
         name:item.name,data:new Uint8Array(await item.file.arrayBuffer())
       });
       const result=await session.mount(files);
-      fileStatus.textContent=result.mounted+" filer lagt til";
+      fileStatus.textContent=result.mounted+(result.mounted===1?" fil lagt til":" filer lagt til");
       cell.setStatus("Data og moduler er klare");
     }catch(error){
       fileStatus.textContent=String(error?.message||error);
