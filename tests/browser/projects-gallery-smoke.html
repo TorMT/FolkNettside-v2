@@ -57,7 +57,7 @@ try{
  const galleryFallback=gallery.querySelector("[data-project-image-fallback]");
  check(galleryFallback&&!galleryFallback.hidden&&galleryFallback.textContent.includes("kunne ikke lastes"),
    "Failed gallery image should have a visible descriptive fallback");
- check(gallery.querySelector("figcaption")?.textContent.includes("Dokumentert"),
+ check(gallery.querySelector("figcaption")?.textContent.includes("Sett fra siden"),
    "Original source caption must remain after media failure");
  check(doc().querySelector('.project-detail a[href$="dive-computer-mount.pdf"]'),
    "Existing project PDF unavailable");
