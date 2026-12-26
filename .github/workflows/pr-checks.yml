@@ -453,7 +453,7 @@ jobs:
           chromedriver --port=9516 --allowed-ips=127.0.0.1 >/tmp/generic-hydro-driver.log 2>&1 &
           driver_pid=$!
           trap 'kill "$server_pid" "$driver_pid" 2>/dev/null || true' EXIT
-          python3 scripts/test_generic_hydro_browser.py 'http://127.0.0.1:4193/#/engineering/hydro'
+          python3 scripts/test_generic_hydro_browser.py 'http://127.0.0.1:4193/#/engineering'
 
       - name: Hydro moonpool waterplane worker browser smoke
         run: |

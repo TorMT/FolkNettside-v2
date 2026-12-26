@@ -113,14 +113,14 @@ try{
   const waterTsat=engine.propsSI("T","P",101325,"Q",0,"Water");
   closeEnough(waterTsat,373.1242958477,0.01,"Water saturation temperature at 1 atm");
   const waterPhase=phaseDescription(engine.phaseSI?.("P",1e5,"T",393.15,"Water")??engine.propsSI("Phase","P",1e5,"T",393.15,"Water"));
-  assert.equal(waterPhase,"Gas / superheated vapour");
+  assert.equal(waterPhase,"Gass / overhetet damp");
 
   const r134aP=engine.propsSI("P","T",273.15,"Q",0.5,"R134a");
   const r134aH=engine.propsSI("H","T",273.15,"Q",0.5,"R134a");
   closeEnough(r134aP,292803,150,"R134a saturation pressure at 0 C");
   closeEnough(r134aH,299301.72,100,"R134a h at 0 C, Q=0.5");
   const r134aPhase=phaseDescription(engine.phaseSI?.("T",273.15,"Q",0.5,"R134a")??engine.propsSI("Phase","T",273.15,"Q",0.5,"R134a"));
-  assert.equal(r134aPhase,"Two-phase");
+  assert.equal(r134aPhase,"Tofase");
 
   console.log("\nRepresentative phase/saturation checks");
   console.log(`Water Tsat @ 1 atm: ${waterTsat.toFixed(8)} K`);
