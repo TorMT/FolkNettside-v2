@@ -292,3 +292,4 @@ main.dv{display:block;width:100%;min-height:calc(100vh - 58px);box-sizing:border
   .study-catalog-page .study-catalog-card{display:grid;gap:8px}
   .study-catalog-page .study-catalog-card-actions{justify-self:start}
 }
+.matpris-page .matpris-product-price .matpris-no-price{font-size:15px}
