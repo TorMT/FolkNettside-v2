@@ -79,10 +79,14 @@ export async function render(container,resource){
     }
     const pageWidth=()=>Math.max(1,scroll.clientWidth-18);
     let generation=0;
+    const started=new Map();
     async function draw(holder,gen){
       const n=Number(holder.dataset.page);
-      if(loaded.get(n)===gen||tasks.has(n)||disposed)return;
+      if(loaded.get(n)===gen||started.get(n)===gen||disposed)return;
+      started.set(n,gen);
       const page=n===1?first:await pdf.getPage(n);
+      // PDF.js cannot draw the same page twice at once, so an old drawing must have ended first.
+      await tasks.get(n)?.promise.catch(()=>{});
       if(disposed||gen!==generation)return;
       const natural=page.getViewport({scale:1});
       const scale=pageWidth()/natural.width;
@@ -140,7 +144,6 @@ export async function render(container,resource){
       if(Math.abs(width-priorWidth)<2||disposed)return;
       priorWidth=width;generation++;loaded.clear();
       for(const task of tasks.values())task.cancel();
-      tasks.clear();
       for(const holder of holders){
         holder.replaceChildren();
         const marker=document.createElement("span");
