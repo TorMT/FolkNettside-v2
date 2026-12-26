@@ -327,9 +327,9 @@ export function mountCADTool(root,{open=""}={}){
        const result=await renderModelWorkbench(viewer,documentModel,{mobileCompact:true});
        if(current!==request||disposed){result?.cleanup?.();return}
        cleanup=result?.cleanup||(()=>{});
-       status.textContent="Egenskaper fra Fusion er åpnet · "+
-         documentModel.components.filter(c=>c.geometry).length+
-         " deler vises.";
+       const shown=documentModel.components.filter(c=>c.geometry).length;
+       status.textContent="Egenskaper fra Fusion er åpnet · "+shown+
+         (shown===1?" del vises.":" deler vises.");
        return;
      }
      if(fusion){

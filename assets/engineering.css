@@ -191,6 +191,7 @@
 .cad-import-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:16px 0}
 .cad-import-bar label{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .cad-import-bar input[type=file]{max-width:100%;box-sizing:border-box}
+.engineering-cad-page :is(select,.cad-empty-state .btn,#cad-fusion-install){min-height:44px}
 .cad-geometry-stage{min-width:0;min-height:360px;width:100%}
 .cad-geometry-stage>.model-viewer-workbench{min-height:530px;max-width:100%}
 @media(max-width:760px){
@@ -526,3 +527,5 @@
 }
 @media(prefers-reduced-motion:reduce){.cad-drop-zone{transition:none}}
 
+
+[data-wave-estimate-output]{font:inherit;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}

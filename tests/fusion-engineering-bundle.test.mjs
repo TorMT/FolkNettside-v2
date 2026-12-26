@@ -143,3 +143,11 @@ test("Fusion inertia is optional for pre-existing bundles but strict if present"
    assert.throws(()=>validateFusionEngineeringManifest(bad),/inertia|moments/);
  }
 });
+
+test("file import errors and the size warning are shown in Norwegian", async () => {
+  const {norwegianMessage} = await import("../src/engineering/messages.js");
+  assert.equal(norwegianMessage("File is not a readable STL (neither ASCII nor binary STL)"), "Filen er ikke en lesbar STL-fil.");
+  assert.equal(norwegianMessage("End of data reached (data length = 3, asked index = 4). Corrupted zip ?"), "ZIP-filen er ødelagt eller ufullstendig.");
+  assert.match(norwegianMessage("OpenCascade did not recognize CAD geometry"), /^Fant ingen CAD-geometri/);
+  assert.match(norwegianMessage("Longest dimension reads as only 1.00 cm with units set to millimeter. Import again."), /^Modellen blir 1\.00 cm lang/);
+});

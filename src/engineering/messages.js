@@ -91,8 +91,25 @@ const RULES=[
   [/^thrust must be non-negative/,"Skyvekraften kan ikke være negativ."],
   [/^inflowSpeed must be non-negative/,"Innstrømningen kan ikke være negativ."],
   [/^speed must be non-negative/,"Farten kan ikke være negativ."],
-  [/.*truncated or corrupt.*/s,"Filen er avkuttet eller ødelagt (truncated or corrupt)."],
-  [/^Longest dimension reads as (.+) with units set to (\w+)\..*$/s,"Modellen blir $1 lang med enheten $2. Prøv en annen enhet hvis det er feil."]
+  [/^File is not a readable STL.*/s,"Filen er ikke en lesbar STL-fil."],
+  [/^STL contains no triangles.*/s,"STL-filen har ingen trekanter."],
+  [/^(?:ASCII STL|STL triangle).*/s,"STL-filen har ufullstendige eller ugyldige punkter."],
+  [/^(?:End of data reached|Can't find end of central directory|Corrupted zip).*/s,"ZIP-filen er ødelagt eller ufullstendig."],
+  [/^This Fusion archive is not a readable ZIP.*/s,"Fusion-filen er ødelagt eller ufullstendig."],
+  [/^Fusion archive contains no readable geometry.*/s,"Fusion-filen har ingen geometri som kan leses."],
+  [/^Missing or oversized folknet-fusion\.json.*/s,"ZIP-filen mangler folknet-fusion.json fra Fusion-skriptet."],
+  [/^(?:Invalid Fusion engineering manifest|Unsupported Fusion engineering manifest|Fusion engineering manifest).*/s,"folknet-fusion.json i ZIP-filen er ugyldig. Kjør skriptet på nytt i Fusion."],
+  [/^(?:Fusion bundle must reference|Fusion STEP geometry is missing).*/s,"ZIP-filen mangler STEP-geometrien fra Fusion."],
+  [/^(?:Could not parse 3MF|3MF archive contains no|Invalid 3MF).*/s,"3MF-filen kan ikke leses."],
+  [/^OpenCascade WASM download failed.*/s,"STEP-leseren kunne ikke lastes ned. Sjekk nettet og prøv igjen."],
+  [/^CAD worker unavailable.*/s,"STEP-leseren kunne ikke startes. Sjekk nettet og prøv igjen."],
+  [/^(?:OpenCascade (?:did not|failed|returned)|CAD file produced no usable).*/s,"Fant ingen CAD-geometri som kan leses i filen."],
+  [/^CAD conversion timed out.*/s,"Det tok for lang tid å lese filen. Prøv en mindre sammenstilling."],
+  [/^(?:CAD file must be between|Fusion archive must be between).*/s,"Filen er tom eller større enn 55 MB."],
+  [/^(?:Embedded .* exceeds|Fusion .*exceeds).*/s,"Innholdet i filen er for stort til å leses i nettleseren."],
+  [/^Failed to fetch.*/s,"Kunne ikke hente filen. Sjekk nettet og prøv igjen."],
+  [/.*truncated or corrupt.*/s,"Filen er avkuttet eller ødelagt."],
+  [/^Longest dimension reads as (?:only )?(.+) with units set to (\w+)\..*$/s,"Modellen blir $1 lang med enheten $2. Prøv en annen enhet hvis det er feil."]
 ];
 export function norwegianMessage(value){
   let text=String(value?.message||value||"");

@@ -28,8 +28,8 @@ export async function renderFusionPackage(container,buffer,name){
   '<section class="fusion-geometry-state" aria-label="Om 3D-visning">'+
   '<strong>'+(hasGeometry?'Noe 3D-geometri kan vises':'Fusion-legemene kan ikke vises direkte')+'</strong>'+
   '<p>'+esc(archive.designsTotal)+' Fusion-design · '+
-    esc(savedPreviewCount)+' lagrede 2D-bilder · '+
-    esc(neutralCount)+' nøytrale geometrifiler. '+
+    esc(savedPreviewCount)+(savedPreviewCount===1?' lagret 2D-bilde · ':' lagrede 2D-bilder · ')+
+    esc(neutralCount)+(neutralCount===1?' nøytral geometrifil. ':' nøytrale geometrifiler. ')+
     (hasGeometry?
       '3D-knappen åpner den første støttede mesh- eller CAD-filen; det kan være bare en del av sammenstillingen.':
       'En F3Z inneholder F3D-design i Fusions eget format. Lagrede bilder kan ikke roteres.')+
@@ -82,7 +82,7 @@ export async function renderFusionPackage(container,buffer,name){
    }
    const details=document.createElement("p");
    details.textContent=(chosen.entries||0)+" filer i dokumentet"+
-     (chosen.neutral?.length?" · "+chosen.neutral.length+" nøytrale geometrifiler":"");
+     (chosen.neutral?.length?" · "+chosen.neutral.length+(chosen.neutral.length===1?" nøytral geometrifil":" nøytrale geometrifiler"):"");
    slot.append(details);
    if(chosen.neutral?.length){
      const p=document.createElement("p");p.className="muted";
@@ -117,8 +117,9 @@ export async function renderFusionPackage(container,buffer,name){
      const rendered=await renderModelWorkbench(three,model);
      if(disposed){rendered?.cleanup?.();return}
      modelCleanup=rendered?.cleanup||(()=>{});
-     status.textContent="3D · "+model.components.filter(part=>part.geometry).length+
-       " synlige deler fra "+(model.source.archiveEntries?
+     const visible=model.components.filter(part=>part.geometry).length;
+     status.textContent="3D · "+visible+
+       (visible===1?" synlig del fra ":" synlige deler fra ")+(model.source.archiveEntries?
          model.source.archiveEntries.length+" "+model.source.embeddedFormat+" legemer"+
          (model.source.omittedBodies?" (+"+model.source.omittedBodies+" ikke lastet)":""):
          model.source.archiveEntry+" ("+model.source.embeddedFormat+")")+
