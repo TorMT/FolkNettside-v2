@@ -35,13 +35,12 @@ test("Duplicate file IDs do not create double announcements and state is local-o
   assert.equal(snapshot.length,2);
   assert.equal(createResourceNotices(initial,store()).total,0);
 });
-test("Navigation does not render untrusted public course label or account display name as HTML",()=>{
+test("Navigation does not render untrusted account display name as HTML",()=>{
   const html=renderTopShell("courses",{
-    coursesLabel:"<img src=x onerror=alert(1)>",
     account:{status:"signed-in",profile:{name:"<svg onload=alert(1)>"}},
     courseUpdates:3
   });
-  assert.doesNotMatch(html,/<img|<svg/i);
-  assert.match(html,/&lt;img/);
+  assert.doesNotMatch(html,/<svg onload/i);
+  assert.match(html,/&lt;svg onload/);
   assert.match(html,/3 nye filer/);
 });

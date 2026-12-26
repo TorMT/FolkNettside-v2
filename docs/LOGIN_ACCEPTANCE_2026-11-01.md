@@ -19,6 +19,13 @@ off. `folk_course_labels` is empty. The public Google client ID from V1 is now i
 `data/google-auth.json`, but Google rejects `https://tormt.github.io` for it
 (`redirect_uri_mismatch`).
 
+**Status later on 2026-12-26.** Done: Supabase Site URL; the owner's account is invited and is
+course admin; `https://tormt.github.io` is an authorized origin on the Google client, the consent
+screen is in production, and Google shows the account chooser for this site. Public sign-up stays
+on by the owner's choice; new accounts get no editing rights. Left: open the invitation and choose
+a password, then one real FolkNet sign-in and one real Google sign-in. The steps below are kept
+for reference.
+
 **Owner steps, in order:**
 
 1. Supabase → Authentication → URL Configuration: Site URL

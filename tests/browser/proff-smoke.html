@@ -20,13 +20,13 @@ try{
   }
   check(doc().documentElement.scrollWidth<=frame.clientWidth,"Horizontal overflow at "+where);
  };
- await wait(()=>doc()?.querySelectorAll(".project-row-link").length>10,"/proff did not open the projects");clean("start");
+ await wait(()=>$(".home h1"),"/proff did not open the front page");clean("start");
  for(const route of ["/courses","/viewer/5/Marin-Dynamikk/0","/diverse/laos","/spill","/projects/pitch-drive-wind-turbine"]){
   win().location.hash=route;
-  await wait(()=>win().location.hash==="#/portfolio"&&$(".proff-hero")||$("[data-not-found]"),"Blocked address stayed open: "+route);
+  await wait(()=>win().location.hash==="#/portfolio"&&$(".home")||$("[data-not-found]"),"Blocked address stayed open: "+route);
   clean(route);
  }
- for(const [route,ready] of [["/tools",".proff-tools a"],["/tools/fluid",".tool-page"],["/about","article"],["/cv",".cv-page"],["/contact","article"],["/projects/dpv","[data-project-scene]"],["/settings/privacy",".setting-row"]]){
+ for(const [route,ready] of [["/projects",".project-row-link"],["/tools",".proff-tools a"],["/tools/fluid",".tool-page"],["/about","article"],["/cv",".cv-page"],["/contact","article"],["/projects/dpv","[data-project-scene]"],["/settings/privacy",".setting-row"]]){
   win().location.hash=route;await wait(()=>$(ready),"Missing page "+route);
   await new Promise(done=>setTimeout(done,150));clean(route);
  }
@@ -36,7 +36,7 @@ try{
  demo.click();
  const back=await wait(()=>doc()?.querySelector('a[href="../../../#/diverse"]'),"Demo page did not open");
  back.click();
- await wait(()=>$(".proff-topbar")&&doc().querySelectorAll(".project-row-link").length>10,"Back from the demo page must land in the same view");
+ await wait(()=>$(".proff-topbar")&&$(".home"),"Back from the demo page must land in the same view");
  clean("back from demo");
  document.body.dataset.status="pass";
  document.getElementById("result").textContent="/proff PASS";
