@@ -1007,7 +1007,7 @@ async function crystalToolPage(){
     return readCrystalEditorState(app,base);
   };
   const rerender=()=>{crystalToolState=readState();crystalToolPage()};
-  app.querySelector("#crystal-type")?.addEventListener("change",()=>{crystalToolState={...readState(),edits:[]};crystalToolPage()});
+  app.querySelector("#crystal-type")?.addEventListener("change",()=>{crystalToolState={...readState(),preset:"",edits:[]};crystalToolPage()});
   app.querySelector("#crystal-preset")?.addEventListener("change",async event=>{
     const value=event.target.value;
     if(value){

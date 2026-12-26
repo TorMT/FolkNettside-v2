@@ -101,7 +101,7 @@ export function crystalToolHTML(state={}){
         <p class="cx-about"><strong>${short}.</strong> ${description}</p>
         <dl class="cx-facts">
           <div><dt>Atomer per celle</dt><dd>${perCellText(crystal,preset)}</dd></div>
-          <div><dt>Koordinasjonstall</dt><dd>${crystal.id==="caf2"?"8 og 4":crystal.coordinationNumber??"—"}</dd></div>
+          <div><dt>Koordinasjonstall</dt><dd>${crystal.id==="caf2"?"8 og 4":crystal.coordinationNumber??"—"}${crystal.cell==="hexagonal"&&state.c?" (ved ideelt c/a)":""}</dd></div>
           ${PACKING[crystal.id]&&!(crystal.cell==="hexagonal"&&state.c)?`<div><dt>Pakningsgrad</dt><dd>${PACKING[crystal.id]} %</dd></div>`:""}
           ${crystal.idealCA?`<div><dt>Ideelt c/a</dt><dd>${crystal.idealCA.toFixed(4).replace(".",",")}</dd></div>`:""}
           <div><dt>Atomer i figuren</dt><dd id="crystal-atom-count">—</dd></div>
