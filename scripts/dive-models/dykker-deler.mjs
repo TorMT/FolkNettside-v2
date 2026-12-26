@@ -65,7 +65,7 @@ function harness() {
 }
 
 /* ---------- suit valves, computer, lamp ---------- */
-const chestAt = hit(body, V(0, -.115, .355), V(0, -1, 0));
+export const chestAt = hit(body, V(0, -.115, .355), V(0, -1, 0));
 const chestValve = () => {
   const [p, n] = chestAt, at = k => p.clone().addScaledVector(n, k);
   return merge([puck(.034, .02, at(.006), n, .008), puck(.022, .02, at(.017), n, .007), puck(.008, .022, at(.008).add(V(-.03, 0, .004)), V(-1, 0, 0))]);
@@ -92,8 +92,8 @@ export function lamp(turn) {
   // In hand space: u towards the thumb, v out of the palm, w along the fingers.
   const P = (u, v, w) => [u, v, w];
   const parts = [
-    lathe([[0, 0], [.022, .002], [.026, .012], [.026, .09], [.03, .104], [.039, .12], [.041, .128], [.041, .15], [.036, .156], [.03, .156], [.027, .146], [0, .146]], P(0, -.052, .04), [0, 0, 1], 40),
-    puck(.029, .008, P(0, -.052, .188), [0, 0, 1]),
+    lathe([[0, 0], [.022, .002], [.026, .012], [.026, .09], [.03, .104], [.039, .12], [.041, .128], [.041, .15], [.036, .156], [.03, .156], [.027, .146], [0, .146]], P(0, -.052, .07), [0, 0, 1], 40),
+    puck(.029, .008, P(0, -.052, .218), [0, 0, 1]),
     tube([P(.052, .038, .078), P(-.052, .038, .078)], .0085, {segments: 8, radial: 12}),
     ...[-1, 1].map(s => tube([P(s * .05, .038, .078), P(s * .056, .0, .09), P(s * .044, -.03, .098), P(s * .012, -.04, .1)], .0055, {segments: 24, radial: 8}))
   ];
