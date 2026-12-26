@@ -55,7 +55,7 @@ import {downloadEngineeringCase,engineeringCaseReport} from "./engineering/case-
 import {loadResistanceFixture,resistancePanelHTML} from "./engineering/resistance-panel.js";
 import {loadPropulsionFixture,propulsionPanelHTML} from "./engineering/propulsion-panel.js";
 import {analyzeThrusterSystem,thrustersFromModelDocument} from "./propulsion/thruster-system.js";
-import {PRIMARY_NAV,renderTopShell,bindShellNavigation,updateAccountChip} from "./shell/navigation.js";
+import {PRIMARY_NAV,searchablePages,renderTopShell,bindShellNavigation,updateAccountChip} from "./shell/navigation.js";
 import {portfolioInfoPageHTML,loadCV} from "./portfolio/profile-pages.js";
 import {analyticsConsentChoice,analyticsConfigured,setAnalyticsConsent,registerAnalyticsCourses} from "./platform/analytics.js";
 import {mountAnalyticsNotice} from "./platform/analytics-notice.js";
@@ -447,7 +447,7 @@ const route=()=>location.hash.slice(1)||"/portfolio";
 const go=path=>{location.hash=path};
 let offerFolkGoogle=false;
 const connectionsOpen=()=>/^\/settings(?:\/connections)?$/.test(route())&&settingsSection==="connections";
-const globalSearch=createSearchController({index:buildSearchIndex(proff?{projects,tools:searchableTools(proffAllows)}:{semesters,projects,tools:searchableTools(),diverse:DIVERSE_GROUPS.flatMap(group=>group.items.filter(item=>item.route).map(item=>({...item,category:"Diverse",summary:item.text})))}),onNavigate:go});
+const globalSearch=createSearchController({index:buildSearchIndex(proff?{projects,tools:searchableTools(proffAllows),pages:searchablePages(PROFF_NAV)}:{pages:searchablePages(),semesters,projects,tools:searchableTools(),diverse:DIVERSE_GROUPS.flatMap(group=>group.items.filter(item=>item.route).map(item=>({...item,category:"Diverse",summary:item.text})))}),onNavigate:go});
 function parseCourseRoute(path){const m=path.match(/^\/(?:courses|study)\/(\d+)\/([^/]+)(?:\/section\/(\d+))?$/i);return m?{semester:Number(m[1]),code:decodeURIComponent(m[2]),sectionIndex:m[3]===undefined?null:Number(m[3])}:null}
 function parseViewerRoute(path){const m=path.match(/^\/viewer\/(\d+)\/([^/]+)\/(\d+)$/i);return m?{semester:Number(m[1]),code:decodeURIComponent(m[2]),resourceIndex:Number(m[3])}:null}
 function getSemester(id){return semesters.find(s=>Number(s.id)===Number(id))}

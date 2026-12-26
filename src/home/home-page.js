@@ -24,7 +24,7 @@ export function homePageHTML({areas=[]}={}){
     <div class="home-model" data-home-model hidden>
       <button type="button" data-home-step="-1" aria-label="Forrige modell">${arrow("M15 5l-7 7 7 7")}</button>
       <button type="button" data-home-step="1" aria-label="Neste modell">${arrow("M9 5l7 7-7 7")}</button>
-      <p aria-live="polite"><strong data-home-name></strong><span data-home-status></span></p>
+      <p aria-live="polite"><a data-home-link href="#/projects"><strong data-home-name></strong><span data-home-status></span></a></p>
     </div>
     <section class="home-updates" data-home-updates aria-labelledby="home-updates-title" hidden><h2 id="home-updates-title">Sist oppdatert</h2><ul></ul></section>
   </main>`;
@@ -53,7 +53,7 @@ export function mountHome(root,{projects=[],updates=Promise.resolve([]),allows=(
     $("lead").textContent=scene.lead||project.summary;
     $("name").textContent=project.shortTitle||project.title;
     $("status").textContent=currentProjectLabel(project);
-    $("open").href="#/projects/"+encodeURIComponent(project.slug);
+    $("open").href=$("link").href="#/projects/"+encodeURIComponent(project.slug);
     if(noWebGL)return;
     const target=canvas=document.createElement("canvas");
     target.className="ps-canvas";stage.append(target);
