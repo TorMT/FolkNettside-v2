@@ -436,3 +436,7 @@ Branch `feat/koksider-synk`: monthly sync of perrur's list, 15 more folk pages i
 Branch `feat/koksider-uten-tekst`: perrur's descriptions removed from the data, the page and the monthly sync. His ratings and classes still sync.
 
 Branch `feat/meld-inn-folkside`: button and issue form for submitting folk pages, added automatically after the owner's label. See `docs/STUDY_CATALOG_MIGRATION.md`.
+
+## Dykkerkart: åpne Facebook-grupper — 2026-12-26
+
+Branch `feat/dive-facebook-groups`: 14 sites (LC392–LC405) and facts on ten known sites from five public groups, read in the owner's own browser. Facts only, no names of people. `assign_norwegian_places.py` now keeps a municipality set by hand on sites without a map point, so region search finds them. Read and unread groups are listed in `data/diving/norway-supplement-notes.md`. Next: Nasjonalbiblioteket once the owner has signed in with Feide, then the rest of the groups and Dykkesiden.
