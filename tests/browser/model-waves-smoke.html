@@ -131,7 +131,7 @@ try{
  const waveJSON=JSON.stringify({schemaVersion:1,kind:"wave-collection",records:collection});
  for(let i=0;i<2;i++){
    const remove=[...details.querySelectorAll(".model-wave-entry button")].find(btn=>
-     btn.textContent==="Remove");
+     btn.textContent==="Slett");
    remove.click();
  }
  assert(readWaveCollection().length===0,"Wave library removal did not persist");
