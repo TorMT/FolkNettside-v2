@@ -27,13 +27,13 @@ test("derived PETG bundle retains its unqualified estimate provenance",()=>{
  assert.equal(data.total.massKg,calculated);
  assert.match(data.total.qualification,/Derived uniform PETG/);
  const html=fusionEngineeringReportHTML(data);
- assert.match(html,/Derived PETG material estimate/);
- assert.match(html,/Estimated assembly mass/);
+ assert.match(html,/Regnet med PETG, ikke målt i Fusion/);
+ assert.match(html,/Anslått masse/);
  assert.match(html,/density 1,270 kg\/m³/);
  assert.match(html,/33\.584 kg/);
  assert.match(html,/207\.585 kg/);
- assert.match(html,/Estimated, density-scaled mass moments/);
- assert.doesNotMatch(html,/Fusion API · physical measurements/);
+ assert.match(html,/Anslått treghet/);
+ assert.doesNotMatch(html,/Målt i Fusion/);
  assert.doesNotMatch(html,/Measured in Fusion, not calculated/);
 });
 
@@ -58,6 +58,6 @@ test("normal Fusion API imports are still labelled source-measured",()=>{
  assert.equal(result.materialEstimate,undefined);
  assert.match(result.total.qualification,/Fusion physical properties/);
  const html=fusionEngineeringReportHTML(result);
- assert.match(html,/Fusion API · physical measurements/);
- assert.match(html,/Assembly mass \(Fusion materials\)/);
+ assert.match(html,/Målt i Fusion/);
+ assert.match(html,/Masse \(materialer i Fusion\)/);
 });

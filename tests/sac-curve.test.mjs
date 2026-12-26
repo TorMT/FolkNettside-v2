@@ -27,7 +27,7 @@ test("SAC clips the section at the selected draft and integrates an analytic box
  assert.ok(Math.abs(curve.estimatedVolume-30)<1e-5);
  assert.match(sacCSV(curve),/^station_x_m,underwater_section_area_m2\n/);
  const chart=sacCurvePanelHTML(curve);
- assert.match(chart,/Sectional Area Curve/);
+ assert.match(chart,/Snittarealkurve/);
  assert.match(chart,/<svg/);
 });
 test("SAC rejects invalid inputs rather than inventing vessel particulars",()=>{

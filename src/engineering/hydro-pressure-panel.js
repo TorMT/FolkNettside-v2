@@ -11,7 +11,7 @@ const escape=v=>String(v??"").replace(/[&<>"']/g,ch=>({
 }[ch]));
 export function hydroPressureResultHTML(pressure){
   if(!pressure?.crossCheck||!Array.isArray(pressure.strips))
-    throw new Error("Missing pressure integration results");
+    throw new Error("Trykkberegningen mangler");
   const check=pressure.crossCheck;
   const totalKN=pressure.forceN[2]/1000;
   const maxBar=Math.max(1,...pressure.strips.map(c=>Math.abs(c.forceZKN)));
@@ -26,7 +26,7 @@ export function hydroPressureResultHTML(pressure){
       '" fill="'+(amount>=0?'var(--accent)':'var(--danger)')+'"/>';
   }).join("");
   const svg='<svg viewBox="0 0 '+width+' '+height+'" role="img" '+
-    'aria-label="Vertical hydrodynamic pressure-force contributions versus longitudinal position X">'+
+    'aria-label="Vertikal trykkraft langs skipet">'+
     '<path d="M'+pad+' '+baseline+'H'+(width-pad)+
     '" stroke="var(--line-strong)" stroke-width="1.5"/>'+
     bars+
@@ -34,40 +34,40 @@ export function hydroPressureResultHTML(pressure){
     format(pressure.strips[0]?.x0,2)+' m</text>'+
     '<text x="'+(width-pad)+'" y="163" font-size="11" text-anchor="end" fill="var(--ink-2)">'+
     format(pressure.strips.at(-1)?.x1,2)+' m</text>'+
-    '<text x="'+pad+'" y="15" font-size="11" fill="var(--ink-2)">X-station contributions · +Fz upward</text>'+
+    '<text x="'+pad+'" y="15" font-size="11" fill="var(--ink-2)">Kraft per snitt, opp er positivt</text>'+
     '</svg>';
   const ok=check.passed;
   const maxForce=Math.max(...check.forceErrorN.map(Math.abs),0);
   const maxMoment=Math.max(...check.momentErrorNm.map(Math.abs),0);
-  return '<article class="hydro-pressure-report" aria-label="Integrated hull pressure audit">'+
-    '<h4>Integrated pressure over wetted hull triangles</h4>'+
+  return '<article class="hydro-pressure-report" aria-label="Kontroll av trykkberegningen">'+
+    '<h4>Trykk over de våte flatene</h4>'+
     '<p class="hydro-pressure-audit '+(ok?'passed':'failed')+'" role="status">'+
-      (ok?'PASS · pressure integration agrees with volume and CB':
-        'REVIEW REQUIRED · pressure integration does not agree with volume / CB')+'</p>'+
+      (ok?'Trykket stemmer med volumet og oppdriftssenteret':
+        'Trykket stemmer ikke med volumet og oppdriftssenteret')+'</p>'+
     '<div class="hydro-pressure-stats">'+
-      '<div><span>Integrated vertical pressure force</span><strong>'+format(totalKN,3)+' kN</strong></div>'+
-      '<div><span>Expected ρgV buoyancy</span><strong>'+format(pressure.reference.forceN[2]/1000,3)+' kN</strong></div>'+
-      '<div><span>Maximum face gauge pressure</span><strong>'+
+      '<div><span>Kraft fra trykket</span><strong>'+format(totalKN,3)+' kN</strong></div>'+
+      '<div><span>Oppdrift ρgV</span><strong>'+format(pressure.reference.forceN[2]/1000,3)+' kN</strong></div>'+
+      '<div><span>Største trykk</span><strong>'+
         format(pressure.peakGaugePressurePa/1000,2)+' kPa</strong></div>'+
-      '<div><span>Submerged wetted surface</span><strong>'+
+      '<div><span>Våt flate</span><strong>'+
         format(pressure.wetAreaM2,2)+' m²</strong></div>'+
-      '<div><span>Largest force discrepancy</span><strong>'+
+      '<div><span>Største avvik i kraft</span><strong>'+
         format(maxForce,4)+' N</strong></div>'+
-      '<div><span>Largest moment discrepancy</span><strong>'+
+      '<div><span>Største avvik i moment</span><strong>'+
         format(maxMoment,3)+' N·m</strong></div>'+
     '</div>'+
     '<div class="hydro-pressure-histogram">'+svg+'</div>'+
     '<p class="muted">Forces are integrated analytically on every submerged planar mesh triangle. '+
     'Bars integrate wetted faces clipped at their exact longitudinal station boundaries; each shows a signed vertical force per section, not a continuous pressure law. '+
     'This is NOT a longitudinal hull-girder FEM, structural stress result or surface certification.</p>'+
-    '<details><summary>Numerical audit and component contributions</summary>'+
+    '<details><summary>Detaljer og bidrag per del</summary>'+
     '<p>Force tolerance ±'+format(check.forceToleranceN,4)+' N; moment tolerance ±'+
     format(check.momentToleranceNm,3)+' N·m. '+
     'Integrated F = ('+pressure.forceN.map(v=>format(v/1000,4)).join(', ')+') kN. '+
     'Integrated M = ('+pressure.momentNm.map(v=>format(v/1000,4)).join(', ')+') kN·m.</p>'+
-    '<p>Processed '+format(pressure.sourceTriangleCount,0)+' source triangles, '+
-      format(pressure.wetTriangles,0)+' wetted clipped triangles.</p>'+
-    '<table><thead><tr><th>Component</th><th>Fz (kN)</th><th>Wet area (m²)</th></tr></thead><tbody>'+
+    '<p>Brukte '+format(pressure.sourceTriangleCount,0)+' trekanter, '+
+      format(pressure.wetTriangles,0)+' av dem våte.</p>'+
+    '<table><thead><tr><th>Del</th><th>Fz (kN)</th><th>Våt flate (m²)</th></tr></thead><tbody>'+
     pressure.components.slice(0,30).map(c=>
       '<tr><td>'+escape(c.name)+'</td><td>'+format(c.forceN[2]/1000,3)+
       '</td><td>'+format(c.wetAreaM2,2)+'</td></tr>').join("")+'</tbody></table></details>'+

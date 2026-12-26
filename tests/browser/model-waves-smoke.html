@@ -56,7 +56,7 @@ try{
  assert(pitchPreview.motionMode==="follow-slope","Wave slope mode not returned");
  const p=workbench.actions.getWaveMotionPose();
  near(p.heaveM,0,1e-9);
- assert(p.pitchRad>0&&Math.abs(p.rollRad)<1e-9,"Head seas must show pitch only");
+ assert(p.pitchRad>0&&Math.abs(p.rollRad)<1e-9,"Mot bølgene must show pitch only");
  assert(Number(stage.querySelector("canvas").dataset.wavePitchDeg)>0,
    "3D scene pitch transform not applied");
  workbench.actions.setWave({enabled:true,heightM:1.2,periodS:5,
@@ -80,20 +80,20 @@ try{
    "Side and head-sea controls missing");
  details.querySelector("[data-wave-motion]").value="follow-slope";
  details.querySelector("[data-wave-motion]").dispatchEvent(new Event("change",{bubbles:true}));
- assert(details.querySelector("[data-wave-show]").textContent==="Hide waves",
+ assert(details.querySelector("[data-wave-show]").textContent==="Skjul bølgene",
    "Selecting surface tilt must show the 3D wave");
  details.querySelector('[data-wave-heading-preset="90"]').click();
  assert(Number(details.querySelector("[data-wave-heading]").value)===90,
-   "Port beam button did not change wave heading");
+   "Bølger fra babord button did not change wave heading");
  details.querySelector('[data-wave-heading-preset="270"]').click();
  assert(Number(details.querySelector("[data-wave-heading]").value)===270,
-   "Starboard beam button did not change wave heading");
+   "Bølger fra styrbord button did not change wave heading");
  details.querySelector('[data-wave-heading-preset="180"]').click();
  assert(Number(details.querySelector("[data-wave-heading]").value)===180,
-   "Head seas button did not change wave heading");
+   "Mot bølgene button did not change wave heading");
  details.querySelector('[data-wave-heading-preset="0"]').click();
  assert(Number(details.querySelector("[data-wave-heading]").value)===0,
-   "Following seas button did not change wave heading");
+   "Med bølgene button did not change wave heading");
  details.querySelector("[data-wave-show]").click();
  const phase=details.querySelector("[data-wave-phase]");
  assert(phase,"Paused wave phase scrubber missing");
@@ -123,10 +123,10 @@ try{
  assert(collection.some(x=>x.source==="imported"&&x.wave===null),"CSV provenance was lost");
  assert(details.querySelectorAll(".model-wave-entry").length===2,"Wave library viewer not updated");
  const replay=[...details.querySelectorAll(".model-wave-entry button")].find(btn=>
-   btn.textContent.includes("Show this wave in 3D"));
+   btn.textContent.includes("Vis bølgen i 3D"));
  assert(replay,"Synthetic wave cannot be replayed in the 3D scene");
  replay.click();
- assert(details.querySelector("[data-wave-show]").textContent==="Hide waves",
+ assert(details.querySelector("[data-wave-show]").textContent==="Skjul bølgene",
    "Saved wave did not load into the 3D scene");
  const waveJSON=JSON.stringify({schemaVersion:1,kind:"wave-collection",records:collection});
  for(let i=0;i<2;i++){
@@ -144,10 +144,10 @@ try{
  assert(readWaveCollection().length===2,"Wave JSON restoration failed: "+
    details.querySelector(".model-wave-status")?.textContent);
  details.querySelector("[data-wave-show]").click();
- assert(details.querySelector("[data-wave-show]").textContent==="Show waves in 3D",
+ assert(details.querySelector("[data-wave-show]").textContent==="Vis bølger",
    "3D wave hide toggle did not disable saved-wave replay");
  details.querySelector("[data-wave-show]").click();
- assert(details.querySelector("[data-wave-show]").textContent==="Hide waves",
+ assert(details.querySelector("[data-wave-show]").textContent==="Skjul bølgene",
    "3D wave toggle did not reenable the sea surface");
  details.querySelector("[data-wave-show]").click();
  // RAO CSV must be imported, never synthesized from CAD or inferred from

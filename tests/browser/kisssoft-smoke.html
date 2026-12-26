@@ -10,7 +10,7 @@ try{
  const model=parseKisssoftBuffer(bytes.buffer,"Stage3PlanetaryGear.Z14");
  if(model.centerDistance!==60||model.consistent!==true)throw Error("Geometry calculation mismatch");
  for(const ext of ["Z12","Z14","Z012","Z014","Z012RS","Z014RS","W10","KSYS"])if(viewerKind({path:"test."+ext})!=="kisssoft")throw Error("Adapter missing "+ext);
- if(viewerKind({path:"PitchInternal.Z012RS(1)"})!=="kisssoft")throw Error("Numbered real KISSsoft file unsupported");
+ if(viewerKind({path:"PitchInternal.Z012RS(1)"})!=="kisssoft")throw Error("Numbered real KISSsoft-fil unsupported");
  document.body.innerHTML=kisssoftPageHTML()+'<pre id="result">running</pre>';
  const cleanupEngineering=mountKisssoft(document.body);
  const input=document.querySelector("#kisssoft-file");
@@ -108,7 +108,7 @@ try{
    label:"KISSsoft planetary",semester:5,courseCode:"TMR4182",section:"Gear design"
  };
  const adapter=await loadAdapter(courseResource);
- if(adapter.kind!=="kisssoft")throw Error("KISSsoft file not registered in Courses");
+ if(adapter.kind!=="kisssoft")throw Error("KISSsoft-fil not registered in Courses");
  const originalFetch=window.fetch.bind(window);
  window.fetch=async path=>String(path).endsWith(".Z14")?new Response(bytes,{status:200}):originalFetch(path);
  try{
@@ -158,15 +158,15 @@ try{
  document.body.append(internalHost);
  const stopInternal=await mountKisssoftVisual(internalHost,internal);
  const internalCanvas=internalHost.querySelector("[data-kisssoft-3d] canvas");
- if(!internalCanvas)throw Error("Internal ring/pinion 3D concept failed to mount");
+ if(!internalCanvas)throw Error("Tannkrans/pinion 3D concept failed to mount");
  if(Math.abs(Number(internalCanvas.dataset.helixBeta)-15)>1e-8)
-   throw Error("Internal ring uses file β=15°");
+   throw Error("Tannkrans uses file β=15°");
  if(internalCanvas.dataset.meshKind!=="internal")
    throw Error("Signed negative ring teeth did not produce an internal gear");
  const cameraDistance=Number(internalCanvas.dataset.cameraDistance);
  const cameraFar=Number(internalCanvas.dataset.cameraFar);
  if(!(cameraDistance>0&&cameraFar>cameraDistance*1.5))
-   throw Error("Internal ring+pinion outside camera clipping planes: "+cameraDistance+" / "+cameraFar);
+   throw Error("Tannkrans+pinion outside camera clipping planes: "+cameraDistance+" / "+cameraFar);
  if(!Number.isFinite(cameraDistance)||cameraDistance>cameraFar*.65)
    throw Error("Ring gear view is too zoomed out or far-clipped");
  const internalPlay=internalHost.querySelector("[data-gear-play]");

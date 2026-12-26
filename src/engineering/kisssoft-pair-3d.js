@@ -15,10 +15,10 @@ export async function mountKisssoftPair3D(target,model){
  canvas.style.cssText="display:block;width:100%;height:400px;border-radius:10px;background:#07090c";
  const panel=document.createElement("div");
  panel.className="kisssoft-assembly-controls";
- panel.innerHTML='<button type="button" class="btn" data-gear-play>Pause motion</button>'+
-   '<label>Speed <input data-gear-speed type="range" min=".25" max="2" step=".25" value=".75"></label>'+
-   '<label>Explode pair <input data-pair-explode type="range" min="0" max="100" value="0"></label>'+
-   '<span>'+(pair.internal?'Internal ring/pinion':'External pair')+' · Driver +1× · Driven '+pair.velocityRatio.toFixed(3)+'× · schematic teeth</span>';
+ panel.innerHTML='<button type="button" class="btn" data-gear-play>Stopp</button>'+
+   '<label>Fart <input data-gear-speed type="range" min=".25" max="2" step=".25" value=".75"></label>'+
+   '<label>Ta fra hverandre <input data-pair-explode type="range" min="0" max="100" value="0"></label>'+
+   '<span>'+(pair.internal?'Tannkrans og drev':'Tannhjulspar')+' · Drivende 1× · Drevet '+pair.velocityRatio.toFixed(3)+'×</span>';
  target.replaceChildren(canvas,panel);
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
@@ -150,7 +150,7 @@ export async function mountKisssoftPair3D(target,model){
  };
  const stop=()=>{if(frame)cancelAnimationFrame(frame);frame=0;previous=null};
  const start=()=>{if(!disposed&&playing&&!document.hidden&&!frame)frame=requestAnimationFrame(spin)};
- const sync=()=>{play.textContent=playing?"Pause motion":"Play motion";play.setAttribute("aria-pressed",String(playing));if(playing)start();else stop()};
+ const sync=()=>{play.textContent=playing?"Stopp":"Start";play.setAttribute("aria-pressed",String(playing));if(playing)start();else stop()};
  const onClick=()=>{playing=!playing;sync()};
  const visibility=()=>{if(document.hidden)stop();else start()};
  play.addEventListener("click",onClick);

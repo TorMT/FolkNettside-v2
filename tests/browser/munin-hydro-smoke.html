@@ -33,7 +33,7 @@ try{
  doc().querySelector('#hydro-target').value='0.035';doc().querySelector('#hydro-solve').click();
  await wait(()=>doc()?.querySelector('.hydro-solve-result'),'35 kg displacement solve');
  assert(!doc().querySelector('.hydro-solve-error'),'target solve must converge');
- await wait(()=>doc()?.querySelector('#engineering-water-status')?.textContent.includes('Displacement solution'),'solved waterline displayed');
+ await wait(()=>doc()?.querySelector('#engineering-water-status')?.textContent.includes('Beregnet dypgang'),'solved waterline displayed');
  const visual=doc().querySelector('#engineering-water-z');
  assert(visual.readOnly,'Hydro preview must not allow a conflicting independent waterline');
  assert(Math.abs(Number(visual.value)+.12)>.01,'preview still uses the reference instead of solved elevation');

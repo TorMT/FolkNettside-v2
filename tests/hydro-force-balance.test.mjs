@@ -61,13 +61,13 @@ test("Hydro force results render annotated CB/CG, force residual, and distribute
      areaLoads:[{massTonnes:1,x:2,y:0,z:2}]
    }});
  assert.match(html,/392\.27 kN/);
- assert.match(html,/Not in vertical force equilibrium/);
+ assert.match(html,/Kreftene er ikke i balanse/);
  assert.match(html,/CB ↑/);
  assert.match(html,/CG ↓/);
  assert.match(html,/Area 1/);
  assert.match(html,/Point 1/);
- assert.match(html,/structural load distribution/);
+ assert.match(html,/Regnet fra volumet under vann/);
  const unknown=hydroForcesHTML({modelDocument:{components:[]},result,draft:1});
- assert.match(unknown,/Unknown — enter hull\/load mass/);
+ assert.match(unknown,/Fyll inn masse/);
  assert.doesNotMatch(unknown,/CG ↓/);
 });

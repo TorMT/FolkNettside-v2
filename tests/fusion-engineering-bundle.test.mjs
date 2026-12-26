@@ -35,15 +35,15 @@ test("native Fusion source properties retain SI units and explicit physical prov
  assert.equal(normalized.occurrences[0].isOccurrenceAggregate,true);
  assert.equal(normalized.geometry.format,"STEP");
  const html=fusionEngineeringReportHTML(normalized);
- assert.match(html,/Assembly mass/);
+ assert.match(html,/Masse \(materialer i Fusion\)/);
  assert.match(html,/650 kg/);
  assert.match(html,/0\.08 m³/);
- assert.match(html,/CAD body surface area/);
- assert.match(html,/XYZ envelope/);
+ assert.match(html,/Overflate/);
+ assert.match(html,/Største mål/);
  assert.match(html,/6 × 2 × 3 m/);
  assert.match(html,/2 \/ -1 \/ 0\.7 m/);
- assert.match(html,/NOT the/);
- assert.match(html,/do not sum nested aggregates/);
+ assert.match(html,/ikke det samme som volumet under vann/);
+ assert.match(html,/undersammenstillinger er alt med i summen/);
 });
 
 test("malicious or ambiguous geometry paths are rejected",()=>{
@@ -115,7 +115,7 @@ test("SI world moments and principal moments survive import and are shown with p
  assert.deepEqual(result.total.principalMomentsKgM2,[30,50,70]);
  assert.deepEqual(result.occurrences[0].inertiaWorldKgM2,world);
  const html=fusionEngineeringReportHTML(result);
- assert.match(html,/moments of inertia/);
+ assert.match(html,/Treghet fra Fusion/);
  assert.match(html,/40 \/ 50 \/ 60/);
  assert.match(html,/-5 \/ 2 \/ -3/);
  assert.match(html,/30 \/ 50 \/ 70/);

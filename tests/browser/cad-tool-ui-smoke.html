@@ -80,7 +80,7 @@ try{
  host.querySelector("[data-cad-munin-preview]").click();
  host.querySelector("#cad-import-cancel").click();
  await new Promise(resolve=>setTimeout(resolve,20));
- if(host.querySelector("#cad-import-status").textContent!=="Import cancelled")throw Error("Munin cancellation overwritten");
+ if(host.querySelector("#cad-import-status").textContent!=="Avbrutt")throw Error("Munin cancellation overwritten");
  window.fetch=nativeFetch;
  host.querySelector("[data-cad-munin-preview]").click();
  for(let i=0;i<300&&!host.querySelector("#cad-import-status").textContent.includes("Munin lastet");i++)

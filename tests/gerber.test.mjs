@@ -117,7 +117,7 @@ test("gerber files open in the Gerber viewer and the route is lazy loaded", () =
   assert.deepEqual(lazyRouteKeys("/engineering/gerber"), ["gerber"]);
   assert.deepEqual(lazyRouteKeys("/engineering/gerber/dykkecomputer"), ["gerber"]);
   const app = readFileSync(new URL("../src/app.js", import.meta.url), "utf8");
-  assert.match(app, /data-go="\/engineering\/gerber"/);
+  assert.match(app, /engineeringStartHTML/);
   const page = readFileSync(new URL("../assets/demos/dykkecomputer/index.html", import.meta.url), "utf8");
   assert.match(page, /#\/engineering\/gerber\/dykkecomputer/);
 });

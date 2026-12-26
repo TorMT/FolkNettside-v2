@@ -45,15 +45,15 @@ export function hydroForcesHTML({
   // A side-view LOCATION drawing: arrow lengths are schematic, not force scale.
   const datum=Number.isFinite(draft)?sz(draft):null;
   const sideSVG='<svg class="hydro-force-visual" viewBox="0 0 570 290" role="img" '+
-    'aria-label="Longitudinal X-Z side view of centre of buoyancy upward and '+
-    'known centre of gravity downward; arrow lengths are schematic">'+
+    'aria-label="Skipet fra siden med oppdriften opp og '+
+    'tyngden ned. Pilene er ikke i skala.">'+
     '<rect x="45" y="12" width="480" height="245" fill="var(--surface-sunk)" stroke="var(--line)"/>'+
     (datum!==null?'<path d="M45 '+datum+'H525" stroke="var(--accent)" stroke-dasharray="6 4" stroke-width="1.5"/>'+
-      '<text x="48" y="'+Math.max(15,datum-6)+'" fill="var(--accent)" font-size="11">Reference waterline</text>':"")+
+      '<text x="48" y="'+Math.max(15,datum-6)+'" fill="var(--accent)" font-size="11">Vannlinje</text>':"")+
     arrow(cb,true,"CB ↑","var(--accent)")+
     (force.positionKnown?arrow(cg,false,"CG ↓","var(--danger)"):"")+
-    '<text x="48" y="275" fill="var(--ink-2)" font-size="11">Longitudinal X (m): '+fmt(minX,1)+' to '+fmt(maxX,1)+'</text>'+
-    '<text x="524" y="275" text-anchor="end" fill="var(--ink-2)" font-size="11">Vertical Z (m)</text>'+
+    '<text x="48" y="275" fill="var(--ink-2)" font-size="11">Langs skipet X (m): '+fmt(minX,1)+' to '+fmt(maxX,1)+'</text>'+
+    '<text x="524" y="275" text-anchor="end" fill="var(--ink-2)" font-size="11">Høyde Z (m)</text>'+
     '</svg>';
   const maxB=Math.max(1,...force.components.map(c=>c.buoyancyKN));
   const byComponent=force.components.slice(0,24).map(c=>
@@ -72,29 +72,29 @@ export function hydroForcesHTML({
     '<tr><td>'+esc(entry.label)+'</td><td>'+fmt(entry.mass,3)+'</td>'+
     '<td>'+fmt(entry.mass*9.80665,2)+'</td><td>'+
     entry.position.map(x=>fmt(x,2)).join(" / ")+'</td></tr>').join("");
-  return '<section class="hydro-force-section" aria-label="Hydrostatic buoyancy and gravity force balance">'+
-    '<header><strong>Buoyancy versus gravity · reference draft</strong>'+
-    '<span>Volume-based resultant forces; not shell pressure or structural load distribution</span></header>'+
-    '<div class="hydro-force-numbers"><div><span>Hydrostatic buoyancy (↑)</span><strong>'+
-    fmt(force.buoyancyKN,2)+' kN</strong></div><div><span>Entered mass gravity (↓)</span><strong>'+
-    (force.massKnown?fmt(force.gravityKN,2)+' kN':'Unknown — enter hull/load mass')+
-    '</strong></div><div><span>Net vertical resultant (↑ positive)</span><strong>'+
-    (force.massKnown?fmt(force.residualKN,2)+' kN':'Not evaluable')+'</strong></div></div>'+
+  return '<section class="hydro-force-section" aria-label="Oppdrift og tyngde">'+
+    '<header><strong>Oppdrift og tyngde</strong>'+
+    '<span>Regnet fra volumet under vann og massen du har fylt inn.</span></header>'+
+    '<div class="hydro-force-numbers"><div><span>Oppdrift (↑)</span><strong>'+
+    fmt(force.buoyancyKN,2)+' kN</strong></div><div><span>Tyngde av massen (↓)</span><strong>'+
+    (force.massKnown?fmt(force.gravityKN,2)+' kN':'Fyll inn masse')+
+    '</strong></div><div><span>Sum, opp er positivt</span><strong>'+
+    (force.massKnown?fmt(force.residualKN,2)+' kN':'Trenger masse')+'</strong></div></div>'+
     (force.massKnown?'<p class="hydro-force-equilibrium">'+
-      (force.balanced?'Approximate force balance at displayed reference draft':
-      'Not in vertical force equilibrium at this reference draft')+
-      ' · tolerance ±'+fmt(force.toleranceKN,2)+' kN. No heel/trim moment equilibrium is implied.</p>':
-      '<p class="hydro-force-equilibrium">A reference displacement is not automatically treated as a known hull weight.</p>')+
+      (force.balanced?'Kreftene er i balanse ved denne dypgangen':
+      'Kreftene er ikke i balanse ved denne dypgangen')+
+      ', toleranse ±'+fmt(force.toleranceKN,2)+' kN. Krengning og trim er ikke med her.</p>':
+      '<p class="hydro-force-equilibrium">Deplasementet brukes ikke som skipets vekt før du har fylt inn en masse.</p>')+
     sideSVG+
-    '<details><summary>Buoyancy per included geometry component</summary>'+
+    '<details><summary>Oppdrift per skrogdel</summary>'+
     '<div class="hydro-force-components">'+byComponent+
-    (force.components.length>24?'<small>Showing first 24 of '+force.components.length+' components.</small>':"")+
-    '</div><small>Sum of component displaced volumes × water density × g. Components must represent non-overlapping displaced hull volume.</small></details>'+
-    '<details><summary>Applied mass distribution and lever arms</summary>'+
+    (force.components.length>24?'<small>Viser 24 av '+force.components.length+' deler.</small>':"")+
+    '</div><small>Volumet av hver del ganger vannets tetthet og g. Delene må ikke overlappe.</small></details>'+
+    '<details><summary>Laster og hvor de ligger</summary>'+
     (masses.length?'<div class="hydro-force-table-wrap"><table><thead><tr>'+
-    '<th>Type</th><th>Mass (t)</th><th>Gravity (kN)</th><th>CG x/y/z (m)</th>'+
+    '<th>Type</th><th>Masse (t)</th><th>Tyngde (kN)</th><th>Tyngdepunkt x/y/z (m)</th>'+
     '</tr></thead><tbody>'+details+'</tbody></table></div>':
-    '<p>No additional masses applied. Pending editor rows are excluded until Apply is used.</p>')+
+    '<p>Ingen laster er lagt til ennå.</p>')+
     '</details><small>Arrow positions use computed CB and entered combined CG. Arrow lengths are schematic. '+
     'The separate pressure audit can integrate wetted mesh faces on request; '+
     'this CB/CG diagram shows only global resultant forces.</small></section>';

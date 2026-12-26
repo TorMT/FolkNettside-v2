@@ -13,12 +13,14 @@ const VESSELS={
   "gunnerus-open-data":{text:"Forskningsfartøyet til NTNU, fra åpne data.",image:"gunnerus"},
   fixture:{text:"En enkel lekter der alle beregningene er klare til å prøves.",image:"lekter"}
 };
-export const modelLabel=model=>model.id==="fixture"?"Eksempellekter":String(model.label||model.name);
+const NAMES={fixture:"Eksempellekter","gunnerus-open-data":"Gunnerus",munin:"Munin"},ORDER=["munin","gunnerus-open-data","fixture"];
+export const modelLabel=model=>NAMES[model.id]||String(model.label||model.name);
 export const enabledViews=model=>ENGINEERING_VIEWS.filter(({mode})=>analysisCapability(model,mode.toLowerCase()).enabled);
 
 /** Start page: choose a vessel or open a file, then a calculation. */
 export function engineeringStartHTML(models){
-  const cards=models.map(model=>{
+  const rank=model=>{const at=ORDER.indexOf(model.id);return at<0?-1:at};
+  const cards=[...models].sort((a,b)=>rank(a)-rank(b)).map(model=>{
     const vessel=VESSELS[model.id]||{text:"Filen du åpnet. Den blir i nettleseren din."};
     const views=enabledViews(model);
     return `<li class="vessel${vessel.image?"":" vessel-file"}">
@@ -57,7 +59,7 @@ export function engineeringBarHTML({models,modelId,mode,extra="",exportEnabled=n
     </div>
     <nav class="mode-tabs" aria-label="Beregning">${ENGINEERING_VIEWS.map(view=>
       `<button type="button" data-engineering-mode="${view.mode}" class="${view.mode===mode?"active":""}"${view.mode===mode?' aria-current="page"':""}>${view.label}</button>`).join("")}</nav>
-    ${exportEnabled===null?"":`<button type="button" class="engineering-export-case" id="engineering-export-case" ${exportEnabled?"":"disabled"}>Last ned beregningen</button>`}
+    ${exportEnabled===null?"":`<button type="button" class="engineering-export-case" id="engineering-export-case" ${exportEnabled?"":"disabled"}>Last ned<span> beregningen</span></button>`}
   </div>`;
 }
 
@@ -71,3 +73,6 @@ export function partsTableHTML(diagnostics,{limit=200}={}){
       part.bounds.size.map(value=>`<td>${no(value)} m</td>`).join("")}<td>${part.watertight?"Lukket":"Åpen"}</td></tr>`).join("")
   }</tbody></table>${parts.length>limit?`<p>Viser de ${limit} største av ${parts.length} deler.</p>`:""}</div>`;
 }
+
+const ROLES={assembly:"Sammenstilling",component:"Del",hull:"Skrog",thruster:"Thruster",deck:"Dekk",structure:"Struktur",battery:"Batteri",sensor:"Sensor",electronics:"Elektronikk",propulsion:"Fremdrift",equipment:"Utstyr",fastener:"Feste",superstructure:"Overbygg",unknown:"Ukjent"};
+export const roleLabel=role=>ROLES[String(role||"").toLowerCase()]||String(role||"—");

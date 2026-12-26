@@ -28,7 +28,7 @@ test("helical planetary pitch closure works with transverse module and rejects i
  assert.ok(Math.abs(check.residual)<1e-9);
  assert.ok(Math.abs(check.sunPlanetCenterDistance-check.ringPlanetCenterDistance)<1e-9);
  assert.ok(check.sunPlanetCenterDistance>60);
- assert.throws(()=>gearPitchGeometry({module:2,beta:90,teeth:25}),/angle/);
+ assert.throws(()=>gearPitchGeometry({module:2,beta:90,teeth:25}),/Helixvinkelen/);
  assert.equal(externalGearPair(model),null);
 });
 

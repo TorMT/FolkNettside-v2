@@ -201,8 +201,8 @@ test("point weight UI reports loaded GM in both directions and offers baseline r
      gmLongitudinal:loaded.gmLongitudinal},
    config:{minDraft:0,maxDraft:3,density:1025}});
  assert.match(panel.inspector,/id="hydro-point-reset"/);
- assert.match(panel.inspector,/GM transverse/);
- assert.match(panel.inspector,/GM longitudinal/);
+ assert.match(panel.inspector,/GM tverrskips/);
+ assert.match(panel.inspector,/GM langskips/);
  const bare=hydroPanelHTML({modelDocument:hull,result:baseHydro,
    curve:executeHydroRequest(hull,"curve",{minWaterline:.25,maxWaterline:2.5,samples:7}),
    draft:1,kg:.5,config:{minDraft:0,maxDraft:3,density:1025}});

@@ -4,23 +4,23 @@ import {createAutodeskHubClient,validateHubConfig}
 const escapeHTML=text=>String(text??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
-const KIND_LABEL={hubs:"Hubs",projects:"Projects",topFolders:"Project folders",
- contents:"Folder contents",versions:"Item versions"};
+const KIND_LABEL={hubs:"Hubs",projects:"Projects",topFolders:"Mapper",
+ contents:"Innhold",versions:"Versjoner"};
 const NEXT={hub:"projects",project:"topFolders",folder:"contents",item:"versions"};
 const crumb=(text)=>String(text).slice(0,100);
 
 export function autodeskHubBrowserHTML(){
  return '<section class="autodesk-hub-browser" aria-label="Fusion Hub read-only catalog">'+
    '<header><div><h2>Fusion Hub</h2>'+
-   '<p class="muted">Read-only browsing of your Autodesk hubs, projects, folders and design versions.</p></div>'+
-   '<button type="button" class="btn" data-aps-refresh>Connect / refresh</button></header>'+
+   '<p class="muted">Se filene i dine Autodesk-prosjekter.</p></div>'+
+   '<button type="button" class="btn" data-aps-refresh>Koble til</button></header>'+
    '<div data-aps-message role="status" aria-live="polite">'+
-   'Checking for a configured Autodesk connection…</div>'+
-   '<div data-aps-crumbs aria-label="Fusion Hub breadcrumb"></div>'+
+   'Sjekker tilkoblingen…</div>'+
+   '<div data-aps-crumbs aria-label="Hvor du er"></div>'+
    '<div data-aps-entries></div>'+
-   '<div class="autodesk-hub-footer"><button class="btn" type="button" data-aps-more hidden>Load more</button>'+
-   '<span class="muted">No modification or download is performed from this catalog. '+
-   'Models are only accessible to the signed-in account.</span></div></section>';
+   '<div class="autodesk-hub-footer"><button class="btn" type="button" data-aps-more hidden>Vis flere</button>'+
+   '<span class="muted">Filene kan bare ses her. '+
+   'Bare kontoen din har tilgang.</span></div></section>';
 }
 
 /** client is injectable for integration tests and future authenticated backend. */
@@ -51,7 +51,7 @@ export function mountAutodeskHubBrowser(root,{config=null,client=null,configLoad
  function renderItems(list,{append=false}={}){
    if(!append)entries.replaceChildren();
    if(!list.length&&!append){const paragraph=document.createElement("p");
-     paragraph.className="muted";paragraph.textContent="No accessible entries in this location.";
+     paragraph.className="muted";paragraph.textContent="Her er det ingen filer.";
      entries.append(paragraph);return}
    for(const item of list){
      const article=document.createElement("article");
@@ -74,7 +74,7 @@ export function mountAutodeskHubBrowser(root,{config=null,client=null,configLoad
      if(item.webUrl){
        const link=document.createElement("a");
        link.href=item.webUrl;link.target="_blank";link.rel="noopener noreferrer";
-       link.className="btn";link.textContent="Open at Autodesk";
+       link.className="btn";link.textContent="Åpne hos Autodesk";
        controls.append(link);
      }
      article.append(controls);entries.append(article);
@@ -99,17 +99,17 @@ export function mountAutodeskHubBrowser(root,{config=null,client=null,configLoad
      cursor=result.nextCursor;
      more.hidden=!cursor;
      announce(result.entries.length+" item(s) loaded"+
-       (cursor?" · more results available":"")+". Read-only.");
+       (cursor?" · det finnes flere":"")+". Read-only.");
    }catch(error){
      if(ticket!==seq||disposed)return;
-     announce("Autodesk browsing failed: "+String(error?.message||error));
-     if(!loadMore)entries.textContent="The hub could not be loaded. Check account and backend permissions.";
+     announce("Kunne ikke hente filene: "+String(error?.message||error));
+     if(!loadMore)entries.textContent="Kunne ikke hente filene. Sjekk kontoen din.";
    }
  }
  async function start(){
    const ticket=++seq;
    entries.replaceChildren();crumbs.replaceChildren();trail=[];cursor=null;
-   announce("Checking Autodesk backend session…");
+   announce("Sjekker tilkoblingen…");
    try{
      if(!activeClient){
        const provided=config||await (configLoader?configLoader():fetch("./data/autodesk-hub.json",{
@@ -118,7 +118,7 @@ export function mountAutodeskHubBrowser(root,{config=null,client=null,configLoad
        if(ticket!==seq||disposed)return;
        const setting=validateHubConfig(provided,{origin:location.origin});
        if(!setting.enabled){
-         announce("Autodesk hub is not connected. Configure a secure APS backend to browse cloud files.");
+         announce("Autodesk er ikke koblet til.");
          return;
        }
        activeClient=createAutodeskHubClient(setting);
@@ -127,39 +127,39 @@ export function mountAutodeskHubBrowser(root,{config=null,client=null,configLoad
      if(ticket!==seq||disposed)return;
      if(!session.connected){
        if(session.configured===false){
-         announce("Autodesk app credentials are not yet configured on the backend. Hub access is disabled.");
+         announce("Autodesk er ikke satt opp på denne siden ennå.");
          return;
        }
        if(typeof activeClient.startAuthorization==="function"){
          const login=document.createElement("button");
          login.type="button";login.className="btn";
-         login.textContent="Connect Autodesk account";
+         login.textContent="Koble til Autodesk";
          login.addEventListener("click",async()=>{
            login.disabled=true;
-           announce("Creating a protected Autodesk authorization request…");
+           announce("Kobler til…");
            try{
              const url=await activeClient.startAuthorization({signal:controller.signal});
              if(!disposed)window.location.assign(url);
            }catch(error){
              if(!disposed){login.disabled=false;
-               announce("Autodesk connection failed: "+String(error?.message||error));}
+               announce("Kunne ikke koble til: "+String(error?.message||error));}
            }
          });
          entries.append(login);
        }else{
          const login=document.createElement("a");
          login.href=activeClient.loginURL();
-         login.className="btn";login.textContent="Sign in with Autodesk";
+         login.className="btn";login.textContent="Logg inn hos Autodesk";
          entries.append(login);
        }
-       announce("Autodesk login required. This is separate from Google sign-in.");
+       announce("Du må logge inn hos Autodesk. Det er en egen innlogging.");
        return;
      }
-     announce("Connected as "+(session.displayName||"Autodesk user"));
+     announce("Logget inn som "+(session.displayName||"Autodesk-bruker"));
      await load("hubs",{},"Hubs");
    }catch(error){
      if(ticket!==seq||disposed)return;
-     announce("Autodesk backend unavailable: "+String(error?.message||error));
+     announce("Autodesk svarer ikke: "+String(error?.message||error));
    }
  }
  const click=event=>{

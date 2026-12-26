@@ -12,16 +12,16 @@ export async function mountKisssoft3D(target,model){
  canvas.style.cssText="display:block;width:100%;height:400px;border-radius:12px;background:#07090c";
  const controlsUI=document.createElement("div");
  controlsUI.className="kisssoft-assembly-controls";
- controlsUI.innerHTML='<label><input type="checkbox" data-gear-housing checked> Show housing</label>'+
-  '<label><input type="checkbox" data-gear-carrier checked> Show carrier / shafts</label>'+
-  '<label>Explode assembly <input type="range" data-gear-explode min="0" max="100" value="0"></label>'+
-  '<label>Boundary condition <select data-gear-boundary aria-label="Ideal planetary boundary condition">'+
-  '<option value="ring-fixed" selected>Ring fixed · sun drives</option>'+
-  '<option value="sun-fixed">Sun fixed · ring drives</option>'+
-  '<option value="carrier-fixed">Carrier fixed · sun drives</option></select></label>'+
-  '<button class="btn" type="button" data-gear-play aria-pressed="true">Pause motion</button>'+
-  '<label>Speed <input type="range" data-gear-speed min="0.25" max="2" step="0.25" value="0.75"></label>'+
-  '<span data-gear-motion-hint>Sun 1× · Ring fixed · Carrier zₛ/(zₛ+zᵣ)×</span>';
+ controlsUI.innerHTML='<label><input type="checkbox" data-gear-housing checked> Vis hus</label>'+
+  '<label><input type="checkbox" data-gear-carrier checked> Vis bærer og aksler</label>'+
+  '<label>Ta fra hverandre <input type="range" data-gear-explode min="0" max="100" value="0"></label>'+
+  '<label>Drift <select data-gear-boundary aria-label="Hva som står stille i giret">'+
+  '<option value="ring-fixed" selected>Kransen står, solen driver</option>'+
+  '<option value="sun-fixed">Solen står, kransen driver</option>'+
+  '<option value="carrier-fixed">Bæreren står, solen driver</option></select></label>'+
+  '<button class="btn" type="button" data-gear-play aria-pressed="true">Stopp</button>'+
+  '<label>Fart <input type="range" data-gear-speed min="0.25" max="2" step="0.25" value="0.75"></label>'+
+  '<span data-gear-motion-hint>Sol 1× · Krans står · Bærer zₛ/(zₛ+zᵣ)×</span>';
  target.replaceChildren(canvas,controlsUI);
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
@@ -219,7 +219,7 @@ export async function mountKisssoft3D(target,model){
  const setPlaying=value=>{
    playing=Boolean(value);
    playButton.setAttribute("aria-pressed",String(playing));
-   playButton.textContent=playing?"Pause motion":"Play motion";
+   playButton.textContent=playing?"Stopp":"Start";
    if(playing)startLoop();else stopLoop();
  };
  playButton.addEventListener("click",()=>setPlaying(!playing));
