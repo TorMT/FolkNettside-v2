@@ -98,16 +98,19 @@ const rails=join(
 /* foot pocket: an open sleeve from the instep, closed over the toes */
 const P0=.105,P1=.285;
 const pocketRing=(u,angle,inner=0)=>{
-  const y=mix(P0,P1,u),toe=smooth(.55,1,u);
-  const w=mix(.056,.066,smooth(0,.6,u))*mix(1,.55,toe)-inner,h=mix(.052,.026,smooth(0,.85,u))*mix(1,.25,toe)-inner;
-  const c=Math.cos(angle),s=Math.sin(angle);
-  return V(Math.sign(c)*Math.abs(c)**.75*w,y-(s>0?.028*s*(1-u)**3:0),bend(y)+(s>0?Math.abs(s)**.8*h:Math.sign(s)*Math.abs(s)**.6*.012));
+  const c=Math.cos(angle),s=Math.sin(angle),top=Math.max(0,s);
+  // The instep edge is cut away in a deep curve, and the toe end is rounded off.
+  const start=P0+.062*top*top,y=mix(start,P1,u),round=Math.sqrt(Math.max(0,1-smooth(.62,1,u)**2*.93));
+  const w=mix(.056,.068,smooth(0,.6,u))*mix(.12,1,round)-inner,h=mix(.050,.030,smooth(0,.85,u))*mix(.2,1,round)-inner;
+  return V(Math.sign(c)*Math.abs(c)**.72*w,y,bend(y)+(s>0?Math.abs(s)**.75*h:Math.sign(s)*Math.abs(s)**.6*.012));
 };
 const pocket=join(
-  grid(32,48,(u,v)=>pocketRing(u,v*TAU)),
-  grid(24,48,(u,v)=>pocketRing(u*.8,-v*TAU,.008)),
-  tube(Array.from({length:48},(_,i)=>pocketRing(0,i/48*TAU,.004)),.0062,{seg:96,side:12,closed:true}),
-  at(ball(.02),{p:[0,P1-.004,bend(P1)],s:[1.75,.5,.55]}),
+  grid(40,48,(u,v)=>pocketRing(u,v*TAU)),
+  grid(24,48,(u,v)=>pocketRing(u*.75,-v*TAU,.008)),
+  tube(Array.from({length:48},(_,i)=>pocketRing(0,i/48*TAU,.003)),.0068,{seg:120,side:12,closed:true}),
+  at(ball(.014),{p:[0,P1-.002,bend(P1)],s:[1.6,.45,.7]}),
+  // Raised ribs over the instep.
+  [-1,0,1].map(k=>tube([.30,.45,.62,.76].map(u=>pocketRing(u,PI/2+k*(.50-.10*u),-.0012)),.0034,{seg:32,side:8})),
   // The sole reaches back under the heel.
   [-1,1].map(s=>tube([[s*.050,.095,-.006],[s*.060,.19,.000],[s*.057,.26,.000]],.009,{seg:32,side:10}))
 );
@@ -139,7 +142,7 @@ await write(new URL("../../assets/models/dykking-maske-finner.glb",import.meta.u
   ["Spenner",mask(buckles),look.accent],
   ["Finneblad",bladeAll,{color:"#2f4a5a",roughness:.5}],
   ["Sidelister",follow(pair(rails),bladeAll),{color:"#62808f",roughness:.55}],
-  ["Fotlomme",pair(pocket),{color:"#263139",roughness:.75}],
+  ["Fotlomme",pair(pocket),{color:"#34444f",roughness:.7}],
   ["Fjærstropp",pair(springs),look.metal],
   ["Helgrep",pair(grip),look.accent]
 ]);
