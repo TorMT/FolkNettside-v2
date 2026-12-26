@@ -94,8 +94,18 @@ export async function mountStudyCatalog(root,{kind,semesters=[],onBack=()=>{},on
   const filterBox=root.querySelector("#catalog-filters");
   // Folded on a phone, open where there is room.
   if(filterBox)filterBox.open=globalThis.matchMedia?.("(min-width: 851px)").matches??true;
+  // Before filtering: a choice that no longer exists must fall back to "all" first.
+  function fillChoices(kok){
+    const study=root.querySelector("#catalog-study")?.value??"all";
+    if(kok){
+      options(root.querySelector("#catalog-study"),distinctValues(current.items,"study"),"Alle studier",studyLabel);
+      options(root.querySelector("#catalog-specialization"),distinctValues(current.items.filter(item=>study==="all"||item.study===study),"specialization"),"Alle spesialiseringer");
+      options(root.querySelector("#catalog-cohort"),distinctValues(current.items,"cohort"),"Alle årskull");
+    }else options(root.querySelector("#catalog-course"),distinctValues(current.items,"courseCode"),"Alle emner");
+  }
   function render(){
     if(disposed)return;
+    fillChoices(kind==="kok");
     if(filterBox){
       const active=["study","specialization","cohort","type","status-filter"].filter(key=>(root.querySelector("#catalog-"+key)?.value||"all")!=="all").length;
       filterBox.querySelector("[data-filter-count]").textContent=active?`(${active} valgt)`:"";
@@ -119,11 +129,6 @@ export async function mountStudyCatalog(root,{kind,semesters=[],onBack=()=>{},on
       (kok&&!localPreview&&linkAudit?" "+studyLinkAuditSummary(linkAudit):"");
     list.innerHTML=items.length?renderCards(items,{kind,onNavigate,linkAudit:kok&&!localPreview?linkAudit:null}):`<div class="study-catalog-empty"><strong>${current.items.length?"Ingen treff.":"Listen er tom eller ikke tilgjengelig."}</strong>
       <p>${current.items.length?"Endre søk eller filtre.":"Prøv igjen senere."}</p></div>`;
-    if(kok){
-      options(root.querySelector("#catalog-study"),distinctValues(current.items,"study"),"Alle studier",studyLabel);
-      options(root.querySelector("#catalog-specialization"),distinctValues(current.items.filter(item=>filters.study==="all"||item.study===filters.study),"specialization"),"Alle spesialiseringer");
-      options(root.querySelector("#catalog-cohort"),distinctValues(current.items,"cohort"),"Alle årskull");
-    }else options(root.querySelector("#catalog-course"),distinctValues(current.items,"courseCode"),"Alle emner");
   }
   function renderExercises(){
     if(!courseList)return;
@@ -157,9 +162,9 @@ export async function mountStudyCatalog(root,{kind,semesters=[],onBack=()=>{},on
       if(file.size>1024*1024)throw new Error("Filen kan være høyst 1 MB.");
       current=validateDiverseCatalog(JSON.parse(await file.text()),kind);
       localPreview=true;
-      status.textContent="Lokalt importert "+current.items.length+" oppføringer, ingen endringer er publisert.";
+      status.textContent="Lokalt importert "+current.items.length+(current.items.length===1?" oppføring":" oppføringer")+", ingen endringer er publisert.";
       refresh();
-    }catch(error){status.textContent="Importfeil: "+String(error?.message||error);}
+    }catch(error){status.textContent="Importfeil: "+(error instanceof SyntaxError?"Filen er ikke gyldig JSON.":String(error?.message||error));}
     fileInput.value="";
   },{signal:ac.signal});
   input.addEventListener("input",refresh,{signal:ac.signal});
@@ -193,7 +198,7 @@ export async function mountStudyCatalog(root,{kind,semesters=[],onBack=()=>{},on
       }
     }
   }catch(error){
-    if(!disposed){status.textContent="Kunne ikke lese listen: "+String(error.message||error);refresh();}
+    if(!disposed){status.textContent="Kunne ikke lese listen. Sjekk nettet og last siden på nytt.";refresh();}
   }
   return {cleanup(){disposed=true;ac.abort();}};
 }

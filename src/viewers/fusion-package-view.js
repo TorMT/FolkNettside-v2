@@ -20,20 +20,20 @@ export async function renderFusionPackage(container,buffer,name){
  const savedPreviewCount=entries.filter(doc=>doc.preview).length;
  container.innerHTML='<section class="fusion-inspector">'+
   '<header class="fusion-inspector-heading"><div>'+
-  '<h2>'+esc(archive.name)+'</h2><p>'+esc(archive.format)+' · '+archive.entries+' filer i arkivet · '+
-  archive.designsTotal+' design</p></div>'+
+  '<h2>'+esc(archive.name)+'</h2><p>'+esc(archive.format)+' · '+archive.entries+' filer i arkivet'+
+  (archive.designsTotal?' · '+archive.designsTotal+' design':'')+'</p></div>'+
   (hasGeometry?'<button class="btn primary" type="button" data-fusion-model>Åpne tilgjengelig 3D-geometri</button>':'')+
   '</header>'+
   '<section class="fusion-geometry-state" aria-label="Om 3D-visning">'+
   '<strong>'+(hasGeometry?'Noe 3D-geometri kan vises':'Fusion-legemene kan ikke vises direkte')+'</strong>'+
-  '<p>'+esc(archive.designsTotal)+' Fusion-design · '+
-    esc(savedPreviewCount)+' lagrede 2D-bilder · '+
-    esc(neutralCount)+' nøytrale geometrifiler. '+
+  '<p>'+(archive.designsTotal?esc(archive.designsTotal)+' Fusion-design · ':'')+
+    esc(savedPreviewCount)+(savedPreviewCount===1?' lagret 2D-bilde · ':' lagrede 2D-bilder · ')+
+    esc(neutralCount)+(neutralCount===1?' nøytral geometrifil. ':' nøytrale geometrifiler. ')+
     (hasGeometry?
       '3D-knappen åpner den første støttede mesh- eller CAD-filen; det kan være bare en del av sammenstillingen.':
-      'En F3Z inneholder F3D-design i Fusions eget format. Lagrede bilder kan ikke roteres.')+
+      'Selve modellen er i Fusions eget format. Lagrede bilder kan ikke roteres.')+
   '</p>'+
-  '<p>Vil du se hele sammenstillingen, åpne toppdesignet i Autodesk Fusion, kjør eksportskriptet FolkNetFusion og importer ZIP-filen i Engineering. F3Z-filen endres ikke.</p>'+
+  '<p>Vil du se hele modellen: åpne den i Autodesk Fusion, kjør eksportskriptet FolkNetFusion og importer ZIP-filen i Engineering. Filen her endres ikke.</p>'+
   '<button class="btn" type="button" data-fusion-export-script>Last ned eksportskriptet (.zip)</button>'+
   '</section>'+
   '<div class="fusion-inspector-layout">'+
@@ -80,8 +80,8 @@ export async function renderFusionPackage(container,buffer,name){
      slot.append(notice);
    }
    const details=document.createElement("p");
-   details.textContent=(chosen.entries||0)+" filer i dokumentet"+
-     (chosen.neutral?.length?" · "+chosen.neutral.length+" nøytrale geometrifiler":"");
+   details.textContent=(chosen.entries||0)+(chosen.entries===1?" fil":" filer")+" i dokumentet"+
+     (chosen.neutral?.length?" · "+chosen.neutral.length+(chosen.neutral.length===1?" nøytral geometrifil":" nøytrale geometrifiler"):"");
    slot.append(details);
    if(chosen.neutral?.length){
      const p=document.createElement("p");p.className="muted";
@@ -116,8 +116,9 @@ export async function renderFusionPackage(container,buffer,name){
      const rendered=await renderModelWorkbench(three,model);
      if(disposed){rendered?.cleanup?.();return}
      modelCleanup=rendered?.cleanup||(()=>{});
-     status.textContent="3D · "+model.components.filter(part=>part.geometry).length+
-       " synlige deler fra "+(model.source.archiveEntries?
+     const shown=model.components.filter(part=>part.geometry).length;
+     status.textContent="3D · "+shown+
+       (shown===1?" synlig del fra ":" synlige deler fra ")+(model.source.archiveEntries?
          model.source.archiveEntries.length+" "+model.source.embeddedFormat+" legemer"+
          (model.source.omittedBodies?" (+"+model.source.omittedBodies+" ikke lastet)":""):
          model.source.archiveEntry+" ("+model.source.embeddedFormat+")")+
@@ -130,7 +131,7 @@ export async function renderFusionPackage(container,buffer,name){
        ". Arkivet og eventuelle bilder kan fortsatt brukes.";
    }finally{if(!disposed)open3D.disabled=false}
  });
- return {info:archive.format+" · "+archive.designsTotal+" design · "+
+ return {info:archive.format+" · "+(archive.designsTotal?archive.designsTotal+" design · ":"")+
    (hasGeometry?"3D tilgjengelig":"bare arkiv og bilder"),
    cleanup(){
      disposed=true;modelCleanup();

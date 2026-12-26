@@ -642,7 +642,7 @@ function coursesPage(requestedSemester){
     const tags=(course.tags||[]).filter(tag=>tag!=="NTNU").slice(0,3);
     return `<a class="course-card" href="#${courseRoute(semester.id,course.code)}" data-course="${escCourse(course.code)}" aria-label="Åpne ${escCourse(course.title)}">
       <div class="course-card-top">
-        <span class="course-code">${realCourseCode(course.code)?escCourse(course.code):""}</span>${newCount?`<span class="course-update-pill">${newCount} nye</span>`:""}
+        <span class="course-code">${realCourseCode(course.code)?escCourse(course.code):""}</span>${newCount?`<span class="course-update-pill">${newCount} ${newCount===1?"ny":"nye"}</span>`:""}
         <span class="course-count">${resourceCount} fil${resourceCount===1?"":"er"}</span>
       </div>
       <h3>${escCourse(course.title)}</h3>
@@ -661,7 +661,7 @@ function coursesPage(requestedSemester){
     </div>
 
     <section class="study-main courses-main">
-      ${courseNotices.total?'<div class="course-updates-banner" role="status"><strong>'+courseNotices.total+' nye filer</strong><span>Filer lagt til siden du sist markerte kursoversikten som oppdatert.</span><button type="button" class="btn" id="course-updates-ack">Merk alle som sett</button></div>':""}
+      ${courseNotices.total?'<div class="course-updates-banner" role="status"><strong>'+courseNotices.total+(courseNotices.total===1?' ny fil':' nye filer')+'</strong><span>Filer lagt til siden du sist markerte kursoversikten som oppdatert.</span><button type="button" class="btn" id="course-updates-ack">Merk alle som sett</button></div>':""}
       <div class="title-row courses-title-row">
         <div>
           <h2>${escCourse(semester.label)}</h2>
@@ -743,7 +743,7 @@ function coursePage(semesterId,code,focusSectionIndex=null){
     ?originalNTNUCourseURL(semesterId,course.code):null;
   const newResources=courseNotices.newResources(semesterId,course.code);
   const newResourcesHTML=newResources.length?`<aside class="course-updates-banner" role="status">
-    <strong>${newResources.length} nye filer i dette faget</strong>
+    <strong>${newResources.length} ${newResources.length===1?"ny fil":"nye filer"} i dette faget</strong>
     <div class="course-updates-list">${newResources.slice(0,15).map(resource=>`<button class="btn" data-resource="${course.resources.indexOf(resource)}" type="button">${escCourse(resource.label||resource.name||"Fil")}</button>`).join("")}</div>
     <button class="btn" type="button" id="course-updates-ack">Merk alle nye filer som sett</button>
   </aside>`:"";

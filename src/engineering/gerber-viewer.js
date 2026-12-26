@@ -129,8 +129,10 @@ function groupSets(files) {
     if (!sets.has(key)) sets.set(key, []);
     sets.get(key).push(f);
   }
-  return [...sets.entries()].filter(([, fs]) => fs.some(f => f.role === "copper" || f.role === "outline"))
-    .sort((a, b) => b[1].length - a[1].length);
+  const all = [...sets.entries()];
+  const boards = all.filter(([, fs]) => fs.some(f => f.role === "copper" || f.role === "outline"));
+  // A single mask, silk or drill file is still worth showing on its own.
+  return (boards.length ? boards : all).sort((a, b) => b[1].length - a[1].length);
 }
 
 function prepareSet(files, t) {
@@ -138,10 +140,14 @@ function prepareSet(files, t) {
   let innerIx = 0;
   const b = {minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity};
   let outline = null, holes = 0;
-  const drills = [];
+  const drills = [], all = {minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity};
+  const widen = (box, g) => {
+    for (const k of ["minX", "minY"]) box[k] = Math.min(box[k], g[k]);
+    for (const k of ["maxX", "maxY"]) box[k] = Math.max(box[k], g[k]);
+  };
   for (const f of files.sort((x, y) => x.name.localeCompare(y.name))) {
     try {
-      if (f.role === "drill") { const d = parseExcellon(f.text); drills.push(d); holes += d.holes.length + d.slots.length; continue; }
+      if (f.role === "drill") { const d = parseExcellon(f.text); drills.push(d); holes += d.holes.length + d.slots.length; if (d.holes.length + d.slots.length) widen(all, d.bounds); continue; }
       const g = parseGerber(f.text);
       if (!g.ops.length) continue;
       const key = f.role + ":" + f.side;
@@ -149,8 +155,8 @@ function prepareSet(files, t) {
       const layer = {key, role: f.role, side: f.side, order: f.order || 0, name: f.name.split("/").pop(), color, runs: buildRuns(g.ops), ops: g.ops, visible: f.role !== "paste"};
       if (f.role === "outline") { outline = layer; layer.loops = outlineLoops(g.ops); }
       layers.push(layer);
-      if (f.role === "outline" || f.role === "copper") for (const k of ["minX", "minY"]) b[k] = Math.min(b[k], g.bounds[k]);
-      if (f.role === "outline" || f.role === "copper") for (const k of ["maxX", "maxY"]) b[k] = Math.max(b[k], g.bounds[k]);
+      widen(all, g.bounds);
+      if (f.role === "outline" || f.role === "copper") widen(b, g.bounds);
     } catch (e) { /* skip unreadable file */ }
   }
   if (outline && Number.isFinite(outline.ops.length)) {
@@ -162,6 +168,7 @@ function prepareSet(files, t) {
     const merged = {holes: drills.flatMap(d => d.holes), slots: drills.flatMap(d => d.slots)};
     layers.push({key: "drill:all", role: "drill", side: "all", order: 0, name: t.roles.drill, color: LAYER_COLORS["drill:all"], runs: drillRuns(merged), visible: true});
   }
+  if (!Number.isFinite(b.minX) && Number.isFinite(all.minX)) Object.assign(b, all);
   const rank = l => ({"silk:bottom": 0, "mask:bottom": 1, "paste:bottom": 2, "copper:bottom": 3, "copper:inner": 4, "copper:top": 6, "paste:top": 7, "mask:top": 8, "silk:top": 9, "outline:all": 10, "drill:all": 11, "other:all": 5})[l.key] ?? 5;
   layers.sort((x, y) => rank(x) - rank(y) || y.order - x.order);
   let boardPath = null;
@@ -177,7 +184,7 @@ export function mountGerberViewer(root, {src = "", files = null, lang = "en", ti
     <div class="gv-stage"><canvas aria-label="${title ? title + ": " : ""}Gerber"></canvas><div class="gv-msg">${t.loading}</div><div class="gv-read"></div></div>
     <div class="gv-panel">
       <label class="gv-set" hidden>${t.board}<br><select></select></label>
-      <div class="gv-seg" role="group" aria-label="View"><button type="button" data-view="top" aria-pressed="true">${t.top}</button><button type="button" data-view="bottom" aria-pressed="false">${t.bottom}</button><button type="button" data-view="layers" aria-pressed="false">${t.layers}</button></div>
+      <div class="gv-seg" role="group" aria-label="Visning"><button type="button" data-view="top" aria-pressed="true">${t.top}</button><button type="button" data-view="bottom" aria-pressed="false">${t.bottom}</button><button type="button" data-view="layers" aria-pressed="false">${t.layers}</button></div>
       <div class="gv-layers"></div>
       <div><button type="button" class="gv-btn" data-fit>${t.fit}</button></div>
       <div class="gv-info"></div>
@@ -298,6 +305,8 @@ export function mountGerberViewer(root, {src = "", files = null, lang = "en", ti
     if (!sets.length) { msg.textContent = t.none; return; }
     setSel.innerHTML = sets.map((s, i) => `<option value="${i}">${s.name.replace(/[<>&"]/g, "")}</option>`).join("");
     setLabel.hidden = sets.length < 2;
+    // Without copper or outline there is no board to draw, so show the layers as they are.
+    if (!sets[0].data.copperCount && !sets[0].data.boardPath) root.querySelector('[data-view="layers"]').click();
     select(0);
   }
   setSel.addEventListener("change", () => select(Number(setSel.value)));

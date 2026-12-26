@@ -4,7 +4,8 @@ import {publicCodePreviewURL,publicCodeRelayURL} from "../ntnu-public-code.js";
 import {createDomFinder} from "../dom-search.js";
 import {mountPythonCodeCell} from "../python-code-cell.js";
 import {createPythonSession} from "../python-session.js";
-import {notebookMarkdownHTML} from "../notebook-markdown.js";
+import {notebookMarkdownHTML,markdownImageURL} from "../notebook-markdown.js";
+import {getKaTeX} from "../../vendor/katex.js";
 import {notebookPreviewCells,notebookSavedOutputs,limitedNotebookText,notebookPNGData} from "../notebook-preview-limits.js";
 
 export const cellText=value=>Array.isArray(value)?value.join(""):String(value||"");
@@ -23,11 +24,13 @@ export function renderNotebookOutput(output={}){
   }
   return html;
 }
-export function renderMarkdownCell(source){
-  return notebookMarkdownHTML(cellText(source));
+export function renderMarkdownCell(source,options){
+  return notebookMarkdownHTML(cellText(source),options);
 }
 export async function render(container,resource,{sessionFactory=createPythonSession}={}){
   const notebook=await fetchJSON(publicCodePreviewURL(resource));
+  // Formulas stay readable as source if the renderer cannot be loaded.
+  const katex=await getKaTeX().catch(()=>null);
   const preview=notebookPreviewCells(notebook.cells);
   const cells=preview.items;
   const session=sessionFactory(),editable=[];
@@ -58,8 +61,15 @@ export async function render(container,resource,{sessionFactory=createPythonSess
     busy=running;runAll.disabled=running;
     for(const {cell} of editable)cell.setRunning(running);
   }
+  let current=null;
+  function halt(){
+    const running=busy?current:null;
+    stopped=true;session.stop();toggle(false);
+    running?.setStatus("Stoppet · Python er startet på nytt");
+  }
   async function execute(entry){
     if(disposed||stopped)return;
+    current=entry.cell;
     entry.cell.setStatus("Kjører …");
     try{
       const result=await session.run(entry.cell.getSource(),{
@@ -72,7 +82,7 @@ export async function render(container,resource,{sessionFactory=createPythonSess
       if(!disposed&&!stopped)entry.cell.showOutput(result);
     }catch(error){
       if(!stopped&&!disposed)entry.cell.showOutput({error:String(error?.message||error),
-        stdout:error.stdout,stderr:error.stderr||String(error)});
+        stdout:error.stdout,stderr:error.stderr||String(error?.message||error)});
       if(!stopped)throw error;
     }
   }
@@ -95,7 +105,7 @@ export async function render(container,resource,{sessionFactory=createPythonSess
           catch{/* output already reported to this cell */}
           finally{toggle(false)}
         },
-        onStop:()=>{stopped=true;session.stop();toggle(false)}
+        onStop:halt
       });
       if(Array.isArray(data.outputs)&&data.outputs.length){
         const previewOutputs=notebookSavedOutputs(data.outputs);
@@ -108,7 +118,7 @@ export async function render(container,resource,{sessionFactory=createPythonSess
       editable.push({cell,index:i});
     }else if(data.cell_type==="markdown"){
       body.className+=" notebook-markdown";
-      body.innerHTML=renderMarkdownCell(data.source);
+      body.innerHTML=renderMarkdownCell(data.source,{katex,imageURL:markdownImageURL(publicCodePreviewURL(resource),data.attachments)});
     }else{
       const pre=document.createElement("pre");pre.textContent=cellText(data.source);body.append(pre);
     }
@@ -129,7 +139,7 @@ export async function render(container,resource,{sessionFactory=createPythonSess
     }catch{/* stop at failed cell; preserve traceback and previous output */}
     finally{toggle(false)}
   });
-  stop.addEventListener("click",()=>{stopped=true;session.stop();toggle(false)});
+  stop.addEventListener("click",halt);
   container.querySelector("[data-nb-reset]").addEventListener("click",()=>{
     stopped=true;session.stop();toggle(false);
     for(const {cell} of editable)cell.setStatus("Python er startet på nytt");

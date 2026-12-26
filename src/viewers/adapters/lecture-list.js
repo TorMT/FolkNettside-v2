@@ -8,7 +8,7 @@ export async function render(container,resource){
   const file=(resource.path||resource.name||"").toLowerCase();
   const data=file.endsWith(".json")?JSON.parse(raw):parseLectureText(raw);
   const videos=normalizeLectureList(data);
-  if(!videos.length)throw new Error("No valid HTTPS lecture links in this catalog");
+  if(!videos.length)throw new Error("Lista har ingen gyldige videolenker.");
 
   const el=(tag,cls,text)=>{
     const node=document.createElement(tag);
@@ -73,7 +73,7 @@ export async function render(container,resource){
       query:search.value,sort:order.value,unwatchedOnly:only.checked,isWatched:watched
     });
     count.textContent=groups.reduce((sum,g)=>sum+g.videos.length,0)+" av "+videos.length+
-      " videoer · "+groups.length+" grupper";
+      " videoer · "+groups.length+(groups.length===1?" gruppe":" grupper");
     groupsHost.replaceChildren();
     if(!groups.length){
       groupsHost.append(el("p","muted","Ingen treff. Prøv et annet søkeord eller vis alle."));
@@ -120,7 +120,7 @@ export async function render(container,resource){
   order.addEventListener("change",redraw);
   redraw();
   return {
-    info:videos.length+" videoer · "+new Set(videos.map(v=>v.group)).size+" grupper · lokal sett-status",
+    info:videos.length+" videoer · grupper: "+new Set(videos.map(v=>v.group)).size+" · sett-status lagres i nettleseren",
     actions:{resetProgress(){
       for(const video of videos)localVideoProgress.clear({url:video.id});
       redraw();

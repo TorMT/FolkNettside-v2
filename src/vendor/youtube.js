@@ -9,7 +9,7 @@ export function getYouTubeAPI(){
       globalThis.onYouTubeIframeAPIReady=()=>{
         try{previous?.()}catch{}
         if(globalThis.YT?.Player)resolve(globalThis.YT);
-        else reject(new Error("YouTube IFrame API loaded without Player"));
+        else reject(new Error("YouTube-spilleren svarte ikke. Prøv igjen."));
       };
 
       const existing=document.querySelector('script[data-v2-youtube-api]');
@@ -18,7 +18,11 @@ export function getYouTubeAPI(){
         script.src="https://www.youtube.com/iframe_api";
         script.async=true;
         script.dataset.v2YoutubeApi="";
-        script.onerror=()=>reject(new Error("Could not load YouTube IFrame API"));
+        // Forget the failed attempt so that "Prøv igjen" can load the script again.
+        script.onerror=()=>{
+          script.remove();promise=undefined;
+          reject(new Error("Kunne ikke laste YouTube-spilleren. Sjekk nettet og prøv igjen."));
+        };
         document.head.append(script);
       }
 
