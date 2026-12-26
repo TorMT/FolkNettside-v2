@@ -1,20 +1,12 @@
 /* Engineering: the same black ground, white text and warm accent as the front page and the projects,
    for the start page, the workspace, CAD, circuit boards and gears. Independent of the light/dark setting. */
 html:root[data-lens="workspace"][data-lens]{color-scheme:dark;
-  --accent:#ffb27a;--accent-strong:#ff9a4d;--accent-soft:#2c1f15;--accent-ink:#ffc79c;
+  --accent:#ffb27a;--accent-strong:#ff9a4d;--accent-soft:#2c1f15;--accent-ink:#ffc79c;--on-accent:#1c0f04;
   --ground-workspace:#07090c;--ground-study:#07090c;--ground-portfolio:#07090c;--viewport:#07090c;--nav:#07090c;
   --surface:#0d1116;--surface-sunk:#161c23;--ink:#fff;--ink-2:#d0d8de;--ink-3:#aeb9c1;
   --line:#28313a;--line-strong:#5b6872;--ok:#8fe3b4;--warn:#f3c36b;--danger:#ff9d8f;--shadow:none}
 [data-lens="workspace"] body{background:#07090c}
 [data-lens="workspace"] .topbar{background:#07090c;border-bottom-color:transparent}
-[data-lens="workspace"] :is(.btn.primary,.segment button.active,.gerber-views button.active){background:var(--accent);border-color:var(--accent);color:#1c0f04}
-[data-lens="workspace"] .btn{min-height:44px;border-radius:22px;padding:9px 18px;background:none;border:1px solid var(--line-strong);color:#fff;font-size:15px;font-weight:600}
-[data-lens="workspace"] .btn:hover:not(:disabled){border-color:#fff}
-[data-lens="workspace"] .btn.primary:hover{background:#ffc79c;border-color:#ffc79c}
-[data-lens="workspace"] :is(a,button,input,select,textarea,summary,canvas):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-[data-lens="workspace"] :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea){font-size:16px;border-radius:8px}
-[data-lens="workspace"] :is(input[type=checkbox],input[type=radio]){flex:none;width:20px;height:20px;accent-color:var(--accent)}
-
 /* Start page */
 .vessels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:34px 28px;margin-top:38px!important}
 .vessel{display:flex;flex-direction:column;min-width:0}
@@ -137,18 +129,7 @@ html:root[data-lens="workspace"][data-lens]{color-scheme:dark;
 .workspace .engineering-girder-axis{display:flex;gap:12px;align-items:flex-start;padding:0 0 14px;font-size:15px}
 .workspace .inspector .btn{margin-top:8px}.workspace .hydro-action-grid{gap:0 8px}
 .semantic-summary{font-size:15px!important;line-height:1.4}
-/* File fields look like the rest of the buttons. */
-[data-lens="workspace"] input[type=file]{max-width:100%;color:var(--ink-2);font-size:15px;border:0;background:none;padding:0}
-[data-lens="workspace"] input[type=file]::file-selector-button{min-height:44px;margin-right:14px;padding:0 18px;border:1px solid var(--line-strong);border-radius:22px;background:none;color:#fff;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
-[data-lens="workspace"] input[type=file]::file-selector-button:hover{border-color:#fff}
-
 /* CAD, circuit boards, gears */
-[data-lens="workspace"] main.section{max-width:1320px;margin:0 auto;padding:clamp(22px,3vw,40px) 24px 60px;background:none;font-size:16px}
-[data-lens="workspace"] main.section:focus{outline:none}
-[data-lens="workspace"] main.section .crumbs{margin:0 0 6px;font-size:15px}
-[data-lens="workspace"] main.section .crumbs a{color:var(--ink-2);text-underline-offset:4px}
-[data-lens="workspace"] main.section h1{margin:0 0 12px;font-size:clamp(38px,5vw,66px);font-weight:400;letter-spacing:-.05em;line-height:1.05}
-[data-lens="workspace"] main.section>p.muted{max-width:62ch;font-size:17px;line-height:1.5;color:var(--ink-2)}
 .cad-heading{margin:52px 0 20px;font-size:27px;font-weight:500;letter-spacing:-.03em}
 .engineering-cad-page .cad-local-import{padding:0;margin:24px 0 18px;border:0;background:none}
 .engineering-cad-page .cad-import-bar{padding:0;border:0;background:none}

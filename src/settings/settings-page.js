@@ -9,6 +9,7 @@ const SECTIONS=[
 ];
 
 const ACCENTS={
+  sunset:"#e07a2f",
   magenta:"#b3157a",
   teal:"#0b6e72",
   blue:"#1f57c9",

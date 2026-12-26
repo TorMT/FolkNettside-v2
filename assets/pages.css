@@ -1,0 +1,37 @@
+/* The common look of every page: black ground, white text, one warm accent, large thin headings, underlined
+   tabs, round buttons and lines instead of boxes. Light mode uses the same rules with light colours.
+   Colours always come from these variables, so both modes and every accent work. Text is 13 px or larger. */
+:root{--on-accent:#fff}
+:root[data-accent="sunset"]{--accent:#a84600;--accent-strong:#863800;--accent-soft:#fbe6d6;--accent-ink:#863800}
+:root[data-mode="dark"][data-accent]{color-scheme:dark;
+  --ground-workspace:#07090c;--ground-study:#07090c;--ground-portfolio:#07090c;--viewport:#07090c;--nav:#07090c;--nav-2:#0d1116;
+  --surface:#0d1116;--surface-sunk:#161c23;--ink:#fff;--ink-2:#d0d8de;--ink-3:#aeb9c1;
+  --line:#28313a;--line-strong:#5b6872;--ok:#8fe3b4;--warn:#f3c36b;--danger:#ff9d8f;--shadow:none}
+:root[data-mode="dark"][data-accent="sunset"]{--accent:#ffb27a;--accent-strong:#ff9a4d;--accent-soft:#2c1f15;--accent-ink:#ffc79c;--on-accent:#1c0f04}
+/* The other accents are dark colours, so on black they get a light version for text and lines. */
+:root[data-mode="dark"][data-accent="magenta"]{--accent:#ff8fcf;--accent-strong:#ff6cbf;--accent-soft:#2c1424;--accent-ink:#ffb5df;--on-accent:#2a0519}
+:root[data-mode="dark"][data-accent="teal"]{--accent:#6fdcd8;--accent-strong:#3fc6c1;--accent-soft:#0e2726;--accent-ink:#a5ece9;--on-accent:#032221}
+:root[data-mode="dark"][data-accent="blue"]{--accent:#9cc0ff;--accent-strong:#74a6ff;--accent-soft:#14203a;--accent-ink:#c3d9ff;--on-accent:#06142e}
+:root[data-mode="dark"][data-accent="amber"]{--accent:#ffd166;--accent-strong:#f5b92e;--accent-soft:#2a210c;--accent-ink:#ffe19b;--on-accent:#251a00}
+:root[data-mode="dark"][data-accent="graphite"]{--accent:#d3dde4;--accent-strong:#b3c2cc;--accent-soft:#1c242b;--accent-ink:#e8eef2;--on-accent:#0d1116}
+:root[data-mode="dark"][data-contrast="high"][data-accent]{--ink-2:#eef3f6;--ink-3:#dbe3e8;--line:#8a98a3;--line-strong:#b9c6cf}
+.topbar{border-bottom-color:transparent}
+/* File fields look like the rest of the buttons. */
+input[type=file]{max-width:100%;color:var(--ink-2);font-size:15px;border:0;background:none;padding:0}
+input[type=file]::file-selector-button{min-height:44px;margin-right:14px;padding:0 18px;border:1px solid var(--line-strong);border-radius:22px;background:none;color:var(--ink);font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
+input[type=file]::file-selector-button:hover{border-color:var(--ink)}
+
+:is(.btn.primary,.segment button.active,.gerber-views button.active){background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn{min-height:44px;border-radius:22px;padding:9px 18px;background:none;border:1px solid var(--line-strong);color:var(--ink);font-size:15px;font-weight:600}
+.btn:hover:not(:disabled){border-color:var(--ink)}
+.btn.primary:hover:not(:disabled){filter:brightness(1.1)}
+:is(a,button,input,select,textarea,summary,canvas):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+:is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea){font-size:16px;border-radius:8px}
+:is(input[type=checkbox],input[type=radio]){flex:none;width:20px;height:20px;accent-color:var(--accent)}
+
+main.section{max-width:1320px;margin:0 auto;padding:clamp(22px,3vw,40px) 24px 60px;background:none;font-size:16px}
+main.section:focus{outline:none}
+main.section .crumbs{margin:0 0 6px;font-size:15px}
+main.section .crumbs a{color:var(--ink-2);text-underline-offset:4px}
+main.section h1{margin:0 0 12px;font-size:clamp(38px,5vw,66px);font-weight:400;letter-spacing:-.05em;line-height:1.05}
+main.section>p.muted{max-width:62ch;font-size:17px;line-height:1.5;color:var(--ink-2)}
