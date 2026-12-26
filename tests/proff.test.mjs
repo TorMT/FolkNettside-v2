@@ -31,7 +31,7 @@ test("projects, tools and search leave school work out",()=>{
   const shown=proffProjects(projects);
   assert.ok(!shown.some(p=>["pitch-drive-wind-turbine","quiz-module"].includes(p.slug)));
   assert.equal(shown.length,projects.length-2);
-  assert.ok(shown.every(p=>!p.sourceUrl&&(!p.demoRoute||proffAllows(p.demoRoute))));
+  assert.ok(shown.every(p=>!p.demoRoute||proffAllows(p.demoRoute)));
   const index=buildSearchIndex({projects:shown,tools:proffTools(activeTools())});
   assert.ok(index.length>20&&index.every(item=>proffAllows(item.route)));
   for(const html of [proffToolsHTML(),renderProffShell("courses")])

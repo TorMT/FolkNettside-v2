@@ -1678,7 +1678,7 @@
     ],
     "gallery": [
       {
-        "src": "https://tormt.folk.ntnu.no/diverse/portfolio/screenshots/dive-computer-mount.png",
+        "src": "./assets/demos/equipment-mount-fixture/img/dive-computer-mount.webp",
         "alt": "Dykkecomputerfeste fra den eksisterende engineering-porteføljen",
         "caption": "Dokumentert design og montering av 3D-printet dykkecomputerfeste"
       }
@@ -1686,11 +1686,10 @@
     "files": [
       {
         "label": "Prosjektrapport (PDF)",
-        "url": "https://tormt.folk.ntnu.no/diverse/portfolio/files/dive-computer-mount.pdf"
+        "url": "./assets/demos/equipment-mount-fixture/dive-computer-mount.pdf"
       }
     ],
-    "coverImage": "https://tormt.folk.ntnu.no/diverse/portfolio/screenshots/dive-computer-mount.png",
-    "sourceUrl": "https://tormt.folk.ntnu.no/diverse/portfolio/#panel-projects"
+    "coverImage": "./assets/demos/equipment-mount-fixture/img/dive-computer-mount.webp"
   },
   {
     "slug": "hydro-tool",
@@ -1724,14 +1723,13 @@
     ],
     "gallery": [
       {
-        "src": "https://tormt.folk.ntnu.no/diverse/portfolio/screenshots/platform-home.png",
+        "src": "./assets/demos/hydro-tool/img/platform-home.webp",
         "alt": "Engineering-verktøyplattform med hydrostatikk- og modellvisningsfunksjoner",
         "caption": "Engineering-plattformen som huser modell- og hydrostatikkverktøy"
       }
     ],
     "files": [],
-    "coverImage": "https://tormt.folk.ntnu.no/diverse/portfolio/screenshots/platform-home.png",
-    "sourceUrl": "https://tormt.folk.ntnu.no/diverse/portfolio/#panel-projects"
+    "coverImage": "./assets/demos/hydro-tool/img/platform-home.webp"
   },
   {
     "slug": "dive-explorer",
@@ -1765,15 +1763,14 @@
     ],
     "gallery": [
       {
-        "src": "https://tormt.folk.ntnu.no/diverse/portfolio/screenshots/dive-explorer.png",
+        "src": "./assets/demos/dive-explorer/img/dive-explorer.webp",
         "alt": "Kartgrensesnitt fra det eksisterende Dive Explorer-prosjektet",
         "caption": "Dive Explorer: kart og filtrering av dykkesteder"
       }
     ],
     "files": [],
     "demoRoute": "/diverse/diving",
-    "coverImage": "https://tormt.folk.ntnu.no/diverse/portfolio/screenshots/dive-explorer.png",
-    "sourceUrl": "https://tormt.folk.ntnu.no/diverse/portfolio/#panel-projects"
+    "coverImage": "./assets/demos/dive-explorer/img/dive-explorer.webp"
   },
   {
     "slug": "code-file-viewers",
@@ -1806,15 +1803,14 @@
     ],
     "gallery": [
       {
-        "src": "https://tormt.folk.ntnu.no/diverse/portfolio/screenshots/code-viewer.png",
+        "src": "./assets/demos/code-file-viewers/img/code-viewer.webp",
         "alt": "Kodeviser fra den opprinnelige engineering-porteføljen",
         "caption": "Kode- og filvisning i nettleseren"
       }
     ],
     "files": [],
     "demoRoute": "/courses",
-    "coverImage": "https://tormt.folk.ntnu.no/diverse/portfolio/screenshots/code-viewer.png",
-    "sourceUrl": "https://tormt.folk.ntnu.no/diverse/portfolio/#panel-projects"
+    "coverImage": "./assets/demos/code-file-viewers/img/code-viewer.webp"
   },
   {
     "slug": "coolprop-workbench",
@@ -1847,15 +1843,14 @@
     ],
     "gallery": [
       {
-        "src": "https://tormt.folk.ntnu.no/diverse/portfolio/screenshots/coolprop-workbench.png",
+        "src": "./assets/demos/coolprop-workbench/img/coolprop-workbench.webp",
         "alt": "CoolProp-grensesnitt hentet fra den eksisterende engineering-porteføljen",
         "caption": "CoolProp: fluiddata og termodynamiske egenskaper"
       }
     ],
     "files": [],
     "demoRoute": "/tools/coolprop",
-    "coverImage": "https://tormt.folk.ntnu.no/diverse/portfolio/screenshots/coolprop-workbench.png",
-    "sourceUrl": "https://tormt.folk.ntnu.no/diverse/portfolio/#panel-projects"
+    "coverImage": "./assets/demos/coolprop-workbench/img/coolprop-workbench.webp"
   },
   {
     "slug": "crystal-viewer",
@@ -1887,15 +1882,14 @@
     ],
     "gallery": [
       {
-        "src": "https://tormt.folk.ntnu.no/diverse/portfolio/screenshots/krystall-viewer.png",
+        "src": "./assets/demos/crystal-viewer/img/krystall-viewer.webp",
         "alt": "3D-krystallstrukturviewer fra engineering-porteføljen",
         "caption": "Krystallstruktur: interaktiv tredimensjonal visualisering"
       }
     ],
     "files": [],
     "demoRoute": "/tools/crystal",
-    "coverImage": "https://tormt.folk.ntnu.no/diverse/portfolio/screenshots/krystall-viewer.png",
-    "sourceUrl": "https://tormt.folk.ntnu.no/diverse/portfolio/#panel-projects"
+    "coverImage": "./assets/demos/crystal-viewer/img/krystall-viewer.webp"
   },
   {
     "slug": "periodic-table",
@@ -1927,15 +1921,14 @@
     ],
     "gallery": [
       {
-        "src": "https://tormt.folk.ntnu.no/diverse/portfolio/screenshots/periodic-table-viewer.png",
+        "src": "./assets/demos/periodic-table/img/periodic-table-viewer.webp",
         "alt": "Periodisk tabell fra engineering-porteføljen",
         "caption": "Filtrerbar periodisk tabell"
       }
     ],
     "files": [],
     "demoRoute": "/tools/periodic",
-    "coverImage": "https://tormt.folk.ntnu.no/diverse/portfolio/screenshots/periodic-table-viewer.png",
-    "sourceUrl": "https://tormt.folk.ntnu.no/diverse/portfolio/#panel-projects"
+    "coverImage": "./assets/demos/periodic-table/img/periodic-table-viewer.webp"
   },
   {
     "slug": "quiz-module",
@@ -1966,14 +1959,13 @@
     ],
     "gallery": [
       {
-        "src": "https://tormt.folk.ntnu.no/diverse/portfolio/screenshots/quiz-module-demo.png",
+        "src": "./assets/demos/quiz-module/img/quiz-module-demo.webp",
         "alt": "Quizmodulen fra den eksisterende engineering-porteføljen",
         "caption": "Quizmodul med kapittelvalg og oppgavetrening"
       }
     ],
     "files": [],
-    "coverImage": "https://tormt.folk.ntnu.no/diverse/portfolio/screenshots/quiz-module-demo.png",
-    "sourceUrl": "https://tormt.folk.ntnu.no/diverse/portfolio/#panel-projects",
+    "coverImage": "./assets/demos/quiz-module/img/quiz-module-demo.webp",
     "proff": false
   }
 ]
