@@ -49,7 +49,7 @@ export const GUIDES=[
     ...stepsGuide(sidemount,{model:"dykking-sidemount",poster:"dykking-oppsett-sidemount"})},
   slangeGuide("enkel"),
   {id:"plassering",name:"Hvor ting sitter",title:"Hvor ting bør sitte",intro:plassering.RULES,model:"dykking-dobbel",poster:"dykking-oppsett-dobbel",steps:plassering.STEPS},
-  {id:"drakt",name:"Passer drakten",title:"Passer tørrdrakten",intro:drakt.INTRO,poster:"dykking-dykker",plain:false,steps:drakt.POINTS.map(draktStep),end:draktEnd()},
+  {id:"drakt",name:"Passer drakten",title:"Passer tørrdrakten",intro:drakt.INTRO,poster:"bruk-torrdrakt",plain:false,steps:drakt.POINTS.map(draktStep),end:draktEnd()},
   {id:"virker",name:"Slik virker det",title:"Slik virker det",intro:"Forklaring, ikke montering. Ikke åpne regulatoren selv. Tegningene viser prinsippet.",model:"dykking-dobbel",poster:"dykking-oppsett-dobbel",plain:true,steps:resolveSteps(virker.STEPS)}
 ];
 export const guideOf=id=>GUIDES.find(guide=>guide.id===id)||GUIDES[0];
@@ -101,7 +101,7 @@ export function mount(root,{del=""}={}){
   const page=root.querySelector(".dy-page");
   const one=name=>page.querySelector(`[data-${name}]`);
   const stage=one("stage"),holder=one("steps");
-  let guide=guideOf(del),steps=guide.steps,at=-1,engine=null,key="",run=0,dead=false,frame=0,drag=null;
+  let guide=guideOf(del),steps=guide.steps,at=-1,engine=null,key=null,run=0,dead=false,frame=0,drag=null;
   const lead=page.querySelector(".dy-page-top p");
   if(lead)lead.textContent=LEAD;
 
@@ -112,7 +112,7 @@ export function mount(root,{del=""}={}){
     old.replaceWith(canvas);return canvas;
   };
   function drop(){
-    run++;engine?.dispose?.();engine=null;key="";
+    run++;engine?.dispose?.();engine=null;key=null;
     stage.classList.remove("is-live");one("tags").textContent="";
   }
   async function scene(step){
@@ -211,7 +211,7 @@ export function mount(root,{del=""}={}){
   }
   const down=event=>{
     // The dry suit scenes handle dragging and arrow keys themselves.
-    if(event.button||!key.startsWith("model:")||!engine||!event.target.closest?.("canvas"))return;
+    if(event.button||!key?.startsWith("model:")||!engine||!event.target.closest?.("canvas"))return;
     drag={x:event.clientX,y:event.clientY};event.target.setPointerCapture?.(event.pointerId);
   };
   const move=event=>{
@@ -221,7 +221,7 @@ export function mount(root,{del=""}={}){
   };
   const up=()=>{drag=null};
   const keys=event=>{
-    if(!event.target.matches?.("canvas")||!key.startsWith("model:"))return;
+    if(!event.target.matches?.("canvas")||!key?.startsWith("model:"))return;
     const turn={ArrowLeft:[-30,0],ArrowRight:[30,0],ArrowUp:[0,-30],ArrowDown:[0,30]}[event.key];
     if(turn){event.preventDefault();engine?.turn?.(...turn)}
   };

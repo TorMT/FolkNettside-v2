@@ -15,7 +15,7 @@ export const PARTS=[
   {name:"Vinge",looks:"Luftpose formet som en hestesko eller ring, med slange og knapper øverst til venstre.",parts:["Vinge","Vingeslange","Inflator"]},
   {name:"Flaskestropper",short:"Stropper",looks:"To brede stoffbånd med en hendel som strammer.",parts:STRAPS},
   {name:"Adapter (STA), bare på noen vinger",short:"Adapter",looks:"Smal stålprofil som skrus i de to hullene i platen.",parts:["Adapter"]},
-  {name:"Førstetrinn (Apeks DST)",short:"Førstetrinn",looks:"Den korte, blanke sylinderen som skrus på kranen. Alle slangene går ut fra den.",parts:REG},
+  {name:"Førstetrinn (Apeks DST)",short:"Førstetrinn",looks:"Den korte, blanke sylinderen som skrus på kranen. Alle slangene går ut fra den.",parts:[...REG,"Støvhette"]},
   {name:"Hovedregulator (XTX50)",short:"Regulator",looks:"Det runde huset med munnstykke som du puster i.",parts:["Andretrinn","Slange lang"]},
   {name:"Reserveregulator",short:"Reserve",looks:"Lik den andre. Den er ofte gul og er til makkeren.",parts:["Reserve","Slange kort","Strikk"]},
   {name:"Manometer",looks:"Rund måler med glass på en slange. Viser trykket i flasken.",parts:["Manometer","Slange HP"]},
