@@ -4,6 +4,7 @@ const PLATE=["Bakplate","Harness","D-ring H","D-ring V","D-ring hofte","Skrittst
 const STRAPS=["Flaskestropp oppe","Flaskestropp nede","Spenne oppe","Spenne nede"];
 const TANK=["Flaske","Kran","Kranratt"];
 const REG=["Førstetrinn","DIN-skrue","O-ring"];
+const SUIT=["Slange drakt","Draktkobling"];
 const from=(parts,offset,at,turn)=>parts.map(part=>({part,from:offset,at,...(turn?{turn}:{})}));
 
 export const PARTS=[
@@ -19,6 +20,7 @@ export const PARTS=[
   {name:"Reserveregulator",short:"Reserve",looks:"Lik den andre. Den er ofte gul og er til makkeren.",parts:["Reserve","Slange kort","Strikk"]},
   {name:"Manometer",looks:"Rund måler med glass på en slange. Viser trykket i flasken.",parts:["Manometer","Slange HP"]},
   {name:"Inflatorslange",looks:"Kort slange med en hylse du drar tilbake. Fyller vingen.",parts:["Slange vinge"]},
+  {name:"Draktslange, hvis du har tørrdrakt",short:"Draktslange",looks:"Slange med en hylse som passer ventilen på brystet av drakten.",parts:SUIT},
   {name:"Karabiner",looks:"Klips som holder slanger og manometer på selen.",parts:["Karabin manometer","Karabin lang"]}
 ];
 
@@ -43,7 +45,7 @@ export const STEPS=[
     hvorfor:"Riktig høyde lar deg nå håndhjulet uten å slå hodet i det. Stoff som var stramt tørt, kan bli løst når det blir vått.",
     sjekk:"Løft i kranen: alt følger med uten at flasken glir. Med settet på kan du se opp uten å treffe.",feil:"Utløpet peker feil vei, eller hendelen lukkes uten motstand.",
     have:["prev"],in:from(TANK,[0,-.22,-.16],[0,.6]),glow:["Spenne oppe","Spenne nede"],tag:[{part:"Kran",text:"Kran i høyde med toppen av platen"},{part:"Spenne oppe",text:"Hendelen flat"}],
-    arrow:{from:[0,-.42,-.4],to:[0,-.18,-.4]},cam:{az:100,el:6}},
+    arrow:{from:[.14,-.52,-.14],to:[.14,-.32,-.14]},cam:{az:100,el:6}},
   {id:"adapter",name:"Har vingen adapter (STA)?",gjor:"Noen vinger har ikke stropper selv. Legg adapteren mellom vinge og flaske, før to bolter gjennom adapter, vinge og plate, og skru på mutrene. Stroppene går gjennom adapteren.",
     hvorfor:"Uten støtte vil flasken vri seg. Har vingen innebygde stropper, hopper du over dette.",
     sjekk:"Adapteren har ingen slark, og flasken kan ikke rulles fra side til side.",feil:"Mutrene glemmes eller trekkes skjevt.",
@@ -52,9 +54,9 @@ export const STEPS=[
   {id:"oring",name:"Se på o-ringen",gjor:"Skru av støvhetten og finn o-ringen. På DIN sitter den ytterst på gjengetappen på regulatoren. På yoke (bøyle) sitter den rundt hullet i kranen.",
     hvorfor:"Den lille ringen tetter overgangen mellom flaske og regulator.",
     sjekk:"Ringen er hel, rund, ren og ligger helt i sporet.",feil:"Ringen mangler eller har et hakk, og det freser når du åpner.",
-    have:["prev",...TANK],ghost:[...PLATE,"Vinge","Vingeslange","Inflator",...STRAPS],off:{"Førstetrinn":[0,.02,.2],"DIN-skrue":[0,.02,.2],"O-ring":[0,.02,.2]},
-    in:from(["Støvhette"],[0,0,0],[0,0]),out:[{part:"Støvhette",to:[0,.16,.12],at:[0,.5]}],glow:["O-ring"],
-    tag:[{part:"O-ring",text:"O-ring"},{part:"DIN-skrue",text:"DIN-skrue"}],cam:{az:118,el:22,fit:["Førstetrinn","DIN-skrue","O-ring","Kran"],pad:1.5},narrow:{pad:1.25}},
+    have:["prev",...TANK],ghost:[...PLATE,"Vinge","Vingeslange","Inflator",...STRAPS],off:{"Førstetrinn":[0,.02,.2],"DIN-skrue":[0,.02,.2],"O-ring":[0,.02,.2],"Støvhette":[0,.02,.2]},
+    in:from(["Støvhette"],[.04,0,0],[0,.5]),glow:["O-ring"],
+    tag:[{part:"O-ring",text:"O-ring"},{part:"DIN-skrue",text:"DIN-skrue"}],cam:{az:138,el:20,fit:["DIN-skrue","O-ring","Førstetrinn"],pad:1.5}},
   {id:"blas",name:"Blås ut kranen",gjor:"Se at utløpet peker bort fra deg selv og andre. Vri håndhjulet litt mot klokka til du hører luft, og lukk med en gang.",
     hvorfor:"Vann og smuss blåses ut så det ikke går inn i regulatoren.",
     sjekk:"Et kort, skarpt sus, så stille.",feil:"Kranen åpnes mye med utløpet mot noen. Trykk og lyd kan skade øyne og ører.",
@@ -63,7 +65,7 @@ export const STEPS=[
   {id:"trinn",name:"Sett på førstetrinnet",gjor:"Hold førstetrinnet med den dreibare kronen ned, regulatorslangene mot høyre og inflator og manometer mot venstre. DIN: skru tappen rett inn i kranen. Yoke: legg bøylen over kranen så tappen treffer o-ringen.",
     hvorfor:"Feil vei gir slanger som krysser nakken og ikke rekker fram. Slangene sitter allerede på, men vises først i de neste stegene.",
     sjekk:"Sett ovenfra krysser ingen slange en annen.",feil:"Trinnet snus opp ned, eller gjengene settes skjevt og ødelegges.",
-    have:["prev"],in:from(REG,[0,.03,.24],[0,.65]),spin:[{part:"DIN-skrue",axis:[0,0,1],turns:2,at:[.45,.95]}],arrow:{from:[0,.2,.3],to:[0,.17,.11]},
+    have:["prev"],in:from(REG,[0,.03,.24],[0,.65]),spin:[{part:"DIN-skrue",axis:[0,0,1],turns:2,at:[.45,.95]}],arrow:{from:[0,.14,.2],to:[0,.12,.08]},
     tag:[{part:"Førstetrinn",text:"Førstetrinn, kronen ned"}],cam:{az:128,el:26,fit:["Førstetrinn","DIN-skrue","Kran","Kranratt"],pad:2},narrow:{pad:1.6}},
   {id:"stram",name:"Stram for hånd",gjor:"Skru til med fingrene til det sitter. Aldri verktøy.",
     hvorfor:"For hard tiltrekking skader o-ring og gjenger, og du får det ikke løs igjen.",
@@ -75,6 +77,9 @@ export const STEPS=[
     sjekk:"Et klikk, og slangen blir sittende når du drar lett.",feil:"Hylsen går ikke helt fram, og slangen spretter av eller vingen fylles ikke.",
     have:["prev"],grow:[{part:"Slange vinge",at:[0,.8]}],glow:["Inflator"],tag:[{part:"Slange vinge",end:1,text:"Klikk her"},{part:"Slange vinge",end:0,text:"Fra førstetrinnet"}],
     body:true,cam:{az:42,el:14,fit:["Slange vinge","Inflator","Førstetrinn"],pad:1.25}},
+  {id:"drakt",name:"Har du tørrdrakt?",short:"Draktslange",gjor:"Før draktslangen fra venstre side under venstre arm og fram til ventilen på brystet. Dra hylsen tilbake, sett den på og slipp. Dykker du i våtdrakt, hopper du over dette.",
+    hvorfor:"Drakten trenger luft på vei ned, ellers klemmer den.",sjekk:"Et klikk. Du klarer å koble av og på med én hånd og hansker.",feil:"Slangen blir klemt under flasken, eller er så stram at den drar når du strekker deg.",
+    have:["prev"],grow:[{part:"Slange drakt",carry:"Draktkobling",at:[0,.85]}],glow:["Draktkobling"],body:true,tag:[{part:"Draktkobling",text:"Til ventilen på brystet"}],cam:{az:38,el:10,fit:["Slange drakt","Draktkobling","Førstetrinn","Bakplate"],pad:1.15}},
   {id:"slanger",name:"Legg slangene på plass",gjor:"Hovedregulatoren og reserven går ut til høyre side, inflator og manometer til venstre. Klips manometeret på venstre hofte. Sett reserven i trekanten mellom haka og nedre ribbein.",
     hvorfor:"Du skal finne alt uten å lete, og ingenting skal slepe.",
     sjekk:"Ingen slanger er vridd eller knekt, og reserven løsner med ett drag.",feil:"Reserven henger fritt og slepes i bunnen.",
@@ -85,7 +90,7 @@ export const STEPS=[
     hvorfor:"Et brått trykk kan skade utstyret, og et defekt manometer kan sprekke. Noen lærer å skru en halv omdreining tilbake. Følg kurset ditt.",
     sjekk:"Et kort sus og så stillhet. Manometeret stiger til et tall som blir stående.",feil:"Kranen blir nesten lukket. Det virker på land, men gir lite luft i dypet.",
     have:["prev"],spin:[{part:"Kranratt",axis:[1,0,0],turns:-2,at:[0,.45]}],arrow:{around:"Kranratt",axis:[1,0,0],dir:-1},
-    flow:[{part:"Slange lang",at:[.35,.95]},{part:"Slange kort",at:[.35,.9]},{part:"Slange HP",at:[.35,.8]},{part:"Slange vinge",at:[.35,.7]}],
+    flow:[{part:"Slange lang",at:[.35,.95]},{part:"Slange kort",at:[.35,.9]},{part:"Slange HP",at:[.35,.8]},{part:"Slange vinge",at:[.35,.7]},{part:"Slange drakt",at:[.35,.75]}],
     tag:[{part:"Kranratt",text:"Åpne sakte"},{part:"Manometer",text:"Vend glasset bort"}],hold:4,cam:{az:145,el:16}},
   {id:"lytt",name:"Lytt etter lekkasje",gjor:"Vær stille og lytt ved førstetrinn, koblinger og regulatorer. Hører du noe, legg delen i vann og se hvor boblene kommer.",
     hvorfor:"En liten lekkasje på land blir ikke borte i vannet.",

@@ -59,7 +59,7 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
       const wall=new T.Mesh(new T.PlaneGeometry(size,size),new T.MeshBasicMaterial({color:new T.Color(colour).multiplyScalar(strength),side:T.DoubleSide}));
       wall.position.set(x,y,z);wall.lookAt(0,0,0);room.add(wall);
     }
-    scene.environment=pmrem.fromScene(room,.05).texture;scene.environmentIntensity=.75;pmrem.dispose();
+    scene.environment=pmrem.fromScene(room,.03).texture;scene.environmentIntensity=.75;pmrem.dispose();
     room.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});
   }
   const key=new T.DirectionalLight(0xffffff,1.6);key.position.set(1.5,2.5,3);
@@ -137,7 +137,7 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
       if(!part)continue;
       const moved=offsets?.get(name);
       if(moved){const half=part.size.clone().multiplyScalar(moved.scale/2);box.expandByPoint(moved.at.clone().sub(half)).expandByPoint(moved.at.clone().add(half))}
-      else box.union(part.box);
+      else box.union(offsets||!step.off?.[name]?part.box:part.box.clone().translate(list(step.off[name])));
     }
     return box;
   };
@@ -229,15 +229,17 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
   }
   function makeArrows(){
     clearGroup(arrows);
+    // Arrows keep about the same size on screen, however close the camera is.
+    const k=clamp(goal.d/1.8,.3,1.2);
     for(const arrow of [step.arrow].flat().filter(Boolean)){
       const group=new T.Group(),material=new T.MeshBasicMaterial({color:ACCENT,depthTest:false,transparent:true});
-      const head=new T.Mesh(new T.ConeGeometry(.018,.048,20),material);
+      const head=new T.Mesh(new T.ConeGeometry(.018*k,.048*k,20),material);
       if(arrow.around){
         const part=parts.get(arrow.around);
         if(!part&&!arrow.at){material.dispose();continue}
         const axis=list(arrow.axis||[0,0,1]).normalize(),dir=arrow.dir||1,sides=part?[part.size.x,part.size.y,part.size.z].sort((a,b)=>b-a):[.1,.1];
         const radius=arrow.radius||sides[1]*.62+.012,arc=Math.PI*1.5;
-        const ring=new T.Mesh(new T.TorusGeometry(radius,.0055,8,48,arc),material);
+        const ring=new T.Mesh(new T.TorusGeometry(radius,.0055*k,8,48,arc),material);
         const tip=dir>0?arc:0;
         head.position.set(Math.cos(tip)*radius,Math.sin(tip)*radius,0);
         head.rotation.z=dir>0?tip:tip+Math.PI;
@@ -246,8 +248,8 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
         group.position.copy(arrow.at?list(arrow.at):part.centre);
       }else{
         const from=list(arrow.from),to=list(arrow.to),way=to.clone().sub(from),long=way.length();
-        const shaft=new T.Mesh(new T.CylinderGeometry(.0065,.0065,Math.max(.01,long-.04),10),material);
-        shaft.position.y=(long-.04)/2;head.position.y=long-.024;group.add(shaft,head);
+        const shaft=new T.Mesh(new T.CylinderGeometry(.0065*k,.0065*k,Math.max(.01,long-.04*k),10),material);
+        shaft.position.y=(long-.04*k)/2;head.position.y=long-.024*k;group.add(shaft,head);
         group.position.copy(from);group.quaternion.setFromUnitVectors(V(0,1,0),way.normalize());
       }
       group.traverse(o=>{o.renderOrder=20});
@@ -339,7 +341,8 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
         pivot.quaternion.multiply(new T.Quaternion().setFromAxisAngle(list(spin.axis).normalize(),-spin.turns*Math.PI*2*(1-p)));
       }
       if(part.hose)for(const mesh of part.meshes)drawPart(mesh,state.drawn);
-      const glow=lit.has(name)?.34:fresh.has(name)?.1+.42*pulse:0;
+      // Without movement the mark stays, so it is still clear what is new.
+      const glow=lit.has(name)?.34:fresh.has(name)?(still()?.34:.5*pulse):0;
       const faint=ghost.has(name);
       for(const material of part.mats){
         const base=material.userData.base,opacity=base.opacity*(faint?.13:1)*state.fade;
@@ -400,9 +403,9 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
     layout=step.layout?layOut(step.layout):null;
     if(changed){
       if(step.body&&!body)makeBody();
-      makeProps();makeArrows();makeParticles();
+      makeProps();makeParticles();
     }
-    makeTags();frameCamera();
+    frameCamera();if(changed)makeArrows();makeTags();
     // Turn the short way round.
     while(goal.az-now.az>Math.PI)now.az+=Math.PI*2;
     while(now.az-goal.az>Math.PI)now.az-=Math.PI*2;

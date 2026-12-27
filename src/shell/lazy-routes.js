@@ -20,6 +20,7 @@ const ROUTES={
   "/settings/theme-studio/image":["theme-studio"],
   "/dykking":["dykking"],
   "/dykking/utstyr":["dykking"],
+  "/dykking/oppsett":["dykking"],
   "/dykking/teknikk":["dykking"],
   "/dykking/ovelser":["dykking"],
   "/dykking/planlegg":["dykking"],
