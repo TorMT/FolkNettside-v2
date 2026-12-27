@@ -155,6 +155,8 @@ function measureAt(T,engine,tool,values,key){
   const frameBox=new T.Box3().setFromCenterAndSize(mid,V([around*1.6,around*1.6,around*1.6]));
   frameBox.expandByPoint(beam.clone().add(u.clone().multiplyScalar(size/2+.014))).expandByPoint(beam.clone().sub(u.clone().multiplyScalar(size/2+.01)));
   if(size>.02)frameBox.union(box);
+  // A depth rod is shown in its whole length, with the end of the caliper it comes out of.
+  if(spot.deep){frameBox.makeEmpty().expandByPoint(mid).expandByPoint(mid.clone().add(v.clone().multiplyScalar((spot.span+34)*.001)));frameBox.expandByScalar(.006)}
   // Look across the jaws, a little from the side and from above.
   const look=w.clone().multiplyScalar(Math.sign(w.z+w.x*.5+w.y*.5)||1).add(v.clone().multiplyScalar(.35)).add(V([.12,.3,.25])).normalize();
   const az=Math.atan2(look.x,look.z)*180/Math.PI,el=Math.min(64,Math.max(10,Math.asin(look.y)*180/Math.PI));
@@ -187,7 +189,7 @@ const USE={
   klemme:(T,e)=>{const s=hookSize(valid(TOOL,FIT.klemme),.2);return swap(T,e,"C5","C-nøkkel liten",place(T,[0,0,1],[0,1,0],[1,0,0],[-s.pin/2000,0,0]))},
   front:(T,e)=>swap(T,e,"D3","XTX-verktøy",place(T,[0,0,1],[0,1,0],[-1,0,0],[.0072,0,0])),
   pirk:(T,e)=>swap(T,e,"C6","Pirke",place(T,[1,0,0],[0,0,-1],[0,1,0],[0,-.001,0])),
-  pinne:(T,e)=>swap(T,e,"D6","Trepinne",place(T,[1,0,0],[0,0,-1],[0,1,0],[0,-.0023,0])),
+  pinne:(T,e)=>({...swap(T,e,"D6","Trepinne",place(T,[1,0,0],[0,0,-1],[0,1,0],[0,-.0023,0])),tag:[{part:NAME,text:"Skyver ventilen ut fra den andre enden"}]}),
   sete:(T,e)=>swap(T,e,"D7","Seteverktøy",place(T,[1,0,0],[0,0,-1],[0,1,0],[0,-.0017,0])),
   vugge(T,e){
     const [[,mesh]]=solids(TOOL,FIT.vugge,.2);
