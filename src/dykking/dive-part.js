@@ -37,10 +37,10 @@ export function stageHTML({id,title,lead="",facts=[],actions="",tabs=[],tab,acce
 
 /** Makes the tabs of stageHTML work: clicks, arrow keys, ?del= and the tab from last time.
  *  `del` may name a tab or a piece inside one. Returns {tab,select(id),destroy()}. onChange(id) runs at once and on every change. */
-export function bindTabs(root,{del="",onChange=()=>{}}={}){
+export function bindTabs(root,{del="",remember=true,onChange=()=>{}}={}){
   const stage=root.querySelector("[data-dy-stage]"),page=stage?.dataset.dyStage,buttons=[...root.querySelectorAll("[data-dy-tab]")];
   const ids=buttons.map(button=>button.dataset.dyTab),key=`folknet:dykking:tab:${page}`;
-  const stored=()=>{try{return localStorage.getItem(key)}catch{return ""}};
+  const stored=()=>{if(!remember)return "";try{return localStorage.getItem(key)}catch{return ""}};
   const piece=/^[a-z][a-z0-9-]*$/.test(del)&&!ids.includes(del)?root.querySelector(`#dy-${page}-${del}, #dy-t-${del}, [data-ov="${del}"]`):null;
   const wanted=ids.includes(del)?del:piece?.closest("[data-dy-of]")?.dataset.dyOf||stored();
   let current="";

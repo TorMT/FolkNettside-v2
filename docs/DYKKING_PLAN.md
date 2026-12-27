@@ -156,4 +156,10 @@ Forsiden og «Utstyret» bruker samme motor som prosjektsidene (`src/projects/sc
 - Vedlikehold bruker samme motor og mal som Oppsett. Service, glidelås og innsiden av regulatoren er forklart for å forstås, uten innstillinger. Kontrollintervall for flasker står ikke som fakta, fordi forskriften ikke er lest.
 - Førstehjelp: ikke endre ord eller tall i `forstehjelp-data.js` uten en kilde i `SOURCES`. «Ring 113» og de tre valgene skal være synlige uten rulling på telefon, og teksten virker uten 3D.
 - Rebreather forklarer forskjellen på åpent, halvlukket og lukket. Ingen settpunkter eller kalktider.
-- Neste: samme utseende som prosjektsidene på alle dykkesidene.
+
+## Utseende
+
+- Alle dykkesidene bruker `stageHTML` og `bindTabs` i `dive-part.js`: svart bunn, tittel og faner til venstre, scenen til høyre, raden med sidene og «Videre». Aksentfarge, gruppe og korttekst per side står i `dykking-sections.js`. Rødt brukes bare på Førstehjelp.
+- Fanen huskes, unntatt på Førstehjelp, som alltid åpner på HLR.
+- Oppsett og Vedlikehold har felles mal i `oppsett-mal.js`. «Årlig service» viser hva som byttes, kontrolleres og beholdes (`dykking-service-*.glb`).
+- Under første skjerm følger sidene lys modus. Bruk variablene, ikke faste farger.

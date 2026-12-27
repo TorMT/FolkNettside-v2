@@ -246,7 +246,8 @@ export function mount(root,{del=""}={}){
   calc.addEventListener("input",count_);calc.addEventListener("submit",event=>event.preventDefault());
   const resize=()=>engine?.resize();
   addEventListener("resize",resize);
-  tabs=bindTabs(root,{del,onChange:id=>{
+  // First aid always opens on the same tab: nobody should land on the alarm card in an emergency.
+  tabs=bindTabs(root,{del,remember:false,onChange:id=>{
     for(const button of all("[data-choice]"))button.setAttribute("aria-pressed",String(button.dataset.choice===id));
     if(id!=="hlr")stopBeat();
     place(slotOf(id));

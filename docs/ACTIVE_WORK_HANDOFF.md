@@ -541,3 +541,7 @@ Branch `feat/dykking-p2p3`: levels P1, P2 and P3 on `#/dykking/ovelser` (nine se
 ## Dykking: Oppsett og utstyrsguide — 2026-12-27
 
 Branch `feat/dykking-oppsett`: `#/dykking/oppsett` puts together a single cylinder on a backplate, a twinset and sidemount step by step in 3D (own models), with hose routing, where things sit, a dry suit fit check and how it works. `#/dykking/utstyr` has 36 pieces of equipment, what and why on the left and a diver using it on the right. The same pull request has `#/dykking/vedlikehold` (care, seals, zipper, dry gloves, what a service is), `#/dykking/forstehjelp` (113 and three choices first, CPR, oxygen kit, decompression illness; every number has a source) and `#/dykking/rebreather`. Next: one shared look for all the diving pages, like the project pages. An instructor should read the hose routing, placement and sidemount text.
+
+## Dykking in the look of the project pages — 2026-12-27
+
+Branch `feat/dykking-design`: every diving page but the map uses one first screen (`stageHTML`, `bindTabs` in `src/dykking/dive-part.js`) like the project pages: black ground, tabs, a large scene, one accent colour per page. The long pages are split into tabs; old `?del=` links still work. The blue ground, the line of depths and the scrolling dive on the front page are gone; the pressure and air gauge is kept. "Årlig service" shows what is replaced, checked and kept in a regulator. Not tried on a real phone or GPU.
