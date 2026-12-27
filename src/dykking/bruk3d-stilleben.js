@@ -85,9 +85,9 @@ const flasks=still({seconds:15,still:10,view:t=>({az:sway(t,15,16),el:12,d:2.75,
 });
 
 // ---- Valves: DIN, yoke, and two outlets ----
-const valves=still({seconds:16,still:4.5,view:t=>({az:sway(t,16,22),el:14,d:1.45,y:.02}),
+const valves=still({seconds:16,still:.4,models:["enkel"],view:t=>({az:sway(t,16,14),el:20,d:1.5,y:.02}),
   say:t=>t<8?(t<4?"DIN skrus inn, INT klemmes på med en bøyle":"Ved DIN ligger o-ringen beskyttet inne i kranen"):"To uttak: du kan stenge det førstetrinnet som svikter",
-  build(b){
+  build(b,kit){
     const {T}=b,brass=b.mat("#d7e2e8",{rough:.3,metal:.85,light:.2}),dark=b.mat("#14181c"),steel=b.mat("#c9d3d8",{rough:.35,metal:.5}),orange=b.mat(AMBER,{rough:.4});
     const tube=(r,len,m,at,parent,axis="y")=>{const g=new T.CylinderGeometry(r,r,len,28);if(axis==="x")g.rotateZ(Math.PI/2);if(axis==="z")g.rotateX(Math.PI/2);return b.mesh(g,m,at,parent)};
     const ring=(r,thick,m,at,parent)=>b.mesh(new T.TorusGeometry(r,thick,10,36).rotateY(Math.PI/2),m,at,parent);
@@ -95,29 +95,33 @@ const valves=still({seconds:16,still:4.5,view:t=>({az:sway(t,16,22),el:14,d:1.45
       b.mesh(new T.CylinderGeometry(.075,.11,.09,32),steel,[0,-.2,0],g);
       tube(.028,.09,brass,[0,-.11,0],g);tube(.043,.14,brass,[0,0,0],g);
     };
-    const knob=(g,side,y=0)=>{tube(.014,.05,brass,[side*.065,y,0],g,"x");tube(.042,.035,dark,[side*.1,y,0],g,"x")};
-    const stage=(g,side)=>{
-      const s=b.sub([0,0,0],g);
-      tube(.042,.09,steel,[side*.045,0,0],s,"x");tube(.05,.018,dark,[side*.09,0,0],s,"x");
-      tube(.015,.1,dark,[side*.05,-.07,0],s);
-      return s;
+    // DIN and INT are the valve and first stage of the single cylinder model, twice as big.
+    const part=(name,g,at=[0,0,0])=>{
+      const m=kit.models.enkel.getObjectByName(name).clone();
+      m.geometry=m.geometry.clone();m.material=kit.patch(m.material.clone(),.35,false)||m.material;
+      m.position.set(...at);g.add(m);return m;
+    };
+    const AXIS=[0,.095,-.122],FACE=.047;
+    // A valve with its outlet toward the middle of the picture; `local` has the model's coordinates around the valve.
+    const valveAt=(y)=>{
+      const turn=b.sub([-.1,y,0],first);turn.rotation.y=1.2;turn.scale.setScalar(2.3);
+      const local=b.sub(AXIS.map(v=>-v),turn);
+      part("Kran",local);part("Kranratt",local);
+      return b.sub(AXIS,local);
     };
     const first=b.sub(),second=b.sub();
-    // DIN: the regulator screws into a threaded socket.
-    const din=b.sub([-.25,0,0],first);stem(din);knob(din,1);
-    tube(.034,.04,brass,[-.055,0,0],din,"x");
-    for(const x of [-.062,-.072])ring(.035,.0035,dark,[x,0,0],din);
-    const dinStage=stage(din,-1);tube(.022,.045,brass,[.012,0,0],dinStage,"x");
-    ring(.016,.004,orange,[.036,0,0],dinStage);for(const x of [.002,.012,.022])ring(.023,.0022,dark,[x,0,0],dinStage);
-    b.label("DIN",.06,[-.3,-.3,0],first);
+    // DIN: the first stage screws into a threaded socket.
+    const din=valveAt(.17),dinStage=b.sub([0,0,0],din),screwed=b.sub([0,0,FACE],dinStage),back=[0,-.095,.075];
+    part("Førstetrinn",dinStage,back);part("DIN-skrue",screwed,[0,-.095,.075-FACE+0]);part("O-ring",screwed,[0,-.095,.075-FACE]);
+    b.label("DIN",.06,[-.4,.17,0],first);
     // INT: a flat seat with the o-ring in the valve, and a yoke that goes round the valve.
-    const yoke=b.sub([.25,0,0],first);stem(yoke);knob(yoke,-1);
-    tube(.032,.02,brass,[.045,0,0],yoke,"x");ring(.017,.0045,orange,[.057,0,0],yoke);
-    const yokeStage=stage(yoke,1);
-    for(const y of [-.058,.058])b.box(.2,.018,.03,steel,[-.015,y,0],yokeStage,.006);
-    b.box(.02,.135,.03,steel,[-.115,0,0],yokeStage,.006);
-    const screw=b.sub([-.115,0,0],yokeStage);tube(.009,.05,brass,[-.02,0,0],screw,"x");tube(.028,.022,dark,[-.05,0,0],screw,"x");
-    b.label("INT",.06,[.3,-.3,0],first);
+    const int=valveAt(-.17),yokeStage=b.sub([0,0,0],int);
+    b.mesh(new T.TorusGeometry(.0105,.0028,10,32),orange,[0,0,FACE+.001],int);
+    part("Førstetrinn",yokeStage,back);
+    for(const x of [-.034,.034])b.box(.011,.02,.12,steel,[x,0,.012],yokeStage,.004);
+    b.box(.079,.02,.014,steel,[0,0,-.05],yokeStage,.005);b.box(.079,.02,.012,steel,[0,0,FACE+.026],yokeStage,.004);
+    const screw=b.sub([0,0,-.05],yokeStage);tube(.006,.04,brass,[0,0,0],screw,"z");tube(.02,.016,dark,[0,0,-.028],screw,"z");
+    b.label("INT",.06,[-.4,-.17,0],first);
     // Two outlets: side by side on an H valve, in a V on a Y valve.
     const outlet=(g,x,y,angle)=>{
       const o=b.sub([x,y,0],g);o.rotation.z=angle;
@@ -137,8 +141,8 @@ const valves=still({seconds:16,still:4.5,view:t=>({az:sway(t,16,22),el:14,d:1.45
     return t=>{
       first.visible=t<8;second.visible=t>=8;
       const near=ramp(t,.6,2.6)*(1-ramp(t,6.4,7.8));
-      dinStage.position.x=-.22+near*.155;dinStage.rotation.x=ramp(t,2.2,3.6)*Math.PI*4;
-      yokeStage.position.x=.29-near*.19;screw.position.x=-.115+ramp(t,2.8,4)*.012;screw.rotation.x=ramp(t,2.8,4)*Math.PI*3;
+      dinStage.position.z=(1-near)*.075;screwed.rotation.z=ramp(t,1.6,3.2)*Math.PI*4;
+      yokeStage.position.z=(1-near)*.085;screw.position.z=-.05+ramp(t,2.8,4)*.012;screw.rotation.z=ramp(t,2.8,4)*Math.PI*3;
     };
   },
 });

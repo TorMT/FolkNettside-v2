@@ -768,17 +768,29 @@ const draktVentil=fit({pose:{az:148},az:122,el:12,d:3,y:.14,hide:MASKS,
   }});
 
 // ---- The existing drills, run short ----
+const ramp=(t,a,b)=>{const k=Math.min(1,Math.max(0,(t-a)/(b-a)));return k*k*(3-2*k)};
 const SMB_SAY=["Stans, bli nøytral og se at det er fritt over deg","Rull ut bøya og hold nederst, ved åpningen","Litt luft fra reserven under åpningen er nok","Sett reserven på plass og slipp bøya","Lufta utvider seg på vei opp. Du blir nede","Bøya står i overflata, og båten ser hvor du er"];
 const drill=(id,more)=>({drill:id,crew:[0],...more});
 
 /** By the id of the equipment; drakt-* are the fit checks of the drysuit. */
 export const SCENES={
-  smb:drill("smb",{still:11.5,line:{pace:.75,hold:.7},say:(t,s,step)=>SMB_SAY[step]}),
+  smb:drill("smb",{still:11.5,line:{pace:.75,hold:.7},say:(t,s,step)=>SMB_SAY[step],
+    // Closer than the drill, so diver and buoy fill the picture; it follows the buoy up through the surface and comes down again.
+    shot({pose,state,t,V,seconds}){
+      const d=pose.divers[0],e=pose.extra,climb=ramp(state.lift,.2,1.8),top=e.surfaced,home=ramp(t,seconds-1.8,seconds-.2);
+      const near=d.from("Bryst",0,-.1,.6).add(V(0,.36,.05));
+      const at=near.clone().lerp(e.buoy,climb*(1-home));
+      at.lerp(near,home);
+      const up=top*(1-home);
+      // The depth marks of the drill would read wrong this close.
+      state.marks=0;
+      return {at,az:-72-up*8,el:6+up*(state.tilt>-20?10:-20),d:2.7+climb*(1-home)*.05+up*-.1};
+    }}),
   spole:drill("smb",{still:5,line:{pace:.9,hold:.8,from:3,only:2},
     shot:({pose,V})=>({at:pose.extra.spool.clone().add(V(0,.03,0)),az:-58,el:14,d:.95}),
     say:(t,s,step)=>step===3?"Hold i spolen, aldri i snora":"Spolen snurrer og gir ut line mens bøya stiger"}),
   maske:drill("maske",{still:6,line:{pace:.8,hold:.5},glass:.04,say:(t,s)=>s.water<.02&&s.blow<.1?"Masken gir luft foran øynene, så du ser skarpt":"Kommer det vann inn, blåser du ut gjennom nesa"}),
-  kompass:drill("kompass",{still:2,line:{pace:.6,hold:.4},
+  kompass:drill("kompass",{still:3.5,line:{pace:.6,hold:.4},
     // Close to the diver: how the compass is held matters here, not the whole course.
     shot:({pose,V})=>({at:pose.divers[0].from("Bryst",0,-.1,.55),az:-62,el:24,d:2.9}),say:()=>"Hold kompasset vannrett rett frem, og la kroppen peke samme vei"}),
   finner:drill("frosk",{still:3,line:{pace:.8,hold:.3},say:()=>"Froskespark: finnene skyver bakover uten å virvle opp bunnen"}),
