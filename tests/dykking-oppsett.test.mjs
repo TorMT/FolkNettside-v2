@@ -57,3 +57,16 @@ test("the guides are written out, and the dry suit check never gives a verdict o
   for(const id of BRUK_IDS){assert.ok(hasScene(id),id);assert.ok(guideOf("drakt").steps.some(step=>step.bruk===id),id)}
   assert.match(guideHTML(guideOf("drakt")),/data-done hidden>Prøv drakten i grunt vann/);
 });
+
+test("wheels turn the right way: anticlockwise opens, seen from the hand on the wheel",()=>{
+  // A turn about an axis is anticlockwise seen from the end the axis points to. The right wheel faces -X.
+  const facing={"Kranratt":-1,"Kran H":-1,"Kran V":1,"Isolasjonskran":1};
+  const check=(id,titles,sign)=>{const steps=guideOf(id).steps.filter(item=>titles.test(item.title||item.name||item.navn||""));assert.ok(steps.length,`${id} ${titles}`);for(const step of steps)
+    for(const arrow of [step.arrow].flat().filter(item=>item?.around in facing))assert.equal(Math.sign(arrow.dir),sign*facing[arrow.around],`${id} / ${step.id} / ${arrow.around}`)};
+  check("enkel",/^(Blås ut kranen|Åpne luften)/,1);check("dobbel",/^Åpne alle tre/,1);check("dobbel",/stenger$/,-1);
+  // The part itself turns the way its arrow points.
+  let seen=0;
+  for(const id of ["enkel","dobbel","sidemount"])for(const step of guideOf(id).steps)for(const spin of step.spin||[])
+    for(const arrow of [step.arrow].flat().filter(item=>item?.around===spin.part)){seen++;assert.equal(Math.sign(spin.turns),Math.sign(arrow.dir),`${id} / ${step.id}`)}
+  assert.ok(seen>=3);
+});

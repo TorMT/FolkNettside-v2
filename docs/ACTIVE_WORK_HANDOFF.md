@@ -533,3 +533,7 @@ Branch `feat/dykking-p2p3`: levels P1, P2 and P3 on `#/dykking/ovelser` (nine se
 - Shown numbers in the hydro panel are Norwegian; KB and KM are measured from the bottom of the hull (`hydro.keelZ`).
 - In progress: collision-free disassembly (`src/model/explode-plan.js`) on `feat/bevegelse`, with new animations and page transitions.
 - Waiting for the owner's computer: quiz pictures to be replaced by `svg`/`code` in the quiz files on NTNU, and `v2-api/course-file.php`.
+
+## Dykking: Oppsett og utstyrsguide — 2026-12-27
+
+Branch `feat/dykking-oppsett`: `#/dykking/oppsett` puts together a single cylinder on a backplate, a twinset and sidemount step by step in 3D (own models), with hose routing, where things sit, a dry suit fit check and how it works. `#/dykking/utstyr` has 36 pieces of equipment, what and why on the left and a diver using it on the right. Next in other branches: Vedlikehold and Førstehjelp, then Rebreather and one shared look for all the diving pages. An instructor should read the hose routing, placement and sidemount text.

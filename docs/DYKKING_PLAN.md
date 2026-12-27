@@ -144,3 +144,10 @@ Forsiden og «Utstyret» bruker samme motor som prosjektsidene (`src/projects/sc
 - `eksamen-p3.json` har 60 egne spørsmål. Regneoppgavene er regnet i kode, og en løser uten fasit var enig i 59; den siste er kontrollert for hånd.
 - Mens en 3D-scene spiller, regnes én slange ut per bilde og de andre følger festene sine (`followed` i `driller3d.js`).
 - Neste: Oppsett (enkelflaske på bakplate, dobbeltsett, sidemount, tørrdrakt, slangeføring), Vedlikehold og en utstyrsguide.
+
+## Oppsett og utstyrsguide
+
+- `montering.js` er motoren: modellen står ferdig montert, og hvert steg sier hvilke deler som glir inn, slanger som vokser fram og skruer som dreier. Stegene er data i `oppsett-*.js`. Modellene lages av `scripts/dive-models/dykking-{enkel,dobbel,sidemount}.mjs` med felles deler i `deler.mjs`.
+- Høyre og venstre er alltid dykkerens. Testen kontrollerer hvilken vei kranene dreier.
+- `bruk3d.js` viser dykkeren som bruker én ting (`createBruk`). `utstyrsguide-data.js` har teksten. Mye av rådene er vanlig praksis uten egen kilde, og en instruktør bør lese dem.
+- Neste: Vedlikehold, Førstehjelp, Rebreather, og så et samlet utseende på alle sidene.
