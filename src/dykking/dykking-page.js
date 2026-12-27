@@ -2,36 +2,40 @@
 // follows the reader down.
 import {createDiverScene} from "./hub-scene.js";
 import {railHTML} from "./dive-part.js";
+import {progressOf,resume,noteVisit} from "./portal-progress.js";
 import {DIVE_SECTIONS,depthAtScroll,waterAt} from "./dykking-sections.js";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const num=(value,digits)=>value.toLocaleString("nb-NO",{minimumFractionDigits:digits,maximumFractionDigits:digits});
 
 
-function sectionHTML(item){
+function sectionHTML(item,progress){
   return `<section class="dy-part" id="dy-${esc(item.id)}" data-dy-depth="${item.depth}" aria-labelledby="dy-${esc(item.id)}-title">
     <p class="dy-mark"><span>${item.depth} m</span></p>
     <div class="dy-text">
       <h2 id="dy-${esc(item.id)}-title">${esc(item.title)}</h2>
       <p>${esc(item.lead)}</p>
       ${item.route?`<button class="dy-open" type="button" data-go="${esc(item.route)}">${esc(item.action||"Åpne")}</button>`:'<p class="dy-soon">Under arbeid</p>'}
+      ${progress[item.id]?.text?`<p class="dy-progress">${esc(progress[item.id].text)}</p>`:""}
     </div>
     <ul>${item.points.map(point=>`<li>${esc(point)}</li>`).join("")}</ul>
   </section>`;
 }
 
 export function dykkingPageHTML(){
+  const progress=progressOf(),on=resume();
   return `<main class="dy dy-hub" id="main" tabindex="-1" lang="nb">
     ${railHTML()}
     <header class="dy-top"><h1>Dykking</h1>
-      <p>Kart, utstyr, teknikk og øving til eksamen på ett sted. Bla nedover, så følger dykkeren og måleren dybden.</p></header>
+      <p>Kart, utstyr, teknikk og øving til eksamen på ett sted. Bla nedover, så følger dykkeren og måleren dybden.</p>
+      ${on?`<a class="dy-resume" href="${esc(on.href)}">Fortsett der du slapp <span>${esc(on.text)}</span></a>`:""}</header>
     <div class="dy-scene" data-dy-scene aria-hidden="true"><img src="./assets/scenes/dykking-dykker.webp" alt="" decoding="async"><canvas data-dy-diver></canvas><canvas data-dy-breath></canvas></div>
     <div class="dy-water">
       <div class="dy-gauge" aria-hidden="true">
         <svg viewBox="0 0 120 120"><circle class="dy-full" cx="60" cy="60" r="52"/><circle class="dy-air" cx="60" cy="60" r="52" data-dy-air/></svg>
         <p><strong data-dy-now>0 m</strong><span data-dy-bar>1,0 bar</span><span data-dy-litre>1 liter luft blir 1,00 liter</span></p>
       </div>
-      <div class="dy-parts">${DIVE_SECTIONS.map(sectionHTML).join("")}</div>
+      <div class="dy-parts">${DIVE_SECTIONS.map(item=>sectionHTML(item,progress)).join("")}</div>
       <p class="dy-plan">Siden er laget for repetisjon og erstatter ikke kurs eller instruktør. Følg det du har lært, og dykk innenfor sertifikatet ditt.</p>
     </div>
   </main>`;
@@ -69,5 +73,5 @@ export async function loadDivePart(part){
     const link=Object.assign(document.createElement("link"),{rel:"stylesheet",href});
     await new Promise(done=>{link.onload=link.onerror=done;document.head.append(link)});
   }
-  return {pageHTML:page.pageHTML,mount(root){const done=page.mount(root);centreRail(root);return done}};
+  return {pageHTML:page.pageHTML,mount(root){const done=page.mount(root);noteVisit(part);centreRail(root);return done}};
 }

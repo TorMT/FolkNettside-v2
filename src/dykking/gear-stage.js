@@ -35,7 +35,7 @@ export function gearStageHTML(id){
 }
 
 /** onJump gets the id of a drawing further down the page. Returns a function that stops everything. */
-export function mountGearStage(root,{onJump=()=>{}}={}){
+export function mountGearStage(root,{onJump=()=>{},onUse=()=>{}}={}){
   const section=root.querySelector("[data-dg]"),reduced=reducedMotion();
   let scene=gearScene(),engine=null,run=0,picked=-1,stopBubbles=null,from="";
   const one=name=>section.querySelector(`[data-dg-${name}]`);
@@ -47,6 +47,7 @@ export function mountGearStage(root,{onJump=()=>{}}={}){
   function pick(index){
     picked=index===picked?-1:index;
     const part=scene.parts[picked];
+    if(part)onUse(scene);
     section.querySelectorAll("[data-dg-part]").forEach((button,i)=>{
       button.setAttribute("aria-expanded",String(i===picked));section.querySelector(`#dg-part-${i}`).hidden=i!==picked;
     });
@@ -99,7 +100,7 @@ export function mountGearStage(root,{onJump=()=>{}}={}){
     section.querySelector(".ps-others ul").scrollLeft=scrolled;
     if(focus)section.querySelector(`[data-dg-gear="${scene.id}"]`).focus({preventScroll:true});
     if(top){section.querySelector("#dg-title").focus({preventScroll:true});section.scrollIntoView({block:"start",behavior:reduced?"auto":"smooth"})}
-    load();
+    onUse(scene);load();
   }
   const click=event=>{
     const button=event.target.closest?.("button");

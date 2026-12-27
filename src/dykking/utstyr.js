@@ -1,6 +1,7 @@
 // The equipment page: what each part does, shown in drawings the reader can work.
 import {PART_NOTE,railHTML,figureHTML,mountFigure,animate,reducedMotion,num,esc} from "./dive-part.js";
 import {gearStageHTML,mountGearStage} from "./gear-stage.js";
+import {noteGear} from "./portal-progress.js";
 import {pressureAt,volumeAt} from "./dive-physics.js";
 import {airPlace,valveWorks,twinset,VALVES} from "./utstyr-logic.js";
 import {VEST_PARTS,vestPoint,VALVE_TEXT,AIR_TEXT} from "./utstyr-data.js";
@@ -75,7 +76,7 @@ export function mount(root){
 
   vest();valves();regulator();suit();twin();
   mountGear({one,listen,press,choose,loop,calm});
-  cleanups.push(mountGearStage(root,{onJump:id=>{
+  cleanups.push(mountGearStage(root,{onUse:scene=>noteGear(scene.id),onJump:id=>{
     const target=one(`#dy-utstyr-${id}`);
     target.scrollIntoView({behavior:calm?"auto":"smooth",block:"start"});target.querySelector("h2,h3").focus({preventScroll:true});
   }}));

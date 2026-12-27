@@ -1,5 +1,6 @@
 // Shared by the pages under #/dykking: the frame, drawings with points to press, and animation.
 import {DIVE_SECTIONS} from "./dykking-sections.js";
+import {progressOf} from "./portal-progress.js";
 export const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 export const num=(value,digits=0)=>Number(value).toLocaleString("nb-NO",{minimumFractionDigits:digits,maximumFractionDigits:digits});
 
@@ -7,9 +8,10 @@ export const PART_NOTE="Siden er laget for repetisjon og erstatter ikke kurs ell
 /** The line of depths at the top of every page: where the reader is among the parts. `current` is a part's id or page name. */
 export function railHTML(current){
   const at=current?DIVE_SECTIONS.findIndex(item=>item.id===current||item.part===current):-1;
+  const progress=progressOf();
   return `<nav class="dy-rail" aria-label="Delene i Dykking, etter dybde">
     <a class="dy-rail-home" href="#/dykking">Dykking</a>
-    <ol>${DIVE_SECTIONS.map((item,i)=>`<li class="${i===at?"is-here":i<at?"is-over":""}"><a href="#${item.route}"${i===at?' aria-current="page"':""}><b>${item.depth} m</b><span>${esc(item.short)}</span></a></li>`).join("")}</ol>
+    <ol>${DIVE_SECTIONS.map((item,i)=>`<li class="${i===at?"is-here":i<at?"is-over":""}${progress[item.id]?.done?" is-done":""}"><a href="#${item.route}"${i===at?' aria-current="page"':""}><b>${item.depth} m</b><span>${esc(item.short)}</span>${progress[item.id]?.done?`<i class="dy-rail-note">, ${esc(progress[item.id].text)}</i>`:""}</a></li>`).join("")}</ol>
   </nav>`;
 }
 

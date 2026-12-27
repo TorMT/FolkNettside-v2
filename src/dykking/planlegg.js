@@ -1,6 +1,7 @@
 // Planning the dive: one plan from the cylinder to the surface, own use, terms and lists.
 import {partHTML,esc,num} from "./dive-part.js";
 import {pressureAt} from "./dive-physics.js";
+import {notePlan} from "./portal-progress.js";
 import {slider,setSlider,cylinderSVG,drawLayers} from "./planlegg-felles.js";
 import {plan,sample,ownRate,START_PLAN,STOP_DEPTH,STOP_MINUTES} from "./planlegg-model.js";
 
@@ -195,7 +196,7 @@ export function mount(root){
     if(!name)return;
     if(name==="time")drawTime();
     else if(name.startsWith("own"))drawOwn();
-    else{if(name==="ascentDepth")follows=false;draw()}
+    else{if(name==="ascentDepth")follows=false;draw();if(result.legs)notePlan()}
   };
   const click=event=>{
     const button=event.target.closest?.("button");
@@ -205,6 +206,7 @@ export function mount(root){
       const key=cylinder?"cylinder":"share";state[key]=Number(cylinder||share);
       for(const other of root.querySelectorAll(`[data-${key}]`))other.setAttribute("aria-pressed",String(other===button));
       draw();if(cylinder)drawOwn();
+      if(result.legs)notePlan();
     }else if("use" in button.dataset&&used!==null){
       const value=Math.max(10,Math.min(40,Math.round(used)));
       setSlider(root,"rate",value);draw();
