@@ -1,0 +1,63 @@
+/* Bølger og svingninger. Loaded with the tool; the header, buttons and tabs are the common ones. */
+.tool-page.waves-page{max-width:1320px;margin:0 auto;padding:clamp(22px,3vw,40px) 24px 60px;background:none;font-size:16px}
+.waves-page:focus{outline:none}
+.wv-panel{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px 56px;align-items:start}
+.wv-panel[hidden],.wv-result[hidden],.wv-chart[hidden],.wv-form [hidden]{display:none}
+.wv-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end}
+.wv-field{display:block;min-width:0;margin:0}
+.wv-field>span{display:block;margin:0 0 6px;color:var(--ink-2);font-size:14px;font-weight:500}
+.wv-field b{font-weight:inherit}
+.waves-page .wv-form :is(input,select){width:100%;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
+.waves-page .wv-form select{padding:8px 6px}
+.waves-page .wv-form input[aria-invalid]{border-color:var(--danger)}
+.wv-pair{display:flex;gap:0}
+.waves-page .wv-pair input{border-radius:8px 0 0 8px;flex:1}
+.waves-page .wv-pair select{flex:none;width:auto;max-width:58%;margin-left:-1px;border-radius:0 8px 8px 0}
+.wv-hint{margin:10px 0 14px;font-size:14px;line-height:1.5;color:var(--ink-3)}
+.wv-form h2{margin:26px 0 14px;font-size:20px;font-weight:500}
+.wv-water,.wv-formulas{border-top:1px solid var(--line)}
+.waves-page :is(.wv-water,.wv-formulas)>summary{min-height:44px;display:list-item;padding:11px 0;cursor:pointer;color:var(--ink-2);font-size:15px}
+.wv-water .wv-fields{padding-bottom:14px}
+.wv-examples{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.wv-examples>span{display:block;margin-bottom:10px;font-size:14px;color:var(--ink-2)}
+.wv-examples>div,.wv-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.wv-output{min-width:0}
+.wv-error{margin:0;padding:14px 0;border-block:1px solid var(--danger);color:var(--danger);font-size:17px}
+.wv-error[hidden]{display:none}
+.wv-warnings p{margin:0 0 18px;padding:2px 0 2px 14px;border-left:3px solid var(--warn);line-height:1.5}
+.wv-warnings p.danger{border-color:var(--danger);color:var(--danger)}
+.wv-group{margin:0 0 30px}
+.wv-group h2,.wv-chart h2{margin:0 0 12px;font-size:20px;font-weight:500}
+.wv-group .wv-hint{margin:-6px 0 12px}
+.wv-group dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0 28px;margin:0}
+.wv-group.wv-big dl{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.wv-group dl>div{min-width:0;padding:12px 0 14px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.wv-group dt{font-size:14px;color:var(--ink-2)}
+.wv-group dd{margin:4px 0 0}
+.wv-group dd strong{font-size:24px;font-weight:400;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.wv-big dd strong{font-size:clamp(32px,3.2vw,44px);letter-spacing:-.04em}
+.wv-group dd strong.wv-word{font-size:22px;letter-spacing:-.01em}
+.wv-group dd span{font-size:15px;color:var(--ink-3)}
+.wv-group dd small{display:block;margin-top:2px;font-size:14px;color:var(--ink-3)}
+.wv-scene,.wv-chart{margin:0 0 30px}
+.wv-scene canvas{display:block;width:100%;height:380px;border-block:1px solid var(--line)}
+.wv-chart canvas{display:block;width:100%;height:320px}
+.wv-scene figcaption{display:flex;gap:14px;align-items:flex-start;margin-top:10px;font-size:14px;line-height:1.5;color:var(--ink-3)}
+.wv-scene figcaption .btn{flex:none;min-width:104px}
+.wv-chart figcaption{margin-top:6px;font-size:14px;color:var(--ink-3)}
+.wv-formulas{margin-bottom:22px}
+.wv-formulas>div>div{padding:10px 0;border-top:1px solid var(--line)}
+.wv-formulas p{margin:0;font-size:14px;color:var(--ink-2)}
+.wv-formulas [data-tex]{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.wv-formulas .katex-display{margin:.5em 0;text-align:left}
+.wv-formulas .katex-display>.katex{text-align:left}
+.wv-actions [role=status]{font-size:14px;color:var(--ink-2)}
+@media(max-width:900px){.wv-panel{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+  .tool-page.waves-page{padding-inline:18px}
+  .wv-group dl,.wv-group.wv-big dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+  .wv-scene canvas{height:300px}
+  .wv-scene figcaption{flex-direction:column;gap:8px}
+  .wv-chart canvas{height:270px}
+  .wv-formulas [data-tex]{font-size:14px}
+}

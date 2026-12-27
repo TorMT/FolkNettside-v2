@@ -1,4 +1,5 @@
 [
+  {"date": "2026-12-27", "title": "Verktøy", "text": "Nytt verktøy for bølger og svingninger", "route": "/tools/waves"},
   {"date": "2026-12-27", "title": "Finn tilbake", "text": "Fortsett der du slapp, fest sider du bruker ofte, forslag til veien videre og et søk som tåler skrivefeil", "route": "/courses"},
   {"date": "2026-12-27", "title": "Studier", "text": "Python-øvingene finner datafilene sine, og egne filer kan legges til i notatbøker", "route": "/courses"},
   {"date": "2026-12-26", "title": "Hele siden", "text": "Alle funksjoner er gått gjennom: bryggesiden er rask igjen, Python tegner figurer og matprisene er riktige", "route": "/diverse/brewing"},

@@ -13,6 +13,7 @@ const ROUTES={
   "/tools/model-inspector":["model-inspector"],
   "/tools/chemistry-editor":["chem"],
   "/tools/coolprop":["coolprop"],
+  "/tools/waves":["waves"],
   "/tools/periodic":["periodic"],
   "/tools/crystal":["crystal","crystal-editor"],
   "/settings/theme-studio/manual":["theme-studio"],
