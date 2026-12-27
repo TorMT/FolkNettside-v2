@@ -4,13 +4,14 @@ import {esc,reducedMotion} from "./dive-part.js";
 import {underWater,moveWaterLight} from "./water-light.js";
 import {startBubbles} from "./bubbles.js";
 import {GEAR_SCENES,gearScene} from "./gear-scenes.js";
+import {drillHTML} from "./portal-links.js";
 
 const ACCENT="#ffb35c",GROUND="#06202c";
 const modelOf=scene=>`./assets/models/${scene.model}.glb`;
 const posterOf=scene=>`./assets/scenes/${scene.model}.webp`;
 
-const closer=item=>item.go?` <button type="button" class="dg-closer" data-dg-gear="${esc(item.go)}">Se nærmere i 3D</button>`:
-  item.jump?` <button type="button" class="dg-closer" data-dy-jump="${esc(item.jump)}">${esc(item.jumpText)}</button>`:"";
+const closer=item=>(item.drill?` ${drillHTML(item.drill,"dg-closer")}`:"")+(item.go?` <button type="button" class="dg-closer" data-dg-gear="${esc(item.go)}">Se nærmere i 3D</button>`:
+  item.jump?` <button type="button" class="dg-closer" data-dy-jump="${esc(item.jump)}">${esc(item.jumpText)}</button>`:"");
 function innerHTML(scene){
   return `<div class="ps-stage" data-dg-stage>
       <span class="ps-glow" aria-hidden="true"></span>

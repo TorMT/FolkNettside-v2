@@ -105,3 +105,7 @@
 .dy-next{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 40px;margin:56px 0 24px;padding:28px 0 4px;border-top:2px solid rgb(255 255 255/.28)}
 .dy-next p{flex:1 1 20em;margin:0;font-size:19px}
 .dy-next a{display:inline-flex;align-items:center;min-height:48px;padding:8px 26px;border-radius:26px;background:#ffb35c;color:#23150a;font-weight:700;text-decoration:none}
+.dy-page [aria-labelledby^="dy-"],.dy-page [id^="dy-"]{scroll-margin-top:70px}
+.dy-crosslinks{display:flex;flex-wrap:wrap;gap:2px 24px;margin:0 0 14px;padding:0;list-style:none}
+.dy-link{display:inline-flex;align-items:center;min-height:44px;color:#ffb35c;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.dy-page .dy-ov{scroll-margin-top:70px}@media print{.dy-ov-sheet .dy-crosslinks{display:none}}

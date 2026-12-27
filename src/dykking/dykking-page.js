@@ -66,6 +66,9 @@ export function centreRail(root){
   if(here)list.scrollLeft+=here.getBoundingClientRect().left-list.getBoundingClientRect().left-(list.clientWidth-here.offsetWidth)/2;
 }
 
+/** The piece named in a link, #/dykking/utstyr?del=vest, or "". */
+export const pieceOf=hash=>new URLSearchParams(String(hash).split("?")[1]||"").get("del")?.match(/^[a-z-]+$/)?.[0]||"";
+
 /** Loads one page under /dykking with its style. */
 export async function loadDivePart(part){
   const page=await import(`./${part}.js`),href=`./assets/dykking-${part}.css`;
@@ -73,5 +76,15 @@ export async function loadDivePart(part){
     const link=Object.assign(document.createElement("link"),{rel:"stylesheet",href});
     await new Promise(done=>{link.onload=link.onerror=done;document.head.append(link)});
   }
-  return {pageHTML:page.pageHTML,mount(root){const done=page.mount(root);noteVisit(part);centreRail(root);return done}};
+  return {pageHTML:page.pageHTML,mount(root){
+    const del=pieceOf(location.hash);
+    // A new page starts at the top; the old one may have been read to the bottom.
+    scrollTo(0,0);
+    const done=page.mount(root,{del});
+    const piece=del?root.querySelector(`#dy-${part}-${del}, #dy-t-${del}`):null;
+    noteVisit(part,del,(piece&&piece.textContent.trim())||root.querySelector(`[data-ov="${del}"] .dy-ov-title`)?.textContent||"");
+    centreRail(root);
+    piece?.scrollIntoView({block:"start"});
+    return done;
+  }};
 }

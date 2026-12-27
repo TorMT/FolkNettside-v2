@@ -57,6 +57,7 @@ export function pageHTML(){
     <p class="dy-planlegg-problem" data-problem role="status"></p>
     <h3>Slik er det regnet</h3><ol class="dy-planlegg-sums" data-sums></ol>
     <p>Regnestykket sier bare hvor lenge lufta rekker. Nitrogenet setter en egen grense for tiden. Finn den i tabellen eller computeren din, og bruk den korteste. 30 meter er grensen for CMAS P2.</p>
+    <p><a class="dy-link" href="#/diverse/diving">Finn et sted på dykkekartet</a></p>
   </section>
   <section aria-labelledby="dy-planlegg-dive"><h2 id="dy-planlegg-dive">Dykket fra start til slutt</h2>
     <p>Dra i tiden og følg trykket. Dykket er tegnet ut fra tallene over, med ${STOP_MINUTES} minutter sikkerhetsstopp på ${STOP_DEPTH} meter.</p>

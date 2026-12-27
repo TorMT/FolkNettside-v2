@@ -3,6 +3,7 @@
 import {partHTML,esc,animate} from "./dive-part.js";
 import {SESSIONS,SOURCE,SAFETY} from "./ovelser-data.js";
 import {figureFor} from "./ovelser-figures.js";
+import {FIGURES,linkHTML} from "./portal-links.js";
 
 const KEY="folknettside.dykking-ovelser";
 const DATE=/^\d{4}-\d{2}-\d{2}$/;
@@ -57,6 +58,7 @@ function sessionHTML(item,index){
         <h3>Spørsmål etterpå</h3><ol class="dy-ov-questions">${item.questions.map(q=>`<li>${esc(q)}</li>`).join("")}</ol>
         <p class="dy-ov-print-only dy-ov-print-foot">${esc(SAFETY)} Kilde: ${esc(SOURCE.title)}, nivå 1.</p>
       </article>
+      <ul class="dy-crosslinks" aria-label="Se det i en figur">${(FIGURES[item.id]||[]).map(([part,del,name])=>`<li>${linkHTML(part,del,`Se figuren: ${name}`)}</li>`).join("")}</ul>
       <div class="dy-ov-actions">
         <button type="button" class="dy-button is-main dy-ov-done">Øvd på</button>
         <p class="dy-ov-last" role="status"></p>
@@ -79,7 +81,7 @@ export function pageHTML(){
   return partHTML({id:"ovelser",title:"Øvelser",lead:"Åtte treningsøkter, fra pust og oppdrift til gassdeling.",body});
 }
 
-export function mount(root){
+export function mount(root,{del=""}={}){
   const storage=globalThis.localStorage;
   let done=readDone(storage);
   let open=null,anim=null,paused=false;
@@ -168,6 +170,7 @@ export function mount(root){
 
   root.addEventListener("click",onClick);
   paintAll();
+  if(SESSIONS.some(item=>item.id===del)){setOpen(del);card(del)?.scrollIntoView({block:"start"})}
   return()=>{
     alive=false;
     root.removeEventListener("click",onClick);

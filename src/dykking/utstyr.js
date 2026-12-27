@@ -2,7 +2,7 @@
 import {PART_NOTE,railHTML,figureHTML,mountFigure,animate,reducedMotion,num,esc} from "./dive-part.js";
 import {gearStageHTML,mountGearStage} from "./gear-stage.js";
 import {noteGear} from "./portal-progress.js";
-import {nextHTML} from "./portal-links.js";
+import {nextHTML,drillHTML} from "./portal-links.js";
 import {pressureAt,volumeAt} from "./dive-physics.js";
 import {airPlace,valveWorks,twinset,VALVES} from "./utstyr-logic.js";
 import {VEST_PARTS,vestPoint,VALVE_TEXT,AIR_TEXT} from "./utstyr-data.js";
@@ -16,6 +16,8 @@ const row=(label,buttons)=>`<div class="dy-utstyr-row" role="group" aria-label="
 const section=(id,title,lead,body)=>`<section class="dy-utstyr-${id}-part" id="dy-utstyr-${id}" aria-labelledby="dy-utstyr-${id}-title"><h2 id="dy-utstyr-${id}-title" tabindex="-1">${title}</h2><p>${lead}</p>${body}</section>`;
 const split=(drawing,side)=>`<div class="dy-utstyr-split"><div class="dy-utstyr-stage">${drawing}</div><div>${side}</div></div>`;
 const pause='<button type="button" class="dy-button" data-dy-pause aria-pressed="false" hidden>Pause</button>';
+
+const VEST_DRILLS={inflate:"opp-ned",deflate:"opp-ned",shoulder:"opp-ned",bottom:"opp-ned",weight:"trim"};
 
 const BREATH={
   in:["Du suger. Trykket i huset faller, og membranen bøyes inn.","Membranen trykker på hevarmen.","Hevarmen drar pluggen fra setet.","Luften strømmer til munnen."],
@@ -107,7 +109,10 @@ export function mount(root){
       if(calm)level=target;
       player?.redraw();
     };
-    const api=mountFigure(root,"utstyr-vest",points,{start:null,onSelect:point=>{current=point.id;play(point.action)}});
+    const api=mountFigure(root,"utstyr-vest",points,{start:null,onSelect:point=>{
+      current=point.id;play(point.action);
+      figure.querySelector(".dy-explain").insertAdjacentHTML("beforeend",drillHTML(VEST_DRILLS[point.id]));
+    }});
     cleanups.push(api.destroy);
     const setType=value=>{
       type=value;choose("vest",value);figure.classList.toggle("is-jacket",value==="jacket");

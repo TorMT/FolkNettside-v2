@@ -2,6 +2,7 @@
 import {partHTML,esc} from "./dive-part.js";
 import {normalizeQuiz,createQuizAttempt,answerQuestion,answerMatches,quizScore} from "../viewers/quiz-core.js";
 import {recordQuizChoice,clearMistakeBank} from "../viewers/quiz-mistake-bank.js";
+import {explainHTML} from "./portal-links.js";
 import {SETS,CALC,EXAM_SIZE,GOAL,resourceFor,themesOf,practiceRound,examRound,mistakeRound,themeResults,readProgress,noteAnswer,clearProgress} from "./eksamen-runde.js";
 
 const MODES={ove:["Øving","Svar og forklaring med en gang."],prove:["Prøve",`${EXAM_SIZE} spørsmål fra alle tema. Resultatet kommer til slutt.`]};
@@ -11,6 +12,9 @@ export function pageHTML(){
     lead:"Spørsmål til teoriprøven for CMAS P2 og til nitrox og gassblanding. De er laget for øving og er ikke den ekte prøven.",
     body:'<div class="dy-eksamen-app" data-dy-eksamen><p>Henter spørsmålene.</p></div>'});
 }
+
+// A round left for a page that explains an answer is still there on the way back.
+let kept=null;
 
 export function mount(root){
   const app=root.querySelector("[data-dy-eksamen]");
@@ -99,7 +103,7 @@ export function mount(root){
       else if(i===value){button.classList.add("is-wrong");button.querySelector("em").textContent="Ditt svar"}
     });
     app.querySelector(".dy-eksamen-feedback").innerHTML=`<h3>${right?"Riktig":"Ikke riktig"}</h3>
-      ${right?"":`<p>${esc(item.optionExplanations[value])}</p>`}<p>${esc(item.explanation)}</p>
+      ${right?"":`<p>${esc(item.optionExplanations[value])}</p>`}<p>${esc(item.explanation)}</p>${right?"":explainHTML(item.id)}
       <details><summary>Om de andre svarene</summary><ul>${item.choices.map((text,i)=>i===item.answer?"":`<li><strong>${esc(text)}</strong> ${esc(item.optionExplanations[i])}</li>`).join("")}</ul></details>`;
     next.focus({preventScroll:true});
     next.scrollIntoView({block:"nearest"});
@@ -124,7 +128,7 @@ export function mount(root){
       ${missed.length?'<button type="button" class="dy-button" data-act="mistakes">Øv på feilene dine</button>':""}</div>
     </section>
     ${missed.length?`<section class="dy-eksamen-missed"><h2>Dette svarte du feil på</h2>${missed.map(({q,given})=>`<article>
-      <h3>${esc(q.prompt)}</h3><p>Ditt svar: ${esc(q.choices[given]??"ikke besvart")}</p><p><strong>Riktig: ${esc(q.choices[q.answer])}</strong></p><p>${esc(q.explanation)}</p></article>`).join("")}</section>`:""}`);
+      <h3>${esc(q.prompt)}</h3><p>Ditt svar: ${esc(q.choices[given]??"ikke besvart")}</p><p><strong>Riktig: ${esc(q.choices[q.answer])}</strong></p><p>${esc(q.explanation)}</p>${explainHTML(q.id)}</article>`).join("")}</section>`:""}`);
   }
 
   const click=event=>{
@@ -161,8 +165,16 @@ export function mount(root){
     const response=await fetch(`./${resourceFor(set).path}`);
     if(!response.ok)throw new Error(String(response.status));
     banks[set]=await response.json();
-  })).then(()=>{if(alive)start()}).catch(()=>{
+  })).then(()=>{
+    if(!alive)return;
+    const back=kept;kept=null;
+    if(!back)return start();
+    ({round}=back);Object.assign(choice,back.choice);
+    // An answer already given is counted, so go on to the next question.
+    if(round.mode==="ove"&&round.picked!==null){round.picked=null;if(++round.at>=round.quiz.questions.length)return result()}
+    round.picked=null;question();
+  }).catch(()=>{
     if(alive)app.innerHTML="<p>Klarte ikke å hente spørsmålene. Sjekk nettet og last siden på nytt.</p>";
   });
-  return ()=>{alive=false;app.removeEventListener("click",click);document.removeEventListener("keydown",keys)};
+  return ()=>{if(round)kept={round,choice:{...choice}};alive=false;app.removeEventListener("click",click);document.removeEventListener("keydown",keys)};
 }

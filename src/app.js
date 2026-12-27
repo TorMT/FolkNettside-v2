@@ -446,7 +446,8 @@ function bindBlockedEngineeringWorkspace(documentModel,renderId,mode,capability)
 }
 
 
-const route=()=>location.hash.slice(1)||"/portfolio";
+// A page under /dykking may name a piece of itself: #/dykking/utstyr?del=vest.
+const route=()=>(location.hash.slice(1)||"/portfolio").replace(/^(\/dykking(?:\/[a-z]+)?)\?.*$/,"$1");
 const go=path=>{location.hash=path};
 let offerFolkGoogle=false;
 const connectionsOpen=()=>/^\/settings(?:\/connections)?$/.test(route())&&settingsSection==="connections";
