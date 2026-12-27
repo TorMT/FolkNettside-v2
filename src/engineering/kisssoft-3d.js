@@ -1,5 +1,6 @@
 import {getThreeRuntime} from "../model/three-runtime.js";
 import {mountStandaloneCADNavigation} from "../model/standalone-cad-navigation.js";
+import {createGearExplode} from "./gear-explode.js";
 import {conceptualHelicalToothGeometry} from "./gear-visual-shape.js";
 import {checkPlanetaryPitch} from "./gear-pitch-checks.js";
 import {planetaryRates} from "./kisssoft-motion.js";
@@ -147,13 +148,27 @@ export async function mountKisssoft3D(target,model){
    layers.housing.visible=showHousing.checked;
    layers.carrier.visible=showCarrier.checked;
    const amount=Number(explode.value)/100;
-   layers.sun.position.z=amount*width*.6;
-   layers.planets.position.z=-amount*width*.2;
-   layers.ring.position.z=-amount*width*.52;
-   layers.carrier.position.z=amount*width*1.05;
-   layers.housing.position.z=-amount*width*1.35;
+   const planned=apart.place(amount);
+   const along=planned?0:amount*width;
+   layers.sun.position.z=along*.6;
+   layers.planets.position.z=-along*.2;
+   layers.ring.position.z=-along*.52;
+   layers.carrier.position.z=along*1.05;
+   layers.housing.position.z=-along*1.35;
    draw();
  };
+ // What comes apart as one: each gear, the ring with its teeth, and every piece of carrier and casing.
+ const apart=createGearExplode({THREE,target,update:()=>updateAssembly(),units:[
+   {id:"sol",object:layers.sun.children[0]},
+   ...planetGroups.map((object,i)=>({id:"planet "+(i+1),object})),
+   {id:"krans",objects:[...layers.ring.children]},
+   ...layers.carrier.children.map((object,i)=>({id:"bærer "+(i+1),object})),
+   ...layers.housing.children.map((object,i)=>({id:"hus "+(i+1),object}))
+ ],rest:()=>{
+   const turned=[...Object.values(layers),...planetGroups].map(group=>[group,group.rotation.z]);
+   for(const [group] of turned)group.rotation.z=0;
+   return ()=>{for(const [group,angle] of turned){group.rotation.z=angle;group.updateWorldMatrix(true,true)}};
+ }});
  const ground=new THREE.GridHelper(2.5*outer,10,0x355269,0x294154);
  ground.rotation.x=Math.PI/2;ground.position.z=-1.5;scene.add(ground);
  let disposed=false;
@@ -239,6 +254,7 @@ export async function mountKisssoft3D(target,model){
  setPlaying(playing);
  return ()=>{
    disposed=true;
+   apart.dispose();
    stopLoop();
    document.removeEventListener("visibilitychange",visibility);
    observer?.disconnect();

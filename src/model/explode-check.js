@@ -174,6 +174,48 @@ function surfacePoints(tree,h,limit){
   }
 }
 
+/**
+ * Small cubes through a part: 0 wholly outside the material, 1 wholly inside it, 2 the surface may pass through.
+ * Most points are settled by looking up their cube.
+ */
+function cubes(tree,min,max){
+  const sides=[0,1,2].map(k=>max[k]-min[k]),biggest=Math.max(...sides)||1;
+  let cell=biggest/96;
+  const counts=()=>sides.map(side=>Math.max(1,Math.ceil(side/cell)));
+  while(counts().reduce((x,y)=>x*y)>Math.min(200000,Math.max(512,tree.count*24)))cell*=1.2;
+  const n=counts(),state=new Uint8Array(n[0]*n[1]*n[2]).fill(3),{tri}=tree;
+  const place=(v,k)=>Math.min(n[k]-1,Math.max(0,Math.floor((v-min[k])/cell)));
+  const edge=cell*1e-6;
+  for(let t=0;t<tree.count;t++){
+    const o=t*9,low=[],high=[];
+    for(let k=0;k<3;k++){
+      low[k]=place(Math.min(tri[o+k],tri[o+3+k],tri[o+6+k])-edge,k);
+      high[k]=place(Math.max(tri[o+k],tri[o+3+k],tri[o+6+k])+edge,k);
+    }
+    // Only the cubes the plane of the triangle cuts.
+    const ux=tri[o+3]-tri[o],uy=tri[o+4]-tri[o+1],uz=tri[o+5]-tri[o+2],vx=tri[o+6]-tri[o],vy=tri[o+7]-tri[o+1],vz=tri[o+8]-tri[o+2];
+    const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,reach=(Math.abs(nx)+Math.abs(ny)+Math.abs(nz))*(cell/2+edge);
+    for(let z=low[2];z<=high[2];z++)for(let y=low[1];y<=high[1];y++)for(let x=low[0];x<=high[0];x++){
+      const d=nx*(min[0]+(x+.5)*cell-tri[o])+ny*(min[1]+(y+.5)*cell-tri[o+1])+nz*(min[2]+(z+.5)*cell-tri[o+2]);
+      if(Math.abs(d)<=reach)state[(z*n[1]+y)*n[0]+x]=2;
+    }
+  }
+  // Each stretch of cubes the surface does not pass is either all inside or all outside: ask once for each.
+  const queue=[];
+  for(let start=0;start<state.length;start++){
+    if(state[start]!==3)continue;
+    const x0=start%n[0],y0=Math.floor(start/n[0])%n[1],z0=Math.floor(start/n[0]/n[1]);
+    const value=inside(tree,min[0]+(x0+.5)*cell,min[1]+(y0+.5)*cell,min[2]+(z0+.5)*cell)?1:0;
+    state[start]=value;queue.push(start);
+    while(queue.length){
+      const at=queue.pop(),x=at%n[0],y=Math.floor(at/n[0])%n[1],z=Math.floor(at/n[0]/n[1]);
+      const step=(ok,next)=>{if(ok&&state[next]===3){state[next]=value;queue.push(next)}};
+      step(x>0,at-1);step(x<n[0]-1,at+1);step(y>0,at-n[0]);step(y<n[1]-1,at+n[0]);step(z>0,at-n[0]*n[1]);step(z<n[2]-1,at+n[0]*n[1]);
+    }
+  }
+  return (x,y,z)=>state[(place(z,2)*n[1]+place(y,1))*n[0]+place(x,0)];
+}
+
 /** A part made ready to be tested. */
 function prepare(part,longest,{spacing,maxPoints}){
   const tree=buildTree(part.positions,part.index);
@@ -181,9 +223,10 @@ function prepare(part,longest,{spacing,maxPoints}){
   const b=tree.boxes,min=[b[0],b[1],b[2]],max=[b[3],b[4],b[5]],sides=[0,1,2].map(i=>max[i]-min[i]);
   const thin=Math.min(...sides),big=Math.max(...sides);
   const h=spacing||Math.max(longest*.002,Math.min(thin/2,big/12,longest*.02));
-  let points=null;
+  let points=null,cube=null;
   return {id:part.id,name:part.name||part.id,label:part.label||"",tree,min,max,thin,
-    get points(){return points||=surfacePoints(tree,h,maxPoints)}};
+    get points(){return points||=surfacePoints(tree,h,maxPoints)},
+    get cube(){return cube||=cubes(tree,min,max)}};
 }
 
 /**
@@ -197,8 +240,10 @@ function reach(a,b,rx,ry,rz,floor){
     const x=p[i]-rx,y=p[i+1]-ry,z=p[i+2]-rz;
     // A point deeper than "deep" must be that far inside the box too.
     if(x<=x0||x>=x1||y<=y0||y>=y1||z<=z0||z>=z1)continue;
+    const kind=b.cube(x,y,z);
+    if(!kind)continue;
     const d=surfaceDistance(b.tree,x,y,z,deep*deep);
-    if(d<0||!inside(b.tree,x,y,z))continue;
+    if(d<0||kind===2&&!inside(b.tree,x,y,z))continue;
     found=deep=Math.sqrt(d);
   }
   return found;
