@@ -78,7 +78,11 @@ function modelPart(doc){
 }
 function mark(doc,{picture,title}){
   const model=modelPart(doc);
-  if(model&&model!==picture&&!(picture&&model.closest("[data-home]")))name(model,"model");
+  if(model&&model!==picture&&!(picture&&model.closest("[data-home]"))){
+    // The still picture stays while it lands, also when the live model becomes ready meanwhile.
+    if(model.matches(".home .ps-poster"))model.closest(".home").classList.add("vt-poster");
+    name(model,"model");
+  }
   if(picture){
     // While the page changes, the still picture stands in for the live model.
     const stage=picture.closest(".ps,.home");

@@ -40,8 +40,8 @@ html[data-nav="back"]::view-transition-new(root){mix-blend-mode:normal;animation
 @keyframes vt-arrive{from{transform:var(--from)}}
 @keyframes vt-return{from{opacity:.25;transform:var(--from)}}
 /* Between equals: one out, then the other in. */
-html[data-nav="fade"]::view-transition-old(root){mix-blend-mode:normal;animation:vt-gone 160ms ease-in both}
-html[data-nav="fade"]::view-transition-new(root){mix-blend-mode:normal;animation:vt-up 340ms var(--page-ease) 140ms both}
+html[data-nav="fade"]::view-transition-old(root){mix-blend-mode:normal;animation:vt-gone 170ms ease-in both}
+html[data-nav="fade"]::view-transition-new(root){mix-blend-mode:normal;animation:vt-up 340ms var(--motion-ease) 80ms both}
 @keyframes vt-gone{to{opacity:0}}
 @keyframes vt-up{from{opacity:0;transform:translateY(32px)}}
 
