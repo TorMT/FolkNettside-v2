@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {APPROVED_PUBLIC_CODE_PATHS,isApprovedPublicCode,publicCodePreviewURL,PUBLIC_CODE_RELAY} from "../src/viewers/ntnu-public-code.js";
+import {APPROVED_PUBLIC_CODE_PATHS,isApprovedPublicCode,publicCodePreviewURL,publicCodeRelayURL,PUBLIC_CODE_RELAY,
+  COURSE_FILE_ENDPOINT} from "../src/viewers/ntnu-public-code.js";
 import {APPROVED_PUBLIC_CODE_PATHS as EDGE_ALLOWED} from "../supabase/functions/ntnu-public-code/core.js";
 const NTNU="https://tormt.folk.ntnu.no";
 const mk=(path,patch={})=>({source:"ntnu",remoteArchive:true,url:NTNU+path,
@@ -44,4 +45,34 @@ test("all six source adapters use the shared allowlisted preview resolver",()=>{
  }
  const text=readFileSync(new URL("../src/viewers/adapters/text.js",import.meta.url),"utf8");
  assert.match(text,/extension\(resource\.name\|\|resource\.path\)/);
+});
+
+const endpoint=path=>COURSE_FILE_ENDPOINT+"?path="+encodeURIComponent(path);
+const pages={siteOrigin:"https://tormt.github.io"};
+test("a new public text or data file uses the NTNU endpoint on GitHub Pages only",()=>{
+ const folder="/semestre/5/marin-teknikk-4-propulsjon/filer/%C3%98vingH2/";
+ for(const name of ["Oppgave1b.py","Oppgave3a.py","Oppgave3b.py","bok.ipynb","a.txt","a.csv",
+     "a.json","a.tex","a.m","a.md","a.npz","a.npy","a.DAT","m%C3%A5ling%20%C3%A6%C3%B8.py"]){
+  const source=mk(folder+name);
+  assert.equal(publicCodePreviewURL(source,pages),endpoint(folder+name),name);
+  assert.equal(publicCodePreviewURL(source,{siteOrigin:NTNU}),source.url,name);
+  // The file list keeps opening NTNU first for these, as before.
+  assert.equal(isApprovedPublicCode(source),false,name);
+ }
+});
+test("the NTNU endpoint is never used for other types, private names or foreign sources",()=>{
+ for(const path of ["/semestre/5/fag/filer/a.pdf","/semestre/5/fag/filer/a.html",
+   "/semestre/5/fag/filer/a.js","/semestre/5/fag/filer/a.php","/semestre/5/fag/filer/pyramide",
+   "/semestre/5/fag/filer/.env.txt","/semestre/5/fag/filer/~$a.txt","/semestre/5/fag%20(beskyttet)/filer/a.py",
+   "/semestre/5/fag/filer/passord.txt","/semestre/5/fag/filer/a%252eb.py","/semestre/5/fag/filer%2Fb/a.py",
+   "/semestre/21/fag/filer/a.py","/semestre/5/a.py","/includes/fag/filer/a.py","/semestre/5/fag//a.py"]){
+  const source=mk(path);
+  assert.equal(publicCodeRelayURL(source,pages),null,path);
+  assert.equal(publicCodePreviewURL(source,pages),source.url,path);
+ }
+ const source=mk("/semestre/5/fag/filer/a.py");
+ for(const patch of [{remoteArchive:false},{source:"site"},{localPreview:true},{name:"b.py"},
+   {url:source.url+"?v=1"},{url:source.url+"#a"},{url:"https://u:p@tormt.folk.ntnu.no/semestre/5/fag/filer/a.py"},
+   {url:"https://evil.example/semestre/5/fag/filer/a.py"}])
+  assert.equal(publicCodeRelayURL({...source,...patch},pages),null,JSON.stringify(patch));
 });

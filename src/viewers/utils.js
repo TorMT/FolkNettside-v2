@@ -67,13 +67,26 @@ async function timedPreviewIO(operation,controller,idleTimeoutMs){
 function cancelPreviewReader(reader){
   try{void reader?.cancel?.().catch(()=>{});}catch{}
 }
+/** The servers that pass on course files now and then drop a request. A second try is usually enough. */
+const PASS_ON=/^https:\/\/(?:[a-z0-9]+\.supabase\.co\/functions\/v1\/|tormt\.folk\.ntnu\.no\/v2-api\/)/;
+async function steadyFetch(path,init){
+  const waits=PASS_ON.test(String(path))?[600,1800]:[];
+  for(let attempt=0;;attempt++){
+    const last=attempt>=waits.length||init.signal?.aborted;
+    try{
+      const response=await fetch(path,init);
+      if(last||response.status<500&&response.status!==429)return response;
+    }catch(error){if(last||init.signal?.aborted)throw error}
+    await new Promise(resolve=>setTimeout(resolve,waits[attempt]));
+  }
+}
 /** Read untrusted text under both byte and per-operation idle-time limits. */
 export async function fetchText(path,{maxBytes=DEFAULT_MAX_TEXT_BYTES,idleTimeoutMs=TEXT_IDLE_TIMEOUT_MS}={}){
   const label=sizeLimit(maxBytes);
   checkIdleTimeout(idleTimeoutMs);
   const controller=new AbortController();
   const io=operation=>timedPreviewIO(operation,controller,idleTimeoutMs);
-  const response=await io(()=>fetch(path,{signal:controller.signal}));
+  const response=await io(()=>steadyFetch(path,{signal:controller.signal}));
   if(!response.ok)throw new Error(`Kunne ikke hente filen (HTTP ${response.status}).`);
   const size=Number(response.headers.get("content-length")||0);
   if(size>maxBytes){controller.abort();
@@ -109,7 +122,7 @@ export async function fetchBoundedBuffer(path,{maxBytes=80_000_000,idleTimeoutMs
   checkIdleTimeout(idleTimeoutMs);
   const controller=new AbortController();
   const io=operation=>timedPreviewIO(operation,controller,idleTimeoutMs);
-  const response=await io(()=>fetch(path,{signal:controller.signal}));
+  const response=await io(()=>steadyFetch(path,{signal:controller.signal}));
   if(!response.ok)throw new Error(`Kunne ikke hente filen (HTTP ${response.status}).`);
   const declared=Number(response.headers.get("content-length")||0);
   if(declared>maxBytes){

@@ -6,9 +6,12 @@ The JavaScript helper only loads bounded, same-origin files in the script folder
 import builtins as _builtins
 import io as _io
 import os as _os
+import posixpath as _posixpath
+import re as _re
 import sys as _sys
 import importlib.abc as _abc
 import importlib.machinery as _machinery
+from importlib import invalidate_caches as _invalidate_caches
 
 _viewer_original_open = _builtins.open
 _viewer_original_io_open = _io.open
@@ -16,32 +19,115 @@ _viewer_original_import = _builtins.__import__
 _viewer_images = []
 _viewer_patching = False
 
-def _viewer_file_for(path):
+_viewer_workspace = "/home/pyodide/workspace"
+_viewer_original_stat = _os.stat
+_viewer_foreign = _re.compile(r"^(\\\\|[A-Za-z]:[\\/]|/(Users|Volumes)/)")
+
+def _viewer_name(path):
+    """The path relative to the workspace, or a path from another machine; else None."""
     try:
         value = _os.fspath(path)
         if not isinstance(value, (str, bytes)):
             return None
         value = _os.fsdecode(value)
-        if _os.path.isabs(value):
-            value = _os.path.relpath(value, "/home/pyodide/workspace")
-        return value
-    except (TypeError, ValueError):
+        if not value or "\0" in value:
+            return None
+        if not value.startswith("/"):
+            if _viewer_foreign.match(value):
+                return value
+            value = _os.getcwd() + "/" + value
+        if value.startswith(_viewer_workspace + "/"):
+            value = value[len(_viewer_workspace) + 1:]
+            while value.startswith("./"):
+                value = value[2:]
+            if _viewer_foreign.match(value):
+                return value
+            return _posixpath.normpath(value)
+        return value if _viewer_foreign.match(value) else None
+    except (TypeError, ValueError, OSError):
         return None
 
+def _viewer_basename(name):
+    return _re.split(r"[\\/]+", name)[-1]
+
+def _viewer_has_extension(name):
+    return _re.search(r"[^\\/]\.[A-Za-z0-9]{1,8}$", name) is not None
+
+def _viewer_find(name):
+    if name is None or not _viewer_has_extension(name):
+        return None
+    found = _viewer_locate_file(name)
+    return _viewer_workspace + "/" + found if found else None
+
 def _viewer_open(file, mode="r", *args, **kwargs):
+    writing = isinstance(mode, str) and any(flag in mode for flag in ("w", "a", "x", "+"))
+    if isinstance(file, int):
+        return _viewer_original_open(file, mode, *args, **kwargs)
+    name = _viewer_name(file)
+    # A path from the owner's PC: read the file of that name here, or write one for download.
+    if name is not None and ("\\" in name or _viewer_foreign.match(name)):
+        if not writing:
+            found = _viewer_find(name)
+            if found:
+                return _viewer_original_open(found, mode, *args, **kwargs)
+        elif _viewer_basename(name):
+            return _viewer_original_open(
+                _viewer_workspace + "/" + _viewer_basename(name), mode, *args, **kwargs)
     try:
         return _viewer_original_open(file, mode, *args, **kwargs)
     except FileNotFoundError:
-        if any(flag in mode for flag in ("w", "a", "x", "+")):
+        if writing:
             raise
-        candidate = _viewer_file_for(file)
-        if candidate is None or not _viewer_fetch_file(candidate):
+        found = _viewer_find(name)
+        if not found:
             raise
-        return _viewer_original_open(file, mode, *args, **kwargs)
+        return _viewer_original_open(found, mode, *args, **kwargs)
+
+# numpy, pandas and pathlib look before they open, so the look-up must answer there too.
+def _viewer_stat(path, *args, **kwargs):
+    try:
+        return _viewer_original_stat(path, *args, **kwargs)
+    except FileNotFoundError:
+        if isinstance(path, int) or args or kwargs.get("dir_fd") is not None:
+            raise
+        name = _viewer_name(path)
+        if name is None:
+            raise
+        if _viewer_has_extension(name):
+            found = _viewer_find(name)
+            if found:
+                return _viewer_original_stat(found)
+        elif _viewer_foreign.match(name):
+            # The folder a result is to be saved in: the workspace stands in for it.
+            return _viewer_original_stat(_viewer_workspace)
+        raise
+
+for _viewer_set in (_os.supports_dir_fd, _os.supports_fd, _os.supports_follow_symlinks):
+    if _viewer_original_stat in _viewer_set:
+        _viewer_set.add(_viewer_stat)
+_os.stat = _viewer_stat
 
 # pathlib uses io.open(), while normal scripts use builtins.open().
 _builtins.open = _viewer_open
 _io.open = _viewer_open
+
+# Names some notebooks expect from the viewer they were written for. As built-ins,
+# a definition in the code itself always wins.
+_builtins.NB_BASE = _viewer_workspace + "/"
+class _ViewerNotebookState(dict):
+    """Old name for what the viewer knows: state["base_url"] and state.base_url are the same."""
+    __getattr__ = dict.get
+    __setattr__ = dict.__setitem__
+setattr(_builtins, "__NBSTATE", _ViewerNotebookState(base_url=_builtins.NB_BASE))
+try:
+    import pyodide as _viewer_pyodide
+    import pyodide_js as _viewer_pyodide_js
+    for _viewer_attribute in ("loadPackage", "loadPackagesFromImports"):
+        if not hasattr(_viewer_pyodide, _viewer_attribute):
+            setattr(_viewer_pyodide, _viewer_attribute,
+                    getattr(_viewer_pyodide_js, _viewer_attribute))
+except ImportError:
+    pass
 
 class _ViewerSiblingFinder(_abc.MetaPathFinder):
     def find_spec(self, fullname, path=None, target=None):
@@ -49,7 +135,8 @@ class _ViewerSiblingFinder(_abc.MetaPathFinder):
         # the finder is appended, not prepended.
         stem = fullname.replace(".", "/")
         for candidate in (stem + ".py", stem + "/__init__.py"):
-            if _viewer_fetch_file(candidate):
+            if _viewer_fetch_module(candidate):
+                _invalidate_caches()
                 return _machinery.PathFinder.find_spec(fullname, path)
         return None
 
@@ -119,8 +206,11 @@ def _viewer_import_sources(source, workspace="/home/pyodide/workspace"):
                         continue
                     checked.add(candidate)
                     path = posixpath.join(workspace, candidate)
-                    if not _os.path.isfile(path) and not _viewer_fetch_file(candidate):
-                        continue
+                    try:
+                        _viewer_original_stat(path)
+                    except OSError:
+                        if not _viewer_fetch_module(candidate):
+                            continue
                     try:
                         with _viewer_original_open(path, "rb") as handle:
                             data = handle.read(500_001)

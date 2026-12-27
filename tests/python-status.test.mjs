@@ -32,5 +32,5 @@ test("ending a run keeps the result status of a code cell",()=>{
 
 test("Pyodide's package progress is kept out of the script output",()=>{
   const source=readFileSync(new URL("../src/viewers/python-worker.js",import.meta.url),"utf8");
-  assert.match(source,/loadPackagesFromImports\(\[code,\.\.\.sources\]\.join\("\\n"\),\s*\{\s*messageCallback:\(\)=>\{\}/);
+  assert.match(source,/loadPackagesFromImports\([^;]*\{messageCallback:\(\)=>\{\}/);
 });

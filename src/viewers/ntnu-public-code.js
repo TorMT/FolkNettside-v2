@@ -1,4 +1,5 @@
 import {previewContentURL} from "./utils.js";
+import {isSafeNTNUSegment} from "../courses/ntnu-catalog.js";
 /** V2's optional read-only relay for explicitly approved, public course source files. */
 export const APPROVED_PUBLIC_CODE_PATHS=Object.freeze([
   "/semestre/1/itgk/filer/%C3%98ving1/Avrundingsfeil%20-%20subtraksjon.ipynb",
@@ -180,7 +181,11 @@ export const APPROVED_PUBLIC_CODE_PATHS=Object.freeze([
 ]);
 const approved=new Set(APPROVED_PUBLIC_CODE_PATHS);
 export const PUBLIC_CODE_RELAY="https://aeuouzkiyddfjtjfdosp.supabase.co/functions/v1/ntnu-public-code";
+/** Every other public text or data file: server/ntnu-v2-api/course-file.php, which checks access itself. */
+export const COURSE_FILE_ENDPOINT="https://tormt.folk.ntnu.no/v2-api/course-file.php";
+const COURSE_FILE_EXTENSION=/\.(?:py|ipynb|txt|csv|json|tex|m|md|npz|npy|dat)$/i;
 const NTNU_ORIGIN="https://tormt.folk.ntnu.no";
+/** Where GitHub Pages reads an NTNU file's bytes: the frozen relay, else the NTNU endpoint, else null. */
 export function publicCodeRelayURL(resource,{siteOrigin=globalThis.location?.origin}={}){
  if(resource?.localPreview===true||resource?.source!=="ntnu"||
     resource?.remoteArchive!==true||siteOrigin!=="https://tormt.github.io"||
@@ -188,14 +193,31 @@ export function publicCodeRelayURL(resource,{siteOrigin=globalThis.location?.ori
  try{
   const url=new URL(resource.url);
   if(url.origin!==NTNU_ORIGIN||url.search||url.hash||url.username||url.password||
-     !approved.has(url.pathname)||
      decodeURIComponent(url.pathname.split("/").at(-1))!==resource.name)return null;
-  return PUBLIC_CODE_RELAY+"?path="+encodeURIComponent(url.pathname);
+  const query="?path="+encodeURIComponent(url.pathname);
+  if(approved.has(url.pathname))return PUBLIC_CODE_RELAY+query;
+  const [,root,semester,...rest]=url.pathname.split("/");
+  if(root!=="semestre"||!/^(?:[1-9]|1\d|20)$/.test(semester)||rest.length<2||
+     !rest.every(part=>isSafeNTNUSegment(decodeURIComponent(part)))||
+     !COURSE_FILE_EXTENSION.test(resource.name))return null;
+  return COURSE_FILE_ENDPOINT+query;
  }catch{return null}
 }
 
+/** The approved files in the script's folder and below, as names relative to it; null without the relay. */
+export function publicCodeSiblingFiles(resource,{courseFiles=resource?.courseFiles,...options}={}){
+ if(!publicCodeRelayURL(resource,options))return null;
+ const folder=new URL(".",resource.url).pathname,paths=new Set(APPROVED_PUBLIC_CODE_PATHS);
+ // Files that are newer than the frozen list are known from the course page.
+ for(const url of courseFiles||[])try{const file=new URL(url);if(file.origin===NTNU_ORIGIN)paths.add(file.pathname)}catch{}
+ return [...paths].filter(path=>path.startsWith(folder))
+  .map(path=>decodeURIComponent(path.slice(folder.length)));
+}
+
+/** Only the frozen list: the NTNU endpoint may not be uploaded yet, so it does not change the file list. */
 export function isApprovedPublicCode(resource){
-  return publicCodeRelayURL(resource,{siteOrigin:"https://tormt.github.io"})!==null;
+  return Boolean(publicCodeRelayURL(resource,{siteOrigin:"https://tormt.github.io"})
+    ?.startsWith(PUBLIC_CODE_RELAY+"?"));
 }
 export function publicCodePreviewURL(resource,{siteOrigin=globalThis.location?.origin}={}){
   // Explicit browser-picked copies take precedence, including when NTNU is CORS-blocked.
