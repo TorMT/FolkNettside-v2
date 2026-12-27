@@ -89,10 +89,10 @@ export const DECK=.32;
 const stand=[.11,-.02,-.45,.12,0,-.87,0,-1,0,0,0,-1,0],swim=[.11,-.01,-.495,.1,.3,-.52,0,.2,-.98,0,.98,.2,0];
 const along=(points,t)=>{const x=clamp(t)*(points.length-1),i=Math.min(points.length-2,Math.floor(x));return mix(points[i],points[i+1],x-i)};
 // The standby diver: on the quay, over the edge, out toward the bubbles.
-const OUT=[[.7,1.27,.75],[.35,.75,-.25],[0,-.4,-1.2],[-.5,-.4,-2.2],[-1.1,-.4,-3.3],[-1.6,-.4,-4.3]];
-export const PAR1=[-1.9,-5.2];
+const OUT=[[-.15,1.27,.75],[0,.75,-.25],[.15,-.4,-1.2],[.3,-.4,-2.4],[.45,-.4,-3.5],[.55,-.4,-4.6]];
+export const PAR1=[.6,-5.8];
 const HOME=[[[3.1,-1.9,-4.2],[2,-.55,-1.6]],[[4.3,-1.9,-4.9],[3,-.55,-2]]];
-const shore=cam("span",0,19,7.6);
+const shore=cam("span",0,19,8.8);
 
 export const beredskap3d={
   id:"beredskap",crew:[SUITS[0],SUITS[1],SUITS[1]],surface:0,
@@ -118,7 +118,7 @@ export const beredskap3d={
     // Arms along the sides while standing.
     const hang=x=>({w:1-smooth(0,.3,s.send),p:d.from("Bryst",x*.31,-.05,-.04),fingers:dir(0,0,-1),palm:dir(-x,0,0),elbow:dir(x,.4,0),shape:"apen"});
     const emit=[{id:"par1",p:V(PAR1[0],-1.9,PAR1[1]),rate:34,size:.03,spread:.3,life:6}];
-    return {hands:[{L:hang(1),R:hang(-1)}],emit,places:{span:{p:V(.2,-.1,-1.2)},station:{p:V(.1,.5,.5)}}};
+    return {hands:[{L:hang(1),R:hang(-1)}],emit,places:{span:{p:V(.2,.5,-1.2)},station:{p:V(.1,.5,.5)}}};
   },
   props:shoreProps,
   fit:()=>null,
@@ -144,7 +144,7 @@ function teamSteps(){
 }
 export const lag3d={
   id:"lag",crew:[SUITS[0],SUITS[1],MATE],surface:5,long:0,
-  base:{...diver("a"),...diver("b"),...diver("c"),...common,r1:-1,r2:-1,r3:-1,valve:0,mask:0,share:0,cam:team,fog:.05},
+  base:{...diver("a"),...diver("b"),...diver("c"),...common,roles:"",valve:0,mask:0,share:0,cam:team,fog:.05},
   steps:teamSteps(),
   derive(s){
     // In the gas share the two turn to face each other, and the third moves back to watch.

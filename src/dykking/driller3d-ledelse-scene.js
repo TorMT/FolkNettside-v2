@@ -193,30 +193,39 @@ export function searchProps(T,{sea}){
 // ---- The quay ----
 const clockText=kl=>`11:${String(Math.round(kl)).padStart(2,"0")}`;
 /** The dive leader's board and watch, as held in front of the reader. */
-function board(draw,s){
-  draw.fillStyle="rgba(5,28,44,.92)";draw.beginPath();draw.roundRect(0,0,560,300,28);draw.fill();
+function board(draw,s,small){
+  // A phone gets a narrower board without the time down, with figures large enough to read.
+  const width=small?400:560,clock=width-50,due=small?170:280,out=small?300:440;
+  draw.fillStyle="rgba(5,28,44,.92)";draw.beginPath();draw.roundRect(0,0,width,300,28);draw.fill();
   draw.textBaseline="middle";draw.textAlign="left";
   draw.fillStyle="#ffffff";draw.font=font(54,750);draw.fillText(clockText(s.kl),28,48);
-  draw.font=font(28);draw.fillStyle="#b9d3df";draw.fillText("Ned",170,104);draw.fillText("Opp innen",280,104);draw.fillText("Oppe",440,104);
-  const row=(y,name,down,due,up,colour)=>{
-    draw.font=font(34);draw.fillStyle="#ffffff";draw.fillText(name,28,y);draw.fillText(down,170,y);draw.fillText(due,280,y);
-    draw.fillStyle=colour;draw.fillText(up,440,y);
+  // The watch beside the figures.
+  const hand=(turn,length,thick)=>{draw.lineWidth=thick;draw.beginPath();draw.moveTo(clock,48);draw.lineTo(clock+Math.sin(turn*Math.PI*2)*length,48-Math.cos(turn*Math.PI*2)*length);draw.stroke()};
+  draw.strokeStyle="#ffffff";draw.lineCap="round";draw.lineWidth=4;draw.beginPath();draw.arc(clock,48,34,0,Math.PI*2);draw.stroke();
+  hand((11+s.kl/60)/12,16,6);hand(s.kl/60,26,4);
+  draw.font=font(small?34:28);draw.fillStyle="#b9d3df";
+  if(!small)draw.fillText("Ned",170,104);
+  draw.fillText(small?"Innen":"Opp innen",due,104);draw.fillText("Oppe",out,104);
+  const row=(y,name,down,by,up,colour)=>{
+    draw.font=font(small?40:34);draw.fillStyle="#ffffff";draw.fillText(name,28,y);draw.fillText(by,due,y);
+    if(!small)draw.fillText(down,170,y);
+    draw.fillStyle=colour;draw.fillText(up,out,y);
   };
   row(150,"Par 1","11:05","11:40","nei","#ff8a5c");
   row(200,"Par 2","11:15","11:50",s.home>.95?"11:46":"nei",s.home>.95?"#7fe0a8":"#ffffff");
   const note=s.home>.95?"Alle andre er talt opp":s.o2>.5?"Oksygen klar 11:45":s.send>.5?"Beredskapsdykker ute 11:43":s.call>.5?"113 ringt 11:42":s.look>.5?"Bobler sett 11:41":"";
-  draw.fillStyle="#ffb35c";draw.font=font(30);draw.fillText(note,28,262);
+  draw.fillStyle="#ffb35c";draw.font=font(small?27:30);draw.fillText(note,28,262);
 }
 
 export function shoreProps(T,{sea,cast}){
-  const k=kit(T,sea),V=(x,y,z)=>new T.Vector3(x,y,z),card=k.add(overlay(T,560,300,board));
+  const k=kit(T,sea),V=(x,y,z)=>new T.Vector3(x,y,z),boards=[k.add(overlay(T,560,300,board)),k.add(overlay(T,400,300,board))];
   // The quay: planks over posts.
   const woods=[k.solid("#8a6a48"),k.solid("#7a5c3e"),k.solid("#93754f")];
   for(let i=0;i<16;i++)k.mesh(new T.BoxGeometry(.39,.09,3),woods[i%3],-4.6+i*.41,DECK-.045,1.9);
   k.mesh(new T.BoxGeometry(6.6,.16,.14),k.solid("#5d452f"),-1.52,DECK-.13,.44);
   for(const x of [-4.6,-2.6,-.6,1.6])k.mesh(new T.CylinderGeometry(.11,.11,3.4,12),k.solid("#4c3a2a"),x,DECK-1.75,.55);
   // Flag A: white at the pole, blue with a swallow tail.
-  const pole=new T.Group();pole.position.set(-2.1,DECK,.75);k.group.add(pole);
+  const pole=new T.Group();pole.position.set(1.7,DECK,.65);k.group.add(pole);
   k.mesh(new T.CylinderGeometry(.025,.03,2.1,10),k.solid("#d7e2e8"),0,1.05,0,pole);
   const cloth=new T.Group();cloth.position.y=1.78;pole.add(cloth);
   const sheet=(points,colour)=>{
@@ -234,13 +243,13 @@ export function shoreProps(T,{sea,cast}){
   k.mesh(new T.BoxGeometry(.62,.07,.42),k.solid("#279366"),0,.035,.21,lid);
   const o2name=k.label("Oksygen",.14,-1.15,DECK+.75,1.15);
   // A phone on a crate, and the watch beside the board.
-  k.mesh(new T.BoxGeometry(.4,.32,.4),k.solid("#3b4a52"),.05,DECK+.16,1.25);
-  k.mesh(new T.BoxGeometry(.11,.025,.2),k.solid("#14181c"),.05,DECK+.335,1.25);
-  const calling=k.label("Ringer 113",.18,.05,DECK+.75,1.25,{colour:"#ffb35c"});
+  k.mesh(new T.BoxGeometry(.4,.32,.4),k.solid("#3b4a52"),.7,DECK+.16,1.25);
+  k.mesh(new T.BoxGeometry(.11,.025,.2),k.solid("#14181c"),.7,DECK+.335,1.25);
+  const calling=k.label("Ringer 113",.18,.7,DECK+.75,1.25,{colour:"#ffb35c"});
   const names=[k.label("Par 1: bobler",.24,PAR1[0],.55,PAR1[1],{colour:"#ffb35c"}),k.label("Par 2",.22,3.6,.75,-3),
     k.label("Beredskapsdykker",.15,0,0,0)];
   // Rings where air breaks the surface.
-  const boil=[...Array(4)].map(()=>k.mesh(new T.TorusGeometry(1,.035,6,40).rotateX(Math.PI/2),k.flat("#eaf9ff",{transparent:true,depthWrite:false}),PAR1[0],.02,PAR1[1]));
+  const boil=[...Array(4)].map(()=>k.mesh(new T.TorusGeometry(1,.07,6,40).rotateX(Math.PI/2),k.flat("#eaf9ff",{transparent:true,depthWrite:false}),PAR1[0],.02,PAR1[1]));
   const spots=[...Array(18)].map(()=>k.mesh(new T.SphereGeometry(.05,10,8),k.flat("#f4fbff"),0,0,0));
   const cord=k.add(createCord(T,{radius:.016,points:40}));
   const standby=cast.divers[0],fins=Object.entries(standby.meshes).filter(([n])=>n.startsWith("Finne")).flatMap(([,list])=>list);
@@ -259,7 +268,7 @@ export function shoreProps(T,{sea,cast}){
       cloth.rotation.y=Math.sin(clock*1.6)*.16;
       lid.rotation.x=-1.9*s.o2;
       o2name.visible=s.o2>.5;calling.visible=s.call>.5;
-      names[0].visible=s.look>.5;
+      names[0].visible=s.look>.5;names[2].visible=s.send<.9;
       const head=standby.from("Hode",0,.1,.85);
       names[2].position.set(head.x,head.y+.38,head.z);
       const hips=cast.divers[1].from("Hofte",0,0,0).lerp(cast.divers[2].from("Hofte",0,0,0),.5);
@@ -267,12 +276,14 @@ export function shoreProps(T,{sea,cast}){
       // The line runs from the quay to the diver's chest.
       cord.mesh.visible=s.send>.08;
       if(cord.mesh.visible){
-        const from=V(-.4,DECK+.05,.55),to=pose.extra&&standby.from("Bryst",0,-.1,.3),mid=from.clone().lerp(to,.5);
+        const from=V(-.4,DECK+.05,.55),to=standby.from("Bryst",0,-.1,.3),mid=from.clone().lerp(to,.5);
         mid.y=Math.min(mid.y,.05);
         cord.update([from,from.clone().lerp(mid,.5),mid,mid.clone().lerp(to,.5),to]);
       }
-      card.update([Math.round(s.kl),s.look>.5,s.call>.5,s.send>.5,s.o2>.5,s.home>.95].join(),s);
-      card.place(camera,-1,camera.aspect<1.2?.25:.3);
+      const small=camera.aspect<1.2,card=boards[Number(small)];
+      boards.forEach(b=>b.group.visible=b===card);
+      card.update([Math.round(s.kl),s.look>.5,s.call>.5,s.send>.5,s.o2>.5,s.home>.95].join(),s,small);
+      card.place(camera,-1,.3);
     },
     dispose(){k.dispose()},
   };
@@ -288,15 +299,17 @@ export function teamProps(T,{sea,cast}){
   return {group:k.group,
     update(pose,s,clock,camera){
       cast.divers.forEach((d,i)=>{
-        const head=d.from("Hode",0,.07,.78),{name,roles}=tags[i],role=Math.round([s.r1,s.r2,s.r3][i]);
+        const head=d.from("Hode",0,.07,.78),{name,roles}=tags[i],role=s.roles[i]??"";
         // The same size on the screen however far off the camera is.
-        const grow=Math.max(.8,Math.min(1.7,camera.position.distanceTo(head)/5.4*(camera.aspect<1.2?1.15:1)));
+        const grow=Math.max(.8,Math.min(1.7,camera.position.distanceTo(head)/5.4*(camera.aspect<1.2?1.05:1)));
+        // While two share gas their heads are close, so their names move apart.
+        const aside=[-.42,.42,0][i]*Math.min(1,s.share*2.2);
         const put=(sprite,lift,tall)=>{
-          sprite.position.set(head.x,head.y+lift*grow,head.z);
+          sprite.position.set(head.x+aside,head.y+lift*grow,head.z);
           const map=sprite.material.map.image;sprite.scale.set(tall*grow*map.width/map.height,tall*grow,1);
         };
         put(name,.62,.17);
-        roles.forEach((sprite,r)=>{sprite.visible=r===role;put(sprite,.42,.15)});
+        roles.forEach((sprite,r)=>{sprite.visible=String(r)===role;put(sprite,.42,.15)});
       });
     },
     dispose(){k.dispose()},

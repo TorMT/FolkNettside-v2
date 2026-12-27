@@ -171,13 +171,13 @@ const team=[
     skjer:"Avtal plasser, signaler og rekkefølge før dere går uti. Øv etter instruktørens plan.",
     keys:[{}],move:1},
   {name:"Ventil",gjor:"Dykker 1 øver på å nå ventilen. Dykker 2 holder seg klar til å hjelpe, og dykker 3 passer dybde og retning.",
-    skjer:"Laget blir liggende samlet, så den som øver slipper å tenke på hvor de andre er.",keys:[{r1:0,r2:1,r3:2,valve:1},{valve:0}],move:1.8},
+    skjer:"Laget blir liggende samlet, så den som øver slipper å tenke på hvor de andre er.",keys:[{roles:"012",valve:1}],move:2.4},
   {name:"Maske",gjor:"Rollene går videre. Dykker 3 tømmer masken, dykker 1 holder seg tett ved, og dykker 2 passer dybde og retning.",
-    skjer:"Den som assisterer ser på den som øver, klar til å gripe inn.",keys:[{r1:1,r2:2,r3:0,mask:1},{mask:0}],move:1.8},
+    skjer:"Den som assisterer ser på den som øver, klar til å gripe inn.",keys:[{roles:"120",valve:0,mask:1}],move:2.4},
   {name:"Gassdeling",gjor:"Dykker 2 gir tegn for tom for gass. Dykker 1 gir hovedventilen og går over til reserven, og dykker 3 passer på.",
-    skjer:"Når oppgaven er gassdeling, har giveren og mottakeren hendene fulle. Den tredje holder oversikten.",keys:[{r1:1,r2:0,r3:2,share:.45},{share:1}],move:2.2},
+    skjer:"Når oppgaven er gassdeling, har giveren og mottakeren hendene fulle. Den tredje holder oversikten.",keys:[{roles:"102",mask:0,share:.45},{share:1}],move:2.2},
   {name:"Debrief",gjor:"Gå tilbake i formasjon. Etter dykket sier hver én ting som virket og én som skal øves.",
-    skjer:"Når alle har hatt alle rollene, vet hver enkelt hva de andre har å gjøre.",keys:[{share:0,r1:-1,r2:-1,r3:-1}],move:2},
+    skjer:"Når alle har hatt alle rollene, vet hver enkelt hva de andre har å gjøre.",keys:[{share:0,roles:""}],move:2},
 ];
 
 // ---- Drawings ----
@@ -224,7 +224,7 @@ export const sok={
     {id:"linje",name:"Linjesøk",base:{go:0,lanes:1},steps:lanes},
   ],
   draw(s,{narrow}){
-    const k=narrow?62:70,on=([x,z])=>[x*k,z*k],cam=frame(narrow);
+    const k=60,on=([x,z])=>[x*k,z*k],cam=frame(narrow);
     const samples=[];
     const end=Math.max(.001,s.go),step=s.lanes?.15:.01;
     for(let g=0;g<end;g+=step)samples.push(on(s.lanes?LANES.at(g):circleAt(g)));
@@ -261,7 +261,7 @@ export const beredskap={
     const o2=`<g transform="translate(-160 -16)"><rect x="-34" y="-8" width="68" height="44" rx="9" fill="#1f7a55" stroke="#e8f4fa" stroke-width="3"/><path d="M-34 -8l6 ${n1(-4-26*s.o2)}h56l6 ${n1(4+26*s.o2)}" fill="#279366" stroke="#e8f4fa" stroke-width="3"/>${label(0,22,"O₂",22,"middle")}</g>`;
     const sx=lerp(-85,120,s.send),sy=lerp(-6,42,s.send)+bob*s.send;
     const svg=sky+water+bubbles+quay+flag+o2+(s.send>0?line(`M-58 18Q${n1((sx-58)/2)} ${n1(sy+34)} ${n1(sx-14)} ${n1(sy+6)}`,"#f4f7f8",3):"")+head(sx,sy,"#ffb35c")+
-      head(lerp(250,40,s.home),42-bob,"#9aa3ab")+head(lerp(290,80,s.home),42+bob,"#9aa3ab")+
+      head(lerp(250,-20,s.home),42-bob,"#9aa3ab")+head(lerp(290,30,s.home),42+bob,"#9aa3ab")+
       clockFace(cam.x+cam.w-76,cam.y+76,s.kl)+(s.call>.5?label(-160,-80,"Ringer 113",24,"middle"):"")+(s.look>.5?label(170,4,"Bobler",22,"middle"):"");
     const corner=[cam.x+cam.w-76,cam.y+76,60];
     return {svg,cam,emit:[],divers:[],held:[],focus:[corner,[170,60,62],[-160,-80,70],[sx,sy,44],[-160,-6,56],[120,40,110]],hud:""};
@@ -270,7 +270,7 @@ export const beredskap={
 
 export const lag={
   id:"lag",title:"Tre dykkere i lag",floor:2000,
-  base:{r1:-1,r2:-1,r3:-1,valve:0,mask:0,share:0},steps:team,
+  base:{roles:"",valve:0,mask:0,share:0},steps:team,
   draw(s,{clock,narrow}){
     const cam=frame(narrow),emit=[];let svg="";
     // Three in a column, so that each has room for a name on a narrow screen too.
@@ -278,8 +278,8 @@ export const lag={
     places.forEach((place,i)=>{
       const d=rig({place:{x:place.x,y:place.y+breath(clock+i)*3,scale:.72},tone:i===1?1:0,
         hands:i===0&&s.valve>.5?[[120,-44],[180,38]]:i===2&&s.mask>.5?[[190,-30],[180,38]]:undefined});
-      const role=[s.r1,s.r2,s.r3][i];
-      svg+=d.svg+label(place.x-40,place.y-48,`Dykker ${i+1}${role>-.5?`: ${ROLES[Math.round(role)].toLowerCase()}`:""}`,22,"middle");
+      const role=ROLES[s.roles[i]];
+      svg+=d.svg+label(place.x-30,place.y-48,`Dykker ${i+1}${role?`: ${role.toLowerCase()}`:""}`,narrow?20:22,"middle");
       emit.push(...breathe(d,clock+i,`t${i}`));
     });
     const who=i=>[places[i].x+60,places[i].y,86];
