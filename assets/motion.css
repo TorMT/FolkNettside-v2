@@ -59,6 +59,7 @@ html[data-nav^="model"]::view-transition-new(root){animation:vt-fade-in var(--mo
 [role="tablist"]{position:relative}
 .tab-line{position:absolute;pointer-events:none;transform-origin:left;animation:tab-slide var(--motion) var(--motion-ease)}
 .tab-sliding>[role="tab"]{border-bottom-color:transparent!important}
+[role="tablist"]>[role="tab"]{transition-property:color,scale}
 @keyframes tab-slide{from{transform:translateX(var(--from-x)) scaleX(var(--from-scale))}}
 
 /* A pressed button gives way a little. */
