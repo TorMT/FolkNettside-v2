@@ -1,6 +1,6 @@
 {
   "title": "CMAS P3, teoriøving",
-  "version": 1,
+  "version": 2,
   "chapters": [
     {
       "id": "dykkeledelse",
@@ -43,1141 +43,1141 @@
     {
       "id": "p3-dykkeledelse-01",
       "chapter": "dykkeledelse",
-      "prompt": "Hva bør dykkelederen gjøre før gruppen går i vannet?",
+      "prompt": "Planen sier at du er overflateleder. En venn mangler makker og spør om du kan bli med uti. Hva svarer du?",
       "choices": [
-        "Dykke først for å vise vei",
-        "Sende alle ned samtidig uten å avtale noe på forhånd, så alle følger den første som går",
-        "Gå gjennom planen, og kontrollere at alle vet hvem som er i vannet.",
-        "Vente med planen til etter at dykket er gjennomført og alle er tilbake på land igjen"
+        "Ja, hvis du tar med mobilen i en tørrpose festet til bøya",
+        "Ja, hvis et av parene passer på journalen når de er kommet opp",
+        "Nei, du blir på land til alle parene er oppe og registrert",
+        "Ja, hvis dere holder dere nær land og er oppe før de andre"
       ],
       "answer": 2,
-      "explanation": "Planen er grunnlaget for hele dykket, og oversikt over hvem som er i vannet er det viktigste lederen har ansvar for.",
+      "explanation": "Overflatelederen skal kunne følge tidene og reagere med en gang. Det går bare fra land eller båt.",
       "optionExplanations": [
-        "Lederen skal bli på land og ha oversikt, ikke være i vannet først.",
-        "Uten avtale vet ingen hvor de skal eller når de skal opp.",
+        "En mobil i bøya hjelper ikke de andre parene når du selv ligger på bunnen.",
+        "Fram til de er oppe har ingen oversikten, og et par som nettopp har dykket er dårlig beredskap.",
         "Dette er riktig.",
-        "Planen må være klar før noen går i vannet."
+        "Du kan ikke slå alarm, ringe eller sende hjelp mens du selv er under vann, uansett hvor nær land du er."
       ]
     },
     {
       "id": "p3-dykkeledelse-02",
       "chapter": "dykkeledelse",
-      "prompt": "Når bør en dykkeleder avlyse dykket?",
+      "prompt": "I briefen sier en erfaren dykker at paret deres kan gå ti meter dypere enn resten. Makkeren virker usikker. Hva gjør du?",
       "choices": [
-        "Når alle har sagt at de har lyst",
-        "Når det har vært dykket på stedet tidligere, og alle husker at det gikk bra da",
-        "Når kaffen på land er tom og ingen har tenkt på å kjøpe mer til neste gang",
-        "Når forholdene ikke er som planlagt, eller noen i gruppen ikke er klar."
+        "Godtar det, siden den erfarne tar ansvar for makkeren",
+        "Holder paret på planens dybde, og lar ikke makkeren bli presset",
+        "Lar den erfarne gå dypere alene en kort stund og så komme tilbake",
+        "Godtar det hvis den erfarne har minst hundre loggførte dykk"
       ],
-      "answer": 3,
-      "explanation": "Avlysning skal skje når noe ikke stemmer med planen, selv om dykkerne ellers ønsker å dykke.",
+      "answer": 1,
+      "explanation": "Planen og beredskapen er laget for en bestemt dybde. Paret planlegges etter den som har minst margin.",
       "optionExplanations": [
-        "Lyst er ikke nok. Forholdene og folks form avgjør.",
-        "Tidligere dykk på stedet sier lite om dagens vann.",
-        "Dette har ingenting med sikkerheten å gjøre.",
-        "Dette er riktig."
+        "Makkeren får samme dybde, narkose og gassforbruk uansett hvem som sier at de tar ansvaret.",
+        "Dette er riktig.",
+        "Da har paret delt seg, og begge står uten hjelp mens de er fra hverandre.",
+        "Antall dykk endrer verken gassbehovet, beredskapen eller hva makkeren er klar for."
       ]
     },
     {
       "id": "p3-dykkeledelse-03",
       "chapter": "dykkeledelse",
-      "prompt": "Hvorfor skal dykkelederen ha oversikt over alle som er i vannet?",
+      "prompt": "En deltaker møter opp forkjølet og har slitt med å trykkutjevne hele uka. Hva gjør du?",
       "choices": [
-        "Slik at han kan føre dykkejournalen pent",
-        "Slik at han kan dykke sist og ta bilder av alle som kommer opp fra vannet",
-        "Slik at alle deltakerne må betale samme pris for dykket og utstyret",
-        "Slik at han vet hvem som mangler, hvis noen ikke kommer opp til avtalt tid."
+        "Lar dykkeren prøve seg ned og snu hvis øret begynner å gjøre vondt",
+        "Lar dykkeren stå over i dag, og setter opp parene på nytt",
+        "Ber dykkeren ta nesespray og gå saktere ned enn de andre",
+        "Setter dykkeren på et grunt dykk sammen med den ferskeste"
       ],
-      "answer": 3,
-      "explanation": "Uten oversikt vet ingen at noen er borte, og da går tid til spille før hjelp settes i gang.",
+      "answer": 1,
+      "explanation": "Forkjølelse og problemer med trykkutjevning gir fare for trykkskade i ører og bihuler. Det er bedre å stå over.",
       "optionExplanations": [
-        "Journalen er viktig, men oversikten er for å kunne reagere.",
-        "Lederen skal ha oversikt, ikke være den som fotograferer.",
-        "Pris har ingen sikkerhetsbetydning på dykket.",
-        "Dette er riktig."
+        "Skaden kan skje før smerten får dykkeren til å stoppe, og tette bihuler kan gi problemer på vei opp.",
+        "Dette er riktig.",
+        "Virkningen kan gå ut under dykket, og da risikerer dykkeren trykkskade på vei opp.",
+        "Trykkendringen er størst nær overflata, og den ferske får en makker som ikke er i form."
       ]
     },
     {
       "id": "p3-dykkeledelse-04",
       "chapter": "dykkeledelse",
-      "prompt": "Hva bør stå i dykkejournalen?",
+      "prompt": "Gruppen er to erfarne P3-dykkere og to som nettopp har tatt P1. Hvordan setter du opp dykket?",
       "choices": [
-        "Dato, sted, navn på deltakerne, dybde, tid og forhold.",
-        "Navnet på den som leier båten",
-        "Hva deltakerne spiste til lunsj og hvor lenge de satt i bilen før dykket",
-        "Hvor mange av dem som har kjøpt nytt utstyr de siste to årene"
+        "Hver fersk får en erfaren makker, og dybden følger de ferske",
+        "De ferske velger selv makker, siden de kjenner sine egne grenser best",
+        "De ferske dykker grunt sammen, mens de erfarne tar et dypere dykk",
+        "Alle fire går i ett lag til 30 m, så de ferske får se hvordan det gjøres"
       ],
       "answer": 0,
-      "explanation": "Journalen skal si hvem som var i vannet, hvor og hvor lenge. Det er det man trenger hvis noe skjer.",
+      "explanation": "Den minst erfarne bestemmer rammen for paret. En erfaren makker kan oppdage og løse problemer tidlig.",
       "optionExplanations": [
         "Dette er riktig.",
-        "Båtleie er ikke det journalen er til for.",
-        "Mat er uten betydning for sikkerheten på dykket.",
-        "Utstyrsinnkjøp hører ikke hjemme i journalen."
+        "Ferske dykkere vet ofte ikke hva de ikke kan, så det er lederens jobb å sette parene.",
+        "To ferske sammen har lite å hjelpe hverandre med hvis noe skjer.",
+        "30 m er dypere enn det en P1-dykker er utdannet til."
       ]
     },
     {
       "id": "p3-dykkeledelse-05",
       "chapter": "dykkeledelse",
-      "prompt": "En erfaren dykker vil gå dypere enn den avtalte planen. Hva gjør dykkelederen?",
+      "prompt": "Et par går i vannet. Hva må du ha notert for å vite når noe er galt?",
       "choices": [
-        "Lar det være, siden han vet best selv hva han tåler",
-        "Sier nei og holder seg til planen, også for den erfarne.",
-        "Sier ja hvis han lover å stige tidlig",
-        "Lar ham dykke alene, siden de andre kan vente på overflaten til han er ferdig"
+        "Tid opp og loggnummer, siden resten sto i påmeldingen",
+        "Navn og utstyr, siden tidene kan leses av computeren etterpå",
+        "Navn, tid ned, avtalt tid opp og planlagt største dybde",
+        "Navn og sertifikatnivå, siden dybden og tiden ble sagt i briefen"
       ],
-      "answer": 1,
-      "explanation": "En plan som bare gjelder for de uerfarne er ingen plan. Lederen må holde den samme grensen for alle.",
+      "answer": 2,
+      "explanation": "Med tid ned og avtalt tid opp ser du med en gang når et par er forsinket. Kommer det til søk, må du vite hvor dypt de skulle.",
       "optionExplanations": [
-        "Erfaring gjør ikke planen unødvendig. Gruppen skal følge den samme planen.",
+        "Tid opp kommer for sent til å varsle deg, og loggnummeret sier ingenting om paret.",
+        "Computeren er med dykkeren ned, så den hjelper ikke deg mens du venter på paret.",
         "Dette er riktig.",
-        "Et løfte om å stige tidlig endrer ikke risikoen ved større dybde.",
-        "En dykker som dykker alene er verre enn en som dykker dypere."
+        "Det som ble sagt i briefen er fort glemt, og uten tid ned vet du ikke når fristen går ut."
       ]
     },
     {
       "id": "p3-dykkeledelse-06",
       "chapter": "dykkeledelse",
-      "prompt": "Hva er en debrief?",
+      "prompt": "Et par holdt på å gå tom for gass, men kom greit opp. Hvordan tar du det på debriefen?",
       "choices": [
-        "Gjennomgang av utstyret før dykket",
-        "En samtale etter dykket der gruppen går gjennom hva som skjedde.",
-        "En påmelding til neste kurs",
-        "Sjekk av luftflasker i bilen på vei hjem fra stedet"
+        "Lar det ligge, siden det gikk bra og paret vet hva de gjorde galt",
+        "Noterer det for deg selv og tar det opp hvis det skjer en gang til",
+        "Peker ut foran alle hvem som gjorde feilen, så de andre husker den",
+        "Går gjennom hva som skjedde og hva dere endrer, uten å henge ut noen"
       ],
-      "answer": 1,
-      "explanation": "Debrief er samtalen etterpå der man lærer av det som skjedde, både det som gikk bra og det som ikke gikk bra.",
+      "answer": 3,
+      "explanation": "Debriefen skal gjøre neste dykk tryggere. Det krever at folk tør å fortelle hva som faktisk skjedde.",
       "optionExplanations": [
-        "Det kalles sjekk før dykk, ikke debrief.",
-        "Dette er riktig.",
-        "Påmelding er administrasjon og ikke en samtale om dykket.",
-        "Bilflasker er en praktisk oppgave, ikke en gjennomgang."
+        "Da lærer ingen andre av det, og du vet ikke om planen eller briefen var årsaken.",
+        "Neste gang kan det ende verre, og forklaringen er glemt.",
+        "Uthenging gjør at folk skjuler feil neste gang.",
+        "Dette er riktig."
       ]
     },
     {
       "id": "p3-dykkeledelse-07",
       "chapter": "dykkeledelse",
-      "prompt": "Hvordan bør dykkelederen behandle en ny dykker i gruppen?",
+      "prompt": "Planen forutsetter at båten kan hente dykkere. Vinden har økt, og båtføreren tror ikke det går. Hva gjør du?",
       "choices": [
-        "Gi klare oppgaver og følge med på vedkommende oftere enn de andre.",
-        "La vedkommende dykke alene for å lære fort",
-        "Gi samme oppgaver som de andre, uten ekstra oppfølging underveis i dykket",
-        "Hold vedkommende utenfor planen til neste dag"
+        "Gjennomfører med kortere bunntid, så båten venter kortere",
+        "Gjennomfører, men ber alle komme opp langs ankertauet",
+        "Avlyser, eller flytter til et sted der en trygg plan holder",
+        "Lar det mest erfarne paret gå først og ser hvordan det går"
       ],
-      "answer": 0,
-      "explanation": "En ny dykker trenger tydelige oppgaver og mer oppmerksomhet, fordi det er der feil oppstår oftest.",
+      "answer": 2,
+      "explanation": "Når en forutsetning for planen faller bort, gjelder ikke planen lenger.",
       "optionExplanations": [
+        "Kortere dykk gjør ikke henting mulig i den sjøen som er.",
+        "Mister et par tauet, kommer de opp et sted der båten ikke kan hente dem.",
         "Dette er riktig.",
-        "Alene er den nye dykkeren mest utsatt, ikke best lært.",
-        "Samme oppgaver uten oppfølging gjør at man ikke ser problemer tidlig.",
-        "Å holde noen utenfor planen gir ingen trygghet."
+        "Da prøver du ut en plan du allerede vet mangler en forutsetning, med folk i vannet."
       ]
     },
     {
       "id": "p3-planlegging-01",
       "chapter": "planlegging",
-      "prompt": "Hva bør en brief dekke?",
+      "prompt": "Makkerens computer gir kortere nullstopptid enn din. Hva planlegger dere etter?",
       "choices": [
-        "Hvem som skal kjøre bilen hjem etter dykket",
-        "Historien om stedet, og lokale legender om hva som ligger på bunnen der",
-        "Dybde, tid, par, snugass og hva gruppen gjør ved avvik.",
-        "Bestillingen av mat til lunsj"
+        "Snittet av de to, siden begge er godkjent",
+        "Hver sin computer, og den med mest tid venter litt grunnere",
+        "Den nyeste computeren, siden den har den beste algoritmen",
+        "Den mest forsiktige av de to, gjennom hele dykket"
       ],
-      "answer": 2,
-      "explanation": "En brief skal gjøre at alle vet hva som skal skje, og hva de gjør når noe ikke går etter planen.",
+      "answer": 3,
+      "explanation": "Et par holder sammen, så den korteste tiden gjelder begge.",
       "optionExplanations": [
-        "Hjemkjøring er ikke en del av selve dykkeplanen.",
-        "Historie kan være interessant, men er ikke sikkerhetsinformasjon.",
-        "Dette er riktig.",
-        "Mat er ikke en del av en dykkebrief."
+        "Et snitt betyr at den ene dykker forbi grensen sin egen computer setter.",
+        "Da deler dere paret for å utnytte noen ekstra minutter.",
+        "Alder sier ikke hvor forsiktig computeren er, og makkeren har sin egen belastning å følge.",
+        "Dette er riktig."
       ]
     },
     {
       "id": "p3-planlegging-02",
       "chapter": "planlegging",
-      "prompt": "Hvorfor planlegges et dykk etter den minst erfarne i gruppen?",
+      "prompt": "Makkeren foreslår: «Vi snur når en av oss begynner å få lite gass.» Hva mangler?",
       "choices": [
-        "Fordi den mest erfarne ikke trenger noen plan",
-        "Fordi planen da blir kortere og enklere å skrive ned på en side",
-        "Fordi alle da kan følge planen, også når noen går tregere enn andre.",
-        "Fordi dykkelederen da slipper å lage brief til de andre"
+        "Et bestemt snutrykk for hver av dere, regnet ut på forhånd",
+        "Et fast trykk på 50 bar, som passer alle flasker",
+        "Ingenting, når computeren viser hvor lenge gassen varer",
+        "Ingenting, så lenge begge er erfarne nok til å kjenne det på seg"
       ],
-      "answer": 2,
-      "explanation": "Planen må passe den som har minst margin, slik at ingen blir satt i en situasjon de ikke kan håndtere.",
+      "answer": 0,
+      "explanation": "Snutrykket må være et tall begge kjenner før dere går ned. Det avhenger av dybde, forbruk og flaskestørrelse.",
       "optionExplanations": [
-        "Også den mest erfarne skal følge planen.",
-        "Enkelhet er ikke grunnen. Det er at alle klarer planen.",
         "Dette er riktig.",
-        "Brief er fortsatt nødvendig, uansett hvem planen gjelder."
+        "50 bar er ikke nok til å bringe to dykkere opp fra dypet med en vanlig flaske.",
+        "Computeren regner vanligvis bare på din egen gass, ikke på det makkeren trenger.",
+        "På dypet er dømmekraften svekket, og «lite» betyr noe ulikt for to dykkere."
       ]
     },
     {
       "id": "p3-planlegging-03",
       "chapter": "planlegging",
-      "prompt": "Hva bør sjekkes før dykket?",
+      "prompt": "Dere skal dykke i et sund med sterk tidevannsstrøm. Når legger dere dykket?",
       "choices": [
-        "Hvilken musikk som spilles på båten",
-        "Vær, vind, strøm, sikt og hvordan vannet ser ut.",
-        "Hvor mange som har sendt meldinger i gruppechatten den siste uken",
-        "Om kafeen i havna har åpent denne dagen"
+        "Rundt høyvann, siden strømmen alltid er svakest når vannet står høyest",
+        "Midt mellom flo og fjære, når vannet renner jevnt",
+        "Rundt strømstille, funnet med tabell og lokalkunnskap",
+        "Når det ser stille ut fra land, uansett hva tabellen sier"
       ],
-      "answer": 1,
-      "explanation": "Forholdene på dagen avgjør om planen holder. Vær, vind og strøm må sjekkes like før dykket.",
+      "answer": 2,
+      "explanation": "Strømstille varer kort og følger ikke alltid høy- og lavvann. Bruk strøm- og tidevannsdata sammen med folk som kjenner stedet.",
       "optionExplanations": [
-        "Musikk har ingen betydning for forholdene under vann.",
+        "I sund kommer strømstille ofte til andre tider enn høyvann.",
+        "Midt mellom flo og fjære er strømmen ofte på sitt sterkeste.",
         "Dette er riktig.",
-        "Meldinger sier ingenting om forholdene på stedet.",
-        "Kafeen påvirker ikke sikkerheten på dykket."
+        "Overflata kan se rolig ut rett før strømmen snur og øker under vann."
       ]
     },
     {
       "id": "p3-planlegging-04",
       "chapter": "planlegging",
-      "prompt": "Når skal gassbeholdningen kontrolleres?",
+      "prompt": "Dere skal dykke på et nytt sted langt fra vei. Hva må alarmplanen si for at hjelpen finner dere?",
       "choices": [
-        "Bare etter at dykket er ferdig og alle er kommet opp",
-        "Bare hvis en dykker klager over lufta når han er under vann",
-        "Når den første dykkeren kommer opp på båten igjen",
-        "Før dykket, og igjen før gruppen går i vannet."
+        "Dykkelederens adresse og nummeret til styret",
+        "Nøyaktig posisjon og kjøreveien til et avtalt møtepunkt",
+        "Navnet på klubben og hvem som har nøkkelen til kompressoren",
+        "Kallenavnet dykkerne bruker på stedet, siden AMK kjenner dykkeplassene"
       ],
-      "answer": 3,
-      "explanation": "En gassbeholdning som ikke er sjekket før dykket kan gi en nedtur som ingen har planlagt.",
+      "answer": 1,
+      "explanation": "Ring 113 med posisjonen klar. Et møtepunkt ved vei sparer tid når stedet er vanskelig å finne.",
       "optionExplanations": [
-        "Da er det for sent å oppdage en lav flaske.",
-        "Klager kommer ofte for sent. Kontrollen skal gjøres på forhånd.",
-        "Da er gruppen allerede i vannet uten at noen har sjekket.",
-        "Dette er riktig."
+        "Ingen av delene peker på stedet der ulykken skjer.",
+        "Dette er riktig.",
+        "Ambulansen trenger å vite hvor den skal, ikke hvem dere er.",
+        "AMK kan ikke regne med å kjenne lokale navn på dykkeplasser."
       ]
     },
     {
       "id": "p3-planlegging-05",
       "chapter": "planlegging",
-      "prompt": "Hva er et par?",
+      "prompt": "Gassregnestykket viser at 10 liter ikke rekker til dykket dere vil gjøre på 35 m. Hva gjør dere?",
       "choices": [
-        "To dykkere som dykker i hver sin retning for å dekke mer område",
-        "To dykkere som holder kontakt og passer på hverandre.",
-        "To dykkere som ikke må ha samme utstyr, så lenge de har det samme nivået",
-        "To dykkere som bytter plass hver gang de stiger"
+        "Beholder planen og går opp når computeren viser null minutter",
+        "Beholder planen og puster roligere enn regnet med",
+        "Endrer dybde, tid eller flaske til regnestykket går opp",
+        "Beholder planen og avtaler at makkeren deler hvis det blir knapt"
       ],
-      "answer": 1,
-      "explanation": "Et par er sikkerheten: den ene ser etter den andre, og begge vet hvor den andre er.",
+      "answer": 2,
+      "explanation": "Planen må passe gassen dere faktisk har, med reserven urørt.",
       "optionExplanations": [
-        "Paret skal holde kontakt, ikke skille lag.",
+        "Nullstopptiden sier ingenting om hvor mye gass dere har.",
+        "Forbruket øker ofte på dypet av kulde, arbeid og stress.",
         "Dette er riktig.",
-        "Utstyret kan være ulikt, men paret må holde kontakt.",
-        "Byttes plass hele tiden mister man kontakten."
+        "Reserven er for uhell, ikke en del av gassen dere planlegger å bruke."
       ]
     },
     {
       "id": "p3-planlegging-06",
       "chapter": "planlegging",
-      "prompt": "En deltaker sier at han er klar, men virker sliten. Hva gjør dykkelederen?",
+      "prompt": "Dere planlegger to dykk samme dag, ett til 30 m og ett til 18 m. Hva er det vanlige rådet?",
       "choices": [
-        "Sier det er greit, siden han sa det selv",
-        "Gir ham en ekstra vekt for å holde seg nede lenger i vannet enn planen sier",
-        "Lar ham dykke dypere for å slippe å stige ofte under dykket",
-        "Lar ham være i land eller ta en kortere rolle, til han er klar."
+        "Det dypeste sist, så nitrogenet fra det første presses ut igjen",
+        "Det dypeste først, og så en god overflatepause imellom",
+        "Rekkefølgen er likegyldig så lenge ingen av dykkene får stopp",
+        "Det grunne først, så kroppen venner seg til det"
       ],
-      "answer": 3,
-      "explanation": "Tegn på at en dykker er sliten skal tas alvorlig, og da er det lederen som bestemmer.",
+      "answer": 1,
+      "explanation": "Med det dypeste først får dere mer margin på dykk nummer to. Overflatepausen lar kroppen skille ut nitrogen.",
       "optionExplanations": [
-        "Selvrapportering er ikke nok når tegnene er tydelige.",
-        "Ekstra vekt gjør ikke en sliten dykker tryggere.",
-        "Dypere dykk gjør en sliten dykker mer utsatt.",
-        "Dette er riktig."
+        "Større dybde gjør at du tar opp mer nitrogen, ikke at du kvitter deg med det.",
+        "Dette er riktig.",
+        "Restnitrogenet fra det første dykket påvirker hvor mye tid du får på det neste.",
+        "Kroppen venner seg ikke til nitrogenet, og det grunne dykket gir bare mindre margin til det dype."
       ]
     },
     {
       "id": "p3-planlegging-07",
       "chapter": "planlegging",
-      "prompt": "Hva skal en alarmplan inneholde?",
+      "prompt": "Oksygenkofferten er med på turen. Hva bør være sjekket før noen går i vannet?",
       "choices": [
-        "Navn på alle båtene i havna",
-        "Hvilke andre dykkesteder som finnes i kommunen og hvor de ligger",
-        "Hvor mye gass hver deltaker har kjøpt til dykket",
-        "Nødnummer, sted eller posisjon, og hvem som ringer."
+        "At den er full, virker, og at noen på land kan bruke den",
+        "At kofferten er med, resten kan sjekkes hvis noe skjer",
+        "Ingenting, når den var forseglet sist",
+        "At den ligger innelåst i bilen, så ingen kommer borti den"
       ],
-      "answer": 3,
-      "explanation": "En alarmplan skal gjøre at hjelpen kan komme raskt, og det krever nummer, sted og en person som ringer.",
+      "answer": 0,
+      "explanation": "Oksygen må kunne gis med en gang. Det krever nok gass, utstyr som virker og en som kan bruke det.",
       "optionExplanations": [
-        "Båtnavn hjelper lite hvis man ikke vet hvor man er.",
-        "Andre steder er uten betydning når noe har skjedd.",
-        "Innkjøp er ikke en del av alarmplanen.",
-        "Dette er riktig."
+        "Dette er riktig.",
+        "Midt i en ulykke er det for sent å oppdage en tom flaske eller en del som mangler.",
+        "Ventiler og masker kan svikte, og noen må vite hvor den er og hvordan den brukes.",
+        "Oksygenet må være rett tilgjengelig ved vannet når det trengs."
       ]
     },
     {
       "id": "p3-ulykke-01",
       "chapter": "ulykke",
-      "prompt": "Hvilket nummer ringer du til ved behov for ambulanse i Norge?",
+      "prompt": "Par 2 er ti minutter over tiden. Du ser bobler ved bøya der de gikk ned. Hva gjør du?",
       "choices": [
-        "110",
-        "112",
-        "911",
-        "113"
+        "Venter fem minutter til, siden boblene viser at de fortsatt puster gass",
+        "Slår på stigen for å kalle dem opp, og vurderer å varsle når de svarer",
+        "Tar på utstyret og går ned selv, mens de andre på land venter",
+        "Setter i gang alarmplanen: beredskapsdykker ned og en som varsler"
       ],
       "answer": 3,
-      "explanation": "113 er nummeret for akutt medisinsk hjelp, og det er det du bruker ved ambulansebehov.",
+      "explanation": "Avtalt tid er grensen for når du handler. Boblene viser hvor søket skal starte, ikke at alt er bra.",
       "optionExplanations": [
-        "110 er nummeret til brannvesenet.",
-        "112 er politiets nødnummer.",
-        "911 er nødnummer i andre land, ikke i Norge.",
+        "Bobler kan komme fra en dykker i nød eller fra en regulator som blåser.",
+        "Du vet ikke om de hører det eller kan komme, og tiden går.",
+        "Da mister gruppen lederen, og ingen koordinerer hjelpen.",
         "Dette er riktig."
       ]
     },
     {
       "id": "p3-ulykke-02",
       "chapter": "ulykke",
-      "prompt": "Ved drukning, hva gjør du først hvis personen ikke puster?",
+      "prompt": "En dykker dras opp på brygga etter drukning og puster ikke. 113 er varslet. Hva gjør du?",
       "choices": [
-        "Starter med 30 brystkompresjoner med en gang, før noen innblåsninger",
-        "Gir to innblåsninger og venter på ambulansen før noe mer gjøres",
-        "Legger personen flatt og venter til han hoster",
-        "Gir fem innblåsninger, deretter 30 brystkompresjoner og 2 innblåsninger."
+        "To innblåsninger, så 15 kompresjoner og videre 15 og 2",
+        "30 kompresjoner først, så 2 innblåsninger og videre på samme måte",
+        "Fem innblåsninger, så 30 kompresjoner og 2 innblåsninger",
+        "Bare kompresjoner uten opphold til ambulansen er framme"
       ],
-      "answer": 3,
-      "explanation": "Ved drukning kommer problemet med lufta først, så fem innblåsninger før fortsatt HLR med 30 og 2.",
+      "answer": 2,
+      "explanation": "Ved drukning er oksygenmangel årsaken, derfor fem innblåsninger først. Deretter fortsetter du med 30 og 2.",
       "optionExplanations": [
-        "Ved drukning starter man med innblåsninger, ikke kompresjoner.",
-        "To innblåsninger er for lite, og man må fortsette med kompresjoner.",
-        "Å vente på at personen hoster er ikke førstehjelp.",
-        "Dette er riktig."
+        "15 og 2 er ikke rytmen for voksne ved førstehjelp.",
+        "Det er vanlig ved hjertestans på land, men ved drukning mangler kroppen oksygen og du starter med innblåsninger.",
+        "Dette er riktig.",
+        "Uten innblåsninger får ikke en druknet tilført oksygen."
       ]
     },
     {
       "id": "p3-ulykke-03",
       "chapter": "ulykke",
-      "prompt": "Hvorfor skal noen ringe 113 tidlig i en alvorlig ulykke?",
+      "prompt": "En time etter dykket har en dykker prikking i beina og er uvanlig trett. Hva gjør du?",
       "choices": [
-        "Fordi operatøren må se hvor båten er før dykket starter",
-        "Fordi dykkeren må dokumentere hendelsen først",
-        "Fordi det er best å vente til ulykken er over",
-        "Fordi hjelp tar tid, og den bør være på vei mens dere arbeider med personen."
+        "Tar dykkeren med ned igjen til 9 m for å presse bort boblene",
+        "Gir oksygen til plagene slipper, og avslutter så saken",
+        "Lar dykkeren sove det av, og ringer hvis det ikke går over",
+        "Legger dykkeren flatt, gir 100 prosent oksygen og ringer 113"
       ],
       "answer": 3,
-      "explanation": "Tiden fra varsel til hjelp fremme er ofte lang, så varselet må gå ut samtidig med førstehjelpen.",
+      "explanation": "Plager etter dykk skal regnes som trykkfallssyke til noe annet er avklart. Oksygen, flatt leie og varsling kommer med en gang.",
       "optionExplanations": [
-        "Operatøren trenger posisjonen nå, ikke før dykket.",
-        "Dokumentasjon kommer etter at hjelpen er varslet.",
-        "Venting gir hjelpen mindre tid til å komme frem.",
+        "Nytt dykk er ikke behandling og kan gjøre skaden mye verre.",
+        "Plagene kan komme tilbake, og dykkeren må vurderes av lege.",
+        "Prikking og uvanlig tretthet kan være trykkfallssyke, og utsettelse gir dårligere resultat.",
         "Dette er riktig."
       ]
     },
     {
       "id": "p3-ulykke-04",
       "chapter": "ulykke",
-      "prompt": "Et par er ikke oppe til avtalt tid. Hva gjør dykkelederen?",
+      "prompt": "Etter 20 minutter på oksygen sier dykkeren at alle plagene er borte. Hva gjør du?",
       "choices": [
-        "Venter et kvarter til før han gjør noe",
-        "Dykker selv ned uten å si fra til noen på båten",
-        "Varsler med en gang og sender avtalt redning.",
-        "Spør de andre om de har sett dem i vannet den siste tiden"
+        "Tar av masken og lar dykkeren hvile resten av dagen på land",
+        "Fortsetter med oksygen og får dykkeren vurdert av lege",
+        "Lar dykkeren kjøre hjem og ringe hvis plagene kommer tilbake",
+        "Tar av masken og dropper dykkene i morgen"
       ],
-      "answer": 2,
-      "explanation": "Når et par er over tiden er det varsling som gjelder, og ikke å vente og håpe at de dukker opp.",
+      "answer": 1,
+      "explanation": "Trykkfallssyke kan blusse opp igjen når oksygenet tas bort. Legen avgjør videre behandling.",
       "optionExplanations": [
-        "Å vente gir tid til å gå tapt når noen kan være i nød.",
-        "Lederen skal ikke dykke alene uten at noen vet det.",
+        "Bedring på oksygen betyr ikke at skaden er borte.",
         "Dette er riktig.",
-        "Spørsmål skal ikke erstatte varsling og avtalt redning."
+        "Plagene kan komme tilbake underveis, og da er dykkeren alene bak rattet.",
+        "Å avstå fra dykking er ikke nok; dykkeren trenger medisinsk vurdering nå."
       ]
     },
     {
       "id": "p3-ulykke-05",
       "chapter": "ulykke",
-      "prompt": "Hva bør tildeles én person i en hendelse?",
+      "prompt": "En dykker fekter i overflata fem meter fra båten, har revet av masken og hører ikke etter. Hva gjør du først?",
       "choices": [
-        "Å hente utstyr fra bilen til alle",
-        "Å ta bilder til klubbens nettside mens hendelsen pågår",
-        "Å skrive dykkejournal for neste dag",
-        "Å ringe 113 og gi informasjon, med navn og posisjon."
+        "Roper at dykkeren må puste rolig, og venter til det går over",
+        "Kaster ut noe som flyter med line, og roper «slipp vektene»",
+        "Hopper uti og tar tak forfra, så dykkeren ser hvem du er",
+        "Signaliserer til paret på bunnen at de må komme opp og hjelpe"
       ],
-      "answer": 3,
-      "explanation": "Når én person har ansvar for varslingen, blir den ikke glemt eller gjort to ganger av ulike personer.",
+      "answer": 1,
+      "explanation": "Oppdrift er det som haster. Hjelp fra båten gir dykkeren noe å holde i uten at du selv kommer i fare.",
       "optionExplanations": [
-        "Utstyr er viktig, men ikke det som skal gjøres først.",
-        "Bilder har ingen plass i en nødsituasjon.",
-        "Journalen kan vente til hjelpen er på vei.",
-        "Dette er riktig."
+        "Rop alene gir ikke oppdrift, og dykkeren kan gå under mens du venter.",
+        "Dette er riktig.",
+        "En dykker i panikk kan klamre seg til deg og dra deg under.",
+        "Paret på bunnen kan ikke nås raskt nok og skal ikke presses til rask oppstigning."
       ]
     },
     {
       "id": "p3-ulykke-06",
       "chapter": "ulykke",
-      "prompt": "Hvordan kan dykkelederen holde oversikt når et par er under vann?",
+      "prompt": "Du ringer 113 fra stranda om en savnet dykker. Hva sier du først?",
       "choices": [
-        "Ved å dykke med dem for å se selv",
-        "Ved å ikke ta med noen notater, så det blir enklere og raskere å gjøre",
-        "Med tidsbehold, og ved å vite hvem som er nede og når de skal være oppe.",
-        "Ved å la dem bestemme selv når de stiger opp til overflaten"
+        "Hvem som leder dykket og hvilken klubb dere er fra",
+        "Sertifikatet til dykkeren og antall loggførte dykk",
+        "Hvor dere er og hva som har skjedd, og holder linjen åpen",
+        "Flaskestørrelse, gassblanding og planlagt dybde, og så legger du på"
       ],
       "answer": 2,
-      "explanation": "Oversikt over tid og hvem som er nede gjør at man vet når noe er galt, lenge før det blir en krise.",
+      "explanation": "AMK trenger sted og hendelse for å sende riktig hjelp. Bli på linjen og følg veiledningen.",
       "optionExplanations": [
-        "Lederen skal ikke dykke med paret når han skal ha oversikt.",
-        "Uten notater mister lederen oversikten.",
+        "Ingenting av dette forteller AMK hvor de skal eller hva de skal sende.",
+        "Det kan bli spurt om senere, men hjelpen kan ikke sendes uten sted og hendelse.",
         "Dette er riktig.",
-        "Stigningen skal avtales på forhånd, ikke bestemmes av paret alene."
+        "Legg aldri på før AMK sier det; de har flere spørsmål og kan veilede."
       ]
     },
     {
       "id": "p3-ulykke-07",
       "chapter": "ulykke",
-      "prompt": "En dykker får panikk i vannet. Hva er det første som bør skje?",
+      "prompt": "En dykker skjøt ukontrollert opp fra 30 m, men sier at alt er bra. Hva gjør du?",
       "choices": [
-        "Han svømmer raskt opp uten å tømme vesten",
-        "Han slipper utstyret og prøver å svømme vekk fra stedet",
-        "Han dykker dypere for å roe seg",
-        "Han stopper, puster rolig, og gir makkeren tegn på at han trenger hjelp."
+        "Gjør ingenting ekstra, siden skader fra oppstigningen merkes med en gang",
+        "Sender dykkeren ned til 5 m i ti minutter for å ta igjen stoppet",
+        "Lar dykkeren dykke igjen etter en pause",
+        "Gir oksygen, holder øye med dykkeren og kontakter lege"
       ],
       "answer": 3,
-      "explanation": "Panikk blir verre av bevegelse i feil retning. Stopp, pust og tegn gir makkeren og lederen tid til å hjelpe.",
+      "explanation": "En rask oppstigning gir fare for både lungeskade og trykkfallssyke, også uten symptomer med en gang.",
       "optionExplanations": [
-        "Rask oppstigning uten kontroll øker faren.",
-        "Å slippe utstyret kan gjøre situasjonen verre.",
-        "Dypere dykk gir mer press og mindre kontroll.",
+        "Trykkfallssyke bruker ofte tid på å vise seg.",
+        "Å gå ned igjen etter en rask oppstigning kan gi en alvorligere skade.",
+        "Symptomer kan komme flere timer senere, så dagens dykking er over.",
         "Dette er riktig."
+      ]
+    },
+    {
+      "id": "p3-ulykke-08",
+      "chapter": "ulykke",
+      "prompt": "Det har skjedd en ulykke, og fem personer står rundt deg. Hvordan bruker du dem?",
+      "choices": [
+        "Roper at noen må ringe 113, og regner med at en av dem gjør det",
+        "Gir hver en bestemt oppgave og får bekreftet at den er forstått",
+        "Ber alle hjelpe til med førstehjelpen samtidig, så det går fortere",
+        "Gjør alt selv, siden du har mest erfaring og best oversikt"
+      ],
+      "answer": 1,
+      "explanation": "Navn og kvittering gjør at alt blir gjort én gang. Lederen bør ha hendene fri.",
+      "optionExplanations": [
+        "Når ingen er pekt ut, tror gjerne alle at en annen har ringt.",
+        "Dette er riktig.",
+        "Da blir det trangt rundt den skadde, og varsling og gruppekontroll blir glemt.",
+        "Med hendene fulle mister du oversikten, og oppgaver blir stående."
       ]
     },
     {
       "id": "p3-redning-01",
       "chapter": "redning",
-      "prompt": "Hva er det første du må sjekke før du redder en annen dykker?",
+      "prompt": "Du mister makkeren i dårlig sikt. Hva gjør du?",
       "choices": [
-        "At du selv er trygg, og at du har kontroll på eget utstyr.",
-        "At den skadde har fått ny luft",
-        "At båten er tom for folk, slik at det er plass til alle som kommer om bord",
-        "At dykkejournalen er ferdig skrevet før noen rører den skadde"
+        "Søker i omtrent ett minutt, og går så kontrollert opp",
+        "Blir liggende i ro der du sist så makkeren i fem minutter",
+        "Fortsetter etter planen til et avtalt punkt og venter der",
+        "Søker til du finner makkeren eller må snu"
       ],
       "answer": 0,
-      "explanation": "En redder som selv blir skadd kan ikke hjelpe, så egen sikkerhet kommer først.",
+      "explanation": "Et kort søk og så opp gir begge samme regel å følge. Møtes dere ikke i overflata, kan alarmen gå straks.",
       "optionExplanations": [
         "Dette er riktig.",
-        "Luft til den skadde kommer når redningen er trygg for deg selv.",
-        "Båtens bemanning er ikke det første som må sjekkes.",
-        "Journalen kan skrives etterpå."
+        "Makkeren går opp etter omtrent ett minutt, og du taper tid og gass.",
+        "Da dykker dere begge alene, og ingen i overflata vet om det.",
+        "Da kan det gå lang tid før noen får vite at makkeren er borte."
       ]
     },
     {
       "id": "p3-redning-02",
       "chapter": "redning",
-      "prompt": "Hvordan skal en dykker med mistenkt trykkfallssyke ligge mens han venter på hjelp?",
+      "prompt": "Du finner en bevisstløs dykker på bunnen med regulatoren i munnen. Hva gjør du?",
       "choices": [
-        "Sittende oppreist, slik at han får bedre pust",
-        "Med hodet ned, slik at blodet kommer til hjernen raskere",
-        "Flatt, med oksygen hvis du kan gi det.",
-        "På siden med bena hevet over hodet hele tiden"
+        "Tar ut regulatoren, så dykkeren ikke får mer gass i lungene",
+        "Holder regulatoren på plass og starter en kontrollert oppstigning",
+        "Bytter til din egen ekstra regulator og venter til dykkeren puster",
+        "Slipper vektene, så dykkeren flyter fort opp av seg selv"
       ],
-      "answer": 2,
-      "explanation": "Flatt leie og oksygen er tiltakene du gjør før hjelpen kommer, med mindre du har en annen instruksjon.",
+      "answer": 1,
+      "explanation": "Dykkeren må opp, og regulatoren skal bli der den er. Kontroll på farten beskytter dere begge.",
       "optionExplanations": [
-        "Oppreist leie er ikke riktig ved mistenkt trykkfallssyke.",
-        "Hodet ned er ikke en behandling for trykkfallssyke.",
+        "Regulatoren beskytter mot vann, og uten den kan dykkeren ikke puste inn gass.",
         "Dette er riktig.",
-        "Den stillingen har ingen plass i behandlingen."
+        "Venting på bunnen forlenger oksygenmangelen, og å bytte regulator gir fare for vann i luftveien.",
+        "En ukontrollert oppstigning gir fare for lungeskade, og ingen holder luftveien."
       ]
     },
     {
       "id": "p3-redning-03",
       "chapter": "redning",
-      "prompt": "Når bør oksygen gis til en dykker med mistenkt trykkfallssyke?",
+      "prompt": "Du hever en bevisstløs dykker, og på 12 m begynner farten å øke. Hva gjør du?",
       "choices": [
-        "Først etter flere timer med hvile",
-        "Bare hvis dykkeren er bevisst og ber om det uttrykkelig",
-        "Når dykkeren er på land og har tørket seg og skiftet klær",
-        "Så tidlig som mulig, og før hjelpen kommer."
+        "Lar farten gå, siden dykkeren må til overflata så raskt som mulig",
+        "Sparker nedover og lar vesten være som den er",
+        "Fyller mer gass i din egen vest, så du styrer dere begge bedre",
+        "Slipper ut gass i små porsjoner til farten er under kontroll"
       ],
       "answer": 3,
-      "explanation": "Trykkfallssyke behandles tidlig, og oksygen er et av tiltakene som ikke bør vente.",
+      "explanation": "Gassen utvider seg mest nær overflata. Du må tømme tidlig og ofte for å beholde kontrollen.",
       "optionExplanations": [
-        "Hvile løser ikke trykkfallssyke, og tiden teller.",
-        "Oksygen gis også til den som ikke ber om det.",
-        "Da har man allerede tapt tid som betyr mye.",
+        "En for rask oppstigning kan gi lungeskade og trykkfallssyke hos dere begge.",
+        "Gassen fortsetter å utvide seg, og beina klarer ikke å holde imot lenge.",
+        "Mer gass gir mer oppdrift og enda høyere fart.",
         "Dette er riktig."
       ]
     },
     {
       "id": "p3-redning-04",
       "chapter": "redning",
-      "prompt": "Hvorfor skal en redningsdykker være rolig?",
+      "prompt": "Du får en bevisstløs dykker til overflata, 100 m fra land. Hva gjør du først?",
       "choices": [
-        "Fordi rolige dykkere alltid kommer først opp til overflaten",
-        "Fordi det gjør at vannet blir mindre kaldt",
-        "Fordi det holder hendelsen hemmelig for klubben og andre dykkere",
-        "En nervøs redningsdykker bruker mer luft og gjør raskere feil."
+        "Sikrer flyt på dere begge, varsler og åpner luftveien",
+        "Tar av deg ditt eget utstyr først, så du kan svømme fortere",
+        "Tauer til land og venter med å varsle til dere er framme",
+        "Starter kompresjoner i vannet før du tauer"
       ],
-      "answer": 3,
-      "explanation": "Stress gir raskere pust og flere feil, og da blir både redningen og luften verre.",
+      "answer": 0,
+      "explanation": "Flyt, varsling og luftvei kommer først. Deretter gir du innblåsninger hvis du har øvd på det, og får dykkeren på land.",
       "optionExplanations": [
-        "Rolighet handler om kontroll, ikke om å komme først opp.",
-        "Ro påvirker ikke vanntemperaturen.",
-        "Ro handler om sikkerhet, ikke om hemmelighold.",
-        "Dette er riktig."
+        "Dette er riktig.",
+        "Utstyret gir deg oppdrift, og det haster mer å sikre den bevisstløse.",
+        "Da starter hjelpen mange minutter senere enn den kunne.",
+        "Kompresjoner virker ikke uten fast underlag."
       ]
     },
     {
       "id": "p3-redning-05",
       "chapter": "redning",
-      "prompt": "Hva skjer med luften i kroppen og utstyret under oppstigning?",
+      "prompt": "På 30 m puster makkeren fort, stirrer og svarer sent på signaler. Hva gjør du?",
       "choices": [
-        "Gassen utvider seg, og volumet øker når trykket faller.",
-        "Gassen trekker seg sammen, og trykket øker",
-        "Volumet er det samme hele veien opp til overflaten",
-        "Luften forsvinner fra vesten etter noen meter"
+        "Gir makkeren avstand til pusten roer seg",
+        "Svømmer videre i rolig tempo, så makkeren får annet å tenke på",
+        "Får kontakt, stopper og går rolig grunnere sammen",
+        "Signaliserer opp og går til overflata så fort dere klarer"
       ],
-      "answer": 0,
-      "explanation": "Når trykket på gassen faller, blir den større. Det er grunnen til at man ikke må holde pusten på vei opp.",
+      "answer": 2,
+      "explanation": "Stopp og nærkontakt demper stresset, og grunnere vann gir mindre narkose og lettere pust.",
       "optionExplanations": [
+        "Uten hjelp kan stresset gå over i panikk.",
+        "Arbeid og dybde øker forbruket og narkosen som kan ligge bak.",
         "Dette er riktig.",
-        "Når trykket faller, utvider gassen seg og trekker seg ikke sammen.",
-        "Volumet endrer seg med trykket hele veien opp.",
-        "Gassen forsvinner ikke. Den utvider seg."
+        "Rask oppstigning gir ny fare og kan utløse panikken."
       ]
     },
     {
       "id": "p3-redning-06",
       "chapter": "redning",
-      "prompt": "Hvorfor kan en dykker med lungeskade få skader ved rask oppstigning?",
+      "prompt": "På 35 m gir makkeren tegn for tom for gass. Hva gjør du?",
       "choices": [
-        "Blodet blir for tynt, og lungene fylles av vann",
-        "Brystkassen blir for stiv til at lungene kan åpnes og utvide seg i det hele tatt",
-        "Luft kan presse seg inn i blodet eller rundt lungene.",
-        "Musklene i ryggen blir for slappe til å holde kroppen oppe i vannet"
+        "Peker mot overflata, så makkeren kan gjøre en fri oppstigning",
+        "Gir regulator og fortsetter til snupunktet mens dere deler",
+        "Gir regulator, tar godt grep og starter oppstigningen",
+        "Sjekker makkerens ventil og manometer først"
       ],
       "answer": 2,
-      "explanation": "Gassen som utvider seg på vei opp kan skade lungene, og det er derfor oppstigningen må være rolig.",
+      "explanation": "Gass kommer først, så grep om hverandre og oppstigning. Gassdeling på dypet er alltid slutten på dykket.",
       "optionExplanations": [
-        "Det er ikke mekanismen ved lungeskade under oppstigning.",
-        "Det er ikke grunnen til skaden.",
+        "En fri oppstigning fra 35 m er svært risikabel når du har gass å dele.",
+        "To dykkere på én flaske på dypet tømmer den fort, så dykket er over.",
         "Dette er riktig.",
-        "Muskelsvakhet er ikke årsaken til lungeskade."
+        "Makkeren trenger gass med en gang; feilsøking kan vente."
       ]
     },
     {
       "id": "p3-redning-07",
       "chapter": "redning",
-      "prompt": "Hva er riktig rekkefølge i overflata etter heving av en dykker?",
+      "prompt": "Du utpeker en beredskapsdykker før et dypt dykk. Hva er riktig beredskap?",
       "choices": [
-        "Gi oksygen først, og varsle etter at dykkeren er i båten",
-        "Sjekk pust og bevissthet, varsle, og start førstehjelp ved behov.",
-        "Vent med varsling til alle har tatt av utstyret sitt",
-        "Ta av utstyret til den skadde før noe annet gjøres"
+        "Den som sist kom opp fra dypet, siden vedkommende allerede er våt",
+        "Ute på et eget dykk, men kan tilkalles med signal",
+        "Utstyret ligger klart i bilen, og dykkeren hjelper til med annet",
+        "Påkledd og klar på land, med line og en egen linepasser"
       ],
-      "answer": 1,
-      "explanation": "Pust og bevissthet sjekkes først, og hjelpen varsles samtidig som førstehjelpen starter.",
+      "answer": 3,
+      "explanation": "Beredskapen skal kunne være i vannet på kort tid. Linepasseren holder oversikt over hvor dykkeren søker.",
       "optionExplanations": [
-        "Varsling skal ikke vente til etter oksygen.",
-        "Dette er riktig.",
-        "Varsling skal ikke vente på utstyr.",
-        "Utstyr kan tas av, men først må pust og bevissthet sjekkes."
+        "Nylig dykking gir restnitrogen, lite gass og en sliten dykker.",
+        "En som selv er under vann kan ikke nås eller sendes ned raskt.",
+        "Det tar mange minutter å rigge og kle på seg når det først haster.",
+        "Dette er riktig."
       ]
     },
     {
       "id": "p3-dybde-01",
       "chapter": "dybde",
-      "prompt": "Hva er dybdegrensen for P3 i det norske opplegget?",
+      "prompt": "Dere har nitrox med 32 % oksygen, og grensen er 1,4 bar. Hva er største dybde, rundet ned til hele meter?",
       "choices": [
-        "30 m",
-        "40 m.",
-        "50 m",
-        "60 m, slik at dykkeren kan få se mer av bunnen og vraket på dypet"
+        "40 m",
+        "43 m",
+        "56 m",
+        "33 m"
       ],
-      "answer": 1,
-      "explanation": "P3 har 40 m som grense, og det er dypere enn P2 med 30 m.",
+      "answer": 3,
+      "explanation": "1,4 / 0,32 = 4,375 bar totalt. Trekk fra 1 bar og gang med 10, det gir 33 m rundet ned.",
       "optionExplanations": [
-        "30 m er dybdegrensen for P2.",
-        "Dette er riktig.",
-        "50 m er ikke en dybdegrense for P3.",
-        "60 m er ikke en dybdegrense for P3."
+        "40 m gir 1,6 bar oksygen, som er over grensen i oppgaven.",
+        "Her er det glemt å trekke fra 1 bar for lufta over vannet.",
+        "Dette er grensen for luft med 21 prosent oksygen.",
+        "Dette er riktig."
       ]
     },
     {
       "id": "p3-dybde-02",
       "chapter": "dybde",
-      "prompt": "Hvor fort bør du høyst stige?",
+      "prompt": "Hva er oksygentrykket når du puster nitrox med 30 % oksygen på 30 m?",
       "choices": [
-        "Høyst 9 m i minuttet.",
-        "Høyst 18 m i minuttet",
-        "Så fort som man har lyst til, så lenge man holder kontakt med makkeren",
-        "Bare så lenge man har luft igjen i flasken og vesten er tom"
+        "1,2 bar",
+        "0,84 bar",
+        "0,9 bar",
+        "2,8 bar"
       ],
       "answer": 0,
-      "explanation": "Maksimal oppstigningshastighet er 9 m i minuttet, og det gir kroppen tid til å bli kvitt gass.",
+      "explanation": "Trykket på 30 m er 4 bar, og 0,30 × 4 = 1,2 bar.",
       "optionExplanations": [
         "Dette er riktig.",
-        "18 m i minuttet er for raskt.",
-        "Fart skal begrenses, ikke bestemmes av lyst.",
-        "Luft er ikke grensen for oppstigningshastigheten."
+        "Dette er oksygentrykket med luft på 30 m.",
+        "Her er trykket satt til 3 bar, men på 30 m er det 4 bar.",
+        "Dette er nitrogentrykket i blandingen."
       ]
     },
     {
       "id": "p3-dybde-03",
       "chapter": "dybde",
-      "prompt": "Hva er trykket på 30 m, regnet ut med 1 + dybde/10 bar?",
+      "prompt": "Du bruker 18 liter i minuttet i overflata. Hvor mye bruker du på 30 m med samme arbeid?",
       "choices": [
-        "4 bar.",
-        "3 bar",
-        "5 bar",
-        "30 bar, siden trykket er like stort som dybden i meter"
+        "540 liter i minuttet",
+        "90 liter i minuttet",
+        "72 liter i minuttet",
+        "54 liter i minuttet"
       ],
-      "answer": 0,
-      "explanation": "1 + 30/10 = 4 bar. Kontroll: 30 m er tre ganger 10 m, og hver 10 m gir en bar i tillegg til overflatetrykket. Det gir 1 + 3 = 4.",
+      "answer": 2,
+      "explanation": "Trykket på 30 m er 4 bar, så hvert pust tar fire ganger så mye gass: 18 × 4 = 72 liter.",
       "optionExplanations": [
+        "Her er forbruket ganget med dybden i meter i stedet for med trykket.",
+        "90 liter tilsvarer 5 bar, altså 40 m.",
         "Dette er riktig.",
-        "3 bar gir 20 m. 1 + 30/10 gir 4.",
-        "5 bar gir 40 m.",
-        "Dybde og trykk er ikke det samme tallet. 30 m gir 4 bar."
+        "Her er trykket satt til 3 bar; du har glemt lufta over vannet."
       ]
     },
     {
       "id": "p3-dybde-04",
       "chapter": "dybde",
-      "prompt": "Hva er trykket på 40 m?",
+      "prompt": "En dykker tok to dykk uten dekompresjonsstopp lørdag og var sist oppe kl. 15. Kan dykkeren fly søndag kl. 07?",
       "choices": [
-        "4 bar",
-        "40 bar, siden trykket er like stort som dybden i meter",
-        "5 bar.",
-        "6 bar"
+        "Nei, det er 16 timer, og etter flere dykk bør det gå minst 18",
+        "Ja, kabinen har trykk, så flyturen påvirker ikke nitrogenet",
+        "Ja, det holder når ingen av dykkene hadde dekompresjonsstopp",
+        "Ja, det er mer enn 12 timer siden siste dykk, og det holder alltid"
       ],
-      "answer": 2,
-      "explanation": "1 + 40/10 = 5 bar. Kontroll: 40 m er fire ganger 10 m, og 1 + 4 = 5.",
+      "answer": 0,
+      "explanation": "Fra kl. 15 til kl. 07 er det 16 timer. Etter flere dykk bør det gå minst 18 timer før flyging.",
       "optionExplanations": [
-        "4 bar gir 30 m.",
-        "Dybde og trykk er ikke det samme tallet. 40 m gir 5 bar.",
         "Dette er riktig.",
-        "6 bar gir 50 m."
+        "Kabintrykket er lavere enn ved havflata, og det kan gi bobler.",
+        "Regelen på 18 timer gjelder nettopp flere dykk uten stopp.",
+        "12 timer er minstetiden etter ett enkelt dykk, ikke etter flere."
       ]
     },
     {
       "id": "p3-dybde-05",
       "chapter": "dybde",
-      "prompt": "Hvilken dybde har trykket 3 bar?",
+      "prompt": "På 38 m begynner makkeren å fnise og glemmer å svare på signaler. Hva gjør du?",
       "choices": [
-        "30 m",
-        "20 m.",
-        "3 m",
-        "12 m, som er et tall mellom 10 og 15 meter"
+        "Får makkeren til å puste fortere for å skifte ut nitrogenet",
+        "Blir på dybden og venter til makkeren har vent seg til rusen",
+        "Går grunnere sammen til hodet klarner, og vurderer å avslutte",
+        "Tar makkeren rett til overflata uten stopp for å få bort rusen"
       ],
-      "answer": 1,
-      "explanation": "3 = 1 + 20/10, altså 20 m. Kontroll: 20 m er to ganger 10 m, og 1 + 2 = 3.",
+      "answer": 2,
+      "explanation": "Nitrogennarkose avtar når trykket synker. Gå opp i kontroll og se at makkeren blir klar igjen.",
       "optionExplanations": [
-        "30 m gir 4 bar.",
+        "Rask pust fjerner ikke nitrogenet og øker forbruk og stress.",
+        "Narkosen går ikke over så lenge dere er like dypt.",
         "Dette er riktig.",
-        "3 m gir bare litt over 1 bar.",
-        "12 m gir 2,2 bar."
+        "Rusen slipper allerede noen meter grunnere, og en rask oppstigning er farlig."
       ]
     },
     {
       "id": "p3-dybde-06",
       "chapter": "dybde",
-      "prompt": "Hvorfor skal man stige langsomt?",
+      "prompt": "Computeren viser et stopp på 3 m som ikke var planlagt. Dere har nok gass. Hva gjør dere?",
       "choices": [
-        "Så kroppen rekker å gi fra seg overskuddsgass.",
-        "Fordi vannet blir kaldere, og det tar lang tid å varme opp kroppen igjen",
-        "Fordi oksygenet må fylles på underveis i vannet",
-        "Fordi man skal se fisk og planter på vei opp mot overflaten"
+        "Tar hele stoppet computeren viser, og holder sammen",
+        "Hopper over stoppet, siden det bare skyldes en forsiktig algoritme",
+        "Tar 3 minutter på 5 m og går opp, selv om computeren ikke er fornøyd",
+        "Går opp, bytter flaske og går ned igjen til 3 m for å ta stoppet"
       ],
       "answer": 0,
-      "explanation": "Overskuddsgass løses ut i kroppen og kan danne bobler hvis oppstigningen er for rask.",
+      "explanation": "Har computeren gitt stopp, har dere tatt opp mer nitrogen enn planlagt. Gjennomfør stoppet og finn ut etterpå hvorfor det kom.",
       "optionExplanations": [
         "Dette er riktig.",
-        "Kulden er ikke grunnen til at oppstigningen skal være langsom.",
-        "Oksygen fylles ikke på under oppstigningen.",
-        "Å se fisk er ikke et sikkerhetskrav for oppstigningen."
+        "Et pliktig stopp skal følges uansett hvor forsiktig computeren er.",
+        "Sikkerhetsstoppet erstatter ikke et pliktig stopp.",
+        "Å bryte overflata først er nettopp det stoppet skal hindre."
       ]
     },
     {
       "id": "p3-dybde-07",
       "chapter": "dybde",
-      "prompt": "Hvilken dybde har 40 % oksygen når oksygentrykket skal være 1,4 bar?",
+      "prompt": "Flasken din har nitrox med 36 % oksygen. Kan du bli med til 32 m med grensen 1,4 bar?",
       "choices": [
-        "25 m.",
-        "18 m",
-        "30 m, altså den dybden mange dykkere pleier å holde",
-        "40 m, altså den største dybden P3 tillater"
+        "Ja, så lenge computeren er stilt inn på 36 prosent oksygen",
+        "Ja, hvis bunntiden er så kort at dere ikke får dekompresjonsstopp",
+        "Ja, nitrox tåler større dybde enn luft fordi den har mindre nitrogen",
+        "Nei, denne blandingen kan ikke brukes dypere enn 28 m"
       ],
-      "answer": 0,
-      "explanation": "Oksygentrykk = andel oksygen x trykk. 1,4 = 0,4 x trykk, altså trykk 3,5 bar, og 3,5 = 1 + 25/10. Kontroll: 0,4 x 3,5 = 1,4.",
+      "answer": 3,
+      "explanation": "1,4 / 0,36 = 3,89 bar, som er 28 m rundet ned. På 32 m blir oksygentrykket 1,51 bar.",
       "optionExplanations": [
-        "Dette er riktig.",
-        "18 m gir oksygentrykk på 1,12 bar.",
-        "30 m gir oksygentrykk på 1,6 bar.",
-        "40 m gir oksygentrykk på 2,0 bar."
+        "Innstillingen gjør at computeren regner riktig, men flytter ikke oksygengrensen.",
+        "Oksygenforgiftning kan komme uten forvarsel, også på korte dykk.",
+        "Mindre nitrogen betyr mer oksygen, og det er oksygenet som setter grensen.",
+        "Dette er riktig."
       ]
     },
     {
       "id": "p3-gassplan-01",
       "chapter": "gassplan",
-      "prompt": "Hvor mye gass er i en 12 liters flaske med 200 bar?",
+      "prompt": "Regn gassen to dykkere trenger fra 30 m: 25 liter i minuttet hver i overflatemål, 1 minutt på 30 m, 4 minutter opp med snittdybde 15 m og 3 minutter på 5 m. Hvor mange liter blir det?",
       "choices": [
-        "1200 liter",
-        "240 liter, slik at det blir en tidel av det flasken faktisk rommer ved full trykk",
-        "2400 liter.",
-        "2000 liter, altså et rundt tall som ligger nær det faktiske volumet"
+        "1600 liter",
+        "463 liter",
+        "925 liter",
+        "525 liter"
       ],
       "answer": 2,
-      "explanation": "12 x 200 = 2400 liter. Kontroll: 200 x 12 = 2400 også.",
+      "explanation": "Del opp: 1 × 4 bar, 4 × 2,5 bar og 3 × 1,5 bar gir til sammen 18,5. Gang med 50 liter i minuttet for to dykkere, det blir 925 liter.",
       "optionExplanations": [
-        "1200 liter er halvparten av det flasken har.",
-        "240 liter er for lite. Regn 12 x 200.",
+        "Her er det regnet med 30 m hele veien opp.",
+        "Dette er gassen til bare én dykker.",
         "Dette er riktig.",
-        "2000 liter er ikke 12 ganger 200."
+        "Her er lufta over vannet glemt, så alle trykkene er 1 bar for lave."
       ]
     },
     {
       "id": "p3-gassplan-02",
       "chapter": "gassplan",
-      "prompt": "I 20 m har du 15 liter per minutt i overflata. Hvor mye bruker du per minutt i 20 m?",
+      "prompt": "To dykkere skal opp fra 40 m: 25 liter i minuttet hver, 1 minutt på 40 m, 5 minutter opp med snittdybde 20 m, 3 minutter på 5 m. Hvilket trykk trengs i en 15-liters flaske, rundet opp til nærmeste 5 bar?",
       "choices": [
-        "15 liter per minutt, som du bruker i overflata",
-        "45 liter per minutt.",
-        "30 liter per minutt",
-        "60 liter per minutt, fordi dybden er dobbelt så stor som 10 m"
+        "70 bar",
+        "105 bar",
+        "45 bar",
+        "85 bar"
       ],
-      "answer": 1,
-      "explanation": "Trykk i 20 m: 1 + 20/10 = 3 bar. Forbruk: 15 x 3 = 45 liter per minutt. Kontroll: 45 / 3 = 15.",
+      "answer": 3,
+      "explanation": "Gassen blir (1 × 5 + 5 × 3 + 3 × 1,5) × 50 = 1225 liter. Delt på 15 liter er det 81,7 bar, altså 85 bar.",
       "optionExplanations": [
-        "Forbruket øker med trykket, så det blir mer enn i overflata.",
-        "Dette er riktig.",
-        "30 liter gir et trykk på 2 bar, og 20 m gir 3 bar.",
-        "60 liter gir et trykk på 4 bar, og det er 30 m."
+        "Her mangler de 3 minuttene på 5 m.",
+        "Dette er svaret for en 12-liters flaske.",
+        "Dette holder bare til én dykker.",
+        "Dette er riktig."
       ]
     },
     {
       "id": "p3-gassplan-03",
       "chapter": "gassplan",
-      "prompt": "Du har 150 bar igjen i en 12 liters flaske. Du bruker 20 liter per minutt i overflata. Hvor lenge varer gassen i 20 m?",
+      "prompt": "Reserven for å få to dykkere opp er regnet til 1200 liter. Hvor mange bar er det på en 15-liters flaske?",
       "choices": [
-        "15 minutter",
-        "45 minutter, altså en god del lenger enn det flasken faktisk gir",
-        "60 minutter, slik at man kan dykke lenge uten å bekymre seg for gassen",
-        "30 minutter."
+        "50 bar",
+        "80 bar",
+        "120 bar",
+        "100 bar"
       ],
-      "answer": 3,
-      "explanation": "150 x 12 = 1800 liter. I 20 m: 20 x 3 = 60 liter per minutt. 1800 / 60 = 30 minutter. Kontroll: 60 x 30 = 1800.",
+      "answer": 1,
+      "explanation": "1200 liter delt på 15 liter er 80 bar.",
       "optionExplanations": [
-        "15 minutter ville krevd 120 liter per minutt.",
-        "45 minutter ville krevd 40 liter per minutt, og det gir ikke 20 m.",
-        "60 minutter ville krevd 30 liter per minutt, og det er ikke forbruket i 20 m.",
-        "Dette er riktig."
+        "50 bar på 15 liter er bare 750 liter; en fast regel passer ikke for alle dykk.",
+        "Dette er riktig.",
+        "Dette er trykket for en 10-liters flaske.",
+        "Dette er trykket for en 12-liters flaske."
       ]
     },
     {
       "id": "p3-gassplan-04",
       "chapter": "gassplan",
-      "prompt": "Hva betyr tredjedelsregelen i gassplanen?",
+      "prompt": "Dere starter med 220 bar, og reserven for to er 100 bar. Med tredjedelsregelen på gassen over reserven, hva er snutrykket?",
       "choices": [
-        "To tredeler brukes, og resten kastes",
-        "Hele gassen brukes før man snur",
-        "Halvparten brukes, og resten er reserve til neste dykk",
-        "En tredel brukes for å gå ut, en tredel for å gå tilbake, og en tredel er reserve."
+        "180 bar",
+        "147 bar",
+        "40 bar",
+        "160 bar"
       ],
-      "answer": 3,
-      "explanation": "Tredjedelsregelen gir gruppen en reserve for hjemturen, slik at det er gass igjen hvis noe skjer.",
+      "answer": 0,
+      "explanation": "Snutrykket er trykket der dere snur, ikke gassen som skal få dere opp. En tredel av 120 brukbare bar er 40, så dere snur når manometeret viser 180 bar.",
       "optionExplanations": [
-        "Gassen i flasken skal brukes, og reserven holdes tilbake.",
-        "Da er det ingen reserve for hjemturen.",
-        "Reserven gjelder dette dykket, ikke neste dykk.",
-        "Dette er riktig."
+        "Dette er riktig.",
+        "Her er en tredel tatt av alle 220 bar uten å trekke fra reserven.",
+        "Dette er gassen dere kan bruke på veien ut, ikke trykket dere snur på.",
+        "Her er halvparten av den brukbare gassen brukt ut, ikke en tredel."
       ]
     },
     {
       "id": "p3-gassplan-05",
       "chapter": "gassplan",
-      "prompt": "Hva er snugass?",
+      "prompt": "Du starter med 200 bar og har 80 bar i reserve. Du skal snu når halvparten av gassen over reserven er brukt. Hva er snutrykket?",
       "choices": [
-        "Gass som brukes til å fylle vester i overflata",
-        "Gass som brukes bare på dypdykk over 40 m, og aldri på grunne dykk",
-        "Ekstra gass som er klar i nød, slik at to dykkere kan dele.",
-        "Gass som dykkeren betaler for i forveien til klubben"
+        "140 bar",
+        "100 bar",
+        "60 bar",
+        "80 bar"
       ],
-      "answer": 2,
-      "explanation": "Snugass gjør det mulig å dele gass hvis en dykker går tom, og den må være klar før dykket.",
+      "answer": 0,
+      "explanation": "Brukbar gass er 120 bar, og halvparten er 60 bar. 200 minus 60 gir et snutrykk på 140 bar.",
       "optionExplanations": [
-        "Vesten fylles med luft, men snugass er noe annet.",
-        "Snugass er ikke begrenset til dypdykk.",
         "Dette er riktig.",
-        "Snugass er et sikkerhetsutstyr, ikke en betaling."
+        "Her er alle 200 bar delt på to, og du spiser av reserven før du er tilbake.",
+        "Dette er gassen du kan bruke på veien ut, ikke tallet på manometeret.",
+        "Dette er reserven; snur du der, har du ingenting til hjemveien."
       ]
     },
     {
       "id": "p3-gassplan-06",
       "chapter": "gassplan",
-      "prompt": "Hvorfor kan to dykkere i lag ikke regne med samme forbruk?",
+      "prompt": "På 30 m i 15 minutter falt trykket i din 12-liters flaske fra 200 til 80 bar. Hva er forbruket ditt omregnet til overflata?",
       "choices": [
-        "Fordi den største alltid bruker mest, og det er bare det",
-        "Fordi flaskene har ulik farge, og fargen endrer pusten",
-        "Kroppsbygning, pusteteknikk, stress og kulde gjør forbruket ulikt.",
-        "Fordi forbruket avhenger bare av hvilken farge utstyret har"
+        "24 liter i minuttet",
+        "2 liter i minuttet",
+        "96 liter i minuttet",
+        "32 liter i minuttet"
       ],
-      "answer": 2,
-      "explanation": "Forbruket er personlig, og gassplanen for gruppen må ta hensyn til den som bruker mest.",
+      "answer": 0,
+      "explanation": "120 bar × 12 liter = 1440 liter. Delt på 15 minutter og 4 bar blir det 24 liter i minuttet.",
       "optionExplanations": [
-        "Størrelse er bare en av faktorene, ikke en regel.",
-        "Fargen på flasken endrer ikke forbruket.",
         "Dette er riktig.",
-        "Utstyrets farge har ingen betydning for forbruket."
+        "Her er trykkfallet i bar brukt som liter uten å gange med 12.",
+        "Dette er forbruket nede på dybden; du må dele på 4 bar.",
+        "Her er det delt på 3 bar, men på 30 m er trykket 4 bar."
       ]
     },
     {
       "id": "p3-gassplan-07",
       "chapter": "gassplan",
-      "prompt": "Hvor mye gass er igjen i en 12 liters flaske med 50 bar?",
+      "prompt": "Du kan bruke 80 bar av en 10-liters flaske på 40 m og har 20 liter i minuttet i overflatemål. Hvor lenge varer det?",
       "choices": [
-        "600 liter.",
-        "240 liter",
-        "50 liter",
-        "1200 liter, altså dobbelt så mye som flasken har med 50 bar"
+        "40 minutter",
+        "10 minutter",
+        "0,8 minutter",
+        "8 minutter"
       ],
-      "answer": 0,
-      "explanation": "12 x 50 = 600 liter. Kontroll: 50 x 12 = 600.",
+      "answer": 3,
+      "explanation": "Du har 800 liter og bruker 20 × 5 = 100 liter i minuttet. Det gir 8 minutter.",
       "optionExplanations": [
+        "Her er trykket på 40 m glemt.",
+        "Her er det delt på 4 bar, men på 40 m er trykket 5 bar.",
+        "Her er bar brukt som liter uten å gange med flaskestørrelsen.",
+        "Dette er riktig."
+      ]
+    },
+    {
+      "id": "p3-gassplan-08",
+      "chapter": "gassplan",
+      "prompt": "Reserven for to er 1200 liter. Du har 15 liter, makkeren 10 liter. Hvilket reservetrykk skal hver av dere ha?",
+      "choices": [
+        "Du 40 bar og makkeren 60 bar, siden dere deler på reserven",
+        "Du 80 bar og makkeren 120 bar, så hver flaske holder alene",
+        "Du 120 bar og makkeren 80 bar, siden du har størst flaske",
+        "Begge 100 bar, siden flaskene i snitt er på 12,5 liter"
+      ],
+      "answer": 1,
+      "explanation": "Hver flaske må kunne gi hele reserven: 1200 / 15 = 80 bar og 1200 / 10 = 120 bar.",
+      "optionExplanations": [
+        "Hver av dere må kunne forsyne begge alene hvis den andre mister gassen.",
         "Dette er riktig.",
-        "240 liter er 12 x 20, og 20 bar er ikke 50 bar.",
-        "50 liter er trykket, ikke gassvolumet.",
-        "1200 liter er 12 x 100, og 100 bar er ikke 50 bar."
+        "En større flaske trenger lavere trykk for samme mengde gass.",
+        "Makkeren får da bare 1000 liter, som ikke er nok til dere to."
+      ]
+    },
+    {
+      "id": "p3-gassplan-09",
+      "chapter": "gassplan",
+      "prompt": "Planen krever 1800 liter til selve dykket og 1200 liter i reserve. Holder en 12-liters flaske med 220 bar?",
+      "choices": [
+        "Ja, den har 2640 liter og selve dykket krever bare 1800",
+        "Ja, reserven deles på to, så behovet ditt blir 2400 liter",
+        "Ja, makkerens flaske dekker reserven hvis noe skulle skje",
+        "Nei, den har 2640 liter og dere trenger 3000"
+      ],
+      "answer": 3,
+      "explanation": "12 × 220 = 2640 liter, mens behovet er 1800 + 1200 = 3000 liter. Plan eller flaske må endres.",
+      "optionExplanations": [
+        "Da er det bare 840 liter igjen til reserven på 1200.",
+        "Din flaske må kunne bringe begge opp, så reserven kan ikke halveres.",
+        "Det kan være makkerens gass som svikter, og da er det din reserve som gjelder.",
+        "Dette er riktig."
+      ]
+    },
+    {
+      "id": "p3-gassplan-10",
+      "chapter": "gassplan",
+      "prompt": "Snutrykket var avtalt til 130 bar, og på 34 m viser makkerens manometer 110 bar. Hva gjør dere?",
+      "choices": [
+        "Går rett opp uten stopp, siden grensen er brutt",
+        "Fortsetter, og makkeren får din regulator når flasken blir tom",
+        "Fortsetter litt til, siden 110 bar fortsatt er godt over 50 bar",
+        "Snur og starter oppstigningen nå, med tett øye på gassen"
+      ],
+      "answer": 3,
+      "explanation": "Snutrykket er passert, så turen ut er over. Reserven er der for oppstigningen, og den skal brukes rolig.",
+      "optionExplanations": [
+        "Dere har fortsatt reserve til en kontrollert oppstigning, så ingen grunn til å haste.",
+        "Da planlegger dere å gå tom og bruke reserven til å dykke lenger.",
+        "50 bar er ikke reserven på dette dykket, og snutrykket er allerede passert.",
+        "Dette er riktig."
       ]
     },
     {
       "id": "p3-navigasjon-01",
       "chapter": "navigasjon",
-      "prompt": "Hva er krysspeiling?",
+      "prompt": "Dere svømte ut på kurs 240 grader. Hvilken kurs tar dere rett tilbake?",
       "choices": [
-        "Å ta to peilinger på kjente punkter for å finne egen posisjon.",
-        "Å svømme to ganger rundt det samme punktet",
-        "Å sjekke kompasset mot bunnformen",
-        "Å dele en flaske mellom to dykkere under et langt stopp"
+        "240 grader",
+        "60 grader",
+        "300 grader",
+        "120 grader"
       ],
-      "answer": 0,
-      "explanation": "To peilinger på kjente punkter gir et skjæringspunkt, som er din posisjon.",
+      "answer": 1,
+      "explanation": "Returkursen er 180 grader fra utkursen: 240 minus 180 er 60.",
       "optionExplanations": [
+        "Det er samme vei som ut, så dere svømmer lenger bort.",
         "Dette er riktig.",
-        "Det gir ingen ny posisjon.",
-        "Det er en kontroll, ikke en krysspeiling.",
-        "Det er gassdeling, ikke navigasjon."
+        "Her er 60 lagt til i stedet for 180.",
+        "Dette er 360 minus 240, som speiler kursen i stedet for å snu den."
       ]
     },
     {
       "id": "p3-navigasjon-02",
       "chapter": "navigasjon",
-      "prompt": "Hva bør gjøres hvis makkeren forsvinner under navigasjon?",
+      "prompt": "Dere svømmer 20 m i minuttet gjennom vannet, med 5 m i minuttet motstrøm. Hvor lang tid tar 150 m?",
       "choices": [
-        "Svøm raskt tilbake til båten uten å si fra til noen",
-        "Fortsett dykket alene, siden makkeren uansett pleier å komme etter",
-        "Stopp, se deg rundt, og følg den avtalte prosedyren for tapt makker.",
-        "Dykk dypere for å se bedre etter dem der de forsvant"
+        "6 minutter",
+        "7,5 minutter",
+        "30 minutter",
+        "10 minutter"
       ],
-      "answer": 2,
-      "explanation": "En tapt makker skal søkes etter en avtalt metode, og ingen fortsetter alene uten å si fra.",
+      "answer": 3,
+      "explanation": "Over bunnen kommer dere 20 minus 5, altså 15 m i minuttet. 150 / 15 = 10 minutter.",
       "optionExplanations": [
-        "Den som forsvinner skal meldes, og ingen skal forlate gruppen i stillhet.",
-        "Å fortsette alene øker risikoen for begge.",
-        "Dette er riktig.",
-        "Dypere dykk gir mindre sikt og mer risiko."
+        "Her er strømmen lagt til farten, selv om den går imot.",
+        "Her er strømmen glemt.",
+        "Her er bare strømfarten brukt.",
+        "Dette er riktig."
       ]
     },
     {
       "id": "p3-navigasjon-03",
       "chapter": "navigasjon",
-      "prompt": "Hva er linjesøk?",
+      "prompt": "Det går en svak strøm langs land der dere skal ut og tilbake. Hvordan starter dere?",
       "choices": [
-        "Å søke i store sirkler uten et fast punkt å gå ut fra",
-        "Å søke langs en line i rette sekvenser, slik at området dekkes systematisk.",
-        "Å la linen flyte fritt og følge den som vil",
-        "Å kaste linen ut og trekke inn fisk"
+        "Med strømmen, mens dere ennå er uthvilte og har mye gass",
+        "På tvers av strømmen, og lar den føre dere hjem igjen",
+        "Rett til dypet, der det ikke er strøm",
+        "Mot strømmen, så den hjelper dere på veien tilbake"
       ],
-      "answer": 1,
-      "explanation": "Linjesøk gir oversikt over et område ved å følge en linje og dekke området systematisk.",
+      "answer": 3,
+      "explanation": "Turen hjem bør være den letteste. Da holder krefter og gass selv om dere har beregnet litt feil.",
       "optionExplanations": [
-        "Det er sirkelsøk, og det krever et fast punkt.",
-        "Dette er riktig.",
-        "Linen skal være under kontroll, ikke flyte fritt.",
-        "Linjesøk handler om søk, ikke fiske."
+        "Da får dere motstrøm hjem, når dere er slitne og har minst gass.",
+        "Strøm langs land fører ikke tilbake til startstedet når dere krysser den.",
+        "Strømmen kan være like sterk på dypet, og planen må ikke bygge på det.",
+        "Dette er riktig."
       ]
     },
     {
       "id": "p3-navigasjon-04",
       "chapter": "navigasjon",
-      "prompt": "Hvorfor kan strøm gjøre navigasjon vanskelig?",
+      "prompt": "En dykker er savnet i et stort område. Hvor starter søket?",
       "choices": [
-        "Den gjør vannet varmere og synlig",
-        "Den kan føre dere av kurs uten at dere merker det.",
-        "Den gjør kompasset mer nøyaktig enn det er ellers",
-        "Den gjør at dere lettere finner sjøbunnen igjen etter et stopp"
+        "På det dypeste punktet i området, siden en dykker alltid synker",
+        "Der dykkeren eller boblene til dykkeren sist ble sett",
+        "Ved oppstigningsstedet, siden de fleste prøver å ta seg dit",
+        "I ytterkanten av området, og så systematisk innover mot land"
       ],
       "answer": 1,
-      "explanation": "Strøm flytter dykkerne uten at de merker det, og da stemmer ikke kursen lenger med planen.",
+      "explanation": "Sist kjente posisjon gir best sjanse. Utvid derfra, og ta hensyn til strøm og dybde.",
       "optionExplanations": [
-        "Strøm endrer ikke temperaturen eller sikten på den måten.",
+        "Dykkeren kan ha flyt, ligge på en hylle eller være tatt av strøm.",
         "Dette er riktig.",
-        "Strøm påvirker ikke kompassets nøyaktighet.",
-        "Strøm gjør ikke bunnen lettere å finne."
+        "En dykker i nød kommer ikke nødvendigvis dit, og søk der tar tid fra riktig sted.",
+        "Da kommer dere sist til stedet der sjansen er størst."
       ]
     },
     {
       "id": "p3-navigasjon-05",
       "chapter": "navigasjon",
-      "prompt": "Hva skal man merke i navigasjonsdykk?",
+      "prompt": "Dere skal finne en liten gjenstand på flat bunn og vet omtrent hvor den falt. Hva er godt egnet?",
       "choices": [
-        "Hvilke fisker som er sett",
-        "Startpunktet, kursen og hvor man faktisk kom opp.",
-        "Hvor mange fotografier som er tatt under dykket",
-        "Hvem som vant konkurransen i gruppen den siste helgen"
-      ],
-      "answer": 1,
-      "explanation": "Når man kan se hvor man startet og hvor man kom opp, kan man vurdere om navigasjonen stemte.",
-      "optionExplanations": [
-        "Fisk er ikke en del av navigasjonen.",
-        "Dette er riktig.",
-        "Bilder er ikke en del av navigasjonen.",
-        "Konkurranser er ikke en del av navigasjonen."
-      ]
-    },
-    {
-      "id": "p3-navigasjon-06",
-      "chapter": "navigasjon",
-      "prompt": "Hva er et godt holdepunkt under vann?",
-      "choices": [
-        "Fargen på andre dykkeres utstyr",
-        "Lyden fra båtmotoren som kommer ned i vannet",
-        "Hvilken retning vinden kom fra dagen før",
-        "Dybde, bunnform og helning som er lette å kjenne."
-      ],
-      "answer": 3,
-      "explanation": "Holdepunkter som dybde og bunnform er stabile og lette å gjenkjenne, selv når sikten er dårlig.",
-      "optionExplanations": [
-        "Farger endrer seg fort, og de sier lite om posisjon.",
-        "Lyd under vann er uklar og gir ingen retning.",
-        "Vind i går sier lite om posisjonen under vann.",
-        "Dette er riktig."
-      ]
-    },
-    {
-      "id": "p3-navigasjon-07",
-      "chapter": "navigasjon",
-      "prompt": "Hva gjør du hvis du ikke finner tilbake og er på vei opp?",
-      "choices": [
-        "Svømmer raskt opp uten å tømme vesten",
-        "Dykker dypere for å lete etter holdepunkter",
-        "Går kontrollert opp, og gir signal til gruppen.",
-        "Venter på bunnen til noen kommer og finner deg"
+        "Linjesøk uten line eller kompass, der dere følger strømmen utover",
+        "Sirkelsøk der radiusen økes med tre ganger sikten for hver runde",
+        "Sirkelsøk med line, der radiusen økes litt for hver runde",
+        "Begge svømmer hver sin vei fra punktet og møtes igjen etterpå"
       ],
       "answer": 2,
-      "explanation": "Når navigasjonen svikter, er det sikkerheten som kommer først, og da stiger man kontrollert.",
+      "explanation": "Linen gir kontroll på avstanden fra punktet. Små økninger gir overlapp mellom rundene.",
       "optionExplanations": [
-        "Rask oppstigning gir risiko, og vesten skal styres.",
-        "Dypere leting øker risikoen.",
+        "Uten referanse vet dere ikke hva som er dekket.",
+        "Så store sprang gir striper dere aldri ser.",
         "Dette er riktig.",
-        "Venting på bunnen gir ingen trygghet."
+        "Paret skilles, og søket får store hull."
       ]
     },
     {
       "id": "p3-natt-01",
       "chapter": "natt",
-      "prompt": "Hva er vanlig å ha med på et nattdykk?",
+      "prompt": "Planen sier at tap av hovedlykt avslutter nattdykket. Makkerens lykt slukner. Hva gjør dere?",
       "choices": [
-        "Bare en lykt, siden den er kraftigst",
-        "To lys, og et signal eller en reservelykt.",
-        "Ingen lys, siden man ser bedre i mørket når øynene har vent seg til det",
-        "En solbriller og en lang kniv i samme lomme"
+        "Tar fram reservelykta, holder tett og starter oppstigningen",
+        "Går rett til overflata uten stopp før det blir mørkere",
+        "Fortsetter med reservelykta til dere når avtalt snutrykk",
+        "Fortsetter med ett lys, siden makkeren kan følge etter ditt"
       ],
-      "answer": 1,
-      "explanation": "Lys og reserve gjør at dykkerne kan se hverandre og finne veien hvis en lykt svikter.",
+      "answer": 0,
+      "explanation": "Planen er avtalt på forhånd og følges. Oppstigningen skjer i vanlig fart, med stopp som planlagt.",
       "optionExplanations": [
-        "En lykt kan svikte, og da er det ingen reserve.",
         "Dette er riktig.",
-        "Mørket gir ingen sikt uten lys.",
-        "Solbriller og kniv er ikke det som er viktigst for nattdykket."
+        "Det er ingen grunn til rask oppstigning når dere har lys.",
+        "Reservelykta er til for å komme trygt opp, ikke for å dykke videre.",
+        "Det bryter planen, og svikter ditt lys også, står dere dårlig."
       ]
     },
     {
       "id": "p3-natt-02",
       "chapter": "natt",
-      "prompt": "Hvorfor skal dykkere holde nær kontakt om natten?",
+      "prompt": "I mørket ser du at makkeren fører lykta raskt og kraftig fram og tilbake. Hva betyr det vanligvis?",
       "choices": [
-        "Fordi det er lettere å se fisken når man er tett inntil hverandre",
-        "Sikten er dårlig, og det er lett å miste makkeren.",
-        "Fordi nattdykk ikke trenger noen plan når man er i grupper",
-        "Fordi lykten må deles mellom to, og den ene kan låne den av den andre"
+        "At makkeren vil snu og svømme tilbake",
+        "At noe er galt, og at du må komme med en gang",
+        "At makkeren har funnet noe du bør se",
+        "At alt er bra, og at dere kan svømme videre"
       ],
       "answer": 1,
-      "explanation": "I mørket er det vanskelig å se makkeren på avstand, så kontakt er en del av sikkerheten.",
+      "explanation": "Raske, store bevegelser med lyset er nødsignal. Rolig sirkel betyr OK.",
       "optionExplanations": [
-        "Fisk er ikke grunnen til kontakten.",
+        "Retning og snu vises med håndsignaler belyst av lykta.",
         "Dette er riktig.",
-        "Nattdykk skal ha plan, og kontakten er en del av den.",
-        "Lykter skal ikke deles i et nattdykk."
+        "For å vise noe holder man lyset rolig på det.",
+        "OK med lykt gis vanligvis som en rolig sirkel."
       ]
     },
     {
       "id": "p3-natt-03",
       "chapter": "natt",
-      "prompt": "Hva bør du gjøre hvis strømmen blir for sterk under dykket?",
+      "prompt": "Paret kommer opp langt nedstrøms for båten. Hva gjør dere?",
       "choices": [
-        "Svøm rett mot strømmen helt til du er utslitt",
-        "Avbryt, og finn en trygg vei ut uten å kjempe mot strømmen.",
-        "Dykk dypere der strømmen er svakere",
-        "Kast lykten og kjør på alt du har igjen"
+        "Holder sammen, markerer dere tydelig og venter",
+        "Svømmer mot strømmen tilbake til båten så fort dere klarer",
+        "Deler dere, så den ene kan hente hjelp mens den andre venter",
+        "Slipper utstyret og svømmer korteste vei inn til land"
       ],
-      "answer": 1,
-      "explanation": "Å kjempe mot sterk strøm kan tappe kreftene. Da er det tryggere å avbryte og gå ut på en trygg måte.",
+      "answer": 0,
+      "explanation": "Bøye, lys og fløyte gjør dere lette å se. Sammen holder dere varmen og kan hjelpe hverandre.",
       "optionExplanations": [
-        "Å kjempe mot strøm tærer på kreftene og gir risiko.",
         "Dette er riktig.",
-        "Dypere vann kan være like sterkt med strøm.",
-        "Å kaste lykten gir mindre sikt og mer uro."
+        "Dere blir utslitt og kommer lite framover.",
+        "To enslige dykkere er vanskeligere å finne og kan ikke hjelpe hverandre.",
+        "Da mister dere oppdrift, varme og synlighet."
       ]
     },
     {
       "id": "p3-natt-04",
       "chapter": "natt",
-      "prompt": "Hvorfor er kaldt vann en risiko?",
+      "prompt": "På vei ned er strømmen så sterk at dere så vidt klarer å holde i tauet. Hva gjør dere?",
       "choices": [
-        "Kaldt vann gir mer sikt, og er derfor tryggere",
-        "Kaldt vann gjør at gassen blir lettere å bruke",
-        "Dykkeren kan miste varme og bli mindre oppmerksom.",
-        "Kaldt vann gjør at man aldri blir trett i kroppen"
+        "Avbryter, og dykker en annen gang eller et annet sted",
+        "Svømmer hardt mot strømmen til dere kommer fram til stedet",
+        "Slipper tauet og går ned der strømmen fører dere",
+        "Går raskt ned, siden strømmen alltid er svakere ved bunnen"
       ],
-      "answer": 2,
-      "explanation": "Nedkjøling svekker konsentrasjonen, og det kan gjøre dykkeren mindre i stand til å reagere riktig.",
+      "answer": 0,
+      "explanation": "Forholdene er ikke som planlagt. Det koster lite å avbryte på vei ned.",
       "optionExplanations": [
-        "Kaldt vann gir ikke bedre sikt.",
-        "Kulde gjør ikke gassen lettere å bruke.",
         "Dette er riktig.",
-        "Kulde gjør tvert imot dykkeren mer sliten."
+        "Hardt arbeid gir høyt gassforbruk, mer narkose og stress.",
+        "Da vet ingen hvor dere er eller hvor dere kommer opp.",
+        "Det er ikke sikkert, og dere risikerer å bli liggende slitne på dypet."
       ]
     },
     {
       "id": "p3-natt-05",
       "chapter": "natt",
-      "prompt": "Hva gjør du under et nattdykk hvis lykten svikter?",
+      "prompt": "Du leder et nattdykk fra land. Hvordan sikrer du oversikten?",
       "choices": [
-        "Bytter til reservelykten, og holder tett kontakt med makkeren.",
-        "Slukker alt lys og venter på at øynene skal venne seg til mørket",
-        "Svømmer raskt mot båten uten å si fra til makkeren",
-        "Fortsetter dykket uten lys, siden du kjenner stedet"
+        "Venter til alle sier de er oppe, og teller dem opp da",
+        "Lar lyktene til dykkerne være eneste merking av parene",
+        "Fast lys ved utstigningen og egen lysmerking på hvert par",
+        "Slukker alle lys på land, så dykkerne ikke blir blendet"
       ],
-      "answer": 0,
-      "explanation": "Reservelykten skal være klar, og kontakten med makkeren gjør at dere kan finne veien sammen.",
+      "answer": 2,
+      "explanation": "Et fast lys viser veien inn, og merking lar deg se hvilket par du har foran deg.",
       "optionExplanations": [
+        "Da oppdager du ikke at et par mangler før lenge etter avtalt tid.",
+        "Lykter under vann eller vendt bort er vanskelige å se og skille fra hverandre.",
         "Dette er riktig.",
-        "Mørket blir ikke lysere av at øynene venner seg til det.",
-        "Makkeren må vite hvor du er.",
-        "Uten lys mister du sikten og kontakten med makkeren."
+        "Da mister dykkerne retningen til utstigningen."
       ]
     },
     {
       "id": "p3-laere-01",
       "chapter": "laere",
-      "prompt": "Hva er en god rekkefølge når du viser en ferdighet?",
+      "prompt": "Du skal lære en fersk dykker å tømme masken. Hvordan går du fram?",
       "choices": [
-        "Forklar, vis, la eleven prøve, og gi tilbakemelding.",
-        "Vis uten å forklare, og la eleven gjette",
-        "Prøv først, og forklar hvis det går galt",
-        "Forklar i ti minutter, og vis til slutt når eleven har mistet konsentrasjonen"
+        "Lar eleven prøve selv først og retter etterpå",
+        "Forklarer og viser, og lar så eleven prøve på grunt vann",
+        "Viser øvelsen i normalt tempo under vann, så eleven ser flyten",
+        "Forklarer nøye på brygga og lar eleven prøve første gang på 10 m"
       ],
-      "answer": 0,
-      "explanation": "Forklaring og visning gir eleven en forståelse, og prøving med tilbakemelding gjør at ferdigheten sitter.",
+      "answer": 1,
+      "explanation": "Forklar, vis rolig og la eleven øve der det er trygt. Øk dybden først når øvelsen sitter.",
       "optionExplanations": [
+        "Vann i masken uten forberedelse kan gi panikk.",
         "Dette er riktig.",
-        "Eleven trenger forklaring for å forstå hva som skal gjøres.",
-        "Da lærer eleven feil før det er forklart.",
-        "Lang forklaring uten visning gir lite å holde fast i."
+        "Uten forklaring og rolig visning får ikke eleven med seg leddene.",
+        "Første forsøk bør skje grunt, der eleven kan reise seg eller komme raskt opp."
       ]
     },
     {
       "id": "p3-laere-02",
       "chapter": "laere",
-      "prompt": "Hva er god tilbakemelding?",
+      "prompt": "Eleven får ikke til en øvelse og begynner å bli frustrert. Hva gjør du?",
       "choices": [
-        "Konkret, rett etter øvelsen, og om én ting om gangen.",
-        "Lang og grundig, og alt som ble gjort feil på en gang",
-        "Bare positiv, uten noe om hva som kan bli bedre",
-        "Gitt først etter at eleven har gått i land og tatt av utstyret"
+        "Deler øvelsen opp og går tilbake til noe eleven mestrer",
+        "Dropper øvelsen for godt, så eleven ikke mister motet",
+        "Gjør øvelsen for eleven, så dere kommer videre i opplegget",
+        "Gjentar hele øvelsen til den sitter, uansett hvor lang tid det tar"
       ],
       "answer": 0,
-      "explanation": "Konkret og tidlig tilbakemelding gjør at eleven vet hva som skal endres neste gang.",
+      "explanation": "Små steg gir mestring, og mestring gir ro til neste forsøk.",
       "optionExplanations": [
         "Dette er riktig.",
-        "For mye samtidig gir ingen klar retning.",
-        "Eleven trenger også å vite hva som kan forbedres.",
-        "Tilbakemelding gir mest effekt rett etter øvelsen."
+        "Ferdigheten trengs, så eleven må få den til senere.",
+        "Da har eleven ikke lært det, og det kan vise seg når det gjelder.",
+        "Flere like forsøk gir ofte mer frustrasjon og kulde."
       ]
     },
     {
       "id": "p3-laere-03",
       "chapter": "laere",
-      "prompt": "Hvorfor gi en ny dykker en tydelig oppgave?",
+      "prompt": "Etter dykket skal du gi en fersk dykker tilbakemelding. Hva er best?",
       "choices": [
-        "Så du ser hva de forstår, og hvor de trenger hjelp.",
-        "Så de kan dykke uten deg i vannet",
-        "Så de holder seg stille under hele dykket",
-        "Så de kan bytte utstyr med en annen i gruppen"
+        "Si at alt gikk kjempefint, så eleven får lyst til å komme igjen",
+        "Liste opp alle feilene du så, så eleven vet hvor hen står",
+        "Si hva som virket, og gi én konkret ting å øve på",
+        "Vente med alt til opplegget er ferdig"
       ],
-      "answer": 0,
-      "explanation": "En tydelig oppgave viser hva eleven faktisk kan, og hvor du bør hjelpe.",
+      "answer": 2,
+      "explanation": "Konkret og kort tilbakemelding rett etter dykket er lettest å bruke.",
       "optionExplanations": [
+        "Ros uten innhold lærer ikke eleven noe.",
+        "For mange punkter huskes ikke og kan ta motet fra eleven.",
         "Dette er riktig.",
-        "Oppgaven skal ikke ta bort oppfølgingen din.",
-        "Stillhet er ikke målet med oppgaven.",
-        "Utstyrsbytte er ikke grunnen til oppgaven."
+        "Da er dykket glemt, og feilen har rukket å bli en vane."
       ]
     },
     {
       "id": "p3-laere-04",
       "chapter": "laere",
-      "prompt": "Hva bør en instruktør unngå?",
+      "prompt": "Du leder en fersk dykker, som gang på gang synker ned og dunker i bunnen. Hva gjør du?",
       "choices": [
-        "Å forklare hva som skal øves før dykket",
-        "Å rette flere ting på en gang.",
-        "Å spørre eleven hva de tror de gjorde, og hva de kunne gjort annerledes",
-        "Å stoppe øvelsen når det blir farlig"
+        "Avslutter straks og går rett opp uten å ordne med oppdriften",
+        "Stopper og hjelper til med oppdriften før dere svømmer videre",
+        "Holder i flaskeventilen og bærer dykkeren med deg resten av turen",
+        "Svømmer videre i lavere tempo og regner med at det går seg til"
       ],
       "answer": 1,
-      "explanation": "Flere rettelser samtidig gjør at eleven ikke klarer å ta inn noen av dem.",
+      "explanation": "Oppdrift må på plass før dere går videre. Stopp, få øyekontakt og juster sammen.",
       "optionExplanations": [
-        "Forklaring før dykket er en god vane.",
+        "En oppstigning uten kontroll på oppdriften er risikabel.",
         "Dette er riktig.",
-        "Å spørre eleven er en god måte å lære på.",
-        "Å stoppe ved fare er riktig å gjøre."
-      ]
-    },
-    {
-      "id": "p3-laere-05",
-      "chapter": "laere",
-      "prompt": "En elev blir redd under øvelsen. Hva gjør instruktøren?",
-      "choices": [
-        "Fortsetter øvelsen, så eleven lærer å takle det",
-        "Sender eleven alene opp for å vise at det er trygt",
-        "Stopper rolig, får eleven til å puste og går sammen tilbake til overflata.",
-        "Holder øvelsen i gang og teller tiden høyt"
-      ],
-      "answer": 2,
-      "explanation": "Når eleven er redd, er ro og felles stigning det tryggeste, og øvelsen kan tas opp igjen senere.",
-      "optionExplanations": [
-        "Å fortsette med redd elev gir risiko og dårlig læring.",
-        "Eleven skal ikke gå alene opp når den er redd.",
-        "Dette er riktig.",
-        "Tellingen hjelper ikke en redd elev."
-      ]
-    },
-    {
-      "id": "p3-laere-06",
-      "chapter": "laere",
-      "prompt": "Hva bør du gjøre før du lærer bort en ferdighet?",
-      "choices": [
-        "Finne ut hva eleven allerede kan.",
-        "Bestille gassen til hele gruppen",
-        "Skrive en lang pensumliste",
-        "Vise at du kan mer enn eleven"
-      ],
-      "answer": 0,
-      "explanation": "Undervisning må starte der eleven er, slik at du ikke gjentar det de allerede kan.",
-      "optionExplanations": [
-        "Dette er riktig.",
-        "Gassbestilling er ikke en del av undervisningen.",
-        "Pensumlisten gir ikke svar på hva eleven kan.",
-        "Det er ikke målet. Målet er at eleven lærer."
+        "Da lærer ikke dykkeren noe og har ingen egen kontroll.",
+        "Dykkeren sliter seg ut, og sikten ødelegges."
       ]
     }
   ]
