@@ -11,9 +11,10 @@ export const ENGINEERING_VIEWS=[
 const VESSELS={
   munin:{text:"Katamaranen fra Njord, med 130 deler og fire thrustere.",image:"munin"},
   "gunnerus-open-data":{text:"Forskningsfartøyet til NTNU, fra åpne data.",image:"gunnerus"},
+  dpv:{text:"Undervannsscooteren fra DPV-prosjektet: oppdrift og trim.",src:"./assets/scenes/dpv.webp"},
   fixture:{text:"En enkel lekter der alle beregningene er klare til å prøves.",image:"lekter"}
 };
-const NAMES={fixture:"Eksempellekter","gunnerus-open-data":"Gunnerus",munin:"Munin"},ORDER=["munin","gunnerus-open-data","fixture"];
+const NAMES={fixture:"Eksempellekter","gunnerus-open-data":"Gunnerus",munin:"Munin"},ORDER=["munin","gunnerus-open-data","dpv","fixture"];
 export const modelLabel=model=>NAMES[model.id]||String(model.label||model.name);
 export const enabledViews=model=>ENGINEERING_VIEWS.filter(({mode})=>analysisCapability(model,mode.toLowerCase()).enabled);
 
@@ -23,9 +24,9 @@ export function engineeringStartHTML(models){
   const cards=[...models].sort((a,b)=>rank(a)-rank(b)).map(model=>{
     const vessel=VESSELS[model.id]||{text:"Filen du åpnet. Den blir i nettleseren din."};
     const views=enabledViews(model);
-    return `<li class="vessel${vessel.image?"":" vessel-file"}">
+    return `<li class="vessel${vessel.image||vessel.src?"":" vessel-file"}">
       <button type="button" class="vessel-open" data-engineering-open="${esc(model.id)}" data-view="model">
-        ${vessel.image?`<img src="./assets/engineering/${vessel.image}.webp" alt="" width="960" height="600" decoding="async">`:""}
+        ${vessel.image||vessel.src?`<img src="${vessel.src||`./assets/engineering/${vessel.image}.webp`}" alt="" width="960" height="600" decoding="async">`:""}
         <strong>${esc(modelLabel(model))}</strong></button>
       <p>${esc(vessel.text)}</p>
       <div class="vessel-views">${views.map(({mode,label})=>`<button type="button" data-engineering-open="${esc(model.id)}" data-view="${mode.toLowerCase()}">${label}</button>`).join("")}</div>
