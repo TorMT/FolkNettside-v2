@@ -3,6 +3,9 @@
 import {partHTML,esc,reducedMotion} from "./dive-part.js";
 import {loadThree} from "./dykker3d.js";
 import {createMontering,resolveSteps} from "./montering.js";
+import * as rutine from "./vedlikehold-rutine.js";
+import * as vest from "./vedlikehold-vest.js";
+import * as resten from "./vedlikehold-resten.js";
 import * as regulator from "./vedlikehold-regulator.js";
 import * as flaske from "./vedlikehold-flaske.js";
 import * as drakt from "./vedlikehold-drakt.js";
@@ -14,9 +17,12 @@ const modelURL=name=>new URL(`../../assets/models/${name}.glb`,import.meta.url).
 const posterURL=model=>`./assets/scenes/${model}.webp`;
 
 export const GUIDES=[
+  {id:"rutine",name:"Etter dykket",title:"Hurtigrutine etter dykket",intro:"Omtrent ti minutter, i denne rekkefølgen. Kryssene huskes i nettleseren din.",model:"dykking-vedlikehold-regulator",steps:resolveSteps(rutine.STEPS),blocks:rutine.BLOCKS,remembers:true},
   {id:"regulator",name:"Regulator",title:"Regulator",intro:"Saltet skal ut, og ingenting vått skal inn i førstetrinnet.",model:"dykking-vedlikehold-regulator",steps:resolveSteps(regulator.STEPS)},
+  {id:"vest",name:"Vest",title:"Vest og vinge",intro:"Utsiden er lett å huske. Innsiden av blæra trenger like mye.",model:"dykking-vedlikehold-vinge",steps:resolveSteps(vest.STEPS)},
   {id:"flaske",name:"Flaske",title:"Flaske",intro:"Under sokken og inni flaska ruster det uten at du ser det.",model:"dykking-vedlikehold-flaske",steps:resolveSteps(flaske.STEPS)},
-  {id:"drakt",name:"Tørrdrakt",title:"Tørrdrakt",intro:"Glidelåsen og mansjettene er det som oftest trenger stell.",model:"dykking-vedlikehold-drakt",steps:resolveSteps(drakt.STEPS)}
+  {id:"drakt",name:"Tørrdrakt",title:"Tørrdrakt",intro:"Glidelåsen og mansjettene er det som oftest trenger stell.",model:"dykking-vedlikehold-drakt",steps:resolveSteps(drakt.STEPS)},
+  {id:"resten",name:"Smått",title:"Våtdrakt, maske, lykt og resten",intro:"Små ting som lett blir liggende våte.",model:"dykking-vedlikehold-smaating",steps:resolveSteps(resten.STEPS)}
 ];
 export const guideOf=id=>GUIDES.find(guide=>guide.id===id)||GUIDES[0];
 
