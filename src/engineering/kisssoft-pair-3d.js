@@ -1,3 +1,4 @@
+import {createGearExplode} from "./gear-explode.js";
 import {getThreeRuntime} from "../model/three-runtime.js";
 import {mountStandaloneCADNavigation} from "../model/standalone-cad-navigation.js";
 import {externalGearPair} from "./gear-pitch-checks.js";
@@ -121,10 +122,19 @@ export async function mountKisssoftPair3D(target,model){
    }
    renderer.render(scene,camera);
  };
+ const apart=createGearExplode({THREE,target,camera,controls:orbit,update:()=>explodePair(),
+   units:[{id:"drivende",object:gears[0]},{id:"drevet",object:gears[1]}],
+   rest:()=>{
+     const turned=gears.map(gear=>gear.rotation.z);
+     for(const gear of gears)gear.rotation.z=0;
+     return ()=>gears.forEach((gear,i)=>{gear.rotation.z=turned[i];gear.updateWorldMatrix(true,true)});
+   }});
  const explodePair=()=>{
    const amount=Number(explode.value)/100;
-   gears[0].position.z=amount*pair.shaft1Width*1.4;
-   gears[1].position.z=-amount*pair.shaft2Width*1.4;
+   if(!apart.place(amount)){
+     gears[0].position.z=amount*pair.shaft1Width*1.4;
+     gears[1].position.z=-amount*pair.shaft2Width*1.4;
+   }
    draw();
  };
  explode.addEventListener("input",explodePair);
@@ -159,7 +169,7 @@ export async function mountKisssoftPair3D(target,model){
  const observer=typeof ResizeObserver!=="undefined"?new ResizeObserver(draw):null;
  observer?.observe(target);draw();sync();
  return ()=>{
-   disposed=true;stop();observer?.disconnect();
+   disposed=true;apart.dispose();stop();observer?.disconnect();
    document.removeEventListener("visibilitychange",visibility);
    play.removeEventListener("click",onClick);
    cameraNav.dispose();

@@ -14,6 +14,9 @@ const HEX=/^#[0-9a-f]{6}$/i;
 const ACCENTS=["#ff9a4d","#b3aeff","#c3d86c","#ffd76a","#86baff","#6be0a4","#ff8f7f","#5fe0d0"];
 const BACKGROUND="#07090c";
 
+/** Where the plan of how a model comes apart lies: made by scripts/plan_explode.mjs. */
+export const planPath=model=>model.endsWith("/model.glb")?model.replace(/model\.glb$/,"explode.json"):model.replace(/\.glb$/,".explode.json");
+
 const number=(value,fallback,low,high)=>Number.isFinite(value)?Math.min(high,Math.max(low,value)):fallback;
 const text=value=>typeof value==="string"?value.trim():"";
 
@@ -97,6 +100,7 @@ export function projectScene(project){
   return {
     model,
     details:build?`./assets/builds/${build}/build.json`:"",
+    plan:planPath(model),
     poster:POSTER.test(raw.poster||"")?raw.poster:"",
     accent:HEX.test(raw.accent||"")?raw.accent:ACCENTS[hash%ACCENTS.length],
     background:HEX.test(raw.background||"")?raw.background:BACKGROUND,

@@ -18,6 +18,8 @@ Si dette til Claude: «Legg over Build it og Try it for *modell* til nettsiden.�
    node scripts/import_3d_build.mjs --root <root> --slug <slug> --title "<tittel>" --source-version <version>
    ```
 
+   Importen lager også `explode.json`: planen for hvordan modellen tas fra hverandre uten at deler går gjennom hverandre. Endrer du modellen, `context` eller `hide` senere, kjør `node scripts/plan_explode.mjs` (en test sier fra).
+
    Importen stopper hvis Claudes egen monteringssjekk melder `PROBLEM`. Rett steget, ikke sjekken.
 5. Åpne `assets/builds/index.html?modell=<slug>` og se gjennom alle stegene, også på 320 px og 390 px.
 6. Lenk til siden fra `data/projects.json` (`links`) og kjør `npm test`. Åpne en PR.

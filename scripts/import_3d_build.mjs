@@ -409,6 +409,8 @@ async function main(argv) {
     console.log(`Build it: ${data.build ? `${data.build.steps.length} monteringssteg` : "finnes ikke"}. Try it: ${data.try ? `${data.try.scenes.length} scener` : "finnes ikke"}. Ledd: ${joints.length}.`);
     if (data.try?.omitted.length) console.log(`Ikke overført fra Try it: ${data.try.omitted.join(", ")}`);
     console.log(`Side: assets/builds/index.html?modell=${opt.slug}`);
+    /* The plan of how the model comes apart on the project page. */
+    if (resolve(opt.out) === join(REPO, "assets/builds")) await (await import("./plan_explode.mjs")).writePlans({only: [opt.slug], force: true});
   } finally { rmSync(tmp, {recursive: true, force: true}); }
 }
 const round3 = x => Math.round(x * 1e3) / 1e3, round5 = x => Math.round(x * 1e5) / 1e5;

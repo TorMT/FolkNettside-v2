@@ -6,6 +6,7 @@ import {
   MeshoptDecoder,toCreasedNormals,mergeVertices
 } from "../vendor/three/three-scene.min.js";
 import {sceneLabels,findPart} from "./scene-config.js";
+import {createShow} from "../model/explode-show.js";
 import {assemblyPlan,buildMoves,offsetAt,matchParts,mainAxis,stepAmount,chainAt,toScene,ramp} from "./scene-assembly.js";
 
 const FOV=26,DISTANCE=9,HALF=Math.tan(FOV/2*Math.PI/180)*DISTANCE;
@@ -131,6 +132,51 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     own.forEach((i,at)=>{meshes[i].userData.legs=plan[at]});
     meshes.forEach((mesh,i)=>{mesh.userData.context=context.has(i)});
   }
+  // The stored plan of how the model comes apart (scripts/plan_explode.mjs) is fetched when it is first needed.
+  // Without one, the order above stands.
+  let planned=!assembly||!scene.plan,fetching=false,stored=false,show=null,shownAs="";
+  // A stored plan is shown with its stages spread over the slider and, when it is long, folded into rows.
+  // How it folds depends on the shape of the free area, so it is worked out again when that changes much.
+  function staging(){
+    if(!stored)return null;
+    const margin=margins(),wide=Math.max(120,width-margin.left-margin.right),tall=Math.max(120,height-margin.top-margin.bottom);
+    const aspect=clamp(wide/tall,.6,2.4),key=aspect.toFixed(1);
+    if(key!==shownAs){
+      shownAs=key;
+      const own=meshes.filter(mesh=>!mesh.userData.context);
+      const made=createShow(own.map(mesh=>({box:{min:mesh.userData.box.min.toArray(),max:mesh.userData.box.max.toArray()},legs:mesh.userData.legs})),
+        {view:scene.view,aspect,still:own.length<meshes.length});
+      // The size of what is shown along the whole slider, so that the camera can follow it calmly.
+      const sizes=Array.from({length:21},(_,i)=>made.size(i/20));
+      show={...made,own,sizes};
+    }
+    return show;
+  }
+  /** The largest scale at this value from which no step of 5 % of the slider asks for more than 10 % change. */
+  function calm(value,most,wide,tall){
+    const scales=show.sizes.map(([w,h])=>Math.min(most,wide*.94/w,tall*.94/h));
+    const ahead=Math.min(...scales.map((scale,i)=>scale*1.1**Math.abs(value*20-i)));
+    // From the whole model it shrinks no faster than that either, though much of the way lies ahead.
+    return Math.max(ahead,scales[0]*1.1**(-value*20));
+  }
+  function fetchPlan(){
+    if(planned||fetching)return;
+    fetching=true;
+    fetch(scene.plan).then(response=>response.ok?response.json():null).catch(()=>null).then(plan=>{
+      if(disposed)return;
+      planned=true;
+      if(plan?.version===1&&plan.legs){
+        const hand=new Set((scene.assembly||[]).flatMap(item=>matchParts(parts,item.parts)));
+        meshes.forEach((mesh,i)=>{
+          if(context.has(i)||hand.has(i))return;
+          mesh.userData.legs=(plan.legs[parts[i].name]||[]).map(([x,y,z,a,b])=>({d:length3([x,y,z]),a,b}));
+        });
+        stretch=longSide();
+        stored=true;
+      }
+      wake();
+    });
+  }
   // How much the see-through surroundings show: 1 while the model is opened or at work.
   let aside=0;
   const faint=new MeshStandardMaterial({color:0x8fa3b0,transparent:true,opacity:.11,roughness:.8,depthWrite:false,side:DoubleSide});
@@ -213,6 +259,8 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
       offsetAt(data.legs,apart,data.offset);
       data.shift.set(0,0,0);mesh.quaternion.identity();mesh.visible=true;
     }
+    const staged=apart>0?staging():null;
+    staged?.own.forEach((mesh,i)=>staged.offset(i,apart,mesh.userData.offset));
     const running=motion[current];
     if(running&&weight>0){
       const phase=reduced?.89:(clock%running.seconds)/running.seconds;
@@ -300,18 +348,24 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
   const corner=new Vector3(),bounds={left:0,right:0,top:0,bottom:0};
   let fitted=1,fitX=0,fitY=0;
   // The side the opened model is longest along: a long one is laid across the free area, where there is most room.
-  const stretch=(()=>{
+  function longSide(){
     if(!assembly)return null;
     const all=new Box3(),one=new Box3(),shift=[0,0,0];
     for(const mesh of meshes){offsetAt(mesh.userData.legs,1,shift);all.union(one.copy(mesh.userData.box).translate(corner.fromArray(shift)))}
     const sides=all.getSize(new Vector3()).toArray(),long=sides.indexOf(Math.max(...sides)),next=[...sides].sort((a,b)=>b-a)[1];
     return sides[long]>next*1.6?new Vector3().setComponent(long,1):null;
-  })();
+  }
+  let stretch=longSide();
   const roll=model.quaternion.clone(),forward=new Vector3(0,0,1);
   let tipped=0;
   const margins=()=>free?.(width<=760)||{left:textEdge()||12,right:12,top:12,bottom:12};
   function lay(){
     const open=ramp(apart,0,.5)*(1-zoom);
+    if(stored&&show){
+      tipped=apart>0?show.angle(apart).tip*(1-zoom):0;
+      model.quaternion.premultiply(roll.setFromAxisAngle(forward,tipped));
+      return;
+    }
     if(!stretch||open<=0){tipped=0;return}
     corner.copy(stretch).applyEuler(model.rotation);
     let angle=Math.atan2(corner.y,corner.x);
@@ -332,22 +386,30 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     bounds.left=bounds.bottom=Infinity;bounds.right=bounds.top=-Infinity;
     // In surroundings, a motion is framed on the parts that do it.
     const acting=own&&apart<.01?motion[current]?.moving:null;
+    // A long opened model turned towards the reader would reach past the camera before it has been scaled down:
+    // it is measured as if smaller, or what it measures means nothing.
+    let reach=0;
+    for(const mesh of meshes)reach=Math.max(reach,corner.copy(mesh.userData.centre).add(mesh.position).length()+mesh.userData.radius);
+    const near0=Math.min(1,DISTANCE*.4/(reach*s||1));
     for(let at=0;at<meshes.length;at++){
       const mesh=meshes[at];
       if(own&&mesh.userData.context||!mesh.visible||acting&&!acting.has(at))continue;
       const {min,max}=mesh.userData.box;
       for(let i=0;i<8;i++){
-        corner.set(i&1?max.x:min.x,i&2?max.y:min.y,i&4?max.z:min.z).applyQuaternion(mesh.quaternion).add(mesh.position).applyEuler(model.rotation).multiplyScalar(s);
+        corner.set(i&1?max.x:min.x,i&2?max.y:min.y,i&4?max.z:min.z).applyQuaternion(mesh.quaternion).add(mesh.position).applyEuler(model.rotation).multiplyScalar(s*near0);
         const near=DISTANCE/(DISTANCE-corner.z),x=corner.x*near,y=corner.y*near;
         if(x<bounds.left)bounds.left=x;if(x>bounds.right)bounds.right=x;
         if(y<bounds.bottom)bounds.bottom=y;if(y>bounds.top)bounds.top=y;
       }
     }
+    if(near0<1)for(const side of ["left","right","top","bottom"])bounds[side]/=near0;
     const west=(margin.left-width/2)*unit,east=(width/2-margin.right)*unit,south=(margin.bottom-height/2)*unit,north=(height/2-margin.top)*unit;
     // Never larger than the model was drawn (surroundings aside), and smoothly from one frame to the next.
     const by=Math.min(own?mix(1,acting?4.4:4,open):1,Math.max(.1,east-west)/(bounds.right-bounds.left),Math.max(.1,north-south)/(bounds.top-bounds.bottom));
     const ease=reduced||fitted===0?1:1-Math.exp(-step*9);
-    fitted=mix(fitted,by,ease);
+    // Along the slider the camera follows the size of the whole opened model, never a jump.
+    const steady=stored&&show&&apart>0&&held===1?Math.min(by,calm(apart,s,east-west,north-south)/s):by;
+    fitted=mix(fitted,steady,ease);
     // Whole, the model stays where the page put it unless that is partly outside; opened, it goes to the middle.
     const place=(at,low,high,from,to)=>mix(low-from*fitted>high-to*fitted?(low+high-(from+to)*fitted)/2:clamp(at,low-from*fitted,high-to*fitted),(low+high-(from+to)*fitted)/2,open);
     const x=place(model.position.x,west,east,bounds.left,bounds.right),y=place(model.position.y,south,north,bounds.bottom,bounds.top);
@@ -453,7 +515,8 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     const shown=[];
     callouts.forEach(({element,line},i)=>{
       const label=labels[i];
-      let on=label&&age>=1&&!(assembly&&(current>=0||!meshes[label.index].visible))&&(alwaysLabels||apart>.12)&&(focused<0||focused===label.index)&&(width>760||focused>=0||(alwaysLabels?shown.length<(labelRows?6:5):i<5));
+      // While parts are on their way along the slider, lines to them only cross one another.
+      let on=label&&age>=1&&!(stored&&apart>.03&&apart<.97)&&!(assembly&&(current>=0||!meshes[label.index].visible))&&(alwaysLabels||apart>.12)&&(focused<0||focused===label.index)&&(width>760||focused>=0||(alwaysLabels?shown.length<(labelRows?6:5):i<5));
       // A part on the far side of a whole model is hidden by it, and so is its label.
       if(on&&alwaysLabels&&focused<0&&apart<.12)on=spotOf(meshes[label.index]).z>(labelRows?-.3:-.06)*model.scale.x;
       element.style.opacity=line.style.opacity=on?1:0;
@@ -494,9 +557,13 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     camera.position.set(look[0]*.6,-look[1]*.4,DISTANCE);camera.lookAt(0,0,0);camera.updateMatrixWorld();
     age=Math.min(1,age+step/(assembly?.9:1.7));
     if(!assembly)apart=reduced?wanted:mix(apart,wanted,.1);
-    else if(reduced)apart=wanted;
-    // Slow enough at most that each stage is seen.
-    else apart+=clamp((wanted-apart)*(1-Math.exp(-step*7)),-step*.85,step*.85);
+    else{
+      // Stays whole until it is known how it comes apart.
+      const to=planned?wanted:0;
+      if(reduced)apart=to;
+      // Slow enough at most that each stage is seen.
+      else apart+=clamp((to-apart)*(1-Math.exp(-step*7)),-step*.85,step*.85);
+    }
     advanceMotion(step);
     if(context.size){
       const to=wanted>0||apart>.01||current>=0?1:0,was=aside>.5;
@@ -507,7 +574,7 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     const view=motion[current]?.view||(assembly&&wanted>0?scene.view:null);
     if(view&&!dragging){
       const to=view.yaw-scene.view.yaw+Math.round((yaw+scene.view.yaw-view.yaw)/(2*Math.PI))*2*Math.PI;
-      yaw=mix(yaw,to,reduced?1:.06);tilt=mix(tilt,view.pitch-scene.view.pitch,reduced?1:.06);spin=0;
+      yaw=mix(yaw,to+(stored&&show&&!motion[current]?.view?show.angle(apart).yaw-scene.view.yaw:0),reduced?1:.06);tilt=mix(tilt,view.pitch-scene.view.pitch,reduced?1:.06);spin=0;
     }
     else if(goal!==null&&!dragging){yaw=mix(yaw,goal,reduced?1:.07);tilt*=reduced?0:.93}
     else if(sway&&!dragging&&!reduced){swayAge+=step;yaw+=Math.cos(swayAge*.35)*.35*sway*step+spin;spin*=.94;tilt*=.985}
@@ -555,7 +622,7 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
       draw();
     },
     setCallouts(items){callouts=items},
-    explode(value){wanted=clamp(value,0,1)},
+    explode(value){wanted=clamp(value,0,1);if(wanted>0)fetchPlan()},
     /** Lights up one part by name and shows the others as an x-ray. "" shows everything again. */
     focus(name){focused=name?findPart(parts,name):-1;paint();return focused>=0},
     /** Turns to an angle and stays there. null lets the model move freely again. */
