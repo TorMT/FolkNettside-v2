@@ -2906,6 +2906,10 @@ ${model.vessel?`<p class="muted hydro-note">${model.vessel.hull.note}</p>`:""}
     hydroPointWeightSummary=null;hydroPointBaseline=null;
     hydroPointWeightsText="";hullAreaLoadsText="";hydroPointError=null;
     hydroGzRequested=false;hydroAttitudeAction="";
+    // The fields are read again when loads are applied, also if that happens before the page is drawn anew.
+    for(const [id,value] of [["kg",hydroKg],["lcg",hydroLcg],["tcg",hydroTcg],["target",""],["point-weights",""],["area-loads",""]]){
+      const field=app.querySelector("#hydro-"+id);if(field)field.value=value;
+    }
     engineeringPage();
   });
   app.querySelector("#hydro-target")?.addEventListener("change",()=>{

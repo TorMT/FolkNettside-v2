@@ -98,10 +98,10 @@ def main(url):
         wait(sid,"return !!document.querySelector('.hydro-point-summary')&&document.querySelector('.hydro-point-summary').innerText.includes('GM tverrskips')&&document.querySelector('.hydro-point-summary').innerText.includes('GM langskips')",
             "Point weight recalculates loaded displacement and both initial GM axes",seconds=60)
         loaded=js(sid,"return document.querySelector('.hydro-point-summary')?.innerText||''")
-        if "31.750" not in loaded:raise RuntimeError("Point-weight mass balance failed: "+repr(loaded))
+        if "31,75" not in loaded:raise RuntimeError("Point-weight mass balance failed: "+repr(loaded))
         if "Loaded GM unavailable" in loaded:raise RuntimeError("Point-weight draft/GM solver did not converge")
         values=js(sid,'''const cells=[...document.querySelectorAll('.hydro-loaded-gm-grid strong')];
-            return cells.map(cell=>Number.parseFloat(cell.textContent));''')
+            return cells.map(cell=>Number.parseFloat(cell.textContent.replace(/\\s/g,'').replace('−','-').replace(',','.')));''')
         if not values or len(values)!=4:raise RuntimeError("Loaded GM axes missing in Engineering results")
         mass,draft,gmt,gml=values
         rho=1025.0
@@ -128,9 +128,9 @@ def main(url):
           set('#hydro-area-loads','0.25,-2,2,-1,1,2');
           document.querySelector('#hydro-point-apply').click();
           return true;""")
-        wait(sid,"return document.querySelector('.hydro-point-summary')?.innerText.includes('33.750')&&!!document.querySelector('.hydro-loaded-gm-grid')",
+        wait(sid,"return document.querySelector('.hydro-point-summary')?.innerText.includes('33,75')&&!!document.querySelector('.hydro-loaded-gm-grid')",
              "Hull mass + point and rectangular deck mass leads to loaded GM",seconds=60)
-        new_values=js(sid,"return [...document.querySelectorAll('.hydro-loaded-gm-grid strong')].map(e=>Number.parseFloat(e.textContent))")
+        new_values=js(sid,"return [...document.querySelectorAll('.hydro-loaded-gm-grid strong')].map(e=>Number.parseFloat(e.textContent.replace(/\\s/g,'').replace('−','-').replace(',','.')))")
         target=33.75
         T_expected=(target*1000/1025)/(10*3)
         kg_expected=(30.75*0.5+1*2+2*2)/target
