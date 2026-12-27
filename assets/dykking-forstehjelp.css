@@ -1,0 +1,81 @@
+/* #/dykking/forstehjelp (src/dykking/forstehjelp.js). The emergency choices must fit a phone screen without scrolling. */
+.dy-forstehjelp-top{display:grid;gap:10px;max-width:640px;padding:12px 0 18px}
+.dy-page .dy-forstehjelp-top h1{margin:0;font-size:clamp(28px,5vw,52px)}
+.dy-forstehjelp-call{display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:16px;background:#c4161c;color:#fff;font-size:28px;font-weight:750;text-decoration:none}
+.dy-page section>.dy-forstehjelp-call{max-width:640px;margin-bottom:14px}
+.dy-forstehjelp-choices{display:grid;gap:8px}
+.dy-forstehjelp-choices button{min-height:58px;padding:10px 16px;border:2px solid #fff;border-radius:16px;background:rgb(4 26 38/.45);color:#fff;font:inherit;font-size:20px;font-weight:700;line-height:1.2;text-align:left;cursor:pointer}
+.dy-forstehjelp-choices button[aria-expanded=true]{background:#fff;color:#08324a}
+.dy-forstehjelp-panel{max-width:760px;padding:24px 0 30px;border-bottom:1px solid rgb(255 255 255/.22);scroll-margin-top:70px}
+.dy-forstehjelp-panel[hidden]{display:none}
+.dy-forstehjelp-panel .dy-forstehjelp-call{margin:0 0 18px}
+.dy-forstehjelp-big{margin:0 0 20px;padding:0;list-style:none;counter-reset:fh}
+.dy-forstehjelp-big li{position:relative;display:grid;justify-items:start;gap:4px;max-width:44em;padding:14px 0 14px 46px;border-top:1px solid rgb(255 255 255/.22);counter-increment:fh}
+.dy-forstehjelp-big li::before{content:counter(fh);position:absolute;left:0;top:12px;font-size:28px;font-weight:750;color:#ffb35c}
+.dy-forstehjelp-big strong{font-size:22px;line-height:1.25}
+.dy-forstehjelp-link{min-height:44px;padding:6px 16px;border:1px solid rgb(255 255 255/.55);border-radius:22px;background:none;color:#fff;font:inherit;font-size:16px;font-weight:650;cursor:pointer}
+.dy-forstehjelp-guide{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;margin:14px 0 20px;align-items:start}
+.dy-forstehjelp-guide>*{min-width:0}
+.dy-forstehjelp-steps{margin:0;padding:0 0 0 1.5em}
+.dy-forstehjelp-steps li{padding:2px 0 8px;border-top:1px solid rgb(255 255 255/.22)}
+.dy-forstehjelp-steps li::marker{color:#ffb35c;font-weight:700}
+.dy-forstehjelp-steps button{display:block;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:10px;background:none;color:#fff;font:inherit;font-size:20px;line-height:1.25;text-align:left;cursor:pointer}
+.dy-forstehjelp-steps button[aria-pressed=true]{background:#ffb35c;color:#23150a}
+.dy-page .dy-forstehjelp-steps p{margin:4px 10px 0;color:#d5e8f0}
+.dy-forstehjelp-show{position:sticky;top:64px}
+.dy-forstehjelp-slot{position:relative;height:min(68vh,520px);min-height:320px;border-radius:18px;overflow:hidden;background:radial-gradient(90% 70% at 50% 40%,#17708f,#0b405a 62%,#072b40)}
+.dy-forstehjelp-stage{position:absolute;inset:0}
+.dy-forstehjelp-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.dy-forstehjelp-stage canvas:active{cursor:grabbing}
+.dy-forstehjelp-tags{position:absolute;inset:0;pointer-events:none}
+.dy-forstehjelp-tags span{position:absolute;left:0;top:0;display:grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:rgb(4 26 38/.85);color:#fff;font-size:14px;font-weight:700;white-space:nowrap}
+.dy-forstehjelp-tags span.is-on{background:#ffb35c;color:#23150a}
+.dy-page .dy-forstehjelp-stage p{position:absolute;left:0;right:0;bottom:8px;max-width:none;margin:0;padding:0 14px;text-align:center;font-size:15px}
+.dy-forstehjelp-slot:empty::after{content:"Trykk på et steg for å se bildet";position:absolute;inset:0;display:grid;place-items:center;padding:20px;color:#d5e8f0;text-align:center}
+.dy-page .dy-forstehjelp-now{display:none}
+.dy-forstehjelp-sources a{display:inline-block;padding:9px 0}
+.dy-forstehjelp-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px}
+.dy-page .dy-forstehjelp-controls p{margin:0}
+.dy-forstehjelp-controls button,.dy-forstehjelp-beat button,.dy-forstehjelp-tabs button,.dy-forstehjelp-card button{min-height:44px;padding:8px 18px;border:1px solid rgb(255 255 255/.55);border-radius:22px;background:none;color:#fff;font:inherit;font-size:16px;font-weight:650;cursor:pointer}
+.dy-forstehjelp-controls button:disabled{opacity:.4;cursor:default}
+.dy-forstehjelp-beat button[aria-pressed=true],.dy-forstehjelp-tabs button[aria-pressed=true]{border-color:#ffb35c;background:#ffb35c;color:#23150a}
+.dy-forstehjelp-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.dy-forstehjelp-beat{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.dy-page .dy-forstehjelp-beat p{margin:0;min-width:12em;font-size:19px;font-variant-numeric:tabular-nums}
+.dy-forstehjelp-light{width:40px;height:40px;border-radius:50%;border:2px solid #fff}
+.dy-forstehjelp-light.is-on{background:#ffb35c;border-color:#ffb35c}
+.dy-forstehjelp-calc{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin-top:22px}
+.dy-forstehjelp-calc h3,.dy-forstehjelp-calc p{flex-basis:100%}
+.dy-forstehjelp-calc label,.dy-forstehjelp-card label{display:grid;gap:4px;font-size:15px}
+.dy-forstehjelp-calc input,.dy-forstehjelp-card input{box-sizing:border-box;width:100%;min-height:44px;padding:8px 12px;border:1px solid rgb(255 255 255/.55);border-radius:10px;background:#fff;color:#0b2a38;font:inherit}
+.dy-forstehjelp-calc input{width:9em}
+.dy-page [data-minutes]{margin:0;font-size:22px;font-weight:700}
+.dy-forstehjelp-soft{color:#b9d6e3;font-size:15px}
+.dy-forstehjelp-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 36px}
+.dy-forstehjelp-neuro{margin:0;padding:0;list-style:none}
+.dy-forstehjelp-neuro label{display:flex;gap:14px;align-items:flex-start;max-width:44em;padding:12px 0;border-top:1px solid rgb(255 255 255/.22);cursor:pointer}
+.dy-forstehjelp-neuro input{flex:none;width:26px;height:26px;accent-color:#ffb35c}
+.dy-forstehjelp-more{max-width:760px;border-top:1px solid rgb(255 255 255/.22);scroll-margin-top:70px}
+.dy-forstehjelp-more summary{min-height:44px;padding:12px 0;font-size:20px;font-weight:650;cursor:pointer}
+.dy-forstehjelp-more li,.dy-forstehjelp-cols li{padding:3px 0}
+.dy-forstehjelp-warn{font-weight:700;color:#ffd2a1}
+.dy-forstehjelp-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 24px;max-width:760px}
+.dy-forstehjelp-card>div,.dy-forstehjelp-card>.dy-forstehjelp-print{grid-column:1/-1}
+.dy-page .dy-forstehjelp-print{display:none}
+.dy-page a{overflow-wrap:anywhere}
+@media(max-width:860px){
+  .dy-forstehjelp-guide{grid-template-columns:minmax(0,1fr);gap:14px}
+  .dy-forstehjelp-show{position:static;scroll-margin-top:60px}
+  .dy-page .dy-forstehjelp-now{display:block;margin:10px 0 0;min-height:4.5em}
+  .dy-forstehjelp-slot{height:52vh;min-height:280px;scroll-margin:60px 0 60px}
+}
+@media print{
+  /* Only the card and what holds it is printed. */
+  body.dy-forstehjelp-printing :not(:has([data-card])):not([data-card]):not([data-card] *){display:none!important}
+  body.dy-forstehjelp-printing,body.dy-forstehjelp-printing :has([data-card]){display:block!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important;color:#000!important}
+  body.dy-forstehjelp-printing [data-card]{display:block;color:#000}
+  body.dy-forstehjelp-printing [data-card] div{display:none}
+  body.dy-forstehjelp-printing .dy-forstehjelp-print{display:block;font-size:20pt;font-weight:700}
+  body.dy-forstehjelp-printing [data-card] label{margin:14pt 0;font-size:13pt;color:#000}
+  body.dy-forstehjelp-printing [data-card] input{border:0;border-bottom:1px solid #000;border-radius:0;color:#000;font-size:15pt}
+}

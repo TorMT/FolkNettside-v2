@@ -10,6 +10,7 @@ import {VEST_PARTS,vestPoint,VALVE_TEXT,AIR_TEXT} from "./utstyr-data.js";
 import {vestSVG,wingPath,jacketPath,leadPath,FLOW} from "./utstyr-vest.js";
 import {diverSceneSVG,diverMarkup,badgeMarkup,valveAt} from "./utstyr-diver.js";
 import {steps,mark,gearHTML,mountGear} from "./utstyr-gear.js";
+import {guideHTML,mountGuide} from "./utstyrsguide.js";
 import {secondStageSVG,firstStageSVG,drysuitSVG,suitPath,twinsetSVG} from "./utstyr-art.js";
 
 const button=(name,value,text,pressed)=>`<button type="button" class="dy-button" data-dy-${name}="${value}"${pressed===undefined?"":` aria-pressed="${pressed}"`}>${text}</button>`;
@@ -69,7 +70,7 @@ export function pageHTML(){
         <p>Her går høyre side til hovedpusteventilen og venstre til reserven. Slanger til vest, drakt og manometer er utelatt.</p>`))+
     gearHTML(section);
   return `<main class="dy dy-page dy-page-utstyr" id="main" tabindex="-1" lang="nb">${railHTML("utstyr")}${gearStageHTML()}
-    <div class="dy-page-body">${menuHTML}${body}</div>${nextHTML("utstyr")}<p class="dy-page-note">${PART_NOTE}</p></main>`;
+    <div class="dy-page-body">${menuHTML}${body}${guideHTML()}</div>${nextHTML("utstyr")}<p class="dy-page-note">${PART_NOTE}</p></main>`;
 }
 
 const bubbles=(at,time,count=7,rise=110)=>Array.from({length:count},(_,i)=>{
@@ -111,6 +112,8 @@ export function mount(root,{del=""}={}){
     const shown=menu.find(item=>item.getAttribute("aria-expanded")==="true");
     if(shown&&shown.hidden)open("",false);
   }}));
+  // The guide has its own section for some ids that are also old links to a drawing.
+  cleanups.push(mountGuide(root,{del:linked?"":del,calm}));
   return ()=>cleanups.splice(0).forEach(done=>done());
 
   function vest(){

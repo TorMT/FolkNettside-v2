@@ -1,0 +1,8 @@
+/* #/dykking/vedlikehold (src/dykking/vedlikehold.js): the page of Oppsett, with its boxes and warnings. */
+@import url("./dykking-oppsett.css");
+.dy-vedlikehold-done{display:flex;gap:14px;align-items:center;min-height:48px;margin-top:12px;font-weight:650;cursor:pointer}
+.dy-vedlikehold-done input{flex:none;width:28px;height:28px;accent-color:#7fe0a8}
+.dy-vedlikehold-done:has(input:checked){color:#7fe0a8}
+.dy-vedlikehold-warning{padding:12px 0 12px 14px;border-left:3px solid #ffb35c;font-weight:650}
+.dy-vedlikehold-reset{padding-bottom:30px}
+@media(max-width:860px){.dy-oppsett-art{padding:4px}}
