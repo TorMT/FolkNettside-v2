@@ -6,8 +6,8 @@
 .dy-utstyr-vest-part .dy-figure{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 .dy-utstyr-vest-part .dy-drawing{width:100%;max-width:500px;margin:0 auto}
 .dy-figure:not(.is-jacket) .dy-utstyr-jacketonly,.dy-figure.is-jacket .dy-utstyr-wingonly{display:none}
-.dy-utstyr-answer{min-height:3.2em;font-weight:600}.dy-utstyr-answer[data-state=yes]{color:#ffd7a6}
-.dy-utstyr-select{min-height:44px;padding:6px 10px;border:1px solid rgb(255 255 255/.6);border-radius:10px;background:#062230;color:#fff;font:inherit;max-width:100%}
+.dy-utstyr-answer{min-height:3.2em;font-weight:600}.dy-utstyr-answer[data-state=yes]{color:var(--accent)}
+.dy-utstyr-select{min-height:44px;padding:6px 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;max-width:100%}
 
 .dy-utstyr-body,.dy-utstyr-gear,.dy-utstyr-bladder,.dy-utstyr-gas,.dy-utstyr-line,.dy-utstyr-seam,.dy-utstyr-metal,.dy-utstyr-key,.dy-utstyr-case,.dy-utstyr-rim,.dy-utstyr-web,.dy-utstyr-core,.dy-utstyr-limb,.dy-utstyr-ridge,.dy-utstyr-diaphragm,.dy-utstyr-flap,.dy-utstyr-flow,.dy-utstyr-leak,.dy-utstyr-knob,.dy-utstyr-reg,.dy-utstyr-valve,.dy-utstyr-bubble,.dy-utstyr-pulse,.dy-utstyr-cell{stroke-linecap:round;stroke-linejoin:round;stroke-width:2.5;fill:none}
 .dy-utstyr-body{fill:#1b5d78;stroke:#8fbdd0}
@@ -50,9 +50,9 @@
 .dy-utstyr-mark circle{fill:#062230;stroke:#fff;stroke-width:2.5}.dy-utstyr-mark text{fill:#fff;font-size:26px;font-weight:700;text-anchor:middle}
 .dy-utstyr-mark.is-on circle{fill:#ffb35c;stroke:#ffb35c}.dy-utstyr-mark.is-on text{fill:#23150a}
 .dy-utstyr-steps{margin:0 0 16px;padding:0;list-style:none;counter-reset:step}
-.dy-utstyr-steps li{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;padding:7px 0;color:#c3dbe6;counter-increment:step}
+.dy-utstyr-steps li{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;padding:7px 0;color:var(--ink-2);counter-increment:step}
 .dy-utstyr-steps li::before{content:counter(step);display:grid;place-items:center;width:26px;height:26px;border:2px solid currentColor;border-radius:50%;font-size:14px;font-weight:700}
-.dy-utstyr-steps li.is-on{color:#fff}.dy-utstyr-steps li.is-on::before{border-color:#ffb35c;background:#ffb35c;color:#23150a}
+.dy-utstyr-steps li.is-on{color:var(--ink)}.dy-utstyr-steps li.is-on::before{border-color:#ffb35c;background:#ffb35c;color:#23150a}
 .dy-utstyr-scene{border-radius:14px;background:#0a4560}.dy-utstyr-stage>svg.dy-utstyr-scene{overflow:hidden}
 .dy-utstyr-face{fill:#1b5d78;stroke:#8fbdd0;stroke-width:2.5;stroke-linejoin:round}
 .dy-utstyr-arrow{fill:none;stroke:#ffb35c;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
@@ -60,34 +60,58 @@
 .dy-utstyr-readout{fill:#fff;font-size:24px;font-weight:700;text-anchor:middle;font-variant-numeric:tabular-nums}
 .dy-utstyr-low{fill:none;stroke:#ffb35c;stroke-width:9}
 .dy-utstyr-stage>svg.dy-utstyr-compass{max-width:340px}
-.dy-utstyr-menu{padding-top:22px}
+.dy-utstyr-menu{padding-top:30px}
 .dy-page-utstyr .dy-utstyr-menu h2{font-size:24px}
-.dy-utstyr-menu [aria-expanded=true]{border-color:#ffb35c;background:#ffb35c;color:#23150a}
+.dy-s-below>section.dy-utstyr-panel{padding:24px 0 30px}
+.dy-utstyr-menu [aria-expanded=true]{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .dy-utstyr-menu [hidden]{display:none}.dy-utstyr-go{display:inline-flex;align-items:center;box-sizing:border-box;text-decoration:none}
-.dy-utstyr-panel{padding-top:18px;border-top:2px solid rgb(255 255 255/.28)}
 .dy-utstyr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 .dy-utstyr-split.is-wide{grid-template-columns:minmax(0,1fr)}.dy-utstyr-stage>svg.dy-utstyr-weights{max-width:760px}
 .dy-utstyr-readout.is-small{font-size:19px}
-/* The 3D stage at the top (src/dykking/gear-stage.js). The frame comes from project-scene.css. */
-.dy-page-utstyr{padding-top:0;overflow-x:clip}
-.dg{margin-bottom:0;background:linear-gradient(#0f5d78,#07303f 46%,var(--ps-ground))}
-.dg .ps-stage::after{width:46%;background:linear-gradient(90deg,rgb(6 32 44/.72) 50%,transparent)}
-.dg .ps-glow{opacity:.3;background:radial-gradient(closest-side,#58c4e6,transparent)}
+/* The drawings are made of light lines, so they keep a dark ground in light mode too. */
+.dy-utstyr-stage>svg,.dy-utstyr-vest-part .dy-drawing,.dy-utstyr-cloth svg{border-radius:14px;background:#07090c}
+.dy-utstyr-stage>svg.dy-utstyr-scene{background:#0a4560}
+
+/* The first screen: words and lists in a wider column than usual, so one piece fits on a screen. */
+.dy-page-utstyr .dy-s{overflow:clip;grid-template-columns:minmax(0,660px) minmax(42%,1fr);padding-top:8px}
+.dy-page-utstyr .dy-s-head .dy-s-lead{margin:4px 0 4px}
+.dy-page-utstyr .dy-s-panel{padding-top:6px}
+.dy-page-utstyr .dy-s .dy-tabs{column-gap:16px}
+.dy-page-utstyr .dy-tabs button{flex:none;min-width:44px;min-height:44px;font-size:15px;white-space:nowrap}
+.dy-page-utstyr .dy-s.is-wide .dy-s-body{grid-column:1/-1}
+.dy-page-utstyr .dy-s.is-wide .dy-s-scene{display:none}
+.dy-utstyr-sticky{position:sticky;top:58px;height:min(100%,calc(100vh - 118px));min-height:440px}
+.dg-view,.dg-view .ps-stage{position:absolute;inset:0}
+.dg-view .ps-stage{z-index:0;height:auto;min-height:0;margin:0}.dg-view .ps-stage::after{display:none}
+.dg-view .ps-glow,.dg-view .ps-poster{left:50%;top:50%}
+.dg-view .ps-poster{width:min(92cqw,100cqh)}
+.dg-view .ps-status{right:24px;bottom:30px}
 .dg-bubbles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.dg .ps-callouts span{pointer-events:auto;cursor:pointer}
-.dg .ps-features li>button{min-height:46px;padding:6px 0;font-size:17px}
-.dg .ps-others button{display:flex;align-items:center;min-height:50px;padding:0;border:0;border-radius:0;background:none;color:#d5e8f0;font-weight:600;white-space:nowrap}
-.dg .ps-others button[aria-current]{color:var(--ps-accent);box-shadow:inset 0 -2px var(--ps-accent)}
-@media(max-width:760px){
-  .dg{overflow:clip}
-  .dg .ps-stage{position:sticky;top:56px;z-index:2;height:48vh;background:linear-gradient(#0c4d64,#07303f)}
-  .dg .ps-others{order:0;margin:8px -18px 0;padding:0 18px;border:0}
-}
-@media(max-width:760px){.dg .ps-others{align-self:stretch;min-width:0}}
-.dg h1{font-size:clamp(32px,3.2vw,46px);overflow-wrap:normal}
-.dg .dg-closer{display:block;min-height:44px;padding:0;border:0;background:none;color:var(--ps-accent);font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:4px}
+.dg-view .ps-callouts span{pointer-events:auto;cursor:pointer}
+.dg button{font:inherit;cursor:pointer}
+.dg-pick ul{display:flex;flex-wrap:wrap;column-gap:18px;margin:0 0 10px;padding:0;list-style:none}
+.dg-pick button{min-width:44px;min-height:44px;padding:0;border:0;background:none;color:#c3ccd3;font-weight:600;white-space:nowrap}
+.dg-pick button[aria-current]{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+/* The row of equipment already says which one this is. */
+.dy-page-utstyr .dg h2{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.dy-page-utstyr .dg-lead{margin:0 0 8px;color:#d5dce2}
+.dg .ps-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-items:start}
+.dg .ps-features button{min-height:46px;padding:6px 0;border:0;background:none;color:#fff;font-size:16px}
+.dg .ps-features button[aria-expanded=true]{color:var(--accent)}
+.dg .ps-features p{margin:0 0 12px;font-size:15px}
+.dg .ps-button{display:inline-flex;align-items:center;box-sizing:border-box;color:#fff;text-decoration:none}
+.dg .dg-closer{display:block;min-height:44px;padding:0;border:0;background:none;color:var(--accent);font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:4px}
 .dg .ps-apart{margin-top:10px}
-@media(min-width:761px){.dg .ps-features{max-height:max(300px,calc(100vh - 520px));overflow-y:auto;padding-right:12px;scrollbar-width:thin;scrollbar-color:rgb(255 255 255/.4) transparent}}
 #dg-title:focus{outline:none}
-/* Short names in the row of equipment still need a full target. */
-.dy-page-utstyr .ps-others button{min-width:44px}
+@media(max-width:760px){
+  .dy-page-utstyr .dy-s{display:flex}
+  .dy-utstyr-sticky{position:absolute;inset:0;height:auto;min-height:0}
+  .dy-page-utstyr .dy-s.is-wide .dy-s-scene{display:none}
+  /* One row each, scrolled sideways. */
+  .dy-page-utstyr .dy-s .dy-tabs,.dg-pick ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-18px;padding-right:18px}
+  .dg .ps-features{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:761px) and (max-width:1100px){
+  .dg .ps-features{grid-template-columns:minmax(0,1fr)}
+}
+@media print{.dy-page-utstyr [data-dy-of][hidden],.dy-page-utstyr article[data-dyg-item][hidden]{display:block!important}}

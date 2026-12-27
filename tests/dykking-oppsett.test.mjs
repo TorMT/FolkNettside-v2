@@ -70,3 +70,14 @@ test("wheels turn the right way: anticlockwise opens, seen from the hand on the 
     for(const arrow of [step.arrow].flat().filter(item=>item?.around===spin.part)){seen++;assert.equal(Math.sign(spin.turns),Math.sign(arrow.dir),`${id} / ${step.id}`)}
   assert.ok(seen>=3);
 });
+
+test("the guides are tabs of the shared first screen, and only the chosen one is written out",()=>{
+  const html=pageHTML("dobbel");
+  assert.equal((html.match(/role="tab" /g)||[]).length,GUIDES.length);
+  assert.match(html,/aria-selected="true" tabindex="0" data-dy-tab="dobbel"/);
+  assert.equal((html.match(/class="dy-oppsett-intro"/g)||[]).length,1);
+  // The four short lines under the heading are one paragraph.
+  assert.equal((html.match(/class="dy-oppsett-notes"/g)||[]).length,1);
+  for(const text of ["gjøres av et verksted","olje eller fett","Åpne kraner sakte","følger du den"])assert.match(html,new RegExp(text));
+  assert.equal((html.match(/<canvas/g)||[]).length,1);
+});

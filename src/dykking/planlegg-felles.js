@@ -19,7 +19,7 @@ export function cylinderSVG(id,label){
     <defs><clipPath id="${id}-clip"><path d="${BODY}"/></clipPath>
       <pattern id="${id}-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V12" stroke="#ffb35c" stroke-width="5"/></pattern></defs>
     <g clip-path="url(#${id}-clip)" data-layers data-hatch="url(#${id}-hatch)"></g>
-    <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${BODY}"/>
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${BODY}"/>
       <path d="M86 62V40C86 36 89 34 93 34H107C111 34 114 36 114 40V62M86 46H70M70 36C64 36 62 40 62 46C62 52 64 56 70 56ZM100 34V22M84 18C92 24 108 24 116 18"/></g>
   </svg>`;
 }

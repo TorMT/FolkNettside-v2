@@ -1,6 +1,7 @@
 // Where one page of the diving section points into another. A link is #/dykking/<page>?del=<piece>.
 import {esc} from "./dive-part.js";
 import {ALL_SESSIONS} from "./ovelser-data.js";
+import {sectionOf} from "./dykking-sections.js";
 
 export const linkTo=(part,del="")=>`#/dykking/${part}${del?`?del=${del}`:""}`;
 
@@ -17,9 +18,18 @@ export const NEXT={
   gass:{part:"rebreather",name:"Rebreather",why:"Etter gassene kan du se et apparat som puster den samme gassen om igjen."},
   rebreather:{href:"#/diverse/diving",name:"Dykkekartet",why:"Finn stedet for neste dykk, og loggfør det etterpå."}
 };
+/** «Videre» at the bottom of a page: the next step with its reason, then the two after it. */
 export function nextHTML(part){
   const next=NEXT[part];
-  return next?`<nav class="dy-next" aria-label="Neste steg"><p>${esc(next.why)}</p><a href="${next.href||linkTo(next.part)}">Neste: ${esc(next.name)}</a></nav>`:"";
+  if(!next)return "";
+  const items=[{href:next.href||linkTo(next.part),name:`Neste: ${next.name}`,text:next.why}];
+  let at=next.part||"kart";
+  while(items.length<3){
+    const then=NEXT[at]||{part:"utstyr"},section=sectionOf(then.part||"kart");
+    items.push({href:then.href||linkTo(then.part),name:then.name||section.short,text:section.line});
+    at=then.part||"kart";
+  }
+  return `<nav class="next-pages dy-more" aria-label="Videre"><h2>Videre</h2><ul>${items.map(item=>`<li><a href="${item.href}"><strong>${esc(item.name)}</strong><span>${esc(item.text)}</span></a></li>`).join("")}</ul></nav>`;
 }
 
 export const linkHTML=(part,del,text,cls="dy-link")=>`<a class="${cls}" href="${linkTo(part,del)}">${esc(text)}</a>`;

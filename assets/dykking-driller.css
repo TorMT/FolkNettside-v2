@@ -3,7 +3,7 @@
 .dy-driller-title{margin:0 0 10px}
 .dy-driller button{min-height:44px;min-width:44px;padding:8px 16px;border:1px solid rgb(255 255 255/.5);border-radius:22px;background:none;color:#fff;font:inherit;font-size:15px;font-weight:650;cursor:pointer}
 .dy-driller button:hover{background:rgb(255 255 255/.12)}
-.dy-driller button[aria-pressed=true]{border-color:#ffb35c;background:#ffb35c;color:#23150a}
+.dy-driller button[aria-pressed=true]{border-color:var(--accent,#ffb35c);background:var(--accent,#ffb35c);color:var(--on-accent,#23150a)}
 .dy-driller-tabs,.dy-driller-variants,.dy-driller-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .dy-driller-tabs{margin-bottom:12px}.dy-driller-variants{margin-top:12px}
 .dy-driller-stage{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:16px;background:#08324a}
@@ -12,8 +12,8 @@
 .dy-driller-steps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;padding:0;list-style:none}
 .dy-driller .dy-driller-steps button{padding:8px 14px 8px 10px}
 .dy-driller-steps span{display:inline-block;min-width:22px;height:22px;margin-right:4px;border-radius:11px;background:rgb(255 255 255/.18);font-size:14px;line-height:22px;text-align:center}
-.dy-driller .dy-driller-steps button[aria-current=step]{border-color:#ffb35c;background:rgb(255 179 92/.2)}
-.dy-driller-steps [aria-current=step] span{background:#ffb35c;color:#23150a}
+.dy-driller .dy-driller-steps button[aria-current=step]{border-color:var(--accent,#ffb35c);background:rgb(255 255 255/.1)}
+.dy-driller-steps [aria-current=step] span{background:var(--accent,#ffb35c);color:var(--on-accent,#23150a)}
 .dy-driller-text{min-height:6.6em;margin-bottom:10px}
 .dy-driller-text p{margin:0 0 4px;max-width:44em}
 .dy-driller-speed{display:flex;gap:4px;margin-left:auto}
@@ -42,3 +42,15 @@
 .dy-driller-valg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
 .dy-driller-svar{min-height:3em;margin:0 0 8px;max-width:44em;color:#ffb35c}
 .dy-driller-player:has(.dy-driller-valg) .dy-driller-text{min-height:0}
+/* Room to spare: the drill large to the right, its steps, text and controls to the left. */
+@media(min-width:1000px){
+  .dy-driller-player{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);grid-template-rows:repeat(7,auto) 1fr auto;column-gap:36px;align-items:start}
+  .dy-driller-player>*{grid-column:1;min-width:0}
+  .dy-driller-player>.dy-driller-stage{grid-column:2;grid-row:1/9}
+  .dy-driller-player>.dy-driller-views{grid-column:2;grid-row:9}
+  .dy-driller-player .dy-driller-speed{margin-left:0}
+  .dy-driller-player .dy-driller-steps li{width:100%}
+  .dy-driller-player .dy-driller-steps button{width:100%;text-align:left}
+  .dy-driller-player .dy-driller-steps{gap:2px}
+  .dy-driller-player .dy-driller-steps button{border-color:transparent;border-radius:10px}
+}

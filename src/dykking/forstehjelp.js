@@ -1,6 +1,6 @@
-// #/dykking/forstehjelp: the emergency choices first, then resuscitation, oxygen, diving injuries and the
-// rest. Everything reads without the scene; one WebGL scene moves to whichever section is on screen.
-import {partHTML,esc,reducedMotion} from "./dive-part.js";
+// #/dykking/forstehjelp: the emergency number and the three choices first, then one tab for each thing
+// to do. Everything reads without the scene; one WebGL scene moves to the tab that is shown.
+import {partHTML,stageHTML,bindTabs,esc,reducedMotion} from "./dive-part.js";
 import * as D from "./forstehjelp-data.js";
 
 const CHOICES=[["hlr","Puster ikke"],["syk","Puster, men er syk etter dykk"],["vann","Panikk eller nesten-drukning i vannet"]];
@@ -9,12 +9,14 @@ const items=list=>`<ul>${list.map(text=>`<li>${esc(text)}</li>`).join("")}</ul>`
 const link=([id,text])=>`<button type="button" class="dy-forstehjelp-link" data-go-part="${id}">${esc(text)}</button>`;
 const bigSteps=list=>`<ol class="dy-forstehjelp-big">${list.map(step=>`<li><strong>${esc(step.name)}</strong><span>${esc(step.text)}</span>${step.link?link(step.link):""}</li>`).join("")}</ol>`;
 
-/** A guide whose steps drive the scene: the list, then the slot the scene moves into. */
-function guideHTML(id,steps,label){
+const slotHTML=(id,label)=>`<div class="dy-forstehjelp-slot" data-slot="${id}" role="img" aria-label="${esc(label)}"></div>`;
+
+/** A guide whose steps drive the scene: heading and list, then the slot the scene moves into. */
+function guideHTML(id,steps,label,head=""){
   return `<div class="dy-forstehjelp-guide" data-guide="${id}">
-    <ol class="dy-forstehjelp-steps">${steps.map((step,i)=>`<li><button type="button" data-step="${i}" aria-pressed="${i===0}"><strong>${esc(step.name)}</strong></button><p>${esc(step.text)}</p></li>`).join("")}</ol>
+    <div>${head}<ol class="dy-forstehjelp-steps">${steps.map((step,i)=>`<li><button type="button" data-step="${i}" aria-pressed="${i===0}"><strong>${esc(step.name)}</strong></button><p>${esc(step.text)}</p></li>`).join("")}</ol></div>
     <div class="dy-forstehjelp-show">
-      <div class="dy-forstehjelp-slot" data-slot="${id}" role="img" aria-label="${esc(label)}"></div>
+      ${slotHTML(id,label)}
       <div class="dy-forstehjelp-controls"><button type="button" data-move="-1">Forrige</button><p data-where></p><button type="button" data-move="1">Neste</button></div>
       <p class="dy-forstehjelp-now" aria-hidden="true" data-now></p>
     </div></div>`;
@@ -36,24 +38,25 @@ const calculator=`<form class="dy-forstehjelp-calc" data-calc>
   <p class="dy-forstehjelp-soft">Regnestykket er størrelse × trykk ÷ flow. Med demandventil varer flaska lenger, fordi den bare gir ved innpust.</p>
 </form>`;
 
+// "I vannet" has no tab of its own to begin with; its choice at the top opens it.
+const TABS=[["hlr","HLR"],["sideleie","Sideleie"],["oksygen","Oksygen"],["syk","Syk etter dykk"],["vann","I vannet"],["annet","Grunnleggende"],["alarm","Alarmkort"]];
+
 export function pageHTML(){
-  return partHTML({id:"forstehjelp",title:"Førstehjelp",lead:"",stage:`<header class="dy-forstehjelp-top">
-      <h1>Førstehjelp</h1>${call()}
-      <div class="dy-forstehjelp-choices">${CHOICES.map(([id,text])=>`<button type="button" data-choice="${id}"${id==="hlr"?"":' aria-expanded="false"'}>${esc(text)}</button>`).join("")}</div>
-    </header>`,body:`
-    <div class="dy-forstehjelp-panel" id="dy-forstehjelp-syk" data-panel="syk" hidden><h2 tabindex="-1">Syk etter dykk</h2>${call()}${bigSteps(D.SYK)}</div>
-    <div class="dy-forstehjelp-panel" id="dy-forstehjelp-vann" data-panel="vann" hidden><h2 tabindex="-1">I vannet</h2>${call()}${bigSteps(D.VANN)}</div>
-    <section id="dy-forstehjelp-hlr"><h2 tabindex="-1">HLR på voksen</h2>${call()}
-      <p>Trykk på et steg for å se det på en øvingsdukke.</p>${metronome}${guideHTML("hlr",D.HLR_STEPS,"Animasjon av hjerte- og lungeredning på øvingsdukke")}</section>
-    <section id="dy-forstehjelp-sideleie"><h2 tabindex="-1">Sideleie</h2>
-      <p>Til en som ikke reagerer, men puster normalt. Kan nakken være skadet, hold hodet rett og dra haken godt fram.</p>${guideHTML("side",D.SIDE_STEPS,"Animasjon av stabilt sideleie")}</section>
-    <section id="dy-forstehjelp-oksygen"><h2 tabindex="-1">Oksygenkofferten</h2>
+  const panels={
+    hlr:`<section id="dy-forstehjelp-hlr">${guideHTML("hlr",D.HLR_STEPS,"Animasjon av hjerte- og lungeredning på øvingsdukke",
+      `<h2 tabindex="-1">HLR på voksen</h2><p>Trykk på et steg for å se det på en øvingsdukke.</p>${metronome}`)}</section>`,
+    sideleie:`<section id="dy-forstehjelp-sideleie">${guideHTML("side",D.SIDE_STEPS,"Animasjon av stabilt sideleie",
+      `<h2 tabindex="-1">Sideleie</h2><p>Til en som ikke reagerer, men puster normalt. Kan nakken være skadet, hold hodet rett og dra haken godt fram.</p>`)}</section>`,
+    oksygen:`<section id="dy-forstehjelp-oksygen"><h2 tabindex="-1">Oksygenkofferten</h2>
       <p>Nødoksygen er førstehjelpen ved alle dykkeskader. Lær kofferten på et kurs før du trenger den.</p>
       <div class="dy-forstehjelp-tabs" role="group" aria-label="Velg guide">${[["kit","Hva er hva"],["flow","Reservoarmaske"],["demand","Demandventil"]].map(([id,text],i)=>`<button type="button" data-o2="${id}" aria-pressed="${i===0}">${text}</button>`).join("")}</div>
       <div data-o2-body="kit">${guideHTML("kit",D.KIT,"Delene i oksygenkofferten")}</div>
       <div data-o2-body="flow" hidden>${guideHTML("flow",D.FLOW_STEPS,"Animasjon av oksygen med reservoarmaske")}</div>
       <div data-o2-body="demand" hidden>${guideHTML("demand",D.DEMAND_STEPS,"Animasjon av oksygen med demandventil")}</div>
-      <p>${esc(D.MASK_NOTE)}</p>${calculator}</section>
+      <p>${esc(D.MASK_NOTE)}</p>${calculator}</section>`,
+    syk:`<section id="dy-forstehjelp-syk" class="dy-forstehjelp-guide">
+      <div><h2 tabindex="-1">Syk etter dykk</h2>${bigSteps(D.SYK)}</div>
+      <div class="dy-forstehjelp-show">${slotHTML("syk","Animasjon av en liggende person som får oksygen")}</div></section>
     <section id="dy-forstehjelp-trykk"><h2 tabindex="-1">Trykkfallssyke og lungesprekk</h2>
       <p>Mistenk det ved alle plager det første døgnet etter dykk, også om computer og tabell var fulgt. Førstehjelpen er den samme for begge.</p>
       <div class="dy-forstehjelp-cols"><div><h3>Trykkfallssyke</h3>${items(D.SIGNS)}</div><div><h3>Lungesprekk</h3>${items(D.LUNG)}</div></div>
@@ -62,17 +65,27 @@ export function pageHTML(){
       <h3>Dette sier du til 113 og dykkelegen</h3>${items(D.SAY)}
       <h3>Enkel sjekk av nervesystemet</h3>
       <p>Skriv ned klokkeslett og svar, og gjenta senere. Ikke utsett transporten for å bli ferdig.</p>
-      <ol class="dy-forstehjelp-neuro">${D.NEURO.map(([name,text],i)=>`<li><label><input type="checkbox" data-neuro="${i}"><span><strong>${esc(name)}.</strong> ${esc(text)}</span></label></li>`).join("")}</ol></section>
-    <section id="dy-forstehjelp-annet"><h2 tabindex="-1">Annet du bør kunne</h2>
+      <ol class="dy-forstehjelp-neuro">${D.NEURO.map(([name,text],i)=>`<li><label><input type="checkbox" data-neuro="${i}"><span><strong>${esc(name)}.</strong> ${esc(text)}</span></label></li>`).join("")}</ol></section>`,
+    vann:`<section id="dy-forstehjelp-vann" class="dy-forstehjelp-guide">
+      <div><h2 tabindex="-1">I vannet</h2>${bigSteps(D.VANN)}</div>
+      <div class="dy-forstehjelp-show">${slotHTML("vann","Animasjon av det du gjør når personen er oppe")}
+        <div class="dy-forstehjelp-tabs" role="group" aria-label="Når personen er oppe">${[["blas",D.VANN[4].name],["side",D.VANN[5].name]].map(([id,text],i)=>`<button type="button" data-up="${id}" aria-pressed="${i===0}">${esc(text)}</button>`).join("")}</div></div></section>`,
+    annet:`<section id="dy-forstehjelp-annet"><h2 tabindex="-1">Annet du bør kunne</h2>
       ${D.BASICS.map(item=>`<details class="dy-forstehjelp-more" id="dy-forstehjelp-${item.id}"><summary>${esc(item.name)}</summary>${item.call?`<p class="dy-forstehjelp-warn">${esc(item.call)}</p>`:""}${items(item.list)}</details>`).join("")}
-      <p>Har du stått i en alvorlig hendelse, kan du få oppfølging på telefon <a href="tel:02415">02415</a>.</p></section>
-    <section id="dy-forstehjelp-alarm"><h2 tabindex="-1">Alarmkort</h2>
+      <p>Har du stått i en alvorlig hendelse, kan du få oppfølging på telefon <a href="tel:02415">02415</a>.</p></section>`,
+    alarm:`<section id="dy-forstehjelp-alarm"><h2 tabindex="-1">Alarmkort</h2>
       <p>Fyll ut før dykket. Det lagres bare i denne nettleseren.</p>
       <form class="dy-forstehjelp-card" data-card>
         <p class="dy-forstehjelp-print">Nødnummer 113. Si «dykkerulykke» og be om dykkelege.</p>
         ${D.CARD.map(([id,name])=>`<label>${esc(name)}<input name="${id}" autocomplete="off"></label>`).join("")}
         <div><button type="button" data-print>Skriv ut kortet</button> <button type="reset">Tøm kortet</button></div>
-      </form></section>
+      </form></section>`};
+  const stage=stageHTML({id:"forstehjelp",title:"Førstehjelp",
+    actions:`<div class="dy-forstehjelp-top">${call()}
+      <div class="dy-forstehjelp-choices">${CHOICES.map(([id,text])=>`<button type="button" data-choice="${id}" aria-pressed="false">${esc(text)}</button>`).join("")}</div></div>`,
+    tabs:TABS.map(([id,label])=>({id,label,html:panels[id]}))});
+  return partHTML({id:"forstehjelp",title:"Førstehjelp",stage,body:`
+    <a class="dy-forstehjelp-call dy-forstehjelp-float" href="tel:113" data-float hidden>Ring 113</a>
     <section id="dy-forstehjelp-kilder"><h2>Kilder</h2>
       <p>Siden erstatter ikke førstehjelpskurs eller oksygenkurs. Rådene fra 113 går foran det som står her. Kildene ble lest 27. desember 2026. Har du åpnet siden med nett, finnes teksten også uten nett etterpå.</p>
       <ul class="dy-forstehjelp-sources">${D.SOURCES.map(([name,url])=>`<li><a href="${esc(url)}" rel="noopener" target="_blank">${esc(name)}</a></li>`).join("")}</ul></section>`});
@@ -91,7 +104,11 @@ export function mount(root,{del=""}={}){
   stage.className="dy-forstehjelp-stage";
   stage.innerHTML='<canvas tabindex="0" aria-label="3D-bilde. Dra eller bruk piltastene for å snu."></canvas><div class="dy-forstehjelp-tags" data-tags aria-hidden="true"></div><p role="status" data-status></p>';
   const status=stage.querySelector("[data-status]"),canvas=stage.querySelector("canvas");
+  let afterWater="blas";
   const frameOf=id=>{
+    // The two tabs without a step list: lying flat on oxygen, and what comes after the water.
+    if(id==="syk")return {kind:"o2",...D.FLOW_STEPS.at(-1).o2,look:[]};
+    if(id==="vann")return afterWater==="side"?{kind:"side",...D.SIDE_STEPS.at(-1).side}:{kind:"hlr",pose:"blas"};
     const step=GUIDES[id][at[id]];
     if(id==="hlr")return {kind:"hlr",pose:step.scene};
     if(id==="side")return {kind:"side",...step.side};
@@ -134,14 +151,6 @@ export function mount(root,{del=""}={}){
     prev.disabled=at[id]===0;next.disabled=at[id]===steps.length-1;
   }
   Object.keys(GUIDES).forEach(id=>step(id,0));
-  const seen=new Map();
-  const watcher=new IntersectionObserver(entries=>{
-    for(const entry of entries)seen.set(entry.target.dataset.slot,entry.isIntersecting?entry.intersectionRatio:0);
-    const best=[...seen].sort((a,b)=>b[1]-a[1])[0];
-    if(best&&best[1]>.05&&!(seen.get(shown)>=best[1]))place(best[0]);
-  },{threshold:[0,.1,.3,.6,.9,1]});
-  all("[data-slot]").forEach(slot=>watcher.observe(slot));
-
   // ---- The beat for the compressions. Silent until asked for. ----
   const light=one("[data-light]"),count=one("[data-count]"),beatButton=one("[data-beat]"),soundButton=one("[data-sound]");
   const rest=`${D.HLR.rate} i minuttet`;
@@ -176,15 +185,14 @@ export function mount(root,{del=""}={}){
   };
   count_();
 
-  function choose(id,{move=true}={}){
-    for(const panel of all("[data-panel]"))panel.hidden=panel.dataset.panel!==id;
-    for(const button of all("[data-choice][aria-expanded]"))button.setAttribute("aria-expanded",String(button.dataset.choice===id));
-    goPart(id,move);
-  }
+  let o2="kit",tabs=null;
+  const slotOf=tab=>({hlr:"hlr",sideleie:"side",oksygen:o2,syk:"syk",vann:"vann"})[tab]||"";
+  // A piece of a tab, or a tab: open it, and move the reader and the focus there.
   function goPart(id,move=true){
     const target=one(`#dy-forstehjelp-${id}`);
     if(!target)return;
-    if(target.matches("[data-panel]"))target.hidden=false;
+    const tab=target.closest("[data-dy-of]")?.dataset.dyOf;
+    if(tab&&tab!==tabs.tab)tabs.select(tab);
     if(target.matches("details"))target.open=true;
     if(!move)return;
     target.scrollIntoView({block:"start"});
@@ -194,8 +202,13 @@ export function mount(root,{del=""}={}){
     const button=event.target.closest("button");
     if(!button)return;
     const d=button.dataset,guide=button.closest("[data-guide]")?.dataset.guide;
-    if(d.choice)choose(d.choice);
-    else if(d.goPart){const id=d.goPart;if(id==="syk"||id==="vann")choose(id);else goPart(id)}
+    if(d.choice){tabs.select(d.choice);goPart(d.choice)}
+    else if(d.goPart)goPart(d.goPart);
+    else if(d.up){
+      afterWater=d.up;
+      for(const other of all("[data-up]"))other.setAttribute("aria-pressed",String(other===button));
+      scene();
+    }
     else if(guide&&(d.step!==undefined||d.move)){
       step(guide,d.move?at[guide]+Number(d.move):Number(d.step));
       if(shown===guide)scene();else place(guide);
@@ -204,7 +217,7 @@ export function mount(root,{del=""}={}){
     }else if(d.o2){
       for(const other of all("[data-o2]"))other.setAttribute("aria-pressed",String(other===button));
       for(const body of all("[data-o2-body]"))body.hidden=body.dataset.o2Body!==d.o2;
-      place(d.o2);
+      o2=d.o2;place(o2);
     }else if("beat" in d){if(timer)stopBeat();else startBeat()}
     else if("sound" in d){
       sound=!sound;
@@ -233,11 +246,22 @@ export function mount(root,{del=""}={}){
   calc.addEventListener("input",count_);calc.addEventListener("submit",event=>event.preventDefault());
   const resize=()=>engine?.resize();
   addEventListener("resize",resize);
-  if(del==="syk"||del==="vann")choose(del,{move:false});
-  else if(del)goPart(del,false);
+  // First aid always opens on the same tab: nobody should land on the alarm card in an emergency.
+  tabs=bindTabs(root,{del,remember:false,onChange:id=>{
+    for(const button of all("[data-choice]"))button.setAttribute("aria-pressed",String(button.dataset.choice===id));
+    if(id!=="hlr")stopBeat();
+    place(slotOf(id));
+  }});
+  // At the first view no choice is made yet, so none is marked.
+  if(!del)for(const button of all("[data-choice]"))button.setAttribute("aria-pressed","false");
+  if(del)goPart(del,false);
+  // One "Ring 113" in sight at all times: the one at the top, or the one that stays when it has scrolled away.
+  const float=one("[data-float]");
+  const calls=new IntersectionObserver(entries=>{float.hidden=entries.at(-1).isIntersecting},{rootMargin:"-58px 0px 0px 0px"});
+  calls.observe(one(".dy-forstehjelp-top .dy-forstehjelp-call"));
 
   return ()=>{
-    dead=true;stopBeat();watcher.disconnect();removeEventListener("resize",resize);page.removeEventListener("click",onClick);
+    dead=true;stopBeat();calls.disconnect();tabs.destroy();removeEventListener("resize",resize);page.removeEventListener("click",onClick);
     document.body.classList.remove("dy-forstehjelp-printing");
     audio?.close();engine?.dispose();
   };
