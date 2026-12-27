@@ -522,3 +522,7 @@ All 148 public Python files and notebooks were run in the real viewer (`.github/
 ## Innloggingen huskes — 2026-12-27
 
 Branch `feat/husk-innlogging`. FolkNet: «Forbli innlogget» is ticked by default. Google Drive: `google-session.js` keeps the verified profile in localStorage until sign-out and the one-hour token in sessionStorage; a kept token is checked with Google before use, renewals name the same email, and a blocked window or lost network no longer signs the user out. Sign-out applies to all tabs. Tested with unit tests and in Chrome with stand-ins for Google and Supabase.
+
+## Dykking for P2 og P3 — 2026-12-27
+
+Branch `feat/dykking-p2p3`: levels P1, P2 and P3 on `#/dykking/ovelser` (nine sessions each for P2 and P3, our own proposals and labelled so), seven new drills in 3D and drawing (buddy check, lifting an unconscious diver, towing and CPR on a manikin, compass, search, dive leader standby, team), 60 own P3 questions, softer hoses, sea and kicks. An instructor should look at the rescue, deep and simulated decompression sessions. Next: Oppsett, Vedlikehold and an equipment guide.

@@ -215,11 +215,11 @@ export const levelOf=id=>LEVELS.find(level=>level.sessions.some(item=>item.id===
 
 // The pictures at the sessions, assets/scenes/ovelse-<id>.webp. Until one is made, the picture of `near`
 // (a P1 session) is shown. drill and step (counted from 0) say which still of which drill it should be.
-// The steps of the drills loft, buddysjekk, slep, kompass, sok, beredskap and lag are guesses until they are built.
+
 export const SHOTS={
   "p2-buddysjekk":{near:"grunnferdigheter",drill:"buddysjekk",step:1},
   "p2-problem":{near:"grunnferdigheter",drill:"ventil",step:3},
-  "p2-rigg":{near:"trim",drill:"vestfyll",step:2},
+  "p2-rigg":{near:"trim",drill:"vestfyll",step:0},
   "p2-gassdeling":{near:"gass",drill:"gassdeling",step:6},
   "p2-smb":{near:"opp-ned",drill:"smb",step:4},
   "p2-navigasjon":{near:"frosk",drill:"kompass",step:1},
