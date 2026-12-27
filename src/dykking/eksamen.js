@@ -1,24 +1,36 @@
 // Practice for the theory test: choose a set, answer one question at a time, see what is left to learn.
-import {partHTML,esc} from "./dive-part.js";
+import {partHTML,stageHTML,esc} from "./dive-part.js";
 import {normalizeQuiz,createQuizAttempt,answerQuestion,answerMatches,quizScore} from "../viewers/quiz-core.js";
 import {recordQuizChoice,clearMistakeBank} from "../viewers/quiz-mistake-bank.js";
-import {explainHTML} from "./portal-links.js";
+import {explainHTML,linkHTML} from "./portal-links.js";
 import {FIGURE_OF,figureBoxHTML,createFigures} from "./eksamen-figur.js";
 import {SETS,CALC,EXAM_SIZE,GOAL,resourceFor,themesOf,practiceRound,examRound,mistakeRound,themeResults,readProgress,noteAnswer,clearProgress} from "./eksamen-runde.js";
 
 const MODES={ove:["Øving","Svar og forklaring med en gang."],prove:["Prøve",`${EXAM_SIZE} spørsmål fra alle tema. Resultatet kommer til slutt.`]};
 
+// Where each theme is taught: [page, piece, link text].
+const AIR=["planlegg","air","Lufta i flaska"],LEAD=["ovelser","p3","Øktene på P3"];
+export const STUDY={
+  p2:{utstyr:[["utstyr","","Utstyret"]],teknikk:[["teknikk","","Teknikk"],["ovelser","","Øvelser"]],luft:[AIR],tabell:[["planlegg","terms","Ord du må kunne"]],
+    praktisk:[["planlegg","before","Før dere går i vannet"]],forstehjelp:[["forstehjelp","","Førstehjelp"]],regning:[AIR]},
+  p3:{dykkeledelse:[LEAD],planlegging:[["planlegg","before","Før dere går i vannet"]],ulykke:[["forstehjelp","","Førstehjelp"]],redning:[["ovelser","p3-dyp-heving","Øvelsen i heving"]],
+    dybde:[["teknikk","deep","Dypdykk"]],gassplan:[AIR],navigasjon:[["ovelser","p3-navigasjon","Øvelsen i navigasjon"]],natt:[["teknikk","night","Nattdykk"]],laere:[LEAD],regning:[AIR]},
+  gass:{dykk:[["gass","depth","Hvor dypt"]],kompatibel:[["gass","fire","Branntrekanten"]],blanding:[["gass","blend","Deltrykksblanding"]],analyse:[["gass","mark","Analyse og merking"]],regning:[["gass","depth","Hvor dypt"]]}
+};
+
 export function pageHTML(){
-  return partHTML({id:"eksamen",title:"Øv til eksamen",
+  return partHTML({id:"eksamen",title:"Øv til eksamen",body:"",stage:stageHTML({id:"eksamen",title:"Øv til eksamen",
     lead:"Spørsmål til teoriprøven for CMAS P2, CMAS P3 og til nitrox og gassblanding. De er laget for øving og er ikke den ekte prøven.",
-    body:'<div class="dy-eksamen-app" data-dy-eksamen><p>Henter spørsmålene.</p></div>'});
+    tabs:[{id:"runde",label:"Øving",html:'<div class="dy-eksamen-app" data-dy-eksamen><p>Henter spørsmålene.</p></div>',below:'<section class="dy-eksamen-under" data-dy-under hidden></section>'}],
+    scene:'<div class="dy-eksamen-scene" data-dy-scene></div>'})});
 }
 
 // A round left for a page that explains an answer is still there on the way back.
 let kept=null;
 
 export function mount(root){
-  const app=root.querySelector("[data-dy-eksamen]");
+  const app=root.querySelector("[data-dy-eksamen]"),page=root.querySelector(".dy-page-eksamen"),stage=page.querySelector("[data-dy-stage]");
+  const scene=page.querySelector("[data-dy-scene]"),under=page.querySelector("[data-dy-under]");
   let storage=null;
   try{storage=globalThis.localStorage}catch{}
   const progress=readProgress(storage),banks={};
@@ -28,15 +40,18 @@ export function mount(root){
   // What stands beside the choices before a round: the equipment of the theme.
   const START={all:"dykker",utstyr:"vest",teknikk:"dykker",luft:"pusteventil",tabell:"instrumenter",praktisk:"boye",forstehjelp:"dykker",regning:"pusteventil"};
 
-  const show=(html,focus=true)=>{
+  // state is "start", "round" or "result"; figure stands to the right, more goes under the first screen.
+  const show=(state,html,{figure="",more="",focus=true}={})=>{
+    for(const name of ["start","round","result"])stage.classList.toggle(`is-${name}`,name===state);
     app.innerHTML=html;
-    figures.show(app.querySelector("[data-figur]"));
+    under.innerHTML=more;under.hidden=!more;
+    scene.innerHTML=figure;
+    figures.show(scene.querySelector("[data-figur]"));
     if(!focus)return;
-    const heading=app.querySelector("[data-focus]");
-    heading?.focus({preventScroll:true});
+    app.querySelector("[data-focus]")?.focus({preventScroll:true});
     // On a phone the model stands above the question, and both should be in view.
-    const top=[...app.querySelectorAll("[data-figur],section")].find(element=>element.offsetParent);
-    if(top.getBoundingClientRect().top<60)top.scrollIntoView({block:"start"});
+    const top=scene.offsetParent&&scene.firstElementChild?.offsetParent?scene:app;
+    if(top.getBoundingClientRect().top<40)top.scrollIntoView({block:"start"});
   };
   const pressed=(name,value,label,note="")=>`<button type="button" class="dy-button" data-${name}="${esc(value)}" aria-pressed="${choice[name]===value}">${esc(label)}${note}</button>`;
 
@@ -52,18 +67,19 @@ export function mount(root){
     round=null;
     const data=banks[choice.set],themes=themesOf(data),wrong=mistakeRound(choice.set,data,storage).length;
     if(choice.theme!=="all"&&!themes.some(t=>t.id===choice.theme))choice.theme="all";
-    show(`${figureBoxHTML(choice.set==="gass"?"vest":START[choice.mode==="ove"?choice.theme:"all"]||"dykker",""," is-start")}<section class="dy-eksamen-start">
-      <h2 tabindex="-1" data-focus>Velg hva du vil øve på</h2>
-      <fieldset><legend>Spørsmål</legend><div class="dy-eksamen-row">${Object.entries(SETS).map(([id,name])=>pressed("set",id,name)).join("")}</div></fieldset>
+    show("start",`<section class="dy-eksamen-start">
+      <h2 class="dy-eksamen-hidden" tabindex="-1" data-focus>Velg hva du vil øve på</h2>
+      <div class="dy-tabs" role="group" aria-label="Spørsmål">${Object.entries(SETS).map(([id,name])=>`<button type="button" data-set="${id}" aria-pressed="${choice.set===id}">${esc(name)}</button>`).join("")}</div>
       <fieldset><legend>Måte</legend><div class="dy-eksamen-row">${Object.entries(MODES).map(([id,[name]])=>pressed("mode",id,name)).join("")}</div><p>${MODES[choice.mode][1]}</p></fieldset>
       ${choice.mode==="ove"?`<fieldset><legend>Tema</legend><div class="dy-eksamen-row">${[{id:"all",title:"Alle tema"},...themes].map(t=>pressed("theme",t.id,t.title)).join("")}</div></fieldset>`:""}
       <div class="dy-eksamen-row"><button type="button" class="dy-button is-main dy-eksamen-go" data-act="start">${choice.mode==="prove"?"Start prøven":"Start øvingen"}</button>
       ${wrong?`<button type="button" class="dy-button" data-act="mistakes">Øv på feilene dine (${wrong})</button>`:""}</div>
-    </section>
-    <section class="dy-eksamen-progress"><h2>Framgang, ${esc(SETS[choice.set])}</h2>
+    </section>`,{focus,
+      figure:figureBoxHTML(choice.set==="gass"?"vest":START[choice.mode==="ove"?choice.theme:"all"]||"dykker"),
+      more:`<div class="dy-eksamen-progress"><h2>Framgang, ${esc(SETS[choice.set])}</h2>
       <p>Et spørsmål teller som riktig når du svarte riktig sist du fikk det. Framgangen lagres bare i denne nettleseren.</p>
       <ul>${themes.map(progressRow).join("")}</ul>
-      <button type="button" class="dy-button" data-act="clear">Nullstill framgangen</button></section>`,focus);
+      <button type="button" class="dy-button" data-act="clear">Nullstill framgangen</button></div>`});
   }
 
   function begin(questions,mode){
@@ -75,8 +91,9 @@ export function mount(root){
   function question(){
     const {quiz,at,mode}=round,item=quiz.questions[at],data=banks[round.set];
     const theme=themesOf(data).find(t=>t.id===item.chapter)?.title||"";
-    const figure=FIGURE_OF[item.id];
-    show(`${figure?figureBoxHTML(...figure):""}<section class="dy-eksamen-card">
+    // A question about no particular thing keeps the equipment of its theme beside it.
+    const figure=FIGURE_OF[item.id]||[round.set==="gass"?"vest":START[item.chapter]||"dykker"];
+    show("round",`<section class="dy-eksamen-card">
       <p class="dy-eksamen-count"><span>Spørsmål ${at+1} av ${quiz.questions.length}</span><span>${esc(theme)}</span></p>
       <div class="dy-eksamen-bar" aria-hidden="true"><i style="width:${at/quiz.questions.length*100}%"></i></div>
       <h2 tabindex="-1" data-focus>${esc(item.prompt)}</h2>
@@ -85,7 +102,7 @@ export function mount(root){
       <div class="dy-eksamen-row"><button type="button" class="dy-button is-main" data-act="next" disabled>${at+1===quiz.questions.length?"Se resultatet":"Neste"}</button>
         <button type="button" class="dy-button" data-act="stop">Avslutt</button></div>
       <p class="dy-eksamen-keys">Tastene 1 til 4 velger svar. Enter går videre.${mode==="prove"?" Du kan bytte svar før du går videre.":""}</p>
-    </section>`);
+    </section>`,{figure:figureBoxHTML(...figure)});
   }
   function commit(value){
     const {at,quiz,set}=round,item=quiz.questions[at];
@@ -127,21 +144,27 @@ export function mount(root){
     const missed=quiz.questions.flatMap((q,i)=>answerMatches(q,attempt.answers[i])?[]:[{q,given:attempt.answers[i]}]);
     round=null;
     const goal=mode!=="prove"?"":score.correct*100>=GOAL*score.total?`Du er over målet på ${GOAL} %.`:`Målet er ${GOAL} %. Øv på temaene med flest feil.`;
-    show(`<section class="dy-eksamen-result">
+    // The weakest themes first: what is under the goal, with a way to practise it and to read about it.
+    const weak=themes.filter(t=>t.percent<GOAL).sort((a,b)=>a.percent-b.percent);
+    const practise=weak.length?`<h3>Dette bør du øve på</h3><ul class="dy-eksamen-weak">${weak.map(t=>`<li><p><strong>${esc(t.title)}</strong> <span>${t.correct} av ${t.total}</span></p>
+        <p><button type="button" class="dy-button" data-practise="${esc(t.id)}">Øv på temaet</button>${(STUDY[set][t.id]||[]).map(([part,del,name])=>linkHTML(part,del,name)).join("")}</p></li>`).join("")}</ul>`
+      :`<p>Du har minst ${GOAL} % riktig i alle temaene i denne runden.</p>`;
+    show("result",`<section class="dy-eksamen-result">
       <h2 tabindex="-1" data-focus>${score.correct} av ${score.total} riktige, ${score.percent} %</h2>
       ${goal?`<p>${goal} Et øvingsresultat sier ikke om du er klar til å dykke.</p>`:""}
-      <ul>${themes.map(t=>`<li><span>${esc(t.title)}</span><span>${t.correct} av ${t.total}</span><span class="dy-eksamen-bar" aria-hidden="true"><i style="width:${t.percent}%"></i></span></li>`).join("")}</ul>
+      ${practise}
       <div class="dy-eksamen-row"><button type="button" class="dy-button is-main" data-act="home">Tilbake til valgene</button>
       ${missed.length?'<button type="button" class="dy-button" data-act="mistakes">Øv på feilene dine</button>':""}</div>
-    </section>
-    ${missed.length?`<section class="dy-eksamen-missed"><h2>Dette svarte du feil på</h2>${missed.map(({q,given})=>`<article>
-      <h3>${esc(q.prompt)}</h3><p>Ditt svar: ${esc(q.choices[given]??"ikke besvart")}</p><p><strong>Riktig: ${esc(q.choices[q.answer])}</strong></p><p>${esc(q.explanation)}</p>${explainHTML(q.id)}</article>`).join("")}</section>`:""}`);
+    </section>`,{figure:figureBoxHTML(set==="gass"?"vest":START[weak[0]?.id]||"dykker"),
+      more:`<div class="dy-eksamen-themes"><h2>Temaene</h2><ul>${themes.map(t=>`<li><span>${esc(t.title)}</span><span>${t.correct} av ${t.total}</span><span class="dy-eksamen-bar" aria-hidden="true"><i style="width:${t.percent}%"></i></span></li>`).join("")}</ul></div>
+    ${missed.length?`<div class="dy-eksamen-missed"><h2>Dette svarte du feil på</h2>${missed.map(({q,given})=>`<article>
+      <h3>${esc(q.prompt)}</h3><p>Ditt svar: ${esc(q.choices[given]??"ikke besvart")}</p><p><strong>Riktig: ${esc(q.choices[q.answer])}</strong></p><p>${esc(q.explanation)}</p>${explainHTML(q.id)}</article>`).join("")}</div>`:""}`});
   }
 
   const click=event=>{
     const button=event.target.closest?.("button");
-    if(!button||!app.contains(button))return;
-    const {set,mode,theme,choice:picked,act}=button.dataset;
+    if(!button||!page.contains(button))return;
+    const {set,mode,theme,practise,choice:picked,act}=button.dataset;
     if(picked!==undefined)return pick(Number(picked));
     const name=set?"set":mode?"mode":theme?"theme":null;
     if(name){
@@ -149,6 +172,7 @@ export function mount(root){
       return app.querySelector(`[data-${name}="${choice[name]}"]`)?.focus({preventScroll:true});
     }
     const data=banks[choice.set];
+    if(practise){choice.mode="ove";choice.theme=practise;return begin(practiceRound(choice.set,data,practise,progress[choice.set].right),"ove")}
     if(act==="start")begin(choice.mode==="prove"?examRound(choice.set,data):practiceRound(choice.set,data,choice.theme,progress[choice.set].right),choice.mode);
     else if(act==="mistakes")begin(mistakeRound(choice.set,data,storage),"ove");
     else if(act==="next")next();
@@ -166,7 +190,7 @@ export function mount(root){
     if(control&&!(round.mode==="prove"&&Number(control.dataset.choice)===round.picked))return;
     event.preventDefault();next();
   };
-  app.addEventListener("click",click);document.addEventListener("keydown",keys);
+  page.addEventListener("click",click);document.addEventListener("keydown",keys);
 
   Promise.all(Object.keys(SETS).map(async set=>{
     const response=await fetch(`./${resourceFor(set).path}`);
@@ -183,5 +207,5 @@ export function mount(root){
   }).catch(()=>{
     if(alive)app.innerHTML="<p>Klarte ikke å hente spørsmålene. Sjekk nettet og last siden på nytt.</p>";
   });
-  return ()=>{if(round)kept={round,choice:{...choice}};alive=false;figures.stop();app.removeEventListener("click",click);document.removeEventListener("keydown",keys)};
+  return ()=>{if(round)kept={round,choice:{...choice}};alive=false;figures.stop();page.removeEventListener("click",click);document.removeEventListener("keydown",keys)};
 }

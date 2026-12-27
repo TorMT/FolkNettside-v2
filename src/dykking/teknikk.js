@@ -91,7 +91,7 @@ export function mount(root,{del=""}={}){
   const press=(selector,wanted,key)=>{for(const b of page.querySelectorAll(selector))b.setAttribute("aria-pressed",String(b.dataset[key]===wanted))};
   // Live regions are only rewritten when the words change.
   const say=(name,text)=>{const element=find(name);if(element.textContent!==text)element.textContent=text};
-  const narrow=matchMedia("(max-width: 760px)"),stage=find("stage"),drawing=find("drawing"),canvas=find("canvas");
+  const narrow=matchMedia("(max-width: 900px)"),stage=find("stage"),drawing=find("drawing"),canvas=find("canvas");
 
   let mode="buoy",view=null,stopped=false,clock=0,last=0,frame=0,timer=0,visible=true;
   const buoy={...START,air:airToHover(START)};
@@ -283,7 +283,7 @@ export function mount(root,{del=""}={}){
   // The drawing stays until the 3D picture is ready, and for good if it never is.
   import("./teknikk-scene.js").then(async module=>{
     if(stopped)return;
-    const created=await module.createStage(canvas,{shift:()=>narrow.matches?0:Math.min(.16,page.querySelector(".dy-s-body").getBoundingClientRect().right/canvas.clientWidth/2+.02),lost:()=>{view?.dispose();view=null;stage.classList.remove("is-live");draw()}});
+    const created=await module.createStage(canvas,{shift:()=>narrow.matches?0:Math.min(canvas.clientWidth<1100?.24:.16,page.querySelector(".dy-s-body").getBoundingClientRect().right/canvas.clientWidth/2+.02),lost:()=>{view?.dispose();view=null;stage.classList.remove("is-live");draw()}});
     if(stopped)return created.dispose();
     view=created;view.onDrag=()=>{if(calm)draw()};
     stage.classList.add("is-live");draw();

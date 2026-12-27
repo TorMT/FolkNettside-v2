@@ -37,7 +37,7 @@ const shown=date=>new Date(`${date}T12:00:00`).toLocaleDateString("nb-NO",{day:"
 
 const picture=id=>`./assets/scenes/ovelse-${esc(id)}.webp`;
 // data-fallback is the picture to show while the session has none of its own.
-const imageHTML=(id,cls)=>`<img class="${cls}" src="${picture(id)}"${SHOTS[id]?` data-fallback="${picture(SHOTS[id].near)}"`:""} alt="" width="480" height="300" loading="lazy" decoding="async">`;
+const imageHTML=(id,cls)=>`<img class="${cls}" src="${picture(id)}"${SHOTS[id]?` data-fallback="${picture(SHOTS[id].near)}"`:""} alt="" width="1120" height="700" loading="lazy" decoding="async">`;
 const INSTRUCTOR="Bare med instruktør";
 
 // A session is a row in its level's index, and a view of its own that takes the page when it is opened.
