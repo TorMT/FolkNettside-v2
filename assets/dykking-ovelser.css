@@ -1,27 +1,55 @@
 /* The training sessions (#/dykking/ovelser). Only this page loads this file. The print rules run only when one session is printed. */
-.dy-ov-intro{padding-bottom:30px}
-.dy-ov-intro a{color:#ffd7a6;font-weight:600;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
-.dy-ov-list{margin:0;padding:0;list-style:none;position:relative}
-.dy-ov-list::before{content:"";position:absolute;left:21px;top:40px;bottom:50px;border-left:2px solid rgb(255 255 255/.4)}
-.dy-ov{position:relative;padding:14px 0;border-bottom:1px solid rgb(255 255 255/.18)}
-.dy-ov-head{margin:0}
-.dy-ov-toggle{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;width:100%;min-height:56px;padding:10px 4px;border:0;background:none;color:#fff;text-align:left;cursor:pointer;font:inherit}
-.dy-ov-toggle:hover{background:rgb(255 255 255/.08)}
-.dy-ov-no{position:relative;display:grid;place-items:center;width:36px;height:36px;font-size:18px;line-height:1;border-radius:50%;background:#ffb35c;color:#23150a;font-weight:700}
-.dy-ov-title{font-size:clamp(21px,3vw,28px);font-weight:600;line-height:1.15;overflow-wrap:break-word}
-.dy-ov-depth{grid-column:2;color:#d5e8f0;font-size:15px;font-variant-numeric:tabular-nums}
-.dy-ov-toggle[aria-expanded=true] .dy-ov-title{color:#ffd7a6}
-.dy-ov-panel{padding:18px 0 8px 50px}
+/* The index: one close row for each session, and the large picture of the chosen one to the right. */
+.dy-ov-list{margin:0;padding:0;list-style:none}
+.dy-ov{border-bottom:1px solid rgb(255 255 255/.14)}
+.dy-page .dy-ov-head{margin:0;font-size:inherit;font-weight:inherit}
+.dy-ov-toggle{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:0 12px;align-items:center;width:100%;min-height:44px;padding:3px 0;border:0;background:none;color:#fff;font:inherit;line-height:1.25;text-align:left;cursor:pointer}
+.dy-ov-toggle:hover .dy-ov-title,.dy-ov-toggle:focus-visible .dy-ov-title{color:var(--accent)}
+.dy-ov-no{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+.dy-ov-toggle[data-done=yes] .dy-ov-no{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:14px}
+.dy-ov-title{font-weight:600;overflow-wrap:break-word}
+.dy-ov-depth{color:#aeb9c1;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.dy-ov-instr{display:block;color:#ffd7a6;font-size:14px;font-weight:600}
+.dy-ov-still{display:none}
+.dy-ov-next{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;margin:0 0 6px}
+.dy-ov-next p{margin:0;color:#aeb9c1;font-size:14px}
+.dy-ov-next .dy-button{border-color:var(--accent);color:#fff;text-align:left}
+.dy-ov-preview{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:30px max(30px,calc((100vw - 1320px)/2)) 30px 0}
+/* The pictures are small stills, so they are not stretched far; their edges go over into the black. */
+.dy-ov-large{display:block;width:100%;max-width:720px;height:auto;margin:0 auto;
+  -webkit-mask:radial-gradient(closest-side,#000 68%,transparent);mask:radial-gradient(closest-side,#000 68%,transparent)}
+.dy-ov-preview>div{position:relative;z-index:5;width:100%;max-width:600px;margin:0 auto;text-align:center}
+.dy-page .dy-ov-preview p{margin:0 auto 8px;color:#d5dce2}
+.dy-page .dy-ov-preview .dy-ov-name{margin-bottom:4px;color:#fff;font-size:24px;font-weight:500;letter-spacing:-.02em}
+.dy-ov-preview .dy-button{color:#fff}
+
+/* An open session takes the page. Its top is dark like a first screen: steps to the left, the drill large to the right. */
+.dy-page-ovelser.is-session :is(.dy-s,.dy-s-below,.dy-ov-intro){display:none!important}
+.dy-page-ovelser:not(.is-session) .dy-ov-views{display:none}
 .dy-ov-panel[hidden]{display:none}
-.dy-ov-panel h3{margin:26px 0 8px;font-size:19px;font-weight:650;color:#ffd7a6}
+.dy-ov-top,.dy-ov-rail{--surface:#0d1116;--ink:#fff;--ink-2:#d0d8de;--ink-3:#aeb9c1;--line:#28313a;--line-strong:#5b6872;--accent:var(--dy-tone);--on-accent:#0a0d10;
+  margin:0 calc(50% - 50vw);padding:14px max(24px,calc((100vw - 1320px)/2)) 24px;background:#07090c;color:#fff;color-scheme:dark}
+.dy-ov-rail{padding-top:0;padding-bottom:0;margin-top:30px}.dy-ov-rail .dy-rail{margin:0}
+.dy-ov-back{min-height:44px;padding:0;border:0;background:none;color:#cbd3da;font:inherit;font-weight:500;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.dy-ov-back:hover{color:var(--accent)}
+.dy-page .dy-ov-about h2{margin:2px 0 4px}
+.dy-ov-about h2:focus{outline:none}
+.dy-page .dy-ov-where{display:flex;flex-wrap:wrap;gap:0 16px;margin:0 0 4px;color:#aeb9c1;font-size:14px}
+.dy-ov-where .dy-ov-instr{display:inline}
+.dy-page .dy-ov-goal{margin:0 0 14px;color:#d5dce2;font-size:17px}
+.dy-ov-shot{display:block;width:100%;max-width:720px;height:auto;border-radius:14px}
+.dy-ovelser-drill:empty{display:none}
+.dy-ovelser-drill:not(:empty)~.dy-ov-shot{display:none}
+
+.dy-ov-text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px;align-items:start;padding-top:10px}
+.dy-ov-panel h3{margin:24px 0 8px;font-size:19px}
 .dy-ov-panel ol,.dy-ov-panel ul{margin:0 0 6px;padding-left:22px}
-.dy-ov-panel li{margin:0 0 8px;max-width:40em}
-.dy-ov-goal{font-size:19px;font-weight:600}
-.dy-ov-facts{display:grid;gap:12px;margin:0 0 6px}
-.dy-ov-facts div{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
-.dy-ov-facts dt{color:#ffd7a6;font-weight:650}
-.dy-ov-facts dd{margin:0;max-width:40em}
-.dy-ov-fig{display:grid;gap:10px;margin:22px 0 0;padding:14px 14px 10px;border-radius:14px;background:linear-gradient(#0f6382,#0c4a66 40%,#08324a 75%,#051c2c)}
+.dy-ov-panel li{max-width:40em;margin:0 0 8px}
+.dy-ov-facts{display:grid;gap:12px;margin:14px 0 6px}
+.dy-ov-facts dt{color:var(--ink-3);font-size:14px}
+.dy-ov-facts dd{max-width:40em;margin:0}
+.dy-ov-panel .dy-crosslinks{margin:20px 0 0;padding:0;list-style:none}
+.dy-ov-fig{display:grid;gap:10px;margin:18px 0 0}
 .dy-ov-svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
 .dy-ov-svg .dy-ov-surface{fill:none;stroke:rgb(255 255 255/.55);stroke-width:2}
 .dy-ov-svg .dy-ov-sand{fill:#4f7184;opacity:.9}
@@ -38,18 +66,39 @@
 .dy-ov-svg .dy-ov-reg{fill:#7fe0a8}
 .dy-ov-svg .dy-ov-cog{fill:#fff}
 .dy-ov-svg .dy-ov-buoy{fill:#ffb35c}
-.dy-ov-fig figcaption{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;color:#d5e8f0;font-size:15px}
+.dy-ov-fig figcaption{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;color:var(--ink-3);font-size:14px}
 .dy-ov-fig figcaption span{flex:1 1 220px;max-width:40em}
-.dy-ov-actions{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:24px}
-.dy-ov-last{margin:0 8px 0 0;color:#d5e8f0;font-size:15px;font-variant-numeric:tabular-nums}
+/* The drawing is the stand-in when the drills cannot load; with them only its caption stays. */
+[data-drills=yes] .dy-ov-svg,[data-drills=yes] .dy-ov-pause{display:none}
+.dy-ov-actions{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:20px}
+.dy-ov-last{margin:0 8px 0 0;color:var(--ink-3);font-size:14px;font-variant-numeric:tabular-nums}
+.dy-page .dy-ov-actions p{margin-bottom:0}
 .dy-ov-actions .dy-button[hidden]{display:none}
 .dy-ov-print-only,.dy-ov-sheet{display:none}
-/* When the drills module is present, its animation replaces the small drawing. */
-[data-drills=yes] .dy-ov-svg{display:none}
-.dy-ovelser-drill:empty{display:none}
+.dy-page .dy-ov-print-only{display:none}
+
+/* Below the index. */
+.dy-ov-course p{margin:0 0 8px}
+.dy-ov-gives{font-size:19px;font-weight:600}
+.dy-ov-course a,.dy-ov-intro a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;text-underline-offset:4px}
+.dy-ov-experience{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px}
+.dy-ov-experience>h2,.dy-ov-experience>p{grid-column:1/-1}
+.dy-ov-experience section{padding:14px 0;border-top:1px solid var(--line)}
+.dy-ov-experience h3{margin:0 0 6px;font-size:19px}
+.dy-ov-experience ul{margin:0 0 4px;padding-left:22px}
+.dy-ov-experience li{max-width:40em;margin:0 0 6px}
+.dy-ov-intro{padding-bottom:30px}
 @media(max-width:760px){
-  .dy-ov-panel{padding-left:4px}
+  .dy-ov-text,.dy-ov-experience{grid-template-columns:minmax(0,1fr)}
+  .dy-ov-top,.dy-ov-rail{padding-left:18px;padding-right:18px}
+  /* Without the large picture each row has a small one. */
+  .dy-ov-toggle{grid-template-columns:24px minmax(0,1fr) 88px;min-height:64px}
+  .dy-ov-title{grid-column:2;grid-row:1;align-self:end}
+  .dy-ov-depth{grid-column:2;grid-row:2;align-self:start;text-align:left}
+  .dy-ov-no{grid-column:1;grid-row:1/span 2}
+  .dy-ov-still{display:block;grid-column:3;grid-row:1/span 2;width:88px;height:auto;border-radius:8px}
 }
+@media(max-width:340px){.dy-ov-still{display:none}.dy-ov-toggle{grid-template-columns:24px minmax(0,1fr)}}
 
 /* A5 sheet: one session, black on white. The page is hidden only while this runs. */
 @media print{
@@ -76,47 +125,13 @@
   .dy-ov-sheet .dy-ov-svg [data-p$=head]{fill:#000!important;stroke:none!important}
   .dy-ov-sheet .dy-ov-svg .dy-ov-surface,.dy-ov-sheet .dy-ov-svg .dy-ov-line{stroke:#000!important}
   .dy-ov-sheet .dy-ov-print-only{display:block}
+  .dy-ov-sheet .dy-ov-back,.dy-ov-sheet .dy-ov-about,.dy-ov-sheet .dy-ov-shot{display:none!important}
+  .dy-ov-sheet .dy-ov-top{margin:0;padding:0;border:0}
+  .dy-ov-sheet .dy-ov-text{display:block}
   .dy-ov-sheet .dy-ov-print-foot{font-size:8pt;margin-top:4px}
 }
-/* On phones a session fills the width, so the line between the numbers would cross it. */
-@media(max-width:760px){.dy-ov-list::before{display:none}}
-/* A still from the 3D drill shows what the session is about before it is opened. */
-.dy-ov-toggle{grid-template-columns:auto minmax(0,1fr) auto}
-.dy-ov-still{grid-column:3;grid-row:1/span 2;width:clamp(104px,20vw,220px);height:auto;border-radius:10px}
-.dy-ov-title{align-self:end}.dy-ov-depth{align-self:start}
-.dy-ov-toggle[aria-expanded=true] .dy-ov-still{display:none}
-@media print{.dy-ov-still{display:none}}
-.dy-ov-no{grid-row:1/span 2;align-self:center}
-
-/* The three levels: one quiet switch above the sessions. */
-.dy-ov-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:640px;margin:8px 0 6px;padding:4px;border:1px solid rgb(255 255 255/.35);border-radius:20px;background:rgb(5 28 44/.35)}
-.dy-ov-levels button{display:grid;justify-items:center;align-content:center;min-height:68px;padding:6px 4px;border:0;border-radius:16px;background:none;color:#fff;font:inherit;line-height:1.25;cursor:pointer;transition:background-color .2s}
-.dy-ov-levels button[aria-selected=false]:hover{background:rgb(255 255 255/.1)}
-.dy-ov-levels b{font-size:20px}
-.dy-ov-levels span{font-size:15px;font-weight:600}
-.dy-ov-levels small{font-size:14px;color:#d5e8f0;font-variant-numeric:tabular-nums}
-.dy-ov-levels [aria-selected=true]{background:#ffb35c;color:#23150a}
-.dy-ov-levels [aria-selected=true] small{color:#23150a}
-.dy-page-body>.dy-ov-ladder{padding:16px 0 30px}
-.dy-ov-ladder[hidden]{display:none}
-.dy-ov-course{margin:6px 0 18px}
-.dy-ov-course p{margin:0 0 8px}
-.dy-ov-gives{font-size:19px;font-weight:600}
-.dy-ov-course a{display:inline-flex;align-items:center;min-height:44px;color:#ffd7a6;font-weight:600;text-underline-offset:4px}
-.dy-ov-next{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 10px}
-.dy-ov-next .dy-button{border-color:#ffb35c;text-align:left}
-.dy-ov-instr{display:block;margin-top:2px;color:#ffd7a6;font-weight:650}
-.dy-ov-shot{display:block;width:100%;max-width:720px;height:auto;margin:0 0 18px;border-radius:14px}
-.dy-ovelser-drill:not(:empty)~.dy-ov-shot{display:none}
-.dy-ov-experience{margin-top:44px}
-.dy-ov-experience h2{margin:0 0 8px;font-size:clamp(22px,3vw,28px)}
-.dy-ov-experience section{padding:16px 0;border-bottom:1px solid rgb(255 255 255/.18)}
-.dy-ov-experience h3{margin:0 0 6px;font-size:19px;color:#ffd7a6}
-.dy-ov-experience ul{margin:0 0 4px;padding-left:22px}
-.dy-ov-experience li{margin:0 0 6px;max-width:40em}
-@media(max-width:340px){.dy-ov-still{display:none}.dy-ov-toggle{grid-template-columns:auto minmax(0,1fr)}}
 @media print{
-  .dy-ov-shot{display:none!important}
+  .dy-ov-still{display:none}
   .dy-ov-sheet span.dy-ov-print-only{display:inline}
   .dy-ov-sheet p.dy-ov-print-only{display:block}
 }

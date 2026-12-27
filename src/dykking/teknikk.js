@@ -67,11 +67,13 @@ const LAB={
 const SWING=`<section aria-labelledby="dy-teknikk-swing-h"><h2 id="dy-teknikk-swing-h">Hvorfor for mye bly gjør deg urolig</h2>
   <div class="dy-teknikk-swing" data-t="swing"></div>
   <p class="dy-teknikk-small">Modellen regner 1 liter fortrengt vann som 1 kg oppdrift. Den ser bort fra at drakten trykkes sammen og at flasken blir lettere når du bruker gass. Velg bly så du kan holde deg nede med lite gass igjen.</p></section>`;
+// Other pages link to a tab by this id; it stands at the top, so such a link shows the whole first screen.
+const anchor=id=>`<span class="dy-teknikk-at" id="dy-t-${id}"></span>`;
 const conditionHTML=c=>`<h2 id="dy-t-${c.id}-h">${c.name}</h2>${c.extra}<ul>${c.points.map(p=>`<li>${p}</li>`).join("")}</ul>`;
 
 export function pageHTML(){
-  const tabs=[...TABS.map(([id,label])=>({id,label,html:LAB[id],below:id==="buoy"?SWING:""})),
-    ...CONDITIONS.map(c=>({id:c.id,label:c.tab,html:conditionHTML(c)}))];
+  const tabs=[...TABS.map(([id,label])=>({id,label,html:anchor(id)+LAB[id],below:id==="buoy"?SWING:""})),
+    ...CONDITIONS.map(c=>({id:c.id,label:c.tab,html:anchor(c.id)+conditionHTML(c)}))];
   return partHTML({id:"teknikk",title:"Teknikk",body:"",stage:stageHTML({id:"teknikk",title:"Teknikk",lead:"Du styrer dykkeren. Dra i bildet for å se rundt.",tabs,bleed:true,
     scene:`<div class="dy-teknikk-stage" data-t="stage">
       <svg class="dy-teknikk-drawing" data-t="drawing" viewBox="-290 -270 580 540" role="img" aria-label="Tegning av dykkeren"></svg>

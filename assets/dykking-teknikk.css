@@ -69,3 +69,4 @@
 @media(min-width:761px){.dy-page-teknikk .dy-s.is-bleed .dy-s-scene{grid-area:auto}}
 .dy-page-teknikk .dy-s.is-bleed .dy-rail ol{background:rgb(7 9 12/.78)}
 @media(max-width:400px){.dy-page-teknikk .dy-tabs{column-gap:10px}.dy-page-teknikk .dy-tabs button{font-size:15px}}
+.dy-teknikk-at{position:absolute;top:0;left:0}
