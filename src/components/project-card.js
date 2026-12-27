@@ -142,6 +142,22 @@ function currentProjectBadge(project){
   return /^klar til .*prototype/i.test(label)?"Klar til prototype":/^klar til .*demo/i.test(label)?"Klar til demo":label;
 }
 
+/** The first sentence of the summary: the list shows one short line. */
+function shortLine(summary){
+  return String(summary??"").split(/(?<=[.!?])\s+(?=[A-ZÆØÅ])/)[0];
+}
+
+/** The status in plain words. A current or scrapped project opens with that word, marked by itself. */
+function cardStatus(project){
+  const status=String(project.status||"").trim();
+  const scrapped=scrappedReasons(project).length>0;
+  if(!scrapped&&project.current!==true)return esc(status);
+  const word=scrapped?"Vraket":currentProjectBadge(project);
+  const [first,...rest]=status.split("·").map(part=>part.trim());
+  const tail=/^(?:pågående|vraket|klar til\s)/i.test(first||"")?rest.join(" · "):status;
+  return `<span class="${scrapped?"project-scrapped-badge":"project-current-badge"}">${esc(word)}</span>${tail?" · "+esc(tail):""}`;
+}
+
 export function renderProjectCard(project){
   // A project with a 3D page shows the same model on the same background in the list.
   const scene=projectScene(project),poster=scene?.poster||"";
@@ -156,14 +172,12 @@ export function renderProjectCard(project){
           aria-label="${esc(alt)}">Bilde utilgjengelig · åpne prosjektet for beskrivelse</span>`:
         '<div class="project-art-mark" aria-hidden="true">⌁</div>'}
       <div class="project-type-badge">${esc(projectTypeLabel(project.type))}</div>
-      ${scrappedReasons(project).length?'<div class="project-scrapped-badge">Vraket</div>':project.current===true?`<div class="project-current-badge">${esc(currentProjectBadge(project))}</div>`:""}
     </div>
     <div class="project-copy">
       <h3>${esc(project.title)}</h3>
-      <p>${esc(project.summary)}</p>
-      <div class="tags">${(project.skills||[]).slice(0,4).map(skill=>`<span class="tag">${esc(skill)}</span>`).join("")}</div>
+      <p>${esc(shortLine(project.summary))}</p>
     </div>
-    <div class="project-meta">${esc(project.year)} · ${esc(String(project.status||"").split("·")[0].trim())}</div>
+    <div class="project-meta">${esc(project.year)} · ${cardStatus(project)}</div>
   </a>`;
 }
 

@@ -76,15 +76,29 @@ function mark(doc,{picture,title}){
   name(title,"title");
 }
 
-let pageTicket=0,pagePending=false,partTicket=0,running=0;
+// While the page moves, the browser cannot tell what is under the pointer and gives the click to <html>.
+// The movement then ends at once and the click goes to what the visitor pointed at.
+export function passClick(event,transition,doc){
+  if(event.target!==doc.documentElement||!event.detail)return;
+  transition.skipTransition();
+  const target=doc.elementFromPoint(event.clientX,event.clientY);
+  target?.closest('a[href],button,summary,label,input,select,textarea,[role="button"],[role="tab"]')?.click();
+}
+
+let pageTicket=0,pagePending=false,partTicket=0,running=0,current=null,listening=false;
 function start(doc,kind,update){
+  if(!listening&&doc.addEventListener){
+    listening=true;
+    doc.addEventListener("click",event=>{if(current)passClick(event,current,doc)},true);
+  }
   const root=doc.documentElement,mine=++running;
   root.dataset.nav=kind;
   const transition=doc.startViewTransition(update);
+  current=transition;
   // A newer change skips the older one; that is not an error.
   transition.ready?.catch(()=>{});
   transition.updateCallbackDone?.catch(error=>console.error(error));
-  const done=()=>{if(mine!==running)return;delete root.dataset.nav;delete root.dataset.hero;clearNames()};
+  const done=()=>{if(mine!==running)return;current=null;delete root.dataset.nav;delete root.dataset.hero;clearNames()};
   transition.finished.then(done,done);
   return transition;
 }
