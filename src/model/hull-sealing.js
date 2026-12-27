@@ -799,7 +799,7 @@ export function sealHull(input,{gap=null,mirror=true,resolution=72,voxel=false,o
   const after={triangles:mesh.f.length/3,boundaryEdges:end.boundary,nonManifoldEdges:end.nonManifold,
     volume:meshVolume(mesh.p,mesh.f),area:meshArea(mesh.p,mesh.f),size:boundsOf(mesh.p).size};
   // Nothing to report and nothing changed: say so instead of offering a copy.
-  const unchanged=method==="exact"&&closedAtStart&&!steps.length&&!welded.size;
+  const unchanged=method==="exact"&&closedAtStart&&!mirrored&&steps.length===(welded.size?1:0);
   return {status:validation.passed?(unchanged?"already":"sealed"):"failed",
     method,resolution:grid,gap:gapUsed,mirrored,halfHull:Boolean(half),thinWall,
     geometry:{positions:mesh.p,indices:mesh.f},newFaces:mesh.n,

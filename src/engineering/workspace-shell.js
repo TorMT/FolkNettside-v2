@@ -37,9 +37,9 @@ export function engineeringStartHTML(models){
     <ul class="vessels" aria-label="Fartøy">${cards}</ul>
     <div class="hub-groups">
       <section aria-label="Ditt eget skrog"><h2>Ditt eget skrog</h2>
-        <p>Åpne et lukket skrog som STL eller 3MF, så regner siden ut oppdrift og stabilitet. Filen blir i nettleseren din.</p>
+        <p>Åpne et skrog som STL, 3MF eller STEP, så regner siden ut oppdrift og stabilitet. Er flaten ikke lukket, kan du tette den her. Filen blir i nettleseren din.</p>
         <button type="button" class="btn primary" id="engineering-import-hull">Åpne skrogfil</button>
-        <input type="file" id="engineering-hull-file" accept=".stl,.3mf" aria-label="Skrogfil, STL eller 3MF" hidden>
+        <input type="file" id="engineering-hull-file" accept=".stl,.3mf,.step,.stp" aria-label="Skrogfil, STL, 3MF eller STEP" hidden>
         <p id="engineering-import-status" role="alert"></p></section>
       <section aria-label="Se på filer"><h2>Se på filer</h2><ul>
         ${link("/engineering/cad","CAD","STEP, STL og Fusion-filer, med deler og masse.")}

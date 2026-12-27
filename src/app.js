@@ -33,7 +33,8 @@ import {parseModelBuffer} from "./tools/model-inspector-core.js";
 import {prepareGenericHydroImport,withHydroSurfaceSelection,selectedHydroSurfaceIds} from "./model/generic-hydro-import.js";
 import {UNIT_SCALE_TO_METERS} from "./model/model-document.js";
 import {validateHydroModel} from "./model/hull-surface-validator.js";
-import {repairedHullSTL} from "./model/mesh-repair.js";
+import {openSealingDialog} from "./engineering/sealing-dialog.js";
+import {sealedSTL,worldSoup} from "./model/hull-sealing.js";
 import {mountModelScene} from "./model/model-scene.js";
 import {mountWaveControls} from "./model/model-wave-controls.js";
 import {analyzeModelDiagnostics} from "./model/mesh-diagnostics.js";
@@ -163,7 +164,6 @@ let importedHydroOriginal=null;
 let importedHydroDocument=null;
 let importedHydroUnit="meter";
 let importedHydroAxis="z-up";
-let importedHydroRepairPreview=null;
 let importedHydroBeforeRepair=null;
 let importedHydroRepairNotice="";
 const safeImportName=value=>String(value??"").replace(/[&<>"'\\\x00-\x1f]/g,"_").slice(0,160);
@@ -325,7 +325,6 @@ function bindEngineeringModelSelector(){
       importedHydroOriginal=parsed;
       importedHydroUnit=parsed.format==="STL"?"meter":parsed.unit;
       importedHydroAxis="z-up";
-      importedHydroRepairPreview=null;
       importedHydroBeforeRepair=null;
       importedHydroRepairNotice="";
       importedHydroDocument=prepareGenericHydroImport(parsed,{unit:importedHydroUnit,upAxis:importedHydroAxis});
@@ -358,14 +357,11 @@ function bindEngineeringModelSelector(){
   });
   function applyImportedSettings(){
     if(!importedHydroOriginal||model.id!==LOCAL_HYDRO_MODEL_ID)return;
-    importedHydroRepairPreview=null;
+    importedHydroRepairNotice=importedHydroBeforeRepair?"Tettingen er fjernet fordi enhet eller akse ble endret.":"";
     importedHydroBeforeRepair=null;
-    importedHydroRepairNotice="Reparasjonen er fjernet fordi enhet eller akse ble endret.";
-    const selected=selectedHydroSurfaceIds(importedHydroDocument);
-    importedHydroDocument=withHydroSurfaceSelection(
-      prepareGenericHydroImport(importedHydroOriginal,{
-        unit:importedHydroUnit,upAxis:importedHydroAxis
-      }),selected);
+    const selected=selectedHydroSurfaceIds(importedHydroDocument).filter(id=>id!=="sealed-hull");
+    const prepared=prepareGenericHydroImport(importedHydroOriginal,{unit:importedHydroUnit,upAxis:importedHydroAxis});
+    importedHydroDocument=withHydroSurfaceSelection(prepared,selected.filter(id=>prepared.components.some(c=>c.id===id)));
     model.analysisCapabilities.hydro.enabled=false;
     model.analysisCapabilities.hydro.status="velg enhet og akse";
     engineeringDocument=importedHydroDocument;
@@ -2280,7 +2276,7 @@ async function engineeringPage(){
           ?`<h3>Kontroll av skroget</h3>${hydroPreflightHTML(hydroValidation)}`
           :`<h3>Noe gikk galt</h3><p class="hydro-solve-error">${safeMessage}</p>`,
         summary:invalidHull?"<strong>Skroget må repareres</strong>":"<strong>Kan ikke regnes ut</strong>",
-        results:invalidHull?`<div class="engineering-empty-analysis"><strong>Ingen resultat</strong><p>Reparer skroget og åpne filen på nytt.</p></div>`:"",
+        results:invalidHull?`<div class="engineering-empty-analysis"><strong>Ingen resultat</strong><p>Trykk «Tett modellen», eller velg andre flater.</p></div>`:"",
         draft:hydroDraft,density:Number(model.hydro?.density)||1025,waterlinePercent:0
       };
       engineeringReport=engineeringCaseReport({
@@ -2327,19 +2323,10 @@ async function engineeringPage(){
     </label>`).join("")}</div>
     <button type="button" class="btn" id="engineering-confirm-import" ${model.analysisCapabilities.hydro.enabled?"disabled":""}>${model.analysisCapabilities.hydro.enabled?"Enhet og akse er bekreftet":"Bekreft enhet og akse"}</button>
     <div class="hydro-import-repair">
-      <strong>Reparer skroget</strong>
-      <p class="muted">Siden kan rette trekanter som krysser hverandre, og snu et skrog der alle flatene vender innover. Punktene flyttes ikke, og du kan angre.</p>
-      <button type="button" class="btn" id="engineering-preview-mesh-repair">Prøv å reparere</button>
-      ${importedHydroRepairPreview?.status==="ready"?`<div class="hydro-repair-preview">
-        <strong>Reparasjonen virker</strong>
-        ${importedHydroRepairPreview.changes.filter(change=>change.status==="repaired").map(change=>
-          change.method==="reverse-orientation"
-            ?`<p>${escCourse(change.name)}: ${change.reversedTriangles} trekanter vendte innover og blir snudd. Volumet endres ${(change.relativeDelta*100).toFixed(6)}%</p>`
-            :`<p>${escCourse(change.name)}: ${change.before.metrics.selfIntersections} → ${change.after.metrics.selfIntersections} kollisjoner mellom trekanter, ${change.flips} snudde kanter. Volumet endres ${(change.relativeDelta*100).toFixed(6)}%</p>`).join("")}
-        <button type="button" class="btn primary" id="engineering-apply-mesh-repair">Bruk reparasjonen</button>
-        <button type="button" class="btn" id="engineering-dismiss-mesh-repair">Forkast</button>
-      </div>`:""}
-      ${importedHydroBeforeRepair?`<button type="button" class="btn" id="engineering-undo-mesh-repair">Angre reparasjonen</button>
+      <strong>Tett modellen</strong>
+      <p class="muted">Lukker glipper, åpent dekk og hekk, snur flater, speiler halve skrog og fjerner innvendige flater. Du ser før og etter, og kan angre.</p>
+      <button type="button" class="btn" id="engineering-seal">Tett modellen</button>
+      ${importedHydroBeforeRepair?`<button type="button" class="btn" id="engineering-undo-mesh-repair">Angre tettingen</button>
         <button type="button" class="btn" id="engineering-export-mesh-repair">Last ned skroget som STL (meter)</button>`:""}
       <p id="engineering-mesh-repair-status" class="muted" role="status" aria-live="polite">${escCourse(importedHydroRepairNotice)}</p>
     </div>
@@ -2454,7 +2441,6 @@ async function engineeringPage(){
   app.querySelectorAll("[data-hydro-import-part]").forEach(input=>input.addEventListener("change",()=>{
     if(!importedHydroDocument||model.id!==LOCAL_HYDRO_MODEL_ID)return;
     const selected=[...app.querySelectorAll("[data-hydro-import-part]:checked")].map(node=>node.dataset.hydroImportPart);
-    importedHydroRepairPreview=null;
     importedHydroDocument=withHydroSurfaceSelection(importedHydroDocument,selected);
     engineeringDocument=importedHydroDocument;
     engineeringDocumentPromise=Promise.resolve(importedHydroDocument);
@@ -2463,81 +2449,45 @@ async function engineeringPage(){
     engineeringPage();
   }));
 
-  // Preview runs in a module worker to keep large CAD meshes from freezing the UI.
-  app.querySelector("#engineering-preview-mesh-repair")?.addEventListener("click",async()=>{
-    if(!importedHydroDocument||model.id!==LOCAL_HYDRO_MODEL_ID)return;
-    const original=importedHydroDocument,selectedIds=selectedHydroSurfaceIds(original);
-    const button=app.querySelector("#engineering-preview-mesh-repair");
-    const status=app.querySelector("#engineering-mesh-repair-status");
-    if(!selectedIds.length){
-      if(status)status.textContent="Velg minst én flate av skroget først.";
-      return;
-    }
-    if(button)button.disabled=true;
-    if(status)status.textContent="Prøver å reparere…";
-    try{
-      const preview=await new Promise((resolve,reject)=>{
-        const worker=new Worker(new URL("./model/mesh-repair-worker.js",import.meta.url),{type:"module"});
-        let settled=false;
-        const finish=(error,value)=>{
-          if(settled)return;
-          settled=true;clearTimeout(timeout);worker.terminate();
-          if(error)reject(error);else resolve(value);
-        };
-        const timeout=setTimeout(()=>finish(new Error("Reparasjonen tok mer enn 90 sekunder og ble stoppet.")),90000);
-        worker.onmessage=event=>event.data.error
-          ?finish(new Error(event.data.error))
-          :finish(null,event.data.result);
-        worker.onerror=event=>finish(new Error(event.message||"Reparasjonen kunne ikke starte"));
-        worker.postMessage({model:original,selectedIds});
-      });
-      // Ignore results if a different model or selection was loaded meanwhile.
-      if(importedHydroDocument!==original||model.id!==LOCAL_HYDRO_MODEL_ID)return;
-      importedHydroRepairPreview=preview.status==="ready"?preview:null;
-      importedHydroRepairNotice=preview.status==="ready"
-        ?"Klar. Skroget er ikke endret ennå."
-        :"Kan ikke repareres trygt: "+preview.reason;
-      engineeringPage();
-    }catch(error){
-      if(importedHydroDocument!==original)return;
-      importedHydroRepairNotice="Kan ikke repareres: "+norwegianMessage(error);
-      importedHydroRepairPreview=null;
-      engineeringPage();
-    }finally{if(button?.isConnected)button.disabled=false}
-  });
-  app.querySelector("#engineering-apply-mesh-repair")?.addEventListener("click",()=>{
-    if(!importedHydroDocument||importedHydroRepairPreview?.status!=="ready")return;
-    importedHydroBeforeRepair=importedHydroDocument;
-    importedHydroDocument=importedHydroRepairPreview.model;
-    importedHydroRepairPreview=null;
-    importedHydroRepairNotice="Reparasjonen er tatt i bruk. Bekreft enhet og akse på nytt.";
+  const useImported=(document,notice)=>{
+    importedHydroDocument=document;
+    importedHydroRepairNotice=notice;
     engineeringDocument=importedHydroDocument;
     engineeringDocumentPromise=Promise.resolve(importedHydroDocument);
     model.analysisCapabilities.hydro.enabled=false;
     model.analysisCapabilities.hydro.status="velg enhet og akse";
+    selectedComponentId=pickedComponentId=null;
     hydroCurveCache={model:null,data:null};hydroGzRequested=false;hydroAttitudeAction="";
+    // The draft follows the new height of the hull.
+    const bounds=analyzeModelDiagnostics(document).bounds;
+    model.hydro.minDraft=bounds.min[2];model.hydro.maxDraft=bounds.max[2];
+    hydroDraft=model.hydro.defaultDraft=(bounds.min[2]+bounds.max[2])/2;
     engineeringPage();
-  });
-  app.querySelector("#engineering-dismiss-mesh-repair")?.addEventListener("click",()=>{
-    importedHydroRepairPreview=null;importedHydroRepairNotice="Forkastet. Skroget er som før.";
-    engineeringPage();
+  };
+  app.querySelector("#engineering-seal")?.addEventListener("click",()=>{
+    if(!importedHydroDocument||model.id!==LOCAL_HYDRO_MODEL_ID)return;
+    const original=importedHydroDocument;
+    let ids=selectedHydroSurfaceIds(original);
+    // Nothing chosen yet: a broken file is often many loose surfaces, so take them all.
+    if(!ids.length)ids=original.components.filter(c=>c.geometry).map(c=>c.id);
+    openSealingDialog({modelDocument:original,selectedIds:ids,fileName:model.label,mountScene:mountModelScene,
+      downloadBlob:(blob,name)=>downloadTextFile(blob,name,blob.type),
+      onAccept:sealed=>{
+        if(importedHydroDocument!==original||model.id!==LOCAL_HYDRO_MODEL_ID)return;
+        importedHydroBeforeRepair=original;
+        useImported(sealed,"Det tettede skroget er tatt i bruk. Bekreft enhet og akse.");
+      }});
   });
   app.querySelector("#engineering-undo-mesh-repair")?.addEventListener("click",()=>{
     if(!importedHydroBeforeRepair)return;
-    importedHydroDocument=importedHydroBeforeRepair;
-    importedHydroBeforeRepair=null;importedHydroRepairPreview=null;
-    importedHydroRepairNotice="Skroget er tilbake slik det var.";
-    engineeringDocument=importedHydroDocument;
-    engineeringDocumentPromise=Promise.resolve(importedHydroDocument);
-    model.analysisCapabilities.hydro.enabled=false;
-    model.analysisCapabilities.hydro.status="velg enhet og akse";
-    hydroCurveCache={model:null,data:null};hydroGzRequested=false;hydroAttitudeAction="";
-    engineeringPage();
+    const before=importedHydroBeforeRepair;
+    importedHydroBeforeRepair=null;
+    useImported(before,"Skroget er tilbake slik det var.");
   });
   app.querySelector("#engineering-export-mesh-repair")?.addEventListener("click",()=>{
     if(!importedHydroDocument||!importedHydroBeforeRepair)return;
-    downloadTextFile(repairedHullSTL(importedHydroDocument,
-      selectedHydroSurfaceIds(importedHydroDocument)),"repaired-hull-meters.stl","model/stl");
+    const soup=worldSoup(importedHydroDocument,selectedHydroSurfaceIds(importedHydroDocument));
+    downloadTextFile(new Blob([sealedSTL(soup)],{type:"model/stl"}),"tettet-skrog-meter.stl","model/stl");
   });
   app.querySelector("#engineering-confirm-import")?.addEventListener("click",()=>{
     if(model.id!==LOCAL_HYDRO_MODEL_ID)return;
