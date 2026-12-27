@@ -270,7 +270,7 @@ export async function createCast(T,drill,{data}={}){
       const forward=d.from("Bryst",0,0,1.2).sub(d.from("Bryst",0,0,.2)).setY(0).normalize();
       const places={ahead:{p:ahead},other:{p:other===d?ahead:other.at("Feste munn")},
         up:{p:d.at("Feste nese").addScaledVector(forward,.6).add(V(0,.75,0))},hand:{p:d.from("Bryst",-.16,-.2,1.2)}};
-      return drill.eyes?.(s,{d,V,clock,ahead})??blendPoint(w,places,"p");
+      return drill.eyes?.(s,{d,i,V,clock,ahead})??blendPoint(w,places,"p");
     });
     divers.forEach((d,i)=>d.body({...bodies[i],look:eyes[i]}));
 
@@ -522,6 +522,8 @@ export async function createView(canvas,id,{lost=()=>{},data}={}){
   scene.add(sea.group);
   const props=drill.props?.(T,{sea,cast});
   if(props)scene.add(props.group);
+  // What a drill reads from a file is there before the first picture, which may be the only one.
+  await props?.ready;
   const hoseMaterial=sea.patch(new T.MeshStandardMaterial({color:"#14181c",roughness:.5,metalness:.1}),.3);
   const tubes=[];
   cast.divers.forEach((d,i)=>{
