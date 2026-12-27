@@ -1,5 +1,5 @@
 // Nitrox and blending: the sums behind a fill, not a way to fill.
-import {partHTML,figureHTML,mountFigure,esc,num} from "./dive-part.js";
+import {partHTML,stageHTML,bindTabs,figureHTML,mountFigure,esc,num} from "./dive-part.js";
 import {pressureAt} from "./dive-physics.js";
 import {slider,setSlider,cylinderSVG,drawLayers} from "./planlegg-felles.js";
 import {depthSums,fill} from "./gass-model.js";
@@ -22,18 +22,52 @@ const FIRE=[
 const MIXES=[[21,"Luft"],[32,"EAN32"],[36,"EAN36"],[40,"EAN40"],[50,"EAN50"],[100,"Oksygen"]];
 const buttons=(attr,items,chosen,label)=>`<div class="dy-planlegg-row" role="group" aria-label="${label}">${items.map(([value,name])=>`<button type="button" class="dy-button" data-${attr}="${value}" aria-pressed="${value===chosen}">${name}</button>`).join("")}</div>`;
 
+const limits=label=>`<div class="dy-control"><span>Grense for oksygentrykk</span>${buttons("limit",[[1.4,"1,4 bar"],[1.6,"1,6 bar"]],1.4,label)}</div>`;
+
 export function pageHTML(){
-  const stage=`<section class="dy-stage dy-gass-scene" aria-labelledby="dy-gass-title">
-    <div class="dy-stage-side"><h1 id="dy-gass-title">Nitrox og gassblanding</h1><p>Endre blandingen og se flaska fylles, og hvor dypt den kan brukes.</p>
-      <div class="dy-gass-warning" role="note"><p><strong>Siden forklarer regnestykkene. Den er ikke en framgangsmåte for å fylle.</strong></p><p>Å blande gass krever blenderkurs, et godkjent anlegg og analyse av gassen. Å dykke på nitrox krever eget sertifikat.</p></div>
+  const tabs=[
+    {id:"fylling",label:"Fylling",html:`
       ${slider("target","Ønsket oksygenandel",{min:21,max:100,value:32,unit:"%"})}
       ${slider("end","Ønsket sluttrykk",{min:50,max:300,step:5,value:200,unit:"bar"})}
       ${slider("rest","Rest i flaska",{min:0,max:250,step:5,value:0,unit:"bar"})}
       ${slider("restO2","Oksygen i resten, analysert",{min:21,max:100,value:32,unit:"%"})}
       <p class="dy-gass-alert" data-fill-alert role="status"></p>
-      <div class="dy-control"><span>Grense for oksygentrykk</span>${buttons("limit",[[1.4,"1,4 bar"],[1.6,"1,6 bar"]],1.4,"Grense for oksygentrykk ved fyllingen")}</div>
-    </div>
-    <div class="dy-stage-view dy-gass-water">
+      ${limits("Grense for oksygentrykk ved fyllingen")}`,
+    below:`<section aria-labelledby="dy-gass-blend"><h2 id="dy-gass-blend">Deltrykksblanding på papiret</h2>
+      <p>Flaska kan ha en rest fra før. Så regner man ut hvor mye rent oksygen som mangler, og resten opp til sluttrykket er luft. Skyverne og flaska står øverst på siden.</p>
+      <ol class="dy-planlegg-sums" data-fill-sums></ol>
+      <p>Regnestykket går ut fra en ideell gass og lik temperatur hele veien. En varm flaske viser høyere trykk enn den har når den er kald. Derfor er det analysen etterpå som gjelder.</p>
+    </section>`},
+    {id:"dybde",label:"Hvor dypt",html:`
+      <dl class="dy-gass-numbers" aria-live="polite">
+        <div><dt>Maksdybde</dt><dd data-max></dd></div><div><dt>Oksygentrykk på dybden</dt><dd data-po2></dd></div><div><dt>Ekvivalent luftdybde</dt><dd data-eadv></dd></div></dl>
+      <p class="dy-gass-alert" data-depth-alert role="status"></p>
+      ${buttons("mix",MIXES,32,"Vanlige blandinger")}
+      ${slider("o2","Oksygen i blandingen",{min:21,max:100,value:32,unit:"%"})}
+      ${limits("Grense for oksygentrykk")}
+      ${slider("look","Dybde du ser på",{min:0,max:70,value:20,unit:"m"})}`,
+    below:`<section aria-labelledby="dy-gass-depth"><h2 id="dy-gass-depth">Hvor dypt</h2>
+      <p>Velg blanding og grense. Det grønne feltet viser dybdene der oksygentrykket holder seg innenfor grensen.</p>
+      <ol class="dy-planlegg-sums" data-depth-sums></ol>
+      <p>Maksdybden gjelder bare oksygenet. Sertifikatet, nitrogenet og planen kan sette en grunnere grense. For CMAS P2 er grensen 30 meter.</p>
+    </section>`},
+    {id:"merking",label:"Merking",html:`
+      ${slider("measured","Målt oksygenandel",{min:21,max:100,step:.1,value:31.8,unit:"%",digits:1})}
+      <label class="dy-control"><span>Dato for analysen</span><input type="date" data-in="date"></label>
+      <label class="dy-control"><span>Analysert av</span><input type="text" data-in="who" maxlength="24" autocomplete="off" placeholder="Initialer"></label>`,
+    below:`<section aria-labelledby="dy-gass-mark"><h2 id="dy-gass-mark">Analyse og merking</h2>
+      <p>Den som blander, analyserer før flaska leveres ut. Du analyserer selv når du tar imot den, og fører det i fylleloggen. Analysatoren kalibreres vanligvis mot vanlig luft. Målecellen eldes, og en sliten celle kan vise for lite oksygen i rike blandinger.</p>
+      <p>Det du skriver her blir ikke lagret eller sendt noe sted. Grensen for oksygentrykk er den du valgte under «Hvor dypt». Maksdybden på lappen regnes av den målte andelen.</p>
+    </section>`},
+    {id:"gassene",label:"Gassene",html:`<section aria-labelledby="dy-gass-gases"><h2 id="dy-gass-gases">Gassene</h2>
+      ${buttons("gas",GASES.map(([id,name])=>[id,name]),"o2","Velg gass")}
+      <div class="dy-gass-gas" aria-live="polite" data-gas-text></div></section>`},
+    {id:"brann",label:"Brann",html:`<section aria-labelledby="dy-gass-fire"><h2 id="dy-gass-fire">Branntrekanten</h2>
+      <p>Brann trenger oksygen, noe som kan brenne og nok varme. Trykk på en side.</p>
+      <div class="dy-explain" data-fire-text aria-live="polite"></div></section>`}
+  ];
+  // One scene, with a view for each tab.
+  const scene=`<div class="dy-gass-water" data-view="fylling">
       <div class="dy-gass-flask" data-flask>${cylinderSVG("dy-gass-fill","Flaske fylt i lag")}<canvas aria-hidden="true"></canvas></div>
       <div class="dy-gass-limit" data-limit-line><p data-limit-text></p></div>
       <div class="dy-gass-foot">
@@ -41,59 +75,23 @@ export function pageHTML(){
         <p class="dy-gass-rich" data-rich role="status"></p>
       </div>
     </div>
-  </section>`;
-  return partHTML({id:"gass",title:"Nitrox og gassblanding",stage,body:`
-  <section aria-labelledby="dy-gass-gases"><h2 id="dy-gass-gases">Gassene</h2>
-    ${buttons("gas",GASES.map(([id,name])=>[id,name]),"o2","Velg gass")}
-    <div class="dy-gass-gas" aria-live="polite"><div data-molecule></div><div data-gas-text></div></div>
-  </section>
-  <section aria-labelledby="dy-gass-depth"><h2 id="dy-gass-depth">Hvor dypt</h2>
-    <p>Velg blanding og grense. Det grønne feltet viser dybdene der oksygentrykket holder seg innenfor grensen.</p>
-    ${buttons("mix",MIXES,32,"Vanlige blandinger")}
-    <div class="dy-gass-grid">
-      <div>
-        ${slider("o2","Oksygen i blandingen",{min:21,max:100,value:32,unit:"%"})}
-        <div class="dy-control"><span>Grense for oksygentrykk</span>${buttons("limit",[[1.4,"1,4 bar"],[1.6,"1,6 bar"]],1.4,"Grense for oksygentrykk")}</div>
-        ${slider("look","Dybde du ser på",{min:0,max:70,value:20,unit:"m"})}
-        <dl class="dy-gass-numbers" aria-live="polite">
-          <div><dt>Maksdybde</dt><dd data-max></dd></div><div><dt>Oksygentrykk på dybden</dt><dd data-po2></dd></div><div><dt>Ekvivalent luftdybde</dt><dd data-eadv></dd></div></dl>
-        <p class="dy-gass-alert" data-depth-alert role="status"></p>
-      </div>
-      <div class="dy-gass-scale">${LADDER}<p>Grønn linje er maksdybden. Den blå pilen er ekvivalent luftdybde, altså dybden der vanlig luft gir samme nitrogentrykk.</p></div>
-    </div>
-    <ol class="dy-planlegg-sums" data-depth-sums></ol>
-    <p>Maksdybden gjelder bare oksygenet. Sertifikatet, nitrogenet og planen kan sette en grunnere grense. For CMAS P2 er grensen 30 meter.</p>
-  </section>
-  <section aria-labelledby="dy-gass-blend"><h2 id="dy-gass-blend">Deltrykksblanding på papiret</h2>
-    <p>Flaska kan ha en rest fra før. Så regner man ut hvor mye rent oksygen som mangler, og resten opp til sluttrykket er luft. Skyverne og flaska står øverst på siden.</p>
-    <ol class="dy-planlegg-sums" data-fill-sums></ol>
-    <p>Regnestykket går ut fra en ideell gass og lik temperatur hele veien. En varm flaske viser høyere trykk enn den har når den er kald. Derfor er det analysen etterpå som gjelder.</p>
-  </section>
-  <section aria-labelledby="dy-gass-fire"><h2 id="dy-gass-fire">Branntrekanten</h2>
-    <p>Brann trenger oksygen, noe som kan brenne og nok varme. Trykk på en side.</p>
-    ${figureHTML({id:"fire",label:"Branntrekanten",svg:TRIANGLE,points:FIRE})}
-  </section>
-  <section aria-labelledby="dy-gass-mark"><h2 id="dy-gass-mark">Analyse og merking</h2>
-    <p>Den som blander, analyserer før flaska leveres ut. Du analyserer selv når du tar imot den, og fører det i fylleloggen. Analysatoren kalibreres vanligvis mot vanlig luft. Målecellen eldes, og en sliten celle kan vise for lite oksygen i rike blandinger.</p>
-    <div class="dy-gass-grid">
-      <div>
-        ${slider("measured","Målt oksygenandel",{min:21,max:100,step:.1,value:31.8,unit:"%",digits:1})}
-        <label class="dy-control"><span>Dato for analysen</span><input type="date" data-in="date"></label>
-        <label class="dy-control"><span>Analysert av</span><input type="text" data-in="who" maxlength="24" autocomplete="off" placeholder="Initialer"></label>
-        <p>Det du skriver her blir ikke lagret eller sendt noe sted. Grensen for oksygentrykk er den du valgte under «Hvor dypt». Maksdybden på lappen regnes av den målte andelen.</p>
-      </div>
-      <div class="dy-gass-label">${cylinderSVG("dy-gass-marked","Flaske med merkelapp")}
-        <dl><div><dt>Oksygen</dt><dd data-tag-o2></dd></div><div><dt>Maksdybde</dt><dd data-tag-max></dd></div><div><dt>Dato</dt><dd data-tag-date></dd></div><div><dt>Analysert av</dt><dd data-tag-who></dd></div></dl></div>
-    </div>
-  </section>`});
+    <div class="dy-gass-view dy-gass-scale" data-view="dybde" hidden>${LADDER}<p>Grønn linje er maksdybden. Den blå pilen er ekvivalent luftdybde, altså dybden der vanlig luft gir samme nitrogentrykk.</p></div>
+    <div class="dy-gass-view dy-gass-label" data-view="merking" hidden>${cylinderSVG("dy-gass-marked","Flaske med merkelapp")}
+      <dl><div><dt>Oksygen</dt><dd data-tag-o2></dd></div><div><dt>Maksdybde</dt><dd data-tag-max></dd></div><div><dt>Dato</dt><dd data-tag-date></dd></div><div><dt>Analysert av</dt><dd data-tag-who></dd></div></dl></div>
+    <div class="dy-gass-view dy-gass-molecule" data-view="gassene" data-molecule hidden></div>
+    <div class="dy-gass-view dy-gass-fire" data-view="brann" hidden>${figureHTML({id:"fire",label:"Branntrekanten",svg:TRIANGLE,points:FIRE})}</div>`;
+  const warning=`<div class="dy-gass-warning" role="note"><p><strong>Siden forklarer regnestykkene. Den er ikke en framgangsmåte for å fylle.</strong></p><p>Å blande gass krever blenderkurs, et godkjent anlegg og analyse av gassen. Å dykke på nitrox krever eget sertifikat.</p></div>`;
+  return partHTML({id:"gass",title:"Nitrox og gassblanding",body:"",stage:stageHTML({id:"gass",title:"Nitrox og gassblanding",
+    lead:"Endre blandingen og se flaska fylles, og hvor dypt den kan brukes.",actions:warning,tabs,scene})});
 }
 
 const depthText=value=>value.toLocaleString("nb-NO",{maximumFractionDigits:1});
 
-export function mount(root){
+export function mount(root,{del=""}={}){
   const data=name=>root.querySelector(`[data-${name}]`),field=name=>root.querySelector(`[data-in="${name}"]`);
   let limit=1.4;
-  const figure=mountFigure(root,"fire",FIRE);
+  // The words of the chosen side stand with the tab, beside the large drawing.
+  const figure=mountFigure(root,"fire",FIRE,{onSelect:point=>{data("fire-text").innerHTML=`<h3>${esc(point.name)}</h3><p>${esc(point.text)}</p>`}});
   const flask=data("flask"),glass=mountTank(flask.querySelector("canvas"),{ready:()=>flask.classList.add("is-live")});
   const tank=flask.querySelector(".dy-tank"),marked=root.querySelector(".dy-gass-label .dy-tank");
   const today=new Date();
@@ -187,5 +185,6 @@ export function mount(root){
   root.addEventListener("input",input);root.addEventListener("click",click);
   drawLayers(marked,[{from:0,to:220,fill:"rgb(127 224 168/.35)"}]);
   drawGas("o2");drawFill();drawDepth();
-  return ()=>{glass.stop();root.removeEventListener("input",input);root.removeEventListener("click",click);figure.destroy()};
+  const tabs=bindTabs(root,{del,onChange:id=>{for(const view of root.querySelectorAll("[data-view]"))view.hidden=view.dataset.view!==id}});
+  return ()=>{tabs.destroy();glass.stop();root.removeEventListener("input",input);root.removeEventListener("click",click);figure.destroy()};
 }
