@@ -7,6 +7,7 @@ Only literal static dependencies are checked; computed JS imports are excluded.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 from collections import deque
 from html.parser import HTMLParser
@@ -47,7 +48,7 @@ class EntryReferences(HTMLParser):
             self.references.append(attr["poster"])
         if tag == "link" and attr.get("href") and (
             set(str(attr.get("rel") or "").lower().split())
-            & {"stylesheet", "icon", "preload", "modulepreload", "manifest"}
+            & {"stylesheet", "icon", "apple-touch-icon", "preload", "modulepreload", "manifest"}
         ):
             self.references.append(attr["href"])
         if tag in ("img", "source") and attr.get("srcset"):
@@ -97,6 +98,14 @@ def audit_preview_links(root: Path) -> list[str]:
     entry = EntryReferences()
     entry.feed(index.read_text(encoding="utf-8"))
     queue = deque((index, uri) for uri in entry.references)
+    # The page adds the manifest itself, so its icons are not reached from index.html.
+    manifest = root / "manifest.webmanifest"
+    if manifest.is_file():
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+        icons = list(data.get("icons", []))
+        for shortcut in data.get("shortcuts", []):
+            icons += shortcut.get("icons", [])
+        queue.extend((manifest, icon["src"]) for icon in icons)
     visited: set[Path] = set()
     problems: set[str] = set()
 

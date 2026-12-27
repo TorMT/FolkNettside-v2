@@ -4,6 +4,7 @@ import {
 } from "../quiz-core.js";
 import {mistakeQuestions,recordQuizChoice,clearMistakeBank} from "../quiz-mistake-bank.js";
 import {mountQuizLeaderboard} from "../quiz-leaderboard.js";
+import {figureHTML,fillFigure} from "../quiz-figure.js";
 import {mathTextHTML,hasMath} from "../math-text.js";
 import {getKaTeX} from "../../vendor/katex.js";
 
@@ -133,7 +134,7 @@ export async function render(container,resource){
       </div>
       <div class="muted">Spørsmål ${index+1} av ${quiz.questions.length}${q.multiple?" · Velg alle riktige svar":""}</div>
       <h3 class="quiz-prompt">${text(q.prompt)}</h3>
-      ${illustration?`<figure class="quiz-illustration"><img src="${escapeHTML(illustration)}" alt="Illustrasjon til spørsmål ${index+1}" loading="lazy"></figure>`:""}
+      ${figureHTML(q,illustration,"Figur til spørsmål "+(index+1))}
       <div class="quiz-options">
         ${q.choices.map((choice,i)=>{
           const classes=[];
@@ -198,6 +199,7 @@ export async function render(container,resource){
     container.innerHTML=questionHTML();
     bindChapters();
     const index=attempt.current;
+    fillFigure(container,quiz.questions[index],"Figur til spørsmål "+(index+1));
     const answered=attempt.answers[index]!==null;
 
     const submitMultiple=()=>{
