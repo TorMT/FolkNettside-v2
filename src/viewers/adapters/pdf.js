@@ -138,10 +138,16 @@ export async function render(container,resource){
       }
       return best;
     };
-    let pending=false;
+    // The page shown is told to the site, which remembers it (src/shell/page-extras.js).
+    const tell=(type,detail)=>container.dispatchEvent(new CustomEvent(type,{bubbles:true,detail:{...detail,pages:pdf.numPages}}));
+    let pending=false,shown=1;
     scroll.addEventListener("scroll",()=>{
       if(pending)return;pending=true;
-      requestAnimationFrame(()=>{pending=false;if(!disposed)input.value=String(visiblePage())});
+      requestAnimationFrame(()=>{
+        pending=false;if(disposed)return;
+        const page=visiblePage();input.value=String(page);
+        if(page!==shown){shown=page;tell("viewer-page",{page})}
+      });
     },{passive:true});
     const goto=n=>{
       const target=holders[Math.min(pdf.numPages,Math.max(1,n))-1];
@@ -168,6 +174,10 @@ export async function render(container,resource){
       }
     });
     resizeObserver.observe(scroll);
+    tell("viewer-pages",{goto:n=>{
+      const target=holders[n-1];
+      if(target)scroll.scrollTop+=target.getBoundingClientRect().top-scroll.getBoundingClientRect().top;
+    }});
     return {info:"PDF · "+pdf.numPages+" sider · scroll for å bla",cleanup:stop};
   }catch(error){
     stop();

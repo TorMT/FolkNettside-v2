@@ -1,0 +1,103 @@
+<!doctype html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fortsett der du slapp smoke</title></head>
+<body data-status="running"><pre id="result">running</pre>
+<script type="module">
+const check=(condition,message)=>{if(!condition)throw Error(message)};
+const wait=async(fn,message)=>{for(let i=0;i<250;i++){let result;try{result=fn()}catch{}if(result)return result;await new Promise(done=>setTimeout(done,100))}throw Error(message)};
+const KEY="folk.recent.v1";
+try{
+ localStorage.removeItem(KEY);
+ const frame=document.createElement("iframe");
+ frame.src="../../index.html#/courses";
+ frame.style.cssText="width:100%;height:700px;border:0";
+ document.body.append(frame);
+ const doc=()=>frame.contentDocument,win=()=>frame.contentWindow,$=q=>doc()?.querySelector(q),$$=q=>[...doc().querySelectorAll(q)];
+ const open=async(route,ready)=>{win().location.hash=route;return wait(()=>$(ready),"Missing "+ready+" at "+route)};
+ const saved=()=>JSON.parse(localStorage.getItem(KEY)||'{"recent":[],"pins":[]}');
+ const fits=where=>check(doc().documentElement.scrollWidth<=frame.clientWidth,"Horizontal overflow at "+where);
+ const searchButton=()=>$(".topbar [data-search-open]");
+
+ await wait(()=>$(".study-hub h1"),"Studier did not open");
+ check(!$(".resume"),"A first visit must show no list");
+ searchButton().click();
+ await wait(()=>$(".search-dialog .search-empty"),"Empty search must only say what to do");
+ $(".search-close").click();
+
+ await open("/tools/coolprop",".pin-btn");
+ check($$(".next-pages a").length>=2,"Videre is missing on a tool");
+ $(".pin-btn").click();
+ check($(".pin-btn").getAttribute("aria-pressed")==="true"&&saved().pins[0]==="t:/tools/coolprop","Pin was not saved");
+ check($(".pin-btn").getBoundingClientRect().height>=44,"Pin is too small for a thumb");
+ fits("tool");
+
+ await open("/projects/dpv",".next-pages a[href='#/engineering/cad/dpv']");
+ fits("project");
+ await open("/courses/5/TMR4182",".course-page .content .next-pages a");
+ fits("course");
+
+ // A PDF keeps its page.
+ await open("/viewer/5/TMR4182/0",".pdf-reader-page canvas");
+ check($(".viewer-file-actions .pin-btn")&&!$(".next-pages"),"The viewer gets the pin, not Videre");
+ const scroll=$(".pdf-reader-scroll");
+ scroll.scrollTop+=$$(".pdf-reader-page")[1].getBoundingClientRect().top-scroll.getBoundingClientRect().top;
+ scroll.dispatchEvent(new (win().Event)("scroll"));
+ await wait(()=>saved().recent[0]?.page===2,"The page was not remembered");
+ await open("/courses",".resume");
+ check($(".resume").textContent.includes("side 2 av 2"),"The page is not shown on Studier");
+ check($(".resume li a").getAttribute("href")==="#/tools/coolprop","Pins come first");
+ fits("studier");
+ await open("/viewer/5/TMR4182/0",".pdf-reader-page");
+ await wait(()=>$(".pdf-reader-controls input")?.value==="2","The PDF did not open on the saved page");
+
+ // Private pages are not stored.
+ const before=localStorage.getItem(KEY);
+ for(const route of ["/diverse/medisin","/diverse/bilder","/tools/vault","/settings/connections"]){
+  win().location.hash=route;
+  await wait(()=>win().location.hash==="#"+route&&$("#app main"),"Missing "+route);
+  await new Promise(done=>setTimeout(done,200));
+  check(localStorage.getItem(KEY)===before,"Stored something for "+route);
+ }
+
+ // Search shows the list, and the keyboard can open and remove.
+ await open("/portfolio",".home");
+ searchButton().click();
+ await wait(()=>$$(".search-remembered").length>=3,"The search has no list");
+ const input=$(".search-dialog input"),press=key=>input.dispatchEvent(new (win().KeyboardEvent)("keydown",{key,bubbles:true,cancelable:true}));
+ const count=$$(".search-remembered").length;
+ press("ArrowDown");press("Delete");
+ check($$(".search-remembered").length===count-1,"Delete did not remove the chosen row");
+ $(".search-forget").click();
+ check($$(".search-remembered").length===count-2&&!saved().pins.length,"The × did not remove the pin");
+ press("Enter");
+ await wait(()=>win().location.hash!=="#/portfolio","Enter did not open the chosen row");
+
+ await open("/courses",".resume");
+ $(".resume [data-resume-clear]").click();
+ check(!$(".resume")&&!localStorage.getItem(KEY),"Fjern alle left something behind");
+
+ // Turned off in Innstillinger.
+ await open("/settings/privacy","[data-remember='false']");
+ $("[data-remember='false']").click();
+ check(saved().off===true,"Not turned off");
+ await open("/projects/dpv",".pin-btn");
+ check(!saved().recent.length,"Stored while turned off");
+
+ // ?proff shows and stores nothing from school.
+ localStorage.setItem(KEY,JSON.stringify({recent:[{id:"c:5/TMR4182"},{id:"f:5/TMR4182/hydro-data.csv"},{id:"p:dpv"}],pins:["c:5/TMR4182"]}));
+ frame.src="../../proff/index.html#/projects";
+ await wait(()=>$(".proff-topbar")&&$(".project-row-link"),"/proff did not open");
+ searchButton().click();
+ await wait(()=>$$(".search-remembered").length,"/proff has no list");
+ check($$(".search-remembered").length===1&&$(".search-remembered").textContent.includes("DPV"),"School items in /proff");
+ $(".search-close").click();
+ await open("/tools/coolprop",".next-pages a");
+ check(!$$(".next-pages a").some(a=>/#\/(courses|viewer|diverse)/.test(a.getAttribute("href"))),"Videre leads to school");
+ localStorage.removeItem(KEY);
+ document.body.dataset.status="pass";
+ document.getElementById("result").textContent="Fortsett PASS";
+}catch(error){
+ localStorage.removeItem(KEY);
+ document.body.dataset.status="fail";
+ document.getElementById("result").textContent=String(error?.stack||error);
+}
+</script></body></html>

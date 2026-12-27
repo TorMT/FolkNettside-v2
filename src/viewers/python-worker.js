@@ -19,7 +19,7 @@ const bundledModules=new Set(["js","pyodide","pyodide_js","_pyodide","pyodide_ht
 let sourceBase=null, usePublicRelay=false, fetchAttempts=0, moduleAttempts=0, activeRunId=null;
 // Matching key -> real name of the files known to exist next to the script; null when unknown.
 let siblingList=null;
-const MAX_SIBLING_BYTES=16_000_000;
+const MAX_SIBLING_BYTES=64_000_000;
 const NTNU_SOURCE_ORIGIN="https://tormt.folk.ntnu.no";
 const PUBLIC_CODE_RELAY="https://aeuouzkiyddfjtjfdosp.supabase.co/functions/v1/ntnu-public-code";
 const COURSE_FILE_ENDPOINT="https://tormt.folk.ntnu.no/v2-api/course-file.php";
@@ -131,7 +131,7 @@ function loadSiblingFile(relative,isModule=false){
       if(xhr.status===200)break;
     }
     if(xhr.status!==200||!xhr.response||xhr.response.byteLength>MAX_SIBLING_BYTES)
-      throw new Error("not found or over 16 MB");
+      throw new Error("not found or over 64 MB");
     if(xhr.response.byteLength===0)throw new Error("empty file");
     writeWorkspaceFile(path,new Uint8Array(xhr.response));
     fetchedFiles.add(path);
