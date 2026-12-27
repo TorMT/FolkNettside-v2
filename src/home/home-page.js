@@ -1,8 +1,8 @@
 // The front page: one of the finished 3D models fills the page, and the menus lie over it.
 // sceneRotation() decides which models take part (docs/CLAUDE_3D_BUILDS.md).
-import {projectScene,sceneRotation} from "../projects/scene-config.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {currentProjectLabel} from "../components/project-card.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {latestUpdates,shortDate} from "./updates.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {projectScene,sceneRotation} from "../projects/scene-config.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {currentProjectLabel} from "../components/project-card.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {latestUpdates,shortDate} from "./updates.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const arrow=path=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
@@ -57,7 +57,7 @@ export function mountHome(root,{projects=[],updates=Promise.resolve([]),allows=(
     if(noWebGL)return;
     const target=canvas=document.createElement("canvas");
     target.className="ps-canvas";stage.append(target);
-    import("../projects/scene-engine.js?v=ec32913da418ec9165942448f548648e677b90a4").then(module=>mine===turn&&!disposed?module.createProjectScene(target,scene,{reduced,
+    import("../projects/scene-engine.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7").then(module=>mine===turn&&!disposed?module.createProjectScene(target,scene,{reduced,
       offset:narrow=>narrow?{x:0,y:0}:{x:.1,y:0}}):null).then(created=>{
       if(!created)return;
       if(mine!==turn||disposed){created.dispose();return}

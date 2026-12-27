@@ -1,6 +1,6 @@
 // How the 3D diver on the technique page is posed. A pose is only numbers, so the scene can glide from one
 // to the next. No renderer here, so the tests can pose it in Node.
-import {pose,BASE} from "./teknikk-dykker.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {pose,BASE} from "./teknikk-dykker.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
 
 const DEG=Math.PI/180;
 const leg=(f,a,k,r,p,o)=>({f,a,k,r,p,o});

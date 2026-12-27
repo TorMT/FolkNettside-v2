@@ -1,16 +1,16 @@
 // Practice for the theory test: choose a set, answer one question at a time, see what is left to learn.
-import {partHTML,esc} from "./dive-part.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {normalizeQuiz,createQuizAttempt,answerQuestion,answerMatches,quizScore} from "../viewers/quiz-core.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {recordQuizChoice,clearMistakeBank} from "../viewers/quiz-mistake-bank.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {explainHTML} from "./portal-links.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {FIGURE_OF,figureBoxHTML,createFigures} from "./eksamen-figur.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {SETS,CALC,EXAM_SIZE,GOAL,resourceFor,themesOf,practiceRound,examRound,mistakeRound,themeResults,readProgress,noteAnswer,clearProgress} from "./eksamen-runde.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {partHTML,esc} from "./dive-part.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {normalizeQuiz,createQuizAttempt,answerQuestion,answerMatches,quizScore} from "../viewers/quiz-core.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {recordQuizChoice,clearMistakeBank} from "../viewers/quiz-mistake-bank.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {explainHTML} from "./portal-links.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {FIGURE_OF,figureBoxHTML,createFigures} from "./eksamen-figur.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {SETS,CALC,EXAM_SIZE,GOAL,resourceFor,themesOf,practiceRound,examRound,mistakeRound,themeResults,readProgress,noteAnswer,clearProgress} from "./eksamen-runde.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
 
 const MODES={ove:["Øving","Svar og forklaring med en gang."],prove:["Prøve",`${EXAM_SIZE} spørsmål fra alle tema. Resultatet kommer til slutt.`]};
 
 export function pageHTML(){
   return partHTML({id:"eksamen",title:"Øv til eksamen",
-    lead:"Spørsmål til teoriprøven for CMAS P2 og til nitrox og gassblanding. De er laget for øving og er ikke den ekte prøven.",
+    lead:"Spørsmål til teoriprøven for CMAS P2, CMAS P3 og til nitrox og gassblanding. De er laget for øving og er ikke den ekte prøven.",
     body:'<div class="dy-eksamen-app" data-dy-eksamen><p>Henter spørsmålene.</p></div>'});
 }
 

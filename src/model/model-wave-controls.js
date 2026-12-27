@@ -1,9 +1,9 @@
-import {norwegianMessage} from "../engineering/messages.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {normaliseWaveCase,waveObservationsCSV} from "./wave-core.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {parseMotionRAOCSV} from "./motion-rao.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {legacyAddedWaveResistance,legacyMorisonWaveForce} from "./wave-concept-estimates.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {norwegianMessage} from "../engineering/messages.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {normaliseWaveCase,waveObservationsCSV} from "./wave-core.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {parseMotionRAOCSV} from "./motion-rao.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {legacyAddedWaveResistance,legacyMorisonWaveForce} from "./wave-concept-estimates.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
 import {appendWaveRecord,importWaveCSV,readWaveCollection,
-  sampleWaveRecord,writeWaveCollection,importWaveCollectionJSON} from "./wave-collection.js?v=ec32913da418ec9165942448f548648e677b90a4";
+  sampleWaveRecord,writeWaveCollection,importWaveCollectionJSON} from "./wave-collection.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
 
 export function waveTraceSVG(points){
   if(!Array.isArray(points)||!points.length)return "<span>Ingen målinger</span>";

@@ -1,24 +1,27 @@
 // Animated drills for the training sessions: mountDrills(root) fills every [data-dy-drill] with a scene,
 // a row of steps and controls. The drills themselves are pure and live in the other driller files.
-import {animate,reducedMotion,esc} from "./dive-part.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {compile,stateAt,moveSeconds,ease,water,bed,n1} from "./driller-core.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {gass} from "./driller-gass.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {smb} from "./driller-smb.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {maske} from "./driller-maske.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {pust,linje,stjerne,trim,flutter,frosk,ventil} from "./driller-andre.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {fristrom,vestfyll} from "./driller-noed.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {animate,reducedMotion,esc} from "./dive-part.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {compile,stateAt,moveSeconds,ease,water,bed,n1} from "./driller-core.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {gass} from "./driller-gass.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {smb} from "./driller-smb.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {maske} from "./driller-maske.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {pust,linje,stjerne,trim,flutter,frosk,ventil} from "./driller-andre.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {fristrom,vestfyll} from "./driller-noed.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {REDNING} from "./driller-redning.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {LEDELSE} from "./driller-ledelse.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
 
-export const DRILLS=[pust,linje,smb,stjerne,trim,flutter,frosk,ventil,maske,gass,fristrom,vestfyll].map(drill=>({...drill,
+export const DRILLS=[pust,linje,smb,stjerne,trim,flutter,frosk,ventil,maske,gass,fristrom,vestfyll,...REDNING,...LEDELSE].map(drill=>({...drill,
   variants:(drill.variants||[{id:"riktig",name:"Riktig",base:drill.base,steps:drill.steps}])
     .map(v=>({id:v.id,name:v.name,steps:compile(v.base,v.steps)}))}));
 /** Which drills each session shows, in tab order. */
 export const SESSION_DRILLS={pust:["pust"],"opp-ned":["linje","smb"],balanse:["stjerne"],trim:["trim"],flutter:["flutter"],
   frosk:["frosk"],grunnferdigheter:["ventil","maske","gassdeling","fristrom","vestfyll"],gass:["gassdeling","ventil"]};
 const drillOf=id=>DRILLS.find(d=>d.id===id);
-const drillsFor=id=>(SESSION_DRILLS[id]||(drillOf(id)?[id]:[])).map(drillOf);
+/** A session, one drill, or the list "a,b" from data-dy-drills. */
+const drillsFor=id=>(SESSION_DRILLS[id]||id.split(",").filter(drillOf)).map(drillOf);
 
 /** Drills that can also be shown in 3D. The code for it, and three.js, is fetched when one comes into view. */
-export const HAS_3D=["gassdeling","maske","ventil","smb","frosk","flutter","trim","stjerne","pust","linje","fristrom","vestfyll"];
+export const HAS_3D=["gassdeling","maske","ventil","smb","frosk","flutter","trim","stjerne","pust","linje","fristrom","vestfyll",...REDNING.map(d=>d.id),"kompass","sok","beredskap","lag"];
 let prefer3d=true,broken3d=false;
 const webgl=()=>!broken3d&&typeof globalThis.WebGLRenderingContext==="function";
 
@@ -130,7 +133,7 @@ export function drillHTML(id,uid=`dy-dr${++serial}`){
 
 // ---- Running ----
 function mountPlayer(host){
-  const uid=`dy-dr${++serial}`,calm=reducedMotion(),id=host.dataset.dyDrill;
+  const uid=`dy-dr${++serial}`,calm=reducedMotion(),id=host.dataset.dyDrills||host.dataset.dyDrill;
   host.innerHTML=drillHTML(id,uid);
   const player=host.querySelector(".dy-driller-player");
   if(!player)return ()=>{};
@@ -223,7 +226,7 @@ function mountPlayer(host){
       player.querySelector(".dy-driller-mode")?.remove();
     };
     try{
-      const module=await import("./driller3d.js?v=ec32913da418ec9165942448f548648e677b90a4");
+      const module=await import("./driller3d.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7");
       const made=await module.createView(canvas,drill.id,{lost:failed=>{
         if(failed){fail();anim?.setPaused(paused&&line.settled)}
         else {drop3d();render()}
@@ -253,12 +256,14 @@ function mountPlayer(host){
     text=player.querySelector(".dy-driller-text");buttons=[...player.querySelectorAll("[data-dr-step]")];play=player.querySelector("[data-dr=play]");
     player.querySelector(`[data-dr-speed="${speed===1?1:.5}"]`).setAttribute("aria-pressed","true");
     player.querySelector(`[data-dr-speed="${speed===1?.5:1}"]`).setAttribute("aria-pressed","false");
+    // A drill may put controls of its own in place of the steps.
+    drill.extend?.(player,{go:i=>choose(()=>line.select(i))});
     line=createTimeline(variant.steps);particles=createParticles(drill.open?drill.surface:-1e4);clock=0;walk=0;width=-1;
     line.setPlaying(!paused);
     anim=animate(stage,frame);
     if(paused){settle();render();anim.setPaused(true)}
     // Nothing runs with reduced motion, so there is nothing to play or to slow down.
-    if(calm){play.remove();player.querySelector(".dy-driller-speed").remove()}
+    if(calm){play.remove();player.querySelector(".dy-driller-speed")?.remove()}
     if(HAS_3D.includes(drill.id)&&typeof IntersectionObserver==="function"){
       watcher=new IntersectionObserver(entries=>{visible=entries.at(-1).isIntersecting;if(visible)load3d()});
       watcher.observe(stage);
@@ -304,7 +309,7 @@ function loadStyle(){
   if(!document.querySelector(`link[href="${href}"]`))document.head.append(Object.assign(document.createElement("link"),{rel:"stylesheet",href}));
 }
 export function mountDrills(root){
-  const hosts=[...root.querySelectorAll("[data-dy-drill]")];
+  const hosts=[...root.querySelectorAll("[data-dy-drill],[data-dy-drills]")];
   if(!hosts.length)return ()=>{};
   loadStyle();
   const stops=hosts.map(mountPlayer);

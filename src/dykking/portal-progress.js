@@ -1,8 +1,8 @@
 // What the reader has done in the diving section, from this browser only. Every read and write
 // survives blocked or broken storage; then nothing is remembered and nothing fails.
-import {DIVE_SECTIONS} from "./dykking-sections.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {SESSIONS} from "./ovelser-data.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {GEAR_SCENES} from "./gear-scenes.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {DIVE_SECTIONS} from "./dykking-sections.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {LEVELS} from "./ovelser-data.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {GEAR_SCENES} from "./gear-scenes.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
 
 export const PORTAL_KEY="folknet:dykking:portal:v1";
 const DONE_KEY="folknettside.dykking-ovelser",EXAM_KEY="folknet:dykking:eksamen:v1";
@@ -16,7 +16,8 @@ export function readPortal(storage=storageOrNull()){
   const data=read(storage,PORTAL_KEY),last=object(data.last);
   return {gear:strings(data.gear).filter(id=>GEAR_SCENES.some(scene=>scene.id===id)),
     seen:strings(data.seen).filter(partOf),plan:data.plan===true,
-    last:partOf(last.part)?{part:last.part,del:/^[a-z-]+$/.test(last.del)?last.del:"",label:typeof last.label==="string"?last.label.slice(0,60):""}:null};
+    level:LEVELS.some(item=>item.id===data.level)?data.level:"",
+    last:partOf(last.part)?{part:last.part,del:/^[a-z][a-z0-9-]*$/.test(last.del)?last.del:"",label:typeof last.label==="string"?last.label.slice(0,60):""}:null};
 }
 function change(storage,edit){
   const data=readPortal(storage);
@@ -35,10 +36,20 @@ export const noteVisit=(part,del="",label="",storage=storageOrNull())=>change(st
 export const noteGear=(id,storage=storageOrNull())=>change(storage,data=>add(data.gear,id));
 export const notePlan=(storage=storageOrNull())=>change(storage,data=>{data.plan=true});
 
+/** The level the reader chose at the exercises, "p1" to "p3". */
+export const noteLevel=(level,storage=storageOrNull())=>change(storage,data=>{if(LEVELS.some(item=>item.id===level))data.level=level});
+/** Where the reader is at the exercises: the level, how many are done there, and the first one not practised (or null).
+ *  started is false until a level is chosen or something is practised. */
+export function trainingOf(storage=storageOrNull()){
+  const chosen=readPortal(storage).level,practised=read(storage,DONE_KEY),has=item=>typeof practised[item.id]==="string";
+  const level=LEVELS.find(item=>item.id===chosen)||LEVELS[0];
+  return {level,done:level.sessions.filter(has).length,next:level.sessions.find(item=>!has(item))||null,
+    after:LEVELS[LEVELS.indexOf(level)+1]||null,started:Boolean(chosen)||LEVELS.some(item=>item.sessions.some(has))};
+}
+
 /** A quiet line per part, by section id: {text,done}. done fills the dot in the line of depths. */
 export function progressOf(storage=storageOrNull()){
-  const portal=readPortal(storage),practised=read(storage,DONE_KEY),exam=read(storage,EXAM_KEY);
-  const sessions=SESSIONS.filter(item=>typeof practised[item.id]==="string").length;
+  const portal=readPortal(storage),training=trainingOf(storage),exam=read(storage,EXAM_KEY);
   const right=["p2","gass"].reduce((sum,set)=>sum+Object.values(object(exam[set]?.right)).filter(value=>value===1).length,0);
   const tried=right>0||["p2","gass"].some(set=>Object.keys(object(exam[set]?.right)).length||Number(exam[set]?.sums?.[1])>0);
   const seen=name=>portal.seen.includes(name);
@@ -46,7 +57,7 @@ export function progressOf(storage=storageOrNull()){
   return {
     utstyr:line(`${portal.gear.length} av ${GEAR_SCENES.length} deler åpnet`,portal.gear.length),
     teknikk:line("Du har vært her",seen("teknikk")),
-    ovelser:line(`${sessions} av ${SESSIONS.length} økter øvd på`,sessions),
+    ovelser:line(`${training.done} av ${training.level.sessions.length} økter ${training.level.id==="p1"?"":`på ${training.level.name} `}øvd på`,training.done),
     planlegging:line("Du har laget en plan",portal.plan),
     eksamen:line(right===1?"1 spørsmål riktig":`${right} spørsmål riktige`,tried),
     gass:line("Du har vært her",seen("gass"))

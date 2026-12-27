@@ -1,10 +1,10 @@
 // The top of the equipment page: one piece of gear in 3D fills the background, with a line to every part.
 // Uses the scene engine of the project pages. The page is complete without WebGL.
-import {esc,reducedMotion} from "./dive-part.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {underWater,moveWaterLight} from "./water-light.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {startBubbles} from "./bubbles.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {GEAR_SCENES,gearScene} from "./gear-scenes.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {drillHTML,linkTo} from "./portal-links.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {esc,reducedMotion} from "./dive-part.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {underWater,moveWaterLight} from "./water-light.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {startBubbles} from "./bubbles.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {GEAR_SCENES,gearScene} from "./gear-scenes.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {drillHTML,linkTo} from "./portal-links.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
 
 const ACCENT="#ffb35c",GROUND="#06202c";
 const modelOf=scene=>`./assets/models/${scene.model}.glb`;
@@ -72,7 +72,7 @@ export function mountGearStage(root,{onJump=()=>{},onUse=()=>{},start=""}={}){
     const mine=++run,status=one("status");
     status.textContent="Laster 3D-modellen …";
     try{
-      const {createProjectScene}=await import("../projects/scene-engine.js?v=ec32913da418ec9165942448f548648e677b90a4");
+      const {createProjectScene}=await import("../projects/scene-engine.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7");
       if(mine!==run)return;
       const body=section.querySelector(".ps-body");
       const created=await createProjectScene(one("canvas"),{model:modelOf(scene),details:"",accent:ACCENT,up:"y",hide:[],view:scene.view,

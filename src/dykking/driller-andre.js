@@ -1,8 +1,8 @@
 // The other drills: breathing and buoyancy, up and down a line, star and nail, trim, the two kicks
 // and taking the regulator out, changing to the backup and back.
-import {rig,breathe,breath,exhaling,line,circle,label,inset,n1,lerp,PARK,placed,grip} from "./driller-core.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {anchors,diverSVG,pose,project,toWorld} from "./teknikk-dykker.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {volumeAt,pressureAt} from "./dive-physics.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {rig,breathe,breath,exhaling,line,circle,label,inset,n1,lerp,PARK,placed,grip} from "./driller-core.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {anchors,diverSVG,pose,project,toWorld} from "./teknikk-dykker.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {volumeAt,pressureAt} from "./dive-physics.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
 
 const MOUTH=anchors({head:38}).mouth;
 const REST=[170,50],FAR=[180,38];
@@ -209,8 +209,8 @@ function kickDraw(s,{clock,narrow},legs,power,focusOf){
 export const flutter={
   id:"flutter",title:"Flutterspark",floor:185,speed:70,
   variants:[
-    {id:"riktig",name:"Fra hofta",base:{y:0,tip:0,amp:0,hip:0,full:1,silt:0,look:0},steps:flutterVariant("full")},
     {id:"bunn",name:"Nær bunnen",base:{y:0,tip:0,amp:0,hip:0,full:0,silt:0,look:0},steps:flutterVariant("low")},
+    {id:"riktig",name:"Fra hofta",base:{y:0,tip:0,amp:0,hip:0,full:1,silt:0,look:0},steps:flutterVariant("full")},
     {id:"feil",name:"Vanlig feil",base:{y:0,tip:11,amp:0,hip:1,full:0,silt:0,look:0},steps:flutterVariant("wrong")},
   ],
   draw(s,env){

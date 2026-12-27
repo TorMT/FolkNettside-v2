@@ -1,6 +1,6 @@
 // Where one page of the diving section points into another. A link is #/dykking/<page>?del=<piece>.
-import {esc} from "./dive-part.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {SESSIONS} from "./ovelser-data.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {esc} from "./dive-part.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {ALL_SESSIONS} from "./ovelser-data.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
 
 export const linkTo=(part,del="")=>`#/dykking/${part}${del?`?del=${del}`:""}`;
 
@@ -20,7 +20,7 @@ export function nextHTML(part){
 
 export const linkHTML=(part,del,text,cls="dy-link")=>`<a class="${cls}" href="${linkTo(part,del)}">${esc(text)}</a>`;
 /** A link to one training session, by its id. */
-export const drillHTML=(id,cls)=>{const session=SESSIONS.find(item=>item.id===id);return session?linkHTML("ovelser",id,`Øv på det: ${session.title}`,cls):""};
+export const drillHTML=(id,cls)=>{const session=ALL_SESSIONS.find(item=>item.id===id);return session?linkHTML("ovelser",id,`Øv på det: ${session.title}`,cls):""};
 
 /** The figures that belong to a training session: [page, piece, name]. */
 export const FIGURES={
@@ -31,7 +31,21 @@ export const FIGURES={
   flutter:[["teknikk","kick","Beinspark"]],
   frosk:[["teknikk","kick","Beinspark"]],
   grunnferdigheter:[["utstyr","reg","Pusteventilen"]],
-  gass:[["utstyr","reg","Pusteventilen"]]
+  gass:[["utstyr","reg","Pusteventilen"]],
+  "p2-buddysjekk":[["planlegg","before","Før dere går i vannet"]],
+  "p2-problem":[["utstyr","valve","Ventilene på vesten"]],
+  "p2-rigg":[["utstyr","lead","Vektene"]],
+  "p2-gassdeling":[["utstyr","reg","Pusteventilen"]],
+  "p2-smb":[["teknikk","buoy","Oppdrift"]],
+  "p2-navigasjon":[["teknikk","kick","Beinspark"]],
+  "p2-heving":[["utstyr","vest","Vesten"]],
+  "p2-dyp":[["teknikk","deep","Dypdykk"],["planlegg","air","Lufta i flaska"]],
+  "p3-plan":[["planlegg","before","Før dere går i vannet"]],
+  "p3-overflate":[["planlegg","before","Alarmplan og dykkeleder"]],
+  "p3-navigasjon":[["teknikk","current","Strøm"]],
+  "p3-dyp-heving":[["utstyr","vest","Vesten"]],
+  "p3-deko":[["teknikk","deep","Dypdykk"]],
+  "p3-leddyk":[["planlegg","air","Lufta i flaska"]]
 };
 
 const AT={valve:["utstyr","Ventilen som ligger høyest"],vest:["utstyr","Vesten"],reg:["utstyr","Pusteventilen"],suit:["utstyr","Tørrdrakten"],twin:["utstyr","Flaske og kraner"],

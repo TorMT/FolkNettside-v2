@@ -1,5 +1,5 @@
 // Pure rules behind the drawings on the equipment page.
-import {pressureAt,minutesFor} from "./dive-physics.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {pressureAt,minutesFor} from "./dive-physics.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
 
 /** Body angle in degrees: 90 is upright, 0 is flat, negative is head down.
  *  Gas in the vest gathers at the shoulders, along the back, or at the lower end. */

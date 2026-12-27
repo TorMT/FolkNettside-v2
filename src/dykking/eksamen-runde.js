@@ -1,9 +1,9 @@
 // Which questions a round holds, and what is remembered about them.
-import {quizScore} from "../viewers/quiz-core.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {readMistakeBank,mistakeQuestions} from "../viewers/quiz-mistake-bank.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {makeTask,makeTasks} from "./eksamen-oppgaver.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {quizScore} from "../viewers/quiz-core.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {readMistakeBank,mistakeQuestions} from "../viewers/quiz-mistake-bank.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {makeTask,makeTasks} from "./eksamen-oppgaver.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
 
-export const SETS={p2:"CMAS P2",gass:"Nitrox"};
+export const SETS={p2:"CMAS P2",p3:"CMAS P3",gass:"Nitrox"};
 export const EXAM_SIZE=40,EXAM_TASKS=8,GOAL=80;
 export const CALC={id:"regning",title:"Regneoppgaver"};
 export const resourceFor=set=>({path:`data/dykking/eksamen-${set}.json`});
@@ -52,7 +52,7 @@ export function themeResults(quiz,attempt,themes){
 
 const KEY="folknet:dykking:eksamen:v1";
 export function readProgress(storage){
-  const empty={p2:{right:{},sums:[0,0]},gass:{right:{},sums:[0,0]}};
+  const empty={p2:{right:{},sums:[0,0]},p3:{right:{},sums:[0,0]},gass:{right:{},sums:[0,0]}};
   try{
     const saved=JSON.parse(storage?.getItem(KEY)||"null");
     for(const set of Object.keys(empty)){

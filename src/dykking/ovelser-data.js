@@ -1,5 +1,8 @@
-// The eight training sessions, written in our own words. The course slides are only linked, never copied.
+// The eight sessions for P1, written in our own words. The course slides are only linked, never copied.
 // Depths for sessions 3 to 8 are our choice where the source gave none; docs/DYKKING_PLAN.md says to check facts.
+import {SESSIONS_P2} from "./ovelser-p2.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {SESSIONS_P3} from "./ovelser-p3.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+
 export const SOURCE={
   url:"https://slides.com/norgesdykkeforbund/niva-1-8fd1b1/fullscreen",
   title:"Øktplaner fra Norges Dykkeforbund"
@@ -8,7 +11,7 @@ export const SOURCE={
 export const SAFETY="Øktene er repetisjon. De gjør deg ikke klar til å dykke, og de erstatter ikke kurs eller instruktør. Gjør alltid øktene med makker, og avbryt hvis noe kjennes feil.";
 
 export const SESSIONS=[
-  {id:"pust",title:"Pust og ventiler",depth:"6 til 10 m",
+  {id:"pust",title:"Pust og ventiler",depth:"6 til 10 m",drills:["pust"],
     goal:"Holde en jevn høyde i vannet med pusten og med luften i vesten.",
     before:"Riktig mengde bly, slik at du er nær nøytral med halvfulle lunger og nesten tom vest.",
     place:"Stille vann med en fast referanse på bunnen, 6 til 10 m. Sikten må være god nok til å se makkeren hele tiden.",
@@ -31,7 +34,7 @@ export const SESSIONS=[
       "Hva gjør du for å holde høyden når makkeren beveger seg?"
     ]},
 
-  {id:"opp-ned",title:"Opp og ned i fritt vann",depth:"9 til 6 m",
+  {id:"opp-ned",title:"Opp og ned i fritt vann",depth:"9 til 6 m",drills:["linje","smb"],
     goal:"Bevege deg trygt mellom 9 og 6 m, og bli nøytral på 6 m.",
     before:"Økt 1. Du må kunne holde høyden med pusten og slippe luft fra vesten.",
     place:"Fritt vann med line eller tau fra overflaten ned til 9 m. Linen må være festet og ryddig.",
@@ -54,7 +57,7 @@ export const SESSIONS=[
       "Hva gjør dere hvis en av dere mister linen?"
     ]},
 
-  {id:"balanse",title:"Balanse sidelengs",depth:"Grunt vann",
+  {id:"balanse",title:"Balanse sidelengs",depth:"Grunt vann",drills:["stjerne"],
     goal:"Ligge stille på siden i vannet med små bevegelser, og holde balansen.",
     before:"Økt 1 og 2. Du må være nøytral og kunne holde høyden.",
     place:"Stille, grunt vann, der du ser bunnen godt. Hold god avstand til sjøgress og line.",
@@ -77,7 +80,7 @@ export const SESSIONS=[
       "Hva gjør du hvis armene eller beina tar fatt i sjøgress eller line?"
     ]},
 
-  {id:"trim",title:"Trim",depth:"Grunt vann",
+  {id:"trim",title:"Trim",depth:"Grunt vann",drills:["trim"],
     goal:"Ligge vannrett og finne ut hva som vipper kroppen.",
     before:"Økt 3. Du må kunne holde ro i en stilling og bytte mellom to uten å miste kontrollen.",
     place:"Stille, grunt vann. Makkeren bør kunne se hode og føtter dine fra siden.",
@@ -100,7 +103,7 @@ export const SESSIONS=[
       "Hvor vil du bruke dette neste gang du svømmer langs bunnen?"
     ]},
 
-  {id:"flutter",title:"Flutterspark",depth:"0,5 m over bunnen, 20 m bortover",
+  {id:"flutter",title:"Flutterspark",depth:"0,5 m over bunnen, 20 m bortover",drills:["flutter"],
     goal:"Svømme langs bunnen med flutterspark uten å virvle opp sand.",
     before:"Økt 4. Du må kunne holde en vannrett stilling og stoppe uten å miste høyden.",
     place:"Fritt vann, en halv meter over bunnen, 20 m langs bunnen. Makkeren svømmer ved siden av deg.",
@@ -123,7 +126,7 @@ export const SESSIONS=[
       "Hva gjør dere hvis sikten forsvinner helt?"
     ]},
 
-  {id:"frosk",title:"Froskespark",depth:"0,5 m over bunnen, 20 m bortover",
+  {id:"frosk",title:"Froskespark",depth:"0,5 m over bunnen, 20 m bortover",drills:["frosk"],
     goal:"Gli framover med froskespark, med lite bevegelse i lårene og sålene mot hverandre.",
     before:"Økt 5. Du må kunne holde høyden og svømme rett langs bunnen.",
     place:"Samme sted som økt 5: fritt vann, en halv meter over bunnen, 20 m. Gjør det først på 3 m hvis du er usikker.",
@@ -146,7 +149,7 @@ export const SESSIONS=[
       "Hva gjør du hvis du går for fort og ikke kontrollerer farten?"
     ]},
 
-  {id:"grunnferdigheter",title:"Fem grunnferdigheter",depth:"Grunt vann",
+  {id:"grunnferdigheter",title:"Fem grunnferdigheter",depth:"Grunt vann",drills:["ventil","maske","gassdeling","fristrom","vestfyll"],
     goal:"Mestre fem grunnferdigheter med utstyret, og holde høyden hele tiden.",
     before:"Økt 1 til 3. Du må være nøytral og kunne holde ro. Du må kjenne utstyret og vite hvor ventilene sitter.",
     place:"Gjør de fem øvelsene tørt først, på land. Gjør dem så i grunt vann, med makkeren tett ved.",
@@ -169,7 +172,7 @@ export const SESSIONS=[
       "Hvordan holdt du høyden da du tømte masken?"
     ]},
 
-  {id:"gass",title:"Gassdeling og signaler",depth:"Grunt vann",
+  {id:"gass",title:"Gassdeling og signaler",depth:"Grunt vann",drills:["gassdeling","ventil"],
     goal:"Dele gass med makkeren trygt, og bytte til reserve selv, med håndsignaler for trykk og tid.",
     before:"Økt 7. Du må kunne alle fem grunnferdighetene uten å miste høyden, og kunne vise hva du gjør før du gjør det.",
     place:"Stille, grunt vann, nær bunnen. Makkeren er tett ved og kan se deg hele tiden.",
@@ -192,3 +195,44 @@ export const SESSIONS=[
       "Hva skal dere gjøre hvis en av dere ikke får luft?"
     ]}
 ];
+
+const OWN="Øktene er laget av oss og er ikke NDFs øktplaner.";
+const INSTRUCTED="Redning, dykk dypere enn 20 m og øvelser med simulert dekompresjon gjøres bare med instruktør.";
+/** The three levels, in order. course is what NDF says about the course; our own sessions are not their plan. */
+export const LEVELS=[
+  {id:"p1",name:"P1",short:"Grunnlag",sessions:SESSIONS},
+  {id:"p2",name:"P2",short:"30 meter",sessions:SESSIONS_P2,own:`${OWN} ${INSTRUCTED}`,
+    course:{gives:"Dykking til 30 m. Kurset har 6 dykk i skjermet vann og 6 sjødykk.",
+      needs:"Du må være minst 15 år og ha minst 20 loggførte dykk, eller sertifikat fra et annet system.",
+      url:"https://ndf.no/utdanning/sportsdykking/cmas-p2"}},
+  {id:"p3",name:"P3",short:"Lede dykk",sessions:SESSIONS_P3,own:`${OWN} ${INSTRUCTED}`,
+    course:{gives:"Dykking til 40 m, dykkeledelse og dypdykk med simulert dekompresjon. Kurset har 12 dykk.",
+      needs:"Du må være minst 18 år og ha minst 60 loggførte dykk, der 40 er etter P2.",
+      url:"https://ndf.no/utdanning/sportsdykking/cmas-p3"}}
+];
+export const ALL_SESSIONS=LEVELS.flatMap(level=>level.sessions);
+export const levelOf=id=>LEVELS.find(level=>level.sessions.some(item=>item.id===id));
+
+// The pictures at the sessions, assets/scenes/ovelse-<id>.webp. Until one is made, the picture of `near`
+// (a P1 session) is shown. drill and step (counted from 0) say which still of which drill it should be.
+
+export const SHOTS={
+  "p2-buddysjekk":{near:"grunnferdigheter",drill:"buddysjekk",step:1},
+  "p2-problem":{near:"grunnferdigheter",drill:"ventil",step:3},
+  "p2-rigg":{near:"trim",drill:"vestfyll",step:0},
+  "p2-gassdeling":{near:"gass",drill:"gassdeling",step:6},
+  "p2-smb":{near:"opp-ned",drill:"smb",step:4},
+  "p2-navigasjon":{near:"frosk",drill:"kompass",step:1},
+  "p2-heving":{near:"gass",drill:"loft",step:2},
+  "p2-tau":{near:"balanse",drill:"slep",step:1},
+  "p2-dyp":{near:"opp-ned",drill:"linje",step:2},
+  "p3-team":{near:"gass",drill:"lag",step:0},
+  "p3-plan":{near:"grunnferdigheter",drill:"beredskap",step:0},
+  "p3-overflate":{near:"balanse",drill:"beredskap",step:2},
+  "p3-navigasjon":{near:"frosk",drill:"kompass",step:3},
+  "p3-sok":{near:"flutter",drill:"sok",step:1},
+  "p3-savnet":{near:"flutter",drill:"sok",step:2},
+  "p3-dyp-heving":{near:"opp-ned",drill:"loft",step:3},
+  "p3-deko":{near:"opp-ned",drill:"smb",step:5},
+  "p3-leddyk":{near:"trim",drill:"lag",step:2}
+};

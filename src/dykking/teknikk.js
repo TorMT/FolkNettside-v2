@@ -1,9 +1,9 @@
 // Technique: buoyancy, trim, the four kicks and changed conditions, all with one diver in one sea.
-import {partHTML,reducedMotion,num} from "./dive-part.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {volumeAt,pressureAt} from "./dive-physics.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {KICKS,loop,phaseAt,phaseMiddle} from "./teknikk-spark.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {NEED_LEAD,POSES,TASK,airToHover,balance,drift,driftState,fill,holdTask,netLift,swing} from "./teknikk-fysikk.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {buoySVG,trimSVG,kickSVG,conditionSVG} from "./teknikk-tegning.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {partHTML,reducedMotion,num} from "./dive-part.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {volumeAt,pressureAt} from "./dive-physics.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {KICKS,loop,phaseAt,phaseMiddle} from "./teknikk-spark.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {NEED_LEAD,POSES,TASK,airToHover,balance,drift,driftState,fill,holdTask,netLift,swing} from "./teknikk-fysikk.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {buoySVG,trimSVG,kickSVG,conditionSVG} from "./teknikk-tegning.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
 
 const n=v=>Math.round(v*10)/10;
 const slider=(name,label,min,max,step,value)=>`<label class="dy-control"><span>${label} <output data-out="${name}"></output></span><input type="range" data-in="${name}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
@@ -316,7 +316,7 @@ export function mount(root,{del=""}={}){
   hud();draw();wake();
 
   // The drawing stays until the 3D picture is ready, and for good if it never is.
-  import("./teknikk-scene.js?v=ec32913da418ec9165942448f548648e677b90a4").then(async module=>{
+  import("./teknikk-scene.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7").then(async module=>{
     if(stopped)return;
     const created=await module.createStage(canvas,{shift:()=>narrow.matches?0:.19,lost:()=>{view?.dispose();view=null;stage.classList.remove("is-live");draw()}});
     if(stopped)return created.dispose();

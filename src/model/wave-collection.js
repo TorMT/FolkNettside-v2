@@ -1,5 +1,5 @@
-import {parseDelimitedText,detectCSVDelimiter} from "../viewers/csv-core.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {normalizeWaveObservations,normaliseWaveCase,sampleWave} from "./wave-core.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {parseDelimitedText,detectCSVDelimiter} from "../viewers/csv-core.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {normalizeWaveObservations,normaliseWaveCase,sampleWave} from "./wave-core.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
 const KEY="folknet-v2:wave-observations:v1";
 export const MAX_WAVE_CASES=30;
 export function makeWaveRecord({name="Wave case",source="synthetic",wave=null,

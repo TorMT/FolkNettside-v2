@@ -1,7 +1,7 @@
 // Shared by the pages under #/dykking: the frame, drawings with points to press, and animation.
-import {DIVE_SECTIONS} from "./dykking-sections.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {progressOf} from "./portal-progress.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {nextHTML} from "./portal-links.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {DIVE_SECTIONS} from "./dykking-sections.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {progressOf} from "./portal-progress.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {nextHTML} from "./portal-links.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
 export const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 export const num=(value,digits=0)=>Number(value).toLocaleString("nb-NO",{minimumFractionDigits:digits,maximumFractionDigits:digits});
 

@@ -1,23 +1,28 @@
 // The 3D drills: who stands where for one moment of the timeline (createCast, no renderer), and the
 // picture of it (createView). The steps and their texts are the same as in the drawings.
-import {compile,breath,exhaling} from "./driller-core.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {createDiver,loadThree} from "./dykker3d.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {createSea,createBubbleModel,createBubbleMesh} from "./hav3d.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {moveWaterLight} from "./water-light.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {VALVE_PLACES,HAND_PLACES} from "./driller3d-felles.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {gass3d} from "./driller3d-gass.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {ventil3d} from "./driller3d-ventil.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {maske3d,maskSpace,waterUnder} from "./driller3d-maske.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {smb3d} from "./driller3d-smb.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {frosk3d,flutter3d} from "./driller3d-spark.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {trim3d,stjerne3d} from "./driller3d-stilling.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {pust3d,linje3d} from "./driller3d-dybde.js?v=ec32913da418ec9165942448f548648e677b90a4";
-import {fristrom3d,vestfyll3d} from "./driller3d-noed.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {compile,breath,exhaling} from "./driller-core.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {createDiver,loadThree} from "./dykker3d.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {createSea,createBubbleModel,createBubbleMesh} from "./hav3d.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {moveWaterLight} from "./water-light.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {VALVE_PLACES,HAND_PLACES} from "./driller3d-felles.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {gass3d} from "./driller3d-gass.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {ventil3d} from "./driller3d-ventil.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {maske3d,maskSpace,waterUnder} from "./driller3d-maske.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {smb3d} from "./driller3d-smb.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {frosk3d,flutter3d} from "./driller3d-spark.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {trim3d,stjerne3d} from "./driller3d-stilling.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {pust3d,linje3d} from "./driller3d-dybde.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {fristrom3d,vestfyll3d} from "./driller3d-noed.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {REDNING_3D} from "./driller3d-redning.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {LEDELSE_3D} from "./driller3d-ledelse.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
 
-export const DRILLS_3D={gassdeling:gass3d,maske:maske3d,ventil:ventil3d,smb:smb3d,frosk:frosk3d,flutter:flutter3d,trim:trim3d,stjerne:stjerne3d,pust:pust3d,linje:linje3d,fristrom:fristrom3d,vestfyll:vestfyll3d};
+export const DRILLS_3D={gassdeling:gass3d,maske:maske3d,ventil:ventil3d,smb:smb3d,frosk:frosk3d,flutter:flutter3d,trim:trim3d,stjerne:stjerne3d,pust:pust3d,linje:linje3d,fristrom:fristrom3d,vestfyll:vestfyll3d,...REDNING_3D,...LEDELSE_3D};
 /** Hose lengths in metres: the giver's long one, an ordinary primary and the reserve. They never change. */
 export const HOSE={long:1.6,main:1.05,short:.7};
-const SEGMENTS=44,HOSE_RADIUS=.011,LEAD=.2;
+const SEGMENTS=64,COARSE=44,HOSE_RADIUS=.011;
+/** The straight piece out of a fitting, how far the curve from it reaches, and the tightest bend. */
+export const LEAD=.035,TIGHTEST=.045;
+const REACH=.17;
 /** The steps of a drawn variant with the 3D movements in place of the drawn ones. */
 export function compile3d(drill,steps,variant="riktig"){
   const own=drill.variants?.[variant]||drill;
@@ -31,6 +36,60 @@ const SHAPE={rest:"apen",main:"grep",give:"grep",their:"grep",back:"grep",throat
 const GRIPS=["main","give","their","back"];
 
 /**
+ * Opens the bends of an evenly spaced line that are tighter than `limit` radians from one piece to the
+ * next, keeping the pieces their length and the first and last `held` of them still. Plain numbers:
+ * this is the dearest thing done for a hose.
+ */
+function relax(line,step,held,limit,walls){
+  const least=Math.cos(limit),enough=Math.cos(limit*1.1);
+  const m=line.length-1,x=new Float64Array(m*3+3);
+  line.forEach((p,i)=>{x[i*3]=p.x;x[i*3+1]=p.y;x[i*3+2]=p.z});
+  const free=i=>i>held&&i<m-held?1:0;
+  for(let round=0;round<1200;round++){
+    let tight=false;
+    // Anything the fitted ends or the easing drew deep into a body is let out again, early on.
+    if(round<40)for(let i=Math.max(held+1,6),k=i*3;i<=Math.min(m-held-1,m-6);i++,k+=3)for(const [ax,ay,az,bx,by,bz,want,inverse] of walls){
+      const px=x[k]-ax,py=x[k+1]-ay,pz=x[k+2]-az,t=Math.max(0,Math.min(1,(px*bx+py*by+pz*bz)*inverse));
+      const dx=px-bx*t,dy=py-by*t,dz=pz-bz*t,square=dx*dx+dy*dy+dz*dz,near=want-HOSE_RADIUS-.047;
+      if(square<near*near&&square>1e-10){
+        const out=(near/Math.sqrt(square)-1)*.4;
+        x[k]+=dx*out;x[k+1]+=dy*out;x[k+2]+=dz*out;tight=true;
+      }
+    }
+    for(let i=1,k=3;i<m;i++,k+=3){
+      const ax=x[k]-x[k-3],ay=x[k+1]-x[k-2],az=x[k+2]-x[k-1],bx=x[k+3]-x[k],by=x[k+4]-x[k+1],bz=x[k+5]-x[k+2];
+      const cos=(ax*bx+ay*by+az*bz)/Math.sqrt((ax*ax+ay*ay+az*az)*(bx*bx+by*by+bz*bz)||1);
+      if(cos>=least)continue;
+      // Nearly there is good enough to stop on.
+      if(cos<enough)tight=true;
+      const before=free(i-1),here=free(i),after=free(i+1),sum=here+(before+after)/4;
+      if(!sum)continue;
+      const f=Math.min(1,1.7*(1-limit/Math.acos(Math.max(-1,cos))))/sum;
+      for(let c=0;c<3;c++){
+        const d=((x[k-3+c]+x[k+3+c])/2-x[k+c])*f;
+        x[k+c]+=d*here;x[k-3+c]-=d*before/2;x[k+3+c]-=d*after/2;
+      }
+    }
+    for(let i=0,k=0;i<m;i++,k+=3){
+      const p=free(i),q=free(i+1);
+      if(!p&&!q)continue;
+      const dx=x[k+3]-x[k],dy=x[k+4]-x[k+1],dz=x[k+5]-x[k+2],f=(1-step/(Math.sqrt(dx*dx+dy*dy+dz*dz)||1e-9))/(p+q);
+      x[k]+=dx*f*p;x[k+1]+=dy*f*p;x[k+2]+=dz*f*p;x[k+3]-=dx*f*q;x[k+4]-=dy*f*q;x[k+5]-=dz*f*q;
+    }
+    if(!tight)break;
+  }
+  line.forEach((p,i)=>p.set(x[i*3],x[i*3+1],x[i*3+2]));
+}
+
+/** The hose from the frame before, moved along with its two fittings. Null when they moved too far for that. */
+export function followed(was,start,end,far=.05){
+  const a=start.clone().sub(was.start),b=end.clone().sub(was.end);
+  if(a.length()>far||b.length()>far)return null;
+  const m=was.points.length-1;
+  return was.points.map((p,i)=>{const t=i/m,w=t*t*(3-2*t);return p.clone().addScaledVector(a,1-w).addScaledVector(b,w)});
+}
+
+/**
  * One hose: a smooth line through the route that is pushed out of the bodies, then bowed out along `sag`
  * until it has its length. Only the size of that one bow changes, so it can never crumple or jump.
  * `solids` are [from,to,radius]. `ends` are the directions the two fittings point, so the hose leaves
@@ -38,20 +97,24 @@ const GRIPS=["main","give","their","back"];
  * every hose in every frame.
  */
 export function hosePath(T,route,length,sag,solids=[],ends=[]){
-  const n=SEGMENTS,base=new T.CatmullRomCurve3(route,false,"centripetal").getSpacedPoints(n);
+  const n=COARSE,m=SEGMENTS,base=new T.CatmullRomCurve3(route,false,"centripetal").getSpacedPoints(n);
   // Only the parts near enough to matter.
   const middle=base[n>>1],walls=solids.filter(([a,b])=>Math.min(a.distanceTo(middle),b.distanceTo(middle))<length*.75+.2)
     .map(([a,b,r])=>[a.x,a.y,a.z,b.x-a.x,b.y-a.y,b.z-a.z,r+HOSE_RADIUS,1/(a.distanceToSquared(b)||1)]);
   const P=new Float64Array((n+1)*3),Q=new Float64Array((n+1)*3);
   // The fittings themselves sit close to the body, so the ends are left as they are.
-  const loose=i=>Math.max(0,Math.min(1,(i-3)/8,(n-i-1)/6));
-  let lead=Math.min(.3,LEAD/length);
+  const loose=i=>Math.max(0,Math.min(1,(i-3)/10,(n-i-3)/10));
+  let reach=Math.min(REACH,length*.24),lax=1,stiff=9;
+  // What the two fitted ends add to the length, so the search for the bow does not fit them every time.
+  let bowed=0,out=null,extra=0;
+  const plainAt=amount=>{extra=0;const plain=build(amount);if(ends.length)extra=fitted(false)-plain;return plain+extra};
   const build=amount=>{
+    bowed=amount;
     for(let i=0;i<=n;i++){
       const bow=amount*Math.sin(Math.PI*i/n)**2;
       P[i*3]=base[i].x+sag.x*bow;P[i*3+1]=base[i].y+sag.y*bow;P[i*3+2]=base[i].z+sag.z*bow;
     }
-    for(let pass=0;pass<9;pass++){
+    for(let pass=0;pass<stiff;pass++){
       if(pass<6)for(let i=2;i<n-1;i++){
         const k=i*3,weight=loose(i);
         for(const [ax,ay,az,bx,by,bz,want,inverse] of walls){
@@ -67,41 +130,83 @@ export function hosePath(T,route,length,sag,solids=[],ends=[]){
       Q.set(P);
       for(let i=2;i<n-1;i++)for(let c=0,k=i*3;c<3;c++,k++)P[k]=Q[k]*.4+(Q[k-3]+Q[k+3])*.2+(Q[k-6]+Q[k+6])*.1;
     }
-    // Near a fitting every point is swung round it toward the way the fitting points, at the same distance.
-    ends.forEach((way,e)=>{
-      if(!way)return;
-      const from=e?route.at(-1):route[0],reach=Math.round(n*lead),o=(e?n-reach:reach)*3;
-      // Evenly spaced out to where the free part takes over, so no points bunch up at the fitting.
-      const out=Math.hypot(P[o]-from.x,P[o+1]-from.y,P[o+2]-from.z)/reach;
-      for(let i=1;i<reach;i++){
-        const u=i/reach,keep=u*u*(3-2*u),k=(e?n-i:i)*3;
-        const x=P[k]-from.x,y=P[k+1]-from.y,z=P[k+2]-from.z,far=Math.hypot(x,y,z)||1e-6;
-        const bx=way.x+(x/far-way.x)*keep,by=way.y+(y/far-way.y)*keep,bz=way.z+(z/far-way.z)*keep,m=Math.hypot(bx,by,bz)||1;
-        P[k]=from.x+bx/m*i*out;P[k+1]=from.y+by/m*i*out;P[k+2]=from.z+bz/m*i*out;
-      }
-    });
-    // Round off where the lead meets the rest.
-    if(ends.length)for(let pass=0;pass<3;pass++){
-      Q.set(P);
-      for(let i=2;i<n-1;i++)for(let c=0,k=i*3;c<3;c++,k++)P[k]=(Q[k-3]+2*Q[k]+Q[k+3])/4;
-    }
+    return measure()+extra;
+  };
+  const measure=()=>{
     let sum=0;
     for(let k=3;k<P.length;k+=3)sum+=Math.hypot(P[k]-P[k-3],P[k+1]-P[k-2],P[k+2]-P[k-1]);
     return sum;
   };
+  /**
+   * Each end again: a straight piece the way the fitting points, then a cubic that takes up the free
+   * line with the same direction. Then anything still tighter than allowed is eased.
+   */
+  const fitted=ease=>{
+    let line=[...Array(n+1)].map((_,i)=>new T.Vector3().fromArray(P,i*3));
+    for(let e=0;e<2;e++){
+      line.reverse();
+      // Now line[0] is one fitting: the second on the first round, the first on the second.
+      const from=e?route[0]:route.at(-1),way=ends[e?0:1],start=from.clone().addScaledVector(way,LEAD);
+      let j=1,far=0;
+      for(;j<line.length-3&&far<reach;j++)far+=line[j+1].distanceTo(line[j]);
+      const join=line[j],on=line[j+1].clone().sub(line[j-1]).normalize(),
+        // Long handles when the line goes back the way the fitting points, so the turn gets room.
+        back=(1-way.dot(join.clone().sub(start).normalize()))/2,size=Math.max(.05+.06*lax,start.distanceTo(join)*(.75+.35*lax))+back*.22*lax;
+      const curve=new T.CubicBezierCurve3(start,start.clone().addScaledVector(way,size/2.4),join.clone().addScaledVector(on,-size/2.4),join);
+      line=[from.clone(),from.clone().addScaledVector(way,LEAD/2),...curve.getPoints(16),...line.slice(j+1)];
+    }
+    // Evenly spaced again, with the straight pieces held while the bends are eased.
+    const even=()=>{
+      const at=[0];
+      for(let i=1;i<line.length;i++)at.push(at[i-1]+line[i].distanceTo(line[i-1]));
+      const total=at.at(-1),out=[];
+      for(let i=0,k=1;i<=m;i++){
+        const want=total*i/m;
+        while(k<line.length-1&&at[k]<want)k++;
+        out.push(line[k-1].clone().lerp(line[k],(want-at[k-1])/(at[k]-at[k-1]||1)));
+      }
+      line=out;return total/m;
+    };
+    let step=even();
+    // Position based, as for a rod: bends that are too tight are opened and the pieces keep their length,
+    // with the straight pieces held still.
+    const held=Math.max(1,Math.floor(LEAD/step)),limit=step/(TIGHTEST*1.2);
+    for(const [e,end] of [route[0],route.at(-1)].entries())for(let i=0;i<=held;i++)line[e?m-i:i].copy(end).addScaledVector(ends[e],i*step);
+    if(ease)relax(line,step,held,limit,walls);
+    out=line;
+    let sum=0;
+    for(let i=1;i<=m;i++)sum+=line[i].distanceTo(line[i-1]);
+    return sum;
+  };
   // Find the bow that gives the length: a few steps of regula falsi, since the length grows evenly with it.
-  let low=0,short=build(0)-length;
+  let low=0,short=plainAt(0)-length;
   // A hose that is nearly stretched out has no length to spare for a long lead.
-  while(short>.015&&lead>.09){lead-=.035;short=build(0)-length}
-  if(short<0){
+  while(short>.015&&reach>.06){reach-=.025;lax*=.6;short=plainAt(0)-length}
+  // Still too long: more stiffness draws the loops in.
+  while(short>.03&&stiff<33){stiff+=6;short=plainAt(0)-length}
+  const search=()=>{
+    if(short>=0)return;
     let high=length*.6,long=build(high)-length;
     for(let i=0;i<9&&long>0;i++){
       const mid=low+(high-low)*Math.min(.9,Math.max(.1,short/(short-long))),miss=build(mid)-length;
       if(Math.abs(miss)<.006)break;
       if(miss>0){high=mid;long=miss;short*=.5}else {low=mid;short=miss;long*=.5}
     }
+  };
+  search();
+  // With a large bow the fitted ends can add something else than they did without one: then once more.
+  if(ends.length&&bowed){
+    const plain=build(bowed)-extra,whole=fitted(false);
+    if(Math.abs(whole-length)>.02){
+      extra=whole-plain;low=0;short=build(0)-length;
+      while(short>.015&&reach>.06){reach-=.025;lax*=.6;short=plainAt(0)-length}
+      search();
+    }
   }
-  return base.map((p,i)=>new T.Vector3().fromArray(P,i*3));
+  // The bends are eased once, when the bow is found: the pieces keep their length through it.
+  if(ends.length){build(bowed);fitted(true);return out}
+  const plain=new T.CatmullRomCurve3(base.map((p,i)=>new T.Vector3().fromArray(P,i*3)),false,"centripetal");
+  return plain.getSpacedPoints(m);
 }
 /** What a hose may not pass through: head, neck, trunk, tank and arms of one diver. */
 function solidsOf(d){
@@ -134,7 +239,7 @@ export function cameraPosition(T,{target,az,el,distance},aspect=1.6,turn={az:0,e
 export async function createCast(T,drill,{data}={}){
   const divers=await Promise.all(drill.crew.map(colours=>createDiver({...colours,data,T})));
   const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),Q=()=>new T.Quaternion();
-  const letters=divers.map((_,i)=>"ab"[i]);
+  const letters=divers.map((_,i)=>"abcd"[i]);
   const turnX=deg=>Q().setFromAxisAngle(V(1,0,0),deg*Math.PI/180);
 
   const blendPoint=(weights,places,key)=>{
@@ -151,8 +256,11 @@ export async function createCast(T,drill,{data}={}){
     return out||Q();
   };
 
-  function apply(state,clock=0){
-    const s=state,bodies=letters.map((p,i)=>({position:drill.lift?[s[`${p}Pos`][0],s[`${p}Pos`][1]+drill.lift(s,clock),s[`${p}Pos`][2]]:s[`${p}Pos`],yaw:s[`${p}Yaw`],pitch:s[`${p}Pitch`],
+  // While a scene plays, one hose is worked out per frame and the others follow their fittings.
+  const lastHoses=[];let turn=0;
+  function apply(state,clock=0,live=false){
+    // A drill may work out places from the state, such as a point along a route.
+    const s=drill.derive?.(state)??state,bodies=letters.map((p,i)=>({position:drill.lift?[s[`${p}Pos`][0],s[`${p}Pos`][1]+drill.lift(s,clock),s[`${p}Pos`][2]]:s[`${p}Pos`],yaw:s[`${p}Yaw`],pitch:s[`${p}Pitch`],
       roll:s[`${p}Roll`]||0,clock,breath:drill.breathing?.(s,clock)??breath(clock+i*2.2),phase:i*2.3,legs:drill.legs?.(s,clock,i),twist:drill.still?0:24*(s[`${p}R`].give||0)+9*(s[`${p}Main`].other||0)+9*(s[`${p}R`].clasp||0)}));
     divers.forEach((d,i)=>d.body(bodies[i]));
     // Where each diver looks, then the body once more with the head turned there.
@@ -267,18 +375,26 @@ export async function createCast(T,drill,{data}={}){
         const end=V(-.058,-.002,.04).applyQuaternion(valve.quaternion).add(valve.position);
         const inlet=end.clone().add(V(-.055,0,0).applyQuaternion(valve.quaternion));
         const length=k?drill.reserveHose||HOSE.short:drill.long===i?HOSE.long:drill.mainHose||HOSE.main;
-        const first=start.clone().add(dir(k?.035:-.055,.005,-.01));
+        // Both ports point out to the right, the reserve's a little up toward the shoulder it goes over.
+        const first=start.clone().add(k?dir(-.05,.03,-.01):dir(-.055,.005,-.01));
         // The reserve comes over the right shoulder; the primary runs under the right arm, a long one with a turn by the waist.
         // A hanging one takes the hose further out, clear of the arm above it.
         const clear=k?0:.08*(s[`${letters[i]}Main`].hang||0);
         const middle=k?[chest(-.1,.1,.61),chest(-.18,-.02,.62)]
           :length>1.2?[chest(-.2-clear,.11,.45),chest(-.23-clear,0,.22),chest(-.24-clear,-.17,.28),chest(-.22-clear,-.19,.5)]
           :[chest(-.19-clear,.11,.5),chest(-.23-clear,-.07,.4),chest(-.2-clear,-.16,.6)];
-        const points=hosePath(T,[start,first,...middle,inlet,end],length,(k?dir(-1,-.15,.2):dir(-.45,-1,0).lerp(dir(-1,0,-.6),s[`${letters[i]}Main`].hang||0)).normalize(),solids,
-          [first.clone().sub(start).normalize(),inlet.clone().sub(end).normalize()]);
-        hoses.push({points,start,end,length,solids});
+        const ends=[first.clone().sub(start).normalize(),inlet.clone().sub(end).normalize()];
+        const n=hoses.length,near=live&&lastHoses[n]&&followed(lastHoses[n],start,end);
+        let points=near;
+        if(!near||n===turn%(divers.length*2)){
+          points=hosePath(T,[start,first,...middle,inlet,end],length,(k?dir(-1,-.15,.2):dir(-.45,-1,0).lerp(dir(-1,0,-.6),s[`${letters[i]}Main`].hang||0)).normalize(),solids,ends);
+          // The new shape is eased in, so nothing hops when a hose gets its turn.
+          if(near)points.forEach((p,j)=>p.lerp(near[j],.6));
+        }
+        hoses.push({points,start,end,length,solids,ends});
       });
     });
+    turn++;hoses.forEach((h,n)=>{lastHoses[n]=h});
 
     const emit=[],breathing=[];
     divers.forEach((d,i)=>{
@@ -311,7 +427,7 @@ export async function createCast(T,drill,{data}={}){
 }
 
 /** A tube whose line moves every frame, without new buffers. */
-function createTube(T,material,radius,samples=44,sides=9){
+function createTube(T,material,radius,samples=SEGMENTS,sides=9){
   const geometry=new T.BufferGeometry(),count=(samples+1)*(sides+1);
   const position=new T.BufferAttribute(new Float32Array(count*3),3),normal=new T.BufferAttribute(new Float32Array(count*3),3);
   const index=[];
@@ -479,7 +595,7 @@ export async function createView(canvas,id,{lost=()=>{},data}={}){
     camera.position.copy(cameraPosition(T,shot,camera.aspect,drag,pose));
     camera.lookAt(shot.target);camera.updateMatrixWorld();
     sea.fog.value=state.fog??.085;
-    props?.update(pose,state,clock,camera);
+    props?.update(pose,drill.derive?.(state)??state,clock,camera);
     sea.update(clock,camera);moveWaterLight(clock);
     bubbleMesh.draw(bubbles.list);airMesh?.draw(air.list);
     renderer.render(scene,camera);
@@ -496,9 +612,12 @@ export async function createView(canvas,id,{lost=()=>{},data}={}){
     bubbles.step(delta,pose.emit);
     if(water)maskAir(state,clock,delta);
   };
+  let shown=0;
   function set(state,clock){
-    pose=cast.apply(state,clock);
-    pose.hoses.forEach((h,i)=>tubes[i].update(h.points));
+    const now=performance.now();
+    pose=cast.apply(state,clock,now-shown<120);shown=now;
+    // A drill may leave out the hoses altogether, for a scene on land.
+    tubes.forEach((t,i)=>{const h=pose.hoses[i];t.mesh.visible=Boolean(h);if(h)t.update(h.points)});
   }
 
   const view={
