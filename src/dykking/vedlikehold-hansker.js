@@ -8,7 +8,7 @@ export const STEPS=[
     cam:cam(["Myk ring","Stiv ring","Mansjett"],{pad:1.7,shift:[.02,0,0]}),tag:[only("Myk ring","Blir sittende i drakta"),only("Stiv ring","Ny ring, med mansjetten i")],
     gjor:"Bytt den stive ringen foran i ermet med ringen som hører til hanskesystemet, med mansjetten i. Den myke ringen som er limt i drakta, blir sittende.",hvorfor:"Da får du en løs hanske som låses til drakta, og mansjetten tetter fortsatt.",feil:"Fjerne den limte ringen, eller dykke uten mansjett der systemet krever det.",note:"Noen systemer klemmer i stedet en ring rett inn i ermet."},
   {id:"c2",name:"Sett hansken på hanskeringen",short:"Hanske på ring",have:[...GLOVE],
-    in:[{part:"Spennring",from:[.2,.09,0],at:[.4,.9]},{part:"Hanske",from:[.16,0,0],at:[0,.6]},{part:"O-ring",from:[-.05,0,0],at:[.2,.5]}],hold:4,cam:cam(GLOVE,{az:-10,shift:[.04,.01,0]}),
+    in:[{part:"Spennring",from:[.2,.09,0],at:[.4,.9]},{part:"Hanske",from:[.16,0,0],at:[0,.6]},{part:"O-ring",from:[-.05,0,0],at:[.2,.5]}],hold:4,cam:cam(GLOVE,{az:-10,pad:1.2}),
     tag:[only("Hanskering","Hanskering"),only("Spennring","Låsering"),only("Hanske","Hanske")],
     gjor:"Legg låseringen inni hansken, brett kanten over og press den ned i hanskeringen uten folder. Dra hardt i hanske og ring for å prøve.",hvorfor:"En fold lekker, og en løs hanske kan gå av under vann.",feil:"Hoppe over strekkprøven, eller bruke feil ringtykkelse til hanskestoffet.",note:"Noen systemer bruker o-ringer og en dekkring i stedet."},
   {id:"c3",name:"Sjekk o-ringer og spor",short:"O-ring",have:["Hanskering","O-ring","Sandkorn","Vanndråpe"],in:[{part:"Sandkorn",from:[0,.04,0],at:[.2,.45]},{part:"Vanndråpe",from:[-.03,.02,.02],at:[.55,1]}],hold:3.4,

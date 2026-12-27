@@ -10,10 +10,12 @@ const back=OFF.map(v=>-v);
 const soft={az:12,el:8,pad:1.08};
 
 export const STEPS=[
-  {id:"r1",name:"Ikke trykk på luftdusjen uten trykk",art:`<div class="dy-vedlikehold-pair">${secondStageArt("dry")}${secondStageArt("wet")}</div>`,
+  {id:"r1",name:"Ikke trykk på luftdusjen uten trykk",art:secondStageArt("dry"),
     gjor:"Er regulatoren av flaska, rører du ikke dusjknappen mens den er våt eller ligger i vann.",
     hvorfor:"Knappen åpner ventilen. Uten trykk innenfra kan vann gå opp slangen mot førstetrinnet.",
     feil:"Trykke på dusjen for å skylle innvendig."},
+  {id:"r1b",name:"Med trykk går det bra",short:"Med trykk",art:secondStageArt("wet"),
+    gjor:"Står regulatoren på en flaske med kranen åpen, kommer luften ut og holder vannet ute."},
   {id:"r2",name:"Legg den i bløt",short:"Bløtlegging",model:"dykking-vedlikehold-balje",have:[...BATH,"Vann","Bad salt","Klokke","Viser"],
     spin:[{part:"Viser",axis:[0,0,1],turns:1,at:[0,1]}],out:[{part:"Bad salt",to:[0,-.03,0],at:[.25,1]}],hold:4,
     cam:{az:0,el:52,pad:1.02,fit:["Balje","Klokke"]},tag:[{part:"Vann",text:"Lunkent ferskvann, høyst 50 °C"},{part:"Klokke",text:"Minst en time"}],

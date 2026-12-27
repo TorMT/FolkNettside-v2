@@ -1,4 +1,5 @@
 [
+  {"date": "2026-12-27", "title": "Dykking", "text": "Vedlikehold: hurtigrutine etter dykket og stell av hver del, med bilder du kan snu", "route": "/dykking/vedlikehold"},
   {"date": "2026-12-27", "title": "Hele siden", "text": "Kan legges til som app og brukes uten nett. Velg hva du vil ta med under Innstillinger", "route": "/settings/offline"},
   {"date": "2026-12-27", "title": "Verksted", "text": "Handleliste, deler og verktøy for det du vil bygge", "route": "/projects/verksted"},
   {"date": "2026-12-27", "title": "Verktøy", "text": "Nytt verktøy for bølger og svingninger", "route": "/tools/waves"},

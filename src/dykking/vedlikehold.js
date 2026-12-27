@@ -39,7 +39,7 @@ const check=(id,text,cls="")=>`<label class="${cls}"><input type="checkbox" data
 function stepHTML(step,i,number){
   return `<article class="dy-oppsett-step" data-step="${i}" aria-labelledby="dy-vedlikehold-h${i}">
     <h3 id="dy-vedlikehold-h${i}">${number?`<b>${number}</b> `:""}${esc(step.name)}</h3>
-    ${line("do","",step.gjor)}${line("why","",step.hvorfor)}
+    ${line("do","",step.gjor)}${step.list?`<ol class="dy-oppsett-parts">${step.list.map(text=>`<li>${esc(text)}</li>`).join("")}</ol>`:""}${line("why","",step.hvorfor)}
     ${line("check","Sjekk",step.sjekk)}${line("wrong","Vanlig feil",step.feil)}${step.note?`<p class="dy-oppsett-why">${esc(step.note)}</p>`:""}
     ${step.done?check(step.id,step.done,"dy-vedlikehold-done"):""}
   </article>`;

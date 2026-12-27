@@ -1,11 +1,12 @@
 // A damaged zipper: how to see it, what you can do, and what the workshop does.
+import {stepsArt} from "./vedlikehold-art.js";
+
 const ZIP=["Stoff","Bånd","Endestopp","Glider"],SUIT=["Drakt","Sko","Halsmansjett","Mansjett H","Mansjett V","Lås bånd","Lås tenner","Glider","Ventil bryst","Ventil arm"];
 const flat={az:-12,el:50,pad:1.02,fit:["Stoff"]};
 const only=(part,text)=>({part,text});
 
 /** The six stages of the workshop job, drawn small. */
 function stagesArt(){
-  const names=["Varmer og tar ut","Sliper og renser","Merker midten","Limer i tynne lag","Legger ny lås fra midten","Ruller og teiper inni"];
   const zip=(colour,dash="")=>`<rect x="-42" y="-6" width="84" height="12" rx="3" fill="${colour}" ${dash}/>`;
   const icons=[
     `${zip("#c2a262")}<path d="M-20,-34 q8,10 0,20 M0,-34 q8,10 0,20 M20,-34 q8,10 0,20" stroke="#ffb35c" stroke-width="4" fill="none"/>`,
@@ -15,10 +16,7 @@ function stagesArt(){
     `<g transform="translate(0 -14)">${zip("#c2a262")}</g><path d="M0,4 V24 M-8,16 L0,26 L8,16" stroke="#ffb35c" stroke-width="5" fill="none"/>`,
     `${zip("#c2a262")}<circle cx="-8" cy="-18" r="12" fill="none" stroke="#b9c8d0" stroke-width="6"/><path d="M-42,18 H42" stroke="#9ba3a8" stroke-width="9"/>`
   ];
-  return `<svg viewBox="0 0 400 290" role="img" aria-label="Seks steg når verkstedet bytter glidelås" font-family="system-ui,sans-serif">${icons.map((icon,i)=>{
-    const x=70+(i%3)*130,y=70+Math.floor(i/3)*140;
-    return `<g transform="translate(${x} ${y})">${icon}</g><text x="${x}" y="${y+50}" fill="#ffb35c" text-anchor="middle" font-size="16">${i+1}</text><text x="${x}" y="${y+70}" fill="#e8f4fa" text-anchor="middle" font-size="12">${names[i]}</text>`;
-  }).join("")}</svg>`;
+  return stepsArt(icons,"Seks steg når verkstedet bytter glidelås");
 }
 
 export const WARNING="Dette er normalt en verkstedjobb. Glidelåsen er en av de dyreste delene av drakta, skjøten må være helt tett, og feil kan gi stor lekkasje, kulde og tap av oppdrift under vann. En skjevt limt lås kan også gjøre drakta vanskeligere å reparere etterpå.";
@@ -35,7 +33,8 @@ export const STEPS=[
     tag:[only("Kryss","Ikke teip, lim eller tettemasse")],
     gjor:"Er tenner eller bånd skadet, dykker du ikke i drakta før den er reparert.",hvorfor:"Det finnes ingen trygg nødreparasjon av en tett glidelås.",feil:"Teip, lim eller tettemasse over en skadet lås."},
   {id:"bz4",name:"Slik gjør verkstedet det",short:"Verkstedet",art:stagesArt(),
-    gjor:"Verkstedet løsner det gamle limet med varme, spretter eventuelle sømmer, tar ut låsen, sliper og renser. Så merker de midten, legger tynne limlag, setter inn ny lås uten spenninger, ruller den fast og teiper skjøten på innsiden.",
+    list:["Varmer og tar ut","Sliper og renser","Merker midten","Limer i tynne lag","Legger ny lås fra midten","Ruller og teiper inni"],
+    gjor:"Det gamle limet løsnes med varme, eventuelle sømmer sprettes, og den nye låsen limes inn uten spenninger.",
     hvorfor:"Skjøten må sitte på millimeteren og ha jevnt trykk hele veien, mest i endene.",feil:"Legge flatene sammen før de er siktet inn. Kontaktlim kan knapt flyttes etterpå."},
   {id:"bz5",name:"Test før du stoler på den",short:"Test",model:"dykking-vedlikehold-drakt",have:[...SUIT],glow:["Lås tenner","Lås bånd"],cam:{az:0,el:6,pad:1.05,fit:SUIT},tag:[only("Lås tenner","Ny lås")],
     gjor:"Be om trykktest før du henter drakta, og prøv selv på grunt vann før et vanlig dykk.",hvorfor:"Feil viser seg ofte i endene.",feil:"Første prøve på et dypt eller kaldt dykk."}
