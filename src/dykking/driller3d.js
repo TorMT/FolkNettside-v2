@@ -13,8 +13,9 @@ import {frosk3d,flutter3d} from "./driller3d-spark.js";
 import {trim3d,stjerne3d} from "./driller3d-stilling.js";
 import {pust3d,linje3d} from "./driller3d-dybde.js";
 import {fristrom3d,vestfyll3d} from "./driller3d-noed.js";
+import {REDNING_3D} from "./driller3d-redning.js";
 
-export const DRILLS_3D={gassdeling:gass3d,maske:maske3d,ventil:ventil3d,smb:smb3d,frosk:frosk3d,flutter:flutter3d,trim:trim3d,stjerne:stjerne3d,pust:pust3d,linje:linje3d,fristrom:fristrom3d,vestfyll:vestfyll3d};
+export const DRILLS_3D={gassdeling:gass3d,maske:maske3d,ventil:ventil3d,smb:smb3d,frosk:frosk3d,flutter:flutter3d,trim:trim3d,stjerne:stjerne3d,pust:pust3d,linje:linje3d,fristrom:fristrom3d,vestfyll:vestfyll3d,...REDNING_3D};
 /** Hose lengths in metres: the giver's long one, an ordinary primary and the reserve. They never change. */
 export const HOSE={long:1.6,main:1.05,short:.7};
 const SEGMENTS=44,HOSE_RADIUS=.011,LEAD=.2;
@@ -498,7 +499,8 @@ export async function createView(canvas,id,{lost=()=>{},data}={}){
   };
   function set(state,clock){
     pose=cast.apply(state,clock);
-    pose.hoses.forEach((h,i)=>tubes[i].update(h.points));
+    // A drill may leave out the hoses altogether, for a scene on land.
+    tubes.forEach((t,i)=>{const h=pose.hoses[i];t.mesh.visible=Boolean(h);if(h)t.update(h.points)});
   }
 
   const view={
