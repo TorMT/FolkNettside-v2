@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><title>Tett modellen browser smoke</title>
+<link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="../../assets/engineering.css"></head>
+<body data-status="running"><pre id="result">Running</pre>
+<script type="module">
+import {openSealingDialog} from "../../src/engineering/sealing-dialog.js";
+import {mountModelScene} from "../../src/model/model-scene.js";
+import {validateHydroModel} from "../../src/model/hull-surface-validator.js";
+import {parseSTL} from "../../src/model/parsers/stl.js";
+import {boxMesh} from "../../src/hydro/fixtures.js";
+
+const assert=(condition,message)=>{if(!condition)throw new Error(message)};
+const until=async(test,what)=>{for(let i=0;i<300;i++){const value=test();if(value)return value;await new Promise(r=>setTimeout(r,100))}throw new Error("Timed out: "+what)};
+try{
+  // A box without its deck.
+  const box=boxMesh({L:10,B:4,H:2});
+  const index=Array.from(box.indices),top=Math.max(...Array.from(box.positions).filter((_,i)=>i%3===2));
+  const open=[];
+  for(let t=0;t<index.length;t+=3)if(![0,1,2].every(k=>box.positions[3*index[t+k]+2]===top))open.push(index[t],index[t+1],index[t+2]);
+  assert(open.length<index.length,"no deck removed");
+  const source={name:"Lekter",format:"STL",sourceType:"local-import",unit:"meter",unitScaleToMeters:1,
+    components:[{id:"hull",name:"Skrog",geometry:{positions:Array.from(box.positions),indices:open},metadata:{hydro:true}}]};
+  let accepted=null,saved=null;
+  const show=()=>openSealingDialog({modelDocument:source,selectedIds:["hull"],fileName:"lekter.stl",mountScene:mountModelScene,
+    onAccept:doc=>accepted=doc,downloadBlob:(blob,name)=>saved={blob,name}});
+
+  document.body.dataset.phase="seal";
+  show();
+  const accept=await until(()=>document.querySelector("[data-sealing=accept]"),"result");
+  const dialog=document.querySelector("dialog.sealing");
+  assert(dialog.open,"dialog not open");
+  const text=dialog.textContent;
+  assert(text.includes("kan ikke måles (åpen flate)"),"before volume of an open surface");
+  assert(text.includes("80")&&text.includes("1 åpning ble lukket"),"after volume and steps: "+text);
+  assert(accepted===null,"nothing may be used before the visitor accepts");
+  assert(source.components[0].geometry.indices.length===open.length,"source changed");
+  await until(()=>dialog.querySelector(".sealing-view canvas"),"3D view");
+  assert(dialog.scrollWidth<=dialog.clientWidth+1,"dialog is wider than the screen");
+
+  document.body.dataset.phase="download";
+  dialog.querySelector("[data-sealing=download]").click();
+  assert(saved?.name==="lekter-tettet.stl","download name");
+  const stl=parseSTL(await saved.blob.arrayBuffer(),saved.name);
+  assert(stl.components[0].geometry.indices.length>=36,"downloaded STL is empty");
+
+  accept.click();
+  assert(!document.querySelector("dialog.sealing"),"dialog stays open");
+  assert(accepted&&validateHydroModel(accepted).passed,"accepted hull fails the hydrostatic check");
+
+  document.body.dataset.phase="discard";
+  accepted=null;
+  show();
+  document.querySelector("[data-sealing=cancel]").click();
+  assert(document.querySelector(".sealing-status").textContent.includes("Avbrutt"),"cancel");
+  document.querySelector("[data-sealing=run]").click();
+  await until(()=>document.querySelector("[data-sealing=accept]"),"second run");
+  [...document.querySelectorAll("button[data-sealing=close]")].at(-1).click();
+  assert(!document.querySelector("dialog.sealing")&&accepted===null,"discard");
+
+  document.body.dataset.status="pass";
+  document.querySelector("#result").textContent="Tett modellen: PASS";
+}catch(error){
+  document.body.dataset.status="fail";
+  document.querySelector("#result").textContent=String(error?.stack||error);
+}
+</script></body></html>

@@ -10,12 +10,12 @@
   "principalDimensions": {
     "sourceStatus": "sourced",
     "loa_m": 36.25,
-    "lpp_m": 33.90,
-    "lwl_m": 24.90,
-    "breadthMoulded_m": 9.60,
-    "breadthExtreme_m": 9.90,
-    "depthMouldedMainDeck_m": 4.20,
-    "draughtMoulded_m": 2.70,
+    "lpp_m": 33.9,
+    "lwl_m": 24.9,
+    "breadthMoulded_m": 9.6,
+    "breadthExtreme_m": 9.9,
+    "depthMouldedMainDeck_m": 4.2,
+    "draughtMoulded_m": 2.7,
     "deadweight_t": 72
   },
   "powerAndPropulsion": {
@@ -45,19 +45,49 @@
     "notes": "Current two stern azimuth units are identified as RDAZ1900 in the 2025 NTNU service procurement. Exact component transforms/positions must come from sourced geometry or drawings before numerical force/moment demos use them."
   },
   "semanticTarget": [
-    {"id":"gunnerus","role":"assembly","name":"Gunnerus"},
-    {"id":"hull","role":"hull","subsystem":"hydro","name":"Hull"},
-    {"id":"azimuth-ps","role":"thruster","subtype":"azimuth","subsystem":"propulsion","name":"Azimuth PS"},
-    {"id":"azimuth-sb","role":"thruster","subtype":"azimuth","subsystem":"propulsion","name":"Azimuth SB"},
-    {"id":"tunnel-bow","role":"thruster","subtype":"tunnel","subsystem":"propulsion","name":"Bow tunnel thruster"},
-    {"id":"superstructure","role":"superstructure","name":"Superstructure"}
+    {
+      "id": "gunnerus",
+      "role": "assembly",
+      "name": "Gunnerus"
+    },
+    {
+      "id": "hull",
+      "role": "hull",
+      "subsystem": "hydro",
+      "name": "Hull"
+    },
+    {
+      "id": "azimuth-ps",
+      "role": "thruster",
+      "subtype": "azimuth",
+      "subsystem": "propulsion",
+      "name": "Azimuth PS"
+    },
+    {
+      "id": "azimuth-sb",
+      "role": "thruster",
+      "subtype": "azimuth",
+      "subsystem": "propulsion",
+      "name": "Azimuth SB"
+    },
+    {
+      "id": "tunnel-bow",
+      "role": "thruster",
+      "subtype": "tunnel",
+      "subsystem": "propulsion",
+      "name": "Bow tunnel thruster"
+    },
+    {
+      "id": "superstructure",
+      "role": "superstructure",
+      "name": "Superstructure"
+    }
   ],
   "unknownsRequiredBeforeNumericalDemo": [
-    "exact thruster component transforms / x-y-z positions",
-    "exact azimuth local zero-direction convention in imported model",
-    "hydrostatic displacement/loading condition for a chosen demonstration case",
-    "KG/LCG/TCG for a chosen loading condition",
-    "validated watertight hull geometry and geometry licence/provenance"
+    "section modulus of the midship section",
+    "measured or surveyed CG for a loaded condition",
+    "azimuth local zero-direction convention in the imported model",
+    "propeller open-water data for the thrusters"
   ],
   "sources": [
     {
@@ -96,6 +126,21 @@
       "url": "https://sokfirma.no/anbud/2025-112358/intensjonskunngjoring-10-ars-service-pa-thrusterne-til-ff-gunnerus",
       "supports": [
         "two installed rim-drive azimuth thrusters are Kongsberg RDAZ1900"
+      ]
+    },
+    {
+      "id": "shiplab-gunnerus-dataset",
+      "type": "primary",
+      "title": "Gunnerus open data (lines plan, weight calculation, operational data)",
+      "publisher": "NTNU, with polarkonsult and C-JOB",
+      "url": "https://github.com/shiplab/gunnerus",
+      "revision": "5881453a9089791ddf6b7e3ea4a1ffdff6c98cb9",
+      "licence": "CC BY-NC 4.0; engineering documents CC BY-SA 4.0",
+      "supports": [
+        "calculation hull",
+        "light ship mass and centre of gravity",
+        "deadweight 169 t at 2.786 m draught (the GA drawing says 164 t)",
+        "machinery log 30 October to 3 November 2023"
       ]
     }
   ]

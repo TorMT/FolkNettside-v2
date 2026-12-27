@@ -10,7 +10,7 @@ const RULES=[
   [/No usable surface triangles/,"ingen flater som kan brukes"],
   [/Geometry has no measurable extent/,"modellen har ingen størrelse"],
   [/Non-finite vertex coordinates/,"modellen har ugyldige punkter"],
-  [/^Finite-difference dV\/dT differs from average waterplane area over ([^;]+);.*$/s,"Volumet og vannlinjearealet passer ikke helt sammen fra $1. Det er vanlig der skroget har knekk."],
+  [/^Finite-difference dV\/dT differs from average waterplane area over ([^;]+);.*$/s,(all,range)=>"Volumet og vannlinjearealet passer ikke helt sammen mellom dypgang "+(range.match(/-?\d+(?:\.\d+)?(?:e-?\d+)?/g)||[]).map(v=>Number(v).toFixed(3).replace(".",",")).join(" og ")+" m. Det er vanlig der skroget har knekk."],
   [/^Geometry preflight is not vessel certification.*/,"Kontrollen gjelder bare formen på modellen."],
   [/^Displacement decreased between (.+) and (.+)$/,"Volumet minker fra $1 til $2. Sjekk skroget."],
   [/^(?:Area load|Dekkslast) line (\d+).*/s,"Dekkslast på linje $1: skriv t/m², x0, x1, y0, y1 og z."],

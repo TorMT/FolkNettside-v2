@@ -81,7 +81,8 @@ export function validateHydroGeometry(geometry,{transform=null,scale=1,tolerance
   // Bounding-volume hierarchy screens triangles without O(n^2) all-pairs.
   // If the budget is exceeded, block instead of asserting a false pass.
   const surfaceIntersectionScan=errors.length?null:
-    inspectMeshIntersections(vertices,idx,ids,{tolerance});
+    inspectMeshIntersections(vertices,idx,ids,
+      {tolerance,maxCandidatePairs:Math.max(1500000,40*triangleCount)});
   if(surfaceIntersectionScan?.hits.length)
     errors.push(surfaceIntersectionScan.hits.length+
       (surfaceIntersectionScan.hitLimitReached?"+":"")+

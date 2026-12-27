@@ -75,6 +75,17 @@ export async function mountModelScene(container,documentModel,options={}){
       flatShading:(component.geometry.indices?.length||component.geometry.positions.length)/3<200});
     const mesh=new THREE.Mesh(geometry,material);
     mesh.userData.component=component;
+    // Faces that «Tett modellen» added, drawn on top in their own colour.
+    const added=component.metadata?.newFaces;
+    if(added&&component.metadata.sealed?.method==="exact"&&added.some(Boolean)){
+      const index=component.geometry.indices.filter((_,i)=>added[Math.floor(i/3)]);
+      const overlay=new THREE.BufferGeometry();
+      overlay.setAttribute("position",geometry.getAttribute("position"));
+      overlay.setIndex(index);
+      const paint=new THREE.MeshBasicMaterial({color:0xff9a4d,side:THREE.DoubleSide,transparent:true,opacity:.75,
+        polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+      mesh.add(new THREE.Mesh(overlay,paint));
+    }
     if(component.transform){
       const matrix=new THREE.Matrix4().fromArray(component.transform);
       matrix.elements[12]*=scale;
@@ -83,6 +94,8 @@ export async function mountModelScene(container,documentModel,options={}){
       mesh.applyMatrix4(matrix);
     }
     root.add(mesh);
+    // A closed calculation hull can lie inside the picture: used for waterlines, never drawn or picked.
+    if(component.metadata?.hiddenInView)mesh.visible=false;
     mesh.userData.restPosition=mesh.position.clone();
     meshes.push(mesh);
   }
@@ -179,8 +192,8 @@ export async function mountModelScene(container,documentModel,options={}){
     if(ids!==null&&(!Array.isArray(ids)||ids.some(id=>!valid.has(id))))
       throw Error("Unknown CAD components for isolation");
     isolatedIds=ids===null?null:new Set(ids);
-    for(const mesh of meshes)mesh.visible=isolatedIds===null||
-      isolatedIds.has(mesh.userData.component.id);
+    for(const mesh of meshes)mesh.visible=!mesh.userData.component.metadata?.hiddenInView&&
+      (isolatedIds===null||isolatedIds.has(mesh.userData.component.id));
     hydroVisualState();draw();
     return {isolated:isolatedIds!==null,visible:meshes.filter(mesh=>mesh.visible).length};
   }
@@ -771,7 +784,7 @@ export async function mountModelScene(container,documentModel,options={}){
     pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
     pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
     raycaster.setFromCamera(pointer,camera);
-    return raycaster.intersectObjects(meshes,false)[0]||null;
+    return raycaster.intersectObjects(meshes.filter(mesh=>mesh.visible),false)[0]||null;
   }
 
   function nearestPointOnSegment(point,a,b){
@@ -892,7 +905,10 @@ export async function mountModelScene(container,documentModel,options={}){
     scene.remove(waveMesh);waveGeometry.dispose();waveMaterial.dispose();
     waterlineGeometry.dispose();
     waterlineMaterial.dispose();
-    for(const mesh of meshes){mesh.geometry.dispose();mesh.material.dispose()}
+    for(const mesh of meshes){
+      for(const child of mesh.children)if(child.isMesh){child.geometry.dispose();child.material.dispose()}
+      mesh.geometry.dispose();mesh.material.dispose();
+    }
     renderer.dispose();
   };
 
