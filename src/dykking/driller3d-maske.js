@@ -13,7 +13,7 @@ export const maske3d={
     {see:["mask"],keys:[{blow:1,cam:cam("face",-20,30,.5)},{water:.22},{water:0}],move:1.7,hold:2},
     {see:["mask"],keys:[{blow:0,aLook:look("ahead"),cam:cam("face",-28,12,.66)},{aL:hand("rest"),cam:cam("face",-34,10,1.5)}],move:1.3},
   ],
-  hud:s=>s.water>.01?`Vann i maska: ${s.blow>.5?"på vei ut":s.water>.4?"halvfull":"renner inn"}`:"Maska er tom",
+  hud:s=>s.water>.01?`Vann i masken: ${s.blow>.5?"på vei ut":s.water>.4?"halvfull":"renner inn"}`:"Masken er tom",
 };
 
 // ---- The water inside the mask ----

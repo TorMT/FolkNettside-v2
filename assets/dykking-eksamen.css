@@ -1,7 +1,27 @@
 /* Practice for the test: one question at a time, large answers. */
-.dy-eksamen-app{max-width:760px}
+.dy-eksamen-app{min-height:100vh;align-content:start;display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);column-gap:40px;align-items:start}
+.dy-eksamen-app>*{grid-column:1}
+/* The model: beside the question on a wide screen, a low strip above it on a phone. */
+.dy-eksamen-figur{grid-column:2;grid-row:1/span 3;position:sticky;top:64px;margin:30px 0 0}
+.dy-eksamen-figur>div{position:relative;height:min(52vh,440px);cursor:grab;touch-action:pan-y}
+.dy-eksamen-figur img,.dy-eksamen-figur canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.dy-eksamen-figur canvas{opacity:0;transition:opacity .4s;touch-action:pan-y}
+.dy-eksamen-figur img{transition:opacity .4s}
+.dy-eksamen-figur.is-live canvas{opacity:1}.dy-eksamen-figur.is-live img{opacity:0}
+.dy-eksamen-figur figcaption{text-align:center;color:#d5e8f0;font-size:15px}
+.dy-eksamen-figur[data-lit] figcaption{color:#ffb35c;font-weight:700}
+@media(max-width:900px){
+  .dy-eksamen-app{grid-template-columns:minmax(0,1fr)}
+  .dy-eksamen-figur{grid-column:1;grid-row:auto;position:static;margin:8px 0 0;scroll-margin-top:60px}
+  .dy-eksamen-figur>div{height:160px}
+  .dy-eksamen-figur.is-start{display:none}
+  .dy-eksamen-figur+.dy-eksamen-card{padding-top:8px}
+}
+/* Drawn at twice the size on phones, so a small model stays sharp. */
+@media(max-width:560px){.dy-eksamen-figur canvas{width:200%;height:200%;transform:scale(.5);transform-origin:0 0}.dy-eksamen-figur>div{overflow:hidden}}
+@media(prefers-reduced-motion:reduce){.dy-eksamen-figur canvas,.dy-eksamen-figur img{transition:none}}
 .dy-eksamen-app>section{scroll-margin-top:64px;padding:40px 0;border-bottom:1px solid rgb(255 255 255/.22)}
-.dy-eksamen-app>section:first-child{padding-top:30px}
+.dy-eksamen-app>section:first-of-type{padding-top:30px}
 .dy-eksamen-app fieldset{min-width:0;margin:22px 0;padding:0;border:0}.dy-eksamen-app legend{margin-bottom:8px;padding:0;font-weight:650}
 .dy-eksamen-row{display:flex;flex-wrap:wrap;gap:10px}.dy-eksamen-row+p,.dy-eksamen-app fieldset p{margin:10px 0 0;color:#d5e8f0;font-size:15px}
 .dy-eksamen-go{min-height:52px;padding:10px 30px}
