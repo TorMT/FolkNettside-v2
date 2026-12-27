@@ -555,3 +555,7 @@ Branch `feat/dykking-design`: every diving page but the map uses one first scree
 ## Regulator service guide — 2026-12-28
 
 Branch `feat/dykking-service-guide`: `#/dykking/service` for people with training: taking an Apeks DST and XTX50 apart, cleaning, oxygen cleaning, putting together, tests, fault table and a service form kept in the browser. Numbers and order are checked against the Apeks manuals AP5824 and AP6209. The models are simplified and not compared with a real regulator. Next: more models with a manufacturer's manual, and printable tools.
+
+## Printable service tools — 2026-12-28
+
+Branch `feat/dykking-verktoy`: a tab on `#/dykking/service` with twelve tools made in the page from the reader's own measurements, each with a small test piece, as STL and 3MF with a read-me. The default sizes are examples, not Apeks sizes. The files are closed and lie flat, checked with trimesh; nothing has been printed or tried on a regulator. Next: more regulator models, where to get parts, and dry suit repair (branches `feat/dykking-modeller-service`, `feat/dykking-draktreparasjon`).
