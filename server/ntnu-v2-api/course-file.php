@@ -8,7 +8,7 @@ declare(strict_types=1);
  *   - the path is in the public index the site uses (the semester index on NTNU, or the hourly
  *     data/ntnu-autocatalog.json on GitHub Pages),
  *   - no folder from /semestre down to the file restricts access (.htaccess / .htpasswd),
- *   - plain text or data extension, at most 16 MB, no dot files, no symlinks.
+ *   - plain text or data extension, at most 64 MB, no dot files, no symlinks.
  * Every refusal is the same 404.
  *
  * Optional environment, for local testing only: V2_COURSE_CATALOG (URL or file of the site's catalog).
@@ -18,7 +18,7 @@ v2_cors('GET');
 header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');
 
-const COURSE_FILE_MAX_BYTES = 16000000;
+const COURSE_FILE_MAX_BYTES = 64000000;
 const COURSE_FILE_TEXT = ['py', 'ipynb', 'txt', 'csv', 'json', 'tex', 'm', 'md'];
 const COURSE_FILE_DATA = ['npz', 'npy', 'dat'];
 const COURSE_CATALOG = 'https://tormt.github.io/FolkNettside-v2/data/ntnu-autocatalog.json';
