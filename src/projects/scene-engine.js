@@ -624,6 +624,16 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     setCallouts(items){callouts=items},
     /** Gets the way the model comes apart, so that it is at hand when wanted. */
     prepare(){fetchPlan()},
+    /**
+     * Whether the model also looks good all the way open: its parts then stand in one line, not folded into rows, and it
+     * has no surroundings that stay behind. null until the plan is known.
+     */
+    opensWell(){
+      if(!planned){fetchPlan();return null}
+      if(context.size||parts.length<2)return false;
+      const shown=stored?staging():null;
+      return !shown||shown.rows===1&&!shown.wrapped;
+    },
     explode(value){wanted=clamp(value,0,1);if(wanted>0)fetchPlan()},
     /** Lights up one part by name and shows the others as an x-ray. "" shows everything again. */
     focus(name){focused=name?findPart(parts,name):-1;paint();return focused>=0},

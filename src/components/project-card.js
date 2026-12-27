@@ -1,4 +1,5 @@
 import {projectScene} from "../projects/scene-config.js";
+import {renderProjectSceneSection} from "../projects/project-scene.js";
 
 function esc(value){
   return String(value??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -41,6 +42,15 @@ export function projectModelURL(value){
 export function projectWorkshopRoute(project){
   const has=Boolean(project?.scene?.build)||[...(project?.models||[]),...(project?.links||[])].some(item=>LOCAL_BUILD_PAGE.test(item?.url||""));
   return has&&!scrappedReasons(project).length?"#/projects/verksted/"+encodeURIComponent(project.slug):"";
+}
+/** The large picture of a project without a 3D model: its cover, or the first of its pictures. */
+export function projectPicture(project){
+  if(projectScene(project))return null;
+  const first=(project.gallery||[]).find(item=>projectImageURL(item?.src));
+  const src=projectImageURL(project.coverImage)||projectImageURL(first?.src);
+  if(!src)return null;
+  const own=(project.gallery||[]).find(item=>item?.src===src);
+  return {src,alt:own?.alt||project.coverAlt||project.title,caption:own?.caption||""};
 }
 function projectRoute(slug){
   return "#/projects/"+encodeURIComponent(String(slug||""));
@@ -141,26 +151,29 @@ export function currentProjectLabel(project){
   return /^klar til\s+\S/i.test(lead)?lead:"Pågående";
 }
 
-/** Short form for the small card image; the full status stands beside it. */
-function currentProjectBadge(project){
-  const label=currentProjectLabel(project);
-  return /^klar til .*prototype/i.test(label)?"Klar til prototype":/^klar til .*demo/i.test(label)?"Klar til demo":label;
-}
-
 /** The first sentence of the summary: the list shows one short line. */
 function shortLine(summary){
   return String(summary??"").split(/(?<=[.!?])\s+(?=[A-ZÆØÅ])/)[0];
 }
 
-/** The status in plain words. A current or scrapped project opens with that word, marked by itself. */
-function cardStatus(project){
-  const status=String(project.status||"").trim();
-  const scrapped=scrappedReasons(project).length>0;
-  if(!scrapped&&project.current!==true)return esc(status);
-  const word=scrapped?"Vraket":currentProjectBadge(project);
-  const [first,...rest]=status.split("·").map(part=>part.trim());
-  const tail=/^(?:pågående|vraket|klar til\s)/i.test(first||"")?rest.join(" · "):status;
-  return `<span class="${scrapped?"project-scrapped-badge":"project-current-badge"}">${esc(word)}</span>${tail?" · "+esc(tail):""}`;
+/**
+ * The one status of a project, used by the list and by its page: a short label and the rest of the status as text.
+ * The label is the first part of the status; "Klar til …" is shortened, and a scrapped project is "Vraket".
+ */
+export function projectStatus(project){
+  const parts=String(project?.status||"").split("·").map(part=>part.trim()).filter(Boolean);
+  if(scrappedReasons(project).length)return {label:"Vraket",text:(/^vraket$/i.test(parts[0]||"")?parts.slice(1):parts).join(" · ")};
+  const [lead="",...rest]=parts;
+  const label=/^klar til .*prototype/i.test(lead)?"Klar til prototype":/^klar til .*demo/i.test(lead)?"Klar til demo":
+    lead?lead[0].toLocaleUpperCase("nb-NO")+lead.slice(1):project?.current===true?"Pågående":"";
+  return {label,text:rest.join(" · ")};
+}
+
+/** The status in plain words: the label, marked by itself, and the rest. */
+export function statusHTML(project){
+  const {label,text}=projectStatus(project);
+  const kind=scrappedReasons(project).length?"project-scrapped-badge":project.current===true?"project-current-badge":"project-status-label";
+  return [label&&`<span class="${kind}">${esc(label)}</span>`,text&&esc(text)].filter(Boolean).join(" · ");
 }
 
 export function renderProjectCard(project){
@@ -182,17 +195,21 @@ export function renderProjectCard(project){
       <h3>${esc(project.title)}</h3>
       <p>${esc(shortLine(project.summary))}</p>
     </div>
-    <div class="project-meta">${esc(project.year)} · ${cardStatus(project)}</div>
+    <div class="project-meta">${[esc(project.year),statusHTML(project)].filter(Boolean).join(" · ")}</div>
   </a>`;
 }
 
-/** The page of one project. `scene` is the 3D section from src/projects/project-scene.js: it takes the
- * place of the heading, the links, the log and what remains, which it shows itself. */
-export function renderProjectDetail(project,{scene=""}={}){
+/**
+ * The page of one project: the same parts in the same order for every project. `scene` is the top of the page
+ * (src/projects/project-scene.js), with the heading, the status, the facts, the log, the next step and the files.
+ */
+export function renderProjectDetail(project,{scene=renderProjectSceneSection(project)}={}){
   const list=(items)=>`<ul>${(items||[]).map(item=>`<li>${esc(item)}</li>`).join("")}</ul>`;
+  // The picture at the top of a page without a 3D model is not shown twice.
+  const top=projectPicture(project)?.src;
   const gallery=(project.gallery||[]).map(item=>{
     const src=projectImageURL(item?.src);
-    return src?`<figure class="project-gallery-item">
+    return src&&src!==top?`<figure class="project-gallery-item">
        <a href="${esc(src)}" target="_blank" rel="noopener noreferrer" aria-label="Åpne bildet ${esc(item.alt||project.title)}">
          <img data-project-image="gallery" src="${esc(src)}" alt="${esc(item.alt||project.title)}"
            loading="lazy" decoding="async" referrerpolicy="no-referrer">
@@ -201,17 +218,6 @@ export function renderProjectDetail(project,{scene=""}={}){
          aria-label="${esc(item.alt||project.title)}">Prosjektbildet kunne ikke lastes. Prosjektinformasjonen nedenfor er fortsatt tilgjengelig.</div>
        <figcaption>${esc(item.caption||"Project image")}</figcaption>
      </figure>`:"";
-  }).filter(Boolean).join("");
-  const files=(project.files||[]).map(item=>{
-    const href=projectLocalFileURL(item?.url);
-    return href?`<a class="btn" href="${esc(href)}" target="_blank"
-        rel="noopener noreferrer">${esc(item.label||"Prosjektfil")} ↗</a>`:"";
-  }).filter(Boolean).join("");
-  const links=(project.links||[]).map(item=>{
-    const route=projectModelRoute(item?.url);
-    if(route)return `<a class="btn${item.primary?" primary":""}" href="${esc(route)}">${esc(item.label||"Åpne 3D")}</a>`;
-    const href=projectLocalFileURL(item?.url)||projectHostedURL(item?.url);
-    return href?`<a class="btn${item.primary?" primary":""}" href="${esc(href)}"${href.endsWith(".zip")?" download":' target="_blank" rel="noopener"'}>${esc(item.label||"Åpne")}${href.endsWith(".zip")?"":" ↗"}</a>`:"";
   }).filter(Boolean).join("");
   const embeds=(project.embeds||[]).map(item=>{
     const src=projectEmbedURL(item?.src);
@@ -223,44 +229,10 @@ export function renderProjectDetail(project,{scene=""}={}){
       <p class="project-model-note"><a href="${esc(src)}" target="_blank" rel="noopener">Åpne i full skjerm ↗</a></p>
     </section>`:"";
   }).filter(Boolean).join("");
-  const logRows=(project.log||[]).filter(item=>item&&item.title).map(item=>`<tr><td>${esc(item.date)}</td><td>${esc(item.title)}</td><td>${esc(item.result||"")}</td></tr>`).join("");
-  const logHref=projectLogURL(project.logUrl);
-  const log=logRows?`<section class="project-model project-log" aria-label="Prosjektlogg">
-      <h2>Prosjektlogg</h2>
-      <div class="project-log-wrap"><table class="project-log-table"><thead><tr><th>Dato</th><th>Hva</th><th>Resultat</th></tr></thead><tbody>${logRows}</tbody></table></div>
-      ${logHref?`<p class="project-model-note"><a href="${esc(logHref)}" target="_blank" rel="noopener">Hele loggen med utregninger og koblingsskjema ↗</a></p>`:""}
-    </section>`:"";
-  const next=(project.next||[]).length?`<section class="project-model project-next" aria-label="Dette gjenstår">
-      <h2>Dette gjenstår</h2>${list(project.next)}
-    </section>`:"";
   const modelURL=projectModelURL(project.modelURL);
-  const demo=typeof project.demoRoute==="string"&&
-    /^\/(?:tools|courses|diverse)(?:\/[a-z0-9-]+)*$/.test(project.demoRoute)
-    ?project.demoRoute:null;
-  const hero=scene||`<nav class="crumbs"><a href="#/projects">← Alle prosjekter</a> / ${esc(project.title)}</nav>
-    <header class="project-detail-hero">
-      <div>
-        <span class="project-kicker">${esc(projectTypeLabel(project.type))}${project.current===true?" · "+esc(currentProjectLabel(project).replace(/^Pågående$/,"Pågående prosjekt")):""}</span>
-        <h1>${esc(project.title)}</h1>
-        <p>${esc(project.summary)}</p>
-        <div class="tags">${(project.skills||[]).map(skill=>`<span class="tag">${esc(skill)}</span>`).join("")}</div>
-        <div class="project-detail-links">
-          ${demo?`<a class="btn primary" href="#${esc(demo)}">Prøv verktøyet →</a>`:""}
-          ${links}
-          ${files}
-          ${modelURL?`<a class="btn primary" href="${esc(modelURL)}" target="_blank" rel="noopener noreferrer">Full modell ↗</a>`:""}
-        </div>
-      </div>
-      <aside class="project-facts">
-        <div><span>År</span><strong>${esc(project.year)}</strong></div>
-        <div><span>Status</span><strong>${esc(project.status)}</strong></div>
-        <div><span>Verktøy</span><strong>${esc((project.tools||[]).join(", ")||"—")}</strong></div>
-        <div><span>Materialer</span><strong>${esc((project.materials||[]).join(", ")||"—")}</strong></div>
-      </aside>
-    </header>`;
   const workshop=projectWorkshopRoute(project);
-  return `<main class="project-detail${scene?" has-scene":""}" id="main" tabindex="-1">
-    ${hero}
+  return `<main class="project-detail has-scene" id="main" tabindex="-1">
+    ${scene}
     ${renderScrapped(project)}
     ${renderModels(project.models,{tabs:project.modelTabs===true,groupText:project.modelGroupText,slug:project.slug})}
     ${workshop?`<p class="project-workshop"><a class="btn" href="${esc(workshop)}">Handleliste og verktøy</a></p>`:""}
@@ -275,14 +247,12 @@ export function renderProjectDetail(project,{scene=""}={}){
       ${project.modelNote?`<p class="project-model-note">${esc(project.modelNote)}</p>`:""}
     </section>`:""}
     ${embeds}
-    ${scene?"":log}
     <section class="project-detail-grid">
       <article><h2>Problem</h2><p>${esc(project.problem||"Teknisk problem og bruksområde er dokumentert i prosjektbeskrivelsen.")}</p></article>
       <article><h2>Løsning</h2><p>${esc(project.solution||"Se prosjektbeskrivelsen for teknisk løsning.")}</p></article>
       <article><h2>Prosess</h2>${list(project.process)}</article>
       <article><h2>Resultat</h2>${list(project.results)}</article>
     </section>
-    ${scene?"":next}
-    ${scene&&(project.skills||[]).length?`<div class="tags project-detail-skills">${project.skills.map(skill=>`<span class="tag">${esc(skill)}</span>`).join("")}</div>`:""}
+    ${(project.skills||[]).length?`<div class="tags project-detail-skills">${project.skills.map(skill=>`<span class="tag">${esc(skill)}</span>`).join("")}</div>`:""}
   </main>`;
 }

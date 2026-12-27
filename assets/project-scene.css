@@ -23,8 +23,7 @@
 .ps-stage::after{content:"";position:absolute;inset:0 auto 0 0;width:52%;pointer-events:none;background:linear-gradient(90deg,var(--ps-ground) 58%,transparent)}
 .ps-head,.ps-body{grid-column:1;min-width:0}
 .ps-head{pointer-events:none}.ps-head a{pointer-events:auto}
-.ps-back,.ps-text-link{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600;text-underline-offset:4px}
-.ps-back{color:#cbd3da;font-weight:500}
+.ps-text-link{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600;text-underline-offset:4px}
 .ps-badge{margin:6px 0 4px;color:var(--ps-accent);font-weight:600}
 .ps h1{margin:0;font-size:var(--title);font-weight:400;line-height:1.06;letter-spacing:-.05em;overflow-wrap:break-word;text-wrap:balance}
 .ps-lead{margin:14px 0 20px;color:#d5dce2;font-size:17px;line-height:1.55}
@@ -57,7 +56,7 @@
 .ps-button:hover{border-color:#fff}
 .ps-files li{border-bottom:1px solid rgb(255 255 255/.16)}
 .ps-files a{display:flex;align-items:center;min-height:48px;padding:6px 0;color:#fff;font-weight:600;text-decoration:none}
-.ps-files a:hover,.ps-text-link:hover,.ps-back:hover{color:var(--ps-accent)}
+.ps-files a:hover,.ps-text-link:hover{color:var(--ps-accent)}
 .ps-panel[data-ps-panel="logg"],.ps-panel[data-ps-panel="filer"]{max-height:min(46vh,430px);overflow-y:auto;overscroll-behavior:auto;padding-right:12px}
 .ps-others{grid-column:1/-1;align-self:end;min-width:0;margin-top:22px;border-top:1px solid rgb(255 255 255/.18)}
 .ps-others ul{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
@@ -65,11 +64,35 @@
 .ps-others a:hover{color:#fff}
 .ps-others a[aria-current]{color:var(--ps-accent);box-shadow:inset 0 -2px var(--ps-accent)}
 .project-detail-skills{margin-top:22px}
+/* The project pages (the diving gear page shares the rules above). They are dark in both modes. */
+.ps[data-project-scene]{--ink:#fff;--ink-2:#cbd3da;--ink-3:#b3bec6;--line:rgb(255 255 255/.24);--line-strong:rgb(255 255 255/.5);--accent:var(--ps-accent,#ffb27a);--on-accent:#0a0c10}
+.ps[data-project-scene] :is(.ps-head,.ps-body){grid-column:1}
+.ps[data-project-scene] .ps-head .pin-line{margin-bottom:4px}
+.ps[data-project-scene] .ps-badge{margin:8px 0 0;color:var(--ink-2);font-size:15px}
+.ps[data-project-scene] .ps-badge span{position:static;max-width:none;padding:0;border-radius:0;background:none;color:var(--ps-accent,#ffb27a);font-size:inherit;font-weight:600;letter-spacing:0;text-transform:none}
+.ps[data-project-scene] .ps-badge:empty{display:none}
+.ps[data-project-scene] .ps-lead{margin-top:10px}
+.ps[data-project-scene] .ps-tabs{margin:0}
+.ps[data-project-scene] .ps-facts{gap:10px}
+.ps[data-project-scene] .ps-button{font-size:15px}
+.ps-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.ps-actions .btn{display:inline-flex;align-items:center;text-decoration:none}
+/* The row of other projects can be long. */
+.ps[data-project-scene] .ps-others ul{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+/* Without a 3D model: the picture stands where the model would, or the page is its text alone. */
+.ps.ps-photo,.ps.ps-plain{--ps-ground:#07090c;--ps-accent:#ffb27a;min-height:0}
+.ps-picture{grid-column:2;grid-row:1/3;align-self:start;min-width:0;margin:0;padding-top:44px}
+.ps-picture>a{display:block;border:0;background:none}
+.ps-picture img{display:block;width:100%;height:auto;max-height:min(66vh,620px);object-fit:contain;aspect-ratio:auto;border-radius:10px}
+.ps-picture figcaption{margin-top:8px;text-align:center;font-size:14px;color:var(--ink-3)}
 @media(max-width:760px){
   .ps{display:flex;flex-direction:column;min-height:0;padding:12px 18px 6px;margin-bottom:22px}
   .ps-stage{position:relative;inset:auto;order:1;z-index:0;height:min(54vh,430px);min-height:300px;margin:0 -18px}
   .ps-stage::after{display:none}
   .ps-body{order:2}.ps-others{order:3}
+  .ps[data-project-scene] .ps-others{align-self:stretch}
+  .ps-picture{order:1;padding:18px 0}
+  .ps-picture img{max-height:52vh}
   .ps h1{font-size:clamp(30px,9.4vw,40px)}
   .ps-lead{margin:10px 0 0;font-size:16px}
   .ps-glow,.ps-poster{left:50%;top:50%}
