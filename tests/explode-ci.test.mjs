@@ -10,14 +10,6 @@ import {readFileSync} from "node:fs";
 
 /** The planner's own tolerance: depth beyond the assembled state, as a share of the model's longest side. */
 const TOLERANCE=.0025;
-/**
- * Collisions that are known and not yet solved by the planner. They must not get worse; take the line out when
- * the plan is clean. {model:{pairs,depth (share of the longest side)}}
- */
-const KNOWN={
-  // The frame of the corking machine stays (context): caps, chutes and bottles leave about 12 mm into it.
-  "builds/korkemagasin":{pairs:0,depth:0}
-};
 const stored=new Map(sceneModels().map(item=>[item.model,item]));
 
 for(const model of modelList()){
@@ -31,11 +23,8 @@ for(const model of modelList()){
     const result=checkExplode(parts,null,{place,samples:breaks.filter(v=>v>0&&v<1),grid:200,maxPoints:2500,
       tolerance:longestSide(parts)*TOLERANCE,deadline:40000});
     assert.ok(result.complete,"The check did not get through the model in time");
-    const known=KNOWN[model.id]||{pairs:0,depth:0};
     const found=result.collisions.slice(0,8).map(c=>`${c.names[0]} x ${c.names[1]}: ${c.depth.toFixed(2)} at ${Math.round(c.value*100)} %`);
-    assert.ok(result.collisions.length<=known.pairs&&result.worst<=known.depth*result.longest,
-      `${result.collisions.length} pairs go through each other:\n${found.join("\n")}`);
-    if(result.collisions.length)t.diagnostic(`${result.collisions.length} known pairs still collide`);
+    assert.equal(result.collisions.length,0,`${result.collisions.length} pairs go through each other:\n${found.join("\n")}`);
   });
 }
 
