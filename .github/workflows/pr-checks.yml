@@ -258,6 +258,7 @@ jobs:
           trap 'kill "$server_pid" "$driver_pid" 2>/dev/null || true' EXIT
           python3 scripts/test_hydro_worker_browser.py http://127.0.0.1:4219/tests/browser/explode-smoke.html 60 1366,900
           python3 scripts/test_hydro_worker_browser.py http://127.0.0.1:4219/tests/browser/explode-smoke.html 60 390,844
+          python3 scripts/test_hydro_worker_browser.py http://127.0.0.1:4219/tests/browser/fast-navigation-smoke.html 90 1366,900
 
       - name: Standalone CAD workbench browser and viewport regression
         run: |

@@ -17,6 +17,12 @@ Continue finishing **all existing V2 capabilities**, incrementally. **One indepe
 6. Distinguish **implemented**, **unit-tested**, **Chrome-tested**, **real NTNU-tested**, and **real-account/server-tested**. Never equate these.
 7. Every PR must address mobile behavior at 320px, 390px, 768px (or explain why N/A), plus reduced motion, dark mode, keyboard/accessibility where relevant.
 
+## Movement and disassembly (2026-12-27)
+
+- Models come apart by stored plans (`scripts/plan_explode.mjs` writes `explode.json` beside each scene; CI checks that nothing collides). `src/model/explode-show.js` spreads the stages over the slider and folds long models into rows. Run the script again when a model changes.
+- The front page opens and closes each model by itself (`showAt` in `src/home/home-page.js`), with a stop button; reduced motion shows it still. Page changes: `src/shell/transitions.js`.
+- Known: the DPV is a thin row from about half way until its rows form; a few inner parts of the dive light, the night optics and the DPV nose stay together; the CAD viewer plans live and does not use the rows.
+
 ## Verified foundation as of 2026-10-24
 
 - `main` deploy workflow succeeded after PR #105; GitHub Pages is the development preview.

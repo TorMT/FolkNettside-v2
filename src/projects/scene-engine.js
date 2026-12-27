@@ -622,6 +622,8 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
       draw();
     },
     setCallouts(items){callouts=items},
+    /** Gets the way the model comes apart, so that it is at hand when wanted. */
+    prepare(){fetchPlan()},
     explode(value){wanted=clamp(value,0,1);if(wanted>0)fetchPlan()},
     /** Lights up one part by name and shows the others as an x-ray. "" shows everything again. */
     focus(name){focused=name?findPart(parts,name):-1;paint();return focused>=0},

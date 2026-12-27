@@ -112,7 +112,7 @@ export function mountHome(root,{projects=[],updates=Promise.resolve([]),allows=(
       if(!created)return;
       if(mine!==turn||disposed){created.dispose();return}
       engine=created;target.sceneEngine=created;page.classList.add("has-3d");
-      if(!reduced){pause.hidden=false;runShow()}
+      if(!reduced){pause.hidden=false;created.prepare();runShow()}
     }).catch(error=>{
       if(mine!==turn||disposed)return;
       // The picture of the same model stays. Do not try again for the next one without WebGL.
