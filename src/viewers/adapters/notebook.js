@@ -1,6 +1,7 @@
 import {pythonSourceURL} from "../python-source.js";
 import {escapeHTML,fetchJSON} from "../utils.js";
-import {publicCodePreviewURL,publicCodeRelayURL} from "../ntnu-public-code.js";
+import {publicCodePreviewURL,publicCodeRelayURL,publicCodeSiblingFiles} from "../ntnu-public-code.js";
+import {addFilesControl} from "../python-add-files.js";
 import {createDomFinder} from "../dom-search.js";
 import {mountPythonCodeCell} from "../python-code-cell.js";
 import {createPythonSession} from "../python-session.js";
@@ -24,6 +25,18 @@ export function renderNotebookOutput(output={}){
   }
   return html;
 }
+/** Jupyter's own commands (%matplotlib inline, !pip install) are not Python. Lines keep their numbers. */
+export function withoutMagics(source){
+  let quote="";
+  return String(source).split("\n").map(line=>{
+    const inText=quote;
+    for(const mark of line.match(/"""|'''/g)||[])quote=quote?(quote===mark?"":quote):mark;
+    if(inText)return line;
+    const timed=/^(\s*)%(?:time|timeit)\s+(?:-\S+\s+(?:\d+\s+)?)*(\S.*)$/.exec(line);
+    if(timed)return timed[1]+timed[2];
+    return line.replace(/^(\s*)(?:%%?[a-z_]\w*|!)(?=\s|\S|$).*$/i,"$1pass  # $&").replace(/# \s*/,"# ");
+  }).join("\n");
+}
 export function renderMarkdownCell(source,options){
   return notebookMarkdownHTML(cellText(source),options);
 }
@@ -35,6 +48,7 @@ export async function render(container,resource,{sessionFactory=createPythonSess
   const cells=preview.items;
   const session=sessionFactory(),editable=[];
   const siblingRelayURL=publicCodeRelayURL(resource);
+  const siblingFiles=resource.siblingFiles||publicCodeSiblingFiles(resource);
   let stopped=false,busy=false,disposed=false;
   container.innerHTML=`<section class="python-workbench notebook-workbench">
     <div class="python-workbench-head">
@@ -44,6 +58,8 @@ export async function render(container,resource,{sessionFactory=createPythonSess
         <button type="button" data-nb-stop>Stopp</button>
         <button type="button" data-nb-reset>Start Python på nytt</button>
         <button type="button" data-nb-collapse aria-expanded="true">Skjul kode</button>
+        <label class="python-upload-label">Legg til filer<input data-nb-files type="file" multiple hidden></label>
+        <span class="python-files-status" role="status"></span>
       </div>
     </div>
     <label class="python-stdin-label">Svar til input() (ett svar per linje)
@@ -72,11 +88,11 @@ export async function render(container,resource,{sessionFactory=createPythonSess
     current=entry.cell;
     entry.cell.setStatus("Kjører …");
     try{
-      const result=await session.run(entry.cell.getSource(),{
+      const result=await session.run(withoutMagics(entry.cell.getSource()),{
         status:s=>entry.cell.setStatus(s),
         stdin:container.querySelector("[data-nb-stdin]")?.value||"",
         sourceURL:siblingRelayURL?resource.url:pythonSourceURL(resource,document.baseURI),
-        siblingRelayURL:siblingRelayURL||"",
+        siblingRelayURL:siblingRelayURL||"",siblingFiles,
         onOutput:output=>entry.cell.pushOutput(output)
       });
       if(!disposed&&!stopped)entry.cell.showOutput(result);
@@ -123,6 +139,11 @@ export async function render(container,resource,{sessionFactory=createPythonSess
       const pre=document.createElement("pre");pre.textContent=cellText(data.source);body.append(pre);
     }
   }
+  const fileStatus=container.querySelector(".python-files-status");
+  addFilesControl(container.querySelector("[data-nb-files]"),{session,
+    onAdded:count=>{fileStatus.textContent=count+" filer lagt til"},
+    onFailed:message=>{fileStatus.textContent=message}
+  });
   collapse?.addEventListener("click",()=>{
     const collapsed=collapse.getAttribute("aria-expanded")==="true";
     collapse.setAttribute("aria-expanded",String(!collapsed));

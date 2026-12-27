@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Python course script compatibility smoke</title>
+<link rel="stylesheet" href="../../assets/style.css"></head>
+<body data-status="running"><div id="host"></div><pre id="result">running</pre>
+<script type="module">
+import {createPythonSession} from "../../src/viewers/python-session.js";
+import * as notebookAdapter from "../../src/viewers/adapters/notebook.js";
+const result=document.querySelector("#result");
+const assert=(x,msg)=>{if(!x)throw new Error(msg)};
+const sourceURL=new URL("./python-compat/PythonØving6/main.py",location.href).href;
+// hidden.txt is served but deliberately left off the list.
+const siblingFiles=["main.py","data.txt","måling.txt","sub/nested.txt","resultat.csv","hjelper.py",
+  "pakke/__init__.py","pakke/modul.py"];
+const session=createPythonSession();
+const run=(code,extra={})=>session.run(code,{sourceURL,siblingFiles,...extra});
+const fails=async code=>{try{await run(code)}catch(error){return error.message}throw new Error("Should fail: "+code)};
+let step="";
+try{
+ step="1 names regardless of case and Unicode form";
+ let out=await run(`import unicodedata
+print(open("DATA.txt").read().strip())
+print(open(unicodedata.normalize("NFD","Måling.txt")).read().strip())
+import hjelper
+from pakke import modul
+print(hjelper.VALUE+modul.VALUE)`);
+ assert(out.stdout==="listed data\nnorsk\n15\n",out.stdout+out.stderr);
+ assert(out.files.length===0,"Fetched files offered as results: "+out.files.map(f=>f.name));
+ step="1 nothing outside the list is requested";
+ assert((await fails(`open("hidden.txt")`)).includes("Filen «hidden.txt» mangler"),"Unlisted file was fetched");
+
+ step="2 existence checks";
+ session.stop();
+ out=await run(`import os, pathlib
+print(os.path.exists("data.txt"), os.path.isfile("sub/nested.txt"), pathlib.Path("Resultat.CSV").exists())
+print((pathlib.Path(__file__).parent/"måling.txt").is_file())
+print(os.path.exists("nothing.txt"), os.path.isfile("hidden.txt"), os.path.exists("sub2"))`);
+ assert(out.stdout==="True True True\nTrue\nFalse False False\n",out.stdout+out.stderr);
+
+ step="3 paths from another machine";
+ session.stop();
+ out=await run(String.raw`import os, pathlib
+for path in [r"\\webedit.ntnu.no\tormt\semestre\3\mekanikk1\filer\PythonØving6\data.txt",
+             r"C:\Users\a\Documents\data.txt", "/Users/a/Desktop/data.txt",
+             r"\\webedit.ntnu.no\tormt\filer\PythonØving6\sub/nested.txt"]:
+    print(os.path.exists(path), pathlib.Path(path).exists() if "/" in path else True, open(path).read().strip())
+print(open(r"sub\nested.txt").read().strip())
+target=r"C:\Users\a\Documents\ut.csv"
+print(os.path.isdir(r"C:\Users\a\Documents"))
+with open(target,"w") as handle: handle.write("x\n1\n")
+print(os.path.exists(target), open(target).read().split())`);
+ assert(out.stdout==="True True listed data\n".repeat(3)+"True True nested\nnested\nTrue\nTrue ['x', '1']\n",out.stdout+out.stderr);
+ assert(out.files.map(f=>f.name).join()==="ut.csv","Written foreign path not offered: "+out.files.map(f=>f.name));
+ step="a changed sibling is offered for download";
+ out=await run(`open("resultat.csv").read()
+with open("resultat.csv","a") as handle: handle.write("3,4\\n")`);
+ assert(out.files.some(f=>f.name==="resultat.csv"),"Changed sibling not offered");
+
+ step="added files";
+ await session.mount([{name:"Egne.CSV",data:new TextEncoder().encode("mine\n")}]);
+ out=await run(String.raw`import os
+print(os.path.exists("egne.csv"), open(r"C:\data\egne.csv").read().strip())`);
+ assert(out.stdout==="True mine\n",out.stdout+out.stderr);
+
+ step="4 messages";
+ let message=await fails(`open("Alice_in_wonderland.txt")`);
+ assert(message.startsWith("Filen «Alice_in_wonderland.txt» mangler. Legg den til med «Legg til filer»")&&message.includes("Traceback"),message);
+ message=await fails(String.raw`open(r"C:\x\y\poeng.csv")`);
+ assert(message.startsWith("Filen «poeng.csv» mangler"),message);
+ for(const name of ["capytaine","tensorflow","tkinter","pygame"]){
+   message=await fails("import "+name);
+   assert(message.startsWith("Pakken "+name+" kjører ikke i nettleseren")&&message.includes("Traceback"),name+": "+message);
+ }
+
+ step="5 old viewer names";
+ session.stop();
+ out=await run(`print(open(NB_BASE+"data.txt").read().strip())
+__NBSTATE["n"]=1
+print(NB_BASE.endswith("/"), __NBSTATE.get("n"))`);
+ assert(out.stdout==="listed data\nTrue 1\n",out.stdout+out.stderr);
+ out=await run(`import pyodide
+await pyodide.loadPackage([])
+await pyodide.loadPackagesFromImports("x=1")
+NB_BASE="own/"
+print(NB_BASE)`);
+ assert(out.stdout.endsWith("own/\n"),out.stdout+out.stderr);
+
+ step="6 timeit reaches earlier cells";
+ session.stop();
+ await run(`def numpy_array():\n    return 1\nvalue=5`);
+ out=await run(`import timeit
+from __main__ import value
+print(value, timeit.timeit("numpy_array()", setup="from __main__ import numpy_array", number=3)>=0)`);
+ assert(out.stdout==="5 True\n",out.stdout+out.stderr);
+
+ step="without a list, siblings are still found";
+ session.stop();
+ out=await session.run(`import hjelper, os\nprint(hjelper.VALUE, os.path.exists("data.txt"), open("hidden.txt").read().strip())`,{sourceURL});
+ assert(out.stdout==="7 True not listed\n",out.stdout+out.stderr);
+
+ step="notebook page has «Legg til filer»";
+ const mounted=[];
+ const view=await notebookAdapter.render(document.querySelector("#host"),
+   {kind:"FILE",path:"../../examples/semesters/5/TMR4182/Kok/hydro-demo.ipynb",label:"Hydro.ipynb"},
+   {sessionFactory:()=>({async mount(files){mounted.push(...files);return {mounted:files.length}},stop(){},dispose(){}})});
+ const input=document.querySelector("#host [data-nb-files]");
+ assert(input?.closest("label").textContent.trim()==="Legg til filer","Control missing");
+ const transfer=new DataTransfer();transfer.items.add(new File(["1"],"data.csv"));
+ input.files=transfer.files;input.dispatchEvent(new Event("change"));
+ for(let i=0;i<40&&!mounted.length;i++)await new Promise(r=>setTimeout(r,50));
+ assert(mounted[0]?.name==="data.csv","File did not mount");
+ view.cleanup();
+
+ session.dispose();
+ document.body.dataset.status="pass";
+ result.textContent="Sibling list, existence checks, foreign paths, messages, old names and timeit PASS";
+}catch(e){document.body.dataset.status="fail";result.textContent=step+": "+String(e.stack||e.message||e)}
+</script></body></html>

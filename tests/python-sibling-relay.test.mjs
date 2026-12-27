@@ -10,11 +10,15 @@ const folder="/semestre/3/marine-konstruksjoner/filer/PythonProsjekt/NyVersjon/"
 const source=root+folder+"main.py";
 const approved=relay+"?path="+encodeURIComponent(folder+"main.py");
 
-function fakeWorker(){
+function fakeWorker(answer=()=>"ok"){
  const requested=[],written=[];
  class XHR{
-   open(method,url,async){requested.push({method,url,async})}
-   send(){this.status=200;this.response=new Uint8Array([97,61,49]).buffer}
+   open(method,url,async){requested.push({method,url,async});this.url=url}
+   send(){
+     const result=answer(this.url);
+     if(result==="network")throw new Error("NetworkError");
+     this.status=result==="ok"?200:404;this.response=new Uint8Array([97,61,49]).buffer;
+   }
  }
  const self={
    location:{href:"https://tormt.github.io/FolkNettside-v2/src/viewers/python-worker.js",
@@ -82,4 +86,25 @@ test("same-origin URL query and fragment do not disable sibling imports",()=>{
    assert.equal(worker.loadSiblingFile("utils.py"),true);
    assert.equal(requested[0].url,"https://tormt.github.io/FolkNettside-v2/project/utils.py");
  }
+});
+
+const course="https://tormt.folk.ntnu.no/v2-api/course-file.php";
+test("a new script fetches its siblings from the NTNU endpoint",()=>{
+ const {worker,requested}=fakeWorker();
+ worker.setSourceBase(source,course+"?path="+encodeURIComponent(folder+"main.py"));
+ assert.equal(worker.loadSiblingFile("data.csv"),true);
+ assert.deepEqual(requested.map(x=>x.url),[course+"?path="+encodeURIComponent(folder+"data.csv")]);
+});
+test("a listed script tries the NTNU endpoint for a sibling the frozen relay does not have",()=>{
+ for(const relayFails of ["status","network"]){
+   const {worker,requested,written}=fakeWorker(url=>url.startsWith(relay)?relayFails:"ok");
+   worker.setSourceBase(source,approved);
+   assert.equal(worker.loadSiblingFile("ny.py"),true);
+   assert.deepEqual(requested.map(x=>x.url.split("?")[0]),[relay,course]);
+   assert.equal(written.length,1);
+ }
+ const {worker,written}=fakeWorker(()=>"network");
+ worker.setSourceBase(source,approved);
+ assert.equal(worker.loadSiblingFile("ny.py"),false);
+ assert.equal(written.length,0);
 });
