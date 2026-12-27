@@ -1,11 +1,11 @@
 // Guide 1: one cylinder on a backplate with a wing. A step is what the hands do, why, how to check it,
 // and what the scene moves (see montering.js). Offsets are metres; the diver faces +Z, so behind is -Z.
-const PLATE=["Bakplate","Harness","D-ring H","D-ring V","D-ring hofte","Skrittstropp","Spenne"];
+export const PLATE=["Bakplate","Harness","D-ring H","D-ring V","D-ring hofte","Skrittstropp","Spenne"];
 const STRAPS=["Flaskestropp oppe","Flaskestropp nede","Spenne oppe","Spenne nede"];
 const TANK=["Flaske","Kran","Kranratt"];
 const REG=["Førstetrinn","DIN-skrue","O-ring"];
 const SUIT=["Slange drakt","Draktkobling"];
-const from=(parts,offset,at,turn)=>parts.map(part=>({part,from:offset,at,...(turn?{turn}:{})}));
+export const from=(parts,offset,at,turn)=>parts.map(part=>({part,from:offset,at,...(turn?{turn}:{})}));
 
 export const PARTS=[
   {name:"Flaske",looks:"Sylinder av stål eller aluminium med kran øverst.",parts:["Flaske"]},

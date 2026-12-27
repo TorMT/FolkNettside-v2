@@ -5,6 +5,7 @@ import {loadThree} from "./dykker3d.js";
 import {createMontering,resolveSteps} from "./montering.js";
 import {loadBruk} from "./oppsett-bruk.js";
 import * as enkel from "./oppsett-enkel.js";
+import * as dobbel from "./oppsett-dobbel.js";
 
 const LEAD="Utstyret settes sammen ett steg av gangen, med bilder du kan snu. Dobbeltsett og sidemount krever eget kurs.";
 const NOTES=["Service på regulator, ventil og manifold gjøres av et verksted.","Bruk aldri olje eller fett på utstyr for oksygen.",
@@ -15,7 +16,9 @@ const posterURL=name=>`./assets/scenes/${name}.webp`;
 const stepsGuide=(data,extra)=>({steps:resolveSteps(data.STEPS),checks:data.CHECKS,after:data.AFTER,box:data.BOX,...extra});
 export const GUIDES=[
   {id:"enkel",name:"Enkelflaske",title:"Enkelflaske på bakplate med vinge",intro:"Én flaske, én kran og ett førstetrinn. Her med stålbakplate, sele i ett stykke, vinge og Apeks-regulator.",
-    ...stepsGuide(enkel,{model:"dykking-enkel",poster:"dykking-oppsett-enkel"})}
+    ...stepsGuide(enkel,{model:"dykking-enkel",poster:"dykking-oppsett-enkel"})},
+  {id:"dobbel",name:"Dobbeltsett",title:"Dobbeltsett på rygg",intro:"To flasker koblet med en manifold, to førstetrinn og vinge på bakplate. Krever kurs. Vi viser lang slange fra høyre og reserve i strikk rundt halsen. Andre velger andre lengder og plasser.",
+    ...stepsGuide(dobbel,{model:"dykking-dobbel",poster:"dykking-oppsett-dobbel"})}
 ];
 export const guideOf=id=>GUIDES.find(guide=>guide.id===id)||GUIDES[0];
 
