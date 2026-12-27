@@ -99,7 +99,8 @@ export const fristrom3d={
     ],move:1.6},
     {see:[],keys:[{...lined(1.9),cam:cam("mid",172,-8,3.7)},{vent:0,bar:60}],move:2},
   ],
-  hud:s=>`Manometer: ${Math.round(s.bar)} bar`,
+  // The gauge in the picture says the pressure.
+  hud:()=>"",
 };
 
 // ---- The wing fills itself ----
