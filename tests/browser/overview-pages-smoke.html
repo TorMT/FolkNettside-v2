@@ -16,7 +16,7 @@ try{
  const name=$("[data-home-name]").textContent;
  check(name,"No model on the front page");
  $('[data-home-step="1"]').click();
- check($("[data-home-name]").textContent!==name,"Next model does not change the model");
+ await wait(()=>$("[data-home-name]").textContent!==name,"Next model does not change the model");
  check(doc().querySelectorAll(".home canvas").length<=1,"Old canvas left behind");
  for(const link of doc().querySelectorAll(".home-areas a"))check(link.getBoundingClientRect().height>=44,"Small link "+link.textContent);
  await open("/tools",'.tools-hub a[href="#/tools/coolprop"]');

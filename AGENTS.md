@@ -102,6 +102,8 @@ The list is built from the newest `log` entry of each project and from `data/upd
 
 - The common look is in `assets/pages.css`: black ground, white text, one warm accent, one large thin heading, a short sentence, then what
   the visitor came for. Lines and space instead of boxes in boxes. No kicker labels, badges, gradients or decorative animation.
+- Movement is defined once: `assets/motion.css` (durations, curve) with `src/shell/transitions.js` (page changes) and
+  `src/shell/motion.js` (tabs, opening). Use these; a page gets them by itself. Reduced motion turns it all off.
 - Colours only from the CSS variables, never hard-coded, so light mode, the other accents and high contrast keep working. Text on the
   accent is `var(--on-accent)`. Text is 16 px, never under 13 px; touch targets are 44 px.
 - Rarely used controls go in `<details>`. Results are large. Fields have their label above.

@@ -3,6 +3,7 @@
 import {projectScene,sceneRotation} from "../projects/scene-config.js";
 import {currentProjectLabel} from "../components/project-card.js";
 import {latestUpdates,shortDate} from "./updates.js";
+import {changeTogether} from "../shell/transitions.js";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const arrow=path=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
@@ -41,6 +42,11 @@ export function mountHome(root,{projects=[],updates=Promise.resolve([]),allows=(
   const reduced=document.documentElement.dataset.motion==="reduced"||matchMedia("(prefers-reduced-motion: reduce)").matches;
   let index=modelOfTheDay(models.length,date),engine=null,canvas=null,turn=0,disposed=false,noWebGL=false,wait=0;
 
+  // The arrows count at once; what is shown changes in one movement.
+  function step(by){
+    index=(index+by+models.length)%models.length;
+    changeTogether(()=>disposed?null:Promise.race([show(index),new Promise(resolve=>setTimeout(resolve,120))]),by<0?"model-prev":"model-next");
+  }
   function show(next){
     index=(next+models.length)%models.length;
     const project=models[index],scene=projectScene(project),mine=++turn;
@@ -54,7 +60,8 @@ export function mountHome(root,{projects=[],updates=Promise.resolve([]),allows=(
     $("name").textContent=project.shortTitle||project.title;
     $("status").textContent=currentProjectLabel(project);
     $("open").href=$("link").href="#/projects/"+encodeURIComponent(project.slug);
-    if(noWebGL)return;
+    const ready=scene.poster?poster.decode?.().catch(()=>{}):null;
+    if(noWebGL)return ready;
     const target=canvas=document.createElement("canvas");
     target.className="ps-canvas";stage.append(target);
     import("../projects/scene-engine.js").then(module=>mine===turn&&!disposed?module.createProjectScene(target,scene,{reduced,assembly:true,whole:true,
@@ -71,12 +78,13 @@ export function mountHome(root,{projects=[],updates=Promise.resolve([]),allows=(
       noWebGL=/webgl/i.test(String(error?.message||error));
       console.warn("3D scene unavailable",error);
     });
+    return ready;
   }
   if(models.length){
     show(index);
     $("model").hidden=false;
     const steps=[...page.querySelectorAll("[data-home-step]")];
-    for(const button of steps){button.hidden=models.length<2;button.addEventListener("click",()=>show(index+Number(button.dataset.homeStep)))}
+    for(const button of steps){button.hidden=models.length<2;button.addEventListener("click",()=>step(Number(button.dataset.homeStep)))}
   }
   const place=event=>{const box=stage.getBoundingClientRect();return [(event.clientX-box.left)/box.width*2-1,(event.clientY-box.top)/box.height*2-1]};
   page.addEventListener("pointermove",event=>{if(event.pointerType==="mouse")engine?.look(...place(event))});
