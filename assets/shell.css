@@ -50,7 +50,7 @@
 .home>:not(.ps-stage){pointer-events:none}.home>:not(.ps-stage) :is(a,button){pointer-events:auto}
 .home-intro{align-self:center;max-width:560px}
 .home h1{margin:0;font-size:clamp(40px,5.1vw,74px);font-weight:400;line-height:1.03;letter-spacing:-.05em;text-wrap:balance}
-.home-lead{max-width:390px;min-height:3.1em;margin:22px 0 26px;color:#d5dce2;font-size:18px;line-height:1.55}
+.home-lead{max-width:390px;min-height:4.65em;margin:22px 0 26px;color:#d5dce2;font-size:18px;line-height:1.55}
 .home-open{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border:1px solid #fff;border-radius:25px;color:#fff;font-weight:600;text-decoration:none}
 .home-open:hover{background:#fff;color:#07090c}
 .home-areas{align-self:center;display:flex;flex-direction:column;align-items:flex-end}

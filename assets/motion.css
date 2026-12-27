@@ -16,12 +16,16 @@ html[data-nav^="model"] .home-model p{view-transition-name:home-name;width:min(2
 ::view-transition-group(*){animation-duration:var(--motion);animation-timing-function:var(--motion-ease)}
 ::view-transition-old(*){animation-duration:var(--motion-fast)}
 ::view-transition-new(*){animation-duration:var(--motion)}
+/* The header is the same before and after: only the new picture of it, without a fade. */
+::view-transition-old(topbar),::view-transition-old(consent){display:none}
+::view-transition-new(topbar),::view-transition-new(consent){animation:none}
 html[data-nav="in"]{--vt-out-y:-10px;--vt-in-y:22px}
 html[data-nav="back"]{--vt-out-y:14px;--vt-in-y:-18px}
 html[data-nav="right"]{--vt-out-x:-18px;--vt-in-x:26px}
 html[data-nav="left"]{--vt-out-x:18px;--vt-in-x:-26px}
 ::view-transition-old(root){animation:vt-out var(--motion-fast) ease-in both}
-::view-transition-new(root){animation:vt-in var(--motion) var(--motion-ease) both}
+/* The new page starts a moment after the old, so two texts are not read on top of each other. */
+::view-transition-new(root){animation:vt-in calc(var(--motion) - 70ms) var(--motion-ease) 70ms both}
 @keyframes vt-out{to{opacity:0;transform:translate(var(--vt-out-x,0px),var(--vt-out-y,0px))}}
 @keyframes vt-in{from{opacity:0;transform:translate(var(--vt-in-x,0px),var(--vt-in-y,0px))}}
 
@@ -30,6 +34,7 @@ html[data-nav="left"]{--vt-out-x:18px;--vt-in-x:-26px}
 ::view-transition-old(hero),::view-transition-new(hero){object-position:center}
 html[data-hero="photo"]::view-transition-old(hero),html[data-hero="photo"]::view-transition-new(hero){object-fit:cover}
 html[data-nav] #app main h1{width:fit-content;max-width:100%}
+.vt-poster .ps-callouts{opacity:0}
 .vt-poster .ps-poster{opacity:1!important;transition:none!important}
 .vt-poster .ps-canvas{opacity:0!important;transition:none!important}
 
@@ -39,7 +44,7 @@ html[data-nav="model-next"]{--part-out:-18px;--part-in:24px}
 html[data-nav="model-prev"]{--part-out:18px;--part-in:-24px}
 html[data-nav^="model"] .ps-poster{transition:none}
 ::view-transition-old(home-lead),::view-transition-old(home-name){animation:part-out var(--motion-fast) ease-in both}
-::view-transition-new(home-lead),::view-transition-new(home-name){animation:part-in var(--motion) var(--motion-ease) both}
+::view-transition-new(home-lead),::view-transition-new(home-name){animation:part-in calc(var(--motion) - 70ms) var(--motion-ease) 70ms both}
 @keyframes part-out{to{opacity:0;transform:translateX(var(--part-out,0px))}}
 @keyframes part-in{from{opacity:0;transform:translateX(var(--part-in,0px))}}
 
