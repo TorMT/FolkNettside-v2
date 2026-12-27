@@ -121,9 +121,9 @@ test("block UI reports actual computed geometry and stable controls without fabr
    lcg:0,tcg:0,config:{minDraft:0,maxDraft:3,density:RHO}});
  assert.equal(panel.qualityAudit.status,"pass");
  assert.equal(panel.gmCrossCheck.status,"pass");
- assert.match(panel.summary,/41\.00 t/);
- assert.match(panel.results,/40\.000 m²/);
- assert.match(panel.results,/0\.410 t\/cm/);
+ assert.match(panel.summary,/41,00 t/);
+ assert.match(panel.results,/40,00 m²/);
+ assert.match(panel.results,/0,410 t\/cm/);
  for(const action of ["hydro-solve","hydro-gz","hydro-attitude","hydro-equilibrium-heel",
    "hydro-equilibrium-trim","hydro-export-table","hydro-export-gz"]){
    assert.match(panel.inspector+panel.results,new RegExp(`id="${action}"`),action);

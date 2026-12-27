@@ -21,3 +21,13 @@ The v2 CoolProp tool reuses the existing local CoolProp WebAssembly build from t
 - Legacy Git blob id used for integrity validation: `db4c724c417c9614a600c5105946be1605a02106`
 - The binary is copied into the v2 Pages deployment during CI and is then served locally by v2.
 - CoolProp itself is an open-source thermophysical property library; upstream licensing and attribution remain applicable.
+
+
+## R/V Gunnerus open data
+
+- Project: shiplab/gunnerus, revision `5881453a9089791ddf6b7e3ea4a1ffdff6c98cb9`
+- Data courtesy of polarkonsult and C-JOB, published by NTNU
+- Models: CC BY-NC 4.0. Engineering documents: CC BY-SA 4.0
+- `data/engineering/gunnerus-hull.glb` is a changed work: a closed calculation hull lofted from the lines plan by `scripts/build_gunnerus_hull.py`
+- Weights and the machinery log summary in `data/gunnerus-model.json` are taken from the weight calculation and `operational/power-energy-2023` (grouping by speed is ours)
+- The display model is fetched from the pinned revision at run time and is not copied into this repository

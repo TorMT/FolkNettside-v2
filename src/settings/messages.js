@@ -33,6 +33,8 @@ const MESSAGES=[
   [/identity verification failed|^FolkNet backend identity|^No verified FolkNet/,"Kunne ikke bekrefte kontoen. Logg inn på nytt."],
   [/^Session changed/,"Innloggingen ble endret underveis. Prøv igjen."],
   [/^Google Identity Services could not be loaded/,"Innloggingen fra Google kunne ikke lastes."],
+  [/^Google authentication timed out/,"Google svarte ikke i tide. Prøv igjen."],
+  [/^Could not reach Google/,"Fikk ikke kontakt med Google. Sjekk nettet og prøv igjen."],
   [/^The Google window was closed/,"Google-vinduet ble lukket før innloggingen var ferdig."],
   [/^The browser blocked the Google window/,"Nettleseren blokkerte Google-vinduet. Tillat sprettoppvinduer for siden og prøv igjen."],
   [/^Backup exceeds 2\.5 MB/,"Filen er større enn 2,5 MB."],

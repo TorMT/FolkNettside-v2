@@ -77,7 +77,7 @@ notices for **private**, non-client-exposed `folk_oauth_connections` and
 
 ## Remaining architecture limitations
 
-- Browser Supabase session is scoped to `sessionStorage` for a tab, unless the user ticks
+- Browser Supabase session is scoped to `sessionStorage` for a tab, unless the user unticks
   "Keep me signed in on this device" (`localStorage`);
   Google access tokens are memory-only. Do not equate independent tabs with
   a verified single cross-device identity.

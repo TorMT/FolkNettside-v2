@@ -278,7 +278,7 @@ jobs:
         run: |
           command -v chromedriver
           mkdir -p tests/browser/fixtures
-          curl --fail --silent --show-error --location --max-time 35 \
+          curl --fail --silent --show-error --location --max-time 35 --retry 6 --retry-delay 10 --retry-all-errors \
             'https://raw.githubusercontent.com/kovacsv/occt-import-js/main/test/testfiles/simple-basic-cube/cube.stp' \
             -o tests/browser/fixtures/occt-cube.stp
           grep -q '^ISO-10303-21' tests/browser/fixtures/occt-cube.stp
@@ -461,6 +461,19 @@ jobs:
           driver_pid=$!
           trap 'kill "$server_pid" "$driver_pid" 2>/dev/null || true' EXIT
           python3 scripts/test_hydro_worker_browser.py http://127.0.0.1:4192/tests/browser/hydro-preflight-smoke.html
+
+      - name: Tett modellen dialog browser smoke
+        run: |
+          command -v chromedriver
+          python3 -m http.server 4193 --bind 127.0.0.1 >/tmp/hull-sealing-http.log 2>&1 &
+          server_pid=$!
+          chromedriver --port=9515 --allowed-ips=127.0.0.1 >/tmp/hull-sealing-driver.log 2>&1 &
+          driver_pid=$!
+          trap 'kill "$server_pid" "$driver_pid" 2>/dev/null || true' EXIT
+          python3 scripts/test_hydro_worker_browser.py http://127.0.0.1:4193/tests/browser/hull-sealing-smoke.html 60 1366,860
+          python3 scripts/test_hydro_worker_browser.py http://127.0.0.1:4193/tests/browser/hull-sealing-smoke.html 60 390,844
+          python3 scripts/test_hydro_worker_browser.py http://127.0.0.1:4193/tests/browser/gunnerus-views-smoke.html 90 1366,900
+          python3 scripts/test_hydro_worker_browser.py http://127.0.0.1:4193/tests/browser/gunnerus-views-smoke.html 90 390,844
 
       - name: Generic STL Hydro import Chrome end-to-end
         run: |

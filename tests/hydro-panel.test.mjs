@@ -44,7 +44,7 @@ test("Hydro panel renders attitude and solved-equilibrium diagnostics",()=>{
     }
   }).inspector;
   assert.match(html,/Likevekt i trim/);
-  assert.match(html,/likevekt -1\.2345°/);
+  assert.match(html,/likevekt −1,2345°/);
   assert.match(html,/avvik 2\.00e-8 m/);
 });
 

@@ -23,14 +23,6 @@ export function twinset({left,iso,right},leak="none"){
   return {draining,gas:{left:left&&!draining.left,right:right&&!draining.right}};
 }
 
-/** A marker buoy filled at `from` metres, p from 0 to 1 through the whole launch.
- *  `gas` is how many times its first volume the air wants to take; the buoy holds at most `room` times. */
-export const SMB_STEPS=4;
-export function smbState(p,from=15,room=2){
-  const clamp=value=>Math.max(0,Math.min(1,value)),fill=clamp(p/.2),rise=clamp((p-.3)/.55),depth=from*(1-rise);
-  const gas=pressureAt(from)/pressureAt(depth);
-  return {fill,rise,depth,gas,size:fill*Math.min(room,gas),spills:fill>0&&gas>room,upright:clamp((p-.85)/.15),step:p<.2?0:p<.3?1:p<.85?2:3};
-}
 /** How far off a set course the diver is swimming, -180 to 180 degrees. Positive means too far to the right. */
 export const courseError=(heading,course)=>((heading-course)%360+540)%360-180;
 /** The pressure gauge after some minutes at a depth. */

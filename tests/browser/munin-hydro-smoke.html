@@ -26,10 +26,10 @@ try{
  assert(doc().querySelector('.hydro-table tbody tr'),'hydrostatic table calculated');
  assert(doc().querySelector('#hydro-kg').value==='','no invented CG');
  assert(doc().querySelector('#hydro-gz').disabled,'GZ requires user supplied CG');
- assert(doc().querySelector('.results-summary').textContent.includes('0.0347 t'),'small displacement remains readable');
+ assert(doc().querySelector('.results-summary').textContent.includes('0,0347 t'),'small displacement remains readable');
  const draft=doc().querySelector('#hydro-draft');draft.value='-0.12';
  draft.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}));
- await wait(()=>doc()?.querySelector('.results-summary')?.textContent.includes('0.0631 t'),'waterline changes displacement');
+ await wait(()=>doc()?.querySelector('.results-summary')?.textContent.includes('0,0631 t'),'waterline changes displacement');
  doc().querySelector('#hydro-target').value='0.035';doc().querySelector('#hydro-solve').click();
  await wait(()=>doc()?.querySelector('.hydro-solve-result'),'35 kg displacement solve');
  assert(!doc().querySelector('.hydro-solve-error'),'target solve must converge');
@@ -38,7 +38,7 @@ try{
  assert(visual.readOnly,'Hydro preview must not allow a conflicting independent waterline');
  assert(Math.abs(Number(visual.value)+.12)>.01,'preview still uses the reference instead of solved elevation');
  const solvedText=doc().querySelector('.hydro-solve-result').textContent;
- assert(solvedText.includes(Number(visual.value).toFixed(4)),'preview elevation differs from solved value');
+ assert(solvedText.includes(Number(visual.value).toFixed(4).replace('-','−').replace('.',',')),'preview elevation differs from solved value');
  const precise=doc().querySelector('#hydro-draft');precise.value='-0.12345';
  precise.dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}));
  await wait(()=>doc()?.querySelector('#hydro-draft')?.value==='-0.12345'&&doc()?.querySelector('canvas'),'precise draft preserved');
