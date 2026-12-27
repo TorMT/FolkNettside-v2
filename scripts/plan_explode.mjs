@@ -44,7 +44,7 @@ export function sceneModels(repo=REPO){
 const detailsOf=(item,repo)=>item.details&&existsSync(join(repo,item.details))?JSON.parse(readFileSync(join(repo,item.details),"utf8")):null;
 const movesOf=details=>(details?.build?.steps||[]).flatMap((step,index)=>(step?.moves||[]).flatMap(move=>{
   const dir=direction(move.from,"y");
-  return Array.isArray(move.add)?[{add:move.add.map(String),on:(move.on||[]).map(String),dir,step:index}]:[];
+  return Array.isArray(move.add)?[{add:move.add.map(String),on:(move.on||[]).map(String),dir,by:move.by,step:index}]:[];
 }));
 
 /** Changes when the model, its assembly steps or what stays still changes. */
