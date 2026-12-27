@@ -37,6 +37,18 @@ export function legsFor(pitch,kneel=0){
 }
 
 /**
+ * The legs of someone who does not move them: trailing behind when lying flat, hanging when `up` is 1,
+ * with the knees a little bent and one leg looser than the other.
+ */
+export function limpLegs(pitch,up){
+  const mix=(a,b)=>a.map((v,i)=>v+(b[i]-v)*up);
+  return [1,-1].map(side=>{
+    const loose=side>0?0:.2;
+    return leg(pitch,side,[side*.08,0,-.03],mix([-1,-.04],[.28+loose,-.96]),mix([-1,.05],[-.2-loose,-.98]),.07);
+  });
+}
+
+/**
  * Lets named meshes of a diver glow. `parts` is {name: [mesh names or objects]}; `set` takes {name: 0..1}.
  * The materials are cloned first, since some are shared between parts.
  */

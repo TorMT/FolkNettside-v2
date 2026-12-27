@@ -45,7 +45,7 @@ export const buddysjekk={
 // ---- Lifting an unconscious diver ----
 const PER_M=62;
 export const loft={
-  id:"loft",title:"Løft av bevisstløs",floor:400,surface:-60,
+  id:"loft",title:"Løft av bevisstløs",floor:400,surface:-40,open:true,
   base:{depth:6,fart:0,near:0,hold:0,air:1,dump:0,shout:0},
   steps:[
     {name:"Nærm deg",gjor:"Stopp, se og sjekk deg selv. Gå så inn mot offeret bakfra.",
@@ -140,4 +140,4 @@ export const slep={
     return {svg,cam,emit,divers:[victim,helper],held:[],focus:[head,head,head,head,head,head,head,head],hud:""};
   },
 };
-export const REDNING=[buddysjekk];
+export const REDNING=[buddysjekk,loft];
