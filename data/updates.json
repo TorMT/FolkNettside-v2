@@ -9,7 +9,7 @@
   {"date": "2026-12-26", "title": "Hele siden", "text": "Alle funksjoner er gått gjennom: bryggesiden er rask igjen, Python tegner figurer og matprisene er riktige", "route": "/diverse/brewing"},
   {"date": "2026-12-26", "title": "Engineering", "text": "Ny startside med Munin og Gunnerus, og alt på norsk", "route": "/engineering"},
   {"date": "2026-12-26", "title": "Hele siden", "text": "Nytt utseende på alle sider", "route": "/projects"},
-  {"date": "2026-12-26", "title": "Dykking", "text": "Lær deg dykking i 3D: styr dykkeren, følg øvelsene og øv til eksamen", "route": "/dykking"},
+  {"date": "2026-12-26", "title": "Dykking", "text": "Lær deg dykking i 3D: øvelser og eksamen for P1, P2 og P3", "route": "/dykking"},
   {"date": "2026-12-26", "title": "Dykking", "text": "Ny samleside, og 35 nye steder i kartet", "route": "/dykking"},
   {"date": "2026-12-26", "title": "Dykkekart", "text": "Nye steder, dybder og parkering", "route": "/diverse/diving"},
   {"date": "2026-12-26", "title": "Andre koksider", "text": "Større register, og du kan foreslå en side", "route": "/diverse/andrekok"},

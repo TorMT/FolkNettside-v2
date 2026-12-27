@@ -2,7 +2,7 @@
 // so the mistake bank can bring one back.
 import {pressureAt,surfaceRate,minutesFor,turnPressure,maxDepth,oxygenPressure,blend} from "./dive-physics.js";
 
-export const TASK_TYPES={p2:["paadybde","forbruk","rest","tid","snu"],gass:["maksdybde","trykk","blanding"]};
+export const TASK_TYPES={p2:["paadybde","forbruk","rest","tid","snu"],p3:["paadybde","forbruk","rest","tid","snu"],gass:["maksdybde","trykk","blanding"]};
 const fmt=(value,digits=1)=>Number(value).toLocaleString("nb-NO",{maximumFractionDigits:digits});
 const round=(value,digits)=>Math.round(value*10**digits)/10**digits;
 

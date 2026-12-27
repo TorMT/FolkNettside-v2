@@ -136,3 +136,11 @@ Forsiden og «Utstyret» bruker samme motor som prosjektsidene (`src/projects/sc
 - `teknikk-scene.js` er dykkeren leseren styrer. `eksamen-figur.js` viser utstyret et spørsmål handler om.
 - Alle drillene har 3D i `driller3d-*.js`. `driller-noed.js` har fri strøm og vest som fyller seg selv.
 - Bildene ved øktene (`assets/scenes/ovelse-*.webp`) er stillbilder fra 3D-drillene og må tas på nytt når en drill endres mye.
+
+## P2 og P3
+
+- Øvelser har tre nivåer (`LEVELS` i `ovelser-data.js`). Øktene for P2 og P3 er våre egne forslag, ikke NDFs øktplaner. Kravene er lest på ndf.no.
+- Nye driller: `buddysjekk`, `loft`, `slep` (`driller-redning.js`) og `kompass`, `sok`, `beredskap`, `lag` (`driller-ledelse.js`). En økt velger driller med `drills`, som blir `data-dy-drills`.
+- `eksamen-p3.json` har 60 egne spørsmål. Regneoppgavene er regnet i kode, og en løser uten fasit var enig i 59; den siste er kontrollert for hånd.
+- Mens en 3D-scene spiller, regnes én slange ut per bilde og de andre følger festene sine (`followed` i `driller3d.js`).
+- Neste: Oppsett (enkelflaske på bakplate, dobbeltsett, sidemount, tørrdrakt, slangeføring), Vedlikehold og en utstyrsguide.
