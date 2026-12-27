@@ -1,7 +1,7 @@
 // Shows gear being put together, one step of data at a time. The GLB holds everything assembled, one
 // node per part; a step says which parts are there, which glide in, which hoses grow and what lights up.
 // Draws only while something moves and the canvas is on screen.
-import {underWater} from "./water-light.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {underWater} from "./water-light.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
 
 const ACCENT=0xffb35c,FOV=30,TAN=Math.tan(FOV/2*Math.PI/180),DEG=Math.PI/180;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
@@ -214,7 +214,7 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
   const OWN=/^(Finne|Fin|Maske|Vinge|Ryggplate|Flaske|Forstetrinn|Inflator|Computer|Stropper|Spenner|Vekt|Hovedventil|Reserve|Hette|Knebeskyttere|Larlommer)/;
   let diver=null,loading=null;
   async function makeBody(){
-    loading||=import("./dykker3d.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d").then(({createDiver})=>createDiver({T,suit:"#8fb4c8",panel:"#8fb4c8"})).then(made=>{
+    loading||=import("./dykker3d.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e").then(({createDiver})=>createDiver({T,suit:"#8fb4c8",panel:"#8fb4c8"})).then(made=>{
       if(disposed)return made.dispose();
       diver=made;body=made.group;
       // Where the diver's own backplate is, ours takes its place.

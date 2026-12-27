@@ -1,6 +1,6 @@
 // Calculation questions with round numbers. The same type and seed always give the same question,
 // so the mistake bank can bring one back.
-import {pressureAt,surfaceRate,minutesFor,turnPressure,maxDepth,oxygenPressure,blend} from "./dive-physics.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {pressureAt,surfaceRate,minutesFor,turnPressure,maxDepth,oxygenPressure,blend} from "./dive-physics.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
 
 export const TASK_TYPES={p2:["paadybde","forbruk","rest","tid","snu"],p3:["paadybde","forbruk","rest","tid","snu"],gass:["maksdybde","trykk","blanding"]};
 const fmt=(value,digits=1)=>Number(value).toLocaleString("nb-NO",{maximumFractionDigits:digits});

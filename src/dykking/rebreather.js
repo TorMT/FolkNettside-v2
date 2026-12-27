@@ -1,7 +1,7 @@
 // #/dykking/rebreather: what a rebreather is and how it differs, with one figure in 3D.
-import {partHTML,animate,reducedMotion,esc,num} from "./dive-part.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {createRebreatherScene,COLOURS,PERIOD} from "./rebreather-scene.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {MODES,PIECES,piecesIn,RELEASE,BREATHING,OXYGEN} from "./rebreather-data.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {partHTML,stageHTML,bindTabs,animate,reducedMotion,esc,num} from "./dive-part.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {createRebreatherScene,COLOURS,PERIOD} from "./rebreather-scene.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {MODES,PIECES,piecesIn,RELEASE,BREATHING,OXYGEN} from "./rebreather-data.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
 
 // The still picture and the reduced-motion pose: the end of a breath out, with full counterlungs.
 const STILL=PERIOD*.44;
@@ -34,26 +34,24 @@ function chartHTML(){
   </section>`;
 }
 
+const piecesHTML=mode=>piecesIn(mode).map(piece=>`<button type="button" data-piece="${piece.id}" aria-pressed="false">${esc(piece.name)}</button>`).join("");
+const KEY_HTML=`<ul class="dy-rebreather-key" aria-label="Fargene">${KEY.map(([id,name])=>`<li><i style="background:${COLOURS[id]}"></i>${name}</li>`).join("")}</ul>`;
+
 export function pageHTML(){
+  const tabs=MODES.map(([id,name,text])=>({id,label:name,html:`<p class="dy-rebreather-mode">${esc(text)}</p>
+      <div class="dy-rebreather-pieces" role="group" aria-label="Delene">${piecesHTML(id)}</div>
+      <div class="dy-rebreather-explain" data-explain aria-live="polite"></div>${KEY_HTML}`}));
+  const scene=`<div class="dy-rebreather-stage" data-stage role="group" aria-label="Slik går gassen">
+      <img data-still src="./assets/scenes/dykking-rebreather.webp" alt="En lukket rebreather på en dykker: munnstykke øverst, en motlunge på hver side, kalkbeholder og to flasker bak." width="640" height="780" decoding="async">
+      <canvas tabindex="0" aria-label="3D-figur av gassen i systemet. Dra eller bruk piltastene for å snu." hidden></canvas>
+      <div class="dy-rebreather-tags" data-tags aria-hidden="true"></div>
+      <p class="dy-rebreather-breath" data-breath aria-hidden="true" hidden></p>
+      <button type="button" class="dy-rebreather-pause" data-pause aria-pressed="false" hidden>Pause</button>
+    </div>`;
   return partHTML({id:"rebreather",title:"Rebreather",
-    lead:"En rebreather er et pusteapparat som tar vare på utpusten, fjerner CO2 og fyller på oksygen. Du puster den samme gassen rundt og rundt.",
-    body:`<div class="dy-rebreather-top">
-    <section class="dy-rebreather-figure" aria-label="Slik går gassen">
-      <div class="dy-rebreather-modes" role="group" aria-label="Type system">${MODES.map(([id,name])=>`<button type="button" class="dy-button" data-mode="${id}" aria-pressed="${id==="ccr"}">${esc(name)}</button>`).join("")}</div>
-      <p class="dy-rebreather-mode" data-mode-text aria-live="polite">${esc(MODES[2][2])}</p>
-      <div class="dy-rebreather-stage" data-stage>
-        <img data-still src="./assets/scenes/dykking-rebreather.webp" alt="En lukket rebreather på en dykker: munnstykke øverst, en motlunge på hver side, kalkbeholder og to flasker bak." width="640" height="780" decoding="async">
-        <canvas tabindex="0" aria-label="3D-figur av gassen i systemet. Dra eller bruk piltastene for å snu." hidden></canvas>
-        <div class="dy-rebreather-tags" data-tags aria-hidden="true"></div>
-        <p class="dy-rebreather-breath" data-breath aria-hidden="true" hidden></p>
-        <button type="button" class="dy-rebreather-pause" data-pause aria-pressed="false" hidden>Pause</button>
-      </div>
-      <ul class="dy-rebreather-key" aria-label="Fargene">${KEY.map(([id,name])=>`<li><i style="background:${COLOURS[id]}"></i>${name}</li>`).join("")}</ul>
-      <div class="dy-rebreather-pieces" data-pieces role="group" aria-label="Delene"></div>
-      <div class="dy-rebreather-explain" data-explain aria-live="polite"></div>
-    </section>
-    ${chartHTML()}
-    </div>
+    stage:stageHTML({id:"rebreather",title:"Rebreather",tabs,tab:"ccr",scene,
+      lead:"En rebreather er et pusteapparat som tar vare på utpusten, fjerner CO2 og fyller på oksygen. Du puster den samme gassen rundt og rundt."}),
+    body:`${chartHTML()}
     <section><h2>Forskjellen</h2>
       <table class="dy-rebreather-table"><thead><tr>${TABLE[0].map(cell=>cell?`<th scope="col">${cell}</th>`:"<td></td>").join("")}</tr></thead>
       <tbody>${TABLE.slice(1).map(row=>`<tr><th scope="row">${row[0]}</th>${row.slice(1).map((cell,i)=>`<td data-label="${TABLE[0][i+1]}">${cell}</td>`).join("")}</tr>`).join("")}</tbody></table></section>
@@ -75,7 +73,7 @@ export function mount(root,{del=""}={}){
   const redraw=()=>{if(!view)return;if(reducedMotion())view.settle();if(reducedMotion()||paused)loop?.redraw()};
   function explain(){
     const piece=PIECES.find(item=>item.id===picked);
-    find("explain").innerHTML=piece?`<h3>${esc(piece.name)}</h3><p>${esc(piece.text)}</p>`:"<p>Trykk på en del for å se nærmere på den.</p>";
+    for(const box of root.querySelectorAll("[data-explain]"))box.innerHTML=piece&&piece.modes.includes(mode)?`<h3>${esc(piece.name)}</h3><p>${esc(piece.text)}</p>`:"<p>Trykk på en del for å se nærmere på den.</p>";
     for(const button of root.querySelectorAll("[data-piece]"))button.setAttribute("aria-pressed",String(button.dataset.piece===picked));
   }
   function show(id){
@@ -85,9 +83,6 @@ export function mount(root,{del=""}={}){
   }
   function setMode(value){
     mode=value;picked="";view?.setMode(mode);view?.show("");
-    for(const button of root.querySelectorAll("[data-mode]"))button.setAttribute("aria-pressed",String(button.dataset.mode===mode));
-    find("mode-text").textContent=MODES.find(([id])=>id===mode)[2];
-    find("pieces").innerHTML=piecesIn(mode).map(piece=>`<button type="button" data-piece="${piece.id}" aria-pressed="false">${esc(piece.name)}</button>`).join("");
     // The still picture only shows the closed loop.
     still.style.visibility=mode==="ccr"?"":"hidden";
     explain();redraw();
@@ -95,8 +90,7 @@ export function mount(root,{del=""}={}){
   const click=event=>{
     const button=event.target.closest?.("button");
     if(!button)return;
-    if(button.dataset.mode)setMode(button.dataset.mode);
-    else if(button.dataset.piece)show(button.dataset.piece);
+    if(button.dataset.piece)show(button.dataset.piece);
     else if(button===pause){paused=!paused;loop?.setPaused(paused);pause.setAttribute("aria-pressed",String(paused));pause.textContent=paused?"Spill":"Pause"}
   };
   const keys=event=>{
@@ -104,8 +98,9 @@ export function mount(root,{del=""}={}){
     if(turn&&view){event.preventDefault();view.turn(...turn)}
   };
   root.addEventListener("click",click);canvas.addEventListener("keydown",keys);
-  setMode("ccr");
-  if(PIECES.some(piece=>piece.id===del&&piece.modes.includes(mode)))show(del);
+  const wanted=PIECES.find(piece=>piece.id===del);
+  const tabs=bindTabs(root,{del:wanted?(wanted.modes.includes("ccr")?"ccr":wanted.modes[0]):del,onChange:setMode});
+  if(wanted)show(del);
 
   canvas.hidden=false;
   createRebreatherScene(canvas,{labels:find("tags"),onPick:show,changed:out=>{const text=out?"Utpust":"Innpust";if(breathText.textContent!==text)breathText.textContent=text}}).then(made=>{
@@ -116,5 +111,5 @@ export function mount(root,{del=""}={}){
     loop=animate(stage,time=>view.draw(time),{still:STILL});loop.setPaused(paused);
   }).catch(error=>{console.warn("Rebreather 3D:",error);canvas.hidden=true});
 
-  return ()=>{dead=true;loop?.stop();watcher?.disconnect();view?.dispose();root.removeEventListener("click",click);canvas.removeEventListener("keydown",keys)};
+  return ()=>{dead=true;tabs.destroy();loop?.stop();watcher?.disconnect();view?.dispose();root.removeEventListener("click",click);canvas.removeEventListener("keydown",keys)};
 }

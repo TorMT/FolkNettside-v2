@@ -1,6 +1,6 @@
 // Guide 7: how it works. Drawings for the insides of the regulator, the models for the valves.
-import {linkTo} from "./portal-links.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {esc} from "./dive-part.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {linkTo} from "./portal-links.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {esc} from "./dive-part.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
 
 const AIR="#ffb35c",HIGH="#e07b2a",WATER="#7cc4f0",PALE="#d5e8f0";
 const stroke=`fill="none" stroke="${PALE}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`;
@@ -21,7 +21,7 @@ const SECOND=svg("Snitt av andre trinn: membran, arm, ventil, munnstykke og utå
   <path d="M340 190H232" stroke="${AIR}" stroke-width="16" stroke-linecap="round"/><path d="M222 170v36" ${stroke}/>
   <path d="M256 100q50-14 82 6v34q-40-10-78 4" ${stroke}/>
   <path d="M150 248q18 16 38 4" ${stroke}/><g fill="${PALE}" opacity=".8"><circle cx="150" cy="272" r="7"/><circle cx="132" cy="286" r="5"/><circle cx="170" cy="284" r="4"/></g>
-  ${word(40,42,"Membran","start")}${word(184,140,"Arm")}${word(312,224,"Ventil")}${word(318,84,"Munnstykke","end")}${word(218,284,"Utpust","start")}`);
+  ${word(40,42,"Membran","start")}${word(184,140,"Arm")}${word(312,224,"Ventil")}${word(338,58,"Munnstykke","end")}${word(218,284,"Utpust","start")}`);
 const piston=svg("To første trinn side om side: ett med membran og ett med stempel",
   `<g transform="translate(14 0)"><path d="M10 70h140v160H10z" ${stroke}/><path d="M14 74h132v70H14z" fill="${WATER}" opacity=".5"/><path d="M14 146q66 32 132 0v80H14z" fill="${AIR}" opacity=".8"/><path d="M14 146q66 32 132 0" ${stroke}/><path d="M80 162v40" ${stroke}/>${word(80,262,"Membran")}</g>
   <g transform="translate(196 0)"><path d="M10 70h140v160H10z" ${stroke}/><path d="M14 74h132v60H14z" fill="${WATER}" opacity=".5"/><path d="M14 150h132v76H14z" fill="${AIR}" opacity=".8"/><path d="M14 134h132v16H14z" fill="${PALE}"/><path d="M72 150v54h16v-54" ${stroke}/>${word(80,262,"Stempel")}</g>`);

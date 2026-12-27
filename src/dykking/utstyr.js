@@ -1,17 +1,18 @@
 // The equipment page: what each part does, shown in drawings the reader can work.
-import {PART_NOTE,railHTML,figureHTML,mountFigure,animate,reducedMotion,num,esc} from "./dive-part.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {gearStageHTML,mountGearStage} from "./gear-stage.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {GEAR_SCENES} from "./gear-scenes.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {noteGear,noteVisit} from "./portal-progress.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {nextHTML,drillHTML,linkTo} from "./portal-links.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {pressureAt,volumeAt} from "./dive-physics.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {airPlace,valveWorks,twinset,VALVES} from "./utstyr-logic.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {VEST_PARTS,vestPoint,VALVE_TEXT,AIR_TEXT} from "./utstyr-data.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {vestSVG,wingPath,jacketPath,leadPath,FLOW} from "./utstyr-vest.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {diverSceneSVG,diverMarkup,badgeMarkup,valveAt} from "./utstyr-diver.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {steps,mark,gearHTML,mountGear} from "./utstyr-gear.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {guideHTML,mountGuide} from "./utstyrsguide.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {secondStageSVG,firstStageSVG,drysuitSVG,suitPath,twinsetSVG} from "./utstyr-art.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {partHTML,stageHTML,bindTabs,figureHTML,mountFigure,animate,reducedMotion,num,esc} from "./dive-part.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {gearStageHTML,gearViewHTML,mountGearStage} from "./gear-stage.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {GEAR_SCENES} from "./gear-scenes.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {noteGear,noteVisit} from "./portal-progress.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {drillHTML,linkTo} from "./portal-links.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {pressureAt,volumeAt} from "./dive-physics.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {airPlace,valveWorks,twinset,VALVES} from "./utstyr-logic.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {VEST_PARTS,vestPoint,VALVE_TEXT,AIR_TEXT} from "./utstyr-data.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {vestSVG,wingPath,jacketPath,leadPath,FLOW} from "./utstyr-vest.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {diverSceneSVG,diverMarkup,badgeMarkup,valveAt} from "./utstyr-diver.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {steps,mark,gearHTML,mountGear} from "./utstyr-gear.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {groupHTML,groupMoreHTML,packsHTML,guideNoteHTML,sceneHTML,mountGuide} from "./utstyrsguide.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {GROUPS} from "./utstyrsguide-data.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {secondStageSVG,firstStageSVG,drysuitSVG,suitPath,twinsetSVG} from "./utstyr-art.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
 
 const button=(name,value,text,pressed)=>`<button type="button" class="dy-button" data-dy-${name}="${value}"${pressed===undefined?"":` aria-pressed="${pressed}"`}>${text}</button>`;
 const row=(label,buttons)=>`<div class="dy-utstyr-row" role="group" aria-label="${label}">${buttons}</div>`;
@@ -69,8 +70,12 @@ export function pageHTML(){
         <p class="dy-utstyr-answer" data-dy-twin-text aria-live="polite"></p>
         <p>Her går høyre side til hovedpusteventilen og venstre til reserven. Slanger til vest, drakt og manometer er utelatt.</p>`))+
     gearHTML(section);
-  return `<main class="dy dy-page dy-page-utstyr" id="main" tabindex="-1" lang="nb">${railHTML("utstyr")}${gearStageHTML()}
-    <div class="dy-page-body">${menuHTML}${body}${guideHTML()}</div>${nextHTML("utstyr")}<p class="dy-page-note">${PART_NOTE}</p></main>`;
+  const stage=stageHTML({id:"utstyr",title:"Utstyret",lead:"Hva hver ting er, hvorfor du har den og hvor den sitter.",
+    tabs:[{id:"dykker",label:"Hele dykkeren",html:gearStageHTML(),below:menuHTML+body},
+      ...GROUPS.map(group=>({id:group.id,label:group.name,html:groupHTML(group),below:groupMoreHTML(group)})),
+      {id:"pakker",label:"Huskelister",html:packsHTML()}],
+    scene:`<div class="dy-utstyr-sticky">${gearViewHTML()}${sceneHTML()}</div>`});
+  return partHTML({id:"utstyr",title:"Utstyret",lead:"",body:guideNoteHTML(),stage});
 }
 
 const bubbles=(at,time,count=7,rise=110)=>Array.from({length:count},(_,i)=>{
@@ -106,15 +111,57 @@ export function mount(root,{del=""}={}){
     if(element.getAttribute("aria-expanded")==="true")open("");else open(id);
   });
   press("close",()=>{const from=menu.find(item=>item.getAttribute("aria-expanded")==="true");open("");from?.focus()});
-  cleanups.push(mountGearStage(root,{start,onJump:id=>open(id),onUse:scene=>{
+  const gear=mountGearStage(root,{start,onJump:id=>open(id),onUse:scene=>{
     noteGear(scene.id);offer(scene.id);
     // A drawing from another piece of equipment is put away when the reader moves on.
     const shown=menu.find(item=>item.getAttribute("aria-expanded")==="true");
     if(shown&&shown.hidden)open("",false);
-  }}));
-  // The guide has its own section for some ids that are also old links to a drawing.
-  cleanups.push(mountGuide(root,{del:linked?"":del,calm}));
+  }});
+  cleanups.push(gear.destroy);
+  pieces(gear);
   return ()=>cleanups.splice(0).forEach(done=>done());
+
+  /** The tabs, and the chosen piece within a group. */
+  function pieces(gear){
+    const guide=mountGuide(root,{calm}),stage=one("[data-dy-stage]"),chosen=new Map(GROUPS.map(group=>[group.id,group.items[0].id]));
+    cleanups.push(guide.destroy);
+    // A link to a piece of the guide wins over the drawing or model that shares its name.
+    const home=linked?null:GROUPS.find(group=>group.items.some(item=>item.id===del));
+    if(home)chosen.set(home.id,del);
+    const centre=button=>{const row=button.closest("ul,[role=tablist]");row.scrollLeft+=button.getBoundingClientRect().left-row.getBoundingClientRect().left-(row.clientWidth-button.offsetWidth)/2};
+    const pick=(group,id)=>{
+      chosen.set(group.id,id);
+      for(const item of group.items)one(`#dy-g-${item.id}`).hidden=item.id!==id;
+      for(const item of group.items){const button=one(`[data-dyg-go="${item.id}"]`);if(item.id===id){button.setAttribute("aria-current","true");centre(button)}else button.removeAttribute("aria-current")}
+      guide.show(id);
+    };
+    const change=tab=>{
+      const group=GROUPS.find(item=>item.id===tab),diver=tab==="dykker";
+      stage.classList.toggle("is-wide",tab==="pakker");
+      one("[data-dg-view]").hidden=!diver;
+      if(diver)gear.start();else gear.stop();
+      if(group)pick(group,chosen.get(tab));else guide.show("");
+      const button=one(`[data-dy-tab="${tab}"]`);if(button)centre(button);
+    };
+    for(const group of GROUPS)for(const item of group.items){
+      const button=one(`[data-dyg-go="${item.id}"]`);
+      listen(button,"click",()=>{
+        pick(group,item.id);
+        globalThis.history?.replaceState(history.state,"",`#/dykking/utstyr?del=${item.id}`);
+        noteVisit("utstyr",item.id,item.name);
+      });
+      listen(button,"keydown",event=>{
+        const step={ArrowRight:1,ArrowLeft:-1}[event.key];
+        if(!step)return;
+        event.preventDefault();
+        const next=group.items[(group.items.indexOf(item)+step+group.items.length)%group.items.length],to=one(`[data-dyg-go="${next.id}"]`);
+        to.focus();to.click();
+      });
+    }
+    const tab=linked||start&&!home?"dykker":home?.id||(del==="pakker"||GROUPS.some(group=>group.id===del)?del:"");
+    const tabs=bindTabs(root,{del:tab,onChange:change});
+    cleanups.push(tabs.destroy);
+  }
 
   function vest(){
     const drawing=one(".dy-utstyr-vest"),figure=drawing.closest(".dy-figure"),flow=drawing.querySelector("[data-dy-flow]"),bubbleLayer=drawing.querySelector("[data-dy-bubbles]");

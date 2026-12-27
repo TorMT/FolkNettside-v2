@@ -5,7 +5,7 @@
  *
  * items: [{box:{min:[x,y,z],max:[x,y,z]},legs:[{d:[x,y,z],a,b}]}]. view: {yaw,pitch}. aspect: width/height free.
  */
-import {offsetAt,ramp} from "../projects/scene-assembly.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {offsetAt,ramp} from "../projects/scene-assembly.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
 
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const mix=(a,b,t)=>a+(b-a)*t;

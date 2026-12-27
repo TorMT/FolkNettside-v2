@@ -1,11 +1,11 @@
 import {parseStructuralMembers,sectionProperties}
-  from "../structure/girder-section-properties.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+  from "../structure/girder-section-properties.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
 import {structuralOverlapAudit,memberFootprint}
-  from "../structure/girder-section-geometry.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+  from "../structure/girder-section-geometry.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
 import {insertSectionMember,updateSectionRow,translateSectionMember,
   sectionDrawBounds,sectionPixelToMeters,sectionMetersToPixel}
-  from "./section-sketch-core.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {norwegianMessage} from "./messages.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+  from "./section-sketch-core.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {norwegianMessage} from "./messages.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
 
 /**
  * An optional visual Y/Z editor for the authoritative human-readable member

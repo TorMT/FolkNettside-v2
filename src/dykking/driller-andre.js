@@ -1,8 +1,8 @@
 // The other drills: breathing and buoyancy, up and down a line, star and nail, trim, the two kicks
 // and taking the regulator out, changing to the backup and back.
-import {rig,breathe,breath,exhaling,line,circle,label,inset,n1,lerp,PARK,placed,grip} from "./driller-core.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {anchors,diverSVG,pose,project,toWorld} from "./teknikk-dykker.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {volumeAt,pressureAt} from "./dive-physics.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {rig,breathe,breath,exhaling,line,circle,label,inset,n1,lerp,PARK,placed,grip} from "./driller-core.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {anchors,diverSVG,pose,project,toWorld} from "./teknikk-dykker.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {volumeAt,pressureAt} from "./dive-physics.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
 
 const MOUTH=anchors({head:38}).mouth;
 const REST=[170,50],FAR=[180,38];

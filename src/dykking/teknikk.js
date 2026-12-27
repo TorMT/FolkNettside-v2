@@ -1,9 +1,9 @@
 // Technique: buoyancy, trim, the four kicks and changed conditions, all with one diver in one sea.
-import {partHTML,reducedMotion,num} from "./dive-part.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {volumeAt,pressureAt} from "./dive-physics.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {KICKS,loop,phaseAt,phaseMiddle} from "./teknikk-spark.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {NEED_LEAD,POSES,TASK,airToHover,balance,drift,driftState,fill,holdTask,netLift,swing} from "./teknikk-fysikk.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {buoySVG,trimSVG,kickSVG,conditionSVG} from "./teknikk-tegning.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {partHTML,stageHTML,bindTabs,reducedMotion,num} from "./dive-part.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {volumeAt,pressureAt} from "./dive-physics.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {KICKS,loop,phaseAt,phaseMiddle} from "./teknikk-spark.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {NEED_LEAD,POSES,TASK,airToHover,balance,drift,driftState,fill,holdTask,netLift,swing} from "./teknikk-fysikk.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {buoySVG,trimSVG,kickSVG,conditionSVG} from "./teknikk-tegning.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
 
 const n=v=>Math.round(v*10)/10;
 const slider=(name,label,min,max,step,value)=>`<label class="dy-control"><span>${label} <output data-out="${name}"></output></span><input type="range" data-in="${name}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
@@ -13,82 +13,75 @@ const TABS=[["buoy","Oppdrift"],["trim","Trim"],["kick","Spark"]];
 const VIEWS=[["side","Fra siden"],["back","Bakfra"],["top","Ovenfra"]];
 
 const CONDITIONS=[
-  {id:"deep",name:"Dypdykk",points:[
+  {id:"deep",tab:"Dypt",name:"Dypdykk",points:[
     "Gassen går fortere. Ha nok til at to kommer opp, og avtal trykket før dykket.",
     "Dybderus: på 30 m merker de fleste noe til det. Du husker og tenker dårligere.",
     "Det er mindre å gå på for tid og dybde. Lag en plan, også for om dykket blir lengre.",
     "Øv på å holde dybden i fritt vann før du trenger det."],
     extra:`<p>Vannet tar det røde lyset først. Gå ned og se på den røde bøya, og tenn lykta.</p><div data-3d>${slider("deep","Dybde",0,30,1,3)}</div><div class="dy-teknikk-row" data-3d>${button('data-act="torch"',"Tenn lykta",'aria-pressed="false"')}</div>`},
-  {id:"current",name:"Strøm",points:[
+  {id:"current",tab:"Strøm",name:"Strøm",points:[
     "Planlegg så du slipper å svømme mot strømmen.",
     "Ha beredskap på overflaten og markeringsbøye med deg.",
     "Strømmen kan snu, være ulik på ulike dybder og gå opp eller ned.",
     "Spør dykkere som kjenner stedet."],
     extra:`<p>Start mot strømmen. Da får du hjelp på vei tilbake, når du har brukt mest gass og er mest sliten. Se hvor fort bunnen glir forbi med samme spark.</p><div class="dy-teknikk-row">${button('data-way="against"',"Ut mot strømmen",'aria-pressed="true"')}${button('data-way="with"',"Hjem med strømmen",'aria-pressed="false"')}</div>`},
-  {id:"night",name:"Natt",points:[
+  {id:"night",tab:"Natt",name:"Natt",points:[
     "Bruk mest lyssignaler, og beveg lyset rolig.",
     "Ikke lys makkeren i ansiktet.",
     "Ha med reservelykt.",
     "Dykkeflagget må være belyst."],
     extra:`<div class="dy-teknikk-row" data-3d>${button('data-act="torch"',"Tenn lykta",'aria-pressed="false"')}</div>`},
-  {id:"wreck",name:"Vrak",points:[
+  {id:"wreck",tab:"Vrak",name:"Vrak",points:[
     "Gå gjerne ned og opp langs en line.",
     "Les om vraket og lag en plan for hvor dere skal.",
     "Deler kan være løse. Vær varsom, og ikke gå inn i vraket uten opplæring.",
     "Se opp for garn og snøre. Spark rolig så sikten holder seg."],extra:""}
 ];
 
+const task=(text,extra)=>`<div class="dy-teknikk-task"><h3>Oppgave</h3><p>${text}</p>${extra}</div>`;
+const row=(items,extra="")=>`<div class="dy-teknikk-row" ${extra}>${items}</div>`;
+
+const LAB={
+  buoy:`<p>Du står stille når oppdriften er like stor som vekten. Her er ${NEED_LEAD} kg bly riktig. Har du mer, må luft i vesten bære resten.</p>
+    ${task(`Bli liggende i ro på ${TASK.depth} meter i ${TASK.seconds} sekunder.`,`${row(button('data-act="task"',"Start oppgaven",'aria-pressed="false"'))}
+      <progress data-t="held" max="${TASK.seconds}" value="0" hidden aria-label="Sekunder i ro"></progress><p data-t="task" role="status"></p>`)}
+    ${row(button('data-act="fill"',"Fyll litt")+button('data-act="vent"',"Slipp ut litt")+button('data-act="hover"',"Finn balansen"))}
+    ${slider("breath","Pust",-1.5,1.5,.1,START.breath)}${slider("lead","Bly",4,13,.5,START.lead)}${slider("depth","Dybde",0,30,.5,START.depth)}
+    <p data-t="vest"></p>`,
+  trim:`<p>Tyngdepunktet er der vekten samler seg. Oppdriftspunktet er der løftet samler seg. Kroppen dreier til oppdriftspunktet står rett over tyngdepunktet.</p>
+    ${task("Få dykkeren til å ligge vannrett.",'<p data-t="trimtask" role="status"></p>')}
+    ${slider("arms","Armer",0,100,5,TIPPED.arms)}${slider("knees","Knær",0,110,5,TIPPED.knees)}${slider("head","Hode",0,60,5,TIPPED.head)}
+    ${row(button('data-pose="standing"',"Stående",'aria-pressed="false"')+button('data-pose="level"',"Vannrett",'aria-pressed="false"')+button('data-pose="own"',"Prøv selv",'aria-pressed="true"'))}
+    <p data-t="trimtext" aria-live="polite"></p>
+    <p class="dy-teknikk-small">Forenklet: avstanden mellom punktene er tegnet større enn den er. Hvor vekter og flaske sitter, og hvilken drakt du har, betyr også mye. Prøv deg fram i vannet med rolige bevegelser.</p>`,
+  kick:`<p>God avveining og trim gjør sparkene mye lettere.</p>
+    ${row(KICKS.map(k=>button(`data-kick="${k.id}"`,k.name,'aria-pressed="false"')).join(""))}
+    <h3 data-t="kickname"></h3><p data-t="kicklead"></p>
+    ${row(VIEWS.map(([id,name])=>button(`data-view="${id}"`,name,'aria-pressed="false"')).join(""),'role="group" aria-label="Synsvinkel"')}
+    ${row("",'role="group" aria-label="Faser" data-t="phases"')}
+    <p class="dy-teknikk-phase" data-t="phasetext"></p>
+    ${row(button('data-act="pause"',"Pause"),'data-t="motion"')}
+    ${slider("speed","Fart på visningen",.2,1.4,.1,.8)}
+    <p><strong>Virvler det opp bunnen?</strong> <span data-t="silt"></span></p>`
+};
+const SWING=`<section aria-labelledby="dy-teknikk-swing-h"><h2 id="dy-teknikk-swing-h">Hvorfor for mye bly gjør deg urolig</h2>
+  <div class="dy-teknikk-swing" data-t="swing"></div>
+  <p class="dy-teknikk-small">Modellen regner 1 liter fortrengt vann som 1 kg oppdrift. Den ser bort fra at drakten trykkes sammen og at flasken blir lettere når du bruker gass. Velg bly så du kan holde deg nede med lite gass igjen.</p></section>`;
+// Other pages link to a tab by this id; it stands at the top, so such a link shows the whole first screen.
+const anchor=id=>`<span class="dy-teknikk-at" id="dy-t-${id}"></span>`;
+const conditionHTML=c=>`<h2 id="dy-t-${c.id}-h">${c.name}</h2>${c.extra}<ul>${c.points.map(p=>`<li>${p}</li>`).join("")}</ul>`;
+
 export function pageHTML(){
-  return partHTML({id:"teknikk",title:"Teknikk",lead:"Du styrer dykkeren. Dra i bildet for å se rundt.",body:`
-    <div class="dy-teknikk-world" data-t="world">
-      <div class="dy-teknikk-stage" data-t="stage">
-        <svg class="dy-teknikk-drawing" data-t="drawing" viewBox="-290 -270 580 540" role="img" aria-label="Tegning av dykkeren"></svg>
-        <canvas data-t="canvas" tabindex="0" role="img" aria-label="Dykkeren i 3D. Dra eller bruk piltastene for å se rundt."></canvas>
-        <span class="dy-teknikk-force is-up" data-t="uplabel" hidden>Løft</span><span class="dy-teknikk-force" data-t="downlabel" hidden>Vekt</span>
-        <div class="dy-teknikk-hud"><p data-t="state" role="status"></p>
-          <p class="dy-teknikk-key" data-t="key" hidden><span class="is-b">Oppdriftspunkt</span><span class="is-g">Tyngdepunkt</span></p></div>
-      </div>
-      <div class="dy-teknikk-column">
-        <section class="dy-teknikk-lab" data-mode="lab" aria-label="Øv på teknikk">
-          <div class="dy-teknikk-tabs" role="tablist" aria-label="Velg teknikk">${TABS.map(([id,name],i)=>`<button type="button" role="tab" id="dy-t-tab-${id}" aria-controls="dy-t-${id}" aria-selected="${!i}" tabindex="${i?-1:0}" data-tab="${id}">${name}</button>`).join("")}</div>
-
-          <div role="tabpanel" id="dy-t-buoy" aria-labelledby="dy-t-tab-buoy">
-            <p>Du står stille når oppdriften er like stor som vekten. Her er ${NEED_LEAD} kg bly riktig. Har du mer, må luft i vesten bære resten.</p>
-            <div class="dy-teknikk-task"><h2>Oppgave</h2><p>Bli liggende i ro på ${TASK.depth} meter i ${TASK.seconds} sekunder.</p>
-              <div class="dy-teknikk-row">${button('data-act="task"',"Start oppgaven",'aria-pressed="false"')}</div>
-              <progress data-t="held" max="${TASK.seconds}" value="0" hidden aria-label="Sekunder i ro"></progress><p data-t="task" role="status"></p></div>
-            <div class="dy-teknikk-row">${button('data-act="fill"',"Fyll litt")}${button('data-act="vent"',"Slipp ut litt")}${button('data-act="hover"',"Finn balansen")}</div>
-            ${slider("breath","Pust",-1.5,1.5,.1,START.breath)}${slider("lead","Bly",4,13,.5,START.lead)}${slider("depth","Dybde",0,30,.5,START.depth)}
-            <p data-t="vest"></p>
-            <h3>Hvorfor for mye bly gjør deg urolig</h3>
-            <div class="dy-teknikk-swing" data-t="swing"></div>
-            <p class="dy-teknikk-small">Modellen regner 1 liter fortrengt vann som 1 kg oppdrift. Den ser bort fra at drakten trykkes sammen og at flasken blir lettere når du bruker gass. Velg bly så du kan holde deg nede med lite gass igjen.</p>
-          </div>
-
-          <div role="tabpanel" id="dy-t-trim" aria-labelledby="dy-t-tab-trim" hidden>
-            <p>Tyngdepunktet er der vekten samler seg. Oppdriftspunktet er der løftet samler seg. Kroppen dreier til oppdriftspunktet står rett over tyngdepunktet.</p>
-            <div class="dy-teknikk-task"><h2>Oppgave</h2><p>Få dykkeren til å ligge vannrett.</p><p data-t="trimtask" role="status"></p></div>
-            ${slider("arms","Armer",0,100,5,TIPPED.arms)}${slider("knees","Knær",0,110,5,TIPPED.knees)}${slider("head","Hode",0,60,5,TIPPED.head)}
-            <div class="dy-teknikk-row">${button('data-pose="standing"',"Stående",'aria-pressed="false"')}${button('data-pose="level"',"Vannrett",'aria-pressed="false"')}${button('data-pose="own"',"Prøv selv",'aria-pressed="true"')}</div>
-            <p data-t="trimtext" aria-live="polite"></p>
-            <p class="dy-teknikk-small">Forenklet: avstanden mellom punktene er tegnet større enn den er. Hvor vekter og flaske sitter, og hvilken drakt du har, betyr også mye. Prøv deg fram i vannet med rolige bevegelser.</p>
-          </div>
-
-          <div role="tabpanel" id="dy-t-kick" aria-labelledby="dy-t-tab-kick" hidden>
-            <p>God avveining og trim gjør sparkene mye lettere.</p>
-            <div class="dy-teknikk-row">${KICKS.map(k=>button(`data-kick="${k.id}"`,k.name,'aria-pressed="false"')).join("")}</div>
-            <h2 data-t="kickname"></h2><p data-t="kicklead"></p>
-            <div class="dy-teknikk-row" role="group" aria-label="Synsvinkel">${VIEWS.map(([id,name])=>button(`data-view="${id}"`,name,'aria-pressed="false"')).join("")}</div>
-            <div class="dy-teknikk-row" role="group" aria-label="Faser" data-t="phases"></div>
-            <p class="dy-teknikk-phase" data-t="phasetext"></p>
-            <div class="dy-teknikk-row" data-t="motion">${button('data-act="pause"',"Pause")}</div>
-            ${slider("speed","Fart på visningen",.2,1.4,.1,.8)}
-            <p><strong>Virvler det opp bunnen?</strong> <span data-t="silt"></span></p>
-          </div>
-        </section>
-        ${CONDITIONS.map(c=>`<section class="dy-teknikk-cond" id="dy-t-${c.id}" data-mode="${c.id}" aria-labelledby="dy-t-${c.id}-h"><h2 id="dy-t-${c.id}-h">${c.name}</h2>${c.extra}<ul>${c.points.map(p=>`<li>${p}</li>`).join("")}</ul></section>`).join("")}
-      </div>
-    </div>`});
+  const tabs=[...TABS.map(([id,label])=>({id,label,html:anchor(id)+LAB[id],below:id==="buoy"?SWING:""})),
+    ...CONDITIONS.map(c=>({id:c.id,label:c.tab,html:anchor(c.id)+conditionHTML(c)}))];
+  return partHTML({id:"teknikk",title:"Teknikk",body:"",stage:stageHTML({id:"teknikk",title:"Teknikk",lead:"Du styrer dykkeren. Dra i bildet for å se rundt.",tabs,bleed:true,
+    scene:`<div class="dy-teknikk-stage" data-t="stage">
+      <svg class="dy-teknikk-drawing" data-t="drawing" viewBox="-290 -270 580 540" role="img" aria-label="Tegning av dykkeren"></svg>
+      <canvas data-t="canvas" tabindex="0" role="img" aria-label="Dykkeren i 3D. Dra eller bruk piltastene for å se rundt."></canvas>
+      <span class="dy-teknikk-force is-up" data-t="uplabel" hidden>Løft</span><span class="dy-teknikk-force" data-t="downlabel" hidden>Vekt</span>
+      <div class="dy-teknikk-hud"><p data-t="state" role="status"></p>
+        <p class="dy-teknikk-key" data-t="key" hidden><span class="is-b">Oppdriftspunkt</span><span class="is-g">Tyngdepunkt</span></p></div>
+    </div>`})});
 }
 
 export function mount(root,{del=""}={}){
@@ -98,9 +91,9 @@ export function mount(root,{del=""}={}){
   const press=(selector,wanted,key)=>{for(const b of page.querySelectorAll(selector))b.setAttribute("aria-pressed",String(b.dataset[key]===wanted))};
   // Live regions are only rewritten when the words change.
   const say=(name,text)=>{const element=find(name);if(element.textContent!==text)element.textContent=text};
-  const narrow=matchMedia("(max-width: 760px)"),world=find("world"),stage=find("stage"),drawing=find("drawing"),canvas=find("canvas");
+  const narrow=matchMedia("(max-width: 900px)"),stage=find("stage"),drawing=find("drawing"),canvas=find("canvas");
 
-  let tab="buoy",mode="buoy",view=null,stopped=false,clock=0,last=0,frame=0,timer=0,visible=true;
+  let mode="buoy",view=null,stopped=false,clock=0,last=0,frame=0,timer=0,visible=true;
   const buoy={...START,air:airToHover(START)};
   let task=false,held=0,done=false;
   const trim={...TIPPED};let posture="own";
@@ -235,37 +228,18 @@ export function mount(root,{del=""}={}){
   const watcher=new IntersectionObserver(entries=>{visible=entries.at(-1).isIntersecting;wake()});
   watcher.observe(stage);document.addEventListener("visibilitychange",wake);
 
-  // ---- Which part of the page is being read ----
-  const sections=[...page.querySelectorAll("[data-mode]")];
-  const setMode=wanted=>{
-    const next=wanted==="lab"?tab:wanted;
-    if(next===mode)return;
+  // ---- Which tab is shown ----
+  const setMode=next=>{
     mode=next;torch=false;press('[data-act="torch"]',"","act");
     for(const b of page.querySelectorAll('[data-act="torch"]'))b.textContent="Tenn lykta";
     for(const name of ["uplabel","downlabel"])find(name).hidden=true;
-    refresh();
+    hud();draw();
   };
-  const follow=()=>{
-    const line=innerHeight*(narrow.matches?.8:.55);
-    setMode((sections.findLast(s=>s.getBoundingClientRect().top<line)||sections[0]).dataset.mode);
-  };
-  function chooseTab(id,focus){
-    tab=id;
-    for(const b of page.querySelectorAll("[data-tab]")){
-      const on=b.dataset.tab===id;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;
-      page.querySelector(`#dy-t-${b.dataset.tab}`).hidden=!on;
-      if(on&&focus)b.focus();
-    }
-    setMode("lab");
-  }
 
   const click=event=>{
     const target=event.target.closest?.("button");
     if(!target)return;
-    const {act:what,pose:wanted,kick:id,view:angleName,phase,tab:picked,way:direction}=target.dataset;
-    const section=target.closest("[data-mode]");
-    if(picked)return chooseTab(picked);
-    if(section)setMode(section.dataset.mode);
+    const {act:what,pose:wanted,kick:id,view:angleName,phase,way:direction}=target.dataset;
     if(id)chooseKick(id);
     else if(angleName){side=angleName;press("[data-view]",side,"view")}
     else if(phase!==undefined){u=still(Number(phase));if(!calm)setPaused(true);showPhase()}
@@ -288,7 +262,6 @@ export function mount(root,{del=""}={}){
     if(!name)return;
     const value=Number(event.target.value);
     if(name==="speed")return showSpeed();
-    setMode(event.target.closest("[data-mode]").dataset.mode);
     if(name==="deep"){deep=value;out("deep",`${num(deep)} m`)}
     else if(name in trim){trim[name]=value;posture="own";showTrim()}
     else{
@@ -298,36 +271,28 @@ export function mount(root,{del=""}={}){
     }
     refresh();
   };
-  const keys=event=>{
-    const at=TABS.findIndex(([id])=>id===event.target.dataset?.tab),step={ArrowRight:1,ArrowLeft:-1}[event.key];
-    if(at<0||!step)return;
-    event.preventDefault();chooseTab(TABS[(at+step+TABS.length)%TABS.length][0],true);
-  };
-  let scrolled=0;
-  const scroll=()=>{scrolled||=requestAnimationFrame(()=>{scrolled=0;follow()})};
   const resize=()=>{if(calm||!visible)draw()};
-  page.addEventListener("click",click);page.addEventListener("input",change);page.addEventListener("keydown",keys);
-  addEventListener("scroll",scroll,{passive:true});addEventListener("resize",resize);
+  page.addEventListener("click",click);page.addEventListener("input",change);addEventListener("resize",resize);
 
-  // A link may name one of the tabs, #/dykking/teknikk?del=trim.
-  if(TABS.some(([id])=>id===del))chooseTab(del);
   buoyText();showTrim();chooseKick(kick.id);showSpeed();out("deep",`${num(deep)} m`);
   if(calm){find("motion").hidden=true;input("speed").closest("label").hidden=true}
-  hud();draw();wake();
+  // A link may name one of the tabs, #/dykking/teknikk?del=trim.
+  const tabs=bindTabs(page,{del,onChange:setMode});
+  wake();
 
   // The drawing stays until the 3D picture is ready, and for good if it never is.
-  import("./teknikk-scene.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d").then(async module=>{
+  import("./teknikk-scene.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e").then(async module=>{
     if(stopped)return;
-    const created=await module.createStage(canvas,{shift:()=>narrow.matches?0:.19,lost:()=>{view?.dispose();view=null;stage.classList.remove("is-live");draw()}});
+    const created=await module.createStage(canvas,{shift:()=>narrow.matches?0:Math.min(canvas.clientWidth<1100?.24:.16,page.querySelector(".dy-s-body").getBoundingClientRect().right/canvas.clientWidth/2+.02),lost:()=>{view?.dispose();view=null;stage.classList.remove("is-live");draw()}});
     if(stopped)return created.dispose();
     view=created;view.onDrag=()=>{if(calm)draw()};
     stage.classList.add("is-live");draw();
-  }).catch(error=>{if(!stopped){console.warn("3D scene unavailable",error);stage.classList.add("is-flat")}});
+  }).catch(error=>{if(!stopped){console.warn("3D scene unavailable",error);page.classList.add("is-flat")}});
 
   return ()=>{
-    stopped=true;cancelAnimationFrame(frame);cancelAnimationFrame(scrolled);clearInterval(timer);watcher.disconnect();
-    document.removeEventListener("visibilitychange",wake);removeEventListener("scroll",scroll);removeEventListener("resize",resize);
-    page.removeEventListener("click",click);page.removeEventListener("input",change);page.removeEventListener("keydown",keys);
+    stopped=true;cancelAnimationFrame(frame);clearInterval(timer);watcher.disconnect();tabs.destroy();
+    document.removeEventListener("visibilitychange",wake);removeEventListener("resize",resize);
+    page.removeEventListener("click",click);page.removeEventListener("input",change);
     view?.dispose();view=null;
   };
 }

@@ -1,6 +1,6 @@
 // What it takes to build the projects: which builds there are (from data/projects.json), and their
 // shopping list, made parts and tools (from assets/builds/<slug>/build.json). No DOM here.
-import {projectLocalFileURL,scrappedReasons} from "../components/project-card.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {projectLocalFileURL,scrappedReasons} from "../components/project-card.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
 
 export const STORE_KEY="folk.verksted.v1";
 const BUILD_PAGE=/^\.\/assets\/builds\/index\.html\?modell=([a-z0-9][a-z0-9-]*)$/;

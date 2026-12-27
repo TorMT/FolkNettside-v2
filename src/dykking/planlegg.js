@@ -1,10 +1,10 @@
 // Planning the dive: one plan from the cylinder to the surface, own use, terms and lists.
-import {partHTML,esc,num,animate,reducedMotion} from "./dive-part.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {mountSwimmer,RIGHT,LEFT} from "./portal-scene.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {pressureAt} from "./dive-physics.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {notePlan} from "./portal-progress.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {slider,setSlider,cylinderSVG,drawLayers} from "./planlegg-felles.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
-import {plan,sample,ownRate,START_PLAN,STOP_DEPTH,STOP_MINUTES} from "./planlegg-model.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {partHTML,stageHTML,bindTabs,esc,num,animate,reducedMotion} from "./dive-part.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {mountSwimmer,RIGHT,LEFT} from "./portal-scene.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {pressureAt} from "./dive-physics.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {notePlan} from "./portal-progress.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {slider,setSlider,cylinderSVG,drawLayers} from "./planlegg-felles.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {plan,sample,ownRate,START_PLAN,STOP_DEPTH,STOP_MINUTES} from "./planlegg-model.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
 
 const CYLINDERS=[[10,"10 l"],[12,"12 l"],[15,"15 l"],[14,"2 × 7 l"],[24,"2 × 12 l"]];
 const WHEN={2:"Halvparten brukes når dere kan gå opp hvor som helst underveis og likevel komme trygt i land eller til båten.",
@@ -26,16 +26,8 @@ const READY=["Jeg er frisk, uten forkjølelse, og kan trykkutjevne.","Jeg er uth
 
 const cylinderButtons=p=>`<div class="dy-control"><span id="dy-planlegg-cyl">Flaske</span><div class="dy-planlegg-row" role="group" aria-labelledby="dy-planlegg-cyl">${CYLINDERS.map(([litres,name])=>`<button type="button" class="dy-button" data-cylinder="${litres}" aria-pressed="${litres===p.cylinder}">${name}</button>`).join("")}</div></div>`;
 
-// The top of the page: the numbers that steer the dive beside the dive itself.
-const stageHTML=p=>`<section class="dy-stage dy-planlegg-scene" aria-labelledby="dy-planlegg-title">
-    <div class="dy-stage-side"><h1 id="dy-planlegg-title">Planlegg dykket</h1><p>Sett inn dine egne tall, og se hvor mye luft som går til turen ut, turen tilbake og oppstigningen.</p>
-      ${cylinderButtons(p)}
-      ${slider("start","Trykk før dykket",{min:40,max:300,step:5,value:p.start,unit:"bar"})}
-      ${slider("rate","Ditt forbruk på overflaten",{min:10,max:40,value:p.rate,unit:"l/min"})}
-      ${slider("depth","Dybde",{min:6,max:30,value:p.depth,unit:"m"})}
-      <p class="dy-planlegg-key" data-key aria-live="polite"></p>
-    </div>
-    <div class="dy-stage-view dy-planlegg-water" data-water>
+// The dive as the reader's numbers draw it.
+const waterHTML=()=>`<div class="dy-planlegg-water" data-water>
       <svg data-profile role="img" aria-label="Snitt av dykket: ned, langs bunnen, snu og opp">
         <path data-sea fill="url(#dy-planlegg-sea)"/><defs><linearGradient id="dy-planlegg-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1481ad"/><stop offset=".55" stop-color="#0b4766"/><stop offset="1" stop-color="#051c2c"/></linearGradient></defs>
         <path data-surface fill="none" stroke="#bfe6f7" stroke-width="3" stroke-linecap="round"/>
@@ -54,62 +46,67 @@ const stageHTML=p=>`<section class="dy-stage dy-planlegg-scene" aria-labelledby=
       <p class="dy-planlegg-problem" data-dive-problem></p>
       <div class="dy-planlegg-time"><button type="button" class="dy-button" data-play aria-pressed="false">Pause</button>
         ${slider("time","Tid i dykket",{min:0,max:30,step:.1,value:0,unit:"min",digits:1})}</div>
-    </div>
-  </section>`;
+    </div>`;
 
 const list=items=>`<ul class="dy-planlegg-list">${items.map(item=>`<li>${esc(item)}</li>`).join("")}</ul>`;
+const shareButtons=`<div class="dy-control"><span id="dy-planlegg-share">Regel for når dere snur</span><div class="dy-planlegg-row" role="group" aria-labelledby="dy-planlegg-share"><button type="button" class="dy-button" data-share="2" aria-pressed="true">Halvparten</button><button type="button" class="dy-button" data-share="3" aria-pressed="false">Tredjedel</button></div></div>`;
 
 export function pageHTML(){
   const p=START_PLAN;
-  return partHTML({id:"planlegg",title:"Planlegg dykket",stage:stageHTML(p),body:`
-  <section aria-labelledby="dy-planlegg-ready"><h2 id="dy-planlegg-ready">Er du klar?</h2>
-    <p>Gå gjennom punktene før hver dykkedag. Ett nei betyr at du venter, eller spør lege eller dykkeleder.</p>
-    <ul class="dy-planlegg-ready">${READY.map(text=>`<li><label><input type="checkbox"><span>${esc(text)}</span></label></li>`).join("")}</ul>
-  </section>
-  <section aria-labelledby="dy-planlegg-air"><h2 id="dy-planlegg-air">Lufta i flaska</h2>
-    <p>Tallene du starter med er eksempler. Bytt dem ut med dine egne. Her ser du hva hver del av lufta skal brukes til.</p>
-    <div class="dy-planlegg-grid">
-      <div>
-        ${slider("divers","Dykkere som skal ha luft på vei opp",{min:1,max:3,value:p.divers,unit:""})}
-        <details class="dy-planlegg-more"><summary>Antakelser for minimumstrykket</summary>
-          ${slider("minutes","Minutter fra bunnen til overflaten, med problemløsing",{min:4,max:20,value:p.minutes,unit:"min"})}
-          ${slider("ascentDepth","Snittdybde på vei opp",{min:3,max:30,value:p.ascentDepth,unit:"m"})}
-          <p>Snittdybden følger halve dybden til du flytter den selv. Forbruket er ofte høyere når noe har gått galt. Øk det hvis du er i tvil.</p>
-        </details>
-        <div class="dy-control"><span id="dy-planlegg-share">Regel for når dere snur</span><div class="dy-planlegg-row" role="group" aria-labelledby="dy-planlegg-share"><button type="button" class="dy-button" data-share="2" aria-pressed="true">Halvparten</button><button type="button" class="dy-button" data-share="3" aria-pressed="false">Tredjedel</button></div></div>
-        <p data-when></p>
-      </div>
-      <div class="dy-planlegg-bottle">
-        ${cylinderSVG("dy-planlegg-main","Flaske delt i soner")}
-        <ul class="dy-planlegg-zones" data-zones aria-live="polite"></ul>
-      </div>
-    </div>
-    <p class="dy-planlegg-problem" data-problem role="status"></p>
-    <h3>Slik er det regnet</h3><ol class="dy-planlegg-sums" data-sums></ol>
-    <p>Regnestykket sier bare hvor lenge lufta rekker. Nitrogenet setter en egen grense for tiden. Finn den i tabellen eller computeren din, og bruk den korteste. 30 meter er grensen for CMAS P2.</p>
-    <p><a class="dy-link" href="#/diverse/diving">Finn et sted på dykkekartet</a></p>
-  </section>
-  <section aria-labelledby="dy-planlegg-dive"><h2 id="dy-planlegg-dive">Dykket fra start til slutt</h2>
-    <p>Dykket øverst på siden er tegnet ut fra tallene dine, med ${STOP_MINUTES} minutter sikkerhetsstopp på ${STOP_DEPTH} meter. Dra i tiden der for å følge trykket.</p>
-    <div class="dy-planlegg-grid is-dive" data-dive><ol class="dy-planlegg-points" data-points></ol>
-      <div class="dy-planlegg-meters">${cylinderSVG("dy-planlegg-live","Flaske med lufta som er igjen")}</div></div>
-  </section>
-  <section aria-labelledby="dy-planlegg-own"><h2 id="dy-planlegg-own">Finn ditt eget forbruk</h2>
-    <p>Bruk et rolig dykk du har gjort, der du vet snittdybden. Forbruket varierer fra dag til dag, så mål flere ganger.</p>
-    <div class="dy-planlegg-grid"><div>
-      ${slider("ownStart","Trykk før",{min:50,max:300,step:5,value:200,unit:"bar"})}
-      ${slider("ownEnd","Trykk etter",{min:0,max:300,step:5,value:80,unit:"bar"})}
-      ${slider("ownMinutes","Tid under vann",{min:5,max:90,value:40,unit:"min"})}
-      ${slider("ownDepth","Snittdybde",{min:2,max:30,value:10,unit:"m"})}
-    </div><div aria-live="polite"><p class="dy-planlegg-big" data-own></p><p data-own-sum></p>
-      <button type="button" class="dy-button is-main" data-use>Bruk i planen</button><p data-used></p></div></div>
-  </section>
-  <section aria-labelledby="dy-planlegg-terms"><h2 id="dy-planlegg-terms">Ord du må kunne</h2>
-    <dl class="dy-planlegg-terms">${TERMS.map(([term,text])=>`<div><dt>${term}</dt><dd>${text}</dd></div>`).join("")}</dl>
-  </section>
-  <section aria-labelledby="dy-planlegg-before"><h2 id="dy-planlegg-before">Før dere går i vannet</h2>
-    <div class="dy-planlegg-grid"><div><h3>Alarmplan</h3>${list(ALARM)}</div><div><h3>Sjekk av makker</h3>${list(CHECK)}</div></div>
-  </section>`});
+  const tabs=[
+    {id:"plan",label:"Plan",html:`<div class="dy-planlegg-key" data-key aria-live="polite"></div>
+      ${cylinderButtons(p)}
+      ${slider("start","Trykk før dykket",{min:40,max:300,step:5,value:p.start,unit:"bar"})}
+      ${slider("rate","Ditt forbruk på overflaten",{min:10,max:40,value:p.rate,unit:"l/min"})}
+      ${slider("depth","Dybde",{min:6,max:30,value:p.depth,unit:"m"})}`,
+    below:`<section aria-labelledby="dy-planlegg-dive"><h2 id="dy-planlegg-dive">Dykket fra start til slutt</h2>
+      <p>Dykket øverst på siden er tegnet ut fra tallene dine, med ${STOP_MINUTES} minutter sikkerhetsstopp på ${STOP_DEPTH} meter. Dra i tiden der for å følge trykket.</p>
+      <div class="dy-planlegg-grid is-dive" data-dive><ol class="dy-planlegg-points" data-points></ol>
+        <div class="dy-planlegg-meters">${cylinderSVG("dy-planlegg-live","Flaske med lufta som er igjen")}</div></div>
+    </section>
+    <section aria-labelledby="dy-planlegg-terms"><h2 id="dy-planlegg-terms">Ord du må kunne</h2>
+      <dl class="dy-planlegg-terms">${TERMS.map(([term,text])=>`<div><dt>${term}</dt><dd>${text}</dd></div>`).join("")}</dl>
+    </section>`},
+    {id:"gass",label:"Gass",html:`${slider("divers","Dykkere som skal ha luft på vei opp",{min:1,max:3,value:p.divers,unit:""})}
+      ${shareButtons}
+      <p data-when></p>
+      <details class="dy-planlegg-more"><summary>Antakelser for minimumstrykket</summary>
+        ${slider("minutes","Minutter fra bunnen til overflaten, med problemløsing",{min:4,max:20,value:p.minutes,unit:"min"})}
+        ${slider("ascentDepth","Snittdybde på vei opp",{min:3,max:30,value:p.ascentDepth,unit:"m"})}
+        <p>Snittdybden følger halve dybden til du flytter den selv. Forbruket er ofte høyere når noe har gått galt. Øk det hvis du er i tvil.</p>
+      </details>
+      <p class="dy-planlegg-problem" data-problem role="status"></p>`,
+    below:`<section aria-labelledby="dy-planlegg-air"><h2 id="dy-planlegg-air">Lufta i flaska</h2>
+      <p>Tallene du starter med er eksempler. Bytt dem ut med dine egne. Her ser du hva hver del av lufta skal brukes til.</p>
+      <h3>Slik er det regnet</h3><ol class="dy-planlegg-sums" data-sums></ol>
+      <p>Regnestykket sier bare hvor lenge lufta rekker. Nitrogenet setter en egen grense for tiden. Finn den i tabellen eller computeren din, og bruk den korteste. 30 meter er grensen for CMAS P2.</p>
+      <p><a class="dy-link" href="#/diverse/diving">Finn et sted på dykkekartet</a></p>
+    </section>
+    <section aria-labelledby="dy-planlegg-own"><h2 id="dy-planlegg-own">Finn ditt eget forbruk</h2>
+      <p>Bruk et rolig dykk du har gjort, der du vet snittdybden. Forbruket varierer fra dag til dag, så mål flere ganger.</p>
+      <div class="dy-planlegg-grid"><div>
+        ${slider("ownStart","Trykk før",{min:50,max:300,step:5,value:200,unit:"bar"})}
+        ${slider("ownEnd","Trykk etter",{min:0,max:300,step:5,value:80,unit:"bar"})}
+        ${slider("ownMinutes","Tid under vann",{min:5,max:90,value:40,unit:"min"})}
+        ${slider("ownDepth","Snittdybde",{min:2,max:30,value:10,unit:"m"})}
+      </div><div aria-live="polite"><p class="dy-planlegg-big" data-own></p><p data-own-sum></p>
+        <button type="button" class="dy-button" data-use>Bruk i planen</button><p data-used></p></div></div>
+    </section>`},
+    {id:"klar",label:"Klar til dykk",html:`<h2 id="dy-planlegg-ready">Er du klar?</h2>
+      <p>Gå gjennom punktene før hver dykkedag. Ett nei betyr at du venter, eller spør lege eller dykkeleder.</p>
+      <ul class="dy-planlegg-ready">${READY.map(text=>`<li><label><input type="checkbox"><span>${esc(text)}</span></label></li>`).join("")}</ul>`,
+    below:`<section aria-labelledby="dy-planlegg-before"><h2 id="dy-planlegg-before">Før dere går i vannet</h2>
+      <div class="dy-planlegg-grid"><div><h3>Alarmplan</h3>${list(ALARM)}</div><div><h3>Sjekk av makker</h3>${list(CHECK)}</div></div>
+    </section>`}
+  ];
+  // The gas tab shows the cylinder in zones in place of the dive.
+  const scene=`${waterHTML()}
+    <div class="dy-planlegg-bottle" data-bottle hidden>
+      ${cylinderSVG("dy-planlegg-main","Flaske delt i soner")}
+      <ul class="dy-planlegg-zones" data-zones aria-live="polite"></ul>
+    </div>`;
+  return partHTML({id:"planlegg",title:"Planlegg dykket",body:"",stage:stageHTML({id:"planlegg",title:"Planlegg dykket",
+    lead:"Sett inn dine egne tall, og se hvor mye luft som går til turen ut, turen tilbake og oppstigningen.",tabs,scene})});
 }
 
 const polar=(angle,r)=>{const a=(angle-90)*Math.PI/180;return `${(80+r*Math.cos(a)).toFixed(1)} ${(80+r*Math.sin(a)).toFixed(1)}`};
@@ -117,7 +114,7 @@ const gaugeAngle=bar=>-135+Math.max(0,Math.min(300,bar))*.9;
 const arc=(from,to,r)=>`M${polar(from,r)}A${r} ${r} 0 ${to-from>180?1:0} 1 ${polar(to,r)}`;
 const minutes=value=>`${num(Math.floor(value+1e-9))} min`;
 
-export function mount(root){
+export function mount(root,{del=""}={}){
   const find=selector=>root.querySelector(selector),data=name=>find(`[data-${name}]`);
   const state={...START_PLAN};
   const main=find(".dy-planlegg-bottle .dy-tank"),live=find(".dy-planlegg-meters .dy-tank");
@@ -132,7 +129,7 @@ export function mount(root){
   // x is time and y is depth, so the line is the dive as a logbook draws it. The gauge stands above the surface.
   const water=data("water"),swimmer=data("swimmer"),diver=mountSwimmer(swimmer);
   let width=600,height=500,top=120;
-  const x=time=>46+time/result.total*(width-92),y=depth=>top+depth/30*(height-top-118);
+  const x=time=>56+time/result.total*(width-112),y=depth=>top+depth/30*(height-top-140);
   const route=until=>{
     let path=`M${x(0)} ${y(0)}`;
     for(const leg of result.legs){
@@ -156,11 +153,11 @@ export function mount(root){
     find('[data-in="time"]').setAttribute("aria-valuetext",`${num(time,1)} minutter. ${what}, ${num(now.depth)} meter, ${num(Math.max(0,now.bar))} bar`);
   };
   const drawWater=()=>{
-    width=water.clientWidth||width;height=water.clientHeight||height;top=width<520?104:136;
+    width=water.clientWidth||width;height=water.clientHeight||height;top=width<520?128:160;
     data("profile").setAttribute("viewBox",`0 0 ${width} ${height}`);
     const wave=`M0 ${top}${Array.from({length:Math.ceil(width/80)},(_,i)=>`Q${i*80+20} ${top-7} ${i*80+40} ${top}T${i*80+80} ${top}`).join("")}`;
     data("surface").setAttribute("d",wave);data("sea").setAttribute("d",`${wave}V${height}H0Z`);
-    data("scale").innerHTML=[10,20,30].map(metres=>`<path d="M0 ${y(metres)}H${width}" stroke="#fff" stroke-opacity=".12" stroke-width="2"/><text x="8" y="${y(metres)-6}" fill="#b9d6e3" font-size="14">${metres} m</text>`).join("");
+    data("scale").innerHTML=[10,20,30].map(metres=>`<path d="M0 ${y(metres)}H${width}" stroke="#fff" stroke-opacity=".12" stroke-width="2"/><text x="36" y="${y(metres)-6}" fill="#b9d6e3" font-size="14">${metres} m</text>`).join("");
   };
   const drawDive=()=>{
     const note=data("dive-problem");
@@ -198,7 +195,7 @@ export function mount(root){
       +zone("repeating-linear-gradient(45deg,#ffb35c 0 4px,#5a4a3a 4px 8px)",`Minimumstrykk${divers>1?` for ${divers}`:""}`,minimum.use,usable>0?"Oppstigningen starter senest her":`Flaska har bare ${start} bar`);
     const warning=result.legs&&result.ascentMinutes>state.minutes?` Den tegnede oppstigningen med stopp tar ${num(result.ascentMinutes,1)} minutter, men du har bare regnet med ${state.minutes}. Øk tiden under antakelsene.`:"";
     data("problem").textContent=result.problem+warning;
-    data("key").innerHTML=result.legs?`Snu på <strong>${turn} bar</strong>. Minimumstrykk <strong>${minimum.use} bar</strong>.`:esc(result.problem);
+    data("key").innerHTML=result.legs?`<p><span>Snu på</span> <strong>${turn} bar</strong></p><p><span>Minimumstrykk</span> <strong>${minimum.use} bar</strong></p>`:`<p class="dy-planlegg-problem">${esc(result.problem)}</p>`;
     const lines=[
       `<strong>Minimumstrykk.</strong> ${num(rate)} l/min × ${divers} × ${num(pressureAt(state.ascentDepth),1)} bar × ${state.minutes} min = ${num(minimum.litres)} liter. ${num(minimum.litres)} liter / ${cylinder} l = ${num(minimum.bar,1)} bar. Det rundes opp til nærmeste 5, og aldri under 50: <strong>${minimum.use} bar</strong>.`];
     if(usable>0){
@@ -256,6 +253,7 @@ export function mount(root){
   };
   root.addEventListener("input",input);root.addEventListener("click",click);
   draw();drawOwn();
-  return ()=>{loop.stop();sizes.disconnect();diver.stop();root.removeEventListener("input",input);root.removeEventListener("click",click)};
+  const tabs=bindTabs(root,{del,onChange:id=>{water.hidden=id==="gass";data("bottle").hidden=id!=="gass"}});
+  return ()=>{tabs.destroy();loop.stop();sizes.disconnect();diver.stop();root.removeEventListener("input",input);root.removeEventListener("click",click)};
 }
 
