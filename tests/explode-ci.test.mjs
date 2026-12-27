@@ -13,7 +13,10 @@ const TOLERANCE=.0025;
  * Collisions that are known and not yet solved by the planner. They must not get worse; take the line out when
  * the plan is clean. {model:{pairs,depth (share of the longest side)}}
  */
-const KNOWN={};
+const KNOWN={
+  // The frame of the corking machine stays (context): caps, chutes and bottles leave about 12 mm into it.
+  "builds/korkemagasin":{pairs:9,depth:.004}
+};
 const stored=new Map(sceneModels().map(item=>[item.model,item]));
 
 for(const model of modelList()){

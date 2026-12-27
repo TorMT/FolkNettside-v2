@@ -122,7 +122,7 @@ export async function mountKisssoftPair3D(target,model){
    }
    renderer.render(scene,camera);
  };
- const apart=createGearExplode({THREE,target,update:()=>explodePair(),
+ const apart=createGearExplode({THREE,target,camera,controls:orbit,update:()=>explodePair(),
    units:[{id:"drivende",object:gears[0]},{id:"drevet",object:gears[1]}],
    rest:()=>{
      const turned=gears.map(gear=>gear.rotation.z);

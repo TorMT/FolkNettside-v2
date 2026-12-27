@@ -158,7 +158,7 @@ export async function mountKisssoft3D(target,model){
    draw();
  };
  // What comes apart as one: each gear, the ring with its teeth, and every piece of carrier and casing.
- const apart=createGearExplode({THREE,target,update:()=>updateAssembly(),units:[
+ const apart=createGearExplode({THREE,target,camera,controls,update:()=>updateAssembly(),units:[
    {id:"sol",object:layers.sun.children[0]},
    ...planetGroups.map((object,i)=>({id:"planet "+(i+1),object})),
    {id:"krans",objects:[...layers.ring.children]},

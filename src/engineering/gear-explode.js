@@ -8,7 +8,7 @@ import {placeAt} from "../model/explode-plan.js";
  * rest() which puts every rotation where it is at the start and gives a function that puts them back,
  * and update() which lays the view out again.
  */
-export function createGearExplode({THREE,target,units,rest=()=>()=>{},update}){
+export function createGearExplode({THREE,target,camera,controls,units,rest=()=>()=>{},update}){
   const list=units.map(unit=>({id:unit.id,objects:unit.objects||[unit.object]}));
   const homes=new Map(list.flatMap(unit=>unit.objects.map(object=>[object,object.position.clone()])));
   const status=document.createElement("p");
@@ -47,14 +47,33 @@ export function createGearExplode({THREE,target,units,rest=()=>()=>{},update}){
     if(state==="ready")update();
   }});
   const offset=[0,0,0];
+  // The camera backs off as the parts spread, and looks at the middle of them.
+  let was=null;
+  function frame(){
+    const box=new THREE.Box3();
+    for(const unit of list)for(const object of unit.objects){object.updateWorldMatrix(true,true);box.expandByObject(object)}
+    const now={centre:box.getCenter(new THREE.Vector3()),size:box.getSize(new THREE.Vector3()).length()};
+    if(was){
+      const away=camera.position.clone().sub(controls.target).multiplyScalar(now.size/was.size);
+      controls.target.add(now.centre).sub(was.centre);
+      camera.position.copy(controls.target).add(away);
+      controls.update();
+    }
+    was=now;
+  }
   return {
     /** Lays the units out for a slider value 0..1. False while there is no plan: lay them out as before. */
     place(value){
       const plan=value>0?client.get():null;
+      if(plan&&!was){
+        for(const unit of list)for(const object of unit.objects)object.position.copy(homes.get(object));
+        frame();
+      }
       for(const unit of list)for(const object of unit.objects){
         object.position.copy(homes.get(object));
         if(plan){placeAt(plan,unit.id,value,offset);object.position.x+=offset[0];object.position.y+=offset[1];object.position.z+=offset[2]}
       }
+      if(was)frame();
       return value===0||Boolean(plan);
     },
     dispose(){client.dispose();status.remove()}

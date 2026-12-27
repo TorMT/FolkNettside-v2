@@ -57,8 +57,10 @@ export async function mount({stage, msg, pick, explode, groups, views}) {
   const setView = name => {
     const r = radius * 4.2;
     const dirs = {iso: [0.55, 0.62, 0.75], top: [0.0001, 1, 0.0001], side: [0, 0.18, 1]};
-    const v = new THREE.Vector3(...(dirs[name] || dirs.iso)).normalize().multiplyScalar(r * (1 + explodeAmount * 0.9));
-    camera.position.copy(v); controls.target.set(0, 0, 0); controls.update();
+    const v = new THREE.Vector3(...(dirs[name] || dirs.iso)).normalize().multiplyScalar(r);
+    const open = bounds();
+    camera.position.copy(v).multiplyScalar(open.size / assembled).add(open.centre); controls.target.copy(open.centre); controls.update();
+    shown = open.size;
   };
 
   msg.remove();
@@ -76,6 +78,20 @@ export async function mount({stage, msg, pick, explode, groups, views}) {
 
   /* explode */
   let explodeAmount = 0;
+  const bounds = () => {
+    root.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(model);
+    return {centre: box.getCenter(new THREE.Vector3()), size: box.getSize(new THREE.Vector3()).length() * (1 + 0.25 * explodeAmount)};
+  };
+  const assembled = bounds().size;
+  let shown = assembled;
+  /* The camera backs off as the model grows, and looks at the middle of what there is. */
+  const follow = () => {
+    const open = bounds();
+    camera.position.sub(controls.target).multiplyScalar(open.size / shown).add(open.centre);
+    controls.target.copy(open.centre); controls.update();
+    shown = open.size;
+  };
   /* Which way each part can leave without going through another: a stored plan when there is one, else worked out
      in a worker the first time the slider is used. Until it is there the parts spread from the middle. */
   const planner = createExplodeClient({
@@ -102,13 +118,12 @@ export async function mount({stage, msg, pick, explode, groups, views}) {
       if (plan) p.mesh.position.copy(p.home).add(new THREE.Vector3(...placeAt(plan, p.node, explodeAmount, offset)));
       else p.mesh.position.copy(p.home).addScaledVector(p.local, explodeAmount);
     }
+    follow();
     dirty = true;
   };
   explode.disabled = false;
   explode.addEventListener("input", () => {
-    const before = 1 + explodeAmount * 0.9;
     explodeAmount = explode.value / 100; applyExplode();
-    camera.position.multiplyScalar((1 + explodeAmount * 0.9) / before); controls.update();
   });
 
   /* groups */
