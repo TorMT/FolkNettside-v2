@@ -73,6 +73,7 @@
 .home-updates a:hover strong{color:var(--ps-accent)}
 .home-updates strong{font-weight:600}.home-updates time,.home-updates span{color:#b9c3cb}
 .home-updates span{grid-column:1/-1;font-size:14px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+@media(min-width:1001px) and (max-height:900px){.home-updates li:nth-child(n+3){display:none}}
 @media(max-width:1000px){
   .home{grid-template-columns:minmax(0,1fr)}
   .home-areas{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:stretch;grid-row:3;border-top:1px solid rgb(255 255 255/.25)}

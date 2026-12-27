@@ -54,6 +54,8 @@ export function mountHome(root,{projects=[],updates=Promise.resolve([]),allows=(
   const reduced=document.documentElement.dataset.motion==="reduced"||matchMedia("(prefers-reduced-motion: reduce)").matches;
   let index=modelOfTheDay(models.length,date),engine=null,canvas=null,turn=0,disposed=false,noWebGL=false,ticking=0,seconds=0,paused=false,held=false;
 
+  // The model keeps above the box of updates, which reaches in under it.
+  const underUpdates=()=>{const box=$("updates");return box.hidden?0:Math.max(0,stage.getBoundingClientRect().bottom-box.getBoundingClientRect().top)};
   const pause=$("pause"),live=$("live"),saves=navigator.connection?.saveData;
   // Someone about to follow a link keeps the project it leads to.
   const aiming=()=>[$("open"),$("link")].some(link=>link.matches(":hover")||link===document.activeElement);
@@ -105,7 +107,7 @@ export function mountHome(root,{projects=[],updates=Promise.resolve([]),allows=(
     const target=canvas=document.createElement("canvas");
     target.className="ps-canvas";stage.append(target);
     import("../projects/scene-engine.js").then(module=>mine===turn&&!disposed?module.createProjectScene(target,scene,{reduced,assembly:true,whole:true,
-      free:narrow=>narrow?{left:8,right:8,top:8,bottom:8}:{left:target.clientWidth*.42,right:target.clientWidth*.16,top:76,bottom:target.clientHeight*.22},
+      free:narrow=>narrow?{left:8,right:8,top:8,bottom:8}:{left:target.clientWidth*.42,right:target.clientWidth*.16,top:76,bottom:Math.max(target.clientHeight*.1,underUpdates()+12)},
       offset:narrow=>narrow?{x:0,y:0}:{x:.1,y:0}}):null).then(created=>{
       if(!created)return;
       if(mine!==turn||disposed){created.dispose();return}
