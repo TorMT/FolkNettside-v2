@@ -1,6 +1,6 @@
 // Text part of the LaTeX preview. Only known commands become markup, unknown
 // ones are dropped and their text is kept, and all text is escaped.
-import {escapeHTML} from "./utils.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
+import {escapeHTML} from "./utils.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
 
 const SIZES={tiny:"small",scriptsize:"small",footnotesize:"small",small:"small",normalsize:"",
   large:"large",Large:"xlarge",LARGE:"xxlarge",huge:"xxlarge",Huge:"huge"};

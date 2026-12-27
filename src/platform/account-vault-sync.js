@@ -4,7 +4,7 @@
  * Authentication uses the single site Google session; no OAuth prompts here.
  * No passphrase or derived key is persisted or sent to Google Drive.
  */
-import {getGoogleAccessToken,getGoogleSessionSnapshot} from "./google-session.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
+import {getGoogleAccessToken,getGoogleSessionSnapshot} from "./google-session.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
 
 const BASE="https://www.googleapis.com/drive/v3/files";
 const UPLOAD="https://www.googleapis.com/upload/drive/v3/files";

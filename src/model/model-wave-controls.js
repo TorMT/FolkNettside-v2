@@ -1,9 +1,9 @@
-import {norwegianMessage} from "../engineering/messages.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
-import {normaliseWaveCase,waveObservationsCSV} from "./wave-core.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
-import {parseMotionRAOCSV} from "./motion-rao.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
-import {legacyAddedWaveResistance,legacyMorisonWaveForce} from "./wave-concept-estimates.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
+import {norwegianMessage} from "../engineering/messages.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
+import {normaliseWaveCase,waveObservationsCSV} from "./wave-core.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
+import {parseMotionRAOCSV} from "./motion-rao.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
+import {legacyAddedWaveResistance,legacyMorisonWaveForce} from "./wave-concept-estimates.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
 import {appendWaveRecord,importWaveCSV,readWaveCollection,
-  sampleWaveRecord,writeWaveCollection,importWaveCollectionJSON} from "./wave-collection.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
+  sampleWaveRecord,writeWaveCollection,importWaveCollectionJSON} from "./wave-collection.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
 
 export function waveTraceSVG(points){
   if(!Array.isArray(points)||!points.length)return "<span>Ingen målinger</span>";
@@ -80,6 +80,7 @@ export function mountWaveControls(host,scene,{open=false}={}){
       <p class="model-wave-note">Bare retningene i filen kan brukes. Mellom frekvensene interpoleres det, men aldri utenfor dem. Filen blir i denne fanen. Eksempelfilen er laget for demonstrasjon og er ikke målte eller kontrollerte data.</p>
     </div>
     <p class="model-wave-status" role="status">Bølgene er bare til å se på. Hydrostatikken regnes i stille vann.</p>
+    <p class="model-wave-note"><a data-wave-tool href="#/tools/waves">Regn mer på bølgen i Bølger og svingninger</a></p>
     <div class="model-wave-library">
       <div class="model-wave-library-head"><strong>Lagrede måleserier</strong>
         <label class="model-wave-import">Åpne CSV<input data-wave-import type="file" accept=".csv,.tsv,.txt" hidden></label>
@@ -163,6 +164,7 @@ export function mountWaveControls(host,scene,{open=false}={}){
   function updateWave(){
     try{
       const wave=options();
+      $("[data-wave-tool]").href="#/tools/waves?tab=bolger&x="+wave.periodS+"&H="+wave.heightM+"&d="+(Number.isFinite(wave.waterDepthM)?wave.waterDepthM:"");
       const motionMode=$("[data-wave-motion]").value;
       const result=scene.actions.setWave({enabled:active,...wave,animate,motionMode,
         timeS:phaseTime(wave),raoTable});

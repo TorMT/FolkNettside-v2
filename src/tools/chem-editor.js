@@ -1,7 +1,7 @@
-import {getKekule} from "../vendor/kekule-runtime.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
-import {CHEM_IMPORT_EXTENSIONS,acceptedChemFile,chemActionForEvent,chemImportFormat} from "./chem-editor-core.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
-import {relayoutMolfile,smilesToMolfile} from "./chem-smiles.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
-import {translateHints,translateKekule} from "./chem-editor-nb.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
+import {getKekule} from "../vendor/kekule-runtime.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
+import {CHEM_IMPORT_EXTENSIONS,acceptedChemFile,chemActionForEvent,chemImportFormat} from "./chem-editor-core.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
+import {relayoutMolfile,smilesToMolfile} from "./chem-smiles.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
+import {translateHints,translateKekule} from "./chem-editor-nb.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
 
 function downloadText(filename,text){
   const blob=new Blob([text],{type:"text/plain;charset=utf-8"});

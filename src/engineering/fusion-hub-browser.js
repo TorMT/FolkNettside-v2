@@ -1,6 +1,6 @@
 import {createAutodeskHubClient,validateHubConfig}
-  from "../platform/autodesk-hub-client.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
-import {norwegianMessage} from "./messages.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
+  from "../platform/autodesk-hub-client.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
+import {norwegianMessage} from "./messages.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
 
 const escapeHTML=text=>String(text??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"

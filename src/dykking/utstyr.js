@@ -1,13 +1,13 @@
 // The equipment page: what each part does, shown in drawings the reader can work.
-import {PART_NOTE,figureHTML,mountFigure,animate,reducedMotion,num,esc} from "./dive-part.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
-import {gearStageHTML,mountGearStage} from "./gear-stage.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
-import {pressureAt,volumeAt} from "./dive-physics.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
-import {airPlace,valveWorks,twinset,VALVES} from "./utstyr-logic.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
-import {VEST_PARTS,vestPoint,VALVE_TEXT,AIR_TEXT} from "./utstyr-data.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
-import {vestSVG,wingPath,jacketPath,leadPath,FLOW} from "./utstyr-vest.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
-import {diverSceneSVG,diverMarkup,badgeMarkup,valveAt} from "./utstyr-diver.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
-import {steps,mark,gearHTML,mountGear} from "./utstyr-gear.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
-import {secondStageSVG,firstStageSVG,drysuitSVG,suitPath,twinsetSVG} from "./utstyr-art.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
+import {PART_NOTE,figureHTML,mountFigure,animate,reducedMotion,num,esc} from "./dive-part.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
+import {gearStageHTML,mountGearStage} from "./gear-stage.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
+import {pressureAt,volumeAt} from "./dive-physics.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
+import {airPlace,valveWorks,twinset,VALVES} from "./utstyr-logic.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
+import {VEST_PARTS,vestPoint,VALVE_TEXT,AIR_TEXT} from "./utstyr-data.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
+import {vestSVG,wingPath,jacketPath,leadPath,FLOW} from "./utstyr-vest.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
+import {diverSceneSVG,diverMarkup,badgeMarkup,valveAt} from "./utstyr-diver.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
+import {steps,mark,gearHTML,mountGear} from "./utstyr-gear.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
+import {secondStageSVG,firstStageSVG,drysuitSVG,suitPath,twinsetSVG} from "./utstyr-art.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
 
 const button=(name,value,text,pressed)=>`<button type="button" class="dy-button" data-dy-${name}="${value}"${pressed===undefined?"":` aria-pressed="${pressed}"`}>${text}</button>`;
 const row=(label,buttons)=>`<div class="dy-utstyr-row" role="group" aria-label="${label}">${buttons}</div>`;
