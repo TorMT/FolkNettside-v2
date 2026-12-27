@@ -78,18 +78,93 @@ export async function createScene(canvas,{labels,names=[]}={}){
   scene.add(phone,starter);
 
   /* ---------- the oxygen kit: groups that can be put where they are needed ---------- */
-  const group=(...list)=>{const g=new T.Group();for(const name of list)if(part[name])g.add(part[name]);scene.add(g);return g};
-  const bottle=group("Flaske","Ventil","Regulator","Manometer","Skive");
-  const small=(parent,name,x,y,z)=>{const g=new T.Group();g.position.set(x,y,z);g.add(part[name]);parent.add(g);return g};
-  const kran=small(bottle,"Kran",0,.452,0),needle=small(bottle,"Viser",-.05,.445,.101),flowKnob=small(bottle,"Flowvelger",.026,.438,.094);
-  flowKnob.add(part.Flowmerke);
-  const coil=group("Slange"),reservoir=group("Reservoarmaske","Maskekant"),bag=group("Pose"),demand=group("Demandmaske","Demandventil","Demandknapp"),
-    pocket=group("Lommemaske","Enveisventil"),kitCase=group("Koffert","Koffertgrep");
+  // The model holds one piece per colour, named "Group:n". Clear plastic is drawn after what is behind it.
+  for(const [name,mesh] of Object.entries(part)){
+    if(!mesh.material.transparent)continue;
+    mesh.material.depthWrite=false;mesh.material.side=T.DoubleSide;mesh.renderOrder=name.startsWith("Demand")||name.startsWith("Lomme")?3:2;
+  }
+  const meshes=name=>Object.entries(part).filter(([key])=>key.startsWith(`${name}:`)).map(([,mesh])=>mesh);
+  const group=(...list)=>{const g=new T.Group();for(const name of list)g.add(...meshes(name));scene.add(g);return g};
+  const bottle=group("Flaske");
+  const small=(parent,name,x,y,z)=>{const g=new T.Group();g.position.set(x,y,z);g.add(...meshes(name));parent.add(g);return g};
+  const kran=small(bottle,"Kran",0,.462,0),needle=small(bottle,"Viser",-.062,.447,.0995),flowKnob=small(bottle,"Flow",.034,.424,.093);
+  const reservoir=group("Reservoar"),demand=group("Demand"),knap=small(demand,"Knapp",0,0,0),
+    pocket=group("Lomme"),kitCase=group("Koffert");
+  const [cuffSource]=meshes("Kobling");
+  const cuffs=[0,1].map(()=>{const mesh=cuffSource.clone();scene.add(mesh);return mesh});
 
-  const hoseMaterial=new T.MeshStandardMaterial({color:"#7fe0a8",roughness:.55});
-  const hose=new T.Mesh(new T.BufferGeometry(),hoseMaterial);hose.frustumCulled=false;scene.add(hose);
-  const dot=new T.SphereGeometry(.011,10,8),dotMaterial=new T.MeshBasicMaterial({color:"#ffffff"});
-  const dots=[...Array(7)].map(()=>{const m=new T.Mesh(dot,dotMaterial);scene.add(m);return m});
+  const hoseMaterial=new T.MeshStandardMaterial({color:"#7fe0a8",roughness:.3,transparent:true,opacity:.72,depthWrite:false});
+  const hose=new T.Mesh(new T.BufferGeometry(),hoseMaterial);hose.frustumCulled=false;hose.renderOrder=1;scene.add(hose);
+  // The same tubing rolled up, as it lies in the case.
+  const coil=make(new T.TubeGeometry(new T.CatmullRomCurve3([...Array(73)].map((_,i)=>{
+    const a=i/72*Math.PI*8,r=.052+.012*(i/72)+.003*Math.sin(i*.7);
+    return V(Math.cos(a)*r,.004+i/72*.018+.002*Math.sin(i*1.3),Math.sin(a)*r);
+  })),360,.0058,10),"#7fe0a8",{roughness:.3});
+  scene.add(coil);
+  const dot=new T.SphereGeometry(.0042,10,8),dotMaterial=new T.MeshBasicMaterial({color:"#ffffff"});
+  const dots=[...Array(9)].map(()=>{const m=new T.Mesh(dot,dotMaterial);scene.add(m);return m});
+
+  /* The elastic of the mask, laid round the hood once the patient lies still. */
+  const strap=make(new T.BufferGeometry(),"#dcefe6",{roughness:.6});strap.frustumCulled=false;scene.add(strap);
+  let strapAt="";
+  function layStrap(mask){
+    const key=mask.position.toArray().map(v=>v.toFixed(3)).join();
+    if(key===strapAt)return;
+    strapAt=key;
+    const hood=[];
+    patient.group.traverse(o=>{if(o.isMesh&&/^(Hette|Ansikt)$/.test(String(o.userData?.body||o.name)))hood.push(o)});
+    patient.group.updateMatrixWorld(true);
+    const world=(x,y,z)=>V(x,y,z).applyQuaternion(mask.quaternion).add(mask.position),centre=world(.014,-.085,0);
+    const ray=new T.Raycaster(),round=[];
+    for(let i=-6;i<=6;i++){
+      const a=i/7.6*Math.PI,dir=world(.014,-.085+Math.cos(a),Math.sin(a)).sub(centre).normalize();
+      ray.set(centre.clone().addScaledVector(dir,.3),dir.clone().negate());
+      const hit=ray.intersectObjects(hood,false)[0];
+      // Where the head rests on the floor the band runs between the two.
+      const p=hit?hit.point.addScaledVector(dir,.004):centre.clone().addScaledVector(dir,.1);
+      p.y=Math.max(.006,p.y);
+      if(i<0&&i>-2||i===0||i===1)continue;
+      round.push({a,p});
+    }
+    const side=s=>round.filter(r=>Math.sign(r.a)===s).sort((a,b)=>Math.abs(a.a)-Math.abs(b.a)).map(r=>r.p);
+    const line=[world(.006,.022,.047),...side(1),...side(-1).reverse(),world(.006,.022,-.047)];
+    strap.geometry.dispose();
+    strap.geometry=new T.TubeGeometry(new T.CatmullRomCurve3(line,false,"centripetal"),96,.0032,8);
+  }
+
+  /* The reservoir bag: a soft pillow from the neck toward -X that thins and creases as it empties. */
+  const BAG_U=30,BAG_V=16,bag=new T.Group();
+  const bagShape=(u,v)=>{
+    const wide=u<.3?.011+.047*Math.sin(u/.3*Math.PI/2):u<.8?.058-.006*(u-.3):.055*Math.sqrt(Math.max(0,1-((u-.8)/.215)**2));
+    return {x:-u*.172,z:v*wide,t:Math.sin(Math.PI*Math.min(.985,u*.92+.03))**.7*Math.max(0,1-v*v)**.6};
+  };
+  const grid=(rows,cols)=>{const index=[];for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){const a=i*(cols+1)+j,b=a+1,c=a+cols+1,d=c+1;index.push(a,c,b,b,c,d)}return index};
+  const sheet=(rows,cols)=>{
+    const geometry=new T.BufferGeometry();geometry.setAttribute("position",new T.BufferAttribute(new Float32Array((rows+1)*(cols+1)*3),3));
+    geometry.setIndex(grid(rows,cols));return geometry;
+  };
+  const filmStyle={transparent:true,depthWrite:false,side:T.DoubleSide,roughness:.14};
+  const film=[1,-1].map(()=>make(sheet(BAG_U,BAG_V),"#d3f2e4",{...filmStyle,opacity:.42}));
+  const seam=make(sheet(BAG_U*2+1,1),"#eafff6",{...filmStyle,opacity:.85});
+  for(const mesh of [...film,seam]){mesh.frustumCulled=false;mesh.renderOrder=2;bag.add(mesh)}
+  scene.add(bag);
+  function shapeBag(fill,droop){
+    const sag=u=>-droop*u*u,crease=(u,v)=>(.0016+.0065*(1-fill))*Math.sin(u*21+v*3)*Math.sin(Math.PI*u)*(1-v*v);
+    film.forEach((mesh,face)=>{
+      const p=mesh.geometry.attributes.position,way=face?-1:1;
+      for(let i=0;i<=BAG_U;i++)for(let j=0;j<=BAG_V;j++){
+        const u=i/BAG_U,v=j/BAG_V*2-1,{x,z,t}=bagShape(u,v);
+        p.setXYZ(i*(BAG_V+1)+j,x,sag(u)+way*(.001+.027*fill*t)+crease(u,v),z);
+      }
+      p.needsUpdate=true;mesh.geometry.computeVertexNormals();
+    });
+    const p=seam.geometry.attributes.position,rows=BAG_U*2+1;
+    for(let i=0;i<=rows;i++){
+      const low=i<=BAG_U,u=low?i/BAG_U:(rows-i)/BAG_U,{x,z}=bagShape(u,low?-1:1),out=low?-.0045:.0045;
+      p.setXYZ(i*2,x,sag(u),z);p.setXYZ(i*2+1,x-.0045*Math.max(0,u-.85)/.15,sag(u),z+out);
+    }
+    p.needsUpdate=true;seam.geometry.computeVertexNormals();
+  }
 
   const tags=new Map();
   function tag(key,text,position,on){
@@ -172,24 +247,29 @@ export async function createScene(canvas,{labels,names=[]}={}){
   /* ---------- oxygen ---------- */
   const BOTTLE=V(.98,0,-.34),Y=V(0,1,0),turnY=angle=>new T.Quaternion().setFromAxisAngle(Y,angle);
   function place(g,position,quaternion=turnY(0)){g.position.copy(position);g.quaternion.copy(quaternion)}
-  const bagFrom=(mask,size)=>{
-    place(bag,V(-.07,.025,0).applyQuaternion(mask.quaternion).add(mask.position),mask.quaternion);
-    bag.scale.set(1,size,size);
+  const bagFrom=(mask,fill,droop=0)=>{
+    place(bag,V(-.076,.025,0).applyQuaternion(mask.quaternion).add(mask.position),mask.quaternion);
+    shapeBag(fill,droop);
   };
-  function setHose(points){
+  /** The tubing from one fitting to another, each end with its connector. ends: [point, way out of it]. */
+  function setHose([a,da],[b,db],mid,thick){
     hose.geometry.dispose();
-    const curve=new T.CatmullRomCurve3(points,false,"centripetal");
-    hose.geometry=new T.TubeGeometry(curve,64,.0075,8);
+    const out=(p,d,k)=>p.clone().addScaledVector(d,k);
+    const curve=new T.CatmullRomCurve3([out(a,da,.026),out(a,da,.08),mid,out(b,db,.07),out(b,db,.026)],false,"centripetal");
+    hose.geometry=new T.TubeGeometry(curve,96,thick,12);
+    [[a,da],[b,db]].forEach(([p,d],i)=>{cuffs[i].position.copy(p);cuffs[i].quaternion.setFromUnitVectors(Y,d);cuffs[i].visible=true});
     return curve;
   }
-  const KIT_AT={Flaske:[-.22,.24,.07],Kran:[-.22,.47,0],Regulator:[-.22,.4,.11],Manometer:[-.27,.45,.12],Flowvelger:[-.19,.438,.12],
-    Slange:[-.02,.08,.14],Reservoarmaske:[.1,.09,.08],Demandventil:[.25,.11,-.04],Lommemaske:[.27,.09,.11]};
+  const KIT_AT={Flaske:[-.26,.21,.06],Kran:[-.26,.465,-.02],Regulator:[-.285,.352,.08],Manometer:[-.345,.44,.09],Flowvelger:[-.175,.425,.1],
+    Slange:[-.045,.07,.09],Reservoarmaske:[.075,.085,.11],Demandventil:[.215,.12,-.03],Lommemaske:[.33,.13,.07]};
   function kit(s){
-    place(bottle,V(-.22,0,0));place(kitCase,V(.13,0,0));
-    place(coil,V(-.015,.012,.07));coil.scale.setScalar(.95);
-    place(reservoir,V(.1,.012,.07),turnY(-Math.PI/2));bagFrom(reservoir,.8);
-    place(demand,V(.25,.012,-.06),turnY(-Math.PI/2));
-    place(pocket,V(.27,.012,.09),turnY(.5));
+    place(bottle,V(-.26,0,-.02));place(kitCase,V(.14,0,0));
+    place(coil,V(-.045,.024,.015));
+    place(reservoir,V(.075,.026,.08),turnY(-Math.PI/2));bagFrom(reservoir,.75);
+    place(demand,V(.215,.026,-.035),turnY(-Math.PI/2+.5));
+    place(pocket,V(.33,.026,.06),turnY(-1.1));
+    knap.position.y=0;
+    kran.rotation.y=0;needle.rotation.z=-1.4;flowKnob.rotation.z=0;
     tags.forEach(e=>{e.used=false});
     names.forEach((item,i)=>tag(`kit${i}`,String(i+1),arr(KIT_AT[item.id]).add(V(0,.035,0)),frame.look?.includes(item.id)));
   }
@@ -207,29 +287,32 @@ export async function createScene(canvas,{labels,names=[]}={}){
     const worn=mouth.clone().add(nose).multiplyScalar(.5).addScaledVector(normal,-.012);
     const mask=demanding?demand:reservoir,spot=V(.95,.012,.06),lift=Math.sin(s.on*Math.PI)*.16;
     place(mask,spot.clone().lerp(worn,s.on).add(V(0,lift,0)),turnY(-Math.PI/2).slerp(onFace,s.on));
-    const spare=demanding?reservoir:demand;
-    if(!demanding)bagFrom(reservoir,(.3+.7*s.bag)*(breathing?1-.22*inhale:1));
-    spare.visible=false;reservoir.visible=bag.visible=!demanding;demand.visible=demanding;
-    const outlet=demanding?V(.058,.394,.064):V(0,.364,.06);
-    outlet.add(BOTTLE);
-    const inlet=V(...(demanding?[-.064,.036,0]:[-.068,.03,0])).applyQuaternion(mask.quaternion).add(mask.position);
+    reservoir.visible=bag.visible=!demanding;demand.visible=demanding;strap.visible=!demanding&&s.on>.97;
+    if(strap.visible)layStrap(mask);
+    if(!demanding)bagFrom(reservoir,(.15+.85*s.bag)*(breathing?1-.38*inhale:1),.05*s.on);
+    // The oxygen goes in on the nipple of the reservoir mask, or on the side of the demand valve.
+    const outlet=(demanding?V(.075,.3905,.065):V(0,.3715,.06)).add(BOTTLE),away=unit(demanding?[1,-.4,.2]:[0,-1,0]);
+    const inlet=V(...(demanding?[-.057,.074,0]:[-.0574,.0343,-.0258])).applyQuaternion(mask.quaternion).add(mask.position);
+    const into=unit(demanding?[-1,0,0]:[-.22,.39,-.89]).applyQuaternion(mask.quaternion);
     hose.visible=s.hose>.5;coil.visible=!hose.visible&&!demanding;
-    place(coil,BOTTLE.clone().add(V(-.14,0,.14)));
+    place(coil,BOTTLE.clone().add(V(-.15,0,.14)));
+    hoseMaterial.color.set(demanding?"#2c3a40":"#7fe0a8");
+    hoseMaterial.opacity=demanding?1:.72;hoseMaterial.depthWrite=demanding;
     let line=null;
     if(hose.visible){
-      const low=outlet.clone().lerp(inlet,.5);low.y=.03;low.z-=.14;
-      line=setHose([outlet,outlet.clone().add(demanding?V(.06,-.08,.02):V(0,-.12,.05)),low,inlet.clone().lerp(low,.35).add(V(0,.06,-.06)),inlet]);
+      const low=outlet.clone().lerp(inlet,.5);low.y=.022;low.z-=.12;
+      line=setHose([outlet,away],[inlet,into],low,demanding?.0092:.0064);
     }
     const flows=hose.visible&&s.open>.6&&(demanding?breathing&&inhale>.25:s.flow>.6);
     dots.forEach((mesh,i)=>{
-      mesh.visible=Boolean(flows&&line);
+      mesh.visible=Boolean(flows&&line&&!demanding);
       if(mesh.visible)line.getPointAt(still?(i+.5)/dots.length:(clock*.45+i/dots.length)%1,mesh.position);
     });
     // The button on the valve sinks as it opens.
-    if(part.Demandknapp)part.Demandknapp.position.y=demanding&&breathing?-.006*inhale:0;
+    knap.position.y=demanding&&breathing?-.004*inhale:0;
     tags.forEach(e=>{e.used=false});
-    const where={Flaske:BOTTLE.clone().add(V(0,.2,.07)),Kran:BOTTLE.clone().add(V(0,.52,0)),Manometer:BOTTLE.clone().add(V(-.11,.48,.11)),
-      Flowvelger:BOTTLE.clone().add(V(.1,.42,.12)),Slange:outlet.clone().add(V(0,-.08,.04)),
+    const where={Flaske:BOTTLE.clone().add(V(0,.2,.07)),Kran:BOTTLE.clone().add(V(0,.52,0)),Manometer:BOTTLE.clone().add(V(-.13,.48,.1)),
+      Flowvelger:BOTTLE.clone().add(V(.11,.42,.1)),Slange:outlet.clone().add(V(0,-.08,.04)),
       Reservoarmaske:reservoir.position.clone().addScaledVector(Y,.13),Demandventil:demand.position.clone().addScaledVector(Y,.14)};
     for(const id of frame.look||[]){
       const item=names.find(n=>n.id===id);
@@ -242,12 +325,12 @@ export async function createScene(canvas,{labels,names=[]}={}){
   function view(){
     if(frame.kind==="hlr")return HLR_POSES[frame.pose].cam;
     if(frame.kind==="side")return frame.head?{az:78,el:38,d:2.3,to:[.45,.22,-.2]}:frame.roll?{az:52,el:46,d:2.6,to:[.2,.2,-.2]}:{az:16,el:44,d:2.7,to:[.2,.2,-.2]};
-    if(frame.kind==="kit")return {az:6,el:30,d:1.45,to:[.04,.18,0]};
+    if(frame.kind==="kit")return {az:5,el:33,d:1.36,to:[.02,.18,-.02]};
     const look=frame.look||[],masked=look.some(id=>id==="Reservoarmaske"||id==="Demandventil");
-    if(masked&&frame.on)return {az:34,el:36,d:1.25,to:[.68,.25,-.04]};
+    if(masked&&frame.on)return frame.demand?{az:30,el:40,d:1.32,to:[.8,.22,-.08]}:{az:34,el:38,d:1.08,to:[.71,.22,-.06]};
     if(masked)return {az:10,el:36,d:1.1,to:[.93,.08,.02]};
     if(look.includes("Slange"))return {az:2,el:14,d:1.1,to:[.98,.38,-.3]};
-    if(look.includes("Kran")||look.includes("Flowvelger")||(look.includes("Manometer")&&!frame.breathe))return {az:-4,el:14,d:.95,to:[.97,.43,-.3]};
+    if(look.includes("Kran")||look.includes("Flowvelger")||(look.includes("Manometer")&&!frame.breathe))return {az:-4,el:12,d:.68,to:[.97,.425,-.3]};
     return {az:14,el:26,d:2.5,to:[.55,.22,-.18]};
   }
   const target=()=>{
@@ -267,6 +350,8 @@ export async function createScene(canvas,{labels,names=[]}={}){
     patient.group.visible=kind==="side"||kind==="o2";
     phone.visible=starter.visible=false;
     for(const g of [bottle,coil,reservoir,bag,demand,pocket,kitCase])g.visible=kind==="kit"||kind==="o2";
+    strap.visible=false;
+    cuffs.forEach(c=>{c.visible=false});
     if(kind==="o2")pocket.visible=kitCase.visible=false;
     hose.visible=false;dots.forEach(d=>{d.visible=false});
     // A narrow picture needs the camera further back.
@@ -315,6 +400,7 @@ export async function createScene(canvas,{labels,names=[]}={}){
       disposed=true;cancelAnimationFrame(request);watcher.disconnect();sized.disconnect();document.removeEventListener("visibilitychange",shown);
       helper.dispose();patient.dispose();doll.dispose();quay.dispose();
       for(const mesh of Object.values(part)){mesh.geometry.dispose();mesh.material.dispose()}
+      for(const mesh of film.concat(seam,coil,strap))mesh.geometry.dispose();
       own.forEach(o=>o.dispose());hose.geometry.dispose();hoseMaterial.dispose();dot.dispose();dotMaterial.dispose();
       tags.forEach(e=>e.remove());tags.clear();renderer.dispose();
     }
