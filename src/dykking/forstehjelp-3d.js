@@ -18,6 +18,7 @@ const HLR_POSES={
   pust:kneel([.46,.5,-.62],-12,{az:52,el:12,d:1.8,to:[.32,.3,-.15]},{tilt:1,aim:1,head:[.44,.34,-.07],look:[-.3,.2,0],R:[.4,.215,-.02],Rf:[.1,-.1,1],L:[.52,.205,-.02],Lf:[-.1,-.1,1],elbow:-.1}),
   blas:kneel([.46,.5,-.62],-16,{az:48,el:14,d:1.6,to:[.36,.28,-.1]},{tilt:1,aim:1,head:[.445,.31,-.02],look:[.445,.19,.03],breathe:1,R:[.4,.21,-.02],Rf:[.1,-.1,1],L:[.51,.2,-.01],Lf:[-.1,-.1,1],elbow:-.1}),
   trykk:kneel([.1,.488,-.24],66,{az:60,el:16,d:2.15,to:[.14,.57,-.06]},{press:1,grip:1,look:[.12,.2,.42]}),
+  // Nobody touches the person while the defibrillator works: so the helper is out of the picture.
   starter:kneel([.1,.47,-.46],62,{az:18,el:46,d:2.1,to:[.14,.2,0]},{pads:1,look:[.1,.2,.1]})
 };
 
@@ -359,7 +360,7 @@ export async function createScene(canvas,{labels,names=[]}={}){
     moving=glide(now,want,still?1:1-Math.exp(-dt*5));
     const kind=frame.kind,s=now,cam=s.cam;
     doll.group.visible=kind==="hlr";
-    helper.group.visible=kind==="hlr"||kind==="side";
+    helper.group.visible=(kind==="hlr"&&!HLR_POSES[frame.pose]?.pads)||kind==="side";
     patient.group.visible=kind==="side"||kind==="o2";
     phone.visible=starter.visible=false;
     for(const g of [bottle,coil,reservoir,bag,demand,pocket,kitCase])g.visible=kind==="kit"||kind==="o2";
