@@ -61,7 +61,8 @@ export function progressOf(storage=storageOrNull()){
     ovelser:line(`${training.done} av ${training.level.sessions.length} økter ${training.level.id==="p1"?"":`på ${training.level.name} `}øvd på`,training.done),
     planlegging:line("Du har laget en plan",portal.plan),
     eksamen:line(right===1?"1 spørsmål riktig":`${right} spørsmål riktige`,tried),
-    gass:line("Du har vært her",seen("gass"))
+    gass:line("Du har vært her",seen("gass")),
+    rebreather:line("Du har vært her",seen("rebreather"))
   };
 }
 /** Where to go on: {href,text} or null for a first visit. */
