@@ -9,12 +9,12 @@ import {examRound,practiceRound,mistakeRound,resourceFor,readProgress,noteAnswer
 import {pageHTML} from "../src/dykking/eksamen.js";
 
 const load=set=>JSON.parse(readFileSync(new URL(`../data/dykking/eksamen-${set}.json`,import.meta.url)));
-const P2=load("p2"),GAS=load("gass");
+const P2=load("p2"),P3=load("p3"),GAS=load("gass");
 const memory=()=>{const map=new Map();return {getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,String(v)),removeItem:k=>map.delete(k)}};
 
 test("every question is complete and unique",()=>{
-  const all=[...P2.questions,...GAS.questions];
-  for(const data of [P2,GAS]){
+  const all=[...P2.questions,...P3.questions,...GAS.questions];
+  for(const data of [P2,P3,GAS]){
     assert.equal(normalizeQuiz(data).questions.length,data.questions.length);
     const places=[0,1,2,3].map(i=>data.questions.filter(q=>q.answer===i).length);
     assert.ok(Math.max(...places)-Math.min(...places)<=1,String(places));
@@ -65,7 +65,7 @@ test("500 sums have one right answer that follows the physics",()=>{
 });
 
 test("a test round holds 40 different questions from all themes",()=>{
-  for(const [set,data] of [["p2",P2],["gass",GAS]]){
+  for(const [set,data] of [["p2",P2],["p3",P3],["gass",GAS]]){
     const round=examRound(set,data);
     assert.equal(round.length,40);
     assert.equal(new Set(round.map(q=>q.prompt)).size,40);
@@ -85,6 +85,18 @@ test("practice, mistakes and progress",()=>{
   assert.deepEqual(readProgress(storage).p2.sums,[0,1]);
   const broken={getItem(){throw new Error("no")},setItem(){throw new Error("no")}};
   assert.doesNotThrow(()=>noteAnswer(readProgress(broken),"p2",first,true,broken));
+});
+
+test("P3 has 60 questions in the same shape, sorted into its themes",()=>{
+  assert.equal(P3.questions.length,60);
+  assert.deepEqual(P3.chapters.map(c=>c.id),["dykkeledelse","planlegging","ulykke","redning","dybde","gassplan","navigasjon","natt","laere"]);
+  for(const q of P3.questions){
+    assert.match(q.id,new RegExp(`^p3-${q.chapter}-\\d{2}$`));
+    assert.equal(Object.keys(q).join(),"id,chapter,prompt,choices,answer,explanation,optionExplanations");
+  }
+  // A right answer that is always the longest would be guessed.
+  const longest=P3.questions.filter(q=>q.choices[q.answer].length===Math.max(...q.choices.map(c=>c.length))).length;
+  assert.ok(longest<=P3.questions.length*0.4,String(longest));
 });
 
 test("the page says the questions are for practice",()=>{
