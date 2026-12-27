@@ -58,13 +58,7 @@ const corrugated=D.route([V(.078,.028,-.031),V(.105,.075,-.012),V(.128,.104,.055
 const toWing=hose(route([...from(P.LPv1,.028),V(.100,.092,-.018),V(.105,.118,.05),V(.108,.115,.15),V(.108,.075,.245),V(.106,0,.29),
   V(.115,-.08,.29),V(.140,-.140,.283),V(.155,-.145,.268),inflator.barb],{tanks,gap:.006,hold:.03}),.0064);
 /* suit valve on the chest and its hose under the left arm */
-const VALVE=skin(.035,-.20,1,.012);
-const suitEnd=VALVE.clone().add(V(.040,0,.004));
-const suit=join(
-  at(lathe([[0,-.012],[.036,-.012],[.040,-.006],[.038,.002],[.028,.008],[0,.008]],{seg:32,round:.003}),{p:VALVE.toArray(),r:[PI/2,0,0]}),
-  at(lathe([[0,0],[.018,0],[.017,.009],[.012,.011],[0,.0115]],{seg:20}),{p:[VALVE.x,VALVE.y,VALVE.z+.006],r:[PI/2,0,0]}),
-  aim(lathe([[0,0],[.0085,0],[.0085,.010],[.011,.012],[.011,.028],[.008,.030],[0,.030]],{seg:16,round:.001}),[1,0,.1],[VALVE.x+.012,VALVE.y,VALVE.z])
-);
+const suit=D.suitValve(),suitEnd=suit.end;
 const toSuit=hose(route([...from(P.LPv2,.028),V(.105,.052,-.092),V(.205,-.035,-.060),V(.230,-.145,.02),V(.224,-.20,.12),
   V(.175,-.205,.235),V(.11,-.20,.262),suitEnd.clone().add(V(.028,0,.004)),suitEnd],{tanks,gap:.009}),.0064);
 
@@ -112,7 +106,7 @@ await D.write(new URL("../../assets/models/dykking-enkel.glb",import.meta.url).p
   ["Manometer",clock.geometry,LOOK.chrome],
   ["Slange vinge",toWing,LOOK.hoseWing],
   ["Slange drakt",toSuit,LOOK.hoseSuit],
-  ["Draktkobling",suit,LOOK.metal],
+  ["Draktkobling",suit.geometry,LOOK.metal],
   ["Karabin manometer",clipGauge,LOOK.ring],
   ["Karabin lang",clipShoulder,LOOK.ring]
 ]);
