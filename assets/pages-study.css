@@ -94,6 +94,7 @@
 /* Not found and load errors */
 main.not-found .course-header{padding:0;border:0;background:none;box-shadow:none}
 main.not-found .course-header p{overflow-wrap:anywhere}
+:is(.not-found,.profile-page,.cv-page) .page-head+.state{padding-top:0}
 
 /* Course admin */
 .course-admin-page .course-admin{display:grid;gap:8px;max-width:640px;margin-top:20px}

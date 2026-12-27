@@ -3072,7 +3072,8 @@ function preparePage(path){
     const part=path.match(/^\/dykking\/([a-z]+)$/)?.[1];
     jobs.push(loadLazyRouteModules(path).then(()=>part&&loadDivePart(part)));
   }
-  if(["/about","/cv","/contact"].includes(path))jobs.push(loadCV());
+  // On the first load nothing is shown yet: then the heading is drawn at once, and the CV file follows.
+  if(["/about","/cv","/contact"].includes(path)&&app.childElementCount)jobs.push(loadCV());
   return jobs.length?Promise.all(jobs):null;
 }
 const changePage=createPageChanger({route,render,prepare:preparePage});
