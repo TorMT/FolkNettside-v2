@@ -10,7 +10,7 @@ import {VEST_PARTS,vestPoint,VALVE_TEXT,AIR_TEXT} from "./utstyr-data.js";
 import {vestSVG,wingPath,jacketPath,leadPath,FLOW} from "./utstyr-vest.js";
 import {diverSceneSVG,diverMarkup,badgeMarkup,valveAt} from "./utstyr-diver.js";
 import {steps,mark,gearHTML,mountGear} from "./utstyr-gear.js";
-import {guideHTML,mountGuide,GUIDE_IDS} from "./utstyrsguide.js";
+import {guideHTML,mountGuide} from "./utstyrsguide.js";
 import {secondStageSVG,firstStageSVG,drysuitSVG,suitPath,twinsetSVG} from "./utstyr-art.js";
 
 const button=(name,value,text,pressed)=>`<button type="button" class="dy-button" data-dy-${name}="${value}"${pressed===undefined?"":` aria-pressed="${pressed}"`}>${text}</button>`;

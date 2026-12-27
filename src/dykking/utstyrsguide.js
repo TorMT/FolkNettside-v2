@@ -119,10 +119,15 @@ export function mountGuide(root,{del="",calm=false}={}){
   guide.addEventListener("click",click);
   addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue);
   queue();
-  // A link to a piece: #/dykking/utstyr?del=smb
-  const later=GUIDE_IDS.includes(del)||del==="pakker"?setTimeout(()=>jump(del,false),60):0;
+  // A link to a piece: #/dykking/utstyr?del=smb. The page above still grows while it loads,
+  // so the jump is repeated until the reader takes over.
+  const linked=GUIDE_IDS.includes(del)||del==="pakker";
+  const later=linked?[60,500,1300,2600].map(wait=>setTimeout(()=>jump(del,false),wait)):[];
+  const settle=()=>later.forEach(clearTimeout);
+  const takeover=["wheel","touchstart","pointerdown","keydown"];
+  takeover.forEach(type=>addEventListener(type,settle,{passive:true}));
   return ()=>{
-    alive=false;clearTimeout(timer);clearTimeout(later);cancelAnimationFrame(frame);
+    alive=false;clearTimeout(timer);settle();takeover.forEach(type=>removeEventListener(type,settle));cancelAnimationFrame(frame);
     guide.removeEventListener("click",click);removeEventListener("scroll",queue);removeEventListener("resize",queue);
     stop();
   };

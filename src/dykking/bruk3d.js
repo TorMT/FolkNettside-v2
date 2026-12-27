@@ -225,7 +225,7 @@ export async function createBruk(T,canvas,id,{lost=()=>{},say=()=>{},auto=true}=
   }
   function shot(state,t){
     if(scene.drill&&!scene.shot)return pose.camera;
-    const s=scene.shot({pose,cast,state,t,V:(x,y,z)=>new T.Vector3(x,y,z),models,props:extra});
+    const s=scene.shot({pose,cast,state,t,V:(x,y,z)=>new T.Vector3(x,y,z),models,props:extra,seconds:line.seconds});
     return {target:s.at,az:s.az*Math.PI/180,el:s.el*Math.PI/180,distance:s.d};
   }
   function frame(t,delta){
