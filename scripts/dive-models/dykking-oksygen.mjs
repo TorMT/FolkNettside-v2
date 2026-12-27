@@ -149,19 +149,21 @@ const filter=at(torus(.018,.0024,{seg:40}),{p:[.004,.074,0],r:[PI/2,0,0]});
 const inlet=join(aim(cyl(.0062,.02),[-.6,.8,0],[-.034,.042,0]),aim(cyl(.0085,.008,{round:.002}),[-.6,.8,0],[-.041,.0515,0]));
 
 /* ---------- the open case: shell with ribs, foam, latches and a lid leaning back ---------- */
-const W=.54,H=.34;
+const W=.54,H=.34,T=.31;   // the lid is as deep as the case, so that it closes over it
 const trough=join(at(rbox(W,.016,H,.007),{p:[0,.008,0]}),[-1,1].map(s=>at(rbox(W,.058,.018,.008),{p:[0,.031,s*(H/2-.009)]})),
   [-1,1].map(s=>at(rbox(.018,.058,H,.008),{p:[s*(W/2-.009),.031,0]})),
   [-.2,-.1,0,.1,.2].map(x=>at(rbox(.012,.044,.008,.0035),{p:[x,.03,H/2+.002]})));
 /* the lid stands on its hinge along the back edge, leaning 12 degrees out */
 const lean=g=>at(g,{p:[0,.058,-H/2],r:[-.21,0,0]});
-const lid=lean(join(at(rbox(W,.22,.012,.0055),{p:[0,.112,-.012]}),[-1,1].map(s=>at(rbox(.018,.22,.036,.008),{p:[s*(W/2-.009),.112,0]})),
-  at(rbox(W,.018,.036,.008),{p:[0,.216,0]}),at(rbox(W,.018,.03,.008),{p:[0,.01,-.002]})));
+const lid=lean(join(at(rbox(W,T,.012,.0055),{p:[0,T/2,-.012]}),[-1,1].map(s=>at(rbox(.018,T,.036,.008),{p:[s*(W/2-.009),T/2,0]})),
+  at(rbox(W,.018,.036,.008),{p:[0,T-.004,0]}),at(rbox(W,.018,.03,.008),{p:[0,.01,-.002]})));
 const pad=join(at(rbox(W-.04,.008,H-.04,.0035),{p:[0,.019,0]}),
   [[-.185,.015,.074],[-.065,.085,.056],[.075,-.035,.058],[.19,.06,.058]].map(([x,z,r])=>at(torus(r,.006,{seg:40,side:8}),{p:[x,.024,z],r:[PI/2,0,0]})));
-const lidPad=lean(at(rbox(W-.05,.18,.008,.0035),{p:[0,.112,-.004]}));
-const sign=lean(at(rbox(.11,.11,.004,.0018),{p:[0,.115,.001]}));
-const signInk=lean(at(o2(.058),{p:[0,.115,.0036]}));
+const lidPad=lean(at(rbox(W-.05,T-.04,.008,.0035),{p:[0,T/2,-.004]}));
+const sign=lean(at(rbox(.14,.14,.004,.0018),{p:[0,T/2,.001]}));
+const signInk=lean(at(o2(.074),{p:[0,T/2,.0036]}));
+/* On top of the shut case. */
+const topSign=lean(at(rbox(.14,.14,.004,.0018),{p:[0,T/2,-.019],r:[PI,0,0]})),topInk=lean(at(o2(.074),{p:[0,T/2,-.022],r:[PI,0,0]}));
 const hinges=join([-.16,.16].map(x=>aim(cyl(.008,.07),[1,0,0],[x,.058,-H/2-.004])),[-.17,.17].map(x=>at(rbox(.05,.028,.012,.004),{p:[x,.046,H/2+.006]})));
 const handle=tube([[-.07,.034,H/2+.004],[-.058,.034,H/2+.036],[.058,.034,H/2+.036],[.07,.034,H/2+.004]],.0095,{seg:40,side:14});
 
@@ -176,7 +178,8 @@ const groups=[
   ["Demand",[demandCup,clear],[demandEdge,soft],[stem,plug],[housing,black],[trim,chrome]],
   ["Knapp",[button,orange]],
   ["Lomme",[pocket,clear],[pocketEdge,soft],[port,plug],[oneway,blue],[filter,paint],[inlet,green]],
-  ["Koffert",[join(trough,lid),shell],[join(pad,lidPad,handle),foam],[sign,green],[signInk,paint],[hinges,metal]]
+  ["Koffert",[trough,shell],[join(pad,handle),foam],[hinges,metal]],
+  ["Lokk",[lid,shell],[lidPad,foam],[join(sign,topSign),green],[join(signInk,topInk),paint]]
 ];
 await D.write(new URL("../../assets/models/dykking-oksygen.glb",import.meta.url).pathname,groups.flatMap(([name,...list])=>{
   const byStyle=new Map();

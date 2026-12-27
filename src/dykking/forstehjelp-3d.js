@@ -89,7 +89,7 @@ export async function createScene(canvas,{labels,names=[]}={}){
   const small=(parent,name,x,y,z)=>{const g=new T.Group();g.position.set(x,y,z);g.add(...meshes(name));parent.add(g);return g};
   const kran=small(bottle,"Kran",0,.462,0),needle=small(bottle,"Viser",-.062,.447,.0995),flowKnob=small(bottle,"Flow",.034,.424,.093);
   const reservoir=group("Reservoar"),demand=group("Demand"),knap=small(demand,"Knapp",0,0,0),
-    pocket=group("Lomme"),kitCase=group("Koffert");
+    pocket=group("Lomme"),kitCase=group("Koffert","Lokk");
   const [cuffSource]=meshes("Kobling");
   const cuffs=[0,1].map(()=>{const mesh=cuffSource.clone();scene.add(mesh);return mesh});
 
