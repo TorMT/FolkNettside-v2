@@ -45,9 +45,16 @@ function motionStep(raw){
   // A pivot is a point in the drawing, or the name of the part the others turn about (a pin, a shaft).
   const pivot=vector(raw.pivot)||(NAME.test(text(raw.pivot))?text(raw.pivot):null);
   if(pivot)step.pivot=pivot;
-  // "in": starts away and arrives. "stay": does not go back before the cycle starts over.
-  if(kind==="move"){step.move=vector(value);step.in=raw.in===true;step.stay=raw.stay===true;return step.move?step:null}
-  if(kind==="advance")return value===true&&parts.length?step:null;
+  // "in": starts away and arrives. "stay": does not go back before the cycle starts over. "repeat": so many times a cycle.
+  if(kind==="move"){
+    step.move=vector(value);step.in=raw.in===true;step.stay=raw.stay===true;step.repeat=Math.round(number(raw.repeat,1,1,50));
+    return step.move?step:null;
+  }
+  // Each part goes so many places along the list; "leave" is where the first ones go from there.
+  if(kind==="advance"){
+    step.places=value===true?1:value;step.leave=vector(raw.leave);
+    return Number.isInteger(step.places)&&step.places>0&&step.places<=200?step:null;
+  }
   // turn: [axis, turns a second]; swing: [axis, degrees]; beam: [axis, length in the drawing's unit].
   const [about,amount]=Array.isArray(value)?value:[],limit={turn:3,swing:360,beam:1e5}[kind];
   step.axis=axis(about);step.amount=amount;
@@ -58,7 +65,7 @@ function motions(raw){
   return (Array.isArray(raw)?raw:[]).map(item=>({
     title:text(item?.title),note:text(item?.note),seconds:number(item?.seconds,5,1,30),
     view:Number.isFinite(item?.view?.yaw)?{yaw:number(item.view.yaw,0,-6.3,6.3),pitch:number(item.view.pitch,.3,-1.5,1.5)}:null,
-    ghost:names(item?.ghost),mark:item?.mark===true,zoom:number(item?.zoom,0,0,4),
+    ghost:names(item?.ghost),mark:item?.mark===true?true:names(item?.mark),zoom:number(item?.zoom,0,0,4),
     steps:(Array.isArray(item?.steps)?item.steps:[]).map(motionStep).filter(Boolean)
   })).filter(item=>item.title&&item.steps.length);
 }
@@ -102,6 +109,8 @@ export function projectScene(project){
     },
     motion:motions(raw.motion),
     assembly:overrides(raw.assembly),
+    // Parts the project stands in: they stay, see-through, while the rest is taken apart or moves.
+    context:names(raw.context),
     hide:(raw.hide||[]).map(text).filter(Boolean),
     labels:(raw.labels||[]).map(item=>({part:text(item?.part),label:text(item?.label)})).filter(item=>item.part&&item.label),
     features:(raw.features||[]).map(item=>({title:text(item?.title),text:text(item?.text),part:text(item?.part)})).filter(item=>item.title&&item.text)

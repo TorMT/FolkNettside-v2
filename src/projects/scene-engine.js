@@ -6,7 +6,7 @@ import {
   MeshoptDecoder,toCreasedNormals,mergeVertices
 } from "../vendor/three/three-scene.min.js";
 import {sceneLabels,findPart} from "./scene-config.js";
-import {assemblyPlan,buildMoves,offsetAt,matchParts,mainAxis,stepAmount,toScene,ramp} from "./scene-assembly.js";
+import {assemblyPlan,buildMoves,offsetAt,matchParts,mainAxis,stepAmount,chainAt,toScene,ramp} from "./scene-assembly.js";
 
 const FOV=26,DISTANCE=9,HALF=Math.tan(FOV/2*Math.PI/180)*DISTANCE;
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -119,12 +119,19 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
   // The drawing's own coordinates (its unit, its up axis) as the scene's.
   const point3=values=>toScene(values,parts.up).map((value,i)=>(value-parts.centre.getComponent(i))*parts.unit);
   const length3=values=>toScene(values,parts.up).map(value=>value*parts.unit);
+  const context=new Set(assembly?matchParts(parts,scene.context||[]):[]);
   if(assembly){
     const boxes=parts.map((part,i)=>({name:part.name,label:part.label,min:meshes[i].userData.box.min.toArray(),max:meshes[i].userData.box.max.toArray()}));
-    const plan=assemblyPlan(boxes,{moves:buildMoves(parts.details,parts.up),
+    const own=boxes.map((box,i)=>i).filter(i=>!context.has(i));
+    const plan=assemblyPlan(own.map(i=>boxes[i]),{moves:buildMoves(parts.details,parts.up),
       overrides:(scene.assembly||[]).map(item=>({...item,move:length3(item.move)}))});
-    plan.forEach((legs,i)=>{meshes[i].userData.legs=legs});
+    for(const mesh of meshes)mesh.userData.legs=[];
+    own.forEach((i,at)=>{meshes[i].userData.legs=plan[at]});
+    meshes.forEach((mesh,i)=>{mesh.userData.context=context.has(i)});
   }
+  // How much the see-through surroundings show: 1 while the model is opened or at work.
+  let aside=0;
+  const faint=new MeshStandardMaterial({color:0x8fa3b0,transparent:true,opacity:.11,roughness:.8,depthWrite:false,side:DoubleSide});
   let motion=[];
   // The line of a callout ends on the part itself: the point of its surface nearest its middle.
   if(alwaysLabels)for(const {index} of labels){
@@ -164,11 +171,14 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
         if(step.kind==="beam")ready.beam=createBeam(ready.pivot,ready.axis,step.amount*parts.unit,box.getSize(new Vector3()));
         else for(const i of indices)moving.add(i);
         if(step.kind==="beam")for(const i of indices)moving.add(i);
+        if(step.kind==="advance"){ready.path=indices.map(i=>meshes[i].userData.centre);if(step.leave)ready.leave=length3(step.leave)}
         steps.push(ready);
       }
       if(!steps.length)return null;
-      const reach=around([...moving]),centre=reach.getCenter(new Vector3()),radius=reach.getSize(new Vector3()).length()/2;
-      return {...item,steps,moving,centre,radius,close:item.zoom||1.8,ghosts:new Set(matchParts(parts,item.ghost))};
+      // The camera follows the project's own parts, not the surroundings that move with them.
+      const mine=[...moving].filter(i=>!context.has(i));
+      const reach=around(mine.length?mine:[...moving]),centre=reach.getCenter(new Vector3()),radius=reach.getSize(new Vector3()).length()/2;
+      return {...item,steps,moving,centre,radius,close:context.size?1:item.zoom||1.8,marks:new Set(Array.isArray(item.mark)?matchParts(parts,item.mark):[]),ghosts:new Set(matchParts(parts,item.ghost))};
     }).filter(Boolean);
   }
   /** Light drawn as thin shells that fade with the distance. */
@@ -199,7 +209,7 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     for(const mesh of meshes){
       const data=mesh.userData;
       offsetAt(data.legs,apart,data.offset);
-      data.shift.set(0,0,0);mesh.quaternion.identity();
+      data.shift.set(0,0,0);mesh.quaternion.identity();mesh.visible=true;
     }
     const running=motion[current];
     if(running&&weight>0){
@@ -225,10 +235,14 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
           const {shift}=meshes[i].userData;
           shift.x+=step.move[0]*amount;shift.y+=step.move[1]*amount;shift.z+=step.move[2]*amount;
         }
-        // Each takes the place of the one before it in the list; the first only shows the way.
-        else if(step.kind==="advance")for(let at=1;at<step.indices.length;at++){
-          const {shift,centre}=meshes[step.indices[at]].userData,to=meshes[step.indices[at-1]].userData.centre;
-          shift.x+=(to.x-centre.x)*amount;shift.y+=(to.y-centre.y)*amount;shift.z+=(to.z-centre.z)*amount;
+        // Each goes along the places of the ones before it in the list.
+        else if(step.kind==="advance")for(let i=0;i<step.indices.length;i++){
+          const mesh=meshes[step.indices[i]],{shift,centre}=mesh.userData,{at,t,out,gone}=chainAt(i,step.places*amount);
+          const a=step.path[at],b=step.path[at+1]||a,leave=step.leave;
+          shift.x+=a.x+(b.x-a.x)*t-centre.x+(leave?leave[0]*out:0);
+          shift.y+=a.y+(b.y-a.y)*t-centre.y+(leave?leave[1]*out:0);
+          shift.z+=a.z+(b.z-a.z)*t-centre.z+(leave?leave[2]*out:0);
+          mesh.visible=!gone;
         }
       }
     }
@@ -256,13 +270,17 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
 
   motion=createMotion(scene.motion||[]);
   const paint=()=>meshes.forEach((mesh,index)=>{
-    const data=mesh.userData,running=motion[current],moves=running?.moving.has(index)&&(focused>=0||running.mark);
-    if(index===focused||moves){
+    const data=mesh.userData,running=motion[current];
+    const marked=running&&(running.marks.has(index)||(running.moving.has(index)&&(focused>=0||running.mark===true)));
+    if(index===focused||marked){
       data.lit??=lit(data.base);
       mesh.material=data.lit;mesh.renderOrder=1;
+      // The marked ones of many alike are what the eye follows, so they glow more.
+      data.lit.emissiveIntensity=running?.marks.has(index)?.95:keepParts?.5:.22;
     }else{
+      const around=data.context&&aside>.5&&!running?.moving.has(index);
       const seeThrough=(focused>=0&&!keepParts)||running?.ghosts.has(index);
-      mesh.material=seeThrough?ghost:data.base;mesh.renderOrder=0;
+      mesh.material=around?faint:seeThrough?ghost:data.base;mesh.renderOrder=0;
     }
   });
   const project=vector=>{point.copy(vector).project(camera);return [(point.x+1)/2*width,(1-point.y)/2*height]};
@@ -303,11 +321,18 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
   }
   /** Keeps the model inside what the text leaves free of the canvas, and centres it there as it opens. */
   function fit(step){
-    if(zoom>.999){fitted=1;return}
-    const margin=margins(),open=ramp(apart,0,.18);
+    // A close-up leaves the frame on purpose; a motion seen whole (zoom 1 or less) is still kept inside.
+    const held=motion[current]?.close<=1.1?1:1-zoom;
+    if(held<.001){fitted=1;return}
+    // With surroundings, the frame closes in on the project's own parts as they open or start to work.
+    const margin=margins(),open=Math.max(ramp(apart,0,.18),context.size?aside:0),own=context.size&&open>0;
     const unit=2*HALF/height,s=model.scale.x;
     bounds.left=bounds.bottom=Infinity;bounds.right=bounds.top=-Infinity;
-    for(const mesh of meshes){
+    // In surroundings, a motion is framed on the parts that do it.
+    const acting=own&&apart<.01?motion[current]?.moving:null;
+    for(let at=0;at<meshes.length;at++){
+      const mesh=meshes[at];
+      if(own&&mesh.userData.context||!mesh.visible||acting&&!acting.has(at))continue;
       const {min,max}=mesh.userData.box;
       for(let i=0;i<8;i++){
         corner.set(i&1?max.x:min.x,i&2?max.y:min.y,i&4?max.z:min.z).applyQuaternion(mesh.quaternion).add(mesh.position).applyEuler(model.rotation).multiplyScalar(s);
@@ -317,15 +342,14 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
       }
     }
     const west=(margin.left-width/2)*unit,east=(width/2-margin.right)*unit,south=(margin.bottom-height/2)*unit,north=(height/2-margin.top)*unit;
-    // Never larger than the model was drawn, and smoothly from one frame to the next.
-    const by=Math.min(1,Math.max(.1,east-west)/(bounds.right-bounds.left),Math.max(.1,north-south)/(bounds.top-bounds.bottom));
+    // Never larger than the model was drawn (surroundings aside), and smoothly from one frame to the next.
+    const by=Math.min(own?mix(1,acting?4.4:4,open):1,Math.max(.1,east-west)/(bounds.right-bounds.left),Math.max(.1,north-south)/(bounds.top-bounds.bottom));
     const ease=reduced||fitted===0?1:1-Math.exp(-step*9);
     fitted=mix(fitted,by,ease);
     // Whole, the model stays where the page put it unless that is partly outside; opened, it goes to the middle.
     const place=(at,low,high,from,to)=>mix(low-from*fitted>high-to*fitted?(low+high-(from+to)*fitted)/2:clamp(at,low-from*fitted,high-to*fitted),(low+high-(from+to)*fitted)/2,open);
     const x=place(model.position.x,west,east,bounds.left,bounds.right),y=place(model.position.y,south,north,bounds.bottom,bounds.top);
     fitX=mix(fitX,x-model.position.x,ease);fitY=mix(fitY,y-model.position.y,ease);
-    const held=1-zoom;
     model.scale.multiplyScalar(mix(1,fitted,held));
     model.position.x+=fitX*held;model.position.y+=fitY*held;
   }
@@ -384,12 +408,50 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
       }
     }
   }
+  const rects=new Float32Array(parts.length*4),spot=new Vector3();
+  /** Where each solid part is on the canvas: left, top, right, bottom. */
+  function measure(){
+    meshes.forEach((mesh,i)=>{
+      const {box,context:around}=mesh.userData;
+      let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity;
+      if(mesh.visible&&!(around&&aside>.5))for(let n=0;n<8;n++){
+        spot.set(n&1?box.max.x:box.min.x,n&2?box.max.y:box.min.y,n&4?box.max.z:box.min.z).applyMatrix4(mesh.matrixWorld).project(camera);
+        const x=(spot.x+1)/2*width,y=(1-spot.y)/2*height;
+        if(x<left)left=x;if(x>right)right=x;if(y<top)top=y;if(y>bottom)bottom=y;
+      }
+      rects[i*4]=left;rects[i*4+1]=top;rects[i*4+2]=right;rects[i*4+3]=bottom;
+    });
+  }
+  /** Labels beside the model, each just outside the parts at its height. One without room is left out. */
+  function placeOutside(shown){
+    measure();
+    const edge=Math.max(8,textEdge()),[middle]=project(model.position),used={true:-Infinity,false:-Infinity};
+    for(const item of shown.sort((a,b)=>a.y-b.y)){
+      const sides=item.x<middle?[true,false]:[false,true];
+      let placed=false;
+      for(const left of sides){
+        const at=Math.max(14,item.y,used[left]+30);
+        if(at>height-14)continue;
+        let from=Infinity,to=-Infinity;
+        for(let i=0;i<rects.length;i+=4)if(rects[i+1]<at+14&&rects[i+3]>at-14){from=Math.min(from,rects[i]);to=Math.max(to,rects[i+2])}
+        if(from>to){from=to=item.x}
+        const x=left?from-22-item.w:to+22;
+        if(x<edge||x+item.w>width-8)continue;
+        used[left]=at;placed=true;
+        const end=left?x+item.w+5:x-5,bend=left?end+10:end-10;
+        item.element.style.transform=`translate(${x.toFixed(1)}px,${(at-13).toFixed(1)}px)`;
+        item.line.setAttribute("points",`${end},${at} ${bend},${at} ${item.x},${item.y}`);
+        break;
+      }
+      if(!placed)item.element.style.opacity=item.line.style.opacity=0;
+    }
+  }
   /** Callouts stand in a column on each side of the model, sorted so the lines do not cross. */
   function placeCallouts(){
     const shown=[];
     callouts.forEach(({element,line},i)=>{
       const label=labels[i];
-      let on=label&&age>=1&&(alwaysLabels||apart>.12)&&(focused<0||focused===label.index)&&(width>760||focused>=0||(alwaysLabels?shown.length<(labelRows?6:5):i<5));
+      let on=label&&age>=1&&!(assembly&&(current>=0||!meshes[label.index].visible))&&(alwaysLabels||apart>.12)&&(focused<0||focused===label.index)&&(width>760||focused>=0||(alwaysLabels?shown.length<(labelRows?6:5):i<5));
       // A part on the far side of a whole model is hidden by it, and so is its label.
       if(on&&alwaysLabels&&focused<0&&apart<.12)on=spotOf(meshes[label.index]).z>(labelRows?-.3:-.06)*model.scale.x;
       element.style.opacity=line.style.opacity=on?1:0;
@@ -399,6 +461,7 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     });
     if(!shown.length)return;
     if(labelRows){placeRows(shown);return}
+    if(assembly){placeOutside(shown);return}
     const [middle]=project(model.position),reach=width>760?Math.min(width*.36,model.scale.x*height/(2*HALF)*1.12):width*.5-8,gap=width>760?42:32,edge=Math.max(8,textEdge());
     for(const left of [true,false]){
       const column=shown.filter(item=>(item.x<middle)===left).sort((a,b)=>a.y-b.y);
@@ -433,6 +496,11 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     // Slow enough at most that each stage is seen.
     else apart+=clamp((wanted-apart)*(1-Math.exp(-step*7)),-step*.85,step*.85);
     advanceMotion(step);
+    if(context.size){
+      const to=wanted>0||apart>.01||current>=0?1:0,was=aside>.5;
+      aside=reduced?to:clamp(aside+(to?step:-step)*1.6,0,1);
+      if(was!==aside>.5)paint();
+    }
     // Opened, the model is held at the angle it was drawn to be seen from.
     const view=motion[current]?.view||(assembly&&wanted>0?scene.view:null);
     if(view&&!dragging){
@@ -516,7 +584,7 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
       for(const mesh of meshes){mesh.geometry.dispose();mesh.userData.lit?.dispose()}
       for(const item of motion)for(const step of item.steps)for(const shell of step.beam?.children||[]){shell.geometry.dispose();shell.material.dispose()}
       for(const material of materials.values())material.dispose();
-      ghost.dispose();world.environment.dispose();renderer.dispose();renderer.forceContextLoss();
+      ghost.dispose();faint.dispose();world.environment.dispose();renderer.dispose();renderer.forceContextLoss();
     }
   };
 }

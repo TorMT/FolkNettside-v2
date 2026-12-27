@@ -153,7 +153,7 @@ export function mountProjectScene(root,project){
   const narrow=()=>matchMedia("(max-width: 760px)").matches,others=section.querySelector(".ps-others");
   const textEdge=()=>narrow()?0:body.getBoundingClientRect().right-section.getBoundingClientRect().left+16;
   import("./scene-engine.js").then(module=>disposed?null:module.createProjectScene(canvas,config,{reduced,assembly:true,
-    free:small=>small?{left:8,right:8,top:10,bottom:10}:{left:textEdge()+8,right:24,top:24,bottom:(others?others.offsetHeight:0)+36},
+    free:small=>small?{left:18,right:18,top:14,bottom:14}:{left:textEdge()+24,right:Math.max(56,canvas.clientWidth*.05),top:28,bottom:(others?others.offsetHeight:0)+36},
     onMotion:(playing,index)=>play?.setAttribute("aria-pressed",String(playing&&index===0)),
     offset:narrow=>narrow?{x:0,y:0}:{x:.18,y:.03},
     // Labels stay to the right of the text on wide screens.

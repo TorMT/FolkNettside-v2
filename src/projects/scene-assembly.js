@@ -113,29 +113,31 @@ function planFromBuild(map,moves){
 
   // Distances from the inside out: a part takes everything fitted on it along.
   const whole=new Map(),seen=new Set();
+  /** The boxes of a part and everything on it, where they are when those have moved off it. */
   const settle=name=>{
     if(whole.has(name))return whole.get(name);
-    const own=map.get(name),box=unite(emptyBox(),own);
-    if(seen.has(name))return box;
+    const own=map.get(name),boxes=[own];
+    if(seen.has(name))return boxes;
     seen.add(name);
     const groups=new Map();
     for(const child of children.get(name)||[])groups.set(child.move,[...groups.get(child.move)||[],child]);
     const placed=[own];
     for(const group of [...groups.values()].sort((a,b)=>a[0].move-b[0].move)){
-      const boxes=group.map(child=>settle(child.name)),u=group[0].dir;
+      const stacks=group.map(child=>settle(child.name)),u=group[0].dir;
       let d=GAP;
-      for(const moved of boxes)for(const other of placed)d=Math.max(d,clearance(moved,other,u));
+      for(const stack of stacks)for(const moving of stack)d=Math.max(d,clearance(moving,own,u));
       // Far out of a long tube the model would be too small to see: a deep part comes most of the way, not all of it.
       if(d>FREE)d=FREE+(d-FREE)*.3;
+      // Past what already went the same way it must go all the way, or the two would end up inside each other.
+      for(const stack of stacks)for(const moving of stack)for(const other of placed.slice(1))d=Math.max(d,clearance(moving,other,u));
       group.forEach((child,i)=>{
         child.d=d;
         const offset=u.map(value=>value*d);
-        placed.push(unite(emptyBox(),map.get(child.name),offset));
-        unite(box,boxes[i],offset);
+        for(const box of stacks[i]){const moved=unite(emptyBox(),box,offset);placed.push(moved);boxes.push(moved)}
       });
     }
-    whole.set(name,box);
-    return box;
+    whole.set(name,boxes);
+    return boxes;
   };
   for(const name of map.keys())if(!nodes.get(name)?.on)settle(name);
 
@@ -282,6 +284,14 @@ export function offsetAt(legs,value,out=[0,0,0]){
   return out;
 }
 
+/** Where part i of a chain is after "places" steps towards its start: between list places at and at+1 (share t). */
+export function chainAt(i,places){
+  const j=i-places,at=Math.floor(j);
+  // Past the start by less than one place it is on its way out; further than that it is gone.
+  if(j<0)return {at:0,t:0,out:j>-1?-j:1,gone:j<=-1};
+  return {at,t:j-at,out:0,gone:false};
+}
+
 /** Indices of the parts a list of names points to: a body name, the start of one, or "name[2..9]". In index order. */
 export function matchParts(parts,wanted){
   const found=[];
@@ -303,8 +313,15 @@ export function matchParts(parts,wanted){
  * back again when the cycle ends; one that arrives ("in") starts out and goes home.
  */
 export function stepAmount(step,phase){
+  if(step.repeat>1){
+    // Even strokes, one after the other.
+    const t=clamp01((phase-step.from)/(step.to-step.from))*step.repeat;
+    return t>=step.repeat?1:t%1;
+  }
+  // A chain goes at an even pace.
+  if(step.kind==="advance")return clamp01((phase-step.from)/(step.to-step.from));
   const k=ramp(phase,step.from,step.to);
-  if(step.kind==="advance"||step.stay)return k;
+  if(step.stay)return k;
   const back=ramp(phase,.9,1);
   return step.in?1-k+back:k*(1-back);
 }
