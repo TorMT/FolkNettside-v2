@@ -61,7 +61,6 @@
 }
 /* The pages under #/dykking: frame, drawings and controls. Air is orange, water blue, oxygen green (#7fe0a8). */
 .dy-page{min-height:100vh;padding:26px max(20px,calc((100vw - 1080px)/2)) 90px;background:linear-gradient(#0f6382,#0c4a66 700px,#08324a 1700px,#051c2c);color:#fff}
-.dy-back{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .dy-page h1{margin:14px 0 10px;font-size:clamp(38px,7vw,76px);font-weight:600;line-height:1;letter-spacing:-.045em;overflow-wrap:break-word}
 .dy-page h2{margin:0 0 10px;font-size:clamp(27px,3.8vw,42px);font-weight:600;line-height:1.1;letter-spacing:-.03em}
 .dy-page h3{margin:0 0 6px;font-size:21px;font-weight:650}
@@ -79,3 +78,22 @@
 .dy-button{min-height:44px;padding:8px 20px;border:1px solid rgb(255 255 255/.6);border-radius:22px;background:none;color:#fff;font-weight:650;cursor:pointer}
 .dy-button:hover{background:rgb(255 255 255/.12)}.dy-button[aria-pressed=true],.dy-button.is-main{border-color:#ffb35c;background:#ffb35c;color:#23150a}
 @media(max-width:760px){.dy-figure{grid-template-columns:minmax(0,1fr)}.dy-page-body>section{padding:38px 0}}
+/* The line of depths at the top of every page (dive-part.js). One row that can be swiped. */
+.dy-rail{display:flex;align-items:stretch;gap:18px;margin:0 calc(50% - 50vw) 0;padding:0 max(16px,calc((100vw - 1320px)/2));background:#062433;color:#fff;font-size:15px;line-height:1.2}
+.dy-rail a{color:inherit;text-decoration:none}
+.dy-rail-home{display:flex;flex:none;align-items:center;font-weight:700}
+.dy-rail ol{display:flex;flex:1;min-width:0;margin:0;padding:0;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.dy-rail li{position:relative;flex:1 0 82px}
+.dy-rail li::before{content:"";position:absolute;left:0;right:0;top:11px;border-top:2px solid rgb(255 255 255/.3)}
+.dy-rail li.is-over::before{border-color:#ffb35c}.dy-rail li.is-here::before{background:linear-gradient(90deg,#ffb35c 50%,transparent 50%) 0 -2px/100% 2px no-repeat}
+.dy-rail li:first-child::before{left:50%}.dy-rail li:last-child::before{right:50%}
+.dy-rail li a{position:relative;display:grid;justify-items:center;align-content:start;min-height:56px;padding:6px 6px 6px}
+.dy-rail li a::before{content:"";box-sizing:border-box;width:12px;height:12px;border:2px solid #fff;border-radius:50%;background:#062433}
+.dy-rail li.is-done a::before{border-color:#ffb35c;background:#ffb35c}
+.dy-rail li.is-here a::before{border-color:#ffb35c;box-shadow:0 0 0 4px rgb(255 179 92/.35)}
+.dy-rail b{margin-top:4px;font-size:14px;font-weight:500;color:#b9d6e3;font-variant-numeric:tabular-nums}.dy-rail span{font-weight:650;white-space:nowrap}
+.dy-rail li.is-here span{color:#ffb35c}
+.dy-rail a:focus-visible{outline-offset:-3px}
+.dy-page{padding-top:0}
+.dy-page-top{padding-top:22px}
+.dy-hub>.dy-rail{position:relative;z-index:3;margin:0}

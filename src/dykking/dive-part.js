@@ -1,12 +1,24 @@
 // Shared by the pages under #/dykking: the frame, drawings with points to press, and animation.
+import {DIVE_SECTIONS} from "./dykking-sections.js";
 export const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 export const num=(value,digits=0)=>Number(value).toLocaleString("nb-NO",{minimumFractionDigits:digits,maximumFractionDigits:digits});
 
 export const PART_NOTE="Siden er laget for repetisjon og erstatter ikke kurs eller instruktør. Følg det du har lært, og dykk innenfor sertifikatet ditt.";
-/** The frame of a page. `body` is trusted HTML written in the code. */
-export function partHTML({id,title,lead,body}){
-  return `<main class="dy dy-page dy-page-${esc(id)}" id="main" tabindex="-1" lang="nb">
-    <header class="dy-page-top"><a class="dy-back" href="#/dykking">Dykking</a><h1>${esc(title)}</h1><p>${esc(lead)}</p></header>
+/** The line of depths at the top of every page: where the reader is among the parts. `current` is a part's id or page name. */
+export function railHTML(current){
+  const at=current?DIVE_SECTIONS.findIndex(item=>item.id===current||item.part===current):-1;
+  return `<nav class="dy-rail" aria-label="Delene i Dykking, etter dybde">
+    <a class="dy-rail-home" href="#/dykking">Dykking</a>
+    <ol>${DIVE_SECTIONS.map((item,i)=>`<li class="${i===at?"is-here":i<at?"is-over":""}"><a href="#${item.route}"${i===at?' aria-current="page"':""}><b>${item.depth} m</b><span>${esc(item.short)}</span></a></li>`).join("")}</ol>
+  </nav>`;
+}
+
+/** The frame of a page. `body` and `stage` are trusted HTML written in the code.
+ *  A `stage` is a full-width scene at the top, and holds the heading itself. */
+export function partHTML({id,title,lead,body,stage=""}){
+  return `<main class="dy dy-page dy-page-${esc(id)}${stage?" has-stage":""}" id="main" tabindex="-1" lang="nb">
+    ${railHTML(id)}
+    ${stage||`<header class="dy-page-top"><h1>${esc(title)}</h1><p>${esc(lead)}</p></header>`}
     <div class="dy-page-body">${body}</div>
     <p class="dy-page-note">${PART_NOTE}</p>
   </main>`;

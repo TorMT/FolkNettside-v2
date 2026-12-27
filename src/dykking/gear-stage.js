@@ -20,7 +20,7 @@ function innerHTML(scene){
       <div class="ps-callouts" data-dg-callouts aria-hidden="true"></div>
       <p class="ps-status" data-dg-status role="status"></p>
     </div>
-    <div class="ps-head"><a class="ps-back" href="#/dykking">Dykking</a><p class="ps-badge">Utstyret</p>
+    <div class="ps-head"><p class="ps-badge">Utstyret</p>
       <h1 id="dg-title" tabindex="-1">${esc(scene.title)}</h1><p class="ps-lead">${esc(scene.lead)}</p></div>
     <div class="ps-body">
       <ul class="ps-features">${scene.parts.map((item,i)=>`<li><button type="button" data-dg-part="${i}" aria-expanded="false" aria-controls="dg-part-${i}">${esc(item.name)}</button><p id="dg-part-${i}" hidden>${esc(item.text)}${closer(item)}</p></li>`).join("")}</ul>

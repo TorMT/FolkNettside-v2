@@ -1,5 +1,5 @@
 // The equipment page: what each part does, shown in drawings the reader can work.
-import {PART_NOTE,figureHTML,mountFigure,animate,reducedMotion,num,esc} from "./dive-part.js";
+import {PART_NOTE,railHTML,figureHTML,mountFigure,animate,reducedMotion,num,esc} from "./dive-part.js";
 import {gearStageHTML,mountGearStage} from "./gear-stage.js";
 import {pressureAt,volumeAt} from "./dive-physics.js";
 import {airPlace,valveWorks,twinset,VALVES} from "./utstyr-logic.js";
@@ -56,7 +56,7 @@ export function pageHTML(){
         <p class="dy-utstyr-answer" data-dy-twin-text aria-live="polite"></p>
         <p>Her går høyre side til hovedpusteventilen og venstre til reserven. Slanger til vest, drakt og manometer er utelatt.</p>`))+
     gearHTML(section);
-  return `<main class="dy dy-page dy-page-utstyr" id="main" tabindex="-1" lang="nb">${gearStageHTML()}
+  return `<main class="dy dy-page dy-page-utstyr" id="main" tabindex="-1" lang="nb">${railHTML("utstyr")}${gearStageHTML()}
     <div class="dy-page-body">${body}</div><p class="dy-page-note">${PART_NOTE}</p></main>`;
 }
 

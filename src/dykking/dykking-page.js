@@ -1,6 +1,7 @@
 // The front page of the diving section: one part per depth, with a gauge that
 // follows the reader down.
 import {createDiverScene} from "./hub-scene.js";
+import {railHTML} from "./dive-part.js";
 import {DIVE_SECTIONS,depthAtScroll,waterAt} from "./dykking-sections.js";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
@@ -21,6 +22,7 @@ function sectionHTML(item){
 
 export function dykkingPageHTML(){
   return `<main class="dy dy-hub" id="main" tabindex="-1" lang="nb">
+    ${railHTML()}
     <header class="dy-top"><h1>Dykking</h1>
       <p>Kart, utstyr, teknikk og øving til eksamen på ett sted. Bla nedover, så følger dykkeren og måleren dybden.</p></header>
     <div class="dy-scene" data-dy-scene aria-hidden="true"><img src="./assets/scenes/dykking-dykker.webp" alt="" decoding="async"><canvas data-dy-diver></canvas><canvas data-dy-breath></canvas></div>
@@ -54,6 +56,12 @@ export function mountDykkingPage(root){
   return ()=>{removeEventListener("scroll",queue);removeEventListener("resize",queue);cancelAnimationFrame(frame);diver.stop()};
 }
 
+/** Swipes the rail so the reader's own part is in the middle. */
+export function centreRail(root){
+  const list=root.querySelector(".dy-rail ol"),here=list?.querySelector(".is-here");
+  if(here)list.scrollLeft+=here.getBoundingClientRect().left-list.getBoundingClientRect().left-(list.clientWidth-here.offsetWidth)/2;
+}
+
 /** Loads one page under /dykking with its style. */
 export async function loadDivePart(part){
   const page=await import(`./${part}.js`),href=`./assets/dykking-${part}.css`;
@@ -61,5 +69,5 @@ export async function loadDivePart(part){
     const link=Object.assign(document.createElement("link"),{rel:"stylesheet",href});
     await new Promise(done=>{link.onload=link.onerror=done;document.head.append(link)});
   }
-  return page;
+  return {pageHTML:page.pageHTML,mount(root){const done=page.mount(root);centreRail(root);return done}};
 }
