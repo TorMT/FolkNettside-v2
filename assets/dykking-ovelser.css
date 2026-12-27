@@ -15,9 +15,10 @@
 .dy-ov-next p{margin:0;color:#aeb9c1;font-size:14px}
 .dy-ov-next .dy-button{border-color:var(--accent);color:#fff;text-align:left}
 .dy-ov-preview{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:30px max(30px,calc((100vw - 1320px)/2)) 30px 0}
-/* The pictures are small stills, so they are not stretched far; their edges go over into the black. */
-.dy-ov-large{display:block;width:100%;max-width:720px;height:auto;margin:0 auto;
-  -webkit-mask:radial-gradient(closest-side,#000 68%,transparent);mask:radial-gradient(closest-side,#000 68%,transparent)}
+/* The whole picture in its own shape, with a soft edge all round. */
+.dy-ov-large{display:block;width:100%;max-width:800px;height:auto;aspect-ratio:8/5;margin:0 auto;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
 .dy-ov-preview>div{position:relative;z-index:5;width:100%;max-width:600px;margin:0 auto;text-align:center}
 .dy-page .dy-ov-preview p{margin:0 auto 8px;color:#d5dce2}
 .dy-page .dy-ov-preview .dy-ov-name{margin-bottom:4px;color:#fff;font-size:24px;font-weight:500;letter-spacing:-.02em}
