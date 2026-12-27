@@ -21,6 +21,8 @@
 .dy-teknikk-lab{min-height:calc(100vh - 58px)}
 .dy-teknikk-cond{display:flex;flex-direction:column;justify-content:center;min-height:calc(90vh - 58px);border-top:1px solid rgb(255 255 255/.22)}
 .dy-teknikk-cond ul{margin:0;padding-left:20px}.dy-teknikk-cond li{margin:8px 0}
+/* A link to a tab stops with the tabs still in view. */
+.dy-page-teknikk [role=tabpanel]{scroll-margin-top:150px}
 .dy-teknikk-tabs{display:flex;gap:6px;margin:0 0 18px;border-bottom:1px solid rgb(255 255 255/.3)}
 .dy-teknikk-tabs button{flex:1;min-height:52px;border:0;border-bottom:4px solid transparent;background:none;color:#fff;font:inherit;font-size:21px;font-weight:650;cursor:pointer}
 .dy-teknikk-tabs button[aria-selected=true]{border-bottom-color:#ffb35c;color:#ffb35c}
@@ -65,7 +67,7 @@
   .dy-teknikk-hud{right:8px;left:8px;top:auto;bottom:8px;justify-items:center;max-width:none;gap:4px}
   .dy-teknikk-hud p{padding:4px 12px;font-size:14px;text-align:center}
   .dy-teknikk-column{width:auto;margin:0;padding:0 18px;background:linear-gradient(#0c4a66,#08324a 900px,#051c2c)}
-  .dy-teknikk-lab{min-height:0}.dy-teknikk-column>section{scroll-margin-top:calc(51px + 44vh)}
+  .dy-teknikk-lab{min-height:0}.dy-teknikk-column>section{scroll-margin-top:calc(51px + 44vh)}.dy-page-teknikk [role=tabpanel]{scroll-margin-top:calc(51px + 44vh + 80px)}
   .dy-teknikk-cond{min-height:56vh}
   .dy-teknikk-num{font-size:30px}
 }

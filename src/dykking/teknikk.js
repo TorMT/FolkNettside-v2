@@ -91,7 +91,7 @@ export function pageHTML(){
     </div>`});
 }
 
-export function mount(root){
+export function mount(root,{del=""}={}){
   const page=root.querySelector(".dy-page-teknikk"),calm=reducedMotion();
   const find=name=>page.querySelector(`[data-t="${name}"]`),input=name=>page.querySelector(`[data-in="${name}"]`),act=name=>page.querySelector(`[data-act="${name}"]`);
   const out=(name,text)=>{page.querySelector(`[data-out="${name}"]`).textContent=text;input(name).setAttribute("aria-valuetext",text)};
@@ -309,6 +309,8 @@ export function mount(root){
   page.addEventListener("click",click);page.addEventListener("input",change);page.addEventListener("keydown",keys);
   addEventListener("scroll",scroll,{passive:true});addEventListener("resize",resize);
 
+  // A link may name one of the tabs, #/dykking/teknikk?del=trim.
+  if(TABS.some(([id])=>id===del))chooseTab(del);
   buoyText();showTrim();chooseKick(kick.id);showSpeed();out("deep",`${num(deep)} m`);
   if(calm){find("motion").hidden=true;input("speed").closest("label").hidden=true}
   hud();draw();wake();
