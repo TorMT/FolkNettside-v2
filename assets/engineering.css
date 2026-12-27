@@ -537,3 +537,24 @@
  .workspace :is(.engineering-waterline-controls label,.engineering-girder-axis){min-height:44px;align-items:center}
  .workspace th button,.workspace td button{min-width:44px}
 }
+
+/* «Tett modellen» */
+dialog.sealing{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:20px 22px;background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:12px;overscroll-behavior:contain}
+dialog.sealing::backdrop{background:rgb(0 0 0 / .72)}
+.sealing header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sealing h2{margin:0;font-size:28px;font-weight:300}
+.sealing p{margin:12px 0;line-height:1.5;color:var(--ink-2)}
+.sealing .btn,.sealing summary{min-height:44px}
+.sealing summary{display:list-item;line-height:44px;cursor:pointer}
+.sealing .field,.sealing .check{display:grid;gap:6px;margin:8px 0;font-size:15px}
+.sealing .field input{min-height:44px;max-width:220px}
+.sealing .check{display:flex;align-items:center;gap:10px;min-height:44px}
+.sealing table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.sealing th,.sealing td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.sealing th[scope=row]{font-weight:500;color:var(--ink-2)}
+.sealing td small{display:block;color:var(--ink-3);font-size:13px}
+.sealing-steps{padding-left:18px;line-height:1.55}
+.sealing-view{height:clamp(220px,40dvh,380px);position:relative;overflow:hidden;background:var(--surface-sunk)}
+.sealing-view>.three-stage,.sealing-view .three-canvas{display:block;width:100%;height:100%;min-height:0}
+.sealing-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+@media(max-width:600px){dialog.sealing{padding:14px 12px}.sealing table{font-size:14px}.sealing th,.sealing td{padding:7px 3px}.sealing-actions .btn{flex:1 1 100%}}

@@ -1,6 +1,6 @@
 // The frog kick and the flutter kick in 3D, over a sand bottom. The texts come from driller-andre.js.
 import {diver,cam,SUITS} from "./driller3d-felles.js";
-import {createWash,createSilt} from "./driller3d-effekt.js";
+import {createWash,createSilt,createDashes,createLabel} from "./driller3d-effekt.js";
 
 /** How high the diver's hips are: about half a metre over the bottom. */
 const HEIGHT=-1.8;
@@ -42,13 +42,23 @@ const wake={
   props(T,{sea}){
     const group=new T.Group(),wash=createWash(T),silt=createSilt(T,sea.floor);
     group.add(wash.mesh,silt.group);
+    // How far the glide has carried the diver: a measuring line from where the kick ended.
+    const line=createDashes(T,{colour:"#ffffff",radius:.012,opacity:.95,count:40,over:true}),post=createDashes(T,{radius:.012,opacity:.95,count:8,over:true}),label=createLabel(T,"Glid",{height:.17});
+    group.add(line.mesh,post.mesh,label.sprite);
     return {group,
       update(pose,s,clock){
+        const hips=pose.extra.body.z,start=.65,shown=(s.glide||0)>.05&&hips-start>.1;
+        line.mesh.visible=post.mesh.visible=label.sprite.visible=shown;
+        if(shown){
+          const V=T.Vector3,y=HEIGHT-.42,x=-.3;
+          line.update(new V(x,y,start),new V(x,y,hips));post.update(new V(x,y-.12,start),new V(x,y+.12,start));
+          label.sprite.position.set(x,y-.17,(start+hips)/2);
+        }
         const {from,back}=pose.extra;
         wash.update({from,back,jet:s.jet,drift:s.drift},clock);
         silt.update({x:from.x,z:from.z,amount:s.silt},clock);
       },
-      dispose(){wash.dispose();silt.dispose()},
+      dispose(){[wash,silt,line,post,label].forEach(o=>o.dispose())},
     };
   },
   views:[{id:"siden",name:"Fra siden",on:"body",az:-90,el:3,d:3.4},{id:"bak",name:"Skrått bak",on:"body",az:-148,el:20,d:3.4},{id:"over",name:"Ovenfra",on:"body",az:-90,el:82,d:3.4}],
@@ -56,15 +66,16 @@ const wake={
 
 const at=(z,pitch=2)=>({aPos:[0,HEIGHT,z],aPitch:pitch});
 const base=(pitch=2)=>({...diver("a",{y:HEIGHT,pitch}),...both(glide),cam:cam("body",-90,6,3.4),
-  slice:0,ok:0,vent:0,water:0,purge:0,jet:0,drift:0,down:0,silt:0,behind:0,fog:.07});
+  slice:0,ok:0,vent:0,water:0,purge:0,jet:0,drift:0,down:0,silt:0,behind:0,glide:0,fog:.07});
 
 // ---- Frog kick ----
 const froskRight=[
-  {see:[],keys:[{...both(glide),...at(0),jet:0,drift:0,silt:0,cam:cam("body",-90,6,3.4)}],move:1.2,hold:2.2},
+  {see:[],keys:[{...both(glide),...at(0),jet:0,drift:0,silt:0,glide:0,cam:cam("body",-90,6,3.4)}],move:1.2,hold:2.2},
   {see:[],keys:[{...both(tuck),cam:cam("body",-96,9,3.1)}],move:2,hold:1.8},
   {see:[],keys:[{...both(turned),cam:cam("legs",-152,30,2.7)}],move:1.5,hold:2},
   {see:[],keys:[{...both(swept),jet:.8,cam:cam("legs",-90,80,3.7)},{...both(joined),...at(.3),jet:1,drift:.15}],move:1.1,hold:1.4},
-  {see:[],keys:[{...both(glide),...at(.75),drift:.45,cam:cam("body",-132,17,3.7)},{...at(1.1),jet:.65,drift:.8}],move:1.3,hold:3},
+  // The long glide: the kick is over and the diver sails on, so the bottom and the weed slide past.
+  {see:[],keys:[{...both(glide),...at(1.2),glide:1,drift:.45,cam:cam("body",-90,13,3.9)},{...at(1.9),jet:.65,drift:.8},{...at(2.3),jet:0}],move:1.7,hold:2.4},
 ];
 // The same kick with the hips bent: everything hangs lower and the water goes down.
 const low=(l,a=.36)=>both(dropped(l,a));

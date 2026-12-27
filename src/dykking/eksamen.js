@@ -10,7 +10,7 @@ const MODES={ove:["Øving","Svar og forklaring med en gang."],prove:["Prøve",`$
 
 export function pageHTML(){
   return partHTML({id:"eksamen",title:"Øv til eksamen",
-    lead:"Spørsmål til teoriprøven for CMAS P2 og til nitrox og gassblanding. De er laget for øving og er ikke den ekte prøven.",
+    lead:"Spørsmål til teoriprøven for CMAS P2, CMAS P3 og til nitrox og gassblanding. De er laget for øving og er ikke den ekte prøven.",
     body:'<div class="dy-eksamen-app" data-dy-eksamen><p>Henter spørsmålene.</p></div>'});
 }
 

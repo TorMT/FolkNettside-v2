@@ -50,16 +50,33 @@ export function createSea(T,{seed=7,surface=SURFACE}={}){
     gl_FragColor=vec4(c+(h-.5)/255.,1.);}`,{side:T.BackSide,depthWrite:false}));
   sky.renderOrder=-2;
 
-  // The underside of the waves.
+  // The underside of the waves: Snell's window. Straight up the sky comes through, as a soft bright disc
+  // whose edge the waves stir; outside it the surface is a mirror of the dark water.
   const top=add(new T.PlaneGeometry(70,70).rotateX(Math.PI/2),shader(vertex,`varying vec3 vP;
-    float wave(vec2 p){return sin(p.x*1.7+time*.9+sin(p.y*1.1+time*.6)*1.6)*sin(p.y*1.9-time*.7+sin(p.x*.8)*1.4);}
+    // Long soft swells that move across each other, so the light never stands still or forms spots.
+    vec2 slope(vec2 p){
+      vec2 s=vec2(0.);
+      s+=vec2(1.,.35)*cos(dot(p,vec2(1.,.35))*1.3+time*1.1)*.5;
+      s+=vec2(-.4,1.)*cos(dot(p,vec2(-.4,1.))*1.9-time*.9+sin(p.x*.6))*.35;
+      s+=vec2(.7,-.8)*cos(dot(p,vec2(.7,-.8))*3.3+time*1.6+sin(p.y*.9))*.18;
+      return s;
+    }
     void main(){vec3 d=normalize(vP-cameraPosition);float l=length(vP.xz-cameraPosition.xz);
-      float w=wave(vP.xz)*.6+wave(vP.xz*2.3+4.)*.4;
-      vec3 c=mix(seaColour(d),vec3(.56,.83,.89),smoothstep(.05,.75,w)*exp(-l*.11));
-      float alpha=1.;
+      vec2 n=slope(vP.xz)*smoothstep(26.,4.,l);
+      vec3 c;float alpha=1.;
       if(cameraPosition.y>level){
-        float glint=smoothstep(.25,.8,w)*exp(-l*.05);
+        float glint=smoothstep(.45,1.1,n.x+n.y)*exp(-l*.05);
         c=mix(mix(vec3(.035,.24,.34),vec3(.55,.74,.8),smoothstep(5.,30.,l)),vec3(.78,.91,.94),glint*.7);alpha=.86;
+      }else{
+        // How far from straight up the eye looks, pushed about by the slope of the water.
+        float up=d.y+(n.x*d.x+n.y*d.z)*.11+(n.x+n.y)*.025;
+        float window=smoothstep(.55,.82,up);
+        float shimmer=.5+.5*sin(n.x*3.1+n.y*2.3+time*.4);
+        c=seaColour(d)*(1.+.22*(shimmer-.5));
+        vec3 sky=mix(vec3(.25,.6,.72),vec3(.66,.88,.93),smoothstep(.75,1.,up));
+        c=mix(c,sky+vec3(.07)*(shimmer-.5),window*exp(-l*.045));
+        // A brighter rim where the window ends.
+        c+=vec3(.1,.2,.22)*exp(-pow((up-.68)*11.,2.))*(.4+shimmer)*exp(-l*.07);
       }
       gl_FragColor=vec4(c,alpha);}`,{side:T.DoubleSide,transparent:true}));
   top.position.y=surface;top.renderOrder=1;
@@ -79,53 +96,109 @@ export function createSea(T,{seed=7,surface=SURFACE}={}){
     return mesh;
   });
 
-  // Sand with low ripples.
+  // Sand with low ripples; the narrow furrows are drawn by the shader, so they cost no triangles.
   const height=(x,z)=>FLOOR+Math.sin(x*.55+1)*Math.sin(z*.47)*.16+Math.sin(x*5.2+Math.sin(z*1.3)*2)*.018+Math.sin(z*.21+x*.13)*.2;
-  const sand=new T.PlaneGeometry(40,40,200,200).rotateX(-Math.PI/2);
+  const sand=new T.PlaneGeometry(40,40,140,140).rotateX(-Math.PI/2);
   {
-    const p=sand.getAttribute("position"),colours=new Float32Array(p.count*3),a=new T.Color("#8d8a6c"),b=new T.Color("#5f6a55"),c=new T.Color();
+    const p=sand.getAttribute("position"),colours=new Float32Array(p.count*3),a=new T.Color("#918c6d"),b=new T.Color("#646f59"),c=new T.Color();
     for(let i=0;i<p.count;i++){
       const x=p.getX(i),z=p.getZ(i);p.setY(i,height(x,z));
-      c.copy(a).lerp(b,Math.min(1,Math.max(0,.5+Math.sin(x*1.9)*Math.sin(z*2.3)*.5+(random()-.5)*.6)));
+      c.copy(a).lerp(b,Math.min(1,Math.max(0,.45+Math.sin(x*1.9)*Math.sin(z*2.3)*.45+(random()-.5)*.5)));
       colours.set([c.r,c.g,c.b],i*3);
     }
     sand.setAttribute("color",new T.BufferAttribute(colours,3));sand.computeVertexNormals();
   }
-  add(sand,keep(patch(new T.MeshStandardMaterial({vertexColors:true,roughness:.95,metalness:0}),.5)));
-
-  // Stones, in clumps.
-  const dummy=new T.Object3D();
-  const stone=new T.IcosahedronGeometry(1,3);
+  const sandMaterial=keep(patch(new T.MeshStandardMaterial({vertexColors:true,roughness:.95,metalness:0}),.5));
   {
-    const p=stone.getAttribute("position"),v=V(0,0,0);
+    const before=sandMaterial.onBeforeCompile;
+    sandMaterial.onBeforeCompile=code=>{
+      before(code);
+      code.vertexShader=code.vertexShader.replace("#include <common>","#include <common>\nvarying vec2 vSand;")
+        .replace("#include <begin_vertex>","#include <begin_vertex>\nvSand=position.xz;");
+      code.fragmentShader=code.fragmentShader.replace("#include <common>","#include <common>\nvarying vec2 vSand;")
+        .replace("#include <color_fragment>",`#include <color_fragment>
+        {float r=vSand.y*34.+sin(vSand.x*2.3+sin(vSand.y*1.7)*1.5)*2.4+sin(vSand.x*7.1)*.5;
+          // Fades out before the furrows get finer than the pixels.
+          diffuseColor.rgb*=1.+(sin(r)+.35*sin(r*2.+1.))*.13*smoothstep(2.6,.7,fwidth(r));}`);
+    };
+    sandMaterial.customProgramCacheKey=()=>"dy-sand";
+  }
+  add(sand,sandMaterial);
+
+  // Stones, in clumps: rounded lumps with growth on the upper side.
+  const dummy=new T.Object3D(),tone=new T.Color();
+  const stone=new T.SphereGeometry(1,18,12);
+  {
+    const p=stone.getAttribute("position"),v=V(0,0,0),colours=new Float32Array(p.count*3);
+    const rock=new T.Color("#566a6c"),moss=new T.Color("#4f7a4a"),crust=new T.Color("#9a7d86"),c=new T.Color();
     for(let i=0;i<p.count;i++){
       v.fromBufferAttribute(p,i);
-      const k=1+Math.sin(v.x*4.1+v.y*2.3)*.16+Math.sin(v.z*5.3-v.x*3.1)*.12+Math.sin(v.y*9+v.z*7)*.05;
+      const k=1+Math.sin(v.x*2.6+v.y*1.7)*.14+Math.sin(v.z*3.1-v.x*2.2)*.11+Math.sin(v.y*5+v.z*4)*.035;
+      const patchy=Math.sin(v.x*5.3+v.z*2.1)*Math.sin(v.z*4.7-v.x*1.9)+Math.sin(v.y*7.3+v.x*3)*.4;
+      c.copy(rock).lerp(moss,Math.max(0,Math.min(1,(v.y+.1)*1.3+patchy*.7))*.9).lerp(crust,Math.max(0,Math.sin(v.x*7+v.y*5)*Math.sin(v.z*6.3)-.55)*1.6);
+      c.multiplyScalar(.9+Math.sin(v.x*23+v.y*31+v.z*17)*.1);
+      colours.set([c.r,c.g,c.b],i*3);
       p.setXYZ(i,v.x*k,v.y*k*.62,v.z*k);
     }
-    stone.computeVertexNormals();
+    stone.setAttribute("color",new T.BufferAttribute(colours,3));stone.computeVertexNormals();
   }
   const clumps=[[-2.6,-1.8],[2.9,-2.4],[.4,-4.6],[-4.6,-4],[5.2,-5],[-1.4,1.9],[3.6,1.2],[-6,.5],[1.8,-7.5],[-3.2,-7]];
-  const stones=new T.InstancedMesh(keep(stone),keep(patch(new T.MeshStandardMaterial({color:"#46636a",roughness:.9,metalness:0}),.6)),clumps.length*6);
+  const stones=new T.InstancedMesh(keep(stone),keep(patch(new T.MeshStandardMaterial({vertexColors:true,roughness:.9,metalness:0}),.6)),clumps.length*6);
   clumps.forEach(([cx,cz],i)=>{for(let j=0;j<6;j++){
-    const r=j?.07+random()*.22:.34+random()*.3,x=cx+(j?(random()-.5)*1.8:0),z=cz+(j?(random()-.5)*1.4:0);
-    dummy.position.set(x,height(x,z)+r*.15,z);dummy.rotation.set(random()*.4,random()*6,random()*.4);dummy.scale.set(r*(1+random()*.5),r,r);
+    const r=j?.07+random()*.2:.32+random()*.26,x=cx+(j?(random()-.5)*1.8:0),z=cz+(j?(random()-.5)*1.4:0);
+    dummy.position.set(x,height(x,z)+r*.12,z);dummy.rotation.set(random()*.3,random()*6,random()*.3);dummy.scale.set(r*(1+random()*.5),r,r);
     dummy.updateMatrix();stones.setMatrixAt(i*6+j,dummy.matrix);
   }});
   group.add(stones);
 
-  // Weed: long blades that sway, more the higher up.
-  const blade=new T.PlaneGeometry(1,1,2,16).translate(0,.5,0);
+  // Small things on the sand, thickest along the way the divers swim, so that movement is seen against them.
+  const scatter=(geometry,count,colours,size,lift)=>{
+    const material=keep(patch(new T.MeshStandardMaterial({roughness:.8,metalness:0,side:T.DoubleSide}),.5));
+    const mesh=new T.InstancedMesh(keep(geometry),material,count);
+    for(let i=0;i<count;i++){
+      const x=(random()-.5)*(i%2?5:14),z=(random()-.5)*(i%2?9:15),k=size*(.65+random()*.7);
+      dummy.position.set(x,height(x,z)+k*lift,z);dummy.rotation.set((random()-.5)*.25,random()*6.3,(random()-.5)*.25);dummy.scale.setScalar(k);
+      dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);mesh.setColorAt(i,tone.set(colours[i%colours.length]));
+    }
+    mesh.frustumCulled=false;group.add(mesh);return mesh;
+  };
+  // A scallop: a ribbed fan that bulges a little.
+  const shell=new T.CircleGeometry(1,24,0,Math.PI).rotateX(-Math.PI/2);
   {
-    const p=blade.getAttribute("position");
+    const p=shell.getAttribute("position");
+    for(let i=0;i<p.count;i++){
+      const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z),a=Math.atan2(-z,x),rib=Math.abs(Math.sin(a*11));
+      p.setY(i,.3*Math.sin(Math.PI*Math.min(1,r*.8))+rib*r*.12);p.setXYZ(i,x*(1+rib*r*.07),p.getY(i),z*(1+rib*r*.07));
+    }
+    shell.computeVertexNormals();
+  }
+  // A starfish: five soft arms raised along the middle.
+  const star=new T.RingGeometry(.001,1,40,3).rotateX(-Math.PI/2);
+  {
+    const p=star.getAttribute("position");
+    for(let i=0;i<p.count;i++){
+      const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z),arm=Math.pow(.5+.5*Math.cos(Math.atan2(z,x)*5),2.2),reach=.34+.66*arm;
+      p.setXYZ(i,x*reach,(1-r)*.24+.02,z*reach);
+    }
+    star.computeVertexNormals();
+  }
+  const things=[stones,scatter(shell,70,["#d8c9ae","#b99c86","#e6ddcc","#a7897c"],.055,.05),scatter(star,14,["#d2693f","#b8503f","#c9813f"],.13,.08),
+    scatter(new T.SphereGeometry(1,8,6).scale(1,.55,1),130,["#77766a","#5b6a67","#8a8676"],.035,.2)];
+
+  // Weed: broad blades with a waving edge, all leaning with the same current.
+  const blade=new T.PlaneGeometry(1,1,4,16).translate(0,.5,0);
+  {
+    const p=blade.getAttribute("position"),colours=new Float32Array(p.count*3);
     for(let i=0;i<p.count;i++){
       const y=p.getY(i),x=p.getX(i);
-      p.setX(i,x*Math.sin(Math.PI*(.12+y*.86))*(.085+Math.sin(y*23)*.012));
-      p.setZ(i,Math.sin(y*11+x*3)*.022+x*x*.06);
+      p.setX(i,x*(.02+Math.pow(Math.sin(Math.PI*(.04+y*.92)),.6)*(.2+Math.sin(y*19)*.022)));
+      p.setZ(i,x*x*Math.sin(y*26)*.16+Math.sin(y*9)*.018-(Math.abs(x)<.1?.014:0));
+      // A darker foot and a lighter midrib.
+      const k=(.65+y*.35)*(Math.abs(x)<.1?1.3:1);colours.set([k,k,k],i*3);
     }
-    blade.computeVertexNormals();
+    blade.setAttribute("color",new T.BufferAttribute(colours,3));blade.computeVertexNormals();
   }
-  const weedMaterial=keep(new T.MeshStandardMaterial({color:"#ffffff",roughness:.7,metalness:0,side:T.DoubleSide}));
+  const weedMaterial=keep(new T.MeshStandardMaterial({color:"#ffffff",vertexColors:true,roughness:.6,metalness:0,side:T.DoubleSide}));
   patch(weedMaterial,.35);
   {
     const before=weedMaterial.onBeforeCompile;
@@ -133,21 +206,23 @@ export function createSea(T,{seed=7,surface=SURFACE}={}){
       before(shaderCode);shaderCode.uniforms.weedTime=time;
       shaderCode.vertexShader=shaderCode.vertexShader.replace("#include <common>","#include <common>\nuniform float weedTime;")
         .replace("#include <begin_vertex>",`#include <begin_vertex>
-          float at=instanceMatrix[3].x*1.7+instanceMatrix[3].z*2.3;
-          transformed.x+=(sin(weedTime*.9+at+position.y*2.4)*.16+sin(weedTime*1.7+at*2.+position.y*5.)*.04)*position.y*position.y;
-          transformed.z+=sin(weedTime*.7+at*1.3+position.y*3.)*.08*position.y;`);
+          // Each blade is turned its own way, so the current is taken into the blade's own frame.
+          float at=instanceMatrix[3].x*.9+instanceMatrix[3].z*.6,up=position.y*position.y;
+          float push=.3+sin(weedTime*.8+at+position.y*2.)*.17+sin(weedTime*1.9+at*2.+position.y*5.)*.04;
+          vec3 side=normalize(instanceMatrix[0].xyz),face=normalize(instanceMatrix[2].xyz);
+          transformed.x+=side.x*push*up/length(instanceMatrix[0].xyz);
+          transformed.z+=face.x*push*up;`);
     };
     weedMaterial.customProgramCacheKey=()=>"dy-weed";
   }
-  const weed=new T.InstancedMesh(keep(blade),weedMaterial,150);
-  {
-    const tone=new T.Color();
-    for(let i=0;i<150;i++){
-      const [cx,cz]=clumps[i%clumps.length],x=cx+.55+(random()-.5)*1.1,z=cz-.3+(random()-.5)*.9,tall=.35+random()*random()*1.5;
-      dummy.position.set(x,height(x,z)-.03,z);dummy.rotation.set(0,random()*6,0);dummy.scale.set(.7+random()*.8,tall,1);
-      dummy.updateMatrix();weed.setMatrixAt(i,dummy.matrix);
-      weed.setColorAt(i,tone.set(["#2d6b4a","#3f7a45","#5c7236","#1f5c50"][i%4]));
-    }
+  const weed=new T.InstancedMesh(keep(blade),weedMaterial,110);
+  for(let i=0;i<110;i++){
+    const [cx,cz]=clumps[i%clumps.length],x=cx+.55+(random()-.5)*1.1,z=cz-.3+(random()-.5)*.9;
+    // Kept low beside the divers, so it never stands between them and the camera.
+    const tall=(.35+random()*random()*1.5)*(Math.abs(x)<4&&Math.abs(z)<3.8?(x<0?.38:.6):1),wide=.55+random()*.5;
+    dummy.position.set(x,height(x,z)-.03,z);dummy.rotation.set(0,(random()-.5)*2.4,0);dummy.scale.set(wide,tall,1);
+    dummy.updateMatrix();weed.setMatrixAt(i,dummy.matrix);
+    weed.setColorAt(i,tone.set(["#35794f","#4c8a46","#73803a","#256b58"][i%4]));
   }
   weed.frustumCulled=false;group.add(weed);
 
@@ -181,7 +256,7 @@ export function createSea(T,{seed=7,surface=SURFACE}={}){
         ray.rotation.set(0,Math.atan2(camera.position.x-ray.position.x,camera.position.z-ray.position.z),.2+Math.sin(clock*.17+d.phase)*.04,"YXZ");
       }
     },
-    dispose(){stones.dispose();weed.dispose();for(const x of own)x.dispose?.()},
+    dispose(){things.forEach(o=>o.dispose());weed.dispose();for(const x of own)x.dispose?.()},
   };
 }
 

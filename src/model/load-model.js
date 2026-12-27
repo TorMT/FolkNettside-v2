@@ -58,7 +58,8 @@ export async function loadModelDocument(config){
   else if(ext==="glb")documentModel=await parseGLB(buffer,config.name,{
     partMetadata,
     coordinateSystem:config.coordinateSystem||"gltf-y-up",
-    source:config.source||null
+    source:config.source||null,
+    unit:config.unit||"meter"
   });
   else throw new Error(`Unsupported engineering model format: .${ext}`);
 

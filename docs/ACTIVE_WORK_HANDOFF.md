@@ -522,3 +522,14 @@ All 148 public Python files and notebooks were run in the real viewer (`.github/
 ## Innloggingen huskes — 2026-12-27
 
 Branch `feat/husk-innlogging`. FolkNet: «Forbli innlogget» is ticked by default. Google Drive: `google-session.js` keeps the verified profile in localStorage until sign-out and the one-hour token in sessionStorage; a kept token is checked with Google before use, renewals name the same email, and a blocked window or lost network no longer signs the user out. Sign-out applies to all tabs. Tested with unit tests and in Chrome with stand-ins for Google and Supabase.
+
+## Dykking for P2 og P3 — 2026-12-27
+
+Branch `feat/dykking-p2p3`: levels P1, P2 and P3 on `#/dykking/ovelser` (nine sessions each for P2 and P3, our own proposals and labelled so), seven new drills in 3D and drawing (buddy check, lifting an unconscious diver, towing and CPR on a manikin, compass, search, dive leader standby, team), 60 own P3 questions, softer hoses, sea and kicks. An instructor should look at the rescue, deep and simulated decompression sessions. Next: Oppsett, Vedlikehold and an equipment guide.
+## Watertight hulls — 2026-12-27
+
+- Gunnerus calculates on its own closed hull (`data/engineering/gunnerus-hull.glb`, built by `scripts/build_gunnerus_hull.py` from the lines plan); the full ship is only the picture. Displacement is 0.3 % from the ship's own weights. Values are marked as from the data set, calculated or assumed.
+- Uploaded hulls can be sealed ("Tett modellen", in a worker). Munin has load case, friction and T200 thrust; DPV has submerged buoyancy (0.7 % from the project's numbers).
+- Shown numbers in the hydro panel are Norwegian; KB and KM are measured from the bottom of the hull (`hydro.keelZ`).
+- In progress: collision-free disassembly (`src/model/explode-plan.js`) on `feat/bevegelse`, with new animations and page transitions.
+- Waiting for the owner's computer: quiz pictures to be replaced by `svg`/`code` in the quiz files on NTNU, and `v2-api/course-file.php`.

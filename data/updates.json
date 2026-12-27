@@ -1,4 +1,6 @@
 [
+  {"date": "2026-12-27", "title": "Gunnerus", "text": "Hydrostatikk, styrke, motstand og propulsjon virker nå for forskningsskipet", "route": "/engineering"},
+  {"date": "2026-12-27", "title": "Engineering", "text": "Tett skroget du åpner, regn på Munin med egen last, og se oppdriften til DPV-en under vann", "route": "/engineering"},
   {"date": "2026-12-27", "title": "Hele siden", "text": "Kan legges til som app og brukes uten nett. Velg hva du vil ta med under Innstillinger", "route": "/settings/offline"},
   {"date": "2026-12-27", "title": "Verksted", "text": "Handleliste, deler og verktøy for det du vil bygge", "route": "/projects/verksted"},
   {"date": "2026-12-27", "title": "Verktøy", "text": "Nytt verktøy for bølger og svingninger", "route": "/tools/waves"},
@@ -7,7 +9,7 @@
   {"date": "2026-12-26", "title": "Hele siden", "text": "Alle funksjoner er gått gjennom: bryggesiden er rask igjen, Python tegner figurer og matprisene er riktige", "route": "/diverse/brewing"},
   {"date": "2026-12-26", "title": "Engineering", "text": "Ny startside med Munin og Gunnerus, og alt på norsk", "route": "/engineering"},
   {"date": "2026-12-26", "title": "Hele siden", "text": "Nytt utseende på alle sider", "route": "/projects"},
-  {"date": "2026-12-26", "title": "Dykking", "text": "Lær deg dykking i 3D: styr dykkeren, følg øvelsene og øv til eksamen", "route": "/dykking"},
+  {"date": "2026-12-26", "title": "Dykking", "text": "Lær deg dykking i 3D: øvelser og eksamen for P1, P2 og P3", "route": "/dykking"},
   {"date": "2026-12-26", "title": "Dykking", "text": "Ny samleside, og 35 nye steder i kartet", "route": "/dykking"},
   {"date": "2026-12-26", "title": "Dykkekart", "text": "Nye steder, dybder og parkering", "route": "/diverse/diving"},
   {"date": "2026-12-26", "title": "Andre koksider", "text": "Større register, og du kan foreslå en side", "route": "/diverse/andrekok"},

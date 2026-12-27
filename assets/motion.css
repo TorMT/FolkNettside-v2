@@ -1,0 +1,80 @@
+/* Movement that ties the pages together (src/shell/transitions.js and motion.js). One set of
+   durations and one curve. Nothing here loops, and with reduced motion nothing moves. */
+:root{--motion-fast:130ms;--motion:240ms;--motion-ease:cubic-bezier(.2,.7,.2,1)}
+
+/* Header and menu stay still; the line under the current entry slides. */
+.topbar .nav .nav-line{position:absolute;left:13px;right:13px;bottom:2px;height:2px;border-radius:1px;background:currentColor}
+:root[data-mode="dark"] .topbar .nav .nav-line{background:var(--accent)}
+html[data-nav] #app>.topbar{view-transition-name:topbar}
+html[data-nav] #app>.topbar .nav-line{view-transition-name:nav-line}
+html[data-nav] .analytics-consent-notice{view-transition-name:consent}
+html[data-nav^="model"] .home-lead{view-transition-name:home-lead}
+html[data-nav^="model"] .home-model p{view-transition-name:home-name;width:min(240px,60vw)}
+
+/* Clicks go to the page underneath while it moves. */
+::view-transition{pointer-events:none}
+::view-transition-group(*){animation-duration:var(--motion);animation-timing-function:var(--motion-ease)}
+::view-transition-old(*){animation-duration:var(--motion-fast)}
+::view-transition-new(*){animation-duration:var(--motion)}
+/* The header is the same before and after: only the new picture of it, without a fade. */
+::view-transition-old(topbar),::view-transition-old(consent){display:none}
+::view-transition-new(topbar),::view-transition-new(consent){animation:none}
+html[data-nav="in"]{--vt-out-y:-10px;--vt-in-y:22px}
+html[data-nav="back"]{--vt-out-y:14px;--vt-in-y:-18px}
+html[data-nav="right"]{--vt-out-x:-18px;--vt-in-x:26px}
+html[data-nav="left"]{--vt-out-x:18px;--vt-in-x:-26px}
+::view-transition-old(root){animation:vt-out var(--motion-fast) ease-in both}
+/* The new page starts a moment after the old, so two texts are not read on top of each other. */
+::view-transition-new(root){animation:vt-in calc(var(--motion) - 70ms) var(--motion-ease) 70ms both}
+@keyframes vt-out{to{opacity:0;transform:translate(var(--vt-out-x,0px),var(--vt-out-y,0px))}}
+@keyframes vt-in{from{opacity:0;transform:translate(var(--vt-in-x,0px),var(--vt-in-y,0px))}}
+
+/* The shared picture and heading keep their shape while they grow. */
+::view-transition-old(hero),::view-transition-new(hero),::view-transition-old(title),::view-transition-new(title){width:100%;height:100%;object-fit:contain;object-position:left center}
+::view-transition-old(hero),::view-transition-new(hero){object-position:center}
+html[data-hero="photo"]::view-transition-old(hero),html[data-hero="photo"]::view-transition-new(hero){object-fit:cover}
+#app .vt-title{width:fit-content;max-width:100%}
+.vt-poster .ps-callouts{opacity:0}
+.vt-poster .ps-poster{opacity:1!important;transition:none!important}
+.vt-poster .ps-canvas{opacity:0!important;transition:none!important}
+
+/* The next model on the front page: name, text and colour together. */
+html[data-nav^="model"]{--vt-in-x:0px;--vt-in-y:0px;--vt-out-x:0px;--vt-out-y:0px}
+html[data-nav="model-next"]{--part-out:-18px;--part-in:24px}
+html[data-nav="model-prev"]{--part-out:18px;--part-in:-24px}
+html[data-nav^="model"] .ps-poster{transition:none}
+/* A true cross fade: what does not change stays as it is, without dimming half way. */
+html[data-nav^="model"]::view-transition-old(root){animation:vt-fade-out var(--motion) linear both;mix-blend-mode:plus-lighter}
+html[data-nav^="model"]::view-transition-new(root){animation:vt-fade-in var(--motion) linear both;mix-blend-mode:plus-lighter}
+@keyframes vt-fade-out{to{opacity:0}}
+@keyframes vt-fade-in{from{opacity:0}}
+::view-transition-old(home-lead),::view-transition-old(home-name){animation:part-out var(--motion-fast) ease-in both}
+::view-transition-new(home-lead),::view-transition-new(home-name){animation:part-in calc(var(--motion) - 70ms) var(--motion-ease) 70ms both}
+@keyframes part-out{to{opacity:0;transform:translateX(var(--part-out,0px))}}
+@keyframes part-in{from{opacity:0;transform:translateX(var(--part-in,0px))}}
+
+/* What opens comes into view. */
+.motion-in:not(details),details.motion-in[open]>:not(summary){animation:motion-in var(--motion) var(--motion-ease)}
+@keyframes motion-in{from{opacity:0;translate:0 8px}}
+[role="tablist"]{position:relative}
+.tab-line{position:absolute;pointer-events:none;transform-origin:left;animation:tab-slide var(--motion) var(--motion-ease)}
+.tab-sliding>[role="tab"]{border-bottom-color:transparent!important}
+[role="tablist"]>[role="tab"]{transition-property:color,scale}
+@keyframes tab-slide{from{transform:translateX(var(--from-x)) scaleX(var(--from-scale))}}
+
+/* A pressed button gives way a little. */
+:is(button,.btn,.home-open):active:not(:disabled){scale:.97}
+:is(button,.btn,.home-open){transition-property:color,background-color,border-color,scale;transition-duration:var(--motion-fast)}
+
+/* A list that arrives after the page: once, and never more than six steps. */
+.home-updates:not([hidden]){animation:motion-in var(--motion) var(--motion-ease) backwards}
+.home-updates li{animation:motion-in var(--motion) var(--motion-ease) backwards}
+.home-updates li:nth-child(2){animation-delay:40ms}.home-updates li:nth-child(3){animation-delay:80ms}
+.home-updates li:nth-child(4){animation-delay:120ms}.home-updates li:nth-child(5){animation-delay:160ms}
+.home-updates li:nth-child(n+6){animation-delay:200ms}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+:root[data-motion="reduced"] :is(.motion-in,.motion-in>*,.tab-line,.home-updates,.home-updates li,button,.btn){animation:none!important;transition:none!important}

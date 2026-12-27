@@ -1,0 +1,65 @@
+<!doctype html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gunnerus views smoke</title></head>
+<body data-status="running"><pre id="result">running</pre>
+<script type="module">
+// The five views of R/V Gunnerus. Passes with and without the full ship from GitHub.
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const check=(condition,message)=>{if(!condition)throw Error(message)};
+const wait=async(fn,message)=>{for(let i=0;i<900;i++){const result=fn();if(result)return result;await sleep(100)}throw Error(message)};
+const step=text=>{document.querySelector("#result").textContent=text};
+try{
+  const frame=document.createElement("iframe");
+  frame.src="../../index.html#/engineering";
+  frame.style.cssText="width:100%;height:800px;border:0";
+  document.body.append(frame);
+  const q=selector=>frame.contentDocument?.querySelector(selector);
+  const main=()=>q("main")?.textContent||"";
+  const view=async name=>{q(`[data-engineering-mode="${name}"]`).click();
+    await wait(()=>q(`main[data-view="${name.toLowerCase()}"] #engineering-scene canvas`),name+" did not render")};
+  const set=(selector,value)=>{const input=q(selector);input.value=value;
+    input.dispatchEvent(new frame.contentWindow.Event("change",{bubbles:true}))};
+
+  step("hydro");
+  (await wait(()=>q('.vessel-views [data-engineering-open="gunnerus-open-data"][data-view="hydro"]'),"No Gunnerus on the start page")).click();
+  await wait(()=>q(".gz-curve"),"No GZ curve for the loaded case");
+  check(/580,8 t/.test(main()),"Loaded displacement is missing");
+  check(q('[data-vessel-case="loaded"]').getAttribute("aria-pressed")==="true","Loaded case is not marked");
+  check(!/hydro-solve-error|Noe gikk galt|intersect/.test(main()),"Hydrostatics reported an error");
+  check(/CC BY-NC 4\.0/.test(q(".vessel-credit").textContent),"Licence line is missing");
+  q('[data-vessel-case="light"]').click();
+  await wait(()=>/411,\d+ t/.test(main())&&q(".gz-curve")&&q(".hydro-attitude-result"),"Light ship was not calculated");
+  check(/Likevekt i trim/.test(q(".hydro-attitude-result").textContent),"Light ship trim equilibrium is missing");
+  step("light: "+q(".hydro-attitude-result").textContent.replace(/\s+/g," "));
+  const trim=document.querySelector("#result").textContent;
+  q("#engineering-sac-run").click();
+  await wait(()=>q("#engineering-sac-result svg"),"No sectional area curve: "+q("#engineering-sac-result").textContent);
+
+  step("structure");
+  await view("Structure");
+  check(main().includes("Skjærkraft langs skipet")&&main().includes("Bøyemoment langs skipet"),"Shear and moment are missing");
+  set("#girder-i","0.5");set("#girder-c","2.5");
+  q("#girder-run").click();
+  await wait(()=>q(".hull-fem-diagram"),"No stress after I and c: "+main().slice(0,600));
+
+  step("resistance");
+  await view("Resistance");
+  const before=q(".results-summary").textContent;
+  set("#vessel-speed","11");
+  await wait(()=>q(".results-summary")&&q(".results-summary").textContent!==before,"Speed did not change the result");
+  check(/Holtrop-Mennen/.test(main())&&/ITTC-57/.test(main()),"Methods are not named");
+
+  step("propulsion");
+  await view("Propulsion");
+  check(/113 kN/.test(main())&&/Maskinloggen/.test(main()),"Thrusters or operating data are missing");
+
+  step("model");
+  q('[data-engineering-mode="Model"]').click();
+  await wait(()=>q('main[data-view="model"] #engineering-scene canvas'),"Model did not render");
+  check(/lukket skrog/.test(main()),"The calculation hull is not mentioned");
+  check(frame.contentDocument.documentElement.scrollWidth<=frame.clientWidth+1,"Page scrolls sideways");
+
+  document.body.dataset.status="pass";document.querySelector("#result").textContent="Gunnerus PASS · "+trim;
+}catch(error){
+  document.body.dataset.status="fail";document.querySelector("#result").textContent+="\n"+String(error.stack||error);
+}
+</script></body></html>
