@@ -36,9 +36,11 @@ const named=[];
 function name(element,value){
   if(!element)return;
   element.style.viewTransitionName=value;named.push(element);
+  // A heading is as wide as its words while it moves, so that it does not stretch.
+  if(value==="title")element.classList.add("vt-title");
 }
 function clearNames(){
-  for(const element of named.splice(0))element.style.viewTransitionName="";
+  for(const element of named.splice(0)){element.style.viewTransitionName="";element.classList.remove("vt-title")}
   for(const element of globalThis.document?.querySelectorAll(".vt-poster")||[])element.classList.remove("vt-poster");
 }
 function inView(element){

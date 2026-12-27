@@ -33,7 +33,7 @@ html[data-nav="left"]{--vt-out-x:18px;--vt-in-x:-26px}
 ::view-transition-old(hero),::view-transition-new(hero),::view-transition-old(title),::view-transition-new(title){width:100%;height:100%;object-fit:contain;object-position:left center}
 ::view-transition-old(hero),::view-transition-new(hero){object-position:center}
 html[data-hero="photo"]::view-transition-old(hero),html[data-hero="photo"]::view-transition-new(hero){object-fit:cover}
-html[data-nav] #app main h1{width:fit-content;max-width:100%}
+#app .vt-title{width:fit-content;max-width:100%}
 .vt-poster .ps-callouts{opacity:0}
 .vt-poster .ps-poster{opacity:1!important;transition:none!important}
 .vt-poster .ps-canvas{opacity:0!important;transition:none!important}
