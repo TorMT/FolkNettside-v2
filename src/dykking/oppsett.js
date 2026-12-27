@@ -6,6 +6,10 @@ import {createMontering,resolveSteps} from "./montering.js";
 import {loadBruk} from "./oppsett-bruk.js";
 import * as enkel from "./oppsett-enkel.js";
 import * as dobbel from "./oppsett-dobbel.js";
+import * as slanger from "./oppsett-slanger.js";
+import * as plassering from "./oppsett-plassering.js";
+import * as drakt from "./oppsett-drakt.js";
+import * as virker from "./oppsett-virker.js";
 
 const LEAD="Utstyret settes sammen ett steg av gangen, med bilder du kan snu. Dobbeltsett og sidemount krever eget kurs.";
 const NOTES=["Service på regulator, ventil og manifold gjøres av et verksted.","Bruk aldri olje eller fett på utstyr for oksygen.",
@@ -13,16 +17,40 @@ const NOTES=["Service på regulator, ventil og manifold gjøres av et verksted."
 export const modelURL=name=>new URL(`../../assets/models/${name}.glb`,import.meta.url).href;
 const posterURL=name=>`./assets/scenes/${name}.webp`;
 
+const line=(cls,label,text)=>text?`<p class="dy-oppsett-${cls}">${label?`<strong>${label}</strong> `:""}${esc(text)}</p>`:"";
 const stepsGuide=(data,extra)=>({steps:resolveSteps(data.STEPS),checks:data.CHECKS,after:data.AFTER,box:data.BOX,...extra});
+/** The hose guide for one of the three setups. */
+function slangeGuide(setup){
+  const chosen=slanger.SETUPS.find(item=>item.id===setup);
+  return {id:"slanger",name:"Slangeføring",title:"Slangeføring og hva som er hva",intro:slanger.RULE,model:chosen.model,poster:chosen.model.replace("dykking-","dykking-oppsett-"),plain:true,setup,
+    pick:`<div class="dy-oppsett-pick" role="group" aria-label="Velg oppsett">${slanger.SETUPS.map(item=>`<button type="button" data-setup="${item.id}" aria-pressed="${item.id===setup}">${item.name}</button>`).join("")}</div>`,
+    steps:resolveSteps(slanger.stepsFor(chosen)),
+    onClick(button,{choose}){
+      if(!button.dataset.setup)return;
+      choose(slangeGuide(button.dataset.setup),{keepPlace:true});
+    }};
+}
+function draktStep(point){
+  return {...point,bruk:point.bruk||"",feil:point.feil,more:`<div class="dy-oppsett-answer" role="group" aria-label="${esc(point.name)}"><button type="button" data-answer="passer" aria-pressed="false">Passer</button><button type="button" data-answer="ikke" aria-pressed="false">Passer ikke</button></div>
+    <p class="dy-oppsett-verdict" role="status"></p>`,verdicts:{passer:point.passer,ikke:point.ikke}};
+}
+function draktEnd(){
+  return `<p class="dy-oppsett-done" data-done hidden>${esc(drakt.DONE)}</p>
+    <section class="dy-oppsett-end"><h3>Er den for stor eller for liten?</h3><ul>${drakt.BIG.map(text=>`<li>${esc(text)}</li>`).join("")}</ul><p>${esc(drakt.SMALL)}</p></section>
+    <section class="dy-oppsett-end"><h3>Etter dykket</h3><p>${esc(drakt.CARE)}</p></section>`;
+}
 export const GUIDES=[
   {id:"enkel",name:"Enkelflaske",title:"Enkelflaske på bakplate med vinge",intro:"Én flaske, én kran og ett førstetrinn. Her med stålbakplate, sele i ett stykke, vinge og Apeks-regulator.",
     ...stepsGuide(enkel,{model:"dykking-enkel",poster:"dykking-oppsett-enkel"})},
   {id:"dobbel",name:"Dobbeltsett",title:"Dobbeltsett på rygg",intro:"To flasker koblet med en manifold, to førstetrinn og vinge på bakplate. Krever kurs. Vi viser lang slange fra høyre og reserve i strikk rundt halsen. Andre velger andre lengder og plasser.",
-    ...stepsGuide(dobbel,{model:"dykking-dobbel",poster:"dykking-oppsett-dobbel"})}
+    ...stepsGuide(dobbel,{model:"dykking-dobbel",poster:"dykking-oppsett-dobbel"})},
+  slangeGuide("enkel"),
+  {id:"plassering",name:"Hvor ting sitter",title:"Hvor ting bør sitte",intro:plassering.RULES,model:"dykking-dobbel",poster:"dykking-oppsett-dobbel",steps:plassering.STEPS},
+  {id:"drakt",name:"Passer drakten",title:"Passer tørrdrakten",intro:drakt.INTRO,poster:"dykking-dykker",plain:false,steps:drakt.POINTS.map(draktStep),end:draktEnd()},
+  {id:"virker",name:"Slik virker det",title:"Slik virker det",intro:"Forklaring, ikke montering. Ikke åpne regulatoren selv. Tegningene viser prinsippet.",model:"dykking-dobbel",poster:"dykking-oppsett-dobbel",plain:true,steps:resolveSteps(virker.STEPS)}
 ];
 export const guideOf=id=>GUIDES.find(guide=>guide.id===id)||GUIDES[0];
 
-const line=(cls,label,text)=>text?`<p class="dy-oppsett-${cls}">${label?`<strong>${label}</strong> `:""}${esc(text)}</p>`:"";
 function stepHTML(step,i,number){
   return `<article class="dy-oppsett-step" data-step="${i}" aria-labelledby="dy-oppsett-h${i}">
     <h3 id="dy-oppsett-h${i}">${number?`<b>${number}</b> `:""}${esc(step.name)}</h3>
@@ -128,7 +156,7 @@ export function mount(root,{del=""}={}){
     art.hidden=!step.art;art.innerHTML=step.art||"";
     one("where").textContent=`${index+1} av ${steps.length}: ${step.short||step.name}`;
     one("prev").disabled=index===0;one("next").disabled=index===steps.length-1;
-    one("again").disabled=Boolean(step.art);
+    one("again").disabled=!wanted(step).startsWith("model:");
     scene(step);
   }
   const phone=()=>matchMedia("(max-width: 860px)").matches;
@@ -164,9 +192,21 @@ export function mount(root,{del=""}={}){
     }else if(button.hasAttribute("data-prev"))jump(at-1);
     else if(button.hasAttribute("data-next"))jump(at+1);
     else if(button.hasAttribute("data-again"))engine?.replay?.();
-    else if(button.dataset.show!==undefined)jump(Number(button.dataset.show));
+    else if(button.dataset.show!==undefined){
+      const index=Number(button.closest("[data-step]").dataset.step),same=index===at;
+      jump(index);if(same)engine?.replay?.();
+    }else if(button.dataset.answer)answer(button);
     else guide.onClick?.(button,{page,choose,guide});
   };
+  function answer(button){
+    const article=button.closest("[data-step]"),verdict=article.querySelector(".dy-oppsett-verdict"),fits=button.dataset.answer==="passer";
+    for(const other of article.querySelectorAll("[data-answer]"))other.setAttribute("aria-pressed",String(other===button));
+    verdict.textContent=`${fits?"Passer":"Passer ikke"}: ${steps[Number(article.dataset.step)].verdicts[button.dataset.answer]}`;
+    verdict.classList.toggle("is-off",!fits);
+    go(Number(article.dataset.step));
+    const done=holder.querySelector("[data-done]");
+    if(done)done.hidden=[...holder.querySelectorAll(".dy-oppsett-answer")].some(group=>!group.querySelector("[aria-pressed=true]"));
+  }
   const down=event=>{
     if(event.button||!event.target.closest?.("canvas"))return;
     drag={x:event.clientX,y:event.clientY};event.target.setPointerCapture?.(event.pointerId);

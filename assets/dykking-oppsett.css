@@ -52,3 +52,7 @@
   .dy-oppsett-guides{scroll-margin-top:56px}
 }
 @media(prefers-reduced-motion:reduce){.dy-oppsett-step{transition:none}}
+.dy-oppsett-verdict{min-height:3.2em;color:#7fe0a8;font-weight:600}.dy-oppsett-verdict.is-off{color:#ffb35c}
+.dy-oppsett-done{padding:22px 0;font-size:20px;font-weight:650}
+.dy-oppsett-table{width:100%;border-collapse:collapse;font-size:15px}
+.dy-oppsett-table th,.dy-oppsett-table td{padding:8px 10px 8px 0;border-top:1px solid rgb(255 255 255/.22);text-align:left;vertical-align:top;overflow-wrap:anywhere}
