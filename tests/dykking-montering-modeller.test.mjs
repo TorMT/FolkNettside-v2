@@ -9,7 +9,12 @@ const MODELS={
   enkel:["Flaske","Kran","Kranratt","Bakplate","Harness",...DRINGS,"Vinge","Vingeslange","Inflator","Adapter",
     "Flaskestropp oppe","Flaskestropp nede","Spenne oppe","Spenne nede","Førstetrinn","DIN-skrue","O-ring","Støvhette",
     "Slange lang","Andretrinn","Slange kort","Reserve","Strikk","Slange HP","Manometer","Slange vinge","Slange drakt",
-    "Draktkobling","Karabin manometer","Karabin lang"]
+    "Draktkobling","Karabin manometer","Karabin lang"],
+  dobbel:["Flaske H","Flaske V","Bånd oppe","Bånd nede","Bolt oppe","Bolt nede","Vingemutter oppe","Vingemutter nede",
+    "Manifold","Kran H","Kran V","Isolasjonskran","Bakplate","Harness",...DRINGS,"Vinge","Vingeslange","Inflator",
+    "Førstetrinn H","Førstetrinn V","DIN-skrue H","DIN-skrue V","O-ring H","O-ring V","Slange lang","Andretrinn",
+    "Slange kort","Reserve","Strikk","Slange HP","Manometer","Slange vinge","Slange drakt","Draktkobling",
+    "Karabin manometer","Karabin lang"]
 };
 const file=name=>new URL(`../assets/models/dykking-${name}.glb`,import.meta.url);
 
@@ -134,3 +139,43 @@ test("right and left are the diver's",async()=>{
   const end=parts.get("Slange lang").extra.ender[1];
   assert.ok(end[0]<parts.get("Andretrinn").centre.x-.04);
 });
+
+test("dobbel: the parts fit each other",{skip:!existsSync(file("dobbel"))},async()=>{
+  const {parts}=await load("dobbel");
+  for(const side of ["H","V"]){
+    checkDin(parts,`DIN-skrue ${side}`,`Kran ${side}`,`Førstetrinn ${side}`,`O-ring ${side}`);
+    for(const band of ["Bånd oppe","Bånd nede"])checkTwinBand(parts,band,`Flaske ${side}`);
+    const m=parts.get("Manifold"),kran=parts.get(`Kran ${side}`);
+    assert.ok(Math.min(...m.points.map(p=>nearest(kran,p)))<.006,`manifolden går inn i kran ${side}`);
+  }
+  checkHoles(parts,["Bolt oppe","Bolt nede"]);
+  for(const at of ["oppe","nede"]){
+    const nut=parts.get(`Vingemutter ${at}`),bolt=parts.get(`Bolt ${at}`);
+    assert.ok(Math.hypot(nut.centre.x-bolt.centre.x,nut.centre.y-bolt.centre.y)<.003&&nut.box.min.z<bolt.box.max.z);
+  }
+  assert.ok(Math.abs(parts.get("Bolt oppe").centre.y-parts.get("Bolt nede").centre.y-.279)<.001);
+  checkHose(parts,"Slange lang","Førstetrinn H","LPh1","Andretrinn");
+  checkHose(parts,"Slange vinge","Førstetrinn H","LPh2","Inflator");
+  checkHose(parts,"Slange kort","Førstetrinn V","LPv1","Reserve");
+  checkHose(parts,"Slange drakt","Førstetrinn V","LPv2","Draktkobling");
+  checkHose(parts,"Slange HP","Førstetrinn V","HPv","Manometer");
+  checkWingHose(parts);
+  checkLongHose(parts,-.06);
+  assert.ok(parts.get("Flaske H").centre.x<0&&parts.get("Førstetrinn H").centre.x<0&&parts.get("Kran H").centre.x<0);
+});
+function checkTwinBand(parts,band,tank){
+  const t=parts.get(tank),points=parts.get(band).points;
+  const around=points.map(p=>Math.hypot(p.x-t.centre.x,p.z-t.centre.z));
+  assert.ok(Math.min(...around)>.0845,`${band} går ikke inn i ${tank}`);
+  assert.ok(around.filter(d=>d<.091).length>40,`${band} ligger rundt ${tank}`);
+}
+/** Down behind the wing on the right, over the chest to the left, behind the neck, into the mouth. */
+function checkLongHose(parts,behind){
+  const path=line(parts.get("Slange lang")),length=parts.get("Slange lang").extra.lengde;
+  assert.ok(length>1.9&&length<2.3,`lang slange er ${length} m`);
+  const steps=[p=>p.x<-.17&&p.y<-.15&&p.z<behind,p=>p.x<-.12&&p.y<-.3&&p.z>.1,p=>Math.abs(p.x)<.04&&p.z>.23,
+    p=>p.x>.09&&p.y>-.05,p=>Math.abs(p.x)<.03&&p.z<.06&&p.y>.06,p=>p.x<-.09&&p.z>.15&&p.y>.1];
+  let i=0;
+  for(const p of path)if(i<steps.length&&steps[i](p))i++;
+  assert.equal(i,steps.length,`slangeføringen stopper etter punkt ${i}`);
+}

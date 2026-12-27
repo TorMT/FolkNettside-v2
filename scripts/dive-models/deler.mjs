@@ -12,13 +12,13 @@ import {MeshoptEncoder} from "meshoptimizer";
 export {THREE,V,join,at,aim,clean,lathe,cyl,torus,ball,rbox,tube,sweep,section,slab,warp,curve};
 const TAU=Math.PI*2,PI=Math.PI;
 /* Lighter than the kit's: these models hold many parts in one file. */
-const lathe=(points,{round=.0015,seg=28}={})=>clean(new THREE.LatheGeometry(fillet(points,round,2),seg));
+const lathe=(points,{round=.0015,seg=22}={})=>clean(new THREE.LatheGeometry(fillet(points,round,1),seg));
 function cyl(radius,height,{round=.0015,seg=20,top=radius}={}){
   return lathe([[0,-height/2],[radius,-height/2],[top,height/2],[0,height/2]],{round,seg});
 }
-const torus=(radius,tube,{seg=28,side=7}={})=>torus_(radius,tube,{seg,side});
+const torus=(radius,tube,{seg=24,side=7}={})=>torus_(radius,tube,{seg,side});
 const rbox=(w,h,d,r,segments=2)=>rbox_(w,h,d,r,segments);
-const tube=(points,radius,{seg=24,side=7,closed=false}={})=>tube_(points,radius,{seg,side,closed});
+const tube=(points,radius,{seg=20,side=7,closed=false}={})=>tube_(points,radius,{seg,side,closed});
 
 export const HOLE={dy:.279,top:-.012,radius:.0055};
 export const HOLES=[HOLE.top,HOLE.top-HOLE.dy];
@@ -76,7 +76,7 @@ function sleeve(path,u,back,radius){
  *  the engine can grow it with drawRange. */
 export function hose(path,radius=.0068,{sleeves=true}={}){
   const seg=Math.max(40,Math.round(path.getLength()/.012));
-  const pipe=new THREE.TubeGeometry(path,seg,radius,10,false);
+  const pipe=new THREE.TubeGeometry(path,seg,radius,9,false);
   const flat=(g,u)=>{const out=clean(g);out.computeVertexNormals();
     out.setAttribute("uv",new THREE.Float32BufferAttribute(new Float32Array(out.getAttribute("position").count*2).map((_,i)=>i%2?0:u),2));return out};
   const list=[pipe];
@@ -87,7 +87,7 @@ export function hose(path,radius=.0068,{sleeves=true}={}){
 }
 /** The ribbed wide hose of the wing. */
 export function ribbed(path,radius=.017){
-  const length=path.getLength(),ribs=Math.round(length/.011),seg=ribs*4;
+  const length=path.getLength(),ribs=Math.round(length/.011),seg=ribs*3;
   const loop=t=>{const r=radius*(1+.13*Math.cos(t*ribs*TAU));
     return Array.from({length:12},(_,i)=>[Math.cos(i/12*TAU)*r,Math.sin(i/12*TAU)*r])};
   return sweep(path,loop,(t,tangent)=>Math.abs(tangent.x)<.9?V(1,0,0):V(0,0,1),{seg});
@@ -140,7 +140,7 @@ export function dring(p,normal=[0,0,1]){
 /** A flat strap through the points, its width across `across`. */
 export function webbing(points,{width=.048,thick=.0052,across=[1,0,0],closed=false,seg}={}){
   const path=points instanceof THREE.Curve?points:curve(points,closed);
-  return sweep(path,section(width,thick,thick*.45,2),()=>V(...across),{seg:seg??Math.max(24,Math.round(path.getLength()/.012)),closed});
+  return sweep(path,section(width,thick,thick*.45,2),()=>V(...across),{seg:seg??Math.max(24,Math.round(path.getLength()/.022)),closed});
 }
 /** A metal cam or belt buckle, flat in the XY plane, thickness along Z. */
 export function buckle(width=.064,height=.056){
@@ -155,7 +155,7 @@ export function buckle(width=.064,height=.056){
 /** A 12 litre cylinder whose neck ends at y = top. */
 export function cylinder(x,z,top){
   const R=TANK_R,y=top-TANK_L;
-  return at(lathe([[0,.018],[.045,.012],[.068,0],[.080,.006],[R,.028],[R,.512],[.0825,.540],[.070,.564],[.050,.581],[.029,.590],[.021,.592],[.021,.600],[0,.600]],{seg:56,round:.007}),{p:[x,y,z]});
+  return at(lathe([[0,.018],[.045,.012],[.068,0],[.080,.006],[R,.028],[R,.512],[.0825,.540],[.070,.564],[.050,.581],[.029,.590],[.021,.592],[.021,.600],[0,.600]],{seg:40,round:.007}),{p:[x,y,z]});
 }
 /** How far the outlet face lies from the middle of the valve. */
 export const OUTLET=.047;
@@ -230,31 +230,31 @@ export const INLET=[-.064,0,-.010];
 export function secondStage(p){
   const circle=(n,fn)=>Array.from({length:n},(_,i)=>fn(i/n*TAU));
   const body=join(
-    latheZ([[0,-.034],[.022,-.034],[.038,-.028],[.045,-.017],[.046,.001],[.044,.006],[.030,.006],[0,.006]],{seg:32,round:.003}),
+    latheZ([[0,-.034],[.022,-.034],[.038,-.028],[.045,-.017],[.046,.001],[.044,.006],[.030,.006],[0,.006]],{seg:20,round:.003}),
     aim(lathe([[0,0],[.0125,0],[.0125,.012],[.0105,.015],[.0105,.020],[0,.020]],{seg:20}),[-1,0,0],[-.040,0,-.010]),
     aim(hex(.0112,.009),[1,0,0],[-.0595,0,-.010]),
-    latheZ([[0,-.048],[.015,-.048],[.016,-.045],[.0145,-.043],[.015,-.032],[0,-.032]],{seg:28}),
-    at(torus(.0462,.0016,{seg:32,side:7}),{p:[0,0,-.006]})
+    latheZ([[0,-.048],[.015,-.048],[.016,-.045],[.0145,-.043],[.015,-.032],[0,-.032]],{seg:18}),
+    at(torus(.0462,.0016,{seg:20,side:7}),{p:[0,0,-.006]})
   );
   // Big front cover: a dome, a ring of slots and the purge button.
   const cover=join(
-    latheZ([[0,.012],[.0495,.012],[.0495,.017],[.045,.025],[.036,.030],[.024,.032],[.0235,.029],[0,.029]],{seg:32,round:.002}),
-    at(torus(.048,.0026,{seg:36,side:7}),{p:[0,0,.011]}),
+    latheZ([[0,.012],[.0495,.012],[.0495,.017],[.045,.025],[.036,.030],[.024,.032],[.0235,.029],[0,.029]],{seg:20,round:.002}),
+    at(torus(.048,.0026,{seg:24,side:7}),{p:[0,0,.011]}),
     circle(10,a=>tube([.029,.035,.041].map((r,i)=>[Math.cos(a+i*.2)*r,Math.sin(a+i*.2)*r,[.0326,.0314,.0282][i]]),.0019,{seg:4,side:7})),
-    at(torus(.0232,.002,{seg:36,side:7}),{p:[0,0,.0325]}),
-    latheZ([[0,.028],[.0205,.028],[.0215,.032],[.019,.038],[.012,.0415],[0,.0425]],{seg:32,round:.003}),
-    [-.007,0,.007].map(y=>tube([[-.0095,y,.041],[0,y,.0432],[.0095,y,.041]],.0012,{seg:8,side:7}))
+    at(torus(.0232,.002,{seg:24,side:7}),{p:[0,0,.0325]}),
+    latheZ([[0,.028],[.0205,.028],[.0215,.032],[.019,.038],[.012,.0415],[0,.0425]],{seg:20,round:.003}),
+    [-.007,0,.007].map(y=>tube([[-.0095,y,.041],[0,y,.0432],[.0095,y,.041]],.0012,{seg:5,side:7}))
   );
   // Breathing resistance knob on the side.
   const knob=join(
-    aim(knurled(.0142,.013,14,.0022),[1,0,0],[.0565,0,-.008]),
+    aim(knurled(.0142,.013,12,.0022),[1,0,0],[.0565,0,-.008]),
     aim(cyl(.0065,.024,{seg:16}),[1,0,0],[.042,0,-.009]),
     aim(lathe([[0,0],[.0095,0],[.008,.0035],[0,.0042]],{seg:20}),[1,0,0],[.0625,0,-.008])
   );
   // Venturi lever on top.
-  const lever=join(tube([[-.006,.044,.004],[-.010,.052,.012],[-.012,.055,.022]],.0036,{seg:12,side:8}),at(ball(.0052,10),{p:[-.012,.055,.022]}));
+  const lever=join(tube([[-.006,.044,.004],[-.010,.052,.012],[-.012,.055,.022]],.0036,{seg:8,side:7}),at(ball(.0052,8),{p:[-.012,.055,.022]}));
   const path=curve([[-.058,-.028,-.014],[-.037,-.043,-.014],[0,-.050,-.015],[.037,-.043,-.014],[.058,-.028,-.014]]);
-  const oval=(w,h)=>Array.from({length:14},(_,i)=>{const a=i/14*TAU,c=Math.cos(a),n=Math.sin(a);
+  const oval=(w,h)=>Array.from({length:12},(_,i)=>{const a=i/12*TAU,c=Math.cos(a),n=Math.sin(a);
     return [Math.sign(c)*Math.abs(c)**.7*w/2,Math.sign(n)*Math.abs(n)**.7*h/2]});
   const exhaust=join(
     sweep(path,oval(.032,.015),()=>V(0,0,1),{seg:18}),
@@ -267,10 +267,10 @@ export function secondStage(p){
   const gap=new THREE.Path();gap.absellipse(0,0,.0125,.0075,0,TAU,true);lips.holes.push(gap);
   const mouth=join(
     sweep(curve([[0,0,-.044],[0,0,-.052],[0,0,-.060]]),t=>{const w=.031-.004*t,h=.030-.011*t;
-      return Array.from({length:16},(_,i)=>{const a=i/16*TAU;return [Math.cos(a)*w/2,Math.sin(a)*h/2]})},()=>V(1,0,0),{seg:6}),
+      return Array.from({length:12},(_,i)=>{const a=i/12*TAU;return [Math.cos(a)*w/2,Math.sin(a)*h/2]})},()=>V(1,0,0),{seg:6}),
     warp(at(slab(lips,.0042,.0018,{seg:10,steps:1}),{p:[0,0,-.061]}),q=>{q.z+=q.x*q.x*7}),
     [-1,1].map(x=>[
-      tube([[x*.0105,0,-.061],[x*.0125,0,-.069],[x*.0155,0,-.077]],.0028,{seg:10,side:8}),
+      tube([[x*.0105,0,-.061],[x*.0125,0,-.069],[x*.0155,0,-.077]],.0028,{seg:6,side:7}),
       at(rbox(.0105,.0042,.015,.0018),{p:[x*.0145,0,-.072],r:[0,-x*.3,0]})
     ])
   );
@@ -282,7 +282,7 @@ export const inletOf=p=>V(...p).add(V(...INLET));
 /** Glass along `normal`, the hose comes in from `up`. Returns the geometry and the hose end. */
 export function gauge(p,normal=[0,0,1],up=[0,1,0]){
   const g=join(
-    latheZ([[0,-.015],[.027,-.015],[.034,-.008],[.034,.010],[.031,.015],[.028,.011],[0,.011]],{seg:40,round:.003}),
+    latheZ([[0,-.015],[.027,-.015],[.034,-.008],[.034,.010],[.031,.015],[.028,.011],[0,.011]],{seg:24,round:.003}),
     lathe([[0,.028],[.0085,.028],[.0085,.048],[.0068,.052],[0,.052]],{seg:16}),
     lathe([[0,.024],[.014,.024],[.0125,.033],[.0095,.038],[0,.038]],{seg:20,round:.003}),
     // Scale marks and needle stand proud of the dial.
@@ -361,7 +361,7 @@ export function backplate(){
     for(const y of CAM_Y)s.holes.push(slot(k*.052,y,.010,.056));
   }
   s.holes.push(slot(0,-.332,.052,.008));
-  return warp(refine(at(slab(s,.0032,.0009,{seg:4,steps:1}),{p:[0,0,-.0022]}),.04),p=>{p.z+=bend(p.x)});
+  return warp(refine(at(slab(s,.0032,.0009,{seg:4,steps:1}),{p:[0,0,-.0022]}),.055),p=>{p.z+=bend(p.x)});
 }
 
 /* ---------- harness on a backplate: one webbing, rings, crotch strap and buckle ---------- */
@@ -389,14 +389,26 @@ export function harnessRings(){
 export const crotch=()=>webbing([V(0,-.30,.003),V(0,-.36,.006),V(0,-.46,.008),V(0,-.55,.035),V(0,-.595,.12),V(0,-.545,.21),skin(0,-.45,1,.008),skin(0,BELT_Y,1,.016)],{width:.046});
 export const beltBuckle=()=>at(buckle(),{p:skin(0,BELT_Y,1,.017).toArray()});
 
+/* ---------- suit inlet valve on the chest ---------- */
+/** Returns the valve and where the connector of the hose ends. */
+export function suitValve(){
+  const v=skin(.035,-.20,1,.012),end=v.clone().add(V(.040,0,.004));
+  const g=join(
+    at(lathe([[0,-.012],[.036,-.012],[.040,-.006],[.038,.002],[.028,.008],[0,.008]],{round:.003}),{p:v.toArray(),r:[PI/2,0,0]}),
+    at(lathe([[0,0],[.018,0],[.017,.009],[.012,.011],[0,.0115]],{seg:20}),{p:[v.x,v.y,v.z+.006],r:[PI/2,0,0]}),
+    aim(lathe([[0,0],[.0085,0],[.0085,.010],[.011,.012],[.011,.028],[.008,.030],[0,.030]],{seg:16,round:.001}),[1,0,.1],[v.x+.012,v.y,v.z])
+  );
+  return {geometry:g,end};
+}
+
 /* ---------- wing ---------- */
 /** A bladder along a closed loop in the XY plane: `loop` are [x,y,half width,half depth,z]. */
-export function bladder(loop,{seg=80}={}){
+export function bladder(loop,{seg=64}={}){
   const path=curve(loop.map(q=>[q[0],q[1],q[4]]),true);
   const at_=t=>{const i=Math.floor(t*loop.length)%loop.length,k=t*loop.length%1,a=loop[i],b=loop[(i+1)%loop.length];
     return [a[2]+(b[2]-a[2])*k,a[3]+(b[3]-a[3])*k]};
   const parameter=t=>path.getUtoTmapping(t%1);
-  const section_=t=>{const [w,h]=at_(parameter(t));return Array.from({length:14},(_,i)=>{const a=i/14*TAU,c=Math.cos(a),n=Math.sin(a);
+  const section_=t=>{const [w,h]=at_(parameter(t));return Array.from({length:12},(_,i)=>{const a=i/12*TAU,c=Math.cos(a),n=Math.sin(a);
     return [Math.sign(c)*Math.abs(c)**.8*w,Math.sign(n)*Math.abs(n)**.8*h]})};
   const mirrorless=(t,tangent)=>V().crossVectors(V(0,0,1),tangent).normalize();
   const bag=sweep(path,section_,mirrorless,{seg,closed:true});
@@ -404,17 +416,17 @@ export function bladder(loop,{seg=80}={}){
     const t=i/80,p=path.getPointAt(t),u=mirrorless(t,path.getTangentAt(t)),[w]=at_(parameter(t));
     const out=u.dot(V(p.x,p.y+.22,0))>0?1:-1;
     return p.addScaledVector(u,out*w);
-  }),.0045,{seg:100,side:7,closed:true});
+  }),.0045,{seg:72,side:7,closed:true});
   return join(bag,welt);
 }
 /** The flat sheet in the middle of the wing, with the same holes as the plate. */
-export function web(width,top,bottom,z=-.0075){
+export function web(width,top,bottom,z=-.0075,bent=bend){
   const s=new THREE.Shape(),w=width/2,r=.03;
   s.moveTo(-w+r,bottom);s.lineTo(w-r,bottom);s.quadraticCurveTo(w,bottom,w,bottom+r);s.lineTo(w,top-r);s.quadraticCurveTo(w,top,w-r,top);
   s.lineTo(-w+r,top);s.quadraticCurveTo(-w,top,-w,top-r);s.lineTo(-w,bottom+r);s.quadraticCurveTo(-w,bottom,-w+r,bottom);
   for(const y of HOLES){const h=new THREE.Path();h.absarc(0,y,HOLE.radius+.001,0,TAU,true);s.holes.push(h)}
   for(const k of [-1,1])for(const y of CAM_Y)s.holes.push(slot(k*.052,y,.012,.058));
-  return warp(refine(at(slab(s,.004,.0012,{seg:4,steps:1}),{p:[0,0,z]}),.045),p=>{p.z+=bend(p.x)});
+  return warp(refine(at(slab(s,.004,.0012,{seg:4,steps:1}),{p:[0,0,z]}),.06),p=>{p.z+=bent(p.x)});
 }
 /** Inflator head: `top` takes the ribbed hose, the LP hose comes in from below. */
 export function inflator(top,down=[0,-1,0]){
@@ -492,7 +504,7 @@ export async function write(path,parts){
     scene.addChild(doc.createNode(name).setExtras(meta).setMesh(doc.createMesh(name).addPrimitive(primitive)));
   }
   doc.createExtension(KHRMeshQuantization).setRequired(true);
-  doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method:EXTMeshoptCompression.EncoderMethod.QUANTIZE});
+  doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method:EXTMeshoptCompression.EncoderMethod.FILTER});
   const io=new NodeIO().registerExtensions([EXTMeshoptCompression,KHRMeshQuantization]).registerDependencies({"meshopt.encoder":MeshoptEncoder});
   await io.write(path,doc);
   const {statSync}=await import("node:fs");
