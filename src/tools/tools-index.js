@@ -1,5 +1,5 @@
-import {TOOL_REGISTRY} from "./tool-registry.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
-import {hubHTML} from "../shell/hub-page.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
+import {TOOL_REGISTRY} from "./tool-registry.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {hubHTML} from "../shell/hub-page.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
 
 /** Everything on the Verktøy page, in Norwegian. A tool in TOOL_REGISTRY must be in one of the groups. */
 export const TOOL_GROUPS=[
@@ -27,7 +27,8 @@ export const TOOL_GROUPS=[
   {name:"For nettsiden",items:[
     {title:"Lag et tema",text:"Velg farger og eksporter temaet.",route:"/settings/theme-studio/manual"},
     {title:"Tema fra bilde",text:"Hent fargene fra et bilde.",route:"/settings/theme-studio/image"},
-    {title:"Krypter en fil",text:"Lås en fil med passord før den legges ut.",route:"/tools/vault"}]}
+    {title:"Krypter en fil",text:"Lås en fil med passord før den legges ut.",route:"/tools/vault"},
+    {title:"Bruk uten nett",text:"Lagre verktøyene på telefonen.",route:"/settings/offline",keywords:["offline","last ned","app","installer"]}]}
 ];
 
 /** Tool entries for the search: the names on the page, found by the English words too. */

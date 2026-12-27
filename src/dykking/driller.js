@@ -1,11 +1,11 @@
 // Animated drills for the training sessions: mountDrills(root) fills every [data-dy-drill] with a scene,
 // a row of steps and controls. The drills themselves are pure and live in the other driller files.
-import {animate,reducedMotion,esc} from "./dive-part.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
-import {compile,stateAt,moveSeconds,ease,water,bed,n1} from "./driller-core.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
-import {gass} from "./driller-gass.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
-import {smb} from "./driller-smb.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
-import {maske} from "./driller-maske.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
-import {pust,linje,stjerne,trim,flutter,frosk,ventil} from "./driller-andre.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
+import {animate,reducedMotion,esc} from "./dive-part.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {compile,stateAt,moveSeconds,ease,water,bed,n1} from "./driller-core.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {gass} from "./driller-gass.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {smb} from "./driller-smb.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {maske} from "./driller-maske.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {pust,linje,stjerne,trim,flutter,frosk,ventil} from "./driller-andre.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
 
 export const DRILLS=[pust,linje,smb,stjerne,trim,flutter,frosk,ventil,maske,gass].map(drill=>({...drill,
   variants:(drill.variants||[{id:"riktig",name:"Riktig",base:drill.base,steps:drill.steps}])
@@ -215,7 +215,7 @@ function mountPlayer(host){
       player.querySelector(".dy-driller-mode")?.remove();
     };
     try{
-      const module=await import("./driller3d.js?v=44845c488c66c92812d605f91a08ed24782c46cd");
+      const module=await import("./driller3d.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28");
       const made=await module.createView(canvas,drill.id,{lost:failed=>{
         if(failed){fail();anim?.setPaused(paused&&line.settled)}
         else {drop3d();render()}

@@ -4,8 +4,8 @@ import {
   WebGLRenderer,Scene,PerspectiveCamera,PMREMGenerator,DirectionalLight,Color,Group,Mesh,MeshStandardMaterial,
   BufferGeometry,BufferAttribute,Vector3,Box3,DoubleSide,ACESFilmicToneMapping,RoomEnvironment,GLTFLoader,
   MeshoptDecoder,toCreasedNormals,mergeVertices
-} from "../vendor/three/three-scene.min.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
-import {sceneLabels,findPart} from "./scene-config.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
+} from "../vendor/three/three-scene.min.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {sceneLabels,findPart} from "./scene-config.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
 
 const FOV=26,DISTANCE=9,HALF=Math.tan(FOV/2*Math.PI/180)*DISTANCE;
 const mix=(a,b,t)=>a+(b-a)*t;

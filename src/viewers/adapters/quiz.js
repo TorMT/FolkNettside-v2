@@ -1,11 +1,12 @@
-import {escapeHTML,fetchJSON} from "../utils.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
+import {escapeHTML,fetchJSON} from "../utils.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
 import {
   answerQuestion,answerMatches,quizImageURL,selectQuizQuestions,createQuizAttempt,normalizeQuiz,quizScore,quizChapterView,quizChapterStorageKey,sanitizeQuizAttempt
-} from "../quiz-core.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
-import {mistakeQuestions,recordQuizChoice,clearMistakeBank} from "../quiz-mistake-bank.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
-import {mountQuizLeaderboard} from "../quiz-leaderboard.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
-import {mathTextHTML,hasMath} from "../math-text.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
-import {getKaTeX} from "../../vendor/katex.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
+} from "../quiz-core.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {mistakeQuestions,recordQuizChoice,clearMistakeBank} from "../quiz-mistake-bank.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {mountQuizLeaderboard} from "../quiz-leaderboard.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {figureHTML,fillFigure} from "../quiz-figure.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {mathTextHTML,hasMath} from "../math-text.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {getKaTeX} from "../../vendor/katex.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
 
 function loadAttempt(key,quiz){
   try{
@@ -133,7 +134,7 @@ export async function render(container,resource){
       </div>
       <div class="muted">Spørsmål ${index+1} av ${quiz.questions.length}${q.multiple?" · Velg alle riktige svar":""}</div>
       <h3 class="quiz-prompt">${text(q.prompt)}</h3>
-      ${illustration?`<figure class="quiz-illustration"><img src="${escapeHTML(illustration)}" alt="Illustrasjon til spørsmål ${index+1}" loading="lazy"></figure>`:""}
+      ${figureHTML(q,illustration,"Figur til spørsmål "+(index+1))}
       <div class="quiz-options">
         ${q.choices.map((choice,i)=>{
           const classes=[];
@@ -198,6 +199,7 @@ export async function render(container,resource){
     container.innerHTML=questionHTML();
     bindChapters();
     const index=attempt.current;
+    fillFigure(container,quiz.questions[index],"Figur til spørsmål "+(index+1));
     const answered=attempt.answers[index]!==null;
 
     const submitMultiple=()=>{

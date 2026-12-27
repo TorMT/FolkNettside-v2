@@ -276,3 +276,11 @@ main.study-catalog-page .study-catalog-course-section h2{font-size:26px;font-wei
 .latex-rendered hr{border:0;border-top:1px dashed var(--line);margin:24px 0}
 .viewer .viewer-sibling-count{font-size:13px}
 .viewer [data-wave-estimate-output]{font-size:13px}
+
+/* Figures in a quiz: drawings take the colours of the page, pictures keep a light ground, code is code. */
+.quiz-illustration{margin:0 0 20px;color:var(--ink)}
+.quiz-illustration svg{display:block;width:100%;max-width:var(--figure-width,560px);max-height:min(52vh,460px);height:auto}
+.quiz-illustration img{display:block;max-width:100%;max-height:min(52vh,460px);padding:10px;border-radius:8px;background:#fff}
+.quiz-code pre{margin:0;padding:16px 18px;overflow-x:auto;border-left:2px solid var(--accent);background:#0d1218;color:#e6edf3;font-size:15px;line-height:1.55;tab-size:4}
+.quiz-code code{background:none;font-family:ui-monospace,Consolas,"DejaVu Sans Mono",monospace}
+@media(max-width:480px){.quiz-code pre{padding:13px 14px;font-size:14px}}

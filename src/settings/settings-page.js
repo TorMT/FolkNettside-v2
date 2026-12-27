@@ -1,10 +1,11 @@
-import {readSpaceMouseSettings} from "../model/spacemouse-settings.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
-import {accountMessage} from "./messages.js?v=44845c488c66c92812d605f91a08ed24782c46cd";
+import {readSpaceMouseSettings} from "../model/spacemouse-settings.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {accountMessage} from "./messages.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
 const SECTIONS=[
   ["appearance","Utseende"],
   ["connections","Konto og tilkoblinger"],
   ["courses","Fag"],
   ["engineering","Engineering"],
+  ["offline","Uten nett"],
   ["privacy","Personvern og data"],
   ["advanced","Avansert"]
 ];
@@ -100,7 +101,7 @@ function connectionsHTML(account={},folkAccount={}){
            autocomplete="email" placeholder="navn@eksempel.no"></label>
          <label>Passord <input type="password" name="folk-password" required minlength="6"
            autocomplete="current-password"></label>
-         <label class="folk-auth-check"><input type="checkbox" name="folk-remember">
+         <label class="folk-auth-check"><input type="checkbox" name="folk-remember" checked>
            <span>Forbli innlogget på denne enheten</span></label>
          <div class="settings-connection-actions">
           <button class="btn primary" type="submit" data-folk-login ${folkBusy?"disabled":""}>Logg inn</button>
@@ -110,7 +111,7 @@ function connectionsHTML(account={},folkAccount={}){
          <small>Med Google brukes FolkNet-kontoen med samme e-post, eller det lages en ny. Nye kontoer kan ikke redigere fag. Google-knappen hentes fra Google når denne siden åpnes.</small>
        </form>`;
   const googleDescription=signedIn
-    ? `${esc(accountLabel)}${profile.email&&profile.email!==accountLabel?` · ${esc(profile.email)}`:""}. Den samme innloggingen brukes i Brygging og dykkeloggen.`
+    ? `${esc(accountLabel)}${profile.email&&profile.email!==accountLabel?` · ${esc(profile.email)}`:""}. Den samme innloggingen brukes i Brygging og dykkeloggen. Du er innlogget på denne enheten til du logger ut.`
     : "Valgfri innlogging. Brygging og dykkeloggen lagrer lokalt og ber aldri om Google-innlogging på egen hånd.";
   const signedRows=folkSigned?`
       ${!folkSetup?`${settingRow("Redigering av fag",'<span data-folk-role role="status">Sjekker …</span>',"")}
@@ -147,7 +148,7 @@ function connectionsHTML(account={},folkAccount={}){
       ${signedRows}
       ${settingRow("CAD-import fra Fusion","Eksport fra Fusion virker uten Autodesk-innlogging: installer skriptet én gang, og hent så inn ZIP-filen i CAD. Vil du bla i Autodesk-skyen, må en Autodesk-konto settes opp for seg.",'<button type="button" class="btn" data-go="/engineering/cad">Åpne CAD</button>')}
     </div>
-    <div class="settings-note"><strong>Hva innloggingen gjør</strong><span>Innlogging gir tilgang til privat lagring. Den henter ikke inn gamle data fra Drive og kobler ikke til Autodesk av seg selv. Du logges ut når du lukker fanen, med mindre du har valgt å forbli innlogget på enheten.</span></div>`;
+    <div class="settings-note"><strong>Hva innloggingen gjør</strong><span>Innlogging gir tilgang til privat lagring. Den henter ikke inn gamle data fra Drive og kobler ikke til Autodesk av seg selv. Du er innlogget på enheten til du logger ut. Logg ut når du er ferdig på en delt maskin. Google Drive kan åpne et lite vindu et øyeblikk når tilgangen må fornyes, omtrent hver time.</span></div>`;
 }
 function coursesHTML(stats){
   return `
@@ -201,6 +202,13 @@ function engineeringHTML(){
     ${spaceMousePreferencesHTML()}`;
 }
 
+function offlineHTML(){
+  return `
+    <h2>Lagre for bruk uten nett</h2>
+    <p class="muted">Velg hva du vil ha med deg. Filene lagres bare i denne nettleseren, og kan slettes her.</p>
+    <div data-offline-panel><p class="muted">Laster …</p></div>`;
+}
+
 function privacyHTML(){
   return `
     <h2>Personvern og data</h2>
@@ -234,6 +242,7 @@ export function settingsPageHTML({settings,section="appearance",stats={},account
     connections:()=>connectionsHTML(account||{},folkAccount||{}),
     courses:()=>coursesHTML(stats),
     engineering:engineeringHTML,
+    offline:offlineHTML,
     privacy:privacyHTML,
     advanced:advancedHTML
   };
