@@ -22,7 +22,7 @@ test("course-file.php serves listed public course files and nothing else",{skip:
   const listed=["ØvingH2/måling æøå.py","nfd/måling.py".normalize("NFD"),"d.npz","look/a.py",
     "pw/a.py","pw/sub/a.py","htp/a.py","sec/a.py","a.exe","a.php",".skjult.py","big.txt"];
   for(const name of listed)write(files+name);
-  write(files+"big.txt","a".repeat(16_000_001));
+  write(files+"big.txt","a".repeat(64_000_001));
   write(files+"unlisted.py");write(files+"catalog-only.py");write("secret.py");write("semestre/5/lukket/filer/a.py");
   write("semestre/4/fag/filer/a.py");
   symlinkSync(join(web,"secret.py"),join(web,files+"link.py"));
