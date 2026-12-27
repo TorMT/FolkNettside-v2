@@ -16,6 +16,17 @@ export function modelOfTheDay(count,date=new Date()){
   return Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/864e5)%count;
 }
 
+// The show, in seconds: the model stands whole, comes apart, lies open, goes together again and gives way to the next.
+const SHOW={whole:1.8,open:5.2,lie:2.8,close:3.6,rest:1.2};
+export const SHOW_SECONDS=Object.values(SHOW).reduce((sum,x)=>sum+x,0);
+const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+/** How far apart the model is, 0 to 1, this many seconds into the show. */
+export function showAt(seconds){
+  const {whole,open,lie,close}=SHOW;
+  if(seconds<whole+open+lie)return ease((seconds-whole)/open);
+  return 1-ease((seconds-whole-open-lie)/close);
+}
+
 export function homePageHTML({areas=[]}={}){
   return `<main class="home" id="main" tabindex="-1" data-home>
     <div class="ps-stage home-stage" data-home-stage aria-hidden="true"><span class="ps-glow"></span><img class="ps-poster" data-home-poster alt="" hidden></div>
@@ -25,7 +36,8 @@ export function homePageHTML({areas=[]}={}){
     <div class="home-model" data-home-model hidden>
       <button type="button" data-home-step="-1" aria-label="Forrige modell">${arrow("M15 5l-7 7 7 7")}</button>
       <button type="button" data-home-step="1" aria-label="Neste modell">${arrow("M9 5l7 7-7 7")}</button>
-      <p aria-live="polite"><a data-home-link href="#/projects"><strong data-home-name></strong><span data-home-status></span></a></p>
+      <button type="button" data-home-pause aria-label="Stopp bevegelsen" hidden></button>
+      <p data-home-live><a data-home-link href="#/projects"><strong data-home-name></strong><span data-home-status></span></a></p>
     </div>
     <section class="home-updates" data-home-updates aria-labelledby="home-updates-title" hidden><h2 id="home-updates-title">Sist oppdatert</h2><ul></ul></section>
   </main>`;
@@ -40,7 +52,35 @@ export function mountHome(root,{projects=[],updates=Promise.resolve([]),allows=(
   if(!page)return ()=>{};
   const $=name=>page.querySelector(`[data-home-${name}]`),stage=$("stage"),poster=$("poster"),models=sceneRotation(projects);
   const reduced=document.documentElement.dataset.motion==="reduced"||matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let index=modelOfTheDay(models.length,date),engine=null,canvas=null,turn=0,disposed=false,noWebGL=false,wait=0;
+  let index=modelOfTheDay(models.length,date),engine=null,canvas=null,turn=0,disposed=false,noWebGL=false,ticking=0,seconds=0,paused=false,held=false;
+
+  const pause=$("pause"),live=$("live"),saves=navigator.connection?.saveData;
+  // Someone about to follow a link keeps the project it leads to.
+  const aiming=()=>[$("open"),$("link")].some(link=>link.matches(":hover")||link===document.activeElement);
+  function stopShow(){cancelAnimationFrame(ticking);ticking=0}
+  function runShow(){
+    let last=0;
+    const tick=now=>{
+      if(disposed||!engine){ticking=0;return}
+      ticking=requestAnimationFrame(tick);
+      const by=last?Math.min(.1,(now-last)/1000):0;last=now;
+      if(paused||held)return;
+      if(seconds+by>=SHOW_SECONDS){
+        if(aiming())return;
+        seconds=0;
+        if(models.length>1&&!saves){live.removeAttribute("aria-live");step(1);return}
+      }
+      seconds+=by;
+      engine.explode(showAt(seconds));
+    };
+    stopShow();ticking=requestAnimationFrame(tick);
+  }
+  function setPaused(on){
+    paused=on;pause.innerHTML=arrow(on?"M8 5.5v13l10.5-6.5z":"M9 6v12M15 6v12");
+    pause.setAttribute("aria-label",on?"Start bevegelsen":"Stopp bevegelsen");
+  }
+  setPaused(false);
+  pause.addEventListener("click",()=>setPaused(!paused));
 
   // The arrows count at once; what is shown changes in one movement.
   function step(by){
@@ -50,7 +90,7 @@ export function mountHome(root,{projects=[],updates=Promise.resolve([]),allows=(
   function show(next){
     index=(next+models.length)%models.length;
     const project=models[index],scene=projectScene(project),mine=++turn;
-    clearTimeout(wait);engine?.dispose();engine=null;canvas?.remove();canvas=null;
+    stopShow();seconds=0;engine?.dispose();engine=null;canvas?.remove();canvas=null;
     page.classList.remove("has-3d");
     page.style.setProperty("--ps-accent",scene.accent);page.style.setProperty("--ps-ground",scene.background);
     poster.hidden=!scene.poster;
@@ -70,8 +110,7 @@ export function mountHome(root,{projects=[],updates=Promise.resolve([]),allows=(
       if(!created)return;
       if(mine!==turn||disposed){created.dispose();return}
       engine=created;target.sceneEngine=created;page.classList.add("has-3d");
-      // What the design does is shown once, when the model has arrived.
-      if(!reduced)wait=setTimeout(()=>{if(mine===turn)created.play(0,{once:true})},1400);
+      if(!reduced){pause.hidden=false;runShow()}
     }).catch(error=>{
       if(mine!==turn||disposed)return;
       // The picture of the same model stays. Do not try again for the next one without WebGL.
@@ -84,13 +123,13 @@ export function mountHome(root,{projects=[],updates=Promise.resolve([]),allows=(
     show(index);
     $("model").hidden=false;
     const steps=[...page.querySelectorAll("[data-home-step]")];
-    for(const button of steps){button.hidden=models.length<2;button.addEventListener("click",()=>step(Number(button.dataset.homeStep)))}
+    for(const button of steps){button.hidden=models.length<2;button.addEventListener("click",()=>{live.setAttribute("aria-live","polite");step(Number(button.dataset.homeStep))})}
   }
   const place=event=>{const box=stage.getBoundingClientRect();return [(event.clientX-box.left)/box.width*2-1,(event.clientY-box.top)/box.height*2-1]};
   page.addEventListener("pointermove",event=>{if(event.pointerType==="mouse")engine?.look(...place(event))});
-  stage.addEventListener("pointerdown",event=>{if(event.button||!engine)return;engine.grab(event.clientX,event.clientY);stage.setPointerCapture?.(event.pointerId)});
+  stage.addEventListener("pointerdown",event=>{if(event.button||!engine)return;held=true;engine.grab(event.clientX,event.clientY);stage.setPointerCapture?.(event.pointerId)});
   stage.addEventListener("pointermove",event=>engine?.drag(event.clientX,event.clientY));
-  for(const type of ["pointerup","pointercancel","lostpointercapture"])stage.addEventListener(type,()=>engine?.release());
+  for(const type of ["pointerup","pointercancel","lostpointercapture"])stage.addEventListener(type,()=>{held=false;engine?.release()});
 
   Promise.resolve(updates).then(list=>{
     if(disposed)return;
@@ -98,5 +137,5 @@ export function mountHome(root,{projects=[],updates=Promise.resolve([]),allows=(
     box.querySelector("ul").innerHTML=updatesHTML(items,localDay(date));
     box.hidden=!items.length;
   });
-  return ()=>{disposed=true;turn++;clearTimeout(wait);engine?.dispose();engine=null};
+  return ()=>{disposed=true;turn++;stopShow();engine?.dispose();engine=null};
 }
