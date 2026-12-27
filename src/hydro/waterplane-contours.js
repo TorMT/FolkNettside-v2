@@ -78,7 +78,26 @@ function planarSegmentsMeet(a,b,c,d,tol){
     ||(Math.abs(crossC)<=threshold&&onSegment(c,d,a,tol))
     ||(Math.abs(crossD)<=threshold&&onSegment(c,d,b,tol));
 }
-function rejectCrossingContours(loops,tol){
+/**
+ * A waterline passing a hair from a mesh vertex leaves segments of a few micrometres, which then
+ * "meet" their neighbour's neighbour. Points closer than about a millionth of the waterline's
+ * size are one point for the crossing test (the integration still uses every point).
+ */
+function withoutSlivers(loop,length){
+  const kept=[];
+  for(const p of loop){
+    const last=kept.at(-1);
+    if(!last||Math.hypot(p[0]-last[0],p[1]-last[1])>length)kept.push(p);
+  }
+  while(kept.length>3&&Math.hypot(kept[0][0]-kept.at(-1)[0],kept[0][1]-kept.at(-1)[1])<=length)kept.pop();
+  return kept.length<3?loop:kept;
+}
+function rejectCrossingContours(contours,tol){
+  const loops=contours.map(loop=>{
+    const xs=loop.map(p=>p[0]),ys=loop.map(p=>p[1]);
+    const size=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys));
+    return withoutSlivers(loop,Math.max(tol*10,size*5e-7));
+  });
   const lines=[];
   for(let loop=0;loop<loops.length;loop++)
     for(let edge=0;edge<loops[loop].length;edge++){

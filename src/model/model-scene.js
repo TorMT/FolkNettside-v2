@@ -94,6 +94,8 @@ export async function mountModelScene(container,documentModel,options={}){
       mesh.applyMatrix4(matrix);
     }
     root.add(mesh);
+    // A closed calculation hull can lie inside the picture: used for waterlines, never drawn or picked.
+    if(component.metadata?.hiddenInView)mesh.visible=false;
     mesh.userData.restPosition=mesh.position.clone();
     meshes.push(mesh);
   }
@@ -190,8 +192,8 @@ export async function mountModelScene(container,documentModel,options={}){
     if(ids!==null&&(!Array.isArray(ids)||ids.some(id=>!valid.has(id))))
       throw Error("Unknown CAD components for isolation");
     isolatedIds=ids===null?null:new Set(ids);
-    for(const mesh of meshes)mesh.visible=isolatedIds===null||
-      isolatedIds.has(mesh.userData.component.id);
+    for(const mesh of meshes)mesh.visible=!mesh.userData.component.metadata?.hiddenInView&&
+      (isolatedIds===null||isolatedIds.has(mesh.userData.component.id));
     hydroVisualState();draw();
     return {isolated:isolatedIds!==null,visible:meshes.filter(mesh=>mesh.visible).length};
   }
@@ -782,7 +784,7 @@ export async function mountModelScene(container,documentModel,options={}){
     pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
     pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
     raycaster.setFromCamera(pointer,camera);
-    return raycaster.intersectObjects(meshes,false)[0]||null;
+    return raycaster.intersectObjects(meshes.filter(mesh=>mesh.visible),false)[0]||null;
   }
 
   function nearestPointOnSegment(point,a,b){

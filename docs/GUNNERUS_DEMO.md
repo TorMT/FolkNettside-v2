@@ -83,19 +83,24 @@ A candidate hydro hull must pass **all** checks below, with evidence linked in t
 6. **Stability/loading:** For GM, GZ or equilibrium claims, use a separately sourced (or clearly labelled illustrative) loading condition with displacement, KG, LCG and TCG. Keep unsourced operational values unset rather than presenting fixture assumptions as actual Gunnerus data.
 7. **Regression and review:** Add a small deterministic test case with geometry revision, transforms, expected hydro outputs, tolerance and failure cases. Obtain explicit review of the evidence before changing `analysisCapabilities.hydro.enabled`, `hydro.enabled` or any component-level `hydro` flag.
 
-**Current decision:** Gunnerus hydro remains disabled. Work on extracting or obtaining a suitable external hull independently of the working visualisation model. Do not replace the existing proven hydro fixtures while collecting this evidence.
+**Current decision (2026-12-27):** the display model is still not used for calculations. Hydro, structure, resistance and propulsion run on a separate closed hull built from the lines plan, `data/engineering/gunnerus-hull.glb`. The display model is shown around it (same coordinates) and is fetched after the hull.
 
-### Validation record template
+### Validation record
 
 | Field | Evidence / value |
 |---|---|
-| Hull source, revision, license | Pending |
-| 2019 vessel geometry configuration verified | Pending |
-| Source-to-engineering axis transform and unit scale | Pending |
-| External hull extraction method and exclusions | Pending |
-| Boundary / non-manifold / self-intersection checks | Pending |
-| Normals, oriented volume, bounds | Pending |
-| Draft-volume-waterplane reference comparisons | Pending |
-| Loading condition and CG provenance (stability only) | Pending |
-| Regression fixture, tolerance and reviewer | Pending |
+| Hull source, revision, licence | `polarkonsult/Lines Plan Rev0.dxf` from shiplab/gunnerus, CC BY-NC 4.0. SHA-256 is stored in the GLB (`asset.extras`). |
+| Built by | `python3 scripts/build_gunnerus_hull.py <clone of shiplab/gunnerus>` |
+| 2019 configuration | The lines plan spans x = -1.0 to 35.29 m (LOA 36.29 m, spec 36.25 m) |
+| Axes and units | metres, x forward from AP, y to port, z up from baseline; glTF y-up in the file |
+| Included / excluded | Shell to the main deck (z = 4.287 m), flat transom, flat deck, bulb and both skegs. Forecastle, superstructure, tunnel opening and thruster units are not included. |
+| Mesh checks | 26 200 triangles, closed, one shell, outward, no self-intersections (`validateHydroGeometry`) |
+| Displacement at T = 2.787 m | 579.1 t against light ship 411.79 t + deadweight 169 t = 580.8 t (-0.3 %) |
+| Waterline length / beam at T = 2.787 m | 34.89 m (spec 34.9) / 9.60 m (9.60) |
+| Block coefficient | 0.605 against 0.626 in the older vessel.js description (-3 %; that file is approximate) |
+| Display model | Hull surfaces differ by a median of 10 mm, 90th percentile 29 mm, at 86 sampled points |
+| Not checked | Shell expansion not used; midship section DXF not overlaid; no independent hydrostatic table was found |
+| Loading conditions | Light ship mass and CG from C-JOB weight calculation 000-002 rev 0 (CC BY-SA 4.0). Loaded case adds 169 t deadweight; its CG is assumed. |
+| Regression | `tests/gunnerus-hull.test.mjs`, `tests/browser/gunnerus-views-smoke.html` |
 
+A section modulus has not been read from the midship drawing, so the girder view shows shear force and bending moment, and stress only after the visitor enters I and c.

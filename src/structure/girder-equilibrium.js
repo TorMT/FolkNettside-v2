@@ -10,7 +10,7 @@
 const finite=v=>typeof v==="number"&&Number.isFinite(v);
 
 export function auditGirderReactions({
-  externalForceN,externalMomentNm,reactions=[],referenceX=0,spanM
+  externalForceN,externalMomentNm,reactions=[],referenceX=0,spanM,appliedForceN=0
 }={}){
   if(![externalForceN,externalMomentNm,referenceX,spanM].every(finite)||!(spanM>0))
     throw new Error("Girder equilibrium audit requires finite loads and a positive beam span");
@@ -25,8 +25,10 @@ export function auditGirderReactions({
   const forceScale=Math.abs(externalForceN)+reactions.reduce((sum,r)=>sum+Math.abs(r.verticalN),0);
   const momentScale=Math.abs(externalMomentAboutReferenceNm)+
     reactions.reduce((sum,r)=>sum+Math.abs((r.x-referenceX)*r.verticalN),0);
-  const forceToleranceN=Math.max(.01,forceScale*1e-7);
-  const momentToleranceNm=Math.max(.01,momentScale*1e-7,forceScale*spanM*1e-9);
+  // A floating beam has almost no net force, so round-off is judged against what was applied.
+  const applied=Math.abs(appliedForceN)||0;
+  const forceToleranceN=Math.max(.01,(forceScale+applied)*1e-7);
+  const momentToleranceNm=Math.max(.01,momentScale*1e-7,forceScale*spanM*1e-9,applied*spanM*1e-8);
   return {
     passed:Math.abs(forceResidualN)<=forceToleranceN&&
       Math.abs(momentResidualNm)<=momentToleranceNm,
