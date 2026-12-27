@@ -8,6 +8,8 @@ import {interpolateMotionRAO,motionFromRAO} from "./motion-rao.js";
 import {stressAtHullPoint,stressRGB,stressLegend} from "../structure/hull-contours.js";
 import {createThrusterFlowRings} from "./thruster-flow-rings.js";
 import {explodeOffsets} from "./explode-layout.js";
+import {placeAt} from "./explode-plan.js";
+import {createExplodeClient} from "./explode-client.js";
 import {connectCADKeyboard} from "./cad-navigation.js";
 import {fitDistanceForBox} from "./cad-camera-fit.js";
 
@@ -139,23 +141,59 @@ export async function mountModelScene(container,documentModel,options={}){
       refreshWaterlineContours();
     }
   }
+  // The way the parts come apart is planned in a worker the first time a slider is used (explode-worker.js).
+  // Until then, and for a model it cannot plan, they go outwards from the middle as before.
+  const planStatus=document.createElement("p");
+  planStatus.className="model-explode-status";
+  planStatus.setAttribute("role","status");
+  planStatus.hidden=true;
+  stage.append(planStatus);
+  const planner=meshes.length>1?createExplodeClient({
+    // In the frame the offsets are added in: each mesh as it lies in the model.
+    parts:()=>meshes.map((mesh,i)=>{
+      mesh.updateMatrix();
+      const source=mesh.geometry.attributes.position,positions=new Float32Array(source.count*3),point=new THREE.Vector3();
+      const matrix=new THREE.Matrix4().compose(mesh.userData.restPosition,mesh.quaternion,mesh.scale);
+      for(let at=0;at<source.count;at++)point.fromBufferAttribute(source,at).applyMatrix4(matrix).toArray(positions,at*3);
+      const {id,name}=mesh.userData.component;
+      return {id:String(id),name:String(name??id),label:"",positions,index:mesh.geometry.index?.array};
+    }),
+    onState:state=>{
+      planStatus.hidden=state!=="planning";
+      planStatus.textContent=state==="planning"?"Finner rekkefølgen …":"";
+      if(state==="ready")refreshExplodedMeshes();
+    }
+  }):null;
+  const planned=new THREE.Vector3(),planAt=[0,0,0];
+  function moveByPlan(plan,list,share){
+    for(const mesh of list)mesh.position.add(planned.fromArray(placeAt(plan,String(mesh.userData.component.id),share,planAt)));
+  }
   function refreshExplodedMeshes(){
     // Always start with immutable CAD transforms; the model document and
     // numerical Hydro/FEM inputs are never modified by this visual control.
     for(const mesh of meshes)mesh.position.copy(mesh.userData.restPosition);
     root.updateMatrixWorld(true);
-    const boxes=meshes.map(mesh=>new THREE.Box3().setFromObject(mesh));
-    const box=new THREE.Box3();
-    for(const b of boxes)box.union(b);
-    const span=Math.max(box.getSize(new THREE.Vector3()).length(),.1);
-    const centres=boxes.map(b=>b.getCenter(new THREE.Vector3()).toArray());
-    const global=explodeOffsets(centres,explodedFactor,{span});
-    meshes.forEach((mesh,i)=>mesh.position.add(new THREE.Vector3(...global[i])));
-    const chosen=meshes.map((mesh,i)=>({mesh,i}))
-      .filter(x=>scopedExplodeIds.includes(x.mesh.userData.component.id));
-    if(chosen.length&&scopedExplodeFactor>0){
-      const offsets=explodeOffsets(chosen.map(x=>centres[x.i]),scopedExplodeFactor,{span});
-      chosen.forEach(({mesh},i)=>mesh.position.add(new THREE.Vector3(...offsets[i])));
+    const chosen=meshes.filter(mesh=>scopedExplodeIds.includes(mesh.userData.component.id));
+    const scoped=scopedExplodeFactor>0&&chosen.length>0;
+    if(explodedFactor>0||scoped){
+      const boxes=meshes.map(mesh=>new THREE.Box3().setFromObject(mesh));
+      const box=new THREE.Box3();
+      for(const b of boxes)box.union(b);
+      const span=Math.max(box.getSize(new THREE.Vector3()).length(),.1);
+      const centres=boxes.map(b=>b.getCenter(new THREE.Vector3()).toArray());
+      if(explodedFactor>0){
+        const plan=planner?.get();
+        // The slider ends at 2; a plan is fully open at its end.
+        if(plan)moveByPlan(plan,meshes,Math.min(1,explodedFactor/2));
+        else explodeOffsets(centres,explodedFactor,{span}).forEach((offset,i)=>meshes[i].position.add(planned.fromArray(offset)));
+      }
+      if(scoped){
+        // With the whole model already open there is no plan for both at once.
+        const plan=explodedFactor>0?null:planner?.get(chosen.map(mesh=>String(mesh.userData.component.id)));
+        if(plan)moveByPlan(plan,chosen,Math.min(1,scopedExplodeFactor/3));
+        else explodeOffsets(chosen.map(mesh=>centres[meshes.indexOf(mesh)]),scopedExplodeFactor,{span})
+          .forEach((offset,i)=>chosen[i].position.add(planned.fromArray(offset)));
+      }
     }
     root.updateMatrixWorld(true);updateBoxHelper();
     hydroVisualState();draw();
@@ -872,6 +910,7 @@ export async function mountModelScene(container,documentModel,options={}){
   }
 
   const cleanup=()=>{
+    planner?.dispose();
     observer.disconnect();
     controls.dispose();
     canvas.removeEventListener("pointerdown",onPointerDown);
@@ -925,6 +964,8 @@ export async function mountModelScene(container,documentModel,options={}){
       setIsolation,
       getVisibleComponentIds:()=>meshes.filter(mesh=>mesh.visible).map(mesh=>mesh.userData.component.id),
       getExplodeState:()=>({assembly:explodedFactor,selected:scopedExplodeFactor,ids:[...scopedExplodeIds]}),
+      getExplodePlanning:()=>Boolean(planner?.busy),
+      getPartOffsets:()=>meshes.map(mesh=>mesh.position.clone().sub(mesh.userData.restPosition).toArray()),
       focusComponents,
       navigate3D,
       cameraState,

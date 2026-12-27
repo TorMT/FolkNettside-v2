@@ -1,0 +1,88 @@
+<!doctype html><html lang="nb"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/viewer-enhancements.css">
+<title>CAD viewer: taking a model apart by plan</title>
+<style>body{margin:0}#viewer{height:82vh;min-height:630px}</style></head>
+<body data-status="running">
+<div id="viewer"></div><pre id="result">running</pre>
+<script type="module">
+import {createModelDocument} from "../../src/model/model-document.js";
+import {renderModelWorkbench} from "../../src/viewers/model-workbench.js";
+const check=(value,message)=>{if(!value)throw Error(message)};
+/** Closed boxes [x0,y0,z0,x1,y1,z1] as one mesh. */
+function boxes(...list){
+  const positions=[],indices=[];
+  const faces=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[2,3,7,6],[1,2,6,5],[0,4,7,3]];
+  for(const [x0,y0,z0,x1,y1,z1] of list){
+    const first=positions.length/3;
+    positions.push(x0,y0,z0,x1,y0,z0,x1,y1,z0,x0,y1,z0,x0,y0,z1,x1,y0,z1,x1,y1,z1,x0,y1,z1);
+    for(const [a,b,c,d] of faces)indices.push(first+a,first+b,first+c,first+a,first+c,first+d);
+  }
+  return {positions,indices};
+}
+// A tray with a block low in one corner and a lid: parts pushed out from the middle would go through the walls.
+const solids={
+  tray:[[0,0,0,4,3,.2],[0,0,.2,.2,3,1.2],[3.8,0,.2,4,3,1.2],[.2,0,.2,3.8,.2,1.2],[.2,2.8,.2,3.8,3,1.2]],
+  block:[[.3,.3,.2,1.5,1.3,.6]],
+  battery:[[2,1.5,.2,3.6,2.6,.8]],
+  lid:[[0,0,1.2,4,3,1.4]]
+};
+const components=Object.entries(solids).map(([id,list])=>({id,name:id,geometry:boxes(...list)}));
+/** Do any two parts share room when each has moved by its offset? Every part is a set of boxes. */
+function clash(offsets){
+  const placed=Object.values(solids).map((list,i)=>list.map(box=>box.map((v,k)=>v+offsets[i][k%3])));
+  for(let i=0;i<placed.length;i++)for(let j=i+1;j<placed.length;j++)
+    for(const a of placed[i])for(const b of placed[j])
+      if([0,1,2].every(k=>Math.min(a[k+3],b[k+3])-Math.max(a[k],b[k])>.02))return Object.keys(solids)[i]+" / "+Object.keys(solids)[j];
+  return "";
+}
+const until=async(test,what)=>{
+  for(const end=performance.now()+25000;performance.now()<end;await new Promise(done=>setTimeout(done,100)))if(test())return;
+  throw Error("Timed out: "+what);
+};
+let view=null;
+try{
+  const doc=createModelDocument({name:"Skuff",format:"OBJ",unit:"meter",components});
+  view=await renderModelWorkbench(document.querySelector("#viewer"),doc);
+  const $=selector=>document.querySelector(selector);
+  const set=(slider,value)=>{slider.value=String(value);slider.dispatchEvent(new Event("input",{bubbles:true}))};
+  const slider=$("[data-model-explode]"),status=$(".model-explode-status");
+  check(status&&status.hidden,"Nothing is planned before the slider is used");
+  set(slider,1);
+  check(view.actions.getExplodePlanning(),"Moving the slider did not start the planner");
+  check(!status.hidden&&status.textContent==="Finner rekkefølgen …","No word while the order is worked out");
+  check(view.actions.getPartOffsets().some(offset=>Math.hypot(...offset)>0),"Nothing moved while waiting");
+  await until(()=>!view.actions.getExplodePlanning(),"the plan");
+  check(status.hidden,"The waiting text stayed");
+  for(let i=0;i<=40;i++){
+    set(slider,i/20);
+    const found=clash(view.actions.getPartOffsets());
+    check(!found,"Parts go through each other at "+i/20+": "+found);
+  }
+  const open=view.actions.getPartOffsets();
+  check(open.filter(offset=>Math.hypot(...offset)>.1).length>=3,"The model did not open");
+  set(slider,0);
+  check(view.actions.getPartOffsets().every(offset=>Math.hypot(...offset)<1e-9),"Zero did not put the parts back");
+  // A chosen group: the others stand still and are in the way.
+  const tree=$(".cad-group-tree"),pick=name=>[...tree.querySelectorAll("button")].find(item=>item.textContent.toLowerCase().includes(name));
+  $(".assembly-inspector").open=true;
+  pick("block").click();
+  const group=$("[data-cad-group-explode]");
+  set(group,3);
+  await until(()=>!view.actions.getExplodePlanning(),"the plan for the chosen part");
+  for(let i=0;i<=30;i++){
+    set(group,i/10);
+    const offsets=view.actions.getPartOffsets();
+    check(offsets.every((offset,at)=>at===1||Math.hypot(...offset)<1e-9),"Parts outside the group moved");
+    const found=clash(offsets);
+    check(!found,"The chosen part goes through another at "+i/10+": "+found);
+  }
+  check(document.documentElement.scrollWidth<=innerWidth+1,"The page is wider than the screen");
+  document.body.dataset.status="pass";
+  $("#result").textContent="Planned explode: no part through another, whole model and chosen group";
+}catch(error){
+  document.body.dataset.status="fail";
+  document.querySelector("#result").textContent=String(error.stack||error);
+}finally{view?.cleanup?.()}
+</script></body></html>
