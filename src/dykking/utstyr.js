@@ -2,6 +2,7 @@
 import {PART_NOTE,railHTML,figureHTML,mountFigure,animate,reducedMotion,num,esc} from "./dive-part.js";
 import {gearStageHTML,mountGearStage} from "./gear-stage.js";
 import {noteGear} from "./portal-progress.js";
+import {nextHTML} from "./portal-links.js";
 import {pressureAt,volumeAt} from "./dive-physics.js";
 import {airPlace,valveWorks,twinset,VALVES} from "./utstyr-logic.js";
 import {VEST_PARTS,vestPoint,VALVE_TEXT,AIR_TEXT} from "./utstyr-data.js";
@@ -58,7 +59,7 @@ export function pageHTML(){
         <p>Her går høyre side til hovedpusteventilen og venstre til reserven. Slanger til vest, drakt og manometer er utelatt.</p>`))+
     gearHTML(section);
   return `<main class="dy dy-page dy-page-utstyr" id="main" tabindex="-1" lang="nb">${railHTML("utstyr")}${gearStageHTML()}
-    <div class="dy-page-body">${body}</div><p class="dy-page-note">${PART_NOTE}</p></main>`;
+    <div class="dy-page-body">${body}</div>${nextHTML("utstyr")}<p class="dy-page-note">${PART_NOTE}</p></main>`;
 }
 
 const bubbles=(at,time,count=7,rise=110)=>Array.from({length:count},(_,i)=>{

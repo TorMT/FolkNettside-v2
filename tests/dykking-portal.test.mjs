@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readPortal,noteVisit,noteGear,notePlan,progressOf,resume,PORTAL_KEY} from "../src/dykking/portal-progress.js";
 import {dykkingPageHTML} from "../src/dykking/dykking-page.js";
+import {NEXT,nextHTML} from "../src/dykking/portal-links.js";
+import {DIVE_PARTS} from "../src/dykking/dykking-sections.js";
 import {railHTML} from "../src/dykking/dive-part.js";
 
 const memory=(start={})=>{const data={...start};return {data,getItem:key=>data[key]??null,setItem:(key,value)=>{data[key]=String(value)}}};
@@ -34,4 +36,11 @@ test("blocked and broken storage never stops a page",()=>{
   }
   assert.doesNotMatch(dykkingPageHTML()+railHTML("utstyr")+railHTML(),/undefined|NaN/);
   assert.doesNotMatch(railHTML(),/aria-current/);
+});
+
+test("every page has a next step, in the order to learn in",()=>{
+  let part="utstyr";const seen=[];
+  while(NEXT[part]){seen.push(part);assert.match(nextHTML(part),/Neste: /);part=NEXT[part].part}
+  assert.deepEqual(seen,["utstyr","teknikk","ovelser","planlegg","eksamen","gass"]);
+  assert.deepEqual([...DIVE_PARTS].sort(),[...seen].sort());
 });

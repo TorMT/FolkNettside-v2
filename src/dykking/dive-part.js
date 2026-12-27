@@ -1,6 +1,7 @@
 // Shared by the pages under #/dykking: the frame, drawings with points to press, and animation.
 import {DIVE_SECTIONS} from "./dykking-sections.js";
 import {progressOf} from "./portal-progress.js";
+import {nextHTML} from "./portal-links.js";
 export const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 export const num=(value,digits=0)=>Number(value).toLocaleString("nb-NO",{minimumFractionDigits:digits,maximumFractionDigits:digits});
 
@@ -22,6 +23,7 @@ export function partHTML({id,title,lead,body,stage=""}){
     ${railHTML(id)}
     ${stage||`<header class="dy-page-top"><h1>${esc(title)}</h1><p>${esc(lead)}</p></header>`}
     <div class="dy-page-body">${body}</div>
+    ${nextHTML(id)}
     <p class="dy-page-note">${PART_NOTE}</p>
   </main>`;
 }
