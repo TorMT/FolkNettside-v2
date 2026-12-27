@@ -3,7 +3,10 @@
 // Draws only while something moves and the canvas is on screen.
 import {underWater} from "./water-light.js";
 
-const ACCENT=0xffb35c,FOV=30,TAN=Math.tan(FOV/2*Math.PI/180),DEG=Math.PI/180;
+// The service guide also uses: url as a list of models; via on a move (a point on the way, offset from the
+// end like from); cut:[names] shown in section; red/green:[names] lit in those colours; uv to darken the room;
+// tools:[{parts,at,axis,roll,pull,turns}] a tool with its working end at `at`, its shaft along `axis`.
+const ACCENT=0xffb35c,RED=0xff3b30,GREEN=0x7fe0a8,FOV=30,TAN=Math.tan(FOV/2*Math.PI/180),DEG=Math.PI/180;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 /** How far a move timed [from,to] has come at u, eased. */
@@ -64,8 +67,12 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
   }
   const key=new T.DirectionalLight(0xffffff,1.6);key.position.set(1.5,2.5,3);
   const rim=new T.DirectionalLight(0xbfe4ff,1.8);rim.position.set(-3,1.5,-2.5);
-  scene.add(key,rim,new T.HemisphereLight(0xd8efff,0x0b2b3a,.45));
+  const sky=new T.HemisphereLight(0xd8efff,0x0b2b3a,.45);
+  scene.add(key,rim,sky);
 
+  // Everything in front of this plane is cut away from the parts a step names in `cut`.
+  renderer.localClippingEnabled=true;
+  const slice=new T.Plane(new T.Vector3(0,0,-1),0);
   const parts=new Map(),extras=new T.Group(),arrows=new T.Group(),particles=new T.Group();
   root.add(extras,arrows,particles);
   let step=null,u=1,duration=2.4,since=9,playing=false,frame=0,last=0,visible=true,disposed=false,loaded=false,clock=0;
@@ -74,12 +81,14 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
 
   async function load(){
     const loader=new T.GLTFLoader();loader.setMeshoptDecoder(T.MeshoptDecoder);
-    const buffer=data||await bytesOf(url);
-    const gltf=await loader.parseAsync(buffer.slice(0),"");
-    if(disposed)return;
-    gltf.scene.updateMatrixWorld(true);
+    const buffers=data?[data]:await Promise.all([url].flat().map(bytesOf));
     const groups=new Map();
-    gltf.scene.traverse(o=>{if(o.isMesh){const name=nameOf(o);(groups.get(name)||groups.set(name,[]).get(name)).push(o)}});
+    for(const buffer of buffers){
+      const gltf=await loader.parseAsync(buffer.slice(0),"");
+      if(disposed)return;
+      gltf.scene.updateMatrixWorld(true);
+      gltf.scene.traverse(o=>{if(o.isMesh){const name=nameOf(o);(groups.get(name)||groups.set(name,[]).get(name)).push(o)}});
+    }
     for(const [name,meshes] of groups){
       const box=new T.Box3();
       for(const mesh of meshes)box.expandByObject(mesh);
@@ -92,6 +101,14 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
           if(!mats.has(material)){
             const copy=material.clone();copy.emissive=new T.Color(ACCENT);copy.emissiveIntensity=0;copy.side=T.DoubleSide;
             underWater(copy,{unit:1/scale,light:0});
+            // The inside of a cut part gets one flat colour, so the section reads as solid.
+            const before=copy.onBeforeCompile,cut={value:0};
+            copy.userData.cut=cut;
+            copy.onBeforeCompile=(shader,r)=>{
+              before?.call(copy,shader,r);shader.uniforms.uCut=cut;
+              shader.fragmentShader="uniform float uCut;\n"+shader.fragmentShader.replace("#include <dithering_fragment>",
+                "#include <dithering_fragment>\nif(uCut>0.5&&!gl_FrontFacing)gl_FragColor.rgb=vec3(.36,.45,.52);");
+            };
             copy.userData.base={opacity:copy.opacity,transparent:copy.transparent,depthWrite:copy.depthWrite};
             mats.set(material,copy);
           }
@@ -163,10 +180,11 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
 
   function frameCamera(){
     if(!step)return;
-    const narrow=width/height<.9,cam={az:0,el:0,pad:1.12,...step.cam,...(narrow?step.narrow:null)},aspect=width/height;
+    const narrow=width/height<.9,cam={az:0,el:0,pad:1.12,min:.42,...step.cam,...(narrow?step.narrow:null)},aspect=width/height;
     goal.az=cam.az*DEG;goal.el=cam.el*DEG;
     let box=null;
     if(layout)box=layout.box;
+    else if(cam.box)box=new T.Box3(list(cam.box[0]),list(cam.box[1]));
     else if(!cam.d){
       const wanted=cam.fit||(step.have==="all"?[...parts.keys()]:[...step.have,...names(step.in),...names(step.grow)]);
       box=boxOf(wanted);
@@ -182,7 +200,7 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
         const corner=V(i&1?box.max.x:box.min.x,i&2?box.max.y:box.min.y,i&4?box.max.z:box.min.z).sub(goal.to);
         w=Math.max(w,Math.abs(corner.dot(right)));h=Math.max(h,Math.abs(corner.dot(up)));deep=Math.max(deep,corner.dot(look));
       }
-      goal.d=Math.max(.42,(Math.max(h/TAN,w/(TAN*aspect)))*cam.pad+deep);
+      goal.d=Math.max(cam.min,(Math.max(h/TAN,w/(TAN*aspect)))*cam.pad+deep);
     }else{
       const to=Array.isArray(cam.to)?list(cam.to):parts.get(cam.to)?.centre.clone()||V(0,-.2,0);
       goal.to.copy(to);goal.d=cam.d*(aspect<1?Math.pow(1/aspect,.7):1);
@@ -314,6 +332,7 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
       if(!part&&!prop&&!fixed)continue;
       add("",fixed?()=>fixed:prop?()=>prop.userData.pos:tag.end!==undefined&&part.hose?()=>hosePoint(part,tag.end):()=>part.pivot.position);
       tags.at(-1).element.textContent=tag.text;
+      if(tag.kind)tags.at(-1).element.classList.add(`is-${tag.kind}`);
     }
   }
   function placeTags(){
@@ -350,8 +369,17 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
       if(!state.visible)continue;
       pivot.position.copy(laid?laid.at:part.centre);pivot.scale.setScalar(laid?laid.scale:1);pivot.quaternion.identity();
       const move=step.in?.find(item=>item.part===name),out=step.out?.find(item=>item.part===name);
-      if(step.off?.[name]&&!layout)pivot.position.add(list(step.off[name]));
-      if(move?.from)pivot.position.addScaledVector(list(move.from),1-state.p);
+      // `place` names where a part lies, `off` how far it has been moved from where it is mounted.
+      const away=step.place?.[name]?list(step.place[name]).sub(part.centre):step.off?.[name]&&list(step.off[name]);
+      if(move?.take||move?.put){
+        // Two legs: `take` goes from mounted, out along the axis, to where it lies. `put` goes back.
+        const home=move.start?list(move.start):V(),out=home.clone().add(list(move.take||move.put));
+        const stops=move.take?[home,out,away||V()]:[away||V(),out,home],leg=state.p<.5?0:1;
+        pivot.position.add(stops[leg].lerp(stops[leg+1],state.p*2-leg));
+      }else{
+        if(away&&!layout)pivot.position.add(away);
+        if(move?.from)pivot.position.addScaledVector(list(move.from),1-state.p);
+      }
       if(out?.to)pivot.position.addScaledVector(list(out.to),1-state.p);
       if(move?.turn)pivot.quaternion.setFromAxisAngle(list(move.turn.axis).normalize(),move.turn.deg*DEG*(1-state.p));
       for(const spin of step.spin||[])if(spin.part===name){
@@ -360,16 +388,35 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
       }
       if(part.hose)for(const mesh of part.meshes)drawPart(mesh,state.drawn);
       // Without movement the mark stays, so it is still clear what is new.
-      const glow=lit.has(name)?.34:fresh.has(name)?(still()?.34:.5*pulse):0;
+      const colour=step.red?.includes(name)?RED:step.green?.includes(name)?GREEN:ACCENT;
+      const glow=colour!==ACCENT?.75:lit.has(name)?.34:fresh.has(name)?(still()?.34:.5*pulse):0;
+      const cut=step.cut?.includes(name)&&!laid?1:0;
       const faint=ghost.has(name);
       for(const material of part.mats){
         const base=material.userData.base,opacity=base.opacity*(faint?.13:1)*state.fade;
         const transparent=base.transparent||opacity<.999;
         if(material.transparent!==transparent){material.transparent=transparent;material.needsUpdate=true}
         material.opacity=opacity;material.depthWrite=transparent?!faint&&base.depthWrite&&opacity>.6:base.depthWrite;
-        material.emissiveIntensity=faint?0:glow;
+        material.emissiveIntensity=faint?0:glow;material.emissive.setHex(colour);
+        if(material.userData.cut&&material.userData.cut.value!==cut){material.userData.cut.value=cut;material.clippingPlanes=cut?[slice]:null;material.needsUpdate=true}
+        if(step.uv&&name==="Oljesøl"){material.emissive.setHex(0xb8ff3a);material.emissiveIntensity=1.3}
       }
     }
+    for(const tool of step.tools||[]){
+      const axis=list(tool.axis).normalize(),way=axis.x<-.99?new T.Quaternion().setFromAxisAngle(V(0,1,0),Math.PI):new T.Quaternion().setFromUnitVectors(V(1,0,0),axis);
+      const p=progress(u,tool.during||[0,.45]),turned=new T.Quaternion().setFromAxisAngle(axis,((tool.turns||0)*(p-1)*Math.PI*2)+(tool.roll||0)*DEG).multiply(way);
+      const at=list(tool.at);
+      if(tool.pull)at.addScaledVector(list(tool.pull),p);
+      for(const name of tool.parts){
+        const part=parts.get(name);
+        if(!part)continue;
+        part.pivot.visible=true;part.pivot.quaternion.copy(turned);part.pivot.position.copy(part.centre).applyQuaternion(turned).add(at);
+        for(const material of part.mats){material.opacity=material.userData.base.opacity;material.emissiveIntensity=0}
+      }
+    }
+    // Under the ultraviolet lamp the room goes dark.
+    key.intensity=step.uv?.15:1.6;rim.intensity=step.uv?.5:1.8;sky.intensity=step.uv?.15:.45;
+    scene.environmentIntensity=step.uv?.1:.75;
     // A part carried on the end of a growing hose, and the gas running through hoses.
     for(const grow of step.grow||[]){
       const hose=parts.get(grow.part),end=parts.get(grow.carry);
