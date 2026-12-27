@@ -132,7 +132,7 @@ export const vestfyll3d={
     const plug=onIt.lerp(off,s.cut).lerp(d.from("Bryst",.24,-.24,.3),s.cut*(1-s.hold));
     return {hands:[hands],emit,places:{body:{p:centre.clone().add(V(0,.05,.1))},face:{p:front}},
       extra:{size:s.air,shoulder,tip,centre,turn,plug,first:d.from("Bryst",.05,.23,.46),over:d.from("Bryst",.2,.1,.56),
-        wing:d.from("Bryst",0,.2,.14),low:d.from("Bryst",.13,-.11,.3)}};
+        low:d.from("Bryst",.13,-.11,.3)}};
   },
   props(T,{sea,cast}){
     const group=new T.Group(),V=T.Vector3,inflator=createInflator(T,sea,cast,{supply:true});
@@ -142,7 +142,8 @@ export const vestfyll3d={
     return {group,
       update(pose,s){
         // Close up on the hose the air in the wing would only be in the way.
-        inflator.update(pose,s.hold>.3?0:s.air);
+        // Up to half again as much as the drawing's number, so the swelling is plain.
+        inflator.update(pose,s.hold>.3?0:1+(s.air-1)*.9);
         const {centre}=pose.extra,up=s.rising;
         way.update(centre.clone().add(new V(0,.55,-.5)),centre.clone().add(new V(0,.55+.55*up,-.5)));
       },

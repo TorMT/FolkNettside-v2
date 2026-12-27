@@ -11,6 +11,38 @@ const bent=[.11,-.01,-.495,.1,.3,-.52,0,.2,-.98,0,.98,.2,0];
 const lerp=(a,b,t)=>a+(b-a)*t;
 
 /**
+ * The model's own wing as the air is added: it swells from the middle, glows faintly orange, and the
+ * air is seen inside it through whatever lies in front. `size` is 1 as modelled, 0 hides the air.
+ */
+export function createWing(T,diver){
+  const mesh=diver.meshes.Vinge[0],geometry=mesh.geometry;geometry.computeBoundingBox();
+  const box=geometry.boundingBox,centre=box.getCenter(new T.Vector3()),half=box.getSize(new T.Vector3()).multiplyScalar(.5);
+  const skin=mesh.material.clone();skin.emissive.set("#ffb35c");mesh.material=skin;
+  const uniforms={centre:{value:centre},size:{value:half},fill:{value:0},tint:{value:new T.Color("#ffb35c")}};
+  const material=new T.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,uniforms,
+    vertexShader:`uniform vec3 centre,size;varying vec3 vN,vV;varying vec2 vAt;void main(){vAt=(position.xz-centre.xz)/size.xz;
+      vec4 w=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=-w.xyz;gl_Position=projectionMatrix*w;}`,
+    fragmentShader:`uniform vec3 tint;uniform float fill;varying vec3 vN,vV;varying vec2 vAt;void main(){
+      float inside=smoothstep(fill,fill-.18,length(vAt)*.72);if(inside<.01)discard;
+      float rim=pow(1.-abs(dot(normalize(vN),normalize(vV))),1.5);
+      gl_FragColor=linearToOutputTexel(vec4(tint,(.2+rim*.34)*inside));}`});
+  // A child of the wing, so it swells with it.
+  const air=new T.Mesh(geometry,material);air.renderOrder=6;mesh.add(air);
+  return {mesh,
+    update(size){
+      const more=Math.max(-.25,Math.min(.9,size-1)),wide=1+more*.22,thick=1+more*1.25;
+      mesh.scale.set(wide,thick,1+more*.1);
+      // Swells about its own middle; the back of the wing stays against the plate.
+      mesh.position.set(centre.x*(1-wide),box.min.y*(1-thick),-centre.z*more*.1);
+      air.visible=size>0;
+      uniforms.fill.value=Math.max(0,.55+more*.8);
+      skin.emissiveIntensity=size>0?.06+Math.max(0,more)*.3:0;
+    },
+    dispose(){material.dispose()},
+  };
+}
+
+/**
  * The inflator, which the one on the model cannot do since it cannot move, and the air in the wing.
  * With `supply` the low pressure hose is drawn too.
  */
@@ -19,25 +51,22 @@ export function createInflator(T,sea,cast,{supply=false}={}){
   for(const name of ["Inflator","Inflatorknapp","Inflatorslange"])for(const mesh of cast.divers[0].meshes[name]||[])mesh.visible=false;
   const rubber=sea.patch(new T.MeshStandardMaterial({color:"#171b20",roughness:.6}),.3);
   const metal=sea.patch(new T.MeshStandardMaterial({color:"#c9d5dc",roughness:.35,metalness:.4}),.3);
-  const hose=createCord(T,{radius:.022,points:32,sides:10,material:rubber}),wing=createGlow(T);
+  const hose=createCord(T,{radius:.022,points:32,sides:10,material:rubber}),wing=createWing(T,cast.divers[0]);
   const end=new T.Mesh(new T.CylinderGeometry(.027,.024,.11,16),metal);
   const button=new T.Mesh(new T.SphereGeometry(.014,12,8),new T.MeshBasicMaterial({color:"#ffb35c",toneMapped:false}));
   button.position.set(0,.06,0);end.add(button);
-  group.add(hose.mesh,end,wing.mesh);
+  group.add(hose.mesh,end);
   const thin=supply?createCord(T,{colour:"#5c8ea6",radius:.011,points:32}):null;
   const plug=supply?new T.Mesh(new T.CylinderGeometry(.02,.02,.05,12).rotateZ(Math.PI/2),new T.MeshBasicMaterial({color:"#ffb35c",toneMapped:false})):null;
   if(supply)group.add(thin.mesh,plug);
   const up=new T.Vector3(0,1,0);
   return {group,
     update(pose,size=pose.extra.size){
-      const {shoulder,tip,low,wing:at,turn}=pose.extra;
+      const {shoulder,tip,low,turn}=pose.extra;
       const way=tip.clone().sub(shoulder).normalize();
       hose.update([shoulder,shoulder.clone().lerp(low,.6),low.clone().lerp(tip,.5),tip.clone().addScaledVector(way,-.04)]);
       end.position.copy(tip);end.quaternion.setFromUnitVectors(up,way.y<.2?up:way);
-      const big=Math.max(.35,Math.min(1.8,size));
-      wing.mesh.position.copy(at);wing.mesh.quaternion.copy(turn);
-      wing.mesh.scale.set(.19*big,.07*big,.16*big);
-      wing.mesh.visible=size>0;
+      wing.update(size);
       if(!supply)return;
       const {first,over,plug:to}=pose.extra;
       thin.update([first,over,over.clone().lerp(to,.6).add(new T.Vector3(0,-.03,0)),to]);
@@ -123,7 +152,7 @@ export const linje3d={
     const emit=s.dump>.85?[{id:"dump",p:tip.clone().add(V(0,.05,0)),rate:60,size:.015,spread:.025}]:[];
     const litres=volumeAt(s.gas,s.depth),centre=d.from("Hofte",0,0,0);
     return {hands:[hands],emit,places:{body:{p:centre.clone().add(V(0,.06,.18))}},
-      extra:{litres,shoulder,tip,grip,centre,turn,wing:d.from("Bryst",0,.2,.14),low:d.from("Bryst",.13,-.11,.3)}};
+      extra:{litres,shoulder,tip,grip,centre,turn,low:d.from("Bryst",.13,-.11,.3)}};
   },
   props(T,{sea,cast}){
     const group=new T.Group(),V=T.Vector3,inflator=createInflator(T,sea,cast);
@@ -133,7 +162,7 @@ export const linje3d={
     group.add(inflator.group,rope.mesh,marks.group);
     return {group,
       // The air in the wing is drawn with more change than the litres, so that it can be seen.
-      update(pose){inflator.update(pose,1+(pose.extra.litres-6)*.55)},
+      update(pose){inflator.update(pose,1+(pose.extra.litres-6)*.7)},
       dispose(){[inflator,rope,marks].forEach(o=>o.dispose())},
     };
   },
