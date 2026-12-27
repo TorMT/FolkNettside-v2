@@ -1,10 +1,10 @@
 /* #/dykking/oppsett and vedlikehold (src/dykking/oppsett-mal.js): the first screen of stageHTML, made long.
    The guides are tabs, the steps are read to the left and the scene stays to the right; on phones it stays on top.
    The whole guide stands on the black of the first screen. What comes after it follows light and dark. */
-:is(.dy-page-oppsett,.dy-page-vedlikehold) .dy-s{overflow:visible;grid-template-columns:minmax(0,min(47%,540px)) minmax(0,1fr);column-gap:28px;padding-bottom:0}
-:is(.dy-page-oppsett,.dy-page-vedlikehold) .dy-tabs{column-gap:18px}
-:is(.dy-page-oppsett,.dy-page-vedlikehold) .dy-s-scene{position:sticky;top:58px;align-self:start;height:calc(100vh - 109px);height:calc(100dvh - 109px)}
-:is(.dy-page-oppsett,.dy-page-vedlikehold) .dy-s>.dy-rail{position:sticky;bottom:0;z-index:6;margin-top:0;background:#07090c}
+:is(.dy-page-oppsett,.dy-page-vedlikehold,.dy-page-service) .dy-s{overflow:visible;grid-template-columns:minmax(0,min(47%,540px)) minmax(0,1fr);column-gap:28px;padding-bottom:0}
+:is(.dy-page-oppsett,.dy-page-vedlikehold,.dy-page-service) .dy-tabs{column-gap:18px}
+:is(.dy-page-oppsett,.dy-page-vedlikehold,.dy-page-service) .dy-s-scene{position:sticky;top:58px;align-self:start;height:calc(100vh - 109px);height:calc(100dvh - 109px)}
+:is(.dy-page-oppsett,.dy-page-vedlikehold,.dy-page-service) .dy-s>.dy-rail{position:sticky;bottom:0;z-index:6;margin-top:0;background:#07090c}
 .dy-page .dy-oppsett-notes{margin:0 0 14px;color:#aeb9c1;font-size:14px;line-height:1.55}
 .dy-oppsett-view{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
 .dy-oppsett-stage{position:relative;overflow:hidden;min-height:0}
@@ -62,17 +62,17 @@
 .dy-oppsett-table th,.dy-oppsett-table td{padding:8px 10px 8px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}
 @media(max-width:480px){.dy-oppsett-table thead{display:none}.dy-oppsett-table tr{display:block;padding:8px 0;border-top:1px solid var(--line)}.dy-oppsett-table th,.dy-oppsett-table td{display:block;padding:0;border:0}}
 @media(max-width:860px){
-  :is(.dy-page-oppsett,.dy-page-vedlikehold) .dy-s{display:flex;flex-direction:column;min-height:0;padding:8px 18px 4px}
-  :is(.dy-page-oppsett,.dy-page-vedlikehold) .dy-s-scene{order:1;top:51px;z-index:3;flex:none;align-self:stretch;height:48vh;height:48dvh;min-height:320px;margin:0 -18px;background:#07090c}
-  :is(.dy-page-oppsett,.dy-page-vedlikehold) .dy-s-body{order:2}
-  :is(.dy-page-oppsett,.dy-page-vedlikehold) .dy-s>.dy-rail{order:3;position:static;align-self:stretch}
-  :is(.dy-page-oppsett,.dy-page-vedlikehold) .dy-s-scene::after{box-shadow:inset 0 0 28px 12px #07090c}
+  :is(.dy-page-oppsett,.dy-page-vedlikehold,.dy-page-service) .dy-s{display:flex;flex-direction:column;min-height:0;padding:8px 18px 4px}
+  :is(.dy-page-oppsett,.dy-page-vedlikehold,.dy-page-service) .dy-s-scene{order:1;top:51px;z-index:3;flex:none;align-self:stretch;height:48vh;height:48dvh;min-height:320px;margin:0 -18px;background:#07090c}
+  :is(.dy-page-oppsett,.dy-page-vedlikehold,.dy-page-service) .dy-s-body{order:2}
+  :is(.dy-page-oppsett,.dy-page-vedlikehold,.dy-page-service) .dy-s>.dy-rail{order:3;position:static;align-self:stretch}
+  :is(.dy-page-oppsett,.dy-page-vedlikehold,.dy-page-service) .dy-s-scene::after{box-shadow:inset 0 0 28px 12px #07090c}
   /* Ten tabs would fill the screen under the picture, so they scroll sideways. */
-  :is(.dy-page-oppsett,.dy-page-vedlikehold) .dy-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  :is(.dy-page-oppsett,.dy-page-vedlikehold) .dy-tabs button{flex:none;white-space:nowrap}
+  :is(.dy-page-oppsett,.dy-page-vedlikehold,.dy-page-service) .dy-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  :is(.dy-page-oppsett,.dy-page-vedlikehold,.dy-page-service) .dy-tabs button{flex:none;white-space:nowrap}
   .dy-oppsett-step{min-height:40vh;padding:18px 0 18px 46px}
   /* What is scrolled to must come out below the picture that stays on top. */
-  .dy-page article.dy-oppsett-step,:is(.dy-page-oppsett,.dy-page-vedlikehold) .dy-s-panel :is(button,input){scroll-margin-top:calc(51px + max(48vh,320px) + 12px)}
+  .dy-page article.dy-oppsett-step,:is(.dy-page-oppsett,.dy-page-vedlikehold,.dy-page-service) .dy-s-panel :is(button,input){scroll-margin-top:calc(51px + max(48vh,320px) + 12px)}
   .dy-oppsett-do{font-size:17px}
   .dy-oppsett-controls{flex-wrap:nowrap;gap:6px;padding:4px 0 8px}
   .dy-oppsett-controls .dy-button{padding:6px 14px;font-size:15px}
@@ -82,4 +82,4 @@
   .dy-oppsett-art{padding:8px}
 }
 @media(prefers-reduced-motion:reduce){.dy-oppsett-step,.dy-oppsett-progress i{transition:none}}
-@media print{:is(.dy-page-oppsett,.dy-page-vedlikehold) .dy-s-scene{display:none}}
+@media print{:is(.dy-page-oppsett,.dy-page-vedlikehold,.dy-page-service) .dy-s-scene{display:none}}
