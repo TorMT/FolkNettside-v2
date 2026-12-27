@@ -5,8 +5,8 @@
 .tool-page .tool-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
 .tool-page .tool-intro h1{margin:0 0 12px;font-size:clamp(38px,5vw,66px);font-weight:400;letter-spacing:-.05em;line-height:1.05;overflow-wrap:anywhere;hyphens:auto}
 .tool-page .tool-intro p{margin:0;max-width:62ch;font-size:17px;line-height:1.5;color:var(--ink-2)}
-.tool-page>.crumbs{margin:0 0 6px;font-size:15px}
-.tool-page>.crumbs a{color:var(--ink-2);text-underline-offset:4px;display:inline-block;padding:10px 0}
+.tool-page .crumbs{margin:0 0 6px;font-size:15px}
+.tool-page .crumbs a{color:var(--ink-2);text-underline-offset:4px;display:inline-block;padding:10px 0}
 :is(.coolprop-page,.fluid-page) :is(.field>span,.coolprop-unit-grid span,.coolprop-fluid-control>span){display:block;margin:0 0 6px;color:var(--ink-2);font-size:14px;font-weight:500;text-transform:none;letter-spacing:0}
 :is(.coolprop-page,.fluid-page) .field{display:block;margin:0;min-width:0}
 :is(.coolprop-page,.fluid-page) :is(select,input[type=number],input[type=search],input:not([type]),textarea){width:100%;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font-size:16px}

@@ -19,6 +19,12 @@ export function applyNTNUCourseVisibility(manifest,raw){
  }
  return {...manifest,semesters:manifest.semesters.map(semester=>({
    ...semester,
-   courses:semester.courses.filter(course=>!hidden.has(semester.id+"/"+course.code))
+   courses:semester.courses.filter(course=>!hidden.has(semester.id+"/"+course.code)).map(withoutQuizMedia)
  }))};
+}
+
+/** Pictures and their credits under quiz/<folder>/ belong to the quiz, which finds them itself. They are not course files. */
+export function withoutQuizMedia(course){
+ const resources=(course.resources||[]).filter(item=>!/^quiz\/[^/]+\/./i.test(String(item.relativePath||"")));
+ return resources.length===(course.resources||[]).length?course:{...course,resources};
 }

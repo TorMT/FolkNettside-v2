@@ -37,6 +37,11 @@ export function projectEmbedURL(value){
 export function projectModelURL(value){
   return value==="./assets/pitch-drive/planetgirdrift-3d.html"?value:"";
 }
+/** The workshop page for a project that has something to build (src/verksted). Empty otherwise. */
+export function projectWorkshopRoute(project){
+  const has=Boolean(project?.scene?.build)||[...(project?.models||[]),...(project?.links||[])].some(item=>LOCAL_BUILD_PAGE.test(item?.url||""));
+  return has&&!scrappedReasons(project).length?"#/projects/verksted/"+encodeURIComponent(project.slug):"";
+}
 function projectRoute(slug){
   return "#/projects/"+encodeURIComponent(String(slug||""));
 }
@@ -239,10 +244,12 @@ export function renderProjectDetail(project,{scene=""}={}){
         <div><span>Materialer</span><strong>${esc((project.materials||[]).join(", ")||"—")}</strong></div>
       </aside>
     </header>`;
+  const workshop=projectWorkshopRoute(project);
   return `<main class="project-detail${scene?" has-scene":""}" id="main" tabindex="-1">
     ${hero}
     ${renderScrapped(project)}
     ${renderModels(project.models,{tabs:project.modelTabs===true,groupText:project.modelGroupText,slug:project.slug})}
+    ${workshop?`<p class="project-workshop"><a class="btn" href="${esc(workshop)}">Handleliste og verktøy</a></p>`:""}
     ${gallery?`<section class="project-gallery" aria-label="Bilder fra prosjektet">
        <h2>Prosjektbilder</h2><div class="project-gallery-grid">${gallery}</div>
      </section>`:""}
