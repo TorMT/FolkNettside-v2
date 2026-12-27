@@ -57,8 +57,8 @@ export function mountHome(root,{projects=[],updates=Promise.resolve([]),allows=(
     if(noWebGL)return;
     const target=canvas=document.createElement("canvas");
     target.className="ps-canvas";stage.append(target);
-    import("../projects/scene-engine.js").then(module=>mine===turn&&!disposed?module.createProjectScene(target,scene,{reduced,assembly:true,
-      free:narrow=>narrow?{left:8,right:8,top:8,bottom:8}:{left:target.clientWidth*.36,right:target.clientWidth*.14,top:30,bottom:target.clientHeight*.2},
+    import("../projects/scene-engine.js").then(module=>mine===turn&&!disposed?module.createProjectScene(target,scene,{reduced,assembly:true,whole:true,
+      free:narrow=>narrow?{left:8,right:8,top:8,bottom:8}:{left:target.clientWidth*.42,right:target.clientWidth*.16,top:76,bottom:target.clientHeight*.22},
       offset:narrow=>narrow?{x:0,y:0}:{x:.1,y:0}}):null).then(created=>{
       if(!created)return;
       if(mine!==turn||disposed){created.dispose();return}

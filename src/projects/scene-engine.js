@@ -20,6 +20,7 @@ const pause=()=>new Promise(resolve=>setTimeout(resolve));
 // surface: {material(material,{unit}),frame(seconds)} lets a page give the materials its own finish.
 // assembly: the parts leave in the order and along the axes they were fitted (scene-assembly.js), and the opened
 // model is kept inside free(), the {left,right,top,bottom} margins in pixels that text and buttons take.
+// whole: a motion is shown with the whole model inside free(), without moving in on the part (the front page).
 // Without it the parts scatter from the middle, which the diving pages rely on.
 // sway: the model rocks this many radians to each side instead of turning all the way round.
 /** Reads the GLB into one mesh per part, centred and scaled to a longest side of 2. */
@@ -80,7 +81,7 @@ async function loadParts(scene){
 }
 
 export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>({x:0,y:0}),textEdge=()=>0,alwaysLabels=false,keepParts=false,sway=0,follow=.85,narrowFit=.42,labelRows=false,surface=null,
-  assembly=false,free=null,onMotion=()=>{}}={}){
+  assembly=false,free=null,whole=false,onMotion=()=>{}}={}){
   // Fails here, before any download, when the browser has no WebGL.
   const renderer=new WebGLRenderer({canvas,antialias:true,alpha:true});
   let parts;
@@ -178,7 +179,7 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
       // The camera follows the project's own parts, not the surroundings that move with them.
       const mine=[...moving].filter(i=>!context.has(i));
       const reach=around(mine.length?mine:[...moving]),centre=reach.getCenter(new Vector3()),radius=reach.getSize(new Vector3()).length()/2;
-      return {...item,steps,moving,centre,radius,close:context.size?1:item.zoom||1.8,marks:new Set(Array.isArray(item.mark)?matchParts(parts,item.mark):[]),ghosts:new Set(matchParts(parts,item.ghost))};
+      return {...item,steps,moving,centre,radius,close:context.size||whole?1:item.zoom||1.8,marks:new Set(Array.isArray(item.mark)?matchParts(parts,item.mark):[]),ghosts:new Set(matchParts(parts,item.ghost))};
     }).filter(Boolean);
   }
   /** Light drawn as thin shells that fade with the distance. */
@@ -213,7 +214,7 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     }
     const running=motion[current];
     if(running&&weight>0){
-      const phase=reduced?.75:(clock%running.seconds)/running.seconds;
+      const phase=reduced?.89:(clock%running.seconds)/running.seconds;
       for(const step of running.steps){
         if(step.kind==="turn"||step.kind==="swing"){
           const angle=step.kind==="turn"
@@ -248,7 +249,7 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     }
     for(const item of motion)for(const step of item.steps){
       if(!step.beam)continue;
-      const on=item===running?stepAmount(step,reduced?.75:(clock%item.seconds)/item.seconds)*weight:0;
+      const on=item===running?stepAmount(step,reduced?.89:(clock%item.seconds)/item.seconds)*weight:0;
       step.beam.visible=on>.01;
       for(const shell of step.beam.children)shell.material.opacity=shell.userData.strength*on;
     }
@@ -271,7 +272,7 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
   motion=createMotion(scene.motion||[]);
   const paint=()=>meshes.forEach((mesh,index)=>{
     const data=mesh.userData,running=motion[current];
-    const marked=running&&(running.marks.has(index)||(running.moving.has(index)&&(focused>=0||running.mark===true)));
+    const marked=running&&(running.marks.has(index)||(running.mark===true&&running.moving.has(index)));
     if(index===focused||marked){
       data.lit??=lit(data.base);
       mesh.material=data.lit;mesh.renderOrder=1;
@@ -279,7 +280,7 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
       data.lit.emissiveIntensity=running?.marks.has(index)?.95:keepParts?.5:.22;
     }else{
       const around=data.context&&aside>.5&&!running?.moving.has(index);
-      const seeThrough=(focused>=0&&!keepParts)||running?.ghosts.has(index);
+      const seeThrough=(focused>=0&&!keepParts&&!running?.moving.has(index))||running?.ghosts.has(index);
       mesh.material=around?faint:seeThrough?ghost:data.base;mesh.renderOrder=0;
     }
   });
