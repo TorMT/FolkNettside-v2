@@ -30,6 +30,9 @@
 .dy-forstehjelp-tags span{position:absolute;left:0;top:0;display:grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:rgb(4 26 38/.85);color:#fff;font-size:14px;font-weight:700;white-space:nowrap}
 .dy-forstehjelp-tags span.is-on{background:#ffb35c;color:#23150a}
 .dy-page .dy-forstehjelp-stage p{position:absolute;left:0;right:0;bottom:8px;max-width:none;margin:0;padding:0 14px;text-align:center;font-size:15px}
+.dy-forstehjelp-slot:empty::after{content:"Trykk på et steg for å se bildet";position:absolute;inset:0;display:grid;place-items:center;padding:20px;color:#d5e8f0;text-align:center}
+.dy-page .dy-forstehjelp-now{display:none}
+.dy-forstehjelp-sources a{display:inline-block;padding:9px 0}
 .dy-forstehjelp-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px}
 .dy-page .dy-forstehjelp-controls p{margin:0}
 .dy-forstehjelp-controls button,.dy-forstehjelp-beat button,.dy-forstehjelp-tabs button,.dy-forstehjelp-card button{min-height:44px;padding:8px 18px;border:1px solid rgb(255 255 255/.55);border-radius:22px;background:none;color:#fff;font:inherit;font-size:16px;font-weight:650;cursor:pointer}
@@ -62,6 +65,7 @@
 @media(max-width:860px){
   .dy-forstehjelp-guide{grid-template-columns:minmax(0,1fr);gap:14px}
   .dy-forstehjelp-show{position:static;scroll-margin-top:60px}
+  .dy-page .dy-forstehjelp-now{display:block;margin:10px 0 0;min-height:4.5em}
   .dy-forstehjelp-slot{height:52vh;min-height:280px;scroll-margin:60px 0 60px}
 }
 @media print{

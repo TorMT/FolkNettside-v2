@@ -16,6 +16,7 @@ function guideHTML(id,steps,label){
     <div class="dy-forstehjelp-show">
       <div class="dy-forstehjelp-slot" data-slot="${id}" role="img" aria-label="${esc(label)}"></div>
       <div class="dy-forstehjelp-controls"><button type="button" data-move="-1">Forrige</button><p data-where></p><button type="button" data-move="1">Neste</button></div>
+      <p class="dy-forstehjelp-now" aria-hidden="true" data-now></p>
     </div></div>`;
 }
 
@@ -74,7 +75,7 @@ export function pageHTML(){
       </form></section>
     <section id="dy-forstehjelp-kilder"><h2>Kilder</h2>
       <p>Siden erstatter ikke førstehjelpskurs eller oksygenkurs. Rådene fra 113 går foran det som står her. Kildene ble lest 27. desember 2026.</p>
-      <ul>${D.SOURCES.map(([name,url])=>`<li><a href="${esc(url)}" rel="noopener" target="_blank">${esc(name)}</a></li>`).join("")}</ul></section>`});
+      <ul class="dy-forstehjelp-sources">${D.SOURCES.map(([name,url])=>`<li><a href="${esc(url)}" rel="noopener" target="_blank">${esc(name)}</a></li>`).join("")}</ul></section>`});
 }
 
 const CARD_KEY="folknettside.dykking.alarmkort";
@@ -126,6 +127,9 @@ export function mount(root,{del=""}={}){
     const guide=one(`[data-guide="${id}"]`);
     for(const button of guide.querySelectorAll("[data-step]"))button.setAttribute("aria-pressed",String(Number(button.dataset.step)===at[id]));
     guide.querySelector("[data-where]").textContent=`${at[id]+1} av ${steps.length}`;
+    const now=steps[at[id]],title=document.createElement("strong");
+    title.textContent=now.name;
+    guide.querySelector("[data-now]").replaceChildren(title," ",now.text);
     const [prev,next]=guide.querySelectorAll("[data-move]");
     prev.disabled=at[id]===0;next.disabled=at[id]===steps.length-1;
   }
