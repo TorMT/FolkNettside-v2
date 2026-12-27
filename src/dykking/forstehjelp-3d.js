@@ -1,7 +1,7 @@
 // The one scene of the first aid page. A frame says what to show; the numbers of the pose glide from where
 // they are to where the frame wants them. Metres, Y up, the floor is the top of a quay at y=0.
 import {createDiver,loadThree} from "./dykker3d.js";
-import {createManikin,createQuay,legsFor,showGear} from "./driller3d-redning-scene.js";
+import {createManikin,createQuay,legsFor,showGear,DEPTH} from "./driller3d-redning-scene.js";
 
 const MODEL=new URL("../../assets/models/dykking-oksygen.glb",import.meta.url).href;
 const HELPER={suit:"#31617a",panel:"#24475a",fins:"#222222"},PATIENT={suit:"#9a5440",panel:"#6d3b2e",fins:"#222222"};
@@ -10,14 +10,14 @@ const GEAR=/^(Vinge|Ryggplate|Flaske|Flaskeband|Forstetrinn|Inflator|Inflatorkna
 /* ---------- the poses of the resuscitation, the helper kneeling on the manikin's right side ---------- */
 const CHEST=[.1,.232,0];
 const onChest={R:[.1,.232,0],Rf:[-.9,-.1,.45],Rp:[0,-1,0],L:[.1,.268,0],Lf:[.9,-.1,.45],Lp:[0,-1,0],elbow:.2};
-const kneel=(pos,pitch,cam,more={})=>({pos,pitch,cam,aim:0,head:[.45,.4,-.05],look:[.45,.2,0],tilt:0,press:0,breathe:0,shake:0,pads:0,phone:0,...onChest,...more});
+const kneel=(pos,pitch,cam,more={})=>({pos,pitch,cam,aim:0,head:[.45,.4,-.05],look:[.45,.2,0],tilt:0,press:0,grip:0,breathe:0,shake:0,pads:0,phone:0,...onChest,...more});
 const HLR_POSES={
   svar:kneel([.3,.5,-.5],45,{az:24,el:24,d:2.5,to:[.2,.3,-.15]},{R:[.16,.215,-.15],Rf:[0,-.2,1],L:[.16,.215,.15],Lf:[.2,-.2,1],Lp:[0,-1,0],shake:1}),
   ring:kneel([.36,.5,-.55],68,{az:28,el:26,d:2.6,to:[.3,.35,-.2]},{R:[.56,.06,-.27],Rf:[.2,-.5,1],L:[.18,.215,-.1],Lf:[0,-.2,1],phone:1}),
   luftvei:kneel([.46,.5,-.52],30,{az:20,el:24,d:1.85,to:[.42,.24,-.1]},{tilt:1,R:[.4,.215,-.02],Rf:[.1,-.1,1],Rp:[0,-1,0],L:[.51,.205,-.02],Lf:[-.1,-.1,1],Lp:[0,-1,0],elbow:-.1}),
   pust:kneel([.46,.5,-.62],-12,{az:52,el:12,d:1.8,to:[.32,.3,-.15]},{tilt:1,aim:1,head:[.44,.34,-.07],look:[-.3,.2,0],R:[.4,.215,-.02],Rf:[.1,-.1,1],L:[.52,.205,-.02],Lf:[-.1,-.1,1],elbow:-.1}),
   blas:kneel([.46,.5,-.62],-16,{az:48,el:14,d:1.6,to:[.36,.28,-.1]},{tilt:1,aim:1,head:[.445,.31,-.02],look:[.445,.19,.03],breathe:1,R:[.4,.21,-.02],Rf:[.1,-.1,1],L:[.51,.2,-.01],Lf:[-.1,-.1,1],elbow:-.1}),
-  trykk:kneel([.1,.47,-.42],52,{az:44,el:16,d:1.9,to:[.14,.34,-.12]},{press:1,look:[.1,.2,.1]}),
+  trykk:kneel([.1,.488,-.24],66,{az:60,el:16,d:2.15,to:[.14,.57,-.06]},{press:1,grip:1,look:[.12,.2,.42]}),
   starter:kneel([.1,.47,-.46],62,{az:18,el:46,d:2.1,to:[.14,.2,0]},{pads:1,look:[.1,.2,.1]})
 };
 
@@ -55,6 +55,7 @@ export async function createScene(canvas,{labels,names=[]}={}){
   const quay=createQuay(T,sea,{x0:-1.7,x1:1.9,top:0,z0:-1.3,z1:1.1});
   const doll=createManikin(T,sea);
   scene.add(quay.group,doll.group,helper.group,patient.group);
+  await doll.ready;
   for(const diver of [helper,patient])showGear(diver,false,GEAR);
 
   const own=[],make=(geometry,colour,more={})=>{
@@ -203,9 +204,21 @@ export async function createScene(canvas,{labels,names=[]}={}){
       gap.y=Math.max(-.07,Math.min(.07,gap.y));
       helper.body({...state,position:[s.pos[0]+gap.x,s.pos[1]+gap.y,s.pos[2]+gap.z]});
     }
-    const shake=s.shake*(still?0:Math.sin(t*9)*.014),dip=V(0,-press*.045+shake,0);
-    hand("H",arr(s.R).add(dip),unit(s.Rf),unit(s.Rp),s.elbow,"grep");
-    hand("V",arr(s.L).add(dip),unit(s.Lf),unit(s.Lp),s.elbow,"grep");
+    const shake=s.shake*(still?0:Math.sin(t*9)*.014),dip=V(0,-press*DEPTH+shake,0);
+    doll.grip.visible=s.grip>.5;
+    if(doll.grip.visible){
+      // Kneeling upright, the head has to bend further than the diver's look goes, to watch the chest.
+      const nod=new T.Quaternion().setFromAxisAngle(V(1,0,0),.42);
+      helper.bones.Hals.quaternion.multiply(nod);helper.bones.Hode.quaternion.multiply(nod);
+      // The hands are part of the grip: each arm is led straight down into its cuff.
+      for(const side of ["H","V"]){
+        const wrist=arr(doll.wrists[side]).add(doll.grip.position),q=helper.handQuat(side,V(side==="V"?-.3:.3,-1,.12).normalize(),V(0,0,1));
+        helper.arm(side,{p:helper.palm[side].clone().applyQuaternion(q).add(wrist),q,shape:"ingen",elbow:V(side==="V"?1:-1,0,-.2).applyQuaternion(helper.q)});
+      }
+    }else{
+      hand("H",arr(s.R).add(dip),unit(s.Rf),unit(s.Rp),s.elbow,"grep");
+      hand("V",arr(s.L).add(dip),unit(s.Lf),unit(s.Lp),s.elbow,"grep");
+    }
     tags.forEach(e=>{e.used=false});
     if(s.phone>.5)tag("ring","113",phone.position.clone().add(V(0,.12,0)),true);
     if(s.pads>.5)padAt.forEach(([p],i)=>tag(`pad${i}`,String(i+1),p.clone().add(V(0,.07,0)),true));

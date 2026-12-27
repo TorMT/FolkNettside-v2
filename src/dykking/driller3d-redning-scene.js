@@ -42,34 +42,75 @@ export function limpLegs(pitch,up){
   });
 }
 
+const DOLL=new URL("../../assets/models/dykking-hlr.glb",import.meta.url).href;
+/** How far the breastbone goes down in a compression, and where the heel of the hand rests on it. */
+export const DEPTH=.055;
+const CHEST=[.1,.2,0];
+
 /**
  * A practice manikin, head and trunk only, lying on its back with the head toward +X and its back on y=0.
  * `set(press, rise, tilt)` pushes the chest down, lets it swell and tips the head back, each 0 to 1.
+ * `grip` is the two hands of the compressions, hidden until wanted; `wrists` is where the arms go into them.
  */
 export function createManikin(T,sea){
   const group=new T.Group(),own=[];
-  const material=colour=>{const m=sea.patch(new T.MeshStandardMaterial({color:colour,roughness:.55,metalness:0}),.1,false);own.push(m);return m};
-  const skin=material("#e9cda6"),seam=material("#9a7656"),shirt=material("#c99f72");
-  const add=(geometry,mat,x,y,z,sx=1,sy=1,sz=1,parent=group)=>{
-    const mesh=new T.Mesh(geometry,mat);mesh.position.set(x,y,z);mesh.scale.set(sx,sy,sz);parent.add(mesh);own.push(geometry);return mesh;
-  };
-  const trunk=new T.Group();group.add(trunk);
-  add(new T.SphereGeometry(1,32,20),shirt,.02,.095,0,.27,.105,.17,trunk);
-  add(new T.SphereGeometry(1,32,20),shirt,.13,.095,0,.15,.1,.22,trunk);
-  // Cut off at the waist, so it is plainly not a person.
-  add(new T.CylinderGeometry(.11,.11,.05,28).rotateZ(Math.PI/2),seam,-.235,.092,0,1,.82,1.25,trunk);
-  add(new T.SphereGeometry(.026,16,12),seam,.08,.2,0,1,.25,1,trunk);
-  add(new T.CylinderGeometry(.05,.055,.1,20).rotateZ(Math.PI/2),skin,.3,.1,0);
   // The head turns on the neck, so that the chin can be lifted.
   const pivot=new T.Group();pivot.position.set(.36,.03,0);group.add(pivot);
-  const head=(geometry,mat,x,y,z,sx,sy,sz)=>add(geometry,mat,x-.36,y-.03,z,sx,sy,sz,pivot);
-  head(new T.SphereGeometry(1,32,24),skin,.43,.115,0,.12,.105,.095);
-  head(new T.SphereGeometry(.022,14,10),skin,.43,.225,0,1.6,1.25,.8);
-  head(new T.SphereGeometry(.03,14,10),skin,.36,.178,0,1,.8,1.2);
-  head(new T.SphereGeometry(.024,14,10),seam,.39,.212,0,.55,.35,1.1);
-  for(const side of [-1,1])head(new T.SphereGeometry(.012,12,8),seam,.472,.212,side*.033,.5,.3,1.3);
-  return {group,
-    set(press,rise,tilt=0){trunk.scale.y=1-press*.22+rise*.12;pivot.rotation.z=-.35*tilt},
+  const grip=new T.Group();grip.position.set(...CHEST);grip.visible=false;group.add(grip);
+  const wrists={H:[-.031,.127,-.054],V:[.033,.173,-.057]};
+  let chest=null,want=[0,0],shown="";
+  /* The chest is pushed down round the breastbone; the normals lean with the slope of the hollow. */
+  function deform(){
+    const [press,rise]=want,key=`${press.toFixed(3)} ${rise.toFixed(3)}`;
+    if(!chest||key===shown)return;
+    shown=key;
+    const {position,normal,home}=chest;
+    for(let i=0;i<position.count;i++){
+      const x=home.p[i*3],y=home.p[i*3+1],z=home.p[i*3+2],nx=home.n[i*3],ny=home.n[i*3+1],nz=home.n[i*3+2];
+      const front=Math.max(0,Math.min(1,(y-.07)/.1)),dx=x-CHEST[0];
+      const down=-DEPTH*press*front*Math.exp(-dx*dx/.0085-z*z/.012),up=.014*rise*front*Math.exp(-((dx+.02)**2)/.02-z*z/.025);
+      const slopeX=down*(-2*dx/.0085)+up*(-2*(dx+.02)/.02),slopeZ=down*(-2*z/.012)+up*(-2*z/.025);
+      const a=nx-ny*slopeX,c=nz-ny*slopeZ,length=Math.hypot(a,ny,c)||1;
+      position.setXYZ(i,x,y+down+up,z);normal.setXYZ(i,a/length,ny/length,c/length);
+    }
+    position.needsUpdate=normal.needsUpdate=true;
+  }
+  const loader=new T.GLTFLoader();loader.setMeshoptDecoder(T.MeshoptDecoder);
+  const ready=fetch(DOLL).then(r=>{if(!r.ok)throw new Error(`Fant ikke modellen (${r.status})`);return r.arrayBuffer()})
+    .then(buffer=>loader.parseAsync(buffer,"")).then(gltf=>{
+      gltf.scene.updateMatrixWorld(true);
+      const found=[];gltf.scene.traverse(o=>{if(o.isMesh)found.push(o)});
+      for(const mesh of found){
+        const name=mesh.userData?.body||mesh.parent?.userData?.body||mesh.name;
+        // Plain numbers in metres, so the chest can be moved.
+        const geometry=new T.BufferGeometry(),turn=new T.Matrix3().getNormalMatrix(mesh.matrixWorld),v=new T.Vector3();
+        for(const key of ["position","normal"]){
+          const from=mesh.geometry.attributes[key],to=new Float32Array(from.count*3);
+          for(let i=0;i<from.count;i++){
+            v.fromBufferAttribute(from,i);
+            if(key==="position")v.applyMatrix4(mesh.matrixWorld);else v.applyMatrix3(turn).normalize();
+            to.set([v.x,v.y,v.z],i*3);
+          }
+          geometry.setAttribute(key,new T.BufferAttribute(to,3));
+        }
+        geometry.setIndex(mesh.geometry.index);
+        const material=sea.patch(mesh.material,.1,false),copy=new T.Mesh(geometry,material);
+        own.push(geometry,material,mesh.geometry);
+        if(name.startsWith("Grep")){copy.userData.body=name;grip.add(copy)}
+        else if(["Hode","Lepper","Vipper"].includes(name)){copy.position.set(-.36,-.03,0);pivot.add(copy)}
+        else{
+          group.add(copy);
+          if(name==="Overkropp"){
+            const {position,normal}=geometry.attributes;
+            chest={position,normal,home:{p:position.array.slice(),n:normal.array.slice()}};
+            geometry.computeBoundingSphere();
+          }
+        }
+      }
+      deform();
+    });
+  return {group,grip,wrists,ready,
+    set(press,rise,tilt=0){want=[press,rise];deform();grip.position.y=CHEST[1]-press*DEPTH;pivot.rotation.z=-.35*tilt},
     dispose(){own.forEach(o=>o.dispose())},
   };
 }
