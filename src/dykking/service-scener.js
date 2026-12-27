@@ -3,16 +3,16 @@
 // drawn out along its axis and laid on the mat. Putting together runs the same moves backwards.
 // Positions are metres in the coordinates of the service models.
 const FIRST="dykking-service-forstetrinn",SECOND="dykking-service-andretrinn";
-const KIT="+dykking-service-verktoy+dykking-service-smaadeler";
+export const KIT="+dykking-service-verktoy+dykking-service-smaadeler";
 export const MODEL={forste:FIRST+KIT,andre:SECOND+KIT,vaskDeler:FIRST+"+dykking-service-vask"+KIT};
 
-const add=(a,b)=>a.map((v,i)=>v+b[i]);
-const names=list=>[...new Set(list)];
-const up=[0,1,0],down=[0,-1,0],left=[-1,0,0],right=[1,0,0],front=[0,0,1];
-const MANOMETER=["Manometer kobling","Manometer slange","Manometer hus","Manometer skive","Manometer streker","Manometer nål"];
-const tool=(parts,at,axis,extra={})=>({parts:[parts].flat(),at,axis,...extra});
+export const add=(a,b)=>a.map((v,i)=>v+b[i]);
+export const names=list=>[...new Set(list)];
+export const up=[0,1,0],down=[0,-1,0],left=[-1,0,0],right=[1,0,0],front=[0,0,1];
+export const MANOMETER=["Manometer kobling","Manometer slange","Manometer hus","Manometer skive","Manometer streker","Manometer nål"];
+export const tool=(parts,at,axis,extra={})=>({parts:[parts].flat(),at,axis,...extra});
 /** A threaded part: the tool that turns it, where the arrow goes, how many turns are shown. */
-const thread=(part,out,at,{radius=.03,turns=2,tools=[]}={})=>({part,out,at,radius,turns,tools});
+export const thread=(part,out,at,{radius=.03,turns=2,tools=[]}={})=>({part,out,at,radius,turns,tools});
 
 /** Puts the items in a row in time. `way` 1 takes apart, -1 puts together (items are then in mounting order).
  *  An item is {parts, along, turn?, start?, then?} or {turn} alone. */
@@ -55,7 +55,7 @@ function timeline(items,way){
 }
 
 /** One scene: the parts that are mounted or lie on the mat, with what the step does to them. */
-function scene({model,parts,cuts,bench,box},{place={},off={},items=[],way=1,tools=[],cut=true,red=[],green=[],glow=[],tag=[],cam={},keep=[],extra={},without=[]}={}){
+export function scene({model,parts,cuts,bench,box},{place={},off={},items=[],way=1,tools=[],cut=true,red=[],green=[],glow=[],tag=[],cam={},keep=[],extra={},without=[]}={}){
   const line=timeline(items,way),moving=line.in.map(item=>item.part);
   const have=names([...parts,...Object.keys(bench),...red,...keep]).filter(name=>!without.includes(name));
   /* What the camera frames. Parts that lie together (the valve tube on the mat) are looked at together. */
@@ -168,6 +168,9 @@ export const SCENES={
   F5:first({cut:false,cam:{az:28,el:16,box:CLOSE}}),
   F6:first({cut:false,cam:{az:-28,el:20,box:CLOSE}})
 };
+/* Every part on the mat, the ones that are replaced lit red. */
+SCENES.Deler=scene({...FIRSTSTAGE,parts:PARTS1},{place:{...laid1(ORDER1),"Hus":[.01,-.097,0]},cut:false,red:["O-ring endekappe","Miljømembran","Membran","Høytrykkssete","Ventil","O-ring ventil","O-ring bolt","O-ring plugger","Filter","O-ring DIN"],
+  cam:{el:58,box:[[-.155,-.127,-.02],[.165,-.08,.15]],pad:1.02},tag:[{part:"Membran",text:"Rødt: byttes hver service"},{part:"Hus",text:"Huset og metallet beholdes"}]});
 SCENES.F2={...SCENES.B4,tag:[{part:"Krone",text:"Se på krone og endekappe"}],glow:["Krone","Endekappe"],fx:undefined};
 SCENES.F4={...SCENES.F1,tag:[{part:"Manometer skive",text:"Mål igjen neste dag"}]};
 

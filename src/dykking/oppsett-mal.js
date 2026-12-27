@@ -12,7 +12,7 @@ export const posterURL=name=>`./assets/scenes/${name}.webp`;
  *  A guide with `custom` has a view of its own in place of the steps. */
 const partsOf=(guide,render)=>guide.custom?{main:guide.custom.html(),end:guide.custom.endHTML()}:render(guide);
 
-export function guidePageHTML({id,title,lead,notes,guides,guide,render}){
+export function guidePageHTML({id,title,lead,actions="",notes,guides,guide,render}){
   const now=partsOf(guide,render);
   const scene=`<div class="dy-oppsett-view" data-view${guide.custom?" hidden":""}>
       <div class="dy-oppsett-stage" data-stage>
@@ -32,7 +32,7 @@ export function guidePageHTML({id,title,lead,notes,guides,guide,render}){
     </div>
     <div class="dy-oppsett-view" data-custom${guide.custom?"":" hidden"}>${guide.custom?guide.custom.viewHTML():""}</div>`;
   return partHTML({id,title,lead,body:"",stage:stageHTML({id,title,lead,scene,tab:guide.id,
-    actions:`<p class="dy-oppsett-notes">${notes.map(esc).join(" ")}</p>`,
+    actions:`${actions}<p class="dy-oppsett-notes">${notes.map(esc).join(" ")}</p>`,
     tabs:guides.map(item=>({id:item.id,label:item.name,html:item===guide?now.main:"",
       below:`<div class="dy-oppsett-more" data-more="${item.id}">${item===guide?now.end:""}</div>`}))})});
 }
