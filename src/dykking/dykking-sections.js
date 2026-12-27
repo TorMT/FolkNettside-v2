@@ -7,7 +7,7 @@ export const DIVE_SECTIONS=[
     points:["Steder i hele Norge og ute i verden","Landdykk med parkering er merket P","Egen dykkelogg i nettleseren"]},
   {id:"utstyr",short:"Utstyr",depth:5,show:"Vinge",turn:-2.5,title:"Utstyret",part:"utstyr",route:"/dykking/utstyr",action:"Prøv utstyret",
     lead:"Trykk på en vest, en ventil eller en drakt og se hva hver del gjør mens gassen strømmer.",
-    points:["Hele dykkeren og vesten i 3D","Pusteventilen: første og andre trinn","Tørrdrakt, flaske, SMB og spole"]},
+    points:["Hele dykkeren og vesten i 3D","Pusteventilen: første og andre trinn","Tørrdrakt, flaske, bøye (SMB) og spole"]},
   {id:"teknikk",short:"Teknikk",depth:10,show:"Finner",turn:1,title:"Teknikk",part:"teknikk",route:"/dykking/teknikk",action:"Styr dykkeren",
     lead:"Pust, balanse, trim og beinspark forklart med en dykker du kan styre selv.",
     points:["Oppdrift: endre bly, dybde og pust","Trim: flytt armer, bein og hode","Froskespark, flutterspark og baklengs"]},

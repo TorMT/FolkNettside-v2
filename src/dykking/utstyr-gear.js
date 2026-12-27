@@ -37,7 +37,7 @@ const maskSVG=()=>scene("mask","0 0 340 260","Ansikt i profil. En hånd holder �
     <path class="dy-utstyr-rim" style="stroke-width:12" d="M206 112C170 106 120 108 58 120"/><path class="dy-utstyr-core" style="stroke-width:7" d="M206 112C170 106 120 108 58 120"/>
     <g data-dy-hand>${HAND}</g>
   </g><g data-dy-bubbles></g>`);
-const finSVG=()=>scene("fin","0 0 320 160","Svømmefot som bøyer seg i sparket og skyver vann bakover",`
+const finSVG=()=>scene("fin","0 0 320 160","Finne som bøyer seg i sparket og skyver vann bakover",`
   <path class="dy-utstyr-face" d="M320 44C290 46 262 58 240 62C228 66 230 92 244 94C268 92 296 92 320 96Z"/>
   <path class="dy-utstyr-gear" data-dy-blade d=""/><g data-dy-heel></g><g data-dy-wake></g>`);
 // 15 m is at the diver's hand, so the scale beside the water reads the buoy's depth directly.
@@ -85,8 +85,8 @@ function leadMarkup(p){
 export function gearHTML(section){
   return section("mask","Maske","Masken gir luft foran øynene så du ser klart. Vann i den tømmer du med luft fra nesa.",split(maskSVG(),
       `${row("Maske",button("mask","clear","Tøm masken")+button("mask","fill","Slipp inn vann"))}${steps("mask",MASK_STEPS)}`))+
-    section("fins","Svømmeføtter",`Bladet bøyer seg i sparket og skyver vann bakover, så du går framover. <a class="dy-link" href="${linkTo("teknikk","kick")}">Se sparkene under Teknikk</a>`,split(finSVG(),
-      `${row("Type svømmefot",button("fin","open","Åpen hæl",true)+button("fin","full","Helfot",false))}${row("Spark",button("kick","1","Spark"))}<p data-dy-fin-text></p>`))+
+    section("fins","Finner",`Bladet bøyer seg i sparket og skyver vann bakover, så du går framover. <a class="dy-link" href="${linkTo("teknikk","kick")}">Se sparkene under Teknikk</a>`,split(finSVG(),
+      `${row("Type finne",button("fin","open","Åpen hæl",true)+button("fin","full","Helfot",false))}${row("Spark",button("kick","1","Spark"))}<p data-dy-fin-text></p>`))+
     section("smb","Bøye og spole","Følg bøya fra 15 m til overflata, og se hva lufta gjør på veien.",split(smbSVG(),
       `${row("Bøye",button("launch","1","Skyt opp bøya"))}<p class="dy-utstyr-answer" data-dy-smb-text></p>${steps("smb",SMB_TEXT)}<p>Oppskyting øves med instruktør, så snora ikke henger seg i deg.</p>`," is-wide"))+
     section("instruments","Les av og sett kurs","Dra i dybden og se hvor fort manometeret faller. Pek deretter ut en kurs på kompasset.",split(gaugeSVG(),

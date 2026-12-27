@@ -19,7 +19,7 @@ const section=(id,title,lead,body)=>`<section class="dy-utstyr-panel dy-utstyr-$
 /** The drawings, the 3D scenes they are opened from, and what the button says. */
 export const DRAWINGS=[["valve","Finn ventilen som ligger høyest",["dykker","vest"]],["vest","Vingevest eller jakkevest",["vest"]],["reg","Se ventilen åpne og lukke",["pusteventil"]],
   ["suit","Prøv tørrdrakten",["dykker"]],["lead","Løs ut blyet",["dykker","vest"]],["twin","Steng kraner",["dobbeltsett"]],["smb","Skyt opp bøya",["boye"]],
-  ["mask","Tøm masken",["maske"]],["fins","Spark med svømmeføttene",["maske"]],["instruments","Les av og sett kurs",["instrumenter"]]];
+  ["mask","Tøm masken",["maske"]],["fins","Spark med finnene",["maske"]],["instruments","Les av og sett kurs",["instrumenter"]]];
 const menuHTML=`<nav class="dy-utstyr-menu" aria-label="Prøv selv"><h2>Prøv selv</h2><div class="dy-utstyr-row">${DRAWINGS.map(([id,name,scenes])=>`<button type="button" class="dy-button" data-dy-draw="${id}" data-scenes="${scenes.join(" ")}" aria-controls="dy-utstyr-${id}" aria-expanded="false"${scenes.includes("dykker")?"":" hidden"}>${name}</button>`).join("")}</div></nav>`;
 const split=(drawing,side)=>`<div class="dy-utstyr-split"><div class="dy-utstyr-stage">${drawing}</div><div>${side}</div></div>`;
 const pause='<button type="button" class="dy-button" data-dy-pause aria-pressed="false" hidden>Pause</button>';
@@ -210,7 +210,7 @@ export function mount(root,{del=""}={}){
       if(breath)shown=breath;
       root.querySelectorAll('[data-dy-steps="breath"] li').forEach((item,i)=>item.textContent=BREATH[shown][i]);
       one("[data-dy-breath-text]").textContent=failed
-        ?(design==="down"?"Fri strøm: trykket skyver pluggen opp, og luften strømmer til du gjør noe. Det bruser, men du har fortsatt luft å puste av."
+        ?(design==="down"?"Fri strøm: trykket skyver pluggen opp, og luften strømmer til du gjør noe. Det bruser, men du har fortsatt luft. Pust av strømmen, gi tegn til makkeren og avslutt dykket."
           :"Trykket holder pluggen mot setet, så ventilen stenger. Uten en overtrykksventil ville slangen kunne sprenge. Her åpner overtrykksventilen på slangen.")
         :breath==="in"?"Du suger. Membranen bøyes inn, hevarmen åpner ventilen, og luft strømmer til munnstykket."
         :breath==="out"?"Membranen går tilbake, fjæra stenger ventilen, og utåndingen går ut gjennom flappen nederst.":"Trykk på Pust inn eller Pust ut.";

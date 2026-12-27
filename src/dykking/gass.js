@@ -6,7 +6,7 @@ import {depthSums,fill} from "./gass-model.js";
 import {MOLECULES,TRIANGLE,LADDER,depthY} from "./gass-art.js";
 
 const GASES=[
-  ["o2","Oksygen","O₂","Kroppen bruker den for å lage energi. For lite gir bevisstløshet. For høyt trykk av oksygen kan gi oksygenforgiftning, med kramper som kommer uten sikkert varsel. Vanlige grenser er 1,4 bar under dykket og 1,6 bar i hvile på dekompresjonsstopp. Den får også ting til å brenne mye lettere."],
+  ["o2","Oksygen","O₂","Kroppen bruker den for å lage energi. For lite oksygen kan gi bevisstløshet uten forvarsel. For høyt trykk av oksygen kan gi oksygenforgiftning, med kramper som kommer uten sikkert varsel. Vanlige grenser er 1,4 bar under dykket og 1,6 bar i hvile på dekompresjonsstopp. Den får også ting til å brenne mye lettere."],
   ["n2","Nitrogen","N₂","Kroppen bruker den ikke, men tar den opp under trykk og må kvitte seg med den på vei opp. På dypet virker den bedøvende. Det kalles dybderus. Nitrox har mindre nitrogen enn luft."],
   ["he","Helium","He","En lett gass som er lett å puste og gir svært lite rus. Den brukes til å erstatte noe av nitrogenet i trimix. Den tas opp og skilles ut annerledes, så dykket må planlegges for den."],
   ["co2","Karbondioksid","CO₂","Kroppen lager den selv og puster den ut. Hardt arbeid, tung gass og en tung ventil kan få den til å hope seg opp. Det gir pustebehov og hodepine, og gjør dybderusen verre."],

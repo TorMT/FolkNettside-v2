@@ -14,12 +14,14 @@ const TERMS=[
   ["Bunntid","Tiden fra du forlater overflaten til du begynner på oppstigningen. Slik regnes den i de fleste tabeller, men les forklaringen til din egen."],
   ["Oppstigningsfart","Hvor fort du går opp. Forbundets kurs bruker 9 meter i minuttet. Andre tabeller og computere kan ha en annen grense, og den gjelder da for dem."],
   ["Sikkerhetsstopp","Et stopp grunt som ikke er påkrevd. Det gir kroppen mer tid til å kvitte seg med nitrogen."],
-  ["Dekompresjonsstopp","Et påkrevd stopp. Går du forbi det, øker faren for trykkfallsyke."],
+  ["Dekompresjonsstopp","Et påkrevd stopp. Går du forbi det, øker faren for trykkfallssyke."],
   ["Gjentatt dykk","Et nytt dykk mens du fortsatt har ekstra nitrogen i kroppen fra det forrige. Da blir tiden du kan være nede kortere. Tabellen eller computeren tar hensyn til det."],
-  ["Flyging etter dykk","Lavere trykk i flyet øker faren for trykkfallsyke. Følg egen tabell eller computer. Etter flere dykkedager bør du vente til neste dag før du flyr. Har du hatt trykkfallsyke, gjelder egne regler. Husk også høye fjelloverganger."]
+  ["Flyging etter dykk","Lavere trykk i flyet øker faren for trykkfallssyke. Vent minst 12 timer etter ett dykk uten stopp, minst 18 timer etter flere dykk eller flere dykkedager, og klart lenger etter dykk med dekompresjon. Computeren din kan kreve mer, og da gjelder den. Høye fjelloverganger teller også."]
 ];
 const ALARM=["Hvor er dere, og hvordan finner ambulanse eller båt fram.","Hvem ringer, og har vedkommende telefon med dekning eller VHF.","113 for medisinsk nødhjelp. Kystradioen på VHF kanal 16 når dere er på sjøen.","Hvor oksygenet og førstehjelpsutstyret ligger, og hvem som kan bruke det.","Hvem som er dykkeleder og holder oversikt over hvem som er i vannet."];
 const CHECK=["Krana er åpen, og dere har lest av trykket på begge.","Pust fra begge andretrinn mens du ser på manometeret. Nåla skal stå stille.","Vesten fylles og tømmes, og tørrdraktslangen er koblet til.","Vektene sitter, og makkeren vet hvordan de løsnes.","Stropper, maske, finner, kniv og computer er på plass.","Dere er enige om dybde, tid, snutrykk, minimumstrykk og tegn.","Dere er enige om hva dere gjør hvis dere mister hverandre."];
+
+const READY=["Jeg er frisk, uten forkjølelse, og kan trykkutjevne.","Jeg er uthvilt.","Jeg har ikke drukket alkohol.","Medisiner jeg bruker, er avklart med lege.","Egenerklæringen min er gyldig.","Jeg er trygg på dette dykket."];
 
 const bubbleDiver=`<g class="dy-planlegg-diver" data-diver><g fill="none" stroke-linecap="round" stroke-linejoin="round">
   <path d="M-14 3C-22 4-28 8-35 8L-46 6" stroke="#fff" stroke-width="7"/><path d="M-45 6C-50 3-55 0-59 0C-57 5-56 10-58 15C-53 13-49 10-44 9Z" fill="#fff" stroke="#fff" stroke-width="2"/>
@@ -32,6 +34,10 @@ const list=items=>`<ul class="dy-planlegg-list">${items.map(item=>`<li>${esc(ite
 export function pageHTML(){
   const p=START_PLAN;
   return partHTML({id:"planlegg",title:"Planlegg dykket",lead:"Sett inn flaska, trykket og ditt eget forbruk. Da ser du hvor mye luft som går til turen ut, turen tilbake og oppstigningen.",body:`
+  <section aria-labelledby="dy-planlegg-ready"><h2 id="dy-planlegg-ready">Er du klar?</h2>
+    <p>Gå gjennom punktene før hver dykkedag. Ett nei betyr at du venter, eller spør lege eller dykkeleder.</p>
+    <ul class="dy-planlegg-ready">${READY.map(text=>`<li><label><input type="checkbox"><span>${esc(text)}</span></label></li>`).join("")}</ul>
+  </section>
   <section aria-labelledby="dy-planlegg-air"><h2 id="dy-planlegg-air">Lufta i flaska</h2>
     <p>Tallene du starter med er eksempler. Bytt dem ut med dine egne.</p>
     <div class="dy-planlegg-grid">
