@@ -63,7 +63,8 @@ main.section:focus{outline:none}
 .state{max-width:62ch;padding:22px 0;color:var(--ink-2);font-size:16px;line-height:1.5}
 .state strong{display:block;margin-bottom:4px;font-size:19px;font-weight:600;color:var(--ink)}
 .state p{margin:0}
-.state .btn{margin-top:14px}
+.page-head+.state{padding-top:0}
+.state>.btn{margin-top:14px}
 main.section h1{margin:0 0 12px;font-size:var(--title);font-weight:400;letter-spacing:-.05em;line-height:1.06;overflow-wrap:anywhere;hyphens:auto}
 main.section:is(.projects-page,.profile-page,.cv-page,.settings) h1{font-size:var(--title-top)}
 main.section>p.muted{max-width:62ch;font-size:17px;line-height:1.5;color:var(--ink-2)}
