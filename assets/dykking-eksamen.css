@@ -1,5 +1,5 @@
 /* Practice for the test: the choices on one screen, then one question at a time with the equipment to the right. */
-.dy-page-eksamen .dy-s{grid-template-columns:minmax(0,600px) minmax(0,1fr)}
+.dy-page-eksamen .dy-s{grid-template-columns:minmax(0,600px) minmax(260px,1fr)}
 .dy-page-eksamen .dy-s-head{max-width:560px}
 .dy-page-eksamen .dy-s.is-round .dy-s-lead,.dy-page-eksamen .dy-s.is-result .dy-s-lead{display:none}
 .dy-page-eksamen .dy-s-panel{padding-top:0}.dy-page-eksamen .dy-s:is(.is-round,.is-result) .dy-s-panel{padding-top:16px}

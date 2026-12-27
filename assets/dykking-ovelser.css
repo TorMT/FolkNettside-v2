@@ -92,7 +92,11 @@
 @media(max-width:760px){
   .dy-ov-text,.dy-ov-experience{grid-template-columns:minmax(0,1fr)}
   .dy-ov-top,.dy-ov-rail{padding-left:18px;padding-right:18px}
-  /* Without the large picture each row has a small one. */
+}
+/* A narrow window has no room for the large picture, so each row has a small one. */
+@media(max-width:900px){
+  .dy-page-ovelser .dy-s .dy-s-scene{display:none}
+  .dy-page-ovelser .dy-s-head,.dy-page-ovelser .dy-s-body{grid-column:1/-1;max-width:640px}
   .dy-ov-toggle{grid-template-columns:24px minmax(0,1fr) 88px;min-height:64px}
   .dy-ov-title{grid-column:2;grid-row:1;align-self:end}
   .dy-ov-depth{grid-column:2;grid-row:2;align-self:start;text-align:left}
