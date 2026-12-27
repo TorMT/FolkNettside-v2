@@ -48,7 +48,7 @@ export const KIT=[
 ];
 
 const SAFE={name:"Se at det er trygt",text:"Ingen røyk, flammer eller gnister. Ingen olje, fett eller fet krem på hender, ansikt eller utstyr. Luft godt, også i båt.",look:["Flaske"]};
-const OPEN={name:"Åpne krana sakte",text:"Vri rolig mot klokka, minst en halv omdreining. Les trykket på manometeret. Bruk aldri verktøy, og steng om det lekker.",look:["Kran","Manometer"]};
+const OPEN={name:"Åpne krana sakte",text:"Vri rolig opp, minst en halv omdreining. Les trykket på manometeret. Bruk aldri verktøy, og steng om det lekker.",look:["Kran","Manometer"]};
 export const FLOW_STEPS=[
   {...SAFE,o2:{}},
   {...OPEN,o2:{open:1}},
@@ -93,7 +93,7 @@ export const SIDE_STEPS=[
 ];
 
 export const BASICS=[
-  {id:"kulde",name:"Nedkjøling",call:"Ring 113 for råd.",list:["Få personen i le, og av med vått tøy.","Pakk inn vind- og damptett, også fra bakken. Uten tørt tøy: pakk tett utenpå det våte.","Varme flasker kan brukes, ikke rett mot huden.","Er personen svært kald: håndter skånsomt, helst liggende.","Skjelving som stopper og sløvhet er alvorlig.","Varm, gjerne søt drikke bare til en som er våken."]},
+  {id:"kulde",name:"Nedkjøling",call:"Ring 113 for råd.",list:["Få personen i le, og av med vått tøy.","Pakk inn vind- og damptett, også fra bakken.","Varme flasker kan brukes, ikke rett mot huden.","Er personen svært kald: håndter skånsomt, helst liggende.","Skjelving som stopper og sløvhet er alvorlig.","Varm, gjerne søt drikke bare til en som er våken."]},
   {id:"blod",name:"Blødning",call:"Ring 113 ved stor blødning, eller om den ikke stopper.",list:["Trykk hardt rett på såret med tøy eller hånden.","La personen ligge, og hev den blødende delen om du kan.","Legg en stram bandasje. Blør det gjennom, legg en ny utenpå.","Ikke dra ut noe som sitter fast.","Hold personen varm."]},
   {id:"kutt",name:"Kutt og skrubbsår",list:["Små sår: trykk rent tøy mot i 5–10 minutter.","Skyll skrubbsår med lunkent vann.","Lege hvis kuttet er over 1–2 cm og spriker mer enn 3–4 mm, eller du er i tvil. Legevakt: 116 117."]},
   {id:"manet",name:"Brennmanet og piggstikk",call:"Ring 113 ved pustevansker, bevisstløshet eller sterke smerter som ikke gir seg.",list:["Hold personen i ro.","Skyll med sjøvann, ikke ferskvann.","Fjern tråder med hanske, pinsett eller en skrape.","Stikk av pigg: hold stedet i varmt, ikke skåldende vann (42–45 grader), og kom til lege."]},
