@@ -1,0 +1,46 @@
+<!doctype html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waves and vibrations smoke</title></head>
+<body data-status="running"><pre id="result">running</pre>
+<script type="module">
+const check=(condition,message)=>{if(!condition)throw Error(message)};
+const wait=async(fn,message)=>{for(let i=0;i<250;i++){let result;try{result=fn()}catch{}if(result)return result;await new Promise(done=>setTimeout(done,100))}throw Error(message)};
+try{
+ const frame=document.createElement("iframe");
+ frame.src="../../index.html#/tools/waves?tab=bolger&x=10&d=";
+ frame.style.cssText="width:100%;height:780px;border:0";
+ document.body.append(frame);
+ const doc=()=>frame.contentDocument,win=()=>frame.contentWindow,$=q=>doc()?.querySelector(q);
+ const fits=where=>check(doc().documentElement.scrollWidth<=frame.clientWidth,"Horizontal overflow at "+where);
+ const type=(panel,key,value)=>{const node=$(`[data-panel="${panel}"] [data-key="${key}"]`);node.value=value;node.dispatchEvent(new (win().Event)("input",{bubbles:true}))};
+ const text=panel=>$(`[data-panel="${panel}"] .wv-output`).textContent;
+ await wait(()=>$('[data-panel="wave"] [data-group="main"] strong'),"No results from the address");
+ check(text("wave").includes("156,1"),"Deep water, 10 s, must give 156,1 m");
+ fits("waves");
+ await wait(()=>$("[data-scene]").width>0&&$("[data-caption]").textContent,"Water not drawn");
+ type("wave","x","8,5");
+ await wait(()=>win().location.hash.includes("x=8,5"),"Address does not follow the fields");
+ check($(".waves-page"),"Writing the address must not leave the page");
+ type("wave","H","");
+ check(!$('[data-panel="wave"] .wv-error').hidden&&$('[data-panel="wave"] .wv-result').hidden,"Missing height must be said");
+ type("wave","H","9");
+ check($(".wv-warnings").textContent.includes("brytningsgrensen"),"Too steep wave not warned");
+ $('[data-panel="wave"] [data-formulas] summary').click();
+ await wait(()=>$('[data-panel="wave"] .katex'),"Formulas not rendered");
+ fits("formulas");
+ $("#wv-tab-system").click();
+ check(!$("#wv-panel-system").hidden&&$("#wv-panel-wave").hidden,"Tab does not change");
+ await wait(()=>$("[data-dlf]").width>0&&$("[data-time]").width>0,"Charts not drawn");
+ $('[data-panel="system"] [data-example="1"]').click();
+ check(text("system").includes("DLF10"),"Resonance with ξ = 0,05 must give DLF 10");
+ fits("vibrations");
+ for(const node of doc().querySelectorAll(".waves-page :is(button,input,select,summary)"))
+  if(node.getClientRects().length)check(node.getBoundingClientRect().height>=44,"Small target "+node.outerHTML.slice(0,60));
+ win().location.hash="/tools";
+ await wait(()=>$('.tools-hub a[href="#/tools/waves"]'),"Not on the tools page");
+ document.body.dataset.status="pass";
+ document.getElementById("result").textContent="Waves and vibrations PASS";
+}catch(error){
+ document.body.dataset.status="fail";
+ document.getElementById("result").textContent=String(error?.stack||error);
+}
+</script></body></html>

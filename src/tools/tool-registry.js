@@ -23,6 +23,18 @@ export const TOOL_REGISTRY=[
     keywords:["fluid","properties","density","viscosity","Prandtl","thermal","air","water"]
   },
   {
+    id:"waves",
+    newTool:true,
+    title:"Waves and vibrations",
+    short:"WV",
+    route:"/tools/waves",
+    status:"full",
+    parity:"full",
+    category:"Engineering",
+    summary:"Lineær bølgeteori og svingning med én frihetsgrad.",
+    keywords:["waves","airy","dispersion","vibration","sdof","resonance","damping","DLF"]
+  },
+  {
     id:"periodic",
     title:"Periodic table",
     short:"PT",

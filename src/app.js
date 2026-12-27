@@ -27,7 +27,7 @@ import {mountProjectScene,renderProjectSceneSection} from "./projects/project-sc
 import {bindProjectImageFallback} from "./components/project-image-fallback.js";
 import {buildSearchIndex} from "./search/search-index.js";
 import {createSearchController} from "./components/search-dialog.js";
-import {searchableTools,toolsPageHTML} from "./tools/tools-index.js";
+import {searchableTools,toolsPageHTML,courseToolLinks} from "./tools/tools-index.js";
 import {loadModelDocument} from "./model/load-model.js";
 import {parseModelBuffer} from "./tools/model-inspector-core.js";
 import {prepareGenericHydroImport,withHydroSurfaceSelection,selectedHydroSurfaceIds} from "./model/generic-hydro-import.js";
@@ -89,7 +89,7 @@ import {lazyRouteKeys} from "./shell/lazy-routes.js";
 let kisssoftPageHTML, mountKisssoft, cadToolHTML, mountCADTool, gerberPageHTML, mountGerberPage,
     staticVaultPageHTML, bindStaticVaultPage, renderPythonWorkbench, fluidCalculatorHTML,
     modelInspectorHTML, bindModelInspector, chemEditorHTML, bindChemEditor,
-    coolPropToolHTML, bindCoolPropTool, loadPeriodicFixture, periodicTableHTML,
+    coolPropToolHTML, bindCoolPropTool, wavesToolHTML, mountWaves, loadPeriodicFixture, periodicTableHTML,
     crystalToolHTML, mountCrystalViewer, editFromState, readCrystalEditorState,
     themeStudioHTML, bindThemeStudio, photoFeedPageHTML, mountPhotoFeed,
     diveMapHTML, mountDiveMap, sandalenPageHTML, studyCatalogPageHTML,
@@ -106,6 +106,7 @@ const lazyRouteLoaders={
   "model-inspector":async()=>{({modelInspectorHTML,bindModelInspector}=await import("./tools/model-inspector.js"))},
   "chem":async()=>{({chemEditorHTML,bindChemEditor}=await import("./tools/chem-editor.js"))},
   "coolprop":async()=>{({coolPropToolHTML,bindCoolPropTool}=await import("./tools/coolprop-tool.js"))},
+  "waves":async()=>{({wavesToolHTML,mountWaves}=await import("./tools/waves-tool.js"))},
   "periodic":async()=>{({loadPeriodicFixture,periodicTableHTML}=await import("./tools/periodic-table.js"))},
   "crystal":async()=>{({crystalToolHTML,mountCrystalViewer}=await import("./tools/crystal-viewer.js"))},
   "crystal-editor":async()=>{({editFromState,readCrystalEditorState}=await import("./tools/crystal-editor-panel.js"))},
@@ -446,7 +447,8 @@ function bindBlockedEngineeringWorkspace(documentModel,renderId,mode,capability)
 }
 
 
-const route=()=>location.hash.slice(1)||"/portfolio";
+// A page may keep its state after "?" in the address; that part is not part of the route.
+const route=()=>location.hash.slice(1).split("?")[0]||"/portfolio";
 const go=path=>{location.hash=path};
 let offerFolkGoogle=false;
 const connectionsOpen=()=>/^\/settings(?:\/connections)?$/.test(route())&&settingsSection==="connections";
@@ -767,6 +769,7 @@ function coursePage(semesterId,code,focusSectionIndex=null){
           ${resourceCount>5?`<div class="course-filter"><label for="course-filter">Søk i filene</label>
             <input id="course-filter" type="search" autocomplete="off" placeholder="For eksempel eksamen eller øving 3"></div>`:""}
           ${originalCourseURL?`<a class="btn" href="${escCourse(originalCourseURL)}" target="_blank" rel="noopener noreferrer">Åpne original fagside på NTNU ↗</a>`:""}
+          ${courseToolLinks(course)}
         </div>
         <p class="course-filter-status muted" role="status" aria-live="polite"></p>
       </header>
@@ -907,6 +910,12 @@ async function chemEditorPage(){
   }
 }
 
+function wavesToolPage(){
+  document.documentElement.dataset.lens="study";
+  app.innerHTML=top("tools")+wavesToolHTML();
+  bindNav();
+  mountWaves(app);
+}
 function coolPropToolPage(){
   document.documentElement.dataset.lens="study";
   coolPropCleanup?.();
@@ -2815,7 +2824,7 @@ async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSce
   app.innerHTML=top("engineering")+cadToolHTML();
   bindNav();cadToolCleanup=mountCADTool(app,{open:path.split("/")[3]||""});return;
 }
-if(path==="/engineering/kisssoft"){document.documentElement.dataset.lens="workspace";app.innerHTML=top("engineering")+kisssoftPageHTML();bindNav();kisssoftCleanup=mountKisssoft(app);return;}if(path==="/projects"||path==="/projects/")return projectsPage();if(path==="/tools")return toolsPage();if(path==="/tools/vault")return vaultToolPage();if(path==="/tools/python")return pythonToolPage();if(path==="/tools/fluid")return fluidToolPage();if(path==="/tools/model-inspector")return modelInspectorPage();if(path==="/tools/chemistry-editor")return chemEditorPage();if(path==="/tools/coolprop")return coolPropToolPage();if(path==="/tools/periodic")return periodicToolPage();if(path==="/tools/crystal")return crystalToolPage();if(path==="/mobile-preview")return mobilePreviewPage();if(path==="/settings/theme-studio/manual")return themeStudioPage("manual");if(path==="/settings/theme-studio/image")return themeStudioPage("image");const settingsMatch=path.match(/^\/settings(?:\/(appearance|connections|courses|engineering|privacy|advanced))?$/);if(settingsMatch){settingsSection=settingsMatch[1]||"appearance";return settingsPage();}const engineering=path.match(/^\/engineering(?:\/(model|hydro|structure|resistance|propulsion))?$/i);if(engineering){if(!engineering[1])return engineeringStartPage();const requested=engineering[1];engineeringMode=requested.charAt(0).toUpperCase()+requested.slice(1).toLowerCase();return engineeringPage()}
+if(path==="/engineering/kisssoft"){document.documentElement.dataset.lens="workspace";app.innerHTML=top("engineering")+kisssoftPageHTML();bindNav();kisssoftCleanup=mountKisssoft(app);return;}if(path==="/projects"||path==="/projects/")return projectsPage();if(path==="/tools")return toolsPage();if(path==="/tools/vault")return vaultToolPage();if(path==="/tools/python")return pythonToolPage();if(path==="/tools/fluid")return fluidToolPage();if(path==="/tools/model-inspector")return modelInspectorPage();if(path==="/tools/chemistry-editor")return chemEditorPage();if(path==="/tools/coolprop")return coolPropToolPage();if(path==="/tools/waves")return wavesToolPage();if(path==="/tools/periodic")return periodicToolPage();if(path==="/tools/crystal")return crystalToolPage();if(path==="/mobile-preview")return mobilePreviewPage();if(path==="/settings/theme-studio/manual")return themeStudioPage("manual");if(path==="/settings/theme-studio/image")return themeStudioPage("image");const settingsMatch=path.match(/^\/settings(?:\/(appearance|connections|courses|engineering|privacy|advanced))?$/);if(settingsMatch){settingsSection=settingsMatch[1]||"appearance";return settingsPage();}const engineering=path.match(/^\/engineering(?:\/(model|hydro|structure|resistance|propulsion))?$/i);if(engineering){if(!engineering[1])return engineeringStartPage();const requested=engineering[1];engineeringMode=requested.charAt(0).toUpperCase()+requested.slice(1).toLowerCase();return engineeringPage()}
   // Only the start page falls through to the portfolio. A mistyped or outdated
   // link gets an explicit Not found page instead of silently showing the start page.
   if(isStartRoute(path))return portfolioPage();
