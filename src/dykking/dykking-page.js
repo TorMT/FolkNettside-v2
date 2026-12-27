@@ -2,12 +2,20 @@
 // follows the reader down.
 import {createDiverScene} from "./hub-scene.js";
 import {railHTML} from "./dive-part.js";
-import {progressOf,resume,noteVisit} from "./portal-progress.js";
+import {progressOf,resume,noteVisit,trainingOf} from "./portal-progress.js";
 import {DIVE_SECTIONS,depthAtScroll,waterAt} from "./dykking-sections.js";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const num=(value,digits)=>value.toLocaleString("nb-NO",{minimumFractionDigits:digits,maximumFractionDigits:digits});
 
+
+/** The next session on the reader's level, once they have begun. */
+function onwardHTML(){
+  const {level,next,after,started}=trainingOf();
+  if(!started||(!next&&!after))return "";
+  const to=next?next.id:after.id,text=next?`Neste økt på ${level.name}: ${next.title}`:`Alle øktene på ${level.name} er øvd på. Se ${after.name}`;
+  return `<p class="dy-onward"><a class="dy-link" href="#/dykking/ovelser?del=${esc(to)}">${esc(text)}</a></p>`;
+}
 
 function sectionHTML(item,progress){
   return `<section class="dy-part" id="dy-${esc(item.id)}" data-dy-depth="${item.depth}" aria-labelledby="dy-${esc(item.id)}-title">
@@ -17,6 +25,7 @@ function sectionHTML(item,progress){
       <p>${esc(item.lead)}</p>
       ${item.route?`<button class="dy-open" type="button" data-go="${esc(item.route)}">${esc(item.action||"Åpne")}</button>`:'<p class="dy-soon">Under arbeid</p>'}
       ${progress[item.id]?.text?`<p class="dy-progress">${esc(progress[item.id].text)}</p>`:""}
+      ${item.part==="ovelser"?onwardHTML():""}
     </div>
     <ul>${item.points.map(point=>`<li>${esc(point)}</li>`).join("")}</ul>
   </section>`;
@@ -67,7 +76,7 @@ export function centreRail(root){
 }
 
 /** The piece named in a link, #/dykking/utstyr?del=vest, or "". */
-export const pieceOf=hash=>new URLSearchParams(String(hash).split("?")[1]||"").get("del")?.match(/^[a-z-]+$/)?.[0]||"";
+export const pieceOf=hash=>new URLSearchParams(String(hash).split("?")[1]||"").get("del")?.match(/^[a-z][a-z0-9-]*$/)?.[0]||"";
 
 /** Loads one page under /dykking with its style. */
 export async function loadDivePart(part){
@@ -82,7 +91,7 @@ export async function loadDivePart(part){
     scrollTo(0,0);
     const done=page.mount(root,{del});
     const piece=del?root.querySelector(`#dy-${part}-${del}, #dy-t-${del}`):null;
-    noteVisit(part,del,(piece&&(piece.matches("h2")?piece:piece.querySelector("h2"))?.textContent.trim())||root.querySelector(`[data-ov="${del}"] .dy-ov-title`)?.textContent||root.querySelector(`[data-tab="${del}"]`)?.textContent||{smb:"Bøye og spole",maske:"Tømme masken"}[del]||"");
+    noteVisit(part,del,(piece&&(piece.matches("h2")?piece:piece.querySelector("h2"))?.textContent.trim())||root.querySelector(`[data-ov="${del}"] .dy-ov-title`)?.textContent||root.querySelector(`[data-tab="${del}"]`)?.textContent||{smb:"Bøye og spole",maske:"Tømme masken",p1:"P1 Grunnlag",p2:"P2 30 meter",p3:"P3 Lede dykk"}[del]||"");
     centreRail(root);
     piece?.scrollIntoView({block:"start"});
     return done;
