@@ -506,3 +506,11 @@ All 148 public Python files and notebooks were run in the real viewer (`.github/
 
 - `server/ntnu-v2-api/course-file.php` is written and tested but NOT uploaded. The owner's `Rydd_NTNU.cmd` adds it. After that new public files open without a new allowlist entry.
 - Next: run the workflow again after the upload.
+
+## Useful additions — 2026-12-27
+
+- `#/projects/verksted`: shopping, making and tool lists from `assets/builds/*/build.json`, ticks in the browser (`folk.verksted.v1`).
+- `#/tools/waves`: linear waves and one-degree-of-freedom vibration; formulas and known values in `tests/waves.test.mjs`.
+- `src/shell/page-extras.js`: "Fest", "Fortsett der du slapp", "Videre". Relations are in `src/shell/related.js`: add new tools and projects there.
+- Files under `quiz/<folder>/` are not listed as course files (owner, 2026-12-27); the quiz still loads them.
+- In progress on other branches: offline use, watertight Gunnerus/Munin and sealing of uploads, new 3D animations and page transitions (waiting for the owner's yes).
