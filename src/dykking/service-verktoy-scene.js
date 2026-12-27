@@ -223,10 +223,11 @@ const USE={
     const p=valid(TOOL,FIT.stativ),[[,mesh]]=solids(TOOL,FIT.stativ,.2),m=lying(T);
     e.add(NAME,[{geometry:geometry(T,mesh,m),...PLA}]);
     // Rings and membranes over the pegs, lying flat.
-    const hung=[["O-ring endekappe",0,.012],["O-ring DIN",1,.01],["Membran",2,p.tall/1000+.001],["O-ring bolt",3,.012],["Miljømembran",4,.0275],["O-ring plugger",6,.008]].filter(([name])=>e.has(name));
+    const hung=[["O-ring endekappe",0,.004],["O-ring DIN",1,.016],["Membran",2,p.tall/1000+.001],["O-ring endekappe",3,.004],["Miljømembran",0,p.tall/1000+.001],["O-ring DIN",5,.016]].filter(([name])=>e.has(name));
     const laid=hung.map(([name,peg,up],i)=>{
       const box=e.box(name),centre=box.getCenter(new T.Vector3()),[x,y]=pegAt(p,peg);
-      const turn=new T.Matrix4().makeRotationZ(Math.PI/2).multiply(new T.Matrix4().makeTranslation(-centre.x,-centre.y,-centre.z));
+      // Rings round the x axis are laid down; those round y lie flat already.
+      const size=box.getSize(new T.Vector3()),turn=new T.Matrix4().makeRotationZ(size.x<size.y*.75?Math.PI/2:0).multiply(new T.Matrix4().makeTranslation(-centre.x,-centre.y,-centre.z));
       e.copy(name,`S ${i}`,new T.Matrix4().makeTranslation(MID[0]+x/1000,TOP+.005+up,MID[1]-y/1000).multiply(turn));
       return `S ${i}`;
     });
