@@ -1,5 +1,5 @@
 // All projects, grouped. New projects land in a group from their own data.
-import {renderProjectCard,scrappedReasons} from "../components/project-card.js";
+import {renderProjectCard,scrappedReasons,projectWorkshopRoute} from "../components/project-card.js";
 
 const GROUPS=[
   ["Pågående",project=>project.current===true&&!scrappedReasons(project).length],
@@ -17,5 +17,6 @@ export function groupProjects(projects){
 }
 export function projectsPageHTML(projects){
   return `<main class="section projects-page" id="main" tabindex="-1"><h1>Prosjekter</h1>
+    ${projects.some(projectWorkshopRoute)?'<p class="projects-workshop"><a href="#/projects/verksted">Verksted: handleliste, deler og verktøy</a></p>':""}
     ${groupProjects(projects).map(({name,items})=>`<section aria-label="${name}"><h2>${name}</h2><div class="project-list">${items.map(renderProjectCard).join("")}</div></section>`).join("")}</main>`;
 }

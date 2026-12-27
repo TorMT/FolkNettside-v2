@@ -96,7 +96,7 @@ let kisssoftPageHTML, mountKisssoft, cadToolHTML, mountCADTool, gerberPageHTML, 
     diveMapHTML, mountDiveMap, sandalenPageHTML, studyCatalogPageHTML,
     mountStudyCatalog, matprisPageHTML, mountMatpris, brewingPageHTML,
     mountBrewing, medisinPageHTML, mountMedisin, mountCourseAdmin,
-    dykkingPageHTML, mountDykkingPage, loadDivePart;
+    dykkingPageHTML, mountDykkingPage, loadDivePart, verkstedPageHTML, mountVerksted;
 const lazyRouteLoaders={
   "kisssoft":async()=>{({kisssoftPageHTML,mountKisssoft}=await import("./engineering/kisssoft-tool.js"))},
   "cad":async()=>{({cadToolHTML,mountCADTool}=await import("./engineering/cad-tool.js"))},
@@ -120,6 +120,7 @@ const lazyRouteLoaders={
   "matpris":async()=>{({matprisPageHTML,mountMatpris}=await import("./diverse/matpris-page.js"))},
   "brewing":async()=>{({brewingPageHTML,mountBrewing}=await import("./diverse/brewing-page.js"))},
   "medisin":async()=>{({medisinPageHTML,mountMedisin}=await import("./diverse/medisin-page.js"))},
+  "verksted":async()=>{({verkstedPageHTML,mountVerksted}=await import("./verksted/verksted-page.js"))},
   "course-admin":async()=>{({mountCourseAdmin}=await import("./courses/admin-page.js"))}
 };
 const lazyRouteLoads=new Map();
@@ -453,10 +454,11 @@ const route=()=>location.hash.slice(1).split("?")[0]||"/portfolio";
 const go=path=>{location.hash=path};
 let offerFolkGoogle=false;
 const connectionsOpen=()=>/^\/settings(?:\/connections)?$/.test(route())&&settingsSection==="connections";
+const WORKSHOP_SEARCH={label:"Verksted",text:"Handleliste, deler og verktøy til byggene",keywords:["handleliste innkjøp verktøy 3d-print bygge deler workshop"],route:"/projects/verksted"};
 // «Fest», «Videre» and «Fortsett der du slapp» (src/shell/page-extras.js). /proff gets no school pages.
 const memory=createMemory({semesters:proff?[]:semesters,projects,tools:searchableTools(proff?proffAllows:undefined)});
 mountPageExtras(app,memory,{allows:proff?proffAllows:undefined});
-const globalSearch=createSearchController({memory,index:buildSearchIndex(proff?{projects,tools:searchableTools(proffAllows),pages:searchablePages(PROFF_NAV)}:{pages:searchablePages(),semesters,projects,tools:searchableTools(),diverse:DIVERSE_GROUPS.flatMap(group=>group.items.filter(item=>item.route).map(item=>({...item,category:"Diverse",summary:item.text})))}),onNavigate:go});
+const globalSearch=createSearchController({memory,index:buildSearchIndex(proff?{projects,tools:searchableTools(proffAllows),pages:[...searchablePages(PROFF_NAV),WORKSHOP_SEARCH]}:{pages:[...searchablePages(),WORKSHOP_SEARCH],semesters,projects,tools:searchableTools(),diverse:DIVERSE_GROUPS.flatMap(group=>group.items.filter(item=>item.route).map(item=>({...item,category:"Diverse",summary:item.text})))}),onNavigate:go});
 function parseCourseRoute(path){const m=path.match(/^\/(?:courses|study)\/(\d+)\/([^/]+)(?:\/section\/(\d+))?$/i);return m?{semester:Number(m[1]),code:decodeURIComponent(m[2]),sectionIndex:m[3]===undefined?null:Number(m[3])}:null}
 function parseViewerRoute(path){const m=path.match(/^\/viewer\/(\d+)\/([^/]+)\/(\d+)$/i);return m?{semester:Number(m[1]),code:decodeURIComponent(m[2]),resourceIndex:Number(m[3])}:null}
 function getSemester(id){return semesters.find(s=>Number(s.id)===Number(id))}
@@ -507,6 +509,7 @@ function projectsPage(){
 }
 
 function projectPage(slug){
+  if(slug==="verksted"){document.documentElement.dataset.lens="portfolio";app.innerHTML=top("projects")+verkstedPageHTML();bindNav();mountVerksted(app,{projects,from:route().split("/")[3]||""});return;}
   const project=findProject(projects,slug);
   if(!project)return notFoundPage("Project was not found.");
   if(project.slug!==slug)history.replaceState(null,"","#/projects/"+encodeURIComponent(project.slug));

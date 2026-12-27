@@ -128,3 +128,9 @@ main[data-extras]:has(+ .next-pages){padding-bottom:28px;min-height:0}
 .search-forget:hover{color:var(--ink);background:var(--surface-sunk)}
 .search-clear{min-height:44px;margin:4px 11px 0;padding:0;border:0;background:none;color:var(--ink-3);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .search-result>span:first-child{min-width:0}
+
+/* Ways into the workshop page from the projects. */
+.projects-workshop{margin:-4px 0 8px}
+.projects-workshop a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-2);text-decoration:underline;text-underline-offset:4px}
+.project-workshop{margin:20px 0 0}
+.project-workshop .btn{display:inline-flex;align-items:center}
