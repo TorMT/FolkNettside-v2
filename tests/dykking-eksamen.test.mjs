@@ -6,7 +6,7 @@ import {recordQuizChoice} from "../src/viewers/quiz-mistake-bank.js";
 import {pressureAt,maxDepth,oxygenPressure,blend,turnPressure} from "../src/dykking/dive-physics.js";
 import {makeTask,makeTasks,TASK_TYPES} from "../src/dykking/eksamen-oppgaver.js";
 import {examRound,practiceRound,mistakeRound,resourceFor,readProgress,noteAnswer} from "../src/dykking/eksamen-runde.js";
-import {pageHTML} from "../src/dykking/eksamen.js";
+import {pageHTML,STUDY} from "../src/dykking/eksamen.js";
 
 const load=set=>JSON.parse(readFileSync(new URL(`../data/dykking/eksamen-${set}.json`,import.meta.url)));
 const P2=load("p2"),P3=load("p3"),GAS=load("gass");
@@ -114,4 +114,9 @@ test("every 3D figure belongs to a question and shows a part that is in the mode
     const names=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)).toString()).nodes.map(node=>node.extras?.body||node.name);
     assert.ok(!part||names.some(name=>name.startsWith(part)),`${id}: ${sceneId} ${part}`);
   }
+});
+
+test("every theme of a result has somewhere to go and read",()=>{
+  for(const [set,data] of [["p2",P2],["p3",P3],["gass",GAS]])
+    for(const theme of [...data.chapters.map(c=>c.id),"regning"])assert.ok(STUDY[set][theme]?.length,`${set} ${theme}`);
 });

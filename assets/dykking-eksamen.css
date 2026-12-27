@@ -1,53 +1,61 @@
-/* Practice for the test: one question at a time, large answers. */
-.dy-eksamen-app{min-height:100vh;align-content:start;display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);column-gap:40px;align-items:start}
-.dy-eksamen-app>*{grid-column:1}
-/* The model: beside the question on a wide screen, a low strip above it on a phone. */
-.dy-eksamen-figur{grid-column:2;grid-row:1/span 3;position:sticky;top:64px;margin:30px 0 0}
-.dy-eksamen-figur>div{position:relative;height:min(52vh,440px);cursor:grab;touch-action:pan-y}
-.dy-eksamen-figur img,.dy-eksamen-figur canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.dy-eksamen-figur canvas{opacity:0;transition:opacity .4s;touch-action:pan-y}
-.dy-eksamen-figur img{transition:opacity .4s}
+/* Practice for the test: the choices on one screen, then one question at a time with the equipment to the right. */
+.dy-page-eksamen .dy-s{grid-template-columns:minmax(0,600px) minmax(0,1fr)}
+.dy-page-eksamen .dy-s-head{max-width:560px}
+.dy-page-eksamen .dy-s.is-round .dy-s-lead,.dy-page-eksamen .dy-s.is-result .dy-s-lead{display:none}
+.dy-page-eksamen .dy-s-panel{padding-top:0}.dy-page-eksamen .dy-s:is(.is-round,.is-result) .dy-s-panel{padding-top:16px}
+.dy-eksamen-figur{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;margin:0;padding:30px 30px 40px}
+.dy-eksamen-figur>div{position:relative;overflow:hidden;cursor:grab;touch-action:pan-y}
+.dy-eksamen-figur img,.dy-eksamen-figur canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .4s}
+.dy-eksamen-figur canvas{opacity:0;touch-action:pan-y}
 .dy-eksamen-figur.is-live canvas{opacity:1}.dy-eksamen-figur.is-live img{opacity:0}
-.dy-eksamen-figur figcaption{text-align:center;color:#d5e8f0;font-size:15px}
+.dy-eksamen-figur figcaption{position:relative;z-index:5;text-align:center;color:#aeb9c1;font-size:14px}
 .dy-eksamen-figur[data-lit] figcaption{color:#ffb35c;font-weight:700}
-@media(max-width:900px){
-  .dy-eksamen-app{grid-template-columns:minmax(0,1fr)}
-  .dy-eksamen-figur{grid-column:1;grid-row:auto;position:static;margin:8px 0 0;scroll-margin-top:60px}
-  .dy-eksamen-figur>div{height:160px}
-  .dy-eksamen-figur.is-start{display:none}
-  .dy-eksamen-figur+.dy-eksamen-card{padding-top:8px}
+.dy-eksamen-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dy-eksamen-app h2:focus{outline:none}
+.dy-eksamen-app .dy-tabs button[aria-pressed=true]{border-color:var(--accent);color:#fff}
+.dy-eksamen-app .dy-tabs{margin-top:4px}
+.dy-eksamen-app fieldset{min-width:0;margin:14px 0;padding:0;border:0}.dy-eksamen-app legend{margin-bottom:6px;padding:0;color:var(--ink-3);font-size:14px}
+.dy-eksamen-row{display:flex;flex-wrap:wrap;gap:8px}.dy-page .dy-eksamen-app fieldset p{margin:6px 0 0;color:var(--ink-3);font-size:14px}
+.dy-eksamen-go{min-height:52px;padding:10px 30px}
+.dy-eksamen-app ul,.dy-eksamen-under ul,.dy-eksamen-choices{margin:0;padding:0;list-style:none}
+.dy-eksamen-bar{display:block;grid-column:1/-1;height:4px;overflow:hidden;border-radius:2px;background:var(--line)}
+.dy-eksamen-bar i{display:block;height:100%;border-radius:2px;background:var(--accent)}
+.dy-eksamen-count{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;color:var(--ink-3);font-size:14px;font-variant-numeric:tabular-nums}
+.dy-page .dy-eksamen-count{margin-bottom:6px}
+.dy-page .dy-eksamen-card h2{margin:24px 0 22px;line-height:1.3;overflow-wrap:break-word}
+.dy-eksamen-choices{display:grid;gap:8px}
+.dy-eksamen-choices button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 12px;align-items:center;width:100%;min-height:58px;padding:10px 16px;border:1px solid var(--line-strong);border-radius:14px;background:rgb(7 9 12/.6);color:#fff;font:inherit;text-align:left;cursor:pointer;overflow-wrap:break-word}
+.dy-eksamen-choices button:hover{border-color:#fff}
+.dy-eksamen-choices b{display:grid;place-items:center;width:28px;height:28px;border:1px solid currentColor;border-radius:50%;font-size:14px}
+.dy-eksamen-choices em{grid-column:2;font-size:14px;font-style:normal;font-weight:700}.dy-eksamen-choices em:empty{display:none}
+.dy-eksamen-choices button[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.dy-eksamen-choices button[aria-disabled=true]{cursor:default}
+.dy-eksamen-choices button.is-right{border-color:#fff;background:#fff;color:#07090c}
+.dy-eksamen-choices button.is-wrong{border-style:dashed;border-color:#ffb35c;background:none;color:#ffd7a6}
+.dy-eksamen-feedback:not(:empty){margin:22px 0}
+.dy-eksamen-feedback summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:600}
+.dy-eksamen-feedback li{margin:0 0 10px;color:var(--ink-2)}.dy-eksamen-feedback li strong{display:block;color:var(--ink)}
+.dy-eksamen-card .dy-eksamen-row{margin-top:20px}
+.dy-eksamen-card [data-act=next]{scroll-margin-bottom:24px}
+.dy-eksamen-card [data-act=next]:disabled{opacity:.45;cursor:default}
+.dy-page .dy-eksamen-keys{margin:14px 0 0;color:var(--ink-3);font-size:14px}
+@media(hover:none){.dy-page .dy-eksamen-keys{display:none}}
+.dy-eksamen-result h3{margin:18px 0 0}
+.dy-eksamen-weak{margin-bottom:18px!important}
+.dy-eksamen-weak li{padding:10px 0;border-bottom:1px solid var(--line)}
+.dy-eksamen-weak p{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:0}
+.dy-eksamen-weak p:first-child{justify-content:space-between;margin-bottom:4px}.dy-eksamen-weak span{color:var(--ink-3);font-variant-numeric:tabular-nums}
+/* Under the first screen. */
+.dy-eksamen-under ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:0 48px;margin:14px 0 22px}
+.dy-eksamen-under li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-content:start;padding:10px 0;font-variant-numeric:tabular-nums}
+.dy-eksamen-missed{margin-top:36px}
+.dy-eksamen-missed article{padding:18px 0;border-top:1px solid var(--line)}.dy-eksamen-missed h3{font-size:18px}.dy-eksamen-missed p{margin:0 0 6px}
+@media(max-width:760px){
+  .dy-page-eksamen .dy-s .dy-s-scene{height:170px;min-height:0;scroll-margin-top:60px}
+  /* The choices and the result need the room; the model stands with the questions. */
+  .dy-page-eksamen .dy-s:is(.is-start,.is-result) .dy-s-scene{display:none}
+  .dy-eksamen-figur{padding:4px 18px 8px}
 }
 /* Drawn at twice the size on phones, so a small model stays sharp. */
-@media(max-width:560px){.dy-eksamen-figur canvas{width:200%;height:200%;transform:scale(.5);transform-origin:0 0}.dy-eksamen-figur>div{overflow:hidden}}
+@media(max-width:560px){.dy-eksamen-figur canvas{width:200%;height:200%;transform:scale(.5);transform-origin:0 0}}
 @media(prefers-reduced-motion:reduce){.dy-eksamen-figur canvas,.dy-eksamen-figur img{transition:none}}
-.dy-eksamen-app>section{scroll-margin-top:64px;padding:40px 0;border-bottom:1px solid rgb(255 255 255/.22)}
-.dy-eksamen-app>section:first-of-type{padding-top:30px}
-.dy-eksamen-app fieldset{min-width:0;margin:22px 0;padding:0;border:0}.dy-eksamen-app legend{margin-bottom:8px;padding:0;font-weight:650}
-.dy-eksamen-row{display:flex;flex-wrap:wrap;gap:10px}.dy-eksamen-row+p,.dy-eksamen-app fieldset p{margin:10px 0 0;color:#d5e8f0;font-size:15px}
-.dy-eksamen-go{min-height:52px;padding:10px 30px}
-.dy-eksamen-app ul,.dy-eksamen-choices{margin:0;padding:0;list-style:none}
-.dy-eksamen-progress ul,.dy-eksamen-result ul{margin:18px 0 24px}
-.dy-eksamen-progress li,.dy-eksamen-result li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:10px 0;font-variant-numeric:tabular-nums}
-.dy-eksamen-bar{display:block;grid-column:1/-1;height:6px;overflow:hidden;border-radius:3px;background:rgb(255 255 255/.18)}
-.dy-eksamen-bar i{display:block;height:100%;border-radius:3px;background:#ffb35c}
-.dy-eksamen-count{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;color:#d5e8f0;font-size:15px;font-variant-numeric:tabular-nums}
-.dy-page .dy-eksamen-card h2{margin:26px 0 20px;font-size:clamp(21px,3vw,28px);line-height:1.3;letter-spacing:-.01em;overflow-wrap:break-word}
-.dy-eksamen-app h2:focus{outline:none}
-.dy-eksamen-choices{display:grid;gap:10px}
-.dy-eksamen-choices button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 12px;align-items:center;width:100%;min-height:62px;padding:12px 18px;border:2px solid rgb(255 255 255/.4);border-radius:18px;background:rgb(255 255 255/.07);color:#fff;font:inherit;text-align:left;cursor:pointer;overflow-wrap:break-word}
-.dy-eksamen-choices button:hover{background:rgb(255 255 255/.15)}
-.dy-eksamen-choices b{display:grid;place-items:center;width:30px;height:30px;border:2px solid currentColor;border-radius:50%;font-size:15px}
-.dy-eksamen-choices em{grid-column:2;font-size:14px;font-style:normal;font-weight:700}.dy-eksamen-choices em:empty{display:none}
-.dy-eksamen-choices button[aria-pressed=true]{border-color:#ffb35c;background:#ffb35c;color:#23150a}
-.dy-eksamen-choices button[aria-disabled=true]{cursor:default}
-.dy-eksamen-choices button.is-right{border-color:#fff;background:#fff;color:#062230}
-.dy-eksamen-choices button.is-wrong{border-style:dashed;border-color:#ffb35c;background:none;color:#ffd7a6}
-.dy-eksamen-feedback:not(:empty){margin:24px 0}
-.dy-eksamen-feedback summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:600}
-.dy-eksamen-feedback li{margin:0 0 10px;color:#d5e8f0}.dy-eksamen-feedback li strong{display:block;color:#fff}
-.dy-eksamen-card .dy-eksamen-row{margin-top:22px}
-.dy-eksamen-card [data-act=next]:disabled{opacity:.45;cursor:default}
-.dy-page .dy-eksamen-keys{margin:14px 0 0;color:#d5e8f0;font-size:14px}
-@media(hover:none){.dy-page .dy-eksamen-keys{display:none}}
-.dy-eksamen-missed article{padding:18px 0;border-top:1px solid rgb(255 255 255/.22)}.dy-eksamen-missed h3{font-size:18px}.dy-eksamen-missed p{margin:0 0 6px}
-.dy-eksamen-card [data-act=next]{scroll-margin-bottom:24px}
