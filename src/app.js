@@ -1,4 +1,5 @@
 import {plainError} from "./platform/plain-error.js";
+import {pageHead,crumbHTML,stateMessage} from "./shell/page-parts.js";
 import {initSettings,getSettings,setSetting} from "./settings.js";
 import {clearLocalStudyProgress,settingsPageHTML} from "./settings/settings-page.js";
 import {createStudyProgressBackup,importStudyProgressBackup} from "./settings/study-progress-backup.js";
@@ -564,7 +565,7 @@ function projectsPage(){
 function projectPage(slug){
   if(slug==="verksted"){document.documentElement.dataset.lens="portfolio";app.innerHTML=top("projects")+verkstedPageHTML();bindNav();mountVerksted(app,{projects,from:route().split("/")[3]||""});return;}
   const project=findProject(projects,slug);
-  if(!project)return notFoundPage("Project was not found.");
+  if(!project)return notFoundPage("Fant ikke prosjektet.",{route:"/projects",label:"Prosjekter"});
   if(project.slug!==slug)history.replaceState(null,"","#/projects/"+encodeURIComponent(project.slug));
   document.documentElement.dataset.lens="portfolio";
   app.innerHTML=top("projects")+renderProjectDetail(project,{scene:renderProjectSceneSection(project,{projects})});
@@ -598,7 +599,7 @@ async function divePartPage(path){
   dykkingCleanup?.();dykkingCleanup=null;
   const page=await loadDivePart(path.split("/")[2]).catch(()=>null);
   if(route()!==path)return;
-  if(!page)return notFoundPage("Denne delen er ikke klar ennå.",{route:"/dykking",label:"Til Dykking"});
+  if(!page)return notFoundPage("Denne delen er ikke klar ennå.",{route:"/dykking",label:"Dykking"});
   app.innerHTML=top("dykking")+page.pageHTML();
   bindNav();
   dykkingCleanup=page.mount(app);
@@ -721,7 +722,7 @@ function coursesPage(requestedSemester){
           '<li><a class="courses-name-editor" href="#/admin/courses" title="Logg inn som administrator for å endre visningsnavn">Rediger fag og filer</a></li>':""}</ul>`}).replace("<main ","<div ").replace(' id="main" tabindex="-1"',"").replace("</main>","</div>")}
 
     <div class="semester-navigation">
-      <div class="semester-tabs" aria-label="Semestre">${semesterTabs}</div>
+      <div class="semester-tabs tabs" aria-label="Semestre">${semesterTabs}</div>
     </div>
 
     <section class="study-main courses-main">
@@ -740,6 +741,7 @@ function coursesPage(requestedSemester){
 
   bindNav();
   mountKokFinder(app,{semesters});
+  app.querySelector("[data-catalog-retry]")?.addEventListener("click",()=>location.reload());
   app.querySelector("#course-updates-ack")?.addEventListener("click",()=>{
     courseNotices.acknowledge();
     coursesPage(semester.id);
@@ -784,7 +786,7 @@ function bindCourseFileFilter(root){
 }
 function courseAdminPage(){
   document.documentElement.dataset.lens="study";
-  app.innerHTML=top("courses")+'<main class="section course-admin-page" id="main" tabindex="-1"><p class="crumbs"><a href="#/courses">Studier</a></p><h1>Rediger fag og filer</h1><p class="muted">Endre navnene og beskrivelsene som vises her på nettsiden.</p><div id="course-admin-host"></div></main>';
+  app.innerHTML=top("courses")+'<main class="section course-admin-page" id="main" tabindex="-1">'+pageHead({crumb:{route:"/courses",label:"Studier"},title:"Rediger fag og filer",lead:"Endre navnene og beskrivelsene som vises her på nettsiden."})+'<div id="course-admin-host"></div></main>';
   bindNav();
   void mountCourseAdmin(app.querySelector("#course-admin-host"),{semesters});
 }
@@ -822,7 +824,7 @@ function coursePage(semesterId,code,focusSectionIndex=null){
     </aside>
     <section class="content">
       <header class="course-header" id="course-overview">
-        <nav class="crumbs" aria-label="Brødsmulesti"><a href="#/courses/${Number(semesterId)}">${escCourse(getSemester(semesterId).label)}</a></nav>
+        ${crumbHTML({route:"/courses/"+Number(semesterId),label:getSemester(semesterId).label})}
         <h1>${escCourse(course.title)}</h1>
         <p class="course-header-meta">${!realCourseCode(course.code)?"":`<span class="course-code">${escCourse(course.code)}</span> · `}${resourceCount} fil${resourceCount===1?"":"er"}${description?` · ${escCourse(description)}`:""}</p>
         <div class="course-tools">
@@ -833,9 +835,8 @@ function coursePage(semesterId,code,focusSectionIndex=null){
         </div>
         <p class="course-filter-status muted" role="status" aria-live="polite"></p>
       </header>
-      ${resourceCount===0?`<section class="course-empty-resources"><h2>Ingen offentlige filer registrert</h2>
-          <p>Faget finnes i NTNUs kursoversikt, men har foreløpig ingen indekserte filer her.
-          ${originalCourseURL?"Originalfagsiden kan fortsatt ha innhold.":""}</p></section>`:""}
+      ${resourceCount===0?`<section class="course-empty-resources">${stateMessage({title:"Ingen offentlige filer registrert",
+          text:"Faget finnes i NTNUs kursoversikt, men har foreløpig ingen indekserte filer her."+(originalCourseURL?" Originalfagsiden kan fortsatt ha innhold.":"")})}</section>`:""}
       ${newResourcesHTML}
       ${sections.map(section=>`<section class="resource-section" id="course-section-${section.index}" data-course-section="section-${section.index}">
         <div class="resource-section-head"><h2>${escCourse(readableSection(section.label))}</h2>${section.originalLabel!==section.label?`<small class="muted">NTNU: ${escCourse(section.originalLabel)}</small>`:""}<span>${section.items.length} fil${section.items.length===1?"":"er"}</span></div>
@@ -1228,7 +1229,12 @@ function settingsPage(){
   app.innerHTML=top("")+settingsPageHTML({settings,section:settingsSection,stats,account:getGoogleSessionSnapshot(),folkAccount:getFolkAccountSnapshot()});
   bindNav();
   const offlinePanel=app.querySelector("[data-offline-panel]");
-  if(offlinePanel)import("./settings/offline-panel.js").then(module=>module.mountOfflinePanel(offlinePanel)).catch(()=>{offlinePanel.textContent="Fikk ikke lastet denne delen. Sjekk nettet og prøv igjen."});
+  if(offlinePanel)import("./settings/offline-panel.js").then(module=>module.mountOfflinePanel(offlinePanel)).catch(()=>{
+    offlinePanel.innerHTML=stateMessage({kind:"error",text:"Fikk ikke lastet denne delen. Sjekk nettet og prøv igjen.",action:{label:"Prøv igjen",attributes:"data-offline-retry"}});
+    offlinePanel.querySelector("[data-offline-retry]").addEventListener("click",()=>location.reload());
+  });
+  // On phones the tabs scroll sideways: keep the chosen one in sight.
+  app.querySelector(".settings-side .active")?.scrollIntoView?.({behavior:"instant",block:"nearest",inline:"nearest"});
 
   app.querySelectorAll("[data-settings-section]").forEach(button=>button.addEventListener("click",()=>{
     settingsSection=button.dataset.settingsSection||"appearance";
@@ -2974,7 +2980,7 @@ ${model.vessel?`<p class="muted hydro-note">${model.vessel.hull.note}</p>`:""}
     if(gzCurve.length)downloadTextFile(gzCurveCSV(gzCurve),"gz-curve.csv");
   });
 }
-function notFoundPage(message,back={route:"/courses",label:"Til Studier"}){app.innerHTML=top("")+'<main class="section not-found" id="main" tabindex="-1"><div class="course-header" data-not-found><h1>Fant ikke siden</h1><p>'+escCourse(message)+'</p><button class="btn primary" data-go="'+escCourse(back.route)+'">'+escCourse(back.label)+'</button></div></main>';bindNav()}
+function notFoundPage(message,back={route:"/courses",label:"Studier"}){app.innerHTML=top("")+'<main class="section not-found" id="main" tabindex="-1"><div class="course-header" data-not-found>'+pageHead({crumb:back,title:"Fant ikke siden",lead:message})+'</div></main>';bindNav()}
 function disposeActiveViewer(){
   const holder=app.__viewerHolder;
   if(!holder)return;
@@ -2988,6 +2994,27 @@ function disposeActiveViewer(){
   cleanup?.();
 }
 async function viewerPage(info){const course=getCourse(info.semester,info.code),resource=course?.resources[info.resourceIndex];if(!course||!resource)return notFoundPage("Fant ikke filen. Den kan være flyttet eller fjernet.");app.innerHTML=top("courses");bindNav();const holder=document.createElement("div");app.append(holder);app.__viewerHolder=holder;await mountViewer(holder,{...resource,courseFiles:course.resources.map(item=>item.url).filter(Boolean),semester:info.semester,courseCode:course.code,courseTitle:course.title,sectionIndex:course.sections.indexOf(resource.section),fileNavigation:courseViewerNeighbors({...course,semester:info.semester},info.resourceIndex)},()=>go(courseRoute(info.semester,course.code)))}
+
+/** Om meg, CV and Kontakt. The heading is there while the CV file is fetched, and when it fails. */
+function profilePage(path){
+  document.documentElement.dataset.lens="portfolio";
+  const page=path.slice(1);
+  const shell=state=>{
+    app.innerHTML=top(page)+`<main class="section ${page==="cv"?"cv-page":"profile-page"}" id="main" tabindex="-1">${pageHead({title:page==="contact"?"Kontakt":"Tor Markus Tønnessen"})}${state}</main>`;
+    bindNav();
+  };
+  shell(stateMessage({kind:"loading",text:"Laster …"}));
+  loadCV().then(cv=>{
+    if(route()!==path)return;
+    app.innerHTML=top(page)+portfolioInfoPageHTML(page,proff?proffCV(cv):cv);
+    bindNav();
+    app.querySelector("[data-cv-print]")?.addEventListener("click",()=>window.print());
+  }).catch(error=>{
+    if(route()!==path)return;
+    shell(stateMessage({kind:"error",title:"Kunne ikke vise siden",text:plainError(error),action:{label:"Prøv igjen",attributes:"data-profile-retry"}}));
+    app.querySelector("[data-profile-retry]")?.addEventListener("click",()=>profilePage(path));
+  });
+}
 
 let renderedHash="";
 // Matpris keeps its search words in the address. They must not follow to other pages.
@@ -3013,7 +3040,7 @@ async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSce
     try{await loadLazyRouteModules(path)}
     catch(error){
       if(route()!==path)return;
-      app.innerHTML=top("")+'<main class="section not-found" id="main" tabindex="-1"><div class="course-header" data-lazy-route-error><h1>Kunne ikke laste siden</h1><p>En del av nettsiden ble ikke lastet ned. Sjekk nettforbindelsen og prøv igjen.</p><button class="btn primary" id="lazy-route-retry">Prøv igjen</button></div></main>';
+      app.innerHTML=top("")+'<main class="section not-found" id="main" tabindex="-1"><div class="course-header" data-lazy-route-error>'+pageHead({title:"Kunne ikke laste siden"})+stateMessage({kind:"error",text:"En del av nettsiden ble ikke lastet ned. Sjekk nettforbindelsen og prøv igjen.",action:{label:"Prøv igjen",attributes:'id="lazy-route-retry"'}})+'</div></main>';
       bindNav();
       // A module that failed to download stays failed in this document's module map,
       // so trying again needs a fresh page load.
@@ -3022,7 +3049,8 @@ async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSce
     }
     if(route()!==path)return;
   }
-  if(["/about","/cv","/contact"].includes(path)){document.documentElement.dataset.lens="portfolio";const page=path.slice(1);app.innerHTML=top(page)+'<main class="section"><p>Laster …</p></main>';bindNav();loadCV().then(cv=>{if(route()!==path)return;app.innerHTML=top(page)+portfolioInfoPageHTML(page,proff?proffCV(cv):cv);bindNav();app.querySelector("[data-cv-print]")?.addEventListener("click",()=>window.print());}).catch(error=>{if(route()!==path)return;app.innerHTML=top(page)+`<main class="section"><h1>Kunne ikke vise siden</h1><p>Prøv å laste siden på nytt. ${plainError(error).replace(/[&<>"]/g,"")}</p></main>`;bindNav();});return;}if(path.startsWith("/projects/"))return projectPage(decodeURIComponent(path.split("/")[2]||""));if(viewer)return viewerPage(viewer);const course=parseCourseRoute(path);if(course)return coursePage(course.semester,course.code,course.sectionIndex);const sem=path.match(/^\/(?:courses|study)\/(\d+)$/i);if(sem)return coursesPage(Number(sem[1]));if(path==="/admin/courses")return courseAdminPage();if(path==="/courses"||path==="/study")return coursesPage();if(path==="/spill")return gamesPage();if(path==="/dykking")return dykkingPage();if(path==="/dykking/utstyr"||path==="/dykking/oppsett"||path==="/dykking/vedlikehold"||path==="/dykking/teknikk"||path==="/dykking/ovelser"||path==="/dykking/planlegg"||path==="/dykking/eksamen"||path==="/dykking/forstehjelp"||path==="/dykking/rebreather"||path==="/dykking/gass")return divePartPage(path);if(path==="/diverse")return diversePage();if(path==="/diverse/bilder")return photoFeedPage();if(path==="/diverse/diving"||path==="/diverse/dive-map")return diveMapPage();if(path==="/diverse/sandalen")return sandalenPage();if(path==="/diverse/matpris")return matprisPage();if(path==="/diverse/brewing")return brewingPage();if(path==="/diverse/medisin")return medisinPage();if(path==="/diverse/laos")return studyCatalogPage("laos");if(path==="/diverse/andrekok")return studyCatalogPage("kok");if(path==="/engineering/gerber"||path==="/engineering/gerber/dykkecomputer"){
+  if(["/about","/cv","/contact"].includes(path))return profilePage(path);
+  if(path.startsWith("/projects/"))return projectPage(decodeURIComponent(path.split("/")[2]||""));if(viewer)return viewerPage(viewer);const course=parseCourseRoute(path);if(course)return coursePage(course.semester,course.code,course.sectionIndex);const sem=path.match(/^\/(?:courses|study)\/(\d+)$/i);if(sem)return coursesPage(Number(sem[1]));if(path==="/admin/courses")return courseAdminPage();if(path==="/courses"||path==="/study")return coursesPage();if(path==="/spill")return gamesPage();if(path==="/dykking")return dykkingPage();if(path==="/dykking/utstyr"||path==="/dykking/oppsett"||path==="/dykking/vedlikehold"||path==="/dykking/teknikk"||path==="/dykking/ovelser"||path==="/dykking/planlegg"||path==="/dykking/eksamen"||path==="/dykking/forstehjelp"||path==="/dykking/rebreather"||path==="/dykking/gass")return divePartPage(path);if(path==="/diverse")return diversePage();if(path==="/diverse/bilder")return photoFeedPage();if(path==="/diverse/diving"||path==="/diverse/dive-map")return diveMapPage();if(path==="/diverse/sandalen")return sandalenPage();if(path==="/diverse/matpris")return matprisPage();if(path==="/diverse/brewing")return brewingPage();if(path==="/diverse/medisin")return medisinPage();if(path==="/diverse/laos")return studyCatalogPage("laos");if(path==="/diverse/andrekok")return studyCatalogPage("kok");if(path==="/engineering/gerber"||path==="/engineering/gerber/dykkecomputer"){
   document.documentElement.dataset.lens="workspace";
   gerberCleanup?.();
   app.innerHTML=top("engineering")+gerberPageHTML();
@@ -3036,7 +3064,7 @@ if(path==="/engineering/kisssoft"){document.documentElement.dataset.lens="worksp
   // Only the start page falls through to the portfolio. A mistyped or outdated
   // link gets an explicit Not found page instead of silently showing the start page.
   if(isStartRoute(path))return portfolioPage();
-  return notFoundPage("Det finnes ingen side på "+path.slice(0,120)+".",{route:"/portfolio",label:"Til forsiden"})}
+  return notFoundPage("Det finnes ingen side på "+path.slice(0,120)+".",{route:"/portfolio",label:"Forsiden"})}
 window.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();globalSearch.open()}});// Downloads first, so that the page is changed in one step and the movement never waits for the network.
 function preparePage(path){
   const jobs=[];
@@ -3044,7 +3072,8 @@ function preparePage(path){
     const part=path.match(/^\/dykking\/([a-z]+)$/)?.[1];
     jobs.push(loadLazyRouteModules(path).then(()=>part&&loadDivePart(part)));
   }
-  if(["/about","/cv","/contact"].includes(path))jobs.push(loadCV());
+  // On the first load nothing is shown yet: then the heading is drawn at once, and the CV file follows.
+  if(["/about","/cv","/contact"].includes(path)&&app.childElementCount)jobs.push(loadCV());
   return jobs.length?Promise.all(jobs):null;
 }
 const changePage=createPageChanger({route,render,prepare:preparePage});

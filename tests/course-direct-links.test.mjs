@@ -14,7 +14,7 @@ test("real migrated course cards have stable navigable V2 course routes",()=>{
  assert.match(source,/href="#\$\{courseRoute\(semester\.id,course\.code\)\}"/);
  assert.match(source,/if\(course\)return coursePage\(course\.semester,course\.code,course\.sectionIndex\)/);
  assert.match(source,/Åpne original fagside på NTNU/);
- assert.match(source,/href="#\/courses\/\$\{Number\(semesterId\)\}"/);
+ assert.match(source,/crumbHTML\(\{route:"\/courses\/"\+Number\(semesterId\)/);
  assert.match(source,/Ingen offentlige filer registrert/);
 });
 
