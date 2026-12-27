@@ -94,9 +94,10 @@ test("P3 has 60 questions in the same shape, sorted into its themes",()=>{
     assert.match(q.id,new RegExp(`^p3-${q.chapter}-\\d{2}$`));
     assert.equal(Object.keys(q).join(),"id,chapter,prompt,choices,answer,explanation,optionExplanations");
   }
-  // A right answer that is always the longest would be guessed.
+  // A right answer that stands out by its form would be guessed: no full stops, and seldom the longest.
+  for(const q of P3.questions)assert.ok(q.choices.every(c=>!c.trim().endsWith(".")),q.id);
   const longest=P3.questions.filter(q=>q.choices[q.answer].length===Math.max(...q.choices.map(c=>c.length))).length;
-  assert.ok(longest<=P3.questions.length*0.4,String(longest));
+  assert.ok(longest<=P3.questions.length*0.27,String(longest));
 });
 
 test("the page says the questions are for practice",()=>{
