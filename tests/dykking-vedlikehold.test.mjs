@@ -37,3 +37,22 @@ test("steps and boxes have their own names, and the text is whole",()=>{
     assert.equal(new Set(boxes).size,boxes.length,guide.id);
   }
 });
+
+test("every part of the two stages has a text and sits in its model, and the kit parts are replaced",async()=>{
+  const {STAGES,CATEGORIES,WARNING}=await import("../src/dykking/vedlikehold-service.js");
+  for(const stage of STAGES){
+    const inModel=partsOf(stage.model),described=new Set(stage.parts.map(item=>item.part));
+    assert.deepEqual([...described].sort(),[...inModel].sort(),stage.id);
+    for(const item of stage.parts){
+      assert.ok(CATEGORIES[item.cat],item.part);
+      if(!item.seat)for(const text of [item.gjor,item.hvorfor,item.merker])assert.ok(text.length>10,`${stage.id} / ${item.part}`);
+    }
+    assert.ok(statSync(new URL(`../assets/models/${stage.model}.glb`,import.meta.url)).size<900*1024);
+    assert.ok(statSync(new URL(`../assets/scenes/${stage.model}.webp`,import.meta.url)).size>2000);
+  }
+  const cat=(id,part)=>STAGES.find(stage=>stage.id===id).parts.find(item=>item.part===part).cat;
+  for(const part of ["Høytrykkssete","Membran","Filter","Miljømembran","O-ring DIN"])assert.equal(cat("forstetrinn",part),"byttes",part);
+  for(const part of ["Hus","Krone","Hovedfjær","DIN-ratt"])assert.equal(cat("forstetrinn",part),"beholdes",part);
+  assert.equal(cat("andretrinn","Lavtrykkssete"),"byttes");
+  assert.match(guideHTML(GUIDES.find(guide=>guide.id==="service")),new RegExp(WARNING.slice(0,40).replace(".","\\.")));
+});

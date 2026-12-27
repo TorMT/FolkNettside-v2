@@ -6,3 +6,31 @@
 .dy-vedlikehold-warning{padding:12px 0 12px 14px;border-left:3px solid #ffb35c;font-weight:650}
 .dy-vedlikehold-reset{padding-bottom:30px}
 @media(max-width:860px){.dy-oppsett-art{padding:4px}}
+/* Yearly service: the pulled-apart regulator (vedlikehold-service.js). */
+.dy-service.dy-oppsett-guide{grid-template-columns:minmax(0,min(40%,520px)) minmax(0,1fr)}
+.dy-service-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;padding:8px 12px 12px}
+.dy-service-seats{position:absolute;left:0;right:0;top:14%;display:grid;grid-template-columns:1fr 1fr;margin:0!important;max-width:none!important;text-align:center;font-size:17px;font-weight:700;pointer-events:none}
+.dy-service-seats[hidden]{display:none}
+.dy-service-controls>div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.dy-service-controls button,.dy-service-parts button{min-height:44px;padding:6px 16px;border:1px solid rgb(255 255 255/.55);border-radius:22px;background:none;color:#fff;font:inherit;font-size:15px;font-weight:650;cursor:pointer}
+.dy-service-controls button[aria-pressed=true],.dy-service-parts button[aria-pressed=true]{border-color:#fff;background:#fff;color:#06202e}
+.dy-service-controls label{display:flex;align-items:center;gap:12px;width:min(100%,420px);min-height:44px;font-size:15px}
+.dy-service-controls input{flex:1;min-width:0;height:44px;accent-color:#ffb35c}
+.dy-service .dy-oppsett-stage canvas{touch-action:pan-y}
+.dy-service-legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+.dy-service-legend span::before,.dy-service-kind::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;border-radius:6px;background:#c4ced5}
+.is-byttes::before{background:#ffa23f!important}.is-sjekkes::before{background:#8fd0ff!important}
+.dy-service-detail{padding:14px 0;border-top:1px solid rgb(255 255 255/.22);border-bottom:1px solid rgb(255 255 255/.22);scroll-margin-top:30vh}
+.dy-page .dy-service-detail h3{margin:4px 0 10px;font-size:24px}
+.dy-service-kind{margin:0;font-size:15px;font-weight:650}
+.dy-page h4.dy-service-kind{margin:22px 0 8px}
+.dy-service-parts{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.dy-service-pay dt{margin-top:10px;color:#ffb35c;font-weight:700}.dy-service-pay dd{margin:2px 0 0;max-width:60ch}
+.dy-service-figure{margin:18px 0;max-width:520px}.dy-service-figure svg{width:100%;height:auto}
+@media(max-width:860px){
+  .dy-service.dy-oppsett-guide{grid-template-columns:minmax(0,1fr)}
+  .dy-service .dy-oppsett-view{height:68vh;height:68dvh;min-height:420px}
+  .dy-service-detail{scroll-margin-top:calc(51px + max(68vh,420px) + 8px)}
+  .dy-service-controls{gap:2px;padding:4px 8px 6px}
+  .dy-service-controls button{padding:4px 12px}
+}
