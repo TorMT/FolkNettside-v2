@@ -984,8 +984,10 @@ function coolPropToolPage(){
   document.documentElement.dataset.lens="study";
   coolPropCleanup?.();
   coolPropCleanup=null;
+  const tab=document.activeElement?.dataset?.cpTab; // the page is redrawn: the keyboard stays on its tab
   app.innerHTML=top("courses")+coolPropToolHTML(coolPropState);
   bindNav();
+  if(tab)app.querySelector(`[data-cp-tab="${tab}"]`)?.focus({preventScroll:true});
   const handle=bindCoolPropTool(app,coolPropState,(next,rerender=true)=>{
     coolPropState={...coolPropState,...next};
     if(rerender)coolPropToolPage();

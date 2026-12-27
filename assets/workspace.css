@@ -76,6 +76,8 @@ html:root[data-lens="workspace"][data-lens]{color-scheme:dark;
   .workspace>.viewport{grid-column:2;grid-row:2}
   .workspace>.results{grid-column:2;grid-row:3}
 }
+/* Tablets: the values stay beside the model (style.css hides them below 1000 px). */
+@media(min-width:761px) and (max-width:1000px){.workspace>.inspector{display:block;min-height:0;overflow:auto}.workspace>.results{display:block;overflow:auto}}
 @media(min-width:761px) and (max-width:1240px){
   .workspace .workspace-bar{flex-wrap:wrap;padding-top:6px}
   .workspace .mode-tabs{order:5;width:100%;margin:0;height:48px;overflow-x:auto}
