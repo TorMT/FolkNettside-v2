@@ -3,7 +3,8 @@ import {createDiver,loadThree} from "./dykker3d.js";
 import {createSea,createBubbleModel,createBubbleMesh} from "./hav3d.js";
 import {hosePath} from "./driller3d.js";
 import {moveWaterLight} from "./water-light.js";
-import {poseDiver,approach,goalFor} from "./teknikk-poser.js";
+import {poseDiver,approach,goalFor,liftOffset,PIVOT as PIVOTZ} from "./teknikk-poser.js";
+import {loop} from "./teknikk-spark.js";
 
 const SEGMENTS=44,SIDES=8;
 /** A hose whose line moves every frame, without new buffers. */
@@ -154,6 +155,19 @@ export async function createStage(canvas,{shift=()=>0,lost=()=>{}}={}){
   });
   const band=add(new T.Mesh(keep(new T.CylinderGeometry(.11,.11,METRE,24,1,true)),flat("#ffb35c",{transparent:true,opacity:.3,depthWrite:false,side:T.DoubleSide})),line);
 
+  // Centre of weight (dark, with a cross) and of lift (orange), with the line between them and the plumb line.
+  const points=add(new T.Group());
+  const dot=(radius,colour,order)=>{const mesh=add(new T.Mesh(keep(new T.SphereGeometry(radius,24,16)),flat(colour,{depthTest:false,transparent:true})),points);mesh.renderOrder=order;return mesh};
+  const rimG=dot(.082,"#ffffff",7),weight=dot(.062,"#062230",8),rimB=dot(.082,"#ffffff",7),lift=dot(.062,"#ffb35c",8);
+  const rod=add(new T.Mesh(keep(new T.CylinderGeometry(.012,.012,1,8).translate(0,.5,0)),flat("#ffffff",{depthTest:false,transparent:true})),points);rod.renderOrder=6;
+  const plumb=add(new T.Mesh(keep(new T.CylinderGeometry(.004,.004,2,6)),flat("#ffffff",{depthTest:false,transparent:true,opacity:.35})),points);plumb.renderOrder=6;
+
+  // Pebbles on the bottom that slide past: how fast the diver gets over the ground.
+  const pebbles=add(new T.InstancedMesh(keep(new T.IcosahedronGeometry(1,1)),patch(new T.MeshStandardMaterial({color:"#9a9c86",roughness:.95,metalness:0}),.5),140));
+  pebbles.frustumCulled=false;
+  const stones=[...Array(140)].map(()=>({x:(random()-.5)*6,z:random()*12,r:.02+random()*random()*.085,turn:random()*6}));
+  const dummy=new T.Object3D();let travelled=0;
+
   const bubbles=createBubbleModel(200),bubbleMesh=createBubbleMesh(T,200);scene.add(bubbleMesh.mesh);
   let vent=0;
 
@@ -215,6 +229,26 @@ export async function createStage(canvas,{shift=()=>0,lost=()=>{}}={}){
     });
   }
 
+  let owedSilt=0,owedWake=0;
+  // Where the water goes: clear clouds from the fins, and sand if it goes down to the bottom.
+  function kickWater({kick,u},delta){
+    const power=loop(kick.thrust,u);
+    if(power<.15)return;
+    const flutter=kick.id==="flutter",down=((u%1)+1)%1<.5;
+    // In the flutter kick only the leg on its way down pushes.
+    const sides=flutter?[down?"H":"V"]:["V","H"];
+    owedWake+=delta*power*26;owedSilt+=flutter?delta*16:0;
+    const tip=s=>diver.from(`Finne${s}`,(s==="V"?1:-1)*.15,.2,-1.05);
+    for(;owedWake>=1;owedWake--)for(const s of sides){
+      const out=flutter?0:(s==="V"?1:-1)*.2,jitter=()=>(random()-.5)*.18;
+      wake.add(tip(s),V(out+jitter(),-kick.push[1]*.7+jitter(),kick.push[0]*.85+jitter()),.085,.34,1.1);
+    }
+    for(;owedSilt>=1;owedSilt--)for(const s of sides){
+      const from=tip(s),x=from.x+(random()-.5)*.5,z=from.z-.15-random()*.6;
+      silt.add(V(x,sea.floor(x,z)+spec.floor+.05,z),V((random()-.5)*.25,.12+random()*.22,-.1-random()*.3),.2+random()*.2,.5,3.4);
+    }
+  }
+
   function extras(state,clock,delta){
     const buoy=state.mode==="buoy"?state.buoy:null;
     const litres=buoy?buoy.litres:3;
@@ -234,6 +268,24 @@ export async function createStage(canvas,{shift=()=>0,lost=()=>{}}={}){
       band.visible=state.target!=null;
       if(band.visible){band.position.y=(spec.depth-state.target)*METRE;band.material.color.set(state.inside?"#7fe0a8":"#ffb35c")}
     }
+    points.visible=state.mode==="trim";
+    if(points.visible){
+      const g=V(-.3,-.1,PIVOTZ),[along,rise]=liftOffset(state.trim,spec.pitch),to=V(0,rise,along);
+      rimG.position.copy(g);weight.position.copy(g);rimB.position.copy(g).add(to);lift.position.copy(rimB.position);
+      rod.position.copy(g);rod.scale.y=to.length();rod.quaternion.setFromUnitVectors(V(0,1,0),to.clone().normalize());
+      plumb.position.copy(g);
+    }
+    pebbles.visible=state.ground!=null;
+    if(pebbles.visible){
+      travelled+=state.ground*delta;
+      stones.forEach((stone,i)=>{
+        const z=((stone.z+travelled)%12+12)%12-6;
+        dummy.position.set(stone.x,sea.floor(stone.x,z)+spec.floor+stone.r*.3,z);dummy.rotation.set(0,stone.turn,0);
+        dummy.scale.set(stone.r*1.3,stone.r*.6,stone.r);dummy.updateMatrix();pebbles.setMatrixAt(i,dummy.matrix);
+      });
+      pebbles.instanceMatrix.needsUpdate=true;
+    }
+    if(state.mode==="kick"&&delta)kickWater(state.kick,delta);
     // The water passes the other way than the diver goes.
     const drift=V(...state.flow||[0,0,0]);
     flowUniforms.offset.value.addScaledVector(drift,delta);

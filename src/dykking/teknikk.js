@@ -1,7 +1,7 @@
 // Technique: buoyancy, trim, the four kicks and changed conditions, all with one diver in one sea.
 import {partHTML,reducedMotion,num} from "./dive-part.js";
 import {volumeAt,pressureAt} from "./dive-physics.js";
-import {KICKS,phaseAt,phaseMiddle} from "./teknikk-spark.js";
+import {KICKS,loop,phaseAt,phaseMiddle} from "./teknikk-spark.js";
 import {NEED_LEAD,POSES,TASK,airToHover,balance,drift,driftState,fill,holdTask,netLift,swing} from "./teknikk-fysikk.js";
 import {buoySVG,trimSVG,kickSVG,conditionSVG} from "./teknikk-tegning.js";
 
@@ -103,18 +103,18 @@ export function mount(root){
   let tab="buoy",mode="buoy",view=null,stopped=false,clock=0,last=0,frame=0,timer=0,visible=true;
   const buoy={...START,air:airToHover(START)};
   let task=false,held=0,done=false;
-  const trim={...TIPPED};let posture="own",levelFor=0;
+  const trim={...TIPPED};let posture="own";
   let kick=KICKS[0],side=kick.view,u=phaseMiddle(kick,1),travel=0,paused=false,shown=-1;
   let torch=false,way="against",deep=3;
 
   // ---- What the scene and the drawing are given ----
   const sceneState=()=>{
-    const net=netLift(buoy),angle=balance(trim).angle;
+    const net=netLift(buoy);
     const flow=mode==="buoy"?[0,driftState(net)==="still"?0:-Math.max(-1,Math.min(1,net*.4)),0]
       :mode==="kick"?[0,0,-kick.direction*.35]:mode==="current"?[0,0,way==="against"?-1.3:1.3]:[0,0,0];
     return {mode,torch,flow,way,
       buoy:{depth:buoy.depth,litres:volumeAt(buoy.air,buoy.depth),extra:buoy.lead-NEED_LEAD,breath:buoy.breath,lift:net},
-      trim:{...trim,angle},kick:{kick,u,view:side},deep,
+      trim:{...trim,...balance(trim)},ground:mode==="kick"?-kick.direction*(paused||calm?0:.12+.45*loop(kick.glide,u))*Number(input("speed").value):mode==="current"?(way==="against"?-.1:.95):null,kick:{kick,u,view:side},deep,
       line:mode==="buoy"||mode==="deep",target:mode==="buoy"&&task?TASK.depth:null,inside:Math.abs(buoy.depth-TASK.depth)<=TASK.slack};
   };
   let angle=balance(trim).angle;
@@ -136,6 +136,7 @@ export function mount(root){
 
   function hud(){
     let text="";
+    if(mode!=="trim")find("state").classList.remove("is-done");
     if(mode==="buoy"){
       const net=netLift(buoy),move=driftState(net);
       text=`${num(buoy.depth,1)} m. `+{up:`Stiger. ${num(net,1)} kg for lett.`,down:`Synker. ${num(-net,1)} kg for tung.`,still:"Står stille."}[move];
@@ -190,6 +191,7 @@ export function mount(root){
       :"Armer frem og bøyde knær flytter vekt mot hodet, og beina løftes. Hodet veier lite her, men betyr mye for strømlinjen.";
     find("trimtext").textContent=`${where} ${why}`;
     say("trimtask",tilt>=8?"":posture==="own"?"Du klarte det: dykkeren ligger vannrett.":"Slik ser det ut. Trykk Prøv selv og finn det selv.");
+    if(tilt<8&&posture==="own")find("state").classList.add("is-done");else find("state").classList.remove("is-done");
     press("[data-pose]",posture,"pose");
   }
 
@@ -216,12 +218,12 @@ export function mount(root){
       u=(u+step/kick.seconds)%1;travel+=step*kick.direction*60;showPhase();
     }
   }
-  const loop=now=>{
+  const run=now=>{
     frame=0;
     const delta=last?Math.min(.05,(now-last)/1000):0;last=now;
     tick(delta);hud();draw(delta);queue();
   };
-  const queue=()=>{if(!stopped&&!calm&&visible&&!document.hidden&&!frame)frame=requestAnimationFrame(loop)};
+  const queue=()=>{if(!stopped&&!calm&&visible&&!document.hidden&&!frame)frame=requestAnimationFrame(run)};
   const wake=()=>{last=0;queue()};
   const refresh=()=>{hud();if(calm||!visible)draw()};
   // Without motion there are no frames, but a diver that is out of balance still moves.

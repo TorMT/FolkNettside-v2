@@ -58,12 +58,35 @@ export function approach(now,goal,k){
 
 /** Where diver and camera should be. z is toward the diver's head; az is degrees round, -90 is the diver's right side.
  *  floor moves the whole sea up or down, so that depth is seen; dark is 0 to 1. */
+export const PIVOT=.2;
+/** Where the centre of weight sits along the diver, from the balance in teknikk-fysikk.js. Drawn larger than it is. */
+export const weightZ=({g})=>PIVOT+((g?.[0]??62)-62)*.006;
+/** From the centre of weight to the centre of lift on screen, [along, up], with the diver `pitch` degrees head up. */
+export function liftOffset({g,b},pitch){
+  const turn=-pitch*DEG,dx=b[0]-g[0],dy=b[1]-g[1];
+  return [(dx*Math.cos(turn)-dy*Math.sin(turn))*.016,-(dx*Math.sin(turn)+dy*Math.cos(turn))*.016];
+}
+
 export function goalFor(state){
   const base={pos:[0,0,0],pitch:2,yaw:0,arms:.5,head:30,legs:restLegs(62),flex:[0,0],az:-66,el:8,dist:4.6,tx:0,ty:0,tz:-.05,floor:.2,dark:0,depth:6};
   if(state.mode==="buoy"){
     const {depth,lift=0}=state.buoy;
     return {...base,pos:[0,Math.max(-.12,Math.min(.12,lift*.05)),0],pitch:2+Math.max(-6,Math.min(6,lift*3)),
       floor:depth<10?depth*.39-3.9:(depth-10)*.085,dark:Math.min(.55,depth/50),depth,dist:4.9};
+  }
+  if(state.mode==="trim"){
+    // The diver turns round the centre of weight, which stays where it is.
+    const pitch=-state.trim.angle,zg=weightZ(state.trim),turn=pitch*DEG,dz=zg-PIVOT;
+    return {...base,pos:[0,-Math.sin(turn)*dz,PIVOT-Math.cos(turn)*dz],pitch,arms:state.trim.arms/100,head:state.trim.head,
+      legs:restLegs(state.trim.knees),az:-90,el:3,dist:4.9};
+  }
+  if(state.mode==="kick"){
+    const {kick,u,view}=state.kick,legs=kick.legs(u),before=kick.legs(u-.05);
+    // The blade lags behind the foot.
+    const height=angles=>pose({...BASE,legs:angles}).legs.map(j=>j.ankle[1]),then=height(before);
+    const flex=height(legs).map((y,i)=>Math.max(-20,Math.min(20,(y-then[i])*1.4)));
+    const camera=view==="back"?{az:-180,el:17,dist:4.3}:view==="top"?{az:-90,el:83,dist:4.8}:{az:-90,el:5,dist:4.6};
+    return {...base,...camera,arms:.5,head:34,legs,flex,floor:1.45,depth:8,tz:-.15};
   }
   return base;
 }
