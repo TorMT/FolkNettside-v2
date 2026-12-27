@@ -16,7 +16,7 @@ const TOLERANCE=.0025;
  */
 const KNOWN={
   // The frame of the corking machine stays (context): caps, chutes and bottles leave about 12 mm into it.
-  "builds/korkemagasin":{pairs:9,depth:.004}
+  "builds/korkemagasin":{pairs:0,depth:0}
 };
 const stored=new Map(sceneModels().map(item=>[item.model,item]));
 

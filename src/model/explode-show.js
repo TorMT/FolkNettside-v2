@@ -180,6 +180,106 @@ function table(items,ends,frame,aspect,gap){
   return {moves,rows:best.rows.length};
 }
 
+/** The share of the parts' screen areas that lies under other parts. */
+function covered(items,offsets,right,up){
+  const spans=items.map((item,i)=>[extent(item.box,offsets[i],right),extent(item.box,offsets[i],up)]).sort((a,b)=>a[0][0]-b[0][0]);
+  let over=0,all=0;
+  spans.forEach(([x,y],i)=>{
+    all+=(x[1]-x[0])*(y[1]-y[0]);
+    for(let j=i+1;j<spans.length&&spans[j][0][0]<x[1];j++){
+      const [u,v]=spans[j];
+      over+=Math.max(0,Math.min(x[1],u[1])-u[0])*Math.max(0,Math.min(y[1],v[1])-Math.max(y[0],v[0]));
+    }
+  });
+  return all?Math.min(1,over/all):0;
+}
+
+/**
+ * The opened queue broken into rows like text, while it opens. Where all to the left of a place along A have, from
+ * some time on, no extent along A in common with all to the right of it, the right side may drop a row from then on:
+ * nothing on one side can meet anything on the other. Once rows lie in strips of their own, each moves back along A.
+ * ways: per plan time (0…1 in equal steps) the offset of every part. Returns a function of each part and plan time.
+ */
+function wrapping(items,ways,A,sign,up,gap){
+  const last=ways.length-1,count=items.length;
+  const along=(i,n)=>{
+    const a=sign*(items[i].box.min[A]+ways[n][i][A]),b=sign*(items[i].box.max[A]+ways[n][i][A]);
+    return a<b?[a,b]:[b,a];
+  };
+  const order=items.map((_,i)=>i).sort((i,j)=>along(i,last)[0]-along(j,last)[0]);
+  // From which time each place in the order parts the two sides for good (more than last: never).
+  const since=new Array(count+1).fill(last+1);
+  const apart=new Array(count).fill(0).map(()=>[]);
+  for(let n=0;n<=last;n++){
+    const right=new Array(count+1).fill(Infinity);
+    for(let c=count-1;c>=0;c--)right[c]=Math.min(right[c+1],along(order[c],n)[0]);
+    let left=-Infinity;
+    for(let c=1;c<count;c++){
+      left=Math.max(left,along(order[c-1],n)[1]);
+      if(left>right[c]+1e-9)since[c]=last+1;else if(since[c]>last)since[c]=n;
+    }
+  }
+  const from=order.map(i=>along(i,last)[0]),to=order.map(i=>along(i,last)[1]);
+  /** At most rows rows, the longest as short as possible, broken only where the sides have parted by latest. */
+  return (rows,latest)=>{
+    const places=[0];
+    for(let c=1;c<count;c++)if(since[c]<=latest*last)places.push(c);
+    places.push(count);
+    const wide=(a,b)=>{let most=-Infinity;for(let c=places[a];c<places[b];c++)most=Math.max(most,to[c]);return most-from[places[a]]};
+    let best=places.map((_,b)=>b?wide(0,b):0);
+    const cut=[];
+    for(let r=1;r<rows;r++){
+      const next=best.slice(),chosen=new Array(places.length).fill(-1);
+      for(let b=2;b<places.length;b++)for(let a=1;a<b;a++){
+        const worst=Math.max(best[a],wide(a,b));
+        if(worst<next[b]){next[b]=worst;chosen[b]=a}
+      }
+      best=next;cut.push(chosen);
+    }
+    const breaks=[];
+    for(let r=cut.length-1,b=places.length-1;r>=0;r--)if(cut[r][b]>=0){b=cut[r][b];breaks.unshift(places[b])}
+    if(!breaks.length)return null;
+    const edges=[0,...breaks,count],members=edges.slice(1).map((end,r)=>order.slice(edges[r],end));
+    const first=Math.min(...breaks.map(c=>since[c]));
+    const bands=members.map(list=>{
+      let low=Infinity,high=-Infinity;
+      for(let n=first;n<=last;n++)for(const i of list){
+        const [a,b]=extent(items[i].box,ways[n][i],up);
+        low=Math.min(low,a);high=Math.max(high,b);
+      }
+      return [low,high];
+    });
+    const drops=[0],when=[0];
+    for(let r=1;r<members.length;r++){
+      drops.push(bands[r-1][0]+drops[r-1]-gap*1.6-bands[r][1]);
+      when.push(since[edges[r]]/last);
+    }
+    const middle=drops.reduce((sum,drop)=>sum+drop,0)/drops.length,starts=members.map((_,r)=>from[edges[r]]);
+    const moves=items.map(()=>null);
+    members.forEach((list,r)=>{
+      // A row lies under each break before it; it goes back along A when the last of them has been made.
+      const ready=Math.max(0,...when.slice(1,r+1)),steps=[];
+      for(let b=1;b<=r;b++){
+        const at=Math.min(.86,when[b]);
+        steps.push({by:drops[b]-drops[b-1],a:at,b:at+.07});
+      }
+      const at=Math.min(.86,ready)+.07;
+      for(const i of list)moves[i]={steps,back:starts[0]-starts[r],a:at,b:Math.min(1,at+.07)};
+    });
+    const move=(i,t,out)=>{
+      const own=moves[i];
+      for(const step of own.steps){
+        const k=ramp(t,step.a,step.b)*step.by;
+        for(let c=0;c<3;c++)out[c]+=up[c]*k;
+      }
+      out[A]+=sign*own.back*ramp(t,own.a,own.b);
+      for(let c=0;c<3;c++)out[c]-=up[c]*middle*ramp(t,when[1],when[1]+.14);
+      return out;
+    };
+    return {move,rows:members.length,latest:Math.max(...when)};
+  };
+}
+
 /**
  * The show of a plan. Returns {fold, rows, offset(i,v,out), angle(v)->{yaw,tip}, size(v)->[width,height]}.
  * still: parts that do not take part (surroundings); with any, nothing is folded.
@@ -194,25 +294,40 @@ export function createShow(items,{view,aspect=1.5,still=false}={}){
     const [w,h]=screenSize(items,items.map(item=>offsetAt(item.legs,t,spot).slice()),across,upward);
     return Math.max(w/aspect,h);
   });
-  let best={yaw:view.yaw,tip:0,score:0,rows:1,moves:null};
+  let best={yaw:view.yaw,tip:0,score:0,rows:1,moves:null,wrap:null};
   if(items.length){
     const [right,up]=basis(view.yaw,view.pitch);
-    best.score=fit(screenSize(items,ends,right,up));
-    if(!still&&items.length>3)for(let axis=0;axis<3;axis++){
-      const {yaw,tip}=facing(axis,view),frame=basis(yaw,view.pitch,tip);
-      const made=table(items,ends,frame,aspect,gap);
-      const placed=ends.map((end,i)=>end.map((x,k)=>x+made.moves[0][i][k]+made.moves[1][i][k]+made.moves[2][i][k]));
-      // A new arrangement has to be clearly larger than the plan's own to be worth the moves.
-      const score=fit(screenSize(items,placed,frame[0],frame[1]))/1.15;
-      if(score>best.score)best={yaw,tip,score,rows:made.rows,moves:made.moves};
+    // What lies under other parts cannot be read: it counts against an arrangement.
+    const worth=(offsets,right,up)=>fit(screenSize(items,offsets,right,up))/(1+2.5*covered(items,offsets,right,up));
+    best.score=worth(ends,right,up);
+    if(!still&&items.length>3){
+      const ways=Array.from({length:101},(_,n)=>items.map(item=>offsetAt(item.legs,n/100)));
+      for(let axis=0;axis<3;axis++){
+        const {yaw,tip,A}=facing(axis,view),frame=basis(yaw,view.pitch,tip);
+        // Rows that form while the parts leave are preferred; a table laid afterwards has to be much clearer.
+        const wrap=wrapping(items,ways,axis,A[axis],frame[1],gap);
+        for(let rows=2;rows<=5;rows++)for(const latest of [.5,.65,.8,1]){
+          const made=wrap(rows,latest);
+          if(!made)continue;
+          const placed=ends.map((end,i)=>made.move(i,1,end.slice()));
+          const score=worth(placed,frame[0],frame[1])*(1.1-.25*made.latest)/1.08;
+          if(score>best.score)best={yaw,tip,score,rows:made.rows,moves:null,wrap:made.move};
+        }
+        const made=table(items,ends,frame,aspect,gap);
+        const placed=ends.map((end,i)=>end.map((x,k)=>x+made.moves[0][i][k]+made.moves[1][i][k]+made.moves[2][i][k]));
+        const score=worth(placed,frame[0],frame[1])/1.15;
+        if(score>best.score)best={yaw,tip,score,rows:made.rows,moves:made.moves,wrap:null};
+      }
     }
   }
-  const fold=Boolean(best.moves),stops=fold?[.36,.45,.89,1]:[1];
+  const fold=Boolean(best.moves||best.wrap),stops=best.moves?[.34,.42,.88,1]:[1];
   function offset(i,v,out=[0,0,0]){
-    offsetAt(items[i].legs,time(clamp(v/stops[0],0,1)),out);
-    if(fold)for(let m=0;m<3;m++){
-      const t=ramp(v,stops[m],stops[m+1]);
-      for(let k=0;k<3;k++)out[k]+=best.moves[m][i][k]*t;
+    const t=time(clamp(v/stops[0],0,1));
+    offsetAt(items[i].legs,t,out);
+    if(best.wrap)best.wrap(i,t,out);
+    if(best.moves)for(let m=0;m<3;m++){
+      const share=ramp(v,stops[m],stops[m+1]);
+      for(let k=0;k<3;k++)out[k]+=best.moves[m][i][k]*share;
     }
     return out;
   }
@@ -221,5 +336,5 @@ export function createShow(items,{view,aspect=1.5,still=false}={}){
     const {yaw,tip}=angle(v),[right,up]=basis(yaw,view.pitch,tip),out=[0,0,0];
     return screenSize(items,items.map((item,i)=>offset(i,v,out).slice()),right,up);
   };
-  return {fold,rows:best.rows,offset,angle,size};
+  return {fold,rows:best.rows,wrapped:Boolean(best.wrap),offset,angle,size};
 }

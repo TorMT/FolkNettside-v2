@@ -7,11 +7,12 @@
  *
  * The plan lies beside the model: assets/builds/<slug>/explode.json, else <model>.explode.json.
  * import_3d_build.mjs runs this for the design it imports. */
+import {checkExplode,longestSide} from "../src/model/explode-check.js";
 import {createHash} from "node:crypto";
 import {existsSync,readFileSync,readdirSync,writeFileSync} from "node:fs";
 import {dirname,join,resolve} from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
-import {planExplode} from "../src/model/explode-plan.js";
+import {planExplode,placeAt} from "../src/model/explode-plan.js";
 import {planPath,projectScene} from "../src/projects/scene-config.js";
 import {direction,matchParts} from "../src/projects/scene-assembly.js";
 
@@ -81,7 +82,21 @@ export async function planModel(item,repo=REPO,options={}){
   const parts=(await readParts(join(repo,item.model))).filter(part=>!item.hide.has(part.name));
   for(const part of parts)part.label=info.get(part.name)?.label||"";
   const fixed=matchParts(parts,[...item.context]).map(i=>parts[i].id);
-  return {parts,plan:planExplode(parts,{moves:movesOf(details),fixed,budget:14000,...options}),fixed};
+  const context=new Set(fixed),kin=name=>name.replace(/\[\d+\]$/,"");
+  let held=[...fixed],plan;
+  // Surroundings cannot give way. What would go through them on its way out stays where it is, with its like:
+  // loose things in a magazine stay in it rather than float.
+  for(let round=0;;round++){
+    plan=planExplode(parts,{moves:movesOf(details),fixed:held,budget:14000,...options});
+    if(!context.size||round>3)break;
+    const hit=checkExplode(parts,null,{place:(id,value,out)=>placeAt(plan,id,value,out),grid:200,maxPoints:2500,
+      samples:Object.values(plan.legs).flat().flatMap(leg=>[leg.from,leg.to]).filter(v=>v>0&&v<1),
+      tolerance:longestSide(parts)*.0025,end:false}).collisions;
+    const roots=new Set(hit.flatMap(found=>[found.a,found.b]).filter(id=>!context.has(id)).map(kin));
+    if(!roots.size)break;
+    held=[...new Set([...held,...parts.map(part=>part.id).filter(id=>roots.has(kin(id)))])];
+  }
+  return {parts,plan,fixed:held};
 }
 
 /** A plan as it is stored: only the parts that move, one row per leg. */
