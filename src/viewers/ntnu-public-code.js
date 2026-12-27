@@ -194,6 +194,14 @@ export function publicCodeRelayURL(resource,{siteOrigin=globalThis.location?.ori
  }catch{return null}
 }
 
+/** The approved files in the script's folder and below, as names relative to it; null without the relay. */
+export function publicCodeSiblingFiles(resource,options){
+ if(!publicCodeRelayURL(resource,options))return null;
+ const folder=new URL(".",resource.url).pathname;
+ return APPROVED_PUBLIC_CODE_PATHS.filter(path=>path.startsWith(folder))
+  .map(path=>decodeURIComponent(path.slice(folder.length)));
+}
+
 export function isApprovedPublicCode(resource){
   return publicCodeRelayURL(resource,{siteOrigin:"https://tormt.github.io"})!==null;
 }

@@ -10,7 +10,16 @@ const WORKSPACE="/home/pyodide/workspace";
 const uploadedFiles=new Set();
 const fetchedFiles=new Set();
 const missingFiles=new Set();
-let sourceBase=null, usePublicRelay=false, fetchAttempts=0, activeRunId=null;
+// Size and time of each file the viewer put there, so a file the script changes is offered for download.
+const signatures=new Map();
+// Copies of added files under the spelling a script asked for: copy name -> added name.
+const aliases=new Map();
+// Top names of the standard library and the Pyodide distribution: never looked for next to a script.
+const bundledModules=new Set(["js","pyodide","pyodide_js","_pyodide","pyodide_http","micropip"]);
+let sourceBase=null, usePublicRelay=false, fetchAttempts=0, moduleAttempts=0, activeRunId=null;
+// Matching key -> real name of the files known to exist next to the script; null when unknown.
+let siblingList=null;
+const MAX_SIBLING_BYTES=16_000_000;
 const NTNU_SOURCE_ORIGIN="https://tormt.folk.ntnu.no";
 const PUBLIC_CODE_RELAY="https://aeuouzkiyddfjtjfdosp.supabase.co/functions/v1/ntnu-public-code";
 const send=(message)=>self.postMessage(message);
@@ -18,8 +27,8 @@ const send=(message)=>self.postMessage(message);
 // Browser-native synchronous file resolution is permitted in dedicated Workers.
 // Never resolve outside the original script's own folder or across origins.
 // A failed lookup is cached, limiting the overhead of absent modules.
-function setSourceBase(url,siblingRelayURL=""){
-  sourceBase=null;usePublicRelay=false;
+function setSourceBase(url,siblingRelayURL="",siblingFiles=null){
+  sourceBase=null;usePublicRelay=false;siblingList=siblingListOf(siblingFiles);
   if(!url)return;
   try{
     const target=new URL(url,self.location.href);
@@ -53,34 +62,100 @@ function safeSiblingRelativePath(relative){
     return null;
   return path;
 }
-function loadSiblingFile(relative){
-  if(!sourceBase||fetchAttempts>=100)return false;
+// The scripts were written on Windows, where neither letter case nor the form of å matters.
+function pathKey(name){return name.normalize("NFC").toLowerCase()}
+function siblingListOf(files){
+  if(!Array.isArray(files))return null;
+  const list=new Map();
+  for(const file of files.slice(0,500)){
+    const path=safeSiblingRelativePath(file);
+    if(path)list.set(pathKey(path),path);
+  }
+  return list;
+}
+function writeWorkspaceFile(path,bytes){
+  const parts=path.split("/");
+  if(parts.length>1)runtime.FS.mkdirTree(WORKSPACE+"/"+parts.slice(0,-1).join("/"));
+  runtime.FS.writeFile(WORKSPACE+"/"+path,bytes);
+  const signature=fileSignature(runtime,path);
+  if(signature)signatures.set(path,signature);
+}
+function fileSignature(py,path){
+  try{const stat=py.FS.stat(WORKSPACE+"/"+path);return stat.size+":"+Number(stat.mtime)}
+  catch{return ""}
+}
+function loadSiblingFile(relative,isModule=false){
   const path=safeSiblingRelativePath(relative);
   if(!path)return false;
-  const parts=path.split("/");
-  if(missingFiles.has(path))return false;
   if(uploadedFiles.has(path)||fetchedFiles.has(path))return true;
   try{
-    const url=new URL(parts.map(encodeURIComponent).join("/"),sourceBase);
+    if(runtime.FS.isFile(runtime.FS.stat(WORKSPACE+"/"+path).mode))return true;
+  }catch{}
+  const key=pathKey(path);
+  for(const name of uploadedFiles){
+    if(pathKey(name)!==key)continue;
+    try{
+      writeWorkspaceFile(path,runtime.FS.readFile(WORKSPACE+"/"+name));
+      fetchedFiles.add(path);aliases.set(path,name);
+      return true;
+    }catch{return false}
+  }
+  if(!sourceBase||missingFiles.has(path))return false;
+  // With a list of what exists nothing else is asked for.
+  const listed=siblingList?siblingList.get(key):path;
+  if(!listed)return false;
+  if(isModule&&!siblingList&&bundledModules.has(path.split("/")[0].replace(/\.py$/,"")))return false;
+  if((isModule?moduleAttempts:fetchAttempts)>=100)return false;
+  try{
+    const url=new URL(listed.split("/").map(encodeURIComponent).join("/"),sourceBase);
     if(url.origin!==sourceBase.origin||!url.pathname.startsWith(sourceBase.pathname))
       return false;
-    fetchAttempts++;
+    if(isModule)moduleAttempts++;else fetchAttempts++;
     const xhr=new XMLHttpRequest();
     xhr.open("GET",usePublicRelay
       ?PUBLIC_CODE_RELAY+"?path="+encodeURIComponent(url.pathname)
       :url.href,false);
     xhr.responseType="arraybuffer";
     xhr.send();
-    if(xhr.status!==200||!xhr.response||xhr.response.byteLength>8_000_000)
-      throw new Error("not found or over 8 MB");
+    if(xhr.status!==200||!xhr.response||xhr.response.byteLength>MAX_SIBLING_BYTES)
+      throw new Error("not found or over 16 MB");
     if(xhr.response.byteLength===0)throw new Error("empty file");
-    const py=runtime;
-    const destination=WORKSPACE+"/"+path;
-    if(parts.length>1)py.FS.mkdirTree(WORKSPACE+"/"+parts.slice(0,-1).join("/"));
-    py.FS.writeFile(destination,new Uint8Array(xhr.response));
+    writeWorkspaceFile(path,new Uint8Array(xhr.response));
     fetchedFiles.add(path);
     return true;
   }catch{missingFiles.add(path);return false}
+}
+// A path from a Windows or Mac machine, which cannot exist here.
+function isForeignPath(value){
+  return /^(\\\\|[A-Za-z]:[\\/]|\/(Users|Volumes)\/)/.test(value);
+}
+// The names a path written on another machine can have here, best first.
+function pathCandidates(value,folder=""){
+  const foreign=isForeignPath(value);
+  if(!foreign&&!value.includes("\\"))return [value];
+  const parts=value.split(/[\\/]+/).filter(part=>part&&part!==".");
+  if(!parts.length)return [];
+  if(!foreign)return [parts.join("/")];
+  const candidates=[];
+  if(folder){
+    for(let index=parts.length-2;index>=0;index--){
+      if(pathKey(parts[index])!==pathKey(folder))continue;
+      candidates.push(parts.slice(index+1).join("/"));
+      break;
+    }
+  }
+  const name=parts[parts.length-1];
+  if(!candidates.includes(name))candidates.push(name);
+  return candidates;
+}
+function sourceFolder(){
+  if(!sourceBase)return "";
+  try{return decodeURIComponent(sourceBase.pathname.split("/").filter(Boolean).pop()||"")}
+  catch{return ""}
+}
+// Workspace name of a file a script wants to read, or "" when there is none.
+function locateFile(value){
+  return pathCandidates(value,sourceFolder()).find(path=>loadSiblingFile(path))||"";
 }
 self._viewerFetchSibling=loadSiblingFile;
 self._viewerEmitImage=src=>{
@@ -97,14 +172,27 @@ async function ensurePython(){
     // matplotlib renderer. It is local static code, not an external library.
     const response=await fetch(new URL("./python-runtime-init.py"+self.location.search,self.location.href));
     if(!response.ok)throw new Error("Python viewer initialization HTTP "+response.status);
-    loaded.globals.set("_viewer_fetch_file",path=>loadSiblingFile(String(path)));
+    loaded.globals.set("_viewer_fetch_module",path=>loadSiblingFile(String(path),true));
+    loaded.globals.set("_viewer_locate_file",path=>locateFile(String(path)));
     loaded.globals.set("_viewer_emit_image",src=>self._viewerEmitImage(String(src)));
     runtime=loaded;
     loaded.runPython(await response.text());
+    await addBundledModules(loaded);
     return loaded;
   })();
   try{runtime=await bootstrap;return runtime}
   catch(error){bootstrap=null;throw error}
+}
+async function addBundledModules(py){
+  let names=null;
+  try{
+    names=py.runPython("import sys; list(sys.stdlib_module_names)");
+    for(const name of names.toJs())bundledModules.add(name);
+    const lock=await (await fetch(PYODIDE_BASE+"pyodide-lock.json")).json();
+    for(const entry of Object.values(lock.packages||{}))
+      for(const name of entry.imports||[])bundledModules.add(name.split(".")[0]);
+  }catch{/* without the list a few needless requests are made */}
+  finally{names?.destroy?.()}
 }
 function safeName(name){
   const value=String(name||"").replace(/\\/g,"/");
@@ -149,6 +237,9 @@ async function mountFiles(files){
     if(name.includes("/"))py.FS.mkdirTree(WORKSPACE+"/"+name.slice(0,name.lastIndexOf("/")));
     py.FS.writeFile(WORKSPACE+"/"+name,bytes);
     uploadedFiles.add(name);
+    const signature=fileSignature(py,name);
+    if(signature)signatures.set(name,signature);
+    for(const [copy,original] of aliases)if(pathKey(original)===pathKey(name))writeWorkspaceFile(copy,bytes);
   }
   return {mounted:pending.length,filenames:[...uploadedFiles]};
 }
@@ -171,12 +262,31 @@ function generatedFiles(py){
         if(current.depth<7)stack.push({path:relative,depth:current.depth+1});
         continue;
       }
-      if(uploadedFiles.has(relative)||fetchedFiles.has(relative))continue;
+      // Files put there by the viewer are left out unless the script has changed them.
+      if((uploadedFiles.has(relative)||fetchedFiles.has(relative))&&
+         (!signatures.has(relative)||signatures.get(relative)===stat.size+":"+Number(stat.mtime)))continue;
       if(!py.FS.isFile(stat.mode)||stat.size>4_000_000||stat.size<1)continue;
       outputs.push({name:relative,bytes:py.FS.readFile(path)});
     }
   }
   return outputs;
+}
+// Packages that need a desktop or compiled code that is not built for the browser.
+const DESKTOP_PACKAGES=new Set(["capytaine","tensorflow","keras","torch","torchvision","jax","tkinter",
+  "turtle","pygame","PyQt5","PyQt6","PySide2","PySide6","wx","win32api","win32com","pythoncom","msvcrt",
+  "winreg","serial","pyautogui","vtk","open3d","fenics","dolfin","dolfinx","gmsh","customtkinter"]);
+// A line in plain Norwegian above the traceback for the two common things a visitor can act on.
+function explainError(traceback){
+  const module=/ModuleNotFoundError: (?:No module named |The module )'([^'.]+)/.exec(traceback);
+  if(module&&DESKTOP_PACKAGES.has(module[1]))
+    return "Pakken "+module[1]+" kjører ikke i nettleseren. Filen må kjøres på en PC.";
+  const file=/^FileNotFoundError: (?:\[Errno \d+\] No such file or directory: ['"](.+)['"]|(.+) not found\.)\s*$/m.exec(traceback);
+  if(file){
+    const name=(file[1]||file[2]).split(/[\\/]+/).filter(Boolean).pop();
+    if(name&&/\.[A-Za-z0-9]{1,8}$/.test(name))
+      return "Filen «"+name+"» mangler. Legg den til med «Legg til filer» og kjør på nytt.";
+  }
+  return "";
 }
 // Keep the traceback to the visitor's own code: drop the frames of Pyodide and of the helpers here.
 function readableTraceback(text){
@@ -195,11 +305,24 @@ function readableTraceback(text){
   return clean.slice(0,clean.indexOf("The module '")).trimEnd()+
     "\nPakken "+name+" kunne ikke lastes ned. Sjekk nettforbindelsen og kjør på nytt.";
 }
-async function run(code,stdin="",sourceURL="",siblingRelayURL="",onStart=()=>{}){
+// One retry: a download can fail once without the connection being gone.
+async function loadPackagesFailed(py,code,sources){
+  let failed=false;
+  for(let attempt=0;attempt<2;attempt++){
+    failed=false;
+    try{
+      await py.loadPackagesFromImports([code,...sources].join("\n"),
+        {messageCallback:()=>{},errorCallback:()=>{failed=true}});
+    }catch(error){if(attempt)throw error;failed=true}
+    if(!failed)break;
+  }
+  return failed;
+}
+async function run(code,stdin="",sourceURL="",siblingRelayURL="",onStart=()=>{},siblingFiles=null){
   const py=await ensurePython();
   if(typeof code!=="string"||code.length>500000)
     throw new Error("Python source must be text under 500 KB");
-  setSourceBase(sourceURL,siblingRelayURL);
+  setSourceBase(sourceURL,siblingRelayURL,siblingFiles);
   // Provide a real __file__ path so Path(__file__).parent works in local
   // course scripts, including those loading sibling CSV/JSON dependencies.
   let scriptName="scratch.py";
@@ -209,7 +332,7 @@ async function run(code,stdin="",sourceURL="",siblingRelayURL="",onStart=()=>{})
     catch{scriptName="script.py"}
   }
   py.globals.set("__file__",WORKSPACE+"/"+scriptName);
-  fetchAttempts=0;missingFiles.clear();
+  fetchAttempts=0;moduleAttempts=0;missingFiles.clear();
   py.runPython("_viewer_images.clear()");
   let stdout="",stderr="";
   const limit=200000;
@@ -242,10 +365,7 @@ builtins.input = _viewer_input
     sources=moduleList.toJs();
   }finally{moduleList?.destroy?.()}
   // The loader's progress lines do not belong in the script's output.
-  let packageFailed=false;
-  await py.loadPackagesFromImports([code,...sources].join("\n"),
-    {messageCallback:()=>{},errorCallback:()=>{packageFailed=true}});
-  if(packageFailed)stderr=append(stderr,"Kunne ikke laste alle Python-pakkene. Sjekk nettet og prøv igjen.");
+  if(await loadPackagesFailed(py,code,sources))stderr=append(stderr,"Kunne ikke laste alle Python-pakkene. Sjekk nettet og prøv igjen.");
   onStart();
   let result=null;
   try{
@@ -255,7 +375,9 @@ builtins.input = _viewer_input
       value?.destroy?.();
     }
   }catch(error){
-    const message=readableTraceback(error?.message||error);
+    const traceback=readableTraceback(error?.message||error);
+    const advice=explainError(traceback);
+    const message=advice?advice+"\n\n"+traceback:traceback;
     stderr=append(stderr,message);
     throw {message,stdout,stderr};
   }
@@ -277,7 +399,7 @@ self.onmessage=async({data})=>{
       activeRunId=id;
       try{
         const result=await run(data.code,data.stdin||"",data.sourceURL||"",data.siblingRelayURL||"",
-          ()=>send({id,phase:"running"}));
+          ()=>send({id,phase:"running"}),data.siblingFiles??null);
         send({id,phase:"done",ok:true,...result});
       }finally{activeRunId=null}
     }else if(command==="mount"){
