@@ -40,7 +40,8 @@ function hookPiece(p,c){
 
 /* ---------- front cover: a ring with raised grips that go into the notches of the cover ---------- */
 export function faceSize(p,c){
-  const bcd=p.bcd/2,w=Math.max(1.5,p.width-2*c),l=Math.max(1.5,p.len-2*c),outer=bcd+w/2+5;
+  // Grips may not run into each other round the circle.
+  const bcd=p.bcd/2,w=Math.max(1.5,p.width-2*c),l=Math.max(1.5,Math.min(p.len-2*c,2*Math.PI*(bcd-w/2)/p.count-1.6)),outer=bcd+w/2+5;
   return {bcd,w,l,outer,hole:p.hole?Math.min(p.hole/2+c,bcd-w/2-3):0,plate:7};
 }
 const lugAngles=n=>Array.from({length:n},(_,i)=>90+i*360/n);

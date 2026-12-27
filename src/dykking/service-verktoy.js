@@ -157,7 +157,7 @@ export function mount(page){
     if(!T)return;
     const whole=facts(tool,values(),clearance(),"hel"),test=facts(tool,values(),clearance(),"prove");
     const own=tool.fields.filter(f=>f.measured&&(values()[f.key]??"")==="").length;
-    one("info").textContent=`Verktøyet: ${nb(whole.size[0],0)} × ${nb(whole.size[1],0)} × ${nb(whole.size[2],0)} mm${whole.plates>1?` i ${whole.plates} plater`:""}, høyst ${nb(whole.cm3*1.27,0)} g. Prøvebiten: ${nb(Math.max(1,test.cm3*1.27),0)} g.${own?` ${own} mål er fortsatt eksempeltall.`:""}`;
+    one("info").textContent=`Verktøyet: ${nb(whole.size[0],0)} × ${nb(whole.size[1],0)} × ${nb(whole.size[2],0)} mm${whole.plates>1?` i ${whole.plates} plater`:""}, høyst ${nb(whole.cm3*1.27,0)} g. Prøvebiten: ${nb(Math.max(1,test.cm3*1.27),0)} g.${own?` ${own} mål er fortsatt eksempeltall.`:""}${Math.max(...whole.size)>220?" Lengre enn 220 mm: sjekk at det får plass på skriveren.":""}`;
   }
   const lock=()=>{for(const button of page.querySelectorAll("[data-get]"))button.disabled=!one("accept").checked};
   const save=()=>write(data);
