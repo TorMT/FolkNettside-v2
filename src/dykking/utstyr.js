@@ -1,16 +1,17 @@
 // The equipment page: what each part does, shown in drawings the reader can work.
-import {PART_NOTE,railHTML,figureHTML,mountFigure,animate,reducedMotion,num,esc} from "./dive-part.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {gearStageHTML,mountGearStage} from "./gear-stage.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {GEAR_SCENES} from "./gear-scenes.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {noteGear,noteVisit} from "./portal-progress.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {nextHTML,drillHTML,linkTo} from "./portal-links.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {pressureAt,volumeAt} from "./dive-physics.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {airPlace,valveWorks,twinset,VALVES} from "./utstyr-logic.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {VEST_PARTS,vestPoint,VALVE_TEXT,AIR_TEXT} from "./utstyr-data.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {vestSVG,wingPath,jacketPath,leadPath,FLOW} from "./utstyr-vest.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {diverSceneSVG,diverMarkup,badgeMarkup,valveAt} from "./utstyr-diver.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {steps,mark,gearHTML,mountGear} from "./utstyr-gear.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {secondStageSVG,firstStageSVG,drysuitSVG,suitPath,twinsetSVG} from "./utstyr-art.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
+import {PART_NOTE,railHTML,figureHTML,mountFigure,animate,reducedMotion,num,esc} from "./dive-part.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {gearStageHTML,mountGearStage} from "./gear-stage.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {GEAR_SCENES} from "./gear-scenes.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {noteGear,noteVisit} from "./portal-progress.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {nextHTML,drillHTML,linkTo} from "./portal-links.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {pressureAt,volumeAt} from "./dive-physics.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {airPlace,valveWorks,twinset,VALVES} from "./utstyr-logic.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {VEST_PARTS,vestPoint,VALVE_TEXT,AIR_TEXT} from "./utstyr-data.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {vestSVG,wingPath,jacketPath,leadPath,FLOW} from "./utstyr-vest.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {diverSceneSVG,diverMarkup,badgeMarkup,valveAt} from "./utstyr-diver.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {steps,mark,gearHTML,mountGear} from "./utstyr-gear.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {guideHTML,mountGuide} from "./utstyrsguide.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {secondStageSVG,firstStageSVG,drysuitSVG,suitPath,twinsetSVG} from "./utstyr-art.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
 
 const button=(name,value,text,pressed)=>`<button type="button" class="dy-button" data-dy-${name}="${value}"${pressed===undefined?"":` aria-pressed="${pressed}"`}>${text}</button>`;
 const row=(label,buttons)=>`<div class="dy-utstyr-row" role="group" aria-label="${label}">${buttons}</div>`;
@@ -69,7 +70,7 @@ export function pageHTML(){
         <p>Her går høyre side til hovedpusteventilen og venstre til reserven. Slanger til vest, drakt og manometer er utelatt.</p>`))+
     gearHTML(section);
   return `<main class="dy dy-page dy-page-utstyr" id="main" tabindex="-1" lang="nb">${railHTML("utstyr")}${gearStageHTML()}
-    <div class="dy-page-body">${menuHTML}${body}</div>${nextHTML("utstyr")}<p class="dy-page-note">${PART_NOTE}</p></main>`;
+    <div class="dy-page-body">${menuHTML}${body}${guideHTML()}</div>${nextHTML("utstyr")}<p class="dy-page-note">${PART_NOTE}</p></main>`;
 }
 
 const bubbles=(at,time,count=7,rise=110)=>Array.from({length:count},(_,i)=>{
@@ -111,6 +112,8 @@ export function mount(root,{del=""}={}){
     const shown=menu.find(item=>item.getAttribute("aria-expanded")==="true");
     if(shown&&shown.hidden)open("",false);
   }}));
+  // The guide has its own section for some ids that are also old links to a drawing.
+  cleanups.push(mountGuide(root,{del:linked?"":del,calm}));
   return ()=>cleanups.splice(0).forEach(done=>done());
 
   function vest(){

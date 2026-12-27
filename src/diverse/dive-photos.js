@@ -1,5 +1,5 @@
-import {t} from "./dive-i18n.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {diveFeatureKind,diveFeaturePoint} from "./dive-core.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
+import {t} from "./dive-i18n.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {diveFeatureKind,diveFeaturePoint} from "./dive-core.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
 
 // Freely licensed photos from Wikimedia Commons can be shown inline. Google does
 // not allow its image results to be embedded, so those open as an ordinary search.

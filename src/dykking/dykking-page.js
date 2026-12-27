@@ -1,9 +1,9 @@
 // The front page of the diving section: one part per depth, with a gauge that
 // follows the reader down.
-import {createDiverScene} from "./hub-scene.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {railHTML} from "./dive-part.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {progressOf,resume,noteVisit,trainingOf} from "./portal-progress.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {DIVE_SECTIONS,depthAtScroll,waterAt} from "./dykking-sections.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
+import {createDiverScene} from "./hub-scene.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {railHTML} from "./dive-part.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {progressOf,resume,noteVisit,trainingOf} from "./portal-progress.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {DIVE_SECTIONS,depthAtScroll,waterAt} from "./dykking-sections.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const num=(value,digits)=>value.toLocaleString("nb-NO",{minimumFractionDigits:digits,maximumFractionDigits:digits});
@@ -37,6 +37,7 @@ export function dykkingPageHTML(){
     ${railHTML()}
     <header class="dy-top"><h1>Dykking</h1>
       <p>Kart, utstyr, teknikk og øving til eksamen på ett sted. Bla nedover, så følger dykkeren og måleren dybden.</p>
+      <a class="dy-first-aid" href="#/dykking/forstehjelp">Førstehjelp ved ulykke</a>
       ${on?`<a class="dy-resume" href="${esc(on.href)}">Fortsett der du slapp <span>${esc(on.text)}</span></a>`:""}</header>
     <div class="dy-scene" data-dy-scene aria-hidden="true"><img src="./assets/scenes/dykking-dykker.webp" alt="" decoding="async"><canvas data-dy-diver></canvas><canvas data-dy-breath></canvas></div>
     <div class="dy-water">

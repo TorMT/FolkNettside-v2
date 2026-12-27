@@ -44,7 +44,7 @@ export function limpLegs(pitch,up){
 
 /**
  * A practice manikin, head and trunk only, lying on its back with the head toward +X and its back on y=0.
- * `set(press, rise)` pushes the chest down or lets it swell, both 0 to 1.
+ * `set(press, rise, tilt)` pushes the chest down, lets it swell and tips the head back, each 0 to 1.
  */
 export function createManikin(T,sea){
   const group=new T.Group(),own=[];
@@ -60,12 +60,16 @@ export function createManikin(T,sea){
   add(new T.CylinderGeometry(.11,.11,.05,28).rotateZ(Math.PI/2),seam,-.235,.092,0,1,.82,1.25,trunk);
   add(new T.SphereGeometry(.026,16,12),seam,.08,.2,0,1,.25,1,trunk);
   add(new T.CylinderGeometry(.05,.055,.1,20).rotateZ(Math.PI/2),skin,.3,.1,0);
-  add(new T.SphereGeometry(1,32,24),skin,.43,.115,0,.12,.105,.095);
-  add(new T.SphereGeometry(.018,14,10),skin,.43,.222,0,1.5,1,.8);
-  add(new T.SphereGeometry(.022,14,10),seam,.385,.212,0,.6,.35,1);
-  for(const side of [-1,1])add(new T.SphereGeometry(.012,12,8),seam,.472,.212,side*.033,.5,.3,1.3);
+  // The head turns on the neck, so that the chin can be lifted.
+  const pivot=new T.Group();pivot.position.set(.36,.03,0);group.add(pivot);
+  const head=(geometry,mat,x,y,z,sx,sy,sz)=>add(geometry,mat,x-.36,y-.03,z,sx,sy,sz,pivot);
+  head(new T.SphereGeometry(1,32,24),skin,.43,.115,0,.12,.105,.095);
+  head(new T.SphereGeometry(.022,14,10),skin,.43,.225,0,1.6,1.25,.8);
+  head(new T.SphereGeometry(.03,14,10),skin,.36,.178,0,1,.8,1.2);
+  head(new T.SphereGeometry(.024,14,10),seam,.39,.212,0,.55,.35,1.1);
+  for(const side of [-1,1])head(new T.SphereGeometry(.012,12,8),seam,.472,.212,side*.033,.5,.3,1.3);
   return {group,
-    set(press,rise){trunk.scale.y=1-press*.22+rise*.12},
+    set(press,rise,tilt=0){trunk.scale.y=1-press*.22+rise*.12;pivot.rotation.z=-.35*tilt},
     dispose(){own.forEach(o=>o.dispose())},
   };
 }

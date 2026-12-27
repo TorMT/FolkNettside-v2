@@ -1,7 +1,7 @@
 // Holtrop & Mennen (1982), "An approximate power prediction method", Int. Shipbuilding Progress 29.
 // Checked against the paper's worked example in tests/holtrop.test.mjs.
 // SI units; lcb in percent of the waterline length, positive forward of mid length.
-import {ittc1957} from "./ittc1957.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
+import {ittc1957} from "./ittc1957.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
 
 export function holtropMennen({
   length,breadth,draft,draftForward=draft,volume,lcb,midshipCoefficient,waterplaneCoefficient,

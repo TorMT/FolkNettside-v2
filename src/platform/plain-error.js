@@ -1,6 +1,6 @@
 /** Turns error messages from the browser and from shared services into plain Norwegian.
  *  The thrown messages are kept as they are, because other code compares against them. */
-import {accountMessage} from "../settings/messages.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
+import {accountMessage} from "../settings/messages.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
 
 const TABLE=[
   [/failed to fetch|networkerror|load failed|network request failed|could not reach/i,"Får ikke kontakt med serveren. Sjekk nettet og prøv igjen."],

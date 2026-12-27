@@ -1,9 +1,9 @@
-import {getGoogleSessionSnapshot,subscribeGoogleSession} from "../platform/google-session.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {readAccountVault,writeAccountVault,encryptAccountVault,decryptAccountVault,validateAccountVaultFolder} from "../platform/account-vault-sync.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {addDiveEntry,createDiveEntry,deleteDiveEntry,diveLogStats,mergeDiveLogs,newDiveLog,validateDiveLog,visibleDiveEntries} from "./dive-log-model.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {reconcileDiveLogLocalWrite} from "./dive-log-local-sync.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
+import {getGoogleSessionSnapshot,subscribeGoogleSession} from "../platform/google-session.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {readAccountVault,writeAccountVault,encryptAccountVault,decryptAccountVault,validateAccountVaultFolder} from "../platform/account-vault-sync.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {addDiveEntry,createDiveEntry,deleteDiveEntry,diveLogStats,mergeDiveLogs,newDiveLog,validateDiveLog,visibleDiveEntries} from "./dive-log-model.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {reconcileDiveLogLocalWrite} from "./dive-log-local-sync.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
 
-import {diveLocale,num,t} from "./dive-i18n.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
+import {diveLocale,num,t} from "./dive-i18n.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
 
 const PURPOSE="dive-log";
 const STORAGE="folk-v2-dive-log-v1";

@@ -1,4 +1,4 @@
-import {escapeHTML} from "../viewers/utils.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
+import {escapeHTML} from "../viewers/utils.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
 
 /** The main menu. The same entries are used in the header, in the phone menu and on the front page. */
 export const PRIMARY_NAV=[
@@ -67,7 +67,7 @@ export function updateAccountChip(root,{account={},folkAccount={}}={}){
 export function renderTopShell(active,{account={},folkAccount={},courseUpdates=0,brand="FolkNettside",primary=PRIMARY_NAV,secondary=SECONDARY_NAV,signIn=true}={}){
   const exact=[...primary,...secondary].some(item=>item.id===active)?active:PARENT[active]||active;
   const parent=PARENT[active]||active;
-  const button=(item,current)=>`<button type="button" data-go="${item.route}"${item.id===current?' class="active" aria-current="page"':""}>${escapeHTML(item.label)}${item.id==="courses"?courseUpdateCounter(courseUpdates):""}</button>`;
+  const button=(item,current,line)=>`<button type="button" data-go="${item.route}"${item.id===current?' class="active" aria-current="page"':""}>${escapeHTML(item.label)}${item.id==="courses"?courseUpdateCounter(courseUpdates):""}${line&&item.id===current?'<span class="nav-line" aria-hidden="true"></span>':""}</button>`;
   const {signedIn,text}=accountChip(account,folkAccount);
   const accountName=escapeHTML(text);
   const inHeader=primary.some(item=>item.id===exact)?exact:parent;
@@ -75,7 +75,7 @@ export function renderTopShell(active,{account={},folkAccount={},courseUpdates=0
   return `<button type="button" class="skip-to-content" data-skip-content>Hopp til innholdet</button>
   <header class="topbar">
     <button type="button" class="brand" id="home" aria-label="${escapeHTML(brand)}, til forsiden"><span class="brand-mark" aria-hidden="true"></span>${escapeHTML(brand)}</button>
-    <nav class="nav" aria-label="Hovedmeny">${primary.map(item=>button(item,inHeader)).join("")}</nav>
+    <nav class="nav" aria-label="Hovedmeny">${primary.map(item=>button(item,inHeader,true)).join("")}</nav>
     <div class="top-actions">
       <button type="button" class="icon-btn" data-search-open aria-label="Søk">${icon("search")}</button>
       ${signIn?`<button type="button" class="icon-btn top-settings" data-go="/settings" aria-label="Innstillinger">${icon("settings")}</button>

@@ -1,0 +1,469 @@
+// Shows gear being put together, one step of data at a time. The GLB holds everything assembled, one
+// node per part; a step says which parts are there, which glide in, which hoses grow and what lights up.
+// Draws only while something moves and the canvas is on screen.
+import {underWater} from "./water-light.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+
+const ACCENT=0xffb35c,FOV=30,TAN=Math.tan(FOV/2*Math.PI/180),DEG=Math.PI/180;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+/** How far a move timed [from,to] has come at u, eased. */
+export const progress=(u,at=[0,1])=>ease(clamp((u-at[0])/Math.max(.001,at[1]-at[0])));
+const names=list=>(list||[]).map(item=>typeof item==="string"?item:item.part);
+
+/** Writes out `have`, so any step can be shown on its own. "prev" (the default) is what the step before ended with. */
+export function resolveSteps(steps){
+  let held=[];
+  return steps.map(step=>{
+    const have=step.have==="all"?"all":Array.isArray(step.have)?step.have.flatMap(item=>item==="prev"?held:[item]):held;
+    const gone=new Set(names(step.out));
+    if(have!=="all"&&!step.aside)held=[...new Set([...have,...names(step.in),...names(step.grow)])].filter(name=>!gone.has(name));
+    return {...step,have:have==="all"?"all":[...new Set(have)]};
+  });
+}
+/** Where one part is at progress u: {visible,p,drawn,fade}. p is how far it has glided in, drawn how much of a hose there is. */
+export function partStateAt(step,name,u){
+  const move=step.in?.find(item=>item.part===name),grow=step.grow?.find(item=>item.part===name),out=step.out?.find(item=>item.part===name);
+  const there=step.have==="all"||step.have?.includes(name)||step.glow?.includes(name)||step.spin?.some(item=>item.part===name);
+  const state={visible:Boolean(there||move||grow||out),p:1,drawn:1,fade:1};
+  if(move)state.p=progress(u,move.at||[0,.6]);
+  if(step.off?.[name])state.visible=true;
+  if(grow){state.drawn=progress(u,grow.at||[.3,1]);state.visible=state.drawn>0}
+  if(out){state.p=1-progress(u,out.at||[.2,.9]);state.fade=clamp(state.p*3);state.visible=state.fade>.02}
+  return state;
+}
+
+const buffers=new Map();
+const bytesOf=url=>{
+  if(!buffers.has(url))buffers.set(url,fetch(url).then(r=>{if(!r.ok)throw new Error(`Fant ikke modellen (${r.status})`);return r.arrayBuffer()})
+    .catch(error=>{buffers.delete(url);throw error}));
+  return buffers.get(url);
+};
+const nameOf=mesh=>{
+  for(let node=mesh;node;node=node.parent){const name=node.userData?.body||node.userData?.name;if(name)return name}
+  return mesh.name;
+};
+const isHose=name=>/^Slange(?!strikk|r$|hylser|kobling)|^Vingeslange/.test(name);
+
+export function createMontering(T,canvas,{url,labels=null,data=null}={}){
+  const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),list=a=>V(a[0],a[1],a[2]);
+  // Throws at once without WebGL, before anything is downloaded.
+  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
+  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(FOV,1,.05,60),root=new T.Group();
+  scene.add(root);
+  // A few glowing walls stand in for a room, so that steel and chrome have something to mirror.
+  {
+    const room=new T.Scene(),pmrem=new T.PMREMGenerator(renderer);
+    room.background=new T.Color(0x24485a);
+    for(const [colour,strength,x,y,z,size] of [[0xffffff,3.2,0,6,1,7],[0xbfe2f2,1.6,-6,1,3,5],[0xffe6cc,1.1,6,0,2,4],[0x9fc4d8,.8,0,0,-6,8],[0x0a2430,1,0,-6,0,12]]){
+      const wall=new T.Mesh(new T.PlaneGeometry(size,size),new T.MeshBasicMaterial({color:new T.Color(colour).multiplyScalar(strength),side:T.DoubleSide}));
+      wall.position.set(x,y,z);wall.lookAt(0,0,0);room.add(wall);
+    }
+    scene.environment=pmrem.fromScene(room,.03).texture;scene.environmentIntensity=.75;pmrem.dispose();
+    room.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});
+  }
+  const key=new T.DirectionalLight(0xffffff,1.6);key.position.set(1.5,2.5,3);
+  const rim=new T.DirectionalLight(0xbfe4ff,1.8);rim.position.set(-3,1.5,-2.5);
+  scene.add(key,rim,new T.HemisphereLight(0xd8efff,0x0b2b3a,.45));
+
+  const parts=new Map(),extras=new T.Group(),arrows=new T.Group(),particles=new T.Group();
+  root.add(extras,arrows,particles);
+  let step=null,u=1,duration=2.4,since=9,playing=false,frame=0,last=0,visible=true,disposed=false,loaded=false,clock=0;
+  let width=1,height=1,turnAz=0,turnEl=0,pending=null,layout=null,tags=[],body=null;
+  const now={to:V(),az:0,el:0,d:3},goal={to:V(),az:0,el:0,d:3};
+
+  async function load(){
+    const loader=new T.GLTFLoader();loader.setMeshoptDecoder(T.MeshoptDecoder);
+    const buffer=data||await bytesOf(url);
+    const gltf=await loader.parseAsync(buffer.slice(0),"");
+    if(disposed)return;
+    gltf.scene.updateMatrixWorld(true);
+    const groups=new Map();
+    gltf.scene.traverse(o=>{if(o.isMesh){const name=nameOf(o);(groups.get(name)||groups.set(name,[]).get(name)).push(o)}});
+    for(const [name,meshes] of groups){
+      const box=new T.Box3();
+      for(const mesh of meshes)box.expandByObject(mesh);
+      const pivot=new T.Group(),centre=box.getCenter(V()),mats=new Map();
+      pivot.position.copy(centre);root.add(pivot);pivot.updateMatrixWorld(true);
+      for(const mesh of meshes){
+        pivot.attach(mesh);
+        const scale=mesh.getWorldScale(V()).x||1;
+        const own=material=>{
+          if(!mats.has(material)){
+            const copy=material.clone();copy.emissive=new T.Color(ACCENT);copy.emissiveIntensity=0;copy.side=T.DoubleSide;
+            underWater(copy,{unit:1/scale,light:0});
+            copy.userData.base={opacity:copy.opacity,transparent:copy.transparent,depthWrite:copy.depthWrite};
+            mats.set(material,copy);
+          }
+          return mats.get(material);
+        };
+        mesh.material=Array.isArray(mesh.material)?mesh.material.map(own):own(mesh.material);
+        if(isHose(name))mesh.geometry=mesh.geometry.clone();
+      }
+      const size=box.getSize(V());
+      parts.set(name,{name,pivot,meshes,mats:[...mats.values()],centre,box,size,hose:isHose(name)?meshes[0]:null,flow:null});
+    }
+    loaded=true;
+    const first=pending;pending=null;
+    if(first)show(...first);
+    resize();
+  }
+
+  // Points along a hose: the middle of the ring of vertices drawn last. Hose meshes are never reordered.
+  function hosePoint(part,f){
+    const mesh=part.hose,{index,attributes:{position}}=mesh.geometry,count=index?index.count:position.count;
+    const span=Math.min(count,48),start=Math.floor(clamp(f*count-span/2,0,count-span)/3)*3,sum=V(),p=V();
+    for(let i=start;i<start+span;i++)sum.add(p.fromBufferAttribute(position,index?index.getX(i):i));
+    mesh.updateWorldMatrix(true,false);
+    return sum.multiplyScalar(1/span).applyMatrix4(mesh.matrixWorld);
+  }
+  const drawPart=(mesh,f)=>{
+    const g=mesh.geometry,count=g.index?g.index.count:g.attributes.position.count;
+    g.setDrawRange(0,f>=1?Infinity:Math.floor(count*f/3)*3);
+  };
+  /** A bright skin over a hose, drawn from the first stage as far as f. */
+  function flowOf(part){
+    if(part.flow)return part.flow;
+    const material=new T.MeshBasicMaterial({color:ACCENT,transparent:true,opacity:.92,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});
+    const meshes=part.meshes.map(mesh=>{const skin=new T.Mesh(mesh.geometry.clone(),material);skin.position.copy(mesh.position);skin.quaternion.copy(mesh.quaternion);skin.scale.copy(mesh.scale);part.pivot.add(skin);return skin});
+    const bead=new T.Mesh(new T.SphereGeometry(.014,12,8),new T.MeshBasicMaterial({color:0xfff1dc}));root.add(bead);
+    return part.flow={meshes,bead,material};
+  }
+
+  const boxOf=(wanted,offsets)=>{
+    const box=new T.Box3();
+    for(const name of wanted){
+      const part=parts.get(name);
+      if(!part)continue;
+      const moved=offsets?.get(name);
+      if(moved){const half=part.size.clone().multiplyScalar(moved.scale/2);box.expandByPoint(moved.at.clone().sub(half)).expandByPoint(moved.at.clone().add(half))}
+      else box.union(offsets||!step.off?.[name]?part.box:part.box.clone().translate(list(step.off[name])));
+    }
+    return box;
+  };
+  /** The parts laid out in a grid facing the camera, each about the same size, for "Dette trenger du". */
+  function layOut(items){
+    const found=items.map((item,i)=>({...item,number:i+1,parts:item.parts.filter(name=>parts.has(name))})).filter(item=>item.parts.length);
+    const aspect=width/height,cols=Math.max(2,Math.min(found.length,Math.round(Math.sqrt(found.length*aspect*.95)))),rows=Math.ceil(found.length/cols);
+    const cell=.3,offsets=new Map(),spots=[];
+    found.forEach((item,i)=>{
+      const box=boxOf(item.parts),centre=box.getCenter(V()),size=box.getSize(V());
+      const row=Math.floor(i/cols),inRow=Math.min(cols,found.length-row*cols);
+      const at=V((i%cols-(inRow-1)/2)*cell,((rows-1)/2-row)*cell*1.18,0);
+      const scale=clamp(cell*.82/Math.max(size.x,size.y,size.z*.8),.2,5);
+      for(const name of item.parts){
+        const part=parts.get(name);
+        offsets.set(name,{at:part.centre.clone().sub(centre).multiplyScalar(scale).add(at),scale});
+      }
+      spots.push({item,at:at.clone().add(V(0,-cell*.5,0))});
+    });
+    const box=new T.Box3(V(-cols*cell/2,-rows*cell*1.18/2,-.05),V(cols*cell/2,rows*cell*1.18/2,.05));
+    return {offsets,spots,box};
+  }
+
+  function frameCamera(){
+    if(!step)return;
+    const narrow=width/height<.9,cam={az:0,el:0,pad:1.12,...step.cam,...(narrow?step.narrow:null)},aspect=width/height;
+    goal.az=cam.az*DEG;goal.el=cam.el*DEG;
+    let box=null;
+    if(layout)box=layout.box;
+    else if(!cam.d){
+      const wanted=cam.fit||(step.have==="all"?[...parts.keys()]:[...step.have,...names(step.in),...names(step.grow)]);
+      box=boxOf(wanted);
+      if(box.isEmpty())box=boxOf(parts.keys());
+    }
+    if(box){
+      box.getCenter(goal.to);
+      // How large the box is as seen from this side.
+      const look=V(Math.sin(goal.az)*Math.cos(goal.el),Math.sin(goal.el),Math.cos(goal.az)*Math.cos(goal.el));
+      const right=V(Math.cos(goal.az),0,-Math.sin(goal.az)),up=look.clone().cross(right);
+      let w=0,h=0,deep=0;
+      for(let i=0;i<8;i++){
+        const corner=V(i&1?box.max.x:box.min.x,i&2?box.max.y:box.min.y,i&4?box.max.z:box.min.z).sub(goal.to);
+        w=Math.max(w,Math.abs(corner.dot(right)));h=Math.max(h,Math.abs(corner.dot(up)));deep=Math.max(deep,corner.dot(look));
+      }
+      goal.d=Math.max(.42,(Math.max(h/TAN,w/(TAN*aspect)))*cam.pad+deep);
+    }else{
+      const to=Array.isArray(cam.to)?list(cam.to):parts.get(cam.to)?.centre.clone()||V(0,-.2,0);
+      goal.to.copy(to);goal.d=cam.d*(aspect<1?Math.pow(1/aspect,.7):1);
+    }
+    if(cam.shift)goal.to.add(list(cam.shift));
+  }
+
+  function clearGroup(group){
+    for(const child of [...group.children]){child.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});group.remove(child)}
+  }
+  // Things the models do not hold: a buoy, a knife, a torch. Simple shapes are enough to show the place.
+  function makeProps(){
+    clearGroup(extras);
+    for(const prop of step.props||[]){
+      const [a,b=a,c=a]=prop.size;
+      const geometry=prop.shape==="box"?new T.BoxGeometry(a,b,c):prop.shape==="ball"?new T.SphereGeometry(a,20,14):
+        prop.shape==="line"?new T.TubeGeometry(new T.CatmullRomCurve3(prop.points.map(list)),90,a,10):
+        prop.shape==="ring"?new T.TorusGeometry(a,b,10,40):new T.CapsuleGeometry(a,b,6,16);
+      const mesh=new T.Mesh(geometry,new T.MeshStandardMaterial({color:prop.color??ACCENT,roughness:.55,emissive:new T.Color(prop.color??ACCENT),emissiveIntensity:.25}));
+      if(prop.shape!=="line")mesh.position.copy(list(prop.pos));
+      if(prop.rot)mesh.rotation.set(...prop.rot.map(v=>v*DEG));
+      mesh.userData={name:prop.name,pos:prop.pos?list(prop.pos):list(prop.points.at(-1))};
+      extras.add(mesh);
+    }
+  }
+  // The jointed diver of the drills, standing on land without any gear of its own, faint enough to see through.
+  // It shows what goes over a shoulder and behind the neck. "forward" holds the arms ahead, out of the way
+  // of cylinders at the sides.
+  const OWN=/^(Finne|Fin|Maske|Vinge|Ryggplate|Flaske|Forstetrinn|Inflator|Computer|Stropper|Spenner|Vekt|Hovedventil|Reserve|Hette|Knebeskyttere|Larlommer)/;
+  let diver=null,loading=null;
+  async function makeBody(){
+    loading||=import("./dykker3d.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75").then(({createDiver})=>createDiver({T,suit:"#8fb4c8",panel:"#8fb4c8"})).then(made=>{
+      if(disposed)return made.dispose();
+      diver=made;body=made.group;
+      // Where the diver's own backplate is, ours takes its place.
+      pose("down");
+      const plate=new T.Box3();
+      for(const [name,meshes] of Object.entries(made.meshes))if(name==="Ryggplate")for(const mesh of meshes)plate.expandByObject(mesh);
+      made.anchor=plate.isEmpty()?V():V(0,-.22,.008).sub(plate.getCenter(V()));
+      const material=new T.MeshStandardMaterial({color:0xa9cbdc,transparent:true,opacity:.3,roughness:.85,emissive:0x16404f,emissiveIntensity:.5});
+      for(const [name,meshes] of Object.entries(made.meshes))for(const mesh of meshes){
+        if(OWN.test(name))mesh.removeFromParent();
+        else{mesh.material=material;mesh.renderOrder=3}
+      }
+      root.add(body);
+    }).catch(error=>console.warn("Body unavailable",error));
+    await loading;
+    if(!diver||disposed||!step?.body)return;
+    pose(String(step.body));draw();
+  }
+  function pose(kind){
+    const at=diver.anchor||V(),forward=kind==="forward";
+    // Standing upright: the legs straight down, in the diver's own frame where up is +Z.
+    const legs=[1,-1].map(s=>[s*.1,0,-.46,s*.11,0,-.88,0,-1,0,0,0,-1,0]);
+    const stand={position:at.toArray(),pitch:90,kick:0,legs};
+    diver.body(stand);
+    diver.body({...stand,look:diver.at("Feste nese").add(V(0,.7,1.5))});
+    for(const [side,x] of [["V",1],["H",-1]]){
+      const p=(forward?V(x*.13,-.1,.56):V(x*.33,-.66,.13)).add(diver.anchor?V():at);
+      diver.arm(side,{p,q:diver.handQuat(side,forward?V(0,0,1):V(0,-1,0),forward?V(-x,0,0):V(-x,0,0)),elbow:forward?V(x,-.6,0):V(x,0,-.6)});
+    }
+  }
+  function makeArrows(){
+    clearGroup(arrows);
+    // Arrows keep about the same size on screen, however close the camera is.
+    const k=clamp(goal.d/1.8,.3,1.2);
+    for(const arrow of [step.arrow].flat().filter(Boolean)){
+      const group=new T.Group(),material=new T.MeshBasicMaterial({color:ACCENT,depthTest:false,transparent:true});
+      const head=new T.Mesh(new T.ConeGeometry(.018*k,.048*k,20),material);
+      if(arrow.around){
+        const part=parts.get(arrow.around);
+        if(!part&&!arrow.at){material.dispose();continue}
+        const axis=list(arrow.axis||[0,0,1]).normalize(),dir=arrow.dir||1,sides=part?[part.size.x,part.size.y,part.size.z].sort((a,b)=>b-a):[.1,.1];
+        const radius=arrow.radius||sides[1]*.62+.012,arc=Math.PI*1.5;
+        const ring=new T.Mesh(new T.TorusGeometry(radius,.0055*k,8,48,arc),material);
+        const tip=dir>0?arc:0;
+        head.position.set(Math.cos(tip)*radius,Math.sin(tip)*radius,0);
+        head.rotation.z=dir>0?tip:tip+Math.PI;
+        group.add(ring,head);
+        group.quaternion.setFromUnitVectors(V(0,0,1),axis);
+        group.position.copy(arrow.at?list(arrow.at):part.centre);
+      }else{
+        const from=list(arrow.from),to=list(arrow.to),way=to.clone().sub(from),long=way.length();
+        const shaft=new T.Mesh(new T.CylinderGeometry(.0065*k,.0065*k,Math.max(.01,long-.04*k),10),material);
+        shaft.position.y=(long-.04*k)/2;head.position.y=long-.024*k;group.add(shaft,head);
+        group.position.copy(from);group.quaternion.setFromUnitVectors(V(0,1,0),way.normalize());
+      }
+      group.traverse(o=>{o.renderOrder=20});
+      arrows.add(group);
+    }
+  }
+  function makeParticles(){
+    clearGroup(particles);
+    const fx=typeof step.fx==="string"?{type:step.fx}:step.fx;
+    if(!fx)return;
+    const colour={bobler:0xd9f4ff,luft:0xffb35c,vann:0x7cc4f0,salt:0xffffff}[fx.type]??0xd9f4ff;
+    const from=fx.pos?list(fx.pos):parts.get(fx.at)?.centre.clone()||V();
+    const way=list(fx.dir||(fx.type==="bobler"?[0,1,0]:fx.type==="luft"?[0,0,1]:[0,-1,0])).normalize();
+    for(let i=0;i<22;i++){
+      const mesh=new T.Mesh(fx.type==="salt"?new T.BoxGeometry(.007,.007,.007):new T.SphereGeometry(.006+(i%3)*.002,10,8),
+        new T.MeshBasicMaterial({color:colour,transparent:true,opacity:.8}));
+      mesh.userData={from,way,seed:i/22,spread:V(Math.sin(i*12.9),Math.sin(i*4.7),Math.sin(i*7.3)),fx};
+      particles.add(mesh);
+    }
+  }
+  function moveParticles(){
+    for(const mesh of particles.children){
+      const {from,way,seed,spread,fx}=mesh.userData,t=(clock*(fx.speed||.55)+seed)%1;
+      mesh.position.copy(from).addScaledVector(way,t*(fx.length||.22)).addScaledVector(spread,.012+t*(fx.spread??.035));
+      mesh.material.opacity=.85*(1-t);
+      mesh.visible=u>=(fx.from||0)&&u<=(fx.to??1.01);
+    }
+  }
+
+  function makeTags(){
+    tags=[];
+    if(!labels)return;
+    labels.textContent="";
+    const add=(text,anchor,extra="")=>{
+      const element=document.createElement("span");element.className=`dy-mt-tag ${extra}`;element.innerHTML=text;labels.append(element);tags.push({element,anchor});
+    };
+    if(layout){
+      for(const {item,at} of layout.spots)add(`<b>${item.number}</b><i></i>`,()=>at,"is-laid"),tags.at(-1).element.querySelector("i").textContent=item.short||item.name;
+      return;
+    }
+    for(const tag of step.tag||[]){
+      const part=parts.get(tag.part),prop=extras.children.find(mesh=>mesh.userData.name===tag.part);
+      const fixed=tag.pos?list(tag.pos):null;
+      if(!part&&!prop&&!fixed)continue;
+      add("",fixed?()=>fixed:prop?()=>prop.userData.pos:tag.end!==undefined&&part.hose?()=>hosePoint(part,tag.end):()=>part.pivot.position);
+      tags.at(-1).element.textContent=tag.text;
+    }
+  }
+  function placeTags(){
+    const taken=[],p=V();
+    for(const {element,anchor} of tags){
+      p.copy(anchor()).project(camera);
+      const x=(p.x+1)/2*width,y=(1-p.y)/2*height,w=element.offsetWidth,h=element.offsetHeight;
+      const laid=element.classList.contains("is-laid");
+      let left=clamp(x-w/2,4,width-w-4),top=clamp(laid?y-h/2:y-h-14,4,height-h-4);
+      // Two names never cover each other.
+      for(let i=0;i<8;i++){
+        const hit=taken.find(box=>left<box.x+box.w&&left+w>box.x&&top<box.y+box.h&&top+h>box.y);
+        if(!hit)break;
+        top=hit.y+hit.h+2;
+      }
+      taken.push({x:left,y:top,w,h});
+      element.style.transform=`translate(${left.toFixed(1)}px,${top.toFixed(1)}px)`;
+      element.hidden=p.z>1;
+    }
+  }
+
+  function apply(){
+    if(!step)return;
+    // The new parts shine for a moment after they arrive, then keep a faint glow.
+    const pulse=clamp(1-(since-duration)/1.4),fresh=new Set([...names(step.in),...names(step.grow)]);
+    const lit=new Set(step.glow||[]),ghost=new Set(step.ghost||[]);
+    for(const part of parts.values()){
+      const {pivot,name}=part;
+      let state=partStateAt(step,name,u);
+      const laid=layout?.offsets.get(name);
+      if(layout)state={visible:Boolean(laid),p:1,drawn:1,fade:1};
+      pivot.visible=state.visible;
+      if(part.flow){part.flow.meshes.forEach(m=>{m.visible=false});part.flow.bead.visible=false}
+      if(!state.visible)continue;
+      pivot.position.copy(laid?laid.at:part.centre);pivot.scale.setScalar(laid?laid.scale:1);pivot.quaternion.identity();
+      const move=step.in?.find(item=>item.part===name),out=step.out?.find(item=>item.part===name);
+      if(step.off?.[name]&&!layout)pivot.position.add(list(step.off[name]));
+      if(move?.from)pivot.position.addScaledVector(list(move.from),1-state.p);
+      if(out?.to)pivot.position.addScaledVector(list(out.to),1-state.p);
+      if(move?.turn)pivot.quaternion.setFromAxisAngle(list(move.turn.axis).normalize(),move.turn.deg*DEG*(1-state.p));
+      for(const spin of step.spin||[])if(spin.part===name){
+        const p=progress(u,spin.at||[.55,1]);
+        pivot.quaternion.multiply(new T.Quaternion().setFromAxisAngle(list(spin.axis).normalize(),-spin.turns*Math.PI*2*(1-p)));
+      }
+      if(part.hose)for(const mesh of part.meshes)drawPart(mesh,state.drawn);
+      // Without movement the mark stays, so it is still clear what is new.
+      const glow=lit.has(name)?.34:fresh.has(name)?(still()?.34:.5*pulse):0;
+      const faint=ghost.has(name);
+      for(const material of part.mats){
+        const base=material.userData.base,opacity=base.opacity*(faint?.13:1)*state.fade;
+        const transparent=base.transparent||opacity<.999;
+        if(material.transparent!==transparent){material.transparent=transparent;material.needsUpdate=true}
+        material.opacity=opacity;material.depthWrite=transparent?!faint&&base.depthWrite&&opacity>.6:base.depthWrite;
+        material.emissiveIntensity=faint?0:glow;
+      }
+    }
+    // A part carried on the end of a growing hose, and the gas running through hoses.
+    for(const grow of step.grow||[]){
+      const hose=parts.get(grow.part),end=parts.get(grow.carry);
+      if(!hose?.hose||!end||layout)continue;
+      const f=progress(u,grow.at||[.3,1]);
+      end.pivot.visible=f>0;end.pivot.position.copy(end.centre).add(hosePoint(hose,f).sub(hosePoint(hose,1)));
+    }
+    for(const flow of step.flow||[]){
+      const part=parts.get(flow.part);
+      if(!part?.hose||layout)continue;
+      const f=progress(u,flow.at||[0,1]),skin=flowOf(part);
+      for(const mesh of skin.meshes){mesh.visible=f>0;drawPart(mesh,f)}
+      skin.bead.visible=f>0&&f<1;
+      if(skin.bead.visible)skin.bead.position.copy(hosePoint(part,f));
+    }
+    if(body)body.visible=Boolean(step.body);
+    for(const group of arrows.children)group.visible=u<.97||step.keepArrow!==false;
+  }
+
+  function render(){
+    const az=now.az+turnAz,el=clamp(now.el+turnEl,-1.45,1.45);
+    camera.position.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(now.d).add(now.to);
+    camera.lookAt(now.to);camera.updateMatrixWorld();
+    moveParticles();
+    renderer.render(scene,camera);
+    if(labels)placeTags();
+  }
+  const settled=()=>now.to.distanceToSquared(goal.to)<1e-7&&Math.abs(now.az-goal.az)+Math.abs(now.el-goal.el)+Math.abs(now.d-goal.d)<2e-3;
+  function glide(k){
+    now.to.lerp(goal.to,k);now.el+=(goal.el-now.el)*k;now.d+=(goal.d-now.d)*k;
+    now.az+=(goal.az-now.az)*k;
+  }
+  function tick(time){
+    frame=0;
+    const delta=last?Math.min(.05,(time-last)/1000):.016;last=time;clock+=delta;since+=delta;
+    if(playing){u=Math.min(1,u+delta/duration);if(u>=1)playing=false}
+    if(settled())glide(1);else glide(1-Math.exp(-delta*5));
+    apply();render();
+    if(playing||!settled()||particles.children.length&&!still()||step&&since<duration+1.5)queue();else last=0;
+  }
+  const still=()=>globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches??false;
+  const queue=()=>{if(!frame&&visible&&!disposed&&loaded&&!document.hidden)frame=requestAnimationFrame(tick)};
+  const draw=()=>{if(loaded&&!disposed){apply();render();queue()}};
+
+  function show(next,{instant=false}={}){
+    if(!loaded){pending=[next,{instant}];return}
+    const first=!step,changed=step!==next;
+    step=next;duration=step.hold||2.6;turnAz=turnEl=0;
+    layout=step.layout?layOut(step.layout):null;
+    if(changed){
+      if(step.body)makeBody();
+      makeProps();makeParticles();
+    }
+    frameCamera();if(changed)makeArrows();makeTags();
+    // Turn the short way round.
+    while(goal.az-now.az>Math.PI)now.az+=Math.PI*2;
+    while(now.az-goal.az>Math.PI)now.az-=Math.PI*2;
+    const calm=instant||still();
+    u=calm?1:0;playing=!calm;since=calm?99:0;
+    if(calm||first||layout)glide(1);
+    draw();
+  }
+  function seek(value){u=clamp(value);playing=false;since=99;glide(1);if(loaded){apply();render()}}
+  function replay(){
+    if(!step)return;
+    turnAz=turnEl=0;u=still()?1:0;playing=!still();since=still()?99:0;draw();
+  }
+  function turn(dx,dy){turnAz-=dx*.008;turnEl+=dy*.006;if(loaded)render()}
+  function resize(){
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    if(!w||!h)return;
+    width=w;height=h;
+    renderer.setPixelRatio(Math.min(1.75,globalThis.devicePixelRatio||1));renderer.setSize(w,h,false);
+    camera.aspect=w/h;camera.updateProjectionMatrix();
+    if(!loaded||!step)return;
+    if(layout){layout=layOut(step.layout);makeTags()}
+    frameCamera();glide(1);apply();render();queue();
+  }
+  const watcher=globalThis.IntersectionObserver?new IntersectionObserver(entries=>{visible=entries.at(-1).isIntersecting;last=0;queue()}):null;
+  watcher?.observe(canvas);
+  const wake=()=>{last=0;queue()};
+  document.addEventListener("visibilitychange",wake);
+
+  const ready=load();
+  return {ready,show,seek,replay,turn,resize,
+    /** Names of the parts in the model. */
+    parts:()=>[...parts.keys()],
+    has:name=>parts.has(name),
+    box:name=>parts.get(name)?.box,
+    dispose(){
+      disposed=true;cancelAnimationFrame(frame);watcher?.disconnect();document.removeEventListener("visibilitychange",wake);
+      if(labels)labels.textContent="";
+      diver?.dispose();
+      scene.traverse(o=>{o.geometry?.dispose();for(const m of [o.material].flat())m?.dispose?.()});
+      scene.environment?.dispose();renderer.dispose();renderer.forceContextLoss();
+    }};
+}

@@ -1,4 +1,4 @@
-import {PROPERTY_DEFINITIONS,categories,enrichElement,filterElements,formattedProperty,propertyValue,stateAtTemperature,uniqueValues} from "./periodic-table-core.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
+import {PROPERTY_DEFINITIONS,categories,enrichElement,filterElements,formattedProperty,propertyValue,stateAtTemperature,uniqueValues} from "./periodic-table-core.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
 
 let fixturePromise;
 export function loadPeriodicFixture(path="./data/periodic-table.json"){

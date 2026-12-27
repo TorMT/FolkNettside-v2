@@ -1,17 +1,21 @@
 // Where one page of the diving section points into another. A link is #/dykking/<page>?del=<piece>.
-import {esc} from "./dive-part.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {ALL_SESSIONS} from "./ovelser-data.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
+import {esc} from "./dive-part.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {ALL_SESSIONS} from "./ovelser-data.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
 
 export const linkTo=(part,del="")=>`#/dykking/${part}${del?`?del=${del}`:""}`;
 
 /** The order to learn in: what comes after each page, and why. */
 export const NEXT={
-  utstyr:{part:"teknikk",name:"Teknikk",why:"Nå vet du hva delene gjør. Se hvordan kroppen og utstyret virker sammen i vannet."},
+  utstyr:{part:"oppsett",name:"Oppsett",why:"Nå vet du hva delene gjør. Se hvordan de settes sammen, og hvor de skal sitte."},
+  oppsett:{part:"vedlikehold",name:"Vedlikehold",why:"Utstyret er satt sammen. Se hvordan det holdes i orden mellom dykkene."},
+  vedlikehold:{part:"teknikk",name:"Teknikk",why:"Når utstyret er i orden, kan du se hvordan kroppen og utstyret virker sammen i vannet."},
   teknikk:{part:"ovelser",name:"Øvelser",why:"Det du har prøvd på skjermen, må øves rolig i vannet."},
   ovelser:{part:"planlegg",name:"Planlegg dykket",why:"Ferdighetene trenger en plan som sier hvor lenge lufta rekker."},
   planlegg:{part:"eksamen",name:"Øv til eksamen",why:"Sjekk at utstyr, teknikk og planlegging sitter før teoriprøven."},
-  eksamen:{part:"gass",name:"Nitrox og gassblanding",why:"Når du kan luft, kan du se hva som endrer seg med mer oksygen i flaska."},
-  gass:{href:"#/diverse/diving",name:"Dykkekartet",why:"Finn stedet for neste dykk, og loggfør det etterpå."}
+  eksamen:{part:"forstehjelp",name:"Førstehjelp",why:"Alle som dykker bør kunne hjelpe når noe går galt."},
+  forstehjelp:{part:"gass",name:"Nitrox og gassblanding",why:"Rent oksygen kjenner du nå. Se hva mer oksygen i dykkeflaska endrer."},
+  gass:{part:"rebreather",name:"Rebreather",why:"Etter gassene kan du se et apparat som puster den samme gassen om igjen."},
+  rebreather:{href:"#/diverse/diving",name:"Dykkekartet",why:"Finn stedet for neste dykk, og loggfør det etterpå."}
 };
 export function nextHTML(part){
   const next=NEXT[part];

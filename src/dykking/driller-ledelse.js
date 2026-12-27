@@ -1,6 +1,6 @@
 // Drills for leading a dive: compass course, search patterns, the dive leader's standby and team work.
 // The texts and the geometry are here and shared with 3D. The drawings are plain maps and side views.
-import {circle,line,label,lerp,ease,rig,breathe,breath,n1} from "./driller-core.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
+import {circle,line,label,lerp,ease,rig,breathe,breath,n1} from "./driller-core.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
 
 // ---- Routes on the bottom ----
 // Points are [x,z] in metres; north is -z. A leg marked in `back` is a return that leaves no track.

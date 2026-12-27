@@ -1,8 +1,8 @@
 // Panels for a vessel that comes with its own calculation hull and ship data (today: Gunnerus).
 // Everything that is specific to the ship is read from the model config; nothing is typed in here.
-import {hullForm} from "../hydro/hull-form.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {holtropMennen} from "../resistance/holtrop.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {ittc1957,KNOT_TO_MPS} from "../resistance/ittc1957.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
+import {hullForm} from "../hydro/hull-form.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {holtropMennen} from "../resistance/holtrop.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {ittc1957,KNOT_TO_MPS} from "../resistance/ittc1957.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 export const no=(value,digits=1)=>Number.isFinite(value)?value.toFixed(digits).replace(".",","):"—";

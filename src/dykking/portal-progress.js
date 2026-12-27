@@ -1,8 +1,8 @@
 // What the reader has done in the diving section, from this browser only. Every read and write
 // survives blocked or broken storage; then nothing is remembered and nothing fails.
-import {DIVE_SECTIONS} from "./dykking-sections.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {LEVELS} from "./ovelser-data.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {GEAR_SCENES} from "./gear-scenes.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
+import {DIVE_SECTIONS} from "./dykking-sections.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {LEVELS} from "./ovelser-data.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {GEAR_SCENES} from "./gear-scenes.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
 
 export const PORTAL_KEY="folknet:dykking:portal:v1";
 const DONE_KEY="folknettside.dykking-ovelser",EXAM_KEY="folknet:dykking:eksamen:v1";
@@ -56,11 +56,15 @@ export function progressOf(storage=storageOrNull()){
   const line=(text,done)=>({text:done?text:"",done:Boolean(done)});
   return {
     utstyr:line(`${portal.gear.length} av ${GEAR_SCENES.length} deler åpnet`,portal.gear.length),
+    oppsett:line("Du har vært her",seen("oppsett")),
+    vedlikehold:line("Du har vært her",seen("vedlikehold")),
     teknikk:line("Du har vært her",seen("teknikk")),
     ovelser:line(`${training.done} av ${training.level.sessions.length} økter ${training.level.id==="p1"?"":`på ${training.level.name} `}øvd på`,training.done),
     planlegging:line("Du har laget en plan",portal.plan),
     eksamen:line(right===1?"1 spørsmål riktig":`${right} spørsmål riktige`,tried),
-    gass:line("Du har vært her",seen("gass"))
+    forstehjelp:line("Du har vært her",seen("forstehjelp")),
+    gass:line("Du har vært her",seen("gass")),
+    rebreather:line("Du har vært her",seen("rebreather"))
   };
 }
 /** Where to go on: {href,text} or null for a first visit. */

@@ -1,13 +1,13 @@
 // The 3D diver behind the front page of the diving section. The page is complete without it.
-import {reducedMotion} from "./dive-part.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {underWater,moveWaterLight} from "./water-light.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
-import {startBubbles} from "./bubbles.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
+import {reducedMotion} from "./dive-part.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {underWater,moveWaterLight} from "./water-light.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {startBubbles} from "./bubbles.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
 
 export function createDiverScene(holder){
   const reduced=reducedMotion();
   let engine=null,stopped=false,current=null,stopBubbles=null;
   const apply=()=>{engine?.focus(current?.show||"");engine?.turnTo(current?.turn??.9)};
-  import("../projects/scene-engine.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646").then(module=>stopped?null:module.createProjectScene(holder.querySelector("[data-dy-diver]"),{
+  import("../projects/scene-engine.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75").then(module=>stopped?null:module.createProjectScene(holder.querySelector("[data-dy-diver]"),{
     model:"./assets/models/dykking-dykker.glb",details:"",accent:"#ffb35c",up:"y",hide:[],labels:[],
     view:{pitch:.26,yaw:.9,scale:.86,mobileScale:.96,light:1}
   },{reduced,surface:{material:underWater,frame:reduced?null:moveWaterLight},keepParts:true,assemble:false,follow:0,narrowFit:.8,offset:narrow=>narrow?{x:0,y:0}:{x:.225,y:0}})).then(created=>{

@@ -1,0 +1,59 @@
+/* #/dykking/oppsett (src/dykking/oppsett.js): the steps to the left, one scene to the right; on phones the scene stays on top. */
+.dy-oppsett-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2px 36px;margin:0 0 24px;padding:0;list-style:none;color:#d5e8f0;font-size:15px}
+.dy-oppsett-notes li{padding:8px 0;border-top:1px solid rgb(255 255 255/.22)}
+.dy-oppsett-guides{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 18px;scroll-margin-top:62px}
+.dy-oppsett-guides button,.dy-oppsett-pick button,.dy-oppsett-controls button,.dy-oppsett-answer button,.dy-oppsett-show{min-height:44px;padding:8px 18px;border:1px solid rgb(255 255 255/.55);border-radius:22px;background:none;color:#fff;font:inherit;font-size:16px;font-weight:650;cursor:pointer}
+.dy-oppsett-guides button[aria-pressed=true],.dy-oppsett-pick button[aria-pressed=true],.dy-oppsett-answer button[aria-pressed=true]{border-color:#ffb35c;background:#ffb35c;color:#23150a}
+.dy-oppsett-guide{display:grid;grid-template-columns:minmax(0,min(46%,600px)) minmax(0,1fr);grid-template-areas:"steps view";margin:0 calc(50% - 50vw);border-top:1px solid rgb(255 255 255/.22)}
+.dy-oppsett-steps{grid-area:steps;min-width:0;padding:8px 36px 40px max(20px,calc((100vw - 1320px)/2))}
+.dy-oppsett-view{grid-area:view;position:sticky;top:58px;align-self:start;display:grid;grid-template-rows:minmax(0,1fr) auto;height:calc(100vh - 58px);height:calc(100dvh - 58px);min-width:0;background:radial-gradient(90% 70% at 50% 40%,#17708f,#0b405a 62%,#072b40)}
+.dy-oppsett-stage{position:relative;overflow:hidden;min-height:0}
+.dy-oppsett-stage canvas,.dy-oppsett-stage img[data-poster]{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.dy-oppsett-stage canvas{opacity:0;touch-action:pan-y;cursor:grab}.dy-oppsett-stage.is-live canvas{opacity:1}
+.dy-oppsett-stage canvas:active{cursor:grabbing}
+.dy-oppsett-stage img[hidden]{display:none}
+.dy-oppsett-tags{position:absolute;inset:0;pointer-events:none}
+.dy-mt-tag{position:absolute;left:0;top:0;max-width:min(190px,48%);padding:3px 10px;border-radius:13px;background:rgb(4 26 38/.82);color:#fff;font-size:14px;font-weight:600;line-height:1.25}
+.dy-mt-tag.is-laid{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:2px 9px 2px 3px}
+.dy-mt-tag b{display:grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:#ffb35c;color:#23150a;font-size:14px}.dy-mt-tag i{font-style:normal}
+.dy-oppsett-art{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:#0a3b54}
+.dy-oppsett-art[hidden]{display:none}.dy-oppsett-art svg{width:100%;height:100%;max-width:640px}
+.dy-oppsett-status{position:absolute;left:0;right:0;bottom:8px;max-width:none!important;margin:0!important;padding:0 16px;text-align:center;font-size:15px}
+.dy-oppsett-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;padding:10px 12px 12px}
+.dy-oppsett-controls button:disabled{opacity:.4;cursor:default}
+.dy-oppsett-controls p{order:-1;width:100%;max-width:none;margin:0;text-align:center;font-size:15px;color:#d5e8f0}
+.dy-oppsett-intro{padding:24px 0 8px}.dy-page .dy-oppsett-intro h2{font-size:clamp(26px,3vw,36px);text-wrap:balance}
+.dy-oppsett-intro p,.dy-oppsett-steps p,.dy-oppsett-steps li{max-width:60ch}
+.dy-oppsett-pick{display:flex;flex-wrap:wrap;gap:8px}
+.dy-oppsett-step{box-sizing:border-box;min-height:56vh;padding:28px 0 28px 20px;border-left:3px solid rgb(255 255 255/.18);scroll-margin-top:30vh;opacity:.72;transition:opacity .25s}
+.dy-oppsett-step.is-now{opacity:1;border-color:#ffb35c}
+.dy-page .dy-oppsett-step h3{display:flex;gap:12px;align-items:baseline;margin:0 0 12px;font-size:clamp(22px,2.4vw,28px);line-height:1.2}
+.dy-oppsett-step h3 b{color:#ffb35c;font-variant-numeric:tabular-nums}
+.dy-oppsett-do{font-size:19px}.dy-oppsett-why{color:#b9d6e3}
+.dy-oppsett-check,.dy-oppsett-wrong{margin-bottom:8px!important}.dy-oppsett-check strong{color:#7fe0a8}.dy-oppsett-wrong strong{color:#ffb35c}
+.dy-oppsett-parts{margin:14px 0 0;padding-left:1.6em}.dy-oppsett-parts li{padding:5px 0}.dy-oppsett-parts li::marker{color:#ffb35c;font-weight:700}
+.dy-page h3.dy-oppsett-section{margin:40px 0 0;font-size:24px}
+.dy-oppsett-end{padding:30px 0;border-top:1px solid rgb(255 255 255/.22)}
+.dy-oppsett-checks{margin:0;padding:0;list-style:none}
+.dy-oppsett-checks label{display:flex;gap:14px;align-items:center;min-height:48px;padding:4px 0;cursor:pointer}
+.dy-oppsett-checks input{flex:none;width:24px;height:24px;accent-color:#ffb35c}
+.dy-oppsett-after li{padding:5px 0}
+.dy-oppsett-answer{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+@media(max-width:860px){
+  .dy-oppsett-guide{grid-template-columns:minmax(0,1fr);grid-template-areas:"view" "steps"}
+  .dy-oppsett-view{top:51px;z-index:2;height:46vh;height:46dvh;min-height:300px;box-shadow:0 6px 14px rgb(2 16 24/.45)}
+  .dy-oppsett-steps{padding:0 20px 30px}
+  .dy-oppsett-step{min-height:42vh;scroll-margin-top:calc(51px + max(46vh,300px) + 12px);padding:20px 0 20px 14px}
+  .dy-oppsett-do{font-size:18px}
+  .dy-oppsett-controls{flex-wrap:nowrap;gap:6px;padding:6px 8px 8px;position:relative}
+  .dy-oppsett-controls button{padding:6px 14px;font-size:15px}
+  .dy-oppsett-controls p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .dy-mt-tag{font-size:14px;padding:2px 8px}.dy-mt-tag.is-laid i{display:none}.dy-mt-tag.is-laid{padding:2px}
+  .dy-oppsett-guides{scroll-margin-top:56px}
+}
+@media(prefers-reduced-motion:reduce){.dy-oppsett-step{transition:none}}
+.dy-oppsett-verdict{min-height:3.2em;color:#7fe0a8;font-weight:600}.dy-oppsett-verdict.is-off{color:#ffb35c}
+.dy-oppsett-done{padding:22px 0;font-size:20px;font-weight:650}
+.dy-oppsett-table{width:100%;border-collapse:collapse;font-size:15px}
+.dy-oppsett-table th,.dy-oppsett-table td{padding:8px 10px 8px 0;border-top:1px solid rgb(255 255 255/.22);text-align:left;vertical-align:top}
+@media(max-width:480px){.dy-oppsett-table thead{display:none}.dy-oppsett-table tr{display:block;padding:8px 0;border-top:1px solid rgb(255 255 255/.22)}.dy-oppsett-table th,.dy-oppsett-table td{display:block;padding:0;border:0}}
