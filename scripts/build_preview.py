@@ -105,7 +105,7 @@ SHELL_DATA = (
 # Loaded on demand, but needed to choose what to save.
 SHELL_MODULES = ("src/settings/offline-panel.js", "src/settings/offline-store.js")
 # Parts of the site that are not tools: they are kept when visited, not saved as a group.
-NOT_TOOLS = ("src/dykking/", "src/diverse/", "src/games/", "src/settings/offline-")
+NOT_TOOLS = ("src/dykking/", "src/diverse/", "src/games/", "src/verksted/", "src/settings/offline-")
 
 
 def local_file(output: Path, base: Path, reference: str) -> str | None:
@@ -182,7 +182,8 @@ def offline_files(output: Path, version: str) -> dict:
             tools.add(found)
 
     builds = [path.relative_to(output).as_posix() for path in (output / "assets/builds").rglob("*") if path.is_file()]
-    pages = [f"src/projects/project-scene.js{stamp}", f"src/home/home-page.js{stamp}"]
+    pages = [f"src/projects/project-scene.js{stamp}", f"src/home/home-page.js{stamp}",
+             f"src/verksted/verksted-page.js{stamp}"]
     projects = closure(output, builds + pages)
     data = (output / "data/projects.json").read_text(encoding="utf-8")
     for reference in re.findall(r'"(\./assets/[^"?#]+\.(?:glb|webp|png|jpe?g|svg))"', data):

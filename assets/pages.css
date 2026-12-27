@@ -71,6 +71,70 @@ main.section>p.muted{max-width:62ch;font-size:17px;line-height:1.5;color:var(--i
 /* Scroll bars follow the colours of the page (they are always visible in Windows). */
 :root{scrollbar-color:var(--line-strong) transparent;scrollbar-width:thin}
 
+/* «Fest», beside the way back. The line keeps the height it had. */
+.pin-line{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;margin-bottom:10px}
+.project-detail .pin-line{margin-bottom:18px}
+.pin-line>*{margin-block:0!important}
+.ps-head .pin-line{justify-self:start}
+.pin-btn:not(.btn){display:inline-flex;align-items:center;gap:7px;min-height:44px;min-width:44px;margin-block:-10px!important;padding:0 6px;border:0;border-radius:22px;background:none;color:var(--ink-3);font:inherit;font-size:15px;cursor:pointer}
+.pin-btn:not(.btn):hover{color:var(--ink)}
+.pin-btn.btn{display:inline-flex;align-items:center;gap:7px}
+.pin-btn[aria-pressed="true"]{color:var(--accent)!important}
+.pin-btn[aria-pressed="true"] path{fill:currentColor}
+
+/* Fortsett der du slapp, at the top of Studier */
+.resume{position:relative;margin:26px 0 30px;max-width:620px}
+.resume-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.resume h2{margin:0!important;padding:0!important;border:0!important;font-size:21px;font-weight:550;letter-spacing:-.02em;text-transform:none;color:var(--ink)}
+.resume-head button{min-height:44px;padding:0;border:0;background:none;color:var(--ink-3);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.resume-head button:hover{color:var(--ink)}
+.resume ul{margin:4px 0 0;padding:0;list-style:none}
+.resume li{display:flex;align-items:center;gap:6px;min-width:0;border-bottom:1px solid var(--line)}
+.resume li a{flex:1;min-width:0;padding:11px 0;color:var(--ink);text-decoration:none}
+.resume li a:hover strong{color:var(--accent)}
+.resume li :is(strong,a>span){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.resume li strong{font-size:17px;font-weight:600}
+.resume li a>span{margin-top:2px;font-size:14px;color:var(--ink-3)}
+.resume em{font-style:normal;color:var(--accent)}
+.resume li button{flex:none;width:44px;height:44px;border:0;border-radius:22px;background:none;color:var(--ink-3);font-size:22px;cursor:pointer}
+.resume li button:hover{color:var(--ink);background:var(--surface-sunk)}
+.resume p{margin:8px 0 0;font-size:13px;color:var(--ink-3)}
+
+/* The top of Studier is dark in both modes, so the list takes the colours of that area. */
+.study-hub .resume{--ink:#fff;--ink-3:#c3ccd3;--line:rgb(255 255 255/.18);--accent:var(--ps-accent,#ffb27a);--surface-sunk:rgb(255 255 255/.1)}
+
+/* Videre, at the bottom of a page */
+.next-pages{box-sizing:border-box;width:100%;max-width:1320px;margin:0 auto;padding:8px 24px 64px}
+.next-pages.wide{max-width:none;padding-inline:max(24px,calc((100vw - 1320px)/2))}
+.next-pages.in-column{margin:34px 0 0;padding:0 0 30px}
+.next-pages h2{margin:0;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:21px;font-weight:550;letter-spacing:-.02em}
+.next-pages ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));column-gap:48px;margin:0;padding:0;list-style:none}
+.next-pages li{min-width:0;border-bottom:1px solid var(--line)}
+.next-pages a{display:block;height:100%;padding:16px 0;color:var(--ink);text-decoration:none}
+.next-pages strong{display:block;font-size:18px;font-weight:600}
+.next-pages strong::after{content:" →";color:var(--accent)}
+.next-pages a:hover strong{color:var(--accent)}
+.next-pages span{display:-webkit-box;margin-top:4px;overflow:hidden;font-size:15px;line-height:1.45;color:var(--ink-2);-webkit-box-orient:vertical;-webkit-line-clamp:2}
+@media(max-width:760px){.next-pages{padding-inline:18px}.next-pages.wide{padding-inline:18px}}
+/* The page above already ends with air; less is needed before Videre. */
+main[data-extras]:has(+ .next-pages){padding-bottom:28px;min-height:0}
+
+/* Pinned and last opened, in the search dialog before anything is typed */
+.search-group{margin:10px 11px 2px;font-size:14px;font-weight:550;color:var(--ink-3);text-transform:none;letter-spacing:0}
+.search-remembered{display:flex;align-items:center;gap:2px;min-width:0}
+.search-remembered .search-result{flex:1;min-width:0}
+.search-remembered .search-result :is(strong,small){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.search-forget{flex:none;width:44px;height:44px;border:0;border-radius:22px;background:none;color:var(--ink-3);font-size:22px;cursor:pointer}
+.search-forget:hover{color:var(--ink);background:var(--surface-sunk)}
+.search-clear{min-height:44px;margin:4px 11px 0;padding:0;border:0;background:none;color:var(--ink-3);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.search-result>span:first-child{min-width:0}
+
+/* Ways into the workshop page from the projects. */
+.projects-workshop{margin:-4px 0 8px}
+.projects-workshop a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-2);text-decoration:underline;text-underline-offset:4px}
+.project-workshop{margin:20px 0 0}
+.project-workshop .btn{display:inline-flex;align-items:center}
+
 /* The calm line when there is no net (src/platform/offline.js). */
 .net-line{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 18px;
   min-height:44px;padding:6px 16px calc(6px + env(safe-area-inset-bottom));background:var(--nav-2);color:#d0d8de;border-top:1px solid #28313a;font-size:14px;text-align:center}

@@ -15,6 +15,8 @@ export const TOOL_GROUPS=[
     {title:"Kretskort",text:"Se Gerber-filer lag for lag.",route:"/engineering/gerber",keywords:["gerber","pcb","kicad"]},
     {title:"Tannhjul",text:"Les KISSsoft-filer og se girene i 3D.",route:"/engineering/kisssoft",keywords:["kisssoft","gear","gir"]}]},
   {name:"Beregning",items:[
+    {title:"Bølger og svingninger",text:"Bølgelengde, partikkelfart, egenperiode og resonans.",route:"/tools/waves",courses:/marin[\s-]*(dynamikk|hydro)/i,
+      keywords:["bølge","bølger","bølgelengde","svingning","svingninger","egenperiode","egenfrekvens","resonans","dispersjon","demping","airy"]},
     {title:"Termodynamikk",text:"Stoffdata, prosesser og diagrammer med CoolProp.",route:"/tools/coolprop"},
     {title:"Fluidegenskaper",text:"Tetthet, viskositet og varmeledning.",route:"/tools/fluid"},
     {title:"Python",text:"Skriv og kjør Python i nettleseren.",route:"/tools/python"}]},
@@ -36,6 +38,13 @@ export function searchableTools(allows=()=>true){
     return {id:tool?.id||item.route,title:item.title,category:group.name,route:item.route,summary:item.text,
       keywords:[...(item.keywords||[]),...(tool?[tool.title,...(tool.keywords||[])]:[])]};
   }));
+}
+
+/** Quiet links from a course page to the tools made for that subject. */
+export function courseToolLinks(course){
+  const name=`${course?.code||""} ${course?.title||""}`;
+  return TOOL_GROUPS.flatMap(group=>group.items).filter(item=>item.courses?.test(name))
+    .map(item=>`<a class="btn" href="#${item.route}">${item.title}</a>`).join("");
 }
 
 export function toolsPageHTML({allows=()=>true,scene=null}={}){

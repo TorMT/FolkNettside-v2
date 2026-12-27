@@ -81,3 +81,9 @@ Importen skriver hva som ikke ble med, og siden viser det til leseren. Det som e
 - `assets/builds/<slug>/`: `build.json` og `model.glb` per modell.
 
 Ikke legg filer fra `artifact-type/` i repoet. De er Anthropics, og spilleren trenger dem ikke. Alt i `build.json` er offentlig.
+
+## Verksted (#/projects/verksted)
+
+A build shows up in the workshop page by itself when `data/projects.json` links to `?modell=<slug>` (in `models` or `links`).
+The page reads `build.buy`, `build.tools`, `build.making`, `build.before` and the bought bodies that have a `designation`,
+so give every part that must be bought either a `buy` line or a designation.
