@@ -13,6 +13,10 @@ export function modelFileKind(name){
 
 export async function parseModelBuffer(buffer,name="model.stl"){
   const kind=modelFileKind(name);
+  if(/\.(step|stp)$/i.test(name)){
+    const {parseCADBuffer}=await import("../model/parsers/cad-runtime.js");
+    return parseCADBuffer(buffer,name);
+  }
   if(kind==="STL")return parseSTL(buffer,name);
   if(kind==="3MF")return parse3MF(buffer,name);
   throw new Error("Bare STL- og 3MF-filer kan åpnes her");

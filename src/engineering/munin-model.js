@@ -16,9 +16,13 @@ export const MUNIN_MODEL={
     model:{enabled:true,status:"sourced",reason:"Approved Munin STEP-derived preview with 130 source-grouped components."},
     hydro:{enabled:true,status:"exploratory · geometry checked",reason:hydroReason},
     structure:{enabled:false,status:"visual only",reason:"Modellen har ikke tverrsnitt eller materialer, så styrken kan ikke regnes ut."},
-    resistance:{enabled:false,status:"not configured",reason:"Modellen mangler kontrollert våt flate og metode for motstand."},
-    propulsion:{enabled:false,status:"identity only",reason:"T200-thrusterne er med i modellen, men ikke skyvekraften deres."}
+    resistance:{enabled:true,status:"exploratory",reason:hydroReason},
+    propulsion:{enabled:true,status:"standard values",reason:"Standardverdier for T200, ikke målt på Munin."}
   },
+  resistanceFromHull:{speedKnots:2,note:"Omtrentlig modell med 15 mm oppløsning."},
+  thrusters:"t200",
+  loadCase:{note:"Munins masse og tyngdepunkt er ikke oppgitt i modellen. Skriv inn det du veier. Bare de to skrogene gir oppdrift.",
+    example:{mass:35,vcg:150,lcg:0,tcg:0}},
   // These are preview-coordinate waterline limits, not a vessel draft datum.
   hydro:{enabled:true,reason:hydroReason,
     note:"Omtrentlig modell med 15 mm oppløsning. Z = 0 ligger midt i modellen, og bunnen av skroget er på Z = −0,403 m. Fyll inn masse og tyngdepunkt for stabilitet. Bare de to skrogene gir oppdrift.",density:1025,defaultDraft:-.22,minDraft:-.404,maxDraft:-.027}

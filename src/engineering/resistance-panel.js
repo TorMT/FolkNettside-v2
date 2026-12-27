@@ -14,6 +14,9 @@ export function loadResistanceFixture(path="./examples/engineering/resistance-it
   return fixturePromise;
 }
 
+// A small vessel has newtons and watts, a ship kilonewtons and kilowatts.
+const small=(value,unit,digits)=>value<1000&&value>0?value.toFixed(2)+" "+unit:(value/1000).toFixed(digits)+" k"+unit;
+
 function curveSVG(curve,currentSpeed){
   const width=700,height=300,pad=42;
   const maxX=Math.max(...curve.map(p=>p.speed),1);
@@ -58,8 +61,8 @@ export function resistancePanelHTML(fixture,{speedKnots}={}){
     `,
     summary:`
       <strong>Friksjonsmotstand</strong>
-      <div class="readout"><span>Rf</span><strong>${(result.frictionResistance/1000).toFixed(3)} kN</strong></div>
-      <div class="readout"><span>Slepeeffekt</span><strong>${(result.effectivePower/1000).toFixed(2)} kW</strong></div>
+      <div class="readout"><span>Rf</span><strong>${small(result.frictionResistance,"N",3)}</strong></div>
+      <div class="readout"><span>Slepeeffekt</span><strong>${small(result.effectivePower,"W",2)}</strong></div>
       <div class="readout"><span>Fn</span><strong>${result.froude.toFixed(4)}</strong></div>
     `,
     viewport:`<div class="resistance-stage">${curveSVG(curve,input.speed)}</div>`,

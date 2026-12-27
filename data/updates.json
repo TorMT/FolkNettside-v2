@@ -1,4 +1,5 @@
 [
+  {"date": "2026-12-27", "title": "Engineering", "text": "Tett skroget du åpner, regn på Munin med egen last, og se oppdriften til DPV-en under vann", "route": "/engineering"},
   {"date": "2026-12-27", "title": "Hele siden", "text": "Kan legges til som app og brukes uten nett. Velg hva du vil ta med under Innstillinger", "route": "/settings/offline"},
   {"date": "2026-12-27", "title": "Verksted", "text": "Handleliste, deler og verktøy for det du vil bygge", "route": "/projects/verksted"},
   {"date": "2026-12-27", "title": "Verktøy", "text": "Nytt verktøy for bølger og svingninger", "route": "/tools/waves"},
