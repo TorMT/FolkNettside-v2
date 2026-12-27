@@ -1,5 +1,5 @@
 // The sums of the gas page, all from dive-physics.
-import {blend,topWithAir,oxygenPressure,maxDepth,equivalentAirDepth} from "./dive-physics.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {blend,topWithAir,oxygenPressure,maxDepth,equivalentAirDepth} from "./dive-physics.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
 
 export const depthSums=({o2,limit,depth})=>({max:maxDepth(o2/100,limit),oxygen:oxygenPressure(o2/100,depth),air:equivalentAirDepth(o2/100,depth)});
 // Rules of thumb for an empty cylinder, or a rest of the same mix: per cent of the pressure added.

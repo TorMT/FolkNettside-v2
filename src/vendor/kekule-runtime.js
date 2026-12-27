@@ -1,7 +1,7 @@
 let runtimePromise;
 
 const CSS_URL=new URL("./kekule/kekule.css",import.meta.url).href;
-const JS_URL=new URL("./kekule/kekule.min.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0",import.meta.url).href; // Kekule.js 1.0.4, MIT
+const JS_URL=new URL("./kekule/kekule.min.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646",import.meta.url).href; // Kekule.js 1.0.4, MIT
 
 function loadCss(){
   if(document.querySelector('link[data-v2-kekule]'))return Promise.resolve();

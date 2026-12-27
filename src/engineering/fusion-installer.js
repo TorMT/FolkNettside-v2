@@ -1,4 +1,4 @@
-import {getJSZip} from "../vendor/jszip.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {getJSZip} from "../vendor/jszip.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
 
 export const FUSION_SCRIPT_FOLDER="FolkNetFusion";
 export const FUSION_MANIFEST=Object.freeze({

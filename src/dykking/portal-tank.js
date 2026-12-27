@@ -1,7 +1,7 @@
 // A glass cylinder in 3D, filled in layers: what was left in it, then oxygen, then air.
 // The page shows a drawing of the same layers until this is ready, and when WebGL is missing.
-import {reducedMotion} from "./dive-part.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
-import {loadThree} from "./dykker3d.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {reducedMotion} from "./dive-part.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
+import {loadThree} from "./dykker3d.js?v=44278cfd6255ae16dbf3ca762652a03cd636c646";
 
 const FULL=300;
 // The cylinder and its valve are the parts of the BCD model, so the two pages show the same cylinder.
