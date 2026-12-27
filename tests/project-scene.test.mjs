@@ -17,7 +17,7 @@ function partNames(path){
 }
 
 test("every project with a 3D model has a scene whose files and named parts exist",()=>{
-  assert.deepEqual(withScene.map(p=>p.slug).sort(),["dpv","dykkecomputer","dykkelykt","korkemagasin","nattoptikk","siderkjoler","sta-plate","vanningsanlegg"]);
+  assert.deepEqual(withScene.map(p=>p.slug).sort(),["dpv","dykkecomputer","dykkelykt","korkemagasin","nattoptikk","sandalen-apner","siderkjoler","sta-plate","vanningsanlegg"]);
   for(const project of withScene){
     const scene=projectScene(project);
     assert.ok(exists(scene.model),project.slug+" model");
