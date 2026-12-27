@@ -208,9 +208,11 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
       extras.add(mesh);
     }
   }
-  /** A see-through body, so it is clear what goes over a shoulder and behind the neck. */
-  function makeBody(){
-    body=new T.Group();
+  /** A see-through body, so it is clear what goes over a shoulder and behind the neck.
+   *  "forward" holds the arms ahead, out of the way of cylinders at the sides. */
+  function makeBody(kind){
+    if(body){clearGroup(body);root.remove(body)}
+    body=new T.Group();body.userData.kind=kind;
     const material=new T.MeshStandardMaterial({color:0x9fc8dc,transparent:true,opacity:.2,roughness:.9,depthWrite:false});
     const limb=(radius,from,to,flat=1)=>{
       const a=list(from),b=list(to),mesh=new T.Mesh(new T.CapsuleGeometry(radius,a.distanceTo(b),6,18),material);
@@ -221,7 +223,8 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
     limb(.13,[0,-.42,z],[0,-.12,z],.72);limb(.055,[-.15,-.07,z-.02],[.15,-.07,z-.02]);limb(.045,[0,0,z-.01],[0,.08,z]);
     const head=new T.Mesh(new T.SphereGeometry(.1,28,20),material);head.position.set(0,.18,z+.01);head.scale.set(.92,1.1,1);head.renderOrder=3;body.add(head);
     for(const s of [-1,1]){
-      limb(.048,[s*.21,-.09,z-.02],[s*.29,-.35,z-.02]);limb(.038,[s*.29,-.36,z-.02],[s*.3,-.61,z+.04]);
+      if(kind==="forward"){limb(.048,[s*.19,-.08,z],[s*.23,-.16,z+.25]);limb(.038,[s*.23,-.16,z+.26],[s*.1,-.13,z+.48])}
+      else{limb(.048,[s*.21,-.09,z-.02],[s*.29,-.35,z-.02]);limb(.038,[s*.29,-.36,z-.02],[s*.3,-.61,z+.04])}
       limb(.075,[s*.085,-.55,z],[s*.1,-.95,z]);limb(.055,[s*.1,-.98,z],[s*.11,-1.36,z]);
     }
     limb(.11,[0,-.52,z],[0,-.48,z],.75);
@@ -402,7 +405,7 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
     step=next;duration=step.hold||2.6;turnAz=turnEl=0;
     layout=step.layout?layOut(step.layout):null;
     if(changed){
-      if(step.body&&!body)makeBody();
+      if(step.body&&body?.userData.kind!==String(step.body))makeBody(String(step.body));
       makeProps();makeParticles();
     }
     frameCamera();if(changed)makeArrows();makeTags();

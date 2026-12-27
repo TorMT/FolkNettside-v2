@@ -6,6 +6,7 @@ import {createMontering,resolveSteps} from "./montering.js";
 import {loadBruk} from "./oppsett-bruk.js";
 import * as enkel from "./oppsett-enkel.js";
 import * as dobbel from "./oppsett-dobbel.js";
+import * as sidemount from "./oppsett-sidemount.js";
 import * as slanger from "./oppsett-slanger.js";
 import * as plassering from "./oppsett-plassering.js";
 import * as drakt from "./oppsett-drakt.js";
@@ -44,6 +45,8 @@ export const GUIDES=[
     ...stepsGuide(enkel,{model:"dykking-enkel",poster:"dykking-oppsett-enkel"})},
   {id:"dobbel",name:"Dobbeltsett",title:"Dobbeltsett på rygg",intro:"To flasker koblet med en manifold, to førstetrinn og vinge på bakplate. Krever kurs. Vi viser lang slange fra høyre og reserve i strikk rundt halsen. Andre velger andre lengder og plasser.",
     ...stepsGuide(dobbel,{model:"dykking-dobbel",poster:"dykking-oppsett-dobbel"})},
+  {id:"sidemount",name:"Sidemount",title:"Sidemount",intro:"To separate flasker langs sidene, med to førstetrinn og to manometre. Krever kurs. Det finnes mange gode løsninger. Vi viser strikk rundt kranen, karabin nederst til hofta og lang slange på høyre flaske.",
+    ...stepsGuide(sidemount,{model:"dykking-sidemount",poster:"dykking-oppsett-sidemount"})},
   slangeGuide("enkel"),
   {id:"plassering",name:"Hvor ting sitter",title:"Hvor ting bør sitte",intro:plassering.RULES,model:"dykking-dobbel",poster:"dykking-oppsett-dobbel",steps:plassering.STEPS},
   {id:"drakt",name:"Passer drakten",title:"Passer tørrdrakten",intro:drakt.INTRO,poster:"dykking-dykker",plain:false,steps:drakt.POINTS.map(draktStep),end:draktEnd()},
@@ -208,17 +211,18 @@ export function mount(root,{del=""}={}){
     if(done)done.hidden=[...holder.querySelectorAll(".dy-oppsett-answer")].some(group=>!group.querySelector("[aria-pressed=true]"));
   }
   const down=event=>{
-    if(event.button||!event.target.closest?.("canvas"))return;
+    // The dry suit scenes handle dragging and arrow keys themselves.
+    if(event.button||!key.startsWith("model:")||!engine||!event.target.closest?.("canvas"))return;
     drag={x:event.clientX,y:event.clientY};event.target.setPointerCapture?.(event.pointerId);
   };
   const move=event=>{
     if(!drag)return;
-    engine?.turn?.(event.clientX-drag.x,event.pointerType==="touch"?0:event.clientY-drag.y);
+    engine.turn(event.clientX-drag.x,event.pointerType==="touch"?0:event.clientY-drag.y);
     drag={x:event.clientX,y:event.clientY};
   };
   const up=()=>{drag=null};
   const keys=event=>{
-    if(!event.target.matches?.("canvas"))return;
+    if(!event.target.matches?.("canvas")||!key.startsWith("model:"))return;
     const turn={ArrowLeft:[-30,0],ArrowRight:[30,0],ArrowUp:[0,-30],ArrowDown:[0,30]}[event.key];
     if(turn){event.preventDefault();engine?.turn?.(...turn)}
   };
