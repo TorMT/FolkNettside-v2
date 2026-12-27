@@ -28,7 +28,7 @@
 .dy-rebreather-dangers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 40px;margin:0}
 .dy-rebreather-dangers div{padding:12px 0;border-top:1px solid rgb(255 255 255/.22)}
 .dy-rebreather-dangers dt{font-weight:650;color:#ffd7a6}.dy-rebreather-dangers dd{margin:4px 0 0}
-.dy-rebreather-sources{padding-left:1.2em}.dy-rebreather-sources a{display:inline-block;min-height:44px;line-height:44px}
+.dy-rebreather-sources{padding-left:1.2em}.dy-rebreather-sources a{display:inline-flex;align-items:center;min-height:44px;line-height:1.35}
 @media(max-width:860px){.dy-rebreather-top{grid-template-columns:minmax(0,1fr)}.dy-rebreather-stage{height:70vh;height:70dvh;max-height:600px}}
 @media(max-width:600px){
   .dy-rebreather-table thead{display:none}.dy-rebreather-table,.dy-rebreather-table tbody,.dy-rebreather-table tr,.dy-rebreather-table th,.dy-rebreather-table td{display:block}
