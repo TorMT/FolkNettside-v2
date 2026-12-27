@@ -80,3 +80,10 @@
 }
 /* On phones a session fills the width, so the line between the numbers would cross it. */
 @media(max-width:760px){.dy-ov-list::before{display:none}}
+/* A still from the 3D drill shows what the session is about before it is opened. */
+.dy-ov-toggle{grid-template-columns:auto minmax(0,1fr) auto}
+.dy-ov-still{grid-column:3;grid-row:1/span 2;width:clamp(104px,20vw,220px);height:auto;border-radius:10px}
+.dy-ov-title{align-self:end}.dy-ov-depth{align-self:start}
+.dy-ov-toggle[aria-expanded=true] .dy-ov-still{display:none}
+@media print{.dy-ov-still{display:none}}
+.dy-ov-no{grid-row:1/span 2;align-self:center}

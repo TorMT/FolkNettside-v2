@@ -38,7 +38,7 @@ function sessionHTML(item,index){
   const figure=figureFor(item.id);
   return `<li class="dy-ov" data-ov="${esc(item.id)}">
     <h2 class="dy-ov-head"><button type="button" class="dy-ov-toggle" id="${id}-button" aria-expanded="false" aria-controls="${id}-panel">
-      <span class="dy-ov-no">${n}</span><span class="dy-ov-title">${esc(item.title)}</span><span class="dy-ov-depth">${esc(item.depth)}</span>
+      <span class="dy-ov-no">${n}</span><span class="dy-ov-title">${esc(item.title)}</span><span class="dy-ov-depth">${esc(item.depth)}</span><img class="dy-ov-still" src="./assets/scenes/ovelse-${esc(item.id)}.webp" alt="" width="480" height="300" loading="lazy" decoding="async">
     </button></h2>
     <div class="dy-ov-panel" id="${id}-panel" role="region" aria-labelledby="${id}-button" hidden>
       <article class="dy-ov-session dy-ov-print-target">
