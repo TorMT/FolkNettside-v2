@@ -26,8 +26,11 @@ export function pageDirection(from,to){
 }
 
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+// Inside a frame pages change at once: while a page moves, the browser counts the scroll bar in its width,
+// and whoever embeds or measures it would see it too wide. data-transitions on the frame turns the movement on.
+const embedded=win=>Boolean(win.top)&&win.top!==win&&!win.frameElement?.hasAttribute("data-transitions");
 export function canAnimate(win=globalThis,doc=win.document){
-  return typeof doc?.startViewTransition==="function"&&!doc.hidden&&doc.documentElement.dataset.motion!=="reduced"&&
+  return !embedded(win)&&typeof doc?.startViewTransition==="function"&&!doc.hidden&&doc.documentElement.dataset.motion!=="reduced"&&
     !win.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 }
 

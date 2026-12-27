@@ -7,6 +7,7 @@ const check=(condition,message)=>{if(!condition)throw Error(message)};
 const wait=async(fn,message)=>{for(let i=0;i<180;i++){const result=fn();if(result)return result;await sleep(100)}throw Error(message)};
 try{
  const frame=document.createElement("iframe");
+ frame.setAttribute("data-transitions","");
  frame.src="../../index.html#/portfolio";
  frame.style.cssText="width:1200px;height:780px;border:0";
  document.body.append(frame);
