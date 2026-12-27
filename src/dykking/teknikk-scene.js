@@ -128,7 +128,7 @@ export async function createStage(canvas,{shift=()=>0,lost=()=>{}}={}){
       clear(){list=[];geometry.setDrawRange(0,0)},
     };
   };
-  const silt=cloud("#a8a084"),wake=cloud("#bfeaff");
+  const silt=cloud("#c2ab7c"),wake=cloud("#bfeaff");
 
   // Forces: an arrow of length 1 that is stretched.
   const arrow=colour=>{
@@ -237,7 +237,7 @@ export async function createStage(canvas,{shift=()=>0,lost=()=>{}}={}){
     const flutter=kick.id==="flutter",down=((u%1)+1)%1<.5;
     // In the flutter kick only the leg on its way down pushes.
     const sides=flutter?[down?"H":"V"]:["V","H"];
-    owedWake+=delta*power*26;owedSilt+=flutter?delta*16:0;
+    owedWake+=delta*power*26;owedSilt+=flutter?delta*24:0;
     const tip=s=>diver.from(`Finne${s}`,(s==="V"?1:-1)*.15,.2,-1.05);
     for(;owedWake>=1;owedWake--)for(const s of sides){
       const out=flutter?0:(s==="V"?1:-1)*.2,jitter=()=>(random()-.5)*.18;
@@ -245,7 +245,7 @@ export async function createStage(canvas,{shift=()=>0,lost=()=>{}}={}){
     }
     for(;owedSilt>=1;owedSilt--)for(const s of sides){
       const from=tip(s),x=from.x+(random()-.5)*.5,z=from.z-.15-random()*.6;
-      silt.add(V(x,sea.floor(x,z)+spec.floor+.05,z),V((random()-.5)*.25,.12+random()*.22,-.1-random()*.3),.2+random()*.2,.5,3.4);
+      silt.add(V(x,sea.floor(x,z)+spec.floor+.05,z),V((random()-.5)*.25,.12+random()*.22,-.1-random()*.3),.32+random()*.3,.66,4);
     }
   }
 
@@ -285,7 +285,7 @@ export async function createStage(canvas,{shift=()=>0,lost=()=>{}}={}){
       });
       pebbles.instanceMatrix.needsUpdate=true;
     }
-    if(state.mode==="kick"&&delta)kickWater(state.kick,delta);
+    if(state.mode==="kick"&&delta&&state.kick.moving)kickWater(state.kick,delta);
     // The water passes the other way than the diver goes.
     const drift=V(...state.flow||[0,0,0]);
     flowUniforms.offset.value.addScaledVector(drift,delta);
@@ -340,6 +340,12 @@ export async function createStage(canvas,{shift=()=>0,lost=()=>{}}={}){
       if(delta)adapt();
       arrange(state,clock);extras(state,clock,delta);
       if(!delta){bubbles.clear();for(let i=40;i>0;i--)extras(state,clock-i*.05,.05);extras(state,clock,0)}
+      // A still picture of a kick has the water it has moved, as if it had kicked for a while.
+      if(!delta&&state.mode==="kick"){
+        silt.clear();wake.clear();
+        const {kick,u}=state.kick;
+        for(let i=40;i>0;i--){kickWater({kick,u:u-i*.07/kick.seconds},.07);silt.step(.07);wake.step(.07)}
+      }
       silt.step(delta);wake.step(delta);
       paint(state,clock);
       return true;

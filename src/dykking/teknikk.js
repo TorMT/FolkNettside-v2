@@ -114,7 +114,7 @@ export function mount(root){
       :mode==="kick"?[0,0,-kick.direction*.35]:mode==="current"?[0,0,way==="against"?-1.3:1.3]:[0,0,0];
     return {mode,torch,flow,way,
       buoy:{depth:buoy.depth,litres:volumeAt(buoy.air,buoy.depth),extra:buoy.lead-NEED_LEAD,breath:buoy.breath,lift:net},
-      trim:{...trim,...balance(trim)},ground:mode==="kick"?-kick.direction*(paused||calm?0:.12+.45*loop(kick.glide,u))*Number(input("speed").value):mode==="current"?(way==="against"?-.1:.95):null,kick:{kick,u,view:side},deep,
+      trim:{...trim,...balance(trim)},ground:mode==="kick"?-kick.direction*(paused||calm?0:.12+.45*loop(kick.glide,u))*Number(input("speed").value):mode==="current"?(way==="against"?-.1:.95):null,kick:{kick,u,view:side,moving:!paused&&!calm},deep,
       line:mode==="buoy"||mode==="deep",target:mode==="buoy"&&task?TASK.depth:null,inside:Math.abs(buoy.depth-TASK.depth)<=TASK.slack};
   };
   let angle=balance(trim).angle;
