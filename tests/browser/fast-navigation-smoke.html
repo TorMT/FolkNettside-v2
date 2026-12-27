@@ -1,0 +1,50 @@
+<!doctype html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fast navigation smoke</title></head>
+<body data-status="running"><pre id="result">running</pre>
+<script type="module">
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const check=(condition,message)=>{if(!condition)throw Error(message)};
+const wait=async(fn,message)=>{for(let i=0;i<180;i++){const result=fn();if(result)return result;await sleep(100)}throw Error(message)};
+try{
+ const frame=document.createElement("iframe");
+ frame.src="../../index.html#/portfolio";
+ frame.style.cssText="width:1200px;height:780px;border:0";
+ document.body.append(frame);
+ const win=()=>frame.contentWindow,doc=()=>frame.contentDocument;
+ await wait(()=>doc()?.querySelector("[data-home]"),"The front page did not show");
+ const errors=[];
+ win().addEventListener("error",event=>errors.push(event.message));
+ win().addEventListener("unhandledrejection",event=>errors.push(String(event.reason)));
+ const logged=win().console.error;win().console.error=(...args)=>{errors.push(args.join(" "));logged(...args)};
+ // Ten changes, some before the one before has finished; lazy pages and a project page among them.
+ const routes=["/projects","/projects/dykkelykt","/tools","/tools/periodic","/courses","/diverse","/spill","/about","/dykking","/projects"];
+ for(const [i,route] of routes.entries()){win().location.hash="#"+route;await sleep(i%3?20:110)}
+ await wait(()=>doc().querySelector("main.projects-page"),"The last page asked for is not the one shown");
+ await sleep(1500);
+ check(win().location.hash==="#/projects","The address changed: "+win().location.hash);
+ check(doc().querySelectorAll("#app main").length===1,"Expected one main, found "+doc().querySelectorAll("#app main").length);
+ check(!doc().documentElement.dataset.nav,"The movement did not end");
+ check(!doc().querySelector("#app .vt-poster,#app .vt-title"),"Marks from the movement are left behind");
+ check([...doc().querySelectorAll("#app main *")].every(element=>!element.style.viewTransitionName),"A transition name is left behind");
+ // Focus as before: a redrawn page leaves it on the page itself, and the skip button moves it to the content.
+ check(doc().activeElement===doc().body,"Focus is not on the page: "+doc().activeElement?.outerHTML.slice(0,80));
+ doc().querySelector("[data-skip-content]").click();
+ check(doc().activeElement===doc().querySelector("#app main"),"The skip button did not reach the content");
+ // Back and forward keep the place in a long page.
+ win().scrollTo(0,700);await sleep(200);
+ doc().querySelector('.project-row[data-project="vanningsanlegg"]').click();
+ await wait(()=>doc().querySelector('[data-project-scene="vanningsanlegg"]'),"The project page did not show");
+ await sleep(600);
+ check(win().scrollY===0,"A new page does not start at the top: "+win().scrollY);
+ win().history.back();
+ await wait(()=>doc().querySelector("main.projects-page"),"Back did not work");
+ await sleep(600);
+ check(Math.abs(win().scrollY-700)<3,"Back lost the place in the list: "+win().scrollY);
+ check(!errors.length,"Page errors: "+errors.join(" | "));
+ document.body.dataset.status="pass";
+ document.getElementById("result").textContent="Fast navigation: ten changes, one main, focus and scroll PASS";
+}catch(error){
+ document.body.dataset.status="fail";
+ document.getElementById("result").textContent=String(error?.stack||error);
+}
+</script></body></html>
