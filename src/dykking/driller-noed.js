@@ -48,7 +48,7 @@ export const fristrom={
     if(s.give>.5)emit.push({id:"a",x:a.mouth[0],y:a.mouth[1],rate:7,size:3.6});
     const svg=b.svg+a.svg+gauge(cam.x+(narrow?80:100),cam.y+90,s.bar);
     const mouth=a.mouth.concat(52),mid=[(a.mouth[0]+b.mouth[0])/2,y,120];
-    return {svg,cam,emit,divers:[a,b],held:[],focus:[mouth,mid,mouth,mid,mid],hud:`Manometer: ${Math.round(s.bar)} bar`};
+    return {svg,cam,emit,divers:[a,b],held:[],focus:[mouth,mid,mouth,mid,mid],hud:""};
   },
 };
 const anchorX=r=>r.local(r.mouth)[0],anchorY=r=>r.local(r.mouth)[1];

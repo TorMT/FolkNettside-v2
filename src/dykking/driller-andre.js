@@ -170,16 +170,24 @@ function silt(d,clock,on){
 }
 const jets=(x,y,clock,power)=>power<.05?"":[0,1,2].map(i=>{const u=(clock*.9+i/3)%1;
   return line(`M${n1(x-u*90)} ${n1(y+(i-1)*24)}h-34`,"#bfe6f5",4,`opacity="${n1((1-u)*power)}"`)}).join("");
-export function flutterLegs(clock,amp,hip){
+export function flutterLegs(clock,amp,hip,full=false){
   const turn=clock*Math.PI*2/1.6;
-  return [0,Math.PI].map(shift=>hip
+  return [0,Math.PI].map(shift=>full
+    ?leg(17*Math.sin(turn+shift)*amp,3,7+9*(1-Math.cos(turn+shift))*amp,0,75,0)
+    :hip
     ?leg(12+30*Math.sin(turn+shift)*amp,3,18,0,35,0)
     :leg(12*Math.sin(turn+shift)*amp,3,30+18*Math.cos(turn+shift+1)*amp,0,70,0));
 }
-function flutterVariant(wrong){
-  const steps=wrong?[
+function flutterVariant(kind){
+  if(kind==="full")return [
+    {name:"Ligg flatt",gjor:"Ligg vannrett med strake, samlede bein.",skjer:"Kroppen er en rett linje fra hodet til finnene.",keys:[{amp:0,look:0}]},
+    {name:"Spark fra hofta",gjor:"La sparket starte i hofta, med nesten strake bein.",skjer:"Beina går hver sin vei, omtrent en halv meter fra hverandre ved finnetuppene.",keys:[{amp:1}],hold:4},
+    {name:"Løse ankler",gjor:"La anklene være myke og følge etter, med strake tær.",skjer:"Bladene bøyer seg mot bevegelsen og skyver vannet bakover.",keys:[{amp:1}],hold:4},
+    {name:"Se hvor strålen går",gjor:"Se bak deg, og husk at vannet også går nedover.",skjer:"Nær bunnen bytter du til korte spark eller froskespark.",keys:[{look:1,amp:.3}],hold:4},
+  ];
+  const steps=kind==="wrong"?[
     {name:"Beina henger",gjor:"Du ligger med hodet høyt og beina lavt.",skjer:"Finnene peker ned mot bunnen før du har begynt.",keys:[{tip:11,y:0,amp:0}]},
-    {name:"Spark fra hofta",gjor:"Du pumper hele beinet opp og ned.",skjer:"Vannet går rett ned og løfter slammet.",keys:[{amp:1,silt:1}],hold:3.6},
+    {name:"Stort spark lavt",gjor:"Du pumper hele beinet opp og ned med beina lavt.",skjer:"Vannet går rett ned og løfter slammet.",keys:[{amp:1,silt:1}],hold:3.6},
     {name:"Stiv ankel",gjor:"Foten står i vinkel mot leggen.",skjer:"Bladet slår ned i stedet for å skyve bakover, og skyene vokser.",keys:[{silt:1}],hold:3.2},
     {name:"Se bak",gjor:"Du snur deg for å se hvor du kom fra.",skjer:"Sikten er borte bak deg, også for makkeren.",keys:[{look:1}],hold:4},
   ]:[
@@ -201,11 +209,12 @@ function kickDraw(s,{clock,narrow},legs,power,focusOf){
 export const flutter={
   id:"flutter",title:"Flutterspark",floor:185,speed:70,
   variants:[
-    {id:"riktig",name:"Riktig",base:{y:0,tip:0,amp:0,hip:0,silt:0,look:0},steps:flutterVariant(false)},
-    {id:"feil",name:"Vanlig feil",base:{y:0,tip:11,amp:0,hip:1,silt:0,look:0},steps:flutterVariant(true)},
+    {id:"riktig",name:"Fra hofta",base:{y:0,tip:0,amp:0,hip:0,full:1,silt:0,look:0},steps:flutterVariant("full")},
+    {id:"bunn",name:"Nær bunnen",base:{y:0,tip:0,amp:0,hip:0,full:0,silt:0,look:0},steps:flutterVariant("low")},
+    {id:"feil",name:"Vanlig feil",base:{y:0,tip:11,amp:0,hip:1,full:0,silt:0,look:0},steps:flutterVariant("wrong")},
   ],
   draw(s,env){
-    const legs=flutterLegs(env.clock,s.amp,s.hip>.5);
+    const legs=flutterLegs(env.clock,s.amp,s.hip>.5,s.full>.5);
     const out=kickDraw(s,env,legs,s.amp,(d,y)=>{
       // Rings on the near leg's own knee and ankle, wherever the kick has taken them.
       const near=pose({legs}).legs[0],at=joint=>toWorld(project("side",near[joint]),{y,rotate:-s.tip}).concat(48);

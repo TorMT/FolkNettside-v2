@@ -506,6 +506,8 @@ export async function createView(canvas,id,{lost=()=>{},data}={}){
     /** Takes over as the one live picture; the one that was live is thrown away. */
     claim(){const old=owner;owner=view;if(old&&old!==view){old.dispose();old.lost()}},
     get camera(){return camera},get pose(){return pose},
+    /** Triangles, draw calls and textures of the last picture, for tests of speed. */
+    get stats(){const {render:r,memory:m}=renderer.info;return {triangles:r.triangles,calls:r.calls,textures:m.textures,geometries:m.geometries,ratio}},
     /** Looks from one of the drill's fixed angles; null follows the steps again. */
     setView(name){fixed=drill.views?.find(v=>v.id===name)||null;drag.az=drag.el=0},
     render(state,{clock=0,delta=0,index=0}={}){

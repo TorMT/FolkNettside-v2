@@ -86,7 +86,14 @@ export const frosk3d={
 
 // ---- Flutter kick ----
 /** One leg at a phase of the kick. `hip` 0 kicks from the knee, 1 from the hip with a stiff ankle. */
-export function flutterLeg(phase,amp,hip){
+export function flutterLeg(phase,amp,hip,full=0){
+  if(full>.5){
+    // From the hip with a nearly straight leg: knee, ankle and blade each trail the thigh a little.
+    const down=Math.cos(phase),thigh=.02+.12*Math.sin(phase)*amp,shin=thigh+.05+.045*(1-down)*amp,foot=shin-.11*down*amp;
+    const knee=[.09,HIP[1]+Math.sin(thigh)*THIGH,HIP[2]-Math.cos(thigh)*THIGH];
+    const ankle=[.085,knee[1]+Math.sin(shin)*SHIN,knee[2]-Math.cos(shin)*SHIN];
+    return leg(knee,ankle,[0,Math.sin(foot),-Math.cos(foot)],[0,Math.cos(foot),Math.sin(foot)],-.55*Math.cos(phase-.3)*amp);
+  }
   const mix=(a,b)=>a+(b-a)*hip;
   // Angles are from straight back, positive upward.
   const thigh=mix(.02+.1*Math.sin(phase)*amp,-.12+.42*Math.sin(phase)*amp);
@@ -102,6 +109,12 @@ const flutterRight=[
   {see:[],keys:[{amp:.85,cam:cam("legs",-90,4,2.4)},{...at(.6)}],move:1.2,hold:4},
   {see:[],keys:[{amp:.15,jet:.2,behind:1,cam:cam("wake",-126,17,4)},{amp:0,jet:0}],move:1.4,hold:4},
 ];
+const flutterFull=[
+  {see:[],keys:[{...at(0),amp:0,behind:0,jet:0,cam:cam("body",-90,3,3.5)}],move:1.2,hold:2.4},
+  {see:[],keys:[{amp:1,jet:.8},{...at(.4),cam:cam("body",-90,3,3.4)}],move:1.2,hold:5},
+  {see:[],keys:[{cam:cam("legs",-90,3,2.7)},{...at(.7)}],move:1.2,hold:5},
+  {see:[],keys:[{amp:.3,jet:.4,behind:1,cam:cam("wake",-122,14,4.1)}],move:1.4,hold:4},
+];
 const flutterWrong=[
   {see:[],keys:[{...at(0,11),amp:0,behind:0,jet:0,silt:0,down:1,cam:cam("body",-90,6,3.4)}],move:1.2,hold:2.4},
   {see:[],keys:[{amp:1,jet:.9},{silt:.55,cam:cam("body",-98,7,3.5)}],move:1.3,hold:4},
@@ -112,10 +125,11 @@ export const flutter3d={
   id:"flutter",crew:[SUITS[0]],...wake,
   legs:(s,clock)=>{
     const phase=clock*Math.PI*2/1.6+1.3;
-    return [flutterLeg(phase,s.amp,s.hip),mirror(flutterLeg(phase+Math.PI,s.amp,s.hip))];
+    return [flutterLeg(phase,s.amp,s.hip,s.full),mirror(flutterLeg(phase+Math.PI,s.amp,s.hip,s.full))];
   },
   eyes:(s,{d,ahead})=>ahead.lerp(d.from("Bryst",1.2,-.45,.35),s.behind),
-  variants:{riktig:{base:{...base(2),amp:0,hip:0},steps:flutterRight},feil:{base:{...base(11),amp:0,hip:1,down:1},steps:flutterWrong}},
-  base:{...base(2),amp:0,hip:0},steps:flutterRight,
+  variants:{riktig:{base:{...base(2),amp:0,hip:0,full:1},steps:flutterFull},bunn:{base:{...base(2),amp:0,hip:0,full:0},steps:flutterRight},
+    feil:{base:{...base(11),amp:0,hip:1,full:0,down:1},steps:flutterWrong}},
+  base:{...base(2),amp:0,hip:0,full:1},steps:flutterFull,
   hud:s=>s.silt>.3?"Slam virvles opp":"Klar bunn",
 };

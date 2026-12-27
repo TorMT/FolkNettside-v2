@@ -36,5 +36,6 @@
 .dy-driller-stage[data-three=on] canvas{opacity:1}
 .dy-driller-stage[data-three=on] svg{visibility:hidden}
 .dy-driller-stage .dy-driller-hud{z-index:1;pointer-events:none}
+.dy-driller-stage .dy-driller-hud:empty{display:none}
 @media(prefers-reduced-motion:reduce){.dy-driller-stage canvas{transition:none}}
 .dy-driller-views{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
