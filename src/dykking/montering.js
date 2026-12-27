@@ -221,7 +221,7 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
       pose("down");
       const plate=new T.Box3();
       for(const [name,meshes] of Object.entries(made.meshes))if(name==="Ryggplate")for(const mesh of meshes)plate.expandByObject(mesh);
-      made.anchor=plate.isEmpty()?V():V(0,-.15,.008).sub(plate.getCenter(V()));
+      made.anchor=plate.isEmpty()?V():V(0,-.22,.008).sub(plate.getCenter(V()));
       const material=new T.MeshStandardMaterial({color:0xa9cbdc,transparent:true,opacity:.3,roughness:.85,emissive:0x16404f,emissiveIntensity:.5});
       for(const [name,meshes] of Object.entries(made.meshes))for(const mesh of meshes){
         if(OWN.test(name))mesh.removeFromParent();
@@ -237,7 +237,9 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
     const at=diver.anchor||V(),forward=kind==="forward";
     // Standing upright: the legs straight down, in the diver's own frame where up is +Z.
     const legs=[1,-1].map(s=>[s*.1,0,-.46,s*.11,0,-.88,0,-1,0,0,0,-1,0]);
-    diver.body({position:at.toArray(),pitch:90,kick:0,legs,look:V(0,.62,3).add(at)});
+    const stand={position:at.toArray(),pitch:90,kick:0,legs};
+    diver.body(stand);
+    diver.body({...stand,look:diver.at("Feste nese").add(V(0,.7,1.5))});
     for(const [side,x] of [["V",1],["H",-1]]){
       const p=(forward?V(x*.13,-.1,.56):V(x*.33,-.66,.13)).add(diver.anchor?V():at);
       diver.arm(side,{p,q:diver.handQuat(side,forward?V(0,0,1):V(0,-1,0),forward?V(-x,0,0):V(-x,0,0)),elbow:forward?V(x,-.6,0):V(x,0,-.6)});
