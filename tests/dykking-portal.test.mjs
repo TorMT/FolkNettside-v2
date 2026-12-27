@@ -8,6 +8,7 @@ import {pieceOf} from "../src/dykking/dykking-page.js";
 import {GEAR_SCENES} from "../src/dykking/gear-scenes.js";
 import {pageHTML as utstyr,DRAWINGS} from "../src/dykking/utstyr.js";
 import {pageHTML as oppsett} from "../src/dykking/oppsett.js";
+import {pageHTML as vedlikehold} from "../src/dykking/vedlikehold.js";
 import {pageHTML as teknikk} from "../src/dykking/teknikk.js";
 import {pageHTML as planlegg} from "../src/dykking/planlegg.js";
 import {pageHTML as gass} from "../src/dykking/gass.js";
@@ -50,12 +51,12 @@ test("blocked and broken storage never stops a page",()=>{
 test("every page has a next step, in the order to learn in",()=>{
   let part="utstyr";const seen=[];
   while(NEXT[part]){seen.push(part);assert.match(nextHTML(part),/Neste: /);part=NEXT[part].part}
-  assert.deepEqual(seen,["utstyr","oppsett","teknikk","ovelser","planlegg","eksamen","gass"]);
+  assert.deepEqual(seen,["utstyr","oppsett","vedlikehold","teknikk","ovelser","planlegg","eksamen","gass"]);
   assert.deepEqual([...DIVE_PARTS].sort(),[...seen].sort());
 });
 
 test("every link between the pages leads to a piece that is there",()=>{
-  const pages={utstyr:utstyr(),oppsett:oppsett(),teknikk:teknikk(),planlegg:planlegg(),gass:gass()};
+  const pages={utstyr:utstyr(),oppsett:oppsett(),vedlikehold:vedlikehold(),teknikk:teknikk(),planlegg:planlegg(),gass:gass()};
   const there=(part,del)=>part==="ovelser"?Object.hasOwn(DRILL_HOME,del):new RegExp(`id="dy-(${part}|t)-${del}"|data-dg-gear="${del}"`).test(pages[part]);
   for(const list of Object.values(FIGURES))for(const [part,del] of list)assert.ok(there(part,del),`${part} ${del}`);
   const questions=["p2","gass"].flatMap(set=>JSON.parse(readFileSync(new URL(`../data/dykking/eksamen-${set}.json`,import.meta.url))).questions);
