@@ -6,7 +6,8 @@ export const linkTo=(part,del="")=>`#/dykking/${part}${del?`?del=${del}`:""}`;
 
 /** The order to learn in: what comes after each page, and why. */
 export const NEXT={
-  utstyr:{part:"teknikk",name:"Teknikk",why:"Nå vet du hva delene gjør. Se hvordan kroppen og utstyret virker sammen i vannet."},
+  utstyr:{part:"oppsett",name:"Oppsett",why:"Nå vet du hva delene gjør. Se hvordan de settes sammen, og hvor de skal sitte."},
+  oppsett:{part:"teknikk",name:"Teknikk",why:"Når utstyret sitter, kan du se hvordan kroppen og utstyret virker sammen i vannet."},
   teknikk:{part:"ovelser",name:"Øvelser",why:"Det du har prøvd på skjermen, må øves rolig i vannet."},
   ovelser:{part:"planlegg",name:"Planlegg dykket",why:"Ferdighetene trenger en plan som sier hvor lenge lufta rekker."},
   planlegg:{part:"eksamen",name:"Øv til eksamen",why:"Sjekk at utstyr, teknikk og planlegging sitter før teoriprøven."},
