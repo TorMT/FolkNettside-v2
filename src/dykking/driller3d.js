@@ -111,18 +111,18 @@ function solidsOf(d){
 }
 
 /** Where the camera stands for a pose, in a picture of this shape. A narrow one stands further off. */
-export function cameraPosition(T,{target,az,el,distance},aspect=1.6,turn={az:0,el:0},{fit,narrowTurn=0}={}){
+export function cameraPosition(T,{target,az,el,distance},aspect=1.6,turn={az:0,el:0},{fit,fitShare=1,narrowTurn=0}={}){
   // On a narrow screen the camera can also go further round, so two divers along the picture are foreshortened.
   const narrow=Math.min(1,Math.max(0,(1.45-aspect)/.4));
   let far=distance*Math.max(1,Math.pow(1.45/aspect,.72));
-  const a=az+turn.az+narrow*narrowTurn*Math.PI/180,e=Math.max(-.9,Math.min(1.45,el+turn.el));
+  const a=az+turn.az+narrow*fitShare*narrowTurn*Math.PI/180,e=Math.max(-.9,Math.min(1.45,el+turn.el));
   const back=new T.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e));
   // Far enough off that nothing that must be seen is cut at the sides.
   if(fit&&narrow){
     const right=new T.Vector3(Math.cos(a),0,-Math.sin(a)),wide=Math.tan(16*Math.PI/180)*aspect*.95,p=new T.Vector3();
     let need=far;
     for(const point of fit){p.subVectors(point,target);need=Math.max(need,p.dot(back)+Math.abs(p.dot(right))/wide)}
-    far+=(need-far)*narrow;
+    far+=(need-far)*narrow*fitShare;
   }
   return back.multiplyScalar(far).add(target);
 }
@@ -224,8 +224,9 @@ export async function createCast(T,drill,{data}={}){
             const g=grip(valve,x,name);
             places[name]=make(g.p,g.fingers,g.palm);
           }else if(name==="throat"){
-            const sway=(s.slice||0)*Math.sin(clock*5.2)*.1;
-            places[name]=make(chest(sway,-.13,.73),dir(-x,0,.3),dir(0,-1,0),V(x,-.5,0).applyQuaternion(d.q));
+            // A flat hand drawn back and forth in front of the throat, well clear of it so the stroke is seen.
+            const sway=(s.slice||0)*Math.sin(clock*5.6)*.17;
+            places[name]=make(chest(sway,-.165,.66),dir(-x,0,.25),dir(0,.25,1),V(x,-.35,0).applyQuaternion(d.q));
           }else if(name==="clasp"){
             const own=V(-1,0,0).applyQuaternion(d.group.quaternion).setY(0).normalize();
             places[name]=make(between.clone().addScaledVector(forward,.125).addScaledVector(own,.008),
@@ -297,7 +298,7 @@ export async function createCast(T,drill,{data}={}){
       bThroat:{p:(divers[1]||divers[0]).from("Bryst",0,-.05,.73)},face:{p:divers[0].at("Feste nese").add(V(0,.022,-.02).applyQuaternion(spots[0].mouth.q))},
       chest:{p:divers[0].from("Bryst",0,-.1,.78)},bChest:{p:(divers[1]||divers[0]).from("Bryst",0,-.1,.78)},...own.places};
     const cam=s.cam,target=blendPoint(cam.t,places,"p"),az=cam.az*Math.PI/180,el=cam.el*Math.PI/180;
-    return {divers,valves,spots,palms,held,hoses,emit,breathing,extra:own.extra,fit:drill.fit?.(divers),narrowTurn:drill.narrowTurn||0,hud:drill.hud(s,{breathing}),
+    return {divers,valves,spots,palms,held,hoses,emit,breathing,extra:own.extra,fit:drill.fit?.(divers),fitShare:drill.fitShare?.(s)??1,narrowTurn:drill.narrowTurn||0,hud:drill.hud(s,{breathing}),
       camera:{target,az,el,distance:cam.d}};
   }
 

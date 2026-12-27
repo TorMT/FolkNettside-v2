@@ -30,6 +30,7 @@ export function dropped(l,angle){
 }
 
 const wake={
+  fit:([d])=>[d.from("Hode",0,.1,.86),d.at("FotV"),d.at("FotH")],
   own(s,{divers}){
     const d=divers[0],at=(x,y,z)=>d.from("Hofte",x,y,z);
     const from=at(0,.03,-1.12);
