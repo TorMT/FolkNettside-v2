@@ -53,3 +53,7 @@ export function balance(state){
   }
   return {g,b,angle:angle*180/Math.PI};
 }
+
+export const TASK={depth:8,slack:.5,seconds:10};
+/** The task "lie still at 8 m": how long it has been held after `seconds` more. It starts again if the diver leaves. */
+export const holdTask=(held,{depth,net},seconds)=>Math.abs(depth-TASK.depth)<=TASK.slack&&driftState(net)==="still"?Math.min(TASK.seconds,held+seconds):0;
