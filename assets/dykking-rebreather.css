@@ -36,3 +36,8 @@
   .dy-rebreather-table tr{padding:10px 0;border-top:1px solid var(--line)}.dy-rebreather-table th,.dy-rebreather-table td{padding:2px 0;border:0}
   .dy-rebreather-table td::before{content:attr(data-label) ": ";color:var(--ink-3)}
 }
+@media(max-width:360px){
+  .dy-rebreather-tags span{padding:0 3px}
+  .dy-page-rebreather .dy-s-scene{height:400px}
+  .dy-page .dy-rebreather-breath{bottom:6px}.dy-rebreather-pause{right:12px;bottom:2px}
+}

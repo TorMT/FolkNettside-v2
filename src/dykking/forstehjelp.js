@@ -55,11 +55,13 @@ export function pageHTML(){
       <div data-o2-body="demand" hidden>${guideHTML("demand",D.DEMAND_STEPS,"Animasjon av oksygen med demandventil")}</div>
       <p>${esc(D.MASK_NOTE)}</p>${calculator}</section>`,
     syk:`<section id="dy-forstehjelp-syk" class="dy-forstehjelp-guide">
-      <div><h2 tabindex="-1">Syk etter dykk</h2>${bigSteps(D.SYK)}<p>Drikke kan gis til en som er helt våken og ikke kvalm. Ikke til en i sjokk.</p></div>
+      <div><h2 tabindex="-1">Syk etter dykk</h2>${bigSteps(D.SYK)}</div>
       <div class="dy-forstehjelp-show">${slotHTML("syk","Animasjon av en liggende person som får oksygen")}</div></section>
     <section id="dy-forstehjelp-trykk"><h2 tabindex="-1">Trykkfallssyke og lungesprekk</h2>
       <p>Mistenk det ved alle plager det første døgnet etter dykk, også om computer og tabell var fulgt. Førstehjelpen er den samme for begge.</p>
       <div class="dy-forstehjelp-cols"><div><h3>Trykkfallssyke</h3>${items(D.SIGNS)}</div><div><h3>Lungesprekk</h3>${items(D.LUNG)}</div></div>
+      <h3>Gjør dette</h3>${bigSteps(D.SYK)}
+      <p>Drikke kan gis til en som er helt våken og ikke kvalm. Ikke til en i sjokk.</p>
       <h3>Dette sier du til 113 og dykkelegen</h3>${items(D.SAY)}
       <h3>Enkel sjekk av nervesystemet</h3>
       <p>Skriv ned klokkeslett og svar, og gjenta senere. Ikke utsett transporten for å bli ferdig.</p>
