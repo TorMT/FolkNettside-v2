@@ -1,23 +1,9 @@
 // A damaged zipper: how to see it, what you can do, and what the workshop does.
-import {stepsArt} from "./vedlikehold-art.js";
+import {stagesArt} from "./vedlikehold-glidelas-art.js";
 
 const ZIP=["Stoff","Bånd","Endestopp","Glider"],SUIT=["Drakt","Sko","Halsmansjett","Mansjett H","Mansjett V","Lås bånd","Lås tenner","Glider","Ventil bryst","Ventil arm"];
 const flat={az:-12,el:50,pad:1.02,fit:["Stoff"]};
 const only=(part,text)=>({part,text});
-
-/** The six stages of the workshop job, drawn small. */
-function stagesArt(){
-  const zip=(colour,dash="")=>`<rect x="-42" y="-6" width="84" height="12" rx="3" fill="${colour}" ${dash}/>`;
-  const icons=[
-    `${zip("#c2a262")}<path d="M-20,-34 q8,10 0,20 M0,-34 q8,10 0,20 M20,-34 q8,10 0,20" stroke="#ffb35c" stroke-width="4" fill="none"/>`,
-    `${zip("#2f5568")}<rect x="-6" y="-30" width="34" height="18" rx="4" fill="#9a5a2e"/><path d="M-30,-22 h16" stroke="#e8f4fa" stroke-width="4"/>`,
-    `${zip("#2f5568")}<path d="M0,-26 V26" stroke="#7fe0a8" stroke-width="5"/>`,
-    `${zip("#2f5568")}<path d="M-40,-3 H40 M-40,3 H40" stroke="#e0a84a" stroke-width="3"/><path d="M24,-34 L6,-10" stroke="#8a6b4a" stroke-width="8"/>`,
-    `<g transform="translate(0 -14)">${zip("#c2a262")}</g><path d="M0,4 V24 M-8,16 L0,26 L8,16" stroke="#ffb35c" stroke-width="5" fill="none"/>`,
-    `${zip("#c2a262")}<circle cx="-8" cy="-18" r="12" fill="none" stroke="#b9c8d0" stroke-width="6"/><path d="M-42,18 H42" stroke="#9ba3a8" stroke-width="9"/>`
-  ];
-  return stepsArt(icons,"Seks steg når verkstedet bytter glidelås");
-}
 
 export const WARNING="Dette er normalt en verkstedjobb. Glidelåsen er en av de dyreste delene av drakta, skjøten må være helt tett, og feil kan gi stor lekkasje, kulde og tap av oppdrift under vann. En skjevt limt lås kan også gjøre drakta vanskeligere å reparere etterpå.";
 export const STEPS=[

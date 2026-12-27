@@ -88,19 +88,23 @@ export const DECK=.32;
 // Straight legs for standing on the quay, and the bent ones of a swimmer.
 const stand=[.11,-.02,-.45,.12,0,-.87,0,-1,0,0,0,-1,0],swim=[.11,-.01,-.495,.1,.3,-.52,0,.2,-.98,0,.98,.2,0];
 const along=(points,t)=>{const x=clamp(t)*(points.length-1),i=Math.min(points.length-2,Math.floor(x));return mix(points[i],points[i+1],x-i)};
-// The standby diver: on the quay, over the edge, out toward the bubbles.
-const OUT=[[.65,1.27,.75],[.65,.75,-.25],[.65,-.4,-1.2],[.65,-.4,-2.4],[.62,-.4,-3.5],[.6,-.4,-4.6]];
+// Sitting on a crate, thighs level and feet on the planks.
+const sit=[.12,-.42,-.06,.13,-.46,-.47,0,-1,0,0,0,-1,0];
+/** Where the standby diver sits (x, z) and which way, in degrees from the reader. */
+export const SEAT=[.72,1.02],SEAT_TURN=35*Math.PI/180;
+// The standby diver: ready on the quay, over the edge, out toward the bubbles.
+const OUT=[[SEAT[0],DECK+.57,SEAT[1]],[.68,.95,.25],[.66,.6,-.45],[.65,-.4,-1.4],[.65,-.4,-2.4],[.62,-.4,-3.5],[.6,-.4,-4.6]];
 export const PAR1=[.6,-5.8];
 const HOME=[[[3.1,-1.9,-4.2],[2,-.55,-1.6]],[[4.3,-1.9,-4.9],[3,-.55,-2]]];
-const shore=cam("span",0,19,8.8);
+const shore=cam("station",-8,17,6.3);
 
 export const beredskap3d={
   id:"beredskap",crew:[SUITS[0],SUITS[1],SUITS[1]],surface:0,
   base:{...diver("a",{yaw:180}),...diver("b",{yaw:-35}),...diver("c",{yaw:-35}),...common,aMain:at("hang"),kl:40,look:0,call:0,send:0,o2:0,home:0,cam:shore,fog:.02},
-  steps:filmed(beredskap.steps,[shore,cam("span",-6,27,8.6),cam("span",0,20,8),cam("span",8,26,8.8),cam("station",14,22,6.4),cam("span",0,22,8.6)])
-    .map((s,i)=>i===3?{...s,move:3.6,keys:[s.keys[0],{...s.keys[1],aMain:at("mouth")}]}:s),
+  steps:filmed(beredskap.steps,[shore,cam("span",-6,24,8.2),cam("station",-10,18,6.2),cam("span",14,24,8),cam("station",-16,25,4.6),cam("span",-4,21,8.4)])
+    .map((s,i)=>i===3?{...s,move:4.2,keys:[s.keys[0],{...s.keys[1],aMain:at("mouth")}]}:s),
   derive(s){
-    const up=smooth(0,.5,s.home),out={...s,aPos:along(OUT,s.send),aPitch:90+(28-90)*smooth(.05,.45,s.send)};
+    const up=smooth(0,.5,s.home),out={...s,aPos:along(OUT,s.send),aYaw:35+145*smooth(0,.3,s.send),aPitch:90+(28-90)*smooth(.15,.55,s.send)};
     ["b","c"].forEach((p,i)=>{
       out[`${p}Pos`]=mix(HOME[i][0],HOME[i][1],s.home);
       out[`${p}Pitch`]=10+62*up;
@@ -109,14 +113,15 @@ export const beredskap3d={
   },
   legs:(s,clock,i)=>{
     if(i)return null;
-    const l=mix(stand,swim,smooth(.05,.45,s.send));
+    const up=mix(sit,stand,smooth(0,.14,s.send)),l=mix(up,swim,smooth(.15,.55,s.send));
     return [l,mirror(l)];
   },
-  eyes:(s,{d,V})=>d.from("Bryst",0,.05,2.5),
+  // Level with the horizon while upright, ahead along the body once swimming.
+  eyes:(s,{d,i})=>{const u=i?1:smooth(.15,.55,s.send);return d.from("Bryst",0,-2.4*(1-u)+.05*u,.72*(1-u)+2.5*u)},
   own(s,{divers,V}){
     const d=divers[0],turn=d.quat("Bryst"),dir=(x,y,z)=>V(x,y,z).applyQuaternion(turn);
-    // Arms along the sides while standing.
-    const hang=x=>({w:1-smooth(0,.3,s.send),p:d.from("Bryst",x*.31,-.05,-.04),fingers:dir(0,0,-1),palm:dir(-x,0,0),elbow:dir(x,.4,0),shape:"apen"});
+    // Hands resting on the thighs while waiting.
+    const hang=x=>({w:1-smooth(0,.34,s.send),p:d.from("Hofte",x*.14,-.27,.06),fingers:dir(-x*.15,-1,-.35),palm:dir(0,0,-1),elbow:dir(x,.5,.1),shape:"apen"});
     const emit=[{id:"par1",p:V(PAR1[0],-1.9,PAR1[1]),rate:34,size:.03,spread:.3,life:6}];
     return {hands:[{L:hang(1),R:hang(-1)}],emit,places:{span:{p:V(.2,.5,-1.2)},station:{p:V(.1,.5,.5)}}};
   },

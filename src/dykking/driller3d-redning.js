@@ -229,7 +229,7 @@ export const slep3d={
     const head=b.from("Hode",0,.07,.7),chin=spots[1].mouth.p.clone().add(V(-.07,.01,0));
     const shoulder=side=>b.from("Bryst",side*.16,.02,.5);
     const press=s.press>.5?Math.max(0,Math.sin(clock*Math.PI*2*RATE/60)):0;
-    const chest=V(DOLL+.1,QUAY+.235-press*.045,0);
+    const chest=V(DOLL+.1,QUAY+.235-press*.055,0);
     const brow=V(DOLL+.5,QUAY+.24,-.02),jaw=V(DOLL+.37,QUAY+.225,-.03),mask=V(DOLL+.42,QUAY+.29,-.04);
     const hands={};
     const both=(key,side,water,pressAt,breathAt,oxygenAt,shout)=>{
@@ -275,7 +275,7 @@ export const slep3d={
     // Orange is air: both wings glow while they are filled.
     const wings=cast.divers.map(d=>createLights(T,d,{wing:["Vinge"]}));
     group.add(quay.group,doll.group,oxygen.group,call.sprite,name.sprite,way.group,rings.group);
-    return {group,
+    return {group,ready:doll.ready,
       update(pose,s,clock,camera){
         wings.forEach(w=>w.set({wing:s.air},clock));
         way.group.visible=s.tow>.5;
