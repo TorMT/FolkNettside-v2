@@ -10,6 +10,7 @@
 .dy-teknikk-stage.is-live canvas{opacity:1;pointer-events:auto}.dy-teknikk-stage.is-live .dy-teknikk-drawing{display:none}
 .dy-teknikk-drawing{box-sizing:border-box;padding:20px 30px 80px 40%}
 .dy-teknikk-hud p.is-done{background:#7fe0a8;color:#08241a}
+.dy-teknikk-stage.is-flat~.dy-teknikk-column [data-3d]{display:none}
 .dy-teknikk-force{position:absolute;left:0;top:0;padding:1px 9px;border-radius:11px;background:rgb(4 22 34/.8);font-size:15px;font-weight:700;pointer-events:none}
 .dy-teknikk-force.is-up{color:#ffb35c}.dy-teknikk-force[hidden]{display:none}
 .dy-teknikk-hud{position:absolute;right:24px;top:18px;display:grid;justify-items:end;gap:8px;max-width:56%;pointer-events:none}

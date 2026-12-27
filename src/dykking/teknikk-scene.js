@@ -149,7 +149,7 @@ export async function createStage(canvas,{shift=()=>0,lost=()=>{}}={}){
   const marks=[...Array(16)].map((_,i)=>{
     const depth=i*2,group=add(new T.Group(),line);
     add(new T.Mesh(ring,ropeMaterial),group);
-    const label=textSprite(T,`${depth} m`);label.position.set(0,.02,.25);add(label,group);
+    const label=textSprite(T,`${depth} m`);label.position.set(0,.02,-.25);add(label,group);
     keep(label.material);keep(label.material.map);
     return {depth,group};
   });
@@ -167,6 +167,68 @@ export async function createStage(canvas,{shift=()=>0,lost=()=>{}}={}){
   pebbles.frustumCulled=false;
   const stones=[...Array(140)].map(()=>({x:(random()-.5)*6,z:random()*12,r:.02+random()*random()*.085,turn:random()*6}));
   const dummy=new T.Object3D();let travelled=0;
+
+  // Kelp that bends the way the current goes.
+  const blade=keep(new T.PlaneGeometry(1,1,1,10).translate(0,.5,0));
+  {
+    const at=blade.getAttribute("position");
+    for(let i=0;i<at.count;i++){const y=at.getY(i);at.setX(i,at.getX(i)*Math.sin(Math.PI*(.1+y*.85))*.17);at.setZ(i,y*y*-.35)}
+    blade.computeVertexNormals();
+  }
+  const kelp=add(new T.InstancedMesh(blade,patch(new T.MeshStandardMaterial({color:"#2f6e3a",roughness:.7,metalness:0,side:T.DoubleSide}),.35,false),40));
+  kelp.frustumCulled=false;
+  const strands=[...Array(40)].map((_,i)=>({x:(i%2?.5:-.7)+(random()-.5)*1.6,z:random()*12,tall:.5+random()*.8,phase:random()*6}));
+
+  // Something red, to see what the water does to the colour.
+  const float=add(new T.Group());
+  const red=keep(new T.MeshStandardMaterial({color:"#e01a12",roughness:.55,metalness:0}));
+  add(new T.Mesh(keep(new T.CapsuleGeometry(.085,.24,8,20)),red),float);
+  const cord=add(new T.Mesh(keep(new T.CylinderGeometry(.004,.004,1,6).translate(0,.5,0)),flat("#9fbccb")),float);
+
+  // The dive light in the right hand: a real light, and a faint cone where it goes through the water.
+  const torch=add(new T.SpotLight("#fff4d8",0,0,.34,.55,1.3));add(torch.target);
+  const lamp=add(new T.Group());
+  add(new T.Mesh(keep(new T.CylinderGeometry(.032,.026,.13,16).rotateX(Math.PI/2)),patch(new T.MeshStandardMaterial({color:"#20272c",roughness:.4,metalness:.4}),.2,false)),lamp);
+  const glass=add(new T.Mesh(keep(new T.CircleGeometry(.029,20).translate(0,0,.067)),flat("#fff4c8")),lamp);
+  const beam=add(new T.Mesh(keep(new T.ConeGeometry(.85,2.6,40,1,true).translate(0,-1.3,0).rotateX(-Math.PI/2)),keep(new T.ShaderMaterial({
+    transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,uniforms:{strength:{value:.2}},
+    vertexShader:`varying float vAt;varying vec3 vN,vV;void main(){vAt=position.z/2.6;vec4 w=modelMatrix*vec4(position,1.);
+      vN=normalize(mat3(modelMatrix)*normal);vV=cameraPosition-w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+    fragmentShader:`uniform float strength;varying float vAt;varying vec3 vN,vV;void main(){
+      float soft=pow(abs(dot(normalize(vN),normalize(vV))),1.6);gl_FragColor=vec4(1.,.95,.8,soft*(1.-vAt)*(1.-vAt)*strength);}`}))),lamp);
+  beam.renderOrder=4;
+
+  // A wreck on the bottom: hull with portholes, a rail, a fallen mast and a net that has caught on it.
+  const wreck=add(new T.Group());
+  {
+    const rust=patch(new T.MeshStandardMaterial({color:"#5d6a58",roughness:.9,metalness:0}),.5);
+    const dark=patch(new T.MeshStandardMaterial({color:"#0d1c22",roughness:1,metalness:0}),.1,false);
+    const side=new T.Shape();
+    side.moveTo(-2.5,0);side.bezierCurveTo(-2.7,.5,-2.8,.9,-3,1.25);side.lineTo(-1.1,.95);side.lineTo(-.9,.55);side.lineTo(-.55,.8);
+    side.lineTo(-.3,.45);side.bezierCurveTo(.5,.8,1.6,.9,2.9,1.35);side.bezierCurveTo(2.5,.6,2,.15,1.4,0);
+    const hull=add(new T.Mesh(keep(new T.ExtrudeGeometry(side,{depth:1,bevelEnabled:true,bevelSize:.12,bevelThickness:.16,bevelSegments:3,curveSegments:24})),rust),wreck);
+    // The profile is drawn along x; turn it to lie along the diver, with its broad side to the camera.
+    hull.rotation.y=-Math.PI/2;
+    const port=keep(new T.TorusGeometry(.085,.022,10,24)),hole=keep(new T.CircleGeometry(.085,24));
+    for(const z of [-2,-1.5,.4,.95,1.5]){
+      const ring=add(new T.Mesh(port,rust),wreck),inside=add(new T.Mesh(hole,dark),wreck);
+      for(const mesh of [ring,inside]){mesh.position.set(-1.18,.48,z);mesh.rotation.y=-Math.PI/2}
+    }
+    const rod=(from,to,r)=>{
+      const way=to.clone().sub(from),mesh=add(new T.Mesh(keep(new T.CylinderGeometry(r,r,way.length(),10)),rust),wreck);
+      mesh.position.copy(from).addScaledVector(way,.5);mesh.quaternion.setFromUnitVectors(V(0,1,0),way.normalize());
+    };
+    const rail=[V(-1,1.32,.3),V(-1,1.38,.85),V(-1,1.45,1.4),V(-1,1.57,1.95),V(-1,1.7,2.5)];
+    rail.forEach((p,i)=>{rod(V(p.x,p.y-.45,p.z),p,.022);if(i)rod(rail[i-1],p,.018)});
+    rod(V(-.5,.6,-.4),V(.2,1.9,-2),.07);rod(V(-.55,1.5,-1.5),V(.75,1.55,-1.25),.035);
+    const knots=[];
+    const corner=(u,v)=>V(-1.25-Math.sin(v*3.14)*.12,1.3-v*1.28+Math.sin(u*3.14)*(1-v)*.1-Math.sin(u*9)*v*.04,1.1+u*1.5+v*Math.sin(u*5)*.12);
+    for(let i=0;i<=12;i++)for(let j=0;j<=9;j++){
+      if(i<12)knots.push(corner(i/12,j/9),corner((i+1)/12,j/9));
+      if(j<9)knots.push(corner(i/12,j/9),corner(i/12,(j+1)/9));
+    }
+    add(new T.LineSegments(keep(new T.BufferGeometry().setFromPoints(knots)),keep(new T.LineBasicMaterial({color:"#8fa8a2",transparent:true,opacity:.6}))),wreck);
+  }
 
   const bubbles=createBubbleModel(200),bubbleMesh=createBubbleMesh(T,200);scene.add(bubbleMesh.mesh);
   let vent=0;
@@ -244,7 +306,7 @@ export async function createStage(canvas,{shift=()=>0,lost=()=>{}}={}){
       wake.add(tip(s),V(out+jitter(),-kick.push[1]*.7+jitter(),kick.push[0]*.85+jitter()),.085,.34,1.1);
     }
     for(;owedSilt>=1;owedSilt--)for(const s of sides){
-      const from=tip(s),x=from.x+(random()-.5)*.5,z=from.z-.15-random()*.6;
+      const from=tip(s),x=from.x+(random()-.5)*.5,z=from.z+.3-random()*.6;
       silt.add(V(x,sea.floor(x,z)+spec.floor+.05,z),V((random()-.5)*.25,.12+random()*.22,-.1-random()*.3),.32+random()*.3,.66,4);
     }
   }
@@ -285,6 +347,33 @@ export async function createStage(canvas,{shift=()=>0,lost=()=>{}}={}){
       });
       pebbles.instanceMatrix.needsUpdate=true;
     }
+    float.visible=state.mode==="deep";
+    if(float.visible){
+      const at=diver.from("Bryst",.3,-.45,1.02).add(V(0,Math.sin(clock*1.1)*.025,0)),from=diver.from("Bryst",-.12,-.18,.35).sub(at);
+      float.position.copy(at);cord.scale.y=from.length();cord.quaternion.setFromUnitVectors(V(0,1,0),from.normalize());
+    }
+    // The light is always there, or every material would be built again when it came on.
+    const carried=state.mode==="night"||state.mode==="deep",on=carried&&state.torch;
+    lamp.visible=carried;torch.intensity=on?(state.mode==="night"?30:3.5):0;glass.visible=beam.visible=on;
+    if(carried){
+      const hand=diver.at("Feste handflate H").add(V(0,.015,.04));
+      const aim=state.mode==="deep"?float.position.clone():hand.clone().add(V(-.25+Math.sin(clock*.5)*.3,-1.15+Math.sin(clock*.33)*.15,1.25));
+      lamp.position.copy(hand);lamp.lookAt(aim);torch.position.copy(hand);torch.target.position.copy(aim);
+      beam.material.uniforms.strength.value=.1+spec.dark*.2;
+    }
+    wreck.visible=state.mode==="wreck";
+    if(wreck.visible)wreck.position.set(2.4,sea.floor(2.4,0)+spec.floor-.1,-.2);
+    kelp.visible=state.mode==="current";
+    if(kelp.visible){
+      strands.forEach((k,i)=>{
+        const z=((k.z+travelled)%12+12)%12-6;
+        dummy.position.set(k.x+.4,sea.floor(k.x+.4,z)+spec.floor-.03,z);
+        // Always toward -z: the current does not turn when the diver does.
+        dummy.rotation.set(-.85-Math.sin(clock*2.3+k.phase)*.16,Math.sin(k.phase)*.3,0);
+        dummy.scale.set(1,k.tall,k.tall);dummy.updateMatrix();kelp.setMatrixAt(i,dummy.matrix);
+      });
+      kelp.instanceMatrix.needsUpdate=true;
+    }
     if(state.mode==="kick"&&delta&&state.kick.moving)kickWater(state.kick,delta);
     // The water passes the other way than the diver goes.
     const drift=V(...state.flow||[0,0,0]);
@@ -309,7 +398,9 @@ export async function createStage(canvas,{shift=()=>0,lost=()=>{}}={}){
       light.color.setRGB(colour.r*red,colour.g*green,colour.b);
       if(ground)light.groundColor.setRGB(ground.r*red,ground.g*green,ground.b);
     }
-    for(const glint of glints)glint.uniform.value=glint.value*(1-Math.min(1,dark*1.5));
+    for(const glint of glints)glint.uniform.value=glint.value*(1-Math.min(1,dark*1.5))*red;
+    for(const ray of sea.group.children.slice(2,11))ray.visible=dark<.6;
+    bubbleMesh.mesh.visible=dark<.8||state.torch;
     sea.fog.value=fog*(1-Math.min(1,dark*1.15));
     shade.material.opacity=Math.min(.96,dark*1.02);shade.visible=dark>.02;
   }

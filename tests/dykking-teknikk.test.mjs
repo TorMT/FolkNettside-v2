@@ -127,7 +127,7 @@ test("the arms reach forward at one end and along the sides at the other",()=>{
 });
 
 test("goals are numbers for every tab, and a glide ends up at the goal",()=>{
-  const state=mode=>({mode,torch:false,way:"against",deep:20,buoy:{depth:10,lift:0},trim:{arms:80,knees:10,head:10,angle:-30},kick:{kick:KICKS[0],u:.3,view:"back"}});
+  const state=mode=>({mode,torch:false,way:"against",deep:20,buoy:{depth:10,lift:0},swim:{kick:KICKS[2],u:.2},trim:{arms:80,knees:10,head:10,angle:-30},kick:{kick:KICKS[0],u:.3,view:"back"}});
   for(const mode of ["buoy","trim","kick","deep","current","night","wreck"]){
     const goal=goalFor(state(mode));
     assert.doesNotMatch(JSON.stringify(goal),/null/,mode);

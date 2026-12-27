@@ -86,7 +86,18 @@ export function goalFor(state){
     const height=angles=>pose({...BASE,legs:angles}).legs.map(j=>j.ankle[1]),then=height(before);
     const flex=height(legs).map((y,i)=>Math.max(-20,Math.min(20,(y-then[i])*1.4)));
     const camera=view==="back"?{az:-180,el:17,dist:4.3}:view==="top"?{az:-90,el:83,dist:4.8}:{az:-90,el:5,dist:4.6};
-    return {...base,...camera,arms:.5,head:34,legs,flex,floor:1.45,depth:8,tz:-.15};
+    return {...base,...camera,arms:.5,head:34,legs,flex,floor:1.65,depth:8,tz:-.15};
   }
+  if(state.mode==="deep"){
+    const depth=state.deep;
+    return {...base,az:-70,dist:4.7,arms:.3,depth,floor:depth<10?depth*.39-3.9:(depth-10)*.085,dark:Math.min(.76,.08+depth/40)};
+  }
+  if(state.mode==="current"){
+    // Legs beating all the time; on the way home the diver has turned round.
+    const legs=state.swim.kick.legs(state.swim.u);
+    return {...base,yaw:state.way==="with"?180:0,az:-90,el:6,dist:4.9,arms:.3,legs,floor:1.4,depth:8,tz:0};
+  }
+  if(state.mode==="night")return {...base,az:-62,el:10,dist:5.3,arms:.12,head:34,floor:1.3,depth:12,dark:.95,tz:.35,ty:-.2};
+  if(state.mode==="wreck")return {...base,pos:[0,.25,0],az:-70,el:13,dist:6,floor:.75,depth:16,dark:.3,ty:-.35};
   return base;
 }

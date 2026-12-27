@@ -18,7 +18,7 @@ const CONDITIONS=[
     "Dybderus: på 30 m merker de fleste noe til det. Du husker og tenker dårligere.",
     "Det er mindre å gå på for tid og dybde. Lag en plan, også for om dykket blir lengre.",
     "Øv på å holde dybden i fritt vann før du trenger det."],
-    extra:`<p>Vannet tar det røde lyset først. Se på bøya når du går ned, og tenn lykta.</p>${slider("deep","Dybde",0,30,1,3)}<div class="dy-teknikk-row">${button('data-act="torch"',"Tenn lykta",'aria-pressed="false"')}</div>`},
+    extra:`<p>Vannet tar det røde lyset først. Gå ned og se på den røde bøya, og tenn lykta.</p><div data-3d>${slider("deep","Dybde",0,30,1,3)}</div><div class="dy-teknikk-row" data-3d>${button('data-act="torch"',"Tenn lykta",'aria-pressed="false"')}</div>`},
   {id:"current",name:"Strøm",points:[
     "Planlegg så du slipper å svømme mot strømmen.",
     "Ha beredskap på overflaten og markeringsbøye med deg.",
@@ -30,7 +30,7 @@ const CONDITIONS=[
     "Ikke lys makkeren i ansiktet.",
     "Ha med reservelykt.",
     "Dykkeflagget må være belyst."],
-    extra:`<div class="dy-teknikk-row">${button('data-act="torch"',"Tenn lykta",'aria-pressed="false"')}</div>`},
+    extra:`<div class="dy-teknikk-row" data-3d>${button('data-act="torch"',"Tenn lykta",'aria-pressed="false"')}</div>`},
   {id:"wreck",name:"Vrak",points:[
     "Gå gjerne ned og opp langs en line.",
     "Les om vraket og lag en plan for hvor dere skal.",
@@ -108,13 +108,14 @@ export function mount(root){
   let torch=false,way="against",deep=3;
 
   // ---- What the scene and the drawing are given ----
+  const still=i=>phaseMiddle(kick,i)+(kick.id==="flutter"?.13:0);
   const sceneState=()=>{
     const net=netLift(buoy);
     const flow=mode==="buoy"?[0,driftState(net)==="still"?0:-Math.max(-1,Math.min(1,net*.4)),0]
-      :mode==="kick"?[0,0,-kick.direction*.35]:mode==="current"?[0,0,way==="against"?-1.3:1.3]:[0,0,0];
+      :mode==="kick"?[0,0,-kick.direction*.35]:mode==="current"?[0,0,way==="against"?-1.45:.35]:[0,0,0];
     return {mode,torch,flow,way,
       buoy:{depth:buoy.depth,litres:volumeAt(buoy.air,buoy.depth),extra:buoy.lead-NEED_LEAD,breath:buoy.breath,lift:net},
-      trim:{...trim,...balance(trim)},ground:mode==="kick"?-kick.direction*(paused||calm?0:.12+.45*loop(kick.glide,u))*Number(input("speed").value):mode==="current"?(way==="against"?-.1:.95):null,kick:{kick,u,view:side,moving:!paused&&!calm},deep,
+      trim:{...trim,...balance(trim)},ground:mode==="kick"?-kick.direction*(paused||calm?0:.12+.45*loop(kick.glide,u))*Number(input("speed").value):mode==="current"?(way==="against"?-.15:1.6):null,kick:{kick,u,view:side,moving:!paused&&!calm},deep,swim:{kick:KICKS[2],u:calm?.13:clock/1.8%1},
       line:mode==="buoy"||mode==="deep",target:mode==="buoy"&&task?TASK.depth:null,inside:Math.abs(buoy.depth-TASK.depth)<=TASK.slack};
   };
   let angle=balance(trim).angle;
@@ -144,8 +145,8 @@ export function mount(root){
       const tilt=Math.round(Math.abs(balance(trim).angle));
       text=tilt<8?"Vannrett":`${tilt}° fra vannrett`;
     }else if(mode==="kick")text=`${kick.name}: ${kick.phases[phaseAt(kick,u)].name.toLowerCase()}`;
-    else if(mode==="deep")text=`${num(deep)} m, ${num(pressureAt(deep),1)} bar${torch?", lykta lyser":""}`;
-    else if(mode==="current")text=way==="against"?"Mot strømmen: du kommer sakte fram.":"Med strømmen: det går fort.";
+    else if(mode==="deep")text=`${num(deep)} m, ${num(pressureAt(deep),1)} bar${torch?", med lykt":", uten lykt"}`;
+    else if(mode==="current")text=way==="against"?"Mot strømmen: bunnen glir sakte forbi.":"Med strømmen: det går fort over bunnen.";
     else if(mode==="night")text=torch?"Lykta lyser.":"Uten lykt ser du nesten ingenting.";
     else text="Hold avstand til vraket.";
     say("state",text);
@@ -202,7 +203,7 @@ export function mount(root){
   }
   const setPaused=value=>{paused=value;act("pause").textContent=value?"Spill av":"Pause"};
   function chooseKick(id){
-    kick=KICKS.find(k=>k.id===id);side=kick.view;u=calm||paused?phaseMiddle(kick,1):0;shown=-1;
+    kick=KICKS.find(k=>k.id===id);side=kick.view;u=calm||paused?still(1):0;shown=-1;
     find("kickname").textContent=kick.name;find("kicklead").textContent=kick.lead;find("silt").textContent=kick.silt;
     find("phases").innerHTML=kick.phases.map((p,i)=>button(`data-phase="${i}"`,p.name,'aria-pressed="false"')).join("");
     press("[data-kick]",id,"kick");press("[data-view]",side,"view");showPhase();
@@ -267,7 +268,7 @@ export function mount(root){
     if(section)setMode(section.dataset.mode);
     if(id)chooseKick(id);
     else if(angleName){side=angleName;press("[data-view]",side,"view")}
-    else if(phase!==undefined){u=phaseMiddle(kick,Number(phase));if(!calm)setPaused(true);showPhase()}
+    else if(phase!==undefined){u=still(Number(phase));if(!calm)setPaused(true);showPhase()}
     else if(wanted){
       posture=wanted;
       if(POSES[wanted]){Object.assign(trim,POSES[wanted]);for(const key in trim)input(key).value=trim[key]}
