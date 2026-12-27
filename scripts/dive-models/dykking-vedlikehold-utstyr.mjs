@@ -125,7 +125,8 @@ const line=points=>curve(points);
     at(ball(.02*s,12),{p:[Math.sin(a)*(R-.001),BOTTOM+h,Math.cos(a)*(R-.001)],r:[0,a,0],s:[1.3,.9,.18]})));
   /* a stamp on the shoulder: small raised strokes */
   const stamp=[];
-  const on=(x,y)=>{const a=x/.066;return {p:[Math.sin(a)*(.0705),y,Math.cos(a)*(.0705)],r:[-.55,a,0]}};
+  const shoulder=y=>y<TOP-.06?.0838:y<TOP-.036?.0825-(y-TOP+.06)/.024*.0125:.070-(y-TOP+.036)/.017*.02;
+  const on=(x,y)=>{const k=shoulder(y)+.0022,a=x/k;return {p:[Math.sin(a)*k,y,Math.cos(a)*k],r:[-.5,a,0,"YXZ"]}};
   [-.03,-.018,-.006,.012,.024,.036].forEach((x,i)=>stamp.push(at(rbox(.008,.014-(i%2)*.002,.003,.0012),on(x,TOP-.048))));
   [-.024,-.012,0].forEach(x=>stamp.push(at(rbox(.007,.003,.003,.001),on(x,TOP-.031))));
   const glass=join(torus(.055,.007,{seg:40,side:8}).translate(0,TOP-.045,.125),tube([V(.040,TOP-.085,.125),V(.09,TOP-.15,.135)],.009,{seg:8,side:10}));
