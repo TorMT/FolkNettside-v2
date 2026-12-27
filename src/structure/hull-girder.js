@@ -215,7 +215,8 @@ export function solveHullGirder({
   const reactionN=reactions.reduce((sum,r)=>sum+r.verticalN,0);
   const equilibriumAudit=auditGirderReactions({
     externalForceN:netForceN,externalMomentNm:netBeamMomentNm,
-    reactions,referenceX:a,spanM:span
+    reactions,referenceX:a,spanM:span,
+    appliedForceN:Math.abs(gravityN)+Math.abs(qBuoyancy+nodeBuoyancy)
   });
   if(!equilibriumAudit.passed)
     throw new Error("Beam FEM equilibrium failed: force error "+

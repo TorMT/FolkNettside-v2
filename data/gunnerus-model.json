@@ -93,52 +93,221 @@
       "reason": "Pinned NTNU/Shiplab Gunnerus geometry and semantic part metadata."
     },
     "hydro": {
-      "enabled": false,
-      "status": "awaiting hull validation",
-      "reason": "Den åpne modellen har skrog og konstruksjon i ett stykke. Den er laget for visning og undervisning, ikke for hydrostatikk.",
-      "requirements": [
-        "en lukket og kontrollert ytterflate av skroget",
-        "kjent deplasement i en lasttilstand",
-        "kjent tyngdepunkt (KG, LCG og TCG) for stabilitet"
-      ]
+      "enabled": true,
+      "status": "beregningsskrog",
+      "reason": "Regnet på et lukket skrog laget etter linjetegningen."
     },
     "propulsion": {
-      "enabled": false,
-      "status": "identity only",
-      "reason": "Vi vet hvilke thrustere fartøyet har og merkeeffekten deres, men ikke skyvekraft, propelldiameter eller retning.",
-      "requirements": [
-        "en modell for skyvekraften, fra en kilde eller tydelig antatt",
-        "propelldiameter",
-        "retningen skyvekraften virker i"
-      ]
+      "enabled": true,
+      "status": "fra spesifikasjonen",
+      "reason": "Thrustere fra spesifikasjonen."
     },
     "structure": {
-      "enabled": false,
-      "status": "visual only",
-      "reason": "Den åpne modellen er laget for visning og har ingen bjelke-, skall- eller volummodell å regne styrke på.",
-      "requirements": [
-        "en beregningsmodell av konstruksjonen",
-        "materialdata og tverrsnitt eller platetykkelser",
-        "opplagere, forbindelser og lasttilfeller"
-      ]
+      "enabled": true,
+      "status": "vekter fra vektberegningen",
+      "reason": "Skrogbjelke med vektene fra vektberegningen."
     },
     "resistance": {
-      "enabled": false,
-      "status": "not configured",
-      "reason": "Motstand krever kontrollert våt flate, en lasttilstand og en valgt metode.",
-      "requirements": [
-        "kontrollert våt flate ved valgt dypgang",
-        "data for vannet og en referanselengde",
-        "en valgt metode, eller tall fra forsøk eller CFD"
-      ]
+      "enabled": true,
+      "status": "overslag",
+      "reason": "ITTC-57 og Holtrop-Mennen på beregningsskroget."
     }
   },
   "hydro": {
     "density": 1025,
-    "defaultDraft": 2.7,
-    "minDraft": 0,
-    "maxDraft": 4.5,
-    "enabled": false,
-    "reason": "Den åpne modellen er laget for visning, og skroget henger sammen med konstruksjonen. Hydrostatikk krever en lukket ytterflate."
+    "defaultDraft": 2.793,
+    "minDraft": 1.2,
+    "maxDraft": 4.2,
+    "enabled": true,
+    "curveSamples": 13,
+    "gzMaxHeel": 50,
+    "defaultCase": "loaded",
+    "note": "Regnet på skroget opp til hoveddekket. Bakken og overbygningen er ikke med, og vannfylling gjennom åpninger er ikke vurdert. GZ-kurven regnes uten forskyvning av tyngdepunktet til siden.",
+    "cases": [
+      {
+        "id": "light",
+        "label": "Lettskip",
+        "massTonnes": 411.79,
+        "cg": [
+          14.906,
+          0.06,
+          3.483
+        ],
+        "draft": 2.2,
+        "basis": "Masse og tyngdepunkt fra verftets vektberegning (C-JOB 000-002 rev 0)."
+      },
+      {
+        "id": "loaded",
+        "label": "Lastet",
+        "massTonnes": 580.8,
+        "cg": [
+          15.231,
+          0.043,
+          3.13
+        ],
+        "draft": 2.793,
+        "basis": "Lettskip fra vektberegningen pluss 169 t dødvekt fra linjetegningen. Tyngdepunktet er antatt: rett over oppdriftssenteret (flatt i vannet) og 3,13 m over kjølen. Fri væskeoverflate er ikke med."
+      }
+    ]
+  },
+  "vessel": {
+    "hull": {
+      "sourcePath": "./data/engineering/gunnerus-hull.glb",
+      "note": "Beregningene bruker et lukket skrog laget etter linjetegningen. Skroget går opp til hoveddekket.",
+      "fpX": 33.9
+    },
+    "credit": "Data: polarkonsult og C-JOB, publisert av NTNU (shiplab/gunnerus). Modell CC BY-NC 4.0, tegninger CC BY-SA 4.0. Skroget er laget om fra linjetegningen.",
+    "weights": {
+      "source": "Vektberegningen C-JOB 000-002 rev 0",
+      "groups": [
+        [
+          "Skrog",
+          160,
+          16.5,
+          -1.0,
+          34.0
+        ],
+        [
+          "Lasteutstyr",
+          28.42,
+          10.0,
+          2,
+          18
+        ],
+        [
+          "Skipsutstyr",
+          28.8,
+          25.0,
+          16,
+          34
+        ],
+        [
+          "Utstyr for mannskap og passasjerer",
+          19.7,
+          28.0,
+          22,
+          34
+        ],
+        [
+          "Hovedmaskineri",
+          90.5,
+          7.5,
+          2,
+          13
+        ],
+        [
+          "Maskinsystemer",
+          49.1,
+          11.5,
+          3,
+          20
+        ],
+        [
+          "Felles systemer",
+          32.3,
+          18.6,
+          3.2,
+          34
+        ],
+        [
+          "Fast ballast",
+          2.97,
+          33.1,
+          32.1,
+          34.1
+        ]
+      ],
+      "deadweight": {
+        "massTonnes": 169.01,
+        "lcg": 16.023,
+        "aft": 6.023,
+        "forward": 26.023
+      }
+    },
+    "resistance": {
+      "draft": 2.793,
+      "speedsKnots": [
+        7,
+        8,
+        9,
+        9.5,
+        10,
+        11,
+        11.9
+      ]
+    },
+    "propulsion": {
+      "thrusters": [
+        {
+          "name": "Azimut babord",
+          "type": "azimuth",
+          "powerKw": 500,
+          "diameterM": 1.9,
+          "position": [
+            0.1,
+            2.66,
+            0.56
+          ]
+        },
+        {
+          "name": "Azimut styrbord",
+          "type": "azimuth",
+          "powerKw": 500,
+          "diameterM": 1.9,
+          "position": [
+            0.1,
+            -2.66,
+            0.56
+          ]
+        },
+        {
+          "name": "Tunnel i baugen",
+          "type": "tunnel",
+          "powerKw": 200,
+          "diameterM": 0.8,
+          "position": [
+            31.3,
+            0,
+            2.07
+          ]
+        }
+      ],
+      "source": "Effekt og diameter fra spesifikasjonen. Plasseringen er lest av 3D-modellen.",
+      "engines": "Tre dieselaggregater på 450 kW.",
+      "operation": {
+        "source": "Maskinloggen 30. oktober til 3. november 2023 (power-energy-2023)",
+        "hotelKw": 49,
+        "rows": [
+          [
+            8,
+            370,
+            361,
+            423,
+            28
+          ],
+          [
+            9,
+            424,
+            411,
+            644,
+            59
+          ],
+          [
+            10,
+            674,
+            654,
+            711,
+            432
+          ],
+          [
+            11,
+            662,
+            653,
+            694,
+            359
+          ]
+        ]
+      }
+    }
   }
 }
