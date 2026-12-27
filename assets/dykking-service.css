@@ -1,0 +1,53 @@
+/* #/dykking/service (src/dykking/service.js): the page of Vedlikehold, with drawings and a record to print. */
+@import url("./dykking-vedlikehold.css");
+.dy-page-service .dy-oppsett-step h3 b{font-size:14px}
+.dy-page .dy-service-from{margin:6px 0 0;font-size:14px;color:#8d9aa3}
+.dy-page .dy-oppsett-notes{max-width:60ch}
+.dy-service-sources li{overflow-wrap:anywhere}.dy-service-sources a{color:inherit;display:inline-flex;align-items:center;min-height:44px;vertical-align:middle}
+.dy-service-sources b{display:inline-block;min-width:5.5em;color:var(--accent)}
+.dy-mt-tag.is-fett{box-shadow:0 0 0 2px #7fe0a8}.dy-mt-tag.is-torr{box-shadow:0 0 0 2px #ffb35c}
+.dy-page-service .dy-oppsett-art{padding-bottom:56px}
+.dy-service-pause{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:6;pointer-events:auto}
+.dy-service-art{font-size:16px;fill:#fff}
+.dy-service-art .small{font-size:14px;fill:#aeb9c1}.dy-service-art .good-text{fill:#7fe0a8;font-weight:600}.dy-service-art .bad-text{fill:#ff8a7a;font-weight:600}
+.dy-service-art path,.dy-service-art circle,.dy-service-art rect,.dy-service-art ellipse{stroke-linecap:round;stroke-linejoin:round}
+.dy-service-art .face{fill:#11181d;stroke:#aeb9c0;stroke-width:3}
+.dy-service-art .t{fill:none;stroke:#aeb9c0;stroke-width:2.5}
+.dy-service-art .band{fill:none;stroke:#7fe0a8;stroke-width:7}
+.dy-service-art .needle{fill:none;stroke:#ff9f43;stroke-width:4}
+.dy-service-art .hub{fill:#d5dde2}
+.dy-service-art .metal{fill:#3b4a54;stroke:#aeb9c0;stroke-width:2.5}
+.dy-service-art .bore{fill:#0b1013;stroke:#aeb9c0;stroke-width:2}
+.dy-service-art .glass{fill:none;stroke:#aeb9c0;stroke-width:3}
+.dy-service-art .water{fill:#4aa8e0;fill-opacity:.55;stroke:#9fd4f4;stroke-width:2}
+.dy-service-art .soap{fill:#7fe0a8;fill-opacity:.4;stroke:#7fe0a8;stroke-width:2}
+.dy-service-art .go{fill:none;stroke:#fff;stroke-width:2.5}
+.dy-service-art .bad{fill:none;stroke:#ff8a7a;stroke-width:5}.dy-service-art .good{fill:none;stroke:#7fe0a8;stroke-width:5}
+/* Slow loops. Without movement each drawing shows its end. */
+.dy-service-art .is-creep{animation:dy-sv-creep 8s linear infinite}
+.dy-service-art .is-cycle{animation:dy-sv-cycle 7s ease-in-out infinite}
+.dy-service-art .is-rise{animation:dy-sv-rise 8s ease-in-out infinite}
+.dy-service-art .sheet{animation:dy-sv-sheet 6s ease-in-out infinite}
+.is-paused .dy-service-art *{animation-play-state:paused!important}
+@keyframes dy-sv-creep{0%,10%{transform:rotate(0)}90%,100%{transform:rotate(34deg)}}
+@keyframes dy-sv-cycle{0%,15%{transform:rotate(0)}22%{transform:rotate(-90deg)}40%,100%{transform:rotate(0)}}
+@keyframes dy-sv-rise{0%,10%{transform:rotate(-70deg)}55%,80%{transform:rotate(0)}100%{transform:rotate(-70deg)}}
+@keyframes dy-sv-sheet{0%,100%{opacity:1}50%{opacity:.75}}
+@media(prefers-reduced-motion:reduce){.dy-service-art *{animation:none!important}.dy-service-art .is-creep{transform:rotate(34deg)}.dy-service-pause{display:none}}
+/* The record. */
+.dy-service-form{display:grid;gap:18px;padding-bottom:30px;scroll-margin-top:60px}
+.dy-service-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px 16px}
+.dy-service-fields label{display:grid;gap:4px;align-content:start;font-size:15px}.dy-service-fields .is-wide{grid-column:1/-1}
+.dy-service-form input,.dy-service-form textarea{box-sizing:border-box;width:100%;min-height:44px;padding:8px 10px;border:1px solid #5b6872;border-radius:8px;background:#0d1318;color:#fff;font:inherit;font-size:16px;color-scheme:dark}
+.dy-service-measured{width:100%;border-collapse:collapse;font-size:15px}
+.dy-service-measured caption{text-align:left;padding-bottom:6px;font-weight:600}
+.dy-service-measured th{padding:4px 8px 4px 0;text-align:left;font-weight:500;overflow-wrap:anywhere}.dy-service-measured td{padding:4px 6px 4px 0;width:32%}
+.dy-service-buttons{display:flex;flex-wrap:wrap;gap:10px}
+@media print{
+  .dy-page-service .dy-s-head,.dy-page-service .dy-tabs,.dy-page-service .dy-s-scene,.dy-page-service .dy-rail,.dy-page-service .dy-s-below,.dy-page-service .dy-more,.dy-page-service .dy-page-note,body:has(.dy-page-service) :is(.analytics-consent-notice,.topbar,.skip-to-content),.dy-service-buttons,.dy-service-form [data-saved]{display:none!important}
+  .dy-page-service,.dy-page-service .dy-s{display:block!important;background:#fff!important;color:#000!important;min-height:0!important}
+  .dy-page-service :is(h2,p,span,th,td,caption){color:#000!important}
+  .dy-service-form input,.dy-service-form textarea{border:0;border-bottom:1px solid #000;border-radius:0;background:#fff;color:#000;color-scheme:light}
+  .dy-service-fields{grid-template-columns:1fr 1fr}
+  .dy-service-form label,.dy-service-measured tr{break-inside:avoid}
+}

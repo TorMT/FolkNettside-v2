@@ -76,7 +76,7 @@ export function mountGuidePage(root,{id,del="",guides,guideOf,render,onRender=()
       if(kind==="bruk"){
         const create=await loadBruk();
         made=await create(T,canvas,name);
-      }else made=createMontering(T,canvas,{url:modelURL(name),labels:one("tags")});
+      }else made=createMontering(T,canvas,{url:name.split("+").map(modelURL),labels:one("tags")});
       if(mine!==run){made?.dispose?.();return}
       engine=made;
       if(kind==="model")made.show(steps[at],{instant:reducedMotion()});
