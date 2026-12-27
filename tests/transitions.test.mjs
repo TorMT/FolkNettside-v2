@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {pageDirection,canAnimate,createPageChanger,changeTogether,passClick} from "../src/shell/transitions.js";
+import {pageDirection,canAnimate,createPageChanger,changeTogether,passClick,sameWords} from "../src/shell/transitions.js";
 
 test("the direction of a page change means something",()=>{
   const cases=[
@@ -71,4 +71,38 @@ test("a click that the moving page swallowed reaches what is under the pointer",
   passClick({target:link,detail:1},transition,doc);
   passClick({target:html,detail:0},transition,doc);
   assert.deepEqual([skipped,clicked],[1,1]);
+});
+
+test("without the Navigation API each step in the history gets its own key, so back keeps its place",()=>{
+  const {calls,win}=fakes();
+  delete win.navigation;
+  let state=null,path="/projects";
+  win.history={get state(){return state},replaceState(next){state=next}};
+  const change=createPageChanger({route:()=>path,render(){},win});
+  change();const list=state;win.scrollY=900;
+  state=null;path="/projects/dpv";change();const detail=state;
+  assert.notDeepEqual(list,detail);
+  win.scrollY=200;state=list;path="/projects";change();
+  assert.deepEqual(calls.scrolls,[0,900]);
+});
+
+test("without view transitions the new page is told which way to come in, but not after a swipe",()=>{
+  const {win,doc}=fakes();
+  let path="/projects",popped;
+  win.addEventListener=(type,listener)=>{if(type==="popstate")popped=listener};
+  const change=createPageChanger({route:()=>path,render(){},win});
+  change();assert.equal(doc.documentElement.dataset.enter,undefined);
+  path="/tools";change();assert.equal(doc.documentElement.dataset.enter,"right");
+  delete doc.documentElement.dataset.enter;
+  popped({hasUAVisualTransition:true});path="/projects";change();
+  assert.equal(doc.documentElement.dataset.enter,undefined);
+  doc.documentElement.dataset.motion="reduced";path="/tools";change();
+  assert.equal(doc.documentElement.dataset.enter,undefined);
+});
+
+test("a card and its page are the same thing when one name begins with the other",()=>{
+  assert.equal(sameWords("DPV (Underwater Scooter)","DPV"),true);
+  assert.equal(sameWords("Dykkelykt","dykkelykt "),true);
+  assert.equal(sameWords("Se prosjektet","DPV"),false);
+  assert.equal(sameWords("","DPV"),false);
 });
