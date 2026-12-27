@@ -616,24 +616,27 @@ function inside(ctx,i,j,dir,dist){
 
 /* ---------- distances and timing ---------- */
 
-/** How far along dir a box must go from at to be clear of all the others by gap. */
-function clearOf(box,at,dir,start,obstacles,gap){
-  let t=start;
-  for(let again=true,guard=0;again&&guard<obstacles.length+2;guard++){
-    again=false;
-    for(const other of obstacles){
-      let enter=-Infinity,exit=Infinity;
-      for(let k=0;k<3;k++){
-        const low=other[k]-gap-(box[k+3]+at[k]),high=other[k+3]+gap-(box[k]+at[k]);
-        if(Math.abs(dir[k])<1e-9){if(low>=-1e-9||high<=1e-9){exit=-Infinity;break}continue}
-        const a=low/dir[k],b=high/dir[k];
-        enter=Math.max(enter,Math.min(a,b));exit=Math.min(exit,Math.max(a,b));
-      }
-      if(enter<t-1e-9&&exit>t+1e-9){t=exit;again=true}
+/** How far along dir the boxes must go from at to be clear of all the others by gap. */
+function clearOf(moving,at,dir,start,obstacles,gap){
+  const barred=[];
+  for(const box of moving)for(const other of obstacles){
+    let enter=-Infinity,exit=Infinity;
+    for(let k=0;k<3;k++){
+      const low=other[k]-gap-(box[k+3]+at[k]),high=other[k+3]+gap-(box[k]+at[k]);
+      if(Math.abs(dir[k])<1e-9){if(low>=-1e-9||high<=1e-9){exit=-Infinity;break}continue}
+      const a=low/dir[k],b=high/dir[k];
+      enter=Math.max(enter,Math.min(a,b));exit=Math.min(exit,Math.max(a,b));
     }
+    if(exit>start&&exit>enter)barred.push([enter,exit]);
+  }
+  let t=start;
+  for(const [enter,exit] of barred.sort((a,b)=>a[0]-b[0])){
+    if(enter>=t-1e-9)break;
+    if(exit>t)t=exit;
   }
   return t;
 }
+const moved=(box,at)=>addBox(emptyBox(),box,...at);
 
 /**
  * The layout of one level: how far everything goes and when. Returns moves per part as
@@ -641,22 +644,22 @@ function clearOf(box,at,dir,start,obstacles,gap){
  */
 function lay(ctx,units,fixed,depth){
   const {events,stay,base}=disassemble(ctx,units,fixed),{size}=ctx;
-  const gapFor=box=>Math.min(size*.055,size*.012+longestOf(box)*.2);
+  const gapFor=box=>Math.min(size*.03,size*.008+longestOf(box)*.18);
   const home=u=>u.parts.reduce((box,part)=>addBox(box,part.box),emptyBox());
   // What leaves as a unit is opened inside first, so that the room it needs afterwards is known.
   const opened=(u,around)=>{
-    if(u.parts.length<2||u.keep||!u.kids||depth>6)return {legs:new Map(),box:home(u),steps:0};
+    if(u.parts.length<2||u.keep||!u.kids||depth>6)return {legs:new Map(),boxes:u.parts.map(part=>part.box),steps:0};
     return lay(ctx,u.kids,around,depth+1);
   };
-  const legs=new Map(),all=emptyBox(),obstacles=[];
+  // Every part keeps a box of its own, over all the way it goes: an opened unit is not one big block.
+  const legs=new Map(),obstacles=[];
   const inner=new Map();
   // What leaves is opened far from everything. What stays is opened with the rest that stays still around it.
   for(const event of events)inner.set(event.unit,opened(event.unit,[]));
   const still=[...fixed,...stay.flatMap(u=>u.parts.map(part=>part.n))];
   for(const u of stay)inner.set(u,opened(u,still.filter(n=>!u.parts.some(part=>part.n===n))));
   for(const u of stay){
-    const box=addBox(home(u),inner.get(u).box);
-    obstacles.push(box);addBox(all,box);
+    obstacles.push(...inner.get(u).boxes);
     if(u!==base&&!u.kids)for(const part of u.parts)ctx.stuck.add(part.id);
   }
   // Surroundings that stand clear of the model are kept clear of; what is all around it cannot be.
@@ -667,15 +670,20 @@ function lay(ctx,units,fixed,depth){
   }
   // From the last to leave to the first: each goes past what left after it.
   for(let e=events.length-1;e>=0;e--){
-    const event=events[e],u=event.unit,open=inner.get(u),at=[0,0,0],swept=home(u);
-    const room=addBox(open.box.slice(),home(u));
+    const event=events[e],u=event.unit,open=inner.get(u),at=[0,0,0];
+    const whole=home(u),swept=[...open.boxes];
     for(const [m,move] of event.moves.entries()){
-      if(m===event.moves.length-1)move.dist=clearOf(room,at,move.dir,gapFor(home(u)),obstacles,gapFor(home(u)));
+      const last=m===event.moves.length-1;
+      // Before the last move the unit is still whole; at its end it needs room for all it opens into.
+      if(last)move.dist=clearOf(open.boxes,at,move.dir,gapFor(whole),obstacles,gapFor(whole));
+      const from=at.slice();
       for(let k=0;k<3;k++)at[k]+=move.dir[k]*move.dist;
-      addBox(swept,m===event.moves.length-1?room:home(u),...at);
+      for(const box of last?open.boxes:[whole])swept.push(addBox(moved(box,from),box,...at));
     }
-    event.at=at;event.swept=swept;event.open=open;
-    obstacles.push(swept);addBox(all,swept);
+    // What it opens into lies where it ends up.
+    for(let i=0;i<open.boxes.length;i++)swept[i]=moved(open.boxes[i],at);
+    event.swept=swept;event.around=swept.reduce((box,other)=>addBox(box,other),whole.slice());event.open=open;
+    obstacles.push(...swept);
   }
   // When each may start: after what stood in its way, and after what it would meet on the way.
   let steps=0;
@@ -696,7 +704,7 @@ function lay(ctx,units,fixed,depth){
       const before=events[f],same=before.moves.length===1&&event.moves.length===1&&dot(before.moves[0].dir,event.moves[0].dir)>.999;
       // Going the same way, the one in front stays in front: it only needs a head start.
       if(same){if(before.start+.3>start&&relies(event,before))start=before.start+.3}
-      else if(before.end>start&&(event.moves.length>1||before.moves.length>1||meet(before.swept,event.swept)||relies(event,before)))start=before.end;
+      else if(before.end>start&&(event.moves.length>1||before.moves.length>1||meet(before.around,event.around)||relies(event,before)))start=before.end;
     }
     event.start=start;event.end=start+event.moves.length;
     steps=Math.max(steps,event.end+event.open.steps);
@@ -716,7 +724,7 @@ function lay(ctx,units,fixed,depth){
     for(const [id,list] of open.legs)legs.set(id,list.map(leg=>({...leg,start:leg.start+last,end:leg.end+last})));
     steps=Math.max(steps,last+open.steps);
   }
-  return {legs,box:all,steps};
+  return {legs,boxes:obstacles.slice(),steps};
 }
 
 /** Slanted directions many faces look along: candidates for when the model's own axes are not enough. */
@@ -791,7 +799,7 @@ export function planExplode(parts,options={}){
   relate(ctx,ctx.frames[2]);onProgress?.(.65);ctx.check();
 
   const fixedN=bodies.filter(body=>fixedIds.has(body.id)).map(body=>body.n);
-  const whole=own.length?lay(ctx,units,fixedN,0):{legs:new Map(),steps:0,box:ownBox};
+  const whole=own.length?lay(ctx,units,fixedN,0):{legs:new Map(),steps:0};
   const total=Math.max(1,whole.steps),legs={},round=value=>Number(value.toPrecision(5));
   const used=new Set();
   let moved=0,twice=0;
