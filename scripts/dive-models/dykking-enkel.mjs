@@ -5,7 +5,7 @@ const PI=Math.PI;
 
 const ZC=-.122,TOP=.061;                          // axis of the cylinder, end of its neck
 const tanks=[D.tankBody(0,ZC,TOP+.03)];
-const valve=D.valve(0,ZC,TOP,1);                  // the wheel on the diver's left
+const valve=D.valve(0,ZC,TOP,-1);                 // the wheel on the diver's right, for the right hand
 const stage=D.firstStage(valve.face);
 const P=stage.ports;
 

@@ -137,7 +137,8 @@ test("enkel: the parts fit each other",async()=>{
 test("right and left are the diver's",async()=>{
   const {parts}=await load("enkel"),x=name=>parts.get(name).centre.x;
   assert.ok(x("D-ring H")<0);
-  for(const name of ["D-ring V","D-ring hofte","Manometer","Inflator","Vingeslange","Kranratt","Slange HP","Slange vinge"])assert.ok(x(name)>0,name);
+  assert.ok(x("Kranratt")<-.04,"kranrattet peker mot høyre hånd");
+  for(const name of ["D-ring V","D-ring hofte","Manometer","Inflator","Vingeslange","Slange HP","Slange vinge"])assert.ok(x(name)>0,name);
   const port=name=>parts.get("Førstetrinn").extra.porter[name][0];
   assert.ok(port("LPh1")<0&&port("LPh2")<0&&port("HPh")<0&&port("LPv1")>0&&port("LPv2")>0&&port("HPv")>0);
   // The regulator in the mouth gets its hose from the right.
