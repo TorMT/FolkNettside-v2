@@ -7,8 +7,9 @@ import {smb} from "./driller-smb.js";
 import {maske} from "./driller-maske.js";
 import {pust,linje,stjerne,trim,flutter,frosk,ventil} from "./driller-andre.js";
 import {fristrom,vestfyll} from "./driller-noed.js";
+import {LEDELSE} from "./driller-ledelse.js";
 
-export const DRILLS=[pust,linje,smb,stjerne,trim,flutter,frosk,ventil,maske,gass,fristrom,vestfyll].map(drill=>({...drill,
+export const DRILLS=[pust,linje,smb,stjerne,trim,flutter,frosk,ventil,maske,gass,fristrom,vestfyll,...LEDELSE].map(drill=>({...drill,
   variants:(drill.variants||[{id:"riktig",name:"Riktig",base:drill.base,steps:drill.steps}])
     .map(v=>({id:v.id,name:v.name,steps:compile(v.base,v.steps)}))}));
 /** Which drills each session shows, in tab order. */
@@ -18,7 +19,7 @@ const drillOf=id=>DRILLS.find(d=>d.id===id);
 const drillsFor=id=>(SESSION_DRILLS[id]||(drillOf(id)?[id]:[])).map(drillOf);
 
 /** Drills that can also be shown in 3D. The code for it, and three.js, is fetched when one comes into view. */
-export const HAS_3D=["gassdeling","maske","ventil","smb","frosk","flutter","trim","stjerne","pust","linje","fristrom","vestfyll"];
+export const HAS_3D=["gassdeling","maske","ventil","smb","frosk","flutter","trim","stjerne","pust","linje","fristrom","vestfyll","kompass","sok","beredskap","lag"];
 let prefer3d=true,broken3d=false;
 const webgl=()=>!broken3d&&typeof globalThis.WebGLRenderingContext==="function";
 
@@ -253,12 +254,14 @@ function mountPlayer(host){
     text=player.querySelector(".dy-driller-text");buttons=[...player.querySelectorAll("[data-dr-step]")];play=player.querySelector("[data-dr=play]");
     player.querySelector(`[data-dr-speed="${speed===1?1:.5}"]`).setAttribute("aria-pressed","true");
     player.querySelector(`[data-dr-speed="${speed===1?.5:1}"]`).setAttribute("aria-pressed","false");
+    // A drill may put controls of its own in place of the steps.
+    drill.extend?.(player,{go:i=>choose(()=>line.select(i))});
     line=createTimeline(variant.steps);particles=createParticles(drill.open?drill.surface:-1e4);clock=0;walk=0;width=-1;
     line.setPlaying(!paused);
     anim=animate(stage,frame);
     if(paused){settle();render();anim.setPaused(true)}
     // Nothing runs with reduced motion, so there is nothing to play or to slow down.
-    if(calm){play.remove();player.querySelector(".dy-driller-speed").remove()}
+    if(calm){play.remove();player.querySelector(".dy-driller-speed")?.remove()}
     if(HAS_3D.includes(drill.id)&&typeof IntersectionObserver==="function"){
       watcher=new IntersectionObserver(entries=>{visible=entries.at(-1).isIntersecting;if(visible)load3d()});
       watcher.observe(stage);

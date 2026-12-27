@@ -39,3 +39,5 @@
 .dy-driller-stage .dy-driller-hud:empty{display:none}
 @media(prefers-reduced-motion:reduce){.dy-driller-stage canvas{transition:none}}
 .dy-driller-views{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.dy-driller-valg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.dy-driller-svar{min-height:3em;margin:0 0 8px;max-width:44em;color:#ffb35c}
