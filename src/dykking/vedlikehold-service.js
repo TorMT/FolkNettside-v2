@@ -5,7 +5,7 @@ import {loadThree} from "./dykker3d.js";
 import {pressureArt,serviceArt} from "./vedlikehold-art.js";
 import {createExploder} from "./vedlikehold-service-3d.js";
 
-export const WARNING="NB. Dette er forklart så du skal forstå hva verkstedet gjør. Gjør det aldri selv. En regulator som er åpnet av en uten opplæring, kan svikte under vann.";
+export const WARNING="NB. Har du ikke opplæring, skal regulatoren til verksted eller til en i klubben som kan det. En regulator som er åpnet av en uten opplæring, kan svikte under vann.";
 export const CATEGORIES={byttes:"Byttes ved service",sjekkes:"Kontrolleres, byttes ved behov",beholdes:"Beholdes"};
 
 const p=(part,name,cat,off,gjor,hvorfor,merker,extra)=>({part,name,cat,off,gjor,hvorfor,merker,...extra});
@@ -108,7 +108,8 @@ export function html(){
   const stage=STAGES[0];
   return `<div class="dy-service"><header class="dy-oppsett-intro"><h2>Årlig service: hva byttes og hva beholdes</h2>
       <p>Lever regulatoren til et autorisert verksted så ofte bruksanvisningen sier, vanligvis en gang i året.</p>
-      <p class="dy-vedlikehold-warning">${esc(WARNING)}</p></header>
+      <p class="dy-vedlikehold-warning">${esc(WARNING)}</p>
+      <p class="dy-service-link"><a class="dy-link" href="#/dykking/service">Har du opplæring? Åpne serviceguiden</a></p></header>
       <p class="dy-service-legend"><span class="is-byttes">Oransje byttes</span><span class="is-sjekkes">Lyseblå kontrolleres</span><span class="is-beholdes">Metall og mørkt beholdes</span></p>
       <h3 data-stage-title>${esc(stage.title)}</h3><p data-stage-intro>${esc(stage.intro)}</p>
       <section class="dy-service-detail" data-detail aria-live="polite">${detail(stage,"")}</section>

@@ -107,7 +107,7 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
             copy.onBeforeCompile=(shader,r)=>{
               before?.call(copy,shader,r);shader.uniforms.uCut=cut;
               shader.fragmentShader="uniform float uCut;\n"+shader.fragmentShader.replace("#include <dithering_fragment>",
-                "#include <dithering_fragment>\nif(uCut>0.5&&!gl_FrontFacing)gl_FragColor.rgb=vec3(.36,.45,.52);");
+                "#include <dithering_fragment>\nif(uCut>0.5&&!gl_FrontFacing)gl_FragColor.rgb=mix(vec3(.66,.66,.64),vec3(.4,.42,.43),step(.72,fract((gl_FragCoord.x+gl_FragCoord.y)/11.)));");
             };
             copy.userData.base={opacity:copy.opacity,transparent:copy.transparent,depthWrite:copy.depthWrite};
             mats.set(material,copy);
@@ -170,7 +170,8 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
       const scale=clamp(cell*.82/Math.max(size.x,size.y,size.z*.8),.2,5);
       for(const name of item.parts){
         const part=parts.get(name);
-        offsets.set(name,{at:part.centre.clone().sub(centre).multiplyScalar(scale).add(at),scale});
+        const yaw=new T.Quaternion().setFromAxisAngle(V(0,1,0),(item.yaw||0)*DEG);
+        offsets.set(name,{at:part.centre.clone().sub(centre).multiplyScalar(scale).applyQuaternion(yaw).add(at),scale,yaw});
       }
       spots.push({item,at:at.clone().add(V(0,-cell*.5,0))});
     });
@@ -288,6 +289,7 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
         shaft.position.y=(long-.04*k)/2;head.position.y=long-.024*k;group.add(shaft,head);
         group.position.copy(from);group.quaternion.setFromUnitVectors(V(0,1,0),way.normalize());
       }
+      group.userData.show=arrow.show;
       group.traverse(o=>{o.renderOrder=20});
       arrows.add(group);
     }
@@ -300,7 +302,7 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
     const from=fx.pos?list(fx.pos):parts.get(fx.at)?.centre.clone()||V();
     const way=list(fx.dir||(fx.type==="bobler"?[0,1,0]:fx.type==="luft"?[0,0,1]:[0,-1,0])).normalize();
     for(let i=0;i<22;i++){
-      const mesh=new T.Mesh(fx.type==="salt"?new T.BoxGeometry(.007,.007,.007):new T.SphereGeometry(.006+(i%3)*.002,10,8),
+      const mesh=new T.Mesh(fx.type==="salt"?new T.BoxGeometry(.007,.007,.007):new T.SphereGeometry((.006+(i%3)*.002)*(fx.size||1),16,12),
         new T.MeshBasicMaterial({color:colour,transparent:true,opacity:.8}));
       mesh.userData={from,way,seed:i/22,spread:V(Math.sin(i*12.9),Math.sin(i*4.7),Math.sin(i*7.3)),fx};
       particles.add(mesh);
@@ -368,6 +370,7 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
       if(part.flow){part.flow.meshes.forEach(m=>{m.visible=false});part.flow.bead.visible=false}
       if(!state.visible)continue;
       pivot.position.copy(laid?laid.at:part.centre);pivot.scale.setScalar(laid?laid.scale:1);pivot.quaternion.identity();
+      if(laid?.yaw)pivot.quaternion.copy(laid.yaw);
       const move=step.in?.find(item=>item.part===name),out=step.out?.find(item=>item.part===name);
       // `place` names where a part lies, `off` how far it has been moved from where it is mounted.
       const away=step.place?.[name]?list(step.place[name]).sub(part.centre):step.off?.[name]&&list(step.off[name]);
@@ -402,8 +405,12 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
         if(step.uv&&name==="Oljesøl"){material.emissive.setHex(0xb8ff3a);material.emissiveIntensity=1.3}
       }
     }
+    // The section is cut from the front, unless the step says from where.
+    const [nx,ny,nz,c]=step.slice||[0,0,-1,0];slice.normal.set(nx,ny,nz);slice.constant=c;
     for(const tool of step.tools||[]){
       const axis=list(tool.axis).normalize(),way=axis.x<-.99?new T.Quaternion().setFromAxisAngle(V(0,1,0),Math.PI):new T.Quaternion().setFromUnitVectors(V(1,0,0),axis);
+      const show=tool.show||[0,1];
+      if(u<show[0]-.001||u>show[1]+.001){for(const name of tool.parts){const part=parts.get(name);if(part)part.pivot.visible=false}continue}
       const p=progress(u,tool.during||[0,.45]),turned=new T.Quaternion().setFromAxisAngle(axis,((tool.turns||0)*(p-1)*Math.PI*2)+(tool.roll||0)*DEG).multiply(way);
       const at=list(tool.at);
       if(tool.pull)at.addScaledVector(list(tool.pull),p);
@@ -415,8 +422,10 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
       }
     }
     // Under the ultraviolet lamp the room goes dark.
-    key.intensity=step.uv?.15:1.6;rim.intensity=step.uv?.5:1.8;sky.intensity=step.uv?.15:.45;
-    scene.environmentIntensity=step.uv?.1:.75;
+    key.intensity=step.uv?.12:studio?1.9:1.6;rim.intensity=step.uv?.4:studio?1.4:1.8;sky.intensity=step.uv?.12:studio?.3:.45;
+    scene.environmentIntensity=step.uv?.08:studio?1:.75;
+    // Violet fill, so the part can still be made out under the lamp.
+    sky.color.setHex(step.uv?0x8a5cff:0xd8efff);if(step.uv)sky.intensity=.9;
     // A part carried on the end of a growing hose, and the gas running through hoses.
     for(const grow of step.grow||[]){
       const hose=parts.get(grow.part),end=parts.get(grow.carry);
@@ -433,7 +442,7 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
       if(skin.bead.visible)skin.bead.position.copy(hosePoint(part,f));
     }
     if(body)body.visible=Boolean(step.body);
-    for(const group of arrows.children)group.visible=u<.97||step.keepArrow!==false;
+    for(const group of arrows.children){const show=group.userData.show;group.visible=show?u>=show[0]-.001&&u<=show[1]+.001:u<.97||step.keepArrow!==false}
   }
 
   function render(){
@@ -461,8 +470,29 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
   const queue=()=>{if(!frame&&visible&&!disposed&&loaded&&!document.hidden)frame=requestAnimationFrame(tick)};
   const draw=()=>{if(loaded&&!disposed){apply();render();queue()}};
 
+  // A dark studio with soft boxes and real shadows, for small metal parts close up (the service guide).
+  let studio=false;
+  function makeStudio(){
+    studio=true;
+    const room=new T.Scene(),pmrem=new T.PMREMGenerator(renderer);
+    room.background=new T.Color(0x0d1418);
+    for(const [colour,strength,x,y,z,w,h] of [[0xffffff,4,0,6,2,8,5],[0xffffff,5,-6,1.5,2,1.2,7],[0xfff0dd,3,6,2,0,1,6],[0xbfdcef,1.4,0,1,-6,10,3],[0x8fa4b0,.9,0,0,6,12,2],[0x2a3338,1,0,-6,0,14,14]]){
+      const wall=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(colour).multiplyScalar(strength),side:T.DoubleSide}));
+      wall.position.set(x,y,z);wall.lookAt(0,0,0);room.add(wall);
+    }
+    scene.environment?.dispose();scene.environment=pmrem.fromScene(room,.015).texture;pmrem.dispose();
+    room.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});
+    renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+    key.position.set(.25,1,.35);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=5;key.shadow.bias=-.0004;key.shadow.normalBias=.0015;
+    Object.assign(key.shadow.camera,{left:-.28,right:.28,top:.28,bottom:-.28,near:.4,far:1.8});key.shadow.camera.updateProjectionMatrix();
+    for(const part of parts.values())for(const mesh of part.meshes){
+      const flat=part.name==="Matte",clear=part.mats.some(material=>material.userData.base.transparent);
+      mesh.receiveShadow=flat;mesh.castShadow=!flat&&!clear;
+    }
+  }
   function show(next,{instant=false}={}){
     if(!loaded){pending=[next,{instant}];return}
+    if(next.studio&&!studio)makeStudio();
     const first=!step,changed=step!==next;
     step=next;duration=step.hold||2.6;turnAz=turnEl=0;
     layout=step.layout?layOut(step.layout):null;
@@ -475,14 +505,14 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
     while(goal.az-now.az>Math.PI)now.az+=Math.PI*2;
     while(now.az-goal.az>Math.PI)now.az-=Math.PI*2;
     const calm=instant||still();
-    u=calm?1:0;playing=!calm;since=calm?99:0;
+    u=calm?step.calm??1:0;playing=!calm;since=calm?99:0;
     if(calm||first||layout)glide(1);
     draw();
   }
   function seek(value){u=clamp(value);playing=false;since=99;glide(1);if(loaded){apply();render()}}
   function replay(){
     if(!step)return;
-    turnAz=turnEl=0;u=still()?1:0;playing=!still();since=still()?99:0;draw();
+    turnAz=turnEl=0;u=still()?step.calm??1:0;playing=!still();since=still()?99:0;draw();
   }
   function turn(dx,dy){turnAz-=dx*.008;turnEl+=dy*.006;if(loaded)render()}
   function resize(){

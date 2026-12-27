@@ -35,3 +35,4 @@
   .dy-service-controls{gap:2px;padding:4px 18px 8px}
   .dy-service-controls .dy-button{padding:4px 12px}
 }
+.dy-service-link{display:flex;flex-wrap:wrap;gap:6px 22px}

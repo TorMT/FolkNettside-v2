@@ -5,18 +5,29 @@ import * as D from "./deler.mjs";
 const {THREE,V,join,at,aim,lathe,cyl,torus,ball,rbox,tube,slab,warp}=D;
 const PI=Math.PI,TAU=PI*2;
 const chrome={color:"#dbe3e8",metalness:.85,roughness:.28},steel={color:"#8f9ea8",metalness:.75,roughness:.38},
-  black={color:"#20272d",roughness:.6},rubber={color:"#30373d",roughness:.75},brass={color:"#c2a262",metalness:.6,roughness:.38};
+  black={color:"#20272d",roughness:.6},rubber={color:"#272d32",roughness:.48},brass={color:"#c2a262",metalness:.6,roughness:.38};
 
 const X=[1,0,0];
 /** Turned along x: profile is [radius, x]. */
-const turn=(profile,p=[0,0,0],seg=48,round=.0008)=>aim(lathe(profile,{seg,round}),X,p);
+const turn=(profile,p=[0,0,0],seg=72,round=.0008)=>aim(lathe(profile,{seg,round}),X,p);
 /** A ring round the x axis. */
-const oring=(x,r,thick,y=0,z=0)=>torus(r,thick,{seg:48,side:10}).rotateY(PI/2).translate(x,y,z);
+const oring=(x,r,thick,y=0,z=0)=>torus(r,thick,{seg:64,side:12}).rotateY(PI/2).translate(x,y,z);
 const disc=(x0,x1,r,hole=0)=>turn(hole?[[hole,x0],[r,x0],[r,x1],[hole,x1],[hole,x0]]:[[0,x0],[r,x0],[r,x1],[0,x1]]);
 const spring=(x0,x1,r,wire,turns)=>{const pts=[];for(let i=0;i<=turns*24;i++){const k=i/(turns*24),a=k*turns*TAU;pts.push(V(x0+(x1-x0)*k,Math.cos(a)*r,Math.sin(a)*r))}return tube(pts,wire,{seg:turns*26,side:8})};
-/** A screw thread round the x axis: a fine wire wound from x0 to x1. */
-const thread=(x0,x1,r,pitch=.0019,wire=.00055,y=0,z=0)=>{const turns=Math.abs(x1-x0)/pitch,n=Math.ceil(turns*22);
-  return tube(Array.from({length:n+1},(_,i)=>{const k=i/n,a=k*turns*TAU;return V(x0+(x1-x0)*k,y+Math.cos(a)*r,z+Math.sin(a)*r)}),wire,{seg:n,side:5})};
+/** A screw thread round the x axis: a helix with a V profile, sunk a little into the part under it, that
+ *  runs out to nothing at both ends. */
+const thread=(x0,x1,r,pitch=.0019,depth=.00065,y=0,z=0)=>{
+  const turns=Math.abs(x1-x0)/pitch,n=Math.ceil(turns*72),half=Math.sign(x1-x0)*pitch*.46;
+  const position=[],index=[];
+  for(let i=0;i<=n;i++){
+    const k=i/n,a=k*turns*TAU,run=Math.min(1,k*turns*2,(1-k)*turns*2),x=x0+(x1-x0)*k,c=Math.cos(a),s=Math.sin(a);
+    for(const [dx,dr] of [[-half,-depth*.6],[-half*.12,depth*run],[half*.12,depth*run],[half,-depth*.6]]){const R=r+dr;position.push(x+dx,y+c*R,z+s*R)}
+    if(i)for(let j=0;j<3;j++){const p=(i-1)*4+j,q=i*4+j;index.push(p,q,p+1,q,q+1,p+1)}
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute("position",new THREE.Float32BufferAttribute(position,3));g.setIndex(index);g.computeVertexNormals();
+  return g;
+};
 /* The faces that must not be scratched are nodes of their own, so the guide can light them red. */
 const red={color:"#aeb9c0",metalness:.6,roughness:.3};
 const bumps=(x,r,n,w,h,d)=>Array.from({length:n},(_,i)=>{const a=i/n*TAU;return at(rbox(w,h,d,Math.min(h,d)*.3),{p:[x,Math.cos(a)*r,Math.sin(a)*r],r:[a,0,0]})});

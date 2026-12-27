@@ -5,7 +5,7 @@ import * as D from "./deler.mjs";
 const {THREE,V,join,at,aim,lathe,cyl,torus,ball,rbox,tube,slab}=D;
 const PI=Math.PI,TAU=PI*2;
 const tool={color:"#7f8c95",metalness:.7,roughness:.4},dark={color:"#2b343b",roughness:.6},orange={color:"#ff9f43",roughness:.5},
-  chrome={color:"#dbe3e8",metalness:.8,roughness:.3},mat={color:"#20303a",roughness:.95},white={color:"#e8edf0",roughness:.5},
+  chrome={color:"#dbe3e8",metalness:.8,roughness:.3},mat={color:"#18242c",roughness:.62},white={color:"#e8edf0",roughness:.5},
   steel={color:"#aab6be",metalness:.65,roughness:.38},water={color:"#4aa8e0",roughness:.15,opacity:.28},glass={color:"#dff3ff",roughness:.1,opacity:.22},
   cloth={color:"#8fa7b5",roughness:.95},lampGlow={color:"#9a6bff",roughness:.3},oil={color:"#c6ff5e",roughness:.3},black={color:"#141a1e",roughness:.7};
 const out=name=>new URL(`../../assets/models/dykking-service-${name}.glb`,import.meta.url).pathname;
@@ -68,16 +68,23 @@ const blank=alongX([[.0072,.041],[.0103,.041],[.0103,.05],[.0072,.05],[.0072,.04
 const venturi=join(tube([V(.046,.012,0),V(.046,.024,0),V(.043,.031,.006),V(.034,.033,.012)],.0022,{seg:20,side:8}),at(ball(.0036,12),{p:[.034,.033,.012]}));
 const pin=tube([V(.047,-.012,.001),V(.047,.012,.001)],.001,{seg:8,side:8});
 const springSet=join(alongX([[.0016,.041],[.0054,.041],[.0054,.05],[.0016,.05],[.0016,.041]]),[0,1,2,3].map(i=>oringX(.0425+i*.002,.0055,.0004)));
-const seatDisc=(x,r)=>at(cyl(r,.008,{seg:56,round:.0015}),{r:[PI/2,0,0],p:[x,-.3,0]});
-const groove=(x,r,t)=>torus(r,t,{seg:56,side:8}).translate(x,-.3,.0041);
+/* A seat seen face on: a brass holder with a chamfer and the soft insert standing in it. The new one is
+   smooth; the worn one has the thin ring the edge has pressed into it, and a small cut across that ring. */
+const faceZ=(profile,x,seg=96)=>aim(lathe(profile,{seg,round:.0004}),[0,0,1],[x,-.3,0]);
+const holder=x=>faceZ([[0,-.006],[.0172,-.006],[.019,-.0042],[.019,.0022],[.0168,.0042],[.0136,.0042],[.0136,.0026],[0,.0026]],x);
+const insert=(x,worn)=>faceZ(worn?[[0,.0026],[.0134,.0026],[.0134,.0052],[.0128,.0058],[.0082,.0058],[.0075,.0046],[.0064,.0046],[.0057,.0058],[0,.0058]]:
+  [[0,.0026],[.0134,.0026],[.0134,.0052],[.0128,.0058],[0,.0058]],x);
+const imprint=x=>torus(.00695,.0007,{seg:96,side:8}).translate(x,-.3,.00462);
+const nick=x=>tube([V(x+.0042,-.3+.0042,.0058),V(x+.0052,-.3+.0051,.0061),V(x+.0067,-.3+.0069,.0058)],.00042,{seg:12,side:6});
+const holderLook={color:"#c2a262",metalness:.85,roughness:.32},soft={color:"#d9d4c4",roughness:.45},worn={color:"#a7452f",roughness:.5};
 await D.write(out("smaadeler"),[
   ["C-nøkkel liten",pinWrench(.0256,.07),tool],["XTX-verktøy",pinWrench(.05,.055),orange],["Fastnøkkel stor",spanner(.0182,.03,.0048,.09),tool],
   ["Avbiter",cutter,tool],["Seteverktøy",driver,tool],["Trepinne",tube([V(0,0,0),V(.09,0,0)],.0022,{seg:8,side:10}),{color:"#c9a26b",roughness:.8}],
   ["Børste",brush,white],
   ["Slangemutter",nut,chrome],["Andretrinnslange",hose2,dark],["Krage",collar,dark],["Blindstykke",blank,dark],["Venturispak",venturi,orange],
   ["Fjærpinne",pin,chrome],["Fjærjustering",springSet,{color:"#c2a262",metalness:.6,roughness:.38}],
-  ["HPsete nytt",seatDisc(-.02,.014),dark],["HPsete slitt",seatDisc(.02,.014),dark],
-  ["HPsete merke",groove(-.02,.0062,.00018),tool],["HPsete spor",join(groove(.02,.0062,.0014),at(ball(.0018,10),{p:[.02+.0062*.7,-.3+.0062*.7,.0048]})),{color:"#ff7a5c",roughness:.6}]
+  ["HPsete nytt",holder(-.023),holderLook],["HPsete slitt",holder(.023),holderLook],
+  ["HPsete merke",insert(-.023,false),soft],["HPsete spor",[insert(.023,true)],{...soft,color:"#cfc9b8"}],["HPsete hakk",join(imprint(.023),nick(.023)),worn]
 ]);
 
 /* ---------- washing: a tub, a rinsing bowl, a cloth, a lamp and a bag, side by side on the mat ---------- */
