@@ -289,7 +289,7 @@ jobs:
         run: |
           command -v chromedriver
           mkdir -p tests/browser/fixtures
-          curl --fail --silent --show-error --location --max-time 35 \
+          curl --fail --silent --show-error --location --max-time 35 --retry 6 --retry-delay 10 --retry-all-errors \
             'https://raw.githubusercontent.com/kovacsv/occt-import-js/main/test/testfiles/simple-basic-cube/cube.stp' \
             -o tests/browser/fixtures/occt-cube.stp
           grep -q '^ISO-10303-21' tests/browser/fixtures/occt-cube.stp

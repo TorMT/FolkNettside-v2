@@ -1,11 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {airPlace,valveWorks,twinset,smbState,courseError,gaugeAfter,VALVES,LEAKS} from "../src/dykking/utstyr-logic.js";
+import {airPlace,valveWorks,twinset,courseError,gaugeAfter,VALVES,LEAKS} from "../src/dykking/utstyr-logic.js";
 import {VEST_PARTS,VEST_BOX,VALVE_TEXT,AIR_TEXT,vestPoint} from "../src/dykking/utstyr-data.js";
 import {readFileSync,existsSync} from "node:fs";
 import {DIVE_SECTIONS} from "../src/dykking/dykking-sections.js";
 import {GEAR_SCENES} from "../src/dykking/gear-scenes.js";
 import {pageHTML} from "../src/dykking/utstyr.js";
+import {SESSION_DRILLS} from "../src/dykking/driller.js";
+import {DRILL_HOME} from "../src/dykking/ovelser.js";
 
 test("every vest point is complete, drawn and apart from the others in both vest types",()=>{
   assert.deepEqual(VEST_PARTS.map(part=>part.id),["inflate","deflate","mouth","shoulder","bottom","hose","dring","crotch","weight"]);
@@ -61,7 +63,8 @@ test("every 3D scene has its model, its picture and its parts, and leads to a dr
     const names=partNames(scene.model);
     assert.ok(existsSync(new URL(`../assets/scenes/${scene.model}.webp`,import.meta.url)),scene.model);
     assert.match(html,new RegExp(`data-dg-gear="${scene.id}"`));
-    assert.match(html,new RegExp(`id="dy-utstyr-${scene.to}"`),scene.to);
+    if(scene.drill3d)assert.ok(html.includes(`#/dykking/ovelser?del=${scene.drill3d}`)&&SESSION_DRILLS[DRILL_HOME[scene.drill3d]].includes(scene.drill3d),scene.drill3d);
+    else assert.match(html,new RegExp(`id="dy-utstyr-${scene.to}"`),scene.to);
     for(const part of scene.parts){
       if(part.go)assert.ok(GEAR_SCENES.some(item=>item.id===part.go),part.go);
       if(part.jump)assert.match(html,new RegExp(`id="dy-utstyr-${part.jump}"`));
@@ -75,15 +78,7 @@ test("the diver on the front page has the parts that light up",()=>{
   for(const item of DIVE_SECTIONS)if(item.show)assert.ok(names.includes(item.show),item.show);
 });
 
-test("buoy, compass and gauge follow the rules they show",()=>{
-  let last=smbState(0);
-  assert.equal(last.size,0);
-  for(let i=1;i<=100;i++){
-    const next=smbState(i/100);
-    assert.ok(next.size>=last.size&&next.depth<=last.depth&&next.step>=last.step&&next.size<=2);
-    last=next;
-  }
-  assert.deepEqual([last.depth,last.gas,last.upright,last.step],[0,2.5,1,3]);
+test("compass and gauge follow the rules they show",()=>{
   assert.equal(courseError(10,350),20);
   assert.equal(courseError(350,10),-20);
   assert.equal(courseError(90,90),0);

@@ -129,3 +129,10 @@ Forsiden og «Utstyret» bruker samme motor som prosjektsidene (`src/projects/sc
 - `src/dykking/driller*.js`: de animerte øvelsene.
 - `src/dykking/driller3d*.js`, `dykker3d.js`, `hav3d.js`: gassdeling, maske og ventil i 3D. Dykkeren med ledd er `assets/models/dykking-dykker-rigg.glb` (`scripts/dive-models/dykker-rigg.mjs`). Stegene og tekstene hentes fra de samme filene som tegningene, og tegningen brukes når 3D ikke kan vises.
 - `src/dykking/water-light.js`: stoffstruktur og lysnettet fra overflata, felles for alle modellene.
+
+## Portalen
+
+- `railHTML` i `dive-part.js` gir linjen med dybder på alle undersider. `portal-progress.js` leser og lagrer fremgang i nettleseren, `portal-links.js` eier lenkene mellom sidene (`?del=<del>`) og neste steg.
+- `teknikk-scene.js` er dykkeren leseren styrer. `eksamen-figur.js` viser utstyret et spørsmål handler om.
+- Alle drillene har 3D i `driller3d-*.js`. `driller-noed.js` har fri strøm og vest som fyller seg selv.
+- Bildene ved øktene (`assets/scenes/ovelse-*.webp`) er stillbilder fra 3D-drillene og må tas på nytt når en drill endres mye.

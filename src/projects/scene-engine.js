@@ -17,6 +17,7 @@ const pause=()=>new Promise(resolve=>setTimeout(resolve));
 // alwaysLabels: callouts also while the model is whole. keepParts: a lit part does not turn the others into an x-ray.
 // follow: how far a lit part moves to the middle, 0 to 1. narrowFit: the share of the height a model may fill on phones.
 // labelRows: callouts stand in a row over and under a long model instead of at its sides.
+// assemble: the parts gather when the model appears; turn it off for a person.
 // surface: {material(material,{unit}),frame(seconds)} lets a page give the materials its own finish.
 // assembly: the parts leave in the order and along the axes they were fitted (scene-assembly.js), and the opened
 // model is kept inside free(), the {left,right,top,bottom} margins in pixels that text and buttons take.
@@ -80,7 +81,7 @@ async function loadParts(scene){
   return parts;
 }
 
-export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>({x:0,y:0}),textEdge=()=>0,alwaysLabels=false,keepParts=false,sway=0,follow=.85,narrowFit=.42,labelRows=false,surface=null,
+export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>({x:0,y:0}),textEdge=()=>0,alwaysLabels=false,keepParts=false,sway=0,follow=.85,narrowFit=.42,labelRows=false,surface=null,assemble=true,
   assembly=false,free=null,whole=false,onMotion=()=>{}}={}){
   // Fails here, before any download, when the browser has no WebGL.
   const renderer=new WebGLRenderer({canvas,antialias:true,alpha:true});
@@ -166,7 +167,7 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
   const spotOf=mesh=>mesh.localToWorld((mesh.userData.spot||mesh.userData.centre).clone());
 
   let width=0,height=0,pixelRatio=1,quality=1,rest=0,frames=0,average=16,last=0,timer=0,request=0;
-  let age=reduced?1:0,yaw=0,tilt=0,spin=0,apart=0,wanted=0,focused=-1,zoom=0,zoomTo=1;
+  let age=reduced||!assemble?1:0,yaw=0,tilt=0,spin=0,apart=0,wanted=0,focused=-1,zoom=0,zoomTo=1;
   let goal=null,swayAge=0;
   let playing=false,once=false,current=-1,clock=0,weight=0;
   let pointer=[0,0],look=[0,0],dragging=null,visible=true,disposed=false,callouts=[];

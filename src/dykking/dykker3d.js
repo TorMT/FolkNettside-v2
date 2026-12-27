@@ -93,7 +93,7 @@ class Diver{
   }
 
   /** Position in the water, breathing, legs and head. Call before asking for anchors. */
-  body({position=[0,0,0],yaw=0,pitch=0,roll=0,clock=0,breath=0,kick=1,look=null,twist=0,phase=0}={}){
+  body({position=[0,0,0],yaw=0,pitch=0,roll=0,clock=0,breath=0,kick=1,look=null,twist=0,phase=0,legs=null}={}){
     const {T,group,bones,rest,V,Q}=this,DEG=Math.PI/180;
     group.position.set(position[0],position[1]+breath*.014,position[2]);
     group.rotation.set(-(pitch+breath*.8)*DEG,yaw*DEG,roll*DEG,"YXZ");
@@ -122,6 +122,7 @@ class Diver{
     group.updateMatrixWorld(true);
     // A slow, small frog kick holds the diver in place; the fin blades lag behind the feet.
     for(const [i,s] of ["V","H"].entries()){
+      if(legs){this.leg(s,legs[i]);continue}
       const side=i?-1:1,t=clock*1.5+phase+i*.5;
       const hip=rest[`Lar${s}`],knee=rest[`Legg${s}`],ankle=rest[`Fot${s}`];
       const target=ankle.clone().add(V(side*Math.sin(t*.5)*.022*kick,Math.sin(t)*.035*kick,Math.cos(t)*.03*kick));
@@ -133,6 +134,20 @@ class Diver{
     }
     group.updateMatrixWorld(true);
     return this;
+  }
+  /**
+   * One leg as asked for: [knee, ankle, where the fin points, where the sole faces, bend of the blade],
+   * thirteen numbers in the model frame, so a timeline can blend any two.
+   */
+  leg(s,[kx,ky,kz,ax,ay,az,tx,ty,tz,sx,sy,sz,flex=0]){
+    const {bones,rest,V,Q}=this,hip=rest[`Lar${s}`],ankle=V(ax,ay,az);
+    const pole=V(kx,ky,kz).sub(hip.clone().add(ankle).multiplyScalar(.5));
+    const [,lower]=this.limb(`Lar${s}`,`Legg${s}`,`Fot${s}`,hip,ankle,pole,Q(),false);
+    // At rest the fin points back and a little up, with the sole upward.
+    const toe=rest[`Finne${s}`].clone().sub(rest[`Fot${s}`]).normalize(),sole=V(0,1,0).addScaledVector(toe,-toe.y).normalize();
+    const turn=this.basis(V(tx,ty,tz),V(sx,sy,sz)).multiply(this.basis(toe,sole).invert());
+    bones[`Fot${s}`].quaternion.copy(lower.invert().multiply(turn));
+    bones[`Finne${s}`]?.quaternion.setFromAxisAngle(toe.clone().cross(sole).normalize(),flex);
   }
   /** Two bone chain in the model frame. Returns the model-frame rotations of both bones. */
   limb(a,b,c,root,target,hint,parent,follow){

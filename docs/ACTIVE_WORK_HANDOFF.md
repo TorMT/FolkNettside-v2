@@ -500,6 +500,10 @@ Every function on the site was tried in a browser, in four areas (courses and vi
 
 Branch `feat/dykking-3d-driller`: gas sharing, mask clearing and regulator recovery play in 3D with two jointed divers (`assets/models/dykking-dykker-rigg.glb`), a sea scene and a camera per step; a switch goes back to the drawing, which is also used without WebGL. The diver and all six equipment models are rebuilt with more detail. `scene-engine.js` got an optional `surface` for the material finish; project pages do not use it. A diving instructor should look at the movements. Known limits: hoses can bend tightly at the fitting, and frame rate is not measured on a phone.
 
+## Dykking som én portal — 2026-12-27
+
+Branch `feat/dykking-portal`: a line of depths on every page, progress and "Fortsett der du slapp" (browser storage only), next step and links between the pages (`?del=`), `#/dykking/teknikk` with one 3D diver the reader controls, all drills in 3D plus free flow and a self-filling wing, 3D scenes on Planlegg and Gass, equipment models beside exam questions. Flying after diving follows the DAN workshop (12 and 18 hours, longer after decompression). Next: the same for CMAS P2 and P3 (`/dykking/ovelser` with levels); NDF has open requirements for both, but session plans only for level 1. Not tried on a real phone; an instructor should look at the movements.
+
 ## Course Python — 2026-12-27
 
 All 148 public Python files and notebooks were run in the real viewer (`.github/workflows/course-python.yml`, run by hand or from a `feat/python-sweep*` branch): 121 finish. The rest have a known cause: missing data files that are not on NTNU, packages that cannot run in a browser (capytaine, tensorflow), notebooks that ask for answers, faults in the code itself, and four that need `v2-api/course-file.php` on NTNU (three new files in ØvingH2 and a 49 MB CSV).
@@ -514,3 +518,7 @@ All 148 public Python files and notebooks were run in the real viewer (`.github/
 - `src/shell/page-extras.js`: "Fest", "Fortsett der du slapp", "Videre". Relations are in `src/shell/related.js`: add new tools and projects there.
 - Files under `quiz/<folder>/` are not listed as course files (owner, 2026-12-27); the quiz still loads them.
 - In progress on other branches: offline use, watertight Gunnerus/Munin and sealing of uploads, new 3D animations and page transitions (waiting for the owner's yes).
+
+## Innloggingen huskes — 2026-12-27
+
+Branch `feat/husk-innlogging`. FolkNet: «Forbli innlogget» is ticked by default. Google Drive: `google-session.js` keeps the verified profile in localStorage until sign-out and the one-hour token in sessionStorage; a kept token is checked with Google before use, renewals name the same email, and a blocked window or lost network no longer signs the user out. Sign-out applies to all tabs. Tested with unit tests and in Chrome with stand-ins for Google and Supabase.

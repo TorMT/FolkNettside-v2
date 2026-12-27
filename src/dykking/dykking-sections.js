@@ -2,25 +2,25 @@
 // route is planned: docs/DYKKING_PLAN.md says what it will hold.
 // show and turn: the part of the 3D diver that lights up, and the angle it is seen from.
 export const DIVE_SECTIONS=[
-  {id:"kart",depth:0,show:"",turn:0.9,title:"Dykkekart",route:"/diverse/diving",action:"Åpne kartet",
+  {id:"kart",short:"Kart",depth:0,show:"",turn:0.9,title:"Dykkekart",route:"/diverse/diving",action:"Åpne kartet",
     lead:"Finn et sted, se dybde, parkering, vær og tidevann, og loggfør dykket etterpå.",
     points:["Steder i hele Norge og ute i verden","Landdykk med parkering er merket P","Egen dykkelogg i nettleseren"]},
-  {id:"utstyr",depth:5,show:"Vinge",turn:-2.5,title:"Utstyret",part:"utstyr",route:"/dykking/utstyr",action:"Prøv utstyret",
+  {id:"utstyr",short:"Utstyr",depth:5,show:"Vinge",turn:-2.5,title:"Utstyret",part:"utstyr",route:"/dykking/utstyr",action:"Prøv utstyret",
     lead:"Trykk på en vest, en ventil eller en drakt og se hva hver del gjør mens gassen strømmer.",
-    points:["Hele dykkeren og vesten i 3D","Pusteventilen: første og andre trinn","Tørrdrakt, flaske, SMB og spole"]},
-  {id:"teknikk",depth:10,show:"Finner",turn:1,title:"Teknikk",part:"teknikk",route:"/dykking/teknikk",action:"Styr dykkeren",
+    points:["Hele dykkeren og vesten i 3D","Pusteventilen: første og andre trinn","Tørrdrakt, flaske, bøye (SMB) og spole"]},
+  {id:"teknikk",short:"Teknikk",depth:10,show:"Finner",turn:1,title:"Teknikk",part:"teknikk",route:"/dykking/teknikk",action:"Styr dykkeren",
     lead:"Pust, balanse, trim og beinspark forklart med en dykker du kan styre selv.",
     points:["Oppdrift: endre bly, dybde og pust","Trim: flytt armer, bein og hode","Froskespark, flutterspark og baklengs"]},
-  {id:"ovelser",depth:15,show:"Pusteventil",turn:0.55,title:"Øvelser",part:"ovelser",route:"/dykking/ovelser",action:"Se øvelsene",
+  {id:"ovelser",short:"Øvelser",depth:15,show:"Pusteventil",turn:0.55,title:"Øvelser",part:"ovelser",route:"/dykking/ovelser",action:"Se øvelsene",
     lead:"Åtte korte økter å ta med i vannet, fra oppdrift på bunnen til gassdeling.",
     points:["Ti animerte øvelser, steg for steg","Lag for wetnotes og utskrift","Kryss av det du har øvd på"]},
-  {id:"planlegging",depth:20,show:"Computer",turn:0.75,title:"Planlegg dykket",part:"planlegg",route:"/dykking/planlegg",action:"Planlegg et dykk",
+  {id:"planlegging",short:"Planlegg",depth:20,show:"Computer",turn:0.75,title:"Planlegg dykket",part:"planlegg",route:"/dykking/planlegg",action:"Planlegg et dykk",
     lead:"Regn ut luftforbruk, minimumstrykk og snutrykk, og se hvorfor svaret blir som det blir.",
     points:["Forbruk på overflaten og i dybden","Når dere må snu, og når dere må opp","Alarmplan og dykkeleder"]},
-  {id:"eksamen",depth:25,show:"Maske",turn:0.3,title:"Øv til eksamen",part:"eksamen",route:"/dykking/eksamen",action:"Start øvingen",
+  {id:"eksamen",short:"Eksamen",depth:25,show:"Maske",turn:0.3,title:"Øv til eksamen",part:"eksamen",route:"/dykking/eksamen",action:"Start øvingen",
     lead:"Egne spørsmål med forklaring på hvert svar, sortert etter tema.",
     points:["CMAS P2: utstyr, teknikk, luft, tabell og redning","Regneoppgaver med nye tall hver gang","Feil du gjør, kommer igjen til de sitter"]},
-  {id:"gass",depth:30,show:"Flaske",turn:2.55,title:"Nitrox og gassblanding",part:"gass",route:"/dykking/gass",action:"Åpne nitrox",
+  {id:"gass",short:"Nitrox",depth:30,show:"Flaske",turn:2.55,title:"Nitrox og gassblanding",part:"gass",route:"/dykking/gass",action:"Åpne nitrox",
     lead:"Gassene, grensene og regnestykkene bak nitrox, for deg som går blenderkurs.",
     points:["Maksdybde og oksygentrykk","Deltrykksblanding, trinn for trinn på papiret","Brannfare, rent utstyr og analyse"]}
 ];

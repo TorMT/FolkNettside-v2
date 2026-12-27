@@ -17,17 +17,17 @@ export const SESSIONS=[
     steps:[
       "Gå ned til referansen på bunnen og hold en hånd på den.",
       "Hold deg rolig. Stig litt når du puster inn, og synk litt når du puster ut. Bruk pusten til å styre høyden.",
-      "Slipp luft fra vesten med dumpventilen til du synker sakte. Fyll så like mye luft tilbake. Gjør dette to ganger.",
-      "Fyll litt luft i drakten og slipp den ut med ventilen som ligger høyest. Gjør det i tre stillinger: armer ned, armer foran og armer over hodet."
+      "Slipp luft fra vesten med tømmeknappen til du synker sakte. Fyll så like mye luft tilbake. Gjør dette to ganger.",
+      "Fyll litt luft i tørrdrakten og slipp den ut med ventilen som ligger høyest. Gjør det i tre stillinger: armer ned, armer foran og armer over hodet."
     ],
     mistakes:[
       {feil:"Du holder pusten og stiger eller synker.",gjor:"Pust sakte og jevnt. Tell til fire på innpust og til fem på utpust."},
-      {feil:"Du fyller vesten for mye og stiger fort.",gjor:"Slipp luft med dumpventilen med en gang. Fyll bare så mye at du stanser."},
-      {feil:"Du glemmer at drakten også gir oppdrift.",gjor:"Kjenn etter luft i drakten etter hver endring, og slipp den ut der den samler seg."}
+      {feil:"Du fyller vesten for mye og stiger fort.",gjor:"Slipp luft med tømmeknappen med en gang. Fyll bare så mye at du stanser."},
+      {feil:"Du glemmer at tørrdrakten også gir oppdrift.",gjor:"Kjenn etter luft i tørrdrakten etter hver endring, og slipp den ut der den samler seg."}
     ],
     questions:[
       "Hvor lang tid tok det før du var nøytral, og hva gjorde du for å få det til?",
-      "Hvilken stilling samlet mest luft i drakten?",
+      "Hvilken stilling samlet mest luft i tørrdrakten?",
       "Hva gjør du for å holde høyden når makkeren beveger seg?"
     ]},
 
@@ -40,12 +40,12 @@ export const SESSIONS=[
     steps:[
       "Hold linen med én hånd. Gå ned til 9 m sakte, og stopp ved hvert par meter.",
       "Gå opp til 6 m og bli der. Kjenn at du er nøytral. Hvis du synker eller stiger, rett opp med pusten og vesten.",
-      "Gjør det samme igjen, men mens du gjør en kjent oppgave, for eksempel tømmer maska.",
-      "Stig sakte til 6 m med pusten, ikke med vesten. Bli der til du er nøytral, og gå så opp."
+      "Gjør det samme igjen, men mens du gjør en kjent oppgave, for eksempel tømmer masken.",
+      "Stig sakte til 6 m med pusten, ikke med vesten. Bli der til du er nøytral. Gå så opp, høyst 9 meter i minuttet, og stopp på 5 meter i 3 minutter."
     ],
     mistakes:[
       {feil:"Du utjevner ikke trykket i ørene.",gjor:"Utjevn tidlig og ofte, før det gjør vondt. Stopp nedstigningen hvis det ikke går."},
-      {feil:"Du stiger fra 6 m fordi du har for mye luft i vesten.",gjor:"Slipp luft med dumpventilen før du stiger. Fyll bare litt hvis du synker."},
+      {feil:"Du stiger fra 6 m fordi du har for mye luft i vesten.",gjor:"Slipp luft med tømmeknappen før du stiger. Fyll bare litt hvis du synker."},
       {feil:"Du mister linen og mister makkeren av syne.",gjor:"Hold linen hele tiden, og hold øyekontakt med makkeren."}
     ],
     questions:[
@@ -177,7 +177,7 @@ export const SESSIONS=[
     picture:"Den ene dykkeren gir ventilen til den andre over en slange. Ventilen flyttes fram og tilbake, mens begge holder høyden.",
     steps:[
       "Makkeren gir signal om at gassen er tom. Gi fra deg ventilen du puster fra. Med lang slange holder du den rolig, slik at makkeren kan puste fra den.",
-      "Med oktopus: hold den rolig og gi den til makkeren med én hånd, mens du puster rolig.",
+      "Med reserven: hold den rolig og gi den til makkeren med én hånd, mens du puster rolig.",
       "Bytt selv til reserven, og rett opp høyden med pusten før du puster fra den.",
       "Vis trykk og tid med håndsignaler mens dere svømmer. Makkeren svarer med samme signal."
     ],
