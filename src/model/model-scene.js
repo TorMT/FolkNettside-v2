@@ -1,15 +1,15 @@
-import {createHydroInclude} from "../hydro/hydro-selection.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {attitudeMatrix} from "./transforms.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {getThreeRuntime} from "./three-runtime.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {modelWaterlineContours} from "./waterline-preview.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {normaliseWaveCase,waveElevation} from "./wave-core.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {waveModelPose} from "./wave-model-motion.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {interpolateMotionRAO,motionFromRAO} from "./motion-rao.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {stressAtHullPoint,stressRGB,stressLegend} from "../structure/hull-contours.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {createThrusterFlowRings} from "./thruster-flow-rings.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {explodeOffsets} from "./explode-layout.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {connectCADKeyboard} from "./cad-navigation.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {fitDistanceForBox} from "./cad-camera-fit.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {createHydroInclude} from "../hydro/hydro-selection.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {attitudeMatrix} from "./transforms.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {getThreeRuntime} from "./three-runtime.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {modelWaterlineContours} from "./waterline-preview.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {normaliseWaveCase,waveElevation} from "./wave-core.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {waveModelPose} from "./wave-model-motion.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {interpolateMotionRAO,motionFromRAO} from "./motion-rao.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {stressAtHullPoint,stressRGB,stressLegend} from "../structure/hull-contours.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {createThrusterFlowRings} from "./thruster-flow-rings.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {explodeOffsets} from "./explode-layout.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {connectCADKeyboard} from "./cad-navigation.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {fitDistanceForBox} from "./cad-camera-fit.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
 
 export async function mountModelScene(container,documentModel,options={}){
   const {showSidebar=true,onSelect=null,onMeasurements=null,selectedComponentId=null}=options;
@@ -75,6 +75,17 @@ export async function mountModelScene(container,documentModel,options={}){
       flatShading:(component.geometry.indices?.length||component.geometry.positions.length)/3<200});
     const mesh=new THREE.Mesh(geometry,material);
     mesh.userData.component=component;
+    // Faces that «Tett modellen» added, drawn on top in their own colour.
+    const added=component.metadata?.newFaces;
+    if(added&&component.metadata.sealed?.method==="exact"&&added.some(Boolean)){
+      const index=component.geometry.indices.filter((_,i)=>added[Math.floor(i/3)]);
+      const overlay=new THREE.BufferGeometry();
+      overlay.setAttribute("position",geometry.getAttribute("position"));
+      overlay.setIndex(index);
+      const paint=new THREE.MeshBasicMaterial({color:0xff9a4d,side:THREE.DoubleSide,transparent:true,opacity:.75,
+        polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+      mesh.add(new THREE.Mesh(overlay,paint));
+    }
     if(component.transform){
       const matrix=new THREE.Matrix4().fromArray(component.transform);
       matrix.elements[12]*=scale;
@@ -83,6 +94,8 @@ export async function mountModelScene(container,documentModel,options={}){
       mesh.applyMatrix4(matrix);
     }
     root.add(mesh);
+    // A closed calculation hull can lie inside the picture: used for waterlines, never drawn or picked.
+    if(component.metadata?.hiddenInView)mesh.visible=false;
     mesh.userData.restPosition=mesh.position.clone();
     meshes.push(mesh);
   }
@@ -179,8 +192,8 @@ export async function mountModelScene(container,documentModel,options={}){
     if(ids!==null&&(!Array.isArray(ids)||ids.some(id=>!valid.has(id))))
       throw Error("Unknown CAD components for isolation");
     isolatedIds=ids===null?null:new Set(ids);
-    for(const mesh of meshes)mesh.visible=isolatedIds===null||
-      isolatedIds.has(mesh.userData.component.id);
+    for(const mesh of meshes)mesh.visible=!mesh.userData.component.metadata?.hiddenInView&&
+      (isolatedIds===null||isolatedIds.has(mesh.userData.component.id));
     hydroVisualState();draw();
     return {isolated:isolatedIds!==null,visible:meshes.filter(mesh=>mesh.visible).length};
   }
@@ -771,7 +784,7 @@ export async function mountModelScene(container,documentModel,options={}){
     pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
     pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
     raycaster.setFromCamera(pointer,camera);
-    return raycaster.intersectObjects(meshes,false)[0]||null;
+    return raycaster.intersectObjects(meshes.filter(mesh=>mesh.visible),false)[0]||null;
   }
 
   function nearestPointOnSegment(point,a,b){
@@ -892,7 +905,10 @@ export async function mountModelScene(container,documentModel,options={}){
     scene.remove(waveMesh);waveGeometry.dispose();waveMaterial.dispose();
     waterlineGeometry.dispose();
     waterlineMaterial.dispose();
-    for(const mesh of meshes){mesh.geometry.dispose();mesh.material.dispose()}
+    for(const mesh of meshes){
+      for(const child of mesh.children)if(child.isMesh){child.geometry.dispose();child.material.dispose()}
+      mesh.geometry.dispose();mesh.material.dispose();
+    }
     renderer.dispose();
   };
 

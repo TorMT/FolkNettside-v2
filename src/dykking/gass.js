@@ -1,10 +1,10 @@
 // Nitrox and blending: the sums behind a fill, not a way to fill.
-import {partHTML,figureHTML,mountFigure,esc,num} from "./dive-part.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {pressureAt} from "./dive-physics.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {slider,setSlider,cylinderSVG,drawLayers} from "./planlegg-felles.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {depthSums,fill} from "./gass-model.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {mountTank} from "./portal-tank.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {MOLECULES,TRIANGLE,LADDER,depthY} from "./gass-art.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {partHTML,figureHTML,mountFigure,esc,num} from "./dive-part.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {pressureAt} from "./dive-physics.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {slider,setSlider,cylinderSVG,drawLayers} from "./planlegg-felles.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {depthSums,fill} from "./gass-model.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {mountTank} from "./portal-tank.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {MOLECULES,TRIANGLE,LADDER,depthY} from "./gass-art.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
 
 const GASES=[
   ["o2","Oksygen","O₂","Kroppen bruker den for å lage energi. For lite oksygen kan gi bevisstløshet uten forvarsel. For høyt trykk av oksygen kan gi oksygenforgiftning, med kramper som kommer uten sikkert varsel. Vanlige grenser er 1,4 bar under dykket og 1,6 bar i hvile på dekompresjonsstopp. Den får også ting til å brenne mye lettere."],

@@ -1,5 +1,5 @@
-import {createModelDocument} from "../model-document.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {getGLTFRuntime} from "../three-runtime.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {createModelDocument} from "../model-document.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {getGLTFRuntime} from "../three-runtime.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
 
 function identity(){
   return [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
@@ -103,9 +103,11 @@ function rootsFromScene(scene,partMetadata=[]){
     let hasMesh=false;
     child.traverse?.(object=>{if(object.isMesh)hasMesh=true});
     if(!hasMesh)continue;
+    // three.js strips dots and brackets from node names; a 3D build keeps the true one in extras.
+    const body=child.userData?.body;
     const descriptor=gltfPartDescriptor({
-      node:child.name||`node-${index+1}`,
-      label:child.name||`Component ${index+1}`
+      node:body||child.name||`node-${index+1}`,
+      label:body||child.name||`Component ${index+1}`
     },index);
     roots.push({node:child,descriptor});
     index++;
@@ -116,7 +118,8 @@ function rootsFromScene(scene,partMetadata=[]){
 export async function parseGLB(buffer,name="glTF model",{
   partMetadata=[],
   coordinateSystem="gltf-y-up",
-  source=null
+  source=null,
+  unit="meter"
 }={}){
   const {GLTFLoader,MeshoptDecoder}=await getGLTFRuntime();
   const loader=new GLTFLoader();
@@ -161,7 +164,7 @@ export async function parseGLB(buffer,name="glTF model",{
     });
   }
 
-  const model=createModelDocument({name,format:"GLB",unit:"meter",components});
+  const model=createModelDocument({name,format:"GLB",unit,components});
   model.source={
     format:"GLB",
     coordinateSystem,

@@ -1,10 +1,10 @@
-import {analyzeModelDocument} from "../hydro/hydrostatics.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {createHydroInclude} from "../hydro/hydro-selection.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {validateHydroModel} from "../model/hull-surface-validator.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {analyzeModelDiagnostics} from "../model/mesh-diagnostics.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {parseSTL} from "../model/parsers/stl.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {parse3MF} from "../model/parsers/three-mf.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {attitudeMatrix,transformedModelDocument} from "../model/transforms.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {analyzeModelDocument} from "../hydro/hydrostatics.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {createHydroInclude} from "../hydro/hydro-selection.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {validateHydroModel} from "../model/hull-surface-validator.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {analyzeModelDiagnostics} from "../model/mesh-diagnostics.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {parseSTL} from "../model/parsers/stl.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {parse3MF} from "../model/parsers/three-mf.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {attitudeMatrix,transformedModelDocument} from "../model/transforms.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
 
 export function modelFileKind(name){
   const ext=String(name||"").split(".").pop()?.toLowerCase();
@@ -13,6 +13,10 @@ export function modelFileKind(name){
 
 export async function parseModelBuffer(buffer,name="model.stl"){
   const kind=modelFileKind(name);
+  if(/\.(step|stp)$/i.test(name)){
+    const {parseCADBuffer}=await import("../model/parsers/cad-runtime.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0");
+    return parseCADBuffer(buffer,name);
+  }
   if(kind==="STL")return parseSTL(buffer,name);
   if(kind==="3MF")return parse3MF(buffer,name);
   throw new Error("Bare STL- og 3MF-filer kan åpnes her");

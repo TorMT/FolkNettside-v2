@@ -1,88 +1,93 @@
-import {plainError} from "./platform/plain-error.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {initSettings,getSettings,setSetting} from "./settings.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {clearLocalStudyProgress,settingsPageHTML} from "./settings/settings-page.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {createStudyProgressBackup,importStudyProgressBackup} from "./settings/study-progress-backup.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {writeSpaceMouseSettings,resetSpaceMouseSettings} from "./model/spacemouse-settings.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {mountViewer} from "./viewer.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {courseViewerNeighbors} from "./viewers/course-file-navigation.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {loadContent} from "./content.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {renderResourceTree} from "./components/resource-tree.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {optionalKarakterwebUrl} from "./courses/external-links.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {readableSection} from "./courses/ntnu-catalog.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {bindCourseNavigation} from "./courses/course-navigation.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {createResourceNotices} from "./courses/resource-updates.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {initialCourseSemester,semesterTabsHTML,courseCatalogWarningHTML,emptySemesterHTML} from "./courses/course-catalog-availability.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {escapeHTML as escCourse} from "./viewers/utils.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {hydroPanelHTML,hydroPreflightHTML} from "./engineering/hydro-panel.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {hydroPressureResultHTML} from "./engineering/hydro-pressure-panel.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {hydrostaticParticulars} from "./hydro/stability.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {createHydroInclude} from "./hydro/hydro-selection.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {prepareHydroModel} from "./hydro/hydrostatics.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {sectionalAreaCurve,sacCSV} from "./hydro/sac-curve.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {sacCurvePanelHTML} from "./engineering/sac-panel.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {combinePointWeights,pointWeightsFromLines} from "./hydro/point-loads.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {areaLoadsFromLines,combineHullLoading} from "./hydro/hull-loading.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {bindProjectTabs,findProject,renderProjectCard,renderProjectDetail} from "./components/project-card.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {mountProjectScene,renderProjectSceneSection} from "./projects/project-scene.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {bindProjectImageFallback} from "./components/project-image-fallback.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {buildSearchIndex} from "./search/search-index.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {createSearchController} from "./components/search-dialog.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {searchableTools,toolsPageHTML,courseToolLinks} from "./tools/tools-index.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {loadModelDocument} from "./model/load-model.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {parseModelBuffer} from "./tools/model-inspector-core.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {prepareGenericHydroImport,withHydroSurfaceSelection,selectedHydroSurfaceIds} from "./model/generic-hydro-import.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {UNIT_SCALE_TO_METERS} from "./model/model-document.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {validateHydroModel} from "./model/hull-surface-validator.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {repairedHullSTL} from "./model/mesh-repair.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {mountModelScene} from "./model/model-scene.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {mountWaveControls} from "./model/model-wave-controls.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {analyzeModelDiagnostics} from "./model/mesh-diagnostics.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {componentSemantic,semanticComponents,semanticSummary} from "./model/semantic-assembly.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {integrateHullPressureAsync,analyzeHydroAsync,attitudeHydroAsync,gzCurveAsync,hydroCurveAsync,solveAttitudeEquilibriumAsync,solveHydroDraftAsync,validateHydroAsync} from "./hydro/hydro-client.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {downloadTextFile,gzCurveCSV,hydrostaticRowsCSV} from "./hydro/export.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {loadStructureFixture,structurePanelHTML} from "./engineering/structure-panel.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {mountFrame3D} from "./engineering/frame-3d.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {solveHullGirder} from "./structure/hull-girder.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {parseGirderStations} from "./structure/girder-profiles.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {parseStructuralMembers,deriveLongitudinalSections} from "./structure/girder-section-properties.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {mountSectionSketch} from "./engineering/section-sketch.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {girderResponseCSV,girderLoadsCSV,girderReactionsCSV,girderSectionsCSV} from "./structure/girder-export.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {projectPressureToBeam} from "./structure/hydro-beam-transfer.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {hullGirderPanelHTML} from "./engineering/hull-girder-panel.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {mountLoadSketch} from "./engineering/load-sketch.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {ENGINEERING_VIEWS,engineeringStartHTML,engineeringBarHTML as barHTML,partsTableHTML,roleLabel} from "./engineering/workspace-shell.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {norwegianMessage} from "./engineering/messages.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {analysisCapability,capabilityLabel} from "./engineering/capabilities.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {downloadEngineeringCase,engineeringCaseReport} from "./engineering/case-report.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {loadResistanceFixture,resistancePanelHTML} from "./engineering/resistance-panel.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {loadPropulsionFixture,propulsionPanelHTML} from "./engineering/propulsion-panel.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {analyzeThrusterSystem,thrustersFromModelDocument} from "./propulsion/thruster-system.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {PRIMARY_NAV,searchablePages,renderTopShell,bindShellNavigation,updateAccountChip} from "./shell/navigation.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {portfolioInfoPageHTML,loadCV} from "./portfolio/profile-pages.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {analyticsConsentChoice,analyticsConfigured,setAnalyticsConsent,registerAnalyticsCourses} from "./platform/analytics.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {mountAnalyticsNotice} from "./platform/analytics-notice.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {bindWorkspaceDrawers} from "./shell/workspace-drawers.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {mountWorkspaceResultsResize} from "./shell/workspace-resizer.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {homePageHTML,modelOfTheDay,mountHome} from "./home/home-page.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {loadUpdates} from "./home/updates.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {projectsPageHTML} from "./projects/projects-page.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {kokFinderHTML,mountKokFinder} from "./courses/kok-finder.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {hubHTML} from "./shell/hub-page.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {projectScene,sceneRotation} from "./projects/scene-config.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {DIVERSE_GROUPS,diversePageHTML} from "./diverse/diverse-page.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {gamesPageHTML} from "./games/games-page.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {configuredMatprisEndpoint} from "./diverse/matpris-api.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {connectGoogleSession,disconnectGoogleSession,getGoogleSessionSnapshot,initGoogleSession,loadGoogleSessionConfig} from "./platform/google-session.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {initializeFolkAccount,getFolkAccountSnapshot,folkSignIn,folkSignOut,getFolkLinkedProviders,consumeFolkAuthCallback} from "./platform/folkside-auth.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {bindFolkAccountPanel} from "./settings/folk-account-panel.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {accountMessage} from "./settings/messages.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {probeFolkCoreBackend} from "./platform/folkside-cloud.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {createFolkAppearanceBackup} from "./platform/folkside-preferences.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {PROFF_NAV,detectProff,proffAllows,proffCV,proffProjects,renderProffShell,watchProff} from "./shell/proff.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {isStartRoute} from "./shell/start-route.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {lazyRouteKeys} from "./shell/lazy-routes.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {createMemory,mountPageExtras} from "./shell/page-extras.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {initOffline} from "./platform/offline.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {plainError} from "./platform/plain-error.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {initSettings,getSettings,setSetting} from "./settings.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {clearLocalStudyProgress,settingsPageHTML} from "./settings/settings-page.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {createStudyProgressBackup,importStudyProgressBackup} from "./settings/study-progress-backup.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {writeSpaceMouseSettings,resetSpaceMouseSettings} from "./model/spacemouse-settings.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {mountViewer} from "./viewer.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {courseViewerNeighbors} from "./viewers/course-file-navigation.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {loadContent} from "./content.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {renderResourceTree} from "./components/resource-tree.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {optionalKarakterwebUrl} from "./courses/external-links.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {readableSection} from "./courses/ntnu-catalog.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {bindCourseNavigation} from "./courses/course-navigation.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {createResourceNotices} from "./courses/resource-updates.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {initialCourseSemester,semesterTabsHTML,courseCatalogWarningHTML,emptySemesterHTML} from "./courses/course-catalog-availability.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {escapeHTML as escCourse} from "./viewers/utils.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {hydroPanelHTML,hydroPreflightHTML} from "./engineering/hydro-panel.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {hydroPressureResultHTML} from "./engineering/hydro-pressure-panel.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {hydrostaticParticulars} from "./hydro/stability.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {createHydroInclude} from "./hydro/hydro-selection.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {prepareHydroModel} from "./hydro/hydrostatics.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {sectionalAreaCurve,sacCSV} from "./hydro/sac-curve.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {sacCurvePanelHTML} from "./engineering/sac-panel.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {combinePointWeights,pointWeightsFromLines} from "./hydro/point-loads.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {areaLoadsFromLines,combineHullLoading} from "./hydro/hull-loading.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {bindProjectTabs,findProject,renderProjectCard,renderProjectDetail} from "./components/project-card.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {mountProjectScene,renderProjectSceneSection} from "./projects/project-scene.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {bindProjectImageFallback} from "./components/project-image-fallback.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {buildSearchIndex} from "./search/search-index.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {createSearchController} from "./components/search-dialog.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {searchableTools,toolsPageHTML,courseToolLinks} from "./tools/tools-index.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {loadModelDocument} from "./model/load-model.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {girderActionsHTML,hullGeometry,hydroCasesHTML,vesselGirderForm,vesselNoteHTML,vesselPropulsionHTML,vesselResistanceHTML,weightTableHTML} from "./engineering/vessel-panels.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {parseModelBuffer} from "./tools/model-inspector-core.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {prepareGenericHydroImport,withHydroSurfaceSelection,selectedHydroSurfaceIds} from "./model/generic-hydro-import.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {UNIT_SCALE_TO_METERS} from "./model/model-document.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {validateHydroModel} from "./model/hull-surface-validator.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {openSealingDialog} from "./engineering/sealing-dialog.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {hullResistanceCase,loadCaseHTML,solveLoadCase,t200Layout,t200PanelHTML} from "./engineering/hull-tools.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {submergedParts,submergedPanelHTML} from "./engineering/submerged.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {namedDpvDocument} from "./engineering/dpv-model.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {sealedSTL,worldSoup} from "./model/hull-sealing.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {mountModelScene} from "./model/model-scene.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {mountWaveControls} from "./model/model-wave-controls.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {analyzeModelDiagnostics} from "./model/mesh-diagnostics.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {componentSemantic,semanticComponents,semanticSummary} from "./model/semantic-assembly.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {integrateHullPressureAsync,analyzeHydroAsync,attitudeHydroAsync,gzCurveAsync,hydroCurveAsync,solveAttitudeEquilibriumAsync,solveHydroDraftAsync,validateHydroAsync} from "./hydro/hydro-client.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {downloadTextFile,gzCurveCSV,hydrostaticRowsCSV} from "./hydro/export.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {loadStructureFixture,structurePanelHTML} from "./engineering/structure-panel.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {mountFrame3D} from "./engineering/frame-3d.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {solveHullGirder} from "./structure/hull-girder.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {parseGirderStations} from "./structure/girder-profiles.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {parseStructuralMembers,deriveLongitudinalSections} from "./structure/girder-section-properties.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {mountSectionSketch} from "./engineering/section-sketch.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {girderResponseCSV,girderLoadsCSV,girderReactionsCSV,girderSectionsCSV} from "./structure/girder-export.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {projectPressureToBeam} from "./structure/hydro-beam-transfer.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {hullGirderPanelHTML} from "./engineering/hull-girder-panel.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {mountLoadSketch} from "./engineering/load-sketch.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {ENGINEERING_VIEWS,engineeringStartHTML,engineeringBarHTML as barHTML,partsTableHTML,roleLabel} from "./engineering/workspace-shell.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {norwegianMessage} from "./engineering/messages.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {analysisCapability,capabilityLabel} from "./engineering/capabilities.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {downloadEngineeringCase,engineeringCaseReport} from "./engineering/case-report.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {loadResistanceFixture,resistancePanelHTML} from "./engineering/resistance-panel.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {loadPropulsionFixture,propulsionPanelHTML} from "./engineering/propulsion-panel.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {analyzeThrusterSystem,thrustersFromModelDocument} from "./propulsion/thruster-system.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {PRIMARY_NAV,searchablePages,renderTopShell,bindShellNavigation,updateAccountChip} from "./shell/navigation.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {portfolioInfoPageHTML,loadCV} from "./portfolio/profile-pages.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {analyticsConsentChoice,analyticsConfigured,setAnalyticsConsent,registerAnalyticsCourses} from "./platform/analytics.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {mountAnalyticsNotice} from "./platform/analytics-notice.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {bindWorkspaceDrawers} from "./shell/workspace-drawers.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {mountWorkspaceResultsResize} from "./shell/workspace-resizer.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {homePageHTML,modelOfTheDay,mountHome} from "./home/home-page.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {loadUpdates} from "./home/updates.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {projectsPageHTML} from "./projects/projects-page.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {kokFinderHTML,mountKokFinder} from "./courses/kok-finder.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {hubHTML} from "./shell/hub-page.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {projectScene,sceneRotation} from "./projects/scene-config.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {DIVERSE_GROUPS,diversePageHTML} from "./diverse/diverse-page.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {gamesPageHTML} from "./games/games-page.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {configuredMatprisEndpoint} from "./diverse/matpris-api.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {connectGoogleSession,disconnectGoogleSession,getGoogleSessionSnapshot,initGoogleSession,loadGoogleSessionConfig} from "./platform/google-session.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {initializeFolkAccount,getFolkAccountSnapshot,folkSignIn,folkSignOut,getFolkLinkedProviders,consumeFolkAuthCallback} from "./platform/folkside-auth.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {bindFolkAccountPanel} from "./settings/folk-account-panel.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {accountMessage} from "./settings/messages.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {probeFolkCoreBackend} from "./platform/folkside-cloud.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {createFolkAppearanceBackup} from "./platform/folkside-preferences.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {PROFF_NAV,detectProff,proffAllows,proffCV,proffProjects,renderProffShell,watchProff} from "./shell/proff.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {isStartRoute} from "./shell/start-route.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {lazyRouteKeys} from "./shell/lazy-routes.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {createMemory,mountPageExtras} from "./shell/page-extras.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {initOffline} from "./platform/offline.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
 
 // Route-level code splitting. These page modules (and everything only they import,
 // about 80 files) are loaded the first time their route is opened instead of on every
@@ -99,30 +104,30 @@ let kisssoftPageHTML, mountKisssoft, cadToolHTML, mountCADTool, gerberPageHTML, 
     mountBrewing, medisinPageHTML, mountMedisin, mountCourseAdmin,
     dykkingPageHTML, mountDykkingPage, loadDivePart, verkstedPageHTML, mountVerksted;
 const lazyRouteLoaders={
-  "kisssoft":async()=>{({kisssoftPageHTML,mountKisssoft}=await import("./engineering/kisssoft-tool.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "cad":async()=>{({cadToolHTML,mountCADTool}=await import("./engineering/cad-tool.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "gerber":async()=>{({gerberPageHTML,mountGerberPage}=await import("./engineering/gerber-viewer.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "vault":async()=>{({staticVaultPageHTML,bindStaticVaultPage}=await import("./tools/static-vault-page.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "python":async()=>{({render:renderPythonWorkbench}=await import("./viewers/adapters/python.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "fluid":async()=>{({fluidCalculatorHTML}=await import("./tools/fluid-calculator.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "model-inspector":async()=>{({modelInspectorHTML,bindModelInspector}=await import("./tools/model-inspector.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "chem":async()=>{({chemEditorHTML,bindChemEditor}=await import("./tools/chem-editor.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "coolprop":async()=>{({coolPropToolHTML,bindCoolPropTool}=await import("./tools/coolprop-tool.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "waves":async()=>{({wavesToolHTML,mountWaves}=await import("./tools/waves-tool.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "periodic":async()=>{({loadPeriodicFixture,periodicTableHTML}=await import("./tools/periodic-table.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "crystal":async()=>{({crystalToolHTML,mountCrystalViewer}=await import("./tools/crystal-viewer.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "crystal-editor":async()=>{({editFromState,readCrystalEditorState}=await import("./tools/crystal-editor-panel.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "theme-studio":async()=>{({themeStudioHTML,bindThemeStudio}=await import("./settings/theme-studio.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "dykking":async()=>{({dykkingPageHTML,mountDykkingPage,loadDivePart}=await import("./dykking/dykking-page.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "photo-feed":async()=>{({photoFeedPageHTML,mountPhotoFeed}=await import("./diverse/photo-feed-page.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "dive-map":async()=>{({diveMapHTML,mountDiveMap}=await import("./diverse/dive-map.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "sandalen":async()=>{({sandalenPageHTML}=await import("./diverse/sandalen-page.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "study-catalog":async()=>{({studyCatalogPageHTML,mountStudyCatalog}=await import("./diverse/study-catalog-pages.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "matpris":async()=>{({matprisPageHTML,mountMatpris}=await import("./diverse/matpris-page.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "brewing":async()=>{({brewingPageHTML,mountBrewing}=await import("./diverse/brewing-page.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "medisin":async()=>{({medisinPageHTML,mountMedisin}=await import("./diverse/medisin-page.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "verksted":async()=>{({verkstedPageHTML,mountVerksted}=await import("./verksted/verksted-page.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))},
-  "course-admin":async()=>{({mountCourseAdmin}=await import("./courses/admin-page.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7"))}
+  "kisssoft":async()=>{({kisssoftPageHTML,mountKisssoft}=await import("./engineering/kisssoft-tool.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "cad":async()=>{({cadToolHTML,mountCADTool}=await import("./engineering/cad-tool.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "gerber":async()=>{({gerberPageHTML,mountGerberPage}=await import("./engineering/gerber-viewer.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "vault":async()=>{({staticVaultPageHTML,bindStaticVaultPage}=await import("./tools/static-vault-page.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "python":async()=>{({render:renderPythonWorkbench}=await import("./viewers/adapters/python.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "fluid":async()=>{({fluidCalculatorHTML}=await import("./tools/fluid-calculator.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "model-inspector":async()=>{({modelInspectorHTML,bindModelInspector}=await import("./tools/model-inspector.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "chem":async()=>{({chemEditorHTML,bindChemEditor}=await import("./tools/chem-editor.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "coolprop":async()=>{({coolPropToolHTML,bindCoolPropTool}=await import("./tools/coolprop-tool.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "waves":async()=>{({wavesToolHTML,mountWaves}=await import("./tools/waves-tool.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "periodic":async()=>{({loadPeriodicFixture,periodicTableHTML}=await import("./tools/periodic-table.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "crystal":async()=>{({crystalToolHTML,mountCrystalViewer}=await import("./tools/crystal-viewer.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "crystal-editor":async()=>{({editFromState,readCrystalEditorState}=await import("./tools/crystal-editor-panel.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "theme-studio":async()=>{({themeStudioHTML,bindThemeStudio}=await import("./settings/theme-studio.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "dykking":async()=>{({dykkingPageHTML,mountDykkingPage,loadDivePart}=await import("./dykking/dykking-page.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "photo-feed":async()=>{({photoFeedPageHTML,mountPhotoFeed}=await import("./diverse/photo-feed-page.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "dive-map":async()=>{({diveMapHTML,mountDiveMap}=await import("./diverse/dive-map.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "sandalen":async()=>{({sandalenPageHTML}=await import("./diverse/sandalen-page.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "study-catalog":async()=>{({studyCatalogPageHTML,mountStudyCatalog}=await import("./diverse/study-catalog-pages.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "matpris":async()=>{({matprisPageHTML,mountMatpris}=await import("./diverse/matpris-page.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "brewing":async()=>{({brewingPageHTML,mountBrewing}=await import("./diverse/brewing-page.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "medisin":async()=>{({medisinPageHTML,mountMedisin}=await import("./diverse/medisin-page.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "verksted":async()=>{({verkstedPageHTML,mountVerksted}=await import("./verksted/verksted-page.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))},
+  "course-admin":async()=>{({mountCourseAdmin}=await import("./courses/admin-page.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0"))}
 };
 const lazyRouteLoads=new Map();
 const UNIT_LABELS={micron:"mikrometer",micrometer:"mikrometer",millimeter:"millimeter",centimeter:"centimeter",meter:"meter",inch:"tomme",foot:"fot"};
@@ -168,7 +173,6 @@ let importedHydroOriginal=null;
 let importedHydroDocument=null;
 let importedHydroUnit="meter";
 let importedHydroAxis="z-up";
-let importedHydroRepairPreview=null;
 let importedHydroBeforeRepair=null;
 let importedHydroRepairNotice="";
 const safeImportName=value=>String(value??"").replace(/[&<>"'\\\x00-\x1f]/g,"_").slice(0,160);
@@ -198,6 +202,16 @@ let hydroGzRequested=false;
 let hydroAttitudeAction="";
 let hydroCurveCache={model:null,data:null};
 let structureMode="girder";
+const emptyLoadCase=()=>({input:{mass:"",vcg:"",lcg:"",tcg:""},result:null,error:""});
+let loadCase=emptyLoadCase();
+const standardT200=()=>({volts:16,thrust:"",mode:"forward",inflow:0});
+let t200Input=standardT200();
+let submergedInput=null;
+let hydroCaseId=null;          // the chosen load case of a vessel with data, or "custom"
+let girderPrefilled=false;
+let vesselSpeedKn=10;
+let vesselDraft=null;
+const vesselDisplays=new Map(); // the full ship, fetched after the calculation hull is shown
 let girderRunRequested=false;
 let girderForm={hullMassTonnes:"",cg:[0,0,0],pointText:"",areaText:"",
   eGpa:210,iM4:"",extremeFiberM:"",neutralZ:0,segments:12,axisConfirmed:false,
@@ -241,7 +255,7 @@ function getEngineeringDocument(){
   if(!engineeringDocumentPromise){
     engineeringDocumentPromise=(model.id===LOCAL_HYDRO_MODEL_ID
       ?Promise.resolve(importedHydroDocument)
-      :loadModelDocument(model)).then(documentModel=>{
+      :model.vessel?loadCalculationHull(model):loadModelDocument(model).then(loaded=>model.partListPath?namedDpvDocument(loaded,model):loaded)).then(documentModel=>{
       if(model.id==="fixture"){
         documentModel.name="Eksempellekter";
         for(const part of documentModel.components)part.name={Vessel:"Lekter",Hull:"Skrog","Main Thruster":"Hovedthruster"}[part.name]||part.name;
@@ -256,6 +270,41 @@ function getEngineeringDocument(){
     });
   }
   return engineeringDocumentPromise;
+}
+
+async function loadCalculationHull(config){
+  const documentModel=await loadModelDocument({sourcePath:config.vessel.hull.sourcePath,name:config.name,
+    coordinateSystem:"gltf-y-up",defaultHydro:true,source:config.source});
+  const hull=documentModel.components.find(component=>component.geometry);
+  Object.assign(hull,{id:"calculation-hull",name:"Beregningsskrog",parentId:null,
+    metadata:{...hull.metadata,semantic:{role:"hull",subsystem:"hydro",tags:[]}}});
+  documentModel.components=[hull];
+  return documentModel;
+}
+
+/** Fetches the full ship once. The views work on the calculation hull until it is here, and if it never comes. */
+function vesselDisplay(hullDocument){
+  const config=model;
+  let entry=vesselDisplays.get(config.id);
+  if(entry)return entry;
+  entry={shown:null,scene:null,failed:false};
+  vesselDisplays.set(config.id,entry);
+  loadModelDocument(config).then(full=>{
+    const hull=hullDocument.components[0];
+    entry.shown=full;
+    entry.scene={...full,components:[...full.components,{...hull,metadata:{...hull.metadata,hiddenInView:true}}]};
+  }).catch(()=>{entry.failed=true}).then(()=>{
+    // Redraw only if the visitor is still here and not typing.
+    if(model===config&&/^#\/engineering\/(model|hydro|structure|resistance|propulsion)/.test(location.hash)&&
+      !document.activeElement?.matches?.("input,textarea,select"))engineeringPage();
+  });
+  return entry;
+}
+const sceneDocumentFor=documentModel=>model.vessel?vesselDisplay(documentModel).scene||documentModel:documentModel;
+function vesselNoteFor(documentModel){
+  if(!model.vessel)return "";
+  const entry=vesselDisplay(documentModel);
+  return vesselNoteHTML(model.vessel,entry.scene?"ready":entry.failed?"failed":"loading");
 }
 
 function engineeringBarHTML(exportEnabled=null){
@@ -294,6 +343,10 @@ function selectEngineeringModel(id){
   hydroAttitudeAction="";
   hydroCurveCache={model:null,data:null};
   propulsionInitialized=false;
+  loadCase=emptyLoadCase();t200Input=standardT200();submergedInput=null;
+  resistanceSpeedKn=model.resistanceFromHull?.speedKnots??10;
+  hydroCaseId=null;girderPrefilled=false;vesselDraft=null;vesselSpeedKn=10;
+  if(vesselDisplays.get(id)?.failed)vesselDisplays.delete(id);
   girderRunRequested=false;girderComputeError="";
   girderForm={hullMassTonnes:"",cg:[0,0,0],pointText:"",areaText:"",
     eGpa:210,iM4:"",extremeFiberM:"",neutralZ:0,segments:12,axisConfirmed:false,
@@ -330,7 +383,6 @@ function bindEngineeringModelSelector(){
       importedHydroOriginal=parsed;
       importedHydroUnit=parsed.format==="STL"?"meter":parsed.unit;
       importedHydroAxis="z-up";
-      importedHydroRepairPreview=null;
       importedHydroBeforeRepair=null;
       importedHydroRepairNotice="";
       importedHydroDocument=prepareGenericHydroImport(parsed,{unit:importedHydroUnit,upAxis:importedHydroAxis});
@@ -363,15 +415,12 @@ function bindEngineeringModelSelector(){
   });
   function applyImportedSettings(){
     if(!importedHydroOriginal||model.id!==LOCAL_HYDRO_MODEL_ID)return;
-    importedHydroRepairPreview=null;
+    importedHydroRepairNotice=importedHydroBeforeRepair?"Tettingen er fjernet fordi enhet eller akse ble endret.":"";
     importedHydroBeforeRepair=null;
-    importedHydroRepairNotice="Reparasjonen er fjernet fordi enhet eller akse ble endret.";
-    const selected=selectedHydroSurfaceIds(importedHydroDocument);
-    importedHydroDocument=withHydroSurfaceSelection(
-      prepareGenericHydroImport(importedHydroOriginal,{
-        unit:importedHydroUnit,upAxis:importedHydroAxis
-      }),selected);
-    model.analysisCapabilities.hydro.enabled=false;
+    const selected=selectedHydroSurfaceIds(importedHydroDocument).filter(id=>id!=="sealed-hull");
+    const prepared=prepareGenericHydroImport(importedHydroOriginal,{unit:importedHydroUnit,upAxis:importedHydroAxis});
+    importedHydroDocument=withHydroSurfaceSelection(prepared,selected.filter(id=>prepared.components.some(c=>c.id===id)));
+    for(const name of ["hydro","resistance","propulsion"])model.analysisCapabilities[name].enabled=false;
     model.analysisCapabilities.hydro.status="velg enhet og akse";
     engineeringDocument=importedHydroDocument;
     engineeringDocumentPromise=Promise.resolve(importedHydroDocument);
@@ -1049,7 +1098,7 @@ async function crystalToolPage(){
   app.querySelector("#crystal-preset")?.addEventListener("change",async event=>{
     const value=event.target.value;
     if(value){
-      const preset=(await import("./tools/crystal-structures-core.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7")).crystalPreset(value)?.structure;
+      const preset=(await import("./tools/crystal-structures-core.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0")).crystalPreset(value)?.structure;
       crystalToolState={...readState(),preset:value,type:preset||crystalToolState.type,edits:[]};
       crystalToolPage();
     }else{
@@ -1177,7 +1226,7 @@ function settingsPage(){
   app.innerHTML=top("")+settingsPageHTML({settings,section:settingsSection,stats,account:getGoogleSessionSnapshot(),folkAccount:getFolkAccountSnapshot()});
   bindNav();
   const offlinePanel=app.querySelector("[data-offline-panel]");
-  if(offlinePanel)import("./settings/offline-panel.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7").then(module=>module.mountOfflinePanel(offlinePanel)).catch(()=>{offlinePanel.textContent="Fikk ikke lastet denne delen. Sjekk nettet og prøv igjen."});
+  if(offlinePanel)import("./settings/offline-panel.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0").then(module=>module.mountOfflinePanel(offlinePanel)).catch(()=>{offlinePanel.textContent="Fikk ikke lastet denne delen. Sjekk nettet og prøv igjen."});
 
   app.querySelectorAll("[data-settings-section]").forEach(button=>button.addEventListener("click",()=>{
     settingsSection=button.dataset.settingsSection||"appearance";
@@ -1482,13 +1531,74 @@ function bindEngineeringErrorView(){
     button.dataset.engineeringMode===engineeringMode?engineeringPage():go(engineeringModeRoute(button.dataset.engineeringMode)));
 }
 
+/** Fills the hydrostatic fields from a load case and asks for trim equilibrium and the GZ curve. */
+function applyLoadCase(item){
+  hydroCaseId=item.id;
+  hydroTargetTonnes=String(item.massTonnes);
+  [hydroLcg,hydroTcg,hydroKg]=item.cg.map(String);
+  hydroDraft=item.draft;
+  hydroPointWeightsText="";hullMassText="";hullAreaLoadsText="";
+  hydroPointWeightSummary=null;hydroPointBaseline=null;hydroPointError=null;
+  hydroHeel=0;hydroTrim=0;
+  hydroGzRequested=true;hydroAttitudeAction="trimEq";
+}
+
+async function vesselWorkspace(renderId){
+  const mode=engineeringMode;
+  try{
+    const documentModel=await getEngineeringDocument();
+    if(renderId!==engineeringRenderId)return;
+    vesselDraft??=model.vessel.resistance.draft;
+    const resistance=mode==="Resistance";
+    const panel=resistance
+      ?vesselResistanceHTML(model,hullGeometry(documentModel),{draft:vesselDraft,speedKnots:vesselSpeedKn})
+      :vesselPropulsionHTML(model,hullGeometry(documentModel));
+    renderWorkspace(`<main class="workspace" id="main" tabindex="-1" data-view="${mode.toLowerCase()}">
+      ${engineeringBarHTML(true)}
+      <section class="viewport"><div id="engineering-scene" class="engineering-scene"></div>
+        <div class="hud">${resistance?"Vannlinje":"Thrustere"}</div>${vesselNoteFor(documentModel)}</section>
+      <aside class="inspector">${panel.inspector}</aside>
+      <section class="results"><div class="results-summary">${panel.summary}</div>${panel.results}</section>
+    </main>`);
+    bindNav();bindEngineeringModelSelector();
+    mountWorkspaceResultsResize(app.querySelector(".workspace"));
+    bindEngineeringCaseExport(engineeringCaseReport({
+      modelConfig:model,modelDocument:documentModel,mode,capability:analysisCapability(model,mode.toLowerCase()),
+      method:{name:resistance?"ITTC-1957 og Holtrop-Mennen":"data fra spesifikasjonen og ideell propellskive",scope:"overslag"},
+      inputs:resistance?{draft:vesselDraft,speedKnots:vesselSpeedKn,hull:panel.form}:{thrusters:model.vessel.propulsion.thrusters},
+      results:resistance?{rows:panel.rows}:{operation:model.vessel.propulsion.operation},
+      warnings:["Overslag, ikke forsøk, CFD eller sertifisert beregning."]
+    }));
+    app.querySelectorAll("[data-engineering-mode]").forEach(button=>button.onclick=()=>go(engineeringModeRoute(button.dataset.engineeringMode)));
+    const number=(id,set)=>app.querySelector(id)?.addEventListener("change",event=>{
+      const value=Number(event.target.value),{min,max}=event.target;
+      if(Number.isFinite(value)&&value>0)set(Math.min(Number(max),Math.max(Number(min),value)));
+      engineeringPage();
+    });
+    number("#vessel-speed",value=>vesselSpeedKn=value);
+    number("#vessel-draft",value=>vesselDraft=value);
+    mountModelScene(app.querySelector("#engineering-scene"),sceneDocumentFor(documentModel),{showSidebar:false}).then(handle=>{
+      if(renderId!==engineeringRenderId){handle.cleanup();return}
+      if(resistance)handle.actions.setWaterline({visible:true,z:vesselDraft});
+      engineeringCleanup=handle.cleanup;
+    }).catch(error=>{
+      const target=app.querySelector("#engineering-scene");
+      if(target)target.textContent="3D-visningen virker ikke: "+norwegianMessage(error);
+    });
+  }catch(error){
+    if(renderId!==engineeringRenderId)return;
+    renderWorkspace(engineeringErrorHTML("Noe gikk galt",error));
+    bindEngineeringErrorView();
+  }
+}
+
 async function engineeringPage(){
   const renderId=++engineeringRenderId;
   engineeringCleanup?.();
   engineeringCleanup=null;
   document.documentElement.dataset.lens="workspace";
 
-  if(engineeringMode==="Structure"&&structureMode==="girder"){
+  if(engineeringMode==="Structure"&&structureMode==="girder"&&!model.submerged){
     try{
       const documentModel=await getEngineeringDocument();
       if(renderId!==engineeringRenderId)return;
@@ -1496,25 +1606,32 @@ async function engineeringPage(){
       const bounds=diagnostics.bounds;
       if(!(bounds.size[0]>0)||diagnostics.geometryComponents===0)
         throw new Error("Bjelken trenger en modell med lengde langs X");
+      if(model.vessel&&!girderPrefilled){
+        girderForm=vesselGirderForm(model,bounds,girderForm);girderPrefilled=true;
+      }
       const derived={
         ...girderForm,
         pressureDraft:girderForm.pressureDraft??hydroDraft,
         pressureDensity:girderForm.pressureDensity??(Number(model.hydro?.density)||1025),
-        hullMassTonnes:hullMassText||girderForm.hullMassTonnes,
-        pointText:hydroPointWeightsText||girderForm.pointText,
-        areaText:hullAreaLoadsText||girderForm.areaText,
+        hullMassTonnes:(!model.vessel&&hullMassText)||girderForm.hullMassTonnes,
+        pointText:(!model.vessel&&hydroPointWeightsText)||girderForm.pointText,
+        areaText:(!model.vessel&&hullAreaLoadsText)||girderForm.areaText,
         // Structural mass bookkeeping needs the UNLOADED hull CG.
         // Reusing the already combined CG would count deck/point loads twice.
         cg:hydroPointBaseline?.cg||(
-          hydroKg!==""?[
+          hydroKg!==""&&!model.vessel?[
             Number(hydroLcg)||0,Number(hydroTcg)||0,Number(hydroKg)
           ]:girderForm.cg
         )
       };
+      // Shear and moment do not depend on the section, so a vessel with real weights shows them
+      // before the visitor has given I and c. Stress and deflection are then left out.
+      const actionsOnly=Boolean(model.vessel)&&!(Number(derived.iM4)>0&&Number(derived.extremeFiberM)>0)&&
+        !String(derived.sectionText).trim()&&!String(derived.stiffnessText).trim();
       let girder=null;
-      if(girderRunRequested){
+      if(girderRunRequested||actionsOnly){
         try{
-          if(!girderForm.axisConfirmed)
+          if(!derived.axisConfirmed&&!girderForm.axisConfirmed)
             throw new Error("Bekreft at X går langs skipet før du regner");
           let buoyancyTransfer=null;
           if(derived.loadingMode==="pressure-gravity"){
@@ -1554,8 +1671,8 @@ async function engineeringPage(){
             pointWeights:pointWeightsFromLines(derived.pointText),
             areaLoads:areaLoadsFromLines(derived.areaText),
             E:Number(derived.eGpa)*1e9,
-            I:sectionModel?.sections[0].I??Number(derived.iM4),
-            extremeFiberM:sectionModel?.sections[0].extremeFiberM??Number(derived.extremeFiberM),
+            I:actionsOnly?1:sectionModel?.sections[0].I??Number(derived.iM4),
+            extremeFiberM:actionsOnly?1:sectionModel?.sections[0].extremeFiberM??Number(derived.extremeFiberM),
             sectionModel,
             segments:Number(derived.segments),
             stiffnessStations:sectionModel?null:parseGirderStations(derived.stiffnessText,{kind:"stiffness"}),
@@ -1566,12 +1683,24 @@ async function engineeringPage(){
           girderComputeError=norwegianMessage(error);
         }
       }
+      const actions=actionsOnly?girder:null;
+      if(actionsOnly)girder=null;
       const panel=hullGirderPanelHTML({caseInput:derived,result:girder,
         error:girderComputeError,modelName:documentModel.name,bounds});
+      if(model.vessel){
+        const forces=actions?`<div class="vessel-results">
+          <p class="vessel-warning">Skjærkraft og bøyemoment i stille vann, lastet tilstand. Her står hele massen i feltet for skrogmasse, dødvekten medregnet. Spenning og nedbøyning krever tverrsnittets I og c. De er ikke lest av midtspanttegningen, så du må fylle dem inn selv.</p>
+          ${girderActionsHTML(actions)}</div>`:"";
+        panel.results=forces+(actions?"":panel.results)+`<div class="vessel-results">${weightTableHTML(model.vessel)}</div>`;
+        if(actions)panel.summary=`<strong>Lastet, ${String(derived.pressureDraft).replace(".",",")} m</strong>
+          <div class="readout"><span>Største skjærkraft</span><strong>${(Math.max(...actions.field.map(p=>Math.abs(p.shearN)))/1000).toFixed(0)} kN</strong></div>
+          <div class="readout"><span>Største bøyemoment</span><strong>${(Math.max(...actions.field.map(p=>Math.abs(p.momentNm)))/1000).toFixed(0)} kN·m</strong></div>`;
+      }
       renderWorkspace(`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
-        ${engineeringBarHTML(Boolean(girder))}
+        ${engineeringBarHTML(Boolean(girder||actions))}
         <section class="viewport"><div id="engineering-scene" class="engineering-scene"></div>
-          <div class="hud">Bøyespenning i skroget</div>
+          <div class="hud">${actions?"Beregningsskroget":"Bøyespenning i skroget"}</div>
+          ${model.vessel?vesselNoteHTML(model.vessel,"ready"):""}
           ${girder?`<div class="hull-fem-3d-legend" id="girder-3d-legend">
             <strong>Bøyespenning langs skipet</strong>
             <div class="hull-fem-gradient"></div>
@@ -1614,6 +1743,12 @@ async function engineeringPage(){
             "pin/roller external reactions are allowed and do not represent floating equilibrium",
           girder.sectionModel?"gross composite cross-sections entered by engineer":"manual EI profile or constant E/I",
           girder.baselineAudit?.isExplicit?"audited nonuniform baseline mass ledger":"uniform hull mass per beam length"]
+      }):actions?engineeringCaseReport({
+        modelConfig:model,modelDocument:documentModel,mode:"Structure",
+        method:{name:"Euler-Bernoulli-bjelke",scope:"skjærkraft og bøyemoment i stille vann, uten spenning og nedbøyning"},
+        inputs:{hullMassTonnes:derived.hullMassTonnes,cg:derived.cg,draft:derived.pressureDraft,massStations:derived.massProfileText},
+        results:{field:actions.field},
+        assumptions:["utstrekningen til vektgruppene er antatt","dødvekten og plasseringen av den er antatt"]
       }):null;
       bindEngineeringCaseExport(report);
       if(girder){
@@ -1661,11 +1796,13 @@ async function engineeringPage(){
       };
       app.querySelector("#girder-run")?.addEventListener("click",()=>{
         readForm();girderRunRequested=true;
-        hullMassText=girderForm.hullMassTonnes;
-        hydroPointWeightsText=girderForm.pointText;
-        hullAreaLoadsText=girderForm.areaText;
-        [hydroLcg,hydroTcg,hydroKg]=girderForm.cg.map(String);
-        hydroPointWeightSummary=null;hydroPointBaseline=null;
+        if(!model.vessel){
+          hullMassText=girderForm.hullMassTonnes;
+          hydroPointWeightsText=girderForm.pointText;
+          hullAreaLoadsText=girderForm.areaText;
+          [hydroLcg,hydroTcg,hydroKg]=girderForm.cg.map(String);
+          hydroPointWeightSummary=null;hydroPointBaseline=null;
+        }
         engineeringPage();
       });
       app.querySelector("#girder-frame-example")?.addEventListener("click",()=>{
@@ -1797,6 +1934,11 @@ async function engineeringPage(){
     return;
   }
 
+  if(model.vessel&&(engineeringMode==="Resistance"||engineeringMode==="Propulsion")){
+    await vesselWorkspace(renderId);
+    return;
+  }
+
   if(engineeringMode==="Resistance"){
     try{
       const capability=analysisCapability(model,"resistance");
@@ -1808,7 +1950,10 @@ async function engineeringPage(){
         return;
       }
 
-      const fixture=await loadResistanceFixture();
+      const fixture=model.resistanceFromHull
+        ?await hullResistanceCase(await getEngineeringDocument(),{draft:hydroDraft,
+          density:Number(model.hydro?.density)||1025,...model.resistanceFromHull,speedKnots:resistanceSpeedKn})
+        :await loadResistanceFixture();
       if(renderId!==engineeringRenderId)return;
       const resistance=resistancePanelHTML(fixture,{speedKnots:resistanceSpeedKn});
       renderWorkspace(`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
@@ -1863,6 +2008,34 @@ async function engineeringPage(){
       if(renderId!==engineeringRenderId)return;
 
       const capability=analysisCapability(model,"propulsion");
+      if(model.thrusters==="t200"){
+        const panel=t200PanelHTML(t200Layout(documentModel),t200Input,{draft:hydroDraft});
+        renderWorkspace(`<main class="workspace" id="main" tabindex="-1" data-view="propulsion">
+          ${engineeringBarHTML(true)}
+          <section class="viewport"><div id="engineering-scene" class="engineering-scene"></div><div class="hud">Thrusterne</div></section>
+          <aside class="inspector">${panel.inspector}</aside>
+          <section class="results"><div class="results-summary">${panel.summary}</div>${panel.results}</section>
+        </main>`);
+        bindNav();bindEngineeringModelSelector();mountWorkspaceResultsResize(app.querySelector(".workspace"));
+        bindEngineeringCaseExport(engineeringCaseReport({modelConfig:model,modelDocument:documentModel,mode:"Propulsion",capability,
+          method:{name:"T200 standard thrust, force balance and ideal actuator disk",scope:"published values, not measured"},
+          inputs:{...t200Input,thrustN:panel.thrust,draft:hydroDraft},results:panel.result,
+          assumptions:["thrusters angled 45 degrees","no duct or installation losses"]}));
+        app.querySelectorAll("[data-engineering-mode]").forEach(button=>button.onclick=()=>go(engineeringModeRoute(button.dataset.engineeringMode)));
+        for(const key of ["volts","thrust","mode","inflow"])app.querySelector("#t200-"+key)?.addEventListener("change",event=>{
+          t200Input={...t200Input,[key]:event.target.value};
+          if(key==="volts")t200Input.thrust="";
+          engineeringPage();
+        });
+        mountModelScene(app.querySelector("#engineering-scene"),documentModel,{showSidebar:false}).then(handle=>{
+          if(renderId!==engineeringRenderId){handle.cleanup();return}
+          engineeringCleanup=handle.cleanup;
+        }).catch(error=>{
+          const target=app.querySelector("#engineering-scene");
+          if(target)target.textContent="3D-visningen virker ikke: "+norwegianMessage(error);
+        });
+        return;
+      }
       const thrusters=documentModel?semanticComponents(documentModel,{role:"thruster"}).map(node=>node.component):[];
       const sourceThruster=thrusters.find(component=>component.id===selectedComponentId)||thrusters[0]||null;
       const sourceSemantic=sourceThruster?componentSemantic(sourceThruster):null;
@@ -1874,6 +2047,11 @@ async function engineeringPage(){
         &&Number(sourceCase.diameter)>0
       ));
 
+      if(!capability.enabled&&!sourceThruster){
+        renderWorkspace(blockedEngineeringWorkspaceHTML(documentModel,"Propulsion",capability));
+        bindBlockedEngineeringWorkspace(documentModel,renderId,"Propulsion",capability);
+        return;
+      }
       if(!capability.enabled||sourceThruster&&!hasForceModel){
         const ratedPower=Number(sourceCase.ratedPowerKw);
         renderWorkspace(`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
@@ -1961,7 +2139,9 @@ async function engineeringPage(){
           name:sourceThruster?`${sourceThruster.name} · actuator-disk estimate`:fixture.name,
           diameter:Number(sourceCase.diameter??fixture.diameter),
           thrust:Number(sourceCase.thrust??fixture.thrust),
-          inflowSpeed:Number(sourceCase.inflowSpeed??fixture.inflowSpeed)
+          inflowSpeed:Number(sourceCase.inflowSpeed??fixture.inflowSpeed),
+          ...(model.id===LOCAL_HYDRO_MODEL_ID&&!sourceThruster
+            ?{notes:"Tallene i feltene er et eksempel og kommer ikke fra skroget ditt. Skriv inn skyvekraft, innstrømning og diameter. Blader, turtall, kavitasjon og samspill med skroget er ikke med."}:{})
         },
         {
           thrustKn:propulsionThrustKn,
@@ -2059,7 +2239,10 @@ async function engineeringPage(){
     return;
   }
 
-  const documentModel=engineeringDocument;
+  // Modell lists the parts of the full ship; the calculations use the closed hull.
+  const documentModel=model.vessel&&engineeringMode==="Model"
+    ?vesselDisplay(engineeringDocument).shown||engineeringDocument:engineeringDocument;
+  const sceneDocument=sceneDocumentFor(engineeringDocument);
   const uiComponents=documentModel.components;
   const diagnostics=analyzeModelDiagnostics(documentModel);
   const semanticInfo=semanticSummary(documentModel);
@@ -2070,7 +2253,19 @@ async function engineeringPage(){
 
   let hydro=null;
   let engineeringReport=null;
-  if(engineeringMode==="Hydro"){
+  let submerged=null;
+  if(engineeringMode==="Hydro"&&model.submerged){
+    submergedInput||={water:"sea",mass:model.submerged.mass,cgX:""};
+    const parts=submergedParts(documentModel,model.submerged);
+    hydro=submergedPanelHTML(parts,model.submerged,submergedInput);
+    hydro.submerged=parts;
+    submerged=parts;
+    engineeringReport=engineeringCaseReport({modelConfig:model,modelDocument:documentModel,mode:"Hydro",
+      capability:analysisCapability(model,"hydro"),
+      method:{name:"sealed housing plus material volume of flooded parts",scope:"wholly submerged"},
+      inputs:{...submergedInput},results:{parts,trim:hydro.trim},
+      warnings:["Computed from the CAD model, not measured. The prototype is not built or tested."]});
+  }else if(engineeringMode==="Hydro"){
     const config=model.hydro||{};
     const capability=analysisCapability(model,"hydro");
     if(!capability.enabled||config.enabled===false){
@@ -2104,6 +2299,7 @@ async function engineeringPage(){
     }else{
     const minWaterline=Number(config.minDraft??0);
     const maxWaterline=Number(config.maxDraft??10);
+    if(config.cases&&hydroCaseId===null)applyLoadCase(config.cases.find(item=>item.id===config.defaultCase));
     hydroDraft=Math.min(maxWaterline,Math.max(minWaterline,Number.isFinite(hydroDraft)?hydroDraft:minWaterline));
     const samples=Math.max(3,Number(config.curveSamples??9));
     const density=Number(config.density)||1025;
@@ -2137,8 +2333,8 @@ async function engineeringPage(){
               targetVolume:upright,
               kg:Number(hydroKg),
               density,
-              minHeel:-30,
-              maxHeel:30,
+              minHeel:-(Number(config.gzMaxHeel)||30),
+              maxHeel:Number(config.gzMaxHeel)||30,
               step:5,
               tolerance:1e-9,
               maxIterations:80
@@ -2300,7 +2496,7 @@ async function engineeringPage(){
           ?`<h3>Kontroll av skroget</h3>${hydroPreflightHTML(hydroValidation)}`
           :`<h3>Noe gikk galt</h3><p class="hydro-solve-error">${safeMessage}</p>`,
         summary:invalidHull?"<strong>Skroget må repareres</strong>":"<strong>Kan ikke regnes ut</strong>",
-        results:invalidHull?`<div class="engineering-empty-analysis"><strong>Ingen resultat</strong><p>Reparer skroget og åpne filen på nytt.</p></div>`:"",
+        results:invalidHull?`<div class="engineering-empty-analysis"><strong>Ingen resultat</strong><p>Trykk «Tett modellen», eller velg andre flater.</p></div>`:"",
         draft:hydroDraft,density:Number(model.hydro?.density)||1025,waterlinePercent:0
       };
       engineeringReport=engineeringCaseReport({
@@ -2347,25 +2543,20 @@ async function engineeringPage(){
     </label>`).join("")}</div>
     <button type="button" class="btn" id="engineering-confirm-import" ${model.analysisCapabilities.hydro.enabled?"disabled":""}>${model.analysisCapabilities.hydro.enabled?"Enhet og akse er bekreftet":"Bekreft enhet og akse"}</button>
     <div class="hydro-import-repair">
-      <strong>Reparer skroget</strong>
-      <p class="muted">Siden kan rette trekanter som krysser hverandre, og snu et skrog der alle flatene vender innover. Punktene flyttes ikke, og du kan angre.</p>
-      <button type="button" class="btn" id="engineering-preview-mesh-repair">Prøv å reparere</button>
-      ${importedHydroRepairPreview?.status==="ready"?`<div class="hydro-repair-preview">
-        <strong>Reparasjonen virker</strong>
-        ${importedHydroRepairPreview.changes.filter(change=>change.status==="repaired").map(change=>
-          change.method==="reverse-orientation"
-            ?`<p>${escCourse(change.name)}: ${change.reversedTriangles} trekanter vendte innover og blir snudd. Volumet endres ${(change.relativeDelta*100).toFixed(6)}%</p>`
-            :`<p>${escCourse(change.name)}: ${change.before.metrics.selfIntersections} → ${change.after.metrics.selfIntersections} kollisjoner mellom trekanter, ${change.flips} snudde kanter. Volumet endres ${(change.relativeDelta*100).toFixed(6)}%</p>`).join("")}
-        <button type="button" class="btn primary" id="engineering-apply-mesh-repair">Bruk reparasjonen</button>
-        <button type="button" class="btn" id="engineering-dismiss-mesh-repair">Forkast</button>
-      </div>`:""}
-      ${importedHydroBeforeRepair?`<button type="button" class="btn" id="engineering-undo-mesh-repair">Angre reparasjonen</button>
+      <strong>Tett modellen</strong>
+      <p class="muted">Lukker glipper, åpent dekk og hekk, snur flater, speiler halve skrog og fjerner innvendige flater. Du ser før og etter, og kan angre.</p>
+      <button type="button" class="btn" id="engineering-seal">Tett modellen</button>
+      ${importedHydroBeforeRepair?`<button type="button" class="btn" id="engineering-undo-mesh-repair">Angre tettingen</button>
         <button type="button" class="btn" id="engineering-export-mesh-repair">Last ned skroget som STL (meter)</button>`:""}
       <p id="engineering-mesh-repair-status" class="muted" role="status" aria-live="polite">${escCourse(importedHydroRepairNotice)}</p>
     </div>
     <small>Kontrollen sier at flaten er lukket, ikke at skroget er riktig eller stabilt.</small>
   </section>`:"";
-  const inspector=importedControls+(hydro?hydro.inspector+(hydro.particulars?`
+  const loadCaseBlock=engineeringMode==="Hydro"&&model.loadCase&&hydro?.particulars
+    ?loadCaseHTML(model.loadCase,loadCase.input,loadCase.result,loadCase.error):"";
+  if(loadCaseBlock&&loadCase.result?.state){hydro.sceneState=loadCase.result.state;hydro.sceneSource="Lastetilfellet"}
+  const loadCases=engineeringMode==="Hydro"&&hydro&&model.hydro?.cases?hydroCasesHTML(model.hydro,hydroCaseId):"";
+  const inspector=importedControls+loadCaseBlock+loadCases+(hydro?hydro.inspector+(hydro.particulars?`
     <section class="hydro-sac-tools">
       <h3>Snittarealkurve (SAC)</h3>
       <p class="muted">Areal under vannlinjen, snitt for snitt langs skroget.</p>
@@ -2392,6 +2583,7 @@ async function engineeringPage(){
     <div class="readout"><span>Roller</span><strong class="semantic-summary">${semanticRoleText}</strong></div>
     <div class="readout"><span>Trekanter</span><strong>${diagnostics.triangles}</strong></div>
     <div class="readout"><span>Flate</span><strong class="${diagnostics.watertight?"status-ok":"status-warn"}">${diagnostics.watertight?"Lukket":"Har åpninger"}</strong></div>
+${model.vessel?`<p class="muted hydro-note">${model.vessel.hull.note}</p>`:""}
     <div class="readout"><span>Mål</span><strong>${diagnostics.bounds.size.map(v=>v.toFixed(3)).join(" × ")} m</strong></div>
     <div class="readout"><span>Filtype</span><strong>${documentModel.format}</strong></div>`;
   const resultContent=hydro?hydro.results:partsTableHTML(diagnostics);
@@ -2408,9 +2600,9 @@ async function engineeringPage(){
   renderWorkspace(`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
     ${engineeringBarHTML(true)}
     ${engineeringMode==="Model"?`<aside class="tree">${tree}</aside>`:""}
-    <section class="viewport"><div id="engineering-scene" class="engineering-scene"></div><div class="hud">${engineeringMode==="Hydro"?"Vannlinje":pickedComponentId?"Valgt: "+(selected?.name||"—"):"Trykk på en del for å velge den"}</div></section>
+    <section class="viewport"><div id="engineering-scene" class="engineering-scene"></div><div class="hud">${engineeringMode==="Hydro"?(model.submerged?"Oppdriftssenter":"Vannlinje"):pickedComponentId?"Valgt: "+(selected?.name||"—"):"Trykk på en del for å velge den"}</div>${vesselNoteFor(engineeringDocument)}</section>
     <aside class="inspector">${inspector}
-      ${engineeringMode==="Hydro"||engineeringMode==="Model"?
+      ${(engineeringMode==="Hydro"||engineeringMode==="Model")&&!model.submerged?
         `<section class="engineering-waterline-controls">
           <strong>Vannlinje</strong>
           <label>Høyde Z (m) <input id="engineering-water-z" type="number" step=".1" value="0"></label>
@@ -2427,6 +2619,29 @@ async function engineeringPage(){
   mountWorkspaceResultsResize(app.querySelector(".workspace"));
   bindEngineeringModelSelector();
   bindEngineeringCaseExport(engineeringReport);
+  for(const [id,key] of [["water","water"],["mass","mass"],["cg","cgX"]])
+    app.querySelector("#submerged-"+id)?.addEventListener("change",event=>{
+      submergedInput={...submergedInput,[key]:event.target.value};engineeringPage();
+    });
+  if(model.loadCase){
+    const read=()=>{for(const key of ["mass","vcg","lcg","tcg"])loadCase.input[key]=app.querySelector("#loadcase-"+key)?.value??""};
+    const solve=async()=>{
+      const mine=model;loadCase.error="";loadCase.result=null;
+      try{
+        const result=await solveLoadCase(documentModel,loadCase.input,{density:Number(model.hydro?.density)||1025,maxDraft:Number(model.hydro?.maxDraft)});
+        if(model!==mine)return;
+        loadCase.result=result;
+        // The rest of the view follows the same load: draft, GM and the GZ curve.
+        hydroDraft=result.draft;
+        hydroTargetTonnes=String(result.mass/1000);
+        hydroKg=String(result.centre[2]);hydroLcg=String(result.centre[0]);hydroTcg=String(result.centre[1]);
+        hydroAttitudeAction="";hydroGzRequested=true;
+      }catch(error){loadCase.error=norwegianMessage(error)}
+      if(model===mine)engineeringPage();
+    };
+    app.querySelector("#loadcase-run")?.addEventListener("click",event=>{event.currentTarget.disabled=true;read();solve()});
+    app.querySelector("#loadcase-example")?.addEventListener("click",()=>{loadCase.input={...model.loadCase.example};solve()});
+  }
   app.querySelector("#hydro-pressure-run")?.addEventListener("click",async event=>{
     const button=event.currentTarget;
     const target=app.querySelector("#hydro-pressure-result");
@@ -2474,7 +2689,6 @@ async function engineeringPage(){
   app.querySelectorAll("[data-hydro-import-part]").forEach(input=>input.addEventListener("change",()=>{
     if(!importedHydroDocument||model.id!==LOCAL_HYDRO_MODEL_ID)return;
     const selected=[...app.querySelectorAll("[data-hydro-import-part]:checked")].map(node=>node.dataset.hydroImportPart);
-    importedHydroRepairPreview=null;
     importedHydroDocument=withHydroSurfaceSelection(importedHydroDocument,selected);
     engineeringDocument=importedHydroDocument;
     engineeringDocumentPromise=Promise.resolve(importedHydroDocument);
@@ -2483,86 +2697,54 @@ async function engineeringPage(){
     engineeringPage();
   }));
 
-  // Preview runs in a module worker to keep large CAD meshes from freezing the UI.
-  app.querySelector("#engineering-preview-mesh-repair")?.addEventListener("click",async()=>{
-    if(!importedHydroDocument||model.id!==LOCAL_HYDRO_MODEL_ID)return;
-    const original=importedHydroDocument,selectedIds=selectedHydroSurfaceIds(original);
-    const button=app.querySelector("#engineering-preview-mesh-repair");
-    const status=app.querySelector("#engineering-mesh-repair-status");
-    if(!selectedIds.length){
-      if(status)status.textContent="Velg minst én flate av skroget først.";
-      return;
-    }
-    if(button)button.disabled=true;
-    if(status)status.textContent="Prøver å reparere…";
-    try{
-      const preview=await new Promise((resolve,reject)=>{
-        const worker=new Worker(new URL("./model/mesh-repair-worker.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7",import.meta.url),{type:"module"});
-        let settled=false;
-        const finish=(error,value)=>{
-          if(settled)return;
-          settled=true;clearTimeout(timeout);worker.terminate();
-          if(error)reject(error);else resolve(value);
-        };
-        const timeout=setTimeout(()=>finish(new Error("Reparasjonen tok mer enn 90 sekunder og ble stoppet.")),90000);
-        worker.onmessage=event=>event.data.error
-          ?finish(new Error(event.data.error))
-          :finish(null,event.data.result);
-        worker.onerror=event=>finish(new Error(event.message||"Reparasjonen kunne ikke starte"));
-        worker.postMessage({model:original,selectedIds});
-      });
-      // Ignore results if a different model or selection was loaded meanwhile.
-      if(importedHydroDocument!==original||model.id!==LOCAL_HYDRO_MODEL_ID)return;
-      importedHydroRepairPreview=preview.status==="ready"?preview:null;
-      importedHydroRepairNotice=preview.status==="ready"
-        ?"Klar. Skroget er ikke endret ennå."
-        :"Kan ikke repareres trygt: "+preview.reason;
-      engineeringPage();
-    }catch(error){
-      if(importedHydroDocument!==original)return;
-      importedHydroRepairNotice="Kan ikke repareres: "+norwegianMessage(error);
-      importedHydroRepairPreview=null;
-      engineeringPage();
-    }finally{if(button?.isConnected)button.disabled=false}
-  });
-  app.querySelector("#engineering-apply-mesh-repair")?.addEventListener("click",()=>{
-    if(!importedHydroDocument||importedHydroRepairPreview?.status!=="ready")return;
-    importedHydroBeforeRepair=importedHydroDocument;
-    importedHydroDocument=importedHydroRepairPreview.model;
-    importedHydroRepairPreview=null;
-    importedHydroRepairNotice="Reparasjonen er tatt i bruk. Bekreft enhet og akse på nytt.";
+  const useImported=(document,notice)=>{
+    importedHydroDocument=document;
+    importedHydroRepairNotice=notice;
     engineeringDocument=importedHydroDocument;
     engineeringDocumentPromise=Promise.resolve(importedHydroDocument);
-    model.analysisCapabilities.hydro.enabled=false;
+    for(const name of ["hydro","resistance","propulsion"])model.analysisCapabilities[name].enabled=false;
     model.analysisCapabilities.hydro.status="velg enhet og akse";
+    selectedComponentId=pickedComponentId=null;
     hydroCurveCache={model:null,data:null};hydroGzRequested=false;hydroAttitudeAction="";
+    // The draft follows the new height of the hull.
+    const bounds=analyzeModelDiagnostics(document).bounds;
+    model.hydro.minDraft=bounds.min[2];model.hydro.maxDraft=bounds.max[2];
+    hydroDraft=model.hydro.defaultDraft=(bounds.min[2]+bounds.max[2])/2;
     engineeringPage();
-  });
-  app.querySelector("#engineering-dismiss-mesh-repair")?.addEventListener("click",()=>{
-    importedHydroRepairPreview=null;importedHydroRepairNotice="Forkastet. Skroget er som før.";
-    engineeringPage();
+  };
+  app.querySelector("#engineering-seal")?.addEventListener("click",()=>{
+    if(!importedHydroDocument||model.id!==LOCAL_HYDRO_MODEL_ID)return;
+    const original=importedHydroDocument;
+    let ids=selectedHydroSurfaceIds(original);
+    // Nothing chosen yet: a broken file is often many loose surfaces, so take them all.
+    if(!ids.length)ids=original.components.filter(c=>c.geometry).map(c=>c.id);
+    openSealingDialog({modelDocument:original,selectedIds:ids,fileName:model.label,mountScene:mountModelScene,
+      downloadBlob:(blob,name)=>downloadTextFile(blob,name,blob.type),
+      onAccept:sealed=>{
+        if(importedHydroDocument!==original||model.id!==LOCAL_HYDRO_MODEL_ID)return;
+        importedHydroBeforeRepair=original;
+        useImported(sealed,"Det tettede skroget er tatt i bruk. Bekreft enhet og akse.");
+      }});
   });
   app.querySelector("#engineering-undo-mesh-repair")?.addEventListener("click",()=>{
     if(!importedHydroBeforeRepair)return;
-    importedHydroDocument=importedHydroBeforeRepair;
-    importedHydroBeforeRepair=null;importedHydroRepairPreview=null;
-    importedHydroRepairNotice="Skroget er tilbake slik det var.";
-    engineeringDocument=importedHydroDocument;
-    engineeringDocumentPromise=Promise.resolve(importedHydroDocument);
-    model.analysisCapabilities.hydro.enabled=false;
-    model.analysisCapabilities.hydro.status="velg enhet og akse";
-    hydroCurveCache={model:null,data:null};hydroGzRequested=false;hydroAttitudeAction="";
-    engineeringPage();
+    const before=importedHydroBeforeRepair;
+    importedHydroBeforeRepair=null;
+    useImported(before,"Skroget er tilbake slik det var.");
   });
   app.querySelector("#engineering-export-mesh-repair")?.addEventListener("click",()=>{
     if(!importedHydroDocument||!importedHydroBeforeRepair)return;
-    downloadTextFile(repairedHullSTL(importedHydroDocument,
-      selectedHydroSurfaceIds(importedHydroDocument)),"repaired-hull-meters.stl","model/stl");
+    const soup=worldSoup(importedHydroDocument,selectedHydroSurfaceIds(importedHydroDocument));
+    downloadTextFile(new Blob([sealedSTL(soup)],{type:"model/stl"}),"tettet-skrog-meter.stl","model/stl");
   });
   app.querySelector("#engineering-confirm-import")?.addEventListener("click",()=>{
     if(model.id!==LOCAL_HYDRO_MODEL_ID)return;
     model.analysisCapabilities.hydro={enabled:true,status:"exploratory · geometry-only",
       reason:"User-confirmed axes and units. Hull source, surface isolation and loading condition are not independently validated."};
+    model.analysisCapabilities.resistance={enabled:true,status:"friction only"};
+    model.analysisCapabilities.propulsion={enabled:true,status:"example values"};
+    model.resistanceFromHull={speedKnots:resistanceSpeedKn,note:"Skroget du åpnet."};
+    if(importedHydroRepairNotice)importedHydroRepairNotice=importedHydroRepairNotice.replace(" Bekreft enhet og akse.","");
     engineeringPage();
   });
   let sceneHandle=null;
@@ -2583,13 +2765,22 @@ async function engineeringPage(){
     if(hud&&engineeringMode!=="Hydro")hud.textContent="Valgt: "+component.name;
   };
 
-  mountModelScene(app.querySelector("#engineering-scene"),documentModel,{
+  app.querySelectorAll("[data-vessel-case]").forEach(button=>button.onclick=()=>{
+    applyLoadCase(model.hydro.cases.find(item=>item.id===button.dataset.vesselCase));
+    engineeringPage();
+  });
+  if(model.hydro?.cases)["#hydro-target","#hydro-kg","#hydro-lcg","#hydro-tcg"].forEach(id=>
+    app.querySelector(id)?.addEventListener("input",()=>{hydroCaseId="custom"}));
+  mountModelScene(app.querySelector("#engineering-scene"),sceneDocument,{
     showSidebar:false,selectedComponentId:pickedComponentId,onSelect:updateSelection
   }).then(handle=>{
     if(renderId!==engineeringRenderId){handle.cleanup();return}
     sceneHandle=handle;
     let waves=null;
-    if(engineeringMode==="Hydro"||engineeringMode==="Model"){
+    if(submerged){
+      const trim=hydro.trim,x=trim?submerged.nose+trim.xb:submerged.centre[0];
+      handle.actions.setMarkers?.({cb:[x,submerged.centre[1],submerged.centre[2]]});
+    }else if(engineeringMode==="Hydro"||engineeringMode==="Model"){
       const sceneBounds=handle.actions.getBounds();
       const initialZ=engineeringMode==="Hydro"&&hydro?Number(hydro.sceneState?.waterline??hydro.draft):
         sceneBounds.min[2]+sceneBounds.size[2]/2;
@@ -2713,6 +2904,10 @@ async function engineeringPage(){
     hydroPointWeightSummary=null;hydroPointBaseline=null;
     hydroPointWeightsText="";hullAreaLoadsText="";hydroPointError=null;
     hydroGzRequested=false;hydroAttitudeAction="";
+    // The fields are read again when loads are applied, also if that happens before the page is drawn anew.
+    for(const [id,value] of [["kg",hydroKg],["lcg",hydroLcg],["tcg",hydroTcg],["target",""],["point-weights",""],["area-loads",""]]){
+      const field=app.querySelector("#hydro-"+id);if(field)field.value=value;
+    }
     engineeringPage();
   });
   app.querySelector("#hydro-target")?.addEventListener("change",()=>{

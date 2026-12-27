@@ -1,6 +1,6 @@
 // The parts of Engineering that every view shares: the start page, the bar with model and views, and the
 // list of parts on the Modell view.
-import {analysisCapability} from "./capabilities.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {analysisCapability} from "./capabilities.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 
@@ -11,9 +11,10 @@ export const ENGINEERING_VIEWS=[
 const VESSELS={
   munin:{text:"Katamaranen fra Njord, med 130 deler og fire thrustere.",image:"munin"},
   "gunnerus-open-data":{text:"Forskningsfartøyet til NTNU, fra åpne data.",image:"gunnerus"},
+  dpv:{text:"Undervannsscooteren fra DPV-prosjektet: oppdrift og trim.",src:"./assets/scenes/dpv.webp"},
   fixture:{text:"En enkel lekter der alle beregningene er klare til å prøves.",image:"lekter"}
 };
-const NAMES={fixture:"Eksempellekter","gunnerus-open-data":"Gunnerus",munin:"Munin"},ORDER=["munin","gunnerus-open-data","fixture"];
+const NAMES={fixture:"Eksempellekter","gunnerus-open-data":"Gunnerus",munin:"Munin"},ORDER=["munin","gunnerus-open-data","dpv","fixture"];
 export const modelLabel=model=>NAMES[model.id]||String(model.label||model.name);
 export const enabledViews=model=>ENGINEERING_VIEWS.filter(({mode})=>analysisCapability(model,mode.toLowerCase()).enabled);
 
@@ -23,9 +24,9 @@ export function engineeringStartHTML(models){
   const cards=[...models].sort((a,b)=>rank(a)-rank(b)).map(model=>{
     const vessel=VESSELS[model.id]||{text:"Filen du åpnet. Den blir i nettleseren din."};
     const views=enabledViews(model);
-    return `<li class="vessel${vessel.image?"":" vessel-file"}">
+    return `<li class="vessel${vessel.image||vessel.src?"":" vessel-file"}">
       <button type="button" class="vessel-open" data-engineering-open="${esc(model.id)}" data-view="model">
-        ${vessel.image?`<img src="./assets/engineering/${vessel.image}.webp" alt="" width="960" height="600" decoding="async">`:""}
+        ${vessel.image||vessel.src?`<img src="${vessel.src||`./assets/engineering/${vessel.image}.webp`}" alt="" width="960" height="600" decoding="async">`:""}
         <strong>${esc(modelLabel(model))}</strong></button>
       <p>${esc(vessel.text)}</p>
       <div class="vessel-views">${views.map(({mode,label})=>`<button type="button" data-engineering-open="${esc(model.id)}" data-view="${mode.toLowerCase()}">${label}</button>`).join("")}</div>
@@ -37,9 +38,9 @@ export function engineeringStartHTML(models){
     <ul class="vessels" aria-label="Fartøy">${cards}</ul>
     <div class="hub-groups">
       <section aria-label="Ditt eget skrog"><h2>Ditt eget skrog</h2>
-        <p>Åpne et lukket skrog som STL eller 3MF, så regner siden ut oppdrift og stabilitet. Filen blir i nettleseren din.</p>
+        <p>Åpne et skrog som STL, 3MF eller STEP, så regner siden ut oppdrift og stabilitet. Er flaten ikke lukket, kan du tette den her. Filen blir i nettleseren din.</p>
         <button type="button" class="btn primary" id="engineering-import-hull">Åpne skrogfil</button>
-        <input type="file" id="engineering-hull-file" accept=".stl,.3mf" aria-label="Skrogfil, STL eller 3MF" hidden>
+        <input type="file" id="engineering-hull-file" accept=".stl,.3mf,.step,.stp" aria-label="Skrogfil, STL, 3MF eller STEP" hidden>
         <p id="engineering-import-status" role="alert"></p></section>
       <section aria-label="Se på filer"><h2>Se på filer</h2><ul>
         ${link("/engineering/cad","CAD","STEP, STL og Fusion-filer, med deler og masse.")}

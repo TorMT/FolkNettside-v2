@@ -1,9 +1,9 @@
 // The front page of the diving section: one part per depth, with a gauge that
 // follows the reader down.
-import {createDiverScene} from "./hub-scene.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {railHTML} from "./dive-part.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {progressOf,resume,noteVisit,trainingOf} from "./portal-progress.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {DIVE_SECTIONS,depthAtScroll,waterAt} from "./dykking-sections.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {createDiverScene} from "./hub-scene.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {railHTML} from "./dive-part.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {progressOf,resume,noteVisit,trainingOf} from "./portal-progress.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {DIVE_SECTIONS,depthAtScroll,waterAt} from "./dykking-sections.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const num=(value,digits)=>value.toLocaleString("nb-NO",{minimumFractionDigits:digits,maximumFractionDigits:digits});

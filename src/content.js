@@ -1,10 +1,11 @@
-import {MUNIN_MODEL} from "./engineering/munin-model.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {onNTNUHost} from "./courses/ntnu-catalog.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {loadNTNUAutoCatalog,loadPreferredNTNUCatalog} from "./courses/ntnu-autocatalog.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {loadPublicCourseLabels,mergeCloudCourseLabels} from "./platform/folk-course-admin.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {applyNTNUDisplayNames} from "./courses/ntnu-display-names.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {applyNTNUCourseVisibility} from "./courses/course-visibility.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {addPitchDriveCourseModel} from "./courses/pitch-drive-course-model.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {MUNIN_MODEL} from "./engineering/munin-model.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {DPV_MODEL} from "./engineering/dpv-model.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {onNTNUHost} from "./courses/ntnu-catalog.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {loadNTNUAutoCatalog,loadPreferredNTNUCatalog} from "./courses/ntnu-autocatalog.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {loadPublicCourseLabels,mergeCloudCourseLabels} from "./platform/folk-course-admin.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {applyNTNUDisplayNames} from "./courses/ntnu-display-names.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {applyNTNUCourseVisibility} from "./courses/course-visibility.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {addPitchDriveCourseModel} from "./courses/pitch-drive-course-model.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
 
 export function onGithubPagesArchive(hostname,pathname){
  return String(hostname||"").toLowerCase()==="tormt.github.io"&&
@@ -123,7 +124,8 @@ export async function loadContent() {
   const models=[
     {id:model.id||"fixture",label:model.label||model.name,...model},
     {id:gunnerusModel.id||"gunnerus",label:gunnerusModel.label||gunnerusModel.name,...gunnerusModel},
-    MUNIN_MODEL
+    MUNIN_MODEL,
+    DPV_MODEL
   ];
 
   // Presentation-only exclusion requested for V2. Never remove any

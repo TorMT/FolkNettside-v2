@@ -1,9 +1,9 @@
-import {norwegianMessage} from "./messages.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {hydrostaticCurveRows,hydrostaticParticulars} from "../hydro/stability.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {gzMetrics} from "../hydro/gz.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {estimateSmallAngleRollPeriod} from "../hydro/roll-period.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {auditHydroCurve,auditSmallAngleGz} from "../hydro/numerical-audit.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {hydroForcesHTML} from "./hydro-force-diagram.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {norwegianMessage} from "./messages.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {hydrostaticCurveRows,hydrostaticParticulars} from "../hydro/stability.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {gzMetrics} from "../hydro/gz.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {estimateSmallAngleRollPeriod} from "../hydro/roll-period.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {auditHydroCurve,auditSmallAngleGz} from "../hydro/numerical-audit.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {hydroForcesHTML} from "./hydro-force-diagram.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
 
 function esc(value){
   return String(value??"").replace(/[&<>"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[char]));
@@ -31,7 +31,11 @@ export function hydroPreflightHTML(validation){
 function clamp(value,min,max){return Math.max(min,Math.min(max,Number(value)||0))}
 function fmt(value,digits=3){
   const n=Number(value);
-  return Number.isFinite(n)?n.toFixed(digits):"—";
+  if(!Number.isFinite(n))return "—";
+  // Four figures are enough in large numbers, and a rounded zero has no sign.
+  const size=Math.abs(n),places=Math.min(digits,size>=1000?0:size>=100?1:size>=10?2:digits);
+  const text=n.toFixed(places);
+  return (Number(text)===0?text.replace("-",""):text.replace("-","−")).replace(".",",");
 }
 
 const massDigits=value=>Math.abs(Number(value))<1?4:2;
@@ -146,8 +150,11 @@ export function hydroPanelHTML({
   const maxDraft=Number.isFinite(Number(config.maxDraft))?Number(config.maxDraft):10;
   const clamped=clamp(draft,minDraft,maxDraft);
   const cb=result.centerOfBuoyancy;
+  // KB and KM are heights above the bottom of the hull, also when z = 0 lies elsewhere in the model.
+  const keelZ=Number(config.keelZ)||0;
+  const fromKeel=rows=>keelZ?rows?.map(row=>({...row,kb:row.kb-keelZ,kmTransverse:row.kmTransverse-keelZ,kmLongitudinal:row.kmLongitudinal-keelZ})):rows;
   const span=Math.max(maxDraft-minDraft,1e-9);
-  const solvedText=solved?`${solved.waterline.toFixed(4)} m (avvik i volum ${Number(solved.volumeResidual||0).toExponential(1)} m³)`:null;
+  const solvedText=solved?`${fmt(solved.waterline,4)} m (avvik i volum ${Number(solved.volumeResidual||0).toExponential(1)} m³)`:null;
   const hasKg=kg!==""&&Number.isFinite(Number(kg));
   const particulars=hydrostaticParticulars(result,{density,kg:hasKg?Number(kg):null});
   const curveRows=hydrostaticCurveRows(curve,{density,kg:hasKg?Number(kg):null});
@@ -243,7 +250,7 @@ export function hydroPanelHTML({
             <strong>Med last, lagt til ${fmt(pointWeightSummary.addedMassTonnes,3)} t</strong>
             <span>Punktlaster ${fmt(pointWeightSummary.pointMassTonnes??pointWeightSummary.addedMassTonnes,3)} t, dekkslaster ${fmt(pointWeightSummary.areaMassTonnes??0,3)} t</span>
             <span>Nytt deplasement ${fmt(pointWeightSummary.totalMassTonnes,3)} t</span>
-            <span>Tyngdepunkt: (${pointWeightSummary.centerOfGravity.map(x=>fmt(x,3)).join(", ")}) m</span>
+            <span>Tyngdepunkt: (${pointWeightSummary.centerOfGravity.map(x=>fmt(x,3)).join("; ")}) m</span>
             ${loadedGM?`<span>Ny dypgang ${fmt(loadedGM.draft,4)} m</span>
               <span>GM tverrskips ${fmt(loadedGM.gmTransverse,4)} m, GM langskips ${fmt(loadedGM.gmLongitudinal,4)} m</span>`:
               `<span>GM med last vises når dypgangen er funnet.</span>`}
@@ -279,10 +286,10 @@ export function hydroPanelHTML({
         ${attitudeError?`<p class="hydro-solve-error">${esc(attitudeError)}</p>`:""}
         ${attitude?`<div class="hydro-attitude-result">
           <strong>${attitudeAction==="heelEq"?"Likevekt i krengning":attitudeAction==="trimEq"?"Likevekt i trim":"Stilling"}</strong>
-          <span>krengning ${Number(attitude.heelDeg).toFixed(3)}°, trim ${Number(attitude.trimDeg).toFixed(3)}°</span>
-          <span>dypgang ${Number(attitude.waterline).toFixed(4)} m · CB (${attitude.centerOfBuoyancy.map(v=>Number(v).toFixed(3)).join(", ")}) m</span>
-          <span>arm i rull ${Number(attitude.rollLever).toFixed(5)} m, arm i stamp ${Number(attitude.pitchLever).toFixed(5)} m</span>
-          ${Number.isFinite(Number(attitude.equilibriumAngle))?`<span>likevekt ${Number(attitude.equilibriumAngle).toFixed(4)}°, avvik ${Number(attitude.residual).toExponential(2)} m</span>`:""}
+          <span>krengning ${fmt(attitude.heelDeg,3)}°, trim ${fmt(attitude.trimDeg,3)}°</span>
+          <span>dypgang ${fmt(attitude.waterline,4)} m · CB (${attitude.centerOfBuoyancy.map(v=>fmt(v,3)).join("; ")}) m</span>
+          <span>arm i rull ${fmt(attitude.rollLever,5)} m, arm i stamp ${fmt(attitude.pitchLever,5)} m</span>
+          ${Number.isFinite(Number(attitude.equilibriumAngle))?`<span>likevekt ${fmt(attitude.equilibriumAngle,4)}°, avvik ${Number(attitude.residual).toExponential(2)} m</span>`:""}
         </div>`:""}
       </div>
       ${geometryWarnings.length?`<div class="geometry-warning"><strong>Åpent skrog</strong><span>${geometryWarnings.length} del(er) har åpninger. Resultatet kan være galt.</span></div>`:""}
@@ -291,10 +298,10 @@ export function hydroPanelHTML({
     `,
     summary:`
       <strong>Resultat</strong>
-      <div class="readout"><span>Volum</span><strong>${particulars.volume.toFixed(3)} m³</strong></div>
+      <div class="readout"><span>Volum</span><strong>${fmt(particulars.volume,3)} m³</strong></div>
       <div class="readout"><span>Deplasement</span><strong>${fmt(particulars.displacementTonnes,massDigits(particulars.displacementTonnes))} t</strong></div>
-      <div class="readout"><span>KB</span><strong>${particulars.kb.toFixed(3)} m</strong></div>
-      <div class="readout"><span>TPC</span><strong>${particulars.tonnesPerCm.toFixed(3)} t/cm</strong></div>
+      <div class="readout"><span>KB</span><strong>${fmt(particulars.kb-keelZ,3)} m</strong></div>
+      <div class="readout"><span>TPC</span><strong>${fmt(particulars.tonnesPerCm,3)} t/cm</strong></div>
     `,
     results:`
       <div class="hydro-results-wrap">
@@ -318,24 +325,24 @@ export function hydroPanelHTML({
           <small>Tallene under gjelder dypgangen uten last.</small>
         </section>`:""}
         <div class="hydro-grid hydro-particular-grid">
-          <div><span class="muted">CB / LCB · TCB · KB</span><strong>(${cb.map(v=>v.toFixed(3)).join(", ")}) m</strong></div>
-          <div><span class="muted">Vannlinjeareal</span><strong>${particulars.waterplaneArea.toFixed(3)} m²</strong></div>
-          <div><span class="muted">LCF</span><strong>${particulars.lcf.toFixed(3)} m</strong></div>
-          <div><span class="muted">TCF</span><strong>${particulars.tcf.toFixed(3)} m</strong></div>
-          <div><span class="muted">TPC</span><strong>${particulars.tonnesPerCm.toFixed(3)} t/cm</strong></div>
-          <div><span class="muted">Ixx</span><strong>${particulars.ixx.toFixed(3)} m⁴</strong></div>
-          <div><span class="muted">Iyy</span><strong>${particulars.iyy.toFixed(3)} m⁴</strong></div>
-          <div><span class="muted">Ixy</span><strong>${particulars.ixy.toFixed(3)} m⁴</strong></div>
-          <div><span class="muted">Hovedtreghetsmoment, størst / minst</span><strong>${particulars.principalMomentMajor.toFixed(3)} / ${particulars.principalMomentMinor.toFixed(3)} m⁴</strong></div>
-          <div><span class="muted">Hovedakse</span><strong>${particulars.principalAxisDeg.toFixed(2)}° fra +x</strong></div>
-          <div><span class="muted">Hoved-BM, størst / minst</span><strong>${particulars.principalBmMajor.toFixed(3)} / ${particulars.principalBmMinor.toFixed(3)} m</strong></div>
+          <div><span class="muted">Oppdriftssenter x, y, z</span><strong>(${cb.map(v=>fmt(v,3)).join("; ")}) m</strong></div>
+          <div><span class="muted">Vannlinjeareal</span><strong>${fmt(particulars.waterplaneArea,3)} m²</strong></div>
+          <div><span class="muted">LCF</span><strong>${fmt(particulars.lcf,3)} m</strong></div>
+          <div><span class="muted">TCF</span><strong>${fmt(particulars.tcf,3)} m</strong></div>
+          <div><span class="muted">TPC</span><strong>${fmt(particulars.tonnesPerCm,3)} t/cm</strong></div>
+          <div><span class="muted">Ixx</span><strong>${fmt(particulars.ixx,3)} m⁴</strong></div>
+          <div><span class="muted">Iyy</span><strong>${fmt(particulars.iyy,3)} m⁴</strong></div>
+          <div><span class="muted">Ixy</span><strong>${fmt(particulars.ixy,3)} m⁴</strong></div>
+          <div><span class="muted">Hovedtreghetsmoment, størst / minst</span><strong>${fmt(particulars.principalMomentMajor,3)} / ${fmt(particulars.principalMomentMinor,3)} m⁴</strong></div>
+          <div><span class="muted">Hovedakse</span><strong>${fmt(particulars.principalAxisDeg,2)}° fra +x</strong></div>
+          <div><span class="muted">Hoved-BM, størst / minst</span><strong>${fmt(particulars.principalBmMajor,3)} / ${fmt(particulars.principalBmMinor,3)} m</strong></div>
           ${particulars.valid?`
-            <div><span class="muted">BM tverrskips</span><strong>${particulars.bmTransverse.toFixed(3)} m</strong></div>
-            <div><span class="muted">BM langskips</span><strong>${particulars.bmLongitudinal.toFixed(3)} m</strong></div>
-            <div><span class="muted">KM tverrskips</span><strong>${particulars.kmTransverse.toFixed(3)} m</strong></div>
-            <div><span class="muted">KM langskips</span><strong>${particulars.kmLongitudinal.toFixed(3)} m</strong></div>
-            ${particulars.gmTransverse===null?"":`<div><span class="muted">GM tverrskips</span><strong>${particulars.gmTransverse.toFixed(3)} m</strong></div>`}
-            ${particulars.gmLongitudinal===null?"":`<div><span class="muted">GM langskips</span><strong>${particulars.gmLongitudinal.toFixed(3)} m</strong></div>`}
+            <div><span class="muted">BM tverrskips</span><strong>${fmt(particulars.bmTransverse,3)} m</strong></div>
+            <div><span class="muted">BM langskips</span><strong>${fmt(particulars.bmLongitudinal,3)} m</strong></div>
+            <div><span class="muted">KM tverrskips</span><strong>${fmt(particulars.kmTransverse-keelZ,3)} m</strong></div>
+            <div><span class="muted">KM langskips</span><strong>${fmt(particulars.kmLongitudinal-keelZ,3)} m</strong></div>
+            ${particulars.gmTransverse===null?"":`<div><span class="muted">GM tverrskips</span><strong>${fmt(particulars.gmTransverse,3)} m</strong></div>`}
+            ${particulars.gmLongitudinal===null?"":`<div><span class="muted">GM langskips</span><strong>${fmt(particulars.gmLongitudinal,3)} m</strong></div>`}
           `:""}
         </div>
         <div class="hydro-curves-column">
@@ -347,8 +354,8 @@ export function hydroPanelHTML({
             <div><span>GM fra første GZ-punkt</span><strong>${gzSummary.initialGmEstimate===null?"—":fmt(gzSummary.initialGmEstimate,3)+" m"}</strong></div>
           </div>`:""}
           ${gzSVG(gz)}
-          ${hydrostaticCurvesHTML(curveRows,{hasKg})}
-          ${hydrostaticTableHTML(curveRows,{hasKg})}
+          ${hydrostaticCurvesHTML(fromKeel(curveRows),{hasKg})}
+          ${hydrostaticTableHTML(fromKeel(curveRows),{hasKg})}
           <div class="hydro-export-row">
             <button class="btn" id="hydro-export-table" ${curveRows.length?"":"disabled"}>Last ned tabellen (CSV)</button>
             <button class="btn" id="hydro-export-gz" ${gz?.length?"":"disabled"}>Last ned GZ (CSV)</button>

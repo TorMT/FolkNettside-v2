@@ -1,4 +1,4 @@
-import {occtToModelDocument,CAD_EXTENSIONS} from "./occt-cad.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {occtToModelDocument,CAD_EXTENSIONS} from "./occt-cad.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
 export const CAD_IMPORT_MAX_BYTES=55*1024*1024;
 const FORMATS={step:"step",stp:"step",iges:"iges",igs:"iges",brep:"brep"};
 export async function parseCADBuffer(buffer,name="CAD model",{
@@ -12,7 +12,7 @@ export async function parseCADBuffer(buffer,name="CAD model",{
    throw Error("CAD file must be between 1 byte and 55 MiB");
  if(signal?.aborted)throw Error("CAD import cancelled");
  if(typeof Worker==="undefined"&&!workerFactory)throw Error("Browser Web Worker unavailable");
- const worker=workerFactory(new URL("./occt-worker.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7",import.meta.url));
+ const worker=workerFactory(new URL("./occt-worker.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0",import.meta.url));
  try{
    const result=await new Promise((resolve,reject)=>{
      let done=false;

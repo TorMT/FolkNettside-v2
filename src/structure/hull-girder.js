@@ -1,8 +1,8 @@
-import {solveFrame2D} from "./frame2d.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {combineHullLoading} from "../hydro/hull-loading.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {auditGirderReactions,hermiteDeflectionExtrema} from "./girder-equilibrium.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {validateGirderProfile,girderProfileAt,baselineMassAudit} from "./girder-profiles.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {stressFromSectionMoment} from "./girder-section-properties.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {solveFrame2D} from "./frame2d.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {combineHullLoading} from "../hydro/hull-loading.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {auditGirderReactions,hermiteDeflectionExtrema} from "./girder-equilibrium.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {validateGirderProfile,girderProfileAt,baselineMassAudit} from "./girder-profiles.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {stressFromSectionMoment} from "./girder-section-properties.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
 
 const G=9.80665;
 const number=(value,name)=>{
@@ -215,7 +215,8 @@ export function solveHullGirder({
   const reactionN=reactions.reduce((sum,r)=>sum+r.verticalN,0);
   const equilibriumAudit=auditGirderReactions({
     externalForceN:netForceN,externalMomentNm:netBeamMomentNm,
-    reactions,referenceX:a,spanM:span
+    reactions,referenceX:a,spanM:span,
+    appliedForceN:Math.abs(gravityN)+Math.abs(qBuoyancy+nodeBuoyancy)
   });
   if(!equilibriumAudit.passed)
     throw new Error("Beam FEM equilibrium failed: force error "+

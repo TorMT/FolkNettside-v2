@@ -1,7 +1,7 @@
 // Buddy check, the lift of an unconscious diver, and the tow with first aid. The texts of all three are here;
 // the drawings are simple still pictures of each step, and the movement is shown in 3D.
-import {rig,breathe,breath,line,circle,label,lerp} from "./driller-core.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {capsule} from "./teknikk-dykker.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {rig,breathe,breath,line,circle,label,lerp} from "./driller-core.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {capsule} from "./teknikk-dykker.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
 
 const num=v=>v.toFixed(1).replace(".",",");
 const ring=(x,y,r=30)=>[x,y,r];

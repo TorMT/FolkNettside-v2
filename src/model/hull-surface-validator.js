@@ -1,6 +1,6 @@
-import {createHydroInclude} from "../hydro/hydro-selection.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {inspectMeshIntersections,inspectDisconnectedMeshShells} from "./mesh-intersections.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {modelExtentMeters,unitPlausibilityAdvisory} from "./model-extent.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {createHydroInclude} from "../hydro/hydro-selection.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {inspectMeshIntersections,inspectDisconnectedMeshShells} from "./mesh-intersections.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {modelExtentMeters,unitPlausibilityAdvisory} from "./model-extent.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
 
 const IDENTITY=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 const finite=n=>typeof n==="number"&&Number.isFinite(n);
@@ -81,7 +81,8 @@ export function validateHydroGeometry(geometry,{transform=null,scale=1,tolerance
   // Bounding-volume hierarchy screens triangles without O(n^2) all-pairs.
   // If the budget is exceeded, block instead of asserting a false pass.
   const surfaceIntersectionScan=errors.length?null:
-    inspectMeshIntersections(vertices,idx,ids,{tolerance});
+    inspectMeshIntersections(vertices,idx,ids,
+      {tolerance,maxCandidatePairs:Math.max(1500000,40*triangleCount)});
   if(surfaceIntersectionScan?.hits.length)
     errors.push(surfaceIntersectionScan.hits.length+
       (surfaceIntersectionScan.hitLimitReached?"+":"")+

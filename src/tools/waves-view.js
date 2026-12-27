@@ -1,6 +1,6 @@
 /** Canvas drawings for the waves tool: the moving water and the response charts. Colours come from the page variables. */
-import {depthFactors,dlf} from "./waves-core.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {num} from "./waves-format.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {depthFactors,dlf} from "./waves-core.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {num} from "./waves-format.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
 
 const TAU=2*Math.PI,FONT="13px system-ui,sans-serif";
 const css=(name,fallback)=>getComputedStyle(document.documentElement).getPropertyValue(name).trim()||fallback;

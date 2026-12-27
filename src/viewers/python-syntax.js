@@ -1,4 +1,4 @@
-import {escapeHTML} from "./utils.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {escapeHTML} from "./utils.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
 
 const KEYWORDS=new Set(("False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield match case").split(" "));
 const BUILTINS=new Set(("abs all any bool bytes callable chr classmethod dict dir divmod enumerate filter float format frozenset getattr hasattr hash help hex id input int isinstance issubclass iter len list map max memoryview min next object oct open ord pow print property range repr reversed round set setattr slice sorted staticmethod str sum super tuple type vars zip __name__ __file__").split(" "));

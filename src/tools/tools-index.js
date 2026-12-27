@@ -1,5 +1,5 @@
-import {TOOL_REGISTRY} from "./tool-registry.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {hubHTML} from "../shell/hub-page.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {TOOL_REGISTRY} from "./tool-registry.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {hubHTML} from "../shell/hub-page.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
 
 /** Everything on the Verktøy page, in Norwegian. A tool in TOOL_REGISTRY must be in one of the groups. */
 export const TOOL_GROUPS=[

@@ -1,10 +1,10 @@
-import {extension} from "../viewers/utils.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {parseCADBuffer} from "./parsers/cad-runtime.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {parse3MF} from "./parsers/three-mf.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {parseSTL} from "./parsers/stl.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {parseOBJ} from "./parsers/obj.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {nativeFusionPlaceholder,parseFusionArchive} from "./parsers/fusion-archive.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {parseGLB} from "./parsers/gltf.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {extension} from "../viewers/utils.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {parseCADBuffer} from "./parsers/cad-runtime.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {parse3MF} from "./parsers/three-mf.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {parseSTL} from "./parsers/stl.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {parseOBJ} from "./parsers/obj.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {nativeFusionPlaceholder,parseFusionArchive} from "./parsers/fusion-archive.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {parseGLB} from "./parsers/gltf.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
 
 export function applyModelRules(documentModel,rules=[]){
   for(const component of documentModel.components){
@@ -58,7 +58,8 @@ export async function loadModelDocument(config){
   else if(ext==="glb")documentModel=await parseGLB(buffer,config.name,{
     partMetadata,
     coordinateSystem:config.coordinateSystem||"gltf-y-up",
-    source:config.source||null
+    source:config.source||null,
+    unit:config.unit||"meter"
   });
   else throw new Error(`Unsupported engineering model format: .${ext}`);
 

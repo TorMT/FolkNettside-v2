@@ -1,7 +1,7 @@
 // Sending up a buoy in 3D, from 9 m to the surface. The texts and Boyle's law come from driller-smb.js.
-import {diver,hand,cam,SUITS,comma} from "./driller3d-felles.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {buoyLitres,START,FILL,CAPACITY} from "./driller-smb.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {createCord,createMarks} from "./driller3d-effekt.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {diver,hand,cam,SUITS,comma} from "./driller3d-felles.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {buoyLitres,START,FILL,CAPACITY} from "./driller-smb.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {createCord,createMarks} from "./driller3d-effekt.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
 
 /** Height of the water above the diver's hips, in metres. */
 export const TOP=9;

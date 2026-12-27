@@ -1,10 +1,10 @@
 // Fins, instruments and lead: small drawings that show what happens.
-import {num} from "./dive-part.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {linkTo} from "./portal-links.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {diverSVG,reachTo,toWorld} from "./teknikk-dykker.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {sea} from "./utstyr-diver.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {pressureAt} from "./dive-physics.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {courseError,gaugeAfter} from "./utstyr-logic.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {num} from "./dive-part.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {linkTo} from "./portal-links.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {diverSVG,reachTo,toWorld} from "./teknikk-dykker.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {sea} from "./utstyr-diver.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {pressureAt} from "./dive-physics.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {courseError,gaugeAfter} from "./utstyr-logic.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
 
 const art=(box,body,cls="",label="")=>`<svg${cls?` class="${cls}"`:""} viewBox="${box}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true" focusable="false"'}>${body}</svg>`;
 const G='class="dy-utstyr-gear"',L='class="dy-utstyr-line"',K='class="dy-utstyr-key"';

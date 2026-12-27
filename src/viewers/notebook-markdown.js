@@ -1,6 +1,6 @@
-import {escapeHTML} from "./utils.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {pythonHighlightedLines} from "./python-syntax.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
-import {protectMath} from "./math-text.js?v=e61d6866865abd0771b9b2f08fedf10c6b7340c7";
+import {escapeHTML} from "./utils.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {pythonHighlightedLines} from "./python-syntax.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
+import {protectMath} from "./math-text.js?v=d9d179294278e14add32baf1758cf37a6f1ac0e0";
 
 function renderInline(text,imageURL){
  const parts=String(text).split(/(\u0060[^\u0060\n]+\u0060)/g);
