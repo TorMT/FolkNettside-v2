@@ -3,6 +3,7 @@
 .dy-utstyrsguide h4{margin:0 0 10px;font-size:clamp(23px,2.6vw,30px);font-weight:600;line-height:1.15;overflow-wrap:break-word}
 .dy-utstyrsguide-note,.dy-utstyrsguide-source{color:#c3dce7;font-size:15px}
 .dy-utstyrsguide a{color:#ffd7a6}
+.dy-utstyrsguide-source a{display:inline-flex;align-items:center;min-height:44px;margin:0 2px}
 .dy-utstyrsguide-toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 28px;margin:26px 0 0}
 .dy-utstyrsguide-toc strong{display:block;padding-bottom:6px;border-bottom:1px solid rgb(255 255 255/.3)}
 .dy-utstyrsguide-toc ul{margin:0;padding:0;list-style:none}
