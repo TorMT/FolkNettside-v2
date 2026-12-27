@@ -114,7 +114,11 @@ _io.open = _viewer_open
 # Names some notebooks expect from the viewer they were written for. As built-ins,
 # a definition in the code itself always wins.
 _builtins.NB_BASE = _viewer_workspace + "/"
-setattr(_builtins, "__NBSTATE", {})
+class _ViewerNotebookState(dict):
+    """Old name for what the viewer knows: state["base_url"] and state.base_url are the same."""
+    __getattr__ = dict.get
+    __setattr__ = dict.__setitem__
+setattr(_builtins, "__NBSTATE", _ViewerNotebookState(base_url=_builtins.NB_BASE))
 try:
     import pyodide as _viewer_pyodide
     import pyodide_js as _viewer_pyodide_js

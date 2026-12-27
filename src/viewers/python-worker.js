@@ -123,7 +123,11 @@ function loadSiblingFile(relative,isModule=false){
       xhr=new XMLHttpRequest();
       xhr.open("GET",source,false);
       xhr.responseType="arraybuffer";
-      try{xhr.send()}catch(error){if(source===sources.at(-1))throw error;continue}
+      try{
+        xhr.send();
+        // The relay now and then drops a request: ask once more before giving up.
+        if(usePublicRelay&&xhr.status>=500){xhr.open("GET",source,false);xhr.responseType="arraybuffer";xhr.send()}
+      }catch(error){if(source===sources.at(-1))throw error;continue}
       if(xhr.status===200)break;
     }
     if(xhr.status!==200||!xhr.response||xhr.response.byteLength>MAX_SIBLING_BYTES)
@@ -320,7 +324,14 @@ async function loadPackagesFailed(py,code,sources){
   for(let attempt=0;attempt<2;attempt++){
     failed=false;
     try{
-      await py.loadPackagesFromImports([code,...sources].join("\n"),
+      // One text at a time: a syntax error in one file must not hide what the others import.
+      const wanted=new Set();
+      for(const source of [code,...sources]){
+        const found=py.pyodide_py.code.find_imports(source);
+        for(const name of found.toJs())wanted.add(name);
+        found.destroy();
+      }
+      await py.loadPackagesFromImports([...wanted].map(name=>"import "+name).join("\n"),
         {messageCallback:()=>{},errorCallback:()=>{failed=true}});
     }catch(error){if(attempt)throw error;failed=true}
     if(!failed)break;

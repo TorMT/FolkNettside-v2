@@ -25,6 +25,18 @@ export function renderNotebookOutput(output={}){
   }
   return html;
 }
+/** Jupyter's own commands (%matplotlib inline, !pip install) are not Python. Lines keep their numbers. */
+export function withoutMagics(source){
+  let quote="";
+  return String(source).split("\n").map(line=>{
+    const inText=quote;
+    for(const mark of line.match(/"""|'''/g)||[])quote=quote?(quote===mark?"":quote):mark;
+    if(inText)return line;
+    const timed=/^(\s*)%(?:time|timeit)\s+(?:-\S+\s+(?:\d+\s+)?)*(\S.*)$/.exec(line);
+    if(timed)return timed[1]+timed[2];
+    return line.replace(/^(\s*)(?:%%?[a-z_]\w*|!)(?=\s|\S|$).*$/i,"$1pass  # $&").replace(/# \s*/,"# ");
+  }).join("\n");
+}
 export function renderMarkdownCell(source,options){
   return notebookMarkdownHTML(cellText(source),options);
 }
@@ -76,7 +88,7 @@ export async function render(container,resource,{sessionFactory=createPythonSess
     current=entry.cell;
     entry.cell.setStatus("Kjører …");
     try{
-      const result=await session.run(entry.cell.getSource(),{
+      const result=await session.run(withoutMagics(entry.cell.getSource()),{
         status:s=>entry.cell.setStatus(s),
         stdin:container.querySelector("[data-nb-stdin]")?.value||"",
         sourceURL:siblingRelayURL?resource.url:pythonSourceURL(resource,document.baseURI),
