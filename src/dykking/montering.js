@@ -179,11 +179,53 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
     return {offsets,spots,box};
   }
 
+  /* The service guide frames what happens: close on the regulator and the tool while a part comes loose,
+     then calmly out to where it is laid. step.keys: [{u,home,at,laid,tools,extra}]. */
+  let track=null;
+  function keyBox(k){
+    const box=new T.Box3(),add=(name,offset)=>{const part=parts.get(name);if(part)box.union(offset?part.box.clone().translate(offset):part.box)};
+    for(const name of k.home)add(name,list(k.at));
+    for(const name of k.laid||[]){const part=parts.get(name),to=step.place?.[name];if(part&&to)add(name,list(to).sub(part.centre))}
+    for(const name of k.extra||[])add(name,step.off?.[name]&&list(step.off[name]));
+    for(const tool of k.tools||[]){
+      const axis=list(tool.axis).normalize(),way=axis.x<-.99?new T.Quaternion().setFromAxisAngle(V(0,1,0),Math.PI):new T.Quaternion().setFromUnitVectors(V(1,0,0),axis);
+      const q=new T.Quaternion().setFromAxisAngle(axis,(tool.roll||0)*DEG).multiply(way),at=list(tool.at);
+      for(const name of tool.parts){
+        const b=parts.get(name)?.box;
+        if(b)for(let i=0;i<8;i++)box.expandByPoint(V(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyQuaternion(q).add(at));
+      }
+    }
+    return box;
+  }
+  /** Where the camera looks and how far off it stands, for a box seen from the goal's side. */
+  function fit(box,pad,min,aspect){
+    const to=box.getCenter(V()),look=V(Math.sin(goal.az)*Math.cos(goal.el),Math.sin(goal.el),Math.cos(goal.az)*Math.cos(goal.el));
+    const right=V(Math.cos(goal.az),0,-Math.sin(goal.az)),up=look.clone().cross(right);
+    let w=0,h=0,deep=0;
+    for(let i=0;i<8;i++){
+      const corner=V(i&1?box.max.x:box.min.x,i&2?box.max.y:box.min.y,i&4?box.max.z:box.min.z).sub(to);
+      w=Math.max(w,Math.abs(corner.dot(right)));h=Math.max(h,Math.abs(corner.dot(up)));deep=Math.max(deep,corner.dot(look));
+    }
+    return {to,d:Math.max(min,Math.max(h/TAN,w/(TAN*aspect))*pad+deep*.5)};
+  }
+  function follow(at){
+    if(!track)return;
+    let i=0;
+    while(i<track.length-1&&track[i+1].u<=at)i++;
+    const a=track[i],b=track[Math.min(track.length-1,i+1)],f=b.u>a.u?ease(clamp((at-a.u)/(b.u-a.u))):0;
+    goal.to.lerpVectors(a.to,b.to,f);goal.d=a.d+(b.d-a.d)*f;
+  }
+
   function frameCamera(){
     if(!step)return;
+    track=null;
     const narrow=width/height<.9,cam={az:0,el:0,pad:1.12,min:.42,...step.cam,...(narrow?step.narrow:null)},aspect=width/height;
     goal.az=cam.az*DEG;goal.el=cam.el*DEG;
     let box=null;
+    if(step.keys?.length&&!layout&&loaded){
+      track=step.keys.map(k=>({u:k.u,...fit(keyBox(k),k.pad||1.12,.2,aspect)}));
+      follow(u);return;
+    }
     if(layout)box=layout.box;
     else if(cam.box)box=new T.Box3(list(cam.box[0]),list(cam.box[1]));
     else if(!cam.d){
@@ -275,14 +317,24 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
         const part=parts.get(arrow.around);
         if(!part&&!arrow.at){material.dispose();continue}
         const axis=list(arrow.axis||[0,0,1]).normalize(),dir=arrow.dir||1,sides=part?[part.size.x,part.size.y,part.size.z].sort((a,b)=>b-a):[.1,.1];
-        const radius=arrow.radius||sides[1]*.62+.012,arc=Math.PI*1.5;
-        const ring=new T.Mesh(new T.TorusGeometry(radius,.0055*k,8,48,arc),material);
+        const radius=(arrow.radius||sides[1]*.62+.012)*(studio?1.12:1),arc=Math.PI*1.5,d=track?track[0].d:goal.d;
+        const ring=new T.Mesh(new T.TorusGeometry(radius,studio?d*.0036:.0055*k,10,72,arc),material);
+        if(studio){head.geometry.dispose();head.geometry=new T.ConeGeometry(d*.013,d*.036,32)}
         const tip=dir>0?arc:0;
         head.position.set(Math.cos(tip)*radius,Math.sin(tip)*radius,0);
         head.rotation.z=dir>0?tip:tip+Math.PI;
         group.add(ring,head);
         group.quaternion.setFromUnitVectors(V(0,0,1),axis);
+        if(studio){
+          // The head stands where the ring is nearest the camera: there it is seen from the side.
+          const look=V(Math.sin(goal.az)*Math.cos(goal.el),Math.sin(goal.el),Math.cos(goal.az)*Math.cos(goal.el)).applyQuaternion(group.quaternion.clone().invert());
+          const front=Math.hypot(look.x,look.y)>.25?Math.atan2(look.y,look.x):.6;
+          group.quaternion.multiply(new T.Quaternion().setFromAxisAngle(V(0,0,1),front-tip));
+          group.userData.tip=V(Math.cos(tip)*radius,Math.sin(tip)*radius,0).applyQuaternion(group.quaternion);
+        }
         group.position.copy(arrow.at?list(arrow.at):part.centre);
+        if(group.userData.tip)group.userData.tip.add(group.position);
+        group.userData.around=arrow.around;
       }else{
         const from=list(arrow.from),to=list(arrow.to),way=to.clone().sub(from),long=way.length();
         const shaft=new T.Mesh(new T.CylinderGeometry(.0065*k,.0065*k,Math.max(.01,long-.04*k),10),material);
@@ -294,24 +346,61 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
       arrows.add(group);
     }
   }
+  /* The oxygen fire: gas let in along the bore to the seat. Let in fast it is squeezed and gets white hot, and
+     a grain of grease burns; let in slowly it stays cold. u below .5 is fast, above .52 slow. */
+  let gas=null;
+  function makeGas(fx){
+    const curve=new T.CatmullRomCurve3(fx.path.map(list),false,"catmullrom",.1),geometry=new T.TubeGeometry(curve,160,fx.radius||.0032,16);
+    geometry.setAttribute("color",new T.BufferAttribute(new Float32Array(geometry.attributes.position.count*3),3));
+    const solid=(extra)=>new T.MeshBasicMaterial({transparent:true,depthTest:false,toneMapped:false,...extra});
+    const tube=new T.Mesh(geometry,solid({vertexColors:true,opacity:.93}));tube.renderOrder=10;
+    const speck=new T.Mesh(new T.IcosahedronGeometry(.0017,1),solid({color:0xb9a24a}));speck.position.copy(list(fx.speck));speck.renderOrder=12;
+    const glow=[[.0042,.75],[.0075,.34],[.012,.15]].map(([r,o])=>{const m=new T.Mesh(new T.SphereGeometry(r,24,16),solid({color:0xffd9a0,opacity:o,blending:T.AdditiveBlending,depthWrite:false}));m.position.copy(speck.position);m.renderOrder=11;m.userData.o=o;return m});
+    particles.add(tube,speck,...glow);
+    return {tube,speck,glow};
+  }
+  function moveGas(){
+    const fast=u<.51,fill=fast?progress(u,[.08,.17]):progress(u,[.57,.95]),heat=fast?progress(u,[.14,.24])*(1-progress(u,[.45,.51])):0;
+    const flare=fast?progress(u,[.22,.3])*(1-progress(u,[.43,.5])):0;
+    const {tube,speck,glow}=gas,position=tube.geometry.attributes.position,colour=tube.geometry.attributes.color;
+    const rings=161,around=position.count/rings,c=new T.Color(),cold=new T.Color(0x2f7dff),warm=new T.Color(0xff6a1f),white=new T.Color(0xfff6dc);
+    for(let i=0;i<rings;i++){
+      const s=i/(rings-1),hot=heat*clamp((s-.45)/.5);
+      if(hot<.55)c.copy(cold).lerp(warm,hot/.55);else c.copy(warm).lerp(white,(hot-.55)/.45);
+      for(let j=0;j<around;j++)colour.setXYZ(i*around+j,c.r,c.g,c.b);
+    }
+    colour.needsUpdate=true;
+    const count=tube.geometry.index.count;tube.geometry.setDrawRange(0,Math.floor(count*fill/96)*96);
+    tube.visible=fill>0;
+    speck.material.color.setHex(0xb9a24a).lerp(white,flare);speck.scale.setScalar(1+flare*.6);
+    for(const m of glow){m.visible=flare>.01;m.material.opacity=m.userData.o*flare;m.scale.setScalar(.6+flare*.6)}
+  }
+
   function makeParticles(){
-    clearGroup(particles);
+    clearGroup(particles);gas=null;
     const fx=typeof step.fx==="string"?{type:step.fx}:step.fx;
     if(!fx)return;
+    if(fx.type==="gass"){gas=makeGas(fx);return}
     const colour={bobler:0xd9f4ff,luft:0xffb35c,vann:0x7cc4f0,salt:0xffffff}[fx.type]??0xd9f4ff;
     const from=fx.pos?list(fx.pos):parts.get(fx.at)?.centre.clone()||V();
     const way=list(fx.dir||(fx.type==="bobler"?[0,1,0]:fx.type==="luft"?[0,0,1]:[0,-1,0])).normalize();
-    for(let i=0;i<22;i++){
+    for(let i=0;i<(fx.n||22);i++){
       const mesh=new T.Mesh(fx.type==="salt"?new T.BoxGeometry(.007,.007,.007):new T.SphereGeometry((.006+(i%3)*.002)*(fx.size||1),16,12),
         new T.MeshBasicMaterial({color:colour,transparent:true,opacity:.8}));
-      mesh.userData={from,way,seed:i/22,spread:V(Math.sin(i*12.9),Math.sin(i*4.7),Math.sin(i*7.3)),fx};
+      mesh.userData={from,way,seed:i/(fx.n||22),spread:V(Math.sin(i*12.9),Math.sin(i*4.7),Math.sin(i*7.3)),fx};
       particles.add(mesh);
     }
   }
   function moveParticles(){
+    if(gas)return moveGas();
     for(const mesh of particles.children){
       const {from,way,seed,spread,fx}=mesh.userData,t=(clock*(fx.speed||.55)+seed)%1;
-      mesh.position.copy(from).addScaledVector(way,t*(fx.length||.22)).addScaledVector(spread,.012+t*(fx.spread??.035));
+      if(fx.within){
+        // Fine bubbles from all over the parts, up to the surface and no further.
+        const [a,b]=fx.within,at=k=>Math.abs(Math.sin((seed*997+k)*43.17))%1;
+        const low=a[1]+at(2)*(b[1]-a[1]);
+        mesh.position.set(a[0]+at(1)*(b[0]-a[0]),low+t*(fx.top-low),a[2]+at(3)*(b[2]-a[2]));
+      }else mesh.position.copy(from).addScaledVector(way,t*(fx.length||.22)).addScaledVector(spread,.012+t*(fx.spread??.035));
       mesh.material.opacity=.85*(1-t);
       mesh.visible=u>=(fx.from||0)&&u<=(fx.to??1.01);
     }
@@ -332,12 +421,60 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
       const part=parts.get(tag.part),prop=extras.children.find(mesh=>mesh.userData.name===tag.part);
       const fixed=tag.pos?list(tag.pos):null;
       if(!part&&!prop&&!fixed)continue;
-      add("",fixed?()=>fixed:prop?()=>prop.userData.pos:tag.end!==undefined&&part.hose?()=>hosePoint(part,tag.end):()=>part.pivot.position);
-      tags.at(-1).element.textContent=tag.text;
+      // A direction is read at the head of its arrow.
+      const arrow=studio&&tag.arrow&&arrows.children.find(group=>group.userData.around===tag.part&&group.userData.tip);
+      add("",arrow?()=>arrow.userData.tip:fixed?()=>fixed:prop?()=>prop.userData.pos:tag.end!==undefined&&part.hose?()=>hosePoint(part,tag.end):()=>part.pivot.position);
+      tags.at(-1).element.textContent=tag.text;Object.assign(tags.at(-1),{name:tag.part,show:tag.show,side:tag.side,arrow});
+      if(studio){const line=document.createElement("i");line.className="dy-mt-line";labels.append(line);tags.at(-1).line=line}
       if(tag.kind)tags.at(-1).element.classList.add(`is-${tag.kind}`);
     }
   }
+  /** The part of the picture a set of parts covers, as [left,top,right,bottom]. */
+  function rectOf(wanted){
+    const rect=[1e9,1e9,-1e9,-1e9],p=V();
+    for(const name of wanted){
+      const part=parts.get(name);
+      if(!part?.pivot.visible)continue;
+      const b=part.box,move=part.pivot.position.clone().sub(part.centre);
+      for(let i=0;i<8;i++){
+        p.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).add(move).project(camera);
+        const x=(p.x+1)/2*width,y=(1-p.y)/2*height;
+        rect[0]=Math.min(rect[0],x);rect[1]=Math.min(rect[1],y);rect[2]=Math.max(rect[2],x);rect[3]=Math.max(rect[3],y);
+      }
+    }
+    return rect[2]>rect[0]?rect:null;
+  }
+  const meets=(x,y,w,h,r)=>r&&x<r[2]&&x+w>r[0]&&y<r[3]&&y+h>r[1];
+  /** A name stands beside what it names, never on it, with a thin line to it. */
+  function placeBeside(){
+    const taken=[],p=V(),body=rectOf(step.subject||[]),named=tags.map(tag=>rectOf([tag.name]));
+    for(const [n,tag] of tags.entries()){
+      const {element,anchor,line,show}=tag,there=(!show||u>=show[0]&&u<=show[1])&&(!tag.arrow||tag.arrow.visible);
+      element.hidden=line.hidden=!there;
+      if(!there)continue;
+      p.copy(anchor()).project(camera);
+      const x=clamp((p.x+1)/2*width,3,width-3),y=clamp((1-p.y)/2*height,3,height-3),w=element.offsetWidth,h=element.offsetHeight;
+      let best=null,score=1e9;
+      for(const reach of [36,70,115,170,250,340])for(const [dx,dy] of [...tag.side?[tag.side]:[],[1,0],[-1,0],[.8,-.7],[-.8,-.7],[.8,.7],[-.8,.7],[0,-1],[0,1]]){
+        const left=clamp(x+dx*reach+(dx>.3?0:dx<-.3?-w:-w/2),4,width-w-4),top=clamp(y+dy*reach-h/2,4,height-h-4);
+        let cost=tag.side&&dx===tag.side[0]&&dy===tag.side[1]?reach*.3:reach;
+        if(meets(left,top,w,h,named[n]))cost+=4000;
+        if(meets(left,top,w,h,body))cost+=1500;
+        if(meets(left-4,top-4,w+8,h+8,[x-1,y-1,x+1,y+1]))cost+=6000;
+        if(taken.some(box=>meets(left-4,top-3,w+8,h+6,box)))cost+=9000;
+        if(cost<score){score=cost;best=[left,top]}
+      }
+      const [left,top]=best;
+      taken.push([left,top,left+w,top+h]);
+      element.style.transform=`translate(${left.toFixed(1)}px,${top.toFixed(1)}px)`;
+      const fx=clamp(x,left,left+w),fy=clamp(y,top,top+h),long=Math.hypot(x-fx,y-fy);
+      line.style.width=`${long.toFixed(1)}px`;line.style.transform=`translate(${fx.toFixed(1)}px,${fy.toFixed(1)}px) rotate(${Math.atan2(y-fy,x-fx).toFixed(3)}rad)`;
+      // A name whose part is out of the picture waits until the camera has it.
+      if(p.z>1||Math.abs(p.x)>1.02||Math.abs(p.y)>1.02)element.hidden=line.hidden=true;
+    }
+  }
   function placeTags(){
+    if(studio&&!layout)return placeBeside();
     const taken=[],p=V();
     for(const {element,anchor} of tags){
       p.copy(anchor()).project(camera);
@@ -417,15 +554,15 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
       for(const name of tool.parts){
         const part=parts.get(name);
         if(!part)continue;
-        part.pivot.visible=true;part.pivot.quaternion.copy(turned);part.pivot.position.copy(part.centre).applyQuaternion(turned).add(at);
+        part.pivot.visible=true;part.pivot.scale.setScalar(1);part.pivot.quaternion.copy(turned);part.pivot.position.copy(part.centre).applyQuaternion(turned).add(at);
         for(const material of part.mats){material.opacity=material.userData.base.opacity;material.emissiveIntensity=0}
       }
     }
     // Under the ultraviolet lamp the room goes dark.
-    key.intensity=step.uv?.12:studio?1.9:1.6;rim.intensity=step.uv?.4:studio?1.4:1.8;sky.intensity=step.uv?.12:studio?.3:.45;
+    key.intensity=step.uv?.5:studio?1.9:1.6;rim.intensity=step.uv?.4:studio?1.4:1.8;sky.intensity=step.uv?.12:studio?.3:.45;
     scene.environmentIntensity=step.uv?.08:studio?1:.75;
     // Violet fill, so the part can still be made out under the lamp.
-    sky.color.setHex(step.uv?0x8a5cff:0xd8efff);if(step.uv)sky.intensity=.9;
+    sky.color.setHex(step.uv?0x8a5cff:0xd8efff);if(step.uv)sky.intensity=1.5;
     // A part carried on the end of a growing hose, and the gas running through hoses.
     for(const grow of step.grow||[]){
       const hose=parts.get(grow.part),end=parts.get(grow.carry);
@@ -462,9 +599,10 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
     frame=0;
     const delta=last?Math.min(.05,(time-last)/1000):.016;last=time;clock+=delta;since+=delta;
     if(playing){u=Math.min(1,u+delta/duration);if(u>=1)playing=false}
-    if(settled())glide(1);else glide(1-Math.exp(-delta*5));
+    follow(u);
+    if(settled())glide(1);else glide(1-Math.exp(-delta*(track?8:5)));
     apply();render();
-    if(playing||!settled()||particles.children.length&&!still()||step&&since<duration+1.5)queue();else last=0;
+    if(playing||!settled()||particles.children.length&&!gas&&!still()||step&&since<duration+1.5)queue();else last=0;
   }
   const still=()=>globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches??false;
   const queue=()=>{if(!frame&&visible&&!disposed&&loaded&&!document.hidden)frame=requestAnimationFrame(tick)};
@@ -505,11 +643,11 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
     while(goal.az-now.az>Math.PI)now.az+=Math.PI*2;
     while(now.az-goal.az>Math.PI)now.az-=Math.PI*2;
     const calm=instant||still();
-    u=calm?step.calm??1:0;playing=!calm;since=calm?99:0;
+    u=calm?step.calm??1:0;playing=!calm;since=calm?99:0;follow(u);
     if(calm||first||layout)glide(1);
     draw();
   }
-  function seek(value){u=clamp(value);playing=false;since=99;glide(1);if(loaded){apply();render()}}
+  function seek(value){u=clamp(value);playing=false;since=99;follow(u);glide(1);if(loaded){apply();render()}}
   function replay(){
     if(!step)return;
     turnAz=turnEl=0;u=still()?step.calm??1:0;playing=!still();since=still()?99:0;draw();
@@ -523,7 +661,7 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
     camera.aspect=w/h;camera.updateProjectionMatrix();
     if(!loaded||!step)return;
     if(layout){layout=layOut(step.layout);makeTags()}
-    frameCamera();glide(1);apply();render();queue();
+    frameCamera();follow(u);glide(1);apply();render();queue();
   }
   const watcher=globalThis.IntersectionObserver?new IntersectionObserver(entries=>{visible=entries.at(-1).isIntersecting;last=0;queue()}):null;
   watcher?.observe(canvas);

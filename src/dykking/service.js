@@ -45,7 +45,7 @@ const clean=value=>String(value).replace(/\[([A-Z0-9]+)\]/g,(_,code)=>EDITION[co
 
 const art=(name,paused=true)=>`${ART[name]}${paused?`<button type="button" class="dy-button dy-service-pause" data-pause aria-pressed="false">Pause</button>`:""}`;
 /* Steps that are drawn instead of shown in 3D. */
-const DRAWN={B2:art("creep"),C11:null,E5:art("fire"),E11:art("film",false),E15:art("inlets",false),E16:art("inlets",false),E17:art("stop",false),F1:art("still"),F4:art("still")};
+const DRAWN={B2:art("creep"),C11:null,E11:art("film",false),E17:art("stop",false),F1:art("still"),F4:art("still")};
 const SHOWN={E7:art("baths",false),E14:null};
 
 const stepOf=id=>{

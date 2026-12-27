@@ -43,7 +43,26 @@ const needle=join(tube([V(dialAt[0],dialAt[1],dialAt[2]+.0098),V(dialAt[0]+.011,
 /* a tube of the grease that stands for itself: no name on it */
 const grease=join(aim(lathe([[0,0],[.011,0],[.012,.004],[.012,.05],[.002,.066],[0,.066]],{seg:28,round:.002}),[1,0,0],[0,0,0]),
   aim(cyl(.0042,.012,{seg:16}),[1,0,0],[-.004,0,0]));
-const bench=at(rbox(.36,.008,.19,.0038),{p:[.01,-.125,.055]});
+const bench=at(rbox(.36,.008,.30,.0038),{p:[.01,-.125,.055]});
+
+/* A small bench vise that holds the working handle, so the first stage does not hang in the air. The grip of
+   the handle lies at (.021,-.033,-.089); the mat top is at y = -.123. */
+const viseBlue={color:"#46677f",metalness:.55,roughness:.44},viseSteel={color:"#9aa8b0",metalness:.75,roughness:.36};
+const vise=join(at(rbox(.07,.012,.05,.003),{p:[.021,-.117,-.089]}),
+  at(lathe([[0,0],[.018,0],[.0145,.006],[.011,.012],[.011,.054],[0,.054]],{seg:48,round:.0015}),{p:[.021,-.112,-.089]}),
+  at(rbox(.062,.014,.03,.003),{p:[.021,-.055,-.089]}),
+  at(rbox(.012,.03,.028,.002),{p:[.0055,-.036,-.089]}),at(rbox(.012,.03,.028,.002),{p:[.0365,-.036,-.089]}));
+const viseScrew=join(aim(cyl(.0042,.05,{seg:24}),[1,0,0],[.066,-.053,-.089]),aim(cyl(.0075,.01,{seg:32,round:.001}),[1,0,0],[.092,-.053,-.089]),
+  tube([V(.092,-.031,-.089),V(.092,-.075,-.089)],.0022,{seg:4,side:12}),at(ball(.0038,16),{p:[.092,-.031,-.089]}),at(ball(.0038,16),{p:[.092,-.075,-.089]}),
+  [-1,1].map(k=>at(rbox(.003,.028,.024,.001),{p:[.021+k*.0092,-.035,-.089]})));
+/* A soft block under the second stage, its top just under the exhaust cover. It reaches down through the mat,
+   so the page can lift it up to the housing when the cover is off. */
+const block=join(at(rbox(.062,.07,.03,.008),{p:[0,-.1035,-.005]}));
+
+/* The oxygen fire: the valve of the cylinder under the DIN connector, cut open with the stage, and its wheel. */
+const valveBody=lathe([[.0044,-.104],[.0125,-.104],[.0135,-.1],[.0135,-.067],[.0115,-.0635],[.0044,-.0635],[.0044,-.104]],{seg:64,round:.001}).translate(.018,0,0);
+const valveWheel=join(aim(cyl(.0042,.016,{seg:20}),[1,0,0],[.038,-.086,0]),aim(lathe([[0,0],[.016,0],[.018,.003],[.018,.012],[.016,.015],[0,.015]],{seg:48,round:.0015}),[1,0,0],[.045,-.086,0]),
+  Array.from({length:12},(_,i)=>{const a=i/12*TAU;return at(rbox(.012,.0042,.0042,.0015),{p:[.0525,-.086+Math.cos(a)*.018,Math.sin(a)*.018],r:[a,0,0]})}));
 
 await D.write(out("verktoy"),[
   ["Unbrako",hexKey(.0031,.034,.07),tool],["Unbrako stor",hexKey(.0058,.05,.09),tool],
@@ -51,7 +70,9 @@ await D.write(out("verktoy"),[
   ["C-nøkkel",pinWrench(.0295,.075),tool],["Pirke",pick,orange],["Arbeidshåndtak",peg,dark],
   ["Manometer kobling",coupler,chrome],["Manometer slange",hose,dark],["Manometer hus",gaugeCase,chrome],
   ["Manometer skive",dial,white],["Manometer streker",scale,black],["Manometer nål",needle,orange],
-  ["Fettube",grease,white],["Matte",bench,mat]
+  ["Fettube",grease,white],["Matte",bench,mat],
+  ["Skrustikke",vise,viseBlue],["Skrustikke skrue",viseScrew,viseSteel],["Klosse",block,{color:"#3f5563",roughness:.64}],
+  ["Kranventil",valveBody,chrome],["Kranratt",valveWheel,black]
 ]);
 
 /* More tools, the few inner parts of the second stage that the exploded view does not hold, and the two
@@ -96,7 +117,6 @@ const tray=(w,h,d,wall,x,y,z)=>{
   return join(slab(rim,h,.0018,{seg:10}).rotateX(-PI/2).translate(x,y+h/2,z),at(rbox(w-wall,wall,d-wall,wall*.4),{p:[x,y+wall/2,z]}));
 };
 const fill=(w,h,d,x,y,z)=>at(rbox(w,h,d,.006),{p:[x,y+h/2,z]});
-const tub=join(tray(.12,.06,.1,.006,0,-.121,.055),at(rbox(.12,.018,.02,.004),{p:[0,-.112,.113]}),[-.02,0,.02].map(x=>at(cyl(.004,.004,{seg:16}),{p:[x,-.111,.1235],r:[PI/2,0,0]})));
 const bowl=tray(.1,.045,.09,.004,.135,-.121,.055);
 const towel=join(at(rbox(.085,.006,.1,.0028),{p:[0,-.118,.055]}),at(rbox(.075,.004,.092,.0018),{p:[.003,-.113,.053],r:[0,.05,0]}));
 const lamp=join(aim(lathe([[0,0],[.009,0],[.009,.045],[.016,.058],[.017,.07],[.013,.07],[.012,.064],[0,.064]],{seg:32,round:.001}),[.35,-1,0],[-.045,.075,.06]));
@@ -105,8 +125,55 @@ const bag=join(at(rbox(.085,.085,.03,.014),{p:[0,-.075,.055]}));
 const zip=at(rbox(.085,.004,.006,.0018),{p:[0,-.036,.055]});
 /* little smears of oil, placed where the part is held under the lamp */
 const smears=join([[-.011,.006,.008,.0042],[.009,-.004,.012,.0032],[.002,.013,.009,.0024],[-.004,-.009,.011,.002]].map(([x,y,z,r])=>at(ball(r,10),{p:[x,-.075+y,.055+z],s:[1,1,.35]})));
+/* The ultrasonic tank: a thin steel tank with a rim, a wire basket, water with a surface and a small display.
+   The front wall is its own node, so the page can see through it. */
+const inox={color:"#c4ced4",metalness:.85,roughness:.3},wire={color:"#dfe6ea",metalness:.85,roughness:.26};
+const W=.146,H=.064,DP=.108,Y0=-.121,CZ=.058,WT=.0018;
+const shell=join(at(rbox(W,.004,DP,.0015),{p:[0,Y0+.002,CZ]}),at(rbox(W,H,WT,WT*.4),{p:[0,Y0+H/2,CZ-DP/2]}),
+  [-1,1].map(k=>at(rbox(WT,H,DP,WT*.4),{p:[k*W/2,Y0+H/2,CZ]})),
+  tube([V(-W/2,Y0+H,CZ-DP/2),V(W/2,Y0+H,CZ-DP/2)],.0022,{seg:4,side:12}),[-1,1].map(k=>tube([V(k*W/2,Y0+H,CZ-DP/2),V(k*W/2,Y0+H,CZ+DP/2)],.0022,{seg:4,side:12})));
+const frontWall=at(rbox(W,H,WT,WT*.4),{p:[0,Y0+H/2,CZ+DP/2]});
+const frontRim=tube([V(-W/2,Y0+H,CZ+DP/2),V(W/2,Y0+H,CZ+DP/2)],.0022,{seg:4,side:12});
+const rod=(a,b)=>tube([V(...a),V(...b)],.0008,{seg:2,side:8});
+const bx=.062,bz=.042,floor=-.1115,top=-.056;
+const basket=join(
+  Array.from({length:12},(_,i)=>{const x=-bx+i*bx*2/11;return rod([x,floor,CZ-bz],[x,floor,CZ+bz])}),[-1,0,1].map(k=>rod([-bx,floor,CZ+k*bz],[bx,floor,CZ+k*bz])),
+  [floor,top].flatMap(y=>[rod([-bx,y,CZ-bz],[bx,y,CZ-bz]),rod([-bx,y,CZ+bz],[bx,y,CZ+bz]),rod([-bx,y,CZ-bz],[-bx,y,CZ+bz]),rod([bx,y,CZ-bz],[bx,y,CZ+bz])]),
+  [-1,1].flatMap(kx=>[-1,1].map(kz=>rod([kx*bx,floor,CZ+kz*bz],[kx*bx,top,CZ+kz*bz]))),
+  [-1,1].map(k=>tube([V(k*bx,top,CZ-.018),V(k*(bx+.012),top+.018,CZ-.012),V(k*(bx+.012),top+.018,CZ+.012),V(k*bx,top,CZ+.018)],.0012,{seg:30,side:8})));
+const bath=at(rbox(W-.005,.052,DP-.005,.003),{p:[0,Y0+.029,CZ]}),surface=at(rbox(W-.005,.0006,DP-.005,.0002),{p:[0,-.0658,CZ]});
+const PZ=CZ+DP/2+.012;
+const panel=join(at(rbox(W,.024,.022,.004),{p:[0,Y0+.012,PZ]}),[.032,.046,.06].map(x=>aim(cyl(.0048,.004,{seg:28,round:.001}),[0,0,1],[x,Y0+.012,PZ+.012])));
+const screen=at(rbox(.056,.017,.002,.001),{p:[-.028,Y0+.012,PZ+.0114]});
+const SEG={0:"abcdef",6:"acdefg"};
+const digit=(n,x)=>{const y=Y0+.012,z=PZ+.0127,w=.0054,h=.0054,t=.0012,
+  S={a:[0,h,w,t],g:[0,0,w,t],d:[0,-h,w,t],b:[w/2,h/2,t,h],c:[w/2,-h/2,t,h],f:[-w/2,h/2,t,h],e:[-w/2,-h/2,t,h]};
+  return [...SEG[n]].map(k=>at(rbox(S[k][2],S[k][3],.0006,.0002),{p:[x+S[k][0],y+S[k][1],z]}))};
+const digits=join(digit(0,-.046),digit(6,-.036),digit(0,-.02),digit(0,-.01),[-.003,.003].map(dy=>at(ball(.0009,10),{p:[-.028,Y0+.012+dy,PZ+.0127]})));
+/* a clear bowl deep enough to hold the whole first stage under water, for the bubble test */
+const clear=join(tray(.19,.208,.11,.0022,0,-.121,.008));
+const clearWater=fill(.183,.19,.103,0,-.1185,.008);
+
+/* The two couplings of a regulator, at the same scale: G 5/8 (22.9 mm) and the M26 thread. */
+const threadY=(y0,y1,r,pitch,depth)=>{const turns=(y1-y0)/pitch,n=Math.ceil(turns*96),half=pitch*.46,position=[],index=[];
+  for(let i=0;i<=n;i++){const k=i/n,a=k*turns*TAU,run=Math.min(1,k*turns*2,(1-k)*turns*2),y=y0+(y1-y0)*k,c=Math.cos(a),s=Math.sin(a);
+    for(const [dy,dr] of [[-half,-depth*.3],[-half*.14,depth*run],[half*.14,depth*run],[half,-depth*.3]]){const R=r+dr;position.push(c*R,y+dy,s*R)}
+    if(i)for(let j=0;j<3;j++){const p=(i-1)*4+j,q=i*4+j;index.push(p,p+1,q,q,p+1,q+1)}}
+  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(position,3));g.setIndex(index);g.computeVertexNormals();return g};
+const coupling=(x,r,pitch)=>{const d=pitch*.5,move=g=>g.translate(x,0,.055);return {
+  thread:join(move(lathe([[.0048,-.098],[r-d,-.098],[r-d,-.078],[r-d-.0012,-.076],[.0062,-.076],[.0048,-.079],[.0048,-.098]],{seg:96,round:.0004})),move(threadY(-.0965,-.0795,r-d,pitch,d)),
+    move(lathe([[.0048,-.108],[.0165,-.108],[.0165,-.099],[.015,-.0975],[.0048,-.0975],[.0048,-.108]],{seg:6,round:.0012}))),
+  wheel:join(move(lathe([[0,-.121],[.021,-.121],[.023,-.119],[.023,-.11],[.021,-.108],[0,-.108]],{seg:64,round:.0012})),
+    Array.from({length:24},(_,i)=>{const a=i/24*TAU;return at(rbox(.0032,.011,.0032,.001),{p:[x+Math.sin(a)*.023,-.1145,.055+Math.cos(a)*.023],r:[0,a,0]})})),
+  ring:torus(.0078,.0011,{seg:64,side:10}).rotateX(PI/2).translate(x,-.076,.055)}};
+const g58=coupling(-.03,.01145,.00181),m26=coupling(.03,.013,.002);
+
 await D.write(out("vask"),[
-  ["Kar",tub,steel],["Kar vann",fill(.104,.042,.084,0,-.115,.055),water],
+  ["UL kar",shell,inox],["UL front",frontWall,inox],["UL kant",frontRim,inox],["UL kurv",basket,wire],
+  ["UL vann",bath,{...water,opacity:.2}],["UL overflate",surface,{color:"#bfe4fa",roughness:.08,opacity:.3}],
+  ["UL panel",panel,{color:"#313b42",roughness:.5}],["UL skjerm",screen,{color:"#06131a",roughness:.15}],["UL tall",digits,{color:"#8dffc4",roughness:.4}],
+  ["Balje",clear,glass],["Balje vann",clearWater,{...water,opacity:.17}],
+  ["G58 gjenge",g58.thread,chrome],["G58 ratt",g58.wheel,black],["G58 oring",g58.ring,black],["M26 gjenge",m26.thread,chrome],["M26 ratt",m26.wheel,black],["M26 oring",m26.ring,black],
   ["Skyllebolle",bowl,white],["Skyllevann",fill(.09,.03,.08,.135,-.117,.055),water],
   ["Klut",towel,cloth],["UV-lampe",lamp,dark],["UV-linse",lens,lampGlow],
   ["Pose",bag,glass],["Pose lås",zip,orange],["Oljesøl",smears,oil]

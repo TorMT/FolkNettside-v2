@@ -18,31 +18,20 @@
 .dy-service-art .hub{fill:#d5dde2}
 .dy-service-art .metal{fill:#3b4a54;stroke:#aeb9c0;stroke-width:2.5}
 .dy-service-art .bore{fill:#0b1013;stroke:#aeb9c0;stroke-width:2}
-.dy-service-art .gas{fill:#7fe0a8;opacity:.55;transform-box:fill-box;transform-origin:left}
-.dy-service-art .heat{fill:#ff5a36;opacity:.5}
-.dy-service-art .speck{fill:#d9c36a}
-.dy-service-art .flame{fill:#ffb35c;stroke:#ff6a3d;stroke-width:3;transform-box:fill-box;transform-origin:bottom}
 .dy-service-art .glass{fill:none;stroke:#aeb9c0;stroke-width:3}
 .dy-service-art .water{fill:#4aa8e0;fill-opacity:.55;stroke:#9fd4f4;stroke-width:2}
 .dy-service-art .soap{fill:#7fe0a8;fill-opacity:.4;stroke:#7fe0a8;stroke-width:2}
 .dy-service-art .go{fill:none;stroke:#fff;stroke-width:2.5}
-.dy-service-art .o2{fill:#173c2c;stroke:#7fe0a8;stroke-width:3}
 .dy-service-art .bad{fill:none;stroke:#ff8a7a;stroke-width:5}.dy-service-art .good{fill:none;stroke:#7fe0a8;stroke-width:5}
 /* Slow loops. Without movement each drawing shows its end. */
 .dy-service-art .is-creep{animation:dy-sv-creep 8s linear infinite}
 .dy-service-art .is-cycle{animation:dy-sv-cycle 7s ease-in-out infinite}
 .dy-service-art .is-rise{animation:dy-sv-rise 8s ease-in-out infinite}
-.dy-service-art .gas{animation:dy-sv-gas 7s ease-in infinite}
-.dy-service-art .heat,.dy-service-art .flame{animation:dy-sv-flame 7s ease-out infinite}
-.dy-service-art .wheel{transform-origin:66px 76px;animation:dy-sv-wheel 7s ease-in infinite}
 .dy-service-art .sheet{animation:dy-sv-sheet 6s ease-in-out infinite}
 .is-paused .dy-service-art *{animation-play-state:paused!important}
 @keyframes dy-sv-creep{0%,10%{transform:rotate(0)}90%,100%{transform:rotate(34deg)}}
 @keyframes dy-sv-cycle{0%,15%{transform:rotate(0)}22%{transform:rotate(-90deg)}40%,100%{transform:rotate(0)}}
 @keyframes dy-sv-rise{0%,10%{transform:rotate(-70deg)}55%,80%{transform:rotate(0)}100%{transform:rotate(-70deg)}}
-@keyframes dy-sv-gas{0%,18%{transform:scaleX(.18)}42%,100%{transform:scaleX(1)}}
-@keyframes dy-sv-flame{0%,40%{opacity:0;transform:scale(.2)}55%{opacity:1;transform:scale(1.08)}65%,90%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
-@keyframes dy-sv-wheel{0%,10%{transform:rotate(0)}22%,100%{transform:rotate(-200deg)}}
 @keyframes dy-sv-sheet{0%,100%{opacity:1}50%{opacity:.75}}
 @media(prefers-reduced-motion:reduce){.dy-service-art *{animation:none!important}.dy-service-art .is-creep{transform:rotate(34deg)}.dy-service-pause{display:none}}
 /* The record. */

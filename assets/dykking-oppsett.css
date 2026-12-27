@@ -18,6 +18,8 @@
   -webkit-mask-image:radial-gradient(50% 50% at 50% 50%,#000 55%,transparent 99%);mask-image:radial-gradient(50% 50% at 50% 50%,#000 55%,transparent 99%)}
 .dy-oppsett-tags{position:absolute;inset:0;pointer-events:none}
 .dy-mt-tag{position:absolute;left:0;top:0;max-width:min(190px,48%);padding:3px 10px;border-radius:13px;background:rgb(7 9 12/.84);box-shadow:0 0 0 1px rgb(255 255 255/.22);color:#fff;font-size:14px;font-weight:600;line-height:1.25}
+.dy-mt-line{position:absolute;left:0;top:0;height:1.5px;background:rgb(255 255 255/.7);transform-origin:0 50%}.dy-mt-line[hidden],.dy-mt-tag[hidden]{display:none}
+.dy-mt-line::after{content:"";position:absolute;right:-3px;top:-2.25px;width:6px;height:6px;border-radius:3px;background:#fff}
 .dy-mt-tag.is-laid{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:2px 9px 2px 3px}
 .dy-mt-tag b{display:grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:#ffb35c;color:#23150a;font-size:14px}.dy-mt-tag i{font-style:normal}
 .dy-oppsett-art{position:absolute;inset:0;display:grid;place-items:center;padding:28px}
