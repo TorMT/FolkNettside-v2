@@ -97,6 +97,10 @@ html:root[data-lens="workspace"][data-lens]{color-scheme:dark;
   .workspace>.tree,.workspace>.inspector{width:min(94vw,420px)}
 }
 
+/* Narrow phones: the model name keeps its room; below 380 px the way back is the arrow, still named for screen readers. */
+@media(max-width:420px){.workspace .workspace-bar{column-gap:8px}.workspace .engineering-model-select select{padding:0 4px;font-size:15px}.workspace .engineering-export-case{padding:0 10px}}
+@media(max-width:379px){.workspace-back{min-width:32px;justify-content:center}.workspace-back span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}}
+
 /* Results: the main numbers first, then curves, forces and the check of the calculation. */
 .workspace .hydro-results-wrap{display:flex;flex-direction:column;gap:26px;padding:18px 20px 28px}
 .workspace .hydro-particular-grid{order:-3}.workspace .hydro-loaded-gm{order:-4}.workspace .hydro-curves-column{order:-2}
