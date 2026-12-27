@@ -83,3 +83,37 @@ test("menu pages are found by name and by common words",async()=>{
   for(const [query,route] of [["cv","/cv"],["om meg","/about"],["kontakt","/contact"],["innstillinger","/settings"],["siving","/spill"],["e-post","/contact"],["prosjekter","/projects"]])
     assert.equal(searchIndex(index,query)[0]?.route,route,query);
 });
+
+test("missing æøå, small spelling mistakes and English words still find the page",()=>{
+  const index=buildSearchIndex({
+    tools:[{id:"v",title:"Verktøyoversikt",category:"Verktøy",route:"/tools"},
+      {id:"p",title:"Periodesystem",category:"Kjemi",route:"/tools/periodic"}],
+    projects:[{slug:"lamp",title:"Dykkelykt",type:"design",status:"Pågående · konseptfase",summary:"Lykt"},
+      {slug:"periodic-table",title:"Periodesystemet",type:"software",status:"I bruk",summary:"Grunnstoffer",demoRoute:"/tools/periodic"}],
+    semesters:[{id:3,label:"Semester 3",courses:[{code:"mek",title:"Mekanikk",resources:[
+      {name:"oving03_losning.pdf",label:"Øving 3 – løsning",relativePath:"filer/oving03_losning.pdf",kind:"PDF"}]}]}]
+  });
+  const first=query=>searchIndex(index,query)[0]?.route;
+  for(const query of ["verktoy","verktøy","VERKTOEY","verktyo"])assert.equal(first(query),"/tools",query);
+  for(const query of ["oving 3","øving3","ving03_los","ovnig losning","exercise mekanikk"])assert.equal(first(query),"/viewer/3/mek/0",query);
+  assert.equal(first("dykelykt"),"/projects/lamp");
+  assert.equal(first("pågående"),"/projects/lamp");
+  assert.equal(first("periodic"),"/tools/periodic");
+  assert.deepEqual(searchIndex(index,"periodesystem").map(item=>item.route),["/tools/periodic"],"the tool and its project page are one hit");
+  assert.equal(searchIndex(index,"grunnstoffer")[0].route,"/tools/periodic","and the project's words still find it");
+  assert.deepEqual(searchIndex(index,"qzxwv"),[]);
+});
+
+test("the same thing is listed once, best hit first",async()=>{
+  const {readFileSync}=await import("node:fs");
+  const {searchablePages}=await import("../src/shell/navigation.js");
+  const {DIVERSE_GROUPS}=await import("../src/diverse/diverse-page.js");
+  const {searchableTools}=await import("../src/tools/tools-index.js");
+  const projects=JSON.parse(readFileSync(new URL("../data/projects.json",import.meta.url),"utf8"));
+  const index=buildSearchIndex({pages:searchablePages(),projects,tools:searchableTools(),
+    diverse:DIVERSE_GROUPS.flatMap(group=>group.items.filter(item=>item.route).map(item=>({...item,category:"Diverse",summary:item.text})))});
+  const hits=searchIndex(index,"dykk");
+  for(const title of ["Dykking","Dykkekart"])assert.equal(hits.filter(item=>item.title===title).length,1,title);
+  assert.equal(hits[0].route,"/dykking");
+  assert.equal(new Set(index.map(item=>item.route)).size,index.length);
+});

@@ -81,6 +81,7 @@ import {createFolkAppearanceBackup} from "./platform/folkside-preferences.js";
 import {PROFF_NAV,detectProff,proffAllows,proffCV,proffProjects,renderProffShell,watchProff} from "./shell/proff.js";
 import {isStartRoute} from "./shell/start-route.js";
 import {lazyRouteKeys} from "./shell/lazy-routes.js";
+import {createMemory,mountPageExtras} from "./shell/page-extras.js";
 
 // Route-level code splitting. These page modules (and everything only they import,
 // about 80 files) are loaded the first time their route is opened instead of on every
@@ -450,7 +451,10 @@ const route=()=>location.hash.slice(1)||"/portfolio";
 const go=path=>{location.hash=path};
 let offerFolkGoogle=false;
 const connectionsOpen=()=>/^\/settings(?:\/connections)?$/.test(route())&&settingsSection==="connections";
-const globalSearch=createSearchController({index:buildSearchIndex(proff?{projects,tools:searchableTools(proffAllows),pages:searchablePages(PROFF_NAV)}:{pages:searchablePages(),semesters,projects,tools:searchableTools(),diverse:DIVERSE_GROUPS.flatMap(group=>group.items.filter(item=>item.route).map(item=>({...item,category:"Diverse",summary:item.text})))}),onNavigate:go});
+// «Fest», «Videre» and «Fortsett der du slapp» (src/shell/page-extras.js). /proff gets no school pages.
+const memory=createMemory({semesters:proff?[]:semesters,projects,tools:searchableTools(proff?proffAllows:undefined)});
+mountPageExtras(app,memory,{allows:proff?proffAllows:undefined});
+const globalSearch=createSearchController({memory,index:buildSearchIndex(proff?{projects,tools:searchableTools(proffAllows),pages:searchablePages(PROFF_NAV)}:{pages:searchablePages(),semesters,projects,tools:searchableTools(),diverse:DIVERSE_GROUPS.flatMap(group=>group.items.filter(item=>item.route).map(item=>({...item,category:"Diverse",summary:item.text})))}),onNavigate:go});
 function parseCourseRoute(path){const m=path.match(/^\/(?:courses|study)\/(\d+)\/([^/]+)(?:\/section\/(\d+))?$/i);return m?{semester:Number(m[1]),code:decodeURIComponent(m[2]),sectionIndex:m[3]===undefined?null:Number(m[3])}:null}
 function parseViewerRoute(path){const m=path.match(/^\/viewer\/(\d+)\/([^/]+)\/(\d+)$/i);return m?{semester:Number(m[1]),code:decodeURIComponent(m[2]),resourceIndex:Number(m[3])}:null}
 function getSemester(id){return semesters.find(s=>Number(s.id)===Number(id))}
