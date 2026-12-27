@@ -9,21 +9,21 @@ const REST=[170,54];
 const base={head:18,hand:REST,water:0,press:0,out:0,grip:0};
 
 export const maske={
-  id:"maske",title:"Tømme maska",floor:235,base,
+  id:"maske",title:"Tømme masken",floor:235,base,
   steps:[
-    {name:"Vann i maska",gjor:"Løft litt på nedre kant og slipp inn vann til maska er halvfull.",
-      skjer:"Pust rolig inn og ut gjennom munnen. Vannet i maska stopper ikke ventilen.",
+    {name:"Vann i masken",gjor:"Løft litt på nedre kant og slipp inn vann til masken er halvfull.",
+      skjer:"Pust rolig inn og ut gjennom munnen. Vannet i masken stopper ikke ventilen.",
       keys:[{water:.5}],move:2,hold:3},
-    {name:"Trykk øverst",gjor:"Trykk fingrene mot den øvre kanten av maska.",
+    {name:"Trykk øverst",gjor:"Trykk fingrene mot den øvre kanten av masken.",
       skjer:"Toppen holdes tett mot pannen, så luft du blåser inn, ikke slipper ut oppe.",
       keys:[{hand:topOfMask(18),press:1}],move:1.5},
     {name:"Se opp",gjor:"Løft haka og se skrått opp mens du holder trykket.",
       skjer:"Nå er nedre kant lavest, og vannet samler seg der.",
       keys:[{head:56,hand:topOfMask(56)}],move:1.6},
     {name:"Blås ut",gjor:"Trekk pusten gjennom munnen og pust jevnt ut gjennom nesa.",
-      skjer:"Lufta fyller maska ovenfra og presser vannet ut under nedre kant.",
+      skjer:"Lufta fyller masken ovenfra og presser vannet ut under nedre kant.",
       keys:[{out:1,water:.5},{water:.2},{water:0}],move:1.5,hold:2},
-    {name:"Ferdig",gjor:"Se ned igjen, slipp maska og pust rolig videre.",
+    {name:"Ferdig",gjor:"Se ned igjen, slipp masken og pust rolig videre.",
       skjer:"Er det vann igjen, gjør du det en gang til. Bruk heller to rolige utpust enn ett kraftig.",
       keys:[{out:0,head:18,hand:topOfMask(18)},{press:0,hand:REST}],move:1.3,hold:3},
   ],
@@ -45,7 +45,7 @@ export const maske={
     const focus=[["mid",.42],["top",.24],["low",.3],["low",.26],["mid",.48]].map(([part,size])=>{
       const [px,py]=face.at[part];return [centre[0]+px*radius/100,centre[1]+py*radius/100,radius*size];
     });
-    return {svg,cam,focus,divers:[diver],hud:s.water>.01?`Vann i maska: ${s.water>.4?"halvfull":"på vei ut"}`:"Maska er tom",
+    return {svg,cam,focus,divers:[diver],hud:s.water>.01?`Vann i masken: ${s.water>.4?"halvfull":"på vei ut"}`:"Masken er tom",
       emit:breathe(diver,clock,"d"),held:s.press>.99?[[diver.hands[0],diver.world(topOfMask(s.head)),"mask"]]:[],face};
   },
 };

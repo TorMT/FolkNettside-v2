@@ -10,7 +10,7 @@ export function createDiverScene(holder){
   import("../projects/scene-engine.js").then(module=>stopped?null:module.createProjectScene(holder.querySelector("[data-dy-diver]"),{
     model:"./assets/models/dykking-dykker.glb",details:"",accent:"#ffb35c",up:"y",hide:[],labels:[],
     view:{pitch:.26,yaw:.9,scale:.86,mobileScale:.96,light:1}
-  },{reduced,surface:{material:underWater,frame:reduced?null:moveWaterLight},keepParts:true,follow:0,narrowFit:.8,offset:narrow=>narrow?{x:0,y:0}:{x:.225,y:0}})).then(created=>{
+  },{reduced,surface:{material:underWater,frame:reduced?null:moveWaterLight},keepParts:true,assemble:false,follow:0,narrowFit:.8,offset:narrow=>narrow?{x:0,y:0}:{x:.225,y:0}})).then(created=>{
     if(!created)return;
     if(stopped){created.dispose();return}
     engine=created;holder.classList.add("is-live");apply();

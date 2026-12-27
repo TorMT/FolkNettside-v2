@@ -90,3 +90,15 @@ test("practice, mistakes and progress",()=>{
 test("the page says the questions are for practice",()=>{
   assert.match(pageHTML(),/ikke den ekte prøven/);
 });
+
+test("every 3D figure belongs to a question and shows a part that is in the model",async()=>{
+  const {FIGURE_OF}=await import("../src/dykking/eksamen-figur.js"),{GEAR_SCENES}=await import("../src/dykking/gear-scenes.js");
+  const ids=new Set([...P2.questions,...GAS.questions].map(q=>q.id));
+  for(const [id,[sceneId,part]] of Object.entries(FIGURE_OF)){
+    assert.ok(ids.has(id),id);
+    const scene=GEAR_SCENES.find(item=>item.id===sceneId);
+    const glb=readFileSync(new URL(`../assets/models/${scene.model}.glb`,import.meta.url));
+    const names=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)).toString()).nodes.map(node=>node.extras?.body||node.name);
+    assert.ok(!part||names.some(name=>name.startsWith(part)),`${id}: ${sceneId} ${part}`);
+  }
+});
