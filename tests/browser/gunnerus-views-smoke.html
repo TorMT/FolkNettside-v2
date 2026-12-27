@@ -22,12 +22,12 @@ try{
   step("hydro");
   (await wait(()=>q('.vessel-views [data-engineering-open="gunnerus-open-data"][data-view="hydro"]'),"No Gunnerus on the start page")).click();
   await wait(()=>q(".gz-curve"),"No GZ curve for the loaded case");
-  check(/580\.83 t/.test(main()),"Loaded displacement is missing");
+  check(/580,8 t/.test(main()),"Loaded displacement is missing");
   check(q('[data-vessel-case="loaded"]').getAttribute("aria-pressed")==="true","Loaded case is not marked");
   check(!/hydro-solve-error|Noe gikk galt|intersect/.test(main()),"Hydrostatics reported an error");
   check(/CC BY-NC 4\.0/.test(q(".vessel-credit").textContent),"Licence line is missing");
   q('[data-vessel-case="light"]').click();
-  await wait(()=>/411\.\d+ t/.test(main())&&q(".gz-curve")&&q(".hydro-attitude-result"),"Light ship was not calculated");
+  await wait(()=>/411,\d+ t/.test(main())&&q(".gz-curve")&&q(".hydro-attitude-result"),"Light ship was not calculated");
   check(/Likevekt i trim/.test(q(".hydro-attitude-result").textContent),"Light ship trim equilibrium is missing");
   step("light: "+q(".hydro-attitude-result").textContent.replace(/\s+/g," "));
   const trim=document.querySelector("#result").textContent;

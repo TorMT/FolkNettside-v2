@@ -25,5 +25,5 @@ export const MUNIN_MODEL={
     example:{mass:35,vcg:150,lcg:0,tcg:0}},
   // These are preview-coordinate waterline limits, not a vessel draft datum.
   hydro:{enabled:true,reason:hydroReason,
-    note:"Omtrentlig modell med 15 mm oppløsning. Z = 0 ligger midt i modellen, og bunnen av skroget er på Z = −0,403 m. Fyll inn masse og tyngdepunkt for stabilitet. Bare de to skrogene gir oppdrift.",density:1025,defaultDraft:-.22,minDraft:-.404,maxDraft:-.027}
+    note:"Omtrentlig modell med 15 mm oppløsning. Z = 0 ligger midt i modellen, og bunnen av skroget er på Z = −0,403 m. Fyll inn masse og tyngdepunkt for stabilitet. Bare de to skrogene gir oppdrift.",density:1025,defaultDraft:-.22,keelZ:-.403,minDraft:-.404,maxDraft:-.027}
 };

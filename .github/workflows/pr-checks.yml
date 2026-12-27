@@ -472,6 +472,8 @@ jobs:
           trap 'kill "$server_pid" "$driver_pid" 2>/dev/null || true' EXIT
           python3 scripts/test_hydro_worker_browser.py http://127.0.0.1:4193/tests/browser/hull-sealing-smoke.html 60 1366,860
           python3 scripts/test_hydro_worker_browser.py http://127.0.0.1:4193/tests/browser/hull-sealing-smoke.html 60 390,844
+          python3 scripts/test_hydro_worker_browser.py http://127.0.0.1:4193/tests/browser/gunnerus-views-smoke.html 90 1366,900
+          python3 scripts/test_hydro_worker_browser.py http://127.0.0.1:4193/tests/browser/gunnerus-views-smoke.html 90 390,844
 
       - name: Generic STL Hydro import Chrome end-to-end
         run: |
