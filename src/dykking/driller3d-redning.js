@@ -286,7 +286,7 @@ export const slep3d={
         doll.set(pose.extra.press,pose.extra.rise);
         call.sprite.visible=s.call>.5;call.sprite.position.copy(pose.extra.top).add(new V(0,.62,0));
       },
-      dispose(){[quay,doll,oxygen,call,name,way,rings,...wings].forEach(o=>o.dispose())},
+      dispose(){[quay,doll,oxygen,call,name,way,rings].forEach(o=>o.dispose())},
     };
   },
   base:{...diver("a",{x:.48,y:-.3,yaw:-90,pitch:48}),...diver("b",{x:-.75,y:.02,yaw:90,pitch:6}),bRoll:180,
