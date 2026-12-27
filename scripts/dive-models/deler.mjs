@@ -490,6 +490,8 @@ export async function write(path,parts){
       const c=new THREE.Color(style.color);
       materials.set(id,doc.createMaterial().setBaseColorFactor([c.r,c.g,c.b,1]).setMetallicFactor(style.metalness??0)
         .setRoughnessFactor(style.roughness??.5).setDoubleSided(true));
+      // Water and other see-through things.
+      if(style.opacity<1)materials.get(id).setBaseColorFactor([c.r,c.g,c.b,style.opacity]).setAlphaMode("BLEND");
     }
     const count=g.getAttribute("position").count,Index=count>65535?Uint32Array:Uint16Array;
     const normal=g.getAttribute("normal").array,N=new Int8Array(normal.length);
