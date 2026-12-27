@@ -3,40 +3,66 @@
 import {reducedMotion} from "./dive-part.js";
 import {loadThree} from "./dykker3d.js";
 
-const FULL=300,LOW=-1.5,HIGH=1.02;
-// Radius and height of the inside of the cylinder, from the foot to the neck.
-const PROFILE=[[0,-1.5],[.42,-1.5],[.52,-1.43],[.55,-1.3],[.55,.9],[.52,1.08],[.43,1.24],[.28,1.36],[.14,1.42],[.13,1.56]];
-const radiusAt=y=>{
-  for(let i=1;i<PROFILE.length;i++)if(y<=PROFILE[i][1]&&PROFILE[i][1]>PROFILE[i-1][1]){
-    const [r0,y0]=PROFILE[i-1],[r1,y1]=PROFILE[i];return r0+(r1-r0)*(y-y0)/(y1-y0);
-  }
-  return .13;
-};
-const heightOf=bar=>LOW+Math.max(0,Math.min(FULL,bar))/FULL*(HIGH-LOW+.34);
+const FULL=300;
+// The cylinder and its valve are the parts of the BCD model, so the two pages show the same cylinder.
+const MODEL="./assets/models/dykking-vest.glb",VALVE=["Flaskekran","Kranratt","DIN-ratt","Flaskefot"];
+// Height of the whole cylinder with valve in the scene, and how much wider than the model it is drawn.
+const FOOT=-1.5,TALL=3.3,WIDE=1.25;
+
+async function loadCylinder(T){
+  const loader=new T.GLTFLoader();loader.setMeshoptDecoder(T.MeshoptDecoder);
+  const response=await fetch(MODEL);
+  if(!response.ok)throw new Error(`Fant ikke modellen (${response.status})`);
+  const {scene}=await loader.parseAsync(await response.arrayBuffer(),"");
+  scene.updateMatrixWorld(true);
+  const meshes={};
+  scene.traverse(o=>{if(o.isMesh)meshes[String(o.userData?.name||o.name).replace(/_/g," ")]=o});
+  const points=mesh=>{const at=mesh.geometry.attributes.position;return Array.from({length:at.count},(_,i)=>new T.Vector3().fromBufferAttribute(at,i).applyMatrix4(mesh.matrixWorld))};
+  const flask=points(meshes.Flaske),valve=points(meshes.Flaskekran);
+  const box=new T.Box3().setFromPoints(flask),axis=box.getCenter(new T.Vector3());
+  const k=TALL/(new T.Box3().setFromPoints(valve).max.y-box.min.y),up=y=>FOOT+(y-box.min.y)*k;
+  // The outline of the glass, taken from the rings of the model: radius for each height.
+  const rings=new Map();
+  for(const p of flask){const y=Math.round(up(p.y)*50)/50,r=Math.hypot(p.x-axis.x,p.z-axis.z)*k*WIDE;rings.set(y,Math.max(r,rings.get(y)??0))}
+  const profile=[...rings].sort((a,b)=>a[0]-b[0]).map(([y,r])=>[r,y]);
+  profile.unshift([0,profile[0][1]]);
+  const fittings=VALVE.filter(name=>meshes[name]).map(name=>{
+    const geometry=meshes[name].geometry.clone(),wide=name==="Flaskefot"?WIDE:1;
+    const all=points(meshes[name]).flatMap(p=>[(p.x-axis.x)*k*wide,up(p.y),(p.z-axis.z)*k*wide]);
+    geometry.setAttribute("position",new T.Float32BufferAttribute(all,3));geometry.computeVertexNormals();
+    return {geometry,material:meshes[name].material};
+  });
+  return {profile,fittings};
+}
 
 /** Returns {set(layers),stop()}. layers: [{bar,colour}] from the bottom up, the same number every time. */
 export function mountTank(canvas,{ready=()=>{}}={}){
   const calm=reducedMotion();
   let stopped=false,wanted=[],set=null,dispose=()=>{};
-  loadThree().then(T=>{
+  loadThree().then(async T=>{
     if(stopped)return;
+    const {profile,fittings}=await loadCylinder(T);
+    if(stopped)return;
+    const widest=Math.max(...profile.map(([r])=>r)),shoulder=profile.findLast(([r])=>r>widest*.9)[1];
+    const low=profile[0][1],heightOf=bar=>low+Math.max(0,Math.min(FULL,bar))/FULL*(shoulder+.12-low);
+    const radiusAt=y=>{
+      for(let i=1;i<profile.length;i++)if(y<=profile[i][1]&&profile[i][1]>profile[i-1][1]){
+        const [r0,y0]=profile[i-1],[r1,y1]=profile[i];return r0+(r1-r0)*(y-y0)/(y1-y0);
+      }
+      return profile.at(-1)[0];
+    };
     const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
     renderer.localClippingEnabled=true;renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));
     const world=new T.Scene(),camera=new T.PerspectiveCamera(28,1,.1,40),model=new T.Group(),own=[];
     const keep=item=>{own.push(item);return item};
     world.add(new T.HemisphereLight(0xd9f4ff,0x0a2a3b,1.7),model);
     for(const [colour,power,x,y,z] of [[0xffffff,2.2,2.5,3,4],[0x9fd4ee,2.6,-4,1,-2]]){const light=new T.DirectionalLight(colour,power);light.position.set(x,y,z);world.add(light)}
-    const lathe=grow=>keep(new T.LatheGeometry(PROFILE.map(([r,y])=>new T.Vector2(r*grow,y)),48));
+    const lathe=grow=>keep(new T.LatheGeometry(profile.map(([r,y])=>new T.Vector2(r*grow,y)),48));
     const material=options=>keep(new T.MeshStandardMaterial(options));
     const add=(geometry,mat,y=0,order=0)=>{const mesh=new T.Mesh(geometry,mat);mesh.position.y=y;mesh.renderOrder=order;model.add(mesh);return mesh};
 
     add(lathe(1.045),material({color:0xcfefff,transparent:true,opacity:.16,roughness:.12,metalness:.4,side:T.DoubleSide,depthWrite:false}),0,3);
-    const metal=material({color:0xd7e2e8,roughness:.32,metalness:.75});
-    add(keep(new T.CylinderGeometry(.17,.17,.2,32)),metal,1.62);
-    add(keep(new T.CylinderGeometry(.09,.09,.16,24)),metal,1.79);
-    add(keep(new T.CylinderGeometry(.11,.11,.3,24)),material({color:0x111c22,roughness:.6}),1.64).rotation.z=Math.PI/2;
-    model.children.at(-1).position.x=.26;
-    add(keep(new T.TorusGeometry(.56,.035,12,64)),material({color:0x0b1f2b,roughness:.7}),-1.3).rotation.x=Math.PI/2;
+    for(const {geometry,material:own_} of fittings){keep(own_);own_.metalness=Math.min(own_.metalness,.75);add(keep(geometry),own_)}
     // Marks every 50 bar.
     const mark=material({color:0xffffff,transparent:true,opacity:.5});
     for(let bar=50;bar<FULL;bar+=50)add(keep(new T.TorusGeometry(radiusAt(heightOf(bar))*1.05,.006,8,64,Math.PI/3)),mark,heightOf(bar),4).rotation.set(Math.PI/2,0,Math.PI/3);
@@ -77,7 +103,7 @@ export function mountTank(canvas,{ready=()=>{}}={}){
         });
         const surface=heightOf(below);
         for(const mesh of bubbles){
-          const {a,d,phase}=mesh.userData,t=(time*(busy?.55:.16)+phase)%1,y=LOW+(surface-LOW)*t,r=Math.min(d,radiusAt(y)*.85);
+          const {a,d,phase}=mesh.userData,t=(time*(busy?.55:.16)+phase)%1,y=low+(surface-low)*t,r=Math.min(d,radiusAt(y)*.85);
           mesh.visible=below>1&&!calm;mesh.position.set(Math.cos(a)*r,y,Math.sin(a)*r);mesh.scale.setScalar(.012+(busy?.022:.008)*t);
         }
         if(!spin&&!calm)yaw+=delta*.16;

@@ -36,7 +36,10 @@ export function pageHTML(){
     <div class="dy-stage-view dy-gass-water">
       <div class="dy-gass-flask" data-flask>${cylinderSVG("dy-gass-fill","Flaske fylt i lag")}<canvas aria-hidden="true"></canvas></div>
       <div class="dy-gass-limit" data-limit-line><p data-limit-text></p></div>
-      <ul class="dy-planlegg-zones" data-zones aria-live="polite"></ul>
+      <div class="dy-gass-foot">
+        <ul class="dy-planlegg-zones" data-zones aria-live="polite"></ul>
+        <p class="dy-gass-rich" data-rich role="status"></p>
+      </div>
     </div>
   </section>`;
   return partHTML({id:"gass",title:"Nitrox og gassblanding",stage,body:`
@@ -133,7 +136,8 @@ export function mount(root){
       +(ok?zone("#7fe0a8",`Oksygen: ${num(result.oxygen,1)} bar`,`Manometeret viser da ${num(rest+result.oxygen,1)} bar`)+zone("#ffb35c",`Luft: ${num(result.air,1)} bar`,`Opp til ${end} bar`):zone("transparent","Ingen fylling","Se forklaringen under"));
     tank.setAttribute("aria-label",ok?`Flaske med ${rest} bar rest, ${num(result.oxygen,1)} bar oksygen og ${num(result.air,1)} bar luft.`:`Flaske med ${rest} bar rest.`);
     const most=result.most===null?" Med denne blandingen i resten går det ikke uansett trykk.":` Med ${restO2} % i resten går det bare hvis resten er høyst ${result.most} bar.`;
-    const notes={ok:target>40?"Blandingen har over 40 % oksygen. Utstyret må være rengjort og godkjent for oksygen.":"",
+    data("rich").textContent=ok&&target>40?"Over 40 % oksygen. Utstyret må være rengjort for oksygen.":"";
+    const notes={ok:"",
       full:`Resten er ${rest} bar og ønsket sluttrykk ${end} bar. Det er ikke plass til å fylle noe.`,
       rich:`Blandingen går ikke ved å fylle på. Resten har allerede mer oksygen enn den ferdige flaska skal ha, selv om det bare fylles luft.${most}`,
       lean:`Blandingen går ikke ved å fylle på. Det mangler mer oksygen enn det er plass til mellom ${rest} og ${end} bar.${most}`};
@@ -151,8 +155,9 @@ export function mount(root){
   // The depth limit of the mix being made, as a line across the water: 0 m at the top, 70 m at the bottom.
   function drawLimit(){
     const target=Number(field("target").value),{max}=depthSums({o2:target,limit,depth:0});
-    data("limit-line").style.top=`${8+Math.min(70,max)/70*78}%`;
-    data("limit-text").textContent=`Maks ${max} m med ${target}\u00a0% oksygen ved ${num(limit,1)}\u00a0bar`;
+    // 0 to 70 m from the surface down to the foot of the cylinder, above the list of gases.
+    data("limit-line").style.top=`${8+Math.min(70,max)/70*58}%`;
+    data("limit-text").innerHTML=`<strong>Maks ${max} m</strong>${target}\u00a0% ved ${num(limit,1)}\u00a0bar`;
   }
   function drawTag(){
     const measured=setSlider(root,"measured"),date=field("date").value;
