@@ -3,7 +3,7 @@
 export const VALVE_PLACES=["mouth","out","other","hang","reserve","away"];
 export const HAND_PLACES=["rest","main","give","their","back","throat","clasp","ok","infl","maskTop","low"];
 export const LOOKS=["ahead","other","up","hand"];
-export const CAM_PLACES=["mid","aMain","aBack","aMouth","bMouth","aR","bR","bThroat","face","chest","bChest","station","buoy","span","legs","body","line"];
+export const CAM_PLACES=["mid","aMain","aBack","aMouth","bMouth","aR","bR","bThroat","face","chest","bChest","station","buoy","span","legs","body","line","wake"];
 const weights=names=>pick=>{
   const list=typeof pick==="string"?{[pick]:1}:pick;
   return Object.fromEntries(names.map(n=>[n,list[n]||0]));

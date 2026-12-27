@@ -17,7 +17,7 @@ const drillOf=id=>DRILLS.find(d=>d.id===id);
 const drillsFor=id=>(SESSION_DRILLS[id]||(drillOf(id)?[id]:[])).map(drillOf);
 
 /** Drills that can also be shown in 3D. The code for it, and three.js, is fetched when one comes into view. */
-export const HAS_3D=["gassdeling","maske","ventil","smb"];
+export const HAS_3D=["gassdeling","maske","ventil","smb","frosk","flutter"];
 let prefer3d=true,broken3d=false;
 const webgl=()=>!broken3d&&typeof globalThis.WebGLRenderingContext==="function";
 

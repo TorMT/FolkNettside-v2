@@ -9,8 +9,9 @@ import {gass3d} from "./driller3d-gass.js";
 import {ventil3d} from "./driller3d-ventil.js";
 import {maske3d,maskSpace,waterUnder} from "./driller3d-maske.js";
 import {smb3d} from "./driller3d-smb.js";
+import {frosk3d,flutter3d} from "./driller3d-spark.js";
 
-export const DRILLS_3D={gassdeling:gass3d,maske:maske3d,ventil:ventil3d,smb:smb3d};
+export const DRILLS_3D={gassdeling:gass3d,maske:maske3d,ventil:ventil3d,smb:smb3d,frosk:frosk3d,flutter:flutter3d};
 /** Hose lengths in metres: the giver's long one, an ordinary primary and the reserve. They never change. */
 export const HOSE={long:1.6,main:1.05,short:.7};
 const SEGMENTS=44,HOSE_RADIUS=.011;

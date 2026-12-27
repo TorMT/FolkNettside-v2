@@ -72,3 +72,76 @@ export function createMarks(T,list){
   }
   return {group,dispose(){own.forEach(o=>o.dispose())}};
 }
+
+/**
+ * The water a kick throws backward: a soft curl behind each fin, made of thin tapering ribbons that
+ * wind outward as they go. `from` is between the fins, `back` the way the water goes.
+ */
+export function createWash(T){
+  const STRANDS=16,SEG=28,count=STRANDS*(SEG+1)*2;
+  const geometry=new T.BufferGeometry(),position=new T.BufferAttribute(new Float32Array(count*3),3),colour=new T.BufferAttribute(new Float32Array(count*4),4),index=[];
+  for(let s=0;s<STRANDS;s++)for(let i=0;i<SEG;i++){const a=(s*(SEG+1)+i)*2;index.push(a,a+1,a+2,a+1,a+3,a+2)}
+  geometry.setAttribute("position",position);geometry.setAttribute("color",colour);geometry.setIndex(index);
+  const material=new T.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,side:T.DoubleSide,toneMapped:false});
+  const mesh=new T.Mesh(geometry,material);mesh.frustumCulled=false;mesh.renderOrder=4;
+  const side=new T.Vector3(),up=new T.Vector3(),centre=new T.Vector3(),p=new T.Vector3(),radial=new T.Vector3();
+  return {mesh,
+    update({from,back,jet,drift=0},clock){
+      mesh.visible=jet>.02;
+      if(!mesh.visible)return;
+      side.set(0,1,0).cross(back).normalize();up.crossVectors(back,side).normalize();
+      for(let s=0;s<STRANDS;s++){
+        const hand=s%2?1:-1,u=(clock*.55+s/STRANDS)%1,fade=Math.sin(Math.PI*u)*Math.min(1,jet);
+        for(let i=0;i<=SEG;i++){
+          const k=i/SEG,v=Math.max(0,u-.3+k*.3);
+          // The curl turns the other way on the other side, like the two halves of a ring.
+          const a=hand*(v*9+s*2.1)+(hand<0?Math.PI:0),r=.05+v*.2+(s%3)*.018;
+          centre.copy(from).addScaledVector(back,v*1.15+drift).addScaledVector(side,hand*(.17+v*.1));
+          radial.copy(side).multiplyScalar(Math.cos(a)).addScaledVector(up,Math.sin(a));
+          p.copy(centre).addScaledVector(radial,r);
+          const width=.085*Math.sin(Math.PI*Math.min(1,k*.92+.04))*(.6+v),alpha=Math.min(1,fade*(.25+k)*1.1);
+          for(let j=0;j<2;j++){
+            const n=(s*(SEG+1)+i)*2+j,w=(j?1:-1)*width/2;
+            position.setXYZ(n,p.x+radial.x*w,p.y+radial.y*w,p.z+radial.z*w);
+            // Bright along one edge and thin along the other, so it reads as moving water.
+            colour.setXYZW(n,j?.93:.45,j?.99:.82,1,j?alpha:alpha*.35);
+          }
+        }
+      }
+      position.needsUpdate=colour.needsUpdate=true;
+    },
+    dispose(){geometry.dispose();material.dispose()},
+  };
+}
+
+/** Clouds of silt over the bottom. `amount` 0 is clear water, 1 a thick cloud. */
+export function createSilt(T,floor){
+  const canvas=document.createElement("canvas");canvas.width=canvas.height=128;
+  const draw=canvas.getContext("2d");
+  // A lumpy soft blot, so that the clouds do not look like balls.
+  for(let i=0;i<26;i++){
+    const a=i*2.4,r=34*Math.sqrt(i/26),x=64+Math.cos(a)*r,y=64+Math.sin(a)*r,g=draw.createRadialGradient(x,y,0,x,y,28);
+    g.addColorStop(0,"rgba(255,255,255,.2)");g.addColorStop(1,"rgba(255,255,255,0)");
+    draw.fillStyle=g;draw.fillRect(0,0,128,128);
+  }
+  const map=new T.CanvasTexture(canvas),group=new T.Group();
+  let seed=5;const random=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const puffs=[...Array(70)].map((_,i)=>{
+    const material=new T.SpriteMaterial({map,color:["#b7a57e","#9d8f6f","#c6b58d"][i%3],transparent:true,depthWrite:false,rotation:random()*6});
+    const sprite=new T.Sprite(material);sprite.renderOrder=5;group.add(sprite);
+    return {sprite,u:random(),side:random()-.5,high:random(),phase:random()*6};
+  });
+  return {group,
+    update({x,z,amount},clock){
+      group.visible=amount>.02;
+      for(const {sprite,u,side,high,phase} of puffs){
+        const along=z-u*1.7*Math.min(1.2,.4+amount)+.2,across=x+side*(.5+u*.9);
+        const lift=(high**1.5)*(.25+amount*.75)*(.4+u*.6);
+        sprite.position.set(across+Math.sin(clock*.5+phase)*.05,floor(across,along)+.17+lift+Math.sin(clock*.7+phase)*.025,along);
+        sprite.scale.setScalar((.28+high*.3+u*.2)*(.5+Math.min(1,amount)*.6));
+        sprite.material.opacity=Math.min(.9,amount)*(1-high*.4);
+      }
+    },
+    dispose(){map.dispose();puffs.forEach(p=>p.sprite.material.dispose())},
+  };
+}
