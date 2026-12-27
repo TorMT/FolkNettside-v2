@@ -1,6 +1,7 @@
 /* The "Uten nett" part of the settings page. */
 import {bytes,clearVisited,loadList,removeGroup,saveGroup,savedGroups,shellSize,sizeText,storedCount,visitedSize} from "./offline-store.js";
 import {buildId,mayRegister} from "../platform/offline.js";
+import {stateMessage} from "../shell/page-parts.js";
 
 const GROUPS=[
   ["tools","Verktøy","Alle beregninger og filvisere, med CoolProp og Python. Python-pakker som numpy og import av STEP-filer krever fortsatt nett."],
@@ -39,12 +40,12 @@ export async function mountOfflinePanel(root,{note=""}={}){
     if(!root.isConnected)return;
     if(!await workerReady()){
       if(!root.isConnected)return;
-      root.innerHTML=`<p class="muted">Denne nettleseren lagrer ikke siden her. Det virker i den publiserte siden, ikke i privat vindu.</p>`;
+      root.innerHTML=stateMessage({text:"Denne nettleseren lagrer ikke siden her. Det virker i den publiserte siden, ikke i privat vindu."});
       return;
     }
     let list;
     try{list=await loadList()}
-    catch{root.innerHTML=`<p class="muted">Fikk ikke hentet listen over filer. Prøv igjen når du har nett.</p>`;return}
+    catch{root.innerHTML=stateMessage({kind:"error",text:"Fikk ikke hentet listen over filer. Prøv igjen når du har nett.",action:{label:"Prøv igjen",attributes:"data-offline-retry"}});return}
     const saved=await savedGroups(),visited=await visitedSize(),shell=await shellSize();
     const rows=(await Promise.all(GROUPS.filter(([id])=>list.groups[id]).map(group=>groupRow(group,list,saved)))).join("");
     if(!root.isConnected)return;
@@ -60,6 +61,7 @@ export async function mountOfflinePanel(root,{note=""}={}){
   root.addEventListener("click",async event=>{
     const button=event.target.closest("button");
     if(!button)return;
+    if("offlineRetry" in button.dataset){await draw();return}
     const {offlineSave:save,offlineStop:stop,offlineRemove:remove}=button.dataset;
     if(save&&!running.has(save))await download(save);
     else if(stop)running.get(stop)?.controller.abort();
