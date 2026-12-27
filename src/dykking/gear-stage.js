@@ -1,16 +1,17 @@
 // The top of the equipment page: one piece of gear in 3D fills the background, with a line to every part.
 // Uses the scene engine of the project pages. The page is complete without WebGL.
-import {esc,reducedMotion} from "./dive-part.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
-import {underWater,moveWaterLight} from "./water-light.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
-import {startBubbles} from "./bubbles.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
-import {GEAR_SCENES,gearScene} from "./gear-scenes.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {esc,reducedMotion} from "./dive-part.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {underWater,moveWaterLight} from "./water-light.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {startBubbles} from "./bubbles.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {GEAR_SCENES,gearScene} from "./gear-scenes.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {drillHTML,linkTo} from "./portal-links.js?v=ec32913da418ec9165942448f548648e677b90a4";
 
 const ACCENT="#ffb35c",GROUND="#06202c";
 const modelOf=scene=>`./assets/models/${scene.model}.glb`;
 const posterOf=scene=>`./assets/scenes/${scene.model}.webp`;
 
-const closer=item=>item.go?` <button type="button" class="dg-closer" data-dg-gear="${esc(item.go)}">Se nærmere i 3D</button>`:
-  item.jump?` <button type="button" class="dg-closer" data-dy-jump="${esc(item.jump)}">${esc(item.jumpText)}</button>`:"";
+const closer=item=>(item.drill?` ${drillHTML(item.drill,"dg-closer")}`:"")+(item.go?` <button type="button" class="dg-closer" data-dg-gear="${esc(item.go)}">Se nærmere i 3D</button>`:
+  item.jump?` <button type="button" class="dg-closer" data-dy-jump="${esc(item.jump)}">${esc(item.jumpText)}</button>`:"");
 function innerHTML(scene){
   return `<div class="ps-stage" data-dg-stage>
       <span class="ps-glow" aria-hidden="true"></span>
@@ -20,13 +21,14 @@ function innerHTML(scene){
       <div class="ps-callouts" data-dg-callouts aria-hidden="true"></div>
       <p class="ps-status" data-dg-status role="status"></p>
     </div>
-    <div class="ps-head"><a class="ps-back" href="#/dykking">Dykking</a><p class="ps-badge">Utstyret</p>
+    <div class="ps-head"><p class="ps-badge">Utstyret</p>
       <h1 id="dg-title" tabindex="-1">${esc(scene.title)}</h1><p class="ps-lead">${esc(scene.lead)}</p></div>
     <div class="ps-body">
       <ul class="ps-features">${scene.parts.map((item,i)=>`<li><button type="button" data-dg-part="${i}" aria-expanded="false" aria-controls="dg-part-${i}">${esc(item.name)}</button><p id="dg-part-${i}" hidden>${esc(item.text)}${closer(item)}</p></li>`).join("")}</ul>
       <label class="ps-apart" data-dg-3d hidden><span>Snu rundt <output data-dg-spin-value>0°</output></span><input type="range" min="-180" max="180" step="5" value="0" data-dg-spin></label>
-      <label class="ps-apart" data-dg-3d hidden><span>Ta fra hverandre <output data-dg-apart-value>0 %</output></span><input type="range" min="0" max="100" value="0" data-dg-apart></label>
-      <button type="button" class="ps-button" data-dy-jump="${esc(scene.to)}">${esc(scene.toText)}</button>
+      ${scene.person?"":`<label class="ps-apart" data-dg-3d hidden><span>Ta fra hverandre <output data-dg-apart-value>0 %</output></span><input type="range" min="0" max="100" value="0" data-dg-apart></label>`}
+      ${scene.drill3d?`<a class="ps-button" href="${linkTo("ovelser",scene.drill3d)}">${esc(scene.toText)}</a>`:
+        `<button type="button" class="ps-button" data-dy-jump="${esc(scene.to)}">${esc(scene.toText)}</button>`}
     </div>
     <nav class="ps-others" aria-label="Velg utstyr"><ul>${GEAR_SCENES.map(item=>`<li><button type="button" data-dg-gear="${item.id}"${item===scene?' aria-current="true"':""}>${esc(item.name)}</button></li>`).join("")}</ul></nav>`;
 }
@@ -35,18 +37,21 @@ export function gearStageHTML(id){
 }
 
 /** onJump gets the id of a drawing further down the page. Returns a function that stops everything. */
-export function mountGearStage(root,{onJump=()=>{}}={}){
+export function mountGearStage(root,{onJump=()=>{},onUse=()=>{},start=""}={}){
   const section=root.querySelector("[data-dg]"),reduced=reducedMotion();
   let scene=gearScene(),engine=null,run=0,picked=-1,stopBubbles=null,from="";
   const one=name=>section.querySelector(`[data-dg-${name}]`);
+  if(start&&start!==scene.id){scene=gearScene(start);section.innerHTML=innerHTML(scene)}
 
   function apart(value){
+    if(!one("apart"))return;
     one("apart").value=Math.round(value*100);one("apart-value").textContent=`${Math.round(value*100)} %`;engine?.explode(value);
   }
   const fill=size=>{for(const name of ["Vinge","Vingesøm"])engine?.swell(name,size)};
   function pick(index){
     picked=index===picked?-1:index;
     const part=scene.parts[picked];
+    if(part)onUse(scene);
     section.querySelectorAll("[data-dg-part]").forEach((button,i)=>{
       button.setAttribute("aria-expanded",String(i===picked));section.querySelector(`#dg-part-${i}`).hidden=i!==picked;
     });
@@ -67,11 +72,11 @@ export function mountGearStage(root,{onJump=()=>{}}={}){
     const mine=++run,status=one("status");
     status.textContent="Laster 3D-modellen …";
     try{
-      const {createProjectScene}=await import("../projects/scene-engine.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28");
+      const {createProjectScene}=await import("../projects/scene-engine.js?v=ec32913da418ec9165942448f548648e677b90a4");
       if(mine!==run)return;
       const body=section.querySelector(".ps-body");
       const created=await createProjectScene(one("canvas"),{model:modelOf(scene),details:"",accent:ACCENT,up:"y",hide:[],view:scene.view,
-        labels:scene.parts.map(item=>({part:item.part,label:item.name}))},{reduced,surface:{material:underWater,frame:reduced?null:moveWaterLight},alwaysLabels:true,keepParts:Boolean(scene.keep),sway:.45,follow:scene.follow??(scene.still?.35:.85),narrowFit:scene.fit||.42,labelRows:Boolean(scene.rows),
+        labels:scene.parts.map(item=>({part:item.part,label:item.name}))},{reduced,surface:{material:underWater,frame:reduced?null:moveWaterLight},alwaysLabels:true,assemble:!scene.person,keepParts:Boolean(scene.keep),sway:.45,follow:scene.follow??(scene.still?.35:.85),narrowFit:scene.fit||.42,labelRows:Boolean(scene.rows),
         offset:narrow=>narrow?{x:0,y:0}:{x:.18,y:.02},
         textEdge:()=>matchMedia("(max-width: 760px)").matches?0:body.getBoundingClientRect().right-section.getBoundingClientRect().left+16});
       if(mine!==run){created.dispose();return}
@@ -99,7 +104,7 @@ export function mountGearStage(root,{onJump=()=>{}}={}){
     section.querySelector(".ps-others ul").scrollLeft=scrolled;
     if(focus)section.querySelector(`[data-dg-gear="${scene.id}"]`).focus({preventScroll:true});
     if(top){section.querySelector("#dg-title").focus({preventScroll:true});section.scrollIntoView({block:"start",behavior:reduced?"auto":"smooth"})}
-    load();
+    onUse(scene);load();
   }
   const click=event=>{
     const button=event.target.closest?.("button");

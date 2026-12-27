@@ -1,7 +1,7 @@
 // Clearing a half full mask. The body shows the posture; a round window shows the face, where the water
 // stays level while the head tips, and leaves under the lower edge.
-import {rig,breathe,breath,inset,line,circle,n1} from "./driller-core.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
-import {anchors} from "./teknikk-dykker.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {rig,breathe,breath,inset,line,circle,n1} from "./driller-core.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {anchors} from "./teknikk-dykker.js?v=ec32913da418ec9165942448f548648e677b90a4";
 
 // Where the fingers meet the top of the mask, in the diver's own frame, for a head lifted `head` degrees.
 const topOfMask=head=>{const [x,y]=anchors({head}).mask,t=-head*Math.PI/180;return [x+9*Math.cos(t)+2*Math.sin(t),y+9*Math.sin(t)-2*Math.cos(t)]};
@@ -9,21 +9,21 @@ const REST=[170,54];
 const base={head:18,hand:REST,water:0,press:0,out:0,grip:0};
 
 export const maske={
-  id:"maske",title:"Tømme maska",floor:235,base,
+  id:"maske",title:"Tømme masken",floor:235,base,
   steps:[
-    {name:"Vann i maska",gjor:"Løft litt på nedre kant og slipp inn vann til maska er halvfull.",
-      skjer:"Pust rolig inn og ut gjennom munnen. Vannet i maska stopper ikke ventilen.",
+    {name:"Vann i masken",gjor:"Løft litt på nedre kant og slipp inn vann til masken er halvfull.",
+      skjer:"Pust rolig inn og ut gjennom munnen. Vannet i masken stopper ikke ventilen.",
       keys:[{water:.5}],move:2,hold:3},
-    {name:"Trykk øverst",gjor:"Trykk fingrene mot den øvre kanten av maska.",
+    {name:"Trykk øverst",gjor:"Trykk fingrene mot den øvre kanten av masken.",
       skjer:"Toppen holdes tett mot pannen, så luft du blåser inn, ikke slipper ut oppe.",
       keys:[{hand:topOfMask(18),press:1}],move:1.5},
     {name:"Se opp",gjor:"Løft haka og se skrått opp mens du holder trykket.",
       skjer:"Nå er nedre kant lavest, og vannet samler seg der.",
       keys:[{head:56,hand:topOfMask(56)}],move:1.6},
     {name:"Blås ut",gjor:"Trekk pusten gjennom munnen og pust jevnt ut gjennom nesa.",
-      skjer:"Lufta fyller maska ovenfra og presser vannet ut under nedre kant.",
+      skjer:"Lufta fyller masken ovenfra og presser vannet ut under nedre kant.",
       keys:[{out:1,water:.5},{water:.2},{water:0}],move:1.5,hold:2},
-    {name:"Ferdig",gjor:"Se ned igjen, slipp maska og pust rolig videre.",
+    {name:"Ferdig",gjor:"Se ned igjen, slipp masken og pust rolig videre.",
       skjer:"Er det vann igjen, gjør du det en gang til. Bruk heller to rolige utpust enn ett kraftig.",
       keys:[{out:0,head:18,hand:topOfMask(18)},{press:0,hand:REST}],move:1.3,hold:3},
   ],
@@ -45,7 +45,7 @@ export const maske={
     const focus=[["mid",.42],["top",.24],["low",.3],["low",.26],["mid",.48]].map(([part,size])=>{
       const [px,py]=face.at[part];return [centre[0]+px*radius/100,centre[1]+py*radius/100,radius*size];
     });
-    return {svg,cam,focus,divers:[diver],hud:s.water>.01?`Vann i maska: ${s.water>.4?"halvfull":"på vei ut"}`:"Maska er tom",
+    return {svg,cam,focus,divers:[diver],hud:s.water>.01?`Vann i masken: ${s.water>.4?"halvfull":"på vei ut"}`:"Masken er tom",
       emit:breathe(diver,clock,"d"),held:s.press>.99?[[diver.hands[0],diver.world(topOfMask(s.head)),"mask"]]:[],face};
   },
 };

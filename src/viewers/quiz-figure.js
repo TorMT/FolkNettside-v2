@@ -1,5 +1,5 @@
-import {escapeHTML} from "./utils.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
-import {getHighlighter} from "../vendor/highlight.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {escapeHTML} from "./utils.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {getHighlighter} from "../vendor/highlight.js?v=ec32913da418ec9165942448f548648e677b90a4";
 
 /*
  * A question may carry its own figure, so no picture file is needed:

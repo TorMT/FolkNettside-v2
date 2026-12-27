@@ -1,10 +1,13 @@
 // The training sessions under #/dykking/ovelser: one open at a time, a drawing that moves while it is open,
 // a local record of when each session was practised, and a print of one session on an A5 page.
-import {partHTML,esc,animate} from "./dive-part.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
-import {SESSIONS,SOURCE,SAFETY} from "./ovelser-data.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
-import {figureFor} from "./ovelser-figures.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {partHTML,esc,animate} from "./dive-part.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {SESSIONS,SOURCE,SAFETY} from "./ovelser-data.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {figureFor} from "./ovelser-figures.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {FIGURES,linkHTML} from "./portal-links.js?v=ec32913da418ec9165942448f548648e677b90a4";
 
 const KEY="folknettside.dykking-ovelser";
+/** The drills that other pages link straight to, and the session each one is in. */
+export const DRILL_HOME={smb:"opp-ned",maske:"grunnferdigheter"};
 const DATE=/^\d{4}-\d{2}-\d{2}$/;
 
 /** The practice record. Broken or blocked storage gives an empty record, never an error. */
@@ -35,7 +38,7 @@ function sessionHTML(item,index){
   const figure=figureFor(item.id);
   return `<li class="dy-ov" data-ov="${esc(item.id)}">
     <h2 class="dy-ov-head"><button type="button" class="dy-ov-toggle" id="${id}-button" aria-expanded="false" aria-controls="${id}-panel">
-      <span class="dy-ov-no">${n}</span><span class="dy-ov-title">${esc(item.title)}</span><span class="dy-ov-depth">${esc(item.depth)}</span>
+      <span class="dy-ov-no">${n}</span><span class="dy-ov-title">${esc(item.title)}</span><span class="dy-ov-depth">${esc(item.depth)}</span><img class="dy-ov-still" src="./assets/scenes/ovelse-${esc(item.id)}.webp" alt="" width="480" height="300" loading="lazy" decoding="async">
     </button></h2>
     <div class="dy-ov-panel" id="${id}-panel" role="region" aria-labelledby="${id}-button" hidden>
       <article class="dy-ov-session dy-ov-print-target">
@@ -57,6 +60,7 @@ function sessionHTML(item,index){
         <h3>Spørsmål etterpå</h3><ol class="dy-ov-questions">${item.questions.map(q=>`<li>${esc(q)}</li>`).join("")}</ol>
         <p class="dy-ov-print-only dy-ov-print-foot">${esc(SAFETY)} Kilde: ${esc(SOURCE.title)}, nivå 1.</p>
       </article>
+      <ul class="dy-crosslinks" aria-label="Se det i en figur">${(FIGURES[item.id]||[]).map(([part,del,name])=>`<li>${linkHTML(part,del,`Se figuren: ${name}`)}</li>`).join("")}</ul>
       <div class="dy-ov-actions">
         <button type="button" class="dy-button is-main dy-ov-done">Øvd på</button>
         <p class="dy-ov-last" role="status"></p>
@@ -68,18 +72,17 @@ function sessionHTML(item,index){
 }
 
 export function pageHTML(){
-  const body=`<section class="dy-ov-intro">
-      <p>Åtte økter i rekkefølge. Ta én om gangen, øv til den sitter, og gå videre først når du kan gjøre den rolig.</p>
+  const body=`<section class="dy-ov-ladder" aria-label="Øktene">
+      <ol class="dy-ov-list">${SESSIONS.map(sessionHTML).join("")}</ol>
+    </section>
+    <section class="dy-ov-intro">
       <p>${esc(SAFETY)}</p>
       <p>Originalen er <a href="${esc(SOURCE.url)}" rel="noopener">${esc(SOURCE.title)}</a>. Teksten her er skrevet på nytt.</p>
-    </section>
-    <section class="dy-ov-ladder" aria-label="Øktene">
-      <ol class="dy-ov-list">${SESSIONS.map(sessionHTML).join("")}</ol>
     </section>`;
-  return partHTML({id:"ovelser",title:"Øvelser",lead:"Åtte treningsøkter, fra pust og oppdrift til gassdeling.",body});
+  return partHTML({id:"ovelser",title:"Øvelser",lead:"Åtte økter fra pust til gassdeling. Ta én om gangen, alltid med makker.",body});
 }
 
-export function mount(root){
+export function mount(root,{del=""}={}){
   const storage=globalThis.localStorage;
   let done=readDone(storage);
   let open=null,anim=null,paused=false;
@@ -157,17 +160,21 @@ export function mount(root){
     print();
   };
 
+  // A link may name a session, or one of the drills inside it.
+  const drill=Object.hasOwn(DRILL_HOME,del)?del:"",session=drill?DRILL_HOME[drill]:SESSIONS.some(item=>item.id===del)?del:"";
+
   // The animated drills come from another module. Without it, the small drawing stays in view.
   let alive=true,stopDrills=null;
-  import("./driller.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28").then(module=>{
+  import("./driller.js?v=ec32913da418ec9165942448f548648e677b90a4").then(module=>{
     if(!alive||typeof module.mountDrills!=="function")return;
     const stop=module.mountDrills(root);
-    if(alive){stopDrills=typeof stop==="function"?stop:null;root.dataset.drills="yes"}
+    if(alive){stopDrills=typeof stop==="function"?stop:null;root.dataset.drills="yes";root.querySelector(`[data-dr-tab="${drill}"]`)?.click()}
     else if(typeof stop==="function")stop();
   }).catch(()=>{});
 
   root.addEventListener("click",onClick);
   paintAll();
+  if(session){setOpen(session);card(session)?.scrollIntoView({block:"start"})}
   return()=>{
     alive=false;
     root.removeEventListener("click",onClick);

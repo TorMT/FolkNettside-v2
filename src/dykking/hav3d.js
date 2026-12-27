@@ -1,6 +1,6 @@
 // The sea around the 3D drills: water that darkens downward, the surface seen from below, shafts of light,
 // a sand bottom with stones and weed, drifting specks and bubbles. The net of light is water-light.js.
-import {underWater} from "./water-light.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {underWater} from "./water-light.js?v=ec32913da418ec9165942448f548648e677b90a4";
 
 export const FLOOR=-2.6,SURFACE=4.6;
 // Written straight to the screen (no colour conversion), so these are the colours that are seen.
@@ -12,8 +12,8 @@ vec3 seaColour(vec3 d){
   return c+vec3(.16,.34,.38)*pow(max(d.y,0.),6.);
 }`;
 
-export function createSea(T,{seed=7}={}){
-  const group=new T.Group(),time={value:0},own=[];
+export function createSea(T,{seed=7,surface=SURFACE}={}){
+  const group=new T.Group(),time={value:0},own=[],level={value:surface};
   const keep=x=>{own.push(x);return x};
   let s=seed;const random=()=>(s=(s*16807)%2147483647)/2147483647;
   const V=(x,y,z)=>new T.Vector3(x,y,z);
@@ -37,13 +37,16 @@ export function createSea(T,{seed=7}={}){
     material.customProgramCacheKey=()=>"dy-water-sea";
     return material;
   }
-  const shader=(vertex,fragment,more={})=>keep(new T.ShaderMaterial({uniforms:{time},vertexShader:vertex,fragmentShader:`uniform float time;\n${GLSL}\n${fragment}`,...more}));
+  const shader=(vertex,fragment,more={})=>keep(new T.ShaderMaterial({uniforms:{time,level},vertexShader:vertex,fragmentShader:`uniform float time,level;\n${GLSL}\n${fragment}`,...more}));
   const add=(geometry,material)=>{const mesh=new T.Mesh(keep(geometry),material);mesh.frustumCulled=false;group.add(mesh);return mesh};
   const vertex=`varying vec3 vP;void main(){vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
 
   // Open water all round.
   const sky=add(new T.SphereGeometry(40,32,20),shader(vertex,`varying vec3 vP;void main(){vec3 d=normalize(vP-cameraPosition);
-    vec3 c=seaColour(d);float h=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);
+    vec3 c=seaColour(d);
+    // Seen from over the surface there is sky above the horizon.
+    if(cameraPosition.y>level)c=d.y>0.?mix(vec3(.72,.85,.9),vec3(.3,.55,.78),smoothstep(0.,.45,d.y)):mix(vec3(.55,.74,.8),vec3(.03,.23,.34),smoothstep(0.,.12,-d.y));
+    float h=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);
     gl_FragColor=vec4(c+(h-.5)/255.,1.);}`,{side:T.BackSide,depthWrite:false}));
   sky.renderOrder=-2;
 
@@ -53,8 +56,13 @@ export function createSea(T,{seed=7}={}){
     void main(){vec3 d=normalize(vP-cameraPosition);float l=length(vP.xz-cameraPosition.xz);
       float w=wave(vP.xz)*.6+wave(vP.xz*2.3+4.)*.4;
       vec3 c=mix(seaColour(d),vec3(.56,.83,.89),smoothstep(.05,.75,w)*exp(-l*.11));
-      gl_FragColor=vec4(c,1.);}`,{side:T.DoubleSide}));
-  top.position.y=SURFACE;
+      float alpha=1.;
+      if(cameraPosition.y>level){
+        float glint=smoothstep(.25,.8,w)*exp(-l*.05);
+        c=mix(mix(vec3(.035,.24,.34),vec3(.55,.74,.8),smoothstep(5.,30.,l)),vec3(.78,.91,.94),glint*.7);alpha=.86;
+      }
+      gl_FragColor=vec4(c,alpha);}`,{side:T.DoubleSide,transparent:true}));
+  top.position.y=surface;top.renderOrder=1;
 
   // Shafts of light: flat sheets that turn toward the camera and sway.
   const rayMaterial=shader(`varying vec2 vU;varying vec3 vP;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
@@ -67,7 +75,7 @@ export function createSea(T,{seed=7}={}){
   const rays=[...Array(9)].map((_,i)=>{
     const wide=.35+random()*.8,mesh=add(new T.PlaneGeometry(wide,9),rayMaterial);
     mesh.userData={x:(i-4)*1.5+random(),z:-2.5-random()*4.5,phase:random()*6};
-    mesh.position.set(mesh.userData.x,SURFACE-4.4,mesh.userData.z);
+    mesh.position.set(mesh.userData.x,surface-4.4,mesh.userData.z);
     return mesh;
   });
 
@@ -179,7 +187,7 @@ export function createSea(T,{seed=7}={}){
 
 // ---- Bubbles ----
 /** Where each bubble is, without any drawing. They grow as they rise and wobble on the way. */
-export function createBubbleModel(limit=420){
+export function createBubbleModel(limit=420,surface=SURFACE){
   let list=[],seed=11;const owed=new Map();
   const random=()=>(seed=(seed*16807)%2147483647)/2147483647;
   return {
@@ -203,7 +211,7 @@ export function createBubbleModel(limit=420){
         b.z+=Math.cos(b.age*6.1+b.phase)*wobble*delta*(1+b.age*.3);
         b.r*=1+delta*.09;
       }
-      list=list.filter(b=>b.age<b.life&&b.y<SURFACE).slice(-limit);
+      list=list.filter(b=>b.age<b.life&&b.y<surface).slice(-limit);
     },
     clear(){list=[];owed.clear()},
   };

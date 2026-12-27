@@ -1,4 +1,4 @@
-import {solveFrame2D} from "../structure/frame2d.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {solveFrame2D} from "../structure/frame2d.js?v=ec32913da418ec9165942448f548648e677b90a4";
 
 const fixturePromises=new Map();
 

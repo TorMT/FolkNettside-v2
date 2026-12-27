@@ -1,6 +1,6 @@
 // Buoyancy and balance on the technique page. A simple model: one litre of displaced water lifts one kilo.
-import {pressureAt,volumeAt} from "./dive-physics.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
-import {pose} from "./teknikk-dykker.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {pressureAt,volumeAt} from "./dive-physics.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {pose} from "./teknikk-dykker.js?v=ec32913da418ec9165942448f548648e677b90a4";
 
 export const NEED_LEAD=7,VEST_MAX=15;
 const round=v=>Math.round(v*1e6)/1e6;
@@ -53,3 +53,7 @@ export function balance(state){
   }
   return {g,b,angle:angle*180/Math.PI};
 }
+
+export const TASK={depth:8,slack:.5,seconds:10};
+/** The task "lie still at 8 m": how long it has been held after `seconds` more. It starts again if the diver leaves. */
+export const holdTask=(held,{depth,net},seconds)=>Math.abs(depth-TASK.depth)<=TASK.slack&&driftState(net)==="still"?Math.min(TASK.seconds,held+seconds):0;

@@ -1,5 +1,5 @@
 // Gas sharing in 3D. Diver a gives, diver b is out of gas. The texts come from driller-gass.js.
-import {diver,at,hand,look,cam,SUITS,comma} from "./driller3d-felles.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {diver,at,hand,look,cam,SUITS,comma} from "./driller3d-felles.js?v=ec32913da418ec9165942448f548648e677b90a4";
 
 // Distance from the middle to each diver's hips: apart at the start, an arm's length when handing over.
 const FAR=1.11,NEAR=.967;
@@ -10,11 +10,30 @@ const lined=(d,y)=>({aPos:[-d,y,-.11],bPos:[d,y,.11]});
 // `see` is what each step is about, and what nothing else may hide.
 export const gass3d={
   id:"gassdeling",crew:SUITS,long:0,
+  // On a narrow screen the camera goes further round and back, so neither diver is cut at the sides.
+  narrowTurn:-32,
+  // The signal itself is shown close, also on a narrow screen.
+  fitShare:s=>1-(s.slice||0),
+  // Two arrowheads and a stroke under the hand show which way it is drawn.
+  props(T){
+    const group=new T.Group(),material=new T.MeshBasicMaterial({color:"#ffb35c",depthTest:false,transparent:true,toneMapped:false});
+    const parts=[new T.CylinderGeometry(.006,.006,.3,8).rotateZ(Math.PI/2),new T.ConeGeometry(.024,.055,16).rotateZ(-Math.PI/2),new T.ConeGeometry(.024,.055,16).rotateZ(Math.PI/2)];
+    parts.forEach((g,i)=>{const mesh=new T.Mesh(g,material);mesh.position.x=[0,.17,-.17][i];mesh.renderOrder=7;group.add(mesh)});
+    return {group,
+      update(pose,s){
+        const d=pose.divers[1];
+        group.visible=(s.slice||0)>.05;material.opacity=s.slice||0;
+        group.position.copy(d.from("Bryst",0,-.215,.71));group.quaternion.copy(d.quat("Bryst"));
+      },
+      dispose(){parts.forEach(g=>g.dispose());material.dispose()},
+    };
+  },
+  fit:divers=>divers.flatMap(d=>[d.from("Hode",0,.07,.85),d.from("Hofte",0,0,0),d.from("Bryst",0,.3,0),d.at("LeggV"),d.at("LeggH")]),
   base:{...diver("a",{x:-FAR,yaw:90,pitch:20}),...diver("b",{x:FAR,yaw:-90,pitch:20}),aLook:look("other"),bLook:look("other"),
     cam:cam("mid",180,9,2.95),slice:0,ok:0,vent:0,water:0,purge:0},
   steps:[
     {see:["mouth:0","mouth:1"],keys:[{}]},
-    {see:["hand:1:R"],keys:[{...where(1.06),bR:hand("throat"),slice:1,cam:cam({bThroat:.8,aMouth:.2},222,4,1.9)}],move:1.6},
+    {see:["hand:1:R"],keys:[{...where(1.06),bR:hand("throat"),slice:1,cam:cam({bThroat:.85,aMouth:.15},232,-20,1.6)}],move:1.6},
     {see:["valve:0:0"],keys:[
       {...where(NEAR),slice:0,bR:hand("rest"),aR:hand("main"),cam:cam({aMain:.8,bMouth:.2},182,9,1.9)},
       {aMain:at("out")},

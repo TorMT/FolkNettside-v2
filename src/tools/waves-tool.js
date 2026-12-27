@@ -1,8 +1,8 @@
 /** Bølger og svingninger: linear waves and a system with one degree of freedom. */
-import {DEFAULTS,parseNumber,solveWave,solveSystem,solveHarmonic,timeResponse,timeWindow} from "./waves-core.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
-import {num,scaled,length} from "./waves-format.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
-import {mountWaveScene,mountChart,dlfSpec} from "./waves-view.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
-import {getKaTeX} from "../vendor/katex.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {DEFAULTS,parseNumber,solveWave,solveSystem,solveHarmonic,timeResponse,timeWindow} from "./waves-core.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {num,scaled,length} from "./waves-format.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {mountWaveScene,mountChart,dlfSpec} from "./waves-view.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {getKaTeX} from "../vendor/katex.js?v=ec32913da418ec9165942448f548648e677b90a4";
 
 // The style sheet belongs to this page only, so it is fetched with the module.
 if(typeof document!=="undefined"&&!document.querySelector("link[data-waves]"))await new Promise(done=>{

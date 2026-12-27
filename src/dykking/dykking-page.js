@@ -1,35 +1,41 @@
 // The front page of the diving section: one part per depth, with a gauge that
 // follows the reader down.
-import {createDiverScene} from "./hub-scene.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
-import {DIVE_SECTIONS,depthAtScroll,waterAt} from "./dykking-sections.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {createDiverScene} from "./hub-scene.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {railHTML} from "./dive-part.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {progressOf,resume,noteVisit} from "./portal-progress.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {DIVE_SECTIONS,depthAtScroll,waterAt} from "./dykking-sections.js?v=ec32913da418ec9165942448f548648e677b90a4";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const num=(value,digits)=>value.toLocaleString("nb-NO",{minimumFractionDigits:digits,maximumFractionDigits:digits});
 
 
-function sectionHTML(item){
+function sectionHTML(item,progress){
   return `<section class="dy-part" id="dy-${esc(item.id)}" data-dy-depth="${item.depth}" aria-labelledby="dy-${esc(item.id)}-title">
     <p class="dy-mark"><span>${item.depth} m</span></p>
     <div class="dy-text">
       <h2 id="dy-${esc(item.id)}-title">${esc(item.title)}</h2>
       <p>${esc(item.lead)}</p>
       ${item.route?`<button class="dy-open" type="button" data-go="${esc(item.route)}">${esc(item.action||"Åpne")}</button>`:'<p class="dy-soon">Under arbeid</p>'}
+      ${progress[item.id]?.text?`<p class="dy-progress">${esc(progress[item.id].text)}</p>`:""}
     </div>
     <ul>${item.points.map(point=>`<li>${esc(point)}</li>`).join("")}</ul>
   </section>`;
 }
 
 export function dykkingPageHTML(){
+  const progress=progressOf(),on=resume();
   return `<main class="dy dy-hub" id="main" tabindex="-1" lang="nb">
+    ${railHTML()}
     <header class="dy-top"><h1>Dykking</h1>
-      <p>Kart, utstyr, teknikk og øving til eksamen på ett sted. Bla nedover, så følger dykkeren og måleren dybden.</p></header>
+      <p>Kart, utstyr, teknikk og øving til eksamen på ett sted. Bla nedover, så følger dykkeren og måleren dybden.</p>
+      ${on?`<a class="dy-resume" href="${esc(on.href)}">Fortsett der du slapp <span>${esc(on.text)}</span></a>`:""}</header>
     <div class="dy-scene" data-dy-scene aria-hidden="true"><img src="./assets/scenes/dykking-dykker.webp" alt="" decoding="async"><canvas data-dy-diver></canvas><canvas data-dy-breath></canvas></div>
     <div class="dy-water">
       <div class="dy-gauge" aria-hidden="true">
         <svg viewBox="0 0 120 120"><circle class="dy-full" cx="60" cy="60" r="52"/><circle class="dy-air" cx="60" cy="60" r="52" data-dy-air/></svg>
         <p><strong data-dy-now>0 m</strong><span data-dy-bar>1,0 bar</span><span data-dy-litre>1 liter luft blir 1,00 liter</span></p>
       </div>
-      <div class="dy-parts">${DIVE_SECTIONS.map(sectionHTML).join("")}</div>
+      <div class="dy-parts">${DIVE_SECTIONS.map(item=>sectionHTML(item,progress)).join("")}</div>
       <p class="dy-plan">Siden er laget for repetisjon og erstatter ikke kurs eller instruktør. Følg det du har lært, og dykk innenfor sertifikatet ditt.</p>
     </div>
   </main>`;
@@ -54,6 +60,15 @@ export function mountDykkingPage(root){
   return ()=>{removeEventListener("scroll",queue);removeEventListener("resize",queue);cancelAnimationFrame(frame);diver.stop()};
 }
 
+/** Swipes the rail so the reader's own part is in the middle. */
+export function centreRail(root){
+  const list=root.querySelector(".dy-rail ol"),here=list?.querySelector(".is-here");
+  if(here)list.scrollLeft+=here.getBoundingClientRect().left-list.getBoundingClientRect().left-(list.clientWidth-here.offsetWidth)/2;
+}
+
+/** The piece named in a link, #/dykking/utstyr?del=vest, or "". */
+export const pieceOf=hash=>new URLSearchParams(String(hash).split("?")[1]||"").get("del")?.match(/^[a-z-]+$/)?.[0]||"";
+
 /** Loads one page under /dykking with its style. */
 export async function loadDivePart(part){
   const page=await import(`./${part}.js`),href=`./assets/dykking-${part}.css`;
@@ -61,5 +76,15 @@ export async function loadDivePart(part){
     const link=Object.assign(document.createElement("link"),{rel:"stylesheet",href});
     await new Promise(done=>{link.onload=link.onerror=done;document.head.append(link)});
   }
-  return page;
+  return {pageHTML:page.pageHTML,mount(root){
+    const del=pieceOf(location.hash);
+    // A new page starts at the top; the old one may have been read to the bottom.
+    scrollTo(0,0);
+    const done=page.mount(root,{del});
+    const piece=del?root.querySelector(`#dy-${part}-${del}, #dy-t-${del}`):null;
+    noteVisit(part,del,(piece&&(piece.matches("h2")?piece:piece.querySelector("h2"))?.textContent.trim())||root.querySelector(`[data-ov="${del}"] .dy-ov-title`)?.textContent||root.querySelector(`[data-tab="${del}"]`)?.textContent||{smb:"Bøye og spole",maske:"Tømme masken"}[del]||"");
+    centreRail(root);
+    piece?.scrollIntoView({block:"start"});
+    return done;
+  }};
 }

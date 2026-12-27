@@ -1,19 +1,32 @@
 // The equipment page: what each part does, shown in drawings the reader can work.
-import {PART_NOTE,figureHTML,mountFigure,animate,reducedMotion,num,esc} from "./dive-part.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
-import {gearStageHTML,mountGearStage} from "./gear-stage.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
-import {pressureAt,volumeAt} from "./dive-physics.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
-import {airPlace,valveWorks,twinset,VALVES} from "./utstyr-logic.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
-import {VEST_PARTS,vestPoint,VALVE_TEXT,AIR_TEXT} from "./utstyr-data.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
-import {vestSVG,wingPath,jacketPath,leadPath,FLOW} from "./utstyr-vest.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
-import {diverSceneSVG,diverMarkup,badgeMarkup,valveAt} from "./utstyr-diver.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
-import {steps,mark,gearHTML,mountGear} from "./utstyr-gear.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
-import {secondStageSVG,firstStageSVG,drysuitSVG,suitPath,twinsetSVG} from "./utstyr-art.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {PART_NOTE,railHTML,figureHTML,mountFigure,animate,reducedMotion,num,esc} from "./dive-part.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {gearStageHTML,mountGearStage} from "./gear-stage.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {GEAR_SCENES} from "./gear-scenes.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {noteGear,noteVisit} from "./portal-progress.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {nextHTML,drillHTML,linkTo} from "./portal-links.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {pressureAt,volumeAt} from "./dive-physics.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {airPlace,valveWorks,twinset,VALVES} from "./utstyr-logic.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {VEST_PARTS,vestPoint,VALVE_TEXT,AIR_TEXT} from "./utstyr-data.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {vestSVG,wingPath,jacketPath,leadPath,FLOW} from "./utstyr-vest.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {diverSceneSVG,diverMarkup,badgeMarkup,valveAt} from "./utstyr-diver.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {steps,mark,gearHTML,mountGear} from "./utstyr-gear.js?v=ec32913da418ec9165942448f548648e677b90a4";
+import {secondStageSVG,firstStageSVG,drysuitSVG,suitPath,twinsetSVG} from "./utstyr-art.js?v=ec32913da418ec9165942448f548648e677b90a4";
 
 const button=(name,value,text,pressed)=>`<button type="button" class="dy-button" data-dy-${name}="${value}"${pressed===undefined?"":` aria-pressed="${pressed}"`}>${text}</button>`;
 const row=(label,buttons)=>`<div class="dy-utstyr-row" role="group" aria-label="${label}">${buttons}</div>`;
-const section=(id,title,lead,body)=>`<section class="dy-utstyr-${id}-part" id="dy-utstyr-${id}" aria-labelledby="dy-utstyr-${id}-title"><h2 id="dy-utstyr-${id}-title" tabindex="-1">${title}</h2><p>${lead}</p>${body}</section>`;
+// A drawing stays closed until it is opened from the part it belongs to.
+const section=(id,title,lead,body)=>`<section class="dy-utstyr-panel dy-utstyr-${id}-part" id="dy-utstyr-${id}" data-dy-panel="${id}" aria-labelledby="dy-utstyr-${id}-title" hidden><div class="dy-utstyr-head"><h2 id="dy-utstyr-${id}-title" tabindex="-1">${title}</h2><button type="button" class="dy-button" data-dy-close aria-label="Lukk ${title}">Lukk</button></div><p>${lead}</p>${body}</section>`;
+/** The drawings, the 3D scenes they are opened from, and what the button says. */
+export const DRAWINGS=[["valve","Finn ventilen som ligger høyest",["dykker","vest"]],["vest","Vingevest eller jakkevest",["vest"]],["reg","Se ventilen åpne og lukke",["pusteventil"]],
+  ["suit","Prøv tørrdrakten",["dykker"]],["lead","Løs ut blyet",["dykker","vest"]],["twin","Steng kraner",["dobbeltsett"]],
+  ["fins","Spark med finnene",["maske"]],["instruments","Les av og sett kurs",["instrumenter"]]];
+const menuHTML=`<nav class="dy-utstyr-menu" aria-label="Prøv selv"><h2>Prøv selv</h2><div class="dy-utstyr-row">${DRAWINGS.map(([id,name,scenes])=>`<button type="button" class="dy-button" data-dy-draw="${id}" data-scenes="${scenes.join(" ")}" aria-controls="dy-utstyr-${id}" aria-expanded="false"${scenes.includes("dykker")?"":" hidden"}>${name}</button>`).join("")}${
+  // What the 3D training shows better has no drawing here.
+  GEAR_SCENES.filter(scene=>scene.drill3d).map(scene=>`<a class="dy-button dy-utstyr-go" data-scenes="${scene.id}" href="${linkTo("ovelser",scene.drill3d)}" hidden>${scene.toText}</a>`).join("")}</div></nav>`;
 const split=(drawing,side)=>`<div class="dy-utstyr-split"><div class="dy-utstyr-stage">${drawing}</div><div>${side}</div></div>`;
 const pause='<button type="button" class="dy-button" data-dy-pause aria-pressed="false" hidden>Pause</button>';
+
+const VEST_DRILLS={inflate:"opp-ned",deflate:"opp-ned",shoulder:"opp-ned",bottom:"opp-ned",weight:"trim"};
 
 const BREATH={
   in:["Du suger. Trykket i huset faller, og membranen bøyes inn.","Membranen trykker på hevarmen.","Hevarmen drar pluggen fra setet.","Luften strømmer til munnen."],
@@ -23,7 +36,7 @@ const BREATH={
 export function pageHTML(){
   const points=VEST_PARTS.map(part=>vestPoint(part,"wing"));
   const body=
-    section("vest","Vingevest eller jakkevest","Bytt vest, og trykk på et tall for å se lufta gå inn og ut. Dykkeren vises forfra, så dykkerens venstre side er til høyre.",
+    section("vest","Vingevest eller jakkevest","Jakkevesten har luft rundt livet, vingen bare på ryggen. Bytt vest, og trykk på et tall. Dykkeren vises forfra, så dykkerens venstre side er til høyre.",
       row("Type vest",button("vest","wing","Vingevest",true)+button("vest","jacket","Jakkevest",false))+
       figureHTML({id:"utstyr-vest",label:"Delene på vesten",svg:vestSVG(),points})+
       row("Vis igjen",button("replay","1","Vis bevegelsen igjen")))+
@@ -35,7 +48,6 @@ export function pageHTML(){
       `<h3>Andretrinnet</h3>${split(secondStageSVG(),`${row("Pust",button("breath","in","Pust inn")+button("breath","out","Pust ut"))}
         <p class="dy-utstyr-answer" data-dy-breath-text aria-live="polite"></p>
         ${steps("breath",BREATH.in)}
-        <p>Delene: slangen nede til venstre, ventilsetet med en plugg, fjær, hevarm, membran mot vannet, munnstykke og utåndingsventil nederst.</p>
         <h3>Ventiltype og feil</h3>${row("Ventiltype",button("design","down","Medstrøms",true)+button("design","up","Motstrøms",false))}
         ${row("Feil",button("fail","1","Førstetrinnet gir for høyt trykk",false)+pause)}
         <p data-dy-design-text></p>`)}
@@ -56,8 +68,8 @@ export function pageHTML(){
         <p class="dy-utstyr-answer" data-dy-twin-text aria-live="polite"></p>
         <p>Her går høyre side til hovedpusteventilen og venstre til reserven. Slanger til vest, drakt og manometer er utelatt.</p>`))+
     gearHTML(section);
-  return `<main class="dy dy-page dy-page-utstyr" id="main" tabindex="-1" lang="nb">${gearStageHTML()}
-    <div class="dy-page-body">${body}</div><p class="dy-page-note">${PART_NOTE}</p></main>`;
+  return `<main class="dy dy-page dy-page-utstyr" id="main" tabindex="-1" lang="nb">${railHTML("utstyr")}${gearStageHTML()}
+    <div class="dy-page-body">${menuHTML}${body}</div>${nextHTML("utstyr")}<p class="dy-page-note">${PART_NOTE}</p></main>`;
 }
 
 const bubbles=(at,time,count=7,rise=110)=>Array.from({length:count},(_,i)=>{
@@ -66,7 +78,7 @@ const bubbles=(at,time,count=7,rise=110)=>Array.from({length:count},(_,i)=>{
 }).join("");
 const towards=(value,target,step)=>value<target?Math.min(target,value+step):Math.max(target,value-step);
 
-export function mount(root){
+export function mount(root,{del=""}={}){
   const calm=reducedMotion(),cleanups=[],one=selector=>root.querySelector(selector),all=selector=>[...root.querySelectorAll(selector)];
   const listen=(target,type,handler)=>{target.addEventListener(type,handler);cleanups.push(()=>target.removeEventListener(type,handler))};
   const press=(name,handler)=>all(`[data-dy-${name}]`).forEach(element=>listen(element,"click",()=>handler(element.getAttribute(`data-dy-${name}`),element)));
@@ -75,9 +87,29 @@ export function mount(root){
 
   vest();valves();regulator();suit();twin();
   mountGear({one,listen,press,choose,loop,calm});
-  cleanups.push(mountGearStage(root,{onJump:id=>{
-    const target=one(`#dy-utstyr-${id}`);
-    target.scrollIntoView({behavior:calm?"auto":"smooth",block:"start"});target.querySelector("h2,h3").focus({preventScroll:true});
+  const panels=all("[data-dy-panel]"),menu=all("[data-dy-draw]");
+  const open=(id,move=true)=>{
+    for(const panel of panels)panel.hidden=panel.dataset.dyPanel!==id;
+    for(const item of menu)item.setAttribute("aria-expanded",String(item.dataset.dyDraw===id));
+    const panel=id&&one(`#dy-utstyr-${id}`);
+    if(!panel||!move)return;
+    noteVisit("utstyr",id,panel.querySelector("h2").textContent);
+    panel.scrollIntoView({behavior:calm?"auto":"smooth",block:"start"});panel.querySelector("h2").focus({preventScroll:true});
+  };
+  const offer=scene=>{for(const item of all(".dy-utstyr-menu [data-scenes]"))item.hidden=!item.dataset.scenes.split(" ").includes(scene)};
+  // Old links to a drawing that is gone open the equipment it belonged to.
+  const piece={smb:"boye",mask:"maske"}[del]||del;
+  const linked=DRAWINGS.find(([id])=>id===del),start=linked?linked[2].at(-1):GEAR_SCENES.some(item=>item.id===piece)?piece:"";
+  if(start){offer(start);open(linked?del:"",false)}
+  press("draw",(id,element)=>{
+    if(element.getAttribute("aria-expanded")==="true")open("");else open(id);
+  });
+  press("close",()=>{const from=menu.find(item=>item.getAttribute("aria-expanded")==="true");open("");from?.focus()});
+  cleanups.push(mountGearStage(root,{start,onJump:id=>open(id),onUse:scene=>{
+    noteGear(scene.id);offer(scene.id);
+    // A drawing from another piece of equipment is put away when the reader moves on.
+    const shown=menu.find(item=>item.getAttribute("aria-expanded")==="true");
+    if(shown&&shown.hidden)open("",false);
   }}));
   return ()=>cleanups.splice(0).forEach(done=>done());
 
@@ -105,7 +137,10 @@ export function mount(root){
       if(calm)level=target;
       player?.redraw();
     };
-    const api=mountFigure(root,"utstyr-vest",points,{start:null,onSelect:point=>{current=point.id;play(point.action)}});
+    const api=mountFigure(root,"utstyr-vest",points,{start:null,onSelect:point=>{
+      current=point.id;play(point.action);
+      figure.querySelector(".dy-explain").insertAdjacentHTML("beforeend",drillHTML(VEST_DRILLS[point.id]));
+    }});
     cleanups.push(api.destroy);
     const setType=value=>{
       type=value;choose("vest",value);figure.classList.toggle("is-jacket",value==="jacket");
@@ -179,7 +214,7 @@ export function mount(root){
       if(breath)shown=breath;
       root.querySelectorAll('[data-dy-steps="breath"] li').forEach((item,i)=>item.textContent=BREATH[shown][i]);
       one("[data-dy-breath-text]").textContent=failed
-        ?(design==="down"?"Fri strøm: trykket skyver pluggen opp, og luften strømmer til du gjør noe. Det bruser, men du har fortsatt luft å puste av."
+        ?(design==="down"?"Fri strøm: trykket skyver pluggen opp, og luften strømmer til du gjør noe. Det bruser, men du har fortsatt luft. Pust av strømmen, gi tegn til makkeren og avslutt dykket."
           :"Trykket holder pluggen mot setet, så ventilen stenger. Uten en overtrykksventil ville slangen kunne sprenge. Her åpner overtrykksventilen på slangen.")
         :breath==="in"?"Du suger. Membranen bøyes inn, hevarmen åpner ventilen, og luft strømmer til munnstykket."
         :breath==="out"?"Membranen går tilbake, fjæra stenger ventilen, og utåndingen går ut gjennom flappen nederst.":"Trykk på Pust inn eller Pust ut.";

@@ -1,6 +1,6 @@
 // Clearing a half full mask in 3D. The water is a body of its own inside the mask with a level surface.
 // The texts come from driller-maske.js.
-import {diver,hand,look,cam,SUITS} from "./driller3d-felles.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {diver,hand,look,cam,SUITS} from "./driller3d-felles.js?v=ec32913da418ec9165942448f548648e677b90a4";
 
 export const maske3d={
   id:"maske",crew:[SUITS[0]],
@@ -13,7 +13,7 @@ export const maske3d={
     {see:["mask"],keys:[{blow:1,cam:cam("face",-20,30,.5)},{water:.22},{water:0}],move:1.7,hold:2},
     {see:["mask"],keys:[{blow:0,aLook:look("ahead"),cam:cam("face",-28,12,.66)},{aL:hand("rest"),cam:cam("face",-34,10,1.5)}],move:1.3},
   ],
-  hud:s=>s.water>.01?`Vann i maska: ${s.blow>.5?"på vei ut":s.water>.4?"halvfull":"renner inn"}`:"Maska er tom",
+  hud:s=>s.water>.01?`Vann i masken: ${s.blow>.5?"på vei ut":s.water>.4?"halvfull":"renner inn"}`:"Masken er tom",
 };
 
 // ---- The water inside the mask ----

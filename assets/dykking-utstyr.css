@@ -28,7 +28,6 @@
 .dy-utstyr-valve{fill:#062230;stroke:#fff}.dy-utstyr-valve.is-on{fill:#ffb35c;stroke:#ffb35c}
 .dy-utstyr-pulse{stroke:#ffb35c}
 .dy-utstyr-cell{fill:#ffb35c;stroke:none;opacity:.85}
-.dy-utstyr-beam{fill:rgb(255 255 255/.18)}
 .dy-utstyr-leak{stroke:#ffb35c;stroke-width:5}
 [data-part].is-on .dy-utstyr-rim,[data-part].is-on .dy-utstyr-gear,[data-part].is-on .dy-utstyr-metal,[data-part].is-on .dy-utstyr-line,[data-part].is-on.dy-utstyr-key{stroke:#ffb35c}
 [data-part].is-on .dy-utstyr-gear,[data-part].is-on.dy-utstyr-key{fill:#7a4a1c}
@@ -40,9 +39,6 @@
 
 .dy-utstyr-cloth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:16px}
 .dy-utstyr-cloth figure{margin:0}.dy-utstyr-cloth svg{display:block;width:100%;height:auto}.dy-utstyr-cloth figcaption{font-size:15px}
-.dy-utstyr-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px}
-.dy-utstyr-cards svg{display:block;width:100%;max-width:260px;height:auto;margin-bottom:14px;border-radius:10px}
-.dy-utstyr-cards .dy-utstyr-water{opacity:.45}
 @media(max-width:760px){
   .dy-utstyr-split,.dy-utstyr-vest-part .dy-figure,.dy-utstyr-cloth{grid-template-columns:minmax(0,1fr)}
 }
@@ -57,21 +53,20 @@
 .dy-utstyr-steps li{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;padding:7px 0;color:#c3dbe6;counter-increment:step}
 .dy-utstyr-steps li::before{content:counter(step);display:grid;place-items:center;width:26px;height:26px;border:2px solid currentColor;border-radius:50%;font-size:14px;font-weight:700}
 .dy-utstyr-steps li.is-on{color:#fff}.dy-utstyr-steps li.is-on::before{border-color:#ffb35c;background:#ffb35c;color:#23150a}
-.dy-utstyr-more-part article{padding:34px 0 0}
 .dy-utstyr-scene{border-radius:14px;background:#0a4560}.dy-utstyr-stage>svg.dy-utstyr-scene{overflow:hidden}
 .dy-utstyr-face{fill:#1b5d78;stroke:#8fbdd0;stroke-width:2.5;stroke-linejoin:round}
-.dy-utstyr-glass{fill:rgb(255 255 255/.08);stroke:#fff;stroke-width:3;stroke-linejoin:round}
-.dy-utstyr-wet{fill:#2ba3d4;opacity:.8}
-.dy-utstyr-rope{fill:none;stroke:#fff;stroke-width:2}
 .dy-utstyr-arrow{fill:none;stroke:#ffb35c;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .dy-utstyr-north{fill:#ffb35c}.dy-utstyr-south{fill:#fff}
 .dy-utstyr-readout{fill:#fff;font-size:24px;font-weight:700;text-anchor:middle;font-variant-numeric:tabular-nums}
 .dy-utstyr-low{fill:none;stroke:#ffb35c;stroke-width:9}
-.dy-utstyr-stage>svg.dy-utstyr-compass{max-width:340px}.dy-utstyr-stage>svg.dy-utstyr-mask{max-width:420px}
-.dy-utstyr-split.is-wide{grid-template-columns:minmax(0,1fr)}.dy-utstyr-stage>svg.dy-utstyr-buoy,.dy-utstyr-stage>svg.dy-utstyr-weights{max-width:760px}
-.dy-utstyr-depth{fill:#fff;font-size:32px;font-weight:700;font-variant-numeric:tabular-nums}
-.dy-utstyr-skin{fill:#1b5d78;stroke:#e8f4fa;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
-.dy-utstyr-drop{fill:#8fdcf5}
+.dy-utstyr-stage>svg.dy-utstyr-compass{max-width:340px}
+.dy-utstyr-menu{padding-top:22px}
+.dy-page-utstyr .dy-utstyr-menu h2{font-size:24px}
+.dy-utstyr-menu [aria-expanded=true]{border-color:#ffb35c;background:#ffb35c;color:#23150a}
+.dy-utstyr-menu [hidden]{display:none}.dy-utstyr-go{display:inline-flex;align-items:center;box-sizing:border-box;text-decoration:none}
+.dy-utstyr-panel{padding-top:18px;border-top:2px solid rgb(255 255 255/.28)}
+.dy-utstyr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.dy-utstyr-split.is-wide{grid-template-columns:minmax(0,1fr)}.dy-utstyr-stage>svg.dy-utstyr-weights{max-width:760px}
 .dy-utstyr-readout.is-small{font-size:19px}
 /* The 3D stage at the top (src/dykking/gear-stage.js). The frame comes from project-scene.css. */
 .dy-page-utstyr{padding-top:0;overflow-x:clip}
@@ -94,3 +89,5 @@
 .dg .ps-apart{margin-top:10px}
 @media(min-width:761px){.dg .ps-features{max-height:max(300px,calc(100vh - 520px));overflow-y:auto;padding-right:12px;scrollbar-width:thin;scrollbar-color:rgb(255 255 255/.4) transparent}}
 #dg-title:focus{outline:none}
+/* Short names in the row of equipment still need a full target. */
+.dy-page-utstyr .ps-others button{min-width:44px}

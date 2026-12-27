@@ -1,4 +1,4 @@
-import {pythonUploadPaths} from "./python-folder-paths.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {pythonUploadPaths} from "./python-folder-paths.js?v=ec32913da418ec9165942448f548648e677b90a4";
 
 /** "Legg til filer": put files the visitor picks into the Python workspace. */
 export function addFilesControl(input,{session,folder=false,onAdded=()=>{},onFailed=()=>{}}){

@@ -1,4 +1,4 @@
-import {applyBookBasis} from "./coolprop-core.js?v=6c2829a8a8d18bd7e9474fc768995277cfbada28";
+import {applyBookBasis} from "./coolprop-core.js?v=ec32913da418ec9165942448f548648e677b90a4";
 
 export const DIAGRAM_TYPES={
   "log-ph":{id:"log-ph",label:"log P-h",xLabel:"Spesifikk entalpi h (kJ/kg)",yLabel:"Trykk P (bar)",logY:true},
