@@ -199,8 +199,8 @@ export const move=(mesh,dx=0,dy=0,dz=0)=>({v:mesh.v.map(([x,y,z])=>[x+dx,y+dy,z+
 /* ---------- letters ---------- */
 /* Own 5 x 7 letters, one number per row, bit 4 to the left. */
 const FONT={A:"ehhvhhh",B:"uhhuhhu",C:"ehggghe",D:"uhhhhhu",E:"vgguggv",F:"vgguggg",G:"ehgnhhf",H:"hhhvhhh",I:"e44444e",J:"72222ic",K:"hikokih",L:"ggggggv",
-  M:"hrllhhh",N:"hhpljhh",O:"ehhhhhe",P:"uhhuggg",Q:"ehhhlid",R:"uhhukih",S:"fgge11u",T:"v444444",U:"hhhhhhe",V:"hhhhha4",W:"hhhllla",X:"hha4ahh",Y:"hha4444",Z:"v1248gv",
-  "Æ":"famvmmn","Ø":"dijlphm".replace("m","m"),"Å":"4a4ehvh",0:"ehjlphe",1:"4c4444e",2:"eh1248v",3:"v2421he",4:"26aiv22",5:"vgu11he",6:"68guhhe",7:"v124888",8:"ehhehhe",9:"ehhf12c",
+  M:"hrllhhh",N:"hhpljhh",O:"ehhhhhe",P:"uhhuggg",Q:"ehhhlid",R:"uhhukih",S:"fgge11u",T:"v444444",U:"hhhhhhe",V:"hhhhaa4",W:"hhhllla",X:"hha4ahh",Y:"hha4444",Z:"v1248gv",
+  "Æ":"fkkvkkn","Ø":"dijlphm","Å":"4a4ehvh",0:"ehjlphe",1:"4c4444e",2:"eh1248v",3:"v2421he",4:"26aiv22",5:"vgu11he",6:"68guhhe",7:"v124888",8:"ehhehhe",9:"ehhf12c",
   "-":"000e000",".":"00000cc","/":"0122480"," ":"0000000"};
 const rows=char=>[...(FONT[char]||FONT["-"])].map(c=>parseInt(c,32));
 export const textWidth=(text,px)=>(text.length*6-1)*px;

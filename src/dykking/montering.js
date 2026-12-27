@@ -564,7 +564,7 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
       if(part.hose)for(const mesh of part.meshes)drawPart(mesh,state.drawn);
       // Without movement the mark stays, so it is still clear what is new.
       const colour=step.red?.includes(name)?RED:step.green?.includes(name)?GREEN:ACCENT;
-      const glow=colour!==ACCENT?.75:lit.has(name)?.34:fresh.has(name)?(still()?.34:.5*pulse):0;
+      const glow=colour!==ACCENT?.75:lit.has(name)?.34:fresh.has(name)&&!step.plain?(still()?.34:.5*pulse):0;
       const cut=step.cut?.includes(name)&&!laid?1:0;
       const faint=ghost.has(name);
       for(const material of part.mats){
