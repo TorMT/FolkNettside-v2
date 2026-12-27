@@ -1,73 +1,67 @@
-// The front page of the diving section: one part per depth, with a gauge that
-// follows the reader down.
+// The front page of the diving section: the 3D diver over the whole first screen, an index of the
+// pages, and a small gauge for pressure and air volume.
 import {createDiverScene} from "./hub-scene.js";
-import {railHTML} from "./dive-part.js";
+import {PART_NOTE} from "./dive-part.js";
 import {progressOf,resume,noteVisit,trainingOf} from "./portal-progress.js";
-import {DIVE_SECTIONS,depthAtScroll,waterAt} from "./dykking-sections.js";
+import {DIVE_GROUPS,sectionOf,waterAt} from "./dykking-sections.js";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const num=(value,digits)=>value.toLocaleString("nb-NO",{minimumFractionDigits:digits,maximumFractionDigits:digits});
-
 
 /** The next session on the reader's level, once they have begun. */
 function onwardHTML(){
   const {level,next,after,started}=trainingOf();
   if(!started||(!next&&!after))return "";
   const to=next?next.id:after.id,text=next?`Neste økt på ${level.name}: ${next.title}`:`Alle øktene på ${level.name} er øvd på. Se ${after.name}`;
-  return `<p class="dy-onward"><a class="dy-link" href="#/dykking/ovelser?del=${esc(to)}">${esc(text)}</a></p>`;
+  return `<a class="dy-onward" href="#/dykking/ovelser?del=${esc(to)}">${esc(text)}</a>`;
 }
 
-function sectionHTML(item,progress){
-  return `<section class="dy-part" id="dy-${esc(item.id)}" data-dy-depth="${item.depth}" aria-labelledby="dy-${esc(item.id)}-title">
-    <p class="dy-mark"><span>${item.depth} m</span></p>
-    <div class="dy-text">
-      <h2 id="dy-${esc(item.id)}-title">${esc(item.title)}</h2>
-      <p>${esc(item.lead)}</p>
-      ${item.route?`<button class="dy-open" type="button" data-go="${esc(item.route)}">${esc(item.action||"Åpne")}</button>`:'<p class="dy-soon">Under arbeid</p>'}
-      ${progress[item.id]?.text?`<p class="dy-progress">${esc(progress[item.id].text)}</p>`:""}
-      ${item.part==="ovelser"?onwardHTML():""}
-    </div>
-    <ul>${item.points.map(point=>`<li>${esc(point)}</li>`).join("")}</ul>
-  </section>`;
+function indexHTML(progress){
+  return DIVE_GROUPS.map(([group,name,ids])=>`<section aria-labelledby="dy-group-${group}"><h2 id="dy-group-${group}">${name}</h2><ul>${ids.map(sectionOf).map(item=>`<li style="--dy-tone:${item.accent}">
+      <a href="#${item.route}" data-dy-look="${item.id}"><strong>${esc(item.short==="Kart"?item.title:item.short)}</strong><span>${esc(item.line)}</span>${progress[item.id]?.text&&item.id!=="forstehjelp"?`<small>${esc(progress[item.id].text)}</small>`:""}</a>${item.id==="ovelser"?onwardHTML():""}</li>`).join("")}</ul></section>`).join("");
 }
 
 export function dykkingPageHTML(){
   const progress=progressOf(),on=resume();
   return `<main class="dy dy-hub" id="main" tabindex="-1" lang="nb">
-    ${railHTML()}
-    <header class="dy-top"><h1>Dykking</h1>
-      <p>Kart, utstyr, teknikk og øving til eksamen på ett sted. Bla nedover, så følger dykkeren og måleren dybden.</p>
-      <a class="dy-first-aid" href="#/dykking/forstehjelp">Førstehjelp ved ulykke</a>
-      ${on?`<a class="dy-resume" href="${esc(on.href)}">Fortsett der du slapp <span>${esc(on.text)}</span></a>`:""}</header>
-    <div class="dy-scene" data-dy-scene aria-hidden="true"><img src="./assets/scenes/dykking-dykker.webp" alt="" decoding="async"><canvas data-dy-diver></canvas><canvas data-dy-breath></canvas></div>
-    <div class="dy-water">
-      <div class="dy-gauge" aria-hidden="true">
-        <svg viewBox="0 0 120 120"><circle class="dy-full" cx="60" cy="60" r="52"/><circle class="dy-air" cx="60" cy="60" r="52" data-dy-air/></svg>
-        <p><strong data-dy-now>0 m</strong><span data-dy-bar>1,0 bar</span><span data-dy-litre>1 liter luft blir 1,00 liter</span></p>
-      </div>
-      <div class="dy-parts">${DIVE_SECTIONS.map(item=>sectionHTML(item,progress)).join("")}</div>
-      <p class="dy-plan">Siden er laget for repetisjon og erstatter ikke kurs eller instruktør. Følg det du har lært, og dykk innenfor sertifikatet ditt.</p>
+    <div class="dy-first">
+      <div class="dy-scene" data-dy-scene aria-hidden="true"><img src="./assets/scenes/dykking-dykker.webp" alt="" decoding="async"><canvas data-dy-diver></canvas><canvas data-dy-breath></canvas></div>
+      <header class="dy-top"><h1>Dykking</h1>
+        <p>Teori, utstyr og øving for sportsdykkere, samlet på ett sted.</p>
+        <div class="dy-top-ways"><a class="dy-first-aid" href="#/dykking/forstehjelp">Førstehjelp, ring 113</a>
+        ${on?`<a class="dy-resume" href="${esc(on.href)}">Fortsett der du slapp <span>${esc(on.text)}</span></a>`:""}</div></header>
+      <nav class="dy-index" aria-label="Sidene i Dykking">${indexHTML(progress)}</nav>
     </div>
+    <section class="dy-depth" aria-labelledby="dy-depth-title">
+      <div><h2 id="dy-depth-title">Trykk og luft</h2>
+        <p>Trykket øker med én bar for hver tiende meter. En ballong med én liter luft fra overflaten blir mindre jo dypere du tar den.</p>
+        <label class="dy-control"><span>Dybde <output data-dy-now>10 m</output></span><input type="range" min="0" max="40" step="1" value="10" data-dy-depth></label></div>
+      <div class="dy-gauge">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="dy-full" cx="60" cy="60" r="52"/><circle class="dy-air" cx="60" cy="60" r="${(52*Math.cbrt(.5)).toFixed(1)}" data-dy-air/></svg>
+        <dl aria-live="polite"><div><dt>Trykk</dt><dd data-dy-bar>2,0 bar</dd></div><div><dt>1 liter luft blir</dt><dd data-dy-litre>0,50 liter</dd></div></dl>
+      </div>
+    </section>
+    <p class="dy-plan">${PART_NOTE}</p>
   </main>`;
 }
 
 export function mountDykkingPage(root){
-  const parts=[...root.querySelectorAll("[data-dy-depth]")],find=name=>root.querySelector(`[data-dy-${name}]`);
+  const find=name=>root.querySelector(`[data-dy-${name}]`),slider=find("depth"),index=root.querySelector(".dy-index");
   const air=find("air"),now=find("now"),bar=find("bar"),litre=find("litre");
   const diver=createDiverScene(find("scene"));
-  let frame=0;
   const draw=()=>{
-    frame=0;
-    const line=innerHeight*.45,stops=parts.map(part=>({depth:Number(part.dataset.dyDepth),top:part.getBoundingClientRect().top}));
-    const depth=depthAtScroll(line,stops),{pressure,litres}=waterAt(depth);
+    const depth=Number(slider.value),{pressure,litres}=waterAt(depth);
     // The area of a ball follows its radius, its volume the cube of it.
     air.setAttribute("r",(52*Math.cbrt(litres)).toFixed(1));
-    diver.show(DIVE_SECTIONS[parts.findLastIndex(part=>part.getBoundingClientRect().top<line+60)]);
-    now.textContent=`${Math.round(depth)} m`;bar.textContent=`${num(pressure,1)} bar`;litre.textContent=`1 liter luft blir ${num(litres,2)} liter`;
+    now.textContent=`${depth} m`;bar.textContent=`${num(pressure,1)} bar`;litre.textContent=`${num(litres,2)} liter`;
   };
-  const queue=()=>{frame||=requestAnimationFrame(draw)};
-  addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue);draw();
-  return ()=>{removeEventListener("scroll",queue);removeEventListener("resize",queue);cancelAnimationFrame(frame);diver.stop()};
+  slider.addEventListener("input",draw);draw();
+  // Pointing at a link, or tabbing to it, turns the diver towards what the page is about.
+  const look=event=>{const link=event.target.closest?.("[data-dy-look]");if(link)diver.show(sectionOf(link.dataset.dyLook))};
+  const rest=event=>{if(!index.contains(event.relatedTarget))diver.show(null)};
+  index.addEventListener("pointerover",look);index.addEventListener("focusin",look);
+  index.addEventListener("pointerleave",rest);index.addEventListener("focusout",rest);
+  return ()=>diver.stop();
 }
 
 /** Swipes the rail so the reader's own part is in the middle. */
@@ -92,7 +86,7 @@ export async function loadDivePart(part){
     scrollTo(0,0);
     const done=page.mount(root,{del});
     const piece=del?root.querySelector(`#dy-${part}-${del}, #dy-t-${del}`):null;
-    noteVisit(part,del,(piece&&(piece.matches("h2")?piece:piece.querySelector("h2"))?.textContent.trim())||root.querySelector(`[data-ov="${del}"] .dy-ov-title`)?.textContent||root.querySelector(`[data-tab="${del}"]`)?.textContent||{smb:"Bøye og spole",maske:"Tømme masken",p1:"P1 Grunnlag",p2:"P2 30 meter",p3:"P3 Lede dykk"}[del]||"");
+    noteVisit(part,del,(piece&&(piece.matches("h2")?piece:piece.querySelector("h2"))?.textContent.trim())||root.querySelector(`[data-ov="${del}"] .dy-ov-title`)?.textContent||root.querySelector(`[data-tab="${del}"],[data-dy-tab="${del}"]`)?.textContent||{smb:"Bøye og spole",maske:"Tømme masken",p1:"P1 Grunnlag",p2:"P2 30 meter",p3:"P3 Lede dykk"}[del]||"");
     centreRail(root);
     piece?.scrollIntoView({block:"start"});
     return done;

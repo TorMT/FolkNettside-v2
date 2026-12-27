@@ -1,19 +1,23 @@
-// The 3D diver behind the front page of the diving section. The page is complete without it.
+// The 3D diver on the first screen of the front page of the diving section. The page is complete without it.
 import {reducedMotion} from "./dive-part.js";
 import {underWater,moveWaterLight} from "./water-light.js";
 import {startBubbles} from "./bubbles.js";
 
 export function createDiverScene(holder){
   const reduced=reducedMotion();
-  let engine=null,stopped=false,current=null,stopBubbles=null;
-  const apply=()=>{engine?.focus(current?.show||"");engine?.turnTo(current?.turn??.9)};
+  let engine=null,stopped=false,current=null,stopBubbles=null,timer=0;
+  // At rest the diver sways; after a look at a part it turns back first and then moves again.
+  const apply=()=>{
+    clearTimeout(timer);engine?.focus(current?.show||"");engine?.turnTo(current?.turn??.9);
+    if(!current&&!reduced)timer=setTimeout(()=>engine?.turnTo(null),1400);
+  };
   import("../projects/scene-engine.js").then(module=>stopped?null:module.createProjectScene(holder.querySelector("[data-dy-diver]"),{
     model:"./assets/models/dykking-dykker.glb",details:"",accent:"#ffb35c",up:"y",hide:[],labels:[],
-    view:{pitch:.26,yaw:.9,scale:.86,mobileScale:.96,light:1}
-  },{reduced,surface:{material:underWater,frame:reduced?null:moveWaterLight},keepParts:true,assemble:false,follow:0,narrowFit:.8,offset:narrow=>narrow?{x:0,y:0}:{x:.225,y:0}})).then(created=>{
+    view:{pitch:.24,yaw:.9,scale:1,mobileScale:1,light:1}
+  },{reduced,surface:{material:underWater,frame:reduced?null:moveWaterLight},keepParts:true,assemble:false,follow:0,sway:.3,narrowFit:.8,offset:narrow=>narrow?{x:0,y:0}:{x:.17,y:.17}})).then(created=>{
     if(!created)return;
     if(stopped){created.dispose();return}
-    engine=created;holder.classList.add("is-live");apply();
+    engine=created;holder.classList.add("is-live");if(current)apply();
     if(!reduced)stopBubbles=startBubbles(holder.querySelector("[data-dy-breath]"),()=>engine?.anchor("Pusteventil"),{breathing:true});
   }).catch(error=>{if(!stopped)console.warn("3D scene unavailable",error)});
   // Dragging turns the diver; the next section takes over again.
@@ -23,6 +27,6 @@ export function createDiverScene(holder){
   for(const type of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(type,()=>engine?.release());
   return {
     show(section){if(section!==current){current=section;apply()}},
-    stop(){stopped=true;stopBubbles?.();engine?.dispose();engine=null}
+    stop(){stopped=true;clearTimeout(timer);stopBubbles?.();engine?.dispose();engine=null}
   };
 }
