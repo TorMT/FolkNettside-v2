@@ -134,3 +134,9 @@ main[data-extras]:has(+ .next-pages){padding-bottom:28px;min-height:0}
 .projects-workshop a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-2);text-decoration:underline;text-underline-offset:4px}
 .project-workshop{margin:20px 0 0}
 .project-workshop .btn{display:inline-flex;align-items:center}
+
+/* The calm line when there is no net (src/platform/offline.js). */
+.net-line{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 18px;
+  min-height:44px;padding:6px 16px calc(6px + env(safe-area-inset-bottom));background:var(--nav-2);color:#d0d8de;border-top:1px solid #28313a;font-size:14px;text-align:center}
+.net-line button{min-height:44px;padding:0 8px;border:0;background:none;color:#fff;font:inherit;text-decoration:underline;cursor:pointer}
+body.has-net-line{padding-bottom:calc(56px + env(safe-area-inset-bottom))}

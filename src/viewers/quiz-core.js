@@ -21,7 +21,11 @@ export function normalizeQuiz(data={}){
       explanation:String(question.explanation||"").trim(),
       optionExplanations:Array.isArray(question.optionExplanations)?
         question.optionExplanations.slice(0,choices.length).map(String):[],
-      image:images.slice(0,800)
+      image:images.slice(0,800),
+      // The figure itself instead of a picture file: see quiz-figure.js.
+      svg:typeof question.svg==="string"?question.svg:/^\s*(?:<\?xml[^>]*>\s*)?<svg[\s>]/i.test(images)?images:"",
+      code:typeof question.code==="string"?question.code.replace(/\s+$/,""):"",
+      codeLanguage:String(question.codeLanguage||"python").toLowerCase()
     };
   });
   if(!questions.length)throw new Error("Quiz has no questions");
@@ -63,7 +67,7 @@ export function quizImageURL(resource,image){
  if(segments.some(part=>!part||part==="."||part===".."||
    /[\u0000-\u001f]/.test(part)))return null;
  const file=segments.at(-1);
- if(!/\.(png|jpe?g|webp|gif)$/i.test(file))return null;
+ if(!/\.(png|jpe?g|webp|gif|svg)$/i.test(file))return null;
  const root=resource.path||resource.url;
  if(typeof root!=="string"||!root)return null;
  const base=new URL(root,typeof document!=="undefined"?document.baseURI:

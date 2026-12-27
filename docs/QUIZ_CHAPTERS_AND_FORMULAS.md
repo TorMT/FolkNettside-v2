@@ -70,3 +70,12 @@ recreation of that shared server feature.
 
 Coverage: `tests/quiz-mistake-bank.test.mjs` and
 `tests/browser/quiz-mistake-bank-smoke.html`.
+
+## Figures without picture files
+
+A question can carry its figure itself:
+
+- `"svg": "<svg viewBox='0 0 400 200'>…</svg>"`: a drawing. Use `currentColor` for lines and text and `var(--accent)` for what
+  matters, so it follows dark and light mode. Scripts, links and outside addresses are left out (`src/viewers/quiz-figure.js`).
+- `"code": "x = [1, 2]\nprint(x[0])"`: shown as code, not as a picture. `codeLanguage` is `python` when left out.
+- `"image": "quiz/bilder/figur.svg"` or png/jpg/webp/gif works as before.

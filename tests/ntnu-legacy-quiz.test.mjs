@@ -70,7 +70,7 @@ test("V1 quiz illustrations resolve only within containing quiz folder",()=>{
   "https://tormt.folk.ntnu.no/semestre/1/itgk/quiz/bilder/q002.png");
  for(const img of ["../secret.png","https://evil.example/foo.png",
    "quiz/%2e%2e/data.png","/evil.png","quiz/../../../foo.png",
-   "foo.svg","foo.png?secret=1",String.raw`quiz\..\secret.png`]){
+   "foo.svgz","foo.png?secret=1",String.raw`quiz\..\secret.png`]){
    assert.equal(quizImageURL(resource,img),null,img);
  }
 });

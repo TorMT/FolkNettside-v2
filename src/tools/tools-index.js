@@ -27,7 +27,8 @@ export const TOOL_GROUPS=[
   {name:"For nettsiden",items:[
     {title:"Lag et tema",text:"Velg farger og eksporter temaet.",route:"/settings/theme-studio/manual"},
     {title:"Tema fra bilde",text:"Hent fargene fra et bilde.",route:"/settings/theme-studio/image"},
-    {title:"Krypter en fil",text:"Lås en fil med passord før den legges ut.",route:"/tools/vault"}]}
+    {title:"Krypter en fil",text:"Lås en fil med passord før den legges ut.",route:"/tools/vault"},
+    {title:"Bruk uten nett",text:"Lagre verktøyene på telefonen.",route:"/settings/offline",keywords:["offline","last ned","app","installer"]}]}
 ];
 
 /** Tool entries for the search: the names on the page, found by the English words too. */
