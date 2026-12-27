@@ -1,7 +1,6 @@
 /* Kjemi: crystals, periodic table, molecules. Colours come from the variables in pages.css. */
 
 .periodic-page,.crystal-page,.chem-tool{min-height:0}
-main.section.periodic-page,main.section.crystal-page{max-width:1760px}
 :is(.periodic-page,.crystal-page,.chem-tool) .field{margin:0;min-width:0}
 :is(.periodic-page,.crystal-page) .field>span{display:block;margin-bottom:6px;font-size:14px;color:var(--ink-2)}
 :is(.periodic-page,.crystal-page) :is(input,select){box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink)}

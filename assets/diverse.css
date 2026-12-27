@@ -32,10 +32,10 @@
 @media(max-width:760px){.legacy-diverse-hero .legacy-diverse-actions{justify-content:start}.legacy-diverse-shell{margin:12px 10px 24px}.legacy-diverse-note{display:grid}.legacy-diverse-frame{height:72dvh;min-height:520px}}
 
 /* Native MedisinTimer */
-.medisin-sync-panel{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px max(20px,calc((100vw - 1320px)/2)) 0;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+.medisin-sync-panel{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px var(--edge) 0;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
 .medisin-sync-panel strong{display:block;font-size:13px}.medisin-sync-panel p{margin:5px 0;color:var(--ink-2);font-size:14px}.medisin-sync-panel small{display:block;color:var(--ink-3);font-size:13px;line-height:1.5;max-width:720px}
 .medisin-buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.medisin-layout{display:grid;grid-template-columns:minmax(265px,340px) minmax(0,1fr);gap:14px;padding:14px max(20px,calc((100vw - 1320px)/2)) 24px;align-items:start}
+.medisin-layout{display:grid;grid-template-columns:minmax(265px,340px) minmax(0,1fr);gap:14px;padding:14px var(--edge) 24px;align-items:start}
 .medisin-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0;color:var(--ink)}.medisin-panel h2{margin:0 0 13px;font-size:19px}.medisin-panel h3{font-size:15px}
 .medisin-form{display:grid;gap:13px}.medisin-form label{display:grid;gap:5px;color:var(--ink-2);font-size:14px;font-weight:600}.medisin-form input,.medisin-form select{min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-sunk);color:var(--ink);font:inherit;font-weight:500}
 .medisin-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -46,7 +46,7 @@
 .medisin-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}.medisin-metrics>div{display:grid;align-content:start;gap:4px;min-width:0}.medisin-metrics small{font-size:13px;color:var(--ink-3)}.medisin-metrics strong{font-size:14px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.medisin-due{color:var(--warn)}
 .medisin-curve{display:block;width:100%;height:auto;max-height:170px;margin:14px 0;color:var(--accent)}
 .medisin-timer details{margin-top:14px}.medisin-timer summary{cursor:pointer;font-size:14px;color:var(--ink-2)}.medisin-history{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}.medisin-history-item{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
-.medisin-feedback{padding:0 max(20px,calc((100vw - 1320px)/2)) 24px;color:var(--ink-2);font-size:14px}
+.medisin-feedback{padding:0 var(--edge) 24px;color:var(--ink-2);font-size:14px}
 @media(max-width:900px){.medisin-layout{grid-template-columns:1fr}.medisin-sync-panel{flex-direction:column;align-items:stretch}}
 @media(max-width:600px){.medisin-sync-panel{margin:12px 12px 0;padding:13px}.medisin-layout{padding:12px;gap:12px}.medisin-panel{padding:14px}.medisin-form-grid{grid-template-columns:1fr 1fr}.medisin-metrics{grid-template-columns:1fr 1fr}.medisin-buttons .btn{flex:1 1 auto}.medisin-timer-head{gap:7px}.medisin-curve{max-height:120px}}
 

@@ -2,13 +2,13 @@
 
 /* Semester row and course list */
 .courses-overview{padding:0;background:none}
-.courses-overview .semester-navigation{max-width:1320px;margin:0 auto;padding:0 24px;background:none;border:0;position:static}
+.courses-overview .semester-navigation{max-width:none;margin:0;padding:0 var(--edge);background:none;border:0;position:static}
 .courses-overview .semester-tabs{display:flex;gap:26px;padding:0;margin:0;border-bottom:1px solid var(--line);background:none;scroll-padding-inline:0}
 .courses-overview .semester-tabs a{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:48px;min-width:44px;padding:0;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;box-shadow:none;color:var(--ink-2);font-size:15px;font-weight:600;text-decoration:none}
 .courses-overview .semester-tabs a:hover{color:var(--ink)}
 .courses-overview .semester-tabs a.active{color:var(--ink);border-bottom-color:var(--accent)}
 .courses-overview .semester-tabs a.semester-tab-unavailable{border-bottom:2px dashed var(--line-strong)}
-.courses-overview .courses-main{max-width:1320px;margin:0 auto;padding:30px 24px 60px}
+.courses-overview .courses-main{max-width:none;margin:0;padding:30px var(--edge) 60px}
 .courses-overview .courses-title-row h2{margin:0 0 4px;font-size:clamp(28px,3vw,38px);font-weight:400;letter-spacing:-.03em}
 .courses-overview .courses-title-row .muted{font-size:15px}
 .courses-overview .course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 36px;margin-top:18px}
@@ -30,7 +30,7 @@
 .courses-overview .course-header{padding:18px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
 
 /* Course page */
-.layout.course-page{max-width:1320px;margin:0 auto;grid-template-columns:230px minmax(0,1fr);gap:40px;padding:0 24px;background:none;font-size:16px}
+.layout.course-page{max-width:none;margin:0;grid-template-columns:230px minmax(0,1fr);gap:40px;padding:0 var(--edge);background:none;font-size:16px}
 .layout.course-page:focus{outline:none}
 .course-page>.course-side{border:0;background:none;padding:40px 0 20px;top:58px}
 .course-page .side-title{display:none}
@@ -41,9 +41,7 @@
 .course-page .course-side button small{color:var(--ink-3)}
 .course-page>.content{padding:clamp(22px,3vw,40px) 0 60px}
 .course-page .course-header{margin:0 0 8px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--ink)}
-.course-page .crumbs{margin:0 0 6px;font-size:15px}
-.course-page .crumbs a{display:inline-flex;align-items:center;min-height:32px;color:var(--ink-2);text-underline-offset:4px}
-.course-page h1{margin:0 0 10px;font-size:clamp(36px,4.4vw,58px);font-weight:400;letter-spacing:-.045em;line-height:1.08;color:var(--ink);overflow-wrap:anywhere}
+.course-page h1{margin:0 0 10px;font-size:var(--title);font-weight:400;letter-spacing:-.045em;line-height:1.08;color:var(--ink);overflow-wrap:anywhere}
 .course-page .course-header-meta{display:block;margin:0 0 20px;font-size:16px;color:var(--ink-2)}
 .course-page .course-code{color:var(--accent-ink);font-weight:600}
 .course-tools{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px}

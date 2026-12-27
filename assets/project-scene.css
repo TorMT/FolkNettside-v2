@@ -2,7 +2,7 @@
 /* 100vw includes a classic scrollbar (Windows), so what reaches past the page is clipped. */
 .project-detail.has-scene{padding-top:0!important;overflow-x:clip}
 .ps{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template:auto 1fr auto/minmax(0,440px) minmax(0,1fr);
-  column-gap:40px;min-height:max(660px,calc(100vh - 58px));margin:0 calc(50% - 50vw) 34px;padding:30px max(24px,calc((100vw - 1320px)/2)) 20px;
+  column-gap:40px;min-height:max(660px,calc(100vh - 58px));margin:0 calc(50% - 50vw) 34px;padding:30px var(--edge) 20px;
   background:var(--ps-ground);color:#fff;font-size:16px;color-scheme:dark}
 .ps [hidden]{display:none!important}
 .ps :focus-visible{outline:3px solid var(--ps-accent);outline-offset:3px}
@@ -18,7 +18,7 @@
 .has-3d .ps-canvas{opacity:1}
 .ps-callouts span{position:absolute;left:0;top:0;opacity:0;padding:3px 9px;border-radius:6px;background:rgb(6 9 12/.8);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;transition:opacity .3s}
 .ps-callouts polyline{fill:none;stroke:var(--ps-accent);stroke-width:1.2;opacity:0;transition:opacity .3s}
-.ps-status{position:absolute;right:max(24px,calc((100vw - 1320px)/2));bottom:88px;max-width:330px;margin:0;color:#cbd3da;font-size:14px;text-align:right;pointer-events:none}
+.ps-status{position:absolute;right:var(--edge);bottom:88px;max-width:330px;margin:0;color:#cbd3da;font-size:14px;text-align:right;pointer-events:none}
 /* Keeps the text readable when parts of the model pass behind it. */
 .ps-stage::after{content:"";position:absolute;inset:0 auto 0 0;width:52%;pointer-events:none;background:linear-gradient(90deg,var(--ps-ground) 58%,transparent)}
 .ps-head,.ps-body{grid-column:1;min-width:0}
@@ -26,7 +26,7 @@
 .ps-back,.ps-text-link{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600;text-underline-offset:4px}
 .ps-back{color:#cbd3da;font-weight:500}
 .ps-badge{margin:6px 0 4px;color:var(--ps-accent);font-weight:600}
-.ps h1{margin:0;font-size:clamp(34px,3.7vw,54px);font-weight:500;line-height:1.06;letter-spacing:-.04em;overflow-wrap:break-word;text-wrap:balance}
+.ps h1{margin:0;font-size:var(--title);font-weight:400;line-height:1.06;letter-spacing:-.05em;overflow-wrap:break-word;text-wrap:balance}
 .ps-lead{margin:14px 0 20px;color:#d5dce2;font-size:17px;line-height:1.55}
 .ps-tabs{display:flex;gap:22px;border-bottom:1px solid rgb(255 255 255/.24)}
 .ps button{font:inherit;color:inherit;cursor:pointer}

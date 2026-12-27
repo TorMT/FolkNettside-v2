@@ -204,7 +204,7 @@
   .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .hero-actions .btn{min-height:44px;width:100%}
   .vessel-card{min-height:220px}
-  .section{padding:26px 14px 34px!important}
+  .section{padding:22px var(--edge) 34px!important}
   .section-head{align-items:end}
   .project-row{
     grid-template-columns:94px minmax(0,1fr)!important;
