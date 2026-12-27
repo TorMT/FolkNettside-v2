@@ -72,15 +72,14 @@ function sessionHTML(item,index){
 }
 
 export function pageHTML(){
-  const body=`<section class="dy-ov-intro">
-      <p>Åtte økter i rekkefølge. Ta én om gangen, øv til den sitter, og gå videre først når du kan gjøre den rolig.</p>
+  const body=`<section class="dy-ov-ladder" aria-label="Øktene">
+      <ol class="dy-ov-list">${SESSIONS.map(sessionHTML).join("")}</ol>
+    </section>
+    <section class="dy-ov-intro">
       <p>${esc(SAFETY)}</p>
       <p>Originalen er <a href="${esc(SOURCE.url)}" rel="noopener">${esc(SOURCE.title)}</a>. Teksten her er skrevet på nytt.</p>
-    </section>
-    <section class="dy-ov-ladder" aria-label="Øktene">
-      <ol class="dy-ov-list">${SESSIONS.map(sessionHTML).join("")}</ol>
     </section>`;
-  return partHTML({id:"ovelser",title:"Øvelser",lead:"Åtte treningsøkter, fra pust og oppdrift til gassdeling.",body});
+  return partHTML({id:"ovelser",title:"Øvelser",lead:"Åtte økter fra pust til gassdeling. Ta én om gangen, alltid med makker.",body});
 }
 
 export function mount(root,{del=""}={}){
