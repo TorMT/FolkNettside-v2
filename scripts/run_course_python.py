@@ -88,7 +88,7 @@ def run_file(page, path, limit):
     if failed:
         lines = [line for line in failed[0]["text"].splitlines() if line.strip()]
         where = [line.strip() for line in lines if line.startswith("  File ")]
-        return result | {"outcome": "error", "cell": cells.index(failed[0]) + 1, "error": lines[-1][:240] if lines else "", "where": where[-1][:160] if where else ""}
+        return result | {"outcome": "error", "cell": cells.index(failed[0]) + 1, "error": lines[-1][:240] if lines else "", "where": next((line for line in reversed(where) if "<exec>" in line), where[-1] if where else "")[:160]}
     if busy:
         return result | {"outcome": "still running"}
     warnings = [line for cell in cells for line in cell["text"].splitlines() if "Warning:" in line]
