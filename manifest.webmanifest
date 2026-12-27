@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "FolkNettside",
+  "short_name": "FolkNettside",
+  "description": "Prosjekter, verktøy og studier av Tor Markus Tønnessen",
+  "lang": "nb",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07090c",
+  "theme_color": "#07090c",
+  "icons": [
+    {"src": "./assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "./assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "./assets/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "./assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Studier", "url": "./#/courses", "icons": [{"src": "./assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Verktøy", "url": "./#/tools", "icons": [{"src": "./assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Prosjekter", "url": "./#/projects", "icons": [{"src": "./assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Dykking", "url": "./#/dykking", "icons": [{"src": "./assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]}
+  ]
+}
