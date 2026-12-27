@@ -30,6 +30,7 @@ input[type=file]::file-selector-button:hover{border-color:var(--ink)}
 .btn.primary:hover:not(:disabled){filter:brightness(1.1)}
 :is(a,button,input,select,textarea,summary,canvas):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea){font-size:16px;border-radius:8px}
+#app .kok-finder input{border-radius:0}
 :is(input[type=checkbox],input[type=radio]){flex:none;width:20px;height:20px;accent-color:var(--accent)}
 
 main.section{max-width:none;margin:0;padding:clamp(22px,3vw,40px) var(--edge) 60px;background:none;font-size:16px}
