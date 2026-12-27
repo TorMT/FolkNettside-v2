@@ -2,7 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {LENGTH,pose,reachTo,anchors,toWorld,toLocal,capsule,diverSVG} from "../src/dykking/teknikk-dykker.js";
 import {KICKS,loop,phaseAt,phaseMiddle,anglesAt} from "../src/dykking/teknikk-spark.js";
-import {airToHover,netLift,fill,swing,drift,balance,POSES,VEST_MAX} from "../src/dykking/teknikk-fysikk.js";
+import {holdTask,TASK,airToHover,netLift,fill,swing,drift,balance,POSES,VEST_MAX} from "../src/dykking/teknikk-fysikk.js";
+
+import {readFileSync} from "node:fs";
+import {createDiver} from "../src/dykking/dykker3d.js";
+import {poseDiver,goalFor,approach,restLegs} from "../src/dykking/teknikk-poser.js";
+import * as T from "../src/vendor/three/three-full.min.js";
 
 const near=(a,b,slack=1e-6)=>assert.ok(Math.abs(a-b)<=slack,`${a} is not ${b}`);
 const length=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
@@ -88,5 +93,45 @@ test("the level posture lies flat and the standing posture hangs head up",()=>{
   for(const state of [POSES.level,POSES.standing,{arms:50,knees:40,head:20}]){
     const {g,b,angle}=balance(state),t=angle*Math.PI/180,dx=b[0]-g[0],dy=b[1]-g[1];
     near(dx*Math.cos(t)-dy*Math.sin(t),0,.1);assert.ok(dx*Math.sin(t)+dy*Math.cos(t)<0,"lift sits above weight");
+  }
+});
+
+test("the task counts only while the diver lies still near 8 m",()=>{
+  assert.equal(holdTask(3,{depth:8.3,net:.1},1),4);
+  assert.equal(holdTask(3,{depth:9,net:0},1),0);
+  assert.equal(holdTask(3,{depth:8,net:.6},1),0);
+  assert.equal(holdTask(TASK.seconds,{depth:8,net:0},1),TASK.seconds);
+});
+
+const file=readFileSync(new URL("../assets/models/dykking-dykker-rigg.glb",import.meta.url));
+const diver=await createDiver({T,data:file.buffer.slice(file.byteOffset,file.byteOffset+file.length)});
+const spec={pos:[0,0,0],pitch:0,yaw:0,arms:.5,head:30,legs:restLegs(60),flex:[0,0]};
+const finite=v=>assert.ok(v.toArray().every(Number.isFinite),v.toArray().join());
+
+test("the 3D legs follow the kick angles and keep their length",()=>{
+  const shin=diver.rest.LeggV.distanceTo(diver.rest.FotV);
+  for(const kick of KICKS)for(let u=0;u<1;u+=.1){
+    poseDiver(T,diver,{...spec,legs:kick.legs(u)});
+    for(const s of ["V","H"]){near(diver.at(`Legg${s}`).distanceTo(diver.at(`Fot${s}`)),shin,1e-3);finite(diver.at(`Finne${s}`))}
+  }
+  const straight=restLegs(0);poseDiver(T,diver,{...spec,legs:straight});
+  const low=diver.at("FotV");assert.ok(low.z<diver.at("LeggV").z-.3,"a straight leg points back");
+  poseDiver(T,diver,{...spec,legs:restLegs(90)});
+  assert.ok(diver.at("FotV").y>low.y+.3,"a bent knee lifts the foot");
+});
+
+test("the arms reach forward at one end and along the sides at the other",()=>{
+  poseDiver(T,diver,{...spec,arms:0});const front=diver.at("HandV").z;
+  poseDiver(T,diver,{...spec,arms:1});assert.ok(diver.at("HandV").z<front-.7);
+  finite(diver.at("HandH"));
+});
+
+test("goals are numbers for every tab, and a glide ends up at the goal",()=>{
+  const state=mode=>({mode,torch:false,way:"against",deep:20,buoy:{depth:10,lift:0},trim:{arms:80,knees:10,head:10,angle:-30},kick:{kick:KICKS[0],u:.3,view:"back"}});
+  for(const mode of ["buoy","trim","kick","deep","current","night","wreck"]){
+    const goal=goalFor(state(mode));
+    assert.doesNotMatch(JSON.stringify(goal),/null/,mode);
+    let now=goalFor(state("buoy"));for(let i=0;i<60;i++)now=approach(now,goal,.3);
+    near(now.pitch,goal.pitch,1e-3);near(now.legs[0].k,goal.legs[0].k,1e-3);
   }
 });
