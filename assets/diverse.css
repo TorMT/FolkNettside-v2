@@ -1,34 +1,10 @@
 /* Diverse hub + dive map */
 .diverse-page{min-height:calc(100vh - 58px);background:var(--ground-study)}
-.diverse-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:38px max(26px,calc((100vw - 1280px)/2));background:linear-gradient(120deg,#102a3b,#2a5065);color:#fff}
-.diverse-hero h1{font-size:42px;letter-spacing:-.035em;margin:4px 0 8px}
-.diverse-hero p{max-width:760px;margin:0;color:#d7e5ec;line-height:1.55}
-.diverse-session-card{min-width:230px;max-width:300px;display:grid;gap:4px;padding:13px 15px;border:1px solid rgb(255 255 255 / .18);border-radius:10px;background:rgb(4 18 27 / .28)}
-.diverse-session-card span{font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#aec6d3}.diverse-session-card strong{font-size:13px}.diverse-session-card small{color:#c5d7df;line-height:1.35}
-.diverse-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:28px max(26px,calc((100vw - 1280px)/2))}
-.diverse-card{display:grid;align-content:start;gap:11px;min-height:230px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
-.diverse-card-head{display:flex;align-items:center;gap:10px}.diverse-card-head>div{display:grid;gap:2px}.diverse-card-head small{font-size:10px;color:var(--ink-3)}
-.diverse-card p{margin:0;color:var(--ink-2);font-size:13px;line-height:1.5}.diverse-card-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.diverse-status,.diverse-access{display:inline-flex;align-items:center;padding:5px 7px;border:1px solid var(--line);border-radius:999px;font-size:9px;font-weight:760}
-.diverse-status.native,.diverse-status.superseded{color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--surface))}
-.diverse-status.migration,.diverse-status.repair{color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--surface))}
-.diverse-status.preserved,.diverse-status.prototype{color:var(--accent);background:var(--accent-soft)}.diverse-status.review{color:var(--ink-2);background:var(--surface-sunk)}
-.diverse-access{color:var(--ink-2);background:var(--surface-sunk)}
-.diverse-card-actions{display:flex;gap:7px;flex-wrap:wrap}.diverse-card-actions .btn{font-size:11px;padding:8px 10px}
-.diverse-architecture-note{margin:0 max(26px,calc((100vw - 1280px)/2)) 50px;padding:15px 17px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:9px;background:var(--surface)}
-.diverse-architecture-note p{margin:4px 0 0;color:var(--ink-2);font-size:12px;line-height:1.5}
 
-@media(max-width:1100px){.diverse-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.diverse-page{min-height:calc(100vh - 52px)}.diverse-hero{display:grid;gap:14px;padding:24px 16px 20px}.diverse-hero h1{font-size:32px}.diverse-hero p{font-size:12.5px;line-height:1.5}.diverse-session-card{min-width:0;max-width:none}.diverse-grid{grid-template-columns:1fr;gap:10px;padding:16px 12px 20px}.diverse-card{min-height:0;padding:15px}.diverse-architecture-note{margin:0 12px 28px}}
+@media(max-width:760px){.diverse-page{min-height:calc(100vh - 52px)}}
 
 /* Bunnmenyen på mobil: én kolonne per knapp, uansett hvor mange det er (ellers havner «More» på en usynlig rad nr. to) */
 
-/* Preserved Diverse migration bridges */
-.legacy-diverse-hero .legacy-diverse-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.legacy-diverse-shell{margin:22px max(18px,calc((100vw - 1380px)/2)) 36px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
-.legacy-diverse-note{display:flex;gap:10px;align-items:baseline;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface-sunk);font-size:11px}.legacy-diverse-note span{color:var(--ink-2)}
-.legacy-diverse-frame{display:block;width:100%;height:calc(100dvh - 220px);min-height:620px;border:0;background:white}
-.legacy-diverse-fallback{margin:0;padding:9px 14px;border-top:1px solid var(--line);color:var(--ink-3);font-size:10px}.legacy-diverse-fallback a{color:var(--accent)}
 @media(max-width:760px){.legacy-diverse-hero .legacy-diverse-actions{justify-content:start}.legacy-diverse-shell{margin:12px 10px 24px}.legacy-diverse-note{display:grid}.legacy-diverse-frame{height:72dvh;min-height:520px}}
 
 /* Native MedisinTimer */
