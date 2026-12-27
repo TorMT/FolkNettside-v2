@@ -12,7 +12,8 @@ import {tekScenes,REPLACED} from "./service-scener-flere.js";
 export const MODELS={
   dst:{name:"DST",manual:"Apeks AP5824 utg. 3 (DST og UST)",edition:"AP5824 utg. 3",code:"DST",
     checked:"Moment, trykk, kryp og dreieretninger ved demontering er kontrollert mot manualen. Delelisten er ikke kontrollert mot den."},
-  tek3:{name:"TEK3",manual:"Apeks AP5317 utg. 1 (DS, US, TEK3 og Extrair)",edition:"AP5317 utg. 1",code:"DSTEK",checked:"Kontrollert mot manualen."}
+  tek3:{name:"TEK3",manual:"Apeks AP5317 utg. 1 (DS, US, TEK3 og Extrair)",edition:"AP5317 utg. 1",code:"DSTEK",checked:"Kontrollert mot manualen."},
+  ds4:{name:"DS4",manual:"Apeks AP5317 utg. 1 (DS, US, TEK3 og Extrair)",edition:"AP5317 utg. 1",code:"DSTEK",checked:"Kontrollert mot manualen."}
 };
 export const SECOND={name:"XTX50",manual:"Apeks AP6209 utg. 4, 2006",checked:"Moment, trykk og dreieretninger ved demontering er kontrollert mot manualen."};
 
