@@ -1,5 +1,5 @@
-import {readableSection} from "../courses/ntnu-catalog.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
-import {escapeHTML} from "./utils.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {readableSection} from "../courses/ntnu-catalog.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {escapeHTML} from "./utils.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
 
 /** Links are derived exclusively from an already loaded/validated course. */
 export function viewerBreadcrumbHTML(resource={}){

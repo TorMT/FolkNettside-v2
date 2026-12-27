@@ -1,11 +1,11 @@
 // Breathing, and up and down a line, in 3D: what the air does to where you are.
 // The texts come from driller-andre.js.
-import {diver,hand,cam,SUITS,comma} from "./driller3d-felles.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
-import {mirror} from "./driller3d-spark.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
-import {gasFor} from "./driller-andre.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
-import {volumeAt} from "./dive-physics.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
-import {breath} from "./driller-core.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
-import {createArrow,createCord,createDashes,createGlow,createMarks} from "./driller3d-effekt.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {diver,hand,cam,SUITS,comma} from "./driller3d-felles.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {mirror} from "./driller3d-spark.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {gasFor} from "./driller-andre.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {volumeAt} from "./dive-physics.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {breath} from "./driller-core.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {createArrow,createCord,createDashes,createGlow,createMarks} from "./driller3d-effekt.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
 
 const bent=[.11,-.01,-.495,.1,.3,-.52,0,.2,-.98,0,.98,.2,0];
 const lerp=(a,b,t)=>a+(b-a)*t;

@@ -1,4 +1,4 @@
-import {escapeHTML} from "../viewers/utils.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {escapeHTML} from "../viewers/utils.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
 
 /** The main menu. The same entries are used in the header, in the phone menu and on the front page. */
 export const PRIMARY_NAV=[

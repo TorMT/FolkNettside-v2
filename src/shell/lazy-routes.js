@@ -21,6 +21,7 @@ const ROUTES={
   "/dykking":["dykking"],
   "/dykking/utstyr":["dykking"],
   "/dykking/vedlikehold":["dykking"],
+  "/dykking/service":["dykking"],
   "/dykking/oppsett":["dykking"],
   "/dykking/forstehjelp":["dykking"],
   "/dykking/teknikk":["dykking"],

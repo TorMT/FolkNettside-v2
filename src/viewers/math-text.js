@@ -1,5 +1,5 @@
 // Safe text with LaTeX formulas: only the formulas become markup (through KaTeX).
-import {escapeHTML} from "./utils.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {escapeHTML} from "./utils.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
 
 // Inline code comes first so that a "$" inside it is left alone.
 const TOKEN=/(`[^`\n]+`)|\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|(?<![\\$\p{L}\p{N}])\$(?![\s$])((?:\\\$|[^$\n])+?)(?<![\s\\])\$(?![\p{L}\p{N}])/gu;

@@ -1,5 +1,5 @@
-import {decryptVault,safeVaultMime,assertVaultEnvelope} from "../vault-core.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
-import {escapeHTML} from "../utils.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {decryptVault,safeVaultMime,assertVaultEnvelope} from "../vault-core.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {escapeHTML} from "../utils.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
 
 const VAULT_ERRORS=[[/Unable to unlock/,"Kunne ikke låse opp: feil passfrase, eller filen er skadet."],
   [/Secure browser context/,"Låsen virker bare over en sikker tilkobling (HTTPS)."],

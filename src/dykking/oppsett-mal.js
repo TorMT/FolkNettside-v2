@@ -1,9 +1,9 @@
 // The frame Oppsett and Vedlikehold share: the guides are tabs, the steps are read to the left and one scene
 // to the right (on top on phones) follows the step in the middle of the screen.
-import {partHTML,stageHTML,bindTabs,esc,reducedMotion} from "./dive-part.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
-import {loadThree} from "./dykker3d.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
-import {createMontering} from "./montering.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
-import {loadBruk} from "./oppsett-bruk.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {partHTML,stageHTML,bindTabs,esc,reducedMotion} from "./dive-part.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {loadThree} from "./dykker3d.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {createMontering} from "./montering.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {loadBruk} from "./oppsett-bruk.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
 
 export const modelURL=name=>new URL(`../../assets/models/${name}.glb`,import.meta.url).href;
 export const posterURL=name=>`./assets/scenes/${name}.webp`;
@@ -76,7 +76,7 @@ export function mountGuidePage(root,{id,del="",guides,guideOf,render,onRender=()
       if(kind==="bruk"){
         const create=await loadBruk();
         made=await create(T,canvas,name);
-      }else made=createMontering(T,canvas,{url:modelURL(name),labels:one("tags")});
+      }else made=createMontering(T,canvas,{url:name.split("+").map(modelURL),labels:one("tags")});
       if(mine!==run){made?.dispose?.();return}
       engine=made;
       if(kind==="model")made.show(steps[at],{instant:reducedMotion()});

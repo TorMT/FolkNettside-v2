@@ -1,9 +1,9 @@
 // The front page of the diving section: the 3D diver over the whole first screen, an index of the
 // pages, and a small gauge for pressure and air volume.
-import {createDiverScene} from "./hub-scene.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
-import {PART_NOTE} from "./dive-part.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
-import {progressOf,resume,noteVisit,trainingOf} from "./portal-progress.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
-import {DIVE_GROUPS,sectionOf,waterAt} from "./dykking-sections.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {createDiverScene} from "./hub-scene.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {PART_NOTE} from "./dive-part.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {progressOf,resume,noteVisit,trainingOf} from "./portal-progress.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {DIVE_GROUPS,sectionOf,waterAt} from "./dykking-sections.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const num=(value,digits)=>value.toLocaleString("nb-NO",{minimumFractionDigits:digits,maximumFractionDigits:digits});

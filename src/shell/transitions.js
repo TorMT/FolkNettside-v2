@@ -1,7 +1,7 @@
 // One movement for every page change, with the View Transitions API. Without it (or with reduced
 // motion) the page is drawn at once, as before. The look of the movement is in assets/motion.css.
-import {PRIMARY_NAV,SECONDARY_NAV} from "./navigation.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
-import {isStartRoute} from "./start-route.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {PRIMARY_NAV,SECONDARY_NAV} from "./navigation.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {isStartRoute} from "./start-route.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
 
 const ORDER=[...PRIMARY_NAV,...SECONDARY_NAV].map(item=>item.id);
 /** Addresses that belong under a menu entry with another name. */

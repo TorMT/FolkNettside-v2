@@ -1,4 +1,4 @@
-import {sealHull,worldSoup} from "./hull-sealing.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {sealHull,worldSoup} from "./hull-sealing.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
 
 // Sealing runs off the UI thread; «Avbryt» ends the worker.
 self.onmessage=event=>{

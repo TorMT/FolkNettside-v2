@@ -1,7 +1,7 @@
 // Where one page of the diving section points into another. A link is #/dykking/<page>?del=<piece>.
-import {esc} from "./dive-part.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
-import {ALL_SESSIONS} from "./ovelser-data.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
-import {sectionOf} from "./dykking-sections.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {esc} from "./dive-part.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {ALL_SESSIONS} from "./ovelser-data.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {sectionOf} from "./dykking-sections.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
 
 export const linkTo=(part,del="")=>`#/dykking/${part}${del?`?del=${del}`:""}`;
 
@@ -10,6 +10,7 @@ export const NEXT={
   utstyr:{part:"oppsett",name:"Oppsett",why:"Nå vet du hva delene gjør. Se hvordan de settes sammen, og hvor de skal sitte."},
   oppsett:{part:"vedlikehold",name:"Vedlikehold",why:"Utstyret er satt sammen. Se hvordan det holdes i orden mellom dykkene."},
   vedlikehold:{part:"teknikk",name:"Teknikk",why:"Når utstyret er i orden, kan du se hvordan kroppen og utstyret virker sammen i vannet."},
+  service:{part:"teknikk",name:"Teknikk",why:"Regulatoren er prøvd og loggført. Tilbake til vannet: se hvordan kropp og utstyr virker sammen."},
   teknikk:{part:"ovelser",name:"Øvelser",why:"Det du har prøvd på skjermen, må øves rolig i vannet."},
   ovelser:{part:"planlegg",name:"Planlegg dykket",why:"Ferdighetene trenger en plan som sier hvor lenge lufta rekker."},
   planlegg:{part:"eksamen",name:"Øv til eksamen",why:"Sjekk at utstyr, teknikk og planlegging sitter før teoriprøven."},

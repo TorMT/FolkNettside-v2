@@ -1,10 +1,10 @@
-import {analyzeModelDocument} from "../hydro/hydrostatics.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
-import {createHydroInclude} from "../hydro/hydro-selection.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
-import {validateHydroModel} from "../model/hull-surface-validator.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
-import {analyzeModelDiagnostics} from "../model/mesh-diagnostics.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
-import {parseSTL} from "../model/parsers/stl.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
-import {parse3MF} from "../model/parsers/three-mf.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
-import {attitudeMatrix,transformedModelDocument} from "../model/transforms.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {analyzeModelDocument} from "../hydro/hydrostatics.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {createHydroInclude} from "../hydro/hydro-selection.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {validateHydroModel} from "../model/hull-surface-validator.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {analyzeModelDiagnostics} from "../model/mesh-diagnostics.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {parseSTL} from "../model/parsers/stl.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {parse3MF} from "../model/parsers/three-mf.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {attitudeMatrix,transformedModelDocument} from "../model/transforms.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
 
 export function modelFileKind(name){
   const ext=String(name||"").split(".").pop()?.toLowerCase();
@@ -14,7 +14,7 @@ export function modelFileKind(name){
 export async function parseModelBuffer(buffer,name="model.stl"){
   const kind=modelFileKind(name);
   if(/\.(step|stp)$/i.test(name)){
-    const {parseCADBuffer}=await import("../model/parsers/cad-runtime.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e");
+    const {parseCADBuffer}=await import("../model/parsers/cad-runtime.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e");
     return parseCADBuffer(buffer,name);
   }
   if(kind==="STL")return parseSTL(buffer,name);

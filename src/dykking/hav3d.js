@@ -1,6 +1,6 @@
 // The sea around the 3D drills: water that darkens downward, the surface seen from below, shafts of light,
 // a sand bottom with stones and weed, drifting specks and bubbles. The net of light is water-light.js.
-import {underWater} from "./water-light.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {underWater} from "./water-light.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
 
 export const FLOOR=-2.6,SURFACE=4.6;
 // Written straight to the screen (no colour conversion), so these are the colours that are seen.

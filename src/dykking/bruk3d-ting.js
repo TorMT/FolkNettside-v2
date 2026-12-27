@@ -1,6 +1,6 @@
 // What the equipment scenes build themselves: lamps and their beams, lights, readouts in the corner,
 // and pieces of the other equipment models shown close.
-import {createLabel,createCord,createDashes} from "./driller3d-effekt.js?v=543d04dc48c9e62e5512de3883b6bf806957db4e";
+import {createLabel,createCord,createDashes} from "./driller3d-effekt.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
 
 export const AMBER="#ffb35c";
 const font=(size,weight=650)=>`${weight} ${size}px system-ui,sans-serif`;
