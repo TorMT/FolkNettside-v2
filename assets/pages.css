@@ -70,3 +70,9 @@ main.section>p.muted{max-width:62ch;font-size:17px;line-height:1.5;color:var(--i
 
 /* Scroll bars follow the colours of the page (they are always visible in Windows). */
 :root{scrollbar-color:var(--line-strong) transparent;scrollbar-width:thin}
+
+/* Ways into the workshop page from the projects. */
+.projects-workshop{margin:-4px 0 8px}
+.projects-workshop a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-2);text-decoration:underline;text-underline-offset:4px}
+.project-workshop{margin:20px 0 0}
+.project-workshop .btn{display:inline-flex;align-items:center}

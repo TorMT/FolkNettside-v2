@@ -36,8 +36,10 @@ const ROUTES={
   "/admin/courses":["course-admin"]
 };
 
-export const LAZY_ROUTE_KEYS=Object.freeze([...new Set(Object.values(ROUTES).flat())]);
+export const LAZY_ROUTE_KEYS=Object.freeze([...new Set([...Object.values(ROUTES).flat(),"verksted"])]);
 
 export function lazyRouteKeys(path){
+  // The workshop page takes a project in its address, so links can preselect it.
+  if(/^\/projects\/verksted(\/[a-z0-9-]+)?$/.test(String(path)))return ["verksted"];
   return Object.hasOwn(ROUTES,String(path))?ROUTES[String(path)]:[];
 }
