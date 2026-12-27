@@ -93,51 +93,52 @@ const detail=(stage,part)=>{
     <p><strong>${item.cat==="byttes"?"Hvorfor den byttes":item.cat==="beholdes"?"Hvorfor den beholdes":"Hvorfor den kontrolleres"}</strong> ${esc(item.hvorfor)}</p>
     <p class="dy-oppsett-wrong"><strong>Dette merker du når den er slitt</strong> ${esc(item.merker)}</p>
     ${item.note?`<p class="dy-oppsett-why">${esc(item.note)}</p>`:""}
-    <p><button type="button" class="dy-oppsett-show" data-whole>Vis hele</button></p>`;
+    <p><button type="button" class="dy-button" data-whole>Vis hele</button></p>`;
 };
 const partList=(stage,filter)=>Object.entries(CATEGORIES).filter(([cat])=>filter==="alt"||(filter==="byttes"?cat==="byttes":cat!=="byttes")).map(([cat,title])=>{
   const items=listed(stage).filter(item=>item.cat===cat);
   return items.length?`<h4 class="dy-service-kind is-${cat}">${esc(title)}</h4><ul class="dy-service-parts">${items.map(item=>`<li><button type="button" data-part="${esc(item.part)}" aria-pressed="false">${esc(item.name)}</button></li>`).join("")}</ul>`:"";
 }).join("");
-const toggle=(attr,items,now)=>items.map(([id,name])=>`<button type="button" ${attr}="${id}" aria-pressed="${id===now}">${esc(name)}</button>`).join("");
+const toggle=(attr,items,now)=>items.map(([id,name])=>`<button type="button" class="dy-button" ${attr}="${id}" aria-pressed="${id===now}">${esc(name)}</button>`).join("");
 const figure=(art,title,text,extra="")=>`<figure class="dy-service-figure">${art}<figcaption><strong>${esc(title)}</strong> ${esc(text)}</figcaption>${extra}</figure>`;
 
+const end=(title,body)=>`<section class="dy-oppsett-end"><h3>${title}</h3>${body}</section>`;
+/** The text beside the scene: the stage, the chosen part and the lists by colour. */
 export function html(){
   const stage=STAGES[0];
-  return `<header class="dy-oppsett-intro"><h2>Årlig service: hva byttes og hva beholdes</h2>
+  return `<div class="dy-service"><header class="dy-oppsett-intro"><h2>Årlig service: hva byttes og hva beholdes</h2>
       <p>Lever regulatoren til et autorisert verksted så ofte bruksanvisningen sier, vanligvis en gang i året.</p>
       <p class="dy-vedlikehold-warning">${esc(WARNING)}</p></header>
-    <div class="dy-oppsett-guide dy-service">
-      <div class="dy-oppsett-view">
-        <div class="dy-oppsett-stage" data-service-stage>
-          <img data-service-poster alt="" src="./assets/scenes/${stage.model}.webp">
-          <canvas tabindex="0" role="img" aria-label="Regulatoren tatt fra hverandre. Trykk på en del, dra for å snu, eller bruk piltastene."></canvas>
-          <p class="dy-service-seats" data-seat-names hidden><span>Nytt</span><span>Slitt: spor og hakk</span></p>
-          <p class="dy-oppsett-status" data-service-status role="status"></p>
-        </div>
-        <div class="dy-service-controls">
-          <div role="group" aria-label="Velg trinn">${toggle("data-stage-id",STAGES.map(item=>[item.id,item.name]),stage.id)}</div>
-          <div role="group" aria-label="Vis deler">${toggle("data-filter",[["alt","Alt"],["byttes","Byttes"],["beholdes","Beholdes"]],"alt")}</div>
-          <label>Trekk fra hverandre <input type="range" min="0" max="100" value="100" data-apart></label>
-        </div>
-      </div>
-      <div class="dy-oppsett-steps">
-        <p class="dy-service-legend"><span class="is-byttes">Oransje byttes</span><span class="is-sjekkes">Lyseblå kontrolleres</span><span class="is-beholdes">Metall og mørkt beholdes</span></p>
-        <h3 data-stage-title>${esc(stage.title)}</h3><p data-stage-intro>${esc(stage.intro)}</p>
-        <section class="dy-service-detail" data-detail aria-live="polite">${detail(stage,"")}</section>
-        <div data-parts>${partList(stage,"alt")}</div>
-        <section class="dy-oppsett-end"><h3>Slitt sete mot nytt</h3>
-          <p>Det nye setet er glatt. Det slitte har fått et spor etter kanten det stenger mot, og et hakk der luften siver forbi.</p>
-          <p><button type="button" class="dy-oppsett-show" data-seat aria-pressed="false">Se setene nært</button></p></section>
-        <section class="dy-oppsett-end"><h3>Hva du betaler for</h3><dl class="dy-service-pay">${PAY.map(([name,text])=>`<dt>${name}</dt><dd>${esc(text)}</dd>`).join("")}</dl>
-          ${figure(serviceArt(),"Rekkefølgen i grove trekk:","måle, ta fra hverandre, rense, bytte slitedeler, sette sammen, stille inn og teste.")}</section>
-        <section class="dy-oppsett-end"><h3>Dette kan du be om</h3>${list(ASK)}</section>
-        <section class="dy-oppsett-end"><h3>Lever den inn før tiden hvis</h3>${list(EARLY)}<p>Ikke dykk med den før den er sjekket.</p></section>
-        <section class="dy-oppsett-end"><h3>Hvorfor to trinn</h3>
-          ${figure(pressureArt(false),"Trykket går ned i to trinn.","Først til et jevnt mellomtrykk i slangene, så til trykket rundt deg.")}
-          ${figure(pressureArt(true),"Når mellomtrykket kryper.","Stenger ikke setet i førstetrinnet helt, stiger trykket i slangen til andretrinnet slipper ut luft.")}</section>
-        <p class="dy-oppsett-why">${esc(SOURCE)}</p>
-      </div>
+      <p class="dy-service-legend"><span class="is-byttes">Oransje byttes</span><span class="is-sjekkes">Lyseblå kontrolleres</span><span class="is-beholdes">Metall og mørkt beholdes</span></p>
+      <h3 data-stage-title>${esc(stage.title)}</h3><p data-stage-intro>${esc(stage.intro)}</p>
+      <section class="dy-service-detail" data-detail aria-live="polite">${detail(stage,"")}</section>
+      <div data-parts>${partList(stage,"alt")}</div>
+      ${end("Slitt sete mot nytt",`<p>Det nye setet er glatt. Det slitte har fått et spor etter kanten det stenger mot, og et hakk der luften siver forbi.</p>
+        <p><button type="button" class="dy-button" data-seat aria-pressed="false">Se setene nært</button></p>`)}</div>`;
+}
+/** What holds for both stages, under the first screen. */
+export function endHTML(){
+  return `${end("Hva du betaler for",`<dl class="dy-service-pay">${PAY.map(([name,text])=>`<dt>${name}</dt><dd>${esc(text)}</dd>`).join("")}</dl>
+      ${figure(serviceArt(),"Rekkefølgen i grove trekk:","måle, ta fra hverandre, rense, bytte slitedeler, sette sammen, stille inn og teste.")}`)}
+    ${end("Hvorfor to trinn",`${figure(pressureArt(false),"Trykket går ned i to trinn.","Først til et jevnt mellomtrykk i slangene, så til trykket rundt deg.")}
+      ${figure(pressureArt(true),"Når mellomtrykket kryper.","Stenger ikke setet i førstetrinnet helt, stiger trykket i slangen til andretrinnet slipper ut luft.")}`)}
+    ${end("Dette kan du be om",list(ASK))}
+    ${end("Lever den inn før tiden hvis",`${list(EARLY)}<p>Ikke dykk med den før den er sjekket.</p>`)}
+    <p class="dy-service-source">${esc(SOURCE)}</p>`;
+}
+/** The scene and its controls. */
+export function viewHTML(){
+  const stage=STAGES[0];
+  return `<div class="dy-oppsett-stage" data-service-stage>
+      <img data-service-poster alt="" src="./assets/scenes/${stage.model}.webp">
+      <canvas tabindex="0" role="img" aria-label="Regulatoren tatt fra hverandre. Trykk på en del, dra for å snu, eller bruk piltastene."></canvas>
+      <p class="dy-service-seats" data-seat-names hidden><span>Nytt</span><span>Slitt: spor og hakk</span></p>
+      <p class="dy-oppsett-status" data-service-status role="status"></p>
+    </div>
+    <div class="dy-service-controls">
+      <div role="group" aria-label="Velg trinn">${toggle("data-stage-id",STAGES.map(item=>[item.id,item.name]),stage.id)}</div>
+      <div role="group" aria-label="Vis deler">${toggle("data-filter",[["alt","Alt"],["byttes","Byttes"],["beholdes","Beholdes"]],"alt")}</div>
+      <label>Trekk fra hverandre <input type="range" min="0" max="100" value="100" data-apart></label>
     </div>`;
 }
 
@@ -147,7 +148,7 @@ export function mount(holder){
   let stage=STAGES[0],filter="alt",selected="",seat=false,engine=null,run=0,drag=null,dead=false;
   const state=()=>({apart:slider.value/100,filter,selected,seat});
   const mark=()=>{
-    for(const button of holder.querySelectorAll("[data-part]"))button.setAttribute("aria-pressed",String(button.dataset.part===selected));
+    for(const button of holder.querySelectorAll("button[data-part]"))button.setAttribute("aria-pressed",String(button.dataset.part===selected));
     for(const button of holder.querySelectorAll("[data-filter]"))button.setAttribute("aria-pressed",String(button.dataset.filter===filter));
     for(const button of holder.querySelectorAll("[data-stage-id]"))button.setAttribute("aria-pressed",String(button.dataset.stageId===stage.id));
     one("seat-names").hidden=!seat;
