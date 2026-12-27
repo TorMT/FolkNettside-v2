@@ -48,8 +48,8 @@ test("without a list, bundled modules are not looked for and data keeps its own 
   assert.equal(requested.length,101);
 });
 
-test("a sibling up to 16 MB is accepted",()=>{
-  for(const [size,expected] of [[16_000_000,true],[16_000_001,false]]){
+test("a sibling up to 64 MB is accepted",()=>{
+  for(const [size,expected] of [[64_000_000,true],[64_000_001,false]]){
     const {worker}=harness({size});
     worker.setSourceBase(base);
     assert.equal(worker.loadSiblingFile("stor.csv"),expected);

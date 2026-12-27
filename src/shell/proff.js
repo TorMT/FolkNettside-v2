@@ -4,7 +4,7 @@
 import {renderTopShell} from "./navigation.js";
 
 const KEY="folk.proff";
-const TOOLS=["python","fluid","periodic","coolprop","crystal","chemistry-editor","model-inspector"];
+const TOOLS=["python","fluid","periodic","coolprop","crystal","chemistry-editor","model-inspector","waves"];
 const ALLOWED=new RegExp("^/(?:$|portfolio/?$|projects$|about$|cv$|contact$|settings/privacy$|projects/[^/]+$|engineering(?:/|$)|tools$|tools/(?:"+TOOLS.join("|")+")$)");
 const HOSTED_FILE=/\.(?:pdf|zip|step|stl|3mf|f3z)$/i;
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
@@ -53,10 +53,10 @@ export function renderProffShell(active){
 /** Where a link may lead: "keep", "remove", or "local" for pages of this site outside the app. */
 export function proffLink(href,site){
   if(!href)return "keep";
-  if(href.startsWith("#"))return href.startsWith("#/")&&!proffAllows(href.slice(1))?"remove":"keep";
+  if(href.startsWith("#"))return href.startsWith("#/")&&!proffAllows(href.slice(1).split("?")[0])?"remove":"keep";
   let url;
   try{url=new URL(href,site)}catch{return "keep"}
-  if(url.href.startsWith(new URL("./",site).href))return /\.html$/.test(url.pathname)?"local":url.hash.startsWith("#/")&&!proffAllows(url.hash.slice(1))?"remove":"keep";
+  if(url.href.startsWith(new URL("./",site).href))return /\.html$/.test(url.pathname)?"local":url.hash.startsWith("#/")&&!proffAllows(url.hash.slice(1).split("?")[0])?"remove":"keep";
   if(url.hostname==="tormt.folk.ntnu.no")return HOSTED_FILE.test(url.pathname)?"keep":"remove";
   return url.hostname==="github.com"&&/^\/TorMT\/FolkNettside/i.test(url.pathname)?"remove":"keep";
 }

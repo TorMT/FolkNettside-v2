@@ -1,0 +1,41 @@
+<!doctype html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verksted smoke</title></head>
+<body data-status="running"><pre id="result">running</pre>
+<script type="module">
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const check=(condition,message)=>{if(!condition)throw Error(message)};
+const wait=async(fn,message)=>{for(let i=0;i<200;i++){const result=fn();if(result)return result;await sleep(100)}throw Error(message)};
+const KEY="folk.verksted.v1",kept=localStorage.getItem(KEY);
+try{
+  localStorage.removeItem(KEY);
+  const frame=document.createElement("iframe");
+  frame.src="../../index.html#/projects/verksted";
+  frame.style.cssText="width:100%;height:700px;border:0";
+  document.body.append(frame);
+  const doc=()=>frame.contentDocument,q=selector=>doc()?.querySelector(selector);
+  await wait(()=>q(".vk-empty")&&q('[data-vk-build="dpv-linje"]'),"Empty state or picker did not render");
+  q('[data-vk-build="dpv-linje"]').click();
+  await wait(()=>q("#vk-panel-handle [data-vk-row]"),"Shopping list did not render");
+  check(/ikke bygget eller testet/.test(q(".vk-build .vk-status").textContent),"Status is missing by the name");
+  check(doc().querySelectorAll(".vk-safety").length===2,"Safety notes for dive and battery are missing");
+  const first=q("#vk-panel-handle [data-vk-row]");
+  check(first.closest("label").getBoundingClientRect().height>=44,"Tick target is under 44 px");
+  first.click();
+  check(/^1 av \d+ /.test(q("#vk-panel-handle [data-vk-progress]").textContent),"Progress did not follow the tick");
+  check(JSON.parse(localStorage.getItem(KEY)).done.length===1,"Tick was not stored");
+  const tab=q("#vk-tab-handle");tab.focus();
+  tab.dispatchEvent(new (frame.contentWindow.KeyboardEvent)("keydown",{key:"ArrowRight",bubbles:true}));
+  check(!q("#vk-panel-lag").hidden&&q("#vk-panel-handle").hidden,"Arrow key did not move to the next list");
+  check(q("#vk-panel-lag [data-vk-row]"),"No parts to make");
+  check(doc().documentElement.scrollWidth<=frame.clientWidth+1,"Page scrolls sideways");
+  frame.src="../../index.html?reload#/projects/verksted";
+  await wait(()=>frame.contentWindow.location.search==="?reload"&&q("#vk-panel-handle [data-vk-row]:checked"),"Choice and tick did not survive a reload");
+  frame.contentWindow.location.hash="#/projects/dykkelykt";
+  await wait(()=>q('a[href="#/projects/verksted/dykkelykt"]'),"Project page has no way to the workshop");
+  q('.project-workshop a').click();
+  await wait(()=>q('[data-vk-chosen="dykkelykt"]'),"Project link did not choose its build");
+  document.body.dataset.status="pass";document.querySelector("#result").textContent="Verksted PASS";
+}catch(error){
+  document.body.dataset.status="fail";document.querySelector("#result").textContent=String(error.stack||error);
+}finally{kept===null?localStorage.removeItem(KEY):localStorage.setItem(KEY,kept)}
+</script></body></html>
