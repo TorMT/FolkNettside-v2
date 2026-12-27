@@ -87,3 +87,36 @@
 .dy-ov-toggle[aria-expanded=true] .dy-ov-still{display:none}
 @media print{.dy-ov-still{display:none}}
 .dy-ov-no{grid-row:1/span 2;align-self:center}
+
+/* The three levels: one quiet switch above the sessions. */
+.dy-ov-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:640px;margin:8px 0 6px;padding:4px;border:1px solid rgb(255 255 255/.35);border-radius:20px;background:rgb(5 28 44/.35)}
+.dy-ov-levels button{display:grid;justify-items:center;align-content:center;min-height:68px;padding:6px 4px;border:0;border-radius:16px;background:none;color:#fff;font:inherit;line-height:1.25;cursor:pointer;transition:background-color .2s}
+.dy-ov-levels button[aria-selected=false]:hover{background:rgb(255 255 255/.1)}
+.dy-ov-levels b{font-size:20px}
+.dy-ov-levels span{font-size:15px;font-weight:600}
+.dy-ov-levels small{font-size:14px;color:#d5e8f0;font-variant-numeric:tabular-nums}
+.dy-ov-levels [aria-selected=true]{background:#ffb35c;color:#23150a}
+.dy-ov-levels [aria-selected=true] small{color:#23150a}
+.dy-page-body>.dy-ov-ladder{padding:16px 0 30px}
+.dy-ov-ladder[hidden]{display:none}
+.dy-ov-course{margin:6px 0 18px}
+.dy-ov-course p{margin:0 0 8px}
+.dy-ov-gives{font-size:19px;font-weight:600}
+.dy-ov-course a{display:inline-flex;align-items:center;min-height:44px;color:#ffd7a6;font-weight:600;text-underline-offset:4px}
+.dy-ov-next{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 10px}
+.dy-ov-next .dy-button{border-color:#ffb35c;text-align:left}
+.dy-ov-instr{display:block;margin-top:2px;color:#ffd7a6;font-weight:650}
+.dy-ov-shot{display:block;width:100%;max-width:720px;height:auto;margin:0 0 18px;border-radius:14px}
+.dy-ovelser-drill:not(:empty)~.dy-ov-shot{display:none}
+.dy-ov-experience{margin-top:44px}
+.dy-ov-experience h2{margin:0 0 8px;font-size:clamp(22px,3vw,28px)}
+.dy-ov-experience section{padding:16px 0;border-bottom:1px solid rgb(255 255 255/.18)}
+.dy-ov-experience h3{margin:0 0 6px;font-size:19px;color:#ffd7a6}
+.dy-ov-experience ul{margin:0 0 4px;padding-left:22px}
+.dy-ov-experience li{margin:0 0 6px;max-width:40em}
+@media(max-width:340px){.dy-ov-still{display:none}.dy-ov-toggle{grid-template-columns:auto minmax(0,1fr)}}
+@media print{
+  .dy-ov-shot{display:none!important}
+  .dy-ov-sheet span.dy-ov-print-only{display:inline}
+  .dy-ov-sheet p.dy-ov-print-only{display:block}
+}
