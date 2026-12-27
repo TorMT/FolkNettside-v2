@@ -14,7 +14,11 @@ const MODELS={
     "Manifold","Kran H","Kran V","Isolasjonskran","Bakplate","Harness",...DRINGS,"Vinge","Vingeslange","Inflator",
     "Førstetrinn H","Førstetrinn V","DIN-skrue H","DIN-skrue V","O-ring H","O-ring V","Slange lang","Andretrinn",
     "Slange kort","Reserve","Strikk","Slange HP","Manometer","Slange vinge","Slange drakt","Draktkobling",
-    "Karabin manometer","Karabin lang"]
+    "Karabin manometer","Karabin lang"],
+  sidemount:["Flaske H","Flaske V","Kran H","Kran V","Bånd H","Bånd V","Karabin H","Karabin V","Halssnor H","Halssnor V",
+    "Sele","Ryggplate","Bakstykke","Strikk rygg","Vinge","Inflator","Førstetrinn H","Førstetrinn V","Slange lang",
+    "Andretrinn","Slange kort","Reserve","Strikk","Slange HP H","Slange HP V","Manometer H","Manometer V",
+    "Slange vinge","Slange drakt"]
 };
 const file=name=>new URL(`../assets/models/dykking-${name}.glb`,import.meta.url);
 
@@ -61,7 +65,8 @@ function checkHose(parts,name,stage,port,target){
   assert.ok(start.distanceTo(at)<.004,`${name} starter i ${port}: ${start.distanceTo(at)}`);
   assert.ok(nearest(first,at)<.01,`${port} sitter på ${stage}`);
   assert.ok(nearest(hose,start)<.014,`${name}: røret begynner i porten`);
-  assert.ok(nearest(parts.get(target),end)<.02,`${name} ender i ${target}: ${nearest(parts.get(target),end)}`);
+  // The suit hose of the sidemount ends at the valve of the suit, which is not part of the model.
+  if(target)assert.ok(nearest(parts.get(target),end)<.02,`${name} ender i ${target}: ${nearest(parts.get(target),end)}`);
   // The hose lies on the diver, not through them.
   for(const p of line(hose))assert.ok(outside(p)>-.002,`${name} går inn i kroppen i ${p.toArray().map(n=>n.toFixed(3))}`);
 }
@@ -179,3 +184,37 @@ function checkLongHose(parts,behind){
   for(const p of path)if(i<steps.length&&steps[i](p))i++;
   assert.equal(i,steps.length,`slangeføringen stopper etter punkt ${i}`);
 }
+
+test("sidemount: the parts fit each other",{skip:!existsSync(file("sidemount"))},async()=>{
+  const {parts}=await load("sidemount");
+  const gap=(a,b)=>Math.min(...parts.get(a).points.map(p=>nearest(parts.get(b),p)));
+  for(const [side,k] of [["H",-1],["V",1]]){
+    for(const name of ["Flaske","Kran","Bånd","Karabin","Halssnor","Førstetrinn","Manometer","Slange HP"])
+      assert.ok(parts.get(`${name} ${side}`).centre.x*k>0,`${name} ${side} er på riktig side`);
+    // The DIN thread is part of the first stage and reaches into the outlet.
+    const kran=parts.get(`Kran ${side}`),stage=parts.get(`Førstetrinn ${side}`);
+    const face=Math.max(...kran.points.map(p=>p.z));
+    const rim=new T.Box3().setFromPoints(kran.points.filter(p=>p.z>face-.0006)).getCenter(new T.Vector3());
+    const inside=stage.points.filter(p=>p.z<face-.001);
+    assert.ok(stage.box.min.z<face-.015&&inside.length>20,`Førstetrinn ${side} går inn i kranen`);
+    for(const p of inside)assert.ok(Math.hypot(p.x-rim.x,p.y-rim.y)<.0132,`gjengen på ${side} passer i hullet`);
+    checkBand(parts,`Bånd ${side}`,`Flaske ${side}`);
+    assert.ok(gap(`Karabin ${side}`,`Bånd ${side}`)<.012,`karabin ${side} sitter i båndet`);
+    assert.ok(gap(`Karabin ${side}`,"Bakstykke")<.008,`karabin ${side} sitter i ringen ved hofta`);
+    assert.ok(gap(`Halssnor ${side}`,"Sele")<.008,`halssnor ${side} når ringen på brystet`);
+    assert.ok(gap(`Halssnor ${side}`,`Kran ${side}`)<.008,`halssnor ${side} ligger rundt halsen`);
+    assert.ok(gap("Strikk rygg",`Kran ${side}`)<.01,`strikken går over kran ${side}`);
+  }
+  assert.ok(gap("Strikk rygg","Ryggplate")<.008);
+  checkHose(parts,"Slange lang","Førstetrinn H","LPv1","Andretrinn");
+  checkHose(parts,"Slange kort","Førstetrinn V","LPh1","Reserve");
+  checkHose(parts,"Slange vinge","Førstetrinn V","LPv1","Inflator");
+  checkHose(parts,"Slange drakt","Førstetrinn V","LPh2",null);
+  checkHose(parts,"Slange HP H","Førstetrinn H","HPv","Manometer H");
+  checkHose(parts,"Slange HP V","Førstetrinn V","HPh","Manometer V");
+  assert.ok(gap("Inflator","Vinge")<.008,"inflatorslangen sitter i vingen");
+  checkLongHose(parts,.2);
+  const short=parts.get("Slange kort").extra.lengde;
+  assert.ok(short>.7&&short<.95,`halsslangen er ${short} m`);
+  for(const side of ["H","V"])assert.ok(parts.get(`Slange HP ${side}`).extra.lengde<.25);
+});
