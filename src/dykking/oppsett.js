@@ -135,7 +135,6 @@ export function mount(root,{del=""}={}){
       let made;
       if(kind==="bruk"){
         const create=await loadBruk();
-        if(!create){status.textContent="";return}
         made=await create(T,canvas,id);
       }else made=createMontering(T,canvas,{url:modelURL(id),labels:one("tags")});
       if(mine!==run){made?.dispose?.();return}

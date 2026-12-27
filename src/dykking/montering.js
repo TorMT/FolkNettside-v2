@@ -208,27 +208,40 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
       extras.add(mesh);
     }
   }
-  /** A see-through body, so it is clear what goes over a shoulder and behind the neck.
-   *  "forward" holds the arms ahead, out of the way of cylinders at the sides. */
-  function makeBody(kind){
-    if(body){clearGroup(body);root.remove(body)}
-    body=new T.Group();body.userData.kind=kind;
-    const material=new T.MeshStandardMaterial({color:0x9fc8dc,transparent:true,opacity:.2,roughness:.9,depthWrite:false});
-    const limb=(radius,from,to,flat=1)=>{
-      const a=list(from),b=list(to),mesh=new T.Mesh(new T.CapsuleGeometry(radius,a.distanceTo(b),6,18),material);
-      mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(V(0,1,0),b.sub(a).normalize());
-      mesh.scale.z=flat;mesh.renderOrder=3;body.add(mesh);
-    };
-    const z=.15;
-    limb(.13,[0,-.42,z],[0,-.12,z],.72);limb(.055,[-.15,-.07,z-.02],[.15,-.07,z-.02]);limb(.045,[0,0,z-.01],[0,.08,z]);
-    const head=new T.Mesh(new T.SphereGeometry(.1,28,20),material);head.position.set(0,.18,z+.01);head.scale.set(.92,1.1,1);head.renderOrder=3;body.add(head);
-    for(const s of [-1,1]){
-      if(kind==="forward"){limb(.048,[s*.19,-.08,z],[s*.23,-.16,z+.25]);limb(.038,[s*.23,-.16,z+.26],[s*.1,-.13,z+.48])}
-      else{limb(.048,[s*.21,-.09,z-.02],[s*.29,-.35,z-.02]);limb(.038,[s*.29,-.36,z-.02],[s*.3,-.61,z+.04])}
-      limb(.075,[s*.085,-.55,z],[s*.1,-.95,z]);limb(.055,[s*.1,-.98,z],[s*.11,-1.36,z]);
+  // The jointed diver of the drills, standing on land without any gear of its own, faint enough to see through.
+  // It shows what goes over a shoulder and behind the neck. "forward" holds the arms ahead, out of the way
+  // of cylinders at the sides.
+  const OWN=/^(Finne|Fin|Maske|Vinge|Ryggplate|Flaske|Forstetrinn|Inflator|Computer|Stropper|Spenner|Vekt|Hovedventil|Reserve|Hette|Knebeskyttere|Larlommer)/;
+  let diver=null,loading=null;
+  async function makeBody(){
+    loading||=import("./dykker3d.js").then(({createDiver})=>createDiver({T,suit:"#8fb4c8",panel:"#8fb4c8"})).then(made=>{
+      if(disposed)return made.dispose();
+      diver=made;body=made.group;
+      // Where the diver's own backplate is, ours takes its place.
+      pose("down");
+      const plate=new T.Box3();
+      for(const [name,meshes] of Object.entries(made.meshes))if(name==="Ryggplate")for(const mesh of meshes)plate.expandByObject(mesh);
+      made.anchor=plate.isEmpty()?V():V(0,-.15,.008).sub(plate.getCenter(V()));
+      const material=new T.MeshStandardMaterial({color:0xa9cbdc,transparent:true,opacity:.3,roughness:.85,emissive:0x16404f,emissiveIntensity:.5});
+      for(const [name,meshes] of Object.entries(made.meshes))for(const mesh of meshes){
+        if(OWN.test(name))mesh.removeFromParent();
+        else{mesh.material=material;mesh.renderOrder=3}
+      }
+      root.add(body);
+    }).catch(error=>console.warn("Body unavailable",error));
+    await loading;
+    if(!diver||disposed||!step?.body)return;
+    pose(String(step.body));draw();
+  }
+  function pose(kind){
+    const at=diver.anchor||V(),forward=kind==="forward";
+    // Standing upright: the legs straight down, in the diver's own frame where up is +Z.
+    const legs=[1,-1].map(s=>[s*.1,0,-.46,s*.11,0,-.88,0,-1,0,0,0,-1,0]);
+    diver.body({position:at.toArray(),pitch:90,kick:0,legs,look:V(0,.62,3).add(at)});
+    for(const [side,x] of [["V",1],["H",-1]]){
+      const p=(forward?V(x*.13,-.1,.56):V(x*.33,-.66,.13)).add(diver.anchor?V():at);
+      diver.arm(side,{p,q:diver.handQuat(side,forward?V(0,0,1):V(0,-1,0),forward?V(-x,0,0):V(-x,0,0)),elbow:forward?V(x,-.6,0):V(x,0,-.6)});
     }
-    limb(.11,[0,-.52,z],[0,-.48,z],.75);
-    root.add(body);
   }
   function makeArrows(){
     clearGroup(arrows);
@@ -405,7 +418,7 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
     step=next;duration=step.hold||2.6;turnAz=turnEl=0;
     layout=step.layout?layOut(step.layout):null;
     if(changed){
-      if(step.body&&body?.userData.kind!==String(step.body))makeBody(String(step.body));
+      if(step.body)makeBody();
       makeProps();makeParticles();
     }
     frameCamera();if(changed)makeArrows();makeTags();
@@ -447,6 +460,7 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
     dispose(){
       disposed=true;cancelAnimationFrame(frame);watcher?.disconnect();document.removeEventListener("visibilitychange",wake);
       if(labels)labels.textContent="";
+      diver?.dispose();
       scene.traverse(o=>{o.geometry?.dispose();for(const m of [o.material].flat())m?.dispose?.()});
       scene.environment?.dispose();renderer.dispose();renderer.forceContextLoss();
     }};
