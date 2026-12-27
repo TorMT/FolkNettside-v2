@@ -55,24 +55,18 @@
 .dy-utstyr-steps li.is-on{color:#fff}.dy-utstyr-steps li.is-on::before{border-color:#ffb35c;background:#ffb35c;color:#23150a}
 .dy-utstyr-scene{border-radius:14px;background:#0a4560}.dy-utstyr-stage>svg.dy-utstyr-scene{overflow:hidden}
 .dy-utstyr-face{fill:#1b5d78;stroke:#8fbdd0;stroke-width:2.5;stroke-linejoin:round}
-.dy-utstyr-glass{fill:rgb(255 255 255/.08);stroke:#fff;stroke-width:3;stroke-linejoin:round}
-.dy-utstyr-wet{fill:#2ba3d4;opacity:.8}
-.dy-utstyr-rope{fill:none;stroke:#fff;stroke-width:2}
 .dy-utstyr-arrow{fill:none;stroke:#ffb35c;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .dy-utstyr-north{fill:#ffb35c}.dy-utstyr-south{fill:#fff}
 .dy-utstyr-readout{fill:#fff;font-size:24px;font-weight:700;text-anchor:middle;font-variant-numeric:tabular-nums}
 .dy-utstyr-low{fill:none;stroke:#ffb35c;stroke-width:9}
-.dy-utstyr-stage>svg.dy-utstyr-compass{max-width:340px}.dy-utstyr-stage>svg.dy-utstyr-mask{max-width:420px}
+.dy-utstyr-stage>svg.dy-utstyr-compass{max-width:340px}
 .dy-utstyr-menu{padding-top:22px}
 .dy-page-utstyr .dy-utstyr-menu h2{font-size:24px}
 .dy-utstyr-menu [aria-expanded=true]{border-color:#ffb35c;background:#ffb35c;color:#23150a}
-.dy-utstyr-menu [hidden]{display:none}
+.dy-utstyr-menu [hidden]{display:none}.dy-utstyr-go{display:inline-flex;align-items:center;box-sizing:border-box;text-decoration:none}
 .dy-utstyr-panel{padding-top:18px;border-top:2px solid rgb(255 255 255/.28)}
 .dy-utstyr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-.dy-utstyr-split.is-wide{grid-template-columns:minmax(0,1fr)}.dy-utstyr-stage>svg.dy-utstyr-buoy,.dy-utstyr-stage>svg.dy-utstyr-weights{max-width:760px}
-.dy-utstyr-depth{fill:#fff;font-size:32px;font-weight:700;font-variant-numeric:tabular-nums}
-.dy-utstyr-skin{fill:#1b5d78;stroke:#e8f4fa;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
-.dy-utstyr-drop{fill:#8fdcf5}
+.dy-utstyr-split.is-wide{grid-template-columns:minmax(0,1fr)}.dy-utstyr-stage>svg.dy-utstyr-weights{max-width:760px}
 .dy-utstyr-readout.is-small{font-size:19px}
 /* The 3D stage at the top (src/dykking/gear-stage.js). The frame comes from project-scene.css. */
 .dy-page-utstyr{padding-top:0;overflow-x:clip}

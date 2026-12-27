@@ -3,7 +3,7 @@ import {PART_NOTE,railHTML,figureHTML,mountFigure,animate,reducedMotion,num,esc}
 import {gearStageHTML,mountGearStage} from "./gear-stage.js";
 import {GEAR_SCENES} from "./gear-scenes.js";
 import {noteGear,noteVisit} from "./portal-progress.js";
-import {nextHTML,drillHTML} from "./portal-links.js";
+import {nextHTML,drillHTML,linkTo} from "./portal-links.js";
 import {pressureAt,volumeAt} from "./dive-physics.js";
 import {airPlace,valveWorks,twinset,VALVES} from "./utstyr-logic.js";
 import {VEST_PARTS,vestPoint,VALVE_TEXT,AIR_TEXT} from "./utstyr-data.js";
@@ -18,9 +18,11 @@ const row=(label,buttons)=>`<div class="dy-utstyr-row" role="group" aria-label="
 const section=(id,title,lead,body)=>`<section class="dy-utstyr-panel dy-utstyr-${id}-part" id="dy-utstyr-${id}" data-dy-panel="${id}" aria-labelledby="dy-utstyr-${id}-title" hidden><div class="dy-utstyr-head"><h2 id="dy-utstyr-${id}-title" tabindex="-1">${title}</h2><button type="button" class="dy-button" data-dy-close aria-label="Lukk ${title}">Lukk</button></div><p>${lead}</p>${body}</section>`;
 /** The drawings, the 3D scenes they are opened from, and what the button says. */
 export const DRAWINGS=[["valve","Finn ventilen som ligger høyest",["dykker","vest"]],["vest","Vingevest eller jakkevest",["vest"]],["reg","Se ventilen åpne og lukke",["pusteventil"]],
-  ["suit","Prøv tørrdrakten",["dykker"]],["lead","Løs ut blyet",["dykker","vest"]],["twin","Steng kraner",["dobbeltsett"]],["smb","Skyt opp bøya",["boye"]],
-  ["mask","Tøm masken",["maske"]],["fins","Spark med finnene",["maske"]],["instruments","Les av og sett kurs",["instrumenter"]]];
-const menuHTML=`<nav class="dy-utstyr-menu" aria-label="Prøv selv"><h2>Prøv selv</h2><div class="dy-utstyr-row">${DRAWINGS.map(([id,name,scenes])=>`<button type="button" class="dy-button" data-dy-draw="${id}" data-scenes="${scenes.join(" ")}" aria-controls="dy-utstyr-${id}" aria-expanded="false"${scenes.includes("dykker")?"":" hidden"}>${name}</button>`).join("")}</div></nav>`;
+  ["suit","Prøv tørrdrakten",["dykker"]],["lead","Løs ut blyet",["dykker","vest"]],["twin","Steng kraner",["dobbeltsett"]],
+  ["fins","Spark med finnene",["maske"]],["instruments","Les av og sett kurs",["instrumenter"]]];
+const menuHTML=`<nav class="dy-utstyr-menu" aria-label="Prøv selv"><h2>Prøv selv</h2><div class="dy-utstyr-row">${DRAWINGS.map(([id,name,scenes])=>`<button type="button" class="dy-button" data-dy-draw="${id}" data-scenes="${scenes.join(" ")}" aria-controls="dy-utstyr-${id}" aria-expanded="false"${scenes.includes("dykker")?"":" hidden"}>${name}</button>`).join("")}${
+  // What the 3D training shows better has no drawing here.
+  GEAR_SCENES.filter(scene=>scene.drill3d).map(scene=>`<a class="dy-button dy-utstyr-go" data-scenes="${scene.id}" href="${linkTo("ovelser",scene.drill3d)}" hidden>${scene.toText}</a>`).join("")}</div></nav>`;
 const split=(drawing,side)=>`<div class="dy-utstyr-split"><div class="dy-utstyr-stage">${drawing}</div><div>${side}</div></div>`;
 const pause='<button type="button" class="dy-button" data-dy-pause aria-pressed="false" hidden>Pause</button>';
 
@@ -94,8 +96,10 @@ export function mount(root,{del=""}={}){
     noteVisit("utstyr",id,panel.querySelector("h2").textContent);
     panel.scrollIntoView({behavior:calm?"auto":"smooth",block:"start"});panel.querySelector("h2").focus({preventScroll:true});
   };
-  const offer=scene=>{for(const item of menu)item.hidden=!item.dataset.scenes.split(" ").includes(scene)};
-  const linked=DRAWINGS.find(([id])=>id===del),start=linked?linked[2].at(-1):GEAR_SCENES.some(item=>item.id===del)?del:"";
+  const offer=scene=>{for(const item of all(".dy-utstyr-menu [data-scenes]"))item.hidden=!item.dataset.scenes.split(" ").includes(scene)};
+  // Old links to a drawing that is gone open the equipment it belonged to.
+  const piece={smb:"boye",mask:"maske"}[del]||del;
+  const linked=DRAWINGS.find(([id])=>id===del),start=linked?linked[2].at(-1):GEAR_SCENES.some(item=>item.id===piece)?piece:"";
   if(start){offer(start);open(linked?del:"",false)}
   press("draw",(id,element)=>{
     if(element.getAttribute("aria-expanded")==="true")open("");else open(id);

@@ -12,6 +12,7 @@ import {pageHTML as planlegg} from "../src/dykking/planlegg.js";
 import {pageHTML as gass} from "../src/dykking/gass.js";
 import {readFileSync} from "node:fs";
 import {railHTML} from "../src/dykking/dive-part.js";
+import {DRILL_HOME} from "../src/dykking/ovelser.js";
 
 const memory=(start={})=>{const data={...start};return {data,getItem:key=>data[key]??null,setItem:(key,value)=>{data[key]=String(value)}}};
 const blocked={getItem(){throw new Error("blocked")},setItem(){throw new Error("blocked")}};
@@ -54,7 +55,7 @@ test("every page has a next step, in the order to learn in",()=>{
 
 test("every link between the pages leads to a piece that is there",()=>{
   const pages={utstyr:utstyr(),teknikk:teknikk(),planlegg:planlegg(),gass:gass()};
-  const there=(part,del)=>new RegExp(`id="dy-(${part}|t)-${del}"|data-dg-gear="${del}"`).test(pages[part]);
+  const there=(part,del)=>part==="ovelser"?Object.hasOwn(DRILL_HOME,del):new RegExp(`id="dy-(${part}|t)-${del}"|data-dg-gear="${del}"`).test(pages[part]);
   for(const list of Object.values(FIGURES))for(const [part,del] of list)assert.ok(there(part,del),`${part} ${del}`);
   const questions=["p2","gass"].flatMap(set=>JSON.parse(readFileSync(new URL(`../data/dykking/eksamen-${set}.json`,import.meta.url))).questions);
   const ids=new Set(questions.map(q=>q.id));
@@ -74,5 +75,5 @@ test("every drawing on the equipment page is closed and can be opened from a 3D 
     assert.match(html,new RegExp(`data-dy-panel="${id}"`));
     for(const scene of scenes)assert.ok(GEAR_SCENES.some(item=>item.id===scene),scene);
   }
-  for(const scene of GEAR_SCENES)assert.ok(DRAWINGS.some(([,,scenes])=>scenes.includes(scene.id)),scene.id);
+  for(const scene of GEAR_SCENES)assert.ok(scene.drill3d||DRAWINGS.some(([,,scenes])=>scenes.includes(scene.id)),scene.id);
 });

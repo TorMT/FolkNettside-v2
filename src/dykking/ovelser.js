@@ -6,6 +6,8 @@ import {figureFor} from "./ovelser-figures.js";
 import {FIGURES,linkHTML} from "./portal-links.js";
 
 const KEY="folknettside.dykking-ovelser";
+/** The drills that other pages link straight to, and the session each one is in. */
+export const DRILL_HOME={smb:"opp-ned",maske:"grunnferdigheter"};
 const DATE=/^\d{4}-\d{2}-\d{2}$/;
 
 /** The practice record. Broken or blocked storage gives an empty record, never an error. */
@@ -159,18 +161,21 @@ export function mount(root,{del=""}={}){
     print();
   };
 
+  // A link may name a session, or one of the drills inside it.
+  const drill=Object.hasOwn(DRILL_HOME,del)?del:"",session=drill?DRILL_HOME[drill]:SESSIONS.some(item=>item.id===del)?del:"";
+
   // The animated drills come from another module. Without it, the small drawing stays in view.
   let alive=true,stopDrills=null;
   import("./driller.js").then(module=>{
     if(!alive||typeof module.mountDrills!=="function")return;
     const stop=module.mountDrills(root);
-    if(alive){stopDrills=typeof stop==="function"?stop:null;root.dataset.drills="yes"}
+    if(alive){stopDrills=typeof stop==="function"?stop:null;root.dataset.drills="yes";root.querySelector(`[data-dr-tab="${drill}"]`)?.click()}
     else if(typeof stop==="function")stop();
   }).catch(()=>{});
 
   root.addEventListener("click",onClick);
   paintAll();
-  if(SESSIONS.some(item=>item.id===del)){setOpen(del);card(del)?.scrollIntoView({block:"start"})}
+  if(session){setOpen(session);card(session)?.scrollIntoView({block:"start"})}
   return()=>{
     alive=false;
     root.removeEventListener("click",onClick);

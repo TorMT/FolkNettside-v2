@@ -1,7 +1,7 @@
 // The 3D scenes on the equipment page: which model, what each part does, and how to show it.
 // part: the start of a mesh name in the GLB. The model turns the part towards the reader; still keeps the angle of the view.
 // keep: the other parts stay as they are when one is lit; without it they turn into an x-ray.
-// go: another scene that shows the part closer. jump: a drawing further down the page.
+// go: another scene that shows the part closer. jump: a drawing further down the page. drill3d: the 3D drill that replaces a drawing.
 // drill: the training session that uses the part. swell: how full the wing gets. bubbles: the part the gas leaves from. try: the drawing further down the page.
 const view=(yaw,scale=.95,extra={})=>({pitch:.12,yaw,scale,mobileScale:.95,light:.95,...extra});
 
@@ -65,7 +65,7 @@ export const GEAR_SCENES=[
       {part:"Manifold",name:"Manifolden",text:"Røret som binder flaskene sammen. Trykket blir likt i begge så lenge isolatoren er åpen."},
       {part:"Flaskebånd",name:"Flaskebåndene",text:"Holder flaskene parallelle, så manifolden ikke blir utsatt for vridning."}
     ]},
-  {id:"boye",name:"Bøye",title:"Bøye og spole",model:"dykking-boye",view:view(.6,.84,{pitch:.2}),keep:true,to:"smb",toText:"Skyt opp bøya",
+  {id:"boye",name:"Bøye",title:"Bøye og spole",model:"dykking-boye",view:view(.6,.84,{pitch:.2}),keep:true,drill3d:"smb",toText:"Skyt opp bøya i 3D",
     lead:"Overflatebøyen (SMB) viser båter hvor du er, og gir deg en snor å holde dybden etter.",
     parts:[
       {part:"Bøye",drill:"opp-ned",name:"Bøya",text:"Sendes opp fra dybden med litt luft i. Lufta utvider seg på vei opp, så du trenger ikke fylle den helt."},
@@ -74,7 +74,7 @@ export const GEAR_SCENES=[
       {part:"Spole",name:"Spolen",text:"Skal løpe fritt når bøya går opp. Hold i spolen, aldri i snora, og fest den ikke i deg selv mens den løper."},
       {part:"Dobbeltkrok",name:"Dobbeltkroken",text:"Låser snora på spolen når bøya er oppe."}
     ]},
-  {id:"maske",name:"Maske og finner",title:"Maske og finner",model:"dykking-maske-finner",view:view(.25,.86,{pitch:.1}),keep:true,still:true,to:"mask",toText:"Tøm masken",
+  {id:"maske",name:"Maske og finner",title:"Maske og finner",model:"dykking-maske-finner",view:view(.25,.86,{pitch:.1}),keep:true,still:true,drill3d:"maske",toText:"Tøm masken i 3D",
     lead:"Masken gir luft foran øynene. Finnene gjør beina til motor.",
     parts:[
       {part:"Glass",drill:"grunnferdigheter",name:"Glasset",text:"Herdet glass. En ny maske må renses for silikonfilm før første dykk, ellers dugger den."},

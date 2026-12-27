@@ -25,17 +25,17 @@ export const drillHTML=(id,cls)=>{const session=SESSIONS.find(item=>item.id===id
 /** The figures that belong to a training session: [page, piece, name]. */
 export const FIGURES={
   pust:[["teknikk","buoy","Oppdrift"],["utstyr","suit","Ventilene på drakten"]],
-  "opp-ned":[["utstyr","valve","Ventilen som ligger høyest"],["utstyr","smb","Bøye og spole"]],
+  "opp-ned":[["utstyr","valve","Ventilen som ligger høyest"]],
   balanse:[["teknikk","trim","Balanse og trim"]],
   trim:[["teknikk","trim","Balanse og trim"]],
   flutter:[["teknikk","kick","Beinspark"]],
   frosk:[["teknikk","kick","Beinspark"]],
-  grunnferdigheter:[["utstyr","mask","Tøm masken"],["utstyr","reg","Pusteventilen"]],
+  grunnferdigheter:[["utstyr","reg","Pusteventilen"]],
   gass:[["utstyr","reg","Pusteventilen"]]
 };
 
 const AT={valve:["utstyr","Ventilen som ligger høyest"],vest:["utstyr","Vesten"],reg:["utstyr","Pusteventilen"],suit:["utstyr","Tørrdrakten"],twin:["utstyr","Flaske og kraner"],
-  instruments:["utstyr","Instrumentene"],instrumenter:["utstyr","Lykt og instrumenter"],smb:["utstyr","Bøye og spole"],
+  instruments:["utstyr","Instrumentene"],instrumenter:["utstyr","Lykt og instrumenter"],smb:["ovelser","Bøye og spole i 3D"],
   buoy:["teknikk","Oppdrift"],trim:["teknikk","Balanse og trim"],kick:["teknikk","Beinspark"],deep:["teknikk","Dypdykk"],current:["teknikk","Strøm"],night:["teknikk","Natt"],wreck:["teknikk","Vrak"],
   air:["planlegg","Lufta i flaska"],own:["planlegg","Ditt eget forbruk"],terms:["planlegg","Ord du må kunne"],before:["planlegg","Før dere går i vannet"],
   gases:["gass","Gassene"],depth:["gass","Hvor dypt"],blend:["gass","Deltrykksblanding"],fire:["gass","Branntrekanten"],mark:["gass","Analyse og merking"]};

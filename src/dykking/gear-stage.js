@@ -4,7 +4,7 @@ import {esc,reducedMotion} from "./dive-part.js";
 import {underWater,moveWaterLight} from "./water-light.js";
 import {startBubbles} from "./bubbles.js";
 import {GEAR_SCENES,gearScene} from "./gear-scenes.js";
-import {drillHTML} from "./portal-links.js";
+import {drillHTML,linkTo} from "./portal-links.js";
 
 const ACCENT="#ffb35c",GROUND="#06202c";
 const modelOf=scene=>`./assets/models/${scene.model}.glb`;
@@ -27,7 +27,8 @@ function innerHTML(scene){
       <ul class="ps-features">${scene.parts.map((item,i)=>`<li><button type="button" data-dg-part="${i}" aria-expanded="false" aria-controls="dg-part-${i}">${esc(item.name)}</button><p id="dg-part-${i}" hidden>${esc(item.text)}${closer(item)}</p></li>`).join("")}</ul>
       <label class="ps-apart" data-dg-3d hidden><span>Snu rundt <output data-dg-spin-value>0°</output></span><input type="range" min="-180" max="180" step="5" value="0" data-dg-spin></label>
       ${scene.person?"":`<label class="ps-apart" data-dg-3d hidden><span>Ta fra hverandre <output data-dg-apart-value>0 %</output></span><input type="range" min="0" max="100" value="0" data-dg-apart></label>`}
-      <button type="button" class="ps-button" data-dy-jump="${esc(scene.to)}">${esc(scene.toText)}</button>
+      ${scene.drill3d?`<a class="ps-button" href="${linkTo("ovelser",scene.drill3d)}">${esc(scene.toText)}</a>`:
+        `<button type="button" class="ps-button" data-dy-jump="${esc(scene.to)}">${esc(scene.toText)}</button>`}
     </div>
     <nav class="ps-others" aria-label="Velg utstyr"><ul>${GEAR_SCENES.map(item=>`<li><button type="button" data-dg-gear="${item.id}"${item===scene?' aria-current="true"':""}>${esc(item.name)}</button></li>`).join("")}</ul></nav>`;
 }
