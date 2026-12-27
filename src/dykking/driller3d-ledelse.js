@@ -44,7 +44,7 @@ export const kompass3d={
 };
 
 // ---- Search ----
-const searchCam=el=>cam("span",14,el,10),laneCam=el=>cam("span",0,el,9.6);
+const searchCam=el=>cam("span",14,el,10),laneCam=el=>cam("span",0,el,10.6);
 // The diver turns at every corner, so in 3D the searching takes a little longer than on the map.
 const slower=(steps,moves)=>steps.map((s,i)=>moves[i]?{...s,move:moves[i]}:s);
 const circleSteps=slower(filmed(source(sok).steps,[cam("legs",34,36,4.6),searchCam(52),searchCam(56),searchCam(62),searchCam(58)]),{3:13});
@@ -77,6 +77,8 @@ export const sok3d={
     return {hands:[{R:holds}],places,extra:{grip:holds.p,over:V(0,-2.3,0)}};
   },
   views:[{id:"over",name:"Ovenfra",on:"over",az:0,el:80,d:10}],
+  // On a narrow screen the whole area is still in the picture.
+  fit:([d])=>[d.V(-3.8,-2.5,.5),d.V(3.8,-2.5,.5)],
   props:searchProps,
   hud:()=>"",
 };
