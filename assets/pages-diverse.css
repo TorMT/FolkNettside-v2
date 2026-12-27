@@ -234,6 +234,7 @@ main.dv{display:block;width:100%;min-height:calc(100vh - 58px);box-sizing:border
 .photo-page .photo-open{display:block;width:100%;min-width:0;aspect-ratio:3/4;padding:0;border:0;background:none;overflow:hidden;cursor:zoom-in}
 .photo-page .photo-open:focus-visible{outline-offset:-4px}
 .photo-page .photo-open img{display:block;width:100%;height:100%;object-fit:cover}
+.photo-page .photo-open img[hidden]{display:none}
 /* The arrows and counter lie on top of photos, so they keep their own dark backing. */
 .photo-page .photo-arrow,.photo-lightbox .photo-modal-arrow{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid rgb(255 255 255/.4);border-radius:50%;background:rgb(0 0 0/.6);color:#fff;font-size:28px;line-height:1;cursor:pointer}
 .photo-page .previous,.photo-lightbox .left{left:10px}

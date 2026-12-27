@@ -112,7 +112,7 @@ export function renderModels(models,{tabs=false,groupText={},slug="project"}={})
     const panels=entries.map(([name,items],i)=>`<div class="project-tab-panel" role="tabpanel" id="${base}-panel-${i}"
         aria-labelledby="${base}-tab-${i}" tabindex="0"${i===0?"":" hidden"}>${intro(name)}<div class="project-builds-grid">${items.join("")}</div></div>`).join("");
     return `<section class="project-builds project-builds-tabs" aria-label="3D-modeller" data-project-tabs>
-      <h2>3D-modeller</h2><div class="project-tabs" role="tablist" aria-label="Moduler">${tablist}</div>${panels}
+      <h2>3D-modeller</h2><div class="project-tabs tabs" role="tablist" aria-label="Moduler">${tablist}</div>${panels}
     </section>`;
   }
   return entries.map(([name,items])=>`<section class="project-builds" aria-label="${esc(name)}">
