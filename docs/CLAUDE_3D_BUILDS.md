@@ -54,6 +54,15 @@ Et prosjekt som lenker til en importert modell (`links` eller `models`), får au
 - `poster` er et kvadratisk, gjennomsiktig bilde som vises mens modellen lastes og i nettlesere uten WebGL.
 - Nye prosjekter med `scene` legges også til i lista i `tests/project-scene.test.mjs`.
 
+### Ta fra hverandre og bevegelse
+
+Delene går fra hverandre i motsatt rekkefølge av byggestegene i `build.json`, hver langs siden den ble satt på fra. Uten byggesteg leses akse og rekkefølge av formen på delene. Det trengs ikke noe oppsett. Valgfritt i `scene`:
+
+- `"context": ["delnavn"]` – omgivelsene prosjektet står i. De blir stående, gjennomsiktige, og bildet samles om resten.
+- `"assembly": [{"parts": ["delnavn"], "move": [x, y, z], "from": 0, "to": 1}]` – flytt deler for hånd (tegningens enheter og akser).
+- `"motion": [{"title": "Se propellen gå", "note": "", "seconds": 6, "view": {"yaw": -1.15, "pitch": 0.25}, "zoom": 1.6, "ghost": [], "mark": [], "steps": [...]}]` – den første får en knapp under Oversikt. Bruk bare bevegelser som står i prosjektet, og si fra i `note` når noe er overdrevet eller ikke testet.
+- Et steg har `parts`, `from`/`to` (0–1 av en runde) og ett av: `"turn": [akse, omdreininger i sekundet]`, `"swing": [akse, grader]`, `"move": [x, y, z]` (`"in": true` kommer på plass, `"stay": true`, `"repeat": n`), `"advance": n` (hver del går n plasser fram i lista, `"leave"` er veien ut) eller `"beam": [akse, lengde]`. Akse er `"x"`, `"-y"`, `[x,y,z]` eller `"auto"`. `"pivot"` er et punkt eller navnet på delen det dreies om.
+
 ### Når prosjektet er klart til prototype
 
 Fast regel fra eieren: når et prosjekt med 3D-modell er ferdig og merkes «Klar til prototype», skal modellen også inn i rotasjonen av tilfeldige modeller på forsiden.
