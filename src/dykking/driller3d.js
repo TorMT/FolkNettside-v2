@@ -8,16 +8,18 @@ import {VALVE_PLACES,HAND_PLACES} from "./driller3d-felles.js";
 import {gass3d} from "./driller3d-gass.js";
 import {ventil3d} from "./driller3d-ventil.js";
 import {maske3d,maskSpace,waterUnder} from "./driller3d-maske.js";
+import {smb3d} from "./driller3d-smb.js";
 
-export const DRILLS_3D={gassdeling:gass3d,maske:maske3d,ventil:ventil3d};
+export const DRILLS_3D={gassdeling:gass3d,maske:maske3d,ventil:ventil3d,smb:smb3d};
 /** Hose lengths in metres: the giver's long one, an ordinary primary and the reserve. They never change. */
 export const HOSE={long:1.6,main:1.05,short:.7};
 const SEGMENTS=44,HOSE_RADIUS=.011;
 /** The steps of a drawn variant with the 3D movements in place of the drawn ones. */
-export function compile3d(drill,steps){
-  if(steps.length!==drill.steps.length)throw new Error(`${drill.id}: ${steps.length} steg i tegningen, ${drill.steps.length} i 3D`);
-  return compile(drill.base,steps.map((s,i)=>({name:s.name,gjor:s.gjor,skjer:s.skjer,
-    keys:drill.steps[i].keys,move:drill.steps[i].move??s.move,hold:drill.steps[i].hold??s.hold})));
+export function compile3d(drill,steps,variant="riktig"){
+  const own=drill.variants?.[variant]||drill;
+  if(steps.length!==own.steps.length)throw new Error(`${drill.id}: ${steps.length} steg i tegningen, ${own.steps.length} i 3D`);
+  return compile(own.base,steps.map((s,i)=>({name:s.name,gjor:s.gjor,skjer:s.skjer,
+    keys:own.steps[i].keys,move:own.steps[i].move??s.move,hold:own.steps[i].hold??s.hold})));
 }
 
 const SIDES={R:["H",-1],L:["V",1]};
@@ -85,9 +87,20 @@ function solidsOf(d){
 }
 
 /** Where the camera stands for a pose, in a picture of this shape. A narrow one stands further off. */
-export function cameraPosition(T,{target,az,el,distance},aspect=1.6,turn={az:0,el:0}){
-  const far=distance*Math.max(1,Math.pow(1.45/aspect,.72)),a=az+turn.az,e=Math.max(-.9,Math.min(1.35,el+turn.el));
-  return new T.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)).multiplyScalar(far).add(target);
+export function cameraPosition(T,{target,az,el,distance},aspect=1.6,turn={az:0,el:0},{fit,narrowTurn=0}={}){
+  // On a narrow screen the camera can also go further round, so two divers along the picture are foreshortened.
+  const narrow=Math.min(1,Math.max(0,(1.45-aspect)/.4));
+  let far=distance*Math.max(1,Math.pow(1.45/aspect,.72));
+  const a=az+turn.az+narrow*narrowTurn*Math.PI/180,e=Math.max(-.9,Math.min(1.45,el+turn.el));
+  const back=new T.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e));
+  // Far enough off that nothing that must be seen is cut at the sides.
+  if(fit&&narrow){
+    const right=new T.Vector3(Math.cos(a),0,-Math.sin(a)),wide=Math.tan(16*Math.PI/180)*aspect*.95,p=new T.Vector3();
+    let need=far;
+    for(const point of fit){p.subVectors(point,target);need=Math.max(need,p.dot(back)+Math.abs(p.dot(right))/wide)}
+    far+=(need-far)*narrow;
+  }
+  return back.multiplyScalar(far).add(target);
 }
 
 /** Everyone in one drill. `apply` poses them for a state and says where everything is. */
@@ -113,7 +126,7 @@ export async function createCast(T,drill,{data}={}){
 
   function apply(state,clock=0){
     const s=state,bodies=letters.map((p,i)=>({position:s[`${p}Pos`],yaw:s[`${p}Yaw`],pitch:s[`${p}Pitch`],
-      clock,breath:breath(clock+i*2.2),phase:i*2.3,twist:24*(s[`${p}R`].give||0)+9*(s[`${p}Main`].other||0)+9*(s[`${p}R`].clasp||0)}));
+      roll:s[`${p}Roll`]||0,clock,breath:drill.breathing?.(s,clock)??breath(clock+i*2.2),phase:i*2.3,legs:drill.legs?.(s,clock,i),twist:24*(s[`${p}R`].give||0)+9*(s[`${p}Main`].other||0)+9*(s[`${p}R`].clasp||0)}));
     divers.forEach((d,i)=>d.body(bodies[i]));
     // Where each diver looks, then the body once more with the head turned there.
     const eyes=divers.map((d,i)=>{
@@ -122,7 +135,7 @@ export async function createCast(T,drill,{data}={}){
       const forward=d.from("Bryst",0,0,1.2).sub(d.from("Bryst",0,0,.2)).setY(0).normalize();
       const places={ahead:{p:ahead},other:{p:other===d?ahead:other.at("Feste munn")},
         up:{p:d.at("Feste nese").addScaledVector(forward,.6).add(V(0,.75,0))},hand:{p:d.from("Bryst",-.16,-.2,1.2)}};
-      return blendPoint(w,places,"p");
+      return drill.eyes?.(s,{d,V,clock,ahead})??blendPoint(w,places,"p");
     });
     divers.forEach((d,i)=>d.body({...bodies[i],look:eyes[i]}));
 
@@ -136,6 +149,8 @@ export async function createCast(T,drill,{data}={}){
         reserve:{p:d.at("Feste reserve"),q:chest},
         away:{p:d.from("Bryst",-.19,-.11,1.01),q:mouth.q.clone().multiply(turnX(-68))}};
     });
+    // What only this drill has: places for hands and second stages, air, and things in the water.
+    const own=drill.own?.(s,{T,V,Q,divers,spots,clock})||{};
     const valves=divers.map((d,i)=>["Main","Back"].map((which,k)=>{
       const places={...spots[i],other:(spots[1-i]||spots[i]).mouth};
       const w=s[`${letters[i]}${which}`];
@@ -148,6 +163,8 @@ export async function createCast(T,drill,{data}={}){
         const round=deg=>Q().setFromAxisAngle(V(0,1,0),deg*Math.PI/180);
         object.quaternion.slerp(round(i?180:-180).multiply(places.other.q.clone()),Math.min(1,share)).premultiply(round((i?-180:180)*share));
       }
+      const moved=own.valves?.[i]?.[k];
+      if(moved){object.position.lerp(moved.p,moved.w);object.quaternion.slerp(moved.q,moved.w)}
       object.updateMatrixWorld(true);
       return object;
     }));
@@ -196,9 +213,19 @@ export async function createCast(T,drill,{data}={}){
             V(-x,.5,0).applyQuaternion(headQ),V(0,0,-1).applyQuaternion(headQ),V(x,-.8,-.15).applyQuaternion(d.q));
           else places[name]=make(chest(x*.17,-.33,.68),dir(-x*.3,-.2,.9),dir(-x,0,0));
         }
-        const target=blendPoint(w,places,"p"),best=Object.keys(w).reduce((a,b)=>w[b]>w[a]?b:a);
-        d.arm(side,{p:target,q:blendQuat(w,places),elbow:blendPoint(w,places,"elbow"),shape:w[best]>.8?SHAPE[best]:"apen",tip:w.maskTop||0});
+        let target=blendPoint(w,places,"p"),q=blendQuat(w,places),hint=blendPoint(w,places,"elbow");
+        const best=Object.keys(w).reduce((a,b)=>w[b]>w[a]?b:a);
+        let shape=w[best]>.8?SHAPE[best]:"apen";
+        const mine=own.hands?.[i]?.[key];
+        if(mine&&mine.w>0){
+          target.lerp(mine.p,mine.w);q.slerp(d.handQuat(side,mine.fingers,mine.palm),mine.w);
+          if(mine.elbow)hint.lerp(mine.elbow,mine.w);
+          if(mine.w>.5)shape=mine.shape||"apen";
+          if(mine.w>.999&&mine.valve!==undefined)held.push({diver:i,side,target,valve:valves[i][mine.valve]});
+        }
+        d.arm(side,{p:target,q,elbow:hint,shape,tip:w.maskTop||0});
         palms[i][key]=target;
+        if(mine&&mine.w>0)continue;
         const gripping=Math.max(w.back||0,(w.main||0)+(w.give||0)+(w.their||0));
         if(gripping>.999)held.push({diver:i,side,target,valve:w.their>.5?valves[1-i][0]:valves[i][w.back>.5?1:0]});
       }
@@ -211,7 +238,7 @@ export async function createCast(T,drill,{data}={}){
         const start=d.at(k?"Feste slange V":"Feste slange H");
         const end=V(-.058,-.002,.04).applyQuaternion(valve.quaternion).add(valve.position);
         const inlet=end.clone().add(V(-.055,0,0).applyQuaternion(valve.quaternion));
-        const length=k?HOSE.short:drill.long===i?HOSE.long:HOSE.main;
+        const length=k?drill.reserveHose||HOSE.short:drill.long===i?HOSE.long:HOSE.main;
         const first=start.clone().add(dir(k?.035:-.055,.005,-.01));
         // The reserve comes over the right shoulder; the primary runs under the right arm, a long one with a turn by the waist.
         // A hanging one takes the hose further out, clear of the arm above it.
@@ -237,14 +264,15 @@ export async function createCast(T,drill,{data}={}){
       if(s.vent>.5&&s[`${letters[i]}L`].infl>.9)emit.push({id:`vest${i}`,p:palms[i].L.clone().add(V(0,.07,0)),rate:14,size:.012,spread:.02});
     });
 
+    emit.push(...own.emit||[]);
     const body=valve=>V(0,0,.045).applyQuaternion(valve.quaternion).add(valve.position);
     const places={aMain:{p:body(valves[0][0])},aBack:{p:body(valves[0][1])},
       mid:{p:spots[0].mouth.p.clone().add((spots[1]||spots[0]).mouth.p).multiplyScalar(.5).add(V(0,-.12,0))},
       aMouth:{p:spots[0].mouth.p},bMouth:{p:(spots[1]||spots[0]).mouth.p},aR:{p:palms[0].R},bR:{p:(palms[1]||palms[0]).R},
       bThroat:{p:(divers[1]||divers[0]).from("Bryst",0,-.05,.73)},face:{p:divers[0].at("Feste nese").add(V(0,.022,-.02).applyQuaternion(spots[0].mouth.q))},
-      chest:{p:divers[0].from("Bryst",0,-.1,.78)},bChest:{p:(divers[1]||divers[0]).from("Bryst",0,-.1,.78)}};
+      chest:{p:divers[0].from("Bryst",0,-.1,.78)},bChest:{p:(divers[1]||divers[0]).from("Bryst",0,-.1,.78)},...own.places};
     const cam=s.cam,target=blendPoint(cam.t,places,"p"),az=cam.az*Math.PI/180,el=cam.el*Math.PI/180;
-    return {divers,valves,spots,palms,held,hoses,emit,breathing,hud:drill.hud(s,{breathing}),
+    return {divers,valves,spots,palms,held,hoses,emit,breathing,extra:own.extra,fit:drill.fit?.(divers),narrowTurn:drill.narrowTurn||0,hud:drill.hud(s,{breathing}),
       camera:{target,az,el,distance:cam.d}};
   }
 
@@ -343,8 +371,10 @@ export async function createView(canvas,id,{lost=()=>{},data}={}){
   let cast;
   try{cast=await createCast(T,drill,{data})}catch(error){renderer.dispose();throw error}
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;
-  const scene=new T.Scene(),camera=new T.PerspectiveCamera(32,1.6,.06,90),sea=createSea(T);
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(32,1.6,.06,90),sea=createSea(T,{surface:drill.surface});
   scene.add(sea.group);
+  const props=drill.props?.(T,{sea,cast});
+  if(props)scene.add(props.group);
   const hoseMaterial=sea.patch(new T.MeshStandardMaterial({color:"#14181c",roughness:.5,metalness:.1}),.3);
   const tubes=[];
   cast.divers.forEach((d,i)=>{
@@ -362,7 +392,7 @@ export async function createView(canvas,id,{lost=()=>{},data}={}){
       const tube=createTube(T,hoseMaterial,k?.0085:.0098,SEGMENTS);tubes.push(tube);scene.add(tube.mesh);
     }
   });
-  const bubbles=createBubbleModel(),bubbleMesh=createBubbleMesh(T);scene.add(bubbleMesh.mesh);
+  const bubbles=createBubbleModel(420,drill.surface),bubbleMesh=createBubbleMesh(T);scene.add(bubbleMesh.mesh);
   const water=id==="maske"?createMaskWater(T,cast.divers[0]):null;
   if(water)scene.add(water.group);
   const air=createBubbleModel(60),airMesh=id==="maske"?createBubbleMesh(T,60):null;
@@ -410,11 +440,15 @@ export async function createView(canvas,id,{lost=()=>{},data}={}){
     else if(average<20&&quality<1)quality=Math.min(1,quality*1.15);
   }
 
-  let pose=null;
+  let pose=null,fixed=null;
   function paint(state,clock){
     if(disposed||!resize())return null;
-    camera.position.copy(cameraPosition(T,pose.camera,camera.aspect,drag));
-    camera.lookAt(pose.camera.target);camera.updateMatrixWorld();
+    const shot=fixed?{...pose.camera,az:fixed.az*Math.PI/180,el:fixed.el*Math.PI/180,distance:fixed.d||pose.camera.distance,
+      target:fixed.on?pose.extra[fixed.on]:pose.camera.target}:pose.camera;
+    camera.position.copy(cameraPosition(T,shot,camera.aspect,drag,pose));
+    camera.lookAt(shot.target);camera.updateMatrixWorld();
+    sea.fog.value=state.fog??.085;
+    props?.update(pose,state,clock,camera);
     sea.update(clock,camera);moveWaterLight(clock);
     bubbleMesh.draw(bubbles.list);airMesh?.draw(air.list);
     renderer.render(scene,camera);
@@ -441,6 +475,8 @@ export async function createView(canvas,id,{lost=()=>{},data}={}){
     /** Takes over as the one live picture; the one that was live is thrown away. */
     claim(){const old=owner;owner=view;if(old&&old!==view){old.dispose();old.lost()}},
     get camera(){return camera},get pose(){return pose},
+    /** Looks from one of the drill's fixed angles; null follows the steps again. */
+    setView(name){fixed=drill.views?.find(v=>v.id===name)||null;drag.az=drag.el=0},
     render(state,{clock=0,delta=0,index=0}={}){
       if(disposed)return null;
       // A new step takes the camera back to the planned view.
@@ -463,7 +499,7 @@ export async function createView(canvas,id,{lost=()=>{},data}={}){
       canvas.removeEventListener("pointerdown",down);canvas.removeEventListener("pointermove",move);
       canvas.removeEventListener("pointerup",up);canvas.removeEventListener("pointercancel",up);
       canvas.removeEventListener("webglcontextlost",gone);canvas.removeEventListener("keydown",keys);
-      cast.dispose();sea.dispose();bubbleMesh.dispose();airMesh?.dispose();water?.dispose();
+      cast.dispose();props?.dispose();sea.dispose();bubbleMesh.dispose();airMesh?.dispose();water?.dispose();
       tubes.forEach(t=>t.mesh.geometry.dispose());hoseMaterial.dispose();
       renderer.dispose();renderer.forceContextLoss();
     },

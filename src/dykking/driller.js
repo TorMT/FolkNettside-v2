@@ -17,7 +17,7 @@ const drillOf=id=>DRILLS.find(d=>d.id===id);
 const drillsFor=id=>(SESSION_DRILLS[id]||(drillOf(id)?[id]:[])).map(drillOf);
 
 /** Drills that can also be shown in 3D. The code for it, and three.js, is fetched when one comes into view. */
-export const HAS_3D=["gassdeling","maske","ventil"];
+export const HAS_3D=["gassdeling","maske","ventil","smb"];
 let prefer3d=true,broken3d=false;
 const webgl=()=>!broken3d&&typeof globalThis.WebGLRenderingContext==="function";
 
@@ -196,8 +196,15 @@ function mountPlayer(host){
     if(index)line.seek(index,0);
     if(paused||calm)line.finish();
   };
+  // Fixed angles, for a phone where a finger cannot tip the picture.
+  const showViews=views=>{
+    player.querySelector(".dy-driller-views")?.remove();
+    if(!views)return;
+    stage.insertAdjacentHTML("afterend",`<div class="dy-driller-views" role="group" aria-label="Se fra">${[{id:"",name:"Følg stegene"},...views].map(v=>`<button type="button" data-dr-view="${v.id}" aria-pressed="${!v.id}">${esc(v.name)}</button>`).join("")}</div>`);
+  };
   const drop3d=()=>{
     loading++;
+    player?.querySelector(".dy-driller-views")?.remove();
     resizer?.disconnect();resizer=null;
     const old=view;view=null;
     if(old){old.dispose();retime(variant.steps)}
@@ -222,7 +229,8 @@ function mountPlayer(host){
       }});
       if(turn!==loading||host3d!==stage){made.dispose();return}
       view=made;view.claim();
-      retime(module.compile3d(module.DRILLS_3D[drill.id],variant.steps));
+      retime(module.compile3d(module.DRILLS_3D[drill.id],variant.steps,variant.id));
+      showViews(module.DRILLS_3D[drill.id].views);
       stage.dataset.three="on";stage.setAttribute("role","group");
       view.onDrag=()=>{if(paused&&line.settled)view?.render(line.state(),{clock,delta:0,index:line.index})};
       resizer=new ResizeObserver(()=>{if(paused&&line.settled&&view)render()});resizer.observe(stage);
@@ -273,6 +281,11 @@ function mountPlayer(host){
     const d=b.dataset;
     if(d.drTab){for(const t of host.querySelectorAll("[data-dr-tab]"))t.setAttribute("aria-pressed",String(t===b));start(d.drTab)}
     else if(d.drMode)mode(d.drMode==="3d");
+    else if(d.drView!==undefined){
+      for(const o of player.querySelectorAll("[data-dr-view]"))o.setAttribute("aria-pressed",String(o===b));
+      view?.setView(d.drView);
+      if(paused&&line.settled)view?.render(line.state(),{clock,delta:0,index:line.index});
+    }
     else if(d.drVariant){start(drill.id,d.drVariant);player.querySelector(`[data-dr-variant="${d.drVariant}"]`).focus()}
     else if(d.drStep!==undefined)choose(()=>line.select(Number(d.drStep)));
     else if(d.dr==="next")choose(()=>line.select(line.index+1));

@@ -48,7 +48,7 @@ test("a hand that holds a second stage is on it within 1 cm, and a mouthpiece in
       }));
     });
     assert.ok(mouths>20,d.id);
-    if(d.id!=="maske")assert.ok(held>40,d.id);
+    if(d.id==="gassdeling"||d.id==="ventil")assert.ok(held>40,d.id);
   }
 });
 
