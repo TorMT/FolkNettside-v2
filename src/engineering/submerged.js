@@ -117,7 +117,7 @@ export function submergedPanelHTML(parts,config,{water="sea",mass,cgX=""}){
     inspector:`<h3>Helt under vann</h3>
       <label class="field"><span>Vann</span><select id="submerged-water">${Object.entries(WATER).map(([id,w])=>`<option value="${id}" ${id===water?"selected":""}>${w.label}</option>`).join("")}</select></label>
       <label class="field"><span>Masse uten trimlodd (kg)</span><input id="submerged-mass" type="number" min="0.1" step="0.01" value="${esc(mass)}"></label>
-      <label class="field"><span>Tyngdepunkt uten lodd, mm bak nesetuppen</span><input id="submerged-cg" type="number" step="1" value="${esc(cgX)}" placeholder="Vei og balanser"></label>
+      <label class="field"><span>Tyngdepunkt uten lodd, mm bak nesetuppen</span><input id="submerged-cg" type="number" step="1" value="${esc(cgX)}" placeholder="Ikke veid"></label>
       <p class="muted hydro-note">${esc(config.massNote)}</p>
       <p class="muted hydro-note">Det tette huset (røret og pluggene) fortrenger alt det omslutter. Deler utenfor tar inn vann og fortrenger bare sitt eget materiale.</p>`,
     summary:`<strong>Resultat</strong>

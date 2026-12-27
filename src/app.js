@@ -2598,6 +2598,7 @@ async function engineeringPage(){
     model.analysisCapabilities.resistance={enabled:true,status:"friction only"};
     model.analysisCapabilities.propulsion={enabled:true,status:"example values"};
     model.resistanceFromHull={speedKnots:resistanceSpeedKn,note:"Skroget du åpnet."};
+    if(importedHydroRepairNotice)importedHydroRepairNotice=importedHydroRepairNotice.replace(" Bekreft enhet og akse.","");
     engineeringPage();
   });
   let sceneHandle=null;
