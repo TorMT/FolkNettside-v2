@@ -1,4 +1,5 @@
 // Shared by the pages under #/dykking: the frame, drawings with points to press, and animation.
+import {crumbHTML} from "../shell/page-parts.js";
 import {DIVE_SECTIONS,sectionOf} from "./dykking-sections.js";
 import {progressOf,noteVisit} from "./portal-progress.js";
 import {nextHTML} from "./portal-links.js";
@@ -25,7 +26,7 @@ export function stageHTML({id,title,lead="",facts=[],actions="",tabs=[],tab,acce
   const list=facts.length?`<dl class="ps-facts">${facts.map(([name,value])=>`<div><dt>${esc(name)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>`:"";
   const panel=(item,key,html,cls)=>`<div class="${cls}"${key==="panel"?` role="tabpanel" id="dy-panel-${esc(id)}-${esc(item.id)}" aria-labelledby="dy-tab-${esc(id)}-${esc(item.id)}"`:""} data-dy-of="${esc(item.id)}"${item.id===on?"":" hidden"}>${html}</div>`;
   return `<section class="dy-s${bleed?" is-bleed":""}${scene?"":" is-plain"}${phoneScene?"":" no-phone-scene"}" data-dy-stage="${esc(id)}"${accent?` style="--dy-tone:${esc(accent)}"`:""} aria-labelledby="dy-s-title">
-    <div class="dy-s-head"><a class="dy-s-back" href="#/dykking">Dykking</a><h1 id="dy-s-title">${esc(title)}</h1>${lead?`<p class="dy-s-lead">${esc(lead)}</p>`:""}${actions}</div>
+    <div class="dy-s-head">${crumbHTML({route:"/dykking",label:"Dykking"})}<h1 id="dy-s-title">${esc(title)}</h1>${lead?`<p class="dy-s-lead">${esc(lead)}</p>`:""}${actions}</div>
     <div class="dy-s-body">
       ${tabs.length>1?`<div class="dy-tabs" role="tablist" aria-label="Delene av ${esc(title)}">${tabs.map(item=>`<button type="button" role="tab" id="dy-tab-${esc(id)}-${esc(item.id)}" aria-controls="dy-panel-${esc(id)}-${esc(item.id)}" aria-selected="${item.id===on}" tabindex="${item.id===on?0:-1}" data-dy-tab="${esc(item.id)}">${esc(item.label)}</button>`).join("")}</div>`:""}
       ${list}${tabs.map(item=>panel(item,"panel",item.html||"","dy-s-panel")).join("")}

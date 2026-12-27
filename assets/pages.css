@@ -86,8 +86,7 @@ main.section>p.muted{max-width:62ch;font-size:17px;line-height:1.5;color:var(--i
 @media(max-width:760px){.game-hero{min-height:74vh;padding-bottom:30px}.game-about{padding:26px 18px 44px}}
 
 /* The page of one project: the top is in project-scene.css, the sections below are here. */
-/* !important: style.css still sets its own edge on phones. */
-main.project-detail{padding:0 var(--edge) 64px!important}
+.project-detail{padding:0 var(--edge) 64px}
 .project-detail :is(.project-builds,.project-model,.project-gallery){padding:0;border:0;border-radius:0;background:none}
 .project-gallery{margin-top:36px;padding:0;border:0;background:none}
 .project-gallery h2{font-size:27px;font-weight:500;letter-spacing:-.03em}

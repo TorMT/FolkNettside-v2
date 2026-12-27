@@ -1,7 +1,7 @@
 // The front page: one of the finished 3D models fills the page, and the menus lie over it.
 // sceneRotation() decides which models take part (docs/CLAUDE_3D_BUILDS.md).
 import {projectScene,sceneRotation} from "../projects/scene-config.js";
-import {currentProjectLabel} from "../components/project-card.js";
+import {projectStatus} from "../components/project-card.js";
 import {latestUpdates,shortDate} from "./updates.js";
 import {changeTogether} from "../shell/transitions.js";
 
@@ -100,7 +100,7 @@ export function mountHome(root,{projects=[],updates=Promise.resolve([]),allows=(
     poster.style.setProperty("--ps-scale",scene.view.scale);poster.style.setProperty("--ps-scale-mobile",scene.view.mobileScale);
     $("lead").textContent=scene.lead||project.summary;
     $("name").textContent=project.shortTitle||project.title;
-    $("status").textContent=currentProjectLabel(project);
+    $("status").textContent=projectStatus(project).label;
     $("open").href=$("link").href="#/projects/"+encodeURIComponent(project.slug);
     const ready=scene.poster?poster.decode?.().catch(()=>{}):null;
     if(noWebGL)return ready;
