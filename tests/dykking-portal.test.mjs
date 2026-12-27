@@ -52,7 +52,9 @@ test("every page has a next step, in the order to learn in",()=>{
   let part="utstyr";const seen=[];
   while(NEXT[part]){seen.push(part);assert.match(nextHTML(part),/Neste: /);part=NEXT[part].part}
   assert.deepEqual(seen,["utstyr","oppsett","vedlikehold","teknikk","ovelser","planlegg","eksamen","forstehjelp","gass","rebreather"]);
-  assert.deepEqual([...DIVE_PARTS].sort(),[...seen].sort());
+  // The service guide is a side page off Vedlikehold: it is not in the row of steps, but leads back into it.
+  assert.deepEqual([...DIVE_PARTS].sort(),[...seen,"service"].sort());
+  assert.equal(NEXT.service.part,"teknikk");
 });
 
 test("every link between the pages leads to a piece that is there",()=>{

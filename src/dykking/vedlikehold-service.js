@@ -5,7 +5,7 @@ import {loadThree} from "./dykker3d.js";
 import {pressureArt,serviceArt} from "./vedlikehold-art.js";
 import {createExploder} from "./vedlikehold-service-3d.js";
 
-export const WARNING="NB. Dette er forklart så du skal forstå hva verkstedet gjør. Gjør det aldri selv. En regulator som er åpnet av en uten opplæring, kan svikte under vann.";
+export const WARNING="NB. Har du ikke opplæring, skal regulatoren til verksted eller til en i klubben som kan det. En regulator som er åpnet av en uten opplæring, kan svikte under vann.";
 export const CATEGORIES={byttes:"Byttes ved service",sjekkes:"Kontrolleres, byttes ved behov",beholdes:"Beholdes"};
 
 const p=(part,name,cat,off,gjor,hvorfor,merker,extra)=>({part,name,cat,off,gjor,hvorfor,merker,...extra});
@@ -24,9 +24,9 @@ export const STAGES=[
     p("Justeringsskrue","Justeringsskrue","beholdes",[0.007,0.07,0],"Spenner fjæra. Verkstedet stiller mellomtrykket med den.",METAL,"Du skal aldri røre den. Feil mellomtrykk er en jobb for verkstedet."),
     p("Hovedfjær","Hovedfjær","beholdes",[0.021,0.07,0],"Trykker på membranen og bestemmer mellomtrykket sammen med vanntrykket.",METAL,"Mellomtrykk som ikke holder seg jevnt. Rust viser at vann har kommet inn."),
     p("Fjærholder","Membranplate (fjærholder)","beholdes",[0.035,0.07,0],"Fordeler kraften fra fjæra ut over membranen.",METAL,SHOP),
-    p("Membranklemme","Membranklemme","beholdes",[0.064,0.07,0],"Skrus ned over kanten på membranen og holder den tett.",METAL,SHOP),
-    p("Membran","Membran","byttes",[0.081,0.07,0],"Bøyer seg når trykket i slangene faller, og åpner ventilen gjennom løftepinnen.","Den bøyes ved hvert innpust og skiller mellomtrykket fra fjæra.","Ustabilt mellomtrykk eller bobler fra endekappen."),
-    p("Løftepinne","Løftepinne","beholdes",[0.096,0.07,0],"Overfører bevegelsen fra membranen til ventilen inne i huset.","Beholdes når den er rett og glatt.",SHOP),
+    p("Membranklemme","Membranklemme","beholdes",[0.073,0.07,0],"Skrus ned over kanten på membranen og holder den tett.",METAL,SHOP),
+    p("Membran","Membran","byttes",[0.092,0.07,0],"Bøyer seg når trykket i slangene faller, og åpner ventilen gjennom løftepinnen.","Den bøyes ved hvert innpust og skiller mellomtrykket fra fjæra.","Ustabilt mellomtrykk eller bobler fra endekappen."),
+    p("Løftepinne","Løftepinne","beholdes",[0.105,0.07,0],"Overfører bevegelsen fra membranen til ventilen inne i huset.","Beholdes når den er rett og glatt.",SHOP),
     p("Hus","Hus","beholdes",[-0.105,-0.03,0],"Holder alle delene og fordeler luften ut til uttakene.","Messing under krom. Varer lenge når det skylles og ikke får vann inni.","Grønt belegg eller flassende krom."),
     p("Høytrykkssete","Høytrykkssete","byttes",[-0.051,-0.03,0],"Den myke flaten som stenger for flasketrykket hver gang du slutter å puste inn.","Det tar imot det høyeste trykket og får et spor etter kanten det stenger mot.","Andretrinnet begynner å slippe luft, mellomtrykket kryper, og til slutt får du fri strøm."),
     p("Ventil","Ventil som setet sitter i","byttes",[-0.037,-0.03,0],"Bærer setet og flytter det fram og tilbake.","Følger med settet sammen med setet.","Det samme som for setet: kryp og susing.",{note:"Noen modeller bytter bare selve setet."}),
@@ -108,7 +108,8 @@ export function html(){
   const stage=STAGES[0];
   return `<div class="dy-service"><header class="dy-oppsett-intro"><h2>Årlig service: hva byttes og hva beholdes</h2>
       <p>Lever regulatoren til et autorisert verksted så ofte bruksanvisningen sier, vanligvis en gang i året.</p>
-      <p class="dy-vedlikehold-warning">${esc(WARNING)}</p></header>
+      <p class="dy-vedlikehold-warning">${esc(WARNING)}</p>
+      <p class="dy-service-link"><a class="dy-link" href="#/dykking/service">Har du opplæring? Åpne serviceguiden</a></p></header>
       <p class="dy-service-legend"><span class="is-byttes">Oransje byttes</span><span class="is-sjekkes">Lyseblå kontrolleres</span><span class="is-beholdes">Metall og mørkt beholdes</span></p>
       <h3 data-stage-title>${esc(stage.title)}</h3><p data-stage-intro>${esc(stage.intro)}</p>
       <section class="dy-service-detail" data-detail aria-live="polite">${detail(stage,"")}</section>
