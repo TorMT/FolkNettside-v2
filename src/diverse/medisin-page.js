@@ -1,3 +1,4 @@
+import {pageHead,stateMessage} from "../shell/page-parts.js";
 import {plainError} from "../platform/plain-error.js";
 import {getGoogleSessionSnapshot,subscribeGoogleSession} from "../platform/google-session.js";
 import {mergeMedisinBackups,newMedisinBackup,validateMedisinBackup} from "../platform/medisin-drive.js";
@@ -20,9 +21,7 @@ function accountId(){
 }
 export function medisinPageHTML(){
   return `<main class="section dv diverse-page medisin-page" id="main" tabindex="-1">
-    <p class="crumbs"><a href="#/diverse" data-medisin-back>Diverse</a></p>
-    <h1>MedisinTimer</h1>
-    <p class="muted">Egne timere og dosehistorikk, lagret på denne enheten. Ingen varsler sendes når siden er lukket. Logger du inn, får kontoen sin egen liste.</p>
+    ${pageHead({crumb:{route:"/diverse",label:"Diverse"},crumbAttributes:"data-medisin-back",title:"MedisinTimer",lead:"Egne timere og dosehistorikk, lagret på denne enheten. Ingen varsler sendes når siden er lukket. Logger du inn, får kontoen sin egen liste."})}
     <p class="medisin-feedback" id="medisin-feedback" role="status"></p>
     <section id="medisin-corrupt-recovery" class="medisin-recovery" hidden role="alert">
       <h2>Lokale data kan ikke leses</h2>
@@ -36,7 +35,7 @@ export function medisinPageHTML(){
     <div class="medisin-layout">
       <section class="medisin-mine">
         <div class="panel-top"><h2>Mine timere</h2><span id="medisin-count"></span></div>
-        <div id="medisin-timers" class="medisin-timers"><p class="muted">Ingen timere ennå.</p></div>
+        <div id="medisin-timers" class="medisin-timers">${stateMessage({text:"Ingen timere ennå."})}</div>
       </section>
       <section class="medisin-new">
         <h2>Ny timer</h2>
@@ -186,7 +185,7 @@ export function mountMedisin(root,{onBack=()=>{}}={}){
     }
     const timers=medisinTimers(backup),now=Date.now();
     count.textContent=timers.length+(timers.length===1?" timer":" timere");
-    list.innerHTML=timers.map(t=>card(backup,t,now)).join("")||'<p class="muted">Ingen timere ennå. Legg til en under «Ny timer».</p>';
+    list.innerHTML=timers.map(t=>card(backup,t,now)).join("")||stateMessage({text:"Ingen timere ennå. Legg til en under «Ny timer»."});
   }
   function updateStatus(label=""){
     const a=getGoogleSessionSnapshot();

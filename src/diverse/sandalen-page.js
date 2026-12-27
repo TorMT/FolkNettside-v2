@@ -1,3 +1,4 @@
+import {pageHead} from "../shell/page-parts.js";
 const SANDALEN_LINKS=[
   {label:"Sandalen Gård",url:"https://sandalengard.no/",note:"Hovedside"},
   {label:"Vinmonopolet",url:"https://www.vinmonopolet.no/search?q=sandalen+g%C3%A5rd%3Arelevance",note:"Produkter og tilgjengelighet"},
@@ -12,10 +13,8 @@ function esc(value){
 
 export function sandalenPageHTML(){
   return `<main class="section dv diverse-page sandalen-page" id="main" tabindex="-1">
-    <p class="crumbs"><a href="#/diverse" data-go="/diverse">Diverse</a></p>
-    <h1>Sandalen Gård</h1>
-    <p class="muted">Lenker og verktøy for gården.</p>
-    <ul class="sandalen-link-grid">
+    ${pageHead({crumb:{route:"/diverse",label:"Diverse"},crumbAttributes:'data-go="/diverse"',title:"Sandalen Gård",lead:"Lenker og verktøy for gården."})}
+    <ul class="sandalen-link-grid rows">
       ${SANDALEN_LINKS.map(item=>`<li><a class="sandalen-link-card" href="${esc(item.url)}" target="_blank" rel="noopener">
         <strong>${esc(item.label)}</strong><span>${esc(item.note)}</span></a></li>`).join("")}
     </ul>
