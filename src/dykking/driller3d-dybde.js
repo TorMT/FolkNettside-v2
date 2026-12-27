@@ -10,6 +10,47 @@ import {createArrow,createCord,createDashes,createGlow,createMarks} from "./dril
 const bent=[.11,-.01,-.495,.1,.3,-.52,0,.2,-.98,0,.98,.2,0];
 const lerp=(a,b,t)=>a+(b-a)*t;
 
+/**
+ * The inflator, which the one on the model cannot do since it cannot move, and the air in the wing.
+ * With `supply` the low pressure hose is drawn too.
+ */
+export function createInflator(T,sea,cast,{supply=false}={}){
+  const group=new T.Group();
+  for(const name of ["Inflator","Inflatorknapp","Inflatorslange"])for(const mesh of cast.divers[0].meshes[name]||[])mesh.visible=false;
+  const rubber=sea.patch(new T.MeshStandardMaterial({color:"#171b20",roughness:.6}),.3);
+  const metal=sea.patch(new T.MeshStandardMaterial({color:"#c9d5dc",roughness:.35,metalness:.4}),.3);
+  const hose=createCord(T,{radius:.022,points:32,sides:10,material:rubber}),wing=createGlow(T);
+  const end=new T.Mesh(new T.CylinderGeometry(.027,.024,.11,16),metal);
+  const button=new T.Mesh(new T.SphereGeometry(.014,12,8),new T.MeshBasicMaterial({color:"#ffb35c",toneMapped:false}));
+  button.position.set(0,.06,0);end.add(button);
+  group.add(hose.mesh,end,wing.mesh);
+  const thin=supply?createCord(T,{colour:"#5c8ea6",radius:.011,points:32}):null;
+  const plug=supply?new T.Mesh(new T.CylinderGeometry(.02,.02,.05,12).rotateZ(Math.PI/2),new T.MeshBasicMaterial({color:"#ffb35c",toneMapped:false})):null;
+  if(supply)group.add(thin.mesh,plug);
+  const up=new T.Vector3(0,1,0);
+  return {group,
+    update(pose,size=pose.extra.size){
+      const {shoulder,tip,low,wing:at,turn}=pose.extra;
+      const way=tip.clone().sub(shoulder).normalize();
+      hose.update([shoulder,shoulder.clone().lerp(low,.6),low.clone().lerp(tip,.5),tip.clone().addScaledVector(way,-.04)]);
+      end.position.copy(tip);end.quaternion.setFromUnitVectors(up,way.y<.2?up:way);
+      const big=Math.max(.35,Math.min(1.8,size));
+      wing.mesh.position.copy(at);wing.mesh.quaternion.copy(turn);
+      wing.mesh.scale.set(.19*big,.07*big,.16*big);
+      wing.mesh.visible=size>0;
+      if(!supply)return;
+      const {first,over,plug:to}=pose.extra;
+      thin.update([first,over,over.clone().lerp(to,.6).add(new T.Vector3(0,-.03,0)),to]);
+      plug.position.copy(to);plug.quaternion.copy(turn);
+    },
+    dispose(){
+      for(const o of [hose,wing,thin])o?.dispose();
+      for(const m of [end,button,plug])m?.geometry.dispose();
+      button.material.dispose();plug?.material.dispose();rubber.dispose();metal.dispose();
+    },
+  };
+}
+
 // ---- Breathing ----
 /** Lung fill 0 to 1 and height over the start, in metres. In the rhythm the height lags behind the breath. */
 export function breathingAt(s,clock){
@@ -66,7 +107,7 @@ export const linje3d={
   id:"linje",crew:[SUITS[0]],surface:DEEP,
   legs:()=>[bent,mirror(bent)],
   lift:s=>DEEP-s.depth,
-  fit:([d])=>[d.from("Hode",0,.1,.95),d.at("FotV"),d.from("Hofte",0,0,-1.15)],
+  fit:([d])=>[d.from("Hode",0,.1,.95),d.at("FotV"),d.from("Hofte",0,0,-1.15),d.from("Hofte",0,0,1.95)],
   own(s,{divers,V,clock}){
     const d=divers[0],turn=d.quat("Bryst"),dir=(x,y,z)=>V(x,y,z).applyQuaternion(turn);
     const hold=d.from("Bryst",-.08,-.21,.92);
@@ -85,32 +126,15 @@ export const linje3d={
       extra:{litres,shoulder,tip,grip,centre,turn,wing:d.from("Bryst",0,.2,.14),low:d.from("Bryst",.13,-.11,.3)}};
   },
   props(T,{sea,cast}){
-    const group=new T.Group(),V=T.Vector3;
-    // Our own inflator, since the one on the model cannot move.
-    for(const name of ["Inflator","Inflatorknapp","Inflatorslange"])for(const mesh of cast.divers[0].meshes[name]||[])mesh.visible=false;
-    const rubber=sea.patch(new T.MeshStandardMaterial({color:"#171b20",roughness:.6}),.3);
-    const metal=sea.patch(new T.MeshStandardMaterial({color:"#c9d5dc",roughness:.35,metalness:.4}),.3);
-    const hose=createCord(T,{radius:.022,points:32,sides:10,material:rubber});
-    const end=new T.Mesh(new T.CylinderGeometry(.027,.024,.11,16),metal);
-    const button=new T.Mesh(new T.SphereGeometry(.014,12,8),new T.MeshBasicMaterial({color:"#ffb35c",toneMapped:false}));
-    button.position.set(0,.06,0);end.add(button);
-    const wing=createGlow(T),rope=createCord(T,{colour:"#f4f7f8",radius:.009,points:48});
+    const group=new T.Group(),V=T.Vector3,inflator=createInflator(T,sea,cast);
+    const rope=createCord(T,{colour:"#f4f7f8",radius:.009,points:48});
     rope.update([new V(LINE.x,-4,LINE.z),new V(LINE.x,3,LINE.z),new V(LINE.x,DEEP+.2,LINE.z)]);
     const marks=createMarks(T,[5,6,7,8,9].map(m=>({text:`${m} m`,y:DEEP-m-.14,x:LINE.x,z:LINE.z,dx:0,dz:.3})));
-    group.add(hose.mesh,end,wing.mesh,rope.mesh,marks.group);
-    const up=new V(0,1,0);
+    group.add(inflator.group,rope.mesh,marks.group);
     return {group,
-      update(pose){
-        const {shoulder,tip,low,litres,wing:at,turn}=pose.extra;
-        const way=tip.clone().sub(shoulder).normalize();
-        hose.update([shoulder,shoulder.clone().lerp(low,.6),low.clone().lerp(tip,.5),tip.clone().addScaledVector(way,-.04)]);
-        end.position.copy(tip);end.quaternion.setFromUnitVectors(up,way.y<.2?up:way);
-        // The air in the wing. It is drawn with more change than the litres, so that it can be seen.
-        const size=Math.max(.35,Math.min(1.7,1+(litres-6)*.55));
-        wing.mesh.position.copy(at);wing.mesh.quaternion.copy(turn);
-        wing.mesh.scale.set(.19*size,.07*size,.16*size);
-      },
-      dispose(){[hose,wing,rope,marks].forEach(o=>o.dispose());end.geometry.dispose();button.geometry.dispose();button.material.dispose();rubber.dispose();metal.dispose()},
+      // The air in the wing is drawn with more change than the litres, so that it can be seen.
+      update(pose){inflator.update(pose,1+(pose.extra.litres-6)*.55)},
+      dispose(){[inflator,rope,marks].forEach(o=>o.dispose())},
     };
   },
   views:[{id:"siden",name:"Fra siden",on:"centre",az:-90,el:3,d:3.6},{id:"foran",name:"Skrått foran",on:"centre",az:-48,el:10,d:3.5}],

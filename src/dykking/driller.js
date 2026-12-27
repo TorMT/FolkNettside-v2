@@ -6,18 +6,19 @@ import {gass} from "./driller-gass.js";
 import {smb} from "./driller-smb.js";
 import {maske} from "./driller-maske.js";
 import {pust,linje,stjerne,trim,flutter,frosk,ventil} from "./driller-andre.js";
+import {fristrom,vestfyll} from "./driller-noed.js";
 
-export const DRILLS=[pust,linje,smb,stjerne,trim,flutter,frosk,ventil,maske,gass].map(drill=>({...drill,
+export const DRILLS=[pust,linje,smb,stjerne,trim,flutter,frosk,ventil,maske,gass,fristrom,vestfyll].map(drill=>({...drill,
   variants:(drill.variants||[{id:"riktig",name:"Riktig",base:drill.base,steps:drill.steps}])
     .map(v=>({id:v.id,name:v.name,steps:compile(v.base,v.steps)}))}));
 /** Which drills each session shows, in tab order. */
 export const SESSION_DRILLS={pust:["pust"],"opp-ned":["linje","smb"],balanse:["stjerne"],trim:["trim"],flutter:["flutter"],
-  frosk:["frosk"],grunnferdigheter:["ventil","maske","gassdeling"],gass:["gassdeling","ventil"]};
+  frosk:["frosk"],grunnferdigheter:["ventil","maske","gassdeling","fristrom","vestfyll"],gass:["gassdeling","ventil"]};
 const drillOf=id=>DRILLS.find(d=>d.id===id);
 const drillsFor=id=>(SESSION_DRILLS[id]||(drillOf(id)?[id]:[])).map(drillOf);
 
 /** Drills that can also be shown in 3D. The code for it, and three.js, is fetched when one comes into view. */
-export const HAS_3D=["gassdeling","maske","ventil","smb","frosk","flutter","trim","stjerne","pust","linje"];
+export const HAS_3D=["gassdeling","maske","ventil","smb","frosk","flutter","trim","stjerne","pust","linje","fristrom","vestfyll"];
 let prefer3d=true,broken3d=false;
 const webgl=()=>!broken3d&&typeof globalThis.WebGLRenderingContext==="function";
 
