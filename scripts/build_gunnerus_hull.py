@@ -253,6 +253,11 @@ def build(repo):
     for x in stations:
         pieces = aft if x <= 16.5 else fore
         stop = (lambda e: e[0] > 4.79) if x <= 16.5 else (lambda e: e[1] > DECK)
+        if x == 32.0:
+            # The station starts 30 mm clear of the stem bar, so it is picked by that point.
+            curve = next(p for p in fore if dist(p[0], (0.079, 0.586)) < 0.01 and len(p) > 2)
+            sections[x] = clip_top([(0.0, keel(x))] + curve, DECK)
+            continue
         line = chain(pieces, starts_at(x), stop)
         if x <= 16.5 and line[-1][0] < 4.79:
             line = rejoin(line, pieces)
@@ -260,12 +265,14 @@ def build(repo):
 
     # Common parametrisation: the same number of points between the same knuckles.
     counts = [10, 16, 3, 16, 34]
-    default = [1.88, 2.6, 2.8, 3.52]
+    aft_of_skeg = [2.55, 2.66, 2.74, 2.85]      # all close to the skeg tip at y = 2.7
+    forward_of_skeg = [1.875, 2.65, 2.75, 3.525]
 
     def breaks(x):
         line = sections[x]
         s = arc(line)
-        hs = default if not 2.0 <= x <= 13.5 else [crossings(k, x, 0)[-1] for k in knuckles]
+        hs = aft_of_skeg if x < 2.0 else forward_of_skeg if x > 13.5 else \
+            [crossings(k, x, 0)[-1] for k in knuckles]
         out = [0.0]
         for h in hs:
             for i in range(1, len(line)):
