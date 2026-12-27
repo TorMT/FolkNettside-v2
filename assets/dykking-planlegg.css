@@ -63,3 +63,10 @@
   .dy-planlegg-time{left:22px;right:22px;bottom:18px;gap:10px}.dy-planlegg-time .dy-button{min-width:80px;padding:0 10px}
   .dy-planlegg-bottle{inset:20px 24px;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:16px}
 }
+/* A small phone still needs room for the water between the gauge and the time slider. */
+@media(max-width:760px){.dy-page-planlegg .dy-s-scene{height:420px}}
+@media(min-width:761px) and (max-width:1000px){.dy-page-planlegg .dy-s{grid-template-columns:minmax(0,340px) minmax(0,1fr);column-gap:16px}}
+@container (max-width:460px){
+  .dy-planlegg-gauge{left:24px;gap:8px}.dy-planlegg-gauge svg{width:72px}.dy-planlegg-gauge strong{font-size:28px;white-space:nowrap}
+  .dy-planlegg-time{left:22px;right:22px;gap:10px}.dy-planlegg-time .dy-button{min-width:80px;padding:0 10px}
+}
