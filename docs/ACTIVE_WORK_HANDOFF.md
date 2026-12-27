@@ -3,6 +3,10 @@
 **Updated:** 2026-11-23. **Repository:** `TorMT/FolkNettside-v2`, branch `main`.  
 **Purpose:** Durable single entry point for ChatGPT/Codex/other coding agents when a conversation is truncated, ends, or times out. **Tracking issue:** [#107](https://github.com/TorMT/FolkNettside-v2/issues/107). Read this file *first* and update it after every merged work unit. Do not claim asynchronous work has been performed.
 
+## 2026-12-27 — tre ufullførte prosjekter
+
+Lagt til `sandalen-apner` (STL, 3D-side), `tv-modus` og `torrhanskering` i `data/projects.json`, alle merket «Ikke fullført». Modellen er ikke printet; fargene er antatte.
+
 ## Request from owner
 
 Continue finishing **all existing V2 capabilities**, incrementally. **One independently reviewable task and commit at a time**, with tests and GitHub persistence so that interrupted work can resume. The site must be **mobile-first**. NTNU remains the source of course files. User wants **one admin account** for content edits. The old NTNU V1 site is not to be changed. The user has permitted reuse of their own **Munin catamaran model** for a mobile CAD example, subject to artifact size/security and actual conversion tests.
