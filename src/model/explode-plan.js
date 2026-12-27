@@ -219,6 +219,8 @@ function stretches(p0,p1,q0,q1,eps,tol,threads){
     const t1=q0-p0,t2=q1-p1;
     return (Math.max(t1,t2)>0?1:0)|(Math.min(t1,t2)<0?2:0);
   }
+  // A surface without thickness lying inside the other (a chamfer, a lip) is in it already.
+  if(p1-p0<=eps&&p0>q0+eps&&p1<q1-eps||q1-q0<=eps&&q0>p0+eps&&q1<p1-eps)return 0;
   return (q1-p0>eps?1:0)|(p1-q0>eps?2:0);
 }
 
@@ -304,7 +306,7 @@ function unitsOf(parts,moves,keepTogether){
   const byId=new Map(parts.map(part=>[part.id,part])),added=new Map();
   for(const move of moves)for(const id of move.add||[])if(byId.has(id)&&!added.has(id)){
     const on=(move.on||[]).find(other=>other!==id&&byId.has(other))||"";
-    added.set(id,{on,step:move.step??0,dir:move.dir?normal(move.dir):null});
+    added.set(id,{on,step:move.step??0,dir:move.dir?normal(move.dir):null,screw:move.by==="screw"});
   }
   const under=new Map(),child=new Set();
   for(const [id,info] of added){
@@ -758,11 +760,13 @@ export function planExplode(parts,options={}){
     frames:[frameOf([1,0,0]),frameOf([0,1,0]),frameOf([0,0,1])],
     extra:[...(options.axes||[]),...moves.map(move=>move.dir).filter(dir=>dir&&!normal(dir).some(x=>Math.abs(x)>.995))],
     main:own.length?stackAxis(own.map(body=>({min:body.box.slice(0,3),max:body.box.slice(3)}))):2,
-    groups:[],order:[],stuck:new Set(),added:new Map(),roots:new Set(),onProgress:null,overlapping,
+    groups:[],order:[],stuck:new Set(),added:new Map(),screwed:new Map(),roots:new Set(),onProgress:null,overlapping,
     /** A screw or nut already in its thread may be turned out along its axis. */
     threads(i,j,along){
       if(along<0)return false;
-      return (i.fastener&&i.axis?.[along]===1)||(j.fastener&&j.axis?.[along]===1);
+      // What the build says is screwed on, a bezel or a cap, has a thread too.
+      const turned=part=>part.fastener&&part.axis?.[along]===1||ctx.screwed.get(part.id)===along;
+      return turned(i)||turned(j);
     },
     check(){
       if(signal?.aborted)throw new Error("Avbrutt");
@@ -772,6 +776,10 @@ export function planExplode(parts,options={}){
       if(spent>budget)ctx.late=true;
     }
   };
+  for(const move of moves)if(move.by==="screw"&&move.dir){
+    const along=move.dir.findIndex(x=>Math.abs(x)>.99);
+    if(along>=0)for(const id of move.add||[])ctx.screwed.set(String(id),along);
+  }
   for(const d of slanted(own))if(!ctx.extra.some(e=>Math.abs(dot(normal(e),d))>.99))ctx.extra.push(d);
   ctx.extra=ctx.extra.map(normal).filter((d,i,all)=>all.findIndex(e=>Math.abs(dot(d,e))>.99)===i).slice(0,3);
   const {units,added}=unitsOf(own,moves,keepTogether);
