@@ -1,6 +1,6 @@
 # FolkNettside V2 — ACTIVE HANDOFF / START HERE
 
-**Updated:** 2026-11-23. **Repository:** `TorMT/FolkNettside-v2`, branch `main`.  
+**Updated:** 2026-12-27. **Repository:** `TorMT/FolkNettside-v2`, branch `main`.  
 **Purpose:** Durable single entry point for ChatGPT/Codex/other coding agents when a conversation is truncated, ends, or times out. **Tracking issue:** [#107](https://github.com/TorMT/FolkNettside-v2/issues/107). Read this file *first* and update it after every merged work unit. Do not claim asynchronous work has been performed.
 
 ## 2026-12-27 — tre ufullførte prosjekter
