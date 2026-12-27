@@ -142,7 +142,7 @@ export async function createStage(canvas,{shift=()=>0,lost=()=>{}}={}){
   const up=arrow("#ffb35c"),down=arrow("#ffffff");
 
   // The line with a mark for every second metre; it slides past as the depth changes.
-  const METRE=.42,line=add(new T.Group());line.position.set(.7,0,1.08);
+  const METRE=.3,line=add(new T.Group());line.position.set(.7,0,1.08);
   const ropeMaterial=flat("#8fb8ca");
   add(new T.Mesh(keep(new T.CylinderGeometry(.008,.008,9,8)),ropeMaterial),line);
   const ring=keep(new T.TorusGeometry(.04,.012,8,20).rotateX(Math.PI/2));
@@ -326,7 +326,7 @@ export async function createStage(canvas,{shift=()=>0,lost=()=>{}}={}){
     }
     line.visible=Boolean(state.line);
     if(line.visible){
-      for(const mark of marks){mark.group.position.y=(spec.depth-mark.depth)*METRE;mark.group.visible=Math.abs(mark.group.position.y)<4}
+      for(const mark of marks){mark.group.position.y=(spec.depth-mark.depth)*METRE;mark.group.visible=Math.abs(mark.group.position.y)<3}
       band.visible=state.target!=null;
       if(band.visible){band.position.y=(spec.depth-state.target)*METRE;band.material.color.set(state.inside?"#7fe0a8":"#ffb35c")}
     }
