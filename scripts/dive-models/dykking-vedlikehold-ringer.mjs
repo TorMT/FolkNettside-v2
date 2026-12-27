@@ -1,4 +1,4 @@
-// Ring systems (dry glove, neck seal) and the first stage cut through, to show what is serviced.
+// Ring systems: the dry glove and the neck seal.
 // node scripts/dive-models/dykking-vedlikehold-ringer.mjs
 import * as D from "./deler.mjs";
 import * as H from "./vedlikehold-deler.mjs";
@@ -71,37 +71,5 @@ const collar=(x0,x1,outer,inner)=>along([[inner,x0],[outer,x0],[outer,x1],[inner
     ["Plate",plate,MAT.wood],["Klokkemerker",marks,MAT.green],["Hals",skin,SKIN],
     ["Står opp",torus(.02,.004,{seg:24,side:8}).translate(-.083,.032,0),MAT.red],
     ["Sporet lukket",torus(.0845,.003,{seg:72,side:8}).rotateX(PI/2).translate(0,.033,0),MAT.green]
-  ]);
-}
-
-/* ================= first stage, cut through; everything faces the reader ================= */
-{
-  const plate=(points,thick=.03,z=0)=>{const s=new THREE.Shape();points.forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));s.closePath();return slab(s,thick,.003,{seg:4,steps:1}).translate(0,0,z)};
-  const box=(x0,y0,x1,y1,thick=.03,z=0)=>plate([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],thick,z);
-  // Walls of the body: a high pressure chamber below, the middle pressure chamber above the seat.
-  const body=join(
-    box(-.14,-.13,-.11,.11),box(.11,-.13,.14,.02),box(.11,.055,.14,.11),
-    box(-.11,.085,.11,.11),
-    box(-.11,-.03,-.022,.0),box(.022,-.03,.11,.0),
-    box(-.11,-.13,-.045,-.10),box(.045,-.13,.11,-.10));
-  const filter=join(Array.from({length:9},(_,i)=>box(-.044+i*.011-.0028,-.135,-.044+i*.011+.0028,-.112,.034)),box(-.048,-.137,.048,-.131,.036));
-  const dirt=salt(Array.from({length:12},(_,i)=>[-.042+(i%6)*.017,-.138+(i>5?.012:0),.022]),{n:5,spread:.006,size:.0042,seed:71});
-  const seat=join(box(-.028,-.045,-.014,-.028,.034),box(.014,-.045,.028,-.028,.034));
-  const notch=join(at(ball(.0065,10),{p:[.017,-.038,.02]}),at(ball(.0045,10),{p:[.022,-.03,.02]}));
-  const pin=join(plate([[-.020,-.062],[.020,-.062],[.011,-.038],[-.011,-.038]],.026),box(-.005,-.04,.005,.045,.012));
-  const membrane=join(box(-.09,.045,.09,.055,.036),box(-.11,.04,-.09,.062,.038),box(.09,.04,.11,.062,.038));
-  const spring=(()=>{const pts=[];for(let i=0;i<=160;i++){const a=i/160*TAU*5.5;pts.push(V(Math.cos(a)*.022,-.098+i/160*.034,Math.sin(a)*.022))}return tube(pts,.0038,{seg:220,side:8})})();
-  const topSpring=(()=>{const pts=[];for(let i=0;i<=120;i++){const a=i/120*TAU*3.5;pts.push(V(Math.cos(a)*.03,.056+i/120*.028,Math.sin(a)*.03))}return tube(pts,.0038,{seg:160,side:8})})();
-  const rings=join([[-.11,-.015],[.11,-.015],[-.047,-.115],[.047,-.115],[.11,.02]].map(([x,y])=>at(ball(.0085,14),{p:[x,y,.018]})));
-  const high=box(-.108,-.098,.108,-.032,.006,-.014);
-  const mid=join(box(-.108,.002,.108,.043,.006,-.014),box(.108,.022,.19,.052,.006,-.014));
-  const hoseOut=join(box(.14,.012,.20,.022),box(.14,.052,.20,.062));
-  await D.write(H.out("service"),[
-    ["Hus",body,{color:"#8d9aa3",metalness:.55,roughness:.45}],["Slangeuttak",hoseOut,MAT.black],
-    ["Filter",filter,MAT.brass],["Belegg",dirt,MAT.green],
-    ["Sete",seat,SEAT],["Hakk",notch,MAT.red],
-    ["Ventil",pin,MAT.chrome],["Membran",membrane,MAT.black],
-    ["Fjær",join(spring,topSpring),MAT.metal],["O-ringer",rings,MAT.orange],
-    ["Høytrykk",high,PRESS],["Mellomtrykk",mid,MID]
   ]);
 }

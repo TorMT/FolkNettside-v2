@@ -30,7 +30,8 @@ export const GUIDES=[
   {id:"glidelas",name:"Bytte glidelås",title:"Bytte glidelås",intro:"Slik ser du at den er skadet, og hva verkstedet gjør.",warning:glidelas.WARNING,model:"dykking-vedlikehold-glidelas",steps:resolveSteps(glidelas.STEPS),blocks:glidelas.BLOCKS},
   {id:"hansker",name:"Tørrhansker",title:"Tørrhansker",intro:"Ringer i ermet og hansken gjør at hånden holdes tørr.",model:"dykking-vedlikehold-hanske",steps:resolveSteps(hansker.STEPS),blocks:hansker.BLOCKS},
   {id:"resten",name:"Smått",title:"Våtdrakt, maske, lykt og resten",intro:"Små ting som lett blir liggende våte.",model:"dykking-vedlikehold-smaating",steps:resolveSteps(resten.STEPS)},
-  {id:"service",name:"Årlig service",title:"Årlig service: slik virker det",intro:"Lever regulatoren til et autorisert verksted så ofte bruksanvisningen sier, vanligvis en gang i året.",warning:service.WARNING,model:"dykking-vedlikehold-service",plain:true,steps:resolveSteps(service.STEPS)}
+  // Its own view: the two stages pulled apart, not steps read one after another.
+  {id:"service",name:"Årlig service",model:"dykking-service-forstetrinn",custom:service,steps:[]}
 ];
 export const guideOf=id=>GUIDES.find(guide=>guide.id===id)||GUIDES[0];
 
@@ -52,6 +53,7 @@ function blockHTML(block){
     ${block.checks?`<ul class="dy-oppsett-checks">${block.checks.map((text,i)=>`<li>${check(`${block.id}-${i}`,text)}</li>`).join("")}</ul>`:""}${table}</section>`;
 }
 export function guideHTML(guide){
+  if(guide.custom)return guide.custom.html();
   let number=0;
   return `<header class="dy-oppsett-intro"><h2>${esc(guide.title)}</h2><p>${esc(guide.intro)}</p>${guide.warning?`<p class="dy-vedlikehold-warning">${esc(guide.warning)}</p>`:""}</header>
     ${guide.steps.map((step,i)=>`${step.section?`<h3 class="dy-oppsett-section">${esc(step.section)}</h3>`:""}${stepHTML(step,i,guide.plain?0:++number)}`).join("")}
@@ -64,7 +66,8 @@ export function pageHTML(del=""){
   return partHTML({id:"vedlikehold",title:"Vedlikehold",lead:LEAD,body:`
     <ul class="dy-oppsett-notes">${NOTES.map(text=>`<li>${esc(text)}</li>`).join("")}</ul>
     <nav class="dy-oppsett-guides" aria-label="Velg utstyr">${GUIDES.map(item=>`<button type="button" data-tab="${item.id}" aria-pressed="${item===guide}">${esc(item.name)}</button>`).join("")}</nav>
-    <div class="dy-oppsett-guide">
+    <div data-custom>${guide.custom?guide.custom.html():""}</div>
+    <div class="dy-oppsett-guide" data-follow${guide.custom?" hidden":""}>
       <div class="dy-oppsett-view">
         <div class="dy-oppsett-stage" data-stage>
           <img data-poster alt="" src="${posterURL(guide.model)}">
@@ -80,7 +83,7 @@ export function pageHTML(del=""){
           <p data-where aria-live="polite"></p>
         </div>
       </div>
-      <div class="dy-oppsett-steps" data-steps>${guideHTML(guide)}</div>
+      <div class="dy-oppsett-steps" data-steps>${guide.custom?"":guideHTML(guide)}</div>
     </div>`});
 }
 
@@ -92,7 +95,7 @@ export function mount(root,{del=""}={}){
   const page=root.querySelector(".dy-page");
   const one=name=>page.querySelector(`[data-${name}]`);
   const stage=one("stage"),holder=one("steps"),ticked=read();
-  let guide=guideOf(del),steps=guide.steps,at=-1,engine=null,key=null,run=0,frame=0,drag=null;
+  let guide=guideOf(del),steps=guide.steps,at=-1,engine=null,key=null,run=0,frame=0,drag=null,leave=null;
   const lead=page.querySelector(".dy-page-top p");
   if(lead)lead.textContent=LEAD;
   const restore=()=>{for(const box of holder.querySelectorAll("[data-check]"))box.checked=Boolean(ticked[box.dataset.check])};
@@ -165,14 +168,18 @@ export function mount(root,{del=""}={}){
   };
   function choose(next){
     guide=next;steps=guide.steps;at=-1;
-    holder.innerHTML=guideHTML(guide);restore();
+    leave?.();leave=null;
+    const custom=one("custom");
+    one("follow").hidden=Boolean(guide.custom);
+    if(guide.custom){drop();holder.innerHTML="";custom.innerHTML=guide.custom.html();leave=guide.custom.mount(custom)}
+    else{custom.innerHTML="";holder.innerHTML=guideHTML(guide);restore()}
     for(const button of page.querySelectorAll("[data-tab]"))button.setAttribute("aria-pressed",String(button.dataset.tab===guide.id));
     page.querySelector(".dy-oppsett-guides").scrollIntoView({block:"start"});
     follow();
   }
   const click=event=>{
     const button=event.target.closest?.("button");
-    if(!button)return;
+    if(!button||event.target.closest("[data-custom]"))return;
     if(button.dataset.tab){
       history.replaceState(history.state,"",`#/dykking/vedlikehold?del=${button.dataset.tab}`);
       choose(guideOf(button.dataset.tab));
@@ -191,7 +198,7 @@ export function mount(root,{del=""}={}){
     write(ticked);
   };
   const down=event=>{
-    if(event.button||!key||!engine||!event.target.closest?.("canvas"))return;
+    if(event.button||!key||!engine||event.target.closest?.("[data-custom]")||!event.target.closest?.("canvas"))return;
     drag={x:event.clientX,y:event.clientY};event.target.setPointerCapture?.(event.pointerId);
   };
   const move=event=>{
@@ -213,9 +220,9 @@ export function mount(root,{del=""}={}){
   sizes?.observe(stage);
   restore();
   // The page was written with this guide; a link straight to it starts at its top.
-  if(del&&guide.id===del)choose(guide);else follow();
+  if(del&&guide.id===del||guide.custom)choose(guide);else follow();
   return ()=>{
-    drop();sizes?.disconnect();cancelAnimationFrame(frame);
+    leave?.();drop();sizes?.disconnect();cancelAnimationFrame(frame);
     removeEventListener("scroll",queue);removeEventListener("resize",resize);
     for(const [name,handler] of Object.entries(events))page.removeEventListener(name,handler);
   };
