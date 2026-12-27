@@ -1,4 +1,4 @@
-import {fitDistanceForBox} from "../model/cad-camera-fit.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {fitDistanceForBox} from "../model/cad-camera-fit.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
 
 /** Conservative perspective framing for schematic Z012 gears in millimetres.
  * Internal rings are centered on the ring, with the pinion inside the hole.

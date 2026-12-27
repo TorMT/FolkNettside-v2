@@ -1,9 +1,9 @@
 // The top of the equipment page: one piece of gear in 3D fills the background, with a line to every part.
 // Uses the scene engine of the project pages. The page is complete without WebGL.
-import {esc,reducedMotion} from "./dive-part.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
-import {underWater,moveWaterLight} from "./water-light.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
-import {startBubbles} from "./bubbles.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
-import {GEAR_SCENES,gearScene} from "./gear-scenes.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {esc,reducedMotion} from "./dive-part.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
+import {underWater,moveWaterLight} from "./water-light.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
+import {startBubbles} from "./bubbles.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
+import {GEAR_SCENES,gearScene} from "./gear-scenes.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
 
 const ACCENT="#ffb35c",GROUND="#06202c";
 const modelOf=scene=>`./assets/models/${scene.model}.glb`;
@@ -67,7 +67,7 @@ export function mountGearStage(root,{onJump=()=>{}}={}){
     const mine=++run,status=one("status");
     status.textContent="Laster 3D-modellen …";
     try{
-      const {createProjectScene}=await import("../projects/scene-engine.js?v=b1777c12a4823fdb3995601441498f1b2acf4246");
+      const {createProjectScene}=await import("../projects/scene-engine.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789");
       if(mine!==run)return;
       const body=section.querySelector(".ps-body");
       const created=await createProjectScene(one("canvas"),{model:modelOf(scene),details:"",accent:ACCENT,up:"y",hide:[],view:scene.view,

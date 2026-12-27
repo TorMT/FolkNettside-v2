@@ -1,16 +1,17 @@
-import {pythonSourceURL} from "../python-source.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
-import {pythonUploadPaths} from "../python-folder-paths.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
-import {pythonDownloadFilename} from "../python-download-name.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
-import {fetchText} from "../utils.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
-import {publicCodePreviewURL,publicCodeRelayURL} from "../ntnu-public-code.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
-import {mountPythonCodeCell} from "../python-code-cell.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
-import {createPythonSession} from "../python-session.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
-import {createDomFinder} from "../dom-search.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {pythonSourceURL} from "../python-source.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
+import {addFilesControl} from "../python-add-files.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
+import {pythonDownloadFilename} from "../python-download-name.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
+import {fetchText} from "../utils.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
+import {publicCodePreviewURL,publicCodeRelayURL,publicCodeSiblingFiles} from "../ntnu-public-code.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
+import {mountPythonCodeCell} from "../python-code-cell.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
+import {createPythonSession} from "../python-session.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
+import {createDomFinder} from "../dom-search.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
 
 export async function render(container,resource,{sessionFactory=createPythonSession}={}){
   const source=resource.sourceText!==undefined?String(resource.sourceText):await fetchText(publicCodePreviewURL(resource));
   const session=sessionFactory();
   const siblingRelayURL=publicCodeRelayURL(resource);
+  const siblingFiles=resource.siblingFiles||publicCodeSiblingFiles(resource);
   container.innerHTML=`<section class="python-workbench">
     <div class="python-workbench-head">
       <div class="python-workbench-actions">
@@ -42,7 +43,7 @@ export async function render(container,resource,{sessionFactory=createPythonSess
           status:message=>api.setStatus(message),
           stdin:container.querySelector("#python-stdin").value,
           sourceURL:siblingRelayURL?resource.url:pythonSourceURL(resource,document.baseURI),
-          siblingRelayURL:siblingRelayURL||"",
+          siblingRelayURL:siblingRelayURL||"",siblingFiles,
           onOutput:output=>api.pushOutput(output)
         });
         api.showOutput(value);
@@ -77,28 +78,12 @@ export async function render(container,resource,{sessionFactory=createPythonSess
   fileStatus.className="python-files-status";
   localFiles.closest("label").append(fileStatus);
   const localFolder=container.querySelector("#python-local-folder");
-  const addFiles=async (input,{folder=false}={})=>{
-    const selected=[...input.files||[]];
-    if(!selected.length)return;
-    try{
-      if(selected.length>40||selected.some(file=>file.size>8_000_000)||
-         selected.reduce((size,file)=>size+file.size,0)>25_000_000)
-        throw new Error("Velg høyst 40 filer, 8 MB per fil og 25 MB til sammen");
-      const files=[];
-      for(const item of pythonUploadPaths(selected,{folder}))files.push({
-        name:item.name,data:new Uint8Array(await item.file.arrayBuffer())
-      });
-      const result=await session.mount(files);
-      fileStatus.textContent=result.mounted+" filer lagt til";
-      cell.setStatus("Filene er klare");
-    }catch(error){
-      fileStatus.textContent=String(error?.message||error);
-      cell.setStatus("Kunne ikke lese filene");
-    }
-    input.value="";
+  const added={
+    onAdded:count=>{fileStatus.textContent=count+" filer lagt til";cell.setStatus("Filene er klare")},
+    onFailed:message=>{fileStatus.textContent=message;cell.setStatus("Kunne ikke lese filene")}
   };
-  localFiles.addEventListener("change",()=>addFiles(localFiles));
-  localFolder.addEventListener("change",()=>addFiles(localFolder,{folder:true}));
+  addFilesControl(localFiles,{session,...added});
+  addFilesControl(localFolder,{session,folder:true,...added});
   container.querySelector("#python-restart").addEventListener("click",()=>{
     session.stop();cell.setStatus("Python er startet på nytt");cell.setRunning(false);
   });

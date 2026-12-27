@@ -3,7 +3,7 @@
 export const RIG_URL=new URL("../../assets/models/dykking-dykker-rigg.glb",import.meta.url).href;
 
 let three=null,bytes=null;
-export const loadThree=()=>three||=import("../vendor/three/three-full.min.js?v=b1777c12a4823fdb3995601441498f1b2acf4246").catch(error=>{three=null;throw error});
+export const loadThree=()=>three||=import("../vendor/three/three-full.min.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789").catch(error=>{three=null;throw error});
 const loadBytes=()=>bytes||=fetch(RIG_URL).then(r=>{if(!r.ok)throw new Error(`Fant ikke modellen (${r.status})`);return r.arrayBuffer()}).catch(error=>{bytes=null;throw error});
 
 export const SHAPES=["apen","grep","flat","ok","peker"];

@@ -1,4 +1,4 @@
-import {previewHydroMeshRepair} from "./mesh-repair.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {previewHydroMeshRepair} from "./mesh-repair.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
 
 // Run triangulation search off the UI thread. The caller retains the source
 // document and must explicitly apply a successful preview.

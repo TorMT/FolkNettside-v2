@@ -3,7 +3,7 @@
  * Python globals; Stop destroys the Worker and therefore resets the session.
  */
 export function createPythonSession({workerFactory=()=>new Worker(
-  new URL("./python-worker.js?v=b1777c12a4823fdb3995601441498f1b2acf4246",import.meta.url)
+  new URL("./python-worker.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789",import.meta.url)
 )}={}){
   let worker=null,seq=0,pending=new Map(),disposed=false;
   const init=()=>{
@@ -43,8 +43,8 @@ export function createPythonSession({workerFactory=()=>new Worker(
     });
   };
   return {
-    run(code,{status,stdin="",sourceURL="",siblingRelayURL="",onOutput}={}){
-      return request("run",{code,stdin,sourceURL,siblingRelayURL},status,onOutput)
+    run(code,{status,stdin="",sourceURL="",siblingRelayURL="",siblingFiles,onOutput}={}){
+      return request("run",{code,stdin,sourceURL,siblingRelayURL,...(siblingFiles?{siblingFiles}:{})},status,onOutput)
     },
     mount(files,{status}={}){return request("mount",{files},status)},
     stop(){reset()},

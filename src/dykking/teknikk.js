@@ -1,9 +1,9 @@
 // Technique: buoyancy, trim, the four kicks and changed conditions, all drawn with the same diver.
-import {partHTML,animate,reducedMotion,num,esc} from "./dive-part.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
-import {volumeAt} from "./dive-physics.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
-import {anchors,diverSVG,pose,project,toWorld} from "./teknikk-dykker.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
-import {KICKS,phaseAt,phaseMiddle,anglesAt,loop} from "./teknikk-spark.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
-import {NEED_LEAD,POSES,airToHover,balance,drift,driftState,fill,netLift,swing,trimAngles} from "./teknikk-fysikk.js?v=b1777c12a4823fdb3995601441498f1b2acf4246";
+import {partHTML,animate,reducedMotion,num,esc} from "./dive-part.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
+import {volumeAt} from "./dive-physics.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
+import {anchors,diverSVG,pose,project,toWorld} from "./teknikk-dykker.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
+import {KICKS,phaseAt,phaseMiddle,anglesAt,loop} from "./teknikk-spark.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
+import {NEED_LEAD,POSES,airToHover,balance,drift,driftState,fill,netLift,swing,trimAngles} from "./teknikk-fysikk.js?v=b527b9cfa1cfd7920d1ce44756f112446af08789";
 
 const n=v=>Math.round(v*10)/10;
 const scene=(name,label,box="-290 -170 560 340")=>`<svg class="dy-teknikk-scene" viewBox="${box}" role="img" aria-label="${esc(label)}" data-t="${name}"></svg>`;
