@@ -32,6 +32,8 @@ try{
  for(const [route,selector] of routes){
    frame.contentWindow.location.hash="#"+route;
    await until(()=>frame.contentWindow.location.hash==="#"+route&&doc()?.querySelector(selector),route+" "+selector);
+   // While one page gives way to the next the browser counts the scroll bar in the width.
+   await until(()=>!doc().documentElement.hasAttribute("data-nav"),route+" settled");
    await delay(130);
    const root=doc().querySelector("#app");
    if(!root||root.innerHTML.length<500)throw Error("Blank app at "+route);
