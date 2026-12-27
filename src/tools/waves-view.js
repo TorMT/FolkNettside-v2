@@ -57,7 +57,7 @@ export function mountWaveScene(canvas,{onCaption}={}){
     c.beginPath();
     for(let px=0;px<=width+4;px+=4){const x=(px-s.left)/s.sx;px?c.lineTo(px,eta(x)):c.moveTo(px,eta(x))}
     c.save();c.lineTo(width+4,s.bottom?Y(-depth):height);c.lineTo(0,s.bottom?Y(-depth):height);c.closePath();
-    c.globalAlpha=.09;c.fillStyle=accent;c.fill();c.restore();
+    c.globalAlpha=.16;c.fillStyle="#3f8fd2";c.fill();c.restore();
     c.beginPath();
     for(let px=0;px<=width+4;px+=3){const x=(px-s.left)/s.sx;px?c.lineTo(px,eta(x)):c.moveTo(px,eta(x))}
     c.strokeStyle=ink;c.lineWidth=2;c.stroke();

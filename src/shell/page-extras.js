@@ -120,7 +120,7 @@ function drawSetting(main,memory){
 }
 
 export function mountPageExtras(app,memory,{allows=()=>true}={}){
-  const route=()=>location.hash.slice(1)||"/portfolio";
+  const route=()=>location.hash.slice(1).split("?")[0]||"/portfolio";
   function decorate(){
     const main=app.querySelector(":scope > main, :scope > div > main");
     if(!main||main.dataset.extras)return;

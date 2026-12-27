@@ -14,12 +14,12 @@ export const COURSE_TOOLS={
   prosessteknikk:["/tools/coolprop","/tools/fluid"],
   Fluid:["/tools/fluid","/tools/python"],
   "Strømming":["/tools/fluid","/engineering/resistance"],
-  "marin-Hydro":["/engineering/hydro","/tools/python"],
+  "marin-Hydro":["/tools/waves","/engineering/hydro","/tools/python"],
   "marine-konstruksjoner":["/engineering/structure","/tools/python"],
   TMR4182:["/engineering/structure","/tools/python"],
   mekanikk1:["/engineering/structure"],
   mekanikk2:["/tools/python"],
-  "Marin-Dynamikk":["/tools/python"],
+  "Marin-Dynamikk":["/tools/waves","/tools/python"],
   Matte3:["/tools/python"],
   statistikk:["/tools/python"],
   fysikk:["/tools/python"],
@@ -44,6 +44,7 @@ export const PROJECT_LINKS={
 };
 
 export const TOOL_LINKS={
+  "/tools/waves":["/engineering/hydro","/tools/python"],
   "/tools/coolprop":["/tools/fluid","/tools/python"],
   "/tools/fluid":["/tools/coolprop","/engineering/resistance"],
   "/tools/python":["/tools/coolprop","/tools/fluid"],
