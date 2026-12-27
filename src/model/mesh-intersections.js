@@ -30,7 +30,19 @@ function triangle2dOverlap(a,b,tol){
   }
   return true;
 }
+// Cheap, exact part of the test below without any allocation: all of one triangle on one side of the
+// other's plane. Most neighbouring pairs on a fine mesh are told apart here.
+function beyondPlane(a,b,tolerance){
+  const ux=a[1][0]-a[0][0],uy=a[1][1]-a[0][1],uz=a[1][2]-a[0][2];
+  const vx=a[2][0]-a[1][0],vy=a[2][1]-a[1][1],vz=a[2][2]-a[1][2];
+  const x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx,length=Math.sqrt(x*x+y*y+z*z);
+  if(length<1e-15)return false;
+  const at=x*a[0][0]+y*a[0][1]+z*a[0][2],slack=tolerance*length;
+  const d0=x*b[0][0]+y*b[0][1]+z*b[0][2]-at,d1=x*b[1][0]+y*b[1][1]+z*b[1][2]-at,d2=x*b[2][0]+y*b[2][1]+z*b[2][2]-at;
+  return (d0>slack&&d1>slack&&d2>slack)||(d0<-slack&&d1<-slack&&d2<-slack);
+}
 export function trianglesIntersect3D(a,b,tolerance=1e-7){
+  if(beyondPlane(a,b,tolerance)||beyondPlane(b,a,tolerance))return false;
   const ae=[diff(a[1],a[0]),diff(a[2],a[1]),diff(a[0],a[2])];
   const be=[diff(b[1],b[0]),diff(b[2],b[1]),diff(b[0],b[2])];
   const na=cross(ae[0],ae[1]),nb=cross(be[0],be[1]);
