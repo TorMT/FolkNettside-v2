@@ -5,6 +5,7 @@ import {loadThree} from "./dykker3d.js";
 import {createMontering,resolveSteps} from "./montering.js";
 import * as regulator from "./vedlikehold-regulator.js";
 import * as flaske from "./vedlikehold-flaske.js";
+import * as drakt from "./vedlikehold-drakt.js";
 
 const LEAD="Hva du gjør etter dykket, hvordan du steller hver del, og når den skal til verksted.";
 const NOTES=["Produsentens bruksanvisning gjelder foran denne siden.","Er noe skadet, lever det på verksted før neste dykk."];
@@ -14,7 +15,8 @@ const posterURL=model=>`./assets/scenes/${model}.webp`;
 
 export const GUIDES=[
   {id:"regulator",name:"Regulator",title:"Regulator",intro:"Saltet skal ut, og ingenting vått skal inn i førstetrinnet.",model:"dykking-vedlikehold-regulator",steps:resolveSteps(regulator.STEPS)},
-  {id:"flaske",name:"Flaske",title:"Flaske",intro:"Under sokken og inni flaska ruster det uten at du ser det.",model:"dykking-vedlikehold-flaske",steps:resolveSteps(flaske.STEPS)}
+  {id:"flaske",name:"Flaske",title:"Flaske",intro:"Under sokken og inni flaska ruster det uten at du ser det.",model:"dykking-vedlikehold-flaske",steps:resolveSteps(flaske.STEPS)},
+  {id:"drakt",name:"Tørrdrakt",title:"Tørrdrakt",intro:"Glidelåsen og mansjettene er det som oftest trenger stell.",model:"dykking-vedlikehold-drakt",steps:resolveSteps(drakt.STEPS)}
 ];
 export const guideOf=id=>GUIDES.find(guide=>guide.id===id)||GUIDES[0];
 
