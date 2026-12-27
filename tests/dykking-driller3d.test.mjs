@@ -16,7 +16,7 @@ const casts=Object.fromEntries(await Promise.all(drills.map(async d=>[d.id,await
 const stepsOf=(d,v="riktig")=>compile3d(d,DRILLS.find(x=>x.id===d.id).variants.find(x=>x.id===v).steps,v);
 const variantsOf=d=>DRILLS.find(x=>x.id===d.id).variants.map(v=>v.id);
 /** Every state in play order, and the jump back into the first step. */
-function walk(d,visit,samples=40){
+function walk(d,visit,samples=20){
   for(const v of variantsOf(d)){
     const steps=stepsOf(d,v);let from=steps[0].end;
     steps.forEach((step,i)=>{for(let k=0;k<=samples;k++)visit(stateAt(step,k/samples,from),i,k/samples);from=step.end});

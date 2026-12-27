@@ -80,6 +80,14 @@ function relax(line,step,held,limit,walls){
   line.forEach((p,i)=>p.set(x[i*3],x[i*3+1],x[i*3+2]));
 }
 
+/** The hose from the frame before, moved along with its two fittings. Null when they moved too far for that. */
+export function followed(was,start,end,far=.05){
+  const a=start.clone().sub(was.start),b=end.clone().sub(was.end);
+  if(a.length()>far||b.length()>far)return null;
+  const m=was.points.length-1;
+  return was.points.map((p,i)=>{const t=i/m,w=t*t*(3-2*t);return p.clone().addScaledVector(a,1-w).addScaledVector(b,w)});
+}
+
 /**
  * One hose: a smooth line through the route that is pushed out of the bodies, then bowed out along `sag`
  * until it has its length. Only the size of that one bow changes, so it can never crumple or jump.
@@ -247,7 +255,9 @@ export async function createCast(T,drill,{data}={}){
     return out||Q();
   };
 
-  function apply(state,clock=0){
+  // While a scene plays, one hose is worked out per frame and the others follow their fittings.
+  const lastHoses=[];let turn=0;
+  function apply(state,clock=0,live=false){
     const s=state,bodies=letters.map((p,i)=>({position:drill.lift?[s[`${p}Pos`][0],s[`${p}Pos`][1]+drill.lift(s,clock),s[`${p}Pos`][2]]:s[`${p}Pos`],yaw:s[`${p}Yaw`],pitch:s[`${p}Pitch`],
       roll:s[`${p}Roll`]||0,clock,breath:drill.breathing?.(s,clock)??breath(clock+i*2.2),phase:i*2.3,legs:drill.legs?.(s,clock,i),twist:drill.still?0:24*(s[`${p}R`].give||0)+9*(s[`${p}Main`].other||0)+9*(s[`${p}R`].clasp||0)}));
     divers.forEach((d,i)=>d.body(bodies[i]));
@@ -372,10 +382,17 @@ export async function createCast(T,drill,{data}={}){
           :length>1.2?[chest(-.2-clear,.11,.45),chest(-.23-clear,0,.22),chest(-.24-clear,-.17,.28),chest(-.22-clear,-.19,.5)]
           :[chest(-.19-clear,.11,.5),chest(-.23-clear,-.07,.4),chest(-.2-clear,-.16,.6)];
         const ends=[first.clone().sub(start).normalize(),inlet.clone().sub(end).normalize()];
-        const points=hosePath(T,[start,first,...middle,inlet,end],length,(k?dir(-1,-.15,.2):dir(-.45,-1,0).lerp(dir(-1,0,-.6),s[`${letters[i]}Main`].hang||0)).normalize(),solids,ends);
+        const n=hoses.length,near=live&&lastHoses[n]&&followed(lastHoses[n],start,end);
+        let points=near;
+        if(!near||n===turn%4){
+          points=hosePath(T,[start,first,...middle,inlet,end],length,(k?dir(-1,-.15,.2):dir(-.45,-1,0).lerp(dir(-1,0,-.6),s[`${letters[i]}Main`].hang||0)).normalize(),solids,ends);
+          // The new shape is eased in, so nothing hops when a hose gets its turn.
+          if(near)points.forEach((p,j)=>p.lerp(near[j],.6));
+        }
         hoses.push({points,start,end,length,solids,ends});
       });
     });
+    turn++;hoses.forEach((h,n)=>{lastHoses[n]=h});
 
     const emit=[],breathing=[];
     divers.forEach((d,i)=>{
@@ -593,8 +610,10 @@ export async function createView(canvas,id,{lost=()=>{},data}={}){
     bubbles.step(delta,pose.emit);
     if(water)maskAir(state,clock,delta);
   };
+  let shown=0;
   function set(state,clock){
-    pose=cast.apply(state,clock);
+    const now=performance.now();
+    pose=cast.apply(state,clock,now-shown<120);shown=now;
     // A drill may leave out the hoses altogether, for a scene on land.
     tubes.forEach((t,i)=>{const h=pose.hoses[i];t.mesh.visible=Boolean(h);if(h)t.update(h.points)});
   }
