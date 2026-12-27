@@ -107,7 +107,7 @@ test("FolkNet panel offers reset, remember-me, password change and invitation se
  const out=settingsPageHTML({settings,section:"connections",folkAccount:{status:"signed-out"}});
  assert.match(out,/data-folk-forgot/);
  assert.match(out,/data-folk-google/);
- assert.match(out,/type="checkbox" name="folk-remember">/,"staying signed in is opt-in");
+ assert.match(out,/type="checkbox" name="folk-remember" checked>/,"staying signed in is the default and can be turned off");
  const user={id:"owner-id",email:"o<b>@example.org"};
  const signedIn=settingsPageHTML({settings,section:"connections",folkAccount:{status:"signed-in",user}});
  assert.match(signedIn,/name="folk-current-password"/);

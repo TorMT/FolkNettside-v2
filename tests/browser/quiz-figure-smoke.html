@@ -1,0 +1,29 @@
+<!doctype html><html lang="no" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="../../assets/viewer-enhancements.css"><link rel="stylesheet" href="../../assets/pages.css"><link rel="stylesheet" href="../../assets/pages-study.css">
+<title>Quiz figures smoke</title><style>body{margin:0}#app{height:100vh}</style></head><body data-status="running"><div id="app"></div><pre id="result" hidden></pre>
+<script type="module">
+import {mountViewer} from "../../src/viewers/viewer-shell.js";
+const assert=(condition,label)=>{if(!condition)throw Error(label)};
+const until=async(test,label)=>{for(let i=0;i<120;i++){if(test())return;await new Promise(r=>setTimeout(r,50))}throw Error(label)};
+try{
+ localStorage.clear();
+ const root=document.querySelector("#app");
+ await mountViewer(root,{kind:"QUIZ",path:"./quiz-figures.quiz.json",relativePath:"tests/quiz-figures.quiz.json",name:"quiz-figures.quiz.json",label:"Figurer",semester:1,courseCode:"itgk",section:"quiz"},()=>{});
+ const svg=root.querySelector(".quiz-illustration svg");
+ assert(svg&&svg.getAttribute("aria-label")==="Kloss på skråplan","The drawing is missing");
+ assert(!window.__bad&&!svg.querySelector("script,image")&&!svg.hasAttribute("onload"),"Unsafe parts were kept");
+ assert(svg.querySelector("rect").getAttribute("stroke")==="var(--accent)","Style was not read");
+ const marker=svg.querySelector("marker").id;
+ assert(svg.querySelector("[marker-end]").getAttribute("marker-end")==="url(#"+marker+")","Arrow heads lost their name");
+ const box=svg.getBoundingClientRect();
+ assert(box.width>200&&box.width<=innerWidth&&box.height>90,"Drawing has a bad size "+box.width+"x"+box.height);
+ root.querySelector('[data-quiz-jump="1"]').click();
+ await until(()=>root.querySelector(".quiz-code .hljs-keyword"),"Code was not coloured");
+ assert(root.querySelector(".quiz-code code").textContent.split("\n").length===6,"Code lost its lines");
+ root.querySelector('[data-quiz-jump="2"]').click();
+ const lazy=root.querySelector(".quiz-illustration img");if(lazy)lazy.loading="eager";
+ await until(()=>!root.querySelector(".quiz-illustration"),"A missing picture leaves a frame");
+ root.querySelector('[data-quiz-jump="'+(new URLSearchParams(location.search).get("show")||0)+'"]').click();
+ document.body.dataset.status="pass";document.querySelector("#result").textContent="pass";
+}catch(error){document.body.dataset.status="fail";document.querySelector("#result").textContent=String(error.stack||error)}
+</script></body></html>
