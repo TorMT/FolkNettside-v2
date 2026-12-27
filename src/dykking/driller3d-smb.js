@@ -143,7 +143,7 @@ function props(T,{sea}){
 const look=(s,{d,V})=>{
   const head=d.from("Bryst",0,.05,.75);
   const station=d.from("Bryst",-.02,-.21,.93);
-  const up=head.clone().add(V(0,1,.25));
+  const up=head.clone().add(V(0,.7,.55));
   const down=station.clone();
   const target=station.clone();target.y+=(TOP-station.y)*clamp(s.lift/START);
   const at=down.clone().lerp(target,clamp(s.lift/.5));
@@ -151,7 +151,7 @@ const look=(s,{d,V})=>{
 };
 
 export const smb3d={
-  id:"smb",crew:[SUITS[0]],surface:TOP,reserveHose:.82,own,props,eyes:look,
+  id:"smb",crew:[SUITS[0]],surface:TOP,reserveHose:.79,mainHose:1.08,own,props,eyes:look,
   views:[{id:"dykker",name:"Se dykkeren",on:"station",az:-72,el:6,d:2.7},{id:"boye",name:"Følg bøya",on:"buoy",az:-75,el:-6,d:4.2},{id:"alt",name:"Hele snora",on:"mid",az:-90,el:0,d:17}],
   base:{...diver("a",{yaw:0,pitch:24}),aR:hand("rest"),cam:cam("station",-62,8,2.5),slice:0,ok:0,vent:0,water:0,purge:0,
     out:0,fill:0,lift:0,held:1,tilt:8,res:0,skyward:0,marks:0,fog:.085},

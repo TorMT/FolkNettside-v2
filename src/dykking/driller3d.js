@@ -14,7 +14,7 @@ import {frosk3d,flutter3d} from "./driller3d-spark.js";
 export const DRILLS_3D={gassdeling:gass3d,maske:maske3d,ventil:ventil3d,smb:smb3d,frosk:frosk3d,flutter:flutter3d};
 /** Hose lengths in metres: the giver's long one, an ordinary primary and the reserve. They never change. */
 export const HOSE={long:1.6,main:1.05,short:.7};
-const SEGMENTS=44,HOSE_RADIUS=.011;
+const SEGMENTS=44,HOSE_RADIUS=.011,LEAD=.2;
 /** The steps of a drawn variant with the 3D movements in place of the drawn ones. */
 export function compile3d(drill,steps,variant="riktig"){
   const own=drill.variants?.[variant]||drill;
@@ -30,16 +30,19 @@ const GRIPS=["main","give","their","back"];
 /**
  * One hose: a smooth line through the route that is pushed out of the bodies, then bowed out along `sag`
  * until it has its length. Only the size of that one bow changes, so it can never crumple or jump.
- * `solids` are [from,to,radius]. Plain numbers inside: this runs for every hose in every frame.
+ * `solids` are [from,to,radius]. `ends` are the directions the two fittings point, so the hose leaves
+ * each of them straight instead of bending right at the thread. Plain numbers inside: this runs for
+ * every hose in every frame.
  */
-export function hosePath(T,route,length,sag,solids=[]){
+export function hosePath(T,route,length,sag,solids=[],ends=[]){
   const n=SEGMENTS,base=new T.CatmullRomCurve3(route,false,"centripetal").getSpacedPoints(n);
   // Only the parts near enough to matter.
   const middle=base[n>>1],walls=solids.filter(([a,b])=>Math.min(a.distanceTo(middle),b.distanceTo(middle))<length*.75+.2)
     .map(([a,b,r])=>[a.x,a.y,a.z,b.x-a.x,b.y-a.y,b.z-a.z,r+HOSE_RADIUS,1/(a.distanceToSquared(b)||1)]);
   const P=new Float64Array((n+1)*3),Q=new Float64Array((n+1)*3);
   // The fittings themselves sit close to the body, so the ends are left as they are.
-  const loose=i=>Math.min(1,Math.max(0,(Math.min(i,n-i)-1)/6));
+  const loose=i=>Math.min(1,Math.max(0,(Math.min(i,n-i)-3)/8));
+  let lead=Math.min(.3,LEAD/length);
   const build=amount=>{
     for(let i=0;i<=n;i++){
       const bow=amount*Math.sin(Math.PI*i/n)**2;
@@ -61,15 +64,35 @@ export function hosePath(T,route,length,sag,solids=[]){
       Q.set(P);
       for(let i=2;i<n-1;i++)for(let c=0,k=i*3;c<3;c++,k++)P[k]=Q[k]*.4+(Q[k-3]+Q[k+3])*.2+(Q[k-6]+Q[k+6])*.1;
     }
+    // Near a fitting every point is swung round it toward the way the fitting points, at the same distance.
+    ends.forEach((way,e)=>{
+      if(!way)return;
+      const from=e?route.at(-1):route[0],reach=Math.round(n*lead),o=(e?n-reach:reach)*3;
+      // Evenly spaced out to where the free part takes over, so no points bunch up at the fitting.
+      const out=Math.hypot(P[o]-from.x,P[o+1]-from.y,P[o+2]-from.z)/reach;
+      for(let i=1;i<reach;i++){
+        const u=i/reach,keep=u*u*(3-2*u),k=(e?n-i:i)*3;
+        const x=P[k]-from.x,y=P[k+1]-from.y,z=P[k+2]-from.z,far=Math.hypot(x,y,z)||1e-6;
+        const bx=way.x+(x/far-way.x)*keep,by=way.y+(y/far-way.y)*keep,bz=way.z+(z/far-way.z)*keep,m=Math.hypot(bx,by,bz)||1;
+        P[k]=from.x+bx/m*i*out;P[k+1]=from.y+by/m*i*out;P[k+2]=from.z+bz/m*i*out;
+      }
+    });
+    // Round off where the lead meets the rest.
+    if(ends.length)for(let pass=0;pass<3;pass++){
+      Q.set(P);
+      for(let i=2;i<n-1;i++)for(let c=0,k=i*3;c<3;c++,k++)P[k]=(Q[k-3]+2*Q[k]+Q[k+3])/4;
+    }
     let sum=0;
     for(let k=3;k<P.length;k+=3)sum+=Math.hypot(P[k]-P[k-3],P[k+1]-P[k-2],P[k+2]-P[k-1]);
     return sum;
   };
   // Find the bow that gives the length: a few steps of regula falsi, since the length grows evenly with it.
   let low=0,short=build(0)-length;
+  // A hose that is nearly stretched out has no length to spare for a long lead.
+  while(short>.015&&lead>.09){lead-=.035;short=build(0)-length}
   if(short<0){
     let high=length*.6,long=build(high)-length;
-    for(let i=0;i<6&&long>0;i++){
+    for(let i=0;i<9&&long>0;i++){
       const mid=low+(high-low)*Math.min(.9,Math.max(.1,short/(short-long))),miss=build(mid)-length;
       if(Math.abs(miss)<.006)break;
       if(miss>0){high=mid;long=miss;short*=.5}else {low=mid;short=miss;long*=.5}
@@ -239,7 +262,7 @@ export async function createCast(T,drill,{data}={}){
         const start=d.at(k?"Feste slange V":"Feste slange H");
         const end=V(-.058,-.002,.04).applyQuaternion(valve.quaternion).add(valve.position);
         const inlet=end.clone().add(V(-.055,0,0).applyQuaternion(valve.quaternion));
-        const length=k?drill.reserveHose||HOSE.short:drill.long===i?HOSE.long:HOSE.main;
+        const length=k?drill.reserveHose||HOSE.short:drill.long===i?HOSE.long:drill.mainHose||HOSE.main;
         const first=start.clone().add(dir(k?.035:-.055,.005,-.01));
         // The reserve comes over the right shoulder; the primary runs under the right arm, a long one with a turn by the waist.
         // A hanging one takes the hose further out, clear of the arm above it.
@@ -247,7 +270,8 @@ export async function createCast(T,drill,{data}={}){
         const middle=k?[chest(-.1,.1,.61),chest(-.18,-.02,.62)]
           :length>1.2?[chest(-.2-clear,.11,.45),chest(-.23-clear,0,.22),chest(-.24-clear,-.17,.28),chest(-.22-clear,-.19,.5)]
           :[chest(-.19-clear,.11,.5),chest(-.23-clear,-.07,.4),chest(-.2-clear,-.16,.6)];
-        const points=hosePath(T,[start,first,...middle,inlet,end],length,(k?dir(-1,-.15,.2):dir(-.45,-1,0).lerp(dir(-1,0,-.6),s[`${letters[i]}Main`].hang||0)).normalize(),solids);
+        const points=hosePath(T,[start,first,...middle,inlet,end],length,(k?dir(-1,-.15,.2):dir(-.45,-1,0).lerp(dir(-1,0,-.6),s[`${letters[i]}Main`].hang||0)).normalize(),solids,
+          [first.clone().sub(start).normalize(),inlet.clone().sub(end).normalize()]);
         hoses.push({points,start,end,length,solids});
       });
     });
