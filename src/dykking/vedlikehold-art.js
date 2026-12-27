@@ -40,7 +40,7 @@ export function pressureArt(creep=false){
   return svg(`${box(12,60,70,150,"flaske",.95)}${box(98,70,64,56,"1. trinn",.5)}
     <path d="M162,98 C210,98 200,190 258,190" stroke="${METAL}" stroke-width="16" fill="none"/><path d="M162,98 C210,98 200,190 258,190" stroke="${AIR}" stroke-width="9" fill="none" opacity="${creep?.8:.45}"/>
     ${box(258,164,62,54,"2. trinn",creep?.45:.18)}<path d="M320,190 H352" stroke="${METAL}" stroke-width="12"/>${text(362,196,"munn",INK,"start",15)}
-    ${text(47,40,"svært høyt",DIM,"middle",15)}${text(210,70,creep?"stiger":"jevnt mellomtrykk",creep?BAD:DIM,"middle",15)}${text(330,148,"som vannet rundt",DIM,"middle",15)}
+    ${text(47,40,"svært høyt",DIM,"middle",15)}${text(214,52,creep?"stiger":"jevnt mellomtrykk",creep?BAD:DIM,"middle",15)}${creep?"":text(330,148,"som vannet rundt",DIM,"middle",15)}
     ${creep?`<circle cx="130" cy="236" r="34" fill="${BODY}" stroke="${METAL}" stroke-width="3"/><path d="M130,236 L154,220" stroke="${BAD}" stroke-width="5"/><path d="M106,222 A28,28 0 0 1 156,224" stroke="${BAD}" stroke-width="3" fill="none"/>${text(172,268,"trykket kryper",BAD,"start",15)}${[[342,160,8],[362,134,11],[338,108,7]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${AIR}" stroke-width="3"/>`).join("")}`:""}`,
     creep?"Trykket i slangen stiger til andretrinnet slipper ut luft":"Trykket senkes i to trinn fra flaske til munn");
 }

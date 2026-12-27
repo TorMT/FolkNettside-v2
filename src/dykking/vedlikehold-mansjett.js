@@ -1,0 +1,67 @@
+// New seals: gluing latex at the wrist and neck, trimming, and the ring systems that need no glue.
+const view={az:-14,el:22,pad:1.04},cam=(parts,extra)=>({...view,fit:["Erme",...parts],shift:[.09,0,0],...extra});
+const HALS="dykking-vedlikehold-hals",HAND="dykking-vedlikehold-hanske";
+const only=(part,text)=>({part,text});
+
+export const WARNING="Limte mansjetter kan byttes hjemme av en nøye person, men en dårlig liming gir et vått dykk. Er du i tvil, lever drakta til verksted. Sjekk om garantien gjelder etter eget arbeid.";
+export const STEPS=[
+  {id:"m1",name:"Prøv og merk den nye",short:"Prøv og merk",section:"Håndmansjett i lateks",have:["Erme","Mansjett","Ny mansjett","Overlapp"],
+    in:[{part:"Ny mansjett",from:[.12,0,0],at:[.1,.75]},{part:"Overlapp",from:[0,0,0],at:[.75,.85]}],hold:3.4,cam:cam(["Ny mansjett"],{shift:[.11,0,0]}),tag:[only("Overlapp","Overlapp, omtrent 2,5 cm")],
+    gjor:"Hold den nye mansjetten mot den gamle og merk hvor langt de skal overlappe. Sjekk at størrelsen passer deg.",hvorfor:"Da havner den rett, og limflaten blir bred nok.",feil:"Lime først og oppdage at den sitter skjevt."},
+  {id:"m2",name:"Lag støtte inni ermet",short:"Støtte",have:["Erme","Mansjett","Kon","Kon teip"],ghost:["Erme","Mansjett"],
+    in:[{part:"Kon",from:[.22,0,0],at:[.1,.8]},{part:"Kon teip",from:[.22,0,0],at:[.1,.8]}],hold:3.4,cam:cam(["Kon"]),tag:[only("Kon","Kon med glatt teip på")],
+    gjor:"Sett en kon eller en annen glatt, rund form inn i ermet, så skjøten ligger stram uten folder. Dekk formen med glatt teip så den ikke limer seg fast.",hvorfor:"Du kan ikke lime eller rulle jevnt på slapp gummi.",feil:"For liten form, så det blir rynker."},
+  {id:"m3",name:"Ta av den gamle",short:"Ta av",have:["Erme","Gammel rest","Kon","Klipp","Saks"],out:[{part:"Mansjett",to:[.14,-.02,0],at:[.45,1]}],
+    in:[{part:"Saks",from:[0,.07,.05],at:[0,.4]}],hold:4,cam:cam(["Kon","Saks"]),tag:[only("Klipp","Klipp et par cm fra stoffet"),only("Saks","Aldri i draktstoffet")],
+    gjor:"Varm forsiktig med en hårføner og trekk den gamle av, eller klipp den ned til en smal rest hvis den sitter godt. Ikke skjær i draktstoffet.",hvorfor:"Ny liming trenger et fast og rent underlag.",feil:"Skjære gjennom ermet, eller lime oppå sprukken og klissete gummi.",note:"Noen lar en rest sitte, andre fjerner alt."},
+  {id:"m4",name:"Matte og rense limflatene",short:"Matte",have:["Erme","Kon","Kon teip","Pussefelt","Sandpapir"],
+    in:[{part:"Sandpapir",from:[-.07,.03,0],at:[0,.7]},{part:"Pussefelt",from:[0,0,0],at:[.5,.6]}],hold:3.2,cam:cam(["Kon","Sandpapir"],{d:undefined}),tag:[only("Pussefelt","Matt, ikke blank"),only("Sandpapir","Fint sandpapir")],
+    gjor:"Puss limflatene forsiktig til glansen er borte, på både mansjett og drakt. Tørk dem rene med middelet limet krever. Ikke ta på flatene etterpå.",hvorfor:"Lim fester dårlig på glatt og fet gummi.",feil:"Pusse hull i lateksen, eller pusse utenfor limfeltet."},
+  {id:"m5",name:"Lim i tynne lag",short:"Lim",have:["Erme","Kon","Kon teip","Lim","Pensel","Ny mansjett","Klokke","Viser"],off:{"Ny mansjett":[.075,0,0]},
+    in:[{part:"Pensel",from:[0,.05,.05],at:[0,.3]},{part:"Lim",from:[0,0,0],at:[.3,.4]}],spin:[{part:"Viser",axis:[0,0,1],turns:1,at:[.35,1]}],hold:4,cam:cam(["Ny mansjett","Klokke"],{shift:[.05,0,0]}),
+    tag:[only("Lim","Tynt lag"),only("Klokke","La det tørke")],
+    gjor:"Teip av der limet ikke skal. Stryk tynne, jevne lag på begge flater, og la hvert lag tørke så lenge limet ditt krever.",hvorfor:"Tykke lag holder på løsemiddel og blir svake.",feil:"Ett tykt lag, eller å legge flatene sammen mens det er vått.",note:"Antall strøk og tid står på limet. Noen lim brukes i ett lag."},
+  {id:"m6",name:"Legg på uten rynker, og rull",short:"Rull",have:["Erme","Kon","Kon teip","Ny mansjett","Rull"],
+    in:[{part:"Ny mansjett",from:[.075,0,0],at:[0,.55]},{part:"Rull",from:[-.03,.06,0],at:[.55,.9]}],hold:4,cam:cam(["Ny mansjett","Rull"]),tag:[only("Rull","Rull fra midten og ut")],
+    gjor:"Brett mansjetten ned over limflaten litt om gangen, rett fra første forsøk. Rull hardt fra midten og ut.",hvorfor:"Folder og luftlommer blir lekkasjer.",feil:"Strekke mansjetten ujevnt, eller flytte den etter at limet har tatt."},
+  {id:"m6b",name:"En fold er en lekkasje",short:"Fold",have:["Erme","Ny mansjett","Fold"],glow:["Fold"],cam:{az:-6,el:44,d:.52,to:[.012,.02,0]},tag:[only("Fold","Folden blir en kanal")],
+    gjor:"Ligger det en fold i limfugen, finner vannet veien gjennom den."},
+  {id:"m7",name:"La det herde, og forsegl kanten",short:"Herd",have:["Erme","Kon","Ny mansjett","Klokke","Viser","Tettemasse"],spin:[{part:"Viser",axis:[0,0,1],turns:3,at:[0,.8]}],in:[{part:"Tettemasse",from:[.05,0,0],at:[.7,1]}],hold:4,
+    cam:cam(["Ny mansjett","Klokke"],{shift:[.05,0,0]}),tag:[only("Klokke","Full styrke tar tid"),only("Tettemasse","Forsegl kanten")],
+    gjor:"La ermet ligge i ro på formen så lenge limet krever. Forsegl eventuelt kanten eller legg sømteip, slik produsenten av limet eller drakta sier, og dryss talkum på klissete rester.",hvorfor:"Full styrke kommer lenge etter at det føles tørt.",feil:"Prøve drakta samme kveld."},
+  {id:"m8",name:"Lekkasjetest på land",short:"Test",have:["Erme","Ny mansjett","Bobler"],in:[{part:"Bobler",from:[0,-.02,0],at:[.3,1]}],hold:3,cam:{az:-10,el:30,d:.6,to:[.02,.02,0]},tag:[only("Bobler","Voksende bobler: ikke tett")],
+    gjor:"Når limet er ferdig herdet, tett åpningene, sett lett luft på og stryk såpevann på skjøten, eller fyll ermet med vann. Ingen dråper og ingen bobler som vokser.",hvorfor:"Feilen skal finnes på land.",feil:"Blåse drakta hardt opp."},
+  {id:"m9",name:"Halsen: ring i stedet for kon",short:"Halsen",section:"Halsmansjett",model:HALS,have:["Skuldre","Plate","Halsmansjett","Klokkemerker"],
+    in:[{part:"Halsmansjett",from:[0,.16,0],at:[.15,.85]}],hold:3.4,cam:{az:18,el:36,pad:1.05,fit:["Skuldre","Halsmansjett"],shift:[0,.02,0]},tag:[only("Plate","Flat plate eller ring"),only("Klokkemerker","Merk klokken 12, 3, 6 og 9")],
+    gjor:"Vreng overdelen og sett en flat ring eller plate i halsåpningen. Fest mansjetten på den, og lim på fra én side og rundt. Ellers gjør du som på håndleddet.",hvorfor:"Halsen er en bred, buet skjøt som må holdes plan. Den regnes som vanskeligere enn håndleddet.",feil:"Mansjetten sitter forskjøvet og strammer skjevt."},
+  {id:"m10",name:"Prøv før du klipper",short:"Prøv",section:"Trimme en ny lateksmansjett",have:["Erme","Ny mansjett"],cam:cam(["Ny mansjett"]),tag:[only("Ny mansjett","La den sitte noen minutter")],
+    gjor:"Ta på mansjetten og la den sitte noen minutter. Trim bare hvis den er for stram.",hvorfor:"Det du klipper bort, kan du ikke sette på igjen.",feil:"Trimme ut fra gjetning."},
+  {id:"m11",name:"Klipp én ring om gangen",short:"Klipp",have:["Erme","Ny mansjett","Kon","Ringer","Saks"],off:{Saks:[.095,-.012,0]},in:[{part:"Saks",from:[0,.08,.05],at:[.1,.7]}],glow:["Ringer"],hold:3.2,
+    cam:cam(["Kon","Saks"]),tag:[only("Ringer","Ringene i mansjetten")],
+    gjor:"Legg mansjetten over en rund form og klipp mellom to riller i én sammenhengende, jevn linje. Prøv igjen før du tar neste ring.",hvorfor:"Et lite hakk blir lett til en rift.",feil:"Hakkete snitt med sløv saks.",note:"Ikke alle mansjetter kan trimmes. Følg produsenten. Trimming kan påvirke garantien."},
+  {id:"q1",name:"Ta av den gamle",short:"Ring: av",section:"Ringsystem for hals (Si Tech Quick Neck)",model:HALS,have:["Skuldre","Halsring","Spor","Halsmansjett","Låsering"],
+    out:[{part:"Låsering",to:[0,.12,0],at:[.2,.7]},{part:"Halsmansjett",to:[0,.14,0],at:[.5,1]}],hold:3.6,cam:{az:14,el:30,pad:1.05,fit:["Skuldre","Halsmansjett"],shift:[0,.04,0]},tag:[only("Halsring","Ringen i drakta")],
+    gjor:"Hold i mansjetten, bøy ringen i drakta litt opp og dra til låseringen løsner.",hvorfor:"Systemet byttes uten verktøy og lim. Drakta må ha halsringen fra før.",feil:"Spisse negler i silikonen."},
+  {id:"q2",name:"Gjør klar den nye",short:"Ring: klar",model:HALS,have:["Skuldre","Halsring","Spor","Halsmansjett","Brett","Låsering"],
+    in:[{part:"Halsmansjett",from:[0,.13,0],at:[0,.45]},{part:"Brett",from:[0,.13,0],at:[0,.45]},{part:"Låsering",from:[0,.2,0],at:[.45,.9]}],off:{"Låsering":[0,.075,0],Brett:[0,.035,0],Halsmansjett:[0,.035,0]},hold:4,
+    cam:{az:14,el:22,pad:1.05,fit:["Skuldre","Halsmansjett"],shift:[0,.05,0]},tag:[only("Låsering","Låseringen inni"),only("Brett","Brett omtrent 1,5 cm over"),only("Halsring","Halsringen")],
+    gjor:"Legg låseringen inni mansjetten og brett omtrent 1,5 cm over ringen. Legg det på halsringen med låseringen over sporet.",hvorfor:"Låseringen klemmer mansjetten fast i sporet.",feil:"Feil størrelse, eller vrengt mansjett."},
+  {id:"q3",name:"Trykk på plass og prøv",short:"Ring: klikk",model:HALS,have:["Skuldre","Halsring","Halsmansjett","Låsering","Verktøy","Sporet lukket"],
+    in:[{part:"Låsering",from:[0,.04,0],at:[0,.5]},{part:"Sporet lukket",from:[0,0,0],at:[.75,.85]}],hold:3.4,
+    cam:{az:14,el:34,pad:1.05,fit:["Skuldre","Halsmansjett"]},tag:[only("Verktøy","Verktøyet, hele veien rundt")],
+    gjor:"Trykk låseringen ned i sporet med verktøyet, med ringen på et flatt underlag. Se at kanten er jevn hele veien, og dra forsiktig i mansjetten. Se over ringen før hvert dykk.",hvorfor:"Et lite stykke utenfor sporet kan løsne når du kler på deg.",feil:"Pakke drakta så ringen blir vridd."},
+  {id:"q4",name:"Ta av",short:"Oval: av",section:"Ringsystem for håndledd (Si Tech QCS Oval)",model:HAND,have:["Erme","Myk ring","Stiv ring","Mansjett"],
+    in:[{part:"Stiv ring",from:[-.1,0,0],at:[.2,.9]},{part:"Mansjett",from:[-.1,0,0],at:[.2,.9]}],off:{"Stiv ring":[.1,0,0],Mansjett:[.1,0,0]},hold:3.4,cam:{az:-24,el:18,pad:1.9,fit:["Stiv ring","Mansjett","Myk ring"],shift:[.04,0,0]},tag:[only("Myk ring","Myk ring i ermet"),only("Stiv ring","Stiv ring med mansjett")],
+    gjor:"Press den myke ringen i ermet opp og bort fra den stive ringen foran med tomlene, og press bakkanten inn.",hvorfor:"Den stive ringen holder mansjetten fast i ermeringen.",feil:"Rive i mansjetten.",note:"Tegningen viser runde ringer. I dette systemet er de ovale."},
+  {id:"q5",name:"Sett i ny mansjett",short:"Oval: ny",model:HAND,have:["Erme","Myk ring","Stiv ring","Mansjett"],
+    in:[{part:"Mansjett",from:[.14,0,0],at:[0,.45]},{part:"Stiv ring",from:[.09,0,0],at:[.45,.95]}],hold:4,cam:{az:-24,el:18,pad:1.8,fit:["Stiv ring","Mansjett","Myk ring"],shift:[.01,0,0]},
+    gjor:"Tre mansjetten gjennom den stive ringen og brett omtrent 1,5 cm bakover. Klem ringen inn i ermet uten at gummien glir ut eller kommer i klem.",hvorfor:"Ligger den i klem eller utenfor sporet, lekker den.",feil:"For tynn mansjett. På silikon skal den matte siden ligge mot huden.",note:"Ringens retning avhenger av drakta."},
+  {id:"q6",name:"Prøv at den sitter",short:"Oval: prøv",model:HAND,have:["Erme","Myk ring","Stiv ring","Mansjett","Håndledd","Hånd"],cam:{az:10,el:20,pad:1.3,fit:["Stiv ring","Hånd"]},
+    gjor:"Dra forsiktig i mansjetten bort fra drakta, sjekk at den tetter, og prøv grunt før et vanlig dykk.",hvorfor:"Løsner en mansjett, fylles drakta fort.",feil:"Første prøve på et dypt dykk."}
+];
+export const BLOCKS=[
+  {title:"Les dette på limet før du starter",text:"Bruk bare lim som er oppgitt for materialet i både mansjett og drakt. Tall varierer mellom lim, så les dem på ditt eget.",head:["Les av","Hvorfor"],
+    rows:[["Blandingsforhold, hvis det er to komponenter","Feil blanding herder ikke som den skal."],["Brukstid etter blanding","Gammel blanding må kastes."],["Antall strøk og tørketid mellom","Løsemiddelet må ut."],
+      ["Når flatene skal legges sammen","For tidlig eller for sent gir dårlig feste."],["Tid før bruk og før full styrke","Limet tåler ikke strekk før det."],["Temperatur og luftfuktighet","Det endrer herdingen."],["Verneutstyr og lufting","Løsemidler er helsefarlige. Følg sikkerhetsdatabladet."]]},
+  {title:"Andre ringsystemer",text:"Glidende ringer og andre hurtigbytte har egne ringer og egen rekkefølge. Følg manualen for ditt system. Å lime en ring inn i en drakt som ikke har det, er en jobb for et verksted."}
+];

@@ -6,6 +6,10 @@ import {createMontering,resolveSteps} from "./montering.js";
 import * as rutine from "./vedlikehold-rutine.js";
 import * as vest from "./vedlikehold-vest.js";
 import * as resten from "./vedlikehold-resten.js";
+import * as mansjett from "./vedlikehold-mansjett.js";
+import * as hansker from "./vedlikehold-hansker.js";
+import * as glidelas from "./vedlikehold-glidelas.js";
+import * as service from "./vedlikehold-service.js";
 import * as regulator from "./vedlikehold-regulator.js";
 import * as flaske from "./vedlikehold-flaske.js";
 import * as drakt from "./vedlikehold-drakt.js";
@@ -22,7 +26,11 @@ export const GUIDES=[
   {id:"vest",name:"Vest",title:"Vest og vinge",intro:"Utsiden er lett å huske. Innsiden av blæra trenger like mye.",model:"dykking-vedlikehold-vinge",steps:resolveSteps(vest.STEPS)},
   {id:"flaske",name:"Flaske",title:"Flaske",intro:"Under sokken og inni flaska ruster det uten at du ser det.",model:"dykking-vedlikehold-flaske",steps:resolveSteps(flaske.STEPS)},
   {id:"drakt",name:"Tørrdrakt",title:"Tørrdrakt",intro:"Glidelåsen og mansjettene er det som oftest trenger stell.",model:"dykking-vedlikehold-drakt",steps:resolveSteps(drakt.STEPS)},
-  {id:"resten",name:"Smått",title:"Våtdrakt, maske, lykt og resten",intro:"Små ting som lett blir liggende våte.",model:"dykking-vedlikehold-smaating",steps:resolveSteps(resten.STEPS)}
+  {id:"mansjetter",name:"Bytte mansjetter",title:"Bytte mansjetter",intro:"Lim i lateks, eller ringer som byttes uten lim.",warning:mansjett.WARNING,model:"dykking-vedlikehold-mansjett",steps:resolveSteps(mansjett.STEPS),blocks:mansjett.BLOCKS},
+  {id:"glidelas",name:"Bytte glidelås",title:"Bytte glidelås",intro:"Slik ser du at den er skadet, og hva verkstedet gjør.",warning:glidelas.WARNING,model:"dykking-vedlikehold-glidelas",steps:resolveSteps(glidelas.STEPS),blocks:glidelas.BLOCKS},
+  {id:"hansker",name:"Tørrhansker",title:"Tørrhansker",intro:"Ringer i ermet og hansken gjør at hånden holdes tørr.",model:"dykking-vedlikehold-hanske",steps:resolveSteps(hansker.STEPS),blocks:hansker.BLOCKS},
+  {id:"resten",name:"Smått",title:"Våtdrakt, maske, lykt og resten",intro:"Små ting som lett blir liggende våte.",model:"dykking-vedlikehold-smaating",steps:resolveSteps(resten.STEPS)},
+  {id:"service",name:"Årlig service",title:"Årlig service: slik virker det",intro:"Lever regulatoren til et autorisert verksted så ofte bruksanvisningen sier, vanligvis en gang i året.",warning:service.WARNING,model:"dykking-vedlikehold-service",plain:true,steps:resolveSteps(service.STEPS)}
 ];
 export const guideOf=id=>GUIDES.find(guide=>guide.id===id)||GUIDES[0];
 
