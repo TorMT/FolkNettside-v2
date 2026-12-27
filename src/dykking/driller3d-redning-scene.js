@@ -109,6 +109,8 @@ export function createManikin(T,sea){
       }
       deform();
     });
+  // Whoever waits for the model hears that it failed; a scene that never waits is left without a manikin.
+  ready.catch(()=>{});
   return {group,grip,wrists,ready,
     set(press,rise,tilt=0){want=[press,rise];deform();grip.position.y=CHEST[1]-press*DEPTH;pivot.rotation.z=-.35*tilt},
     dispose(){own.forEach(o=>o.dispose())},
