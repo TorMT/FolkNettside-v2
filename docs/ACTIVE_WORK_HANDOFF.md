@@ -551,3 +551,7 @@ Branch `feat/dykking-oppsett`: `#/dykking/oppsett` puts together a single cylind
 ## Dykking in the look of the project pages — 2026-12-27
 
 Branch `feat/dykking-design`: every diving page but the map uses one first screen (`stageHTML`, `bindTabs` in `src/dykking/dive-part.js`) like the project pages: black ground, tabs, a large scene, one accent colour per page. The long pages are split into tabs; old `?del=` links still work. The blue ground, the line of depths and the scrolling dive on the front page are gone; the pressure and air gauge is kept. "Årlig service" shows what is replaced, checked and kept in a regulator. Not tried on a real phone or GPU.
+
+## Regulator service guide — 2026-12-28
+
+Branch `feat/dykking-service-guide`: `#/dykking/service` for people with training: taking an Apeks DST and XTX50 apart, cleaning, oxygen cleaning, putting together, tests, fault table and a service form kept in the browser. Numbers and order are checked against the Apeks manuals AP5824 and AP6209. The models are simplified and not compared with a real regulator. Next: more models with a manufacturer's manual, and printable tools.
