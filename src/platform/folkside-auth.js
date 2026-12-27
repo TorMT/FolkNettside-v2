@@ -3,8 +3,8 @@
  * Drive's existing OAuth token. The public publishable key has no privileges
  * on its own: all personal data remains protected by database/storage RLS.
  *
- * Session tokens are stored in sessionStorage for this browser tab. Only when
- * the user ticks "Keep me signed in" are they kept in localStorage instead.
+ * Session tokens are kept in localStorage while "Forbli innlogget" is ticked,
+ * which is the default in Settings, and otherwise in sessionStorage for the tab.
  * The site does not store passwords, expose a service-role key, or interpret
  * a Google access token as a Supabase Auth identity.
  */

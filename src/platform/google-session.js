@@ -4,6 +4,11 @@ const STATIC_CONFIG="./data/google-auth.json";
 const DRIVE_SCOPE="https://www.googleapis.com/auth/drive.file";
 const IDENTITY_SCOPES=["openid","email","profile"];
 
+/* Who is signed in is kept on the device until sign-out. The Drive token lasts
+   about an hour and stays in the tab, so a reload does not need a new one. */
+const PROFILE_KEY="folk:v2:google:profile";
+const TOKEN_KEY="folk:v2:google:token";
+
 const listeners=new Set();
 let tokenClient=null;
 let configPromise=null;
@@ -12,6 +17,7 @@ let identityRefreshPromise=null;
 let sessionRevision=0;
 let rejectPendingToken=null;
 let failPendingToken=null;
+let tokenNeedsCheck=false;
 let state={
   status:"signed-out",
   configured:null,
@@ -43,6 +49,64 @@ function emit(){
 function setState(patch){
   state={...state,...patch};
   emit();
+}
+
+function storage(name){
+  try{return globalThis[name]||null}catch{return null}
+}
+
+function readJSON(target,key){
+  try{return JSON.parse(target?.getItem(key)||"null")}catch{return null}
+}
+
+function writeJSON(target,key,value){
+  try{
+    if(value)target?.setItem(key,JSON.stringify(value));
+    else target?.removeItem(key);
+  }catch{ /* Storage may be off; the session then lasts until reload. */ }
+}
+
+function cleanProfile(value){
+  if(typeof value?.sub!=="string"||!value.sub.trim()||value.sub.length>255)return null;
+  return {sub:value.sub,name:String(value.name||""),email:String(value.email||""),picture:String(value.picture||"")};
+}
+
+function rememberSession(){
+  writeJSON(storage("localStorage"),PROFILE_KEY,state.profile);
+  writeJSON(storage("sessionStorage"),TOKEN_KEY,state.profile&&hasFreshToken()?
+    {sub:state.profile.sub,accessToken:state.accessToken,expiresAt:state.accessTokenExpiresAt}:null);
+}
+
+function restoreSession(){
+  if(state.profile)return;
+  const profile=cleanProfile(readJSON(storage("localStorage"),PROFILE_KEY));
+  if(!profile)return;
+  const token=readJSON(storage("sessionStorage"),TOKEN_KEY);
+  const usable=token?.sub===profile.sub&&typeof token.accessToken==="string"&&Number.isFinite(token.expiresAt);
+  tokenNeedsCheck=usable;
+  setState({status:"signed-in",profile,error:"",
+    accessToken:usable?token.accessToken:"",accessTokenExpiresAt:usable?token.expiresAt:0});
+}
+
+/** Signing out, or changing account, in one tab applies to the others. */
+function followOtherTabs(event){
+  if(event.key!==PROFILE_KEY&&event.key!==null)return;
+  const profile=cleanProfile(readJSON(storage("localStorage"),PROFILE_KEY));
+  if((profile?.sub||"")===(state.profile?.sub||""))return;
+  sessionRevision++;
+  rejectPendingToken?.();
+  accessPromise=null;
+  identityRefreshPromise=null;
+  tokenNeedsCheck=false;
+  writeJSON(storage("sessionStorage"),TOKEN_KEY,null);
+  setState({status:profile?"signed-in":"signed-out",profile,error:"",accessToken:"",accessTokenExpiresAt:0});
+}
+
+/** The window or the network failed; that says nothing about the account. */
+function temporary(message){
+  const error=new Error(message);
+  error.temporary=true;
+  return error;
 }
 
 function hasFreshToken(){
@@ -135,7 +199,7 @@ async function ensureGoogleIdentity(){
       scope:config.scope,
       callback:()=>{},
       // Without this, a closed or blocked window left the page waiting 90 seconds.
-      error_callback:error=>failPendingToken?.(new Error(
+      error_callback:error=>failPendingToken?.(temporary(
         error?.type==="popup_closed"?"The Google window was closed before sign-in finished.":
         error?.type==="popup_failed_to_open"?"The browser blocked the Google window. Allow pop-ups for this site and try again.":
         "Google sign-in failed. Try again."))
@@ -144,7 +208,7 @@ async function ensureGoogleIdentity(){
   return config;
 }
 
-async function requestToken(prompt){
+async function requestToken(prompt,loginHint=""){
   const revision=sessionRevision;
   if(accessPromise)return accessPromise;
   const pending=(async()=>{
@@ -164,7 +228,7 @@ async function requestToken(prompt){
       const cancel=()=>finish(new Error("Google authentication was cancelled."));
       rejectPendingToken=cancel;
       failPendingToken=finish;
-      const timeout=setTimeout(()=>finish(new Error("Google authentication timed out. Try signing in again.")),90000);
+      const timeout=setTimeout(()=>finish(temporary("Google authentication timed out. Try signing in again.")),90000);
       tokenClient.callback=response=>{
         if(revision!==sessionRevision){
           finish(new Error("Google account changed during authentication."));
@@ -185,7 +249,7 @@ async function requestToken(prompt){
           expiresAt:Date.now()+Math.max(1,Number(response.expires_in)||3600)*1000
         });
       };
-      try{tokenClient.requestAccessToken({prompt})}
+      try{tokenClient.requestAccessToken({prompt,...(loginHint?{login_hint:loginHint}:{})})}
       catch(error){finish(error)}
     });
   })();
@@ -195,20 +259,20 @@ async function requestToken(prompt){
 }
 
 async function loadProfile(token){
-  const response=await fetch(USERINFO_URL,{
-    headers:{Authorization:`Bearer ${token}`},cache:"no-store",
-    redirect:"error",signal:globalThis.AbortSignal?.timeout?.(10000)
-  });
-  if(!response.ok)throw Error("Google identity verification failed (HTTP "+response.status+").");
-  const profile=await response.json();
-  if(typeof profile?.sub!=="string"||!profile.sub.trim()||profile.sub.length>255)
-    throw Error("Google did not return a verified account ID. Sign in again.");
-  return {
-    sub:profile.sub,
-    name:String(profile.name||""),
-    email:String(profile.email||""),
-    picture:String(profile.picture||"")
-  };
+  let response;
+  try{
+    response=await fetch(USERINFO_URL,{
+      headers:{Authorization:`Bearer ${token}`},cache:"no-store",
+      redirect:"error",signal:globalThis.AbortSignal?.timeout?.(10000)
+    });
+  }catch{throw temporary("Could not reach Google. Check the connection and try again.")}
+  if(!response.ok){
+    const message="Google identity verification failed (HTTP "+response.status+").";
+    throw response.status===429||response.status>=500?temporary(message):new Error(message);
+  }
+  const profile=cleanProfile(await response.json());
+  if(!profile)throw Error("Google did not return a verified account ID. Sign in again.");
+  return profile;
 }
 
 export async function connectGoogleSession(){
@@ -221,6 +285,8 @@ export async function connectGoogleSession(){
     if(revision!==sessionRevision)throw new Error("Google sign-in was cancelled.");
     setState({status:"signed-in",profile,error:"",configured:true,
       accessToken:issued.accessToken,accessTokenExpiresAt:issued.expiresAt});
+    tokenNeedsCheck=false;
+    rememberSession();
     return cloneState();
   }catch(error){
     if(revision===sessionRevision)
@@ -230,7 +296,7 @@ export async function connectGoogleSession(){
 }
 
 export async function getGoogleAccessToken({interactive=false}={}){
-  if(hasFreshToken())return state.accessToken;
+  if(hasFreshToken()&&!tokenNeedsCheck)return state.accessToken;
   if(state.status!=="signed-in"){
     if(interactive){
       await connectGoogleSession();
@@ -245,16 +311,27 @@ export async function getGoogleAccessToken({interactive=false}={}){
   const originalSub=state.profile?.sub;
   const pending=(async()=>{
     try{
-      const issued=await requestToken("");
+      if(hasFreshToken()&&tokenNeedsCheck){
+        // Kept from before a reload: Google must confirm it still belongs here.
+        const kept=state.accessToken;
+        const owner=await loadProfile(kept).catch(error=>{if(error.temporary)throw error;return null});
+        if(revision!==sessionRevision)throw Error("Google session changed during refresh.");
+        tokenNeedsCheck=false;
+        if(owner?.sub===originalSub)return kept;
+        setState({accessToken:"",accessTokenExpiresAt:0});
+      }
+      const issued=await requestToken("",state.profile?.email);
       const verified=await loadProfile(issued.accessToken);
       if(revision!==sessionRevision)throw Error("Google session changed during refresh.");
       if(!originalSub||verified.sub!==originalSub)
         throw Error("Google account changed. Sign in again before using Drive.");
       setState({status:"signed-in",profile:verified,error:"",
         accessToken:issued.accessToken,accessTokenExpiresAt:issued.expiresAt});
+      tokenNeedsCheck=false;
+      rememberSession();
       return issued.accessToken;
     }catch(error){
-      if(revision===sessionRevision){
+      if(revision===sessionRevision&&!error.temporary){
         // Do not keep an unverified or possibly switched Drive account alive.
         disconnectGoogleSession();
         setState({error:String(error?.message||error)});
@@ -279,6 +356,8 @@ export function disconnectGoogleSession(){
   state.accessToken="";
   state.accessTokenExpiresAt=0;
   state.profile=null;
+  tokenNeedsCheck=false;
+  rememberSession();
   setState({status:"signed-out",error:""});
 }
 
@@ -307,6 +386,8 @@ export function initGoogleSession(){
       subscribe:subscribeGoogleSession,
       loadConfig:loadGoogleSessionConfig
     };
+    restoreSession();
+    window.addEventListener?.("storage",followOtherTabs);
     queueMicrotask(()=>loadGoogleSessionConfig().catch(()=>{}));
   }
   return getGoogleSessionSnapshot();

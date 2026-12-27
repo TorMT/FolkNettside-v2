@@ -514,3 +514,7 @@ All 148 public Python files and notebooks were run in the real viewer (`.github/
 - `src/shell/page-extras.js`: "Fest", "Fortsett der du slapp", "Videre". Relations are in `src/shell/related.js`: add new tools and projects there.
 - Files under `quiz/<folder>/` are not listed as course files (owner, 2026-12-27); the quiz still loads them.
 - In progress on other branches: offline use, watertight Gunnerus/Munin and sealing of uploads, new 3D animations and page transitions (waiting for the owner's yes).
+
+## Innloggingen huskes — 2026-12-27
+
+Branch `feat/husk-innlogging`. FolkNet: «Forbli innlogget» is ticked by default. Google Drive: `google-session.js` keeps the verified profile in localStorage until sign-out and the one-hour token in sessionStorage; a kept token is checked with Google before use, renewals name the same email, and a blocked window or lost network no longer signs the user out. Sign-out applies to all tabs. Tested with unit tests and in Chrome with stand-ins for Google and Supabase.
