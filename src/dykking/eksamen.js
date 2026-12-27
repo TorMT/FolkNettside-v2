@@ -1,10 +1,10 @@
 // Practice for the theory test: choose a set, answer one question at a time, see what is left to learn.
-import {partHTML,esc} from "./dive-part.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {normalizeQuiz,createQuizAttempt,answerQuestion,answerMatches,quizScore} from "../viewers/quiz-core.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {recordQuizChoice,clearMistakeBank} from "../viewers/quiz-mistake-bank.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {explainHTML} from "./portal-links.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {FIGURE_OF,figureBoxHTML,createFigures} from "./eksamen-figur.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {SETS,CALC,EXAM_SIZE,GOAL,resourceFor,themesOf,practiceRound,examRound,mistakeRound,themeResults,readProgress,noteAnswer,clearProgress} from "./eksamen-runde.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {partHTML,esc} from "./dive-part.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {normalizeQuiz,createQuizAttempt,answerQuestion,answerMatches,quizScore} from "../viewers/quiz-core.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {recordQuizChoice,clearMistakeBank} from "../viewers/quiz-mistake-bank.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {explainHTML} from "./portal-links.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {FIGURE_OF,figureBoxHTML,createFigures} from "./eksamen-figur.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {SETS,CALC,EXAM_SIZE,GOAL,resourceFor,themesOf,practiceRound,examRound,mistakeRound,themeResults,readProgress,noteAnswer,clearProgress} from "./eksamen-runde.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
 
 const MODES={ove:["Øving","Svar og forklaring med en gang."],prove:["Prøve",`${EXAM_SIZE} spørsmål fra alle tema. Resultatet kommer til slutt.`]};
 

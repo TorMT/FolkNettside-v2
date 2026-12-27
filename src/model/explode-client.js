@@ -16,7 +16,7 @@ export function unpackPlan(stored){
  * stored: address of a plan already made for the whole model; the worker is only used when it is not there.
  */
 export function createExplodeClient({parts,onState=()=>{},budget=15000,stored="",
-  create=()=>new Worker(new URL("./explode-worker.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75",import.meta.url),{type:"module"})}){
+  create=()=>new Worker(new URL("./explode-worker.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d",import.meta.url),{type:"module"})}){
   const plans=new Map();
   let worker=null,running=null,list=null,timer=0,serial=0,disposed=false,fetching=false;
   const keyOf=ids=>ids?[...ids].map(String).sort().join("\n"):"";

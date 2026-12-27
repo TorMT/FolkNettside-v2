@@ -1,6 +1,6 @@
 // The page #/projects/verksted: choose builds, then shop, make and pack. Reached with #/projects/verksted/<project> too.
 import {listBuilds,printFiles,shoppingList,toolList,madeParts,otherBought,isDone,setDone,partly,progress,
-  readStore,writeStore,chooseFrom,safetyNotes,mustSee,countText,listText} from "./verksted-core.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+  readStore,writeStore,chooseFrom,safetyNotes,mustSee,countText,listText} from "./verksted-core.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const TABS=[["handle","Handleliste"],["lag","Skal lages"],["verktoy","Verktøy"]];

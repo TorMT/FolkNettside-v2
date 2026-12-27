@@ -1,9 +1,9 @@
-import {getThreeRuntime} from "../model/three-runtime.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {mountStandaloneCADNavigation} from "../model/standalone-cad-navigation.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {createGearExplode} from "./gear-explode.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {conceptualHelicalToothGeometry} from "./gear-visual-shape.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {checkPlanetaryPitch} from "./gear-pitch-checks.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {planetaryRates} from "./kisssoft-motion.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {getThreeRuntime} from "../model/three-runtime.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {mountStandaloneCADNavigation} from "../model/standalone-cad-navigation.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {createGearExplode} from "./gear-explode.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {conceptualHelicalToothGeometry} from "./gear-visual-shape.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {checkPlanetaryPitch} from "./gear-pitch-checks.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {planetaryRates} from "./kisssoft-motion.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
 /** Concept-only mesh. Tooth blocks are schematic, not involute teeth. */
 export async function mountKisssoft3D(target,model){
  if(!model.planetary||!model.consistent)return ()=>{};

@@ -1,18 +1,18 @@
 // Vedlikehold: care of the gear. The same page as Oppsett, a guide read on the left with one scene on
 // the right (on top on phones), and boxes that the browser remembers.
-import {partHTML,esc,reducedMotion} from "./dive-part.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {loadThree} from "./dykker3d.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {createMontering,resolveSteps} from "./montering.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import * as rutine from "./vedlikehold-rutine.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import * as vest from "./vedlikehold-vest.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import * as resten from "./vedlikehold-resten.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import * as mansjett from "./vedlikehold-mansjett.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import * as hansker from "./vedlikehold-hansker.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import * as glidelas from "./vedlikehold-glidelas.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import * as service from "./vedlikehold-service.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import * as regulator from "./vedlikehold-regulator.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import * as flaske from "./vedlikehold-flaske.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import * as drakt from "./vedlikehold-drakt.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {partHTML,esc,reducedMotion} from "./dive-part.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {loadThree} from "./dykker3d.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {createMontering,resolveSteps} from "./montering.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import * as rutine from "./vedlikehold-rutine.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import * as vest from "./vedlikehold-vest.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import * as resten from "./vedlikehold-resten.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import * as mansjett from "./vedlikehold-mansjett.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import * as hansker from "./vedlikehold-hansker.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import * as glidelas from "./vedlikehold-glidelas.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import * as service from "./vedlikehold-service.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import * as regulator from "./vedlikehold-regulator.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import * as flaske from "./vedlikehold-flaske.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import * as drakt from "./vedlikehold-drakt.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
 
 const LEAD="Hva du gjør etter dykket, hvordan du steller hver del, og når den skal til verksted.";
 const NOTES=["Produsentens bruksanvisning gjelder foran denne siden.","Er noe skadet, lever det på verksted før neste dykk."];

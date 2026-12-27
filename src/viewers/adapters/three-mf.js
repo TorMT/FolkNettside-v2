@@ -1,5 +1,5 @@
-import {parse3MF} from "../../model/parsers/three-mf.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {renderModelWorkbench} from "../model-workbench.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {parse3MF} from "../../model/parsers/three-mf.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {renderModelWorkbench} from "../model-workbench.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
 export async function render(container,resource){
   const response=await fetch(resource.path);if(!response.ok)throw new Error(`HTTP ${response.status}`);
   const model=await parse3MF(await response.arrayBuffer(),resource.label||resource.name);

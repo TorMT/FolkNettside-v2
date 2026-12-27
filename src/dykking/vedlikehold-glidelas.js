@@ -1,5 +1,5 @@
 // A damaged zipper: how to see it, what you can do, and what the workshop does.
-import {stepsArt} from "./vedlikehold-art.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {stepsArt} from "./vedlikehold-art.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
 
 const ZIP=["Stoff","Bånd","Endestopp","Glider"],SUIT=["Drakt","Sko","Halsmansjett","Mansjett H","Mansjett V","Lås bånd","Lås tenner","Glider","Ventil bryst","Ventil arm"];
 const flat={az:-12,el:50,pad:1.02,fit:["Stoff"]};

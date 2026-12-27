@@ -1,5 +1,5 @@
 // What the workshop does with a regulator, explained so it can be understood, never done at home.
-import {pressureArt,serviceArt,secondStageArt} from "./vedlikehold-art.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {pressureArt,serviceArt,secondStageArt} from "./vedlikehold-art.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
 
 const CUT=["Hus","Slangeuttak","Filter","Sete","Ventil","Membran","Fjær","O-ringer","Høytrykk","Mellomtrykk"];
 const front={az:0,el:6,pad:1.08};

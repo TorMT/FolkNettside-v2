@@ -1,6 +1,6 @@
 /* The "Uten nett" part of the settings page. */
-import {bytes,clearVisited,loadList,removeGroup,saveGroup,savedGroups,shellSize,sizeText,storedCount,visitedSize} from "./offline-store.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {buildId,mayRegister} from "../platform/offline.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {bytes,clearVisited,loadList,removeGroup,saveGroup,savedGroups,shellSize,sizeText,storedCount,visitedSize} from "./offline-store.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {buildId,mayRegister} from "../platform/offline.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
 
 const GROUPS=[
   ["tools","Verktøy","Alle beregninger og filvisere, med CoolProp og Python. Python-pakker som numpy og import av STEP-filer krever fortsatt nett."],

@@ -1,10 +1,10 @@
 // Planning the dive: one plan from the cylinder to the surface, own use, terms and lists.
-import {partHTML,esc,num,animate,reducedMotion} from "./dive-part.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {mountSwimmer,RIGHT,LEFT} from "./portal-scene.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {pressureAt} from "./dive-physics.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {notePlan} from "./portal-progress.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {slider,setSlider,cylinderSVG,drawLayers} from "./planlegg-felles.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {plan,sample,ownRate,START_PLAN,STOP_DEPTH,STOP_MINUTES} from "./planlegg-model.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {partHTML,esc,num,animate,reducedMotion} from "./dive-part.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {mountSwimmer,RIGHT,LEFT} from "./portal-scene.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {pressureAt} from "./dive-physics.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {notePlan} from "./portal-progress.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {slider,setSlider,cylinderSVG,drawLayers} from "./planlegg-felles.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {plan,sample,ownRate,START_PLAN,STOP_DEPTH,STOP_MINUTES} from "./planlegg-model.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
 
 const CYLINDERS=[[10,"10 l"],[12,"12 l"],[15,"15 l"],[14,"2 × 7 l"],[24,"2 × 12 l"]];
 const WHEN={2:"Halvparten brukes når dere kan gå opp hvor som helst underveis og likevel komme trygt i land eller til båten.",

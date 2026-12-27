@@ -1,5 +1,5 @@
 // Guide 2: two cylinders with a manifold on a backplate. H is the diver's right (-X in the model).
-import {from,PLATE,STEPS as ENKEL} from "./oppsett-enkel.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {from,PLATE,STEPS as ENKEL} from "./oppsett-enkel.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
 
 const FLASKS=["Flaske H","Flaske V"],VALVES=["Kran H","Kran V"],MANIFOLD=["Manifold","Isolasjonskran"];
 const BANDS=["Bånd oppe","Bånd nede"],BOLTS=["Bolt oppe","Bolt nede"],NUTS=["Vingemutter oppe","Vingemutter nede"];

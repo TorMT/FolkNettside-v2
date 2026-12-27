@@ -1,6 +1,6 @@
 // Guide 7: how it works. Drawings for the insides of the regulator, the models for the valves.
-import {linkTo} from "./portal-links.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {esc} from "./dive-part.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {linkTo} from "./portal-links.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {esc} from "./dive-part.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
 
 const AIR="#ffb35c",HIGH="#e07b2a",WATER="#7cc4f0",PALE="#d5e8f0";
 const stroke=`fill="none" stroke="${PALE}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`;

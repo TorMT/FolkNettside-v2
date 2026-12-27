@@ -1,7 +1,7 @@
 // #/dykking/forstehjelp: the emergency choices first, then resuscitation, oxygen, diving injuries and the
 // rest. Everything reads without the scene; one WebGL scene moves to whichever section is on screen.
-import {partHTML,esc,reducedMotion} from "./dive-part.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import * as D from "./forstehjelp-data.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {partHTML,esc,reducedMotion} from "./dive-part.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import * as D from "./forstehjelp-data.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
 
 const CHOICES=[["hlr","Puster ikke"],["syk","Puster, men er syk etter dykk"],["vann","Panikk eller nesten-drukning i vannet"]];
 const call=()=>`<a class="dy-forstehjelp-call" href="tel:113">Ring 113</a>`;
@@ -103,7 +103,7 @@ export function mount(root,{del=""}={}){
     try{
       if(!engine){
         status.textContent="Laster 3D-bildet …";
-        making||=import("./forstehjelp-3d.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75").then(({createScene})=>createScene(canvas,{labels:stage.querySelector("[data-tags]"),names:D.KIT}));
+        making||=import("./forstehjelp-3d.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d").then(({createScene})=>createScene(canvas,{labels:stage.querySelector("[data-tags]"),names:D.KIT}));
         const made=await making;
         if(dead){made.dispose();return}
         engine=made;status.textContent="";stage.classList.add("is-live");

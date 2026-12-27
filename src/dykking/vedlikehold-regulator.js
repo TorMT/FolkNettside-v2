@@ -1,5 +1,5 @@
 // The regulator: washing, soaking, drying, storing and knowing when it must go to the workshop.
-import {secondStageArt} from "./vedlikehold-art.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {secondStageArt} from "./vedlikehold-art.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
 
 const ASSEMBLED=["Flaske","Kran","Kranratt","Førstetrinn","DIN-skrue","Slange lang","Andretrinn","Slange kort","Reserve","Slange HP","Manometer","Beskytter"];
 const HUNG=["Krok","Heng førstetrinn","Heng slange lang","Heng andretrinn","Heng slange kort","Heng reserve","Heng slange HP","Heng manometer"];

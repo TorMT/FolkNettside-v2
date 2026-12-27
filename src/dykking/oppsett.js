@@ -1,16 +1,16 @@
 // Oppsett: how the gear goes together. A guide is its steps in order, read on the left, with one scene
 // on the right (on top on phones) that follows the step in the middle of the screen.
-import {partHTML,esc,reducedMotion} from "./dive-part.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {loadThree} from "./dykker3d.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {createMontering,resolveSteps} from "./montering.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import {loadBruk} from "./oppsett-bruk.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import * as enkel from "./oppsett-enkel.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import * as dobbel from "./oppsett-dobbel.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import * as sidemount from "./oppsett-sidemount.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import * as slanger from "./oppsett-slanger.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import * as plassering from "./oppsett-plassering.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import * as drakt from "./oppsett-drakt.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
-import * as virker from "./oppsett-virker.js?v=53b22a2ab6361a68c428e4d7256a8d40cbcc5b75";
+import {partHTML,esc,reducedMotion} from "./dive-part.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {loadThree} from "./dykker3d.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {createMontering,resolveSteps} from "./montering.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import {loadBruk} from "./oppsett-bruk.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import * as enkel from "./oppsett-enkel.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import * as dobbel from "./oppsett-dobbel.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import * as sidemount from "./oppsett-sidemount.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import * as slanger from "./oppsett-slanger.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import * as plassering from "./oppsett-plassering.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import * as drakt from "./oppsett-drakt.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
+import * as virker from "./oppsett-virker.js?v=0c8fbe7003d2a6d6257fa02bea6526e6c35a600d";
 
 const LEAD="Utstyret settes sammen ett steg av gangen, med bilder du kan snu. Dobbeltsett og sidemount krever eget kurs.";
 const NOTES=["Service på regulator, ventil og manifold gjøres av et verksted.","Bruk aldri olje eller fett på utstyr for oksygen.",
