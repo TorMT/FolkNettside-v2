@@ -50,16 +50,33 @@ export function createSea(T,{seed=7,surface=SURFACE}={}){
     gl_FragColor=vec4(c+(h-.5)/255.,1.);}`,{side:T.BackSide,depthWrite:false}));
   sky.renderOrder=-2;
 
-  // The underside of the waves.
+  // The underside of the waves: Snell's window. Straight up the sky comes through, as a soft bright disc
+  // whose edge the waves stir; outside it the surface is a mirror of the dark water.
   const top=add(new T.PlaneGeometry(70,70).rotateX(Math.PI/2),shader(vertex,`varying vec3 vP;
-    float wave(vec2 p){return sin(p.x*1.7+time*.9+sin(p.y*1.1+time*.6)*1.6)*sin(p.y*1.9-time*.7+sin(p.x*.8)*1.4);}
+    // Long soft swells that move across each other, so the light never stands still or forms spots.
+    vec2 slope(vec2 p){
+      vec2 s=vec2(0.);
+      s+=vec2(1.,.35)*cos(dot(p,vec2(1.,.35))*1.3+time*1.1)*.5;
+      s+=vec2(-.4,1.)*cos(dot(p,vec2(-.4,1.))*1.9-time*.9+sin(p.x*.6))*.35;
+      s+=vec2(.7,-.8)*cos(dot(p,vec2(.7,-.8))*3.3+time*1.6+sin(p.y*.9))*.18;
+      return s;
+    }
     void main(){vec3 d=normalize(vP-cameraPosition);float l=length(vP.xz-cameraPosition.xz);
-      float w=wave(vP.xz)*.6+wave(vP.xz*2.3+4.)*.4;
-      vec3 c=mix(seaColour(d),vec3(.56,.83,.89),smoothstep(.05,.75,w)*exp(-l*.11));
-      float alpha=1.;
+      vec2 n=slope(vP.xz)*smoothstep(26.,4.,l);
+      vec3 c;float alpha=1.;
       if(cameraPosition.y>level){
-        float glint=smoothstep(.25,.8,w)*exp(-l*.05);
+        float glint=smoothstep(.45,1.1,n.x+n.y)*exp(-l*.05);
         c=mix(mix(vec3(.035,.24,.34),vec3(.55,.74,.8),smoothstep(5.,30.,l)),vec3(.78,.91,.94),glint*.7);alpha=.86;
+      }else{
+        // How far from straight up the eye looks, pushed about by the slope of the water.
+        float up=d.y+(n.x*d.x+n.y*d.z)*.11+(n.x+n.y)*.025;
+        float window=smoothstep(.55,.82,up);
+        float shimmer=.5+.5*sin(n.x*3.1+n.y*2.3+time*.4);
+        c=seaColour(d)*(1.+.22*(shimmer-.5));
+        vec3 sky=mix(vec3(.25,.6,.72),vec3(.66,.88,.93),smoothstep(.75,1.,up));
+        c=mix(c,sky+vec3(.07)*(shimmer-.5),window*exp(-l*.045));
+        // A brighter rim where the window ends.
+        c+=vec3(.1,.2,.22)*exp(-pow((up-.68)*11.,2.))*(.4+shimmer)*exp(-l*.07);
       }
       gl_FragColor=vec4(c,alpha);}`,{side:T.DoubleSide,transparent:true}));
   top.position.y=surface;top.renderOrder=1;
