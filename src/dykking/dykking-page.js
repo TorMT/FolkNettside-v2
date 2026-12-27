@@ -37,6 +37,7 @@ export function dykkingPageHTML(){
     ${railHTML()}
     <header class="dy-top"><h1>Dykking</h1>
       <p>Kart, utstyr, teknikk og øving til eksamen på ett sted. Bla nedover, så følger dykkeren og måleren dybden.</p>
+      <a class="dy-first-aid" href="#/dykking/forstehjelp">Førstehjelp ved ulykke</a>
       ${on?`<a class="dy-resume" href="${esc(on.href)}">Fortsett der du slapp <span>${esc(on.text)}</span></a>`:""}</header>
     <div class="dy-scene" data-dy-scene aria-hidden="true"><img src="./assets/scenes/dykking-dykker.webp" alt="" decoding="async"><canvas data-dy-diver></canvas><canvas data-dy-breath></canvas></div>
     <div class="dy-water">

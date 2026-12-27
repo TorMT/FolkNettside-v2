@@ -64,7 +64,7 @@ export const DEMAND_STEPS=[
   {...OPEN,o2:{demand:1,open:1}},
   {name:"Sett maska tett",text:"Over nese og munn. La gjerne personen holde den selv. Slipper den inn luft, får personen mindre oksygen.",look:["Demandventil"],o2:{demand:1,open:1,hose:1,on:1}},
   {name:"Lytt etter suset",text:"Det skal suse ved hvert innpust og være stille imellom. Hører du ikke noe, sjekk tettingen og krana.",look:["Demandventil","Manometer"],o2:{demand:1,open:1,hose:1,on:1,breathe:1}},
-  {name:"Klarer ikke personen å åpne ventilen?",text:"Bytt til reservoarmaske med 10–15 liter i minuttet.",look:["Reservoarmaske"],o2:{demand:1,open:1,hose:1,on:1,breathe:1}}
+  {name:"Klarer ikke personen å åpne ventilen?",text:"Bytt til reservoarmaske med 10–15 liter i minuttet.",look:["Reservoarmaske"],o2:{open:1,flow:1,hose:1,bag:1,on:1,breathe:1}}
 ];
 export const MASK_NOTE="Innblåsninger med oksygen: sett slangen på inngangen på lommemaska, still 15 liter i minuttet og blås som vanlig gjennom maska.";
 

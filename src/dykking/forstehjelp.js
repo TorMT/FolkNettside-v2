@@ -43,7 +43,7 @@ export function pageHTML(){
     </header>`,body:`
     <div class="dy-forstehjelp-panel" id="dy-forstehjelp-syk" data-panel="syk" hidden><h2 tabindex="-1">Syk etter dykk</h2>${call()}${bigSteps(D.SYK)}</div>
     <div class="dy-forstehjelp-panel" id="dy-forstehjelp-vann" data-panel="vann" hidden><h2 tabindex="-1">I vannet</h2>${call()}${bigSteps(D.VANN)}</div>
-    <section id="dy-forstehjelp-hlr"><h2 tabindex="-1">HLR på voksen</h2>
+    <section id="dy-forstehjelp-hlr"><h2 tabindex="-1">HLR på voksen</h2>${call()}
       <p>Trykk på et steg for å se det på en øvingsdukke.</p>${metronome}${guideHTML("hlr",D.HLR_STEPS,"Animasjon av hjerte- og lungeredning på øvingsdukke")}</section>
     <section id="dy-forstehjelp-sideleie"><h2 tabindex="-1">Sideleie</h2>
       <p>Til en som ikke reagerer, men puster normalt. Kan nakken være skadet, hold hodet rett og dra haken godt fram.</p>${guideHTML("side",D.SIDE_STEPS,"Animasjon av stabilt sideleie")}</section>
@@ -74,7 +74,7 @@ export function pageHTML(){
         <div><button type="button" data-print>Skriv ut kortet</button> <button type="reset">Tøm kortet</button></div>
       </form></section>
     <section id="dy-forstehjelp-kilder"><h2>Kilder</h2>
-      <p>Siden erstatter ikke førstehjelpskurs eller oksygenkurs. Rådene fra 113 går foran det som står her. Kildene ble lest 27. desember 2026.</p>
+      <p>Siden erstatter ikke førstehjelpskurs eller oksygenkurs. Rådene fra 113 går foran det som står her. Kildene ble lest 27. desember 2026. Har du åpnet siden med nett, finnes teksten også uten nett etterpå.</p>
       <ul class="dy-forstehjelp-sources">${D.SOURCES.map(([name,url])=>`<li><a href="${esc(url)}" rel="noopener" target="_blank">${esc(name)}</a></li>`).join("")}</ul></section>`});
 }
 
@@ -200,7 +200,7 @@ export function mount(root,{del=""}={}){
       step(guide,d.move?at[guide]+Number(d.move):Number(d.step));
       if(shown===guide)scene();else place(guide);
       // On a phone the scene is under the list, so bring it into view when a step is picked.
-      if(d.step!==undefined&&matchMedia("(max-width: 860px)").matches)one(`[data-slot="${guide}"]`).scrollIntoView({block:"nearest"});
+      if(d.step!==undefined&&matchMedia("(max-width: 860px)").matches)one(`[data-slot="${guide}"]`).scrollIntoView({block:"start"});
     }else if(d.o2){
       for(const other of all("[data-o2]"))other.setAttribute("aria-pressed",String(other===button));
       for(const body of all("[data-o2-body]"))body.hidden=body.dataset.o2Body!==d.o2;

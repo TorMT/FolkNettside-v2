@@ -98,6 +98,7 @@
 .dy-page-top{padding-top:22px}
 .dy-hub>.dy-rail{position:relative;z-index:3;margin:0}
 .dy-rail-note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dy-first-aid{pointer-events:auto;display:inline-flex;align-items:center;justify-self:start;min-height:48px;margin-top:18px;margin-right:12px;padding:8px 22px;border-radius:26px;background:#c4161c;color:#fff;font-weight:700;text-decoration:none}
 .dy-resume{pointer-events:auto;display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 10px;justify-self:start;min-height:48px;margin-top:26px;padding:8px 22px;border:2px solid #ffb35c;border-radius:26px;color:#fff;font-weight:700;text-decoration:none}
 .dy-resume span{color:#ffb35c;font-weight:600}
 .dy .dy-part .dy-progress{display:flex;align-items:center;gap:8px;margin-top:14px;color:#d5e8f0;font-size:15px}

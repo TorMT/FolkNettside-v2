@@ -2,6 +2,7 @@
 .dy-forstehjelp-top{display:grid;gap:10px;max-width:640px;padding:12px 0 18px}
 .dy-page .dy-forstehjelp-top h1{margin:0;font-size:clamp(28px,5vw,52px)}
 .dy-forstehjelp-call{display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:16px;background:#c4161c;color:#fff;font-size:28px;font-weight:750;text-decoration:none}
+.dy-page section>.dy-forstehjelp-call{max-width:640px;margin-bottom:14px}
 .dy-forstehjelp-choices{display:grid;gap:8px}
 .dy-forstehjelp-choices button{min-height:58px;padding:10px 16px;border:2px solid #fff;border-radius:16px;background:rgb(4 26 38/.45);color:#fff;font:inherit;font-size:20px;font-weight:700;line-height:1.2;text-align:left;cursor:pointer}
 .dy-forstehjelp-choices button[aria-expanded=true]{background:#fff;color:#08324a}
@@ -69,12 +70,12 @@
   .dy-forstehjelp-slot{height:52vh;min-height:280px;scroll-margin:60px 0 60px}
 }
 @media print{
-  body.dy-forstehjelp-printing *{visibility:hidden}
-  body.dy-forstehjelp-printing [data-card],body.dy-forstehjelp-printing [data-card] *{visibility:visible}
-  body.dy-forstehjelp-printing [data-card]{position:absolute;left:0;top:0;display:block;width:100%;color:#000}
-  body.dy-forstehjelp-printing .dy-page{background:#fff;min-height:0}
+  /* Only the card and what holds it is printed. */
+  body.dy-forstehjelp-printing :not(:has([data-card])):not([data-card]):not([data-card] *){display:none!important}
+  body.dy-forstehjelp-printing,body.dy-forstehjelp-printing :has([data-card]){display:block!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important;color:#000!important}
+  body.dy-forstehjelp-printing [data-card]{display:block;color:#000}
   body.dy-forstehjelp-printing [data-card] div{display:none}
   body.dy-forstehjelp-printing .dy-forstehjelp-print{display:block;font-size:20pt;font-weight:700}
-  body.dy-forstehjelp-printing [data-card] label{margin:14pt 0;font-size:13pt}
+  body.dy-forstehjelp-printing [data-card] label{margin:14pt 0;font-size:13pt;color:#000}
   body.dy-forstehjelp-printing [data-card] input{border:0;border-bottom:1px solid #000;border-radius:0;color:#000;font-size:15pt}
 }
