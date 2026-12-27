@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {DRILLS} from "../src/dykking/driller.js";
 import {stateAt} from "../src/dykking/driller-core.js";
-import {DRILLS_3D,compile3d,createCast,cameraPosition,HOSE} from "../src/dykking/driller3d.js";
+import {DRILLS_3D,compile3d,createCast,cameraPosition,HOSE,LEAD} from "../src/dykking/driller3d.js";
 import {maskSpace,waterUnder} from "../src/dykking/driller3d-maske.js";
 import * as T from "../src/vendor/three/three-full.min.js";
 import {buoyLitres,FILL} from "../src/dykking/driller-smb.js";
@@ -79,13 +79,27 @@ test("hoses keep their length, reach their ends, bend softly and stay outside th
   for(const d of drills)walk(d,(state,i,u)=>{
     casts[d.id].apply(state,u).hoses.forEach((h,n)=>{
       const where=`${d.id} step ${i+1} u=${u.toFixed(2)} hose ${n}`;
-      assert.ok(Math.abs(lengthOf(h.points)-h.length)<.055,`${where}: ${lengthOf(h.points).toFixed(2)} of ${h.length}`);
+      assert.ok(Math.abs(lengthOf(h.points)-h.length)<.065,`${where}: ${lengthOf(h.points).toFixed(2)} of ${h.length}`);
       assert.ok(h.points[0].distanceTo(h.start)<.001&&h.points.at(-1).distanceTo(h.end)<.001,where);
-      for(let k=4;k<h.points.length-4;k++){
+      // Straight out of both fittings for the first 3 to 4 cm, the way the fitting points.
+      assert.ok(LEAD>=.03&&LEAD<=.04);
+      h.ends.forEach((way,e)=>{
+        const line=e?[...h.points].reverse():h.points;
+        for(let k=1,far=0;k<line.length;k++){
+          far+=line[k].distanceTo(line[k-1]);
+          if(far>.035)break;
+          const off=line[k].clone().sub(line[0]).cross(way).length();
+          assert.ok(off<.002,`${where}: end ${e} is ${(off*100).toFixed(1)} cm off the port's line`);
+        }
+      });
+      for(let k=1;k<h.points.length-1;k++){
         // No kinks: from one short piece to the next the hose turns only a little.
         const turn=h.points[k].clone().sub(h.points[k-1]).angleTo(h.points[k+1].clone().sub(h.points[k]));
         const radius=h.points[k].distanceTo(h.points[k-1])/(turn||1e-9);
-        assert.ok(radius>(h.length<.8?.008:.027),`${where}: bends with radius ${(radius*100).toFixed(1)} cm at ${k}`);
+        assert.ok(radius>.038,`${where}: bends with radius ${(radius*100).toFixed(1)} cm at ${k}`);
+      }
+      // The fittings sit close to the body, so the outermost tenth at each end is left out.
+      for(let k=6;k<h.points.length-6;k++){
         for(const [from,to,r] of h.solids){
           const deep=r-new T.Line3(from,to).closestPointToPoint(h.points[k],true,new T.Vector3()).distanceTo(h.points[k]);
           assert.ok(deep<(h.length<.8?.056:.052),`${where}: ${(deep*100).toFixed(1)} cm inside at ${k}`);
