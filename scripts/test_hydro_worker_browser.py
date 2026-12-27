@@ -95,7 +95,7 @@ def main(url):
                     detail:document.querySelector('#result')?.textContent||''
                 }""",
                 "args":[]
-            })
+            },timeout=max(5,deadline-time.monotonic()))  # a page busy calculating answers late; the deadline is the limit
             if latest.get("status")=="pass":
                 print("Browser smoke PASSED:",json.dumps(latest))
                 return 0
