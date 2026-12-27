@@ -14,8 +14,9 @@ import {trim3d,stjerne3d} from "./driller3d-stilling.js";
 import {pust3d,linje3d} from "./driller3d-dybde.js";
 import {fristrom3d,vestfyll3d} from "./driller3d-noed.js";
 import {REDNING_3D} from "./driller3d-redning.js";
+import {LEDELSE_3D} from "./driller3d-ledelse.js";
 
-export const DRILLS_3D={gassdeling:gass3d,maske:maske3d,ventil:ventil3d,smb:smb3d,frosk:frosk3d,flutter:flutter3d,trim:trim3d,stjerne:stjerne3d,pust:pust3d,linje:linje3d,fristrom:fristrom3d,vestfyll:vestfyll3d,...REDNING_3D};
+export const DRILLS_3D={gassdeling:gass3d,maske:maske3d,ventil:ventil3d,smb:smb3d,frosk:frosk3d,flutter:flutter3d,trim:trim3d,stjerne:stjerne3d,pust:pust3d,linje:linje3d,fristrom:fristrom3d,vestfyll:vestfyll3d,...REDNING_3D,...LEDELSE_3D};
 /** Hose lengths in metres: the giver's long one, an ordinary primary and the reserve. They never change. */
 export const HOSE={long:1.6,main:1.05,short:.7};
 const SEGMENTS=64,COARSE=44,HOSE_RADIUS=.011;
@@ -238,7 +239,7 @@ export function cameraPosition(T,{target,az,el,distance},aspect=1.6,turn={az:0,e
 export async function createCast(T,drill,{data}={}){
   const divers=await Promise.all(drill.crew.map(colours=>createDiver({...colours,data,T})));
   const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),Q=()=>new T.Quaternion();
-  const letters=divers.map((_,i)=>"ab"[i]);
+  const letters=divers.map((_,i)=>"abcd"[i]);
   const turnX=deg=>Q().setFromAxisAngle(V(1,0,0),deg*Math.PI/180);
 
   const blendPoint=(weights,places,key)=>{
@@ -258,7 +259,8 @@ export async function createCast(T,drill,{data}={}){
   // While a scene plays, one hose is worked out per frame and the others follow their fittings.
   const lastHoses=[];let turn=0;
   function apply(state,clock=0,live=false){
-    const s=state,bodies=letters.map((p,i)=>({position:drill.lift?[s[`${p}Pos`][0],s[`${p}Pos`][1]+drill.lift(s,clock),s[`${p}Pos`][2]]:s[`${p}Pos`],yaw:s[`${p}Yaw`],pitch:s[`${p}Pitch`],
+    // A drill may work out places from the state, such as a point along a route.
+    const s=drill.derive?.(state)??state,bodies=letters.map((p,i)=>({position:drill.lift?[s[`${p}Pos`][0],s[`${p}Pos`][1]+drill.lift(s,clock),s[`${p}Pos`][2]]:s[`${p}Pos`],yaw:s[`${p}Yaw`],pitch:s[`${p}Pitch`],
       roll:s[`${p}Roll`]||0,clock,breath:drill.breathing?.(s,clock)??breath(clock+i*2.2),phase:i*2.3,legs:drill.legs?.(s,clock,i),twist:drill.still?0:24*(s[`${p}R`].give||0)+9*(s[`${p}Main`].other||0)+9*(s[`${p}R`].clasp||0)}));
     divers.forEach((d,i)=>d.body(bodies[i]));
     // Where each diver looks, then the body once more with the head turned there.
@@ -384,7 +386,7 @@ export async function createCast(T,drill,{data}={}){
         const ends=[first.clone().sub(start).normalize(),inlet.clone().sub(end).normalize()];
         const n=hoses.length,near=live&&lastHoses[n]&&followed(lastHoses[n],start,end);
         let points=near;
-        if(!near||n===turn%4){
+        if(!near||n===turn%(divers.length*2)){
           points=hosePath(T,[start,first,...middle,inlet,end],length,(k?dir(-1,-.15,.2):dir(-.45,-1,0).lerp(dir(-1,0,-.6),s[`${letters[i]}Main`].hang||0)).normalize(),solids,ends);
           // The new shape is eased in, so nothing hops when a hose gets its turn.
           if(near)points.forEach((p,j)=>p.lerp(near[j],.6));
@@ -593,7 +595,7 @@ export async function createView(canvas,id,{lost=()=>{},data}={}){
     camera.position.copy(cameraPosition(T,shot,camera.aspect,drag,pose));
     camera.lookAt(shot.target);camera.updateMatrixWorld();
     sea.fog.value=state.fog??.085;
-    props?.update(pose,state,clock,camera);
+    props?.update(pose,drill.derive?.(state)??state,clock,camera);
     sea.update(clock,camera);moveWaterLight(clock);
     bubbleMesh.draw(bubbles.list);airMesh?.draw(air.list);
     renderer.render(scene,camera);
