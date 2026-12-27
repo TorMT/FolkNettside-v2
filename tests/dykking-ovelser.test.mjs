@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {SESSIONS,SOURCE} from "../src/dykking/ovelser-data.js";
+import {SESSIONS,SOURCE,LEVELS,ALL_SESSIONS,SHOTS} from "../src/dykking/ovelser-data.js";
+import {EXPERIENCE_DIVES} from "../src/dykking/ovelser-p2.js";
+import {noteLevel,readPortal,progressOf,trainingOf} from "../src/dykking/portal-progress.js";
+import {SESSION_DRILLS} from "../src/dykking/driller.js";
+import {existsSync} from "node:fs";
 import {figureFor} from "../src/dykking/ovelser-figures.js";
 import {pageHTML,readDone,writeDone,today} from "../src/dykking/ovelser.js";
 
@@ -40,7 +44,7 @@ test("the original is linked once, at the top of the page",()=>{
 
 test("each session is a button with aria-expanded, closed at first",()=>{
   const html=pageHTML();
-  assert.equal((html.match(/class="dy-ov-toggle"[^>]*aria-expanded="false"/g)||[]).length,8);
+  assert.equal((html.match(/class="dy-ov-toggle"[^>]*aria-expanded="false"/g)||[]).length,26);
   assert.equal((html.match(/<svg/g)||[]).length,8);
   assert.match(html,/class="dy-button dy-ov-print"/);
 });
@@ -74,4 +78,59 @@ test("saving tolerates blocked storage and reports it",()=>{
 test("today is a local date string",()=>{
   assert.equal(today(new Date(2026,11,26,23,30)),"2026-12-26");
   assert.equal(today(new Date(2027,0,1,0,5)),"2027-01-01");
+});
+
+const DRILL_IDS=["pust","linje","smb","stjerne","trim","flutter","frosk","ventil","maske","gassdeling","fristrom","vestfyll",
+  "loft","buddysjekk","slep","kompass","sok","beredskap","lag"];
+
+test("P2 and P3 have nine complete sessions each, with plain text",()=>{
+  assert.deepEqual(LEVELS.map(level=>[level.id,level.sessions.length]),[["p1",8],["p2",9],["p3",9]]);
+  assert.equal(new Set(ALL_SESSIONS.map(s=>s.id)).size,26);
+  for(const level of LEVELS.slice(1))for(const s of level.sessions){
+    assert.match(s.id,new RegExp(`^${level.id}-`));
+    for(const key of ["title","depth","goal","before","place","warmup","picture"])assert.ok(s[key]?.trim(),`${s.id}.${key}`);
+    assert.equal(s.steps.length,4,s.id);assert.equal(s.mistakes.length,2,s.id);assert.equal(s.questions.length,3,s.id);
+  }
+  assert.doesNotMatch(JSON.stringify([ALL_SESSIONS,EXPERIENCE_DIVES,LEVELS]),/[!–—*`]|\p{Extended_Pictographic}/u);
+});
+
+test("rescue, deep and decompression sessions say they need an instructor",()=>{
+  const marked=ALL_SESSIONS.filter(s=>s.instructor).map(s=>s.id);
+  for(const id of ["p2-heving","p2-tau","p2-dyp","p3-savnet","p3-dyp-heving","p3-deko","p3-leddyk"])assert.ok(marked.includes(id),id);
+  assert.equal((pageHTML().match(/class="dy-ov-instr">Bare med instruktør/g)||[]).length,marked.length);
+});
+
+test("each session names drills, and P1 names the ones it shows today",()=>{
+  for(const s of ALL_SESSIONS)for(const id of s.drills)assert.ok(DRILL_IDS.includes(id),`${s.id} ${id}`);
+  for(const s of SESSIONS)assert.deepEqual(s.drills,SESSION_DRILLS[s.id]);
+  assert.match(pageHTML(),/data-dy-drill="p2-smb" data-dy-drills="smb,linje"/);
+});
+
+test("every new session has a picture to fall back on, and a drill to take its own from",()=>{
+  assert.deepEqual(Object.keys(SHOTS),ALL_SESSIONS.slice(8).map(s=>s.id));
+  for(const [id,shot] of Object.entries(SHOTS)){
+    assert.ok(existsSync(new URL(`../assets/scenes/ovelse-${shot.near}.webp`,import.meta.url)),id);
+    assert.ok(ALL_SESSIONS.find(s=>s.id===id).drills.includes(shot.drill),id);
+  }
+});
+
+test("the level is chosen, remembered and counted on its own",()=>{
+  const m=memory();
+  assert.equal(readPortal(m).level,"");
+  assert.equal(trainingOf(m).started,false);
+  noteLevel("p9",m);noteLevel("p2",m);
+  assert.equal(readPortal(m).level,"p2");
+  m.setItem("folknettside.dykking-ovelser",'{"p2-buddysjekk":"2026-12-27","pust":"2026-12-27"}');
+  assert.equal(progressOf(m).ovelser.text,"1 av 9 økter på P2 øvd på");
+  assert.equal(trainingOf(m).next.id,"p2-problem");
+  assert.equal(Object.keys(readDone(m)).length,2);
+  assert.match(pageHTML("p3"),/id="dy-ov-level-p2"[^>]*hidden/);
+  assert.doesNotMatch(pageHTML("p3"),/id="dy-ov-level-p3"[^>]*hidden/);
+});
+
+test("the course requirements are the ones from NDF, with a link",()=>{
+  const html=pageHTML("p2");
+  for(const text of ["minst 15 år","minst 20 loggførte dykk","minst 18 år","minst 60 loggførte dykk, der 40 er etter P2",
+    "https://ndf.no/utdanning/sportsdykking/cmas-p2","https://ndf.no/utdanning/sportsdykking/cmas-p3","ikke NDFs øktplaner"])
+    assert.ok(html.includes(text),text);
 });
