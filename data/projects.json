@@ -1350,7 +1350,7 @@
       "view": {
         "pitch": 0.24,
         "yaw": 0.55,
-        "scale": 1.0,
+        "scale": 1,
         "light": 0.55
       },
       "labels": [
@@ -2024,5 +2024,184 @@
     "files": [],
     "coverImage": "./assets/demos/quiz-module/img/quiz-module-demo.webp",
     "proff": false
+  },
+  {
+    "slug": "sandalen-apner",
+    "title": "Flaskeåpner for Sandalen Gård",
+    "type": "design",
+    "current": false,
+    "status": "Ikke fullført · modellert, ikke printet eller testet",
+    "year": "2026",
+    "summary": "3D-printet flaskeåpner formet som en sandal, med eple på hælen. Modellen er tegnet, men ikke printet.",
+    "problem": "En flaskeåpner til gården som kan printes i to farger uten støtte.",
+    "solution": "Sandalform på 125 × 50 × 10,6 mm. Eple, remmer og kant er hevet 1,6 mm, og navnet er gravert på undersiden.",
+    "skills": [
+      "3D-modellering",
+      "3D-printing"
+    ],
+    "tools": [
+      "Claude"
+    ],
+    "materials": [
+      "Filament i to farger"
+    ],
+    "process": [
+      "Første utkast hadde innfelt tekst og åpning i tåen.",
+      "Formen ble gjort om til en utgave som kan printes uten støtte."
+    ],
+    "results": [
+      "STL ligger klar til testprint."
+    ],
+    "coverImage": "./assets/demos/sandalen-apner/img/topp.png",
+    "coverAlt": "Kremhvit sandalformet flaskeåpner med røde remmer og eple",
+    "gallery": [
+      {
+        "src": "./assets/demos/sandalen-apner/img/topp.png",
+        "alt": "Flaskeåpneren sett skrått ovenfra",
+        "caption": "Modellen. Fargene er valgt på måfå og er ikke gårdens egne."
+      },
+      {
+        "src": "./assets/demos/sandalen-apner/img/under.png",
+        "alt": "Undersiden med teksten Sandalen Gård, Frukt og sider",
+        "caption": "Undersiden med gravert navn."
+      }
+    ],
+    "links": [
+      {
+        "label": "Last ned STL",
+        "url": "./assets/demos/sandalen-apner/sandalen-apner-stl.zip",
+        "primary": true
+      }
+    ],
+    "log": [
+      {
+        "date": "15.11.2026",
+        "title": "Modellen tegnet",
+        "result": "Ikke printet"
+      }
+    ],
+    "next": [
+      "Testprinte og prøve på flasker. Åpningen er laget for 26 mm kork, så 29 mm må testes.",
+      "Printe med undersiden ned, uten støtte, minst 4 vegger. Bytte farge ved 9,0 mm.",
+      "Legge inn riktig logo og farger.",
+      "Se om plastleppa slites, eventuelt legge inn en metalledge."
+    ],
+    "scene": {
+      "model": "./assets/demos/sandalen-apner/sandalen-apner.glb",
+      "poster": "./assets/scenes/sandalen-apner.webp",
+      "accent": "#ff8f7f",
+      "background": "#0b0807",
+      "lead": "Tegnet og klar til testprint, men ikke printet ennå.",
+      "view": {
+        "pitch": 0.9,
+        "yaw": 0.55,
+        "scale": 0.8,
+        "light": 0.75
+      },
+      "labels": [
+        {
+          "part": "base",
+          "label": "Sandalen"
+        },
+        {
+          "part": "relief",
+          "label": "Remmer og eple"
+        }
+      ],
+      "features": [
+        {
+          "title": "To farger",
+          "text": "Bytt filament ved 9,0 mm, så blir remmer, kant og eple i egen farge.",
+          "part": "relief"
+        },
+        {
+          "title": "Uten støtte",
+          "text": "Printes med undersiden ned.",
+          "part": "base"
+        },
+        {
+          "title": "Åpningen",
+          "text": "Sitter i tåen og er laget for 26 mm kork. Ikke testet.",
+          "part": "base"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "tv-modus",
+    "title": "TV-modus",
+    "type": "software",
+    "current": false,
+    "status": "Ikke fullført · strømmingen virker, ett punkt gjenstår",
+    "year": "2026",
+    "summary": "Et lite Windows-program som gjør PC-en klar til å spille på TV-en, med Sunshine og Moonlight.",
+    "problem": "Spille på TV-en mens PC-en står et annet sted, uten å stille inn skjerm og lyd for hånd hver gang.",
+    "solution": "Ett vindu som starter Sunshine, virtuell skjerm og virtuell lyd, og sender spill- og Discord-lyd til TV-en. Alt stoppes når vinduet lukkes.",
+    "skills": [
+      "PowerShell",
+      "Windows",
+      "Spillstrømming"
+    ],
+    "tools": [
+      "Sunshine",
+      "Moonlight",
+      "SoundVolumeView",
+      "MultiMonitorTool"
+    ],
+    "materials": [],
+    "process": [
+      "Satt opp Moonlight på en Samsung-TV.",
+      "Feilsøkt tilkoblingen: VPN, nettverksprofil og paringen måtte ordnes."
+    ],
+    "results": [
+      "Strømming til TV-en virker i 2560 × 1440 med HDR."
+    ],
+    "log": [
+      {
+        "date": "07.12.2026",
+        "title": "Strømming til TV virker",
+        "result": "Samtidig bruk av PC-en gjenstår"
+      }
+    ],
+    "next": [
+      "Bruke mus og tastatur på PC-en mens kontrolleren styrer TV-en. Forslag som ikke er prøvd: legge TV-skjermen diagonalt i skjermoppsettet i Windows."
+    ]
+  },
+  {
+    "slug": "torrhanskering",
+    "title": "3D-printet ringsystem til tørrhansker",
+    "type": "design",
+    "current": false,
+    "status": "Ikke fullført · bare idé, ikke tegnet",
+    "year": "2026",
+    "summary": "Idé om å printe ringene som fester tørrhansker til tørrdrakten. Undersøkt, men ikke tegnet.",
+    "problem": "Kan et ringsystem til tørrhansker printes selv?",
+    "solution": "Trolig ja, men tetningen er det vanskelige. Et mulig kompromiss er å printe bare låsedelene og kjøpe ringene som tetter.",
+    "skills": [
+      "Dykking",
+      "3D-printing"
+    ],
+    "tools": [],
+    "materials": [
+      "Aktuelle: PETG, ASA, PA12 eller seig resin"
+    ],
+    "process": [
+      "Sjekket hva andre har gjort: det går, men lagene i vanlig filamentprint kan lekke forbi O-ringen."
+    ],
+    "results": [
+      "Ingen tegning eller del ennå."
+    ],
+    "log": [
+      {
+        "date": "13.12.2026",
+        "title": "Undersøkt om det går",
+        "result": "Ikke tegnet"
+      }
+    ],
+    "next": [
+      "Velge mellom å kopiere et kjent system eller bare printe låsedelene.",
+      "Printe testbiter av O-ringsporet.",
+      "Prøve i basseng eller grunt vann før dykk. En sprukket ring fyller hansken og armen med vann."
+    ]
   }
 ]
