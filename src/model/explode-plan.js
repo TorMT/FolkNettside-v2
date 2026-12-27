@@ -60,6 +60,36 @@ function roundAxis(box){
   return score<.15?[0,1,2].map(i=>i===best?1:0):null;
 }
 
+/** The axis of a slanted screw, pin or wheel, from the way its faces look: null when it is not one, or lies along the model. */
+function tiltedAxis(part){
+  const p=part.positions,index=part.index,m=[[0,0,0],[0,0,0],[0,0,0]];
+  for(let t=0;t<index.length;t+=3){
+    const a=index[t]*3,b=index[t+1]*3,c=index[t+2]*3;
+    const n=cross([p[b]-p[a],p[b+1]-p[a+1],p[b+2]-p[a+2]],[p[c]-p[a],p[c+1]-p[a+1],p[c+2]-p[a+2]]),area=Math.hypot(...n);
+    if(area)for(let i=0;i<3;i++)for(let j=0;j<3;j++)m[i][j]+=n[i]*n[j]/area;
+  }
+  // Turned until only the diagonal is left (Jacobi): the columns of v are the three axes of the faces.
+  const v=[[1,0,0],[0,1,0],[0,0,1]];
+  for(let turn=0;turn<30;turn++){
+    let i=0,j=1;
+    for(const [a,b] of [[0,2],[1,2]])if(Math.abs(m[a][b])>Math.abs(m[i][j])){i=a;j=b}
+    if(Math.abs(m[i][j])<1e-12*(m[0][0]+m[1][1]+m[2][2]))break;
+    const angle=Math.atan2(2*m[i][j],m[j][j]-m[i][i])/2,c=Math.cos(angle),r=Math.sin(angle);
+    for(let k=0;k<3;k++){
+      const mi=m[k][i],mj=m[k][j];m[k][i]=c*mi-r*mj;m[k][j]=r*mi+c*mj;
+      const vi=v[k][i],vj=v[k][j];v[k][i]=c*vi-r*vj;v[k][j]=r*vi+c*vj;
+    }
+    for(let k=0;k<3;k++){const a=m[i][k],b=m[j][k];m[i][k]=c*a-r*b;m[j][k]=r*a+c*b}
+  }
+  const values=[m[0][0],m[1][1],m[2][2]];
+  // A turned body looks the same all round its axis: two of the three are alike, the third is the axis.
+  const pairs=[0,1,2].map(k=>{const a=values[(k+1)%3],b=values[(k+2)%3];return {k,off:Math.abs(a-b)/(Math.max(a,b)||1)}}).sort((a,b)=>a.off-b.off);
+  const k=pairs[0].k,other=values[(k+1)%3];
+  if(pairs[0].off>.08||Math.abs(values[k]-other)/(Math.max(values[k],other)||1)<.12)return null;
+  const axis=normal([v[0][k],v[1][k],v[2][k]]);
+  return axis.some(x=>Math.abs(x)>.99)?null:axis;
+}
+
 /* ---------- rays across a direction ---------- */
 
 /** A direction to look along: w is the direction, u and v lie across it. */
@@ -192,6 +222,9 @@ function stretches(p0,p1,q0,q1,eps,tol,threads){
   return (q1-p0>eps?1:0)|(p1-q0>eps?2:0);
 }
 
+/** How many rays across a stretch: thin walls must be met, so never only a few. */
+const rays=(ctx,length,most)=>Math.max(14,Math.min(most,Math.ceil(length/ctx.cell)));
+
 /** The two bits of stretches() for parts i and j across the frame; offset moves i first, in (u,v,w). */
 function pairBits(ctx,frame,i,j,offset=null,fine=ctx.fine){
   const a=viewOf(frame,i),b=viewOf(frame,j),o=offset||[0,0,0],A=a.box,B=b.box,{eps}=ctx;
@@ -203,10 +236,9 @@ function pairBits(ctx,frame,i,j,offset=null,fine=ctx.fine){
   const along=frame.w.findIndex(x=>x===1),threads=ctx.threads(i,j,along);
   const tol=ctx.tol;
   let bits=0;
-  const steps=(length,most)=>Math.max(5,Math.min(most,Math.ceil(length/ctx.cell)));
-  const fineU=steps(u1-u0,fine),fineV=steps(v1-v0,fine);
+  const fineU=rays(ctx,u1-u0,fine),fineV=rays(ctx,v1-v0,fine);
   // A coarse look first: most pairs that block are settled by a few rays.
-  const tries=fineU*fineV>100?[[7,7],[fineU,fineV]]:[[fineU,fineV]];
+  const tries=fineU*fineV>200?[[7,7],[fineU,fineV]]:[[fineU,fineV]];
   for(const [nu,nv] of tries){
     const du=(u1-u0)/nu,dv=(v1-v0)/nv;
     ctx.one.cast(a,u0-o[0],v0-o[1],du,dv,nu,nv,eps*.1);
@@ -337,6 +369,16 @@ function disassemble(ctx,units,fixed){
   const base=pickBase(),centre=centreOf(boxOf(base));
 
   const directions=()=>ctx.frames.flatMap((frame,f)=>[{f,side:0,dir:frame.w},{f,side:1,dir:frame.w.map(x=>0-x)}]);
+  /** The two ways along its own slanted axis, for a part that has one. */
+  const ownWays=u=>u.parts.length===1&&u.parts[0].tilt?[u.parts[0].tilt,u.parts[0].tilt.map(x=>0-x)].map(dir=>({own:true,dir})):[];
+  /** Looked at for this unit alone, so it costs little however many slanted axes there are. */
+  const stopped=(u,dir)=>{
+    for(const other of ctx.parts){
+      if(!present(other.n)||owner[other.n]>=0&&list[owner[other.n]]===u)continue;
+      if(meets(u,other,dir,size*2))return true;
+    }
+    return false;
+  };
   const blocked=(u,f,side)=>{
     const lists=relate(ctx,ctx.frames[f])[side];
     for(const part of u.parts)for(const n of lists[part.n])if(present(n)&&!(owner[n]>=0&&list[owner[n]]===u))return true;
@@ -351,7 +393,7 @@ function disassemble(ctx,units,fixed){
     const hint=ctx.added.get(lead.id)?.dir;
     if(hint&&dot(hint,dir)>.95)s+=3;
     if(u.parts.length===1){
-      const round=lead.fastener?lead.axis:null;
+      const round=lead.fastener?lead.tilt||lead.axis:null;
       if(round&&Math.abs(dot(round,dir))>.95)s+=4;
     }
     // Out on the side it sits on.
@@ -364,7 +406,7 @@ function disassemble(ctx,units,fixed){
     s+=2.5*Math.max(-1,Math.min(1,away/(half*.6||1)));
     if(Math.abs(dir[ctx.main])>.95)s+=.8;
     s+=Math.min(1,(used.get(keyOf(dir))||0)/units.length*3)*.8;
-    if(!dir.some(x=>Math.abs(x)>.95))s-=1;
+    if(!dir.some(x=>Math.abs(x)>.95)&&!(lead.tilt&&Math.abs(dot(lead.tilt,dir))>.99))s-=1;
     return s-1.5*Math.max(0,escape)/size;
   };
   const leave=(u,moves)=>{
@@ -379,10 +421,10 @@ function disassemble(ctx,units,fixed){
     for(const u of alive){
       if(u===base)continue;
       let best=null,ideal=-Infinity;
-      for(const d of dirs){
+      for(const d of [...dirs,...ownWays(u)]){
         const s=score(u,d.dir,rest);
         ideal=Math.max(ideal,s);
-        if((!best||s>best.s)&&!blocked(u,d.f,d.side))best={u,dir:d.dir,s};
+        if((!best||s>best.s)&&!(d.own?stopped(u,d.dir):blocked(u,d.f,d.side)))best={u,dir:d.dir,s};
       }
       if(!best)continue;
       best.loss=ideal-best.s;
@@ -441,19 +483,15 @@ function disassemble(ctx,units,fixed){
     let far=limit;
     const seen=new Set();
     for(const part of u.parts)for(const n of lists[part.n]){
-      if(!present(n)||owner[n]>=0&&list[owner[n]]===u||seen.has(n))continue;
-      seen.add(n);
-      // Halve the way in until the two no longer meet on it.
-      let low=0,high=far;
-      for(let step=0;step<7;step++){
-        const mid=(low+high)/2;
-        if(meets(u,ctx.parts[n],d.dir,mid))high=mid;else low=mid;
+      if(!present(n)||owner[n]>=0&&list[owner[n]]===u)continue;
+      for(const mine of u.parts){
+        if(!seen.has(mine.n*65536+n)){seen.add(mine.n*65536+n);far=Math.min(far,gapBetween(ctx,frame,mine,ctx.parts[n],d.side?-1:1,far))}
+        if(far<ctx.tol*2)return far;
       }
-      far=Math.min(far,low);
     }
     return far;
   }
-  /** Does a unit, moved dist along dir, share more with another part than it did at home? */
+  /** Does a unit, on its way dist along dir, share more with another part than it did at home? */
   function meets(u,other,dir,dist){
     const f=ctx.frames[0];
     for(const part of u.parts){
@@ -471,7 +509,7 @@ function disassemble(ctx,units,fixed){
   /** A way out in two moves: first a bit one way, then off another. */
   function twoMoves(){
     const dirs=directions(),rest=[...alive].reduce((box,u)=>addBox(box,boxOf(u)),emptyBox());
-    const candidates=[...alive].filter(u=>u!==base).sort((a,b)=>a.parts.length-b.parts.length).slice(0,60);
+    const candidates=[...alive].filter(u=>u!==base).sort((a,b)=>a.parts.length-b.parts.length).slice(0,24);
     for(const u of candidates){
       ctx.check();
       if(ctx.late)return false;
@@ -513,6 +551,27 @@ function disassemble(ctx,units,fixed){
   return {events,stay:[...alive],base};
 }
 
+/** How far part i can go along a frame before it meets j, at most limit. sign -1: towards -w. */
+function gapBetween(ctx,frame,i,j,sign,limit){
+  const a=viewOf(frame,i),b=viewOf(frame,j),A=a.box,B=b.box,{eps}=ctx;
+  const u0=Math.max(A[0],B[0]),u1=Math.min(A[3],B[3]),v0=Math.max(A[1],B[1]),v1=Math.min(A[4],B[4]);
+  if(u1-u0<=eps||v1-v0<=eps)return limit;
+  const nu=rays(ctx,u1-u0,ctx.fine),nv=rays(ctx,v1-v0,ctx.fine);
+  const du=(u1-u0)/nu,dv=(v1-v0)/nv;
+  ctx.one.cast(a,u0,v0,du,dv,nu,nv,eps*.1);ctx.two.cast(b,u0,v0,du,dv,nu,nv,eps*.1);
+  let far=limit;
+  for(let s=0;s<nu*nv;s++){
+    const n=ctx.one.count[s],m=ctx.two.count[s],base=s*HITS;
+    if(!n||!m)continue;
+    for(let p=0;p<n;p+=2)for(let q=0;q<m;q+=2){
+      const p0=sign>0?ctx.one.hits[base+p]:-ctx.one.hits[base+p+1],p1=sign>0?ctx.one.hits[base+p+1]:-ctx.one.hits[base+p];
+      const q0=sign>0?ctx.two.hits[base+q]:-ctx.two.hits[base+q+1],q1=sign>0?ctx.two.hits[base+q+1]:-ctx.two.hits[base+q];
+      if(stretches(p0,p1,q0,q1,eps,ctx.tol,false)&1)far=Math.min(far,Math.max(0,q0-p1));
+    }
+  }
+  return far;
+}
+
 /** Whether part i, on its way dist along dir, meets j: rays along dir. */
 function inside(ctx,i,j,dir,dist){
   const key=dir.map(x=>x.toFixed(3)).join();
@@ -522,7 +581,7 @@ function inside(ctx,i,j,dir,dist){
   const a=viewOf(frame,i),b=viewOf(frame,j),A=a.box,B=b.box;
   const u0=Math.max(A[0],B[0]),u1=Math.min(A[3],B[3]),v0=Math.max(A[1],B[1]),v1=Math.min(A[4],B[4]);
   if(u1-u0<=ctx.eps||v1-v0<=ctx.eps)return false;
-  const nu=Math.max(5,Math.min(24,Math.ceil((u1-u0)/ctx.cell))),nv=Math.max(5,Math.min(24,Math.ceil((v1-v0)/ctx.cell)));
+  const nu=rays(ctx,u1-u0,ctx.fine),nv=rays(ctx,v1-v0,ctx.fine);
   const du=(u1-u0)/nu,dv=(v1-v0)/nv;
   ctx.one.cast(a,u0,v0,du,dv,nu,nv,ctx.eps*.1);ctx.two.cast(b,u0,v0,du,dv,nu,nv,ctx.eps*.1);
   for(let s=0;s<nu*nv;s++){
@@ -573,22 +632,26 @@ function lay(ctx,units,fixed,depth){
   const gapFor=box=>Math.min(size*.055,size*.012+longestOf(box)*.2);
   const home=u=>u.parts.reduce((box,part)=>addBox(box,part.box),emptyBox());
   // What leaves as a unit is opened inside first, so that the room it needs afterwards is known.
-  const opened=u=>{
+  const opened=(u,around)=>{
     if(u.parts.length<2||u.keep||!u.kids||depth>6)return {legs:new Map(),box:home(u),steps:0};
-    return lay(ctx,u.kids,[],depth+1);
+    return lay(ctx,u.kids,around,depth+1);
   };
   const legs=new Map(),all=emptyBox(),obstacles=[];
   const inner=new Map();
-  for(const u of [...stay,...events.map(event=>event.unit)])inner.set(u,opened(u));
+  // What leaves is opened far from everything. What stays is opened with the rest that stays still around it.
+  for(const event of events)inner.set(event.unit,opened(event.unit,[]));
+  const still=[...fixed,...stay.flatMap(u=>u.parts.map(part=>part.n))];
+  for(const u of stay)inner.set(u,opened(u,still.filter(n=>!u.parts.some(part=>part.n===n))));
   for(const u of stay){
     const box=addBox(home(u),inner.get(u).box);
     obstacles.push(box);addBox(all,box);
     if(u!==base&&!u.kids)for(const part of u.parts)ctx.stuck.add(part.id);
   }
   // Surroundings that stand clear of the model are kept clear of; what is all around it cannot be.
+  const here=units.reduce((box,u)=>addBox(box,home(u)),emptyBox());
   for(const n of fixed){
-    const box=ctx.parts[n].box,own=ctx.own;
-    if([0,1,2].some(k=>box[k]>=own[k+3]||own[k]>=box[k+3]))obstacles.push(box);
+    const box=ctx.parts[n].box;
+    if([0,1,2].some(k=>box[k]>=here[k+3]||here[k]>=box[k+3]))obstacles.push(box);
   }
   // From the last to leave to the first: each goes past what left after it.
   for(let e=events.length-1;e>=0;e--){
@@ -677,10 +740,10 @@ export function planExplode(parts,options={}){
   const bodies=prepare(parts),fixedIds=new Set(fixed.map(String));
   const own=bodies.filter(body=>!fixedIds.has(body.id)),ownBox=own.reduce((box,body)=>addBox(box,body.box),emptyBox());
   const size=own.length?longestOf(ownBox)||1:1;
-  for(const body of bodies)body.axis=roundAxis(body.box);
+  for(const body of bodies){body.axis=roundAxis(body.box);body.tilt=tiltedAxis(body)}
   const overlapping=new Set();
   const ctx={
-    parts:bodies,size,own:ownBox,eps:size*4e-4,tol:options.tolerance??size*.0025,cell:size/260,fine:40,
+    parts:bodies,size,own:ownBox,eps:size*4e-4,tol:options.tolerance??size*.0015,cell:size/260,fine:40,
     one:new Raster(),two:new Raster(),probe:new Map(),late:false,ignored:new Set(),throughFixed:false,
     frames:[frameOf([1,0,0]),frameOf([0,1,0]),frameOf([0,0,1])],
     extra:[...(options.axes||[]),...moves.map(move=>move.dir).filter(dir=>dir&&!normal(dir).some(x=>Math.abs(x)>.995))],
