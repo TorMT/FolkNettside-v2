@@ -114,7 +114,7 @@
 .dy-stage-side{min-width:0;padding:24px 32px 24px max(20px,calc((100vw - 1320px)/2))}
 .dy-page .dy-stage-side h1{margin-top:4px;font-size:clamp(34px,3.6vw,52px)}
 .dy-stage-view{position:relative;overflow:hidden;min-height:560px;height:calc(100vh - 118px);max-height:860px;position:sticky;top:58px;align-self:start}
-@media(max-width:760px){
+@media(max-width:900px){
   .dy-stage{grid-template-columns:minmax(0,1fr);margin-bottom:24px}
   .dy-stage-view{order:-1;top:51px;z-index:2;height:52vh;min-height:360px;max-height:none}
   .dy-stage-side{padding:18px 20px}

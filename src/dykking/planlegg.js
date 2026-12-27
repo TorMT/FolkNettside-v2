@@ -50,8 +50,7 @@ const stageHTML=p=>`<section class="dy-stage dy-planlegg-scene" aria-labelledby=
           <circle cx="80" cy="80" r="72" fill="#062230" stroke="#fff" stroke-width="4"/>
           <path data-red fill="none" stroke="#ff8d7a" stroke-width="10"/><path data-ticks stroke="#fff" stroke-width="4" stroke-linecap="round"/>
           <path data-needle d="M75 84L80 20L85 84Z" fill="#ffb35c" stroke="#ffb35c" stroke-width="3" stroke-linejoin="round"/><circle cx="80" cy="80" r="9" fill="#fff"/></svg>
-        <p><strong data-bar></strong><span data-metres></span></p></div>
-      <p class="dy-planlegg-now" data-now></p>
+        <p><strong data-bar></strong><span data-metres></span><span class="dy-planlegg-now" data-now></span></p></div>
       <p class="dy-planlegg-problem" data-dive-problem></p>
       <div class="dy-planlegg-time"><button type="button" class="dy-button" data-play aria-pressed="false">Pause</button>
         ${slider("time","Tid i dykket",{min:0,max:30,step:.1,value:0,unit:"min",digits:1})}</div>

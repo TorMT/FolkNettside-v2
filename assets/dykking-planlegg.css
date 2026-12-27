@@ -31,20 +31,21 @@
 .dy-planlegg-water>svg{position:absolute;inset:0;width:100%;height:100%}
 .dy-planlegg-swimmer{position:absolute;left:0;top:0;width:310px;height:190px;pointer-events:none;will-change:transform}
 .dy-planlegg-swimmer[hidden]{display:none}
-.dy-planlegg-swimmer img,.dy-planlegg-swimmer canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.dy-planlegg-swimmer img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+/* Drawn at twice the size and scaled down, so the small diver stays sharp when the engine lowers its resolution. */
+.dy-planlegg-swimmer canvas{position:absolute;left:0;top:0;width:200%;height:200%;transform:scale(.5);transform-origin:0 0}
 .dy-planlegg-swimmer canvas{opacity:0}.dy-planlegg-swimmer.is-live canvas{opacity:1}.dy-planlegg-swimmer.is-live img{display:none}
 .dy-planlegg-swimmer.is-left img{transform:scaleX(-1)}
 .dy-planlegg-gauge{position:absolute;top:12px;left:16px;display:flex;align-items:center;gap:14px}.dy-planlegg-gauge svg{width:104px}
 .dy-page .dy-planlegg-gauge p{display:grid;margin:0;font-variant-numeric:tabular-nums;line-height:1.15}
 .dy-planlegg-gauge strong{font-size:40px;color:#ffb35c}.dy-planlegg-gauge span{font-size:20px}
-.dy-page .dy-planlegg-now{position:absolute;top:22px;right:18px;max-width:14em;margin:0;text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+.dy-planlegg-gauge .dy-planlegg-now{font-size:15px;color:#d5e8f0}
 .dy-page .dy-planlegg-water>.dy-planlegg-problem{position:absolute;left:20px;right:20px;top:45%;text-align:center}
 .dy-planlegg-time{position:absolute;left:16px;right:16px;bottom:12px;display:flex;align-items:center;gap:16px}
 .dy-planlegg-time .dy-control{flex:1;margin:0}.dy-planlegg-time .dy-button{flex:none;min-width:104px}
 .dy-page .dy-planlegg-key{font-size:19px}.dy-planlegg-key strong{color:#ffb35c}
 @media(max-width:760px){
   .dy-planlegg-swimmer{width:150px;height:100px}
-  .dy-planlegg-gauge{top:8px;left:12px;gap:10px}.dy-planlegg-gauge svg{width:80px}.dy-planlegg-gauge strong{font-size:30px}.dy-planlegg-gauge span{font-size:17px}
-  .dy-page .dy-planlegg-now{top:14px;right:12px;max-width:10em;font-size:14px}
+  .dy-planlegg-gauge{top:8px;left:12px;gap:10px}.dy-planlegg-gauge svg{width:80px}.dy-planlegg-gauge strong{font-size:30px}.dy-planlegg-gauge span{font-size:17px}.dy-planlegg-gauge .dy-planlegg-now{font-size:14px}
   .dy-planlegg-time{left:12px;right:12px;bottom:6px;gap:10px}.dy-planlegg-time .dy-button{min-width:88px;padding:0 10px}
 }
