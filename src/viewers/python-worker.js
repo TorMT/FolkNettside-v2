@@ -13,6 +13,7 @@ const missingFiles=new Set();
 let sourceBase=null, usePublicRelay=false, fetchAttempts=0, activeRunId=null;
 const NTNU_SOURCE_ORIGIN="https://tormt.folk.ntnu.no";
 const PUBLIC_CODE_RELAY="https://aeuouzkiyddfjtjfdosp.supabase.co/functions/v1/ntnu-public-code";
+const COURSE_FILE_ENDPOINT="https://tormt.folk.ntnu.no/v2-api/course-file.php";
 const send=(message)=>self.postMessage(message);
 
 // Browser-native synchronous file resolution is permitted in dedicated Workers.
@@ -31,12 +32,13 @@ function setSourceBase(url,siblingRelayURL=""){
       sourceBase=new URL(".",target);
       return;
     }
-    // GitHub Pages can read only specifically approved public NTNU files
-    // through the read-only Edge relay. The relay enforces the allowlist.
-    if(target.search||target.hash||target.origin!==NTNU_SOURCE_ORIGIN||
-       siblingRelayURL!==PUBLIC_CODE_RELAY+"?path="+encodeURIComponent(target.pathname))return;
+    // GitHub Pages reads public NTNU files through the read-only Edge relay (frozen
+    // list) or course-file.php on NTNU. Each of them checks what it may serve.
+    const query="?path="+encodeURIComponent(target.pathname);
+    const relay=[PUBLIC_CODE_RELAY,COURSE_FILE_ENDPOINT].find(base=>siblingRelayURL===base+query);
+    if(target.search||target.hash||target.origin!==NTNU_SOURCE_ORIGIN||!relay)return;
     sourceBase=new URL(".",target);
-    usePublicRelay=true;
+    usePublicRelay=relay;
   }catch{sourceBase=null;usePublicRelay=false}
 }
 
@@ -65,12 +67,19 @@ function loadSiblingFile(relative){
     if(url.origin!==sourceBase.origin||!url.pathname.startsWith(sourceBase.pathname))
       return false;
     fetchAttempts++;
-    const xhr=new XMLHttpRequest();
-    xhr.open("GET",usePublicRelay
-      ?PUBLIC_CODE_RELAY+"?path="+encodeURIComponent(url.pathname)
-      :url.href,false);
-    xhr.responseType="arraybuffer";
-    xhr.send();
+    // A sibling of a listed script may itself be newer than the frozen list.
+    const query="?path="+encodeURIComponent(url.pathname);
+    const sources=!usePublicRelay?[url.href]
+      :(usePublicRelay===PUBLIC_CODE_RELAY?[PUBLIC_CODE_RELAY,COURSE_FILE_ENDPOINT]:[usePublicRelay])
+        .map(base=>base+query);
+    let xhr;
+    for(const source of sources){
+      xhr=new XMLHttpRequest();
+      xhr.open("GET",source,false);
+      xhr.responseType="arraybuffer";
+      try{xhr.send()}catch(error){if(source===sources.at(-1))throw error;continue}
+      if(xhr.status===200)break;
+    }
     if(xhr.status!==200||!xhr.response||xhr.response.byteLength>8_000_000)
       throw new Error("not found or over 8 MB");
     if(xhr.response.byteLength===0)throw new Error("empty file");
