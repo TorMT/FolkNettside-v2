@@ -5,6 +5,7 @@ import {KICKS,loop,phaseAt,phaseMiddle,anglesAt} from "../src/dykking/teknikk-sp
 import {holdTask,TASK,airToHover,netLift,fill,swing,drift,balance,POSES,VEST_MAX} from "../src/dykking/teknikk-fysikk.js";
 
 import {readFileSync} from "node:fs";
+import {pageHTML} from "../src/dykking/teknikk.js";
 import {createDiver} from "../src/dykking/dykker3d.js";
 import {poseDiver,goalFor,approach,restLegs} from "../src/dykking/teknikk-poser.js";
 import * as T from "../src/vendor/three/three-full.min.js";
@@ -134,4 +135,13 @@ test("goals are numbers for every tab, and a glide ends up at the goal",()=>{
     let now=goalFor(state("buoy"));for(let i=0;i<60;i++)now=approach(now,goal,.3);
     near(now.pitch,goal.pitch,1e-3);near(now.legs[0].k,goal.legs[0].k,1e-3);
   }
+});
+
+test("seven tabs, one shown at a time, with every control and point",()=>{
+  const html=pageHTML();
+  assert.deepEqual([...html.matchAll(/data-dy-tab="([a-z]+)"/g)].map(m=>m[1]),["buoy","trim","kick","deep","current","night","wreck"]);
+  assert.equal((html.match(/role="tabpanel"[^>]*hidden/g)||[]).length,6);
+  for(const text of ["Start oppgaven","Finn balansen","Prøv selv","Virvler det opp bunnen?","Hvorfor for mye bly gjør deg urolig",
+    "Dybderus","Planlegg så du slipper å svømme mot strømmen.","Ha med reservelykt.","ikke gå inn i vraket uten opplæring","Ut mot strømmen","Tenn lykta"])
+    assert.ok(html.includes(text),text);
 });

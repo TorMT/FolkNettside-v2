@@ -1,114 +1,136 @@
-/* The diving section (src/dykking). The page goes from the surface to 30 m; the colours are its own in light and dark mode. */
-.dy{overflow-x:clip;background:#d8ecf3;color:#0b2a38;font-size:17px;line-height:1.55}
-.dy-top{padding:clamp(36px,7vh,84px) max(20px,calc((100vw - 1080px)/2)) clamp(44px,9vh,100px)}
-.dy-top h1{margin:0;font-size:clamp(46px,9vw,104px);font-weight:600;line-height:.95;letter-spacing:-.05em}
-.dy-top p{max-width:34em;margin:18px 0 0;font-size:clamp(17px,2vw,20px)}
-.dy-water{position:relative;display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:56px;padding:0 max(20px,calc((100vw - 1080px)/2)) 80px;
-  background:linear-gradient(#0f6382,#0c4a66 30%,#08324a 62%,#051c2c);color:#fff}
-.dy-water::before{content:"";position:absolute;left:0;right:0;top:-13px;height:14px;background:radial-gradient(circle at 24px -8px,transparent 20px,#0f6382 21px) 0 0/48px 14px repeat-x}
-.dy-gauge{position:sticky;top:calc(50vh - 130px);align-self:start;margin-top:90px;text-align:center}
-.dy-gauge svg{display:block;width:150px;margin:0 auto}
-.dy-full{fill:none;stroke:rgb(255 255 255/.35);stroke-dasharray:3 6}.dy-air{fill:#ffb35c}
-.dy-gauge p{display:grid;margin:10px 0 0;font-variant-numeric:tabular-nums}
-.dy-gauge strong{font-size:34px;line-height:1.1;letter-spacing:-.03em}.dy-gauge span{font-size:15px;color:#d5e8f0}
-.dy-parts{min-width:0}
-.dy-part{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 44px;align-content:center;min-height:min(62vh,520px);padding:56px 0 56px 34px;border-left:2px solid rgb(255 255 255/.4);scroll-margin-top:70px}
-.dy-mark{position:absolute;left:0;top:24px;margin:0;font-weight:600;font-variant-numeric:tabular-nums}
-.dy-mark::before{content:"";position:absolute;left:0;top:50%;width:20px;border-top:2px solid rgb(255 255 255/.7)}.dy-mark span{margin-left:34px}
-.dy-part h2,.dy-plan h2{margin:0 0 10px;font-size:clamp(30px,4.4vw,50px);font-weight:600;line-height:1.05;letter-spacing:-.035em;overflow-wrap:break-word;hyphens:auto}
-.dy-text p{max-width:30em;margin:0}
-.dy-part ul{align-self:end;margin:0;padding:0;list-style:none}.dy-part li{padding:10px 0;border-top:1px solid rgb(255 255 255/.28)}
-.dy-open{min-height:48px;margin-top:20px;padding:10px 24px;border:0;border-radius:24px;background:#ffb35c;color:#23150a;font-weight:700;cursor:pointer}
-.dy-open:hover{background:#ffc684}.dy .dy-soon{margin-top:18px;color:#ffd7a6;font-weight:600}
-.dy :focus-visible{outline:3px solid #fff;outline-offset:3px}
-.dy-plan{grid-column:2;margin-top:40px;padding:34px;border-radius:14px;background:rgb(255 255 255/.09)}
-.dy-plan ol{margin:16px 0 22px;padding:0;list-style:none;counter-reset:dy}.dy-plan li{display:grid;grid-template-columns:34px minmax(0,1fr);padding:10px 0;counter-increment:dy}
-.dy-plan li::before{content:counter(dy);grid-row:span 2;font-weight:700;color:#ffb35c}.dy-plan p{max-width:40em;margin:0;color:#d5e8f0}
+/* The diving section (src/dykking), in the same look as the project pages: black ground, one accent per page
+   (--dy-tone, from dykking-sections.js), light headings, underlined tabs and thin lines. */
+.dy{overflow-x:clip;background:var(--dy-bg);color:var(--ink);font-size:16px;line-height:1.55}
+.dy-page,.dy-hub,.dy-s{--dy-bg:#07090c;--surface:#0d1116;--surface-sunk:#161c23;--ink:#fff;--ink-2:#d0d8de;--ink-3:#aeb9c1;
+  --line:#28313a;--line-strong:#5b6872;--accent:var(--dy-tone,#ffb35c);--ps-accent:var(--accent);--ps-ground:#07090c;--on-accent:#0a0d10;color-scheme:dark}
+/* In light mode the first screen stays dark, like a project page, and what is below follows the rest of the site.
+   Pages that are not rebuilt yet (no .is-new) have white text of their own and stay dark. */
+:root[data-mode="light"] :is(.dy-page.is-new,.dy-hub){--dy-bg:inherit;--surface:inherit;--surface-sunk:inherit;--ink:inherit;--ink-2:inherit;--ink-3:inherit;
+  --line:inherit;--line-strong:inherit;--accent:color-mix(in srgb,var(--dy-tone,#ffb35c) 42%,#000);--on-accent:#fff;--dy-bg:#fff;color-scheme:light}
+.dy.dy-page{min-height:100vh;padding:0 max(20px,calc((100vw - 1320px)/2)) 70px;background:var(--dy-bg)}
+.dy [hidden]{display:none!important}
+.dy :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.dy h1{margin:0;font-size:clamp(34px,3.7vw,54px);font-weight:500;line-height:1.06;letter-spacing:-.04em;overflow-wrap:break-word;text-wrap:balance}
+.dy-page h1{margin:14px 0 10px}
+.dy-page h2,.dy-hub h2{margin:0 0 10px;font-size:clamp(25px,2.8vw,34px);font-weight:500;line-height:1.15;letter-spacing:-.03em}
+.dy-page h3{margin:0 0 6px;font-size:20px;font-weight:600}
+.dy-page p{max-width:38em;margin:0 0 14px}.dy-page-top{padding-top:14px}.dy-page-top p{color:var(--ink-2);font-size:17px}
+.dy-page-body>section{padding:46px 0;border-bottom:1px solid var(--line)}
+.dy-page-note,.dy-hub .dy-plan{margin:0;padding-top:24px;color:var(--ink-3);font-size:14px}
+.dy-more.next-pages{max-width:none;padding:44px 0 6px}
+.dy .dg{--ps-ground:#07090c;background:#07090c}.dy .dg .ps-stage{background:#07090c}
+.dy-page.dy-page-teknikk .dy-page-top{background:none}
+
+/* The first screen of a page (stageHTML). Always dark: the scene is lit for a dark room. */
+.dy-s{position:relative;isolation:isolate;display:grid;grid-template:auto 1fr auto/minmax(0,440px) minmax(0,1fr);column-gap:40px;
+  min-height:max(660px,calc(100vh - 58px));margin:0 calc(50% - 50vw);padding:22px max(24px,calc((100vw - 1320px)/2)) 12px;background:#07090c;color:#fff;overflow:hidden}
+.dy-s-head,.dy-s-body{grid-column:1;min-width:0}
+.dy-s.is-plain .dy-s-body,.dy-s.is-plain .dy-s-head{grid-column:1/-1;max-width:760px}
+.dy-s-back{display:inline-flex;align-items:center;min-height:44px;color:#cbd3da;font-weight:500;text-underline-offset:4px}
+.dy-s-back:hover{color:var(--accent)}
+.dy-s h1{margin:2px 0 0}
+.dy-page .dy-s-lead{margin:12px 0 18px;color:#d5dce2;font-size:17px}
+.dy-tabs{display:flex;flex-wrap:wrap;column-gap:22px;border-bottom:1px solid rgb(255 255 255/.24)}
+.dy-tabs button{min-height:46px;margin-bottom:-1px;padding:0;border:0;border-bottom:2px solid transparent;background:none;color:#c3ccd3;font:inherit;font-weight:600;cursor:pointer}
+.dy-tabs button:hover{color:#fff}.dy-tabs button[aria-selected="true"]{border-color:var(--accent);color:#fff}
+.dy-s-body>.ps-facts{padding-top:16px}
+.dy-s-panel{padding:16px 0 8px}
+/* The scene takes the right side and reaches the edge of the window; its own edges go over into black. */
+.dy-s-scene{grid-column:2;grid-row:1/3;position:relative;min-width:0;min-height:440px;margin:-22px calc(-1*max(24px,calc((100vw - 1320px)/2))) 0 0;container-type:size}
+.dy-s-scene::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.17;background:radial-gradient(closest-side,var(--accent),transparent)}
+.dy-s-scene::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;box-shadow:inset 0 0 48px 22px #07090c}
+.dy-s.is-bleed .dy-s-scene{position:absolute;inset:0;z-index:-1;margin:0}
+.dy-s.is-bleed .dy-s-scene::before{left:25%}
+.dy-s.is-bleed .dy-s-scene::after{right:auto;width:52%;box-shadow:none;background:linear-gradient(90deg,#07090c 58%,transparent)}
+/* Under the first screen, for long parts. */
+.dy-s-below>section{padding:46px 0;border-bottom:1px solid var(--line)}
+.dy-page.is-new .dy-page-body:empty{display:none}
+
+/* The row of diving pages: at the bottom of the first screen, or on top of a page without one. */
+.dy-rail{grid-column:1/-1;align-self:end;min-width:0;margin-top:22px;border-top:1px solid rgb(255 255 255/.18)}
+.dy-rail ol{position:relative;display:flex;gap:24px;margin:0;padding:0;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.dy-rail a{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:50px;color:#c3ccd3;font-weight:500;text-decoration:none;white-space:nowrap}
+.dy-rail a:hover{color:#fff}
+.dy-rail a[aria-current]{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+.dy-rail .is-done a::after{content:"";width:6px;height:6px;margin:0 0 9px 5px;border-radius:50%;background:currentColor}
+.dy-rail a:focus-visible{outline-offset:-3px}
+.dy-page>.dy-rail{margin:0 calc(50% - 50vw);padding:0 max(20px,calc((100vw - 1320px)/2));border-width:0 0 1px;border-style:solid;border-color:var(--line);background:#07090c}
+.dy-rail-note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* The front page: the 3D diver over the whole first screen, the title and the index on top of it. */
+.dy.dy-hub{background:var(--dy-bg)}
+.dy-first{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:max(700px,calc(100vh - 58px));
+  padding:28px max(24px,calc((100vw - 1320px)/2)) 30px;background:#07090c;color:#fff}
+.dy-top{max-width:470px}
+.dy-hub h1{font-size:clamp(46px,6vw,88px);font-weight:400;letter-spacing:-.05em;line-height:1}
+.dy-top p{max-width:21em;margin:14px 0 0;color:#d5dce2;font-size:18px}
+.dy-top-ways{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.dy-first-aid,.dy-resume{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 9px;min-height:48px;padding:6px 22px;border-radius:26px;color:#fff;font-weight:600;text-decoration:none}
+.dy-first-aid{background:#c4161c}.dy-first-aid:hover{background:#dc232a}
+.dy-resume{border:1px solid rgb(255 255 255/.5)}.dy-resume:hover{border-color:#fff}.dy-resume span{color:#ffb35c}
+.dy-scene{position:absolute;inset:0;z-index:-1}
+.dy-scene::before{content:"";position:absolute;left:62%;top:34%;width:900px;height:900px;transform:translate(-50%,-50%);opacity:.16;background:radial-gradient(closest-side,#58c4e6,transparent)}
+.dy-scene canvas,.dy-scene img{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;transition:opacity .5s}
+.dy-scene img{box-sizing:border-box;padding:0 0 26% 34%;object-fit:contain;opacity:1}
+.dy-scene.is-live canvas{opacity:1}.dy-scene.is-live img{opacity:0}
+.dy-scene canvas+canvas{pointer-events:none}
+.dy-scene.is-live canvas[data-dy-diver]{cursor:grab;touch-action:pan-y}
+/* Dragging reaches the diver where no text or link lies over it. */
+.dy-top,.dy-index{pointer-events:none}.dy-top a,.dy-index a,.dy-index section{pointer-events:auto}
+.dy-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;align-items:start}
+.dy-hub .dy-index h2{margin:0;padding-bottom:8px;border-bottom:1px solid rgb(255 255 255/.24);color:#cbd3da;font-size:15px;font-weight:600;letter-spacing:0}
+.dy-index ul{margin:0;padding:0;list-style:none}
+.dy-index li a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-content:center;min-height:52px;padding:6px 0;color:#fff;text-decoration:none}
+.dy-index strong{grid-column:1/-1;font-size:18px;font-weight:600}
+.dy-index a:hover strong,.dy-index a:focus-visible strong{color:var(--dy-tone)}
+.dy-index span{grid-column:1/-1;color:#b9c3cb;font-size:14px;line-height:1.4}
+.dy-index small{grid-column:1/-1;color:var(--dy-tone);font-size:14px}
+.dy-index li a.dy-onward{display:flex;align-items:center;min-height:44px;margin-top:-8px;line-height:1.3;color:var(--dy-tone);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.dy-depth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 60px;align-items:center;margin:0 max(24px,calc((100vw - 1320px)/2));padding:52px 0;border-bottom:1px solid var(--line)}
+.dy-depth p{max-width:34em;margin:0 0 16px;color:var(--ink-2)}
+.dy-gauge{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px 44px}
+.dy-gauge svg{width:170px}.dy-full{fill:none;stroke:var(--line-strong);stroke-dasharray:3 6}.dy-air{fill:#ffb35c}
+.dy-gauge dl{display:grid;gap:14px;min-width:10em;margin:0;font-variant-numeric:tabular-nums}.dy-gauge dt{color:var(--ink-3);font-size:14px}.dy-gauge dd{margin:0;font-size:28px;letter-spacing:-.02em}
+.dy-hub .dy-plan{padding:24px max(24px,calc((100vw - 1320px)/2)) 56px}
+/* Narrow windows: the diver gets a band of its own between the title and the index. */
+@media(max-width:1000px){
+  .dy-first{min-height:0;gap:0;justify-content:flex-start}
+  .dy-scene{position:relative;inset:auto;order:1;z-index:0;height:min(42vh,420px);min-height:230px;margin:0 calc(-1*max(24px,calc((100vw - 1320px)/2)))}
+  .dy-top{order:0}.dy-index{order:2}
+  .dy-scene::before{left:50%;top:50%;width:460px;height:460px}
+  .dy-scene img{padding:0}
+}
 @media(max-width:760px){
-  .dy-water{grid-template-columns:minmax(0,1fr);padding-bottom:110px}
-  .dy-gauge{position:sticky;top:51px;z-index:2;display:flex;align-items:center;gap:14px;margin:0 -20px;padding:8px 20px;background:#0a3d55;text-align:left}
-  .dy-gauge svg{width:44px;margin:0}.dy-gauge p{grid-template-columns:auto 1fr;gap:0 12px;align-items:baseline;margin:0}.dy-gauge strong{min-width:2.3em;font-size:22px}.dy-gauge span:last-child{grid-column:1/-1;font-size:14px}
-  .dy-part{grid-template-columns:minmax(0,1fr);gap:22px;min-height:0;padding:64px 0 40px 22px}.dy-mark{top:20px}.dy-mark span{margin-left:28px}
-  .dy-plan{grid-column:1;padding:26px 20px}
+  .dy.dy-page{padding-left:18px;padding-right:18px}
+  .dy-page>.dy-rail{padding:0 18px}
+  .dy-s{display:flex;flex-direction:column;min-height:0;padding:8px 18px 4px}
+  .dy-s-scene{order:1;flex:none;grid-area:auto;height:min(52vh,420px);min-height:300px;margin:0 -18px}
+  .dy-s.is-bleed .dy-s-scene{position:relative;inset:auto;z-index:0}
+  .dy-s.is-bleed .dy-s-scene::before{left:0}
+  .dy-s.is-bleed .dy-s-scene::after{width:auto;right:0;background:none;box-shadow:inset 0 0 34px 16px #07090c}
+  .dy-s.no-phone-scene .dy-s-scene{display:none}
+  .dy-s-body{order:2}.dy-s>.dy-rail{order:3;align-self:stretch}
+  .dy h1{font-size:clamp(30px,9.4vw,40px)}
+  .dy-page .dy-s-lead{margin:10px 0 8px;font-size:16px}
+  .dy-first{padding:18px 18px 26px}.dy-first .dy-scene{margin:0 -18px}
+  .dy-hub h1{font-size:44px}.dy-top p{font-size:16px}.dy-top-ways{margin-top:16px}.dy-index{grid-template-columns:minmax(0,1fr)}
+  .dy-depth{grid-template-columns:minmax(0,1fr);margin:0 18px;padding:34px 0}
+  .dy-hub .dy-plan{padding:20px 18px 44px}
 }
-/* The front page: the 3D diver stays in view behind the text while the water gets deeper. */
-.dy-hub{position:relative;background:linear-gradient(#137595,#0f6382 9%,#0c4a66 40%,#08324a 70%,#041624);color:#fff}
-.dy-hub .dy-top,.dy-hub .dy-water{position:relative;z-index:1;pointer-events:none}
-.dy-hub button,.dy-hub a,.dy-hub .dy-text,.dy-hub .dy-part ul{pointer-events:auto}
-.dy-hub .dy-water{background:none}.dy-hub .dy-water::before{display:none}
-.dy-hub .dy-top{display:grid;align-content:center;min-height:min(74vh,640px)}
-.dy-hub .dy-top p{max-width:23em}
-@media(min-width:761px){
-  .dy-hub .dy-top,.dy-hub .dy-water{padding-left:max(24px,calc((100vw - 1320px)/2));padding-right:max(24px,calc((100vw - 1320px)/2))}
-  .dy-hub .dy-water{grid-template-columns:140px minmax(0,1fr);column-gap:34px}
-  .dy-hub .dy-gauge svg{width:112px}.dy-hub .dy-gauge span{font-size:14px;text-wrap:balance}
-  .dy-hub .dy-top p{max-width:21em}
-}
-.dy-scene{position:absolute;inset:0;pointer-events:none}
-.dy-scene canvas,.dy-scene img{position:sticky;top:58px;display:block;width:100%;height:calc(100vh - 58px)}
-.dy-scene canvas+canvas{margin-top:calc(58px - 100vh)}
-.dy-scene img{box-sizing:border-box;padding-left:38%;object-fit:contain;margin-bottom:calc(58px - 100vh);transition:opacity .5s}
-.dy-scene.is-live canvas[data-dy-diver]{pointer-events:auto;cursor:grab;touch-action:pan-y}
-.dy-scene canvas{opacity:0;transition:opacity .5s}.dy-scene.is-live canvas{opacity:1}.dy-scene.is-live img{opacity:0}
-.dy-hub .dy-part{grid-template-columns:minmax(0,min(100%,max(300px,31vw)));gap:18px;min-height:min(84vh,700px)}
-.dy-hub .dy-plan{margin:0;color:#d5e8f0;font-size:15px}
-@media(max-width:760px){
-  .dy-hub .dy-top{min-height:0;padding:26px 20px 14px}
-  .dy-scene{position:sticky;inset:auto;top:51px;z-index:2;height:33vh;background:linear-gradient(#0f6382,#0c4a66)}
-  .dy-scene canvas,.dy-scene img{position:absolute;inset:0;height:100%;margin:0!important;padding:0}
-  .dy-hub .dy-gauge{top:calc(51px + 33vh)}
-  .dy-hub .dy-part{grid-template-columns:minmax(0,1fr);min-height:58vh;scroll-margin-top:calc(110px + 33vh)}
-}
-/* The pages under #/dykking: frame, drawings and controls. Air is orange, water blue, oxygen green (#7fe0a8). */
-.dy-page{min-height:100vh;padding:26px max(20px,calc((100vw - 1080px)/2)) 90px;background:linear-gradient(#0f6382,#0c4a66 700px,#08324a 1700px,#051c2c);color:#fff}
-.dy-page h1{margin:14px 0 10px;font-size:clamp(38px,7vw,76px);font-weight:600;line-height:1;letter-spacing:-.045em;overflow-wrap:break-word}
-.dy-page h2{margin:0 0 10px;font-size:clamp(27px,3.8vw,42px);font-weight:600;line-height:1.1;letter-spacing:-.03em}
-.dy-page h3{margin:0 0 6px;font-size:21px;font-weight:650}
-.dy-page p{max-width:38em;margin:0 0 14px}.dy-page-top p{font-size:19px}
-.dy-page-body>section{padding:54px 0;border-bottom:1px solid rgb(255 255 255/.22)}
-.dy-page-note{padding-top:30px;color:#d5e8f0;font-size:15px}
 .dy-figure{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 40px;align-items:center}
 .dy-drawing{position:relative}.dy-drawing svg{display:block;width:100%;height:auto}
 .dy-point{position:absolute;display:grid;place-items:center;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;cursor:pointer}
-.dy-point span{display:grid;place-items:center;width:28px;height:28px;border:2px solid #fff;border-radius:50%;background:#062230;color:#fff;font-size:14px;font-weight:700}
-.dy-point[aria-pressed=true] span{border-color:#ffb35c;background:#ffb35c;color:#23150a}
+.dy-point span{display:grid;place-items:center;width:28px;height:28px;border:2px solid #fff;border-radius:50%;background:#07090c;color:#fff;font-size:14px;font-weight:700}
+.dy-point[aria-pressed=true] span{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
 .dy-explain{min-height:9em}
-.dy-control{display:grid;gap:4px;margin:0 0 16px;font-weight:600}.dy-control output{color:#ffd7a6;font-variant-numeric:tabular-nums}
-.dy-control input[type=range]{width:100%;min-height:36px;accent-color:#ffb35c}
-.dy-button{min-height:44px;padding:8px 20px;border:1px solid rgb(255 255 255/.6);border-radius:22px;background:none;color:#fff;font-weight:650;cursor:pointer}
-.dy-button:hover{background:rgb(255 255 255/.12)}.dy-button[aria-pressed=true],.dy-button.is-main{border-color:#ffb35c;background:#ffb35c;color:#23150a}
-@media(max-width:760px){.dy-figure{grid-template-columns:minmax(0,1fr)}.dy-page-body>section{padding:38px 0}}
-/* The line of depths at the top of every page (dive-part.js). One row that can be swiped. */
-.dy-rail{display:flex;align-items:stretch;gap:18px;margin:0 calc(50% - 50vw) 0;padding:0 max(16px,calc((100vw - 1320px)/2));background:#062433;color:#fff;font-size:15px;line-height:1.2}
-.dy-rail a{color:inherit;text-decoration:none}
-.dy-rail-home{display:flex;flex:none;align-items:center;font-weight:700}
-.dy-rail ol{display:flex;flex:1;min-width:0;margin:0;padding:0;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
-.dy-rail li{position:relative;flex:1 0 82px}
-.dy-rail li::before{content:"";position:absolute;left:0;right:0;top:11px;border-top:2px solid rgb(255 255 255/.3)}
-.dy-rail li.is-over::before{border-color:#ffb35c}.dy-rail li.is-here::before{background:linear-gradient(90deg,#ffb35c 50%,transparent 50%) 0 -2px/100% 2px no-repeat}
-.dy-rail li:first-child::before{left:50%}.dy-rail li:last-child::before{right:50%}
-.dy-rail li a{position:relative;display:grid;justify-items:center;align-content:start;min-height:56px;padding:6px 6px 6px}
-.dy-rail li a::before{content:"";box-sizing:border-box;width:12px;height:12px;border:2px solid #fff;border-radius:50%;background:#062433}
-.dy-rail li.is-done a::before{border-color:#ffb35c;background:#ffb35c}
-.dy-rail li.is-here a::before{border-color:#ffb35c;box-shadow:0 0 0 4px rgb(255 179 92/.35)}
-.dy-rail b{margin-top:4px;font-size:14px;font-weight:500;color:#b9d6e3;font-variant-numeric:tabular-nums}.dy-rail span{font-weight:650;white-space:nowrap}
-.dy-rail li.is-here span{color:#ffb35c}
-.dy-rail a:focus-visible{outline-offset:-3px}
-.dy-page{padding-top:0}
-.dy-page-top{padding-top:22px}
-.dy-hub>.dy-rail{position:relative;z-index:3;margin:0}
-.dy-rail-note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.dy-first-aid{pointer-events:auto;display:inline-flex;align-items:center;justify-self:start;min-height:48px;margin-top:18px;margin-right:12px;padding:8px 22px;border-radius:26px;background:#c4161c;color:#fff;font-weight:700;text-decoration:none}
-.dy-resume{pointer-events:auto;display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 10px;justify-self:start;min-height:48px;margin-top:26px;padding:8px 22px;border:2px solid #ffb35c;border-radius:26px;color:#fff;font-weight:700;text-decoration:none}
-.dy-resume span{color:#ffb35c;font-weight:600}
-.dy .dy-part .dy-progress{display:flex;align-items:center;gap:8px;margin-top:14px;color:#d5e8f0;font-size:15px}
-.dy-progress::before{content:"";width:10px;height:10px;border-radius:50%;background:#ffb35c}
-.dy-next{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 40px;margin:56px 0 24px;padding:28px 0 4px;border-top:2px solid rgb(255 255 255/.28)}
-.dy-next p{flex:1 1 20em;margin:0;font-size:19px}
-.dy-next a{display:inline-flex;align-items:center;min-height:48px;padding:8px 26px;border-radius:26px;background:#ffb35c;color:#23150a;font-weight:700;text-decoration:none}
+.dy-control{display:grid;gap:4px;margin:0 0 16px;font-weight:600}.dy-control output{color:var(--accent);font-variant-numeric:tabular-nums}
+.dy-control input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
+.dy-button{min-height:44px;padding:8px 20px;border:1px solid var(--line-strong);border-radius:22px;background:none;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.dy-button:hover{border-color:var(--ink)}.dy-button[aria-pressed=true],.dy-button.is-main{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+@media(max-width:760px){.dy-figure{grid-template-columns:minmax(0,1fr)}.dy-page-body>section,.dy-s-below>section{padding:34px 0}}
 .dy-page [aria-labelledby^="dy-"],.dy-page [id^="dy-"]{scroll-margin-top:70px}
 .dy-crosslinks{display:flex;flex-wrap:wrap;gap:2px 24px;margin:0 0 14px;padding:0;list-style:none}
-.dy-link{display:inline-flex;align-items:center;min-height:44px;color:#ffb35c;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.dy-link{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .dy-page .dy-ov{scroll-margin-top:70px}@media print{.dy-ov-sheet .dy-crosslinks{display:none}}
 /* A full-width scene at the top of a page: short text and controls to the left, the water to the right. */
 .dy-stage{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);margin:0 calc(50% - 50vw) 36px}
@@ -120,3 +142,7 @@
   .dy-stage-view{order:-1;top:51px;z-index:2;height:52vh;min-height:360px;max-height:none}
   .dy-stage-side{padding:18px 20px}
 }
+/* Until Førstehjelp has stageHTML, its heading needs air under the row of pages. */
+.dy-page>.dy-rail+.dy-forstehjelp-top{padding-top:14px}
+/* The header stays solid on these pages: the first screen is dark in both modes, and .ps inside would make it see-through. */
+#app:has(>.dy)>.topbar.topbar{background:#07090c;backdrop-filter:none}

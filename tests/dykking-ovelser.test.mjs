@@ -97,7 +97,8 @@ test("P2 and P3 have nine complete sessions each, with plain text",()=>{
 test("rescue, deep and decompression sessions say they need an instructor",()=>{
   const marked=ALL_SESSIONS.filter(s=>s.instructor).map(s=>s.id);
   for(const id of ["p2-heving","p2-tau","p2-dyp","p3-savnet","p3-dyp-heving","p3-deko","p3-leddyk"])assert.ok(marked.includes(id),id);
-  assert.equal((pageHTML().match(/class="dy-ov-instr">Bare med instruktør/g)||[]).length,marked.length);
+  // Said twice: in the index and at the top of the open session.
+  assert.equal((pageHTML().match(/class="dy-ov-instr">Bare med instruktør/g)||[]).length,marked.length*2);
 });
 
 test("each session names drills, and P1 names the ones it shows today",()=>{
@@ -124,8 +125,8 @@ test("the level is chosen, remembered and counted on its own",()=>{
   assert.equal(progressOf(m).ovelser.text,"1 av 9 økter på P2 øvd på");
   assert.equal(trainingOf(m).next.id,"p2-problem");
   assert.equal(Object.keys(readDone(m)).length,2);
-  assert.match(pageHTML("p3"),/id="dy-ov-level-p2"[^>]*hidden/);
-  assert.doesNotMatch(pageHTML("p3"),/id="dy-ov-level-p3"[^>]*hidden/);
+  assert.match(pageHTML("p3"),/id="dy-panel-ovelser-p2"[^>]*hidden/);
+  assert.doesNotMatch(pageHTML("p3"),/id="dy-panel-ovelser-p3"[^>]*hidden/);
 });
 
 test("the course requirements are the ones from NDF, with a link",()=>{
@@ -133,4 +134,13 @@ test("the course requirements are the ones from NDF, with a link",()=>{
   for(const text of ["minst 15 år","minst 20 loggførte dykk","minst 18 år","minst 60 loggførte dykk, der 40 er etter P2",
     "https://ndf.no/utdanning/sportsdykking/cmas-p2","https://ndf.no/utdanning/sportsdykking/cmas-p3","ikke NDFs øktplaner"])
     assert.ok(html.includes(text),text);
+});
+
+test("every row in the index has a view of its own, closed, with the drill and a way back",()=>{
+  const html=pageHTML();
+  for(const s of ALL_SESSIONS){
+    assert.ok(html.includes(`aria-controls="dy-ov-${s.id}-panel"`),s.id);
+    assert.match(html,new RegExp(`id="dy-ov-${s.id}-panel"[^>]*data-session="${s.id}" hidden`));
+  }
+  assert.equal((html.match(/class="dy-ov-back"/g)||[]).length,26);
 });
