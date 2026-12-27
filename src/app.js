@@ -75,6 +75,7 @@ import {createPageChanger} from "./shell/transitions.js";
 import {bindMotion} from "./shell/motion.js";
 import {kokFinderHTML,mountKokFinder} from "./courses/kok-finder.js";
 import {hubHTML} from "./shell/hub-page.js";
+import {pageHead,stateMessage} from "./shell/page-parts.js";
 import {projectScene,sceneRotation} from "./projects/scene-config.js";
 import {DIVERSE_GROUPS,diversePageHTML} from "./diverse/diverse-page.js";
 import {gamesPageHTML} from "./games/games-page.js";
@@ -497,7 +498,7 @@ function bindBlockedEngineeringWorkspace(documentModel,renderId,mode,capability)
     engineeringCleanup=handle.cleanup;
   }).catch(error=>{
     const target=app.querySelector("#engineering-scene");
-    if(target)target.innerHTML=`<pre class="code-view">3D-visningen virker ikke: ${norwegianMessage(error)}</pre>`;
+    if(target)target.innerHTML=stateMessage({kind:"error",title:"3D-visningen virker ikke",text:norwegianMessage(error)});
   });
 }
 
@@ -905,11 +906,9 @@ let pythonToolCleanup=null;
 async function pythonToolPage(){
   document.documentElement.dataset.lens="study";
   pythonToolCleanup?.();pythonToolCleanup=null;
-  app.innerHTML=top("courses")+`<main class="tool-page python-tool-page">
-    <p class="crumbs"><a href="#/tools">Verktøy</a></p>
-    <header class="tool-intro"><div><h1>Python</h1>
-      <p>Skriv og kjør Python i nettleseren. Ingenting lastes opp.</p></div></header>
-    <section id="python-tool-host" aria-label="Python-kode og utdata"><p class="muted">Laster …</p></section>
+  app.innerHTML=top("courses")+`<main class="section tool-page python-tool-page" id="main" tabindex="-1">
+    ${pageHead({crumb:{route:"/tools",label:"Verktøy"},title:"Python",lead:"Skriv og kjør Python i nettleseren. Ingenting lastes opp."})}
+    <section id="python-tool-host" aria-label="Python-kode og utdata">${stateMessage({kind:"loading",text:"Laster Python …"})}</section>
   </main>`;
   bindNav();
   try{
@@ -919,7 +918,9 @@ async function pythonToolPage(){
     });
     pythonToolCleanup=result?.cleanup||null;
   }catch(error){
-    app.querySelector("#python-tool-host").textContent="Python-visningen virker ikke. "+plainError(error);
+    const host=app.querySelector("#python-tool-host");
+    host.innerHTML=stateMessage({kind:"error",title:"Python-visningen virker ikke",text:plainError(error),action:{label:"Prøv igjen",attributes:"data-retry"}});
+    host.querySelector("[data-retry]").onclick=()=>pythonToolPage();
   }
 }
 function fluidToolPage(){
@@ -950,7 +951,10 @@ async function modelInspectorPage(){
     modelInspectorCleanup=handle?.cleanup||null;
   }catch(error){
     const target=app.querySelector("#model-inspector-status");
-    if(target)target.textContent="Kunne ikke åpne modellen. "+plainError(error);
+    const stage=app.querySelector("#model-inspector-stage");
+    if(target)target.textContent="";
+    if(stage){stage.innerHTML=stateMessage({kind:"error",title:"Kunne ikke åpne modellvisningen",text:plainError(error),action:{label:"Prøv igjen",attributes:"data-retry"}});
+      stage.querySelector("[data-retry]").onclick=()=>modelInspectorPage()}
   }
 }
 
@@ -1065,8 +1069,10 @@ async function periodicToolPage(){
       });
     });
   }catch(error){
-    app.innerHTML=top("courses")+`<main class="section tool-page periodic-page" id="main" tabindex="-1"><p class="crumbs"><a href="#/tools">Verktøy</a></p><h1>Periodesystemet</h1><p class="muted">Grunnstoffdataene kunne ikke lastes. Last siden på nytt for å prøve igjen.</p></main>`;
+    app.innerHTML=top("courses")+`<main class="section tool-page periodic-page" id="main" tabindex="-1">${pageHead({crumb:{route:"/tools",label:"Verktøy"},title:"Periodesystem"})}${
+      stateMessage({kind:"error",text:"Grunnstoffdataene kunne ikke lastes.",action:{label:"Prøv igjen",attributes:"data-retry"}})}</main>`;
     bindNav();
+    app.querySelector("[data-retry]").onclick=()=>periodicToolPage();
   }
 }
 
@@ -1172,7 +1178,8 @@ async function crystalToolPage(){
   }catch(error){
     const target=app.querySelector("#crystal-stage");
     console.error(error);
-    if(target)target.innerHTML='<p class="cx-error">3D-visningen kunne ikke startes. Nettleseren må støtte WebGL.</p>';
+    if(target){target.innerHTML=stateMessage({kind:"error",title:"3D-visningen kunne ikke startes",text:"Nettleseren må støtte WebGL.",action:{label:"Prøv igjen",attributes:"data-retry"}});
+      target.querySelector("[data-retry]").onclick=()=>crystalToolPage()}
   }
 }
 
@@ -1525,10 +1532,11 @@ function renderWorkspace(html){
 }
 
 function engineeringErrorHTML(title,error){
-  return `${engineeringBarHTML(null)}<main class="study" id="main" tabindex="-1"><section class="study-main"><h1>${title}</h1><p>${escCourse(norwegianMessage(error))}</p></section></main>`;
+  return `${engineeringBarHTML(null)}<main class="study" id="main" tabindex="-1"><section class="study-main">${stateMessage({kind:"error",title,text:norwegianMessage(error),action:{label:"Prøv igjen",attributes:"data-retry"}})}</section></main>`;
 }
 function bindEngineeringErrorView(){
   bindNav();bindEngineeringModelSelector();
+  app.querySelector(".study [data-retry]")?.addEventListener("click",()=>engineeringPage());
   app.querySelectorAll("[data-engineering-mode]").forEach(button=>button.onclick=()=>
     button.dataset.engineeringMode===engineeringMode?engineeringPage():go(engineeringModeRoute(button.dataset.engineeringMode)));
 }
@@ -2112,7 +2120,7 @@ async function engineeringPage(){
           engineeringCleanup=handle.cleanup;
         }).catch(error=>{
           const target=app.querySelector("#engineering-scene");
-          if(target)target.innerHTML=`<pre class="code-view">3D-visningen virker ikke: ${norwegianMessage(error)}</pre>`;
+          if(target)target.innerHTML=stateMessage({kind:"error",title:"3D-visningen virker ikke",text:norwegianMessage(error)});
         });
         return;
       }
@@ -2224,7 +2232,7 @@ async function engineeringPage(){
     const fallback=configuredComponents||[];
     renderWorkspace(`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
       ${engineeringBarHTML(null)}
-      <section class="viewport"><div class="engineering-loading"><strong>Henter modellen</strong><span>${model.sourcePath}</span></div></section>
+      <section class="viewport">${stateMessage({kind:"loading",title:"Henter modellen",text:model.sourcePath})}</section>
       <aside class="inspector"><h3>Modell</h3><p class="muted">Leser delene i modellen…</p></aside>
       <section class="results"><div class="results-summary"><strong>Henter modellen</strong></div><div class="chart"></div></section>
     </main>`);
@@ -2814,7 +2822,7 @@ ${model.vessel?`<p class="muted hydro-note">${model.vessel.hull.note}</p>`:""}
     engineeringCleanup=()=>{waves?.dispose();handle.cleanup()};
   }).catch(error=>{
     const target=app.querySelector("#engineering-scene");
-    if(target)target.innerHTML=`<pre class="code-view">3D-visningen virker ikke: ${norwegianMessage(error)}</pre>`;
+    if(target)target.innerHTML=stateMessage({kind:"error",title:"3D-visningen virker ikke",text:norwegianMessage(error)});
   });
 
   app.querySelectorAll("[data-component]").forEach(row=>row.onclick=()=>{

@@ -1,3 +1,4 @@
+import {pageHead,stateMessage} from "../shell/page-parts.js";
 import {
   DEFAULT_FLUIDS,DEFAULT_UNITS,INPUTS,OUTPUTS,PROCESS_TYPES,TABLE4_PRESETS,
   computeBatch,computeCourseReferenceTable,computeProcess,computeState,computeTable4,convertCoolPropDraftUnits,courseCalibrationSummary,courseTableConfig,FLUID_NAMES,courseTableDefaultRows,courseTableLabel,processTargetOptions,
@@ -120,7 +121,7 @@ function batchHTML(s){
     <div class="coolprop-output-pills" ${x.mode==="table4"?"hidden":""}>
       ${outputChoices.map(key=>`<label><input type="checkbox" data-cp-batch-output="${key}" ${x.outputs.includes(key)?"checked":""}><span>${esc(key==="Phase"?"Fase":OUTPUTS.find(([id])=>id===key)?.[1]||key)}</span></label>`).join("")}
     </div>
-    <div class="coolprop-actions"><button class="btn primary" id="cp-batch-run">Regn ut</button><button class="btn" id="cp-batch-example">Eksempel</button><button class="btn" id="cp-table4-air" ${x.mode==="table4"?"":"hidden"}>Tabell 4, luft</button><button class="btn" id="cp-table4-water" ${x.mode==="table4"?"":"hidden"}>Tabell 4, vann</button><button class="btn" id="cp-batch-diagram">Vis diagram</button></div>
+    <div class="coolprop-actions"><button class="btn primary" id="cp-batch-run">Regn ut</button><button class="btn" id="cp-batch-example">Vis et eksempel</button><button class="btn" id="cp-table4-air" ${x.mode==="table4"?"":"hidden"}>Tabell 4, luft</button><button class="btn" id="cp-table4-water" ${x.mode==="table4"?"":"hidden"}>Tabell 4, vann</button><button class="btn" id="cp-batch-diagram">Vis diagram</button></div>
     <div id="cp-batch-results" class="coolprop-results"><p class="muted">Tabell 4 sammenligner spesifikt volum for ideell og reell gass.</p></div>
   </section>`;
 }
@@ -152,7 +153,7 @@ function processHTML(s){
       <label class="field coolprop-span-4"><span>Beskrivelse</span><input id="cp-start-description" value="${esc(start.description||"Punkt 1")}"></label>
     </div>
     <div id="cp-process-steps">${s.process.steps.map(processStepHTML).join("")||'<p class="muted coolprop-empty">Ingen steg ennå.</p>'}</div>
-    <div class="coolprop-actions"><button class="btn primary" id="cp-process-run">Regn ut</button><button class="btn" id="cp-process-add">Legg til steg</button><button class="btn" id="cp-process-example">Eksempel (Rankine)</button><button class="btn" id="cp-process-clear">Fjern alle steg</button><button class="btn" id="cp-process-diagram">Vis diagram</button></div>
+    <div class="coolprop-actions"><button class="btn primary" id="cp-process-run">Regn ut</button><button class="btn" id="cp-process-add">Legg til steg</button><button class="btn" id="cp-process-example">Vis et eksempel (Rankine)</button><button class="btn" id="cp-process-clear">Fjern alle steg</button><button class="btn" id="cp-process-diagram">Vis diagram</button></div>
     <div id="cp-process-results" class="coolprop-results"></div>
   </section>`;
 }
@@ -229,21 +230,18 @@ function exploreHTML(s){
       <label class="field"><span>Størrelse 2</span><select id="cp-explore-i2">${inputOptions(x.input2)}</select></label>
       <label class="field"><span>Verdi 2</span><input id="cp-explore-v2" type="number" step="any" value="${esc(x.value2)}"></label>
     </div>
-    <div class="coolprop-actions"><button class="btn primary" id="cp-explore-run">Hent alle data</button><button class="btn" id="cp-explore-example">Eksempel</button></div>
+    <div class="coolprop-actions"><button class="btn primary" id="cp-explore-run">Hent alle data</button><button class="btn" id="cp-explore-example">Vis et eksempel</button></div>
     <div id="cp-explore-results" class="coolprop-results"></div>
   </section>`;
 }
 
 export function coolPropToolHTML(state={}){
   const s=normalizedState(state);
-  return `<main class="tool-page coolprop-page">
-    <p class="crumbs"><a href="#/tools">Verktøy</a></p>
-    <header class="tool-intro">
-      <div><h1>Termodynamikk</h1><p>Stoffdata, prosesser og diagrammer med CoolProp.</p></div>
-      <button class="btn coolprop-help-button" id="cp-help-open">Hjelp</button>
-    </header>
+  return `<main class="section tool-page coolprop-page" id="main" tabindex="-1">
+    ${pageHead({crumb:{route:"/tools",label:"Verktøy"},title:"Termodynamikk",lead:"Stoffdata, prosesser og diagrammer med CoolProp.",
+      actions:'<button class="btn coolprop-help-button" id="cp-help-open">Hjelp</button>'})}
 
-    <div class="coolprop-workspace-head"><nav class="coolprop-tabs" aria-label="Beregningsmåte">
+    <div class="coolprop-workspace-head"><nav class="coolprop-tabs tabs" aria-label="Beregningsmåte">
       ${[["single","Ett punkt"],["batch","Flere punkter"],["process","Prosess"],["reference","Tabeller"],["explore","Alle data"]].map(([id,label])=>`<button data-cp-tab="${id}" class="${s.tab===id?"active":""}">${label}</button>`).join("")}
     </nav></div>
 
@@ -604,7 +602,7 @@ export function bindCoolPropTool(root,state,onState){
       setDiagramStates([result],"Ett punkt");
     }catch(error){
       status.textContent="";
-      target.innerHTML=warningHtml+`<div class="geometry-warning"><strong>Kunne ikke regne ut</strong><span>${esc(error?.message||error)}</span></div>`;
+      target.innerHTML=warningHtml+stateMessage({kind:"error",title:"Kunne ikke regne ut",text:String(error?.message||error)});
     }
   });
 
@@ -671,7 +669,7 @@ export function bindCoolPropTool(root,state,onState){
         setDiagramStates(rows.filter(row=>row.status==="OK").map(row=>row.state),"Flere punkter");
       }
     }catch(error){
-      target.innerHTML=`<div class="geometry-warning"><strong>Kunne ikke regne ut</strong><span>${esc(error?.message||error)}</span></div>`;
+      target.innerHTML=stateMessage({kind:"error",title:"Kunne ikke regne ut",text:String(error?.message||error)});
     }
   });
 
@@ -741,7 +739,7 @@ export function bindCoolPropTool(root,state,onState){
       save({...syncGlobal(),reference,exportRows:rows,exportName:`coolprop-${fluid.toLowerCase()}-${reference.tableId.toLowerCase()}`},false);
       setDiagramStates([],`Tabell ${reference.tableId}`);
     }catch(error){
-      target.innerHTML=`<div class="geometry-warning"><strong>Kunne ikke lage tabellen</strong><span>${esc(error?.message||error)}</span></div>`;
+      target.innerHTML=stateMessage({kind:"error",title:"Kunne ikke lage tabellen",text:String(error?.message||error)});
     }
   });
 
@@ -809,7 +807,7 @@ export function bindCoolPropTool(root,state,onState){
       save({...syncGlobal(),process,exportRows:flat,exportName:"coolprop-process"},false);
       setDiagramStates(rows.filter(row=>row.status==="OK").map(row=>row.state),"Prosess");
     }catch(error){
-      target.innerHTML=`<div class="geometry-warning"><strong>Kunne ikke regne ut prosessen</strong><span>${esc(error?.message||error)}</span></div>`;
+      target.innerHTML=stateMessage({kind:"error",title:"Kunne ikke regne ut prosessen",text:String(error?.message||error)});
     }
   });
 
@@ -832,7 +830,7 @@ export function bindCoolPropTool(root,state,onState){
       target.innerHTML=resultGrid(result,readUnits(root));
       save({...syncGlobal(),explore,exportRows:stateRowsForExport(result),exportName:"coolprop-all-data"},false);
     }catch(error){
-      target.innerHTML=`<div class="geometry-warning"><strong>Kunne ikke hente data</strong><span>${esc(error?.message||error)}</span></div>`;
+      target.innerHTML=stateMessage({kind:"error",title:"Kunne ikke hente data",text:String(error?.message||error)});
     }
   });
 

@@ -1,6 +1,7 @@
 // The parts of Engineering that every view shares: the start page, the bar with model and views, and the
 // list of parts on the Modell view.
 import {analysisCapability} from "./capabilities.js";
+import {crumbHTML} from "../shell/page-parts.js";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 
@@ -34,7 +35,7 @@ export function engineeringStartHTML(models){
   }).join("");
   const link=(route,title,text)=>`<li><a href="#${route}"><strong>${title}</strong><span>${text}</span></a></li>`;
   return `<main class="hub engineering-start" id="main" tabindex="-1">
-    <header><h1>Engineering</h1><p>Velg et fartøy, eller åpne en modell du har selv.</p></header>
+    <header>${crumbHTML({route:"/tools",label:"Verktøy"})}<h1>Engineering</h1><p>Velg et fartøy, eller åpne en modell du har selv.</p></header>
     <ul class="vessels" aria-label="Fartøy">${cards}</ul>
     <div class="hub-groups">
       <section aria-label="Ditt eget skrog"><h2>Ditt eget skrog</h2>
@@ -53,12 +54,12 @@ export function engineeringStartHTML(models){
 /** Top of a view: back to the start page, which model, which calculation. */
 export function engineeringBarHTML({models,modelId,mode,extra="",exportEnabled=null}){
   return `<div class="workspace-bar">
-    <a class="workspace-back" href="#/engineering">Engineering</a>
+    <a class="workspace-back" href="#/engineering"><span>Engineering</span></a>
     <div class="engineering-model-control">
       <label class="engineering-model-select"><span>Fartøy</span><select id="engineering-model-select">${models.map(item=>
         `<option value="${esc(item.id)}" ${item.id===modelId?"selected":""}>${esc(modelLabel(item))}</option>`).join("")}</select></label>${extra}
     </div>
-    <nav class="mode-tabs" aria-label="Beregning">${ENGINEERING_VIEWS.map(view=>
+    <nav class="mode-tabs tabs" aria-label="Beregning">${ENGINEERING_VIEWS.map(view=>
       `<button type="button" data-engineering-mode="${view.mode}" class="${view.mode===mode?"active":""}"${view.mode===mode?' aria-current="page"':""}>${view.label}</button>`).join("")}</nav>
     ${exportEnabled===null?"":`<button type="button" class="engineering-export-case" id="engineering-export-case" ${exportEnabled?"":"disabled"}>Last ned<span> beregningen</span></button>`}
   </div>`;

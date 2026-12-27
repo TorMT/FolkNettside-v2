@@ -1,6 +1,4 @@
 /* Bølger og svingninger. Loaded with the tool; the header, buttons and tabs are the common ones. */
-.tool-page.waves-page{max-width:none;margin:0;padding:clamp(22px,3vw,40px) var(--edge) 60px;background:none;font-size:16px}
-.waves-page:focus{outline:none}
 .wv-panel{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px 56px;align-items:start}
 .wv-panel[hidden],.wv-result[hidden],.wv-chart[hidden],.wv-form [hidden]{display:none}
 .wv-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end}
@@ -54,7 +52,6 @@
 .wv-actions [role=status]{font-size:14px;color:var(--ink-2)}
 @media(max-width:900px){.wv-panel{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
-  .tool-page.waves-page{padding-inline:18px}
   .wv-group dl,.wv-group.wv-big dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
   .wv-scene canvas{height:300px}
   .wv-scene figcaption{flex-direction:column;gap:8px}

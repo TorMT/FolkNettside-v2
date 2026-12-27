@@ -1,3 +1,5 @@
+import {pageHead} from "../shell/page-parts.js";
+import {fileFieldHTML} from "./file-field.js";
 import {decryptVault,encryptVault,safeVaultMime} from "../viewers/vault-core.js";
 function downloadBlob(blob,filename){
  const url=URL.createObjectURL(blob),a=document.createElement("a");
@@ -5,11 +7,10 @@ function downloadBlob(blob,filename){
  setTimeout(()=>URL.revokeObjectURL(url),800);
 }
 export function staticVaultPageHTML(){
- return `<main class="tool-page vault-tool-page"><p class="crumbs"><a href="#/tools">Verktøy</a></p>
- <header class="tool-intro"><div><h1>Krypter en fil</h1>
- <p>Lås en fil med passord før du legger den ut. Krypteringen skjer i nettleseren, og verken filen eller passordet sendes noe sted.</p></div></header>
+ return `<main class="section tool-page vault-tool-page" id="main" tabindex="-1">
+ ${pageHead({crumb:{route:"/tools",label:"Verktøy"},title:"Krypter en fil",lead:"Lås en fil med passord før du legger den ut. Krypteringen skjer i nettleseren, og verken filen eller passordet sendes noe sted."})}
  <form id="vault-encrypt-form" class="vault-form">
- <label>Fil (høyst 25 MiB)<input id="vault-source" type="file" required></label>
+ ${fileFieldHTML({id:"vault-source",label:"Fil (høyst 25 MiB)",required:true})}
  <label>Passord (minst 20 tegn)<input id="vault-passphrase" type="password"
  autocomplete="new-password" minlength="20" maxlength="512" required></label>
  <label>Gjenta passordet<input id="vault-confirm" type="password"
@@ -19,7 +20,7 @@ export function staticVaultPageHTML(){
  </form>
  <section class="vault-open"><h2>Åpne en kryptert fil</h2>
  <form id="vault-decrypt-form" class="vault-form">
- <label>Kryptert fil (.vault.json)<input id="vault-locked" type="file" accept=".json,application/json" required></label>
+ ${fileFieldHTML({id:"vault-locked",label:"Kryptert fil (.vault.json)",accept:".json,application/json",required:true})}
  <label>Passord<input id="vault-unlock-passphrase" type="password" autocomplete="current-password" maxlength="512" required></label>
  <button type="submit" class="btn">Lås opp og last ned</button>
  <p id="vault-decrypt-status" role="status" aria-live="polite"></p>
