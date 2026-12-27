@@ -51,7 +51,7 @@ test("blocked and broken storage never stops a page",()=>{
 test("every page has a next step, in the order to learn in",()=>{
   let part="utstyr";const seen=[];
   while(NEXT[part]){seen.push(part);assert.match(nextHTML(part),/Neste: /);part=NEXT[part].part}
-  assert.deepEqual(seen,["utstyr","oppsett","vedlikehold","teknikk","ovelser","planlegg","eksamen","forstehjelp","gass"]);
+  assert.deepEqual(seen,["utstyr","oppsett","vedlikehold","teknikk","ovelser","planlegg","eksamen","forstehjelp","gass","rebreather"]);
   assert.deepEqual([...DIVE_PARTS].sort(),[...seen].sort());
 });
 

@@ -14,7 +14,8 @@ export const NEXT={
   planlegg:{part:"eksamen",name:"Øv til eksamen",why:"Sjekk at utstyr, teknikk og planlegging sitter før teoriprøven."},
   eksamen:{part:"forstehjelp",name:"Førstehjelp",why:"Alle som dykker bør kunne hjelpe når noe går galt."},
   forstehjelp:{part:"gass",name:"Nitrox og gassblanding",why:"Rent oksygen kjenner du nå. Se hva mer oksygen i dykkeflaska endrer."},
-  gass:{href:"#/diverse/diving",name:"Dykkekartet",why:"Finn stedet for neste dykk, og loggfør det etterpå."}
+  gass:{part:"rebreather",name:"Rebreather",why:"Etter gassene kan du se et apparat som puster den samme gassen om igjen."},
+  rebreather:{href:"#/diverse/diving",name:"Dykkekartet",why:"Finn stedet for neste dykk, og loggfør det etterpå."}
 };
 export function nextHTML(part){
   const next=NEXT[part];

@@ -31,7 +31,10 @@ export const DIVE_SECTIONS=[
     points:["HLR med takt og animasjon","Oksygenkofferten steg for steg","Alarmkort til utskrift"]},
   {id:"gass",short:"Nitrox",depth:30,show:"Flaske",turn:2.55,title:"Nitrox og gassblanding",part:"gass",route:"/dykking/gass",action:"Åpne nitrox",
     lead:"Gassene, grensene og regnestykkene bak nitrox, for deg som går blenderkurs.",
-    points:["Maksdybde og oksygentrykk","Deltrykksblanding, trinn for trinn på papiret","Brannfare, rent utstyr og analyse"]}
+    points:["Maksdybde og oksygentrykk","Deltrykksblanding, trinn for trinn på papiret","Brannfare, rent utstyr og analyse"]},
+  {id:"rebreather",short:"Rebreather",depth:35,show:"Flaske",turn:3.14,title:"Rebreather",part:"rebreather",route:"/dykking/rebreather",action:"Se hvordan den virker",
+    lead:"Pusten går i ring i stedet for ut i vannet. Se hva som skiller den fra vanlig utstyr.",
+    points:["Gassen rundt i løkka, i 3D","Åpent, halvlukket og lukket system","Farene, bailout og kurs"]}
 ];
 
 /** Pressure in bar and what is left of one litre of surface air at a depth in metres. */

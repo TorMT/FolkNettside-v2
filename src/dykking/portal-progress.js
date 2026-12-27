@@ -63,7 +63,8 @@ export function progressOf(storage=storageOrNull()){
     planlegging:line("Du har laget en plan",portal.plan),
     eksamen:line(right===1?"1 spørsmål riktig":`${right} spørsmål riktige`,tried),
     forstehjelp:line("Du har vært her",seen("forstehjelp")),
-    gass:line("Du har vært her",seen("gass"))
+    gass:line("Du har vært her",seen("gass")),
+    rebreather:line("Du har vært her",seen("rebreather"))
   };
 }
 /** Where to go on: {href,text} or null for a first visit. */

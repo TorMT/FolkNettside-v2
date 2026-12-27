@@ -28,6 +28,7 @@ const ROUTES={
   "/dykking/planlegg":["dykking"],
   "/dykking/eksamen":["dykking"],
   "/dykking/gass":["dykking"],
+  "/dykking/rebreather":["dykking"],
   "/diverse/bilder":["photo-feed"],
   "/diverse/diving":["dive-map"],
   "/diverse/dive-map":["dive-map"],
