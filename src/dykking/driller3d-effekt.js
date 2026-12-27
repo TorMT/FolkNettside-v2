@@ -145,3 +145,49 @@ export function createSilt(T,floor){
     dispose(){map.dispose();puffs.forEach(p=>p.sprite.material.dispose())},
   };
 }
+
+/** A straight arrow between two points, drawn over everything. */
+export function createArrow(T,colour,{radius=.011,head=.07}={}){
+  const material=new T.MeshBasicMaterial({color:colour,depthTest:false,depthWrite:false,transparent:true,toneMapped:false});
+  const shaft=new T.Mesh(new T.CylinderGeometry(radius,radius,1,10).translate(0,.5,0),material);
+  const tip=new T.Mesh(new T.ConeGeometry(head*.45,head,18).translate(0,-head/2,0),material);
+  const group=new T.Group();group.add(shaft,tip);shaft.renderOrder=tip.renderOrder=7;
+  const up=new T.Vector3(0,1,0),way=new T.Vector3();
+  return {group,material,
+    update(from,to){
+      way.subVectors(to,from);const length=way.length();
+      group.visible=length>head*.6;
+      if(!group.visible)return;
+      group.position.copy(from);group.quaternion.setFromUnitVectors(up,way.normalize());
+      shaft.scale.y=Math.max(.001,length-head*.8);tip.position.y=length;
+    },
+    dispose(){shaft.geometry.dispose();tip.geometry.dispose();material.dispose()},
+  };
+}
+/** A bent arrow: round `centre` in the plane of `a` and `b`, from angle `from` to angle `to`. */
+export function createBend(T,colour,{radius=.011,head=.08}={}){
+  const arrow=createArrow(T,colour,{radius,head});
+  const material=arrow.material,cord=createCord(T,{radius,points:24,material});
+  cord.mesh.renderOrder=7;
+  const group=new T.Group();group.add(cord.mesh,arrow.group);
+  return {group,material,
+    update(centre,a,b,size,from,to){
+      group.visible=Math.abs(to-from)>.12;
+      if(!group.visible)return;
+      const at=t=>centre.clone().addScaledVector(a,Math.cos(t)*size).addScaledVector(b,Math.sin(t)*size);
+      cord.update([...Array(9)].map((_,i)=>at(from+(to-from)*i/8*.92)));
+      arrow.update(at(from+(to-from)*.9),at(to));
+    },
+    dispose(){cord.mesh.geometry.dispose();arrow.dispose()},
+  };
+}
+/** Air inside a body, seen through it: a soft glowing egg, brightest at the edge. */
+export function createGlow(T,colour="#ffb35c"){
+  const geometry=new T.SphereGeometry(1,32,20);
+  const material=new T.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,uniforms:{tint:{value:new T.Color(colour)}},
+    vertexShader:`varying vec3 vN,vV;void main(){vec4 w=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=-w.xyz;gl_Position=projectionMatrix*w;}`,
+    fragmentShader:`uniform vec3 tint;varying vec3 vN,vV;void main(){float rim=pow(1.-abs(dot(normalize(vN),normalize(vV))),1.6);
+      gl_FragColor=linearToOutputTexel(vec4(tint,.42+rim*.55));}`});
+  const mesh=new T.Mesh(geometry,material);mesh.renderOrder=6;
+  return {mesh,dispose(){geometry.dispose();material.dispose()}};
+}

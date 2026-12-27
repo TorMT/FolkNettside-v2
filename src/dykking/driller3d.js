@@ -10,8 +10,9 @@ import {ventil3d} from "./driller3d-ventil.js";
 import {maske3d,maskSpace,waterUnder} from "./driller3d-maske.js";
 import {smb3d} from "./driller3d-smb.js";
 import {frosk3d,flutter3d} from "./driller3d-spark.js";
+import {trim3d,stjerne3d} from "./driller3d-stilling.js";
 
-export const DRILLS_3D={gassdeling:gass3d,maske:maske3d,ventil:ventil3d,smb:smb3d,frosk:frosk3d,flutter:flutter3d};
+export const DRILLS_3D={gassdeling:gass3d,maske:maske3d,ventil:ventil3d,smb:smb3d,frosk:frosk3d,flutter:flutter3d,trim:trim3d,stjerne:stjerne3d};
 /** Hose lengths in metres: the giver's long one, an ordinary primary and the reserve. They never change. */
 export const HOSE={long:1.6,main:1.05,short:.7};
 const SEGMENTS=44,HOSE_RADIUS=.011,LEAD=.2;
@@ -149,8 +150,8 @@ export async function createCast(T,drill,{data}={}){
   };
 
   function apply(state,clock=0){
-    const s=state,bodies=letters.map((p,i)=>({position:s[`${p}Pos`],yaw:s[`${p}Yaw`],pitch:s[`${p}Pitch`],
-      roll:s[`${p}Roll`]||0,clock,breath:drill.breathing?.(s,clock)??breath(clock+i*2.2),phase:i*2.3,legs:drill.legs?.(s,clock,i),twist:24*(s[`${p}R`].give||0)+9*(s[`${p}Main`].other||0)+9*(s[`${p}R`].clasp||0)}));
+    const s=state,bodies=letters.map((p,i)=>({position:drill.lift?[s[`${p}Pos`][0],s[`${p}Pos`][1]+drill.lift(s,clock),s[`${p}Pos`][2]]:s[`${p}Pos`],yaw:s[`${p}Yaw`],pitch:s[`${p}Pitch`],
+      roll:s[`${p}Roll`]||0,clock,breath:drill.breathing?.(s,clock)??breath(clock+i*2.2),phase:i*2.3,legs:drill.legs?.(s,clock,i),twist:drill.still?0:24*(s[`${p}R`].give||0)+9*(s[`${p}Main`].other||0)+9*(s[`${p}R`].clasp||0)}));
     divers.forEach((d,i)=>d.body(bodies[i]));
     // Where each diver looks, then the body once more with the head turned there.
     const eyes=divers.map((d,i)=>{
