@@ -1,0 +1,127 @@
+// Breathing, and up and down a line, in 3D: what the air does to where you are.
+// The texts come from driller-andre.js.
+import {diver,hand,cam,SUITS,comma} from "./driller3d-felles.js";
+import {mirror} from "./driller3d-spark.js";
+import {gasFor} from "./driller-andre.js";
+import {volumeAt} from "./dive-physics.js";
+import {breath} from "./driller-core.js";
+import {createArrow,createCord,createDashes,createGlow,createMarks} from "./driller3d-effekt.js";
+
+const bent=[.11,-.01,-.495,.1,.3,-.52,0,.2,-.98,0,.98,.2,0];
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+// ---- Breathing ----
+/** Lung fill 0 to 1 and height over the start, in metres. In the rhythm the height lags behind the breath. */
+export function breathingAt(s,clock){
+  return {lung:lerp(s.lung,.5+.5*breath(clock),s.rhythm),rise:lerp(s.rise,-.2*breath(clock-1.2),s.rhythm)};
+}
+export const pust3d={
+  id:"pust",crew:[SUITS[0]],
+  legs:()=>[bent,mirror(bent)],
+  breathing:(s,clock)=>(breathingAt(s,clock).lung-.5)*3,
+  lift:(s,clock)=>breathingAt(s,clock).rise,
+  fit:([d])=>[d.from("Hode",0,.1,.9),d.at("FotV"),d.from("Hofte",0,0,-1.2)],
+  own(s,{divers,V,clock}){
+    const d=divers[0],{lung,rise}=breathingAt(s,clock);
+    return {places:{body:{p:V(0,0,-.1)}},extra:{lung,rise,chest:d.from("Bryst",0,-.015,.27),turn:d.quat("Bryst"),mouth:d.at("Feste munn"),centre:d.from("Hofte",0,0,0)}};
+  },
+  props(T){
+    const group=new T.Group(),V=T.Vector3;
+    const lungs=[createGlow(T),createGlow(T)],pipe=createCord(T,{colour:"#ffb35c",radius:.011,points:16});
+    pipe.mesh.material.depthTest=false;pipe.mesh.renderOrder=6;
+    const level=createDashes(T,{radius:.008,opacity:.85,count:40}),way=createArrow(T,"#ffb35c",{radius:.014,head:.1});
+    group.add(...lungs.map(l=>l.mesh),pipe.mesh,level.mesh,way.group);
+    return {group,
+      update(pose){
+        const {lung,rise,chest,turn,mouth,centre}=pose.extra;
+        lungs.forEach((l,i)=>{
+          const size=.55+lung*.65;
+          l.mesh.position.set((i?-1:1)*(.035+.04*size),0,-.02).applyQuaternion(turn).add(chest);
+          l.mesh.quaternion.copy(turn);l.mesh.scale.set(.062*size,.075*size,.14*(.75+lung*.35));
+        });
+        pipe.update([chest.clone().add(new V(0,.01,.12).applyQuaternion(turn)),chest.clone().add(new V(0,.02,.34).applyQuaternion(turn)),mouth]);
+        // The height the diver started at, and how far from it they are.
+        level.update(new V(0,0,-1.45),new V(0,0,1.55));
+        way.update(new V(0,0,1.3),new V(0,rise,1.3));
+      },
+      dispose(){[...lungs,pipe,level,way].forEach(o=>o.dispose())},
+    };
+  },
+  views:[{id:"siden",name:"Fra siden",on:"centre",az:-90,el:3,d:3.6},{id:"foran",name:"Skrått foran",on:"centre",az:-45,el:12,d:3.4}],
+  base:{...diver("a",{yaw:0,pitch:3}),aR:hand("rest"),aL:hand("rest"),cam:cam("body",-90,3,3.6),slice:0,ok:0,vent:0,water:0,purge:0,
+    lung:.5,rise:0,rhythm:0,fog:.07},
+  steps:[
+    {see:[],keys:[{}],move:1},
+    {see:[],keys:[{lung:1},{rise:.45}],move:1.5},
+    {see:[],keys:[{lung:0},{rise:-.3}],move:1.7},
+    {see:[],keys:[{lung:.5,rise:0,rhythm:1}],move:1.4,hold:12},
+  ],
+  hud:(s,env)=>{const l=env.extra?.lung??s.lung;return l>.66?"Fulle lunger: litt positiv":l<.34?"Tomme lunger: litt negativ":"Halvfulle lunger: nøytral"},
+};
+
+// ---- Up and down the line ----
+/** Metres of water over the hips at 9 m, and where the line stands. */
+const DEEP=9,LINE={x:-.04,z:1.0};
+export const linje3d={
+  id:"linje",crew:[SUITS[0]],surface:DEEP,
+  legs:()=>[bent,mirror(bent)],
+  lift:s=>DEEP-s.depth,
+  fit:([d])=>[d.from("Hode",0,.1,.95),d.at("FotV"),d.from("Hofte",0,0,-1.15)],
+  own(s,{divers,V,clock}){
+    const d=divers[0],turn=d.quat("Bryst"),dir=(x,y,z)=>V(x,y,z).applyQuaternion(turn);
+    const hold=d.from("Bryst",-.08,-.21,.92);
+    const grip=V(LINE.x-.035,hold.y,LINE.z-.035);
+    // The inflator hangs from the left shoulder, and is lifted high to let air out.
+    const shoulder=d.from("Bryst",.12,.05,.44);
+    const rest=d.from("Bryst",.15,-.15,.56),high=shoulder.clone().add(V(.12,.44,.12));
+    const tip=rest.clone().lerp(high,s.dump);
+    const hands={
+      R:{w:1,p:grip,fingers:dir(.8,.1,.5),palm:dir(.6,0,-.7),shape:"grep",elbow:V(-.9,-.6,-.2).applyQuaternion(d.q)},
+      L:{w:s.dump,p:tip.clone().add(V(0,-.05,-.01)),fingers:V(-.3,.9,.3),palm:dir(-1,0,0),shape:"grep",elbow:V(1,-.2,.1).applyQuaternion(d.q)},
+    };
+    const emit=s.dump>.85?[{id:"dump",p:tip.clone().add(V(0,.05,0)),rate:60,size:.015,spread:.025}]:[];
+    const litres=volumeAt(s.gas,s.depth),centre=d.from("Hofte",0,0,0);
+    return {hands:[hands],emit,places:{body:{p:centre.clone().add(V(0,.06,.18))}},
+      extra:{litres,shoulder,tip,grip,centre,turn,wing:d.from("Bryst",0,.2,.14),low:d.from("Bryst",.13,-.11,.3)}};
+  },
+  props(T,{sea,cast}){
+    const group=new T.Group(),V=T.Vector3;
+    // Our own inflator, since the one on the model cannot move.
+    for(const name of ["Inflator","Inflatorknapp","Inflatorslange"])for(const mesh of cast.divers[0].meshes[name]||[])mesh.visible=false;
+    const rubber=sea.patch(new T.MeshStandardMaterial({color:"#171b20",roughness:.6}),.3);
+    const metal=sea.patch(new T.MeshStandardMaterial({color:"#c9d5dc",roughness:.35,metalness:.4}),.3);
+    const hose=createCord(T,{radius:.022,points:32,sides:10,material:rubber});
+    const end=new T.Mesh(new T.CylinderGeometry(.027,.024,.11,16),metal);
+    const button=new T.Mesh(new T.SphereGeometry(.014,12,8),new T.MeshBasicMaterial({color:"#ffb35c",toneMapped:false}));
+    button.position.set(0,.06,0);end.add(button);
+    const wing=createGlow(T),rope=createCord(T,{colour:"#f4f7f8",radius:.009,points:48});
+    rope.update([new V(LINE.x,-4,LINE.z),new V(LINE.x,3,LINE.z),new V(LINE.x,DEEP+.2,LINE.z)]);
+    const marks=createMarks(T,[5,6,7,8,9].map(m=>({text:`${m} m`,y:DEEP-m-.14,x:LINE.x,z:LINE.z,dx:0,dz:.3})));
+    group.add(hose.mesh,end,wing.mesh,rope.mesh,marks.group);
+    const up=new V(0,1,0);
+    return {group,
+      update(pose){
+        const {shoulder,tip,low,litres,wing:at,turn}=pose.extra;
+        const way=tip.clone().sub(shoulder).normalize();
+        hose.update([shoulder,shoulder.clone().lerp(low,.6),low.clone().lerp(tip,.5),tip.clone().addScaledVector(way,-.04)]);
+        end.position.copy(tip);end.quaternion.setFromUnitVectors(up,way.y<.2?up:way);
+        // The air in the wing. It is drawn with more change than the litres, so that it can be seen.
+        const size=Math.max(.35,Math.min(1.7,1+(litres-6)*.55));
+        wing.mesh.position.copy(at);wing.mesh.quaternion.copy(turn);
+        wing.mesh.scale.set(.19*size,.07*size,.16*size);
+      },
+      dispose(){[hose,wing,rope,marks].forEach(o=>o.dispose());end.geometry.dispose();button.geometry.dispose();button.material.dispose();rubber.dispose();metal.dispose()},
+    };
+  },
+  views:[{id:"siden",name:"Fra siden",on:"centre",az:-90,el:3,d:3.6},{id:"foran",name:"Skrått foran",on:"centre",az:-48,el:10,d:3.5}],
+  base:{...diver("a",{yaw:0,pitch:14}),aR:hand("rest"),aL:hand("rest"),cam:cam("body",-80,3,3.7),slice:0,ok:0,vent:0,water:0,purge:0,
+    depth:DEEP,gas:gasFor(6,DEEP),dump:0,fog:.07},
+  steps:[
+    {see:[],keys:[{}],move:1},
+    {see:[],keys:[{depth:7.8,aLook:{ahead:0,other:0,up:1,hand:0},aPitch:24}],move:2.8},
+    {see:[],keys:[{dump:1,aPitch:34,cam:cam("body",-66,5,3.4)},{gas:gasFor(6,7.8)},{}],move:1.2,hold:2.2},
+    {see:[],keys:[{dump:0},{depth:6,cam:cam("body",-80,3,3.7)}],move:2},
+    {see:[],keys:[{dump:1,aPitch:30},{gas:gasFor(6,6)},{dump:0,aPitch:12,aLook:{ahead:1,other:0,up:0,hand:0}}],move:1.2,hold:4},
+  ],
+  hud:s=>`${comma(s.depth)} m, ${comma(volumeAt(s.gas,s.depth))} liter luft i vesten`,
+};
