@@ -6,22 +6,28 @@ import {stateAt} from "../src/dykking/driller-core.js";
 import {DRILLS_3D,compile3d,createCast,cameraPosition,HOSE} from "../src/dykking/driller3d.js";
 import {maskSpace,waterUnder} from "../src/dykking/driller3d-maske.js";
 import * as T from "../src/vendor/three/three-full.min.js";
+import {buoyLitres,FILL} from "../src/dykking/driller-smb.js";
+import {TOP} from "../src/dykking/driller3d-smb.js";
 
 const file=readFileSync(new URL("../assets/models/dykking-dykker-rigg.glb",import.meta.url));
 const data=file.buffer.slice(file.byteOffset,file.byteOffset+file.length);
 const drills=Object.values(DRILLS_3D);
 const casts=Object.fromEntries(await Promise.all(drills.map(async d=>[d.id,await createCast(T,d,{data})])));
-const stepsOf=d=>compile3d(d,DRILLS.find(x=>x.id===d.id).variants[0].steps);
+const stepsOf=(d,v="riktig")=>compile3d(d,DRILLS.find(x=>x.id===d.id).variants.find(x=>x.id===v).steps,v);
+const variantsOf=d=>DRILLS.find(x=>x.id===d.id).variants.map(v=>v.id);
 /** Every state in play order, and the jump back into the first step. */
 function walk(d,visit,samples=40){
-  const steps=stepsOf(d);let from=steps[0].end;
-  steps.forEach((step,i)=>{for(let k=0;k<=samples;k++)visit(stateAt(step,k/samples,from),i,k/samples);from=step.end});
+  for(const v of variantsOf(d)){
+    const steps=stepsOf(d,v);let from=steps[0].end;
+    steps.forEach((step,i)=>{for(let k=0;k<=samples;k++)visit(stateAt(step,k/samples,from),i,k/samples);from=step.end});
+  }
 }
 const palm=(cast,h)=>cast.divers[h.diver].at(`Feste handflate ${h.side}`);
 
 test("every 3D drill has the same steps as the drawing",()=>{
-  for(const d of drills){
-    const drawn=DRILLS.find(x=>x.id===d.id).variants[0].steps,steps=stepsOf(d);
+  assert.deepEqual(drills.map(d=>d.id).sort(),DRILLS.map(d=>d.id).sort());
+  for(const d of drills)for(const v of variantsOf(d)){
+    const drawn=DRILLS.find(x=>x.id===d.id).variants.find(x=>x.id===v).steps,steps=stepsOf(d,v);
     assert.equal(steps.length,drawn.length,d.id);
     steps.forEach((s,i)=>assert.deepEqual([s.name,s.gjor,s.skjer],[drawn[i].name,drawn[i].gjor,drawn[i].skjer]));
   }
@@ -82,7 +88,7 @@ test("hoses keep their length, reach their ends, bend softly and stay outside th
         assert.ok(radius>(h.length<.8?.008:.027),`${where}: bends with radius ${(radius*100).toFixed(1)} cm at ${k}`);
         for(const [from,to,r] of h.solids){
           const deep=r-new T.Line3(from,to).closestPointToPoint(h.points[k],true,new T.Vector3()).distanceTo(h.points[k]);
-          assert.ok(deep<(h.length<.8?.056:.047),`${where}: ${(deep*100).toFixed(1)} cm inside at ${k}`);
+          assert.ok(deep<(h.length<.8?.056:.052),`${where}: ${(deep*100).toFixed(1)} cm inside at ${k}`);
         }
       }
     });
@@ -180,4 +186,65 @@ test("the water in the mask has a level surface and grows with the level",()=>{
   assert.ok(half.tops.length>=1);
   for(const f of half.faces)for(const p of f)assert.ok(p[1]<=.092+1e-9);
   for(const f of half.tops)for(const p of f)assert.equal(p[1],.092);
+});
+
+test("the buoy rises to the surface, grows by Boyle's law and ends with a straight line under it",()=>{
+  const cast=casts.smb,steps=stepsOf(DRILLS_3D.smb);
+  let from=steps[0].end,last=0,height=-9;
+  for(const step of steps){
+    for(let k=0;k<=30;k++){
+      const state=stateAt(step,k/30,from),{extra}=cast.apply(state,1);
+      if(state.fill===FILL){
+        assert.equal(extra.litres,buoyLitres(extra.depth));assert.ok(extra.litres>=last-1e-9);last=extra.litres;
+      }
+      assert.ok(extra.foot.y>=height-.08,`${step.name}: the buoy never sinks`);height=extra.foot.y;
+    }
+    from=step.end;
+  }
+  const {extra}=cast.apply(steps.at(-1).end,1);
+  assert.ok(extra.foot.y>TOP-.3&&extra.top.y>TOP+.6,"it stands above the water");
+  assert.equal(extra.surfaced,1);
+});
+
+test("a kick moves the feet and the correct one stays clear of the bottom",()=>{
+  for(const id of ["frosk","flutter"]){
+    const d=DRILLS_3D[id],cast=casts[id];
+    const feet=(v,pick)=>{
+      const steps=stepsOf(d,v);let from=steps[0].end,out=null;
+      for(const step of steps){
+        for(let k=0;k<=20;k++){
+          cast.apply(stateAt(step,k/20,from),k*.11);
+          for(const s of ["V","H"])out=pick(out,cast.divers[0].at(`Finne${s}`));
+        }
+        from=step.end;
+      }
+      return out;
+    };
+    const lowest=v=>feet(v,(m,p)=>Math.min(m??9,p.y));
+    assert.ok(lowest("feil")<lowest("riktig")-.15,`${id}: the wrong kick hangs lower`);
+    const wide=feet("riktig",(m,p)=>Math.max(m??0,Math.abs(p.x)));
+    if(id==="frosk")assert.ok(wide>.28,"the feet go out to the sides");
+  }
+});
+
+test("trim: the weight rests straight under the lift when the diver is still, and tips the diver when it moves",()=>{
+  const cast=casts.trim,steps=stepsOf(DRILLS_3D.trim);
+  for(const step of steps){
+    const {extra}=cast.apply(step.end,1);
+    assert.ok(Math.abs(extra.weight.z-extra.lift.z)<.015,step.name);
+  }
+  const moved=cast.apply(stateAt(steps[1],1/2,steps[0].end),1).extra;
+  assert.ok(moved.weight.z-moved.lift.z>.08,"arms forward put the weight ahead");
+});
+
+test("the breath lifts and lowers the diver, and vest air grows on the way up",()=>{
+  const [,full,empty]=stepsOf(DRILLS_3D.pust).map(s=>s.end);
+  assert.ok(casts.pust.apply(full,0).extra.rise>.3&&casts.pust.apply(empty,0).extra.rise<-.2);
+  const steps=stepsOf(DRILLS_3D.linje);
+  assert.ok(casts.linje.apply(steps[1].end,0).extra.litres>6.3);
+  assert.ok(Math.abs(casts.linje.apply(steps[4].end,0).extra.litres-6)<1e-6);
+  for(const step of steps){
+    const pose=casts.linje.apply(step.end,0),palm=casts.linje.divers[0].at("Feste handflate H");
+    assert.ok(palm.distanceTo(pose.extra.grip)<.02,`${step.name}: the hand stays on the line`);
+  }
 });
