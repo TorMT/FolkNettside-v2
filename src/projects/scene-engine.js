@@ -6,6 +6,7 @@ import {
   MeshoptDecoder,toCreasedNormals,mergeVertices
 } from "../vendor/three/three-scene.min.js";
 import {sceneLabels,findPart} from "./scene-config.js";
+import {assemblyPlan,buildMoves,offsetAt,matchParts,mainAxis,stepAmount,chainAt,toScene,ramp} from "./scene-assembly.js";
 
 const FOV=26,DISTANCE=9,HALF=Math.tan(FOV/2*Math.PI/180)*DISTANCE;
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -17,6 +18,10 @@ const pause=()=>new Promise(resolve=>setTimeout(resolve));
 // follow: how far a lit part moves to the middle, 0 to 1. narrowFit: the share of the height a model may fill on phones.
 // labelRows: callouts stand in a row over and under a long model instead of at its sides.
 // surface: {material(material,{unit}),frame(seconds)} lets a page give the materials its own finish.
+// assembly: the parts leave in the order and along the axes they were fitted (scene-assembly.js), and the opened
+// model is kept inside free(), the {left,right,top,bottom} margins in pixels that text and buttons take.
+// whole: a motion is shown with the whole model inside free(), without moving in on the part (the front page).
+// Without it the parts scatter from the middle, which the diving pages rely on.
 // sway: the model rocks this many radians to each side instead of turning all the way round.
 /** Reads the GLB into one mesh per part, centred and scaled to a longest side of 2. */
 async function loadParts(scene){
@@ -71,11 +76,12 @@ async function loadParts(scene){
     const sides=part.geometry.boundingBox.getSize(new Vector3()).toArray().sort((a,b)=>b-a);
     part.size=sides[0]*sides[1];
   }
-  parts.unit=scale;
+  Object.assign(parts,{unit:scale,centre,up:details?.up||scene.up,details});
   return parts;
 }
 
-export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>({x:0,y:0}),textEdge=()=>0,alwaysLabels=false,keepParts=false,sway=0,follow=.85,narrowFit=.42,labelRows=false,surface=null}={}){
+export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>({x:0,y:0}),textEdge=()=>0,alwaysLabels=false,keepParts=false,sway=0,follow=.85,narrowFit=.42,labelRows=false,surface=null,
+  assembly=false,free=null,whole=false,onMotion=()=>{}}={}){
   // Fails here, before any download, when the browser has no WebGL.
   const renderer=new WebGLRenderer({canvas,antialias:true,alpha:true});
   let parts;
@@ -101,7 +107,8 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     if(!materials.has(id))materials.set(id,new MeshStandardMaterial({color:part.color,metalness:part.metalness,roughness:part.roughness,
       transparent:part.opacity<1,opacity:part.opacity,depthWrite:part.opacity===1,side:DoubleSide}));
     const mesh=new Mesh(part.geometry,materials.get(id)),centre=part.geometry.boundingBox.getCenter(new Vector3());
-    mesh.userData={centre,base:mesh.material,lag:(index*.37)%1,
+    mesh.userData={centre,base:mesh.material,lag:(index*.37)%1,legs:null,offset:[0,0,0],shift:new Vector3(),
+      box:part.geometry.boundingBox,
       radius:part.geometry.boundingBox.getSize(new Vector3()).length()/2,
       // Parts move away from the middle, with a small spread so parts on one axis separate too.
       away:centre.clone().multiplyScalar(1.05).add(new Vector3(0,((index*7)%5-2)*.09,((index*3)%5-2)*.06))};
@@ -110,6 +117,23 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
   });
   if(surface)for(const material of materials.values())surface.material(material,{unit:parts.unit});
   const labels=sceneLabels(parts,scene.labels);
+  // The drawing's own coordinates (its unit, its up axis) as the scene's.
+  const point3=values=>toScene(values,parts.up).map((value,i)=>(value-parts.centre.getComponent(i))*parts.unit);
+  const length3=values=>toScene(values,parts.up).map(value=>value*parts.unit);
+  const context=new Set(assembly?matchParts(parts,scene.context||[]):[]);
+  if(assembly){
+    const boxes=parts.map((part,i)=>({name:part.name,label:part.label,min:meshes[i].userData.box.min.toArray(),max:meshes[i].userData.box.max.toArray()}));
+    const own=boxes.map((box,i)=>i).filter(i=>!context.has(i));
+    const plan=assemblyPlan(own.map(i=>boxes[i]),{moves:buildMoves(parts.details,parts.up),
+      overrides:(scene.assembly||[]).map(item=>({...item,move:length3(item.move)}))});
+    for(const mesh of meshes)mesh.userData.legs=[];
+    own.forEach((i,at)=>{meshes[i].userData.legs=plan[at]});
+    meshes.forEach((mesh,i)=>{mesh.userData.context=context.has(i)});
+  }
+  // How much the see-through surroundings show: 1 while the model is opened or at work.
+  let aside=0;
+  const faint=new MeshStandardMaterial({color:0x8fa3b0,transparent:true,opacity:.11,roughness:.8,depthWrite:false,side:DoubleSide});
+  let motion=[];
   // The line of a callout ends on the part itself: the point of its surface nearest its middle.
   if(alwaysLabels)for(const {index} of labels){
     const {userData:data,geometry}=meshes[index],points=geometry.getAttribute("position"),spot=new Vector3();
@@ -124,15 +148,141 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
   let width=0,height=0,pixelRatio=1,quality=1,rest=0,frames=0,average=16,last=0,timer=0,request=0;
   let age=reduced?1:0,yaw=0,tilt=0,spin=0,apart=0,wanted=0,focused=-1,zoom=0,zoomTo=1;
   let goal=null,swayAge=0;
+  let playing=false,once=false,current=-1,clock=0,weight=0;
   let pointer=[0,0],look=[0,0],dragging=null,visible=true,disposed=false,callouts=[];
   const focusPoint=new Vector3(),point=new Vector3();
 
+  /** The working motions of the scene, ready to be run: parts found, axes and pivots in scene coordinates. */
+  function createMotion(list){
+    const sum=new Box3();
+    const around=indices=>{sum.makeEmpty();for(const i of indices)sum.union(meshes[i].userData.box);return sum};
+    return list.map(item=>{
+      const moving=new Set(),steps=[];
+      for(const step of item.steps){
+        const indices=matchParts(parts,step.parts);
+        if(!indices.length)continue;
+        const pin=typeof step.pivot==="string"?matchParts(parts,[step.pivot]):[];
+        const pinBox=pin.length?around(pin).clone():null,box=around(indices);
+        const ready={...step,indices,pivot:Array.isArray(step.pivot)?new Vector3(...point3(step.pivot)):(pinBox||box).getCenter(new Vector3())};
+        if(step.kind==="move")ready.move=length3(step.move);
+        if(step.axis){
+          const about=pinBox||box,own={min:about.min.toArray(),max:about.max.toArray()};
+          ready.axis=new Vector3(...(step.axis==="auto"?mainAxis(own):toScene(step.axis,parts.up))).normalize();
+        }
+        if(step.kind==="beam")ready.beam=createBeam(ready.pivot,ready.axis,step.amount*parts.unit,box.getSize(new Vector3()));
+        else for(const i of indices)moving.add(i);
+        if(step.kind==="beam")for(const i of indices)moving.add(i);
+        if(step.kind==="advance"){ready.path=indices.map(i=>meshes[i].userData.centre);if(step.leave)ready.leave=length3(step.leave)}
+        steps.push(ready);
+      }
+      if(!steps.length)return null;
+      // The camera follows the project's own parts, not the surroundings that move with them.
+      const mine=[...moving].filter(i=>!context.has(i));
+      const reach=around(mine.length?mine:[...moving]),centre=reach.getCenter(new Vector3()),radius=reach.getSize(new Vector3()).length()/2;
+      return {...item,steps,moving,centre,radius,close:context.size||whole?1:item.zoom||1.8,marks:new Set(Array.isArray(item.mark)?matchParts(parts,item.mark):[]),ghosts:new Set(matchParts(parts,item.ghost))};
+    }).filter(Boolean);
+  }
+  /** Light drawn as thin shells that fade with the distance. */
+  function createBeam(from,axis,length,size){
+    const group=new Group(),width=Math.min(size.x||1,size.y||1,size.z||1)/2||.05;
+    const radius=Math.max(width,Math.max(size.x,size.y,size.z)/2),slices=7,around=40;
+    for(let slice=0;slice<slices;slice++){
+      const a=slice/slices,b=(slice+1)/slices,points=[],index=[];
+      for(const t of [a,b])for(let i=0;i<around;i++){
+        const angle=i/around*2*Math.PI,r=radius*.8+t*length*.17;
+        points.push(Math.cos(angle)*r,Math.sin(angle)*r,t*length);
+      }
+      for(let i=0;i<around;i++){const n=(i+1)%around;index.push(i,n,around+i,n,around+n,around+i)}
+      const geometry=new BufferGeometry();
+      geometry.setAttribute("position",new BufferAttribute(new Float32Array(points),3));geometry.setIndex(index);geometry.computeVertexNormals();
+      const material=new MeshStandardMaterial({color:0x000000,emissive:0xfff3d6,emissiveIntensity:1,transparent:true,opacity:0,depthWrite:false,side:DoubleSide,blending:2,roughness:1});
+      const shell=new Mesh(geometry,material);
+      shell.userData.strength=.3*Math.pow(1-a,1.6)+.015;shell.renderOrder=3;
+      group.add(shell);
+    }
+    group.position.copy(from);group.quaternion.setFromUnitVectors(new Vector3(0,0,1),axis);group.visible=false;
+    model.add(group);
+    return group;
+  }
+  const spinBy=model.quaternion.clone();
+  /** Puts every mesh where the slider and the running motion want it. */
+  function arrange(){
+    for(const mesh of meshes){
+      const data=mesh.userData;
+      offsetAt(data.legs,apart,data.offset);
+      data.shift.set(0,0,0);mesh.quaternion.identity();mesh.visible=true;
+    }
+    const running=motion[current];
+    if(running&&weight>0){
+      const phase=reduced?.89:(clock%running.seconds)/running.seconds;
+      for(const step of running.steps){
+        if(step.kind==="turn"||step.kind==="swing"){
+          const angle=step.kind==="turn"
+            ?reduced?0:clamp(clock-step.from*running.seconds,0,1e6)*step.amount*2*Math.PI
+            :stepAmount(step,phase)*step.amount*Math.PI/180*weight;
+          if(!angle)continue;
+          spinBy.setFromAxisAngle(step.axis,angle);
+          for(const i of step.indices){
+            const mesh=meshes[i],{shift}=mesh.userData;
+            // Turning about the pivot: what was already moved turns with it.
+            // A mesh turns about the origin: shift it so that the pivot stays where it is.
+            shift.sub(step.pivot).applyQuaternion(spinBy).add(step.pivot);
+            mesh.quaternion.premultiply(spinBy);
+          }
+          continue;
+        }
+        const amount=stepAmount(step,phase)*weight;
+        if(step.kind==="move")for(const i of step.indices){
+          const {shift}=meshes[i].userData;
+          shift.x+=step.move[0]*amount;shift.y+=step.move[1]*amount;shift.z+=step.move[2]*amount;
+        }
+        // Each goes along the places of the ones before it in the list.
+        else if(step.kind==="advance")for(let i=0;i<step.indices.length;i++){
+          const mesh=meshes[step.indices[i]],{shift,centre}=mesh.userData,{at,t,out,gone}=chainAt(i,step.places*amount);
+          const a=step.path[at],b=step.path[at+1]||a,leave=step.leave;
+          shift.x+=a.x+(b.x-a.x)*t-centre.x+(leave?leave[0]*out:0);
+          shift.y+=a.y+(b.y-a.y)*t-centre.y+(leave?leave[1]*out:0);
+          shift.z+=a.z+(b.z-a.z)*t-centre.z+(leave?leave[2]*out:0);
+          mesh.visible=!gone;
+        }
+      }
+    }
+    for(const item of motion)for(const step of item.steps){
+      if(!step.beam)continue;
+      const on=item===running?stepAmount(step,reduced?.89:(clock%item.seconds)/item.seconds)*weight:0;
+      step.beam.visible=on>.01;
+      for(const shell of step.beam.children)shell.material.opacity=shell.userData.strength*on;
+    }
+    for(const mesh of meshes){
+      const data=mesh.userData,{offset,shift}=data;
+      mesh.position.set(offset[0]+shift.x,offset[1]+shift.y,offset[2]+shift.z);
+    }
+  }
+  const stopMotion=()=>{playing=false;once=false;onMotion(false,current)};
+  function advanceMotion(step){
+    const running=motion[current];
+    if(!running){weight=0;return}
+    if(playing&&!reduced){
+      clock+=step;
+      if(once&&clock>=running.seconds){clock=running.seconds*.9999;playing=false;once=false;current=-1;weight=0;paint();onMotion(false,-1);return}
+    }
+    weight=reduced?1:Math.min(1,weight+step*2.5);
+  }
+
+  motion=createMotion(scene.motion||[]);
   const paint=()=>meshes.forEach((mesh,index)=>{
-    const data=mesh.userData;
-    if(index===focused){
+    const data=mesh.userData,running=motion[current];
+    const marked=running&&(running.marks.has(index)||(running.mark===true&&running.moving.has(index)));
+    if(index===focused||marked){
       data.lit??=lit(data.base);
       mesh.material=data.lit;mesh.renderOrder=1;
-    }else{mesh.material=focused<0||keepParts?data.base:ghost;mesh.renderOrder=0}
+      // The marked ones of many alike are what the eye follows, so they glow more.
+      data.lit.emissiveIntensity=running?.marks.has(index)?.95:keepParts?.5:.22;
+    }else{
+      const around=data.context&&aside>.5&&!running?.moving.has(index);
+      const seeThrough=(focused>=0&&!keepParts&&!running?.moving.has(index))||running?.ghosts.has(index);
+      mesh.material=around?faint:seeThrough?ghost:data.base;mesh.renderOrder=0;
+    }
   });
   const project=vector=>{point.copy(vector).project(camera);return [(point.x+1)/2*width,(1-point.y)/2*height]};
 
@@ -146,10 +296,71 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     }
     return true;
   }
-  function placeModel(){
+  const corner=new Vector3(),bounds={left:0,right:0,top:0,bottom:0};
+  let fitted=1,fitX=0,fitY=0;
+  // The side the opened model is longest along: a long one is laid across the free area, where there is most room.
+  const stretch=(()=>{
+    if(!assembly)return null;
+    const all=new Box3(),one=new Box3(),shift=[0,0,0];
+    for(const mesh of meshes){offsetAt(mesh.userData.legs,1,shift);all.union(one.copy(mesh.userData.box).translate(corner.fromArray(shift)))}
+    const sides=all.getSize(new Vector3()).toArray(),long=sides.indexOf(Math.max(...sides)),next=[...sides].sort((a,b)=>b-a)[1];
+    return sides[long]>next*1.6?new Vector3().setComponent(long,1):null;
+  })();
+  const roll=model.quaternion.clone(),forward=new Vector3(0,0,1);
+  let tipped=0;
+  const margins=()=>free?.(width<=760)||{left:textEdge()||12,right:12,top:12,bottom:12};
+  function lay(){
+    const open=ramp(apart,0,.5)*(1-zoom);
+    if(!stretch||open<=0){tipped=0;return}
+    corner.copy(stretch).applyEuler(model.rotation);
+    let angle=Math.atan2(corner.y,corner.x);
+    if(angle>Math.PI/2)angle-=Math.PI;else if(angle<-Math.PI/2)angle+=Math.PI;
+    const margin=margins(),steep=Math.atan2(Math.max(120,height-margin.top-margin.bottom),Math.max(120,width-margin.left-margin.right));
+    // Not when the long side points at the reader: its direction on the screen then says nothing.
+    tipped=((angle<0?-1:1)*steep*.75-angle)*open*ramp(Math.hypot(corner.x,corner.y),.2,.6);
+    model.quaternion.premultiply(roll.setFromAxisAngle(forward,tipped));
+  }
+  /** Keeps the model inside what the text leaves free of the canvas, and centres it there as it opens. */
+  function fit(step){
+    // A close-up leaves the frame on purpose; a motion seen whole (zoom 1 or less) is still kept inside.
+    const held=motion[current]?.close<=1.1?1:1-zoom;
+    if(held<.001){fitted=1;return}
+    // With surroundings, the frame closes in on the project's own parts as they open or start to work.
+    const margin=margins(),open=Math.max(ramp(apart,0,.18),context.size?aside:0),own=context.size&&open>0;
+    const unit=2*HALF/height,s=model.scale.x;
+    bounds.left=bounds.bottom=Infinity;bounds.right=bounds.top=-Infinity;
+    // In surroundings, a motion is framed on the parts that do it.
+    const acting=own&&apart<.01?motion[current]?.moving:null;
+    for(let at=0;at<meshes.length;at++){
+      const mesh=meshes[at];
+      if(own&&mesh.userData.context||!mesh.visible||acting&&!acting.has(at))continue;
+      const {min,max}=mesh.userData.box;
+      for(let i=0;i<8;i++){
+        corner.set(i&1?max.x:min.x,i&2?max.y:min.y,i&4?max.z:min.z).applyQuaternion(mesh.quaternion).add(mesh.position).applyEuler(model.rotation).multiplyScalar(s);
+        const near=DISTANCE/(DISTANCE-corner.z),x=corner.x*near,y=corner.y*near;
+        if(x<bounds.left)bounds.left=x;if(x>bounds.right)bounds.right=x;
+        if(y<bounds.bottom)bounds.bottom=y;if(y>bounds.top)bounds.top=y;
+      }
+    }
+    const west=(margin.left-width/2)*unit,east=(width/2-margin.right)*unit,south=(margin.bottom-height/2)*unit,north=(height/2-margin.top)*unit;
+    // Never larger than the model was drawn (surroundings aside), and smoothly from one frame to the next.
+    const by=Math.min(own?mix(1,acting?4.4:4,open):1,Math.max(.1,east-west)/(bounds.right-bounds.left),Math.max(.1,north-south)/(bounds.top-bounds.bottom));
+    const ease=reduced||fitted===0?1:1-Math.exp(-step*9);
+    fitted=mix(fitted,by,ease);
+    // Whole, the model stays where the page put it unless that is partly outside; opened, it goes to the middle.
+    const place=(at,low,high,from,to)=>mix(low-from*fitted>high-to*fitted?(low+high-(from+to)*fitted)/2:clamp(at,low-from*fitted,high-to*fitted),(low+high-(from+to)*fitted)/2,open);
+    const x=place(model.position.x,west,east,bounds.left,bounds.right),y=place(model.position.y,south,north,bounds.bottom,bounds.top);
+    fitX=mix(fitX,x-model.position.x,ease);fitY=mix(fitY,y-model.position.y,ease);
+    model.scale.multiplyScalar(mix(1,fitted,held));
+    model.position.x+=fitX*held;model.position.y+=fitY*held;
+  }
+  function placeModel(step){
     const tall=2*HALF,wide=tall*width/height,narrow=width<=760,enter=1-easeOut(Math.min(1,age)),shift=offset(narrow);
-    const spread=apart+enter*1.5;
-    for(const mesh of meshes)mesh.position.copy(mesh.userData.away).multiplyScalar(Math.max(0,spread-mesh.userData.lag*.25*enter));
+    if(assembly)arrange();
+    else{
+      const spread=apart+enter*1.5;
+      for(const mesh of meshes)mesh.position.copy(mesh.userData.away).multiplyScalar(Math.max(0,spread-mesh.userData.lag*.25*enter));
+    }
     for(const mesh of meshes){
       const data=mesh.userData;
       if(data.swellTo===undefined)continue;
@@ -157,14 +368,20 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
       mesh.scale.setScalar(data.swell);mesh.position.addScaledVector(data.centre,1-data.swell);
     }
     const base=narrow?Math.min(wide*.5*scene.view.mobileScale,tall*narrowFit):Math.min(tall*.5,wide*.29)*scene.view.scale;
-    model.scale.setScalar(base*(1-.45*enter)*(1-apart*(narrow?.4:.46)));
-    model.position.set(shift.x*wide,shift.y*tall-enter*tall*.45,0);
-    model.rotation.set(scene.view.pitch+tilt,scene.view.yaw+yaw+enter*2.4,0);
-    const mesh=meshes[focused];
-    zoom=mix(zoom,mesh?1:0,reduced?1:.07);
-    if(mesh){
-      zoomTo=mix(zoomTo,clamp(.6/mesh.userData.radius,.8,keepParts?1.12:1.4),reduced?1:.1);
-      point.copy(mesh.userData.centre).add(mesh.position).multiplyScalar(model.scale.x).applyEuler(model.rotation);
+    // The assembled model comes in calmly; the scattered one gathers from further away.
+    model.scale.setScalar(base*(assembly?1-.14*enter:(1-.45*enter)*(1-apart*(narrow?.4:.46))));
+    model.position.set(shift.x*wide,shift.y*tall-enter*tall*(assembly?.07:.45),0);
+    model.rotation.set(scene.view.pitch+tilt,scene.view.yaw+yaw+enter*(assembly?.45:2.4),0);
+    if(assembly)lay();
+    const mesh=meshes[focused],running=motion[current];
+    // The camera goes to the working parts, or to the lit one.
+    zoom=mix(zoom,mesh||running?1:0,reduced?1:.07);
+    if(mesh||running){
+      const radius=running?running.radius:mesh.userData.radius;
+      zoomTo=mix(zoomTo,running?clamp(.75/radius,.9,running.close):clamp(.6/radius,.8,keepParts?1.12:1.4),reduced?1:.1);
+      point.copy(running?running.centre:mesh.userData.centre);
+      if(!running)point.add(mesh.position);
+      point.multiplyScalar(model.scale.x).applyEuler(model.rotation);
       focusPoint.lerp(point,reduced?1:.09);
     }
     if(zoom>.002){
@@ -172,6 +389,7 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
       model.scale.multiplyScalar(by);
       model.position.x-=focusPoint.x*by*zoom*follow;model.position.y-=focusPoint.y*by*zoom*follow;
     }
+    if(assembly)fit(step);
     model.updateMatrixWorld(true);
   }
   function placeRows(shown){
@@ -191,12 +409,50 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
       }
     }
   }
+  const rects=new Float32Array(parts.length*4),spot=new Vector3();
+  /** Where each solid part is on the canvas: left, top, right, bottom. */
+  function measure(){
+    meshes.forEach((mesh,i)=>{
+      const {box,context:around}=mesh.userData;
+      let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity;
+      if(mesh.visible&&!(around&&aside>.5))for(let n=0;n<8;n++){
+        spot.set(n&1?box.max.x:box.min.x,n&2?box.max.y:box.min.y,n&4?box.max.z:box.min.z).applyMatrix4(mesh.matrixWorld).project(camera);
+        const x=(spot.x+1)/2*width,y=(1-spot.y)/2*height;
+        if(x<left)left=x;if(x>right)right=x;if(y<top)top=y;if(y>bottom)bottom=y;
+      }
+      rects[i*4]=left;rects[i*4+1]=top;rects[i*4+2]=right;rects[i*4+3]=bottom;
+    });
+  }
+  /** Labels beside the model, each just outside the parts at its height. One without room is left out. */
+  function placeOutside(shown){
+    measure();
+    const edge=Math.max(8,textEdge()),[middle]=project(model.position),used={true:-Infinity,false:-Infinity};
+    for(const item of shown.sort((a,b)=>a.y-b.y)){
+      const sides=item.x<middle?[true,false]:[false,true];
+      let placed=false;
+      for(const left of sides){
+        const at=Math.max(14,item.y,used[left]+30);
+        if(at>height-14)continue;
+        let from=Infinity,to=-Infinity;
+        for(let i=0;i<rects.length;i+=4)if(rects[i+1]<at+14&&rects[i+3]>at-14){from=Math.min(from,rects[i]);to=Math.max(to,rects[i+2])}
+        if(from>to){from=to=item.x}
+        const x=left?from-22-item.w:to+22;
+        if(x<edge||x+item.w>width-8)continue;
+        used[left]=at;placed=true;
+        const end=left?x+item.w+5:x-5,bend=left?end+10:end-10;
+        item.element.style.transform=`translate(${x.toFixed(1)}px,${(at-13).toFixed(1)}px)`;
+        item.line.setAttribute("points",`${end},${at} ${bend},${at} ${item.x},${item.y}`);
+        break;
+      }
+      if(!placed)item.element.style.opacity=item.line.style.opacity=0;
+    }
+  }
   /** Callouts stand in a column on each side of the model, sorted so the lines do not cross. */
   function placeCallouts(){
     const shown=[];
     callouts.forEach(({element,line},i)=>{
       const label=labels[i];
-      let on=label&&age>=1&&(alwaysLabels||apart>.12)&&(focused<0||focused===label.index)&&(width>760||focused>=0||(alwaysLabels?shown.length<(labelRows?6:5):i<5));
+      let on=label&&age>=1&&!(assembly&&(current>=0||!meshes[label.index].visible))&&(alwaysLabels||apart>.12)&&(focused<0||focused===label.index)&&(width>760||focused>=0||(alwaysLabels?shown.length<(labelRows?6:5):i<5));
       // A part on the far side of a whole model is hidden by it, and so is its label.
       if(on&&alwaysLabels&&focused<0&&apart<.12)on=spotOf(meshes[label.index]).z>(labelRows?-.3:-.06)*model.scale.x;
       element.style.opacity=line.style.opacity=on?1:0;
@@ -206,6 +462,7 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     });
     if(!shown.length)return;
     if(labelRows){placeRows(shown);return}
+    if(assembly){placeOutside(shown);return}
     const [middle]=project(model.position),reach=width>760?Math.min(width*.36,model.scale.x*height/(2*HALF)*1.12):width*.5-8,gap=width>760?42:32,edge=Math.max(8,textEdge());
     for(const left of [true,false]){
       const column=shown.filter(item=>(item.x<middle)===left).sort((a,b)=>a.y-b.y);
@@ -228,24 +485,44 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     else if(average<20&&quality<1&&!rest)quality=Math.min(1,quality*1.15);
     rest=quality<.4&&average>60?Math.min(160,average):0;
   }
+  let manual=false,time=0;
+  /** Moves everything on by step seconds. */
+  function advance(step){
+    time+=step;
+    look=[mix(look[0],pointer[0],.05),mix(look[1],pointer[1],.05)];
+    camera.position.set(look[0]*.6,-look[1]*.4,DISTANCE);camera.lookAt(0,0,0);camera.updateMatrixWorld();
+    age=Math.min(1,age+step/(assembly?.9:1.7));
+    if(!assembly)apart=reduced?wanted:mix(apart,wanted,.1);
+    else if(reduced)apart=wanted;
+    // Slow enough at most that each stage is seen.
+    else apart+=clamp((wanted-apart)*(1-Math.exp(-step*7)),-step*.85,step*.85);
+    advanceMotion(step);
+    if(context.size){
+      const to=wanted>0||apart>.01||current>=0?1:0,was=aside>.5;
+      aside=reduced?to:clamp(aside+(to?step:-step)*1.6,0,1);
+      if(was!==aside>.5)paint();
+    }
+    // Opened, the model is held at the angle it was drawn to be seen from.
+    const view=motion[current]?.view||(assembly&&wanted>0?scene.view:null);
+    if(view&&!dragging){
+      const to=view.yaw-scene.view.yaw+Math.round((yaw+scene.view.yaw-view.yaw)/(2*Math.PI))*2*Math.PI;
+      yaw=mix(yaw,to,reduced?1:.06);tilt=mix(tilt,view.pitch-scene.view.pitch,reduced?1:.06);spin=0;
+    }
+    else if(goal!==null&&!dragging){yaw=mix(yaw,goal,reduced?1:.07);tilt*=reduced?0:.93}
+    else if(sway&&!dragging&&!reduced){swayAge+=step;yaw+=Math.cos(swayAge*.35)*.35*sway*step+spin;spin*=.94;tilt*=.985}
+    else if(!dragging&&!reduced&&current<0){yaw+=.14*(1-apart*.8)*step+spin;spin*=.94;tilt*=.985}
+    surface?.frame?.(time);
+    placeModel(step);
+  }
+  const draw=()=>{renderer.render(world,camera);placeCallouts()};
   function frame(now){
-    if(disposed)return;
+    if(disposed||manual)return;
     if(!visible||document.hidden){last=0;request=0;return}
     if(rest)timer=setTimeout(()=>{request=requestAnimationFrame(frame)},rest);else request=requestAnimationFrame(frame);
     adapt(now);
     const step=last?Math.min(.1,(now-last)/1000):0;last=now;
     if(!resize())return;
-    look=[mix(look[0],pointer[0],.05),mix(look[1],pointer[1],.05)];
-    camera.position.set(look[0]*.6,-look[1]*.4,DISTANCE);camera.lookAt(0,0,0);camera.updateMatrixWorld();
-    age=Math.min(1,age+step/1.7);
-    apart=reduced?wanted:mix(apart,wanted,.1);
-    if(goal!==null&&!dragging){yaw=mix(yaw,goal,reduced?1:.07);tilt*=reduced?0:.93}
-    else if(sway&&!dragging&&!reduced){swayAge+=step;yaw+=Math.cos(swayAge*.35)*.35*sway*step+spin;spin*=.94;tilt*=.985}
-    else if(!dragging&&!reduced){yaw+=.14*(1-apart*.8)*step+spin;spin*=.94;tilt*=.985}
-    surface?.frame?.(now/1000);
-    placeModel();
-    renderer.render(world,camera);
-    placeCallouts();
+    advance(step);draw();
   }
   const wake=()=>{if(!request&&!disposed){last=0;request=requestAnimationFrame(frame)}};
   const observer=new IntersectionObserver(entries=>{visible=entries.at(-1).isIntersecting;if(visible)wake()});
@@ -255,6 +532,27 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
 
   return {
     labels:labels.map(item=>item.label),
+    /** The titles of the working motions, in the order of the data. */
+    motions:motion.map(item=>item.title),
+    /** The motion a part takes part in, or -1. */
+    motionFor(name){const index=findPart(parts,name);return index<0?-1:motion.findIndex(item=>item.moving.has(index))},
+    /** Runs a motion, going on from where it was paused. once: one cycle, then back to the model as drawn. */
+    play(index=0,{once:single=false}={}){
+      if(!motion[index])return false;
+      if(current!==index){current=index;clock=0;weight=0;wanted=0}
+      playing=true;once=single&&!reduced;paint();onMotion(true,index);wake();
+      return true;
+    },
+    pause(){if(playing)stopMotion()},
+    /** Puts the model back as drawn. */
+    stop(){if(current<0)return;current=-1;clock=0;weight=0;stopMotion();paint()},
+    /** For still pictures and tests: stops the clock, moves on by so many seconds and draws once. */
+    step(seconds){
+      manual=true;cancelAnimationFrame(request);clearTimeout(timer);
+      if(!resize())return;
+      for(let left=seconds;left>1e-6;left-=1/30)advance(Math.min(left,1/30));
+      draw();
+    },
     setCallouts(items){callouts=items},
     explode(value){wanted=clamp(value,0,1)},
     /** Lights up one part by name and shows the others as an x-ray. "" shows everything again. */
@@ -285,8 +583,9 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
       disposed=true;cancelAnimationFrame(request);clearTimeout(timer);observer.disconnect();
       document.removeEventListener("visibilitychange",wake);
       for(const mesh of meshes){mesh.geometry.dispose();mesh.userData.lit?.dispose()}
+      for(const item of motion)for(const step of item.steps)for(const shell of step.beam?.children||[]){shell.geometry.dispose();shell.material.dispose()}
       for(const material of materials.values())material.dispose();
-      ghost.dispose();world.environment.dispose();renderer.dispose();renderer.forceContextLoss();
+      ghost.dispose();faint.dispose();world.environment.dispose();renderer.dispose();renderer.forceContextLoss();
     }
   };
 }

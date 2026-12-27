@@ -17,6 +17,67 @@ const BACKGROUND="#07090c";
 const number=(value,fallback,low,high)=>Number.isFinite(value)?Math.min(high,Math.max(low,value)):fallback;
 const text=value=>typeof value==="string"?value.trim():"";
 
+const NAME=/^[^<>"']{1,80}$/;
+const vector=value=>Array.isArray(value)&&value.length===3&&value.every(item=>Number.isFinite(item)&&Math.abs(item)<=1e5)?[...value]:null;
+const names=value=>(Array.isArray(value)?value:[]).map(text).filter(item=>NAME.test(item)).slice(0,120);
+/** "x", "-y", [x,y,z] in the drawing's axes, or "auto" for the part's own main axis. null when it is neither. */
+function axis(value){
+  if(value==="auto"||value===undefined||value===null)return "auto";
+  const match=/^(-?)([xyz])$/.exec(String(value));
+  if(match){const out=[0,0,0];out["xyz".indexOf(match[2])]=match[1]?-1:1;return out}
+  const out=vector(value);
+  return out&&Math.hypot(...out)>0?out:null;
+}
+/** The stretch of the cycle a step runs in, or null when it is not one. */
+function span(raw){
+  const from=raw.from===undefined?0:raw.from,to=raw.to===undefined?1:raw.to;
+  return Number.isFinite(from)&&Number.isFinite(to)&&from>=0&&to<=1&&from<to?{from,to}:null;
+}
+
+/** One step of a working motion, or null when it is unknown or malformed. */
+function motionStep(raw){
+  if(!raw||typeof raw!=="object")return null;
+  const parts=names(raw.parts),when=span(raw);
+  if(!parts.length||!when)return null;
+  const kinds=["turn","swing","move","advance","beam"].filter(kind=>raw[kind]!==undefined&&raw[kind]!==false);
+  if(kinds.length!==1)return null;
+  const [kind]=kinds,value=raw[kind],step={kind,parts,...when};
+  // A pivot is a point in the drawing, or the name of the part the others turn about (a pin, a shaft).
+  const pivot=vector(raw.pivot)||(NAME.test(text(raw.pivot))?text(raw.pivot):null);
+  if(pivot)step.pivot=pivot;
+  // "in": starts away and arrives. "stay": does not go back before the cycle starts over. "repeat": so many times a cycle.
+  if(kind==="move"){
+    step.move=vector(value);step.in=raw.in===true;step.stay=raw.stay===true;step.repeat=Math.round(number(raw.repeat,1,1,50));
+    return step.move?step:null;
+  }
+  // Each part goes so many places along the list; "leave" is where the first ones go from there.
+  if(kind==="advance"){
+    step.places=value===true?1:value;step.leave=vector(raw.leave);
+    return Number.isInteger(step.places)&&step.places>0&&step.places<=200?step:null;
+  }
+  // turn: [axis, turns a second]; swing: [axis, degrees]; beam: [axis, length in the drawing's unit].
+  const [about,amount]=Array.isArray(value)?value:[],limit={turn:3,swing:360,beam:1e5}[kind];
+  step.axis=axis(about);step.amount=amount;
+  return step.axis&&Number.isFinite(amount)&&amount!==0&&Math.abs(amount)<=limit?step:null;
+}
+
+function motions(raw){
+  return (Array.isArray(raw)?raw:[]).map(item=>({
+    title:text(item?.title),note:text(item?.note),seconds:number(item?.seconds,5,1,30),
+    view:Number.isFinite(item?.view?.yaw)?{yaw:number(item.view.yaw,0,-6.3,6.3),pitch:number(item.view.pitch,.3,-1.5,1.5)}:null,
+    ghost:names(item?.ghost),mark:item?.mark===true?true:names(item?.mark),zoom:number(item?.zoom,0,0,4),
+    steps:(Array.isArray(item?.steps)?item.steps:[]).map(motionStep).filter(Boolean)
+  })).filter(item=>item.title&&item.steps.length);
+}
+
+/** Parts whose way out is given by hand instead of read from the model. */
+function overrides(raw){
+  return (Array.isArray(raw)?raw:[]).map(item=>{
+    const parts=names(item?.parts),move=vector(item?.move),when=span(item||{});
+    return parts.length&&move&&when?{parts,move,...when}:null;
+  }).filter(Boolean);
+}
+
 function linkedBuild(project){
   for(const item of [...(project.models||[]),...(project.links||[])]){
     const match=BUILD_PAGE.exec(String(item?.url??""));
@@ -46,6 +107,10 @@ export function projectScene(project){
       scale:number(view.scale,.9,.2,2),mobileScale:number(view.mobileScale,1,.2,2),
       light:number(view.light,.75,.1,2)
     },
+    motion:motions(raw.motion),
+    assembly:overrides(raw.assembly),
+    // Parts the project stands in: they stay, see-through, while the rest is taken apart or moves.
+    context:names(raw.context),
     hide:(raw.hide||[]).map(text).filter(Boolean),
     labels:(raw.labels||[]).map(item=>({part:text(item?.part),label:text(item?.label)})).filter(item=>item.part&&item.label),
     features:(raw.features||[]).map(item=>({title:text(item?.title),text:text(item?.text),part:text(item?.part)})).filter(item=>item.title&&item.text)
