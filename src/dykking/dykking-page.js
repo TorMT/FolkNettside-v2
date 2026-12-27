@@ -82,7 +82,7 @@ export async function loadDivePart(part){
     scrollTo(0,0);
     const done=page.mount(root,{del});
     const piece=del?root.querySelector(`#dy-${part}-${del}, #dy-t-${del}`):null;
-    noteVisit(part,del,(piece&&piece.textContent.trim())||root.querySelector(`[data-ov="${del}"] .dy-ov-title`)?.textContent||"");
+    noteVisit(part,del,(piece&&(piece.matches("h2")?piece:piece.querySelector("h2"))?.textContent.trim())||root.querySelector(`[data-ov="${del}"] .dy-ov-title`)?.textContent||"");
     centreRail(root);
     piece?.scrollIntoView({block:"start"});
     return done;

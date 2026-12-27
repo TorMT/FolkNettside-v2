@@ -6,7 +6,7 @@ import {NEXT,nextHTML,FIGURES,EXPLAINS,explainHTML,drillHTML} from "../src/dykki
 import {DIVE_PARTS} from "../src/dykking/dykking-sections.js";
 import {pieceOf} from "../src/dykking/dykking-page.js";
 import {GEAR_SCENES} from "../src/dykking/gear-scenes.js";
-import {pageHTML as utstyr} from "../src/dykking/utstyr.js";
+import {pageHTML as utstyr,DRAWINGS} from "../src/dykking/utstyr.js";
 import {pageHTML as teknikk} from "../src/dykking/teknikk.js";
 import {pageHTML as planlegg} from "../src/dykking/planlegg.js";
 import {pageHTML as gass} from "../src/dykking/gass.js";
@@ -65,4 +65,14 @@ test("every link between the pages leads to a piece that is there",()=>{
   for(const sum of ["calc-snu-4","calc-blanding-9"])assert.match(explainHTML(sum),/href=/);
   for(const scene of GEAR_SCENES)for(const item of scene.parts)if(item.drill)assert.match(drillHTML(item.drill),/href=/,item.drill);
   assert.equal(pieceOf("#/dykking/utstyr?del=vest"),"vest");assert.equal(pieceOf("#/dykking/utstyr?del=\"x"),"");
+});
+
+test("every drawing on the equipment page is closed and can be opened from a 3D scene",()=>{
+  const html=utstyr();
+  assert.equal((html.match(/data-dy-panel="[a-z]+"[^>]*hidden>/g)||[]).length,DRAWINGS.length);
+  for(const [id,,scenes] of DRAWINGS){
+    assert.match(html,new RegExp(`data-dy-panel="${id}"`));
+    for(const scene of scenes)assert.ok(GEAR_SCENES.some(item=>item.id===scene),scene);
+  }
+  for(const scene of GEAR_SCENES)assert.ok(DRAWINGS.some(([,,scenes])=>scenes.includes(scene.id)),scene.id);
 });

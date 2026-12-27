@@ -1,5 +1,6 @@
-// Mask and fins, marker buoy, torch, instruments and lead: small drawings that show what happens.
+// Mask and fins, marker buoy, instruments and lead: small drawings that show what happens.
 import {num} from "./dive-part.js";
+import {linkTo} from "./portal-links.js";
 import {diverSVG,anchors,reachTo,toWorld} from "./teknikk-dykker.js";
 import {sea} from "./utstyr-diver.js";
 import {pressureAt} from "./dive-physics.js";
@@ -16,7 +17,7 @@ export function mark(root,id,step,only=false){
 
 const button=(name,value,text,pressed)=>`<button type="button" class="dy-button" data-dy-${name}="${value}"${pressed===undefined?"":` aria-pressed="${pressed}"`}>${text}</button>`;
 const row=(label,buttons)=>`<div class="dy-utstyr-row" role="group" aria-label="${label}">${buttons}</div>`;
-const item=(id,title,lead,drawing,side,wide="")=>`<article id="dy-utstyr-${id}"><h3 tabindex="-1">${title}</h3><p>${lead}</p><div class="dy-utstyr-split${wide}"><div class="dy-utstyr-stage">${drawing}</div><div>${side}</div></div></article>`;
+const split=(drawing,side,wide="")=>`<div class="dy-utstyr-split${wide}"><div class="dy-utstyr-stage">${drawing}</div><div>${side}</div></div>`;
 const scene=(name,box,label,body)=>art(box,body,`dy-utstyr-scene dy-utstyr-${name}`,label);
 
 const MASK_STEPS=["Vann har kommet inn i masken.","Hold øverst på rammen mot panna.","Se litt opp.","Blås rolig ut gjennom nesa. Luften fyller masken ovenfra og skyver vannet ut nederst."];
@@ -52,10 +53,6 @@ const smbSVG=()=>scene("buoy","0 0 640 440","Dykkeren holder spolen mens overfla
   ${diverSVG(buoyAngles(),BUOY_DIVER)}
   <path class="dy-utstyr-rope" data-dy-line d=""/><g data-dy-spool></g>
   <g data-dy-buoy><path class="dy-utstyr-bladder" data-dy-bag d=""/></g><g data-dy-bubbles></g>`);
-const torchSVG=()=>scene("torch","0 0 360 220","Dykkelykt som lyser på en bergvegg",`
-  <path class="dy-utstyr-face" d="M306 0C292 40 320 70 302 108C290 140 316 180 300 220H360V0Z"/>
-  <path class="dy-utstyr-beam" data-dy-cone d=""/><ellipse class="dy-utstyr-beam" data-dy-spot cx="304" cy="110" rx="9" ry="20"/>
-  <path ${G} d="M24 98H70L90 88H108V132H90L70 122H24C14 122 14 98 24 98Z"/><path ${L} d="M36 98V122M48 98V122"/>`);
 const compassSVG=()=>scene("compass","0 0 240 240","Kompass sett ovenfra, med nål, kursring og strek i svømmeretningen",`
   <circle ${G} cx="120" cy="124" r="92"/>
   <g data-dy-card>${Array.from({length:12},(_,i)=>`<path ${L} d="M120 40V50" transform="rotate(${i*30} 120 124)"/>`).join("")}<path class="dy-utstyr-north" d="M120 58L134 124H106Z"/><path class="dy-utstyr-south" d="M120 190L134 124H106Z"/><circle ${G} cx="120" cy="124" r="8"/></g>
@@ -86,24 +83,21 @@ function leadMarkup(p){
   return body.slice(0,near)+`</g>${belt}<g transform="translate(${at.x} ${at.y})">`+body.slice(near);
 }
 export function gearHTML(section){
-  return section("more","Annet utstyr","Prøv hver figur. Ferdighetene læres i vann med instruktør.",
-    item("mask","Maske","Masken gir luft foran øynene så du ser klart. Vann i den tømmer du med luft fra nesa.",maskSVG(),
-      `${row("Maske",button("mask","clear","Tøm masken")+button("mask","fill","Slipp inn vann"))}${steps("mask",MASK_STEPS)}`)+
-    item("fins","Svømmeføtter","Bladet bøyer seg i sparket og skyver vann bakover, så du går framover. Sparkene finner du under Teknikk.",finSVG(),
-      `${row("Type svømmefot",button("fin","open","Åpen hæl",true)+button("fin","full","Helfot",false))}${row("Spark",button("kick","1","Spark"))}<p data-dy-fin-text></p>`)+
-    item("smb","Bøye og spole","Overflatebøyen (SMB) viser båten hvor du er og gir en referanse på vei opp i åpent vann.",smbSVG(),
-      `${row("Bøye",button("launch","1","Skyt opp bøya"))}<p class="dy-utstyr-answer" data-dy-smb-text></p>${steps("smb",SMB_TEXT)}<p>Eksemplet starter på 15 m. Oppskyting øves med instruktør, så snora ikke henger seg i deg.</p>`," is-wide")+
-    item("torch","Lykt","Lykta viser farger og sprekker, og du kan gi signaler med den. Unngå å lyse makkeren i øynene. Ved nattdykk har du med reservelykt.",torchSVG(),
-      `${row("Stråle",button("beam","narrow","Smal stråle",true)+button("beam","wide","Bred stråle",false))}${row("Signal",button("signal","1","Gi OK-signal"))}<p data-dy-torch-text aria-live="polite"></p>`)+
-    item("instruments","Instrumenter","Manometeret viser gassen som er igjen. Computeren, eller en bunntidsmåler med tabell, viser dybde og tid. Kompasset holder retningen.",gaugeSVG(),
+  return section("mask","Maske","Masken gir luft foran øynene så du ser klart. Vann i den tømmer du med luft fra nesa.",split(maskSVG(),
+      `${row("Maske",button("mask","clear","Tøm masken")+button("mask","fill","Slipp inn vann"))}${steps("mask",MASK_STEPS)}`))+
+    section("fins","Svømmeføtter",`Bladet bøyer seg i sparket og skyver vann bakover, så du går framover. <a class="dy-link" href="${linkTo("teknikk","kick")}">Se sparkene under Teknikk</a>`,split(finSVG(),
+      `${row("Type svømmefot",button("fin","open","Åpen hæl",true)+button("fin","full","Helfot",false))}${row("Spark",button("kick","1","Spark"))}<p data-dy-fin-text></p>`))+
+    section("smb","Bøye og spole","Følg bøya fra 15 m til overflata, og se hva lufta gjør på veien.",split(smbSVG(),
+      `${row("Bøye",button("launch","1","Skyt opp bøya"))}<p class="dy-utstyr-answer" data-dy-smb-text></p>${steps("smb",SMB_TEXT)}<p>Oppskyting øves med instruktør, så snora ikke henger seg i deg.</p>`," is-wide"))+
+    section("instruments","Les av og sett kurs","Dra i dybden og se hvor fort manometeret faller. Pek deretter ut en kurs på kompasset.",split(gaugeSVG(),
       `<label class="dy-control">Dybde <output data-dy-gauge-out></output><input type="range" min="0" max="30" value="10" data-dy-gauge></label><p data-dy-gauge-text></p>`)+
-    `<div class="dy-utstyr-split"><div class="dy-utstyr-stage">${compassSVG()}</div><div><label class="dy-control">Du peker mot <output data-dy-heading-out></output><input type="range" min="0" max="355" step="5" value="40" data-dy-heading></label>${row("Kompass",button("course","1","Sett kurs"))}<p class="dy-utstyr-answer" data-dy-compass-text aria-live="polite"></p>${steps("compass",COMPASS_STEPS)}</div></div>`+
-    item("lead","Bly","Blyet skal oppveie oppdriften fra deg og drakten. Det bæres på belte eller i lommer og må kunne løses ut raskt. Både du og makkeren skal vite hvordan.",leadSVG(),
+      split(compassSVG(),`<label class="dy-control">Du peker mot <output data-dy-heading-out></output><input type="range" min="0" max="355" step="5" value="40" data-dy-heading></label>${row("Kompass",button("course","1","Sett kurs"))}<p class="dy-utstyr-answer" data-dy-compass-text aria-live="polite"></p>${steps("compass",COMPASS_STEPS)}`))+
+    section("lead","Bly","Blyet skal oppveie oppdriften fra deg og drakten. Det bæres på belte eller i lommer og må kunne løses ut raskt. Både du og makkeren skal vite hvordan.",split(leadSVG(),
       `${row("Blybelte",button("drop","1","Løs ut beltet")+button("drop","0","Sett på igjen"))}${steps("lead",LEAD_STEPS)}<p>Å kaste blyet er en nødløsning, for eksempel for å holde deg flytende i overflata.</p>`," is-wide"));
 }
 
 export function mountGear({one,listen,press,choose,loop,calm}){
-  const root=one(".dy-utstyr-more-part"),find=name=>one(`[data-dy-${name}]`);
+  const root=one(".dy-page-body"),find=name=>one(`[data-dy-${name}]`);
   const bubble=(x,y,r)=>`<circle class="dy-utstyr-bubble" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/>`;
   /** A movement that runs once from 0 to 1 when asked. With reduced motion it shows the end at once. */
   const sequence=(element,seconds,draw)=>{
@@ -159,19 +153,6 @@ export function mountGear({one,listen,press,choose,loop,calm}){
     mark(root,"smb",p===0?-1:state.step);
   });
   press("launch",()=>smb.play());
-
-  // Torch.
-  let beam="narrow",signalled=false;
-  const torch=sequence(one(".dy-utstyr-torch"),2.4,(p,time,running)=>{
-    const rx=beam==="narrow"?10:30,ry=beam==="narrow"?18:88,turnBy=running?p*Math.PI*4:0;
-    const x=304+(running?Math.sin(turnBy)*6:0),y=110+(running?(1-Math.cos(turnBy))*34-(beam==="narrow"?34:0):0);
-    find("cone").setAttribute("d",`M108 96L${x} ${y-ry}V${y+ry}L108 124Z`);
-    Object.entries({cx:x,cy:y,rx,ry}).forEach(([key,value])=>find("spot").setAttribute(key,String(value)));
-    find("spot").style.opacity=beam==="narrow"?"1":".6";find("cone").style.opacity=beam==="narrow"?"1":".6";
-  });
-  const torchText=()=>find("torch-text").textContent=signalled?"Rolig sirkel med lyset betyr OK. Makkeren svarer på samme måte.":beam==="narrow"?"En smal stråle når langt og egner seg til signaler.":"En bred stråle lyser opp det nære, men rekker kortere. For mye strølys kan forstyrre makkeren.";
-  press("beam",value=>{beam=value;signalled=false;choose("beam",value);torchText();torch.reset()});
-  press("signal",()=>{signalled=true;torchText();torch.play()});torchText();
 
   // Pressure gauge and computer: the same ten minutes cost more gas deeper down.
   const depth=find("gauge");

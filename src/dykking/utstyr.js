@@ -1,7 +1,8 @@
 // The equipment page: what each part does, shown in drawings the reader can work.
 import {PART_NOTE,railHTML,figureHTML,mountFigure,animate,reducedMotion,num,esc} from "./dive-part.js";
 import {gearStageHTML,mountGearStage} from "./gear-stage.js";
-import {noteGear} from "./portal-progress.js";
+import {GEAR_SCENES} from "./gear-scenes.js";
+import {noteGear,noteVisit} from "./portal-progress.js";
 import {nextHTML,drillHTML} from "./portal-links.js";
 import {pressureAt,volumeAt} from "./dive-physics.js";
 import {airPlace,valveWorks,twinset,VALVES} from "./utstyr-logic.js";
@@ -13,7 +14,13 @@ import {secondStageSVG,firstStageSVG,drysuitSVG,suitPath,twinsetSVG} from "./uts
 
 const button=(name,value,text,pressed)=>`<button type="button" class="dy-button" data-dy-${name}="${value}"${pressed===undefined?"":` aria-pressed="${pressed}"`}>${text}</button>`;
 const row=(label,buttons)=>`<div class="dy-utstyr-row" role="group" aria-label="${label}">${buttons}</div>`;
-const section=(id,title,lead,body)=>`<section class="dy-utstyr-${id}-part" id="dy-utstyr-${id}" aria-labelledby="dy-utstyr-${id}-title"><h2 id="dy-utstyr-${id}-title" tabindex="-1">${title}</h2><p>${lead}</p>${body}</section>`;
+// A drawing stays closed until it is opened from the part it belongs to.
+const section=(id,title,lead,body)=>`<section class="dy-utstyr-panel dy-utstyr-${id}-part" id="dy-utstyr-${id}" data-dy-panel="${id}" aria-labelledby="dy-utstyr-${id}-title" hidden><div class="dy-utstyr-head"><h2 id="dy-utstyr-${id}-title" tabindex="-1">${title}</h2><button type="button" class="dy-button" data-dy-close aria-label="Lukk ${title}">Lukk</button></div><p>${lead}</p>${body}</section>`;
+/** The drawings, the 3D scenes they are opened from, and what the button says. */
+export const DRAWINGS=[["valve","Finn ventilen som ligger høyest",["dykker","vest"]],["vest","Vingevest eller jakkevest",["vest"]],["reg","Se ventilen åpne og lukke",["pusteventil"]],
+  ["suit","Prøv tørrdrakten",["dykker"]],["lead","Løs ut blyet",["dykker","vest"]],["twin","Steng kraner",["dobbeltsett"]],["smb","Skyt opp bøya",["boye"]],
+  ["mask","Tøm masken",["maske"]],["fins","Spark med svømmeføttene",["maske"]],["instruments","Les av og sett kurs",["instrumenter"]]];
+const menuHTML=`<nav class="dy-utstyr-menu" aria-label="Prøv selv"><h2>Prøv selv</h2><div class="dy-utstyr-row">${DRAWINGS.map(([id,name,scenes])=>`<button type="button" class="dy-button" data-dy-draw="${id}" data-scenes="${scenes.join(" ")}" aria-controls="dy-utstyr-${id}" aria-expanded="false"${scenes.includes("dykker")?"":" hidden"}>${name}</button>`).join("")}</div></nav>`;
 const split=(drawing,side)=>`<div class="dy-utstyr-split"><div class="dy-utstyr-stage">${drawing}</div><div>${side}</div></div>`;
 const pause='<button type="button" class="dy-button" data-dy-pause aria-pressed="false" hidden>Pause</button>';
 
@@ -27,7 +34,7 @@ const BREATH={
 export function pageHTML(){
   const points=VEST_PARTS.map(part=>vestPoint(part,"wing"));
   const body=
-    section("vest","Vingevest eller jakkevest","Bytt vest, og trykk på et tall for å se lufta gå inn og ut. Dykkeren vises forfra, så dykkerens venstre side er til høyre.",
+    section("vest","Vingevest eller jakkevest","Jakkevesten har luft rundt livet, vingen bare på ryggen. Bytt vest, og trykk på et tall. Dykkeren vises forfra, så dykkerens venstre side er til høyre.",
       row("Type vest",button("vest","wing","Vingevest",true)+button("vest","jacket","Jakkevest",false))+
       figureHTML({id:"utstyr-vest",label:"Delene på vesten",svg:vestSVG(),points})+
       row("Vis igjen",button("replay","1","Vis bevegelsen igjen")))+
@@ -39,7 +46,6 @@ export function pageHTML(){
       `<h3>Andretrinnet</h3>${split(secondStageSVG(),`${row("Pust",button("breath","in","Pust inn")+button("breath","out","Pust ut"))}
         <p class="dy-utstyr-answer" data-dy-breath-text aria-live="polite"></p>
         ${steps("breath",BREATH.in)}
-        <p>Delene: slangen nede til venstre, ventilsetet med en plugg, fjær, hevarm, membran mot vannet, munnstykke og utåndingsventil nederst.</p>
         <h3>Ventiltype og feil</h3>${row("Ventiltype",button("design","down","Medstrøms",true)+button("design","up","Motstrøms",false))}
         ${row("Feil",button("fail","1","Førstetrinnet gir for høyt trykk",false)+pause)}
         <p data-dy-design-text></p>`)}
@@ -61,7 +67,7 @@ export function pageHTML(){
         <p>Her går høyre side til hovedpusteventilen og venstre til reserven. Slanger til vest, drakt og manometer er utelatt.</p>`))+
     gearHTML(section);
   return `<main class="dy dy-page dy-page-utstyr" id="main" tabindex="-1" lang="nb">${railHTML("utstyr")}${gearStageHTML()}
-    <div class="dy-page-body">${body}</div>${nextHTML("utstyr")}<p class="dy-page-note">${PART_NOTE}</p></main>`;
+    <div class="dy-page-body">${menuHTML}${body}</div>${nextHTML("utstyr")}<p class="dy-page-note">${PART_NOTE}</p></main>`;
 }
 
 const bubbles=(at,time,count=7,rise=110)=>Array.from({length:count},(_,i)=>{
@@ -70,7 +76,7 @@ const bubbles=(at,time,count=7,rise=110)=>Array.from({length:count},(_,i)=>{
 }).join("");
 const towards=(value,target,step)=>value<target?Math.min(target,value+step):Math.max(target,value-step);
 
-export function mount(root){
+export function mount(root,{del=""}={}){
   const calm=reducedMotion(),cleanups=[],one=selector=>root.querySelector(selector),all=selector=>[...root.querySelectorAll(selector)];
   const listen=(target,type,handler)=>{target.addEventListener(type,handler);cleanups.push(()=>target.removeEventListener(type,handler))};
   const press=(name,handler)=>all(`[data-dy-${name}]`).forEach(element=>listen(element,"click",()=>handler(element.getAttribute(`data-dy-${name}`),element)));
@@ -79,9 +85,27 @@ export function mount(root){
 
   vest();valves();regulator();suit();twin();
   mountGear({one,listen,press,choose,loop,calm});
-  cleanups.push(mountGearStage(root,{onUse:scene=>noteGear(scene.id),onJump:id=>{
-    const target=one(`#dy-utstyr-${id}`);
-    target.scrollIntoView({behavior:calm?"auto":"smooth",block:"start"});target.querySelector("h2,h3").focus({preventScroll:true});
+  const panels=all("[data-dy-panel]"),menu=all("[data-dy-draw]");
+  const open=(id,move=true)=>{
+    for(const panel of panels)panel.hidden=panel.dataset.dyPanel!==id;
+    for(const item of menu)item.setAttribute("aria-expanded",String(item.dataset.dyDraw===id));
+    const panel=id&&one(`#dy-utstyr-${id}`);
+    if(!panel||!move)return;
+    noteVisit("utstyr",id,panel.querySelector("h2").textContent);
+    panel.scrollIntoView({behavior:calm?"auto":"smooth",block:"start"});panel.querySelector("h2").focus({preventScroll:true});
+  };
+  const offer=scene=>{for(const item of menu)item.hidden=!item.dataset.scenes.split(" ").includes(scene)};
+  const linked=DRAWINGS.find(([id])=>id===del),start=linked?linked[2].at(-1):GEAR_SCENES.some(item=>item.id===del)?del:"";
+  if(start){offer(start);open(linked?del:"",false)}
+  press("draw",(id,element)=>{
+    if(element.getAttribute("aria-expanded")==="true")open("");else open(id);
+  });
+  press("close",()=>{const from=menu.find(item=>item.getAttribute("aria-expanded")==="true");open("");from?.focus()});
+  cleanups.push(mountGearStage(root,{start,onJump:id=>open(id),onUse:scene=>{
+    noteGear(scene.id);offer(scene.id);
+    // A drawing from another piece of equipment is put away when the reader moves on.
+    const shown=menu.find(item=>item.getAttribute("aria-expanded")==="true");
+    if(shown&&shown.hidden)open("",false);
   }}));
   return ()=>cleanups.splice(0).forEach(done=>done());
 

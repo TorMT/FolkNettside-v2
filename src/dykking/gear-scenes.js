@@ -89,7 +89,7 @@ export const GEAR_SCENES=[
       {part:"Kompassrose",name:"Kompassrosen",text:"Dreies til kursen du skal holde. Hold kompasset vannrett og unna magneter og metall."},
       {part:"Nål",name:"Kompassnåla",text:"Peker mot magnetisk nord. Hold kroppen på linje med kompasset, og sikt mot noe foran deg."},
       {part:"Bryter",name:"Bryteren",text:"Skal kunne brukes med tykke hansker. Slå på lykta før du går ned, og ha en i reserve når det er mørkt."},
-      {part:"Lyktehode",name:"Lyktehodet",text:"Smal stråle når langt og egner seg til signaler. Bred stråle lyser opp det nære."}
+      {part:"Lyktehode",name:"Lyktehodet",text:"Smal stråle når langt og egner seg til signaler, for eksempel en rolig sirkel for OK. Bred stråle lyser opp det nære. Unngå å lyse makkeren i øynene."}
     ]}
 ];
 

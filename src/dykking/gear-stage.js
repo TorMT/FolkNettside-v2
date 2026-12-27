@@ -36,10 +36,11 @@ export function gearStageHTML(id){
 }
 
 /** onJump gets the id of a drawing further down the page. Returns a function that stops everything. */
-export function mountGearStage(root,{onJump=()=>{},onUse=()=>{}}={}){
+export function mountGearStage(root,{onJump=()=>{},onUse=()=>{},start=""}={}){
   const section=root.querySelector("[data-dg]"),reduced=reducedMotion();
   let scene=gearScene(),engine=null,run=0,picked=-1,stopBubbles=null,from="";
   const one=name=>section.querySelector(`[data-dg-${name}]`);
+  if(start&&start!==scene.id){scene=gearScene(start);section.innerHTML=innerHTML(scene)}
 
   function apart(value){
     one("apart").value=Math.round(value*100);one("apart-value").textContent=`${Math.round(value*100)} %`;engine?.explode(value);
