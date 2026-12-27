@@ -1,4 +1,5 @@
 [
+  {"date": "2026-12-27", "title": "Hele siden", "text": "Kan legges til som app og brukes uten nett. Velg hva du vil ta med under Innstillinger", "route": "/settings/offline"},
   {"date": "2026-12-26", "title": "Hele siden", "text": "Alle funksjoner er gått gjennom: bryggesiden er rask igjen, Python tegner figurer og matprisene er riktige", "route": "/diverse/brewing"},
   {"date": "2026-12-26", "title": "Engineering", "text": "Ny startside med Munin og Gunnerus, og alt på norsk", "route": "/engineering"},
   {"date": "2026-12-26", "title": "Hele siden", "text": "Nytt utseende på alle sider", "route": "/projects"},

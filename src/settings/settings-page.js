@@ -5,6 +5,7 @@ const SECTIONS=[
   ["connections","Konto og tilkoblinger"],
   ["courses","Fag"],
   ["engineering","Engineering"],
+  ["offline","Uten nett"],
   ["privacy","Personvern og data"],
   ["advanced","Avansert"]
 ];
@@ -201,6 +202,13 @@ function engineeringHTML(){
     ${spaceMousePreferencesHTML()}`;
 }
 
+function offlineHTML(){
+  return `
+    <h2>Lagre for bruk uten nett</h2>
+    <p class="muted">Velg hva du vil ha med deg. Filene lagres bare i denne nettleseren, og kan slettes her.</p>
+    <div data-offline-panel><p class="muted">Laster …</p></div>`;
+}
+
 function privacyHTML(){
   return `
     <h2>Personvern og data</h2>
@@ -234,6 +242,7 @@ export function settingsPageHTML({settings,section="appearance",stats={},account
     connections:()=>connectionsHTML(account||{},folkAccount||{}),
     courses:()=>coursesHTML(stats),
     engineering:engineeringHTML,
+    offline:offlineHTML,
     privacy:privacyHTML,
     advanced:advancedHTML
   };

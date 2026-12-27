@@ -91,6 +91,11 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_preview_links.py' -v
           python3 -m unittest discover -s tests -p 'test_build_preview.py' -v
 
+      - name: Use without a net browser smoke (two deploys, offline start, kill switch)
+        run: |
+          python3 -m pip install --quiet playwright==1.63.0
+          python3 scripts/test_offline_browser.py --short
+
       - name: V2 original NTNU filename alias editor browser smoke
         run: |
           command -v chromedriver
