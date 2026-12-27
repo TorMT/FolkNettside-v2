@@ -1,44 +1,35 @@
-/* Technique page: one stage that stays in view, with the text and the controls over the water. */
-.dy-page-teknikk{padding:0 0 70px;background:#051c2c}
-.dy-page-teknikk .dy-page-top{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding:6px max(20px,calc((100vw - 1320px)/2));background:#0f6382}
-.dy-page-teknikk .dy-page-top h1{margin:0;font-size:clamp(28px,4vw,44px)}.dy-page-teknikk .dy-page-top p{margin:0;font-size:16px}
-.dy-page-teknikk .dy-page-note{padding:30px 20px 0;margin:0 auto}
-.dy-teknikk-world{position:relative}
-.dy-teknikk-stage{position:sticky;top:58px;height:calc(100vh - 58px);min-height:420px;overflow:hidden;background:linear-gradient(#0f6382,#0c4a66 45%,#051c2c)}
+/* Technique page: the sea covers the whole first screen, the controls stand to the left of the diver. */
+.dy-teknikk-stage{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#0f6382,#0c4a66 45%,#07090c)}
 .dy-teknikk-stage canvas,.dy-teknikk-drawing{position:absolute;inset:0;width:100%;height:100%}
 .dy-teknikk-stage canvas{display:block;opacity:0;pointer-events:none;transition:opacity .6s;touch-action:pan-y;cursor:grab}
 .dy-teknikk-stage.is-live canvas{opacity:1;pointer-events:auto}.dy-teknikk-stage.is-live .dy-teknikk-drawing{display:none}
 .dy-teknikk-drawing{box-sizing:border-box;padding:20px 30px 80px 40%}
-.dy-teknikk-hud p.is-done{background:#7fe0a8;color:#08241a}
-.dy-teknikk-stage.is-flat~.dy-teknikk-column [data-3d]{display:none}
-.dy-teknikk-force{position:absolute;left:0;top:0;padding:1px 9px;border-radius:11px;background:rgb(4 22 34/.8);font-size:15px;font-weight:700;pointer-events:none}
+.dy-page-teknikk.is-flat [data-3d]{display:none}
+.dy-teknikk-force{position:absolute;left:0;top:0;padding:1px 9px;border-radius:11px;background:rgb(7 9 12/.8);color:#fff;font-size:15px;font-weight:700;pointer-events:none}
 .dy-teknikk-force.is-up{color:#ffb35c}.dy-teknikk-force[hidden]{display:none}
-.dy-teknikk-hud{position:absolute;right:24px;top:18px;display:grid;justify-items:end;gap:8px;max-width:56%;pointer-events:none}
-.dy-teknikk-hud p{margin:0;padding:8px 16px;border-radius:22px;background:rgb(4 22 34/.82);font-weight:700;font-variant-numeric:tabular-nums}
-.dy-teknikk-column{position:relative;z-index:1;box-sizing:border-box;width:min(520px,44%);margin-top:calc(58px - max(100vh - 58px,420px) - 58px);padding:0 34px 0 max(20px,calc((100vw - 1320px)/2));
-  background:linear-gradient(90deg,rgb(4 25 39/.93) 80%,rgb(4 25 39/0))}
-.dy-teknikk-column>section{padding:30px 0}
-.dy-teknikk-lab{min-height:calc(100vh - 58px)}
-.dy-teknikk-cond{display:flex;flex-direction:column;justify-content:center;min-height:calc(90vh - 58px);border-top:1px solid rgb(255 255 255/.22)}
-.dy-teknikk-cond ul{margin:0;padding-left:20px}.dy-teknikk-cond li{margin:8px 0}
-/* A link to a tab stops with the tabs still in view. */
-.dy-page-teknikk [role=tabpanel]{scroll-margin-top:150px}
-.dy-teknikk-tabs{display:flex;gap:6px;margin:0 0 18px;border-bottom:1px solid rgb(255 255 255/.3)}
-.dy-teknikk-tabs button{flex:1;min-height:52px;border:0;border-bottom:4px solid transparent;background:none;color:#fff;font:inherit;font-size:21px;font-weight:650;cursor:pointer}
-.dy-teknikk-tabs button[aria-selected=true]{border-bottom-color:#ffb35c;color:#ffb35c}
-.dy-teknikk-task{margin:0 0 18px;padding:4px 0 4px 18px;border-left:4px solid #ffb35c}
-.dy-page .dy-teknikk-task h2{font-size:21px;margin:0}.dy-teknikk-task p{margin:4px 0 8px}.dy-teknikk-task p:empty{display:none}.dy-teknikk-task .dy-teknikk-row{margin:0}
-.dy-teknikk-task progress{display:block;width:100%;height:14px;margin:10px 0 0;accent-color:#7fe0a8}.dy-teknikk-task progress[hidden]{display:none}
-.dy-teknikk-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.dy-teknikk-row[hidden]{display:none}
-.dy-button:disabled{opacity:.4;cursor:default}
-.dy-control[hidden]{display:none}
-.dy-teknikk-phase{min-height:4.7em}
-.dy-page p.dy-teknikk-small{color:#d5e8f0;font-size:15px}
-.dy-teknikk-swing div{display:grid;grid-template-columns:7.6em minmax(0,1fr) auto;gap:10px;align-items:center;margin:6px 0;font-variant-numeric:tabular-nums}
-.dy-teknikk-swing i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,#ffb35c var(--w),rgb(255 255 255/.14) 0)}
+.dy-teknikk-hud{position:absolute;z-index:5;right:30px;top:30px;display:grid;justify-items:end;gap:8px;max-width:44%;pointer-events:none}
+.dy-teknikk-hud p{margin:0;padding:7px 16px;border-radius:22px;background:rgb(7 9 12/.82);color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.dy-teknikk-hud p.is-done{background:#7fe0a8;color:#08241a}
 .dy-teknikk-key{display:flex;flex-wrap:wrap;gap:4px 18px}.dy-teknikk-key[hidden]{display:none}
 .dy-teknikk-key span::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;border:2px solid #fff;border-radius:50%;vertical-align:-2px}
 .dy-teknikk-key .is-b::before{background:#ffb35c}.dy-teknikk-key .is-g::before{background:#062230}
+
+/* Seven tabs on one line in the column. */
+.dy-page-teknikk .dy-tabs{column-gap:clamp(12px,1.3vw,17px)}
+.dy-page-teknikk .dy-tabs button{min-width:36px}
+.dy-teknikk-task{margin:0 0 14px;padding:0 0 0 14px;border-left:2px solid var(--accent)}
+.dy-page .dy-teknikk-task h3{margin:0;font-size:17px}.dy-teknikk-task p{margin:2px 0 8px}.dy-teknikk-task p:empty{display:none}.dy-teknikk-task .dy-teknikk-row{margin:0}
+.dy-teknikk-task progress{display:block;width:100%;height:10px;margin:10px 0 0;accent-color:#7fe0a8}.dy-teknikk-task progress[hidden]{display:none}
+.dy-teknikk-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.dy-teknikk-row[hidden]{display:none}
+.dy-page-teknikk .dy-button{padding:6px 16px}
+.dy-page-teknikk .dy-button:disabled{opacity:.4;cursor:default}
+.dy-page-teknikk .dy-control{gap:0;margin:0 0 4px}.dy-page-teknikk .dy-control[hidden]{display:none}
+.dy-teknikk-phase{min-height:4.7em}
+.dy-page p.dy-teknikk-small{color:var(--ink-3);font-size:14px}
+.dy-page-teknikk .dy-s-panel ul{margin:0;padding-left:20px}.dy-page-teknikk .dy-s-panel li{max-width:36em;margin:8px 0}
+.dy-teknikk-swing{max-width:640px}
+.dy-teknikk-swing div{display:grid;grid-template-columns:7.6em minmax(0,1fr) auto;gap:10px;align-items:center;margin:6px 0;font-variant-numeric:tabular-nums}
+.dy-teknikk-swing i{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--accent) var(--w),var(--line) 0)}
 
 /* Around the diver */
 .dy-teknikk-water,.dy-teknikk-net,.dy-teknikk-scale,.dy-teknikk-level,.dy-teknikk-rope,.dy-teknikk-rail,.dy-teknikk-arrow,.dy-teknikk-push,.dy-teknikk-plumb{fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -62,12 +53,19 @@
 .dy-teknikk-hole{fill:#082333;stroke:#9fbccb;stroke-width:3}.dy-teknikk-net{stroke:rgb(213 232 240/.55);stroke-width:2}
 
 @media(max-width:760px){
-  .dy-teknikk-stage{top:51px;z-index:3;height:44vh;min-height:250px}
+  /* The diver stays in view while the sliders below are used. */
+  .dy-page-teknikk .dy-s{overflow:clip}
+  .dy-page-teknikk .dy-s .dy-s-scene{position:sticky;top:51px;z-index:5;height:42vh;min-height:250px;background:#07090c}
   .dy-teknikk-drawing{padding:8px 8px 48px}
   .dy-teknikk-hud{right:8px;left:8px;top:auto;bottom:8px;justify-items:center;max-width:none;gap:4px}
   .dy-teknikk-hud p{padding:4px 12px;font-size:14px;text-align:center}
-  .dy-teknikk-column{width:auto;margin:0;padding:0 18px;background:linear-gradient(#0c4a66,#08324a 900px,#051c2c)}
-  .dy-teknikk-lab{min-height:0}.dy-teknikk-column>section{scroll-margin-top:calc(51px + 44vh)}.dy-page-teknikk [role=tabpanel]{scroll-margin-top:calc(51px + 44vh + 80px)}
-  .dy-teknikk-cond{min-height:56vh}
   .dy-teknikk-num{font-size:30px}
 }
+/* The sea reaches the left edge: a veil behind the text instead of a solid half. */
+@media(min-width:761px){
+  .dy-page-teknikk .dy-s.is-bleed .dy-s-scene::after{width:66%;background:linear-gradient(90deg,rgb(7 9 12/.9),rgb(7 9 12/.82) 52%,transparent)}
+}
+/* An absolute child of a grid is otherwise held inside its grid area, not the whole screen. */
+@media(min-width:761px){.dy-page-teknikk .dy-s.is-bleed .dy-s-scene{grid-area:auto}}
+.dy-page-teknikk .dy-s.is-bleed .dy-rail ol{background:rgb(7 9 12/.78)}
+@media(max-width:400px){.dy-page-teknikk .dy-tabs{column-gap:10px}.dy-page-teknikk .dy-tabs button{font-size:15px}}
