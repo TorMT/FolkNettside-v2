@@ -10,7 +10,7 @@ const storageOrNull=()=>{try{return globalThis.localStorage??null}catch{return n
 const object=value=>value&&typeof value==="object"&&!Array.isArray(value)?value:{};
 const read=(storage,key)=>{try{return object(JSON.parse(storage?.getItem(key)||"null"))}catch{return {}}};
 const strings=value=>Array.isArray(value)?value.filter(item=>typeof item==="string"):[];
-const partOf=name=>DIVE_SECTIONS.find(item=>item.part===name);
+const partOf=name=>typeof name==="string"&&name?DIVE_SECTIONS.find(item=>item.part===name):undefined;
 
 export function readPortal(storage=storageOrNull()){
   const data=read(storage,PORTAL_KEY),last=object(data.last);
