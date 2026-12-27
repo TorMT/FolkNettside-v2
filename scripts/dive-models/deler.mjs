@@ -280,7 +280,7 @@ export const inletOf=p=>V(...p).add(V(...INLET));
 
 /* ---------- pressure gauge ---------- */
 /** Glass along `normal`, the hose comes in from `up`. Returns the geometry and the hose end. */
-export function gauge(p,normal=[0,0,1],up=[0,1,0]){
+export function gauge(p,normal=[0,0,1],up=[0,1,0],size=1){
   const g=join(
     latheZ([[0,-.015],[.027,-.015],[.034,-.008],[.034,.010],[.031,.015],[.028,.011],[0,.011]],{seg:24,round:.003}),
     lathe([[0,.028],[.0085,.028],[.0085,.048],[.0068,.052],[0,.052]],{seg:16}),
@@ -291,8 +291,8 @@ export function gauge(p,normal=[0,0,1],up=[0,1,0]){
     at(cyl(.0034,.003,{seg:12}),{p:[0,0,.012],r:[PI/2,0,0]})
   );
   const n=V(...normal).normalize(),y=V(...up).addScaledVector(n,-V(...up).dot(n)).normalize();
-  g.applyMatrix4(new THREE.Matrix4().makeBasis(V().crossVectors(y,n),y,n).setPosition(...p));
-  return {geometry:g,end:V(...p).addScaledVector(y,.052)};
+  g.applyMatrix4(new THREE.Matrix4().makeBasis(V().crossVectors(y,n),y,n).scale(V(size,size,size)).setPosition(...p));
+  return {geometry:g,end:V(...p).addScaledVector(y,.052*size)};
 }
 
 /* ---------- backplate ---------- */
