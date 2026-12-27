@@ -70,11 +70,11 @@ export function createManikin(T,sea){
   };
 }
 
-/** An oxygen cylinder, green, with a hose to a clear mask at `face`. All in the frame of the group. */
+/** An oxygen cylinder, white, with a hose to a clear mask at `face`. All in the frame of the group. */
 export function createOxygen(T,sea,at,face){
   const group=new T.Group(),own=[];
   const material=(colour,more={})=>{const m=sea.patch(new T.MeshStandardMaterial({color:colour,roughness:.4,metalness:.2,...more}),.1,false);own.push(m);return m};
-  const green=material("#2f9e68"),mint=material("#7fe0a8"),steel=material("#c6d2d8",{metalness:.6});
+  const green=material("#eef2f3"),mint=material("#7fe0a8"),steel=material("#c6d2d8",{metalness:.6});
   const clear=new T.MeshBasicMaterial({color:"#cfeeff",transparent:true,opacity:.45,depthWrite:false});own.push(clear);
   const add=(geometry,mat,p)=>{const mesh=new T.Mesh(geometry,mat);mesh.position.copy(p);group.add(mesh);own.push(geometry);return mesh};
   const up=y=>at.clone().add(new T.Vector3(0,y,0));

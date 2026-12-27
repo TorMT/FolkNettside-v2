@@ -209,8 +209,8 @@ function kickDraw(s,{clock,narrow},legs,power,focusOf){
 export const flutter={
   id:"flutter",title:"Flutterspark",floor:185,speed:70,
   variants:[
-    {id:"riktig",name:"Fra hofta",base:{y:0,tip:0,amp:0,hip:0,full:1,silt:0,look:0},steps:flutterVariant("full")},
     {id:"bunn",name:"Nær bunnen",base:{y:0,tip:0,amp:0,hip:0,full:0,silt:0,look:0},steps:flutterVariant("low")},
+    {id:"riktig",name:"Fra hofta",base:{y:0,tip:0,amp:0,hip:0,full:1,silt:0,look:0},steps:flutterVariant("full")},
     {id:"feil",name:"Vanlig feil",base:{y:0,tip:11,amp:0,hip:1,full:0,silt:0,look:0},steps:flutterVariant("wrong")},
   ],
   draw(s,env){
