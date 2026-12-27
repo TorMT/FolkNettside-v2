@@ -41,7 +41,7 @@ export function hosePath(T,route,length,sag,solids=[],ends=[]){
     .map(([a,b,r])=>[a.x,a.y,a.z,b.x-a.x,b.y-a.y,b.z-a.z,r+HOSE_RADIUS,1/(a.distanceToSquared(b)||1)]);
   const P=new Float64Array((n+1)*3),Q=new Float64Array((n+1)*3);
   // The fittings themselves sit close to the body, so the ends are left as they are.
-  const loose=i=>Math.min(1,Math.max(0,(Math.min(i,n-i)-3)/8));
+  const loose=i=>Math.max(0,Math.min(1,(i-3)/8,(n-i-1)/6));
   let lead=Math.min(.3,LEAD/length);
   const build=amount=>{
     for(let i=0;i<=n;i++){

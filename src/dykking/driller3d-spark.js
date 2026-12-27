@@ -113,7 +113,7 @@ export const flutter3d={
     const phase=clock*Math.PI*2/1.6+1.3;
     return [flutterLeg(phase,s.amp,s.hip),mirror(flutterLeg(phase+Math.PI,s.amp,s.hip))];
   },
-  eyes:(s,{d,ahead})=>ahead.lerp(d.from("Bryst",1.1,-.5,-.5),s.behind),
+  eyes:(s,{d,ahead})=>ahead.lerp(d.from("Bryst",1.2,-.45,.35),s.behind),
   variants:{riktig:{base:{...base(2),amp:0,hip:0},steps:flutterRight},feil:{base:{...base(11),amp:0,hip:1,down:1},steps:flutterWrong}},
   base:{...base(2),amp:0,hip:0},steps:flutterRight,
   hud:s=>s.silt>.3?"Slam virvles opp":"Klar bunn",
