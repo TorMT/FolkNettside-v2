@@ -110,5 +110,6 @@ The list is built from the newest `log` entry of each project and from `data/upd
 - Norwegian in all sections, plain words for a visitor. No text about how the site is built.
 - A project with a 3D model gets a `scene` in `data/projects.json` (`src/projects/scene-config.js`): the model is the background of its page.
   A project without one still gets the same calm page, with its pictures large.
+- A page starts with `pageHead` and answers with `stateMessage` (`src/shell/page-parts.js`), keeps to `var(--edge)`, and uses `.tabs`, `.rows` and `.btn`.
 - Page styles: `pages-study.css`, `pages-tools.css`, `pages-chem.css`, `pages-diverse.css`, `pages-about.css`; Engineering is `workspace.css`.
 - Libraries are served from `src/vendor/`. Do not add new scripts from other servers.

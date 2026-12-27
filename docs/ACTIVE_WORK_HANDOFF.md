@@ -21,6 +21,14 @@ Continue finishing **all existing V2 capabilities**, incrementally. **One indepe
 6. Distinguish **implemented**, **unit-tested**, **Chrome-tested**, **real NTNU-tested**, and **real-account/server-tested**. Never equate these.
 7. Every PR must address mobile behavior at 320px, 390px, 768px (or explain why N/A), plus reduced motion, dark mode, keyboard/accessibility where relevant.
 
+## One look for all pages (2026-12-27)
+
+- `--edge`, `--title-top` and `--title` in `assets/pages.css` decide the left edge and the two heading sizes of every page, Dykking included.
+- `src/shell/page-parts.js`: `pageHead`, `crumbHTML`, `stateMessage`. Shared classes: `.tabs`, `.rows`, `.state`, `.btn`; file choice: `src/tools/file-field.js`.
+- All projects use the same page (`src/projects/project-scene.js`), with a model, a picture or text only. One status scale: `projectStatus`.
+- 3D movement goes through `follower` in `scene-engine.js` (a damped spring in seconds). Never ease per frame: it trembles when pictures come unevenly.
+- Page changes: `assets/motion.css` and `src/shell/transitions.js`; none inside frames unless the frame has `data-transitions`.
+
 ## Movement and disassembly (2026-12-27)
 
 - Models come apart by stored plans (`scripts/plan_explode.mjs` writes `explode.json` beside each scene; CI checks that nothing collides). `src/model/explode-show.js` spreads the stages over the slider and folds long models into rows. Run the script again when a model changes.
