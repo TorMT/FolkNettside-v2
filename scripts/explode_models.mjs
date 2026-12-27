@@ -5,6 +5,8 @@ import {inflateRawSync} from "node:zlib";
 import {projectScene} from "../src/projects/scene-config.js";
 import {assemblyPlan,buildMoves,offsetAt,matchParts,toScene} from "../src/projects/scene-assembly.js";
 import {explodeOffsets} from "../src/model/explode-layout.js";
+import {placeAt} from "../src/model/explode-plan.js";
+import {unpackPlan} from "../src/model/explode-client.js";
 
 const root=new URL("../",import.meta.url);
 const file=path=>new URL(path.replace(/^\.\//,""),root);
@@ -71,7 +73,9 @@ function read3MF(path){
       const text=(method?inflateRawSync(data):data).toString("utf8");
       return [...text.matchAll(/<object [^>]*name="([^"]*)"[\s\S]*?<\/object>/g)].map(([object,label])=>({name:label,
         positions:Float32Array.from([...object.matchAll(/<vertex x="([^"]+)" y="([^"]+)" z="([^"]+)"/g)].flatMap(v=>v.slice(1).map(Number))),
-        index:Uint32Array.from([...object.matchAll(/<triangle v1="(\d+)" v2="(\d+)" v3="(\d+)"/g)].flatMap(v=>v.slice(1).map(Number)))}));
+        index:Uint32Array.from([...object.matchAll(/<triangle v1="(\d+)" v2="(\d+)" v3="(\d+)"/g)].flatMap(v=>v.slice(1).map(Number)))}))
+        // An assembly object holds no mesh of its own.
+        .filter(mesh=>mesh.positions.length);
     }
     at+=30+names+extra+size;
   }
@@ -175,4 +179,21 @@ export function cadLayout(model){
   const offsets=explodeOffsets(boxes.map(b=>[0,1,2].map(k=>(b.min[k]+b.max[k])/2)),2,{span});
   const at=new Map(parts.map((part,i)=>[part.id,offsets[i]]));
   return {parts,place:(id,value,out)=>{const d=at.get(id);for(let k=0;k<3;k++)out[k]=d[k]*value;return out},breaks:[]};
+}
+
+/** Where the plan made for a model is stored: beside it. */
+export const storedPlanPath=model=>/\/model\.glb$/.test(model.path)?model.path.replace(/model\.glb$/,"explode.json"):model.path.replace(/\.glb$/,".explode.json");
+
+/** The model in its file's coordinates with the plan made by scripts/plan_explode.mjs; null when there is none. */
+export function plannedLayout(model){
+  const path=storedPlanPath(model);
+  if(!model.path.endsWith(".glb")||!existsSync(file(path)))return null;
+  const plan=unpackPlan(json(path)),hide=model.scene?.hide||[];
+  const parts=mergeByName(loadMeshes(model).filter(mesh=>!hide.includes(mesh.name)));
+  const have=new Set(parts.map(part=>part.id));
+  return {parts,place:(id,value,out)=>placeAt(plan,id,value,out),breaks:Object.values(plan.legs).flat().flatMap(leg=>[leg.from,leg.to]),
+    // Names the plan and the model do not agree on: a part without legs would stand still unnoticed.
+    // Parts that stay are not stored, so only names in the plan that the model lacks tell of a mismatch.
+    unknown:Object.keys(plan.legs).filter(id=>!have.has(id)),
+    stuck:plan.stuck||[]};
 }

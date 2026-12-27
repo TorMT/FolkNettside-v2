@@ -1,5 +1,13 @@
 // The page's side of explode-worker.js: one plan for each choice of parts, made the first time it is asked for.
 
+/** A plan as scripts/plan_explode.mjs stores it (one row per leg) in the form planExplode gives. */
+export function unpackPlan(stored){
+  if(stored?.version!==1||!stored.legs)return null;
+  const legs={};
+  for(const [id,list] of Object.entries(stored.legs))legs[id]=list.map(leg=>Array.isArray(leg)?{offset:leg.slice(0,3),from:leg[3],to:leg[4]}:leg);
+  return {...stored,legs};
+}
+
 /**
  * parts() gives [{id,name,label,positions,index}] in assembled places; it is called once, at the first request.
  * onState(state,key) with state "planning", "ready" or "failed".
@@ -57,7 +65,8 @@ export function createExplodeClient({parts,onState=()=>{},budget=15000,stored=""
     fetch(stored).then(response=>response.ok?response.json():null).catch(()=>null).then(plan=>{
       fetching=false;
       if(disposed)return;
-      if(plan?.version===1&&plan.legs){plans.set("",plan);onState("ready","")}
+      const open=unpackPlan(plan);
+      if(open){plans.set("",open);onState("ready","")}
       else{stored="";start("",null)}
     });
   }
