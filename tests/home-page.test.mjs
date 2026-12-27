@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {homePageHTML,modelOfTheDay,showAt,SHOW_SECONDS,updatesHTML} from "../src/home/home-page.js";
+import {homePageHTML,modelOfTheDay,showAt,showSeconds,updatesHTML} from "../src/home/home-page.js";
 import {isoDate,latestUpdates,shortDate} from "../src/home/updates.js";
 import {groupProjects,projectsPageHTML} from "../src/projects/projects-page.js";
 import {PRIMARY_NAV} from "../src/shell/navigation.js";
@@ -49,8 +49,8 @@ test("every project is listed once",()=>{
 });
 
 test("the model on the front page starts and ends whole, and is fully open in between",()=>{
-  assert.equal(showAt(0),0);assert.equal(showAt(SHOW_SECONDS),0);
-  const values=Array.from({length:200},(_,i)=>showAt(i/199*SHOW_SECONDS));
+  assert.equal(showAt(0),0);assert.equal(showAt(showSeconds()),0);
+  const values=Array.from({length:200},(_,i)=>showAt(i/199*showSeconds()));
   assert.equal(Math.max(...values),1);
   for(let i=1;i<200;i++)assert.ok(Math.abs(values[i]-values[i-1])<.05);
 });
