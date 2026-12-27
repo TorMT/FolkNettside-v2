@@ -1,11 +1,12 @@
 /* #/dykking/service (src/dykking/service.js): the page of Vedlikehold, with drawings and a record to print. */
 @import url("./dykking-vedlikehold.css");
-.dy-oppsett-step h3 b{font-size:13px}
+.dy-page-service .dy-oppsett-step h3 b{font-size:14px}
 .dy-page .dy-service-from{margin:6px 0 0;font-size:14px;color:#8d9aa3}
 .dy-page .dy-oppsett-notes{max-width:60ch}
-.dy-service-sources li{overflow-wrap:anywhere;padding:5px 0}.dy-service-sources a{color:inherit;display:inline-block;min-height:28px}
+.dy-service-sources li{overflow-wrap:anywhere}.dy-service-sources a{color:inherit;display:inline-flex;align-items:center;min-height:44px;vertical-align:middle}
 .dy-service-sources b{display:inline-block;min-width:5.5em;color:var(--accent)}
 .dy-mt-tag.is-fett{box-shadow:0 0 0 2px #7fe0a8}.dy-mt-tag.is-torr{box-shadow:0 0 0 2px #ffb35c}
+.dy-page-service .dy-oppsett-art{padding-bottom:56px}
 .dy-service-pause{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:6;pointer-events:auto}
 .dy-service-art{font-size:16px;fill:#fff}
 .dy-service-art .small{font-size:14px;fill:#aeb9c1}.dy-service-art .good-text{fill:#7fe0a8;font-weight:600}.dy-service-art .bad-text{fill:#ff8a7a;font-weight:600}
@@ -54,9 +55,10 @@
 .dy-service-measured th{padding:4px 8px 4px 0;text-align:left;font-weight:500;overflow-wrap:anywhere}.dy-service-measured td{padding:4px 6px 4px 0;width:32%}
 .dy-service-buttons{display:flex;flex-wrap:wrap;gap:10px}
 @media print{
-  .dy-page-service .dy-s-head,.dy-page-service .dy-tabs,.dy-page-service .dy-s-scene,.dy-page-service .dy-rail,.dy-page-service .dy-s-below,.dy-page-service .dy-more,.dy-page-service .dy-page-note,.dy-service-buttons,.dy-service-form [data-saved]{display:none!important}
+  .dy-page-service .dy-s-head,.dy-page-service .dy-tabs,.dy-page-service .dy-s-scene,.dy-page-service .dy-rail,.dy-page-service .dy-s-below,.dy-page-service .dy-more,.dy-page-service .dy-page-note,body:has(.dy-page-service) :is(.analytics-consent-notice,.topbar,.skip-to-content),.dy-service-buttons,.dy-service-form [data-saved]{display:none!important}
   .dy-page-service,.dy-page-service .dy-s{display:block!important;background:#fff!important;color:#000!important;min-height:0!important}
   .dy-page-service :is(h2,p,span,th,td,caption){color:#000!important}
   .dy-service-form input,.dy-service-form textarea{border:0;border-bottom:1px solid #000;border-radius:0;background:#fff;color:#000;color-scheme:light}
   .dy-service-fields{grid-template-columns:1fr 1fr}
+  .dy-service-form label,.dy-service-measured tr{break-inside:avoid}
 }

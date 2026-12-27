@@ -30,7 +30,7 @@ export const ART={
      <g class="wheel"><circle class="face" cx="66" cy="76" r="28"/><path class="t" d="M66 50v52M40 76h52M48 58l36 36M84 58l-36 36"/></g><path class="t" d="M66 104v8"/>
      <rect class="gas" x="20" y="148" width="336" height="24"/><ellipse class="heat" cx="340" cy="160" rx="44" ry="30"/>
      <circle class="speck" cx="346" cy="167" r="5"/><path class="flame" d="M346 168c-24-4-26-30-8-48-1 16 8 16 8 16s-2-22 14-34c-4 20 20 30 14 48-4 12-14 20-28 18Z"/>
-     ${text(66,232,"1. Krana åpnes brått")}${text(200,116,"2. Gassen presses sammen")}${text(318,232,"3. Varme og fett tar fyr")}
+     ${text(100,232,"1. Krana åpnes brått")}${text(210,98,"2. Gassen presses sammen")}${text(270,254,"3. Varme og fett tar fyr")}
      ${text(200,280,"Åpne derfor alltid sakte.","good-text")}`),
   baths:svg("Tre kar på rad: rensemiddel for oksygen, skyll én og skyll to i rent ferskvann.",
     ["Rensemiddel","Skyll 1","Skyll 2"].map((name,i)=>{const x=22+i*128;return `<path class="glass" d="M${x} 90v100a14 14 0 0 0 14 14h72a14 14 0 0 0 14-14V90"/><path class="${i?"water":"soap"} surface" d="M${x+3} 126q24-8 47 0t47 0v64a11 11 0 0 1-11 11h-72a11 11 0 0 1-11-11Z"/>${text(x+50,234,name)}${i<2?`<path class="go" d="M${x+102} 66q13-16 26 0m-9-1 9 1 1-9"/>`:""}`}).join("")+text(200,278,"Flaten skal ikke tørke mellom badene.","small")),

@@ -94,8 +94,8 @@ const gaugeOn=(tag,cam={})=>({cut:false,tools:[tool(MANOMETER,[.021,.04,0],up)],
 const inWater={model:MODEL.vaskDeler,off:{"Kar":[0,.085,-.055],"Kar vann":[0,.085,-.055]},ghost:["Kar"]};
 const CLOSE=[[-.09,-.09,-.03],[.09,.06,.05]];
 
-const greased=(text,x=-.115)=>({part:"g",text,kind:"fett",pos:[x,-.012,.03]});
-const dry=(text,x=.115)=>({part:"t",text,kind:"torr",pos:[x,-.012,.03]});
+const greased=(text,x=-.115)=>({part:"g",text,kind:"fett",pos:[x,-.05,.03]});
+const dry=(text,x=.115)=>({part:"t",text,kind:"torr",pos:[x,-.05,.03]});
 const BELOW={"Løsner mot klokka":"Mot klokka, sett nedenfra","Strammes med klokka":"Med klokka, sett nedenfra"};
 /* The DIN end is turned from underneath, so its direction is said as seen from there. */
 const fromBelow=made=>{made.tag[0]={...made.tag[0],text:BELOW[made.tag[0].text]};return made};
