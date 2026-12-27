@@ -3,6 +3,7 @@ import {partHTML,figureHTML,mountFigure,esc,num} from "./dive-part.js";
 import {pressureAt} from "./dive-physics.js";
 import {slider,setSlider,cylinderSVG,drawLayers} from "./planlegg-felles.js";
 import {depthSums,fill} from "./gass-model.js";
+import {mountTank} from "./portal-tank.js";
 import {MOLECULES,TRIANGLE,LADDER,depthY} from "./gass-art.js";
 
 const GASES=[
@@ -22,8 +23,23 @@ const MIXES=[[21,"Luft"],[32,"EAN32"],[36,"EAN36"],[40,"EAN40"],[50,"EAN50"],[10
 const buttons=(attr,items,chosen,label)=>`<div class="dy-planlegg-row" role="group" aria-label="${label}">${items.map(([value,name])=>`<button type="button" class="dy-button" data-${attr}="${value}" aria-pressed="${value===chosen}">${name}</button>`).join("")}</div>`;
 
 export function pageHTML(){
-  return partHTML({id:"gass",title:"Nitrox og gassblanding",lead:"Hva gassene gjør under vann, hvor dypt en blanding kan brukes, og regnestykket bak en fylling.",body:`
-  <div class="dy-gass-warning" role="note"><p><strong>Siden forklarer regnestykkene. Den er ikke en framgangsmåte for å fylle.</strong></p><p>Å blande gass krever blenderkurs, et godkjent anlegg og analyse av gassen. Å dykke på nitrox krever eget sertifikat.</p></div>
+  const stage=`<section class="dy-stage dy-gass-scene" aria-labelledby="dy-gass-title">
+    <div class="dy-stage-side"><h1 id="dy-gass-title">Nitrox og gassblanding</h1><p>Endre blandingen og se flaska fylles, og hvor dypt den kan brukes.</p>
+      <div class="dy-gass-warning" role="note"><p><strong>Siden forklarer regnestykkene. Den er ikke en framgangsmåte for å fylle.</strong></p><p>Å blande gass krever blenderkurs, et godkjent anlegg og analyse av gassen. Å dykke på nitrox krever eget sertifikat.</p></div>
+      ${slider("target","Ønsket oksygenandel",{min:21,max:100,value:32,unit:"%"})}
+      ${slider("end","Ønsket sluttrykk",{min:50,max:300,step:5,value:200,unit:"bar"})}
+      ${slider("rest","Rest i flaska",{min:0,max:250,step:5,value:0,unit:"bar"})}
+      ${slider("restO2","Oksygen i resten, analysert",{min:21,max:100,value:32,unit:"%"})}
+      <p class="dy-gass-alert" data-fill-alert role="status"></p>
+      <div class="dy-control"><span>Grense for oksygentrykk</span>${buttons("limit",[[1.4,"1,4 bar"],[1.6,"1,6 bar"]],1.4,"Grense for oksygentrykk ved fyllingen")}</div>
+    </div>
+    <div class="dy-stage-view dy-gass-water">
+      <div class="dy-gass-flask" data-flask>${cylinderSVG("dy-gass-fill","Flaske fylt i lag")}<canvas aria-hidden="true"></canvas></div>
+      <div class="dy-gass-limit" data-limit-line><p data-limit-text></p></div>
+      <ul class="dy-planlegg-zones" data-zones aria-live="polite"></ul>
+    </div>
+  </section>`;
+  return partHTML({id:"gass",title:"Nitrox og gassblanding",stage,body:`
   <section aria-labelledby="dy-gass-gases"><h2 id="dy-gass-gases">Gassene</h2>
     ${buttons("gas",GASES.map(([id,name])=>[id,name]),"o2","Velg gass")}
     <div class="dy-gass-gas" aria-live="polite"><div data-molecule></div><div data-gas-text></div></div>
@@ -46,17 +62,7 @@ export function pageHTML(){
     <p>Maksdybden gjelder bare oksygenet. Sertifikatet, nitrogenet og planen kan sette en grunnere grense. For CMAS P2 er grensen 30 meter.</p>
   </section>
   <section aria-labelledby="dy-gass-blend"><h2 id="dy-gass-blend">Deltrykksblanding på papiret</h2>
-    <p>Flaska kan ha en rest fra før. Så regner man ut hvor mye rent oksygen som mangler, og resten opp til sluttrykket er luft.</p>
-    <div class="dy-gass-grid">
-      <div>
-        ${slider("target","Ønsket oksygenandel",{min:21,max:100,value:32,unit:"%"})}
-        ${slider("end","Ønsket sluttrykk",{min:50,max:300,step:5,value:200,unit:"bar"})}
-        ${slider("rest","Rest i flaska",{min:0,max:250,step:5,value:0,unit:"bar"})}
-        ${slider("restO2","Oksygen i resten, analysert",{min:21,max:100,value:32,unit:"%"})}
-      </div>
-      <div class="dy-planlegg-bottle">${cylinderSVG("dy-gass-fill","Flaske fylt i lag")}<ul class="dy-planlegg-zones" data-zones aria-live="polite"></ul></div>
-    </div>
-    <p class="dy-gass-alert" data-fill-alert role="status"></p>
+    <p>Flaska kan ha en rest fra før. Så regner man ut hvor mye rent oksygen som mangler, og resten opp til sluttrykket er luft. Skyverne og flaska står øverst på siden.</p>
     <ol class="dy-planlegg-sums" data-fill-sums></ol>
     <p>Regnestykket går ut fra en ideell gass og lik temperatur hele veien. En varm flaske viser høyere trykk enn den har når den er kald. Derfor er det analysen etterpå som gjelder.</p>
   </section>
@@ -85,7 +91,8 @@ export function mount(root){
   const data=name=>root.querySelector(`[data-${name}]`),field=name=>root.querySelector(`[data-in="${name}"]`);
   let limit=1.4;
   const figure=mountFigure(root,"fire",FIRE);
-  const tank=root.querySelector(".dy-planlegg-bottle .dy-tank"),marked=root.querySelector(".dy-gass-label .dy-tank");
+  const flask=data("flask"),glass=mountTank(flask.querySelector("canvas"),{ready:()=>flask.classList.add("is-live")});
+  const tank=flask.querySelector(".dy-tank"),marked=root.querySelector(".dy-gass-label .dy-tank");
   const today=new Date();
   field("date").value=new Date(today-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
   const press=(attr,value)=>{for(const button of root.querySelectorAll(`[data-${attr}]`))button.setAttribute("aria-pressed",String(button.getAttribute(`data-${attr}`)===String(value)))};
@@ -119,6 +126,8 @@ export function mount(root){
     const layers=[{from:0,to:rest,fill:"#8aa5b5"}];
     if(ok)layers.push({from:rest,to:rest+result.oxygen,fill:"#7fe0a8"},{from:rest+result.oxygen,to:end,fill:"#ffb35c"});
     drawLayers(tank,layers);
+    glass.set([{bar:rest,colour:"#8aa5b5"},{bar:ok?result.oxygen:0,colour:"#7fe0a8"},{bar:ok?result.air:0,colour:"#ffb35c"}]);
+    drawLimit();
     const zone=(colour,name,note)=>`<li><i style="background:${colour}"></i><span><strong>${name}</strong>${note}</span></li>`;
     data("zones").innerHTML=(rest?zone("#8aa5b5",`Rest: ${rest} bar`,`${restO2} % oksygen`):"")
       +(ok?zone("#7fe0a8",`Oksygen: ${num(result.oxygen,1)} bar`,`Manometeret viser da ${num(rest+result.oxygen,1)} bar`)+zone("#ffb35c",`Luft: ${num(result.air,1)} bar`,`Opp til ${end} bar`):zone("transparent","Ingen fylling","Se forklaringen under"));
@@ -139,6 +148,12 @@ export function mount(root){
     }
     data("fill-sums").innerHTML=lines.map(line=>`<li>${line}</li>`).join("");
   };
+  // The depth limit of the mix being made, as a line across the water: 0 m at the top, 70 m at the bottom.
+  function drawLimit(){
+    const target=Number(field("target").value),{max}=depthSums({o2:target,limit,depth:0});
+    data("limit-line").style.top=`${8+Math.min(70,max)/70*78}%`;
+    data("limit-text").textContent=`Maks ${max} m med ${target}\u00a0% oksygen ved ${num(limit,1)}\u00a0bar`;
+  }
   function drawTag(){
     const measured=setSlider(root,"measured"),date=field("date").value;
     data("tag-o2").textContent=`${num(measured,1)} %`;
@@ -147,21 +162,25 @@ export function mount(root){
     data("tag-who").textContent=field("who").value.trim()||"Mangler";
   }
 
+  // One mix on the page: the fill at the top and "Hvor dypt" follow each other.
+  const share=(from,to)=>setSlider(root,to,field(from).value);
   const input=event=>{
     const name=event.target.dataset.in;
-    if(name==="o2"||name==="look")drawDepth();
-    else if(["target","end","rest","restO2"].includes(name))drawFill();
+    if(name==="o2"){share("o2","target");drawDepth();drawFill()}
+    else if(name==="look")drawDepth();
+    else if(name==="target"){share("target","o2");drawFill();drawDepth()}
+    else if(["end","rest","restO2"].includes(name))drawFill();
     else if(name)drawTag();
   };
   const click=event=>{
     const button=event.target.closest?.("button");
     if(!button)return;
     if(button.dataset.gas){press("gas",button.dataset.gas);drawGas(button.dataset.gas)}
-    else if(button.dataset.mix){setSlider(root,"o2",button.dataset.mix);drawDepth()}
-    else if(button.dataset.limit){limit=Number(button.dataset.limit);drawDepth()}
+    else if(button.dataset.mix){setSlider(root,"o2",button.dataset.mix);share("o2","target");drawDepth();drawFill()}
+    else if(button.dataset.limit){limit=Number(button.dataset.limit);drawDepth();drawLimit()}
   };
   root.addEventListener("input",input);root.addEventListener("click",click);
   drawLayers(marked,[{from:0,to:220,fill:"rgb(127 224 168/.35)"}]);
   drawGas("o2");drawFill();drawDepth();
-  return ()=>{root.removeEventListener("input",input);root.removeEventListener("click",click);figure.destroy()};
+  return ()=>{glass.stop();root.removeEventListener("input",input);root.removeEventListener("click",click);figure.destroy()};
 }
