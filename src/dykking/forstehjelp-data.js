@@ -99,7 +99,7 @@ export const BASICS=[
   {id:"manet",name:"Brennmanet og piggstikk",call:"Ring 113 ved pustevansker, bevisstløshet eller sterke smerter som ikke gir seg.",list:["Hold personen i ro.","Skyll med sjøvann, ikke ferskvann.","Fjern tråder med hanske, pinsett eller en skrape.","Stikk av pigg: hold stedet i varmt, ikke skåldende vann (42–45 grader), og kom til lege."]},
   {id:"ore",name:"Øre og bihule",call:"Svimmelhet, nummenhet eller svakhet etter dykk: ring 113 og si «dykkerulykke».",list:["Trykkskade i øre og bihule går som regel over av seg selv på noen dager.","Kontakt fastlege eller legevakt ved plager som ikke gir seg."]},
   {id:"varme",name:"Heteslag og lite drikke",call:"Varm hud og forvirring: ring 113.",list:["Inn i skyggen, og av med drakt og klær.","Kjøl med vann og vift.","Drikke bare til en som er våken og ikke kaster opp."]},
-  {id:"sjokk",name:"Sirkulasjonssjokk",call:"Ring 113.",list:["Tegn: kald, klam og blek hud, rask og svak puls, uro eller sløvhet.","Legg personen flatt på ryggen, gjerne med beina høyt.","Hold varm. Ikke gi drikke.","Ved oppkast: legg på siden.","Puster personen ikke: HLR."]}
+  {id:"sjokk",name:"Sirkulasjonssjokk",call:"Ring 113.",list:["Tegn: kald, klam og blek hud, rask og svak puls, uro eller sløvhet.","Legg personen flatt på ryggen, gjerne med beina høyt.","Er det etter et dykk: hold beina nede, og følg stegene for «Puster, men er syk etter dykk».","Hold varm. Ikke gi drikke.","Ved oppkast: legg på siden.","Puster personen ikke: HLR."]}
 ];
 
 export const CARD=[["sted","Dykkested"],["posisjon","Posisjon (breddegrad og lengdegrad)"],["mote","Møtepunkt for ambulanse"],["telefon","Telefon på stedet"],["leder","Dykkeleder"],["oksygen","Her ligger oksygenet"],["starter","Nærmeste hjertestarter"],["dato","Dato"]];
