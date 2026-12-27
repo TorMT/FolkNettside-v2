@@ -84,7 +84,7 @@ test("a failed package download is tried once more",async()=>{
   for(const [failures,expected,calls] of [[0,false,1],[1,false,2],[5,true,2]]){
     const {worker}=harness();
     let count=0;
-    const py={loadPackagesFromImports:async(_,{errorCallback})=>{if(count++<failures)errorCallback("x")}};
+    const py={pyodide_py:{code:{find_imports:()=>({toJs:()=>["numpy"],destroy(){}})}},loadPackagesFromImports:async(_,{errorCallback})=>{if(count++<failures)errorCallback("x")}};
     assert.equal(await worker.loadPackagesFailed(py,"import numpy",[]),expected);
     assert.equal(count,calls);
   }
