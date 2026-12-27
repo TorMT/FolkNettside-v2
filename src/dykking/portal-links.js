@@ -11,7 +11,8 @@ export const NEXT={
   teknikk:{part:"ovelser",name:"Øvelser",why:"Det du har prøvd på skjermen, må øves rolig i vannet."},
   ovelser:{part:"planlegg",name:"Planlegg dykket",why:"Ferdighetene trenger en plan som sier hvor lenge lufta rekker."},
   planlegg:{part:"eksamen",name:"Øv til eksamen",why:"Sjekk at utstyr, teknikk og planlegging sitter før teoriprøven."},
-  eksamen:{part:"gass",name:"Nitrox og gassblanding",why:"Når du kan luft, kan du se hva som endrer seg med mer oksygen i flaska."},
+  eksamen:{part:"forstehjelp",name:"Førstehjelp",why:"Alle som dykker bør kunne hjelpe når noe går galt."},
+  forstehjelp:{part:"gass",name:"Nitrox og gassblanding",why:"Rent oksygen kjenner du nå. Se hva mer oksygen i dykkeflaska endrer."},
   gass:{href:"#/diverse/diving",name:"Dykkekartet",why:"Finn stedet for neste dykk, og loggfør det etterpå."}
 };
 export function nextHTML(part){

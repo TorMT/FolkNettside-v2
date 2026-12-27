@@ -23,6 +23,9 @@ export const DIVE_SECTIONS=[
   {id:"eksamen",short:"Eksamen",depth:25,show:"Maske",turn:0.3,title:"Øv til eksamen",part:"eksamen",route:"/dykking/eksamen",action:"Start øvingen",
     lead:"Egne spørsmål med forklaring på hvert svar, sortert etter tema.",
     points:["CMAS P2: utstyr, teknikk, luft, tabell og redning","Regneoppgaver med nye tall hver gang","Feil du gjør, kommer igjen til de sitter"]},
+  {id:"forstehjelp",short:"Førstehjelp",depth:28,show:"Maske",turn:-0.6,title:"Førstehjelp",part:"forstehjelp",route:"/dykking/forstehjelp",action:"Åpne førstehjelp",
+    lead:"Ring 113, HLR, oksygen og trykkfallssyke, i korte steg som kan leses på brygga.",
+    points:["HLR med takt og animasjon","Oksygenkofferten steg for steg","Alarmkort til utskrift"]},
   {id:"gass",short:"Nitrox",depth:30,show:"Flaske",turn:2.55,title:"Nitrox og gassblanding",part:"gass",route:"/dykking/gass",action:"Åpne nitrox",
     lead:"Gassene, grensene og regnestykkene bak nitrox, for deg som går blenderkurs.",
     points:["Maksdybde og oksygentrykk","Deltrykksblanding, trinn for trinn på papiret","Brannfare, rent utstyr og analyse"]}
