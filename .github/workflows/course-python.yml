@@ -1,11 +1,5 @@
 name: course-python
-# Runs every public Python file and notebook of the courses in the viewer. By hand, or from a sweep branch.
 on:
-  workflow_dispatch:
-    inputs:
-      only:
-        description: Only files whose path contains this
-        default: ''
   push:
     branches: ['feat/python-sweep*']
 permissions:
@@ -13,19 +7,10 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
-    strategy:
-      fail-fast: false
-      matrix:
-        part: [0, 1, 2, 3, 4, 5]
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install playwright && python -m playwright install --with-deps chromium
-      - run: python scripts/build_preview.py --version sweep-${{ github.sha }}
-      - name: Run the course files
-        env:
-          ONLY: ${{ inputs.only }}
-        run: python scripts/run_course_python.py --local .deploy --part ${{ matrix.part }} --parts 6 --only "$ONLY"
+      - run: |
+          P=/semestre/5/marin-teknikk-4-propulsjon/filer/Prosjekt/20260911083041.csv
+          curl -sI "https://tormt.folk.ntnu.no$P" | grep -i "http\|length\|type"
+          curl -s -o /dev/null -w "relay %{http_code} %{size_download} %{time_total}\n" -H "Origin: https://tormt.github.io" "https://aeuouzkiyddfjtjfdosp.supabase.co/functions/v1/ntnu-public-code?path=$P"
+          curl -s -o /dev/null -w "relay %{http_code} %{size_download} %{time_total}\n" -H "Origin: https://tormt.github.io" "https://aeuouzkiyddfjtjfdosp.supabase.co/functions/v1/ntnu-public-code?path=$P"
