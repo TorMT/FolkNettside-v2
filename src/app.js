@@ -29,7 +29,7 @@ import {buildSearchIndex} from "./search/search-index.js";
 import {createSearchController} from "./components/search-dialog.js";
 import {searchableTools,toolsPageHTML,courseToolLinks} from "./tools/tools-index.js";
 import {loadModelDocument} from "./model/load-model.js";
-import {hullGeometry,hydroCasesHTML,vesselGirderForm,vesselNoteHTML,vesselPropulsionHTML,vesselResistanceHTML,weightTableHTML} from "./engineering/vessel-panels.js";
+import {girderActionsHTML,hullGeometry,hydroCasesHTML,vesselGirderForm,vesselNoteHTML,vesselPropulsionHTML,vesselResistanceHTML,weightTableHTML} from "./engineering/vessel-panels.js";
 import {parseModelBuffer} from "./tools/model-inspector-core.js";
 import {prepareGenericHydroImport,withHydroSurfaceSelection,selectedHydroSurfaceIds} from "./model/generic-hydro-import.js";
 import {UNIT_SCALE_TO_METERS} from "./model/model-document.js";
@@ -49,7 +49,7 @@ import {parseStructuralMembers,deriveLongitudinalSections} from "./structure/gir
 import {mountSectionSketch} from "./engineering/section-sketch.js";
 import {girderResponseCSV,girderLoadsCSV,girderReactionsCSV,girderSectionsCSV} from "./structure/girder-export.js";
 import {projectPressureToBeam} from "./structure/hydro-beam-transfer.js";
-import {hullGirderActionDiagram,hullGirderPanelHTML} from "./engineering/hull-girder-panel.js";
+import {hullGirderPanelHTML} from "./engineering/hull-girder-panel.js";
 import {mountLoadSketch} from "./engineering/load-sketch.js";
 import {ENGINEERING_VIEWS,engineeringStartHTML,engineeringBarHTML as barHTML,partsTableHTML,roleLabel} from "./engineering/workspace-shell.js";
 import {norwegianMessage} from "./engineering/messages.js";
@@ -1679,15 +1679,15 @@ async function engineeringPage(){
         error:girderComputeError,modelName:documentModel.name,bounds});
       if(model.vessel){
         const forces=actions?`<div class="vessel-results">
-          <p class="vessel-warning">Skjærkraft og bøyemoment i stille vann, lastet tilstand. Spenning og nedbøyning krever tverrsnittets I og c. De er ikke lest av midtspanttegningen, så du må fylle dem inn selv.</p>
-          ${hullGirderActionDiagram(actions,{metric:"shear"})}${hullGirderActionDiagram(actions,{metric:"moment"})}</div>`:"";
+          <p class="vessel-warning">Skjærkraft og bøyemoment i stille vann, lastet tilstand. Her står hele massen i feltet for skrogmasse, dødvekten medregnet. Spenning og nedbøyning krever tverrsnittets I og c. De er ikke lest av midtspanttegningen, så du må fylle dem inn selv.</p>
+          ${girderActionsHTML(actions)}</div>`:"";
         panel.results=forces+(actions?"":panel.results)+`<div class="vessel-results">${weightTableHTML(model.vessel)}</div>`;
         if(actions)panel.summary=`<strong>Lastet, ${String(derived.pressureDraft).replace(".",",")} m</strong>
           <div class="readout"><span>Største skjærkraft</span><strong>${(Math.max(...actions.field.map(p=>Math.abs(p.shearN)))/1000).toFixed(0)} kN</strong></div>
           <div class="readout"><span>Største bøyemoment</span><strong>${(Math.max(...actions.field.map(p=>Math.abs(p.momentNm)))/1000).toFixed(0)} kN·m</strong></div>`;
       }
       renderWorkspace(`<main class="workspace" id="main" tabindex="-1" data-view="${engineeringMode.toLowerCase()}">
-        ${engineeringBarHTML(Boolean(girder))}
+        ${engineeringBarHTML(Boolean(girder||actions))}
         <section class="viewport"><div id="engineering-scene" class="engineering-scene"></div>
           <div class="hud">${actions?"Beregningsskroget":"Bøyespenning i skroget"}</div>
           ${model.vessel?vesselNoteHTML(model.vessel,"ready"):""}
@@ -1733,6 +1733,12 @@ async function engineeringPage(){
             "pin/roller external reactions are allowed and do not represent floating equilibrium",
           girder.sectionModel?"gross composite cross-sections entered by engineer":"manual EI profile or constant E/I",
           girder.baselineAudit?.isExplicit?"audited nonuniform baseline mass ledger":"uniform hull mass per beam length"]
+      }):actions?engineeringCaseReport({
+        modelConfig:model,modelDocument:documentModel,mode:"Structure",
+        method:{name:"Euler-Bernoulli-bjelke",scope:"skjærkraft og bøyemoment i stille vann, uten spenning og nedbøyning"},
+        inputs:{hullMassTonnes:derived.hullMassTonnes,cg:derived.cg,draft:derived.pressureDraft,massStations:derived.massProfileText},
+        results:{field:actions.field},
+        assumptions:["utstrekningen til vektgruppene er antatt","dødvekten og plasseringen av den er antatt"]
       }):null;
       bindEngineeringCaseExport(report);
       if(girder){

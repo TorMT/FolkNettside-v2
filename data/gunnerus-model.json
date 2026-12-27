@@ -133,7 +133,7 @@
           0.06,
           3.483
         ],
-        "draft": 2.2,
+        "draft": 2.2004,
         "basis": "Masse og tyngdepunkt fra verftets vektberegning (C-JOB 000-002 rev 0)."
       },
       {
@@ -156,7 +156,7 @@
       "note": "Beregningene bruker et lukket skrog laget etter linjetegningen. Skroget går opp til hoveddekket.",
       "fpX": 33.9
     },
-    "credit": "Data: polarkonsult og C-JOB, publisert av NTNU (shiplab/gunnerus). Modell CC BY-NC 4.0, tegninger CC BY-SA 4.0. Skroget er laget om fra linjetegningen.",
+    "credit": "Data: polarkonsult, C-JOB og NTNU (shiplab/gunnerus), CC BY-NC 4.0 og CC BY-SA 4.0. Skroget er omarbeidet.",
     "weights": {
       "source": "Vektberegningen C-JOB 000-002 rev 0",
       "groups": [

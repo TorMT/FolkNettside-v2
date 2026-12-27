@@ -64,8 +64,7 @@ export function vesselGirderForm(model,bounds,form){
 export function weightTableHTML(vessel){
   const {groups,deadweight,source}=vessel.weights;
   const row=(name,mass,lcg,extent,from)=>`<tr><th scope="row">${esc(name)}</th><td>${no(mass)}</td><td>${no(lcg,1)}</td><td>${no(extent[0],0)} til ${no(extent[1],0)}</td><td>${from}</td></tr>`;
-  return `<div class="vessel-table"><table>
-    <caption>Vektene langs skipet. Masse og tyngdepunkt for lettskipet er fra ${esc(source.charAt(0).toLowerCase()+source.slice(1))}. Utstrekningen er antatt.</caption>
+  return `<p class="vessel-caption">Vektene langs skipet. Masse og tyngdepunkt for lettskipet er fra ${esc(source.charAt(0).toLowerCase()+source.slice(1))}. Utstrekningen er antatt.</p><div class="vessel-table"><table>
     <thead><tr><th scope="col">Gruppe</th><th scope="col">Masse t</th><th scope="col">x m</th><th scope="col">Fordelt over x m</th><th scope="col">Tallet er</th></tr></thead>
     <tbody>${groups.map(([name,mass,lcg,aft,forward])=>row(name,mass,lcg,[aft,forward],"fra datasettet")).join("")}
     ${row("Dødvekt",deadweight.massTonnes,deadweight.lcg,[deadweight.aft,deadweight.forward],"antatt plassering")}</tbody></table></div>`;
@@ -87,22 +86,30 @@ export function vesselResistance(geometry,{draft,speedsKnots,density=1025,fpX}){
   return {form,rows};
 }
 
-function powerSVG(rows,current){
-  const width=640,height=250,left=52,right=14,top=30,bottom=34;
-  const xs=rows.map(row=>row.knots),minX=Math.min(...xs),maxX=Math.max(...xs);
-  const maxY=Math.ceil(Math.max(...rows.map(row=>row.powerKw))/100)*100||100;
-  const x=v=>left+(v-minX)/Math.max(maxX-minX,1e-9)*(width-left-right);
-  const y=v=>height-bottom-v/maxY*(height-top-bottom);
-  const line=(key,style)=>`<polyline points="${rows.map(row=>x(row.knots).toFixed(1)+","+y(row[key]).toFixed(1)).join(" ")}" fill="none" ${style}/>`;
-  const text=(px,py,value,anchor="start")=>`<text x="${px}" y="${py}" text-anchor="${anchor}" fill="var(--ink-2)" font-size="13">${value}</text>`;
-  return `<svg class="vessel-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Slepeeffekt mot fart, bare friksjon og med Holtrop-Mennen">
-    <path d="M${left} ${top}V${height-bottom}H${width-right}" stroke="var(--line-strong)" fill="none"/>
-    ${line("powerKw",'stroke="var(--accent)" stroke-width="3"')}${line("frictionPowerKw",'stroke="var(--ink-3)" stroke-width="2" stroke-dasharray="6 5"')}
-    ${current?`<path d="M${x(current)} ${top}V${height-bottom}" stroke="var(--line-strong)" stroke-dasharray="3 4"/>`:""}
-    ${text(left,18,"Slepeeffekt, kW. Heltrukket: Holtrop-Mennen. Stiplet: bare friksjon.")}
-    ${text(left-6,top+4,maxY,"end")}${text(left-6,height-bottom,0,"end")}
-    ${text(left,height-10,no(minX,0)+" kn")}${text(width-right,height-10,no(maxX,1)+" kn","end")}
-  </svg>`;
+/** A line chart whose labels are ordinary text, so they stay readable on a phone. */
+function chartHTML({title,unit,lines,marker,xLabel,digits=0}){
+  const points=lines.flatMap(line=>line.points);
+  const minX=Math.min(...points.map(p=>p[0])),maxX=Math.max(...points.map(p=>p[0]));
+  const low=Math.min(0,...points.map(p=>p[1])),high=Math.max(0,...points.map(p=>p[1]));
+  const x=v=>(v-minX)/Math.max(maxX-minX,1e-9)*600;
+  const y=v=>196-(v-low)/Math.max(high-low,1e-9)*192;
+  return `<figure class="vessel-chart">
+    <figcaption>${title}</figcaption>
+    <div class="vessel-chart-range"><span>høyest ${no(high,digits)} ${unit}</span>${low<0?`<span>lavest ${no(low,digits)} ${unit}</span>`:""}</div>
+    <svg viewBox="0 0 600 200" preserveAspectRatio="none" role="img" aria-label="${esc(title)}">
+      <path d="M0 ${y(0).toFixed(1)}H600" stroke="var(--line-strong)" fill="none" vector-effect="non-scaling-stroke"/>
+      ${marker===undefined?"":`<path d="M${x(marker).toFixed(1)} 0V200" stroke="var(--line-strong)" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>`}
+      ${lines.map(line=>`<polyline points="${line.points.map(p=>x(p[0]).toFixed(1)+","+y(p[1]).toFixed(1)).join(" ")}" fill="none" stroke="${line.dashed?"var(--ink-3)":"var(--accent)"}" stroke-width="2.5"${line.dashed?' stroke-dasharray="6 5"':""} vector-effect="non-scaling-stroke"/>`).join("")}
+    </svg>
+    <div class="vessel-chart-range"><span>${xLabel(minX)}</span><span>${xLabel(maxX)}</span></div>
+  </figure>`;
+}
+
+/** Still-water shear force and bending moment from a solved girder. */
+export function girderActionsHTML(girder){
+  const chart=(title,key,unit)=>chartHTML({title,unit,xLabel:v=>"x = "+no(v,1)+" m",
+    lines:[{points:girder.field.map(p=>[p.x,p[key]/1000])}]});
+  return chart("Skjærkraft langs skipet","shearN","kN")+chart("Bøyemoment langs skipet","momentNm","kN·m");
 }
 
 export function vesselResistanceHTML(model,geometry,{draft,speedKnots}){
@@ -128,7 +135,8 @@ export function vesselResistanceHTML(model,geometry,{draft,speedKnots}){
       ${readout("Slepeeffekt",no(now.powerKw,0)+" kW")}
       ${readout("Froudetall",no(now.froude,3))}`,
     results:`<div class="vessel-results">
-      ${powerSVG(rows,now.knots)}
+      ${chartHTML({title:"Slepeeffekt mot fart. Heltrukket: Holtrop-Mennen. Stiplet: bare friksjon.",unit:"kW",marker:now.knots,
+        xLabel:v=>no(v,1)+" kn",lines:[{points:rows.map(row=>[row.knots,row.powerKw])},{dashed:true,points:rows.map(row=>[row.knots,row.frictionPowerKw])}]})}
       <div class="vessel-table"><table>
         <thead><tr><th scope="col">Fart kn</th><th scope="col">Fn</th><th scope="col">Friksjon kN</th><th scope="col">Totalt kN</th><th scope="col">Slepeeffekt kW</th></tr></thead>
         <tbody>${rows.map(row=>`<tr><th scope="row">${no(row.knots)}</th><td>${no(row.froude,3)}</td><td>${no(row.frictionKn)}</td><td>${no(row.totalKn)}</td><td>${no(row.powerKw,0)}</td></tr>`).join("")}</tbody>
@@ -160,8 +168,8 @@ export function vesselPropulsionHTML(model,geometry){
     summary:`<strong>Thrustere</strong>
       ${readout("Akter","2 × 500 kW")}${readout("Baug","1 × 200 kW")}${readout("Aggregater","3 × 450 kW")}`,
     results:`<div class="vessel-results">
+      <p class="vessel-caption">Beregnet slepeeffekt mot målt motorlast. ${esc(operation.source)}.</p>
       <div class="vessel-table"><table>
-        <caption>Beregnet slepeeffekt mot målt motorlast. ${esc(operation.source)}.</caption>
         <thead><tr><th scope="col">Fart kn</th><th scope="col">Slepeeffekt kW, beregnet</th><th scope="col">Motorlast kW, målt</th><th scope="col">Midtre halvdel kW</th><th scope="col">Minutter</th><th scope="col">Slepeeffekt delt på last uten ${operation.hotelKw} kW</th></tr></thead>
         <tbody>${operation.rows.map(([knots,median,low,high,minutes],index)=>`<tr><th scope="row">${knots}</th><td>${no(rows[index].powerKw,0)}</td><td>${median}</td><td>${low}–${high}</td><td>${minutes}</td><td>${no(rows[index].powerKw/(median-operation.hotelKw),2)}</td></tr>`).join("")}</tbody>
       </table></div>
