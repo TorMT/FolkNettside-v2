@@ -26,7 +26,7 @@ function innerHTML(scene){
     <div class="ps-body">
       <ul class="ps-features">${scene.parts.map((item,i)=>`<li><button type="button" data-dg-part="${i}" aria-expanded="false" aria-controls="dg-part-${i}">${esc(item.name)}</button><p id="dg-part-${i}" hidden>${esc(item.text)}${closer(item)}</p></li>`).join("")}</ul>
       <label class="ps-apart" data-dg-3d hidden><span>Snu rundt <output data-dg-spin-value>0°</output></span><input type="range" min="-180" max="180" step="5" value="0" data-dg-spin></label>
-      <label class="ps-apart" data-dg-3d hidden><span>Ta fra hverandre <output data-dg-apart-value>0 %</output></span><input type="range" min="0" max="100" value="0" data-dg-apart></label>
+      ${scene.person?"":`<label class="ps-apart" data-dg-3d hidden><span>Ta fra hverandre <output data-dg-apart-value>0 %</output></span><input type="range" min="0" max="100" value="0" data-dg-apart></label>`}
       <button type="button" class="ps-button" data-dy-jump="${esc(scene.to)}">${esc(scene.toText)}</button>
     </div>
     <nav class="ps-others" aria-label="Velg utstyr"><ul>${GEAR_SCENES.map(item=>`<li><button type="button" data-dg-gear="${item.id}"${item===scene?' aria-current="true"':""}>${esc(item.name)}</button></li>`).join("")}</ul></nav>`;
@@ -43,6 +43,7 @@ export function mountGearStage(root,{onJump=()=>{},onUse=()=>{},start=""}={}){
   if(start&&start!==scene.id){scene=gearScene(start);section.innerHTML=innerHTML(scene)}
 
   function apart(value){
+    if(!one("apart"))return;
     one("apart").value=Math.round(value*100);one("apart-value").textContent=`${Math.round(value*100)} %`;engine?.explode(value);
   }
   const fill=size=>{for(const name of ["Vinge","Vingesøm"])engine?.swell(name,size)};
@@ -74,7 +75,7 @@ export function mountGearStage(root,{onJump=()=>{},onUse=()=>{},start=""}={}){
       if(mine!==run)return;
       const body=section.querySelector(".ps-body");
       const created=await createProjectScene(one("canvas"),{model:modelOf(scene),details:"",accent:ACCENT,up:"y",hide:[],view:scene.view,
-        labels:scene.parts.map(item=>({part:item.part,label:item.name}))},{reduced,surface:{material:underWater,frame:reduced?null:moveWaterLight},alwaysLabels:true,keepParts:Boolean(scene.keep),sway:.45,follow:scene.follow??(scene.still?.35:.85),narrowFit:scene.fit||.42,labelRows:Boolean(scene.rows),
+        labels:scene.parts.map(item=>({part:item.part,label:item.name}))},{reduced,surface:{material:underWater,frame:reduced?null:moveWaterLight},alwaysLabels:true,assemble:!scene.person,keepParts:Boolean(scene.keep),sway:.45,follow:scene.follow??(scene.still?.35:.85),narrowFit:scene.fit||.42,labelRows:Boolean(scene.rows),
         offset:narrow=>narrow?{x:0,y:0}:{x:.18,y:.02},
         textEdge:()=>matchMedia("(max-width: 760px)").matches?0:body.getBoundingClientRect().right-section.getBoundingClientRect().left+16});
       if(mine!==run){created.dispose();return}

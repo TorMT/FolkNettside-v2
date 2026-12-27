@@ -86,7 +86,7 @@ export function pageHTML(){
             <p><strong>Virvler det opp bunnen?</strong> <span data-t="silt"></span></p>
           </div>
         </section>
-        ${CONDITIONS.map(c=>`<section class="dy-teknikk-cond" data-mode="${c.id}" aria-labelledby="dy-t-${c.id}-h"><h2 id="dy-t-${c.id}-h">${c.name}</h2>${c.extra}<ul>${c.points.map(p=>`<li>${p}</li>`).join("")}</ul></section>`).join("")}
+        ${CONDITIONS.map(c=>`<section class="dy-teknikk-cond" id="dy-t-${c.id}" data-mode="${c.id}" aria-labelledby="dy-t-${c.id}-h"><h2 id="dy-t-${c.id}-h">${c.name}</h2>${c.extra}<ul>${c.points.map(p=>`<li>${p}</li>`).join("")}</ul></section>`).join("")}
       </div>
     </div>`});
 }

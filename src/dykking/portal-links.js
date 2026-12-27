@@ -36,15 +36,15 @@ export const FIGURES={
 
 const AT={valve:["utstyr","Ventilen som ligger høyest"],vest:["utstyr","Vesten"],reg:["utstyr","Pusteventilen"],suit:["utstyr","Tørrdrakten"],twin:["utstyr","Flaske og kraner"],
   instruments:["utstyr","Instrumentene"],instrumenter:["utstyr","Lykt og instrumenter"],smb:["utstyr","Bøye og spole"],
-  buoy:["teknikk","Oppdrift"],trim:["teknikk","Balanse og trim"],kick:["teknikk","Beinspark"],cond:["teknikk","Når forholdene endrer seg"],
+  buoy:["teknikk","Oppdrift"],trim:["teknikk","Balanse og trim"],kick:["teknikk","Beinspark"],deep:["teknikk","Dypdykk"],current:["teknikk","Strøm"],night:["teknikk","Natt"],wreck:["teknikk","Vrak"],
   air:["planlegg","Lufta i flaska"],own:["planlegg","Ditt eget forbruk"],terms:["planlegg","Ord du må kunne"],before:["planlegg","Før dere går i vannet"],
   gases:["gass","Gassene"],depth:["gass","Hvor dypt"],blend:["gass","Deltrykksblanding"],fire:["gass","Branntrekanten"],mark:["gass","Analyse og merking"]};
 // Which piece of which page explains a question. A question with no page that explains it is left out.
 const numbered=(prefix,pieces)=>Object.entries(pieces).flatMap(([piece,numbers])=>numbers.map(number=>[`${prefix}-${String(number).padStart(2,"0")}`,piece]));
 export const EXPLAINS=Object.fromEntries([
   ...numbered("p2-utstyr",{valve:[1],vest:[2],reg:[3,4,5],suit:[8,9,10],twin:[11,12],instruments:[13],smb:[14],instrumenter:[15]}),
-  ...numbered("p2-teknikk",{buoy:[1,2,3,4],trim:[5,6,10],kick:[7,8,9],cond:[11,12,13],instruments:[14],smb:[15]}),
-  ...numbered("p2-luft",{air:[4,6,7,8,9,10],own:[5,15],cond:[11],gases:[12,14]}),
+  ...numbered("p2-teknikk",{buoy:[1,2,3,4],trim:[5,6,10],kick:[7,8,9],current:[11],night:[12],wreck:[13],instruments:[14],smb:[15]}),
+  ...numbered("p2-luft",{air:[4,6,7,8,9,10],own:[5,15],deep:[11],gases:[12,14]}),
   ...numbered("p2-tabell",{terms:[1,2,6,7]}),
   ...numbered("p2-praktisk",{before:[6,7,8]}),
   ...numbered("p2-forstehjelp",{before:[2]}),

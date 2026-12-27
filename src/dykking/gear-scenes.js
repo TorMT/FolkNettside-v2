@@ -6,7 +6,7 @@
 const view=(yaw,scale=.95,extra={})=>({pitch:.12,yaw,scale,mobileScale:.95,light:.95,...extra});
 
 export const GEAR_SCENES=[
-  {id:"dykker",name:"Hele dykkeren",title:"Hele dykkeren",model:"dykking-dykker",view:view(.9,1,{pitch:.3,mobileScale:.94}),keep:true,rows:true,follow:.3,fit:.62,to:"valve",toText:"Finn ventilen som ligger høyest",
+  {id:"dykker",name:"Hele dykkeren",title:"Hele dykkeren",model:"dykking-dykker",view:view(.9,1,{pitch:.3,mobileScale:.94}),keep:true,rows:true,person:true,follow:.3,fit:.62,to:"valve",toText:"Finn ventilen som ligger høyest",
     lead:"Dra i dykkeren for å snu ham rundt. Trykk på en del for å se hva den gjør.",
     parts:[
       {part:"Maske",drill:"grunnferdigheter",name:"Masken",go:"maske",text:"Gir luft foran øynene, så du ser skarpt. Nesa er med, så du kan blåse vann ut og trykkutjevne."},
