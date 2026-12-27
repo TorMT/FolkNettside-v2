@@ -235,11 +235,12 @@ function pairBits(ctx,frame,i,j,offset=null,fine=ctx.fine){
   if(!possible)return 0;
   const along=frame.w.findIndex(x=>x===1),threads=ctx.threads(i,j,along);
   const tol=ctx.tol;
-  let bits=0;
+  let bits=0,shared=0,met=0,ahead=0,behind=0;
   const fineU=rays(ctx,u1-u0,fine),fineV=rays(ctx,v1-v0,fine);
   // A coarse look first: most pairs that block are settled by a few rays.
   const tries=fineU*fineV>200?[[7,7],[fineU,fineV]]:[[fineU,fineV]];
   for(const [nu,nv] of tries){
+    bits=shared=met=ahead=behind=0;
     const du=(u1-u0)/nu,dv=(v1-v0)/nv;
     ctx.one.cast(a,u0-o[0],v0-o[1],du,dv,nu,nv,eps*.1);
     ctx.two.cast(b,u0,v0,du,dv,nu,nv,eps*.1);
@@ -248,12 +249,21 @@ function pairBits(ctx,frame,i,j,offset=null,fine=ctx.fine){
       const n=one.count[s],m=two.count[s];
       if(!n||!m)continue;
       const base=s*HITS;
+      let ray=0;
       for(let p=0;p<n;p+=2){
         const p0=one.hits[base+p]+o[2],p1=one.hits[base+p+1]+o[2];
-        for(let q=0;q<m;q+=2)bits|=stretches(p0,p1,two.hits[base+q],two.hits[base+q+1],eps,tol,threads);
+        for(let q=0;q<m;q+=2){
+          const q0=two.hits[base+q],q1=two.hits[base+q+1];
+          if(threads&&Math.min(p1,q1)-Math.max(p0,q0)>eps)shared++;
+          ray|=stretches(p0,p1,q0,q1,eps,tol,threads);
+        }
       }
-      if((bits&possible)===possible)return bits;
+      bits|=ray;met++;ahead+=ray&1;behind+=ray>>1;
+      if(!threads&&(bits&possible)===possible)return bits;
     }
+    // In its thread a screw is held by what lies across it, not by a ray or two where the two teeth do not agree.
+    if(shared&&nu===fineU&&nv===fineV)return (ahead>met*.15?1:0)|(behind>met*.15?2:0);
+    if(!threads&&(bits&possible)===possible)return bits;
   }
   return bits;
 }
