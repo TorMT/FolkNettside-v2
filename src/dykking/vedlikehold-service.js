@@ -62,7 +62,7 @@ export const STAGES=[
     p("Justerratt","Justerratt","beholdes",[.11,.085,0],"Gjør innpustet lettere eller tyngre under dykket.","Beholdes når det går jevnt.","Går tregt eller hakker."),
     p("Arm","Arm","beholdes",[0,.04,.04],"Vippen mellom membranen og ventilen.","Beholdes når den er rett.","Dusjen virker dårlig, eller innpustet kjennes rart."),
     p("Eksosventil","Eksosventil","sjekkes",[0,-.05,0],"Slipper utpusten ut uten å slippe vann inn.","Verkstedet ser at den ligger tett, og bytter den ved behov.","Vann i pusten, mest når du ligger på siden eller opp ned."),
-    p("Eksosdeksel","Eksosdeksel","beholdes",[0,-.085,0],"Leder boblene bort fra masken.","Beholdes når det er helt.","Sprekker."),
+    p("Eksosdeksel","Eksosdeksel","beholdes",[0,-.085,0],"Leder boblene bort fra masken.","Beholdes når det er helt.","Sprekker eller et deksel som sitter løst."),
     p("Munnstykke","Munnstykke","sjekkes",[-.13,-.035,0],"Det du biter i.","Byttes når det er bitt gjennom, stivt eller misfarget. Noen verksteder bytter det hver gang.","Vann i munnen, eller en bitetapp som er borte.",{note:"Hva som følger med, varierer mellom sett og verksteder."}),
     p("Strips","Strips","sjekkes",[-.13,-.078,0],"Holder munnstykket fast.","Må klippes og settes ny når munnstykket byttes.","Løst munnstykke. Sjekk den selv før dykk."),
     p("Sete nytt","Nytt sete","byttes",[0,0,0],"","","",{seat:true}),
