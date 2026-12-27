@@ -32,15 +32,19 @@ try{
  for(const [route,selector] of routes){
    frame.contentWindow.location.hash="#"+route;
    await until(()=>frame.contentWindow.location.hash==="#"+route&&doc()?.querySelector(selector),route+" "+selector);
-   // While one page gives way to the next the browser counts the scroll bar in the width.
-   await until(()=>!doc().documentElement.hasAttribute("data-nav"),route+" settled");
    await delay(130);
    const root=doc().querySelector("#app");
    if(!root||root.innerHTML.length<500)throw Error("Blank app at "+route);
    if(!doc().querySelector(".topbar [data-mobile-more-toggle]"))
      throw Error("Mobile profile menu lost on "+route);
-   const vw=doc().documentElement.clientWidth;
-   const sw=Math.max(doc().body.scrollWidth,doc().documentElement.scrollWidth);
+   // A page that is still changing may count the scroll bar in the width; a real overflow stays.
+   let vw,sw;
+   for(let tries=0;tries<20;tries++){
+     vw=doc().documentElement.clientWidth;
+     sw=Math.max(doc().body.scrollWidth,doc().documentElement.scrollWidth);
+     if(sw<=vw+8)break;
+     await delay(100);
+   }
    if(sw>vw+8)problems.push(route+": horizontal overflow "+sw+"/"+vw);
  }
  if(problems.length)throw Error(problems.join("\n"));
