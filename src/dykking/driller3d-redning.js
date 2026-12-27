@@ -1,6 +1,6 @@
 // The buddy check, the lift and the tow in 3D. The texts come from driller-redning.js.
 import {diver,hand,at,cam,SUITS,comma} from "./driller3d-felles.js";
-import {createQuay,legsFor,limpLegs,createLights,createRings,showGear} from "./driller3d-redning-scene.js";
+import {createQuay,legsFor,limpLegs,createLights,createRings,showGear,createManikin,createOxygen} from "./driller3d-redning-scene.js";
 import {createArrow,createMarks,createLabel} from "./driller3d-effekt.js";
 
 /** Bends neck and head toward the belly after the pose is set, and keeps the mouth with them. */
@@ -197,4 +197,113 @@ export const loft3d={
   hud:s=>`Dybde ${comma(s.depth)} m${s.fart>.5?` · opp ${Math.round(s.fart)} m i minuttet`:""}`,
 };
 
-export const REDNING_3D={buddysjekk:buddysjekk3d,loft:loft3d};
+// ---- Tow, landing, resuscitation on a manikin and oxygen ----
+// The water surface is at 0 and the quay reaches in from +X.
+const QUAY=.3,EDGE=1.55,DOLL=2.55;
+const RATE=110;
+
+export const slep3d={
+  id:"slep",crew:SUITS,surface:-.15,mainHose:1.55,reserveHose:.78,
+  legs:(s,clock,i)=>i?limpLegs(s.bPitch,0):s.kneel>.5?legsFor(s.aPitch,1):undefined,
+  eyes:(s,{d,V})=>{
+    // The one who is out faces the sky.
+    if(`#${d.meshes.Drakt[0].material.color.getHexString()}`===SUITS[1].suit)return V(d.group.position.x+.6,9,0);
+    // Straight ahead in the helper's own frame, only higher or lower: a target off to the side or behind
+    // would snap the head round, and jerk the hose at the mouth.
+    return d.from("Bryst",0,-.45-.3*Math.min(1,s.press+s.o2)+.75*s.call,1.25);
+  },
+  own(s,{divers,V,spots,clock}){
+    const [a,b]=divers;
+    nod(b,V,spots[1],.25-.45*s.airway);
+    nod(a,V,spots[0],.3*s.kneel+.35*s.breaths);
+    const dirA=(x,y,z)=>V(x,y,z).applyQuaternion(a.quat("Bryst"));
+    const sum=list=>{const p=V();let total=0;for(const [w,q] of list)if(w>0){p.addScaledVector(q,w);total+=w}return {p:p.multiplyScalar(1/(total||1)),total}};
+    // The arms of the one who is out float beside the body.
+    const limp={};
+    for(const [key,side,x] of [["R","H",1],["L","V",-1]]){
+      const from=b.from("Bryst",-x*.16,.01,.47);
+      limp[key]={w:1,p:from.clone().add(V(-.4,-.12,x*.26+Math.sin(clock*.9+x)*.02)),fingers:V(-1,-.1,x*.3).normalize(),palm:V(0,1,0),
+        elbow:V(0,-.5,x),shape:"apen"};
+    }
+    // Where the helper's hands go: under the head and on the chin in the water, on the chest or the face of the manikin.
+    const head=b.from("Hode",0,.07,.7),chin=spots[1].mouth.p.clone().add(V(-.07,.01,0));
+    const shoulder=side=>b.from("Bryst",side*.16,.02,.5);
+    const press=s.press>.5?Math.max(0,Math.sin(clock*Math.PI*2*RATE/60)):0;
+    const chest=V(DOLL+.1,QUAY+.235-press*.045,0);
+    const brow=V(DOLL+.5,QUAY+.24,-.02),jaw=V(DOLL+.37,QUAY+.225,-.03),mask=V(DOLL+.42,QUAY+.29,-.04);
+    const hands={};
+    const both=(key,side,water,pressAt,breathAt,oxygenAt,shout)=>{
+      const tow=Math.max(0,1-s.call-s.airway-s.lift-s.land);
+      const {p,total}=sum([[tow,shoulder(side)],[s.airway*(1-s.call),water],[s.lift,shoulder(side)],[s.call*(1-s.land),shout],
+        [s.press,pressAt],[s.breaths,breathAt],[s.o2,oxygenAt]]);
+      if(total<=0)return;
+      const down=s.press>.5,waving=s.call>.5&&s.land<.5&&side>0;
+      hands[key]={w:Math.min(1,total),p,
+        fingers:waving?V(0,1,0):down?V(side*.9,-.1,.45).normalize():s.land>.5?V(-side*.5,-.3,.8).normalize():dirA(side*.3,-.3,.9).normalize(),
+        palm:waving?V(-1,0,0):down?V(0,-1,0):s.land>.5?V(side*.3,-1,0).normalize():dirA(side,0,0),elbow:V(side<0?-1:1,down?.2:-.4,-.2).applyQuaternion(a.q),
+        shape:waving||s.land>.5?"flat":"grep"};
+    };
+    // R is the right hand of the helper, on model -x.
+    // The left hand waves with the shout.
+    both("R",-1,chin,chest,jaw,mask,a.from("Bryst",-.2,-.2,.5));
+    both("L",1,head,chest.clone().add(V(0,.035,0)),brow,brow,a.from("Bryst",.28,-.05,.55).add(V(Math.sin(clock*6)*.12,.55,0)));
+    const chests=a.from("Bryst",0,0,.4).add(b.from("Bryst",0,0,.4)).multiplyScalar(.5);
+    const beat=Math.floor(clock*RATE/60)%30+1,puff=Math.floor(clock/1.6)%5+1;
+    return {hands:[hands,limp],places:{
+      body:{p:chests.clone().setY(.1)},face:{p:b.from("Hode",0,0,.75).add(V(.05,.05,0))},
+      station:{p:V(DOLL+.1,QUAY+.4,-.1)},line:{p:V(DOLL+.3,QUAY+.34,-.15)},legs:{p:V(EDGE+.35,QUAY+.2,0)},
+    },extra:{beat,puff,rise:s.breaths>.5?Math.max(0,Math.sin(clock*Math.PI*2/1.6)):0,press,chin:spots[1].mouth.p.clone().add(V(-.07,.02,0)),top:a.from("Hode",0,.1,.8)}};
+  },
+  fit:divers=>divers.flatMap(d=>[d.from("Hode",0,.08,.9),d.from("Hofte",0,0,-.6)]),
+  fitShare:s=>s.wide,
+  after(pose,s){
+    const [a,b]=pose.divers,land=s.land>.5;
+    showGear(a,!land);
+    showGear(b,s.mask>.5,/^Mask/);
+    b.group.visible=!land;
+    pose.valves.forEach((list,i)=>list.forEach(v=>{v.visible=!land}));
+    if(land)pose.hoses=[];
+  },
+  props(T,{sea,cast}){
+    const group=new T.Group(),V=T.Vector3;
+    const quay=createQuay(T,sea,{x0:EDGE,x1:4.6,top:QUAY});
+    const doll=createManikin(T,sea);doll.group.position.set(DOLL,QUAY,0);
+    const oxygen=createOxygen(T,sea,new V(DOLL+.95,QUAY,-.15),new V(DOLL+.42,QUAY+.235,0));
+    const call=createLabel(T,"Ring 113",{height:.16}),name=createLabel(T,"Øvingsdukke",{height:.085});
+    name.sprite.position.set(DOLL-.1,QUAY+.04,.45);
+    const way=createArrow(T,"#ffffff",{radius:.022,head:.16}),rings=createRings(T,1,.11);
+    // Orange is air: both wings glow while they are filled.
+    const wings=cast.divers.map(d=>createLights(T,d,{wing:["Vinge"]}));
+    group.add(quay.group,doll.group,oxygen.group,call.sprite,name.sprite,way.group,rings.group);
+    return {group,
+      update(pose,s,clock,camera){
+        wings.forEach(w=>w.set({wing:s.air},clock));
+        way.group.visible=s.tow>.5;
+        way.update(new V(-.1,.45,.1),new V(-.1+.95*s.tow+.001,.45,.1));
+        rings.set([pose.extra.chin],Math.min(1,s.airway*2),camera,clock);
+        const land=s.land>.5;
+        doll.group.visible=name.sprite.visible=land;oxygen.group.visible=s.o2>.5;
+        doll.set(pose.extra.press,pose.extra.rise);
+        call.sprite.visible=s.call>.5;call.sprite.position.copy(pose.extra.top).add(new V(0,.62,0));
+      },
+      dispose(){[quay,doll,oxygen,call,name,way,rings,...wings].forEach(o=>o.dispose())},
+    };
+  },
+  base:{...diver("a",{x:.48,y:-.3,yaw:-90,pitch:48}),...diver("b",{x:-.75,y:.02,yaw:90,pitch:6}),bRoll:180,
+    cam:cam("body",12,30,3.4),slice:0,ok:0,vent:0,water:0,purge:0,fog:0,wide:1,
+    mask:1,air:0,tow:0,call:0,airway:0,lift:0,land:0,kneel:0,breaths:0,press:0,o2:0},
+  steps:[
+    {see:[],keys:[{air:1}],move:1},
+    {see:[],keys:[{air:0,call:1,aMain:at("out"),cam:cam("body",8,22,3.7)},{}],move:1.1},
+    {see:[],keys:[{call:0,airway:.3,mask:0,bMain:at("hang"),aPos:[.66,-.46,0],aPitch:70,cam:cam("face",-20,56,1.8)},{airway:1}],move:1.2},
+    {see:[],keys:[{airway:0,tow:1,aPos:[.48,-.3,0],aPitch:48,cam:cam("body",4,28,3.7)},{aPos:[1.45,-.3,0],bPos:[.22,.02,0]}],move:2},
+    {see:[],keys:[{tow:0,lift:.5,aPos:[2.45,QUAY+.5,0],aPitch:62,kneel:1,aMain:at("away"),cam:cam("legs",14,22,3.4)},
+      {lift:1,bPos:[1.55,QUAY+.14,0],bPitch:0}],move:1.6},
+    {see:[],keys:[{lift:0,land:1,breaths:1,aPos:[DOLL+.42,QUAY+.5,-.72],aYaw:0,aPitch:-8,aMain:at("out"),cam:cam("line",52,20,2.4),wide:.6},{}],move:1.3,hold:6},
+    {see:[],keys:[{breaths:0,press:1,aPos:[DOLL+.1,QUAY+.47,-.42],aPitch:52,cam:cam("station",62,16,2.6)},{}],move:1.1,hold:8},
+    {see:[],keys:[{press:0,o2:1,aPos:[DOLL+.36,QUAY+.47,-.62],aPitch:34,cam:cam("station",28,28,2.8),wide:1},{}],move:1.1,hold:8},
+  ],
+  hud:(s,{extra})=>s.press>.5?`Kompresjon ${extra.beat} av 30 · ${RATE} i minuttet`:s.breaths>.5?`Innblåsning ${extra.puff} av 5`:s.o2>.5?"Oksygen tilkoblet":s.call>.5?"Varsle 113":"",
+};
+
+export const REDNING_3D={buddysjekk:buddysjekk3d,loft:loft3d,slep:slep3d};

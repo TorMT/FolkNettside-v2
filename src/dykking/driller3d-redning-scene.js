@@ -14,24 +14,18 @@ export function createQuay(T,sea,{x0,x1,top,z0=-1.2,z1=1.2}){
   return {group,dispose(){own.forEach(g=>g.dispose());wood.forEach(m=>m.dispose())}};
 }
 
-/** A leg in the model frame for a thigh and a shin pointing along [forward, up] of an upright diver. */
-function leg(pitch,side,hipRest,thigh,shank,wide=0){
-  const p=pitch*Math.PI/180;
-  // World forward and up written in the model frame of a diver tipped `pitch` degrees head up.
-  const to=([f,u])=>[0,-f*Math.sin(p)+u*-Math.cos(p),f*Math.cos(p)+u*Math.sin(p)];
-  const knee=hipRest.map((v,i)=>v+to(thigh)[i]*.43),ankle=knee.map((v,i)=>v+to(shank)[i]*.42);
+/** A leg in the model frame. Directions are [forward, up] in the world for a diver tipped `pitch` degrees head up. */
+function leg(pitch,side,thigh,shank,wide=0,toe=[1,0],sole=[0,-1]){
+  const p=pitch*Math.PI/180,hip=[side*.08,0,-.03];
+  const to=([f,u])=>[0,-f*Math.sin(p)+u*Math.cos(p),f*Math.cos(p)+u*Math.sin(p)];
+  const knee=hip.map((v,i)=>v+to(thigh)[i]*.43),ankle=knee.map((v,i)=>v+to(shank)[i]*.42);
   knee[0]+=side*wide;ankle[0]+=side*wide;
-  const toe=to([1,0]),sole=to([0,-1]);
-  return [...knee,...ankle,...toe,...sole,0];
+  return [...knee,...ankle,...to(toe),...to(sole),0];
 }
-/** Both legs, standing on the feet, or on the knees with the shins back along the ground. */
+/** Both legs, standing on the feet, or on the knees with the shins back along the ground and the soles up. */
 export function legsFor(pitch,kneel=0){
   return [1,-1].map(side=>{
-    const hip=[side*.08,0,-.03];
-    const stand=leg(pitch,side,hip,[0,-1],[0,-1],.04),down=leg(pitch,side,hip,[.22,-.97],[-1,0],.06);
-    if(kneel>=.5){down[6]=0;const p=pitch*Math.PI/180;
-      // The toes point back and the soles up.
-      down.splice(6,6,0,Math.sin(p),-Math.cos(p),0,-Math.cos(p),-Math.sin(p))}
+    const stand=leg(pitch,side,[0,-1],[0,-1],.04),down=leg(pitch,side,[.22,-.97],[-1,0],.06,[-1,0],[0,1]);
     return stand.map((v,i)=>v+(down[i]-v)*kneel);
   });
 }
@@ -44,8 +38,55 @@ export function limpLegs(pitch,up){
   const mix=(a,b)=>a.map((v,i)=>v+(b[i]-v)*up);
   return [1,-1].map(side=>{
     const loose=side>0?0:.2;
-    return leg(pitch,side,[side*.08,0,-.03],mix([-1,-.04],[.28+loose,-.96]),mix([-1,.05],[-.2-loose,-.98]),.07);
+    return leg(pitch,side,mix([-1,-.04],[.28+loose,-.96]),mix([-1,.05],[-.2-loose,-.98]),.07,mix([-1,0],[.5,-.85]),mix([0,1],[-.85,-.5]));
   });
+}
+
+/**
+ * A practice manikin, head and trunk only, lying on its back with the head toward +X and its back on y=0.
+ * `set(press, rise)` pushes the chest down or lets it swell, both 0 to 1.
+ */
+export function createManikin(T,sea){
+  const group=new T.Group(),own=[];
+  const material=colour=>{const m=sea.patch(new T.MeshStandardMaterial({color:colour,roughness:.55,metalness:0}),.1,false);own.push(m);return m};
+  const skin=material("#e9cda6"),seam=material("#9a7656"),shirt=material("#c99f72");
+  const add=(geometry,mat,x,y,z,sx=1,sy=1,sz=1,parent=group)=>{
+    const mesh=new T.Mesh(geometry,mat);mesh.position.set(x,y,z);mesh.scale.set(sx,sy,sz);parent.add(mesh);own.push(geometry);return mesh;
+  };
+  const trunk=new T.Group();group.add(trunk);
+  add(new T.SphereGeometry(1,32,20),shirt,.02,.095,0,.27,.105,.17,trunk);
+  add(new T.SphereGeometry(1,32,20),shirt,.13,.095,0,.15,.1,.22,trunk);
+  // Cut off at the waist, so it is plainly not a person.
+  add(new T.CylinderGeometry(.11,.11,.05,28).rotateZ(Math.PI/2),seam,-.235,.092,0,1,.82,1.25,trunk);
+  add(new T.SphereGeometry(.026,16,12),seam,.08,.2,0,1,.25,1,trunk);
+  add(new T.CylinderGeometry(.05,.055,.1,20).rotateZ(Math.PI/2),skin,.3,.1,0);
+  add(new T.SphereGeometry(1,32,24),skin,.43,.115,0,.12,.105,.095);
+  add(new T.SphereGeometry(.018,14,10),skin,.43,.222,0,1.5,1,.8);
+  add(new T.SphereGeometry(.022,14,10),seam,.385,.212,0,.6,.35,1);
+  for(const side of [-1,1])add(new T.SphereGeometry(.012,12,8),seam,.472,.212,side*.033,.5,.3,1.3);
+  return {group,
+    set(press,rise){trunk.scale.y=1-press*.22+rise*.12},
+    dispose(){own.forEach(o=>o.dispose())},
+  };
+}
+
+/** An oxygen cylinder, green, with a hose to a clear mask at `face`. All in the frame of the group. */
+export function createOxygen(T,sea,at,face){
+  const group=new T.Group(),own=[];
+  const material=(colour,more={})=>{const m=sea.patch(new T.MeshStandardMaterial({color:colour,roughness:.4,metalness:.2,...more}),.1,false);own.push(m);return m};
+  const green=material("#2f9e68"),mint=material("#7fe0a8"),steel=material("#c6d2d8",{metalness:.6});
+  const clear=new T.MeshBasicMaterial({color:"#cfeeff",transparent:true,opacity:.45,depthWrite:false});own.push(clear);
+  const add=(geometry,mat,p)=>{const mesh=new T.Mesh(geometry,mat);mesh.position.copy(p);group.add(mesh);own.push(geometry);return mesh};
+  const up=y=>at.clone().add(new T.Vector3(0,y,0));
+  add(new T.CylinderGeometry(.075,.075,.4,24),green,up(.2));
+  add(new T.SphereGeometry(.075,24,12,0,Math.PI*2,0,Math.PI/2),mint,up(.4));
+  add(new T.CylinderGeometry(.022,.022,.08,12),steel,up(.5));
+  add(new T.SphereGeometry(.034,16,10),mint,up(.55));
+  const line=new T.CatmullRomCurve3([up(.55),up(.62).lerp(face,.3),face.clone().add(new T.Vector3(.04,.2,-.06)),face.clone().add(new T.Vector3(0,.06,0))]);
+  add(new T.TubeGeometry(line,48,.011,8),mint,new T.Vector3());
+  const cup=add(new T.SphereGeometry(.06,24,14,0,Math.PI*2,0,Math.PI/2),clear,face.clone().add(new T.Vector3(0,-.004,0)));
+  cup.renderOrder=4;
+  return {group,dispose(){own.forEach(o=>o.dispose())}};
 }
 
 /**

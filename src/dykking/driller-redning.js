@@ -1,6 +1,7 @@
 // Buddy check, the lift of an unconscious diver, and the tow with first aid. The texts of all three are here;
 // the drawings are simple still pictures of each step, and the movement is shown in 3D.
-import {rig,breathe,breath,line,circle,label,lerp,placed,grip} from "./driller-core.js";
+import {rig,breathe,breath,line,circle,label,lerp} from "./driller-core.js";
+import {capsule} from "./teknikk-dykker.js";
 
 const num=v=>v.toFixed(1).replace(".",",");
 const ring=(x,y,r=30)=>[x,y,r];
@@ -91,6 +92,14 @@ function manikin(x,y,push){
   return `<g transform="translate(${x} ${y})"><path d="M-95 0C-95 ${-30+push} -60 ${-48+push} -20 ${-46+push}C20 ${-44+push} 45 -34 52 -20L62 -18L62 -6L48 0Z" fill="#e7cfae" stroke="#8a6f52" stroke-width="3"/>
     <path d="M60 -20C60 -48 112 -52 114 -20C114 -6 100 0 84 0C68 0 60 -6 60 -20Z" fill="#e7cfae" stroke="#8a6f52" stroke-width="3"/></g>`;
 }
+/** Someone kneeling on the quay without diving gear, from hip, shoulder and hand. */
+function kneeling([hx,hy],[sx,sy],[px,py],deck){
+  const knee=[hx+14,deck-12],foot=[hx-62,deck-10],head=[sx+(px>sx?22:-4),sy-30];
+  const part=(d,fill)=>`<path d="${d}" fill="${fill}" stroke="#e8f4fa" stroke-width="3" stroke-linejoin="round"/>`;
+  const elbow=[(sx+px)/2+4,(sy+py)/2];
+  return part(capsule(knee,foot,13,9),"#0e3348")+part(capsule([hx,hy],knee,19,14),"#174862")+part(capsule([hx,hy],[sx,sy],21,25),"#174862")+
+    circle(head,22,"#e7c3a0",'stroke="#e8f4fa" stroke-width="3"')+part(capsule([sx,sy],elbow,13,10),"#2b6885")+part(capsule(elbow,[px,py],10,8),"#2b6885");
+}
 export const slep={
   id:"slep",title:"Taue og gi førstehjelp",floor:2000,surface:0,open:true,
   base:{x:-260,air:0,call:0,mask:1,land:0,breaths:0,press:0,o2:0},
@@ -118,26 +127,26 @@ export const slep={
     const at=cam.x+cam.w/2;
     if(s.land>.5){
       const push=s.press>.5?Math.max(0,Math.sin(clock*Math.PI*2*110/60))*9:0;
-      const mouth=s.breaths>.5;
-      const helper=rig({place:{x:mouth?330:370,y:-118+push*.5,rotate:mouth?-4:-48},mask:false,
-        hands:mouth?[[190,60],[170,70]]:[[150,100],[140,104]],legs:[{f:80,a:8,k:105,r:0,p:60,o:0},{f:80,a:8,k:105,r:0,p:60,o:0}]});
-      let svg=quay+manikin(430,-46,push)+helper.svg+label(440,-10,"Øvingsdukke",20,"middle");
+      // Breaths at the head, pressing over the middle of the chest.
+      const [hip,shoulder,palm]=s.breaths>.5?[[380,-105],[455,-135],[505,-102]]
+        :s.o2>.5?[[400,-108],[450,-180],[505,-104]]:[[345,-108],[405,-192+push],[408,-100+push]];
+      let svg=quay+manikin(430,-46,push)+kneeling(hip,shoulder,palm,-46)+label(330,-2,"Øvingsdukke",20,"middle");
       if(s.o2>.5)svg+=`<path d="M585 -120q14 -14 28 0v66q-14 10 -28 0Z" fill="#7fe0a8" stroke="#2c6b4a" stroke-width="3"/>`+
         line("M599 -124C590 -170 540 -150 520 -82","#7fe0a8",5)+label(599,-135,"O₂",26,"middle");
-      const text=s.press>.5?"30 kompresjoner, 2 innblåsninger":s.breaths>.5?"5 innblåsninger":"";
+      const text=s.o2>.5?"Oksygen":s.press>.5?"30 og 2":s.breaths>.5?"5 innblåsninger":"";
       svg+=label(at,cam.y+50,text,30,"middle");
-      return {svg,cam,emit:[],divers:[],held:[],focus:Array(8).fill([500,-80,70]),hud:""};
+      return {svg,cam,emit:[],divers:[],held:[],focus:[0,1,2,3,4].map(()=>[500,-80,60]).concat([[505,-92,55],[408,-92,55],[505,-92,55]]),hud:""};
     }
     const y=breath(clock)*3;
     // The victim lies on their back with the head toward the quay; the helper is behind the head.
     const victim=rig({place:{x:s.x,y:y-6,mirror:false,scale:1},tone:1,air:3+s.air*4,head:10,mask:s.mask>.5,hands:[[30,20],[20,30]]});
-    const helper=rig({place:{x:s.x+210,y:y+40,rotate:35,mirror:true},air:3+s.air*4,mask:true,
+    const helper=rig({place:{x:s.x+262,y:y+40,rotate:35,mirror:true},air:3+s.air*4,mask:true,
       hands:s.call>.5?[[175,35],[40,-130]]:[[150,30],[160,40]]});
     let svg=quay+victim.svg+helper.svg;
-    if(s.call>.5)svg+=label(s.x+210,y-150,"Ring 113",36,"middle");
+    if(s.call>.5)svg+=label(s.x+180,y-150,"Ring 113",36,"middle");
     const emit=[victim,helper].flatMap((r,i)=>breathe(r,clock,`s${i}`));
     const head=[s.x+130,y-20,60];
     return {svg,cam,emit,divers:[victim,helper],held:[],focus:[head,head,head,head,head,head,head,head],hud:""};
   },
 };
-export const REDNING=[buddysjekk,loft];
+export const REDNING=[buddysjekk,loft,slep];
