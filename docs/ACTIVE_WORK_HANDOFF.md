@@ -1,6 +1,6 @@
 # FolkNettside V2 — ACTIVE HANDOFF / START HERE
 
-**Updated:** 2026-11-23. **Repository:** `TorMT/FolkNettside-v2`, branch `main`.  
+**Updated:** 2026-12-27. **Repository:** `TorMT/FolkNettside-v2`, branch `main`.  
 **Purpose:** Durable single entry point for ChatGPT/Codex/other coding agents when a conversation is truncated, ends, or times out. **Tracking issue:** [#107](https://github.com/TorMT/FolkNettside-v2/issues/107). Read this file *first* and update it after every merged work unit. Do not claim asynchronous work has been performed.
 
 ## 2026-12-27 — tre ufullførte prosjekter
@@ -20,6 +20,12 @@ Continue finishing **all existing V2 capabilities**, incrementally. **One indepe
 5. Preserve both independent sources of truth: (a) GitHub contains V2 app and approved public metadata; (b) NTNU holds original course files. Do not copy the entire semester archive to GitHub or delete/rewrite V1. Do not add secrets, personal medical records, raw tokens, protected material or passwords.
 6. Distinguish **implemented**, **unit-tested**, **Chrome-tested**, **real NTNU-tested**, and **real-account/server-tested**. Never equate these.
 7. Every PR must address mobile behavior at 320px, 390px, 768px (or explain why N/A), plus reduced motion, dark mode, keyboard/accessibility where relevant.
+
+## Movement and disassembly (2026-12-27)
+
+- Models come apart by stored plans (`scripts/plan_explode.mjs` writes `explode.json` beside each scene; CI checks that nothing collides). `src/model/explode-show.js` spreads the stages over the slider and folds long models into rows. Run the script again when a model changes.
+- The front page opens and closes each model by itself (`showAt` in `src/home/home-page.js`), with a stop button; reduced motion shows it still. Page changes: `src/shell/transitions.js`.
+- Known: the DPV is a thin row from about half way until its rows form; a few inner parts of the dive light, the night optics and the DPV nose stay together; the CAD viewer plans live and does not use the rows.
 
 ## Verified foundation as of 2026-10-24
 

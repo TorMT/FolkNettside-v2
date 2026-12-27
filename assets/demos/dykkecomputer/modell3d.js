@@ -2,6 +2,9 @@
  * Same three.js build as the site's CAD tool (src/vendor/three). */
 import {DIVE_PARTS} from "../../../src/engineering/dive-parts.js";
 
+import {createExplodeClient} from "../../../src/model/explode-client.js";
+import {placeAt} from "../../../src/model/explode-plan.js";
+
 const THREE_URL = "../../../src/vendor/three/three-full.min.js";
 const GLB_URL = "../../models/dykkecomputer-revb3.glb";
 
@@ -54,8 +57,10 @@ export async function mount({stage, msg, pick, explode, groups, views}) {
   const setView = name => {
     const r = radius * 4.2;
     const dirs = {iso: [0.55, 0.62, 0.75], top: [0.0001, 1, 0.0001], side: [0, 0.18, 1]};
-    const v = new THREE.Vector3(...(dirs[name] || dirs.iso)).normalize().multiplyScalar(r * (1 + explodeAmount * 0.9));
-    camera.position.copy(v); controls.target.set(0, 0, 0); controls.update();
+    const v = new THREE.Vector3(...(dirs[name] || dirs.iso)).normalize().multiplyScalar(r);
+    const open = bounds();
+    camera.position.copy(v).multiplyScalar(open.size / assembled).add(open.centre); controls.target.copy(open.centre); controls.update();
+    shown = open.size;
   };
 
   msg.remove();
@@ -73,15 +78,52 @@ export async function mount({stage, msg, pick, explode, groups, views}) {
 
   /* explode */
   let explodeAmount = 0;
+  const bounds = () => {
+    root.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(model);
+    return {centre: box.getCenter(new THREE.Vector3()), size: box.getSize(new THREE.Vector3()).length() * (1 + 0.25 * explodeAmount)};
+  };
+  const assembled = bounds().size;
+  let shown = assembled;
+  /* The camera backs off as the model grows, and looks at the middle of what there is. */
+  const follow = () => {
+    const open = bounds();
+    camera.position.sub(controls.target).multiplyScalar(open.size / shown).add(open.centre);
+    controls.target.copy(open.centre); controls.update();
+    shown = open.size;
+  };
+  /* Which way each part can leave without going through another: a stored plan when there is one, else worked out
+     in a worker the first time the slider is used. Until it is there the parts spread from the middle. */
+  const planner = createExplodeClient({
+    stored: new URL(GLB_URL.replace(/\.glb$/, ".explode.json"), import.meta.url).href,
+    onState: state => { waiting.hidden = state !== "planning"; if (state === "ready") applyExplode(); },
+    parts: () => parts.map(p => {
+      const at = p.mesh.position.clone(); p.mesh.position.copy(p.home);
+      model.updateMatrixWorld(true);
+      const matrix = new THREE.Matrix4().copy(model.matrixWorld).invert().multiply(p.mesh.matrixWorld);
+      const source = p.mesh.geometry.attributes.position, positions = new Float32Array(source.count * 3), v = new THREE.Vector3();
+      for (let i = 0; i < source.count; i++) v.fromBufferAttribute(source, i).applyMatrix4(matrix).toArray(positions, i * 3);
+      p.mesh.position.copy(at);
+      return {id: p.node, name: p.node, label: p.meta.label || "", positions, index: p.mesh.geometry.index?.array};
+    })
+  });
+  const waiting = document.createElement("p");
+  waiting.setAttribute("role", "status"); waiting.hidden = true; waiting.textContent = "Finner rekkefølgen …";
+  waiting.style.cssText = "position:absolute;left:12px;bottom:4px;margin:0;font-size:14px;pointer-events:none";
+  stage.append(waiting);
+  const offset = [0, 0, 0];
   const applyExplode = () => {
-    for (const p of parts) p.mesh.position.copy(p.home).addScaledVector(p.local, explodeAmount);
+    const plan = explodeAmount > 0 ? planner.get() : null;
+    for (const p of parts) {
+      if (plan) p.mesh.position.copy(p.home).add(new THREE.Vector3(...placeAt(plan, p.node, explodeAmount, offset)));
+      else p.mesh.position.copy(p.home).addScaledVector(p.local, explodeAmount);
+    }
+    follow();
     dirty = true;
   };
   explode.disabled = false;
   explode.addEventListener("input", () => {
-    const before = 1 + explodeAmount * 0.9;
     explodeAmount = explode.value / 100; applyExplode();
-    camera.position.multiplyScalar((1 + explodeAmount * 0.9) / before); controls.update();
   });
 
   /* groups */

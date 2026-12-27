@@ -18,6 +18,8 @@ Si dette til Claude: «Legg over Build it og Try it for *modell* til nettsiden.�
    node scripts/import_3d_build.mjs --root <root> --slug <slug> --title "<tittel>" --source-version <version>
    ```
 
+   Importen lager også `explode.json`: planen for hvordan modellen tas fra hverandre uten at deler går gjennom hverandre. Endrer du modellen, `context` eller `hide` senere, kjør `node scripts/plan_explode.mjs` (en test sier fra).
+
    Importen stopper hvis Claudes egen monteringssjekk melder `PROBLEM`. Rett steget, ikke sjekken.
 5. Åpne `assets/builds/index.html?modell=<slug>` og se gjennom alle stegene, også på 320 px og 390 px.
 6. Lenk til siden fra `data/projects.json` (`links`) og kjør `npm test`. Åpne en PR.
@@ -53,6 +55,15 @@ Et prosjekt som lenker til en importert modell (`links` eller `models`), får au
 - `"model": "./assets/models/<fil>.glb"` i stedet for `build` brukes for modeller som ikke er importert. `hide` utelater deler, `"up": "y"` er for modeller med y opp, og `"scene": false` slår av 3D-siden.
 - `poster` er et kvadratisk, gjennomsiktig bilde som vises mens modellen lastes og i nettlesere uten WebGL.
 - Nye prosjekter med `scene` legges også til i lista i `tests/project-scene.test.mjs`.
+
+### Ta fra hverandre og bevegelse
+
+Delene går fra hverandre i motsatt rekkefølge av byggestegene i `build.json`, hver langs siden den ble satt på fra. Uten byggesteg leses akse og rekkefølge av formen på delene. Det trengs ikke noe oppsett. Valgfritt i `scene`:
+
+- `"context": ["delnavn"]` – omgivelsene prosjektet står i. De blir stående, gjennomsiktige, og bildet samles om resten.
+- `"assembly": [{"parts": ["delnavn"], "move": [x, y, z], "from": 0, "to": 1}]` – flytt deler for hånd (tegningens enheter og akser).
+- `"motion": [{"title": "Se propellen gå", "note": "", "seconds": 6, "view": {"yaw": -1.15, "pitch": 0.25}, "zoom": 1.6, "ghost": [], "mark": [], "steps": [...]}]` – den første får en knapp under Oversikt. Bruk bare bevegelser som står i prosjektet, og si fra i `note` når noe er overdrevet eller ikke testet.
+- Et steg har `parts`, `from`/`to` (0–1 av en runde) og ett av: `"turn": [akse, omdreininger i sekundet]`, `"swing": [akse, grader]`, `"move": [x, y, z]` (`"in": true` kommer på plass, `"stay": true`, `"repeat": n`), `"advance": n` (hver del går n plasser fram i lista, `"leave"` er veien ut) eller `"beam": [akse, lengde]`. Akse er `"x"`, `"-y"`, `[x,y,z]` eller `"auto"`. `"pivot"` er et punkt eller navnet på delen det dreies om.
 
 ### Når prosjektet er klart til prototype
 

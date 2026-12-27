@@ -71,6 +71,8 @@ import {mountWorkspaceResultsResize} from "./shell/workspace-resizer.js";
 import {homePageHTML,modelOfTheDay,mountHome} from "./home/home-page.js";
 import {loadUpdates} from "./home/updates.js";
 import {projectsPageHTML} from "./projects/projects-page.js";
+import {createPageChanger} from "./shell/transitions.js";
+import {bindMotion} from "./shell/motion.js";
 import {kokFinderHTML,mountKokFinder} from "./courses/kok-finder.js";
 import {hubHTML} from "./shell/hub-page.js";
 import {projectScene,sceneRotation} from "./projects/scene-config.js";
@@ -3035,7 +3037,20 @@ if(path==="/engineering/kisssoft"){document.documentElement.dataset.lens="worksp
   // link gets an explicit Not found page instead of silently showing the start page.
   if(isStartRoute(path))return portfolioPage();
   return notFoundPage("Det finnes ingen side på "+path.slice(0,120)+".",{route:"/portfolio",label:"Til forsiden"})}
-window.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();globalSearch.open()}});window.addEventListener("hashchange",render);
+window.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();globalSearch.open()}});// Downloads first, so that the page is changed in one step and the movement never waits for the network.
+function preparePage(path){
+  const jobs=[];
+  if(lazyRouteKeys(path).length){
+    const part=path.match(/^\/dykking\/([a-z]+)$/)?.[1];
+    jobs.push(loadLazyRouteModules(path).then(()=>part&&loadDivePart(part)));
+  }
+  if(["/about","/cv","/contact"].includes(path))jobs.push(loadCV());
+  return jobs.length?Promise.all(jobs):null;
+}
+const changePage=createPageChanger({route,render,prepare:preparePage});
+function showPage(){renderedHash=location.hash;changePage()}
+bindMotion();
+window.addEventListener("hashchange",showPage);
 // No dialog outlives the page it was opened on, and a click beside one closes it.
 const closeDialogs=()=>document.querySelectorAll("dialog[open]").forEach(dialog=>dialog.close());
 window.addEventListener("hashchange",closeDialogs);window.addEventListener("popstate",closeDialogs);
@@ -3047,7 +3062,7 @@ document.addEventListener("click",event=>{
 });
 // Chrome sends no hashchange when a step in the history also differs before the
 // "#", as links to one dive site (?dive=ID) do.
-window.addEventListener("popstate",()=>setTimeout(()=>{if(location.hash!==renderedHash)render()},0));render();
+window.addEventListener("popstate",()=>setTimeout(()=>{if(location.hash!==renderedHash)showPage()},0));showPage();
 const refreshAccountChip=()=>updateAccountChip(app,{account:getGoogleSessionSnapshot(),folkAccount:getFolkAccountSnapshot()});
 window.addEventListener("folk:account",refreshAccountChip);
 window.addEventListener("folk-google-session",refreshAccountChip);
