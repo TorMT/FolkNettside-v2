@@ -243,9 +243,9 @@ export function shoreProps(T,{sea,cast}){
   k.mesh(new T.BoxGeometry(.62,.07,.42),k.solid("#279366"),0,.035,.21,lid);
   const o2name=k.label("Oksygen",.14,-1.15,DECK+.75,1.15);
   // A phone on a crate, and the watch beside the board.
-  k.mesh(new T.BoxGeometry(.4,.32,.4),k.solid("#3b4a52"),.7,DECK+.16,1.25);
-  k.mesh(new T.BoxGeometry(.11,.025,.2),k.solid("#14181c"),.7,DECK+.335,1.25);
-  const calling=k.label("Ringer 113",.18,.7,DECK+.75,1.25,{colour:"#ffb35c"});
+  k.mesh(new T.BoxGeometry(.4,.32,.4),k.solid("#3b4a52"),-.3,DECK+.16,1.25);
+  k.mesh(new T.BoxGeometry(.11,.025,.2),k.solid("#14181c"),-.3,DECK+.335,1.25);
+  const calling=k.label("Ringer 113",.18,-.3,DECK+.75,1.25,{colour:"#ffb35c"});
   const names=[k.label("Par 1: bobler",.24,PAR1[0],.55,PAR1[1],{colour:"#ffb35c"}),k.label("Par 2",.22,3.6,.75,-3),
     k.label("Beredskapsdykker",.15,0,0,0)];
   // Rings where air breaks the surface.
@@ -283,7 +283,7 @@ export function shoreProps(T,{sea,cast}){
       const small=camera.aspect<1.2,card=boards[Number(small)];
       boards.forEach(b=>b.group.visible=b===card);
       card.update([Math.round(s.kl),s.look>.5,s.call>.5,s.send>.5,s.o2>.5,s.home>.95].join(),s,small);
-      card.place(camera,-1,.3);
+      card.place(camera,-1,small?.28:.3);
     },
     dispose(){k.dispose()},
   };

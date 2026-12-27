@@ -89,7 +89,7 @@ export const DECK=.32;
 const stand=[.11,-.02,-.45,.12,0,-.87,0,-1,0,0,0,-1,0],swim=[.11,-.01,-.495,.1,.3,-.52,0,.2,-.98,0,.98,.2,0];
 const along=(points,t)=>{const x=clamp(t)*(points.length-1),i=Math.min(points.length-2,Math.floor(x));return mix(points[i],points[i+1],x-i)};
 // The standby diver: on the quay, over the edge, out toward the bubbles.
-const OUT=[[-.15,1.27,.75],[0,.75,-.25],[.15,-.4,-1.2],[.3,-.4,-2.4],[.45,-.4,-3.5],[.55,-.4,-4.6]];
+const OUT=[[.65,1.27,.75],[.65,.75,-.25],[.65,-.4,-1.2],[.65,-.4,-2.4],[.62,-.4,-3.5],[.6,-.4,-4.6]];
 export const PAR1=[.6,-5.8];
 const HOME=[[[3.1,-1.9,-4.2],[2,-.55,-1.6]],[[4.3,-1.9,-4.9],[3,-.55,-2]]];
 const shore=cam("span",0,19,8.8);
@@ -97,7 +97,7 @@ const shore=cam("span",0,19,8.8);
 export const beredskap3d={
   id:"beredskap",crew:[SUITS[0],SUITS[1],SUITS[1]],surface:0,
   base:{...diver("a",{yaw:180}),...diver("b",{yaw:-35}),...diver("c",{yaw:-35}),...common,aMain:at("hang"),kl:40,look:0,call:0,send:0,o2:0,home:0,cam:shore,fog:.02},
-  steps:filmed(beredskap.steps,[shore,cam("span",-6,27,8.6),cam("station",0,20,6),cam("span",8,26,8.6),cam("station",14,22,5.6),cam("span",0,22,8.6)])
+  steps:filmed(beredskap.steps,[shore,cam("span",-6,27,8.6),cam("span",0,20,8),cam("span",8,26,8.8),cam("station",14,22,6.4),cam("span",0,22,8.6)])
     .map((s,i)=>i===3?{...s,move:3.6,keys:[s.keys[0],{...s.keys[1],aMain:at("mouth")}]}:s),
   derive(s){
     const up=smooth(0,.5,s.home),out={...s,aPos:along(OUT,s.send),aPitch:90+(28-90)*smooth(.05,.45,s.send)};
