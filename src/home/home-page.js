@@ -39,12 +39,12 @@ export function mountHome(root,{projects=[],updates=Promise.resolve([]),allows=(
   if(!page)return ()=>{};
   const $=name=>page.querySelector(`[data-home-${name}]`),stage=$("stage"),poster=$("poster"),models=sceneRotation(projects);
   const reduced=document.documentElement.dataset.motion==="reduced"||matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let index=modelOfTheDay(models.length,date),engine=null,canvas=null,turn=0,disposed=false,noWebGL=false;
+  let index=modelOfTheDay(models.length,date),engine=null,canvas=null,turn=0,disposed=false,noWebGL=false,wait=0;
 
   function show(next){
     index=(next+models.length)%models.length;
     const project=models[index],scene=projectScene(project),mine=++turn;
-    engine?.dispose();engine=null;canvas?.remove();canvas=null;
+    clearTimeout(wait);engine?.dispose();engine=null;canvas?.remove();canvas=null;
     page.classList.remove("has-3d");
     page.style.setProperty("--ps-accent",scene.accent);page.style.setProperty("--ps-ground",scene.background);
     poster.hidden=!scene.poster;
@@ -57,11 +57,14 @@ export function mountHome(root,{projects=[],updates=Promise.resolve([]),allows=(
     if(noWebGL)return;
     const target=canvas=document.createElement("canvas");
     target.className="ps-canvas";stage.append(target);
-    import("../projects/scene-engine.js").then(module=>mine===turn&&!disposed?module.createProjectScene(target,scene,{reduced,
+    import("../projects/scene-engine.js").then(module=>mine===turn&&!disposed?module.createProjectScene(target,scene,{reduced,assembly:true,
+      free:narrow=>narrow?{left:8,right:8,top:8,bottom:8}:{left:target.clientWidth*.36,right:target.clientWidth*.14,top:30,bottom:target.clientHeight*.2},
       offset:narrow=>narrow?{x:0,y:0}:{x:.1,y:0}}):null).then(created=>{
       if(!created)return;
       if(mine!==turn||disposed){created.dispose();return}
-      engine=created;page.classList.add("has-3d");
+      engine=created;target.sceneEngine=created;page.classList.add("has-3d");
+      // What the design does is shown once, when the model has arrived.
+      if(!reduced)wait=setTimeout(()=>{if(mine===turn)created.play(0,{once:true})},1400);
     }).catch(error=>{
       if(mine!==turn||disposed)return;
       // The picture of the same model stays. Do not try again for the next one without WebGL.
@@ -87,5 +90,5 @@ export function mountHome(root,{projects=[],updates=Promise.resolve([]),allows=(
     box.querySelector("ul").innerHTML=updatesHTML(items,localDay(date));
     box.hidden=!items.length;
   });
-  return ()=>{disposed=true;turn++;engine?.dispose();engine=null};
+  return ()=>{disposed=true;turn++;clearTimeout(wait);engine?.dispose();engine=null};
 }

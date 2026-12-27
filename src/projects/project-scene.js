@@ -43,7 +43,9 @@ export function renderProjectSceneSection(project,{projects=[]}={}){
   const facts=[["Status",project.status],["Materialer",(project.materials||[]).join(", ")],["Verktøy",(project.tools||[]).join(", ")]].filter(([,value])=>value);
   const tabs=[
     ["oversikt","Oversikt",`<dl class="ps-facts">${facts.map(([name,value])=>`<div><dt>${name}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
-      <label class="ps-apart" data-ps-3d hidden><span>Ta fra hverandre <output data-ps-apart-value>0 %</output></span><input type="range" min="0" max="100" value="0" data-ps-apart></label>`],
+      <label class="ps-apart" data-ps-3d hidden><span>Ta fra hverandre <output data-ps-apart-value>0 %</output></span><input type="range" min="0" max="100" value="0" data-ps-apart></label>${scene.motion.length?`
+      <button type="button" class="ps-button ps-motion" data-ps-motion aria-pressed="false" data-ps-3d hidden>${esc(scene.motion[0].title)}</button>${
+      scene.motion[0].note?`<p class="ps-note" data-ps-3d hidden>${esc(scene.motion[0].note)}</p>`:""}`:""}`],
     scene.features.length&&["funksjoner","Funksjoner",`<ul class="ps-features">${scene.features.map((item,i)=>`<li>
         <button type="button" data-ps-feature="${esc(item.part)}" aria-expanded="${i===0}" aria-controls="ps-feature-${i}">${esc(item.title)}</button>
         <p id="ps-feature-${i}"${i===0?"":" hidden"}>${esc(item.text)}</p></li>`).join("")}</ul>`],
@@ -79,16 +81,20 @@ export function mountProjectScene(root,project){
   const stage=section.querySelector("[data-ps-stage]"),canvas=section.querySelector("[data-ps-canvas]"),status=section.querySelector("[data-ps-status]");
   const tabs=[...section.querySelectorAll('[role="tab"]')],features=[...section.querySelectorAll("[data-ps-feature]")];
   const slider=section.querySelector("[data-ps-apart]"),output=section.querySelector("[data-ps-apart-value]");
-  const reduced=prefersStill(),body=section.querySelector(".ps-body");
+  const reduced=prefersStill(),body=section.querySelector(".ps-body"),play=section.querySelector("[data-ps-motion]");
   let engine=null,disposed=false,touched=false,timer=0,open="oversikt";
 
-  const setApart=value=>{if(slider){slider.value=value;output.textContent=value+" %"}engine?.explode(value/100)};
+  const setApart=value=>{if(slider){slider.value=value;output.textContent=value+" %"}if(value)engine?.stop();engine?.explode(value/100)};
   const currentFeature=()=>features.find(button=>button.getAttribute("aria-expanded")==="true");
   function showScene(){
     if(!engine)return;
     const part=open==="funksjoner"?currentFeature()?.dataset.psFeature:"";
+    engine.stop();
     const lit=part?engine.focus(part):(engine.focus(""),false);
-    engine.explode(open==="funksjoner"&&lit?.4:open==="oversikt"?Number(slider?.value||0)/100:0);
+    // A working part shows what it does; any other is shown with the model opened a little.
+    const moving=lit?engine.motionFor(part):-1;
+    engine.explode(open==="funksjoner"&&lit&&moving<0?.4:open==="oversikt"?Number(slider?.value||0)/100:0);
+    if(moving>=0)engine.play(moving);
   }
   function select(tab,focus){
     for(const other of tabs){
@@ -118,6 +124,17 @@ export function mountProjectScene(root,project){
     showScene();
   });
   slider?.addEventListener("input",()=>{touched=true;setApart(Number(slider.value))});
+  play?.addEventListener("click",()=>{
+    if(!engine)return;
+    touched=true;
+    if(play.getAttribute("aria-pressed")==="true"){
+      // With reduced motion there is nothing to pause: the second press puts the model back.
+      if(reduced)engine.stop();else engine.pause();
+      return;
+    }
+    if(slider){slider.value=0;output.textContent="0 %"}
+    engine.explode(0);engine.play(0);
+  });
   section.querySelector("[data-ps-log-more]")?.addEventListener("click",event=>{
     const more=[...section.querySelectorAll("[data-ps-more]")];
     for(const item of more)item.hidden=false;
@@ -133,13 +150,17 @@ export function mountProjectScene(root,project){
   for(const type of ["pointerup","pointercancel","lostpointercapture"])stage.addEventListener(type,()=>engine?.release());
 
   status.textContent="Laster 3D-modellen …";
-  import("./scene-engine.js").then(module=>disposed?null:module.createProjectScene(canvas,config,{reduced,
+  const narrow=()=>matchMedia("(max-width: 760px)").matches,others=section.querySelector(".ps-others");
+  const textEdge=()=>narrow()?0:body.getBoundingClientRect().right-section.getBoundingClientRect().left+16;
+  import("./scene-engine.js").then(module=>disposed?null:module.createProjectScene(canvas,config,{reduced,assembly:true,
+    free:small=>small?{left:8,right:8,top:10,bottom:10}:{left:textEdge()+8,right:24,top:24,bottom:(others?others.offsetHeight:0)+36},
+    onMotion:(playing,index)=>play?.setAttribute("aria-pressed",String(playing&&index===0)),
     offset:narrow=>narrow?{x:0,y:0}:{x:.18,y:.03},
     // Labels stay to the right of the text on wide screens.
-    textEdge:()=>matchMedia("(max-width: 760px)").matches?0:body.getBoundingClientRect().right-section.getBoundingClientRect().left+16})).then(created=>{
+    textEdge})).then(created=>{
     if(!created)return;
     if(disposed){created.dispose();return}
-    engine=created;
+    engine=created;canvas.sceneEngine=created;
     section.classList.add("has-3d");status.textContent="";
     for(const item of section.querySelectorAll("[data-ps-3d]"))item.hidden=false;
     const holder=section.querySelector("[data-ps-callouts]");

@@ -218,6 +218,7 @@
       "Pleksiglass-prototype for 60 m med trykktest til 0,90 MPa."
     ],
     "scene": {
+      "motion": [{"title": "Trykk på knappene", "note": "Bevegelsen er overdrevet så den synes.", "seconds": 4, "view": {"yaw": 0, "pitch": 1.25}, "zoom": 1.2, "mark": true, "steps": [{"parts": ["dc-button-lever-1", "dc-button-magnet-1"], "swing": ["auto", 10], "pivot": "dc-button-pin-1", "from": 0.05, "to": 0.15}, {"parts": ["dc-button-lever-2", "dc-button-magnet-2"], "swing": ["auto", 10], "pivot": "dc-button-pin-2", "from": 0.3, "to": 0.4}, {"parts": ["dc-button-lever-3", "dc-button-magnet-3"], "swing": ["auto", -10], "pivot": "dc-button-pin-3", "from": 0.55, "to": 0.65}]}],
       "model": "./assets/models/dykkecomputer-revb3.glb",
       "poster": "./assets/scenes/dykkecomputer.webp",
       "accent": "#b3aeff",
@@ -514,6 +515,7 @@
     ],
     "shortTitle": "DPV",
     "scene": {
+      "motion": [{"title": "Se propellen gå", "seconds": 6, "view": {"yaw": -1.15, "pitch": 0.25}, "ghost": ["dpv.dyse", "dpv.propellvern", "dpv.hale"], "zoom": 1.6, "steps": [{"parts": ["av.avtrekker", "av.aksel", "av.magnet"], "swing": ["-y", 20], "pivot": [358, 0, 8], "from": 0, "to": 0.18}, {"parts": ["rotor.propell", "rotor.motoraksel", "rotor.medbringer"], "turn": ["x", 0.45], "pivot": [0, 0, 0], "from": 0.18}]}],
       "build": "dpv-linje",
       "poster": "./assets/scenes/dpv.webp",
       "accent": "#ff9a4d",
@@ -682,6 +684,7 @@
       }
     ],
     "scene": {
+      "motion": [{"title": "Slå på lykta", "seconds": 6, "view": {"yaw": 0.55, "pitch": 0.2}, "zoom": 1, "steps": [{"parts": ["lock_pin"], "move": [-45, 0, 0], "from": 0, "to": 0.2}, {"parts": ["slider", "magnet"], "move": [0, 4, 0], "from": 0.25, "to": 0.35}, {"parts": ["glass"], "beam": ["-y", 170], "from": 0.35, "to": 0.5}]}],
       "build": "dykkelykt",
       "poster": "./assets/scenes/dykkelykt.webp",
       "accent": "#ffd76a",
@@ -857,6 +860,7 @@
       }
     ],
     "scene": {
+      "motion": [{"title": "Se ventilen lukke", "note": "Bevegelsen er overdrevet så den synes.", "seconds": 6, "view": {"yaw": 0.55, "pitch": 0.2}, "zoom": 1.6, "ghost": ["body", "bonnet", "cap"], "steps": [{"parts": ["lower_plate", "upper_plate", "seal", "plug", "stem", "locknut"], "move": [0, 0, 6], "from": 0.15, "to": 0.45}]}],
       "build": "dryppvanning-trykkventil",
       "poster": "./assets/scenes/vanningsanlegg.webp",
       "accent": "#6be0a4",
@@ -1050,6 +1054,7 @@
     ],
     "shortTitle": "Nattoptikk",
     "scene": {
+      "motion": [{"title": "Sett på modulene", "seconds": 6, "view": {"yaw": 1.9, "pitch": 0.34}, "zoom": 1, "steps": [{"parts": ["left_pod"], "move": [0, -60, 0], "in": true, "from": 0.1, "to": 0.4}, {"parts": ["right_pod"], "move": [0, -60, 0], "in": true, "from": 0.35, "to": 0.65}]}],
       "build": "nattoptikk-fusjon",
       "poster": "./assets/scenes/nattoptikk.webp",
       "accent": "#c3d86c",
@@ -1342,6 +1347,7 @@
     "coverAlt": "3D-modell av tappemaskinen bakfra, med korkemagasinet på et rør klemt til rammen",
     "shortTitle": "Korkemagasin",
     "scene": {
+      "motion": [{"title": "Se korkene gå ned", "note": "Slik det skal virke. Ikke bygget eller testet.", "seconds": 2.5, "view": {"yaw": 0.35, "pitch": 0.24}, "zoom": 3, "steps": [{"parts": ["board", "bottles", "caps[45..46]", "caps[0..0]"], "move": [-95, 0, 0], "stay": true, "from": 0.1, "to": 0.8}, {"parts": ["caps[0..44]"], "advance": true, "from": 0.1, "to": 0.8}]}],
       "build": "korkemagasin",
       "poster": "./assets/scenes/korkemagasin.webp",
       "accent": "#ff8f7f",
