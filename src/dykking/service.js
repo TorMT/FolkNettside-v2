@@ -1,14 +1,14 @@
 // The service guide for the club's own regulators (Apeks DST and XTX50): the page of Vedlikehold and Oppsett,
 // with the text of service-tekst.js, the 3D of service-scener.js and the drawings of service-art.js.
-import {esc} from "./dive-part.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {TEXT,SOURCES,FAULTS,STOP,UNKNOWN} from "./service-tekst.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {MODELS,SECONDS,storedModel,storeModel,storedSecond,storeSecond,defaultSecond,leadOf,rulesOf,extraNotes,selectorHTML,forModel} from "./service-modeller.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {SCENES} from "./service-scener.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {dealersHTML,SERVICE_INTRO,SERVICE_PARTS} from "./deler.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {ART} from "./service-art.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import * as skjema from "./service-skjema.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import * as utskrift from "./service-verktoy.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {esc} from "./dive-part.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {TEXT,SOURCES,FAULTS,STOP,UNKNOWN} from "./service-tekst.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {MODELS,SECONDS,storedModel,storeModel,storedSecond,storeSecond,defaultSecond,leadOf,rulesOf,extraNotes,selectorHTML,forModel} from "./service-modeller.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {SCENES} from "./service-scener.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {dealersHTML,SERVICE_INTRO,SERVICE_PARTS} from "./deler.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {ART} from "./service-art.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import * as skjema from "./service-skjema.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import * as utskrift from "./service-verktoy.js?v=71310071537ab16ed64798d79eac7598647afd19";
 
 const notesFor=(model,second)=>[
   "For deg med opplæring, sammen med servicemanualen og servicesettet til akkurat din modell.",

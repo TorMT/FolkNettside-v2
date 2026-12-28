@@ -1,7 +1,7 @@
-import {pageHead,stateMessage} from "../shell/page-parts.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {pageHead,stateMessage} from "../shell/page-parts.js?v=71310071537ab16ed64798d79eac7598647afd19";
 // The page #/projects/verksted: choose builds, then shop, make and pack. Reached with #/projects/verksted/<project> too.
 import {listBuilds,printFiles,shoppingList,toolList,madeParts,otherBought,isDone,setDone,partly,progress,
-  readStore,writeStore,chooseFrom,safetyNotes,mustSee,countText,listText} from "./verksted-core.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+  readStore,writeStore,chooseFrom,safetyNotes,mustSee,countText,listText} from "./verksted-core.js?v=71310071537ab16ed64798d79eac7598647afd19";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const TABS=[["handle","Handleliste"],["lag","Skal lages"],["verktoy","Verktøy"]];

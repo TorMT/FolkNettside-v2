@@ -1,7 +1,7 @@
 // The 3D of the MK17: the steps of service-mk17-tekst.js on the bench of service-rega.js.
-import {scene,tool,thread,left,right,down,front} from "./service-scener.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {bench,layMat,gauge,greased,dry,fromBelow,HANDLE} from "./service-rega.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import * as own from "./service-mk17-tekst.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {scene,tool,thread,left,right,down,front} from "./service-scener.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {bench,layMat,gauge,greased,dry,fromBelow,HANDLE} from "./service-rega.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import * as own from "./service-mk17-tekst.js?v=71310071537ab16ed64798d79eac7598647afd19";
 
 /* The yearly parts (s. 4). */
 export const RED=["Filter","HP-ventil","Ventilflate","O-ring balanse","O-ring kammer"];

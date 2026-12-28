@@ -1,7 +1,7 @@
 // Where one page of the diving section points into another. A link is #/dykking/<page>?del=<piece>.
-import {esc} from "./dive-part.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {ALL_SESSIONS} from "./ovelser-data.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {sectionOf} from "./dykking-sections.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {esc} from "./dive-part.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {ALL_SESSIONS} from "./ovelser-data.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {sectionOf} from "./dykking-sections.js?v=71310071537ab16ed64798d79eac7598647afd19";
 
 export const linkTo=(part,del="")=>`#/dykking/${part}${del?`?del=${del}`:""}`;
 

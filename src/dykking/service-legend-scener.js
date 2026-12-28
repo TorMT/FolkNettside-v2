@@ -1,7 +1,7 @@
 // The 3D of the Legend: the steps of service-legend-tekst.js on the bench of service-rega.js.
-import {scene,tool,thread,left,right,down} from "./service-scener.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {bench,layMat,gauge,greased,dry,fromBelow,ULTRA,BUBBLES,TUB} from "./service-rega.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import * as own from "./service-legend-tekst.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {scene,tool,thread,left,right,down} from "./service-scener.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {bench,layMat,gauge,greased,dry,fromBelow,ULTRA,BUBBLES,TUB} from "./service-rega.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import * as own from "./service-legend-tekst.js?v=71310071537ab16ed64798d79eac7598647afd19";
 
 /* The parts in the service kit (bold in the drawing, s. 17) and the DIN head O-ring. */
 export const RED=["Membran","Underlagsskive","Sekundærmembran","O-ring sete","HP-sete","Blå flate","Stoppskive","O-ring i plugg","O-ring plugg","O-ring plugger","O-ring DIN","O-ring kobling","Filter"];

@@ -1,18 +1,18 @@
 // The equipment page: what each part does, shown in drawings the reader can work.
-import {partHTML,stageHTML,bindTabs,figureHTML,mountFigure,animate,reducedMotion,num,esc} from "./dive-part.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {gearStageHTML,gearViewHTML,mountGearStage} from "./gear-stage.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {GEAR_SCENES} from "./gear-scenes.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {noteGear,noteVisit} from "./portal-progress.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {drillHTML,linkTo} from "./portal-links.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {pressureAt,volumeAt} from "./dive-physics.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {airPlace,valveWorks,twinset,VALVES} from "./utstyr-logic.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {VEST_PARTS,vestPoint,VALVE_TEXT,AIR_TEXT} from "./utstyr-data.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {vestSVG,wingPath,jacketPath,leadPath,FLOW} from "./utstyr-vest.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {diverSceneSVG,diverMarkup,badgeMarkup,valveAt} from "./utstyr-diver.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {steps,mark,gearHTML,mountGear} from "./utstyr-gear.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {groupHTML,groupMoreHTML,packsHTML,guideNoteHTML,sceneHTML,mountGuide} from "./utstyrsguide.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {GROUPS} from "./utstyrsguide-data.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {secondStageSVG,firstStageSVG,drysuitSVG,suitPath,twinsetSVG} from "./utstyr-art.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {partHTML,stageHTML,bindTabs,figureHTML,mountFigure,animate,reducedMotion,num,esc} from "./dive-part.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {gearStageHTML,gearViewHTML,mountGearStage} from "./gear-stage.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {GEAR_SCENES} from "./gear-scenes.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {noteGear,noteVisit} from "./portal-progress.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {drillHTML,linkTo} from "./portal-links.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {pressureAt,volumeAt} from "./dive-physics.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {airPlace,valveWorks,twinset,VALVES} from "./utstyr-logic.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {VEST_PARTS,vestPoint,VALVE_TEXT,AIR_TEXT} from "./utstyr-data.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {vestSVG,wingPath,jacketPath,leadPath,FLOW} from "./utstyr-vest.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {diverSceneSVG,diverMarkup,badgeMarkup,valveAt} from "./utstyr-diver.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {steps,mark,gearHTML,mountGear} from "./utstyr-gear.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {groupHTML,groupMoreHTML,packsHTML,guideNoteHTML,sceneHTML,mountGuide} from "./utstyrsguide.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {GROUPS} from "./utstyrsguide-data.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {secondStageSVG,firstStageSVG,drysuitSVG,suitPath,twinsetSVG} from "./utstyr-art.js?v=71310071537ab16ed64798d79eac7598647afd19";
 
 const button=(name,value,text,pressed)=>`<button type="button" class="dy-button" data-dy-${name}="${value}"${pressed===undefined?"":` aria-pressed="${pressed}"`}>${text}</button>`;
 const row=(label,buttons)=>`<div class="dy-utstyr-row" role="group" aria-label="${label}">${buttons}</div>`;

@@ -4,10 +4,10 @@ import {
   WebGLRenderer,Scene,PerspectiveCamera,PMREMGenerator,DirectionalLight,Color,Group,Mesh,MeshStandardMaterial,
   BufferGeometry,BufferAttribute,Vector3,Box3,DoubleSide,ACESFilmicToneMapping,RoomEnvironment,GLTFLoader,
   MeshoptDecoder,toCreasedNormals,mergeVertices
-} from "../vendor/three/three-scene.min.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {sceneLabels,findPart} from "./scene-config.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {createShow} from "../model/explode-show.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {assemblyPlan,buildMoves,offsetAt,matchParts,mainAxis,stepAmount,chainAt,toScene,ramp} from "./scene-assembly.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+} from "../vendor/three/three-scene.min.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {sceneLabels,findPart} from "./scene-config.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {createShow} from "../model/explode-show.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {assemblyPlan,buildMoves,offsetAt,matchParts,mainAxis,stepAmount,chainAt,toScene,ramp} from "./scene-assembly.js?v=71310071537ab16ed64798d79eac7598647afd19";
 
 const FOV=26,DISTANCE=9,HALF=Math.tan(FOV/2*Math.PI/180)*DISTANCE;
 const mix=(a,b,t)=>a+(b-a)*t;

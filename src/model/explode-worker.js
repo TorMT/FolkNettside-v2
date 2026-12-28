@@ -1,6 +1,6 @@
 // Plans off the page how a visitor's model comes apart, so that a large one does not stop the page.
 // In: {id,parts:[{id,name,label,positions,index}],options}. Out: {type:"progress"|"done"|"error",id,…}.
-import {planExplode} from "./explode-plan.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {planExplode} from "./explode-plan.js?v=71310071537ab16ed64798d79eac7598647afd19";
 
 self.onmessage=({data})=>{
   const {id,parts,options}=data;

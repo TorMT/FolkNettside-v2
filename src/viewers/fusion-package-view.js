@@ -1,8 +1,8 @@
-import {inspectFusionPackage} from "../model/parsers/fusion-preview.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {parseFusionArchive} from "../model/parsers/fusion-archive.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {renderModelWorkbench} from "./model-workbench.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {downloadFusionScriptPackage} from "../engineering/fusion-installer.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {norwegianMessage} from "../engineering/messages.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {inspectFusionPackage} from "../model/parsers/fusion-preview.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {parseFusionArchive} from "../model/parsers/fusion-archive.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {renderModelWorkbench} from "./model-workbench.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {downloadFusionScriptPackage} from "../engineering/fusion-installer.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {norwegianMessage} from "../engineering/messages.js?v=71310071537ab16ed64798d79eac7598647afd19";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>
  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

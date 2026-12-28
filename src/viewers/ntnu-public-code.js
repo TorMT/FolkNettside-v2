@@ -1,5 +1,5 @@
-import {previewContentURL} from "./utils.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
-import {isSafeNTNUSegment} from "../courses/ntnu-catalog.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {previewContentURL} from "./utils.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {isSafeNTNUSegment} from "../courses/ntnu-catalog.js?v=71310071537ab16ed64798d79eac7598647afd19";
 /** V2's optional read-only relay for explicitly approved, public course source files. */
 export const APPROVED_PUBLIC_CODE_PATHS=Object.freeze([
   "/semestre/1/itgk/filer/%C3%98ving1/Avrundingsfeil%20-%20subtraksjon.ipynb",
