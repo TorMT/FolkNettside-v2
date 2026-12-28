@@ -29,7 +29,7 @@
 .dy-page-ovelser:not(.is-session) .dy-ov-views{display:none}
 .dy-ov-panel[hidden]{display:none}
 .dy-ov-top,.dy-ov-rail{--surface:#0d1116;--ink:#fff;--ink-2:#d0d8de;--ink-3:#aeb9c1;--line:#28313a;--line-strong:#5b6872;--accent:var(--dy-tone);--on-accent:#0a0d10;
-  margin:0 calc(50% - 50vw);padding:14px max(24px,calc((100vw - 1320px)/2)) 24px;background:#07090c;color:#fff;color-scheme:dark}
+  margin:0 calc(50% - 50vw);padding:14px var(--edge) 24px;background:#07090c;color:#fff;color-scheme:dark}
 .dy-ov-rail{padding-top:0;padding-bottom:0;margin-top:30px}.dy-ov-rail .dy-rail{margin:0}
 .dy-ov-back{min-height:44px;padding:0;border:0;background:none;color:#cbd3da;font:inherit;font-weight:500;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .dy-ov-back:hover{color:var(--accent)}

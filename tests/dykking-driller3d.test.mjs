@@ -262,3 +262,24 @@ test("the breath lifts and lowers the diver, and vest air grows on the way up",(
     assert.ok(palm.distanceTo(pose.extra.grip)<.02,`${step.name}: the hand stays on the line`);
   }
 });
+
+test("the scenes with several divers draw each diver in few pieces",()=>{
+  for(const [id,limit] of [["beredskap",22],["lag",16]]){
+    const d=DRILLS_3D[id];assert.ok(d.join,`${id} joins its divers`);
+    casts[id].divers.forEach((diver,i)=>{
+      let shown=0;diver.group.traverse(o=>{if(o.isMesh&&o.layers.mask)shown++});
+      assert.ok(shown<=limit,`${id}, diver ${i+1}: ${shown} pieces`);
+    });
+  }
+});
+
+test("depth numbers stay inside a narrow picture and go back in a wide one",async()=>{
+  globalThis.document??={createElement:()=>({getContext:()=>new Proxy({},{get:(_,k)=>k==="measureText"?()=>({width:60}):()=>{},set:()=>true}),width:0,height:0})};
+  const {createMarks}=await import("../src/dykking/driller3d-effekt.js");
+  const marks=createMarks(T,[{text:"6 m",y:0,x:1}]),sprite=marks.group.children.find(o=>o.isSprite),home=sprite.position.x;
+  const see=aspect=>{const c=new T.PerspectiveCamera(40,aspect,.1,50);c.position.z=4;c.updateMatrixWorld();marks.keepIn(c);
+    return sprite.position.clone().project(c).x+sprite.scale.x/2*c.projectionMatrix.elements[0]/4};
+  assert.ok(see(.95)<=1);assert.ok(sprite.position.x<home);
+  see(2.4);assert.equal(sprite.position.x,home);
+  marks.dispose();
+});

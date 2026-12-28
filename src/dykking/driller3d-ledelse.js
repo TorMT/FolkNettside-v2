@@ -99,6 +99,8 @@ const HOME=[[[3.1,-1.9,-4.2],[2,-.55,-1.6]],[[4.3,-1.9,-4.9],[3,-.55,-2]]];
 const shore=cam("station",-8,17,6.3);
 
 export const beredskap3d={
+  // The standby diver puts the fins on in the water.
+  join:[/^Finne/],
   id:"beredskap",crew:[SUITS[0],SUITS[1],SUITS[1]],surface:0,
   base:{...diver("a",{yaw:180}),...diver("b",{yaw:-35}),...diver("c",{yaw:-35}),...common,aMain:at("hang"),kl:40,look:0,call:0,send:0,o2:0,home:0,cam:shore,fog:.02},
   steps:filmed(beredskap.steps,[shore,cam("span",-6,24,8.2),cam("station",-10,18,6.2),cam("span",14,24,8),cam("station",-16,25,4.6),cam("span",-4,21,8.4)])
@@ -148,6 +150,7 @@ function teamSteps(){
   return steps;
 }
 export const lag3d={
+  join:[],
   id:"lag",crew:[SUITS[0],SUITS[1],MATE],surface:5,long:0,
   base:{...diver("a"),...diver("b"),...diver("c"),...common,roles:"",valve:0,mask:0,share:0,cam:team,fog:.05},
   steps:teamSteps(),

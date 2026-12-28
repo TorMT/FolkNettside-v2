@@ -9,6 +9,7 @@
 .dy-eksamen-figur canvas{opacity:0;touch-action:pan-y}
 .dy-eksamen-figur.is-live canvas{opacity:1}.dy-eksamen-figur.is-live img{opacity:0}
 .dy-eksamen-figur figcaption{position:relative;z-index:5;text-align:center;color:#aeb9c1;font-size:14px}
+.dy-eksamen-figur[data-part=""] figcaption{visibility:hidden}
 .dy-eksamen-figur[data-lit] figcaption{color:#ffb35c;font-weight:700}
 .dy-eksamen-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .dy-eksamen-app h2:focus{outline:none}

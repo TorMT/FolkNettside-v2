@@ -1,6 +1,8 @@
 [
+  {"date": "2026-12-28", "title": "Dykking", "text": "Øvelsene i 3D går lettere på telefon, og dybdetallene og navnene på delene er lette å lese", "route": "/dykking/ovelser"},
   {"date": "2026-12-28", "title": "Dykking", "text": "Ny guide til reparasjon av tørrdrakt: finn lekkasjen, lim hull og mansjetter, bytt glidelås og før logg", "route": "/dykking/drakt"},
   {"date": "2026-12-27", "title": "Dykking", "text": "Ny guide til service på regulator i 3D, for sju førstetrinn og to andretrinn fra Apeks, Scubapro og Aqualung, med verktøy du kan 3D-printe. Egen side for tørrdraktreparasjon, og en delside med butikker og handleliste", "route": "/dykking/service"},
+  {"date": "2026-12-27", "title": "Hele siden", "text": "Alle sidene har fått samme oppsett, og de glir over i hverandre når du klikker", "route": "/projects"},
   {"date": "2026-12-27", "title": "Forsiden", "text": "Modellene tas fra hverandre og settes sammen igjen, del for del, uten at noe går gjennom noe annet", "route": "/portfolio"},
   {"date": "2026-12-27", "title": "Gunnerus", "text": "Hydrostatikk, styrke, motstand og propulsjon virker nå for forskningsskipet", "route": "/engineering"},
   {"date": "2026-12-27", "title": "Engineering", "text": "Tett skroget du åpner, regn på Munin med egen last, og se oppdriften til DPV-en under vann", "route": "/engineering"},

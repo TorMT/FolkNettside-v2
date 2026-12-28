@@ -18,34 +18,52 @@ const turn=(angle,to)=>to-angle-Math.round((to-angle)/(2*Math.PI))*2*Math.PI;
  * so that the camera can follow.
  */
 export function timeline(items,extent){
-  const legs=items.flatMap(item=>{
-    const size=Math.sqrt(Math.max(...[0,1,2].map(k=>item.box.max[k]-item.box.min[k])));
-    return item.legs.map(leg=>({a:leg.a,b:leg.b,much:Math.hypot(...leg.d)*size}));
-  });
+  const legs=items.flatMap(item=>item.legs.map(leg=>({a:leg.a,b:leg.b,far:Math.hypot(...leg.d)})));
   const marks=[...new Set(legs.flatMap(leg=>[leg.a,leg.b]))].sort((a,b)=>a-b),spans=[];
   for(let i=1;i<marks.length;i++){
     const a=marks[i-1],b=marks[i];
-    let much=0;
-    for(const leg of legs)if(leg.a<b-1e-9&&leg.b>a+1e-9)much+=leg.much*(Math.min(b,leg.b)-Math.max(a,leg.a))/(leg.b-leg.a);
-    if(much<=0||b-a<=1e-6)continue;
-    // Much of the same kind, a ring of screws, needs little more time than one.
-    for(let n=0;n<12;n++)spans.push({a:mix(a,b,n/12),b:mix(a,b,(n+1)/12),much:Math.sqrt(much)/12});
+    // Time goes by how far the part that goes furthest has to go: nothing may dart across the screen.
+    let far=0;
+    for(const leg of legs)if(leg.a<b-1e-9&&leg.b>a+1e-9)far=Math.max(far,leg.far*(Math.min(b,leg.b)-Math.max(a,leg.a))/(leg.b-leg.a));
+    if(far<=0||b-a<=1e-6)continue;
+    for(let n=0;n<12;n++)spans.push({a:mix(a,b,n/12),b:mix(a,b,(n+1)/12),much:far/12});
   }
   if(!spans.length)return v=>v;
   const all=spans.reduce((sum,span)=>sum+span.much,0);
   for(const span of spans)span.grows=extent?Math.abs(Math.log(extent(span.b)/extent(span.a))):0;
-  const grown=spans.reduce((sum,span)=>sum+span.grows,0),part=grown>.3?.45:0;
+  const grown=spans.reduce((sum,span)=>sum+span.grows,0),part=grown>.3?.15:0;
   let total=0;
   for(const span of spans){
     span.from=total;
-    total+=.4/spans.length+(.6-part)*span.much/all+(part?part*span.grows/grown:0);
+    total+=.15/spans.length+(.85-part)*span.much/all+(part?part*span.grows/grown:0);
     span.to=total;
   }
-  return v=>{
+  const curve=even(v=>{
     if(v<=0)return 0;
     if(v>=1)return 1;
     const at=v*total,span=spans.find(span=>at<=span.to)||spans.at(-1);
     return mix(span.a,span.b,clamp((at-span.from)/(span.to-span.from),0,1));
+  });
+  // The whole way: how far the furthest part goes in each stretch, one after the other.
+  curve.way=all;
+  return curve;
+}
+/** The same way through time without sudden changes of pace: a rising curve from 0 to 1, averaged over its neighbourhood. */
+function even(curve){
+  const count=512,near=16;
+  let list=Array.from({length:count+1},(_,i)=>curve(i/count));
+  // Beyond the ends the curve goes on mirrored, so 0 stays 0 and 1 stays 1.
+  const at=i=>i<0?-list[-i]:i>count?2-list[2*count-i]:list[i];
+  for(let round=0;round<3;round++){
+    const next=[];
+    for(let i=0;i<=count;i++){let sum=0;for(let j=-near;j<=near;j++)sum+=at(i+j);next.push(sum/(2*near+1))}
+    list=next;
+  }
+  return v=>{
+    if(v<=0)return 0;
+    if(v>=1)return 1;
+    const i=Math.floor(v*count);
+    return mix(list[i],list[Math.min(count,i+1)],v*count-i);
   };
 }
 
@@ -336,5 +354,7 @@ export function createShow(items,{view,aspect=1.5,still=false}={}){
     const {yaw,tip}=angle(v),[right,up]=basis(yaw,view.pitch,tip),out=[0,0,0];
     return screenSize(items,items.map((item,i)=>offset(i,v,out).slice()),right,up);
   };
-  return {fold,rows:best.rows,wrapped:Boolean(best.wrap),offset,angle,size};
+  // How much there is to see on the way, in lengths of the opened model: a show of it takes longer the more there is.
+  const [w,h]=items.length?screenSize(items,ends,across,upward):[1,1],work=(time.way||0)/Math.max(w,h,1e-9)+(best.moves?1.2:0);
+  return {fold,rows:best.rows,wrapped:Boolean(best.wrap),work,offset,angle,size};
 }

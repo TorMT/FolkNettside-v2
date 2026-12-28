@@ -1,3 +1,4 @@
+import {pageHead} from "../shell/page-parts.js";
 import {plainError} from "../platform/plain-error.js";
 import {mountBrewingIngredients} from "./brewing/inventory.js";
 import {brewingEndpoint,loadBrewingServiceConfig} from "./brewing/backend-config.js";
@@ -37,13 +38,11 @@ export function brewingPageHTML({account={}}={}){
   const signedIn=account?.status==="signed-in";
   const accountName=signedIn?(account?.profile?.name||account?.profile?.email||"Google-konto"):"";
   return `<main class="section dv brewing-page" id="main" tabindex="-1">
-    <p class="crumbs"><a href="#/diverse" data-brewing-back>Diverse</a></p>
-    <h1>Brygging</h1>
-    <p class="muted">Følg gjæringen med hydrometer, og finn logger, oppskrifter og råvarer.</p>
+    ${pageHead({crumb:{route:"/diverse",label:"Diverse"},crumbAttributes:"data-brewing-back",title:"Brygging",lead:"Følg gjæringen med hydrometer, og finn logger, oppskrifter og råvarer."})}
     ${signedIn?`<p class="dv-note">Innlogget som ${esc(accountName)}</p>`:""}
 
     <div class="brew-shell">
-      <div class="view-row dv-tabs" id="viewTabs" role="tablist" aria-label="Deler av bryggesiden">
+      <div class="view-row dv-tabs tabs" id="viewTabs" role="tablist" aria-label="Deler av bryggesiden">
         <button class="view-tab active" data-view="hydrometer" type="button">Hydrometer</button>
         <button class="view-tab" data-view="logs" type="button">Logger</button>
         <button class="view-tab" data-view="recipes" type="button">Oppskrifter</button>

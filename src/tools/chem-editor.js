@@ -1,3 +1,4 @@
+import {pageHead,stateMessage} from "../shell/page-parts.js";
 import {getKekule} from "../vendor/kekule-runtime.js";
 import {CHEM_IMPORT_EXTENSIONS,acceptedChemFile,chemActionForEvent,chemImportFormat} from "./chem-editor-core.js";
 import {relayoutMolfile,smilesToMolfile} from "./chem-smiles.js";
@@ -15,22 +16,22 @@ function downloadText(filename,text){
   URL.revokeObjectURL(url);
 }
 
+const loading=()=>'<div class="chem-placeholder">'+stateMessage({kind:"loading",text:"Laster tegneverktøyet …"})+"</div>";
+
 export function chemEditorHTML(){
   const button=(action,label,primary)=>'<button class="btn'+(primary?" primary":"")+'" data-chem-action="'+action+'">'+label+'</button>';
   const group=(label,buttons)=>'<div class="chem-group" role="group" aria-label="'+label+'">'+buttons+'</div>';
   const keys=[["Ny","N"],["Importer","I"],["Angre","Z"],["Gjør om","Y"],["Rydd opp","L"],["Lagre MOL","M"],["Lagre SMILES","E"],["Kopier SMILES","K"]];
   return '<main class="section tool-page chem-tool" id="main" tabindex="-1">'+
-    '<p class="crumbs"><a href="#/tools">Verktøy</a></p>'+
-    '<h1>Molekyltegner</h1>'+
-    '<p class="muted">Tegn molekyler, hent inn filer og lagre som MOL eller SMILES.</p>'+
+    pageHead({crumb:{route:"/tools",label:"Verktøy"},title:"Molekyltegner",lead:"Tegn molekyler, hent inn filer og lagre som MOL eller SMILES."})+
     '<section class="chem-toolbar" aria-label="Verktøylinje">'+
       group("Fil",button("new","Ny")+button("import","Importer"))+
       group("Rediger",button("undo","Angre")+button("redo","Gjør om")+button("clean","Rydd opp"))+
       group("Eksporter",button("exportSmiles","Lagre SMILES",true)+button("exportMol","Lagre MOL")+button("copySmiles","Kopier SMILES"))+
       group("Hjelp",button("tips","Snarveier"))+
     '</section>'+
-    '<div class="chem-state"><strong id="chem-status" role="status">Laster tegneverktøyet …</strong><span id="chem-message"></span></div>'+
-    '<div id="chem-composer" class="chem-composer"><div class="chem-placeholder">Laster tegneverktøyet …</div></div>'+
+    '<div class="chem-state"><strong id="chem-status" role="status"></strong><span id="chem-message"></span></div>'+
+    '<div id="chem-composer" class="chem-composer">'+loading()+'</div>'+
     '<dialog id="chem-tips" class="chem-tips"><form method="dialog"><h2>Snarveier</h2><p>Hold Ctrl (Cmd på Mac) og trykk:</p><dl>'+
       keys.map(([label,key])=>'<div><dt>'+label+'</dt><dd><kbd>'+key+'</kbd></dd></div>').join("")+
     '</dl><p>Tegneverktøyene ligger i menyene inne i selve tegneflaten.</p><button class="btn primary">Lukk</button></form></dialog>'+
@@ -60,16 +61,16 @@ export async function bindChemEditor(root){
 
   function showLoadError(error){
     console.error(error);
-    host.innerHTML='<div class="chem-placeholder error"><h2>Tegneverktøyet kunne ikke lastes</h2><p>Sjekk nettforbindelsen og prøv igjen.</p><button class="btn primary" type="button">Prøv igjen</button></div>';
+    host.innerHTML='<div class="chem-placeholder error">'+stateMessage({kind:"error",title:"Tegneverktøyet kunne ikke lastes",text:"Sjekk nettforbindelsen og prøv igjen.",action:{label:"Prøv igjen"}})+'</div>';
     host.querySelector("button").addEventListener("click",()=>ensureComposer().catch(()=>{}));
-    setStatus("Ikke lastet");
+    setStatus("");
   }
 
   async function ensureComposer(){
     if(composer)return composer;
-    setStatus("Laster tegneverktøyet …");
+    setStatus("");
     host.classList.remove("ready");
-    host.innerHTML='<div class="chem-placeholder">Laster tegneverktøyet …</div>';
+    host.innerHTML=loading();
     let Kekule;
     try{Kekule=await getKekule()}
     catch(error){if(!disposed)showLoadError(error);throw error}
