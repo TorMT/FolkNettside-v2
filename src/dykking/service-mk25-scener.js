@@ -123,7 +123,7 @@ Object.assign(out,{
   A6:still({keep:RED,red:RED,cam:{...SIDE,az:-14,el:18},tag:[{part:"Knivegg",text:"Se med lupe"}]}),
   A7:gaugeOn([{part:"Manometer skive",text:"Null"}]),
   B1:gaugeOn([{part:"Manometer skive",text:"Les av"}]),
-  B2:gaugeOn([{part:"Manometer skive",text:"Følg nålen"}],{box:[[-.13,0,-.03],[.04,.15,.03]]}),
+  B2:gaugeOn([{part:"Manometer skive",text:"Følg nålen"}],{box:[[-.15,0,-.03],[.04,.155,.03]]}),
   B4:scene({...spec,parts:PARTS,model:`${GLB}+dykking-service-vask${KIT}`,bench:{}},{cut:false,keep:["Balje","Balje vann"],cam:{el:12,box:[[-.11,-.124,-.02],[.11,.095,.05]],pad:1.02},
     tag:[{part:"b",text:"Jevne bobler er lekkasje",pos:[-.047,.04,0]}],extra:{fx:{type:"bobler",pos:[-.047,.036,0],length:.035,spread:.006,size:.3,n:30}}}),
 
@@ -281,6 +281,8 @@ for(const id of ["E1","E2","E3","E4","E6","E7","E8","E9","E10","E12","E13","E15"
 }
 out.E5=still({keep:RED,red:["Knivegg","Flate seteboring"],cam:{az:0,el:6,box:[[.0,-.04,-.01],[.056,.02,.01]]},tag:[{part:"Høytrykkssete",text:"Her varmes oksygenet opp"}]});
 
+/* Without motion, show the pick at work, not the empty body. */
+out.C9.calm=.3;
 /* The section is cut at the axis, so a part that goes to or from the mat is shown whole; cut, it would vanish. */
 for(const made of Object.values(out))if(made.cut&&made.place)made.cut=made.cut.filter(name=>!made.place[name]);
 /* These parts are small: the camera may come much closer than it does for the other stages. */
