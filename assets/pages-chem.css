@@ -1,7 +1,5 @@
 /* Kjemi: crystals, periodic table, molecules. Colours come from the variables in pages.css. */
 
-.periodic-page,.crystal-page,.chem-tool{min-height:0}
-main.section.periodic-page,main.section.crystal-page{max-width:1760px}
 :is(.periodic-page,.crystal-page,.chem-tool) .field{margin:0;min-width:0}
 :is(.periodic-page,.crystal-page) .field>span{display:block;margin-bottom:6px;font-size:14px;color:var(--ink-2)}
 :is(.periodic-page,.crystal-page) :is(input,select){box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink)}
@@ -83,7 +81,7 @@ main.section.periodic-page,main.section.crystal-page{max-width:1760px}
 .cx-toggle:disabled{opacity:.4;cursor:default;border-color:var(--line)}
 .crystal-stage{position:relative;height:clamp(460px,calc(100dvh - 190px),900px);border-radius:8px;overflow:hidden;background:#07090c}
 .crystal-stage .three-canvas{display:block;width:100%;height:100%;touch-action:none}
-.cx-error{margin:0;padding:40px 24px;color:#fff;text-align:center}
+.crystal-stage .state{--ink:#fff;--ink-2:#d0d8de;margin:0 auto;padding:40px 24px;text-align:center}
 .cx-legend{display:flex;flex-wrap:wrap;gap:6px 20px;min-height:24px;margin:10px 0 0;padding:0;list-style:none;font-size:15px}
 .cx-legend li{display:flex;align-items:center;gap:8px}.cx-legend i{width:14px;height:14px;border-radius:50%}
 .cx-measure{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
@@ -113,17 +111,20 @@ main.section.periodic-page,main.section.crystal-page{max-width:1760px}
 }
 
 /* Molecule editor */
-.chem-toolbar{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;padding:14px 0;border-top:1px solid var(--line)}
+.chem-toolbar{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 14px}
 .chem-group{display:flex;flex-wrap:wrap;gap:8px}
 .chem-state{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;min-height:24px;margin-bottom:10px;font-size:15px}
 .chem-state strong{font-weight:600}.chem-state span{color:var(--ink-2);overflow-wrap:anywhere;min-width:0}
-.chem-composer{height:clamp(520px,72dvh,820px);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.chem-composer{height:clamp(520px,72dvh,820px);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
 /* The editor's own theme is light. */
 .chem-composer.ready{background:#fff;color:#111;color-scheme:light}
+/* A large white sheet on a black page is turned down a little. */
+:root[data-mode="dark"] .chem-composer.ready{filter:brightness(.9)}
 /* Kekule's own dialogs are light; the site's dark form fields made them unreadable. */
 :is(.chem-composer,.K-Dialog) :is(input:not([type=checkbox]),select,textarea){background:#fff;color:#111;border:1px solid #999;color-scheme:light}
 .chem-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;height:100%;box-sizing:border-box;padding:24px;text-align:center;color:var(--ink-2)}
-.chem-placeholder h2{margin:0;font-size:26px;font-weight:400;color:var(--ink)}.chem-placeholder p{max-width:46ch;margin:0;line-height:1.5}
+.chem-placeholder .state{padding:0}
+.chem-placeholder .state strong{font-size:22px}
 .chem-tips{width:min(460px,calc(100vw - 28px));box-sizing:border-box;padding:24px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--ink)}
 .chem-tips::backdrop{background:rgb(0 0 0 / .65)}
 .chem-tips h2{margin:0 0 6px;font-weight:400}.chem-tips p{font-size:15px;color:var(--ink-2)}

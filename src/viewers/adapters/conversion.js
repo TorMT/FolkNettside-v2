@@ -11,8 +11,8 @@ export const formatGuidance=ext=>{
 };
 export async function render(container,resource){
  const ext=extension(resource.path||resource.url||resource.name||""),path=resource.url||resource.path;
- container.innerHTML=`<section class="viewer-conversion-required">
-   <h2>${escapeHTML(ext.toUpperCase()||"Fil")} · må konverteres</h2>
+ container.innerHTML=`<section class="viewer-conversion-required state">
+   <strong>${escapeHTML(ext.toUpperCase()||"Fil")} · må konverteres</strong>
    <p>${escapeHTML(formatGuidance(ext))}</p>
    ${path?`<a class="btn" href="${escapeHTML(path)}" download>Last ned originalfilen</a>`:""}
  </section>`;

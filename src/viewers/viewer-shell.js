@@ -62,7 +62,7 @@ export async function mountViewer(root,resource,onBack){
       <button type="button" id="viewer-full" ${document.fullscreenEnabled===false||!document.documentElement.requestFullscreen?"hidden":""}>Fullskjerm</button>
     </div>
     <div class="viewer-main">
-      <section class="viewer-canvas" id="viewer-canvas"><div class="viewer-loading">Laster …</div></section>
+      <section class="viewer-canvas" id="viewer-canvas"><div class="viewer-loading state state-loading" role="status">Laster …</div></section>
       <aside class="viewer-panel" id="viewer-side-panel">
         <div class="panel-tabs"><button class="active" data-viewer-panel="file">Fil</button><button data-viewer-panel="info">Detaljer</button></div>
         <div data-viewer-panel-content="file">
@@ -267,8 +267,8 @@ export async function mountViewer(root,resource,onBack){
     const message=remote
       ?"<p>"+escapeHTML(remoteViewerErrorMessage(error))+"</p>"
       :localViewerErrorHTML(error,escapeHTML);
-    canvas.innerHTML=`<div class="viewer-error">
-      <h2>Kunne ikke vise filen</h2>
+    canvas.innerHTML=`<div class="viewer-error state" role="alert">
+      <strong>Kunne ikke vise filen</strong>
       ${message}
       ${canRetryNTNUWithLocalFile(resource)?'<p>Du kan åpne en nedlastet kopi via «Åpne nedlastet fil» øverst.</p>':""}
       <div class="viewer-error-actions">

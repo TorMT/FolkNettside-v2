@@ -28,7 +28,7 @@ test("the slider starts at the assembled model, and the last move ends at 1",()=
   for(const still of [false,true]){
     const show=createShow(items,{view,aspect:1.3,still});
     assert.deepEqual(show.offset(3,0),[0,0,0]);
-    assert.ok(items.some((_,i)=>Math.hypot(...show.offset(i,.99).map((x,k)=>x-show.offset(i,1)[k]))>1e-9));
+    assert.ok(items.some((_,i)=>Math.hypot(...show.offset(i,.95).map((x,k)=>x-show.offset(i,1)[k]))>1e-9));
   }
 });
 

@@ -1,3 +1,4 @@
+import {pageHead} from "../shell/page-parts.js";
 import {getThreeRuntime} from "../model/three-runtime.js";
 import {crystalEditorPanelHTML} from "./crystal-editor-panel.js";
 import {
@@ -54,9 +55,7 @@ export function crystalToolHTML(state={}){
   const cellInput=(axis,value)=>`<input id="crystal-n${axis}" aria-label="Antall celler langs ${axis.toUpperCase()}" type="number" min="1" max="8" step="1" value="${value}">`;
 
   return `<main class="section tool-page crystal-page" id="main" tabindex="-1">
-    <p class="crumbs"><a href="#/tools">Verktøy</a></p>
-    <h1>Krystallstrukturer</h1>
-    <p class="muted">Velg en struktur og drei på den. Du kan vise hull og plan, måle avstander og lage feil i gitteret.</p>
+    ${pageHead({crumb:{route:"/tools",label:"Verktøy"},title:"Krystallstrukturer",lead:"Velg en struktur og drei på den. Du kan vise hull og plan, måle avstander og lage feil i gitteret."})}
 
     <section class="crystal-tool-layout">
       <div class="cx-main">

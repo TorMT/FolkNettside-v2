@@ -97,13 +97,13 @@ test("current dive computer project: badge, local links, sandboxed simulator emb
  assert.match(card,/project-row-current/);
  assert.match(card,/class="project-current-badge">Pågående</);
  const detail=renderProjectDetail(project);
- assert.match(detail,/Pågående prosjekt/);
+ assert.match(detail,/class="project-current-badge">Pågående</);
  assert.match(detail,/<iframe class="project-model-frame project-embed-frame" src="\.\/assets\/demos\/dykkecomputer\/simulator\.html"/);
  assert.match(detail,/loading="lazy" sandbox="allow-scripts" referrerpolicy="no-referrer"/);
  assert.doesNotMatch(detail,/sandbox="[^"]*allow-same-origin/);
- assert.match(detail,/class="project-log-table"/);
+ assert.match(detail,/class="ps-log"/);
  assert.match(detail,/href="\.\/assets\/demos\/dykkecomputer\/index\.html"/);
- assert.match(detail,/Dette gjenstår/);
+ assert.match(detail,/Neste steg/);
  for(const item of [...project.links.filter(l=>!l.url.startsWith("#/")),{url:project.logUrl},...project.embeds.map(e=>({url:e.src})),...project.gallery.map(g=>({url:g.src}))])
    assert.ok(existsSync(new URL("../"+item.url.slice(2),import.meta.url)),"missing "+item.url);
  for(const bad of ["javascript:alert(1)","./assets/demos/dykkecomputer/../../secret.html",
@@ -136,11 +136,11 @@ test("current DPV project: badge, local links, log and checked-in 3D model in th
  assert.ok(project&&project.current===true,"DPV must be listed as a current project");
  assert.match(renderProjectCard(project),/class="project-current-badge">Klar til demo</);
  const detail=renderProjectDetail(project);
- assert.match(detail,/class="project-log-table"/);
+ assert.match(detail,/class="ps-log"/);
  assert.match(detail,/href="\.\/assets\/demos\/dpv\/index\.html"/);
  assert.match(detail,/href="#\/engineering\/cad\/dpv">3D-modell \(sprengbar\)</);
  assert.match(detail,/href="\.\/assets\/demos\/dpv\/dpv-reva2-step\.zip" download/);
- assert.match(detail,/Dette gjenstår/);
+ assert.match(detail,/Neste steg/);
  const link=project.links.find(l=>l.url.startsWith("#/"));
  assert.equal(projectModelRoute(link.url),"#/engineering/cad/dpv");
  for(const item of [...project.links.filter(l=>!l.url.startsWith("#/")),{url:project.logUrl},...project.gallery.map(g=>({url:g.src}))])
@@ -220,9 +220,11 @@ test("the badge of a current project follows a status that opens with Klar til",
    const ready=/^Klar til /.test(project.status);
    const label=currentProjectLabel(project);
    assert.equal(label,ready?project.status.split("·")[0].trim():"Pågående",project.slug);
-   const badge=!ready?"Pågående":/prototype/.test(label)?"Klar til prototype":/demo/.test(label)?"Klar til demo":label;
-   assert.ok(renderProjectCard(project).includes(`class="project-current-badge">${badge}<`),project.slug);
-   assert.ok(renderProjectDetail(project).includes(` · ${label}`),project.slug);
+   // The list and the page say the same, from the first part of the status.
+   const lead=project.status.split("·")[0].trim(),short=/prototype/.test(label)?"Klar til prototype":/demo/.test(label)?"Klar til demo":label;
+   const badge=ready?short:lead[0].toUpperCase()+lead.slice(1);
+   for(const html of [renderProjectCard(project),renderProjectDetail(project)])
+     assert.ok(html.includes(`class="project-current-badge">${badge}<`),project.slug);
    if(ready)assert.doesNotMatch(renderProjectCard(project)+renderProjectDetail(project).split("</header>")[0],/Pågående/,project.slug);
  }
  assert.equal(currentProjectLabel({status:"Klar til prototype"}),"");

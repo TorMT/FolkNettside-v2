@@ -5,7 +5,6 @@
 .kisssoft-summary td,.kisssoft-summary th{padding:7px;text-align:left;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .kisssoft-summary details{margin-top:18px}.kisssoft-summary details td{font-size:14px}
 .kisssoft-summary svg{max-width:100%}
-.kisssoft-page input[type=file]{display:block;margin:12px 0}
 @media(max-width:830px){.kisssoft-layout{grid-template-columns:minmax(0,1fr)}}
 
 /* Concept-only assembly controls; all parts other than imported tooth counts
@@ -21,7 +20,6 @@
 .kisssoft-summary,.kisssoft-example,.kisssoft-example>div{min-width:0;max-width:100%}
 .kisssoft-summary{overflow-x:auto}
 @media(max-width:760px){
- .kisssoft-page input[type=file]{max-width:100%;width:100%;box-sizing:border-box}
  .kisssoft-example{gap:12px;padding:12px}
  .kisssoft-example>div{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
  .kisssoft-example .btn{white-space:normal;overflow-wrap:anywhere;text-align:left;min-width:0;min-height:44px;max-width:100%}

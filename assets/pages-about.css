@@ -1,7 +1,6 @@
 /* Om meg, CV, contact, settings, theme pages. Colours come from the variables in pages.css. */
 
 /* Om meg and Kontakt */
-.profile-lead{margin:0;font-size:19px;color:var(--ink-2)}
 .profile-columns{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px clamp(32px,6vw,96px);margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
 main.section.profile-page .profile-text{margin:0;max-width:60ch;font-size:18px;line-height:1.65}
 .profile-page .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
@@ -22,19 +21,14 @@ main.section.profile-page .profile-text{margin:0;max-width:60ch;font-size:18px;l
   .contact-row{grid-template-columns:minmax(0,1fr)}
 }
 
-/* Settings. The old rules in style.css lay the page out as a sidebar, so that is undone here. */
-main.section.settings{display:block;min-height:0}
-.settings .settings-side{display:flex;flex-wrap:wrap;gap:0 26px;margin:18px 0 0;padding:0;border:0;border-bottom:1px solid var(--line);background:none;overflow:visible;position:static;width:auto}
-.settings .settings-side button{flex:0 0 auto;width:auto;min-height:48px;margin:0;padding:0;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--ink-2);font:inherit;cursor:pointer}
-.settings .settings-side button:hover{color:var(--ink)}
-.settings .settings-side button.active{color:var(--ink);border-bottom-color:var(--accent);background:none}
-.settings .settings-main{max-width:none;min-width:0;padding:30px 0 0!important}
+/* Settings. The sections are .tabs. */
+.settings .settings-side{margin-bottom:30px}
+.settings .settings-main{min-width:0}
 .settings .settings-main h2{margin:0 0 6px;font-size:28px;font-weight:400;letter-spacing:-.02em}
 .settings .settings-main>p.muted{margin:0;max-width:70ch;color:var(--ink-2);line-height:1.55}
-.settings .settings-card{margin:22px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;overflow:visible}
-.settings .setting-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:14px 48px;align-items:center;min-width:0;padding:20px 0;border-bottom:1px solid var(--line)}
+.settings .settings-card{margin:22px 0;border-top:1px solid var(--line)}
+.settings .setting-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 48px;align-items:center;min-width:0;padding:20px 0;border-bottom:1px solid var(--line)}
 .settings .setting-row>*{min-width:0}
-.settings .setting-row:last-child{border-bottom:1px solid var(--line)}
 .settings .setting-row.has-form{align-items:start}
 .settings .setting-row strong{font-weight:600}
 .settings .setting-row small{display:block;max-width:64ch;margin-top:4px;font-size:15px;line-height:1.55;color:var(--ink-2);overflow-wrap:anywhere}
@@ -47,8 +41,8 @@ main.section.settings{display:block;min-height:0}
 .settings .swatches{display:flex;flex-wrap:wrap;gap:12px}
 .settings .swatches .swatch{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:var(--swatch);cursor:pointer}
 .settings .swatches .swatch.active{outline:2px solid var(--ink);outline-offset:3px}
-.settings .settings-status{padding:0;border:0;background:none;font-size:15px;font-weight:600;color:var(--ink-3)}
-.settings .settings-status.ready{color:var(--ok);background:none}
+.settings .settings-status{font-size:15px;font-weight:600;color:var(--ink-3);white-space:nowrap}
+.settings .settings-status.ready{color:var(--ok)}
 .settings .folk-auth-form{display:grid;gap:12px;width:100%;max-width:420px;min-width:0}
 .settings .folk-auth-form label{display:grid;gap:6px;font-size:15px}
 .settings .folk-auth-form input:not([type=checkbox]){width:100%;min-width:0;min-height:44px}
@@ -62,8 +56,8 @@ main.section.settings{display:block;min-height:0}
 .settings .settings-more .setting-row:last-of-type{border-bottom:0}
 .settings .settings-feedback{min-height:0;font-size:15px;color:var(--ink-2);overflow-wrap:anywhere}
 .settings .settings-feedback:not(:empty){padding:12px 0}
-.settings .settings-note{margin:16px 0;padding:0 0 0 16px;border:0;border-left:3px solid var(--accent);border-radius:0;background:none;font-size:15px;max-width:80ch}
-.settings .settings-note span{font-size:15px}
+.settings .settings-note{display:grid;gap:4px;margin:16px 0;padding-left:16px;border-left:3px solid var(--accent);font-size:15px;max-width:80ch}
+.settings .settings-note span{color:var(--ink-2);line-height:1.5}
 .settings [data-analytics-choice][aria-pressed="true"]{background:var(--accent-soft);border:2px solid var(--accent);color:var(--accent-ink);font-weight:800}
 .settings [data-analytics-choice][aria-pressed="true"]::before{content:"✓";margin-right:6px}
 @media (forced-colors:active){
@@ -81,15 +75,11 @@ main.section.settings{display:block;min-height:0}
 .settings .spacemouse-settings-card .spacemouse-pref>select{grid-column:1/-1;width:100%;max-width:100%;min-width:0;min-height:44px}
 .settings .spacemouse-toggle{display:flex;gap:12px}
 @media(max-width:760px){
-  .settings .setting-row{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+  .settings .setting-row{grid-template-columns:minmax(0,1fr);gap:12px}
   .settings .settings-side{gap:0 18px}
 }
 
 /* Theme Studio */
-main.section.theme-studio-page>p.muted{margin:0 0 20px}
-.theme-studio-page .theme-mode-tabs{display:flex;gap:26px;margin:0 0 24px;border-bottom:1px solid var(--line)}
-.theme-studio-page .theme-mode-tabs button{min-height:48px;padding:0;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--ink-2);font:inherit}
-.theme-studio-page .theme-mode-tabs button.active{background:none;color:var(--ink);border-bottom-color:var(--accent)}
 .theme-studio-page .theme-studio-layout{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px}
 .theme-studio-page .theme-studio-layout>*{min-width:0}
 .theme-studio-page .theme-studio-controls{display:grid;gap:12px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}

@@ -1,3 +1,4 @@
+import {pageHead} from "../shell/page-parts.js";
 import {
   THEME_ROLES,autoAssignTheme,kMeansPalette,normalizeTheme,
   themeContrastReport,themeCss,themeJSON,themeRegistrySnippet
@@ -65,11 +66,9 @@ export function themeStudioHTML(state={}){
   const theme=normalizeTheme({name:state.name||"custom-theme",colors:state.colors||{}});
   const palette=state.palette||[];
 
-  return '<main class="section theme-studio-page">'+
-    '<p class="crumbs"><a href="#/settings">Innstillinger</a></p>'+
-    '<h1>Temaverksted</h1>'+
-    '<p class="muted">Velg farger, eller hent dem fra et bilde, og eksporter temaet.</p>'+
-    '<div class="theme-mode-tabs">'+
+  return '<main class="section theme-studio-page" id="main" tabindex="-1">'+
+    pageHead({crumb:{route:"/settings",label:"Innstillinger"},title:"Temaverksted",lead:"Velg farger, eller hent dem fra et bilde, og eksporter temaet."})+
+    '<div class="theme-mode-tabs tabs">'+
       '<button type="button" data-theme-mode="manual" aria-pressed="'+(mode==="manual"? "true":"false")+'" class="'+(mode==="manual"?"active":"")+'">Velg farger</button>'+
       '<button type="button" data-theme-mode="image" aria-pressed="'+(mode==="image"?"true":"false")+'" class="'+(mode==="image"?"active":"")+'">Fra bilde</button>'+
     '</div>'+

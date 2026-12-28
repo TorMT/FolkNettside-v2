@@ -23,7 +23,7 @@ export const TOOL_GROUPS=[
   {name:"Kjemi",items:[
     {title:"Krystallstrukturer",text:"Bygg og mål krystaller i 3D.",route:"/tools/crystal"},
     {title:"Periodesystem",text:"Søk og filtrer på egenskaper.",route:"/tools/periodic"},
-    {title:"Molekyler",text:"Tegn strukturer og eksporter dem.",route:"/tools/chemistry-editor"}]},
+    {title:"Molekyltegner",text:"Tegn strukturer og eksporter dem.",route:"/tools/chemistry-editor"}]},
   {name:"For nettsiden",items:[
     {title:"Lag et tema",text:"Velg farger og eksporter temaet.",route:"/settings/theme-studio/manual"},
     {title:"Tema fra bilde",text:"Hent fargene fra et bilde.",route:"/settings/theme-studio/image"},

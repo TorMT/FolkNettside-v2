@@ -1,3 +1,4 @@
+import {pageHead} from "../shell/page-parts.js";
 const GH="https://github.com/TorMT/FolkNettside-v2";
 const FALLBACK_LINKEDIN="https://www.linkedin.com/in/tor-t%C3%B8nnessen-b9589a210";
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
@@ -20,7 +21,7 @@ const linkedinURL=cv=>safeURL(cv.linkedin)||FALLBACK_LINKEDIN;
 const phoneHref=phone=>esc(phone.replace(/[^+0-9]/g,""));
 export function renderCV(cv){
  const mail=String(cv.email||"").trim(),phone=String(cv.phone||"").trim(),linkedin=esc(linkedinURL(cv));
- return `<main class="section cv-page">
+ return `<main class="section cv-page" id="main" tabindex="-1">
  <header class="cv-header"><div><h1>${esc(cv.name)}</h1><p class="cv-tagline">${esc(cv.tagline)}</p></div>
  <address class="cv-contact">
  ${cv.location?`<span>${esc(cv.location)}</span>`:""}
@@ -56,12 +57,12 @@ export function portfolioInfoPageHTML(page,cv={}){
  const mail=esc(cv.email||"tormtonnessen@gmail.com"),name=esc(cv.name||"Tor Markus Tønnessen");
  if(page==="about"){
   const study=cv.education?.[0],now=cv.experience?.find(item=>/nå$|present$/i.test(item.period||""));
-  return `<main class="section profile-page"><h1>${name}</h1><p class="profile-lead">Student i marin teknikk ved NTNU</p>
+  return `<main class="section profile-page" id="main" tabindex="-1">${pageHead({title:cv.name||"Tor Markus Tønnessen",lead:"Student i marin teknikk ved NTNU"})}
  <div class="profile-columns"><div><p class="profile-text">${esc(cv.about||"Jeg studerer marin teknikk og liker å ta ideer fra de første beregningene til noe som virker.")}</p>
  <div class="hero-actions"><a class="btn primary" href="#/cv">Les CV-en</a><a class="btn" href="#/contact">Kontakt</a></div></div>
  <dl class="profile-facts">${row("Studium",study?`${esc(study.title)}, ${esc(study.organization)}, ${esc(study.period)}`:"")}${row("Nå",now?`${esc(now.title)} i ${esc(now.organization)}`:"")}${row("Sted",esc(cv.location))}</dl></div></main>`;
  }
- if(page==="contact")return `<main class="section profile-page"><h1>Kontakt</h1><p class="profile-text">Send meg en e-post, eller skriv til meg på LinkedIn.</p>
+ if(page==="contact")return `<main class="section profile-page" id="main" tabindex="-1">${pageHead({title:"Kontakt",lead:"Send meg en e-post, eller skriv til meg på LinkedIn."})}
  <div class="contact-list">${contactLink("E-post",mail,`mailto:${mail}`,false)}${contactLink("LinkedIn",`${name} ↗`,esc(linkedinURL(cv)))}${contactLink("Kildekode","FolkNettside på GitHub ↗",GH)}${contactLink("Feil på siden","Meld fra på GitHub ↗",`${GH}/issues`)}</div></main>`;
  return "";
 }

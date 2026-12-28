@@ -47,7 +47,8 @@ try{
    "Clicking Project card did not show an image gallery");
  check(win().location.hash==="#/projects/equipment-mount-fixture",
    "Project route did not navigate");
- const gallery=doc().querySelector(".project-detail .project-gallery-item");
+ const gallery=[...doc().querySelectorAll(".project-detail .project-gallery-item")]
+   .find(item=>item.textContent.includes("Sett fra siden"));
  const galleryImage=gallery?.querySelector("img[data-project-image='gallery']");
  // Do not depend on NTNU network timing: either reproduce or inspect an
  // already-fired image failure.
@@ -84,7 +85,7 @@ try{
    "3D iframe needs an accessible descriptive title");
  check(section.querySelector(".project-model-note")?.textContent?.includes("5:1"),
    "Engineering limitations must remain visible");
- const full=doc().querySelector('.project-detail-links a[href="./assets/pitch-drive/planetgirdrift-3d.html"]');
+ const full=doc().querySelector('main a[href="./assets/pitch-drive/planetgirdrift-3d.html"]');
  check(full?.textContent.includes("Full modell")&&full.target==="_blank"&&
    full.rel.includes("noopener"),"Full-size model link missing or unsafe");
  const frameWidth=model.getBoundingClientRect().width;

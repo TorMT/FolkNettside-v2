@@ -1,3 +1,4 @@
+import {pageHead,stateMessage} from "../shell/page-parts.js";
 import {FLUIDS,fluidProperties} from "./fluid-properties.js";
 
 function card(label,value,unit,description){
@@ -9,10 +10,9 @@ export function fluidCalculatorHTML({fluid="air",temperature=20,unit="C"}={}){
   try{result=fluidProperties(fluid,temperature,unit)}catch(e){error=String(e?.message||e)}
   const unitName={C:"°C",F:"°F",K:"K"};
 
-  return `<main class="tool-page fluid-page">
-    <p class="crumbs"><a href="#/tools">Verktøy</a></p>
-    <header class="tool-intro"><div><h1>Fluidegenskaper</h1>
-      <p>Raske overslag. Bruk <a href="#/tools/coolprop">Termodynamikk</a> når du trenger nøyaktige verdier.</p></div></header>
+  return `<main class="section tool-page fluid-page" id="main" tabindex="-1">
+    ${pageHead({crumb:{route:"/tools",label:"Verktøy"},title:"Fluidegenskaper",lead:"Raske overslag av tetthet, viskositet og varmeledning.",
+      actions:'<a class="btn" href="#/tools/coolprop">Nøyaktige verdier i Termodynamikk</a>'})}
     <section class="tool-inputs fluid-inputs">
       <label class="field"><span>Stoff</span><select id="fluid-id">${Object.entries(FLUIDS).map(([id,item])=>`<option value="${id}" ${id===fluid?"selected":""}>${item.name}</option>`).join("")}</select></label>
       <label class="field"><span>Temperatur</span><input id="fluid-temperature" type="number" step="0.1" value="${String(temperature).replace(/[^0-9eE.+-]/g,"")}"></label>
@@ -20,7 +20,7 @@ export function fluidCalculatorHTML({fluid="air",temperature=20,unit="C"}={}){
       <button class="btn primary" id="fluid-calculate">Regn ut</button>
     </section>
     <section class="tool-results" aria-live="polite">
-      ${error?`<div class="geometry-warning"><strong>Kunne ikke regne ut</strong><span>${error}</span></div>`:""}
+      ${error?stateMessage({kind:"error",title:"Kunne ikke regne ut",text:error}):""}
       ${result?`
         ${result.warnings.map(w=>`<div class="geometry-warning"><strong>Obs</strong><span>${w}</span></div>`).join("")}
         <div class="tool-result-grid">

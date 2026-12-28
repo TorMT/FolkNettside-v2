@@ -1,3 +1,5 @@
+import {pageHead,stateMessage} from "../shell/page-parts.js";
+import {fileFieldHTML,showFileNames} from "../tools/file-field.js";
 import {norwegianMessage} from "./messages.js";
 import {MUNIN_PARTS,annotateMunin} from "./munin-parts.js";
 import {DIVE_PARTS,annotateDive} from "./dive-parts.js";
@@ -30,8 +32,7 @@ export const DPV_PREVIEW_URL=new URL("../../assets/models/dpv-reva2.glb",import.
 export const MUNIN_PREVIEW_URL=new URL("../../assets/models/munin-mobile-preview.glb",import.meta.url).href;
 export function cadToolHTML(){
  return `<main class="section engineering-cad-page" id="main" tabindex="-1">
- <p class="crumbs"><a href="#/engineering">Engineering</a></p><h1>CAD</h1>
- <p class="muted">Se modeller i 3D, med deler, mål og masse. Målene leses av 3D-visningen og er omtrentlige.</p>
+ ${pageHead({crumb:{route:"/tools",label:"Verktøy"},title:"CAD",lead:"Se modeller i 3D, med deler, mål og masse. Målene leses av 3D-visningen og er omtrentlige."})}
  <section class="cad-local-import" aria-labelledby="cad-import-heading">
   <header><div><h2 id="cad-import-heading" class="sr-only">Åpne en modell</h2>
     <p class="muted">Filen blir i nettleseren din. Fusion-filer (.f3z og .f3d) viser innhold og bilde. Bruk Fusion-skriptet lenger ned for å få med form og masse.</p></div></header>
@@ -40,14 +41,13 @@ export function cadToolHTML(){
     <span>eller velg en fra enheten. ZIP, STEP, IGES, BREP, STL, 3MF, F3D og F3Z, opptil 55 MB.</span>
   </label>
   <div class="cad-import-bar">
-   <label>Modellfil <input id="cad-import-file" type="file"
-     accept=".step,.stp,.iges,.igs,.brep,.stl,.3mf,.f3d,.f3z,.zip"></label>
+   ${fileFieldHTML({id:"cad-import-file",label:"Modellfil",accept:".step,.stp,.iges,.igs,.brep,.stl,.3mf,.f3d,.f3z,.zip"})}
    <label>Enhet i filen (STL og BREP)
     <select id="cad-brep-units"><option value="millimeter">mm</option><option value="meter">m</option><option value="inch">tommer</option><option value="centimeter">cm</option></select>
    </label>
    <button class="btn" id="cad-import-cancel" type="button" disabled>Avbryt</button>
   </div>
-  <p id="cad-import-status" role="status" aria-live="polite">Velg en fil eller åpne et eksempel.</p>
+  <p id="cad-import-status" role="status" aria-live="polite">Velg en fil eller vis et eksempel.</p>
  </section>
  <section id="cad-geometry-stage" class="cad-geometry-stage" aria-label="3D-visning"></section>
  <h2 class="cad-heading">Modeller fra prosjektene</h2>
@@ -102,6 +102,7 @@ export function cadToolHTML(){
      <a href="https://github.com/TorMT/FolkNettside-v2/blob/main/docs/FUSION_IMPORT.md" target="_blank" rel="noopener noreferrer">Veiledning</a>
    </p>
    <p data-cad-fusion-install-status role="status" aria-live="polite"></p>
+  </div></details>
  </section>
  <details class="cad-hub-advanced">
    <summary>Autodesk Fusion Hub</summary>
@@ -153,10 +154,8 @@ export function mountCADTool(root,{open=""}={}){
    stage.replaceChildren();
    const box=document.createElement("div");
    box.className="cad-empty-state";
-   box.innerHTML='<strong>3D-visning</strong><p></p>'+
-     '<button class="btn" type="button" data-cad-demo>Åpne et eksempel</button>'+
+   box.innerHTML=stateMessage({title:"3D-visning",text:message,action:{label:"Vis et eksempel",attributes:"data-cad-demo"}})+
      '<small>Enkle former for å prøve visningen.</small>';
-   box.querySelector("p").textContent=message;
    stage.append(box);
    box.querySelector("[data-cad-demo]").addEventListener("click",()=>void loadDemo());
  }
@@ -176,7 +175,7 @@ export function mountCADTool(root,{open=""}={}){
    cleanup=rendered?.cleanup||(()=>{});
  }
  async function loadDemo(){
-   const current=++request;stop();
+   const current=++request;stop();showFileNames(picker,[]);
    status.textContent="Åpner eksempelet…";
    const transform=[1,0,0,0,0,1,0,0,0,0,1,0,1.4,0,1.2,1];
    const demo=createModelDocument({name:"CAD demo",format:"demo",unit:"meter",components:[
@@ -189,8 +188,8 @@ export function mountCADTool(root,{open=""}={}){
        status.textContent="Eksempelet er åpnet · 2 deler · hoveddelen er 8 × 3 × 2 m.";
    }catch(error){
      if(current===request&&!disposed){
-       status.textContent="Eksempelet kunne ikke åpnes: "+norwegianMessage(error);
-       showEmpty("3D-visningen startet ikke. Slå på maskinvareakselerasjon i nettleseren.");
+       status.textContent="Eksempelet kunne ikke åpnes: "+norwegianMessage(error)+" Slå på maskinvareakselerasjon i nettleseren.";
+       showEmpty();
      }
    }
  }
@@ -371,7 +370,7 @@ export function mountCADTool(root,{open=""}={}){
    }catch(error){
      if(current!==request||disposed)return;
      status.textContent="Filen kunne ikke åpnes: "+norwegianMessage(error);
-     showEmpty("Filen kunne ikke vises. Sjekk enhet og filtype, eller prøv eksempelet.");
+     showEmpty("Sjekk enhet og filtype, eller se et eksempel.");
    }finally{if(current===request&&!disposed){cancel.disabled=true;controller=null}}
  };
  const onUnitChange=()=>{if(lastUnitlessFile&&!disposed)void loadFile(lastUnitlessFile)};

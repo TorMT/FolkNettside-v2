@@ -1,5 +1,4 @@
 /* Verksted: what it takes to build the projects. Lines and space; colours only from the variables. */
-.vk>p.muted{margin-bottom:30px}
 .vk-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
 @media(min-width:1000px){
   .vk-layout{grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:start}
@@ -28,9 +27,7 @@
 .vk-status{margin:2px 0 0;font-size:14px;color:var(--ink-2)}
 
 .vk-main{min-width:0}
-.vk-empty{padding:6px 0;max-width:52ch}
-.vk-empty h2{margin:0 0 10px;font-size:32px;font-weight:400;letter-spacing:-.03em}
-.vk-empty p{color:var(--ink-2);line-height:1.55}
+.vk-empty .state{padding-top:6px}
 .vk :is(ul,ol){margin:0;padding:0;list-style:none}
 .vk-chosen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:30px 48px;margin:0 0 30px!important}
 .vk-build{border-top:2px solid var(--line-strong);padding-top:14px;min-width:0}
@@ -45,11 +42,8 @@
 .vk-links .btn{display:inline-flex;align-items:center}
 .vk-link{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;border:0;background:none;color:var(--ink-2);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 
-.vk-tabs{display:flex;gap:0 28px;overflow-x:auto;border-bottom:1px solid var(--line)}
-.vk-tabs button{flex:none;min-height:48px;padding:0;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--ink-2);font-size:16px;font-weight:600;cursor:pointer}
-.vk-tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.vk-tabs{margin:0}
 .vk-tabs button span{font-weight:400;color:var(--ink-3);font-variant-numeric:tabular-nums}
-.vk-tabs button:focus-visible{outline-offset:-3px}
 .vk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 28px;padding:18px 0 6px}
 .vk-progress{margin:0;flex:1 1 240px;font-size:20px;font-weight:300}
 .vk-progress progress{display:block;width:100%;max-width:420px;height:4px;margin-top:8px;border:0;appearance:none;background:var(--line)}
@@ -85,7 +79,7 @@
   :root:has(main.vk),:root:has(main.vk) body{background:#fff!important;color:#000!important;color-scheme:light}
   body:has(main.vk) :is(.topbar,.skip-to-content,.analytics-consent-notice,dialog){display:none!important}
   main.vk{--ink:#000;--ink-2:#222;--ink-3:#444;--line:#bbb;--line-strong:#000;--warn:#000;padding:0!important}
-  .vk :is(.crumbs,.muted,.vk-pick,.vk-links,.vk-tabs,.vk-actions,.vk-hide,.vk-note,.vk-live,.vk-other,progress){display:none!important}
+  .vk :is(.crumbs,.page-head>p,.vk-pick,.vk-links,.vk-tabs,.vk-actions,.vk-hide,.vk-note,.vk-live,.vk-other,progress){display:none!important}
   .vk .vk-layout{display:block}
   .vk .vk-ready{display:none}
   .vk h1{font-size:24pt!important}

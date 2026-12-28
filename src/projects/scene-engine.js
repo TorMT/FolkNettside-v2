@@ -14,6 +14,20 @@ const mix=(a,b,t)=>a+(b-a)*t;
 const easeOut=t=>1-Math.pow(1-t,4);
 const clamp=(value,low,high)=>Math.min(high,Math.max(low,value));
 const pause=()=>new Promise(resolve=>setTimeout(resolve));
+/**
+ * A value that follows another as a well damped spring: it never jumps in place or in speed, does not swing past, and
+ * moves the same however unevenly the pictures come. rate: how eagerly, per second.
+ */
+export function follower(value=0){
+  return {value,speed:0,
+    to(target,rate,seconds){
+      const off=this.value-target,push=(this.speed+rate*off)*seconds,fade=Math.exp(-rate*seconds);
+      this.value=target+(off+push)*fade;this.speed=(this.speed-rate*push)*fade;
+      return this.value;
+    },
+    set(next){this.value=next;this.speed=0;return next}
+  };
+}
 
 // alwaysLabels: callouts also while the model is whole. keepParts: a lit part does not turn the others into an x-ray.
 // follow: how far a lit part moves to the middle, 0 to 1. narrowFit: the share of the height a model may fill on phones.
@@ -192,8 +206,8 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
   }
   const spotOf=mesh=>mesh.localToWorld((mesh.userData.spot||mesh.userData.centre).clone());
 
-  let width=0,height=0,pixelRatio=1,quality=1,rest=0,frames=0,average=16,last=0,timer=0,request=0;
-  let age=reduced||!assemble?1:0,yaw=0,tilt=0,spin=0,apart=0,wanted=0,focused=-1,zoom=0,zoomTo=1;
+  let width=0,height=0,pixelRatio=1,quality=1,ceiling=1,rest=0,frames=0,average=16,last=0,timer=0,request=0;
+  let age=reduced||!assemble?1:0,yaw=0,tilt=0,spin=0,moved=0,apart=0,wanted=0,focused=-1,zoom=0,zoomTo=1;
   let goal=null,swayAge=0;
   let playing=false,once=false,current=-1,clock=0,weight=0;
   let pointer=[0,0],look=[0,0],dragging=null,visible=true,disposed=false,callouts=[];
@@ -345,8 +359,12 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     }
     return true;
   }
+  const opening=follower(),turning=follower(),tilting=follower(),zooming=follower(),looking=[follower(),follower()];
+  // The share of the way covered in so many seconds, the same at any frame rate.
+  const soft=(rate,seconds)=>reduced?1:1-Math.exp(-rate*seconds);
   const corner=new Vector3(),bounds={left:0,right:0,top:0,bottom:0};
   let fitted=1,fitX=0,fitY=0;
+  const fits=[follower(1),follower(),follower()];
   // The side the opened model is longest along: a long one is laid across the free area, where there is most room.
   function longSide(){
     if(!assembly)return null;
@@ -379,7 +397,7 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
   function fit(step){
     // A close-up leaves the frame on purpose; a motion seen whole (zoom 1 or less) is still kept inside.
     const held=motion[current]?.close<=1.1?1:1-zoom;
-    if(held<.001){fitted=1;return}
+    if(held<.001){fitted=fits[0].set(1);return}
     // With surroundings, the frame closes in on the project's own parts as they open or start to work.
     const margin=margins(),open=Math.max(ramp(apart,0,.18),context.size?aside:0),own=context.size&&open>0;
     const unit=2*HALF/height,s=model.scale.x;
@@ -406,14 +424,14 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     const west=(margin.left-width/2)*unit,east=(width/2-margin.right)*unit,south=(margin.bottom-height/2)*unit,north=(height/2-margin.top)*unit;
     // Never larger than the model was drawn (surroundings aside), and smoothly from one frame to the next.
     const by=Math.min(own?mix(1,acting?4.4:4,open):1,Math.max(.1,east-west)/(bounds.right-bounds.left),Math.max(.1,north-south)/(bounds.top-bounds.bottom));
-    const ease=reduced||fitted===0?1:1-Math.exp(-step*9);
+    const settle=(one,to)=>reduced?one.set(to):one.to(to,7,step);
     // Along the slider the camera follows the size of the whole opened model, never a jump.
     const steady=stored&&show&&apart>0&&held===1?Math.min(by,calm(apart,s,east-west,north-south)/s):by;
-    fitted=mix(fitted,steady,ease);
+    fitted=settle(fits[0],steady);
     // Whole, the model stays where the page put it unless that is partly outside; opened, it goes to the middle.
     const place=(at,low,high,from,to)=>mix(low-from*fitted>high-to*fitted?(low+high-(from+to)*fitted)/2:clamp(at,low-from*fitted,high-to*fitted),(low+high-(from+to)*fitted)/2,open);
     const x=place(model.position.x,west,east,bounds.left,bounds.right),y=place(model.position.y,south,north,bounds.bottom,bounds.top);
-    fitX=mix(fitX,x-model.position.x,ease);fitY=mix(fitY,y-model.position.y,ease);
+    fitX=settle(fits[1],x-model.position.x);fitY=settle(fits[2],y-model.position.y);
     model.scale.multiplyScalar(mix(1,fitted,held));
     model.position.x+=fitX*held;model.position.y+=fitY*held;
   }
@@ -427,7 +445,7 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     for(const mesh of meshes){
       const data=mesh.userData;
       if(data.swellTo===undefined)continue;
-      data.swell=mix(data.swell??1,data.swellTo,reduced?1:.045);
+      data.swell=mix(data.swell??1,data.swellTo,soft(2.8,step));
       mesh.scale.setScalar(data.swell);mesh.position.addScaledVector(data.centre,1-data.swell);
     }
     const base=narrow?Math.min(wide*.5*scene.view.mobileScale,tall*narrowFit):Math.min(tall*.5,wide*.29)*scene.view.scale;
@@ -438,14 +456,14 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     if(assembly)lay();
     const mesh=meshes[focused],running=motion[current];
     // The camera goes to the working parts, or to the lit one.
-    zoom=mix(zoom,mesh||running?1:0,reduced?1:.07);
+    zoom=reduced?zooming.set(mesh||running?1:0):zooming.to(mesh||running?1:0,6.5,step);
     if(mesh||running){
       const radius=running?running.radius:mesh.userData.radius;
-      zoomTo=mix(zoomTo,running?clamp(.75/radius,.9,running.close):clamp(.6/radius,.8,keepParts?1.12:1.4),reduced?1:.1);
+      zoomTo=mix(zoomTo,running?clamp(.75/radius,.9,running.close):clamp(.6/radius,.8,keepParts?1.12:1.4),soft(6.3,step));
       point.copy(running?running.centre:mesh.userData.centre);
       if(!running)point.add(mesh.position);
       point.multiplyScalar(model.scale.x).applyEuler(model.rotation);
-      focusPoint.lerp(point,reduced?1:.09);
+      focusPoint.lerp(point,soft(5.7,step));
     }
     if(zoom>.002){
       const by=follow?mix(1,zoomTo,zoom):1;
@@ -545,24 +563,30 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     if(last)average=mix(average,Math.min(400,now-last-rest),.2);
     if(++frames<9)return;
     frames=0;
-    if(average>42&&quality>.36)quality=Math.max(.35,quality*.7);
-    else if(average<20&&quality<1&&!rest)quality=Math.min(1,quality*1.15);
+    if(average>42&&quality>.36){
+      // What was too much once is not tried again: sharpness that comes and goes looks like trembling.
+      ceiling=Math.max(.35,quality*.85);quality=Math.max(.35,quality*.7);
+    }else if(average<20&&quality<ceiling&&!rest&&Math.abs(opening.speed)<.01)quality=Math.min(ceiling,quality*1.15);
     rest=quality<.4&&average>60?Math.min(160,average):0;
   }
-  let manual=false,time=0;
+  let manual=false,time=0,lead=0;
   /** Moves everything on by step seconds. */
   function advance(step){
     time+=step;
-    look=[mix(look[0],pointer[0],.05),mix(look[1],pointer[1],.05)];
+    look=looking.map((one,i)=>one.to(pointer[i],6,step));
     camera.position.set(look[0]*.6,-look[1]*.4,DISTANCE);camera.lookAt(0,0,0);camera.updateMatrixWorld();
     age=Math.min(1,age+step/(assembly?.9:1.7));
-    if(!assembly)apart=reduced?wanted:mix(apart,wanted,.1);
+    if(!assembly)apart=mix(apart,wanted,soft(6.3,step));
     else{
       // Stays whole until it is known how it comes apart.
       const to=planned?wanted:0;
-      if(reduced)apart=to;
-      // Slow enough at most that each stage is seen.
-      else apart+=clamp((to-apart)*(1-Math.exp(-step*7)),-step*.85,step*.85);
+      if(reduced)apart=lead=opening.set(to);
+      else{
+        // Slow enough at most that each stage is seen.
+        lead+=clamp(to-lead,-step*.85,step*.85);
+        apart=clamp(opening.to(lead,12,step),0,1);
+        if(lead===to&&Math.abs(apart-to)<1e-4&&Math.abs(opening.speed)<1e-3)apart=opening.set(to);
+      }
     }
     advanceMotion(step);
     if(context.size){
@@ -572,13 +596,21 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
     }
     // Opened, the model is held at the angle it was drawn to be seen from.
     const view=motion[current]?.view||(assembly&&wanted>0?scene.view:null);
-    if(view&&!dragging){
-      const to=view.yaw-scene.view.yaw+Math.round((yaw+scene.view.yaw-view.yaw)/(2*Math.PI))*2*Math.PI;
-      yaw=mix(yaw,to+(stored&&show&&!motion[current]?.view?show.angle(apart).yaw-scene.view.yaw:0),reduced?1:.06);tilt=mix(tilt,view.pitch-scene.view.pitch,reduced?1:.06);spin=0;
+    // All turning keeps its speed from one way of moving to the next.
+    turning.value=yaw;tilting.value=tilt;
+    const drift=turn=>{
+      turning.speed=mix(turning.speed,turn,soft(3.2,step));
+      yaw+=turning.speed*step;tilt=tilting.to(0,1.2,step);
+    };
+    if(dragging){turning.speed=tilting.speed=0}
+    else if(view){
+      const to=view.yaw-scene.view.yaw+Math.round((yaw+scene.view.yaw-view.yaw)/(2*Math.PI))*2*Math.PI
+        +(stored&&show&&!motion[current]?.view?show.angle(apart).yaw-scene.view.yaw:0),lean=view.pitch-scene.view.pitch;
+      yaw=reduced?turning.set(to):turning.to(to,5.5,step);tilt=reduced?tilting.set(lean):tilting.to(lean,5.5,step);
     }
-    else if(goal!==null&&!dragging){yaw=mix(yaw,goal,reduced?1:.07);tilt*=reduced?0:.93}
-    else if(sway&&!dragging&&!reduced){swayAge+=step;yaw+=Math.cos(swayAge*.35)*.35*sway*step+spin;spin*=.94;tilt*=.985}
-    else if(!dragging&&!reduced&&current<0){yaw+=.14*(1-apart*.8)*step+spin;spin*=.94;tilt*=.985}
+    else if(goal!==null){yaw=reduced?turning.set(goal):turning.to(goal,6.5,step);tilt=reduced?tilting.set(0):tilting.to(0,6.5,step)}
+    else if(sway&&!reduced){swayAge+=step;drift(Math.cos(swayAge*.35)*.35*sway)}
+    else if(!reduced&&current<0)drift(.14*(1-apart*.8));
     surface?.frame?.(time);
     placeModel(step);
   }
@@ -622,8 +654,23 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
       draw();
     },
     setCallouts(items){callouts=items},
+    /** For measurements: moves on by one frame of so many seconds without drawing. */
+    advance(seconds){manual=true;cancelAnimationFrame(request);clearTimeout(timer);if(resize())advance(seconds)},
+    partNames(){return parts.map(part=>part.name)},
     /** Gets the way the model comes apart, so that it is at hand when wanted. */
     prepare(){fetchPlan()},
+    /** Seconds a calm opening takes: more for a model with many stages. */
+    openingTime(){const shown=stored?staging():null;return shown?clamp(3.6+shown.work*.9,4.5,9):4.5},
+    /**
+     * Whether the model also looks good all the way open: its parts then stand in one line, not folded into rows, and it
+     * has no surroundings that stay behind. null until the plan is known.
+     */
+    opensWell(){
+      if(!planned){fetchPlan();return null}
+      if(context.size||parts.length<2)return false;
+      const shown=stored?staging():null;
+      return !shown||shown.rows===1&&!shown.wrapped;
+    },
     explode(value){wanted=clamp(value,0,1);if(wanted>0)fetchPlan()},
     /** Lights up one part by name and shows the others as an x-ray. "" shows everything again. */
     focus(name){focused=name?findPart(parts,name):-1;paint();return focused>=0},
@@ -641,13 +688,14 @@ export async function createProjectScene(canvas,scene,{reduced=false,offset=()=>
       return Math.hypot(x,z)<.1?null:Math.atan2(-x,z);
     },
     look(x,y){pointer=reduced?[0,0]:[x,y]},
-    grab(x,y){dragging=[x,y];spin=0;goal=null},
+    grab(x,y){dragging=[x,y];spin=0;goal=null;moved=performance.now()},
     drag(x,y){
       if(!dragging)return;
       const by=(x-dragging[0])*.008;
-      yaw+=by;spin=reduced?0:by*.6;tilt=clamp(tilt+(y-dragging[1])*.004,-1,1);dragging=[x,y];
+      const now=performance.now(),seconds=Math.max(.008,(now-moved)/1000);moved=now;
+      yaw+=by;spin=reduced?0:clamp(mix(spin,by/seconds,.5),-4,4);tilt=clamp(tilt+(y-dragging[1])*.004,-1,1);dragging=[x,y];
     },
-    release(){dragging=null},
+    release(){if(dragging&&performance.now()-moved<80)turning.speed=spin*.7;dragging=null;spin=0},
     turn(by){yaw+=by},
     dispose(){
       disposed=true;cancelAnimationFrame(request);clearTimeout(timer);observer.disconnect();

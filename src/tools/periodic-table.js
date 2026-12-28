@@ -1,3 +1,4 @@
+import {pageHead} from "../shell/page-parts.js";
 import {PROPERTY_DEFINITIONS,categories,enrichElement,filterElements,formattedProperty,propertyValue,stateAtTemperature,uniqueValues} from "./periodic-table-core.js";
 
 let fixturePromise;
@@ -109,9 +110,7 @@ export function periodicTableHTML(elements,state={}){
   const legend=Object.values(CATEGORY_NAMES).concat([["Ukjent","unknown"]]).map(([text,key])=>`<li class="cat-${key}">${text}</li>`).join("");
 
   return `<main class="section tool-page periodic-page" id="main" tabindex="-1">
-    <p class="crumbs"><a href="#/tools">Verktøy</a></p>
-    <h1>Periodesystemet</h1>
-    <p class="muted">Søk og filtrer grunnstoffene, og trykk på et for å se alle verdiene.</p>
+    ${pageHead({crumb:{route:"/tools",label:"Verktøy"},title:"Periodesystem",lead:"Søk og filtrer grunnstoffene, og trykk på et for å se alle verdiene."})}
     <section class="periodic-controls" aria-label="Søk og visning">
       <label class="field periodic-search"><span>Søk</span><input id="periodic-search" type="search" value="${esc(search)}" placeholder="Navn, symbol eller nummer"></label>
       ${select("periodic-property","Vis i rutene",property,Object.keys(PROPERTY_DEFINITIONS).map(key=>[key,PROPERTY_NAMES[key]]),false)}
