@@ -55,7 +55,7 @@ export function scenes(){
   const row=(off,tag,extra={})=>scene(alone,{cut:cutInside,off,tag,cam:{az:0,el:0,pad:1.06,min:.08,box:[[-.014,-.016,-.004],[.058,.016,.004]]},...extra});
   const hidden=list=>INSIDE.filter(name=>!list.includes(name));
   const inside=row({"Sentreringsskive":[-.036,0,0],"O-ring balanse":[-.025,0,0],"Bøssing":[-.015,0,0]},
-    [{part:"a",text:"Bøssing",pos:[.0285,.0045,0]},{part:"b",text:"O-ring",pos:[.0155,-.0041,0]},{part:"c",text:"Sentreringsskive",pos:[.0026,.0045,0]},{part:"d",text:"Balansekammer",pos:[.048,.01,0]}],
+    [{part:"a",text:"Bøssing",pos:[.0285,.0045,0]},{part:"b",text:"O-ring",pos:[.0155,-.0041,0]},{part:"c",text:"Sentreringsskive",pos:[.0026,.0045,0]},{part:"d",text:"Balansekammer",pos:[.043,.01,0]}],
     {without:hidden(cutInside),green:["O-ring balanse","O-ring kammer"]});
   const valve=row({"HP-ventil":[-.026,0,0],"Ventilflate":[-.026,0,0],"Føring":[-.029,0,0],"Avstandsring":[-.027,0,0],"Ventilfjær":[-.024,0,0]},
     [{part:"a",text:"Føring",pos:[-.0054,.0065,0]},{part:"b",text:"Avstandsring",pos:[-.001,-.0055,0]},{part:"c",text:"Fjær",pos:[.006,.0055,0]},{part:"d",text:"Tynt fett på skaftet",pos:[.015,-.0028,0]}]);
