@@ -12,6 +12,7 @@ import * as fsr from "./service-fsr-scener.js";
 import * as legend from "./service-legend-scener.js";
 import * as mk17 from "./service-mk17-scener.js";
 import {GENERAL,SECOND_SAYS} from "./service-vask.js";
+import {CYKLON} from "./service-cyklon-scener.js";
 
 /* The two choices of the page. The guides of service.js are written for the DST and the XTX50; every other
    stage is a `pack` that swaps the steps about it for its own text, 3D, faults and sources.
@@ -28,7 +29,7 @@ import {GENERAL,SECOND_SAYS} from "./service-vask.js";
    Second stage: steps:{demonter2,montere}, title, intro, after, together (intro of the tab that puts together),
      kit (added to A2), tools (added to A4), layout (tools of A4 in 3D, from its model), parts:{title,intro,lists,note?}.
      Text and scenes for B3, F3 or any other id replace the general ones. */
-export const BRANDS=["Apeks","Scubapro","Aqualung"];
+export const BRANDS=["Apeks","Scubapro","Aqualung","Poseidon"];
 const CHECKED="Moment, trykk og dreieretninger ved demontering er kontrollert mot manualen.";
 export const MODELS={
   dst:{brand:"Apeks",name:"DST",manual:"Apeks AP5824 utg. 3 (DST og UST)",edition:"AP5824 utg. 3",code:"DST",
@@ -39,7 +40,7 @@ export const SECONDS={
 };
 const add=(map,pack)=>{
   Object.assign(SOURCES,pack.sources);
-  map[pack.id]={brand:pack.brand,name:pack.name,manual:pack.manual,edition:pack.edition,code:pack.code,checked:pack.checked,rule:pack.rule,pack};
+  map[pack.id]={brand:pack.brand,name:pack.name,manual:pack.manual,edition:pack.edition,code:pack.code,checked:pack.checked,rule:pack.rule,warn:pack.warn,pack};
 };
 export const addFirst=pack=>add(MODELS,pack),addSecond=pack=>add(SECONDS,pack);
 
@@ -80,6 +81,7 @@ export function selectorHTML(model,second="xtx50"){
     ${stage("2. trinn",SECONDS,"second",second)}
     ${[MODELS[model],SECONDS[second]].map(own=>`<p>${esc(own.name)}: ${esc(own.manual)}. ${esc(own.checked)}</p>`).join("")}
     <p>Bruk manualen for din modell og årgang.</p>
+    ${SECONDS[second].warn?`<p class="dy-service-warn" role="note"><strong>${esc(SECONDS[second].warn[0])}</strong> ${esc(SECONDS[second].warn[1])}</p>`:""}
   </div>`;
 }
 
@@ -133,6 +135,7 @@ addFirst(MK25);
 addFirst(rega("Scubapro",mk17,{edition:"mai 2005",code:"MK17",kits:["mk17"],rule:"Scubapros manual for MK17 er for oppnevnte teknikere med fullt kurs, og uautorisert service er unntatt fra garantien."}));
 addFirst(rega("Aqualung",legend,{edition:"rev. 02/2005",code:"LEG",kits:["legend"],rule:"Aqualungs manual er for teknikere med opplæring fra Aqualung, og uautorisert service er unntatt fra garantien."}));
 addSecond(G260);
+addSecond(CYKLON);
 
 /* The drawings carry the edition of the DST manual. */
 const artOf=guides=>Object.fromEntries(guides.flatMap(guide=>guide.steps).filter(step=>step.art).map(step=>[step.id,step.art]));
@@ -197,7 +200,7 @@ function extras(base,second,textOf){
   const a4=found("A4"),text=textOf("A4");
   const tools={id:"Verktøy2",name:`Verktøy til ${own.name}`,short:`Verktøy til ${own.name}`,section:`2. trinn (${own.name})`,
     text:{navn:`Verktøy til ${own.name}`,gjor:`Dette trengs i tillegg til verktøyet for 1. trinn.`,
-      se:pack?pack.tools:text.se.filter(line=>XTX_TOOLS.test(line)),feil:text.feil,kilde:pack?`[${own.code}] s. 3–4.`:"[XTX] s. 5, 18."}};
+      se:pack?pack.tools:text.se.filter(line=>XTX_TOOLS.test(line)),feil:text.feil,kilde:pack?pack.toolsSource||`[${own.code}] s. 3–4.`:"[XTX] s. 5, 18."}};
   const drawn=pack?{studio:true,have:[],layout:pack.layout,model:`${pack.model}+${pack.toolModel}`,cam:{az:0,el:6,pad:1.05}}
     :{...a4,layout:a4.layout.filter(item=>item.parts.some(part=>XTX_TOOL.test(part)))};
   const from=id=>pack?made(id,undefined,pack.text()[id],null,pack.scenes()[id]):{...found(id),section:undefined,text:textOf(id)};
@@ -302,7 +305,7 @@ function wash(guides,base,model,second,textOf){
     });
   }
   const number=(list,from)=>list.map((step,i)=>{const id=`R${from+i}`;return {...step,id,name:step.text.navn,short:`${id} ${step.text.navn}`,section:undefined}});
-  const mine=byMaker(number(says,1),first.brand),theirs=byMaker(number([{...general.steps.find(step=>step.id==="E12"),...scenes.E12,text:SECOND_SAYS[second]}],mine.length+1),own.brand);
+  const mine=byMaker(number(says,1),first.brand),theirs=byMaker(number([{...general.steps.find(step=>step.id==="E12"),...scenes.E12,text:own.pack?.says||SECOND_SAYS[second]}],mine.length+1),own.brand);
   mine[0]={...mine[0],section:`1. trinn (${first.name}): det ${first.brand} sier`};
   theirs[0]={...theirs[0],section:`2. trinn (${own.name}): det ${own.brand} sier`};
   return guides.map(guide=>guide.id==="vask"?{...guide,title:"Vask og oksygenrens",intro:"Først en vask som gjelder alle, uten tall fra en bestemt produsent. Så det produsenten av hvert trinn selv sier.",
