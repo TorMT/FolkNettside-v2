@@ -97,6 +97,7 @@ export function scenes(){
   out.M5=scene(spec,{place:B.laid(onChamber.concat("membrane")),way:-1,items:[...pinOnly.pin].reverse(),tools:[tool("Arbeidshåndtak",[.021,-.011,-.031],[0,-.35,-.94])],cut:CUTS,cam:{az:-42,el:18},tag:[{part:"Stift",text:"Skal fjære"}]});
   out.M6=scene(spec,{place:{...B.laid(onChamber),"Membran":mat["Membran"],"Fjærpute":mat["Fjærpute"],"Underlagsskive":mat["Underlagsskive"]},way:-1,items:[...topOnly].reverse(),
     tools:[tool("Arbeidshåndtak",[.021,-.011,-.031],[0,-.35,-.94])],cut:CUTS.filter(name=>name!=="Tørrkammer"),red:["Flate membrankant"],cam:{az:-34},tag:[dry("Ny membran, ikke fett","Membran")]});
+  out.J2.tag[0].text="Inn: med klokka";
   return out;
 }
 /** The entry in the model picker, and what guidesOf needs. */
