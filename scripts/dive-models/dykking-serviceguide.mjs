@@ -2,6 +2,7 @@
 // origin, its shaft along +X and its handle towards -Y, so the page can put it on any part.
 // node scripts/dive-models/dykking-serviceguide.mjs
 import * as D from "./deler.mjs";
+import {spanner} from "./service-deler.mjs";
 const {THREE,V,join,at,aim,lathe,cyl,torus,ball,rbox,tube,slab}=D;
 const PI=Math.PI,TAU=PI*2;
 const tool={color:"#7f8c95",metalness:.7,roughness:.4},dark={color:"#2b343b",roughness:.6},orange={color:"#ff9f43",roughness:.5},
@@ -12,14 +13,6 @@ const out=name=>new URL(`../../assets/models/dykking-service-${name}.glb`,import
 
 /* ---------- tools ---------- */
 const hexKey=(r,short,long)=>tube([V(0,0,0),V(short*.5,0,0),V(short-r*3,0,0),V(short,-r*3,0),V(short,-long*.5,0),V(short,-long,0)],r,{seg:60,side:6});
-/** A jaw round the x axis, open towards +Y, and a handle down. */
-const spanner=(inner,outer,thick,long)=>{
-  const s=new THREE.Shape(),open=.85;
-  s.absarc(0,0,outer,PI/2+open*.7,PI/2-open*.7+TAU,false);
-  s.lineTo(inner*.72,inner*.72);s.absarc(0,0,inner,PI/2-open+TAU,PI/2+open,true);s.closePath();
-  const jaw=slab(s,thick,thick*.2,{seg:24}).rotateY(PI/2);
-  return join(jaw,at(rbox(thick*.85,long,outer*.62,thick*.35),{p:[0,-outer*.8-long/2,0]}));
-};
 /** A hook of a ring with two pins that go into the holes of a cap. */
 const pinWrench=(r,long)=>join(
   tube(Array.from({length:25},(_,i)=>{const a=-PI/2-1.9+i/24*3.8;return V(0,Math.sin(a)*r,Math.cos(a)*r)}),.0032,{seg:48,side:8}),

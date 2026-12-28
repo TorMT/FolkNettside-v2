@@ -563,3 +563,7 @@ Branch `feat/dykking-verktoy`: a tab on `#/dykking/service` with twelve tools ma
 ## Dry suit repair — 2026-12-28
 
 Branch `feat/dykking-draktreparasjon`: `#/dykking/drakt` with nine tabs (leak search, holes and seams, wrist and neck seals, zip, valves in section, dry gloves, socks/boots/knees, test and log). Three tabs of Vedlikehold now point there and keep their old ids. `montering.js` got `path`, `morph` and `wipe`. No maker's source for boots, knee pads, socks and crushed neoprene: the page says so. The log is kept in the browser only.
+
+## Service guide: TEK3 and DS4 — 2026-12-28
+
+Branch `feat/dykking-tek3-ds4`: `#/dykking/service` has a picker for the first stage (DST, TEK3, DS4). `service-modeller.js` swaps the steps for the text, 3D, faults and sources of the model. Numbers for TEK3 and DS4 come from Apeks AP5317 issue 1 (2006), read page by page; numbers are never moved from one model to another. Next: FSR and other makes on `feat/dykking-modeller-service`, only where the maker's manual can be read.
