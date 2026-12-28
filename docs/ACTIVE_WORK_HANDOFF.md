@@ -567,3 +567,7 @@ Branch `feat/dykking-draktreparasjon`: `#/dykking/drakt` with nine tabs (leak se
 ## Service guide: TEK3 and DS4 — 2026-12-28
 
 Branch `feat/dykking-tek3-ds4`: `#/dykking/service` has a picker for the first stage (DST, TEK3, DS4). `service-modeller.js` swaps the steps for the text, 3D, faults and sources of the model. Numbers for TEK3 and DS4 come from Apeks AP5317 issue 1 (2006), read page by page; numbers are never moved from one model to another. Next: FSR and other makes on `feat/dykking-modeller-service`, only where the maker's manual can be read.
+
+## Where to get parts — 2026-12-28
+
+Branch `feat/dykking-deler`: `src/dykking/deler.js` holds shops per part, shown at the end of the tabs of `#/dykking/service` and `#/dykking/drakt`. Links come from search results on 28.12.2026, with no prices. Look them over now and then.
