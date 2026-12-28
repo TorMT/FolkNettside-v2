@@ -1,7 +1,8 @@
 // What the leading drills have besides the divers: compass, tracks, lines, the lit bottom, the quay.
-import {createCord,createLabel,createArrow} from "./driller3d-effekt.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {COURSE,CURRENT,START,GOAL,LANES,SIGHT,circleAt,circleObject,lineObject,heading,degrees,ROLES} from "./driller-ledelse.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {PAR1,DECK} from "./driller3d-ledelse.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {createCord,createLabel,createArrow} from "./driller3d-effekt.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {COURSE,CURRENT,START,GOAL,LANES,SIGHT,circleAt,circleObject,lineObject,heading,degrees,ROLES} from "./driller-ledelse.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {PAR1,DECK,SEAT,SEAT_TURN} from "./driller3d-ledelse.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {createKai} from "./driller3d-kai.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
 
 /** Keeps what was made, so it can all be thrown away at once. */
 function kit(T,sea){
@@ -219,41 +220,18 @@ function board(draw,s,small){
 
 export function shoreProps(T,{sea,cast}){
   const k=kit(T,sea),V=(x,y,z)=>new T.Vector3(x,y,z),boards=[k.add(overlay(T,560,300,board)),k.add(overlay(T,400,300,board))];
-  // The quay: planks over posts.
-  const woods=[k.solid("#8a6a48"),k.solid("#7a5c3e"),k.solid("#93754f")];
-  for(let i=0;i<16;i++)k.mesh(new T.BoxGeometry(.39,.09,3),woods[i%3],-4.6+i*.41,DECK-.045,1.9);
-  k.mesh(new T.BoxGeometry(6.6,.16,.14),k.solid("#5d452f"),-1.52,DECK-.13,.44);
-  for(const x of [-4.6,-2.6,-.6,1.6])k.mesh(new T.CylinderGeometry(.11,.11,3.4,12),k.solid("#4c3a2a"),x,DECK-1.75,.55);
-  // Flag A: white at the pole, blue with a swallow tail.
-  const pole=new T.Group();pole.position.set(1.7,DECK,.65);k.group.add(pole);
-  k.mesh(new T.CylinderGeometry(.025,.03,2.1,10),k.solid("#d7e2e8"),0,1.05,0,pole);
-  const cloth=new T.Group();cloth.position.y=1.78;pole.add(cloth);
-  const sheet=(points,colour)=>{
-    const shape=new T.Shape(points.map(([x,y])=>new T.Vector2(x,y)));
-    k.mesh(new T.ShapeGeometry(shape),k.flat(colour,{side:T.DoubleSide}),0,0,0,cloth);
-  };
-  sheet([[.02,-.28],[.38,-.28],[.38,.28],[.02,.28]],"#ffffff");
-  sheet([[.38,-.28],[.82,-.28],[.62,0],[.82,.28],[.38,.28]],"#1f6fd0");
-  // Oxygen: an open case with the cylinder in it.
-  const o2=new T.Group();o2.position.set(-1.15,DECK,1.15);o2.rotation.y=.25;k.group.add(o2);
-  k.mesh(new T.BoxGeometry(.62,.2,.42),k.solid("#1f7a55"),0,.1,0,o2);
-  k.mesh(new T.CylinderGeometry(.075,.075,.42,18).rotateZ(Math.PI/2),k.solid("#eef4f6"),-.02,.22,0,o2);
-  k.mesh(new T.CylinderGeometry(.04,.04,.09,12).rotateZ(Math.PI/2),k.solid("#7fe0a8"),.23,.22,0,o2);
-  const lid=new T.Group();lid.position.set(0,.2,-.21);o2.add(lid);
-  k.mesh(new T.BoxGeometry(.62,.07,.42),k.solid("#279366"),0,.035,.21,lid);
-  const o2name=k.label("Oksygen",.14,-1.15,DECK+.75,1.15);
-  // A phone on a crate, and the watch beside the board.
-  k.mesh(new T.BoxGeometry(.4,.32,.4),k.solid("#3b4a52"),-.3,DECK+.16,1.25);
-  k.mesh(new T.BoxGeometry(.11,.025,.2),k.solid("#14181c"),-.3,DECK+.335,1.25);
-  const calling=k.label("Ringer 113",.18,-.3,DECK+.75,1.25,{colour:"#ffb35c"});
+  const kai=createKai(T,{sea,deck:DECK});k.group.add(kai.group);
+  kai.seat(SEAT[0],SEAT[1],SEAT_TURN);kai.built();
+  const o2name=k.label("Oksygen",.11,-1.2,DECK+.78,1.15),calling=k.label("Ringer 113",.11,-.5,DECK+.92,1.46,{colour:"#ffb35c"});
   const names=[k.label("Par 1: bobler",.24,PAR1[0],.55,PAR1[1],{colour:"#ffb35c"}),k.label("Par 2",.22,3.6,.75,-3),
     k.label("Beredskapsdykker",.15,0,0,0)];
   // Rings where air breaks the surface.
   const boil=[...Array(4)].map(()=>k.mesh(new T.TorusGeometry(1,.07,6,40).rotateX(Math.PI/2),k.flat("#eaf9ff",{transparent:true,depthWrite:false}),PAR1[0],.02,PAR1[1]));
-  const spots=[...Array(18)].map(()=>k.mesh(new T.SphereGeometry(.05,10,8),k.flat("#f4fbff"),0,0,0));
+  const spots=k.keep(new T.InstancedMesh(k.keep(new T.SphereGeometry(.05,10,8)),k.flat("#f4fbff"),18)),spot=new T.Object3D();
+  spots.frustumCulled=false;k.group.add(spots);
   const cord=k.add(createCord(T,{radius:.016,points:40}));
   const standby=cast.divers[0],fins=Object.entries(standby.meshes).filter(([n])=>n.startsWith("Finne")).flatMap(([,list])=>list);
-  return {group:k.group,
+  return {group:k.group,ready:kai.ready,
     update(pose,s,clock,camera){
       // The standby diver carries the fins until in the water.
       for(const fin of fins)fin.visible=s.send>.2;
@@ -261,22 +239,23 @@ export function shoreProps(T,{sea,cast}){
         const u=(clock*.45+i/4)%1;
         ring.scale.setScalar(.12+u*.75);ring.material.opacity=(1-u)*(s.look>.5?1:.6);
       });
-      spots.forEach((p,i)=>{
+      for(let i=0;i<spots.count;i++){
         const u=(clock*1.3+i*.37)%1,a=i*2.4,r=.04+(i%5)*.06;
-        p.position.set(PAR1[0]+Math.cos(a)*r,.02,PAR1[1]+Math.sin(a)*r);p.scale.setScalar(Math.sin(Math.PI*u)*(.5+(i%3)*.3));
-      });
-      cloth.rotation.y=Math.sin(clock*1.6)*.16;
-      lid.rotation.x=-1.9*s.o2;
+        spot.position.set(PAR1[0]+Math.cos(a)*r,.02,PAR1[1]+Math.sin(a)*r);spot.scale.setScalar(Math.sin(Math.PI*u)*(.5+(i%3)*.3));
+        spot.updateMatrix();spots.setMatrixAt(i,spot.matrix);
+      }
+      spots.instanceMatrix.needsUpdate=true;
+      kai.update(clock,{open:s.o2,call:s.call>.5});
       o2name.visible=s.o2>.5;calling.visible=s.call>.5;
       names[0].visible=s.look>.5;names[2].visible=s.send<.9;
       const head=standby.from("Hode",0,.1,.85);
-      names[2].position.set(head.x,head.y+.38,head.z);
+      names[2].position.set(head.x,head.y+.3,head.z);
       const hips=cast.divers[1].from("Hofte",0,0,0).lerp(cast.divers[2].from("Hofte",0,0,0),.5);
       names[1].position.set(hips.x,Math.max(.8,hips.y+1.4),hips.z);
       // The line runs from the quay to the diver's chest.
       cord.mesh.visible=s.send>.08;
       if(cord.mesh.visible){
-        const from=V(-.4,DECK+.05,.55),to=standby.from("Bryst",0,-.1,.3),mid=from.clone().lerp(to,.5);
+        const from=V(.1,DECK+.05,.62),to=standby.from("Bryst",0,-.1,.3),mid=from.clone().lerp(to,.5);
         mid.y=Math.min(mid.y,.05);
         cord.update([from,from.clone().lerp(mid,.5),mid,mid.clone().lerp(to,.5),to]);
       }
@@ -285,7 +264,7 @@ export function shoreProps(T,{sea,cast}){
       card.update([Math.round(s.kl),s.look>.5,s.call>.5,s.send>.5,s.o2>.5,s.home>.95].join(),s,small);
       card.place(camera,-1,small?.28:.3);
     },
-    dispose(){k.dispose()},
+    dispose(){kai.dispose();k.dispose()},
   };
 }
 

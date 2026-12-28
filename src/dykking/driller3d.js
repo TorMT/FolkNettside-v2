@@ -1,20 +1,20 @@
 // The 3D drills: who stands where for one moment of the timeline (createCast, no renderer), and the
 // picture of it (createView). The steps and their texts are the same as in the drawings.
-import {compile,breath,exhaling} from "./driller-core.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {createDiver,loadThree} from "./dykker3d.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {createSea,createBubbleModel,createBubbleMesh} from "./hav3d.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {moveWaterLight} from "./water-light.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {VALVE_PLACES,HAND_PLACES} from "./driller3d-felles.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {gass3d} from "./driller3d-gass.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {ventil3d} from "./driller3d-ventil.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {maske3d,maskSpace,waterUnder} from "./driller3d-maske.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {smb3d} from "./driller3d-smb.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {frosk3d,flutter3d} from "./driller3d-spark.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {trim3d,stjerne3d} from "./driller3d-stilling.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {pust3d,linje3d} from "./driller3d-dybde.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {fristrom3d,vestfyll3d} from "./driller3d-noed.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {REDNING_3D} from "./driller3d-redning.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {LEDELSE_3D} from "./driller3d-ledelse.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {compile,breath,exhaling} from "./driller-core.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {createDiver,loadThree} from "./dykker3d.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {createSea,createBubbleModel,createBubbleMesh} from "./hav3d.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {moveWaterLight} from "./water-light.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {VALVE_PLACES,HAND_PLACES} from "./driller3d-felles.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {gass3d} from "./driller3d-gass.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {ventil3d} from "./driller3d-ventil.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {maske3d,maskSpace,waterUnder} from "./driller3d-maske.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {smb3d} from "./driller3d-smb.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {frosk3d,flutter3d} from "./driller3d-spark.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {trim3d,stjerne3d} from "./driller3d-stilling.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {pust3d,linje3d} from "./driller3d-dybde.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {fristrom3d,vestfyll3d} from "./driller3d-noed.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {REDNING_3D} from "./driller3d-redning.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {LEDELSE_3D} from "./driller3d-ledelse.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
 
 export const DRILLS_3D={gassdeling:gass3d,maske:maske3d,ventil:ventil3d,smb:smb3d,frosk:frosk3d,flutter:flutter3d,trim:trim3d,stjerne:stjerne3d,pust:pust3d,linje:linje3d,fristrom:fristrom3d,vestfyll:vestfyll3d,...REDNING_3D,...LEDELSE_3D};
 /** Hose lengths in metres: the giver's long one, an ordinary primary and the reserve. They never change. */
@@ -270,7 +270,7 @@ export async function createCast(T,drill,{data}={}){
       const forward=d.from("Bryst",0,0,1.2).sub(d.from("Bryst",0,0,.2)).setY(0).normalize();
       const places={ahead:{p:ahead},other:{p:other===d?ahead:other.at("Feste munn")},
         up:{p:d.at("Feste nese").addScaledVector(forward,.6).add(V(0,.75,0))},hand:{p:d.from("Bryst",-.16,-.2,1.2)}};
-      return drill.eyes?.(s,{d,V,clock,ahead})??blendPoint(w,places,"p");
+      return drill.eyes?.(s,{d,i,V,clock,ahead})??blendPoint(w,places,"p");
     });
     divers.forEach((d,i)=>d.body({...bodies[i],look:eyes[i]}));
 
@@ -522,6 +522,8 @@ export async function createView(canvas,id,{lost=()=>{},data}={}){
   scene.add(sea.group);
   const props=drill.props?.(T,{sea,cast});
   if(props)scene.add(props.group);
+  // What a drill reads from a file is there before the first picture, which may be the only one.
+  await props?.ready;
   const hoseMaterial=sea.patch(new T.MeshStandardMaterial({color:"#14181c",roughness:.5,metalness:.1}),.3);
   const tubes=[];
   cast.divers.forEach((d,i)=>{

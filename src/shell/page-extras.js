@@ -1,9 +1,9 @@
 // Adds what belongs to many pages after they are drawn: the «Fest» button, «Videre» at the bottom,
 // «Fortsett der du slapp» on Studier and its setting under Personvern. Pages need no code of their own.
-import {createRecent} from "../platform/recent.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {createSiteCatalogue} from "./site-catalogue.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {nextPages} from "./related.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {localVideoProgress} from "../video/progress-store.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {createRecent} from "../platform/recent.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {createSiteCatalogue} from "./site-catalogue.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {nextPages} from "./related.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {localVideoProgress} from "../video/progress-store.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const PIN='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3-1-6zM12 13v7"/></svg>';

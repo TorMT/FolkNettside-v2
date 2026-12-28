@@ -2,7 +2,7 @@ let promise;
 
 export function getJSZip(){
   if(!promise){
-    promise=import("./jszip.min.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e")
+    promise=import("./jszip.min.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed")
       .then(module=>module.default||module);
   }
   return promise;

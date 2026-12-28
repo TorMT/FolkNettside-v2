@@ -5,7 +5,7 @@
 // Part i is blocked by j in a direction when going that way would make the two share more than they already do.
 // Parts that are free are taken off, then smaller groups that can only leave together, then parts that need two moves.
 // The distances are chosen from the last part taken off to the first, so that nothing ends up inside anything else.
-import {isFastener,ramp,stackAxis} from "../projects/scene-assembly.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {isFastener,ramp,stackAxis} from "../projects/scene-assembly.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
 
 const HITS=16;
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];

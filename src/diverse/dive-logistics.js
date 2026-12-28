@@ -1,4 +1,4 @@
-import {diveDistanceKm,diveFeatureCountry,diveFeaturePoint} from "./dive-core.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {diveDistanceKm,diveFeatureCountry,diveFeaturePoint} from "./dive-core.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
 
 const norwegianPoint=feature=>diveFeatureCountry(feature)==="Norge"?diveFeaturePoint(feature):null;
 

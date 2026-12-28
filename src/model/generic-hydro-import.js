@@ -1,4 +1,4 @@
-import {UNIT_SCALE_TO_METERS} from "./model-document.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {UNIT_SCALE_TO_METERS} from "./model-document.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
 
 // Split a triangle-soup STL into edge-connected surface bodies. Objects which
 // merely overlap in 3D are not merged. Shared edge endpoints are welded within

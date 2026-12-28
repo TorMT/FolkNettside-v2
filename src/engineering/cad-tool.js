@@ -1,20 +1,20 @@
-import {norwegianMessage} from "./messages.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {MUNIN_PARTS,annotateMunin} from "./munin-parts.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {DIVE_PARTS,annotateDive} from "./dive-parts.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {DPV_PARTS,annotateDpv} from "./dpv-parts.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {parseCADBuffer,isCADFile} from "../model/parsers/cad-runtime.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {parseGLB} from "../model/parsers/gltf.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {parseSTL} from "../model/parsers/stl.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {formatMeters,modelExtentMeters,unitPlausibilityAdvisory} from "../model/model-extent.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {parse3MF} from "../model/parsers/three-mf.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {renderModelWorkbench} from "../viewers/model-workbench.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {renderFusionPackage} from "../viewers/fusion-package-view.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {parseFusionEngineeringBundle} from "../model/parsers/fusion-engineering-bundle.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {fusionEngineeringReportHTML} from "./fusion-engineering-report.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {downloadFusionScriptPackage} from "./fusion-installer.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {mountAutodeskHubBrowser} from "./fusion-hub-browser.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {createModelDocument} from "../model/model-document.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {boxMesh} from "../hydro/fixtures.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {norwegianMessage} from "./messages.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {MUNIN_PARTS,annotateMunin} from "./munin-parts.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {DIVE_PARTS,annotateDive} from "./dive-parts.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {DPV_PARTS,annotateDpv} from "./dpv-parts.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {parseCADBuffer,isCADFile} from "../model/parsers/cad-runtime.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {parseGLB} from "../model/parsers/gltf.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {parseSTL} from "../model/parsers/stl.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {formatMeters,modelExtentMeters,unitPlausibilityAdvisory} from "../model/model-extent.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {parse3MF} from "../model/parsers/three-mf.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {renderModelWorkbench} from "../viewers/model-workbench.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {renderFusionPackage} from "../viewers/fusion-package-view.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {parseFusionEngineeringBundle} from "../model/parsers/fusion-engineering-bundle.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {fusionEngineeringReportHTML} from "./fusion-engineering-report.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {downloadFusionScriptPackage} from "./fusion-installer.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {mountAutodeskHubBrowser} from "./fusion-hub-browser.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {createModelDocument} from "../model/model-document.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {boxMesh} from "../hydro/fixtures.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
 
 /** Verified public originals on the NTNU file server; never mirrored to GitHub. */
 export const MUNIN_CAD_SOURCES=Object.freeze({

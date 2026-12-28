@@ -1,7 +1,7 @@
 // The buddy check, the lift and the tow in 3D. The texts come from driller-redning.js.
-import {diver,hand,at,cam,SUITS,comma} from "./driller3d-felles.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {createQuay,legsFor,limpLegs,createLights,createRings,showGear,createManikin,createOxygen} from "./driller3d-redning-scene.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {createArrow,createMarks,createLabel} from "./driller3d-effekt.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {diver,hand,at,cam,SUITS,comma} from "./driller3d-felles.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {createQuay,legsFor,limpLegs,createLights,createRings,showGear,createManikin,createOxygen} from "./driller3d-redning-scene.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {createArrow,createMarks,createLabel} from "./driller3d-effekt.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
 
 /** Bends neck and head toward the belly after the pose is set, and keeps the mouth with them. */
 function nod(d,V,spot,angle){
@@ -229,7 +229,7 @@ export const slep3d={
     const head=b.from("Hode",0,.07,.7),chin=spots[1].mouth.p.clone().add(V(-.07,.01,0));
     const shoulder=side=>b.from("Bryst",side*.16,.02,.5);
     const press=s.press>.5?Math.max(0,Math.sin(clock*Math.PI*2*RATE/60)):0;
-    const chest=V(DOLL+.1,QUAY+.235-press*.045,0);
+    const chest=V(DOLL+.1,QUAY+.235-press*.055,0);
     const brow=V(DOLL+.5,QUAY+.24,-.02),jaw=V(DOLL+.37,QUAY+.225,-.03),mask=V(DOLL+.42,QUAY+.29,-.04);
     const hands={};
     const both=(key,side,water,pressAt,breathAt,oxygenAt,shout)=>{
@@ -275,7 +275,7 @@ export const slep3d={
     // Orange is air: both wings glow while they are filled.
     const wings=cast.divers.map(d=>createLights(T,d,{wing:["Vinge"]}));
     group.add(quay.group,doll.group,oxygen.group,call.sprite,name.sprite,way.group,rings.group);
-    return {group,
+    return {group,ready:doll.ready,
       update(pose,s,clock,camera){
         wings.forEach(w=>w.set({wing:s.air},clock));
         way.group.visible=s.tow>.5;

@@ -1,6 +1,6 @@
 // The 3D diver that swims along the drawn dive on the planning page. A picture stands in without WebGL.
-import {reducedMotion} from "./dive-part.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {underWater,moveWaterLight} from "./water-light.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {reducedMotion} from "./dive-part.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {underWater,moveWaterLight} from "./water-light.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
 
 // Angles of the model seen from the side, swimming to the right and to the left.
 export const RIGHT=1.45,LEFT=-1.45;
@@ -16,7 +16,7 @@ export function mountSwimmer(holder){
     holder.classList.toggle("is-left",angle<0);
     if(Math.abs(goal-angle)>.01)frame=requestAnimationFrame(turn);
   };
-  import("../projects/scene-engine.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e").then(module=>stopped?null:module.createProjectScene(holder.querySelector("canvas"),{
+  import("../projects/scene-engine.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed").then(module=>stopped?null:module.createProjectScene(holder.querySelector("canvas"),{
     model:"./assets/models/dykking-dykker.glb",details:"",accent:"#ffb35c",up:"y",hide:[],labels:[],
     view:{pitch:.06,yaw:RIGHT,scale:1.6,mobileScale:.94,light:1.1}
     // The engine's own movement is off: the page decides where the diver is and which way it faces.

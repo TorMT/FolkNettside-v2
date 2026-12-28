@@ -1,8 +1,8 @@
 // What the reader has done in the diving section, from this browser only. Every read and write
 // survives blocked or broken storage; then nothing is remembered and nothing fails.
-import {DIVE_SECTIONS} from "./dykking-sections.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {LEVELS} from "./ovelser-data.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
-import {GEAR_SCENES} from "./gear-scenes.js?v=ed786ffa081f3c1369bf3d4a7793d32e4309e57e";
+import {DIVE_SECTIONS} from "./dykking-sections.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {LEVELS} from "./ovelser-data.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {GEAR_SCENES} from "./gear-scenes.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
 
 export const PORTAL_KEY="folknet:dykking:portal:v1";
 const DONE_KEY="folknettside.dykking-ovelser",EXAM_KEY="folknet:dykking:eksamen:v1";
