@@ -177,7 +177,7 @@ export function mountGuidePage(root,{id,del="",guides,guideOf,render,onRender=()
   addEventListener("scroll",queue,{passive:true});addEventListener("resize",resize);
   const sizes=globalThis.ResizeObserver?new ResizeObserver(()=>engine?.resize?.()):null;
   sizes?.observe(stage);
-  const tabs=bindTabs(root,{del,onChange:chosen=>choose(guideOf(chosen))});
+  const tabs=bindTabs(root,{del:del.startsWith(`${guide.id}-`)?guide.id:del,onChange:chosen=>choose(!steps.length&&chosen===guide.id?guide:guideOf(chosen))});
   return ()=>{
     tabs.destroy();leave?.();drop();sizes?.disconnect();cancelAnimationFrame(frame);
     removeEventListener("scroll",queue);removeEventListener("resize",resize);

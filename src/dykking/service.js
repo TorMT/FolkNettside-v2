@@ -3,17 +3,18 @@
 import {esc} from "./dive-part.js";
 import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js";
 import {TEXT,SOURCES,FAULTS,STOP,UNKNOWN} from "./service-tekst.js";
-import {MODELS,storedModel,storeModel,leadOf,selectorHTML,partsHTML,forModel} from "./service-modeller.js";
+import {MODELS,SECONDS,storedModel,storeModel,storedSecond,storeSecond,defaultSecond,leadOf,rulesOf,extraNotes,selectorHTML,forModel} from "./service-modeller.js";
 import {SCENES} from "./service-scener.js";
 import {dealersHTML,SERVICE_INTRO,SERVICE_PARTS} from "./deler.js";
 import {ART} from "./service-art.js";
 import * as skjema from "./service-skjema.js";
 import * as utskrift from "./service-verktoy.js";
 
-export const NOTES=[
+const notesFor=(model,second)=>[
   "For deg med opplæring, sammen med servicemanualen og servicesettet til akkurat din modell.",
   "Regulatoren holder deg i live: er du i tvil, stopp.",
-  "Apeks tillater service bare av fabrikkopplærte teknikere hos autorisert forhandler, og uautorisert reparasjon er unntatt fra garantien.",
+  ...rulesOf(model,second),
+  ...extraNotes(model,second),
   "Feil kan gi fri strøm, luftstans under vann eller brann i oksygen.",
   "«Mot klokka» betyr sett fra den siden verktøyet står på."
 ];
@@ -77,8 +78,32 @@ export const GUIDES=[
   {id:"utskrift",name:"Skriv ut verktøy",model:FIRST,poster:FIRST,custom:utskrift,steps:[]},
   {id:"skjema",name:"Serviceskjema",model:FIRST,poster:FIRST,custom:skjema,steps:[]}
 ];
-/** The tabs as they read for one model of first stage. */
-export const guidesFor=model=>forModel(GUIDES,model);
+/* The printable tools are drawn for the DST and the XTX50, and say so to anyone with another regulator. */
+const forOthers=(custom,chosen)=>({...custom,html:()=>`<p class="dy-oppsett-done">Verktøyene her er laget for Apeks DST og XTX50, ikke for ${esc(chosen)}. Stegene de viser til, hører til dem.</p>${custom.html()}`,
+  endHTML:custom.endHTML,viewHTML:custom.viewHTML,mount:custom.mount});
+/** The dealers of one tab: the kits and tools of the stages chosen. */
+function kitsOf(tab,model,second){
+  const first=MODELS[model].pack?.kits||["apeks1","verktoy1"],other=second==="xtx50"?["apeks2","verktoy2"]:["g260"];
+  if(tab==="demonter1")return first;
+  if(tab==="demonter2")return other;
+  if(tab==="vask")return ["o2fett"];
+  return tab==="sammen"?[...first,other[0],"o2fett"]:[];
+}
+/** The tabs as they read for one first stage and one second stage. */
+export const guidesFor=(model,asked)=>{
+  const second=Object.hasOwn(SECONDS,asked)?asked:defaultSecond(model);
+  const first=MODELS[model],own=SECONDS[second],apeks=first.brand==="Apeks",xtx=second==="xtx50";
+  const guides=forModel(GUIDES,model,second,textOf);
+  if(model==="dst"&&xtx)return guides;
+  const chosen=`${first.brand} ${first.name} og ${own.brand} ${own.name}`;
+  const codes=[first.code,own.code,"DAN",...apeks||xtx?["BRUK"]:[]];
+  return guides.filter(guide=>guide.id!=="utskrift"||apeks||xtx).map(guide=>{
+    const out={...guide,kits:kitsOf(guide.id,model,second)};
+    if(guide.id==="skjema")out.codes=codes;
+    if(guide.id==="utskrift"&&!(apeks&&xtx&&["tek3","ds4"].includes(model))){out.custom=forOthers(utskrift,chosen);out.codes=[...["dst","tek3","ds4"].includes(model)?["DST"]:[],...xtx?["XTX"]:[]]}
+    return out;
+  });
+};
 export const guideOf=(id,guides=GUIDES)=>guides.find(guide=>guide.id===id)||guides[0];
 
 const line=(cls,label,value)=>value?`<p class="dy-oppsett-${cls}">${label?`<strong>${label}</strong> `:""}${esc(clean(value))}</p>`:"";
@@ -86,7 +111,7 @@ const list=items=>`<ul class="dy-oppsett-after">${items.map(item=>`<li>${esc(cle
 function stepHTML(step,i){
   const text=step.text||textOf(step.id);
   return `<article class="dy-oppsett-step" data-step="${i}" aria-labelledby="dy-service-h${i}">
-    <h3 id="dy-service-h${i}">${step.id==="Deler"?"":`<b>${step.id}</b> `}${esc(text.navn)}</h3>
+    <h3 id="dy-service-h${i}">${["Deler","Virker","Verktøy2","Pust"].includes(step.id)?"":`<b>${step.id}</b> `}${esc(text.navn)}</h3>
     ${line("do","",text.gjor)}
     ${Array.isArray(text.se)?`<p class="dy-oppsett-check"><strong>Verktøy</strong></p>${list(text.se)}`:line("check","Sjekk",text.se)}
     ${line("wrong","Vanlig feil",text.feil)}${line("why","",text.merk)}
@@ -102,43 +127,52 @@ export function sourcesOf(guide){
     <ul>${codes.map(code=>`<li><b>${code}</b> <a href="${esc(SOURCES[code][1])}" target="_blank" rel="noopener">${esc(SOURCES[code][0])}</a></li>`).join("")}</ul></section>`;
 }
 const unknownHTML=guide=>`<section class="dy-oppsett-end"><h3>Dette er ikke bekreftet</h3>${list(guide.unknown||UNKNOWN)}</section>`;
-const faultsHTML=guide=>`<section class="dy-oppsett-end"><h3>Vanlige feil</h3><table class="dy-oppsett-table"><thead><tr>${["Symptom","Sannsynlig årsak","Hva du gjør","Kilde"].map(name=>`<th scope="col">${name}</th>`).join("")}</tr></thead>
+const faultsHTML=guide=>`<section class="dy-oppsett-end"><h3>Vanlige feil</h3>${guide.faultsNote?`<p>${esc(guide.faultsNote)}</p>`:""}<table class="dy-oppsett-table"><thead><tr>${["Symptom","Sannsynlig årsak","Hva du gjør","Kilde"].map(name=>`<th scope="col">${name}</th>`).join("")}</tr></thead>
     <tbody>${(guide.faultRows||FAULTS).map(row=>`<tr>${row.map((cell,i)=>i?`<td>${esc(i===3?cell.replace(/[[\]]/g,""):clean(cell))}</td>`:`<th scope="row">${esc(cell)}</th>`).join("")}</tr>`).join("")}</tbody></table></section>
   <section class="dy-oppsett-end"><h3>Stopp og lever til verksted</h3>${list(guide.stopRows||STOP)}</section>`;
+/* SF-1 is named for the Apeks kits only. */
+const introOf=keys=>keys.some(key=>key.startsWith("apeks"))?SERVICE_INTRO:SERVICE_INTRO.replace(/ SF-1 [^.]*\./,"");
 const BACK=`<p class="dy-service-link"><a class="dy-link" href="#/dykking/vedlikehold?del=service">Årlig service: hva byttes, og hva det betyr for deg</a></p>`;
 
 const stepsHTML=guide=>`<header class="dy-oppsett-intro"><h2>${esc(guide.title)}</h2><p>${esc(guide.intro)}</p></header>
   ${guide.steps.map((step,i)=>`${step.section?`<h3 class="dy-oppsett-section">${esc(step.section)}</h3>`:""}${stepHTML(step,i)}`).join("")}
   ${guide.after?`<p class="dy-oppsett-done">${esc(guide.after)}</p>`:""}`;
-const endHTML=guide=>`${guide.parts?partsHTML(guide.parts):""}${dealersHTML(SERVICE_PARTS[guide.id]||[],SERVICE_INTRO)}${guide.faults?faultsHTML(guide):""}${guide.id==="vask"||guide.faults?unknownHTML(guide):""}${sourcesOf(guide)}<section class="dy-oppsett-end"><h3>Hører sammen med</h3>${BACK}</section>`;
+const endHTML=guide=>`${guide.partsHTML||""}${guide.extra||""}${dealersHTML(guide.kits||SERVICE_PARTS[guide.id]||[],introOf(guide.kits||SERVICE_PARTS[guide.id]||[]))}${guide.faults?faultsHTML(guide):""}${guide.id==="vask"||guide.faults?unknownHTML(guide):""}${sourcesOf(guide)}<section class="dy-oppsett-end"><h3>Hører sammen med</h3>${BACK}</section>`;
 export const guideHTML=guide=>guide.custom?guide.custom.html()+sourcesOf(guide):stepsHTML(guide)+endHTML(guide);
 const render=guide=>({main:stepsHTML(guide),end:endHTML(guide)});
 export function pageHTML(del=""){
-  const model=storedModel(),guides=guidesFor(model);
+  const model=storedModel(),second=storedSecond(model),guides=guidesFor(model,second);
   skjema.setEnd(()=>sourcesOf(guideOf("skjema",guides)));
-  return guidePageHTML({id:"service",title:"Service på regulator",lead:leadOf(model),actions:selectorHTML(model),notes:NOTES,guides,guide:guideOf(del,guides),render});
+  return guidePageHTML({id:"service",title:"Service på regulator",lead:leadOf(model,second),actions:selectorHTML(model,second),notes:notesFor(model,second),guides,guide:guideOf(del,guides),render});
 }
-/* ?del= may also name a model, alone or before a tab: ds4, tek3-demonter1. */
+/* A link may name the stages (?del=demonter1&modell=tek3, or modell=tek3,g260). Old links carried the first
+   stage in del: ds4, tek3-demonter1. */
 export function mount(root,{del=""}={}){
   const [first,...rest]=del.split("-");
-  if(MODELS[first]){
-    storeModel(first);del=rest.join("-");
-    const old=root.querySelector(".dy-page");
-    old.outerHTML=pageHTML(del);
+  const asked=new URLSearchParams(String(globalThis.location?.hash||"").split("?")[1]||"").getAll("modell").join(",").split(",");
+  if(MODELS[first]){asked.unshift(first);del=rest.join("-")}
+  let named=false;
+  for(const id of asked){
+    if(Object.hasOwn(MODELS,id)){storeModel(id);named=true}
+    if(Object.hasOwn(SECONDS,id)){storeSecond(id);named=true}
   }
+  if(named)root.querySelector(".dy-page").outerHTML=pageHTML(del);
   let cleanup=null;
   const start=del=>{
-    const guides=guidesFor(storedModel());
+    const guides=guidesFor(storedModel(),storedSecond(storedModel()));
     cleanup=mountGuidePage(root,{id:"service",del,guides,guideOf:id=>guideOf(id,guides),render,
       onClick(button,{page,guide}){
-        if(button.dataset.model){
-          // The whole page follows the model, so it is written out again on the same tab.
-          const model=button.dataset.model;
-          if(model===storedModel())return;
-          storeModel(model);cleanup();
+        const kind=button.dataset.model?"model":button.dataset.second?"second":"";
+        if(kind){
+          // The whole page follows the choice, so it is written out again on the same tab.
+          const id=button.dataset[kind];
+          if(id===(kind==="model"?storedModel():storedSecond(storedModel())))return;
+          (kind==="model"?storeModel:storeSecond)(id);cleanup();
           page.outerHTML=pageHTML(guide.id);
+          // A model named in the address would otherwise come back on reload.
+          globalThis.history?.replaceState(history.state,"",`#/dykking/service?del=${guide.id}`);
           start(guide.id);
-          root.querySelector(`[data-model="${model}"]`)?.focus({preventScroll:true});
+          root.querySelector(`[data-${kind}="${id}"]`)?.focus({preventScroll:true});
           return;
         }
         if(!button.hasAttribute("data-pause"))return;
