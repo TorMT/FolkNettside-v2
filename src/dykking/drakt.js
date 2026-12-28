@@ -12,6 +12,7 @@ import * as gloves from "./drakt-hansker.js";
 import * as feet from "./drakt-sokk.js";
 import * as logg from "./drakt-logg.js";
 import {SOURCES} from "./drakt-kilder.js";
+import {dealersHTML} from "./deler.js";
 
 const LEAD="Finn lekkasjen, reparer den og prøv drakta. Ett steg av gangen, med bilder du kan snu.";
 export const NOTES=[
@@ -64,7 +65,7 @@ const BACK=`<section class="dy-oppsett-end"><h3>Hører sammen med</h3>
 const stepsHTML=guide=>`<header class="dy-oppsett-intro"><h2>${esc(guide.title)}</h2><p>${esc(guide.intro)}</p>${guide.warning?`<p class="dy-drakt-warning">${esc(guide.warning)}</p>`:""}
     ${guide.tools?`<p class="dy-drakt-need">Dette trenger du</p>${list(guide.tools)}`:""}</header>
   ${guide.steps.map((step,i)=>`${step.section?`<h3 class="dy-oppsett-section">${esc(step.section)}</h3>`:""}${stepHTML(step,i)}`).join("")}`;
-const endHTML=guide=>`${(guide.blocks||[]).map(blockHTML).join("")}${sourcesOf(guide)}${BACK}`;
+const endHTML=guide=>`${(guide.blocks||[]).map(blockHTML).join("")}${dealersHTML(guide.steps.map(step=>step.parts))}${sourcesOf(guide)}${BACK}`;
 export const guideHTML=guide=>guide.custom?guide.custom.html()+guide.custom.endHTML():stepsHTML(guide)+endHTML(guide);
 const render=guide=>({main:stepsHTML(guide),end:endHTML(guide)});
 

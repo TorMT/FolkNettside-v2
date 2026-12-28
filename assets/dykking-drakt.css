@@ -1,5 +1,6 @@
 /* #/dykking/drakt (src/dykking/drakt.js): the page of Vedlikehold, with what each step needs and a repair log to print. */
 @import url("./dykking-oppsett.css");
+@import url("./dykking-deler.css");
 .dy-page .dy-oppsett-notes{max-width:60ch}
 .dy-page .dy-drakt-need{margin:14px 0 0;font-weight:600}
 .dy-page .dy-drakt-tools{font-size:15px}.dy-drakt-tools strong{color:var(--accent)}

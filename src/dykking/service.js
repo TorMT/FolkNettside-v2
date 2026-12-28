@@ -5,6 +5,7 @@ import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js";
 import {TEXT,SOURCES,FAULTS,STOP,UNKNOWN} from "./service-tekst.js";
 import {MODELS,storedModel,storeModel,leadOf,selectorHTML,partsHTML,forModel} from "./service-modeller.js";
 import {SCENES} from "./service-scener.js";
+import {dealersHTML,SERVICE_INTRO,SERVICE_PARTS} from "./deler.js";
 import {ART} from "./service-art.js";
 import * as skjema from "./service-skjema.js";
 import * as utskrift from "./service-verktoy.js";
@@ -109,7 +110,7 @@ const BACK=`<p class="dy-service-link"><a class="dy-link" href="#/dykking/vedlik
 const stepsHTML=guide=>`<header class="dy-oppsett-intro"><h2>${esc(guide.title)}</h2><p>${esc(guide.intro)}</p></header>
   ${guide.steps.map((step,i)=>`${step.section?`<h3 class="dy-oppsett-section">${esc(step.section)}</h3>`:""}${stepHTML(step,i)}`).join("")}
   ${guide.after?`<p class="dy-oppsett-done">${esc(guide.after)}</p>`:""}`;
-const endHTML=guide=>`${guide.parts?partsHTML(guide.parts):""}${guide.faults?faultsHTML(guide):""}${guide.id==="vask"||guide.faults?unknownHTML(guide):""}${sourcesOf(guide)}<section class="dy-oppsett-end"><h3>Hører sammen med</h3>${BACK}</section>`;
+const endHTML=guide=>`${guide.parts?partsHTML(guide.parts):""}${dealersHTML(SERVICE_PARTS[guide.id]||[],SERVICE_INTRO)}${guide.faults?faultsHTML(guide):""}${guide.id==="vask"||guide.faults?unknownHTML(guide):""}${sourcesOf(guide)}<section class="dy-oppsett-end"><h3>Hører sammen med</h3>${BACK}</section>`;
 export const guideHTML=guide=>guide.custom?guide.custom.html()+sourcesOf(guide):stepsHTML(guide)+endHTML(guide);
 const render=guide=>({main:stepsHTML(guide),end:endHTML(guide)});
 export function pageHTML(del=""){
