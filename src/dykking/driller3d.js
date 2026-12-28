@@ -238,6 +238,8 @@ export function cameraPosition(T,{target,az,el,distance},aspect=1.6,turn={az:0,e
 /** Everyone in one drill. `apply` poses them for a state and says where everything is. */
 export async function createCast(T,drill,{data}={}){
   const divers=await Promise.all(drill.crew.map(colours=>createDiver({...colours,data,T})));
+  // Three divers in some fifty pieces each is too much for a phone.
+  if(drill.join)divers.forEach((d,i)=>d.join(drill.join[i]));
   const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),Q=()=>new T.Quaternion();
   const letters=divers.map((_,i)=>"abcd"[i]);
   const turnX=deg=>Q().setFromAxisAngle(V(1,0,0),deg*Math.PI/180);

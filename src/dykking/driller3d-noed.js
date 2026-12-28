@@ -141,7 +141,8 @@ export const vestfyll3d={
     const marks=createMarks(T,[5,6,7,8,9,10,11,12].map(m=>({text:`${m} m`,y:TOP-m,x:0,z:1.18,dx:0,dz:.1})));
     group.add(inflator.group,way.group,marks.group);
     return {group,
-      update(pose,s){
+      update(pose,s,clock,camera){
+        marks.keepIn(camera);
         // Close up on the hose the air in the wing would only be in the way.
         // Up to half again as much as the drawing's number, so the swelling is plain.
         inflator.update(pose,s.hold>.3?0:1+(s.air-1)*.9);

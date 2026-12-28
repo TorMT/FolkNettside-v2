@@ -263,6 +263,14 @@ export function shoreProps(T,{sea,cast}){
       boards.forEach(b=>b.group.visible=b===card);
       card.update([Math.round(s.kl),s.look>.5,s.call>.5,s.send>.5,s.o2>.5,s.home>.95].join(),s,small);
       card.place(camera,-1,small?.28:.3);
+      // The name over the bubbles moves out from under the board.
+      if(names[0].visible){
+        const tag=names[0],middle=card.group.position.clone().applyMatrix4(camera.matrixWorldInverse),size=card.group.scale;
+        tag.position.set(PAR1[0],.55,PAR1[1]);
+        const at=tag.position.clone().applyMatrix4(camera.matrixWorldInverse),near=-middle.z/-at.z;
+        const right=(middle.x+size.x/2)/near+tag.scale.x/2+.1,low=(middle.y-size.y/2)/near-tag.scale.y/2;
+        if(at.x<right&&at.y>low)tag.position.addScaledVector(V(1,0,0).applyQuaternion(camera.quaternion),right-at.x);
+      }
     },
     dispose(){kai.dispose();k.dispose()},
   };

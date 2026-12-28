@@ -21,6 +21,13 @@ Continue finishing **all existing V2 capabilities**, incrementally. **One indepe
 6. Distinguish **implemented**, **unit-tested**, **Chrome-tested**, **real NTNU-tested**, and **real-account/server-tested**. Never equate these.
 7. Every PR must address mobile behavior at 320px, 390px, 768px (or explain why N/A), plus reduced motion, dark mode, keyboard/accessibility where relevant.
 
+## Dykking: last review (2026-12-28)
+
+- Seen at 390 px and 1366 px: every tab and step of Utstyr, Oppsett, Vedlikehold and Draktreparasjon, and all 3D drills. Service and Deler belong to another chat.
+- `drill.join` (in `driller3d-ledelse.js`) merges each diver into a few skinned meshes: the dive leader scene went from 224 to 119 draw calls, "Samle laget" from 172 to 64. List the parts a drill switches on and off, so that they stay apart. Target for a scene: 120.
+- `createMarks(...).keepIn(camera)` keeps depth numbers inside the picture on narrow screens; call it in the drill's `update`.
+- Not joined yet: `slep` (134), `loft` (130) and `buddysjekk` (126).
+
 ## One look for all pages (2026-12-27)
 
 - `--edge`, `--title-top` and `--title` in `assets/pages.css` decide the left edge and the two heading sizes of every page, Dykking included.

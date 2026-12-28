@@ -135,6 +135,7 @@ function props(T,{sea}){
       mid.x+=(1-e.surfaced)*Math.sin(clock*2.2)*.04*clamp(s.lift);
       cord.update([from,from.clone().lerp(mid,.5),mid,mid.clone().lerp(to,.5),to]);
       marks.group.visible=s.marks>.5;
+      if(marks.group.visible)marks.keepIn(camera);
     },
     dispose(){bag.dispose();spool.dispose();cord.dispose();marks.dispose();mouth.geometry.dispose();mouthMaterial.dispose()},
   };

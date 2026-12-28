@@ -162,7 +162,7 @@ export const linje3d={
     group.add(inflator.group,rope.mesh,marks.group);
     return {group,
       // The air in the wing is drawn with more change than the litres, so that it can be seen.
-      update(pose){inflator.update(pose,1+(pose.extra.litres-6)*.7)},
+      update(pose,s,clock,camera){inflator.update(pose,1+(pose.extra.litres-6)*.7);marks.keepIn(camera)},
       dispose(){[inflator,rope,marks].forEach(o=>o.dispose())},
     };
   },
