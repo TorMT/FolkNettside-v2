@@ -6,12 +6,23 @@ import {SCENES} from "./service-scener.js";
 import {tekText,tekFaults,tekStop,tekUnknown} from "./service-tek-tekst.js";
 import {tekScenes,REPLACED} from "./service-scener-flere.js";
 import {G260} from "./service-g260-scener.js";
+import {ATX} from "./service-atx-scener.js";
+import {LEGENDLX} from "./service-legendlx-scener.js";
+import {XTX200,XTX40} from "./service-xtx-scener.js";
+import {ABYSS} from "./service-abyss-scener.js";
+import {PRESTIGE} from "./service-prestige-scener.js";
+import {CALYPSO} from "./service-calypso-scener.js";
+import {XL4} from "./service-xl4-scener.js";
+import {ATOMIC} from "./service-atomic-scener.js";
 import {MK25} from "./service-mk25-tekst.js";
 import {guidesOf,partsHTMLOf} from "./service-rega.js";
 import * as fsr from "./service-fsr-scener.js";
 import * as legend from "./service-legend-scener.js";
 import * as mk17 from "./service-mk17-scener.js";
 import {GENERAL,SECOND_SAYS} from "./service-vask.js";
+import {CYKLON} from "./service-cyklon-scener.js";
+import {JETSTREAM} from "./service-jetstream-scener.js";
+import {S600} from "./service-s600-scener.js";
 
 /* The two choices of the page. The guides of service.js are written for the DST and the XTX50; every other
    stage is a `pack` that swaps the steps about it for its own text, 3D, faults and sources.
@@ -28,7 +39,7 @@ import {GENERAL,SECOND_SAYS} from "./service-vask.js";
    Second stage: steps:{demonter2,montere}, title, intro, after, together (intro of the tab that puts together),
      kit (added to A2), tools (added to A4), layout (tools of A4 in 3D, from its model), parts:{title,intro,lists,note?}.
      Text and scenes for B3, F3 or any other id replace the general ones. */
-export const BRANDS=["Apeks","Scubapro","Aqualung"];
+export const BRANDS=["Apeks","Scubapro","Aqualung","Mares","Poseidon","Atomic"];
 const CHECKED="Moment, trykk og dreieretninger ved demontering er kontrollert mot manualen.";
 export const MODELS={
   dst:{brand:"Apeks",name:"DST",manual:"Apeks AP5824 utg. 3 (DST og UST)",edition:"AP5824 utg. 3",code:"DST",
@@ -39,7 +50,7 @@ export const SECONDS={
 };
 const add=(map,pack)=>{
   Object.assign(SOURCES,pack.sources);
-  map[pack.id]={brand:pack.brand,name:pack.name,manual:pack.manual,edition:pack.edition,code:pack.code,checked:pack.checked,rule:pack.rule,pack};
+  map[pack.id]={brand:pack.brand,name:pack.name,manual:pack.manual,edition:pack.edition,code:pack.code,checked:pack.checked,rule:pack.rule,warn:pack.warn,pack};
 };
 export const addFirst=pack=>add(MODELS,pack),addSecond=pack=>add(SECONDS,pack);
 
@@ -69,17 +80,18 @@ export const extraNotes=(model,second="xtx50")=>[MODELS[model],SECONDS[second]].
 export const rulesOf=(model,second="xtx50")=>[...new Set([MODELS[model],SECONDS[second]].map(item=>item.rule||RULES[item.brand]).filter(Boolean))];
 
 export function selectorHTML(model,second="xtx50"){
-  const stage=(label,map,kind,chosen)=>`<div class="dy-service-stage" role="group" aria-label="${label}"><span>${label}</span><div>${BRANDS.map(brand=>{
+  const stage=(label,map,kind,chosen)=>`<details class="dy-service-stage" name="dy-service-stage"><summary><span>${label}</span><strong>${map[chosen].brand} ${esc(map[chosen].name)}</strong><i>Bytt</i></summary><div>${BRANDS.map(brand=>{
     const own=Object.entries(map).filter(([,item])=>item.brand===brand);
     return own.length?`<div class="dy-service-brand" role="group" aria-label="${label}, ${brand}"><span>${brand}</span><div>${own.map(([id,item])=>
       `<button type="button" class="dy-button" data-${kind}="${id}" aria-pressed="${id===chosen}">${esc(item.name)}</button>`).join("")}</div></div>`:"";
-  }).join("")}</div></div>`;
+  }).join("")}</div></details>`;
   return `<div class="dy-service-model">
     <p class="dy-service-model-title" id="dy-service-model">Din regulator</p>
     ${stage("1. trinn",MODELS,"model",model)}
     ${stage("2. trinn",SECONDS,"second",second)}
     ${[MODELS[model],SECONDS[second]].map(own=>`<p>${esc(own.name)}: ${esc(own.manual)}. ${esc(own.checked)}</p>`).join("")}
     <p>Bruk manualen for din modell og årgang.</p>
+    ${SECONDS[second].warn?`<p class="dy-service-warn" role="note"><strong>${esc(SECONDS[second].warn[0])}</strong> ${esc(SECONDS[second].warn[1])}</p>`:""}
   </div>`;
 }
 
@@ -133,6 +145,18 @@ addFirst(MK25);
 addFirst(rega("Scubapro",mk17,{edition:"mai 2005",code:"MK17",kits:["mk17"],rule:"Scubapros manual for MK17 er for oppnevnte teknikere med fullt kurs, og uautorisert service er unntatt fra garantien."}));
 addFirst(rega("Aqualung",legend,{edition:"rev. 02/2005",code:"LEG",kits:["legend"],rule:"Aqualungs manual er for teknikere med opplæring fra Aqualung, og uautorisert service er unntatt fra garantien."}));
 addSecond(G260);
+addSecond(XTX200);
+addSecond(XTX40);
+addSecond(ATX);
+addSecond(LEGENDLX);
+addSecond(ABYSS);
+addSecond(PRESTIGE);
+addSecond(CALYPSO);
+addSecond(XL4);
+addSecond(ATOMIC);
+addSecond(CYKLON);
+addSecond(JETSTREAM);
+addSecond(S600);
 
 /* The drawings carry the edition of the DST manual. */
 const artOf=guides=>Object.fromEntries(guides.flatMap(guide=>guide.steps).filter(step=>step.art).map(step=>[step.id,step.art]));
@@ -197,7 +221,7 @@ function extras(base,second,textOf){
   const a4=found("A4"),text=textOf("A4");
   const tools={id:"Verktøy2",name:`Verktøy til ${own.name}`,short:`Verktøy til ${own.name}`,section:`2. trinn (${own.name})`,
     text:{navn:`Verktøy til ${own.name}`,gjor:`Dette trengs i tillegg til verktøyet for 1. trinn.`,
-      se:pack?pack.tools:text.se.filter(line=>XTX_TOOLS.test(line)),feil:text.feil,kilde:pack?`[${own.code}] s. 3–4.`:"[XTX] s. 5, 18."}};
+      se:pack?pack.tools:text.se.filter(line=>XTX_TOOLS.test(line)),feil:text.feil,kilde:pack?pack.toolsSource||`[${own.code}] s. 3–4.`:"[XTX] s. 5, 18."}};
   const drawn=pack?{studio:true,have:[],layout:pack.layout,model:`${pack.model}+${pack.toolModel}`,cam:{az:0,el:6,pad:1.05}}
     :{...a4,layout:a4.layout.filter(item=>item.parts.some(part=>XTX_TOOL.test(part)))};
   const from=id=>pack?made(id,undefined,pack.text()[id],null,pack.scenes()[id]):{...found(id),section:undefined,text:textOf(id)};
@@ -254,7 +278,7 @@ function swapSecond(guides,second,textOf){
     if(out.layout){
       const names=item=>item.parts.some(part=>/^(XTX-verktøy|Seteverktøy|Avbiter)$/.test(part));
       out.layout=[...out.layout.filter(item=>!names(item)),...pack.layout];
-      out.model=`${out.model||pack.model}+${pack.toolModel||pack.model}`;
+      out.model=[...new Set(`${out.model||pack.model}+${pack.toolModel||pack.model}`.split("+"))].join("+");
     }
     return out;
   };
@@ -302,7 +326,7 @@ function wash(guides,base,model,second,textOf){
     });
   }
   const number=(list,from)=>list.map((step,i)=>{const id=`R${from+i}`;return {...step,id,name:step.text.navn,short:`${id} ${step.text.navn}`,section:undefined}});
-  const mine=byMaker(number(says,1),first.brand),theirs=byMaker(number([{...general.steps.find(step=>step.id==="E12"),...scenes.E12,text:SECOND_SAYS[second]}],mine.length+1),own.brand);
+  const mine=byMaker(number(says,1),first.brand),theirs=byMaker(number([{...general.steps.find(step=>step.id==="E12"),...scenes.E12,text:own.pack?.says||SECOND_SAYS[second]}],mine.length+1),own.brand);
   mine[0]={...mine[0],section:`1. trinn (${first.name}): det ${first.brand} sier`};
   theirs[0]={...theirs[0],section:`2. trinn (${own.name}): det ${own.brand} sier`};
   return guides.map(guide=>guide.id==="vask"?{...guide,title:"Vask og oksygenrens",intro:"Først en vask som gjelder alle, uten tall fra en bestemt produsent. Så det produsenten av hvert trinn selv sier.",

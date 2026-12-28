@@ -78,7 +78,7 @@ const brush=join(at(rbox(.09,.008,.014,.0035),{p:[.055,.012,0]}),Array.from({len
 const nut=join(at(D.hex(.0125,.012),{r:[0,PI/2,0],p:[-.0725,0,0]}),alongX([[0,-.092],[.007,-.092],[.0085,-.079],[0,-.079]]));
 const hose2=tube([V(-.09,0,0),V(-.11,0,0),V(-.135,-.012,0),V(-.15,-.04,0)],.0062,{seg:40,side:12});
 const collar=oringX(.0,.0114,.0016);
-const blank=alongX([[.0072,.041],[.0103,.041],[.0103,.05],[.0072,.05],[.0072,.041]]);
+const blank=alongX([[.0072,-.05],[.0103,-.05],[.0103,-.041],[.0072,-.041],[.0072,-.05]]);
 const venturi=join(tube([V(.046,.012,0),V(.046,.024,0),V(.043,.031,.006),V(.034,.033,.012)],.0022,{seg:20,side:8}),at(ball(.0036,12),{p:[.034,.033,.012]}));
 const pin=tube([V(.047,-.012,.001),V(.047,.012,.001)],.001,{seg:8,side:8});
 const springSet=join(alongX([[.0016,.041],[.0054,.041],[.0054,.05],[.0016,.05],[.0016,.041]]),[0,1,2,3].map(i=>oringX(.0425+i*.002,.0055,.0004)));
@@ -95,7 +95,7 @@ await D.write(out("smaadeler"),[
   ["C-nøkkel liten",pinWrench(.0256,.07),tool],["XTX-verktøy",pinWrench(.05,.055),orange],["Fastnøkkel stor",spanner(.0182,.03,.0048,.09),tool],
   ["Avbiter",cutter,tool],["Seteverktøy",driver,tool],["Trepinne",tube([V(0,0,0),V(.09,0,0)],.0022,{seg:8,side:10}),{color:"#c9a26b",roughness:.8}],
   ["Børste",brush,white],
-  ["Slangemutter",nut,chrome],["Andretrinnslange",hose2,dark],["Krage",collar,dark],["Blindstykke",blank,dark],["Venturispak",venturi,orange],
+  ["Slangemutter",nut,chrome],["Andretrinnslange",hose2,dark],["Krage",collar,dark],["Blindstykke",blank,dark],["Venturispak",venturi,dark],
   ["Fjærpinne",pin,chrome],["Fjærjustering",springSet,{color:"#c2a262",metalness:.6,roughness:.38}],
   ["HPsete nytt",holder(-.023),holderLook],["HPsete slitt",holder(.023),holderLook],
   ["HPsete merke",insert(-.023,false),soft],["HPsete spor",[insert(.023,true)],{...soft,color:"#cfc9b8"}],["HPsete hakk",join(imprint(.023),nick(.023)),worn]

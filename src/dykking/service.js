@@ -83,11 +83,11 @@ const forOthers=(custom,chosen)=>({...custom,html:()=>`<p class="dy-oppsett-done
   endHTML:custom.endHTML,viewHTML:custom.viewHTML,mount:custom.mount});
 /** The dealers of one tab: the kits and tools of the stages chosen. */
 function kitsOf(tab,model,second){
-  const first=MODELS[model].pack?.kits||["apeks1","verktoy1"],other=second==="xtx50"?["apeks2","verktoy2"]:["g260"];
+  const first=MODELS[model].pack?.kits||["apeks1","verktoy1"],own=SECONDS[second].pack,other=own?own.kits||own.dealers||[second]:["apeks2","verktoy2"];
   if(tab==="demonter1")return first;
   if(tab==="demonter2")return other;
   if(tab==="vask")return ["o2fett"];
-  return tab==="sammen"?[...first,other[0],"o2fett"]:[];
+  return tab==="sammen"?[...first,...other.slice(0,1),"o2fett"]:[];
 }
 /** The tabs as they read for one first stage and one second stage. */
 export const guidesFor=(model,asked)=>{
@@ -172,7 +172,7 @@ export function mount(root,{del=""}={}){
           // A model named in the address would otherwise come back on reload.
           globalThis.history?.replaceState(history.state,"",`#/dykking/service?del=${guide.id}`);
           start(guide.id);
-          root.querySelector(`[data-${kind}="${id}"]`)?.focus({preventScroll:true});
+          root.querySelector(`[data-${kind}="${id}"]`)?.closest("details")?.querySelector("summary")?.focus({preventScroll:true});
           return;
         }
         if(!button.hasAttribute("data-pause"))return;

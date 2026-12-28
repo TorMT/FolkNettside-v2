@@ -28,6 +28,14 @@ Continue finishing **all existing V2 capabilities**, incrementally. **One indepe
 - `createMarks(...).keepIn(camera)` keeps depth numbers inside the picture on narrow screens; call it in the drill's `update`.
 - Not joined yet: `slep` (134), `loft` (130) and `buddysjekk` (126).
 
+## Dykking: fourteen second stages in the service guide (2026-12-28)
+
+- Seven first stages can be paired with fourteen second stages. Each second stage is a pack of its own (`src/dykking/service-<name>.js` with `-scener.js`), registered in `service-modeller.js`; its GLB comes from `scripts/dive-models/`.
+- Numbers, order and turning directions come only from that model's own manual; the page names the edition. Where the manual says nothing, the page says so. Never move a number from one model to another.
+- The models are simplified and drawn from the manuals, not measured on real parts. The printable tools are not tried in practice.
+- XTX50: the valve tube now leaves on the knob side, as in the manual (it was drawn the wrong way before).
+- The picker is two folded lines; opening one shows the brands.
+
 ## One look for all pages (2026-12-27)
 
 - `--edge`, `--title-top` and `--title` in `assets/pages.css` decide the left edge and the two heading sizes of every page, Dykking included.
