@@ -1,5 +1,5 @@
 // Small things that need no diver: seen close and turned slowly. Each scene builds its own objects.
-import {builder,partsOf,createPanel,rounded,words,cylinder,AMBER} from "./bruk3d-ting.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {builder,partsOf,createPanel,rounded,words,cylinder,AMBER} from "./bruk3d-ting.js?v=2de50623495ccb059754474b55a24fd868197ddf";
 
 const clamp=v=>Math.min(1,Math.max(0,v));
 const ramp=(t,a,b)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u)};

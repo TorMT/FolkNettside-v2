@@ -2,9 +2,9 @@
 // Works on a copy in world metres. Exact repairs first (only vertices closer than the stated
 // gap are merged, everything else keeps its place). When the bodies overlap or a repair is not
 // possible, the surface is rebuilt on a grid ("voxel") and the grid spacing is reported.
-import {validateHydroGeometry} from "./hull-surface-validator.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
-import {inspectMeshIntersections} from "./mesh-intersections.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
-import {previewComponentMeshRepair} from "./mesh-repair.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {validateHydroGeometry} from "./hull-surface-validator.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {inspectMeshIntersections} from "./mesh-intersections.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {previewComponentMeshRepair} from "./mesh-repair.js?v=2de50623495ccb059754474b55a24fd868197ddf";
 
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];

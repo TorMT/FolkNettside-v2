@@ -1,10 +1,10 @@
-import {getThreeRuntime} from "../model/three-runtime.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
-import {crystalEditorPanelHTML} from "./crystal-editor-panel.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {getThreeRuntime} from "../model/three-runtime.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {crystalEditorPanelHTML} from "./crystal-editor-panel.js?v=2de50623495ccb059754474b55a24fd868197ddf";
 import {
   atomsPerCell,cellEdges,crystalPreset,crystalType,distance3,idealHoleCenters,
   listCrystalPresets,listCrystalTypes,replicateCrystal
-} from "./crystal-structures-core.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
-import {analyzeCrystal,applyCrystalEdits,bondPairs,closePackedPlaneSpecs,contactTriangles,coordinationPolyhedron,interstitialVoidPolyhedron,millerPlane,periodicImageSites,planeBoxPolygon,planeContactNetwork,polyhedronEdges,sitesNearPlane} from "./crystal-analysis.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+} from "./crystal-structures-core.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {analyzeCrystal,applyCrystalEdits,bondPairs,closePackedPlaneSpecs,contactTriangles,coordinationPolyhedron,interstitialVoidPolyhedron,millerPlane,periodicImageSites,planeBoxPolygon,planeContactNetwork,polyhedronEdges,sitesNearPlane} from "./crystal-analysis.js?v=2de50623495ccb059754474b55a24fd868197ddf";
 
 // Data colours, chosen to stay apart on the dark 3D background.
 const SPECIES_COLORS={

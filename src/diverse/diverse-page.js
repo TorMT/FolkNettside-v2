@@ -1,4 +1,4 @@
-import {hubHTML} from "../shell/hub-page.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {hubHTML} from "../shell/hub-page.js?v=2de50623495ccb059754474b55a24fd868197ddf";
 
 /** The Diverse page. A module in DIVERSE_MODULES must be in one of the groups. */
 export const DIVERSE_GROUPS=[

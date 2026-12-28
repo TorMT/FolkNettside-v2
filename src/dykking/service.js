@@ -1,11 +1,12 @@
 // The service guide for the club's own regulators (Apeks DST and XTX50): the page of Vedlikehold and Oppsett,
 // with the text of service-tekst.js, the 3D of service-scener.js and the drawings of service-art.js.
-import {esc} from "./dive-part.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
-import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
-import {TEXT,SOURCES,FAULTS,STOP,UNKNOWN} from "./service-tekst.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
-import {SCENES} from "./service-scener.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
-import {ART} from "./service-art.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
-import * as skjema from "./service-skjema.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {esc} from "./dive-part.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {TEXT,SOURCES,FAULTS,STOP,UNKNOWN} from "./service-tekst.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {SCENES} from "./service-scener.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {ART} from "./service-art.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import * as skjema from "./service-skjema.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import * as utskrift from "./service-verktoy.js?v=2de50623495ccb059754474b55a24fd868197ddf";
 
 const LEAD="Apeks DST og XTX50: ta fra hverandre, vaske, sette sammen og prøve.";
 export const NOTES=[
@@ -72,6 +73,7 @@ export const GUIDES=[
   tab("sammen","Sette sammen og prøve","Sette sammen og prøve",
     "Tynn hinne Christo-Lube MCG-111 på nye O-ringer, tørk av det som synes. Membraner og eksosventil smøres ikke. Manualene ber ikke om fett på ventilsetet eller filteret.",
     [...run("C",8,13),...run("D",9,17),...run("F",1,6)],FIRST,{C8:"1. trinn (DST)",D9:"2. trinn (XTX50)",F1:"Sluttprøve"},{faults:true}),
+  {id:"utskrift",name:"Skriv ut verktøy",model:FIRST,poster:FIRST,custom:utskrift,steps:[]},
   {id:"skjema",name:"Serviceskjema",model:FIRST,poster:FIRST,custom:skjema,steps:[]}
 ];
 export const guideOf=id=>GUIDES.find(guide=>guide.id===id)||GUIDES[0];
@@ -92,7 +94,7 @@ function stepHTML(step,i){
 /** The source codes named in the steps of a tab, written out with links. */
 export function sourcesOf(guide){
   const named=guide.steps.map(step=>textOf(step.id).kilde||"").join(" ");
-  const codes=Object.keys(SOURCES).filter(code=>guide.custom?["XTX","DST","DAN","BRUK"].includes(code):named.includes(`[${code}]`));
+  const codes=Object.keys(SOURCES).filter(code=>guide.custom?["XTX","DST",...guide.id==="skjema"?["DAN"]:[],"BRUK"].includes(code):named.includes(`[${code}]`));
   return `<section class="dy-oppsett-end dy-service-sources"><h3>Kilder</h3><p>Sidetall er de manualen selv oppgir. Sjekk at utgaven passer din modell og årgang.</p>
     <ul>${codes.map(code=>`<li><b>${code}</b> <a href="${esc(SOURCES[code][1])}" target="_blank" rel="noopener">${esc(SOURCES[code][0])}</a></li>`).join("")}</ul></section>`;
 }

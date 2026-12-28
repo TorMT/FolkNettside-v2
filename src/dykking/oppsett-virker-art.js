@@ -1,6 +1,6 @@
 // The cut-through drawings of "Slik virker det": the two stages, diaphragm against piston, the gauges,
 // two cylinders and the three ways to carry them. They show the principle, not any maker's part.
-import {figure,word,leader,spring,arrow,INK,LINE} from "./figur-stil.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {figure,word,leader,spring,arrow,INK,LINE} from "./figur-stil.js?v=2de50623495ccb059754474b55a24fd868197ddf";
 
 const edge=`stroke="${LINE}" stroke-width="1.6"`;
 const bubble=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#bfe6ff" fill-opacity=".18" stroke="#d8f0ff" stroke-width="1.4"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.22}" fill="#fff"/>`;

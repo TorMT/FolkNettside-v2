@@ -81,7 +81,7 @@ async function register(){
   // What this first load fetched went past the worker.
   registration.active?.postMessage({type:"folk-adopt",
     urls:performance.getEntriesByType("resource").map(entry=>entry.name)});
-  const {refreshSaved}=await import("../settings/offline-store.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed");
+  const {refreshSaved}=await import("../settings/offline-store.js?v=2de50623495ccb059754474b55a24fd868197ddf");
   await refreshSaved();
 }
 

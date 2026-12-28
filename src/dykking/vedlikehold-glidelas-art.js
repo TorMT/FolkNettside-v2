@@ -1,6 +1,6 @@
 // The six things the workshop does with a zip, drawn as one sheet: the same piece of suit in every
 // frame, seen at an angle, with the tool that does the work.
-import {figure,word,arrow,LINE,INK} from "./figur-stil.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {figure,word,arrow,LINE,INK} from "./figur-stil.js?v=2de50623495ccb059754474b55a24fd868197ddf";
 
 const edge=`stroke="${LINE}" stroke-width="1.3"`;
 /** The plane of the suit: u along the zip, v across it, h up from the fabric. */

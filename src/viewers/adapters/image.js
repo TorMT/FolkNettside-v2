@@ -1,4 +1,4 @@
-import {escapeHTML,previewContentURL} from "../utils.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {escapeHTML,previewContentURL} from "../utils.js?v=2de50623495ccb059754474b55a24fd868197ddf";
 export async function render(container,resource){
   const path=previewContentURL(resource);
   if(!path)throw new Error("Bildet mangler adresse.");

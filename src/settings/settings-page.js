@@ -1,5 +1,5 @@
-import {readSpaceMouseSettings} from "../model/spacemouse-settings.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
-import {accountMessage} from "./messages.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {readSpaceMouseSettings} from "../model/spacemouse-settings.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {accountMessage} from "./messages.js?v=2de50623495ccb059754474b55a24fd868197ddf";
 const SECTIONS=[
   ["appearance","Utseende"],
   ["connections","Konto og tilkoblinger"],

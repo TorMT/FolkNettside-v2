@@ -1,7 +1,7 @@
 import {
   THEME_ROLES,autoAssignTheme,kMeansPalette,normalizeTheme,
   themeContrastReport,themeCss,themeJSON,themeRegistrySnippet
-} from "./theme-studio-core.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+} from "./theme-studio-core.js?v=2de50623495ccb059754474b55a24fd868197ddf";
 
 const ROLE_LABELS={
   primary:"Hovedfarge",

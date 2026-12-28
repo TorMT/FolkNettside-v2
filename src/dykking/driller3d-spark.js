@@ -1,6 +1,6 @@
 // The frog kick and the flutter kick in 3D, over a sand bottom. The texts come from driller-andre.js.
-import {diver,cam,SUITS} from "./driller3d-felles.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
-import {createWash,createSilt,createDashes,createLabel} from "./driller3d-effekt.js?v=f17afcd727fff844f86840eda46643b0f8d3f1ed";
+import {diver,cam,SUITS} from "./driller3d-felles.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {createWash,createSilt,createDashes,createLabel} from "./driller3d-effekt.js?v=2de50623495ccb059754474b55a24fd868197ddf";
 
 /** How high the diver's hips are: about half a metre over the bottom. */
 const HEIGHT=-1.8;
