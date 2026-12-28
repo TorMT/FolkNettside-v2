@@ -1,6 +1,7 @@
 // What the 3D shows for a printable tool: where the caliper goes, the tool with the reader's numbers on the
 // mat, its test piece, and a tool that fits the drawn regulator doing its step. Same bench, engine and
 // camera work as the rest of the service guide. Scene positions are metres; the solids are millimetres.
+import {SECONDS} from "./service-modeller.js";
 import {SCENES,MODEL,PARTS1,PARTS2} from "./service-scener.js";
 import {extrude,loft,merge,arc,rect,circle} from "./service-verktoy-mesh.js";
 import {solids,valid,hookSize,faceSize,cradleSize,jawSize,pinSize,seatSize,standSize,pegAt,pocketAt,plates,TRAY1,TRAY2,TAGS} from "./service-verktoy-former.js";
@@ -69,7 +70,7 @@ function solo(T,engine,tool,values,clearance,part){
   const room=Math.max(.012,Math.max(w,d)*.06);
   return {studio:true,have:[MAT,NAME],hold:.01,
     cam:{az:part==="prove"?-18:0,el:46,pad:1.08,min:.09,box:[[MID[0]-w/2-room,TOP,MID[1]-d/2-room],[MID[0]+w/2+room,TOP+h,MID[1]+d/2+room]]},
-    tag:part==="prove"?[{part:NAME,text:"Prøvebit: sjekk passformen før du skriver ut hele"}]:LABELS[tool.id](p,clearance).map(([text,xyz],i)=>({part:`l${i}`,text,pos:at(xyz)}))};
+    tag:part==="prove"?[{part:NAME,text:"Prøvebit: sjekk passformen før du skriver ut hele"}]:(tool.label||LABELS[tool.id])(p,clearance).map(([text,xyz],i)=>({part:`l${i}`,text,pos:at(xyz)}))};
 }
 
 /* ---------- where to measure ---------- */
@@ -122,10 +123,14 @@ const WHERE={
   brett1:{pw:{part:"Endekappe",mid:[-.046,0,0],u:Z,v:Y,span:57},pd:{part:"Endekappe",mid:[-.046,0,0],u:Y,v:Z,span:57}},
   brett2:{pw:{part:"Dusjknapp",mid:[0,0,.03],u:X,v:Z,span:48},pd:{part:"Dusjknapp",mid:[0,0,.03],u:Y,v:Z,span:48}}
 };
-export const measured=(tool,key)=>Boolean(WHERE[tool.id]?.[key]);
+const whereOf=(tool,key)=>(tool.where||WHERE[tool.id])?.[key];
+export const measured=(tool,key)=>Boolean(whereOf(tool,key));
+export const usable=tool=>Boolean(tool.use||USE[tool.id]);
+/** The step of the guide where a tool of one second stage is used. */
+const stepScene=tool=>SECONDS[tool.second].pack.scenes()[tool.use.step];
 
 function measureAt(T,engine,tool,values,key){
-  const spot=WHERE[tool.id][key],field=tool.fields.find(item=>item.key===key),value=valid(tool,values)[key];
+  const spot=whereOf(tool,key),field=tool.fields.find(item=>item.key===key),value=valid(tool,values)[key];
   const V=a=>new T.Vector3(...a);
   const u=V(spot.u),v=V(spot.v),w=u.clone().cross(v);
   const shown=[spot.part,...spot.also||[]];
@@ -181,6 +186,15 @@ function swap(T,engine,id,old,matrix){
   return {...scene,calm:during?(during[0]+during[1])/2:scene.calm,tools:scene.tools.map(item=>item===own?{...item,parts:[NAME]}:item)};
 }
 let TOOL=null;
+/** A tool of one second stage, in the step of that stage's own guide. */
+function useOwn(T,engine,tool){
+  const {old,also=[],fit,frame:[x,y,z,origin]}=tool.use,scene=stepScene(tool),[[,mesh]]=solids(tool,fit,.2);
+  const high=mesh.v.reduce((top,p)=>Math.max(top,p[2]),0);
+  engine.add(NAME,[{geometry:geometry(T,mesh,place(T,x,y,z,origin(high))),...PLA}]);
+  const own=scene.tools.find(item=>item.parts.includes(old)),during=own.during||own.show;
+  return {...scene,calm:during?(during[0]+during[1])/2:scene.calm,tag:(scene.tag||[]).filter(item=>item.part!==old&&!also.includes(item.part)),
+    tools:scene.tools.filter(item=>!item.parts.some(part=>also.includes(part))).map(item=>item===own?{...item,parts:[NAME]}:item)};
+}
 const ground=(T,engine,names)=>names.filter(name=>engine.has(name));
 const away=(part,from,at)=>({part,from,at});
 
@@ -286,6 +300,7 @@ const BENCH="+dykking-service-verktoy+dykking-service-smaadeler";
 const SECOND=new Set(["front","vugge","pinne","sete","brett2"]);
 /** The GLB files a view needs. The two stages share part names, so never both at once. */
 export function modelFor(tool,view,key){
+  if(tool.second&&(view==="mal"||view==="bruk"))return stepScene(tool).model;
   if(view==="mal"){
     const part=WHERE[tool.id][key].part;
     // Endekappe, the vise and the handle are in the first stage's set; covers and tube in the second's.
@@ -299,7 +314,7 @@ export function sceneFor(T,engine,{tool,view,values,clearance,key}){
   TOOL=tool;
   if(view==="mal")return measureAt(T,engine,tool,values,key);
   if(view==="bruk"){
-    const made=USE[tool.id](T,engine);
+    const made=tool.use?useOwn(T,engine,tool):USE[tool.id](T,engine);
     // Parts that are set in place here keep their own colour; the guide's scenes keep their mark.
     return {studio:true,...made.arrow?.length?{}:{plain:true},...made};
   }

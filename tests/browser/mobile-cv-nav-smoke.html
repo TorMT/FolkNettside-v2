@@ -30,7 +30,8 @@ try{
    check(menu.querySelector('[data-go="'+route+'"]'),"Missing mobile menu route "+route);
  }
  btn('#mobile-more-menu [data-go="/cv"]').click();
- await wait(()=>btn("main.cv-page"));
+ // The loading state is also main.cv-page, so wait for the content itself.
+ await wait(()=>btn("main.cv-page .cv-main"));
  check(btn(".cv-main")&&btn(".cv-side"),"CV main/side content missing");
  check(btn("main.cv-page a[href^='mailto:']"),"CV email action missing");
  check(btn("main.cv-page a[href*='linkedin.com']"),"CV LinkedIn link missing");

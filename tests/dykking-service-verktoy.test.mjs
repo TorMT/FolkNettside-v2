@@ -1,9 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {useThree,inspect,stl,zip,threeMF} from "../src/dykking/service-verktoy-mesh.js";
-import {TOOLS,toolOf,solids,defaults,valid,hookSize,faceSize,cradleSize,jawSize,pinSize,seatSize,pocketAt,plates,TRAY1} from "../src/dykking/service-verktoy-former.js";
+import {TOOLS,toolOf} from "../src/dykking/service-verktoy-liste.js";
+import {solids,defaults,valid,hookSize,faceSize,cradleSize,jawSize,pinSize,seatSize,pocketAt,plates,TRAY1} from "../src/dykking/service-verktoy-former.js";
 import {html,endHTML,viewHTML,readme,bundle,NOTICE} from "../src/dykking/service-verktoy.js";
-import {GUIDES} from "../src/dykking/service.js";
+import {gaugeSize,postSize,cupSize,clampSize} from "../src/dykking/service-verktoy-andre.js";
+import {SECONDS} from "../src/dykking/service-modeller.js";
+import {GUIDES,guidesFor} from "../src/dykking/service.js";
 import {TEXT} from "../src/dykking/service-tekst.js";
 
 useThree(await import("../src/vendor/three/three-full.min.js"));
@@ -128,9 +131,31 @@ test("the download holds STL, 3MF and a readme with the notice",()=>{
 test("the tab is part of the guide, every step it points to exists, and it renders without holes",()=>{
   assert.ok(GUIDES.some(guide=>guide.id==="utskrift"));
   for(const tool of TOOLS)for(const [step,tab] of tool.steps){
-    assert.ok(TEXT[step],`${tool.id}: ${step}`);
-    assert.ok(GUIDES.find(guide=>guide.id===tab)?.steps.some(item=>item.id===step),`${tool.id}: ${step} i ${tab}`);
+    assert.ok(tool.second||TEXT[step],`${tool.id}: ${step}`);
+    assert.ok((tool.second?guidesFor("dst",tool.second):GUIDES).find(guide=>guide.id===tab)?.steps.some(item=>item.id===step),`${tool.id}: ${step} i ${tab}`);
   }
   for(const out of [html(),endHTML(),viewHTML()])assert.doesNotMatch(out,/undefined|NaN|\[object/);
   assert.match(html(),/eksempel, mål selv/);assert.match(endHTML(),/Skal ikke skrives ut/);
+});
+
+test("the tools of the other second stages match the numbers within 0,05 mm",()=>{
+  const p={d:80,rim:3,lift:2.5},bridge=made("armmaler",p),s=gaugeSize(p,.2);
+  const under=points(bridge,q=>q[2]>.29&&q[2]<7.71).filter(q=>Math.abs(q[0])<s.long/2-s.foot+.01&&q[1]<6);
+  near(hi(under,1)-inspect(bridge).min[1],2.5,"høyde over kanten");
+  near(postSize({bore:10,reach:30},.2).d,9.6,"stolpe");near(inspect(made("b6",{reach:30})).max[2],38,"stolpe høyde");
+  const cup=points(made("cyklonpress",{d:69,wall:2.4,deep:18}),q=>q[2]>10),c=cupSize({d:69,wall:2.4,deep:18},.2);
+  near(Math.max(...cup.map(q=>Math.hypot(q[0],q[1]))),34.3,"kopp ute");near(Math.min(...cup.map(q=>Math.hypot(q[0],q[1]))),c.ri,"kopp inne");
+  const hole=points(made("jetholder",{d:21}),q=>q[2]>.55&&q[2]<9.45&&Math.hypot(q[0],q[1])<12);
+  near(Math.min(...hole.map(q=>Math.hypot(q[0],q[1]))),clampSize({d:21},.2).r,"holder");
+  const ring=points(made("xl4ring",{bcd:70,width:4,height:3,count:3}),q=>q[2]>7.2&&q[1]>25);
+  near((hi(ring,1)+lo(ring,1))/2,35,"tapp sirkel");near(hi(ring,0)-lo(ring,0),3.6,"tapp diameter");
+});
+
+test("a tool of one second stage takes the place of the steel tool in that stage's step",()=>{
+  for(const tool of TOOLS.filter(item=>item.second)){
+    const scene=SECONDS[tool.second].pack.scenes()[tool.use.step];
+    assert.ok(scene?.tools?.some(item=>item.parts.includes(tool.use.old)),tool.id);
+    assert.ok(tool.steps.some(([step])=>step===tool.use.step),tool.id);
+    assert.deepEqual(Object.keys(valid(tool,tool.use.fit)).filter(key=>tool.use.fit[key]!==undefined&&valid(tool,tool.use.fit)[key]!==tool.use.fit[key]),[],`${tool.id}: målene er utenfor grensene`);
+  }
 });
