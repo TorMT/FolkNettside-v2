@@ -23,6 +23,7 @@ const ROUTES={
   "/dykking/vedlikehold":["dykking"],
   "/dykking/service":["dykking"],
   "/dykking/drakt":["dykking"],
+  "/dykking/reservedeler":["dykking"],
   "/dykking/oppsett":["dykking"],
   "/dykking/forstehjelp":["dykking"],
   "/dykking/teknikk":["dykking"],
