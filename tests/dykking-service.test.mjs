@@ -14,7 +14,11 @@ function nodes(name){
 }
 const partsOf=model=>new Set(model.split("+").flatMap(name=>[...nodes(name)]));
 
+<<<<<<< HEAD
 const OTHER=Object.keys(MODELS).filter(model=>model!=="dst"&&!MODELS[model].own); // models with their own guide have their own test
+=======
+const OTHER=Object.keys(REPLACED);
+>>>>>>> feat/dykking-regB
 const ALL=[...Object.entries(SCENES),...OTHER.flatMap(model=>Object.entries(tekScenes(model)).map(([id,scene])=>[`${model} ${id}`,scene]))];
 
 test("every part a scene names is in its model",()=>{

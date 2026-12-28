@@ -355,8 +355,9 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
   function makeArrows(){
     clearGroup(arrows);
     // Arrows keep about the same size on screen, however close the camera is.
-    const k=clamp(goal.d/1.8,.3,1.2);
+    const base=clamp(goal.d/1.8,.3,1.2);
     for(const arrow of [step.arrow].flat().filter(Boolean)){
+      const k=base*(arrow.size||1);
       const group=new T.Group(),material=new T.MeshBasicMaterial({color:ACCENT,depthTest:false,transparent:true});
       const head=new T.Mesh(new T.ConeGeometry(.018*k,.048*k,20),material);
       if(arrow.around){
