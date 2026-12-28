@@ -1,11 +1,11 @@
 // The scenes with a diver: what the hands do, where the camera stands and what is said under the picture.
 // The ids are those of the equipment guide; the things seen without a diver are in bruk3d-stilleben.js.
-import {diver,at,look,cam,comma} from "./driller3d-felles.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {legsFor} from "./driller3d-redning-scene.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {createLights,createRings} from "./driller3d-redning-scene.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {createGlow} from "./driller3d-effekt.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {builder,partsOf,createBeam,createPanel,glowSprite,rounded,words,buoy,flagA,AMBER} from "./bruk3d-ting.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {STILLEBEN} from "./bruk3d-stilleben.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {diver,at,look,cam,comma} from "./driller3d-felles.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {legsFor} from "./driller3d-redning-scene.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {createLights,createRings} from "./driller3d-redning-scene.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {createGlow} from "./driller3d-effekt.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {builder,partsOf,createBeam,createPanel,glowSprite,rounded,words,buoy,flagA,AMBER} from "./bruk3d-ting.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {STILLEBEN} from "./bruk3d-stilleben.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
 
 /** Named places for the hands. A state holds how much of each it wants, so it can glide between them. */
 const PLACES=["rest","a","b","c","d"],TARGETS=["chest","face","mid","handR","handL","hip","legs","mate","spot","own"];

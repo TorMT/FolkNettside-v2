@@ -1,6 +1,6 @@
 // The last test after a repair, and the repair log. The log is kept in this browser only, and is
 // printed on its own.
-import {esc} from "./dive-part.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {esc} from "./dive-part.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
 
 export const STORE="folk.dykk.draktlogg";
 export const SUIT=[["eier","Eier"],["drakt","Drakt (merke og modell)"],["serie","Serienummer"]];

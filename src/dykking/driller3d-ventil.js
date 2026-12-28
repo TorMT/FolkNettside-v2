@@ -1,5 +1,5 @@
 // Out, in, over to the backup, clear it and back, in 3D. The texts come from driller-andre.js.
-import {diver,at,hand,look,cam,SUITS} from "./driller3d-felles.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {diver,at,hand,look,cam,SUITS} from "./driller3d-felles.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
 
 export const ventil3d={
   id:"ventil",crew:[SUITS[0]],

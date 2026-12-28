@@ -1,8 +1,8 @@
 // What the FSR, Legend and MK17 guides share: the tabs they make, and the scenes' bench. Each model has its
 // own text (service-<x>-tekst.js) and scenes (service-<x>-scener.js).
-import {SOURCES} from "./service-tekst.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {scene,tool,names,KIT,MANOMETER,up} from "./service-scener.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {esc} from "./dive-part.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {SOURCES} from "./service-tekst.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {scene,tool,names,KIT,MANOMETER,up} from "./service-scener.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {esc} from "./dive-part.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
 
 export const step=(navn,gjor,se,feil,kilde,merk)=>({navn,gjor,se,feil,kilde,merk});
 

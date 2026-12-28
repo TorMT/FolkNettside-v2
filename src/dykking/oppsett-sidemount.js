@@ -1,5 +1,5 @@
 // Guide 3: two separate cylinders along the sides. H is the diver's right (-X in the model).
-import {from} from "./oppsett-enkel.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {from} from "./oppsett-enkel.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
 
 const HARNESS=["Sele","Ryggplate","Bakstykke","Vinge","Strikk rygg","Inflator"];
 const side=s=>[`Flaske ${s}`,`Kran ${s}`,`Bånd ${s}`,`Karabin ${s}`,`Halssnor ${s}`];

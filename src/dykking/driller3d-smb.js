@@ -1,7 +1,7 @@
 // Sending up a buoy in 3D, from 9 m to the surface. The texts and Boyle's law come from driller-smb.js.
-import {diver,hand,cam,SUITS,comma} from "./driller3d-felles.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {buoyLitres,START,FILL,CAPACITY} from "./driller-smb.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {createCord,createMarks} from "./driller3d-effekt.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {diver,hand,cam,SUITS,comma} from "./driller3d-felles.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {buoyLitres,START,FILL,CAPACITY} from "./driller-smb.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {createCord,createMarks} from "./driller3d-effekt.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
 
 /** Height of the water above the diver's hips, in metres. */
 export const TOP=9;
@@ -135,6 +135,7 @@ function props(T,{sea}){
       mid.x+=(1-e.surfaced)*Math.sin(clock*2.2)*.04*clamp(s.lift);
       cord.update([from,from.clone().lerp(mid,.5),mid,mid.clone().lerp(to,.5),to]);
       marks.group.visible=s.marks>.5;
+      if(marks.group.visible)marks.keepIn(camera);
     },
     dispose(){bag.dispose();spool.dispose();cord.dispose();marks.dispose();mouth.geometry.dispose();mouthMaterial.dispose()},
   };

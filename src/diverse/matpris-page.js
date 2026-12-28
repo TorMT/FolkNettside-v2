@@ -1,5 +1,5 @@
-import {pageHead,stateMessage} from "../shell/page-parts.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {compareMatprisEan,groupProductsByEan,searchMatpris,matprisBackendAvailable} from "./matpris-api.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {pageHead,stateMessage} from "../shell/page-parts.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {compareMatprisEan,groupProductsByEan,searchMatpris,matprisBackendAvailable} from "./matpris-api.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
 
 const money=value=>value>0
   ?new Intl.NumberFormat("nb-NO",{style:"currency",currency:"NOK"}).format(value)

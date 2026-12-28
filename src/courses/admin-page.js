@@ -1,8 +1,8 @@
-import {escapeHTML as esc} from "../viewers/utils.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {checkCourseAdmin,saveCourseLabel,deleteCourseLabel} from "../platform/folk-course-admin.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {getFolkAccountSnapshot,initializeFolkAccount} from "../platform/folkside-auth.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {accountMessage} from "../settings/messages.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {stateMessage} from "../shell/page-parts.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {escapeHTML as esc} from "../viewers/utils.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {checkCourseAdmin,saveCourseLabel,deleteCourseLabel} from "../platform/folk-course-admin.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {getFolkAccountSnapshot,initializeFolkAccount} from "../platform/folkside-auth.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {accountMessage} from "../settings/messages.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {stateMessage} from "../shell/page-parts.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
 
 const ERRORS=[
   [/^FolkNet metadata HTTP (\d+)/,"Tjeneren svarte med en feil (HTTP $1)."],

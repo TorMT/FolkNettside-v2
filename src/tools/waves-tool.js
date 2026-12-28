@@ -1,9 +1,9 @@
-import {pageHead} from "../shell/page-parts.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {pageHead} from "../shell/page-parts.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
 /** Bølger og svingninger: linear waves and a system with one degree of freedom. */
-import {DEFAULTS,parseNumber,solveWave,solveSystem,solveHarmonic,timeResponse,timeWindow} from "./waves-core.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {num,scaled,length} from "./waves-format.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {mountWaveScene,mountChart,dlfSpec} from "./waves-view.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {getKaTeX} from "../vendor/katex.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {DEFAULTS,parseNumber,solveWave,solveSystem,solveHarmonic,timeResponse,timeWindow} from "./waves-core.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {num,scaled,length} from "./waves-format.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {mountWaveScene,mountChart,dlfSpec} from "./waves-view.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {getKaTeX} from "../vendor/katex.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
 
 // The style sheet belongs to this page only, so it is fetched with the module.
 if(typeof document!=="undefined"&&!document.querySelector("link[data-waves]"))await new Promise(done=>{

@@ -1,9 +1,9 @@
 // The rebreather in 3D: the gas going round as dots, the counterlungs pumping with the breath, the faint
 // diver wearing it. The page's loop calls draw(seconds).
-import {createDiver,loadThree} from "./dykker3d.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {underWater} from "./water-light.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {MOUTH,CANISTER,PATHS,SENSORS,VENT} from "./rebreather-model.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {PIECES,shownIn} from "./rebreather-data.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {createDiver,loadThree} from "./dykker3d.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {underWater} from "./water-light.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {MOUTH,CANISTER,PATHS,SENSORS,VENT} from "./rebreather-model.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {PIECES,shownIn} from "./rebreather-data.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
 
 const URL_=new URL("../../assets/models/dykking-rebreather.glb",import.meta.url).href;
 export const PERIOD=5.2;

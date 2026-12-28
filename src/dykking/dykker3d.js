@@ -3,7 +3,7 @@
 export const RIG_URL=new URL("../../assets/models/dykking-dykker-rigg.glb",import.meta.url).href;
 
 let three=null,bytes=null;
-export const loadThree=()=>three||=import("../vendor/three/three-full.min.js?v=71310071537ab16ed64798d79eac7598647afd19").catch(error=>{three=null;throw error});
+export const loadThree=()=>three||=import("../vendor/three/three-full.min.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371").catch(error=>{three=null;throw error});
 const loadBytes=()=>bytes||=fetch(RIG_URL).then(r=>{if(!r.ok)throw new Error(`Fant ikke modellen (${r.status})`);return r.arrayBuffer()}).catch(error=>{bytes=null;throw error});
 
 export const SHAPES=["apen","grep","flat","ok","peker"];
@@ -90,6 +90,61 @@ class Diver{
     if(this.shape[side]===shape)return;
     this.shape[side]=shape;
     for(const s of SHAPES)for(const mesh of this.meshes[`Hand ${s} ${side}`]||[])mesh.visible=s===shape;
+  }
+
+  /**
+   * Draws the diver in a few pieces instead of one for every part: all that follows a bone becomes one skin, with the
+   * colours in the corners. For scenes with several divers. The hands, the loose second stages and the glass stay on
+   * their own. Parts matching `apart` become a skin of their own, found under their names in `meshes`, so they can still
+   * be shown and hidden. Call before the materials are changed and the diver is posed.
+   */
+  join(apart=/$^/){
+    const {T,V}=this,model=this.meshes.Drakt[0],{skeleton,bindMatrix}=model,bones=skeleton.bones;
+    this.group.updateMatrixWorld(true);
+    // Corner in the skin's own frame from corner in the frame of bone i, both at rest.
+    const back=bones.map((_,i)=>skeleton.boneInverses[i].clone().multiply(bindMatrix).invert());
+    const loose=new Set(this.valves.flatMap(holder=>{const list=[];holder.traverse(o=>list.push(o));return list}));
+    // The metal, the soft and the hard, and the face, which is not woven.
+    const looks={metall:[.37,.56],myk:[.79,.05],hard:[.56,.06],ansikt:[.6,0]},lots={},sets={};
+    for(const [name,list] of Object.entries(this.meshes))for(const mesh of list){
+      const {material:m,geometry:g}=mesh;
+      if(loose.has(mesh)||m.transparent||name.startsWith("Hand "))continue;
+      let up=mesh,face=false;
+      while(up&&!up.isBone){face||=/^Ansikt/.test(nameOf(up));up=up.parent}
+      const own=mesh.isSkinnedMesh,at=own?0:bones.indexOf(up);
+      if(at<0)continue;
+      const look=(apart.test(name)?"for seg ":"")+(face?"ansikt":m.metalness>=.2?"metall":m.roughness>=.65?"myk":"hard");
+      (sets[look]||=new Set()).add(name);
+      const lot=lots[look]||={position:[],normal:[],color:[],skinIndex:[],skinWeight:[],index:[]};
+      const move=own?back[0].clone().multiply(mesh.skeleton.boneInverses[mesh.skeleton.bones.indexOf(bones[0])]).multiply(mesh.bindMatrix)
+        :back[at].clone().multiply(up.matrixWorld.clone().invert()).multiply(mesh.matrixWorld);
+      const turn=new T.Matrix3().getNormalMatrix(move),v=V(),first=lot.position.length/3,{position:p,normal:n,skinIndex:si,skinWeight:sw}=g.attributes;
+      for(let i=0;i<p.count;i++){
+        v.fromBufferAttribute(p,i).applyMatrix4(move);lot.position.push(v.x,v.y,v.z);
+        v.fromBufferAttribute(n,i).applyMatrix3(turn).normalize();lot.normal.push(v.x,v.y,v.z);
+        lot.color.push(m.color.r,m.color.g,m.color.b);
+        if(own)for(const part of ["getX","getY","getZ","getW"]){
+          lot.skinIndex.push(bones.indexOf(mesh.skeleton.bones[si[part](i)]));lot.skinWeight.push(sw[part](i));
+        }else{lot.skinIndex.push(at,0,0,0);lot.skinWeight.push(1,0,0,0)}
+      }
+      for(let i=0;i<g.index.count;i++)lot.index.push(first+g.index.getX(i));
+      // The node stays, since places are measured from it; only its picture is gone.
+      mesh.layers.disableAll();
+    }
+    this.joined=Object.entries(lots).map(([look,lot])=>{
+      const geometry=new T.BufferGeometry();
+      for(const name of ["position","normal","color"])geometry.setAttribute(name,new T.Float32BufferAttribute(lot[name],3));
+      geometry.setAttribute("skinIndex",new T.Uint16BufferAttribute(lot.skinIndex,4));
+      geometry.setAttribute("skinWeight",new T.Float32BufferAttribute(lot.skinWeight,4));
+      geometry.setIndex(lot.index);
+      const [roughness,metalness]=looks[look.split(" ").at(-1)],skin=new T.SkinnedMesh(geometry,new T.MeshStandardMaterial({vertexColors:true,roughness,metalness}));
+      skin.name=look.endsWith("ansikt")?"Ansikt samlet":`Samlet ${look}`;skin.frustumCulled=false;
+      model.parent.add(skin);skin.position.copy(model.position);skin.quaternion.copy(model.quaternion);skin.scale.copy(model.scale);
+      skin.updateMatrixWorld(true);skin.bind(skeleton,bindMatrix);
+      if(look.startsWith("for seg "))for(const name of sets[look])this.meshes[name].push(skin);
+      return skin;
+    });
+    return this;
   }
 
   /** Position in the water, breathing, legs and head. Call before asking for anchors. */

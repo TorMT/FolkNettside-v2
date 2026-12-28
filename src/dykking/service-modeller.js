@@ -1,17 +1,17 @@
 // Which first and second stage the service page is about, and the guides as they read for that choice.
-import {esc} from "./dive-part.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {STAGES} from "./vedlikehold-service.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {TEXT,FAULTS,STOP,UNKNOWN,SOURCES} from "./service-tekst.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {SCENES} from "./service-scener.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {tekText,tekFaults,tekStop,tekUnknown} from "./service-tek-tekst.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {tekScenes,REPLACED} from "./service-scener-flere.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {G260} from "./service-g260-scener.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {MK25} from "./service-mk25-tekst.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {guidesOf,partsHTMLOf} from "./service-rega.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import * as fsr from "./service-fsr-scener.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import * as legend from "./service-legend-scener.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import * as mk17 from "./service-mk17-scener.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {GENERAL,SECOND_SAYS} from "./service-vask.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {esc} from "./dive-part.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {STAGES} from "./vedlikehold-service.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {TEXT,FAULTS,STOP,UNKNOWN,SOURCES} from "./service-tekst.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {SCENES} from "./service-scener.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {tekText,tekFaults,tekStop,tekUnknown} from "./service-tek-tekst.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {tekScenes,REPLACED} from "./service-scener-flere.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {G260} from "./service-g260-scener.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {MK25} from "./service-mk25-tekst.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {guidesOf,partsHTMLOf} from "./service-rega.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import * as fsr from "./service-fsr-scener.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import * as legend from "./service-legend-scener.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import * as mk17 from "./service-mk17-scener.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {GENERAL,SECOND_SAYS} from "./service-vask.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
 
 /* The two choices of the page. The guides of service.js are written for the DST and the XTX50; every other
    stage is a `pack` that swaps the steps about it for its own text, 3D, faults and sources.

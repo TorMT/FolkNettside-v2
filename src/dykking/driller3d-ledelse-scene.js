@@ -1,8 +1,8 @@
 // What the leading drills have besides the divers: compass, tracks, lines, the lit bottom, the quay.
-import {createCord,createLabel,createArrow} from "./driller3d-effekt.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {COURSE,CURRENT,START,GOAL,LANES,SIGHT,circleAt,circleObject,lineObject,heading,degrees,ROLES} from "./driller-ledelse.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {PAR1,DECK,SEAT,SEAT_TURN} from "./driller3d-ledelse.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {createKai} from "./driller3d-kai.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {createCord,createLabel,createArrow} from "./driller3d-effekt.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {COURSE,CURRENT,START,GOAL,LANES,SIGHT,circleAt,circleObject,lineObject,heading,degrees,ROLES} from "./driller-ledelse.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {PAR1,DECK,SEAT,SEAT_TURN} from "./driller3d-ledelse.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {createKai} from "./driller3d-kai.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
 
 /** Keeps what was made, so it can all be thrown away at once. */
 function kit(T,sea){
@@ -263,6 +263,14 @@ export function shoreProps(T,{sea,cast}){
       boards.forEach(b=>b.group.visible=b===card);
       card.update([Math.round(s.kl),s.look>.5,s.call>.5,s.send>.5,s.o2>.5,s.home>.95].join(),s,small);
       card.place(camera,-1,small?.28:.3);
+      // The name over the bubbles moves out from under the board.
+      if(names[0].visible){
+        const tag=names[0],middle=card.group.position.clone().applyMatrix4(camera.matrixWorldInverse),size=card.group.scale;
+        tag.position.set(PAR1[0],.55,PAR1[1]);
+        const at=tag.position.clone().applyMatrix4(camera.matrixWorldInverse),near=-middle.z/-at.z;
+        const right=(middle.x+size.x/2)/near+tag.scale.x/2+.1,low=(middle.y-size.y/2)/near-tag.scale.y/2;
+        if(at.x<right&&at.y>low)tag.position.addScaledVector(V(1,0,0).applyQuaternion(camera.quaternion),right-at.x);
+      }
     },
     dispose(){kai.dispose();k.dispose()},
   };

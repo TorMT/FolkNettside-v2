@@ -1,7 +1,7 @@
 // One movement for every page change, with the View Transitions API. A browser without it only brings the
 // new page in (data-enter); with reduced motion nothing moves. The look is in assets/motion.css.
-import {PRIMARY_NAV,SECONDARY_NAV} from "./navigation.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {isStartRoute} from "./start-route.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {PRIMARY_NAV,SECONDARY_NAV} from "./navigation.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {isStartRoute} from "./start-route.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
 
 const ORDER=[...PRIMARY_NAV,...SECONDARY_NAV].map(item=>item.id);
 /** Addresses that belong under a menu entry with another name. */

@@ -1,7 +1,7 @@
 // The buddy check, the lift and the tow in 3D. The texts come from driller-redning.js.
-import {diver,hand,at,cam,SUITS,comma} from "./driller3d-felles.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {createQuay,legsFor,limpLegs,createLights,createRings,showGear,createManikin,createOxygen} from "./driller3d-redning-scene.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {createArrow,createMarks,createLabel} from "./driller3d-effekt.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {diver,hand,at,cam,SUITS,comma} from "./driller3d-felles.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {createQuay,legsFor,limpLegs,createLights,createRings,showGear,createManikin,createOxygen} from "./driller3d-redning-scene.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {createArrow,createMarks,createLabel} from "./driller3d-effekt.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
 
 /** Bends neck and head toward the belly after the pose is set, and keeps the mouth with them. */
 function nod(d,V,spot,angle){
@@ -173,6 +173,7 @@ export const loft3d={
       update(pose,s,clock,camera){
         own.set({wing:s.mine},clock);theirs.set({wing:s.vest},clock);
         const {hips,head,mouth}=pose.extra,length=s.fart/8*.6;
+        marks.keepIn(camera);
         arrow.update(hips.clone().add(new V(-.55,-.15,.1)),hips.clone().add(new V(-.55,-.15+length,.1)));
         shout.sprite.visible=s.wave>.5;shout.sprite.position.copy(head).add(new V(0,.3,0));
         // What the hand is doing just now.

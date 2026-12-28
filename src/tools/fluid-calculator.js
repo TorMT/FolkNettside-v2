@@ -1,5 +1,5 @@
-import {pageHead,stateMessage} from "../shell/page-parts.js?v=71310071537ab16ed64798d79eac7598647afd19";
-import {FLUIDS,fluidProperties} from "./fluid-properties.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {pageHead,stateMessage} from "../shell/page-parts.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {FLUIDS,fluidProperties} from "./fluid-properties.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
 
 function card(label,value,unit,description){
   return `<div class="tool-result-card"><span>${label}</span><p><strong>${value}</strong> <small>${unit}</small></p><em>${description}</em></div>`;

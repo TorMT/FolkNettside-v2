@@ -1,4 +1,4 @@
-import {escapeHTML,previewContentURL} from "../utils.js?v=71310071537ab16ed64798d79eac7598647afd19";
+import {escapeHTML,previewContentURL} from "../utils.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
 export async function render(container,resource){
   const path=previewContentURL(resource);
   if(!path)throw new Error("Lydfilen mangler adresse.");
