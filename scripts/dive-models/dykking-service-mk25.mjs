@@ -29,7 +29,9 @@ const body=join(
   R([[.0072,.0318],[.022,.0318],[.022,.047],[.019,.050],[.0118,.050],[.0118,.040],[.0072,.040]]),
   at(lathe([[.0055,-.0318],[.0112,-.0318],[.0112,-.019],[.0055,-.019],[.0055,-.0318]],{seg:48,round:.0006}),{p:[.027,0,0]}),
   aim(lathe([[.0042,0],[.0085,0],[.0085,.0055],[.0042,.0055],[.0042,0]],{seg:32,round:.0006}),HPDIR,[.027,HPDIR[1]*.0195,HPDIR[2]*.0195]),
-  thread(-.0055,.0005,.0196,.0016,.0007)
+  thread(-.0055,.0005,.0196,.0016,.0007),
+  // The ledge the seat spring stands on.
+  R([[.0046,.0316],[.0073,.0316],[.0073,.0324],[.0046,.0324]],.0001,48)
 );
 
 /* ---------- cap, swivel and its retainer ---------- */
@@ -49,10 +51,13 @@ const retainer=join(R([[.0032,-.0604],[.0112,-.0604],[.012,-.0594],[.012,-.0558]
   thread(-.047,-.0405,.0053,.0012,.0003));
 
 /* ---------- piston ---------- */
-const piston=R([[.0026,-.022],[.0168,-.022],[.0186,-.0214],[.0186,-.0207],[.0166,-.0205],[.0166,-.0185],[.0186,-.0183],[.0186,-.0172],[.0166,-.017],[.0166,-.015],[.0186,-.0148],
+const piston=R([[.0026,-.022],[.0168,-.022],[.0186,-.0214],[.0186,-.0207],[.0166,-.0205],[.0166,-.0185],[.0186,-.0183],
   [.0186,-.0138],[.0174,-.013],[.0042,-.013],[.0042,.0282],[.0033,.030],[.0029,.030],[.0026,.0288]],.0002);
-const pistonRings=join(oring(-.0195,.0177,.0012),oring(-.016,.0177,.0012));
-const bushing=R([[.0044,-.013],[.0062,-.013],[.0064,-.0085],[.0044,-.0085]],.0003,40);
+const headRing=oring(-.0195,.0177,.0012);
+/* On the stem side of the head, outwards from it: the second O-ring, the black conical bushing, the small light sleeve. */
+const stemSideRing=oring(-.012,.0053,.001);
+const bushing=R([[.0043,-.011],[.0067,-.011],[.0054,-.0078],[.0043,-.0078]],.0003,40);
+const sleeve=R([[.0043,-.0078],[.0052,-.0078],[.0052,-.0058],[.0043,-.0058]],.0002,40);
 const mainSpring=spring(-.0113,.0093,.0107,.0016,5);
 const water=R([[.0068,-.0096],[.0132,-.0096],[.0132,.0108],[.0068,.0108]],.0004,48);
 
@@ -62,10 +67,10 @@ const stemRing=oring(.01715,.0054,.0013);
 const ledge=R([[.0044,.0188],[.0066,.0188],[.0066,.022],[.0058,.022],[.0058,.0207],[.0044,.0207]],.0002,40);
 
 /* ---------- seat side ---------- */
-const seat=R([[0,.033],[.0046,.033],[.0046,.0337],[.0063,.0337],[.0063,.0355],[.005,.0357],[.005,.037],[.0063,.0372],[.0063,.0386],[0,.0386]],.0003,48);
-const seatRing=oring(.03635,.0057,.0009);
-const seatSpring=spring(.0393,.0428,.0043,.0008,3.5);
-const spacer=disc(.0435,.0449,.0069,.0022);
+const seat=R([[0,.033],[.0038,.033],[.0038,.0353],[.0063,.0353],[.0063,.036],[.005,.0362],[.005,.0375],[.0063,.0377],[.0063,.0425],[0,.0425]],.0003,48);
+const seatRing=oring(.03685,.0057,.0009);
+const seatSpring=spring(.0329,.0347,.0052,.0008,2.5);
+const spacer=join(disc(.0427,.0436,.0069,.0022),disc(.044,.0449,.0069,.0022));
 const screw=join(R([[0,.045],[.0062,.045],[.0062,.0532],[.0029,.0532],[.0029,.0488],[0,.0488]],.0003,40),thread(.0455,.0528,.0063,.0014,.0005));
 const seatRetainer=join(R([[.0073,.040],[.011,.040],[.011,.050],[.012,.0505],[.012,.0572],[.011,.058],[.0045,.058],[.0045,.0545],[.0073,.0545]],.0003,56),thread(.0405,.049,.011,.0016,.0006));
 const endCap=R([[.0125,.0505],[.0165,.0505],[.0165,.0615],[.0145,.064],[0,.064],[0,.0602],[.0125,.0602]],.0008,56);
@@ -102,7 +107,7 @@ const file=out("mk25");
 await D.write(file,[
   ["Hus",body,chrome],["Kappe",cap,chrome],["Svivel",swivel,chrome],["O-ring svivel",swivelRings,greyRing],["Skive svivel",swivelWasher,brass],["Svivelholder",retainer,steel],
   ["Plugger",plugs,chrome],["Plugg topp",topPlug,chrome],["O-ring plugger",plugRings,black],["HP-plugg",hpPlug,chrome],
-  ["Stempel",piston,{color:"#c9d3da",metalness:.9,roughness:.22}],["O-ring stempel",pistonRings,greyRing],["Stammefôring",bushing,white],["Hovedfjær",mainSpring,steel],
+  ["Stempel",piston,{color:"#c9d3da",metalness:.9,roughness:.22}],["O-ring stempel",headRing,greyRing],["O-ring fôring",stemSideRing,greyRing],["Stammefôring",bushing,black],["Hylse",sleeve,white],["Hovedfjær",mainSpring,steel],
   ["Skive",washer,brass],["O-ring stamme",stemRing,greyRing],["Skive med kant",ledge,white],
   ["Høytrykkssete",seat,seatLook],["O-ring HP-sete",seatRing,greyRing],["Setefjær",seatSpring,steel],["Avstandsskive",spacer,brass],["Justeringsskrue",screw,brass],["Seteholder",seatRetainer,chrome],
   ["Endedeksel",endCap,plastic],
@@ -112,7 +117,7 @@ await D.write(file,[
   /* the faces where a scratch ruins the part */
   ["Knivegg",oring(.02995,.0031,.00048),red],
   ["Flate stempelboring",join(oring(-.0224,.019,.0004),oring(-.0118,.019,.0004)),red],
-  ["Flate seteboring",oring(.0322,.0072,.0005),red]
+  ["Flate seteboring",oring(.0388,.0072,.0005),red]
 ]);
 
 /* The main spring is squeezed when the piston closes: one more shape, the end against the head moved

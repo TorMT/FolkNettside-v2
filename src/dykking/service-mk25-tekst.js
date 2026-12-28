@@ -50,25 +50,25 @@ export const MK25_TEXT={
   C2:step("Filterholder, fjær og filter","På DIN: løsne filterholderen med 5/32\" unbrako og ta ut holderen, fjæra, filteret og O-ringen.","Farge og belegg på filteret tyder på vann eller rust fra flasken.","Stikke metall gjennom filteret for å få det ut.",APART,"På bøyle er det 1\" pipe på mutteren, så stjerneskive, filter og O-ring. Bøylen er ikke tegnet."),
   C3:step("DIN-kobling og endedeksel","Skru ut DIN-koblingen med 6 mm unbrako, ta av rattet, salen og O-ringen mot huset. Ta så av det svarte endedekselet.","O-ringsporet i huset er uten riper.","Miste salen eller O-ringen uten å se hvor de satt.",APART),
   C4:step("Løsne seteholderen","Hold i håndtaket og løsne seteholderen med skiftenøkkelen.","Nøkkelen har godt tak på flatene.","Bruke tang og skade holderen.",APART,"Tidlige MK20 har i stedet 3/8\" unbrako."),
-  C5:step("Seteholder, sete og fjær ut","Skru ut seteholderen. HP-setet med O-ring, fjæra og skivene kommer ut.","Se på avtrykket etter eggen i setet. Boringen setet sitter i skal være uten riper.","Miste en skive, eller lirke i boringen med stål.",APART),
+  C5:step("Seteholder, sete og fjær ut","Skru ut seteholderen. De tynne skivene, HP-setet med O-ring og til slutt fjæra kommer ut.","Se på avtrykket etter eggen i setet. Boringen setet sitter i skal være uten riper.","Miste en skive, eller lirke i boringen med stål.",APART),
   C6:step("Justeringsskruen ut: med klokka","Justeringsskruen sitter inni seteholderen. Med 5/32\" unbrako skrus den MED klokka for å komme ut. Det er motsatt av det du er vant til.",
     "Skruen går lett. Gjør den ikke det, stopp og se hvilken vei du vrir.","Vri mot klokka med makt, slik du ville løsnet en vanlig skrue.",APART,"3D viser skruen som går ut på innsiden av holderen. Veiledningen oppgir bare dreieretningen."),
   C7:step("Kappen av","Hold i håndtaket og skru kappen med svivelen av huset med universalverktøyet. Trekk dem fra hverandre for hånd.","Ikke vri skjevt: stempelet står ennå inni.","Rørtang på svivelen.",APART,"Universalverktøyet er tegnet forenklet."),
-  C8:step("Stempel og fjær ut","Ta stempelet og fjæra forsiktig ut. Stammeforingen følger stempelet.","Kniveggen må ikke røre noe på vei ut. Legg stempelet rett på mykt underlag. Se over boringen hodet glir i.","Legge stempelet med eggen ned, eller holde det i eggen.",APART),
-  C9:step("Stamme-O-ringen ut","Med den butte enden av messingpirkeren skyver du O-ringpakken (skive, O-ring, skive med leppe) ut av huset, mot setesiden.","Alle tre delene er ute, og boringen er uten riper.","Bruke spiss ende eller stål, eller skyve feil vei.",APART),
+  C8:step("Stempel og fjær ut","Ta stempelet og fjæra forsiktig ut. O-ringen på stammesiden, den svarte fôringen og den lille hylsa følger stempelet.","Kniveggen må ikke røre noe på vei ut. Legg stempelet rett på mykt underlag. Se over boringen hodet glir i.","Legge stempelet med eggen ned, eller holde det i eggen.",APART),
+  C9:step("Stamme-O-ringen ut","Med den butte enden av messingpirkeren skyver du O-ringpakken (to skiver og en O-ring) ut av huset, mot setesiden.","Alle tre delene er ute, og boringen er uten riper.","Bruke spiss ende eller stål, eller skyve feil vei.",APART),
   C10:step("Svivelholderen","Skru svivelholderen ut av kappen med 7/32\" unbrako, og ta av svivelen, skiven og O-ringene.","O-ringsporene på tappen og inni svivelen er hele.","Miste skiven.",APART),
 
   M1:step("Svivel på kappen","Etter rengjøring: se over og smør O-ringene og skiven. Sett svivelen på kappen og trekk svivelholderen til 8 Nm (manualen 2003; 70 in-lb) med 7/32\" unbrako.",
     "Svivelen går lett rundt. O-ringene her er dynamiske og skal ha riktig smøring.","Tørre O-ringer i svivelen.",K("7")),
   M2:step("O-ringpakken på verktøyet","Smør O-ringen som en dynamisk tetning. Træ pakken på monteringsverktøyet: skiven med leppe først, inn mot verktøyets skulder, så O-ringen, så den flate skiven.",
-    "Leppen ligger som på figuren i veiledningen. O-ringen er merket for årlig bytte.","Snu skiven med leppe.",K(7),"Veiledningen merker én del i pakken for bytte; her er det tegnet som O-ringen. Kontroller mot figuren."),
-  M3:step("Inn i huset","Skyv pakken på plass i huset med verktøyet.","Skivene og O-ringen sitter rett i bunnen, ingen ting er klemt.","Trykke skjevt så O-ringen skjæres.",K(7),"3D setter den inn fra setesiden, samme vei som den tas ut. Se figuren."),
+    "Leppen ligger som på figuren i veiledningen. O-ringen er merket for årlig bytte.","Snu skiven med leppe.",K(7)),
+  M3:step("Inn i huset","Skyv pakken inn i huset fra setesiden med verktøyet.","Skivene og O-ringen sitter rett i bunnen, ingen ting er klemt.","Trykke skjevt så O-ringen skjæres.",K(7)),
   M4:step("Snu verktøyet","Vri verktøyet lett, trekk det ut, snu det og sett det inn igjen. Nå styrer det stempelet gjennom stamme-O-ringen.","O-ringpakken ble liggende da verktøyet kom ut.","Sette stempelet inn uten verktøyet. Da kan eggen skjære opp O-ringen og selv bli skadet.",K(7),"Verktøyets form er tegnet forenklet."),
-  M5:step("Gjør klar stempelet","Sett nye, smurte O-ringer på stempelet (to stykker, se figuren). Træ på stammeforingen og så hovedfjæra.","O-ringene ligger i sporene uten vridning. Eggen er hel, se med lupe.","Rulle O-ringen over eggen uten å passe på, eller bruke de gamle.",K(8),"3D viser begge O-ringene på hodet. Plassen til den andre er usikker."),
+  M5:step("Gjør klar stempelet","Sett en ny, smurt O-ring på stempelhodet. På stammesiden træs den andre nye, smurte O-ringen, så den svarte koniske fôringen, den lille lyse hylsa og hovedfjæra.","O-ringene ligger i sporene uten vridning. Eggen er hel, se med lupe.","Rulle O-ringen over eggen uten å passe på, eller bruke de gamle.",K(8)),
   M6:step("Stempelet inn","Skyv stempelet med fjæra inn i huset mens monteringsverktøyet holdes på plass.","Det går lett og uten hakk. Kniveggen har ikke truffet kanter.","Ta ut verktøyet for tidlig, eller presse stempelet skjevt.",K(8)),
   M7:step("Kappen på","Skru kappen med svivelen på huset mens verktøyet fortsatt står i.","Gjengene tar lett for hånd.","Kryssgjenge, eller å ha tatt ut verktøyet først.",K("7–13")),
   M8:step("Trekk til kappen","Hold i håndtaket og trekk huset mot kappen med universalverktøyet.","Kappen ligger helt inn mot huset. Veiledningen oppgir ikke noe moment.","Finne på et tall, eller slå på verktøyet.",K("7–13")),
-  M9:step("Sete, fjær og skive inn","Ta ut monteringsverktøyet. Legg inn nytt HP-sete med ny, smurt HP-O-ring, så fjæra og skiven.","Setet og O-ringen byttes hvert år. Setets myke flate vender mot kniveggen.","Snu setet, eller sette inn det gamle.",K(9),"Kontroller rekkefølgen på fjær og skiver mot figuren. Når verktøyet skal ut, står ikke med ord. Tidlige MK20 har andre skiver."),
+  M9:step("Fjær, sete og skiver inn","Ta ut monteringsverktøyet. Legg inn i huset i denne rekkefølgen: fjæra, nytt HP-sete med ny, smurt HP-O-ring, så de tynne skivene.","Setet og O-ringen byttes hvert år. Setets myke flate vender mot kniveggen.","Snu setet, eller sette inn det gamle.",K(9),"Når verktøyet skal ut, står ikke med ord. Tidlige MK20 har andre skiver."),
   M10:step("Justeringsskruen inn: mot klokka","Sett justeringsskruen i seteholderen med 5/32\" unbrako. Den strammes MOT klokka.","Skruen går lett inn.","Vri med klokka og tro at den sitter.",K(9),"Motsatt av vanlige skruer."),
   M11:step("Seteholderen i huset","Skru i seteholderen og trekk til 15 Nm (manualen 2003; 130 in-lb).","Holderen går på for hånd før du bruker moment.","Skjev gjenge eller for hardt trukket.",K("7–13")),
   M12:step("DIN-koblingen","Sett smurt O-ring mot huset, så salen, rattet og koblingen. Trekk til 30 Nm (manualen 2003; 266 in-lb) med 6 mm unbrako.","O-ringen ligger i sporet. På bøyle skal mutteren også ha 30 Nm.","Trekke uten momentnøkkel.",K("7–13")),
@@ -127,15 +127,15 @@ const NAMES={byttes:["O-ringen i stamme-pakningen (s. 7)","To O-ringer til stemp
   beholdes:["Stempel","Fjærer","Hus","Kappe","Svivel- og seteholder"]};
 export const partsHTML=()=>`<section class="dy-oppsett-end dy-service-parts"><h3>Deler i MK25: byttes og beholdes</h3><p>Slik veiledningen fra 2003 merker dem (s. 2 og 7–11). Deler merket med lupe ses over og byttes ved behov. MK25 EVO og nyere kan ha andre deler.</p>
     <div>${[["byttes","Byttes hvert år"],["beholdes","Beholdes når kontrollen er god"]].map(([cat,title])=>`<div class="is-${cat}"><h4>${title}</h4><ul>${NAMES[cat].map(name=>`<li>${esc(name)}</li>`).join("")}</ul></div>`).join("")}</div>
-    <p>${esc(NAMES.smores[0])}. Vi har ikke søkt opp butikk for delesett til MK25: spør en Scubapro-forhandler.</p></section>`;
+    <p>${esc(NAMES.smores[0])}. Delesettet for MK20 og MK25 har nummer 10.750.045. EVO og nitroxutgaven kan ha eget sett.</p></section>`;
 
 const SOURCES={MK25:["Scubapro Repair Guide MK 25/MK 20 First Stages, 2003 (ligger på en tredjeparts nettside)","https://www.angelofarina.it/Public/Scubapro/Scubapro%20MK20-MK25%20Repair%20Guide.pdf"]};
 const UNKNOWN=[
   "Veiledningen er fra 2003. MK25 EVO og nyere utgaver kan ha andre deler, tall og verktøy.",
   "Scubapros veiledning har ingen feiltabell og ingen vaskeoppskrift.",
   "Den oppgir ikke moment for kappen mot huset, grense for kryp, eller hvilken vei justeringsskruen øker trykket.",
-  "Den oppgir dreieretning bare for justeringsskruen. Pilene på de andre gjengene i 3D viser vanlig høyregjenge.",
-  "3D-tegningene er forenklet og ikke i målestokk. Verktøyene, plassen til den andre stempel-O-ringen og skivene bak setet må kontrolleres mot figurene.",
+  "Dreieretning viser den for seteholderen, kappen og justeringsskruen. Pilene på de andre gjengene i 3D viser vanlig høyregjenge.",
+  "3D-tegningene er forenklet og ikke i målestokk. Verktøyenes form må kontrolleres mot figurene.",
   "Oksygenvasken bygger på EIGA og CGA, ikke på Scubapro. [CGA] er utgaven fra 1985."
 ];
 const STOP_ROWS=[
@@ -153,7 +153,7 @@ const NOTES=[
   "Regulatoren holder deg i live: er du i tvil, stopp.",
   "Veiledningen er for teknikere ved autoriserte verksteder. Gjør du det selv, kan garantien ryke.",
   "Feil kan gi fri strøm, luftstans under vann eller brann i oksygen.",
-  "Veiledningen oppgir dreieretning bare for justeringsskruen. Ellers viser pilene vanlig høyregjenge.",
+  "Seteholder og kappe løsnes mot klokka og strammes med klokka. Justeringsskruen går motsatt vei. Ellers viser pilene vanlig høyregjenge.",
   "«Mot klokka» betyr sett fra den siden verktøyet står på."
 ];
 const CLEAN_LINK=`<section class="dy-oppsett-end"><h3>Vask og feil</h3><p>Scubapros veiledning har verken feiltabell eller vaskeoppskrift. Vasken på siden er den generelle.</p>

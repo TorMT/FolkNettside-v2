@@ -8,25 +8,25 @@ const GLB="dykking-service-mk25",MODEL=GLB+KIT;
 export const TRAVEL=.003;
 
 const PARTS=["Hus","Kappe","Svivel","O-ring svivel","Skive svivel","Svivelholder","Plugger","Plugg topp","O-ring plugger","HP-plugg",
-  "Stempel","O-ring stempel","Stammefôring","Hovedfjær","Skive","O-ring stamme","Skive med kant","Høytrykkssete","O-ring HP-sete","Setefjær","Avstandsskive",
+  "Stempel","O-ring stempel","O-ring fôring","Stammefôring","Hylse","Hovedfjær","Skive","O-ring stamme","Skive med kant","Høytrykkssete","O-ring HP-sete","Setefjær","Avstandsskive",
   "Justeringsskrue","Seteholder","Endedeksel","O-ring hus","Sal","DIN-kobling","DIN-ratt","Filter","Filterfjær","Filterholder","O-ring DIN","Knivegg"];
-const CUTS=["Hus","Kappe","Svivel","Svivelholder","Stempel","Stammefôring","Hovedfjær","Seteholder","Justeringsskrue","Endedeksel","Sal","DIN-kobling","DIN-ratt",
+const CUTS=["Hus","Kappe","Svivel","Svivelholder","Stempel","Stammefôring","Hylse","Hovedfjær","Seteholder","Justeringsskrue","Endedeksel","Sal","DIN-kobling","DIN-ratt",
   "Filterholder","Høytrykkssete","Setefjær","Avstandsskive"];
 /* With the piston, spring and small parts whole in the opened housing, each keeps its own colour and can be told apart. */
 const HOUSING=["Hus","Kappe","Svivel","Endedeksel","Seteholder","Svivelholder","Sal","DIN-kobling","DIN-ratt","Filterholder"];
 const RED=["Knivegg","Flate stempelboring","Flate seteboring"];
 /** What the guide marks as replaced every year. */
-export const MK25_REPLACED=["O-ring stamme","O-ring stempel","Høytrykkssete","O-ring HP-sete","Filter"];
+export const MK25_REPLACED=["O-ring stamme","O-ring stempel","O-ring fôring","Høytrykkssete","O-ring HP-sete","Filter"];
 
 /* ---------- where each part lies on the mat: [width, height] as it lies, then rows from the back ---------- */
 const SIZE={"Plugger":[.014,.07],"Plugg topp":[.014,.012],"O-ring plugger":[.012,.064],"HP-plugg":[.014,.014],"Filterholder":[.014,.006],"Filterfjær":[.012,.007],"Filter":[.012,.012],
   "O-ring DIN":[.02,.003],"DIN-kobling":[.023,.04],"DIN-ratt":[.047,.016],"Sal":[.038,.004],"O-ring hus":[.019,.003],"Endedeksel":[.014,.033],
   "Seteholder":[.019,.024],"Justeringsskrue":[.009,.014],"Avstandsskive":[.004,.014],"Setefjær":[.006,.01],"Høytrykkssete":[.007,.013],"O-ring HP-sete":[.003,.013],
   "Kappe":[.057,.046],"Svivel":[.016,.062],"O-ring svivel":[.013,.021],"Skive svivel":[.003,.025],"Svivelholder":[.021,.024],
-  "Stempel":[.052,.037],"O-ring stempel":[.007,.038],"Stammefôring":[.006,.013],"Hovedfjær":[.03,.025],"Skive":[.003,.013],"O-ring stamme":[.004,.013],"Skive med kant":[.005,.013]};
+  "Stempel":[.052,.037],"O-ring stempel":[.004,.038],"O-ring fôring":[.003,.013],"Stammefôring":[.005,.014],"Hylse":[.003,.011],"Hovedfjær":[.03,.025],"Skive":[.003,.013],"O-ring stamme":[.004,.013],"Skive med kant":[.005,.013]};
 const ROWS=[[.035,["Plugger","O-ring plugger","Plugg topp","HP-plugg","Filterholder","O-ring DIN","Filterfjær","Filter","DIN-kobling","DIN-ratt","Sal","O-ring hus","Endedeksel"]],
-  [.11,["Seteholder","Justeringsskrue","Avstandsskive","Setefjær","Høytrykkssete","O-ring HP-sete","Kappe","Svivel","O-ring svivel","Skive svivel","Svivelholder"]],
-  [.18,["Stempel","O-ring stempel","Stammefôring","Hovedfjær","Skive","O-ring stamme","Skive med kant"]]];
+  [.11,["Seteholder","Justeringsskrue","Avstandsskive","O-ring HP-sete","Høytrykkssete","Setefjær","Kappe","Svivel","O-ring svivel","Skive svivel","Svivelholder"]],
+  [.18,["Stempel","O-ring stempel","O-ring fôring","Stammefôring","Hylse","Hovedfjær","Skive","O-ring stamme","Skive med kant"]]];
 const FLOOR=-.123,GAP=.009;
 export const MAT={};
 for(const [z,row] of ROWS){
@@ -41,7 +41,7 @@ const BENCH={"Matte":[.005,-.127,.1]},BOX=[[-.165,-.118,0],[.175,-.04,.2]];
 const spec={model:MODEL,parts:PARTS,cuts:CUTS,bench:BENCH,box:BOX};
 const HPDIR=[0,.5,-.866];
 const HANDLE=tool("Arbeidshåndtak",[.027,.0105,-.0182],HPDIR);
-const DIN=["DIN-kobling","DIN-ratt"],CAP=["Kappe","Svivel","O-ring svivel","Skive svivel","Svivelholder"],PISTON=["Stempel","O-ring stempel","Stammefôring","Knivegg"];
+const DIN=["DIN-kobling","DIN-ratt"],CAP=["Kappe","Svivel","O-ring svivel","Skive svivel","Svivelholder"],PISTON=["Stempel","O-ring stempel","O-ring fôring","Stammefôring","Hylse","Knivegg"];
 const STACK=["Skive med kant","O-ring stamme","Skive"];
 /* Where things are held while they are worked on away from the body. */
 const SCREWAT=[.02,-.065,0],CAPAT=[-.02,-.075,0],PISTONAT=[0,-.075,0],TOOLAT=[.01,-.07,0];
@@ -62,8 +62,8 @@ const G={
   din:[{turn:thread("DIN-kobling",down,[.027,-.072,0],{radius:.022,turns:3,tools:[tool("Unbrako stor",[.027,-.058,0],down)]}),parts:DIN,along:[0,-.035,0]},
     {parts:"Sal",along:[0,-.02,.03]},{parts:"O-ring hus",along:[0,-.012,.04]}],
   endcap:[{parts:"Endedeksel",along:[.03,0,0]}],
-  seat:[{turn:retainerTurn(3),parts:["Seteholder","Justeringsskrue"],along:[.05,0,0]},{parts:"Avstandsskive",along:[.035,0,0]},{parts:"Setefjær",along:[.04,0,0]},
-    {parts:["Høytrykkssete","O-ring HP-sete"],along:[.05,0,0]}],
+  seat:[{turn:retainerTurn(3),parts:["Seteholder","Justeringsskrue"],along:[.05,0,0]},{parts:"Avstandsskive",along:[.03,0,0]},
+    {parts:["Høytrykkssete","O-ring HP-sete"],along:[.025,0,0]},{parts:"Setefjær",along:[.016,0,0]}],
   cap:[{turn:capTurn(3),parts:CAP,along:[-.035,0,0]}],
   piston:[{parts:PISTON,along:[-.075,0,0]},{parts:"Hovedfjær",along:[-.045,.035,0]}],
   stack:[{parts:STACK,along:[.055,0,0]}],
@@ -94,7 +94,7 @@ const whole=(cam,tag=[])=>still({cut:false,cam,tag});
 /* ---------- how it works ---------- */
 const INSIDE={az:0,el:5,box:[[-.064,-.066,-.01],[.066,.05,.01]]};
 const air=(from,to)=>({from:[...from,.004],to:[...to,.004],size:.42});
-const CLOSING=["Stempel","O-ring stempel","Stammefôring","Knivegg"];
+const CLOSING=["Stempel","O-ring stempel","O-ring fôring","Stammefôring","Hylse","Knivegg"];
 const closing=(made,at)=>Object.assign(made,{path:CLOSING.map(part=>({part,points:[[0,0,0],[TRAVEL,0,0]],at})),morph:[{part:"Hovedfjær",from:0,to:1,at}],hold:3.6,calm:1});
 const working=({cam=INSIDE,tag,arrow=[],cut=HOUSING})=>{
   const made=still({keep:["Vann",...RED],red:["Knivegg"],cam,tag});
@@ -191,10 +191,10 @@ Object.assign(out,{
 }
 /* M5: what goes on the piston before it goes in. */
 {
-  const off=offs(["Stempel","Knivegg"],PISTONAT),on=["O-ring stempel","Stammefôring","Hovedfjær"];
+  const off=offs(["Stempel","Knivegg"],PISTONAT),on=["O-ring stempel","O-ring fôring","Stammefôring","Hylse","Hovedfjær"];
   const made=scene({...spec,parts:PARTS},{place:{...laid(["plugs","hp","filter","din","endcap","seat","cap"]),...Object.fromEntries(on.map(name=>[name,MAT[name]]))},off,way:-1,items:[
-    {parts:"O-ring stempel",start:PISTONAT,along:[-.035,0,0]},{parts:"Stammefôring",start:PISTONAT,along:[.055,0,0]},{parts:"Hovedfjær",start:PISTONAT,along:[.062,0,0]}],
-    green:["O-ring stempel"],red:["Knivegg"],cut:[],cam:{az:20,el:22,box:[[-.07,-.1,-.02],[.09,-.05,.03]]},tag:[greased("Fett på O-ringene","O-ring stempel"),{part:"Knivegg",text:"Ikke rør"}]});
+    {parts:"O-ring stempel",start:PISTONAT,along:[-.035,0,0]},{parts:"O-ring fôring",start:PISTONAT,along:[.042,0,0]},{parts:"Stammefôring",start:PISTONAT,along:[.05,0,0]},{parts:"Hylse",start:PISTONAT,along:[.057,0,0]},{parts:"Hovedfjær",start:add(PISTONAT,[.024,0,0]),along:[.038,0,0]}],
+    green:["O-ring stempel","O-ring fôring"],red:["Knivegg"],cut:[],cam:{az:20,el:22,box:[[-.07,-.1,-.02],[.09,-.05,.03]]},tag:[greased("Fett på O-ringene","O-ring stempel"),{part:"Knivegg",text:"Ikke rør"}]});
   out.M5=made;
 }
 /* M6: the piston in, over the tool that is held in the body. */
@@ -219,7 +219,7 @@ out.M8=say(capScene([{turn:capTurn(.125)}],{tag:[{part:"Hus",text:"Moment er ikk
 {
   const seatParts=["Høytrykkssete","O-ring HP-sete","Setefjær","Avstandsskive"],lying=["plugs","hp","filter","din","endcap"];
   const made=scene({...spec,parts:[...PARTS,"Styreverktøy"]},{place:{...laid(lying),...Object.fromEntries(["Seteholder","Justeringsskrue",...seatParts].map(name=>[name,MAT[name]]))},
-    off:{"Styreverktøy":[.05,-.06,0]},way:-1,items:[{parts:["Høytrykkssete","O-ring HP-sete"],along:[.055,0,0]},{parts:"Setefjær",along:[.045,0,0]},{parts:"Avstandsskive",along:[.04,0,0]}],
+    off:{"Styreverktøy":[.05,-.06,0]},way:-1,items:[{parts:"Setefjær",along:[.04,0,0]},{parts:["Høytrykkssete","O-ring HP-sete"],along:[.045,0,0]},{parts:"Avstandsskive",along:[.035,0,0]}],
     green:["O-ring HP-sete"],red:["Knivegg","Flate seteboring"],tools:[HANDLE],cam:{az:6,el:12,box:[[-.01,-.05,-.01],[.1,.03,.01]]},tag:[greased("Fett på HP-O-ringen","O-ring HP-sete")]});
   made.cut=CUTS.filter(name=>made.have.includes(name)&&!made.place[name]);
   made.in.push(...move("Styreverktøy","take",[.065,0,0],[0,.14]));

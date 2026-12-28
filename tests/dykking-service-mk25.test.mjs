@@ -63,3 +63,15 @@ test("the piston closes, stays clear of the tool and its edge is red",()=>{
   for(const id of ["M7","M8"])assert.ok(S[id].have.includes("Styreverktøy"),id);
   for(const name of MK25_REPLACED)assert.ok(S.Deler.red.includes(name)&&MAT[name],name);
 });
+
+test("the order along the axis is that of the figures",()=>{
+  const nodes=json("dykking-service-mk25"),mid=name=>{
+    const node=nodes.nodes.find(item=>item.name===name),position=nodes.accessors[nodes.meshes[node.mesh].primitives[0].attributes.POSITION];
+    const scale=node.scale?.[0]??1,shift=node.translation?.[0]??0,unit=position.normalized?1/32767:1;
+    return shift+scale*unit*(position.min[0]+position.max[0])/2;
+  };
+  const rising=names=>names.forEach((name,i)=>i&&assert.ok(mid(names[i-1])<mid(name),`${names[i-1]} before ${name}`));
+  rising(["O-ring stempel","O-ring fôring","Stammefôring","Hylse"]);
+  rising(["Skive","O-ring stamme","Skive med kant","Setefjær","O-ring HP-sete","Avstandsskive","Justeringsskrue"]);
+  rising(["Setefjær","Høytrykkssete","Avstandsskive"]);
+});
