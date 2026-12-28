@@ -100,7 +100,7 @@ const control=join(low_(join(rod_(-.0424,-.0314,.0026),rod_(-.0314,.030,.00095))
 
 await D.write(out("jetstream"),[
   ["Hus",caseShell,shell],["Membran",membrane,rubber],["Ribbedeksel",coverBody,black],["Skruer",screws,chrome],["Dusjfjær",buttonSpring,steel],["Dusjknapp",button,plastic],
-  ["Munnstykke",mouth,black],["Strips",strap,plastic],["Bryter",knob,orange],["Låseskive",washer,chrome],["O-ring bryter",knobRing,black],["Kam",cam,{color:"#d5dde2",metalness:.6,roughness:.35}],
+  ["Munnstykke",mouth,black],["Strips",strap,plastic],["Bryter",knob,{color:"#8b969d",roughness:.55}],["Låseskive",washer,chrome],["O-ring bryter",knobRing,black],["Kam",cam,{color:"#d5dde2",metalness:.6,roughness:.35}],
   ["Ventilhus",housing,{color:"#9aa9b3",metalness:.75,roughness:.34}],["O-ring stor",bigRing,black],["O-ring slangeende",faceRing,black],
   ["Filter",filter,{color:"#8a7a55",metalness:.4,roughness:.75}],["Ventilinnsats",insert,brass],["Gummihylse",sleeve(.0062),{color:"#a7452f",roughness:.55}],["Gummihylse åpen",sleeve(.0044),{color:"#a7452f",roughness:.55}],
   ["O-ring innsats",insertRing,black],["Mutter",nut,{color:"#c2a262",metalness:.6,roughness:.4}],["Stoppskrue",stopScrew,chrome],["Gummiskive",stopPad,rubber],
