@@ -10,6 +10,9 @@
 .dy-oppsett-stage{position:relative;overflow:hidden;min-height:0}
 .dy-oppsett-stage canvas,.dy-oppsett-stage img[data-poster]{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .dy-oppsett-stage canvas{opacity:0;touch-action:pan-y;cursor:grab}.dy-oppsett-stage.is-live canvas{opacity:1}
+/* The work mat fades into the page above and below, as it does at the sides. */
+:is(.dy-page-vedlikehold,.dy-page-service,.dy-page-drakt) .dy-oppsett-stage:not(.is-picture) :is(canvas,img[data-poster]){
+  -webkit-mask-image:linear-gradient(transparent,#000 8%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 80%,transparent)}
 .dy-oppsett-stage canvas:active{cursor:grabbing}
 .dy-oppsett-stage img[hidden]{display:none}
 .dy-oppsett-stage.is-art :is(canvas,img[data-poster]){visibility:hidden}

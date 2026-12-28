@@ -9,6 +9,7 @@ import {underWater} from "./water-light.js";
 // The repair guide of the dry suit also uses: path:[{part,points,at}] offsets a part passes through (a brush,
 // a roller, a slider); morph:[{part,from,to,at}] runs through the shapes the model holds for a part (latex
 // folding back); wipe:[{part,at}] draws a part a triangle at a time, in the order of the file (glue going on).
+// add() and copy() put in parts that are made in the page (the printable tools).
 const ACCENT=0xffb35c,RED=0xff3b30,GREEN=0x7fe0a8,FOV=30,TAN=Math.tan(FOV/2*Math.PI/180),DEG=Math.PI/180;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -84,11 +85,75 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
   // Everything in front of this plane is cut away from the parts a step names in `cut`.
   renderer.localClippingEnabled=true;
   const slice=new T.Plane(new T.Vector3(0,0,-1),0);
+  let studio=false;
   const parts=new Map(),extras=new T.Group(),arrows=new T.Group(),particles=new T.Group();
   root.add(extras,arrows,particles);
   let step=null,u=1,duration=2.4,since=9,playing=false,frame=0,last=0,visible=true,disposed=false,loaded=false,clock=0;
   let width=1,height=1,turnAz=0,turnEl=0,pending=null,layout=null,tags=[],body=null;
   const now={to:V(),az:0,el:0,d:3},goal={to:V(),az:0,el:0,d:3};
+
+  /** Makes one named part of the meshes: a pivot at their middle, and materials of its own. */
+  function adopt(name,meshes){
+    const box=new T.Box3();
+    for(const mesh of meshes)box.expandByObject(mesh);
+    const pivot=new T.Group(),centre=box.getCenter(V()),mats=new Map();
+    pivot.position.copy(centre);root.add(pivot);pivot.updateMatrixWorld(true);
+    for(const mesh of meshes){
+      pivot.attach(mesh);
+      const scale=mesh.getWorldScale(V()).x||1;
+      const own=material=>{
+        if(!mats.has(material)){
+          const copy=material.clone();copy.emissive=new T.Color(ACCENT);copy.emissiveIntensity=0;copy.side=T.DoubleSide;
+          underWater(copy,{unit:1/scale,light:0});
+          // The inside of a cut part gets one flat colour, so the section reads as solid.
+          const before=copy.onBeforeCompile,cut={value:0};
+          copy.userData.cut=cut;
+          copy.onBeforeCompile=(shader,r)=>{
+            before?.call(copy,shader,r);shader.uniforms.uCut=cut;
+            shader.fragmentShader="uniform float uCut;\n"+shader.fragmentShader.replace("#include <dithering_fragment>",
+              "#include <dithering_fragment>\nif(uCut>0.5&&!gl_FrontFacing)gl_FragColor.rgb=mix(vec3(.66,.66,.64),vec3(.4,.42,.43),step(.72,fract((gl_FragCoord.x+gl_FragCoord.y)/11.)));");
+          };
+          copy.userData.base={opacity:copy.opacity,transparent:copy.transparent,depthWrite:copy.depthWrite};
+          mats.set(material,copy);
+        }
+        return mats.get(material);
+      };
+      mesh.material=Array.isArray(mesh.material)?mesh.material.map(own):own(mesh.material);
+      if(isHose(name))mesh.geometry=mesh.geometry.clone();
+      if(studio)shade(name,mesh);
+    }
+    const size=box.getSize(V());
+    parts.set(name,{name,pivot,meshes,mats:[...mats.values()],centre,box,size,hose:isHose(name)?meshes[0]:null,flow:null});
+  }
+  const shade=(name,mesh)=>{
+    const flat=name.startsWith("Matte"),clear=[mesh.material].flat().some(material=>material.userData.base.transparent);
+    mesh.receiveShadow=flat||name.startsWith("Utskrift");mesh.castShadow=!flat&&!clear;
+  };
+  function remove(name){
+    const part=parts.get(name);
+    if(!part)return;
+    root.remove(part.pivot);parts.delete(name);
+    for(const mesh of part.meshes)mesh.geometry.dispose();
+    for(const material of part.mats)material.dispose();
+  }
+  /** A part from geometry in the model's coordinates: [{geometry,color,metalness,roughness}]. */
+  function add(name,list){
+    remove(name);
+    adopt(name,list.map(({geometry,...look})=>{const mesh=new T.Mesh(geometry,new T.MeshStandardMaterial(look));root.add(mesh);return mesh}));
+  }
+  /** A copy of a part as it is mounted, moved by `matrix`, under the name `as`. */
+  function copy(name,as,matrix){
+    const part=parts.get(name);
+    if(!part)return;
+    remove(as);
+    part.pivot.position.copy(part.centre);part.pivot.quaternion.identity();part.pivot.scale.setScalar(1);part.pivot.updateMatrixWorld(true);
+    adopt(as,part.meshes.map(mesh=>{
+      const geometry=mesh.geometry.clone().applyMatrix4(mesh.matrixWorld).applyMatrix4(matrix);
+      const look=[mesh.material].flat()[0].clone();
+      Object.assign(look,look.userData.base);
+      const made=new T.Mesh(geometry,look);root.add(made);return made;
+    }));
+  }
 
   async function load(){
     const loader=new T.GLTFLoader();loader.setMeshoptDecoder(T.MeshoptDecoder);
@@ -100,37 +165,7 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
       gltf.scene.updateMatrixWorld(true);
       gltf.scene.traverse(o=>{if(o.isMesh){const name=nameOf(o);(groups.get(name)||groups.set(name,[]).get(name)).push(o)}});
     }
-    for(const [name,meshes] of groups){
-      const box=new T.Box3();
-      for(const mesh of meshes)box.expandByObject(mesh);
-      const pivot=new T.Group(),centre=box.getCenter(V()),mats=new Map();
-      pivot.position.copy(centre);root.add(pivot);pivot.updateMatrixWorld(true);
-      for(const mesh of meshes){
-        pivot.attach(mesh);
-        const scale=mesh.getWorldScale(V()).x||1;
-        const own=material=>{
-          if(!mats.has(material)){
-            const copy=material.clone();copy.emissive=new T.Color(ACCENT);copy.emissiveIntensity=0;copy.side=T.DoubleSide;
-            underWater(copy,{unit:1/scale,light:0});
-            // The inside of a cut part gets one flat colour, so the section reads as solid.
-            const before=copy.onBeforeCompile,cut={value:0};
-            copy.userData.cut=cut;
-            copy.onBeforeCompile=(shader,r)=>{
-              before?.call(copy,shader,r);shader.uniforms.uCut=cut;
-              shader.fragmentShader="uniform float uCut;\n"+shader.fragmentShader.replace("#include <dithering_fragment>",
-                "#include <dithering_fragment>\nif(uCut>0.5&&!gl_FrontFacing)gl_FragColor.rgb=mix(vec3(.66,.66,.64),vec3(.4,.42,.43),step(.72,fract((gl_FragCoord.x+gl_FragCoord.y)/11.)));");
-            };
-            copy.userData.base={opacity:copy.opacity,transparent:copy.transparent,depthWrite:copy.depthWrite};
-            mats.set(material,copy);
-          }
-          return mats.get(material);
-        };
-        mesh.material=Array.isArray(mesh.material)?mesh.material.map(own):own(mesh.material);
-        if(isHose(name))mesh.geometry=mesh.geometry.clone();
-      }
-      const size=box.getSize(V());
-      parts.set(name,{name,pivot,meshes,mats:[...mats.values()],centre,box,size,hose:isHose(name)?meshes[0]:null,flow:null});
-    }
+    for(const [name,meshes] of groups)adopt(name,meshes);
     loaded=true;
     const first=pending;pending=null;
     if(first)show(...first);
@@ -552,7 +587,7 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
       }
       // Without movement the mark stays, so it is still clear what is new.
       const colour=step.red?.includes(name)?RED:step.green?.includes(name)?GREEN:ACCENT;
-      const glow=colour!==ACCENT?.75:lit.has(name)?.34:fresh.has(name)?(still()?.34:.5*pulse):0;
+      const glow=colour!==ACCENT?.75:lit.has(name)?.34:fresh.has(name)&&!step.plain?(still()?.34:.5*pulse):0;
       const cut=step.cut?.includes(name)&&!laid?1:0;
       const faint=ghost.has(name);
       for(const material of part.mats){
@@ -632,7 +667,6 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
   const draw=()=>{if(loaded&&!disposed){apply();render();queue()}};
 
   // A dark studio with soft boxes and real shadows, for small metal parts close up (the service guide).
-  let studio=false;
   function makeStudio(){
     studio=true;
     const room=new T.Scene(),pmrem=new T.PMREMGenerator(renderer);
@@ -646,10 +680,7 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
     renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
     key.position.set(.25,1,.35);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=5;key.shadow.bias=-.0004;key.shadow.normalBias=.0015;
     Object.assign(key.shadow.camera,{left:-.28,right:.28,top:.28,bottom:-.28,near:.4,far:1.8});key.shadow.camera.updateProjectionMatrix();
-    for(const part of parts.values())for(const mesh of part.meshes){
-      const flat=part.name==="Matte",clear=part.mats.some(material=>material.userData.base.transparent);
-      mesh.receiveShadow=flat;mesh.castShadow=!flat&&!clear;
-    }
+    for(const part of parts.values())for(const mesh of part.meshes)shade(part.name,mesh);
   }
   function show(next,{instant=false}={}){
     if(!loaded){pending=[next,{instant}];return}
@@ -692,7 +723,7 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
   document.addEventListener("visibilitychange",wake);
 
   const ready=load();
-  return {ready,show,seek,replay,turn,resize,
+  return {ready,show,seek,replay,turn,resize,add,copy,remove,
     /** Names of the parts in the model. */
     parts:()=>[...parts.keys()],
     has:name=>parts.has(name),
