@@ -1,0 +1,25 @@
+/* #/dykking/drakt (src/dykking/drakt.js): the page of Vedlikehold, with what each step needs and a repair log to print. */
+@import url("./dykking-oppsett.css");
+.dy-page .dy-oppsett-notes{max-width:60ch}
+.dy-page .dy-drakt-need{margin:14px 0 0;font-weight:600}
+.dy-page .dy-drakt-tools{font-size:15px}.dy-drakt-tools strong{color:var(--accent)}
+.dy-page .dy-drakt-from{margin:6px 0 0;font-size:14px;color:#8d9aa3}
+.dy-page .dy-drakt-warning{padding-left:14px;border-left:2px solid #ffb35c;color:#ffd7a6}
+.dy-drakt-sources li{overflow-wrap:anywhere}.dy-drakt-sources a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
+.dy-drakt-test{margin:0;padding-left:20px}.dy-drakt-test li{margin:0 0 8px}
+.dy-drakt-form{display:grid;gap:14px;margin-top:18px}
+.dy-drakt-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px 16px}
+.dy-drakt-fields label{display:grid;gap:4px;align-content:start;font-size:15px}.dy-drakt-fields .is-wide{grid-column:1/-1}
+.dy-drakt-form input,.dy-drakt-form textarea{box-sizing:border-box;width:100%;min-height:44px;padding:8px 10px;border:1px solid #5b6872;border-radius:8px;background:#0d1318;color:#fff;font:inherit;font-size:16px;color-scheme:dark}
+.dy-drakt-log{padding-bottom:30px}.dy-drakt-log ol{list-style:none;margin:0;padding:0}
+.dy-drakt-log li{padding:12px 0;border-top:1px solid #33404a}
+.dy-drakt-log dl{display:grid;gap:4px;margin:0 0 10px;font-size:15px;overflow-wrap:anywhere}
+.dy-drakt-log dt{display:inline;font-weight:600;margin-right:8px}.dy-drakt-log dd{display:inline;margin:0;white-space:pre-wrap}
+.dy-drakt-buttons{display:flex;flex-wrap:wrap;gap:10px}
+@media print{
+  .dy-page-drakt .dy-s-head,.dy-page-drakt .dy-tabs,.dy-page-drakt .dy-s-scene,.dy-page-drakt .dy-rail,.dy-page-drakt .dy-s-below,.dy-page-drakt .dy-more,.dy-page-drakt .dy-page-note,body:has(.dy-page-drakt [data-log]) :is(.analytics-consent-notice,.topbar,.skip-to-content),.dy-page-drakt [data-entry],.dy-drakt-buttons,.dy-drakt-log button,.dy-page-drakt [data-saved]{display:none!important}
+  .dy-page-drakt,.dy-page-drakt .dy-s{display:block!important;background:#fff!important;color:#000!important;min-height:0!important}
+  .dy-page-drakt :is(h2,h3,p,span,li,dt,dd){color:#000!important}
+  .dy-drakt-form input{border:0;border-bottom:1px solid #000;border-radius:0;background:#fff;color:#000;color-scheme:light}
+  .dy-drakt-log li,.dy-drakt-fields label{break-inside:avoid}
+}

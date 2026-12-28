@@ -35,7 +35,7 @@ const SHAPES = {
 };
 export const HAND_SHAPES = Object.keys(SHAPES);
 
-export function hand(shape) {
+export function hand(shape, {grow = 0, cuff = true, res = .0024} = {}) {
   const {fingers, thumb} = SHAPES[shape]();
   const palm = loft([[0, 0, -.012, .03, .023], [.001, 0, .016, .035, .022], [.004, .001, .045, .043, .019], [.001, 0, .075, .0435, .016], [0, 0, .09, .041, .0125]], [0, 1, 0]);
   const digit = (pts, radii) => {
@@ -51,9 +51,10 @@ export function hand(shape) {
   const f = (x, y, z) => {
     let d = smin(palm(x, y, z), pad(x, y, z), .01);
     d = digits.reduce((a, g) => smin(a, g(x, y, z), .0036), d);
-    return Math.min(smin(d, gauntlet(x, y, z), .006), ring(x, y, z));
+    d = cuff ? Math.min(smin(d, gauntlet(x, y, z), .006), ring(x, y, z)) : Math.max(d, -.002 - z);
+    return d - grow;
   };
-  return solid(f, [-.075, -.05, -.062], [.13, .1, .215], .0024, .00045);
+  return solid(f, [-.075, -.05, -.062], [.13, .1, .215], res, .00045);
 }
 /** Where the palm touches what it holds. */
 export const PALM = [.002, .016, .062];
