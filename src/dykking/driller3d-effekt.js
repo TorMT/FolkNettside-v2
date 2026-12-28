@@ -63,14 +63,30 @@ export function createDashes(T,{colour="#dff3fb",opacity=.7,radius=.005,count=24
 
 /** Depth marks beside a line: a short dashed stroke and the depth, at each height given. */
 export function createMarks(T,list){
-  const group=new T.Group(),own=[];
+  const group=new T.Group(),own=[],signs=[];
   for(const {text,y,x=0,z=0,dx=.55,dz=0} of list){
     const dashes=createDashes(T,{count:8,radius:.007}),label=createLabel(T,text,{height:.16});
     dashes.update(new T.Vector3(x,y,z),new T.Vector3(x+dx,y,z+dz));
     label.sprite.position.set(x+dx*1.45,y,z+dz*1.45);
     group.add(dashes.mesh,label.sprite);own.push(dashes,label);
+    signs.push({sprite:label.sprite,home:label.sprite.position.clone()});
   }
-  return {group,dispose(){own.forEach(o=>o.dispose())}};
+  const point=new T.Vector3(),right=new T.Vector3();
+  return {group,
+    /** On a narrow screen a number that would be cut by the edge moves in along its line. */
+    keepIn(camera){
+      camera.updateMatrixWorld();right.setFromMatrixColumn(camera.matrixWorld,0);
+      const widen=camera.projectionMatrix.elements[0];
+      for(const {sprite,home} of signs){
+        sprite.position.copy(home);
+        const far=-point.copy(home).applyMatrix4(camera.matrixWorldInverse).z;
+        if(far<.1)continue;
+        const at=point.copy(home).project(camera).x,half=(sprite.scale.x/2)*widen/far+.03;
+        const over=Math.abs(at)+half-1;
+        if(over>0)sprite.position.addScaledVector(right,-Math.sign(at)*Math.min(over*far/widen,.8));
+      }
+    },
+    dispose(){own.forEach(o=>o.dispose())}};
 }
 
 /**

@@ -173,6 +173,7 @@ export const loft3d={
       update(pose,s,clock,camera){
         own.set({wing:s.mine},clock);theirs.set({wing:s.vest},clock);
         const {hips,head,mouth}=pose.extra,length=s.fart/8*.6;
+        marks.keepIn(camera);
         arrow.update(hips.clone().add(new V(-.55,-.15,.1)),hips.clone().add(new V(-.55,-.15+length,.1)));
         shout.sprite.visible=s.wave>.5;shout.sprite.position.copy(head).add(new V(0,.3,0));
         // What the hand is doing just now.
