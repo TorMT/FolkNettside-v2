@@ -64,8 +64,8 @@ export const WORK_TAGS=[
 /** The seat is screwed in by hand to the stop and then back out, held in the connector beside the case. */
 export function seating(made,laid,turns,depth,label){
   const HELD=[-.05,0,0],inn=[.06,.34],back=[.55,.9];
-  const made_=made({laid},{off:Object.fromEntries(["Kobling","O-ring kobling"].map(name=>[name,HELD])),cut:["Kobling","Sete","Setekant"],
-    cam:{az:-14,el:24,box:[[-.16,-.03,-.025],[-.08,.025,.025]]}});
+  const made_=made({},{without:[...laid,"Matte"],off:Object.fromEntries(["Kobling","O-ring kobling"].map(name=>[name,HELD])),cut:["Kobling","Sete","Setekant"],
+    cam:{az:-14,el:24,min:.1,box:[[-.18,-.06,-.025],[-.08,.025,.025]]}});
   const move=u=>{const a=progress(u,inn),b=progress(u,back);return [HELD[0]-.035*(1-a)+depth*a-depth*b,0,0]};
   const tip=[-.116,0,0];
   return {...made_,have:names([...made_.have,...SEAT]),keys:[],path:SEAT.map(name=>track(name,move)),
@@ -78,5 +78,14 @@ export const effort=(made,value,tag)=>{
   const base=made({},{cut:false,keep:["Sugemåler rør","Sugemåler vann","Sugemåler skala"],without:["Matte","Munnstykke","Strips"],
     cam:{az:42,el:16,box:[[-.11,-.085,-.11],[.08,.055,.04]]}});
   return {...base,keys:[],tag:[{part:"Sugemåler skala",text:value},...tag||[]]};
+};
+/* Small parts taken apart in the hand: only `kept` in the picture, held at `at` without the mat behind, so the
+   camera can go close. `moves` is [names,shift,[from,to]]; way -1 puts them back. */
+export const apart=(made,parts,kept,{at:O=[0,0,0],moves=[],way=1,box,cam={},...options})=>{
+  const by=p=>p.map((v,i)=>v+O[i]);
+  const s=made({},{cut:false,...options,without:[...parts.filter(name=>!kept.includes(name)),"Matte"],cam:{min:.1,...cam,box:box.map(by)}});
+  const path=moves.flatMap(([moved,shift,span=[.15,.75]])=>moved.map(name=>track(name,u=>by(shift.map(v=>v*(way>0?progress(u,span):1-progress(u,span)))))));
+  const still=kept.filter(name=>!path.some(item=>item.part===name));
+  return {...s,have:names([...s.have,...kept]),keys:[],off:Object.fromEntries(still.map(name=>[name,O])),path,hold:6,calm:.8};
 };
 export {KIT,scene,tool,thread,names,left,right,front,progress};

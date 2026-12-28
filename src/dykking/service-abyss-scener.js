@@ -13,7 +13,7 @@ const CUT=["Hus","Bypassrør","Kobling","Deksel","Dusjknapp","Slange","Slangebes
 
 /* Where each part lies on the mat: [x, half its height, z]. */
 const LIE={
-  "Hus":[-.103,.042,-.018],"Deksel":[.008,.042,-.018],"Eksosdeksel":[.122,.016,-.018],
+  "Hus":[-.103,.042,-.018],"Deksel":[.008,.042,-.018],"Eksosdeksel":[.122,.0196,-.018],
   "Klemring":[-.115,.047,.068],"Membran":[-.018,.04,.068],"Munnstykke":[.056,.018,.068],"Slange":[.135,.036,.068],
   "Kobling":[-.14,.01,.135],"Sete":[-.107,.006,.135],"Fjær":[-.078,.005,.135],"Stamme":[-.042,.006,.135],"Arm":[0,.013,.135],"Plugg":[.036,.009,.135],
   "Slangebeskytter":[.085,.013,.135],"Mutter 1. trinn":[.176,.009,.135],"Strips":[.14,.019,.135],
@@ -121,7 +121,7 @@ export function scenes(){
   /* Every part on the mat. */
   out.Deler=made({laid:PARTS},{cut:false,extra:{keys:[]},cam:{az:0,el:62,pad:1.02,box:[[-.165,-.101,-.04],[.185,-.06,.2]]},
     red:["O-ring slange","O-ring kobling","O-ring sete","O-ring plugg","Gummipute","Låsemutter","Eksosventil","Strips"],
-    tag:[{part:"Sete",text:"Sete"},{part:"Arm",text:"Arm"},{part:"Membran",text:"Membran"},{part:"Gummipute",text:"Gummipute"}]});
+    tag:[{part:"Sete",text:"Sete",side:[0,-1]},{part:"Arm",text:"Arm",side:[0,-1]},{part:"Membran",text:"Membran",side:[0,-1]},{part:"Gummipute",text:"Gummipute",side:[0,-1]}]});
   return out;
 }
 

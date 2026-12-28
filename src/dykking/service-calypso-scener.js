@@ -3,7 +3,7 @@
 // along x with the hose towards -X, the front towards +Z and the mouthpiece -Z. Lastly the pack the
 // service page is given.
 import {MANOMETER} from "./service-scener.js";
-import {TOOLSET,LEVER,SEAT,HOSE,greased,track,there,maker,specOf,inSeat,works,WORK_TAGS,effort,
+import {TOOLSET,LEVER,SEAT,HOSE,greased,track,there,maker,specOf,inSeat,works,WORK_TAGS,effort,apart,
   tool,thread,names,left,right,front,progress} from "./service-mares-felles.js";
 import {TEXT,SOURCES,TOOLS,KIT,FAULTS,STOP,UNKNOWN,PARTS as OVERVIEW} from "./service-calypso-tekst.js";
 
@@ -15,8 +15,8 @@ const CUT=["Hus","Innsats","Kobling","Deksel","Dusjknapp","Slange","Slangebeskyt
 
 /* Where each part lies on the mat: [x, half its height, z]. */
 const LIE={
-  "Hus":[-.11,.047,-.018],"Deksel":[-.012,.044,-.018],"Membran":[.076,.04,-.018],"Slange":[.146,.036,-.018],
-  "Membranring":[-.12,.041,.068],"Eksosdeksel":[-.03,.016,.068],"Munnstykke":[.045,.018,.068],"Klemme":[.09,.02,.068],"Slangebeskytter":[.13,.013,.068],"Mutter 1. trinn":[.172,.009,.068],
+  "Hus":[-.11,.047,-.018],"Deksel":[-.018,.044,-.018],"Membran":[.066,.04,-.018],"Slange":[.152,.036,-.018],
+  "Membranring":[-.12,.041,.068],"Eksosdeksel":[-.02,.0196,.068],"Munnstykke":[.068,.018,.068],"Klemme":[.119,.02,.068],"Slangebeskytter":[.152,.013,.068],"Mutter 1. trinn":[.178,.009,.068],
   "Kobling":[-.142,.012,.135],"Sete":[-.11,.006,.135],"Innsats":[-.072,.011,.135],"Fjær":[-.036,.005,.135],"Stamme":[0,.006,.135],"Arm":[.055,.018,.135],"Venturiknott":[.105,.012,.135],
   "O-ring slange":[-.155,.005,.19],"O-ring kobling":[-.133,.009,.19],"O-ring sete":[-.112,.006,.19],"O-ring knott":[-.09,.006,.19],"Gummipute":[-.068,.006,.19],
   "Skive":[-.045,.005,.19],"Låsemutter":[-.024,.003,.19],"Klips":[.004,.009,.19],"Eksosventil":[.052,.006,.19]
@@ -25,6 +25,8 @@ const follow=(name,host,off)=>{LIE[name]=[LIE[host][0]+off[0],LIE[host][1]+off[1
 follow("Setekant","Sete",[.0082,0,0]);follow("Membranskive","Membran",[0,0,-.0032]);follow("Dusjknapp","Deksel",[0,0,.006]);
 
 const made=maker(specOf(GLB,PARTS,CUT),LIE);
+/* Where a part just taken off is laid so that the case does not stand in front of it. */
+const near=(x,name,z)=>[x,-.101+LIE[name][1],z];
 const without=(list,...groups)=>list.filter(name=>!groups.flat().includes(name));
 const held=(list,by)=>Object.fromEntries(list.map(name=>[name,by]));
 /* where the insert is worked on, outside the case; where the holder waits; where loose valve parts wait */
@@ -58,7 +60,7 @@ const lever=()=>{
 /* The crown half a turn either way in the holder. */
 const trim=()=>{
   const inn=[.12,.34],out=[.58,.82],end=[-.048,0,0];
-  const base=made({laid:without(PARTS,HOLDER)},{off:held(["Kobling","O-ring kobling"],HELD),cut:["Kobling","Sete","Setekant"],cam:{az:-14,el:24,box:[[-.16,-.03,-.025],[-.08,.025,.025]]}});
+  const base=made({laid:without(PARTS,HOLDER)},{off:held(["Kobling","O-ring kobling"],HELD),cut:["Kobling","Sete","Setekant"],cam:{az:-14,el:24,min:.1,box:[[-.165,-.03,-.025],[-.01,.025,.025]]}});
   return {...base,have:names([...base.have,...SEAT]),keys:[],off:held(HOLDER,HELD),tools:[tool("Seteverktøy",at(CROWN,HELD),right)],
     spin:SEAT.flatMap(name=>[...there(name,right,-Math.PI,inn),...there(name,right,Math.PI,out)]),
     arrow:[{around:"Sete",axis:right,dir:-1,at:at(end,HELD),radius:.015,show:inn},{around:"Sete",axis:right,dir:1,at:at(end,HELD),radius:.015,show:out}],
@@ -84,9 +86,9 @@ export function scenes(){
     D2:{...made({},{cut:false,cam:{az:14,el:24,box:[[-.15,-.04,-.04],[.04,.04,.04]]}}),keys:[],
       path:[track("Slangebeskytter",u=>[-.024*progress(u,[.15,.75]),0,0])],arrow:[{from:[-.085,.028,0],to:[-.118,.028,0]}],hold:4,calm:.9,
       tag:[{part:"Slangebeskytter",text:"Skyv bakover"}]},
-    D3:made({laid:NOHOSE},{items:[{parts:"Klemme",along:[0,0,-.045]},{parts:"Munnstykke",along:[0,0,-.06]}],cut:false,cam:{az:128,el:14},tag:[{part:"Munnstykke",text:"Klemmen vippes opp"}]}),
-    D4:made({laid:NOMOUTH},{items:[{parts:COVER,along:[0,0,.06]}],cut:false,cam:{az:-20,el:34},tag:[{part:"Deksel",text:"Start ved knotten",pos:[.036,0,.028],side:[-.8,-.7]}]}),
-    D5:made({laid:NOCOVER},{items:[{parts:FACE,along:[0,0,.05]}],cut:["Hus"],cam:{az:-24,el:30}}),
+    D3:made({laid:NOHOSE},{without:HOSE,items:[{parts:"Klemme",along:[0,0,-.045]},{parts:"Munnstykke",along:[0,0,-.06]}],cut:false,cam:{az:128,el:14},tag:[{part:"Munnstykke",text:"Klemmen vippes opp"}]}),
+    D4:made({laid:NOMOUTH,inside:{"Deksel":near(.055,"Deksel",.092),"Dusjknapp":near(.055,"Dusjknapp",.098)}},{items:[{parts:COVER,along:[0,0,.06]}],cut:false,cam:{az:-20,el:34},tag:[{part:"Deksel",text:"Start ved knotten",pos:[.036,0,.028],side:[-.8,-.7]}]}),
+    D5:made({laid:NOCOVER,inside:{"Membranring":near(-.075,"Membranring",.1),"Membran":near(.045,"Membran",.1),"Membranskive":[.045,-.101+LIE["Membran"][1],.0968]}},{items:[{parts:FACE,along:[0,0,.05]}],cut:["Hus"],cam:{az:-24,el:30}}),
     D6:made({laid:NOFACE},{items:[{parts:"Eksosdeksel",along:[0,-.04,0]}],cut:false,cam:{az:30,el:8},tag:[{part:"Eksosdeksel",text:"Løft tungen"}]}),
     D7:made({laid:NOTEE},{items:[{parts:"Klips",along:[0,.022,0]},{parts:["Venturiknott","O-ring knott"],along:[.035,0,0]}],cut:false,cam:{az:34,el:28},tag:[{part:"Klips",text:"Klips",show:[0,.4]}]}),
     D8:(()=>{
@@ -98,8 +100,9 @@ export function scenes(){
     })(),
     D9:exhaust("Bare ut hvis slitt"),
     D10:insert(BENCH,{items:[{turn:nut(4,OUT),parts:"Låsemutter",start:OUT,along:[.03,0,.02]}],cam:look},[...CORE,...HOLDER]),
-    D11:insert([...BENCH,"Låsemutter"],{items:[{parts:HOLDER,start:OUT,along:[-.04,0,0]},{parts:"Skive",start:OUT,along:[.03,0,.02]},{parts:"Arm",start:OUT,along:[0,0,.045]}],cam:look},[...CORE,...HOLDER]),
-    D12:insert([...BENCH,...HOLDER,...LEVER],{items:[{parts:POPPET,start:OUT,along:[-.06,0,0]}],cam:look}),
+    D11:apart(made,PARTS,[...without(CORE,["Låsemutter"]),...HOLDER],{at:OUT,moves:[[HOLDER,[-.032,0,0]],[["Skive"],[.022,0,.008]],[["Arm"],[0,0,.028]]],
+      cam:{az:8,el:34},box:[[-.11,-.018,-.015],[.022,.018,.04]]}),
+    D12:apart(made,PARTS,["Innsats",...POPPET],{at:OUT,moves:[[POPPET,[-.05,0,0]]],cam:{az:8,el:30},box:[[-.11,-.015,-.015],[-.005,.015,.015]]}),
     D13:(()=>{
       const s=made({laid:loose(["Stamme","Gummipute"])},{without:["Hus"],cut:false,cam:{az:0,el:26,min:.1,box:[[-.085,-.045,.085],[.035,0,.115]]}});
       return {...s,have:names([...s.have,"Stamme","Gummipute"]),keys:[],off:held(["Stamme"],BENCHED),
@@ -129,7 +132,7 @@ export function scenes(){
     D21:insert([...BENCH,...LEVER],{way:-1,items:[{parts:HOLDER,start:OUT,along:[-.04,0,0]}],cam:look}),
     D22:insert([...BENCH,"Skive","Låsemutter"],{way:-1,items:[{parts:"Arm",start:OUT,along:[0,0,.045]}],cam:look,tag:[{part:"Innsats",text:"Hullet ned, armen opp"}]},[...CORE,...HOLDER]),
     D23:insert(BENCH,{way:-1,items:[{parts:"Skive",start:OUT,along:[.03,0,.02]},{turn:nut(5,OUT),parts:"Låsemutter",start:OUT,along:[.03,0,.02]}],cam:look,tag:[{part:"Låsemutter",text:"1–2 gjenger vises"}]},[...CORE,...HOLDER]),
-    D24:insert(BENCH,{items:[{parts:HOLDER,start:OUT,along:[-.045,0,0]}],cam:look},[...CORE,...HOLDER]),
+    D24:apart(made,PARTS,[...CORE,...HOLDER],{at:OUT,moves:[[HOLDER,[-.04,0,0]]],cam:{az:8,el:34},box:[[-.12,-.018,-.015],[.015,.018,.035]]}),
     D25:(()=>{
       const s=made({laid:[...NOKNOB,...HOLDER]},{cut:["Hus"],cam:{az:-22,el:40,box:[[-.085,-.03,-.035],[.06,.05,.12]]}});
       const way=u=>{const a=progress(u,[.08,.62]),b=progress(u,[.68,.92]);return [OUT[0]*(1-a)+.016*a*(1-b),OUT[1]*(1-a),OUT[2]*(1-a)]};
@@ -156,7 +159,7 @@ export function scenes(){
   /* Every part on the mat. */
   out.Deler=made({laid:PARTS},{cut:false,extra:{keys:[]},cam:{az:0,el:62,pad:1.02,box:[[-.17,-.101,-.04],[.19,-.06,.2]]},
     red:["O-ring slange","O-ring kobling","O-ring sete","O-ring knott","Gummipute"],
-    tag:[{part:"Sete",text:"Krone"},{part:"Innsats",text:"Innsats"},{part:"Arm",text:"Arm"},{part:"Membran",text:"Membran"},{part:"Gummipute",text:"Gummisete"}]});
+    tag:[{part:"Sete",text:"Krone",side:[0,-1]},{part:"Innsats",text:"Innsats",side:[0,-1]},{part:"Arm",text:"Arm",side:[0,-1]},{part:"Membran",text:"Membran",side:[0,-1]},{part:"Gummipute",text:"Gummisete",side:[0,-1]}]});
   return out;
 }
 
