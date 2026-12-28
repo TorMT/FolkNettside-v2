@@ -95,9 +95,9 @@ export const awl=(long=.05)=>join(xx([[0,0],[.0004,.001],[.0016,.016],[.0016,lon
 export const pick=()=>join(tube([V(0,.0042,0),V(.0006,.001,0),V(.006,0,0),V(.05,0,0)],.0011,{seg:30,side:8}),grip(.048,.0052,.05));
 export {grip};
 /** A water column that shows how hard you must suck before air comes, at the mouthpiece face z. */
-export function column(z){
-  const at_=(x,y,d=.03)=>V(x,y,z-d),path=[at_(0,0,0),at_(0,-.004,.022),at_(.012,-.02),at_(.022,-.044),at_(.034,-.056),at_(.046,-.044),at_(.046,.005),at_(.046,.03)];
+export function column(z,x0=0,y0=0){
+  const at_=(x,y,d=.03)=>V(x0+x,y0+y,z-d),path=[at_(0,0,0),at_(0,-.004,.022),at_(.012,-.02),at_(.022,-.044),at_(.034,-.056),at_(.046,-.044),at_(.046,.005),at_(.046,.03)];
   const inside=tube([at_(.021,-.040),at_(.026,-.050),at_(.034,-.056),at_(.043,-.050),at_(.046,-.040),at_(.046,-.016)],.0031,{seg:36,side:10});
-  const scale=join(at(rbox(.018,.075,.003,.001),{p:[.062,-.02,z-.032]}),Array.from({length:8},(_,i)=>at(rbox(i%2?.006:.01,.0009,.001,.0003),{p:[.058,-.051+i*.0088,z-.03]})));
+  const scale=join(at(rbox(.018,.075,.003,.001),{p:[x0+.062,y0-.02,z-.032]}),Array.from({length:8},(_,i)=>at(rbox(i%2?.006:.01,.0009,.001,.0003),{p:[x0+.058,y0-.051+i*.0088,z-.03]})));
   return [["Sugemåler rør",tube(path,.0042,{seg:80,side:12}),glass],["Sugemåler vann",inside,water],["Sugemåler skala",scale,plastic]];
 }

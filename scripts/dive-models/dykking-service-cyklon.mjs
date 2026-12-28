@@ -80,7 +80,8 @@ const mouth=join(aim(lathe([[.0121,.0225],[.0142,.0225],[.0138,.0410],[.0121,.04
 const strap=join(torus(.0143,.0011,{seg:56,side:8}).translate(0,0,-.0265),at(rbox(.005,.0038,.0042,.001),{p:[.0143,0,-.0265]}));
 const hexNut=(x0,x1,R,hole)=>{const s=new THREE.Shape(Array.from({length:6},(_,i)=>{const a=i/6*TAU;return new THREE.Vector2(Math.cos(a)*R,Math.sin(a)*R)}));
   const h=new THREE.Path();h.absarc(0,0,hole,0,TAU,true);s.holes.push(h);return slab(s,x1-x0,.0006,{seg:24}).rotateY(PI/2).translate((x0+x1)/2,0,0)};
-const hose=join(hexNut(-.0765,-.0665,.0112,.0082),
+const nut=hexNut(-.0765,-.0665,.0112,.0082);
+const hose=join(
   along([[.0028,-.0810],[.0090,-.0810],[.0096,-.0760],[.0082,-.0755],[.0082,-.0720],[.0048,-.0720],[.0048,-.0640],[.0028,-.0640],[.0028,-.0810]],40,.0003),
   tube([V(-.081,0,0),V(-.096,0,0),V(-.113,-.007,0),V(-.128,-.028,0),V(-.136,-.056,0)],.0064,{seg:36,side:10}),bumps(-.079,.009,6,.007,.0018,.0055));
 const hoseRing=oring(-.0668,.0051,.00075);
@@ -93,7 +94,7 @@ await D.write(out("cyklon"),[
   ["Fjær",valveSpring,steel],["Låsepinne",pin,orange],["Stang",operating,{color:"#e8eef0",metalness:.85,roughness:.22}],
   ["Låsering liten",lockSmall,chrome],["Eksosdeksel",exhaustCover,black],["Eksosmembran",exhaustDisc,rubber],["Membranhus",house,shell],
   ["Membran",membrane,{color:"#3a4249",roughness:.55}],["Frontdeksel",front,black],["Låsering stor",lockBig,chrome],["Dusjknapp",button,plastic],
-  ["Munnstykke",mouth,black],["Strips",strap,plastic],["Slange",hose,dark],
+  ["Munnstykke",mouth,black],["Strips",strap,plastic],["Slange",hose,dark],["Slangemutter",nut,dark],
   ["O-ring slange",hoseRing,black],["O-ring rør inn",O_TUBE1,black],["O-ring rør ut",O_TUBE2,black],
   ["Trykkluft",airIn,air]
 ]);

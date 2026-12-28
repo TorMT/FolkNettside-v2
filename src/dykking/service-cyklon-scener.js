@@ -7,17 +7,17 @@ import {TEXT,SOURCES,SAYS,TOOLS,KIT,FAULTS,STOP,UNKNOWN,PARTS as OVERVIEW} from 
 
 const GLB="dykking-service-cyklon",TOOLSET=`${GLB}-verktoy`,MODEL=TOOLS_OF(GLB);
 
-const HOSE=["Slange","O-ring slange"],MOUTH=["Munnstykke","Strips"],
+const HOSE=["Slange","Slangemutter","O-ring slange"],MOUTH=["Munnstykke","Strips"],
   HOUSE=["Membranhus","Membran","Frontdeksel","Dusjknapp","Låsering stor","Eksosdeksel","Eksosmembran","Låsering liten"],
   PISTON=["Gummiplate","Stempel","Stempelstang","Fjær"],SEAT=["Ventilsete","Setekant","O-ring sete"],ROD=["Stang","Låsepinne"],
   VALVE=["Ventilhus","Ejektorhylse",...SEAT,...PISTON,...ROD];
 const PARTS=["Rør","O-ring rør inn","O-ring rør ut","Koblingsring",...HOSE,...MOUTH,...HOUSE,...VALVE,"Trykkluft"];
 const CUT=["Rør","Koblingsring","Ventilhus","Ejektorhylse","Ventilsete","Setekant","Membranhus","Membran","Frontdeksel","Dusjknapp","Låsering stor","Eksosdeksel","Eksosmembran","Låsering liten",
-  "Slange","O-ring slange","O-ring rør inn","O-ring rør ut","O-ring sete","Munnstykke","Strips"];
+  "Slange","Slangemutter","O-ring slange","O-ring rør inn","O-ring rør ut","O-ring sete","Munnstykke","Strips"];
 const TOP=-.066;
 /* Where each part lies when it is off: [x, half its height, z]. */
 const LIE={
-  "Slange":[-.12,.036,-.022],"Munnstykke":[.13,.0165,.01],"Strips":[.17,.0155,.005],"Koblingsring":[-.145,.0078,.135],
+  "Slange":[-.12,.036,-.022],"Slangemutter":[-.07,.0112,-.022],"Munnstykke":[.13,.0165,.01],"Strips":[.17,.0155,.005],"Koblingsring":[-.145,.0078,.135],
   "Frontdeksel":[-.128,.0062,.062],"Dusjknapp":[-.085,.0088,.04],"Membran":[-.05,.0126,.062],"Eksosdeksel":[.03,.0072,.062],"Eksosmembran":[.104,.0007,.062],
   "Låsering liten":[.15,.001,.055],"Låsering stor":[.152,.001,.075],"Membranhus":[.158,.0366,.135],"Rør":[.02,.015,.035],"O-ring rør ut":[.095,.0156,.14],"O-ring rør inn":[.12,.0156,.14],
   "O-ring slange":[-.172,.006,.02],"O-ring sete":[-.135,.0068,.232],"Ventilsete":[-.105,.0063,.232],"Setekant":[-.0921,.0041,.232],"Gummiplate":[-.078,.0046,.232],
@@ -73,7 +73,7 @@ function works(){
 }
 
 export function scenes(){
-  const HOSED=HOSE,OPENED=[...HOSE],nut=thread("Slange",left,[-.0715,0,0],{radius:.018,tools:[tool("Fastnøkkel 17",[-.0715,0,0],left)]});
+  const HOSED=HOSE,OPENED=[...HOSE],nut=thread("Slangemutter",left,[-.0715,0,0],{radius:.018,tools:[tool("Fastnøkkel 17",[-.0715,0,0],left)]});
   const ringTurn=(turns=2)=>thread("Koblingsring",left,[-.048,0,0],{radius:.026,turns});
   const seatAt=add([-.0655,0,0],VALVE_AT);
   const seatTurn=thread("Ventilsete",left,seatAt,{radius:.013,turns:4,tools:[tool("Skrutrekker 8,5",seatAt,left)]});
@@ -83,7 +83,7 @@ export function scenes(){
   const out={Virker:works()};
 
   /* ---------- taking apart ---------- */
-  out.D1=unmarked(made({},{items:[{turn:nut,parts:HOSE,along:[-.045,0,0]}],cut:false,cam:{az:16,el:22}}),"Slange");
+  out.D1=unmarked(made({},{items:[{turn:nut,parts:HOSE,along:[-.045,0,0]}],cut:false,cam:{az:16,el:22}}),"Slangemutter");
   out.D2=made({laid:HOSED},{carry:["house"],items:[{parts:HOUSE,along:[.06,0,0]}],cut:false,cam:{az:24,el:24}});
   out.D3=made({laid:HOSED,held:["house"]},{items:[...slid("Låsering liten",[-.02,.028,0],HOUSE_AT),...slid("Eksosdeksel",HOUSESIDE["Eksosdeksel"],HOUSE_AT),...slid("Eksosmembran",HOUSESIDE["Eksosmembran"],HOUSE_AT)],
     tools:[tool("Skrutrekker liten",atHouse([.0418,.0185,0]),[-.5,.87,0],{show:[0,.3]})],cut:false,cam:{az:-58,el:26}});
@@ -164,7 +164,7 @@ export function scenes(){
     cut:false,cam:{az:-58,el:26}});
   out.D28=made({laid:[...HOSE]},{way:-1,carry:["house"],items:[{parts:HOUSE,along:[.06,0,0]}],cut:["Rør","Membranhus","Membran","Frontdeksel","Eksosdeksel","Eksosmembran"],cam:{az:14,el:20},tag:[{part:"Stang",text:"Stangen inn i styringen",pos:[.045,0,0]}]});
   out.D29=made({laid:[...HOSE]},{cut:false,cam:{az:-34,el:20},tag:[note("Tommelen her",[-.066,0,0]),{part:"Munnstykke",text:"Sug lett: holder i 5 s"}]});
-  out.D30=unmarked(made({},{way:-1,items:[{turn:nut,parts:HOSE,along:[-.045,0,0]}],green:["O-ring slange"],cut:false,cam:{az:16,el:22},tag:[{part:"O-ring slange",text:"Fett",kind:"fett"}]}),"Slange");
+  out.D30=unmarked(made({},{way:-1,items:[{turn:nut,parts:HOSE,along:[-.045,0,0]}],green:["O-ring slange"],cut:false,cam:{az:16,el:22},tag:[{part:"O-ring slange",text:"Fett",kind:"fett"}]}),"Slangemutter");
 
   /* ---------- adjusting ---------- */
   const gauge=tool(MANOMETER,[-.137,-.056,0],left,{roll:180});

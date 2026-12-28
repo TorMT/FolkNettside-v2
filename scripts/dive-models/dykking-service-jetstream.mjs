@@ -84,8 +84,9 @@ const needle=join(tube([V(.0345,.0012,0),V(.0356,.0100,0)],.00065,{seg:6,side:8}
 
 /* ---------- hose ---------- */
 const hosePath=[V(-.066,AXIS,0),V(-.084,AXIS,0),V(-.108,AXIS-.008,0),V(-.126,AXIS-.030,0),V(-.134,AXIS-.060,0)];
-const hose=join(low_(join(along([[.0048,-.0655],[.0100,-.0655],[.0110,-.0605],[.0136,-.0600],[.0140,-.0470],[.0109,-.0465],[.0109,-.0567],[.0048,-.0570],[.0048,-.0655]],48,.0004),
-  bumps(-.0535,.0137,18,.010,.0015,.0032))),tube(hosePath,.0064,{seg:44,side:12}),
+const hoseNut=low_(join(along([[.0048,-.0655],[.0100,-.0655],[.0110,-.0605],[.0136,-.0600],[.0140,-.0470],[.0109,-.0465],[.0109,-.0567],[.0048,-.0570],[.0048,-.0655]],48,.0004),
+  bumps(-.0535,.0137,18,.010,.0015,.0032)));
+const hose=join(low_(rod_(-.066,-.050,.0046)),tube(hosePath,.0064,{seg:44,side:12}),
   // the fitting for the first stage, hanging at the far end
   aim(lathe([[0,0],[.0082,0],[.0082,.008],[.0100,.009],[.0100,.017],[.0062,.018],[.0062,.024],[.0050,.0245],[.0050,.028],[0,.028]],{seg:24,round:.0005}),[-.12,-.99,0],[-.1335,AXIS-.056,0]));
 const hoseRing1=aim(torus(.0056,.0009,{seg:32,side:8}).rotateX(PI/2),[-.12,-.99,0],[-.1364,AXIS-.080,0]);
@@ -104,7 +105,7 @@ await D.write(out("jetstream"),[
   ["Filter",filter,{color:"#8a7a55",metalness:.4,roughness:.75}],["Ventilinnsats",insert,brass],["Gummihylse",sleeve(.0062),{color:"#a7452f",roughness:.55}],["Gummihylse åpen",sleeve(.0044),{color:"#a7452f",roughness:.55}],
   ["O-ring innsats",insertRing,black],["Mutter",nut,{color:"#c2a262",metalness:.6,roughness:.4}],["Stoppskrue",stopScrew,chrome],["Gummiskive",stopPad,rubber],
   ["Ventilrør",valveTube,chrome],["O-ring rør indre",tubeRing1,black],["O-ring rør ytre",tubeRing2,black],["Servoventil",servo,brass],["Servonål",needle,{color:"#eef3f6",metalness:.85,roughness:.22}],
-  ["Slange",hose,dark],["O-ring slange",hoseRing1,black],["Sikkerhetsventil",safety,brass],
+  ["Slange",hose,dark],["Slangemutter",hoseNut,dark],["O-ring slange",hoseRing1,black],["Sikkerhetsventil",safety,brass],
   ["Luft inn",supply,air],["Trykk i røret",control,air],["Trykk borte",control,low]
 ]);
 
@@ -120,5 +121,5 @@ const wrench=(()=>{const s=new THREE.Shape(),outer=.0145,inner=.0072,open=.85;
 const fixture=join(xx([[.0166,0],[.0200,0],[.0200,.006],[.0166,.006],[.0166,0]],48),at(rbox(.006,.040,.016,.002),{p:[.003,-.038,0]}),at(rbox(.045,.008,.035,.003),{p:[.003,-.058,0]}));
 await D.write(out("jetstream-verktoy"),[
   ["Skrutrekker flat",driver(.005,.06),tool],["Skrutrekker 3,5",driver(.0035,.05),tool],["O-ringkrok",pick(),orange],["Holder",holder,plastic],["Spesialnøkkel",spanner,tool],
-  ["Fastnøkkel 13",wrench,tool],["Prøvefeste",fixture,plastic],...column(-.054)
+  ["Fastnøkkel 13",wrench,tool],["Prøvefeste",fixture,plastic],...column(-.054,-.018,AXIS)
 ]);
