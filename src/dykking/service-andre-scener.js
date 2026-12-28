@@ -1,10 +1,12 @@
 // What the scenes of the second stages with a shuttle valve share (ATX, Legend LX): the valve body along x,
 // the hose towards -X, the knob towards +X and the diaphragm towards +Z, lying on the same mat as the rest
 // of the service guide. Each model gives its GLB, its parts and where each one is laid.
-import {KIT,scene,tool,thread,add,names,up,left,right} from "./service-scener.js";
+import {scene,tool,thread,add,names,up,left,right} from "./service-scener.js";
 import {progress} from "./montering.js";
 
 export const TOOLSET="dykking-service-apeks-verktoy";
+/* The mat, the block and the gauge. Not the small parts of the XTX50: some have the same names as ours. */
+const KIT="+dykking-service-verktoy";
 /* Where the valve body lies on the mat when it is out of the case. */
 export const OUT=[0,-.083,.14];
 export const at=(x,y=0,z=0)=>add([x,y,z],OUT);
@@ -44,6 +46,8 @@ export function bench(spec){
     const bundle=open?spec.bundle.filter(name=>!apart.includes(name)&&!moving.includes(name)&&!laid.includes(name)&&!(name in off)):[];
     // With the exhaust cover off, the block comes up to the case.
     const lifted=laid.includes(spec.exhaustCover)&&!options.without?.includes("Klosse")?{"Klosse":[0,spec.lift,0]}:{};
+    // A box chosen for a step is what the camera looks at; without one it follows what comes loose.
+    if(options.cam?.box)options={...options,cam:{min:.1,...options.cam},extra:{keys:[],...options.extra}};
     return scene(SPEC,{place:lay([...laid,...apart,...moving].filter(name=>!held.includes(name))),off:{...Object.fromEntries(bundle.map(name=>[name,OUT])),...lifted,...off},items,...options});
   };
   return {MODEL,made,lay};

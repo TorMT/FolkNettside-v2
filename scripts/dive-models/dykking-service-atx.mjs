@@ -13,10 +13,9 @@ const caseCover=join(front([[.0255,0],[.0295,0],[.0295,.011],[.0275,.0135],[.025
   Array.from({length:10},(_,i)=>{const a=i/10*TAU+PI/10;return at(rbox(.014,.0075,.004,.0016),{p:[Math.cos(a)*.035,Math.sin(a)*.035,.0295],r:[0,0,a]})}));
 const purge=join(front([[0,0],[.0225,0],[.0245,.004],[.019,.0095],[0,.0115]],.0285),
   [-1,1].map(k=>join(at(rbox(.004,.006,.012,.001),{p:[k*.0215,0,.0235]}),at(ball(.0026,10),{p:[k*.0232,0,.0185]}))));
-const purgeSpring=(()=>{const pts=[];for(let i=0;i<=110;i++){const k=i/110,a=k*3.6*TAU,r=.0075+k*.006;pts.push(V(Math.cos(a)*r,Math.sin(a)*r,.0238+k*.0058))}return tube(pts,.0008,{seg:90,side:7})})();
-/* The diaphragm cover: a metal ring with three spokes and a seat for the spring. */
-const plate=join(front([[.031,0],[.0435,0],[.0435,.0022],[.031,.0022],[.031,0]],.0188,64),front([[0,0],[.009,0],[.009,.0018],[0,.0018]],.0218),
-  [0,1,2].map(i=>{const a=i/3*TAU+PI/2;return at(rbox(.025,.005,.0016,.0007),{p:[Math.cos(a)*.020,Math.sin(a)*.020,.0222],r:[0,0,a]})}));
+const purgeSpring=(()=>{const pts=[];for(let i=0;i<=110;i++){const k=i/110,a=k*3.6*TAU,r=.0102+k*.004;pts.push(V(Math.cos(a)*r,Math.sin(a)*r,.0248+k*.0048))}return tube(pts,.0008,{seg:90,side:7})})();
+/* The diaphragm cover: a smooth metal cone with a flat rim and a round hole in the middle for the spring. */
+const plate=front([[.0095,.0046],[.011,.0048],[.033,.002],[.036,0],[.0435,0],[.0435,.0018],[.0372,.0018],[.0338,.0036],[.0115,.0064],[.0095,.0062],[.0095,.0046]],.0188,72);
 /* The deflector: a curved vane over the opening to the mouthpiece. */
 const deflector=(()=>{
   const s=new THREE.Shape();s.absarc(0,0,.0185,PI*.08,PI*.92,false);s.absarc(0,0,.0155,PI*.92,PI*.08,true);s.closePath();
@@ -40,7 +39,7 @@ await D.write(out("atx"),[
   ["Deflektor",deflector,look.plastic],["Eksosventil",exhaustValve,look.rubber],["Eksosdeksel",exhaustCover,look.black],["Munnstykke",mouth,look.black],["Strips",tie,look.plastic],
   ["Ventilrør",valve.spindle,look.chrome],["Krone",valve.crown,look.brass],["Sete",valve.softSeat,look.seat],["Ventil",valve.shuttle,look.shuttle],["Fjær",valve.valveSpring,look.steel],
   ["Motvektssylinder",valve.chamber,look.brass],["Arm",valve.lever,look.lever],["Fjærpinne",valve.pin,look.chrome],
-  ["Justerratt",knobBody(),look.knob],["Fjærjustering",adjuster,look.brass],["Venturispak",venturi,look.orange],
+  ["Justerratt",knobBody(),look.knob],["Fjærjustering",adjuster,look.brass],["Venturispak",venturi,look.plastic],
   ["Varmeveksler",exchanger,look.chrome],["Slange",hoseEnd,look.hose],
   ["O-ring slange",hoseRings,look.black],["O-ring rør ratt",oring(.0325,.0111,.001),look.black],["O-ring rør slange",oring(-.043,.0108,.001),look.black],
   ["O-ring venturi",oring(.0368,.0125,.0009),look.black],["O-ring justering",join(oring(.0405,.0031,.0009),oring(.046,.0031,.0009)),look.black],

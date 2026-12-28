@@ -47,3 +47,10 @@ test("the models stay small and the poster is there",()=>{
   for(const name of [ATX.model,ATX.toolModel])assert.ok(statSync(file(name)).size<900_000,name);
   assert.ok(statSync(new URL(`../assets/scenes/${ATX.model}.webp`,import.meta.url)).size>2000);
 });
+
+test("no two parts of a step's models share a name",()=>{
+  for(const [id,scene] of Object.entries(scenes)){
+    const all=scene.model.split("+").flatMap(nodes);
+    assert.deepEqual(all.filter((name,i)=>all.indexOf(name)!==i),[],id);
+  }
+});

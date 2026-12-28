@@ -28,6 +28,8 @@ const TUBEBOX=[[-.08,-.101,.11],[.08,-.055,.17]];
 /* The knob held clear of the valve body, to work on the adjuster in it. */
 const HELD=at(.055),held=names=>Object.fromEntries(names.map(name=>[name,HELD]));
 /* The shuttle held up over the mat, to take the seat off. */
+const ROW={"Motvektssylinder":at(.085),"Fjær":at(.072),...Object.fromEntries(SHUTTLE.map(name=>[name,at(.052)]))};
+const CROWNOUT=Object.fromEntries(CROWN.map(name=>[name,at(-.065)]));
 const HV=[.07,-.07,.2],shuttleUp=Object.fromEntries(SHUTTLE.map(name=>[name,HV]));
 
 const nutTool=tool("Nøkkel 11/16",[-.069,0,0],left),counter=tool("Holdenøkkel",[-.055,0,0],left,{roll:55,still:true});
@@ -45,8 +47,8 @@ out.Virker=works({MODEL},{have:["Membran","Ventilrør",...INNER,...CROWN,"Arm",.
   cut:["Ventilrør",...CROWN,"Ventil","Motvektssylinder",...KNOB,...ADJUSTER,"O-ring rør ratt","O-ring rør slange","Varmeveksler","Slange","O-ring slange","Membran"]});
 out.D1=made({},{items:[{turn:hoseNut,parts:HOSE,along:[-.05,0,0]}],cut:false,cam:{az:16,el:20}});
 out.D2=made({laid:AFTER1},{items:[{turn:cover,parts:COVER,along:[0,0,.075]}],cam:{az:-18,el:20}});
-out.D3=made({laid:AFTER1},{off:Object.fromEntries(COVER.map(name=>[name,[0,0,.1]])),items:[{parts:"Dusjknapp",start:[0,0,.1],along:[0,0,.045]},{parts:"Dusjfjær",start:[0,0,.1],along:[0,0,.025]}],
-  cut:["Hus","Frontdeksel"],cam:{az:-62,el:22},tag:[{part:"Dusjknapp",text:"Klem to tapper"}]});
+out.D3=made({laid:AFTER1},{off:Object.fromEntries(COVER.map(name=>[name,[0,0,.1]])),items:[{parts:"Dusjknapp",start:[0,0,.1],along:[0,0,.08]},{parts:"Dusjfjær",start:[0,0,.1],along:[0,0,.048]}],
+  cut:["Hus"],cam:{az:-66,el:20,box:[[-.05,-.07,0],[.05,.06,.2]]},tag:[{part:"Dusjknapp",text:"Klem to tapper"}]});
 out.D4=made({laid:AFTER3},{items:[{parts:"Membrandeksel",along:[0,0,.07]},{parts:"Membran",along:[0,0,.045]}],cam:{az:-24,el:24}});
 out.D5=made({laid:AFTER4},{items:[{turn:exchangerTurn,parts:EXCH,along:[-.045,0,0]}],cut:["Hus"],cam:{az:-22,el:26}});
 {
@@ -62,35 +64,36 @@ const loose=gone(BUNDLE,VENTURI);
 out.D7=made({laid:AFTER5,open:true},{items:[{parts:VENTURI,along:[.05,0,0]}],cut:["Hus"],cam:{az:28,el:34,box:[[-.08,-.095,-.05],[.12,.045,.16]]}});
 const stripped=gone(AFTER5,VENTURI);
 out.D8=made({laid:stripped,open:true},{items:[{turn:thread("Justerratt",right,at(.056),{radius:.024,turns:-1}),start:OUT},{parts:PIN,start:OUT,along:[0,.038,0]}],
-  cam:{az:16,el:40,box:[[-.075,-.101,.11],[.085,-.04,.17]]},tag:[{part:"Fjærpinne",text:"Liten pinne"}]});
+  cam:{az:12,el:46,box:[[-.01,-.1,.12],[.085,-.055,.16]]},tag:[{part:"Fjærpinne",text:"Liten pinne"}]});
 out.D9=made({laid:gone(stripped,PIN),open:true},{off:held([...KNOB,...ADJUSTER]),held:[...KNOB,...ADJUSTER],
-  items:[{turn:thread("Justerratt",right,at(.05),{radius:.024,turns:5}),parts:[...KNOB,...ADJUSTER],start:OUT,along:[.055,0,0]}],cam:{az:20,el:32,box:[[-.075,-.101,.11],[.13,-.055,.17]]}});
+  items:[{turn:thread("Justerratt",right,at(.05),{radius:.024,turns:5}),parts:[...KNOB,...ADJUSTER],start:OUT,along:[.055,0,0]}],cam:{az:16,el:32,box:[[-.01,-.1,.12],[.13,-.06,.16]]}});
 out.D10=made({laid:gone(stripped,PIN),open:true},{off:held(KNOB),held:KNOB,items:[
     {turn:thread("Fjærjustering",right,at(.14),{radius:.012,turns:4,tools:[adjusterTool(.117)]}),parts:ADJUSTER,start:HELD,along:[.05,0,0]},
     {parts:"Justerratt",start:HELD,along:[0,.035,0]},{parts:"O-ring ratt",start:HELD,along:[0,.035,0]},{parts:"O-ring rør ratt",start:OUT,along:[0,.035,0]}],
-  cam:{az:14,el:30,box:[[-.075,-.101,.11],[.18,-.05,.24]]}});
+  cam:{az:10,el:30,box:[[.07,-.1,.12],[.19,-.065,.16]]}});
 const BARE=gone(stripped,PIN,KNOB,ADJUSTER,["O-ring rør ratt"]);
-out.D11=made({laid:BARE,open:true},{items:["Motvektssylinder","Fjær",SHUTTLE].map((part,i)=>({parts:part,start:OUT,along:[.075-i*.012,.022,0]})),
+out.D11=made({laid:BARE,open:true},{off:ROW,held:Object.keys(ROW),items:["Motvektssylinder","Fjær",SHUTTLE].map(part=>({parts:part,start:at(0),along:[part==="Motvektssylinder"?.085:part==="Fjær"?.072:.052,0,0]})),
   tools:[tool("Pinne av tre",at(-.0096),left,{pull:[.03,0,0],during:[0,.3],show:[0,.36]})],
-  cam:{az:14,el:30},tag:[{part:"Ventil",text:"Skyv fra slangegjengen"}]});
+  cam:{az:12,el:34,box:[[-.035,-.1,.12],[.12,-.066,.16]]},tag:[{part:"Ventil",text:"Skyv fra slangegjengen"}]});
 const BARE11=gone(BARE,["Motvektssylinder","Fjær"]);
-out.D12=made({laid:BARE11,open:true},{off:shuttleUp,held:["Ventil"],items:[{parts:"Sete",start:HV,along:[-.016,0,0]},{parts:"O-ring ventil",start:HV,along:[0,.016,0]}],
-  cut:false,cam:{az:-12,el:24,min:.1,box:[[.045,-.101,.175],[.11,-.045,.235]]},tag:[{part:"Sete",text:"Se dybden på sporet"}]});
+out.D12=made({laid:BARE11,open:true},{off:{...shuttleUp,"Sete":add(HV,[-.016,0,0]),"O-ring ventil":add(HV,[0,.016,0])},held:SHUTTLE,items:[{parts:"Sete",start:HV,along:[-.016,0,0]},{parts:"O-ring ventil",start:HV,along:[0,.016,0]}],
+  cut:false,cam:{az:-10,el:22,box:[[.048,-.088,.19],[.09,-.055,.21]]},tag:[{part:"Sete",text:"Se dybden på sporet"}]});
 const BARE12=gone(BARE,INNER);
-out.D13=made({laid:BARE12,open:true},{items:[{turn:thread("Krone",left,at(-.072),{radius:.018,turns:6,tools:[crownTool]})},{parts:CROWN,start:OUT,along:[-.065,0,0]}],
+out.D13=made({laid:BARE12,open:true},{items:[{turn:thread("Krone",left,at(-.072),{radius:.018,turns:6,tools:[crownTool]})},{parts:CROWN,start:OUT,along:[-.065,0,0]}],off:CROWNOUT,held:CROWN,
   tools:[tool("Uttrekker",at(-.028),left,{pull:[-.065,0,0],during:[.55,.78],show:[.52,.8],roll:90})],
-  cam:{az:-18,el:32,box:[[-.17,-.101,.1],[.02,-.05,.2]]},tag:[{part:"Krone",text:"Ikke rør kanten"}]});
+  cam:{az:-14,el:32,box:[[-.11,-.1,.12],[.015,-.06,.165]]},tag:[{part:"Krone",text:"Ikke rør kanten"}]});
 const EMPTY=gone(BARE,INNER,CROWN);
-out.D14=made({laid:EMPTY,apart:["Ventilrør","Arm"],open:true},{items:[{parts:"Strips",along:[0,0,-.05]},{parts:"Munnstykke",along:[0,0,-.06]},{parts:"Eksosdeksel",along:[0,-.04,0]},{parts:"Eksosventil",along:[0,-.022,0]}],
-  tools:[tool("Sidebiter",[.022,0,-.027],right,{roll:-60,show:[0,.2]})],cam:{az:104,el:10,box:[[-.09,-.1,-.11],[.09,.055,.03]]},
-  tag:[{part:"Strips",text:"Klipp her",show:[0,.25]},{part:"Eksosventil",text:"Bare hvis den er slitt",show:[.5,1]}]});
+const PULLED={"Strips":[0,0,-.085],"Munnstykke":[0,0,-.05],"Eksosdeksel":[0,-.045,0],"Eksosventil":[0,-.022,0]};
+out.D14=made({laid:EMPTY,apart:["Ventilrør","Arm"],open:true},{off:PULLED,held:Object.keys(PULLED),items:Object.entries(PULLED).map(([part,along])=>({parts:part,along})),
+  cut:false,without:["Matte","Klosse"],tools:[tool("Sidebiter",[.022,0,-.027],right,{roll:-60,show:[0,.2]})],cam:{az:112,el:10,box:[[-.05,-.135,-.12],[.05,.04,.03]]},
+  tag:[{part:"Strips",text:"Klipp klemmen"},{part:"Eksosdeksel",text:"Eksosdeksel"},{part:"Eksosventil",text:"Ventilen bare hvis den er slitt"}]});
 
 /* ---------- putting together: what lies on the mat goes back ---------- */
 const OFFCASE=gone(HOSE,COVER,DIAPHRAGM,EXCH,VENTURI,MOUTH);
 const all=gone(OFFCASE,["O-ring rør ratt"],INNER,CROWN,PIN,KNOB,ADJUSTER);
 const bare=list=>gone(OFFCASE,list);
-out.D15=made({laid:gone(all,EXHAUST),apart:["Ventilrør","Arm"],open:true},{way:-1,items:[{parts:"Eksosventil",along:[0,-.022,0]},{parts:"Eksosdeksel",along:[0,-.04,0]}],
-  cut:false,without:["Matte","Klosse"],cam:{az:58,el:6,box:[[-.06,-.085,-.05],[.06,.03,.03]]},extra:{keys:[]}});
+out.D15=made({laid:all,apart:["Ventilrør","Arm"],open:true},{way:-1,off:{"Eksosdeksel":[0,-.045,0],"Eksosventil":[0,-.022,0]},held:EXHAUST,items:[{parts:"Eksosventil",along:[0,-.022,0]},{parts:"Eksosdeksel",along:[0,-.045,0]}],
+  cut:false,without:["Matte","Klosse"],cam:{az:112,el:8,box:[[-.05,-.09,-.06],[.05,.04,.04]]}});
 out.D16=made({laid:all,open:true},{way:-1,items:[{parts:"O-ring rør ratt",start:OUT,along:[0,.035,0]}],green:["O-ring rør ratt"],cam:{az:14,el:30,box:TUBEBOX},tag:[greased("Tynt fett","O-ring rør ratt")]});
 out.D17=made({laid:bare(["O-ring rør ratt",...CROWN,...PIN,...KNOB,...ADJUSTER,"Fjær","Motvektssylinder"]).filter(name=>name!=="O-ring rør ratt"),apart:["Fjær","Motvektssylinder",...CROWN,...PIN,...KNOB,...ADJUSTER],open:true},
   {way:-1,off:shuttleUp,held:["Ventil"],items:[{parts:"O-ring ventil",start:HV,along:[0,.016,0]},{parts:"Sete",start:HV,along:[-.016,0,0]}],cut:false,green:["O-ring ventil","Sete"],
@@ -155,7 +158,7 @@ const adjusting=(extra={})=>{const {keep=[],cam={},...rest}=extra;
 }
 out.D30=made({laid:gone(COVER,MOUTH)},{way:-1,items:[{parts:"Membran",along:[0,0,.045]},{parts:"Membrandeksel",along:[0,0,.07]}],cam:{az:-24,el:24},tag:[dry("Ikke fett","Membran")]});
 out.D31=made({laid:gone(MOUTH)},{off:Object.fromEntries(COVER.map(name=>[name,[0,0,.1]])),held:["Frontdeksel"],way:-1,
-  items:[{parts:"Dusjfjær",start:[0,0,.1],along:[0,0,.025]},{parts:"Dusjknapp",start:[0,0,.1],along:[0,0,.045]}],cut:["Hus","Frontdeksel"],cam:{az:-62,el:22},tag:[{part:"Dusjknapp",text:"Tappene griper"}]});
+  items:[{parts:"Dusjfjær",start:[0,0,.1],along:[0,0,.048]},{parts:"Dusjknapp",start:[0,0,.1],along:[0,0,.08]}],cut:["Hus"],cam:{az:-66,el:20,box:[[-.05,-.07,0],[.05,.06,.2]]},tag:[{part:"Dusjknapp",text:"Tappene griper"}]});
 for(const item of out.D31.in)out.D31.off[item.part]=[0,0,.1];
 out.D32=made({laid:MOUTH},{way:-1,items:[{turn:cover,parts:COVER,along:[0,0,.075]}],cam:{az:-18,el:20}});
 {

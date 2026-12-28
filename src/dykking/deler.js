@@ -39,6 +39,7 @@ export const PARTS={
 };
 /* Keys of the steps that no shop was found for. */
 export const NO_SHOP={
+  legend2:"servicesett Aqualung Legend LX 2. trinn, 900012",
   draktrulle:"sømrulle (byggevare eller hobby)",mansjettform:"form til mansjett (rør, flaske eller kon)",lekkasjetester:"såpevann og plugger",tetningsteip:"tetningsteip","midlertidig-lapp":"midlertidig lapp","o-ringer":"O-ringer til ringsystemet (fra produsenten)",knebeskyttere:"knebeskyttere (fra draktprodusenten)",stovler:"støvler (fra draktprodusenten)",stovellim:"støvellim",underhansker:"underhansker",ventilverktoy:"nøkkel til ventilen (fra ventilprodusenten)"
 };
 
