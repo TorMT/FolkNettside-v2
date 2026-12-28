@@ -48,19 +48,20 @@ export function layMat(rows){
   rows.forEach((row,r)=>{
     const gap=.008,wide=row.reduce((sum,[,w])=>sum+2*w+gap,-gap);
     let x=.01-wide/2;
-    for(const [name,w,h] of row){out[name]=[Math.round((x+w)*1000)/1000,-.122+h,.062+r*.062];x+=2*w+gap}
+    for(const [name,w,h] of row){out[name]=[Math.round((x+w)*1000)/1000,-.122+h,(rows.length>2?.03:.062)+r*.062];x+=2*w+gap}
   });
   return out;
 }
 
 /** `groups` are what comes out, in order: {key:[items of service-scener]}. */
-export function bench({id,parts,cuts,mat,groups}){
+/* `open` cuts the body in every step; else it stays whole while the plugs sit on it. */
+export function bench({id,parts,cuts,mat,groups,open=false}){
   const glb=`dykking-service-${id}`,model=glb+KIT,order=Object.keys(groups);
   const BENCH={"Matte":[.005,-.127,.02]},box=[[-.15,-.118,0],[.16,.042,.14]];
   const spec={model,parts:[...parts,...VISE],cuts,bench:BENCH,box};
   const laid=keys=>Object.fromEntries(keys.flatMap(key=>groups[key].flatMap(item=>[item.parts||[]].flat())).map(name=>[name,mat[name]]));
   /* The plugs stand out of the body, so it is only cut open together with them when they are off. */
-  const made=(options,lying)=>({cut:lying.includes("plugs")?true:cuts.filter(name=>name!=="Hus"&&!laid(lying)[name]),...options});
+  const made=(options,lying)=>({cut:open||lying.includes("plugs")?true:cuts.filter(name=>name!=="Hus"&&!laid(lying)[name]),...options});
   const gone=key=>order.slice(0,order.indexOf(key));
   const first=({gone:off=[],doing=[],tools=[],cut,...options}={})=>scene(spec,{place:laid([...off,...doing]),items:doing.flatMap(key=>groups[key]),tools:[...tools,HANDLE],...made(cut===undefined?{}:{cut},off),...options});
   const back=(left,doing,{tools=[],...options}={})=>scene(spec,{place:laid([...left,...doing]),items:doing.flatMap(key=>[...groups[key]].reverse()),way:-1,tools:[...tools,HANDLE],...made({},left),...options});
@@ -75,7 +76,7 @@ export function bench({id,parts,cuts,mat,groups}){
   /* Every tool, side by side, numbered. */
   const tools=layout=>({model,have:[],studio:true,layout,cam:{az:0,el:6,pad:1.05}});
   /* Every part on the mat, the ones that are replaced lit red. */
-  const mats=(red,tag,extra={})=>scene({...spec,parts},{place:mat,cut:false,red,without:["Høytrykksluft","Mellomtrykksluft"],cam:{el:58,box:[[-.15,-.127,-.02],[.17,-.07,.15]],pad:1.02},tag,...extra});
+  const mats=(red,tag,extra={})=>scene({...spec,parts},{place:mat,cut:false,red,without:["Høytrykksluft","Mellomtrykksluft"],cam:{el:58,box:[[-.15,-.127,-.07],[.17,-.07,.16]],pad:1.02},tag,...extra});
   return {glb,model,spec,order,laid,gone,first,back,gaugeOn,inWater,wash,tools,mats};
 }
 /* Washing: the tub and the rinsing bowl, and where parts stand in them. */

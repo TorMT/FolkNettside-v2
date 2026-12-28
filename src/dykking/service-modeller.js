@@ -9,6 +9,7 @@ import {tekText,tekFaults,tekStop,tekUnknown} from "./service-tek-tekst.js";
 import {tekScenes,REPLACED} from "./service-scener-flere.js";
 import {guidesOf,partsHTMLOf} from "./service-rega.js";
 import * as fsr from "./service-fsr-scener.js";
+import * as legend from "./service-legend-scener.js";
 
 /* `checked` is only said where the numbers have been compared with the manual itself. */
 export const MODELS={
@@ -16,7 +17,8 @@ export const MODELS={
     checked:"Moment, trykk, kryp og dreieretninger ved demontering er kontrollert mot manualen. Delelisten er ikke kontrollert mot den."},
   tek3:{name:"TEK3",manual:"Apeks AP5317 utg. 1 (DS, US, TEK3 og Extrair)",edition:"AP5317 utg. 1",code:"DSTEK",checked:"Kontrollert mot manualen."},
   ds4:{name:"DS4",manual:"Apeks AP5317 utg. 1 (DS, US, TEK3 og Extrair)",edition:"AP5317 utg. 1",code:"DSTEK",checked:"Kontrollert mot manualen."},
-  fsr:fsr.MODEL
+  fsr:fsr.MODEL,
+  legend:legend.MODEL
 };
 export const SECOND={name:"XTX50",manual:"Apeks AP6209 utg. 4, 2006",checked:"Moment, trykk og dreieretninger ved demontering er kontrollert mot manualen."};
 
