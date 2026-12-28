@@ -8,8 +8,9 @@ test("the Legend guide is whole and its scenes name parts of its models",()=>che
 
 test("the Legend comes apart in the order of the French manual",()=>{
   const made=scenes();
-  [[2,"Hette"],[3,"Stempel"],[4,"Justeringsskrue"],[5,"Tørrkammer"],[6,"Membran"],[7,"Plugg"],[8,"Stoppskive"],[9,"Sete"],[10,"DIN-kobling"],[11,"Plugger"]]
+  [[2,"Hette"],[3,"Stempel"],[4,"Justeringsskrue"],[5,"Tørrkammer"],[6,"Membran"],[7,"Plugg"],[9,"Sete"],[10,"DIN-kobling"],[11,"Plugger"]]
     .forEach(([i,part])=>assert.ok(made[`C${i}`].in.some(item=>item.part===part&&item.take),`C${i} takes off ${part}`));
+  assert.ok(made.C8.off.Stoppskive&&made.C8.off["O-ring i plugg"],"C8 draws the washer out of the plug");
   /* The dry chamber is tightened before the spring goes in, and the washer is shown cut, apart from its O-ring. */
   assert.ok(MODEL.own.tabs.sammen.ids.indexOf("M7")<MODEL.own.tabs.sammen.ids.indexOf("M8"));
   assert.ok(!made.M7.in.some(item=>item.part==="Hovedfjær"));
