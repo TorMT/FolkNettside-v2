@@ -5,14 +5,14 @@ import {guidesFor,guideHTML,textOf,pageHTML} from "../src/dykking/service.js";
 import {MODELS,SECONDS,storedSecond} from "../src/dykking/service-modeller.js";
 
 /* Who wrote each source code. The others (DAN, EIGA, CGA, EN ...) are nobody's manual. */
-const MAKER={DST:"Apeks",DSTEK:"Apeks",TX40:"Apeks",XTX:"Apeks",BRUK:"Apeks",FSR:"Apeks",ATX:"Apeks",MK25:"Scubapro",MK17:"Scubapro",G260:"Scubapro",LEG:"Aqualung",LEG2:"Aqualung",LEGUS:"Aqualung"};
+const MAKER={DST:"Apeks",DSTEK:"Apeks",TX40:"Apeks",XTX:"Apeks",BRUK:"Apeks",FSR:"Apeks",ATX:"Apeks",XL4:"Apeks",MK25:"Scubapro",MK17:"Scubapro",G260:"Scubapro",S600:"Scubapro",S600F:"Scubapro",POS:"Poseidon",ABY:"Mares",PRE:"Mares",ATO:"Atomic",LEG:"Aqualung",LEG2:"Aqualung",LEGUS:"Aqualung",CAL:"Aqualung"};
 const codesIn=text=>[...String(text).matchAll(/\[([A-Z0-9]+)\]/g)].map(found=>found[1]).filter(code=>MAKER[code]);
 const words=step=>Object.values(step.text||textOf(step.id)).flat().join(" ");
 const all=Object.keys(MODELS).flatMap(model=>Object.keys(SECONDS).map(second=>[model,second]));
 
-test("there are seven first stages, the second stages below, and a Scubapro one starts with the G260",()=>{
+test("there are seven first stages and fourteen second stages, and a Scubapro one starts with the G260",()=>{
   assert.deepEqual(Object.keys(MODELS).sort(),["ds4","dst","fsr","legend","mk17","mk25","tek3"]);
-  assert.deepEqual(Object.keys(SECONDS).sort(),["atx","g260","legend2","xtx200","xtx40","xtx50"]);
+  assert.deepEqual(Object.keys(SECONDS).sort(),["abyss","atomic","atx","calypso","cyklon","g260","jetstream","legend2","prestige","s600","xl4","xtx200","xtx40","xtx50"]);
   for(const model in MODELS)assert.equal(storedSecond(model),MODELS[model].brand==="Scubapro"?"g260":"xtx50",model);
 });
 
@@ -54,8 +54,10 @@ test("each combination has the second stage's own tabs, tests and dealers",()=>{
     const guides=guidesFor(model,second),tab=id=>guides.find(guide=>guide.id===id),name=SECONDS[second].name,at=`${model} ${second}`;
     assert.match(tab("demonter2").title,new RegExp(name),at);
     const ids=tab("sammen").steps.map(step=>step.id);
-    // The steps of the second stage are the ones its own pack puts together.
-    assert.ok((SECONDS[second].pack?.steps.montere||["D9","D17"]).every(id=>ids.includes(id)),at);
+    // A second stage shows exactly the steps its own pack puts together; the XTX50 is the guide's own.
+    const pack=SECONDS[second].pack;
+    if(pack)assert.deepEqual(ids.filter(id=>/^D\d/.test(id)),pack.steps.montere,at);
+    else assert.ok(ids.includes("D9")&&!ids.includes("D27"),at);
     assert.equal(new Set(ids).size,ids.length,`${at}: ${ids}`);
     for(const guide of guides)assert.equal(new Set(guide.steps.map(step=>step.id)).size,guide.steps.length,`${at} ${guide.id}`);
     const shown=guideHTML(tab("sammen"))+guideHTML(tab("demonter1"));
