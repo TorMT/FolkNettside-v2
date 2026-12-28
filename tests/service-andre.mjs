@@ -11,7 +11,7 @@ export function shared(pack){
   const guides=guidesFor("dst",pack.id),scenes=pack.scenes(),tab=id=>guides.find(guide=>guide.id===id);
 
   test("every step has its text and scene, and every part it names is in its models",()=>{
-    for(const id of [...pack.steps.demonter2,...pack.steps.montere]){assert.ok(pack.text()[id],`text ${id}`);assert.ok(scenes[id],`scene ${id}`)}
+    for(const id of ["B3","F3",...pack.steps.demonter2,...pack.steps.montere]){assert.ok(pack.text()[id],`text ${id}`);assert.ok(scenes[id],`scene ${id}`)}
     for(const guide of guides)for(const step of guide.steps){
       if(step.art)continue;
       const has=new Set((step.model||guide.model).split("+").flatMap(nodes));

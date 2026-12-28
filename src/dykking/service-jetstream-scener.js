@@ -36,7 +36,7 @@ const together=([first,...rest],[x,h,z])=>Object.fromEntries([[first,[x,h,z]],..
 const FLAT=["O-ring slangeende","O-ring stor","O-ring innsats","O-ring rør indre","O-ring rør ytre"];
 /* Where each part lies when it is off: [x, half its height, z]. */
 const LIE={
-  ...together(["Slange","Sikkerhetsventil"],[-.092,.046,-.022]),"Slangemutter":[-.148,.0145,.02],"O-ring slange":[-.168,.001,.05],
+  ...together(["Slange","Sikkerhetsventil","Slangemutter"],[-.092,.046,-.022]),"O-ring slange":[-.168,.001,.05],
   ...together(CASE,[.135,.028,.13]),"Munnstykke":[.125,.0165,.01],"Strips":[.17,.0155,.012],
   "Ribbedeksel":[-.112,.0123,.068],"Membran":[-.036,.009,.066],"Skruer":[.034,.0125,.064],...together(["Dusjknapp"],[.1,.0127,.064]),"Dusjfjær":[.152,.0045,.064],
   "O-ring slangeende":[-.145,.0009,.205],"Ventilhus":[-.116,.016,.205],"O-ring stor":[-.084,.0011,.205],...together(["Ventilinnsats","Filter","Gummihylse"],[-.045,.0091,.205]),
@@ -45,7 +45,7 @@ const LIE={
 };
 /* The table of parts: square to the camera, in rows, each row in the order of the axis. */
 const TABLE={
-  ...together(["Slange","Sikkerhetsventil"],[-.114,.046,-.02]),"Slangemutter":[-.052,.0145,-.012],"O-ring slange":[-.03,.001,-.012],"O-ring slangeende":[-.008,.0009,-.012],
+  ...together(["Slange","Sikkerhetsventil","Slangemutter"],[-.114,.046,-.02]),"O-ring slange":[-.03,.001,-.012],"O-ring slangeende":[-.008,.0009,-.012],
   "Ventilhus":[.026,.016,-.012],"O-ring stor":[.06,.0011,-.012],...together(["Ventilinnsats","Filter","Gummihylse"],[.096,.0091,-.012]),"O-ring innsats":[.132,.0007,-.012],
   "Mutter":[-.14,.0108,.052],"Gummiskive":[-.11,.0006,.052],"Stoppskrue":[-.09,.0024,.052],"Ventilrør":[-.04,.004,.052],"O-ring rør indre":[.01,.0007,.052],"O-ring rør ytre":[.03,.0007,.052],
   ...together(SERVO,[.065,.0047,.052]),...together(CASE,[-.09,.028,.125]),"Munnstykke":[.02,.0165,.135],"Strips":[.075,.0155,.12],"Dusjfjær":[.13,.0045,.12],
@@ -73,7 +73,7 @@ function works(){
     tag:[note("Mellomtrykk inn",[-.062,AXIS,0]),{part:"Gummihylse",text:"Hylsen tett",pos:[-.037,-.011,0],show:[0,.4]},{part:"Gummihylse",text:"Hylsen går unna",pos:[-.037,-.011,0],show:[.41,.8]},
       {part:"Ventilrør",text:"Ventilrør",pos:[.008,-.006,0],show:[0,.3]},{part:"Ventilrør",text:"Trykket i røret faller",pos:[.008,-.006,0],show:[.31,.8]},
       {part:"Servonål",text:"Nål",pos:[.0356,.01,0],show:[0,.19]},{part:"Servonål",text:"Nålen vipper",pos:[.0356,.01,0],show:[.2,.8]},
-      {part:"Membran",text:"Pust inn: membranen går inn",pos:[.052,.011,0],show:[.14,.8]},{part:"Membran",text:"Membran",pos:[.052,.011,0],show:[0,.139]},note("Hovedluften ut",[-.016,-.019,0],{show:[.46,.82]})],
+      {part:"Membran",text:"Pust inn: membranen går inn",pos:[.052,.011,0],side:[1,-1],show:[.14,.8]},{part:"Membran",text:"Membran",pos:[.052,.011,0],show:[0,.139]},note("Hovedluften ut",[-.016,-.019,0],{show:[.46,.82]})],
     glow:[],red:[],green:[],hold:10,calm:.55};
 }
 
@@ -108,7 +108,7 @@ export function scenes(){
   out.D11=unmarked(made(held(C),{items:[{turn:thread("Mutter",right,atValve([-.022,AXIS,0]),{radius:.018,tools:[tool("Spesialnøkkel",atValve([-.018,AXIS,0]),right)]}),parts:"Mutter",start:VALVE_AT,along:[.045,0,0]}],
     tools:[tool("Holder",atValve([-.05,AXIS,0]),right)],cut:false,cam:{az:-28,el:28},tag:[{part:"Holder",text:"Holderen"}]}),"Mutter");
   const E=[...C,"Mutter"];
-  out.D12=made(held(E),{items:[...slid("O-ring innsats",[0,.03,0]),...slid(INSERT,[.05,0,0])],cut:["Ventilhus"],extra:CUT_AT,cam:{az:-12,el:30},tag:[{part:"Ventilinnsats",text:"Innsats med hylse og filter"}]});
+  out.D12=made(held(E),{items:[...slid("O-ring innsats",[0,.03,0]),...slid(INSERT,[.05,0,0])],cut:["Ventilhus"],extra:CUT_AT,cam:{az:-12,el:30},tag:[{part:"Ventilinnsats",text:"Innsats med hylse og filter",side:[-1,0]}]});
   const F=[...E,"O-ring innsats",...INSERT];
   out.D13=made(held(F),{items:[...slid("O-ring stor",[0,.035,0]),...slid("O-ring slangeende",[-.025,0,0])],cut:false,cam:{az:-24,el:30},tag:[{part:"Ventilhus",text:"Ikke merk tetningsflatene"}]});
 
@@ -162,6 +162,7 @@ export function scenes(){
   out.D33={...purge,keys:[],path:LID.slice(1,2).map(name=>track(name,u=>along(D,-.004*(ramp(u,[.1,.22])-ramp(u,[.34,.46])+ramp(u,[.56,.68])-ramp(u,[.8,.92]))))),
     cam:{az:150,el:30,box:[[-.085,-.04,-.055],[.075,.045,.035]]},tag:[{part:"Dusjknapp",text:"Åpent: sterk strøm"},{part:"Munnstykke",text:"Dekket: mindre luft"}],hold:6};
   out.B3=measure("Les av når luften kommer");
+  out.F3={...out.B3,tag:[{part:"Dusjknapp",text:"Pust rolig, så dypt"}]};
 
   const table=made({laid:PARTS.filter(name=>!AIRS.includes(name))},{spots:TABLE,red:["O-ring slange","O-ring slangeende","O-ring stor","O-ring innsats","O-ring rør indre","O-ring rør ytre"],cut:false,extra:{keys:[]},
     cam:{az:0,el:66,pad:1.02,box:[[-.17,TOP,-.035],[.185,TOP+.02,.23]]},tag:[{part:"Ventilhus",text:"Ventilhus"},{part:"Ventilrør",text:"Ventilrør"},{part:"Servoventil",text:"Servoventil"},{part:"Membran",text:"Membran"}]});

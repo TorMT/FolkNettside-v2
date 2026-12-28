@@ -160,6 +160,7 @@ export function scenes(){
   const measure=text=>({...made({},{cut:false,without:["Matte"],keep:column,cam:{az:52,el:18,box:[[-.11,-.085,-.11],[.085,.055,.04]]},tag:[{part:"Sugemåler skala",text}]}),keys:[]});
   out.D26=measure("2,5–3,5 mbar");
   out.B3=measure("Les av når luften kommer");
+  out.F3={...out.B3,tag:[{part:"Deksel midtfelt",text:"Pust rolig, så dypt"}]};
 
   out.Deler=made({laid:PARTS.filter(name=>!AIRS.includes(name)&&!STAYS.includes(name))},{spots:TABLE,red:RED,without:STAYS,cut:false,extra:{keys:[]},
     cam:{az:0,el:66,pad:1.02,box:[[-.17,TOP,-.045],[.185,TOP+.02,.2]]},tag:[{part:"Ventil",text:"Ventil"},{part:"Balansekammer",text:"Balansekammer"},{part:"Luftrør",text:"Luftrør"},{part:"Membran",text:"Membran"}]});

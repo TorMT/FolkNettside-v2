@@ -17,7 +17,7 @@ const CUT=["Rør","Koblingsring","Ventilhus","Ejektorhylse","Ventilsete","Seteka
 const TOP=-.066;
 /* Where each part lies when it is off: [x, half its height, z]. */
 const LIE={
-  "Slange":[-.12,.036,-.022],"Slangemutter":[-.07,.0112,-.022],"Munnstykke":[.13,.0165,.01],"Strips":[.17,.0155,.005],"Koblingsring":[-.145,.0078,.135],
+  "Slange":[-.12,.036,-.022],"Slangemutter":[-.0884,.0622,-.022],"Munnstykke":[.13,.0165,.01],"Strips":[.17,.0155,.005],"Koblingsring":[-.145,.0078,.135],
   "Frontdeksel":[-.128,.0062,.062],"Dusjknapp":[-.085,.0088,.04],"Membran":[-.05,.0126,.062],"Eksosdeksel":[.03,.0072,.062],"Eksosmembran":[.104,.0007,.062],
   "Låsering liten":[.15,.001,.055],"Låsering stor":[.152,.001,.075],"Membranhus":[.158,.0366,.135],"Rør":[.02,.015,.035],"O-ring rør ut":[.095,.0156,.14],"O-ring rør inn":[.12,.0156,.14],
   "O-ring slange":[-.172,.006,.02],"O-ring sete":[-.135,.0068,.232],"Ventilsete":[-.105,.0063,.232],"Setekant":[-.0921,.0041,.232],"Gummiplate":[-.078,.0046,.232],
@@ -28,7 +28,7 @@ const LIE={
 const FLAT=["Frontdeksel","Membran","Eksosdeksel","Eksosmembran","Låsering liten","Låsering stor","Koblingsring","Dusjknapp"];
 /* The table of parts: square to the camera, in rows, each row in the order of the axis. */
 const TABLE={
-  "Slange":[-.128,.036,-.012],"Slangemutter":[-.068,.0112,-.012],"O-ring slange":[-.046,.006,-.012],"Koblingsring":[-.02,.0078,-.012],"Ventilsete":[.018,.0063,-.012],"Setekant":[.042,.0041,-.012],
+  "Slange":[-.128,.036,-.012],"Slangemutter":[-.0964,.0622,-.012],"O-ring slange":[-.046,.006,-.012],"Koblingsring":[-.02,.0078,-.012],"Ventilsete":[.018,.0063,-.012],"Setekant":[.042,.0041,-.012],
   "O-ring sete":[.058,.0068,-.012],"Gummiplate":[.074,.0046,-.012],"Stempel":[.092,.0058,-.012],"Stempelstang":[.113,.0032,-.012],"Fjær":[.134,.0049,-.012],
   "Ventilhus":[-.138,.0143,.05],"Ejektorhylse":[-.09,.0116,.05],"Låsepinne":[-.062,.0029,.05],"Stang":[-.016,.0114,.05],
   "O-ring rør inn":[.04,.0156,.05],"Rør":[.092,.015,.05],"O-ring rør ut":[.146,.0156,.05],"Munnstykke":[-.13,.0165,.135],"Strips":[-.082,.0155,.115],
@@ -66,7 +66,7 @@ function works(){
     cam:{az:0,el:3,pad:1,min:.1,box:[[-.076,-.04,-.004],[.084,.038,.004]]},narrow:{box:[[-.062,-.038,-.004],[.076,.036,.004]]},
     ...motion(),
     fx:{type:"luft",pos:[-.0375,.0046,.001],dir:[1,.02,0],length:.062,spread:.004,size:.14,n:46,speed:.8,from:.34,to:.68},
-    tag:[{part:"Trykkluft",text:"Mellomtrykk inn",pos:[-.069,0,0]},{part:"Ventilsete",text:"Sete",pos:[-.043,-.006,0]},{part:"Stempel",text:"Stempelet vipper",pos:[-.033,-.005,0],show:[.34,.7]},
+    tag:[{part:"Trykkluft",text:"Mellomtrykk inn",pos:[-.069,0,0]},{part:"Ventilsete",text:"Sete",pos:[-.043,-.006,0],side:[1,1]},{part:"Stempel",text:"Stempelet vipper",pos:[-.033,-.005,0],show:[.34,.7]},
       {part:"Stempel",text:"Stempel",pos:[-.033,-.005,0],show:[0,.339]},{part:"Stang",text:"Stang",pos:[-.0004,.0052,0]},{part:"Membran",text:"Pust inn: membranen går inn",pos:[.064,.022,0],show:[.14,.68]},
       {part:"Membran",text:"Innåndingsmembran",pos:[.064,.022,0],show:[0,.139]},note("Utpust",[.049,-.026,0],{show:[.78,1]}),note("Ca. 1 mm klaring",[-.019,.001,0],{show:[0,.24]})],
     glow:[],red:["Setekant"],green:[],arrow:[],tools:[],in:[],place:{},off:{},hold:9,calm:.5};
@@ -157,7 +157,7 @@ export function scenes(){
     spots:{"Frontdeksel":[-.128,.034,.062]},
     tipped:false,cut:false,cam:{az:66,el:22,min:.12,box:[[-.16,TOP,.025],[-.095,TOP+.07,.1]]},extra:{keys:[]},tag:[{part:"Dusjknapp",text:"Knappen i dekselet"}]});
   out.D25=made({laid:[...HOSE,"Låsering stor",...INNERHOUSE],held:["house"]},{way:-1,items:[...slid("Membran",[.045,0,0],HOUSE_AT),...slid(["Frontdeksel","Dusjknapp"],[.055,0,0],HOUSE_AT)],
-    cut:["Membranhus"],extra:CUT_AT,cam:{az:42,el:28},tag:[{part:"Membranhus",text:"Sporet: rent og uten fett",kind:"torr",side:[0,-1]}]});
+    cut:["Membranhus"],extra:CUT_AT,cam:{az:42,el:28},tag:[{part:"Membranhus",text:"Sporet: rent og uten fett",kind:"torr",side:[0,1]}]});
   out.D26=made({laid:[...HOSE,...INNERHOUSE],held:["house"]},{way:-1,items:slid("Låsering stor",[.028,0,0],HOUSE_AT),
     tools:[tool("Presseverktøy",atHouse([.0672,0,0]),right,{pull:[-.001,0,0],during:[0,.9]})],cut:false,cam:{az:50,el:22},tag:[{part:"Låsering stor",text:"Til det klikker"}]});
   out.D27=made({laid:[...HOSE],held:["house"]},{way:-1,items:[...slid("Eksosmembran",HOUSESIDE["Eksosmembran"],HOUSE_AT),...slid("Eksosdeksel",HOUSESIDE["Eksosdeksel"],HOUSE_AT),...slid("Låsering liten",[-.02,.028,0],HOUSE_AT)],
@@ -181,7 +181,7 @@ export function scenes(){
   out.D33=onBench("5000: ca. 10 bar. 300: 10–12,5");
   const eject=made({laid:[...MOUTH]},{cut:false,without:["Matte"],cam:{az:158,el:16,min:.1,box:[[-.05,-.03,-.03],[.04,.03,.01]]},tools:[tool("Skrutrekker 3,5",[-.012,.0098,-.0062],[.42,-.12,-.9],{turns:.12,during:[.35,.6]})],extra:{keys:[],ghost:["Rør"]}});
   out.D34={...eject,keys:[],spin:there("Ejektorhylse",right,.5,[.35,.6],[.75,.95]),path:[track("Dusjknapp",u=>[-.003*(ramp(u,[.05,.14])-ramp(u,[.2,.3])),0,0])],
-    tag:[{part:"Ejektorhylse",text:"Vinduet høyest mulig"},{part:"Dusjknapp",text:"Trykk og slipp",show:[0,.32]},note("Skrutrekker gjennom siden",[.012,-.014,-.04],{show:[.3,1]})],hold:7,calm:.5};
+    tag:[{part:"Ejektorhylse",text:"Vinduet høyest mulig",side:[-1,1]},{part:"Dusjknapp",text:"Trykk og slipp",show:[0,.32]},note("Skrutrekker gjennom siden",[.012,-.014,-.04],{show:[.3,1]})],hold:7,calm:.5};
   const done=made({},{items:[{turn:ringTurn(.25),parts:[]}],cut:false,cam:{az:-24,el:22}});
   out.D35=unmarked({...done,keys:[],cam:{az:-24,el:22,box:[[-.08,-.04,-.04],[.085,.04,.02]]},tools:[],tag:[{part:"Koblingsring",text:"Stram moderat"},{part:"Dusjknapp",text:"Tøm med dusjen",side:[0,-1]}]},"Koblingsring");
 
