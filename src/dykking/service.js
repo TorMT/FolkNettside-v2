@@ -83,7 +83,7 @@ const forOthers=(custom,chosen)=>({...custom,html:()=>`<p class="dy-oppsett-done
   endHTML:custom.endHTML,viewHTML:custom.viewHTML,mount:custom.mount});
 /** The dealers of one tab: the kits and tools of the stages chosen. */
 function kitsOf(tab,model,second){
-  const first=MODELS[model].pack?.kits||["apeks1","verktoy1"],other=second==="xtx50"?["apeks2","verktoy2"]:["g260"];
+  const first=MODELS[model].pack?.kits||["apeks1","verktoy1"],other=second==="xtx50"?["apeks2","verktoy2"]:SECONDS[second].pack.kits||["g260"];
   if(tab==="demonter1")return first;
   if(tab==="demonter2")return other;
   if(tab==="vask")return ["o2fett"];
