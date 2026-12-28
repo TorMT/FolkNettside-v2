@@ -9,6 +9,8 @@ const KNOB=["Justerratt","Ratthylse","O-ring ratt","Plugg"],ADJUSTPIN=["Justerpi
   VENTURI=["Venturispak","O-ring venturi"],EXCH=["Låsemutter","Varmeveksler","O-ring rør slange"],HOSE=["Slange","O-ring slange"],MOUTH=["Munnstykke","Klemme"],
   RINGS=["Låsering","Mellomring","Dusjdeksel"],DIAPHRAGM=["Membranring","Trykkskive","Membran"],EXHAUST=["Eksosventil","Eksosdeksel"];
 const KNOBALL=[...KNOB,...ADJUSTPIN,...SCREW];
+/* What lies beside the case when the exhaust and the mouthpiece are worked on. */
+const ASIDE=[...RINGS,...DIAPHRAGM,...HOSE,...VENTURI,...EXCH,...CROWN,...INNER,...PIN,...KNOBALL,"O-ring rør ratt"];
 const BUNDLE=["Ventilrør",...INNER,...CROWN,...LEVER,...PIN,...KNOBALL,"O-ring rør ratt"];
 const PARTS=["Hus",...BUNDLE,...VENTURI,...EXCH,...HOSE,...MOUTH,...RINGS,...DIAPHRAGM,...EXHAUST];
 const CUT=["Hus","Låsering","Mellomring","Dusjdeksel","Membranring","Trykkskive","Ventilrør","Varmeveksler","Låsemutter","Justerratt","Ratthylse","Justerskrue","Plugg","Motvektssylinder","Venturispak","Slange"];
@@ -88,16 +90,16 @@ const EMPTY=gone(BARE,INNER,CROWN);
 /* The wide tee is pulled off under the case, warm, and the mouthpiece off the back. */
 const PULLED={"Eksosdeksel":[0,-.045,0],"Eksosventil":[0,-.022,0]},OFFMOUTH={"Munnstykke":[0,0,-.05],"Klemme":[0,0,-.085]};
 out.D15=made({laid:EMPTY,apart:["Ventilrør","Arm"],open:true},{off:PULLED,held:EXHAUST,items:Object.entries(PULLED).map(([part,along])=>({parts:part,along})),
-  cut:false,without:["Matte","Klosse"],cam:{az:44,el:6,box:[[-.07,-.11,-.04],[.07,.02,.03]]},tag:[{part:"Eksosdeksel",text:"Varmt vann, ca. 52 °C"},{part:"Eksosventil",text:"Ventilen bare hvis den er slitt"}]});
+  cut:false,without:["Matte","Klosse",...ASIDE],cam:{az:44,el:6,box:[[-.07,-.11,-.04],[.07,.02,.03]]},tag:[{part:"Eksosdeksel",text:"Varmt vann, ca. 52 °C"},{part:"Eksosventil",text:"Ventilen bare hvis den er slitt"}]});
 out.D16=made({laid:gone(EMPTY,EXHAUST),apart:["Ventilrør","Arm"],open:true},{off:OFFMOUTH,held:MOUTH,items:Object.entries(OFFMOUTH).reverse().map(([part,along])=>({parts:part,along})),
-  cut:false,without:["Matte","Klosse"],cam:{az:112,el:14,box:[[-.04,-.05,-.12],[.04,.05,.02]]},tag:[{part:"Klemme",text:"Åpne kammen"}]});
+  cut:false,without:["Matte","Klosse",...ASIDE],cam:{az:112,el:14,box:[[-.055,-.055,-.125],[.055,.055,.02]]},tag:[{part:"Klemme",text:"Åpne kammen"}]});
 
 /* ---------- putting together ---------- */
 const OFFCASE=gone(HOSE,RINGS,DIAPHRAGM,EXCH,VENTURI,MOUTH);
 const all=gone(OFFCASE,["O-ring rør ratt"],INNER,CROWN,PIN,KNOBALL);
 const bare=list=>gone(OFFCASE,list);
 out.D17=made({laid:all,apart:["Ventilrør","Arm"],open:true},{way:-1,off:PULLED,held:EXHAUST,items:[{parts:"Eksosventil",along:[0,-.022,0]},{parts:"Eksosdeksel",along:[0,-.045,0]}],
-  cut:false,without:["Matte","Klosse"],cam:{az:44,el:6,box:[[-.07,-.09,-.04],[.07,.03,.03]]}});
+  cut:false,without:["Matte","Klosse",...ASIDE],cam:{az:44,el:6,box:[[-.07,-.09,-.04],[.07,.03,.03]]}});
 out.D18=made({laid:bare(["O-ring rør ratt",...CROWN,...PIN,...KNOBALL,"Fjær","Motvektssylinder"]),apart:["Fjær","Motvektssylinder",...CROWN,...PIN,...KNOBALL,"O-ring rør ratt"],open:true},
   {way:-1,off:shuttleUp,held:["Ventil"],items:[{parts:"O-ring ventil",start:HV,along:[0,.016,0]},{parts:"Sete",start:HV,along:[-.016,0,0]}],cut:false,green:["O-ring ventil","Sete"],
     cam:SHUTTLEBOX,tag:[greased("Tynt fett","O-ring ventil"),dry("Tørt sete","Sete")]});
@@ -173,7 +175,7 @@ out.D35=made({laid:MOUTH},{way:-1,items:[{parts:"Dusjdeksel",along:[0,0,.065]},{
     arrow:[{from:[-.085,.03,0],to:[-.11,.03,0]}],tag:[{part:"Justeringsring",text:"Hjulet tilbake, så skru av"}],hold:5,calm:.8};
 }
 out.D38=made({laid:MOUTH},{way:-1,items:[{turn:hoseNut,parts:HOSE,along:[-.05,0,0]}],cut:false,cam:{az:16,el:20},tag:[{part:"Slange",text:"40 in-lb (ca. 4,5 Nm)"}]});
-out.D39=made({},{way:-1,items:[{parts:"Munnstykke",along:[0,0,-.065]},{parts:"Klemme",along:[0,0,-.05]}],cut:false,without:["Matte","Klosse"],
+out.D39=made({},{way:-1,items:[{parts:"Munnstykke",along:[0,0,-.065]},{parts:"Klemme",along:[0,0,-.05]}],cut:false,without:["Matte","Klosse",...ASIDE],
   cam:{az:146,el:26,box:[[-.05,-.05,-.075],[.05,.04,.01]]},extra:{keys:[]}});
 
 /* Every part on the mat. */

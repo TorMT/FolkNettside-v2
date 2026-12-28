@@ -9,6 +9,8 @@ const KNOB=["Justerratt","O-ring ratt"],ADJUSTER=["Fjærjustering","O-ring juste
   VENTURI=["Venturispak","O-ring venturi"],EXCH=["Varmeveksler","O-ring rør slange"],HOSE=["Slange","O-ring slange"],MOUTH=["Munnstykke","Strips"],
   COVER=["Frontdeksel","Dusjknapp","Dusjfjær"],DIAPHRAGM=["Membrandeksel","Membran"],EXHAUST=["Eksosventil","Eksosdeksel"];
 /** Everything that goes through the case with the valve body, the crown still in it. */
+/* What lies beside the case when the exhaust and the mouthpiece are worked on. */
+const ASIDE=[...COVER,...DIAPHRAGM,...HOSE,...VENTURI,...EXCH,...CROWN,...INNER,...PIN,...KNOB,...ADJUSTER,"O-ring rør ratt"];
 const BUNDLE=["Ventilrør",...INNER,...CROWN,...LEVER,...PIN,...KNOB,...ADJUSTER,"O-ring rør ratt"];
 const PARTS=["Hus","Deflektor",...BUNDLE,...VENTURI,...EXCH,...HOSE,...MOUTH,...COVER,...DIAPHRAGM,...EXHAUST];
 const CUT=["Hus","Frontdeksel","Membrandeksel","Ventilrør","Varmeveksler","Justerratt","Motvektssylinder","Venturispak","Slange"];
@@ -85,7 +87,7 @@ out.D13=made({laid:BARE12,open:true},{items:[{turn:thread("Krone",left,at(-.072)
 const EMPTY=gone(BARE,INNER,CROWN);
 const PULLED={"Strips":[0,0,-.085],"Munnstykke":[0,0,-.05],"Eksosdeksel":[0,-.045,0],"Eksosventil":[0,-.022,0]};
 out.D14=made({laid:EMPTY,apart:["Ventilrør","Arm"],open:true},{off:PULLED,held:Object.keys(PULLED),items:Object.entries(PULLED).map(([part,along])=>({parts:part,along})),
-  cut:false,without:["Matte","Klosse"],tools:[tool("Sidebiter",[.022,0,-.027],right,{roll:-60,show:[0,.2]})],cam:{az:112,el:10,box:[[-.05,-.135,-.12],[.05,.04,.03]]},
+  cut:false,without:["Matte","Klosse",...ASIDE],tools:[tool("Sidebiter",[.022,0,-.027],right,{roll:-60,show:[0,.2]})],cam:{az:112,el:10,box:[[-.05,-.135,-.12],[.05,.04,.03]]},
   tag:[{part:"Strips",text:"Klipp klemmen"},{part:"Eksosdeksel",text:"Eksosdeksel"},{part:"Eksosventil",text:"Ventilen bare hvis den er slitt"}]});
 
 /* ---------- putting together: what lies on the mat goes back ---------- */
@@ -93,7 +95,7 @@ const OFFCASE=gone(HOSE,COVER,DIAPHRAGM,EXCH,VENTURI,MOUTH);
 const all=gone(OFFCASE,["O-ring rør ratt"],INNER,CROWN,PIN,KNOB,ADJUSTER);
 const bare=list=>gone(OFFCASE,list);
 out.D15=made({laid:all,apart:["Ventilrør","Arm"],open:true},{way:-1,off:{"Eksosdeksel":[0,-.045,0],"Eksosventil":[0,-.022,0]},held:EXHAUST,items:[{parts:"Eksosventil",along:[0,-.022,0]},{parts:"Eksosdeksel",along:[0,-.045,0]}],
-  cut:false,without:["Matte","Klosse"],cam:{az:112,el:8,box:[[-.05,-.09,-.06],[.05,.04,.04]]}});
+  cut:false,without:["Matte","Klosse",...ASIDE],cam:{az:112,el:8,box:[[-.05,-.09,-.06],[.05,.04,.04]]}});
 out.D16=made({laid:all,open:true},{way:-1,items:[{parts:"O-ring rør ratt",start:OUT,along:[0,.035,0]}],green:["O-ring rør ratt"],cam:{az:14,el:30,box:TUBEBOX},tag:[greased("Tynt fett","O-ring rør ratt")]});
 out.D17=made({laid:bare(["O-ring rør ratt",...CROWN,...PIN,...KNOB,...ADJUSTER,"Fjær","Motvektssylinder"]).filter(name=>name!=="O-ring rør ratt"),apart:["Fjær","Motvektssylinder",...CROWN,...PIN,...KNOB,...ADJUSTER],open:true},
   {way:-1,off:shuttleUp,held:["Ventil"],items:[{parts:"O-ring ventil",start:HV,along:[0,.016,0]},{parts:"Sete",start:HV,along:[-.016,0,0]}],cut:false,green:["O-ring ventil","Sete"],
@@ -165,10 +167,10 @@ out.D32=made({laid:MOUTH},{way:-1,items:[{turn:cover,parts:COVER,along:[0,0,.075
   const scene=made({laid:MOUTH},{cut:["Hus","Frontdeksel","Membrandeksel","Membran","Dusjknapp","Dusjfjær","Eksosdeksel","Eksosventil","Deflektor"],
     without:["Matte","Klosse",...BUNDLE,...VENTURI,...EXCH,...HOSE],extra:{keys:[],slice:[-1,0,0,0]},cam:{az:90,el:4,box:[[-.01,-.05,-.025],[.01,.05,.05]]}});
   out.D33={...scene,path:["Dusjknapp"].map(name=>track(name,u=>[0,0,-.002*(ramp(u,[.2,.45])-ramp(u,[.65,.9]))])),
-    arrow:[{from:[0,0,.072],to:[0,0,.045]}],tag:[{part:"Dusjknapp",text:"Høyst 2 mm"}],hold:4,calm:.55};
+    arrow:[{from:[0,0,.056],to:[0,0,.043],size:.6}],tag:[{part:"Dusjknapp",text:"Høyst 2 mm"}],hold:4,calm:.55};
 }
 out.D34=made({laid:MOUTH},{way:-1,items:[{turn:hoseNut,parts:HOSE,along:[-.05,0,0]}],cut:false,cam:{az:16,el:20},tag:[{part:"Slange",text:"40 in-lb (ca. 4,5 Nm)"}]});
-out.D35=made({},{way:-1,items:[{parts:"Munnstykke",along:[0,0,-.06]},{parts:"Strips",along:[0,0,-.05]}],cut:false,cam:{az:146,el:26,box:[[-.05,-.05,-.075],[.05,.04,.01]]},extra:{keys:[]},without:["Matte"]});
+out.D35=made({},{way:-1,items:[{parts:"Munnstykke",along:[0,0,-.06]},{parts:"Strips",along:[0,0,-.05]}],cut:false,cam:{az:146,el:26,box:[[-.05,-.05,-.075],[.05,.04,.01]]},extra:{keys:[]},without:["Matte","Klosse",...ASIDE]});
 
 /* Every part on the mat. */
 out.Deler=made({laid:PARTS.filter(name=>name!=="Hus"&&name!=="Deflektor")},{cut:false,without:["Klosse"],extra:{keys:[]},
