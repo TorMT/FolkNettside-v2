@@ -223,6 +223,10 @@ export function scenes(){
     arrow:[{from:[0,0,.075],to:[0,0,.044],show:[0,.4]},{from:[-.066,.03,0],to:[-.09,.03,0],show:[.45,1]}],
     tag:[{part:"Dusjknapp",text:"2 mm uten lekkasje",show:[0,.42]},{part:"Justeringsring",text:"Bladet ut av sporet først",show:[.43,1]}],hold:6,calm:.8};
 
+  /* Every part on the mat. */
+  out.Deler=made({laid:[...PARTS.filter(name=>name!=="Hus"&&name!=="Klosse")]},{cut:false,without:["Klosse"],extra:{keys:[]},
+    cam:{az:0,el:62,pad:1.02,box:[[-.175,-.101,.05],[.2,-.06,.235]]},tag:[{part:"Membran",text:"Membran"},{part:"Arm",text:"Arm"},{part:"Ventil",text:"Ventil og sete"}]});
+
   /* ---------- the two general steps that are about this stage ---------- */
   out.B3={...made({},{cut:false,keep:["Sugemåler rør","Sugemåler vann","Sugemåler skala"],without:["Matte","Klosse","Munnstykke"],cam:{az:42,el:16,box:[[-.11,-.085,-.11],[.08,.055,.045]]},
     tag:[{part:"Sugemåler skala",text:"Les av når luften kommer"}]})};
@@ -236,7 +240,7 @@ export const G260={
   checked:"Rekkefølge, dreieretninger og tall er hentet fra prosedyren.",
   rule:"Scubapros prosedyre for G260 er skrevet for utpekte teknikere med fullt kurs.",
   model:GLB,toolModel:TOOLSET,sources:SOURCES,text:()=>TEXT,scenes,
-  steps:{demonter2:["Virker",...run(1,14)],montere:run(15,30)},
+  steps:{demonter2:["Virker","Deler",...run(1,14)],montere:run(15,30)},
   sections:{D1:"Slange, munnstykke og deksel",D5:"Innløpsrøret ut",D8:"Delene i røret",D14:"Eksosventilen",D15:"2. trinn (G260)",D27:"Innstilling"},
   title:"Demontere 2. trinn (G260)",
   intro:"Etter Scubapros vedlikeholdsprosedyre for G260, rev. 03 (2013). Delelisten for akkurat din regulator avgjør hvilke deler den har. Høyre og venstre er dykkerens.",

@@ -3,7 +3,7 @@
 // the page numbers are the guide's own. What the guide does not say is said not to be in it.
 import {esc} from "./dive-part.js";
 import {SCENES} from "./service-scener.js";
-import {TEXT,FAULTS} from "./service-tekst.js";
+import {TEXT} from "./service-tekst.js";
 import * as skjema from "./service-skjema.js";
 import {MK25_SCENES,MK25_REPLACED} from "./service-mk25-scener.js";
 
@@ -94,6 +94,10 @@ export const MK25_TEXT={
   F1:step("Mellomtrykk som står","Trykksett, trykk dusjen 10–15 ganger, les av og følg nålen.","8,6–10 bar (manualen 2003) og stille nål.","Godkjenne uten å sykle trinnet.",K("7–13")),
   F2:step("Bobletest","Dykk regulatoren i ferskvann med trykk på.","Ingen jevn boblestrøm: se ved svivelen, fjærkammeret, seteholderen og koblingene.","Overse bobler fra hullene inn til fjærkammeret.",`Vanlig verkstedpraksis, ${NOT_IN}.`),
   F4:step("Ny måling senere","La den stå trykksatt noen timer, eller mål igjen neste dag.","Samme mellomtrykk og ingen susing. Et nytt sete kan endre seg litt.","Levere den ut rett etter montering.","Forsiktighetsråd, uten kilde."),
+  F5:step("Første dykk grunt","Prøv den først på grunt vann sammen med makker, med annen pustekilde tilgjengelig.","Vann i pusten, susing, bobler fra skjøter.",
+    "Ta en nyservicert regulator rett på dypt, kaldt eller dekompresjonsdykk.","Forsiktighetsråd, uten kilde."),
+  R1:step("Det Scubapro sier om MK25","Veiledningen har ingen vaskeoppskrift. Den bruker Christo-Lube på O-ringene, og sier ikke hvor mye oksygen trinnet tåler. Spør Scubapro-forhandleren, og få svaret skriftlig.",
+    "At svaret gjelder din utgave av MK25.","Regne trinnet som godkjent for oksygen fordi det er vasket.",K("2")),
   F6:step("Serviceskjema","Fyll ut: eier, modell (MK25 og årgang), serienummer, dato, tekniker, kontrollør, delesett, flasketrykk, målingene før og etter, moment og utgave av veiledningen, bobletest, pusteprøve, oksygenrens og neste service.",
     "Ingen tomme felt.","Muntlig overlevering.",`${K(2)} (årlig bytte av merkede deler).`)
 };
@@ -148,13 +152,8 @@ const STOP_ROWS=[
   "Du er i tvil. Kontakt en Scubapro-forhandler."
 ];
 const NOTES=[
-  "For deg med opplæring, sammen med Scubapros veiledning og delesettet til akkurat din modell og årgang.",
   "Bygger på veiledningen fra 2003. MK25 EVO og nyere utgaver kan være annerledes.",
-  "Regulatoren holder deg i live: er du i tvil, stopp.",
-  "Veiledningen er for teknikere ved autoriserte verksteder. Gjør du det selv, kan garantien ryke.",
-  "Feil kan gi fri strøm, luftstans under vann eller brann i oksygen.",
-  "Seteholder og kappe løsnes mot klokka og strammes med klokka. Justeringsskruen går motsatt vei. Ellers viser pilene vanlig høyregjenge.",
-  "«Mot klokka» betyr sett fra den siden verktøyet står på."
+  "Seteholder og kappe løsnes mot klokka og strammes med klokka. Justeringsskruen går motsatt vei. Ellers viser pilene vanlig høyregjenge."
 ];
 const CLEAN_LINK=`<section class="dy-oppsett-end"><h3>Vask og feil</h3><p>Scubapros veiledning har verken feiltabell eller vaskeoppskrift. Vasken på siden er den generelle.</p>
   <p><a class="dy-link" href="#/dykking/service?del=vask">Åpne fanen «Vask og O2-rens»</a></p></section>`;
@@ -172,29 +171,28 @@ function stepOf(id,section){
 
 function guidesOf(guides){
   const own=Object.fromEntries(guides.map(guide=>[guide.id,guide]));
-  /* The second stage is the XTX50: those steps and scenes are the ones of the other models. */
-  const second=own.sammen.steps.filter(one=>/^D\d/.test(one.id)).map((one,i)=>({...one,section:i?undefined:"2. trinn (XTX50)",
-    ...one.id==="D16"?{text:{...TEXT.D16,merk:"MK25 kan etter sin veiledning stå på 8,6–10 bar. XTX50 vil ha 9,5 ±0,5 bar: still MK25 innenfor begge."}}:{}}));
-  const F3=own.sammen.steps.find(one=>one.id==="F3");
-  const common={sources:SOURCES,codes:["MK25","XTX","DAN","BRUK"],faultRows:FAULTS.filter(row=>!/DST|TX40/.test(row[3])),stopRows:STOP_ROWS,unknown:UNKNOWN,
-    faultsNote:"MK25: Scubapros veiledning har ingen feiltabell. Radene under gjelder 2. trinn (XTX50).",model:GLB,poster:GLB};
+
+  const common={sources:SOURCES,codes:["MK25","DAN"],faultRows:[],stopRows:STOP_ROWS,unknown:UNKNOWN,
+   model:GLB,poster:GLB};
   const tabs={
-    start:{steps:[...run("V",1,4),...run("A",1,7),...run("B",1,4)].map(id=>id==="B3"?own.start.steps.find(one=>one.id==="B3"):stepOf(id,{V1:"Slik virker det",A1:"Klargjør",B1:"Mål før du åpner"}[id]))},
+    start:{steps:[...run("V",1,4),...run("A",1,7),"B1","B2","B4"].map(id=>stepOf(id,{V1:"Slik virker det",A1:"Klargjør",B1:"Mål før du åpner"}[id]))},
     demonter1:{title:"Demontere 1. trinn (MK25)",intro:"Stempeltrinn, DIN-utgaven. Veiledningen s. 3–6. Stempelets knivegg må aldri røre noe.",
-      steps:["Deler",...run("C",1,10)].map(id=>stepOf(id)),parts:"mk25",after:"Vask delene før du setter noe sammen igjen. Se fanen «Vask og O2-rens».",extra:CLEAN_LINK,dealers:[]},
-    demonter2:{},
-    vask:{title:"Vask og oksygenrens",intro:"Scubapros veiledning har ingen vaskeoppskrift. Dette er den generelle vasken, uten tall fra en bestemt produsent. Oksygenvasken er strengere og kommer etterpå.",
-      steps:run("E",1,17).map(id=>({...stepOf(id,{E1:"Vanlig servicevask",E5:"Oksygenvask",E15:"Grenser for oksygen"}[id]),
-        ...id==="E11"||id==="E17"?{art:own.vask.steps.find(one=>one.id===id).art}:{}}))},
+      steps:["Deler",...run("C",1,10)].map(id=>stepOf(id)),parts:"mk25",after:"Vask delene før du setter noe sammen igjen. Se fanen «Vask og O2-rens».",extra:CLEAN_LINK},
+    vask:{steps:[stepOf("R1")]},
     sammen:{intro:"Tynn hinne Christo-Lube på nye O-ringer, tørk av det som synes. Momentene i 1. trinn er fra Scubapros veiledning fra 2003.",
-      steps:[...run("M",1,16).map(id=>stepOf(id,{M1:"1. trinn (MK25)"}[id])),...second,stepOf("F1","Sluttprøve"),stepOf("F2"),F3,stepOf("F4"),stepOf("F5"),stepOf("F6")],extra:CLEAN_LINK,dealers:["apeks2","o2fett"]},
+      steps:[...run("M",1,16).map(id=>stepOf(id,{M1:"1. trinn (MK25)"}[id])),stepOf("F1","Sluttprøve"),stepOf("F2"),stepOf("F4"),stepOf("F5"),stepOf("F6")],extra:CLEAN_LINK},
     skjema:{custom:{...skjema,viewHTML:()=>`<div class="dy-oppsett-stage"><div class="dy-oppsett-art">${COMPARE}</div></div>`}}
   };
   /* The printable tools are made for the Apeks regulators, so that tab is not here. */
   return guides.filter(guide=>tabs[guide.id]).map(guide=>({...guide,...common,...tabs[guide.id]}));
 }
 
-/** The entry for MODELS in service-modeller.js. */
-export const MK25={name:"MK25",manual:"Scubapro Repair Guide MK 25/MK 20 (2003)",edition:"manualen 2003",code:"MK25",
-  checked:"Stempeltrinn. MK25 EVO og nyere utgaver kan være annerledes.",lead:"Scubapro MK25 og Apeks XTX50: ta fra hverandre, vaske, sette sammen og prøve.",
-  notes:NOTES,guides:guidesOf,partsHTML,replaced:MK25_REPLACED};
+const WASH=Object.fromEntries(Object.entries(MK25_SCENES).filter(([id])=>/^E\d/.test(id)));
+WASH.E14={...MK25_SCENES.E13,tag:[]};
+/** The first stage as the service page takes it (see service-modeller.js). */
+export const MK25={id:"mk25",brand:"Scubapro",name:"MK25",manual:"Scubapro Repair Guide MK 25/MK 20 (2003)",edition:"manualen 2003",code:"MK25",sources:SOURCES,
+  checked:"Stempeltrinn. MK25 EVO og nyere utgaver kan være annerledes.",
+  rule:"Scubapros veiledning er for teknikere ved autoriserte verksteder. Gjør du det selv, kan garantien ryke.",notes:NOTES,
+  guides:guidesOf,parts:partsHTML,washScenes:WASH,scenes:()=>MK25_SCENES,kits:["mk25"],
+  noFaults:"MK25: Scubapros veiledning har ingen feiltabell.",
+  withXTX:{D16:"MK25 kan etter sin veiledning stå på 8,6–10 bar. XTX50 vil ha 9,5 ±0,5 bar: still MK25 innenfor begge."},replaced:MK25_REPLACED};

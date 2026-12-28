@@ -13,6 +13,9 @@ export const TEXT={
   F3:step("Åpningsmotstand og pust","Mål åpningsmotstanden, og pust så rolig og så dypt.",
     "2,5–3,0 mbar (G260-manualen), jevn luft og ingen susing. Dusjen virker og stopper når du slipper.","Bare trykke på dusjen.",SET),
 
+  Deler:step("Delene i G260","Legg delene i den rekkefølgen de kommer ut, så ingenting blir igjen når regulatoren settes sammen.",
+    "Alle delene ligger der, og de små ligger i egne rom.","Blande gamle og nye O-ringer.","[G260] s. 3.","Tabellen over deler som byttes hvert år er tom i denne utgaven av prosedyren."),
+
   Virker:step("Slik virker et balansert 2. trinn","Luft fra 1. trinn står i innløpsrøret og presser mot setet i ventilen, som dysa stenger. Når du puster inn, går membranen inn og trykker armen ned. Armen drar ventilen bort fra dysa, og luften strømmer ut til deg. Slipper du, skyver fjæra ventilen tilbake.",
     "Kanalen gjennom ventilen: samme lufttrykk kommer inn i balansekammeret bak den. Trykket skyver da omtrent like mye begge veier, så fjæra kan være lett og armen lett å trekke.",
     "Tro at fjæra alene holder mot mellomtrykket. Står dysa eller fjæra feil, lekker det eller puster tungt.","[G260] s. 3 (delene). Forklaringen av balanseringen er allment kjent teori.","Tegningen er skåret gjennom og bevegelsen er overdrevet."),
@@ -84,7 +87,7 @@ export const TEXT={
 export const TOOLS=["Justeringsverktøy for 2. trinn (41.043.010).","Universalverktøy (43.040.000): mutteren på innløpsrøret og dysa.","Dekselverktøy (43.300.020C): frontdekselet.",
   "Slangeverktøy (43.300.235).","Unbrako 4 mm og 3/32\" kuleende.","Uttrekkere for O-ringer og strømningsvinge.","Måler for åpningsmotstand.",
   "Pinne av tre eller myk plast, og en liten flat skrutrekker.","Christo-Lube MCG111."];
-export const KIT="For G260 oppgir prosedyren ikke noe nummer på servicesettet. Delelisten for akkurat din regulator avgjør.";
+export const KIT="For G260 oppgir prosedyren ikke noe nummer på servicesettet. Butikkene selger 11.261.045 for G250V og G260: kontroller det mot delelisten for din regulator.";
 
 export const FAULTS=[
   ["2. trinn lekker når det trykksettes","Dysa står for langt fra setet","Blås gjennom røret før trykket settes på. Går luften gjennom: dysa én omdreining med klokka","[G260] s. 11"],
@@ -96,7 +99,7 @@ export const STOP=[
   "Dysa har hakk i kanten mot setet, og du har ingen ny."
 ];
 export const UNKNOWN=[
-  "Tabellen over årlige servicedeler i G260-prosedyren er tom (s. 8). Siden lister derfor ikke noe servicesett.",
+  "Tabellen over årlige servicedeler i G260-prosedyren er tom (s. 8). Settnummeret på siden (11.261.045) er fra butikkene, ikke fra prosedyren.",
   "Utgaven er rev. 03 fra 2013 og er lagt ut av en tredjepart. Det kan finnes en nyere.",
   "Det er ikke oppgitt noe moment for mutteren på innløpsrøret, bare moderat stramt.",
   "Prosedyren som er lest, har ingen oppskrift for vask eller oksygenrens av G260. Vaskefanen bygger på de andre kildene.",
