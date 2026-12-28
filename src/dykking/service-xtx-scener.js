@@ -94,8 +94,8 @@ function pack(id,name,texts,scenes,tools,unknown,{intro,note,byttes,beholdes}){
 const KEPT=["Ventilrør (20)","Metallsete (18)","Ventil (30)","Fjær (32)","Motvektssylinder (33)","Arm (23)","Fjærpinne (22)","Hus og frontdeksel"];
 export const XTX200=pack("xtx200","XTX200 / XTX100",TEXT200,scenes200,TOOLS200,UNKNOWN200,{
   intro:"Etter AP6209 utg. 4, som også gjelder XTX50. XTX200 og XTX100 har metallinnlegg i frontdekselet. XTX200 er blank, XTX100 sateng.",
-  note:"Slik delene er delt for XTX50 på Vedlikehold-siden. Kontroller merkingen i sprengskissen (s. 22).",
-  byttes:["Gummisete (29)","O-ringer på ventilrøret","O-ringer ved justerrattet og fjærjusteringen","O-ring på ventilen (31)","O-ring på setet (19)","O-ringer ved slangen"],
+  note:"Delene manualen merker med stjerne (s. 22).",
+  byttes:["Gummisete (29)","O-ringer (9)","O-ringer (11)","O-ring på setet (19)","O-ring på ventilen (31)","O-ring på justerskruen (34)","O-ringer på fjærjusteringen (36, 37)","Strips til munnstykket (14)"],
   beholdes:[...KEPT,"Justerratt (35) og fjærjustering (38)","Varmeveksler"]});
 export const XTX40=pack("xtx40","XTX40 / XTX20",TEXT40,scenes40,TOOLS40,UNKNOWN40,{
   intro:"Etter AP6209 utg. 4. XTX40 og XTX20 har små T-stykker på eksosen, justerskrue med unbrako i stedet for ratt, og ingen egen fjærjustering.",

@@ -64,7 +64,7 @@ export const STAGES=[
     p("Eksosventil","Eksosventil","sjekkes",[0,-.05,0],"Slipper utpusten ut uten å slippe vann inn.","Verkstedet ser at den ligger tett, og bytter den ved behov.","Vann i pusten, mest når du ligger på siden eller opp ned."),
     p("Eksosdeksel","Eksosdeksel","beholdes",[0,-.085,0],"Leder boblene bort fra masken.","Beholdes når det er helt.","Sprekker eller et deksel som sitter løst."),
     p("Munnstykke","Munnstykke","sjekkes",[-.13,-.035,0],"Det du biter i.","Byttes når det er bitt gjennom, stivt eller misfarget. Noen verksteder bytter det hver gang.","Vann i munnen, eller en bitetapp som er borte.",{note:"Hva som følger med, varierer mellom sett og verksteder."}),
-    p("Strips","Strips","sjekkes",[-.13,-.078,0],"Holder munnstykket fast.","Må klippes og settes ny når munnstykket byttes.","Løst munnstykke. Sjekk den selv før dykk."),
+    p("Strips","Strips","byttes",[-.13,-.078,0],"Holder munnstykket fast.","Den må klippes når munnstykket skal av, og manualen for XTX merker den som en del som byttes ved service.","Løst munnstykke. Sjekk den selv før dykk."),
     p("Sete nytt","Nytt sete","byttes",[0,0,0],"","","",{seat:true}),
     p("Sete nytt merke","Nytt sete, flaten","beholdes",[0,0,0],"","","",{seat:true}),
     p("Sete slitt","Slitt sete","byttes",[0,0,0],"","","",{seat:true}),

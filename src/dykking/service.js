@@ -84,7 +84,6 @@ const forOthers=(custom,chosen)=>({...custom,html:()=>`<p class="dy-oppsett-done
 /** The dealers of one tab: the kits and tools of the stages chosen. */
 function kitsOf(tab,model,second){
   const first=MODELS[model].pack?.kits||["apeks1","verktoy1"],own=SECONDS[second].pack,other=own?own.kits||own.dealers||[second]:["apeks2","verktoy2"];
-  const first=MODELS[model].pack?.kits||["apeks1","verktoy1"],other=second==="xtx50"?["apeks2","verktoy2"]:SECONDS[second].pack.dealers||[second];
   if(tab==="demonter1")return first;
   if(tab==="demonter2")return other;
   if(tab==="vask")return ["o2fett"];

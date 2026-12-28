@@ -54,7 +54,7 @@ export const KIT="Servicesettet for 2. trinn er AP0219.";
 const TOOL=/XTX-verktøy|Seteverktøy|O-ringverktøy|Trepinne|Momentnøkkel|11\/16/;
 export const TOOLS200=TEXT.A4.se.filter(line=>TOOL.test(line));
 export const TOOLS40=[...TOOLS200,"Unbrako 5 mm (AT37) eller 6 mm (AT38) til justerskruen: manualen sier ikke hvilken, prøv den som passer uten slark."];
-export const UNKNOWN200=["XTX200 / XTX100: manualen er lest for det som skiller dem fra XTX50. Hvilke delnummer den merker for bytte, er ikke kontrollert: rødt i 3D-en følger delingen for XTX50."];
+export const UNKNOWN200=["Hvilke O-ringer i tegningen som har nummer 9 og 11, er tolket fra plasseringen. Se sprengskissen (s. 22)."];
 export const UNKNOWN40=["XTX40 / XTX20: manualen sier ikke hvilken unbrako (5 eller 6 mm) som går til justerskruen.",
   "Om stripsen på munnstykket er merket for bytte på XTX40 / XTX20, er ikke bekreftet.",
   "Hvilke O-ringer i tegningen som har nummer 9 og 11, er tolket fra plasseringen. Se sprengskissen (s. 24)."];
