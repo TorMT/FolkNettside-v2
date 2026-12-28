@@ -80,9 +80,8 @@ export function scenes(){
       tags:[{part:"Trykkluft",text:"Trykk foran",pos:[-.066,0,.001],show:[0,.23]},{part:"Balanseluft",text:"Trykk bak",pos:[-.008,0,-.002],show:[0,.23]},
         {part:"Fjær",text:"Svak fjær",pos:[-.019,0,-.0055],show:[0,.23]},{part:"Trykkluft",text:"Mellomtrykk inn",pos:[-.072,0,0],show:[.24,1]},
         {part:"Poppetsete",text:"Mykt sete",pos:[-.047,0,.0046],side:[-.8,-.7]},{part:"Dyse",text:"Dyse",pos:[-.056,0,-.0038],side:[0,1]},
-        {part:"Membran",text:"Pust inn: membranen går inn",pos:[-.02,0,.023],show:[.2,.66]},{part:"Membran",text:"Membran",pos:[.022,0,.02],show:[.67,1]},
-        {part:"Arm",text:"Armen drar poppeten",pos:[-.028,0,.002],show:[.4,.66]},{part:"Arm",text:"Arm",pos:[-.006,0,.0145],show:[0,.39]},
-        {part:"Justerratt",text:"Justerratt",pos:[.055,0,.012]},{part:"Stempel",text:"AFC-stempel",pos:[.028,0,-.014]}]}),
+        {part:"Membran",text:"Pust inn: membranen går inn",pos:[-.02,0,.018],show:[.2,.66]},{part:"Membran",text:"Membran",pos:[.022,0,.02],show:[.67,1]},
+        {part:"Arm",text:"Armen drar poppeten",pos:[-.028,0,.002],show:[.4,.66]},{part:"Arm",text:"Arm",pos:[-.006,0,.0145],show:[0,.39]}]}),
 
     D1:made({},{items:[{parts:RINGS,along:[0,0,.06]}],cut:false,cam:{az:-18,el:30}}),
     D2:made({laid:NORING},{items:[{parts:COVER,along:[0,0,.06]}],cut:false,cam:{az:-18,el:30}}),
@@ -131,9 +130,7 @@ export function scenes(){
       tools:[tool("T-verktøy",at([-.0125,0,0],OUT),right,{pull:[.075,0,0],during:[.2,.8]})],tag:[{part:"T-verktøy",text:"Bare én vei"}],calm:.3}),
     D20:explode(["Innløpsrør",...ARM,...SEATPART,...BACK],[[["Fjær"],[.065,0,0],[.1,.5]],[["Balansekammer"],[.09,0,0],[.3,.75]]],
       {way:-1,box:[[-.07,-.02,-.02],[.11,.03,.02]],tag:[{part:"Arm",text:"Armen skal følge"}],calm:.25}),
-    D21:(()=>{const s=loose(["Dyse","O-ring dyse"],{way:-1,items:[{parts:"O-ring dyse",start:BENCHED,along:[0,.018,0]}],green:["O-ring dyse"],tag:[greased("Christolube","O-ring dyse")],
-      cam:{az:8,el:24,min:.07,box:[[-.075,-.035,.085],[-.02,-.005,.115]]}});
-      return {...s,have:names([...s.have,"Dyse"]),keys:[],off:held(["Dyse"],BENCHED),calm:.45}})(),
+    D21:{...explode(["Dyse","O-ring dyse"],[[["O-ring dyse"],[0,.014,0],[.2,.8]]],{way:-1,box:[[-.07,-.012,-.012],[-.04,.024,.012]],tag:[greased("Christolube","O-ring dyse")],calm:.45}),green:["O-ring dyse"]},
     D22:(()=>{
       const s=explode(["Innløpsrør",...ARM,...SEATPART,...BACK,...ORIFICE],[],{box:[[-.135,-.02,-.02],[.04,.03,.02]]});
       const move=u=>at(OUT,[-.04*(1-progress(u,[.08,.45])),0,0]);
@@ -173,7 +170,7 @@ export function scenes(){
       return {...s,keys:[],spin:KNOB.filter(name=>name==="Justerratt"||name==="Rattstamme").flatMap(name=>there(name,right,-Math.PI*2,[.15,.4],[.6,.85])),
         arrow:[{around:"Justerratt",axis:right,dir:-1,at:[.072,0,0],radius:.018,show:[.15,.4]},{around:"Justerratt",axis:right,dir:1,at:[.072,0,0],radius:.018,show:[.6,.85]}],
         tag:[{part:"Justerratt",text:"Inn: tyngre",show:[0,.5]},{part:"Justerratt",text:"Ut igjen",show:[.55,1]}],hold:7,calm:.25}})(),
-    D34:{...made({},{cut:false,without:["Matte"],cam:{az:-24,el:22,box:[[-.17,-.085,-.03],[.07,.045,.035]]}}),keys:[],tag:[{part:"Slange",text:"8,6–10 bar",pos:[-.12,-.008,0]},{part:"Frontdeksel",text:"Ingen lekkasje"}],hold:3,calm:.5},
+    D34:{...made({},{cut:false,without:["Matte"],cam:{az:-24,el:22,box:[[-.17,-.085,-.03],[.07,.045,.035]]}}),keys:[],tag:[{part:"Slange",text:"8,6–10 bar",pos:[-.12,-.008,0]},{part:"Frontdeksel",text:"Ingen lekkasje",side:[-.8,.7]}],hold:3,calm:.5},
     B3:effortAt([{part:"Sugemåler skala",text:"Les av når luften kommer"}]),
     F3:effortAt([{part:"Sugemåler skala",text:"1,1–1,4 tommer"},{part:"Frontdeksel",text:"Pust rolig, så dypt"}])
   };
