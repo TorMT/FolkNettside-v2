@@ -5,9 +5,6 @@ import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js";
 import * as rutine from "./vedlikehold-rutine.js";
 import * as vest from "./vedlikehold-vest.js";
 import * as resten from "./vedlikehold-resten.js";
-import * as mansjett from "./vedlikehold-mansjett.js";
-import * as hansker from "./vedlikehold-hansker.js";
-import * as glidelas from "./vedlikehold-glidelas.js";
 import * as service from "./vedlikehold-service.js";
 import * as regulator from "./vedlikehold-regulator.js";
 import * as flaske from "./vedlikehold-flaske.js";
@@ -17,15 +14,29 @@ const LEAD="Hva du gjør etter dykket, hvordan du steller hver del, og når den 
 const NOTES=["Produsentens bruksanvisning gjelder foran denne siden.","Er noe skadet, lever det på verksted før neste dykk."];
 const STORE="folk.dykk.vedlikehold";
 
+/* The longer guides are tabs on the repair page. The tab stays here, so old links still arrive. */
+function moved(id,name,picture,intro,links){
+  const custom={
+    html:()=>`<header class="dy-oppsett-intro"><h2>${esc(name)}</h2><p>${esc(intro)}</p></header>
+      ${links.map(([del,label])=>`<p><a class="dy-link" href="#/dykking/drakt?del=${del}">${esc(label)}</a></p>`).join("")}`,
+    endHTML:()=>"",
+    viewHTML:()=>`<div class="dy-oppsett-stage"><img alt="" src="./assets/scenes/${picture}.webp"></div>`,
+    mount:()=>()=>{}
+  };
+  return {id,name,title:name,model:picture,custom,steps:[]};
+}
 export const GUIDES=[
   {id:"rutine",name:"Etter dykket",title:"Hurtigrutine etter dykket",intro:"Omtrent ti minutter, i denne rekkefølgen. Kryssene huskes i nettleseren din.",model:"dykking-vedlikehold-regulator",steps:resolveSteps(rutine.STEPS),blocks:rutine.BLOCKS,remembers:true},
   {id:"regulator",name:"Regulator",title:"Regulator",intro:"Saltet skal ut, og ingenting vått skal inn i førstetrinnet.",model:"dykking-vedlikehold-regulator",steps:resolveSteps(regulator.STEPS)},
   {id:"vest",name:"Vest",title:"Vest og vinge",intro:"Utsiden er lett å huske. Innsiden av blæra trenger like mye.",model:"dykking-vedlikehold-vinge",steps:resolveSteps(vest.STEPS)},
   {id:"flaske",name:"Flaske",title:"Flaske",intro:"Under sokken og inni flaska ruster det uten at du ser det.",model:"dykking-vedlikehold-flaske",steps:resolveSteps(flaske.STEPS)},
   {id:"drakt",name:"Tørrdrakt",title:"Tørrdrakt",intro:"Glidelåsen og mansjettene er det som oftest trenger stell.",model:"dykking-vedlikehold-drakt",steps:resolveSteps(drakt.STEPS)},
-  {id:"mansjetter",name:"Bytte mansjetter",title:"Bytte mansjetter",intro:"Lim i lateks, eller ringer som byttes uten lim.",warning:mansjett.WARNING,model:"dykking-vedlikehold-mansjett",steps:resolveSteps(mansjett.STEPS),blocks:mansjett.BLOCKS},
-  {id:"glidelas",name:"Bytte glidelås",title:"Bytte glidelås",intro:"Slik ser du at den er skadet, og hva verkstedet gjør.",warning:glidelas.WARNING,model:"dykking-vedlikehold-glidelas",steps:resolveSteps(glidelas.STEPS),blocks:glidelas.BLOCKS},
-  {id:"hansker",name:"Tørrhansker",title:"Tørrhansker",intro:"Ringer i ermet og hansken gjør at hånden holdes tørr.",model:"dykking-vedlikehold-hanske",steps:resolveSteps(hansker.STEPS),blocks:hansker.BLOCKS},
+  moved("mansjetter","Bytte mansjetter","dykking-drakt-mansjett","Lateks kan limes hjemme av en nøye person, og ringsystemer byttes uten lim. En dårlig liming gir et vått dykk.",
+    [["hand","Håndmansjett steg for steg"],["hals","Halsmansjett steg for steg"]]),
+  moved("glidelas","Bytte glidelås","dykking-drakt-glidelas","Dette er normalt en verkstedjobb. Slik ser du at låsen er skadet, hvordan den tetter, og hva et bytte går ut på.",
+    [["glidelas","Glidelås steg for steg"]]),
+  moved("hansker","Tørrhansker","dykking-drakt-hansker","Ringer i ermet og hansken gjør at hånden holdes tørr. Ringene, på og av, lekkasje og stell står under Draktreparasjon.",
+    [["hansker","Tørrhansker og ringer steg for steg"]]),
   {id:"resten",name:"Smått",title:"Våtdrakt, maske, lykt og resten",intro:"Små ting som lett blir liggende våte.",model:"dykking-vedlikehold-smaating",steps:resolveSteps(resten.STEPS)},
   // Its own view: the two stages pulled apart, not steps read one after another.
   {id:"service",name:"Årlig service",model:"dykking-service-forstetrinn",custom:service,steps:[]}
@@ -58,6 +69,7 @@ function stepsHTML(guide){
 /** What comes after the steps, under the first screen. */
 function endHTML(guide){
   return `${(guide.blocks||[]).map(blockHTML).join("")}
+    ${guide.id==="drakt"?`<section class="dy-oppsett-end"><h3>Lekker drakta</h3><p><a class="dy-link" href="#/dykking/drakt">Finn lekkasjen og reparer den</a></p></section>`:""}
     ${guide.remembers?`<p class="dy-vedlikehold-reset"><button type="button" class="dy-button" data-reset>Fjern alle kryss</button></p>`:""}`.trim();
 }
 export const guideHTML=guide=>guide.custom?guide.custom.html()+guide.custom.endHTML():stepsHTML(guide)+endHTML(guide);
