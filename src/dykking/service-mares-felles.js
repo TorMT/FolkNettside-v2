@@ -48,15 +48,15 @@ export function works({model,have,cut,air,tags,fx}){
       track("Fjær",u=>u>swap[0]&&u<swap[1]?AWAY:[0,0,0]),track("Fjær trykket",u=>u>swap[0]&&u<swap[1]?[0,0,0]:AWAY)],
     spin:there("Arm",[0,1,0],TILT,open,close),
     fx:{type:"luft",size:.09,n:40,speed:.9,spread:.003,from:.34,to:.76,...fx},
-    arrow:[{size:.45,from:[-.04,0,-.0155],to:[-.056,0,-.0155],show:[0,.23]},{size:.45,from:[-.072,0,.0135],to:[-.056,0,.0135],show:[0,.23]},{size:.45,from:[-.01,0,.027],to:[-.01,0,.016],show:[.2,.45]},{size:.45,from:[-.014,0,.001],to:[.002,0,.001],show:[.4,.66]}],
+    // The spring pushes the holder of the pad towards the seat; the air in the inlet pushes the pad the other way.
+    arrow:[{size:.45,from:[-.026,0,0],to:[-.0395,0,0],show:[0,.23]},{size:.45,from:[-.07,0,0],to:[-.0512,0,0],show:[0,.23]},{size:.45,from:[-.01,0,.027],to:[-.01,0,.016],show:[.2,.45]},{size:.45,from:[-.014,0,.001],to:[.002,0,.001],show:[.4,.66]}],
     tag:tags,glow:[],red:[],green:[],in:[],place:{},off:{},hold:9,calm:.5};
 }
 export const WORK_TAGS=[
-  {part:"Fjær",text:"Fjæra lukker",pos:[-.05,0,-.0155],show:[0,.23]},{part:"Trykkluft",text:"Lufttrykket vil åpne",pos:[-.064,0,.022],show:[0,.23]},
-  {part:"Trykkluft",text:"Mellomtrykk inn",pos:[-.078,0,0],show:[.24,1]},
+  {part:"Fjær",text:"Fjæra lukker",pos:[-.031,0,-.0046],show:[0,.23]},{part:"Trykkluft",text:"Lufttrykket vil åpne",pos:[-.066,0,.001],show:[0,.23]},
+  {part:"Trykkluft",text:"Mellomtrykk inn",pos:[-.072,0,0],show:[.24,1]},{part:"Gummipute",text:"Gummipute",pos:[-.048,0,.0045],side:[-.8,-.7]},{part:"Sete",text:"Sete",pos:[-.054,0,-.004]},
   {part:"Membran",text:"Pust inn: membranen går inn",pos:[-.008,0,.022],show:[.2,.66]},{part:"Membran",text:"Membran",pos:[.022,0,.019],show:[.67,1]},
-  {part:"Arm",text:"Armen drar stammen",pos:[.001,0,.001],show:[.4,.66]},{part:"Arm",text:"Arm",pos:[.008,0,.0125],show:[0,.39]},
-  {part:"Sete",text:"Sete og gummipute",pos:[-.05,0,.004]}
+  {part:"Arm",text:"Armen drar stammen",pos:[.001,0,.001],show:[.4,.66]},{part:"Arm",text:"Arm",pos:[.008,0,.0125],show:[0,.39]}
 ];
 
 /* ---------- steps both have ---------- */

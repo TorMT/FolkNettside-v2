@@ -55,7 +55,7 @@ export function scenes(){
     NOLEVER=gone(OPEN,LEVER),BARE=gone(NOLEVER,POPPET,["Eksosventil"]),ALL=gone(BARE,PLUG);
   const out={
     Virker:works({model:`${GLB}+${TOOLSET}`,have:["Hus","Bypassrør","Stamme","Gummipute",...CONNECTOR,...SEAT,...LEVER,...PLUG,...FACE,"Slange","O-ring slange"],
-      cut:["Hus","Bypassrør","Kobling","O-ring kobling","Sete","Setekant","O-ring sete","Stamme","Gummipute","Skive","Låsemutter","Slange","O-ring slange","Membran","Membranskive","Plugg","O-ring plugg"],
+      cut:["Hus","Bypassrør","Kobling","O-ring kobling","Sete","O-ring sete","Stamme","Skive","Låsemutter","Slange","O-ring slange","Membran","Membranskive","Plugg","O-ring plugg"],
       air:["Trykkluft","Luft bypass"],fx:{pos:[-.031,-.001,-.012],dir:[.42,0,-1],length:.022},
       tags:[...WORK_TAGS,{part:"Bypassrør",text:"Bypassrør til munnstykket",pos:[-.022,0,-.033]}]}),
     D1:made({},{items:[{parts:"Strips",along:[0,0,-.045]},{parts:"Munnstykke",along:[0,0,-.06]},{parts:"Eksosdeksel",along:[0,-.04,0]}],
