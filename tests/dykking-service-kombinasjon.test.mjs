@@ -43,6 +43,7 @@ test("the wash tab has no Apeks numbers for a G260 or for another maker's first 
     if(first.brand==="Apeks"&&second==="xtx50")continue;
     const vask=guidesFor(model,second).find(guide=>guide.id==="vask");
     for(const step of vask.steps.filter(step=>/^E/.test(step.id)))assert.doesNotMatch(words(step),/Apeks|AP\d{4}|TX40|\bbar\b|49 °C/,`${model} ${second} ${step.id}`);
+    for(const step of vask.steps.filter(step=>/^E/.test(step.id)))assert.doesNotMatch(JSON.stringify([step.tag,step.have]),/UL tall|minutter| bar/,`${model} ${second} ${step.id}: picture`);
     const said=vask.steps.filter(step=>/^R/.test(step.id));
     assert.deepEqual([...new Set(said.map(step=>step.maker))],[...new Set([first.brand,SECONDS[second].brand])],`${model} ${second}`);
   }

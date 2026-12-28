@@ -284,8 +284,11 @@ function wash(guides,base,model,second,textOf){
   const steps=general.steps.map(step=>{
     const text={...(GENERAL[step.id]||textOf(step.id))};
     if(step.id==="E7")text.merk=undefined;
-    const scene=scenes[step.id];
-    return {...step,...scene,name:text.navn,short:`${step.id} ${text.navn}`,section:{E1:"Vanlig servicevask",E5:"Oksygenvask",E15:"Grenser for oksygen"}[step.id],text};
+    const scene={...step,...scenes[step.id]};
+    // A number in the picture (the clock of the ultrasonic tub, a tag) is from a maker's manual too.
+    if(scene.have)scene.have=scene.have.filter(name=>name!=="UL tall");
+    if(scene.tag)scene.tag=scene.tag.filter(tag=>!/\d (minutter|bar|min)\b/.test(tag.text));
+    return {...scene,name:text.navn,short:`${step.id} ${text.navn}`,section:{E1:"Vanlig servicevask",E5:"Oksygenvask",E15:"Grenser for oksygen"}[step.id],text};
   });
   /* What the maker of the first stage says: its own wash steps, or those of the DST guide for the others of Apeks. */
   let says;

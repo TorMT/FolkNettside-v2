@@ -128,7 +128,7 @@ Object.assign(out,{
     tag:[{part:"b",text:"Jevne bobler er lekkasje",pos:[-.047,.04,0]}],extra:{fx:{type:"bobler",pos:[-.047,.036,0],length:.035,spread:.006,size:.3,n:30}}}),
 
   Deler:scene({...spec,parts:PARTS},{place:{...laid(ORDER),"Hus":[.155,-.096,.11]},cut:false,red:MK25_REPLACED,
-    cam:{el:60,box:[[-.19,-.127,0],[.2,-.07,.21]],pad:1.02},tag:[{part:"Høytrykkssete",text:"Rødt: byttes hvert år"},{part:"Hus",text:"Huset beholdes"}]}),
+    cam:{el:60,box:[[-.19,-.127,0],[.2,-.07,.21]],pad:1.12},tag:[{part:"Høytrykkssete",text:"Rødt: byttes hvert år"},{part:"Hus",text:"Huset beholdes"}]}),
 
   C1:(()=>{
     const made=step({doing:["plugs","hp"],cam:{az:-18,el:22}});
