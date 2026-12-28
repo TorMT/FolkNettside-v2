@@ -1,7 +1,7 @@
 // The 3D of the Apeks XL4 / XL4+, one scene for each step of service-xl4-tekst.js, on the model of
 // scripts/dive-models/service-andre-balansert.mjs: the valve along x with the hose towards -X, the front
 // towards +Z and the mouthpiece -Z. Lastly the pack the service page is given.
-import {HOSE,FACE,greased,track,there,maker,specOf,works,tool,thread,names,left,right,front,progress} from "./service-mares-felles.js";
+import {HOSE,FACE,greased,track,there,maker,specOf,works,apart,tool,thread,names,left,right,front,progress} from "./service-mares-felles.js";
 import {TEXT,SOURCES,TOOLS,KIT,FAULTS,STOP,UNKNOWN,PARTS as OVERVIEW} from "./service-xl4-tekst.js";
 
 const GLB="dykking-service-xl4",TOOLSET="dykking-service-balansert-verktoy";
@@ -13,9 +13,9 @@ const CUT=["Hus","Spindelhus","Kobling","Mansjett","Klemring","Dusjknapp","Slang
 
 /* Where each part lies on the mat: [x, half its height, z]. */
 const LIE={
-  "Hus":[-.115,.047,-.018],"Klemring":[-.018,.047,-.018],"Membran":[.076,.04,-.018],"Slange":[.146,.036,-.018],
-  "Dusjknapp":[-.13,.03,.068],"Låsering":[-.062,.04,.068],"Friksjonsring":[.026,.04,.068],"Munnstykke":[.096,.018,.068],"Slangebeskytter":[.137,.013,.068],"Mutter 1. trinn":[.174,.009,.068],
-  "Dusjfjær":[-.138,.031,.135],"Venturiarm":[-.078,.014,.135],"Arm":[-.038,.011,.135],"Spindelhus":[.008,.012,.135],"Eksosdeksel":[.082,.016,.135],"Klips":[.16,.019,.135],
+  "Hus":[-.115,.047,-.018],"Klemring":[-.022,.047,-.018],"Membran":[.066,.04,-.018],"Slange":[.152,.036,-.018],
+  "Dusjknapp":[-.13,.03,.068],"Låsering":[-.062,.04,.068],"Friksjonsring":[.026,.04,.068],"Munnstykke":[.096,.018,.068],"Slangebeskytter":[.142,.013,.068],"Mutter 1. trinn":[.177,.009,.068],
+  "Dusjfjær":[-.141,.031,.135],"Venturiarm":[-.087,.014,.135],"Arm":[-.048,.011,.135],"Spindelhus":[.006,.012,.135],"Eksosdeksel":[.096,.0196,.135],"Klips":[.175,.019,.135],
   "Kobling":[-.15,.01,.19],"Mansjett":[-.116,.015,.19],"Sete":[-.086,.006,.19],"Skyttel":[-.055,.008,.19],"Fjær":[-.022,.005,.19],"Fjærholder":[.012,.006,.19],"Justerhylse":[.044,.008,.19],"Mikroskrue":[.068,.004,.19],"Eksosventil":[.152,.006,.19],
   "O-ring slange":[-.155,.005,.232],"O-ring kobling":[-.13,.01,.232],"O-ring sete":[-.106,.006,.232],"O-ring skyttel":[-.085,.004,.232],"O-ring venturi":[-.064,.007,.232],"MP-sete":[-.042,.006,.232]
 };
@@ -78,7 +78,7 @@ export function scenes(){
   const work=(laid,options,group=CORE)=>made({laid},{off:held(group,OUT),without:["Hus"],cut:["Spindelhus"],extra:{slice:[0,0,-1,OUT[2]]},...options});
   const look={az:8,el:30,box:[[-.065,.02,.06],[.07,.075,.11]]};
   /* a bench view of loose valve parts: `kept` are not on the mat */
-  const loose=(kept,options)=>{const s=made({laid:only(kept)},{without:["Hus"],cut:false,
+  const loose=(kept,options)=>{const s=made({},{without:[...only(kept),"Matte"],cut:false,
     cam:{az:0,el:26,min:.1,box:[[-.085,-.04,.085],[.045,0,.115]]},...options});return s};
   const flick=u=>progress(u,[.15,.35])-progress(u,[.6,.8]);
   const ARM=[-.0093,0,.0025],HINGE=[-.0296,0,-.0095];
@@ -101,25 +101,27 @@ export function scenes(){
     D2:{...made({},{cut:false,cam:{az:8,el:22,box:[[-.17,-.075,-.02],[-.055,.02,.02]]}}),keys:[],
       path:[track("Slangebeskytter",u=>[-.024*progress(u,[.15,.75]),0,0])],tag:[{part:"Slange",text:"Se over pressingen",pos:[-.085,0,.01]}],hold:4,calm:.9},
     D3:made({laid:NOHOSE},{items:[{parts:TEE,along:[0,-.04,0]}],cut:false,cam:{az:30,el:8},tag:[{part:"Eksosdeksel",text:"Klem sammen"}]}),
-    D4:made({laid:[...NOHOSE,...TEE]},{items:[{parts:"Klips",along:[0,0,-.045]},{parts:"Munnstykke",along:[0,0,-.06]}],cut:false,cam:{az:128,el:14}}),
+    D4:made({laid:[...NOHOSE,...TEE]},{without:HOSE,items:[{parts:"Klips",along:[0,0,-.045]},{parts:"Munnstykke",along:[0,0,-.06]}],cut:false,cam:{az:128,el:14}}),
     D5:made({laid:NOMOUTH},{items:[{turn:clamp,parts:CLAMP,along:[0,0,.06]}],cut:false,cam:{az:-18,el:30}}),
     D6:made({laid:NOCLAMP},{items:[{turn:lockring,parts:RING,along:[0,0,.05]},{parts:DIAPHRAGM,along:[0,0,.05]}],cut:["Hus"],cam:{az:-20,el:36},tag:[{part:"Låsering",text:"RG911161"}]}),
-    D7:made({laid:NOFACE},{items:[{parts:VENTURI,along:[.04,0,0]}],tools:[tool("Venturiverktøy",VENTAT,[0,0,1],{show:[0,.45]})],cut:["Hus","Spindelhus"],cam:{az:24,el:34},
-      tag:[{part:"Venturiarm",text:"Tappen inn, armen ut"}]}),
+    D7:{...apart(made,PARTS,["Hus",...CORE,...INLET,...VENTURI],{moves:[[VENTURI,[.03,0,0]]],tools:[tool("Venturiverktøy",VENTAT,[0,0,1],{show:[0,.45]})],
+      cut:["Hus","Spindelhus"],cam:{az:24,el:34},box:[[-.055,-.035,-.03],[.085,.035,.03]],tag:[{part:"Venturiarm",text:"Tappen inn, armen ut"}]})},
     D8:made({laid:NOVENT,inside:inletAt},{items:[{turn:shroudTurn,parts:INLET,along:[-.05,0,0]}],cut:["Hus"],cam:{az:-14,el:28}}),
-    D9:(()=>{const s=made({laid:only(INLET)},{off:held(INLET,HELD),without:["Hus"],cut:["Mansjett"],cam:{az:-14,el:24,box:[[-.135,-.018,-.018],[-.066,.018,.018]]}});
+    D9:(()=>{const s=made({},{off:held(INLET,HELD),without:[...only(INLET),"Matte"],cut:["Mansjett"],cam:{az:-14,el:24,min:.1,box:[[-.17,-.018,-.018],[-.064,.018,.018]]}});
       return {...s,keys:[],path:[...FITTING,...SEAT].map(name=>track(name,u=>at(HELD,[-.034*progress(u,[.15,.75]),0,0]))),tag:[{part:"Mansjett",text:"Mansjetten",show:[.6,1]},{part:"Kobling",text:"Koblingen ut",show:[.6,1]}],hold:5,calm:.95}})(),
-    D10:(()=>{const s=made({laid:only([...FITTING,...SEAT])},{off:held(FITTING,HELD),without:["Hus"],cut:["Kobling"],cam:{az:-14,el:24,box:[[-.135,-.022,-.02],[-.066,.022,.022]]}});
+    D10:(()=>{const s=made({},{off:held(FITTING,HELD),without:[...only([...FITTING,...SEAT]),"Matte"],cut:["Kobling"],cam:{az:-14,el:24,min:.1,box:[[-.155,-.05,-.022],[-.05,.022,.022]]}});
       return seatTurn(s,{dir:-1,from:0,to:.034,turns:4,shift:HELD,label:"Med klokka, ut bak"})})(),
-    D11:{...made({laid:only([...FITTING,...SEAT])},{off:held(["Kobling","Sete","Setekant"],HELD),without:["Hus"],cut:["Kobling"],
-      items:[{parts:"O-ring sete",start:HELD,along:[0,.02,0]},{parts:"O-ring kobling",start:HELD,along:[0,.02,0]}],cam:{az:14,el:24,box:[[-.14,-.02,-.02],[-.07,.03,.025]]},tag:[{part:"Sete",text:"Se over tettekanten"}]}),keys:[]},
+    D11:(()=>{const BACK=at(HELD,[.034,0,0]),s=apart(made,PARTS,["Kobling","Sete","Setekant","O-ring sete","O-ring kobling"],{at:HELD,
+      moves:[[["O-ring kobling"],[0,.018,0]]],cut:["Kobling"],cam:{az:14,el:24},box:[[-.09,-.015,-.015],[.0,.028,.015]],tag:[{part:"Sete",text:"Se over tettekanten",pos:at([-.052,0,0],BACK)}]});
+      return {...s,off:{...held(["Kobling"],HELD),...held(["Sete","Setekant"],BACK)},path:[...s.path,track("O-ring sete",u=>at(BACK,[0,.016*progress(u,[.15,.75]),0]))]};})(),
     D12:(()=>{
       const s=made({laid:[...NOVENT,...INLET]},{cut:["Hus"],cam:{az:-22,el:40,box:[[-.075,-.03,-.035],[.06,.05,.12]]}});
       const way=u=>{const a=progress(u,[.1,.32]),b=progress(u,[.38,.9]);return [.016*a*(1-b)+OUT[0]*b,OUT[1]*b,OUT[2]*b]};
       return {...s,keys:[],tools:[tool("Spindelverktøy",PUSH,left,{show:[0,.3]})],path:CORE.map(name=>track(name,way)),
         arrow:[{size:.6,from:[-.08,0,.012],to:[-.055,0,.012],show:[0,.3]}],tag:[{part:"Spindelhus",text:"Inn, så ut"}],hold:7,calm:.95};
     })(),
-    D13:work(BENCH,{items:[{parts:"Arm",start:OUT,along:[0,0,.045]},{parts:VALVE,start:OUT,along:[.06,0,0]}],cam:look}),
+    D13:apart(made,PARTS,CORE,{at:OUT,moves:[[["Arm"],[0,0,.035]],[VALVE,[.055,0,0]]],cut:["Spindelhus"],extra:{slice:[0,0,-1,OUT[2]]},
+      cam:{az:8,el:30},box:[[-.06,-.015,-.015],[.085,.015,.045]]}),
     D14:(()=>{const s=loose(["Skyttel","MP-sete"],{});
       return {...s,have:names([...s.have,"Skyttel","MP-sete"]),keys:[],off:held(["Skyttel"],BENCHED),path:[track("MP-sete",u=>at(BENCHED,[-.02*progress(u,[.15,.75]),0,0]))],
         tag:[{part:"MP-sete",text:"Gummisetet ut"}],hold:5,calm:.95}})(),
@@ -132,7 +134,7 @@ export function scenes(){
     D17:exhaust("Ny: klipp til ca. 5 mm",{way:-1,items:[{parts:"Eksosventil",along:[0,-.028,0]}],tools:[tool("Sidekutter",[0,-.0352,-.002],[.85,-.15,.5],{show:[.62,1]})]}),
     D18:(()=>{const s=loose(["Fjærholder","O-ring skyttel"],{way:-1,items:[{parts:"O-ring skyttel",start:BENCHED,along:[-.022,0,0]}],green:["O-ring skyttel"],tag:[greased("O-ring 19","O-ring skyttel")]});
       return {...s,have:names([...s.have,"Fjærholder"]),keys:[],off:held(["Fjærholder"],BENCHED)}})(),
-    D19:(()=>{const s=made({laid:only(["Skyttel","Fjær","Fjærholder","O-ring skyttel"])},{way:-1,off:held(["Fjærholder","O-ring skyttel"],BENCHED),without:["Hus"],cut:["Skyttel"],
+    D19:(()=>{const s=made({},{way:-1,off:held(["Fjærholder","O-ring skyttel"],BENCHED),without:[...only(["Skyttel","Fjær","Fjærholder","O-ring skyttel"]),"Matte"],cut:["Skyttel"],
       items:[{parts:"Fjær",start:BENCHED,along:[-.035,0,0]},{parts:"Skyttel",start:BENCHED,along:[-.055,0,0]}],cam:{az:0,el:26,min:.1,box:[[-.1,-.04,.085],[.035,0,.115]]}});
       return {...s,keys:[]}})(),
     D20:work([...BENCH,"Arm"],{way:-1,items:[{parts:VALVE,start:OUT,along:[.06,0,0]}],cam:look,tag:[{part:"Spindelhus",text:"Beina i sporene"}]}),
@@ -146,10 +148,10 @@ export function scenes(){
       const way=u=>{const a=progress(u,[.08,.62]),b=progress(u,[.68,.92]);return [OUT[0]*(1-a)+.016*a*(1-b),OUT[1]*(1-a),OUT[2]*(1-a)]};
       return {...s,keys:[],path:CORE.map(name=>track(name,way)),tag:[{part:"Spindelhus",text:"Uten glipe",show:[.9,1]}],hold:7,calm:.95};
     })(),
-    D25:(()=>{const s=made({laid:only([...FITTING,...SEAT])},{way:-1,off:held(["Kobling","Sete","Setekant"],HELD),without:["Hus"],cut:["Kobling"],
-      items:[{parts:"O-ring sete",start:HELD,along:[0,.02,0]},{parts:"O-ring kobling",start:HELD,along:[0,.02,0]}],green:["O-ring sete","O-ring kobling"],cam:{az:14,el:24,box:[[-.14,-.02,-.02],[-.07,.03,.025]]},
+    D25:(()=>{const BACK=at(HELD,[.034,0,0]),s=made({},{way:-1,off:{...held(["Kobling"],HELD),...held(["Sete","Setekant"],BACK)},without:[...only([...FITTING,...SEAT]),"Matte"],cut:["Kobling"],
+      items:[{parts:"O-ring sete",start:BACK,along:[0,.02,0]},{parts:"O-ring kobling",start:HELD,along:[0,.02,0]}],green:["O-ring sete","O-ring kobling"],cam:{az:14,el:24,min:.1,box:[[-.14,-.02,-.02],[-.05,.03,.025]]},
       tag:[greased("O-ring 13","O-ring sete"),greased("O-ring 11","O-ring kobling")]});return {...s,keys:[]}})(),
-    D26:(()=>{const s=made({laid:only([...FITTING,...SEAT])},{off:held(FITTING,HELD),without:["Hus"],cut:["Kobling"],cam:{az:-14,el:24,box:[[-.135,-.022,-.02],[-.066,.022,.022]]}});
+    D26:(()=>{const s=made({},{off:held(FITTING,HELD),without:[...only([...FITTING,...SEAT]),"Matte"],cut:["Kobling"],cam:{az:-14,el:24,min:.1,box:[[-.17,-.05,-.022],[-.065,.022,.022]]}});
       return seatTurn(s,{dir:1,from:.034,to:0,turns:4,shift:HELD,label:"Mot klokka til bunn"})})(),
     D27:made({laid:only(INLET)},{way:-1,off:held([...FITTING,...SEAT],HELD),without:["Hus"],cut:["Mansjett"],items:[{parts:"Mansjett",start:HELD,along:[.045,0,0]}],
       cam:{az:-14,el:24},tag:[{part:"Mansjett",text:"Sekskanten først"}]}),
@@ -189,7 +191,7 @@ export function scenes(){
   /* Every part on the mat. */
   out.Deler=made({laid:PARTS},{cut:false,extra:{keys:[]},cam:{az:0,el:64,pad:1.02,box:[[-.175,-.101,-.04],[.19,-.06,.24]]},
     red:["O-ring slange","O-ring kobling","O-ring sete","O-ring skyttel","O-ring venturi","MP-sete"],
-    tag:[{part:"Sete",text:"Sete"},{part:"Spindelhus",text:"Spindelhus"},{part:"Arm",text:"Arm"},{part:"Skyttel",text:"Skyttel"},{part:"MP-sete",text:"Gummisete"}]});
+    tag:[{part:"Sete",text:"Sete",side:[0,-1]},{part:"Spindelhus",text:"Spindelhus",side:[0,-1]},{part:"Arm",text:"Arm",side:[0,-1]},{part:"Skyttel",text:"Skyttel",side:[0,-1]},{part:"MP-sete",text:"Gummisete",side:[0,-1]}]});
   return Object.fromEntries(Object.entries(out).map(([id,scene])=>[id,single(scene)]));
 }
 

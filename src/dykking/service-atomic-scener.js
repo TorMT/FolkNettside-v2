@@ -1,7 +1,7 @@
 // The 3D of the Atomic second stage, one scene for each step of service-atomic-tekst.js, on the model of
 // scripts/dive-models/service-andre-balansert.mjs: the valve along x with the hose towards -X, the front
 // towards +Z and the mouthpiece -Z. Lastly the pack the service page is given.
-import {HOSE,FACE,greased,track,there,maker,specOf,works,tool,thread,names,left,right,front,progress} from "./service-mares-felles.js";
+import {HOSE,FACE,greased,track,there,maker,specOf,works,apart,tool,thread,names,left,right,front,progress} from "./service-mares-felles.js";
 import {TEXT,SOURCES,TOOLS,KIT,FAULTS,STOP,UNKNOWN,PARTS as OVERVIEW} from "./service-atomic-tekst.js";
 
 const GLB="dykking-service-atomic",TOOLSET="dykking-service-balansert-verktoy";
@@ -13,16 +13,18 @@ const CUT=["Hus","Innløpsrør","Kontramutter","Dyse","Dysehylse","Balansekammer
 
 /* Where each part lies on the mat: [x, half its height, z]. */
 const LIE={
-  "Hus":[-.115,.047,-.018],"Pyntering":[-.018,.045,-.018],"Frontdeksel":[.076,.042,-.018],"Slange":[.146,.036,-.018],
-  "Holdering":[-.128,.04,.068],"Membran":[-.045,.04,.068],"Trykkskive":[.04,.04,.068],"Munnstykke":[.108,.018,.068],"Mutter 1. trinn":[.172,.009,.068],
-  "Eksosdeksel":[-.14,.016,.135],"Slangebeskytter":[-.1,.013,.135],"Strips":[-.064,.019,.135],"Innløpsrør":[.012,.01,.135],"AFC deksel":[.1,.011,.135],"Justerratt":[.135,.014,.135],"Arm":[.17,.011,.135],
+  "Hus":[-.122,.047,-.018],"Pyntering":[-.028,.045,-.018],"Frontdeksel":[.062,.042,-.018],"Slange":[.152,.036,-.018],
+  "Holdering":[-.128,.04,.068],"Membran":[-.045,.04,.068],"Trykkskive":[.037,.04,.068],"Munnstykke":[.113,.018,.068],"Mutter 1. trinn":[.174,.009,.068],
+  "Eksosdeksel":[-.128,.0196,.135],"Slangebeskytter":[.1,.013,.232],"Strips":[-.05,.019,.135],"Innløpsrør":[.028,.01,.135],"AFC deksel":[.101,.011,.135],"Justerratt":[.133,.014,.135],"Arm":[.168,.011,.135],
   "Kontramutter":[-.15,.012,.19],"Dysehylse":[-.122,.005,.19],"Bølgeskive":[-.106,.005,.19],"Dyse":[-.088,.004,.19],"Poppetsete":[-.07,.005,.19],"Poppet":[-.035,.008,.19],"Fjær":[.002,.006,.19],"Balansekammer":[.032,.008,.19],"Fjærpute":[.064,.007,.19],"Rattstamme":[.11,.005,.19],"Rattholder":[.162,.01,.19],
-  "O-ring slange":[-.155,.005,.232],"O-ring dyse":[-.128,.005,.232],"O-ring poppet":[-.102,.004,.232],"Armhylse":[-.07,.003,.232],"AFC membran":[-.038,.008,.232],"Stempel":[-.008,.004,.232],"Eksosventil":[.05,.006,.232]
+  "O-ring slange":[-.155,.005,.232],"O-ring dyse":[-.128,.005,.232],"O-ring poppet":[-.102,.004,.232],"Armhylse":[-.07,.0102,.232],"AFC membran":[-.038,.008,.232],"Stempel":[-.008,.004,.232],"Eksosventil":[.05,.006,.232]
 };
 const follow=(name,host,off)=>{LIE[name]=[LIE[host][0]+off[0],LIE[host][1]+off[1],LIE[host][2]+off[2]]};
 follow("Membranskive","Membran",[0,0,-.0032]);
 
 const made=maker(specOf(GLB,PARTS,CUT,{tools:TOOLSET,deep:.245}),LIE);
+/* Where a part just taken off is laid so that the case does not stand in front of it. */
+const near=(x,name,z)=>[x,-.101+LIE[name][1],z];
 /* The knob comes off and goes back in one piece. */
 const knobAt=(()=>{const [x,h,z]=LIE.Justerratt,y=-.101+h;return {"Justerratt":[x,y,z],"Rattholder":[x-.013,y,z],"Rattstamme":[x-.02,y,z],"Fjærpute":[x-.048,y,z]}})();
 const without=(list,...groups)=>list.filter(name=>!groups.flat().includes(name));
@@ -83,14 +85,15 @@ export function scenes(){
         {part:"Membran",text:"Pust inn: membranen går inn",pos:[-.02,0,.018],show:[.2,.66]},{part:"Membran",text:"Membran",pos:[.022,0,.02],show:[.67,1]},
         {part:"Arm",text:"Armen drar poppeten",pos:[-.028,0,.002],show:[.4,.66]},{part:"Arm",text:"Arm",pos:[-.006,0,.0145],show:[0,.39]}]}),
 
-    D1:made({},{items:[{parts:RINGS,along:[0,0,.06]}],cut:false,cam:{az:-18,el:30}}),
-    D2:made({laid:NORING},{items:[{parts:COVER,along:[0,0,.06]}],cut:false,cam:{az:-18,el:30}}),
+    D1:made({inside:{"Pyntering":near(.035,"Pyntering",.1)}},{items:[{parts:RINGS,along:[0,0,.06]}],cut:false,cam:{az:-18,el:30}}),
+    D2:made({laid:NORING,inside:{"Pyntering":near(-.075,"Pyntering",.105),"Frontdeksel":near(.05,"Frontdeksel",.1)}},{items:[{parts:COVER,along:[0,0,.06]}],cut:false,cam:{az:-18,el:30}}),
     D3:made({laid:NOCOVER},{items:[{turn:holdTurn,parts:HOLD,along:[0,0,.05]}],cut:false,cam:{az:-20,el:36}}),
     D4:made({laid:NOHOLD},{items:[{parts:FACEPARTS,along:[0,0,.05]}],cut:["Hus"],cam:{az:-20,el:36}}),
     D5:made({laid:NOFACE},{items:[{turn:afcTurn,parts:"AFC deksel",along:[0,0,-.055]}],cut:["Hus"],cam:{az:152,el:28},tag:[{part:"AFC deksel",text:"AFC"}]}),
-    D6:made({laid:NOAFCC},{items:[{parts:AFC,along:[0,0,-.05]}],cut:["Hus"],cam:{az:152,el:30},tag:[{part:"Stempel",text:"Ett stykke"}]}),
+    D6:apart(made,PARTS,["Hus",...AFC],{moves:[[["AFC membran"],[0,0,-.028]],[["Stempel"],[0,0,-.046]]],cut:["Hus"],
+      cam:{az:128,el:26},box:[[-.04,-.04,-.075],[.055,.04,.01]],tag:[{part:"Stempel",text:"Ett stykke"}]}),
     D7:made({laid:NOAFC},{items:[{turn:hoseNut,parts:HOSE,along:[-.055,0,0]},{turn:jamTurn,parts:JAM,along:[-.03,0,0]}],cut:false,cam:{az:8,el:28}}),
-    D8:made({laid:NOHOSE},{items:[{parts:"Strips",along:[0,0,-.075]},{parts:"Munnstykke",along:[0,0,-.06]},{parts:TEE,along:[0,-.04,0]}],cut:false,cam:{az:128,el:14}}),
+    D8:made({},{without:NOHOSE,items:[{parts:"Strips",along:[0,0,-.075]},{parts:"Munnstykke",along:[0,0,-.06]},{parts:TEE,along:[0,-.04,0]}],cut:false,cam:{az:128,el:14}}),
     D9:(()=>{
       const s=made({laid:[...NOTEE],inside:knobAt},{cut:["Hus"],items:[{parts:KNOB,along:[.045,0,0]}],cam:{az:-14,el:30}});
       return {...s,arrow:[{size:.5,from:[-.09,0,0],to:[-.074,0,0],show:[0,.3]}],tag:[{part:"Justerratt",text:"Hele rattet av"}]};
@@ -106,21 +109,21 @@ export function scenes(){
     D12:explode(["Innløpsrør",...ARM,...ORIFICE],[[["Dyse","O-ring dyse"],[-.04,0,0],[.25,.7]],[["Bølgeskive"],[-.048,0,0],[.25,.7]],[["Dysehylse"],[-.058,0,0],[.25,.7]]],
       {box:[[-.135,-.02,-.02],[.09,.03,.02]],tools:[tool("Blyant",at(PENCIL,OUT),right,{pull:[.06,0,0],during:[.1,.6]})],tag:[{part:"Blyant",text:"Bare tre"}],calm:.95}),
     D13:(()=>{
-      const s=loose([...KNOB,"Poppet","Poppetsete"],{cam:{az:0,el:22,min:.1,box:[[-.085,-.035,.085],[.075,.01,.115]]}});
-      return {...s,have:names([...s.have,...KNOB,"Poppet","Poppetsete"]),keys:[],off:{...held(KNOB,BENCHED),...held(["Poppet","Poppetsete"],BENCHED)},
-        path:[track("Fjærpute",u=>at(BENCHED,[-.012*progress(u,[.1,.45]),0,0])),track("Poppetsete",u=>at(BENCHED,[-.018*progress(u,[.5,.85]),0,0]))],
+      const s=loose([...KNOB,"Poppet","Poppetsete"],{cam:{az:0,el:22,min:.1,box:[[-.07,-.018,.09],[.055,.012,.11]]}}),NEAR=at(BENCHED,[-.025,0,0]);
+      return {...s,have:names([...s.have,...KNOB,"Poppet","Poppetsete"]),keys:[],off:{...held(KNOB,NEAR),...held(["Poppet","Poppetsete"],BENCHED)},
+        path:[track("Fjærpute",u=>at(NEAR,[-.012*progress(u,[.1,.45]),0,0])),track("Poppetsete",u=>at(BENCHED,[-.018*progress(u,[.5,.85]),0,0]))],
         tag:[{part:"Poppetsete",text:"Setet av",show:[.6,1]},{part:"Fjærpute",text:"Fjærpute, 1/8\""}],hold:6,calm:.95};
     })(),
     D14:(()=>{
       const kept=["Poppet","O-ring poppet","Dyse","O-ring dyse","O-ring slange",...without(HOSE,["O-ring slange"])];
-      const s=made({},{without:[...only(kept),"Matte"],red:["O-ring poppet","O-ring dyse","O-ring slange"],cut:["Slange","Slangebeskytter"],cam:{az:0,el:24,box:[[-.15,-.035,-.02],[.02,.035,.02]]}});
+      const s=made({},{without:[...only(kept),"Matte"],red:["O-ring poppet","O-ring dyse","O-ring slange"],cut:["Slange","Slangebeskytter"],cam:{az:0,el:24,min:.1,box:[[-.17,-.06,-.015],[.005,.022,.015]]}});
       const off=held(["Dyse","O-ring dyse"],[0,0,.03]);
       const up=u=>[0,.016*progress(u,[.2,.6]),0];
       return {...s,have:names([...s.have,...kept]),keys:[],off,path:["O-ring poppet","O-ring slange"].map(name=>track(name,up)).concat(track("O-ring dyse",u=>at(up(u),[0,0,.03]))),hold:5,calm:.95};
     })(),
 
     /* ---------- putting together ---------- */
-    D15:made({laid:[...PARTS.filter(name=>!["Hus","Eksosventil",...TEE,...MOUTH].includes(name))]},{way:-1,items:[{parts:TEE,along:[0,-.04,0]},{parts:"Munnstykke",along:[0,0,-.06]},{parts:"Strips",along:[0,0,-.075]}],cut:false,cam:{az:128,el:14}}),
+    D15:{...made({},{way:-1,without:PARTS.filter(name=>!["Hus","Eksosventil",...TEE,...MOUTH].includes(name)),items:[{parts:"Eksosventil",along:[0,-.03,0]},{parts:TEE,along:[0,-.04,0]},{parts:"Munnstykke",along:[0,0,-.06]},{parts:"Strips",along:[0,0,-.075]}],cut:false,cam:{az:128,el:14}}),calm:.3},
     D16:explode(["Innløpsrør",...ARM],[[ARM,[0,0,.04],[.15,.75]]],{way:-1,box:[[-.085,-.02,-.02],[.045,.02,.06]],tag:[{part:"Arm",text:"Armen først"}],calm:.3}),
     D17:(()=>{const s=loose(["Poppet","Poppetsete"],{way:-1,items:[{parts:"Poppetsete",start:BENCHED,along:[-.022,0,0]}],tag:[{part:"Poppetsete",text:"Uten fett"}]});
       return {...s,have:names([...s.have,"Poppet"]),keys:[],off:held(["Poppet"],BENCHED),calm:.45}})(),
@@ -177,7 +180,7 @@ export function scenes(){
   /* Every part on the mat. */
   out.Deler=made({laid:PARTS},{cut:false,extra:{keys:[]},cam:{az:0,el:64,pad:1.02,box:[[-.175,-.101,-.04],[.19,-.06,.24]]},
     red:["O-ring slange","O-ring dyse","O-ring poppet","Poppetsete"],
-    tag:[{part:"Innløpsrør",text:"Innløpsrør"},{part:"Arm",text:"Arm"},{part:"Poppet",text:"Poppet"},{part:"Poppetsete",text:"Sete"}]});
+    tag:[{part:"Innløpsrør",text:"Innløpsrør",side:[0,-1]},{part:"Arm",text:"Arm",side:[0,-1]},{part:"Poppet",text:"Poppet",side:[0,-1]},{part:"Poppetsete",text:"Sete",side:[0,-1]}]});
   return Object.fromEntries(Object.entries(out).map(([id,scene])=>[id,single(scene)]));
 }
 
