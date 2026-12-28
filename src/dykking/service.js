@@ -83,9 +83,11 @@ const forOthers=custom=>({...custom,html:()=>`<p class="dy-oppsett-done">Verktø
 /** The tabs as they read for one first stage and one second stage. */
 export const guidesFor=(model,asked)=>{
   const second=Object.hasOwn(SECONDS,asked)?asked:"xtx50";
-  const guides=forModel(GUIDES,model,second,textOf);
-  if(MODELS[model].brand==="Apeks"&&second==="xtx50")return guides;
-  return guides.map(guide=>guide.id==="utskrift"?{...guide,custom:forOthers(utskrift)}:guide);
+  const guides=forModel(GUIDES,model,second,textOf),apeks=MODELS[model].brand==="Apeks",xtx=second==="xtx50";
+  if(apeks&&xtx)return guides;
+  // The Apeks service kits and tools (keys ending in 1 and 2 in deler.js) only fit the Apeks stages.
+  const fits=key=>!(key.endsWith("1")&&!apeks)&&!(key.endsWith("2")&&!xtx);
+  return guides.map(guide=>guide.id==="utskrift"?{...guide,custom:forOthers(utskrift)}:{...guide,kits:(guide.kits||SERVICE_PARTS[guide.id]||[]).filter(fits)});
 };
 export const guideOf=(id,guides=GUIDES)=>guides.find(guide=>guide.id===id)||guides[0];
 

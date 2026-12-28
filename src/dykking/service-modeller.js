@@ -5,6 +5,7 @@ import {TEXT,FAULTS,STOP,UNKNOWN,SOURCES} from "./service-tekst.js";
 import {SCENES} from "./service-scener.js";
 import {tekText,tekFaults,tekStop,tekUnknown} from "./service-tek-tekst.js";
 import {tekScenes,REPLACED} from "./service-scener-flere.js";
+import {G260} from "./service-g260-scener.js";
 
 /* The two choices of the page. The guides of service.js are written for the DST and the XTX50; every other
    stage is a `pack` that swaps the steps about it for its own text, 3D, faults and sources.
@@ -108,6 +109,7 @@ function tekPack(id,name){
 }
 addFirst(tekPack("tek3","TEK3"));
 addFirst(tekPack("ds4","DS4"));
+addSecond(G260);
 
 /* The drawings carry the edition of the DST manual. */
 const artOf=guides=>Object.fromEntries(guides.flatMap(guide=>guide.steps).filter(step=>step.art).map(step=>[step.id,step.art]));
@@ -169,7 +171,7 @@ function secondStage(guides,second,textOf){
     if(out.layout){
       const names=item=>item.parts.some(part=>/^(XTX-verktøy|Seteverktøy|Avbiter)$/.test(part));
       out.layout=[...out.layout.filter(item=>!names(item)),...pack.layout];
-      out.model=`${out.model||pack.model}+${pack.model}`;
+      out.model=`${out.model||pack.model}+${pack.toolModel||pack.model}`;
     }
     return out;
   };
@@ -182,7 +184,7 @@ function secondStage(guides,second,textOf){
       unknown:[...(guide.unknown||UNKNOWN).filter(line=>!/XTX|AP6209/.test(line)),...pack.unknown()]};
     const out={...guide,...rows};
     if(guide.id==="demonter2")return {...out,title:pack.title,intro:pack.intro,after:pack.after,model:pack.model,poster:pack.model,
-      kits:pack.kits?.demonter2||[],steps:pack.steps.demonter2.map(stepOf),partsHTML:listsHTML(pack.parts)};
+      steps:pack.steps.demonter2.map(stepOf),partsHTML:listsHTML(pack.parts)};
     if(guide.id==="sammen"){
       const first=guide.steps.filter(step=>step.id.startsWith("C")),last=guide.steps.filter(step=>step.id.startsWith("F"));
       return {...out,intro:pack.together,steps:[...first.map(replaced),...pack.steps.montere.map(stepOf),...last.map(replaced)]};
