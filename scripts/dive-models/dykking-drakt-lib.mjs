@@ -251,3 +251,14 @@ export async function write(path,parts){
   const {statSync}=await import("node:fs");
   console.log(path.split("/").at(-1),(statSync(path).size/1024|0)+" kB",[...names].length,"deler");
 }
+
+/** A band round the +X axis, drawn on round the circle: glue and sealant, radius(x). */
+export function collar(x0,x1,radius,thick,{nu=72,nv=10,from=0,to=1}={}){
+  return shell(nu,nv,(u,v)=>{const x=lerp(x0,x1,v),a=-lerp(from,to,u)*TAU,r=radius(x);return V(x,Math.cos(a)*r,Math.sin(a)*r)},thick);
+}
+/** A kitchen timer: face, four marks and a hand that turns round the middle. */
+export function clock(r=.028){
+  return {face:join(aim(cyl(r,.01,{seg:40,round:.003}),[0,0,1],[0,0,0]),torus(r,.0028,{seg:48}).translate(0,0,.005)),
+    marks:join([0,1,2,3].map(i=>{const a=i*PI/2;return at(rbox(.0022,.006,.002,.0008),{p:[Math.sin(a)*r*.72,Math.cos(a)*r*.72,.0058],r:[0,0,-a]})})),
+    hand:join(at(rbox(.003,r*.75,.002,.001),{p:[0,r*.33,.0075]}),at(rbox(.002,r*.75,.001,.0004),{p:[0,-r*.33,.0062]}))};
+}

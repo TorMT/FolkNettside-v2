@@ -4,6 +4,7 @@ import {esc} from "./dive-part.js";
 import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js";
 import * as finn from "./drakt-finn.js";
 import * as hull from "./drakt-hull.js";
+import * as hand from "./drakt-mansjett.js";
 import {SOURCES} from "./drakt-kilder.js";
 
 const LEAD="Finn lekkasjen, reparer den og prøv drakta. Ett steg av gangen, med bilder du kan snu.";
@@ -17,7 +18,8 @@ const tab=(id,name,title,intro,part,extra={})=>({id,name,title,intro,tools:part.
   steps:part.STEPS.map(step=>({studio:true,...step})),blocks:part.BLOCKS,warning:part.WARNING,...extra});
 export const GUIDES=[
   tab("finn","Finn lekkasjen","Finn lekkasjen","Tett, blås opp, såpe og merk. Vit hva slags feil det er før du åpner limet.",finn),
-  tab("hull","Hull og sømmer","Hull og sømmer","Rens, lim, lapp og rull. Trilaminat først, så neopren og nødlappen på tur.",hull)
+  tab("hull","Hull og sømmer","Hull og sømmer","Rens, lim, lapp og rull. Trilaminat først, så neopren og nødlappen på tur.",hull),
+  tab("hand","Håndmansjett","Håndmansjett","Limt lateks over en form, trimming, og ringsystemet med silikon.",hand)
 ];
 export const guideOf=id=>GUIDES.find(guide=>guide.id===id)||GUIDES[0];
 
