@@ -85,3 +85,5 @@
 }
 @media(prefers-reduced-motion:reduce){.dy-oppsett-step,.dy-oppsett-progress i{transition:none}}
 @media print{:is(.dy-page-oppsett,.dy-page-vedlikehold,.dy-page-service,.dy-page-drakt) .dy-s-scene{display:none}}
+/* A view of its own with a still picture: the whole picture, whatever the width. */
+:is(.dy-page-vedlikehold,.dy-page-drakt) [data-custom] .dy-oppsett-stage>img{display:block;width:100%;height:100%;object-fit:contain}
