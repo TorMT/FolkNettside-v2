@@ -108,8 +108,8 @@ export function scenes(){
       return {...s,keys:[],path:[...FITTING,...SEAT].map(name=>track(name,u=>at(HELD,[-.034*progress(u,[.15,.75]),0,0]))),tag:[{part:"Mansjett",text:"Mansjetten",show:[.6,1]},{part:"Kobling",text:"Koblingen ut",show:[.6,1]}],hold:5,calm:.95}})(),
     D10:(()=>{const s=made({laid:only([...FITTING,...SEAT])},{off:held(FITTING,HELD),without:["Hus"],cut:["Kobling"],cam:{az:-14,el:24,box:[[-.135,-.022,-.02],[-.066,.022,.022]]}});
       return seatTurn(s,{dir:-1,from:0,to:.034,turns:4,shift:HELD,label:"Med klokka, ut bak"})})(),
-    D11:{...made({laid:only([...FITTING,...SEAT])},{off:held(["Kobling","Sete","Setekant"],HELD),without:["Hus"],cut:false,
-      items:[{parts:"O-ring sete",start:HELD,along:[0,.02,0]},{parts:"O-ring kobling",start:HELD,along:[0,.02,0]}],cam:{az:14,el:24,box:[[-.14,-.02,-.02],[-.07,.03,.025]]},tag:[{part:"Sete",text:"Se over setet"}]}),keys:[]},
+    D11:{...made({laid:only([...FITTING,...SEAT])},{off:held(["Kobling","Sete","Setekant"],HELD),without:["Hus"],cut:["Kobling"],
+      items:[{parts:"O-ring sete",start:HELD,along:[0,.02,0]},{parts:"O-ring kobling",start:HELD,along:[0,.02,0]}],cam:{az:14,el:24,box:[[-.14,-.02,-.02],[-.07,.03,.025]]},tag:[{part:"Sete",text:"Se over tettekanten"}]}),keys:[]},
     D12:(()=>{
       const s=made({laid:[...NOVENT,...INLET]},{cut:["Hus"],cam:{az:-22,el:40,box:[[-.075,-.03,-.035],[.06,.05,.12]]}});
       const way=u=>{const a=progress(u,[.1,.32]),b=progress(u,[.38,.9]);return [.016*a*(1-b)+OUT[0]*b,OUT[1]*b,OUT[2]*b]};
@@ -143,7 +143,7 @@ export function scenes(){
       const way=u=>{const a=progress(u,[.08,.62]),b=progress(u,[.68,.92]);return [OUT[0]*(1-a)+.016*a*(1-b),OUT[1]*(1-a),OUT[2]*(1-a)]};
       return {...s,keys:[],path:CORE.map(name=>track(name,way)),tag:[{part:"Spindelhus",text:"Uten glipe",show:[.9,1]}],hold:7,calm:.95};
     })(),
-    D25:(()=>{const s=made({laid:only([...FITTING,...SEAT])},{way:-1,off:held(["Kobling","Sete","Setekant"],HELD),without:["Hus"],cut:false,
+    D25:(()=>{const s=made({laid:only([...FITTING,...SEAT])},{way:-1,off:held(["Kobling","Sete","Setekant"],HELD),without:["Hus"],cut:["Kobling"],
       items:[{parts:"O-ring sete",start:HELD,along:[0,.02,0]},{parts:"O-ring kobling",start:HELD,along:[0,.02,0]}],green:["O-ring sete","O-ring kobling"],cam:{az:14,el:24,box:[[-.14,-.02,-.02],[-.07,.03,.025]]},
       tag:[greased("O-ring 13","O-ring sete"),greased("O-ring 11","O-ring kobling")]});return {...s,keys:[]}})(),
     D26:(()=>{const s=made({laid:only([...FITTING,...SEAT])},{off:held(FITTING,HELD),without:["Hus"],cut:["Kobling"],cam:{az:-14,el:24,box:[[-.135,-.022,-.02],[-.066,.022,.022]]}});
