@@ -1,9 +1,9 @@
 // The 3D of the Scubapro G260, one scene for each step of service-g260-tekst.js, on the model of
 // scripts/dive-models/dykking-service-g260.mjs: the inlet tube along x, the hose towards -X, the knob
 // towards +X, the cover towards +Z. Lastly the pack the service page is given.
-import {KIT as KITS,MANOMETER,scene,tool,thread,add,names,up,down,left,right,front} from "./service-scener.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {progress} from "./montering.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {TEXT,SOURCES,TOOLS,KIT,FAULTS,STOP,UNKNOWN,PARTS as OVERVIEW} from "./service-g260-tekst.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {KIT as KITS,MANOMETER,scene,tool,thread,add,names,up,down,left,right,front} from "./service-scener.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {progress} from "./montering.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {TEXT,SOURCES,TOOLS,KIT,FAULTS,STOP,UNKNOWN,PARTS as OVERVIEW} from "./service-g260-tekst.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
 
 const GLB="dykking-service-g260",TOOLSET="dykking-service-g260-verktoy",MODEL=`${GLB}+${TOOLSET}${KITS}`;
 

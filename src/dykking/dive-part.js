@@ -1,8 +1,8 @@
 // Shared by the pages under #/dykking: the frame, drawings with points to press, and animation.
-import {crumbHTML} from "../shell/page-parts.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {DIVE_SECTIONS,sectionOf} from "./dykking-sections.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {progressOf,noteVisit} from "./portal-progress.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {nextHTML} from "./portal-links.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {crumbHTML} from "../shell/page-parts.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {DIVE_SECTIONS,sectionOf} from "./dykking-sections.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {progressOf,noteVisit} from "./portal-progress.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {nextHTML} from "./portal-links.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
 export {nextHTML as moreHTML};
 export const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 export const num=(value,digits=0)=>Number(value).toLocaleString("nb-NO",{minimumFractionDigits:digits,maximumFractionDigits:digits});

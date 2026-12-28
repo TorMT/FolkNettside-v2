@@ -1,10 +1,10 @@
 // The top of a project page: the 3D model fills the background, and overview, functions, log and files lie over it.
 import {
   projectLocalFileURL,projectModelRoute,projectModelURL,projectLogURL,projectHostedURL,projectWorkshopRoute,projectPicture,statusHTML
-} from "../components/project-card.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {crumbHTML} from "../shell/page-parts.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {groupProjects} from "./projects-page.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {projectScene} from "./scene-config.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+} from "../components/project-card.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {crumbHTML} from "../shell/page-parts.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {groupProjects} from "./projects-page.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {projectScene} from "./scene-config.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
 
 const LOG_START=4;
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
@@ -170,7 +170,7 @@ export function mountProjectScene(root,project){
   status.textContent="Laster 3D-modellen …";
   const narrow=()=>matchMedia("(max-width: 760px)").matches,others=section.querySelector(".ps-others");
   const textEdge=()=>narrow()?0:body.getBoundingClientRect().right-section.getBoundingClientRect().left+16;
-  import("./scene-engine.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371").then(module=>disposed?null:module.createProjectScene(canvas,config,{reduced,assembly:true,
+  import("./scene-engine.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896").then(module=>disposed?null:module.createProjectScene(canvas,config,{reduced,assembly:true,
     free:small=>small?{left:18,right:18,top:14,bottom:14}:{left:textEdge()+24,right:Math.max(56,canvas.clientWidth*.05),top:28,bottom:(others?others.offsetHeight:0)+36},
     onMotion:(playing,index)=>play?.setAttribute("aria-pressed",String(playing&&index===0)),
     offset:narrow=>narrow?{x:0,y:0}:{x:.18,y:.03},

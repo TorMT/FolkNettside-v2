@@ -1,10 +1,10 @@
 // The one 3D picture of the technique page: the same diver in the same sea for every tab and condition.
-import {createDiver,loadThree} from "./dykker3d.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {createSea,createBubbleModel,createBubbleMesh} from "./hav3d.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {hosePath} from "./driller3d.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {moveWaterLight} from "./water-light.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {poseDiver,approach,goalFor,liftOffset,PIVOT as PIVOTZ} from "./teknikk-poser.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {loop} from "./teknikk-spark.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {createDiver,loadThree} from "./dykker3d.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {createSea,createBubbleModel,createBubbleMesh} from "./hav3d.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {hosePath} from "./driller3d.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {moveWaterLight} from "./water-light.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {poseDiver,approach,goalFor,liftOffset,PIVOT as PIVOTZ} from "./teknikk-poser.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {loop} from "./teknikk-spark.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
 
 const SEGMENTS=44,SIDES=8;
 /** A hose whose line moves every frame, without new buffers. */

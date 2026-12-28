@@ -1,14 +1,14 @@
 // The service guide for the club's own regulators (Apeks DST and XTX50): the page of Vedlikehold and Oppsett,
 // with the text of service-tekst.js, the 3D of service-scener.js and the drawings of service-art.js.
-import {esc} from "./dive-part.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {TEXT,SOURCES,FAULTS,STOP,UNKNOWN} from "./service-tekst.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {MODELS,SECONDS,storedModel,storeModel,storedSecond,storeSecond,defaultSecond,leadOf,rulesOf,extraNotes,selectorHTML,forModel} from "./service-modeller.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {SCENES} from "./service-scener.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {dealersHTML,SERVICE_INTRO,SERVICE_PARTS} from "./deler.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {ART} from "./service-art.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import * as skjema from "./service-skjema.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import * as utskrift from "./service-verktoy.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {esc} from "./dive-part.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {TEXT,SOURCES,FAULTS,STOP,UNKNOWN} from "./service-tekst.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {MODELS,SECONDS,storedModel,storeModel,storedSecond,storeSecond,defaultSecond,leadOf,rulesOf,extraNotes,selectorHTML,forModel} from "./service-modeller.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {SCENES} from "./service-scener.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {dealersHTML,SERVICE_INTRO,SERVICE_PARTS} from "./deler.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {ART} from "./service-art.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import * as skjema from "./service-skjema.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import * as utskrift from "./service-verktoy.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
 
 const notesFor=(model,second)=>[
   "For deg med opplæring, sammen med servicemanualen og servicesettet til akkurat din modell.",
@@ -83,11 +83,11 @@ const forOthers=(custom,chosen)=>({...custom,html:()=>`<p class="dy-oppsett-done
   endHTML:custom.endHTML,viewHTML:custom.viewHTML,mount:custom.mount});
 /** The dealers of one tab: the kits and tools of the stages chosen. */
 function kitsOf(tab,model,second){
-  const first=MODELS[model].pack?.kits||["apeks1","verktoy1"],other=second==="xtx50"?["apeks2","verktoy2"]:["g260"];
+  const first=MODELS[model].pack?.kits||["apeks1","verktoy1"],own=SECONDS[second].pack,other=own?own.kits||own.dealers||[second]:["apeks2","verktoy2"];
   if(tab==="demonter1")return first;
   if(tab==="demonter2")return other;
   if(tab==="vask")return ["o2fett"];
-  return tab==="sammen"?[...first,other[0],"o2fett"]:[];
+  return tab==="sammen"?[...first,...other.slice(0,1),"o2fett"]:[];
 }
 /** The tabs as they read for one first stage and one second stage. */
 export const guidesFor=(model,asked)=>{
@@ -172,7 +172,7 @@ export function mount(root,{del=""}={}){
           // A model named in the address would otherwise come back on reload.
           globalThis.history?.replaceState(history.state,"",`#/dykking/service?del=${guide.id}`);
           start(guide.id);
-          root.querySelector(`[data-${kind}="${id}"]`)?.focus({preventScroll:true});
+          root.querySelector(`[data-${kind}="${id}"]`)?.closest("details")?.querySelector("summary")?.focus({preventScroll:true});
           return;
         }
         if(!button.hasAttribute("data-pause"))return;

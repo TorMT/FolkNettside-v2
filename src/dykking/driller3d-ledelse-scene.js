@@ -1,8 +1,8 @@
 // What the leading drills have besides the divers: compass, tracks, lines, the lit bottom, the quay.
-import {createCord,createLabel,createArrow} from "./driller3d-effekt.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {COURSE,CURRENT,START,GOAL,LANES,SIGHT,circleAt,circleObject,lineObject,heading,degrees,ROLES} from "./driller-ledelse.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {PAR1,DECK,SEAT,SEAT_TURN} from "./driller3d-ledelse.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {createKai} from "./driller3d-kai.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {createCord,createLabel,createArrow} from "./driller3d-effekt.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {COURSE,CURRENT,START,GOAL,LANES,SIGHT,circleAt,circleObject,lineObject,heading,degrees,ROLES} from "./driller-ledelse.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {PAR1,DECK,SEAT,SEAT_TURN} from "./driller3d-ledelse.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {createKai} from "./driller3d-kai.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
 
 /** Keeps what was made, so it can all be thrown away at once. */
 function kit(T,sea){

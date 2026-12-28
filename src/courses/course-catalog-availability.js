@@ -1,5 +1,5 @@
-import {escapeHTML} from "../viewers/utils.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {stateMessage} from "../shell/page-parts.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {escapeHTML} from "../viewers/utils.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {stateMessage} from "../shell/page-parts.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
 
 /**
  * A partial NTNU index read is not the same as an empty public semester.

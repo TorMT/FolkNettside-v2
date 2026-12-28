@@ -1,7 +1,7 @@
 // The service record: what was measured before and after, what was replaced, when and by whom. Kept in
 // this browser only, and printed on its own.
-import {esc} from "./dive-part.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {ART} from "./service-art.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {esc} from "./dive-part.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {ART} from "./service-art.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
 
 const STORE="folk.dykk.serviceskjema";
 export const FIELDS=[["eier","Eier"],["modell","Modell"],["serie","Serienummer"],["dato","Dato","date"],["tekniker","Tekniker (hvem)"],["kontrollor","Kontrollør"],["sett","Settnummer"],["flaske","Flasketrykk"]];

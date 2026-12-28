@@ -1,7 +1,7 @@
 // The 3D of the TEK3 and the DS4: the steps of service-tek-tekst.js with the moves of service-scener.js.
 // Both have the balance plug straight in the body, so one set of scenes serves them; `tek` marks what
 // only the TEK3 has (ports on one face, the moulded ring and the 34 mm spanner, the pair on a twinset).
-import {SCENES,KIT,MANOMETER,scene,tool,thread,add,names,up,down,left,right,front} from "./service-scener.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {SCENES,KIT,MANOMETER,scene,tool,thread,add,names,up,down,left,right,front} from "./service-scener.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
 
 const BENCH={"Matte":[.005,-.127,.02]},BOX=[[-.15,-.118,0],[.16,.042,.14]];
 const VISE=["Skrustikke","Skrustikke skrue"];

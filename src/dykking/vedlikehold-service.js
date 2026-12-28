@@ -1,9 +1,9 @@
 // The yearly service: what is replaced and what is kept in the two stages of a regulator, and what that
 // means for the diver. Explained so it can be understood, never done at home.
-import {esc,reducedMotion} from "./dive-part.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {loadThree} from "./dykker3d.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {pressureArt,serviceArt} from "./vedlikehold-art.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {createExploder} from "./vedlikehold-service-3d.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {esc,reducedMotion} from "./dive-part.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {loadThree} from "./dykker3d.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {pressureArt,serviceArt} from "./vedlikehold-art.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {createExploder} from "./vedlikehold-service-3d.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
 
 export const WARNING="NB. Har du ikke opplæring, skal regulatoren til verksted eller til en i klubben som kan det. En regulator som er åpnet av en uten opplæring, kan svikte under vann.";
 export const CATEGORIES={byttes:"Byttes ved service",sjekkes:"Kontrolleres, byttes ved behov",beholdes:"Beholdes"};
@@ -64,7 +64,7 @@ export const STAGES=[
     p("Eksosventil","Eksosventil","sjekkes",[0,-.05,0],"Slipper utpusten ut uten å slippe vann inn.","Verkstedet ser at den ligger tett, og bytter den ved behov.","Vann i pusten, mest når du ligger på siden eller opp ned."),
     p("Eksosdeksel","Eksosdeksel","beholdes",[0,-.085,0],"Leder boblene bort fra masken.","Beholdes når det er helt.","Sprekker eller et deksel som sitter løst."),
     p("Munnstykke","Munnstykke","sjekkes",[-.13,-.035,0],"Det du biter i.","Byttes når det er bitt gjennom, stivt eller misfarget. Noen verksteder bytter det hver gang.","Vann i munnen, eller en bitetapp som er borte.",{note:"Hva som følger med, varierer mellom sett og verksteder."}),
-    p("Strips","Strips","sjekkes",[-.13,-.078,0],"Holder munnstykket fast.","Må klippes og settes ny når munnstykket byttes.","Løst munnstykke. Sjekk den selv før dykk."),
+    p("Strips","Strips","byttes",[-.13,-.078,0],"Holder munnstykket fast.","Den må klippes når munnstykket skal av, og manualen for XTX merker den som en del som byttes ved service.","Løst munnstykke. Sjekk den selv før dykk."),
     p("Sete nytt","Nytt sete","byttes",[0,0,0],"","","",{seat:true}),
     p("Sete nytt merke","Nytt sete, flaten","beholdes",[0,0,0],"","","",{seat:true}),
     p("Sete slitt","Slitt sete","byttes",[0,0,0],"","","",{seat:true}),

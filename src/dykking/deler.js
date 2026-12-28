@@ -1,6 +1,6 @@
 // Where to get the parts the service and dry suit guides name. Seen in search results 28.12.2026, so a shop can
 // have changed since. Prices are left out: they go out of date. A key is the `parts` of a step, or a service part.
-import {esc} from "./dive-part.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {esc} from "./dive-part.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
 
 export const SEEN="28.12.2026";
 const DS="Dykkesport",BD="Bare Dykk",FV="Frivannsliv",FU="Fue",NE="Nemo",SF="SF-1 (Tyskland)",VA="Varuste (Finland)";
@@ -12,6 +12,7 @@ export const PARTS={
   apeks1:{name:"Servicesett 1. trinn, Apeks AP0241",note:"Selges for membranstyrte 1. trinn, blant dem DST, DS4 og TEK3. Bekreft nummeret for din modell og årgang.",shops:[at(SF,"https://www.sf-1.eu/service-kits-Apeks"),at("Diving-store (EU)","https://diving-store.eu/en/zestawy-serwisowe/654-apeks-service-kit-1nd-stage-dst-replacement.html"),at("Momodive (Italia)","https://www.momodive.it/en/regulator-accessories/2599-apeks-1-stage-regulator-service-kit-ap0241.html")]},
   apeks2:{name:"Servicesett 2. trinn, Apeks AP0219",note:"Selges for TX, ATX og XTX. Bekreft nummeret for din modell.",shops:[at(SF,"https://www.sf-1.eu/RS135111_1"),at("Momodive (Italia)","https://www.momodive.it/en/regulator-accessories/2600-apeks-2-stage-regulator-service-kit-ap0219.html")]},
   verktoy1:{name:"Verktøy til 1. trinn",note:"Hakenøkkel, holder til skrustikke og mellomtrykksmanometer. Kontroller mål mot din regulator.",shops:[at(SF,"https://www.sf-1.eu/10040_1"),at(`${SF}, sett`,"https://www.sf-1.eu/REG-TOOLSET_1")]},
+  xl4:{name:"Servicesett 2. trinn, Apeks RS135111",note:"Universalsettet for 2. trinn. Bekreft nummeret for din modell.",shops:[at(SF,"https://www.sf-1.eu/RS135111_1")]},
   verktoy2:{name:"Verktøy til 2. trinn",note:"Justeringsverktøy og frontverktøy. SF-1 har frontverktøyet for XTX fra 2013; eldre XTX trenger et annet.",shops:[at(SF,"https://www.sf-1.eu/10009_1"),at(`${SF}, front`,"https://www.sf-1.eu/RG911126_1")]},
   mk25:{name:"Servicesett Scubapro MK25 og MK20",nr:"10.750.045",shops:[at("Scuba Support (Nederland)","https://www.scubasupport.nl/us/scubapro-service-kit-scubapro-mk25-af-sa-t-1075004.html"),at("DiveDepo","https://www.divedepo.com/repair-kits-19"),at("DiveShop4U","https://www.diveshop4u.eu/eng/catalog/1/36/313/2640")]},
   mk17:{name:"Servicesett Scubapro MK17",nr:"10.117.045",shops:[at("Scuba Support (Nederland)","https://www.scubasupport.nl/us/scubapro-service-kit-scubapro-mk17-19-10117045.html"),at("Divestock","https://www.divestock.com/scubapro-repair-kit-for-mk17-19"),at("DiveDepo","https://www.divedepo.com/repair-kits/23-scubapro-repair-kit-mk1719-1st-stage")]},
@@ -39,6 +40,9 @@ export const PARTS={
 };
 /* Keys of the steps that no shop was found for. */
 export const NO_SHOP={
+  legend2:"servicesett Aqualung Legend LX 2. trinn, 900012",
+  cyklon:"servicesett Poseidon 3551 til Cyklon 2. trinn (spør en Poseidon-forhandler)",
+  jetstream:"servicesett Poseidon 3424 til Jetstream 2. trinn (spør en Poseidon-forhandler)",
   draktrulle:"sømrulle (byggevare eller hobby)",mansjettform:"form til mansjett (rør, flaske eller kon)",lekkasjetester:"såpevann og plugger",tetningsteip:"tetningsteip","midlertidig-lapp":"midlertidig lapp","o-ringer":"O-ringer til ringsystemet (fra produsenten)",knebeskyttere:"knebeskyttere (fra draktprodusenten)",stovler:"støvler (fra draktprodusenten)",stovellim:"støvellim",underhansker:"underhansker",ventilverktoy:"nøkkel til ventilen (fra ventilprodusenten)"
 };
 

@@ -181,8 +181,8 @@ const CUT2=["Hus","Ventilrør","Varmeveksler","Frontdeksel","Justerratt","Blinds
 /* Everything that slides in and out of the housing as one, and how far from mounted it lies on the mat. */
 const TUBE=["Ventilrør","O-ring ventilrør","Krage","Arm","Justerratt","O-ring ratt","Fjærjustering","Fjærpinne","Ventil","Fjær","Motvektssylinder","Lavtrykkssete","Krone"];
 const OUT=[-.035,-.083,.135];
-const MAT2={"Strips":[-.155,-0.092,.055],"Munnstykke":[-.11,-0.082,.06],"Eksosdeksel":[-.005,-0.085,.052],"Frontdeksel":[.11,-0.092,.06],"Dusjknapp":[.172,-0.094,.055],
-  "Membran":[.165,-0.097,.14],"Varmeveksler":[.1,-0.082,.135],"Slangemutter":[-.155,-0.087,.135],"Andretrinnslange":[-.15,-0.077,.0],"O-ring slange":[-.115,-0.088,.135],
+const MAT2={"Strips":[-.155,-0.092,.055],"Munnstykke":[-.11,-0.082,.06],"Eksosdeksel":[-.005,-0.085,.052],"Frontdeksel":[.11,-0.045,.06],"Dusjknapp":[.172,-0.072,.055],
+  "Membran":[.165,-0.05,.14],"Varmeveksler":[.1,-0.077,.135],"Slangemutter":[-.155,-0.087,.135],"Andretrinnslange":[-.15,-0.077,.0],"O-ring slange":[-.115,-0.088,.135],
   "Blindstykke":[.075,-0.090,.19],"Venturispak":[.105,-0.085,.19]};
 /* The small things that come out of the tube, in the front row. */
 const LOOSE={"Krone":[-.082,-0.092,.19],"Lavtrykkssete":[-.056,-0.094,.19],"Ventil":[-.03,-0.093,.19],"Fjær":[0,-0.095,.19],"Motvektssylinder":[.025,-0.092,.19],
@@ -209,9 +209,9 @@ const coverTurn=thread("Frontdeksel",front,[0,0,.045],{radius:.062,turns:1,tools
 const exchangerTurn=thread("Varmeveksler",left,[-.078,0,0],{radius:.032,tools:[tool("Fastnøkkel stor",[-.062,0,0],left)]});
 const inner=along=>INNER.map((part,i)=>({parts:part,start:OUT,along:along||[.07-i*.004,.02,0]}));
 const knobItems=[{turn:thread("Justerratt",right,at(.085),{radius:.028,turns:1}),parts:["Justerratt","O-ring ratt"],start:OUT,along:[.045,0,0]},{parts:"Fjærjustering",start:OUT,along:[.035,.02,0]}];
-/** The whole tube with what is inside it slides out towards the hose and is laid down, or back in. */
+/** The whole tube with what is inside it slides out on the side of the knob and is laid down, or back in. */
 const slide=(made,key,parts,when)=>{
-  made.in.push(...parts.map(part=>({part,[key]:[-.085,0,0],at:when})));
+  made.in.push(...parts.map(part=>({part,[key]:[.085,0,0],at:when})));
   for(const part of parts){delete made.place[part];made.off[part]=OUT}
   return made;
 };
@@ -222,7 +222,7 @@ Object.assign(SCENES,{
     tools:[tool("Avbiter",[.022,0,-.026],right,{roll:-60,show:[0,.3]})],cam:{az:30,el:20},tag:[{part:"Strips",text:"Klipp her"}]}),
   D2:second({laid:MOUTH},{items:[{turn:nutTurn,parts:HOSE,along:[-.05,0,0]}],cam:{az:-38,el:20},tag:[{part:"Varmeveksler",text:"Hold imot her"}]}),
   D3:second({laid:[...MOUTH,...HOSE]},{items:[{turn:coverTurn,parts:"Frontdeksel",along:[0,0,.07]},{parts:"Dusjknapp",along:[0,0,.1]},{parts:"Membran",along:[0,0,.05]}],cam:{az:8,el:20}}),
-  D4:slide(second({laid:BEFORETUBE},{items:[{turn:exchangerTurn,parts:"Varmeveksler",along:[-.04,0,0]},{parts:"Blindstykke",along:[.04,0,0]},{parts:"Venturispak",along:[.03,.02,0]}],
+  D4:slide(second({laid:BEFORETUBE},{items:[{turn:exchangerTurn,parts:"Varmeveksler",along:[-.04,0,0]},{parts:"Blindstykke",along:[-.03,.03,0]},{parts:"Venturispak",along:[.03,.02,0]}],
     cut:["Hus"],tag:[{part:"Arm",text:"Hold armen inn"}],cam:{az:-24,el:30},extra:{hold:5.5}}),"take",TUBE,[.66,1]),
   D5:second({laid:AFTERTUBE,open:true},{items:[{turn:thread("Justerratt",right,at(.085),{radius:.028,turns:-1,tools:[tool("Unbrako",at(.056),right,{roll:180})]})},
       {parts:"Fjærpinne",start:OUT,along:[0,.035,0]},...knobItems],cam:{az:30,el:28,box:[[-.12,-.17,.08],[.15,-.1,.2]]},tag:[{part:"Fjærpinne",text:"Pinnen er liten"}]}),
@@ -246,7 +246,7 @@ Object.assign(SCENES,{
       {parts:["Justerratt","O-ring ratt"],start:OUT,along:[.045,0,0],turn:thread("Justerratt",right,at(.085),{radius:.028,turns:6,tools:[tool("Unbrako",at(.056),right,{roll:180})]})},
       {parts:"Fjærpinne",start:OUT,along:[0,.035,0]}],green:["O-ring ratt"],cam:{az:30,el:28,box:[[-.12,-.17,.08],[.15,-.1,.2]]},tag:[{part:"O-ring ratt",text:"Fett: tynn hinne",kind:"fett"}]}),
   D12:(()=>{
-    const made=second({laid:[...HOSE,...FACE,"Strips","Munnstykke"]},{way:-1,items:[{parts:"Blindstykke",along:[.04,0,0]},{parts:"Venturispak",along:[.03,.02,0]},
+    const made=second({laid:[...HOSE,...FACE,"Strips","Munnstykke"]},{way:-1,items:[{parts:"Blindstykke",along:[-.03,.03,0]},{parts:"Venturispak",along:[.03,.02,0]},
       {turn:exchangerTurn,parts:"Varmeveksler",along:[-.04,0,0]}],cut:["Hus"],green:["O-ring ventilrør"],tag:[{part:"Varmeveksler",text:"5 Nm (AP6209 utg. 4)"}],cam:{az:-24,el:30},extra:{hold:5.5}});
     // Venturi and blanking piece first, then the tube, then the heat exchanger is screwed on.
     slide(made,"put",TUBE.filter(part=>part!=="Krone"),[.3,.55]);

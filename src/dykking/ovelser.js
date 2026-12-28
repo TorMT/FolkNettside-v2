@@ -1,11 +1,11 @@
 // The training sessions under #/dykking/ovelser, on three levels: an index, one session open at a time, a drawing that moves while it is open,
 // a local record of when each session was practised, and a print of one session on an A5 page.
-import {partHTML,stageHTML,bindTabs,railHTML,esc,animate} from "./dive-part.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {SOURCE,SAFETY,LEVELS,ALL_SESSIONS,SHOTS,levelOf} from "./ovelser-data.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {EXPERIENCE_DIVES} from "./ovelser-p2.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {readPortal,noteLevel,noteVisit} from "./portal-progress.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {figureFor} from "./ovelser-figures.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
-import {FIGURES,linkHTML} from "./portal-links.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371";
+import {partHTML,stageHTML,bindTabs,railHTML,esc,animate} from "./dive-part.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {SOURCE,SAFETY,LEVELS,ALL_SESSIONS,SHOTS,levelOf} from "./ovelser-data.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {EXPERIENCE_DIVES} from "./ovelser-p2.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {readPortal,noteLevel,noteVisit} from "./portal-progress.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {figureFor} from "./ovelser-figures.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {FIGURES,linkHTML} from "./portal-links.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
 
 const KEY="folknettside.dykking-ovelser";
 /** The drills that other pages link straight to, and the session each one is in. */
@@ -270,7 +270,7 @@ export function mount(root,{del=""}={}){
 
   // The animated drills come from another module. Without it, the small drawing stays in view.
   let alive=true,stopDrills=null;
-  import("./driller.js?v=93b426e8e32a9acb6c36366f6fb38797723ed371").then(module=>{
+  import("./driller.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896").then(module=>{
     if(!alive||typeof module.mountDrills!=="function")return;
     const stop=module.mountDrills(root);
     if(alive){stopDrills=typeof stop==="function"?stop:null;root.dataset.drills="yes";root.querySelector(`[data-dr-tab="${drill}"]`)?.click()}
