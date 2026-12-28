@@ -23,7 +23,7 @@ export const maker=(spec,lie)=>{
     return scene(spec,{place:Object.fromEntries([...laid,...moving].filter(name=>lie[name]).map(name=>[name,inside[name]||at(name)])),items,...options});
   };
 };
-export const specOf=(model,parts,cuts)=>({model:`${model}+${TOOLSET}${KIT}`,parts,cuts,bench:{"Matte":[.005,-.105,.1]},box:[[-.17,-.1,-.04],[.19,-.01,.22]]});
+export const specOf=(model,parts,cuts,{tools=TOOLSET,deep=.22}={})=>({model:`${model}+${tools}${KIT}`,parts,cuts,bench:{"Matte":[.005,-.105,.1]},box:[[-.17,-.1,-.04],[.19,-.01,deep]]});
 
 /** Where the seat's parts are when they lie on the mat inside the connector. */
 export const inSeat=lie=>{
@@ -36,7 +36,7 @@ export const inSeat=lie=>{
    away from the seat. The stem's travel is drawn larger than it is. */
 const ARM=[-.0024,0,.0022],HINGE=[-.0178,0,-.0095],TRAVEL=.002,TILT=.2;
 const turnY=(p,h,a)=>{const x=p[0]-h[0],z=p[2]-h[2];return [h[0]+x*Math.cos(a)+z*Math.sin(a),p[1],h[2]-x*Math.sin(a)+z*Math.cos(a)]};
-export function works({model,have,cut,air,tags,fx,moving=["Stamme","Gummipute","Skive","Låsemutter"],arm=ARM,up=0}){
+export function works({model,have,cut,air,tags,fx,moving=["Stamme","Gummipute","Skive","Låsemutter"],arm=ARM,up=0,hinge=HINGE,arrows}){
   const open=[.24,.38],close=[.68,.82],lift=u=>progress(u,open)-progress(u,close);
   const swap=[.31,.75],AWAY=[0,-9,0];
   return {model,have:names([...have,"Fjær","Fjær trykket",...air]),studio:true,keys:[],subject:["Stamme"],cut,
@@ -44,13 +44,13 @@ export function works({model,have,cut,air,tags,fx,moving=["Stamme","Gummipute","
     slice:[0,-1,0,0],cam:{az:180,el:86,pad:1,min:.1,box:[[-.077,-.002,-.035],[.024,.002,.027+up*1.6]]},narrow:{box:[[-.067,-.002,-.035],[.016,.002,.027+up*1.6]]},
     path:[...moving.map(name=>track(name,u=>[TRAVEL*lift(u),0,0])),
       ...["Membran","Membranskive"].map(name=>track(name,u=>[0,0,-.0052*lift(u)])),
-      track("Arm",u=>{const p=turnY(arm,HINGE,TILT*lift(u));return [p[0]-arm[0],0,p[2]-arm[2]]}),
+      track("Arm",u=>{const p=turnY(arm,hinge,TILT*lift(u));return [p[0]-arm[0],0,p[2]-arm[2]]}),
       // The spring is two parts, one for each length; the one that is not there is moved out of sight.
       track("Fjær",u=>u>swap[0]&&u<swap[1]?AWAY:[0,0,0]),track("Fjær trykket",u=>u>swap[0]&&u<swap[1]?[0,0,0]:AWAY)],
     spin:there("Arm",[0,1,0],TILT,open,close),
     fx:{type:"luft",size:.09,n:40,speed:.9,spread:.003,from:.34,to:.76,...fx},
     // The spring pushes the holder of the pad towards the seat; the air in the inlet pushes the pad the other way.
-    arrow:[{size:.45,from:[-.026,0,0],to:[-.0395,0,0],show:[0,.23]},{size:.45,from:[-.07,0,0],to:[-.0512,0,0],show:[0,.23]},{size:.45,from:[-.01,0,.027+up],to:[-.01,0,.016+up],show:[.2,.45]},{size:.45,from:[-.014,0,.001],to:[.002,0,.001],show:[.4,.66]}],
+    arrow:arrows||[{size:.45,from:[-.026,0,0],to:[-.0395,0,0],show:[0,.23]},{size:.45,from:[-.07,0,0],to:[-.0512,0,0],show:[0,.23]},{size:.45,from:[-.01,0,.027+up],to:[-.01,0,.016+up],show:[.2,.45]},{size:.45,from:[-.014,0,.001],to:[.002,0,.001],show:[.4,.66]}],
     tag:tags,glow:[],red:[],green:[],in:[],place:{},off:{},hold:9,calm:.5};
 }
 export const WORK_TAGS=[

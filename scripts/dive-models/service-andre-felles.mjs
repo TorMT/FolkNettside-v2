@@ -92,3 +92,13 @@ export function shell(neckGap,holes=[]){
 /* Working end in the origin, shaft along +X, handle towards -Y. */
 export const xx=(profile,seg=40)=>aim(lathe(profile,{seg,round:.0006}),[1,0,0],[0,0,0]);
 export const hexKey=(r,short,long)=>tube([V(0,0,0),V(short*.5,0,0),V(short-r*3,0,0),V(short,-r*3,0),V(short,-long*.5,0),V(short,-long,0)],r,{seg:60,side:6});
+
+/* the water column that measures the opening effort, on the mouthpiece */
+const uPath=[V(0,0,-.064),V(0,-.004,-.086),V(.012,-.02,-.094),V(.022,-.052,-.094),V(.034,-.066,-.094),V(.046,-.052,-.094),V(.046,.005,-.094),V(.046,.03,-.094)];
+const column=tube(uPath,.0042,{seg:90,side:12});
+const inside=tube([V(.021,-.048,-.094),V(.026,-.06,-.094),V(.034,-.066,-.094),V(.043,-.06,-.094),V(.046,-.048,-.094),V(.046,-.02,-.094)],.0031,{seg:48,side:10});
+const scale=join(at(rbox(.018,.075,.003,.001),{p:[.062,-.025,-.096]}),Array.from({length:8},(_,i)=>at(rbox(i%2?.006:.01,.0009,.001,.0003),{p:[.058,-.056+i*.0088,-.094]})));
+
+export const gaugeNodes=[
+  ["Sugemåler rør",column,glass],["Sugemåler vann",inside,water],["Sugemåler skala",scale,plastic]
+];

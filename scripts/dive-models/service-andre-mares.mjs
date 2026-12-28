@@ -7,7 +7,7 @@
 import * as D from "./deler.mjs";
 import {PI,TAU,chrome,steel,black,rubber,brass,turn,oring,spring,thread,bumps,out,spanner} from "./service-deler.mjs";
 const {THREE,V,join,at,aim,lathe,cyl,torus,ball,rbox,tube,slab,warp}=D;
-import {tool,onZ,arc,pipe,slotted,box,hexShape,rod,hoseEnd,endNut,hoseRings,protector,membrane,disc,mouth,strap,flap,spokes,shell,xx,hexKey,grip,nickel,plastic,dark,air,seatMetal,padRed,clear,white,glass,water,steelCase,shellPlastic} from "./service-andre-felles.mjs";
+import {tool,onZ,arc,pipe,slotted,box,hexShape,rod,hoseEnd,endNut,hoseRings,protector,membrane,disc,mouth,strap,flap,spokes,shell,xx,hexKey,grip,nickel,plastic,dark,air,seatMetal,padRed,clear,white,glass,water,steelCase,shellPlastic,gaugeNodes} from "./service-andre-felles.mjs";
 
 /* ---------- the valve ---------- */
 /* Hose connector: a male end for the hose, a 17 mm hex, a spigot with the O-ring. The seat screws in from the hose end. */
@@ -187,10 +187,6 @@ const ringKey=join(torus(.0372,.0042,{seg:72,side:10}).rotateY(PI/2).translate(.
   at(rbox(.009,.082,.017,.0038),{p:[.009,-.08,0]}));
 const pick=join(tube([V(0,0,0),V(.006,.0005,0),V(.012,0,0),V(.02,0,0)],.0009,{seg:20,side:8}),xx([[0,.018],[.0042,.018],[.0042,.085],[0,.088]]));
 
-const uPath=[V(0,0,-.064),V(0,-.004,-.086),V(.012,-.02,-.094),V(.022,-.052,-.094),V(.034,-.066,-.094),V(.046,-.052,-.094),V(.046,.005,-.094),V(.046,.03,-.094)];
-const column=tube(uPath,.0042,{seg:90,side:12});
-const inside=tube([V(.021,-.048,-.094),V(.026,-.06,-.094),V(.034,-.066,-.094),V(.043,-.06,-.094),V(.046,-.048,-.094),V(.046,-.02,-.094)],.0031,{seg:48,side:10});
-const scale=join(at(rbox(.018,.075,.003,.001),{p:[.062,-.025,-.096]}),Array.from({length:8},(_,i)=>at(rbox(i%2?.006:.01,.0009,.001,.0003),{p:[.058,-.056+i*.0088,-.094]})));
 await D.write(out("calypso"),[
   ["Hus",caseCal,shellPlastic],["Innsats",insert,{color:"#3b454d",roughness:.5}],["Stamme",poppetCal,{color:"#8d9aa3",metalness:.55,roughness:.4}],
   ["Kobling",holderCal,chrome],...valveNodes.filter(node=>!["Kobling","Arm"].includes(node[0])),["Arm",leverCal,{color:"#e2e9ee",metalness:.8,roughness:.26}],
@@ -203,7 +199,7 @@ await D.write(out("mares-verktoy"),[
   ["Seteverktøy",crownDriver,grip],["Armkile",wedge,grip],["Utskyver",pusher,grip],["Unbrako 5",hexKey(.0027,.045,.062),tool],["Unbrako 4 mm",hexKey(.0022,.04,.058),tool],["Unbrako 6",hexKey(.0033,.045,.065),tool],
   ["Pipe 5,5",socketDriver,grip],["Fjærverktøy",holder,grip],["Skrutrekker liten",screwdriver,tool],["Sidekutter",cutter,tool],["Ringnøkkel",ringKey,grip],
   ["Plastverktøy",pick,{color:"#e8e2c8",roughness:.6}],
-  ["Sugemåler rør",column,glass],["Sugemåler vann",inside,water],["Sugemåler skala",scale,plastic]
+  ...gaugeNodes
 ]);
 const lb=new THREE.Box3().setFromBufferAttribute(lever.getAttribute("position"));
 console.log("Arm, midt:",lb.getCenter(V()).toArray().map(v=>v.toFixed(4)).join(" "));
