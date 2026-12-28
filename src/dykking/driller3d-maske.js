@@ -1,6 +1,6 @@
 // Clearing a half full mask in 3D. The water is a body of its own inside the mask with a level surface.
 // The texts come from driller-maske.js.
-import {diver,hand,look,cam,SUITS} from "./driller3d-felles.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {diver,hand,look,cam,SUITS} from "./driller3d-felles.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
 
 export const maske3d={
   id:"maske",crew:[SUITS[0]],

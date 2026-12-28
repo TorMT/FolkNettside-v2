@@ -1,4 +1,4 @@
-import {compareMatprisEan,groupProductsByEan,searchMatpris,matprisBackendAvailable} from "./matpris-api.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {compareMatprisEan,groupProductsByEan,searchMatpris,matprisBackendAvailable} from "./matpris-api.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
 
 const money=value=>value>0
   ?new Intl.NumberFormat("nb-NO",{style:"currency",currency:"NOK"}).format(value)

@@ -1,7 +1,7 @@
 // The pages that can be remembered, pinned and suggested: course files, courses, projects and tools of
 // this site. In ?proff it is given no semesters and only the allowed tools, so nothing from school exists.
 // Diverse, settings, the vault and every other page are left out on purpose.
-import {readableSection} from "../courses/ntnu-catalog.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {readableSection} from "../courses/ntnu-catalog.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
 
 const LEFT_OUT=/^\/(?:settings|diverse)(?:\/|$)|^\/tools\/vault$/;
 const decode=value=>{try{return decodeURIComponent(value)}catch{return ""}};

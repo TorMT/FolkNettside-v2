@@ -1,7 +1,7 @@
 // The professional view behind /proff: the same site with projects, tools, CV and contact, and without
 // school work. Hidden, not protected: nothing in this view leads to courses, hand-ins, quizzes or Diverse.
 // The address is <site>/?proff#/route, so ordinary "#/route" links stay inside the view.
-import {renderTopShell} from "./navigation.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {renderTopShell} from "./navigation.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
 
 const KEY="folk.proff";
 const TOOLS=["python","fluid","periodic","coolprop","crystal","chemistry-editor","model-inspector","waves"];

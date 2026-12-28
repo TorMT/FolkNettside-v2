@@ -1,8 +1,8 @@
 // Trim and the star and nail drill in 3D: how the shape of the body tips and rolls a diver.
 // The texts come from driller-andre.js.
-import {diver,hand,cam,SUITS} from "./driller3d-felles.js?v=2de50623495ccb059754474b55a24fd868197ddf";
-import {mirror} from "./driller3d-spark.js?v=2de50623495ccb059754474b55a24fd868197ddf";
-import {createArrow,createBend,createDashes,createLabel} from "./driller3d-effekt.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {diver,hand,cam,SUITS} from "./driller3d-felles.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {mirror} from "./driller3d-spark.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {createArrow,createBend,createDashes,createLabel} from "./driller3d-effekt.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
 
 const DEG=Math.PI/180;
 const leg=(knee,ankle,toe,sole)=>[...knee,...ankle,...toe,...sole,0];

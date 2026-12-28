@@ -1,5 +1,5 @@
 // Shared by the pages "planlegg" and "gass": sliders, sums and a cylinder drawn in layers.
-import {esc,num} from "./dive-part.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {esc,num} from "./dive-part.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
 
 export const slider=(name,label,{min,max,step=1,value,unit="",digits=0})=>
   `<label class="dy-control"><span>${esc(label)} <output data-out="${name}">${num(value,digits)} ${unit}</output></span><input type="range" data-in="${name}" data-unit="${unit}" data-digits="${digits}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;

@@ -1,11 +1,14 @@
 // Shows gear being put together, one step of data at a time. The GLB holds everything assembled, one
 // node per part; a step says which parts are there, which glide in, which hoses grow and what lights up.
 // Draws only while something moves and the canvas is on screen.
-import {underWater} from "./water-light.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {underWater} from "./water-light.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
 
 // The service guide also uses: url as a list of models; via on a move (a point on the way, offset from the
 // end like from); cut:[names] shown in section; red/green:[names] lit in those colours; uv to darken the room;
 // tools:[{parts,at,axis,roll,pull,turns}] a tool with its working end at `at`, its shaft along `axis`.
+// The repair guide of the dry suit also uses: path:[{part,points,at}] offsets a part passes through (a brush,
+// a roller, a slider); morph:[{part,from,to,at}] runs through the shapes the model holds for a part (latex
+// folding back); wipe:[{part,at}] draws a part a triangle at a time, in the order of the file (glue going on).
 // add() and copy() put in parts that are made in the page (the printable tools).
 const ACCENT=0xffb35c,RED=0xff3b30,GREEN=0x7fe0a8,FOV=30,TAN=Math.tan(FOV/2*Math.PI/180),DEG=Math.PI/180;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
@@ -13,6 +16,14 @@ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 /** How far a move timed [from,to] has come at u, eased. */
 export const progress=(u,at=[0,1])=>ease(clamp((u-at[0])/Math.max(.001,at[1]-at[0])));
 const names=list=>(list||[]).map(item=>typeof item==="string"?item:item.part);
+
+/** The share of each shape at value v of 0 to n: shape 0 is the one the part is modelled in. */
+export const shapeWeights=(v,n)=>Array.from({length:n},(_,i)=>Math.max(0,1-Math.abs(clamp(v,0,n)-(i+1))));
+/** The point a share f of the way along a list of offsets. */
+export function alongPoints(points,f){
+  const at=clamp(f)*(points.length-1),i=Math.min(points.length-2,Math.floor(at));
+  return points.length<2?points[0]:points[i].map((v,k)=>v+(points[i+1][k]-v)*(at-i));
+}
 
 /** Writes out `have`, so any step can be shown on its own. "prev" (the default) is what the step before ended with. */
 export function resolveSteps(steps){
@@ -310,7 +321,7 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
   const OWN=/^(Finne|Fin|Maske|Vinge|Ryggplate|Flaske|Forstetrinn|Inflator|Computer|Stropper|Spenner|Vekt|Hovedventil|Reserve|Hette|Knebeskyttere|Larlommer)/;
   let diver=null,loading=null;
   async function makeBody(){
-    loading||=import("./dykker3d.js?v=2de50623495ccb059754474b55a24fd868197ddf").then(({createDiver})=>createDiver({T,suit:"#8fb4c8",panel:"#8fb4c8"})).then(made=>{
+    loading||=import("./dykker3d.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0").then(({createDiver})=>createDiver({T,suit:"#8fb4c8",panel:"#8fb4c8"})).then(made=>{
       if(disposed)return made.dispose();
       diver=made;body=made.group;
       // Where the diver's own backplate is, ours takes its place.
@@ -562,6 +573,18 @@ export function createMontering(T,canvas,{url,labels=null,data=null}={}){
         pivot.quaternion.multiply(new T.Quaternion().setFromAxisAngle(list(spin.axis).normalize(),-spin.turns*Math.PI*2*(1-p)));
       }
       if(part.hose)for(const mesh of part.meshes)drawPart(mesh,state.drawn);
+      const path=step.path?.find(item=>item.part===name);
+      if(path&&!layout)pivot.position.add(list(alongPoints(path.points,progress(u,path.at||[0,1]))));
+      const morph=step.morph?.find(item=>item.part===name),wipe=step.wipe?.find(item=>item.part===name);
+      for(const mesh of part.meshes){
+        const weights=mesh.morphTargetInfluences;
+        if(weights){
+          const from=morph?.from??0,value=morph?from+((morph.to??weights.length)-from)*progress(u,morph.at):0;
+          shapeWeights(value,weights.length).forEach((w,i)=>{weights[i]=w});
+        }
+        // Geometry is shared by the steps, so a part that was wiped on is drawn whole again.
+        if(!part.hose&&(wipe||mesh.userData.wiped)){mesh.userData.wiped=Boolean(wipe);drawPart(mesh,wipe?progress(u,wipe.at):1)}
+      }
       // Without movement the mark stays, so it is still clear what is new.
       const colour=step.red?.includes(name)?RED:step.green?.includes(name)?GREEN:ACCENT;
       const glow=colour!==ACCENT?.75:lit.has(name)?.34:fresh.has(name)&&!step.plain?(still()?.34:.5*pulse):0;

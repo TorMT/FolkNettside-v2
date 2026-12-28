@@ -1,6 +1,6 @@
 // Two things that can go wrong with the gear: a free flowing second stage and a wing that fills itself.
 // The drawings are simple still pictures of each step; the movement is shown in 3D.
-import {rig,breathe,breath,line,circle,label,lerp,PARK,placed,grip} from "./driller-core.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {rig,breathe,breath,line,circle,label,lerp,PARK,placed,grip} from "./driller-core.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
 
 const num=v=>v.toFixed(1).replace(".",",");
 const REST=[170,50],FAR=[180,38],HELD=[150,64];

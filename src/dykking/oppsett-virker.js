@@ -1,7 +1,7 @@
 // Guide 7: how it works. Drawings for the insides of the regulator, the models for the valves.
-import {linkTo} from "./portal-links.js?v=2de50623495ccb059754474b55a24fd868197ddf";
-import {esc} from "./dive-part.js?v=2de50623495ccb059754474b55a24fd868197ddf";
-import {ART} from "./oppsett-virker-art.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {linkTo} from "./portal-links.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {esc} from "./dive-part.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {ART} from "./oppsett-virker-art.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
 
 const TABLE=`<table class="dy-oppsett-table"><thead><tr><th scope="col">Oppsett</th><th scope="col">Passer til</th><th scope="col">Ulempe</th></tr></thead><tbody>
   ${[["Enkeltflaske","De fleste sportsdykk","Én kran og ett førstetrinn"],["Dobbeltsett","Lengre og dypere dykk, med kurs","Tungt, og kranene må trenes på"],["Sidemount","Trange steder, bære én flaske om gangen, avlaste ryggen","Mer å stille inn, regulatorbytte og to trykk å følge"]]

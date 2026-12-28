@@ -1,4 +1,4 @@
-import {searchIndex} from "../search/search-index.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {searchIndex} from "../search/search-index.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
 
 function make(tag,className,text){
   const node=document.createElement(tag);

@@ -1,7 +1,7 @@
 // The equipment guide: a tab for each group, with the pieces listed over the words about the chosen one,
 // and a diver who uses it in the scene beside. One scene is alive at a time.
-import {esc} from "./dive-part.js?v=2de50623495ccb059754474b55a24fd868197ddf";
-import {GROUPS,ITEMS,PACKS,SOURCES} from "./utstyrsguide-data.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {esc} from "./dive-part.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {GROUPS,ITEMS,PACKS,SOURCES} from "./utstyrsguide-data.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
 
 export const GUIDE_IDS=ITEMS.map(item=>item.id);
 export const stillOf=id=>`./assets/scenes/bruk-${id}.webp`;
@@ -60,7 +60,7 @@ export function mountGuide(root,{calm=false}={}){
     canvas.setAttribute("aria-label",`${ITEMS.find(item=>item.id===id).name} i bruk. Dra eller bruk piltastene for å snu.`);
     view.append(canvas);live={canvas,bruk:null};
     try{
-      const {createBruk}=await import("./bruk3d.js?v=2de50623495ccb059754474b55a24fd868197ddf");
+      const {createBruk}=await import("./bruk3d.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0");
       if(mine!==run){canvas.remove();return}
       const bruk=await createBruk(null,canvas,id,{say:text=>{say.textContent=text},lost:()=>{broken=true;stop()}});
       if(mine!==run){bruk.dispose();canvas.remove();return}

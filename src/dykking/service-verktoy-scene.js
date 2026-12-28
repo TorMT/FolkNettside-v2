@@ -1,9 +1,9 @@
 // What the 3D shows for a printable tool: where the caliper goes, the tool with the reader's numbers on the
 // mat, its test piece, and a tool that fits the drawn regulator doing its step. Same bench, engine and
 // camera work as the rest of the service guide. Scene positions are metres; the solids are millimetres.
-import {SCENES,MODEL,PARTS1,PARTS2} from "./service-scener.js?v=2de50623495ccb059754474b55a24fd868197ddf";
-import {extrude,loft,merge,arc,rect,circle} from "./service-verktoy-mesh.js?v=2de50623495ccb059754474b55a24fd868197ddf";
-import {solids,valid,hookSize,faceSize,cradleSize,jawSize,pinSize,seatSize,standSize,pegAt,pocketAt,plates,TRAY1,TRAY2,TAGS} from "./service-verktoy-former.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {SCENES,MODEL,PARTS1,PARTS2} from "./service-scener.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {extrude,loft,merge,arc,rect,circle} from "./service-verktoy-mesh.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {solids,valid,hookSize,faceSize,cradleSize,jawSize,pinSize,seatSize,standSize,pegAt,pocketAt,plates,TRAY1,TRAY2,TAGS} from "./service-verktoy-former.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
 
 const TOP=-.121,MID=[.01,.055];   // the face and the middle of the mat
 const PLA={color:0xe07a1c,metalness:0,roughness:.62};

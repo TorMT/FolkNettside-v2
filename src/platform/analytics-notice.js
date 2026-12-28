@@ -1,4 +1,4 @@
-import {analyticsConfigured,analyticsConsentChoice,setAnalyticsConsent} from "./analytics.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {analyticsConfigured,analyticsConsentChoice,setAnalyticsConsent} from "./analytics.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
 
 /**
  * Compact opt-in choice. No Google Analytics network request occurs before opt-in.

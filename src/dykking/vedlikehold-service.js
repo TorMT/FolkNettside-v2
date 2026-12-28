@@ -1,9 +1,9 @@
 // The yearly service: what is replaced and what is kept in the two stages of a regulator, and what that
 // means for the diver. Explained so it can be understood, never done at home.
-import {esc,reducedMotion} from "./dive-part.js?v=2de50623495ccb059754474b55a24fd868197ddf";
-import {loadThree} from "./dykker3d.js?v=2de50623495ccb059754474b55a24fd868197ddf";
-import {pressureArt,serviceArt} from "./vedlikehold-art.js?v=2de50623495ccb059754474b55a24fd868197ddf";
-import {createExploder} from "./vedlikehold-service-3d.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {esc,reducedMotion} from "./dive-part.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {loadThree} from "./dykker3d.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {pressureArt,serviceArt} from "./vedlikehold-art.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {createExploder} from "./vedlikehold-service-3d.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
 
 export const WARNING="NB. Har du ikke opplæring, skal regulatoren til verksted eller til en i klubben som kan det. En regulator som er åpnet av en uten opplæring, kan svikte under vann.";
 export const CATEGORIES={byttes:"Byttes ved service",sjekkes:"Kontrolleres, byttes ved behov",beholdes:"Beholdes"};

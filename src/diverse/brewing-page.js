@@ -1,7 +1,7 @@
-import {plainError} from "../platform/plain-error.js?v=2de50623495ccb059754474b55a24fd868197ddf";
-import {mountBrewingIngredients} from "./brewing/inventory.js?v=2de50623495ccb059754474b55a24fd868197ddf";
-import {brewingEndpoint,loadBrewingServiceConfig} from "./brewing/backend-config.js?v=2de50623495ccb059754474b55a24fd868197ddf";
-import {folkBrewingFetch,LEGACY_READ_BASE,NTNU_READ_BASE} from "./brewing/legacy-read-client.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {plainError} from "../platform/plain-error.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {mountBrewingIngredients} from "./brewing/inventory.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {brewingEndpoint,loadBrewingServiceConfig} from "./brewing/backend-config.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {folkBrewingFetch,LEGACY_READ_BASE,NTNU_READ_BASE} from "./brewing/legacy-read-client.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
 const LEGACY_BREWING_URL="https://tormt.folk.ntnu.no/diverse/Brygging/";
 const MODULES=[
   "./src/diverse/brewing/legacy/hydrometer-filter.js",

@@ -1,12 +1,12 @@
 // The service guide for the club's own regulators (Apeks DST and XTX50): the page of Vedlikehold and Oppsett,
 // with the text of service-tekst.js, the 3D of service-scener.js and the drawings of service-art.js.
-import {esc} from "./dive-part.js?v=2de50623495ccb059754474b55a24fd868197ddf";
-import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=2de50623495ccb059754474b55a24fd868197ddf";
-import {TEXT,SOURCES,FAULTS,STOP,UNKNOWN} from "./service-tekst.js?v=2de50623495ccb059754474b55a24fd868197ddf";
-import {SCENES} from "./service-scener.js?v=2de50623495ccb059754474b55a24fd868197ddf";
-import {ART} from "./service-art.js?v=2de50623495ccb059754474b55a24fd868197ddf";
-import * as skjema from "./service-skjema.js?v=2de50623495ccb059754474b55a24fd868197ddf";
-import * as utskrift from "./service-verktoy.js?v=2de50623495ccb059754474b55a24fd868197ddf";
+import {esc} from "./dive-part.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {TEXT,SOURCES,FAULTS,STOP,UNKNOWN} from "./service-tekst.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {SCENES} from "./service-scener.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {ART} from "./service-art.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import * as skjema from "./service-skjema.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import * as utskrift from "./service-verktoy.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
 
 const LEAD="Apeks DST og XTX50: ta fra hverandre, vaske, sette sammen og prøve.";
 export const NOTES=[

@@ -71,5 +71,3 @@
 .dy-service-vk-print dt{font-size:14px;color:var(--ink-3)}.dy-service-vk-print dd{margin:2px 0 0;max-width:60ch}
 .dy-service-vk-get .dy-button:disabled{opacity:.4;cursor:default}
 .dy-service-vk h3{margin:6px 0 0;font-size:22px;font-weight:500}
-/* The mat fades into the page above and below, as it does at the sides. */
-.dy-page-service [data-vk-stage] canvas{-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
