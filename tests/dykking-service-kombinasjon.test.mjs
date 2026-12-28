@@ -58,6 +58,7 @@ test("each combination has the second stage's own tabs, tests and dealers",()=>{
     const pack=SECONDS[second].pack;
     if(pack)assert.deepEqual(ids.filter(id=>/^D\d/.test(id)),pack.steps.montere,at);
     else assert.ok(ids.includes("D9")&&!ids.includes("D27"),at);
+    else assert.ok(ids.includes("D9")&&!ids.includes("D27"),at);
     assert.equal(new Set(ids).size,ids.length,`${at}: ${ids}`);
     for(const guide of guides)assert.equal(new Set(guide.steps.map(step=>step.id)).size,guide.steps.length,`${at} ${guide.id}`);
     const shown=guideHTML(tab("sammen"))+guideHTML(tab("demonter1"));

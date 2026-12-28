@@ -20,6 +20,9 @@ import * as fsr from "./service-fsr-scener.js";
 import * as legend from "./service-legend-scener.js";
 import * as mk17 from "./service-mk17-scener.js";
 import {GENERAL,SECOND_SAYS} from "./service-vask.js";
+import {CYKLON} from "./service-cyklon-scener.js";
+import {JETSTREAM} from "./service-jetstream-scener.js";
+import {S600} from "./service-s600-scener.js";
 
 /* The two choices of the page. The guides of service.js are written for the DST and the XTX50; every other
    stage is a `pack` that swaps the steps about it for its own text, 3D, faults and sources.
@@ -36,7 +39,7 @@ import {GENERAL,SECOND_SAYS} from "./service-vask.js";
    Second stage: steps:{demonter2,montere}, title, intro, after, together (intro of the tab that puts together),
      kit (added to A2), tools (added to A4), layout (tools of A4 in 3D, from its model), parts:{title,intro,lists,note?}.
      Text and scenes for B3, F3 or any other id replace the general ones. */
-export const BRANDS=["Apeks","Scubapro","Aqualung","Mares","Atomic"];
+export const BRANDS=["Apeks","Scubapro","Aqualung","Mares","Poseidon","Atomic"];
 const CHECKED="Moment, trykk og dreieretninger ved demontering er kontrollert mot manualen.";
 export const MODELS={
   dst:{brand:"Apeks",name:"DST",manual:"Apeks AP5824 utg. 3 (DST og UST)",edition:"AP5824 utg. 3",code:"DST",
@@ -47,7 +50,7 @@ export const SECONDS={
 };
 const add=(map,pack)=>{
   Object.assign(SOURCES,pack.sources);
-  map[pack.id]={brand:pack.brand,name:pack.name,manual:pack.manual,edition:pack.edition,code:pack.code,checked:pack.checked,rule:pack.rule,pack};
+  map[pack.id]={brand:pack.brand,name:pack.name,manual:pack.manual,edition:pack.edition,code:pack.code,checked:pack.checked,rule:pack.rule,warn:pack.warn,pack};
 };
 export const addFirst=pack=>add(MODELS,pack),addSecond=pack=>add(SECONDS,pack);
 
@@ -88,6 +91,7 @@ export function selectorHTML(model,second="xtx50"){
     ${stage("2. trinn",SECONDS,"second",second)}
     ${[MODELS[model],SECONDS[second]].map(own=>`<p>${esc(own.name)}: ${esc(own.manual)}. ${esc(own.checked)}</p>`).join("")}
     <p>Bruk manualen for din modell og årgang.</p>
+    ${SECONDS[second].warn?`<p class="dy-service-warn" role="note"><strong>${esc(SECONDS[second].warn[0])}</strong> ${esc(SECONDS[second].warn[1])}</p>`:""}
   </div>`;
 }
 
@@ -150,6 +154,9 @@ addSecond(PRESTIGE);
 addSecond(CALYPSO);
 addSecond(XL4);
 addSecond(ATOMIC);
+addSecond(CYKLON);
+addSecond(JETSTREAM);
+addSecond(S600);
 
 /* The drawings carry the edition of the DST manual. */
 const artOf=guides=>Object.fromEntries(guides.flatMap(guide=>guide.steps).filter(step=>step.art).map(step=>[step.id,step.art]));
