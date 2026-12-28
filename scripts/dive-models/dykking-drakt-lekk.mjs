@@ -99,7 +99,7 @@ const add=(name,g,style,shapes)=>parts.push([name,small(g),style,shapes?shapes.m
 const puffy=(name,g,style)=>{const whole=K.clean(Array.isArray(g)?join(g):g);add(name,whole,style,[swell(whole)])};
 puffy("Drakt",suit,MAT.fabric);puffy("Sømmer",seams(1),MAT.seam);puffy("Lås",zip[0],MAT.plastic);puffy("Tenner",zip[1],MAT.brass);
 puffy("Glider",at(rbox(.028,.032,.018,.006),{p:P(.15,.45,1,.016)}),MAT.metal);
-add("Vrengt drakt",suit,MAT.inside);add("Sømteip",[...tapes(1),line(ZIP,.02,1,-.006)],MAT.tape);
+puffy("Vrengt drakt",suit,MAT.inside);puffy("Sømteip",[...tapes(1),line(ZIP,.02,1,-.006)],MAT.tape);
 add("Innventil",inflator,MAT.plasticLight);add("Innventil knapp",button,MAT.orange);add("Utventil",exhaust,MAT.plasticLight);add("Utventil ring",exCap,MAT.orange);
 add("Halsmansjett",neck,MAT.latex);add("Mansjett V",wrist(1),MAT.latex);add("Mansjett H",wrist(-1),MAT.latex);add("Støvler",boots,MAT.plastic);
 add("Propp V",plug(1),MAT.plasticLight);add("Propp H",plug(-1),MAT.plasticLight);add("Strikk V",band(1),MAT.orange);add("Strikk H",band(-1),MAT.orange);

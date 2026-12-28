@@ -15,7 +15,7 @@ export const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
 
 /* No roughness above .68: the engine lays a weave on rougher surfaces, too coarse for these close models. */
 export const MAT={
-  fabric:{color:"#3f7189",roughness:.68},fabricDark:{color:"#27485a",roughness:.68},inside:{color:"#a4adb2",roughness:.68},
+  fabric:{color:"#3f7189",roughness:.68},fabricDark:{color:"#27485a",roughness:.68},inside:{color:"#7f8c94",roughness:.68},
   film:{color:"#e4e8ea",roughness:.45},tape:{color:"#5d6b74",roughness:.55},seam:{color:"#1d3542",roughness:.68},
   latex:{color:"#3b3f46",roughness:.3},latexNew:{color:"#4a4f58",roughness:.22},latexOld:{color:"#4b4238",roughness:.68},
   silicone:{color:"#8fd3e8",roughness:.25,opacity:.55},neoprene:{color:"#262d35",roughness:.68},jersey:{color:"#46545f",roughness:.68},
