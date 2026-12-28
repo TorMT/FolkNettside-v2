@@ -110,13 +110,13 @@ const BACK=`<p class="dy-service-link"><a class="dy-link" href="#/dykking/vedlik
 const stepsHTML=guide=>`<header class="dy-oppsett-intro"><h2>${esc(guide.title)}</h2><p>${esc(guide.intro)}</p></header>
   ${guide.steps.map((step,i)=>`${step.section?`<h3 class="dy-oppsett-section">${esc(step.section)}</h3>`:""}${stepHTML(step,i)}`).join("")}
   ${guide.after?`<p class="dy-oppsett-done">${esc(guide.after)}</p>`:""}`;
-const endHTML=guide=>`${guide.parts?partsHTML(guide.parts):""}${dealersHTML(SERVICE_PARTS[guide.id]||[],SERVICE_INTRO)}${guide.faults?faultsHTML(guide):""}${guide.id==="vask"||guide.faults?unknownHTML(guide):""}${sourcesOf(guide)}<section class="dy-oppsett-end"><h3>Hører sammen med</h3>${BACK}</section>`;
+const endHTML=guide=>`${guide.parts?partsHTML(guide.parts):""}${dealersHTML(guide.dealers||SERVICE_PARTS[guide.id]||[],SERVICE_INTRO)}${guide.faults?faultsHTML(guide):""}${guide.id==="vask"||guide.faults?unknownHTML(guide):""}${sourcesOf(guide)}<section class="dy-oppsett-end"><h3>Hører sammen med</h3>${BACK}</section>`;
 export const guideHTML=guide=>guide.custom?guide.custom.html()+sourcesOf(guide):stepsHTML(guide)+endHTML(guide);
 const render=guide=>({main:stepsHTML(guide),end:endHTML(guide)});
 export function pageHTML(del=""){
   const model=storedModel(),guides=guidesFor(model);
   skjema.setEnd(()=>sourcesOf(guideOf("skjema",guides)));
-  return guidePageHTML({id:"service",title:"Service på regulator",lead:leadOf(model),actions:selectorHTML(model),notes:NOTES,guides,guide:guideOf(del,guides),render});
+  return guidePageHTML({id:"service",title:"Service på regulator",lead:leadOf(model),actions:selectorHTML(model),notes:MODELS[model].notes||NOTES,guides,guide:guideOf(del,guides),render});
 }
 /* ?del= may also name a model, alone or before a tab: ds4, tek3-demonter1. */
 export function mount(root,{del=""}={}){

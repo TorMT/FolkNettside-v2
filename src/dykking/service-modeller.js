@@ -7,13 +7,16 @@ import {TEXT,FAULTS,STOP,UNKNOWN} from "./service-tekst.js";
 import {SCENES} from "./service-scener.js";
 import {tekText,tekFaults,tekStop,tekUnknown} from "./service-tek-tekst.js";
 import {tekScenes,REPLACED} from "./service-scener-flere.js";
+import {guidesOf,partsHTMLOf} from "./service-rega.js";
+import * as fsr from "./service-fsr-scener.js";
 
 /* `checked` is only said where the numbers have been compared with the manual itself. */
 export const MODELS={
   dst:{name:"DST",manual:"Apeks AP5824 utg. 3 (DST og UST)",edition:"AP5824 utg. 3",code:"DST",
     checked:"Moment, trykk, kryp og dreieretninger ved demontering er kontrollert mot manualen. Delelisten er ikke kontrollert mot den."},
   tek3:{name:"TEK3",manual:"Apeks AP5317 utg. 1 (DS, US, TEK3 og Extrair)",edition:"AP5317 utg. 1",code:"DSTEK",checked:"Kontrollert mot manualen."},
-  ds4:{name:"DS4",manual:"Apeks AP5317 utg. 1 (DS, US, TEK3 og Extrair)",edition:"AP5317 utg. 1",code:"DSTEK",checked:"Kontrollert mot manualen."}
+  ds4:{name:"DS4",manual:"Apeks AP5317 utg. 1 (DS, US, TEK3 og Extrair)",edition:"AP5317 utg. 1",code:"DSTEK",checked:"Kontrollert mot manualen."},
+  fsr:fsr.MODEL
 };
 export const SECOND={name:"XTX50",manual:"Apeks AP6209 utg. 4, 2006",checked:"Moment, trykk og dreieretninger ved demontering er kontrollert mot manualen."};
 
@@ -21,16 +24,16 @@ const STORE="folk.dykk.service.modell";
 export const storedModel=()=>{try{const id=localStorage.getItem(STORE);return MODELS[id]?id:"dst"}catch{return "dst"}};
 export const storeModel=id=>{try{localStorage.setItem(STORE,id)}catch{}};
 
-export const leadOf=model=>`Apeks ${MODELS[model].name} og ${SECOND.name}: ta fra hverandre, vaske, sette sammen og prøve.`;
+export const leadOf=model=>MODELS[model].lead||`Apeks ${MODELS[model].name} og ${SECOND.name}: ta fra hverandre, vaske, sette sammen og prøve.`;
 
 export function selectorHTML(model){
   const own=MODELS[model];
   return `<div class="dy-service-model">
     <p class="dy-service-model-title" id="dy-service-model">Din regulator</p>
     <div role="group" aria-label="1. trinn"><span>1. trinn</span>${Object.entries(MODELS).map(([id,item])=>`<button type="button" class="dy-button" data-model="${id}" aria-pressed="${id===model}">${item.name}</button>`).join("")}</div>
-    <div><span>2. trinn</span><b>${SECOND.name}</b></div>
+    ${own.own?"":`<div><span>2. trinn</span><b>${SECOND.name}</b></div>`}
     <p>${esc(own.name)}: ${esc(own.manual)}. ${esc(own.checked)}</p>
-    <p>${esc(SECOND.name)}: ${esc(SECOND.manual)}. ${esc(SECOND.checked)}</p>
+    ${own.own?"":`<p>${esc(SECOND.name)}: ${esc(SECOND.manual)}. ${esc(SECOND.checked)}</p>`}
   </div>`;
 }
 
@@ -43,6 +46,7 @@ const NAMES={
 };
 const dstNames=()=>Object.fromEntries(["byttes","beholdes"].map(cat=>[cat,STAGES[0].parts.filter(part=>part.cat===cat).map(part=>part.name)]));
 export function partsHTML(model){
+  if(MODELS[model].own)return partsHTMLOf(MODELS[model].own);
   const names=NAMES[model]||dstNames();
   const source=NAMES[model]?`Sprengskissen i AP5317 utg. 1 merker delene som alltid byttes med stjerne (s. ${model==="tek3"?20:17}). Servicesettet for 1. trinn er AP0241.`:"Slik delene er delt på Vedlikehold-siden. Kontroller mot sprengskissen og servicesettet for din modell.";
   return `<section class="dy-oppsett-end dy-service-parts"><h3>Deler i ${MODELS[model].name}: byttes og beholdes</h3><p>${source}</p>
@@ -58,6 +62,7 @@ const run=(prefix,from,to)=>Array.from({length:to-from+1},(_,i)=>`${prefix}${fro
 
 export function forModel(guides,model){
   const own=MODELS[model];
+  if(own.own)return guidesOf(guides,own.own);
   const partsStep={...PARTS_STEP,...SCENES.Deler,text:PARTS_TEXT(model)};
   if(model==="dst")return guides.map(guide=>guide.id==="demonter1"?{...guide,steps:[partsStep,...guide.steps],parts:model}:guide);
 
