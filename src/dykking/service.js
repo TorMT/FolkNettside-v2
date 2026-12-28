@@ -7,6 +7,7 @@ import {MODELS,storedModel,storeModel,leadOf,selectorHTML,partsHTML,forModel} fr
 import {SCENES} from "./service-scener.js";
 import {ART} from "./service-art.js";
 import * as skjema from "./service-skjema.js";
+import * as utskrift from "./service-verktoy.js";
 
 export const NOTES=[
   "For deg med opplæring, sammen med servicemanualen og servicesettet til akkurat din modell.",
@@ -72,6 +73,7 @@ export const GUIDES=[
   tab("sammen","Sette sammen og prøve","Sette sammen og prøve",
     "Tynn hinne Christo-Lube MCG-111 på nye O-ringer, tørk av det som synes. Membraner og eksosventil smøres ikke. Manualene ber ikke om fett på ventilsetet eller filteret.",
     [...run("C",8,13),...run("D",9,17),...run("F",1,6)],FIRST,{C8:"1. trinn (DST)",D9:"2. trinn (XTX50)",F1:"Sluttprøve"},{faults:true}),
+  {id:"utskrift",name:"Skriv ut verktøy",model:FIRST,poster:FIRST,custom:utskrift,steps:[]},
   {id:"skjema",name:"Serviceskjema",model:FIRST,poster:FIRST,custom:skjema,steps:[]}
 ];
 /** The tabs as they read for one model of first stage. */
@@ -94,7 +96,7 @@ function stepHTML(step,i){
 /** The source codes named in the steps of a tab, written out with links. */
 export function sourcesOf(guide){
   const named=[...guide.steps.map(step=>(step.text||textOf(step.id)).kilde||""),...guide.faults?(guide.faultRows||FAULTS).map(row=>row[3]):[]].join(" ");
-  const codes=Object.keys(SOURCES).filter(code=>guide.custom?(guide.codes||["XTX","DST","DAN","BRUK"]).includes(code):named.includes(`[${code}]`));
+  const codes=Object.keys(SOURCES).filter(code=>guide.custom?(guide.codes||["XTX","DST","DAN","BRUK"]).includes(code)&&(code!=="DAN"||guide.id==="skjema"):named.includes(`[${code}]`));
   return `<section class="dy-oppsett-end dy-service-sources"><h3>Kilder</h3><p>Sidetall er de manualen selv oppgir. Sjekk at utgaven passer din modell og årgang.</p>
     <ul>${codes.map(code=>`<li><b>${code}</b> <a href="${esc(SOURCES[code][1])}" target="_blank" rel="noopener">${esc(SOURCES[code][0])}</a></li>`).join("")}</ul></section>`;
 }

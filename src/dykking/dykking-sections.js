@@ -16,6 +16,9 @@ export const DIVE_SECTIONS=[
   {id:"vedlikehold",accent:"#c4a8ff",group:"utstyr",line:"Stell, service og reparasjon",short:"Vedlikehold",depth:9,show:"Vinge",turn:-2.2,title:"Ta vare på utstyret",part:"vedlikehold",route:"/dykking/vedlikehold",action:"Åpne vedlikehold",
     lead:"Hva du gjør etter dykket, og hvordan du steller hver del så den varer og virker.",
     points:["Hurtigrutine du kan krysse av","Regulator, vest, flaske og drakt","Når utstyret skal til verksted"]},
+  {id:"drakt",accent:"#8fd8c8",group:"utstyr",line:"Finn lekkasjen og reparer",short:"Draktreparasjon",depth:9,show:"Vinge",turn:0.4,title:"Reparer tørrdrakta",part:"drakt",route:"/dykking/drakt",action:"Åpne draktreparasjon",
+    lead:"Finn lekkasjen, lapp hull, bytt mansjetter og prøv drakta, steg for steg.",
+    points:["Lekkasjesøk i 3D","Hull, sømmer, mansjetter, glidelås og ventiler","Reparasjonslogg til utskrift"]},
   {id:"service",accent:"#e8a1a1",group:"utstyr",line:"For den med opplæring",short:"Service",depth:9,show:"Pusteventil",turn:0.55,title:"Service på regulator",part:"service",route:"/dykking/service",action:"Åpne serviceguiden",
     lead:"Apeks DST og XTX50 tatt fra hverandre, vasket, satt sammen og prøvd, steg for steg.",
     points:["Demontering og montering i 3D","Vask og oksygenrens","Serviceskjema til utskrift"]},
@@ -43,7 +46,7 @@ export const DIVE_SECTIONS=[
 ];
 
 /** The index on the front page, in the order of its columns. */
-export const DIVE_GROUPS=[["laer","Lær",["teknikk","ovelser","eksamen","gass","rebreather"]],["utstyr","Utstyr",["utstyr","oppsett","vedlikehold","service"]],["dykk","På dykk",["kart","planlegging","forstehjelp"]]];
+export const DIVE_GROUPS=[["laer","Lær",["teknikk","ovelser","eksamen","gass","rebreather"]],["utstyr","Utstyr",["utstyr","oppsett","vedlikehold","drakt","service"]],["dykk","På dykk",["kart","planlegging","forstehjelp"]]];
 /** A section by its id or page name. */
 export const sectionOf=name=>DIVE_SECTIONS.find(item=>item.id===name||item.part===name);
 
