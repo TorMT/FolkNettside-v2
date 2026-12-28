@@ -153,8 +153,9 @@ export function scenes(){
     tools:[tool("Skrutrekker 8,5",seatUp,down,{turns:.16,during:[.1,.85]})],
     cam:{az:0,el:6,box:[[-.04,-.13,-.01],[.04,.06,.01]]},tag:[note("Stangtoppen i flukt med rørenden",[0,.046,0],{side:[-1,0]}),{part:"Ventilsete",text:"Skru setet"}],hold:6,calm:1};
 
-  out.D24=made({laid:[...HOSE,...HOUSE.filter(name=>name!=="Dusjknapp")]},{way:-1,items:[{parts:"Dusjknapp",start:onMat("Frontdeksel",[.0701,0,0]),along:[.035,0,0]}],
-    tipped:false,cut:false,cam:{az:66,el:22,min:.12,box:[[-.165,TOP,.025],[-.085,TOP+.07,.1]]},extra:{keys:[]},tag:[{part:"Dusjknapp",text:"Knappen i dekselet"}]});
+  out.D24=made({laid:[...HOSE,...HOUSE.filter(name=>name!=="Dusjknapp")]},{way:-1,items:[{parts:"Dusjknapp",start:add([-.128,TOP+.034,.062],[-.0701,0,0]),along:[.035,0,0]}],
+    spots:{"Frontdeksel":[-.128,.034,.062]},
+    tipped:false,cut:false,cam:{az:66,el:22,min:.12,box:[[-.16,TOP,.025],[-.095,TOP+.07,.1]]},extra:{keys:[]},tag:[{part:"Dusjknapp",text:"Knappen i dekselet"}]});
   out.D25=made({laid:[...HOSE,"Låsering stor",...INNERHOUSE],held:["house"]},{way:-1,items:[...slid("Membran",[.045,0,0],HOUSE_AT),...slid(["Frontdeksel","Dusjknapp"],[.055,0,0],HOUSE_AT)],
     cut:["Membranhus"],extra:CUT_AT,cam:{az:42,el:28},tag:[{part:"Membranhus",text:"Sporet: rent og uten fett",kind:"torr",side:[0,-1]}]});
   out.D26=made({laid:[...HOSE,...INNERHOUSE],held:["house"]},{way:-1,items:slid("Låsering stor",[.028,0,0],HOUSE_AT),
