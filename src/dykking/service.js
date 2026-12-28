@@ -97,12 +97,12 @@ function stepHTML(step,i){
 /** The source codes named in the steps of a tab, written out with links. */
 export function sourcesOf(guide){
   const named=[...guide.steps.map(step=>(step.text||textOf(step.id)).kilde||""),...guide.faults?(guide.faultRows||FAULTS).map(row=>row[3]):[]].join(" ");
-  const codes=Object.keys(SOURCES).filter(code=>guide.custom?(guide.codes||["XTX","DST","DAN","BRUK"]).includes(code)&&(code!=="DAN"||guide.id==="skjema"):named.includes(`[${code}]`));
+  const table={...SOURCES,...guide.sources},codes=Object.keys(table).filter(code=>guide.custom?(guide.codes||["XTX","DST","DAN","BRUK"]).includes(code)&&(code!=="DAN"||guide.id==="skjema"):named.includes(`[${code}]`));
   return `<section class="dy-oppsett-end dy-service-sources"><h3>Kilder</h3><p>Sidetall er de manualen selv oppgir. Sjekk at utgaven passer din modell og årgang.</p>
-    <ul>${codes.map(code=>`<li><b>${code}</b> <a href="${esc(SOURCES[code][1])}" target="_blank" rel="noopener">${esc(SOURCES[code][0])}</a></li>`).join("")}</ul></section>`;
+    <ul>${codes.map(code=>`<li><b>${code}</b> <a href="${esc(table[code][1])}" target="_blank" rel="noopener">${esc(table[code][0])}</a></li>`).join("")}</ul></section>`;
 }
 const unknownHTML=guide=>`<section class="dy-oppsett-end"><h3>Dette er ikke bekreftet</h3>${list(guide.unknown||UNKNOWN)}</section>`;
-const faultsHTML=guide=>`<section class="dy-oppsett-end"><h3>Vanlige feil</h3><table class="dy-oppsett-table"><thead><tr>${["Symptom","Sannsynlig årsak","Hva du gjør","Kilde"].map(name=>`<th scope="col">${name}</th>`).join("")}</tr></thead>
+const faultsHTML=guide=>`<section class="dy-oppsett-end"><h3>Vanlige feil</h3>${guide.faultsNote?`<p>${esc(guide.faultsNote)}</p>`:""}<table class="dy-oppsett-table"><thead><tr>${["Symptom","Sannsynlig årsak","Hva du gjør","Kilde"].map(name=>`<th scope="col">${name}</th>`).join("")}</tr></thead>
     <tbody>${(guide.faultRows||FAULTS).map(row=>`<tr>${row.map((cell,i)=>i?`<td>${esc(i===3?cell.replace(/[[\]]/g,""):clean(cell))}</td>`:`<th scope="row">${esc(cell)}</th>`).join("")}</tr>`).join("")}</tbody></table></section>
   <section class="dy-oppsett-end"><h3>Stopp og lever til verksted</h3>${list(guide.stopRows||STOP)}</section>`;
 const BACK=`<p class="dy-service-link"><a class="dy-link" href="#/dykking/vedlikehold?del=service">Årlig service: hva byttes, og hva det betyr for deg</a></p>`;
@@ -110,13 +110,13 @@ const BACK=`<p class="dy-service-link"><a class="dy-link" href="#/dykking/vedlik
 const stepsHTML=guide=>`<header class="dy-oppsett-intro"><h2>${esc(guide.title)}</h2><p>${esc(guide.intro)}</p></header>
   ${guide.steps.map((step,i)=>`${step.section?`<h3 class="dy-oppsett-section">${esc(step.section)}</h3>`:""}${stepHTML(step,i)}`).join("")}
   ${guide.after?`<p class="dy-oppsett-done">${esc(guide.after)}</p>`:""}`;
-const endHTML=guide=>`${guide.parts?partsHTML(guide.parts):""}${dealersHTML(SERVICE_PARTS[guide.id]||[],SERVICE_INTRO)}${guide.faults?faultsHTML(guide):""}${guide.id==="vask"||guide.faults?unknownHTML(guide):""}${sourcesOf(guide)}<section class="dy-oppsett-end"><h3>Hører sammen med</h3>${BACK}</section>`;
+const endHTML=guide=>`${guide.parts?partsHTML(guide.parts):""}${dealersHTML(guide.dealers||SERVICE_PARTS[guide.id]||[],SERVICE_INTRO)}${guide.faults?faultsHTML(guide):""}${guide.id==="vask"||guide.faults?unknownHTML(guide):""}${guide.extra||""}${sourcesOf(guide)}<section class="dy-oppsett-end"><h3>Hører sammen med</h3>${BACK}</section>`;
 export const guideHTML=guide=>guide.custom?guide.custom.html()+sourcesOf(guide):stepsHTML(guide)+endHTML(guide);
 const render=guide=>({main:stepsHTML(guide),end:endHTML(guide)});
 export function pageHTML(del=""){
   const model=storedModel(),guides=guidesFor(model);
   skjema.setEnd(()=>sourcesOf(guideOf("skjema",guides)));
-  return guidePageHTML({id:"service",title:"Service på regulator",lead:leadOf(model),actions:selectorHTML(model),notes:NOTES,guides,guide:guideOf(del,guides),render});
+  return guidePageHTML({id:"service",title:"Service på regulator",lead:leadOf(model),actions:selectorHTML(model),notes:MODELS[model].notes||NOTES,guides,guide:guideOf(del,guides),render});
 }
 /* ?del= may also name a model, alone or before a tab: ds4, tek3-demonter1. */
 export function mount(root,{del=""}={}){
