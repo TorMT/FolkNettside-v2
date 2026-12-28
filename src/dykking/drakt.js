@@ -7,6 +7,7 @@ import * as hull from "./drakt-hull.js";
 import * as hand from "./drakt-mansjett.js";
 import * as hals from "./drakt-hals.js";
 import * as zip from "./drakt-glidelas.js";
+import * as valves from "./drakt-ventil.js";
 import {SOURCES} from "./drakt-kilder.js";
 
 const LEAD="Finn lekkasjen, reparer den og prøv drakta. Ett steg av gangen, med bilder du kan snu.";
@@ -23,7 +24,8 @@ export const GUIDES=[
   tab("hull","Hull og sømmer","Hull og sømmer","Rens, lim, lapp og rull. Trilaminat først, så neopren og nødlappen på tur.",hull),
   tab("hand","Håndmansjett","Håndmansjett","Limt lateks over en form, trimming, og ringsystemet med silikon.",hand),
   tab("hals","Halsmansjett","Halsmansjett","Lateks som limes, neopren som brettes inn, silikon med ring, og trimming.",hals),
-  tab("glidelas","Glidelås","Glidelås","Tilstand, voks, hvordan tennene tetter, og bytte steg for steg.",zip)
+  tab("glidelas","Glidelås","Glidelås","Tilstand, voks, hvordan tennene tetter, og bytte steg for steg.",zip),
+  tab("ventil","Ventiler","Ventiler","Innventil og utventil i snitt, og hvordan du tar dem av, skyller, sjekker og setter på.",valves)
 ];
 export const guideOf=id=>GUIDES.find(guide=>guide.id===id)||GUIDES[0];
 
