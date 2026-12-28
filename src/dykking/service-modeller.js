@@ -10,6 +10,7 @@ import {ABYSS} from "./service-abyss-scener.js";
 import {PRESTIGE} from "./service-prestige-scener.js";
 import {CALYPSO} from "./service-calypso-scener.js";
 import {XL4} from "./service-xl4-scener.js";
+import {ATOMIC} from "./service-atomic-scener.js";
 import {MK25} from "./service-mk25-tekst.js";
 import {guidesOf,partsHTMLOf} from "./service-rega.js";
 import * as fsr from "./service-fsr-scener.js";
@@ -32,7 +33,7 @@ import {GENERAL,SECOND_SAYS} from "./service-vask.js";
    Second stage: steps:{demonter2,montere}, title, intro, after, together (intro of the tab that puts together),
      kit (added to A2), tools (added to A4), layout (tools of A4 in 3D, from its model), parts:{title,intro,lists,note?}.
      Text and scenes for B3, F3 or any other id replace the general ones. */
-export const BRANDS=["Apeks","Scubapro","Aqualung","Mares"];
+export const BRANDS=["Apeks","Scubapro","Aqualung","Mares","Atomic"];
 const CHECKED="Moment, trykk og dreieretninger ved demontering er kontrollert mot manualen.";
 export const MODELS={
   dst:{brand:"Apeks",name:"DST",manual:"Apeks AP5824 utg. 3 (DST og UST)",edition:"AP5824 utg. 3",code:"DST",
@@ -141,6 +142,7 @@ addSecond(ABYSS);
 addSecond(PRESTIGE);
 addSecond(CALYPSO);
 addSecond(XL4);
+addSecond(ATOMIC);
 
 /* The drawings carry the edition of the DST manual. */
 const artOf=guides=>Object.fromEntries(guides.flatMap(guide=>guide.steps).filter(step=>step.art).map(step=>[step.id,step.art]));

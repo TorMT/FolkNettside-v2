@@ -68,6 +68,9 @@ const effortAt=(tag,extra={})=>{
   return {...s,keys:[]};
 };
 
+/* A path says by itself where its part is, from where it is mounted; `off` beside it would move the part twice. */
+const single=scene=>scene.path?{...scene,off:Object.fromEntries(Object.entries(scene.off||{}).filter(([name])=>!scene.path.some(item=>item.part===name)))}:scene;
+
 export function scenes(){
   const NOHOSE=[...HOSE],NOMOUTH=[...NOHOSE,...TEE,...MOUTH],NOCLAMP=[...NOMOUTH,...CLAMP],NOFACE=[...NOCLAMP,...RING,...DIAPHRAGM],
     NOVENT=[...NOFACE,...VENTURI],CASEONLY=[...NOVENT,...INLET,...CORE],BARE=[...CASEONLY,"Eksosventil"];
@@ -187,7 +190,7 @@ export function scenes(){
   out.Deler=made({laid:PARTS},{cut:false,extra:{keys:[]},cam:{az:0,el:64,pad:1.02,box:[[-.175,-.101,-.04],[.19,-.06,.24]]},
     red:["O-ring slange","O-ring kobling","O-ring sete","O-ring skyttel","O-ring venturi","MP-sete"],
     tag:[{part:"Sete",text:"Sete"},{part:"Spindelhus",text:"Spindelhus"},{part:"Arm",text:"Arm"},{part:"Skyttel",text:"Skyttel"},{part:"MP-sete",text:"Gummisete"}]});
-  return out;
+  return Object.fromEntries(Object.entries(out).map(([id,scene])=>[id,single(scene)]));
 }
 
 const run=(from,to)=>Array.from({length:to-from+1},(_,i)=>`D${from+i}`);
