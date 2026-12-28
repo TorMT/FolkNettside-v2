@@ -11,17 +11,18 @@ const K=page=>`[MK25] s. ${page}`;
 const APART=K("3–6"),EDITION="manualen 2003";
 const step=(navn,gjor,se,feil,kilde,merk)=>({navn,gjor,se,feil,kilde,merk});
 const NOT_IN="ikke fra Scubapros veiledning";
+const HOW="Virkemåten er generell kunnskap om balanserte stempeltrinn, ikke fra veiledningen. Delene:";
 
 export const MK25_TEXT={
   V1:step("Stempeltrinn i ro","Dette er et balansert stempeltrinn. Stempelet har et stort hode oppe i kappen og en hul stamme som går ned gjennom huset og ender i en skarp egg, kniveggen. Uten trykk holder fjæra stempelet åpent: det er et gap mellom eggen og høytrykkssetet.",
     "Pilene følger lufta: inn fra flasken, gjennom gapet, opp i den hule stammen til kammeret over hodet og ut i lavtrykksportene. Kammeret rundt fjæra er åpent mot vannet.",
-    "Tro at vann i fjærkammeret er en lekkasje. Det skal stå vann der.",K("2–6"),"3D-tegningen er forenklet, og gapet er tegnet større enn det er."),
+    "Tro at vann i fjærkammeret er en lekkasje. Det skal stå vann der.",`${HOW} ${K(2)}.`,"3D-tegningen er forenklet, og gapet er tegnet større enn det er."),
   V2:step("Trykket lukker","Når kranen åpnes, bygger mellomtrykket seg opp over stempelhodet og skyver hele stempelet mot setet. Fjæra presses sammen, og kniveggen stenger. Puster dykkeren inn, faller trykket, og fjæra og vanntrykket åpner igjen.",
-    "Det er selve stempelet som flytter seg. Vannet trykker på samme side som fjæra, så mellomtrykket følger dybden.","Forveksle det med et membrantrinn, der en membran skyver en egen ventil.",K("2–13")),
+    "Det er selve stempelet som flytter seg. Vannet trykker på samme side som fjæra, så mellomtrykket følger dybden.","Forveksle det med et membrantrinn, der en membran skyver en egen ventil.",`${HOW} ${K(2)}.`),
   V3:step("Eggen mot setet","Kniveggen er ventilen. Den trykkes inn i det myke HP-setet. Stamme-O-ringen mellom to skiver skiller høytrykket fra vannet, og glir mot stammen hver gang stempelet beveger seg.",
-    "Kniveggen er merket rødt. Den må aldri berøre verktøy, benk eller metall.","Et hakk du knapt ser i eggen eller i setet gir kryp.",K("7–9")),
+    "Kniveggen er merket rødt. Den må aldri berøre verktøy, benk eller metall.","Et hakk du knapt ser i eggen eller i setet gir kryp.",`${HOW} ${K("7–9")}.`),
   V4:step("Stempel og membran","Til venstre stempeltrinnet: ett stempel går helt ned til setet, og vann slipper inn til fjæra. Til høyre membrantrinnet (som Apeks DST): vannet trykker på en membran, og en løftepinne skyver ventilen. Høytrykkssiden og mekanismen er skilt fra vannet av membranen.",
-    "Deler, verktøy og rekkefølge for de to typene har lite til felles.","Bruke framgangsmåten for et membrantrinn på et stempeltrinn.",`${K("2–6")}; Apeks DST er beskrevet i fanene for den.`),
+    "Deler, verktøy og rekkefølge for de to typene har lite til felles.","Bruke framgangsmåten for et membrantrinn på et stempeltrinn.",`${HOW} ${K(2)}. Apeks DST er beskrevet i fanene for den.`),
 
   A1:step("Opplæring","Scubapros veiledning er skrevet for teknikere ved autoriserte verksteder og sier selv at den ikke er et fullt kurs. Gjør jobben bare med opplæring, eller sammen med en som har den.",
     "At den som skal godkjenne regulatoren etterpå er navngitt.","Å lære av video og teste på dykk.",`${K(1)}; oksygenrens i tillegg: [DAN].`),
@@ -67,11 +68,11 @@ export const MK25_TEXT={
   M6:step("Stempelet inn","Skyv stempelet med fjæra inn i huset mens monteringsverktøyet holdes på plass.","Det går lett og uten hakk. Kniveggen har ikke truffet kanter.","Ta ut verktøyet for tidlig, eller presse stempelet skjevt.",K(8)),
   M7:step("Kappen på","Skru kappen med svivelen på huset mens verktøyet fortsatt står i.","Gjengene tar lett for hånd.","Kryssgjenge, eller å ha tatt ut verktøyet først.",K("7–13")),
   M8:step("Trekk til kappen","Hold i håndtaket og trekk huset mot kappen med universalverktøyet.","Kappen ligger helt inn mot huset. Veiledningen oppgir ikke noe moment.","Finne på et tall, eller slå på verktøyet.",K("7–13")),
-  M9:step("Sete, fjær og skive inn","Ta ut monteringsverktøyet. Legg inn nytt HP-sete med ny, smurt HP-O-ring, så fjæra og skiven.","Setet og O-ringen byttes hvert år. Setets myke flate vender mot kniveggen.","Snu setet, eller sette inn det gamle.",K(9),"Kontroller rekkefølgen på fjær og skiver mot figuren. Tidlige MK20 har andre skiver."),
+  M9:step("Sete, fjær og skive inn","Ta ut monteringsverktøyet. Legg inn nytt HP-sete med ny, smurt HP-O-ring, så fjæra og skiven.","Setet og O-ringen byttes hvert år. Setets myke flate vender mot kniveggen.","Snu setet, eller sette inn det gamle.",K(9),"Kontroller rekkefølgen på fjær og skiver mot figuren. Når verktøyet skal ut, står ikke med ord. Tidlige MK20 har andre skiver."),
   M10:step("Justeringsskruen inn: mot klokka","Sett justeringsskruen i seteholderen med 5/32\" unbrako. Den strammes MOT klokka.","Skruen går lett inn.","Vri med klokka og tro at den sitter.",K(9),"Motsatt av vanlige skruer."),
   M11:step("Seteholderen i huset","Skru i seteholderen og trekk til 15 Nm (manualen 2003; 130 in-lb).","Holderen går på for hånd før du bruker moment.","Skjev gjenge eller for hardt trukket.",K("7–13")),
-  M12:step("DIN-koblingen","Sett ny eller god, smurt O-ring mot huset, så salen, rattet og koblingen. Trekk til 30 Nm (manualen 2003; 266 in-lb) med 6 mm unbrako.","O-ringen ligger i sporet. På bøyle skal mutteren også ha 30 Nm.","Trekke uten momentnøkkel.",K("7–13")),
-  M13:step("Nytt filter","Sett inn nytt filter, fjæra og filterholderen med O-ringen. Trekk til 4 Nm (manualen 2003; 35 in-lb) med 5/32\" unbrako.","Filteret står riktig vei, med toppen innover.","Bruke det gamle filteret.",K("10–11")),
+  M12:step("DIN-koblingen","Sett smurt O-ring mot huset, så salen, rattet og koblingen. Trekk til 30 Nm (manualen 2003; 266 in-lb) med 6 mm unbrako.","O-ringen ligger i sporet. På bøyle skal mutteren også ha 30 Nm.","Trekke uten momentnøkkel.",K("7–13")),
+  M13:step("Nytt filter","Sett inn nytt filter, fjæra og filterholderen med O-ringen. Trekk til 4 Nm (manualen 2003; 35 in-lb) med 5/32\" unbrako.","Filteret sitter samme vei som det gamle. Se bildet du tok.","Bruke det gamle filteret.",K("10–11")),
   M14:step("Mellomtrykket","Sett i pluggene i de andre portene, koble til manometer og 2. trinn og åpne kranen sakte. Trykk dusjen flere ganger og les av ved høyt og ved lavt flasketrykk.",
     "8,6–10 bar (125–145 psi) både med ca. 207 bar (3000 psi) og ca. 21 bar (300 psi) på inntaket (manualen 2003).","Måle bare på full flaske.",K("7–13")),
   M15:step("Juster","Steng lufta og tøm regulatoren før HVER justering. Vri så litt på skruen i seteholderen med 5/32\" unbrako, sett på trykk og mål igjen.",
@@ -152,6 +153,7 @@ const NOTES=[
   "Regulatoren holder deg i live: er du i tvil, stopp.",
   "Veiledningen er for teknikere ved autoriserte verksteder. Gjør du det selv, kan garantien ryke.",
   "Feil kan gi fri strøm, luftstans under vann eller brann i oksygen.",
+  "Veiledningen oppgir dreieretning bare for justeringsskruen. Ellers viser pilene vanlig høyregjenge.",
   "«Mot klokka» betyr sett fra den siden verktøyet står på."
 ];
 const CLEAN_LINK=`<section class="dy-oppsett-end"><h3>Vask og feil</h3><p>Scubapros veiledning har verken feiltabell eller vaskeoppskrift. Vasken på siden er den generelle.</p>
