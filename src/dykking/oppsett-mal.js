@@ -57,7 +57,12 @@ export function mountGuidePage(root,{id,del="",guides,guideOf,render,onRender=()
   }
   async function scene(step){
     const want=wanted(step);
-    if(want===key){if(key.startsWith("model:"))engine?.show(step);return}
+    if(want===key){
+      if(key.startsWith("model:"))engine?.show(step);
+      // Two steps after each other with only a picture: each has its own.
+      else if(!want)one("poster").src=step.poster||posterURL(guide.poster||step.model||guide.model);
+      return;
+    }
     const had=Boolean(engine);
     drop();key=want;
     const mine=run,status=one("status"),poster=one("poster");
