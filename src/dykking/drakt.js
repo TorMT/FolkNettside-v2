@@ -10,6 +10,7 @@ import * as zip from "./drakt-glidelas.js";
 import * as valves from "./drakt-ventil.js";
 import * as gloves from "./drakt-hansker.js";
 import * as feet from "./drakt-sokk.js";
+import * as logg from "./drakt-logg.js";
 import {SOURCES} from "./drakt-kilder.js";
 
 const LEAD="Finn lekkasjen, reparer den og prøv drakta. Ett steg av gangen, med bilder du kan snu.";
@@ -29,7 +30,9 @@ export const GUIDES=[
   tab("glidelas","Glidelås","Glidelås","Tilstand, voks, hvordan tennene tetter, og bytte steg for steg.",zip),
   tab("ventil","Ventiler","Ventiler","Innventil og utventil i snitt, og hvordan du tar dem av, skyller, sjekker og setter på.",valves),
   tab("hansker","Tørrhansker","Tørrhansker og ringer","Ringene, utjevningen, på og av, og en hanske som ryker.",gloves),
-  tab("sokker","Sokker og kne","Sokker, støvler og knebeskyttere","Små hull, løs såle og forsterkning på knærne.",feet)
+  tab("sokker","Sokker og kne","Sokker, støvler og knebeskyttere","Små hull, løs såle og forsterkning på knærne.",feet),
+  // Its own view: what to check, and a form that is kept and printed.
+  {id:"logg",name:"Test og logg",title:"Lekkasjetest og reparasjonslogg",custom:logg,steps:[]}
 ];
 export const guideOf=id=>GUIDES.find(guide=>guide.id===id)||GUIDES[0];
 

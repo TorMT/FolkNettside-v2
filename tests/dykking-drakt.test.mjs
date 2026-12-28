@@ -43,3 +43,11 @@ test("the page renders without holes, and the models and pictures are there and 
     assert.ok(statSync(new URL(`assets/scenes/${guide.poster}.webp`,root)).size,guide.id);
   }
 });
+
+test("the repair log shows what was typed as text, and says when it is empty",async()=>{
+  const {rows}=await import("../src/dykking/drakt-logg.js");
+  assert.match(rows([]),/Ingen reparasjoner/);
+  const html=rows([{sted:"<img src=x>",gjort:"Lapp"}]);
+  assert.doesNotMatch(html,/<img/);
+  assert.match(html,/data-remove="0"/);
+});

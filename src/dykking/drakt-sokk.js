@@ -1,6 +1,6 @@
 // Socks, boots and knee pads.
 const only=(part,text,pos,show)=>({part,text,pos,show});
-const LEG=["Matte","Rutenett","Støtte","Bein"],SOCK=[...LEG,"Sokk","Sokkekant","Sokkesøm"],BOOT=[...LEG,"Støvel","Støvelkant","Såle","Lisser"],PADS=["Knebeskytter","Knerifler"];
+const LEG=["Matte","Rutenett","Støtte","Bein"],SOCK=[...LEG,"Sokk","Sokkekant","Sokkesøm"],BOOT=["Matte","Rutenett","Skaft","Støvel","Støvelkant","Gummikant","Såle"],PADS=["Knebeskytter","Knerifler"];
 const BRUSH=["Pensel bust","Pensel holk","Pensel skaft"],ROLL=["Rull hjul","Rull gaffel","Rull skaft"],SAND=["Sandpapir","Slipekloss"],UR=["Ur","Urmerker","Viser"];
 const together=(parts,move)=>parts.map(part=>({part,...move}));
 const box=(x0,x1,y0=-.07,y1=.14,z=.07)=>[[x0,y0,-z],[x1,y1,z]];
@@ -29,13 +29,14 @@ export const STEPS=[
   {id:"u5",name:"Sokkesømmen: en tynn streng lim",short:"Sømlim",have:[...SOCK,"Sømlim","Tube","Tut"],wipe:[{part:"Sømlim",at:[.1,.85]}],hold:3.6,cam:cam(box(.0,.14,-.04,.13),18,-6),tag:[only("Sømlim","Minst 6 mm ut på hver side",[.096,.06,.038],[.85,1])],
     gjor:"Lekker sømmen rundt foten, rens den og legg en jevn streng med draktlim over hele den svake strekningen.",hvorfor:"Sømmen i foten får mye slitasje.",sjekk:"Ingen avbrudd i strengen.",feil:"Bare en klatt der du så den første boblen.",kilde:"GA",parts:"draktlim"},
 
-  {id:"st1",name:"Løs såle på støvelen",short:"Løs såle",section:"Støvler",have:[...BOOT,"Glipe"],glow:["Glipe"],cam:FOOT,tag:[only("Glipe","Glipe mellom såle og støvel",[.112,0,.042]),only("Såle","Sålen",[.13,.08,.02])],
+  {id:"st1",name:"Løs såle på støvelen",short:"Løs såle",section:"Støvler",have:[...BOOT,"Glipe"],morph:[{part:"Såle",from:0,to:1,at:[.2,.7]}],glow:["Glipe"],hold:3.4,cam:{az:-14,el:10,box:[[-.03,-.078,0],[.17,.015,.055]],pad:1.08},
+    tag:[only("Glipe","Glipe i sålefestet",[.075,-.065,.05],[.6,1]),only("Såle","Sålen",[.14,-.07,.042]),only("Gummikant","Gummikant",[.012,-.05,.048])],
     gjor:"Bøy sålen forsiktig og se etter glipper. Skyll ut sand og tørk helt.",hvorfor:"En liten glipe fanger sand og blir større.",sjekk:"Se hele veien rundt, mest ved tåa og hælen.",feil:"Lime oppå sand.",parts:"stovler"},
-  {id:"st2",name:"Lim, press og hold",short:"Lim sålen",have:[...BOOT,"Glipe","Sålelim","Strikk","Tube","Tut",...UR],wipe:[{part:"Sålelim",at:[.05,.45]}],in:[{part:"Strikk",from:[.09,0,0],at:[.55,.85]}],spin:[{part:"Viser",axis:[0,0,1],turns:2,at:[.6,1]}],hold:4,cam:cam(box(-.04,.19,-.078,.14,.11),22,-14),
-    tag:[only("Strikk","Jevnt press til limet har herdet",[.134,.062,0],[.85,1])],
+  {id:"st2",name:"Lim, press og hold",short:"Lim sålen",have:[...BOOT,"Sålelim","Strikk","Tube","Tut",...UR],morph:[{part:"Såle",from:1,to:0,at:[.45,.6]}],wipe:[{part:"Sålelim",at:[.05,.45]}],in:[{part:"Strikk",from:[0,.09,0],at:[.55,.85]}],spin:[{part:"Viser",axis:[0,0,1],turns:2,at:[.6,1]}],hold:4,cam:cam(box(-.11,.19,-.078,.13,.11),16,-20),
+    tag:[only("Strikk","Jevnt press til limet har herdet",[.098,-.02,.052],[.85,1])],
     gjor:"Stryk lim for gummi eller neopren på begge flater, vent som limet krever, press sammen og hold trykket med strikk eller tape til det har herdet.",hvorfor:"Uten jevnt press tar limet bare flekkvis.",sjekk:"Ingen åpning når du bøyer sålen etter herding.",feil:"Bruke et lim som ikke er oppgitt for gummi.",note:"Er selve støvelen revet, eller lekker den fast sydde støvelen, lever drakta til verksted.",kilde:"NRSA",parts:"stovellim"},
 
-  {id:"kn1",name:"Knebeskytteren slipper i kanten",short:"Løs kant",section:"Knebeskyttere",have:[...LEG,...PADS],morph:together(PADS,{from:0,to:1,at:[.2,.7]}),hold:3.4,cam:KNEE,tag:[only("Knebeskytter","Løft forsiktig og se under",[-.14,.085,0],[.8,1])],
+  {id:"kn1",name:"Knebeskytteren slipper i kanten",short:"Løs kant",section:"Knebeskyttere",have:[...LEG,...PADS],morph:together(PADS,{from:0,to:1,at:[.2,.7]}),hold:3.4,cam:KNEE,tag:[only("Knebeskytter","Løft forsiktig og se under",[-.135,.092,-.038],[.8,1])],
     gjor:"Løft kanten så langt den slipper av seg selv. Ikke riv. Se om stoffet under er slitt eller har hull.",hvorfor:"Vann og sand under beskytteren sliter hull uten at du ser det.",sjekk:"Lekkasjetest kneet før du limer igjen.",feil:"Rive av hele beskytteren.",parts:"knebeskyttere"},
   {id:"kn2",name:"Rens, lim begge og press",short:"Lim tilbake",have:[...LEG,...PADS,"Knelim",...BRUSH,"Tube","Tut"],off:{...onKnee(BRUSH)},morph:together(PADS,{from:1,to:0,at:[.65,.95]}),wipe:[{part:"Knelim",at:[.05,.5]}],path:together(BRUSH,{points:stroke,at:[.05,.5]}),out:together(BRUSH,{to:[0,.1,0],at:[.55,.68]}),hold:4.4,cam:KNEE,
     gjor:"Puss og rens begge flater, stryk tynt lim på begge, vent som limet krever, og legg kanten ned fra innerst og ut.",hvorfor:"Limes den fra innerst, presses luften ut foran.",sjekk:"Hele kanten ligger ned.",feil:"Fylle glipen med en tykk klump.",parts:"draktlim"},
