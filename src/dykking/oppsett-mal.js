@@ -12,7 +12,7 @@ export const posterURL=name=>`./assets/scenes/${name}.webp`;
  *  A guide with `custom` has a view of its own in place of the steps. */
 const partsOf=(guide,render)=>guide.custom?{main:guide.custom.html(),end:guide.custom.endHTML()}:render(guide);
 
-export function guidePageHTML({id,title,lead,notes,guides,guide,render}){
+export function guidePageHTML({id,title,lead,actions="",notes,guides,guide,render}){
   const now=partsOf(guide,render);
   const scene=`<div class="dy-oppsett-view" data-view${guide.custom?" hidden":""}>
       <div class="dy-oppsett-stage" data-stage>
@@ -32,7 +32,7 @@ export function guidePageHTML({id,title,lead,notes,guides,guide,render}){
     </div>
     <div class="dy-oppsett-view" data-custom${guide.custom?"":" hidden"}>${guide.custom?guide.custom.viewHTML():""}</div>`;
   return partHTML({id,title,lead,body:"",stage:stageHTML({id,title,lead,scene,tab:guide.id,
-    actions:`<p class="dy-oppsett-notes">${notes.map(esc).join(" ")}</p>`,
+    actions:`${actions}<p class="dy-oppsett-notes">${notes.map(esc).join(" ")}</p>`,
     tabs:guides.map(item=>({id:item.id,label:item.name,html:item===guide?now.main:"",
       below:`<div class="dy-oppsett-more" data-more="${item.id}">${item===guide?now.end:""}</div>`}))})});
 }
@@ -76,7 +76,7 @@ export function mountGuidePage(root,{id,del="",guides,guideOf,render,onRender=()
       if(kind==="bruk"){
         const create=await loadBruk();
         made=await create(T,canvas,name);
-      }else made=createMontering(T,canvas,{url:modelURL(name),labels:one("tags")});
+      }else made=createMontering(T,canvas,{url:name.split("+").map(modelURL),labels:one("tags")});
       if(mine!==run){made?.dispose?.();return}
       engine=made;
       if(kind==="model")made.show(steps[at],{instant:reducedMotion()});
@@ -177,7 +177,7 @@ export function mountGuidePage(root,{id,del="",guides,guideOf,render,onRender=()
   addEventListener("scroll",queue,{passive:true});addEventListener("resize",resize);
   const sizes=globalThis.ResizeObserver?new ResizeObserver(()=>engine?.resize?.()):null;
   sizes?.observe(stage);
-  const tabs=bindTabs(root,{del,onChange:chosen=>choose(guideOf(chosen))});
+  const tabs=bindTabs(root,{del:del.startsWith(`${guide.id}-`)?guide.id:del,onChange:chosen=>choose(!steps.length&&chosen===guide.id?guide:guideOf(chosen))});
   return ()=>{
     tabs.destroy();leave?.();drop();sizes?.disconnect();cancelAnimationFrame(frame);
     removeEventListener("scroll",queue);removeEventListener("resize",resize);

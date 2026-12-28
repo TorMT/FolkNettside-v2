@@ -1,0 +1,8 @@
+/* Where to get parts (src/dykking/deler.js), at the end of the service and dry suit guides. */
+.dy-page .dy-deler{display:block}
+.dy-deler dl{margin:14px 0;max-width:820px}
+.dy-deler dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:2px 24px;padding:10px 0;border-top:1px solid rgb(255 255 255/.14)}
+.dy-deler dt{font-weight:600;padding-top:10px}.dy-deler dd{margin:0}
+.dy-deler dd a{display:inline-flex;align-items:center;min-height:44px;margin-right:18px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.dy-page .dy-deler dd p{margin:0 0 4px;font-size:14px}
+@media(max-width:700px){.dy-deler dl>div{grid-template-columns:1fr}}

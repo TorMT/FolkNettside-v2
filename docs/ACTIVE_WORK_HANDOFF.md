@@ -559,3 +559,33 @@ Branch `feat/dykking-oppsett`: `#/dykking/oppsett` puts together a single cylind
 ## Dykking in the look of the project pages — 2026-12-27
 
 Branch `feat/dykking-design`: every diving page but the map uses one first screen (`stageHTML`, `bindTabs` in `src/dykking/dive-part.js`) like the project pages: black ground, tabs, a large scene, one accent colour per page. The long pages are split into tabs; old `?del=` links still work. The blue ground, the line of depths and the scrolling dive on the front page are gone; the pressure and air gauge is kept. "Årlig service" shows what is replaced, checked and kept in a regulator. Not tried on a real phone or GPU.
+
+## Regulator service guide — 2026-12-28
+
+Branch `feat/dykking-service-guide`: `#/dykking/service` for people with training: taking an Apeks DST and XTX50 apart, cleaning, oxygen cleaning, putting together, tests, fault table and a service form kept in the browser. Numbers and order are checked against the Apeks manuals AP5824 and AP6209. The models are simplified and not compared with a real regulator. Next: more models with a manufacturer's manual, and printable tools.
+
+## Printable service tools — 2026-12-28
+
+Branch `feat/dykking-verktoy`: a tab on `#/dykking/service` with twelve tools made in the page from the reader's own measurements, each with a small test piece, as STL and 3MF with a read-me. The default sizes are examples, not Apeks sizes. The files are closed and lie flat, checked with trimesh; nothing has been printed or tried on a regulator. Next: more regulator models, where to get parts, and dry suit repair (branches `feat/dykking-modeller-service`, `feat/dykking-draktreparasjon`).
+
+## Dry suit repair — 2026-12-28
+
+Branch `feat/dykking-draktreparasjon`: `#/dykking/drakt` with nine tabs (leak search, holes and seams, wrist and neck seals, zip, valves in section, dry gloves, socks/boots/knees, test and log). Three tabs of Vedlikehold now point there and keep their old ids. `montering.js` got `path`, `morph` and `wipe`. No maker's source for boots, knee pads, socks and crushed neoprene: the page says so. The log is kept in the browser only.
+
+## Service guide: TEK3 and DS4 — 2026-12-28
+
+Branch `feat/dykking-tek3-ds4`: `#/dykking/service` has a picker for the first stage (DST, TEK3, DS4). `service-modeller.js` swaps the steps for the text, 3D, faults and sources of the model. Numbers for TEK3 and DS4 come from Apeks AP5317 issue 1 (2006), read page by page; numbers are never moved from one model to another. Next: FSR and other makes on `feat/dykking-modeller-service`, only where the maker's manual can be read.
+
+## Where to get parts — 2026-12-28
+
+Branch `feat/dykking-deler`: `src/dykking/deler.js` holds shops per part, shown at the end of the tabs of `#/dykking/service` and `#/dykking/drakt`. Links come from search results on 28.12.2026, with no prices. Look them over now and then.
+
+## Parts page — 2026-12-28
+
+Branch `feat/dykking-delesider`: `#/dykking/reservedeler` (nav name Deler) with six tabs, 40 parts, each lit in 3D, with what to check before ordering, shops and a shopping list kept in the browser. Data in `reservedeler-data.js` and `deler.js`.
+
+## Regulators from three makers — 2026-12-28
+
+Branch `feat/dykking-regC`: `#/dykking/service` has seven first stages (Apeks DST, TEK3, DS4, FSR; Scubapro MK25, MK17; Aqualung Legend) and two second stages (Apeks XTX50, Scubapro G260), in any combination, also from a link: `?del=demonter1&modell=mk25`. A model is one file with its text and scenes plus one line in `service-modeller.js`; the contract stands at the top of that file. Numbers come only from the maker's manual for that model, with the edition named. `tests/dykking-service-kombinasjon.test.mjs` checks that no maker's numbers show under another. The diving pages are in the site search (`src/search/dive-pages.js`), and `#/dykking/oppsett?del=slanger-dobbel` opens the hose guide on a setup.
+
+Not known: the shapes are simplified and not compared with real parts; the editions are from 2003 to 2013; Legend and MK17 show common parts in the wash tab.

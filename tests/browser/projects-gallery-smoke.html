@@ -47,7 +47,8 @@ try{
    "Clicking Project card did not show an image gallery");
  check(win().location.hash==="#/projects/equipment-mount-fixture",
    "Project route did not navigate");
- const gallery=doc().querySelector(".project-detail .project-gallery-item");
+ const gallery=[...doc().querySelectorAll(".project-detail .project-gallery-item")]
+   .find(item=>item.textContent.includes("Sett fra siden"));
  const galleryImage=gallery?.querySelector("img[data-project-image='gallery']");
  // Do not depend on NTNU network timing: either reproduce or inspect an
  // already-fired image failure.

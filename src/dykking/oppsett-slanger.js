@@ -12,7 +12,7 @@ const SINGLE=[
   hose("enkel-hoved","Hovedregulatoren","Slange lang",["Lavtrykksport, høyre side","Munnen"],"front",
     {gjor:"Fra en lavtrykksport på høyre side, over høyre skulder og til munnen fra høyre. Omtrent 75 cm.",hvorfor:"Kort og ryddig vei.",sjekk:"Snu hodet helt til venstre uten at munnstykket drar.",feil:"For kort slange drar i kjeven. For lang står ut i en bue."}),
   hose("enkel-reserve","Reserven","Slange kort",["Lavtrykksport, høyre side","Holder på brystet"],"front",
-    {gjor:"Fra en lavtrykksport på høyre side, under høyre arm og fram til en holder på brystet. Omtrent 1 meter.",hvorfor:"Makkeren ser den og får den lett løs. Mange bruker heller lang slange og reserve i halsstrikk, som i dobbeltsettet.",sjekk:"Den gule delen sitter i trekanten på brystet og løsner med ett drag.",feil:"Den klemmes under armen eller henger ned."}),
+    {gjor:"Fra en lavtrykksport på høyre side, under høyre arm og fram til en holder på brystet. Omtrent 1 meter.",hvorfor:"Makkeren ser den og får den lett løs. Mange bruker heller lang slange (long hose) og reserve i halsstrikk. Velg Dobbeltsett over for å se den veien.",sjekk:"Den gule delen sitter i trekanten på brystet og løsner med ett drag.",feil:"Den klemmes under armen eller henger ned."}),
   hose("enkel-inflator","Inflatorslangen","Slange vinge",["Lavtrykksport, venstre side","Inflatoren"],"frontLeft",
     {gjor:"Fra en lavtrykksport på venstre side, over venstre skulder og langs den rillede slangen ned til inflatoren. Omtrent 60 cm, tilpasset vingen.",hvorfor:"Den følger inflatoren og lager ingen egen løkke.",sjekk:"Du kan løfte inflatoren over hodet uten at slangen strammer.",feil:"Slangen går utenpå alt og hekter seg."}),
   hose("enkel-mano","Manometeret","Slange HP",["Høytrykksport (HP), venstre side","Venstre hofte"],"left",
@@ -21,7 +21,7 @@ const SINGLE=[
     {gjor:"Fra en lavtrykksport på venstre side, under venstre arm og under skulderreimet til ventilen på brystet. Omtrent 70 cm.",hvorfor:"Slangen ligger inntil kroppen og kan nås.",sjekk:"Koble av og på med én hånd og hansker.",feil:"For stram når du strekker deg, eller klemt under flasken."})
 ];
 const TWIN=[
-  hose("dobbel-lang","Den lange slangen","Slange lang",["Start: høyre førstetrinn","Munnen"],"front",
+  hose("dobbel-lang","Den lange slangen (long hose)","Slange lang",["Start: høyre førstetrinn","Munnen"],"front",
     {gjor:"Fra høyre trinn ned langs høyre side, under lyktebeholderen eller inn i midjereimet, skrått over brystet til venstre skulder, bak nakken og til munnen. 2,1 meter.",hvorfor:"Den kan gis bort i full lengde.",sjekk:"Løft den av over hodet. Ingenting ligger oppå den.",feil:"Slangen ligger under skulderreim, inflator eller kabel og henger fast. Uten noe på hofta blir det ofte en løkke, så bruk midjereimet."}),
   hose("dobbel-kort","Den korte reserveslangen","Slange kort",["Start: venstre førstetrinn","Strikken under haka"],"front",
     {gjor:"Fra venstre trinn bak nakken, over høyre skulder og ned til halsstrikken. Omtrent 56 cm.",hvorfor:"Reserven ligger alltid under haka.",sjekk:"Snu hodet og se opp med reserven i munnen.",feil:"Slangen er for stram når du snur hodet, eller ført under klipset til den lange."}),
@@ -39,7 +39,7 @@ const TWIN=[
     have:"all",props:[{shape:"capsule",size:[.045,.24],pos:[.25,-.27,-.07],color:0x7fe0a8,name:"argon"}],tag:[{part:"argon",text:"Liten draktflaske"}],cam:{az:145,el:12,pad:1.05}}
 ];
 const SIDE=[
-  hose("side-lang","Den lange slangen","Slange lang",["Start: høyre flaske","Munnen"],"front",
+  hose("side-lang","Den lange slangen (long hose)","Slange lang",["Start: høyre flaske","Munnen"],"front",
     {gjor:"Fra høyre førstetrinn ned langs flasken under gummistrikkene, opp over brystet, bak nakken og til munnen. 2,1 meter.",hvorfor:"Den ligger ryddig på flasken og kan gis bort.",sjekk:"Hele lengden kommer fri over hodet.",feil:"Løkker nederst på flasken, eller halsstrikken lagt utenpå."}),
   hose("side-hals","Halsslangen","Slange kort",["Start: venstre flaske","Strikken under haka"],"front",
     {gjor:"Fra venstre førstetrinn opp bak venstre skulder, rundt nakken og til strikken under haka. Omtrent 79 til 86 cm.",hvorfor:"Den er alltid lett å finne.",sjekk:"Snu hodet begge veier. Slangen tåler at flasken flyttes litt fram.",feil:"For stram når flasken klipses av og skyves fram."}),
@@ -78,5 +78,5 @@ export const SETUPS=[
   {id:"sidemount",name:"Sidemount",model:"dykking-sidemount",steps:SIDE}
 ];
 // The ports and the hose types are shown on the single set, whatever setup is chosen above.
-export const stepsFor=setup=>[...setup.steps.map(step=>({...step,model:setup.model,more:`<button type="button" class="dy-oppsett-show" data-show="">Vis veien</button>`})),
+export const stepsFor=setup=>[...setup.steps.map(step=>({...step,model:setup.model,more:`<button type="button" class="dy-button dy-oppsett-show" data-show="">Vis veien</button>`})),
   ...WHAT.map(step=>({...step,model:"dykking-enkel"}))];

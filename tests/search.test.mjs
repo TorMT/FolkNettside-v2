@@ -117,3 +117,17 @@ test("the same thing is listed once, best hit first",async()=>{
   assert.equal(hits[0].route,"/dykking");
   assert.equal(new Set(index.map(item=>item.route)).size,index.length);
 });
+
+test("the diving pages are found, also by the English words, and every link opens a guide",async()=>{
+  const {DIVE_PAGES}=await import("../src/search/dive-pages.js"),{guideOf,GUIDES}=await import("../src/dykking/oppsett.js");
+  const index=buildSearchIndex({pages:DIVE_PAGES}),first=word=>searchIndex(index,word)[0]?.route;
+  assert.match(first("long hose"),/del=slanger-/);
+  assert.equal(first("mk25"),"/dykking/service");
+  assert.equal(first("sidemount"),"/dykking/oppsett?del=sidemount");
+  for(const {route} of DIVE_PAGES){
+    const del=route.match(/oppsett\?del=(.+)$/)?.[1];if(!del)continue;
+    const guide=guideOf(del);
+    assert.ok(GUIDES.some(item=>item.id===guide.id)&&del.startsWith(guide.id),route);
+    if(del.startsWith("slanger-"))assert.equal(guide.setup,del.slice(8));
+  }
+});

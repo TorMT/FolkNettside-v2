@@ -50,7 +50,8 @@ export function createExploder(T,canvas,{url,parts:list,view,onPick,still=false}
     }
     loaded=true;resize();
   }
-  const visible=part=>state.seat?part.seat:!part.seat;
+  // Faces the service guide lights red are nodes without a text of their own, and are not shown here.
+  const visible=part=>known.has(part.name)&&(state.seat?part.seat:!part.seat);
   const inFilter=part=>{
     const cat=known.get(part.name)?.cat;
     return state.filter==="alt"||(state.filter==="byttes"?cat==="byttes":cat!=="byttes");

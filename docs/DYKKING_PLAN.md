@@ -163,3 +163,10 @@ Forsiden og «Utstyret» bruker samme motor som prosjektsidene (`src/projects/sc
 - Fanen huskes, unntatt på Førstehjelp, som alltid åpner på HLR.
 - Oppsett og Vedlikehold har felles mal i `oppsett-mal.js`. «Årlig service» viser hva som byttes, kontrolleres og beholdes (`dykking-service-*.glb`).
 - Under første skjerm følger sidene lys modus. Bruk variablene, ikke faste farger.
+
+## Service
+
+- `#/dykking/service` viser demontering, vask, oksygenrens, montering og prøving av DST og XTX50 for den som har opplæring. Rekkefølge, moment, trykk og dreieretning er kontrollert mot Apeks AP5824 (1. trinn) og AP6209 (2. trinn). Endre ikke et tall uten å sjekke manualen, og vis alltid manualutgaven ved siden av.
+- Oksygenrens gjør ikke en luftregulator godkjent for oksygen. Det skal stå på siden.
+- Fanen «Skriv ut verktøy» (`service-verktoy*.js`) lager STL, 3MF og LESMEG i nettleseren fra leserens egne mål. Det finnes ingen mål på produsentens verktøy her, så standardtallene er eksempler. Ikke legg til verktøy som får trykk eller trenger moment. `tests/dykking-service-verktoy.test.mjs` sjekker lukket nett og mål. Ingenting er skrevet ut og prøvd ennå.
+- Neste: prøveskrive verktøyene, og flere modeller (TEK3 først) der det finnes servicemanual fra produsenten.
