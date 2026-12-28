@@ -50,6 +50,37 @@ export function slot(r,a,b,width){
   points.forEach(([x,y],i)=>h[i?"lineTo":"moveTo"](x,y));
   return h;
 }
+/** A thin shell of revolution round x with openings: `profile` is its middle line as [radius, x] points,
+ *  from the inside out, and `open(radius, angle)` says where it is cut away. */
+export function shellOfRevolution(profile,thick,open=()=>false,{na=96,per=6}={}){
+  const line=[];
+  for(let i=0;i<profile.length-1;i++)for(let k=0;k<per;k++){const f=k/per;line.push([0,1].map(j=>profile[i][j]+(profile[i+1][j]-profile[i][j])*f))}
+  line.push(profile.at(-1));
+  const normal=i=>{const a=line[Math.max(0,i-1)],b=line[Math.min(line.length-1,i+1)],r=b[0]-a[0],x=b[1]-a[1],n=Math.hypot(r,x)||1;return [-x/n,r/n]};
+  const nr=line.length-1,position=[],index=[];
+  const gone=(i,j)=>i<0||i>=nr||open((line[i][0]+line[i+1][0])/2,((j+na)%na+.5)/na*TAU);
+  const point=(i,j,side)=>{const a=j/na*TAU,[dr,dx]=normal(i),r=line[i][0]+dr*side*thick/2,x=line[i][1]+dx*side*thick/2;position.push(x,Math.cos(a)*r,Math.sin(a)*r);return position.length/3-1};
+  /* Each face is turned so that it looks away from the middle of the wall. */
+  const quad=(corners,inside)=>{
+    const p=corners.map(c=>point(...c)),at_=k=>V(...position.slice(p[k]*3,p[k]*3+3));
+    const n=at_(1).sub(at_(0)).cross(at_(2).sub(at_(0))),away=at_(0).add(at_(2)).multiplyScalar(.5).sub(inside);
+    index.push(...n.dot(away)>=0?[p[0],p[1],p[2],p[0],p[2],p[3]]:[p[0],p[2],p[1],p[0],p[3],p[2]]);
+  };
+  for(let i=0;i<nr;i++)for(let j=0;j<na;j++){
+    if(gone(i,j))continue;
+    const a=(j+.5)/na*TAU,r=(line[i][0]+line[i+1][0])/2,middle=V((line[i][1]+line[i+1][1])/2,Math.cos(a)*r,Math.sin(a)*r);
+    for(const side of [1,-1])quad([[i,j,side],[i+1,j,side],[i+1,j+1,side],[i,j+1,side]],middle);
+    if(gone(i-1,j))quad([[i,j,1],[i,j+1,1],[i,j+1,-1],[i,j,-1]],middle);
+    if(gone(i+1,j))quad([[i+1,j,1],[i+1,j+1,1],[i+1,j+1,-1],[i+1,j,-1]],middle);
+    if(gone(i,j-1))quad([[i,j,1],[i+1,j,1],[i+1,j,-1],[i,j,-1]],middle);
+    if(gone(i,j+1))quad([[i,j+1,1],[i+1,j+1,1],[i+1,j+1,-1],[i,j+1,-1]],middle);
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute("position",new THREE.Float32BufferAttribute(position,3));g.setIndex(index);g.computeVertexNormals();
+  return g;
+}
+/** Says if the angle lies in one of `count` slots, each `arc` long, the first starting at `from`. */
+export const slotted=(count,arc,from=0)=>angle=>((angle-from)%(TAU/count)+TAU/count)%(TAU/count)<arc;
 /** A wire ring round x with an opening, like a locking ring. */
 export const clip=(x,r,thick,gap=.5,turn=0)=>torus(r,thick,{seg:64,side:8,arc:TAU-gap}).rotateZ(turn+gap/2).rotateY(PI/2).translate(x,0,0);
 

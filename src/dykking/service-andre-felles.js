@@ -28,18 +28,27 @@ export const unmarked=(made,...parts)=>({...made,arrow:made.arrow.filter(arrow=>
 export const note=(text,pos,extra={})=>({part:text,text,pos,...extra});
 
 /** The steps of one model. `lie` is where each part lies on the mat, [x, half its height, z], and `top` the
- *  height of the mat; `groups` are the parts that are taken out together and worked on at their own place. */
-export function bench({model,parts,cuts,lie,top,groups={}}){
+ *  height of the mat; `groups` are the parts that are taken out together and worked on at their own place.
+ *  The discs named in `flat` are tipped to lie down when they are on the mat (their axis along x). */
+export function bench({model,parts,cuts,lie,top,groups={},flat=[]}){
   const spec={model,parts,cuts,bench:{"Matte":[.005,top-.004,.1]},box:[[-.17,top,.02],[.19,top+.09,.25]]};
-  const lay=list=>Object.fromEntries(list.filter(name=>lie[name]).map(name=>[name,[lie[name][0],top+lie[name][1],lie[name][2]]]));
   /** `laid` lies on the mat, `apart` has been taken out of its group, `held` names the groups that are at
-   *  their place on the mat instead of on the regulator. */
-  return ({laid=[],held=[],apart=[],carry=[]}={},{items=[],off={},...options}={})=>{
-    // Parts in `carry` move between the regulator and the place of their group, not the mat.
+   *  their place on the mat instead of on the regulator, `carry` the groups that move there or back whole. */
+  return ({laid=[],held=[],apart=[]}={},{items=[],off={},carry=[],spots={},tipped=true,...options}={})=>{
+    const where={...lie,...spots};
+    const lay=list=>Object.fromEntries(list.filter(name=>where[name]).map(name=>[name,[where[name][0],top+where[name][1],where[name][2]]]));
     const carried=Object.fromEntries(carry.flatMap(key=>groups[key].parts.map(name=>[name,groups[key].at])));
     const moving=items.flatMap(item=>[item.parts||[]].flat()).filter(name=>!carried[name]);
     const out=Object.fromEntries(held.flatMap(key=>groups[key].parts.filter(name=>!apart.includes(name)&&!moving.includes(name)&&!laid.includes(name)).map(name=>[name,groups[key].at])));
-    return scene(spec,{place:lay([...laid,...apart,...moving]),off:{...out,...carried,...off},items,...options});
+    let made=scene(spec,{place:lay([...laid,...apart,...moving]),off:{...out,...carried,...off},items,...options});
+    /* A group that moves whole has no place of its own on the mat, so the engine's close-ups lose it on the
+       way. One view holds both where it starts and where it ends. */
+    if(carry.length)made={...made,keys:[{u:0,home:made.have.filter(name=>name!=="Matte"&&!made.place[name]),at:[0,0,0],extra:Object.keys(carried),tools:[],pad:1.08}]};
+    if(!tipped)return made;
+    // A quarter turn about z: standing on the regulator, lying on the mat.
+    const down=[...laid,...apart].filter(name=>flat.includes(name)&&!moving.includes(name)).map(name=>({part:name,axis:[0,0,1],turns:-.25,at:[2,3]}));
+    const going=made.in.filter(move=>flat.includes(move.part)&&!carried[move.part]).flatMap(move=>move.take?there(move.part,[0,0,1],Math.PI/2,move.at):[{part:move.part,axis:[0,0,1],turns:-.25,at:move.at}]);
+    return {...made,spin:[...made.spin,...down,...going]};
   };
 }
 export {add,names};

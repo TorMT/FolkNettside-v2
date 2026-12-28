@@ -4,14 +4,14 @@
 // node scripts/dive-models/dykking-service-cyklon.mjs
 import * as D from "./deler.mjs";
 import {PI,TAU,chrome,steel,black,rubber,brass,turn,oring,spring,thread,bumps,out,spanner} from "./service-deler.mjs";
-import {tool,orange,dark,air,plastic,shell,glass,water,holeTube,plate,slot,clip,xx,driver,awl,pick,grip,column} from "./service-andre-deler.mjs";
+import {tool,orange,dark,air,plastic,shell,glass,water,holeTube,plate,slot,clip,xx,driver,awl,pick,grip,column,shellOfRevolution,slotted} from "./service-andre-deler.mjs";
 const {THREE,V,join,at,aim,lathe,torus,ball,rbox,tube,slab,warp}=D;
 const rod_=(x0,x1,r)=>turn([[0,x0],[r,x0],[r,x1],[0,x1]],[0,0,0],32,.0002);
 const along=(profile,seg=48,round=.0004)=>turn(profile,[0,0,0],seg,round);
 
 /* ---------- the tube, part 18, with the stub for the mouthpiece ---------- */
 const stub=aim(lathe([[.0100,.0138],[.0120,.0138],[.0120,.030],[.0100,.030],[.0100,.0138]],{seg:48,round:.0004}),[0,0,-1],[0,0,0]);
-const mainTube=join(holeTube(-.046,.046,.0145,.0129,[{a:-PI/2,x:0,w:.0196,h:.0196}],{nx:56,na:64}),stub,
+const mainTube=join(holeTube(-.046,.046,.0145,.0129,[{a:-PI/2,x:0,w:.0196,h:.0196}],{nx:56,na:60}),stub,
   thread(-.045,-.0405,.0145,.0013,.00045),thread(.0405,.0455,.0145,.0013,.00045),
   // the key the valve housing lines up against
   at(rbox(.006,.0018,.0022,.0004),{p:[-.043,.0124,0]}));
@@ -25,7 +25,7 @@ const housing=join(
   holeTube(-.0356,-.027,.0100,.0062,[{a:PI,x:-.0312,w:.006,h:.008},{a:PI/2,x:-.0312,w:.006,h:.007},{a:-PI/2,x:-.0312,w:.006,h:.007}],{nx:20,na:56}),
   plate(-.0271,-.0250,.0100,.0032),
   thread(-.065,-.056,.0079,.0012,.0004));
-const sleeve13=holeTube(-.0395,-.0075,.0116,.0102,[{a:0,x:-.0165,w:.011,h:.009,square:true},{a:PI*.55,x:-.0385,w:.008,h:.0012,square:true},{a:-PI*.55,x:-.0385,w:.008,h:.0012,square:true}],{nx:48,na:64});
+const sleeve13=holeTube(-.0395,-.0075,.0116,.0102,[{a:0,x:-.0165,w:.011,h:.009,square:true},{a:PI*.55,x:-.0385,w:.008,h:.0012,square:true},{a:-PI*.55,x:-.0385,w:.008,h:.0012,square:true}],{nx:44,na:56});
 // Seat: a slotted plug with a thin sharp edge towards the piston.
 const seat5=join(along([[.0028,-.0635],[.0060,-.0635],[.0060,-.0410],[.0040,-.0404],[.0040,-.0396],[.0028,-.0396],[.0028,-.0635]],48,.00025),
   [-1,1].map(k=>at(rbox(.003,.0034,.0094,.0005),{p:[-.0648,k*.0042,0]})),thread(-.056,-.046,.0060,.001,.0003));
@@ -41,17 +41,21 @@ const valveSpring=spring(-.0336,-.0272,.0043,.0006,4);
 // The small U clip through the hole of the piston and the eye of the rod.
 const pin=tube([V(-.020,0,-.0030),V(-.020,0,.0030),V(-.020,.0006,.0042),V(-.020,.0030,.0040),V(-.020,.0040,.0024),V(-.020,.0040,-.0026)],.00068,{seg:40,side:8});
 // The rod: eye on the pin, up, slanting down across the tube, and up again into the guide of the diaphragm.
-const rodPath=[V(-.020,0,.0024),V(-.0172,.0030,.0022),V(-.0128,.0082,.0006),V(-.0078,.0094,0),V(-.0030,.0082,0),V(.0250,-.0064,0),V(.0310,-.0074,0),V(.0360,-.0052,0),V(.0400,-.0006,0),V(.0430,0,0),V(.0475,0,0)];
-const operating=join(tube(rodPath,.00105,{seg:120,side:10}),torus(.0019,.0008,{seg:24,side:8}).translate(-.020,0,.0024),
-  torus(.0018,.0009,{seg:24,side:8}).rotateX(PI/2).translate(-.0078,.0094,0),at(rbox(.0024,.0046,.0016,.0004),{p:[.0305,-.0090,0],r:[0,0,.25]}));
-
+const rodPath=[V(-.020,0,.0024),V(-.0172,0,.0022),V(-.0060,.0104,0),V(.0054,0,0),V(.0462,0,0)];
+const straight=(a,b,r)=>aim(lathe([[0,0],[r,0],[r,a.distanceTo(b)],[0,a.distanceTo(b)]],{seg:12,round:.0001}),b.clone().sub(a).toArray(),a.toArray());
+const operating=join(rodPath.slice(1).map((p,i)=>straight(rodPath[i],p,.0011)),rodPath.slice(1,-1).map(p=>ball(.00115,10).translate(p.x,p.y,p.z)),ball(.0012,10).translate(.0462,0,0),
+  torus(.0019,.0008,{seg:24,side:8}).translate(-.020,0,.0024),torus(.0020,.0010,{seg:24,side:8}).translate(-.0060,.0104,0),
+  at(rbox(.0024,.0044,.0016,.0004),{p:[.022,-.0026,0]}));
 /* ---------- the diaphragm house on the +X end ---------- */
 const O_TUBE1=oring(-.0428,.0147,.0009),O_TUBE2=oring(.0428,.0147,.0009);
 const lockSmall=clip(.0418,.0182,.0009,.55,PI/2);
-const slots=(r,width,n,arc)=>Array.from({length:n},(_,i)=>slot(r,i/n*TAU,i/n*TAU+arc,width));
-const exhaustCover=join(plate(.0446,.0468,.0362,.0175,{more:slots(.0265,.0095,8,.55)}),
-  along([[.0348,.0446],[.0366,.0446],[.0366,.0499],[.0348,.0499],[.0348,.0446]],64,.0003),
-  along([[.0175,.0432],[.0196,.0432],[.0196,.0468],[.0175,.0468],[.0175,.0432]],64,.0003));
+// Exhalation cover: a wide cup round the neck side of the house, slotted, with ribs on the outside.
+const backSlots=slotted(8,.5,.14),skirtSlots=slotted(12,.3,.1);
+const exhaustCover=join(
+  shellOfRevolution([[.0180,.0441],[.0230,.0438],[.0300,.0441],[.0350,.0450],[.0374,.0466],[.0379,.0480]],.0015,(r,a)=>r>.0215&&r<.0338&&backSlots(a),{na:104}),
+  holeTube(.0478,.0575,.0386,.0372,Array.from({length:12},(_,i)=>({a:i/12*TAU+.26,x:.0522,w:.0062,h:.008,square:true})),{nx:10,na:96}),
+  along([[.0172,.0432],[.0194,.0432],[.0194,.0454],[.0172,.0454],[.0172,.0432]],64,.0003),
+  Array.from({length:12},(_,i)=>{const a=i/12*TAU;return at(rbox(.0128,.0018,.0016,.0005),{p:[.0513,Math.cos(a)*.0391,Math.sin(a)*.0391],r:[a,0,0]})}));
 const exhaustDisc=along([[.0180,.0487],[.0318,.0487],[.0318,.0499],[.0180,.0499],[.0180,.0487]],72,.0003);
 const house=join(
   along([[.0147,.0300],[.0172,.0300],[.0172,.0500],[.0147,.0500],[.0147,.0300]],64,.0003),
@@ -59,13 +63,16 @@ const house=join(
   along([[.0336,.0525],[.0366,.0525],[.0366,.0700],[.0352,.0712],[.0352,.0640],[.0336,.0628],[.0336,.0525]],80,.0004));
 const membrane=join(along([[0,.0626],[.0110,.0626],[.0125,.0636],[.0220,.0636],[.0255,.0622],[.0290,.0636],[.0325,.0632],[.0332,.0610],[.0350,.0610],[.0350,.0656],[.0290,.0652],[.0255,.0638],[.0220,.0652],[0,.0652]],80,.0003),
   along([[.0016,.0405],[.0028,.0405],[.0030,.0560],[.0052,.0628],[.0016,.0628],[.0016,.0405]],32,.0003));
-const front=join(plate(.0718,.0738,.0318,.0122,{more:slots(.0225,.0085,6,.72)}),
-  along([[.0318,.0662],[.0348,.0662],[.0350,.0680],[.0336,.0715],[.0312,.0742],[.0300,.0738],[.0322,.0712],[.0332,.0682],[.0318,.0676],[.0318,.0662]],80,.0003));
+// Front cover: a shallow dome with four long slots and the purge button in the middle.
+const longSlots=slotted(4,1.15,.2);
+const front=join(
+  shellOfRevolution([[.0123,.0764],[.0175,.0757],[.0240,.0737],[.0290,.0712],[.0314,.0688],[.0320,.0660]],.0017,(r,a)=>r>.0165&&r<.0278&&longSlots(a),{na:104,per:6}),
+  along([[.0122,.0752],[.0138,.0752],[.0138,.0773],[.0122,.0773],[.0122,.0752]],56,.0003));
 const lockBig=clip(.0665,.0340,.0009,.4,-PI/2);
-const button=join(along([[0,.0752],[.0090,.0752],[.0112,.0766],[.0106,.0800],[.0075,.0818],[0,.0826]],56,.0008),
-  along([[.0016,.0652],[.0030,.0652],[.0030,.0754],[0,.0754],[0,.0668],[.0016,.0668],[.0016,.0652]],32,.0002),
-  along([[.0030,.0690],[.0138,.0690],[.0138,.0710],[.0030,.0710],[.0030,.0690]],48,.0003));
-
+// The button stands in the opening of the dome; its collar under the dome holds it there.
+const button=join(along([[0,.0760],[.0108,.0760],[.0112,.0778],[.0094,.0796],[.0060,.0806],[0,.0810]],56,.0006),
+  along([[.0016,.0652],[.0030,.0652],[.0030,.0762],[0,.0762],[0,.0668],[.0016,.0668],[.0016,.0652]],32,.0002),
+  along([[.0028,.0726],[.0134,.0726],[.0134,.0744],[.0028,.0744],[.0028,.0726]],48,.0003));
 /* ---------- mouthpiece and hose ---------- */
 const lips=(()=>{const s=new THREE.Shape();s.absellipse(0,0,.030,.0165,0,TAU);const h=new THREE.Path();h.absellipse(0,0,.0125,.0072,0,TAU,true);s.holes.push(h);return slab(s,.003,.001,{seg:28})})();
 const mouth=join(aim(lathe([[.0121,.0225],[.0142,.0225],[.0138,.0410],[.0121,.0410],[.0121,.0225]],{seg:48,round:.0004}),[0,0,-1],[0,0,0]),
