@@ -34,6 +34,7 @@ Continue finishing **all existing V2 capabilities**, incrementally. **One indepe
 - Numbers, order and turning directions come only from that model's own manual; the page names the edition. Where the manual says nothing, the page says so. Never move a number from one model to another.
 - The models are simplified and drawn from the manuals, not measured on real parts. The printable tools are not tried in practice.
 - XTX50: the valve tube now leaves on the knob side, as in the manual (it was drawn the wrong way before).
+- Printable tools: V1 to V12 in `service-verktoy-former.js` are for the DST and the XTX50, V13 to V23 in `service-verktoy-andre.js` for the other second stages (each names its `second` and the step where the 3D shows it). The reader measures; no maker's dimensions are used. Nothing that holds pressure is printed.
 - The picker is two folded lines; opening one shows the brands.
 
 ## One look for all pages (2026-12-27)
