@@ -16,7 +16,7 @@ const LIE={
   "Hus":[-.103,.042,-.018],"Deksel":[.008,.042,-.018],"Eksosdeksel":[.122,.016,-.018],
   "Klemring":[-.115,.047,.068],"Membran":[-.018,.04,.068],"Munnstykke":[.056,.018,.068],"Slange":[.135,.036,.068],
   "Kobling":[-.14,.01,.135],"Sete":[-.107,.006,.135],"Fjær":[-.078,.005,.135],"Stamme":[-.042,.006,.135],"Arm":[0,.013,.135],"Plugg":[.036,.009,.135],
-  "Slangebeskytter":[.085,.013,.135],"Strips":[.14,.019,.135],
+  "Slangebeskytter":[.085,.013,.135],"Mutter 1. trinn":[.176,.009,.135],"Strips":[.14,.019,.135],
   "O-ring slange":[-.155,.005,.19],"O-ring kobling":[-.133,.009,.19],"O-ring sete":[-.112,.006,.19],"O-ring plugg":[-.09,.007,.19],"Gummipute":[-.068,.004,.19],
   "Skive":[-.047,.005,.19],"Låsemutter":[-.026,.003,.19],"Klemskrue":[.008,.004,.19],"Eksosventil":[.052,.006,.19]
 };
@@ -54,7 +54,7 @@ export function scenes(){
   const START=gone(MOUTH,["Eksosdeksel"]),NOHOSE=gone(START,HOSE),NOCONNECTOR=gone(NOHOSE,CONNECTOR,SEAT),OPEN=gone(NOCONNECTOR,FRONT),
     NOLEVER=gone(OPEN,LEVER),BARE=gone(NOLEVER,POPPET,["Eksosventil"]),ALL=gone(BARE,PLUG);
   const out={
-    Virker:works({model:`${GLB}+${TOOLSET}`,have:["Hus","Bypassrør","Stamme","Gummipute",...CONNECTOR,...SEAT,...LEVER,...PLUG,...FACE,"Slange","O-ring slange"],
+    Virker:works({model:`${GLB}+${TOOLSET}`,have:["Hus","Bypassrør","Stamme","Gummipute",...CONNECTOR,...SEAT,...LEVER,...PLUG,...FACE,"Slange","Mutter 1. trinn","O-ring slange"],
       cut:["Hus","Bypassrør","Kobling","O-ring kobling","Sete","O-ring sete","Stamme","Skive","Låsemutter","Slange","O-ring slange","Membran","Membranskive","Plugg","O-ring plugg"],
       air:["Trykkluft","Luft bypass"],fx:{pos:[-.031,-.001,-.012],dir:[.42,0,-1],length:.022},
       tags:[...WORK_TAGS,{part:"Bypassrør",text:"Bypassrør til munnstykket",pos:[-.022,0,-.033]}]}),
@@ -103,7 +103,7 @@ export function scenes(){
     D17:made({laid:gone(NOHOSE,FRONT,PLUG),inside:inSeat(LIE)},{way:-1,items:[{turn:connector,parts:gone(CONNECTOR,SEAT),along:[-.05,0,0]}],
       cam:{az:-18,el:28},tag:[{part:"Kobling",text:"Ca. 8 Nm"}]}),
     D18:made({laid:gone(START,FRONT,PLUG)},{way:-1,items:[{turn:hoseNut,parts:HOSE,along:[-.05,0,0]}],cut:false,cam:{az:8,el:28},tag:[{part:"Slange",text:"Ca. 4–4,5 Nm"}]}),
-    D19:{...made({laid:START},{cut:false,keep:MANOMETER,without:["Matte",...FRONT,...PLUG],tools:[tool(MANOMETER,[-.151,-.056,0],left,{roll:180})],
+    D19:{...made({laid:START},{cut:false,keep:MANOMETER,without:["Matte",...FRONT,...PLUG],tools:[tool(MANOMETER,[-.1575,-.0768,0],left,{roll:180})],
       cam:{az:10,el:10,box:[[-.25,-.165,-.03],[.04,.065,.03]]},tag:[{part:"Manometer hus",text:"8,7–9,4 bar"},{part:"Slange",text:"DFC-porten på 1. trinn",pos:[-.14,-.03,0]}]}),keys:[]},
     D20:made({laid:gone(START,RING,COVER,PLUG)},{way:-1,items:[{parts:FACE,along:[0,0,.048]}],cut:["Hus","Bypassrør"],cam:{az:-24,el:26},tag:[{part:"Membranskive",text:"Metallskiven ned mot armen"}]}),
     D21:made({laid:gone(START,PLUG)},{way:-1,items:[{parts:COVER,along:[0,0,.065]},{parts:"Klemring",along:[0,.022,.05]},{turn:screw,parts:"Klemskrue",along:[-.03,.012,0]}],
@@ -113,7 +113,7 @@ export function scenes(){
     D24:made({},{way:-1,items:[{parts:"Eksosdeksel",along:[0,-.04,0]},{parts:"Munnstykke",along:[0,0,-.06]},{parts:"Strips",along:[0,0,-.075]}],cut:false,cam:{az:128,el:14},
       tag:[{part:"Eksosdeksel",text:"Varmt vann ca. 1 minutt",show:[0,.4]},{part:"Strips",text:"Ny strips",show:[.6,1]}]}),
     D25:effort(made,"3,3–3,5 cm vannsøyle",[{part:"Deksel",text:"Les av idet mellomtrykket faller"}]),
-    D26:{...made({},{cut:false,without:["Matte"],cam:{az:146,el:14,box:[[-.11,-.065,-.07],[.06,.045,.035]]},
+    D26:{...made({},{cut:false,without:["Matte"],cam:{az:146,el:14,pad:1.3,box:[[-.11,-.065,-.07],[.06,.045,.035]]},
       tag:[{part:"Munnstykke",text:"Sug: ingen luft inn",pos:[0,0,-.066]},{part:"Dusjknapp",text:"Tømt med dusjen"}]}),keys:[],hold:3,calm:.5},
     B3:effort(made,"Les av når luften kommer"),
     F3:effort(made,"3,3–3,5 cm vannsøyle",[{part:"Dusjknapp",text:"Pust rolig, så dypt"}])

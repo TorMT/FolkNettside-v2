@@ -1,11 +1,12 @@
-// What the 3D of the two Mares second stages share (service-abyss-scener.js, service-prestige-scener.js):
+// What the 3D of the two Mares second stages share (service-abyss-scener.js,
+// service-prestige-scener.js):
 // both are unbalanced downstream poppets on the same axis, modelled by scripts/dive-models/service-andre-mares.mjs.
 import {KIT,scene,tool,thread,names,left,right,front} from "./service-scener.js";
 import {progress} from "./montering.js";
 
 export const TOOLSET="dykking-service-mares-verktoy";
 export const LEVER=["Arm","Skive","Låsemutter"],POPPET=["Stamme","Gummipute","Fjær"],SEAT=["Sete","Setekant","O-ring sete"],
-  HOSE=["Slange","O-ring slange","Slangebeskytter"],FACE=["Membran","Membranskive"];
+  HOSE=["Slange","Mutter 1. trinn","O-ring slange","Slangebeskytter"],FACE=["Membran","Membranskive"];
 export const greased=(text,part,pos)=>({part,text,kind:"fett",...pos&&{pos}});
 
 const eased=e=>e<.5?Math.cbrt(e/4):1-Math.cbrt(2*(1-e))/2;
@@ -35,13 +36,13 @@ export const inSeat=lie=>{
    away from the seat. The stem's travel is drawn larger than it is. */
 const ARM=[-.0024,0,.0022],HINGE=[-.0178,0,-.0095],TRAVEL=.002,TILT=.2;
 const turnY=(p,h,a)=>{const x=p[0]-h[0],z=p[2]-h[2];return [h[0]+x*Math.cos(a)+z*Math.sin(a),p[1],h[2]-x*Math.sin(a)+z*Math.cos(a)]};
-export function works({model,have,cut,air,tags,fx}){
+export function works({model,have,cut,air,tags,fx,moving=["Stamme","Gummipute","Skive","Låsemutter"]}){
   const open=[.24,.38],close=[.68,.82],lift=u=>progress(u,open)-progress(u,close);
   const swap=[.31,.75],AWAY=[0,-9,0];
   return {model,have:names([...have,"Fjær","Fjær trykket",...air]),studio:true,keys:[],subject:["Stamme"],cut,
     // Cut along the valve and seen from above, with the diaphragm at the top and the hose from the right.
     slice:[0,-1,0,0],cam:{az:180,el:86,pad:1,min:.1,box:[[-.077,-.002,-.035],[.024,.002,.027]]},narrow:{box:[[-.067,-.002,-.035],[.016,.002,.027]]},
-    path:[...["Stamme","Gummipute","Skive","Låsemutter"].map(name=>track(name,u=>[TRAVEL*lift(u),0,0])),
+    path:[...moving.map(name=>track(name,u=>[TRAVEL*lift(u),0,0])),
       ...["Membran","Membranskive"].map(name=>track(name,u=>[0,0,-.0052*lift(u)])),
       track("Arm",u=>{const p=turnY(ARM,HINGE,TILT*lift(u));return [p[0]-ARM[0],0,p[2]-ARM[2]]}),
       // The spring is two parts, one for each length; the one that is not there is moved out of sight.
@@ -54,7 +55,7 @@ export function works({model,have,cut,air,tags,fx}){
 }
 export const WORK_TAGS=[
   {part:"Fjær",text:"Fjæra lukker",pos:[-.031,0,-.0046],show:[0,.23]},{part:"Trykkluft",text:"Lufttrykket vil åpne",pos:[-.066,0,.001],show:[0,.23]},
-  {part:"Trykkluft",text:"Mellomtrykk inn",pos:[-.072,0,0],show:[.24,1]},{part:"Gummipute",text:"Gummipute",pos:[-.048,0,.0045],side:[-.8,-.7]},{part:"Sete",text:"Sete",pos:[-.054,0,-.004]},
+  {part:"Trykkluft",text:"Mellomtrykk inn",pos:[-.072,0,0],show:[.24,1]},{part:"Gummipute",text:"Gummipute",pos:[-.048,0,.0045],side:[-.8,-.7]},{part:"Sete",text:"Sete",pos:[-.054,0,-.004],side:[0,1]},
   {part:"Membran",text:"Pust inn: membranen går inn",pos:[-.008,0,.022],show:[.2,.66]},{part:"Membran",text:"Membran",pos:[.022,0,.019],show:[.67,1]},
   {part:"Arm",text:"Armen drar stammen",pos:[.001,0,.001],show:[.4,.66]},{part:"Arm",text:"Arm",pos:[.008,0,.0125],show:[0,.39]}
 ];

@@ -7,6 +7,7 @@ import {tekText,tekFaults,tekStop,tekUnknown} from "./service-tek-tekst.js";
 import {tekScenes,REPLACED} from "./service-scener-flere.js";
 import {G260} from "./service-g260-scener.js";
 import {ABYSS} from "./service-abyss-scener.js";
+import {PRESTIGE} from "./service-prestige-scener.js";
 import {MK25} from "./service-mk25-tekst.js";
 import {guidesOf,partsHTMLOf} from "./service-rega.js";
 import * as fsr from "./service-fsr-scener.js";
@@ -135,6 +136,7 @@ addFirst(rega("Scubapro",mk17,{edition:"mai 2005",code:"MK17",kits:["mk17"],rule
 addFirst(rega("Aqualung",legend,{edition:"rev. 02/2005",code:"LEG",kits:["legend"],rule:"Aqualungs manual er for teknikere med opplæring fra Aqualung, og uautorisert service er unntatt fra garantien."}));
 addSecond(G260);
 addSecond(ABYSS);
+addSecond(PRESTIGE);
 
 /* The drawings carry the edition of the DST manual. */
 const artOf=guides=>Object.fromEntries(guides.flatMap(guide=>guide.steps).filter(step=>step.art).map(step=>[step.id,step.art]));

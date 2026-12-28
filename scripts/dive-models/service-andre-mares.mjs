@@ -84,6 +84,10 @@ const hoseEnd=join(
   turn([[.0022,-.0815],[.0044,-.0815],[.0044,-.0775],[.0034,-.0772],[.0034,-.069],[.0022,-.069],[.0022,-.0815]],[0,0,0],32,.0002),
   turn([[.0022,-.090],[.0086,-.090],[.0086,-.0805],[.0022,-.0805],[.0022,-.090]],[0,0,0],40,.0004),
   pipe([V(-.0895,0,0),V(-.108,0,0),V(-.126,-.008,0),V(-.142,-.028,0),V(-.151,-.056,0)],.0064,.0032,{seg:36,side:14}));
+/* the union at the other end of the hose, for the port on the first stage */
+const endNut=join(hexShape(.0081,.0045,.011,0),
+  turn([[.0022,.0055],[.0055,.0055],[.0055,.0125],[.0022,.0125],[.0022,.0055]],[0,0,0],32,.0002),thread(.0062,.0122,.0055,.0011,.0004))
+  .rotateZ(Math.atan2(-.95,-.31)).translate(-.1532,-.0628,0);
 const hoseRings=join(oring(-.0758,.0037,.0008),oring(-.0717,.0037,.0008));
 const protector=(()=>{
   const sleeve=turn([[.0088,-.108],[.0098,-.108],[.0118,-.096],[.0118,-.083],[.0096,-.0815],[.0088,-.083],[.0088,-.108]],[0,0,0],40,.0008);
@@ -192,7 +196,7 @@ const valveNodes=[
   ["Gummipute",pad,padRed],["Fjær",spr,steel],["Fjær trykket",sprShort,steel],["Arm",lever,{color:"#e2e9ee",metalness:.8,roughness:.26}],
   ["Skive",washer,nickel],["Låsemutter",nut,{color:"#c3cdd3",metalness:.8,roughness:.3}]
 ];
-const hoseNodes=[["Slange",hoseEnd,dark],["O-ring slange",hoseRings,black],["Slangebeskytter",protector,rubber]];
+const hoseNodes=[["Slange",hoseEnd,dark],["Mutter 1. trinn",endNut,chrome],["O-ring slange",hoseRings,black],["Slangebeskytter",protector,rubber]];
 const mouthNodes=[["Munnstykke",mouth,black],["Strips",strap,plastic],["Membran",membrane,rubber],["Membranskive",disc,chrome]];
 const airNodes=[["Trykkluft",airIn,air]];
 
@@ -233,7 +237,7 @@ const column=tube(uPath,.0042,{seg:90,side:12});
 const inside=tube([V(.021,-.048,-.094),V(.026,-.06,-.094),V(.034,-.066,-.094),V(.043,-.06,-.094),V(.046,-.048,-.094),V(.046,-.02,-.094)],.0031,{seg:48,side:10});
 const scale=join(at(rbox(.018,.075,.003,.001),{p:[.062,-.025,-.096]}),Array.from({length:8},(_,i)=>at(rbox(i%2?.006:.01,.0009,.001,.0003),{p:[.058,-.056+i*.0088,-.094]})));
 await D.write(out("mares-verktoy"),[
-  ["Nøkkel 5,5",spanner(.0031,.0062,.0028,.05),grip],["Nøkkel 17",wrench,tool],["Nøkkel 17 til",wrench,tool],["Unbrako 5",hexKey(.0027,.045,.062),tool],["Unbrako 4 mm",hexKey(.0022,.04,.058),tool],["Unbrako 6",hexKey(.0033,.045,.065),tool],
+  ["Nøkkel 5,5",spanner(.0031,.0062,.0028,.05),grip],["Nøkkel 17",wrench,tool],["Nøkkel 17 til",wrench,tool],["Nøkkel 14",spanner(.0072,.0145,.0058,.08),tool],["Unbrako 5",hexKey(.0027,.045,.062),tool],["Unbrako 4 mm",hexKey(.0022,.04,.058),tool],["Unbrako 6",hexKey(.0033,.045,.065),tool],
   ["Pipe 5,5",socketDriver,grip],["Fjærverktøy",holder,grip],["Skrutrekker liten",screwdriver,tool],["Sidekutter",cutter,tool],["Ringnøkkel",ringKey,grip],
   ["Plastverktøy",pick,{color:"#e8e2c8",roughness:.6}],
   ["Sugemåler rør",column,glass],["Sugemåler vann",inside,water],["Sugemåler skala",scale,plastic]
