@@ -40,7 +40,7 @@ export function works({model,have,cut,air,tags,fx}){
   const swap=[.31,.75],AWAY=[0,-9,0];
   return {model,have:names([...have,"Fjær","Fjær trykket",...air]),studio:true,keys:[],subject:["Stamme"],cut,
     // Cut along the valve and seen from above, with the diaphragm at the top and the hose from the right.
-    slice:[0,-1,0,0],cam:{az:180,el:86,pad:1,min:.1,box:[[-.092,-.002,-.046],[.05,.002,.034]]},narrow:{box:[[-.074,-.002,-.04],[.02,.002,.03]]},
+    slice:[0,-1,0,0],cam:{az:180,el:86,pad:1,min:.1,box:[[-.077,-.002,-.035],[.024,.002,.027]]},narrow:{box:[[-.067,-.002,-.035],[.016,.002,.027]]},
     path:[...["Stamme","Gummipute","Skive","Låsemutter"].map(name=>track(name,u=>[TRAVEL*lift(u),0,0])),
       ...["Membran","Membranskive"].map(name=>track(name,u=>[0,0,-.0052*lift(u)])),
       track("Arm",u=>{const p=turnY(ARM,HINGE,TILT*lift(u));return [p[0]-ARM[0],0,p[2]-ARM[2]]}),
@@ -48,11 +48,11 @@ export function works({model,have,cut,air,tags,fx}){
       track("Fjær",u=>u>swap[0]&&u<swap[1]?AWAY:[0,0,0]),track("Fjær trykket",u=>u>swap[0]&&u<swap[1]?[0,0,0]:AWAY)],
     spin:there("Arm",[0,1,0],TILT,open,close),
     fx:{type:"luft",size:.09,n:40,speed:.9,spread:.003,from:.34,to:.76,...fx},
-    arrow:[{from:[-.04,0,-.0155],to:[-.056,0,-.0155],show:[0,.23]},{from:[-.072,0,.0135],to:[-.056,0,.0135],show:[0,.23]},{from:[-.01,0,.027],to:[-.01,0,.016],show:[.2,.45]},{from:[-.014,0,.001],to:[.002,0,.001],show:[.4,.66]}],
+    arrow:[{size:.45,from:[-.04,0,-.0155],to:[-.056,0,-.0155],show:[0,.23]},{size:.45,from:[-.072,0,.0135],to:[-.056,0,.0135],show:[0,.23]},{size:.45,from:[-.01,0,.027],to:[-.01,0,.016],show:[.2,.45]},{size:.45,from:[-.014,0,.001],to:[.002,0,.001],show:[.4,.66]}],
     tag:tags,glow:[],red:[],green:[],in:[],place:{},off:{},hold:9,calm:.5};
 }
 export const WORK_TAGS=[
-  {part:"Fjær",text:"Fjæra lukker",pos:[-.05,0,-.0155],show:[0,.23]},{part:"Trykkluft",text:"Lufttrykket vil åpne",pos:[-.07,0,.0135],show:[0,.23]},
+  {part:"Fjær",text:"Fjæra lukker",pos:[-.05,0,-.0155],show:[0,.23]},{part:"Trykkluft",text:"Lufttrykket vil åpne",pos:[-.064,0,.022],show:[0,.23]},
   {part:"Trykkluft",text:"Mellomtrykk inn",pos:[-.078,0,0],show:[.24,1]},
   {part:"Membran",text:"Pust inn: membranen går inn",pos:[-.008,0,.022],show:[.2,.66]},{part:"Membran",text:"Membran",pos:[.022,0,.019],show:[.67,1]},
   {part:"Arm",text:"Armen drar stammen",pos:[.001,0,.001],show:[.4,.66]},{part:"Arm",text:"Arm",pos:[.008,0,.0125],show:[0,.39]},

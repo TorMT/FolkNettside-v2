@@ -42,7 +42,7 @@ const holder=(extra={})=>tool("Fjærverktøy",[-.0497,0,0],left,extra);
 /* The socket through the plug hole, turning the locknut a little either way, with the button pressed. */
 const lever=(laid,tag)=>{
   const out=[.08,.4],back=[.55,.85],at=[.058,0,0];
-  const base=made({laid},{cut:["Hus","Bypassrør","Deksel","Dusjknapp","Membran","Membranskive"],cam:{az:0,el:52,box:[[-.06,-.012,-.035],[.1,.02,.035]]}});
+  const base=made({laid},{cut:["Hus","Bypassrør","Deksel","Dusjknapp","Membran","Membranskive","Klemring","Klemskrue"],cam:{az:0,el:52,box:[[-.06,-.012,-.035],[.1,.02,.035]]}});
   return {...base,keys:[],tools:[tool("Pipe 5,5",[-.0104,0,0],right,{turns:.12,during:out})],
     spin:there("Låsemutter",right,Math.PI/2,out,back),
     arrow:[{around:"Låsemutter",axis:right,dir:1,at,radius:.012,show:out},{around:"Låsemutter",axis:right,dir:-1,at,radius:.012,show:back}],
@@ -78,9 +78,9 @@ export function scenes(){
     /* ---------- putting together ---------- */
     D10:made({laid:ALL},{cut:false,extra:{keys:[]},green:["O-ring slange","O-ring kobling","O-ring sete","O-ring plugg"],
       cam:{az:0,el:44,min:.1,box:[[-.165,-.101,.17],[-.08,-.085,.205]]},tag:[greased("Tynt silikonfett","O-ring kobling")]}),
-    D11:made({laid:without(ALL,["Eksosventil"])},{way:-1,items:[{parts:"Eksosventil",along:[0,-.04,0]}],
-      tools:[tool("Sidekutter",[0,-.0355,-.002],front,{show:[.62,1]})],cut:["Hus","Bypassrør"],cam:{az:-14,el:8,box:[[-.05,-.075,-.03],[.05,.02,.03]]},
-      tag:[{part:"Eksosventil",text:"Klipp stammen til halv lengde"}]}),
+    D11:{...made({},{way:-1,items:[{parts:"Eksosventil",along:[0,-.028,0]}],without:PARTS.filter(name=>![...CASE,"Eksosventil"].includes(name)).concat("Matte"),
+      tools:[tool("Sidekutter",[0,-.0352,-.002],[.85,-.15,.5],{show:[.62,1]})],cut:CASE,cam:{az:-10,el:6,min:.1,box:[[-.055,-.08,-.02],[.065,-.012,.01]]},
+      extra:{slice:[0,0,-1,-.002]},tag:[{part:"Eksosventil",text:"Klipp stammen til halv lengde"}]}),keys:[]},
     D12:(()=>{
       const H=[.01,-.02,.1];
       const s=made({laid:without(ALL,POPPET,["Eksosventil"])},{way:-1,off:{"Stamme":H},
@@ -91,20 +91,20 @@ export function scenes(){
     })(),
     D13:made({laid:without(ALL,POPPET,["Eksosventil"])},{way:-1,items:[{parts:POPPET,along:[-.062,0,0]}],
       tools:[holder({show:[.93,1]})],cut:["Hus","Bypassrør"],cam:{az:-10,el:30}}),
-    D14:made({laid:without(NOCONNECTOR,FRONT,PLUG)},{way:-1,items:[{parts:"Arm",along:[0,0,.05]},{parts:"Skive",along:[.006,0,.046]},{turn:nut(5.5),parts:"Låsemutter",along:[.006,0,.05]}],
+    D14:made({laid:gone(NOCONNECTOR,FRONT,PLUG)},{way:-1,items:[{parts:"Arm",along:[0,0,.05]},{parts:"Skive",along:[.006,0,.046]},{turn:nut(5.5),parts:"Låsemutter",along:[.006,0,.05]}],
       tools:[holder()],cut:["Hus","Bypassrør"],cam:{az:8,el:46},tag:[{part:"Låsemutter",text:"5–6 omdreininger"}]}),
-    D15:made({laid:without(NOHOSE,FRONT,CONNECTOR,SEAT)},{way:-1,
+    D15:made({laid:gone(NOHOSE,FRONT,PLUG)},{way:-1,
       off:held(["Kobling"]),items:[{parts:"O-ring kobling",start:HELD,along:[.022,0,0]}],cut:false,green:["O-ring kobling"],
       cam:{az:14,el:22,box:[[-.14,-.025,-.025],[-.08,.025,.025]]},tag:[greased("O-ring 2050","O-ring kobling")]}),
     D16:(()=>{
-      const s=seating(made,without(NOHOSE,FRONT,CONNECTOR,SEAT),4.5,.0025,"2: 4 1/2 omdreininger ut");
+      const s=seating(made,gone(NOHOSE,FRONT,PLUG),4.5,.0025,"2: 4 1/2 omdreininger ut");
       return {...s,tools:[tool("Unbrako 5",[-.1158,0,0],left,{show:[.5,1]})]};
     })(),
-    D17:made({laid:gone(START,HOSE),inside:inSeat(LIE)},{way:-1,items:[{turn:connector,parts:gone(CONNECTOR,SEAT),along:[-.05,0,0]}],
+    D17:made({laid:gone(NOHOSE,FRONT,PLUG),inside:inSeat(LIE)},{way:-1,items:[{turn:connector,parts:gone(CONNECTOR,SEAT),along:[-.05,0,0]}],
       cam:{az:-18,el:28},tag:[{part:"Kobling",text:"Ca. 8 Nm"}]}),
-    D18:made({laid:START},{way:-1,items:[{turn:hoseNut,parts:HOSE,along:[-.05,0,0]}],cut:false,cam:{az:8,el:28},tag:[{part:"Slange",text:"Ca. 4–4,5 Nm"}]}),
-    D19:{...made({laid:START},{cut:false,keep:MANOMETER,without:["Matte",...FRONT,...PLUG],tools:[tool(MANOMETER,[-.151,-.056,0],left)],
-      cam:{az:10,el:10,box:[[-.25,-.085,-.03],[.04,.055,.03]]},tag:[{part:"Manometer hus",text:"8,7–9,4 bar"},{part:"Slange",text:"DFC-porten på 1. trinn",pos:[-.14,-.03,0]}]}),keys:[]},
+    D18:made({laid:gone(START,FRONT,PLUG)},{way:-1,items:[{turn:hoseNut,parts:HOSE,along:[-.05,0,0]}],cut:false,cam:{az:8,el:28},tag:[{part:"Slange",text:"Ca. 4–4,5 Nm"}]}),
+    D19:{...made({laid:START},{cut:false,keep:MANOMETER,without:["Matte",...FRONT,...PLUG],tools:[tool(MANOMETER,[-.151,-.056,0],left,{roll:180})],
+      cam:{az:10,el:10,box:[[-.25,-.165,-.03],[.04,.065,.03]]},tag:[{part:"Manometer hus",text:"8,7–9,4 bar"},{part:"Slange",text:"DFC-porten på 1. trinn",pos:[-.14,-.03,0]}]}),keys:[]},
     D20:made({laid:gone(START,RING,COVER,PLUG)},{way:-1,items:[{parts:FACE,along:[0,0,.048]}],cut:["Hus","Bypassrør"],cam:{az:-24,el:26},tag:[{part:"Membranskive",text:"Metallskiven ned mot armen"}]}),
     D21:made({laid:gone(START,PLUG)},{way:-1,items:[{parts:COVER,along:[0,0,.065]},{parts:"Klemring",along:[0,.022,.05]},{turn:screw,parts:"Klemskrue",along:[-.03,.012,0]}],
       cut:false,cam:{az:-24,el:24},tag:[{part:"Klemskrue",text:"Skruen opp"}]}),

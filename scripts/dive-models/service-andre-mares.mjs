@@ -133,8 +133,14 @@ const clampRing=join(arc(.0416,.0436,PI/2+.14,PI/2-.14+TAU,.0149,.0222,.0007),
 const clampScrew=join(turn([[0,-.0125],[.0031,-.0125],[.0031,-.0092],[0,-.0092]],[0,0,0],24,.0004),turn([[0,-.0095],[.0014,-.0095],[.0014,.0085],[0,.0085]],[0,0,0],16,.0002),
   thread(-.004,.008,.0014,.0009,.0003),box(-.0128,-.0121,-.0026,.0026,-.0005,.0005,.0002)).translate(0,.046,.0186);
 /* the exhaust tee under the case, open to both sides */
-const tee=join(box(-.047,.047,-.0615,-.0585,-.018,.012,.0014),box(-.040,.040,-.060,-.038,-.0205,-.0175,.0012),box(-.040,.040,-.060,-.036,.0115,.0145,.0012),
-  [-1,1].map(s=>join(box(s*.047-.005,s*.047+.005,-.062,-.056,-.020,.014,.002),box(s*.036-.003,s*.036+.003,-.042,-.030,-.0215,-.0195,.0008))));
+const tee=(()=>{
+  /* a wing on each side: the plates follow the case above and sweep up to the two openings below */
+  const lower=[[-.054,-.040],[-.047,-.051],[-.033,-.0585],[-.015,-.0605],[.015,-.0605],[.033,-.0585],[.047,-.051],[.054,-.040]];
+  const upper=Array.from({length:15},(_,i)=>{const x=.040-i*.08/14;return [x,-Math.sqrt(.0405**2-x*x*.7)+.0012]});
+  const plate=new THREE.Shape([...lower,...upper].map(p=>new THREE.Vector2(...p)));
+  const floor=new THREE.Shape([...lower,...lower.slice().reverse().map(([x,y])=>[x*.95,y+.003])].map(p=>new THREE.Vector2(...p)));
+  return join([-.019,.013].map(z=>slab(plate,.003,.0008,{seg:8}).translate(0,0,z)),slab(floor,.033,.0008,{seg:8}).translate(0,0,-.003));
+})();
 
 /* ---------- Prestige: plastic case, valve insert, spacer ring ---------- */
 const socket=turn([[.0103,-.050],[.0128,-.050],[.0128,-.036],[.0103,-.036],[.0103,-.050]],[0,0,0],56,.0004);
