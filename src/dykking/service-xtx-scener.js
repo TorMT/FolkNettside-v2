@@ -29,10 +29,10 @@ function remap(made,{glb,rename,drop=[],follow}){
 
 /* ---------- every part on the mat: [x, y, z] of its middle ---------- */
 const LIE={
-  "Hus":[.07,-.08,-.012],
-  "Strips":[-.155,-.092,.055],"Munnstykke":[-.11,-.082,.06],"Eksosdeksel":[0,-.085,.05],"Frontdeksel":[.11,-.092,.06],"Dusjknapp":[.172,-.094,.055],
+  "Hus":[.07,-.047,-.012],
+  "Strips":[-.155,-.092,.055],"Munnstykke":[-.11,-.082,.06],"Eksosdeksel":[0,-.085,.05],"Frontdeksel":[.11,-.045,.06],"Dusjknapp":[.172,-.072,.055],
   "Andretrinnslange":[-.15,-.094,.135],"Slangemutter":[-.11,-.087,.135],"Eksosventil":[-.076,-.094,.135],"Ventilrør":[-.022,-.091,.135],"Arm":[.038,-.095,.135],
-  "Krage":[.064,-.089,.135],"Varmeveksler":[.095,-.082,.135],"Justerratt":[.13,-.084,.135],"Membran":[.172,-.097,.14],
+  "Krage":[.064,-.089,.135],"Varmeveksler":[.095,-.077,.135],"Justerratt":[.13,-.084,.135],"Membran":[.172,-.05,.14],
   "O-ring slange":[-.155,-.091,.19],"O-ring krone XTX":[-.11,-.091,.19],"Krone":[-.085,-.092,.19],"Lavtrykkssete":[-.06,-.094,.19],"Ventil":[-.03,-.093,.19],
   "O-ring ventil XTX":[-.006,-.095,.19],"Fjær":[.012,-.095,.19],"Motvektssylinder":[.036,-.092,.19],"Fjærjustering":[.059,-.094,.19],"Blindstykke":[.08,-.090,.19],
   "Venturispak":[.106,-.085,.19],"Fjærpinne":[.135,-.099,.19],"O-ring ratt":[.165,-.092,.19],"O-ring ventilrør":[-.02,-.09,.225]

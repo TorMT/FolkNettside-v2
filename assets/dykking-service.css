@@ -54,16 +54,21 @@
 }
 /* The model picker above the notes. */
 .dy-service-model{display:grid;gap:8px;margin:14px 0 4px}
-.dy-service-stage{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;align-items:start;padding-top:8px;border-top:1px solid #28313a}
-.dy-service-stage>span{line-height:44px;font-size:15px;font-weight:600;color:#fff}
-.dy-service-stage>div{display:grid;gap:6px}
+.dy-service-stage{border-top:1px solid #28313a}
+.dy-service-stage>summary{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:8px;align-items:center;min-height:52px;cursor:pointer;list-style:none;font-size:15px;color:#aeb9c1}
+.dy-service-stage>summary::-webkit-details-marker{display:none}
+.dy-service-stage>summary strong{font-size:18px;font-weight:600;color:#fff}
+.dy-service-stage>summary i{font-style:normal;padding:8px 14px;border:1px solid #5b6a75;border-radius:999px;color:#fff}
+.dy-service-stage>summary:hover i{border-color:#fff}
+.dy-service-stage[open]>summary i{font-size:0}
+.dy-service-stage[open]>summary i::after{content:"Lukk";font-size:15px}
+.dy-service-stage>summary:focus-visible{outline:2px solid var(--accent,#fff);outline-offset:2px;border-radius:6px}
+.dy-service-stage>div{display:grid;gap:6px;padding:4px 0 12px}
 .dy-service-brand{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:8px;align-items:start}
 .dy-service-brand>span{line-height:44px;font-size:15px;color:#aeb9c1}
 .dy-service-brand>div{display:flex;flex-wrap:wrap;gap:6px}
 .dy-service-model .dy-button{min-height:44px;min-width:60px;padding-left:12px;padding-right:12px}
-/* On phones the stage is a line of its own, so four models of one brand fit beside its name. */
-@media(max-width:520px){.dy-service-stage{grid-template-columns:minmax(0,1fr);gap:2px}.dy-service-stage>span{line-height:28px}
-  .dy-service-brand{grid-template-columns:4.8em minmax(0,1fr)}}
+@media(max-width:520px){.dy-service-brand{grid-template-columns:4.8em minmax(0,1fr)}}
 .dy-service-model .dy-button[aria-pressed="true"]{background:#fff;border-color:#fff;color:#07090c}
 .dy-page .dy-service-model p{margin:0;font-size:14px;color:#aeb9c1;max-width:60ch}
 .dy-page .dy-service-model .dy-service-model-title{font-size:16px;font-weight:600;color:#fff}

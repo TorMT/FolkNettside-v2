@@ -172,7 +172,7 @@ export function mount(root,{del=""}={}){
           // A model named in the address would otherwise come back on reload.
           globalThis.history?.replaceState(history.state,"",`#/dykking/service?del=${guide.id}`);
           start(guide.id);
-          root.querySelector(`[data-${kind}="${id}"]`)?.focus({preventScroll:true});
+          root.querySelector(`[data-${kind}="${id}"]`)?.closest("details")?.querySelector("summary")?.focus({preventScroll:true});
           return;
         }
         if(!button.hasAttribute("data-pause"))return;

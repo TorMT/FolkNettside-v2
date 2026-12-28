@@ -181,8 +181,8 @@ const CUT2=["Hus","Ventilrør","Varmeveksler","Frontdeksel","Justerratt","Blinds
 /* Everything that slides in and out of the housing as one, and how far from mounted it lies on the mat. */
 const TUBE=["Ventilrør","O-ring ventilrør","Krage","Arm","Justerratt","O-ring ratt","Fjærjustering","Fjærpinne","Ventil","Fjær","Motvektssylinder","Lavtrykkssete","Krone"];
 const OUT=[-.035,-.083,.135];
-const MAT2={"Strips":[-.155,-0.092,.055],"Munnstykke":[-.11,-0.082,.06],"Eksosdeksel":[-.005,-0.085,.052],"Frontdeksel":[.11,-0.092,.06],"Dusjknapp":[.172,-0.094,.055],
-  "Membran":[.165,-0.097,.14],"Varmeveksler":[.1,-0.082,.135],"Slangemutter":[-.155,-0.087,.135],"Andretrinnslange":[-.15,-0.077,.0],"O-ring slange":[-.115,-0.088,.135],
+const MAT2={"Strips":[-.155,-0.092,.055],"Munnstykke":[-.11,-0.082,.06],"Eksosdeksel":[-.005,-0.085,.052],"Frontdeksel":[.11,-0.045,.06],"Dusjknapp":[.172,-0.072,.055],
+  "Membran":[.165,-0.05,.14],"Varmeveksler":[.1,-0.077,.135],"Slangemutter":[-.155,-0.087,.135],"Andretrinnslange":[-.15,-0.077,.0],"O-ring slange":[-.115,-0.088,.135],
   "Blindstykke":[.075,-0.090,.19],"Venturispak":[.105,-0.085,.19]};
 /* The small things that come out of the tube, in the front row. */
 const LOOSE={"Krone":[-.082,-0.092,.19],"Lavtrykkssete":[-.056,-0.094,.19],"Ventil":[-.03,-0.093,.19],"Fjær":[0,-0.095,.19],"Motvektssylinder":[.025,-0.092,.19],

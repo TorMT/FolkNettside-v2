@@ -80,11 +80,11 @@ export const extraNotes=(model,second="xtx50")=>[MODELS[model],SECONDS[second]].
 export const rulesOf=(model,second="xtx50")=>[...new Set([MODELS[model],SECONDS[second]].map(item=>item.rule||RULES[item.brand]).filter(Boolean))];
 
 export function selectorHTML(model,second="xtx50"){
-  const stage=(label,map,kind,chosen)=>`<div class="dy-service-stage" role="group" aria-label="${label}"><span>${label}</span><div>${BRANDS.map(brand=>{
+  const stage=(label,map,kind,chosen)=>`<details class="dy-service-stage" name="dy-service-stage"><summary><span>${label}</span><strong>${map[chosen].brand} ${esc(map[chosen].name)}</strong><i>Bytt</i></summary><div>${BRANDS.map(brand=>{
     const own=Object.entries(map).filter(([,item])=>item.brand===brand);
     return own.length?`<div class="dy-service-brand" role="group" aria-label="${label}, ${brand}"><span>${brand}</span><div>${own.map(([id,item])=>
       `<button type="button" class="dy-button" data-${kind}="${id}" aria-pressed="${id===chosen}">${esc(item.name)}</button>`).join("")}</div></div>`:"";
-  }).join("")}</div></div>`;
+  }).join("")}</div></details>`;
   return `<div class="dy-service-model">
     <p class="dy-service-model-title" id="dy-service-model">Din regulator</p>
     ${stage("1. trinn",MODELS,"model",model)}
@@ -145,10 +145,10 @@ addFirst(MK25);
 addFirst(rega("Scubapro",mk17,{edition:"mai 2005",code:"MK17",kits:["mk17"],rule:"Scubapros manual for MK17 er for oppnevnte teknikere med fullt kurs, og uautorisert service er unntatt fra garantien."}));
 addFirst(rega("Aqualung",legend,{edition:"rev. 02/2005",code:"LEG",kits:["legend"],rule:"Aqualungs manual er for teknikere med opplæring fra Aqualung, og uautorisert service er unntatt fra garantien."}));
 addSecond(G260);
-addSecond(ATX);
-addSecond(LEGENDLX);
 addSecond(XTX200);
 addSecond(XTX40);
+addSecond(ATX);
+addSecond(LEGENDLX);
 addSecond(ABYSS);
 addSecond(PRESTIGE);
 addSecond(CALYPSO);
