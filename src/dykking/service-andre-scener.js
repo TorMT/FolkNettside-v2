@@ -43,7 +43,7 @@ export function bench(spec){
     const moving=items.flatMap(item=>[item.parts||[]].flat());
     const bundle=open?spec.bundle.filter(name=>!apart.includes(name)&&!moving.includes(name)&&!laid.includes(name)&&!(name in off)):[];
     // With the exhaust cover off, the block comes up to the case.
-    const lifted=laid.includes(spec.exhaustCover)?{"Klosse":[0,spec.lift,0]}:{};
+    const lifted=laid.includes(spec.exhaustCover)&&!options.without?.includes("Klosse")?{"Klosse":[0,spec.lift,0]}:{};
     return scene(SPEC,{place:lay([...laid,...apart,...moving].filter(name=>!held.includes(name))),off:{...Object.fromEntries(bundle.map(name=>[name,OUT])),...lifted,...off},items,...options});
   };
   return {MODEL,made,lay};
