@@ -8,6 +8,7 @@ import {tekScenes,REPLACED} from "./service-scener-flere.js";
 import {G260} from "./service-g260-scener.js";
 import {ABYSS} from "./service-abyss-scener.js";
 import {PRESTIGE} from "./service-prestige-scener.js";
+import {CALYPSO} from "./service-calypso-scener.js";
 import {MK25} from "./service-mk25-tekst.js";
 import {guidesOf,partsHTMLOf} from "./service-rega.js";
 import * as fsr from "./service-fsr-scener.js";
@@ -137,6 +138,7 @@ addFirst(rega("Aqualung",legend,{edition:"rev. 02/2005",code:"LEG",kits:["legend
 addSecond(G260);
 addSecond(ABYSS);
 addSecond(PRESTIGE);
+addSecond(CALYPSO);
 
 /* The drawings carry the edition of the DST manual. */
 const artOf=guides=>Object.fromEntries(guides.flatMap(guide=>guide.steps).filter(step=>step.art).map(step=>[step.id,step.art]));

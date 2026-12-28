@@ -68,10 +68,11 @@ const pad=turn([[0,-.0497],[.0045,-.0497],[.0048,-.0493],[.0048,-.0443],[0,-.044
 const spr=spring(-.0392,-.0226,.0043,.00062,7),sprShort=spring(-.0373,-.0226,.0043,.00062,7);
 /* The lever: two prongs that straddle the stem, a heel on the end of the valve housing, a paddle under
    the diaphragm. */
-const lever=join(
-  [-1,1].map(k=>join(box(-.018,-.0166,k*.0035-.0009,k*.0035+.0009,-.0098,.009,.0004),
-    tube([V(-.0173,k*.0035,.008),V(-.0164,k*.0035,.0118),V(-.0132,k*.0038,.0136),V(-.0095,k*.0042,.0139)],.0009,{seg:20,side:10}))),
-  box(-.0105,.0135,-.0062,.0062,.0132,.0147,.0006));
+const leverAt=up=>join(
+  [-1,1].map(k=>join(box(-.018,-.0166,k*.0035-.0009,k*.0035+.0009,-.0098,.009+up,.0004),
+    tube([V(-.0173,k*.0035,.008+up),V(-.0164,k*.0035,.0118+up),V(-.0132,k*.0038,.0136+up),V(-.0095,k*.0042,.0139+up)],.0009,{seg:20,side:10}))),
+  box(-.0105,.0135,-.0062,.0062,.0132+up,.0147+up,.0006));
+const lever=leverAt(0),leverCal=leverAt(.0045);
 const washer=turn([[.0024,-.0166],[.0047,-.0166],[.0047,-.0154],[.0024,-.0154],[.0024,-.0166]],[0,0,0],40,.0002);
 const nut=join(hexShape(.00318,.0021,.005,-.0129),turn([[.0021,-.0104],[.0029,-.0104],[.0027,-.0098],[.0021,-.0098],[.0021,-.0104]],[0,0,0],32,.0001));
 /* pressure from the hose: through the connector and the seat, up to the pad */
@@ -213,11 +214,51 @@ await D.write(out("prestige"),[
   ["Eksosventil",flap(-.0427),rubber],["Luke",luke,plastic],["Lukepinne",lukePin,chrome],...hoseNodes,...mouthNodes,...airNodes
 ]);
 
+/* ---------- Calypso / Titan: a square poppet, a venturi knob opposite the hose, a taller front ---------- */
+/* The crown holder: like the connector, with a 19 mm hex. */
+const holderCal=join(
+  turn([[.0045,-.078],[.0072,-.078],[.0072,-.0665],[.0062,-.066],[.0054,-.066],[.0054,-.0525],[.0045,-.052],[.0045,-.078]],[0,0,0],48,.0003),
+  thread(-.0772,-.0675,.0072,.0014,.00045),
+  hexShape(.011,.0054,.0098,-.0611),
+  turn([[.0054,-.0565],[.0084,-.0565],[.0084,-.0548],[.0073,-.0545],[.0073,-.0522],[.0084,-.0519],[.0084,-.050],[.0054,-.050],[.0054,-.0565]],[0,0,0],48,.0002));
+const square=(half,hole,x0,x1)=>{
+  const s=new THREE.Shape([[-half,-half],[half,-half],[half,half],[-half,half]].map(p=>new THREE.Vector2(...p)));
+  if(hole){const h=new THREE.Path();h.absarc(0,0,hole,0,TAU,true);s.holes.push(h)}
+  return slab(s,x1-x0,.0004,{seg:32}).rotateY(PI/2).translate((x0+x1)/2,0,0);
+};
+/* The square poppet and its stem are one part. */
+const poppetCal=join(shaft,square(.0056,0,-.0442,-.0398),
+  square(.0056,.0049,-.0468,-.044));
+const caseCal=join(shell(.0103),socket,spokes(-.0405));
+const knob=join(turn([[0,.0372],[.0054,.0372],[.0054,.0399],[.0046,.04],[.0046,.0422],[.0054,.0423],[.0054,.045],[0,.045]],[0,0,0],40,.0002),
+  turn([[0,.046],[.0105,.046],[.0112,.0475],[.0112,.0535],[.0095,.055],[0,.0553]],[0,0,0],48,.0006),
+  bumps(.0505,.0112,14,.0065,.0016,.002),
+  box(.046,.054,-.0022,.0022,.0105,.0175,.0012),
+  turn([[0,.0448],[.0044,.0448],[.0044,.0462],[0,.0462]],[0,0,0],24,.0001));
+const knobRing=oring(.041,.0051,.00085);
+const clip=arc(.0046,.009,PI/2+.55,PI/2-.55+TAU,-.00045,.00045,.0001).rotateY(PI/2).translate(.0455,0,0);
+const coverCal=join(
+  onZ([[.0235,0],[.0413,0],[.0413,.003],[.036,.0085],[.0265,.0102],[.0235,.007],[.0235,0]],.024,72),
+  onZ([[.0402,0],[.0418,0],[.0418,.0078],[.0402,.0078],[.0402,0]],.0165,72,.0002),
+  [0,1,2].map(i=>{const a=i/3*TAU+PI/2;return at(rbox(.011,.0042,.002,.0008),{p:[Math.cos(a)*.0312,Math.sin(a)*.0312,.0336],r:[0,0,a]})}));
+const buttonCal=join(onZ([[0,.0078],[.019,.0064],[.0222,.0025],[.0222,0],[.0235,0],[.0238,.004],[.019,.0082],[0,.0096],[0,.0078]],.0278,56),onZ([[0,0],[.0035,0],[.0035,.0122],[0,.0122]],.0238,24));
+const membraneCal=membrane.clone().translate(0,0,.005),discCal=disc.clone().translate(0,0,.005);
+const washerCal=onZ([[.0345,0],[.040,0],[.040,.0013],[.0345,.0013],[.0345,0]],.0237,72,.0002);
+/* the cam strap round the mouthpiece */
+const camStrap=join(strap,box(-.0058,.0058,.0188,.0232,-.0412,-.0352,.0012));
+
 /* ---------- tools ---------- */
 /* Working end in the origin, shaft along +X, handle towards -Y. */
 const xx=(profile,seg=40)=>aim(lathe(profile,{seg,round:.0006}),[1,0,0],[0,0,0]);
 const hexKey=(r,short,long)=>tube([V(0,0,0),V(short*.5,0,0),V(short-r*3,0,0),V(short,-r*3,0),V(short,-long*.5,0),V(short,-long,0)],r,{seg:60,side:6});
 const wrench=spanner(.0093,.018,.0062,.085);
+/* the maker's tool 125727: a driver for the crown at one end, a wedge for the lever height */
+const crownDriver=join(turn([[.0024,-.001],[.0038,-.001],[.0038,.012],[0,.012]],[0,0,0],24,.0002),
+  xx([[0,.01],[.0028,.01],[.0028,.052],[.0078,.056],[.0078,.09],[0,.093]]),bumps(.073,.0078,10,.028,.002,.002));
+/* the wedge lies across the rim; its underside is 2.5 mm above it */
+const wedge=join(box(-.0065,.0065,-.046,.046,0,.0032,.0008),[-1,1].map(k=>box(-.0065,.0065,k*.0416-.0016,k*.0416+.0016,-.0025,.0005,.0004)),
+  box(-.0035,.0035,.046,.07,.0004,.0028,.0008));
+const pusher=xx([[0,0],[.0021,0],[.0021,.018],[.006,.022],[.006,.06],[0,.062]]);
 /* a thin nut driver that reaches the locknut through the plug hole */
 const socketDriver=join(turn([[.0032,-.0025],[.0047,-.0025],[.0047,.052],[.0032,.052],[.0032,-.0025]],[0,0,0],32,.0003),
   xx([[0,.05],[.0047,.05],[.0047,.062],[.0085,.066],[.0085,.098],[.006,.102],[0,.103]]),bumps(.082,.0085,10,.028,.002,.002));
@@ -236,11 +277,20 @@ const uPath=[V(0,0,-.064),V(0,-.004,-.086),V(.012,-.02,-.094),V(.022,-.052,-.094
 const column=tube(uPath,.0042,{seg:90,side:12});
 const inside=tube([V(.021,-.048,-.094),V(.026,-.06,-.094),V(.034,-.066,-.094),V(.043,-.06,-.094),V(.046,-.048,-.094),V(.046,-.02,-.094)],.0031,{seg:48,side:10});
 const scale=join(at(rbox(.018,.075,.003,.001),{p:[.062,-.025,-.096]}),Array.from({length:8},(_,i)=>at(rbox(i%2?.006:.01,.0009,.001,.0003),{p:[.058,-.056+i*.0088,-.094]})));
+await D.write(out("calypso"),[
+  ["Hus",caseCal,shellPlastic],["Innsats",insert,{color:"#3b454d",roughness:.5}],["Stamme",poppetCal,{color:"#8d9aa3",metalness:.55,roughness:.4}],
+  ["Kobling",holderCal,chrome],...valveNodes.filter(node=>!["Kobling","Arm"].includes(node[0])),["Arm",leverCal,{color:"#e2e9ee",metalness:.8,roughness:.26}],
+  ["Venturiknott",knob,plastic],["O-ring knott",knobRing,black],["Klips",clip,chrome],
+  ["Deksel",coverCal,shellPlastic],["Dusjknapp",buttonCal,plastic],["Membranring",washerCal,white],["Membran",membraneCal,rubber],["Membranskive",discCal,chrome],
+  ["Eksosventil",flap(-.0427),rubber],["Eksosdeksel",tee,shellPlastic],...hoseNodes,["Munnstykke",mouth,black],["Klemme",camStrap,plastic],...airNodes
+]);
 await D.write(out("mares-verktoy"),[
-  ["Nøkkel 5,5",spanner(.0031,.0062,.0028,.05),grip],["Nøkkel 17",wrench,tool],["Nøkkel 17 til",wrench,tool],["Nøkkel 14",spanner(.0072,.0145,.0058,.08),tool],["Unbrako 5",hexKey(.0027,.045,.062),tool],["Unbrako 4 mm",hexKey(.0022,.04,.058),tool],["Unbrako 6",hexKey(.0033,.045,.065),tool],
+  ["Nøkkel 5,5",spanner(.0031,.0062,.0028,.05),grip],["Nøkkel 17",wrench,tool],["Nøkkel 17 til",wrench,tool],["Nøkkel 14",spanner(.0072,.0145,.0058,.08),tool],["Nøkkel 19",spanner(.0101,.0196,.0066,.092),tool],["Nøkkel 11/16",spanner(.0092,.0178,.0062,.085),tool],
+  ["Seteverktøy",crownDriver,grip],["Armkile",wedge,grip],["Utskyver",pusher,grip],["Unbrako 5",hexKey(.0027,.045,.062),tool],["Unbrako 4 mm",hexKey(.0022,.04,.058),tool],["Unbrako 6",hexKey(.0033,.045,.065),tool],
   ["Pipe 5,5",socketDriver,grip],["Fjærverktøy",holder,grip],["Skrutrekker liten",screwdriver,tool],["Sidekutter",cutter,tool],["Ringnøkkel",ringKey,grip],
   ["Plastverktøy",pick,{color:"#e8e2c8",roughness:.6}],
   ["Sugemåler rør",column,glass],["Sugemåler vann",inside,water],["Sugemåler skala",scale,plastic]
 ]);
 const lb=new THREE.Box3().setFromBufferAttribute(lever.getAttribute("position"));
 console.log("Arm, midt:",lb.getCenter(V()).toArray().map(v=>v.toFixed(4)).join(" "));
+console.log("Arm (Calypso), midt:",new THREE.Box3().setFromBufferAttribute(leverCal.getAttribute("position")).getCenter(V()).toArray().map(v=>v.toFixed(4)).join(" "));
