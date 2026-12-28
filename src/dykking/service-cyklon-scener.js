@@ -206,7 +206,7 @@ export const CYKLON={
   model:GLB,toolModel:TOOLSET,sources:SOURCES,text:()=>TEXT,scenes,says:SAYS,dealers:["cyklon"],toolsSource:"[POS] s. 48–56.",
   steps:{demonter2:["Virker","Deler",...run(1,11)],montere:VALVESTEPS},
   sections:{D1:"Slangen og membranhuset",D6:"Ventilen ut av røret",D9:"Delene i ventilen",D12:"2. trinn (Cyklon): ventilen",D21:"Røret",D24:"Membranhuset",D29:"Tetthetsprøve og slange",D31:"Innstilling"},
-  title:"Demontere 2. trinn (Cyklon)",
+  title:"Demontere 2. trinn (Cyklon 5000 / 300)",
   intro:"Etter Poseidons servicemanual fra 1999, for Cyklon 5000 og Cyklon 300. De er like i oppbygning. Prøvetrykkene er forskjellige, og står ved hvert tall. Høyre og venstre er dykkerens.",
   after:"Vask delene før du setter noe sammen igjen. Se fanen «Vask og O2-rens».",
   together:"Alle O-ringer og gummiplaten byttes (sett 3551). 2. trinnet prøves tett og stilles inn til slutt.",

@@ -5,14 +5,14 @@ import {guidesFor,guideHTML,textOf,pageHTML} from "../src/dykking/service.js";
 import {MODELS,SECONDS,storedSecond} from "../src/dykking/service-modeller.js";
 
 /* Who wrote each source code. The others (DAN, EIGA, CGA, EN ...) are nobody's manual. */
-const MAKER={DST:"Apeks",DSTEK:"Apeks",TX40:"Apeks",XTX:"Apeks",BRUK:"Apeks",FSR:"Apeks",MK25:"Scubapro",MK17:"Scubapro",G260:"Scubapro",LEG:"Aqualung",LEGUS:"Aqualung"};
+const MAKER={DST:"Apeks",DSTEK:"Apeks",TX40:"Apeks",XTX:"Apeks",BRUK:"Apeks",FSR:"Apeks",MK25:"Scubapro",MK17:"Scubapro",G260:"Scubapro",S600:"Scubapro",S600F:"Scubapro",POS:"Poseidon",LEG:"Aqualung",LEGUS:"Aqualung"};
 const codesIn=text=>[...String(text).matchAll(/\[([A-Z0-9]+)\]/g)].map(found=>found[1]).filter(code=>MAKER[code]);
 const words=step=>Object.values(step.text||textOf(step.id)).flat().join(" ");
 const all=Object.keys(MODELS).flatMap(model=>Object.keys(SECONDS).map(second=>[model,second]));
 
-test("there are seven first stages and two second stages, and a Scubapro one starts with the G260",()=>{
+test("there are seven first stages and five second stages, and a Scubapro one starts with the G260",()=>{
   assert.deepEqual(Object.keys(MODELS).sort(),["ds4","dst","fsr","legend","mk17","mk25","tek3"]);
-  assert.deepEqual(Object.keys(SECONDS).sort(),["g260","xtx50"]);
+  assert.deepEqual(Object.keys(SECONDS).sort(),["cyklon","g260","jetstream","s600","xtx50"]);
   for(const model in MODELS)assert.equal(storedSecond(model),MODELS[model].brand==="Scubapro"?"g260":"xtx50",model);
 });
 
@@ -54,8 +54,10 @@ test("each combination has the second stage's own tabs, tests and dealers",()=>{
     const guides=guidesFor(model,second),tab=id=>guides.find(guide=>guide.id===id),name=SECONDS[second].name,at=`${model} ${second}`;
     assert.match(tab("demonter2").title,new RegExp(name),at);
     const ids=tab("sammen").steps.map(step=>step.id);
-    assert.equal(ids.includes("D9"),second==="xtx50",at);
-    assert.equal(ids.includes("D27"),second==="g260",at);
+    // The second stage's own mounting steps, in its own order. The XTX50 has no pack of its own.
+    const pack=SECONDS[second].pack;
+    if(pack){assert.deepEqual(ids.filter(id=>pack.steps.montere.includes(id)),pack.steps.montere,at);assert.equal(ids.filter(id=>/^D\d/.test(id)).length,pack.steps.montere.length,at)}
+    else assert.ok(ids.includes("D9")&&!ids.includes("D27"),at);
     assert.equal(new Set(ids).size,ids.length,`${at}: ${ids}`);
     for(const guide of guides)assert.equal(new Set(guide.steps.map(step=>step.id)).size,guide.steps.length,`${at} ${guide.id}`);
     const shown=guideHTML(tab("sammen"))+guideHTML(tab("demonter1"));
