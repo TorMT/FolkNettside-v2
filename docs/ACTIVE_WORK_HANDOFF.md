@@ -574,4 +574,10 @@ Branch `feat/dykking-deler`: `src/dykking/deler.js` holds shops per part, shown 
 
 ## Parts page — 2026-12-28
 
-Branch `feat/dykking-delesider`: `#/dykking/reservedeler` (nav name Deler) with six tabs, 40 parts, each lit in 3D, with what to check before ordering, shops and a shopping list kept in the browser. Data in `reservedeler-data.js` and `deler.js`. FSR, Legend, MK17, MK25 and G260 are being built on `feat/dykking-regA`, `-regB` and `-regC`, from the makers' manuals read page by page; their kits then get their own 3D here.
+Branch `feat/dykking-delesider`: `#/dykking/reservedeler` (nav name Deler) with six tabs, 40 parts, each lit in 3D, with what to check before ordering, shops and a shopping list kept in the browser. Data in `reservedeler-data.js` and `deler.js`.
+
+## Regulators from three makers — 2026-12-28
+
+Branch `feat/dykking-regC`: `#/dykking/service` has seven first stages (Apeks DST, TEK3, DS4, FSR; Scubapro MK25, MK17; Aqualung Legend) and two second stages (Apeks XTX50, Scubapro G260), in any combination, also from a link: `?del=demonter1&modell=mk25`. A model is one file with its text and scenes plus one line in `service-modeller.js`; the contract stands at the top of that file. Numbers come only from the maker's manual for that model, with the edition named. `tests/dykking-service-kombinasjon.test.mjs` checks that no maker's numbers show under another. The diving pages are in the site search (`src/search/dive-pages.js`), and `#/dykking/oppsett?del=slanger-dobbel` opens the hose guide on a setup.
+
+Not known: the shapes are simplified and not compared with real parts; the editions are from 2003 to 2013; Legend and MK17 show common parts in the wash tab.

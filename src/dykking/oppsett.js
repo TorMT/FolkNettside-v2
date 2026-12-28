@@ -50,7 +50,11 @@ export const GUIDES=[
   {id:"drakt",name:"Passer drakten",title:"Passer tørrdrakten",intro:drakt.INTRO,poster:"bruk-torrdrakt",plain:false,steps:drakt.POINTS.map(draktStep),done:drakt.DONE,end:draktEnd()},
   {id:"virker",name:"Slik virker det",title:"Slik virker det",intro:"Forklaring, ikke montering. Ikke åpne regulatoren selv. Tegningene viser prinsippet.",model:"dykking-dobbel",poster:"dykking-oppsett-dobbel",plain:true,steps:resolveSteps(virker.STEPS)}
 ];
-export const guideOf=id=>GUIDES.find(guide=>guide.id===id)||GUIDES[0];
+/** «slanger-dobbel» opens the hose guide with that setup chosen. */
+export const guideOf=id=>{
+  const setup=slanger.SETUPS.find(item=>id===`slanger-${item.id}`);
+  return setup?slangeGuide(setup.id):GUIDES.find(guide=>guide.id===id)||GUIDES[0];
+};
 
 function stepHTML(step,i,number){
   return `<article class="dy-oppsett-step" data-step="${i}" aria-labelledby="dy-oppsett-h${i}">
