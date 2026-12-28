@@ -1,6 +1,6 @@
 // The printable service tools: what each does, what is measured, and how its solid is made from the numbers.
 // Millimetres, z up as printed. All shapes are drawn here; none is copied from a maker's drawing.
-import {extrude,loft,merge,move,arc,circle,rect,fillet,engrave,textWidth} from "./service-verktoy-mesh.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {extrude,loft,merge,move,arc,circle,rect,fillet,engrave,textWidth} from "./service-verktoy-mesh.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
 
 /** A measurement is taken on the regulator; a choice is just how you want the tool. */
 const measure=(key,label,value,min,max,how,step=.1)=>({key,label,value,min,max,step,how,measured:true});

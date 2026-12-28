@@ -1,14 +1,14 @@
 // Oppsett: how the gear goes together. A guide is its steps in order; the page around them is oppsett-mal.js.
-import {esc} from "./dive-part.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {resolveSteps} from "./montering.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import * as enkel from "./oppsett-enkel.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import * as dobbel from "./oppsett-dobbel.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import * as sidemount from "./oppsett-sidemount.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import * as slanger from "./oppsett-slanger.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import * as plassering from "./oppsett-plassering.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import * as drakt from "./oppsett-drakt.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import * as virker from "./oppsett-virker.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {esc} from "./dive-part.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {resolveSteps} from "./montering.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import * as enkel from "./oppsett-enkel.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import * as dobbel from "./oppsett-dobbel.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import * as sidemount from "./oppsett-sidemount.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import * as slanger from "./oppsett-slanger.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import * as plassering from "./oppsett-plassering.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import * as drakt from "./oppsett-drakt.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import * as virker from "./oppsett-virker.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
 
 const LEAD="Utstyret settes sammen ett steg av gangen, med bilder du kan snu. Dobbeltsett og sidemount krever eget kurs.";
 const NOTES=["Service på regulator, ventil og manifold gjøres av et verksted.","Bruk aldri olje eller fett på utstyr for oksygen.",

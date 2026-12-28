@@ -1,6 +1,6 @@
 // Buoyancy and balance on the technique page. A simple model: one litre of displaced water lifts one kilo.
-import {pressureAt,volumeAt} from "./dive-physics.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {pose} from "./teknikk-dykker.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {pressureAt,volumeAt} from "./dive-physics.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {pose} from "./teknikk-dykker.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
 
 export const NEED_LEAD=7,VEST_MAX=15;
 const round=v=>Math.round(v*1e6)/1e6;

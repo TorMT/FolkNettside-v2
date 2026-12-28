@@ -1,6 +1,6 @@
 // The valve game: the shared diver, tilted by the slider, with a vest large enough to show where the gas is.
-import {diverSVG,toWorld} from "./teknikk-dykker.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {FLAT,VALVES} from "./utstyr-logic.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {diverSVG,toWorld} from "./teknikk-dykker.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {FLAT,VALVES} from "./utstyr-logic.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
 
 /** Where each valve lets gas out, in the diver's own units (x towards the head, y towards the belly). */
 export const VALVE_AT={inflator:[124,4],shoulder:[100,-48],bottom:[32,-36]};

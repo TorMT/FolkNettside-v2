@@ -2,6 +2,7 @@
 // and here together; the 3D for each step is in service-scener.js.
 export const SOURCES={
   DST:["Apeks, DST & UST First Stage, vedlikeholdsmanual AP5824 utg. 3", "https://www.frogkick.nl/files/apeks_maintanance_manual_dst_ust_first_stage_regulator.pdf"],
+  DSTEK:["Apeks, DS, US, TEK3 & Extrair First Stage, vedlikeholdsmanual AP5317 utg. 1", "https://www.frogkick.nl/files/apeks_maintanance_manual_ds_us_tek_extrair_first_stage_regulator.pdf"],
   TX40:["Apeks/Sea Quest, TX40/TX50 DST First Stage, Service & Repair, ©2000 (eldre, amerikansk)", "https://www.pvv.ntnu.no/~olafb/dir-no/library/manuals/apeks_dst-1st.pdf"],
   XTX:["Apeks, XTX Second Stage, vedlikeholdsmanual AP6209 utg. 4, 2006", "https://robertpaauw.mijnweb.site/Pagina/Links/Apeks%20Handleidingen/Apeks%20xtx2%20-%20manual.pdf"],
   BRUK:["Apeks Regulator Owner's Manual, US utg. 12", "https://cdn.shopify.com/s/files/1/0599/3814/4441/files/REDUCED_Apeks_Regulator_Owners_Manual_US_Iss_12.pdf"],

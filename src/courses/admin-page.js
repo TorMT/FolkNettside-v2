@@ -1,7 +1,7 @@
-import {escapeHTML as esc} from "../viewers/utils.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {checkCourseAdmin,saveCourseLabel,deleteCourseLabel} from "../platform/folk-course-admin.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {getFolkAccountSnapshot,initializeFolkAccount} from "../platform/folkside-auth.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {accountMessage} from "../settings/messages.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {escapeHTML as esc} from "../viewers/utils.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {checkCourseAdmin,saveCourseLabel,deleteCourseLabel} from "../platform/folk-course-admin.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {getFolkAccountSnapshot,initializeFolkAccount} from "../platform/folkside-auth.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {accountMessage} from "../settings/messages.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
 
 const ERRORS=[
   [/^FolkNet metadata HTTP (\d+)/,"Tjeneren svarte med en feil (HTTP $1)."],

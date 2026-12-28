@@ -1,9 +1,9 @@
 // Technique: buoyancy, trim, the four kicks and changed conditions, all with one diver in one sea.
-import {partHTML,stageHTML,bindTabs,reducedMotion,num} from "./dive-part.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {volumeAt,pressureAt} from "./dive-physics.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {KICKS,loop,phaseAt,phaseMiddle} from "./teknikk-spark.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {NEED_LEAD,POSES,TASK,airToHover,balance,drift,driftState,fill,holdTask,netLift,swing} from "./teknikk-fysikk.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {buoySVG,trimSVG,kickSVG,conditionSVG} from "./teknikk-tegning.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {partHTML,stageHTML,bindTabs,reducedMotion,num} from "./dive-part.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {volumeAt,pressureAt} from "./dive-physics.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {KICKS,loop,phaseAt,phaseMiddle} from "./teknikk-spark.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {NEED_LEAD,POSES,TASK,airToHover,balance,drift,driftState,fill,holdTask,netLift,swing} from "./teknikk-fysikk.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {buoySVG,trimSVG,kickSVG,conditionSVG} from "./teknikk-tegning.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
 
 const n=v=>Math.round(v*10)/10;
 const slider=(name,label,min,max,step,value)=>`<label class="dy-control"><span>${label} <output data-out="${name}"></output></span><input type="range" data-in="${name}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
@@ -281,7 +281,7 @@ export function mount(root,{del=""}={}){
   wake();
 
   // The drawing stays until the 3D picture is ready, and for good if it never is.
-  import("./teknikk-scene.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0").then(async module=>{
+  import("./teknikk-scene.js?v=4765c12418da706e530dab12d03c74bd8ec75cae").then(async module=>{
     if(stopped)return;
     const created=await module.createStage(canvas,{shift:()=>narrow.matches?0:Math.min(canvas.clientWidth<1100?.24:.16,page.querySelector(".dy-s-body").getBoundingClientRect().right/canvas.clientWidth/2+.02),lost:()=>{view?.dispose();view=null;stage.classList.remove("is-live");draw()}});
     if(stopped)return created.dispose();

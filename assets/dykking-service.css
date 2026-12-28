@@ -51,6 +51,19 @@
   .dy-service-fields{grid-template-columns:1fr 1fr}
   .dy-service-form label,.dy-service-measured tr{break-inside:avoid}
 }
+/* The model picker above the notes. */
+.dy-service-model{display:grid;gap:8px;margin:14px 0 4px}
+.dy-service-model div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.dy-service-model span{min-width:4.5em;font-size:15px;color:#aeb9c1}
+.dy-service-model .dy-button{min-height:44px;min-width:64px}
+.dy-service-model .dy-button[aria-pressed="true"]{background:#fff;border-color:#fff;color:#07090c}
+.dy-page .dy-service-model p{margin:0;font-size:14px;color:#aeb9c1;max-width:60ch}
+.dy-page .dy-service-model .dy-service-model-title{font-size:16px;font-weight:600;color:#fff}
+.dy-page .dy-service-parts{display:block}
+.dy-service-parts>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 32px}
+.dy-service-parts h4{margin:8px 0 4px;font-size:16px}.dy-service-parts .is-byttes h4{color:#ff8a7a}
+.dy-service-parts ul{margin:0;padding-left:20px}.dy-service-parts li{margin:3px 0}
+@media print{.dy-page-service .dy-service-model{display:none!important}}
 /* The printable tools (service-verktoy.js). */
 .dy-service-vk{display:grid;gap:16px;padding-bottom:30px}
 .dy-service-vk-notice{border-left:3px solid var(--accent);padding:2px 0 2px 14px}
@@ -71,3 +84,5 @@
 .dy-service-vk-print dt{font-size:14px;color:var(--ink-3)}.dy-service-vk-print dd{margin:2px 0 0;max-width:60ch}
 .dy-service-vk-get .dy-button:disabled{opacity:.4;cursor:default}
 .dy-service-vk h3{margin:6px 0 0;font-size:22px;font-weight:500}
+/* The mat fills this picture, so it needs a longer fade. */
+.dy-page-service .dy-oppsett-stage[data-vk-stage]:not(.is-picture) canvas{-webkit-mask-image:linear-gradient(transparent,#000 20%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 20%,#000 82%,transparent)}

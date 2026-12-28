@@ -1,14 +1,14 @@
 // The service guide for the club's own regulators (Apeks DST and XTX50): the page of Vedlikehold and Oppsett,
 // with the text of service-tekst.js, the 3D of service-scener.js and the drawings of service-art.js.
-import {esc} from "./dive-part.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {TEXT,SOURCES,FAULTS,STOP,UNKNOWN} from "./service-tekst.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {SCENES} from "./service-scener.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {ART} from "./service-art.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import * as skjema from "./service-skjema.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import * as utskrift from "./service-verktoy.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {esc} from "./dive-part.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {TEXT,SOURCES,FAULTS,STOP,UNKNOWN} from "./service-tekst.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {MODELS,storedModel,storeModel,leadOf,selectorHTML,partsHTML,forModel} from "./service-modeller.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {SCENES} from "./service-scener.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {ART} from "./service-art.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import * as skjema from "./service-skjema.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import * as utskrift from "./service-verktoy.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
 
-const LEAD="Apeks DST og XTX50: ta fra hverandre, vaske, sette sammen og prøve.";
 export const NOTES=[
   "For deg med opplæring, sammen med servicemanualen og servicesettet til akkurat din modell.",
   "Regulatoren holder deg i live: er du i tvil, stopp.",
@@ -41,7 +41,7 @@ export const OWN={
 };
 export const textOf=id=>({...TEXT[id],...OWN[id]});
 
-const EDITION={DST:"AP5824 utg. 3",TX40:"TX40-manualen (2000)",XTX:"AP6209 utg. 4",BRUK:"brukerhåndboken"};
+const EDITION={DST:"AP5824 utg. 3",DSTEK:"AP5317 utg. 1",TX40:"TX40-manualen (2000)",XTX:"AP6209 utg. 4",BRUK:"brukerhåndboken"};
 const clean=value=>String(value).replace(/\[([A-Z0-9]+)\]/g,(_,code)=>EDITION[code]||code).replace("(se C10)","(se C10 og manualen)");
 
 const art=(name,paused=true)=>`${ART[name]}${paused?`<button type="button" class="dy-button dy-service-pause" data-pause aria-pressed="false">Pause</button>`:""}`;
@@ -76,14 +76,16 @@ export const GUIDES=[
   {id:"utskrift",name:"Skriv ut verktøy",model:FIRST,poster:FIRST,custom:utskrift,steps:[]},
   {id:"skjema",name:"Serviceskjema",model:FIRST,poster:FIRST,custom:skjema,steps:[]}
 ];
-export const guideOf=id=>GUIDES.find(guide=>guide.id===id)||GUIDES[0];
+/** The tabs as they read for one model of first stage. */
+export const guidesFor=model=>forModel(GUIDES,model);
+export const guideOf=(id,guides=GUIDES)=>guides.find(guide=>guide.id===id)||guides[0];
 
 const line=(cls,label,value)=>value?`<p class="dy-oppsett-${cls}">${label?`<strong>${label}</strong> `:""}${esc(clean(value))}</p>`:"";
 const list=items=>`<ul class="dy-oppsett-after">${items.map(item=>`<li>${esc(clean(item))}</li>`).join("")}</ul>`;
 function stepHTML(step,i){
-  const text=textOf(step.id);
+  const text=step.text||textOf(step.id);
   return `<article class="dy-oppsett-step" data-step="${i}" aria-labelledby="dy-service-h${i}">
-    <h3 id="dy-service-h${i}"><b>${step.id}</b> ${esc(text.navn)}</h3>
+    <h3 id="dy-service-h${i}">${step.id==="Deler"?"":`<b>${step.id}</b> `}${esc(text.navn)}</h3>
     ${line("do","",text.gjor)}
     ${Array.isArray(text.se)?`<p class="dy-oppsett-check"><strong>Verktøy</strong></p>${list(text.se)}`:line("check","Sjekk",text.se)}
     ${line("wrong","Vanlig feil",text.feil)}${line("why","",text.merk)}
@@ -93,33 +95,56 @@ function stepHTML(step,i){
 }
 /** The source codes named in the steps of a tab, written out with links. */
 export function sourcesOf(guide){
-  const named=guide.steps.map(step=>textOf(step.id).kilde||"").join(" ");
-  const codes=Object.keys(SOURCES).filter(code=>guide.custom?["XTX","DST",...guide.id==="skjema"?["DAN"]:[],"BRUK"].includes(code):named.includes(`[${code}]`));
+  const named=[...guide.steps.map(step=>(step.text||textOf(step.id)).kilde||""),...guide.faults?(guide.faultRows||FAULTS).map(row=>row[3]):[]].join(" ");
+  const codes=Object.keys(SOURCES).filter(code=>guide.custom?(guide.codes||["XTX","DST","DAN","BRUK"]).includes(code)&&(code!=="DAN"||guide.id==="skjema"):named.includes(`[${code}]`));
   return `<section class="dy-oppsett-end dy-service-sources"><h3>Kilder</h3><p>Sidetall er de manualen selv oppgir. Sjekk at utgaven passer din modell og årgang.</p>
     <ul>${codes.map(code=>`<li><b>${code}</b> <a href="${esc(SOURCES[code][1])}" target="_blank" rel="noopener">${esc(SOURCES[code][0])}</a></li>`).join("")}</ul></section>`;
 }
-const unknownHTML=()=>`<section class="dy-oppsett-end"><h3>Dette er ikke bekreftet</h3>${list(UNKNOWN)}</section>`;
-const faultsHTML=()=>`<section class="dy-oppsett-end"><h3>Vanlige feil</h3><table class="dy-oppsett-table"><thead><tr>${["Symptom","Sannsynlig årsak","Hva du gjør","Kilde"].map(name=>`<th scope="col">${name}</th>`).join("")}</tr></thead>
-    <tbody>${FAULTS.map(row=>`<tr>${row.map((cell,i)=>i?`<td>${esc(i===3?cell.replace(/[[\]]/g,""):clean(cell))}</td>`:`<th scope="row">${esc(cell)}</th>`).join("")}</tr>`).join("")}</tbody></table></section>
-  <section class="dy-oppsett-end"><h3>Stopp og lever til verksted</h3>${list(STOP)}</section>`;
+const unknownHTML=guide=>`<section class="dy-oppsett-end"><h3>Dette er ikke bekreftet</h3>${list(guide.unknown||UNKNOWN)}</section>`;
+const faultsHTML=guide=>`<section class="dy-oppsett-end"><h3>Vanlige feil</h3><table class="dy-oppsett-table"><thead><tr>${["Symptom","Sannsynlig årsak","Hva du gjør","Kilde"].map(name=>`<th scope="col">${name}</th>`).join("")}</tr></thead>
+    <tbody>${(guide.faultRows||FAULTS).map(row=>`<tr>${row.map((cell,i)=>i?`<td>${esc(i===3?cell.replace(/[[\]]/g,""):clean(cell))}</td>`:`<th scope="row">${esc(cell)}</th>`).join("")}</tr>`).join("")}</tbody></table></section>
+  <section class="dy-oppsett-end"><h3>Stopp og lever til verksted</h3>${list(guide.stopRows||STOP)}</section>`;
 const BACK=`<p class="dy-service-link"><a class="dy-link" href="#/dykking/vedlikehold?del=service">Årlig service: hva byttes, og hva det betyr for deg</a></p>`;
 
 const stepsHTML=guide=>`<header class="dy-oppsett-intro"><h2>${esc(guide.title)}</h2><p>${esc(guide.intro)}</p></header>
   ${guide.steps.map((step,i)=>`${step.section?`<h3 class="dy-oppsett-section">${esc(step.section)}</h3>`:""}${stepHTML(step,i)}`).join("")}
   ${guide.after?`<p class="dy-oppsett-done">${esc(guide.after)}</p>`:""}`;
-const endHTML=guide=>`${guide.faults?faultsHTML():""}${guide.id==="vask"||guide.faults?unknownHTML():""}${sourcesOf(guide)}<section class="dy-oppsett-end"><h3>Hører sammen med</h3>${BACK}</section>`;
+const endHTML=guide=>`${guide.parts?partsHTML(guide.parts):""}${guide.faults?faultsHTML(guide):""}${guide.id==="vask"||guide.faults?unknownHTML(guide):""}${sourcesOf(guide)}<section class="dy-oppsett-end"><h3>Hører sammen med</h3>${BACK}</section>`;
 export const guideHTML=guide=>guide.custom?guide.custom.html()+sourcesOf(guide):stepsHTML(guide)+endHTML(guide);
 const render=guide=>({main:stepsHTML(guide),end:endHTML(guide)});
-skjema.setEnd(()=>sourcesOf(guideOf("skjema")));
-
 export function pageHTML(del=""){
-  return guidePageHTML({id:"service",title:"Service på regulator",lead:LEAD,notes:NOTES,guides:GUIDES,guide:guideOf(del),render});
+  const model=storedModel(),guides=guidesFor(model);
+  skjema.setEnd(()=>sourcesOf(guideOf("skjema",guides)));
+  return guidePageHTML({id:"service",title:"Service på regulator",lead:leadOf(model),actions:selectorHTML(model),notes:NOTES,guides,guide:guideOf(del,guides),render});
 }
+/* ?del= may also name a model, alone or before a tab: ds4, tek3-demonter1. */
 export function mount(root,{del=""}={}){
-  return mountGuidePage(root,{id:"service",del,guides:GUIDES,guideOf,render,
-    onClick(button,{page}){
-      if(!button.hasAttribute("data-pause"))return;
-      const paused=page.classList.toggle("is-paused");
-      button.setAttribute("aria-pressed",String(paused));button.textContent=paused?"Spill av":"Pause";
-    }});
+  const [first,...rest]=del.split("-");
+  if(MODELS[first]){
+    storeModel(first);del=rest.join("-");
+    const old=root.querySelector(".dy-page");
+    old.outerHTML=pageHTML(del);
+  }
+  let cleanup=null;
+  const start=del=>{
+    const guides=guidesFor(storedModel());
+    cleanup=mountGuidePage(root,{id:"service",del,guides,guideOf:id=>guideOf(id,guides),render,
+      onClick(button,{page,guide}){
+        if(button.dataset.model){
+          // The whole page follows the model, so it is written out again on the same tab.
+          const model=button.dataset.model;
+          if(model===storedModel())return;
+          storeModel(model);cleanup();
+          page.outerHTML=pageHTML(guide.id);
+          start(guide.id);
+          root.querySelector(`[data-model="${model}"]`)?.focus({preventScroll:true});
+          return;
+        }
+        if(!button.hasAttribute("data-pause"))return;
+        const paused=page.classList.toggle("is-paused");
+        button.setAttribute("aria-pressed",String(paused));button.textContent=paused?"Spill av":"Pause";
+      }});
+  };
+  start(del);
+  return ()=>cleanup();
 }

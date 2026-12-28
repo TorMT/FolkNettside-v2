@@ -1,14 +1,14 @@
 // Animated drills for the training sessions: mountDrills(root) fills every [data-dy-drill] with a scene,
 // a row of steps and controls. The drills themselves are pure and live in the other driller files.
-import {animate,reducedMotion,esc} from "./dive-part.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {compile,stateAt,moveSeconds,ease,water,bed,n1} from "./driller-core.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {gass} from "./driller-gass.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {smb} from "./driller-smb.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {maske} from "./driller-maske.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {pust,linje,stjerne,trim,flutter,frosk,ventil} from "./driller-andre.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {fristrom,vestfyll} from "./driller-noed.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {REDNING} from "./driller-redning.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
-import {LEDELSE} from "./driller-ledelse.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0";
+import {animate,reducedMotion,esc} from "./dive-part.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {compile,stateAt,moveSeconds,ease,water,bed,n1} from "./driller-core.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {gass} from "./driller-gass.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {smb} from "./driller-smb.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {maske} from "./driller-maske.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {pust,linje,stjerne,trim,flutter,frosk,ventil} from "./driller-andre.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {fristrom,vestfyll} from "./driller-noed.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {REDNING} from "./driller-redning.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {LEDELSE} from "./driller-ledelse.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
 
 export const DRILLS=[pust,linje,smb,stjerne,trim,flutter,frosk,ventil,maske,gass,fristrom,vestfyll,...REDNING,...LEDELSE].map(drill=>({...drill,
   variants:(drill.variants||[{id:"riktig",name:"Riktig",base:drill.base,steps:drill.steps}])
@@ -226,7 +226,7 @@ function mountPlayer(host){
       player.querySelector(".dy-driller-mode")?.remove();
     };
     try{
-      const module=await import("./driller3d.js?v=ac2fe7f065135a221544403e917bd67784e1f2e0");
+      const module=await import("./driller3d.js?v=4765c12418da706e530dab12d03c74bd8ec75cae");
       const made=await module.createView(canvas,drill.id,{lost:failed=>{
         if(failed){fail();anim?.setPaused(paused&&line.settled)}
         else {drop3d();render()}
