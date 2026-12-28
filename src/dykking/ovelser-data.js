@@ -1,7 +1,7 @@
 // The eight sessions for P1, written in our own words. The course slides are only linked, never copied.
 // Depths for sessions 3 to 8 are our choice where the source gave none; docs/DYKKING_PLAN.md says to check facts.
-import {SESSIONS_P2} from "./ovelser-p2.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import {SESSIONS_P3} from "./ovelser-p3.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {SESSIONS_P2} from "./ovelser-p2.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {SESSIONS_P3} from "./ovelser-p3.js?v=26aac752a8980b550002c8b2546956192624adba";
 
 export const SOURCE={
   url:"https://slides.com/norgesdykkeforbund/niva-1-8fd1b1/fullscreen",

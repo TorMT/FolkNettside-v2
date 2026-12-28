@@ -1,17 +1,18 @@
 // Repair of the dry suit: finding the leak and fixing it, the page of Vedlikehold and Oppsett with
 // the steps and 3D scenes of the drakt-*.js files.
-import {esc} from "./dive-part.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import * as finn from "./drakt-finn.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import * as hull from "./drakt-hull.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import * as hand from "./drakt-mansjett.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import * as hals from "./drakt-hals.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import * as zip from "./drakt-glidelas.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import * as valves from "./drakt-ventil.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import * as gloves from "./drakt-hansker.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import * as feet from "./drakt-sokk.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import * as logg from "./drakt-logg.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import {SOURCES} from "./drakt-kilder.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {esc} from "./dive-part.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=26aac752a8980b550002c8b2546956192624adba";
+import * as finn from "./drakt-finn.js?v=26aac752a8980b550002c8b2546956192624adba";
+import * as hull from "./drakt-hull.js?v=26aac752a8980b550002c8b2546956192624adba";
+import * as hand from "./drakt-mansjett.js?v=26aac752a8980b550002c8b2546956192624adba";
+import * as hals from "./drakt-hals.js?v=26aac752a8980b550002c8b2546956192624adba";
+import * as zip from "./drakt-glidelas.js?v=26aac752a8980b550002c8b2546956192624adba";
+import * as valves from "./drakt-ventil.js?v=26aac752a8980b550002c8b2546956192624adba";
+import * as gloves from "./drakt-hansker.js?v=26aac752a8980b550002c8b2546956192624adba";
+import * as feet from "./drakt-sokk.js?v=26aac752a8980b550002c8b2546956192624adba";
+import * as logg from "./drakt-logg.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {SOURCES} from "./drakt-kilder.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {dealersHTML} from "./deler.js?v=26aac752a8980b550002c8b2546956192624adba";
 
 const LEAD="Finn lekkasjen, reparer den og prøv drakta. Ett steg av gangen, med bilder du kan snu.";
 export const NOTES=[
@@ -64,7 +65,7 @@ const BACK=`<section class="dy-oppsett-end"><h3>Hører sammen med</h3>
 const stepsHTML=guide=>`<header class="dy-oppsett-intro"><h2>${esc(guide.title)}</h2><p>${esc(guide.intro)}</p>${guide.warning?`<p class="dy-drakt-warning">${esc(guide.warning)}</p>`:""}
     ${guide.tools?`<p class="dy-drakt-need">Dette trenger du</p>${list(guide.tools)}`:""}</header>
   ${guide.steps.map((step,i)=>`${step.section?`<h3 class="dy-oppsett-section">${esc(step.section)}</h3>`:""}${stepHTML(step,i)}`).join("")}`;
-const endHTML=guide=>`${(guide.blocks||[]).map(blockHTML).join("")}${sourcesOf(guide)}${BACK}`;
+const endHTML=guide=>`${(guide.blocks||[]).map(blockHTML).join("")}${dealersHTML(guide.steps.map(step=>step.parts))}${sourcesOf(guide)}${BACK}`;
 export const guideHTML=guide=>guide.custom?guide.custom.html()+guide.custom.endHTML():stepsHTML(guide)+endHTML(guide);
 const render=guide=>({main:stepsHTML(guide),end:endHTML(guide)});
 

@@ -1,5 +1,6 @@
 /* #/dykking/service (src/dykking/service.js): the page of Vedlikehold, with drawings and a record to print. */
 @import url("./dykking-vedlikehold.css");
+@import url("./dykking-deler.css");
 .dy-page-service .dy-oppsett-step h3 b{font-size:14px}
 .dy-page .dy-service-from{margin:6px 0 0;font-size:14px;color:#8d9aa3}
 .dy-page .dy-oppsett-notes{max-width:60ch}

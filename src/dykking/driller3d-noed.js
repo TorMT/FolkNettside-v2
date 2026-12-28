@@ -1,8 +1,8 @@
 // A free flow and a wing that fills itself, in 3D. The texts come from driller-noed.js.
-import {diver,at,hand,look,cam,SUITS,comma} from "./driller3d-felles.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import {mirror} from "./driller3d-spark.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import {createInflator} from "./driller3d-dybde.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import {createArrow,createMarks} from "./driller3d-effekt.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {diver,at,hand,look,cam,SUITS,comma} from "./driller3d-felles.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {mirror} from "./driller3d-spark.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {createInflator} from "./driller3d-dybde.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {createArrow,createMarks} from "./driller3d-effekt.js?v=26aac752a8980b550002c8b2546956192624adba";
 
 const bent=[.11,-.01,-.495,.1,.3,-.52,0,.2,-.98,0,.98,.2,0];
 const apart=[.22,-.01,-.47,.37,.05,-.735,.45,0,-.89,0,1,0,0];

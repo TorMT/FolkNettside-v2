@@ -1,7 +1,7 @@
 // The one scene of the first aid page. A frame says what to show; the numbers of the pose glide from where
 // they are to where the frame wants them. Metres, Y up, the floor is the top of a quay at y=0.
-import {createDiver,loadThree} from "./dykker3d.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import {createManikin,createQuay,legsFor,showGear,DEPTH} from "./driller3d-redning-scene.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {createDiver,loadThree} from "./dykker3d.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {createManikin,createQuay,legsFor,showGear,DEPTH} from "./driller3d-redning-scene.js?v=26aac752a8980b550002c8b2546956192624adba";
 
 const MODEL=new URL("../../assets/models/dykking-oksygen.glb",import.meta.url).href;
 const HELPER={suit:"#31617a",panel:"#24475a",fins:"#222222"},PATIENT={suit:"#9a5440",panel:"#6d3b2e",fins:"#222222"};

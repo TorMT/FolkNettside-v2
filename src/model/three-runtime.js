@@ -1,6 +1,6 @@
 // three.js for every viewer except the project scenes, served from this site (src/vendor/three/README.md).
 let promise;
-const load=()=>promise??=import("../vendor/three/three-full.min.js?v=4765c12418da706e530dab12d03c74bd8ec75cae").catch(error=>{promise=undefined;throw error});
+const load=()=>promise??=import("../vendor/three/three-full.min.js?v=26aac752a8980b550002c8b2546956192624adba").catch(error=>{promise=undefined;throw error});
 
 export async function getThreeRuntime(){
   const THREE=await load();

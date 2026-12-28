@@ -1,13 +1,14 @@
 // The service guide for the club's own regulators (Apeks DST and XTX50): the page of Vedlikehold and Oppsett,
 // with the text of service-tekst.js, the 3D of service-scener.js and the drawings of service-art.js.
-import {esc} from "./dive-part.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import {TEXT,SOURCES,FAULTS,STOP,UNKNOWN} from "./service-tekst.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import {MODELS,storedModel,storeModel,leadOf,selectorHTML,partsHTML,forModel} from "./service-modeller.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import {SCENES} from "./service-scener.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import {ART} from "./service-art.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import * as skjema from "./service-skjema.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
-import * as utskrift from "./service-verktoy.js?v=4765c12418da706e530dab12d03c74bd8ec75cae";
+import {esc} from "./dive-part.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {TEXT,SOURCES,FAULTS,STOP,UNKNOWN} from "./service-tekst.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {MODELS,storedModel,storeModel,leadOf,selectorHTML,partsHTML,forModel} from "./service-modeller.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {SCENES} from "./service-scener.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {dealersHTML,SERVICE_INTRO,SERVICE_PARTS} from "./deler.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {ART} from "./service-art.js?v=26aac752a8980b550002c8b2546956192624adba";
+import * as skjema from "./service-skjema.js?v=26aac752a8980b550002c8b2546956192624adba";
+import * as utskrift from "./service-verktoy.js?v=26aac752a8980b550002c8b2546956192624adba";
 
 export const NOTES=[
   "For deg med opplæring, sammen med servicemanualen og servicesettet til akkurat din modell.",
@@ -109,7 +110,7 @@ const BACK=`<p class="dy-service-link"><a class="dy-link" href="#/dykking/vedlik
 const stepsHTML=guide=>`<header class="dy-oppsett-intro"><h2>${esc(guide.title)}</h2><p>${esc(guide.intro)}</p></header>
   ${guide.steps.map((step,i)=>`${step.section?`<h3 class="dy-oppsett-section">${esc(step.section)}</h3>`:""}${stepHTML(step,i)}`).join("")}
   ${guide.after?`<p class="dy-oppsett-done">${esc(guide.after)}</p>`:""}`;
-const endHTML=guide=>`${guide.parts?partsHTML(guide.parts):""}${guide.faults?faultsHTML(guide):""}${guide.id==="vask"||guide.faults?unknownHTML(guide):""}${sourcesOf(guide)}<section class="dy-oppsett-end"><h3>Hører sammen med</h3>${BACK}</section>`;
+const endHTML=guide=>`${guide.parts?partsHTML(guide.parts):""}${dealersHTML(SERVICE_PARTS[guide.id]||[],SERVICE_INTRO)}${guide.faults?faultsHTML(guide):""}${guide.id==="vask"||guide.faults?unknownHTML(guide):""}${sourcesOf(guide)}<section class="dy-oppsett-end"><h3>Hører sammen med</h3>${BACK}</section>`;
 export const guideHTML=guide=>guide.custom?guide.custom.html()+sourcesOf(guide):stepsHTML(guide)+endHTML(guide);
 const render=guide=>({main:stepsHTML(guide),end:endHTML(guide)});
 export function pageHTML(del=""){
