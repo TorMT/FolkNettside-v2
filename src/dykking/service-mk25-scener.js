@@ -275,10 +275,14 @@ for(const id of ["E1","E2","E3","E4","E6","E7","E8","E9","E10","E12","E13","E15"
     const height=name==="Hus"?.0538:SIZE[now]?.[1];
     if(at&&height)made.place[now]=[at[0],at[1]-was+height/2,at[2]];
   }
+  // The guide gives no cleaning time, so the tank shows none.
+  if(id==="E3"||id==="E7"){made.have=made.have.filter(name=>name!=="UL tall");if(id==="E3")made.tag=[{part:"UL skjerm",text:"Tid fra databladet"}]}
   out[id]=made;
 }
 out.E5=still({keep:RED,red:["Knivegg","Flate seteboring"],cam:{az:0,el:6,box:[[.0,-.04,-.01],[.056,.02,.01]]},tag:[{part:"Høytrykkssete",text:"Her varmes oksygenet opp"}]});
 
+/* The section is cut at the axis, so a part that goes to or from the mat is shown whole; cut, it would vanish. */
+for(const made of Object.values(out))if(made.cut&&made.place)made.cut=made.cut.filter(name=>!made.place[name]);
 /* These parts are small: the camera may come much closer than it does for the other stages. */
 for(const made of Object.values(out))if(made.cam&&!made.layout)made.cam={...made.cam,min:made.cam.min??.17};
 export const MK25_SCENES=out;

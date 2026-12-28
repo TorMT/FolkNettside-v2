@@ -173,7 +173,7 @@ function guidesOf(guides){
   /* The second stage is the XTX50: those steps and scenes are the ones of the other models. */
   const second=own.sammen.steps.filter(one=>/^D\d/.test(one.id)).map((one,i)=>({...one,section:i?undefined:"2. trinn (XTX50)",
     ...one.id==="D16"?{text:{...TEXT.D16,merk:"MK25 kan etter sin veiledning stå på 8,6–10 bar. XTX50 vil ha 9,5 ±0,5 bar: still MK25 innenfor begge."}}:{}}));
-  const F3=own.sammen.steps.find(one=>one.id==="F3"),F5=own.sammen.steps.find(one=>one.id==="F5");
+  const F3=own.sammen.steps.find(one=>one.id==="F3");
   const common={sources:SOURCES,codes:["MK25","XTX","DAN","BRUK"],faultRows:FAULTS.filter(row=>!/DST|TX40/.test(row[3])),stopRows:STOP_ROWS,unknown:UNKNOWN,
     faultsNote:"MK25: Scubapros veiledning har ingen feiltabell. Radene under gjelder 2. trinn (XTX50).",model:GLB,poster:GLB};
   const tabs={
@@ -185,7 +185,7 @@ function guidesOf(guides){
       steps:run("E",1,17).map(id=>({...stepOf(id,{E1:"Vanlig servicevask",E5:"Oksygenvask",E15:"Grenser for oksygen"}[id]),
         ...id==="E11"||id==="E17"?{art:own.vask.steps.find(one=>one.id===id).art}:{}}))},
     sammen:{intro:"Tynn hinne Christo-Lube på nye O-ringer, tørk av det som synes. Momentene i 1. trinn er fra Scubapros veiledning fra 2003.",
-      steps:[...run("M",1,16).map(id=>stepOf(id,{M1:"1. trinn (MK25)"}[id])),...second,stepOf("F1","Sluttprøve"),stepOf("F2"),F3,stepOf("F4"),F5,stepOf("F6")],extra:CLEAN_LINK,dealers:["apeks2","o2fett"]},
+      steps:[...run("M",1,16).map(id=>stepOf(id,{M1:"1. trinn (MK25)"}[id])),...second,stepOf("F1","Sluttprøve"),stepOf("F2"),F3,stepOf("F4"),stepOf("F5"),stepOf("F6")],extra:CLEAN_LINK,dealers:["apeks2","o2fett"]},
     skjema:{custom:{...skjema,viewHTML:()=>`<div class="dy-oppsett-stage"><div class="dy-oppsett-art">${COMPARE}</div></div>`}}
   };
   /* The printable tools are made for the Apeks regulators, so that tab is not here. */
