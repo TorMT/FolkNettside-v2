@@ -1,12 +1,12 @@
 // The parts page (reservedeler.js): one entry per part, with what to check before ordering. Shops for the
 // parts the guides name are in deler.js; the rest are here. Seen in search results 28.12.2026, without prices.
-import {PARTS} from "./deler.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {SCENES} from "./service-scener.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {MK25_SCENES} from "./service-mk25-scener.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {scenes as mk17} from "./service-mk17-scener.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {scenes as legend} from "./service-legend-scener.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {G260} from "./service-g260-scener.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {GUIDES as DRAKT} from "./drakt.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {PARTS} from "./deler.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {SCENES} from "./service-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {MK25_SCENES} from "./service-mk25-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {scenes as mk17} from "./service-mk17-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {scenes as legend} from "./service-legend-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {G260} from "./service-g260-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {GUIDES as DRAKT} from "./drakt.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
 
 const at=(shop,url)=>[shop,url];
 const DOBBEL="dykking-dobbel",SMALL="dykking-vedlikehold-smaating",FINS="dykking-maske-finner",TANK="dykking-vedlikehold-flaske";

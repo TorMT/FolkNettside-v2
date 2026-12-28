@@ -1,5 +1,5 @@
 // The vest seen from the front. The wearer's left side is to the right in the picture.
-import {VEST_BOX,VEST_PARTS} from "./utstyr-data.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {VEST_BOX,VEST_PARTS} from "./utstyr-data.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
 
 const n=value=>Math.round(value*10)/10;
 /** Outline of the wing. k is how full it is, 0 to 1. */

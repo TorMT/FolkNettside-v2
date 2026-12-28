@@ -1,7 +1,7 @@
 // The text of the Poseidon Jetstream second stage, in own words from Poseidon's service manual of 1999
 // (read page by page, 28.12.2026). Page numbers are those of the manual's list of contents.
-import {step} from "./service-andre-felles.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {SOURCES} from "./service-cyklon-tekst.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {step} from "./service-andre-felles.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {SOURCES} from "./service-cyklon-tekst.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
 export {SOURCES};
 
 const PARTS_="[POS] s. 8–14.",OFF="[POS] s. 9–10.",CHECK="[POS] s. 11.",ON="[POS] s. 12–14.",TEST="[POS] s. 41.",DATA="[POS] s. 6.";

@@ -1,9 +1,9 @@
 // The frame Oppsett and Vedlikehold share: the guides are tabs, the steps are read to the left and one scene
 // to the right (on top on phones) follows the step in the middle of the screen.
-import {partHTML,stageHTML,bindTabs,esc,reducedMotion} from "./dive-part.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {loadThree} from "./dykker3d.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {createMontering} from "./montering.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {loadBruk} from "./oppsett-bruk.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {partHTML,stageHTML,bindTabs,esc,reducedMotion} from "./dive-part.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {loadThree} from "./dykker3d.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {createMontering} from "./montering.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {loadBruk} from "./oppsett-bruk.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
 
 export const modelURL=name=>new URL(`../../assets/models/${name}.glb`,import.meta.url).href;
 export const posterURL=name=>`./assets/scenes/${name}.webp`;

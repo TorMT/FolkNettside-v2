@@ -1,7 +1,7 @@
 // The 3D of the Scubapro MK25, a balanced piston first stage, one scene for each step of service-mk25-tekst.js.
 // The moves are made with scene() of service-scener.js. The model lies along x: swivel cap to the left, seat
 // retainer to the right, and it is modelled at rest, so the piston is open. Positions are metres.
-import {SCENES,KIT,MANOMETER,scene,tool,thread,add,names,up,down,left,right} from "./service-scener.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {SCENES,KIT,MANOMETER,scene,tool,thread,add,names,up,down,left,right} from "./service-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
 
 const GLB="dykking-service-mk25",MODEL=GLB+KIT;
 /** How far the piston moves to close, as modelled. */

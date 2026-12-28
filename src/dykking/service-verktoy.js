@@ -1,16 +1,18 @@
 // The tab "Skriv ut verktøy" of the service guide: the reader measures, the tool changes, and STL, 3MF and a
 // readme are made in the browser. Numbers and the accepted notice are kept in this browser only.
-import {esc,reducedMotion} from "./dive-part.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {loadThree} from "./dykker3d.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {createMontering} from "./montering.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {useThree,inspect,stl,threeMF,zip} from "./service-verktoy-mesh.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {TOOLS,toolOf,defaults,valid,solids} from "./service-verktoy-former.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {sceneFor,modelFor,measured} from "./service-verktoy-scene.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {esc,reducedMotion} from "./dive-part.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {loadThree} from "./dykker3d.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {createMontering} from "./montering.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {useThree,inspect,stl,threeMF,zip} from "./service-verktoy-mesh.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {defaults,valid,solids} from "./service-verktoy-former.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {TOOLS,toolOf} from "./service-verktoy-liste.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {SECONDS,storedModel,storedSecond} from "./service-modeller.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {sceneFor,modelFor,measured,usable} from "./service-verktoy-scene.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
 
 const STORE="folk.dykk.utskrift";
 export const NOTICE=[
   "For deg som har opplæring og kunnskap til å gjøre service på regulatoren. Bruk verktøyet på eget ansvar.",
-  "Apeks godtar bare service utført av egne opplærte teknikere. Gjør du det selv, ryker garantien.",
+  "Produsentene godtar bare service utført av egne opplærte teknikere. Gjør du det selv, ryker garantien.",
   "Bruk aldri makt. Er du i tvil, lever regulatoren inn."
 ];
 export const NOT_PRINTED=[
@@ -66,12 +68,29 @@ const fieldHTML=(tool,field,value,own)=>`<label class="dy-service-vk-field" for=
     <input id="dy-vk-${field.key}" type="number" inputmode="decimal" data-field="${field.key}" min="${field.min}" max="${field.max}" step="${field.step}" value="${value}" aria-describedby="dy-vk-how-${field.key}">
     <small id="dy-vk-how-${field.key}">${esc(field.how)} Fra ${nb(field.min)} til ${nb(field.max)}.</small>
   </label>`;
+/* The steps of the first tools are those of the DST and the XTX50. With another regulator chosen the numbers
+   mean something else, so the button becomes a link that chooses the right one. */
+const stepHTML=(tool,step,tab)=>{
+  const model=storedModel(),second=storedSecond(model),first=tab==="demonter1";
+  const needs=tool.second||(/^D/.test(step)?"xtx50":/^C/.test(step)?"dst":"");
+  if(!needs||needs===second||needs===model&&(first||tab==="sammen"))return `<button type="button" class="dy-button" data-to="${tab}" data-to-step="${step}">${step}</button>`;
+  return `<a class="dy-button" href="#/dykking/service?del=${tab}&modell=${needs}">${step} på ${esc(needs==="dst"?"DST":SECONDS[needs].name)}</a>`;
+};
+const optionsHTML=chosen=>{
+  const own=storedSecond(storedModel()),option=t=>`<option value="${t.id}"${t===chosen?" selected":""}>${t.mark} ${esc(t.name)}</option>`;
+  const ids=[...new Set(TOOLS.map(t=>t.second).filter(Boolean))].sort((a,b)=>(b===own)-(a===own));
+  const group=(label,list)=>`<optgroup label="${esc(label)}">${list.map(option).join("")}</optgroup>`;
+  const theirs=ids.map(id=>[id,group([id,...own!==id&&TOOLS.some(t=>t.second===id&&t.others?.includes(own))?[own]:[]].map(x=>`${SECONDS[x].brand} ${SECONDS[x].name}`).join(", "),TOOLS.filter(t=>t.second===id))]);
+  return theirs.filter(([id])=>id===own).map(([,h])=>h).join("")+group("Til flere regulatorer",TOOLS.filter(t=>!t.second))+theirs.filter(([id])=>id!==own).map(([,h])=>h).join("");
+};
+/** The tool last used, or one for the regulator the page is about. */
+const firstTool=id=>id?toolOf(id):TOOLS.find(t=>t.second===storedSecond(storedModel()))||TOOLS[0];
 export function toolHTML(tool,saved={},clearance=.2){
   const p=valid(tool,saved),set=key=>saved[key]!==undefined&&saved[key]!=="";
   const group=(title,list)=>list.length?`<fieldset><legend>${title}</legend>${list.map(f=>fieldHTML(tool,f,set(f.key)?saved[f.key]:p[f.key],set(f.key))).join("")}</fieldset>`:"";
   return `<h3>${esc(tool.mark)} ${esc(tool.name)}</h3>
-    <p>${esc(tool.does)}</p>
-    <p class="dy-service-vk-steps">Brukes i ${tool.steps.map(([step,tab])=>`<button type="button" class="dy-button" data-to="${tab}" data-to-step="${step}">${step}</button>`).join(" ")}</p>
+    <p>${esc(tool.does)}${tool.fits?` ${esc(tool.fits)}`:""}</p>
+    <p class="dy-service-vk-steps">Brukes i ${tool.steps.map(([step,tab])=>stepHTML(tool,step,tab)).join(" ")}</p>
     ${group("Mål på din regulator",tool.fields.filter(f=>f.measured))}
     ${group("Slik vil du ha det",tool.fields.filter(f=>!f.measured))}
     <label class="dy-service-vk-field" for="dy-vk-clearance"><span>Klaring for utskrift på hver side (mm)</span>
@@ -81,13 +100,13 @@ export function toolHTML(tool,saved={},clearance=.2){
       ["Tåler",tool.strength],["Ekte verktøy",tool.real]].map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
 }
 export const html=()=>{
-  const data=read(),tool=toolOf(data.tool);
+  const data=read(),tool=firstTool(data.tool);
   return `<header class="dy-oppsett-intro"><h2>Skriv ut verktøy</h2><p>Noen av verktøyene kan skrives ut i plast. Vi kjenner ikke de nøyaktige målene på produsentens verktøy, så du måler på din egen regulator. Verktøyet formes etter tallene dine.</p></header>
   <div class="dy-service-vk" data-vk>
     <div class="dy-service-vk-notice"><p>${NOTICE.map(esc).join(" ")}</p>
       <label><input type="checkbox" data-accept${data.accepted?" checked":""}><span>Jeg har lest dette og tar ansvaret selv</span></label></div>
     <label class="dy-service-vk-field" for="dy-vk-tool"><span>Verktøy</span>
-      <select id="dy-vk-tool" data-tool>${TOOLS.map(t=>`<option value="${t.id}"${t===tool?" selected":""}>${t.mark} ${esc(t.name)}</option>`).join("")}</select></label>
+      <select id="dy-vk-tool" data-tool>${optionsHTML(tool)}</select></label>
     <div data-body>${toolHTML(tool,data.values?.[tool.id],data.clearance??.2)}</div>
     <div class="dy-service-vk-get">
       <p>Skriv ut prøvebiten først. Den tar noen minutter og viser om målene stemmer.</p>
@@ -119,7 +138,7 @@ export function mount(page){
   const one=name=>page.querySelector(`[data-${name}]`);
   const box=one("vk"),stage=one("vk-stage");
   const data={values:{},clearance:.2,...read()};
-  let tool=toolOf(data.tool),view="solo",key="",engine=null,model="",run=0,T=null,timer=0,drag=null,gone=false;
+  let tool=firstTool(data.tool),view="solo",key="",engine=null,model="",run=0,T=null,timer=0,drag=null,gone=false;
   const values=()=>data.values[tool.id]||{};
   const clearance=()=>Math.min(.6,Math.max(0,Number(String(data.clearance).replace(",","."))||0));
   const firstKey=()=>tool.fields.find(f=>measured(tool,f.key))?.key||"";
@@ -129,6 +148,7 @@ export function mount(page){
     for(const button of page.querySelectorAll("[data-view-as]")){
       button.setAttribute("aria-pressed",String(button.dataset.viewAs===view));
       if(button.dataset.viewAs==="mal")button.disabled=!firstKey();
+      if(button.dataset.viewAs==="bruk")button.disabled=!usable(tool);
     }
     try{
       T||=await loadThree();useThree(T);

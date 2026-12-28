@@ -1,4 +1,4 @@
-import {pageHead} from "../shell/page-parts.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {pageHead} from "../shell/page-parts.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
 const GH="https://github.com/TorMT/FolkNettside-v2";
 const FALLBACK_LINKEDIN="https://www.linkedin.com/in/tor-t%C3%B8nnessen-b9589a210";
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));

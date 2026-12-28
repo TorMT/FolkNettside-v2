@@ -1,20 +1,20 @@
 // The 3D drills: who stands where for one moment of the timeline (createCast, no renderer), and the
 // picture of it (createView). The steps and their texts are the same as in the drawings.
-import {compile,breath,exhaling} from "./driller-core.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {createDiver,loadThree} from "./dykker3d.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {createSea,createBubbleModel,createBubbleMesh} from "./hav3d.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {moveWaterLight} from "./water-light.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {VALVE_PLACES,HAND_PLACES} from "./driller3d-felles.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {gass3d} from "./driller3d-gass.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {ventil3d} from "./driller3d-ventil.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {maske3d,maskSpace,waterUnder} from "./driller3d-maske.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {smb3d} from "./driller3d-smb.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {frosk3d,flutter3d} from "./driller3d-spark.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {trim3d,stjerne3d} from "./driller3d-stilling.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {pust3d,linje3d} from "./driller3d-dybde.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {fristrom3d,vestfyll3d} from "./driller3d-noed.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {REDNING_3D} from "./driller3d-redning.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {LEDELSE_3D} from "./driller3d-ledelse.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {compile,breath,exhaling} from "./driller-core.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {createDiver,loadThree} from "./dykker3d.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {createSea,createBubbleModel,createBubbleMesh} from "./hav3d.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {moveWaterLight} from "./water-light.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {VALVE_PLACES,HAND_PLACES} from "./driller3d-felles.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {gass3d} from "./driller3d-gass.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {ventil3d} from "./driller3d-ventil.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {maske3d,maskSpace,waterUnder} from "./driller3d-maske.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {smb3d} from "./driller3d-smb.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {frosk3d,flutter3d} from "./driller3d-spark.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {trim3d,stjerne3d} from "./driller3d-stilling.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {pust3d,linje3d} from "./driller3d-dybde.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {fristrom3d,vestfyll3d} from "./driller3d-noed.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {REDNING_3D} from "./driller3d-redning.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {LEDELSE_3D} from "./driller3d-ledelse.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
 
 export const DRILLS_3D={gassdeling:gass3d,maske:maske3d,ventil:ventil3d,smb:smb3d,frosk:frosk3d,flutter:flutter3d,trim:trim3d,stjerne:stjerne3d,pust:pust3d,linje:linje3d,fristrom:fristrom3d,vestfyll:vestfyll3d,...REDNING_3D,...LEDELSE_3D};
 /** Hose lengths in metres: the giver's long one, an ordinary primary and the reserve. They never change. */

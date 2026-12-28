@@ -1,6 +1,6 @@
-import {modelDocumentFromThree} from "../three-model-import.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {renderModelWorkbench} from "../model-workbench.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {escapeHTML} from "../utils.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {modelDocumentFromThree} from "../three-model-import.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {renderModelWorkbench} from "../model-workbench.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {escapeHTML} from "../utils.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
 export async function render(container,resource){
   const url=resource.path||resource.url;
   const response=await fetch(url);
@@ -9,7 +9,7 @@ export async function render(container,resource){
     throw new Error("OBJ-filen er større enn 30 MB og kan ikke vises her.");
   const text=await response.text();
   if(text.length>30_000_000)throw new Error("OBJ-filen er større enn 30 MB og kan ikke vises her.");
-  const {OBJLoader}=await import("../../vendor/three/three-full.min.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896");
+  const {OBJLoader}=await import("../../vendor/three/three-full.min.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4");
   const obj=new OBJLoader().parse(text);
   container.innerHTML=`<section class="obj-viewer">
     <div class="obj-viewer-units">

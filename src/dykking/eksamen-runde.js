@@ -1,7 +1,7 @@
 // Which questions a round holds, and what is remembered about them.
-import {quizScore} from "../viewers/quiz-core.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {readMistakeBank,mistakeQuestions} from "../viewers/quiz-mistake-bank.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {makeTask,makeTasks} from "./eksamen-oppgaver.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {quizScore} from "../viewers/quiz-core.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {readMistakeBank,mistakeQuestions} from "../viewers/quiz-mistake-bank.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {makeTask,makeTasks} from "./eksamen-oppgaver.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
 
 export const SETS={p2:"CMAS P2",p3:"CMAS P3",gass:"Nitrox"};
 export const EXAM_SIZE=40,EXAM_TASKS=8,GOAL=80;

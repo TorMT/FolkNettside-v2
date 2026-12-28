@@ -1,6 +1,6 @@
 // The text of the Poseidon Cyklon 5000 / 300 second stage, in own words from Poseidon's service manual of
 // 1999 (read page by page, 28.12.2026). Page numbers are those of the manual's list of contents.
-import {step} from "./service-andre-felles.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {step} from "./service-andre-felles.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
 
 export const SOURCES={
   POS:["Poseidon, servicemanual 1999 (lagt ut av en tredjepart)","https://blutimescubahistory.com/web/sites/default/files/Istruzioni_Tecniche/Poseidon%20manual_0.pdf"]

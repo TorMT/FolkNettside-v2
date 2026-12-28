@@ -1,7 +1,7 @@
 // The 3D of the Apeks ATX200 / ATX50, one scene for each step of service-atx-tekst.js, on the model of
 // scripts/dive-models/dykking-service-atx.mjs. Lastly the pack the service page is given.
-import {TOOLSET,OUT,at,gone,greased,dry,track,ramp,there,dipped,DIP,INNER,SHUTTLE,CROWN,ADJUST,GAUGE,bench,works,slide,hoseOff,tool,thread,add,names,up,left,right} from "./service-andre-scener.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {TEXT,SOURCES,TOOLS,KIT,FAULTS,STOP,UNKNOWN,PARTS as OVERVIEW} from "./service-atx-tekst.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {TOOLSET,OUT,at,gone,greased,dry,track,ramp,there,dipped,DIP,INNER,SHUTTLE,CROWN,ADJUST,GAUGE,bench,works,slide,hoseOff,tool,thread,add,names,up,left,right} from "./service-andre-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {TEXT,SOURCES,TOOLS,KIT,FAULTS,STOP,UNKNOWN,PARTS as OVERVIEW} from "./service-atx-tekst.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
 
 const GLB="dykking-service-atx",front=[0,0,1];
 

@@ -1,14 +1,14 @@
 // The printable service tools: what each does, what is measured, and how its solid is made from the numbers.
 // Millimetres, z up as printed. All shapes are drawn here; none is copied from a maker's drawing.
-import {extrude,loft,merge,move,arc,circle,rect,fillet,engrave,textWidth} from "./service-verktoy-mesh.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {extrude,loft,merge,move,arc,circle,rect,fillet,engrave,textWidth} from "./service-verktoy-mesh.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
 
 /** A measurement is taken on the regulator; a choice is just how you want the tool. */
-const measure=(key,label,value,min,max,how,step=.1)=>({key,label,value,min,max,step,how,measured:true});
-const choice=(key,label,value,min,max,how,step=1)=>({key,label,value,min,max,step,how});
+export const measure=(key,label,value,min,max,how,step=.1)=>({key,label,value,min,max,step,how,measured:true});
+export const choice=(key,label,value,min,max,how,step=1)=>({key,label,value,min,max,step,how});
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const DEG=Math.PI/180;
 /** Short text on a tool: its number, and that it is used at your own risk. */
-const stamp=(mark,x,y,top,angle=90,px=.5)=>engrave(`${mark} EGET ANSVAR`,{x,y,top,angle,px});
+export const stamp=(mark,x,y,top,angle=90,px=.5)=>engrave(`${mark} EGET ANSVAR`,{x,y,top,angle,px});
 
 /* ---------- C-nøkkel: a hook round a cap with one pin that goes into a hole in its side ---------- */
 export function hookSize(p,c){
@@ -45,20 +45,21 @@ export function faceSize(p,c){
   return {bcd,w,l,outer,hole:p.hole?Math.min(p.hole/2+c,bcd-w/2-3):0,plate:7};
 }
 const lugAngles=n=>Array.from({length:n},(_,i)=>90+i*360/n);
-function lug(s,a,z){
+function lug(s,a,z,round){
+  if(round)return {outline:circle(Math.cos(a*DEG)*s.bcd,Math.sin(a*DEG)*s.bcd,s.w/2,64),z,bevel:Math.min(.6,s.w/5)};
   const c=Math.cos(a*DEG),sn=Math.sin(a*DEG);
   return {outline:rect(0,0,s.w,s.l,Math.min(s.w,s.l)*.3).map(([x,y])=>[(s.bcd+x)*c-y*sn,(s.bcd+x)*sn+y*c]),z,bevel:Math.min(.7,Math.min(s.w,s.l)/5)};
 }
-function face(p,c,mark){
+export function face(p,c,mark){
   const s=faceSize(p,c),half=10,neck=Math.asin(half/s.outer)/DEG,low=-s.outer-p.length;
   const outline=fillet([...arc(0,0,s.outer,-90+neck,270-neck,160),[-half,low],[half,low]],3);
   return extrude({outline,holes:s.hole?[circle(0,0,s.hole)]:[],z1:s.plate,bevel:1.5,features:[
-    ...lugAngles(p.count).map(a=>lug(s,a,s.plate+p.height)),...stamp(mark,0,-s.outer-p.length/2+2,s.plate)]});
+    ...lugAngles(p.count).map(a=>lug(s,a,s.plate+p.height,p.round)),...stamp(mark,0,-s.outer-p.length/2+2,s.plate)]});
 }
-function facePiece(p,c){
+export function facePiece(p,c){
   const s=faceSize(p,c);
   return extrude({outline:circle(0,0,s.bcd+s.w/2+2,128),holes:[circle(0,0,s.bcd-s.w/2-2,128)],z1:1.6,bevel:.3,
-    features:lugAngles(p.count).map(a=>lug(s,a,1.6+p.height))});
+    features:lugAngles(p.count).map(a=>lug(s,a,1.6+p.height,p.round))});
 }
 
 /* ---------- cradle for the second stage, lying face down ---------- */
@@ -106,8 +107,8 @@ function pinSections(p,c){
   const {d}=pinSize(p,c),R=p.reach;
   return [{x:0,w:d*.55,h:d*.55},{x:Math.min(1,d*.2),w:d*.88,h:d*.88},{x:d*.45,w:d,h:d},{x:R,w:d,h:d},{x:R+5,w:11,h:11},{x:R+8,w:12,h:11,r:.8},{x:R+58,w:12,h:11,r:.8},{x:R+62,w:8,h:7}];
 }
-const pin=(p,c)=>loft(pinSections(p,c));
-const pinPiece=(p,c)=>{const {d}=pinSize(p,c),all=pinSections(p,c);return loft([...all.slice(0,3),{x:18,w:d,h:d},{x:19,w:d*.7,h:d*.7}])};
+export const pin=(p,c)=>loft(pinSections(p,c));
+export const pinPiece=(p,c)=>{const {d}=pinSize(p,c),all=pinSections(p,c);return loft([...all.slice(0,3),{x:18,w:d,h:d},{x:19,w:d*.7,h:d*.7}])};
 
 /* ---------- seat tool: a flat blade for the slot in the soft seat or the crown ---------- */
 export function seatSize(p,c){
@@ -135,10 +136,10 @@ export const pocketAt=(p,names,i)=>{
   const s=traySize(p,names);
   return [(i%COLS-(COLS-1)/2)*s.cellW,((s.rows-1)/2-Math.floor(i/COLS))*s.cellD+STRIP/2];
 };
-function trayPlate(p,names,from,count,mark){
+function trayPlate(p,names,from,count,mark,plain){
   const part=names.slice(from,from+count),s=traySize(p,part),top=p.ph+1.6;
   const features=part.flatMap((name,i)=>{
-    const [x,y]=pocketAt(p,part,i),label=`${from+i+1} ${name}`,px=Math.min(.55,(p.pw+1)/textWidth(label,1));
+    const [x,y]=pocketAt(p,part,i),label=plain?name:`${from+i+1} ${name}`,px=Math.min(.55,(p.pw+1)/textWidth(label,1));
     return [{outline:rect(x,y,p.pw,p.pd,6),z:1.6},...engrave(label,{x,y:y-p.pd/2-STRIP/2-.3,px,top})];
   });
   if(mark)features.push(...engrave(mark,{x:s.width/2-2.4,y:0,px:.4,angle:90,top,depth:.4}));
@@ -146,8 +147,10 @@ function trayPlate(p,names,from,count,mark){
 }
 /** Plates of two rows, so that each fits a printer with a bed of 220 mm. */
 export const plates=names=>Array.from({length:Math.ceil(names.length/(COLS*ROWS))},(_,i)=>({from:i*COLS*ROWS,names:names.slice(i*COLS*ROWS,(i+1)*COLS*ROWS)}));
-const trays=names=>(p,c,mark)=>plates(names).map((plate,i)=>["abc"[i],trayPlate(p,names,plate.from,plate.names.length,mark)]);
-const trayPiece=p=>extrude({outline:rect(0,0,p.pw+2.4,p.pd+2.4,7),z1:3.6,bevel:.3,features:[{outline:rect(0,0,p.pw,p.pd,6),z:.6}]});
+const trays=(names,plain=false)=>(p,c,mark)=>plates(names).map((plate,i)=>["abc"[i],trayPlate(p,names,plate.from,plate.names.length,mark,plain)]);
+/** Trays whose names are written as they are, without a number in front. */
+export const plateTrays=names=>trays(names,true);
+export const trayPiece=p=>extrude({outline:rect(0,0,p.pw+2.4,p.pd+2.4,7),z1:3.6,bevel:.3,features:[{outline:rect(0,0,p.pw,p.pd,6),z:.6}]});
 
 /* ---------- drying stand: pegs for hoses and rings, slots for the water ---------- */
 export const standSize=p=>({width:Math.max(150,p.count*(p.peg+34)+16),depth:104});
@@ -187,12 +190,13 @@ const hookTool=(id,mark,name,part,steps,d,dMin,dMax)=>({
   real:"Kappen sitter fast, har saltbelegg eller tappen bøyer seg. Bruk C-nøkkel i stål eller lever inn."
 });
 
-export const TOOLS=[
+export const COMMON_TOOLS=[
   hookTool("kappe","V1","C-nøkkel til endekappen","endekappen",[["C4","demonter1"],["C12","sammen"]],54,30,80),
   hookTool("klemme","V2","C-nøkkel til membranklemmen","membranklemmen",[["C5","demonter1"],["C9","sammen"]],46,25,70),
   {id:"front",mark:"V3",name:"Verktøy til frontdekselet",
     does:"Ring med knaster som griper i hakkene på dekselet på 2. trinn. Åpningen i midten går klar av dusjknappen.",
     steps:[["D3","demonter2"],["D14","sammen"]],
+    fits:"Passer også til dekslene på ATX og G260 når du måler på dem.",
     fields:[measure("bcd","Diameter midt mellom hakkene",72,40,100,"Fra midten av ett hakk til midten av det motsatte. Står de ikke rett overfor hverandre: mål sirkelen de ligger på."),
       measure("width","Bredde på hakket, inn mot midten",5,2,10,"Hakkets mål fra ytterkant mot midten av dekselet."),
       measure("len","Lengde på hakket, langs kanten",10,3,20,"Hakkets mål rundt langs sirkelen."),
@@ -293,8 +297,6 @@ export const TOOLS=[
     strength:"Bare merking. Bytt filamentfarge i sporene, eller tegn i dem med tusj, så teksten synes.",
     real:"Posen med oksygenrene deler merkes med dato og navn på selve posen, slik guiden beskriver."}
 ];
-export const toolOf=id=>TOOLS.find(tool=>tool.id===id)||TOOLS[0];
-
 export const defaults=tool=>Object.fromEntries(tool.fields.map(field=>[field.key,field.value]));
 /** The numbers as they are used: inside the limits, whole where the field counts in whole. */
 export const valid=(tool,values={})=>Object.fromEntries(tool.fields.map(field=>{

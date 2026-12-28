@@ -1,8 +1,8 @@
 // What the 3D of the two Mares second stages share (service-abyss-scener.js,
 // service-prestige-scener.js):
 // both are unbalanced downstream poppets on the same axis, modelled by scripts/dive-models/service-andre-mares.mjs.
-import {KIT,scene,tool,thread,names,left,right,front} from "./service-scener.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {progress} from "./montering.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {KIT,scene,tool,thread,names,left,right,front} from "./service-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {progress} from "./montering.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
 
 export const TOOLSET="dykking-service-mares-verktoy";
 export const LEVER=["Arm","Skive","Låsemutter"],POPPET=["Stamme","Gummipute","Fjær"],SEAT=["Sete","Setekant","O-ring sete"],

@@ -1,6 +1,6 @@
-import {validateNTNUAutoCatalog} from "./ntnu-autocatalog.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {validateNTNUAutoCatalog} from "./ntnu-autocatalog.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
 import {applyNTNUDisplayNames,validateNTNUDisplayNames}
- from "./ntnu-display-names.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+ from "./ntnu-display-names.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
 
 /** Original V1 paths are the identifiers; any display labels are optional. */
 export function editorCandidates(course){

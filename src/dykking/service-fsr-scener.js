@@ -1,7 +1,7 @@
 // The 3D of the FSR: the steps of service-fsr-tekst.js on the bench of service-rega.js.
-import * as own from "./service-fsr-tekst.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {scene,tool,thread,left,right,down,front} from "./service-scener.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {bench,layMat,gauge,greased,dry,fromBelow,ULTRA,BUBBLES,TUB} from "./service-rega.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import * as own from "./service-fsr-tekst.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {scene,tool,thread,left,right,down,front} from "./service-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {bench,layMat,gauge,greased,dry,fromBelow,ULTRA,BUBBLES,TUB} from "./service-rega.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
 
 /* Which parts are new at a service (AP5825 s. 18). */
 export const RED=["Membran","Hydrostatisk membran","Ventil","Ventilflate","O-ring sete","O-ring plugg","O-ring i plugg","O-ring plugger","O-ring DIN","O-ring kobling","Filter"];

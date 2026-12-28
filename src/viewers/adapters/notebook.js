@@ -1,13 +1,13 @@
-import {pythonSourceURL} from "../python-source.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {escapeHTML,fetchJSON} from "../utils.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {publicCodePreviewURL,publicCodeRelayURL,publicCodeSiblingFiles} from "../ntnu-public-code.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {addFilesControl} from "../python-add-files.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {createDomFinder} from "../dom-search.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {mountPythonCodeCell} from "../python-code-cell.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {createPythonSession} from "../python-session.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {notebookMarkdownHTML,markdownImageURL} from "../notebook-markdown.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {getKaTeX} from "../../vendor/katex.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {notebookPreviewCells,notebookSavedOutputs,limitedNotebookText,notebookPNGData} from "../notebook-preview-limits.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {pythonSourceURL} from "../python-source.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {escapeHTML,fetchJSON} from "../utils.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {publicCodePreviewURL,publicCodeRelayURL,publicCodeSiblingFiles} from "../ntnu-public-code.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {addFilesControl} from "../python-add-files.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {createDomFinder} from "../dom-search.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {mountPythonCodeCell} from "../python-code-cell.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {createPythonSession} from "../python-session.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {notebookMarkdownHTML,markdownImageURL} from "../notebook-markdown.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {getKaTeX} from "../../vendor/katex.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {notebookPreviewCells,notebookSavedOutputs,limitedNotebookText,notebookPNGData} from "../notebook-preview-limits.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
 
 export const cellText=value=>Array.isArray(value)?value.join(""):String(value||"");
 export function renderNotebookOutput(output={}){

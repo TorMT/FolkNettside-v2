@@ -1,6 +1,6 @@
 // The text of the Apeks XTX200/XTX100 and XTX40/XTX20. They share the manual (AP6209 issue 4, 2006) and the
 // procedure with the XTX50, so the steps are the XTX50's own, with what differs written over them.
-import {TEXT,FAULTS} from "./service-tekst.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {TEXT,FAULTS} from "./service-tekst.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
 
 const step=(navn,gjor,se,feil,kilde,merk)=>({navn,gjor,se,feil,kilde,merk});
 const IDS=["B3","F3",...Array.from({length:17},(_,i)=>`D${i+1}`)];

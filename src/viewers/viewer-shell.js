@@ -1,10 +1,10 @@
-import {loadAdapter,viewerKind} from "./registry.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {escapeHTML,extension,safeViewerOriginalURL} from "./utils.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {viewerHelpHTML,bindViewerHelp} from "./viewer-help.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {viewerBreadcrumbHTML} from "./viewer-breadcrumb.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {remoteReadOnlyFallbackURL} from "./remote-readonly-fallback.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {canRetryNTNUWithLocalFile,createNTNULocalPreview} from "./local-ntnu-preview.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {localViewerErrorHTML,remoteViewerErrorMessage} from "./remote-error-message.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {loadAdapter,viewerKind} from "./registry.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {escapeHTML,extension,safeViewerOriginalURL} from "./utils.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {viewerHelpHTML,bindViewerHelp} from "./viewer-help.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {viewerBreadcrumbHTML} from "./viewer-breadcrumb.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {remoteReadOnlyFallbackURL} from "./remote-readonly-fallback.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {canRetryNTNUWithLocalFile,createNTNULocalPreview} from "./local-ntnu-preview.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {localViewerErrorHTML,remoteViewerErrorMessage} from "./remote-error-message.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
 
 const typeLabel=resource=>String(resource.kind||"").toUpperCase().replace(/^FILE?$/,"")||
   extension(resource.name||resource.path||resource.url||"").toUpperCase()||"Fil";

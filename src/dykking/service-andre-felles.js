@@ -1,7 +1,7 @@
 // What the scene files of the second-stage packs added after the G260 share: parts laid on the mat,
 // moves the engine has no name for, and threads whose direction the manual does not give.
-import {KIT,scene,add,names} from "./service-scener.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
-import {progress} from "./montering.js?v=1376cd3c04b8fee122ef7070fe752ab50d91c896";
+import {KIT,scene,add,names} from "./service-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {progress} from "./montering.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
 
 export const TOOLS_OF=model=>`${model}+${model}-verktoy${KIT}`;
 export const step=(navn,gjor,se,feil,kilde,merk)=>({navn,gjor,se,feil,kilde,merk});
