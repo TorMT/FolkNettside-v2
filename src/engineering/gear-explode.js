@@ -1,7 +1,7 @@
 // "Ta fra hverandre" for the gear views: the planner works out which way each gear, shaft and cover can leave
 // (explode-worker.js). Until it has, the view lays them out as before.
-import {createExplodeClient} from "../model/explode-client.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {placeAt} from "../model/explode-plan.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {createExplodeClient} from "../model/explode-client.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {placeAt} from "../model/explode-plan.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 
 /**
  * THREE, the units [{id,object,objects?}] (what moves as one; "objects" when it is several meshes side by side),

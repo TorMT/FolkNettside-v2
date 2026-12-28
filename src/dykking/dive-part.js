@@ -1,7 +1,8 @@
 // Shared by the pages under #/dykking: the frame, drawings with points to press, and animation.
-import {DIVE_SECTIONS,sectionOf} from "./dykking-sections.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {progressOf,noteVisit} from "./portal-progress.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {nextHTML} from "./portal-links.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {crumbHTML} from "../shell/page-parts.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {DIVE_SECTIONS,sectionOf} from "./dykking-sections.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {progressOf,noteVisit} from "./portal-progress.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {nextHTML} from "./portal-links.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 export {nextHTML as moreHTML};
 export const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 export const num=(value,digits=0)=>Number(value).toLocaleString("nb-NO",{minimumFractionDigits:digits,maximumFractionDigits:digits});
@@ -25,7 +26,7 @@ export function stageHTML({id,title,lead="",facts=[],actions="",tabs=[],tab,acce
   const list=facts.length?`<dl class="ps-facts">${facts.map(([name,value])=>`<div><dt>${esc(name)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>`:"";
   const panel=(item,key,html,cls)=>`<div class="${cls}"${key==="panel"?` role="tabpanel" id="dy-panel-${esc(id)}-${esc(item.id)}" aria-labelledby="dy-tab-${esc(id)}-${esc(item.id)}"`:""} data-dy-of="${esc(item.id)}"${item.id===on?"":" hidden"}>${html}</div>`;
   return `<section class="dy-s${bleed?" is-bleed":""}${scene?"":" is-plain"}${phoneScene?"":" no-phone-scene"}" data-dy-stage="${esc(id)}"${accent?` style="--dy-tone:${esc(accent)}"`:""} aria-labelledby="dy-s-title">
-    <div class="dy-s-head"><a class="dy-s-back" href="#/dykking">Dykking</a><h1 id="dy-s-title">${esc(title)}</h1>${lead?`<p class="dy-s-lead">${esc(lead)}</p>`:""}${actions}</div>
+    <div class="dy-s-head">${crumbHTML({route:"/dykking",label:"Dykking"})}<h1 id="dy-s-title">${esc(title)}</h1>${lead?`<p class="dy-s-lead">${esc(lead)}</p>`:""}${actions}</div>
     <div class="dy-s-body">
       ${tabs.length>1?`<div class="dy-tabs" role="tablist" aria-label="Delene av ${esc(title)}">${tabs.map(item=>`<button type="button" role="tab" id="dy-tab-${esc(id)}-${esc(item.id)}" aria-controls="dy-panel-${esc(id)}-${esc(item.id)}" aria-selected="${item.id===on}" tabindex="${item.id===on?0:-1}" data-dy-tab="${esc(item.id)}">${esc(item.label)}</button>`).join("")}</div>`:""}
       ${list}${tabs.map(item=>panel(item,"panel",item.html||"","dy-s-panel")).join("")}

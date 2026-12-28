@@ -1,6 +1,7 @@
-import {plainError} from "../platform/plain-error.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {courseExerciseResources,distinctValues,filterKokSites,filterLAOSAssignments,mergeKokSources,safeCatalogUrl,studyLabel,validateDiverseCatalog} from "./study-catalog-core.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {studyLinkAuditSummary,studyLinkObservation,validateStudyLinkAudit} from "./catalog-link-audit.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {pageHead,stateMessage} from "../shell/page-parts.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {plainError} from "../platform/plain-error.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {courseExerciseResources,distinctValues,filterKokSites,filterLAOSAssignments,mergeKokSources,safeCatalogUrl,studyLabel,validateDiverseCatalog} from "./study-catalog-core.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {studyLinkAuditSummary,studyLinkObservation,validateStudyLinkAudit} from "./catalog-link-audit.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 const URLS={
   laos:{data:"./data/diverse/laos-assignments.json"},
   kok:{data:"./data/diverse/kok-sites.json",perrur:"./data/diverse/kok-perrur.json",register:"./data/diverse/kok-ntnu.json",audit:"./data/diverse/kok-link-audit-2026-10-26.json",legacy:"https://tormt.folk.ntnu.no/diverse/AndreKokSider/"}
@@ -23,8 +24,7 @@ export function studyCatalogPageHTML(kind){
     <label>Sorter<select id="catalog-sort"><option value="rating">Mengde fagstoff</option><option value="name">Alfabetisk</option><option value="cohort">Årskull</option></select></label>`:
     `<label>Emne<select id="catalog-course"><option value="all">Alle emner</option></select></label>`;
   return `<main class="section study-catalog-page" id="main" tabindex="-1" data-study-catalog="${kind}">
-    <p class="crumbs"><button type="button" data-study-catalog-back>Diverse</button></p>
-    <h1>${title}</h1><p class="muted">${subtitle}</p>
+    ${pageHead({crumb:{route:"/diverse",label:"Diverse"},crumbAttributes:"data-study-catalog-back",title,lead:subtitle})}
     <section class="study-catalog-shell">
       <div class="study-catalog-toolbar">
         <label class="catalog-search">Søk<input id="catalog-search" type="search" placeholder="${kok?"Søk etter side eller studie …":"Søk etter øving eller emne …"}" autocomplete="off"></label>
@@ -66,7 +66,7 @@ function renderCards(entries,{kind,onNavigate,linkAudit=null}){
       item.rating===null?"":("★ "+item.rating+"/"+(item.ratingScale||5)),item.status==="closed"?"Nedlagt":"",
       item.type==="fagressurs"?"Fagressurs":"",studyLabel(item.study),
       ["Ingen","Irrelevant"].includes(item.specialization)?"":item.specialization,item.cohort?("Klasse "+item.cohort):""]:[item.courseCode,item.semester?("Semester "+item.semester):"",item.category];
-    const link=external?`<a class="btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Åpne side ↗</a>`:
+    const link=external?`<a class="btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${/\.pdf$/i.test(item.url)?"Åpne filen":"Åpne side"} ↗</a>`:
       (onNavigate&&item.route?`<button type="button" class="btn" data-catalog-route="${esc(item.route)}">Åpne</button>`:"");
     return `<article class="study-catalog-card"><div class="study-catalog-card-main">
       <h3>${esc(item.name)}</h3>${item.description?`<p class="study-catalog-description">${esc(item.description)}</p>`:""}${note?`<p class="study-catalog-link-caveat">${esc(note)}</p>`:""}<div class="study-catalog-chips">${metadata.filter(Boolean).map(value=>`<span>${esc(value)}</span>`).join("")}</div>
@@ -81,7 +81,7 @@ export async function mountStudyCatalog(root,{kind,semesters=[],onBack=()=>{},on
   const status=root.querySelector("#catalog-status"),fileInput=root.querySelector("#catalog-import-file");
   const courseList=root.querySelector("#catalog-course-resources");
   const ac=new AbortController();
-  let current={items:[],verified:false,source:"",sourceUrl:""},published=null,disposed=false,localPreview=false,linkAudit=null;
+  let current={items:[],verified:false,source:"",sourceUrl:""},published=null,failure="",loading=true,disposed=false,localPreview=false,linkAudit=null;
   const values=()=>({
     query:input.value.trim(),
     study:root.querySelector("#catalog-study")?.value??"all",
@@ -113,6 +113,13 @@ export async function mountStudyCatalog(root,{kind,semesters=[],onBack=()=>{},on
     }
     const filters=values(),kok=kind==="kok";
     const items=kok?filterKokSites(current.items,filters):filterLAOSAssignments(current.items,filters);
+    // Loading or failed: one message where the list would have been.
+    if((loading||failure)&&!localPreview){
+      count.textContent="";provenance.textContent="";
+      list.innerHTML=`<div class="study-catalog-empty">${stateMessage(loading?{kind:"loading",text:"Leser listen …"}:
+        {kind:"error",title:"Fikk ikke hentet listen",text:failure,action:{label:"Prøv igjen",attributes:"data-catalog-retry"}})}</div>`;
+      return;
+    }
     count.textContent=items.length+" av "+current.items.length+(kind==="kok"?" sider":" filer");
     const welcome=root.querySelector("#catalog-welcome");
     if(welcome){
@@ -120,16 +127,15 @@ export async function mountStudyCatalog(root,{kind,semesters=[],onBack=()=>{},on
       const image=welcome.querySelector("img");
       if(current.welcomeImage&&image&&image.getAttribute("src")!==current.welcomeImage)image.setAttribute("src",current.welcomeImage);
     }
-    provenance.textContent=(!current.items.length?
-      "Listen er ikke tilgjengelig akkurat nå. Prøv igjen senere.":
+    provenance.textContent=!current.items.length?"":(
       kok&&current.verified&&!localPreview?"Satt sammen av den opprinnelige listen"+
         (current.perrurChanged?", perrur sin liste (sist endret "+current.perrurChanged+")":"")+
         (current.registerChecked?" og eget register (kartlagt "+current.registerChecked+")":"")+".":
       current.verified&&!localPreview?"Listen er hentet fra den opprinnelige samlingen.":
         "Denne listen er ikke kontrollert. Sjekk lenkene før du bruker dem.")+
       (kok&&!localPreview&&linkAudit?" "+studyLinkAuditSummary(linkAudit):"");
-    list.innerHTML=items.length?renderCards(items,{kind,onNavigate,linkAudit:kok&&!localPreview?linkAudit:null}):`<div class="study-catalog-empty"><strong>${current.items.length?"Ingen treff.":"Listen er tom eller ikke tilgjengelig."}</strong>
-      <p>${current.items.length?"Endre søk eller filtre.":"Prøv igjen senere."}</p></div>`;
+    list.innerHTML=items.length?renderCards(items,{kind,onNavigate,linkAudit:kok&&!localPreview?linkAudit:null}):
+      `<div class="study-catalog-empty">${stateMessage(current.items.length?{title:"Ingen treff",text:"Endre søk eller filtre."}:{title:"Listen er tom",text:"Prøv igjen senere."})}</div>`;
   }
   function renderExercises(){
     if(!courseList)return;
@@ -139,7 +145,7 @@ export async function mountStudyCatalog(root,{kind,semesters=[],onBack=()=>{},on
     });
     courseList.innerHTML=entries.length?
       renderCards(entries,{kind:"laos",onNavigate}):
-      '<div class="study-catalog-empty"><strong>Ingen tilsvarende ressurser funnet i Studier.</strong><p>Det betyr ikke at det gamle LAOS-arkivet er tomt.</p></div>';
+      `<div class="study-catalog-empty">${stateMessage({title:"Ingen øvingsfiler i Studier",text:"Det betyr ikke at det gamle LAOS-arkivet er tomt."})}</div>`;
   }
   async function optionalJSON(url){
     try{
@@ -172,6 +178,11 @@ export async function mountStudyCatalog(root,{kind,semesters=[],onBack=()=>{},on
   ["study","specialization","cohort","type","status-filter","sort","course"].forEach(key=>{
     root.querySelector("#catalog-"+key)?.addEventListener("change",refresh,{signal:ac.signal});
   });
+  root.addEventListener("click",event=>{
+    if(event.target.closest("[data-catalog-retry]"))load();
+  },{signal:ac.signal});
+  async function load(){
+  loading=true;failure="";render();
   try{
     const response=await fetch(URLS[kind].data,{cache:"no-store",signal:ac.signal});
     if(!response.ok)throw new Error("HTTP "+response.status);
@@ -183,7 +194,7 @@ export async function mountStudyCatalog(root,{kind,semesters=[],onBack=()=>{},on
       catch{published=original;status.dataset.partial="true";}
     }
     if(!disposed){
-      current=published;localPreview=false;status.textContent=status.dataset.partial?"Tilleggslistene kunne ikke leses. Viser den opprinnelige listen.":"";refresh();
+      loading=false;current=published;localPreview=false;status.textContent=status.dataset.partial?"Tilleggslistene kunne ikke leses. Viser den opprinnelige listen.":"";refresh();
     }
     if(kind==="kok"&&!disposed){
       try{
@@ -199,7 +210,9 @@ export async function mountStudyCatalog(root,{kind,semesters=[],onBack=()=>{},on
       }
     }
   }catch(error){
-    if(!disposed){status.textContent="Kunne ikke lese listen. "+plainError(error);refresh();}
+    if(!disposed){loading=false;failure=plainError(error);refresh();}
   }
+  }
+  await load();
   return {cleanup(){disposed=true;ac.abort();}};
 }

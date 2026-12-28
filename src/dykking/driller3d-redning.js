@@ -1,7 +1,7 @@
 // The buddy check, the lift and the tow in 3D. The texts come from driller-redning.js.
-import {diver,hand,at,cam,SUITS,comma} from "./driller3d-felles.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {createQuay,legsFor,limpLegs,createLights,createRings,showGear,createManikin,createOxygen} from "./driller3d-redning-scene.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {createArrow,createMarks,createLabel} from "./driller3d-effekt.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {diver,hand,at,cam,SUITS,comma} from "./driller3d-felles.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {createQuay,legsFor,limpLegs,createLights,createRings,showGear,createManikin,createOxygen} from "./driller3d-redning-scene.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {createArrow,createMarks,createLabel} from "./driller3d-effekt.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 
 /** Bends neck and head toward the belly after the pose is set, and keeps the mouth with them. */
 function nod(d,V,spot,angle){

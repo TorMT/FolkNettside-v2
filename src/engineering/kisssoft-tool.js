@@ -1,6 +1,8 @@
-import {parseKisssoftBuffer} from "./kisssoft-core.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {externalGearPair,checkPlanetaryPitch} from "./gear-pitch-checks.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {norwegianMessage} from "./messages.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {pageHead,stateMessage} from "../shell/page-parts.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {fileFieldHTML,showFileNames} from "../tools/file-field.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {parseKisssoftBuffer} from "./kisssoft-core.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {externalGearPair,checkPlanetaryPitch} from "./gear-pitch-checks.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {norwegianMessage} from "./messages.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 const esc=x=>String(x??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mm=n=>Number.isFinite(n)?n.toFixed(2)+" mm":"ukjent";
 function gearShape(cx,cy,r,z,{internal=false,fill="#75b9e0",phase=0}={}){
@@ -109,11 +111,11 @@ export async function mountKisssoftVisual(target,model){
  try{
   let cleanup;
   if(model.planetary&&model.consistent){
-    const {mountKisssoft3D}=await import("./kisssoft-3d.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc");
+    const {mountKisssoft3D}=await import("./kisssoft-3d.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1");
     if(!stage.isConnected)return ()=>{};
     cleanup=await mountKisssoft3D(stage,model);
   }else{
-    const {mountKisssoftPair3D}=await import("./kisssoft-pair-3d.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc");
+    const {mountKisssoftPair3D}=await import("./kisssoft-pair-3d.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1");
     if(!stage.isConnected)return ()=>{};
     cleanup=await mountKisssoftPair3D(stage,model);
   }
@@ -124,15 +126,15 @@ export async function mountKisssoftVisual(target,model){
  }
 }
 export function kisssoftPageHTML(){
- return `<main class="section kisssoft-page"><p class="crumbs"><a href="#/engineering">Engineering</a></p><h1>Tannhjul</h1>
- <p>Åpne en fil fra KISSsoft (.Z14, .Z12, .Z012RS, .Z014RS, .W10 eller .KSYS) og se giret i 3D med riktig antall tenner og helix.</p>
- <label class="form-field">KISSsoft-fil <input id="kisssoft-file" type="file" accept=".z12,.z14,.z012,.z014,.z012rs,.z014rs,.w10,.ksys"></label>
+ return `<main class="section kisssoft-page" id="main" tabindex="-1">${pageHead({crumb:{route:"/tools",label:"Verktøy"},title:"Tannhjul",lead:"Åpne en fil fra KISSsoft (.Z14, .Z12, .Z012RS, .Z014RS, .W10 eller .KSYS) og se giret i 3D med riktig antall tenner og helix."})}
+ ${fileFieldHTML({id:"kisssoft-file",label:"KISSsoft-fil",accept:".z12,.z14,.z012,.z014,.z012rs,.z014rs,.w10,.ksys"})}
  <div class="kisssoft-example" aria-label="Eksempler">
+  <p>Vis et eksempel</p>
   <div><button class="btn" type="button" data-kisssoft-example>Planetgir</button> <a href="./examples/kisssoft/PlanetaryExample.Z14" download="PlanetaryExample.Z14">Last ned Z14</a></div>
   <div><button class="btn" type="button" data-kisssoft-ring-example>Tannkrans og drev</button> <a href="./examples/kisssoft/InternalRingAndPinion.Z012RS" download="InternalRingAndPinion.Z012RS">Last ned Z012RS</a></div>
   <div><button class="btn" type="button" data-kisssoft-external-example>Skrått tannhjulspar</button> <a href="./examples/kisssoft/HelicalExternalPair.Z12" download="HelicalExternalPair.Z12">Last ned Z12</a></div>
   <small>Eksemplene er laget for å prøve visningen og er ikke beregnet i KISSsoft.</small></div>
- <div id="kisssoft-output" role="status" aria-live="polite"><p>Ingen fil er åpnet. Filen blir i nettleseren din.</p></div></main>`;
+ <div id="kisssoft-output" role="status" aria-live="polite">${stateMessage({text:"Ingen fil er åpnet. Filen blir i nettleseren din."})}</div></main>`;
 }
 export function mountKisssoft(root){
  const input=root.querySelector("#kisssoft-file"),output=root.querySelector("#kisssoft-output");
@@ -161,14 +163,17 @@ export function mountKisssoft(root){
  async function openBuffer(read,name){
    const current=++generation;
    dispose3D();dispose3D=()=>{};
-   output.textContent="Leser filen…";
+   output.innerHTML=stateMessage({kind:"loading",text:"Leser filen…"});
    try{
      const buffer=await read();
      if(current!==generation||disposed)return;
      if(buffer.byteLength>12_000_000)throw Error("Filen er større enn 12 MB");
      await showModel(buffer,name,current);
    }catch(error){
-     if(current===generation&&!disposed)output.textContent="Filen kunne ikke åpnes: "+norwegianMessage(error);
+     if(current===generation&&!disposed){
+       output.innerHTML=stateMessage({kind:"error",title:"Filen kunne ikke åpnes",text:norwegianMessage(error),action:{label:"Prøv igjen",attributes:"data-retry"}});
+       output.querySelector?.("[data-retry]")?.addEventListener("click",()=>void openBuffer(read,name));
+     }
    }
  }
  const onFile=()=>{
@@ -176,6 +181,7 @@ export function mountKisssoft(root){
    if(file)void openBuffer(()=>file.arrayBuffer(),file.name);
  };
  const onExample=()=>{
+   showFileNames(input,[]);
    void openBuffer(async()=>{
      const response=await fetch(new URL("../../examples/kisssoft/PlanetaryExample.Z14",import.meta.url),{cache:"no-cache"});
      if(!response.ok)throw Error("Eksempelet kunne ikke hentes (HTTP "+response.status+")");
@@ -185,6 +191,7 @@ export function mountKisssoft(root){
  const ringExample=root.querySelector("[data-kisssoft-ring-example]");
  const externalExample=root.querySelector("[data-kisssoft-external-example]");
  const openExample=(fileName)=>{
+   showFileNames(input,[]);
    void openBuffer(async()=>{
      const response=await fetch(new URL("../../examples/kisssoft/"+fileName,import.meta.url),{cache:"no-cache"});
      if(!response.ok)throw Error("Eksempelet kunne ikke hentes (HTTP "+response.status+")");

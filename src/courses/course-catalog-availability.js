@@ -1,4 +1,5 @@
-import {escapeHTML} from "../viewers/utils.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {escapeHTML} from "../viewers/utils.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {stateMessage} from "../shell/page-parts.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 
 /**
  * A partial NTNU index read is not the same as an empty public semester.
@@ -80,18 +81,16 @@ export function courseCatalogWarningHTML(source){
 
 export function emptySemesterHTML(semester,source){
   const id=Number(semester?.id);
+  const retry={label:"Prøv igjen",attributes:"data-catalog-retry"};
   if(failedNTNUSemesters(source).includes(id)){
-    return `<div class="course-header course-semester-unavailable" role="status">
-      <h3>Semester ${id} kunne ikke oppdateres</h3>
-      <p>NTNUs offentlige indeks for dette semesteret svarte ikke. Det betyr ikke at
-      fagene eller filene er slettet. Velg et annet semester over, eller prøv igjen senere.</p>
-    </div>`;
+    return `<div class="course-semester-unavailable">${stateMessage({kind:"error",title:`Semester ${id} kunne ikke oppdateres`,
+      text:"NTNUs offentlige indeks for dette semesteret svarte ikke. Det betyr ikke at fagene eller filene er slettet. Velg et annet semester over, eller prøv igjen senere.",action:retry})}</div>`;
   }
   if(source?.mode==="ntnu"&&source.status==="unavailable"){
-    return '<div class="course-header"><h3>Kursdata er midlertidig utilgjengelige.</h3><p>Prøv å åpne siden på nytt senere. Dette betyr ikke at originalfilene er slettet.</p></div>';
+    return stateMessage({kind:"error",title:"Kursdata er midlertidig utilgjengelige.",text:"Dette betyr ikke at originalfilene er slettet.",action:retry});
   }
   if(source?.mode==="github-ntnu"||source?.mode==="ntnu"){
-    return '<div class="course-header"><h3>Ingen offentlige fag registrert i dette semesteret ennå.</h3><p>Når det opprettes og godkjennes offentlige fag på NTNU, kan de vises her uten å kopiere kursfilene til GitHub.</p></div>';
+    return stateMessage({title:"Ingen offentlige fag registrert i dette semesteret ennå.",text:"Når det opprettes og godkjennes offentlige fag på NTNU, kan de vises her uten å kopiere kursfilene til GitHub."});
   }
-  return '<div class="course-header"><h3>Ingen eksempeldata i dette semesteret ennå.</h3><p>Forhåndsvisningen inneholder bare et begrenset utvalg av testressurser.</p></div>';
+  return stateMessage({title:"Ingen eksempeldata i dette semesteret ennå.",text:"Forhåndsvisningen inneholder bare et begrenset utvalg av testressurser."});
 }

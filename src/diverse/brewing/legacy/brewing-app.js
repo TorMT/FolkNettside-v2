@@ -340,7 +340,9 @@
 
     els.refreshBtn.disabled = true;
     els.refreshBtn.textContent = 'Henter …';
-    els.deviceList.innerHTML = '<div class="loading">Henter hydrometerdata...</div>';
+    const panel = els.deviceList.closest('.view-panel');
+    if (panel) delete panel.dataset.failed;
+    els.deviceList.innerHTML = '<div class="state state-loading" role="status">Henter hydrometerdata …</div>';
 
     try {
       const endpoint = global.FolkBrewingEndpoint && global.FolkBrewingEndpoint('rapt', 'dashboard.php');
@@ -354,15 +356,15 @@
         cacheAgeMs: 0
       });
     } catch (error) {
-      els.deviceList.innerHTML = '<div class="empty-state">Klarte ikke hente hydrometerdata: ' + renderApi.escapeHtml(plain(error)) + '</div>';
-      els.deviceTitle.textContent = 'Kunne ikke hente hydrometerdata';
-      els.deviceSubtitle.textContent = 'Prøv igjen om litt.';
+      // One message for one failure: the rest of the panel has nothing to show and is hidden.
+      els.deviceList.innerHTML = '<div class="state state-error" role="alert"><strong>Fikk ikke hentet hydrometerdata</strong><p>' +
+        renderApi.escapeHtml(plain(error)) + ' Råvarelageret virker fortsatt.</p><button type="button" class="btn" data-brew-retry>Prøv igjen</button></div>';
+      if (panel) panel.dataset.failed = '';
       els.metricsGrid.innerHTML = '';
       els.beerOverviewGrid.innerHTML = '';
       els.chartGrid.innerHTML = '';
-      els.alertStack.innerHTML = '<div class="empty-state">Ingen varsler kunne genereres.</div>';
+      els.alertStack.innerHTML = '';
       els.sourcePill.textContent = 'Datakilde: utilgjengelig';
-      els.fermentationLog.innerHTML = '<h3>Gjæringslogg</h3><p>Målingene kunne ikke hentes, så det er ingen logg å vise.</p>';
     } finally {
       els.refreshBtn.disabled = false;
       els.refreshBtn.textContent = 'Hent på nytt';
@@ -423,6 +425,10 @@
       logModule.updateExportHint();
     });
   }
+
+  els.deviceList.addEventListener('click', function (event) {
+    if (event.target.closest('[data-brew-retry]')) loadDashboard({ force: true });
+  });
 
   els.refreshBtn.addEventListener('click', function () {
     loadDashboard({ force: true });

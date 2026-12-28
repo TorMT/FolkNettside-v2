@@ -1,9 +1,9 @@
 // The front page: one of the finished 3D models fills the page, and the menus lie over it.
 // sceneRotation() decides which models take part (docs/CLAUDE_3D_BUILDS.md).
-import {projectScene,sceneRotation} from "../projects/scene-config.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {currentProjectLabel} from "../components/project-card.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {latestUpdates,shortDate} from "./updates.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {changeTogether} from "../shell/transitions.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {projectScene,sceneRotation} from "../projects/scene-config.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {projectStatus} from "../components/project-card.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {latestUpdates,shortDate} from "./updates.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {changeTogether} from "../shell/transitions.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const arrow=path=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
@@ -17,14 +17,15 @@ export function modelOfTheDay(count,date=new Date()){
 }
 
 // The show, in seconds: the model stands whole, comes apart, lies open, goes together again and gives way to the next.
-const SHOW={whole:1.8,open:5.2,lie:2.8,close:3.6,rest:1.2};
-export const SHOW_SECONDS=Object.values(SHOW).reduce((sum,x)=>sum+x,0);
-const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+// opening: how long the model takes to come apart (openingTime of the engine); it goes together in 70 % of that.
+const WHOLE=1.8,LIE=2.8,REST=1.2,OPENING=5.2;
+export const showSeconds=(opening=OPENING)=>WHOLE+opening+LIE+opening*.7+REST;
+// An even pace with a soft start and end.
+const SOFT=.16,ease=x=>x<=0?0:x>=1?1:x<SOFT?x*x/(2*SOFT*(1-SOFT)):x>1-SOFT?1-(1-x)**2/(2*SOFT*(1-SOFT)):(x-SOFT/2)/(1-SOFT);
 /** How far apart the model is, 0 to 1, this many seconds into the show. */
-export function showAt(seconds){
-  const {whole,open,lie,close}=SHOW;
-  if(seconds<whole+open+lie)return ease((seconds-whole)/open);
-  return 1-ease((seconds-whole-open-lie)/close);
+export function showAt(seconds,opening=OPENING){
+  if(seconds<WHOLE+opening+LIE)return ease((seconds-WHOLE)/opening);
+  return 1-ease((seconds-WHOLE-opening-LIE)/(opening*.7));
 }
 
 export function homePageHTML({areas=[]}={}){
@@ -52,7 +53,7 @@ export function mountHome(root,{projects=[],updates=Promise.resolve([]),allows=(
   if(!page)return ()=>{};
   const $=name=>page.querySelector(`[data-home-${name}]`),stage=$("stage"),poster=$("poster"),models=sceneRotation(projects);
   const reduced=document.documentElement.dataset.motion==="reduced"||matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let index=modelOfTheDay(models.length,date),engine=null,canvas=null,turn=0,disposed=false,noWebGL=false,ticking=0,seconds=0,paused=false,held=false;
+  let index=modelOfTheDay(models.length,date),engine=null,canvas=null,turn=0,disposed=false,noWebGL=false,ticking=0,seconds=0,opening=OPENING,paused=false,held=false;
 
   // The model keeps above the box of updates, which reaches in under it.
   const underUpdates=()=>{const box=$("updates");return box.hidden?0:Math.max(0,stage.getBoundingClientRect().bottom-box.getBoundingClientRect().top)};
@@ -67,13 +68,15 @@ export function mountHome(root,{projects=[],updates=Promise.resolve([]),allows=(
       ticking=requestAnimationFrame(tick);
       const by=last?Math.min(.1,(now-last)/1000):0;last=now;
       if(paused||held)return;
-      if(seconds+by>=SHOW_SECONDS){
+      if(seconds+by>=showSeconds(opening)){
         if(aiming())return;
         seconds=0;
         if(models.length>1&&!saves){live.removeAttribute("aria-live");step(1);return}
       }
       seconds+=by;
-      engine.explode(showAt(seconds));
+      // Known when the plan has come; the pace is not changed on the way.
+      if(seconds<WHOLE)opening=engine.openingTime();
+      engine.explode(showAt(seconds,opening));
     };
     stopShow();ticking=requestAnimationFrame(tick);
   }
@@ -100,13 +103,13 @@ export function mountHome(root,{projects=[],updates=Promise.resolve([]),allows=(
     poster.style.setProperty("--ps-scale",scene.view.scale);poster.style.setProperty("--ps-scale-mobile",scene.view.mobileScale);
     $("lead").textContent=scene.lead||project.summary;
     $("name").textContent=project.shortTitle||project.title;
-    $("status").textContent=currentProjectLabel(project);
+    $("status").textContent=projectStatus(project).label;
     $("open").href=$("link").href="#/projects/"+encodeURIComponent(project.slug);
     const ready=scene.poster?poster.decode?.().catch(()=>{}):null;
     if(noWebGL)return ready;
     const target=canvas=document.createElement("canvas");
     target.className="ps-canvas";stage.append(target);
-    import("../projects/scene-engine.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc").then(module=>mine===turn&&!disposed?module.createProjectScene(target,scene,{reduced,assembly:true,whole:true,
+    import("../projects/scene-engine.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1").then(module=>mine===turn&&!disposed?module.createProjectScene(target,scene,{reduced,assembly:true,whole:true,
       free:narrow=>narrow?{left:8,right:8,top:8,bottom:8}:{left:target.clientWidth*.42,right:target.clientWidth*.16,top:76,bottom:Math.max(target.clientHeight*.1,underUpdates()+12)},
       offset:narrow=>narrow?{x:0,y:0}:{x:.1,y:0}}):null).then(created=>{
       if(!created)return;

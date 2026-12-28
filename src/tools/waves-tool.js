@@ -1,8 +1,9 @@
+import {pageHead} from "../shell/page-parts.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 /** Bølger og svingninger: linear waves and a system with one degree of freedom. */
-import {DEFAULTS,parseNumber,solveWave,solveSystem,solveHarmonic,timeResponse,timeWindow} from "./waves-core.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {num,scaled,length} from "./waves-format.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {mountWaveScene,mountChart,dlfSpec} from "./waves-view.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {getKaTeX} from "../vendor/katex.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {DEFAULTS,parseNumber,solveWave,solveSystem,solveHarmonic,timeResponse,timeWindow} from "./waves-core.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {num,scaled,length} from "./waves-format.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {mountWaveScene,mountChart,dlfSpec} from "./waves-view.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {getKaTeX} from "../vendor/katex.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 
 // The style sheet belongs to this page only, so it is fetched with the module.
 if(typeof document!=="undefined"&&!document.querySelector("link[data-waves]"))await new Promise(done=>{
@@ -196,11 +197,10 @@ function systemForm(v){
 
 export function wavesToolHTML(state=readHash(globalThis.location?.hash||"")){
   const tab=(id,key,title)=>`<button type="button" role="tab" id="wv-tab-${key}" aria-controls="wv-panel-${key}" aria-selected="${state.tab===key}" tabindex="${state.tab===key?0:-1}" class="${state.tab===key?"active":""}" data-tab="${key}">${title}</button>`;
-  return `<main class="tool-page waves-page" id="main" tabindex="-1">
-    <p class="crumbs"><a href="#/tools">Verktøy</a></p>
-    <header class="tool-intro"><div><h1>Bølger og svingninger</h1>
-      <p>Lineær bølgeteori og svingning med én frihetsgrad. Tallene oppdateres mens du skriver.</p></div></header>
-    <div class="coolprop-tabs" role="tablist" aria-label="Velg beregning">${tab("b","wave","Bølger")}${tab("s","system","Svingninger")}</div>
+  return `<main class="section tool-page waves-page" id="main" tabindex="-1">
+    ${pageHead({crumb:{route:"/tools",label:"Verktøy"},title:"Bølger og svingninger",
+      lead:"Lineær bølgeteori og svingning med én frihetsgrad. Tallene oppdateres mens du skriver."})}
+    <div class="coolprop-tabs tabs" role="tablist" aria-label="Velg beregning">${tab("b","wave","Bølger")}${tab("s","system","Svingninger")}</div>
     <section class="wv-panel" id="wv-panel-wave" role="tabpanel" aria-labelledby="wv-tab-wave" data-panel="wave" ${state.tab==="wave"?"":"hidden"}>
       ${waveForm(state.wave)}
       <div class="wv-output">

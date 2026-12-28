@@ -1,8 +1,8 @@
 // The piece of equipment a question is about, in 3D beside it. The picture stands until the model is
 // ready, and for good without WebGL. The part is only lit once the answer is given.
-import {esc,reducedMotion} from "./dive-part.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {GEAR_SCENES} from "./gear-scenes.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {underWater} from "./water-light.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {esc,reducedMotion} from "./dive-part.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {GEAR_SCENES} from "./gear-scenes.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {underWater} from "./water-light.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 
 // Question id without its set number, to [scene, part]. A question that is not about a thing has none.
 const group=(prefix,list)=>list.flatMap(([scene,part,...numbers])=>numbers.map(n=>[`${prefix}-${String(n).padStart(2,"0")}`,[scene,part]]));
@@ -44,7 +44,7 @@ export function createFigures(){
     for(const type of ["pointerup","pointercancel","lostpointercapture"])own.addEventListener(type,()=>engine?.release());
     box.firstElementChild.append(own);
     try{
-      const {createProjectScene}=await import("../projects/scene-engine.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc");
+      const {createProjectScene}=await import("../projects/scene-engine.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1");
       if(mine!==run)return;
       // Nothing moves by itself, so the engine only draws when the reader turns the model.
       const made=await createProjectScene(own,{model:`./assets/models/${scene.model}.glb`,details:"",accent:"#ffb35c",up:"y",hide:[],view:scene.view,labels:[]},

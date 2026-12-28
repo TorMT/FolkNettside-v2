@@ -1,13 +1,14 @@
-import {plainError} from "../platform/plain-error.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {getGoogleSessionSnapshot,subscribeGoogleSession} from "../platform/google-session.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {mergeMedisinBackups,newMedisinBackup,validateMedisinBackup} from "../platform/medisin-drive.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {readEncryptedMedisinDriveBackup,writeEncryptedMedisinDriveBackup} from "../platform/medisin-encrypted-drive.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {encryptMedisinVault,decryptMedisinVault,isEncryptedMedisinVault} from "../platform/medisin-vault.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {medisinDriveFolder,setMedisinDriveFolder} from "../platform/medisin-folder.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {medisinCloudSyncAllowed,setMedisinCloudSyncAllowed} from "../platform/medisin-cloud-consent.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {CONCENTRATION_UNITS,medisinConcentrations,medisinSolutionVolume} from "./medisin-concentration.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {medisinStorageKey,medisinTimers,medisinDoses,medisinNextAt,medisinRemainingLevel,medisinChart,medisinApply,medisinCreateTimer,medisinCreateDose,medisinDelete} from "./medisin-model.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {reconcileMedisinLocalWrite} from "./medisin-local-sync.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {pageHead,stateMessage} from "../shell/page-parts.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {plainError} from "../platform/plain-error.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {getGoogleSessionSnapshot,subscribeGoogleSession} from "../platform/google-session.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {mergeMedisinBackups,newMedisinBackup,validateMedisinBackup} from "../platform/medisin-drive.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {readEncryptedMedisinDriveBackup,writeEncryptedMedisinDriveBackup} from "../platform/medisin-encrypted-drive.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {encryptMedisinVault,decryptMedisinVault,isEncryptedMedisinVault} from "../platform/medisin-vault.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {medisinDriveFolder,setMedisinDriveFolder} from "../platform/medisin-folder.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {medisinCloudSyncAllowed,setMedisinCloudSyncAllowed} from "../platform/medisin-cloud-consent.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {CONCENTRATION_UNITS,medisinConcentrations,medisinSolutionVolume} from "./medisin-concentration.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {medisinStorageKey,medisinTimers,medisinDoses,medisinNextAt,medisinRemainingLevel,medisinChart,medisinApply,medisinCreateTimer,medisinCreateDose,medisinDelete} from "./medisin-model.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {reconcileMedisinLocalWrite} from "./medisin-local-sync.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 
 const LEGACY_URL="https://tormt.folk.ntnu.no/diverse/MedisinTimer/";
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
@@ -20,9 +21,7 @@ function accountId(){
 }
 export function medisinPageHTML(){
   return `<main class="section dv diverse-page medisin-page" id="main" tabindex="-1">
-    <p class="crumbs"><a href="#/diverse" data-medisin-back>Diverse</a></p>
-    <h1>MedisinTimer</h1>
-    <p class="muted">Egne timere og dosehistorikk, lagret på denne enheten. Ingen varsler sendes når siden er lukket. Logger du inn, får kontoen sin egen liste.</p>
+    ${pageHead({crumb:{route:"/diverse",label:"Diverse"},crumbAttributes:"data-medisin-back",title:"MedisinTimer",lead:"Egne timere og dosehistorikk, lagret på denne enheten. Ingen varsler sendes når siden er lukket. Logger du inn, får kontoen sin egen liste."})}
     <p class="medisin-feedback" id="medisin-feedback" role="status"></p>
     <section id="medisin-corrupt-recovery" class="medisin-recovery" hidden role="alert">
       <h2>Lokale data kan ikke leses</h2>
@@ -36,7 +35,7 @@ export function medisinPageHTML(){
     <div class="medisin-layout">
       <section class="medisin-mine">
         <div class="panel-top"><h2>Mine timere</h2><span id="medisin-count"></span></div>
-        <div id="medisin-timers" class="medisin-timers"><p class="muted">Ingen timere ennå.</p></div>
+        <div id="medisin-timers" class="medisin-timers">${stateMessage({text:"Ingen timere ennå."})}</div>
       </section>
       <section class="medisin-new">
         <h2>Ny timer</h2>
@@ -186,7 +185,7 @@ export function mountMedisin(root,{onBack=()=>{}}={}){
     }
     const timers=medisinTimers(backup),now=Date.now();
     count.textContent=timers.length+(timers.length===1?" timer":" timere");
-    list.innerHTML=timers.map(t=>card(backup,t,now)).join("")||'<p class="muted">Ingen timere ennå. Legg til en under «Ny timer».</p>';
+    list.innerHTML=timers.map(t=>card(backup,t,now)).join("")||stateMessage({text:"Ingen timere ennå. Legg til en under «Ny timer»."});
   }
   function updateStatus(label=""){
     const a=getGoogleSessionSnapshot();

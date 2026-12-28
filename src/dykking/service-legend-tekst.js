@@ -1,7 +1,7 @@
 // The text for the Aqualung Legend and Legend LX first stage, in own words from Aqualung France's service
 // manual, rev. 02/2005. Page numbers are that manual's own; its part numbers stand in brackets.
 // The American edition differs; its numbers are not shown.
-import {step} from "./service-rega.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {step} from "./service-rega.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 
 const K=page=>`[LEG] s. ${page}`;
 export const TEXT={

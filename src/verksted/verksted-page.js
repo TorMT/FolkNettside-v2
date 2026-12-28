@@ -1,6 +1,7 @@
+import {pageHead,stateMessage} from "../shell/page-parts.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 // The page #/projects/verksted: choose builds, then shop, make and pack. Reached with #/projects/verksted/<project> too.
 import {listBuilds,printFiles,shoppingList,toolList,madeParts,otherBought,isDone,setDone,partly,progress,
-  readStore,writeStore,chooseFrom,safetyNotes,mustSee,countText,listText} from "./verksted-core.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+  readStore,writeStore,chooseFrom,safetyNotes,mustSee,countText,listText} from "./verksted-core.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const TABS=[["handle","Handleliste"],["lag","Skal lages"],["verktoy","Verktøy"]];
@@ -8,12 +9,10 @@ const DOC_TITLE="Verksted";
 
 export function verkstedPageHTML(){
   return `<main class="section vk" id="main" tabindex="-1">
-    <p class="crumbs"><a href="#/projects">Prosjekter</a></p>
-    <h1>${DOC_TITLE}</h1>
-    <p class="muted">Velg hva du skal bygge, og få handlelisten, delene som skal lages og verktøyet samlet.</p>
+    ${pageHead({crumb:{route:"/projects",label:"Prosjekter"},title:DOC_TITLE,lead:"Velg hva du skal bygge, og få handlelisten, delene som skal lages og verktøyet samlet."})}
     <div class="vk-layout">
       <details class="vk-pick"><summary>Velg bygg <span data-vk-count></span></summary><div data-vk-pick></div></details>
-      <div class="vk-main" data-vk-main><p class="muted">Laster …</p></div>
+      <div class="vk-main" data-vk-main>${stateMessage({kind:"loading",text:"Laster …"})}</div>
     </div>
     <p class="vk-live" role="status" data-vk-live></p>
   </main>`;
@@ -80,7 +79,7 @@ export async function mountVerksted(app,{projects,from="",storage=(()=>{try{retu
     return `<li class="vk-build" data-vk-chosen="${esc(build.slug)}">
       <h2>${esc(fullName(build))}</h2>
       <p class="vk-status">${esc(build.scrapped&&!/^vraket/i.test(build.status)?`Vraket · ${build.status}`:build.status)}</p>
-      ${failed?`<p class="vk-warn">Kunne ikke hente byggeplanen. <button type="button" class="btn" data-vk-retry>Prøv igjen</button></p>`:""}
+      ${failed?stateMessage({kind:"error",text:"Kunne ikke hente byggeplanen.",action:{label:"Prøv igjen",attributes:"data-vk-retry"}}):""}
       ${loud.map(item=>`<p class="vk-warn"><strong>${esc(item.title)}.</strong> ${esc(item.note||"")}</p>`).join("")}
       ${safetyNotes(build,data).map(text=>`<p class="vk-safety">${esc(text)}</p>`).join("")}
       ${rest.length?`<details class="vk-before"><summary>Les før du starter (${rest.length})</summary>${rest.map(item=>`<h3>${esc(item.title)}</h3><p>${esc(item.note||"")}</p>`).join("")}</details>`:""}
@@ -123,7 +122,7 @@ export async function mountVerksted(app,{projects,from="",storage=(()=>{try{retu
   }
   function shopHTML(){
     const groups=shoppingList(entries);
-    if(!groups.length)return "<p>Byggeplanen har ingen innkjøpsliste.</p>";
+    if(!groups.length)return stateMessage({text:"Byggeplanen har ingen innkjøpsliste."});
     groups.forEach(group=>remember(group.rows));
     const other=entries.map(({build,data})=>{
       const list=otherBought(data);
@@ -146,11 +145,11 @@ export async function mountVerksted(app,{projects,from="",storage=(()=>{try{retu
           ${group.steps.length?`<details><summary>Fremgangsmåte</summary><ol>${group.steps.map(step=>`<li><b>${esc(step.title)}</b>${step.note?`<span>${esc(step.note)}</span>`:""}</li>`).join("")}</ol></details>`:""}</div>`;
       }).join("")}</section>`;
     }).join("");
-    return blocks?`${toolbar("lag")}${blocks}`:"<p>Ingen deler skal printes eller sages til det du har valgt.</p>";
+    return blocks?`${toolbar("lag")}${blocks}`:stateMessage({text:"Ingen deler skal printes eller sages til det du har valgt."});
   }
   function toolsHTML(){
     const list=remember(toolList(entries));
-    if(!list.length)return "<p>Byggeplanen har ingen verktøyliste.</p>";
+    if(!list.length)return stateMessage({text:"Byggeplanen har ingen verktøyliste."});
     return `${toolbar("verktoy")}<ul class="vk-tools">${list.map(row=>lineHTML(row,
       (many()?`<small>${esc(row.sources.map(s=>nameOf(s.build)).join(", "))}</small>`:"")+row.sources.flatMap(s=>s.notes).map(n=>`<small>${esc(n)}</small>`).join(""))).join("")}</ul>`;
   }
@@ -174,14 +173,16 @@ export async function mountVerksted(app,{projects,from="",storage=(()=>{try{retu
     if(ready)ready.hidden=!entries.length;
     root.querySelector("[data-vk-count]").textContent=chosen.length?`(${chosen.length} valgt)`:"";
     if(!entries.length){
-      main.innerHTML=`<div class="vk-empty"><h2>Velg et bygg</h2><p>Huk av det du skal lage. Har et prosjekt flere varianter, velger du den du går for.</p><p>Valg og avhuking lagres bare i denne nettleseren.</p></div>`;
+      main.innerHTML=`<div class="vk-empty">${stateMessage({title:"Velg et bygg",text:"Huk av det du skal lage. Har et prosjekt flere varianter, velger du den du går for. Valg og avhuking lagres bare i denne nettleseren."})}</div>`;
       return;
     }
+    // Nothing fetched: the message by each build says it, and there are no lists to show.
+    if(entries.every(entry=>entry.failed)){main.innerHTML=`<ul class="vk-chosen">${entries.map(entry=>buildHTML(entry,builds)).join("")}</ul>`;return}
     const html={handle:shopHTML(),lag:makeHTML(),verktoy:toolsHTML()};
     const missing=entries.filter(entry=>entry.failed);
     if(missing.length)for(const id of Object.keys(html))html[id]=`<p class="vk-warn">Listen mangler ${esc(missing.map(entry=>fullName(entry.build)).join(", "))}, fordi byggeplanen ikke ble hentet.</p>${missing.length<entries.length?html[id]:""}`;
     main.innerHTML=`<ul class="vk-chosen">${entries.map(entry=>buildHTML(entry,builds)).join("")}</ul>
-      <div class="vk-tabs" role="tablist" aria-label="Lister">${TABS.map(([id,label])=>`<button type="button" role="tab" id="vk-tab-${id}" aria-controls="vk-panel-${id}" aria-selected="${id===tab}" tabindex="${id===tab?0:-1}">${label}<span></span></button>`).join("")}</div>
+      <div class="vk-tabs tabs" role="tablist" aria-label="Lister">${TABS.map(([id,label])=>`<button type="button" role="tab" id="vk-tab-${id}" aria-controls="vk-panel-${id}" aria-selected="${id===tab}" tabindex="${id===tab?0:-1}">${label}<span></span></button>`).join("")}</div>
       ${TABS.map(([id])=>`<div role="tabpanel" id="vk-panel-${id}" class="vk-panel${state.hide?" vk-hidedone":""}" aria-labelledby="vk-tab-${id}" tabindex="0"${id===tab?"":" hidden"}>${html[id]}</div>`).join("")}
       <p class="vk-note">Valg og avhuking lagres bare i denne nettleseren. <button type="button" class="vk-link" data-vk-clear>Nullstill alt</button></p>`;
     counts();

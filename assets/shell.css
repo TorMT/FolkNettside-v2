@@ -1,5 +1,5 @@
 /* Header, phone menu, front page and project list. */
-.topbar{gap:18px;padding:0 max(20px,calc((100vw - 1320px)/2))}
+.topbar{gap:18px;padding:0 var(--edge)}
 .topbar .brand{flex:none;display:inline-flex;align-items:center;gap:11px;min-height:44px;font-size:17px;font-weight:650;letter-spacing:-.02em;white-space:nowrap}
 .topbar .nav{flex:1;display:flex;justify-content:center;gap:4px;min-width:0;height:100%}
 .topbar .nav button{position:relative;min-height:44px;padding:0 13px;font-size:16px;font-weight:500;color:#e6eef2;white-space:nowrap}
@@ -31,7 +31,7 @@
   .site-menu-more{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:14px}
   .site-menu-more button{width:auto;min-height:48px;padding:0;border:0;font-size:17px;font-weight:500}
 }
-@media(max-width:760px){.topbar{padding:0 10px 0 16px}.site-menu:not([hidden]){inset:52px 0 0}}
+@media(max-width:760px){.topbar{padding:0 10px 0 var(--edge)}.site-menu:not([hidden]){inset:52px 0 0}}
 
 /* Over a 3D scene the header lies on the scene. It gets a ground of its own, so text below stays readable. */
 #app:has(>.home,.ps)>.topbar{background:color-mix(in srgb,#07090c 62%,transparent);border-bottom-color:transparent;backdrop-filter:blur(14px)}
@@ -40,7 +40,7 @@
 #app:has(>.home):has(>.site-menu:not([hidden]))>.topbar{background:#080c10}
 
 .home{position:relative;isolation:isolate;overflow:clip;display:grid;grid-template:1fr auto/minmax(0,1fr) auto;gap:26px 40px;box-sizing:border-box;
-  min-height:max(640px,100vh);min-height:max(640px,100svh);margin-top:-58px;padding:92px max(24px,calc((100vw - 1320px)/2)) 28px;
+  min-height:max(640px,100vh);min-height:max(640px,100svh);margin-top:-58px;padding:92px var(--edge) 28px;
   background:var(--ps-ground,#07090c);color:#fff;font-size:16px;color-scheme:dark;transition:background .6s}
 .home:focus{outline:none}
 .home :is(a,button):focus-visible{outline:3px solid var(--ps-accent,#ffb27a);outline-offset:4px}
@@ -92,7 +92,6 @@
 }
 
 /* Project list: large pictures on the page's own ground, a name, one line and the status. */
-.projects-page>h1{margin:0;font-size:clamp(36px,5vw,60px);font-weight:500;letter-spacing:-.045em}
 .projects-page section{margin-top:44px}
 .projects-page h2{margin:0;padding-bottom:10px;border-bottom:1px solid var(--line-strong);font-size:17px;font-weight:600;letter-spacing:0}
 .project-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:12px 44px}
@@ -120,12 +119,12 @@
 :root[data-motion="reduced"] :is(.home,.home-areas a,.home-areas a::before,.project-list .project-card-image){transition:none}
 
 /* Overview pages: Verktøy, Diverse and the top of Studier (src/shell/hub-page.js) */
-.hub{position:relative;isolation:isolate;overflow:clip;box-sizing:border-box;padding:clamp(26px,4vw,52px) max(24px,calc((100vw - 1320px)/2)) 56px;background:var(--ps-ground,#07090c);color:#fff;font-size:16px;color-scheme:dark}
+.hub{position:relative;isolation:isolate;overflow:clip;box-sizing:border-box;padding:clamp(26px,4vw,52px) var(--edge) 56px;background:var(--ps-ground,#07090c);color:#fff;font-size:16px;color-scheme:dark}
 main.hub{min-height:calc(100vh - 58px)}
 .hub:focus{outline:none}.hub :is(a,input):focus-visible{outline:3px solid var(--ps-accent,#ffb27a);outline-offset:4px}
 .hub-model{position:absolute;z-index:-1;right:-6vw;top:-8vw;width:min(66vw,960px);aspect-ratio:1;opacity:.42;pointer-events:none}
 .hub::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,var(--ps-ground,#07090c) 26%,transparent 90%)}
-.hub h1{margin:0;font-size:clamp(42px,6vw,84px);font-weight:400;line-height:1;letter-spacing:-.055em}
+.hub h1{margin:0;font-size:var(--title-top);font-weight:400;line-height:1.04;letter-spacing:-.05em}
 .hub header p{margin:14px 0 0;color:#d5dce2;font-size:18px}
 .hub-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:34px 40px;max-width:1120px;margin-top:40px}
 .hub h2{margin:0;padding-bottom:9px;border-bottom:1px solid rgb(255 255 255/.28);color:var(--ps-accent,#ffb27a);font-size:15px;font-weight:600}
@@ -147,7 +146,6 @@ main.hub{min-height:calc(100vh - 58px)}
 @media(max-width:760px){.hub{padding:22px 18px 40px}main.hub{min-height:calc(100vh - 52px)}.hub-model{right:-42vw;top:-22vw;width:135vw;opacity:.34}.hub-groups{margin-top:28px;gap:28px}.hub header p{font-size:17px}.kok-finder input{font-size:17px}.study-hub{padding-bottom:14px}}
 
 /* Om meg and Kontakt */
-.profile-page>h1{margin:0;font-size:clamp(36px,5vw,60px);font-weight:500;letter-spacing:-.045em}
 .profile-page>p{font-size:18px;line-height:1.6}.profile-text{max-width:62ch}
 .profile-page a:not(.btn){color:inherit;font-weight:600;text-underline-offset:4px;overflow-wrap:anywhere}
 .profile-page .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}

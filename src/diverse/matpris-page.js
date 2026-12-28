@@ -1,4 +1,5 @@
-import {compareMatprisEan,groupProductsByEan,searchMatpris,matprisBackendAvailable} from "./matpris-api.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {pageHead,stateMessage} from "../shell/page-parts.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {compareMatprisEan,groupProductsByEan,searchMatpris,matprisBackendAvailable} from "./matpris-api.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 
 const money=value=>value>0
   ?new Intl.NumberFormat("nb-NO",{style:"currency",currency:"NOK"}).format(value)
@@ -15,7 +16,7 @@ function offerLine(item){
 }
 
 function renderGroups(groups){
-  if(!groups.length)return '<div class="matpris-empty"><strong>Ingen treff</strong><span>Prøv et bredere produktnavn eller EAN.</span></div>';
+  if(!groups.length)return `<div class="matpris-empty">${stateMessage({title:"Ingen treff",text:"Prøv et bredere produktnavn eller EAN."})}</div>`;
   return groups.map(group=>{
     const cheapest=group.cheapest;
     return `<article class="matpris-product">
@@ -40,14 +41,12 @@ function renderList(root,list){
   const holder=root.querySelector("#matpris-list");
   if(!holder)return;
   holder.innerHTML=list.length?list.map(item=>`<button class="matpris-list-item" data-matpris-compare="${esc(item.ean)}"><span>${esc(item.name)}</span><small>${esc(item.ean)}</small></button>`).join("")
-    :'<div class="matpris-empty compact"><span>Ingen produkter lagret ennå.</span></div>';
+    :`<div class="matpris-empty">${stateMessage({text:"Ingen produkter lagret ennå."})}</div>`;
 }
 
 export function matprisPageHTML(){
   return `<main class="section dv diverse-page matpris-page" id="main" tabindex="-1">
-    <p class="crumbs"><a href="#/diverse" data-go="/diverse">Diverse</a></p>
-    <h1>Matprissøk</h1>
-    <p class="muted">Sammenlign priser i norske dagligvarebutikker og lag en handleliste.</p>
+    ${pageHead({crumb:{route:"/diverse",label:"Diverse"},crumbAttributes:'data-go="/diverse"',title:"Matprissøk",lead:"Sammenlign priser i norske dagligvarebutikker og lag en handleliste."})}
     <form id="matpris-search-form" class="dv-fields matpris-search">
       <label>Produkt eller EAN<input id="matpris-query" type="search" autocomplete="off" placeholder="f.eks. Pepsi Max 1,5 l"></label>
       <label>Sorter<select id="matpris-sort"><option value="price_asc">Laveste pris</option><option value="name_asc">Navn A–Å</option><option value="date_desc">Nyest oppdatert</option></select></label>
@@ -96,8 +95,8 @@ export function mountMatpris(root,options={}){
     if(q.length<2){setStatus("Skriv minst to tegn.","error");return}
     activeController?.abort();
     activeController=new AbortController();
-    results.innerHTML='<div class="matpris-empty"><span>Henter priser…</span></div>';
-    setStatus("Henter produktdata…","loading");
+    results.innerHTML=stateMessage({kind:"loading",text:"Henter priser …"});
+    setStatus("");
     try{
       const response=await searchMatpris(q,{sort:sort.value,signal:activeController.signal,fetchImpl:options.fetchImpl,endpoint:options.endpoint});
       const groups=groupProductsByEan(response.products,sort.value);
@@ -109,8 +108,7 @@ export function mountMatpris(root,options={}){
       }
     }catch(error){
       if(error?.name==="AbortError")return;
-      results.innerHTML="";
-      setStatus("Fikk ikke hentet priser. Sjekk nettforbindelsen og prøv igjen om litt.","error");
+      results.innerHTML=stateMessage({kind:"error",title:"Fikk ikke hentet priser",text:"Sjekk nettforbindelsen og prøv igjen om litt.",action:{label:"Prøv igjen",attributes:"data-matpris-retry"}});
     }
   }
 
@@ -119,7 +117,7 @@ export function mountMatpris(root,options={}){
       compare.textContent="Butikkpriser er ikke tilgjengelige akkurat nå.";
       return;
     }
-    compare.innerHTML='<div class="matpris-empty"><span>Henter butikker…</span></div>';
+    compare.innerHTML=stateMessage({kind:"loading",text:"Henter butikker …"});
     // On narrow screens the prices are below a long result list.
     compare.parentElement?.scrollIntoView?.({block:"nearest"});
     try{
@@ -127,9 +125,9 @@ export function mountMatpris(root,options={}){
       const items=response.products.filter(item=>item.price!==null).sort((a,b)=>a.price-b.price);
       compare.innerHTML=items.length
         ?`<div class="matpris-compare-head"><strong>${esc(items[0].name)}</strong><span>EAN ${esc(ean)} · billigst først</span></div>${items.map(offerLine).join("")}`
-        :'<div class="matpris-empty"><span>Ingen butikkpriser funnet for denne EAN-en.</span></div>';
+        :stateMessage({text:"Ingen butikkpriser funnet for denne EAN-en."});
     }catch(error){
-      compare.innerHTML='<div class="matpris-empty"><span>Fikk ikke hentet butikkprisene. Prøv igjen om litt.</span></div>';
+      compare.innerHTML=stateMessage({kind:"error",text:"Fikk ikke hentet butikkprisene.",action:{label:"Prøv igjen",attributes:`data-matpris-compare="${esc(ean)}"`}});
     }
   }
 
@@ -137,6 +135,7 @@ export function mountMatpris(root,options={}){
   // A new order applies at once when there is something to sort.
   sort.addEventListener("change",()=>{if(results.querySelector(".matpris-product"))runSearch()});
   root.addEventListener("click",event=>{
+    if(event.target.closest("[data-matpris-retry]")){runSearch();return}
     const compareButton=event.target.closest("[data-matpris-compare]");
     if(compareButton){runCompare(compareButton.dataset.matprisCompare);return}
     const addButton=event.target.closest("[data-matpris-add]");

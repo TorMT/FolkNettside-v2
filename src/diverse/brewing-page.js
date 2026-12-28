@@ -1,7 +1,8 @@
-import {plainError} from "../platform/plain-error.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {mountBrewingIngredients} from "./brewing/inventory.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {brewingEndpoint,loadBrewingServiceConfig} from "./brewing/backend-config.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {folkBrewingFetch,LEGACY_READ_BASE,NTNU_READ_BASE} from "./brewing/legacy-read-client.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {pageHead} from "../shell/page-parts.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {plainError} from "../platform/plain-error.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {mountBrewingIngredients} from "./brewing/inventory.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {brewingEndpoint,loadBrewingServiceConfig} from "./brewing/backend-config.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {folkBrewingFetch,LEGACY_READ_BASE,NTNU_READ_BASE} from "./brewing/legacy-read-client.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 const LEGACY_BREWING_URL="https://tormt.folk.ntnu.no/diverse/Brygging/";
 const MODULES=[
   "./src/diverse/brewing/legacy/hydrometer-filter.js",
@@ -37,13 +38,11 @@ export function brewingPageHTML({account={}}={}){
   const signedIn=account?.status==="signed-in";
   const accountName=signedIn?(account?.profile?.name||account?.profile?.email||"Google-konto"):"";
   return `<main class="section dv brewing-page" id="main" tabindex="-1">
-    <p class="crumbs"><a href="#/diverse" data-brewing-back>Diverse</a></p>
-    <h1>Brygging</h1>
-    <p class="muted">Følg gjæringen med hydrometer, og finn logger, oppskrifter og råvarer.</p>
+    ${pageHead({crumb:{route:"/diverse",label:"Diverse"},crumbAttributes:"data-brewing-back",title:"Brygging",lead:"Følg gjæringen med hydrometer, og finn logger, oppskrifter og råvarer."})}
     ${signedIn?`<p class="dv-note">Innlogget som ${esc(accountName)}</p>`:""}
 
     <div class="brew-shell">
-      <div class="view-row dv-tabs" id="viewTabs" role="tablist" aria-label="Deler av bryggesiden">
+      <div class="view-row dv-tabs tabs" id="viewTabs" role="tablist" aria-label="Deler av bryggesiden">
         <button class="view-tab active" data-view="hydrometer" type="button">Hydrometer</button>
         <button class="view-tab" data-view="logs" type="button">Logger</button>
         <button class="view-tab" data-view="recipes" type="button">Oppskrifter</button>

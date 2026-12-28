@@ -1,18 +1,20 @@
+import {pageHead,stateMessage} from "../shell/page-parts.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {fileFieldHTML} from "../tools/file-field.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 // Gerber viewer: loads a fabrication ZIP (nested ZIPs allowed) or loose Gerber/drill files and draws them on a canvas.
 // Views: realistic top, realistic bottom (mirrored as seen from below) and single layers. Wheel/pinch zoom, drag to pan.
 // Everything runs in the browser; local files are never uploaded.
-import {parseGerber, parseExcellon, classifyLayer, outlineLoops} from "./gerber.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {getJSZip} from "../vendor/jszip.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {parseGerber, parseExcellon, classifyLayer, outlineLoops} from "./gerber.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {getJSZip} from "../vendor/jszip.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 
 const T = {
   en: {top: "Top", bottom: "Bottom", layers: "Layers", fit: "Fit", board: "Board", loading: "Loading Gerber files…",
-       none: "No Gerber layers found.", size: "Board", holes: "holes", layer: "layers", open: "Open Gerber ZIP or files",
+       none: "No Gerber layers found.", size: "Board", holes: "holes", layer: "layers", open: "Open Gerber ZIP or files", choose: "Choose files", nofile: "No file chosen",
        hint: "Drag to pan, scroll or pinch to zoom, double-click to fit.", cursor: "Cursor", from: "from the lower-left corner",
        badFile: "Could not read the file. Check that it is a complete ZIP or Gerber file.", noFetch: "Could not download the file", view: "View",
        roles: {copper: "Copper", mask: "Solder mask", silk: "Silkscreen", paste: "Paste", outline: "Outline", drill: "Drills", other: "Other"},
        sides: {top: "top", bottom: "bottom", inner: "inner", all: ""}},
   no: {top: "Topp", bottom: "Bunn", layers: "Lag", fit: "Tilpass", board: "Kort", loading: "Laster Gerber-filene …",
-       none: "Fant ingen Gerber-lag.", size: "Kortet", holes: "hull", layer: "lag", open: "Åpne Gerber-ZIP eller filer",
+       none: "Fant ingen Gerber-lag.", size: "Kortet", holes: "hull", layer: "lag", open: "Åpne Gerber-ZIP eller filer", choose: "Velg filer", nofile: "Ingen fil valgt",
        hint: "Dra for å flytte, scroll eller knip for å zoome, dobbeltklikk for å tilpasse.", cursor: "Markør", from: "fra nedre venstre hjørne",
        badFile: "Kunne ikke lese filen. Sjekk at det er en hel ZIP- eller Gerber-fil.", noFetch: "Kunne ikke hente filen", view: "Visning",
        roles: {copper: "Kobber", mask: "Loddemaske", silk: "Silketrykk", paste: "Pasta", outline: "Kontur", drill: "Hull", other: "Annet"},
@@ -52,8 +54,6 @@ function injectStyle() {
 .gv-info{font-size:.875rem;color:var(--gv-muted);line-height:1.45}
 .gv-panel select{font:inherit;font-size:.88rem;padding:4px 6px;border:1px solid var(--gv-line);border-radius:6px;background:var(--gv-bg);color:var(--gv-ink);max-width:100%}
 .gv-file{font-size:.875rem}
-.gv-file input{width:100%}
-.gv-file input::file-selector-button{display:block;margin:6px 0}
 .gv [hidden]{display:none!important}`;
   document.head.appendChild(s);
 }
@@ -193,7 +193,7 @@ export function mountGerberViewer(root, {src = "", files = null, lang = "en", ti
       <div class="gv-layers"></div>
       <div><button type="button" class="gv-btn" data-fit>${t.fit}</button></div>
       <div class="gv-info"></div>
-      <label class="gv-file">${t.open}<br><input type="file" multiple accept=".zip,.gbr,.gtl,.gbl,.gts,.gbs,.gto,.gbo,.gtp,.gbp,.gm1,.gko,.drl,.xln,.g2,.g3,.g4,.g5"></label>
+      <div class="gv-file">${fileFieldHTML({label:t.open,button:t.choose,empty:t.nofile,multiple:true,accept:".zip,.gbr,.gtl,.gbl,.gts,.gbs,.gto,.gbo,.gtp,.gbp,.gm1,.gko,.drl,.xln,.g2,.g3,.g4,.g5"})}</div>
       <p class="gv-info">${t.hint}</p>
     </div></div>`;
   const stage = root.querySelector(".gv-stage"), canvas = root.querySelector("canvas"), msg = root.querySelector(".gv-msg"), read = root.querySelector(".gv-read");
@@ -378,9 +378,8 @@ export const GERBER_PRESETS = Object.freeze({
 });
 export function gerberPageHTML() {
   return `<main class="section engineering-gerber-page" id="main" tabindex="-1">
- <p class="crumbs"><a href="#/engineering">Engineering</a></p><h1>Kretskort</h1>
- <p class="muted">Åpne produksjonsfilene fra KiCad, Fusion eller Altium og se kortet slik det blir laget, fra begge sider eller lag for lag. Filene blir i nettleseren din.</p>
- <p><a class="btn" href="#/engineering/gerber/dykkecomputer">Vis kretskortet i dykkecomputeren</a></p>
+ ${pageHead({crumb:{route:"/tools",label:"Verktøy"},title:"Kretskort",lead:"Åpne produksjonsfilene fra KiCad, Fusion eller Altium og se kortet slik det blir laget, fra begge sider eller lag for lag. Filene blir i nettleseren din.",
+   actions:'<a class="btn" href="#/engineering/gerber/dykkecomputer">Vis et eksempel</a>'})}
  <div data-gerber-root></div>
 </main>`;
 }

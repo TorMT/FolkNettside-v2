@@ -1,5 +1,6 @@
-import {readSpaceMouseSettings} from "../model/spacemouse-settings.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {accountMessage} from "./messages.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {readSpaceMouseSettings} from "../model/spacemouse-settings.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {accountMessage} from "./messages.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {pageHead,stateMessage} from "../shell/page-parts.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 const SECTIONS=[
   ["appearance","Utseende"],
   ["connections","Konto og tilkoblinger"],
@@ -206,7 +207,7 @@ function offlineHTML(){
   return `
     <h2>Lagre for bruk uten nett</h2>
     <p class="muted">Velg hva du vil ha med deg. Filene lagres bare i denne nettleseren, og kan slettes her.</p>
-    <div data-offline-panel><p class="muted">Laster …</p></div>`;
+    <div data-offline-panel>${stateMessage({kind:"loading",text:"Laster …"})}</div>`;
 }
 
 function privacyHTML(){
@@ -247,8 +248,8 @@ export function settingsPageHTML({settings,section="appearance",stats={},account
     advanced:advancedHTML
   };
   return `<main class="section settings">
-    <h1>Innstillinger</h1>
-    <nav class="settings-side" aria-label="Innstillinger">
+    ${pageHead({title:"Innstillinger"})}
+    <nav class="settings-side tabs" aria-label="Innstillinger">
       ${SECTIONS.map(([id,label])=>`<button type="button" data-settings-section="${id}" class="${id===active?"active":""}"${id===active?' aria-current="page"':""}>${label}</button>`).join("")}
     </nav>
     <section class="settings-main" data-settings-panel="${active}">${bodies[active]()}</section>

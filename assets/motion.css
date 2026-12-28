@@ -1,6 +1,6 @@
 /* Movement that ties the pages together (src/shell/transitions.js and motion.js). One set of
    durations and one curve. Nothing here loops, and with reduced motion nothing moves. */
-:root{--motion-fast:130ms;--motion:240ms;--motion-ease:cubic-bezier(.2,.7,.2,1)}
+:root{--motion-fast:130ms;--motion:240ms;--motion-ease:cubic-bezier(.2,.7,.2,1);--page:540ms;--page-ease:cubic-bezier(.5,.08,.16,1)}
 
 /* Header and menu stay still; the line under the current entry slides. */
 .topbar .nav .nav-line{position:absolute;left:13px;right:13px;bottom:2px;height:2px;border-radius:1px;background:currentColor}
@@ -11,35 +11,84 @@ html[data-nav] .analytics-consent-notice{view-transition-name:consent}
 html[data-nav^="model"] .home-lead{view-transition-name:home-lead}
 html[data-nav^="model"] .home-model p{view-transition-name:home-name;width:min(240px,60vw)}
 
+/* See-through headers are filled while the page moves, or the old page would be read through them. */
+html[data-nav] #app:has(>.home,.ps)>.topbar{background:rgb(7 9 12/.94)}
+
 /* Clicks go to the page underneath while it moves. */
-::view-transition{pointer-events:none}
-::view-transition-group(*){animation-duration:var(--motion);animation-timing-function:var(--motion-ease)}
+::view-transition{pointer-events:none;background:#000}
+:root[data-mode="light"]::view-transition{background:#1b242c}
+::view-transition-group(*){animation-duration:var(--page);animation-timing-function:var(--page-ease)}
 ::view-transition-old(*){animation-duration:var(--motion-fast)}
 ::view-transition-new(*){animation-duration:var(--motion)}
 /* The header is the same before and after: only the new picture of it, without a fade. */
 ::view-transition-old(topbar),::view-transition-old(consent){display:none}
 ::view-transition-new(topbar),::view-transition-new(consent){animation:none}
-html[data-nav="in"]{--vt-out-y:-10px;--vt-in-y:22px}
-html[data-nav="back"]{--vt-out-y:14px;--vt-in-y:-18px}
-html[data-nav="right"]{--vt-out-x:-18px;--vt-in-x:26px}
-html[data-nav="left"]{--vt-out-x:18px;--vt-in-x:-26px}
-::view-transition-old(root){animation:vt-out var(--motion-fast) ease-in both}
-/* The new page starts a moment after the old, so two texts are not read on top of each other. */
-::view-transition-new(root){animation:vt-in calc(var(--motion) - 70ms) var(--motion-ease) 70ms both}
-@keyframes vt-out{to{opacity:0;transform:translate(var(--vt-out-x,0px),var(--vt-out-y,0px))}}
-@keyframes vt-in{from{opacity:0;transform:translate(var(--vt-in-x,0px),var(--vt-in-y,0px))}}
+
+/* The pages are whole sheets: the one that arrives covers the one that leaves, so two texts are never
+   read through each other. The one underneath steps back into the dark. */
+html[data-nav="right"]{--away:translateX(-26%) scale(.9);--from:translateX(100%);--head:translateX(90px);--shade:-24px 0 60px}
+html[data-nav="left"]{--away:translateX(26%) scale(.9);--from:translateX(-100%);--head:translateX(-90px);--shade:24px 0 60px}
+html[data-nav="in"]{--away:translateY(-7%) scale(.9);--from:translateY(100%);--head:translateY(48px);--shade:0 -24px 60px}
+html[data-nav="back"]{--away:translateY(102%);--from:translateY(-7%) scale(.9);--head:translateY(-30px);--shade:0 -24px 60px}
+html:is([data-nav="right"],[data-nav="left"],[data-nav="in"])::view-transition-old(root){mix-blend-mode:normal;animation:vt-recede var(--page) var(--page-ease) both}
+html:is([data-nav="right"],[data-nav="left"],[data-nav="in"])::view-transition-new(root){mix-blend-mode:normal;box-shadow:var(--shade) rgb(0 0 0/.5);animation:vt-arrive var(--page) var(--page-ease) both}
+/* Back: the page on top goes away and the one below comes forward. */
+html[data-nav="back"]::view-transition-old(root){z-index:2;mix-blend-mode:normal;box-shadow:var(--shade) rgb(0 0 0/.5);animation:vt-leave var(--page) var(--page-ease) both}
+html[data-nav="back"]::view-transition-new(root){mix-blend-mode:normal;animation:vt-return var(--page) var(--page-ease) both}
+@keyframes vt-recede{to{opacity:.25;transform:var(--away)}}
+@keyframes vt-leave{to{transform:var(--away)}}
+@keyframes vt-arrive{from{transform:var(--from)}}
+@keyframes vt-return{from{opacity:.25;transform:var(--from)}}
+/* Between equals: one out, then the other in. */
+html[data-nav="fade"]::view-transition-old(root){mix-blend-mode:normal;animation:vt-gone 170ms ease-in both}
+html[data-nav="fade"]::view-transition-new(root){mix-blend-mode:normal;animation:vt-up 340ms var(--motion-ease) 80ms both}
+@keyframes vt-gone{to{opacity:0}}
+@keyframes vt-up{from{opacity:0;transform:translateY(32px)}}
+
+/* The heading follows its page. */
+::view-transition-new(heading){animation:vt-heading 380ms var(--page-ease) 240ms both}
+html[data-nav="fade"]::view-transition-new(heading){animation:none}
+@keyframes vt-heading{from{opacity:0;transform:var(--head,none)}}
 
 /* The shared picture and heading keep their shape while they grow. */
 ::view-transition-old(hero),::view-transition-new(hero),::view-transition-old(title),::view-transition-new(title){width:100%;height:100%;object-fit:contain;object-position:left center}
-::view-transition-old(hero),::view-transition-new(hero){object-position:center}
+::view-transition-old(hero),::view-transition-new(hero){object-position:center;animation-duration:var(--page)}
 html[data-hero="photo"]::view-transition-old(hero),html[data-hero="photo"]::view-transition-new(hero){object-fit:cover}
 #app .vt-title{width:fit-content;max-width:100%}
+/* A title that grows is one set of letters, never two on top of each other: the large one is shown. */
+html[data-shared]::view-transition-old(title){display:none}
+html[data-shared]::view-transition-new(title){mix-blend-mode:normal;animation:none}
+html[data-shared][data-nav="back"]::view-transition-old(title){display:block;mix-blend-mode:normal;animation:vt-gone 1ms linear calc(var(--page) * .7) both}
+html[data-shared][data-nav="back"]::view-transition-new(title){animation:vt-come 1ms linear calc(var(--page) * .7) both}
+html:not([data-shared])::view-transition-old(title){animation:vt-gone var(--motion-fast) ease-in both}
+@keyframes vt-come{from{opacity:0}}
+/* The line above a heading waits until the heading has flown past it. */
+html[data-shared][data-nav="in"] :is(.pin-line,.ps-back,.ps-badge,.crumbs){animation:vt-come 200ms ease-out 420ms backwards}
+/* Going back, that line is gone before the heading starts to move through it. */
+.vt-leaving{visibility:hidden}
+/* The same model picture in both places is one picture, not two faded over each other. */
+html[data-twin]::view-transition-old(hero){display:none}
+html[data-twin]::view-transition-new(hero){mix-blend-mode:normal;animation:none}
+html[data-twin][data-nav="back"]::view-transition-old(hero){display:block;mix-blend-mode:normal;animation:vt-gone 1ms linear calc(var(--page) * .7) both}
+html[data-twin][data-nav="back"]::view-transition-new(hero){animation:vt-come 1ms linear calc(var(--page) * .7) both}
 .vt-poster .ps-callouts{opacity:0}
 .vt-poster .ps-poster{opacity:1!important;transition:none!important}
 .vt-poster .ps-canvas{opacity:0!important;transition:none!important}
 
+/* The model behind the front page and the overview pages travels with the change: it turns and grows
+   from one into the next, flies out when its page is left and comes in when it returns. */
+::view-transition-old(model),::view-transition-new(model){width:100%;height:100%;object-fit:contain}
+::view-transition-old(model){animation:model-out var(--page) var(--page-ease) both}
+::view-transition-new(model){animation:model-in var(--page) var(--page-ease) both}
+::view-transition-old(model):only-child{animation:model-fly 340ms cubic-bezier(.4,0,.7,1) both}
+::view-transition-new(model):only-child{animation:model-land 440ms var(--page-ease) 130ms both}
+@keyframes model-out{to{opacity:0;transform:rotate(14deg) scale(.82)}}
+@keyframes model-in{from{opacity:0;transform:rotate(-16deg) scale(.78)}}
+@keyframes model-fly{to{opacity:0;transform:translate(8%,-10%) rotate(9deg) scale(1.45)}}
+@keyframes model-land{from{opacity:0;transform:translate(10%,6%) rotate(-12deg) scale(.7)}}
+
 /* The next model on the front page: name, text and colour together. */
-html[data-nav^="model"]{--vt-in-x:0px;--vt-in-y:0px;--vt-out-x:0px;--vt-out-y:0px}
+html[data-nav^="model"]::view-transition-group(*){animation-duration:var(--motion);animation-timing-function:var(--motion-ease)}
 html[data-nav="model-next"]{--part-out:-18px;--part-in:24px}
 html[data-nav="model-prev"]{--part-out:18px;--part-in:-24px}
 html[data-nav^="model"] .ps-poster{transition:none}
@@ -52,6 +101,25 @@ html[data-nav^="model"]::view-transition-new(root){animation:vt-fade-in var(--mo
 ::view-transition-new(home-lead),::view-transition-new(home-name){animation:part-in calc(var(--motion) - 70ms) var(--motion-ease) 70ms both}
 @keyframes part-out{to{opacity:0;transform:translateX(var(--part-out,0px))}}
 @keyframes part-in{from{opacity:0;transform:translateX(var(--part-in,0px))}}
+
+/* A browser without view transitions still brings the new page in. */
+html[data-enter="right"]{--enter:translateX(110px)}
+html[data-enter="left"]{--enter:translateX(-110px)}
+html[data-enter="in"]{--enter:translateY(90px)}
+html[data-enter="back"]{--enter:translateY(-60px)}
+html[data-enter="fade"]{--enter:translateY(32px)}
+html[data-enter] #app{overflow-x:clip}
+html[data-enter] #app>:not(.topbar,.skip-to-content,.site-menu,dialog){animation:vt-enter var(--page) var(--page-ease) backwards}
+@keyframes vt-enter{from{opacity:0;transform:var(--enter)}}
+
+/* The first time a page is shown, its rows and groups come in one after another, six steps at most. */
+.vt-first :is(.hub-groups>section,.project-list>*,.rows>li){animation:motion-row 420ms var(--page-ease) 100ms backwards}
+.vt-first :is(.hub-groups>section,.project-list>*,.rows>li):nth-child(2){animation-delay:155ms}
+.vt-first :is(.hub-groups>section,.project-list>*,.rows>li):nth-child(3){animation-delay:210ms}
+.vt-first :is(.hub-groups>section,.project-list>*,.rows>li):nth-child(4){animation-delay:265ms}
+.vt-first :is(.hub-groups>section,.project-list>*,.rows>li):nth-child(5){animation-delay:320ms}
+.vt-first :is(.hub-groups>section,.project-list>*,.rows>li):nth-child(n+6){animation-delay:375ms}
+@keyframes motion-row{from{opacity:0;translate:0 28px}}
 
 /* What opens comes into view. */
 .motion-in:not(details),details.motion-in[open]>:not(summary){animation:motion-in var(--motion) var(--motion-ease)}
@@ -77,4 +145,5 @@ html[data-nav^="model"]::view-transition-new(root){animation:vt-fade-in var(--mo
   *,*::before,*::after{animation:none!important;transition:none!important}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
+:root[data-motion="reduced"] .vt-first *{animation:none!important}
 :root[data-motion="reduced"] :is(.motion-in,.motion-in>*,.tab-line,.home-updates,.home-updates li,button,.btn){animation:none!important;transition:none!important}

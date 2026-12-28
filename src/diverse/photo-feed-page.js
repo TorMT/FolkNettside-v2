@@ -1,4 +1,5 @@
-import {filterPhotoAlbums,publishedAlbums,photoCarouselWindow} from "./photo-feed-model.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {pageHead,stateMessage} from "../shell/page-parts.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {filterPhotoAlbums,publishedAlbums,photoCarouselWindow} from "./photo-feed-model.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 
 const MANIFEST="./data/diverse/photo-feed.json";
 const CONFIG="./data/diverse/photo-feed-config.json";
@@ -7,14 +8,14 @@ const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;
 
 export function photoFeedPageHTML(){
   return '<main class="section dv diverse-page photo-page" id="main" tabindex="-1">'+
-    '<p class="crumbs"><a href="#/diverse" data-photo-back>Diverse</a></p><h1>Bilder</h1>'+
-    '<p class="muted">Album fra turer, jakt og dykking. Trykk på et bilde for å se det stort.</p>'+
+    pageHead({crumb:{route:"/diverse",label:"Diverse"},crumbAttributes:"data-photo-back",title:"Bilder",lead:"Album fra turer, jakt og dykking. Trykk på et bilde for å se det stort."})+
     '<section class="photo-shell" aria-label="Bildealbum"><div class="photo-toolbar dv-fields">'+
     '<label>Søk<input id="photo-search" type="search" autocomplete="off" placeholder="Album eller bildenavn"></label>'+
     '<label>Album<select id="photo-category"><option value="">Alle album</option></select></label>'+
     '<label>Sortering<select id="photo-sort"><option value="new">Nyeste først</option><option value="alpha">Alfabetisk</option></select></label>'+
     '<button class="btn" type="button" data-photo-refresh>Oppdater</button></div>'+
     '<p class="photo-info" id="photo-info" role="status" aria-live="polite">Leser album …</p>'+
+    '<div id="photo-broken" hidden>'+stateMessage({kind:"error",title:"Noen bilder kunne ikke hentes",text:"Prøv igjen, eller åpne mappen i Google Drive.",action:{label:"Prøv igjen",attributes:"data-photo-retry"}})+'</div>'+
     '<div class="photo-feed" id="photo-feed"></div>'+
     '<p class="dv-note dv-foot">Bildene hentes fra <a href="'+SOURCE+'" target="_blank" rel="noopener noreferrer">mappen Bilder i Google Drive</a>.</p>'+
     '</section><dialog class="photo-lightbox" id="photo-lightbox" aria-label="Bilde i fullskjerm">'+
@@ -26,6 +27,7 @@ export function mountPhotoFeed(root,{onBack=()=>{}}={}){
   if(!page)return {cleanup(){}};
   const feed=page.querySelector("#photo-feed"),info=page.querySelector("#photo-info");
   const category=page.querySelector("#photo-category"),search=page.querySelector("#photo-search"),sort=page.querySelector("#photo-sort");
+  const broken=page.querySelector("#photo-broken");
   const dialog=page.querySelector("#photo-lightbox"),modal=page.querySelector("#photo-lightbox-body");
   const controller=new AbortController(),signal=controller.signal;
   let albums=[],disposed=false,selected=null,loadController=null;
@@ -64,7 +66,7 @@ export function mountPhotoFeed(root,{onBack=()=>{}}={}){
     const visible=filterPhotoAlbums(albums,{category:category.value,query:search.value,sort:sort.value});
     info.textContent=visible.length+' album · '+visible.reduce((n,a)=>n+a.photos.length,0)+' bilder';
     feed.innerHTML=visible.length?visible.map(albumHTML).join(''):
-      '<div class="photo-empty"><strong>Ingen bilder funnet</strong><p>Prøv et annet søk eller album.</p></div>';
+      '<div class="photo-empty">'+stateMessage({title:"Ingen bilder funnet",text:"Prøv et annet søk eller album."})+'</div>';
   }
   function findAlbum(id){return albums.find(a=>a.id===id);}
   function updateAlbumCard(album){
@@ -104,6 +106,7 @@ export function mountPhotoFeed(root,{onBack=()=>{}}={}){
     loadController?.abort();
     const ctl=new AbortController();loadController=ctl;
     info.textContent="Henter bilder …";
+    broken.hidden=true;
     try{
       let endpoint=MANIFEST;
       try{
@@ -130,12 +133,15 @@ export function mountPhotoFeed(root,{onBack=()=>{}}={}){
       refreshCategory();render();
     }catch(error){
       if(disposed||ctl.signal.aborted)return;
-      info.textContent="Kunne ikke laste bildene.";
-      feed.innerHTML='<div class="photo-empty"><strong>Bildene er ikke tilgjengelige akkurat nå.</strong><p>Trykk Oppdater, eller åpne mappen i Google Drive.</p></div>';
+      info.textContent="";
+      feed.innerHTML='<div class="photo-empty">'+stateMessage({kind:"error",title:"Fikk ikke hentet bildene",text:"Prøv igjen, eller åpne mappen i Google Drive.",action:{label:"Prøv igjen",attributes:"data-photo-retry"}})+'</div>';
     }
   }
   page.querySelector("[data-photo-back]")?.addEventListener("click",onBack,{signal});
   page.querySelector("[data-photo-refresh]")?.addEventListener("click",load,{signal});
+  page.addEventListener("click",event=>{if(event.target.closest("[data-photo-retry]"))load();},{signal});
+  // A picture that cannot be fetched is said once for the whole page.
+  feed.addEventListener("error",event=>{if(event.target.matches?.("img")){event.target.hidden=true;broken.hidden=false;}},{capture:true,signal});
   for(const control of [search,sort,category])control.addEventListener(control===search?"input":"change",render,{signal});
   feed.addEventListener("click",event=>{
     const el=event.target.closest("[data-photo-step],[data-photo-index],[data-photo-open]");

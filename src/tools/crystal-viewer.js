@@ -1,10 +1,11 @@
-import {getThreeRuntime} from "../model/three-runtime.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {crystalEditorPanelHTML} from "./crystal-editor-panel.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {pageHead} from "../shell/page-parts.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {getThreeRuntime} from "../model/three-runtime.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {crystalEditorPanelHTML} from "./crystal-editor-panel.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 import {
   atomsPerCell,cellEdges,crystalPreset,crystalType,distance3,idealHoleCenters,
   listCrystalPresets,listCrystalTypes,replicateCrystal
-} from "./crystal-structures-core.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {analyzeCrystal,applyCrystalEdits,bondPairs,closePackedPlaneSpecs,contactTriangles,coordinationPolyhedron,interstitialVoidPolyhedron,millerPlane,periodicImageSites,planeBoxPolygon,planeContactNetwork,polyhedronEdges,sitesNearPlane} from "./crystal-analysis.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+} from "./crystal-structures-core.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {analyzeCrystal,applyCrystalEdits,bondPairs,closePackedPlaneSpecs,contactTriangles,coordinationPolyhedron,interstitialVoidPolyhedron,millerPlane,periodicImageSites,planeBoxPolygon,planeContactNetwork,polyhedronEdges,sitesNearPlane} from "./crystal-analysis.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 
 // Data colours, chosen to stay apart on the dark 3D background.
 const SPECIES_COLORS={
@@ -54,9 +55,7 @@ export function crystalToolHTML(state={}){
   const cellInput=(axis,value)=>`<input id="crystal-n${axis}" aria-label="Antall celler langs ${axis.toUpperCase()}" type="number" min="1" max="8" step="1" value="${value}">`;
 
   return `<main class="section tool-page crystal-page" id="main" tabindex="-1">
-    <p class="crumbs"><a href="#/tools">Verktøy</a></p>
-    <h1>Krystallstrukturer</h1>
-    <p class="muted">Velg en struktur og drei på den. Du kan vise hull og plan, måle avstander og lage feil i gitteret.</p>
+    ${pageHead({crumb:{route:"/tools",label:"Verktøy"},title:"Krystallstrukturer",lead:"Velg en struktur og drei på den. Du kan vise hull og plan, måle avstander og lage feil i gitteret."})}
 
     <section class="crystal-tool-layout">
       <div class="cx-main">

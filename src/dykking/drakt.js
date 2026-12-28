@@ -1,18 +1,18 @@
 // Repair of the dry suit: finding the leak and fixing it, the page of Vedlikehold and Oppsett with
 // the steps and 3D scenes of the drakt-*.js files.
-import {esc} from "./dive-part.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import * as finn from "./drakt-finn.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import * as hull from "./drakt-hull.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import * as hand from "./drakt-mansjett.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import * as hals from "./drakt-hals.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import * as zip from "./drakt-glidelas.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import * as valves from "./drakt-ventil.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import * as gloves from "./drakt-hansker.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import * as feet from "./drakt-sokk.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import * as logg from "./drakt-logg.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {SOURCES} from "./drakt-kilder.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {dealersHTML} from "./deler.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {esc} from "./dive-part.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import * as finn from "./drakt-finn.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import * as hull from "./drakt-hull.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import * as hand from "./drakt-mansjett.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import * as hals from "./drakt-hals.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import * as zip from "./drakt-glidelas.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import * as valves from "./drakt-ventil.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import * as gloves from "./drakt-hansker.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import * as feet from "./drakt-sokk.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import * as logg from "./drakt-logg.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {SOURCES} from "./drakt-kilder.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {dealersHTML} from "./deler.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 
 const LEAD="Finn lekkasjen, reparer den og prøv drakta. Ett steg av gangen, med bilder du kan snu.";
 export const NOTES=[

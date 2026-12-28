@@ -22,8 +22,8 @@ export function gamesPageHTML(){
   return `<main class="games-page" id="main" tabindex="-1">
     <section class="game-hero" data-game="${esc(featured.id)}">
       <img src="${esc(featured.image)}" alt="${esc(featured.imageAlt)}" width="1476" height="818" decoding="async">
+      <h1>Spill</h1>
       <div>
-        <h1>Spill</h1>
         <h2>${esc(featured.title)}</h2>
         <p>${esc(featured.tagline)}</p>
         ${play(featured)}

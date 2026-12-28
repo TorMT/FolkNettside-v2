@@ -1,4 +1,4 @@
-import {extension,escapeHTML} from "../utils.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {extension,escapeHTML} from "../utils.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 export const formatGuidance=ext=>{
  const e=String(ext).toLowerCase();
  if(["step","stp","iges","igs","sat","x_t","x_b","sldprt","sldasm","ipt","iam","catpart","catproduct","fbm","blend","skp","dwg","dxf"].includes(e))
@@ -11,8 +11,8 @@ export const formatGuidance=ext=>{
 };
 export async function render(container,resource){
  const ext=extension(resource.path||resource.url||resource.name||""),path=resource.url||resource.path;
- container.innerHTML=`<section class="viewer-conversion-required">
-   <h2>${escapeHTML(ext.toUpperCase()||"Fil")} · må konverteres</h2>
+ container.innerHTML=`<section class="viewer-conversion-required state">
+   <strong>${escapeHTML(ext.toUpperCase()||"Fil")} · må konverteres</strong>
    <p>${escapeHTML(formatGuidance(ext))}</p>
    ${path?`<a class="btn" href="${escapeHTML(path)}" download>Last ned originalfilen</a>`:""}
  </section>`;

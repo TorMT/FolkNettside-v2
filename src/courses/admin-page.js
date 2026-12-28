@@ -1,7 +1,8 @@
-import {escapeHTML as esc} from "../viewers/utils.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {checkCourseAdmin,saveCourseLabel,deleteCourseLabel} from "../platform/folk-course-admin.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {getFolkAccountSnapshot,initializeFolkAccount} from "../platform/folkside-auth.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {accountMessage} from "../settings/messages.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {escapeHTML as esc} from "../viewers/utils.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {checkCourseAdmin,saveCourseLabel,deleteCourseLabel} from "../platform/folk-course-admin.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {getFolkAccountSnapshot,initializeFolkAccount} from "../platform/folkside-auth.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {accountMessage} from "../settings/messages.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {stateMessage} from "../shell/page-parts.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 
 const ERRORS=[
   [/^FolkNet metadata HTTP (\d+)/,"Tjeneren svarte med en feil (HTTP $1)."],
@@ -46,29 +47,32 @@ export async function mountCourseAdmin(host,{semesters=[]}={}){
   if(!host)return;
   // On a reload the saved session is restored after the page is first drawn.
   if(["loading","connecting"].includes(getFolkAccountSnapshot().status)){
-    host.textContent="Kontrollerer innlogging …";
+    host.innerHTML=stateMessage({kind:"loading",text:"Kontrollerer innlogging …"});
     await initializeFolkAccount();
     if(!host.isConnected)return;
   }
   const account=getFolkAccountSnapshot();
   if(account.status!=="signed-in"){
-    host.innerHTML='<p>Logg inn med FolkNet-kontoen under <a href="#/settings/connections">Innstillinger → Konto og tilkoblinger</a> for å redigere kurs.</p>';
+    host.innerHTML='<div class="state"><strong>Du er ikke logget inn</strong><p>Logg inn med FolkNet-kontoen under <a href="#/settings/connections">Innstillinger → Konto og tilkoblinger</a> for å redigere kurs.</p></div>';
     return;
   }
-  host.textContent="Kontrollerer administratorrettigheter …";
+  host.innerHTML=stateMessage({kind:"loading",text:"Kontrollerer administratorrettigheter …"});
   let admin;
   try{admin=await checkCourseAdmin()}catch(error){
-    if(host.isConnected)host.textContent="Kan ikke kontrollere adminrettigheter. "+courseAdminMessage(error);
+    if(host.isConnected){
+      host.innerHTML=stateMessage({kind:"error",title:"Kan ikke kontrollere adminrettigheter",text:courseAdminMessage(error),action:{label:"Prøv igjen",attributes:"data-admin-retry"}});
+      host.querySelector("[data-admin-retry]")?.addEventListener("click",()=>void mountCourseAdmin(host,{semesters}));
+    }
     return;
   }
   if(!host.isConnected)return;
   if(!admin){
-    host.innerHTML='<p>Denne kontoen har ikke administratorrettigheter. Bare kontoer som har fått tilgang, kan endre fagene.</p>';
+    host.innerHTML=stateMessage({title:"Ingen tilgang",text:"Denne kontoen har ikke administratorrettigheter. Bare kontoer som har fått tilgang, kan endre fagene."});
     return;
   }
   const courses=semesters.flatMap(semester=>(semester.courses||[])
     .map(course=>({...course,semester:Number(semester.id)})));
-  if(!courses.length){host.textContent="Ingen fag er tilgjengelige.";return}
+  if(!courses.length){host.innerHTML=stateMessage({text:"Ingen fag er tilgjengelige."});return}
   host.innerHTML='<div class="course-admin">'+
     '<p>Filene og mappene hos NTNU endres ikke.</p>'+
     '<label for="admin-course-select">Fag</label>'+

@@ -1,5 +1,5 @@
-import {TOOL_REGISTRY} from "./tool-registry.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {hubHTML} from "../shell/hub-page.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {TOOL_REGISTRY} from "./tool-registry.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {hubHTML} from "../shell/hub-page.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 
 /** Everything on the Verktøy page, in Norwegian. A tool in TOOL_REGISTRY must be in one of the groups. */
 export const TOOL_GROUPS=[
@@ -23,7 +23,7 @@ export const TOOL_GROUPS=[
   {name:"Kjemi",items:[
     {title:"Krystallstrukturer",text:"Bygg og mål krystaller i 3D.",route:"/tools/crystal"},
     {title:"Periodesystem",text:"Søk og filtrer på egenskaper.",route:"/tools/periodic"},
-    {title:"Molekyler",text:"Tegn strukturer og eksporter dem.",route:"/tools/chemistry-editor"}]},
+    {title:"Molekyltegner",text:"Tegn strukturer og eksporter dem.",route:"/tools/chemistry-editor"}]},
   {name:"For nettsiden",items:[
     {title:"Lag et tema",text:"Velg farger og eksporter temaet.",route:"/settings/theme-studio/manual"},
     {title:"Tema fra bilde",text:"Hent fargene fra et bilde.",route:"/settings/theme-studio/image"},

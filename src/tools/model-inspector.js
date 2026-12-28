@@ -1,9 +1,10 @@
-import {norwegianMessage} from "../engineering/messages.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {mountModelScene} from "../model/model-scene.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {mountWaveControls} from "../model/model-wave-controls.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {validateHydroModel} from "../model/hull-surface-validator.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {hydroPreflightHTML} from "../engineering/hydro-panel.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
-import {modelHydroSummaryAtAttitude,parseModelBuffer} from "./model-inspector-core.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {pageHead} from "../shell/page-parts.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {norwegianMessage} from "../engineering/messages.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {mountModelScene} from "../model/model-scene.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {mountWaveControls} from "../model/model-wave-controls.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {validateHydroModel} from "../model/hull-surface-validator.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {hydroPreflightHTML} from "../engineering/hydro-panel.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
+import {modelHydroSummaryAtAttitude,parseModelBuffer} from "./model-inspector-core.js?v=3a0e47e43e89419cccb514d5890ce68c1570d5f1";
 
 function fmt(value,digits=4){
   const n=Number(value);
@@ -19,12 +20,11 @@ export function modelInspectorHTML(){
   const check=(id,text,checked="")=>'<label class="mi-check"><input id="'+id+'" type="checkbox"'+checked+'> '+text+'</label>';
   const field=(text,control)=>'<label class="field"><span>'+text+'</span>'+control+'</label>';
   const button=(attributes,text)=>'<button class="btn" type="button" '+attributes+'>'+text+'</button>';
-  return '<main class="tool-page model-inspector-page">'+
-    '<p class="crumbs"><a href="#/tools">Verktøy</a></p>'+
-    '<header class="tool-intro"><div><h1>Modellinspektør</h1><p>Se, rett opp og mål STL- og 3MF-modeller, og sjekk vannlinjen. Filen blir i nettleseren.</p></div></header>'+
+  return '<main class="section tool-page model-inspector-page" id="main" tabindex="-1">'+
+    pageHead({crumb:{route:"/tools",label:"Verktøy"},title:"Modellinspektør",lead:"Se, rett opp og mål STL- og 3MF-modeller, og sjekk vannlinjen. Filen blir i nettleseren."})+
     '<div class="mi-open">'+
       '<input id="model-inspector-file" aria-label="Velg en STL- eller 3MF-fil" type="file" accept=".stl,.3mf" hidden>'+
-      '<button class="btn primary" id="model-load-file">Åpne STL eller 3MF</button><button class="btn" id="model-load-example">Vis eksempel</button>'+
+      '<button class="btn primary" id="model-load-file">Åpne STL eller 3MF</button><button class="btn" id="model-load-example">Vis et eksempel</button>'+
       '<div id="model-inspector-status" class="coolprop-engine-status" role="status" aria-live="polite">Ingen modell er åpnet</div>'+
     '</div>'+
     '<section class="model-inspector-layout">'+

@@ -44,7 +44,6 @@
 .latex-math-display{display:block;overflow-x:auto;max-width:100%;padding:8px 0}
 
 /* Static encrypted-resource tool and local file unlock */
-.vault-tool-page .panel-card{max-width:960px;margin:18px 0;padding:clamp(16px,2vw,28px)}
 .vault-form{display:grid;gap:12px;max-width:630px}
 .vault-form label{display:grid;gap:7px;font-weight:600}
 .vault-form input{width:100%;max-width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
@@ -53,7 +52,6 @@
 .vault-preview{min-width:0;max-width:100%;overflow-x:auto}
 .vault-preview pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
 .vault-preview .btn{display:inline-flex;margin-top:12px}
-@media(max-width:600px){.vault-tool-page .panel-card{padding:14px}}
 
 /* Nested CAD parts/groups + Fusion-like keyboard and SpaceMouse controls. */
 .model-cad-shortcuts{font-size:14px;line-height:1.5;margin:8px 0;opacity:.85}
@@ -85,7 +83,6 @@
 /* Standalone CAD workbench: explicit viewport size is required by Three.js.
    Without a non-zero stage height, percentage-based canvases collapse. */
 .engineering-cad-page{max-width:1560px;margin-inline:auto}
-.engineering-cad-page>p:not(.crumbs){max-width:960px;line-height:1.55}
 .cad-import-bar{display:flex;align-items:end;flex-wrap:wrap;gap:12px;padding:15px;
   margin:16px 0 10px;background:var(--surface);border:1px solid var(--line);
   border-radius:12px}
