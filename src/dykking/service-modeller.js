@@ -13,6 +13,7 @@ import * as legend from "./service-legend-scener.js";
 import * as mk17 from "./service-mk17-scener.js";
 import {GENERAL,SECOND_SAYS} from "./service-vask.js";
 import {CYKLON} from "./service-cyklon-scener.js";
+import {JETSTREAM} from "./service-jetstream-scener.js";
 
 /* The two choices of the page. The guides of service.js are written for the DST and the XTX50; every other
    stage is a `pack` that swaps the steps about it for its own text, 3D, faults and sources.
@@ -136,6 +137,7 @@ addFirst(rega("Scubapro",mk17,{edition:"mai 2005",code:"MK17",kits:["mk17"],rule
 addFirst(rega("Aqualung",legend,{edition:"rev. 02/2005",code:"LEG",kits:["legend"],rule:"Aqualungs manual er for teknikere med opplæring fra Aqualung, og uautorisert service er unntatt fra garantien."}));
 addSecond(G260);
 addSecond(CYKLON);
+addSecond(JETSTREAM);
 
 /* The drawings carry the edition of the DST manual. */
 const artOf=guides=>Object.fromEntries(guides.flatMap(guide=>guide.steps).filter(step=>step.art).map(step=>[step.id,step.art]));
