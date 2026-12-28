@@ -8,6 +8,7 @@ import {tekScenes,REPLACED} from "./service-scener-flere.js";
 import {G260} from "./service-g260-scener.js";
 import {ATX} from "./service-atx-scener.js";
 import {LEGENDLX} from "./service-legendlx-scener.js";
+import {XTX200,XTX40} from "./service-xtx-scener.js";
 import {MK25} from "./service-mk25-tekst.js";
 import {guidesOf,partsHTMLOf} from "./service-rega.js";
 import * as fsr from "./service-fsr-scener.js";
@@ -137,6 +138,8 @@ addFirst(rega("Aqualung",legend,{edition:"rev. 02/2005",code:"LEG",kits:["legend
 addSecond(G260);
 addSecond(ATX);
 addSecond(LEGENDLX);
+addSecond(XTX200);
+addSecond(XTX40);
 
 /* The drawings carry the edition of the DST manual. */
 const artOf=guides=>Object.fromEntries(guides.flatMap(guide=>guide.steps).filter(step=>step.art).map(step=>[step.id,step.art]));
@@ -258,7 +261,7 @@ function swapSecond(guides,second,textOf){
     if(out.layout){
       const names=item=>item.parts.some(part=>/^(XTX-verktøy|Seteverktøy|Avbiter)$/.test(part));
       out.layout=[...out.layout.filter(item=>!names(item)),...pack.layout];
-      out.model=`${out.model||pack.model}+${pack.toolModel||pack.model}`;
+      out.model=[...new Set(`${out.model||pack.model}+${pack.toolModel||pack.model}`.split("+"))].join("+");
     }
     return out;
   };

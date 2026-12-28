@@ -12,7 +12,7 @@ const all=Object.keys(MODELS).flatMap(model=>Object.keys(SECONDS).map(second=>[m
 
 test("there are seven first stages, the second stages below, and a Scubapro one starts with the G260",()=>{
   assert.deepEqual(Object.keys(MODELS).sort(),["ds4","dst","fsr","legend","mk17","mk25","tek3"]);
-  assert.deepEqual(Object.keys(SECONDS).sort(),["atx","g260","legend2","xtx50"]);
+  assert.deepEqual(Object.keys(SECONDS).sort(),["atx","g260","legend2","xtx200","xtx40","xtx50"]);
   for(const model in MODELS)assert.equal(storedSecond(model),MODELS[model].brand==="Scubapro"?"g260":"xtx50",model);
 });
 
