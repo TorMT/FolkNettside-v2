@@ -65,7 +65,7 @@ export function scenes(){
 
     E1:wash({"Balanseplugg":[-.04,-.099,.048],"Membranklemme":[.028,-.089,.074],"Endekappe":[-.018,-.088,.078],"Justeringsskrue":[.02,-.1,.04]},{keep:ULTRA,ghost:["UL front"],fx:BUBBLES,...TUB,tag:[{part:"UL tall",text:"Ca. 6 minutter"}]}),
     E2:wash({"Balanseplugg":[.11,-.099,.04],"Endekappe":[.135,-.088,.065],"Justeringsskrue":[.16,-.1,.04]},{keep:["Skyllebolle","Skyllevann"],box:[[.075,-.125,0],[.195,-.04,.11]],tag:[{part:"Skyllebolle",text:"Lunkent ferskvann"}]}),
-    E3:wash({"O-ring sete":[-.05,-.112,.07],"O-ring plugg":[-.02,-.11,.07],"O-ring kobling":[.02,-.12,.07],"O-ring DIN":[.055,-.12,.07],"Fettube":[.075,-.11,.07]},{green:["O-ring sete","O-ring plugg","O-ring kobling","O-ring DIN"],box:[[-.08,-.125,.03],[.15,-.085,.11]],el:40,tag:[greased("Svært tynn hinne","O-ring plugg")]}),
+    E3:wash({"O-ring sete":[-.05,-.112,.07],"O-ring plugg":[-.02,-.11,.07],"O-ring kobling":[.02,-.12,.07],"O-ring DIN":[.055,-.12,.07],"Fettube":[.115,-.11,.07]},{green:["O-ring sete","O-ring plugg","O-ring kobling","O-ring DIN"],box:[[-.08,-.125,.03],[.15,-.085,.11]],el:40,tag:[greased("Svært tynn hinne","O-ring plugg")]}),
     E4:wash({"Balanseplugg":[-.07,-.108,.055],"Membranklemme":[-.01,-.096,.055],"Endekappe":[.06,-.092,.055],"Fettube":[.11,-.11,.055]},{tag:[{part:"Endekappe",text:"Bare autorisert sett og gass"}]}),
 
     M1:seatIn,

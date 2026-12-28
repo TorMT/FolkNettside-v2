@@ -70,9 +70,9 @@ export function scenes(){
     C10:fromBelow(first({gone:gone("din"),doing:["din"],cam:{az:26,el:17},tag:[{part:"Filter",text:"Se på filteret"}]})),
     C11:first({gone:gone("ports"),doing:["ports"],cam:{az:30,el:24}}),
 
-    E1:wash({"Plugg":[-.04,-.099,.048],"Tørrkammer":[.028,-.089,.074],"Hette":[-.022,-.088,.08],"Justeringsskrue":[.02,-.1,.04]},{keep:ULTRA,ghost:["UL front"],fx:BUBBLES,...TUB,tag:[{part:"UL tall",text:"Varmt vann med oppvaskmiddel"}]}),
+    E1:wash({"Plugg":[-.04,-.099,.048],"Tørrkammer":[.028,-.089,.074],"Hette":[-.022,-.088,.08],"Justeringsskrue":[.02,-.1,.04]},{keep:ULTRA.filter(name=>name!=="UL tall"),ghost:["UL front"],fx:BUBBLES,...TUB,tag:[{part:"UL panel",text:"Varmt vann med oppvaskmiddel"}]}),
     E2:wash({"Plugg":[.11,-.099,.04],"Hette":[.135,-.088,.065],"Justeringsskrue":[.16,-.1,.04]},{keep:["Skyllebolle","Skyllevann"],box:[[.075,-.125,0],[.195,-.04,.11]],tag:[{part:"Skyllebolle",text:"10 minutter"}]}),
-    E3:wash({"O-ring sete":[-.05,-.112,.07],"O-ring plugg":[-.02,-.11,.07],"O-ring kobling":[.02,-.12,.07],"O-ring DIN":[.055,-.12,.07],"Fettube":[.075,-.11,.07]},{green:["O-ring sete","O-ring plugg","O-ring kobling","O-ring DIN"],box:[[-.08,-.125,.03],[.15,-.085,.11]],el:40,tag:[greased("Tynn hinne","O-ring plugg")]}),
+    E3:wash({"O-ring sete":[-.05,-.112,.07],"O-ring plugg":[-.02,-.11,.07],"O-ring kobling":[.02,-.12,.07],"O-ring DIN":[.055,-.12,.07],"Fettube":[.115,-.11,.07]},{green:["O-ring sete","O-ring plugg","O-ring kobling","O-ring DIN"],box:[[-.08,-.125,.03],[.15,-.085,.11]],el:40,tag:[greased("Tynn hinne","O-ring plugg")]}),
     E4:wash({"Plugg":[-.07,-.108,.055],"Tørrkammer":[-.01,-.096,.055],"Hette":[.06,-.092,.055],"Fettube":[.11,-.11,.055]},{tag:[{part:"Tørrkammer",text:"Egen framgangsmåte"}]}),
 
     M1:back(["cap","outer","screw","chamber","membrane","plug","seat","din"],["ports"],{green:["O-ring plugger"],cam:{az:30,el:24},tag:[greased("Nye smurte O-ringer","O-ring plugger")]}),
