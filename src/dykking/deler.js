@@ -1,6 +1,6 @@
 // Where to get the parts the service and dry suit guides name. Seen in search results 28.12.2026, so a shop can
 // have changed since. Prices are left out: they go out of date. A key is the `parts` of a step, or a service part.
-import {esc} from "./dive-part.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {esc} from "./dive-part.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
 
 export const SEEN="28.12.2026";
 const DS="Dykkesport",BD="Bare Dykk",FV="Frivannsliv",FU="Fue",NE="Nemo",SF="SF-1 (Tyskland)",VA="Varuste (Finland)";
@@ -13,6 +13,10 @@ export const PARTS={
   apeks2:{name:"Servicesett 2. trinn, Apeks AP0219",note:"Selges for TX, ATX og XTX. Bekreft nummeret for din modell.",shops:[at(SF,"https://www.sf-1.eu/RS135111_1"),at("Momodive (Italia)","https://www.momodive.it/en/regulator-accessories/2600-apeks-2-stage-regulator-service-kit-ap0219.html")]},
   verktoy1:{name:"Verktøy til 1. trinn",note:"Hakenøkkel, holder til skrustikke og mellomtrykksmanometer. Kontroller mål mot din regulator.",shops:[at(SF,"https://www.sf-1.eu/10040_1"),at(`${SF}, sett`,"https://www.sf-1.eu/REG-TOOLSET_1")]},
   verktoy2:{name:"Verktøy til 2. trinn",note:"Justeringsverktøy og frontverktøy. SF-1 har frontverktøyet for XTX fra 2013; eldre XTX trenger et annet.",shops:[at(SF,"https://www.sf-1.eu/10009_1"),at(`${SF}, front`,"https://www.sf-1.eu/RG911126_1")]},
+  mk25:{name:"Servicesett Scubapro MK25 og MK20",nr:"10.750.045",shops:[at("Scuba Support (Nederland)","https://www.scubasupport.nl/us/scubapro-service-kit-scubapro-mk25-af-sa-t-1075004.html"),at("DiveDepo","https://www.divedepo.com/repair-kits-19"),at("DiveShop4U","https://www.diveshop4u.eu/eng/catalog/1/36/313/2640")]},
+  mk17:{name:"Servicesett Scubapro MK17",nr:"10.117.045",shops:[at("Scuba Support (Nederland)","https://www.scubasupport.nl/us/scubapro-service-kit-scubapro-mk17-19-10117045.html"),at("Divestock","https://www.divestock.com/scubapro-repair-kit-for-mk17-19"),at("DiveDepo","https://www.divedepo.com/repair-kits/23-scubapro-repair-kit-mk1719-1st-stage")]},
+  legend:{name:"Servicesett Aqualung Legend",nr:"900014 (USA), 129009 (Frankrike)",note:"Vi fant ingen europeisk nettbutikk med settet. Spør en Aqualung-forhandler.",shops:[at("Silent Explorers","https://www.silentexplorers.com/online-store/Aqua-Lung-US-Divers-Regulator-Service-Kits-&-Parts-c26212333")]},
+  g260:{name:"Servicesett Scubapro G260",nr:"11.261.045",shops:[at("Scuba Support (via verkstedet)","https://www.scubasupport.nl/us/service-kit-scubapro-g250v-g260.html"),at("DiveDepo","https://www.divedepo.com/repair-kits-19")]},
   o2fett:{name:"Christo-Lube MCG-111",note:"Liten boks holder lenge.",shops:[at(FU,"https://fue.no/produkter/christo-lube-mcg-1111-2-oz-in-jar/"),at("Dykkerlappen","https://dykkerlappen.no/shop/christo-lube-mcg111-tube-57-g/"),at("Dykk.no","https://www.dykk.no/christolube-grease-2-oz-tube-62-gr"),at(FV,"https://frivannsliv.no/products/christo-lube-mcg111-tube-57-g")]},
   /* dry suit */
   draktlim:{name:"Draktlim (Aquasure og kontaktlim)",note:"Aquasure til hull og søm. Kontaktlim med herder (Aquabond, SC4000) til mansjetter og lapper. Følg limets egen anvisning.",shops:[at(DS,LIM),at(FU,FUE_DRAKT),at(FV,FV_DRAKT)]},
@@ -43,7 +47,7 @@ export function dealersHTML(keys,intro=""){
   const own=[...new Set(keys)],rows=own.filter(key=>PARTS[key]),none=own.filter(key=>NO_SHOP[key]);
   if(!rows.length)return "";
   return `<section class="dy-oppsett-end dy-deler"><h3>Hvor du får delene</h3><p>${esc(intro||"Spør først der drakta er kjøpt, eller hos produsenten.")}</p>
-    <dl>${rows.map(key=>`<div><dt>${esc(PARTS[key].name)}</dt><dd>${PARTS[key].shops.map(([shop,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(shop)}</a>`).join("")}${PARTS[key].note?`<p>${esc(PARTS[key].note)}</p>`:""}</dd></div>`).join("")}</dl>
+    <dl>${rows.map(key=>`<div><dt>${esc(PARTS[key].name)}${PARTS[key].nr?`, ${esc(PARTS[key].nr)}`:""}</dt><dd>${PARTS[key].shops.map(([shop,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(shop)}</a>`).join("")}${PARTS[key].note?`<p>${esc(PARTS[key].note)}</p>`:""}</dd></div>`).join("")}</dl>
     ${none.length?`<p>Ikke funnet i en bestemt butikk: ${esc(none.map(key=>NO_SHOP[key]).join(", "))}.</p>`:""}
     <p>Funnet i nettsøk ${SEEN}. Lager og utvalg kan være endret. Vi har ingen avtale med butikkene.</p></section>`;
 }

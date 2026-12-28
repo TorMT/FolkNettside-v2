@@ -1,9 +1,9 @@
 // The leading drills in 3D: where everyone is. The texts, routes and keys come from driller-ledelse.js,
 // and what else is in the water or on the quay from driller3d-ledelse-scene.js.
-import {diver,at,hand,look,cam,SUITS} from "./driller3d-felles.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import {mirror} from "./driller3d-spark.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import {kompass,sok,beredskap,lag,COURSE,CURRENT,LANES,circleAt,heading,degrees} from "./driller-ledelse.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import {compassProps,searchProps,shoreProps,teamProps} from "./driller3d-ledelse-scene.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {diver,at,hand,look,cam,SUITS} from "./driller3d-felles.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {mirror} from "./driller3d-spark.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {kompass,sok,beredskap,lag,COURSE,CURRENT,LANES,circleAt,heading,degrees} from "./driller-ledelse.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {compassProps,searchProps,shoreProps,teamProps} from "./driller3d-ledelse-scene.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
 
 const clamp=v=>Math.min(1,Math.max(0,v));
 const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};

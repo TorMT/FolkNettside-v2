@@ -1,6 +1,6 @@
 // Form data of a closed hull at one even-keel draught, taken from the mesh itself (x forward, z up).
-import {analyzeHydrostatics,trianglePlaneSegment} from "./hydrostatics.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import {sectionalAreaAtStation} from "./sac-curve.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {analyzeHydrostatics,trianglePlaneSegment} from "./hydrostatics.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {sectionalAreaAtStation} from "./sac-curve.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
 
 const triangles=({positions,indices})=>{
   const at=i=>[positions[3*i],positions[3*i+1],positions[3*i+2]],out=[];

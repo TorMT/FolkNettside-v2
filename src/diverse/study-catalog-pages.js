@@ -1,6 +1,6 @@
-import {plainError} from "../platform/plain-error.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import {courseExerciseResources,distinctValues,filterKokSites,filterLAOSAssignments,mergeKokSources,safeCatalogUrl,studyLabel,validateDiverseCatalog} from "./study-catalog-core.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import {studyLinkAuditSummary,studyLinkObservation,validateStudyLinkAudit} from "./catalog-link-audit.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {plainError} from "../platform/plain-error.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {courseExerciseResources,distinctValues,filterKokSites,filterLAOSAssignments,mergeKokSources,safeCatalogUrl,studyLabel,validateDiverseCatalog} from "./study-catalog-core.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {studyLinkAuditSummary,studyLinkObservation,validateStudyLinkAudit} from "./catalog-link-audit.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
 const URLS={
   laos:{data:"./data/diverse/laos-assignments.json"},
   kok:{data:"./data/diverse/kok-sites.json",perrur:"./data/diverse/kok-perrur.json",register:"./data/diverse/kok-ntnu.json",audit:"./data/diverse/kok-link-audit-2026-10-26.json",legacy:"https://tormt.folk.ntnu.no/diverse/AndreKokSider/"}

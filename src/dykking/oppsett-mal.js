@@ -1,9 +1,9 @@
 // The frame Oppsett and Vedlikehold share: the guides are tabs, the steps are read to the left and one scene
 // to the right (on top on phones) follows the step in the middle of the screen.
-import {partHTML,stageHTML,bindTabs,esc,reducedMotion} from "./dive-part.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import {loadThree} from "./dykker3d.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import {createMontering} from "./montering.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import {loadBruk} from "./oppsett-bruk.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {partHTML,stageHTML,bindTabs,esc,reducedMotion} from "./dive-part.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {loadThree} from "./dykker3d.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {createMontering} from "./montering.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {loadBruk} from "./oppsett-bruk.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
 
 export const modelURL=name=>new URL(`../../assets/models/${name}.glb`,import.meta.url).href;
 export const posterURL=name=>`./assets/scenes/${name}.webp`;
@@ -177,7 +177,7 @@ export function mountGuidePage(root,{id,del="",guides,guideOf,render,onRender=()
   addEventListener("scroll",queue,{passive:true});addEventListener("resize",resize);
   const sizes=globalThis.ResizeObserver?new ResizeObserver(()=>engine?.resize?.()):null;
   sizes?.observe(stage);
-  const tabs=bindTabs(root,{del,onChange:chosen=>choose(guideOf(chosen))});
+  const tabs=bindTabs(root,{del:del.startsWith(`${guide.id}-`)?guide.id:del,onChange:chosen=>choose(!steps.length&&chosen===guide.id?guide:guideOf(chosen))});
   return ()=>{
     tabs.destroy();leave?.();drop();sizes?.disconnect();cancelAnimationFrame(frame);
     removeEventListener("scroll",queue);removeEventListener("resize",resize);

@@ -1,9 +1,9 @@
 // #/dykking/reservedeler: the parts that wear out, one at a time in 3D, with what to check before ordering,
 // where they are sold and which guide shows the job. A tick puts a part on the list, kept in this browser.
-import {esc} from "./dive-part.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import {TABS,ALL} from "./reservedeler-data.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import {SEEN} from "./deler.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {esc} from "./dive-part.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {TABS,ALL} from "./reservedeler-data.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {SEEN} from "./deler.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
 
 const STORE="folk.dykk.deler.liste";
 const LEAD="Finn riktig del, hva du må sjekke før du bestiller, og hvor den selges.";

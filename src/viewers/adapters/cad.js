@@ -1,6 +1,6 @@
-import {parseCADBuffer} from "../../model/parsers/cad-runtime.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import {renderModelWorkbench} from "../model-workbench.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import {extension} from "../utils.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {parseCADBuffer} from "../../model/parsers/cad-runtime.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {renderModelWorkbench} from "../model-workbench.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {extension} from "../utils.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
 export async function render(container,resource){
  const source=resource.path||resource.url;
  const kind=extension(source||resource.name);

@@ -1,5 +1,5 @@
-import {viewerKind} from "../viewers/registry.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import {isApprovedPublicCode} from "../viewers/ntnu-public-code.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {viewerKind} from "../viewers/registry.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {isApprovedPublicCode} from "../viewers/ntnu-public-code.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
 
 function escapeHTML(value){
   return String(value??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

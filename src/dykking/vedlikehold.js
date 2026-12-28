@@ -1,14 +1,14 @@
 // Vedlikehold: care of the gear. The same page as Oppsett (oppsett-mal.js), with boxes that the browser remembers.
-import {esc} from "./dive-part.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import {resolveSteps} from "./montering.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import * as rutine from "./vedlikehold-rutine.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import * as vest from "./vedlikehold-vest.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import * as resten from "./vedlikehold-resten.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import * as service from "./vedlikehold-service.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import * as regulator from "./vedlikehold-regulator.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import * as flaske from "./vedlikehold-flaske.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import * as drakt from "./vedlikehold-drakt.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {esc} from "./dive-part.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {resolveSteps} from "./montering.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import * as rutine from "./vedlikehold-rutine.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import * as vest from "./vedlikehold-vest.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import * as resten from "./vedlikehold-resten.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import * as service from "./vedlikehold-service.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import * as regulator from "./vedlikehold-regulator.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import * as flaske from "./vedlikehold-flaske.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import * as drakt from "./vedlikehold-drakt.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
 
 const LEAD="Hva du gjør etter dykket, hvordan du steller hver del, og når den skal til verksted.";
 const NOTES=["Produsentens bruksanvisning gjelder foran denne siden.","Er noe skadet, lever det på verksted før neste dykk."];

@@ -1,14 +1,14 @@
 // Oppsett: how the gear goes together. A guide is its steps in order; the page around them is oppsett-mal.js.
-import {esc} from "./dive-part.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import {resolveSteps} from "./montering.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import * as enkel from "./oppsett-enkel.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import * as dobbel from "./oppsett-dobbel.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import * as sidemount from "./oppsett-sidemount.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import * as slanger from "./oppsett-slanger.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import * as plassering from "./oppsett-plassering.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import * as drakt from "./oppsett-drakt.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
-import * as virker from "./oppsett-virker.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {esc} from "./dive-part.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {resolveSteps} from "./montering.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import * as enkel from "./oppsett-enkel.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import * as dobbel from "./oppsett-dobbel.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import * as sidemount from "./oppsett-sidemount.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import * as slanger from "./oppsett-slanger.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import * as plassering from "./oppsett-plassering.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import * as drakt from "./oppsett-drakt.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
+import * as virker from "./oppsett-virker.js?v=9fbcf996e44f40620183f76727222ea918e2e2fc";
 
 const LEAD="Utstyret settes sammen ett steg av gangen, med bilder du kan snu. Dobbeltsett og sidemount krever eget kurs.";
 const NOTES=["Service på regulator, ventil og manifold gjøres av et verksted.","Bruk aldri olje eller fett på utstyr for oksygen.",
@@ -50,7 +50,11 @@ export const GUIDES=[
   {id:"drakt",name:"Passer drakten",title:"Passer tørrdrakten",intro:drakt.INTRO,poster:"bruk-torrdrakt",plain:false,steps:drakt.POINTS.map(draktStep),done:drakt.DONE,end:draktEnd()},
   {id:"virker",name:"Slik virker det",title:"Slik virker det",intro:"Forklaring, ikke montering. Ikke åpne regulatoren selv. Tegningene viser prinsippet.",model:"dykking-dobbel",poster:"dykking-oppsett-dobbel",plain:true,steps:resolveSteps(virker.STEPS)}
 ];
-export const guideOf=id=>GUIDES.find(guide=>guide.id===id)||GUIDES[0];
+/** «slanger-dobbel» opens the hose guide with that setup chosen. */
+export const guideOf=id=>{
+  const setup=slanger.SETUPS.find(item=>id===`slanger-${item.id}`);
+  return setup?slangeGuide(setup.id):GUIDES.find(guide=>guide.id===id)||GUIDES[0];
+};
 
 function stepHTML(step,i,number){
   return `<article class="dy-oppsett-step" data-step="${i}" aria-labelledby="dy-oppsett-h${i}">
