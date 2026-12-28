@@ -1,7 +1,7 @@
-import {folkRequestPasswordReset,folkSignInWithGoogle,folkUpdatePassword,getFolkAccountSnapshot} from "../platform/folkside-auth.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {forgetGoogleIdentity,showGoogleIdentityButton} from "../platform/google-identity.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {checkCourseAdmin} from "../platform/folk-course-admin.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {accountMessage} from "./messages.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {folkRequestPasswordReset,folkSignInWithGoogle,folkUpdatePassword,getFolkAccountSnapshot} from "../platform/folkside-auth.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {forgetGoogleIdentity,showGoogleIdentityButton} from "../platform/google-identity.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {checkCourseAdmin} from "../platform/folk-course-admin.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {accountMessage} from "./messages.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
 
 /** Google sign-in, password reset, password change and rights for the FolkNet account in Settings. */
 export function bindFolkAccountPanel(root,{rerender=()=>{},googleEmail="",promptGoogle=false,

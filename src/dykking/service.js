@@ -1,14 +1,14 @@
 // The service guide for the club's own regulators (Apeks DST and XTX50): the page of Vedlikehold and Oppsett,
 // with the text of service-tekst.js, the 3D of service-scener.js and the drawings of service-art.js.
-import {esc} from "./dive-part.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {TEXT,SOURCES,FAULTS,STOP,UNKNOWN} from "./service-tekst.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {MODELS,storedModel,storeModel,leadOf,selectorHTML,partsHTML,forModel} from "./service-modeller.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {SCENES} from "./service-scener.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {dealersHTML,SERVICE_INTRO,SERVICE_PARTS} from "./deler.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {ART} from "./service-art.js?v=26aac752a8980b550002c8b2546956192624adba";
-import * as skjema from "./service-skjema.js?v=26aac752a8980b550002c8b2546956192624adba";
-import * as utskrift from "./service-verktoy.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {esc} from "./dive-part.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {guidePageHTML,mountGuidePage} from "./oppsett-mal.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {TEXT,SOURCES,FAULTS,STOP,UNKNOWN} from "./service-tekst.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {MODELS,storedModel,storeModel,leadOf,selectorHTML,partsHTML,forModel} from "./service-modeller.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {SCENES} from "./service-scener.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {dealersHTML,SERVICE_INTRO,SERVICE_PARTS} from "./deler.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {ART} from "./service-art.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import * as skjema from "./service-skjema.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import * as utskrift from "./service-verktoy.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
 
 export const NOTES=[
   "For deg med opplæring, sammen med servicemanualen og servicesettet til akkurat din modell.",

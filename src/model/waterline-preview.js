@@ -1,5 +1,5 @@
-import {trianglePlaneSegment} from "../hydro/hydrostatics.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {stitchWaterplaneContours} from "../hydro/waterplane-contours.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {trianglePlaneSegment} from "../hydro/hydrostatics.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {stitchWaterplaneContours} from "../hydro/waterplane-contours.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
 
 // Same triangle/plane intersection and contour stitcher as Hydro. Never infer
 // a waterline using a horizontal line drawn over the camera viewport.

@@ -1,6 +1,6 @@
 // Where to get the parts the service and dry suit guides name. Seen in search results 28.12.2026, so a shop can
 // have changed since. Prices are left out: they go out of date. A key is the `parts` of a step, or a service part.
-import {esc} from "./dive-part.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {esc} from "./dive-part.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
 
 export const SEEN="28.12.2026";
 const DS="Dykkesport",BD="Bare Dykk",FV="Frivannsliv",FU="Fue",NE="Nemo",SF="SF-1 (Tyskland)",VA="Varuste (Finland)";

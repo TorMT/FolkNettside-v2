@@ -1,15 +1,15 @@
 /* Build it and Try it player for designs imported from Claude's 3D Builds (scripts/import_3d_build.mjs). */
-import {evaluate, format} from "./formula.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {createLoop} from "./electronics.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {measure} from "./measure.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {buttonGroups, direction, flattenSteps, planSteps} from "./timeline.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {evaluate, format} from "./formula.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {createLoop} from "./electronics.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {measure} from "./measure.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {buttonGroups, direction, flattenSteps, planSteps} from "./timeline.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
 
 const SECONDS = {place: 1.1, press: 1.3, snap: 1.2, screw: 2, turn: 0.8};
 const ease = u => { const x = Math.min(1, Math.max(0, u)); return x * x * (3 - 2 * x); };
 const clamp01 = u => Math.min(1, Math.max(0, u));
 
 export async function createPlayer(stage, data, base) {
-  const THREE = await import("../vendor/three/three-full.min.js?v=26aac752a8980b550002c8b2546956192624adba"), {OrbitControls, GLTFLoader, toCreasedNormals} = THREE;
+  const THREE = await import("../vendor/three/three-full.min.js?v=59d2342e0a69552a376dceca4860dbb31c028efd"), {OrbitControls, GLTFLoader, toCreasedNormals} = THREE;
   const gltf = await new GLTFLoader().loadAsync(new URL(data.model, base).href);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const V = (...a) => new THREE.Vector3(...a), M = () => new THREE.Matrix4();

@@ -1,12 +1,12 @@
 // Which regulator the service page is about. The guides of service.js are written for the DST; for another
 // first stage the steps of each tab are swapped for that model's own text, 3D, faults and sources.
 // The second stage is the XTX50 for all of them.
-import {esc} from "./dive-part.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {STAGES} from "./vedlikehold-service.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {TEXT,FAULTS,STOP,UNKNOWN} from "./service-tekst.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {SCENES} from "./service-scener.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {tekText,tekFaults,tekStop,tekUnknown} from "./service-tek-tekst.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {tekScenes,REPLACED} from "./service-scener-flere.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {esc} from "./dive-part.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {STAGES} from "./vedlikehold-service.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {TEXT,FAULTS,STOP,UNKNOWN} from "./service-tekst.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {SCENES} from "./service-scener.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {tekText,tekFaults,tekStop,tekUnknown} from "./service-tek-tekst.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {tekScenes,REPLACED} from "./service-scener-flere.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
 
 /* `checked` is only said where the numbers have been compared with the manual itself. */
 export const MODELS={

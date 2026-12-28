@@ -1,8 +1,8 @@
 // The top of a project page: the 3D model fills the background, and overview, functions, log and files lie over it.
 import {
   projectLocalFileURL,projectModelRoute,projectModelURL,projectLogURL,projectHostedURL,projectTypeLabel,scrappedReasons,currentProjectLabel,projectWorkshopRoute
-} from "../components/project-card.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {projectScene} from "./scene-config.js?v=26aac752a8980b550002c8b2546956192624adba";
+} from "../components/project-card.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {projectScene} from "./scene-config.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
 
 const LOG_START=4;
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
@@ -153,7 +153,7 @@ export function mountProjectScene(root,project){
   status.textContent="Laster 3D-modellen …";
   const narrow=()=>matchMedia("(max-width: 760px)").matches,others=section.querySelector(".ps-others");
   const textEdge=()=>narrow()?0:body.getBoundingClientRect().right-section.getBoundingClientRect().left+16;
-  import("./scene-engine.js?v=26aac752a8980b550002c8b2546956192624adba").then(module=>disposed?null:module.createProjectScene(canvas,config,{reduced,assembly:true,
+  import("./scene-engine.js?v=59d2342e0a69552a376dceca4860dbb31c028efd").then(module=>disposed?null:module.createProjectScene(canvas,config,{reduced,assembly:true,
     free:small=>small?{left:18,right:18,top:14,bottom:14}:{left:textEdge()+24,right:Math.max(56,canvas.clientWidth*.05),top:28,bottom:(others?others.offsetHeight:0)+36},
     onMotion:(playing,index)=>play?.setAttribute("aria-pressed",String(playing&&index===0)),
     offset:narrow=>narrow?{x:0,y:0}:{x:.18,y:.03},

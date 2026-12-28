@@ -1,9 +1,9 @@
 // The front page: one of the finished 3D models fills the page, and the menus lie over it.
 // sceneRotation() decides which models take part (docs/CLAUDE_3D_BUILDS.md).
-import {projectScene,sceneRotation} from "../projects/scene-config.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {currentProjectLabel} from "../components/project-card.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {latestUpdates,shortDate} from "./updates.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {changeTogether} from "../shell/transitions.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {projectScene,sceneRotation} from "../projects/scene-config.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {currentProjectLabel} from "../components/project-card.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {latestUpdates,shortDate} from "./updates.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {changeTogether} from "../shell/transitions.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const arrow=path=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
@@ -106,7 +106,7 @@ export function mountHome(root,{projects=[],updates=Promise.resolve([]),allows=(
     if(noWebGL)return ready;
     const target=canvas=document.createElement("canvas");
     target.className="ps-canvas";stage.append(target);
-    import("../projects/scene-engine.js?v=26aac752a8980b550002c8b2546956192624adba").then(module=>mine===turn&&!disposed?module.createProjectScene(target,scene,{reduced,assembly:true,whole:true,
+    import("../projects/scene-engine.js?v=59d2342e0a69552a376dceca4860dbb31c028efd").then(module=>mine===turn&&!disposed?module.createProjectScene(target,scene,{reduced,assembly:true,whole:true,
       free:narrow=>narrow?{left:8,right:8,top:8,bottom:8}:{left:target.clientWidth*.42,right:target.clientWidth*.16,top:76,bottom:Math.max(target.clientHeight*.1,underUpdates()+12)},
       offset:narrow=>narrow?{x:0,y:0}:{x:.1,y:0}}):null).then(created=>{
       if(!created)return;

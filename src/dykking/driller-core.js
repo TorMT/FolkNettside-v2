@@ -1,5 +1,5 @@
 // Timeline and drawing helpers for the animated drills. Pure: no DOM, so the tests can run every frame.
-import {anchors,reachTo,toWorld,toLocal,diverSVG,regulatorSVG,hoseSVG,capsule} from "./teknikk-dykker.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {anchors,reachTo,toWorld,toLocal,diverSVG,regulatorSVG,hoseSVG,capsule} from "./teknikk-dykker.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
 
 export const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
 export const lerp=(a,b,t)=>a+(b-a)*t;

@@ -1,10 +1,10 @@
-import {norwegianMessage} from "../engineering/messages.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {mountModelScene} from "../model/model-scene.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {mountWaveControls} from "../model/model-wave-controls.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {mountAssemblyInspector} from "./assembly-inspector.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {connectSpaceMouse} from "../model/spacemouse-webhid.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {spaceMouseMovement} from "../model/spacemouse-motion.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {readSpaceMouseSettings,writeSpaceMouseSettings} from "../model/spacemouse-settings.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {norwegianMessage} from "../engineering/messages.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {mountModelScene} from "../model/model-scene.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {mountWaveControls} from "../model/model-wave-controls.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {mountAssemblyInspector} from "./assembly-inspector.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {connectSpaceMouse} from "../model/spacemouse-webhid.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {spaceMouseMovement} from "../model/spacemouse-motion.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {readSpaceMouseSettings,writeSpaceMouseSettings} from "../model/spacemouse-settings.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
 
 export async function renderModelWorkbench(container,model,{showSidebar=false,mobileCompact=false}={}){
   container.innerHTML=`<div class="model-viewer-workbench ${mobileCompact?"model-viewer-mobile-compact":""}">

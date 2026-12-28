@@ -1,11 +1,11 @@
-import {escapeHTML,fetchText,extension} from "../utils.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {publicCodePreviewURL} from "../ntnu-public-code.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {getHighlighter} from "../../vendor/highlight.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {createDomFinder} from "../dom-search.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {codeRows} from "../highlighted-lines.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {codePreview} from "../code-preview-limits.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {notebookMarkdownHTML,markdownImageURL} from "../notebook-markdown.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {getKaTeX} from "../../vendor/katex.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {escapeHTML,fetchText,extension} from "../utils.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {publicCodePreviewURL} from "../ntnu-public-code.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {getHighlighter} from "../../vendor/highlight.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {createDomFinder} from "../dom-search.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {codeRows} from "../highlighted-lines.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {codePreview} from "../code-preview-limits.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {notebookMarkdownHTML,markdownImageURL} from "../notebook-markdown.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {getKaTeX} from "../../vendor/katex.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
 
 const languageByExtension={
   py:"python",js:"javascript",mjs:"javascript",ts:"typescript",tsx:"typescript",jsx:"javascript",

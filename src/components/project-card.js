@@ -1,4 +1,4 @@
-import {projectScene} from "../projects/scene-config.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {projectScene} from "../projects/scene-config.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
 
 function esc(value){
   return String(value??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

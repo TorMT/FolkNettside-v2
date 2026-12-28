@@ -1,7 +1,7 @@
 // Sending up a surface marker buoy. The buoy's volume follows Boyle's law from dive-physics.js.
-import {rig,breathe,breath,water,line,circle,label,n1,PARK,placed,grip} from "./driller-core.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {anchors,regulatorSVG,hoseSVG} from "./teknikk-dykker.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {pressureAt,volumeAt} from "./dive-physics.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {rig,breathe,breath,water,line,circle,label,n1,PARK,placed,grip} from "./driller-core.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {anchors,regulatorSVG,hoseSVG} from "./teknikk-dykker.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {pressureAt,volumeAt} from "./dive-physics.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
 
 export const START=9,FILL=3.5,CAPACITY=7,METRE=100,SURFACE=-START*METRE;
 /** Litres in the buoy at a depth, for what was put in at the start depth. */

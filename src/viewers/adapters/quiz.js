@@ -1,12 +1,12 @@
-import {escapeHTML,fetchJSON} from "../utils.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {escapeHTML,fetchJSON} from "../utils.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
 import {
   answerQuestion,answerMatches,quizImageURL,selectQuizQuestions,createQuizAttempt,normalizeQuiz,quizScore,quizChapterView,quizChapterStorageKey,sanitizeQuizAttempt
-} from "../quiz-core.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {mistakeQuestions,recordQuizChoice,clearMistakeBank} from "../quiz-mistake-bank.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {mountQuizLeaderboard} from "../quiz-leaderboard.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {figureHTML,fillFigure} from "../quiz-figure.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {mathTextHTML,hasMath} from "../math-text.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {getKaTeX} from "../../vendor/katex.js?v=26aac752a8980b550002c8b2546956192624adba";
+} from "../quiz-core.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {mistakeQuestions,recordQuizChoice,clearMistakeBank} from "../quiz-mistake-bank.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {mountQuizLeaderboard} from "../quiz-leaderboard.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {figureHTML,fillFigure} from "../quiz-figure.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {mathTextHTML,hasMath} from "../math-text.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {getKaTeX} from "../../vendor/katex.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
 
 function loadAttempt(key,quiz){
   try{

@@ -1,11 +1,11 @@
 // The tab "Skriv ut verktøy" of the service guide: the reader measures, the tool changes, and STL, 3MF and a
 // readme are made in the browser. Numbers and the accepted notice are kept in this browser only.
-import {esc,reducedMotion} from "./dive-part.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {loadThree} from "./dykker3d.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {createMontering} from "./montering.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {useThree,inspect,stl,threeMF,zip} from "./service-verktoy-mesh.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {TOOLS,toolOf,defaults,valid,solids} from "./service-verktoy-former.js?v=26aac752a8980b550002c8b2546956192624adba";
-import {sceneFor,modelFor,measured} from "./service-verktoy-scene.js?v=26aac752a8980b550002c8b2546956192624adba";
+import {esc,reducedMotion} from "./dive-part.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {loadThree} from "./dykker3d.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {createMontering} from "./montering.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {useThree,inspect,stl,threeMF,zip} from "./service-verktoy-mesh.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {TOOLS,toolOf,defaults,valid,solids} from "./service-verktoy-former.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
+import {sceneFor,modelFor,measured} from "./service-verktoy-scene.js?v=59d2342e0a69552a376dceca4860dbb31c028efd";
 
 const STORE="folk.dykk.utskrift";
 export const NOTICE=[
