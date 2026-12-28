@@ -2,6 +2,7 @@
 // scripts/dive-models/dykking-service-cyklon.mjs: the tube along x, the hose and the valve towards -X, the
 // diaphragm house towards +X, the mouthpiece towards -Z. Lastly the pack the service page is given.
 import {MANOMETER,tool,thread,up,down,left,right,front} from "./service-scener.js";
+import {liggFlatt,ALONG_X} from "./service-ligg.js";
 import {TOOLS_OF,bench,track,ramp,there,swing,unmarked,note,add,names,run} from "./service-andre-felles.js";
 import {TEXT,SOURCES,SAYS,TOOLS,KIT,FAULTS,STOP,UNKNOWN,PARTS as OVERVIEW} from "./service-cyklon-tekst.js";
 
@@ -19,25 +20,26 @@ const TOP=-.066;
 const LIE={
   "Slange":[-.12,.036,-.022],"Slangemutter":[-.0884,.0622,-.022],"Munnstykke":[.13,.0165,.01],"Strips":[.17,.0155,.005],"Koblingsring":[-.145,.0078,.135],
   "Frontdeksel":[-.128,.0062,.062],"Dusjknapp":[-.085,.0088,.04],"Membran":[-.05,.0126,.062],"Eksosdeksel":[.03,.0072,.062],"Eksosmembran":[.104,.0007,.062],
-  "Låsering liten":[.15,.001,.055],"Låsering stor":[.152,.001,.075],"Membranhus":[.158,.0366,.135],"Rør":[.02,.015,.035],"O-ring rør ut":[.095,.0156,.14],"O-ring rør inn":[.12,.0156,.14],
-  "O-ring slange":[-.172,.006,.02],"O-ring sete":[-.135,.0068,.232],"Ventilsete":[-.105,.0063,.232],"Setekant":[-.0921,.0041,.232],"Gummiplate":[-.078,.0046,.232],
+  "Låsering liten":[.15,.001,.055],"Låsering stor":[.152,.001,.075],"Membranhus":[.158,.0366,.135],"Rør":[.02,.015,.035],"O-ring rør ut":[.09,.001,.14],"O-ring rør inn":[.128,.001,.14],
+  "O-ring slange":[-.172,.001,.02],"O-ring sete":[-.135,.0008,.232],"Ventilsete":[-.105,.0063,.232],"Setekant":[-.0921,.0041,.232],"Gummiplate":[-.078,.0046,.232],
   "Stempel":[-.06,.0058,.232],"Stempelstang":[-.04,.0032,.232],"Fjær":[-.018,.0049,.232],"Ventilhus":[.022,.0143,.232],"Ejektorhylse":[.072,.0116,.232],"Låsepinne":[.098,.0029,.232],"Stang":[.14,.0114,.232]
 };
 /* The house and the valve are worked on at their own places on the mat. */
 /* The discs lie down on the mat. */
-const FLAT=["Frontdeksel","Membran","Eksosdeksel","Eksosmembran","Låsering liten","Låsering stor","Koblingsring","Dusjknapp"];
+const TIPS=Object.fromEntries(["Frontdeksel","Membran","Eksosdeksel","Eksosmembran","Låsering liten","Låsering stor","Koblingsring","Dusjknapp",
+  "O-ring rør inn","O-ring rør ut","O-ring sete","O-ring slange"].map(name=>[name,ALONG_X]));
 /* The table of parts: square to the camera, in rows, each row in the order of the axis. */
 const TABLE={
-  "Slange":[-.128,.036,-.012],"Slangemutter":[-.0964,.0622,-.012],"O-ring slange":[-.046,.006,-.012],"Koblingsring":[-.02,.0078,-.012],"Ventilsete":[.018,.0063,-.012],"Setekant":[.042,.0041,-.012],
-  "O-ring sete":[.058,.0068,-.012],"Gummiplate":[.074,.0046,-.012],"Stempel":[.092,.0058,-.012],"Stempelstang":[.113,.0032,-.012],"Fjær":[.134,.0049,-.012],
+  "Slange":[-.128,.036,-.012],"Slangemutter":[-.0964,.0622,-.012],"O-ring slange":[-.046,.001,-.012],"Koblingsring":[-.02,.0078,-.012],"Ventilsete":[.018,.0063,-.012],"Setekant":[.042,.0041,-.012],
+  "O-ring sete":[.06,.0008,-.012],"Gummiplate":[.074,.0046,-.012],"Stempel":[.092,.0058,-.012],"Stempelstang":[.113,.0032,-.012],"Fjær":[.134,.0049,-.012],
   "Ventilhus":[-.138,.0143,.05],"Ejektorhylse":[-.09,.0116,.05],"Låsepinne":[-.062,.0029,.05],"Stang":[-.016,.0114,.05],
-  "O-ring rør inn":[.04,.0156,.05],"Rør":[.092,.015,.05],"O-ring rør ut":[.146,.0156,.05],"Munnstykke":[-.13,.0165,.135],"Strips":[-.082,.0155,.115],
-  "Låsering liten":[-.04,.001,.115],"Eksosdeksel":[.02,.0072,.115],"Eksosmembran":[.093,.0007,.115],"Membranhus":[-.11,.0205,.195],
+  "O-ring rør inn":[.035,.001,.05],"Rør":[.092,.015,.05],"O-ring rør ut":[.155,.001,.05],"Munnstykke":[-.13,.0165,.135],"Strips":[-.082,.0155,.115],
+  "Låsering liten":[-.04,.001,.115],"Eksosdeksel":[.02,.0072,.115],"Eksosmembran":[.093,.0007,.115],"Membranhus":[-.11,.0366,.195],
   "Membran":[-.028,.0126,.195],"Frontdeksel":[.05,.0062,.195],"Låsering stor":[.128,.001,.195],"Dusjknapp":[.128,.0088,.195]
 };
-const HOUSE_AT=[-.012,-.029,.135],VALVE_AT=[-.035,-.05,.135];
+const HOUSE_AT=[-.012,-.026,.135],VALVE_AT=[-.035,-.047,.135];
 const CUT_AT={slice:[0,0,-1,.135]};
-const made=bench({model:MODEL,parts:PARTS,cuts:CUT,lie:LIE,top:TOP,flat:FLAT,groups:{house:{parts:HOUSE,at:HOUSE_AT},valve:{parts:VALVE,at:VALVE_AT}}});
+const made=bench({model:MODEL,parts:PARTS,cuts:CUT,lie:LIE,top:TOP,groups:{house:{parts:HOUSE,at:HOUSE_AT},valve:{parts:VALVE,at:VALVE_AT}}});
 
 /* The middles of the parts as modelled, for the moves that swing them. */
 const MID={"Gummiplate":[-.03735,0,0],"Stempel":[-.0326,0,0],"Stempelstang":[-.0241,0,0],"Fjær":[-.0304,0,0],"Låsepinne":[-.02,.002,.0007],"Stang":[.0118,.0047,.0004]};
@@ -117,7 +119,8 @@ export function scenes(){
     green:["O-ring sete"],cut:false,cam:{az:4,el:34,min:.1,box:[[-.155,TOP,.215],[-.085,TOP+.03,.245]]},extra:{keys:[]},tag:[{part:"O-ring sete",text:"Ny O-ring"}]});
   /* The piston on the mat, tilted on its ball joint. */
   const oiled=made({laid:[...LOOSE,...valveLaid],held:["valve"]},{cut:false,green:["Stempel"],cam:{az:0,el:12,min:.09,box:[[-.075,TOP,.22],[-.03,TOP+.014,.245]]},extra:{keys:[]},tag:[{part:"Stempel",text:"Olje på kuleleddet",kind:"fett"}]});
-  out.D14={...oiled,path:[track("Stempel",u=>swing(MID.Stempel,BALL,.35*Math.sin(u*Math.PI*4)))],
+  // Held a little clear of the mat, so the tilt does not take it into it.
+  out.D14={...oiled,path:[track("Stempel",u=>add(swing(MID.Stempel,BALL,.35*Math.sin(u*Math.PI*4)),[0,.0022,0]))],
     spin:[...there("Stempel",front,.35,[0,.12],[.13,.25]),...there("Stempel",front,-.35,[.26,.37],[.38,.5]),...there("Stempel",front,.35,[.5,.62],[.63,.75]),...there("Stempel",front,-.35,[.76,.87],[.88,1])],hold:6,calm:.12};
   const plate=onMat("Stempel",MID.Stempel);
   out.D15=made({laid:[...LOOSE,...valveLaid],held:["valve"]},{way:-1,items:[{parts:"Gummiplate",start:plate,along:[-.022,0,0]}],
@@ -194,7 +197,8 @@ export function scenes(){
   out.F3={...out.B3,tag:[{part:"Dusjknapp",text:"Pust rolig, så dypt"}]};
   // The air drawn in the hose is only there to show how the valve works.
   for(const [id,made] of Object.entries(out))if(id!=="Virker")made.have=made.have.filter(name=>name!=="Trykkluft");
-  return out;
+  // In D24 the cover stands on its edge to take the button.
+  return liggFlatt(out,TIPS,{D24:["Frontdeksel"]});
 }
 
 const VALVESTEPS=run(12,35);

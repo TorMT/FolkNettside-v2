@@ -3,6 +3,7 @@
 // towards -X, the diaphragm chamber leaning at the +X end with its lid up, the mouthpiece towards -Z. Lastly
 // the pack the service page is given.
 import {MANOMETER,tool,thread,up,down,left,right,front} from "./service-scener.js";
+import {liggFlatt,ALONG_X} from "./service-ligg.js";
 import {TOOLS_OF,bench,track,ramp,there,swing,unmarked,note,add,names,run} from "./service-andre-felles.js";
 import {TEXT,SOURCES,SAYS,TOOLS,KIT,FAULTS,STOP,UNKNOWN,PARTS as OVERVIEW} from "./service-jetstream-tekst.js";
 
@@ -33,14 +34,14 @@ const MID={
 /** Where the others of a group lie when the first of them lies at [x, half its height, z]. */
 const together=([first,...rest],[x,h,z])=>Object.fromEntries([[first,[x,h,z]],...rest.map(name=>[name,[x+MID[name][0]-MID[first][0],h+MID[name][1]-MID[first][1],z+MID[name][2]-MID[first][2]]])]);
 /* The rings stand on edge on the regulator and lie down on the mat. */
-const FLAT=["O-ring slangeende","O-ring stor","O-ring innsats","O-ring rør indre","O-ring rør ytre"];
+const TIPS=Object.fromEntries(["O-ring slangeende","O-ring stor","O-ring innsats","O-ring rør indre","O-ring rør ytre"].map(name=>[name,ALONG_X]));
 /* Where each part lies when it is off: [x, half its height, z]. */
 const LIE={
   ...together(["Slange","Sikkerhetsventil","Slangemutter"],[-.092,.046,-.022]),"O-ring slange":[-.168,.001,.05],
   ...together(CASE,[.135,.028,.13]),"Munnstykke":[.125,.0165,.01],"Strips":[.17,.0155,.012],
   "Ribbedeksel":[-.112,.0123,.068],"Membran":[-.036,.009,.066],"Skruer":[.034,.0125,.064],...together(["Dusjknapp"],[.1,.0127,.064]),"Dusjfjær":[.152,.0045,.064],
   "O-ring slangeende":[-.145,.0009,.205],"Ventilhus":[-.116,.016,.205],"O-ring stor":[-.084,.0011,.205],...together(["Ventilinnsats","Filter","Gummihylse"],[-.045,.0091,.205]),
-  "O-ring innsats":[-.016,.0007,.205],"Mutter":[.01,.0108,.205],"Gummiskive":[.032,.0006,.205],"Stoppskrue":[.048,.0024,.205],
+  "O-ring innsats":[-.016,.0007,.205],"Mutter":[.01,.0108,.205],"Gummiskive":[-.012,.0006,.175],"Stoppskrue":[.048,.0024,.205],
   "Ventilrør":[.09,.004,.205],"O-ring rør indre":[.132,.0007,.2],"O-ring rør ytre":[.147,.0007,.2],...together(SERVO,[.17,.0047,.215])
 };
 /* The table of parts: square to the camera, in rows, each row in the order of the axis. */
@@ -53,7 +54,7 @@ const TABLE={
 };
 const VALVE_AT=[.01,-.072,.135];
 const CUT_AT={slice:[0,0,-1,.135]};
-const made=bench({model:MODEL,parts:PARTS,cuts:CUT,lie:LIE,top:TOP,flat:FLAT,groups:{valve:{parts:VALVE,at:VALVE_AT}}});
+const made=bench({model:MODEL,parts:PARTS,cuts:CUT,lie:LIE,top:TOP,groups:{valve:{parts:VALVE,at:VALVE_AT}}});
 /** How far a part that lies on the mat is from where it is mounted. */
 const onMat=name=>add([LIE[name][0],TOP+LIE[name][1],LIE[name][2]],along(MID[name],-1));
 
@@ -103,7 +104,7 @@ export function scenes(){
   out.D9=made(held(A),{items:[...slid("Stoppskrue",[0,.03,0]),...slid(TUBE,[.065,0,0])],tools:[tool("Skrutrekker 3,5",atValve([-.0222,AXIS+.0078,0]),up,{turns:.16,during:[0,.3],show:[0,.3]})],
     cut:["Mutter","Ventilhus","Ventilinnsats","Gummihylse","Filter"],extra:CUT_AT,cam:{az:-12,el:28}});
   const B=[...A,"Stoppskrue",...TUBE];
-  out.D10=made(held(B),{items:slid("Gummiskive",[0,.03,0]),cut:["Mutter"],extra:CUT_AT,cam:{az:-18,el:38},tag:[{part:"Gummiskive",text:"Gummiskiva"}]});
+  out.D10=made(held(B),{items:slid("Gummiskive",[0,.03,0]),cut:["Mutter"],extra:{keys:[],...CUT_AT},cam:{az:-10,el:40,min:.1,box:[[-.07,-.092,.125],[.045,-.06,.19]]},tag:[{part:"Gummiskive",text:"Gummiskiva"}]});
   const C=[...B,"Gummiskive"];
   out.D11=unmarked(made(held(C),{items:[{turn:thread("Mutter",right,atValve([-.022,AXIS,0]),{radius:.018,tools:[tool("Spesialnøkkel",atValve([-.018,AXIS,0]),right)]}),parts:"Mutter",start:VALVE_AT,along:[.045,0,0]}],
     tools:[tool("Holder",atValve([-.05,AXIS,0]),right)],cut:false,cam:{az:-28,el:28},tag:[{part:"Holder",text:"Holderen"}]}),"Mutter");
@@ -165,11 +166,11 @@ export function scenes(){
   out.F3={...out.B3,tag:[{part:"Dusjknapp",text:"Pust rolig, så dypt"}]};
 
   const table=made({laid:PARTS.filter(name=>!AIRS.includes(name))},{spots:TABLE,red:["O-ring slange","O-ring slangeende","O-ring stor","O-ring innsats","O-ring rør indre","O-ring rør ytre"],cut:false,extra:{keys:[]},
-    cam:{az:0,el:66,pad:1.02,box:[[-.17,TOP,-.035],[.185,TOP+.02,.23]]},tag:[{part:"Ventilhus",text:"Ventilhus"},{part:"Ventilrør",text:"Ventilrør"},{part:"Servoventil",text:"Servoventil"},{part:"Membran",text:"Membran"}]});
+    cam:{az:0,el:66,pad:1.02,box:[[-.17,TOP,-.035],[.185,TOP+.02,.23]]},tag:[{part:"Ventilhus",text:"Ventilhus"},{part:"Ventilrør",text:"Ventilrør",side:[-.8,.7]},{part:"Servoventil",text:"Servoventil"},{part:"Membran",text:"Membran"}]});
   out.Deler=table;
   /* The air is only drawn to show how the valve works. */
   for(const [id,scene] of Object.entries(out))if(id!=="Virker")scene.have=scene.have.filter(name=>!AIRS.includes(name));
-  return out;
+  return liggFlatt(out,TIPS);
 }
 
 export const JETSTREAM={

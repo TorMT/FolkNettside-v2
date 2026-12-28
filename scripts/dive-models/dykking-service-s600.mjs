@@ -94,7 +94,7 @@ await D.write(out("s600"),[
   ["Arm",lever,{color:"#e2e9ee",metalness:.8,roughness:.26}],["Endestykke",endPiece,{color:"#8f9ea8",metalness:.7,roughness:.36}],["Balanseskrue",balance,brass],["Pustratt",knob,{color:"#39444c",roughness:.5}],
   ["Dekkskrue",screw,chrome],["Stoppklips",stopClip,orange],
   ["Motmutter",jamNut,brass],["Slange",hoseEnd,dark],
-  ["O-ring slange",hoseRing,black],["O-ring mutter",oring(-.0436,.0104,.001),black],["O-ring rør",join(oring(-.037,.0105,.001),oring(.031,.0105,.001)),black],
+  ["O-ring slange",hoseRing,black],["O-ring mutter",oring(-.0436,.0104,.001),black],["O-ring rør",oring(-.037,.0105,.001),black],["O-ring rør 2",oring(.031,.0105,.001),black],
   ["O-ring dyse",oring(-.0178,.0068,.0008),black],["O-ring ventil",poppetRing,black],["O-ring kammer",chamberRing,black],["O-ring skrue",oring(.0602,.0036,.0008),black],
   ["Trykkluft",airIn,air],["Trykkluft ventil",airValve,air]
 ]);
