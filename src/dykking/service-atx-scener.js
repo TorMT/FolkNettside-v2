@@ -49,8 +49,8 @@ out.Virker=works({MODEL},{have:["Membran","Ventilrør",...INNER,...CROWN,"Arm",.
   cut:["Ventilrør",...CROWN,"Ventil","Motvektssylinder",...KNOB,...ADJUSTER,"O-ring rør ratt","O-ring rør slange","Varmeveksler","Slange","O-ring slange","Membran"]});
 out.D1=made({},{items:[{turn:hoseNut,parts:HOSE,along:[-.05,0,0]}],cut:false,cam:{az:16,el:20}});
 out.D2=made({laid:AFTER1},{items:[{turn:cover,parts:COVER,along:[0,0,.075]}],cam:{az:-18,el:20}});
-out.D3=made({laid:AFTER1},{off:Object.fromEntries(COVER.map(name=>[name,[0,0,.1]])),items:[{parts:"Dusjknapp",start:[0,0,.1],along:[0,0,.08]},{parts:"Dusjfjær",start:[0,0,.1],along:[0,0,.048]}],
-  cut:["Hus"],cam:{az:-66,el:20,box:[[-.05,-.07,0],[.05,.06,.2]]},tag:[{part:"Dusjknapp",text:"Klem to tapper"}]});
+out.D3=made({laid:AFTER1},{off:{"Frontdeksel":[0,0,.1],"Dusjknapp":[0,0,.165],"Dusjfjær":[0,0,.135]},held:COVER,items:[{parts:"Dusjknapp",start:[0,0,.1],along:[0,0,.065]},{parts:"Dusjfjær",start:[0,0,.1],along:[0,0,.035]}],
+  cut:["Hus"],cam:{az:-66,el:20,box:[[-.05,-.07,0],[.05,.06,.21]]},tag:[{part:"Dusjknapp",text:"Klem to tapper"}]});
 out.D4=made({laid:AFTER3},{items:[{parts:"Membrandeksel",along:[0,0,.07]},{parts:"Membran",along:[0,0,.045]}],cam:{az:-24,el:24}});
 out.D5=made({laid:AFTER4},{items:[{turn:exchangerTurn,parts:EXCH,along:[-.045,0,0]}],cut:["Hus"],cam:{az:-22,el:26}});
 {
