@@ -1,0 +1,81 @@
+// What the 3D of the two Mares second stages share (service-abyss-scener.js, service-prestige-scener.js):
+// both are unbalanced downstream poppets on the same axis, modelled by scripts/dive-models/service-andre-mares.mjs.
+import {KIT,scene,tool,thread,names,left,right,front} from "./service-scener.js";
+import {progress} from "./montering.js";
+
+export const TOOLSET="dykking-service-mares-verktoy";
+export const LEVER=["Arm","Skive","Låsemutter"],POPPET=["Stamme","Gummipute","Fjær"],SEAT=["Sete","Setekant","O-ring sete"],
+  HOSE=["Slange","O-ring slange","Slangebeskytter"],FACE=["Membran","Membranskive"];
+export const greased=(text,part,pos)=>({part,text,kind:"fett",...pos&&{pos}});
+
+const eased=e=>e<.5?Math.cbrt(e/4):1-Math.cbrt(2*(1-e))/2;
+/** A move given as a function of the time, written out as points the engine walks. */
+export const track=(part,fn,n=121)=>({part,at:[0,1],points:Array.from({length:n},(_,i)=>fn(eased(i/(n-1))))});
+export const there=(part,axis,angle,out,back)=>[{part,axis,turns:angle/(Math.PI*2),at:out},...back?[{part,axis,turns:-angle/(Math.PI*2),at:back}]:[]];
+
+/** `laid` lies on the mat, `gone` has been moved by `held` (parts taken off and kept in the hand). */
+export const maker=(spec,lie)=>{
+  const MAT=-.101;
+  const at=name=>[lie[name][0],MAT+lie[name][1],lie[name][2]];
+  return ({laid=[],inside={}}={},{items=[],...options}={})=>{
+    const moving=items.flatMap(item=>[item.parts||[]].flat());
+    return scene(spec,{place:Object.fromEntries([...laid,...moving].filter(name=>lie[name]).map(name=>[name,inside[name]||at(name)])),items,...options});
+  };
+};
+export const specOf=(model,parts,cuts)=>({model:`${model}+${TOOLSET}${KIT}`,parts,cuts,bench:{"Matte":[.005,-.105,.1]},box:[[-.17,-.1,-.04],[.19,-.01,.22]]});
+
+/** Where the seat's parts are when they lie on the mat inside the connector. */
+export const inSeat=lie=>{
+  const [x,h,z]=lie.Kobling,y=-.101+h;
+  return {"Sete":[x+.0056,y,z],"Setekant":[x+.0138,y,z],"O-ring sete":[x+.0007,y,z]};
+};
+
+/* ---------- how it works ---------- */
+/* The lever turns on its heel, on the end of the valve housing below the stem: pushing the paddle in draws the stem
+   away from the seat. The stem's travel is drawn larger than it is. */
+const ARM=[-.0024,0,.0022],HINGE=[-.0178,0,-.0095],TRAVEL=.002,TILT=.2;
+const turnY=(p,h,a)=>{const x=p[0]-h[0],z=p[2]-h[2];return [h[0]+x*Math.cos(a)+z*Math.sin(a),p[1],h[2]-x*Math.sin(a)+z*Math.cos(a)]};
+export function works({model,have,cut,air,tags,fx}){
+  const open=[.24,.38],close=[.68,.82],lift=u=>progress(u,open)-progress(u,close);
+  const swap=[.31,.75],AWAY=[0,-9,0];
+  return {model,have:names([...have,"Fjær","Fjær trykket",...air]),studio:true,keys:[],subject:["Stamme"],cut,
+    // Cut along the valve and seen from above, with the diaphragm at the top and the hose from the right.
+    slice:[0,-1,0,0],cam:{az:180,el:86,pad:1,min:.1,box:[[-.092,-.002,-.046],[.05,.002,.034]]},narrow:{box:[[-.074,-.002,-.04],[.02,.002,.03]]},
+    path:[...["Stamme","Gummipute","Skive","Låsemutter"].map(name=>track(name,u=>[TRAVEL*lift(u),0,0])),
+      ...["Membran","Membranskive"].map(name=>track(name,u=>[0,0,-.0052*lift(u)])),
+      track("Arm",u=>{const p=turnY(ARM,HINGE,TILT*lift(u));return [p[0]-ARM[0],0,p[2]-ARM[2]]}),
+      // The spring is two parts, one for each length; the one that is not there is moved out of sight.
+      track("Fjær",u=>u>swap[0]&&u<swap[1]?AWAY:[0,0,0]),track("Fjær trykket",u=>u>swap[0]&&u<swap[1]?[0,0,0]:AWAY)],
+    spin:there("Arm",[0,1,0],TILT,open,close),
+    fx:{type:"luft",size:.09,n:40,speed:.9,spread:.003,from:.34,to:.76,...fx},
+    arrow:[{from:[-.04,0,-.0155],to:[-.056,0,-.0155],show:[0,.23]},{from:[-.072,0,.0135],to:[-.056,0,.0135],show:[0,.23]},{from:[-.01,0,.027],to:[-.01,0,.016],show:[.2,.45]},{from:[-.014,0,.001],to:[.002,0,.001],show:[.4,.66]}],
+    tag:tags,glow:[],red:[],green:[],in:[],place:{},off:{},hold:9,calm:.5};
+}
+export const WORK_TAGS=[
+  {part:"Fjær",text:"Fjæra lukker",pos:[-.05,0,-.0155],show:[0,.23]},{part:"Trykkluft",text:"Lufttrykket vil åpne",pos:[-.07,0,.0135],show:[0,.23]},
+  {part:"Trykkluft",text:"Mellomtrykk inn",pos:[-.078,0,0],show:[.24,1]},
+  {part:"Membran",text:"Pust inn: membranen går inn",pos:[-.008,0,.022],show:[.2,.66]},{part:"Membran",text:"Membran",pos:[.022,0,.019],show:[.67,1]},
+  {part:"Arm",text:"Armen drar stammen",pos:[.001,0,.001],show:[.4,.66]},{part:"Arm",text:"Arm",pos:[.008,0,.0125],show:[0,.39]},
+  {part:"Sete",text:"Sete og gummipute",pos:[-.05,0,.004]}
+];
+
+/* ---------- steps both have ---------- */
+/** The seat is screwed in by hand to the stop and then back out, held in the connector beside the case. */
+export function seating(made,laid,turns,depth,label){
+  const HELD=[-.05,0,0],inn=[.06,.34],back=[.55,.9];
+  const made_=made({laid},{off:Object.fromEntries(["Kobling","O-ring kobling"].map(name=>[name,HELD])),cut:["Kobling","Sete","Setekant"],
+    cam:{az:-14,el:24,box:[[-.16,-.03,-.025],[-.08,.025,.025]]}});
+  const move=u=>{const a=progress(u,inn),b=progress(u,back);return [HELD[0]-.035*(1-a)+depth*a-depth*b,0,0]};
+  const tip=[-.116,0,0];
+  return {...made_,have:names([...made_.have,...SEAT]),keys:[],path:SEAT.map(name=>track(name,move)),
+    spin:SEAT.flatMap(name=>[...there(name,left,-Math.PI*2*3,inn),...there(name,left,Math.PI*2*turns,back)]),
+    arrow:[{around:"Sete",axis:left,dir:-1,at:tip,radius:.015,show:inn},{around:"Sete",axis:left,dir:1,at:tip,radius:.015,show:back}],
+    tag:[{part:"Sete",text:"1: inn til stopp",pos:[-.118,.017,0],show:[0,.45]},{part:"Sete",text:label,pos:[-.118,.017,0],show:[.46,1]}],hold:8,calm:.72};
+}
+/** Opening effort: the water column at the mouthpiece. */
+export const effort=(made,value,tag)=>{
+  const base=made({},{cut:false,keep:["Sugemåler rør","Sugemåler vann","Sugemåler skala"],without:["Matte","Munnstykke","Strips"],
+    cam:{az:42,el:16,box:[[-.11,-.085,-.11],[.08,.055,.04]]}});
+  return {...base,keys:[],tag:[{part:"Sugemåler skala",text:value},...tag||[]]};
+};
+export {KIT,scene,tool,thread,names,left,right,front,progress};
