@@ -11,6 +11,7 @@ export const NEXT={
   oppsett:{part:"vedlikehold",name:"Vedlikehold",why:"Utstyret er satt sammen. Se hvordan det holdes i orden mellom dykkene."},
   vedlikehold:{part:"teknikk",name:"Teknikk",why:"Når utstyret er i orden, kan du se hvordan kroppen og utstyret virker sammen i vannet."},
   service:{part:"teknikk",name:"Teknikk",why:"Regulatoren er prøvd og loggført. Tilbake til vannet: se hvordan kropp og utstyr virker sammen."},
+  drakt:{part:"teknikk",name:"Teknikk",why:"Drakta er tett og prøvd. Tilbake til vannet: se hvordan kropp og utstyr virker sammen."},
   teknikk:{part:"ovelser",name:"Øvelser",why:"Det du har prøvd på skjermen, må øves rolig i vannet."},
   ovelser:{part:"planlegg",name:"Planlegg dykket",why:"Ferdighetene trenger en plan som sier hvor lenge lufta rekker."},
   planlegg:{part:"eksamen",name:"Øv til eksamen",why:"Sjekk at utstyr, teknikk og planlegging sitter før teoriprøven."},
