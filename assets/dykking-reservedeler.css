@@ -1,0 +1,13 @@
+/* #/dykking/reservedeler (src/dykking/reservedeler.js): parts, shops and the list to buy from. */
+@import url("./dykking-oppsett.css");
+.dy-page .dy-del-nr{margin:2px 0 0;color:var(--accent);font-size:15px}
+.dy-page .dy-del-shops{display:flex;flex-wrap:wrap;gap:0 20px;margin:6px 0 0}
+.dy-del-shops a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.dy-page .dy-del-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;margin:4px 0 0}
+.dy-del-row label{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.dy-del-row input{width:22px;height:22px;accent-color:var(--accent)}
+.dy-page .dy-del-warning{padding-left:14px;border-left:2px solid #ffb35c;color:#ffd7a6}
+.dy-del-list ul{list-style:none;margin:10px 0 0;padding:0;max-width:760px}
+.dy-del-list li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 0;border-top:1px solid rgb(255 255 255/.14)}
+.dy-del-list small{display:block;font-size:14px;color:#9fb0bb}
+.dy-page .dy-del-buttons{display:flex;align-items:center;gap:14px;margin:16px 0 0}
