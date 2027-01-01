@@ -25,6 +25,7 @@ Continue finishing **all existing V2 capabilities**, incrementally. **One indepe
 
 - `#/courses/utveksling` and `#/courses/utveksling/<place>`: `src/utveksling/`, data in `data/utveksling.json` (22 places). Not in `/proff`.
 - `status` is the point of the page: `godkjent` (approved before, from the students' shared sheet), `oversikt` (in the department's own sheets), `uavklart`, `forslag` (nobody has assessed it). Never raise a status without a source.
+- Programme and profile: `data/utveksling-studier.json` + `studie-core.js`. `complete:true` only where the whole year has a source (hydrodynamikk: the study plan; kybernetikk: a signed plan). The other profiles say that they are incomplete and let the visitor add courses. Fill them in from NTNU's study plan, which cannot be fetched automatically.
 - No names of staff or students in the data. The owner's own plan is not published; a visitor's plan stays on the device.
 - The department's two full sheets (Marin konstruksjonsteknikk and Marin hydrodynamikk) are not imported yet, only the nine links quoted from them.
 

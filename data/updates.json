@@ -1,4 +1,5 @@
 [
+  {"date": "2027-01-01", "title": "Utveksling", "text": "Velg studieretning, og se hvilke steder som passer best og hvilke emner du må ha med", "route": "/courses/utveksling"},
   {"date": "2027-01-01", "title": "Utveksling", "text": "Ny oversikt: hvilke emner som er godkjent i utlandet for marin teknikk, på 22 læresteder, og din egen plan", "route": "/courses/utveksling"},
   {"date": "2026-12-28", "title": "Dykking", "text": "Øvelsene i 3D går lettere på telefon, og dybdetallene og navnene på delene er lette å lese", "route": "/dykking/ovelser"},
   {"date": "2026-12-28", "title": "Dykking", "text": "Ny guide til reparasjon av tørrdrakt: finn lekkasjen, lim hull og mansjetter, bytt glidelås og før logg", "route": "/dykking/drakt"},
