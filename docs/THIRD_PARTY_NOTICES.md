@@ -31,3 +31,7 @@ The v2 CoolProp tool reuses the existing local CoolProp WebAssembly build from t
 - `data/engineering/gunnerus-hull.glb` is a changed work: a closed calculation hull lofted from the lines plan by `scripts/build_gunnerus_hull.py`
 - Weights and the machinery log summary in `data/gunnerus-model.json` are taken from the weight calculation and `operational/power-energy-2023` (grouping by speed is ours)
 - The display model is fetched from the pinned revision at run time and is not copied into this repository
+
+## Land outline of the exchange globe
+
+`data/globe-land.json` is a grid of points on land, computed from `land-110m.json` in `world-atlas` 2.0.2 (Michael Bostock, ISC licence), which is made from Natural Earth (public domain).

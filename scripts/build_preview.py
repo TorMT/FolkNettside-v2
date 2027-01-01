@@ -105,7 +105,7 @@ SHELL_DATA = (
 # Loaded on demand, but needed to choose what to save.
 SHELL_MODULES = ("src/settings/offline-panel.js", "src/settings/offline-store.js")
 # Parts of the site that are not tools: they are kept when visited, not saved as a group.
-NOT_TOOLS = ("src/dykking/", "src/diverse/", "src/games/", "src/verksted/", "src/settings/offline-")
+NOT_TOOLS = ("src/dykking/", "src/diverse/", "src/games/", "src/verksted/", "src/utveksling/", "src/settings/offline-")
 
 
 def local_file(output: Path, base: Path, reference: str) -> str | None:

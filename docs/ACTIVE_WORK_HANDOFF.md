@@ -21,6 +21,13 @@ Continue finishing **all existing V2 capabilities**, incrementally. **One indepe
 6. Distinguish **implemented**, **unit-tested**, **Chrome-tested**, **real NTNU-tested**, and **real-account/server-tested**. Never equate these.
 7. Every PR must address mobile behavior at 320px, 390px, 768px (or explain why N/A), plus reduced motion, dark mode, keyboard/accessibility where relevant.
 
+## Utveksling (2027-01-01)
+
+- `#/courses/utveksling` and `#/courses/utveksling/<place>`: `src/utveksling/`, data in `data/utveksling.json` (22 places). Not in `/proff`.
+- `status` is the point of the page: `godkjent` (approved before, from the students' shared sheet), `oversikt` (in the department's own sheets), `uavklart`, `forslag` (nobody has assessed it). Never raise a status without a source.
+- No names of staff or students in the data. The owner's own plan is not published; a visitor's plan stays on the device.
+- The department's two full sheets (Marin konstruksjonsteknikk and Marin hydrodynamikk) are not imported yet, only the nine links quoted from them.
+
 ## Dykking: last review (2026-12-28)
 
 - Seen at 390 px and 1366 px: every tab and step of Utstyr, Oppsett, Vedlikehold and Draktreparasjon, and all 3D drills. Service and Deler belong to another chat.

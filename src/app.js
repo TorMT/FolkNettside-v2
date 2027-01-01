@@ -106,7 +106,7 @@ let kisssoftPageHTML, mountKisssoft, cadToolHTML, mountCADTool, gerberPageHTML, 
     diveMapHTML, mountDiveMap, sandalenPageHTML, studyCatalogPageHTML,
     mountStudyCatalog, matprisPageHTML, mountMatpris, brewingPageHTML,
     mountBrewing, medisinPageHTML, mountMedisin, mountCourseAdmin,
-    dykkingPageHTML, mountDykkingPage, loadDivePart, verkstedPageHTML, mountVerksted;
+    dykkingPageHTML, mountDykkingPage, loadDivePart, verkstedPageHTML, mountVerksted, utvekslingPageHTML, mountUtveksling;
 const lazyRouteLoaders={
   "kisssoft":async()=>{({kisssoftPageHTML,mountKisssoft}=await import("./engineering/kisssoft-tool.js"))},
   "cad":async()=>{({cadToolHTML,mountCADTool}=await import("./engineering/cad-tool.js"))},
@@ -130,6 +130,7 @@ const lazyRouteLoaders={
   "matpris":async()=>{({matprisPageHTML,mountMatpris}=await import("./diverse/matpris-page.js"))},
   "brewing":async()=>{({brewingPageHTML,mountBrewing}=await import("./diverse/brewing-page.js"))},
   "medisin":async()=>{({medisinPageHTML,mountMedisin}=await import("./diverse/medisin-page.js"))},
+  "utveksling":async()=>{({utvekslingPageHTML,mountUtveksling}=await import("./utveksling/utveksling-page.js"))},
   "verksted":async()=>{({verkstedPageHTML,mountVerksted}=await import("./verksted/verksted-page.js"))},
   "course-admin":async()=>{({mountCourseAdmin}=await import("./courses/admin-page.js"))}
 };
@@ -510,10 +511,11 @@ const go=path=>{location.hash=path};
 let offerFolkGoogle=false;
 const connectionsOpen=()=>/^\/settings(?:\/connections)?$/.test(route())&&settingsSection==="connections";
 const WORKSHOP_SEARCH={label:"Verksted",text:"Handleliste, deler og verktøy til byggene",keywords:["handleliste innkjøp verktøy 3d-print bygge deler workshop"],route:"/projects/verksted"};
+const EXCHANGE_SEARCH={label:"Utveksling",text:"Godkjente emner i utlandet, sted for sted",keywords:["utveksling exchange utenlands erasmus godkjent godkjente emner fag innpassing forhåndsgodkjenning lisboa glasgow perth cape town shanghai singapore rio delft"],route:"/courses/utveksling"};
 // «Fest», «Videre» and «Fortsett der du slapp» (src/shell/page-extras.js). /proff gets no school pages.
 const memory=createMemory({semesters:proff?[]:semesters,projects,tools:searchableTools(proff?proffAllows:undefined)});
 mountPageExtras(app,memory,{allows:proff?proffAllows:undefined});
-const globalSearch=createSearchController({memory,index:buildSearchIndex(proff?{projects,tools:searchableTools(proffAllows),pages:[...searchablePages(PROFF_NAV),WORKSHOP_SEARCH]}:{pages:[...searchablePages(),WORKSHOP_SEARCH,...DIVE_PAGES],semesters,projects,tools:searchableTools(),diverse:DIVERSE_GROUPS.flatMap(group=>group.items.filter(item=>item.route).map(item=>({...item,category:"Diverse",summary:item.text})))}),onNavigate:go});
+const globalSearch=createSearchController({memory,index:buildSearchIndex(proff?{projects,tools:searchableTools(proffAllows),pages:[...searchablePages(PROFF_NAV),WORKSHOP_SEARCH]}:{pages:[...searchablePages(),WORKSHOP_SEARCH,EXCHANGE_SEARCH,...DIVE_PAGES],semesters,projects,tools:searchableTools(),diverse:DIVERSE_GROUPS.flatMap(group=>group.items.filter(item=>item.route).map(item=>({...item,category:"Diverse",summary:item.text})))}),onNavigate:go});
 function parseCourseRoute(path){const m=path.match(/^\/(?:courses|study)\/(\d+)\/([^/]+)(?:\/section\/(\d+))?$/i);return m?{semester:Number(m[1]),code:decodeURIComponent(m[2]),sectionIndex:m[3]===undefined?null:Number(m[3])}:null}
 function parseViewerRoute(path){const m=path.match(/^\/viewer\/(\d+)\/([^/]+)\/(\d+)$/i);return m?{semester:Number(m[1]),code:decodeURIComponent(m[2]),resourceIndex:Number(m[3])}:null}
 function getSemester(id){return semesters.find(s=>Number(s.id)===Number(id))}
@@ -693,6 +695,14 @@ function sandalenPage(){
 
 // Folders on NTNU without a course code have the folder name there, which repeats the title.
 const realCourseCode=code=>/^[A-ZÆØÅ]{2,}[A-ZÆØÅ-]*\d/.test(String(code));
+let utvekslingCleanup=null;
+function utvekslingPage(path){
+  document.documentElement.dataset.lens="study";
+  app.innerHTML=top("courses")+utvekslingPageHTML();
+  bindNav();
+  utvekslingCleanup=mountUtveksling(app,{place:path.split("/")[3]||""});
+}
+
 function coursesPage(requestedSemester){
   document.documentElement.dataset.lens="study";
   const semesterId=initialCourseSemester(semesters,courseSource,{
@@ -719,7 +729,7 @@ function coursesPage(requestedSemester){
 
   app.innerHTML=top("courses")+`<main class="study courses-overview">
     ${courseCatalogWarningHTML(courseSource)}
-    ${hubHTML({title:"Studier",note:"Øvinger, notater, videoer og quiz fra fagene mine.",scene:sceneOfTheDay(),className:"study-hub",extra:kokFinderHTML()+`<ul class="hub-links"><li><a href="#/diverse/andrekok">Andre koksider</a></li><li><a href="#/diverse/laos">LAOS</a></li>${courseSource?.mode==="github-ntnu"||courseSource?.mode==="ntnu"?
+    ${hubHTML({title:"Studier",note:"Øvinger, notater, videoer og quiz fra fagene mine.",scene:sceneOfTheDay(),className:"study-hub",extra:kokFinderHTML()+`<ul class="hub-links"><li><a href="#/courses/utveksling">Utveksling</a></li><li><a href="#/diverse/andrekok">Andre koksider</a></li><li><a href="#/diverse/laos">LAOS</a></li>${courseSource?.mode==="github-ntnu"||courseSource?.mode==="ntnu"?
           '<li><a class="courses-name-editor" href="#/admin/courses" title="Logg inn som administrator for å endre visningsnavn">Rediger fag og filer</a></li>':""}</ul>`}).replace("<main ","<div ").replace(' id="main" tabindex="-1"',"").replace("</main>","</div>")}
 
     <div class="semester-navigation">
@@ -3043,6 +3053,7 @@ async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSce
     engineeringCleanup?.();
     engineeringCleanup=null;
   }
+  utvekslingCleanup?.();utvekslingCleanup=null;
   if(path!=="/engineering/kisssoft"){kisssoftCleanup?.();kisssoftCleanup=null;}if(path!=="/engineering/cad"){cadToolCleanup?.();cadToolCleanup=null;}if(!path.startsWith("/engineering/gerber")){gerberCleanup?.();gerberCleanup=null;}if(path!=="/tools/crystal"){crystalCleanup?.();crystalCleanup=null;}if(path!=="/tools/chemistry-editor"){chemEditorCleanup?.();chemEditorCleanup=null;}if(path!=="/tools/model-inspector"){modelInspectorCleanup?.();modelInspectorCleanup=null;}if(path!=="/tools/coolprop"){coolPropCleanup?.();coolPropCleanup=null;}if(path!=="/dykking"){dykkingCleanup?.();dykkingCleanup=null;}if(!["/diverse/diving","/diverse/dive-map"].includes(path)){diveMapMountId++;diveMapCleanup?.();diveMapCleanup=null;}if(path!=="/diverse/brewing"){brewingMountId++;brewingCleanup?.();brewingCleanup=null;}if(path!=="/diverse/medisin"){medisinCleanup?.cleanup?.();medisinCleanup=null;}if(path!=="/diverse/bilder"){photoFeedCleanup?.cleanup?.();photoFeedCleanup=null;}studyCatalogMountId++;studyCatalogCleanup?.cleanup?.();studyCatalogCleanup=null;const viewer=parseViewerRoute(path);
   // Load this route's on-demand modules first. If the visitor has moved on meanwhile,
   // the render started by that navigation owns the page.
@@ -3060,7 +3071,7 @@ async function render(){disposeActiveViewer();projectSceneCleanup?.();projectSce
     if(route()!==path)return;
   }
   if(["/about","/cv","/contact"].includes(path))return profilePage(path);
-  if(path.startsWith("/projects/"))return projectPage(decodeURIComponent(path.split("/")[2]||""));if(viewer)return viewerPage(viewer);const course=parseCourseRoute(path);if(course)return coursePage(course.semester,course.code,course.sectionIndex);const sem=path.match(/^\/(?:courses|study)\/(\d+)$/i);if(sem)return coursesPage(Number(sem[1]));if(path==="/admin/courses")return courseAdminPage();if(path==="/courses"||path==="/study")return coursesPage();if(path==="/spill")return gamesPage();if(path==="/dykking")return dykkingPage();if(path==="/dykking/utstyr"||path==="/dykking/oppsett"||path==="/dykking/vedlikehold"||path==="/dykking/service"||path==="/dykking/drakt"||path==="/dykking/teknikk"||path==="/dykking/ovelser"||path==="/dykking/planlegg"||path==="/dykking/eksamen"||path==="/dykking/forstehjelp"||path==="/dykking/rebreather"||path==="/dykking/gass"||path==="/dykking/reservedeler")return divePartPage(path);if(path==="/diverse")return diversePage();if(path==="/diverse/bilder")return photoFeedPage();if(path==="/diverse/diving"||path==="/diverse/dive-map")return diveMapPage();if(path==="/diverse/sandalen")return sandalenPage();if(path==="/diverse/matpris")return matprisPage();if(path==="/diverse/brewing")return brewingPage();if(path==="/diverse/medisin")return medisinPage();if(path==="/diverse/laos")return studyCatalogPage("laos");if(path==="/diverse/andrekok")return studyCatalogPage("kok");if(path==="/engineering/gerber"||path==="/engineering/gerber/dykkecomputer"){
+  if(path.startsWith("/projects/"))return projectPage(decodeURIComponent(path.split("/")[2]||""));if(viewer)return viewerPage(viewer);const course=parseCourseRoute(path);if(course)return coursePage(course.semester,course.code,course.sectionIndex);const sem=path.match(/^\/(?:courses|study)\/(\d+)$/i);if(sem)return coursesPage(Number(sem[1]));if(path==="/admin/courses")return courseAdminPage();if(path==="/courses"||path==="/study")return coursesPage();if(/^\/courses\/utveksling(?:\/[a-z0-9-]+)?$/.test(path))return utvekslingPage(path);if(path==="/spill")return gamesPage();if(path==="/dykking")return dykkingPage();if(path==="/dykking/utstyr"||path==="/dykking/oppsett"||path==="/dykking/vedlikehold"||path==="/dykking/service"||path==="/dykking/drakt"||path==="/dykking/teknikk"||path==="/dykking/ovelser"||path==="/dykking/planlegg"||path==="/dykking/eksamen"||path==="/dykking/forstehjelp"||path==="/dykking/rebreather"||path==="/dykking/gass"||path==="/dykking/reservedeler")return divePartPage(path);if(path==="/diverse")return diversePage();if(path==="/diverse/bilder")return photoFeedPage();if(path==="/diverse/diving"||path==="/diverse/dive-map")return diveMapPage();if(path==="/diverse/sandalen")return sandalenPage();if(path==="/diverse/matpris")return matprisPage();if(path==="/diverse/brewing")return brewingPage();if(path==="/diverse/medisin")return medisinPage();if(path==="/diverse/laos")return studyCatalogPage("laos");if(path==="/diverse/andrekok")return studyCatalogPage("kok");if(path==="/engineering/gerber"||path==="/engineering/gerber/dykkecomputer"){
   document.documentElement.dataset.lens="workspace";
   gerberCleanup?.();
   app.innerHTML=top("engineering")+gerberPageHTML();
