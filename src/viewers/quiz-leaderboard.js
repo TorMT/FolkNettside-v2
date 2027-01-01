@@ -1,5 +1,5 @@
 /** Optional PHP leaderboard, never required for local quiz progress. */
-import {escapeHTML} from "./utils.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {escapeHTML} from "./utils.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 
 const NTNU_ORIGIN="https://tormt.folk.ntnu.no";
 /** Leaderboard on the owner's NTNU web space (server/ntnu-v2-api/quiz-leaderboard.php), used from GitHub Pages. */

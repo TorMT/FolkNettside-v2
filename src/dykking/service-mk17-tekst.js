@@ -1,6 +1,6 @@
 // The text for the Scubapro MK17 first stage, in own words from Scubapro-Uwatec's "Maintenance procedure
 // MK17", revision May 2005. Page numbers are that manual's own. The MK17 EVO may differ.
-import {step} from "./service-rega.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {step} from "./service-rega.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 
 const K=page=>`[MK17] s. ${page}`;
 export const TEXT={

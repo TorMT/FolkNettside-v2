@@ -1,7 +1,7 @@
 // The parts of Engineering that every view shares: the start page, the bar with model and views, and the
 // list of parts on the Modell view.
-import {analysisCapability} from "./capabilities.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {crumbHTML} from "../shell/page-parts.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {analysisCapability} from "./capabilities.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {crumbHTML} from "../shell/page-parts.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 

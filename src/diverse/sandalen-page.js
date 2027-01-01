@@ -1,4 +1,4 @@
-import {pageHead} from "../shell/page-parts.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {pageHead} from "../shell/page-parts.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 const SANDALEN_LINKS=[
   {label:"Sandalen Gård",url:"https://sandalengard.no/",note:"Hovedside"},
   {label:"Vinmonopolet",url:"https://www.vinmonopolet.no/search?q=sandalen+g%C3%A5rd%3Arelevance",note:"Produkter og tilgjengelighet"},

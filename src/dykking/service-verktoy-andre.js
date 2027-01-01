@@ -1,8 +1,8 @@
 // The printable tools that belong to one second stage each, made on the shapes of service-verktoy-former.js.
 // `second` is the stage in service-modeller.js; `use` is the step where the 3D shows the tool, the steel tool it
 // replaces there, the numbers that fit the drawn regulator, and where the tool's origin goes.
-import {extrude,loft,circle,rect,arc,fillet} from "./service-verktoy-mesh.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {measure,choice,stamp,face,facePiece,pinSize,plateTrays,trayPiece} from "./service-verktoy-former.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {extrude,loft,circle,rect,arc,fillet} from "./service-verktoy-mesh.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {measure,choice,stamp,face,facePiece,pinSize,plateTrays,trayPiece} from "./service-verktoy-former.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 
 const DEG=Math.PI/180;
 

@@ -1,0 +1,34 @@
+{"studies":[
+ {"id":"mtmart","name":"Marin teknikk","profiles":[
+  {"id":"hydro","name":"Marin hydrodynamikk","complete":true,"source":"NTNUs studieplan for 4. klasse, kullet fra 2023",
+   "slots":[
+    {"id":"fem","term":"høst","any":["TMR4190"]},
+    {"id":"last","term":"høst","any":["TMR4215"]},
+    {"id":"valg","term":"høst","any":["VALG","TMR4240","TMR4235","TMR4130","TMR4141","TMR4200","TEP4156","TMR4115","TMR4230"],"free":true,"label":"Valgbart emne"},
+    {"id":"k","term":"høst","any":["K"],"free":true},
+    {"id":"m2a1","term":"vår","any":["TMR4195","TMR4217","TMR4220","TMR4225"],"label":"Første hydroemne (M2A)"},
+    {"id":"m2a2","term":"vår","any":["TMR4195","TMR4217","TMR4220","TMR4225"],"label":"Andre hydroemne (M2A)"},
+    {"id":"ing","term":"vår","any":["ING","TEP4112","TKT4140","TMA4165","TMA4267","TMM4128","TPK4164","TTK4260"],"free":true},
+    {"id":"eit","term":"vår","any":["EIT"]}]},
+  {"id":"kyb","name":"Marin kybernetikk","complete":true,"source":"En utvekslingsplan som ble godkjent for 2023/24",
+   "slots":[
+    {"id":"reg1","term":"høst","any":["TMR4240"]},
+    {"id":"valg1","term":"høst","any":["VALG","TTK4250","TMR4215"],"free":true,"label":"Første valgbare emne"},
+    {"id":"valg2","term":"høst","any":["VALG","TTK4250","TMR4215"],"free":true,"label":"Andre valgbare emne"},
+    {"id":"k","term":"høst","any":["K","TMR4137"],"free":true},
+    {"id":"reg2","term":"vår","any":["TMR4243"]},
+    {"id":"eit","term":"vår","any":["EIT"]},
+    {"id":"valg3","term":"vår","any":["VALG","TMR4290"],"free":true,"label":"Valgbart emne om våren"},
+    {"id":"ing","term":"vår","any":["ING","TTK4235"],"free":true}]},
+  {"id":"konstr","name":"Marin konstruksjonsteknikk","source":"Instituttets ark for utveksling",
+   "slots":[
+    {"id":"fem","term":"høst","any":["TMR4190"]},
+    {"id":"last","term":"høst","any":["TMR4215"]},
+    {"id":"hav","term":"vår","any":["TMR4195"]},
+    {"id":"eit","term":"vår","any":["EIT"]},
+    {"id":"ing","term":"vår","any":["ING"],"free":true}]},
+  {"id":"maskin","name":"Marint maskineri","slots":[{"id":"eit","term":"vår","any":["EIT"]}]},
+  {"id":"prosj","name":"Marin prosjektering","slots":[{"id":"eit","term":"vår","any":["EIT"]}]}]},
+ {"id":"indok","name":"Indøk, marin retning","common":["TMR4115","TMR4130","TMR4135","TMR4256","TMR4335","TMA4130","TIØ4126"],"profiles":[
+  {"id":"indok","name":"Indøk, marin retning","slots":[{"id":"eit","term":"vår","any":["EIT"]}]}]}
+]}

@@ -1,10 +1,10 @@
-import {escapeHTML,fetchText} from "../utils.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {publicCodePreviewURL} from "../ntnu-public-code.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {getKaTeX} from "../../vendor/katex.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {createDomFinder} from "../dom-search.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {latexBlocks} from "../latex-core.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {latexTextHTML,latexArgument,stripLatexComments} from "../latex-html.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {simpleLatexMathHTML} from "../latex-native.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {escapeHTML,fetchText} from "../utils.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {publicCodePreviewURL} from "../ntnu-public-code.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {getKaTeX} from "../../vendor/katex.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {createDomFinder} from "../dom-search.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {latexBlocks} from "../latex-core.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {latexTextHTML,latexArgument,stripLatexComments} from "../latex-html.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {simpleLatexMathHTML} from "../latex-native.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 
 export function latexPreviewHTML(source,katex=null){
  const parts=[];

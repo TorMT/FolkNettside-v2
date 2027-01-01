@@ -1,6 +1,6 @@
-import {pageHead} from "../shell/page-parts.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {fileFieldHTML} from "./file-field.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {decryptVault,encryptVault,safeVaultMime} from "../viewers/vault-core.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {pageHead} from "../shell/page-parts.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {fileFieldHTML} from "./file-field.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {decryptVault,encryptVault,safeVaultMime} from "../viewers/vault-core.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 function downloadBlob(blob,filename){
  const url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download=filename;a.click();

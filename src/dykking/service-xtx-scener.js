@@ -1,10 +1,10 @@
 // The 3D of the Apeks XTX200/XTX100 and XTX40/XTX20: the XTX50's scenes, with the parts that look different
 // swapped for those of scripts/dive-models/dykking-service-xtx.mjs, and the two O-rings the XTX50's model
 // does not hold following the part they sit on. Lastly the two packs the service page is given.
-import {SCENES,MODEL,PARTS2,scene,tool,add,right} from "./service-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {works} from "./service-andre-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {SECOND_SAYS} from "./service-vask.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {TEXT200,TEXT40,FAULT_ROWS,STOP_ROWS,KIT,TOOLS200,TOOLS40,UNKNOWN200,UNKNOWN40} from "./service-xtx-tekst.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {SCENES,MODEL,PARTS2,scene,tool,add,right} from "./service-scener.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {works} from "./service-andre-scener.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {SECOND_SAYS} from "./service-vask.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {TEXT200,TEXT40,FAULT_ROWS,STOP_ROWS,KIT,TOOLS200,TOOLS40,UNKNOWN200,UNKNOWN40} from "./service-xtx-tekst.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 
 const XTX50="dykking-service-andretrinn",TOOLMODEL="dykking-service-verktoy+dykking-service-smaadeler";
 const RINGS={"Krone":[["O-ring krone XTX",[-.0025,0,0]]],"Ventil":[["O-ring ventil XTX",[.0165,0,0]]]};

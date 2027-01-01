@@ -1,5 +1,5 @@
-import {fetchText} from "../utils.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {publicCodePreviewURL} from "../ntnu-public-code.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {fetchText} from "../utils.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {publicCodePreviewURL} from "../ntnu-public-code.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 
 export async function render(container,resource){
   const source=await fetchText(publicCodePreviewURL(resource));

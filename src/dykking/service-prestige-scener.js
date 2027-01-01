@@ -1,10 +1,10 @@
 // The 3D of the Mares Prestige, one scene for each step of service-prestige-tekst.js, on the model of
 // scripts/dive-models/service-andre-mares.mjs: the valve along x with the hose towards -X, the front
 // towards +Z and the mouthpiece -Z. Lastly the pack the service page is given.
-import {MANOMETER} from "./service-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {MANOMETER} from "./service-scener.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 import {TOOLSET,LEVER,SEAT,HOSE,FACE,greased,track,there,maker,specOf,inSeat,works,WORK_TAGS,seating,effort,
-  tool,thread,names,left,right,front,progress} from "./service-mares-felles.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {TEXT,SOURCES,TOOLS,KIT,FAULTS,STOP,UNKNOWN,PARTS as OVERVIEW} from "./service-prestige-tekst.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+  tool,thread,names,left,right,front,progress} from "./service-mares-felles.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {TEXT,SOURCES,TOOLS,KIT,FAULTS,STOP,UNKNOWN,PARTS as OVERVIEW} from "./service-prestige-tekst.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 
 const GLB="dykking-service-prestige";
 const POPPET=["Stamme","Ventilkopp","Gummipute","Fjær"],CORE=["Innsats",...POPPET,...LEVER],CONNECTOR=["Kobling","O-ring kobling"],SPACER=["Avstandsring","O-ring ring"],

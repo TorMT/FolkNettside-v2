@@ -1,4 +1,4 @@
-import {viewerKind} from "./registry.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {viewerKind} from "./registry.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 
 // This is a capability guide, not a promise that every remote resource can be
 // fetched. Keep format-specific limitations explicit and provide a safe exit.

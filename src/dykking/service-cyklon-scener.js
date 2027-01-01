@@ -1,10 +1,10 @@
 // The 3D of the Poseidon Cyklon, one scene for each step of service-cyklon-tekst.js, on the model of
 // scripts/dive-models/dykking-service-cyklon.mjs: the tube along x, the hose and the valve towards -X, the
 // diaphragm house towards +X, the mouthpiece towards -Z. Lastly the pack the service page is given.
-import {MANOMETER,tool,thread,up,down,left,right,front} from "./service-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {liggFlatt,ALONG_X} from "./service-ligg.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {TOOLS_OF,bench,track,ramp,there,swing,unmarked,note,add,names,run} from "./service-andre-felles.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {TEXT,SOURCES,SAYS,TOOLS,KIT,FAULTS,STOP,UNKNOWN,PARTS as OVERVIEW} from "./service-cyklon-tekst.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {MANOMETER,tool,thread,up,down,left,right,front} from "./service-scener.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {liggFlatt,ALONG_X} from "./service-ligg.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {TOOLS_OF,bench,track,ramp,there,swing,unmarked,note,add,names,run} from "./service-andre-felles.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {TEXT,SOURCES,SAYS,TOOLS,KIT,FAULTS,STOP,UNKNOWN,PARTS as OVERVIEW} from "./service-cyklon-tekst.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 
 const GLB="dykking-service-cyklon",TOOLSET=`${GLB}-verktoy`,MODEL=TOOLS_OF(GLB);
 

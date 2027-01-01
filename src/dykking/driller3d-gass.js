@@ -1,5 +1,5 @@
 // Gas sharing in 3D. Diver a gives, diver b is out of gas. The texts come from driller-gass.js.
-import {diver,at,hand,look,cam,SUITS,comma} from "./driller3d-felles.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {diver,at,hand,look,cam,SUITS,comma} from "./driller3d-felles.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 
 // Distance from the middle to each diver's hips: apart at the start, an arm's length when handing over.
 const FAR=1.11,NEAR=.967;

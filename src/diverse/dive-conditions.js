@@ -1,4 +1,4 @@
-import {diveFeatureCountry,diveFeaturePoint} from "./dive-core.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {diveFeatureCountry,diveFeaturePoint} from "./dive-core.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 
 // Sea forecast from MET Norway (CC BY 4.0). Asked for one site at a time, on a
 // tap, with at most four decimals, as their terms ask of small web pages.

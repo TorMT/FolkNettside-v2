@@ -2,13 +2,13 @@
 // hoses and sea are the ones of the 3D drills; what each scene shows is in bruk3d-scener.js.
 //   const bruk=await createBruk(null,canvas,"smb"); … bruk.dispose()
 // The loop runs by itself while the canvas is on screen; with reduced motion one picture is drawn.
-import {createCast,cameraPosition,DRILLS_3D} from "./driller3d.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {loadThree} from "./dykker3d.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {createSea,createBubbleModel,createBubbleMesh} from "./hav3d.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {moveWaterLight} from "./water-light.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {compile,stateAt,mix,ease} from "./driller-core.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {SUITS} from "./driller3d-felles.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {SCENES} from "./bruk3d-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {createCast,cameraPosition,DRILLS_3D} from "./driller3d.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {loadThree} from "./dykker3d.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {createSea,createBubbleModel,createBubbleMesh} from "./hav3d.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {moveWaterLight} from "./water-light.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {compile,stateAt,mix,ease} from "./driller-core.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {SUITS} from "./driller3d-felles.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {SCENES} from "./bruk3d-scener.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 
 export const BRUK_IDS=Object.keys(SCENES);
 export const hasScene=id=>Object.hasOwn(SCENES,id);

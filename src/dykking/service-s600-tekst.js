@@ -1,6 +1,6 @@
 // The text of the Scubapro S600 second stage, in own words from Scubapro's repair guide of 2003 (read
 // 28.12.2026) and Scubapro's fault sheet for the S600. Page numbers are the guide's.
-import {step} from "./service-andre-felles.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {step} from "./service-andre-felles.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 
 export const SOURCES={
   S600:["Scubapro, reparasjonsguide 2003 (lagt ut av en tredjepart)","https://www.manualslib.com/manual/1276197/Uwatec-S600-Configuration-A.html"],

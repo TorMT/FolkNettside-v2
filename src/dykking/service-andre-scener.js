@@ -1,8 +1,8 @@
 // What the scenes of the second stages with a shuttle valve share (ATX, Legend LX): the valve body along x,
 // the hose towards -X, the knob towards +X and the diaphragm towards +Z, lying on the same mat as the rest
 // of the service guide. Each model gives its GLB, its parts and where each one is laid.
-import {scene,tool,thread,add,names,up,left,right} from "./service-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {progress} from "./montering.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {scene,tool,thread,add,names,up,left,right} from "./service-scener.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {progress} from "./montering.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 
 export const TOOLSET="dykking-service-apeks-verktoy";
 /* The mat, the block and the gauge. Not the small parts of the XTX50: some have the same names as ours. */

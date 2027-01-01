@@ -1,8 +1,8 @@
 // The 3D of the Atomic second stage, one scene for each step of service-atomic-tekst.js, on the model of
 // scripts/dive-models/service-andre-balansert.mjs: the valve along x with the hose towards -X, the front
 // towards +Z and the mouthpiece -Z. Lastly the pack the service page is given.
-import {HOSE,FACE,greased,track,there,maker,specOf,works,apart,tool,thread,names,left,right,front,progress} from "./service-mares-felles.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {TEXT,SOURCES,TOOLS,KIT,FAULTS,STOP,UNKNOWN,PARTS as OVERVIEW} from "./service-atomic-tekst.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {HOSE,FACE,greased,track,there,maker,specOf,works,apart,tool,thread,names,left,right,front,progress} from "./service-mares-felles.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {TEXT,SOURCES,TOOLS,KIT,FAULTS,STOP,UNKNOWN,PARTS as OVERVIEW} from "./service-atomic-tekst.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 
 const GLB="dykking-service-atomic",TOOLSET="dykking-service-balansert-verktoy";
 const SEATPART=["Poppetsete","Poppet","O-ring poppet"],ORIFICE=["Dyse","O-ring dyse","Bølgeskive","Dysehylse"],BACK=["Balansekammer","Fjær"],

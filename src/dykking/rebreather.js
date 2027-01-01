@@ -1,7 +1,7 @@
 // #/dykking/rebreather: what a rebreather is and how it differs, with one figure in 3D.
-import {partHTML,stageHTML,bindTabs,animate,reducedMotion,esc,num} from "./dive-part.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {createRebreatherScene,COLOURS,PERIOD} from "./rebreather-scene.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {MODES,PIECES,piecesIn,RELEASE,BREATHING,OXYGEN} from "./rebreather-data.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {partHTML,stageHTML,bindTabs,animate,reducedMotion,esc,num} from "./dive-part.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {createRebreatherScene,COLOURS,PERIOD} from "./rebreather-scene.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {MODES,PIECES,piecesIn,RELEASE,BREATHING,OXYGEN} from "./rebreather-data.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 
 // The still picture and the reduced-motion pose: the end of a breath out, with full counterlungs.
 const STILL=PERIOD*.44;

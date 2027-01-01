@@ -1,8 +1,8 @@
-import {pageHead,stateMessage} from "../shell/page-parts.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {fileFieldHTML,showFileNames} from "../tools/file-field.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {parseKisssoftBuffer} from "./kisssoft-core.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {externalGearPair,checkPlanetaryPitch} from "./gear-pitch-checks.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {norwegianMessage} from "./messages.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {pageHead,stateMessage} from "../shell/page-parts.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {fileFieldHTML,showFileNames} from "../tools/file-field.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {parseKisssoftBuffer} from "./kisssoft-core.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {externalGearPair,checkPlanetaryPitch} from "./gear-pitch-checks.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {norwegianMessage} from "./messages.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 const esc=x=>String(x??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mm=n=>Number.isFinite(n)?n.toFixed(2)+" mm":"ukjent";
 function gearShape(cx,cy,r,z,{internal=false,fill="#75b9e0",phase=0}={}){
@@ -111,11 +111,11 @@ export async function mountKisssoftVisual(target,model){
  try{
   let cleanup;
   if(model.planetary&&model.consistent){
-    const {mountKisssoft3D}=await import("./kisssoft-3d.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d");
+    const {mountKisssoft3D}=await import("./kisssoft-3d.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a");
     if(!stage.isConnected)return ()=>{};
     cleanup=await mountKisssoft3D(stage,model);
   }else{
-    const {mountKisssoftPair3D}=await import("./kisssoft-pair-3d.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d");
+    const {mountKisssoftPair3D}=await import("./kisssoft-pair-3d.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a");
     if(!stage.isConnected)return ()=>{};
     cleanup=await mountKisssoftPair3D(stage,model);
   }

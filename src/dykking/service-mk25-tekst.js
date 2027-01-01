@@ -1,11 +1,11 @@
 // The Scubapro MK25 (and MK20) in the service guide: text, tabs, faults and sources. Numbers, order and the
 // direction of the adjusting screw are from Scubapro's repair guide of 2003 (read page by page, 28.12.2026);
 // the page numbers are the guide's own. What the guide does not say is said not to be in it.
-import {esc} from "./dive-part.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {SCENES} from "./service-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {TEXT} from "./service-tekst.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import * as skjema from "./service-skjema.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {MK25_SCENES,MK25_REPLACED} from "./service-mk25-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {esc} from "./dive-part.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {SCENES} from "./service-scener.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {TEXT} from "./service-tekst.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import * as skjema from "./service-skjema.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {MK25_SCENES,MK25_REPLACED} from "./service-mk25-scener.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 
 const K=page=>`[MK25] s. ${page}`;
 const APART=K("3–6"),EDITION="manualen 2003";

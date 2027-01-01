@@ -1,5 +1,5 @@
-import {projectScene} from "../projects/scene-config.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
-import {renderProjectSceneSection} from "../projects/project-scene.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {projectScene} from "../projects/scene-config.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
+import {renderProjectSceneSection} from "../projects/project-scene.js?v=706fc91fde81e77a7810824471b30558dc9f8d7a";
 
 function esc(value){
   return String(value??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
