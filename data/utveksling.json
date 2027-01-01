@@ -1,0 +1,126 @@
+{"updated":"2027-01-01",
+"subjects":{"TMR4115": "Prosjekteringsmetoder", "TMR4120": "Undervannsteknikk, grunnlag", "TMR4125": "Skipsbygging", "TMR4130": "Risikoanalyse og sikkerhetsledelse", "TMR4135": "Prosjektering av spesialfartøyer", "TMR4190": "Elementmetoden", "TMR4195": "Havkonstruksjoner", "TMR4215": "Sjøbelastninger", "TMR4217": "Hydrodynamikk for hurtiggående fartøy", "TMR4220": "Skipshydrodynamikk", "TMR4225": "Marine operasjoner", "TMR4243": "Marine reguleringssystemer 2", "TMR4253": "Marin prosjektering", "TMR4254": "Design av marine systemer", "TMR4256": "Marin teknikk 6: Design av marine systemer", "TMR4260": "Driftsteknikk: sikkerhet og vedlikehold", "TMR4320": "Simuleringsbasert design", "TMR4335": "Marin teknikk 4: Propulsjon, sikkerhet og miljø", "TMA4130": "Matematikk 4N", "TIØ4126": "Optimering og beslutningsstøtte", "TIØ4145": "Finansstyring for foretak", "TIØ4162": "Organisasjon og teknologi 2", "TIØ4165": "Markedsføringsledelse", "EIT": "Eksperter i team", "K": "Komplementært emne", "ING": "Ingeniøremne fra et annet program", "VALG": "Valgbart emne"},
+"places":[
+ {"id": "ist", "name": "Instituto Superior Técnico", "short": "IST", "city": "Lisboa", "country": "Portugal", "lat": 38.74, "lon": -9.14, "autumn": "Starter midt i september. Eksamen kan gå inn i januar og februar.", "notes": true, "courses":[
+   {"name": "Machinery and Marine Systems", "to": "TMR4335", "status": "godkjent", "sp": 6, "year": 2021, "url": "https://fenix.tecnico.ulisboa.pt/cursos/mean/disciplina-curricular/845953938489484"},
+   {"name": "Risk Analysis", "to": "TMR4130", "status": "godkjent", "sp": 6, "year": 2021, "url": "https://fenix.tecnico.ulisboa.pt/cursos/mean/disciplina-curricular/845953938489479"},
+   {"name": "1st Cycle Integrated Project in Naval Architecture and Ocean Engineering", "to": "TMR4256", "status": "godkjent", "sp": 12, "year": 2024},
+   {"name": "Systems Maintainability and Availability", "to": "TMR4260", "status": "godkjent", "sp": 3, "year": 2021, "note": "Begge emnene må tas.", "url": "https://fenix.tecnico.ulisboa.pt/cursos/mean/disciplina-curricular/1690378868621635", "group": "drift"},
+   {"name": "Equipment and Systems Reliability", "to": "TMR4260", "status": "godkjent", "sp": 3, "year": 2021, "note": "Begge emnene må tas.", "url": "https://fenix.tecnico.ulisboa.pt/cursos/mean/disciplina-curricular/1127428915200669", "group": "drift"},
+   {"name": "Subsea Production Systems", "to": "TMR4120", "status": "godkjent", "sp": 6, "year": 2021, "url": "https://fenix.tecnico.ulisboa.pt/cursos/mean/disciplina-curricular/1127428915200677"},
+   {"name": "PN-II Ship and Ocean Systems Design", "to": "TMR4115", "status": "godkjent", "sp": 6, "year": 2021},
+   {"name": "Finite Elements (EFinitos)", "to": "TMR4190", "status": "oversikt"},
+   {"name": "Hydrodynamics of Floating Systems", "to": "TMR4215", "status": "oversikt"}]},
+ {"id": "dtu", "name": "Danmarks Tekniske Universitet", "short": "DTU", "city": "København", "country": "Danmark", "lat": 55.79, "lon": 12.52, "autumn": "Starter i slutten av august.", "courses":[
+   {"name": "Finite Element Methods", "to": "TMR4190", "status": "oversikt", "code": "41525"},
+   {"name": "Wave loads on ships and offshore structures", "to": "TMR4215", "status": "oversikt", "code": "41222"}]},
+ {"id": "strathclyde", "name": "University of Strathclyde", "short": "Strathclyde", "city": "Glasgow", "country": "Skottland", "lat": 55.86, "lon": -4.24, "autumn": "Starter midt i september.", "courses":[
+   {"name": "Marine Design", "to": "TMR4254", "status": "godkjent", "code": "NM314", "sp": 10},
+   {"name": "Engineering Applications for Naval Architects and Marine Engineers", "to": "TMR4115", "status": "godkjent", "code": "NM211"},
+   {"name": "Principles of Marine Design and Production", "to": "TMR4115", "status": "godkjent", "code": "NM209"},
+   {"name": "Analysis Tools for Marine Design", "to": "TMR4115", "status": "godkjent", "code": "NM103"},
+   {"name": "Business Analysis and Technology", "to": "TMR4115", "status": "godkjent", "code": "MS109", "sp": 5},
+   {"name": "Yacht and Powercraft Design", "to": "TMR4135", "status": "godkjent", "code": "NM305", "sp": 5, "year": 2016},
+   {"name": "Finite Element Analysis for Marine Structures", "to": "TMR4320", "status": "godkjent", "code": "NM452", "sp": 5},
+   {"name": "Risk Analysis and Management", "to": "TMR4130", "status": "godkjent", "code": "MS927", "sp": 5, "year": 2016},
+   {"name": "Finite Element Analysis of Floating Structures", "to": "TMR4190", "status": "oversikt", "code": "NM960"}]},
+ {"id": "tuberlin", "name": "Technische Universität Berlin", "short": "TU Berlin", "city": "Berlin", "country": "Tyskland", "lat": 52.51, "lon": 13.33, "courses":[
+   {"name": "Sicherheit und Zuverlässigkeit", "to": "TMR4130", "status": "godkjent", "sp": 6},
+   {"name": "Entwurf von Arbeits- und Spezialschiffen", "to": "TMR4135", "status": "godkjent", "sp": 6, "note": "Kilden skriver koden TMR4130, men navnet Prosjekteringsmetoder II. Sjekk hvilket emne det gjelder."},
+   {"name": "Theorie und Praxis des Seeverkehrs + Ausrüstung maritimer Systeme", "to": "TMR4115", "status": "godkjent", "sp": 12, "year": 2018, "note": "Godkjennes bare hvis du også har bestått TIØ4126."}]},
+ {"id": "upct", "name": "Universidad Politécnica de Cartagena", "short": "UPCT", "city": "Cartagena", "country": "Spania", "lat": 37.6, "lon": -0.98, "courses":[
+   {"name": "Ampliación de Proyectos de Buques", "to": "TMR4256", "status": "godkjent", "code": "232102003", "sp": 6, "year": 2025, "note": "Ikke veldig god match, men kan godkjennes."},
+   {"name": "Diseño de Cámaras de Máquinas", "to": "TMR4335", "status": "godkjent", "code": "513104001", "sp": 4.5, "year": 2025},
+   {"name": "Proyecto, Diseño y Propulsión de Buques", "to": "TMR4335", "status": "godkjent", "code": "232201007", "sp": 6, "year": 2025},
+   {"name": "Gestión de Proyectos", "to": "TMR4256", "status": "godkjent", "code": "23220900", "sp": 4.5, "year": 2025, "note": "Står sammen med Construcción y Reparación de Buques.", "group": "design"},
+   {"name": "Construcción y Reparación de Buques", "to": "TMR4256", "status": "godkjent", "code": "232201003", "sp": 4.5, "year": 2025, "note": "Står sammen med Gestión de Proyectos.", "group": "design"},
+   {"name": "Introduction to Submarine Technology", "to": "TMR4115", "status": "godkjent", "code": "232209012", "year": 2025, "note": "Begge emnene må tas.", "group": "metode"},
+   {"name": "Seatrade, Shipping and Maritime Management", "to": "TMR4115", "status": "godkjent", "code": "232201002", "year": 2025, "note": "Begge emnene må tas.", "group": "metode"},
+   {"name": "Logistics, Maintenance and Repair", "to": "TMR4130", "status": "godkjent", "code": "232102002", "year": 2025},
+   {"name": "Proyectos I", "to": "TMR4256", "status": "godkjent", "code": "513204007", "sp": 6, "year": 2025, "note": "Begge emnene må tas.", "group": "proyectos"},
+   {"name": "Proyectos II", "to": "TMR4256", "status": "godkjent", "code": "513204008", "sp": 6, "year": 2025, "note": "Begge emnene må tas.", "group": "proyectos"}]},
+ {"id": "unige", "name": "Università di Genova", "short": "Genova", "city": "Genova", "country": "Italia", "lat": 44.41, "lon": 8.93, "courses":[
+   {"name": "Reliability and Safety of Marine Plants", "to": "TMR4335", "status": "godkjent", "code": "66133", "sp": 6, "year": 2023, "note": "Begge emnene må tas.", "url": "https://corsi.unige.it/en/off.f/2023/ins/68787", "group": "mt4"},
+   {"name": "Marine Propulsion Systems", "to": "TMR4335", "status": "godkjent", "code": "108719", "sp": 6, "year": 2023, "note": "Begge emnene må tas.", "url": "https://corsi.unige.it/en/off.f/2023/ins/71575", "group": "mt4"},
+   {"name": "Merchant Ship Design", "to": "TMR4256", "status": "godkjent", "code": "60190", "sp": 6, "year": 2023},
+   {"name": "Naval Ship Design", "to": "TMR4135", "status": "godkjent", "code": "60191", "sp": 6, "year": 2024, "url": "https://corsi.unige.it/en/off.f/2023/ins/68782"},
+   {"name": "Reliability and Safety of Marine Plants", "to": "TMR4130", "status": "godkjent", "code": "66113", "sp": 6, "year": 2023, "url": "https://corsi.unige.it/en/off.f/2023/ins/68787"},
+   {"name": "Mathematical Analysis 4", "to": "TMA4130", "status": "godkjent", "code": "86902", "sp": 6, "year": 2023, "url": "https://corsi.unige.it/en/off.f/2023/ins/68796"}]},
+ {"id": "polimi", "name": "Politecnico di Milano", "short": "Milano", "city": "Milano", "country": "Italia", "lat": 45.48, "lon": 9.23, "courses":[
+   {"name": "Analisi Matematica III", "to": "TMA4130", "status": "godkjent", "code": "85925", "sp": 5, "year": 2025, "note": "Går på italiensk. Studenter sier det er veldig vanskelig."}]},
+ {"id": "unibo", "name": "Università di Bologna", "short": "Bologna", "city": "Bologna", "country": "Italia", "lat": 44.5, "lon": 11.34, "courses":[
+   {"name": "Autonomous and Adaptive Systems M", "to": "TMR4243", "status": "uavklart", "code": "92858", "sp": 6, "note": "Står i listen uten svar."},
+   {"name": "Hydrodynamics", "to": "TMR4220", "status": "forslag", "code": "B6362", "term": "vår"},
+   {"name": "Hydrodynamics + Maritime Hydraulics", "to": "TMR4217", "status": "forslag", "code": "B6362 + 385293", "term": "vår"}]},
+ {"id": "delft", "name": "Technische Universiteit Delft", "short": "TU Delft", "city": "Delft", "country": "Nederland", "lat": 52.0, "lon": 4.37, "notes": true, "courses":[
+   {"name": "Risk in Maritime Asset & Project Management", "to": "TMR4130", "status": "godkjent", "code": "MT44065", "sp": 5, "year": 2017},
+   {"name": "Design of Complex Specials", "to": "TMR4135", "status": "godkjent", "code": "MT44035", "sp": 5, "year": 2018}]},
+ {"id": "eth", "name": "ETH Zürich", "short": "ETH", "city": "Zürich", "country": "Sveits", "lat": 47.38, "lon": 8.55, "courses":[
+   {"name": "Engineering Design Optimization", "to": "TMR4115", "status": "uavklart", "code": "151-3209-00L", "sp": 4, "year": 2016, "note": "Står i listen uten svar.", "term": "høst"},
+   {"name": "Engineering Design Methods", "to": "TMR4115", "status": "uavklart", "code": "151-3202-00L", "sp": 4, "year": 2016, "note": "Står i listen uten svar.", "term": "vår"}]},
+ {"id": "itba", "name": "Instituto Tecnológico de Buenos Aires", "short": "ITBA", "city": "Buenos Aires", "country": "Argentina", "lat": -34.6, "lon": -58.37, "courses":[
+   {"name": "Marine Propeller Plants", "to": "TMR4335", "status": "godkjent", "code": "32.64", "sp": 7.5, "year": 2024, "note": "Det anbefales å ta et emne i tillegg som dekker risiko og sikkerhet."},
+   {"name": "Project Management + Integración de Procesos de Negocios", "to": "TIØ4162", "status": "godkjent", "code": "11.84 + 81.38", "sp": 7.5, "year": 2024},
+   {"name": "Company Finance", "to": "TIØ4145", "status": "godkjent", "code": "61.50", "sp": 3.75, "year": 2024},
+   {"name": "Commercialization", "to": "TIØ4165", "status": "godkjent", "code": "81.20", "sp": 3.75, "year": 2024},
+   {"name": "Operational Research", "to": "TIØ4126", "status": "godkjent", "code": "11.86", "year": 2024}]},
+ {"id": "ufrj", "name": "Universidade Federal do Rio de Janeiro", "short": "UFRJ", "city": "Rio de Janeiro", "country": "Brasil", "lat": -22.86, "lon": -43.23, "notes": true, "credits": "1 crédito regnes som omtrent 1,5 studiepoeng.", "courses":[
+   {"name": "Máquinas Marítimas", "to": "TMR4335", "status": "godkjent", "code": "EEN360", "year": 2025, "note": "Godkjent sammen med Eletricidade I. Begge emnene må tas.", "group": "mt4"},
+   {"name": "Eletricidade I", "to": "TMR4335", "status": "godkjent", "code": "EEE385", "year": 2025, "note": "Godkjent sammen med Máquinas Marítimas. Begge emnene må tas.", "group": "mt4"},
+   {"name": "Projeto de Sistemas Oceânicos I", "to": "TMR4256", "status": "godkjent", "code": "EEN591", "year": 2025},
+   {"name": "Tecnologia de Sistemas Oceânicos II", "to": "TMR4115", "status": "godkjent", "code": "EEN484", "year": 2025},
+   {"name": "Difference and Integral Calculus IV", "to": "TMA4130", "status": "godkjent", "code": "XMT248", "year": 2025, "note": "Begge emnene må tas.", "group": "m4"},
+   {"name": "Cálculo Numérico", "to": "TMA4130", "status": "godkjent", "code": "MAB231", "year": 2025, "note": "Begge emnene må tas.", "group": "m4"},
+   {"name": "Arquitetura Naval II + Resistência Estrutural II", "to": "TMR4195", "status": "forslag", "code": "EEN304 + EEN424", "term": "høst"},
+   {"name": "Resistência Estrutural III", "to": "TMR4190", "status": "forslag", "code": "EEN425", "term": "høst"},
+   {"name": "Tópicos Especiais em Engenharia Naval", "to": "EIT", "status": "forslag", "code": "EEN597", "term": "høst"},
+   {"name": "Introdução ao Aprendizado de Máquina", "to": "K", "status": "forslag", "code": "ICP363", "term": "høst"}]},
+ {"id": "puc", "name": "PUC-Rio", "short": "PUC-Rio", "city": "Rio de Janeiro", "country": "Brasil", "lat": -22.98, "lon": -43.23, "courses":[
+   {"name": "Structural Analysis and Modification", "to": "TMR4190", "status": "forslag", "code": "ENG4222", "term": "høst"},
+   {"name": "Civil Engineering Mechanics I", "to": "TMR4190", "status": "forslag", "code": "ENG4202", "term": "høst"},
+   {"name": "Hydraulics", "to": "EIT", "status": "forslag", "code": "ENG4281", "term": "høst"}]},
+ {"id": "sjtu", "name": "Shanghai Jiao Tong University", "short": "SJTU", "city": "Shanghai", "country": "Kina", "lat": 31.03, "lon": 121.43, "autumn": "September til januar.", "spring": "Februar til juni.", "notes": true, "lead": "Mest skipshydrodynamikk av stedene i Asia. Emnelisten forslagene bygger på, er fra 2017.", "courses":[
+   {"name": "Modern Ship Construction Technology", "to": "TMR4125", "status": "godkjent", "code": "NA341", "sp": 6.25, "year": 2019, "note": "Studiepoengene er usikre i kilden."},
+   {"name": "Operations Research", "to": "TIØ4126", "status": "godkjent", "code": "MA250", "sp": 6, "year": 2019},
+   {"name": "Variational Theory and Finite Element Method", "to": "TMR4320", "status": "godkjent", "code": "X100531", "sp": 7.5, "year": 2019, "note": "Studiepoengene er usikre i kilden.", "term": "vår"},
+   {"name": "State of the Art for Marine Technology", "to": "TMR4120", "status": "godkjent", "year": 2019},
+   {"name": "Introduction to Numerical Methods", "to": "TMA4130", "status": "godkjent", "code": "VV471", "sp": 6, "year": 2019, "note": "Studiepoengene er usikre i kilden."},
+   {"name": "Finite Element Methods", "to": "TMR4190", "status": "oversikt", "code": "ME6104JH"},
+   {"name": "Ship Manoeuvrability + Marine Propulsors", "to": "TMR4220", "status": "forslag", "note": "Trolig må begge tas.", "term": "vår"},
+   {"name": "Potential Theory of Ship Motion in Waves", "to": "TMR4225", "status": "forslag", "term": "vår"},
+   {"name": "Water Wave Dynamics", "to": "TMR4215", "status": "forslag", "note": "Dekker bølgeteori. Spør om lastdelen er med.", "term": "høst"},
+   {"name": "Introduction of Turbulence", "to": "ING", "status": "forslag", "term": "vår"}]},
+ {"id": "nus", "name": "National University of Singapore", "short": "NUS", "city": "Singapore", "country": "Singapore", "lat": 1.3, "lon": 103.78, "autumn": "Starter tidlig i august og er ferdig før jul.", "notes": true, "courses":[
+   {"name": "Linear Finite Element Analysis", "to": "TMR4190", "status": "oversikt", "code": "CE4257"}]},
+ {"id": "utokyo", "name": "University of Tokyo", "short": "UTokyo", "city": "Tokyo", "country": "Japan", "lat": 35.71, "lon": 139.76, "autumn": "Oktober til starten av februar. Kolliderer med våren på NTNU.", "spring": "April til juli.", "lead": "Mange av hydroemnene går på japansk, så sjekk språket først.", "courses":[
+   {"name": "Risers and Pipelines", "to": "TMR4195", "status": "forslag", "term": "vår"},
+   {"name": "Complex Fluid System Modeling", "to": "ING", "status": "forslag", "note": "Går bare i partallsår.", "term": "vår"},
+   {"name": "Marine Hydrodynamics", "to": "TMR4220", "status": "forslag", "note": "Undervises trolig på japansk.", "term": "vår"},
+   {"name": "Design of Ocean Systems", "to": "VALG", "status": "forslag", "term": "høst"}]},
+ {"id": "uwa", "name": "University of Western Australia", "short": "UWA", "city": "Perth", "country": "Australia", "lat": -31.98, "lon": 115.82, "autumn": "Undervisning fra 19. juli til 15. oktober 2027, eksamen til starten av november.", "spring": "Undervisning fra 28. februar til 26. mai 2028, eksamen i juni.", "credits": "Ett emne er 6 poeng, og 24 poeng er et fullt semester.", "lead": "Sterkt på offshore og kyst. Ingen emner i elementmetoden i håndboken for 2027.", "courses":[
+   {"name": "Design of Offshore Energy Facilities", "to": "TMR4195", "status": "oversikt", "code": "CIVL5505", "sp": 7.5, "note": "Kan ikke tas sammen med OCEN5005.", "term": "høst", "url": "https://handbooks.uwa.edu.au/unitdetails?code=CIVL5505"},
+   {"name": "Coastal and Offshore Engineering", "to": "TMR4195", "status": "forslag", "code": "GENG5501", "sp": 7.5, "term": "vår", "url": "https://handbooks.uwa.edu.au/unitdetails?code=GENG5501"},
+   {"name": "Designing Offshore Structures", "to": "TMR4215", "status": "forslag", "code": "OCEN5005", "sp": 7.5, "note": "Svak match, og krever GENG5501.", "term": "høst", "url": "https://handbooks.uwa.edu.au/unitdetails?code=OCEN5005"},
+   {"name": "Ocean Engineering and Technology", "to": "TMR4225", "status": "forslag", "code": "OCEN5002", "sp": 7.5, "note": "Går i en egen periode. Sjekk datoene.", "url": "https://handbooks.uwa.edu.au/unitdetails?code=OCEN5002"},
+   {"name": "Structural Dynamics", "to": "VALG", "status": "forslag", "code": "CIVL5501", "sp": 7.5, "term": "høst", "url": "https://handbooks.uwa.edu.au/unitdetails?code=CIVL5501"},
+   {"name": "Ocean Renewable Energy", "to": "VALG", "status": "forslag", "code": "OCEN4007", "sp": 7.5, "term": "høst", "url": "https://handbooks.uwa.edu.au/unitdetails?code=OCEN4007"},
+   {"name": "Project Management", "to": "K", "status": "forslag", "code": "MGMT5665", "sp": 7.5, "url": "https://handbooks.uwa.edu.au/unitdetails?code=MGMT5665"}]},
+ {"id": "utas", "name": "Australian Maritime College, University of Tasmania", "short": "UTAS", "city": "Launceston", "country": "Australia", "lat": -41.4, "lon": 147.12, "notes": true, "courses":[
+   {"name": "Maritime Hydrodynamics", "to": "TMR4215", "status": "forslag", "code": "JEE663"},
+   {"name": "Design of Floating Offshore Structures", "to": "TMR4195", "status": "forslag", "code": "JEE359"},
+   {"name": "Finite Element Analysis", "to": "TMR4190", "status": "forslag", "code": "JEE350"}]},
+ {"id": "unsw", "name": "University of New South Wales", "short": "UNSW", "city": "Sydney", "country": "Australia", "lat": -33.92, "lon": 151.23, "courses":[
+   {"name": "Computational Structural Mechanics", "to": "TMR4320", "status": "godkjent", "code": "CVEN9820", "sp": 7.5},
+   {"name": "Aerospace Design", "to": "TMR4253", "status": "godkjent", "code": "AER3110", "sp": 7.5, "year": 2018}]},
+ {"id": "uct", "name": "University of Cape Town", "short": "UCT", "city": "Cape Town", "country": "Sør-Afrika", "lat": -33.96, "lon": 18.46, "autumn": "Omtrent slutten av juli til midten av november.", "spring": "Omtrent midten av februar til juni.", "lead": "Ingen emner i skipshydrodynamikk. Passer for elementmetoden og allmenne ingeniøremner.", "courses":[
+   {"name": "Introduction to Finite Elements", "to": "TMR4190", "status": "forslag", "code": "MEC5063Z", "note": "Masteremne. Spør om utvekslingsstudenter får ta det.", "term": "vår"},
+   {"name": "Finite Element Analysis", "to": "TMR4190", "status": "forslag", "code": "MEC5064Z", "note": "Masteremne. Spør om utvekslingsstudenter får ta det.", "term": "høst"},
+   {"name": "Continuum Mechanics", "to": "ING", "status": "forslag", "code": "MEC5066Z", "term": "vår"},
+   {"name": "Mechanical Vibrations", "to": "EIT", "status": "forslag", "code": "MEC4047F", "term": "vår"},
+   {"name": "Structural Dynamics with Applications", "to": "VALG", "status": "forslag", "code": "CIV5113Z", "note": "Går som en blokkuke.", "term": "høst"}]},
+ {"id": "ubc", "name": "University of British Columbia", "short": "UBC", "city": "Vancouver", "country": "Canada", "lat": 49.26, "lon": -123.25, "autumn": "Starter i september.", "courses":[
+   {"name": "Advanced Structural Analysis", "to": "TMR4190", "status": "oversikt", "code": "CIVL 435"}]},
+ {"id": "mit", "name": "Massachusetts Institute of Technology", "short": "MIT", "city": "Boston", "country": "USA", "lat": 42.36, "lon": -71.09, "courses":[
+   {"name": "Design of Ocean Systems", "to": "TMR4256", "status": "godkjent", "code": "2.019", "note": "Godkjent på e-post. 12 units."},
+   {"name": "Marine Power and Propulsion", "to": "TMR4335", "status": "godkjent", "code": "2.611/2.612", "note": "Forhåndsgodkjent på e-post. 12 units."}]}
+]}
