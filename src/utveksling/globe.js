@@ -14,7 +14,7 @@ export function createGlobe(canvas,{land,places,onPick=()=>{},reduced=false,view
   const ctx=canvas.getContext("2d"),dots=[];
   for(let i=0;i<land.length;i+=2)dots.push(unit(land[i]/10,land[i+1]/10));
   const marks=places.map(place=>({...place,at:unit(place.lat,place.lon)}));
-  let {lat,lon}=view||{lat:28,lon:8},goal=null,chosen="",shown=null,frame=0,last=0,visible=true,stopped=false,held=null,size=[0,0],hits=[],rest=0;
+  let {lat,lon}=view||{lat:28,lon:8},goal=null,chosen="",shown=null,best=new Set(),frame=0,last=0,visible=true,stopped=false,held=null,size=[0,0],hits=[],rest=0;
   const css=name=>getComputedStyle(canvas).getPropertyValue(name).trim();
   let ink,soft,accent,ground;
   function colours(){ink=css("--ink")||"#fff";soft=css("--ink-3")||"#789";accent=css("--accent")||"#6cf";ground=css("--ground-portfolio")||"#07090c"}
@@ -37,13 +37,13 @@ export function createGlobe(canvas,{land,places,onPick=()=>{},reduced=false,view
       const x=cx+p[0]*r,y=cy-p[1]*r,on=!shown||shown.has(mark.id),main=mark.id===chosen;
       if(on)hits.push({id:mark.id,x,y});
       ctx.globalAlpha=(on?1:.25)*Math.min(1,p[2]*4);
-      ctx.beginPath();ctx.arc(x,y,main?7:4.5,0,7);ctx.fillStyle=accent;ctx.fill();
+      ctx.beginPath();ctx.arc(x,y,main||best.has(mark.id)?7:4.5,0,7);ctx.fillStyle=accent;ctx.fill();
       if(main){ctx.beginPath();ctx.arc(x,y,12,0,7);ctx.strokeStyle=accent;ctx.lineWidth=1.5;ctx.stroke()}
     }
     // Names: the chosen place first, then those nearest the middle, as long as there is room.
     ctx.font=`600 13px ${getComputedStyle(canvas).fontFamily}`;ctx.textBaseline="middle";ctx.lineJoin="round";
     const taken=[];
-    for(const {mark,p} of [...near].sort((a,b)=>(b.mark.id===chosen)-(a.mark.id===chosen)||b.p[2]-a.p[2])){
+    for(const {mark,p} of [...near].sort((a,b)=>(b.mark.id===chosen)-(a.mark.id===chosen)||best.has(b.mark.id)-best.has(a.mark.id)||b.p[2]-a.p[2])){
       if(shown&&!shown.has(mark.id)||p[2]<.35&&mark.id!==chosen)continue;
       const wide=ctx.measureText(mark.city).width,x0=cx+p[0]*r,y=cy-p[1]*r,x=x0+14+wide>w-4?x0-14-wide:x0+14;
       const box=[x-4,y-10,x+wide+4,y+10];
@@ -99,8 +99,8 @@ export function createGlobe(canvas,{land,places,onPick=()=>{},reduced=false,view
       if(mark){const to={lat:Math.max(-50,Math.min(50,mark.lat)),lon:mark.lon};if(reduced){({lat,lon}=to);paint()}else goal=to}
       last=performance.now();if(reduced)paint();wake();
     },
-    /** Dim the places that do not match. */
-    only(ids){shown=ids?new Set(ids):null;paint();wake()},
+    /** Dim the places that do not match, and make the best ones larger. */
+    only(ids,top=[]){shown=ids?new Set(ids):null;best=new Set(top);paint();wake()},
     view:()=>({lat,lon}),
     stop(){stopped=true;cancelAnimationFrame(frame);resize.disconnect();seen.disconnect();theme.disconnect()}
   };
