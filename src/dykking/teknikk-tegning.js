@@ -1,9 +1,9 @@
 // The flat drawings of the technique page, shown when the browser cannot draw 3D.
-import {num} from "./dive-part.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {volumeAt} from "./dive-physics.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {anchors,diverSVG,pose,project,toWorld} from "./teknikk-dykker.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {KICKS,phaseAt,anglesAt,loop} from "./teknikk-spark.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {balance,driftState,netLift,trimAngles} from "./teknikk-fysikk.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {num} from "./dive-part.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {volumeAt} from "./dive-physics.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {anchors,diverSVG,pose,project,toWorld} from "./teknikk-dykker.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {KICKS,phaseAt,anglesAt,loop} from "./teknikk-spark.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {balance,driftState,netLift,trimAngles} from "./teknikk-fysikk.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
 
 const n=v=>Math.round(v*10)/10;
 // ---- Drawings ----

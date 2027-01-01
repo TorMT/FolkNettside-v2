@@ -1,5 +1,5 @@
 // All projects, grouped. New projects land in a group from their own data.
-import {renderProjectCard,scrappedReasons,projectWorkshopRoute} from "../components/project-card.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {renderProjectCard,scrappedReasons,projectWorkshopRoute} from "../components/project-card.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
 
 const GROUPS=[
   ["Pågående",project=>project.current===true&&!scrappedReasons(project).length],

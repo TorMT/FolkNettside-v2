@@ -1,5 +1,5 @@
 // Text and numbers of the rebreather page. No renderer here, so the tests can read it.
-import {pressureAt} from "./dive-physics.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {pressureAt} from "./dive-physics.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
 
 export const MODES=[["open","Åpent system","Du puster inn fra flaska og ut i vannet. Hele pusten blir til bobler."],
   ["scr","Halvlukket (SCR)","Pusten går i ring, men en ferdig blanding fylles på jevnlig. Det som blir for mye, slippes ut som bobler."],

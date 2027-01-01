@@ -1,6 +1,6 @@
 // The text for the Apeks FSR, in own words from Apeks' manual AP5825 issue 4 (FSR and FST), 2005.
 // Page numbers are the manual's own. Numbers in brackets in the text are the manual's part numbers.
-import {step} from "./service-rega.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {step} from "./service-rega.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
 
 const K=page=>`[FSR] s. ${page}`;
 export const TEXT={

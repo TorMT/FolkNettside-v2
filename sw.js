@@ -5,7 +5,7 @@
  *  - files with ?v=<build> never change under that address, so a stored copy is used.
  *  - the stored index.html is only written by install, after every file it starts with is stored.
  * The build (scripts/build_preview.py) fills in BUILD and, for the kill switch, ENABLED. */
-const BUILD="f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+const BUILD="1fdafd34125bf293af309c3957d863c5b031fd1d";
 const ENABLED=true;
 const TIMEOUT=4000;
 const SEEN_LIMIT=150*1024*1024;

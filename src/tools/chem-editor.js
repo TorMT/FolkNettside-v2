@@ -1,8 +1,8 @@
-import {pageHead,stateMessage} from "../shell/page-parts.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {getKekule} from "../vendor/kekule-runtime.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {CHEM_IMPORT_EXTENSIONS,acceptedChemFile,chemActionForEvent,chemImportFormat} from "./chem-editor-core.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {relayoutMolfile,smilesToMolfile} from "./chem-smiles.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {translateHints,translateKekule} from "./chem-editor-nb.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {pageHead,stateMessage} from "../shell/page-parts.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {getKekule} from "../vendor/kekule-runtime.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {CHEM_IMPORT_EXTENSIONS,acceptedChemFile,chemActionForEvent,chemImportFormat} from "./chem-editor-core.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {relayoutMolfile,smilesToMolfile} from "./chem-smiles.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {translateHints,translateKekule} from "./chem-editor-nb.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
 
 function downloadText(filename,text){
   const blob=new Blob([text],{type:"text/plain;charset=utf-8"});

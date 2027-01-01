@@ -1,9 +1,9 @@
 // Tools that work from the hull surface itself: a load case with mass and centre of gravity, friction
 // resistance from the wetted area, and the thrust from Munin's four T200 thrusters.
-import {analyzeHydroAsync,attitudeHydroAsync,integrateHullPressureAsync,solveHydroDraftAsync} from "../hydro/hydro-client.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {createHydroInclude} from "../hydro/hydro-selection.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {hydrostaticParticulars} from "../hydro/stability.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {actuatorDisk} from "../propulsion/actuator-disk.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {analyzeHydroAsync,attitudeHydroAsync,integrateHullPressureAsync,solveHydroDraftAsync} from "../hydro/hydro-client.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {createHydroInclude} from "../hydro/hydro-selection.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {hydrostaticParticulars} from "../hydro/stability.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {actuatorDisk} from "../propulsion/actuator-disk.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
 
 const nb=(value,digits)=>Number(value).toLocaleString("nb-NO",{minimumFractionDigits:digits,maximumFractionDigits:digits});
 const esc=value=>String(value??"").replace(/[&<>"]/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[char]));

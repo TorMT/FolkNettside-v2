@@ -1,5 +1,5 @@
-import {pageHead} from "../shell/page-parts.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {PROPERTY_DEFINITIONS,categories,enrichElement,filterElements,formattedProperty,propertyValue,stateAtTemperature,uniqueValues} from "./periodic-table-core.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {pageHead} from "../shell/page-parts.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {PROPERTY_DEFINITIONS,categories,enrichElement,filterElements,formattedProperty,propertyValue,stateAtTemperature,uniqueValues} from "./periodic-table-core.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
 
 let fixturePromise;
 export function loadPeriodicFixture(path="./data/periodic-table.json"){

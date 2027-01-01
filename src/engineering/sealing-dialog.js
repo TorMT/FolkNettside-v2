@@ -1,6 +1,6 @@
 // «Tett modellen»: shows what sealing would change. Nothing is used before the visitor accepts it.
-import {defaultGap,sealedDocument,sealedSTL,worldSoup} from "../model/hull-sealing.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {norwegianMessage} from "./messages.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {defaultGap,sealedDocument,sealedSTL,worldSoup} from "../model/hull-sealing.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {norwegianMessage} from "./messages.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
 
 const nb=(value,digits)=>Number(value).toLocaleString("nb-NO",{minimumFractionDigits:digits,maximumFractionDigits:digits});
 const amount=value=>nb(value,value>=100?1:value>=1?2:value>=.01?4:6);
@@ -24,7 +24,7 @@ export function sealingRows(result){
 }
 
 export function openSealingDialog({modelDocument,selectedIds,fileName="skrog",onAccept,
-  mountScene,downloadBlob,createWorker=()=>new Worker(new URL("../model/hull-sealing-worker.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4",import.meta.url),{type:"module"})}){
+  mountScene,downloadBlob,createWorker=()=>new Worker(new URL("../model/hull-sealing-worker.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d",import.meta.url),{type:"module"})}){
   document.querySelector("dialog.sealing")?.remove();
   const soup=worldSoup(modelDocument,selectedIds);
   const low=[Infinity,Infinity,Infinity],high=[-Infinity,-Infinity,-Infinity];

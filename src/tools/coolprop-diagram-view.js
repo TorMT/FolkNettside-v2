@@ -1,5 +1,5 @@
-import {dataBounds,diagramDatasets,diagramType} from "./coolprop-diagram-core.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {zoomDiagramViewport} from "./coolprop-diagram-viewport.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {dataBounds,diagramDatasets,diagramType} from "./coolprop-diagram-core.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {zoomDiagramViewport} from "./coolprop-diagram-viewport.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
 
 function css(name,fallback){
   const value=getComputedStyle(document.documentElement).getPropertyValue(name).trim();

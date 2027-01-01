@@ -1,10 +1,10 @@
 // The 3D of the Mares Abyss 22 Navy II, one scene for each step of service-abyss-tekst.js, on the model of
 // scripts/dive-models/service-andre-mares.mjs: the valve along x with the hose towards -X, the cover
 // towards +Z and the mouthpiece -Z. Lastly the pack the service page is given.
-import {MANOMETER} from "./service-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {MANOMETER} from "./service-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
 import {TOOLSET,LEVER,POPPET,SEAT,HOSE,FACE,greased,track,there,maker,specOf,inSeat,works,WORK_TAGS,seating,effort,
-  tool,thread,names,left,right,front,progress} from "./service-mares-felles.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {TEXT,SOURCES,TOOLS,KIT,FAULTS,STOP,UNKNOWN,PARTS as OVERVIEW} from "./service-abyss-tekst.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+  tool,thread,names,left,right,front,progress} from "./service-mares-felles.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {TEXT,SOURCES,TOOLS,KIT,FAULTS,STOP,UNKNOWN,PARTS as OVERVIEW} from "./service-abyss-tekst.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
 
 const GLB="dykking-service-abyss";
 const CASE=["Hus","Bypassrør"],CONNECTOR=["Kobling","O-ring kobling"],COVER=["Deksel","Dusjknapp"],PLUG=["Plugg","O-ring plugg"],MOUTH=["Strips","Munnstykke"];

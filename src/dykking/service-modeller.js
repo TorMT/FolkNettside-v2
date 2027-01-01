@@ -1,28 +1,28 @@
 // Which first and second stage the service page is about, and the guides as they read for that choice.
-import {esc} from "./dive-part.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {STAGES} from "./vedlikehold-service.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {TEXT,FAULTS,STOP,UNKNOWN,SOURCES} from "./service-tekst.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {SCENES} from "./service-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {tekText,tekFaults,tekStop,tekUnknown} from "./service-tek-tekst.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {tekScenes,REPLACED} from "./service-scener-flere.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {G260} from "./service-g260-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {ATX} from "./service-atx-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {LEGENDLX} from "./service-legendlx-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {XTX200,XTX40} from "./service-xtx-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {ABYSS} from "./service-abyss-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {PRESTIGE} from "./service-prestige-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {CALYPSO} from "./service-calypso-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {XL4} from "./service-xl4-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {ATOMIC} from "./service-atomic-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {MK25} from "./service-mk25-tekst.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {guidesOf,partsHTMLOf} from "./service-rega.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import * as fsr from "./service-fsr-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import * as legend from "./service-legend-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import * as mk17 from "./service-mk17-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {GENERAL,SECOND_SAYS} from "./service-vask.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {CYKLON} from "./service-cyklon-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {JETSTREAM} from "./service-jetstream-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {S600} from "./service-s600-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {esc} from "./dive-part.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {STAGES} from "./vedlikehold-service.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {TEXT,FAULTS,STOP,UNKNOWN,SOURCES} from "./service-tekst.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {SCENES} from "./service-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {tekText,tekFaults,tekStop,tekUnknown} from "./service-tek-tekst.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {tekScenes,REPLACED} from "./service-scener-flere.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {G260} from "./service-g260-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {ATX} from "./service-atx-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {LEGENDLX} from "./service-legendlx-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {XTX200,XTX40} from "./service-xtx-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {ABYSS} from "./service-abyss-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {PRESTIGE} from "./service-prestige-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {CALYPSO} from "./service-calypso-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {XL4} from "./service-xl4-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {ATOMIC} from "./service-atomic-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {MK25} from "./service-mk25-tekst.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {guidesOf,partsHTMLOf} from "./service-rega.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import * as fsr from "./service-fsr-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import * as legend from "./service-legend-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import * as mk17 from "./service-mk17-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {GENERAL,SECOND_SAYS} from "./service-vask.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {CYKLON} from "./service-cyklon-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {JETSTREAM} from "./service-jetstream-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {S600} from "./service-s600-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
 
 /* The two choices of the page. The guides of service.js are written for the DST and the XTX50; every other
    stage is a `pack` that swaps the steps about it for its own text, 3D, faults and sources.

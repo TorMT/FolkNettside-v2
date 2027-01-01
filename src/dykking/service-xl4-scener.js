@@ -1,8 +1,8 @@
 // The 3D of the Apeks XL4 / XL4+, one scene for each step of service-xl4-tekst.js, on the model of
 // scripts/dive-models/service-andre-balansert.mjs: the valve along x with the hose towards -X, the front
 // towards +Z and the mouthpiece -Z. Lastly the pack the service page is given.
-import {HOSE,FACE,greased,track,there,maker,specOf,works,apart,tool,thread,names,left,right,front,progress} from "./service-mares-felles.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {TEXT,SOURCES,TOOLS,KIT,FAULTS,STOP,UNKNOWN,PARTS as OVERVIEW} from "./service-xl4-tekst.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {HOSE,FACE,greased,track,there,maker,specOf,works,apart,tool,thread,names,left,right,front,progress} from "./service-mares-felles.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {TEXT,SOURCES,TOOLS,KIT,FAULTS,STOP,UNKNOWN,PARTS as OVERVIEW} from "./service-xl4-tekst.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
 
 const GLB="dykking-service-xl4",TOOLSET="dykking-service-balansert-verktoy";
 const VALVE=["Skyttel","MP-sete","O-ring skyttel","Fjær","Fjærholder","Justerhylse","Mikroskrue"],CORE=["Spindelhus",...VALVE,"Arm"],

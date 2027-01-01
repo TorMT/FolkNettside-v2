@@ -1,8 +1,8 @@
-import {pageHead} from "../shell/page-parts.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {pageHead} from "../shell/page-parts.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
 import {
   THEME_ROLES,autoAssignTheme,kMeansPalette,normalizeTheme,
   themeContrastReport,themeCss,themeJSON,themeRegistrySnippet
-} from "./theme-studio-core.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+} from "./theme-studio-core.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
 
 const ROLE_LABELS={
   primary:"Hovedfarge",

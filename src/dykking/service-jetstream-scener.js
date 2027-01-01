@@ -2,10 +2,10 @@
 // scripts/dive-models/dykking-service-jetstream.mjs: the neck and the low pressure valve along x with the hose
 // towards -X, the diaphragm chamber leaning at the +X end with its lid up, the mouthpiece towards -Z. Lastly
 // the pack the service page is given.
-import {MANOMETER,tool,thread,up,down,left,right,front} from "./service-scener.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {liggFlatt,ALONG_X} from "./service-ligg.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {TOOLS_OF,bench,track,ramp,there,swing,unmarked,note,add,names,run} from "./service-andre-felles.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
-import {TEXT,SOURCES,SAYS,TOOLS,KIT,FAULTS,STOP,UNKNOWN,PARTS as OVERVIEW} from "./service-jetstream-tekst.js?v=f31f8b93f7a651d10cf407b691be08ebba1a84f4";
+import {MANOMETER,tool,thread,up,down,left,right,front} from "./service-scener.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {liggFlatt,ALONG_X} from "./service-ligg.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {TOOLS_OF,bench,track,ramp,there,swing,unmarked,note,add,names,run} from "./service-andre-felles.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
+import {TEXT,SOURCES,SAYS,TOOLS,KIT,FAULTS,STOP,UNKNOWN,PARTS as OVERVIEW} from "./service-jetstream-tekst.js?v=1fdafd34125bf293af309c3957d863c5b031fd1d";
 
 const GLB="dykking-service-jetstream",TOOLSET=`${GLB}-verktoy`,MODEL=TOOLS_OF(GLB);
 const AXIS=-.004,TOP=-.092;
